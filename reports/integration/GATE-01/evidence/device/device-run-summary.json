@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-11-28T13:50:12.000Z",
+  "device": {
+    "model": "HUAWEI-PLA-AL10 (PLA-AL10 arm64)",
+    "os": "Android API 31 (Android 12)",
+    "wechatVersion": "8.0.80",
+    "baseLibVersion": "3.18.1 [1681]",
+    "viewport": "720x1551 (PORTRAIT, scale=1)",
+    "connection": "Wi-Fi (Remote Debug connected, RTT 513ms)"
+  },
+  "appId": "wxe5a726b21f022962",
+  "candidateSha": "ff6941f013fefd385c904920d69c1b12d43742c6",
+  "sharedCore7of7": "PASS (WECHAT_DEVICE)",
+  "oneHourHashParity": {
+    "nodeAndGolden": "8a882ec894b37d2b8eeb0f3941f79a533a8dd3bf59f804845c4cf1b79c95aa63",
+    "devicePrefixObserved": "8a882ec894b37d2b8eeb0f3941f79a53",
+    "exactMatch": true
+  },
+  "perf24h": {
+    "env": "WECHAT_DEVICE",
+    "singleShotMs": 59,
+    "slicedComputeMs": 56,
+    "sliceCount": 60,
+    "maxSliceMs": 2,
+    "avgSliceMs": 0.933,
+    "processedNodes": 14935,
+    "cycles": 2929,
+    "gold": "85366",
+    "singleEqualsSliced": true,
+    "memorySnapshot": "unavailable_in_runtime",
+    "nodeCanonicalStateSha256": "2df326180ed98c4282fcfd921d328fc085517a6f2f4f299ca65496e052d061a0",
+    "devicePrefixObserved": "2df326180ed98c4282fcfd921d328fc0",
+    "exactMatch": true
+  },
+  "platformSuiteOnDevice": {
+    "fsSavePill": "6/6 OK (WECHAT_FS)",
+    "lifeClockPill": "PASS",
+    "adStubPill": "STUB OK",
+    "subpackPill": "LOADED (64x64 icon rendered)",
+    "monoProbeDetail": "source=wx.getPerformance(heuristic:us->ms,unverified_on_device), wall=1795873298807, mono=1795873298808 (1ms)",
+    "realAdStatus": "BLOCKED"
+  },
+  "consoleErrorsFromGameScripts": 0,
+  "wechatBaseLibInternalLogNote": "3 red entries in Remote Debug Console are all WAGame.js:1 [wxapplib] [common reportUserBehavior] handleAction reportUserBehavior:ok (WeChat base library 3.18.1 internal telemetry), 0 errors from game scripts"
+}

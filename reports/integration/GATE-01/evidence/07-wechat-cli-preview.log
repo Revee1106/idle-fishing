@@ -1,0 +1,20 @@
+﻿Command: "H:\Program Files (x86)\Tencent\微信web开发者工具\cli.bat" preview --project E:\idle-fishing-gate01-wx-runtime --qr-format image --qr-output E:\idle-fishing-gate01\reports\integration\GATE-01\evidence\wechat-preview-qr.png --info-output E:\idle-fishing-gate01\reports\integration\GATE-01\evidence\wechat-preview-info.json
+ExitCode: 0
+--- OUTPUT ---
+- initialize
+System.Management.Automation.RemoteException
+√ IDE server has started, listening on http://127.0.0.1:38346
+- preparing
+- Fetching AppID () permissions
+√ Using AppID: wxe5a726b21f022962
+- Preview
+√ preview
+
+┌──────────────────────────┬──────────┬─────────────┐
+│         (index)          │   size   │ size (Byte) │
+├──────────────────────────┼──────────┼─────────────┤
+│          TOTAL           │ '2.0 MB' │   2106801   │
+│           main           │ '2.0 MB' │   2104449   │
+│ /subpackages/spike-pack/ │ '2.3 KB' │    2352     │
+└──────────────────────────┴──────────┴─────────────┘
+

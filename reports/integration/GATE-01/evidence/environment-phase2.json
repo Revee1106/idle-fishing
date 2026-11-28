@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-11-28T13:32:44.000Z",
+  "phase": "PHASE-2-DEVTOOLS-CLI-AND-PREVIEW-READY",
+  "candidateSha": "ff6941f013fefd385c904920d69c1b12d43742c6",
+  "stagedRuntimeDir": "E:\\idle-fishing-gate01-wx-runtime",
+  "frozenBuildParity": "40/41 identical (only project.config.json updated with real AppID and projectname)",
+  "wechatDevToolsVersion": "2.01.2510280",
+  "wechatDevToolsCli": "H:\\Program Files (x86)\\Tencent\\微信web开发者工具\\cli.bat",
+  "wechatCliServicePortEnabled": true,
+  "wechatIdeServerUrl": "http://127.0.0.1:38346",
+  "wechatLoginStatus": "LOGGED_IN (islogin=true)",
+  "configuredWeChatAppId": "wxe5a726b21f022962",
+  "compileType": "game",
+  "realMiniGameAppIdConfigured": true,
+  "appIdPermissionsVerifiedByCli": true,
+  "previewCompiledAndUploaded": true,
+  "previewPackageSizeBytes": {
+    "total": 2106801,
+    "main": 2104449,
+    "subpackageSpikePack": 2352
+  },
+  "previewQrPath": "E:\\idle-fishing-gate01\\reports\\integration\\GATE-01\\evidence\\wechat-preview-qr.png",
+  "previewQrGeneratedAt": "2026-11-28T21:32:21+08:00",
+  "realAdUnitIdConfigured": false,
+  "realAdStatus": "BLOCKED_DEFERRED_BY_OWNER_SCOPE",
+  "physicalDeviceExecutionCompleted": false
+}
