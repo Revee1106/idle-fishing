@@ -1,4 +1,4 @@
-/** 接口规格 v0.3 正式候选. 类型契约，不包含业务实现；细节以配套文档为准。 */
+/** 接口规格 v0.3 正式冻结（DESIGN-001 PASS，最终设计候选 b3b1e8d755b4149929449ff717f57409d24d3b72）. 类型契约，不包含业务实现；细节以配套文档为准。 */
 export type Id = string;
 /** Canonical unsigned decimal integer: /^(0|[1-9][0-9]*)$/; JSON string. */
 export type Nat = string;
