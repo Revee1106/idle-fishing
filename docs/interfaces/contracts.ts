@@ -18,7 +18,7 @@ export type Version = {schemaVersion:number; configVersion:Id; engineVersion:Id}
 export type Failure = 'STRENGTH'|'HOOK'|'LINE_PHYSICAL'|'ROD_PHYSICAL'|'LINE_OPERATION'|'ROD_OPERATION';
 export type Outcome = 'SUCCESS'|'FAILURE'|'EMPTY'|'REPLACEMENT'|'CANCELLED';
 export type Phase = 'IDLE'|'CASTING'|'WAITING'|'FIGHTING'|'SETTLING'|'PREPARING'|'PAUSED';
-export type RunState = 'INITIALIZING'|'MIGRATING'|'OFFLINE_SETTLING'|'RUNNING'|'BACKGROUND'|'RECOVERING'|'ERROR';
+export type RunState = 'INITIALIZING'|'MIGRATING'|'OFFLINE_SETTLING'|'RUNNING'|'BACKGROUND'|'RECOVERING'|'DELETED'|'ERROR';
 export type PauseReason = 'OFFLINE_LIMIT'|'WAREHOUSE_FULL'|'PENDING_FISH'|'NO_BAIT'|'INVALID_CONFIG'|'STORAGE_ERROR'|'CLOCK_ERROR';
 export type Overflow = 'STOP'|'SELL_NEW'|'SMART_SELL';
 export type Cmp = 'EQ'|'GTE'|'LTE';
@@ -107,7 +107,7 @@ export type GoldEntry = {
 );
 export interface AttemptSettlement {attemptId:Id;at:Ms;activeElapsedMs:Ms;outcome:Outcome;failure?:Failure;fishId?:Id;xp:Nat;goldDelta:Signed;referenceBaitGold:Nat;eventIds:Id[];progress:Ratio}
 export interface Aggregate {counts:Record<StatKey,Nat>;failureCounts:Record<Failure,Nat>;bySpecies:Dict<SpeciesStats>;byRegionSpecies:Dict<SpeciesStats>;dimensions:Dict<Nat>}
-export interface OfflineAccumulator {fishingMs:Ms;pausedMs:Ms;lostMs:Ms;attempts:Nat;completedAttempts:Nat;successes:Nat;failures:Record<Failure,Nat>;empty:Nat;replacement:Nat;xp:Nat;levels:Nat;goldIn:Nat;goldOut:Nat;newFishAutoSaleGold:Nat;consumedBaitReferenceGold:Nat;fishValueGold:Nat;baitUsed:Dict<Nat>;baitBought:Dict<Nat>;highlightArchiveIds:Id[];discoveryIds:Id[];achievementIds:Id[]}
+export interface OfflineAccumulator {fishingMs:Ms;pausedMs:Ms;lostMs:Ms;attempts:Nat;completedAttempts:Nat;successes:Nat;failures:Record<Failure,Nat>;empty:Nat;replacement:Nat;xp:Nat;levels:Nat;goldIn:Nat;goldOut:Nat;newFishAutoSaleGold:Nat;consumedBaitReferenceGold:Nat;fishValueGold:Nat;baitUsed:Dict<Nat>;baitBought:Dict<Nat>;baitOverflow:Dict<{granted:Nat;overflow:Nat}>;highlightArchiveIds:Id[];discoveryIds:Id[];achievementIds:Id[]}
 export interface OfflineSession {id:Id;startedAt:Ms;allowanceMs:Ms;deadline:Ms;settledUntil:Ms;target?:Ms;extensionMs:Ms;acc:OfflineAccumulator}
 export interface OfflineReport {id:Id;sessionId:Id;startedAt:Ms;endedAt:Ms;deadline:Ms;acc:OfflineAccumulator;adEligibleGold:Nat;adRewardGold:Nat;claimExpiresAt:Ms;adClaimed:boolean;configVersion:Id}
 export type AdTarget = {kind:'SPEED'|'EXTENSION'|'RESET'}|{kind:'GOLD';reportId:Id}|{kind:'BAIT';baitId:Id};
@@ -150,7 +150,7 @@ export interface CoreApi {effectiveStats(initial:Stats,allocated:Stats,rodBonus:
 export interface RandomApi {next(state:Readonly<RngState>,rootSeed:number,stream:Id):{u:number;state:RngState}}
 export interface AdvanceContext {mode:'ONLINE'|'OFFLINE'|'WORLD_ONLY';deadline?:Ms;versions:VersionResolver;maxNodes:number;allowStartAtTarget:boolean}
 export interface AdvanceResult {state:GameState;reachedTarget:boolean;processedNodes:number;mustCommit:boolean;notices:Id[];baitOverflow?:readonly BaitOverflowNotice[]}
-export interface VersionResolver {get(version:Version):ConfigSnapshot|undefined;current():ConfigSnapshot}
+export interface VersionResolver {get(version:Version):ConfigSnapshot|undefined;current():ConfigSnapshot;getManifest(version?:Version):DeepReadonly<ConfigManifest>|undefined}
 export interface EngineApi {advanceUntil(state:Readonly<GameState>,target:Ms,ctx:AdvanceContext):Result<AdvanceResult>;settleAttempt(state:Readonly<GameState>,attemptId:Id,versions:VersionResolver):Result<{state:GameState;settlement:AttemptSettlement;mustCommit:boolean;baitOverflow?:readonly BaitOverflowNotice[]}>;tryStart(state:Readonly<GameState>,versions:VersionResolver,permit:boolean):Result<GameState>;applyCommand(state:Readonly<GameState>,command:Command,versions:VersionResolver):Result<{state:GameState;reply:Omit<CommandReply,'revision'>;mustCommit:boolean}>}
 export interface SaveEnvelope {magic:'IDLE_FISHING';format:1;revision:Nat;epoch:Id;payload:string;sha256:Id}
 /** 逻辑业务版本使用 stateRevision；下列 revision 始终是指定世代内的物理提交序号。 */
@@ -167,10 +167,42 @@ export type SaveFailure = 'LOCK_UNAVAILABLE'|'IO_UNAVAILABLE'|'PARTIAL_IO_UNAVAI
   |'SAVE_DISAPPEARED_PENDING_RECOVERY'|'REVISION_REGRESSION_PENDING_RECOVERY'
   |'WRITE_CAPABILITY_UNAVAILABLE'|'INITIAL_COMMIT_STATE_UNAVAILABLE'|'PROBE_FAILED'
   |'CONCURRENT_RECOVERY_STATE_CHANGED'|'CORRUPT_MARKER_NO_VALID_SAVE';
+export interface CorruptMarkerRecoveryBinding {
+  domain:Id;
+  identity:SaveIdentity;
+  expectedCorruptMarkerSha256:Id;
+  expectedValidRevision:Nat;
+  expectedSlotsSnapshotSha256:Id;
+}
+export interface ControlledCorruptMarkerRecoveryConfirmation {
+  token:Id;
+  binding:CorruptMarkerRecoveryBinding;
+}
+export type CorruptMarkerRecoveryPreview =
+  | {
+      canConfirmRecovery:true;
+      domain:Id;
+      identity:SaveIdentity;
+      corruptMarkerSha256:Id;
+      verifiedRevision:Nat;
+      slotsSnapshotSha256:Id;
+      warning:string;
+      confirmation:ControlledCorruptMarkerRecoveryConfirmation;
+    }
+  | {
+      canConfirmRecovery:false;
+      domain:Id;
+      identity:SaveIdentity|null;
+      corruptMarkerSha256:Id;
+      verifiedRevision:Nat|null;
+      slotsSnapshotSha256:Id|null;
+      warning:string;
+      confirmation?:never;
+    };
 export type LoadResult =
   | {kind:'EMPTY'|'DELETED'}
   | {kind:'VALID';state:unknown;schemaVersion:number;epoch:Id;revision:Nat;recovered:boolean}
-  | {kind:'FROZEN';reason:SaveFailure;confirmedFloor:Nat|null;backup?:{epoch:Id;revision:Nat}}
+  | {kind:'FROZEN';reason:SaveFailure;confirmedFloor:Nat|null;backup?:{epoch:Id;revision:Nat};corruptMarkerPreview?:CorruptMarkerRecoveryPreview}
   | {kind:'CORRUPT'|'UNSUPPORTED';detail?:string};
 export type CommitResult = {kind:'COMMITTED';revision:Nat}
   | {kind:'CONFLICT'|'FAILED'|'UNCERTAIN';detail:Id}
@@ -178,18 +210,24 @@ export type CommitResult = {kind:'COMMITTED';revision:Nat}
 export type PersistenceView =
   | {status:'INITIALIZING'|'DELETED'}
   | {status:'READY';identity:SaveIdentity;revision:Nat}
-  | {status:'FROZEN';reason:SaveFailure|'SAVE_CORRUPT'|'VERSION_UNSUPPORTED'|'SAVE_UNCERTAIN'|'MIGRATION_FAILED';confirmedFloor:Nat|null;backupRevision?:Nat};
+  | {status:'FROZEN';reason:SaveFailure|'SAVE_CORRUPT'|'VERSION_UNSUPPORTED'|'SAVE_UNCERTAIN'|'MIGRATION_FAILED';confirmedFloor:Nat|null;backupRevision?:Nat;corruptMarkerPreview?:CorruptMarkerRecoveryPreview};
 export interface RecoveryOwner {isDestroyed():boolean}
 export type RecoveryResult =
   | {outcome:'RECOVERED_VALID';save:Extract<LoadResult,{kind:'VALID'}>}
-  | {outcome:'FAILED';reason:SaveFailure}
+  | {outcome:'FAILED';reason:SaveFailure;corruptMarkerPreview?:CorruptMarkerRecoveryPreview}
   | {outcome:'CANCELLED_DESTROYED';mutationStarted:false}
   | {outcome:'COMPLETED_AFTER_DESTROY';mutationStarted:true;result:LoadResult};
+export type RecoverSaveRequest =
+  | {mode:'STANDARD';confirmation?:never}
+  | {mode:'CONFIRM_CORRUPT_MARKER';confirmation:ControlledCorruptMarkerRecoveryConfirmation};
+export type RepositoryRecoverOptions =
+  | {owner:RecoveryOwner;mode:'STANDARD';initialCommitState?:Readonly<GameState>;confirmation?:never}
+  | {owner:RecoveryOwner;mode:'CONFIRM_CORRUPT_MARKER';confirmation:ControlledCorruptMarkerRecoveryConfirmation;initialCommitState?:never};
 export interface SaveRepository {
   beginEpoch(epoch:Id):Promise<Result<void>>;
   load():Promise<LoadResult>;
   commit(state:Readonly<GameState>,expectedRevision:Nat|null):Promise<CommitResult>;
-  recover(options:{owner:RecoveryOwner;mode:'STANDARD'|'CONFIRM_CORRUPT_MARKER';initialCommitState?:Readonly<GameState>}):Promise<RecoveryResult>;
+  recover(options:RepositoryRecoverOptions):Promise<RecoveryResult>;
   clear(binding:DeleteBinding):Promise<Result<void>>;
 }
 export interface IdentityProvider {newId():Id;seed32():number}
@@ -197,19 +235,63 @@ export interface ClockProvider {wallNowMs():Ms;monotonicNowMs():Ms}
 export interface FilePort {read(path:Id):Promise<string|null>;write(path:Id,text:string):Promise<void>;remove(path:Id):Promise<void>;list(path:Id):Promise<Id[]>}
 export interface AdProvider {isAvailable(target:AdTarget):boolean;show(requestId:Id,target:AdTarget):Promise<'COMPLETED'|'CANCELLED'|'FAILED'>}
 export interface LifecycleProvider {subscribe(listener:(event:'SHOW'|'HIDE')=>void):()=>void}
-export interface ConfigProvider {load(version?:Version):Promise<unknown>}
+export type ConfigCollectionKey =
+  | 'rules'|'rods'|'lines'|'baits'|'regions'|'positions'
+  | 'populations'|'species'|'weather'|'environment'|'events'
+  | 'pity'|'discoveries'|'achievements'|'rewards'|'offers'
+  | 'warehouse'|'slots'|'tanks'|'cosmetics'|'world'|'initial';
+export interface ConfigCollectionDigest {collection:ConfigCollectionKey;count:number;sha256:Id}
+export interface ConfigManifest {
+  version:Version;
+  legacyRulesetVersion?:Id;
+  contentPackId:Id;
+  contentHash:Id;
+  experiment:boolean;
+  enabledFeatures:readonly Id[];
+  collections:readonly ConfigCollectionDigest[];
+}
+export interface ConfigPackInput {manifest:ConfigManifest;config:GameConfig}
+export type ConfigRawInput =
+  | {format:'JSON_TEXT';manifestJson:string;configJson:string}
+  | {format:'PARSED_PACK';pack:unknown};
+export interface ConfigProvider {load(version?:Version):Promise<ConfigRawInput>}
 export interface TelemetryProvider {record(event:{code:Id;at:Ms;fields:Dict<string|number|boolean>}):void}
-export interface ApplicationApi {initialize():Promise<Result<{state:RunState;revision:Nat;reportIds:Id[]}>>;dispatch(command:CommandEnvelope):Promise<Result<CommandReply>>;tick():Promise<Result<void>>;onHide():Promise<Result<void>>;onShow():Promise<Result<void>>;read:ReadApi;subscribe(listener:(revision:Nat)=>void):()=>void;recoverSave(mode:'STANDARD'|'CONFIRM_CORRUPT_MARKER'):Promise<RecoveryResult>;requestDelete():Promise<Result<DeleteChallenge>>;confirmDelete(token:Id):Promise<Result<void>>}
+export interface StartNewGameReply {state:'RUNNING';identity:SaveIdentity;revision:Nat;physicalRevision:Nat}
+export type ApplicationUpdateReason = 'STATE_CHANGED'|'RUN_STATE_CHANGED'|'PERSISTENCE_CHANGED'|'NOTICE_PUBLISHED';
+export type ApplicationNotice =
+  | ({kind:'BAIT_OVERFLOW'} & BaitOverflowNotice)
+  | {kind:'INFO';code:Id;detail?:Id};
+export interface ApplicationUpdate {
+  revision:Nat;
+  runState:RunState;
+  persistence:PersistenceView;
+  reasons:readonly ApplicationUpdateReason[];
+  notices?:readonly ApplicationNotice[];
+}
+export interface ApplicationApi {
+  initialize():Promise<Result<{state:RunState;revision:Nat;reportIds:Id[]}>>;
+  startNewGame():Promise<Result<StartNewGameReply>>;
+  dispatch(command:CommandEnvelope):Promise<Result<CommandReply>>;
+  tick():Promise<Result<void>>;
+  onHide():Promise<Result<void>>;
+  onShow():Promise<Result<void>>;
+  read:ReadApi;
+  subscribe(listener:(update:ApplicationUpdate)=>void):()=>void;
+  recoverSave(request:RecoverSaveRequest):Promise<RecoveryResult>;
+  requestDelete():Promise<Result<DeleteChallenge>>;
+  confirmDelete(token:Id):Promise<Result<void>>;
+}
 export interface ConfigIssue {path:string;code:Id;message:string;severity:'ERROR'|'WARNING'}
 export type ConfigUsage = 'AUTOMATED_TEST'|'SIMULATOR'|'DEVELOPMENT'|'RELEASE';
 export type DeepReadonly<T> = T extends object ? {readonly [K in keyof T]:DeepReadonly<T[K]>} : T;
 export type ConfigSnapshot = DeepReadonly<GameConfig>;
+export interface ValidatedConfigPack {manifest:DeepReadonly<ConfigManifest>;config:ConfigSnapshot}
 export type ConfigValidation =
-  | {ok:true;data:{config:ConfigSnapshot;issues:readonly ConfigIssue[]}}
+  | {ok:true;data:{manifest:DeepReadonly<ConfigManifest>;config:ConfigSnapshot;issues:readonly ConfigIssue[]}}
   | {ok:false;error:{code:'CONFIG_INVALID';retryable:false;issues:readonly ConfigIssue[]}};
 export interface ConfigApi {
-  validate(raw:unknown, usage:ConfigUsage):ConfigValidation;
-  inspect(raw:unknown, usage:ConfigUsage):readonly ConfigIssue[];
+  validate(raw:ConfigRawInput, usage:ConfigUsage):ConfigValidation;
+  inspect(raw:ConfigRawInput, usage:ConfigUsage):readonly ConfigIssue[];
 }
 export interface MigrationApi {migrate(raw:unknown,from:number,to:number):Result<GameState>}
 export interface SimulationRequest {scenarioId:Id;mode:'FIXED'|'GROWTH'|'STRESS';configVersion:Id;seedStart:number;seedCount:number;durationMs:Ms;strategyId:Id;loginScheduleMs:Ms[];adStrategyId:Id;sampleAtMs:Ms[]}

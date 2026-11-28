@@ -47,12 +47,24 @@ E01～E13 的逐项决定、v0.2 来源编号和已批准口径见 [决策矩阵
 | 生命周期、时钟 | LIFE-T04、CLOCK-T03 覆盖异步边界、写权及配置容差 |
 | CFG-01/02 只覆盖综合反例 | 二者保留；CFG01～CFG10 分别对应 CFG-T01～T10，T11/T12 跨场景验证诊断与版本解析 |
 
+## 最终定点修订对照（基于候选 `7690bccaa6d5f40adf5ac3b4fc682b76cd7a9822`）
+
+按产品及设计负责人审查结论，本轮仅补齐 4 处接口规格及公共契约工程化衔接，不改 E01～E13 玩法规则、不改 `docs/baseline-v0.2/`、不改 S0 业务代码：
+
+| 审查项 | 修改要点 | 受影响文档与新增验收 ID |
+|---|---|---|
+| **P1-01** 损坏事务标记确认绑定 | 继承 S0 `ControlledCorruptMarkerRecoveryConfirmation` 安全语义，新增 `CorruptMarkerRecoveryBinding`（绑定 `domain`、`identity`、`expectedCorruptMarkerSha256`、`expectedValidRevision`、`expectedSlotsSnapshotSha256`）、结构化凭证 `token`、判别联合 `CorruptMarkerRecoveryPreview`、`RecoverSaveRequest` 与 `RepositoryRecoverOptions`；明确预览→用户确认→锁内重读与校验；状态漂移或凭证失效返回 `CONCURRENT_RECOVERY_STATE_CHANGED`，禁止清标/开写，绝不把旧确认授权给另一份合法存档。 | `contracts.ts`、接口 17/19/20、`FE-001.md`；新增 `SAVE-T13`、`SAVE-T14` |
+| **P2-01** 明确新建存档入口 | `RunState` 新增 `'DELETED'`；`ApplicationApi` 新增 `startNewGame(): Promise<Result<StartNewGameReply>>`；空域初始化沿用 `initialize()`，确认删除后 `DELETED` 不自动建档；`startNewGame` 仅在 `runState === 'DELETED' && persistence.status === 'DELETED'` 合法，锁内复核世代、分配唯一 `saveEpoch`、真实首提交/回读/历史确认/清标后才进入 `RUNNING`；重复调用返回 `BUSY`/`NO_CHANGE` 不创多世代，禁止绕过冻结/版本回退/首次待存状态丢失。 | `contracts.ts`、接口 17/18/19/20、`FE-001.md`；新增 `CMD-T22`、`CMD-T23`、`CMD-T24`、`SAVE-T15` |
+| **P2-02** 应用通知传递路径 | 采用最小结构化通知契约 `ApplicationUpdate` / `ApplicationNotice`（`subscribe(listener:(update:ApplicationUpdate)=>void)`），不建通用事件总线/邮件/独立领奖系统；业务 `revision` 不变而 `runState`/`persistence` 变化时直接通知且禁止虚增 `revision`；在线自动挂机 `BAIT_REWARD_OVERFLOW` 经 `ApplicationUpdate.notices` 传递（需持久化确认的奖励提交成功后才发布），命令提示随 `CommandReply` 返回，离线溢出汇总于 `OfflineAccumulator.baitOverflow` / `OfflineReport.acc.baitOverflow`（检查点恢复不重复累计），UI 消费不触发二次发奖，退订幂等/异常隔离/销毁约束不变。 | `contracts.ts`、接口 15/17/18/19/20、`FE-001.md`；新增 `APP-T01`、`APP-T02`、`APP-T03`、`APP-T04` |
+| **P2-03** 配置包清单及哈希契约 | 新增 `ConfigCollectionKey`（22 集合）、`ConfigCollectionDigest`、`ConfigManifest`、`ConfigPackInput`、`ConfigRawInput`（`JSON_TEXT` / `PARSED_PACK`）、`ValidatedConfigPack` 及 `VersionResolver.getManifest`；规范 JSON（对象键 UTF-16 稳定排序、数组保序）UTF-8 SHA-256 校验集合摘要与排除自引用 `contentHash` 后的整体哈希；同版本三元组哈希唯一；旧 `legacyRulesetVersion` 显式映射 `engineVersion`；`JSON_TEXT` 转为普通对象前拒绝重复键，`PARSED_PACK` 不宣称检测已丢失重复键；`RELEASE` 当前包及全部历史兼容包均禁实验；业务日时区延续 E10 固定 UTC+8（`480`）。 | `contracts.ts`、接口 16/19/20、`BE-001.md`；新增 `CFG-T13`、`CFG-T14`、`CFG-T15` |
+| 公共契约工程化责任 | 设计方拥有公共契约语义及修改权；授权 BE-001 单一执行人机械映射冻结的 `contracts.ts` 至 `packages/contracts/` 并固定提交供 FE-001 消费（禁止借工程化改变类型含义或业务规则）；FE-001 不依赖正式导出的容器/布局/导航可并行，禁止复制或修改契约；共享根配置/锁文件须先指定唯一责任方。 | 接口 15、`BE-001.md`、`FE-001.md` |
+
 ## 校验结果与待定项
 
-- TypeScript 5.9.3，`tsc --strict --noEmit --target ES2020 --module ESNext docs/interfaces/contracts.ts`，退出码 0。使用同字节契约另编译临时消费者，验证配置场景、深层只读、结构化诊断、售鱼来源、生命周期结果、删除绑定；五个反向类型断言均生效。此处验的是契约，20 中正式运行时用例属于后续交付。
-- 核对 20 中原来作为表格首列的 112 个测试 ID 全数保留，无重号。十条 CFG 语义规则均有明确测试 ID。受限差异范围为设计文档、规格类型和管理记录。v0.2 历史目录的 Git tree 为 `9ff942cf2449e06e668987769f81819afd1241ea`。
+- TypeScript 5.9.3，`tsc --strict --noEmit --target ES2020 --module ESNext docs/interfaces/contracts.ts`，退出码 `0`。另执行独立严格类型消费者测试，覆盖全部 4 处修订的正向类型与 `11` 项 `@ts-expect-error` 反向类型断言（含 `CONFIRM_CORRUPT_MARKER` 缺凭证/混用、`StartNewGameReply` 状态、`subscribe` 旧签名/`BAIT_OVERFLOW` 缺字段、`ConfigRawInput` 未包装及 `DeepReadonly` 不可变性），退出码 `0`。
+- 核对 20 中原有全部 `137` 个测试 ID 全数保留（0 移除），新增 `13` 个验收 ID（`CFG-T13～T15`、`CMD-T22～T24`、`SAVE-T13～T15`、`APP-T01～T04`），总计 `150` 个唯一测试 ID、`0` 重号。受限差异仅限设计文档、规格类型与 DESIGN-001 交付文件；`docs/baseline-v0.2/` 的 Git tree 保持 `9ff942cf2449e06e668987769f81819afd1241ea`，S0 业务源码零修改。
 - **正式数值**仍待模拟与体验验证：属性与装备曲线、成长需求与奖励量、鱼价及扩容/重置价格、物理和时间模型参数、经济平衡和长期效率。已批准的硬范围与整数规则继续约束调参。
 - **生态与内容**仍待设计方交付：完整鱼种、体色、重量分布、区域和位置种群、天气/事件权重、装备鱼饵、奖励与成就配置及兼容版本包。
 - **广告与性能**仍待验证：各权益实际收益、倍率与封顶、供饵配置及体验；T09 真实激励广告待商业化与发布前补验。S0 单机实验性能仅作暂定预算；完整负载、多设备与内存指标仍待实测。
 
-正式 schema、校验器和应用壳将按另行批准的任务书开发。当前候选提交只供负责人确认。
+正式 schema、校验器和应用壳将按另行批准的任务书开发。当前修订候选提交供 ChatGPT 四项差异确认及负责人最终冻结决定。
