@@ -4,6 +4,14 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["packages/game-core/src/**/*.ts", "tests/backend/be-000/**/*.ts"],
-  "exclude": ["tests/backend/be-000/cocos-probe"]
+  "include": [
+    "packages/game-core/src/**/*.ts",
+    "packages/contracts/src/**/*.ts",
+    "tests/backend/be-000/**/*.ts",
+    "tests/backend/be-001/**/*.ts"
+  ],
+  "exclude": [
+    "tests/backend/be-000/cocos-probe",
+    "tests/backend/be-001/contracts-consumer.mts"
+  ]
 }

@@ -1,0 +1,30 @@
+# BE-001 work package A evidence manifest (SHA-256)
+# Base: 94a306f2f1e1a4a8ae4d6b6e881a1c62dba44f26 (baseline/v0.3-contract)
+# Convention: sha256 of exact on-disk bytes in this workspace (core.autocrlf=true, CRLF).
+# dist/ artifacts are gitignored build outputs; their hashes are recorded in TEST_REPORT.md.
+# Last entry is the unchanged frozen contract, included as the byte-equality reference.
+#
+e6f634040262743e8c758efd60a37723a98b7fb1c331c4ffe9159eec622f93b2 *packages/contracts/src/index.ts
+fa606f94c18f66c4319632a441fe170ab9bd6209278f15646a3ce6733e2ea604 *packages/contracts/package.json
+562017a709ceb7abe1129509d3e481b176affd46ba8743c06d02e4cbc82e40f6 *packages/contracts/tsconfig.json
+b1e8ebe8d7c89a6e15ede3a8b138aba244d3a6bdb65a14dd8f5f02febc3fba33 *packages/contracts/README.md
+dfdc45a44d09a3664c31241dad66817b813c98e249740dd5eeac0cc3dbeb2fa9 *tests/backend/be-001/contracts-mapping.test.ts
+20236fce4f65cc1564e997aa8bc78103dd668de21aca5b2909a1aefbb23ab26f *tests/backend/be-001/contracts-consumer.mts
+80bbe7405d0d97ba396f4ea900961e322cbe7df2763d11e5b98cb9631e7bd32d *tests/backend/be-001/tsconfig.node-consumer.json
+72bb4b8ab717dd836645c37b9688bc3512e2ee67be7a92a640bcf92825eb7ff7 *tests/backend/be-001/tsconfig.cocos-consumer.json
+b545ad1944bff95ca0955276c640ab15f966ef26f4cd431d1201214bd4256d22 *package.json
+eb7b1898b60d499118e36a3f8becbbbcc903cf0e9b5b525735e2b6c124af37b3 *package-lock.json
+b67ca4d6d93ca43d6d2cea18b1658ef2de8053c4304de69ee53386e54171612f *tsconfig.test.json
+460c20036bb171f5aad7745fb79f00d2d1be74d341031b22b8dda833c717d821 *reports/backend/BE-001/IMPLEMENTATION_REPORT.md
+6b96c6160b0634af790f68efcd41137d06e12f9caf9467c150497abb8288211b *reports/backend/BE-001/TEST_REPORT.md
+0f612967c3bd06cb35d384cd3c4cd949765d0f9b9686091f1ab47ad42205fad2 *reports/backend/BE-001/ISSUE_REPORT.md
+a87e3c76f5c4a8bbad68b3542c02932e981459a36c79f7d1921a22a6e69c1379 *reports/backend/BE-001/ACCEPTANCE_CHECKLIST.md
+a40822164dbb31a00078a232413b5e8e83838f1fe8880da040ad29a9c68bd241 *reports/backend/BE-001/CONTRACT_MAPPING.md
+d28eb11e64b793d9a1747c4872cbf1c1c379282cc402703fcf13179c4319b0da *reports/backend/BE-001/evidence/verify-01-install.txt
+21004733fa465e3857f283003522058f624d0cb179ed63e2110712e01e8d33ed *reports/backend/BE-001/evidence/verify-02-typecheck-contracts.txt
+7ff4c1c985d2a7c460b36de29a14d7b6ccdda090df42157ae7e4585a73b1b2cd *reports/backend/BE-001/evidence/verify-03-build-contracts.txt
+bd710375e76094150b866441fb6792b6606495d20dd16c58cc70660b8ba749e2 *reports/backend/BE-001/evidence/verify-04-typecheck-consumers.txt
+cff099b1f35d71d22f2f96c366c467d3af262a463ea59a43f8fa81a8ebf72d91 *reports/backend/BE-001/evidence/verify-05-test-be001.txt
+98c7321d14f5aa79815b50b11023b14602574301ea4da6de11ed84da64e3f177 *reports/backend/BE-001/evidence/verify-06-verify-s0.txt
+ace063e0d9080618401990c0c558ebdb369088e1e79f43c4dce9c57c908f4c70 *reports/backend/BE-001/evidence/verify-07-contract-hash.txt
+e6f634040262743e8c758efd60a37723a98b7fb1c331c4ffe9159eec622f93b2 *docs/interfaces/contracts.ts
