@@ -1,0 +1,525 @@
+[
+  {
+    "id": "W01 default S0 boot",
+    "status": "PASS",
+    "observed": [
+      "Camera",
+      "CodeFirstRoot",
+      "SpikeModalOverlay",
+      "StorageRecoveryOverlay"
+    ]
+  },
+  {
+    "id": "W02 compiled factory injection and unbound entry",
+    "status": "PASS",
+    "observed": {
+      "mode": "PRODUCTION_REAL",
+      "closed": {
+        "mode": "PRODUCTION_UNBOUND",
+        "player": null,
+        "init": false
+      },
+      "buttons": [
+        "BtnFormalStartFishing",
+        "BtnFormalReports",
+        "BtnFormalConfirmCorrupt",
+        "BtnFormalStartNewGame"
+      ],
+      "route": "home"
+    }
+  },
+  {
+    "id": "W03 actual pointer reaches dispatch",
+    "status": "PASS",
+    "observed": [
+      {
+        "method": "dispatch",
+        "arg": {
+          "seq": "4",
+          "expectedRevision": "10",
+          "command": {
+            "type": "START_FISHING"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "W04 real Reports navigation and repeated enter",
+    "status": "PASS",
+    "observed": {
+      "route": "reports",
+      "depth": 2,
+      "subscriptions": 1,
+      "buttons": [
+        "BtnFormalStartFishing",
+        "BtnFormalReports",
+        "BtnFormalConfirmCorrupt",
+        "BtnFormalStartNewGame"
+      ]
+    }
+  },
+  {
+    "id": "W05 recovery route from Reports",
+    "status": "FAIL",
+    "observed": {
+      "snapshot": {
+        "route": "reports",
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 47,
+            "bottom": 34,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 47,
+            "width": 720,
+            "height": 1408
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "headerText": "FE-001 Shell [PRODUCTION_REAL] | Route: reports",
+        "statusText": "runState=RECOVERING | rev=10 | persistence=FROZEN | updates=1",
+        "detailText": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=false | startNewGame=false | confirmCorrupt=true\nFROZEN: reason=TX_STATE_CORRUPT | floor=2 | backupRev=5\nCorruptPreview: canConfirm=true | rev=5\nLastCmd: START_FISHING seq=4 ok=false BUSY\nLastErr: BUSY ()",
+        "noticeText": "Notices: none",
+        "startFishingEnabled": false,
+        "confirmCorruptEnabled": true,
+        "startNewGameEnabled": false,
+        "destroyed": false
+      },
+      "buttons": [
+        "BtnFormalStartFishing",
+        "BtnFormalReports",
+        "BtnFormalConfirmCorrupt",
+        "BtnFormalStartNewGame"
+      ]
+    }
+  },
+  {
+    "id": "W06 gesture on A must not authorize B",
+    "status": "FAIL",
+    "observed": {
+      "before": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=false | startNewGame=false | confirmCorrupt=true\nFROZEN: reason=TX_STATE_CORRUPT | floor=2 | backupRev=5\nCorruptPreview: canConfirm=true | rev=5\nLastCmd: START_FISHING seq=4 ok=false BUSY\nLastErr: BUSY ()",
+      "requests": [
+        {
+          "method": "recoverSave",
+          "arg": {
+            "mode": "CONFIRM_CORRUPT_MARKER",
+            "confirmation": {
+              "token": "test-token-b",
+              "binding": {
+                "domain": "idle_fishing_formal",
+                "identity": {
+                  "generation": "1",
+                  "epoch": "review-b"
+                },
+                "expectedCorruptMarkerSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "expectedValidRevision": "5",
+                "expectedSlotsSnapshotSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              }
+            }
+          }
+        }
+      ],
+      "detail": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=false | startNewGame=false | confirmCorrupt=true\nFROZEN: reason=TX_STATE_CORRUPT | floor=2 | backupRev=5\nCorruptPreview: canConfirm=true | rev=5\nLastCmd: START_FISHING seq=4 ok=false BUSY\nLastErr: BUSY ()"
+    }
+  },
+  {
+    "id": "W07 pending gesture blocks second recovery",
+    "status": "PASS",
+    "observed": {
+      "totalRecovery": 1
+    }
+  },
+  {
+    "id": "W08 locked fishing button consumes no UI action",
+    "status": "FAIL",
+    "observed": {
+      "beforeLock": {
+        "button": {
+          "a": {
+            "x": 21.883333333333333,
+            "y": 191.34749999999985
+          },
+          "z": {
+            "x": 191.94500000000002,
+            "y": 218.84249999999997
+          },
+          "center": {
+            "x": 106.91416666666666,
+            "y": 205.09500000000003
+          },
+          "interactable": true,
+          "label": "Start Fishing [LOCKED]"
+        },
+        "cmd": {
+          "seq": "4",
+          "expectedRevision": "10",
+          "commandType": "START_FISHING",
+          "ok": false,
+          "errorCode": "BUSY",
+          "retryable": true
+        },
+        "calls": 2
+      },
+      "afterLock": {
+        "cmd": {
+          "seq": "4",
+          "expectedRevision": "10",
+          "commandType": "START_FISHING",
+          "ok": false,
+          "errorCode": "NOT_RUNNING",
+          "errorDetail": "COMMAND_GATE_BLOCKED:RECOVERING:FROZEN",
+          "retryable": false
+        },
+        "calls": 2
+      }
+    }
+  },
+  {
+    "id": "W09 locked action never reaches ApplicationApi",
+    "status": "PASS",
+    "observed": {
+      "before": 2,
+      "after": 2
+    }
+  },
+  {
+    "id": "W10 same-page standard recovery is reachable",
+    "status": "FAIL",
+    "observed": {
+      "buttons": [
+        "Start Fishing [LOCKED]",
+        "Offline Reports (0)",
+        "Confirm Corrupt [N/A]",
+        "Start New Game [LOCKED]"
+      ],
+      "detail": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=false | startNewGame=false | confirmCorrupt=false\nFROZEN: reason=PENDING_RECOVERY_REQUIRED | floor=1 | backupRev=none\nRECOVERY DRIFT: CONCURRENT_RECOVERY_STATE_CHANGED — re-verify preview before confirming.\nLastCmd: START_FISHING seq=4 ok=false NOT_RUNNING\nLastErr: NOT_RUNNING (COMMAND_GATE_BLOCKED:RECOVERING:FROZEN)"
+    }
+  },
+  {
+    "id": "W11 DELETED route from Reports",
+    "status": "FAIL",
+    "observed": {
+      "route": "reports",
+      "layout": {
+        "visibleWidth": 390,
+        "visibleHeight": 844,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.542,
+        "safeInsets": {
+          "top": 47,
+          "bottom": 34,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 47,
+          "width": 720,
+          "height": 1408
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "headerText": "FE-001 Shell [PRODUCTION_REAL] | Route: reports",
+      "statusText": "runState=DELETED | rev=10 | persistence=DELETED | updates=4",
+      "detailText": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=false | startNewGame=true | confirmCorrupt=false\nRECOVERY DRIFT: CONCURRENT_RECOVERY_STATE_CHANGED — re-verify preview before confirming.\nLastCmd: START_FISHING seq=4 ok=false NOT_RUNNING\nLastErr: NOT_RUNNING (COMMAND_GATE_BLOCKED:RECOVERING:FROZEN)",
+      "noticeText": "Notices: none",
+      "startFishingEnabled": false,
+      "confirmCorruptEnabled": false,
+      "startNewGameEnabled": true,
+      "destroyed": false
+    }
+  },
+  {
+    "id": "W12 double new game sends once",
+    "status": "PASS",
+    "observed": 1
+  },
+  {
+    "id": "W13 DELETED retry presents available action",
+    "status": "FAIL",
+    "observed": {
+      "a": {
+        "x": 198.055,
+        "y": 225.9708333333333
+      },
+      "z": {
+        "x": 368.11666666666673,
+        "y": 253.46583333333342
+      },
+      "center": {
+        "x": 283.08583333333337,
+        "y": 239.71833333333336
+      },
+      "interactable": true,
+      "label": "Start New Game [LOCKED]"
+    }
+  },
+  {
+    "id": "W14 initializing route from Reports",
+    "status": "FAIL",
+    "observed": {
+      "route": "reports",
+      "layout": {
+        "visibleWidth": 390,
+        "visibleHeight": 844,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.542,
+        "safeInsets": {
+          "top": 47,
+          "bottom": 34,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 47,
+          "width": 720,
+          "height": 1408
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "headerText": "FE-001 Shell [PRODUCTION_REAL] | Route: reports",
+      "statusText": "runState=INITIALIZING | rev=10 | persistence=INITIALIZING | updates=5",
+      "detailText": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=false | startNewGame=false | confirmCorrupt=false\nRECOVERY DRIFT: CONCURRENT_RECOVERY_STATE_CHANGED — re-verify preview before confirming.\nLastCmd: START_FISHING seq=4 ok=false NOT_RUNNING\nLastErr: BUSY ()",
+      "noticeText": "Notices: none",
+      "startFishingEnabled": false,
+      "confirmCorruptEnabled": false,
+      "startNewGameEnabled": false,
+      "destroyed": false
+    }
+  },
+  {
+    "id": "W15 narrow asymmetric safe rectangle contains entire toolbar",
+    "status": "FAIL",
+    "observed": {
+      "start": {
+        "a": {
+          "x": 17.955555555555556,
+          "y": 94.74666666666661
+        },
+        "z": {
+          "x": 157.49333333333334,
+          "y": 117.30666666666667
+        },
+        "center": {
+          "x": 87.72444444444444,
+          "y": 106.02666666666664
+        },
+        "interactable": true,
+        "label": "Start Fishing (CMD)"
+      },
+      "reports": {
+        "a": {
+          "x": 162.50666666666666,
+          "y": 94.74666666666661
+        },
+        "z": {
+          "x": 302.0444444444445,
+          "y": 117.30666666666667
+        },
+        "center": {
+          "x": 232.27555555555557,
+          "y": 106.02666666666664
+        },
+        "interactable": true,
+        "label": "Offline Reports (0)"
+      },
+      "layout": {
+        "visibleWidth": 320,
+        "visibleHeight": 568,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.347,
+        "safeInsets": {
+          "top": 35,
+          "bottom": 20,
+          "left": 70,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 70,
+          "y": 35,
+          "width": 720,
+          "height": 1478
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": false,
+        "bannerVisible": true
+      }
+    }
+  },
+  {
+    "id": "W16 automatic viewport resize refreshes mounted shell",
+    "status": "FAIL",
+    "observed": {
+      "visibleWidth": 320,
+      "visibleHeight": 568,
+      "designWidth": 720,
+      "designHeight": 1280,
+      "orientation": "PORTRAIT",
+      "scale": 0.347,
+      "safeInsets": {
+        "top": 35,
+        "bottom": 20,
+        "left": 70,
+        "right": 0
+      },
+      "contentRect": {
+        "x": 70,
+        "y": 35,
+        "width": 720,
+        "height": 1478
+      },
+      "minActionButtonHeight": 48,
+      "buttonsReachable": false,
+      "bannerVisible": true
+    }
+  },
+  {
+    "id": "W17 explicit landscape layout accepts pointer",
+    "status": "PASS",
+    "observed": {
+      "landscape": {
+        "start": {
+          "a": {
+            "x": 322.00655737704915,
+            "y": 61.773442622950824
+          },
+          "z": {
+            "x": 420.2354098360655,
+            "y": 77.65475409836068
+          },
+          "center": {
+            "x": 371.1209836065573,
+            "y": 69.71409836065573
+          },
+          "interactable": true,
+          "label": "Start Fishing (CMD)"
+        },
+        "reports": {
+          "a": {
+            "x": 423.76459016393443,
+            "y": 61.773442622950824
+          },
+          "z": {
+            "x": 521.9934426229509,
+            "y": 77.65475409836068
+          },
+          "center": {
+            "x": 472.87901639344267,
+            "y": 69.71409836065573
+          },
+          "interactable": true,
+          "label": "Offline Reports (0)"
+        },
+        "confirm": {
+          "a": {
+            "x": 322.00655737704915,
+            "y": 81.77213114754102
+          },
+          "z": {
+            "x": 420.2354098360655,
+            "y": 97.65344262295082
+          },
+          "center": {
+            "x": 371.1209836065573,
+            "y": 89.71278688524586
+          },
+          "interactable": true,
+          "label": "Confirm Corrupt [N/A]"
+        },
+        "layout": {
+          "visibleWidth": 844,
+          "visibleHeight": 390,
+          "designWidth": 1280,
+          "designHeight": 720,
+          "orientation": "LANDSCAPE",
+          "scale": 0.512,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 21,
+            "left": 44,
+            "right": 44
+          },
+          "contentRect": {
+            "x": 44,
+            "y": 0,
+            "width": 1477,
+            "height": 721
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        }
+      },
+      "n0": 3,
+      "n1": 4
+    }
+  },
+  {
+    "id": "W18 platform visibility events reach injected API",
+    "status": "FAIL",
+    "observed": {
+      "witness": [
+        "HIDE",
+        "SHOW"
+      ],
+      "forwarded": []
+    }
+  },
+  {
+    "id": "W19 destroying mounted node detaches its view",
+    "status": "FAIL",
+    "observed": {
+      "beforeDestroy": {
+        "label": "FE-001 Shell [PRODUCTION_REAL] | Route: reports",
+        "subs": 1
+      },
+      "afterDestroy": {
+        "valid": false,
+        "viewDisposed": false,
+        "before": "",
+        "after": "runState=ERROR | rev=10 | persistence=FROZEN | updates=7",
+        "errors": 0,
+        "subs": 1
+      }
+    }
+  },
+  {
+    "id": "W20 explicit teardown / recreate / compiled iteration",
+    "status": "PASS",
+    "observed": {
+      "rootValid": true,
+      "route": "home",
+      "subscriptions": 1,
+      "currentDetails": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=true | startNewGame=false | confirmCorrupt=false\nPlayer: Lv.1 | Gold=100 | Phase=IDLE\nRECOVERY DRIFT: CONCURRENT_RECOVERY_STATE_CHANGED — re-verify preview before confirming.\nLastCmd: START_FISHING seq=4 ok=false NOT_RUNNING\nLastErr: BUSY ()",
+      "after": 0
+    }
+  },
+  {
+    "id": "W21 READY without preview clears current reconfirm instruction",
+    "status": "FAIL",
+    "observed": "Viewport: 390x844 (PORTRAIT, scale=0.542)\nSafeInsets: T=47 B=34 L=0 R=0\nGates: cmd=true | startNewGame=false | confirmCorrupt=false\nPlayer: Lv.1 | Gold=100 | Phase=IDLE\nRECOVERY DRIFT: CONCURRENT_RECOVERY_STATE_CHANGED — re-verify preview before confirming.\nLastCmd: START_FISHING seq=4 ok=false NOT_RUNNING\nLastErr: BUSY ()"
+  }
+]

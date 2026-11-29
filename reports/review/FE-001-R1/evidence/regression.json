@@ -1,0 +1,80 @@
+[
+  {
+    "name": "ci",
+    "command": "npm ci --ignore-scripts --no-audit --no-fund",
+    "exit": 0,
+    "seconds": 1.25
+  },
+  {
+    "name": "contracts-build",
+    "command": "npm run build:contracts",
+    "exit": 0,
+    "seconds": 1.12
+  },
+  {
+    "name": "contracts",
+    "command": "npm run verify:contracts",
+    "exit": 0,
+    "seconds": 8.38
+  },
+  {
+    "name": "cocos-core",
+    "command": "npm run build:cocos",
+    "exit": 0,
+    "seconds": 1.94
+  },
+  {
+    "name": "fe-node",
+    "command": "node tests/frontend/fe-001/run-fe001-tests.mjs",
+    "exit": 0,
+    "seconds": 1.41
+  },
+  {
+    "name": "web-build",
+    "command": "npm --prefix apps/game-client run build:web",
+    "exit": 0,
+    "seconds": 42.47
+  },
+  {
+    "name": "client-types",
+    "command": "npm --prefix apps/game-client run typecheck",
+    "exit": 0,
+    "seconds": 1.86
+  },
+  {
+    "name": "fe-web",
+    "command": "node tests/frontend/fe-001/verify-fe001-web.mjs --out-dir=reports/review/FE-001-R1/evidence/fe-web",
+    "exit": 0,
+    "seconds": 4.03
+  },
+  {
+    "name": "s0-node",
+    "command": "npm --prefix apps/game-client run test:frontend",
+    "exit": 0,
+    "seconds": 38.06
+  },
+  {
+    "name": "s0-web",
+    "command": "node tests/frontend/fe-000/verify-web-build.mjs --out-dir=reports/review/FE-001-R1/evidence/s0-web",
+    "exit": 0,
+    "seconds": 90.89
+  },
+  {
+    "name": "wechat-build",
+    "command": "npm --prefix apps/game-client run build:wechat",
+    "exit": 0,
+    "seconds": 24.56
+  },
+  {
+    "name": "wechat",
+    "command": "npm --prefix apps/game-client run verify:wechat",
+    "exit": 0,
+    "seconds": 0.45
+  },
+  {
+    "name": "backend",
+    "command": "npm run verify",
+    "exit": 0,
+    "seconds": 5.69
+  }
+]

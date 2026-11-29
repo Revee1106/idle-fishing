@@ -1,0 +1,415 @@
+✖ N01 pending command must not share seq (3.9265ms)
+✖ N02 pending command must not share seq (0.447ms)
+✖ N03 old successful reply must preserve newest read projection (1.5939ms)
+✔ N04 failure/new user intent reads fresh metadata without replay or asset delta (0.5916ms)
+✔ N05 fixed revision state matrix and independent persistence gates (0.5508ms)
+✖ N06 pending initialize should hold new business intent (0.3933ms)
+✖ N07 explicit old credential with no confirmable preview is blocked locally (0.5787ms)
+✖ N08 explicit credential in RUNNING/READY is blocked locally (0.3642ms)
+✔ N09 unchanged applicable preview, repeated click, drift response, no automatic reconfirm (0.3689ms)
+✖ N10 explicit stale credential after refreshed preview is rejected before send (0.4908ms)
+✔ N11 new game single flight, forbidden states and successful projection (0.4998ms)
+✖ N12 retryable new game refusal in DELETED restores rendered entry state (0.244ms)
+✖ N13 pending new game holds commands across pre-reply publication (0.2646ms)
+✔ N14 lifecycle cleanup across command, initialize, new game and recovery (0.3963ms)
+✔ N15 notices, repeated report reads, listener isolation and unsubscribe (0.5589ms)
+✔ N16 unbound production shell / invalid Mock opt-in (0.3244ms)
+✖ N17 disposed page context stays disposed after navigating back to same page ID (0.5686ms)
+✖ N18 current command metadata is BACKGROUND while delivery to UI is pending (0.2346ms)
+✖ N19 current ReadApi has left DELETED before next UI notification (0.2223ms)
+✖ N20 incompatible freeze reason does not authorize corrupt confirmation (0.3136ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 7
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.7433
+
+✖ failing tests:
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:16:56
+✖ N01 pending command must not share seq (3.9265ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        command: {
+          type: 'START_FISHING'
+        },
+  ...
+      },
+  +   {
+  +     command: {
+  +       type: 'START_FISHING'
+  +     },
+  +     expectedRevision: '10',
+  +     seq: '4'
+  +   }
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:18:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { seq: '4', expectedRevision: '10', command: [Object] }, { seq: '4', expectedRevision: '10', command: [Object] } ],
+    expected: [ { seq: '4', expectedRevision: '10', command: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:16:56
+✖ N02 pending command must not share seq (0.447ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        command: {
+          type: 'START_FISHING'
+        },
+  ...
+      },
+  +   {
+  +     command: {
+  +       type: 'STOP_FISHING'
+  +     },
+  +     expectedRevision: '10',
+  +     seq: '4'
+  +   }
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:18:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { seq: '4', expectedRevision: '10', command: [Object] }, { seq: '4', expectedRevision: '10', command: [Object] } ],
+    expected: [ { seq: '4', expectedRevision: '10', command: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:20:1
+✖ N03 old successful reply must preserve newest read projection (1.5939ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '11',
+      '12',
+  -   '12'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:26:34)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '11', '12' ],
+    expected: [ '12', '12' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:49:1
+✖ N06 pending initialize should hold new business intent (0.3933ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'initialize',
+  +   'dispatch'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:53:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'initialize', 'dispatch' ],
+    expected: [ 'initialize' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:55:1
+✖ N07 explicit old credential with no confirmable preview is blocked locally (0.5787ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       confirmation: {
+  +         binding: {
+  +           domain: 'idle_fishing_formal',
+  +           expectedCorruptMarkerSha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +           expectedSlotsSnapshotSha256: 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  +           expectedValidRevision: '5',
+  +           identity: {
+  +             epoch: 'review-a',
+  +             generation: '1'
+  +           }
+  +         },
+  +         token: 'test-token-a'
+  +       },
+  +       mode: 'CONFIRM_CORRUPT_MARKER'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:58:64)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:60:1
+✖ N08 explicit credential in RUNNING/READY is blocked locally (0.3642ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       confirmation: {
+  +         binding: {
+  +           domain: 'idle_fishing_formal',
+  +           expectedCorruptMarkerSha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +           expectedSlotsSnapshotSha256: 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  +           expectedValidRevision: '5',
+  +           identity: {
+  +             epoch: 'review-a',
+  +             generation: '1'
+  +           }
+  +         },
+  +         token: 'test-token-a'
+  +       },
+  +       mode: 'CONFIRM_CORRUPT_MARKER'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:61:98)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:71:1
+✖ N10 explicit stale credential after refreshed preview is rejected before send (0.4908ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       confirmation: {
+  +         binding: {
+  +           domain: 'idle_fishing_formal',
+  +           expectedCorruptMarkerSha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +           expectedSlotsSnapshotSha256: 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  +           expectedValidRevision: '5',
+  +           identity: {
+  +             epoch: 'review-a',
+  +             generation: '1'
+  +           }
+  +         },
+  +         token: 'test-token-a'
+  +       },
+  +       mode: 'CONFIRM_CORRUPT_MARKER'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:74:63)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:89:1
+✖ N12 retryable new game refusal in DELETED restores rendered entry state (0.244ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      false,
+  +   false
+  -   true
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:92:32)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ false, false ],
+    expected: [ false, true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:94:1
+✖ N13 pending new game holds commands across pre-reply publication (0.2646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'startNewGame',
+  +   'dispatch'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:97:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'startNewGame', 'dispatch' ],
+    expected: [ 'startNewGame' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:127:1
+✖ N17 disposed page context stays disposed after navigating back to same page ID (0.5686ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   false,
+  +   0
+  -   true,
+  -   1
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:132:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ false, 0 ],
+    expected: [ true, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:134:1
+✖ N18 current command metadata is BACKGROUND while delivery to UI is pending (0.2346ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       command: {
+  +         type: 'START_FISHING'
+  +       },
+  +       expectedRevision: '10',
+  +       seq: '4'
+  +     },
+  +     method: 'dispatch'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:136:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'dispatch', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:138:1
+✖ N19 current ReadApi has left DELETED before next UI notification (0.2223ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: undefined,
+  +     method: 'startNewGame'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:141:33)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'startNewGame', arg: undefined } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\review\FE-001-R1\evidence\node-review.mjs:143:1
+✖ N20 incompatible freeze reason does not authorize corrupt confirmation (0.3136ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       confirmation: {
+  +         binding: {
+  +           domain: 'idle_fishing_formal',
+  +           expectedCorruptMarkerSha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +           expectedSlotsSnapshotSha256: 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  +           expectedValidRevision: '5',
+  +           identity: {
+  +             epoch: 'review-a',
+  +             generation: '1'
+  +           }
+  +         },
+  +         token: 'test-token-a'
+  +       },
+  +       mode: 'CONFIRM_CORRUPT_MARKER'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-review-r1/reports/review/FE-001-R1/evidence/node-review.mjs:146:49)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

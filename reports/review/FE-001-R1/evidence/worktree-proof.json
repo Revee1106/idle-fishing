@@ -1,0 +1,38 @@
+{
+  "head": "b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208",
+  "tracked": 467,
+  "rawBlobMismatches": [],
+  "gitDiffTracking": "",
+  "status": "?? reports/review/",
+  "addedTextCredentialScanMatches": [],
+  "bundles": {
+    "web-mobile": {
+      "path": "apps/game-client/build/web-mobile/assets/main/index.js",
+      "sha256": "36127df40d4db9657d9154b2df7c802d68627cf3c8a4e2d8b47fd895182a29c6",
+      "bytes": 204993,
+      "modules": {
+        "FormalAppEntry": true,
+        "FormalShellView": true,
+        "FormalAppController": true,
+        "ShellNavigation": true,
+        "ViewportSafeArea": true,
+        "MockApplicationApi": true,
+        "BootEntry": true
+      }
+    },
+    "wechatgame": {
+      "path": "apps/game-client/build/wechatgame/assets/main/index.js",
+      "sha256": "36127df40d4db9657d9154b2df7c802d68627cf3c8a4e2d8b47fd895182a29c6",
+      "bytes": 204993,
+      "modules": {
+        "FormalAppEntry": true,
+        "FormalShellView": true,
+        "FormalAppController": true,
+        "ShellNavigation": true,
+        "ViewportSafeArea": true,
+        "MockApplicationApi": true,
+        "BootEntry": true
+      }
+    }
+  }
+}

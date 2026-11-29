@@ -1,0 +1,17 @@
+[
+  {
+    "command": [
+      "node",
+      "--test",
+      "reports/review/FE-001-R1/evidence/node-review.mjs"
+    ],
+    "exit": 1
+  },
+  {
+    "command": [
+      "node",
+      "reports/review/FE-001-R1/evidence/chrome-review.mjs"
+    ],
+    "exit": 1
+  }
+]
