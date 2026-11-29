@@ -1,0 +1,40 @@
+
+> idle-fishing@0.1.0 verify:contracts
+> npm run typecheck:contracts && npm run build:contracts && npm run typecheck:contracts:consumers && npm run test:be001
+
+
+> idle-fishing@0.1.0 typecheck:contracts
+> npm run typecheck -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:contracts:consumers
+> tsc -p tests/backend/be-001/tsconfig.node-consumer.json && tsc -p tests/backend/be-001/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 test:be001
+> node --test "tests/backend/be-001/**/*.test.ts"
+
+✔ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (5.1807ms)
+✔ CONTRACT-A2 contract package has no runtime or platform dependency (1.5034ms)
+✔ CONTRACT-A3 package metadata exposes one sealed type entry (1.1803ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.1859
+ExitCode: 0

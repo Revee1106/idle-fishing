@@ -1,0 +1,773 @@
+/**
+ * FE-001 Formal Application Framework & Contract Integration Automated Test Suite.
+ *
+ * Covers:
+ * - Work Package A: ShellRouter (register/enter/back/replace/reenter/paired cleanup/destroy)
+ *   and ViewportSafeArea (narrow portrait, mobile notched portrait, landscape, scale bounds)
+ * - Contract & Mock Isolation: import-type-only consumption of @idle-fishing/contracts,
+ *   zero copied contract definitions, production entry zero mock imports & fail-closed unbound state
+ * - CMD-T20 / Command feedback: pre-initial-commit gate, formal dispatch/CommandReply,
+ *   BUSY, STALE_REVISION refresh without optimistic assets, SAVE_UNCERTAIN freeze
+ * - APP-T01..T04: business-revision-unchanged updates, online BAIT_REWARD_OVERFLOW + commit gate,
+ *   offline report baitOverflow summary + checkpoint idempotency, unsubscribe/error-isolation/destroy
+ * - SAVE-T13..T14: controlled corrupt-marker preview & bound confirmation,
+ *   CONCURRENT_RECOVERY_STATE_CHANGED re-preview, unconfirmable preview refusal
+ * - CMD-T22..T24 & SAVE-T15: DELETED -> startNewGame happy path, concurrent/active duplicate guard,
+ *   forbid freeze bypass, mid-creation interrupt recovery
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import type {
+  CommandReply,
+  ControlledCorruptMarkerRecoveryConfirmation,
+  Result,
+  StartNewGameReply,
+} from '@idle-fishing/contracts';
+import { createProductionAppShell } from '../../../apps/game-client/assets/scripts/app/FormalAppEntry';
+import { ShellRouter } from '../../../apps/game-client/assets/scripts/app/ShellNavigation';
+import { computeViewportSafeAreaLayout } from '../../../apps/game-client/assets/scripts/app/ViewportSafeArea';
+import {
+  createExplicitDevMockShell,
+  createMockCorruptMarkerPreview,
+  createSampleOfflineReport,
+} from '../../../apps/game-client/assets/scripts/testing/MockApplicationApi';
+
+const REPO_ROOT = process.cwd();
+
+describe('FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea', () => {
+  it('FE001-NAV-01: register, navigate, back, replace, idempotent re-entry, paired cleanups & destroy', () => {
+    const router = new ShellRouter();
+    const events: string[] = [];
+    let homeCleanups = 0;
+    let reportsCleanups = 0;
+
+    router.register({
+      id: 'home',
+      onEnter: (ctx) => {
+        events.push('enter:home');
+        ctx.trackCleanup(() => {
+          homeCleanups += 1;
+          events.push('cleanup:home');
+        });
+      },
+      onReenter: () => events.push('reenter:home'),
+      onExit: () => events.push('exit:home'),
+      onDestroy: () => events.push('destroy:home'),
+    });
+    router.register({
+      id: 'reports',
+      onEnter: (ctx) => {
+        events.push('enter:reports');
+        ctx.trackCleanup(() => {
+          reportsCleanups += 1;
+          events.push('cleanup:reports');
+        });
+      },
+      onExit: () => events.push('exit:reports'),
+      onDestroy: () => events.push('destroy:reports'),
+    });
+    router.register({
+      id: 'recovery',
+      onEnter: () => events.push('enter:recovery'),
+      onDestroy: () => events.push('destroy:recovery'),
+    });
+
+    assert.equal(router.navigate('home'), true);
+    assert.equal(router.getCurrentId(), 'home');
+    // Re-entering current page must NOT double-mount or run exit cleanup
+    assert.equal(router.navigate('home'), true);
+    assert.equal(homeCleanups, 0);
+    assert.deepEqual(router.getStack(), ['home']);
+
+    // Navigate forward -> home cleans up once
+    assert.equal(router.navigate('reports'), true);
+    assert.equal(homeCleanups, 1);
+    assert.deepEqual(router.getStack(), ['home', 'reports']);
+
+    // Back -> reports cleans up, home re-mounts
+    assert.equal(router.back(), true);
+    assert.equal(reportsCleanups, 1);
+    assert.equal(router.getCurrentId(), 'home');
+
+    // Replace -> replaces top without growing stack
+    assert.equal(router.replace('recovery'), true);
+    assert.equal(homeCleanups, 2);
+    assert.deepEqual(router.getStack(), ['recovery']);
+
+    // Destroy tears down all pages and blocks late navigation
+    router.destroy();
+    assert.equal(router.isDisposed(), true);
+    assert.equal(router.navigate('home'), false);
+    assert.ok(events.includes('reenter:home'));
+    assert.ok(events.includes('destroy:home'));
+    assert.ok(events.includes('destroy:reports'));
+    assert.ok(events.includes('destroy:recovery'));
+  });
+
+  it('FE001-VP-01: narrow portrait, notched mobile portrait, and landscape safe-area layouts stay reachable', () => {
+    const narrow = computeViewportSafeAreaLayout({ visibleWidth: 320, visibleHeight: 568 }, { top: 20, bottom: 16 });
+    assert.equal(narrow.orientation, 'PORTRAIT');
+    assert.equal(narrow.buttonsReachable, true);
+    assert.equal(narrow.bannerVisible, true);
+    assert.equal(narrow.safeInsets.top, 20);
+
+    const notchedPortrait = computeViewportSafeAreaLayout(
+      { visibleWidth: 390, visibleHeight: 844 },
+      { top: 47, bottom: 34, left: 0, right: 0 }
+    );
+    assert.equal(notchedPortrait.orientation, 'PORTRAIT');
+    assert.equal(notchedPortrait.buttonsReachable, true);
+    assert.equal(notchedPortrait.bannerVisible, true);
+    assert.equal(notchedPortrait.contentRect.y, 47);
+
+    const landscape = computeViewportSafeAreaLayout(
+      { visibleWidth: 844, visibleHeight: 390 },
+      { top: 0, bottom: 21, left: 44, right: 44 }
+    );
+    assert.equal(landscape.orientation, 'LANDSCAPE');
+    assert.equal(landscape.buttonsReachable, true);
+    assert.equal(landscape.bannerVisible, true);
+    assert.equal(landscape.contentRect.x, 44);
+  });
+});
+
+describe('FE-001 Contract Hygiene & Production vs Mock Isolation', () => {
+  it('FE001-CONTRACT-01: FE-001 scripts consume @idle-fishing/contracts strictly via import type with zero mock leaks in production entry', () => {
+    const prodFiles = [
+      'apps/game-client/assets/scripts/app/FormalAppController.ts',
+      'apps/game-client/assets/scripts/app/FormalAppEntry.ts',
+      'apps/game-client/assets/scripts/ui/FormalShellView.ts',
+      'apps/game-client/assets/scripts/bootstrap/BootEntry.ts',
+    ];
+    for (const rel of prodFiles) {
+      const src = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
+      const codeOnly = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+      assert.equal(
+        /(?:import|from|require)\s*[\s\S]{0,80}(?:MockApplicationApi|assets\/scripts\/testing|\.\.\/testing\/)/.test(
+          codeOnly
+        ),
+        false,
+        `Production file ${rel} must NEVER import testing Mock`
+      );
+      if (codeOnly.includes('@idle-fishing/contracts')) {
+        assert.equal(
+          /import\s+(?!type\b)[^;]*['"]@idle-fishing\/contracts['"]/.test(codeOnly),
+          false,
+          `${rel} must consume @idle-fishing/contracts strictly via import type`
+        );
+      }
+      // Ensure FE did not duplicate core contract type definitions locally
+      assert.equal(
+        /export\s+(?:interface|type)\s+(?:ApplicationApi|ReadApi|ApplicationUpdate|CorruptMarkerRecoveryPreview|ControlledCorruptMarkerRecoveryConfirmation|StartNewGameReply|GameState|CommandReply)\b/.test(
+          codeOnly
+        ),
+        false,
+        `${rel} must NOT duplicate contract types`
+      );
+    }
+  });
+
+  it('FE001-ISOLATION-01: production entry stays PRODUCTION_UNBOUND without silent mock fallback', async () => {
+    const prod = createProductionAppShell(null);
+    assert.equal(prod.bindingMode, 'PRODUCTION_UNBOUND');
+    assert.equal(prod.controller.getState().bound, false);
+    assert.equal(prod.controller.getState().canDispatchBusinessCommands, false);
+    assert.equal(prod.controller.getState().canStartNewGame, false);
+
+    const initRes = await prod.controller.initialize();
+    assert.equal(initRes.ok, false);
+    if (!initRes.ok) {
+      assert.equal(initRes.error.code, 'NOT_RUNNING');
+    }
+
+    const cmdRes = await prod.controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(cmdRes.ok, false);
+    const newGameRes = await prod.controller.startNewGame();
+    assert.equal(newGameRes.ok, false);
+
+    assert.throws(() => {
+      createExplicitDevMockShell({ explicitDevMock: false as unknown as true });
+    });
+
+    prod.controller.destroy();
+    prod.router.destroy();
+  });
+});
+
+describe('FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20)', () => {
+  it('CMD-T20: blocks business commands before initial save confirmation, then dispatches with seq & expectedRevision', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+
+    // Before initialize() completes (INITIALIZING), business commands must be blocked without invoking backend dispatch
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+    const blocked = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(blocked.ok, false);
+    if (!blocked.ok) {
+      assert.equal(blocked.error.code, 'NOT_RUNNING');
+    }
+    assert.equal(mock.calls.filter((c) => c.method === 'dispatch').length, 0);
+
+    // Initialize -> RUNNING + READY
+    const initRes = await controller.initialize();
+    assert.equal(initRes.ok, true);
+    assert.equal(controller.getState().runState, 'RUNNING');
+    assert.equal(controller.getState().persistence.status, 'READY');
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    // Dispatch START_FISHING -> verifies exact seq=1, expectedRevision='0'
+    const startRes = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(startRes.ok, true);
+    const dispatchCalls = mock.calls.filter((c) => c.method === 'dispatch');
+    assert.equal(dispatchCalls.length, 1);
+    assert.deepEqual(dispatchCalls[0].arg, {
+      seq: '1',
+      expectedRevision: '0',
+      command: { type: 'START_FISHING' },
+    });
+    assert.equal(controller.getState().revision, '1');
+    assert.equal(controller.getState().fishing?.enabled, true);
+
+    controller.destroy();
+  });
+
+  it('FE001-CMD-FEEDBACK-01: handles CommandReply baitOverflow, BUSY, STALE_REVISION refresh, and SAVE_UNCERTAIN without optimistic assets', async () => {
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: { initialGold: '500' },
+    });
+    await controller.initialize();
+
+    // 1. Success CommandReply carrying baitOverflow & notice
+    mock.setNextDispatchHandler(async () => ({
+      ok: true,
+      data: {
+        changed: true,
+        revision: '1',
+        goldDelta: '0',
+        fishIds: [],
+        objectIds: ['reward:1'],
+        notices: ['BAIT_REWARD_OVERFLOW', 'ACHIEVEMENT_DONE'],
+        baitOverflow: [{ code: 'BAIT_REWARD_OVERFLOW', baitId: 'bait.worm', granted: '1', overflow: '4' }],
+      },
+    }));
+    const okRes = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(okRes.ok, true);
+    const cmdNotices = controller.getState().notices.filter((n) => n.source === 'COMMAND_REPLY');
+    assert.equal(cmdNotices.some((n) => n.kind === 'BAIT_OVERFLOW' && n.baitId === 'bait.worm' && n.overflow === '4'), true);
+    assert.equal(cmdNotices.some((n) => n.kind === 'INFO' && n.code === 'ACHIEVEMENT_DONE'), true);
+
+    // 2. BUSY error -> gold unchanged, retryable=true
+    mock.setNextDispatchHandler(async () => ({
+      ok: false,
+      error: { code: 'BUSY', detail: 'QUEUE_BUSY', retryable: true },
+    }));
+    const busyRes = await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.equal(busyRes.ok, false);
+    assert.equal(controller.getState().lastCommand?.errorCode, 'BUSY');
+    assert.equal(controller.getState().lastCommand?.retryable, true);
+    assert.equal(controller.getState().player?.gold, '500');
+
+    // 3. STALE_REVISION -> refreshes projection from ReadApi without optimistic mutation
+    mock.setNextDispatchHandler(async () => ({
+      ok: false,
+      error: { code: 'STALE_REVISION', detail: 'OUTDATED', retryable: true },
+    }));
+    const staleRes = await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.equal(staleRes.ok, false);
+    assert.equal(controller.getState().lastCommand?.errorCode, 'STALE_REVISION');
+    assert.equal(controller.getState().player?.gold, '500');
+
+    // 4. SAVE_UNCERTAIN -> persistence transitions to FROZEN and business commands lock immediately
+    mock.setNextDispatchHandler(async () => {
+      mock.setPersistenceAndRunState(
+        'RECOVERING',
+        { status: 'FROZEN', reason: 'PENDING_RECOVERY_REQUIRED', confirmedFloor: '1' },
+        ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+      );
+      return { ok: false, error: { code: 'SAVE_UNCERTAIN', detail: 'IO_AMBIGUOUS', retryable: false } };
+    });
+    const uncRes = await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.equal(uncRes.ok, false);
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+    assert.equal(controller.getState().recommendedRoute, 'recovery');
+
+    controller.destroy();
+  });
+});
+
+describe('FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04)', () => {
+  it('APP-T01: refreshes runState & persistence when business revision stays strictly unchanged (never forged)', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    const observed: { runState: string; persistence: string; revision: string; reasons: readonly string[] }[] = [];
+    controller.subscribe((s) => {
+      observed.push({
+        runState: s.runState,
+        persistence: s.persistence.status,
+        revision: s.revision,
+        reasons: s.lastUpdateReasons,
+      });
+    });
+
+    await controller.initialize();
+    assert.equal(controller.getState().revision, '0');
+    assert.equal(controller.getState().runState, 'RUNNING');
+    assert.ok(observed.some((o) => o.runState === 'OFFLINE_SETTLING' && o.revision === '0'));
+
+    // RUNNING -> BACKGROUND -> RUNNING (revision stays '0')
+    await mock.onHide();
+    assert.equal(controller.getState().runState, 'BACKGROUND');
+    assert.equal(controller.getState().revision, '0');
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+
+    await mock.onShow();
+    assert.equal(controller.getState().runState, 'RUNNING');
+    assert.equal(controller.getState().revision, '0');
+
+    // READY -> FROZEN -> READY (revision stays '0')
+    mock.setPersistenceAndRunState(
+      'RECOVERING',
+      { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' },
+      ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+    );
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+    assert.equal(controller.getState().revision, '0');
+
+    mock.setPersistenceAndRunState(
+      'RUNNING',
+      { status: 'READY', identity: { generation: '1', epoch: 'epoch.mock.1' }, revision: '1' },
+      ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+    );
+    assert.equal(controller.getState().persistence.status, 'READY');
+    assert.equal(controller.getState().revision, '0');
+
+    // READY -> DELETED (revision stays '0')
+    const delChallenge = await mock.requestDelete();
+    assert.equal(delChallenge.ok, true);
+    if (delChallenge.ok) {
+      await mock.confirmDelete(delChallenge.data.token);
+    }
+    assert.equal(controller.getState().runState, 'DELETED');
+    assert.equal(controller.getState().persistence.status, 'DELETED');
+    assert.equal(controller.getState().revision, '0');
+    assert.equal(controller.getState().recommendedRoute, 'deleted');
+
+    controller.destroy();
+  });
+
+  it('APP-T02: delivers online BAIT_REWARD_OVERFLOW only after commit succeeds; UI consumption never re-grants rewards', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    await controller.initialize();
+
+    // Commit fails/uncertain -> MUST NOT publish formal success notice
+    mock.simulateOnlineBaitOverflow('bait.premium', '1', '3', false);
+    assert.equal(controller.getState().notices.length, 0);
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+    assert.equal(mock.getRewardGrantCount(), 0);
+
+    // Recover & simulate committed online BAIT_REWARD_OVERFLOW
+    await controller.recoverStandard();
+    mock.simulateOnlineBaitOverflow('bait.worm', '1', '4', true);
+    assert.equal(mock.getRewardGrantCount(), 1);
+    assert.equal(controller.getState().notices.length, 1);
+    const notice = controller.getState().notices[0];
+    assert.equal(notice.source, 'SUBSCRIPTION');
+    assert.equal(notice.kind, 'BAIT_OVERFLOW');
+    assert.equal(notice.code, 'BAIT_REWARD_OVERFLOW');
+    assert.equal(notice.baitId, 'bait.worm');
+    assert.equal(notice.granted, '1');
+    assert.equal(notice.overflow, '4');
+
+    // Dismissing notice in UI must NEVER re-trigger backend dispatch or reward grant
+    const dispatchBefore = mock.calls.filter((c) => c.method === 'dispatch').length;
+    controller.dismissNotice(notice.id);
+    assert.equal(controller.getState().notices.length, 0);
+    assert.equal(mock.calls.filter((c) => c.method === 'dispatch').length, dispatchBefore);
+    assert.equal(mock.getRewardGrantCount(), 1);
+
+    controller.destroy();
+  });
+
+  it('APP-T03: projects OfflineReport.acc.baitOverflow summary without double-counting across checkpoint recovery refreshes', async () => {
+    const rep = createSampleOfflineReport('epoch.mock.1:report:1', {
+      'bait.worm': { granted: '2', overflow: '5' },
+      'bait.shrimp': { granted: '0', overflow: '3' },
+    });
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: { initialReports: [rep] },
+    });
+
+    await controller.initialize();
+    const summary1 = controller.getState().offlineOverflowSummary;
+    assert.equal(summary1.length, 2);
+    // Stable UTF-16 key sort: bait.shrimp before bait.worm
+    assert.deepEqual(summary1[0], {
+      reportId: 'epoch.mock.1:report:1',
+      baitId: 'bait.shrimp',
+      granted: '0',
+      overflow: '3',
+      adClaimed: false,
+    });
+    assert.deepEqual(summary1[1], {
+      reportId: 'epoch.mock.1:report:1',
+      baitId: 'bait.worm',
+      granted: '2',
+      overflow: '5',
+      adClaimed: false,
+    });
+
+    // Simulate checkpoint recovery / repeated ReadApi refresh -> overflow summary stays identical (zero double-counting)
+    mock.setPersistenceAndRunState(
+      'RUNNING',
+      { status: 'READY', identity: { generation: '1', epoch: 'epoch.mock.1' }, revision: '2' },
+      ['PERSISTENCE_CHANGED']
+    );
+    assert.deepEqual(controller.getState().offlineOverflowSummary, summary1);
+
+    controller.destroy();
+  });
+
+  it('APP-T04: enforces idempotent unsubscribe, listener exception isolation, destroy cleanup & late async callback protection', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    let siblingCalls = 0;
+
+    const unsubBad = controller.subscribe(() => {
+      throw new Error('view-listener-fault');
+    });
+    const unsubGood = controller.subscribe(() => {
+      siblingCalls += 1;
+    });
+
+    await controller.initialize();
+    assert.ok(siblingCalls > 0);
+    assert.ok(controller.getListenerErrorCount() > 0);
+
+    // Repeated unsubscribe is idempotent
+    unsubBad();
+    unsubBad();
+    unsubGood();
+    unsubGood();
+
+    // Queue an in-flight async dispatch, then destroy BEFORE it resolves
+    let resolveLate!: (v: Result<CommandReply>) => void;
+    const latePromise = new Promise<Result<CommandReply>>((r) => {
+      resolveLate = r;
+    });
+    mock.setNextDispatchHandler(() => latePromise);
+
+    let postDestroyNotified = false;
+    controller.subscribe(() => {
+      if (controller.isDestroyed()) {
+        postDestroyNotified = true;
+      }
+    });
+
+    const inflight = controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(mock.getSubscriberCount(), 1);
+    controller.destroy();
+    assert.equal(mock.getSubscriberCount(), 0);
+    assert.equal(controller.isDestroyed(), true);
+
+    // Late resolution arrives AFTER destroy -> must be ignored cleanly
+    resolveLate({
+      ok: true,
+      data: { changed: true, revision: '99', goldDelta: '100', fishIds: [], objectIds: [], notices: ['LATE'] },
+    });
+    const res = await inflight;
+    assert.equal(res.ok, false);
+    assert.equal(postDestroyNotified, false);
+    assert.equal(controller.getState().revision, '0');
+    assert.equal(controller.getState().notices.length, 0);
+  });
+});
+
+describe('FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14)', () => {
+  it('SAVE-T13: preview -> bound ControlledCorruptMarkerRecoveryConfirmation -> RECOVERED_VALID; token replay rejected', async () => {
+    const preview = createMockCorruptMarkerPreview({
+      domain: 'idle_fishing_formal',
+      generation: '1',
+      epoch: 'epoch.mock.1',
+      markerSha256: 'sha256-corrupt-marker-v1',
+      validRevision: '5',
+      slotsSnapshotSha256: 'sha256-slots-v5',
+      token: 'confirm-token-1',
+    });
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: {
+        initialRunState: 'RECOVERING',
+        initialPersistence: {
+          status: 'FROZEN',
+          reason: 'TX_STATE_CORRUPT',
+          confirmedFloor: '5',
+          backupRevision: '5',
+          corruptMarkerPreview: preview,
+        },
+      },
+    });
+
+    await controller.initialize();
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+    assert.equal(controller.getState().canConfirmCorruptMarker, true);
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+    assert.equal(controller.getState().corruptMarkerPreview?.canConfirmRecovery, true);
+
+    const savedConfirmation: ControlledCorruptMarkerRecoveryConfirmation =
+      preview.canConfirmRecovery ? preview.confirmation : (null as never);
+
+    const rec = await controller.confirmCorruptMarkerRecovery();
+    assert.equal(rec.outcome, 'RECOVERED_VALID');
+    assert.equal(controller.getState().persistence.status, 'READY');
+    assert.equal(controller.getState().runState, 'RUNNING');
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    // Verify exact bound confirmation payload was sent to ApplicationApi.recoverSave
+    const recoverCalls = mock.calls.filter((c) => c.method === 'recoverSave');
+    assert.equal(recoverCalls.length, 1);
+    assert.deepEqual(recoverCalls[0].arg, {
+      mode: 'CONFIRM_CORRUPT_MARKER',
+      confirmation: savedConfirmation,
+    });
+
+    // Replaying the consumed confirmation token directly against ApplicationApi must fail with CONCURRENT_RECOVERY_STATE_CHANGED
+    const replay = await mock.recoverSave({
+      mode: 'CONFIRM_CORRUPT_MARKER',
+      confirmation: savedConfirmation,
+    });
+    assert.equal(replay.outcome, 'FAILED');
+    if (replay.outcome === 'FAILED') {
+      assert.equal(replay.reason, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+    }
+
+    controller.destroy();
+  });
+
+  it('SAVE-T14: concurrent state drift returns CONCURRENT_RECOVERY_STATE_CHANGED, refreshes preview & refuses old confirmation', async () => {
+    const preview1 = createMockCorruptMarkerPreview({
+      markerSha256: 'sha256-corrupt-marker-v1',
+      validRevision: '5',
+      slotsSnapshotSha256: 'sha256-slots-v5',
+      token: 'confirm-token-1',
+    });
+    const preview2 = createMockCorruptMarkerPreview({
+      markerSha256: 'sha256-corrupt-marker-v1',
+      validRevision: '6',
+      slotsSnapshotSha256: 'sha256-slots-v6-different-valid-save',
+      token: 'confirm-token-2',
+    });
+
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    await controller.initialize();
+    mock.installCorruptMarkerFreeze(preview1, '5');
+    assert.equal(controller.getState().canConfirmCorruptMarker, true);
+
+    // Another tab/process replaces save slots with a DIFFERENT valid save (rev 6) BEFORE user clicks confirm!
+    mock.simulateConcurrentCorruptMarkerDrift(preview2);
+
+    const driftRes = await controller.confirmCorruptMarkerRecovery();
+    assert.equal(driftRes.outcome, 'FAILED');
+    if (driftRes.outcome === 'FAILED') {
+      assert.equal(driftRes.reason, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+    }
+    // Must stay FROZEN, forbid writes, set requiresReconfirmation=true, and show refreshed rev=6 preview
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+    assert.equal(controller.getState().lastRecovery?.requiresReconfirmation, true);
+    assert.equal(controller.getState().corruptMarkerPreview?.verifiedRevision, '6');
+
+    // Only after user inspects the refreshed preview2 and explicitly confirms AGAIN can recovery succeed
+    const secondConfirm = await controller.confirmCorruptMarkerRecovery();
+    assert.equal(secondConfirm.outcome, 'RECOVERED_VALID');
+    assert.equal(controller.getState().persistence.status, 'READY');
+    assert.equal(controller.getState().runState, 'RUNNING');
+
+    // Also verify unconfirmable preview (canConfirmRecovery=false) refuses confirmation cleanly
+    const unconfirmable = createMockCorruptMarkerPreview({
+      markerSha256: 'sha256-bad',
+      validRevision: '6',
+      slotsSnapshotSha256: 'sha256-none',
+      token: 'unused',
+      canConfirm: false,
+    });
+    mock.installCorruptMarkerFreeze(unconfirmable, '6');
+    assert.equal(controller.getState().canConfirmCorruptMarker, false);
+    const refused = await controller.confirmCorruptMarkerRecovery();
+    assert.equal(refused.outcome, 'FAILED');
+    if (refused.outcome === 'FAILED') {
+      assert.equal(refused.reason, 'CORRUPT_MARKER_NO_VALID_SAVE');
+    }
+
+    controller.destroy();
+  });
+});
+
+describe('FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15)', () => {
+  it('CMD-T22: initialize() on DELETED stays DELETED; startNewGame() creates one new epoch and enters RUNNING', async () => {
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: {
+        initialRunState: 'DELETED',
+        initialPersistence: { status: 'DELETED' },
+      },
+    });
+
+    const initRes = await controller.initialize();
+    assert.equal(initRes.ok, true);
+    if (initRes.ok) {
+      assert.equal(initRes.data.state, 'DELETED');
+    }
+    assert.equal(controller.getState().runState, 'DELETED');
+    assert.equal(controller.getState().persistence.status, 'DELETED');
+    assert.equal(controller.getState().canStartNewGame, true);
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+    assert.equal(mock.getCreatedEpochs().length, 0);
+
+    const newRes = await controller.startNewGame();
+    assert.equal(newRes.ok, true);
+    if (newRes.ok) {
+      assert.equal(newRes.data.state, 'RUNNING');
+      assert.equal(newRes.data.physicalRevision, '1');
+      assert.equal(newRes.data.revision, '0');
+    }
+    assert.equal(mock.getCreatedEpochs().length, 1);
+    assert.equal(controller.getState().runState, 'RUNNING');
+    assert.equal(controller.getState().persistence.status, 'READY');
+    assert.equal(controller.getState().canStartNewGame, false);
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    controller.destroy();
+  });
+
+  it('CMD-T23: concurrent duplicate startNewGame and calling startNewGame after RUNNING never create multiple epochs', async () => {
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: {
+        initialRunState: 'DELETED',
+        initialPersistence: { status: 'DELETED' },
+      },
+    });
+    await controller.initialize();
+
+    let releaseFirst!: (v: Result<StartNewGameReply>) => void;
+    const firstGate = new Promise<Result<StartNewGameReply>>((r) => {
+      releaseFirst = r;
+    });
+    mock.setNextStartNewGameHandler(async () => {
+      const res = await firstGate;
+      if (res.ok) {
+        mock.setPersistenceAndRunState(
+          'RUNNING',
+          { status: 'READY', identity: res.data.identity, revision: res.data.physicalRevision },
+          ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+        );
+      }
+      return res;
+    });
+
+    const p1 = controller.startNewGame();
+    // Concurrent second click while first is in-flight -> BUSY immediately without invoking backend twice
+    const p2 = await controller.startNewGame();
+    assert.equal(p2.ok, false);
+    if (!p2.ok) {
+      assert.equal(p2.error.code, 'BUSY');
+    }
+
+    releaseFirst({
+      ok: true,
+      data: {
+        state: 'RUNNING',
+        identity: { generation: '2', epoch: 'epoch.mock.2' },
+        revision: '0',
+        physicalRevision: '1',
+      },
+    });
+    const r1 = await p1;
+    assert.equal(r1.ok, true);
+
+    // Calling startNewGame again after RUNNING -> NO_CHANGE, backend startNewGame call count remains 1
+    const r3 = await controller.startNewGame();
+    assert.equal(r3.ok, false);
+    if (!r3.ok) {
+      assert.equal(r3.error.code, 'NO_CHANGE');
+    }
+    assert.equal(mock.calls.filter((c) => c.method === 'startNewGame').length, 1);
+
+    controller.destroy();
+  });
+
+  it('CMD-T24: forbids startNewGame from bypassing FROZEN, revision regression, INITIAL_COMMIT_STATE_UNAVAILABLE, or INITIALIZING', async () => {
+    const freezeReasons = [
+      'IO_UNAVAILABLE',
+      'REVISION_REGRESSION_PENDING_RECOVERY',
+      'INITIAL_COMMIT_STATE_UNAVAILABLE',
+      'TX_STATE_CORRUPT',
+    ] as const;
+
+    for (const reason of freezeReasons) {
+      const { controller, mock } = createExplicitDevMockShell({
+        explicitDevMock: true,
+        scenario: {
+          initialRunState: 'RECOVERING',
+          initialPersistence: { status: 'FROZEN', reason, confirmedFloor: '2' },
+        },
+      });
+      await controller.initialize();
+      assert.equal(controller.getState().canStartNewGame, false);
+      const res = await controller.startNewGame();
+      assert.equal(res.ok, false);
+      if (!res.ok) {
+        assert.equal(res.error.code, 'SAVE_IO');
+      }
+      assert.equal(mock.getCreatedEpochs().length, 0);
+      assert.equal(controller.getState().persistence.status, 'FROZEN');
+      controller.destroy();
+    }
+  });
+
+  it('SAVE-T15: startNewGame interrupted mid-creation transitions to FROZEN and refuses creating a third epoch', async () => {
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: {
+        initialRunState: 'DELETED',
+        initialPersistence: { status: 'DELETED' },
+      },
+    });
+    await controller.initialize();
+
+    mock.setNextStartNewGameHandler(async () => {
+      // Simulate interruption AFTER beginEpoch but BEFORE initial commit confirmation completes
+      mock.setPersistenceAndRunState(
+        'RECOVERING',
+        { status: 'FROZEN', reason: 'INITIAL_COMMIT_STATE_UNAVAILABLE', confirmedFloor: null },
+        ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+      );
+      return {
+        ok: false,
+        error: { code: 'SAVE_UNCERTAIN', detail: 'INITIAL_COMMIT_STATE_UNAVAILABLE', retryable: false },
+      };
+    });
+
+    const interrupted = await controller.startNewGame();
+    assert.equal(interrupted.ok, false);
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+    assert.equal(controller.getState().canStartNewGame, false);
+    assert.equal(controller.getState().recommendedRoute, 'recovery');
+
+    // Retrying startNewGame must be refused (no third epoch!)
+    const retryNew = await controller.startNewGame();
+    assert.equal(retryNew.ok, false);
+
+    // Standard recovery sees INITIAL_COMMIT_STATE_UNAVAILABLE and stays frozen without forging default save
+    const rec = await controller.recoverStandard();
+    assert.equal(rec.outcome, 'FAILED');
+    if (rec.outcome === 'FAILED') {
+      assert.equal(rec.reason, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+    }
+    assert.equal(controller.getState().persistence.status, 'FROZEN');
+
+    controller.destroy();
+  });
+});
