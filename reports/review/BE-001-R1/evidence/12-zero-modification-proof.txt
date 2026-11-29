@@ -1,0 +1,13 @@
+=== BE-001-R1 Candidate Source Zero-Modification Proof ===
+HEAD: 9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3
+git diff --stat (must be empty):
+<EMPTY - 0 tracked files modified>
+
+git status --short (only untracked reports/review/BE-001-R1/ allowed):
+?? reports/review/
+
+package.json SHA-256: 1d07677e737925142c15c8599d8720fda041bc42310f7cbd6e9d5e231dde108a
+package-lock.json SHA-256: f519cf7c3215070927fb0ccd2b8791c17383ea98ac6f89d151a496dfad4836ff
+docs/interfaces/contracts.ts SHA-256: 443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a
+packages/contracts/src/index.ts SHA-256: 443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a
+WP-B EVIDENCE_MANIFEST.sha256 re-check: ok=39 bad=0

@@ -1,0 +1,6 @@
+COMMAND: npm run typecheck:contracts:consumers
+EXIT_CODE: 0
+--- OUTPUT ---
+
+> idle-fishing@0.1.0 typecheck:contracts:consumers
+> tsc -p tests/backend/be-001/tsconfig.node-consumer.json && tsc -p tests/backend/be-001/tsconfig.cocos-consumer.json

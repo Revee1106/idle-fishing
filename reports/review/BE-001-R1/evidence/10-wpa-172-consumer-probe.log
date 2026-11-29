@@ -1,0 +1,21 @@
+COMMAND: node reports/review/BE-001-R1/evidence/10-wpa-172-consumer-probe.mjs
+EXIT_CODE: 0
+--- OUTPUT ---
+{
+  "status": "PASS",
+  "contractsSrcSha256": "443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a",
+  "contractsExportCount": 172,
+  "genericContractsCount": 4,
+  "genericContracts": [
+    "Dict",
+    "Result",
+    "Page",
+    "DeepReadonly"
+  ],
+  "runtimeExportKeys": [],
+  "nodeNext172StrictCompile": "PASS",
+  "bundler172StrictCompile": "PASS",
+  "negativeTypeAssertions": "PASS (4/4 @ts-expect-error verified)",
+  "forbiddenScanContractsSrc": [],
+  "forbiddenScanGameConfigSrc": []
+}

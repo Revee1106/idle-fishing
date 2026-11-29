@@ -1,0 +1,5 @@
+COMMAND: npm ci --ignore-scripts --no-audit --no-fund
+EXIT_CODE: 0
+--- OUTPUT ---
+
+added 6 packages in 922ms

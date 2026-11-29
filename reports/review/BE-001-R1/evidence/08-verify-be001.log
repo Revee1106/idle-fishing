@@ -1,0 +1,109 @@
+COMMAND: npm run verify:be001
+EXIT_CODE: 0
+--- OUTPUT ---
+
+> idle-fishing@0.1.0 verify:be001
+> npm run typecheck:contracts && npm run build:contracts && npm run typecheck:config && npm run build:config && npm run typecheck:contracts:consumers && npm run test:be001
+
+
+> idle-fishing@0.1.0 typecheck:contracts
+> npm run typecheck -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:config
+> npm run typecheck -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:contracts:consumers
+> tsc -p tests/backend/be-001/tsconfig.node-consumer.json && tsc -p tests/backend/be-001/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 test:be001
+> node --test "tests/backend/be-001/**/*.test.ts"
+
+✔ CFG-T11k inspect and validate share one pipeline and return identical issues (35.7383ms)
+✔ CFG-T11l warning-only packs return an immutable snapshot independent of the raw input (7.3798ms)
+✔ CFG-T11m multiple errors are reported deterministically in path/code order (6.035ms)
+✔ CFG-T11n failed validation never exposes a partial snapshot (4.0929ms)
+✔ CFG-T13a a complete pack covers the 22 sorted collections with matching hashes (47.5159ms)
+✔ CFG-T13b tampered collection content fails digest and content hash checks (5.9341ms)
+✔ CFG-T13c collection count and completeness are enforced (25.6583ms)
+✔ CFG-T13d manifest/config version, experiment and contentHash consistency are enforced (43.3021ms)
+✔ CFG-T13e unsupported feature flags are rejected (5.3531ms)
+✔ CFG-T14c object key order does not change the content hash; array order does (16.5199ms)
+✔ CFG-T14d JSON_TEXT and PARSED_PACK agree on the same pack (14.5241ms)
+✔ CFG-T11a unknown fields are rejected with JSON Pointer paths (12.9422ms)
+✔ CFG-T11b missing required fields are rejected without defaulting (4.0165ms)
+✔ CFG-T11c discriminated unions reject mixed variants and unknown tags (14.9412ms)
+✔ CFG-T11d non-canonical Nat, negative durations and unsafe numbers are rejected (7.8825ms)
+✔ CFG-T11e forbidden dictionary keys are rejected (2.5293ms)
+✔ CFG-T11f malformed raw input, JSON errors and invalid usage are reported (2.1974ms)
+✔ CFG-T14a duplicate keys in JSON_TEXT are rejected before object construction (3.6837ms)
+✔ CFG-T14b PARSED_PACK cannot detect keys lost before parsing (documented boundary) (8.2452ms)
+✔ CFG-T11g a complete valid experimental pack passes development usage (8.3117ms)
+✔ CFG-01 baseline fixture is a valid experimental configuration (34.4221ms)
+✔ CFG-T01a dictionary key must equal the object id (7.8054ms)
+✔ CFG-T01b missing references are reported with JSON Pointer paths (8.8998ms)
+✔ CFG-T01c normal rods cannot have luck; special rods cannot be sold in offers (7.7826ms)
+✔ CFG-T01d condition references are validated (3.6752ms)
+✔ CFG-T05a region unlock cycles are rejected (8.5195ms)
+✔ CFG-T05b reward conversion cycles are rejected (5.4386ms)
+✔ CFG-T05c condition depth and node budgets are enforced (4.3714ms)
+✔ CFG-T02 initial pond, free bait and catchability rules (18.2223ms)
+✔ CFG-T03 weight bands, references and normal color rules (22.4358ms)
+✔ CFG-T04 timing, triangle, curves and node ordering (17.7266ms)
+✔ CFG-T06 day phases, weather and environment events (11.9969ms)
+✔ CFG-T07 offers and warehouse/slot chains (15.6889ms)
+✔ CFG-T08 offline tiers, ad extension and bait supply limits (11.9207ms)
+✔ CFG-T09 reset economics and safe integer ranges (7.7021ms)
+✔ CFG-T10 aquarium space, tank upgrades, achievements and pity targets (18.3292ms)
+✔ CFG-T12c Nat levels compare numerically, not lexicographically (6.8403ms)
+✔ TOOL-01 SHA-256 matches published vectors and node:crypto (2.4665ms)
+✔ TOOL-02 canonical JSON sorts keys by UTF-16 and keeps array order (2.4068ms)
+✔ TOOL-03 UTF-8 byte lengths for ASCII, CJK and emoji (0.2507ms)
+✔ TOOL-04 strict JSON parser rejects duplicate keys before building objects (1.0319ms)
+✔ TOOL-05 ID, Nat and Signed guards reject non-canonical forms (0.354ms)
+✔ TOOL-06 issue sorting is stable by path then code; deepFreeze is recursive (0.8969ms)
+✔ CFG-T11h experiment packs are allowed for non-release usages and rejected for RELEASE (24.7352ms)
+✔ CFG-T11i formal packs pass every usage without an experiment warning (9.9948ms)
+✔ CFG-T12a VersionResolver matches the exact triple and never falls back (3.9765ms)
+✔ CFG-T12b the same version triple cannot map to different content (7.482ms)
+✔ CFG-T15a a RELEASE resolver refuses experimental packs including history (4.2288ms)
+✔ CFG-T15b legacy ruleset versions require an explicit exact mapping (9.927ms)
+✔ CFG-T15c business day timezone is fixed to UTC+8 (480) (4.6314ms)
+✔ CFG-T11j unknown schema versions are rejected and never resolved (4.0798ms)
+✔ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (4.7563ms)
+✔ CONTRACT-A2 contract package has no runtime or platform dependency (2.215ms)
+✔ CONTRACT-A3 package metadata exposes one sealed type entry (1.0622ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 892.0847

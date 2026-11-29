@@ -1,0 +1,102 @@
+=== BE-001-R1 Candidate Identity & Integrity Verification ===
+Workspace: E:\idle-fishing-be001-review-r1
+Node: v24.20.0
+npm: 11.4.2
+Git: git version 2.50.1.windows.1
+core.autocrlf: false
+core.longpaths: true
+
+--- Remote Refs (git ls-remote) ---
+9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3	refs/heads/candidate/be-001
+250f377f9df3ce8d1a4312f097268a51f61965ec	refs/heads/handoff/be-001-contracts
+94a306f2f1e1a4a8ae4d6b6e881a1c62dba44f26	refs/heads/main
+0cee67a236da2cef0ef40e3307954fb72e0b9695	refs/tags/baseline/v0.3-contract
+94a306f2f1e1a4a8ae4d6b6e881a1c62dba44f26	refs/tags/baseline/v0.3-contract^{}
+
+--- HEAD & Parent ---
+HEAD: 9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3
+HEAD^: 250f377f9df3ce8d1a4312f097268a51f61965ec
+HEAD^^: 94a306f2f1e1a4a8ae4d6b6e881a1c62dba44f26
+Parent count: 1
+
+--- Diff WP-B (250f377f..9b5f81a0) ---
+WP-B changed item count: 39
+M	package-lock.json
+M	package.json
+D	packages/game-config/.gitkeep
+A	packages/game-config/package.json
+A	packages/game-config/src/canonical.ts
+A	packages/game-config/src/config-api.ts
+A	packages/game-config/src/index.ts
+A	packages/game-config/src/manifest.ts
+A	packages/game-config/src/schema.ts
+A	packages/game-config/src/semantics.ts
+A	packages/game-config/src/sha256.ts
+A	packages/game-config/src/strict-json.ts
+A	packages/game-config/src/util.ts
+A	packages/game-config/src/version-resolver.ts
+A	packages/game-config/tsconfig.json
+A	reports/backend/BE-001/work-package-b/ACCEPTANCE_CHECKLIST.md
+A	reports/backend/BE-001/work-package-b/BE-001-ACCEPTANCE-SUMMARY.md
+A	reports/backend/BE-001/work-package-b/CONFIG_RULE_MAPPING.md
+A	reports/backend/BE-001/work-package-b/EVIDENCE_MANIFEST.sha256
+A	reports/backend/BE-001/work-package-b/IMPLEMENTATION_REPORT.md
+A	reports/backend/BE-001/work-package-b/ISSUE_REPORT.md
+A	reports/backend/BE-001/work-package-b/TEST_REPORT.md
+A	reports/backend/BE-001/work-package-b/evidence/01-install.txt
+A	reports/backend/BE-001/work-package-b/evidence/02-typecheck-contracts.txt
+A	reports/backend/BE-001/work-package-b/evidence/03-typecheck-config.txt
+A	reports/backend/BE-001/work-package-b/evidence/04-build-config.txt
+A	reports/backend/BE-001/work-package-b/evidence/05-typecheck-consumers.txt
+A	reports/backend/BE-001/work-package-b/evidence/06-test-be001.txt
+A	reports/backend/BE-001/work-package-b/evidence/07-verify-be001.txt
+A	reports/backend/BE-001/work-package-b/evidence/08-verify-s0.txt
+A	reports/backend/BE-001/work-package-b/evidence/09-contract-identity.txt
+A	tests/backend/be-001/config-api.test.ts
+A	tests/backend/be-001/config-fixtures.ts
+A	tests/backend/be-001/config-manifest.test.ts
+A	tests/backend/be-001/config-schema.test.ts
+A	tests/backend/be-001/config-semantics.test.ts
+A	tests/backend/be-001/config-tools.test.ts
+A	tests/backend/be-001/config-usage-version.test.ts
+M	tsconfig.test.json
+
+--- Diff WP-A (94a306f2..250f377f) ---
+WP-A changed item count: 25
+M	package-lock.json
+M	package.json
+D	packages/contracts/.gitkeep
+A	packages/contracts/README.md
+A	packages/contracts/package.json
+A	packages/contracts/src/index.ts
+A	packages/contracts/tsconfig.json
+A	reports/backend/BE-001/ACCEPTANCE_CHECKLIST.md
+A	reports/backend/BE-001/CONTRACT_MAPPING.md
+A	reports/backend/BE-001/EVIDENCE_MANIFEST.sha256
+A	reports/backend/BE-001/IMPLEMENTATION_REPORT.md
+A	reports/backend/BE-001/ISSUE_REPORT.md
+A	reports/backend/BE-001/TEST_REPORT.md
+A	reports/backend/BE-001/evidence/verify-01-install.txt
+A	reports/backend/BE-001/evidence/verify-02-typecheck-contracts.txt
+A	reports/backend/BE-001/evidence/verify-03-build-contracts.txt
+A	reports/backend/BE-001/evidence/verify-04-typecheck-consumers.txt
+A	reports/backend/BE-001/evidence/verify-05-test-be001.txt
+A	reports/backend/BE-001/evidence/verify-06-verify-s0.txt
+A	reports/backend/BE-001/evidence/verify-07-contract-hash.txt
+A	tests/backend/be-001/contracts-consumer.mts
+A	tests/backend/be-001/contracts-mapping.test.ts
+A	tests/backend/be-001/tsconfig.cocos-consumer.json
+A	tests/backend/be-001/tsconfig.node-consumer.json
+M	tsconfig.test.json
+
+--- Forbidden Path Diffs (94a306f2..9b5f81a0) ---
+Forbidden paths changed count: 0
+packages/contracts/ changed in WP-B: 0
+
+--- Contracts Byte & SHA-256 Identity ---
+docs/interfaces/contracts.ts SHA-256: 443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a
+packages/contracts/src/index.ts SHA-256: 443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a
+Exact match: True
+package.json pre-ci SHA-256: 1d07677e737925142c15c8599d8720fda041bc42310f7cbd6e9d5e231dde108a
+package-lock.json pre-ci SHA-256: f519cf7c3215070927fb0ccd2b8791c17383ea98ac6f89d151a496dfad4836ff
+WP-B EVIDENCE_MANIFEST.sha256 SHA-256: 2815e6d5c9cddabaf79cb9884557ee14f090da5922d7818e1e294c89579341db
