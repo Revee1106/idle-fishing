@@ -7,16 +7,20 @@
   "type": "module",
   "workspaces": [
     "packages/game-core",
-    "packages/contracts"
+    "packages/contracts",
+    "packages/game-config"
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.test.json",
     "typecheck:cocos": "tsc -p tsconfig.cocos-consumer.json",
     "typecheck:contracts": "npm run typecheck -w @idle-fishing/contracts",
     "build:contracts": "npm run build -w @idle-fishing/contracts",
+    "typecheck:config": "npm run typecheck -w @idle-fishing/game-config",
+    "build:config": "npm run build -w @idle-fishing/game-config",
     "typecheck:contracts:consumers": "tsc -p tests/backend/be-001/tsconfig.node-consumer.json && tsc -p tests/backend/be-001/tsconfig.cocos-consumer.json",
     "test:be001": "node --test \"tests/backend/be-001/**/*.test.ts\"",
     "verify:contracts": "npm run typecheck:contracts && npm run build:contracts && npm run typecheck:contracts:consumers && npm run test:be001",
+    "verify:be001": "npm run typecheck:contracts && npm run build:contracts && npm run typecheck:config && npm run build:config && npm run typecheck:contracts:consumers && npm run test:be001",
     "build": "npm run build -w @idle-fishing/game-core",
     "build:cocos": "npm run build && npm run build:cocos -w @idle-fishing/game-core",
     "test": "node --test \"tests/backend/be-000/**/*.test.ts\"",

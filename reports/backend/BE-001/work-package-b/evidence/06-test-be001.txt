@@ -1,0 +1,68 @@
+BE-001 B: be-001 tests
+
+> idle-fishing@0.1.0 test:be001
+> node --test "tests/backend/be-001/**/*.test.ts"
+
+✔ CFG-T11k inspect and validate share one pipeline and return identical issues (31.1198ms)
+✔ CFG-T11l warning-only packs return an immutable snapshot independent of the raw input (4.159ms)
+✔ CFG-T11m multiple errors are reported deterministically in path/code order (42.874ms)
+✔ CFG-T11n failed validation never exposes a partial snapshot (20.5864ms)
+✔ CFG-T13a a complete pack covers the 22 sorted collections with matching hashes (24.484ms)
+✔ CFG-T13b tampered collection content fails digest and content hash checks (5.0654ms)
+✔ CFG-T13c collection count and completeness are enforced (17.9376ms)
+✔ CFG-T13d manifest/config version, experiment and contentHash consistency are enforced (11.2018ms)
+✔ CFG-T13e unsupported feature flags are rejected (3.8954ms)
+✔ CFG-T14c object key order does not change the content hash; array order does (16.5739ms)
+✔ CFG-T14d JSON_TEXT and PARSED_PACK agree on the same pack (14.8668ms)
+✔ CFG-T11a unknown fields are rejected with JSON Pointer paths (14.0747ms)
+✔ CFG-T11b missing required fields are rejected without defaulting (3.5354ms)
+✔ CFG-T11c discriminated unions reject mixed variants and unknown tags (5.8946ms)
+✔ CFG-T11d non-canonical Nat, negative durations and unsafe numbers are rejected (25.8578ms)
+✔ CFG-T11e forbidden dictionary keys are rejected (6.335ms)
+✔ CFG-T11f malformed raw input, JSON errors and invalid usage are reported (2.2699ms)
+✔ CFG-T14a duplicate keys in JSON_TEXT are rejected before object construction (3.6811ms)
+✔ CFG-T14b PARSED_PACK cannot detect keys lost before parsing (documented boundary) (9.274ms)
+✔ CFG-T11g a complete valid experimental pack passes development usage (6.3101ms)
+✔ CFG-01 baseline fixture is a valid experimental configuration (21.8722ms)
+✔ CFG-T01a dictionary key must equal the object id (5.5762ms)
+✔ CFG-T01b missing references are reported with JSON Pointer paths (13.6458ms)
+✔ CFG-T01c normal rods cannot have luck; special rods cannot be sold in offers (14.54ms)
+✔ CFG-T01d condition references are validated (4.1021ms)
+✔ CFG-T05a region unlock cycles are rejected (8.0723ms)
+✔ CFG-T05b reward conversion cycles are rejected (4.1661ms)
+✔ CFG-T05c condition depth and node budgets are enforced (4.5544ms)
+✔ CFG-T02 initial pond, free bait and catchability rules (28.6505ms)
+✔ CFG-T03 weight bands, references and normal color rules (16.579ms)
+✔ CFG-T04 timing, triangle, curves and node ordering (19.5113ms)
+✔ CFG-T06 day phases, weather and environment events (13.6189ms)
+✔ CFG-T07 offers and warehouse/slot chains (14.444ms)
+✔ CFG-T08 offline tiers, ad extension and bait supply limits (12.0813ms)
+✔ CFG-T09 reset economics and safe integer ranges (8.0037ms)
+✔ CFG-T10 aquarium space, tank upgrades, achievements and pity targets (17.9028ms)
+✔ CFG-T12c Nat levels compare numerically, not lexicographically (5.7986ms)
+✔ TOOL-01 SHA-256 matches published vectors and node:crypto (2.6144ms)
+✔ TOOL-02 canonical JSON sorts keys by UTF-16 and keeps array order (1.3134ms)
+✔ TOOL-03 UTF-8 byte lengths for ASCII, CJK and emoji (0.3302ms)
+✔ TOOL-04 strict JSON parser rejects duplicate keys before building objects (1.6936ms)
+✔ TOOL-05 ID, Nat and Signed guards reject non-canonical forms (0.4514ms)
+✔ TOOL-06 issue sorting is stable by path then code; deepFreeze is recursive (0.974ms)
+✔ CFG-T11h experiment packs are allowed for non-release usages and rejected for RELEASE (24.7685ms)
+✔ CFG-T11i formal packs pass every usage without an experiment warning (9.6253ms)
+✔ CFG-T12a VersionResolver matches the exact triple and never falls back (3.5687ms)
+✔ CFG-T12b the same version triple cannot map to different content (7.6842ms)
+✔ CFG-T15a a RELEASE resolver refuses experimental packs including history (3.681ms)
+✔ CFG-T15b legacy ruleset versions require an explicit exact mapping (9.2976ms)
+✔ CFG-T15c business day timezone is fixed to UTC+8 (480) (4.64ms)
+✔ CFG-T11j unknown schema versions are rejected and never resolved (4.4727ms)
+✔ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (7.5515ms)
+✔ CONTRACT-A2 contract package has no runtime or platform dependency (2.3597ms)
+✔ CONTRACT-A3 package metadata exposes one sealed type entry (1.4001ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 974.0398
+EXIT=0
