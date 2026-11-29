@@ -314,6 +314,16 @@ export function makeConfig(options: ConfigFixtureOptions = {}): GameConfig {
         useCondition: all(),
         referenceGold: '10',
       },
+      'bait.reusable': {
+        id: 'bait.reusable',
+        nameKey: 'name.bait.reusable',
+        kind: 'REUSABLE',
+        attraction: 1,
+        speciesPreference: basePreferences(),
+        weightPreference: baseWeightPreference(),
+        useCondition: all(),
+        referenceGold: '0',
+      },
     },
     regions: {
       'region.pond': {

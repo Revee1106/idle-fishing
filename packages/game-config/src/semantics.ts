@@ -1,54 +1,55 @@
 /**
- * CFG01–CFG10 semantic validation (doc 16 §10.3, doc 20 CFG-T01–T15).
+ * CFG01–CFG10 semantic validation (doc 16 §10.3, doc 20 CFG-T01–T15),
+ * BE-001-REWORK-01.
  *
- * Only rules that can be proven statically are enforced here. Balance,
- * economy and real-ecology goals are S3 simulation gates and are explicitly
- * not claimed by this module.
+ * Only statically provable rules are enforced here; long-term economy and
+ * runtime simulation remain S3 / IF-002+ responsibilities.
  */
 import type {
   AchievementDef,
   BaitDef,
   Condition,
   ConfigIssue,
-  EventDef,
   GameConfig,
   PityDef,
-  RewardDef,
+  RodDef,
+  LineDef,
   ShopOffer,
   SpeciesDef,
   TankType,
 } from '@idle-fishing/contracts';
-import { compareUtf16, hasOwn, isNat, isPlainObject, makeIssue, natToBigInt, pointer } from './util.ts';
+import { hasOwn, isNat, isPlainObject, makeIssue, natToBigInt, pointer } from './util.ts';
 
 const GRADES = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'] as const;
-const RARITIES = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'] as const;
 const CONDITION_MAX_DEPTH = 32;
 const CONDITION_MAX_NODES = 1024;
 const INITIAL_ALLOWANCE_MS = 28_800_000;
 const MAX_ALLOWANCE_MS = 86_400_000;
 const QUOTA_TIMEZONE_UTC8 = 480;
+const EPS_2_53 = 2 ** -53;
 
 type Dict<T> = Record<string, T>;
 
+const base = (collection: string): string => pointer('/config', collection);
 const P = {
-  rods: (id: string) => pointer('/config', 'rods', id),
-  lines: (id: string) => pointer('/config', 'lines', id),
-  baits: (id: string) => pointer('/config', 'baits', id),
-  regions: (id: string) => pointer('/config', 'regions', id),
-  positions: (id: string) => pointer('/config', 'positions', id),
-  species: (id: string) => pointer('/config', 'species', id),
-  populations: (id: string) => pointer('/config', 'populations', id),
-  weather: (id: string) => pointer('/config', 'weather', id),
-  environment: (id: string) => pointer('/config', 'environment', id),
-  events: (id: string) => pointer('/config', 'events', id),
-  pity: (id: string) => pointer('/config', 'pity', id),
-  discoveries: (id: string) => pointer('/config', 'discoveries', id),
-  achievements: (id: string) => pointer('/config', 'achievements', id),
-  rewards: (id: string) => pointer('/config', 'rewards', id),
-  offers: (id: string) => pointer('/config', 'offers', id),
-  warehouse: (id: string) => pointer('/config', 'warehouse', id),
-  slots: (id: string) => pointer('/config', 'slots', id),
-  tanks: (id: string) => pointer('/config', 'tanks', id),
+  rods: (id: string) => pointer(base('rods'), id),
+  lines: (id: string) => pointer(base('lines'), id),
+  baits: (id: string) => pointer(base('baits'), id),
+  regions: (id: string) => pointer(base('regions'), id),
+  positions: (id: string) => pointer(base('positions'), id),
+  species: (id: string) => pointer(base('species'), id),
+  populations: (id: string) => pointer(base('populations'), id),
+  weather: (id: string) => pointer(base('weather'), id),
+  environment: (id: string) => pointer(base('environment'), id),
+  events: (id: string) => pointer(base('events'), id),
+  pity: (id: string) => pointer(base('pity'), id),
+  discoveries: (id: string) => pointer(base('discoveries'), id),
+  achievements: (id: string) => pointer(base('achievements'), id),
+  rewards: (id: string) => pointer(base('rewards'), id),
+  offers: (id: string) => pointer(base('offers'), id),
+  warehouse: (id: string) => pointer(base('warehouse'), id),
+  slots: (id: string) => pointer(base('slots'), id),
+  tanks: (id: string) => pointer(base('tanks'), id),
 };
 
 function natCmp(a: string, b: string): number {
@@ -61,15 +62,100 @@ function ids<T>(dict: Dict<T>): string[] {
   return Object.keys(dict);
 }
 
-function requireRef(issues: ConfigIssue[], dict: object, id: string, path: string, label: string): void {
-  if (!hasOwn(dict, id)) issues.push(makeIssue(path, 'REF_MISSING', `${label} ${JSON.stringify(id)} does not exist`));
+function requireRef(issues: ConfigIssue[], dict: object, refId: string, path: string, label: string): void {
+  if (!hasOwn(dict, refId)) issues.push(makeIssue(path, 'REF_MISSING', `${label} ${JSON.stringify(refId)} does not exist`));
 }
+
+function equipmentPools(config: GameConfig): Array<{ name: string; dict: object }> {
+  return [
+    { name: 'rods', dict: config.rods },
+    { name: 'lines', dict: config.lines },
+    { name: 'reusableBaits', dict: config.baits },
+  ];
+}
+
+/** Permanent equipment reference: rods, lines and REUSABLE baits. */
+function isEquipmentId(config: GameConfig, refId: string): boolean {
+  if (hasOwn(config.rods, refId) || hasOwn(config.lines, refId)) return true;
+  return hasOwn(config.baits, refId) && config.baits[refId]!.kind === 'REUSABLE';
+}
+
+function equipmentRefPath(collection: string, idValue: string): string {
+  return pointer(base(collection), idValue);
+}
+
+// ---------------------------------------------------------------------------
+// Conditions: scope matrix, budget, references
+// ---------------------------------------------------------------------------
 
 const CONDITION_TAGS: ReadonlySet<string> = new Set([
   'ALL', 'ANY', 'NOT', 'LEVEL', 'REGION_UNLOCKED', 'POSITION_DISCOVERED', 'DISCOVERY', 'EQUIPMENT_OWNED',
   'ACHIEVEMENT', 'SPECIES_COUNT', 'RECORD', 'STAT', 'ELIGIBLE_ATTEMPTS', 'CURRENT_REGION', 'CURRENT_POSITION',
   'CURRENT_BAIT', 'CURRENT_ROD', 'DAY_PHASE', 'WEATHER', 'OUTCOME', 'FISH_SPECIES', 'FISH_COLOR', 'FISH_WEIGHT',
 ]);
+
+type ConditionContext =
+  | 'REGION_UNLOCK'
+  | 'EQUIPMENT_USE'
+  | 'SHOP'
+  | 'TANK'
+  | 'POPULATION'
+  | 'ENVIRONMENT_EVENT'
+  | 'REPLACEMENT_EVENT'
+  | 'EXTRA_EVENT'
+  | 'ENCOUNTER_EVENT'
+  | 'PITY'
+  | 'DISCOVERY'
+  | 'ACHIEVEMENT';
+
+const GROUP_A = ['ALL', 'ANY', 'NOT'] as const;
+const GROUP_B = ['LEVEL', 'REGION_UNLOCKED', 'POSITION_DISCOVERED', 'DISCOVERY', 'EQUIPMENT_OWNED',
+  'ACHIEVEMENT', 'SPECIES_COUNT', 'RECORD', 'STAT'] as const;
+const GROUP_C = ['CURRENT_REGION', 'CURRENT_POSITION', 'CURRENT_BAIT', 'CURRENT_ROD', 'DAY_PHASE', 'WEATHER'] as const;
+const GROUP_C_ENV = ['CURRENT_REGION', 'DAY_PHASE', 'WEATHER'] as const;
+const GROUP_D = ['ELIGIBLE_ATTEMPTS'] as const;
+const GROUP_E_FISH = ['FISH_SPECIES', 'FISH_COLOR', 'FISH_WEIGHT'] as const;
+const GROUP_E_OUT = ['OUTCOME'] as const;
+const GROUP_E = [...GROUP_E_FISH, ...GROUP_E_OUT] as const;
+
+function allowedConditionTypes(context: ConditionContext, pityAllowsOutcome: boolean): ReadonlySet<string> {
+  const sets: string[] = [...GROUP_A];
+  const add = (...items: readonly string[]): void => {
+    for (const item of items) sets.push(item);
+  };
+  switch (context) {
+    case 'REGION_UNLOCK':
+    case 'EQUIPMENT_USE':
+    case 'SHOP':
+    case 'TANK':
+      add(...GROUP_B);
+      break;
+    case 'POPULATION':
+      add(...GROUP_B, ...GROUP_C);
+      break;
+    case 'ENVIRONMENT_EVENT':
+      add(...GROUP_C_ENV);
+      break;
+    case 'REPLACEMENT_EVENT':
+      add(...GROUP_B, ...GROUP_C, ...GROUP_D);
+      break;
+    case 'EXTRA_EVENT':
+      add(...GROUP_B, ...GROUP_C, ...GROUP_D, ...GROUP_E);
+      break;
+    case 'ENCOUNTER_EVENT':
+      add(...GROUP_B, ...GROUP_C, ...GROUP_E_FISH);
+      break;
+    case 'PITY':
+      add(...GROUP_B, ...GROUP_C, ...GROUP_D);
+      if (pityAllowsOutcome) add(...GROUP_E);
+      break;
+    case 'DISCOVERY':
+    case 'ACHIEVEMENT':
+      add(...GROUP_B, ...GROUP_C, ...GROUP_E);
+      break;
+  }
+  return new Set(sets);
+}
 
 function isConditionNode(value: unknown): value is Condition {
   return isPlainObject(value) && typeof value.type === 'string' && CONDITION_TAGS.has(value.type);
@@ -87,33 +173,25 @@ interface ConditionSets {
   dayPhaseIds: ReadonlySet<string>;
   weatherStateIds: ReadonlySet<string>;
   colorIds: ReadonlySet<string>;
-  equipmentIds: ReadonlySet<string>;
 }
 
 function collectConditionSets(config: GameConfig): ConditionSets {
   const dayPhaseIds = new Set(config.world.dayPhases.map((phase) => phase.id));
   const weatherStateIds = new Set<string>();
   for (const profile of Object.values(config.weather)) {
-    for (const key of Object.keys(profile.initial)) weatherStateIds.add(key);
-    for (const key of Object.keys(profile.transitions)) weatherStateIds.add(key);
-    for (const row of Object.values(profile.transitions)) for (const key of Object.keys(row)) weatherStateIds.add(key);
+    const states = new Set([...Object.keys(profile.initial), ...Object.keys(profile.transitions)]);
+    for (const row of Object.values(profile.transitions)) for (const target of Object.keys(row)) states.add(target);
+    for (const state of states) weatherStateIds.add(state);
   }
   const colorIds = new Set<string>();
   for (const species of Object.values(config.species)) for (const color of species.colors) colorIds.add(color.id);
-  const equipmentIds = new Set([...ids(config.rods), ...ids(config.lines), ...ids(config.baits)]);
-  return { dayPhaseIds, weatherStateIds, colorIds, equipmentIds };
+  return { dayPhaseIds, weatherStateIds, colorIds };
 }
 
-function checkConditionRefs(
-  node: Condition,
-  path: string,
-  config: GameConfig,
-  sets: ConditionSets,
-  issues: ConfigIssue[]
-): void {
+function checkConditionRefs(node: Condition, path: string, config: GameConfig, sets: ConditionSets, issues: ConfigIssue[]): void {
   const withId = (dict: object, label: string): void => {
-    const id = (node as { id?: unknown }).id;
-    if (typeof id === 'string') requireRef(issues, dict, id, pointer(path, 'id'), label);
+    const refId = (node as { id?: unknown }).id;
+    if (typeof refId === 'string') requireRef(issues, dict, refId, pointer(path, 'id'), label);
   };
   switch (node.type) {
     case 'REGION_UNLOCKED':
@@ -127,9 +205,13 @@ function checkConditionRefs(
     case 'DISCOVERY':
       withId(config.discoveries, 'discovery');
       break;
-    case 'EQUIPMENT_OWNED':
-      withId(Object.fromEntries([...sets.equipmentIds].map((id) => [id, true])), 'equipment');
+    case 'EQUIPMENT_OWNED': {
+      const refId = (node as { id?: unknown }).id;
+      if (typeof refId === 'string' && !isEquipmentId(config, refId)) {
+        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `equipment ${JSON.stringify(refId)} does not exist`));
+      }
       break;
+    }
     case 'ACHIEVEMENT':
       withId(config.achievements, 'achievement');
       break;
@@ -140,16 +222,16 @@ function checkConditionRefs(
       withId(config.rods, 'rod');
       break;
     case 'DAY_PHASE': {
-      const id = (node as { id?: unknown }).id;
-      if (typeof id === 'string' && !sets.dayPhaseIds.has(id)) {
-        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `day phase ${JSON.stringify(id)} does not exist`));
+      const refId = (node as { id?: unknown }).id;
+      if (typeof refId === 'string' && !sets.dayPhaseIds.has(refId)) {
+        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `day phase ${JSON.stringify(refId)} does not exist`));
       }
       break;
     }
     case 'WEATHER': {
-      const id = (node as { id?: unknown }).id;
-      if (typeof id === 'string' && !sets.weatherStateIds.has(id)) {
-        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `weather state ${JSON.stringify(id)} does not exist`));
+      const refId = (node as { id?: unknown }).id;
+      if (typeof refId === 'string' && !sets.weatherStateIds.has(refId)) {
+        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `weather state ${JSON.stringify(refId)} does not exist`));
       }
       break;
     }
@@ -159,9 +241,9 @@ function checkConditionRefs(
       break;
     }
     case 'RECORD': {
-      const n = node as { speciesId: string; regionId?: string };
-      requireRef(issues, config.species, n.speciesId, pointer(path, 'speciesId'), 'species');
-      if (n.regionId !== undefined) requireRef(issues, config.regions, n.regionId, pointer(path, 'regionId'), 'region');
+      const record = node as { speciesId: string; regionId?: string };
+      requireRef(issues, config.species, record.speciesId, pointer(path, 'speciesId'), 'species');
+      if (record.regionId !== undefined) requireRef(issues, config.regions, record.regionId, pointer(path, 'regionId'), 'region');
       break;
     }
     case 'ELIGIBLE_ATTEMPTS':
@@ -171,9 +253,9 @@ function checkConditionRefs(
       withId(config.species, 'species');
       break;
     case 'FISH_COLOR': {
-      const id = (node as { id?: unknown }).id;
-      if (typeof id === 'string' && !sets.colorIds.has(id)) {
-        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `color ${JSON.stringify(id)} does not exist`));
+      const refId = (node as { id?: unknown }).id;
+      if (typeof refId === 'string' && !sets.colorIds.has(refId)) {
+        issues.push(makeIssue(pointer(path, 'id'), 'REF_MISSING', `color ${JSON.stringify(refId)} does not exist`));
       }
       break;
     }
@@ -185,56 +267,159 @@ function checkConditionRefs(
 interface ConditionRoot {
   readonly root: Condition;
   readonly path: string;
+  readonly context: ConditionContext;
+  readonly pityId?: string;
+}
+
+function pityOutcomeAllowed(config: GameConfig, pityId: string): boolean {
+  let referenced = false;
+  for (const event of Object.values(config.events)) {
+    if (event.category === 'ENCOUNTER' || event.category === 'ENVIRONMENT') continue;
+    if (event.pityId !== pityId) continue;
+    referenced = true;
+    if (event.category === 'REPLACEMENT') return false;
+  }
+  return referenced;
 }
 
 function conditionRoots(config: GameConfig): ConditionRoot[] {
   const roots: ConditionRoot[] = [];
-  for (const [key, rod] of Object.entries(config.rods)) roots.push({ root: rod.useCondition, path: `${P.rods(key)}/useCondition` });
-  for (const [key, line] of Object.entries(config.lines)) roots.push({ root: line.useCondition, path: `${P.lines(key)}/useCondition` });
-  for (const [key, bait] of Object.entries(config.baits)) roots.push({ root: bait.useCondition, path: `${P.baits(key)}/useCondition` });
-  for (const [key, region] of Object.entries(config.regions)) roots.push({ root: region.unlockCondition, path: `${P.regions(key)}/unlockCondition` });
-  for (const [key, population] of Object.entries(config.populations)) roots.push({ root: population.eligibility, path: `${P.populations(key)}/eligibility` });
-  for (const [key, event] of Object.entries(config.events)) roots.push({ root: event.eligibility, path: `${P.events(key)}/eligibility` });
-  for (const [key, pity] of Object.entries(config.pity)) roots.push({ root: pity.eligible, path: `${P.pity(key)}/eligible` });
-  for (const [key, discovery] of Object.entries(config.discoveries)) roots.push({ root: discovery.condition, path: `${P.discoveries(key)}/condition` });
-  for (const [key, achievement] of Object.entries(config.achievements)) roots.push({ root: achievement.condition, path: `${P.achievements(key)}/condition` });
-  for (const [key, offer] of Object.entries(config.offers)) roots.push({ root: offer.condition, path: `${P.offers(key)}/condition` });
-  for (const [key, tank] of Object.entries(config.tanks)) roots.push({ root: tank.condition, path: `${P.tanks(key)}/condition` });
+  for (const [key, rod] of Object.entries(config.rods)) roots.push({ root: rod.useCondition, path: `${P.rods(key)}/useCondition`, context: 'EQUIPMENT_USE' });
+  for (const [key, line] of Object.entries(config.lines)) roots.push({ root: line.useCondition, path: `${P.lines(key)}/useCondition`, context: 'EQUIPMENT_USE' });
+  for (const [key, bait] of Object.entries(config.baits)) roots.push({ root: bait.useCondition, path: `${P.baits(key)}/useCondition`, context: 'EQUIPMENT_USE' });
+  for (const [key, region] of Object.entries(config.regions)) roots.push({ root: region.unlockCondition, path: `${P.regions(key)}/unlockCondition`, context: 'REGION_UNLOCK' });
+  for (const [key, population] of Object.entries(config.populations)) roots.push({ root: population.eligibility, path: `${P.populations(key)}/eligibility`, context: 'POPULATION' });
+  for (const [key, event] of Object.entries(config.events)) {
+    const context: ConditionContext =
+      event.category === 'ENVIRONMENT' ? 'ENVIRONMENT_EVENT'
+        : event.category === 'REPLACEMENT' ? 'REPLACEMENT_EVENT'
+          : event.category === 'ENCOUNTER' ? 'ENCOUNTER_EVENT' : 'EXTRA_EVENT';
+    roots.push({ root: event.eligibility, path: `${P.events(key)}/eligibility`, context });
+    if (event.category === 'ENVIRONMENT') {
+      event.modifiers.forEach((modifier, index) => {
+        if (modifier.channel === 'TEMP_POPULATION') {
+          roots.push({
+            root: modifier.population.eligibility,
+            path: `${P.events(key)}/modifiers/${index}/population/eligibility`,
+            context: 'POPULATION',
+          });
+        }
+      });
+    }
+  }
+  for (const [key, pity] of Object.entries(config.pity)) {
+    roots.push({ root: pity.eligible, path: `${P.pity(key)}/eligible`, context: 'PITY', pityId: key });
+  }
+  for (const [key, discovery] of Object.entries(config.discoveries)) roots.push({ root: discovery.condition, path: `${P.discoveries(key)}/condition`, context: 'DISCOVERY' });
+  for (const [key, achievement] of Object.entries(config.achievements)) roots.push({ root: achievement.condition, path: `${P.achievements(key)}/condition`, context: 'ACHIEVEMENT' });
+  for (const [key, offer] of Object.entries(config.offers)) roots.push({ root: offer.condition, path: `${P.offers(key)}/condition`, context: 'SHOP' });
+  for (const [key, tank] of Object.entries(config.tanks)) roots.push({ root: tank.condition, path: `${P.tanks(key)}/condition`, context: 'TANK' });
   return roots;
 }
 
-function checkConditionBudget(root: Condition, path: string, issues: ConfigIssue[]): void {
+interface ConditionUsageFlags {
+  usesCaptureContext: boolean;
+  usesOutcome: boolean;
+  usesCurrentContext: boolean;
+}
+
+function collectConditionUsage(node: Condition, flags: ConditionUsageFlags): void {
+  if (node.type === 'OUTCOME') flags.usesOutcome = true;
+  if (node.type === 'FISH_SPECIES' || node.type === 'FISH_COLOR' || node.type === 'FISH_WEIGHT') flags.usesCaptureContext = true;
+  if (node.type.startsWith('CURRENT_') || node.type === 'DAY_PHASE' || node.type === 'WEATHER') flags.usesCurrentContext = true;
+  for (const entry of conditionChildren(node)) if (isConditionNode(entry.child)) collectConditionUsage(entry.child, flags);
+}
+
+export interface ConditionContextRequirement {
+  readonly path: string;
+  readonly mount: 'DISCOVERY' | 'ACHIEVEMENT';
+  readonly usesCaptureContext: boolean;
+  readonly usesOutcome: boolean;
+  readonly usesCurrentContext: boolean;
+}
+
+/** Metadata for the future runtime evaluator (doc 16 / task D1). */
+export function collectConditionContextRequirements(config: GameConfig): ConditionContextRequirement[] {
+  const out: ConditionContextRequirement[] = [];
+  for (const [key, discovery] of Object.entries(config.discoveries)) {
+    const flags: ConditionUsageFlags = { usesCaptureContext: false, usesOutcome: false, usesCurrentContext: false };
+    collectConditionUsage(discovery.condition, flags);
+    if (flags.usesCaptureContext || flags.usesOutcome || flags.usesCurrentContext) {
+      out.push({ path: `${P.discoveries(key)}/condition`, mount: 'DISCOVERY', ...flags });
+    }
+  }
+  for (const [key, achievement] of Object.entries(config.achievements)) {
+    const flags: ConditionUsageFlags = { usesCaptureContext: false, usesOutcome: false, usesCurrentContext: false };
+    collectConditionUsage(achievement.condition, flags);
+    if (flags.usesCaptureContext || flags.usesOutcome || flags.usesCurrentContext) {
+      out.push({ path: `${P.achievements(key)}/condition`, mount: 'ACHIEVEMENT', ...flags });
+    }
+  }
+  return out;
+}
+
+function checkConditionTree(
+  root: Condition,
+  rootPath: string,
+  context: ConditionContext,
+  pityAllowsOutcome: boolean,
+  config: GameConfig,
+  sets: ConditionSets,
+  issues: ConfigIssue[]
+): void {
+  const allowed = allowedConditionTypes(context, pityAllowsOutcome);
   let nodes = 0;
   let maxDepth = 0;
-  const walk = (node: Condition, depth: number): void => {
+  const walk = (node: Condition, path: string, depth: number): void => {
     nodes += 1;
-    const effective = depth + 1;
-    if (effective > maxDepth) maxDepth = effective;
+    maxDepth = Math.max(maxDepth, depth + 1);
+    if (!allowed.has(node.type)) {
+      issues.push(makeIssue(path, 'CFG05_CONDITION_SCOPE', `condition type ${node.type} is not allowed in ${context} scope`));
+    }
+    checkConditionRefs(node, path, config, sets, issues);
     for (const entry of conditionChildren(node)) {
-      if (isConditionNode(entry.child)) walk(entry.child, effective);
+      if (!isConditionNode(entry.child)) continue;
+      const childPath = typeof entry.key === 'number' ? pointer(path, 'children', entry.key) : pointer(path, entry.key);
+      walk(entry.child, childPath, depth + 1);
     }
   };
-  walk(root, 0);
+  walk(root, rootPath, 0);
   if (maxDepth > CONDITION_MAX_DEPTH) {
-    issues.push(makeIssue(path, 'CFG05_CONDITION_DEPTH', `condition depth ${maxDepth} exceeds ${CONDITION_MAX_DEPTH}`));
+    issues.push(makeIssue(rootPath, 'CFG05_CONDITION_DEPTH', `condition depth ${maxDepth} exceeds ${CONDITION_MAX_DEPTH}`));
   }
   if (nodes > CONDITION_MAX_NODES) {
-    issues.push(makeIssue(path, 'CFG05_CONDITION_NODES', `condition node count ${nodes} exceeds ${CONDITION_MAX_NODES}`));
+    issues.push(makeIssue(rootPath, 'CFG05_CONDITION_NODES', `condition node count ${nodes} exceeds ${CONDITION_MAX_NODES}`));
   }
 }
+
+// ---------------------------------------------------------------------------
+// Cycles
+// ---------------------------------------------------------------------------
 
 function collectRegionEdges(config: GameConfig): Map<string, string[]> {
   const edges = new Map<string, string[]>();
   const collect = (node: Condition, out: string[]): void => {
     if (node.type === 'REGION_UNLOCKED') {
-      const id = (node as { id?: unknown }).id;
-      if (typeof id === 'string') out.push(id);
+      const refId = (node as { id?: unknown }).id;
+      if (typeof refId === 'string') out.push(refId);
     }
     for (const entry of conditionChildren(node)) if (isConditionNode(entry.child)) collect(entry.child, out);
   };
   for (const [key, region] of Object.entries(config.regions)) {
     const out: string[] = [];
     collect(region.unlockCondition, out);
+    edges.set(key, out);
+  }
+  return edges;
+}
+
+function collectRewardEdges(config: GameConfig): Map<string, string[]> {
+  const edges = new Map<string, string[]>();
+  for (const [key, reward] of Object.entries(config.rewards)) {
+    const out: string[] = [];
+    for (const item of reward.items) {
+      if (item.type === 'EQUIPMENT' && item.duplicateRewardId !== undefined) out.push(item.duplicateRewardId);
+    }
     edges.set(key, out);
   }
   return edges;
@@ -265,17 +450,9 @@ function findCycle(edges: Map<string, string[]>): string[] | null {
   return null;
 }
 
-function collectRewardEdges(config: GameConfig): Map<string, string[]> {
-  const edges = new Map<string, string[]>();
-  for (const [key, reward] of Object.entries(config.rewards)) {
-    const out: string[] = [];
-    for (const item of reward.items) {
-      if (item.type === 'EQUIPMENT' && item.duplicateRewardId !== undefined) out.push(item.duplicateRewardId);
-    }
-    edges.set(key, out);
-  }
-  return edges;
-}
+// ---------------------------------------------------------------------------
+// Shared ecological helpers
+// ---------------------------------------------------------------------------
 
 function baitPreference(bait: BaitDef, species: SpeciesDef, regionId: string): number {
   const pref = bait.speciesPreference;
@@ -286,7 +463,40 @@ function baitPreference(bait: BaitDef, species: SpeciesDef, regionId: string): n
   return pref.default;
 }
 
-function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: ConfigIssue[]): void {
+function gradePreference(bait: BaitDef, speciesId: string, grade: string): number {
+  const specific = bait.weightPreference.bySpeciesGrade[speciesId];
+  if (specific !== undefined && hasOwn(specific, grade)) {
+    const value = specific[grade as keyof typeof specific];
+    if (value !== undefined) return value;
+  }
+  return bait.weightPreference.defaultByGrade[grade as keyof typeof bait.weightPreference.defaultByGrade]!;
+}
+
+function physicsOk(species: SpeciesDef, weightG: number, rod: RodDef, line: LineDef): boolean {
+  const combat = species.combat;
+  const reference = combat.referenceG ?? species.referenceG;
+  if (!(reference > 0) || !(weightG > 0) || !(rod.capacityN > 0) || !(line.capacityN > 0)) return false;
+  const ratio = weightG / reference;
+  const sustain = combat.sustainN * Math.pow(ratio, combat.sustainExponent);
+  const burst = combat.burstExtraN * Math.pow(ratio, combat.burstExponent);
+  const peak = sustain + burst * (1 - line.burstBuffer);
+  const cap = Math.min(rod.capacityN, line.capacityN);
+  return Number.isFinite(sustain) && Number.isFinite(peak) && sustain <= cap && peak <= cap;
+}
+
+/** Effective weight for a grade: band weight × population grade × bait grade preference. */
+function effectiveGradeWeight(species: SpeciesDef, population: GameConfig['populations'][string], bait: BaitDef, grade: string, bandBase: number): number {
+  if (!(bandBase > 0)) return 0;
+  const popMultiplier = population.gradeMultipliers[grade as keyof typeof population.gradeMultipliers] ?? 1;
+  const baitWeight = gradePreference(bait, species.id, grade);
+  return bandBase * popMultiplier * baitWeight;
+}
+
+// ---------------------------------------------------------------------------
+// CFG01: IDs, references, equipment pools
+// ---------------------------------------------------------------------------
+
+function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue[]): void {
   const collections: Array<[string, Dict<{ id?: string }>]> = [
     ['rods', config.rods], ['lines', config.lines], ['baits', config.baits], ['regions', config.regions],
     ['positions', config.positions], ['populations', config.populations], ['species', config.species],
@@ -299,8 +509,31 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
     for (const key of Object.keys(dict)) {
       const entry = dict[key] as { id?: unknown };
       if (entry.id !== key) {
-        issues.push(makeIssue(pointer('/config', name, key, 'id'), 'CFG01_ID_KEY_MISMATCH', `id must equal dictionary key ${JSON.stringify(key)}`));
+        issues.push(makeIssue(pointer(base(name), key, 'id'), 'CFG01_ID_KEY_MISMATCH', `id must equal dictionary key ${JSON.stringify(key)}`));
       }
+    }
+  }
+
+  // Permanent equipment IDs must not be ambiguous across pools.
+  const poolSeen = new Map<string, string>();
+  for (const [collection, dict] of [['rods', config.rods], ['lines', config.lines]] as const) {
+    for (const key of Object.keys(dict)) {
+      const previous = poolSeen.get(key);
+      if (previous !== undefined) {
+        issues.push(makeIssue(equipmentRefPath(collection, key), 'CFG01_EQUIPMENT_ID_AMBIGUOUS', `equipment id also defined in ${previous}`));
+      } else {
+        poolSeen.set(key, collection);
+      }
+    }
+  }
+  for (const key of Object.keys(config.baits)) {
+    const bait = config.baits[key];
+    if (bait.kind !== 'REUSABLE') continue;
+    const previous = poolSeen.get(key);
+    if (previous !== undefined) {
+      issues.push(makeIssue(equipmentRefPath('baits', key), 'CFG01_EQUIPMENT_ID_AMBIGUOUS', `equipment id also defined in ${previous}`));
+    } else {
+      poolSeen.set(key, 'baits');
     }
   }
 
@@ -315,10 +548,7 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
 
   for (const [key, rod] of Object.entries(config.rods)) {
     if (!rod.isSpecial && rod.statBonus.luck !== '0') {
-      issues.push(makeIssue(`${P.rods(key)}/statBonus/luck`, 'CFG01_NORMAL_ROD_LUCK', 'normal rods must have zero luck'));
-    }
-    for (const [stat, amount] of Object.entries(rod.statBonus)) {
-      if (!isNat(amount)) issues.push(makeIssue(`${P.rods(key)}/statBonus/${stat}`, 'NAT_INVALID', 'stat bonus must be Nat'));
+      issues.push(makeIssue(pointer(P.rods(key), 'statBonus', 'luck'), 'CFG01_NORMAL_ROD_LUCK', 'normal rods must have zero luck'));
     }
   }
 
@@ -393,22 +623,29 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
     const eventPath = P.events(key);
     if (event.category === 'ENVIRONMENT') {
       requireRef(issues, config.regions, event.regionId, `${eventPath}/regionId`, 'region');
-      for (let index = 0; index < event.modifiers.length; index += 1) {
-        const modifier = event.modifiers[index]!;
+      event.modifiers.forEach((modifier, index) => {
         const modifierPath = `${eventPath}/modifiers/${index}`;
-        if (modifier.channel === 'TEMP_POPULATION') {
-          requireRef(issues, config.positions, modifier.population.positionId, `${modifierPath}/population/positionId`, 'position');
-          requireRef(issues, config.species, modifier.population.speciesId, `${modifierPath}/population/speciesId`, 'species');
-          requireRef(issues, config.environment, modifier.population.environmentProfileId, `${modifierPath}/population/environmentProfileId`, 'environment profile');
-        } else {
-          requireRef(issues, config.regions, modifier.regionId, `${modifierPath}/regionId`, 'region');
-          if (modifier.positionId !== undefined) requireRef(issues, config.positions, modifier.positionId, `${modifierPath}/positionId`, 'position');
-          if (modifier.speciesId !== undefined) requireRef(issues, config.species, modifier.speciesId, `${modifierPath}/speciesId`, 'species');
-          if (modifier.channel === 'COLOR_WEIGHT' && !sets.colorIds.has(modifier.colorId)) {
-            issues.push(makeIssue(`${modifierPath}/colorId`, 'REF_MISSING', `color ${JSON.stringify(modifier.colorId)} does not exist`));
-          }
+        if (modifier.channel !== 'TEMP_POPULATION') return;
+        const population = modifier.population;
+        const populationPath = `${modifierPath}/population`;
+        requireRef(issues, config.positions, population.positionId, `${populationPath}/positionId`, 'position');
+        requireRef(issues, config.species, population.speciesId, `${populationPath}/speciesId`, 'species');
+        requireRef(issues, config.environment, population.environmentProfileId, `${populationPath}/environmentProfileId`, 'environment profile');
+        if (population.baseWeight < 0) issues.push(makeIssue(`${populationPath}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'population weight must be non-negative'));
+        if (population.activityMultiplier < 0) issues.push(makeIssue(`${populationPath}/activityMultiplier`, 'CFG03_NEGATIVE_WEIGHT', 'activity multiplier must be non-negative'));
+        for (const [grade, value] of Object.entries(population.gradeMultipliers)) {
+          if (value !== undefined && value < 0) issues.push(makeIssue(`${populationPath}/gradeMultipliers/${grade}`, 'CFG03_NEGATIVE_WEIGHT', 'grade multiplier must be non-negative'));
         }
-      }
+        for (const [colorId, value] of Object.entries(population.colorMultipliers)) {
+          if (value < 0) issues.push(makeIssue(`${populationPath}/colorMultipliers/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color multiplier must be non-negative'));
+        }
+        const species = config.species[population.speciesId];
+        const position = config.positions[population.positionId];
+        const region = position === undefined ? undefined : config.regions[position.regionId];
+        if (species !== undefined && region !== undefined && species.waterType !== region.waterType) {
+          issues.push(makeIssue(`${populationPath}/speciesId`, 'CFG02_WATER_MISMATCH', 'species water type must match the region water type'));
+        }
+      });
     } else if (event.category !== 'ENCOUNTER') {
       requireRef(issues, config.rewards, event.rewardId, `${eventPath}/rewardId`, 'reward');
       if (event.pityId !== undefined) requireRef(issues, config.pity, event.pityId, `${eventPath}/pityId`, 'pity');
@@ -421,12 +658,8 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
   }
 
   for (const [key, discovery] of Object.entries(config.discoveries)) {
-    for (let index = 0; index < discovery.unlockRegionIds.length; index += 1) {
-      requireRef(issues, config.regions, discovery.unlockRegionIds[index]!, `${P.discoveries(key)}/unlockRegionIds/${index}`, 'region');
-    }
-    for (let index = 0; index < discovery.unlockPositionIds.length; index += 1) {
-      requireRef(issues, config.positions, discovery.unlockPositionIds[index]!, `${P.discoveries(key)}/unlockPositionIds/${index}`, 'position');
-    }
+    discovery.unlockRegionIds.forEach((refId, index) => requireRef(issues, config.regions, refId, `${P.discoveries(key)}/unlockRegionIds/${index}`, 'region'));
+    discovery.unlockPositionIds.forEach((refId, index) => requireRef(issues, config.positions, refId, `${P.discoveries(key)}/unlockPositionIds/${index}`, 'position'));
   }
 
   for (const [key, achievement] of Object.entries(config.achievements)) {
@@ -434,12 +667,13 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
   }
 
   for (const [key, reward] of Object.entries(config.rewards)) {
-    for (let index = 0; index < reward.items.length; index += 1) {
-      const item = reward.items[index]!;
+    reward.items.forEach((item, index) => {
       const itemPath = `${P.rewards(key)}/items/${index}`;
       switch (item.type) {
         case 'EQUIPMENT':
-          requireRef(issues, config.rods, item.equipmentId, `${itemPath}/equipmentId`, 'rod');
+          if (!isEquipmentId(config, item.equipmentId)) {
+            issues.push(makeIssue(`${itemPath}/equipmentId`, 'REF_MISSING', `equipment ${JSON.stringify(item.equipmentId)} does not exist`));
+          }
           if (item.duplicateRewardId !== undefined) requireRef(issues, config.rewards, item.duplicateRewardId, `${itemPath}/duplicateRewardId`, 'reward');
           break;
         case 'DISCOVERY':
@@ -454,7 +688,7 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
         default:
           break;
       }
-    }
+    });
   }
 
   for (const [key, offer] of Object.entries(config.offers)) {
@@ -463,7 +697,7 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
     if (offer.item.kind === 'ROD') {
       requireRef(issues, config.rods, offer.item.id, `${offerPath}/item/id`, 'rod');
       const rod = config.rods[offer.item.id];
-      if (rod !== undefined && rod.isSpecial) {
+      if (rod !== undefined && rod.isSpecial && offer.enabled) {
         issues.push(makeIssue(`${offerPath}/item/id`, 'CFG01_SPECIAL_ROD_OFFER', 'special rods cannot be sold in normal offers'));
       }
     } else if (offer.item.kind === 'LINE') {
@@ -480,53 +714,160 @@ function checkIdsAndRefs(config: GameConfig, sets: ConditionSets, issues: Config
     if (tier.previousId !== undefined) requireRef(issues, config.slots, tier.previousId, `${P.slots(key)}/previousId`, 'slot tier');
   }
   for (const [key, tank] of Object.entries(config.tanks)) {
-    for (let index = 0; index < tank.upgradeFromIds.length; index += 1) {
-      requireRef(issues, config.tanks, tank.upgradeFromIds[index]!, `${P.tanks(key)}/upgradeFromIds/${index}`, 'tank type');
+    tank.upgradeFromIds.forEach((refId, index) => requireRef(issues, config.tanks, refId, `${P.tanks(key)}/upgradeFromIds/${index}`, 'tank type'));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// CFG02: initial ecology, geometry and catchability
+// ---------------------------------------------------------------------------
+
+type Tri = boolean | 'unknown';
+
+function evalInitialCondition(node: Condition, config: GameConfig): Tri {
+  const andOf = (values: Tri[]): Tri => values.some((value) => value === false) ? false : values.some((value) => value === 'unknown') ? 'unknown' : true;
+  const orOf = (values: Tri[]): Tri => values.some((value) => value === true) ? true : values.some((value) => value === 'unknown') ? 'unknown' : false;
+  switch (node.type) {
+    case 'ALL':
+      return andOf(node.children.map((child) => evalInitialCondition(child, config)));
+    case 'ANY':
+      return orOf(node.children.map((child) => evalInitialCondition(child, config)));
+    case 'NOT': {
+      const inner = evalInitialCondition(node.child, config);
+      return inner === 'unknown' ? 'unknown' : !inner;
     }
+    case 'LEVEL':
+      return natCmp((node as { min: string }).min, '1') <= 0;
+    case 'REGION_UNLOCKED':
+      return (node as { id?: string }).id === config.initial.regionId;
+    case 'POSITION_DISCOVERED':
+      return (node as { id?: string }).id === config.initial.positionId;
+    case 'DISCOVERY':
+    case 'ACHIEVEMENT':
+    case 'RECORD':
+    case 'ELIGIBLE_ATTEMPTS':
+      return false;
+    case 'EQUIPMENT_OWNED': {
+      const refId = (node as { id?: string }).id;
+      return refId === config.initial.rodId || refId === config.initial.lineId || refId === config.initial.freeBaitId;
+    }
+    case 'SPECIES_COUNT':
+      return (node as { min: number }).min <= 0;
+    case 'STAT': {
+      const stat = node as { cmp: string; value: string };
+      const left = 0n;
+      const right = natToBigInt(stat.value);
+      return stat.cmp === 'EQ' ? left === right : stat.cmp === 'GTE' ? left >= right : left <= right;
+    }
+    case 'CURRENT_REGION':
+      return (node as { id?: string }).id === config.initial.regionId;
+    case 'CURRENT_POSITION':
+      return (node as { id?: string }).id === config.initial.positionId;
+    case 'CURRENT_BAIT':
+      return (node as { id?: string }).id === config.initial.freeBaitId;
+    case 'CURRENT_ROD':
+      return (node as { id?: string }).id === config.initial.rodId;
+    default:
+      return 'unknown';
   }
 }
 
 function checkCfg02(config: GameConfig, issues: ConfigIssue[]): void {
+  const initial = config.initial;
   const freeBaits = Object.entries(config.baits).filter(([, bait]) => bait.kind === 'FREE');
   if (freeBaits.length !== 1) {
     issues.push(makeIssue('/config/baits', 'CFG02_FREE_BAIT_COUNT', `expected exactly one FREE bait, got ${freeBaits.length}`));
   }
-  const free = config.baits[config.initial.freeBaitId];
+  const free = config.baits[initial.freeBaitId];
   if (free !== undefined) {
     if (free.kind !== 'FREE') issues.push(makeIssue('/config/initial/freeBaitId', 'CFG02_FREE_BAIT_KIND', 'initial free bait must be kind FREE'));
-    if (free.referenceGold !== '0') issues.push(makeIssue(`/config/baits/${free.id}/referenceGold`, 'CFG02_FREE_BAIT_PRICE', 'FREE bait referenceGold must be 0'));
+    if (free.referenceGold !== '0') issues.push(makeIssue(pointer(P.baits(free.id), 'referenceGold'), 'CFG02_FREE_BAIT_PRICE', 'FREE bait referenceGold must be 0'));
+    if (!(free.attraction > 0)) issues.push(makeIssue(pointer(P.baits(free.id), 'attraction'), 'CFG02_FREE_BAIT_ATTRACTION', 'FREE bait attraction must be positive'));
   }
 
-  const initialRegion = config.regions[config.initial.regionId];
+  const initialRegion = config.regions[initial.regionId];
   if (initialRegion !== undefined) {
     if (initialRegion.hidden) issues.push(makeIssue('/config/initial/regionId', 'CFG02_INITIAL_UNREACHABLE', 'initial region must not be hidden'));
     if (initialRegion.unlockCostGold !== '0') issues.push(makeIssue('/config/initial/regionId', 'CFG02_INITIAL_COST', 'initial region must be free'));
+    if (evalInitialCondition(initialRegion.unlockCondition, config) !== true) {
+      issues.push(makeIssue(`${P.regions(initial.regionId)}/unlockCondition`, 'CFG02_INITIAL_CONDITION', 'initial region unlock condition must hold for a new player'));
+    }
   }
-  const initialPosition = config.positions[config.initial.positionId];
+  const initialPosition = config.positions[initial.positionId];
   if (initialPosition !== undefined) {
-    if (initialPosition.regionId !== config.initial.regionId) {
+    if (initialPosition.regionId !== initial.regionId) {
       issues.push(makeIssue('/config/initial/positionId', 'CFG02_INITIAL_REGION', 'initial position must belong to the initial region'));
     }
     if (initialPosition.hidden) issues.push(makeIssue('/config/initial/positionId', 'CFG02_INITIAL_UNREACHABLE', 'initial position must not be hidden'));
     if (!initialPosition.enabled) issues.push(makeIssue('/config/initial/positionId', 'CFG02_INITIAL_DISABLED', 'initial position must be enabled'));
   }
+  const initialRod = config.rods[initial.rodId];
+  const initialLine = config.lines[initial.lineId];
+  if (initialRod !== undefined && evalInitialCondition(initialRod.useCondition, config) !== true) {
+    issues.push(makeIssue(`${P.rods(initial.rodId)}/useCondition`, 'CFG02_INITIAL_CONDITION', 'initial rod use condition must hold for a new player'));
+  }
+  if (initialLine !== undefined && evalInitialCondition(initialLine.useCondition, config) !== true) {
+    issues.push(makeIssue(`${P.lines(initial.lineId)}/useCondition`, 'CFG02_INITIAL_CONDITION', 'initial line use condition must hold for a new player'));
+  }
+  if (free !== undefined && evalInitialCondition(free.useCondition, config) !== true) {
+    issues.push(makeIssue(`${P.baits(initial.freeBaitId)}/useCondition`, 'CFG02_INITIAL_CONDITION', 'initial bait use condition must hold for a new player'));
+  }
+
+  const reserve = config.admission.lineReserve;
+  if (!(reserve >= 0) || !(reserve < 1)) {
+    issues.push(makeIssue('/config/admission/lineReserve', 'CFG02_LINE_RESERVE', 'line reserve must be >= 0 and < 1'));
+  }
+  if (initialRod !== undefined && initialPosition !== undefined) {
+    if (initialPosition.distanceM > initialRod.maxCastM) {
+      issues.push(makeIssue('/config/initial/rodId', 'CFG02_ROD_DISTANCE', 'initial rod maxCastM is shorter than the initial position distance'));
+    }
+    if (initialPosition.depthM > initialRod.maxDepthM) {
+      issues.push(makeIssue('/config/initial/rodId', 'CFG02_ROD_DEPTH', 'initial rod maxDepthM is shallower than the initial position depth'));
+    }
+  }
+  if (initialLine !== undefined && initialPosition !== undefined && reserve >= 0 && reserve < 1) {
+    const required = Math.hypot(initialPosition.distanceM, initialPosition.depthM);
+    const effective = initialLine.lengthM * (1 - reserve);
+    if (!(required <= effective)) {
+      issues.push(makeIssue('/config/initial/lineId', 'CFG02_LINE_LENGTH', `required line ${required} exceeds effective line ${effective}`));
+    }
+  }
 
   let catchable = false;
-  for (const population of Object.values(config.populations)) {
-    if (population.positionId !== config.initial.positionId) continue;
-    const species = config.species[population.speciesId];
-    if (species === undefined || species.visibility !== 'NORMAL') continue;
-    if (!(population.baseWeight > 0)) continue;
-    if (!species.bands.some((band) => band.baseWeight > 0)) continue;
-    if (!species.colors.some((color) => color.id === 'normal' && color.baseWeight > 0)) continue;
-    if (free !== undefined && baitPreference(free, species, config.initial.regionId) > 0) catchable = true;
+  if (initialPosition !== undefined && initialRegion !== undefined && initialRod !== undefined && initialLine !== undefined && free !== undefined) {
+    for (const population of Object.values(config.populations)) {
+      if (population.positionId !== initial.positionId) continue;
+      const species = config.species[population.speciesId];
+      if (species === undefined || species.visibility !== 'NORMAL') continue;
+      if (!(population.baseWeight > 0) || !(population.activityMultiplier > 0)) continue;
+      if (!(species.baseActivity > 0)) continue;
+      if (baitPreference(free, species, initialRegion.id) <= 0) continue;
+      const normal = species.colors.find((color) => color.id === 'normal');
+      if (normal === undefined || !(normal.baseWeight > 0)) continue;
+      if ((population.colorMultipliers['normal'] ?? 1) <= 0) continue;
+      for (const band of species.bands) {
+        if (effectiveGradeWeight(species, population, free, band.grade, band.baseWeight) <= 0) continue;
+        if (band.minG > band.maxG) continue;
+        if (physicsOk(species, band.minG, initialRod, initialLine)) {
+          catchable = true;
+          break;
+        }
+      }
+      if (catchable) break;
+    }
   }
-  if (!catchable) issues.push(makeIssue('/config/initial/positionId', 'CFG02_NO_CATCHABLE_FISH', 'initial position needs a catchable normal fish with the free bait'));
+  if (!catchable) {
+    issues.push(makeIssue('/config/initial/positionId', 'CFG02_NO_CATCHABLE_FISH', 'initial position needs a physically catchable normal fish with the free bait'));
+  }
 
   for (const [key, position] of Object.entries(config.positions)) {
     if (!position.enabled) continue;
-    const hasPopulation = Object.values(config.populations).some((population) => population.positionId === key && population.baseWeight > 0);
-    if (!hasPopulation) issues.push(makeIssue(`${P.positions(key)}`, 'CFG02_EMPTY_POOL', 'enabled position has no positive-weight population (permanent empty pool)'));
+    const hasActivePopulation = Object.values(config.populations).some(
+      (population) => population.positionId === key && population.baseWeight > 0 && population.activityMultiplier > 0
+    );
+    if (!hasActivePopulation) {
+      issues.push(makeIssue(P.positions(key), 'CFG02_EMPTY_POOL', 'enabled position has no positive-weight active population (permanent empty pool)'));
+    }
   }
 
   for (const [key, population] of Object.entries(config.populations)) {
@@ -540,38 +881,64 @@ function checkCfg02(config: GameConfig, issues: ConfigIssue[]): void {
   }
 }
 
+// ---------------------------------------------------------------------------
+// CFG03: bands, colors, weights, resolution
+// ---------------------------------------------------------------------------
+
+function inverseCdfMinMass(minG: number, maxG: number, alpha: number): number {
+  const n = maxG - minG + 1;
+  if (n <= 1) return 1;
+  if (!(alpha > 0) || !Number.isFinite(alpha)) return 0;
+  const first = Math.pow(1 / n, 1 / alpha);
+  const last = 1 - Math.pow((n - 1) / n, 1 / alpha);
+  return Math.min(first, last);
+}
+
+function checkBounds(bounds: { min: number; max: number }, path: string, issues: ConfigIssue[], requirePositive = false): void {
+  if (!(bounds.min <= bounds.max)) issues.push(makeIssue(path, 'CFG03_BOUNDS', 'bounds min must not exceed max'));
+  if (requirePositive && !(bounds.min > 0)) issues.push(makeIssue(path, 'CFG03_BOUNDS', 'bounds min must be positive'));
+}
+
 function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
+  const probability = config.probability;
+  if (!(probability.stealthMaxLoss < 1)) {
+    issues.push(makeIssue('/config/probability/stealthMaxLoss', 'CFG03_STEALTH_MAX_LOSS', 'stealthMaxLoss must be < 1'));
+  }
+  checkBounds(probability.activityBounds, '/config/probability/activityBounds', issues);
+  checkBounds(probability.speciesBounds, '/config/probability/speciesBounds', issues);
+  checkBounds(probability.gradeBounds, '/config/probability/gradeBounds', issues);
+  checkBounds(probability.colorBounds, '/config/probability/colorBounds', issues);
+
   for (const [key, species] of Object.entries(config.species)) {
     const speciesPath = P.species(key);
+    if (species.baseActivity < 0) issues.push(makeIssue(`${speciesPath}/baseActivity`, 'CFG03_NEGATIVE_WEIGHT', 'base activity must be non-negative'));
     const bands = species.bands;
     if (bands.length !== GRADES.length) {
       issues.push(makeIssue(`${speciesPath}/bands`, 'CFG03_BAND_COUNT', `expected ${GRADES.length} weight bands, got ${bands.length}`));
     } else {
-      for (let index = 0; index < GRADES.length; index += 1) {
-        if (bands[index]!.grade !== GRADES[index]) {
-          issues.push(makeIssue(`${speciesPath}/bands/${index}/grade`, 'CFG03_BAND_ORDER', `expected grade ${GRADES[index]}`));
-        }
-      }
-      if (bands[0]!.minG !== species.minWeightG) {
-        issues.push(makeIssue(`${speciesPath}/bands/0/minG`, 'CFG03_BAND_RANGE', 'first band must start at species.minWeightG'));
-      }
+      bands.forEach((band, index) => {
+        if (band.grade !== GRADES[index]) issues.push(makeIssue(`${speciesPath}/bands/${index}/grade`, 'CFG03_BAND_ORDER', `expected grade ${GRADES[index]}`));
+      });
+      if (bands[0]!.minG !== species.minWeightG) issues.push(makeIssue(`${speciesPath}/bands/0/minG`, 'CFG03_BAND_RANGE', 'first band must start at species.minWeightG'));
       for (let index = 1; index < bands.length; index += 1) {
-        if (bands[index]!.minG !== bands[index - 1]!.maxG + 1) {
-          issues.push(makeIssue(`${speciesPath}/bands/${index}/minG`, 'CFG03_BAND_GAP', 'weight bands must be contiguous'));
-        }
+        if (bands[index]!.minG !== bands[index - 1]!.maxG + 1) issues.push(makeIssue(`${speciesPath}/bands/${index}/minG`, 'CFG03_BAND_GAP', 'weight bands must be contiguous'));
       }
       if (bands[bands.length - 1]!.maxG !== species.maxWeightG) {
         issues.push(makeIssue(`${speciesPath}/bands/${bands.length - 1}/maxG`, 'CFG03_BAND_RANGE', 'last band must end at species.maxWeightG'));
       }
     }
     let totalWeight = 0;
-    for (let index = 0; index < bands.length; index += 1) {
-      const band = bands[index]!;
-      if (band.minG > band.maxG) issues.push(makeIssue(`${speciesPath}/bands/${index}`, 'CFG03_BAND_RANGE', 'band minG must not exceed maxG'));
-      if (!(band.shapeAlpha > 0)) issues.push(makeIssue(`${speciesPath}/bands/${index}/shapeAlpha`, 'CFG03_SHAPE_ALPHA', 'shapeAlpha must be positive'));
-      if (band.baseWeight < 0) issues.push(makeIssue(`${speciesPath}/bands/${index}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'band weight must be non-negative'));
+    bands.forEach((band, index) => {
+      const bandPath = `${speciesPath}/bands/${index}`;
+      if (band.minG > band.maxG) issues.push(makeIssue(bandPath, 'CFG03_BAND_RANGE', 'band minG must not exceed maxG'));
+      if (!(band.shapeAlpha > 0)) issues.push(makeIssue(`${bandPath}/shapeAlpha`, 'CFG03_SHAPE_ALPHA', 'shapeAlpha must be positive'));
+      if (band.baseWeight < 0) issues.push(makeIssue(`${bandPath}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'band weight must be non-negative'));
       totalWeight += band.baseWeight;
-    }
+      const mass = inverseCdfMinMass(band.minG, band.maxG, band.shapeAlpha);
+      if (!(mass >= EPS_2_53)) {
+        issues.push(makeIssue(`${bandPath}/shapeAlpha`, 'CFG03_RESOLUTION', 'discrete inverse-CDF span is below 2^-53; integer grams are not safely reachable'));
+      }
+    });
     if (!(totalWeight > 0)) issues.push(makeIssue(`${speciesPath}/bands`, 'CFG03_ZERO_WEIGHT', 'weight bands must have positive total weight'));
 
     if (!(species.referenceG > 0)) issues.push(makeIssue(`${speciesPath}/referenceG`, 'CFG03_REFERENCE_WEIGHT', 'referenceG must be positive'));
@@ -591,34 +958,48 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
       if (color.priceMultiplier !== 1) issues.push(makeIssue(`${speciesPath}/colors`, 'CFG03_NORMAL_COLOR_PRICE', 'normal color priceMultiplier must be 1'));
       if (color.xpBonusRate !== 0) issues.push(makeIssue(`${speciesPath}/colors`, 'CFG03_NORMAL_COLOR_XP', 'normal color xpBonusRate must be 0'));
     }
-    for (let index = 0; index < species.colors.length; index += 1) {
-      const color = species.colors[index]!;
+    species.colors.forEach((color, index) => {
       if (color.baseWeight < 0) issues.push(makeIssue(`${speciesPath}/colors/${index}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'color weight must be non-negative'));
       if (color.priceMultiplier < 0) issues.push(makeIssue(`${speciesPath}/colors/${index}/priceMultiplier`, 'CFG03_NEGATIVE_WEIGHT', 'price multiplier must be non-negative'));
-    }
+    });
   }
 
   for (const [key, population] of Object.entries(config.populations)) {
+    const populationPath = P.populations(key);
+    if (population.baseWeight < 0) issues.push(makeIssue(`${populationPath}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'population weight must be non-negative'));
+    if (population.activityMultiplier < 0) issues.push(makeIssue(`${populationPath}/activityMultiplier`, 'CFG03_NEGATIVE_WEIGHT', 'activity multiplier must be non-negative'));
     for (const [grade, value] of Object.entries(population.gradeMultipliers)) {
-      if (value !== undefined && value < 0) issues.push(makeIssue(`${P.populations(key)}/gradeMultipliers/${grade}`, 'CFG03_NEGATIVE_WEIGHT', 'grade multiplier must be non-negative'));
+      if (value !== undefined && value < 0) issues.push(makeIssue(`${populationPath}/gradeMultipliers/${grade}`, 'CFG03_NEGATIVE_WEIGHT', 'grade multiplier must be non-negative'));
     }
     for (const [colorId, value] of Object.entries(population.colorMultipliers)) {
-      if (value < 0) issues.push(makeIssue(`${P.populations(key)}/colorMultipliers/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color multiplier must be non-negative'));
+      if (value < 0) issues.push(makeIssue(`${populationPath}/colorMultipliers/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color multiplier must be non-negative'));
     }
   }
+
   for (const [key, bait] of Object.entries(config.baits)) {
+    const baitPath = P.baits(key);
     const pref = bait.speciesPreference;
-    if (pref.default < 0) issues.push(makeIssue(`/config/baits/${key}/speciesPreference/default`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
-    for (const [group, value] of Object.entries(pref.byDiet)) if (value < 0) issues.push(makeIssue(`/config/baits/${key}/speciesPreference/byDiet/${group}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
-    for (const [group, value] of Object.entries(pref.bySpecies)) if (value < 0) issues.push(makeIssue(`/config/baits/${key}/speciesPreference/bySpecies/${group}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+    if (pref.default < 0) issues.push(makeIssue(`${baitPath}/speciesPreference/default`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+    for (const [group, value] of Object.entries(pref.byDiet)) if (value < 0) issues.push(makeIssue(`${baitPath}/speciesPreference/byDiet/${group}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+    for (const [group, value] of Object.entries(pref.bySpecies)) if (value < 0) issues.push(makeIssue(`${baitPath}/speciesPreference/bySpecies/${group}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+    for (const [regionId, row] of Object.entries(pref.byRegionSpecies)) {
+      for (const [speciesId, value] of Object.entries(row)) {
+        if (value < 0) issues.push(makeIssue(`${baitPath}/speciesPreference/byRegionSpecies/${regionId}/${speciesId}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+      }
+    }
     for (const [grade, value] of Object.entries(bait.weightPreference.defaultByGrade)) {
-      if (value < 0) issues.push(makeIssue(`/config/baits/${key}/weightPreference/defaultByGrade/${grade}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+      if (value < 0) issues.push(makeIssue(`${baitPath}/weightPreference/defaultByGrade/${grade}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+    }
+    for (const [speciesId, row] of Object.entries(bait.weightPreference.bySpeciesGrade)) {
+      for (const [grade, value] of Object.entries(row)) {
+        if (value !== undefined && value < 0) issues.push(makeIssue(`${baitPath}/weightPreference/bySpeciesGrade/${speciesId}/${grade}`, 'CFG03_NEGATIVE_WEIGHT', 'preference must be non-negative'));
+      }
     }
   }
+
   for (const [key, profile] of Object.entries(config.environment)) {
-    for (const [field, factors] of [...Object.entries(profile.byDay), ...Object.entries(profile.byWeather)]) {
-      const base = `/config/environment/${key}`;
-      const path = hasOwn(profile.byDay, field) ? `${base}/byDay/${field}` : `${base}/byWeather/${field}`;
+    const profilePath = P.environment(key);
+    const checkFactors = (factors: { activity: number; speciesWeight: number; grade: Record<string, number | undefined>; color: Record<string, number> }, path: string): void => {
       if (factors.activity < 0) issues.push(makeIssue(`${path}/activity`, 'CFG03_NEGATIVE_WEIGHT', 'activity must be non-negative'));
       if (factors.speciesWeight < 0) issues.push(makeIssue(`${path}/speciesWeight`, 'CFG03_NEGATIVE_WEIGHT', 'species weight must be non-negative'));
       for (const [grade, value] of Object.entries(factors.grade)) {
@@ -627,15 +1008,33 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
       for (const [colorId, value] of Object.entries(factors.color)) {
         if (value < 0) issues.push(makeIssue(`${path}/color/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color weight must be non-negative'));
       }
-    }
+    };
+    for (const [phase, factors] of Object.entries(profile.byDay)) checkFactors(factors, `${profilePath}/byDay/${phase}`);
+    for (const [weatherId, factors] of Object.entries(profile.byWeather)) checkFactors(factors, `${profilePath}/byWeather/${weatherId}`);
   }
 }
 
-function checkPiecewise(points: ReadonlyArray<{ x: number; y: number }>, path: string, issues: ConfigIssue[]): void {
+// ---------------------------------------------------------------------------
+// CFG04: timing, physics, curves
+// ---------------------------------------------------------------------------
+
+function checkPiecewise(
+  points: ReadonlyArray<{ x: number; y: number }>,
+  path: string,
+  issues: ConfigIssue[],
+  options: { integerX?: boolean; positiveY?: boolean; nonNegativeY?: boolean } = {}
+): void {
   if (points.length === 0) {
     issues.push(makeIssue(path, 'CFG04_CURVE_EMPTY', 'piecewise curve must have points'));
     return;
   }
+  points.forEach((point, index) => {
+    if (options.integerX === true && (!Number.isSafeInteger(point.x) || point.x < 1)) {
+      issues.push(makeIssue(`${path}/${index}/x`, 'CFG04_CURVE_X', 'weight curve x must be a positive integer gram'));
+    }
+    if (options.positiveY === true && !(point.y > 0)) issues.push(makeIssue(`${path}/${index}/y`, 'CFG04_CURVE_Y', 'curve y must be positive'));
+    if (options.nonNegativeY === true && point.y < 0) issues.push(makeIssue(`${path}/${index}/y`, 'CFG04_CURVE_Y', 'curve y must be non-negative'));
+  });
   for (let index = 1; index < points.length; index += 1) {
     if (!(points[index]!.x > points[index - 1]!.x)) {
       issues.push(makeIssue(`${path}/${index}/x`, 'CFG04_CURVE_ORDER', 'curve points must have strictly increasing x'));
@@ -644,14 +1043,43 @@ function checkPiecewise(points: ReadonlyArray<{ x: number; y: number }>, path: s
 }
 
 function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
+  for (const [key, rod] of Object.entries(config.rods)) {
+    const path = P.rods(key);
+    if (!(rod.maxCastM > 0)) issues.push(makeIssue(`${path}/maxCastM`, 'CFG04_PHYSICAL', 'maxCastM must be positive'));
+    if (!(rod.maxDepthM > 0)) issues.push(makeIssue(`${path}/maxDepthM`, 'CFG04_PHYSICAL', 'maxDepthM must be positive'));
+    if (!(rod.capacityN > 0)) issues.push(makeIssue(`${path}/capacityN`, 'CFG04_PHYSICAL', 'capacityN must be positive'));
+    if (!(rod.control > 0)) issues.push(makeIssue(`${path}/control`, 'CFG04_PHYSICAL', 'control must be positive'));
+    if (!(rod.reelEfficiency > 0)) issues.push(makeIssue(`${path}/reelEfficiency`, 'CFG04_PHYSICAL', 'reelEfficiency must be positive'));
+    if (!(rod.castBaseMs > 0)) issues.push(makeIssue(`${path}/castBaseMs`, 'CFG04_PHYSICAL', 'castBaseMs must be positive'));
+    if (rod.castMsPerM < 0) issues.push(makeIssue(`${path}/castMsPerM`, 'CFG04_PHYSICAL', 'castMsPerM must be non-negative'));
+  }
+  for (const [key, line] of Object.entries(config.lines)) {
+    const path = P.lines(key);
+    if (!(line.lengthM > 0)) issues.push(makeIssue(`${path}/lengthM`, 'CFG04_PHYSICAL', 'line lengthM must be positive'));
+    if (!(line.capacityN > 0)) issues.push(makeIssue(`${path}/capacityN`, 'CFG04_PHYSICAL', 'line capacityN must be positive'));
+  }
+  for (const [key, position] of Object.entries(config.positions)) {
+    const path = P.positions(key);
+    if (position.distanceM < 0) issues.push(makeIssue(`${path}/distanceM`, 'CFG04_PHYSICAL', 'distanceM must be non-negative'));
+    if (position.depthM < 0) issues.push(makeIssue(`${path}/depthM`, 'CFG04_PHYSICAL', 'depthM must be non-negative'));
+    if (!(position.biteBaseMs > 0)) issues.push(makeIssue(`${path}/biteBaseMs`, 'CFG04_PHYSICAL', 'biteBaseMs must be positive'));
+  }
+  for (const [key, bait] of Object.entries(config.baits)) {
+    if (!(bait.attraction > 0)) issues.push(makeIssue(`${P.baits(key)}/attraction`, 'CFG04_PHYSICAL', 'bait attraction must be positive'));
+  }
+
   const timing = config.timing;
-  const durations: Array<[string, { minRealMs: number; maxActiveMs: number; minWorkMs: number; maxWorkMs: number }]> = [
-    ['cast', timing.cast], ['wait', timing.wait], ['fight', timing.fight], ['prepare', timing.prepare],
+  const durations: Array<[string, { minRealMs: number; maxActiveMs: number; minWorkMs: number; maxWorkMs: number }, boolean]> = [
+    ['cast', timing.cast, true],
+    ['wait', timing.wait, true],
+    ['fight', timing.fight, false],
+    ['prepare', timing.prepare, true],
   ];
-  for (const [name, bounds] of durations) {
+  for (const [name, bounds, positiveMin] of durations) {
     const path = `/config/timing/${name}`;
     if (bounds.minRealMs > bounds.maxActiveMs) issues.push(makeIssue(`${path}/minRealMs`, 'CFG04_DURATION_ORDER', 'minRealMs must not exceed maxActiveMs'));
     if (!(bounds.maxActiveMs > 0)) issues.push(makeIssue(`${path}/maxActiveMs`, 'CFG04_ZERO_DURATION', 'maxActiveMs must be positive'));
+    if (positiveMin && !(bounds.minRealMs > 0)) issues.push(makeIssue(`${path}/minRealMs`, 'CFG04_ZERO_DURATION', 'minRealMs must be positive'));
     if (bounds.minWorkMs > bounds.maxWorkMs) issues.push(makeIssue(`${path}/minWorkMs`, 'CFG04_DURATION_ORDER', 'minWorkMs must not exceed maxWorkMs'));
   }
   if (timing.wait.minWorkMs !== 0 || timing.wait.maxWorkMs !== 0) {
@@ -668,7 +1096,7 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   } else if (Math.abs((triangle.a + triangle.mode + triangle.b) / 3 - 1) > 1e-9) {
     issues.push(makeIssue('/config/timing/triangle', 'CFG04_TRIANGLE_MEAN', 'triangle mean must be 1'));
   }
-  if (timing.activity.min > timing.activity.max) issues.push(makeIssue('/config/timing/activity', 'CFG04_DURATION_ORDER', 'activity min must not exceed max'));
+  if (!(timing.activity.min <= timing.activity.max)) issues.push(makeIssue('/config/timing/activity', 'CFG04_DURATION_ORDER', 'activity min must not exceed max'));
   if (!(timing.emptyTimeoutMs > 0)) issues.push(makeIssue('/config/timing/emptyTimeoutMs', 'CFG04_ZERO_DURATION', 'emptyTimeoutMs must be positive'));
   if (timing.emptyTimeoutMs > timing.wait.maxActiveMs) {
     issues.push(makeIssue('/config/timing/emptyTimeoutMs', 'CFG04_EMPTY_TIMEOUT', 'emptyTimeoutMs cannot exceed wait.maxActiveMs'));
@@ -680,63 +1108,68 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   const capture = config.capture;
   if (!(capture.forceReferenceN > 0)) issues.push(makeIssue('/config/capture/forceReferenceN', 'CFG04_PHYSICAL', 'forceReferenceN must be positive'));
   if (!(capture.strengthK > 0)) issues.push(makeIssue('/config/capture/strengthK', 'CFG04_PHYSICAL', 'strengthK must be positive'));
+  if (!(capture.strengthGamma > 0)) issues.push(makeIssue('/config/capture/strengthGamma', 'CFG04_PHYSICAL', 'strengthGamma must be positive'));
   if (capture.sustainProgress > capture.burstProgress) {
     issues.push(makeIssue('/config/capture/sustainProgress', 'CFG04_NODE_ORDER', 'sustain progress must not exceed burst progress'));
   }
-  const range = (value: readonly [number, number], path: string): void => {
+  const orderedRange = (value: readonly [number, number], path: string): void => {
     if (!(value[0] <= value[1])) issues.push(makeIssue(path, 'CFG04_NODE_ORDER', 'node range must be ordered'));
   };
-  range(capture.strengthNodeRange, '/config/capture/strengthNodeRange');
-  range(capture.hookNodeRange, '/config/capture/hookNodeRange');
+  orderedRange(capture.strengthNodeRange, '/config/capture/strengthNodeRange');
+  orderedRange(capture.hookNodeRange, '/config/capture/hookNodeRange');
 
   for (const [key, species] of Object.entries(config.species)) {
-    const base = P.species(key);
-    checkPiecewise(species.combat.hookDifficulty.points, `${base}/combat/hookDifficulty/points`, issues);
-    checkPiecewise(species.combat.errorDifficulty.points, `${base}/combat/errorDifficulty/points`, issues);
-    checkPiecewise(species.combat.errorExtraForceN.points, `${base}/combat/errorExtraForceN/points`, issues);
-    checkPiecewise(species.combat.fightBaseMs.points, `${base}/combat/fightBaseMs/points`, issues);
+    const speciesPath = P.species(key);
+    const combat = species.combat;
+    if (!(combat.sustainN > 0)) issues.push(makeIssue(`${speciesPath}/combat/sustainN`, 'CFG04_PHYSICAL', 'sustainN must be positive'));
+    if (combat.burstExtraN < 0) issues.push(makeIssue(`${speciesPath}/combat/burstExtraN`, 'CFG04_PHYSICAL', 'burstExtraN must be non-negative'));
+    if (combat.sustainExponent < 0) issues.push(makeIssue(`${speciesPath}/combat/sustainExponent`, 'CFG04_PHYSICAL', 'sustainExponent must be non-negative'));
+    if (combat.burstExponent < 0) issues.push(makeIssue(`${speciesPath}/combat/burstExponent`, 'CFG04_PHYSICAL', 'burstExponent must be non-negative'));
+    checkPiecewise(combat.hookDifficulty.points, `${speciesPath}/combat/hookDifficulty/points`, issues, { integerX: true, positiveY: true });
+    checkPiecewise(combat.errorDifficulty.points, `${speciesPath}/combat/errorDifficulty/points`, issues, { integerX: true, positiveY: true });
+    checkPiecewise(combat.errorExtraForceN.points, `${speciesPath}/combat/errorExtraForceN/points`, issues, { integerX: true, nonNegativeY: true });
+    checkPiecewise(combat.fightBaseMs.points, `${speciesPath}/combat/fightBaseMs/points`, issues, { integerX: true, nonNegativeY: true });
   }
   for (const [key, pity] of Object.entries(config.pity)) {
-    checkPiecewise(pity.curve.points, `${P.pity(key)}/curve/points`, issues);
+    checkPiecewise(pity.curve.points, `${P.pity(key)}/curve/points`, issues, { nonNegativeY: true });
   }
+  const growth = config.growth;
+  if (!(growth.nextLevelA > 0)) issues.push(makeIssue('/config/growth/nextLevelA', 'CFG04_PHYSICAL', 'nextLevelA must be positive'));
+  if (!(growth.nextLevelB > 0)) issues.push(makeIssue('/config/growth/nextLevelB', 'CFG04_PHYSICAL', 'nextLevelB must be positive'));
+  if (growth.capabilityExponent < 0) issues.push(makeIssue('/config/growth/capabilityExponent', 'CFG04_PHYSICAL', 'capabilityExponent must be non-negative'));
 }
+
+// ---------------------------------------------------------------------------
+// CFG05: condition graph, budgets and scopes
+// ---------------------------------------------------------------------------
 
 function checkCfg05(config: GameConfig, sets: ConditionSets, issues: ConfigIssue[]): void {
   for (const root of conditionRoots(config)) {
-    checkConditionBudget(root.root, root.path, issues);
-    const walk = (node: Condition, path: string): void => {
-      checkConditionRefs(node, path, config, sets, issues);
-      for (const entry of conditionChildren(node)) {
-        const childPath = typeof entry.key === 'number' ? `${path}/children/${entry.key}` : `${path}/${entry.key}`;
-        if (isConditionNode(entry.child)) walk(entry.child, childPath);
-      }
-    };
-    walk(root.root, root.path);
+    checkConditionTree(root.root, root.path, root.context, root.pityId !== undefined && pityOutcomeAllowed(config, root.pityId), config, sets, issues);
   }
 
   const regionCycle = findCycle(collectRegionEdges(config));
-  if (regionCycle !== null) {
-    issues.push(makeIssue('/config/regions', 'CFG05_UNLOCK_CYCLE', `region unlock cycle: ${regionCycle.join(' -> ')}`));
-  }
+  if (regionCycle !== null) issues.push(makeIssue('/config/regions', 'CFG05_UNLOCK_CYCLE', `region unlock cycle: ${regionCycle.join(' -> ')}`));
   const rewardCycle = findCycle(collectRewardEdges(config));
-  if (rewardCycle !== null) {
-    issues.push(makeIssue('/config/rewards', 'CFG05_REWARD_CYCLE', `equipment conversion cycle: ${rewardCycle.join(' -> ')}`));
-  }
+  if (rewardCycle !== null) issues.push(makeIssue('/config/rewards', 'CFG05_REWARD_CYCLE', `equipment conversion cycle: ${rewardCycle.join(' -> ')}`));
 }
+
+// ---------------------------------------------------------------------------
+// CFG06: day phases and weather
+// ---------------------------------------------------------------------------
 
 function checkCfg06(config: GameConfig, issues: ConfigIssue[]): void {
   const phases = config.world.dayPhases;
   if (phases.length === 0) {
     issues.push(makeIssue('/config/world/dayPhases', 'CFG06_DAY_PHASES', 'day phases must not be empty'));
   } else {
-    for (let index = 0; index < phases.length; index += 1) {
-      const phase = phases[index]!;
+    phases.forEach((phase, index) => {
       if (phase.startMinute >= phase.endMinute) issues.push(makeIssue(`/config/world/dayPhases/${index}`, 'CFG06_DAY_PHASE_RANGE', 'startMinute must be less than endMinute'));
       if (index === 0 && phase.startMinute !== 0) issues.push(makeIssue(`/config/world/dayPhases/${index}/startMinute`, 'CFG06_DAY_PHASE_GAP', 'first phase must start at 0'));
       if (index > 0 && phase.startMinute !== phases[index - 1]!.endMinute) {
         issues.push(makeIssue(`/config/world/dayPhases/${index}/startMinute`, 'CFG06_DAY_PHASE_GAP', 'day phases must be contiguous'));
       }
-    }
+    });
     if (phases[phases.length - 1]!.endMinute !== 1440) {
       issues.push(makeIssue(`/config/world/dayPhases/${phases.length - 1}/endMinute`, 'CFG06_DAY_PHASE_GAP', 'last phase must end at 1440'));
     }
@@ -750,7 +1183,9 @@ function checkCfg06(config: GameConfig, issues: ConfigIssue[]): void {
     for (const [state, weight] of Object.entries(profile.initial)) {
       if (!(weight > 0)) issues.push(makeIssue(`${path}/initial/${state}`, 'CFG06_WEATHER_WEIGHT', 'initial weight must be positive'));
     }
-    if (Object.keys(profile.transitions).length === 0) issues.push(makeIssue(`${path}/transitions`, 'CFG06_WEATHER_TRANSITIONS', 'transitions are required'));
+    for (const state of states) {
+      if (!hasOwn(profile.transitions, state)) issues.push(makeIssue(`${path}/transitions`, 'CFG06_WEATHER_ROW', `missing transition row for state ${JSON.stringify(state)}`));
+    }
     for (const [from, row] of Object.entries(profile.transitions)) {
       if (Object.keys(row).length === 0) issues.push(makeIssue(`${path}/transitions/${from}`, 'CFG06_WEATHER_TRANSITIONS', 'transition row must not be empty'));
       for (const [to, weight] of Object.entries(row)) {
@@ -779,6 +1214,10 @@ function checkCfg06(config: GameConfig, issues: ConfigIssue[]): void {
   }
 }
 
+// ---------------------------------------------------------------------------
+// CFG07: offers and expansion chains
+// ---------------------------------------------------------------------------
+
 function checkChain(
   dict: Dict<{ id: string; previousId?: string; capacity: number; costGold: string }>,
   rootId: string,
@@ -788,6 +1227,7 @@ function checkChain(
 ): void {
   const entries = Object.entries(dict);
   const roots = entries.filter(([, tier]) => tier.previousId === undefined);
+  const collectionPath = rootPath.slice(0, rootPath.lastIndexOf('/'));
   if (roots.length !== 1) {
     issues.push(makeIssue(rootPath, 'CFG07_CHAIN_ROOT', `${label} chain must have exactly one root, got ${roots.length}`));
   } else if (roots[0]![0] !== rootId) {
@@ -798,7 +1238,7 @@ function checkChain(
     if (tier.previousId !== undefined) childCount.set(tier.previousId, (childCount.get(tier.previousId) ?? 0) + 1);
   }
   for (const [key, count] of childCount) {
-    if (count > 1) issues.push(makeIssue(`${rootPath.replace(/\/[^/]+$/, '')}/${key}`, 'CFG07_CHAIN_FORK', `${label} chain must not fork at ${key}`));
+    if (count > 1) issues.push(makeIssue(pointer(collectionPath, key), 'CFG07_CHAIN_FORK', `${label} chain must not fork at ${key}`));
   }
   const visited = new Set<string>();
   const starts = roots.length === 1 ? [roots[0]![0]] : roots.map(([key]) => key);
@@ -814,31 +1254,34 @@ function checkChain(
       if (children.length === 0) break;
       const child = children[0]![1];
       if (!(child.capacity > current.capacity)) {
-        issues.push(makeIssue(`${rootPath.replace(/\/[^/]+$/, '')}/${child.id}/capacity`, 'CFG07_CHAIN_CAPACITY', `${label} capacity must strictly increase`));
+        issues.push(makeIssue(pointer(collectionPath, child.id, 'capacity'), 'CFG07_CHAIN_CAPACITY', `${label} capacity must strictly increase`));
       }
       current = child;
     }
   }
   for (const [key, tier] of entries) {
-    if (!visited.has(tier.id)) {
-      issues.push(makeIssue(`${rootPath.replace(/\/[^/]+$/, '')}/${key}`, 'CFG07_CHAIN_UNREACHABLE', `${label} tier is not reachable from the chain root`));
-    }
+    if (!visited.has(tier.id)) issues.push(makeIssue(pointer(collectionPath, key), 'CFG07_CHAIN_UNREACHABLE', `${label} tier is not reachable from the chain root`));
   }
 }
 
 function checkCfg07(config: GameConfig, issues: ConfigIssue[]): void {
-  const seenOffers = new Map<string, string>();
+  const enabledOffers = new Map<string, string>();
   for (const [key, offer] of Object.entries(config.offers) as Array<[string, ShopOffer]>) {
     const path = P.offers(key);
-    if (!(natToBigInt(offer.priceGold) > 0n)) issues.push(makeIssue(`${path}/priceGold`, 'CFG07_PRICE', 'offer price must be positive'));
-    const itemKey = `${offer.scopeRegionId ?? '*'}|${offer.item.kind}|${offer.item.id}`;
-    const previous = seenOffers.get(itemKey);
-    if (previous !== undefined) issues.push(makeIssue(path, 'CFG07_DUPLICATE_OFFER', `duplicate offer for ${offer.item.kind} ${offer.item.id}`));
-    seenOffers.set(itemKey, key);
+    if (!offer.enabled) continue;
+    const itemKey = JSON.stringify([offer.item.kind, offer.item.id]);
+    const previous = enabledOffers.get(itemKey);
+    if (previous !== undefined) {
+      issues.push(makeIssue(path, 'CFG07_DUPLICATE_OFFER', `duplicate enabled offer for ${offer.item.kind} ${offer.item.id}`));
+    } else {
+      enabledOffers.set(itemKey, key);
+    }
+    if (!(natToBigInt(offer.priceGold) > 0n)) issues.push(makeIssue(`${path}/priceGold`, 'CFG07_PRICE', 'enabled offer price must be positive'));
     if (offer.item.kind === 'BAIT') {
       const bait = config.baits[offer.item.id];
-      if (bait !== undefined && bait.kind === 'CONSUMABLE') {
-        if (offer.priceGold !== bait.referenceGold) {
+      if (bait !== undefined) {
+        if (bait.kind === 'FREE') issues.push(makeIssue(`${path}/item/id`, 'CFG07_FREE_BAIT_OFFER', 'FREE bait cannot be sold'));
+        if (bait.kind === 'CONSUMABLE' && offer.priceGold !== bait.referenceGold) {
           issues.push(makeIssue(`${path}/priceGold`, 'CFG07_REFERENCE_PRICE', 'consumable offer price must equal bait.referenceGold'));
         }
       }
@@ -846,12 +1289,16 @@ function checkCfg07(config: GameConfig, issues: ConfigIssue[]): void {
   }
   for (const [key, bait] of Object.entries(config.baits) as Array<[string, BaitDef]>) {
     if (bait.kind === 'CONSUMABLE' && !(natToBigInt(bait.referenceGold) > 0n)) {
-      issues.push(makeIssue(`/config/baits/${key}/referenceGold`, 'CFG07_PRICE', 'consumable referenceGold must be positive'));
+      issues.push(makeIssue(pointer(P.baits(key), 'referenceGold'), 'CFG07_PRICE', 'consumable referenceGold must be positive'));
     }
   }
   checkChain(config.warehouse, config.initial.warehouseTierId, '/config/initial/warehouseTierId', 'warehouse', issues);
   checkChain(config.slots, config.initial.slotTierId, '/config/initial/slotTierId', 'slot', issues);
 }
+
+// ---------------------------------------------------------------------------
+// CFG08: offline, ads and timezone
+// ---------------------------------------------------------------------------
 
 function checkCfg08(config: GameConfig, issues: ConfigIssue[]): void {
   const tiers = config.offline.tiers;
@@ -862,8 +1309,7 @@ function checkCfg08(config: GameConfig, issues: ConfigIssue[]): void {
     if (tiers[0]!.allowanceMs !== INITIAL_ALLOWANCE_MS) {
       issues.push(makeIssue('/config/offline/tiers/0/allowanceMs', 'CFG08_OFFLINE_START', `first tier allowance must be ${INITIAL_ALLOWANCE_MS}`));
     }
-    for (let index = 0; index < tiers.length; index += 1) {
-      const tier = tiers[index]!;
+    tiers.forEach((tier, index) => {
       if (!(tier.allowanceMs > 0)) issues.push(makeIssue(`/config/offline/tiers/${index}/allowanceMs`, 'CFG08_OFFLINE_RANGE', 'allowance must be positive'));
       if (index > 0) {
         if (natCmp(tier.minLevel, tiers[index - 1]!.minLevel) <= 0) {
@@ -873,10 +1319,8 @@ function checkCfg08(config: GameConfig, issues: ConfigIssue[]): void {
           issues.push(makeIssue(`/config/offline/tiers/${index}/allowanceMs`, 'CFG08_OFFLINE_ORDER', 'allowance must not decrease'));
         }
       }
-    }
-    if (config.offline.maxMs !== MAX_ALLOWANCE_MS) {
-      issues.push(makeIssue('/config/offline/maxMs', 'CFG08_OFFLINE_MAX', `maxMs must be ${MAX_ALLOWANCE_MS}`));
-    }
+    });
+    if (config.offline.maxMs !== MAX_ALLOWANCE_MS) issues.push(makeIssue('/config/offline/maxMs', 'CFG08_OFFLINE_MAX', `maxMs must be ${MAX_ALLOWANCE_MS}`));
     if (tiers[tiers.length - 1]!.allowanceMs !== MAX_ALLOWANCE_MS) {
       issues.push(makeIssue(`/config/offline/tiers/${tiers.length - 1}/allowanceMs`, 'CFG08_OFFLINE_MAX', 'last tier must reach maxMs'));
     }
@@ -891,22 +1335,39 @@ function checkCfg08(config: GameConfig, issues: ConfigIssue[]): void {
   }
   if (!(ads.goldClaimWindowMs > 0)) issues.push(makeIssue('/config/ads/goldClaimWindowMs', 'CFG08_AD_WINDOW', 'gold claim window must be positive'));
   if (!(ads.requestTimeoutMs > 0)) issues.push(makeIssue('/config/ads/requestTimeoutMs', 'CFG08_AD_TIMEOUT', 'request timeout must be positive'));
-  for (const [group, supply] of Object.entries(ads.baitSupply)) {
-    if (supply.dailyLimit !== 1) {
-      issues.push(makeIssue(`/config/ads/baitSupply/${group}/dailyLimit`, 'CFG08_BAIT_DAILY_LIMIT', 'advanced bait supply groups must use dailyLimit 1'));
+
+  const groups = new Set<string>();
+  for (const [baitId, supply] of Object.entries(ads.baitSupply)) {
+    const path = pointer('/config/ads/baitSupply', baitId);
+    const bait = config.baits[baitId];
+    if (bait === undefined) {
+      issues.push(makeIssue(path, 'REF_MISSING', `bait ${JSON.stringify(baitId)} does not exist`));
+      continue;
     }
+    if (bait.kind !== 'CONSUMABLE' || bait.adSupplyTier === undefined) {
+      issues.push(makeIssue(path, 'CFG08_BAIT_SUPPLY_KIND', 'ad supply requires a premium CONSUMABLE bait with adSupplyTier'));
+    }
+    if (supply.dailyLimit !== 1) {
+      issues.push(makeIssue(`${path}/dailyLimit`, 'CFG08_BAIT_DAILY_LIMIT', 'premium bait supply groups must use dailyLimit 1'));
+    }
+    groups.add(supply.quotaGroup);
+  }
+  if (groups.size > 1) {
+    issues.push(makeIssue('/config/ads/baitSupply', 'CFG08_BAIT_GROUP_SPLIT', 'all premium bait supplies must share one quotaGroup'));
   }
   for (const [key, bait] of Object.entries(config.baits)) {
     if (bait.adSupplyTier === undefined) continue;
-    if (bait.kind === 'FREE') issues.push(makeIssue(`/config/baits/${key}/adSupplyTier`, 'CFG08_FREE_BAIT_AD', 'free bait cannot be supplied by ads'));
-    if (config.ads.baitSupply[bait.adSupplyTier] === undefined) {
-      issues.push(makeIssue(`/config/baits/${key}/adSupplyTier`, 'REF_MISSING', `ad supply tier ${JSON.stringify(bait.adSupplyTier)} is not defined`));
-    }
+    if (bait.kind !== 'CONSUMABLE') issues.push(makeIssue(pointer(P.baits(key), 'adSupplyTier'), 'CFG08_BAIT_SUPPLY_KIND', 'only premium CONSUMABLE baits may declare adSupplyTier'));
+    if (!hasOwn(ads.baitSupply, key)) issues.push(makeIssue(pointer(P.baits(key), 'adSupplyTier'), 'REF_MISSING', 'adSupplyTier bait is missing from ads.baitSupply'));
   }
   if (ads.quotaTimezoneOffsetMinutes !== QUOTA_TIMEZONE_UTC8) {
     issues.push(makeIssue('/config/ads/quotaTimezoneOffsetMinutes', 'CFG08_TIMEZONE', 'business day must use fixed UTC+8 (480)'));
   }
 }
+
+// ---------------------------------------------------------------------------
+// CFG09: growth, economy, persistence
+// ---------------------------------------------------------------------------
 
 function checkCfg09(config: GameConfig, issues: ConfigIssue[]): void {
   const economy = config.economy;
@@ -917,19 +1378,29 @@ function checkCfg09(config: GameConfig, issues: ConfigIssue[]): void {
   if (!Number.isSafeInteger(economy.resetMultiplier) || economy.resetMultiplier < 2) {
     issues.push(makeIssue('/config/economy/resetMultiplier', 'CFG09_RESET_MULTIPLIER', 'reset multiplier must be a safe integer >= 2'));
   }
-  const growth = config.growth;
-  if (!(growth.recordAbsoluteThresholdG > 0)) issues.push(makeIssue('/config/growth/recordAbsoluteThresholdG', 'CFG09_GROWTH', 'record threshold must be positive'));
-  if (!(growth.maxLevelUpsPerTransaction > 0)) issues.push(makeIssue('/config/growth/maxLevelUpsPerTransaction', 'CFG09_GROWTH', 'max level ups must be positive'));
+  if (natToBigInt(economy.minSaleGold) < 1n) issues.push(makeIssue('/config/economy/minSaleGold', 'CFG09_MIN_SALE', 'minSaleGold must be >= 1'));
+  if (natToBigInt(config.inventory.baitStockLimit) < 1n) issues.push(makeIssue('/config/inventory/baitStockLimit', 'CFG09_STOCK', 'baitStockLimit must be >= 1'));
+  if (!(config.persistence.autoSaveIntervalMs > 0)) issues.push(makeIssue('/config/persistence/autoSaveIntervalMs', 'CFG09_PERSISTENCE', 'autoSaveIntervalMs must be positive'));
+  if (!(config.persistence.checkpointMaxNodes > 0)) issues.push(makeIssue('/config/persistence/checkpointMaxNodes', 'CFG09_PERSISTENCE', 'checkpointMaxNodes must be positive'));
+
+  for (const [key, species] of Object.entries(config.species)) {
+    const bounds = species.xp.weightMultiplier;
+    if (!(bounds.min >= 0)) issues.push(makeIssue(pointer(P.species(key), 'xp', 'weightMultiplier', 'min'), 'CFG09_XP_BOUNDS', 'xp weight multiplier min must be non-negative'));
+    if (!(bounds.min <= bounds.max)) issues.push(makeIssue(pointer(P.species(key), 'xp', 'weightMultiplier', 'min'), 'CFG09_XP_BOUNDS', 'xp weight multiplier min must not exceed max'));
+  }
 }
+
+// ---------------------------------------------------------------------------
+// CFG10: aquarium, tanks, achievements, pity
+// ---------------------------------------------------------------------------
 
 function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
   for (const [key, species] of Object.entries(config.species)) {
     const points = species.aquariumSpace.points;
-    const path = `${P.species(key)}/aquariumSpace/points`;
-    if (points.length === 0) issues.push(makeIssue(path, 'CFG10_AQUARIUM_SPACE', 'aquarium space curve must not be empty'));
-    for (let index = 0; index < points.length; index += 1) {
-      if (!(points[index]!.y > 0)) issues.push(makeIssue(`${path}/${index}/y`, 'CFG10_AQUARIUM_SPACE', 'aquarium space must be positive'));
-      if (index > 0 && points[index]!.y < points[index - 1]!.y) {
+    const path = pointer(P.species(key), 'aquariumSpace', 'points');
+    checkPiecewise(points, path, issues, { integerX: true, positiveY: true });
+    for (let index = 1; index < points.length; index += 1) {
+      if (points[index]!.y < points[index - 1]!.y) {
         issues.push(makeIssue(`${path}/${index}/y`, 'CFG10_AQUARIUM_SPACE', 'aquarium space must not decrease with weight'));
       }
     }
@@ -938,6 +1409,7 @@ function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
   const edges = new Map<string, string[]>();
   for (const [key, tank] of Object.entries(config.tanks) as Array<[string, TankType]>) {
     edges.set(key, [...tank.upgradeFromIds]);
+    if (natToBigInt(tank.spaceUnits) <= 0n) issues.push(makeIssue(pointer(P.tanks(key), 'spaceUnits'), 'CFG10_TANK_SPACE', 'tank spaceUnits must be positive'));
   }
   const cycle = findCycle(edges);
   if (cycle !== null) issues.push(makeIssue('/config/tanks', 'CFG10_TANK_CYCLE', `tank upgrade cycle: ${cycle.join(' -> ')}`));
@@ -945,16 +1417,10 @@ function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
     for (const sourceId of tank.upgradeFromIds) {
       const source = config.tanks[sourceId];
       if (source === undefined) continue;
-      const path = `${P.tanks(key)}/upgradeFromIds`;
-      if (natToBigInt(tank.spaceUnits) < natToBigInt(source.spaceUnits)) {
-        issues.push(makeIssue(path, 'CFG10_TANK_DOWNGRADE', 'upgraded tank must not reduce space'));
-      }
-      if (tank.maxWeightG < source.maxWeightG) {
-        issues.push(makeIssue(path, 'CFG10_TANK_DOWNGRADE', 'upgraded tank must not reduce max weight'));
-      }
-      if (tank.waterType !== source.waterType) {
-        issues.push(makeIssue(path, 'CFG10_TANK_WATER', 'tank upgrade must keep the same water type'));
-      }
+      const path = pointer(P.tanks(key), 'upgradeFromIds');
+      if (natToBigInt(tank.spaceUnits) < natToBigInt(source.spaceUnits)) issues.push(makeIssue(path, 'CFG10_TANK_DOWNGRADE', 'upgraded tank must not reduce space'));
+      if (tank.maxWeightG < source.maxWeightG) issues.push(makeIssue(path, 'CFG10_TANK_DOWNGRADE', 'upgraded tank must not reduce max weight'));
+      if (tank.waterType !== source.waterType) issues.push(makeIssue(path, 'CFG10_TANK_WATER', 'tank upgrade must keep the same water type'));
     }
   }
 
@@ -962,11 +1428,11 @@ function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
   for (const [key, achievement] of Object.entries(config.achievements) as Array<[string, AchievementDef]>) {
     const path = P.achievements(key);
     if (achievement.stageGroup === undefined) {
-      if (achievement.stageOrder !== undefined) issues.push(makeIssue(`${path}/stageOrder`, 'CFG10_ACHIEVEMENT_STAGE', 'stageOrder requires stageGroup'));
+      if (achievement.stageOrder !== undefined) issues.push(makeIssue(pointer(path, 'stageOrder'), 'CFG10_ACHIEVEMENT_STAGE', 'stageOrder requires stageGroup'));
       continue;
     }
     if (achievement.stageOrder === undefined) {
-      issues.push(makeIssue(`${path}/stageOrder`, 'CFG10_ACHIEVEMENT_STAGE', 'stageGroup requires stageOrder'));
+      issues.push(makeIssue(pointer(path, 'stageOrder'), 'CFG10_ACHIEVEMENT_STAGE', 'stageGroup requires stageOrder'));
       continue;
     }
     const list = groups.get(achievement.stageGroup) ?? [];
@@ -977,7 +1443,7 @@ function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
     const sorted = [...orders].sort((a, b) => a - b);
     for (let index = 0; index < sorted.length; index += 1) {
       if (sorted[index] !== index) {
-        issues.push(makeIssue('/config/achievements', 'CFG10_ACHIEVEMENT_STAGE', `stage orders in group ${group} must be 0..n-1`));
+        issues.push(makeIssue('/config/achievements', 'CFG10_ACHIEVEMENT_STAGE', `stage orders in group ${group} must be consecutive 0..n-1`));
         break;
       }
     }
@@ -988,12 +1454,18 @@ function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
     if (pity.targetDiscoveryId !== undefined && pity.targetEquipmentId !== undefined) {
       issues.push(makeIssue(path, 'CFG10_PITY_TARGET', 'pity may target only one discovery or equipment'));
     }
-    if (pity.targetEquipmentId !== undefined) {
-      const rod = config.rods[pity.targetEquipmentId];
-      if (rod !== undefined && !rod.isSpecial) issues.push(makeIssue(`${path}/targetEquipmentId`, 'CFG10_PITY_TARGET', 'pity equipment target must be a special rod'));
-    }
     if (pity.targetDiscoveryId === undefined && pity.targetEquipmentId === undefined) {
       issues.push(makeIssue(path, 'CFG10_PITY_TARGET', 'pity must define a discovery or equipment target'));
+    }
+    if (pity.targetEquipmentId !== undefined) {
+      const rod = config.rods[pity.targetEquipmentId];
+      if (rod !== undefined && !rod.isSpecial) issues.push(makeIssue(pointer(path, 'targetEquipmentId'), 'CFG10_PITY_TARGET', 'pity equipment target must be a special rod'));
+    }
+    checkPiecewise(pity.curve.points, pointer(path, 'curve', 'points'), issues, { nonNegativeY: true });
+    for (let index = 1; index < pity.curve.points.length; index += 1) {
+      if (pity.curve.points[index]!.y < pity.curve.points[index - 1]!.y) {
+        issues.push(makeIssue(pointer(path, 'curve', 'points', index, 'y'), 'CFG10_PITY_CURVE', 'pity curve must not decrease'));
+      }
     }
   }
 }
@@ -1002,7 +1474,7 @@ function checkCfg10(config: GameConfig, issues: ConfigIssue[]): void {
 export function validateSemantics(config: GameConfig): ConfigIssue[] {
   const issues: ConfigIssue[] = [];
   const sets = collectConditionSets(config);
-  checkIdsAndRefs(config, sets, issues);
+  checkCfg01(config, sets, issues);
   checkCfg02(config, issues);
   checkCfg03(config, issues);
   checkCfg04(config, issues);

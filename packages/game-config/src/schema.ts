@@ -1,40 +1,21 @@
 /**
- * Runtime JSON Schema for the frozen configuration types (doc 16 §10.3).
+ * Formal JSON Schema (Draft 2020-12 subset) declarations for the frozen
+ * configuration contract, plus the runtime validators driven by them.
  *
- * The frozen contract is TypeScript-only, so this module implements the
- * runtime counterpart explicitly: required fields, no unknown fields,
- * discriminated unions, dictionary key rules, units/ranges and canonical
- * Nat/Signed strings. It performs no defaulting.
+ * There is exactly one structural source: these schemas. `ConfigApi` executes
+ * them through `JsonSchemaValidator`; no parallel hand-written structure
+ * validator exists.
  */
 import type { ConfigIssue } from '@idle-fishing/contracts';
-import {
-  FORBIDDEN_KEYS,
-  ID_PATTERN,
-  isFiniteNumber,
-  isNat,
-  isPlainObject,
-  isSafeNonNegativeInt,
-  isSafePositiveInt,
-  isSigned,
-  makeIssue,
-  pointer,
-  SHA256_HEX_PATTERN,
-} from './util.ts';
+import { JsonSchemaValidator, type JsonSchema } from './json-schema.ts';
 import { CONFIG_COLLECTION_KEYS } from './manifest.ts';
 
-export type SchemaNode =
-  | { k: 'string'; id?: boolean; nat?: boolean; signed?: boolean; sha256?: boolean; enum?: readonly string[] }
-  | { k: 'number'; int?: boolean; safe?: boolean; min?: number; max?: number; gt?: number }
-  | { k: 'boolean' }
-  | { k: 'literal'; value: string | number | boolean }
-  | { k: 'array'; items: SchemaNode; unique?: boolean }
-  | { k: 'tuple'; items: readonly SchemaNode[] }
-  | { k: 'dict'; value: SchemaNode }
-  | { k: 'record'; keys: readonly string[]; value: SchemaNode }
-  | { k: 'partialRecord'; keys: readonly string[]; value: SchemaNode }
-  | { k: 'object'; fields: Record<string, SchemaNode>; optional?: readonly string[] }
-  | { k: 'union'; field: string; variants: readonly { tags: readonly string[]; node: SchemaNode }[] }
-  | { k: 'lazy'; get: () => SchemaNode };
+const ID_SOURCE = '^[A-Za-z0-9_.-]+$';
+const KEY_SOURCE = '^(?!(?:__proto__|constructor|prototype)$)[A-Za-z0-9_.-]+$';
+const NAT_SOURCE = '^(0|[1-9][0-9]*)$';
+const SIGNED_SOURCE = '^(0|-?[1-9][0-9]*)$';
+const SHA_SOURCE = '^[0-9a-f]{64}$';
+const MS_MAX = Number.MAX_SAFE_INTEGER;
 
 const STAT_KEYS = ['strength', 'skill', 'agility', 'perception', 'luck'] as const;
 const GRADES = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'] as const;
@@ -48,455 +29,442 @@ const STAT_KEYS_ALL = [
   'attempts', 'successes', 'failures', 'empty', 'cancelled', 'caughtWeightG', 'goldIn', 'goldOut', 'baitUsed', 'fishingMs', 'paidResets',
 ] as const;
 
-const str = (options: Omit<Extract<SchemaNode, { k: 'string' }>, 'k'> = {}): SchemaNode => ({ k: 'string', ...options });
-const idNode: SchemaNode = str({ id: true });
-const natNode: SchemaNode = str({ nat: true });
-const signedNode: SchemaNode = str({ signed: true });
-const shaNode: SchemaNode = str({ sha256: true });
-const enumNode = (values: readonly string[]): SchemaNode => str({ enum: values });
-const numNode: SchemaNode = { k: 'number' };
-const gt0 = (): SchemaNode => ({ k: 'number', gt: 0 });
-const nonNeg = (): SchemaNode => ({ k: 'number', min: 0 });
-const intNonNeg: SchemaNode = { k: 'number', int: true, safe: true, min: 0 };
-const intPos: SchemaNode = { k: 'number', int: true, safe: true, min: 1 };
-const ratioNode: SchemaNode = { k: 'number', min: 0, max: 1 };
-const multNode: SchemaNode = { k: 'number', min: 0 };
-const msNode = intNonNeg;
-const gramNode = intPos;
-const boolNode: SchemaNode = { k: 'boolean' };
-const litNode = (value: string | number | boolean): SchemaNode => ({ k: 'literal', value });
-const arrNode = (items: SchemaNode, unique = false): SchemaNode => ({ k: 'array', items, unique });
-const tupleNode = (items: readonly SchemaNode[]): SchemaNode => ({ k: 'tuple', items });
-const dictNode = (value: SchemaNode): SchemaNode => ({ k: 'dict', value });
-const recordNode = (keys: readonly string[], value: SchemaNode): SchemaNode => ({ k: 'record', keys, value });
-const partialRecordNode = (keys: readonly string[], value: SchemaNode): SchemaNode => ({ k: 'partialRecord', keys, value });
-const objNode = (fields: Record<string, SchemaNode>, optional: readonly string[] = []): SchemaNode => ({
-  k: 'object',
-  fields,
-  optional,
+type OptionList = readonly string[];
+
+const ref = (name: string): JsonSchema => ({ $ref: `#/$defs/${name}` });
+const str = (extra: JsonSchema = {}): JsonSchema => ({ type: 'string', ...extra });
+const id = (): JsonSchema => str({ pattern: ID_SOURCE, 'x-patternCode': 'ID_INVALID' });
+const nat = (): JsonSchema => str({ pattern: NAT_SOURCE, 'x-patternCode': 'NAT_INVALID' });
+const signed = (): JsonSchema => str({ pattern: SIGNED_SOURCE, 'x-patternCode': 'SIGNED_INVALID' });
+const sha = (): JsonSchema => str({ pattern: SHA_SOURCE, 'x-patternCode': 'SHA256_INVALID' });
+const enumStr = (values: readonly string[]): JsonSchema => ({ type: 'string', enum: [...values] });
+const num = (extra: JsonSchema = {}): JsonSchema => ({ type: 'number', ...extra });
+const gt0 = (): JsonSchema => ({ type: 'number', exclusiveMinimum: 0 });
+const ge0 = (): JsonSchema => ({ type: 'number', minimum: 0 });
+const ratio = (): JsonSchema => ({ type: 'number', minimum: 0, maximum: 1 });
+const int = (extra: JsonSchema = {}): JsonSchema => ({ type: 'integer', ...extra });
+const intNonNeg: JsonSchema = { type: 'integer', minimum: 0, maximum: MS_MAX };
+const intPos: JsonSchema = { type: 'integer', minimum: 1, maximum: MS_MAX };
+const safeNonNegInt: JsonSchema = intNonNeg;
+const ms = (): JsonSchema => ({ type: 'integer', minimum: 0, maximum: MS_MAX });
+const gram = (): JsonSchema => ({ type: 'integer', minimum: 1, maximum: MS_MAX });
+const bool = (): JsonSchema => ({ type: 'boolean' });
+const arr = (items: JsonSchema, extra: JsonSchema = {}): JsonSchema => ({ type: 'array', items, ...extra });
+const tuple = (items: readonly JsonSchema[]): JsonSchema => ({
+  type: 'array',
+  prefixItems: [...items],
+  minItems: items.length,
+  maxItems: items.length,
+  items: false,
 });
-const unionNode = (
+const dict = (value: JsonSchema): JsonSchema => ({
+  type: 'object',
+  propertyNames: { pattern: KEY_SOURCE },
+  additionalProperties: value,
+  'x-idKeys': true,
+});
+const record = (keys: readonly string[], value: JsonSchema): JsonSchema => {
+  const properties: Record<string, JsonSchema> = {};
+  for (const key of keys) properties[key] = value;
+  return { type: 'object', properties, required: [...keys], additionalProperties: false };
+};
+const partialRecord = (keys: readonly string[], value: JsonSchema): JsonSchema => {
+  const properties: Record<string, JsonSchema> = {};
+  for (const key of keys) properties[key] = value;
+  return { type: 'object', properties, additionalProperties: false };
+};
+const obj = (properties: Record<string, JsonSchema>, optional: OptionList = []): JsonSchema => {
+  const required = Object.keys(properties).filter((key) => !optional.includes(key));
+  return { type: 'object', properties, ...(required.length > 0 ? { required } : {}), additionalProperties: false };
+};
+const tagged = (
   field: string,
-  variants: readonly { tags: readonly string[]; node: SchemaNode }[]
-): SchemaNode => ({ k: 'union', field, variants });
-const lazyNode = (get: () => SchemaNode): SchemaNode => ({ k: 'lazy', get });
+  tag: string,
+  properties: Record<string, JsonSchema> = {},
+  optional: OptionList = []
+): JsonSchema => obj({ [field]: { const: tag }, ...properties }, optional);
+const taggedAll = (
+  field: string,
+  tags: readonly string[],
+  properties: Record<string, JsonSchema> = {},
+  optional: OptionList = []
+): JsonSchema[] => tags.map((tag) => tagged(field, tag, properties, optional));
 
-const statsSchema = recordNode(STAT_KEYS, natNode);
-const curveSchema = objNode({ k: gt0(), maxEffect: ratioNode });
-const luckCurveSchema = objNode({ k: gt0(), maxMultiplier: gt0() });
-const boundsSchema = objNode({ min: numNode, max: numNode });
-const durationSchema = objNode({ minRealMs: msNode, maxActiveMs: msNode, minWorkMs: msNode, maxWorkMs: msNode });
-const piecewiseSchema = objNode({ points: arrNode(objNode({ x: numNode, y: numNode })) });
-const versionSchema = objNode({ schemaVersion: intNonNeg, configVersion: idNode, engineVersion: idNode });
+const Curve = obj({ k: gt0(), maxEffect: ratio() });
+const LuckCurve = obj({ k: gt0(), maxMultiplier: gt0() });
+const Bounds = obj({ min: num(), max: num() });
+const Piecewise = obj({ points: arr(obj({ x: num(), y: num() })) });
+const DurationBounds = obj({ minRealMs: ms(), maxActiveMs: ms(), minWorkMs: ms(), maxWorkMs: ms() });
+const Version = obj({ schemaVersion: intNonNeg, configVersion: id(), engineVersion: id() });
 
-const conditionSchema: SchemaNode = lazyNode(() =>
-  unionNode('type', [
-    { tags: ['ALL', 'ANY'], node: objNode({ type: enumNode(['ALL', 'ANY']), children: arrNode(conditionSchema) }) },
-    { tags: ['NOT'], node: objNode({ type: litNode('NOT'), child: conditionSchema }) },
-    {
-      tags: ['REGION_UNLOCKED', 'POSITION_DISCOVERED', 'DISCOVERY', 'EQUIPMENT_OWNED', 'ACHIEVEMENT',
+const ConditionBranch: JsonSchema = {
+  oneOf: [
+    ...taggedAll('type', ['ALL', 'ANY'], { children: arr(ref('Condition')) }),
+    tagged('type', 'NOT', { child: ref('Condition') }),
+    ...taggedAll(
+      'type',
+      ['REGION_UNLOCKED', 'POSITION_DISCOVERED', 'DISCOVERY', 'EQUIPMENT_OWNED', 'ACHIEVEMENT',
         'CURRENT_REGION', 'CURRENT_POSITION', 'CURRENT_BAIT', 'CURRENT_ROD', 'DAY_PHASE', 'WEATHER'],
-      node: objNode({
-        type: enumNode(['REGION_UNLOCKED', 'POSITION_DISCOVERED', 'DISCOVERY', 'EQUIPMENT_OWNED', 'ACHIEVEMENT',
-          'CURRENT_REGION', 'CURRENT_POSITION', 'CURRENT_BAIT', 'CURRENT_ROD', 'DAY_PHASE', 'WEATHER']),
-        id: idNode,
-      }),
-    },
-    { tags: ['LEVEL'], node: objNode({ type: litNode('LEVEL'), min: natNode }) },
-    {
-      tags: ['SPECIES_COUNT'],
-      node: objNode({ type: litNode('SPECIES_COUNT'), min: intNonNeg, regionId: idNode }, ['regionId']),
-    },
-    {
-      tags: ['RECORD'],
-      node: objNode({ type: litNode('RECORD'), speciesId: idNode, minG: gramNode, regionId: idNode }, ['regionId']),
-    },
-    {
-      tags: ['STAT'],
-      node: objNode({ type: litNode('STAT'), key: enumNode(STAT_KEYS_ALL), cmp: enumNode(CMP), value: natNode }),
-    },
-    { tags: ['ELIGIBLE_ATTEMPTS'], node: objNode({ type: litNode('ELIGIBLE_ATTEMPTS'), pityId: idNode, min: natNode }) },
-    { tags: ['OUTCOME'], node: objNode({ type: litNode('OUTCOME'), value: enumNode(OUTCOMES) }) },
-    { tags: ['FISH_SPECIES', 'FISH_COLOR'], node: objNode({ type: enumNode(['FISH_SPECIES', 'FISH_COLOR']), id: idNode }) },
-    { tags: ['FISH_WEIGHT'], node: objNode({ type: litNode('FISH_WEIGHT'), cmp: enumNode(CMP), weightG: gramNode }) },
-  ])
-);
+      { id: id() }
+    ),
+    tagged('type', 'LEVEL', { min: nat() }),
+    tagged('type', 'SPECIES_COUNT', { min: intNonNeg, regionId: id() }, ['regionId']),
+    tagged('type', 'RECORD', { speciesId: id(), minG: gram(), regionId: id() }, ['regionId']),
+    tagged('type', 'STAT', { key: enumStr(STAT_KEYS_ALL), cmp: enumStr(CMP), value: nat() }),
+    tagged('type', 'ELIGIBLE_ATTEMPTS', { pityId: id(), min: nat() }),
+    tagged('type', 'OUTCOME', { value: enumStr(OUTCOMES) }),
+    ...taggedAll('type', ['FISH_SPECIES', 'FISH_COLOR'], { id: id() }),
+    tagged('type', 'FISH_WEIGHT', { cmp: enumStr(CMP), weightG: gram() }),
+  ],
+};
 
-const rewardSchema: SchemaNode = unionNode('type', [
-  { tags: ['GOLD', 'XP'], node: objNode({ type: enumNode(['GOLD', 'XP']), amount: natNode }) },
-  { tags: ['BAIT'], node: objNode({ type: litNode('BAIT'), baitId: idNode, count: natNode }) },
-  {
-    tags: ['EQUIPMENT'],
-    node: objNode({ type: litNode('EQUIPMENT'), equipmentId: idNode, duplicateRewardId: idNode }, ['duplicateRewardId']),
-  },
-  { tags: ['DISCOVERY'], node: objNode({ type: litNode('DISCOVERY'), discoveryId: idNode }) },
-  { tags: ['COSMETIC'], node: objNode({ type: litNode('COSMETIC'), cosmeticId: idNode }) },
-]);
+const RewardBranch: JsonSchema = {
+  oneOf: [
+    ...taggedAll('type', ['GOLD', 'XP'], { amount: nat() }),
+    tagged('type', 'BAIT', { baitId: id(), count: nat() }),
+    tagged('type', 'EQUIPMENT', { equipmentId: id(), duplicateRewardId: id() }, ['duplicateRewardId']),
+    tagged('type', 'DISCOVERY', { discoveryId: id() }),
+    tagged('type', 'COSMETIC', { cosmeticId: id() }),
+  ],
+};
 
-const attributeRulesSchema = objNode({
-  initial: statsSchema,
-  pointsPerLevel: natNode,
-  castAgility: curveSchema,
-  reelAgility: curveSchema,
-  prepareAgility: curveSchema,
-  bitePerception: curveSchema,
-  fightStrength: curveSchema,
+const AttributeRules = obj({
+  initial: record(STAT_KEYS, nat()),
+  pointsPerLevel: nat(),
+  castAgility: Curve,
+  reelAgility: Curve,
+  prepareAgility: Curve,
+  bitePerception: Curve,
+  fightStrength: Curve,
 });
 
-const rodDefSchema = objNode({
-  id: idNode,
-  nameKey: idNode,
-  type: idNode,
-  quality: idNode,
-  isSpecial: boolNode,
-  statBonus: statsSchema,
-  maxCastM: numNode,
-  maxDepthM: numNode,
-  capacityN: numNode,
-  control: numNode,
-  sensitivity: ratioNode,
-  reelEfficiency: numNode,
-  castBaseMs: msNode,
-  castMsPerM: numNode,
-  useCondition: conditionSchema,
+const RodDef = obj({
+  id: id(),
+  nameKey: id(),
+  type: id(),
+  quality: id(),
+  isSpecial: bool(),
+  statBonus: record(STAT_KEYS, nat()),
+  maxCastM: num(),
+  maxDepthM: num(),
+  capacityN: num(),
+  control: num(),
+  sensitivity: ratio(),
+  reelEfficiency: num(),
+  castBaseMs: ms(),
+  castMsPerM: num(),
+  useCondition: ref('Condition'),
 });
 
-const lineDefSchema = objNode({
-  id: idNode,
-  nameKey: idNode,
-  material: idNode,
-  quality: idNode,
-  lengthM: numNode,
-  capacityN: numNode,
-  stealth: ratioNode,
-  burstBuffer: ratioNode,
-  signal: ratioNode,
-  useCondition: conditionSchema,
+const LineDef = obj({
+  id: id(),
+  nameKey: id(),
+  material: id(),
+  quality: id(),
+  lengthM: num(),
+  capacityN: num(),
+  stealth: ratio(),
+  burstBuffer: ratio(),
+  signal: ratio(),
+  useCondition: ref('Condition'),
 });
 
-const baitDefSchema = objNode({
-  id: idNode,
-  nameKey: idNode,
-  kind: enumNode(BAIT_KINDS),
-  attraction: numNode,
-  speciesPreference: objNode({
-    default: numNode,
-    byDiet: dictNode(numNode),
-    bySpecies: dictNode(numNode),
-    byRegionSpecies: dictNode(dictNode(numNode)),
+const BaitDef = obj({
+  id: id(),
+  nameKey: id(),
+  kind: enumStr(BAIT_KINDS),
+  attraction: num(),
+  speciesPreference: obj({
+    default: num(),
+    byDiet: dict(num()),
+    bySpecies: dict(num()),
+    byRegionSpecies: dict(dict(num())),
   }),
-  weightPreference: objNode({
-    defaultByGrade: recordNode(GRADES, numNode),
-    bySpeciesGrade: dictNode(partialRecordNode(GRADES, numNode)),
+  weightPreference: obj({
+    defaultByGrade: record(GRADES, num()),
+    bySpeciesGrade: dict(partialRecord(GRADES, num())),
   }),
-  useCondition: conditionSchema,
-  referenceGold: natNode,
-  adSupplyTier: idNode,
+  useCondition: ref('Condition'),
+  referenceGold: nat(),
+  adSupplyTier: id(),
 }, ['adSupplyTier']);
 
-const regionDefSchema = objNode({
-  id: idNode,
-  nameKey: idNode,
-  waterType: enumNode(WATERS),
-  hidden: boolNode,
-  unlockCondition: conditionSchema,
-  unlockCostGold: natNode,
-  weatherProfileId: idNode,
-  eventIds: arrNode(idNode, true),
+const RegionDef = obj({
+  id: id(),
+  nameKey: id(),
+  waterType: enumStr(WATERS),
+  hidden: bool(),
+  unlockCondition: ref('Condition'),
+  unlockCostGold: nat(),
+  weatherProfileId: id(),
+  eventIds: arr(id(), { uniqueItems: true }),
 });
 
-const positionDefSchema = objNode({
-  id: idNode,
-  regionId: idNode,
-  distanceBand: idNode,
-  depthBand: idNode,
-  distanceM: numNode,
-  depthM: numNode,
-  hidden: boolNode,
-  discoveryId: idNode,
-  enabled: boolNode,
-  biteBaseMs: msNode,
+const PositionDef = obj({
+  id: id(),
+  regionId: id(),
+  distanceBand: id(),
+  depthBand: id(),
+  distanceM: num(),
+  depthM: num(),
+  hidden: bool(),
+  discoveryId: id(),
+  enabled: bool(),
+  biteBaseMs: ms(),
 }, ['discoveryId']);
 
-const populationDefSchema: SchemaNode = objNode({
-  id: idNode,
-  positionId: idNode,
-  speciesId: idNode,
-  baseWeight: numNode,
-  activityMultiplier: numNode,
-  gradeMultipliers: partialRecordNode(GRADES, numNode),
-  colorMultipliers: dictNode(numNode),
-  environmentProfileId: idNode,
-  eligibility: conditionSchema,
+const PopulationDef = obj({
+  id: id(),
+  positionId: id(),
+  speciesId: id(),
+  baseWeight: num(),
+  activityMultiplier: num(),
+  gradeMultipliers: partialRecord(GRADES, num()),
+  colorMultipliers: dict(num()),
+  environmentProfileId: id(),
+  eligibility: ref('Condition'),
 });
 
-const weightBandSchema = objNode({ grade: enumNode(GRADES), minG: gramNode, maxG: gramNode, baseWeight: numNode, shapeAlpha: numNode });
-const colorDefSchema = objNode({ id: idNode, baseWeight: numNode, priceMultiplier: numNode, xpBonusRate: ratioNode, assetKey: idNode });
+const WeightBand = obj({ grade: enumStr(GRADES), minG: gram(), maxG: gram(), baseWeight: num(), shapeAlpha: num() });
+const ColorDef = obj({ id: id(), baseWeight: num(), priceMultiplier: num(), xpBonusRate: ratio(), assetKey: id() });
 
-const combatProfileSchema = objNode({
-  referenceG: gramNode,
-  sustainN: numNode,
-  burstExtraN: numNode,
-  sustainExponent: numNode,
-  burstExponent: numNode,
-  hookDifficulty: piecewiseSchema,
-  baseHookRisk: ratioNode,
-  errorDifficulty: piecewiseSchema,
-  baseErrorRisk: ratioNode,
-  errorExtraForceN: piecewiseSchema,
-  fightBaseMs: piecewiseSchema,
+const CombatProfile = obj({
+  referenceG: gram(),
+  sustainN: num(),
+  burstExtraN: num(),
+  sustainExponent: num(),
+  burstExponent: num(),
+  hookDifficulty: Piecewise,
+  baseHookRisk: ratio(),
+  errorDifficulty: Piecewise,
+  baseErrorRisk: ratio(),
+  errorExtraForceN: Piecewise,
+  fightBaseMs: Piecewise,
 }, ['referenceG']);
 
-const xpProfileSchema = objNode({
-  baseXp: natNode,
-  referenceG: gramNode,
-  weightExponent: numNode,
-  weightMultiplier: boundsSchema,
-  firstSpeciesXp: natNode,
-  firstRegionXp: natNode,
-  firstColorXp: dictNode(natNode),
-  milestoneXp: partialRecordNode(GRADES, natNode),
+const XpProfile = obj({
+  baseXp: nat(),
+  referenceG: gram(),
+  weightExponent: num(),
+  weightMultiplier: Bounds,
+  firstSpeciesXp: nat(),
+  firstRegionXp: nat(),
+  firstColorXp: dict(nat()),
+  milestoneXp: partialRecord(GRADES, nat()),
 }, ['referenceG']);
 
-const speciesDefSchema = objNode({
-  id: idNode,
-  nameKey: idNode,
-  rarity: enumNode(RARITIES),
-  diet: idNode,
-  waterType: enumNode(WATERS),
-  visibility: enumNode(['NORMAL', 'HIDDEN']),
-  minWeightG: gramNode,
-  maxWeightG: gramNode,
-  referenceG: gramNode,
-  wariness: ratioNode,
-  baseActivity: numNode,
-  bands: arrNode(weightBandSchema),
-  colors: arrNode(colorDefSchema),
-  combat: combatProfileSchema,
-  xp: xpProfileSchema,
-  price: objNode({ baseGold: natNode, referenceG: gramNode, weightExponent: numNode }, ['referenceG']),
-  aquariumSpace: piecewiseSchema,
-  compatibilityTags: arrNode(idNode),
-  habitHintKeys: arrNode(idNode),
-  publicRegionIds: arrNode(idNode),
+const SpeciesDef = obj({
+  id: id(),
+  nameKey: id(),
+  rarity: enumStr(RARITIES),
+  diet: id(),
+  waterType: enumStr(WATERS),
+  visibility: enumStr(['NORMAL', 'HIDDEN']),
+  minWeightG: gram(),
+  maxWeightG: gram(),
+  referenceG: gram(),
+  wariness: ratio(),
+  baseActivity: num(),
+  bands: arr(WeightBand),
+  colors: arr(ColorDef),
+  combat: CombatProfile,
+  xp: XpProfile,
+  price: obj({ baseGold: nat(), referenceG: gram(), weightExponent: num() }, ['referenceG']),
+  aquariumSpace: Piecewise,
+  compatibilityTags: arr(id()),
+  habitHintKeys: arr(id()),
+  publicRegionIds: arr(id()),
 });
 
-const dayPhaseSchema = objNode({ id: idNode, startMinute: intNonNeg, endMinute: intNonNeg });
-
-const weatherProfileSchema = objNode({
-  id: idNode,
-  initial: dictNode(numNode),
-  transitions: dictNode(dictNode(numNode)),
-  durationGameMs: dictNode(objNode({ min: msNode, max: msNode })),
+const DayPhase = obj({ id: id(), startMinute: intNonNeg, endMinute: intNonNeg });
+const WeatherProfile = obj({
+  id: id(),
+  initial: dict(num()),
+  transitions: dict(dict(num())),
+  durationGameMs: dict(obj({ min: ms(), max: ms() })),
 });
-
-const envFactorsSchema = objNode({
-  activity: numNode,
-  speciesWeight: numNode,
-  grade: partialRecordNode(GRADES, numNode),
-  color: dictNode(numNode),
-  prohibited: boolNode,
+const EnvFactors = obj({
+  activity: num(),
+  speciesWeight: num(),
+  grade: partialRecord(GRADES, num()),
+  color: dict(num()),
+  prohibited: bool(),
 });
+const EnvironmentProfile = obj({ id: id(), byDay: dict(EnvFactors), byWeather: dict(EnvFactors) });
 
-const environmentProfileSchema = objNode({ id: idNode, byDay: dictNode(envFactorsSchema), byWeather: dictNode(envFactorsSchema) });
+const ModifierBranch: JsonSchema = {
+  oneOf: [
+    ...taggedAll('channel', ['ACTIVITY', 'SPECIES_WEIGHT'], { factor: num(), regionId: id(), positionId: id(), speciesId: id() }, ['positionId', 'speciesId']),
+    tagged('channel', 'GRADE_WEIGHT', { factor: num(), grade: enumStr(GRADES), regionId: id(), positionId: id(), speciesId: id() }, ['positionId', 'speciesId']),
+    tagged('channel', 'COLOR_WEIGHT', { factor: num(), colorId: id(), regionId: id(), positionId: id(), speciesId: id() }, ['positionId', 'speciesId']),
+    tagged('channel', 'TEMP_POPULATION', { population: ref('PopulationDef'), regionId: id() }),
+    tagged('channel', 'PROHIBIT', { regionId: id(), positionId: id(), speciesId: id() }, ['positionId', 'speciesId']),
+  ],
+};
 
-const modifierSchema: SchemaNode = unionNode('channel', [
-  {
-    tags: ['ACTIVITY', 'SPECIES_WEIGHT'],
-    node: objNode({
-      channel: enumNode(['ACTIVITY', 'SPECIES_WEIGHT']), factor: multNode, regionId: idNode, positionId: idNode, speciesId: idNode,
-    }, ['positionId', 'speciesId']),
-  },
-  {
-    tags: ['GRADE_WEIGHT'],
-    node: objNode({
-      channel: litNode('GRADE_WEIGHT'), factor: multNode, grade: enumNode(GRADES), regionId: idNode, positionId: idNode, speciesId: idNode,
-    }, ['positionId', 'speciesId']),
-  },
-  {
-    tags: ['COLOR_WEIGHT'],
-    node: objNode({
-      channel: litNode('COLOR_WEIGHT'), factor: multNode, colorId: idNode, regionId: idNode, positionId: idNode, speciesId: idNode,
-    }, ['positionId', 'speciesId']),
-  },
-  { tags: ['TEMP_POPULATION'], node: objNode({ channel: litNode('TEMP_POPULATION'), population: populationDefSchema, regionId: idNode }) },
-  {
-    tags: ['PROHIBIT'],
-    node: objNode({ channel: litNode('PROHIBIT'), regionId: idNode, positionId: idNode, speciesId: idNode }, ['positionId', 'speciesId']),
-  },
-]);
-
-const pityDefSchema = objNode({
-  id: idNode,
-  eligible: conditionSchema,
-  targetDiscoveryId: idNode,
-  targetEquipmentId: idNode,
-  curve: piecewiseSchema,
+const PityDef = obj({
+  id: id(),
+  eligible: ref('Condition'),
+  targetDiscoveryId: id(),
+  targetEquipmentId: id(),
+  curve: Piecewise,
   maxMultiplier: gt0(),
 }, ['targetDiscoveryId', 'targetEquipmentId']);
 
-const eventDefSchema: SchemaNode = unionNode('category', [
-  {
-    tags: ['ENVIRONMENT'],
-    node: objNode({
-      id: idNode, category: litNode('ENVIRONMENT'), regionId: idNode, eligibility: conditionSchema, stackGroup: idNode,
-      checkEveryGameMs: msNode, durationGameMs: msNode, chance: ratioNode, modifiers: arrNode(modifierSchema),
+const EventDefBranch: JsonSchema = {
+  oneOf: [
+    tagged('category', 'ENVIRONMENT', {
+      id: id(), regionId: id(), eligibility: ref('Condition'), stackGroup: id(),
+      checkEveryGameMs: ms(), durationGameMs: ms(), chance: ratio(), modifiers: arr(ModifierBranch),
     }),
-  },
-  {
-    tags: ['REPLACEMENT'],
-    node: objNode({
-      id: idNode, category: litNode('REPLACEMENT'), trigger: litNode('BEFORE_DRAW'), eligibility: conditionSchema,
-      chance: ratioNode, luck: luckCurveSchema, pityId: idNode, rewardId: idNode, claimKey: idNode, recoveryMs: msNode,
+    tagged('category', 'REPLACEMENT', {
+      id: id(), trigger: { const: 'BEFORE_DRAW' }, eligibility: ref('Condition'),
+      chance: ratio(), luck: LuckCurve, pityId: id(), rewardId: id(), claimKey: id(), recoveryMs: ms(),
     }, ['luck', 'pityId', 'claimKey']),
-  },
-  {
-    tags: ['EXTRA', 'DISCOVERY'],
-    node: objNode({
-      id: idNode, category: enumNode(['EXTRA', 'DISCOVERY']), trigger: litNode('AFTER_SETTLEMENT'), eligibility: conditionSchema,
-      chance: ratioNode, luck: luckCurveSchema, pityId: idNode, rewardId: idNode, claimKey: idNode,
+    ...taggedAll('category', ['EXTRA', 'DISCOVERY'], {
+      id: id(), trigger: { const: 'AFTER_SETTLEMENT' }, eligibility: ref('Condition'),
+      chance: ratio(), luck: LuckCurve, pityId: id(), rewardId: id(), claimKey: id(),
     }, ['luck', 'pityId', 'claimKey']),
-  },
-  { tags: ['ENCOUNTER'], node: objNode({ id: idNode, category: litNode('ENCOUNTER'), eligibility: conditionSchema, presentationKey: idNode }) },
-]);
+    tagged('category', 'ENCOUNTER', { id: id(), eligibility: ref('Condition'), presentationKey: id() }),
+  ],
+};
 
-const discoveryDefSchema = objNode({
-  id: idNode,
-  hidden: boolNode,
-  condition: conditionSchema,
-  unlockRegionIds: arrNode(idNode, true),
-  unlockPositionIds: arrNode(idNode, true),
-  logKey: idNode,
+const DiscoveryDef = obj({
+  id: id(),
+  hidden: bool(),
+  condition: ref('Condition'),
+  unlockRegionIds: arr(id(), { uniqueItems: true }),
+  unlockPositionIds: arr(id(), { uniqueItems: true }),
+  logKey: id(),
 });
 
-const achievementDefSchema = objNode({
-  id: idNode,
-  nameKey: idNode,
-  visibility: enumNode(['NORMAL', 'HIDDEN']),
-  condition: conditionSchema,
-  rewardId: idNode,
-  stageGroup: idNode,
+const AchievementDef = obj({
+  id: id(),
+  nameKey: id(),
+  visibility: enumStr(['NORMAL', 'HIDDEN']),
+  condition: ref('Condition'),
+  rewardId: id(),
+  stageGroup: id(),
   stageOrder: intNonNeg,
 }, ['stageGroup', 'stageOrder']);
 
-const itemRefSchema: SchemaNode = unionNode('kind', [
-  { tags: ['ROD', 'LINE', 'BAIT'], node: objNode({ kind: enumNode(['ROD', 'LINE', 'BAIT']), id: idNode }) },
-]);
+const ItemRefBranch: JsonSchema = {
+  oneOf: taggedAll('kind', ['ROD', 'LINE', 'BAIT'], { id: id() }),
+};
 
-const shopOfferSchema = objNode({
-  id: idNode,
-  scopeRegionId: idNode,
-  item: itemRefSchema,
-  priceGold: natNode,
-  condition: conditionSchema,
-  enabled: boolNode,
+const ShopOffer = obj({
+  id: id(),
+  scopeRegionId: id(),
+  item: ItemRefBranch,
+  priceGold: nat(),
+  condition: ref('Condition'),
+  enabled: bool(),
 }, ['scopeRegionId']);
 
-const warehouseTierSchema = objNode({ id: idNode, previousId: idNode, capacity: intPos, costGold: natNode }, ['previousId']);
-const slotTierSchema = objNode({ id: idNode, previousId: idNode, capacity: intPos, costGold: natNode }, ['previousId']);
-
-const tankTypeSchema = objNode({
-  id: idNode,
-  waterType: enumNode(WATERS),
-  allowedTags: arrNode(idNode, true),
-  maxWeightG: gramNode,
-  spaceUnits: natNode,
-  priceGold: natNode,
-  condition: conditionSchema,
-  upgradeFromIds: arrNode(idNode, true),
+const WarehouseTier = obj({ id: id(), previousId: id(), capacity: intPos, costGold: nat() }, ['previousId']);
+const SlotTier = obj({ id: id(), previousId: id(), capacity: intPos, costGold: nat() }, ['previousId']);
+const TankType = obj({
+  id: id(),
+  waterType: enumStr(WATERS),
+  allowedTags: arr(id(), { uniqueItems: true }),
+  maxWeightG: gram(),
+  spaceUnits: nat(),
+  priceGold: nat(),
+  condition: ref('Condition'),
+  upgradeFromIds: arr(id(), { uniqueItems: true }),
 });
 
-const timingRulesSchema = objNode({
-  cast: durationSchema,
-  wait: durationSchema,
-  fight: durationSchema,
-  prepare: durationSchema,
-  prepareMs: recordNode([...OUTCOMES, ...FAILURES], msNode),
-  reelOperationMs: msNode,
-  reelBaseMps: numNode,
-  signalRodWeight: ratioNode,
-  signalMaxReduction: ratioNode,
-  triangle: objNode({ a: numNode, mode: numNode, b: numNode }),
-  activity: boundsSchema,
-  emptyTimeoutMs: msNode,
-  maxRateMicro: natNode,
+const TimingRules = obj({
+  cast: DurationBounds,
+  wait: DurationBounds,
+  fight: DurationBounds,
+  prepare: DurationBounds,
+  prepareMs: record([...OUTCOMES, ...FAILURES], ms()),
+  reelOperationMs: ms(),
+  reelBaseMps: num(),
+  signalRodWeight: ratio(),
+  signalMaxReduction: ratio(),
+  triangle: obj({ a: num(), mode: num(), b: num() }),
+  activity: Bounds,
+  emptyTimeoutMs: ms(),
+  maxRateMicro: nat(),
 });
 
-const probabilityRulesSchema = objNode({
-  stealthMaxLoss: ratioNode,
-  speciesLuck: recordNode(RARITIES, luckCurveSchema),
-  gradeLuck: recordNode(GRADES, luckCurveSchema),
-  colorLuck: dictNode(luckCurveSchema),
-  activityBounds: boundsSchema,
-  speciesBounds: boundsSchema,
-  gradeBounds: boundsSchema,
-  colorBounds: boundsSchema,
-  specialColorCap: ratioNode,
-  replacementCap: ratioNode,
-  extraCap: ratioNode,
+const ProbabilityRules = obj({
+  stealthMaxLoss: ratio(),
+  speciesLuck: record(RARITIES, LuckCurve),
+  gradeLuck: record(GRADES, LuckCurve),
+  colorLuck: dict(LuckCurve),
+  activityBounds: Bounds,
+  speciesBounds: Bounds,
+  gradeBounds: Bounds,
+  colorBounds: Bounds,
+  specialColorCap: ratio(),
+  replacementCap: ratio(),
+  extraCap: ratio(),
 });
 
-const captureRulesSchema = objNode({
-  forceReferenceN: gt0(),
-  strengthK: gt0(),
-  strengthMaxRisk: ratioNode,
-  strengthGamma: multNode,
-  hookSkill: curveSchema,
-  errorSkill: curveSchema,
-  hookControlExponent: multNode,
-  sustainProgress: ratioNode,
-  burstProgress: ratioNode,
-  strengthNodeRange: tupleNode([ratioNode, ratioNode]),
-  hookNodeRange: tupleNode([ratioNode, ratioNode]),
+const CaptureRules = obj({
+  forceReferenceN: num(),
+  strengthK: num(),
+  strengthMaxRisk: ratio(),
+  strengthGamma: num(),
+  hookSkill: Curve,
+  errorSkill: Curve,
+  hookControlExponent: num(),
+  sustainProgress: ratio(),
+  burstProgress: ratio(),
+  strengthNodeRange: tuple([ratio(), ratio()]),
+  hookNodeRange: tuple([ratio(), ratio()]),
 });
 
-const growthRulesSchema = objNode({
-  nextLevelA: gt0(),
-  nextLevelB: gt0(),
-  failRatio: ratioNode,
-  failXpCap: natNode,
-  capabilityExponent: multNode,
-  recordRelativeThreshold: ratioNode,
-  recordAbsoluteThresholdG: gramNode,
-  recordRewardXp: natNode,
+const GrowthRules = obj({
+  nextLevelA: num(),
+  nextLevelB: num(),
+  failRatio: ratio(),
+  failXpCap: nat(),
+  capabilityExponent: num(),
+  recordRelativeThreshold: ratio(),
+  recordAbsoluteThresholdG: gram(),
+  recordRewardXp: nat(),
   maxLevelUpsPerTransaction: intPos,
 });
 
-const economyRulesSchema = objNode({
-  minSaleGold: natNode,
-  resetInitialGold: natNode,
+const EconomyRules = obj({
+  minSaleGold: nat(),
+  resetInitialGold: nat(),
   resetMultiplier: intPos,
-  resetCapGold: natNode,
+  resetCapGold: nat(),
   freeResetCount: intNonNeg,
-  freeResetMaxLevel: natNode,
+  freeResetMaxLevel: nat(),
 });
 
-const offlineRulesSchema = objNode({ tiers: arrNode(objNode({ minLevel: natNode, allowanceMs: msNode })), maxMs: msNode });
+const OfflineRules = obj({ tiers: arr(obj({ minLevel: nat(), allowanceMs: ms() })), maxMs: ms() });
 
-const adsRulesSchema = objNode({
-  speedMultiplier: gt0(),
-  speedDurationMs: msNode,
+const AdsRules = obj({
+  speedMultiplier: num(),
+  speedDurationMs: ms(),
   speedDailyLimit: intNonNeg,
-  extensionMs: msNode,
+  extensionMs: ms(),
   extensionDailyLimit: intNonNeg,
-  goldRate: ratioNode,
-  goldCap: natNode,
-  goldClaimWindowMs: msNode,
-  requestTimeoutMs: msNode,
-  baitSupply: dictNode(objNode({ count: natNode, quotaGroup: idNode, dailyLimit: intPos })),
+  goldRate: ratio(),
+  goldCap: nat(),
+  goldClaimWindowMs: ms(),
+  requestTimeoutMs: ms(),
+  baitSupply: dict(obj({ count: nat(), quotaGroup: id(), dailyLimit: intPos })),
   resetDailyLimit: intNonNeg,
   quotaTimezoneOffsetMinutes: intNonNeg,
 });
 
-const persistenceSchema = objNode({
-  autoSaveIntervalMs: msNode,
+const PersistenceRules = obj({
+  autoSaveIntervalMs: ms(),
   checkpointMaxNodes: intNonNeg,
-  deleteConfirmMs: msNode,
-  clockToleranceMs: msNode,
+  deleteConfirmMs: ms(),
+  clockToleranceMs: ms(),
 });
 
-const inventorySchema = objNode({
-  baitStockLimit: natNode,
+const InventoryRules = obj({
+  baitStockLimit: nat(),
   maxBatch: intNonNeg,
   maxPageSize: intPos,
   maxEventSteps: intPos,
@@ -505,240 +473,164 @@ const inventorySchema = objNode({
   maxClosedReports: intNonNeg,
 });
 
-const worldSchema = objNode({ anchorRealMs: msNode, anchorGameMs: msNode, speed: litNode(12), dayPhases: arrNode(dayPhaseSchema) });
-const cosmeticSchema = objNode({ id: idNode, kind: enumNode(['TITLE', 'AVATAR_FRAME', 'DECOR']), nameKey: idNode });
+const WorldRules = obj({ anchorRealMs: ms(), anchorGameMs: ms(), speed: { const: 12 }, dayPhases: arr(DayPhase) });
+const Cosmetic = obj({ id: id(), kind: enumStr(['TITLE', 'AVATAR_FRAME', 'DECOR']), nameKey: id() });
 
-export const gameConfigSchema: SchemaNode = objNode({
-  version: versionSchema,
-  cosmetics: dictNode(cosmeticSchema),
-  contentHash: shaNode,
-  experiment: boolNode,
-  initial: objNode({
-    regionId: idNode,
-    positionId: idNode,
-    rodId: idNode,
-    lineId: idNode,
-    freeBaitId: idNode,
-    warehouseTierId: idNode,
-    slotTierId: idNode,
-    gold: natNode,
+const GameConfig = obj({
+  version: Version,
+  cosmetics: dict(Cosmetic),
+  contentHash: sha(),
+  experiment: bool(),
+  initial: obj({
+    regionId: id(),
+    positionId: id(),
+    rodId: id(),
+    lineId: id(),
+    freeBaitId: id(),
+    warehouseTierId: id(),
+    slotTierId: id(),
+    gold: nat(),
   }),
-  attributes: attributeRulesSchema,
-  admission: objNode({ lineReserve: ratioNode }),
-  timing: timingRulesSchema,
-  probability: probabilityRulesSchema,
-  capture: captureRulesSchema,
-  growth: growthRulesSchema,
-  economy: economyRulesSchema,
-  offline: offlineRulesSchema,
-  ads: adsRulesSchema,
-  persistence: persistenceSchema,
-  inventory: inventorySchema,
-  world: worldSchema,
-  rods: dictNode(rodDefSchema),
-  lines: dictNode(lineDefSchema),
-  baits: dictNode(baitDefSchema),
-  regions: dictNode(regionDefSchema),
-  positions: dictNode(positionDefSchema),
-  populations: dictNode(populationDefSchema),
-  species: dictNode(speciesDefSchema),
-  weather: dictNode(weatherProfileSchema),
-  environment: dictNode(environmentProfileSchema),
-  events: dictNode(eventDefSchema),
-  pity: dictNode(pityDefSchema),
-  discoveries: dictNode(discoveryDefSchema),
-  achievements: dictNode(achievementDefSchema),
-  rewards: dictNode(objNode({ id: idNode, items: arrNode(rewardSchema) })),
-  offers: dictNode(shopOfferSchema),
-  warehouse: dictNode(warehouseTierSchema),
-  slots: dictNode(slotTierSchema),
-  tanks: dictNode(tankTypeSchema),
+  attributes: AttributeRules,
+  admission: obj({ lineReserve: ratio() }),
+  timing: TimingRules,
+  probability: ProbabilityRules,
+  capture: CaptureRules,
+  growth: GrowthRules,
+  economy: EconomyRules,
+  offline: OfflineRules,
+  ads: AdsRules,
+  persistence: PersistenceRules,
+  inventory: InventoryRules,
+  world: WorldRules,
+  rods: dict(RodDef),
+  lines: dict(LineDef),
+  baits: dict(BaitDef),
+  regions: dict(RegionDef),
+  positions: dict(PositionDef),
+  populations: dict(PopulationDef),
+  species: dict(SpeciesDef),
+  weather: dict(WeatherProfile),
+  environment: dict(EnvironmentProfile),
+  events: dict(EventDefBranch),
+  pity: dict(PityDef),
+  discoveries: dict(DiscoveryDef),
+  achievements: dict(AchievementDef),
+  rewards: dict(obj({ id: id(), items: arr(RewardBranch) })),
+  offers: dict(ShopOffer),
+  warehouse: dict(WarehouseTier),
+  slots: dict(SlotTier),
+  tanks: dict(TankType),
 });
 
-const configCollectionKeyNode = enumNode(CONFIG_COLLECTION_KEYS);
-
-export const manifestSchema: SchemaNode = objNode({
-  version: versionSchema,
-  legacyRulesetVersion: idNode,
-  contentPackId: idNode,
-  contentHash: shaNode,
-  experiment: boolNode,
-  enabledFeatures: arrNode(idNode, true),
-  collections: arrNode(objNode({ collection: configCollectionKeyNode, count: intNonNeg, sha256: shaNode })),
+const ConfigCollectionDigest = obj({ collection: enumStr(CONFIG_COLLECTION_KEYS as unknown as string[]), count: intNonNeg, sha256: sha() });
+const ConfigManifest = obj({
+  version: Version,
+  legacyRulesetVersion: id(),
+  contentPackId: id(),
+  contentHash: sha(),
+  experiment: bool(),
+  enabledFeatures: arr(id(), { uniqueItems: true }),
+  collections: arr(ConfigCollectionDigest),
 }, ['legacyRulesetVersion']);
 
-export function validateNode(
-  node: SchemaNode,
-  value: unknown,
-  path: string,
-  issues: ConfigIssue[]
-): void {
-  switch (node.k) {
-    case 'string': {
-      if (typeof value !== 'string') {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected string'));
-        return;
-      }
-      if (node.id === true && !ID_PATTERN.test(value)) {
-        issues.push(makeIssue(path, 'ID_INVALID', `invalid id ${JSON.stringify(value)}`));
-      }
-      if (node.nat === true && !isNat(value)) {
-        issues.push(makeIssue(path, 'NAT_INVALID', `invalid Nat ${JSON.stringify(value)}`));
-      }
-      if (node.signed === true && !isSigned(value)) {
-        issues.push(makeIssue(path, 'SIGNED_INVALID', `invalid Signed ${JSON.stringify(value)}`));
-      }
-      if (node.sha256 === true && !SHA256_HEX_PATTERN.test(value)) {
-        issues.push(makeIssue(path, 'SHA256_INVALID', 'expected lowercase 64-hex SHA-256'));
-      }
-      if (node.enum !== undefined && !node.enum.includes(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_ENUM', `expected one of ${node.enum.join(', ')}`));
-      }
-      return;
-    }
-    case 'number': {
-      if (typeof value !== 'number' || !isFiniteNumber(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected finite number'));
-        return;
-      }
-      if ((node.int === true || node.safe === true) && !Number.isInteger(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_NUMBER', 'expected integer'));
-        return;
-      }
-      if (node.safe === true && !Number.isSafeInteger(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_NUMBER', 'expected safe integer'));
-      }
-      if (node.min !== undefined && value < node.min) {
-        issues.push(makeIssue(path, 'SCHEMA_NUMBER', `must be >= ${node.min}`));
-      }
-      if (node.max !== undefined && value > node.max) {
-        issues.push(makeIssue(path, 'SCHEMA_NUMBER', `must be <= ${node.max}`));
-      }
-      if (node.gt !== undefined && !(value > node.gt)) {
-        issues.push(makeIssue(path, 'SCHEMA_NUMBER', `must be > ${node.gt}`));
-      }
-      return;
-    }
-    case 'boolean': {
-      if (typeof value !== 'boolean') issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected boolean'));
-      return;
-    }
-    case 'literal': {
-      if (value !== node.value) issues.push(makeIssue(path, 'SCHEMA_LITERAL', `expected ${String(node.value)}`));
-      return;
-    }
-    case 'array': {
-      if (!Array.isArray(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected array'));
-        return;
-      }
-      value.forEach((item, index) => validateNode(node.items, item, pointer(path, index), issues));
-      if (node.unique === true) {
-        const seen = new Set<string>();
-        value.forEach((item, index) => {
-          if (typeof item === 'string') {
-            if (seen.has(item)) issues.push(makeIssue(pointer(path, index), 'SCHEMA_DUPLICATE', `duplicate value ${JSON.stringify(item)}`));
-            seen.add(item);
-          }
-        });
-      }
-      return;
-    }
-    case 'tuple': {
-      if (!Array.isArray(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected array'));
-        return;
-      }
-      if (value.length !== node.items.length) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', `expected tuple of length ${node.items.length}`));
-        return;
-      }
-      node.items.forEach((item, index) => validateNode(item, value[index], pointer(path, index), issues));
-      return;
-    }
-    case 'dict': {
-      if (!isPlainObject(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected object dictionary'));
-        return;
-      }
-      for (const key of Object.keys(value)) {
-        const keyPath = pointer(path, key);
-        if (FORBIDDEN_KEYS.has(key)) issues.push(makeIssue(keyPath, 'FORBIDDEN_KEY', `forbidden key ${key}`));
-        else if (!ID_PATTERN.test(key)) issues.push(makeIssue(keyPath, 'ID_INVALID', `invalid dictionary key ${JSON.stringify(key)}`));
-        validateNode(node.value, value[key], keyPath, issues);
-      }
-      return;
-    }
-    case 'record': {
-      if (!isPlainObject(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected object record'));
-        return;
-      }
-      const allowed = new Set(node.keys);
-      for (const key of Object.keys(value)) {
-        if (!allowed.has(key)) issues.push(makeIssue(pointer(path, key), 'SCHEMA_UNKNOWN_FIELD', `unknown field ${key}`));
-      }
-      for (const key of node.keys) {
-        if (!Object.prototype.hasOwnProperty.call(value, key)) {
-          issues.push(makeIssue(pointer(path, key), 'SCHEMA_REQUIRED', `missing required field ${key}`));
-        } else {
-          validateNode(node.value, value[key], pointer(path, key), issues);
-        }
-      }
-      return;
-    }
-    case 'partialRecord': {
-      if (!isPlainObject(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected object record'));
-        return;
-      }
-      const allowed = new Set(node.keys);
-      for (const key of Object.keys(value)) {
-        if (!allowed.has(key)) issues.push(makeIssue(pointer(path, key), 'SCHEMA_UNKNOWN_FIELD', `unknown field ${key}`));
-        else validateNode(node.value, value[key], pointer(path, key), issues);
-      }
-      return;
-    }
-    case 'object': {
-      if (!isPlainObject(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected object'));
-        return;
-      }
-      const optional = new Set(node.optional ?? []);
-      for (const key of Object.keys(value)) {
-        if (!Object.prototype.hasOwnProperty.call(node.fields, key)) {
-          issues.push(makeIssue(pointer(path, key), 'SCHEMA_UNKNOWN_FIELD', `unknown field ${key}`));
-        }
-      }
-      for (const [key, child] of Object.entries(node.fields)) {
-        if (!Object.prototype.hasOwnProperty.call(value, key)) {
-          if (!optional.has(key)) issues.push(makeIssue(pointer(path, key), 'SCHEMA_REQUIRED', `missing required field ${key}`));
-          continue;
-        }
-        validateNode(child, value[key], pointer(path, key), issues);
-      }
-      return;
-    }
-    case 'union': {
-      if (!isPlainObject(value)) {
-        issues.push(makeIssue(path, 'SCHEMA_TYPE', 'expected discriminated union object'));
-        return;
-      }
-      const tag = value[node.field];
-      if (typeof tag !== 'string') {
-        issues.push(makeIssue(pointer(path, node.field), 'SCHEMA_UNION_TAG', `missing union discriminator ${node.field}`));
-        return;
-      }
-      const variant = node.variants.find((entry) => entry.tags.includes(tag));
-      if (variant === undefined) {
-        issues.push(makeIssue(pointer(path, node.field), 'SCHEMA_UNION_TAG', `unknown union tag ${JSON.stringify(tag)}`));
-        return;
-      }
-      validateNode(variant.node, value, path, issues);
-      return;
-    }
-    case 'lazy':
-      validateNode(node.get(), value, path, issues);
-      return;
-  }
+const ConfigPackInput = obj({ manifest: ConfigManifest, config: GameConfig });
+const JsonTextRawInput = obj({ format: { const: 'JSON_TEXT' }, manifestJson: { type: 'string' }, configJson: { type: 'string' } });
+const ParsedPackRawInput = obj({ format: { const: 'PARSED_PACK' }, pack: ConfigPackInput });
+
+const DEFS: Record<string, JsonSchema> = {
+  Version,
+  Condition: ConditionBranch,
+  Reward: RewardBranch,
+  Modifier: ModifierBranch,
+  EventDef: EventDefBranch,
+  ItemRef: ItemRefBranch,
+  AttributeRules,
+  RodDef,
+  LineDef,
+  BaitDef,
+  RegionDef,
+  PositionDef,
+  PopulationDef,
+  WeightBand,
+  ColorDef,
+  CombatProfile,
+  XpProfile,
+  SpeciesDef,
+  DayPhase,
+  WeatherProfile,
+  EnvFactors,
+  EnvironmentProfile,
+  PityDef,
+  DiscoveryDef,
+  AchievementDef,
+  ShopOffer,
+  WarehouseTier,
+  SlotTier,
+  TankType,
+  TimingRules,
+  ProbabilityRules,
+  CaptureRules,
+  GrowthRules,
+  EconomyRules,
+  OfflineRules,
+  AdsRules,
+  PersistenceRules,
+  InventoryRules,
+  WorldRules,
+  Cosmetic,
+  GameConfig,
+  ConfigCollectionDigest,
+  ConfigManifest,
+  ConfigPackInput,
+  JsonTextRawInput,
+  ParsedPackRawInput,
+};
+
+const SCHEMA_ID = 'https://json-schema.org/draft/2020-12/schema';
+
+export const JSON_SCHEMA_DEFS: Readonly<Record<string, JsonSchema>> = Object.freeze(DEFS);
+
+export const GAME_CONFIG_SCHEMA: JsonSchema = Object.freeze({
+  $schema: SCHEMA_ID,
+  $defs: DEFS,
+  $ref: '#/$defs/GameConfig',
+});
+
+export const CONFIG_MANIFEST_SCHEMA: JsonSchema = Object.freeze({
+  $schema: SCHEMA_ID,
+  $defs: DEFS,
+  $ref: '#/$defs/ConfigManifest',
+});
+
+export const CONFIG_PACK_INPUT_SCHEMA: JsonSchema = Object.freeze({
+  $schema: SCHEMA_ID,
+  $defs: DEFS,
+  $ref: '#/$defs/ConfigPackInput',
+});
+
+export const CONFIG_RAW_INPUT_SCHEMA: JsonSchema = Object.freeze({
+  $schema: SCHEMA_ID,
+  $defs: DEFS,
+  oneOf: [ref('JsonTextRawInput'), ref('ParsedPackRawInput')],
+});
+
+const validator = new JsonSchemaValidator(DEFS);
+
+export function validateGameConfigShape(value: unknown, path: string): ConfigIssue[] {
+  return validator.validate(GAME_CONFIG_SCHEMA, value, path);
 }
+
+export function validateManifestShape(value: unknown, path: string): ConfigIssue[] {
+  return validator.validate(CONFIG_MANIFEST_SCHEMA, value, path);
+}
+
+export function validatePackShape(value: unknown, path: string): ConfigIssue[] {
+  return validator.validate(CONFIG_PACK_INPUT_SCHEMA, value, path);
+}
+
+export function validateRawShape(value: unknown, path: string): ConfigIssue[] {
+  return validator.validate(CONFIG_RAW_INPUT_SCHEMA, value, path);
+}
+
+export { CONFIG_COLLECTION_KEYS };

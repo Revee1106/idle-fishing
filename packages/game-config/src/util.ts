@@ -1,18 +1,30 @@
 /**
- * BE-001 work package B: shared small utilities.
+ * BE-001 work package B: shared small utilities (rework 01).
  * No platform APIs; safe for Node, Cocos and WeChat runtimes.
  */
 import type { ConfigIssue } from '@idle-fishing/contracts';
 
-export const ID_PATTERN = /^[A-Za-z0-9_.:-]+$/;
+/** Static configuration ID (doc 15 §3): no colon; runtime IDs use prefixes elsewhere. */
+export const ID_PATTERN = /^[A-Za-z0-9_.-]+$/;
 export const NAT_PATTERN = /^(0|[1-9][0-9]*)$/;
 /** Canonical signed decimal: no "+", no leading zeros, no "-0". */
 export const SIGNED_PATTERN = /^(0|-?[1-9][0-9]*)$/;
 export const SHA256_HEX_PATTERN = /^[0-9a-f]{64}$/;
-export const FORBIDDEN_KEYS: ReadonlySet<string> = new Set(['__proto__', 'prototype', 'constructor']);
+/** Pattern for dictionary keys: safe static IDs except prototype-polluting names. */
+export const CONFIG_KEY_PATTERN = /^(?!(?:__proto__|constructor|prototype)$)[A-Za-z0-9_.-]+$/;
 
+const FORBIDDEN_KEYS: readonly string[] = Object.freeze(['__proto__', 'prototype', 'constructor']);
+
+/** Pure query; the backing list cannot be reached or mutated by callers. */
+export function isForbiddenKey(key: string): boolean {
+  return FORBIDDEN_KEYS.includes(key);
+}
+
+/** Plain JSON object only: prototype must be Object.prototype or null. */
 export function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
 }
 
 export function isValidId(value: unknown): value is string {
@@ -82,37 +94,52 @@ export function sortIssues(issues: readonly ConfigIssue[]): ConfigIssue[] {
   });
 }
 
+/** Deep-freeze the issue list and every issue object (validation results are immutable). */
+export function freezeIssues(issues: readonly ConfigIssue[]): readonly ConfigIssue[] {
+  const frozen = issues.map((issue) => Object.freeze({ ...issue }));
+  return Object.freeze(frozen) as readonly ConfigIssue[];
+}
+
 export function hasOwn(target: object, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(target, key);
 }
 
 /**
- * Deep clone of plain JSON data. Throws on unsupported values so a snapshot is
- * never created from data that could not be serialized deterministically.
+ * Deep clone of plain JSON data. Rejects non-JSON structures, sparse arrays,
+ * undefined elements, unsafe integers and cycles.
  */
 export function deepCloneJson<T>(value: T): T {
   const seen = new Set<object>();
-  const clone = (input: unknown): unknown => {
+  const clone = (input: unknown, path: string): unknown => {
     if (input === null) return null;
     switch (typeof input) {
       case 'string':
       case 'boolean':
         return input;
       case 'number':
-        if (!Number.isFinite(input)) throw new Error('non-finite number');
+        if (!Number.isFinite(input)) throw new Error(`non-finite number at ${path}`);
+        if (Object.is(input, -0)) throw new Error(`negative zero at ${path}`);
+        if (Number.isInteger(input) && !Number.isSafeInteger(input)) throw new Error(`unsafe integer at ${path}`);
         return input;
       case 'object': {
-        if (seen.has(input as object)) throw new Error('circular reference');
+        if (seen.has(input as object)) throw new Error(`circular reference at ${path}`);
+        if (!Array.isArray(input) && !isPlainObject(input)) throw new Error(`non-plain object at ${path}`);
         seen.add(input as object);
         let out: unknown;
         if (Array.isArray(input)) {
-          out = input.map((item) => clone(item));
+          const array: unknown[] = [];
+          for (let index = 0; index < input.length; index += 1) {
+            if (!(index in input)) throw new Error(`sparse array at ${path}/${index}`);
+            if (input[index] === undefined) throw new Error(`undefined array element at ${path}/${index}`);
+            array.push(clone(input[index], `${path}/${index}`));
+          }
+          out = array;
         } else {
           const record = input as Record<string, unknown>;
           const copy: Record<string, unknown> = {};
           for (const key of Object.keys(record)) {
-            if (FORBIDDEN_KEYS.has(key)) throw new Error(`forbidden key ${key}`);
-            copy[key] = clone(record[key]);
+            if (isForbiddenKey(key)) throw new Error(`forbidden key ${key} at ${path}`);
+            copy[key] = clone(record[key], `${path}/${key}`);
           }
           out = copy;
         }
@@ -120,18 +147,21 @@ export function deepCloneJson<T>(value: T): T {
         return out;
       }
       default:
-        throw new Error(`unsupported value type: ${typeof input}`);
+        throw new Error(`unsupported value type ${typeof input} at ${path}`);
     }
   };
-  return clone(value) as T;
+  return clone(value, '') as T;
 }
 
 /** Recursively freeze a plain data graph (arrays and objects). */
 export function deepFreeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
     Object.freeze(value);
-    const record = value as Record<string, unknown>;
-    for (const key of Object.keys(record)) deepFreeze(record[key]);
+    if (Array.isArray(value)) {
+      for (let index = 0; index < value.length; index += 1) deepFreeze(value[index]);
+    } else {
+      for (const key of Object.keys(value)) deepFreeze((value as Record<string, unknown>)[key]);
+    }
   }
   return value;
 }

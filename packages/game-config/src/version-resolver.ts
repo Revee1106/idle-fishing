@@ -1,7 +1,11 @@
 /**
- * ConfigVersionResolver: registers only packs that already passed
- * ConfigApi.validate, matches Version triples exactly and never falls back to
- * `current()` for a missing version (doc 16 §10.1).
+ * ConfigVersionResolver (rework 01).
+ *
+ * - Registration re-runs the full ConfigApi validation in this resolver's
+ *   usage and stores the resulting immutable snapshot; caller objects are never
+ *   trusted and never retained.
+ * - Registration never changes the active version. Activation is explicit.
+ * - Exact triple matching only; no fallback to current().
  */
 import type {
   ConfigManifest,
@@ -13,7 +17,9 @@ import type {
   Version,
   VersionResolver,
 } from '@idle-fishing/contracts';
-import { sameVersion, versionKey } from './manifest.ts';
+import { validateConfig } from './config-api.ts';
+import { versionKey } from './manifest.ts';
+import { isPlainObject } from './util.ts';
 
 interface RegisteredPack {
   readonly version: Version;
@@ -30,42 +36,66 @@ export class ConfigVersionResolver implements VersionResolver {
     this.usage = usage;
   }
 
-  /** Register a validated pack. Same triple + same hash is idempotent. */
-  register(pack: ValidatedConfigPack): Result<ValidatedConfigPack> {
-    const version = pack.manifest.version;
-    const key = versionKey(version);
-    const contentHash = pack.manifest.contentHash;
-    if (this.usage === 'RELEASE' && pack.manifest.experiment) {
-      return {
-        ok: false,
-        error: { code: 'CONFIG_INVALID', field: 'experiment', detail: 'RELEASE resolver cannot activate experimental packs', retryable: false },
-      };
+  register(candidate: ValidatedConfigPack): Result<ValidatedConfigPack> {
+    const invalid = (detail: string): Result<ValidatedConfigPack> => ({
+      ok: false,
+      error: { code: 'CONFIG_INVALID', field: 'pack', detail, retryable: false },
+    });
+    if (!isPlainObject(candidate) || !isPlainObject(candidate.manifest) || !isPlainObject(candidate.config)) {
+      return invalid('registration requires a validated pack with manifest and config objects');
     }
+    const result = validateConfig(
+      {
+        format: 'PARSED_PACK',
+        pack: { manifest: candidate.manifest, config: candidate.config },
+      },
+      this.usage
+    );
+    if (!result.ok) {
+      const detail = result.error.issues
+        .filter((issue) => issue.severity === 'ERROR')
+        .slice(0, 4)
+        .map((issue) => `${issue.path}:${issue.code}`)
+        .join('; ');
+      return invalid(detail.length > 0 ? detail : 'configuration did not pass validation');
+    }
+    const pack = result.data;
+    const key = versionKey(pack.manifest.version);
     const existing = this.packs.get(key);
     if (existing !== undefined) {
-      if (existing.contentHash === contentHash) {
-        this.currentKey = key;
-        return { ok: true, data: existing.pack };
-      }
-      return {
-        ok: false,
-        error: { code: 'CONFIG_INVALID', field: 'version', detail: 'same version triple registered with different contentHash', retryable: false },
-      };
+      if (existing.contentHash === pack.manifest.contentHash) return { ok: true, data: existing.pack };
+      return invalid('same version triple registered with different contentHash');
     }
-    this.packs.set(key, { version: { ...version }, contentHash, pack });
-    this.currentKey = key;
+    this.packs.set(key, {
+      version: { ...pack.manifest.version },
+      contentHash: pack.manifest.contentHash,
+      pack,
+    });
     return { ok: true, data: pack };
   }
 
+  /** Explicitly switch the active version. Failure leaves current() unchanged. */
+  activate(version: Version): Result<ConfigSnapshot> {
+    const key = versionKey(version);
+    const entry = this.packs.get(key);
+    if (entry === undefined) {
+      return {
+        ok: false,
+        error: { code: 'VERSION_UNSUPPORTED', field: 'version', detail: 'version is not registered', retryable: false },
+      };
+    }
+    this.currentKey = key;
+    return { ok: true, data: entry.pack.config };
+  }
+
   get(version: Version): ConfigSnapshot | undefined {
-    const entry = this.packs.get(versionKey(version));
-    return entry?.pack.config;
+    return this.packs.get(versionKey(version))?.pack.config;
   }
 
   current(): ConfigSnapshot {
-    if (this.currentKey === null) throw new Error('no validated config has been registered');
+    if (this.currentKey === null) throw new Error('no configuration has been activated');
     const entry = this.packs.get(this.currentKey);
-    if (entry === undefined) throw new Error('current config entry is missing');
+    if (entry === undefined) throw new Error('active configuration entry is missing');
     return entry.pack.config;
   }
 
@@ -77,9 +107,8 @@ export class ConfigVersionResolver implements VersionResolver {
     return this.packs.get(versionKey(version))?.pack.manifest;
   }
 
-  /** Exact-match helper for tests and application wiring. */
   has(version: Version): boolean {
-    return sameVersion(version, version) && this.packs.has(versionKey(version));
+    return this.packs.has(versionKey(version));
   }
 
   size(): number {

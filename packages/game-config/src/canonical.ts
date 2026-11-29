@@ -1,13 +1,13 @@
 /**
  * Canonical JSON for configuration hashing (doc 16 §10.2):
  * - object keys recursively sorted by UTF-16 code unit
- * - arrays keep their order
- * - no NaN / Infinity / undefined / bigint / -0
+ * - arrays keep their order; sparse arrays and undefined elements are rejected
+ * - no NaN / Infinity / undefined / bigint / -0 / non-plain objects
  * - integers beyond 2^53 must be Nat strings
  * - no Unicode normalization, no BOM
  * Hash input is UTF-8 bytes of the canonical string.
  */
-import { FORBIDDEN_KEYS } from './util.ts';
+import { isForbiddenKey, isPlainObject } from './util.ts';
 import { sha256HexFromBytes } from './sha256.ts';
 
 export class CanonicalJsonError extends Error {
@@ -17,7 +17,7 @@ export class CanonicalJsonError extends Error {
   }
 }
 
-const MAX_DEPTH = 128;
+const MAX_DEPTH = 4096;
 
 export function canonicalStringify(value: unknown): string {
   return write(value, 0, new Set<object>());
@@ -49,16 +49,23 @@ function write(value: unknown, depth: number, seen: Set<object>): string {
       break;
   }
   if (typeof value !== 'object') throw new CanonicalJsonError('unsupported value');
+  if (!Array.isArray(value) && !isPlainObject(value)) throw new CanonicalJsonError('non-plain object is not allowed');
   if (seen.has(value)) throw new CanonicalJsonError('circular reference');
   seen.add(value);
   let out: string;
   if (Array.isArray(value)) {
-    out = `[${value.map((item) => write(item, depth + 1, seen)).join(',')}]`;
+    const parts: string[] = [];
+    for (let index = 0; index < value.length; index += 1) {
+      if (!(index in value)) throw new CanonicalJsonError(`sparse array hole at ${index}`);
+      if (value[index] === undefined) throw new CanonicalJsonError(`undefined array element at ${index}`);
+      parts.push(write(value[index], depth + 1, seen));
+    }
+    out = `[${parts.join(',')}]`;
   } else {
     const record = value as Record<string, unknown>;
     const keys = Object.keys(record);
     for (const key of keys) {
-      if (FORBIDDEN_KEYS.has(key)) throw new CanonicalJsonError(`forbidden key: ${key}`);
+      if (isForbiddenKey(key)) throw new CanonicalJsonError(`forbidden key: ${key}`);
     }
     keys.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
     out = `{${keys.map((key) => `${JSON.stringify(key)}:${write(record[key], depth + 1, seen)}`).join(',')}}`;

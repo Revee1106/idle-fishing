@@ -9,6 +9,7 @@
 export * from './util.ts';
 export * from './canonical.ts';
 export * from './sha256.ts';
+export * from './json-schema.ts';
 export * from './strict-json.ts';
 export * from './schema.ts';
 export * from './manifest.ts';

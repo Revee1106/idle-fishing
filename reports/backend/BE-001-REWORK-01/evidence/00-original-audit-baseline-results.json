@@ -1,0 +1,501 @@
+{
+  "totalProbes": 48,
+  "passCount": 4,
+  "defectCount": 44,
+  "results": [
+    {
+      "id": "AUD-CANON-01",
+      "category": "canonical-hash",
+      "title": "Independent canonical JSON, SHA-256 & 22-collection digests match built package",
+      "status": "PASS",
+      "contentHash": "dd0b74a56eff9413af9055ed3a4f218f127d50671661613e2ca7958a0d3f1857",
+      "collectionCount": 22
+    },
+    {
+      "id": "AUD-BUG-01",
+      "category": "schema-crash",
+      "title": "Negative zero (-0) throws uncaught CanonicalJsonError out of validateConfig/inspectConfig",
+      "status": "DEFECT",
+      "jsonTextException": "CanonicalJsonError: negative zero is not allowed",
+      "parsedPackException": "CanonicalJsonError: negative zero is not allowed"
+    },
+    {
+      "id": "AUD-BUG-02",
+      "category": "schema-crash",
+      "title": "Sparse array bypasses schema Array.forEach, causes canonicalStringify to emit invalid JSON, and passes validateConfig in RELEASE",
+      "status": "DEFECT",
+      "canonicalOutput": "[,\"tag.x\"]",
+      "isValidJson": false,
+      "validateConfigAcceptedSparseArray": true,
+      "snapshotHoleAt0": true,
+      "snapshotLength": 2
+    },
+    {
+      "id": "AUD-BUG-03",
+      "category": "schema-strict",
+      "title": "Extra unknown properties on ConfigRawInput / ConfigPackInput are silently accepted",
+      "status": "DEFECT",
+      "parsedExtraAccepted": true,
+      "jsonExtraAccepted": true
+    },
+    {
+      "id": "AUD-BUG-04",
+      "category": "schema-strict",
+      "title": "Non-plain JS object (new Date) accepted as valid empty Dict in PARSED_PACK",
+      "status": "DEFECT",
+      "acceptedDateAsDict": true
+    },
+    {
+      "id": "AUD-JSON-01",
+      "category": "strict-json",
+      "title": "Strict JSON + schema handles Unicode-escaped dup keys, RFC6901 pointer escaping, trailing garbage, and __proto__",
+      "status": "PASS",
+      "escapedDupCode": "JSON_DUPLICATE_KEY",
+      "pointerEscapedPath": "/configJson/a~1b~0c",
+      "trailingCode": "JSON_PARSE",
+      "protoRejectedInValidate": true
+    },
+    {
+      "id": "AUD-ID-01",
+      "category": "schema-id",
+      "title": "Static config ID containing colon (:) is accepted despite doc 15 §3 ([a-zA-Z0-9_.-]+)",
+      "status": "DEFECT",
+      "acceptedColonId": true
+    },
+    {
+      "id": "AUD-VER-01",
+      "category": "version-resolver",
+      "title": "ConfigVersionResolver.register() unconditionally overwrites current() on historical registration and idempotent re-registration",
+      "status": "DEFECT",
+      "expectedCurrent": "cfg.v0.3.2",
+      "currentAfterHistory": "cfg.v0.3.1",
+      "currentAfterReregister": "cfg.v0.3.1"
+    },
+    {
+      "id": "AUD-VER-02",
+      "category": "version-resolver",
+      "title": "ConfigVersionResolver.register() accepts unvalidated tampered pack, leaks config.experiment=true in RELEASE, and retains mutable reference",
+      "status": "DEFECT",
+      "acceptedForged": true,
+      "currentConfigExperimentInRelease": true,
+      "mutatedInPlace": true
+    },
+    {
+      "id": "AUD-VER-03",
+      "category": "version-resolver",
+      "title": "versionKey uses \"|\" delimiter instead of JSON.stringify([...]) causing cross-field key collision",
+      "status": "DEFECT",
+      "regAOk": true,
+      "regBOk": false,
+      "lookupReturnedPackAVersion": {
+        "schemaVersion": 1,
+        "configVersion": "a|b",
+        "engineVersion": "c"
+      }
+    },
+    {
+      "id": "AUD-LEG-01",
+      "category": "legacy-mapping",
+      "title": "Fixture-only legacy.ruleset.v0.2 mapping is accepted in RELEASE usage",
+      "status": "DEFECT",
+      "acceptedInRelease": true
+    },
+    {
+      "id": "AUD-LEG-02",
+      "category": "legacy-mapping",
+      "title": "Exported LEGACY_RULESET_TO_ENGINE is a mutable Map at runtime allowing global rule poisoning",
+      "status": "DEFECT",
+      "runtimeMutated": true,
+      "injectedAcceptedInRelease": true
+    },
+    {
+      "id": "AUD-CFG01-01",
+      "category": "CFG01",
+      "title": "Valid Reward EQUIPMENT referencing LineDef (line.basic) is falsely rejected as missing rod",
+      "status": "DEFECT",
+      "expectRejected": false,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/rewards/reward.line/items/0/equipmentId",
+          "code": "REF_MISSING",
+          "message": "rod \"line.basic\" does not exist",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG01-02",
+      "category": "CFG01",
+      "title": "Valid Reward EQUIPMENT referencing reusable BaitDef (bait.reusable) is falsely rejected as missing rod",
+      "status": "DEFECT",
+      "expectRejected": false,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/rewards/reward.bait.reuse/items/0/equipmentId",
+          "code": "REF_MISSING",
+          "message": "rod \"bait.reusable\" does not exist",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG01-03",
+      "category": "CFG01",
+      "title": "Valid PityDef.targetEquipmentId referencing LineDef (line.basic) is falsely rejected as missing rod",
+      "status": "DEFECT",
+      "expectRejected": false,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/pity/pity.line/targetEquipmentId",
+          "code": "REF_MISSING",
+          "message": "rod \"line.basic\" does not exist",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-01",
+      "category": "CFG02",
+      "title": "Initial rod maxCastM (1m) < initial position distanceM (3m) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-02",
+      "category": "CFG02",
+      "title": "Initial line lengthM (4m) < hypot(3,4)/(1-0.1)=5.556m is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-03",
+      "category": "CFG02",
+      "title": "admission.lineReserve = 1 (effective line length 0) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-04",
+      "category": "CFG02",
+      "title": "Initial free bait with all-zero weightPreference.defaultByGrade is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-05",
+      "category": "CFG02",
+      "title": "Initial position where only active grade (RECORD 161..199g) exceeds rod/line capacityN is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-06",
+      "category": "CFG02",
+      "title": "Initial population with colorMultipliers.normal = 0 (zero colors available) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-07",
+      "category": "CFG02",
+      "title": "Initial bait.free.attraction = 0 (division by zero in bite rate) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG02-08",
+      "category": "CFG02",
+      "title": "Initial region with impossible unlockCondition (LEVEL >= 99) and unlockCostGold=0 is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-01",
+      "category": "CFG03",
+      "title": "probability.stealthMaxLoss = 1 violates doc 16 §5 (stealthMaxLoss < 1)",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-02",
+      "category": "CFG03",
+      "title": "probability.speciesBounds with min > max (min=2, max=0.5) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-03",
+      "category": "CFG03",
+      "title": "Negative weight in bait.consumable.speciesPreference.byRegionSpecies is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-04",
+      "category": "CFG03",
+      "title": "Negative weight in bait.consumable.weightPreference.bySpeciesGrade is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-05",
+      "category": "CFG03",
+      "title": "WeightBand shapeAlpha=1000 collapses discrete inverse-CDF span below 2^-53 (doc 16 §6)",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-06",
+      "category": "CFG03",
+      "title": "species.baseActivity = -1 on an otherwise valid species is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-07",
+      "category": "CFG03",
+      "title": "population.baseWeight = -1 on a secondary population is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG03-08",
+      "category": "CFG03",
+      "title": "semantics.ts:621 reports wrong JSON Pointer (/byDay/...) for negative /byWeather/... when keys share name",
+      "status": "DEFECT",
+      "actualIssue": {
+        "path": "/config/environment/env.pond/byDay/clear/activity",
+        "code": "CFG03_NEGATIVE_WEIGHT",
+        "message": "activity must be non-negative",
+        "severity": "ERROR"
+      }
+    },
+    {
+      "id": "AUD-CFG04-01",
+      "category": "CFG04",
+      "title": "rod.special with negative/zero physical stats (maxCastM=-10, capacityN=0, control=-1, reelEfficiency=0) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG04-02",
+      "category": "CFG04",
+      "title": "timing.reelBaseMps = 0 (division by zero in basic reel time) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/timing/reelBaseMps",
+          "code": "CFG04_PHYSICAL",
+          "message": "reelBaseMps must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG04-03",
+      "category": "CFG04",
+      "title": "timing.cast.minRealMs = 0 (zero-duration phase bound) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG04-04",
+      "category": "CFG04",
+      "title": "combat.fightBaseMs and hookDifficulty with negative y values are not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG04-05",
+      "category": "CFG04",
+      "title": "capture.strengthGamma = 0 (flat strength failure probability) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG05-01",
+      "category": "CFG05",
+      "title": "TEMP_POPULATION modifier with broken eligibility ref (missing regionId) and negative baseWeight is not rejected (conditionRoots skips TEMP_POPULATION)",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG05-02",
+      "category": "CFG05",
+      "title": "Condition scope violation: FISH_WEIGHT used inside region.unlockCondition (no fish exists in unlock scope, doc 10 §15)",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG06-01",
+      "category": "CFG06",
+      "title": "WeatherProfile declaring state \"rain\" in initial/durationGameMs but omitting \"rain\" row in transitions is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG07-01",
+      "category": "CFG07",
+      "title": "ShopOffer selling FREE bait (bait.free) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG07-02",
+      "category": "CFG07",
+      "title": "Duplicate ShopOffers for the same permanent rod across global + scoped region (different prices) are not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG08-01",
+      "category": "CFG08",
+      "title": "ads.baitSupply allowing REUSABLE bait and multiple distinct quotaGroups (violating shared daily limit=1 for premium consumable bait)",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG08-02",
+      "category": "CFG08",
+      "title": "ads.speedMultiplier = 1 (non-boosting multiplier) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG09-01",
+      "category": "CFG09",
+      "title": "species.xp.weightMultiplier with min > max (min=2, max=0.5) is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG09-02",
+      "category": "CFG09",
+      "title": "economy.minSaleGold = \"0\", persistence.autoSaveIntervalMs = 0, checkpointMaxNodes = 0 are not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG10-01",
+      "category": "CFG10",
+      "title": "species.aquariumSpace.points with decreasing x ([{x:199,y:1},{x:50,y:5}]) is not rejected (checkPiecewise omitted)",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG10-02",
+      "category": "CFG10",
+      "title": "Valid TankType with spaceUnits = \"0\" is not rejected",
+      "status": "DEFECT",
+      "expectRejected": true,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-SNAP-01",
+      "category": "immutability",
+      "title": "Returned ValidatedConfigPack manifest and config are recursively deep-frozen and isolated from caller input",
+      "status": "PASS",
+      "manifestFrozen": true,
+      "deepCollectionFrozen": true,
+      "deepPointsFrozen": true
+    }
+  ]
+}

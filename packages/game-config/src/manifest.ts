@@ -1,6 +1,9 @@
 /**
  * ConfigManifest, 22 collection digests, canonical content hash and legacy
- * ruleset mapping (doc 16 §10.1–10.2).
+ * ruleset mapping (doc 16 §10.1–10.2), rework 01.
+ *
+ * Formal runtime constants are module-private frozen records queried through
+ * pure functions; no mutable Map/Set is exported.
  */
 import type {
   ConfigCollectionDigest,
@@ -11,7 +14,7 @@ import type {
   Version,
 } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical } from './canonical.ts';
-import { compareUtf16, makeIssue, pointer } from './util.ts';
+import { compareUtf16, hasOwn, makeIssue, pointer } from './util.ts';
 
 export const CONFIG_COLLECTION_KEYS: readonly ConfigCollectionKey[] = Object.freeze([
   'rules', 'rods', 'lines', 'baits', 'regions', 'positions',
@@ -33,22 +36,31 @@ const RULES_SLICE_KEYS = [
 export const SUPPORTED_SCHEMA_VERSIONS: readonly number[] = Object.freeze([1]);
 
 /**
- * P0 feature whitelist. The v0.3 design does not define any P1/P2 feature IDs
- * for P0; the conservative runtime rule is that no feature flag is active in
- * P0 and any requested feature is rejected until the design publishes one.
+ * P0 feature whitelist. The v0.3 design defines no P0 feature IDs; until the
+ * design publishes one, no feature flag may be active.
  */
-export const P0_ENABLED_FEATURES: readonly string[] = Object.freeze([]);
+const P0_ENABLED_FEATURES: readonly string[] = Object.freeze([]);
 
 /**
- * Static legacy ruleset version -> engineVersion mapping.
- *
- * The v0.2/v0.3 documents do not publish the historical version identifiers.
- * This table is intentionally minimal and is used by BE-001 fixtures; it must
- * be extended by the design owner before real historical packs are imported.
+ * Formal runtime legacy mapping. Until the design publishes approved historical
+ * identifiers this table is intentionally empty; fixture mappings are injected
+ * only through the isolated non-release testing entry point.
  */
-export const LEGACY_RULESET_TO_ENGINE: ReadonlyMap<string, string> = new Map([
-  ['legacy.ruleset.v0.2', 'engine.v0.3'],
-]);
+const FORMAL_LEGACY_RULESETS: Readonly<Record<string, string>> = Object.freeze(Object.create(null) as Record<string, string>);
+
+export function resolveFormalLegacyRuleset(legacyRulesetVersion: string): string | undefined {
+  return hasOwn(FORMAL_LEGACY_RULESETS, legacyRulesetVersion) ? FORMAL_LEGACY_RULESETS[legacyRulesetVersion] : undefined;
+}
+
+export type LegacyRulesetLookup = (legacyRulesetVersion: string) => string | undefined;
+
+export function isEnabledFeature(feature: string): boolean {
+  return P0_ENABLED_FEATURES.includes(feature);
+}
+
+export function isSupportedSchemaVersion(schemaVersion: number): boolean {
+  return SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion);
+}
 
 export interface CollectionSlice {
   readonly value: unknown;
@@ -104,8 +116,9 @@ export function sameVersion(a: Version, b: Version): boolean {
   );
 }
 
+/** Structured key: JSON.stringify of the triple (no delimiter collisions). */
 export function versionKey(version: Version): string {
-  return `${version.schemaVersion}|${version.configVersion}|${version.engineVersion}`;
+  return JSON.stringify([String(version.schemaVersion), version.configVersion, version.engineVersion]);
 }
 
 export function canonicalPackText(pack: PackData): string {
@@ -113,10 +126,14 @@ export function canonicalPackText(pack: PackData): string {
 }
 
 /** Structural checks that require both manifest and config shapes to be valid. */
-export function validateManifestConsistency(pack: PackData, issues: ConfigIssue[]): void {
+export function validateManifestConsistency(
+  pack: PackData,
+  issues: ConfigIssue[],
+  legacyLookup: LegacyRulesetLookup = resolveFormalLegacyRuleset
+): void {
   const { manifest, config } = pack;
 
-  if (!SUPPORTED_SCHEMA_VERSIONS.includes(config.version.schemaVersion)) {
+  if (!isSupportedSchemaVersion(config.version.schemaVersion)) {
     issues.push(
       makeIssue(
         pointer('/config', 'version', 'schemaVersion'),
@@ -140,10 +157,9 @@ export function validateManifestConsistency(pack: PackData, issues: ConfigIssue[
     issues.push(makeIssue('/manifest/experiment', 'MANIFEST_EXPERIMENT_MISMATCH', 'manifest.experiment must equal config.experiment'));
   }
 
-  const features = manifest.enabledFeatures;
-  for (let index = 0; index < features.length; index += 1) {
-    const feature = features[index]!;
-    if (!P0_ENABLED_FEATURES.includes(feature)) {
+  for (let index = 0; index < manifest.enabledFeatures.length; index += 1) {
+    const feature = manifest.enabledFeatures[index]!;
+    if (!isEnabledFeature(feature)) {
       issues.push(
         makeIssue(pointer('/manifest', 'enabledFeatures', index), 'FEATURE_UNSUPPORTED', `feature ${feature} is not enabled in P0`)
       );
@@ -151,7 +167,7 @@ export function validateManifestConsistency(pack: PackData, issues: ConfigIssue[
   }
 
   if (manifest.legacyRulesetVersion !== undefined) {
-    const mapped = LEGACY_RULESET_TO_ENGINE.get(manifest.legacyRulesetVersion);
+    const mapped = legacyLookup(manifest.legacyRulesetVersion);
     if (mapped === undefined) {
       issues.push(
         makeIssue('/manifest/legacyRulesetVersion', 'LEGACY_RULESET_UNMAPPED', `no explicit mapping for ${manifest.legacyRulesetVersion}`)
@@ -184,9 +200,7 @@ export function validateManifestConsistency(pack: PackData, issues: ConfigIssue[
     }
   }
   for (const key of SORTED_COLLECTION_KEYS) {
-    if (!seen.has(key)) {
-      issues.push(makeIssue('/manifest/collections', 'COLLECTION_MISSING', `missing collection ${key}`));
-    }
+    if (!seen.has(key)) issues.push(makeIssue('/manifest/collections', 'COLLECTION_MISSING', `missing collection ${key}`));
   }
   if (actual.length !== SORTED_COLLECTION_KEYS.length) {
     issues.push(

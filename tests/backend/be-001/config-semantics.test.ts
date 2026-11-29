@@ -231,14 +231,14 @@ test('CFG-T08 offline tiers, ad extension and bait supply limits', () => {
   }, 'CFG08_AD_EXTENSION_CAP');
 
   expectError((config) => {
-    config.ads.baitSupply['tier.high'] = { count: '1', quotaGroup: 'group.high', dailyLimit: 2 };
+    config.ads.baitSupply['bait.consumable'] = { count: '1', quotaGroup: 'group.high', dailyLimit: 2 };
     config.baits['bait.consumable']!.adSupplyTier = 'tier.high';
   }, 'CFG08_BAIT_DAILY_LIMIT');
 
   expectError((config) => {
-    config.ads.baitSupply['tier.high'] = { count: '1', quotaGroup: 'group.high', dailyLimit: 1 };
+    config.ads.baitSupply['bait.free'] = { count: '1', quotaGroup: 'group.high', dailyLimit: 1 };
     config.baits['bait.free']!.adSupplyTier = 'tier.high';
-  }, 'CFG08_FREE_BAIT_AD');
+  }, 'CFG08_BAIT_SUPPLY_KIND');
 });
 
 test('CFG-T09 reset economics and safe integer ranges', () => {
