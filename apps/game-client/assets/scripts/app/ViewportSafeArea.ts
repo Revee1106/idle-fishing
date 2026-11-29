@@ -1,6 +1,6 @@
 /**
  * FE-001 Work Package A: Pure viewport & safe-area layout calculator.
- * Platform-independent so Node tests and Cocos ResponsiveCanvasAdapter share one source of truth.
+ * Platform-independent so Node tests and Cocos FormalShellView share one source of truth.
  */
 
 export interface RawViewportMetrics {
@@ -32,6 +32,29 @@ export interface ViewportSafeAreaLayout {
   readonly minActionButtonHeight: number;
   readonly buttonsReachable: boolean;
   readonly bannerVisible: boolean;
+}
+
+export interface CanvasSafeTransformInput {
+  readonly visibleCssWidth: number;
+  readonly visibleCssHeight: number;
+  readonly safeInsets: SafeAreaInsets;
+  readonly canvasVisibleWidth: number;
+  readonly canvasVisibleHeight: number;
+  readonly contentWidth: number;
+  readonly contentHeight: number;
+  readonly canvasRectLeft?: number;
+  readonly canvasRectTop?: number;
+  readonly canvasRectWidth?: number;
+  readonly canvasRectHeight?: number;
+  readonly marginRatio?: number;
+}
+
+export interface CanvasSafeTransform {
+  readonly scale: number;
+  readonly offsetX: number;
+  readonly offsetY: number;
+  readonly usableCanvasWidth: number;
+  readonly usableCanvasHeight: number;
 }
 
 const DEFAULT_INSETS: SafeAreaInsets = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -101,5 +124,51 @@ export function computeViewportSafeAreaLayout(
     minActionButtonHeight,
     buttonsReachable,
     bannerVisible,
+  };
+}
+
+/**
+ * Maps CSS safe-area insets into Cocos Canvas local coordinates (origin at Canvas center, +Y up)
+ * so a centered UI root of size (contentWidth x contentHeight) sits strictly inside the safe rect.
+ */
+export function computeCanvasSafeTransform(input: CanvasSafeTransformInput): CanvasSafeTransform {
+  const cssW = Math.max(1, input.visibleCssWidth);
+  const cssH = Math.max(1, input.visibleCssHeight);
+  const rectLeft = Number.isFinite(input.canvasRectLeft) ? input.canvasRectLeft! : 0;
+  const rectTop = Number.isFinite(input.canvasRectTop) ? input.canvasRectTop! : 0;
+  const rectW = Math.max(1, Number.isFinite(input.canvasRectWidth) ? input.canvasRectWidth! : cssW);
+  const rectH = Math.max(1, Number.isFinite(input.canvasRectHeight) ? input.canvasRectHeight! : cssH);
+  const visW = Math.max(1, input.canvasVisibleWidth);
+  const visH = Math.max(1, input.canvasVisibleHeight);
+  const contentW = Math.max(1, input.contentWidth);
+  const contentH = Math.max(1, input.contentHeight);
+  const margin = input.marginRatio ?? 0.98;
+
+  const safeLeftCss = Math.max(0, input.safeInsets.left - rectLeft);
+  const safeRightCss = Math.min(rectW, cssW - input.safeInsets.right - rectLeft);
+  const safeTopCss = Math.max(0, input.safeInsets.top - rectTop);
+  const safeBottomCss = Math.min(rectH, cssH - input.safeInsets.bottom - rectTop);
+
+  const sx = visW / rectW;
+  const sy = visH / rectH;
+
+  const localLeft = -visW / 2 + safeLeftCss * sx;
+  const localRight = -visW / 2 + Math.max(safeLeftCss + 1, safeRightCss) * sx;
+  const localTop = visH / 2 - safeTopCss * sy;
+  const localBottom = visH / 2 - Math.max(safeTopCss + 1, safeBottomCss) * sy;
+
+  const usableCanvasWidth = Math.max(1, localRight - localLeft);
+  const usableCanvasHeight = Math.max(1, localTop - localBottom);
+  const offsetX = (localLeft + localRight) / 2;
+  const offsetY = (localBottom + localTop) / 2;
+  const rawScale = Math.min((usableCanvasWidth * margin) / contentW, (usableCanvasHeight * margin) / contentH, 1.0);
+  const scale = Number(Math.max(0.05, rawScale).toFixed(4));
+
+  return {
+    scale,
+    offsetX: Number(offsetX.toFixed(2)),
+    offsetY: Number(offsetY.toFixed(2)),
+    usableCanvasWidth: Number(usableCanvasWidth.toFixed(2)),
+    usableCanvasHeight: Number(usableCanvasHeight.toFixed(2)),
   };
 }

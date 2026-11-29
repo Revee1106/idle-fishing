@@ -27,7 +27,10 @@ import type {
 } from '@idle-fishing/contracts';
 import { createProductionAppShell } from '../../../apps/game-client/assets/scripts/app/FormalAppEntry';
 import { ShellRouter } from '../../../apps/game-client/assets/scripts/app/ShellNavigation';
-import { computeViewportSafeAreaLayout } from '../../../apps/game-client/assets/scripts/app/ViewportSafeArea';
+import {
+  computeCanvasSafeTransform,
+  computeViewportSafeAreaLayout,
+} from '../../../apps/game-client/assets/scripts/app/ViewportSafeArea';
 import {
   createExplicitDevMockShell,
   createMockCorruptMarkerPreview,
@@ -769,5 +772,288 @@ describe('FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24,
     assert.equal(controller.getState().persistence.status, 'FROZEN');
 
     controller.destroy();
+  });
+});
+
+describe('FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13)', () => {
+  it('R1-01 & Exception Safety: single in-flight command serialization, sync throw & async rejection release locks for retry', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    await controller.initialize();
+
+    let releaseFirst!: (v: Result<CommandReply>) => void;
+    mock.setNextDispatchHandler(
+      () =>
+        new Promise<Result<CommandReply>>((resolve) => {
+          releaseFirst = resolve;
+        })
+    );
+
+    const p1 = controller.dispatchCommand({ type: 'START_FISHING' });
+    const p2 = await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.equal(p2.ok, false);
+    if (!p2.ok) {
+      assert.equal(p2.error.code, 'BUSY');
+      assert.equal(p2.error.detail, 'COMMAND_IN_FLIGHT');
+    }
+    assert.equal(mock.calls.filter((c) => c.method === 'dispatch').length, 1);
+    assert.equal(controller.getState().commandInFlight, true);
+    assert.equal(controller.getState().canDispatchBusinessCommands, false);
+
+    releaseFirst({ ok: false, error: { code: 'BUSY', detail: 'SERVER_BUSY', retryable: true } });
+    await p1;
+    assert.equal(controller.getState().commandInFlight, false);
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    // Async rejection must release lock and allow immediate retry
+    mock.setNextDispatchHandler(async () => {
+      throw new Error('simulated-async-dispatch-reject');
+    });
+    const rejRes = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(rejRes.ok, false);
+    assert.equal(controller.getState().commandInFlight, false);
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    // Synchronous throw must also release lock and allow immediate retry
+    mock.setNextDispatchHandler(() => {
+      throw new Error('simulated-sync-dispatch-throw');
+    });
+    const syncThrowRes = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(syncThrowRes.ok, false);
+    assert.equal(controller.getState().commandInFlight, false);
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    // Subsequent normal retry succeeds cleanly
+    const okRetry = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(okRetry.ok, true);
+    assert.equal(controller.getState().revision, '1');
+
+    controller.destroy();
+  });
+
+  it('R1-03: late successful CommandReply preserves fresher ReadApi revision AND legal new-epoch reset to revision 0 works', async () => {
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: { initialRevision: '10' },
+    });
+    await controller.initialize();
+    assert.equal(controller.getState().revision, '10');
+
+    let resolveCmd!: (v: Result<CommandReply>) => void;
+    mock.setNextDispatchHandler(
+      () =>
+        new Promise<Result<CommandReply>>((resolve) => {
+          resolveCmd = resolve;
+        })
+    );
+
+    const inflight = controller.dispatchCommand({ type: 'START_FISHING' });
+    // Background committed state advances ReadApi revision to 12 while command reply still reports 11
+    mock.simulateOnlineBaitOverflow('bait.worm', '1', '2', true);
+    mock.simulateOnlineBaitOverflow('bait.worm', '1', '3', true);
+    assert.equal(controller.getState().revision, '12');
+
+    resolveCmd({
+      ok: true,
+      data: { changed: true, revision: '11', goldDelta: '0', fishIds: [], objectIds: [], notices: [] },
+    });
+    await inflight;
+    assert.equal(controller.getState().revision, '12');
+    assert.equal(controller.getState().player?.revision, '12');
+
+    // Legal new-epoch creation from DELETED must legitimately reset revision to '0' (never stuck at 12)
+    const del = await mock.requestDelete();
+    assert.equal(del.ok, true);
+    if (del.ok) await mock.confirmDelete(del.data.token);
+    const newGame = await controller.startNewGame();
+    assert.equal(newGame.ok, true);
+    assert.equal(controller.getState().revision, '0');
+    assert.equal(controller.getState().player?.revision, '0');
+
+    controller.destroy();
+  });
+
+  it('R1-08 & R1-05: retryable startNewGame failure restores canStartNewGame=true; standard recovery gated to non-TX_STATE_CORRUPT freeze', async () => {
+    const { controller, mock } = createExplicitDevMockShell({
+      explicitDevMock: true,
+      scenario: { initialRunState: 'DELETED', initialPersistence: { status: 'DELETED' } },
+    });
+    await controller.initialize();
+
+    mock.setNextStartNewGameHandler(async () => ({
+      ok: false,
+      error: { code: 'BUSY', detail: 'RETRY_LATER', retryable: true },
+    }));
+    const busy = await controller.startNewGame();
+    assert.equal(busy.ok, false);
+    assert.equal(controller.getState().startNewGameInFlight, false);
+    assert.equal(controller.getState().canStartNewGame, true);
+
+    // Exception during startNewGame also releases lock cleanly
+    mock.setNextStartNewGameHandler(async () => {
+      throw new Error('new-game-boom');
+    });
+    const ex = await controller.startNewGame();
+    assert.equal(ex.ok, false);
+    assert.equal(controller.getState().startNewGameInFlight, false);
+    assert.equal(controller.getState().canStartNewGame, true);
+
+    // Non-corrupt freeze enables canRecoverStandard and disables canConfirmCorruptMarker
+    mock.setPersistenceAndRunState(
+      'RECOVERING',
+      { status: 'FROZEN', reason: 'PENDING_RECOVERY_REQUIRED', confirmedFloor: '1' },
+      ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+    );
+    assert.equal(controller.getState().canRecoverStandard, true);
+    assert.equal(controller.getState().canConfirmCorruptMarker, false);
+
+    // TX_STATE_CORRUPT freeze disables canRecoverStandard so corrupt confirmation cannot be bypassed
+    const p = createMockCorruptMarkerPreview({
+      markerSha256: 'sha-marker-1',
+      validRevision: '3',
+      slotsSnapshotSha256: 'sha-slots-3',
+      token: 'tok-3',
+    });
+    mock.installCorruptMarkerFreeze(p, '3');
+    assert.equal(controller.getState().canRecoverStandard, false);
+    assert.equal(controller.getState().canConfirmCorruptMarker, true);
+
+    controller.destroy();
+  });
+
+  it('R1-02 & R1-13: incompatible freeze reason & stale confirmation blocked locally; activeReconfirmationPrompt clears on recovery/DELETED', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    await controller.initialize();
+
+    const p1 = createMockCorruptMarkerPreview({
+      markerSha256: 'sha-m1',
+      validRevision: '5',
+      slotsSnapshotSha256: 'sha-s5',
+      token: 'tok-1',
+    });
+    const p2 = createMockCorruptMarkerPreview({
+      markerSha256: 'sha-m2',
+      validRevision: '6',
+      slotsSnapshotSha256: 'sha-s6',
+      token: 'tok-2',
+    });
+
+    // Incompatible reason IO_UNAVAILABLE with attached preview must NOT authorize corrupt confirmation
+    mock.setPersistenceAndRunState(
+      'RECOVERING',
+      { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '2', corruptMarkerPreview: p1 },
+      ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']
+    );
+    assert.equal(controller.getState().canConfirmCorruptMarker, false);
+    const badReasonRes = await controller.confirmCorruptMarkerRecovery(p1.canConfirmRecovery ? p1.confirmation : undefined);
+    assert.equal(badReasonRes.outcome, 'FAILED');
+    assert.equal(mock.calls.filter((c) => c.method === 'recoverSave').length, 0);
+
+    // Install p1, publish p2, then pass stale p1 confirmation -> blocked locally without calling recoverSave
+    mock.installCorruptMarkerFreeze(p1, '5');
+    mock.installCorruptMarkerFreeze(p2, '6');
+    const staleRes = await controller.confirmCorruptMarkerRecovery(p1.canConfirmRecovery ? p1.confirmation : undefined);
+    assert.equal(staleRes.outcome, 'FAILED');
+    if (staleRes.outcome === 'FAILED') {
+      assert.equal(staleRes.reason, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+    }
+    assert.equal(mock.calls.filter((c) => c.method === 'recoverSave').length, 0);
+    assert.notEqual(controller.getState().activeReconfirmationPrompt, null);
+
+    // Confirming current p2 clears activeReconfirmationPrompt upon returning to READY
+    const okRec = await controller.confirmCorruptMarkerRecovery(p2.canConfirmRecovery ? p2.confirmation : undefined);
+    assert.equal(okRec.outcome, 'RECOVERED_VALID');
+    assert.equal(controller.getState().activeReconfirmationPrompt, null);
+    assert.equal(controller.getState().lastRecovery?.requiresReconfirmation, false);
+
+    controller.destroy();
+  });
+
+  it('R1-06: platform hide/show forwarding reaches ApplicationApi and stops cleanly after destroy', async () => {
+    const { controller, mock } = createExplicitDevMockShell({ explicitDevMock: true });
+    await controller.initialize();
+
+    await controller.handlePlatformHide();
+    assert.equal(controller.getState().runState, 'BACKGROUND');
+    await controller.handlePlatformShow();
+    assert.equal(controller.getState().runState, 'RUNNING');
+    assert.deepEqual(
+      mock.calls.filter((c) => c.method === 'onHide' || c.method === 'onShow').map((c) => c.method),
+      ['onHide', 'onShow']
+    );
+
+    controller.destroy();
+    const afterHide = await controller.handlePlatformHide();
+    assert.equal(afterHide.ok, false);
+    assert.equal(mock.calls.filter((c) => c.method === 'onHide').length, 1);
+  });
+
+  it('R1-12: ShellRouter mount context stays permanently disposed after returning to same pageId', () => {
+    const router = new ShellRouter();
+    const homeCtxs: { mountId: number; isDisposed: () => boolean; trackCleanup: (fn: () => void) => void }[] = [];
+    router.register({
+      id: 'home',
+      onEnter: (ctx) => {
+        homeCtxs.push(ctx);
+      },
+    });
+    router.register({
+      id: 'reports',
+      onEnter: () => {},
+    });
+
+    router.navigate('home');
+    router.navigate('reports');
+    assert.equal(homeCtxs[0].isDisposed(), true);
+    router.back();
+    assert.equal(homeCtxs.length, 2);
+    assert.notEqual(homeCtxs[0].mountId, homeCtxs[1].mountId);
+    assert.equal(homeCtxs[0].isDisposed(), true);
+    assert.equal(homeCtxs[1].isDisposed(), false);
+
+    let lateCleanupExecuted = 0;
+    homeCtxs[0].trackCleanup(() => {
+      lateCleanupExecuted += 1;
+    });
+    assert.equal(lateCleanupExecuted, 1);
+
+    router.destroy();
+    assert.equal(homeCtxs[1].isDisposed(), true);
+  });
+
+  it('R1-10: computeCanvasSafeTransform places root strictly inside asymmetric narrow & landscape safe rectangles', () => {
+    // Narrow asymmetric portrait: 320x568 with left=70, top=35, bottom=20
+    const narrowT = computeCanvasSafeTransform({
+      visibleCssWidth: 320,
+      visibleCssHeight: 568,
+      safeInsets: { left: 70, right: 0, top: 35, bottom: 20 },
+      canvasVisibleWidth: 720,
+      canvasVisibleHeight: 1278,
+      contentWidth: 720,
+      contentHeight: 860,
+    });
+    // Map root left/right/top/bottom back into CSS pixels to verify strict containment
+    const rootCssLeft = (narrowT.offsetX - (720 * narrowT.scale) / 2 + 360) * (320 / 720);
+    const rootCssRight = (narrowT.offsetX + (720 * narrowT.scale) / 2 + 360) * (320 / 720);
+    const rootCssTop = (639 - (narrowT.offsetY + (860 * narrowT.scale) / 2)) * (568 / 1278);
+    assert.ok(rootCssLeft >= 70, `expected rootCssLeft>=70, got ${rootCssLeft}`);
+    assert.ok(rootCssRight <= 320, `expected rootCssRight<=320, got ${rootCssRight}`);
+    assert.ok(rootCssTop >= 35, `expected rootCssTop>=35, got ${rootCssTop}`);
+
+    // Landscape: 844x390 with left=44, right=44, bottom=21
+    const landT = computeCanvasSafeTransform({
+      visibleCssWidth: 844,
+      visibleCssHeight: 390,
+      safeInsets: { left: 44, right: 44, top: 0, bottom: 21 },
+      canvasVisibleWidth: 1559,
+      canvasVisibleHeight: 720,
+      contentWidth: 720,
+      contentHeight: 860,
+    });
+    const landCssLeft = (landT.offsetX - (720 * landT.scale) / 2 + 1559 / 2) * (844 / 1559);
+    const landCssRight = (landT.offsetX + (720 * landT.scale) / 2 + 1559 / 2) * (844 / 1559);
+    const landCssBottom = (360 - (landT.offsetY - (860 * landT.scale) / 2)) * (390 / 720);
+    assert.ok(landCssLeft >= 44, `expected landCssLeft>=44, got ${landCssLeft}`);
+    assert.ok(landCssRight <= 800, `expected landCssRight<=800, got ${landCssRight}`);
+    assert.ok(landCssBottom <= 369, `expected landCssBottom<=369, got ${landCssBottom}`);
   });
 });

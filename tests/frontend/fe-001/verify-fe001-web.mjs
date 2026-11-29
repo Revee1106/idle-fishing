@@ -26,7 +26,7 @@ const webBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile');
 const outDirArg = process.argv.find((a) => a.startsWith('--out-dir='));
 const evidenceDir = outDirArg
   ? path.resolve(repoRoot, outDirArg.slice('--out-dir='.length))
-  : path.join(repoRoot, 'reports/frontend/FE-001/evidence');
+  : path.join(repoRoot, 'reports/frontend/FE-001-REWORK-01/evidence');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -270,8 +270,8 @@ try {
     const factoryMod = await System.import('chunks:///_virtual/CodeFirstFactory.ts');
 
     const canvas = cc.director.getScene().getChildByName('Canvas');
-    // Hide S0 spike container temporarily so FE-001 FormalShellView renders cleanly for screenshot
-    const spikeRoot = canvas.getChildByName('SpikeRoot');
+    // Hide S0 spike container cleanly so FE-001 FormalShellView renders without S0 bleed-through
+    const spikeRoot = canvas.getChildByName('CodeFirstRoot') || canvas.getChildByName('SpikeRoot');
     if (spikeRoot) spikeRoot.active = false;
 
     const rep = mockMod.createSampleOfflineReport('epoch.mock.1:report:1', {
@@ -377,26 +377,42 @@ try {
     mobile: true,
   });
   await new Promise((r) => setTimeout(r, 350));
+  const autoLandscapeSnap = await cdp.evalJson(`(() => {
+    const { view } = globalThis.__FE001_WEB_TEST__;
+    return view.getSnapshot();
+  })()`);
   const landscapeSnap = await cdp.evalJson(`(async () => {
     const { view } = globalThis.__FE001_WEB_TEST__;
     view.applyViewport({ visibleWidth: 844, visibleHeight: 390 }, { top: 0, bottom: 21, left: 44, right: 44 });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     return view.getSnapshot();
   })()`);
-  const deletedAndLandscape = { ...deletedPart, landscapeSnap };
+  const backFromReports = await cdp.evalJson(`(async () => {
+    const { shell, view } = globalThis.__FE001_WEB_TEST__;
+    const before = { route: view.getSnapshot().route, backEnabled: view.getSnapshot().backEnabled };
+    shell.router.back();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const after = { route: view.getSnapshot().route, backEnabled: view.getSnapshot().backEnabled };
+    shell.router.navigate('reports');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return { before, after };
+  })()`);
+  const deletedAndLandscape = { ...deletedPart, autoLandscapeSnap, landscapeSnap, backFromReports };
   const shotLandscape = path.join(evidenceDir, 'fe001-web-landscape-reports-overflow.png');
   await cdp.screenshot(shotLandscape);
   report.screenshots.push(path.relative(repoRoot, shotLandscape).replace(/\\/g, '/'));
 
-  // Clean teardown & destroy check
-  const teardown = await cdp.evalJson(`(() => {
+  // Clean teardown & destroy check (verifying direct view.node.destroy() auto-detaches view cleanly)
+  const teardown = await cdp.evalJson(`(async () => {
     const { shell, view } = globalThis.__FE001_WEB_TEST__;
-    view.dispose();
+    view.node.destroy();
+    await new Promise((r) => setTimeout(r, 150));
+    const viewDestroyedByNode = view.getSnapshot().destroyed;
     shell.controller.destroy();
     shell.router.destroy();
     delete globalThis.__FE001_WEB_TEST__;
     return {
-      viewDestroyed: view.getSnapshot().destroyed,
+      viewDestroyed: viewDestroyedByNode,
       controllerDestroyed: shell.controller.isDestroyed(),
       routerDisposed: shell.router.isDisposed(),
       remainingAppSubs: shell.mock.getSubscriberCount(),
@@ -412,6 +428,11 @@ try {
       deletedAndLandscape.deletedSnap.startNewGameEnabled === true &&
       deletedAndLandscape.deletedSnap.startFishingEnabled === false &&
       deletedAndLandscape.newGameOk === true &&
+      deletedAndLandscape.autoLandscapeSnap.layout.orientation === 'LANDSCAPE' &&
+      deletedAndLandscape.backFromReports.before.route === 'reports' &&
+      deletedAndLandscape.backFromReports.before.backEnabled === true &&
+      deletedAndLandscape.backFromReports.after.route === 'home' &&
+      deletedAndLandscape.backFromReports.after.backEnabled === false &&
       deletedAndLandscape.landscapeSnap.route === 'reports' &&
       deletedAndLandscape.landscapeSnap.layout.orientation === 'LANDSCAPE' &&
       deletedAndLandscape.landscapeSnap.layout.buttonsReachable === true &&
@@ -421,6 +442,8 @@ try {
       deletedRoute: deletedAndLandscape.deletedSnap.route,
       deletedNewGameBtn: deletedAndLandscape.deletedSnap.startNewGameEnabled,
       newGameOk: deletedAndLandscape.newGameOk,
+      autoLandscapeOrient: deletedAndLandscape.autoLandscapeSnap.layout.orientation,
+      backFromReports: deletedAndLandscape.backFromReports,
       landscapeOrient: deletedAndLandscape.landscapeSnap.layout.orientation,
     })
   );
