@@ -1,0 +1,85 @@
+✖ X01 subscriber dispatch after completion keeps new owner lock (70.3214ms)
+✖ X02 STANDARD rereads a changed freeze reason before sending UI intent (2.9885ms)
+✔ X03 command, recovery and new-game gates exclude each other under live changes (26.6001ms)
+✖ X04 late recovery failure must not reactivate an obsolete preview (2.7492ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1947.6213
+
+✖ failing tests:
+
+test at ..\fe001-r2-run-0nkghsqb\reports\review\FE-001-R2\evidence\delta-node.mjs:16:1
+✖ X01 subscriber dispatch after completion keeps new owner lock (70.3214ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '4',
+      '5',
+  +   '5'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/fe001-r2-run-0nkghsqb/reports/review/FE-001-R2/evidence/delta-node.mjs:20:41)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '4', '5', '5' ],
+    expected: [ '4', '5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\fe001-r2-run-0nkghsqb\reports\review\FE-001-R2\evidence\delta-node.mjs:22:1
+✖ X02 STANDARD rereads a changed freeze reason before sending UI intent (2.9885ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       mode: 'STANDARD'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/fe001-r2-run-0nkghsqb/reports/review/FE-001-R2/evidence/delta-node.mjs:25:36)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\fe001-r2-run-0nkghsqb\reports\review\FE-001-R2\evidence\delta-node.mjs:32:1
+✖ X04 late recovery failure must not reactivate an obsolete preview (2.7492ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'test-token-b',
+  +   true
+  -   'test-token-c',
+  -   false
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/fe001-r2-run-0nkghsqb/reports/review/FE-001-R2/evidence/delta-node.mjs:36:32)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'test-token-b', true ],
+    expected: [ 'test-token-c', false ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

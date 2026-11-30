@@ -1,0 +1,45 @@
+▶ FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea
+  ✔ FE001-NAV-01: register, navigate, back, replace, idempotent re-entry, paired cleanups & destroy (6.3825ms)
+  ✔ FE001-VP-01: narrow portrait, notched mobile portrait, and landscape safe-area layouts stay reachable (0.7245ms)
+✔ FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea (9.2026ms)
+▶ FE-001 Contract Hygiene & Production vs Mock Isolation
+  ✔ FE001-CONTRACT-01: FE-001 scripts consume @idle-fishing/contracts strictly via import type with zero mock leaks in production entry (3.8772ms)
+  ✔ FE001-ISOLATION-01: production entry stays PRODUCTION_UNBOUND without silent mock fallback (2.0576ms)
+✔ FE-001 Contract Hygiene & Production vs Mock Isolation (6.3552ms)
+▶ FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20)
+  ✔ CMD-T20: blocks business commands before initial save confirmation, then dispatches with seq & expectedRevision (5.0084ms)
+  ✔ FE001-CMD-FEEDBACK-01: handles CommandReply baitOverflow, BUSY, STALE_REVISION refresh, and SAVE_UNCERTAIN without optimistic assets (3.1594ms)
+✔ FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20) (8.7034ms)
+▶ FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04)
+  ✔ APP-T01: refreshes runState & persistence when business revision stays strictly unchanged (never forged) (1.7786ms)
+  ✔ APP-T02: delivers online BAIT_REWARD_OVERFLOW only after commit succeeds; UI consumption never re-grants rewards (1.6313ms)
+  ✔ APP-T03: projects OfflineReport.acc.baitOverflow summary without double-counting across checkpoint recovery refreshes (1.2849ms)
+  ✔ APP-T04: enforces idempotent unsubscribe, listener exception isolation, destroy cleanup & late async callback protection (0.8641ms)
+✔ FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04) (6.4324ms)
+▶ FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14)
+  ✔ SAVE-T13: preview -> bound ControlledCorruptMarkerRecoveryConfirmation -> RECOVERED_VALID; token replay rejected (1.1817ms)
+  ✔ SAVE-T14: concurrent state drift returns CONCURRENT_RECOVERY_STATE_CHANGED, refreshes preview & refuses old confirmation (0.8061ms)
+✔ FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14) (2.1954ms)
+▶ FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15)
+  ✔ CMD-T22: initialize() on DELETED stays DELETED; startNewGame() creates one new epoch and enters RUNNING (0.7548ms)
+  ✔ CMD-T23: concurrent duplicate startNewGame and calling startNewGame after RUNNING never create multiple epochs (1.1479ms)
+  ✔ CMD-T24: forbids startNewGame from bypassing FROZEN, revision regression, INITIAL_COMMIT_STATE_UNAVAILABLE, or INITIALIZING (1.344ms)
+  ✔ SAVE-T15: startNewGame interrupted mid-creation transitions to FROZEN and refuses creating a third epoch (1.0475ms)
+✔ FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15) (4.7846ms)
+▶ FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13)
+  ✔ R1-01 & Exception Safety: single in-flight command serialization, sync throw & async rejection release locks for retry (1.7576ms)
+  ✔ R1-03: late successful CommandReply preserves fresher ReadApi revision AND legal new-epoch reset to revision 0 works (0.9952ms)
+  ✔ R1-08 & R1-05: retryable startNewGame failure restores canStartNewGame=true; standard recovery gated to non-TX_STATE_CORRUPT freeze (0.7907ms)
+  ✔ R1-02 & R1-13: incompatible freeze reason & stale confirmation blocked locally; activeReconfirmationPrompt clears on recovery/DELETED (2.2322ms)
+  ✔ R1-06: platform hide/show forwarding reaches ApplicationApi and stops cleanly after destroy (0.8093ms)
+  ✔ R1-12: ShellRouter mount context stays permanently disposed after returning to same pageId (0.6001ms)
+  ✔ R1-10: computeCanvasSafeTransform places root strictly inside asymmetric narrow & landscape safe rectangles (0.7833ms)
+✔ FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13) (8.738ms)
+ℹ tests 23
+ℹ suites 7
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 424.1822

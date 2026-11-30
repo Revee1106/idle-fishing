@@ -1,0 +1,47 @@
+e59922025a16107b6b5019a43f09d090e81190da b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208
+100644 blob 9339334b866627a024ace505c0ecf560cf5c92d2	docs/interfaces/contracts.ts
+100644 blob 9339334b866627a024ace505c0ecf560cf5c92d2	packages/contracts/src/index.ts
+contract declarations 172
+false
+M	apps/game-client/assets/scripts/app/FormalAppController.ts
+M	apps/game-client/assets/scripts/app/ShellNavigation.ts
+M	apps/game-client/assets/scripts/app/ViewportSafeArea.ts
+M	apps/game-client/assets/scripts/ui/FormalShellView.ts
+A	reports/frontend/FE-001-REWORK-01/ACCEPTANCE_CHECKLIST.md
+A	reports/frontend/FE-001-REWORK-01/DEFECT_CLOSURE_MATRIX.md
+A	reports/frontend/FE-001-REWORK-01/EVIDENCE_MANIFEST.sha256
+A	reports/frontend/FE-001-REWORK-01/IMPLEMENTATION_REPORT.md
+A	reports/frontend/FE-001-REWORK-01/ISSUE_REPORT.md
+A	reports/frontend/FE-001-REWORK-01/TEST_REPORT.md
+A	reports/frontend/FE-001-REWORK-01/UI_VERIFICATION.md
+A	reports/frontend/FE-001-REWORK-01/evidence/01-npm-ci.log
+A	reports/frontend/FE-001-REWORK-01/evidence/02-build-contracts.log
+A	reports/frontend/FE-001-REWORK-01/evidence/03-verify-contracts.log
+A	reports/frontend/FE-001-REWORK-01/evidence/04-build-cocos.log
+A	reports/frontend/FE-001-REWORK-01/evidence/05-fe001-node-tests.log
+A	reports/frontend/FE-001-REWORK-01/evidence/06-codex-node-review.log
+A	reports/frontend/FE-001-REWORK-01/evidence/07-build-web.log
+A	reports/frontend/FE-001-REWORK-01/evidence/08-typecheck.log
+A	reports/frontend/FE-001-REWORK-01/evidence/09-fe001-web-e2e.log
+A	reports/frontend/FE-001-REWORK-01/evidence/10-codex-chrome-review.log
+A	reports/frontend/FE-001-REWORK-01/evidence/11-s0-test-frontend.log
+A	reports/frontend/FE-001-REWORK-01/evidence/12-s0-verify-web-build.log
+A	reports/frontend/FE-001-REWORK-01/evidence/13-build-wechat.log
+A	reports/frontend/FE-001-REWORK-01/evidence/14-verify-wechat.log
+A	reports/frontend/FE-001-REWORK-01/evidence/15-npm-run-verify.log
+A	reports/frontend/FE-001-REWORK-01/evidence/cdp-transport.mjs
+A	reports/frontend/FE-001-REWORK-01/evidence/chrome-review.json
+A	reports/frontend/FE-001-REWORK-01/evidence/chrome-review.mjs
+A	reports/frontend/FE-001-REWORK-01/evidence/controlled-api.mjs
+A	reports/frontend/FE-001-REWORK-01/evidence/default-s0.png
+A	reports/frontend/FE-001-REWORK-01/evidence/fe001-web-e2e-results.json
+A	reports/frontend/FE-001-REWORK-01/evidence/fe001-web-landscape-reports-overflow.png
+A	reports/frontend/FE-001-REWORK-01/evidence/fe001-web-portrait-corrupt-drift.png
+A	reports/frontend/FE-001-REWORK-01/evidence/fe001-web-portrait-home-overflow.png
+A	reports/frontend/FE-001-REWORK-01/evidence/landscape-real-pointer.png
+A	reports/frontend/FE-001-REWORK-01/evidence/narrow-safe-insets.png
+A	reports/frontend/FE-001-REWORK-01/evidence/node-review.mjs
+A	reports/frontend/FE-001-REWORK-01/evidence/portrait-preview-A.png
+A	reports/frontend/FE-001-REWORK-01/evidence/portrait-release-after-drift.png
+M	tests/frontend/fe-001/fe001-shell.test.ts
+M	tests/frontend/fe-001/verify-fe001-web.mjs

@@ -1,0 +1,77 @@
+[
+  {
+    "command": "npm ci --ignore-scripts --no-audit --no-fund",
+    "exit": 0,
+    "seconds": 3.32
+  },
+  {
+    "command": "npm run build:contracts",
+    "exit": 0,
+    "seconds": 2.17
+  },
+  {
+    "command": "npm run verify:contracts",
+    "exit": 0,
+    "seconds": 10.57
+  },
+  {
+    "command": "npm run build:cocos",
+    "exit": 0,
+    "seconds": 4.41
+  },
+  {
+    "command": "node tests/frontend/fe-001/run-fe001-tests.mjs",
+    "exit": 0,
+    "seconds": 3.26
+  },
+  {
+    "command": "npm --prefix apps/game-client run build:web",
+    "exit": 0,
+    "seconds": 160.39
+  },
+  {
+    "command": "npm --prefix apps/game-client run typecheck",
+    "exit": 0,
+    "seconds": 4.22
+  },
+  {
+    "command": "node tests/frontend/fe-001/verify-fe001-web.mjs --out-dir=E:\\idle-fishing-r2-fe001\\reports\\review\\FE-001-R2\\evidence\\fe-web",
+    "exit": 0,
+    "seconds": 7.51
+  },
+  {
+    "command": "npm --prefix apps/game-client run test:frontend",
+    "exit": 0,
+    "seconds": 125.47
+  },
+  {
+    "command": "node tests/frontend/fe-000/verify-web-build.mjs --out-dir=E:\\idle-fishing-r2-fe001\\reports\\review\\FE-001-R2\\evidence\\s0-web",
+    "exit": 0,
+    "seconds": 504.4
+  },
+  {
+    "command": "npm --prefix apps/game-client run build:wechat",
+    "exit": 0,
+    "seconds": 145.53
+  },
+  {
+    "command": "npm --prefix apps/game-client run verify:wechat",
+    "exit": 0,
+    "seconds": 0.96
+  },
+  {
+    "command": "npm run verify",
+    "exit": 0,
+    "seconds": 13.05
+  },
+  {
+    "command": "node --test reports/review/FE-001-R2/evidence/node-review.mjs",
+    "exit": 0,
+    "seconds": 0.49
+  },
+  {
+    "command": "node reports/review/FE-001-R2/evidence/chrome-review.mjs",
+    "exit": 0,
+    "seconds": 7.77
+  }
+]
