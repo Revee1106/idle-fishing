@@ -1,0 +1,1 @@
+[["ci --ignore-scripts --no-audit --no-fund", 0], ["run build:contracts", 0], ["run typecheck:contracts", 0], ["run typecheck:config", 0], ["run build:config", 0], ["run typecheck:contracts:consumers", 0], ["run test:be001", 0], ["run verify:be001", 0], ["run verify", 0]]

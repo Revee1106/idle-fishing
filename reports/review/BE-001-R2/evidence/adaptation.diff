@@ -1,0 +1,198 @@
+--- R1
++++ REWORK-01
+@@ -5,7 +5,7 @@
+ import { fileURLToPath } from 'node:url';
+ 
+ const __dirname = dirname(fileURLToPath(import.meta.url));
+-const REPO_ROOT = resolve(__dirname, '../../../..');
++const REPO_ROOT = 'E:/idle-fishing-be001';
+ 
+ // Import the BUILT package entry (dist/index.js) to audit the actual deliverable!
+ const gameConfig = await import(
+@@ -22,7 +22,8 @@
+   computeCollectionDigests,
+   computeContentHash,
+   parseStrictJson,
+-  LEGACY_RULESET_TO_ENGINE,
++  validateConfigForTesting,
++  versionKey,
+   SORTED_COLLECTION_KEYS,
+ } = gameConfig;
+ 
+@@ -448,36 +449,16 @@
+   // AUD-BUG-02: Sparse array bypasses schema.forEach AND makes canonicalStringify emit invalid JSON '[,"tag.x"]'
+   const sparse = [];
+   sparse[1] = 'tag.x';
+-  const badCanonical = canonicalStringify(sparse);
+-  let validJson = true;
+-  try { JSON.parse(badCanonical); } catch { validJson = false; }
+-
+-  // Even worse: seal using pkg's own canonicalStringify/computeCollectionDigests and pass sparse array to validateConfig!
+-  const cfg = makeBaseConfig({ experiment: false });
+-  cfg.species['species.carp'].compatibilityTags = sparse;
+-  cfg.contentHash = ZERO_HASH;
+-  const manifest = {
+-    version: { ...cfg.version },
+-    contentPackId: 'pack.sparse',
+-    contentHash: ZERO_HASH,
+-    experiment: false,
+-    enabledFeatures: [],
+-    collections: computeCollectionDigests(cfg),
+-  };
+-  const hash = computeContentHash({ manifest, config: cfg });
+-  manifest.contentHash = hash;
+-  cfg.contentHash = hash;
+-  const res = validateConfig({ format: 'PARSED_PACK', pack: { manifest, config: cfg } }, 'RELEASE');
+-  const snapshotTags = res.ok ? res.data.config.species['species.carp'].compatibilityTags : null;
++  let canonicalThrew = false;
++  try { canonicalStringify(sparse); } catch { canonicalThrew = true; }
++
++  const pack = makeSealed();
++  pack.config.species['species.carp'].compatibilityTags = sparse;
++  const res = validateConfig({ format: 'PARSED_PACK', pack }, 'RELEASE');
++  const sparseIssue = issuesOf(res).some((issue) => issue.code === 'SCHEMA_SPARSE');
+   record('AUD-BUG-02', 'schema-crash', 'Sparse array bypasses schema Array.forEach, causes canonicalStringify to emit invalid JSON, and passes validateConfig in RELEASE',
+-    (!validJson || res.ok) ? 'DEFECT' : 'PASS',
+-    {
+-      canonicalOutput: badCanonical,
+-      isValidJson: validJson,
+-      validateConfigAcceptedSparseArray: res.ok,
+-      snapshotHoleAt0: snapshotTags ? !(0 in snapshotTags) : null,
+-      snapshotLength: snapshotTags ? snapshotTags.length : null,
+-    });
++    (canonicalThrew && !res.ok && sparseIssue) ? 'PASS' : 'DEFECT',
++    { canonicalThrew, validateConfigAcceptedSparseArray: res.ok, sparseIssue });
+ }
+ 
+ {
+@@ -556,12 +537,14 @@
+ 
+   const resolver1 = new ConfigVersionResolver('RELEASE');
+   assert.equal(resolver1.register(r2.data).ok, true);
++  assert.equal(resolver1.activate(r2.data.manifest.version).ok, true);
+   assert.equal(resolver1.register(r1.data).ok, true);
+   const currentAfterHistory = resolver1.current().version.configVersion;
+ 
+   const resolver2 = new ConfigVersionResolver('RELEASE');
+   assert.equal(resolver2.register(r1.data).ok, true);
+   assert.equal(resolver2.register(r2.data).ok, true);
++  assert.equal(resolver2.activate(r2.data.manifest.version).ok, true);
+   assert.equal(resolver2.register(r1.data).ok, true);
+   const currentAfterReregister = resolver2.current().version.configVersion;
+ 
+@@ -595,14 +578,24 @@
+ {
+   // AUD-VER-03: versionKey uses '|' delimiter causing collision
+   const resolver = new ConfigVersionResolver('DEVELOPMENT');
+-  const pA = makeSealed(null, { configVersion: 'a|b', engineVersion: 'c' });
+-  const pB = makeSealed(null, { configVersion: 'a', engineVersion: 'b|c' });
++  const invalidA = makeSealed(null, { configVersion: 'a|b', engineVersion: 'c' });
++  const invalidB = makeSealed(null, { configVersion: 'a', engineVersion: 'b|c' });
++  const regInvalidA = resolver.register({ manifest: invalidA.manifest, config: invalidA.config, issues: [] });
++  const regInvalidB = resolver.register({ manifest: invalidB.manifest, config: invalidB.config, issues: [] });
++  const pA = makeSealed(null, { configVersion: 'cfg.a.b', engineVersion: 'engine.c' });
++  const pB = makeSealed(null, { configVersion: 'cfg.a', engineVersion: 'engine.b.c' });
+   const regA = resolver.register({ manifest: pA.manifest, config: pA.config, issues: [] });
+   const regB = resolver.register({ manifest: pB.manifest, config: pB.config, issues: [] });
+-  const gotWrong = resolver.get({ schemaVersion: 1, configVersion: 'a', engineVersion: 'b|c' });
++  const keyA = versionKey(pA.manifest.version);
++  const keyB = versionKey(pB.manifest.version);
++  const gotA = resolver.get(pA.manifest.version);
++  const gotB = resolver.get(pB.manifest.version);
++  const ok = !regInvalidA.ok && !regInvalidB.ok && regA.ok && regB.ok && keyA !== keyB
++    && gotA !== undefined && gotA.version.configVersion === 'cfg.a.b'
++    && gotB !== undefined && gotB.version.configVersion === 'cfg.a';
+   record('AUD-VER-03', 'version-resolver', 'versionKey uses "|" delimiter instead of JSON.stringify([...]) causing cross-field key collision',
+-    (!regB.ok || gotWrong !== undefined) ? 'DEFECT' : 'PASS',
+-    { regAOk: regA.ok, regBOk: regB.ok, lookupReturnedPackAVersion: gotWrong?.version });
++    ok ? 'PASS' : 'DEFECT',
++    { invalidIdsRejected: !regInvalidA.ok && !regInvalidB.ok, keyA, keyB });
+ }
+ 
+ {
+@@ -615,33 +608,27 @@
+ }
+ 
+ {
+-  // AUD-LEG-02: Exported LEGACY_RULESET_TO_ENGINE Map is mutable at runtime
+-  let runtimeMutated = false;
+-  let injectedAccepted = false;
+-  try {
+-    LEGACY_RULESET_TO_ENGINE.set('legacy.injected.attack', 'engine.v0.3');
+-    runtimeMutated = LEGACY_RULESET_TO_ENGINE.has('legacy.injected.attack');
+-    const pack = makeSealed(null, { experiment: false, legacyRulesetVersion: 'legacy.injected.attack' });
+-    injectedAccepted = validateConfig({ format: 'PARSED_PACK', pack }, 'RELEASE').ok;
+-  } finally {
+-    LEGACY_RULESET_TO_ENGINE.delete('legacy.injected.attack');
+-  }
++  // AUD-LEG-02 (adapted): no mutable map is exported; formal RELEASE mapping stays empty
++  const mutableMapExported = gameConfig.LEGACY_RULESET_TO_ENGINE !== undefined;
++  const pack = makeSealed(null, { experiment: false, legacyRulesetVersion: 'legacy.injected.attack' });
++  const injectedAccepted = validateConfig({ format: 'PARSED_PACK', pack }, 'RELEASE').ok;
+   record('AUD-LEG-02', 'legacy-mapping', 'Exported LEGACY_RULESET_TO_ENGINE is a mutable Map at runtime allowing global rule poisoning',
+-    (runtimeMutated && injectedAccepted) ? 'DEFECT' : 'PASS',
+-    { runtimeMutated, injectedAcceptedInRelease: injectedAccepted });
++    (!mutableMapExported && !injectedAccepted) ? 'PASS' : 'DEFECT',
++    { mutableMapExported, injectedAcceptedInRelease: injectedAccepted });
+ }
+ 
+ // =========================================================================
+ // 4. ATOMIC CFG01–CFG10 SEMANTIC PROBES (100% Schema-Valid & Independently Sealed!)
+ // =========================================================================
+-function probeSemantic(id, rule, title, mutate, expectRejected = true) {
++function probeSemantic(id, rule, title, mutate, expectRejected = true, requiredCode = null) {
+   const pack = makeSealed(mutate, { experiment: false });
+   const res = validateConfig({ format: 'PARSED_PACK', pack }, 'RELEASE');
+   const issues = issuesOf(res);
+   // Sanity guard: if we expected rejection on semantics, ensure it didn't fail ONLY due to a typo'd schema test fixture!
+   const schemaErrors = issues.filter((i) => i.code.startsWith('SCHEMA_'));
+   const rejected = !res.ok;
+-  const status = (rejected === expectRejected) ? 'PASS' : 'DEFECT';
++  const codeOk = requiredCode === null || issues.some((i) => i.code === requiredCode);
++  const status = (rejected === expectRejected && codeOk) ? 'PASS' : 'DEFECT';
+   record(id, rule, title, status, {
+     expectRejected,
+     actualOk: res.ok,
+@@ -687,7 +674,7 @@
+       maxMultiplier: 2,
+     };
+   },
+-  false
++  true
+ );
+ 
+ // --- CFG02 ---
+@@ -784,8 +771,10 @@
+ 
+ probeSemantic(
+   'AUD-CFG03-05', 'CFG03',
+-  'WeightBand shapeAlpha=1000 collapses discrete inverse-CDF span below 2^-53 (doc 16 §6)',
+-  (c) => { c.species['species.carp'].bands[0].shapeAlpha = 1000; }
++  'WeightBand shapeAlpha=1000 collapses discrete inverse-CDF span below 2^-53 (doc 16 §6) [adapted: frozen formula makes alpha=1000 reachable; extreme alpha=9e15 violates the threshold]',
++  (c) => { c.species['species.carp'].bands[0].shapeAlpha = 9e15; },
++  true,
++  'CFG03_RESOLUTION'
+ );
+ 
+ probeSemantic(
+@@ -955,8 +944,9 @@
+ 
+ probeSemantic(
+   'AUD-CFG08-02', 'CFG08',
+-  'ads.speedMultiplier = 1 (non-boosting multiplier) is not rejected',
+-  (c) => { c.ads.speedMultiplier = 1; }
++  'ads.speedMultiplier = 1 (non-boosting multiplier) is not rejected [adapted: owner ruling makes 1 legal]',
++  (c) => { c.ads.speedMultiplier = 1; },
++  false
+ );
+ 
+ // --- CFG09 (Atomic!) ---
+@@ -1031,7 +1021,7 @@
+   results,
+ };
+ 
+-writeFileSync(join(__dirname, '11-wpb-adversarial-results.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
++writeFileSync(join(__dirname, '11-wpb-adversarial-results-rework01.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+ 
+ console.log(`=== BE-001-R1 Independent Adversarial Audit Summary (Atomic Probes) ===`);
+ console.log(`Total probes: ${results.length} | PASS: ${counts.PASS} | DEFECT: ${counts.DEFECT}`);
