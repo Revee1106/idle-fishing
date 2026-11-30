@@ -1,0 +1,9 @@
+npm-ci EXIT=0
+build-contracts EXIT=0
+typecheck-contracts EXIT=0
+typecheck-config EXIT=0
+build-config EXIT=0
+typecheck-contracts-consumers EXIT=0
+test-be001 EXIT=0
+verify-be001 EXIT=0
+verify EXIT=0

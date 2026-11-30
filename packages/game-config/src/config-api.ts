@@ -28,11 +28,11 @@ import { deepCloneJson, deepFreeze, freezeIssues, isPlainObject, makeIssue, poin
 
 const USAGES: readonly ConfigUsage[] = Object.freeze(['AUTOMATED_TEST', 'SIMULATOR', 'DEVELOPMENT', 'RELEASE']);
 
-export interface ValidationOptions {
+interface ValidationOptions {
   readonly legacyLookup?: LegacyRulesetLookup;
 }
 
-export interface ValidationRun {
+interface ValidationRun {
   readonly issues: readonly ConfigIssue[];
   readonly pack: PackData | null;
 }
@@ -54,7 +54,7 @@ function checkShell(raw: ConfigRawInput, issues: ConfigIssue[]): ShellResult | n
   }
   const allowed = format === 'JSON_TEXT' ? ['format', 'manifestJson', 'configJson'] : ['format', 'pack'];
   for (const key of Object.keys(raw)) {
-    if (!allowed.includes(key)) issues.push(makeIssue(`/${key}`, 'SCHEMA_UNKNOWN_FIELD', `unknown raw input field ${key}`));
+    if (!allowed.includes(key)) issues.push(makeIssue(pointer('', key), 'SCHEMA_UNKNOWN_FIELD', `unknown raw input field ${key}`));
   }
   if (format === 'JSON_TEXT') {
     if (typeof raw.manifestJson !== 'string' || typeof raw.configJson !== 'string') {
@@ -88,8 +88,8 @@ function checkShell(raw: ConfigRawInput, issues: ConfigIssue[]): ShellResult | n
   return { manifest: pack.manifest, config: pack.config };
 }
 
-/** Shared validation pipeline used by both inspect and validate. */
-export function runConfigValidation(
+/** Internal pipeline shared by inspect, validate and the isolated test entry. */
+function runConfigValidation(
   raw: ConfigRawInput,
   usage: ConfigUsage,
   options: ValidationOptions = {}
@@ -116,7 +116,11 @@ export function runConfigValidation(
     };
 
     if (manifestShapeOk && configShapeOk) {
-      validateManifestConsistency(pack, issues, options.legacyLookup ?? resolveFormalLegacyRuleset);
+      // A caller-supplied fixture mapping can never affect RELEASE, even if a
+      // future internal caller forgets to omit it.
+      const lookup =
+        usage === 'RELEASE' ? resolveFormalLegacyRuleset : options.legacyLookup ?? resolveFormalLegacyRuleset;
+      validateManifestConsistency(pack, issues, lookup);
     }
     if (configShapeOk) {
       issues.push(...validateSemantics(pack.config));
@@ -143,6 +147,16 @@ function hasError(issues: readonly ConfigIssue[]): boolean {
   return issues.some((issue) => issue.severity === 'ERROR');
 }
 
+/**
+ * Snapshot and freeze the complete ValidatedConfigPack wrapper, not just its
+ * nested manifest/config. Otherwise a caller could replace `data.config` on a
+ * container shared with the version registry.
+ */
+function freezeSnapshot(pack: PackData, issues: readonly ConfigIssue[]) {
+  const snapshot = deepFreeze(deepCloneJson(pack));
+  return deepFreeze({ manifest: snapshot.manifest, config: snapshot.config, issues });
+}
+
 export function inspectConfig(raw: ConfigRawInput, usage: ConfigUsage): readonly ConfigIssue[] {
   return freezeIssues(runConfigValidation(raw, usage).issues);
 }
@@ -154,8 +168,8 @@ export function validateConfig(raw: ConfigRawInput, usage: ConfigUsage): ConfigV
     return { ok: false, error: { code: 'CONFIG_INVALID', retryable: false, issues } };
   }
   try {
-    const snapshot = deepFreeze(deepCloneJson(run.pack));
-    return { ok: true, data: { manifest: snapshot.manifest, config: snapshot.config, issues } };
+    const snapshot = freezeSnapshot(run.pack, issues);
+    return { ok: true, data: snapshot };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     const fault = freezeIssues([...issues, makeIssue('', 'CANONICAL_JSON', `snapshot serialization failed: ${message}`)]);
@@ -186,8 +200,8 @@ export function validateConfigForTesting(
     return { ok: false, error: { code: 'CONFIG_INVALID', retryable: false, issues } };
   }
   try {
-    const snapshot = deepFreeze(deepCloneJson(run.pack));
-    return { ok: true, data: { manifest: snapshot.manifest, config: snapshot.config, issues } };
+    const snapshot = freezeSnapshot(run.pack, issues);
+    return { ok: true, data: snapshot };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     const fault = freezeIssues([...issues, makeIssue('', 'CANONICAL_JSON', `snapshot serialization failed: ${message}`)]);

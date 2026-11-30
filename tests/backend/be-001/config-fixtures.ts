@@ -127,10 +127,10 @@ export function makeConfig(options: ConfigFixtureOptions = {}): GameConfig {
     },
     admission: { lineReserve: 0.1 },
     timing: {
-      cast: { minRealMs: 100, maxActiveMs: 5000, minWorkMs: 100_000, maxWorkMs: 5_000_000 },
+      cast: { minRealMs: 100, maxActiveMs: 5000, minWorkMs: 100, maxWorkMs: 5_000 },
       wait: { minRealMs: 100, maxActiveMs: 60_000, minWorkMs: 0, maxWorkMs: 0 },
-      fight: { minRealMs: 100, maxActiveMs: 60_000, minWorkMs: 100_000, maxWorkMs: 100_000_000 },
-      prepare: { minRealMs: 100, maxActiveMs: 5000, minWorkMs: 100_000, maxWorkMs: 5_000_000 },
+      fight: { minRealMs: 100, maxActiveMs: 60_000, minWorkMs: 1, maxWorkMs: 60_000 },
+      prepare: { minRealMs: 100, maxActiveMs: 5000, minWorkMs: 100, maxWorkMs: 5_000 },
       prepareMs: {
         SUCCESS: 2500,
         FAILURE: 2500,

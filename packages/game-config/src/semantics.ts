@@ -619,6 +619,15 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
     }
   }
 
+  const regularSpeciesAtPosition = new Map<string, Set<string>>();
+  for (const population of Object.values(config.populations)) {
+    const set = regularSpeciesAtPosition.get(population.positionId) ?? new Set<string>();
+    set.add(population.speciesId);
+    regularSpeciesAtPosition.set(population.positionId, set);
+  }
+  const tempSpeciesAtPosition = new Map<string, Set<string>>();
+  const populationIds = new Set(Object.keys(config.populations));
+
   for (const [key, event] of Object.entries(config.events)) {
     const eventPath = P.events(key);
     if (event.category === 'ENVIRONMENT') {
@@ -628,9 +637,31 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
         if (modifier.channel !== 'TEMP_POPULATION') return;
         const population = modifier.population;
         const populationPath = `${modifierPath}/population`;
+        requireRef(issues, config.regions, modifier.regionId, pointer(modifierPath, 'regionId'), 'region');
+        if (modifier.regionId !== event.regionId) {
+          issues.push(makeIssue(pointer(modifierPath, 'regionId'), 'CFG01_EVENT_SCOPE', 'temporary population region must match the event region'));
+        }
         requireRef(issues, config.positions, population.positionId, `${populationPath}/positionId`, 'position');
+        const position = config.positions[population.positionId];
+        if (position !== undefined && position.regionId !== modifier.regionId) {
+          issues.push(makeIssue(pointer(populationPath, 'positionId'), 'CFG01_EVENT_SCOPE', 'temporary population position must belong to the modifier region'));
+        }
         requireRef(issues, config.species, population.speciesId, `${populationPath}/speciesId`, 'species');
         requireRef(issues, config.environment, population.environmentProfileId, `${populationPath}/environmentProfileId`, 'environment profile');
+        if (populationIds.has(population.id)) {
+          issues.push(makeIssue(pointer(populationPath, 'id'), 'CFG01_DUPLICATE_ID', `duplicate population id ${JSON.stringify(population.id)}`));
+        } else {
+          populationIds.add(population.id);
+        }
+        if (regularSpeciesAtPosition.get(population.positionId)?.has(population.speciesId)) {
+          issues.push(makeIssue(pointer(populationPath, 'speciesId'), 'CFG01_TEMP_OVERLAP', 'temporary population duplicates a regular population species at the same position'));
+        }
+        const tempSpecies = tempSpeciesAtPosition.get(population.positionId) ?? new Set<string>();
+        if (tempSpecies.has(population.speciesId)) {
+          issues.push(makeIssue(pointer(populationPath, 'speciesId'), 'CFG01_TEMP_OVERLAP', 'temporary populations must not duplicate a species at the same position'));
+        }
+        tempSpecies.add(population.speciesId);
+        tempSpeciesAtPosition.set(population.positionId, tempSpecies);
         if (population.baseWeight < 0) issues.push(makeIssue(`${populationPath}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'population weight must be non-negative'));
         if (population.activityMultiplier < 0) issues.push(makeIssue(`${populationPath}/activityMultiplier`, 'CFG03_NEGATIVE_WEIGHT', 'activity multiplier must be non-negative'));
         for (const [grade, value] of Object.entries(population.gradeMultipliers)) {
@@ -640,7 +671,6 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
           if (value < 0) issues.push(makeIssue(`${populationPath}/colorMultipliers/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color multiplier must be non-negative'));
         }
         const species = config.species[population.speciesId];
-        const position = config.positions[population.positionId];
         const region = position === undefined ? undefined : config.regions[position.regionId];
         if (species !== undefined && region !== undefined && species.waterType !== region.waterType) {
           issues.push(makeIssue(`${populationPath}/speciesId`, 'CFG02_WATER_MISMATCH', 'species water type must match the region water type'));
@@ -724,29 +754,41 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
 
 type Tri = boolean | 'unknown';
 
-function evalInitialCondition(node: Condition, config: GameConfig): Tri {
+function evalConditionWith(node: Condition, atom: (node: Condition) => Tri): Tri {
   const andOf = (values: Tri[]): Tri => values.some((value) => value === false) ? false : values.some((value) => value === 'unknown') ? 'unknown' : true;
   const orOf = (values: Tri[]): Tri => values.some((value) => value === true) ? true : values.some((value) => value === 'unknown') ? 'unknown' : false;
   switch (node.type) {
     case 'ALL':
-      return andOf(node.children.map((child) => evalInitialCondition(child, config)));
+      return andOf(node.children.map((child) => evalConditionWith(child, atom)));
     case 'ANY':
-      return orOf(node.children.map((child) => evalInitialCondition(child, config)));
+      return orOf(node.children.map((child) => evalConditionWith(child, atom)));
     case 'NOT': {
-      const inner = evalInitialCondition(node.child, config);
+      const inner = evalConditionWith(node.child, atom);
       return inner === 'unknown' ? 'unknown' : !inner;
     }
+    default:
+      return atom(node);
+  }
+}
+
+function evalInitialAtom(node: Condition, config: GameConfig): Tri {
+  switch (node.type) {
     case 'LEVEL':
       return natCmp((node as { min: string }).min, '1') <= 0;
     case 'REGION_UNLOCKED':
       return (node as { id?: string }).id === config.initial.regionId;
     case 'POSITION_DISCOVERED':
-      return (node as { id?: string }).id === config.initial.positionId;
+      // A new save has no discovery log. The initial selection is not a
+      // discovery; it only bypasses the hidden-position admission check because
+      // the initial position is required to be non-hidden.
+      return false;
     case 'DISCOVERY':
     case 'ACHIEVEMENT':
     case 'RECORD':
-    case 'ELIGIBLE_ATTEMPTS':
       return false;
+    case 'ELIGIBLE_ATTEMPTS':
+      // No pity progress exists at start; only a zero lower bound is already met.
+      return natCmp((node as { min: string }).min, '0') <= 0;
     case 'EQUIPMENT_OWNED': {
       const refId = (node as { id?: string }).id;
       return refId === config.initial.rodId || refId === config.initial.lineId || refId === config.initial.freeBaitId;
@@ -768,8 +810,56 @@ function evalInitialCondition(node: Condition, config: GameConfig): Tri {
     case 'CURRENT_ROD':
       return (node as { id?: string }).id === config.initial.rodId;
     default:
+      // Day phase, weather, fish facts and outcome are legal but dynamic; they
+      // cannot be proven false from the static start state.
       return 'unknown';
   }
+}
+
+function evalInitialCondition(node: Condition, config: GameConfig): Tri {
+  return evalConditionWith(node, (child) => evalInitialAtom(child, config));
+}
+
+/**
+ * Conservative static satisfiability for non-initial positions. Facts that hold
+ * for every initialized player (level >= 1, initial region/equipment owned,
+ * nonnegative counters) are folded; all state-dependent or enlarging leaves stay
+ * unknown so recoverable weather/day/equipment states are never treated as empty.
+ */
+function evalPotentialAtom(node: Condition, config: GameConfig): Tri {
+  switch (node.type) {
+    case 'LEVEL':
+      return natCmp((node as { min: string }).min, '1') <= 0 ? true : 'unknown';
+    case 'REGION_UNLOCKED':
+      return (node as { id?: string }).id === config.initial.regionId ? true : 'unknown';
+    case 'EQUIPMENT_OWNED': {
+      const refId = (node as { id?: string }).id;
+      return refId === config.initial.rodId || refId === config.initial.lineId || refId === config.initial.freeBaitId
+        ? true
+        : 'unknown';
+    }
+    case 'SPECIES_COUNT':
+      return (node as { min: number }).min <= 0 ? true : 'unknown';
+    case 'STAT': {
+      const stat = node as { cmp: string; value: string };
+      // Counters never decrease below zero, so a lower bound of 0 and any upper
+      // bound are true in every reachable state; other comparisons stay open.
+      if (stat.cmp === 'LTE') return true;
+      return stat.cmp === 'GTE' && stat.value === '0' ? true : 'unknown';
+    }
+    case 'ELIGIBLE_ATTEMPTS':
+      return natCmp((node as { min: string }).min, '0') <= 0 ? true : 'unknown';
+    default:
+      return 'unknown';
+  }
+}
+
+function evalPotentialCondition(node: Condition, config: GameConfig): Tri {
+  return evalConditionWith(node, (child) => evalPotentialAtom(child, config));
+}
+
+function isPermanentlyUnsatisfiable(config: GameConfig, condition: Condition): boolean {
+  return evalPotentialCondition(condition, config) === false;
 }
 
 function checkCfg02(config: GameConfig, issues: ConfigIssue[]): void {
@@ -837,6 +927,7 @@ function checkCfg02(config: GameConfig, issues: ConfigIssue[]): void {
   if (initialPosition !== undefined && initialRegion !== undefined && initialRod !== undefined && initialLine !== undefined && free !== undefined) {
     for (const population of Object.values(config.populations)) {
       if (population.positionId !== initial.positionId) continue;
+      if (evalInitialCondition(population.eligibility, config) === false) continue;
       const species = config.species[population.speciesId];
       if (species === undefined || species.visibility !== 'NORMAL') continue;
       if (!(population.baseWeight > 0) || !(population.activityMultiplier > 0)) continue;
@@ -863,7 +954,11 @@ function checkCfg02(config: GameConfig, issues: ConfigIssue[]): void {
   for (const [key, position] of Object.entries(config.positions)) {
     if (!position.enabled) continue;
     const hasActivePopulation = Object.values(config.populations).some(
-      (population) => population.positionId === key && population.baseWeight > 0 && population.activityMultiplier > 0
+      (population) =>
+        population.positionId === key &&
+        population.baseWeight > 0 &&
+        population.activityMultiplier > 0 &&
+        !isPermanentlyUnsatisfiable(config, population.eligibility)
     );
     if (!hasActivePopulation) {
       issues.push(makeIssue(P.positions(key), 'CFG02_EMPTY_POOL', 'enabled position has no positive-weight active population (permanent empty pool)'));
@@ -889,14 +984,35 @@ function inverseCdfMinMass(minG: number, maxG: number, alpha: number): number {
   const n = maxG - minG + 1;
   if (n <= 1) return 1;
   if (!(alpha > 0) || !Number.isFinite(alpha)) return 0;
-  const first = Math.pow(1 / n, 1 / alpha);
-  const last = 1 - Math.pow((n - 1) / n, 1 / alpha);
+  // Stable log-domain form of first=(1/n)^(1/alpha) and
+  // last=1-((n-1)/n)^(1/alpha). The naive subtraction loses the last bucket
+  // near the 2^-53 threshold for very large alpha.
+  const first = Math.exp(-Math.log(n) / alpha);
+  const last = -Math.expm1(Math.log1p(-1 / n) / alpha);
   return Math.min(first, last);
 }
 
-function checkBounds(bounds: { min: number; max: number }, path: string, issues: ConfigIssue[], requirePositive = false): void {
-  if (!(bounds.min <= bounds.max)) issues.push(makeIssue(path, 'CFG03_BOUNDS', 'bounds min must not exceed max'));
-  if (requirePositive && !(bounds.min > 0)) issues.push(makeIssue(path, 'CFG03_BOUNDS', 'bounds min must be positive'));
+interface BoundsRule {
+  readonly minNonNegative?: boolean;
+  readonly maxPositive?: boolean;
+  /** Diagnostic family: probability bounds are CFG03, timing bounds stay CFG04. */
+  readonly code?: string;
+}
+
+function checkBounds(
+  bounds: { min: number; max: number },
+  path: string,
+  issues: ConfigIssue[],
+  rule: BoundsRule = {}
+): void {
+  const code = rule.code ?? 'CFG03_BOUNDS';
+  if (!(bounds.min <= bounds.max)) issues.push(makeIssue(path, code, 'bounds min must not exceed max'));
+  if (rule.minNonNegative === true && !(bounds.min >= 0)) {
+    issues.push(makeIssue(path, code, 'bounds min must be non-negative'));
+  }
+  if (rule.maxPositive === true && !(bounds.max > 0)) {
+    issues.push(makeIssue(path, code, 'bounds max must be positive'));
+  }
 }
 
 function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
@@ -904,10 +1020,13 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
   if (!(probability.stealthMaxLoss < 1)) {
     issues.push(makeIssue('/config/probability/stealthMaxLoss', 'CFG03_STEALTH_MAX_LOSS', 'stealthMaxLoss must be < 1'));
   }
-  checkBounds(probability.activityBounds, '/config/probability/activityBounds', issues);
-  checkBounds(probability.speciesBounds, '/config/probability/speciesBounds', issues);
-  checkBounds(probability.gradeBounds, '/config/probability/gradeBounds', issues);
-  checkBounds(probability.colorBounds, '/config/probability/colorBounds', issues);
+  checkBounds(probability.activityBounds, '/config/probability/activityBounds', issues, {
+    minNonNegative: true,
+    maxPositive: true,
+  });
+  checkBounds(probability.speciesBounds, '/config/probability/speciesBounds', issues, { minNonNegative: true });
+  checkBounds(probability.gradeBounds, '/config/probability/gradeBounds', issues, { minNonNegative: true });
+  checkBounds(probability.colorBounds, '/config/probability/colorBounds', issues, { minNonNegative: true });
 
   for (const [key, species] of Object.entries(config.species)) {
     const speciesPath = P.species(key);
@@ -1042,6 +1161,174 @@ function checkPiecewise(
   }
 }
 
+const MICRO_PER_MS = 1_000_000n;
+
+/** round(clamp(baseMs,minWorkMs,maxWorkMs) * 1e6), exactly as doc 16 §4. */
+function requiredWorkMicro(baseMs: number, bounds: { minWorkMs: number; maxWorkMs: number }): bigint | null {
+  const clamped = Math.min(bounds.maxWorkMs, Math.max(bounds.minWorkMs, baseMs));
+  if (!Number.isFinite(clamped) || clamped < 0) return null;
+  const rounded = Math.round(clamped * 1_000_000);
+  if (!Number.isFinite(rounded)) return null;
+  return BigInt(rounded);
+}
+
+/**
+ * Normal speed is 1e6 micro-work per real ms. ceilDiv(required,1e6) <= maxActive
+ * is equivalent to required <= maxActive*1e6 for positive integers.
+ */
+function checkStageWork(
+  baseMs: number,
+  bounds: { minRealMs: number; maxActiveMs: number; minWorkMs: number; maxWorkMs: number },
+  label: string,
+  path: string,
+  issues: ConfigIssue[]
+): void {
+  if (!(bounds.minWorkMs <= bounds.maxWorkMs)) return;
+  const required = requiredWorkMicro(baseMs, bounds);
+  const limit = BigInt(bounds.maxActiveMs) * MICRO_PER_MS;
+  if (required === null || required > limit) {
+    issues.push(makeIssue(path, 'CFG04_STAGE_WORK', `${label} work cannot complete within maxActiveMs at normal speed`));
+  }
+}
+
+function piecewiseYAt(points: ReadonlyArray<{ x: number; y: number }>, x: number): number {
+  if (points.length === 0) return 0;
+  if (x <= points[0]!.x) return points[0]!.y;
+  const last = points[points.length - 1]!;
+  if (x >= last.x) return last.y;
+  for (let index = 1; index < points.length; index += 1) {
+    const left = points[index - 1]!;
+    const right = points[index]!;
+    if (x >= left.x && x <= right.x) {
+      const span = right.x - left.x;
+      return span > 0 ? left.y + ((right.y - left.y) * (x - left.x)) / span : Math.max(left.y, right.y);
+    }
+  }
+  return last.y;
+}
+
+function maxPiecewiseYInRange(
+  points: ReadonlyArray<{ x: number; y: number }>,
+  minX: number,
+  maxX: number
+): number {
+  if (points.length === 0) return 0;
+  const lo = Math.max(minX, points[0]!.x);
+  const hi = Math.min(maxX, points[points.length - 1]!.x);
+  if (!(lo <= hi)) return 0;
+  let best = Math.max(piecewiseYAt(points, lo), piecewiseYAt(points, hi));
+  for (const point of points) {
+    if (point.x >= lo && point.x <= hi && point.y > best) best = point.y;
+  }
+  return Number.isFinite(best) ? Math.max(0, best) : 0;
+}
+
+/** Upper bound of cast work with zero agility reduction at every allowed position. */
+function maxCastBaseMs(config: GameConfig): number {
+  let upper = 0;
+  for (const rod of Object.values(config.rods)) {
+    let farthest = -Infinity;
+    for (const position of Object.values(config.positions)) {
+      if (!position.enabled) continue;
+      if (position.distanceM <= rod.maxCastM && position.depthM <= rod.maxDepthM) {
+        farthest = Math.max(farthest, position.distanceM);
+      }
+    }
+    if (Number.isFinite(farthest)) {
+      upper = Math.max(upper, rod.castBaseMs + rod.castMsPerM * farthest);
+    }
+  }
+  return upper;
+}
+
+/** Upper bound of fight work over every configured rod/line/position/species path. */
+function maxFightBaseMs(config: GameConfig): number {
+  const reserve = config.admission.lineReserve;
+  if (!(reserve >= 0) || !(reserve < 1)) return 0;
+  const timing = config.timing;
+  if (!(timing.reelBaseMps > 0)) return 0;
+
+  const speciesByPosition = new Map<string, Set<string>>();
+  const addSpecies = (positionId: string, speciesId: string): void => {
+    const species = config.species[speciesId];
+    if (species === undefined || !(species.baseActivity > 0)) return;
+    const set = speciesByPosition.get(positionId) ?? new Set<string>();
+    set.add(speciesId);
+    speciesByPosition.set(positionId, set);
+  };
+  for (const population of Object.values(config.populations)) {
+    if (population.baseWeight > 0 && population.activityMultiplier > 0 && !isPermanentlyUnsatisfiable(config, population.eligibility)) {
+      addSpecies(population.positionId, population.speciesId);
+    }
+  }
+  for (const event of Object.values(config.events)) {
+    if (event.category !== 'ENVIRONMENT') continue;
+    for (const modifier of event.modifiers) {
+      if (modifier.channel !== 'TEMP_POPULATION') continue;
+      if (
+        modifier.population.baseWeight > 0 &&
+        modifier.population.activityMultiplier > 0 &&
+        !isPermanentlyUnsatisfiable(config, modifier.population.eligibility)
+      ) {
+        addSpecies(modifier.population.positionId, modifier.population.speciesId);
+      }
+    }
+  }
+
+  let upper = 0;
+  for (const rod of Object.values(config.rods)) {
+    if (!(rod.reelEfficiency > 0)) continue;
+    for (const line of Object.values(config.lines)) {
+      for (const position of Object.values(config.positions)) {
+        if (!position.enabled) continue;
+        if (position.distanceM > rod.maxCastM || position.depthM > rod.maxDepthM) continue;
+        const requiredLineM = Math.hypot(position.distanceM, position.depthM);
+        if (!(requiredLineM <= line.lengthM * (1 - reserve))) continue;
+        const speciesIds = speciesByPosition.get(position.id);
+        if (speciesIds === undefined || speciesIds.size === 0) continue;
+        let extra = 0;
+        for (const speciesId of speciesIds) {
+          const species = config.species[speciesId]!;
+          // Physical load grows monotonically with weight, so the lightest gram
+          // is the easiest one. A fish that overloads this rod/line at its
+          // minimum weight can never enter FIGHTING and adds no work.
+          if (!physicsOk(species, species.minWeightG, rod, line)) continue;
+          extra = Math.max(
+            extra,
+            maxPiecewiseYInRange(species.combat.fightBaseMs.points, species.minWeightG, species.maxWeightG)
+          );
+        }
+        const basic = Math.max(
+          1,
+          (timing.reelOperationMs + (1000 * requiredLineM) / timing.reelBaseMps) / rod.reelEfficiency
+        );
+        const total = basic + extra;
+        upper = Number.isFinite(total) ? Math.max(upper, total) : Infinity;
+      }
+    }
+  }
+  return upper;
+}
+
+/** Doc 18 §5: replacement recovery work must be positive and inside the fight work range. */
+function checkReplacementRecovery(config: GameConfig, issues: ConfigIssue[]): void {
+  const fight = config.timing.fight;
+  for (const [key, event] of Object.entries(config.events)) {
+    if (event.category !== 'REPLACEMENT') continue;
+    const path = pointer(P.events(key), 'recoveryMs');
+    if (!(event.recoveryMs > 0)) {
+      issues.push(makeIssue(path, 'CFG04_RECOVERY_WORK', 'recoveryMs must be positive'));
+      continue;
+    }
+    if (fight.minWorkMs <= fight.maxWorkMs && (event.recoveryMs < fight.minWorkMs || event.recoveryMs > fight.maxWorkMs)) {
+      issues.push(makeIssue(path, 'CFG04_RECOVERY_WORK', 'recoveryMs must fall within fight work bounds'));
+    }
+    if (BigInt(event.recoveryMs) * MICRO_PER_MS > BigInt(fight.maxActiveMs) * MICRO_PER_MS) {
+      issues.push(makeIssue(path, 'CFG04_RECOVERY_WORK', 'recoveryMs cannot complete within fight.maxActiveMs at normal speed'));
+    }
+  }
+}
+
 function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   for (const [key, rod] of Object.entries(config.rods)) {
     const path = P.rods(key);
@@ -1096,7 +1383,11 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   } else if (Math.abs((triangle.a + triangle.mode + triangle.b) / 3 - 1) > 1e-9) {
     issues.push(makeIssue('/config/timing/triangle', 'CFG04_TRIANGLE_MEAN', 'triangle mean must be 1'));
   }
-  if (!(timing.activity.min <= timing.activity.max)) issues.push(makeIssue('/config/timing/activity', 'CFG04_DURATION_ORDER', 'activity min must not exceed max'));
+  checkBounds(timing.activity, '/config/timing/activity', issues, {
+    minNonNegative: true,
+    maxPositive: true,
+    code: 'CFG04_DURATION_ORDER',
+  });
   if (!(timing.emptyTimeoutMs > 0)) issues.push(makeIssue('/config/timing/emptyTimeoutMs', 'CFG04_ZERO_DURATION', 'emptyTimeoutMs must be positive'));
   if (timing.emptyTimeoutMs > timing.wait.maxActiveMs) {
     issues.push(makeIssue('/config/timing/emptyTimeoutMs', 'CFG04_EMPTY_TIMEOUT', 'emptyTimeoutMs cannot exceed wait.maxActiveMs'));
@@ -1104,6 +1395,12 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   if (natCmp(timing.maxRateMicro, '1000000') < 0) {
     issues.push(makeIssue('/config/timing/maxRateMicro', 'CFG04_RATE', 'maxRateMicro must be at least 1000000'));
   }
+
+  const prepareUpper = Math.max(0, ...Object.values(timing.prepareMs));
+  checkStageWork(maxCastBaseMs(config), timing.cast, 'cast', '/config/timing/cast', issues);
+  checkStageWork(prepareUpper, timing.prepare, 'prepare', '/config/timing/prepare', issues);
+  checkStageWork(maxFightBaseMs(config), timing.fight, 'fight', '/config/timing/fight', issues);
+  checkReplacementRecovery(config, issues);
 
   const capture = config.capture;
   if (!(capture.forceReferenceN > 0)) issues.push(makeIssue('/config/capture/forceReferenceN', 'CFG04_PHYSICAL', 'forceReferenceN must be positive'));

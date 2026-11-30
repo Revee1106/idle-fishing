@@ -129,17 +129,17 @@ export function deepCloneJson<T>(value: T): T {
         if (Array.isArray(input)) {
           const array: unknown[] = [];
           for (let index = 0; index < input.length; index += 1) {
-            if (!(index in input)) throw new Error(`sparse array at ${path}/${index}`);
-            if (input[index] === undefined) throw new Error(`undefined array element at ${path}/${index}`);
-            array.push(clone(input[index], `${path}/${index}`));
+            if (!(index in input)) throw new Error(`sparse array at ${pointer(path, index)}`);
+            if (input[index] === undefined) throw new Error(`undefined array element at ${pointer(path, index)}`);
+            array.push(clone(input[index], pointer(path, index)));
           }
           out = array;
         } else {
           const record = input as Record<string, unknown>;
           const copy: Record<string, unknown> = {};
           for (const key of Object.keys(record)) {
-            if (isForbiddenKey(key)) throw new Error(`forbidden key ${key} at ${path}`);
-            copy[key] = clone(record[key], `${path}/${key}`);
+            if (isForbiddenKey(key)) throw new Error(`forbidden key ${key} at ${pointer(path, key)}`);
+            copy[key] = clone(record[key], pointer(path, key));
           }
           out = copy;
         }

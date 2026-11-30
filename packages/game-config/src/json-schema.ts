@@ -10,7 +10,7 @@
  * dictionary-key pattern failures (ID_INVALID); it does not change validation.
  */
 import type { ConfigIssue } from '@idle-fishing/contracts';
-import { isForbiddenKey, isPlainObject, makeIssue, pointer } from './util.ts';
+import { hasOwn, isForbiddenKey, isPlainObject, makeIssue, pointer } from './util.ts';
 
 export type JsonSchema = Record<string, unknown>;
 
@@ -92,7 +92,7 @@ export class JsonSchemaValidator {
       if (hops > 32) return current;
       const ref = current.$ref;
       const name = ref.startsWith('#/$defs/') ? ref.slice('#/$defs/'.length) : null;
-      const target = name === null ? undefined : this.defs[name];
+      const target = name !== null && hasOwn(this.defs, name) ? this.defs[name] : undefined;
       if (target === undefined) return current;
       current = target;
     }
@@ -120,7 +120,7 @@ export class JsonSchemaValidator {
         return;
       }
     }
-    if ('const' in node && !deepEqual(node.const, value)) {
+    if (hasOwn(node, 'const') && !deepEqual(node.const, value)) {
       issues.push(makeIssue(path, 'SCHEMA_CONST', `must equal ${String(node.const)}`));
     }
     if (Array.isArray(node.enum) && !node.enum.some((entry) => deepEqual(entry, value))) {
@@ -204,7 +204,9 @@ export class JsonSchemaValidator {
         const code = node['x-idKeys'] === true ? 'ID_INVALID' : 'SCHEMA_PROPERTY_NAME';
         issues.push(makeIssue(keyPath, code, `invalid property name ${JSON.stringify(key)}`));
       }
-      const declared = properties[key];
+      // Only a Schema-own declaration counts; inherited names such as
+      // `toLocaleString` are ordinary unknown fields for fixed objects.
+      const declared = hasOwn(properties, key) ? properties[key] : undefined;
       if (declared !== undefined) {
         this.walk(declared, value[key], keyPath, depth + 1, seen, issues);
         continue;
@@ -317,7 +319,7 @@ export class JsonSchemaValidator {
       const resolved = this.resolve(branch);
       const properties = (resolved.properties ?? {}) as Record<string, JsonSchema>;
       for (const [key, propertySchema] of Object.entries(properties)) {
-        if ('const' in this.resolve(propertySchema)) return key;
+        if (hasOwn(this.resolve(propertySchema), 'const')) return key;
       }
     }
     return null;
@@ -330,7 +332,7 @@ export class JsonSchemaValidator {
       const properties = (resolved.properties ?? {}) as Record<string, JsonSchema>;
       for (const [key, propertySchema] of Object.entries(properties)) {
         const property = this.resolve(propertySchema);
-        if ('const' in property && Object.prototype.hasOwnProperty.call(value, key)) {
+        if (hasOwn(property, 'const') && Object.prototype.hasOwnProperty.call(value, key)) {
           if (deepEqual(property.const, value[key])) return branch;
         }
       }

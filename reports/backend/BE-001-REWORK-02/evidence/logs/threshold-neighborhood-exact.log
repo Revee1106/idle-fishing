@@ -1,0 +1,18 @@
+858477780502738 double=True exact=True relErr=9.770E-17
+858477780502739 double=True exact=True relErr=1.523E-16
+858477780502740 double=True exact=True relErr=2.070E-16
+858477780502741 double=True exact=True relErr=3.954E-17
+858477780502742 double=True exact=True relErr=9.417E-17
+858477780502743 double=True exact=True relErr=1.488E-16
+858477780502744 double=True exact=True relErr=2.034E-16
+858477780502745 double=False exact=False relErr=1.470E-16
+858477780502746 double=False exact=False relErr=9.065E-17
+858477780502747 double=False exact=False relErr=1.453E-16
+858477780502748 double=False exact=False relErr=8.888E-17
+858477780502749 double=False exact=False relErr=1.435E-16
+858477780502750 double=False exact=False relErr=8.712E-17
+858477780502751 double=False exact=False relErr=1.417E-16
+858477780502752 double=False exact=False relErr=8.536E-17
+exact boundary: accepted up to 858477780502744, rejected from 858477780502745
+double decision agrees with exact decimal on all 15 alphas
+naive 1-pow() decisions that disagree with exact: [858477780502745, 858477780502746, 858477780502747, 858477780502748, 858477780502749, 858477780502750, 858477780502751, 858477780502752]
