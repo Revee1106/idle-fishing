@@ -1,0 +1,9 @@
+pm ci --ignore-scripts --no-audit --no-fund EXIT=0 duration=1.9s log=E:\idle-fishing-r3-verify-logs\01-npm-ci.log
+npm run build:contracts EXIT=0 duration=2.1s log=E:\idle-fishing-r3-verify-logs\02-build-contracts.log
+npm run typecheck:contracts EXIT=0 duration=1.9s log=E:\idle-fishing-r3-verify-logs\03-typecheck-contracts.log
+npm run typecheck:config EXIT=0 duration=2.5s log=E:\idle-fishing-r3-verify-logs\04-typecheck-config.log
+npm run build:config EXIT=0 duration=2.9s log=E:\idle-fishing-r3-verify-logs\05-build-config.log
+npm run typecheck:contracts:consumers EXIT=0 duration=2.4s log=E:\idle-fishing-r3-verify-logs\06-typecheck-contracts-consumers.log
+npm run test:be001 EXIT=0 duration=3.3s log=E:\idle-fishing-r3-verify-logs\07-test-be001.log
+npm run verify:be001 EXIT=0 duration=14.6s log=E:\idle-fishing-r3-verify-logs\08-verify-be001.log
+npm run verify EXIT=0 duration=10.7s log=E:\idle-fishing-r3-verify-logs\09-verify.log

@@ -1,0 +1,340 @@
+
+  {
+    "name": "linear",
+    "n": 11,
+    "alpha": 1,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "single",
+    "n": 1,
+    "alpha": 9000000000000000,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 0
+  },
+  {
+    "name": "half",
+    "n": 11,
+    "alpha": 0.5,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "double",
+    "n": 11,
+    "alpha": 2,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "1000",
+    "n": 11,
+    "alpha": 1000,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "small",
+    "n": 11,
+    "alpha": 0.01,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "tiny-pos",
+    "n": 11,
+    "alpha": 1e-300,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "large",
+    "n": 11,
+    "alpha": 9000000000000000,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 4
+  },
+  {
+    "name": "tail-075",
+    "n": 11,
+    "alpha": 1073097225628430,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "safe-n",
+    "n": 9007199254740736,
+    "alpha": 1,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 9007199254740735
+  },
+  {
+    "name": "max-safe-g-alpha1",
+    "n": 9007199254740831,
+    "alpha": 1,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 9007199254740830
+  },
+  {
+    "name": "n11-hi-858477780502738",
+    "n": 11,
+    "alpha": 858477780502738,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502739",
+    "n": 11,
+    "alpha": 858477780502739,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502740",
+    "n": 11,
+    "alpha": 858477780502740,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502741",
+    "n": 11,
+    "alpha": 858477780502741,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502742",
+    "n": 11,
+    "alpha": 858477780502742,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502743",
+    "n": 11,
+    "alpha": 858477780502743,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502744",
+    "n": 11,
+    "alpha": 858477780502744,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502745",
+    "n": 11,
+    "alpha": 858477780502745,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-hi-858477780502746",
+    "n": 11,
+    "alpha": 858477780502746,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-hi-858477780502747",
+    "n": 11,
+    "alpha": 858477780502747,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-hi-858477780502748",
+    "n": 11,
+    "alpha": 858477780502748,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-hi-858477780502749",
+    "n": 11,
+    "alpha": 858477780502749,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-hi-858477780502750",
+    "n": 11,
+    "alpha": 858477780502750,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-hi-858477780502751",
+    "n": 11,
+    "alpha": 858477780502751,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-hi-858477780502752",
+    "n": 11,
+    "alpha": 858477780502752,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 9
+  },
+  {
+    "name": "n11-lo-below",
+    "n": 11,
+    "alpha": 0.0652451096845238,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n11-lo-above",
+    "n": 11,
+    "alpha": 0.0652451096845239,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 10
+  },
+  {
+    "name": "n2-lo-below",
+    "n": 2,
+    "alpha": 0.0188679245283018,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 1
+  },
+  {
+    "name": "n2-lo-above",
+    "n": 2,
+    "alpha": 0.018867924528302,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 1
+  },
+  {
+    "name": "n2-hi-below",
+    "n": 2,
+    "alpha": 6243314768165358,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 1
+  },
+  {
+    "name": "n2-hi-above",
+    "n": 2,
+    "alpha": 6243314768165360,
+    "accepted": false,
+    "errorCodes": [
+      "CFG03_RESOLUTION"
+    ],
+    "zeroUDraw": 0,
+    "maxUDraw": 0
+  },
+  {
+    "name": "n1000-hi-below",
+    "n": 1000,
+    "alpha": 9011705107942,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 999
+  },
+  {
+    "name": "n1000-hi-above",
+    "n": 1000,
+    "alpha": 9011705107945,
+    "accepted": true,
+    "errorCodes": [],
+    "zeroUDraw": 0,
+    "maxUDraw": 999
+  }
+]

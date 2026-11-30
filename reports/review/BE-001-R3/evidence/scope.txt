@@ -1,0 +1,90 @@
+== git diff --stat 0e21bdf934c0ac74e6d93934496405bbf4d9970b HEAD -- packages/ tests/ ===
+ packages/game-config/src/config-api.ts           |  34 +-
+ packages/game-config/src/json-schema.ts          |  14 +-
+ packages/game-config/src/semantics.ts            | 333 ++++++++-
+ packages/game-config/src/util.ts                 |  10 +-
+ tests/backend/be-001/config-fixtures.ts          |   6 +-
+ tests/backend/be-001/rework02-invariants.test.ts | 889 +++++++++++++++++++++++
+ 6 files changed, 1244 insertions(+), 42 deletions(-)
+=== git diff --name-status 0e21bdf934c0ac74e6d93934496405bbf4d9970b HEAD ===
+M	packages/game-config/src/config-api.ts
+M	packages/game-config/src/json-schema.ts
+M	packages/game-config/src/semantics.ts
+M	packages/game-config/src/util.ts
+A	reports/backend/BE-001-REWORK-02/ACCEPTANCE_CHECKLIST.md
+A	reports/backend/BE-001-REWORK-02/DEFECT_CLOSURE_MATRIX.md
+A	reports/backend/BE-001-REWORK-02/EVIDENCE_MANIFEST.sha256
+A	reports/backend/BE-001-REWORK-02/IMPLEMENTATION_REPORT.md
+A	reports/backend/BE-001-REWORK-02/INVARIANT_VERIFICATION.md
+A	reports/backend/BE-001-REWORK-02/ISSUE_REPORT.md
+A	reports/backend/BE-001-REWORK-02/PROBE_ADAPTATION_REPORT.md
+A	reports/backend/BE-001-REWORK-02/TEST_REPORT.md
+A	reports/backend/BE-001-REWORK-02/evidence/11-wpb-adversarial-results-rework01.json
+A	reports/backend/BE-001-REWORK-02/evidence/api-surface-check.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/check-probes.py
+A	reports/backend/BE-001-REWORK-02/evidence/consumer.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/decimal-oracle.json
+A	reports/backend/BE-001-REWORK-02/evidence/delta-adaptation.diff
+A	reports/backend/BE-001-REWORK-02/evidence/delta-gate.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/delta-results.json
+A	reports/backend/BE-001-REWORK-02/evidence/delta.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/logs/api-surface.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/build-config.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/build-contracts.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/command-results.txt
+A	reports/backend/BE-001-REWORK-02/evidence/logs/independent-results.txt
+A	reports/backend/BE-001-REWORK-02/evidence/logs/npm-ci.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/r1-48-probe-gate.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/r1-48-probes.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/r2-decimal-oracle.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/r2-delta-gate.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/r2-delta.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/resolution-conflict.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/schema-cases.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/schema-compare.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/test-be001.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/threshold-neighborhood-double.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/threshold-neighborhood-exact.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/typecheck-config.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/typecheck-contracts-consumers.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/typecheck-contracts.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/verify-be001.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/verify.log
+A	reports/backend/BE-001-REWORK-02/evidence/logs/wp-a-172-consumer.log
+A	reports/backend/BE-001-REWORK-02/evidence/make-manifest.ps1
+A	reports/backend/BE-001-REWORK-02/evidence/mapping-surface.json
+A	reports/backend/BE-001-REWORK-02/evidence/pre/11-wpb-adversarial-results-rework01.json
+A	reports/backend/BE-001-REWORK-02/evidence/pre/check-probes.py
+A	reports/backend/BE-001-REWORK-02/evidence/pre/consumer.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/pre/decimal-oracle.json
+A	reports/backend/BE-001-REWORK-02/evidence/pre/delta-results.json
+A	reports/backend/BE-001-REWORK-02/evidence/pre/delta.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/pre/mapping-surface.json
+A	reports/backend/BE-001-REWORK-02/evidence/pre/pre-check-probes.log
+A	reports/backend/BE-001-REWORK-02/evidence/pre/pre-consumer.log
+A	reports/backend/BE-001-REWORK-02/evidence/pre/pre-delta.log
+A	reports/backend/BE-001-REWORK-02/evidence/pre/pre-probes.log
+A	reports/backend/BE-001-REWORK-02/evidence/pre/pre-reference.log
+A	reports/backend/BE-001-REWORK-02/evidence/pre/probes.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/pre/reference.py
+A	reports/backend/BE-001-REWORK-02/evidence/pre/schema-inputs.json
+A	reports/backend/BE-001-REWORK-02/evidence/pre/semantic-diagnostics.json
+A	reports/backend/BE-001-REWORK-02/evidence/probes-adaptation.diff
+A	reports/backend/BE-001-REWORK-02/evidence/probes.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/reference.py
+A	reports/backend/BE-001-REWORK-02/evidence/resolution-conflict.json
+A	reports/backend/BE-001-REWORK-02/evidence/resolution-conflict.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/run-engineering.ps1
+A	reports/backend/BE-001-REWORK-02/evidence/run-independent.ps1
+A	reports/backend/BE-001-REWORK-02/evidence/schema-cases.json
+A	reports/backend/BE-001-REWORK-02/evidence/schema-cases.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/schema-compare.py
+A	reports/backend/BE-001-REWORK-02/evidence/schema-inputs.json
+A	reports/backend/BE-001-REWORK-02/evidence/semantic-diagnostics.json
+A	reports/backend/BE-001-REWORK-02/evidence/threshold-neighborhood-double.json
+A	reports/backend/BE-001-REWORK-02/evidence/threshold-neighborhood.json
+A	reports/backend/BE-001-REWORK-02/evidence/threshold-neighborhood.mjs
+A	reports/backend/BE-001-REWORK-02/evidence/threshold-neighborhood.py
+M	tests/backend/be-001/config-fixtures.ts
+A	tests/backend/be-001/rework02-invariants.test.ts
+=== Protected paths diff vs 0e21bdf934c0ac74e6d93934496405bbf4d9970b ===
