@@ -1,0 +1,5 @@
+
+> idle-fishing@0.1.0 typecheck:be002:consumers
+> tsc -p tests/backend/be-002/tsconfig.node-consumer.json && tsc -p tests/backend/be-002/tsconfig.cocos-consumer.json
+
+EXIT_CODE=0

@@ -9,7 +9,8 @@
     "packages/contracts/src/**/*.ts",
     "packages/game-config/src/**/*.ts",
     "tests/backend/be-000/**/*.ts",
-    "tests/backend/be-001/**/*.ts"
+    "tests/backend/be-001/**/*.ts",
+    "tests/backend/be-002/**/*.ts"
   ],
   "exclude": [
     "tests/backend/be-000/cocos-probe",

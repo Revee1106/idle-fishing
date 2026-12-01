@@ -14,6 +14,22 @@
     "./spike": {
       "types": "./dist/spike/index.d.ts",
       "import": "./dist/spike/index.js"
+    },
+    "./random": {
+      "types": "./dist/random/index.d.ts",
+      "import": "./dist/random/index.js"
+    },
+    "./math": {
+      "types": "./dist/math/index.d.ts",
+      "import": "./dist/math/index.js"
+    },
+    "./time": {
+      "types": "./dist/time/index.d.ts",
+      "import": "./dist/time/index.js"
+    },
+    "./faults": {
+      "types": "./dist/faults.d.ts",
+      "import": "./dist/faults.js"
     }
   },
   "files": [

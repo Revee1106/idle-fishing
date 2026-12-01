@@ -26,6 +26,10 @@
     "test": "node --test \"tests/backend/be-000/**/*.test.ts\"",
     "test:perf": "node tests/backend/be-000/perf.ts",
     "generate:vectors": "node tests/backend/be-000/generate-vectors.ts",
+    "test:be002": "node --test \"tests/backend/be-002/**/*.test.ts\"",
+    "typecheck:be002:consumers": "tsc -p tests/backend/be-002/tsconfig.node-consumer.json && tsc -p tests/backend/be-002/tsconfig.cocos-consumer.json",
+    "smoke:be002:dist": "node tests/backend/be-002/dist-consumer.mjs",
+    "verify:be002": "npm run build:contracts && npm run build && npm run test:be002 && npm run typecheck:be002:consumers && npm run smoke:be002:dist",
     "verify": "npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test"
   },
   "devDependencies": {
