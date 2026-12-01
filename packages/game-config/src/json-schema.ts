@@ -299,7 +299,11 @@ export class JsonSchemaValidator {
     }
     if (isPlainObject(value)) {
       const field = this.findDiscriminatorField(branches);
-      if (field !== null && Object.prototype.hasOwnProperty.call(value, field)) {
+      if (
+        field !== null &&
+        Object.prototype.hasOwnProperty.call(value, field) &&
+        !this.isKnownTagValue(branches, field, value[field])
+      ) {
         issues.push(makeIssue(pointer(path, field), 'SCHEMA_UNION_TAG', `unknown union tag ${JSON.stringify(value[field])}`));
         return;
       }
@@ -325,18 +329,48 @@ export class JsonSchemaValidator {
     return null;
   }
 
+  /**
+   * Standard oneOf equivalence for the const fast path. A branch is selected
+   * only when every schema-own `const` property of that branch is present and
+   * equal in the value and no other branch fully matches. Branches that declare
+   * no own `const` cannot be ruled out by discriminators, so selection is
+   * skipped and the union falls back to full branch evaluation.
+   */
   private selectBranchByConst(branches: JsonSchema[], value: unknown): JsonSchema | undefined {
     if (!isPlainObject(value)) return undefined;
+    let selected: JsonSchema | undefined;
     for (const branch of branches) {
       const resolved = this.resolve(branch);
       const properties = (resolved.properties ?? {}) as Record<string, JsonSchema>;
+      let consts = 0;
+      let matches = true;
       for (const [key, propertySchema] of Object.entries(properties)) {
         const property = this.resolve(propertySchema);
-        if (hasOwn(property, 'const') && Object.prototype.hasOwnProperty.call(value, key)) {
-          if (deepEqual(property.const, value[key])) return branch;
+        if (!hasOwn(property, 'const')) continue;
+        consts += 1;
+        if (!Object.prototype.hasOwnProperty.call(value, key) || !deepEqual(property.const, value[key])) {
+          matches = false;
+          break;
         }
       }
+      if (consts === 0) return undefined;
+      if (!matches) continue;
+      if (selected !== undefined) return undefined;
+      selected = branch;
     }
-    return undefined;
+    return selected;
+  }
+
+  /** True when the tag value equals a const declared for `field` by any branch. */
+  private isKnownTagValue(branches: JsonSchema[], field: string, value: unknown): boolean {
+    for (const branch of branches) {
+      const resolved = this.resolve(branch);
+      const properties = (resolved.properties ?? {}) as Record<string, JsonSchema>;
+      const propertySchema = hasOwn(properties, field) ? properties[field] : undefined;
+      if (propertySchema === undefined) continue;
+      const property = this.resolve(propertySchema);
+      if (hasOwn(property, 'const') && deepEqual(property.const, value)) return true;
+    }
+    return false;
   }
 }

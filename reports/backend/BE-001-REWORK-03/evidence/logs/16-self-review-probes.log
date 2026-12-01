@@ -1,0 +1,38 @@
+[PASS] N01 NOT(LTE 5) non-initial position accepted: expected=true actual=true
+[PASS] N01 NOT(LTE 0) non-initial position accepted: expected=true actual=true
+[PASS] N01 GTE 0 only population accepted: expected=true actual=true
+[PASS] N01 NOT(GTE 0) remains permanently empty: expected=true actual=true
+[PASS] N01 LTE 5 atom remains satisfiable: expected=true actual=true
+[PASS] N01 EQ 0 atom remains satisfiable: expected=true actual=true
+[PASS] N01 NOT(LTE 0) heavy reachable hits CFG04: expected=true actual=true
+[PASS] N01 WEATHER-gated heavy stays conservative (CFG04): expected=true actual=true
+[PASS] N01 EQUIPMENT-gated heavy stays conservative (CFG04): expected=true actual=true
+[PASS] N01 NOT(LEVEL 1) heavy excluded from CFG04 bound: expected=false actual=false
+[PASS] N01 initial STAT LTE 0 remains catchable: expected=true actual=true
+[PASS] N01 initial NOT(STAT LTE 0) is not catchable: expected=true actual=true
+[PASS] N02 curve entirely left of domain clamps high -> CFG04: expected=true actual=true
+[PASS] N02 curve entirely right of domain clamps high -> CFG04: expected=true actual=true
+[PASS] N02 clamped constant 54000 equals 60000 boundary -> legal: expected=true actual=true
+[PASS] N02 clamped constant 54001 over boundary -> CFG04: expected=true actual=true
+[PASS] N02 interior control peak 54001 over boundary -> CFG04: expected=true actual=true
+[PASS] N02 zero extra fight work stays legal: expected=true actual=true
+[PASS] N02 default work curve stays legal: expected=true actual=true
+[PASS] N03 shape EXTRA: valid: expected=true actual=true
+[PASS] N03 shape DISCOVERY: valid: expected=true actual=true
+[PASS] N03 shape unknown category: invalid: expected=false actual=false
+[PASS] N03 shape wrong trigger: invalid: expected=false actual=false
+[PASS] N03 shape missing trigger: invalid: expected=false actual=false
+[PASS] N03 wrong category reports SCHEMA_UNION_TAG: expected=true actual=true
+[PASS] N04 speciesBounds {0,0} -> CFG03_BOUNDS: expected=true actual=true
+[PASS] N04 speciesBounds {0,2} legal: expected=true actual=true
+[PASS] N04 speciesBounds {2,2} legal: expected=true actual=true
+[PASS] N04 gradeBounds {0,0} -> CFG03_BOUNDS: expected=true actual=true
+[PASS] N04 gradeBounds {0,2} legal: expected=true actual=true
+[PASS] N04 gradeBounds {2,2} legal: expected=true actual=true
+[PASS] N04 colorBounds {0,0} -> CFG03_BOUNDS: expected=true actual=true
+[PASS] N04 colorBounds {0,2} legal: expected=true actual=true
+[PASS] N04 colorBounds {2,2} legal: expected=true actual=true
+[PASS] N04 activityBounds {0,0} stays rejected: expected=true actual=true
+[PASS] N04 timing.activity {0,0} stays rejected: expected=true actual=true
+[PASS] N04 explicit zero weights stay legal: expected=true actual=true
+SUMMARY: 37/37 self-review boundaries pass

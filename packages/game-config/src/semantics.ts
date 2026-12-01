@@ -842,9 +842,11 @@ function evalPotentialAtom(node: Condition, config: GameConfig): Tri {
       return (node as { min: number }).min <= 0 ? true : 'unknown';
     case 'STAT': {
       const stat = node as { cmp: string; value: string };
-      // Counters never decrease below zero, so a lower bound of 0 and any upper
-      // bound are true in every reachable state; other comparisons stay open.
-      if (stat.cmp === 'LTE') return true;
+      // Counters never decrease below zero, so GTE 0 holds in every reachable
+      // state. A finite upper bound (LTE v) or equality is only true at the
+      // start and can become false once the counter grows past v; without a
+      // proven global cap such atoms stay unknown so their negations remain
+      // satisfiable.
       return stat.cmp === 'GTE' && stat.value === '0' ? true : 'unknown';
     }
     case 'ELIGIBLE_ATTEMPTS':
@@ -1024,9 +1026,9 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
     minNonNegative: true,
     maxPositive: true,
   });
-  checkBounds(probability.speciesBounds, '/config/probability/speciesBounds', issues, { minNonNegative: true });
-  checkBounds(probability.gradeBounds, '/config/probability/gradeBounds', issues, { minNonNegative: true });
-  checkBounds(probability.colorBounds, '/config/probability/colorBounds', issues, { minNonNegative: true });
+  checkBounds(probability.speciesBounds, '/config/probability/speciesBounds', issues, { minNonNegative: true, maxPositive: true });
+  checkBounds(probability.gradeBounds, '/config/probability/gradeBounds', issues, { minNonNegative: true, maxPositive: true });
+  checkBounds(probability.colorBounds, '/config/probability/colorBounds', issues, { minNonNegative: true, maxPositive: true });
 
   for (const [key, species] of Object.entries(config.species)) {
     const speciesPath = P.species(key);
@@ -1213,12 +1215,15 @@ function maxPiecewiseYInRange(
   maxX: number
 ): number {
   if (points.length === 0) return 0;
-  const lo = Math.max(minX, points[0]!.x);
-  const hi = Math.min(maxX, points[points.length - 1]!.x);
-  if (!(lo <= hi)) return 0;
-  let best = Math.max(piecewiseYAt(points, lo), piecewiseYAt(points, hi));
+  // lerpCurve clamps outside the control-point domain: x below the first point
+  // takes the first y and x above the last point takes the last y. Evaluating
+  // both range endpoints through piecewiseYAt therefore covers ranges entirely
+  // left or right of the domain; a piecewise linear curve attains its maximum
+  // at a range endpoint or a control point, so interior points complete the
+  // exact maximum over the real weight interval.
+  let best = Math.max(piecewiseYAt(points, minX), piecewiseYAt(points, maxX));
   for (const point of points) {
-    if (point.x >= lo && point.x <= hi && point.y > best) best = point.y;
+    if (point.x > minX && point.x < maxX && point.y > best) best = point.y;
   }
   return Number.isFinite(best) ? Math.max(0, best) : 0;
 }

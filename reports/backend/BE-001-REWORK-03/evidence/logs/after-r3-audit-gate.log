@@ -1,0 +1,17 @@
+[MATCH   ] R3-BASE: expected=true actual=true
+[MATCH   ] R3-STAT-LTE-NOT-EMPTY-POOL: expected=true actual=true
+[MATCH   ] R3-STAT-LTE-NOT-ZERO-EMPTY-POOL: expected=true actual=true
+[MATCH   ] R3-STAT-LTE-FIGHT-BYPASS: expected=false actual=false
+[MATCH   ] R3-FIGHT-CURVE-BELOW-MINX: expected=false actual=false
+[MATCH   ] R3-FIGHT-CURVE-ABOVE-MAXX: expected=false actual=false
+[MATCH   ] R3-EVENT-DISCOVERY-VALID: expected=true actual=true
+[MATCH   ] R3-EVENT-EXTRA-VALID: expected=true actual=true
+[MATCH   ] R3-PROBE-SPECIES-BOUNDS-ZERO: expected=false actual=false
+[MATCH   ] R3-PROBE-GRADE-BOUNDS-ZERO: expected=false actual=false
+[MATCH   ] R3-PROBE-COLOR-BOUNDS-ZERO: expected=false actual=false
+[MATCH   ] R3-PROBE-ACTIVITY-BOUNDS-ZERO: expected=false actual=false
+[MATCH   ] R3-PROBE-TIMING-ACTIVITY-ZERO: expected=false actual=false
+[MATCH   ] R3-PROBE-INITIAL-ELIGIBLE-ATTEMPTS-0: expected=true actual=true
+[MATCH   ] R3-PROBE-REPLACEMENT-RECOVERY-BELOW-MIN: expected=false actual=false
+[MATCH   ] R3-PROBE-REPLACEMENT-RECOVERY-ABOVE-MAXWORK: expected=false actual=false
+PASS: 16 probes match; N01/N10 surface checks hold
