@@ -1,0 +1,8 @@
+[FE-001 Web E2E] Assertions: 6/6 PASS
+  [PASS] fe001_web_production_entry_unbound_no_mock_fallback: {"bindingMode":"PRODUCTION_UNBOUND","bound":false,"initOk":false,"cmdOk":false}
+  [PASS] fe001_web_portrait_home_and_online_overflow: {"route":"home","layout":{"visibleWidth":390,"visibleHeight":844,"designWidth":720,"designHeight":1280,"orientation":"PORTRAIT","scale":0.542,"safeInsets":{"top
+  [PASS] fe001_web_corrupt_marker_concurrent_drift_repreview: {"driftRes":{"outcome":"FAILED","reason":"CONCURRENT_RECOVERY_STATE_CHANGED","corruptMarkerPreview":{"canConfirmRecovery":true,"domain":"idle_fishing_formal","i
+  [PASS] fe001_web_deleted_start_new_game_and_landscape_reports: {"rec2":"RECOVERED_VALID","deletedRoute":"deleted","deletedNewGameBtn":true,"newGameOk":true,"landscapeOrient":"LANDSCAPE"}
+  [PASS] fe001_web_destroy_teardown_zero_subscribers: {"viewDestroyed":true,"controllerDestroyed":true,"routerDisposed":true,"remainingAppSubs":0}
+  [PASS] fe001_web_zero_console_and_page_errors: consoleErr=0, pageErr=0
+ExitCode: 0

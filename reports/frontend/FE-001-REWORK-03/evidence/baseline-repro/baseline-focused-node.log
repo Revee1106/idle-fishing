@@ -1,0 +1,216 @@
+Z03 after normal update true
+Z09 result, projection { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' } true false
+✖ Z01 STANDARD after operation-start notification uses current persistence (24.879ms)
+✖ Z02 dispatch rechecks state at synchronous publish boundary (4.1888ms)
+✖ Z03 single read exception on completion leaves an operable projection (4.4612ms)
+✔ Z04-READY later persistence wins over recovery report (2.3434ms)
+✔ Z04-DELETED later persistence wins over recovery report (1.0774ms)
+✔ Z05 success releases only its owner under cross-operation reentry (3.4805ms)
+✖ Z06 reentrant initialize shares outcome of pending initialization (1.9ms)
+✖ Z07 new-game live double deletion during synchronous notification (1.6609ms)
+✖ Z08 confirmation identity changes during publish (2.4569ms)
+✖ Z09 one transient persistence read fault in post-recovery projection (3.7319ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 3
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 584.6305
+
+✖ failing tests:
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:16:1
+✖ Z01 STANDARD after operation-start notification uses current persistence (24.879ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       mode: 'STANDARD'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:20:36)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:22:1
+✖ Z02 dispatch rechecks state at synchronous publish boundary (4.1888ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       command: {
+  +         type: 'START_FISHING'
+  +       },
+  +       expectedRevision: '10',
+  +       seq: '4'
+  +     },
+  +     method: 'dispatch'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:25:36)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'dispatch', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:27:1
+✖ Z03 single read exception on completion leaves an operable projection (4.4612ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   busy: true,
+  +   can: false
+  -   busy: false,
+  -   can: true
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:31:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { busy: true, can: false },
+    expected: { busy: false, can: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:44:4
+✖ Z06 reentrant initialize shares outcome of pending initialization (1.9ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'BUSY',
+  +     detail: 'INITIALIZE_IN_FLIGHT',
+  +     retryable: true
+  -   data: {
+  -     reportIds: [],
+  -     revision: '10',
+  -     state: 'RUNNING'
+      },
+  +   ok: false
+  -   ok: true
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:47:40)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ok: false, error: { code: 'BUSY', detail: 'INITIALIZE_IN_FLIGHT', retryable: true } },
+    expected: { ok: true, data: { state: 'RUNNING', revision: '10', reportIds: [] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:49:1
+✖ Z07 new-game live double deletion during synchronous notification (1.6609ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: undefined,
+  +     method: 'startNewGame'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:51:125)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'startNewGame', arg: undefined } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:53:1
+✖ Z08 confirmation identity changes during publish (2.4569ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     arg: {
+  +       confirmation: {
+  +         binding: {
+  +           domain: 'idle_fishing_formal',
+  +           expectedCorruptMarkerSha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +           expectedSlotsSnapshotSha256: 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  +           expectedValidRevision: '5',
+  +           identity: {
+  +             epoch: 'review-a',
+  +             generation: '1'
+  +           }
+  +         },
+  +         token: 'test-token-a'
+  +       },
+  +       mode: 'CONFIRM_CORRUPT_MARKER'
+  +     },
+  +     method: 'recoverSave'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:55:224)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'recoverSave', arg: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\frontend\FE-001-REWORK-03\evidence\focused-node.mjs:57:1
+✖ Z09 one transient persistence read fault in post-recovery projection (3.7319ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   true,
+      false,
+  -   true
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe001-rework03/reports/frontend/FE-001-REWORK-03/evidence/focused-node.mjs:61:76)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ true, false ],
+    expected: [ false, true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,21 @@
+
+> idle-fishing-client@0.0.0-spike typecheck
+> node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json
+
+assets/scripts/app/FormalAppController.ts(287,31): error TS2339: Property 'error' does not exist on type 'Result<{ state: RunState; revision: string; reportIds: string[]; }>'.
+  Property 'error' does not exist on type '{ ok: true; data: { state: RunState; revision: string; reportIds: string[]; }; }'.
+assets/scripts/app/FormalAppController.ts(355,54): error TS2339: Property 'error' does not exist on type 'Result<CommandReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: CommandReply; }'.
+assets/scripts/app/FormalAppController.ts(360,24): error TS2339: Property 'error' does not exist on type 'Result<CommandReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: CommandReply; }'.
+assets/scripts/app/FormalAppController.ts(361,26): error TS2339: Property 'error' does not exist on type 'Result<CommandReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: CommandReply; }'.
+assets/scripts/app/FormalAppController.ts(362,24): error TS2339: Property 'error' does not exist on type 'Result<CommandReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: CommandReply; }'.
+assets/scripts/app/FormalAppController.ts(533,54): error TS2339: Property 'error' does not exist on type 'Result<StartNewGameReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: StartNewGameReply; }'.
+assets/scripts/app/FormalAppController.ts(538,26): error TS2339: Property 'error' does not exist on type 'Result<StartNewGameReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: StartNewGameReply; }'.
+assets/scripts/app/FormalAppController.ts(539,28): error TS2339: Property 'error' does not exist on type 'Result<StartNewGameReply>'.
+  Property 'error' does not exist on type '{ ok: true; data: StartNewGameReply; }'.
+ExitCode: 2

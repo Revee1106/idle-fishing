@@ -1,0 +1,70 @@
+[
+  {
+    "id": "W01 default S0 boot",
+    "status": "PASS",
+    "observed": [
+      "Camera",
+      "CodeFirstRoot",
+      "SpikeModalOverlay",
+      "StorageRecoveryOverlay"
+    ]
+  },
+  {
+    "id": "W02 compiled factory injection and unbound entry",
+    "status": "PASS",
+    "observed": {
+      "mode": "PRODUCTION_REAL",
+      "closed": {
+        "mode": "PRODUCTION_UNBOUND",
+        "player": null,
+        "init": false
+      },
+      "buttons": [
+        "BtnFormalStartFishing",
+        "BtnFormalReports",
+        "BtnFormalConfirmCorrupt",
+        "BtnFormalStartNewGame",
+        "BtnFormalRecoverStandard",
+        "BtnFormalBack"
+      ],
+      "route": "home"
+    }
+  },
+  {
+    "id": "G01 independent mouse",
+    "status": "PASS",
+    "observed": 1
+  },
+  {
+    "id": "G02 hide/show cancels old mouse",
+    "status": "PASS",
+    "observed": {
+      "n": 1,
+      "after": 1
+    }
+  },
+  {
+    "id": "G03 touch leave then reenter",
+    "status": "PASS",
+    "observed": {
+      "n": 1,
+      "after": 1
+    }
+  },
+  {
+    "id": "G04 dynamic touch drift",
+    "status": "PASS",
+    "observed": {
+      "n": 1,
+      "after": 1
+    }
+  },
+  {
+    "id": "G05 next independent mouse after drift without compat click",
+    "status": "PASS",
+    "observed": {
+      "n": 1,
+      "after": 2
+    }
+  }
+]
