@@ -1,0 +1,17 @@
+W01 default S0 boot PASS ["Camera","CodeFirstRoot","SpikeModalOverlay","StorageRecoveryOverlay"]
+W02 compiled factory injection and unbound entry PASS {"mode":"PRODUCTION_REAL","closed":{"mode":"PRODUCTION_UNBOUND","player":null,"init":false},"buttons":["BtnFormalStartFishing","BtnFormalReports","BtnFormalConfirmCorrupt","BtnFormalStartNewGame","BtnFormalRecoverStandard","BtnFormalBack"],"route":"home"}
+Browser {
+  protocolVersion: '1.3',
+  product: 'Chrome/158.0.8127.37',
+  revision: '@b8c2be851f62f6a394ec57955d7f31335d7cb6d4',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36',
+  jsVersion: '15.8.62.31'
+}
+native stationary invalidation and following independent mouse PASS {"base":0,"stale":0,"fresh":1,"compat":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchend",null,true,true],["mousedown",null,true,true],["mouseup",null,true,true],["node.click",0],["node.mouseup",0]],"ordered":[["pointerdown","mouse",null,true],["mousedown",null,false,true],["mouseup",null,false,true],["node.click",1],["node.mouseup",1]]}
+native touchCancel then two independent clicks PASS {"fresh":1,"cancelled":1,"m1":2,"m2":3,"cancelTrace":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchcancel",null,true,true]]}
+capsOnly stationary invalidation and following independent mouse PASS {"base":3,"stale":3,"fresh":4,"compat":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchend",null,true,true],["mousedown",null,true,true],["mouseup",null,true,true],["node.click",3],["node.mouseup",3]],"ordered":[["pointerdown","mouse",null,true],["mousedown",null,false,true],["mouseup",null,false,true],["node.click",4],["node.mouseup",4]]}
+capsOnly touchCancel then two independent clicks PASS {"fresh":4,"cancelled":4,"m1":5,"m2":6,"cancelTrace":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchcancel",null,true,true]]}
+pointerOnly stationary invalidation and following independent mouse PASS {"base":6,"stale":6,"fresh":7,"compat":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchend",null,true,true],["mousedown",null,true,true],["mouseup",null,true,true],["node.click",6],["node.mouseup",6]],"ordered":[["pointerdown","mouse",null,true],["mousedown",null,false,true],["mouseup",null,false,true],["node.click",7],["node.mouseup",7]]}
+pointerOnly touchCancel then two independent clicks PASS {"fresh":7,"cancelled":7,"m1":8,"m2":9,"cancelTrace":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchcancel",null,true,true]]}
+neither stationary invalidation and following independent mouse PASS {"base":9,"stale":9,"fresh":10,"compat":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchend",null,true,true],["mousedown",null,true,true],["mouseup",null,true,true],["node.click",9],["node.mouseup",9]],"ordered":[["pointerdown","mouse",null,true],["mousedown",null,false,true],["mouseup",null,false,true],["node.click",10],["node.mouseup",10]]}
+neither touchCancel then two independent clicks PASS {"fresh":10,"cancelled":10,"m1":10,"m2":11,"cancelTrace":[["pointerdown","touch",null,true],["touchstart",null,true,true],["touchcancel",null,true,true]]}

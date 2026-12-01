@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "^X0[14]",
+    "delta-node.mjs"
+  ],
+  "cwd": "E:\\fe001-r4-review-x8la0ame\\reports\\review\\FE-001-R4\\evidence",
+  "exitCode": 0,
+  "elapsedSeconds": 0.403,
+  "node": "v24.20.0"
+}

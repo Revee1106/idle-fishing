@@ -1,0 +1,20 @@
+{
+  "command": [
+    "node",
+    "E:\\idle-fishing-r4-fe001-verify\\node_modules\\typescript\\bin\\tsc",
+    "-p",
+    "E:\\idle-fishing-r4-fe001-verify\\tests\\frontend\\fe-001\\tsconfig.json",
+    "--outDir",
+    "E:\\fe001-r4-review-x8la0ame\\stamped-compile"
+  ],
+  "exitCode": 0,
+  "postprocess": "run-fe001-tests.mjs relative ESM specifier rule",
+  "sha256": {
+    "apps/game-client/assets/scripts/app/FormalAppController.js": "3b2ee80ec5c28fc795c02a905446ff481e1a513c3526ba77e0adfd3cf5facf1d",
+    "apps/game-client/assets/scripts/app/FormalAppEntry.js": "3399c88cc45c999a271768736763553655a7ea888a3b4b68470937b5137ddcda",
+    "apps/game-client/assets/scripts/app/ShellNavigation.js": "c9d56e151680ba44703c35fba1e5494c5592c5f25cdf466d34fd37c95b504cbe",
+    "apps/game-client/assets/scripts/app/ViewportSafeArea.js": "76bddd542a5fcd00d8af40b95f76509d561d2feeedc67ade65933c552132277d",
+    "apps/game-client/assets/scripts/testing/MockApplicationApi.js": "c3f6776aa787326881554943bed637829a1846dc93de2b3a6eb01daf60887c58",
+    "tests/frontend/fe-001/fe001-shell.test.js": "0ef6106e6aad6106e80ed044f4c730e7f42d96cf5dc150856d22f5defaa58f97"
+  }
+}

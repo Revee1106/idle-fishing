@@ -1,0 +1,461 @@
+[
+  {
+    "id": "W01 default S0 boot",
+    "status": "PASS",
+    "observed": [
+      "Camera",
+      "CodeFirstRoot",
+      "SpikeModalOverlay",
+      "StorageRecoveryOverlay"
+    ]
+  },
+  {
+    "id": "W02 compiled factory injection and unbound entry",
+    "status": "PASS",
+    "observed": {
+      "mode": "PRODUCTION_REAL",
+      "closed": {
+        "mode": "PRODUCTION_UNBOUND",
+        "player": null,
+        "init": false
+      },
+      "buttons": [
+        "BtnFormalStartFishing",
+        "BtnFormalReports",
+        "BtnFormalConfirmCorrupt",
+        "BtnFormalStartNewGame",
+        "BtnFormalRecoverStandard",
+        "BtnFormalBack"
+      ],
+      "route": "home"
+    }
+  },
+  {
+    "id": "native stationary invalidation and following independent mouse",
+    "status": "PASS",
+    "observed": {
+      "base": 0,
+      "stale": 0,
+      "fresh": 1,
+      "compat": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchend",
+          null,
+          true,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          true,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          true,
+          true
+        ],
+        [
+          "node.click",
+          0
+        ],
+        [
+          "node.mouseup",
+          0
+        ]
+      ],
+      "ordered": [
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          false,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          false,
+          true
+        ],
+        [
+          "node.click",
+          1
+        ],
+        [
+          "node.mouseup",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "native touchCancel then two independent clicks",
+    "status": "PASS",
+    "observed": {
+      "fresh": 1,
+      "cancelled": 1,
+      "m1": 2,
+      "m2": 3,
+      "cancelTrace": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchcancel",
+          null,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "id": "capsOnly stationary invalidation and following independent mouse",
+    "status": "PASS",
+    "observed": {
+      "base": 3,
+      "stale": 3,
+      "fresh": 4,
+      "compat": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchend",
+          null,
+          true,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          true,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          true,
+          true
+        ],
+        [
+          "node.click",
+          3
+        ],
+        [
+          "node.mouseup",
+          3
+        ]
+      ],
+      "ordered": [
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          false,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          false,
+          true
+        ],
+        [
+          "node.click",
+          4
+        ],
+        [
+          "node.mouseup",
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "id": "capsOnly touchCancel then two independent clicks",
+    "status": "PASS",
+    "observed": {
+      "fresh": 4,
+      "cancelled": 4,
+      "m1": 5,
+      "m2": 6,
+      "cancelTrace": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchcancel",
+          null,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pointerOnly stationary invalidation and following independent mouse",
+    "status": "PASS",
+    "observed": {
+      "base": 6,
+      "stale": 6,
+      "fresh": 7,
+      "compat": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchend",
+          null,
+          true,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          true,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          true,
+          true
+        ],
+        [
+          "node.click",
+          6
+        ],
+        [
+          "node.mouseup",
+          6
+        ]
+      ],
+      "ordered": [
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          false,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          false,
+          true
+        ],
+        [
+          "node.click",
+          7
+        ],
+        [
+          "node.mouseup",
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pointerOnly touchCancel then two independent clicks",
+    "status": "PASS",
+    "observed": {
+      "fresh": 7,
+      "cancelled": 7,
+      "m1": 8,
+      "m2": 9,
+      "cancelTrace": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchcancel",
+          null,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "id": "neither stationary invalidation and following independent mouse",
+    "status": "PASS",
+    "observed": {
+      "base": 9,
+      "stale": 9,
+      "fresh": 10,
+      "compat": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchend",
+          null,
+          true,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          true,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          true,
+          true
+        ],
+        [
+          "node.click",
+          9
+        ],
+        [
+          "node.mouseup",
+          9
+        ]
+      ],
+      "ordered": [
+        [
+          "pointerdown",
+          "mouse",
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          false,
+          true
+        ],
+        [
+          "mouseup",
+          null,
+          false,
+          true
+        ],
+        [
+          "node.click",
+          10
+        ],
+        [
+          "node.mouseup",
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "id": "neither touchCancel then two independent clicks",
+    "status": "PASS",
+    "observed": {
+      "fresh": 10,
+      "cancelled": 10,
+      "m1": 10,
+      "m2": 11,
+      "cancelTrace": [
+        [
+          "pointerdown",
+          "touch",
+          null,
+          true
+        ],
+        [
+          "touchstart",
+          null,
+          true,
+          true
+        ],
+        [
+          "touchcancel",
+          null,
+          true,
+          true
+        ]
+      ]
+    }
+  }
+]

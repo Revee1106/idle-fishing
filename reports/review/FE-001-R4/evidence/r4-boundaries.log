@@ -1,0 +1,114 @@
+{
+  field: 'persistence',
+  reads: 2,
+  throws: 1,
+  calls: 1,
+  receipt: { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' }
+}
+{
+  field: 'commandMetadata',
+  reads: 2,
+  throws: 1,
+  calls: 1,
+  receipt: {
+    ok: true,
+    data: {
+      revision: '11',
+      changed: true,
+      fishIds: [],
+      objectIds: [],
+      notices: [],
+      goldDelta: '0'
+    }
+  }
+}
+{
+  field: 'commandMetadata',
+  reads: 2,
+  throws: 2,
+  calls: 1,
+  receipt: {
+    ok: true,
+    data: {
+      revision: '11',
+      changed: true,
+      fishIds: [],
+      objectIds: [],
+      notices: [],
+      goldDelta: '0'
+    }
+  }
+}
+{
+  field: 'player',
+  reads: 1,
+  throws: 1,
+  calls: 1,
+  receipt: {
+    ok: true,
+    data: {
+      revision: '11',
+      changed: true,
+      fishIds: [],
+      objectIds: [],
+      notices: [],
+      goldDelta: '0'
+    }
+  }
+}
+✔ completion persistence failures=1 (9.174ms)
+✔ completion commandMetadata failures=1 (3.6097ms)
+✔ completion commandMetadata failures=Infinity (2.2157ms)
+✔ completion player failures=1 (0.9309ms)
+{
+  outcome: 'success',
+  deliveredBeforeApiSettlement: 0,
+  deliveredAfterApiSettlement: 2,
+  result: {
+    ok: false,
+    error: {
+      code: 'NOT_RUNNING',
+      detail: 'SHELL_DESTROYED',
+      retryable: false
+    }
+  }
+}
+✔ destroy while underlying init pending: success (9.0395ms)
+{
+  outcome: 'failure',
+  deliveredBeforeApiSettlement: 0,
+  deliveredAfterApiSettlement: 2,
+  result: {
+    ok: false,
+    error: {
+      code: 'NOT_RUNNING',
+      detail: 'SHELL_DESTROYED',
+      retryable: false
+    }
+  }
+}
+✔ destroy while underlying init pending: failure (2.151ms)
+{
+  outcome: 'reject',
+  deliveredBeforeApiSettlement: 0,
+  deliveredAfterApiSettlement: 2,
+  result: {
+    ok: false,
+    error: {
+      code: 'NOT_RUNNING',
+      detail: 'SHELL_DESTROYED',
+      retryable: false
+    }
+  }
+}
+✔ destroy while underlying init pending: reject (1.8918ms)
+✔ destroy in synchronous INIT publication (0.9292ms)
+✔ live shell shares async rejection and starts next initialization (1.3085ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.4878
