@@ -106,11 +106,11 @@
 - **当前状态**：`OPEN（平台兼容验收）`
 
 ## ISS-013：真实 ApplicationApi 业务联调未执行
-- **描述**：前端仅在受控 API/测试替身上验证；真实前后端联合环境未运行。
-- **影响模块**：`apps/game-client`、未来服务端/业务接口。
+- **描述**：前端仅在受控 API/测试替身上验证；真实 `ApplicationApi` 未在 `apps/game-client` 与本地业务接口实现之间执行端到端联调。本项目初期不建设实际服务端，联调不要求部署任何远程服务。
+- **影响模块**：`apps/game-client`、后续 `packages/game-application` 及其本地业务接口。
 - **依据**：FE R4 归档 `a4da91c…` 的 `TEST_VERIFICATION.md`、`ISSUE_DISPOSITION.md`。
-- **建议方案**：联合环境就绪后执行端到端联调。
-- **关闭条件**：真实 API 联调通过。
+- **建议方案**：后续 `packages/game-application` 本地业务接口就绪后，在本地执行端到端联调。
+- **关闭条件**：真实 `ApplicationApi` 联调通过（客户端对接本地业务接口实现）。
 - **当前状态**：`NOT_RUN`
 
 ## ISS-014：FE-001 微信真机未验证
