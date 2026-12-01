@@ -1,0 +1,20 @@
+﻿Z03 after normal update true
+Z09 result, projection { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' } false true
+✔ Z01 STANDARD after operation-start notification uses current persistence (19.4285ms)
+✔ Z02 dispatch rechecks state at synchronous publish boundary (11.1415ms)
+✔ Z03 single read exception on completion leaves an operable projection (6.2299ms)
+✔ Z04-READY later persistence wins over recovery report (5.0998ms)
+✔ Z04-DELETED later persistence wins over recovery report (1.6786ms)
+✔ Z05 success releases only its owner under cross-operation reentry (3.0301ms)
+✔ Z06 reentrant initialize shares outcome of pending initialization (2.8806ms)
+✔ Z07 new-game live double deletion during synchronous notification (1.2746ms)
+✔ Z08 confirmation identity changes during publish (1.8774ms)
+✔ Z09 one transient persistence read fault in post-recovery projection (3.9805ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.0685

@@ -1,0 +1,316 @@
+{
+  "total": 26,
+  "passed": 26,
+  "checks": [
+    {
+      "id": "N01-NOT-STAT-GTE-0-EMPTY",
+      "group": "R3-N01",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG02_EMPTY_POOL",
+      "expectedPath": "/config/positions/position.pond.deep",
+      "issues": [
+        [
+          "CFG02_EMPTY_POOL",
+          "/config/positions/position.pond.deep"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N01-STAT-GTE-0-OK",
+      "group": "R3-N01",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N01-NOT-STAT-LTE-5-OK",
+      "group": "R3-N01",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N01-NOT-STAT-EQ-0-OK",
+      "group": "R3-N01",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N01-INITIAL-NOT-STAT-LTE-0-REJECTED",
+      "group": "R3-N01",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG02_NO_CATCHABLE_FISH",
+      "expectedPath": "/config/initial/positionId",
+      "issues": [
+        [
+          "CFG02_NO_CATCHABLE_FISH",
+          "/config/initial/positionId"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N01-INITIAL-STAT-LTE-0-OK",
+      "group": "R3-N01",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N02-EXACT-BOUNDARY-60000-OK",
+      "group": "R3-N02",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N02-OVER-BY-1MS-60001-FAIL",
+      "group": "R3-N02",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG04_STAGE_WORK",
+      "expectedPath": "/config/timing/fight",
+      "issues": [
+        [
+          "CFG04_STAGE_WORK",
+          "/config/timing/fight"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N02-INTERIOR-PEAK-FAIL",
+      "group": "R3-N02",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG04_STAGE_WORK",
+      "expectedPath": "/config/timing/fight",
+      "issues": [
+        [
+          "CFG04_STAGE_WORK",
+          "/config/timing/fight"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N02-INTERIOR-PEAK-OK",
+      "group": "R3-N02",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N02-CLAMPED-BY-MAXWORK-OK",
+      "group": "R3-N02",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N02-ZERO-EXTRA-OK",
+      "group": "R3-N02",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N03-ALL-FIVE-EVENTS-VALID",
+      "group": "R3-N03",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N03-DISCOVERY-WRONG-TRIGGER-ONEOF",
+      "group": "R3-N03",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "SCHEMA_ONEOF",
+      "expectedPath": "/config/events/event.disc",
+      "issues": [
+        [
+          "SCHEMA_ONEOF",
+          "/config/events/event.disc"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N03-UNKNOWN-CATEGORY-TAG",
+      "group": "R3-N03",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "SCHEMA_UNION_TAG",
+      "expectedPath": "/config/events/event.bad/category",
+      "issues": [
+        [
+          "SCHEMA_UNION_TAG",
+          "/config/events/event.bad/category"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N03-DISCOVERY-CROSS-FIELD-UNKNOWN",
+      "group": "R3-N03",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "SCHEMA_UNKNOWN_FIELD",
+      "expectedPath": "/config/events/event.disc/recoveryMs",
+      "issues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/events/event.disc/recoveryMs"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N04-speciesBounds-ZERO-ZERO-FAIL",
+      "group": "R3-N04",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG03_BOUNDS",
+      "expectedPath": "/config/probability/speciesBounds",
+      "issues": [
+        [
+          "CFG03_BOUNDS",
+          "/config/probability/speciesBounds"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N04-speciesBounds-ZERO-POS-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N04-speciesBounds-EQUAL-POS-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N04-gradeBounds-ZERO-ZERO-FAIL",
+      "group": "R3-N04",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG03_BOUNDS",
+      "expectedPath": "/config/probability/gradeBounds",
+      "issues": [
+        [
+          "CFG03_BOUNDS",
+          "/config/probability/gradeBounds"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N04-gradeBounds-ZERO-POS-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N04-gradeBounds-EQUAL-POS-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N04-colorBounds-ZERO-ZERO-FAIL",
+      "group": "R3-N04",
+      "expectedOk": false,
+      "actualOk": false,
+      "expectedCode": "CFG03_BOUNDS",
+      "expectedPath": "/config/probability/colorBounds",
+      "issues": [
+        [
+          "CFG03_BOUNDS",
+          "/config/probability/colorBounds"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "N04-colorBounds-ZERO-POS-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N04-colorBounds-EQUAL-POS-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "N04-EXPLICIT-ZERO-POP-BAND-EVENT-OK",
+      "group": "R3-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "expectedCode": null,
+      "expectedPath": null,
+      "issues": [],
+      "pass": true
+    }
+  ]
+}
