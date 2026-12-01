@@ -186,10 +186,14 @@ function extractActiveCorruptPreview(persistence: PersistenceView): CorruptMarke
   return persistence.corruptMarkerPreview ?? null;
 }
 
+function isStandardRecoveryEligible(persistence: PersistenceView): boolean {
+  return persistence.status === 'FROZEN' && persistence.reason !== 'TX_STATE_CORRUPT';
+}
+
 export function computeCorruptPreviewKey(preview: CorruptMarkerRecoveryPreview | null): string | null {
   if (!preview) return null;
   if (preview.canConfirmRecovery) {
-    return [
+    return JSON.stringify([
       'CONFIRMABLE',
       preview.domain,
       preview.identity.generation,
@@ -198,9 +202,15 @@ export function computeCorruptPreviewKey(preview: CorruptMarkerRecoveryPreview |
       preview.verifiedRevision,
       preview.slotsSnapshotSha256,
       preview.confirmation.token,
-    ].join('|');
+      preview.confirmation.binding.domain,
+      preview.confirmation.binding.identity.generation,
+      preview.confirmation.binding.identity.epoch,
+      preview.confirmation.binding.expectedCorruptMarkerSha256,
+      preview.confirmation.binding.expectedValidRevision,
+      preview.confirmation.binding.expectedSlotsSnapshotSha256,
+    ]);
   }
-  return [
+  return JSON.stringify([
     'UNCONFIRMABLE',
     preview.domain,
     preview.identity?.generation ?? '',
@@ -208,7 +218,7 @@ export function computeCorruptPreviewKey(preview: CorruptMarkerRecoveryPreview |
     preview.corruptMarkerSha256,
     preview.verifiedRevision ?? '',
     preview.slotsSnapshotSha256 ?? '',
-  ].join('|');
+  ]);
 }
 
 function confirmationsMatch(
@@ -226,10 +236,65 @@ function confirmationsMatch(
   );
 }
 
+function previewsExactlyMatch(
+  a: CorruptMarkerRecoveryPreview,
+  b: CorruptMarkerRecoveryPreview
+): boolean {
+  if (a.canConfirmRecovery !== b.canConfirmRecovery) return false;
+  if (
+    a.domain !== b.domain ||
+    a.corruptMarkerSha256 !== b.corruptMarkerSha256 ||
+    a.verifiedRevision !== b.verifiedRevision ||
+    a.slotsSnapshotSha256 !== b.slotsSnapshotSha256
+  ) {
+    return false;
+  }
+  if (a.canConfirmRecovery && b.canConfirmRecovery) {
+    return (
+      a.identity.generation === b.identity.generation &&
+      a.identity.epoch === b.identity.epoch &&
+      confirmationsMatch(a.confirmation, b.confirmation)
+    );
+  }
+  return (
+    (a.identity?.generation ?? null) === (b.identity?.generation ?? null) &&
+    (a.identity?.epoch ?? null) === (b.identity?.epoch ?? null)
+  );
+}
+
+function resolveActiveReconfirmationKey(
+  liveAfter: PersistenceView,
+  result: RecoveryResult
+): string | null {
+  if (result.outcome !== 'FAILED' || result.reason !== 'CONCURRENT_RECOVERY_STATE_CHANGED') {
+    return null;
+  }
+  if (liveAfter.status !== 'FROZEN' || liveAfter.reason !== 'TX_STATE_CORRUPT') {
+    return null;
+  }
+  const livePreview = extractActiveCorruptPreview(liveAfter);
+  if (!livePreview || !livePreview.canConfirmRecovery) {
+    return null;
+  }
+  if (!result.corruptMarkerPreview) {
+    return null;
+  }
+  if (!previewsExactlyMatch(result.corruptMarkerPreview, livePreview)) {
+    return null;
+  }
+  return computeCorruptPreviewKey(livePreview);
+}
+
+type OperationKind = 'INIT' | 'COMMAND' | 'RECOVERY' | 'NEW_GAME';
+
+interface ActiveOperationOwner {
+  readonly token: number;
+  readonly kind: OperationKind;
+}
+
 interface SyncOverrides {
   readonly overrideRunState?: RunState;
   readonly overridePersistence?: PersistenceView;
-  readonly overrideCorruptPreview?: CorruptMarkerRecoveryPreview | null;
   readonly lastError?: ShellViewState['lastError'];
   readonly appendedNotices?: readonly ShellNoticeEntry[];
   readonly lastCommand?: LastCommandFeedback;
@@ -246,12 +311,13 @@ export class FormalAppController {
   private readonly onListenerError?: (error: unknown) => void;
   private readonly viewListeners = new Set<(state: ShellViewState) => void>();
   private appUnsubscribe: UnsubscribeFn | null = null;
-  private initPromise: Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> | null = null;
-  private initInFlight = false;
-  private commandInFlight = false;
-  private startNewGameInFlight = false;
-  private recoveryInFlight = false;
-  private commandOpSeq = 0;
+  private nextOpToken = 0;
+  private activeOp: ActiveOperationOwner | null = null;
+  private activeInitPromise: {
+    readonly token: number;
+    readonly promise: Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>>;
+  } | null = null;
+  private lastCommandOwnerToken = 0;
   private activeReconfirmationPreviewKey: string | null = null;
   private noticeSeq = 1;
   private destroyed = false;
@@ -334,6 +400,76 @@ export class FormalAppController {
     };
   }
 
+  private isInitInFlight(): boolean {
+    return this.activeOp?.kind === 'INIT';
+  }
+
+  private isCommandInFlight(): boolean {
+    return this.activeOp?.kind === 'COMMAND';
+  }
+
+  private isRecoveryInFlight(): boolean {
+    return this.activeOp?.kind === 'RECOVERY';
+  }
+
+  private isStartNewGameInFlight(): boolean {
+    return this.activeOp?.kind === 'NEW_GAME';
+  }
+
+  private hasActiveOperation(): boolean {
+    return this.activeOp !== null;
+  }
+
+  private getActiveOperationDetail(): string {
+    switch (this.activeOp?.kind) {
+      case 'COMMAND':
+        return 'COMMAND_IN_FLIGHT';
+      case 'INIT':
+        return 'INITIALIZE_IN_FLIGHT';
+      case 'NEW_GAME':
+        return 'NEW_GAME_IN_FLIGHT';
+      case 'RECOVERY':
+        return 'RECOVERY_IN_FLIGHT';
+      default:
+        return 'SHELL_OPERATION_IN_FLIGHT';
+    }
+  }
+
+  private acquireOperation(kind: OperationKind): number {
+    const token = ++this.nextOpToken;
+    this.activeOp = { token, kind };
+    return token;
+  }
+
+  private isOperationOwner(token: number): boolean {
+    return this.activeOp !== null && this.activeOp.token === token;
+  }
+
+  private releaseOperation(token: number): boolean {
+    let released = false;
+    if (this.activeOp !== null && this.activeOp.token === token) {
+      this.activeOp = null;
+      released = true;
+    }
+    if (this.activeInitPromise !== null && this.activeInitPromise.token === token) {
+      this.activeInitPromise = null;
+    }
+    return released;
+  }
+
+  private publishOperationStarted(kind: OperationKind): void {
+    this.updateState({
+      initInFlight: kind === 'INIT',
+      commandInFlight: kind === 'COMMAND',
+      startNewGameInFlight: kind === 'NEW_GAME',
+      recoveryInFlight: kind === 'RECOVERY',
+      canDispatchBusinessCommands: false,
+      canStartNewGame: false,
+      canConfirmCorruptMarker: false,
+      canRecoverStandard: false,
+    });
+  }
+
   async initialize(): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> {
     if (this.destroyed) {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
@@ -341,8 +477,18 @@ export class FormalAppController {
     if (!this.app) {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
     }
-    if (this.initPromise) {
-      return this.initPromise;
+    if (this.activeInitPromise && this.activeOp?.kind === 'INIT' && this.activeInitPromise.token === this.activeOp.token) {
+      return this.activeInitPromise.promise;
+    }
+    if (this.hasActiveOperation()) {
+      return {
+        ok: false,
+        error: {
+          code: 'BUSY',
+          detail: this.getActiveOperationDetail(),
+          retryable: true,
+        },
+      };
     }
 
     // Subscribe BEFORE initialize resolves so intermediate runState/persistence transitions arrive.
@@ -352,23 +498,25 @@ export class FormalAppController {
       });
     }
 
-    this.initInFlight = true;
-    this.updateState({
-      initInFlight: true,
-      canDispatchBusinessCommands: false,
-      canStartNewGame: false,
-      canConfirmCorruptMarker: false,
-      canRecoverStandard: false,
-    });
+    const opToken = this.acquireOperation('INIT');
+    this.publishOperationStarted('INIT');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
 
     const appRef = this.app;
     const runInit = async (): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> => {
       try {
         const res = await appRef.initialize();
-        if (this.destroyed) {
-          return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+        if (this.destroyed || !this.isOperationOwner(opToken)) {
+          this.releaseOperation(opToken);
+          return this.destroyed
+            ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
+            : res;
         }
-        this.initInFlight = false;
+        // Release ownership BEFORE publishing state so synchronous re-entry inside subscribers acquires a fresh token.
+        this.releaseOperation(opToken);
         if (res.ok === true) {
           this.syncFromReadApi({
             overrideRunState: res.data.state,
@@ -383,7 +531,7 @@ export class FormalAppController {
         }
         return res;
       } catch (err) {
-        this.initInFlight = false;
+        const wasOwner = this.releaseOperation(opToken);
         const fail: Result<{ state: RunState; revision: Nat; reportIds: Id[] }> = {
           ok: false,
           error: {
@@ -392,18 +540,20 @@ export class FormalAppController {
             retryable: true,
           },
         };
-        if (!this.destroyed) {
+        if (!this.destroyed && wasOwner) {
           this.syncFromReadApi({ lastError: fail.error });
         }
         return fail;
       } finally {
-        this.initInFlight = false;
-        this.initPromise = null;
+        this.releaseOperation(opToken);
       }
     };
 
-    this.initPromise = runInit();
-    return this.initPromise;
+    const promise = runInit();
+    if (this.isOperationOwner(opToken)) {
+      this.activeInitPromise = { token: opToken, promise };
+    }
+    return promise;
   }
 
   async dispatchCommand(command: Command): Promise<Result<CommandReply>> {
@@ -414,20 +564,13 @@ export class FormalAppController {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
     }
 
-    // Synchronous single-flight & lifecycle gate (R1-01, R1-04): never share seq or fire during pending init/newGame/recovery.
-    if (this.commandInFlight || this.initInFlight || this.startNewGameInFlight || this.recoveryInFlight) {
-      const detail = this.commandInFlight
-        ? 'COMMAND_IN_FLIGHT'
-        : this.initInFlight
-          ? 'INITIALIZE_IN_FLIGHT'
-          : this.startNewGameInFlight
-            ? 'NEW_GAME_IN_FLIGHT'
-            : 'RECOVERY_IN_FLIGHT';
+    // Synchronous single-flight & lifecycle gate (R1-01, R1-04, R2-01): owned per-operation mutual exclusion.
+    if (this.hasActiveOperation()) {
       return {
         ok: false,
         error: {
           code: 'BUSY',
-          detail,
+          detail: this.getActiveOperationDetail(),
           retryable: true,
         },
       };
@@ -466,24 +609,28 @@ export class FormalAppController {
       command,
     };
 
-    const opSeq = ++this.commandOpSeq;
-    this.commandInFlight = true;
-    this.updateState({
-      commandInFlight: true,
-      canDispatchBusinessCommands: false,
-    });
+    const opToken = this.acquireOperation('COMMAND');
+    this.lastCommandOwnerToken = opToken;
+    this.publishOperationStarted('COMMAND');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
 
     try {
       const res = await this.app.dispatch(envelope);
-      if (this.destroyed) {
-        return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+      if (this.destroyed || !this.isOperationOwner(opToken)) {
+        this.releaseOperation(opToken);
+        return this.destroyed
+          ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
+          : res;
       }
 
-      this.commandInFlight = false;
-      const isLatestOp = opSeq === this.commandOpSeq;
-
+      const isLatestOp = opToken === this.lastCommandOwnerToken;
       if (res.ok === true) {
         const commandNotices = this.convertCommandReplyNotices(res.data);
+        // R2-01: Release ONLY this operation's token immediately before publishing completion state.
+        this.releaseOperation(opToken);
         // R1-03: Never override live ReadApi revision with res.data.revision so newer projections cannot regress.
         this.syncFromReadApi({
           lastError: null,
@@ -499,6 +646,7 @@ export class FormalAppController {
             : undefined,
         });
       } else if ('error' in res) {
+        this.releaseOperation(opToken);
         // On STALE_REVISION / BUSY / SAVE_UNCERTAIN / etc., refresh ReadApi projection cleanly without optimistic asset mutation.
         this.syncFromReadApi({
           lastError: res.error,
@@ -514,10 +662,12 @@ export class FormalAppController {
               }
             : undefined,
         });
+      } else {
+        this.releaseOperation(opToken);
       }
       return res;
     } catch (err) {
-      this.commandInFlight = false;
+      const wasOwner = this.releaseOperation(opToken);
       const failed: Result<CommandReply> = {
         ok: false,
         error: {
@@ -526,11 +676,11 @@ export class FormalAppController {
           retryable: true,
         },
       };
-      if (!this.destroyed) {
+      if (!this.destroyed && wasOwner) {
         this.syncFromReadApi({
           lastError: failed.error,
           lastCommand:
-            opSeq === this.commandOpSeq
+            opToken === this.lastCommandOwnerToken
               ? {
                   seq: envelope.seq,
                   expectedRevision: envelope.expectedRevision,
@@ -545,7 +695,8 @@ export class FormalAppController {
       }
       return failed;
     } finally {
-      this.commandInFlight = false;
+      // Only releases if opToken is STILL the active owner; never clobbers a successor operation started during notification.
+      this.releaseOperation(opToken);
     }
   }
 
@@ -556,57 +707,58 @@ export class FormalAppController {
     if (!this.app) {
       return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
     }
-    if (this.recoveryInFlight || this.initInFlight || this.commandInFlight || this.startNewGameInFlight) {
+    if (this.hasActiveOperation()) {
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
     }
 
+    // R2-03 / R1-05: Always re-verify LIVE ReadApi persistence & exact standard-recovery eligibility before sending.
     const livePersistence = this.app.read.persistence();
-    if (livePersistence.status !== 'FROZEN') {
+    if (!isStandardRecoveryEligible(livePersistence)) {
       this.syncFromReadApi();
+      if (livePersistence.status === 'FROZEN' && livePersistence.reason === 'TX_STATE_CORRUPT') {
+        return {
+          outcome: 'FAILED',
+          reason: 'TX_STATE_CORRUPT',
+          corruptMarkerPreview: livePersistence.corruptMarkerPreview,
+        };
+      }
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
     }
 
-    this.recoveryInFlight = true;
-    this.updateState({
-      recoveryInFlight: true,
-      canRecoverStandard: false,
-      canConfirmCorruptMarker: false,
-      canDispatchBusinessCommands: false,
-    });
+    const opToken = this.acquireOperation('RECOVERY');
+    this.publishOperationStarted('RECOVERY');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { outcome: 'CANCELLED_DESTROYED', mutationStarted: false };
+    }
 
     try {
       const result = await this.app.recoverSave({ mode: 'STANDARD' });
-      if (this.destroyed) {
+      if (this.destroyed || !this.isOperationOwner(opToken)) {
+        this.releaseOperation(opToken);
         return result;
       }
 
-      this.recoveryInFlight = false;
+      // R2-04 / R1-13: Read live ReadApi BEFORE releasing ownership so any read fault enters catch while still owner.
       const liveAfter = this.app.read.persistence();
-      const nextPreview =
-        result.outcome === 'FAILED' && liveAfter.status === 'FROZEN' && liveAfter.reason === 'TX_STATE_CORRUPT'
-          ? (result.corruptMarkerPreview ?? extractActiveCorruptPreview(liveAfter))
-          : extractActiveCorruptPreview(liveAfter);
-      const requiresReconfirm =
-        result.outcome === 'FAILED' &&
-        result.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED' &&
-        nextPreview !== null;
-      this.activeReconfirmationPreviewKey = requiresReconfirm ? computeCorruptPreviewKey(nextPreview) : null;
+      const reconfirmKey = resolveActiveReconfirmationKey(liveAfter, result);
+      this.activeReconfirmationPreviewKey = reconfirmKey;
+      this.releaseOperation(opToken);
 
       this.syncFromReadApi({
-        overrideCorruptPreview: nextPreview,
         lastError: null,
         lastRecovery: {
           mode: 'STANDARD',
           outcome: result.outcome,
           reason: result.outcome === 'FAILED' ? result.reason : undefined,
-          requiresReconfirmation: requiresReconfirm,
+          requiresReconfirmation: reconfirmKey !== null,
         },
       });
       return result;
     } catch {
-      this.recoveryInFlight = false;
+      const wasOwner = this.releaseOperation(opToken);
       const fail: RecoveryResult = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
-      if (!this.destroyed) {
+      if (!this.destroyed && wasOwner) {
         this.syncFromReadApi({
           lastRecovery: {
             mode: 'STANDARD',
@@ -618,7 +770,7 @@ export class FormalAppController {
       }
       return fail;
     } finally {
-      this.recoveryInFlight = false;
+      this.releaseOperation(opToken);
     }
   }
 
@@ -631,7 +783,7 @@ export class FormalAppController {
     if (!this.app) {
       return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
     }
-    if (this.recoveryInFlight || this.initInFlight || this.commandInFlight || this.startNewGameInFlight) {
+    if (this.hasActiveOperation()) {
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
     }
 
@@ -703,7 +855,6 @@ export class FormalAppController {
         corruptMarkerPreview: livePreview,
       };
       this.syncFromReadApi({
-        overrideCorruptPreview: livePreview,
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
           outcome: 'FAILED',
@@ -714,67 +865,43 @@ export class FormalAppController {
       return driftRes;
     }
 
-    this.recoveryInFlight = true;
-    this.updateState({
-      recoveryInFlight: true,
-      canConfirmCorruptMarker: false,
-      canRecoverStandard: false,
-      canDispatchBusinessCommands: false,
-    });
+    const opToken = this.acquireOperation('RECOVERY');
+    this.publishOperationStarted('RECOVERY');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { outcome: 'CANCELLED_DESTROYED', mutationStarted: false };
+    }
 
     try {
       const result = await this.app.recoverSave({
         mode: 'CONFIRM_CORRUPT_MARKER',
         confirmation: candidate,
       });
-      if (this.destroyed) {
+      if (this.destroyed || !this.isOperationOwner(opToken)) {
+        this.releaseOperation(opToken);
         return result;
       }
 
-      this.recoveryInFlight = false;
-
-      if (result.outcome === 'FAILED' && result.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED') {
-        const liveAfter = this.app.read.persistence();
-        const nextPreview =
-          result.corruptMarkerPreview ?? extractActiveCorruptPreview(liveAfter);
-        this.activeReconfirmationPreviewKey =
-          liveAfter.status === 'FROZEN' && liveAfter.reason === 'TX_STATE_CORRUPT'
-            ? computeCorruptPreviewKey(nextPreview)
-            : null;
-        this.syncFromReadApi({
-          overrideCorruptPreview: nextPreview,
-          lastError: null,
-          lastRecovery: {
-            mode: 'CONFIRM_CORRUPT_MARKER',
-            outcome: 'FAILED',
-            reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
-            requiresReconfirmation: this.activeReconfirmationPreviewKey !== null,
-          },
-        });
-        return result;
-      }
-
-      this.activeReconfirmationPreviewKey = null;
+      // R2-04 / R1-13: Read live ReadApi BEFORE releasing ownership so any read fault enters catch while still owner.
       const liveAfter = this.app.read.persistence();
-      const nextPreview =
-        result.outcome === 'FAILED' && liveAfter.status === 'FROZEN' && liveAfter.reason === 'TX_STATE_CORRUPT'
-          ? (result.corruptMarkerPreview ?? extractActiveCorruptPreview(liveAfter))
-          : null;
+      const reconfirmKey = resolveActiveReconfirmationKey(liveAfter, result);
+      this.activeReconfirmationPreviewKey = reconfirmKey;
+      this.releaseOperation(opToken);
+
       this.syncFromReadApi({
-        overrideCorruptPreview: nextPreview,
         lastError: null,
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
           outcome: result.outcome,
           reason: result.outcome === 'FAILED' ? result.reason : undefined,
-          requiresReconfirmation: false,
+          requiresReconfirmation: reconfirmKey !== null,
         },
       });
       return result;
     } catch {
-      this.recoveryInFlight = false;
+      const wasOwner = this.releaseOperation(opToken);
       const fail: RecoveryResult = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
-      if (!this.destroyed) {
+      if (!this.destroyed && wasOwner) {
         this.syncFromReadApi({
           lastRecovery: {
             mode: 'CONFIRM_CORRUPT_MARKER',
@@ -786,7 +913,7 @@ export class FormalAppController {
       }
       return fail;
     } finally {
-      this.recoveryInFlight = false;
+      this.releaseOperation(opToken);
     }
   }
 
@@ -797,10 +924,10 @@ export class FormalAppController {
     if (!this.app) {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
     }
-    if (this.startNewGameInFlight) {
+    if (this.isStartNewGameInFlight()) {
       return { ok: false, error: { code: 'BUSY', detail: 'NEW_GAME_IN_PROGRESS', retryable: true } };
     }
-    if (this.initInFlight || this.commandInFlight || this.recoveryInFlight) {
+    if (this.hasActiveOperation()) {
       return { ok: false, error: { code: 'BUSY', detail: 'SHELL_OPERATION_IN_FLIGHT', retryable: true } };
     }
 
@@ -833,21 +960,24 @@ export class FormalAppController {
       return rejected;
     }
 
-    this.startNewGameInFlight = true;
-    this.updateState({
-      startNewGameInFlight: true,
-      canStartNewGame: false,
-      canDispatchBusinessCommands: false,
-    });
+    const opToken = this.acquireOperation('NEW_GAME');
+    this.publishOperationStarted('NEW_GAME');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
 
     try {
       const res = await this.app.startNewGame();
-      if (this.destroyed) {
-        return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+      if (this.destroyed || !this.isOperationOwner(opToken)) {
+        this.releaseOperation(opToken);
+        return this.destroyed
+          ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
+          : res;
       }
 
-      // R1-08: Clear startNewGameInFlight BEFORE syncFromReadApi so canStartNewGame recomputes cleanly in one atomic publish.
-      this.startNewGameInFlight = false;
+      // R1-08 & R2-01: Release ONLY this operation's token BEFORE syncFromReadApi so retryable state & subscriber re-entry are atomic.
+      this.releaseOperation(opToken);
       if (res.ok === true) {
         this.activeReconfirmationPreviewKey = null;
         this.syncFromReadApi({
@@ -867,7 +997,7 @@ export class FormalAppController {
       }
       return res;
     } catch (err) {
-      this.startNewGameInFlight = false;
+      const wasOwner = this.releaseOperation(opToken);
       const failed: Result<StartNewGameReply> = {
         ok: false,
         error: {
@@ -876,7 +1006,7 @@ export class FormalAppController {
           retryable: true,
         },
       };
-      if (!this.destroyed) {
+      if (!this.destroyed && wasOwner) {
         this.syncFromReadApi({
           lastError: failed.error,
           lastNewGame: {
@@ -888,7 +1018,7 @@ export class FormalAppController {
       }
       return failed;
     } finally {
-      this.startNewGameInFlight = false;
+      this.releaseOperation(opToken);
     }
   }
 
@@ -939,10 +1069,8 @@ export class FormalAppController {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
-    this.initInFlight = false;
-    this.commandInFlight = false;
-    this.startNewGameInFlight = false;
-    this.recoveryInFlight = false;
+    this.activeOp = null;
+    this.activeInitPromise = null;
     this.activeReconfirmationPreviewKey = null;
     const unsub = this.appUnsubscribe;
     this.appUnsubscribe = null;
@@ -1046,16 +1174,15 @@ export class FormalAppController {
     const runState = overrides.overrideRunState ?? meta.runState;
     // R1-03: Always source revision from live ReadApi commandMetadata so projections stay atomic and support legal rev 0 new epochs.
     const revision = meta.revision;
-    const corruptMarkerPreview =
-      overrides.overrideCorruptPreview !== undefined
-        ? overrides.overrideCorruptPreview
-        : extractActiveCorruptPreview(persistence);
+    // R2-04 / R1-13: Active recovery target ALWAYS comes from the authoritative ReadApi persistence view.
+    const corruptMarkerPreview = extractActiveCorruptPreview(persistence);
 
-    // R1-13: Clear stale reconfirmation instruction whenever leaving TX_STATE_CORRUPT or changing preview target.
+    // R1-13 / R2-04: Clear stale reconfirmation instruction whenever leaving confirmable TX_STATE_CORRUPT or changing preview target.
     const previewKey = computeCorruptPreviewKey(corruptMarkerPreview);
     if (
       persistence.status !== 'FROZEN' ||
       persistence.reason !== 'TX_STATE_CORRUPT' ||
+      !corruptMarkerPreview?.canConfirmRecovery ||
       !previewKey ||
       (this.activeReconfirmationPreviewKey !== null && this.activeReconfirmationPreviewKey !== previewKey)
     ) {
@@ -1103,8 +1230,7 @@ export class FormalAppController {
       }
     }
 
-    const anyInFlight =
-      this.initInFlight || this.commandInFlight || this.startNewGameInFlight || this.recoveryInFlight;
+    const anyInFlight = this.hasActiveOperation();
 
     const canDispatchBusinessCommands =
       !this.destroyed && !anyInFlight && runState === 'RUNNING' && persistence.status === 'READY';
@@ -1117,10 +1243,7 @@ export class FormalAppController {
       persistence.reason === 'TX_STATE_CORRUPT' &&
       Boolean(corruptMarkerPreview?.canConfirmRecovery);
     const canRecoverStandard =
-      !this.destroyed &&
-      !anyInFlight &&
-      persistence.status === 'FROZEN' &&
-      persistence.reason !== 'TX_STATE_CORRUPT';
+      !this.destroyed && !anyInFlight && isStandardRecoveryEligible(persistence);
 
     const appended = overrides.appendedNotices ?? [];
     const mergedNotices =
@@ -1161,10 +1284,10 @@ export class FormalAppController {
       lastCommand: overrides.lastCommand === undefined ? this.state.lastCommand : overrides.lastCommand,
       lastRecovery: nextLastRecovery,
       lastNewGame: overrides.lastNewGame === undefined ? this.state.lastNewGame : overrides.lastNewGame,
-      initInFlight: this.initInFlight,
-      commandInFlight: this.commandInFlight,
-      startNewGameInFlight: this.startNewGameInFlight,
-      recoveryInFlight: this.recoveryInFlight,
+      initInFlight: this.isInitInFlight(),
+      commandInFlight: this.isCommandInFlight(),
+      startNewGameInFlight: this.isStartNewGameInFlight(),
+      recoveryInFlight: this.isRecoveryInFlight(),
     });
   }
 
@@ -1176,6 +1299,7 @@ export class FormalAppController {
     };
     const snapshot = this.state;
     for (const listener of Array.from(this.viewListeners)) {
+      if (this.destroyed) break;
       try {
         listener(snapshot);
       } catch (err) {

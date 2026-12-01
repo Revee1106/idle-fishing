@@ -1,0 +1,123 @@
+
+> idle-fishing@0.1.0 verify
+> npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test
+
+
+> idle-fishing@0.1.0 typecheck
+> tsc -p tsconfig.test.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-fe001-rework02\packages\game-core\dist\cocos\spike\
+
+> idle-fishing@0.1.0 typecheck:cocos
+> tsc -p tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 test
+> node --test "tests/backend/be-000/**/*.test.ts"
+
+✔ CANON-01 sorts object keys by UTF-16 code unit and keeps array order (5.1411ms)
+✔ CANON-02 rejects values that cannot round-trip (3.1083ms)
+✔ CANON-03 Nat helpers enforce canonical decimal strings (2.3292ms)
+✔ CANON-04 UTF-8 encoder matches Node Buffer for ASCII, CJK and emoji (3.0986ms)
+✔ SHA-01 matches node:crypto for block-boundary messages (10.4592ms)
+✔ SHA-02 byte-level hashing matches for binary input (1.1391ms)
+✔ SHA-03 canonical payload hash is stable across key insertion order (0.7889ms)
+✔ COCOS-01 .mjs artifact imports in Node and reproduces RNG-01 (30.3505ms)
+✔ COCOS-02 emitted modules and .d.mts declarations use .mjs specifiers only (285.8912ms)
+✔ D01-01 envelope hash covers the fixed outer array and matches an independent UTF-8 SHA-256 (4.4808ms)
+✔ D01-02 quotes, backslashes, control escapes and non-ASCII match the independent vector (6.3916ms)
+✔ D01-03 object keys sort by UTF-16 code unit, arrays keep order, no Unicode normalization (0.9706ms)
+✔ D01-04 G01 design golden vector: fixed outer bytes and SHA-256 (0.9183ms)
+✔ D01-05 G02 design golden vector: escapes, UTF-16 key order and non-ASCII bytes (1.2682ms)
+✔ DIST-01 built ESM artifact runs in Node and matches RNG-01 (61.2365ms)
+✔ DIST-02 built artifact reproduces the same offline states as the source (401.293ms)
+✔ DIST-03 built artifact exposes the documented spike module surface (2.824ms)
+✔ MIG-01 v1 loads, migrates to v2 and is committed as a new revision (44.728ms)
+✔ MIG-02 invalid v1 is rejected without touching persisted data (4.1354ms)
+✔ MIG-05 in-progress v1 attempt keeps progress, lock and RNG and settles once (8.8037ms)
+✔ MIG-06 invalid in-progress v1 leaves the original slot bytes untouched (1.8231ms)
+✔ MIG-07 v1 PREPARING migrates to a valid settled v2 state and never repays (5.6058ms)
+✔ MIG-03 unsupported migration paths are refused (0.9095ms)
+✔ MIG-04 same-version migration returns an independent deep copy (0.9344ms)
+✔ OFF-01 8h continuous, 60s-sliced and 37s-sliced advancement are identical (399.1619ms)
+✔ OFF-02 checkpoint save/restore in the middle continues identically (151.1669ms)
+✔ OFF-03 node-budget slices produce the same final state (57.5947ms)
+✔ OFF-04 no fishing attempt starts at or after the offline deadline (246.7419ms)
+✔ OFF-05 huge BigInt savings survive canonical JSON round-trip (6.3006ms)
+✔ OFF-06 RNG streams are lazy, named and valid after advancement (28.4114ms)
+✔ OFF-07 activity stays inside the spike band and changes over time (18.6079ms)
+✔ OFF-08 attempt sequence advances monotonically and each terminal attempt is claimed once (80.4645ms)
+✔ OFF-09 checkpoint advances to the deadline and freezes past it (244.1195ms)
+✔ OFF-10 input state is never mutated (12.8125ms)
+✔ OFF-12 custom fixture option is rejected instead of being silently ignored (1.4686ms)
+✔ OFF-13 createInitialState enforces the positive allowance invariant used by state validation (1.6595ms)
+✔ OFF-11 triangle quantile honours bounds and approximates mean 1 (3.6475ms)
+✔ RNG-01 golden vector from docs/interfaces/20 matches (13.1437ms)
+✔ RNG-02 stream derivation is stable and independent of other streams (3.6921ms)
+✔ RNG-03 U53 stream regression vector (5.1945ms)
+✔ RNG-04 state export/restore continues the exact same stream (12.7189ms)
+✔ RNG-05 drawing other streams does not shift the wait stream (10.4913ms)
+✔ RNG-06 each U53 consumes exactly two uint32 steps (0.6533ms)
+✔ RNG-07 invalid root seed is rejected (1.9902ms)
+✔ R1-SAVE-01 an unreadable slot blocks commit even when an older backup is readable (25.9558ms)
+✔ R1-SAVE-02 valid checksum with a null payload is isolated and backup is recovered (3.993ms)
+✔ R1-SAVE-03 same revision with different content blocks commit without writing (2.7817ms)
+✔ R1-SAVE-04 a hidden higher revision forbids a new first commit (1.602ms)
+✔ R1-SAVE-05 durable write whose target becomes unreadable stays UNCERTAIN (3.4583ms)
+✔ R1-CHK-01 persistence records cursor, rewards, RNG and checkpoint before, at and past the deadline (58.0064ms)
+✔ R1-TIME-01 completion and slices reject unrepresentable millisecond results (2.7439ms)
+✔ SAVE-T01 three slots rotate and never overwrite the highest revision (36.9428ms)
+✔ SAVE-T02 corrupt newest slot falls back; all corrupt refuses silent overwrite (7.4382ms)
+✔ SAVE-T03 future schema returns UNSUPPORTED without overwriting (2.9668ms)
+✔ SAVE-T04a write failure before bytes is FAILED and old save survives (3.2268ms)
+✔ SAVE-T04b partial write is FAILED and detected as corruption (2.5819ms)
+✔ SAVE-T04c full write followed by an exception is recovered as COMMITTED (3.6433ms)
+✔ SAVE-T04d silent short write is not reported as success and does not lose old data (2.3876ms)
+✔ SAVE-T04e unobservable write with a concurrent higher revision is UNCERTAIN (4.4327ms)
+✔ SAVE-T05 real FIGHTING settlement is idempotent across save/load and rejects replay (10.2544ms)
+✔ SAVE-T06 revision and epoch conflicts are rejected without writing (2.102ms)
+✔ SAVE-T07 all slot reads failing is CORRUPT; commit stays UNCERTAIN and writes nothing (2.6173ms)
+✔ SAVE-T08 mixed epochs across valid slots is CORRUPT (4.8786ms)
+✔ SAVE-T09 initial commit over EMPTY slots only; expectedRevision null with existing save conflicts (2.9085ms)
+✔ SAVE-T10 3-slot rotation works on a real filesystem adapter (134.2898ms)
+✔ SAVE-T11 v1 envelope loads as VALID and reports schema 1 (1.1226ms)
+✔ SAVE-T12 rollback after uncertain write keeps the previously committed revision loadable (10.8453ms)
+✔ SAVE-T13 attemptLock fightMs must match stageRequired before commit and load (5.8755ms)
+✔ TIME-01 ms to micro-work uses round(ms*1e6) and keeps tiny positives at 1 (3.7527ms)
+✔ TIME-02 rate quantization is one millionth and never below 1 (0.7945ms)
+✔ TIME-03 ceilDiv is exact at multiples and rounds up otherwise (0.6099ms)
+✔ TIME-04 integration completes at the exact millisecond and discards surplus (1.5846ms)
+✔ TIME-05 split integration equals one continuous integration (0.5817ms)
+✔ TIME-06 completionTimeMs agrees with integrateWork and rejects unsafe spans (0.6904ms)
+✔ TIME-07 nat multiplier follows (v*q+500000)/1e6 with floor/ceil modes (0.6381ms)
+✔ TIME-08 BigInt accumulation exceeds Number.MAX_SAFE_INTEGER and round-trips (1.1608ms)
+✔ TIME-09 invalid millisecond inputs are rejected (1.0338ms)
+✔ VEC-01 Math cross-runtime fixtures match this runtime (28.7484ms)
+✔ VEC-02 Math.imul fixture agrees with an independent BigInt implementation (5.6837ms)
+✔ VEC-03 exact square roots and half-rounding are IEEE-754 stable (3.7862ms)
+✔ VEC-04 RNG fixture matches derivation, U53 sequence and exported state (6.6374ms)
+✔ VEC-05 offline/save fixtures are reproducible from the spike source (131.9668ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2123.3529

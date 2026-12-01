@@ -26,7 +26,7 @@ const webBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile');
 const outDirArg = process.argv.find((a) => a.startsWith('--out-dir='));
 const evidenceDir = outDirArg
   ? path.resolve(repoRoot, outDirArg.slice('--out-dir='.length))
-  : path.join(repoRoot, 'reports/frontend/FE-001-REWORK-01/evidence');
+  : path.join(repoRoot, 'reports/frontend/FE-001-REWORK-02/evidence/fe-web');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -454,6 +454,275 @@ try {
       teardown.routerDisposed === true &&
       teardown.remainingAppSubs === 0,
     JSON.stringify(teardown)
+  );
+
+  // 5. REWORK-02 Real Chrome CDP Pointer & Touch Gesture Invariants (R2-02, R2-03) via zero-backend-gate ControlledApi
+  await cdp.send('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  await new Promise((r) => setTimeout(r, 250));
+  const r2Setup = await cdp.evalJson(`(async () => {
+    const cc = globalThis.cc;
+    const entryMod = await System.import('chunks:///_virtual/FormalAppEntry.ts');
+    const viewMod = await System.import('chunks:///_virtual/FormalShellView.ts');
+    const mockMod = await System.import('chunks:///_virtual/MockApplicationApi.ts');
+    const baseRead = new mockMod.MockApplicationApi().read;
+    const ready = { status: 'READY', identity: { generation: '1', epoch: 'r2-web' }, revision: '1' };
+    const state = { runState: 'RUNNING', persistence: ready, revision: '10', nextSeq: '4' };
+    const listeners = new Set();
+    const calls = [];
+    const pending = [];
+    function waiting(method, arg) {
+      calls.push({ method, arg });
+      return new Promise((resolve, reject) => pending.push({ method, arg, resolve, reject }));
+    }
+    function publish(patch) {
+      Object.assign(state, patch);
+      for (const fn of Array.from(listeners)) {
+        fn({ ...state, reasons: ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED'] });
+      }
+    }
+    const api = {
+      read: {
+        ...baseRead,
+        commandMetadata: () => ({ runState: state.runState, revision: state.revision, nextSeq: state.nextSeq }),
+        player: () => ({ ...baseRead.player(), revision: state.revision }),
+        persistence: () => state.persistence,
+      },
+      initialize: async () => ({ ok: true, data: { state: state.runState, revision: state.revision, reportIds: [] } }),
+      subscribe: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
+      dispatch: (arg) => waiting('dispatch', arg),
+      recoverSave: (arg) => waiting('recoverSave', arg),
+      startNewGame: () => waiting('startNewGame'),
+      onHide: async () => { calls.push({ method: 'onHide' }); return { ok: true, data: undefined }; },
+      onShow: async () => { calls.push({ method: 'onShow' }); return { ok: true, data: undefined }; },
+      tick: () => waiting('tick'),
+      requestDelete: () => waiting('requestDelete'),
+      confirmDelete: (arg) => waiting('confirmDelete', arg),
+    };
+    const mkPreview = (letter, rev = '5') => {
+      const identity = { generation: '1', epoch: 'web-' + letter };
+      const marker = letter.repeat(64);
+      const slots = (letter === 'a' ? 'c' : 'd').repeat(64);
+      return {
+        canConfirmRecovery: true,
+        domain: 'idle_fishing_formal',
+        identity,
+        corruptMarkerSha256: marker,
+        verifiedRevision: rev,
+        slotsSnapshotSha256: slots,
+        warning: 'Web checkpoint ' + letter,
+        confirmation: {
+          token: 'web-tok-' + letter,
+          binding: {
+            domain: 'idle_fishing_formal',
+            identity,
+            expectedCorruptMarkerSha256: marker,
+            expectedValidRevision: rev,
+            expectedSlotsSnapshotSha256: slots,
+          },
+        },
+      };
+    };
+    const shell = entryMod.createProductionAppShell(api);
+    const canvas = cc.director.getScene().getChildByName('Canvas');
+    const whiteFrame = await new Promise((resolve) => {
+      cc.resources.load('textures/white_pixel/spriteFrame', cc.SpriteFrame, (err, sf) => resolve(err ? null : sf));
+    });
+    const view = new viewMod.FormalShellView(
+      { whiteFrame, badgeFrame: null },
+      shell.controller,
+      shell.router,
+      { visibleWidth: 390, visibleHeight: 844 },
+      { top: 47, bottom: 34 }
+    );
+    canvas.addChild(view.node);
+    await shell.controller.initialize();
+    const frozenOf = (p) => ({ status: 'FROZEN', reason: 'TX_STATE_CORRUPT', confirmedFloor: '2', backupRevision: p.verifiedRevision, corruptMarkerPreview: p });
+    const pubPreview = (letter) => publish({ runState: 'RECOVERING', persistence: frozenOf(mkPreview(letter)) });
+    const box = (name) => {
+      const b = view.node.getComponentsInChildren(cc.Button).find((x) => x.node.name === 'BtnFormal' + name);
+      const cam = canvas.getComponent(cc.Canvas).cameraComponent;
+      const s = cam.worldToScreen(b.node.getWorldPosition());
+      const rect = document.getElementById('GameCanvas').getBoundingClientRect();
+      const d = cc.view.getDevicePixelRatio();
+      return { x: rect.left + s.x / d, y: rect.top + rect.height - s.y / d, interactable: b.interactable };
+    };
+    pubPreview('a');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    globalThis.__FE001_R2_WEB__ = { shell, view, state, calls, pending, publish, mkPreview, frozenOf, pubPreview, box };
+    return { target: box('ConfirmCorrupt'), std: box('RecoverStandard') };
+  })()`);
+
+  const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+  const mouseEvt = (type, pt, extra = {}) =>
+    cdp.send('Input.dispatchMouseEvent', { type, x: pt.x, y: pt.y, button: 'left', clickCount: 1, ...extra });
+  const touchEvt = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+  const getRecoverCalls = () => cdp.evalJson(`globalThis.__FE001_R2_WEB__.calls.filter((c) => c.method === 'recoverSave')`);
+  const settlePending = async () => {
+    await cdp.evalJson(`(() => { for (const p of globalThis.__FE001_R2_WEB__.pending.splice(0)) p.resolve({ outcome: 'FAILED', reason: 'IO_UNAVAILABLE' }); })()`);
+    await delay(50);
+  };
+
+  // 5a. Mouse press -> leave to (1,1) -> reenter -> release (0 calls); canvas mouseleave -> release (0 calls); valid normal mouse click (1 exact call)
+  await mouseEvt('mousePressed', r2Setup.target);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1, buttons: 1 });
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: r2Setup.target.x, y: r2Setup.target.y, buttons: 1 });
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(80);
+  const afterMouseLeaveReenter = await getRecoverCalls();
+
+  await mouseEvt('mousePressed', r2Setup.target);
+  await cdp.evalJson(`document.getElementById('GameCanvas').dispatchEvent(new MouseEvent('mouseleave'));`);
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(80);
+  const afterCanvasLeave = await getRecoverCalls();
+
+  await mouseEvt('mousePressed', r2Setup.target);
+  await cdp.evalJson(`(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.visibilityState;
+  })()`);
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(80);
+  const afterMouseHide = await getRecoverCalls();
+
+  await mouseEvt('mousePressed', r2Setup.target);
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(90);
+  const afterValidMouseClick = await getRecoverCalls();
+  const expectedCredA = await cdp.evalJson(`globalThis.__FE001_R2_WEB__.mkPreview('a').confirmation`);
+  report.checks.rework02MouseGesture = {
+    afterMouseLeaveReenterCount: afterMouseLeaveReenter.length,
+    afterCanvasLeaveCount: afterCanvasLeave.length,
+    afterMouseHideCount: afterMouseHide.length,
+    afterValidMouseClickCount: afterValidMouseClick.length,
+    credentialExactMatch:
+      afterValidMouseClick.length === 1 &&
+      JSON.stringify(afterValidMouseClick[0].arg.confirmation) === JSON.stringify(expectedCredA),
+  };
+  assertCheck(
+    'fe001_web_rework02_r2_02_mouse_leave_reenter_and_valid_click',
+    afterMouseLeaveReenter.length === 0 &&
+      afterCanvasLeave.length === 0 &&
+      afterMouseHide.length === 0 &&
+      afterValidMouseClick.length === 1 &&
+      JSON.stringify(afterValidMouseClick[0].arg.confirmation) === JSON.stringify(expectedCredA),
+    JSON.stringify(report.checks.rework02MouseGesture)
+  );
+  await settlePending();
+
+  // 5b. Real touch leave & reenter (0 new), touchCancel (0 new), platform HIDE during press (0 new), fresh touch (1 exact)
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  const baseTouchCount = (await getRecoverCalls()).length;
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 1 }]);
+  await touchEvt('touchMove', [{ x: 1, y: 1, id: 1 }]);
+  await touchEvt('touchMove', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 1 }]);
+  await touchEvt('touchEnd', []);
+  await delay(90);
+  const afterTouchLeaveReenter = (await getRecoverCalls()).length;
+
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 2 }]);
+  await touchEvt('touchCancel', []);
+  await delay(90);
+  const afterTouchCancel = (await getRecoverCalls()).length;
+
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 3 }]);
+  await cdp.evalJson(`(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.visibilityState;
+  })()`);
+  await touchEvt('touchEnd', []);
+  await delay(90);
+  const afterTouchHide = (await getRecoverCalls()).length;
+
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 4 }]);
+  await touchEvt('touchEnd', []);
+  await delay(100);
+  const afterFreshTouchCalls = await getRecoverCalls();
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+
+  report.checks.rework02TouchGesture = {
+    baseTouchCount,
+    afterTouchLeaveReenter,
+    afterTouchCancel,
+    afterTouchHide,
+    afterFreshTouchCount: afterFreshTouchCalls.length,
+    credentialExactMatch:
+      afterFreshTouchCalls.length === baseTouchCount + 1 &&
+      JSON.stringify(afterFreshTouchCalls[afterFreshTouchCalls.length - 1].arg.confirmation) ===
+        JSON.stringify(expectedCredA),
+  };
+  assertCheck(
+    'fe001_web_rework02_r2_02_touch_leave_reenter_cancel_hide_and_fresh_touch',
+    afterTouchLeaveReenter === baseTouchCount &&
+      afterTouchCancel === baseTouchCount &&
+      afterTouchHide === baseTouchCount &&
+      afterFreshTouchCalls.length === baseTouchCount + 1 &&
+      JSON.stringify(afterFreshTouchCalls[afterFreshTouchCalls.length - 1].arg.confirmation) ===
+        JSON.stringify(expectedCredA),
+    JSON.stringify(report.checks.rework02TouchGesture)
+  );
+  await settlePending();
+
+  // 5c. R2-03 stale standard button press when live ReadApi silently mutates to TX_STATE_CORRUPT (0 calls) + valid STANDARD click (1 call)
+  await cdp.evalJson(`globalThis.__FE001_R2_WEB__.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } })`);
+  await delay(60);
+  const stdBox = await cdp.evalJson(`globalThis.__FE001_R2_WEB__.box('RecoverStandard')`);
+  const beforeStaleStd = (await getRecoverCalls()).length;
+  await mouseEvt('mousePressed', stdBox);
+  await cdp.evalJson(`(() => { const r = globalThis.__FE001_R2_WEB__; r.state.persistence = r.frozenOf(r.mkPreview('b')); })()`);
+  await mouseEvt('mouseReleased', stdBox);
+  await delay(90);
+  const afterStaleStd = (await getRecoverCalls()).length;
+  const stdBoxAfterRefresh = await cdp.evalJson(`globalThis.__FE001_R2_WEB__.box('RecoverStandard')`);
+
+  const shotR2Gesture = path.join(evidenceDir, 'fe001-web-rework02-gesture-and-gate.png');
+  await cdp.screenshot(shotR2Gesture);
+  report.screenshots.push(path.relative(repoRoot, shotR2Gesture).replace(/\\/g, '/'));
+
+  await cdp.evalJson(`globalThis.__FE001_R2_WEB__.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } })`);
+  await delay(60);
+  await mouseEvt('mousePressed', stdBox);
+  await mouseEvt('mouseReleased', stdBox);
+  await delay(90);
+  const afterValidStdCalls = await getRecoverCalls();
+  await settlePending();
+
+  await cdp.evalJson(`(() => {
+    const { shell, view } = globalThis.__FE001_R2_WEB__;
+    view.dispose();
+    view.node.destroy();
+    shell.controller.destroy();
+    shell.router.destroy();
+    delete globalThis.__FE001_R2_WEB__;
+  })()`);
+
+  report.checks.rework02StandardGate = {
+    beforeStaleStd,
+    afterStaleStd,
+    stdInteractableBefore: stdBox.interactable,
+    stdInteractableAfterRefresh: stdBoxAfterRefresh.interactable,
+    afterValidStdCount: afterValidStdCalls.length,
+    validStdMode: afterValidStdCalls[afterValidStdCalls.length - 1]?.arg?.mode ?? null,
+  };
+  assertCheck(
+    'fe001_web_rework02_r2_03_stale_standard_blocked_and_valid_standard_dispatched',
+    stdBox.interactable === true &&
+      afterStaleStd === beforeStaleStd &&
+      stdBoxAfterRefresh.interactable === false &&
+      afterValidStdCalls.length === beforeStaleStd + 1 &&
+      afterValidStdCalls[afterValidStdCalls.length - 1].arg.mode === 'STANDARD',
+    JSON.stringify(report.checks.rework02StandardGate)
   );
 
   collectErrors();

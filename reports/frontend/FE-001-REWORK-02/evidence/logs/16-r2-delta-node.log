@@ -1,0 +1,12 @@
+✔ X01 subscriber dispatch after completion keeps new owner lock (7.6198ms)
+✔ X02 STANDARD rereads a changed freeze reason before sending UI intent (1.1791ms)
+✔ X03 command, recovery and new-game gates exclude each other under live changes (1.8693ms)
+✔ X04 late recovery failure must not reactivate an obsolete preview (1.4623ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.9794

@@ -20,9 +20,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import type {
+  ApplicationApi,
+  ApplicationUpdate,
+  CommandEnvelope,
   CommandReply,
   ControlledCorruptMarkerRecoveryConfirmation,
+  CorruptMarkerRecoveryPreview,
+  Id,
+  Nat,
+  PersistenceView,
+  RecoverSaveRequest,
+  RecoveryResult,
   Result,
+  RunState,
   StartNewGameReply,
 } from '@idle-fishing/contracts';
 import { createProductionAppShell } from '../../../apps/game-client/assets/scripts/app/FormalAppEntry';
@@ -35,6 +45,7 @@ import {
   createExplicitDevMockShell,
   createMockCorruptMarkerPreview,
   createSampleOfflineReport,
+  MockApplicationApi,
 } from '../../../apps/game-client/assets/scripts/testing/MockApplicationApi';
 
 const REPO_ROOT = process.cwd();
@@ -1055,5 +1066,571 @@ describe('FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13)', () 
     assert.ok(landCssLeft >= 44, `expected landCssLeft>=44, got ${landCssLeft}`);
     assert.ok(landCssRight <= 800, `expected landCssRight<=800, got ${landCssRight}`);
     assert.ok(landCssBottom <= 369, `expected landCssBottom<=369, got ${landCssBottom}`);
+  });
+});
+
+interface RecordedCall {
+  readonly method: string;
+  readonly arg?: unknown;
+}
+
+interface PendingDeferred<T = unknown> {
+  readonly method: string;
+  readonly arg?: unknown;
+  readonly resolve: (value: T) => void;
+  readonly reject: (reason?: unknown) => void;
+}
+
+function createZeroGateControlledApi() {
+  const baseRead = new MockApplicationApi().read;
+  const ready: PersistenceView = { status: 'READY', identity: { generation: '1', epoch: 'r2-ctrl' }, revision: '1' };
+  const state: {
+    runState: RunState;
+    persistence: PersistenceView;
+    revision: Nat;
+    nextSeq: Nat;
+  } = {
+    runState: 'RUNNING',
+    persistence: ready,
+    revision: '10',
+    nextSeq: '4',
+  };
+  const listeners = new Set<(u: ApplicationUpdate) => void>();
+  const calls: RecordedCall[] = [];
+  const pending: PendingDeferred<unknown>[] = [];
+
+  function waiting<T>(method: string, arg?: unknown): Promise<T> {
+    calls.push({ method, arg });
+    return new Promise<T>((resolve, reject) => {
+      pending.push({
+        method,
+        arg,
+        resolve: resolve as (v: unknown) => void,
+        reject,
+      });
+    });
+  }
+
+  function publish(patch: Partial<typeof state>): void {
+    Object.assign(state, patch);
+    for (const listener of Array.from(listeners)) {
+      listener({
+        revision: state.revision,
+        runState: state.runState,
+        persistence: state.persistence,
+        reasons: ['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED'],
+      });
+    }
+  }
+
+  const api: ApplicationApi = {
+    read: {
+      ...baseRead,
+      commandMetadata: () => ({ runState: state.runState, revision: state.revision, nextSeq: state.nextSeq }),
+      player: () => ({ ...baseRead.player(), revision: state.revision }),
+      persistence: () => state.persistence,
+    },
+    initialize: async () => {
+      calls.push({ method: 'initialize' });
+      return { ok: true, data: { state: state.runState, revision: state.revision, reportIds: [] } };
+    },
+    subscribe: (fn) => {
+      listeners.add(fn);
+      return () => {
+        listeners.delete(fn);
+      };
+    },
+    dispatch: (env: CommandEnvelope) => waiting<Result<CommandReply>>('dispatch', env),
+    recoverSave: (req: RecoverSaveRequest) => waiting<RecoveryResult>('recoverSave', req),
+    startNewGame: () => waiting<Result<StartNewGameReply>>('startNewGame'),
+    onHide: async () => {
+      calls.push({ method: 'onHide' });
+      return { ok: true, data: undefined };
+    },
+    onShow: async () => {
+      calls.push({ method: 'onShow' });
+      return { ok: true, data: undefined };
+    },
+    tick: () => waiting<Result<void>>('tick'),
+    requestDelete: () => waiting('requestDelete'),
+    confirmDelete: (token: Id) => waiting<Result<void>>('confirmDelete', token),
+  };
+
+  return { ready, state, api, calls, pending, publish, listeners, waiting };
+}
+
+function makeControlledPreview(letter: string, revision: Nat = '5', generation: Nat = '1'): Extract<CorruptMarkerRecoveryPreview, { canConfirmRecovery: true }> {
+  const identity = { generation, epoch: `epoch-${letter}` };
+  const marker = letter.repeat(64);
+  const slots = (letter === 'a' ? 'c' : letter === 'b' ? 'd' : 'e').repeat(64);
+  return {
+    canConfirmRecovery: true,
+    domain: 'idle_fishing_formal',
+    identity,
+    corruptMarkerSha256: marker,
+    verifiedRevision: revision,
+    slotsSnapshotSha256: slots,
+    warning: `Preview ${letter}`,
+    confirmation: {
+      token: `token-${letter}-${generation}`,
+      binding: {
+        domain: 'idle_fishing_formal',
+        identity,
+        expectedCorruptMarkerSha256: marker,
+        expectedValidRevision: revision,
+        expectedSlotsSnapshotSha256: slots,
+      },
+    },
+  };
+}
+
+describe('FE-001-REWORK-02 Targeted Invariants & Boundary Regression Suite (R2-01..R2-04)', () => {
+  it('R2-01 / X01: sync subscriber re-entry on command success & failure preserves new operation owner lock', async () => {
+    const f = createZeroGateControlledApi();
+    const { controller } = createProductionAppShell(f.api);
+    await controller.initialize();
+    f.calls.length = 0;
+
+    // 1. Success completion callback synchronously dispatches Command B (seq=5); old finally MUST NOT release B's lock.
+    const cmdA = controller.dispatchCommand({ type: 'START_FISHING' });
+    let reenteredSuccess = false;
+    const unsub1 = controller.subscribe((s) => {
+      if (!reenteredSuccess && s.lastCommand?.ok === true && !s.commandInFlight) {
+        reenteredSuccess = true;
+        void controller.dispatchCommand({ type: 'STOP_FISHING' });
+      }
+    });
+    f.publish({ nextSeq: '5', revision: '11' });
+    f.pending[0].resolve({
+      ok: true,
+      data: { revision: '11', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+    });
+    await cmdA;
+    unsub1();
+
+    // Command C while B is still in flight MUST be blocked locally -> recorded seqs strictly ['4', '5'].
+    const blockedC = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(blockedC.ok, false);
+    assert.deepEqual(
+      f.calls.map((c) => (c.arg as CommandEnvelope).seq),
+      ['4', '5']
+    );
+
+    // 2. Failure completion callback synchronously dispatches Command D (seq=6); old B finally MUST NOT release D's lock.
+    let reenteredFail = false;
+    const unsub2 = controller.subscribe((s) => {
+      if (!reenteredFail && s.lastCommand?.errorCode === 'BUSY' && !s.commandInFlight) {
+        reenteredFail = true;
+        void controller.dispatchCommand({ type: 'START_FISHING' });
+      }
+    });
+    f.publish({ nextSeq: '6', revision: '11' });
+    f.pending[1].resolve({ ok: false, error: { code: 'BUSY', retryable: true } });
+    // Flush microtasks for B completion
+    await Promise.resolve();
+    await Promise.resolve();
+    unsub2();
+
+    // Command E while D is in flight MUST be blocked locally -> recorded seqs strictly ['4', '5', '6'].
+    const blockedE = await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.equal(blockedE.ok, false);
+    assert.deepEqual(
+      f.calls.map((c) => (c.arg as CommandEnvelope).seq),
+      ['4', '5', '6']
+    );
+
+    // Resolve D -> next legal user intent reads latest ReadApi nextSeq='7' with zero auto-replay.
+    f.publish({ nextSeq: '7', revision: '12' });
+    f.pending[2].resolve({
+      ok: true,
+      data: { revision: '12', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    const cmdF = controller.dispatchCommand({ type: 'STOP_FISHING' });
+    f.pending[3].resolve({
+      ok: true,
+      data: { revision: '13', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+    });
+    await cmdF;
+    assert.deepEqual(
+      f.calls.map((c) => (c.arg as CommandEnvelope).seq),
+      ['4', '5', '6', '7']
+    );
+
+    controller.destroy();
+  });
+
+  it('R2-01 Adjacent: sync throw, async rejection, init/recovery/newGame sync re-entry & destroy safety', async () => {
+    const f = createZeroGateControlledApi();
+    const { controller } = createProductionAppShell(f.api);
+    await controller.initialize();
+    f.calls.length = 0;
+
+    // 1. Sync throw inside app.dispatch releases ownership cleanly AND preserves subscriber re-entered op lock.
+    const origDispatch = f.api.dispatch;
+    let reenteredFromSyncThrow = false;
+    const unsubSync = controller.subscribe((s) => {
+      if (!reenteredFromSyncThrow && s.lastError?.detail?.startsWith('DISPATCH_EXCEPTION:') && !s.commandInFlight) {
+        reenteredFromSyncThrow = true;
+        f.api.dispatch = origDispatch;
+        f.state.nextSeq = '5';
+        void controller.dispatchCommand({ type: 'STOP_FISHING' });
+      }
+    });
+    f.api.dispatch = () => {
+      throw new Error('boom-sync');
+    };
+    const syncThrowRes = await controller.dispatchCommand({ type: 'START_FISHING' });
+    unsubSync();
+    assert.equal(syncThrowRes.ok, false);
+    assert.equal(controller.getState().commandInFlight, true);
+    // Attempting a third command while re-entered STOP_FISHING is in flight MUST be blocked.
+    const blockedAfterThrow = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(blockedAfterThrow.ok, false);
+    assert.equal(f.calls.length, 1);
+
+    // 2. Async rejection releases ownership and preserves subscriber re-entry into recoverStandard.
+    let reenteredRecovery = false;
+    const unsubRec = controller.subscribe((s) => {
+      if (!reenteredRecovery && s.lastError?.detail?.includes('boom-async') && !s.commandInFlight) {
+        reenteredRecovery = true;
+        void controller.recoverStandard();
+      }
+    });
+    f.state.runState = 'RECOVERING';
+    f.state.persistence = { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '2' };
+    f.pending[0].reject(new Error('boom-async'));
+    await Promise.resolve();
+    await Promise.resolve();
+    unsubRec();
+    assert.equal(controller.getState().recoveryInFlight, true);
+    assert.equal(f.calls.filter((c) => c.method === 'recoverSave').length, 1);
+    // Extra recoverStandard while in flight MUST be blocked.
+    await controller.recoverStandard();
+    assert.equal(f.calls.filter((c) => c.method === 'recoverSave').length, 1);
+
+    // 3. Recovery completion callback synchronously dispatches legal business command -> recovery finally MUST NOT clear command lock.
+    let reenteredCmdAfterRec = false;
+    const unsubCmdAfterRec = controller.subscribe((s) => {
+      if (!reenteredCmdAfterRec && !s.recoveryInFlight && s.canDispatchBusinessCommands) {
+        reenteredCmdAfterRec = true;
+        void controller.dispatchCommand({ type: 'START_FISHING' });
+      }
+    });
+    f.state.runState = 'RUNNING';
+    f.state.persistence = f.ready;
+    f.state.nextSeq = '6';
+    f.pending[1].resolve({
+      outcome: 'RECOVERED_VALID',
+      save: { kind: 'VALID', state: {}, schemaVersion: 1, epoch: 'r2-ctrl', revision: '2', recovered: true },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    unsubCmdAfterRec();
+    assert.equal(controller.getState().commandInFlight, true);
+    await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.deepEqual(
+      f.calls.filter((c) => c.method === 'dispatch').map((c) => (c.arg as CommandEnvelope).seq),
+      ['5', '6']
+    );
+    f.pending[2].resolve({
+      ok: true,
+      data: { revision: '11', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    // 4. Double DELETED BUSY retry + subscriber re-entry on startNewGame failure preserves new startNewGame lock.
+    f.publish({ runState: 'DELETED', persistence: { status: 'DELETED' } });
+    const ng1 = controller.startNewGame();
+    const ngDup = await controller.startNewGame();
+    assert.equal(ngDup.ok, false);
+    if (!ngDup.ok) assert.equal(ngDup.error.code, 'BUSY');
+
+    let reenteredNg = false;
+    const unsubNg = controller.subscribe((s) => {
+      if (!reenteredNg && s.lastNewGame?.errorCode === 'BUSY' && !s.startNewGameInFlight && s.canStartNewGame) {
+        reenteredNg = true;
+        void controller.startNewGame();
+      }
+    });
+    f.pending[3].resolve({ ok: false, error: { code: 'BUSY', retryable: true } });
+    await ng1;
+    unsubNg();
+    assert.equal(controller.getState().startNewGameInFlight, true);
+    assert.equal(f.calls.filter((c) => c.method === 'startNewGame').length, 2);
+    // Extra startNewGame while retry is in flight MUST be blocked.
+    await controller.startNewGame();
+    assert.equal(f.calls.filter((c) => c.method === 'startNewGame').length, 2);
+
+    // Resolve retry with success -> subscriber re-entry into command works cleanly.
+    let reenteredCmdAfterNg = false;
+    const unsubCmdAfterNg = controller.subscribe((s) => {
+      if (!reenteredCmdAfterNg && s.lastNewGame?.ok === true && !s.startNewGameInFlight && s.canDispatchBusinessCommands) {
+        reenteredCmdAfterNg = true;
+        void controller.dispatchCommand({ type: 'START_FISHING' });
+      }
+    });
+    f.state.runState = 'RUNNING';
+    f.state.persistence = f.ready;
+    f.state.revision = '0';
+    f.state.nextSeq = '1';
+    f.pending[4].resolve({
+      ok: true,
+      data: { state: 'RUNNING', identity: { generation: '2', epoch: 'epoch-2' }, revision: '0', physicalRevision: '1' },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    unsubCmdAfterNg();
+    assert.equal(controller.getState().commandInFlight, true);
+    await controller.dispatchCommand({ type: 'STOP_FISHING' });
+    assert.deepEqual(
+      f.calls.filter((c) => c.method === 'dispatch').map((c) => (c.arg as CommandEnvelope).seq),
+      ['5', '6', '1']
+    );
+
+    // 5. Destroy while command is pending -> settling receipt MUST NOT publish active state.
+    let postDestroyUpdates = 0;
+    controller.subscribe(() => {
+      postDestroyUpdates += 1;
+    });
+    controller.destroy();
+    const frozenState = controller.getState();
+    f.pending[5].resolve({
+      ok: true,
+      data: { revision: '1', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(postDestroyUpdates, 0);
+    assert.equal(controller.getState(), frozenState);
+  });
+
+  it('R2-01 Adjacent: initialize promise ownership & subscriber sync retry after init failure', async () => {
+    const f = createZeroGateControlledApi();
+    let initCalls = 0;
+    f.api.initialize = () => {
+      initCalls += 1;
+      return f.waiting('initialize');
+    };
+    const { controller } = createProductionAppShell(f.api);
+
+    const p1 = controller.initialize();
+    // Concurrent initialize shares in-flight promise.
+    const p1Shared = controller.initialize();
+    assert.equal(initCalls, 1);
+
+    let reenteredInit = false;
+    const unsub = controller.subscribe((s) => {
+      if (!reenteredInit && s.lastError?.code === 'NOT_RUNNING' && !s.initInFlight) {
+        reenteredInit = true;
+        void controller.initialize();
+      }
+    });
+    f.pending[0].reject(new Error('init-transient-fail'));
+    await Promise.all([p1, p1Shared]);
+    unsub();
+
+    // Re-entered initialize MUST remain active owner (old finally did NOT clear activeInitPromise or activeOp!).
+    assert.equal(initCalls, 2);
+    assert.equal(controller.getState().initInFlight, true);
+    // Calling initialize() again MUST join the 2nd in-flight promise, NOT launch a 3rd!
+    const p2Joined = controller.initialize();
+    assert.equal(initCalls, 2);
+    // Business command while 2nd init is active MUST be blocked.
+    const blockedCmd = await controller.dispatchCommand({ type: 'START_FISHING' });
+    assert.equal(blockedCmd.ok, false);
+
+    f.pending[1].resolve({ ok: true, data: { state: 'RUNNING', revision: '10', reportIds: [] } });
+    const res2 = await p2Joined;
+    assert.equal(res2.ok, true);
+    assert.equal(controller.getState().initInFlight, false);
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+    controller.destroy();
+  });
+
+  it('R2-03 / X02: recoverStandard re-reads live persistence and blocks TX_STATE_CORRUPT, READY, DELETED without sending', async () => {
+    const f = createZeroGateControlledApi();
+    const { controller } = createProductionAppShell(f.api);
+    await controller.initialize();
+    f.calls.length = 0;
+
+    // 1. UI shows IO_UNAVAILABLE (canRecoverStandard=true), live ReadApi silently mutates to TX_STATE_CORRUPT.
+    f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+    assert.equal(controller.getState().canRecoverStandard, true);
+    const previewA = makeControlledPreview('a', '5');
+    f.state.persistence = {
+      status: 'FROZEN',
+      reason: 'TX_STATE_CORRUPT',
+      confirmedFloor: '2',
+      corruptMarkerPreview: previewA,
+    };
+    const resCorrupt = await controller.recoverStandard();
+    assert.equal(resCorrupt.outcome, 'FAILED');
+    if (resCorrupt.outcome === 'FAILED') {
+      assert.equal(resCorrupt.reason, 'TX_STATE_CORRUPT');
+    }
+    assert.equal(f.calls.length, 0);
+    // Projection refreshed to latest ReadApi: TX_STATE_CORRUPT, previewA visible, standard disabled, no auto confirm!
+    assert.equal(controller.getState().canRecoverStandard, false);
+    assert.equal(controller.getState().canConfirmCorruptMarker, true);
+    assert.equal(controller.getState().corruptMarkerPreview?.confirmation?.token, previewA.confirmation.token);
+
+    // 2. UI shows IO_UNAVAILABLE, live ReadApi silently mutates to READY -> 0 calls, projection refreshes to READY.
+    f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+    f.state.runState = 'RUNNING';
+    f.state.persistence = f.ready;
+    const resReady = await controller.recoverStandard();
+    assert.equal(resReady.outcome, 'FAILED');
+    assert.equal(f.calls.length, 0);
+    assert.equal(controller.getState().persistence.status, 'READY');
+    assert.equal(controller.getState().canRecoverStandard, false);
+
+    // 3. UI shows IO_UNAVAILABLE, live ReadApi silently mutates to DELETED -> 0 calls, projection refreshes to DELETED.
+    f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+    f.state.runState = 'DELETED';
+    f.state.persistence = { status: 'DELETED' };
+    const resDel = await controller.recoverStandard();
+    assert.equal(resDel.outcome, 'FAILED');
+    assert.equal(f.calls.length, 0);
+    assert.equal(controller.getState().persistence.status, 'DELETED');
+    assert.equal(controller.getState().canStartNewGame, true);
+
+    // 4. Genuine non-TX_STATE_CORRUPT FROZEN sends exactly 1 STANDARD request.
+    f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+    const pStd = controller.recoverStandard();
+    assert.equal(f.calls.length, 1);
+    assert.deepEqual(f.calls[0], { method: 'recoverSave', arg: { mode: 'STANDARD' } });
+    f.state.runState = 'RUNNING';
+    f.state.persistence = f.ready;
+    f.pending[0].resolve({
+      outcome: 'RECOVERED_VALID',
+      save: { kind: 'VALID', state: {}, schemaVersion: 1, epoch: 'r2-ctrl', revision: '2', recovered: true },
+    });
+    await pStd;
+
+    controller.destroy();
+  });
+
+  it('R2-04 / X04 & C1-C3: live ReadApi is sole recovery target authority across drift, non-drift, READY, DELETED & generation change', async () => {
+    const f = createZeroGateControlledApi();
+    const { controller } = createProductionAppShell(f.api);
+    await controller.initialize();
+    f.calls.length = 0;
+
+    const a = makeControlledPreview('a', '5', '1');
+    const b = makeControlledPreview('b', '5', '1');
+    const c = makeControlledPreview('c', '5', '1');
+    const cGen2 = makeControlledPreview('b', '5', '2'); // Same revision & letter, different generation!
+
+    const frozenOf = (p: CorruptMarkerRecoveryPreview): PersistenceView => ({
+      status: 'FROZEN',
+      reason: 'TX_STATE_CORRUPT',
+      confirmedFloor: '2',
+      corruptMarkerPreview: p,
+    });
+
+    // C1 (X04): Confirm A -> live advances to C (same rev 5) -> late drift reply carries B -> keep C, NO prompt for B!
+    f.publish({ runState: 'RECOVERING', persistence: frozenOf(a) });
+    const req1 = controller.confirmCorruptMarkerRecovery(a.confirmation);
+    f.publish({ persistence: frozenOf(c) });
+    f.pending[0].resolve({
+      outcome: 'FAILED',
+      reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+      corruptMarkerPreview: b,
+    });
+    await req1;
+    const s1 = controller.getState();
+    assert.equal(s1.corruptMarkerPreview?.confirmation?.token, c.confirmation.token);
+    assert.equal(s1.activeReconfirmationPrompt, null);
+    assert.equal(s1.lastRecovery?.outcome, 'FAILED');
+    assert.equal(s1.lastRecovery?.reason, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+    assert.equal(s1.lastRecovery?.requiresReconfirmation, false);
+    assert.equal(f.calls.length, 1);
+
+    // C2 (N09 preservation): Confirm C -> live advances to B -> drift reply carries exact matching B -> active reconfirmation prompt for B!
+    const req2 = controller.confirmCorruptMarkerRecovery(c.confirmation);
+    f.publish({ persistence: frozenOf(b) });
+    f.pending[1].resolve({
+      outcome: 'FAILED',
+      reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+      corruptMarkerPreview: b,
+    });
+    await req2;
+    const s2 = controller.getState();
+    assert.equal(s2.corruptMarkerPreview?.confirmation?.token, b.confirmation.token);
+    assert.notEqual(s2.activeReconfirmationPrompt, null);
+    assert.ok(s2.activeReconfirmationPrompt?.previewKey.includes(b.confirmation.token));
+    assert.equal(s2.lastRecovery?.requiresReconfirmation, true);
+    assert.equal(f.calls.length, 2);
+
+    // C3a: Same revision, different generation -> MUST NOT treat B(gen1) as matching B(gen2)!
+    const req3 = controller.confirmCorruptMarkerRecovery(b.confirmation);
+    f.publish({ persistence: frozenOf(cGen2) });
+    f.pending[2].resolve({
+      outcome: 'FAILED',
+      reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+      corruptMarkerPreview: b,
+    });
+    await req3;
+    const s3 = controller.getState();
+    assert.equal(s3.corruptMarkerPreview?.identity?.generation, '2');
+    assert.equal(s3.activeReconfirmationPrompt, null);
+
+    // C3b: Non-drift failure (IO_UNAVAILABLE) carrying historical preview B while live is C -> keep C, no prompt!
+    f.publish({ persistence: frozenOf(c) });
+    const req4 = controller.confirmCorruptMarkerRecovery(c.confirmation);
+    f.pending[3].resolve({
+      outcome: 'FAILED',
+      reason: 'IO_UNAVAILABLE',
+      corruptMarkerPreview: b,
+    });
+    await req4;
+    assert.equal(controller.getState().corruptMarkerPreview?.confirmation?.token, c.confirmation.token);
+    assert.equal(controller.getState().activeReconfirmationPrompt, null);
+
+    // C3c: Late corrupt preview when live has already reached READY -> stays home/READY, no revived recovery UI!
+    const req5 = controller.confirmCorruptMarkerRecovery(c.confirmation);
+    f.publish({ runState: 'RUNNING', persistence: f.ready });
+    f.pending[4].resolve({
+      outcome: 'FAILED',
+      reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+      corruptMarkerPreview: b,
+    });
+    await req5;
+    assert.equal(controller.getState().recommendedRoute, 'home');
+    assert.equal(controller.getState().corruptMarkerPreview, null);
+    assert.equal(controller.getState().activeReconfirmationPrompt, null);
+
+    // C3d: Late recovery result when live has transitioned to DELETED -> stays deleted, no revived preview!
+    f.publish({ runState: 'RECOVERING', persistence: frozenOf(a) });
+    const req6 = controller.confirmCorruptMarkerRecovery(a.confirmation);
+    f.publish({ runState: 'DELETED', persistence: { status: 'DELETED' } });
+    f.pending[5].resolve({
+      outcome: 'FAILED',
+      reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+      corruptMarkerPreview: b,
+    });
+    await req6;
+    assert.equal(controller.getState().recommendedRoute, 'deleted');
+    assert.equal(controller.getState().corruptMarkerPreview, null);
+    assert.equal(controller.getState().activeReconfirmationPrompt, null);
+
+    // C3e: Standard recovery path obeys identical projection authority (live C, late reply carries B -> keeps C, no prompt for B).
+    f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+    const reqStd = controller.recoverStandard();
+    f.publish({ persistence: frozenOf(c) });
+    f.pending[6].resolve({
+      outcome: 'FAILED',
+      reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+      corruptMarkerPreview: b,
+    });
+    await reqStd;
+    assert.equal(controller.getState().corruptMarkerPreview?.confirmation?.token, c.confirmation.token);
+    assert.equal(controller.getState().activeReconfirmationPrompt, null);
+
+    controller.destroy();
   });
 });

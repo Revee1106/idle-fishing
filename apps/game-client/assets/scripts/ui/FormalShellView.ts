@@ -8,7 +8,23 @@
  *   same-page standard recovery button, automatic viewport resize + true safe-area node transform,
  *   platform HIDE/SHOW forwarding, and Cocos node onDestroy auto-detachment.
  */
-import { _decorator, Color, Component, isValid, Label, Node, sys, UITransform, Vec3, view } from 'cc';
+import {
+  _decorator,
+  Color,
+  Component,
+  EventMouse,
+  EventTouch,
+  Input,
+  input,
+  isValid,
+  Label,
+  Node,
+  sys,
+  UITransform,
+  Vec2,
+  Vec3,
+  view,
+} from 'cc';
 import type { ControlledCorruptMarkerRecoveryConfirmation } from '@idle-fishing/contracts';
 import {
   computeCorruptPreviewKey,
@@ -138,8 +154,27 @@ export interface FormalShellViewSnapshot {
   readonly destroyed: boolean;
 }
 
+type ConfirmGestureSource = 'MOUSE' | 'TOUCH';
+type ConfirmGestureStatus = 'ARMED' | 'CANCELLED' | 'CONSUMED';
+
+interface CorruptConfirmGesture {
+  readonly gestureId: number;
+  readonly viewInstanceId: number;
+  readonly source: ConfirmGestureSource;
+  touchId: number | null;
+  sawTouchStart: boolean;
+  sawMouseDown: boolean;
+  readonly previewKey: string;
+  confirmation: ControlledCorruptMarkerRecoveryConfirmation | null;
+  status: ConfirmGestureStatus;
+  cancelReason: string | null;
+}
+
 export class FormalShellView {
+  private static nextViewInstanceId = 0;
+
   readonly node: Node;
+  private readonly viewInstanceId: number;
   private readonly controller: FormalAppController;
   private readonly router: ShellRouter;
   private readonly headerLabel: Label;
@@ -158,8 +193,13 @@ export class FormalShellView {
 
   private layout: ViewportSafeAreaLayout;
   private destroyed = false;
-  private armedCorruptConfirmation: ControlledCorruptMarkerRecoveryConfirmation | null = null;
-  private armedCorruptPreviewKey: string | null = null;
+  private nextGestureId = 0;
+  private activeConfirmGesture: CorruptConfirmGesture | null = null;
+  private domTouchActive = false;
+  private domTouchHandledByCocos = false;
+  private domTouchInvalidated = false;
+  private suppressNextCompatMouse = false;
+  private lastObservedCorruptPreviewKey: string | null = null;
   private gestureDriftNotice: string | null = null;
 
   private lastHeaderText = '';
@@ -175,6 +215,7 @@ export class FormalShellView {
     initialViewport = { visibleWidth: 390, visibleHeight: 844 },
     initialSafeArea?: Partial<SafeAreaInsets>
   ) {
+    this.viewInstanceId = ++FormalShellView.nextViewInstanceId;
     this.controller = controller;
     this.router = router;
     this.layout = computeViewportSafeAreaLayout(initialViewport, initialSafeArea, 720, 1280);
@@ -278,16 +319,72 @@ export class FormalShellView {
       },
       18
     );
-    const armConfirmGesture = () => {
-      this.armCorruptConfirmationOnPress();
+    const onNodeTouchStart = (event: EventTouch) => {
+      this.handleConfirmTouchStart(event);
     };
-    const cancelConfirmGesture = () => {
-      this.armedCorruptConfirmation = null;
-      this.armedCorruptPreviewKey = null;
+    const onNodeTouchMove = (event: EventTouch) => {
+      this.handleConfirmTouchMove(event);
     };
-    this.btnConfirmCorrupt.node.on(Node.EventType.TOUCH_START, armConfirmGesture);
-    this.btnConfirmCorrupt.node.on(Node.EventType.MOUSE_DOWN, armConfirmGesture);
-    this.btnConfirmCorrupt.node.on(Node.EventType.TOUCH_CANCEL, cancelConfirmGesture);
+    const onNodeTouchCancel = (event: EventTouch) => {
+      this.handleConfirmTouchCancel(event);
+    };
+    const onNodeMouseDown = (event: EventMouse) => {
+      this.handleConfirmMouseDown(event);
+    };
+    const onNodeMouseMove = (event: EventMouse) => {
+      this.handleConfirmMouseMove(event);
+    };
+    const onNodeMouseLeave = () => {
+      this.cancelActiveConfirmGesture('MOUSE_LEAVE');
+    };
+    const confirmNode = this.btnConfirmCorrupt.node;
+    confirmNode.on(Node.EventType.TOUCH_START, onNodeTouchStart);
+    confirmNode.on(Node.EventType.TOUCH_MOVE, onNodeTouchMove);
+    confirmNode.on(Node.EventType.TOUCH_CANCEL, onNodeTouchCancel);
+    confirmNode.on(Node.EventType.MOUSE_DOWN, onNodeMouseDown);
+    confirmNode.on(Node.EventType.MOUSE_MOVE, onNodeMouseMove);
+    confirmNode.on(Node.EventType.MOUSE_LEAVE, onNodeMouseLeave);
+
+    const onGlobalTouchMove = (event: EventTouch) => {
+      this.handleConfirmTouchMove(event);
+    };
+    const onGlobalTouchEnd = (event: EventTouch) => {
+      this.handleGlobalTouchEnd(event);
+    };
+    const onGlobalTouchCancel = (event: EventTouch) => {
+      this.handleConfirmTouchCancel(event);
+    };
+    const onGlobalMouseMove = (event: EventMouse) => {
+      this.handleConfirmMouseMove(event);
+    };
+    const onGlobalMouseUp = (event: EventMouse) => {
+      this.handleGlobalMouseUp(event);
+    };
+    input.on(Input.EventType.TOUCH_MOVE, onGlobalTouchMove);
+    input.on(Input.EventType.TOUCH_END, onGlobalTouchEnd);
+    input.on(Input.EventType.TOUCH_CANCEL, onGlobalTouchCancel);
+    input.on(Input.EventType.MOUSE_MOVE, onGlobalMouseMove);
+    input.on(Input.EventType.MOUSE_UP, onGlobalMouseUp);
+
+    this.unsubscribers.push(() => {
+      if (isValid(confirmNode, true)) {
+        confirmNode.off(Node.EventType.TOUCH_START, onNodeTouchStart);
+        confirmNode.off(Node.EventType.TOUCH_MOVE, onNodeTouchMove);
+        confirmNode.off(Node.EventType.TOUCH_CANCEL, onNodeTouchCancel);
+        confirmNode.off(Node.EventType.MOUSE_DOWN, onNodeMouseDown);
+        confirmNode.off(Node.EventType.MOUSE_MOVE, onNodeMouseMove);
+        confirmNode.off(Node.EventType.MOUSE_LEAVE, onNodeMouseLeave);
+      }
+      try {
+        input.off(Input.EventType.TOUCH_MOVE, onGlobalTouchMove);
+        input.off(Input.EventType.TOUCH_END, onGlobalTouchEnd);
+        input.off(Input.EventType.TOUCH_CANCEL, onGlobalTouchCancel);
+        input.off(Input.EventType.MOUSE_MOVE, onGlobalMouseMove);
+        input.off(Input.EventType.MOUSE_UP, onGlobalMouseUp);
+      } catch {
+        // Ignore Cocos input teardown fault.
+      }
+    });
 
     this.btnStartNewGame = createButton(
       'BtnFormalStartNewGame',
@@ -395,14 +492,29 @@ export class FormalShellView {
       this.controller.subscribe((s) => {
         if (this.destroyed || !isValid(this.node, true)) return;
 
-        // R1-02: Invalidate any in-progress confirmation gesture immediately when preview changes.
+        // R1-02 / R2-02: Invalidate any in-progress confirmation gesture immediately when preview or gate changes.
         const nextPreviewKey = computeCorruptPreviewKey(s.corruptMarkerPreview);
-        if (this.armedCorruptPreviewKey !== null && this.armedCorruptPreviewKey !== nextPreviewKey) {
-          this.armedCorruptConfirmation = null;
-          this.armedCorruptPreviewKey = null;
-          this.gestureDriftNotice = nextPreviewKey
-            ? 'PREVIEW CHANGED: previous confirmation cancelled — review updated target and confirm again.'
-            : null;
+        const observedPreviewChanged =
+          this.lastObservedCorruptPreviewKey !== null && this.lastObservedCorruptPreviewKey !== nextPreviewKey;
+        this.lastObservedCorruptPreviewKey = nextPreviewKey;
+        const gateInvalid =
+          !s.canConfirmCorruptMarker ||
+          !s.corruptMarkerPreview ||
+          !s.corruptMarkerPreview.canConfirmRecovery;
+        if (this.domTouchActive && (observedPreviewChanged || gateInvalid)) {
+          this.domTouchInvalidated = true;
+        }
+        const gesture = this.activeConfirmGesture;
+        if (gesture !== null) {
+          const previewChanged = gesture.previewKey !== nextPreviewKey;
+          if (previewChanged || gateInvalid) {
+            this.cancelActiveConfirmGesture(previewChanged ? 'PREVIEW_CHANGED' : 'GATE_INVALIDATED');
+            if (previewChanged) {
+              this.gestureDriftNotice = nextPreviewKey
+                ? 'PREVIEW CHANGED: previous confirmation cancelled — review updated target and confirm again.'
+                : null;
+            }
+          }
         } else if (nextPreviewKey === null) {
           this.gestureDriftNotice = null;
         }
@@ -446,6 +558,7 @@ export class FormalShellView {
     const unsubLifecycle = this.platformLifecycle.subscribe((ev) => {
       if (this.destroyed || !isValid(this.node, true) || this.controller.isDestroyed()) return;
       if (ev === 'HIDE') {
+        this.cancelActiveConfirmGesture('PLATFORM_HIDE');
         void this.controller.handlePlatformHide();
       } else if (ev === 'SHOW') {
         void this.controller.handlePlatformShow();
@@ -456,22 +569,67 @@ export class FormalShellView {
       this.platformLifecycle.dispose();
     });
 
-    // R1-10: Automatically refresh layout & safe-area placement when viewport resizes or rotates.
+    // R1-10 & R2-02: Refresh layout on resize/rotation and cancel active gestures on Web window blur / canvas leave / pointercancel.
     this.boundOnViewportResize = () => {
       if (this.destroyed || !isValid(this.node, true)) return;
+      this.cancelActiveConfirmGesture('VIEWPORT_RESIZED');
       const metrics = readLiveCssViewport();
       const platformSafe = readPlatformSafeInsets(metrics.visibleWidth, metrics.visibleHeight);
       this.applyViewport(metrics, platformSafe);
     };
+    const onWebWindowBlur = () => {
+      this.cancelActiveConfirmGesture('WINDOW_BLUR');
+    };
+    const onWebPointerCancel = () => {
+      this.cancelActiveConfirmGesture('POINTER_CANCEL');
+    };
+    const onWebCanvasLeave = () => {
+      this.cancelActiveConfirmGesture('CANVAS_LEAVE');
+    };
+    const onWebCanvasTouchStart = () => {
+      this.domTouchActive = true;
+      this.domTouchHandledByCocos = false;
+      this.domTouchInvalidated = false;
+      this.suppressNextCompatMouse = false;
+    };
+    const onWebCanvasTouchEnd = () => {
+      if (this.domTouchActive && this.domTouchInvalidated && !this.domTouchHandledByCocos) {
+        this.suppressNextCompatMouse = true;
+      }
+      this.domTouchActive = false;
+      this.domTouchHandledByCocos = false;
+      this.domTouchInvalidated = false;
+    };
+    const onWebCanvasTouchCancel = () => {
+      this.cancelActiveConfirmGesture('DOM_TOUCH_CANCEL');
+      this.domTouchActive = false;
+      this.domTouchHandledByCocos = false;
+      this.domTouchInvalidated = false;
+    };
     view.on('canvas-resize', this.boundOnViewportResize);
-    const gWin = globalThis as unknown as {
+    const gDom = globalThis as unknown as {
       window?: {
         addEventListener?: (type: string, cb: () => void) => void;
         removeEventListener?: (type: string, cb: () => void) => void;
       };
+      document?: {
+        getElementById?: (id: string) => {
+          addEventListener?: (type: string, cb: () => void) => void;
+          removeEventListener?: (type: string, cb: () => void) => void;
+        } | null;
+      };
     };
-    if (gWin.window && typeof gWin.window.addEventListener === 'function') {
-      gWin.window.addEventListener('resize', this.boundOnViewportResize);
+    const gameCanvasEl = gDom.document?.getElementById?.('GameCanvas') ?? null;
+    if (gDom.window && typeof gDom.window.addEventListener === 'function') {
+      gDom.window.addEventListener('resize', this.boundOnViewportResize);
+      gDom.window.addEventListener('blur', onWebWindowBlur);
+      gDom.window.addEventListener('pointercancel', onWebPointerCancel);
+    }
+    if (gameCanvasEl && typeof gameCanvasEl.addEventListener === 'function') {
+      gameCanvasEl.addEventListener('mouseleave', onWebCanvasLeave);
+      gameCanvasEl.addEventListener('touchstart', onWebCanvasTouchStart);
+      gameCanvasEl.addEventListener('touchend', onWebCanvasTouchEnd);
+      gameCanvasEl.addEventListener('touchcancel', onWebCanvasTouchCancel);
     }
     this.unsubscribers.push(() => {
       try {
@@ -479,8 +637,16 @@ export class FormalShellView {
       } catch {
         // Ignore view listener teardown fault.
       }
-      if (gWin.window && typeof gWin.window.removeEventListener === 'function') {
-        gWin.window.removeEventListener('resize', this.boundOnViewportResize);
+      if (gDom.window && typeof gDom.window.removeEventListener === 'function') {
+        gDom.window.removeEventListener('resize', this.boundOnViewportResize);
+        gDom.window.removeEventListener('blur', onWebWindowBlur);
+        gDom.window.removeEventListener('pointercancel', onWebPointerCancel);
+      }
+      if (gameCanvasEl && typeof gameCanvasEl.removeEventListener === 'function') {
+        gameCanvasEl.removeEventListener('mouseleave', onWebCanvasLeave);
+        gameCanvasEl.removeEventListener('touchstart', onWebCanvasTouchStart);
+        gameCanvasEl.removeEventListener('touchend', onWebCanvasTouchEnd);
+        gameCanvasEl.removeEventListener('touchcancel', onWebCanvasTouchCancel);
       }
     });
 
@@ -554,8 +720,12 @@ export class FormalShellView {
   dispose(): void {
     if (this.destroyed) return;
     this.destroyed = true;
-    this.armedCorruptConfirmation = null;
-    this.armedCorruptPreviewKey = null;
+    this.cancelActiveConfirmGesture('VIEW_DISPOSED');
+    this.activeConfirmGesture = null;
+    this.domTouchActive = false;
+    this.domTouchHandledByCocos = false;
+    this.domTouchInvalidated = false;
+    this.suppressNextCompatMouse = false;
     this.gestureDriftNotice = null;
     const list = this.unsubscribers.splice(0, this.unsubscribers.length);
     for (const unsub of list) {
@@ -567,30 +737,210 @@ export class FormalShellView {
     }
   }
 
-  private armCorruptConfirmationOnPress(): void {
-    if (this.destroyed || !isValid(this.node, true) || !this.btnConfirmCorrupt.button.interactable) {
-      this.armedCorruptConfirmation = null;
-      this.armedCorruptPreviewKey = null;
+  private isPointInsideConfirmButton(location: Vec2 | null | undefined, windowId?: number): boolean {
+    if (this.destroyed || !isValid(this.node, true) || !isValid(this.btnConfirmCorrupt.node, true)) {
+      return false;
+    }
+    if (!location) return false;
+    const tf = this.btnConfirmCorrupt.node.getComponent(UITransform);
+    if (!tf) return false;
+    return tf.hitTest(location, windowId);
+  }
+
+  private cancelActiveConfirmGesture(reason: string): void {
+    if (this.domTouchActive) {
+      this.domTouchInvalidated = true;
+    }
+    const gesture = this.activeConfirmGesture;
+    if (!gesture) return;
+    if (gesture.status === 'ARMED') {
+      gesture.status = 'CANCELLED';
+      gesture.cancelReason = reason;
+      gesture.confirmation = null;
+    } else if (gesture.confirmation !== null) {
+      gesture.confirmation = null;
+    }
+  }
+
+  private handleConfirmTouchStart(event: EventTouch): void {
+    if (this.suppressNextCompatMouse) {
       return;
     }
+    if (this.destroyed || !isValid(this.node, true) || !this.btnConfirmCorrupt.button.interactable) {
+      this.cancelActiveConfirmGesture('GATE_DISABLED');
+      return;
+    }
+    const touch = event.touch;
+    if (touch && !this.isPointInsideConfirmButton(touch.getLocation(), event.windowId)) {
+      return;
+    }
+    if (this.domTouchActive) {
+      this.domTouchHandledByCocos = true;
+    }
+    const incomingTouchId = touch ? touch.getID() : null;
+    const existing = this.activeConfirmGesture;
+    if (existing !== null) {
+      // Paired simulated touch-start after mouse-down for the same physical press: never re-arm or resurrect.
+      if (!existing.sawTouchStart) {
+        existing.sawTouchStart = true;
+        if (existing.touchId === null) {
+          existing.touchId = incomingTouchId;
+        }
+        return;
+      }
+      // Second simultaneous touch finger while primary touch is active: cancel and refuse hijack.
+      if (
+        existing.source === 'TOUCH' &&
+        existing.touchId !== null &&
+        incomingTouchId !== null &&
+        incomingTouchId !== existing.touchId
+      ) {
+        this.cancelActiveConfirmGesture('MULTI_TOUCH_CONFLICT');
+        return;
+      }
+    }
+
     const s = this.controller.getState();
     const p = s.corruptMarkerPreview;
-    if (!s.canConfirmCorruptMarker || !p || !p.canConfirmRecovery) {
-      this.armedCorruptConfirmation = null;
-      this.armedCorruptPreviewKey = null;
+    const key = computeCorruptPreviewKey(p);
+    if (!s.canConfirmCorruptMarker || !p || !p.canConfirmRecovery || !key) {
+      this.cancelActiveConfirmGesture('NO_CONFIRMABLE_PREVIEW');
       return;
     }
+
+    this.activeConfirmGesture = {
+      gestureId: ++this.nextGestureId,
+      viewInstanceId: this.viewInstanceId,
+      source: 'TOUCH',
+      touchId: incomingTouchId,
+      sawTouchStart: true,
+      sawMouseDown: false,
+      previewKey: key,
+      confirmation: p.confirmation,
+      status: 'ARMED',
+      cancelReason: null,
+    };
+    this.gestureDriftNotice = null;
+  }
+
+  private handleConfirmMouseDown(event: EventMouse): void {
+    if (event.getButton() !== EventMouse.BUTTON_LEFT) {
+      return;
+    }
+    if (this.suppressNextCompatMouse) {
+      return;
+    }
+    if (this.destroyed || !isValid(this.node, true) || !this.btnConfirmCorrupt.button.interactable) {
+      this.cancelActiveConfirmGesture('GATE_DISABLED');
+      return;
+    }
+    if (!this.isPointInsideConfirmButton(event.getLocation(), event.windowId)) {
+      return;
+    }
+
+    const existing = this.activeConfirmGesture;
+    if (existing !== null) {
+      // In Cocos Web, mouse-down fires immediately after simulated touch-start for the same physical press.
+      // Never re-arm or resurrect a cancelled gesture via the paired mouse-down compatibility event.
+      if (!existing.sawMouseDown) {
+        existing.sawMouseDown = true;
+        return;
+      }
+    }
+
+    const s = this.controller.getState();
+    const p = s.corruptMarkerPreview;
     const key = computeCorruptPreviewKey(p);
-    // Keep the exact preview reviewed at press start (idempotent across TOUCH_START + MOUSE_DOWN).
-    if (this.armedCorruptPreviewKey === null) {
-      this.armedCorruptConfirmation = p.confirmation;
-      this.armedCorruptPreviewKey = key;
-      this.gestureDriftNotice = null;
+    if (!s.canConfirmCorruptMarker || !p || !p.canConfirmRecovery || !key) {
+      this.cancelActiveConfirmGesture('NO_CONFIRMABLE_PREVIEW');
+      return;
+    }
+
+    this.activeConfirmGesture = {
+      gestureId: ++this.nextGestureId,
+      viewInstanceId: this.viewInstanceId,
+      source: 'MOUSE',
+      touchId: null,
+      sawTouchStart: false,
+      sawMouseDown: true,
+      previewKey: key,
+      confirmation: p.confirmation,
+      status: 'ARMED',
+      cancelReason: null,
+    };
+    this.gestureDriftNotice = null;
+  }
+
+  private handleConfirmTouchMove(event: EventTouch): void {
+    if (this.destroyed || !isValid(this.node, true)) return;
+    const gesture = this.activeConfirmGesture;
+    if (!gesture || gesture.status !== 'ARMED') return;
+    const touch = event.touch;
+    if (!touch) return;
+    if (gesture.touchId !== null && touch.getID() !== gesture.touchId) {
+      return;
+    }
+    if (!this.isPointInsideConfirmButton(touch.getLocation(), event.windowId)) {
+      this.cancelActiveConfirmGesture('TOUCH_MOVED_OUTSIDE');
+    }
+  }
+
+  private handleConfirmMouseMove(event: EventMouse): void {
+    if (this.destroyed || !isValid(this.node, true)) return;
+    const gesture = this.activeConfirmGesture;
+    if (!gesture || gesture.status !== 'ARMED') return;
+    if (!this.isPointInsideConfirmButton(event.getLocation(), event.windowId)) {
+      this.cancelActiveConfirmGesture('MOUSE_MOVED_OUTSIDE');
+    }
+  }
+
+  private handleConfirmTouchCancel(event: EventTouch): void {
+    const gesture = this.activeConfirmGesture;
+    if (!gesture) return;
+    const touchId = event.touch ? event.touch.getID() : null;
+    if (gesture.touchId !== null && touchId !== null && touchId !== gesture.touchId) {
+      return;
+    }
+    this.cancelActiveConfirmGesture('TOUCH_CANCEL');
+    this.activeConfirmGesture = null;
+  }
+
+  private handleGlobalTouchEnd(event: EventTouch): void {
+    const gesture = this.activeConfirmGesture;
+    if (!gesture) return;
+    const touchId = event.touch ? event.touch.getID() : null;
+    if (gesture.touchId !== null && touchId !== null && touchId !== gesture.touchId) {
+      return;
+    }
+    // Runs after Node/Button CLICK (priority 1 -> 0); clean up any unconsumed or cancelled gesture.
+    this.cancelActiveConfirmGesture('TOUCH_END_WITHOUT_CLICK');
+    this.activeConfirmGesture = null;
+  }
+
+  private handleGlobalMouseUp(event: EventMouse): void {
+    if (this.suppressNextCompatMouse) {
+      this.suppressNextCompatMouse = false;
+    }
+    const gesture = this.activeConfirmGesture;
+    if (!gesture) return;
+    if (event.getButton() !== EventMouse.BUTTON_LEFT && event.getButton() !== EventMouse.BUTTON_MISSING) {
+      return;
+    }
+    if (gesture.sawMouseDown || gesture.source === 'MOUSE') {
+      this.cancelActiveConfirmGesture('MOUSE_UP_WITHOUT_CLICK');
+      this.activeConfirmGesture = null;
     }
   }
 
   private handleConfirmCorruptClick(): void {
+    const gesture = this.activeConfirmGesture;
+    this.activeConfirmGesture = null;
+
     if (this.destroyed || !isValid(this.node, true) || !this.btnConfirmCorrupt.button.interactable) {
+      if (gesture) {
+        gesture.status = 'CANCELLED';
+        gesture.confirmation = null;
+      }
       return;
     }
     const s = this.controller.getState();
@@ -598,22 +948,27 @@ export class FormalShellView {
     const currentKey = computeCorruptPreviewKey(p);
 
     if (
+      !gesture ||
+      gesture.status !== 'ARMED' ||
+      gesture.viewInstanceId !== this.viewInstanceId ||
+      !gesture.confirmation ||
       !s.canConfirmCorruptMarker ||
       !p ||
       !p.canConfirmRecovery ||
-      !this.armedCorruptConfirmation ||
-      this.armedCorruptPreviewKey !== currentKey
+      gesture.previewKey !== currentKey
     ) {
-      // Press target drifted or was never armed on this exact preview -> send zero recoverSave requests.
-      this.armedCorruptConfirmation = null;
-      this.armedCorruptPreviewKey = null;
+      // Press gesture was cancelled (moved out, touch-cancelled, drifted, hidden, remounted) or never armed -> send 0 requests.
+      if (gesture) {
+        gesture.status = 'CANCELLED';
+        gesture.confirmation = null;
+      }
       this.render(s);
       return;
     }
 
-    const boundConfirmation = this.armedCorruptConfirmation;
-    this.armedCorruptConfirmation = null;
-    this.armedCorruptPreviewKey = null;
+    const boundConfirmation = gesture.confirmation;
+    gesture.status = 'CONSUMED';
+    gesture.confirmation = null;
     this.gestureDriftNotice = null;
     void this.controller.confirmCorruptMarkerRecovery(boundConfirmation);
   }
