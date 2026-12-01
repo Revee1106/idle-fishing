@@ -32,6 +32,19 @@ test('ratio reports NUMERIC_LIMIT for a non-representable numerator and rejects 
   expectFault(() => ratio('10', Number.NaN, 1), 'INVALID_ARGUMENT');
 });
 
+test('A-F01 ratio avoids intermediate multiplication overflow and forged zero', () => {
+  // K*D overflows to Infinity in the naive form; the correct value is ~1/3.
+  approx(ratio('1' + '0'.repeat(308), 1e308, 2), 1 / 3);
+  // Intermediate product underflow (K*D -> 0) must give ~1, not an error.
+  const nearOne = ratio('1', 1e-300, 1e-300);
+  assert.ok(nearOne > 0.999999 && nearOne <= 1, `nearOne=${nearOne}`);
+  // A representable extremely small ratio is returned, not collapsed to 0.
+  const tiny = ratio('1', 1e155, 1e155);
+  assert.ok(tiny > 0 && tiny < 1e-300, `tiny=${tiny}`);
+  // A genuinely unrepresentable (underflowed) ratio is NUMERIC_LIMIT, not a false 0.
+  expectFault(() => ratio('1', 1.7e308, 1.7e308), 'NUMERIC_LIMIT');
+});
+
 test('lerpCurve clamps endpoints and interpolates linearly', () => {
   const curve: Piecewise = { points: [{ x: 0, y: 10 }, { x: 100, y: 20 }] };
   assert.equal(lerpCurve(curve, -5), 10);
@@ -47,6 +60,16 @@ test('lerpCurve rejects empty, duplicate-x, descending, non-finite input', () =>
   expectFault(() => lerpCurve({ points: [{ x: 10, y: 1 }, { x: 0, y: 2 }] }, 0), 'INVALID_ARGUMENT');
   expectFault(() => lerpCurve({ points: [{ x: Number.NaN, y: 1 }] }, 0), 'INVALID_ARGUMENT');
   expectFault(() => lerpCurve({ points: [{ x: 0, y: 1 }] }, Number.POSITIVE_INFINITY), 'INVALID_ARGUMENT');
+});
+
+test('A-F03 lerpCurve interpolates correctly when the x-span overflows', () => {
+  const curve: Piecewise = { points: [{ x: -Number.MAX_VALUE, y: 0 }, { x: Number.MAX_VALUE, y: 1 }] };
+  approx(lerpCurve(curve, 0), 0.5);
+  approx(lerpCurve(curve, -Number.MAX_VALUE / 2), 0.25);
+  approx(lerpCurve(curve, Number.MAX_VALUE / 2), 0.75);
+  // Out-of-range endpoints still clamp to the endpoint y values.
+  assert.equal(lerpCurve(curve, -Number.MAX_VALUE), 0);
+  assert.equal(lerpCurve(curve, Number.MAX_VALUE), 1);
 });
 
 test('clamp bounds and validates but never revives a zero prohibition', () => {
@@ -126,6 +149,27 @@ test('weightDraw: extremely large finite weights do not overflow', () => {
     { id: 'y', weight: Number.MAX_VALUE, value: 'y' },
   ];
   assert.equal(weightDraw(equal, 0.5)?.id, 'y');
+});
+
+test('A-F02 weightDraw U=0 selects the first positive-weight item despite subnormal underflow', () => {
+  const items = [
+    { id: 'a', weight: Number.MIN_VALUE, value: 'a' },
+    { id: 'b', weight: Number.MAX_VALUE, value: 'b' },
+  ];
+  assert.equal(weightDraw(items, 0)?.id, 'a');
+  assert.equal(weightDraw([...items].reverse(), 0)?.id, 'a'); // BY_ID stable order
+  // GIVEN order is honored for U=0 as well.
+  const given = [
+    { id: 'b', weight: Number.MIN_VALUE, value: 'b' },
+    { id: 'a', weight: Number.MAX_VALUE, value: 'a' },
+  ];
+  assert.equal(weightDraw(given, 0, 'GIVEN')?.id, 'b');
+  // A true zero weight is still never selected.
+  const withZero = [
+    { id: 'a', weight: 0, value: 'a' },
+    { id: 'b', weight: Number.MIN_VALUE, value: 'b' },
+  ];
+  assert.equal(weightDraw(withZero, 0)?.id, 'b');
 });
 
 test('weightDraw: BY_ID sorting is order-independent; GIVEN honors the supplied order', () => {

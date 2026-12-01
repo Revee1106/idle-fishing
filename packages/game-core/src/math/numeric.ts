@@ -11,10 +11,18 @@ import { invalidArgument, numericLimit } from '../faults.ts';
 import { natFromBigInt, natToBigInt } from './nat.ts';
 
 /**
- * ratio(A, K, D=1) = A / (A + K*D) computed as 1 / (1 + K*D/A) to avoid an
- * avoidable intermediate sum overflow. A=0 returns 0. A number that is not
- * finitely representable is reported as NUMERIC_LIMIT (current numeric gate);
- * it is never silently coerced to the maximum value.
+ * ratio(A, K, D=1) = A / (A + K*D). A=0 returns 0.
+ *
+ * The frozen form 1/(1 + K*D/A) is preserved algebraically, but K*D can overflow
+ * to Infinity and yield a forged 0. The result is therefore evaluated in the
+ * equivalent form (A/M) / (A/M + (K/M)*D) with M = max(A, K, D), where every
+ * intermediate stays finite: A/M and K/M are in (0,1] and (K/M)*D <= D, so no
+ * multiplication, denominator or division overflows. Intermediate underflow in
+ * (K/M)*D is harmless (it correctly makes the ratio approach 1).
+ *
+ * A numerator that is not finitely representable keeps the existing NUMERIC_LIMIT
+ * gate. A genuinely nonzero ratio that underflows below the representable double
+ * range is reported as NUMERIC_LIMIT instead of a false 0.
  */
 export function ratio(a: Nat, k: number, d: number = 1): number {
   if (!Number.isFinite(k) || k <= 0) throw invalidArgument(`ratio K must be finite positive: ${String(k)}`);
@@ -23,8 +31,17 @@ export function ratio(a: Nat, k: number, d: number = 1): number {
   if (numerator === 0n) return 0;
   const an = Number(a);
   if (!Number.isFinite(an)) throw numericLimit('ratio numerator is not finitely representable');
-  const value = 1 / (1 + (k * d) / an);
+
+  const m = Math.max(an, k, d);
+  const aScaled = an / m; // (0, 1]
+  const tScaled = (k / m) * d; // <= d, finite; avoids the K*D overflow
+  const denominator = aScaled + tScaled;
+  if (!Number.isFinite(denominator) || denominator <= 0) {
+    throw numericLimit('ratio intermediate is not finitely representable');
+  }
+  const value = aScaled / denominator; // [0, 1]
   if (!Number.isFinite(value)) throw numericLimit('ratio result is not finite');
+  if (value === 0) throw numericLimit('ratio result underflows the representable double range');
   return value;
 }
 
@@ -54,8 +71,26 @@ export function lerpCurve(curve: Readonly<Piecewise>, x: number): number {
     const a = points[i];
     const b = points[i + 1];
     if (x <= b.x) {
-      const t = (x - a.x) / (b.x - a.x);
-      const value = a.y + (b.y - a.y) * t;
+      const den = b.x - a.x;
+      const num = x - a.x;
+      let t: number;
+      if (Number.isFinite(den) && den > 0 && Number.isFinite(num)) {
+        t = num / den;
+      } else {
+        // b.x - a.x (or x - a.x) overflowed; rescale so the span stays finite.
+        const scale = Math.max(Math.abs(a.x), Math.abs(b.x), Math.abs(x));
+        const denScaled = b.x / scale - a.x / scale;
+        if (!(scale > 0) || !Number.isFinite(scale) || !(denScaled > 0) || !Number.isFinite(denScaled)) {
+          throw numericLimit('curve interpolation span is not representable');
+        }
+        t = (x / scale - a.x / scale) / denScaled;
+      }
+      if (!Number.isFinite(t)) throw numericLimit('curve interpolation fraction is not finite');
+      if (t < 0) t = 0;
+      else if (t > 1) t = 1;
+      const dy = b.y - a.y;
+      // Convex combination avoids a (b.y - a.y) overflow; both paths stay finite.
+      const value = Number.isFinite(dy) ? a.y + dy * t : a.y * (1 - t) + b.y * t;
       if (!Number.isFinite(value)) throw numericLimit('curve interpolation is not finite');
       return value;
     }

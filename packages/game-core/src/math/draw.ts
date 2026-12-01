@@ -54,6 +54,14 @@ export function weightDraw<T>(
 
   if (order === 'BY_ID') positives.sort((a, b) => compareId(a.id, b.id));
 
+  // U=0 must pick the first positive-weight candidate in the stable order.
+  // Dividing by the maximum weight can underflow a tiny (but strictly positive)
+  // weight such as Number.MIN_VALUE to 0, making the leading scaled cumulative sum
+  // 0 and wrongly skipping it. Returning positives[0] here matches the normal scan
+  // exactly whenever that weight stays positive, and only corrects the underflow
+  // case. Zero weights are already excluded from `positives`, so they never win.
+  if (u === 0) return positives[0];
+
   let maxWeight = 0;
   for (const item of positives) if (item.weight > maxWeight) maxWeight = item.weight;
   const scaled = positives.map((item) => item.weight / maxWeight);
