@@ -1,0 +1,28 @@
+✔ N01 pending command must not share seq (4.547ms)
+✔ N02 pending command must not share seq (0.3389ms)
+✔ N03 old successful reply must preserve newest read projection (0.8969ms)
+✔ N04 failure/new user intent reads fresh metadata without replay or asset delta (0.9621ms)
+✔ N05 fixed revision state matrix and independent persistence gates (1.9427ms)
+✔ N06 pending initialize should hold new business intent (0.4025ms)
+✔ N07 explicit old credential with no confirmable preview is blocked locally (0.6879ms)
+✔ N08 explicit credential in RUNNING/READY is blocked locally (0.8418ms)
+✔ N09 unchanged applicable preview, repeated click, drift response, no automatic reconfirm (1.5296ms)
+✔ N10 explicit stale credential after refreshed preview is rejected before send (0.7939ms)
+✔ N11 new game single flight, forbidden states and successful projection (1.364ms)
+✔ N12 retryable new game refusal in DELETED restores rendered entry state (0.3549ms)
+✔ N13 pending new game holds commands across pre-reply publication (0.3775ms)
+✔ N14 lifecycle cleanup across command, initialize, new game and recovery (0.9673ms)
+✔ N15 notices, repeated report reads, listener isolation and unsubscribe (1.2219ms)
+✔ N16 unbound production shell / invalid Mock opt-in (0.6801ms)
+✔ N17 disposed page context stays disposed after navigating back to same page ID (0.96ms)
+✔ N18 current command metadata is BACKGROUND while delivery to UI is pending (0.2741ms)
+✔ N19 current ReadApi has left DELETED before next UI notification (0.275ms)
+✔ N20 incompatible freeze reason does not authorize corrupt confirmation (0.2777ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.946

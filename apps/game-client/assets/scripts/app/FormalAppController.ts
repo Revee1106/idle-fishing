@@ -285,12 +285,33 @@ function resolveActiveReconfirmationKey(
   return computeCorruptPreviewKey(livePreview);
 }
 
+function sameReadyIdentity(a: PersistenceView, b: PersistenceView): boolean {
+  if (a.status !== 'READY' || b.status !== 'READY') return false;
+  return a.identity.generation === b.identity.generation && a.identity.epoch === b.identity.epoch;
+}
+
 type OperationKind = 'INIT' | 'COMMAND' | 'RECOVERY' | 'NEW_GAME';
 
 interface ActiveOperationOwner {
   readonly token: number;
   readonly kind: OperationKind;
 }
+
+type LiveCoreSnapshot =
+  | {
+      readonly ok: true;
+      readonly meta: { readonly revision: Nat; readonly nextSeq: Nat; readonly runState: RunState };
+      readonly persistence: PersistenceView;
+      readonly errorMessage?: undefined;
+    }
+  | {
+      readonly ok: false;
+      readonly meta?: undefined;
+      readonly persistence?: undefined;
+      readonly errorMessage: string;
+    };
+
+const MAX_LIVE_READ_ATTEMPTS = 2;
 
 interface SyncOverrides {
   readonly overrideRunState?: RunState;
@@ -471,6 +492,7 @@ export class FormalAppController {
   }
 
   async initialize(): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> {
+    type InitReply = Result<{ state: RunState; revision: Nat; reportIds: Id[] }>;
     if (this.destroyed) {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
     }
@@ -499,40 +521,33 @@ export class FormalAppController {
     }
 
     const opToken = this.acquireOperation('INIT');
+    let resolveShared!: (value: InitReply) => void;
+    const sharedPromise = new Promise<InitReply>((resolve) => {
+      resolveShared = resolve;
+    });
+    // R3-03 / Z06: Register shared pending promise BEFORE publishing INIT start so sync subscriber re-entry shares it.
+    this.activeInitPromise = { token: opToken, promise: sharedPromise };
+
     this.publishOperationStarted('INIT');
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
-      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+      const cancelled: InitReply = {
+        ok: false,
+        error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false },
+      };
+      resolveShared(cancelled);
+      return sharedPromise;
     }
 
     const appRef = this.app;
-    const runInit = async (): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> => {
+    void (async () => {
+      let finalResult: InitReply;
+      let isException = false;
       try {
-        const res = await appRef.initialize();
-        if (this.destroyed || !this.isOperationOwner(opToken)) {
-          this.releaseOperation(opToken);
-          return this.destroyed
-            ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
-            : res;
-        }
-        // Release ownership BEFORE publishing state so synchronous re-entry inside subscribers acquires a fresh token.
-        this.releaseOperation(opToken);
-        if (res.ok === true) {
-          this.syncFromReadApi({
-            overrideRunState: res.data.state,
-            lastError: null,
-            initialized: true,
-          });
-        } else if ('error' in res) {
-          this.syncFromReadApi({
-            lastError: res.error,
-            initialized: true,
-          });
-        }
-        return res;
+        finalResult = await appRef.initialize();
       } catch (err) {
-        const wasOwner = this.releaseOperation(opToken);
-        const fail: Result<{ state: RunState; revision: Nat; reportIds: Id[] }> = {
+        isException = true;
+        finalResult = {
           ok: false,
           error: {
             code: 'NOT_RUNNING',
@@ -540,20 +555,36 @@ export class FormalAppController {
             retryable: true,
           },
         };
-        if (!this.destroyed && wasOwner) {
-          this.syncFromReadApi({ lastError: fail.error });
-        }
-        return fail;
-      } finally {
-        this.releaseOperation(opToken);
       }
-    };
 
-    const promise = runInit();
-    if (this.isOperationOwner(opToken)) {
-      this.activeInitPromise = { token: opToken, promise };
-    }
-    return promise;
+      if (this.destroyed) {
+        this.releaseOperation(opToken);
+        resolveShared({ ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } });
+        return;
+      }
+      if (!this.isOperationOwner(opToken)) {
+        this.releaseOperation(opToken);
+        resolveShared(finalResult);
+        return;
+      }
+
+      this.settleOperationAndPublish(opToken, () => {
+        if (finalResult.ok === true) {
+          return {
+            overrideRunState: finalResult.data.state,
+            lastError: null,
+            initialized: true,
+          };
+        }
+        return {
+          lastError: finalResult.error,
+          initialized: isException ? undefined : true,
+        };
+      });
+      resolveShared(finalResult);
+    })();
+
+    return sharedPromise;
   }
 
   async dispatchCommand(command: Command): Promise<Result<CommandReply>> {
@@ -576,9 +607,23 @@ export class FormalAppController {
       };
     }
 
-    // Always re-verify LIVE ReadApi metadata & persistence immediately before dispatch (R1-04, N18, CMD-T20).
-    const liveMeta = this.app.read.commandMetadata();
-    const livePersistence = this.app.read.persistence();
+    // Phase 1: Pre-publish live ReadApi verification.
+    const initialSnap = this.readLiveCoreSnapshot();
+    if (!initialSnap.ok) {
+      const blocked: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code: 'NOT_RUNNING',
+          detail: `COMMAND_READ_UNAVAILABLE:${initialSnap.errorMessage}`,
+          retryable: true,
+        },
+      };
+      this.publishDegradedProjection({ lastError: blocked.error }, initialSnap.errorMessage);
+      return blocked;
+    }
+
+    const liveMeta = initialSnap.meta;
+    const livePersistence = initialSnap.persistence;
     if (liveMeta.runState !== 'RUNNING' || livePersistence.status !== 'READY') {
       const blocked: Result<CommandReply> = {
         ok: false,
@@ -588,7 +633,7 @@ export class FormalAppController {
           retryable: false,
         },
       };
-      this.syncFromReadApi({
+      this.publishProjectionFromSnapshot(initialSnap, {
         lastError: blocked.error,
         lastCommand: {
           seq: liveMeta.nextSeq,
@@ -609,30 +654,111 @@ export class FormalAppController {
       command,
     };
 
+    // Phase 2: Acquire ownership & publish start notification.
     const opToken = this.acquireOperation('COMMAND');
     this.lastCommandOwnerToken = opToken;
     this.publishOperationStarted('COMMAND');
+
+    // Phase 3 (R3-01 / Z02): Re-verify ownership, live RunState/Persistence, seq/revision & identity AFTER sync publish.
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
     }
 
-    try {
-      const res = await this.app.dispatch(envelope);
-      if (this.destroyed || !this.isOperationOwner(opToken)) {
-        this.releaseOperation(opToken);
-        return this.destroyed
-          ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
-          : res;
-      }
+    const postSnap = this.readLiveCoreSnapshot(undefined, 1);
+    if (!postSnap.ok) {
+      const blocked: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code: 'NOT_RUNNING',
+          detail: `COMMAND_POST_PUBLISH_READ_FAILED:${postSnap.errorMessage}`,
+          retryable: true,
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({ lastError: blocked.error }));
+      return blocked;
+    }
 
-      const isLatestOp = opToken === this.lastCommandOwnerToken;
-      if (res.ok === true) {
-        const commandNotices = this.convertCommandReplyNotices(res.data);
-        // R2-01: Release ONLY this operation's token immediately before publishing completion state.
+    const stateValid =
+      postSnap.meta.runState === 'RUNNING' &&
+      postSnap.persistence.status === 'READY' &&
+      sameReadyIdentity(livePersistence, postSnap.persistence);
+    const metaMatches =
+      postSnap.meta.nextSeq === envelope.seq && postSnap.meta.revision === envelope.expectedRevision;
+    if (!stateValid || !metaMatches) {
+      const code: ErrorCode = !stateValid ? 'NOT_RUNNING' : 'STALE_REVISION';
+      const detail = !stateValid
+        ? `COMMAND_GATE_CHANGED_DURING_PUBLISH:${postSnap.meta.runState}:${postSnap.persistence.status}`
+        : `COMMAND_METADATA_CHANGED_DURING_PUBLISH:${envelope.seq}/${envelope.expectedRevision}->${postSnap.meta.nextSeq}/${postSnap.meta.revision}`;
+      const cancelled: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code,
+          detail,
+          retryable: code === 'STALE_REVISION',
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({
+        lastError: cancelled.error,
+        lastCommand:
+          opToken === this.lastCommandOwnerToken
+            ? {
+                seq: envelope.seq,
+                expectedRevision: envelope.expectedRevision,
+                commandType: command.type,
+                ok: false,
+                errorCode: cancelled.error.code,
+                errorDetail: cancelled.error.detail,
+                retryable: cancelled.error.retryable,
+              }
+            : undefined,
+      }));
+      return cancelled;
+    }
+
+    // Zero synchronous notifications between final live verification above and app.dispatch below.
+    let res: Result<CommandReply>;
+    try {
+      res = await this.app.dispatch(envelope);
+    } catch (err) {
+      res = {
+        ok: false,
+        error: {
+          code: 'BUSY',
+          detail: `DISPATCH_EXCEPTION:${err instanceof Error ? err.message : String(err)}`,
+          retryable: true,
+        },
+      };
+    } finally {
+      // Safety net only; normal settlement below releases opToken BEFORE notifying subscribers.
+      if (this.destroyed) {
         this.releaseOperation(opToken);
-        // R1-03: Never override live ReadApi revision with res.data.revision so newer projections cannot regress.
-        this.syncFromReadApi({
+      }
+    }
+
+    if (this.destroyed) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return res;
+    }
+
+    // Phase 4 (R3-02 / Z03): Preserve real receipt; separate ReadApi projection reads from API outcome.
+    const isLatestOp = opToken === this.lastCommandOwnerToken;
+    let commandNotices: ShellNoticeEntry[] = [];
+    if (res.ok === true) {
+      try {
+        commandNotices = this.convertCommandReplyNotices(res.data);
+      } catch {
+        commandNotices = [];
+      }
+    }
+
+    this.settleOperationAndPublish(opToken, () => {
+      if (res.ok === true) {
+        return {
           lastError: null,
           appendedNotices: commandNotices,
           lastCommand: isLatestOp
@@ -644,60 +770,24 @@ export class FormalAppController {
                 reply: res.data,
               }
             : undefined,
-        });
-      } else if ('error' in res) {
-        this.releaseOperation(opToken);
-        // On STALE_REVISION / BUSY / SAVE_UNCERTAIN / etc., refresh ReadApi projection cleanly without optimistic asset mutation.
-        this.syncFromReadApi({
-          lastError: res.error,
-          lastCommand: isLatestOp
-            ? {
-                seq: envelope.seq,
-                expectedRevision: envelope.expectedRevision,
-                commandType: command.type,
-                ok: false,
-                errorCode: res.error.code,
-                errorDetail: res.error.detail,
-                retryable: res.error.retryable,
-              }
-            : undefined,
-        });
-      } else {
-        this.releaseOperation(opToken);
+        };
       }
-      return res;
-    } catch (err) {
-      const wasOwner = this.releaseOperation(opToken);
-      const failed: Result<CommandReply> = {
-        ok: false,
-        error: {
-          code: 'BUSY',
-          detail: `DISPATCH_EXCEPTION:${err instanceof Error ? err.message : String(err)}`,
-          retryable: true,
-        },
+      return {
+        lastError: res.error,
+        lastCommand: isLatestOp
+          ? {
+              seq: envelope.seq,
+              expectedRevision: envelope.expectedRevision,
+              commandType: command.type,
+              ok: false,
+              errorCode: res.error.code,
+              errorDetail: res.error.detail,
+              retryable: res.error.retryable,
+            }
+          : undefined,
       };
-      if (!this.destroyed && wasOwner) {
-        this.syncFromReadApi({
-          lastError: failed.error,
-          lastCommand:
-            opToken === this.lastCommandOwnerToken
-              ? {
-                  seq: envelope.seq,
-                  expectedRevision: envelope.expectedRevision,
-                  commandType: command.type,
-                  ok: false,
-                  errorCode: failed.error.code,
-                  errorDetail: failed.error.detail,
-                  retryable: failed.error.retryable,
-                }
-              : undefined,
-        });
-      }
-      return failed;
-    } finally {
-      // Only releases if opToken is STILL the active owner; never clobbers a successor operation started during notification.
-      this.releaseOperation(opToken);
-    }
+    });
+    return res;
   }
 
   async recoverStandard(): Promise<RecoveryResult> {
@@ -711,10 +801,15 @@ export class FormalAppController {
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
     }
 
-    // R2-03 / R1-05: Always re-verify LIVE ReadApi persistence & exact standard-recovery eligibility before sending.
-    const livePersistence = this.app.read.persistence();
+    // Phase 1: Pre-publish live ReadApi verification.
+    const initialSnap = this.readLiveCoreSnapshot();
+    if (!initialSnap.ok) {
+      this.publishDegradedProjection({}, initialSnap.errorMessage);
+      return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    }
+    const livePersistence = initialSnap.persistence;
     if (!isStandardRecoveryEligible(livePersistence)) {
-      this.syncFromReadApi();
+      this.publishProjectionFromSnapshot(initialSnap, {});
       if (livePersistence.status === 'FROZEN' && livePersistence.reason === 'TX_STATE_CORRUPT') {
         return {
           outcome: 'FAILED',
@@ -725,27 +820,57 @@ export class FormalAppController {
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
     }
 
+    // Phase 2: Acquire ownership & publish start notification.
     const opToken = this.acquireOperation('RECOVERY');
     this.publishOperationStarted('RECOVERY');
+
+    // Phase 3 (R3-01 / Z01): Re-verify live persistence eligibility AFTER sync publish before calling recoverSave.
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
       return { outcome: 'CANCELLED_DESTROYED', mutationStarted: false };
     }
 
+    const postSnap = this.readLiveCoreSnapshot(undefined, 1);
+    if (!postSnap.ok) {
+      this.settleOperationAndPublish(opToken, () => ({}));
+      return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    }
+    if (!isStandardRecoveryEligible(postSnap.persistence)) {
+      const postPersistence = postSnap.persistence;
+      const cancelled: RecoveryResult =
+        postPersistence.status === 'FROZEN' && postPersistence.reason === 'TX_STATE_CORRUPT'
+          ? {
+              outcome: 'FAILED',
+              reason: 'TX_STATE_CORRUPT',
+              corruptMarkerPreview: postPersistence.corruptMarkerPreview,
+            }
+          : { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
+      this.settleOperationAndPublish(opToken, () => ({}));
+      return cancelled;
+    }
+
+    // Zero synchronous notifications between final live verification above and app.recoverSave below.
+    let result: RecoveryResult;
     try {
-      const result = await this.app.recoverSave({ mode: 'STANDARD' });
-      if (this.destroyed || !this.isOperationOwner(opToken)) {
+      result = await this.app.recoverSave({ mode: 'STANDARD' });
+    } catch {
+      result = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    } finally {
+      if (this.destroyed) {
         this.releaseOperation(opToken);
-        return result;
       }
+    }
 
-      // R2-04 / R1-13: Read live ReadApi BEFORE releasing ownership so any read fault enters catch while still owner.
-      const liveAfter = this.app.read.persistence();
-      const reconfirmKey = resolveActiveReconfirmationKey(liveAfter, result);
-      this.activeReconfirmationPreviewKey = reconfirmKey;
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
+      return result;
+    }
 
-      this.syncFromReadApi({
+    // Phase 4 (R3-02 / Z09 & R2-04): Single bounded snapshot read for both reconfirm evaluation and UI projection.
+    this.settleOperationAndPublish(opToken, (snap) => {
+      const reconfirmKey = snap.ok ? resolveActiveReconfirmationKey(snap.persistence, result) : null;
+      this.activeReconfirmationPreviewKey = reconfirmKey;
+      return {
         lastError: null,
         lastRecovery: {
           mode: 'STANDARD',
@@ -753,25 +878,9 @@ export class FormalAppController {
           reason: result.outcome === 'FAILED' ? result.reason : undefined,
           requiresReconfirmation: reconfirmKey !== null,
         },
-      });
-      return result;
-    } catch {
-      const wasOwner = this.releaseOperation(opToken);
-      const fail: RecoveryResult = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
-      if (!this.destroyed && wasOwner) {
-        this.syncFromReadApi({
-          lastRecovery: {
-            mode: 'STANDARD',
-            outcome: 'FAILED',
-            reason: 'IO_UNAVAILABLE',
-            requiresReconfirmation: false,
-          },
-        });
-      }
-      return fail;
-    } finally {
-      this.releaseOperation(opToken);
-    }
+      };
+    });
+    return result;
   }
 
   async confirmCorruptMarkerRecovery(
@@ -787,15 +896,21 @@ export class FormalAppController {
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
     }
 
-    // R1-02 (N07, N08, N10, N20): Always verify LIVE ReadApi state & full confirmation binding before sending.
-    const livePersistence = this.app.read.persistence();
+    // Phase 1: Pre-publish live ReadApi verification & full 7-field confirmation binding check.
+    const initialSnap = this.readLiveCoreSnapshot();
+    if (!initialSnap.ok) {
+      this.publishDegradedProjection({}, initialSnap.errorMessage);
+      return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    }
+
+    const livePersistence = initialSnap.persistence;
     if (livePersistence.status !== 'FROZEN' || livePersistence.reason !== 'TX_STATE_CORRUPT') {
       this.activeReconfirmationPreviewKey = null;
       const failRes: RecoveryResult = {
         outcome: 'FAILED',
         reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
       };
-      this.syncFromReadApi({
+      this.publishProjectionFromSnapshot(initialSnap, {
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
           outcome: 'FAILED',
@@ -814,7 +929,7 @@ export class FormalAppController {
         reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
         corruptMarkerPreview: livePreview ?? undefined,
       };
-      this.syncFromReadApi({
+      this.publishProjectionFromSnapshot(initialSnap, {
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
           outcome: 'FAILED',
@@ -835,7 +950,7 @@ export class FormalAppController {
         reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
         corruptMarkerPreview: livePreview,
       };
-      this.syncFromReadApi({
+      this.publishProjectionFromSnapshot(initialSnap, {
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
           outcome: 'FAILED',
@@ -854,7 +969,7 @@ export class FormalAppController {
         reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
         corruptMarkerPreview: livePreview,
       };
-      this.syncFromReadApi({
+      this.publishProjectionFromSnapshot(initialSnap, {
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
           outcome: 'FAILED',
@@ -865,30 +980,109 @@ export class FormalAppController {
       return driftRes;
     }
 
+    // Phase 2: Acquire ownership & publish start notification.
     const opToken = this.acquireOperation('RECOVERY');
     this.publishOperationStarted('RECOVERY');
+
+    // Phase 3 (R3-01 / Z08): Re-verify live persistence, confirmability & exact full preview/confirmation identity AFTER sync publish.
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
       return { outcome: 'CANCELLED_DESTROYED', mutationStarted: false };
     }
 
+    const postSnap = this.readLiveCoreSnapshot(undefined, 1);
+    if (!postSnap.ok) {
+      this.settleOperationAndPublish(opToken, () => ({
+        lastRecovery: {
+          mode: 'CONFIRM_CORRUPT_MARKER',
+          outcome: 'FAILED',
+          reason: 'IO_UNAVAILABLE',
+          requiresReconfirmation: false,
+        },
+      }));
+      return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    }
+
+    const postPersistence = postSnap.persistence;
+    const postPreview = extractActiveCorruptPreview(postPersistence);
+    const stillConfirmable =
+      postPersistence.status === 'FROZEN' &&
+      postPersistence.reason === 'TX_STATE_CORRUPT' &&
+      postPreview !== null &&
+      postPreview.canConfirmRecovery;
+    if (
+      !stillConfirmable ||
+      !postPreview ||
+      !postPreview.canConfirmRecovery ||
+      !previewsExactlyMatch(livePreview, postPreview) ||
+      !confirmationsMatch(candidate, postPreview.confirmation)
+    ) {
+      if (stillConfirmable && postPreview && postPreview.canConfirmRecovery) {
+        const driftRes: RecoveryResult = {
+          outcome: 'FAILED',
+          reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+          corruptMarkerPreview: postPreview,
+        };
+        this.settleOperationAndPublish(opToken, (snap) => {
+          const latestPreview = snap.ok ? extractActiveCorruptPreview(snap.persistence) : null;
+          const key =
+            latestPreview && latestPreview.canConfirmRecovery ? computeCorruptPreviewKey(latestPreview) : null;
+          this.activeReconfirmationPreviewKey = key;
+          return {
+            lastRecovery: {
+              mode: 'CONFIRM_CORRUPT_MARKER',
+              outcome: 'FAILED',
+              reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+              requiresReconfirmation: key !== null,
+            },
+          };
+        });
+        return driftRes;
+      }
+      const failRes: RecoveryResult = {
+        outcome: 'FAILED',
+        reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
+        corruptMarkerPreview: postPreview ?? undefined,
+      };
+      this.settleOperationAndPublish(opToken, () => {
+        this.activeReconfirmationPreviewKey = null;
+        return {
+          lastRecovery: {
+            mode: 'CONFIRM_CORRUPT_MARKER',
+            outcome: 'FAILED',
+            reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
+            requiresReconfirmation: false,
+          },
+        };
+      });
+      return failRes;
+    }
+
+    // Zero synchronous notifications between final live verification above and app.recoverSave below.
+    let result: RecoveryResult;
     try {
-      const result = await this.app.recoverSave({
+      result = await this.app.recoverSave({
         mode: 'CONFIRM_CORRUPT_MARKER',
         confirmation: candidate,
       });
-      if (this.destroyed || !this.isOperationOwner(opToken)) {
+    } catch {
+      result = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    } finally {
+      if (this.destroyed) {
         this.releaseOperation(opToken);
-        return result;
       }
+    }
 
-      // R2-04 / R1-13: Read live ReadApi BEFORE releasing ownership so any read fault enters catch while still owner.
-      const liveAfter = this.app.read.persistence();
-      const reconfirmKey = resolveActiveReconfirmationKey(liveAfter, result);
-      this.activeReconfirmationPreviewKey = reconfirmKey;
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
+      return result;
+    }
 
-      this.syncFromReadApi({
+    // Phase 4 (R3-02 & R2-04): Single bounded snapshot read for both reconfirm evaluation and UI projection.
+    this.settleOperationAndPublish(opToken, (snap) => {
+      const reconfirmKey = snap.ok ? resolveActiveReconfirmationKey(snap.persistence, result) : null;
+      this.activeReconfirmationPreviewKey = reconfirmKey;
+      return {
         lastError: null,
         lastRecovery: {
           mode: 'CONFIRM_CORRUPT_MARKER',
@@ -896,25 +1090,9 @@ export class FormalAppController {
           reason: result.outcome === 'FAILED' ? result.reason : undefined,
           requiresReconfirmation: reconfirmKey !== null,
         },
-      });
-      return result;
-    } catch {
-      const wasOwner = this.releaseOperation(opToken);
-      const fail: RecoveryResult = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
-      if (!this.destroyed && wasOwner) {
-        this.syncFromReadApi({
-          lastRecovery: {
-            mode: 'CONFIRM_CORRUPT_MARKER',
-            outcome: 'FAILED',
-            reason: 'IO_UNAVAILABLE',
-            requiresReconfirmation: false,
-          },
-        });
-      }
-      return fail;
-    } finally {
-      this.releaseOperation(opToken);
-    }
+      };
+    });
+    return result;
   }
 
   async startNewGame(): Promise<Result<StartNewGameReply>> {
@@ -931,9 +1109,23 @@ export class FormalAppController {
       return { ok: false, error: { code: 'BUSY', detail: 'SHELL_OPERATION_IN_FLIGHT', retryable: true } };
     }
 
-    // Strict P2-01 & R1-04 (N19) live precondition: ONLY live DELETED && DELETED may invoke startNewGame.
-    const liveMeta = this.app.read.commandMetadata();
-    const livePersistence = this.app.read.persistence();
+    // Phase 1: Pre-publish strict DELETED && DELETED verification.
+    const initialSnap = this.readLiveCoreSnapshot();
+    if (!initialSnap.ok) {
+      const blocked: Result<StartNewGameReply> = {
+        ok: false,
+        error: {
+          code: 'NOT_RUNNING',
+          detail: `START_NEW_GAME_READ_UNAVAILABLE:${initialSnap.errorMessage}`,
+          retryable: true,
+        },
+      };
+      this.publishDegradedProjection({ lastError: blocked.error }, initialSnap.errorMessage);
+      return blocked;
+    }
+
+    const liveMeta = initialSnap.meta;
+    const livePersistence = initialSnap.persistence;
     if (liveMeta.runState !== 'DELETED' || livePersistence.status !== 'DELETED') {
       const code: ErrorCode =
         livePersistence.status === 'FROZEN'
@@ -949,7 +1141,7 @@ export class FormalAppController {
           retryable: false,
         },
       };
-      this.syncFromReadApi({
+      this.publishProjectionFromSnapshot(initialSnap, {
         lastError: rejected.error,
         lastNewGame: {
           ok: false,
@@ -960,45 +1152,68 @@ export class FormalAppController {
       return rejected;
     }
 
+    // Phase 2: Acquire ownership & publish start notification.
     const opToken = this.acquireOperation('NEW_GAME');
     this.publishOperationStarted('NEW_GAME');
+
+    // Phase 3 (R3-01 / Z07): Re-verify live DELETED && DELETED AFTER sync publish before calling startNewGame.
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
     }
 
-    try {
-      const res = await this.app.startNewGame();
-      if (this.destroyed || !this.isOperationOwner(opToken)) {
-        this.releaseOperation(opToken);
-        return this.destroyed
-          ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
-          : res;
-      }
+    const postSnap = this.readLiveCoreSnapshot(undefined, 1);
+    if (!postSnap.ok) {
+      const blocked: Result<StartNewGameReply> = {
+        ok: false,
+        error: {
+          code: 'NOT_RUNNING',
+          detail: `START_NEW_GAME_POST_PUBLISH_READ_FAILED:${postSnap.errorMessage}`,
+          retryable: true,
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({
+        lastError: blocked.error,
+        lastNewGame: {
+          ok: false,
+          errorCode: blocked.error.code,
+          errorDetail: blocked.error.detail,
+        },
+      }));
+      return blocked;
+    }
+    if (postSnap.meta.runState !== 'DELETED' || postSnap.persistence.status !== 'DELETED') {
+      const code: ErrorCode =
+        postSnap.persistence.status === 'FROZEN'
+          ? 'SAVE_IO'
+          : postSnap.meta.runState === 'RUNNING' && postSnap.persistence.status === 'READY'
+            ? 'NO_CHANGE'
+            : 'NOT_RUNNING';
+      const rejected: Result<StartNewGameReply> = {
+        ok: false,
+        error: {
+          code,
+          detail: `START_NEW_GAME_FORBIDDEN_DURING_PUBLISH:${postSnap.meta.runState}:${postSnap.persistence.status}`,
+          retryable: false,
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({
+        lastError: rejected.error,
+        lastNewGame: {
+          ok: false,
+          errorCode: rejected.error.code,
+          errorDetail: rejected.error.detail,
+        },
+      }));
+      return rejected;
+    }
 
-      // R1-08 & R2-01: Release ONLY this operation's token BEFORE syncFromReadApi so retryable state & subscriber re-entry are atomic.
-      this.releaseOperation(opToken);
-      if (res.ok === true) {
-        this.activeReconfirmationPreviewKey = null;
-        this.syncFromReadApi({
-          overrideRunState: res.data.state,
-          lastError: null,
-          lastNewGame: { ok: true, reply: res.data },
-        });
-      } else if ('error' in res) {
-        this.syncFromReadApi({
-          lastError: res.error,
-          lastNewGame: {
-            ok: false,
-            errorCode: res.error.code,
-            errorDetail: res.error.detail,
-          },
-        });
-      }
-      return res;
+    // Zero synchronous notifications between final live verification above and app.startNewGame below.
+    let res: Result<StartNewGameReply>;
+    try {
+      res = await this.app.startNewGame();
     } catch (err) {
-      const wasOwner = this.releaseOperation(opToken);
-      const failed: Result<StartNewGameReply> = {
+      res = {
         ok: false,
         error: {
           code: 'BUSY',
@@ -1006,20 +1221,41 @@ export class FormalAppController {
           retryable: true,
         },
       };
-      if (!this.destroyed && wasOwner) {
-        this.syncFromReadApi({
-          lastError: failed.error,
-          lastNewGame: {
-            ok: false,
-            errorCode: failed.error.code,
-            errorDetail: failed.error.detail,
-          },
-        });
-      }
-      return failed;
     } finally {
-      this.releaseOperation(opToken);
+      if (this.destroyed) {
+        this.releaseOperation(opToken);
+      }
     }
+
+    if (this.destroyed) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return res;
+    }
+
+    // Phase 4 (R1-08, R2-01, R3-02): Release owned token atomically before publishing settled projection.
+    this.settleOperationAndPublish(opToken, () => {
+      if (res.ok === true) {
+        this.activeReconfirmationPreviewKey = null;
+        return {
+          overrideRunState: res.data.state,
+          lastError: null,
+          lastNewGame: { ok: true, reply: res.data },
+        };
+      }
+      return {
+        lastError: res.error,
+        lastNewGame: {
+          ok: false,
+          errorCode: res.error.code,
+          errorDetail: res.error.detail,
+        },
+      };
+    });
+    return res;
   }
 
   async handlePlatformHide(): Promise<Result<void>> {
@@ -1165,12 +1401,118 @@ export class FormalAppController {
     return out;
   }
 
+  private readLiveCoreSnapshot(
+    overridePersistence?: PersistenceView,
+    maxAttempts: number = MAX_LIVE_READ_ATTEMPTS
+  ): LiveCoreSnapshot {
+    if (!this.app) {
+      return { ok: false, errorMessage: 'REAL_APPLICATION_API_NOT_YET_BOUND' };
+    }
+    const attempts = Math.max(1, Math.min(maxAttempts, MAX_LIVE_READ_ATTEMPTS));
+    let lastErr: unknown = null;
+    for (let i = 0; i < attempts; i += 1) {
+      try {
+        const read = this.app.read;
+        const meta = read.commandMetadata();
+        const persistence = overridePersistence ?? read.persistence();
+        return { ok: true, meta, persistence };
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    return {
+      ok: false,
+      errorMessage: lastErr instanceof Error ? lastErr.message : String(lastErr),
+    };
+  }
+
+  private settleOperationAndPublish(
+    opToken: number,
+    buildOverrides: (snap: LiveCoreSnapshot) => SyncOverrides
+  ): void {
+    if (this.destroyed || !this.app || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return;
+    }
+    // 1. Perform bounded live ReadApi reads BEFORE releasing opToken so no concurrent op interleaves.
+    const snap = this.readLiveCoreSnapshot(undefined, MAX_LIVE_READ_ATTEMPTS);
+    let overrides: SyncOverrides;
+    try {
+      overrides = buildOverrides(snap);
+    } catch {
+      overrides = {};
+    }
+    // 2. Release ONLY this opToken BEFORE publishing so synchronous subscriber re-entry acquires a fresh token.
+    this.releaseOperation(opToken);
+    if (this.destroyed) return;
+    // 3. Publish settled projection (full live projection on read success, fail-closed unlocked degraded projection on persistent read fault).
+    if (snap.ok) {
+      this.publishProjectionFromSnapshot(snap, overrides);
+    } else {
+      this.publishDegradedProjection(overrides, snap.errorMessage);
+    }
+  }
+
   private syncFromReadApi(overrides: SyncOverrides = {}): void {
+    if (this.destroyed || !this.app) return;
+    const snap = this.readLiveCoreSnapshot(overrides.overridePersistence, MAX_LIVE_READ_ATTEMPTS);
+    if (snap.ok) {
+      this.publishProjectionFromSnapshot(snap, overrides);
+    } else {
+      this.publishDegradedProjection(overrides, snap.errorMessage);
+    }
+  }
+
+  private publishDegradedProjection(overrides: SyncOverrides, errorMessage: string): void {
+    if (this.destroyed) return;
+    const appended = overrides.appendedNotices ?? [];
+    const mergedNotices =
+      appended.length > 0 ? [...this.state.notices, ...appended].slice(-50) : this.state.notices;
+    let nextLastRecovery =
+      overrides.lastRecovery !== undefined ? overrides.lastRecovery : this.state.lastRecovery;
+    if (nextLastRecovery && nextLastRecovery.requiresReconfirmation) {
+      nextLastRecovery = {
+        ...nextLastRecovery,
+        requiresReconfirmation: false,
+      };
+    }
+    this.activeReconfirmationPreviewKey = null;
+
+    // R3-02: Persistent ReadApi failure NEVER retains finished operation locks, and NEVER enables writes from stale untrusted state.
+    this.updateState({
+      initialized: overrides.initialized ?? this.state.initialized,
+      canDispatchBusinessCommands: false,
+      canStartNewGame: false,
+      canConfirmCorruptMarker: false,
+      canRecoverStandard: false,
+      activeReconfirmationPrompt: null,
+      notices: mergedNotices,
+      updateCount: overrides.updateReasons ? this.state.updateCount + 1 : this.state.updateCount,
+      lastUpdateReasons: overrides.updateReasons ? [...overrides.updateReasons] : this.state.lastUpdateReasons,
+      lastError: {
+        code: 'NOT_RUNNING',
+        detail: `READ_PROJECTION_UNAVAILABLE:${errorMessage}`,
+        retryable: true,
+      },
+      lastCommand: overrides.lastCommand === undefined ? this.state.lastCommand : overrides.lastCommand,
+      lastRecovery: nextLastRecovery,
+      lastNewGame: overrides.lastNewGame === undefined ? this.state.lastNewGame : overrides.lastNewGame,
+      initInFlight: this.isInitInFlight(),
+      commandInFlight: this.isCommandInFlight(),
+      startNewGameInFlight: this.isStartNewGameInFlight(),
+      recoveryInFlight: this.isRecoveryInFlight(),
+    });
+  }
+
+  private publishProjectionFromSnapshot(
+    snap: Extract<LiveCoreSnapshot, { ok: true }>,
+    overrides: SyncOverrides = {}
+  ): void {
     if (this.destroyed || !this.app) return;
 
     const read = this.app.read;
-    const meta = read.commandMetadata();
-    const persistence = overrides.overridePersistence ?? read.persistence();
+    const meta = snap.meta;
+    const persistence = snap.persistence;
     const runState = overrides.overrideRunState ?? meta.runState;
     // R1-03: Always source revision from live ReadApi commandMetadata so projections stay atomic and support legal rev 0 new epochs.
     const revision = meta.revision;

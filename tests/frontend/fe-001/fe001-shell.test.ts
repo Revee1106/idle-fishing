@@ -1634,3 +1634,395 @@ describe('FE-001-REWORK-02 Targeted Invariants & Boundary Regression Suite (R2-0
     controller.destroy();
   });
 });
+
+describe('FE-001-REWORK-03 Unified Operation Lifecycle Regression Suite (R3-01..R3-03)', () => {
+  it('R3-01 / Z01, Z02, Z07, Z08: post-publish live re-verification cancels stale intents across all 4 entries and preserves valid single calls', async () => {
+    const frozenOf = (p: CorruptMarkerRecoveryPreview): PersistenceView => ({
+      status: 'FROZEN',
+      reason: 'TX_STATE_CORRUPT',
+      confirmedFloor: '2',
+      corruptMarkerPreview: p,
+    });
+
+    // 1. Z01: recoverStandard -> start notification flips IO_UNAVAILABLE to TX_STATE_CORRUPT -> 0 recoverSave calls.
+    {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+      f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+      let changed = false;
+      controller.subscribe((s) => {
+        if (s.recoveryInFlight && !changed) {
+          changed = true;
+          f.publish({ persistence: frozenOf(makeControlledPreview('b', '5')) });
+        }
+      });
+      const res = await controller.recoverStandard();
+      assert.equal(changed, true);
+      assert.equal(f.calls.length, 0);
+      assert.equal(res.outcome, 'FAILED');
+      if (res.outcome === 'FAILED') assert.equal(res.reason, 'TX_STATE_CORRUPT');
+      assert.equal(controller.getState().recoveryInFlight, false);
+      assert.equal(controller.getState().canRecoverStandard, false);
+      assert.equal(controller.getState().canConfirmCorruptMarker, true);
+      controller.destroy();
+    }
+
+    // 2. Z02 + seq/revision/identity change during publish -> 0 dispatch calls, no auto-rebind, no seq consumed.
+    {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+
+      // 2a. RUNNING -> BACKGROUND during publish
+      let step = 0;
+      const unsub = controller.subscribe((s) => {
+        if (s.commandInFlight && step === 0) {
+          step = 1;
+          f.publish({ runState: 'BACKGROUND' });
+        } else if (s.commandInFlight && step === 2) {
+          step = 3;
+          f.publish({ nextSeq: '5' }); // seq drifted during publish
+        } else if (s.commandInFlight && step === 4) {
+          step = 5;
+          f.publish({ revision: '11' }); // revision drifted during publish
+        } else if (s.commandInFlight && step === 6) {
+          step = 7;
+          f.publish({ persistence: { status: 'READY', identity: { generation: '2', epoch: 'new-epoch' }, revision: '1' } });
+        }
+      });
+
+      const rBg = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(rBg.ok, false);
+      assert.equal(f.calls.length, 0);
+
+      // 2b. seq changed during publish
+      f.publish({ runState: 'RUNNING', persistence: f.ready, revision: '10', nextSeq: '4' });
+      step = 2;
+      const rSeq = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(rSeq.ok, false);
+      if (!rSeq.ok) assert.equal(rSeq.error.code, 'STALE_REVISION');
+      assert.equal(f.calls.length, 0);
+
+      // 2c. revision changed during publish
+      step = 4;
+      const rRev = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(rRev.ok, false);
+      if (!rRev.ok) assert.equal(rRev.error.code, 'STALE_REVISION');
+      assert.equal(f.calls.length, 0);
+
+      // 2d. save identity changed during publish
+      step = 6;
+      const rId = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(rId.ok, false);
+      if (!rId.ok) assert.equal(rId.error.code, 'NOT_RUNNING');
+      assert.equal(f.calls.length, 0);
+
+      // 2e. Positive control: unchanged authorization during publish -> exact 1 dispatch call!
+      unsub();
+      const okP = controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(f.calls.length, 1);
+      f.pending[0].resolve({
+        ok: true,
+        data: { revision: '12', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+      });
+      assert.equal((await okP).ok, true);
+      controller.destroy();
+    }
+
+    // 3. Z07: startNewGame -> start notification flips DELETED to RECOVERING/FROZEN -> 0 startNewGame calls; positive control -> 1 call.
+    {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+      f.publish({ runState: 'DELETED', persistence: { status: 'DELETED' } });
+      let changed = false;
+      const unsub = controller.subscribe((s) => {
+        if (s.startNewGameInFlight && !changed) {
+          changed = true;
+          f.publish({ runState: 'RECOVERING', persistence: frozenOf(makeControlledPreview('c', '5')) });
+        }
+      });
+      const rNg = await controller.startNewGame();
+      unsub();
+      assert.equal(rNg.ok, false);
+      assert.equal(f.calls.length, 0);
+      assert.equal(controller.getState().startNewGameInFlight, false);
+
+      // Positive control
+      f.publish({ runState: 'DELETED', persistence: { status: 'DELETED' } });
+      const okNg = controller.startNewGame();
+      assert.equal(f.calls.length, 1);
+      f.pending[0].resolve({
+        ok: true,
+        data: { state: 'RUNNING', identity: { generation: '2', epoch: 'epoch-2' }, revision: '0', physicalRevision: '1' },
+      });
+      assert.equal((await okNg).ok, true);
+      controller.destroy();
+    }
+
+    // 4. Z08: confirmCorruptMarkerRecovery -> preview A swaps to same-revision B during publish -> 0 recoverSave calls; positive control -> 1 call.
+    {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+      const a = makeControlledPreview('a', '5', '1');
+      const b = makeControlledPreview('b', '5', '1');
+      f.publish({ runState: 'RECOVERING', persistence: frozenOf(a) });
+      let changed = false;
+      const unsub = controller.subscribe((s) => {
+        if (s.recoveryInFlight && !changed) {
+          changed = true;
+          f.publish({ persistence: frozenOf(b) });
+        }
+      });
+      const rConfirm = await controller.confirmCorruptMarkerRecovery(a.confirmation);
+      unsub();
+      assert.equal(f.calls.length, 0);
+      assert.equal(rConfirm.outcome, 'FAILED');
+      if (rConfirm.outcome === 'FAILED') assert.equal(rConfirm.reason, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+      assert.equal(controller.getState().corruptMarkerPreview?.confirmation?.token, b.confirmation.token);
+
+      // Positive control on B
+      const okConfirm = controller.confirmCorruptMarkerRecovery(b.confirmation);
+      assert.equal(f.calls.length, 1);
+      f.pending[0].resolve({
+        outcome: 'RECOVERED_VALID',
+        save: { kind: 'VALID', state: {}, schemaVersion: 1, epoch: 'epoch-b', revision: '6', recovered: true },
+      });
+      assert.equal((await okConfirm).outcome, 'RECOVERED_VALID');
+      controller.destroy();
+    }
+
+    // 5. Destroy or post-publish ReadApi throw during start notification -> 0 API calls.
+    {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+      const origMeta = f.api.read.commandMetadata;
+      let faultArmed = false;
+      controller.subscribe((s) => {
+        if (s.commandInFlight && !faultArmed) {
+          faultArmed = true;
+          f.api.read.commandMetadata = () => {
+            throw new Error('post-publish-meta-fault');
+          };
+        }
+      });
+      const rFault = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(rFault.ok, false);
+      assert.equal(f.calls.length, 0);
+      assert.equal(controller.getState().commandInFlight, false);
+      f.api.read.commandMetadata = origMeta;
+      f.publish({});
+      assert.equal(controller.getState().canDispatchBusinessCommands, true);
+
+      // Destroy inside start notification -> 0 calls.
+      controller.subscribe((s) => {
+        if (s.commandInFlight) controller.destroy();
+      });
+      const rDestroyed = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(rDestroyed.ok, false);
+      assert.equal(f.calls.length, 0);
+    }
+  });
+
+  it('R3-02 / Z03 & Z09: single transient ReadApi throw recovers projection immediately while preserving real receipt', async () => {
+    // 1. Z03: transient commandMetadata throw on command completion
+    {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+
+      const req = controller.dispatchCommand({ type: 'START_FISHING' });
+      const origMeta = f.api.read.commandMetadata;
+      let once = true;
+      f.api.read.commandMetadata = () => {
+        if (once) {
+          once = false;
+          throw new Error('transient-meta-read');
+        }
+        return origMeta();
+      };
+      f.pending[0].resolve({
+        ok: true,
+        data: { revision: '11', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+      });
+      const reply = await req;
+      // Real succeeded receipt MUST be preserved!
+      assert.equal(reply.ok, true);
+      const s = controller.getState();
+      assert.equal(s.commandInFlight, false);
+      assert.equal(s.canDispatchBusinessCommands, true);
+      assert.equal(s.lastCommand?.ok, true);
+      assert.equal(f.calls.length, 1);
+      controller.destroy();
+    }
+
+    // 2. Z09: transient persistence throw on post-recovery projection (both 1st-call and 2nd-call faults)
+    for (const faultOnCall of [1, 2]) {
+      const f = createZeroGateControlledApi();
+      const { controller } = createProductionAppShell(f.api);
+      await controller.initialize();
+      f.calls.length = 0;
+      f.publish({ runState: 'RECOVERING', persistence: { status: 'FROZEN', reason: 'IO_UNAVAILABLE', confirmedFloor: '1' } });
+      const req = controller.recoverStandard();
+      const origPers = f.api.read.persistence;
+      let callsAfter = 0;
+      f.api.read.persistence = () => {
+        if (++callsAfter === faultOnCall) throw new Error('transient-persistence-read');
+        return origPers();
+      };
+      f.pending[0].resolve({ outcome: 'FAILED', reason: 'IO_UNAVAILABLE' });
+      const recRes = await req;
+      assert.deepEqual(recRes, { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' });
+      const s = controller.getState();
+      assert.equal(s.recoveryInFlight, false);
+      assert.equal(s.canRecoverStandard, true);
+      assert.equal(f.calls.length, 1);
+      controller.destroy();
+    }
+  });
+
+  it('R3-02 Persistent ReadApi Fault: releases lock, fails write gates closed, preserves real receipt, and recovers once reads heal', async () => {
+    const f = createZeroGateControlledApi();
+    const { controller } = createProductionAppShell(f.api);
+    await controller.initialize();
+    f.calls.length = 0;
+
+    const req = controller.dispatchCommand({ type: 'START_FISHING' });
+    const origMeta = f.api.read.commandMetadata;
+    let readAttempts = 0;
+    f.api.read.commandMetadata = () => {
+      readAttempts += 1;
+      throw new Error('persistent-read-failure');
+    };
+    f.pending[0].resolve({
+      ok: true,
+      data: { revision: '11', changed: true, fishIds: [], objectIds: [], notices: [], goldDelta: '0' },
+    });
+    const reply = await req;
+    // 1. Real succeeded receipt is NOT misrepresented as command failure; bounded attempts (2), zero auto-resend!
+    assert.equal(reply.ok, true);
+    assert.equal(readAttempts, 2);
+    assert.equal(f.calls.length, 1);
+
+    // 2. Lock released (commandInFlight=false), write gates fail closed (can*=false), explicit error projection.
+    const degraded = controller.getState();
+    assert.equal(degraded.commandInFlight, false);
+    assert.equal(degraded.canDispatchBusinessCommands, false);
+    assert.equal(degraded.canRecoverStandard, false);
+    assert.equal(degraded.canConfirmCorruptMarker, false);
+    assert.equal(degraded.canStartNewGame, false);
+    assert.equal(degraded.lastCommand?.ok, true);
+    assert.ok(degraded.lastError?.detail?.includes('READ_PROJECTION_UNAVAILABLE'));
+
+    // 3. Once ReadApi heals, normal update restores exact operable gates without auto-resending old command.
+    f.api.read.commandMetadata = origMeta;
+    f.publish({ revision: '11', nextSeq: '5' });
+    assert.equal(controller.getState().canDispatchBusinessCommands, true);
+    assert.equal(f.calls.length, 1);
+
+    controller.destroy();
+  });
+
+  it('R3-03 / Z06 & C02: synchronous reentrant initialize shares pending result across success, failure, throw, and destroy', async () => {
+    // 1. Z06: sync re-entry on success shares single underlying call & exact result.
+    {
+      const f = createZeroGateControlledApi();
+      f.api.initialize = () => f.waiting('initialize');
+      const { controller } = createProductionAppShell(f.api);
+      let second: ReturnType<typeof controller.initialize> | null = null;
+      controller.subscribe((s) => {
+        if (s.initInFlight && !second) {
+          second = controller.initialize();
+        }
+      });
+      const first = controller.initialize();
+      const third = controller.initialize();
+      assert.equal(f.calls.length, 1);
+      // Cross-op mutual exclusion during shared init remains intact.
+      const blockedCmd = await controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(blockedCmd.ok, false);
+      assert.equal(f.calls.length, 1);
+
+      f.pending[0].resolve({ ok: true, data: { state: 'RUNNING', revision: '10', reportIds: [] } });
+      const [r1, r2, r3] = await Promise.all([first, second!, third]);
+      assert.deepEqual(r2, r1);
+      assert.deepEqual(r3, r1);
+      assert.equal(r1.ok, true);
+      controller.destroy();
+    }
+
+    // 2. Sync re-entry on business failure & async rejection both settle cleanly and allow subsequent legal initialize.
+    {
+      const f = createZeroGateControlledApi();
+      let mode: 'FAIL' | 'THROW' | 'OK' = 'FAIL';
+      f.api.initialize = () => {
+        if (mode === 'THROW') {
+          f.calls.push({ method: 'initialize' });
+          throw new Error('sync-init-boom');
+        }
+        return f.waiting('initialize');
+      };
+      const { controller } = createProductionAppShell(f.api);
+
+      let secondFail: ReturnType<typeof controller.initialize> | null = null;
+      const unsubFail = controller.subscribe((s) => {
+        if (s.initInFlight && !secondFail) secondFail = controller.initialize();
+      });
+      const firstFail = controller.initialize();
+      f.pending[0].resolve({ ok: false, error: { code: 'SAVE_IO', retryable: true } });
+      const [rf1, rf2] = await Promise.all([firstFail, secondFail!]);
+      unsubFail();
+      assert.deepEqual(rf2, rf1);
+      assert.equal(rf1.ok, false);
+      assert.equal(controller.getState().initInFlight, false);
+
+      // Sync throw path settles both sync reentrant caller and first caller cleanly without dangling promise!
+      mode = 'THROW';
+      let secondThrow: ReturnType<typeof controller.initialize> | null = null;
+      const unsubThrow = controller.subscribe((s) => {
+        if (s.initInFlight && !secondThrow) secondThrow = controller.initialize();
+      });
+      const firstThrow = controller.initialize();
+      const [rt1, rt2] = await Promise.all([firstThrow, secondThrow!]);
+      unsubThrow();
+      assert.deepEqual(rt2, rt1);
+      assert.equal(rt1.ok, false);
+      assert.equal(controller.getState().initInFlight, false);
+
+      // Subsequent legal initialize is NOT blocked by settled old promise.
+      mode = 'OK';
+      const retryOk = controller.initialize();
+      f.pending[1].resolve({ ok: true, data: { state: 'RUNNING', revision: '10', reportIds: [] } });
+      assert.equal((await retryOk).ok, true);
+      controller.destroy();
+    }
+
+    // 3. Destroy during sync init start notification resolves both waiters cleanly with 0 underlying initialize calls.
+    {
+      const f = createZeroGateControlledApi();
+      f.api.initialize = () => f.waiting('initialize');
+      const { controller } = createProductionAppShell(f.api);
+      let second: ReturnType<typeof controller.initialize> | null = null;
+      controller.subscribe((s) => {
+        if (s.initInFlight && !second) {
+          second = controller.initialize();
+          controller.destroy();
+        }
+      });
+      const first = controller.initialize();
+      const [a, b] = await Promise.all([first, second!]);
+      assert.deepEqual(b, a);
+      assert.equal(a.ok, false);
+      assert.equal(f.calls.length, 0);
+    }
+  });
+});

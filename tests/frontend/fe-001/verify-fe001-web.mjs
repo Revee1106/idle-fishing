@@ -26,7 +26,7 @@ const webBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile');
 const outDirArg = process.argv.find((a) => a.startsWith('--out-dir='));
 const evidenceDir = outDirArg
   ? path.resolve(repoRoot, outDirArg.slice('--out-dir='.length))
-  : path.join(repoRoot, 'reports/frontend/FE-001-REWORK-02/evidence/fe-web');
+  : path.join(repoRoot, 'reports/frontend/FE-001-REWORK-03/evidence/fe-web');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -697,6 +697,117 @@ try {
   await delay(90);
   const afterValidStdCalls = await getRecoverCalls();
   await settlePending();
+
+  // 5d. REWORK-03 (R3-04): Cancelled touch WITHOUT compat click -> next 2 independent real mouse clicks each fire +1 exact confirmation;
+  //     AND cancelled stationary touch WITH compat click -> 0 requests, followed by independent mouse (+1) and fresh touch (+1).
+  await cdp.evalJson(`(() => {
+    const r = globalThis.__FE001_R2_WEB__;
+    r.pubPreview('a');
+    globalThis.__R3_DOM_TRACE__ = [];
+    for (const k of ['touchstart','touchmove','touchend','mousedown','mouseup']) {
+      document.addEventListener(k, (ev) => {
+        globalThis.__R3_DOM_TRACE__.push([k, ev.sourceCapabilities?.firesTouchEvents ?? null]);
+      }, true);
+    }
+  })()`);
+  await delay(80);
+  const r3Base = (await getRecoverCalls()).length;
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  // Drift + touchMove out -> NO compat mouse synthesized by Chrome
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 10 }]);
+  await cdp.evalJson(`(() => { const r = globalThis.__FE001_R2_WEB__; r.pubPreview('b'); r.pubPreview('a'); })()`);
+  await touchEvt('touchMove', [{ x: 1, y: 1, id: 10 }]);
+  await touchEvt('touchEnd', []);
+  await delay(120);
+  const afterDriftNoCompat = (await getRecoverCalls()).length;
+
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  // 1st independent real mouse click after cancelled touch without compat click -> +1
+  await mouseEvt('mousePressed', r2Setup.target);
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(90);
+  const afterIndMouse1Calls = await getRecoverCalls();
+  await settlePending();
+
+  // 2nd consecutive independent real mouse click -> +1
+  await mouseEvt('mousePressed', r2Setup.target);
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(90);
+  const afterIndMouse2Calls = await getRecoverCalls();
+  const r3NoCompatTrace = await cdp.evalJson(`globalThis.__R3_DOM_TRACE__.splice(0)`);
+  await settlePending();
+
+  report.checks.rework03R304NoCompatMouse = {
+    r3Base,
+    afterDriftNoCompat,
+    afterIndMouse1Count: afterIndMouse1Calls.length,
+    afterIndMouse2Count: afterIndMouse2Calls.length,
+    cred1Match:
+      afterIndMouse1Calls.length === r3Base + 1 &&
+      JSON.stringify(afterIndMouse1Calls[afterIndMouse1Calls.length - 1].arg.confirmation) ===
+        JSON.stringify(expectedCredA),
+    cred2Match:
+      afterIndMouse2Calls.length === r3Base + 2 &&
+      JSON.stringify(afterIndMouse2Calls[afterIndMouse2Calls.length - 1].arg.confirmation) ===
+        JSON.stringify(expectedCredA),
+    domTrace: r3NoCompatTrace,
+  };
+  assertCheck(
+    'fe001_web_rework03_r3_04_cancelled_touch_without_compat_allows_next_two_mouse_clicks',
+    afterDriftNoCompat === r3Base &&
+      report.checks.rework03R304NoCompatMouse.cred1Match === true &&
+      report.checks.rework03R304NoCompatMouse.cred2Match === true,
+    JSON.stringify(report.checks.rework03R304NoCompatMouse)
+  );
+
+  // Stationary touch drift (no touchMove -> Chrome DOES emit derived compat mousedown with firesTouchEvents=true) -> 0 requests,
+  // then independent mouse click (+1) and fresh touch click (+1).
+  const r3StationaryBase = (await getRecoverCalls()).length;
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 11 }]);
+  await cdp.evalJson(`(() => { const r = globalThis.__FE001_R2_WEB__; r.pubPreview('b'); r.pubPreview('a'); })()`);
+  await touchEvt('touchEnd', []);
+  await delay(120);
+  const afterStationaryCompat = (await getRecoverCalls()).length;
+  const r3CompatTrace = await cdp.evalJson(`globalThis.__R3_DOM_TRACE__.splice(0)`);
+
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  await mouseEvt('mousePressed', r2Setup.target);
+  await mouseEvt('mouseReleased', r2Setup.target);
+  await delay(90);
+  const afterMousePostCompatCalls = await getRecoverCalls();
+  await settlePending();
+
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await touchEvt('touchStart', [{ x: r2Setup.target.x, y: r2Setup.target.y, id: 12 }]);
+  await touchEvt('touchEnd', []);
+  await delay(100);
+  const afterTouchPostCompatCalls = await getRecoverCalls();
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  await settlePending();
+
+  report.checks.rework03R304WithCompatSuppression = {
+    r3StationaryBase,
+    afterStationaryCompat,
+    afterMousePostCompatCount: afterMousePostCompatCalls.length,
+    afterTouchPostCompatCount: afterTouchPostCompatCalls.length,
+    mouseCredMatch:
+      afterMousePostCompatCalls.length === r3StationaryBase + 1 &&
+      JSON.stringify(afterMousePostCompatCalls[afterMousePostCompatCalls.length - 1].arg.confirmation) ===
+        JSON.stringify(expectedCredA),
+    touchCredMatch:
+      afterTouchPostCompatCalls.length === r3StationaryBase + 2 &&
+      JSON.stringify(afterTouchPostCompatCalls[afterTouchPostCompatCalls.length - 1].arg.confirmation) ===
+        JSON.stringify(expectedCredA),
+    domTraceCompat: r3CompatTrace,
+  };
+  assertCheck(
+    'fe001_web_rework03_r3_04_cancelled_stationary_touch_suppresses_compat_then_allows_mouse_and_touch',
+    afterStationaryCompat === r3StationaryBase &&
+      report.checks.rework03R304WithCompatSuppression.mouseCredMatch === true &&
+      report.checks.rework03R304WithCompatSuppression.touchCredMatch === true,
+    JSON.stringify(report.checks.rework03R304WithCompatSuppression)
+  );
 
   await cdp.evalJson(`(() => {
     const { shell, view } = globalThis.__FE001_R2_WEB__;
