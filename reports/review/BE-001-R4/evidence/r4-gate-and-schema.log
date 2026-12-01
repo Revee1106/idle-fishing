@@ -1,0 +1,13 @@
+[R4-SCHEMA OK  ] all-five-events: python=True candidate=True issues=[]
+[R4-SCHEMA OK  ] discovery-null-proto: python=True candidate=True issues=[]
+[R4-SCHEMA OK  ] discovery-wrong-trigger: python=False candidate=False issues=[['SCHEMA_ONEOF', '/config/events/event.disc']]
+[R4-SCHEMA OK  ] discovery-missing-trigger: python=False candidate=False issues=[['SCHEMA_ONEOF', '/config/events/event.disc']]
+[R4-SCHEMA OK  ] extra-missing-category: python=False candidate=False issues=[['SCHEMA_ONEOF', '/config/events/event.bad']]
+[R4-SCHEMA OK  ] event-unknown-category: python=False candidate=False issues=[['SCHEMA_UNION_TAG', '/config/events/event.bad/category']]
+[R4-SCHEMA OK  ] event-inherited-category-toString: python=False candidate=False issues=[['SCHEMA_UNION_TAG', '/config/events/event.bad/category']]
+[R4-SCHEMA OK  ] discovery-cross-recoveryMs: python=False candidate=False issues=[['SCHEMA_UNKNOWN_FIELD', '/config/events/event.disc/recoveryMs']]
+[R4-SCHEMA OK  ] extra-cross-regionId: python=False candidate=False issues=[['SCHEMA_UNKNOWN_FIELD', '/config/events/event.extra/regionId']]
+[R4-SCHEMA OK  ] encounter-cross-trigger: python=False candidate=False issues=[['SCHEMA_UNKNOWN_FIELD', '/config/events/event.enc/trigger']]
+[R4-SCHEMA OK  ] discovery-inherited-extra-prop: python=False candidate=False issues=[['SCHEMA_UNKNOWN_FIELD', '/config/events/event.disc/toLocaleString']]
+[R4-SCHEMA OK  ] condition-depth-32: python=True candidate=True issues=[]
+ALL R4 INDEPENDENT GATES PASS: r3-probes=16/16, r3-schema=33/33, r3-decimal=34/34, r4-targeted-schema=12/12

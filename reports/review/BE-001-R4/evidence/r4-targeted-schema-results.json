@@ -1,0 +1,135 @@
+{
+  "total": 12,
+  "mismatches": 0,
+  "rows": [
+    {
+      "name": "all-five-events",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "issues": []
+    },
+    {
+      "name": "discovery-null-proto",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "issues": []
+    },
+    {
+      "name": "discovery-wrong-trigger",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_ONEOF",
+          "/config/events/event.disc"
+        ]
+      ]
+    },
+    {
+      "name": "discovery-missing-trigger",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_ONEOF",
+          "/config/events/event.disc"
+        ]
+      ]
+    },
+    {
+      "name": "extra-missing-category",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_ONEOF",
+          "/config/events/event.bad"
+        ]
+      ]
+    },
+    {
+      "name": "event-unknown-category",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_UNION_TAG",
+          "/config/events/event.bad/category"
+        ]
+      ]
+    },
+    {
+      "name": "event-inherited-category-toString",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_UNION_TAG",
+          "/config/events/event.bad/category"
+        ]
+      ]
+    },
+    {
+      "name": "discovery-cross-recoveryMs",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/events/event.disc/recoveryMs"
+        ]
+      ]
+    },
+    {
+      "name": "extra-cross-regionId",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/events/event.extra/regionId"
+        ]
+      ]
+    },
+    {
+      "name": "encounter-cross-trigger",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/events/event.enc/trigger"
+        ]
+      ]
+    },
+    {
+      "name": "discovery-inherited-extra-prop",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "issues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/events/event.disc/toLocaleString"
+        ]
+      ]
+    },
+    {
+      "name": "condition-depth-32",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "issues": []
+    }
+  ]
+}

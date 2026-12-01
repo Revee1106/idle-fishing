@@ -1,0 +1,69 @@
+=== git diff --stat 4ea4b1c0 HEAD -- packages/ tests/ ===
+packages/game-config/src/json-schema.ts           |  42 +-
+ packages/game-config/src/semantics.ts             |  27 +-
+ tests/backend/be-001/rework03-regressions.test.ts | 860 ++++++++++++++++++++++
+ 3 files changed, 914 insertions(+), 15 deletions(-)
+=== git diff --name-status 4ea4b1c0 HEAD ===
+M	packages/game-config/src/json-schema.ts
+M	packages/game-config/src/semantics.ts
+A	reports/backend/BE-001-REWORK-03/ACCEPTANCE_CHECKLIST.md
+A	reports/backend/BE-001-REWORK-03/DEFECT_CLOSURE_MATRIX.md
+A	reports/backend/BE-001-REWORK-03/EVIDENCE_MANIFEST.sha256
+A	reports/backend/BE-001-REWORK-03/IMPLEMENTATION_REPORT.md
+A	reports/backend/BE-001-REWORK-03/ISSUE_REPORT.md
+A	reports/backend/BE-001-REWORK-03/SELF_REVIEW.md
+A	reports/backend/BE-001-REWORK-03/TEST_REPORT.md
+A	reports/backend/BE-001-REWORK-03/evidence/11-wpb-adversarial-results-rework01.json
+A	reports/backend/BE-001-REWORK-03/evidence/after/r3-audit-after.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/after/r3-audit-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/after/r3-numeric-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/after/r3-oracle-after.py
+A	reports/backend/BE-001-REWORK-03/evidence/after/r3-oracle-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/after/r3-schema-cases.json
+A	reports/backend/BE-001-REWORK-03/evidence/api-surface-check.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/before/r3-audit-before.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/before/r3-audit-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/before/r3-numeric-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/before/r3-oracle-before.py
+A	reports/backend/BE-001-REWORK-03/evidence/before/r3-oracle-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/before/r3-schema-cases.json
+A	reports/backend/BE-001-REWORK-03/evidence/check-probes.py
+A	reports/backend/BE-001-REWORK-03/evidence/code-identity.txt
+A	reports/backend/BE-001-REWORK-03/evidence/code.diff
+A	reports/backend/BE-001-REWORK-03/evidence/delta-gate.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/delta-results.json
+A	reports/backend/BE-001-REWORK-03/evidence/delta.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/gates/r3-audit-gate.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/gates/r3-oracle-gate.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/identity.txt
+A	reports/backend/BE-001-REWORK-03/evidence/logs/01-npm-ci.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/02-build-contracts.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/03-typecheck-contracts.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/04-typecheck-config.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/05-build-config.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/06-typecheck-consumers.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/07-test-be001.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/08-verify-be001.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/09-verify-s0.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/10-wpa-172-consumer.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/11-r1-48-probes.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/12-r1-48-32-gate.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/13-r2-delta.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/14-r2-delta-gate.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/15-api-surface.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/16-self-review-probes.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/after-r3-audit-gate.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/after-r3-audit.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/after-r3-oracle-gate.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/after-r3-oracle.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/before-r3-audit-gate.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/before-r3-audit.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/before-r3-oracle-gate.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/before-r3-oracle.log
+A	reports/backend/BE-001-REWORK-03/evidence/logs/command-results.txt
+A	reports/backend/BE-001-REWORK-03/evidence/mapping-surface.json
+A	reports/backend/BE-001-REWORK-03/evidence/probes.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/schema-inputs.json
+A	reports/backend/BE-001-REWORK-03/evidence/self-review-probes.mjs
+A	reports/backend/BE-001-REWORK-03/evidence/semantic-diagnostics.json
+A	tests/backend/be-001/rework03-regressions.test.ts
