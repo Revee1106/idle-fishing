@@ -1,0 +1,7 @@
+W01 default S0 boot PASS ["Camera","CodeFirstRoot","SpikeModalOverlay","StorageRecoveryOverlay"]
+W02 compiled factory injection and unbound entry PASS {"mode":"PRODUCTION_REAL","closed":{"mode":"PRODUCTION_UNBOUND","player":null,"init":false},"buttons":["BtnFormalStartFishing","BtnFormalReports","BtnFormalConfirmCorrupt","BtnFormalStartNewGame","BtnFormalRecoverStandard","BtnFormalBack"],"route":"home"}
+G01 independent mouse PASS 1
+G02 hide/show cancels old mouse PASS {"n":1,"after":1}
+G03 touch leave then reenter PASS {"n":1,"after":1}
+G04 dynamic touch drift PASS {"n":1,"after":1}
+G05 next independent mouse after drift without compat click FAIL {"n":1,"after":1}

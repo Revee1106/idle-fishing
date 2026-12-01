@@ -1,0 +1,158 @@
+{
+  "01-npm-ci.log": {
+    "sha256": "688cb2d09b67a10b20cc19d20dbc6e98f22b32380865948c125ea16d512ec9d4",
+    "summary": []
+  },
+  "02-build-contracts.log": {
+    "sha256": "2cb476c7c0ba6a4a53d0bb889c3d2ddc94f9214a1689a0c2679a1718974d4a55",
+    "summary": []
+  },
+  "03-verify-contracts.log": {
+    "sha256": "fc7e9d2bb5ae719745b66f3fee5d513ec5bec6a94c2d2c7bf48ad125f4ea3170",
+    "summary": [
+      "ℹ tests 3",
+      "ℹ pass 3",
+      "ℹ fail 0"
+    ]
+  },
+  "04-build-cocos.log": {
+    "sha256": "68686e3b6c8098df71a1a8ec16d91b716171f9566d263d7dbbf0d070fe1d0132",
+    "summary": []
+  },
+  "05-fe001-node-tests.log": {
+    "sha256": "cde3eeef6840aa07fbc740fa0153c161563cb8108f1d4ed2dbf90a3bc7c67877",
+    "summary": [
+      "ℹ tests 28",
+      "ℹ pass 28",
+      "ℹ fail 0"
+    ]
+  },
+  "06-build-web.log": {
+    "sha256": "617500a29c3fa78bf79f2c54726e66227b6ed56b1b58235863eefb6af80bf168",
+    "summary": [
+      "[FE-000 Build] SUCCESS (Cocos raw status=36, artifact checks PASSED)"
+    ]
+  },
+  "07-typecheck.log": {
+    "sha256": "995dbdd3a53b3c74b6fb0b6df0de7ccbb64955225a6bef140b42ce8e35b9ba75",
+    "summary": []
+  },
+  "08-fe001-web-e2e.log": {
+    "sha256": "3f911573aa2ccba7065533bb37c3a1b31886cb97879e904f3aff70db4f0929ec",
+    "summary": [
+      "[FE-001 Web E2E] Assertions: 9/9 PASS"
+    ]
+  },
+  "09-s0-frontend-node.log": {
+    "sha256": "2192740e041d341feec92f02ce856b2de70d0c326981383f4218339714fcbee4",
+    "summary": [
+      "ℹ tests 36",
+      "ℹ pass 36",
+      "ℹ fail 0",
+      "[FE-000 Test Summary] total=36 pass=36 fail=0 skip=0 todo=0 containerFail=0 procErr=0"
+    ]
+  },
+  "10-s0-web-e2e.log": {
+    "sha256": "3778bdfe33f181109c3e36f01ecf723b261a3f427b854a11a49550a331718cdf",
+    "summary": [
+      "[Web E2E] Assertions: 40/40 PASS"
+    ]
+  },
+  "11-build-wechat.log": {
+    "sha256": "06c5189634ca024d991b533c9cebe591c2b817a2e33c32c04b84ae3d8fe0a6f6",
+    "summary": [
+      "[WeChat Audit] PASS (10/10 checks passed)",
+      "[FE-000 Build] SUCCESS (Cocos raw status=36, artifact checks PASSED)"
+    ]
+  },
+  "12-verify-wechat.log": {
+    "sha256": "c1615907c981d4c63a31d45dbefb3eeabf30ec08fe1f5c16d7a70f5504f9625b",
+    "summary": [
+      "[WeChat Audit] PASS (10/10 checks passed)"
+    ]
+  },
+  "13-s0-backend-verify.log": {
+    "sha256": "33defdc1cb44fb76514d812cccca26cc4075b81aee2ecddde6d352747ff92456",
+    "summary": [
+      "ℹ tests 82",
+      "ℹ pass 82",
+      "ℹ fail 0"
+    ]
+  },
+  "14-r1-node-review.log": {
+    "sha256": "000fa4ed2f40836eaa92ee9fb671d47ca002bc7a60f1f531ad2b7f17b1cf676f",
+    "summary": [
+      "ℹ tests 20",
+      "ℹ pass 20",
+      "ℹ fail 0"
+    ]
+  },
+  "15-r1-chrome-review.log": {
+    "sha256": "61eb26fc025fbffc4b702ad16f4608fc5d52d125957a91bae2665dbedbf8e227",
+    "summary": [
+      "W21 READY without preview clears current reconfirm instruction PASS \"Viewport: 390x844 (PORTRAIT, scale=0.542)\\nSafeInsets: T=47 B=34 L=0 R=0\\nGates: cmd=false | recover=false | co"
+    ]
+  },
+  "16-r2-delta-node.log": {
+    "sha256": "4fc5259a528e7a8ed8b586ff256b4c7a9d8c61e61b667dcae1c9ae6cb1351494",
+    "summary": [
+      "ℹ tests 4",
+      "ℹ pass 4",
+      "ℹ fail 0"
+    ]
+  },
+  "17-r2-delta-chrome-retry1.log": {
+    "sha256": "c002274fe183955e0c5a28db554be5f16431afbcfe25f1fec21f5e76213833f8",
+    "summary": [
+      "XW12 destroy with pending reply publish and resize PASS {\"des\":{\"old\":\"runState=RUNNING | rev=10 | persistence=READY | updates=5\",\"errors\":0},\"end\":{\"text\":\"runState=RUNNING | rev="
+    ]
+  },
+  "17-r2-delta-chrome.log": {
+    "sha256": "1961de39c37c5e472f9d2477fd183e5f8718e945dc957bb1217da20f7602b154",
+    "summary": [
+      "HARNESS FAIL \"Error: EBUSY: resource busy or locked, open 'C:\\\\Users\\\\WANGWE~1\\\\AppData\\\\Local\\\\Temp\\\\fe001-review-ui-uc6f5i\\\\DevToolsActivePort'\\n    at Object.readFileSync (node:"
+    ]
+  },
+  "18-r2-delta-platform-retry1.log": {
+    "sha256": "e06dfa118c5417deb3df9d81b51d1f5b1460ba9fe74ab8a6aeceeeea23b6315e",
+    "summary": [
+      "HARNESS FAIL \"Error: Timed out waiting for condition\\n    at waitUntil (file:///E:/idle-fishing-r3-fe001-verify/reports/frontend/FE-001-REWORK-02/evidence/cdp-transport.mjs:137:9)\\"
+    ]
+  },
+  "18-r2-delta-platform-retry2.log": {
+    "sha256": "e06dfa118c5417deb3df9d81b51d1f5b1460ba9fe74ab8a6aeceeeea23b6315e",
+    "summary": [
+      "HARNESS FAIL \"Error: Timed out waiting for condition\\n    at waitUntil (file:///E:/idle-fishing-r3-fe001-verify/reports/frontend/FE-001-REWORK-02/evidence/cdp-transport.mjs:137:9)\\"
+    ]
+  },
+  "18-r2-delta-platform-retry3.log": {
+    "sha256": "1134366b0a0d0bec140efe5fce845225c63774e84257e09406c861cb514e1817",
+    "summary": [
+      "HARNESS FAIL \"Error: Timed out waiting for condition\\n    at waitUntil (file:///E:/idle-fishing-r3-fe001-verify/reports/frontend/FE-001-REWORK-02/evidence/cdp-transport.mjs:137:9)\\"
+    ]
+  },
+  "18-r2-delta-platform-retry4.log": {
+    "sha256": "e06dfa118c5417deb3df9d81b51d1f5b1460ba9fe74ab8a6aeceeeea23b6315e",
+    "summary": [
+      "HARNESS FAIL \"Error: Timed out waiting for condition\\n    at waitUntil (file:///E:/idle-fishing-r3-fe001-verify/reports/frontend/FE-001-REWORK-02/evidence/cdp-transport.mjs:137:9)\\"
+    ]
+  },
+  "18-r2-delta-platform-retry5.log": {
+    "sha256": "e06dfa118c5417deb3df9d81b51d1f5b1460ba9fe74ab8a6aeceeeea23b6315e",
+    "summary": [
+      "HARNESS FAIL \"Error: Timed out waiting for condition\\n    at waitUntil (file:///E:/idle-fishing-r3-fe001-verify/reports/frontend/FE-001-REWORK-02/evidence/cdp-transport.mjs:137:9)\\"
+    ]
+  },
+  "18-r2-delta-platform-retry6.log": {
+    "sha256": "a4064fbf2f2679e9d487e169fb8696b35597ecf96f747750682f418f2cc85fb6",
+    "summary": [
+      "Y03 remount forwards each transition once in FIFO invocation order PASS [\"onHide\",\"onShow\",\"onHide\",\"onShow\"]"
+    ]
+  },
+  "18-r2-delta-platform.log": {
+    "sha256": "8a9febfec5bb398644161aefe41a6ed00202171b06aa07498d3db55f9807a9e6",
+    "summary": [
+      "HARNESS FAIL \"Error: EBUSY: resource busy or locked, open 'C:\\\\Users\\\\WANGWE~1\\\\AppData\\\\Local\\\\Temp\\\\fe001-review-ui-LNui0T\\\\DevToolsActivePort'\\n    at Object.readFileSync (node:"
+    ]
+  }
+}
