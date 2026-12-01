@@ -1,0 +1,18 @@
+[MATCH   ] R3-BASE (SANITY): expected=true actual=true issues=[]
+[MATCH   ] R3-STAT-LTE-NOT-EMPTY-POOL (N03-N04): expected=true actual=true issues=[]
+[MATCH   ] R3-STAT-LTE-NOT-ZERO-EMPTY-POOL (N03-N04): expected=true actual=true issues=[]
+[MATCH   ] R3-STAT-LTE-FIGHT-BYPASS (N03-N04-N07): expected=false actual=false issues=["CFG04_STAGE_WORK@/config/timing/fight"]
+[MATCH   ] R3-FIGHT-CURVE-BELOW-MINX (N07): expected=false actual=false issues=["CFG04_STAGE_WORK@/config/timing/fight"]
+[MATCH   ] R3-FIGHT-CURVE-ABOVE-MAXX (N07): expected=false actual=false issues=["CFG04_STAGE_WORK@/config/timing/fight"]
+[MATCH   ] R3-EVENT-DISCOVERY-VALID (N02): expected=true actual=true issues=[]
+[MATCH   ] R3-EVENT-EXTRA-VALID (N02): expected=true actual=true issues=[]
+[MATCH   ] R3-PROBE-SPECIES-BOUNDS-ZERO (N06-PROBE): expected=false actual=false issues=["CFG03_BOUNDS@/config/probability/speciesBounds"]
+[MATCH   ] R3-PROBE-GRADE-BOUNDS-ZERO (N06-PROBE): expected=false actual=false issues=["CFG03_BOUNDS@/config/probability/gradeBounds"]
+[MATCH   ] R3-PROBE-COLOR-BOUNDS-ZERO (N06-PROBE): expected=false actual=false issues=["CFG03_BOUNDS@/config/probability/colorBounds"]
+[MATCH   ] R3-PROBE-ACTIVITY-BOUNDS-ZERO (N06): expected=false actual=false issues=["CFG03_BOUNDS@/config/probability/activityBounds"]
+[MATCH   ] R3-PROBE-TIMING-ACTIVITY-ZERO (N06): expected=false actual=false issues=["CFG04_DURATION_ORDER@/config/timing/activity"]
+[MATCH   ] R3-PROBE-INITIAL-ELIGIBLE-ATTEMPTS-0 (N03): expected=true actual=true issues=[]
+[MATCH   ] R3-PROBE-REPLACEMENT-RECOVERY-BELOW-MIN (N07): expected=false actual=false issues=["CFG04_RECOVERY_WORK@/config/events/event.rep/recoveryMs"]
+[MATCH   ] R3-PROBE-REPLACEMENT-RECOVERY-ABOVE-MAXWORK (N07): expected=false actual=false issues=["CFG04_RECOVERY_WORK@/config/events/event.rep/recoveryMs"]
+N01: {"allFrozen":true,"currentStillA":true,"getStillA":true,"manifestStillA":true,"unregisteredB":true}
+N10: {"runtimeRunConfigValidation":"undefined","runtimeValidateConfigForTesting":"function","distIndexJsHasRunConfigValidation":false,"distIndexDtsHasRunConfigValidation":false,"distConfigApiDtsHasRunConfigValidation":false,"distConfigApiDtsHasValidationOptions":false,"packageExports":["."]}

@@ -1,0 +1,909 @@
+{
+  "schemaTotal": 33,
+  "schemaMismatches": 0,
+  "schemaRows": [
+    {
+      "name": "base",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "extra",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/title",
+          "unknown field title"
+        ]
+      ]
+    },
+    {
+      "name": "branch-field",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/toLocaleString",
+          "unknown field toLocaleString"
+        ]
+      ]
+    },
+    {
+      "name": "missing",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/regionId",
+          "missing required field regionId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/positionId",
+          "missing required field positionId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/rodId",
+          "missing required field rodId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/lineId",
+          "missing required field lineId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/freeBaitId",
+          "missing required field freeBaitId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/warehouseTierId",
+          "missing required field warehouseTierId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/slotTierId",
+          "missing required field slotTierId"
+        ],
+        [
+          "SCHEMA_REQUIRED",
+          "/config/initial/gold",
+          "missing required field gold"
+        ]
+      ]
+    },
+    {
+      "name": "fixed-toLocaleString",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/toLocaleString",
+          "unknown field toLocaleString"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-toLocaleString",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "fixed-toString",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/toString",
+          "unknown field toString"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-toString",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "fixed-valueOf",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/valueOf",
+          "unknown field valueOf"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-valueOf",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "fixed-hasOwnProperty",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/hasOwnProperty",
+          "unknown field hasOwnProperty"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-hasOwnProperty",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "fixed-isPrototypeOf",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/isPrototypeOf",
+          "unknown field isPrototypeOf"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-isPrototypeOf",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "fixed-propertyIsEnumerable",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/initial/propertyIsEnumerable",
+          "unknown field propertyIsEnumerable"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-propertyIsEnumerable",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "fixed-__proto__",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "FORBIDDEN_KEY",
+          "/config/initial/__proto__",
+          "forbidden key __proto__"
+        ]
+      ]
+    },
+    {
+      "name": "dict-forbidden-__proto__",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "FORBIDDEN_KEY",
+          "/config/cosmetics/__proto__",
+          "forbidden key __proto__"
+        ]
+      ]
+    },
+    {
+      "name": "fixed-constructor",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "FORBIDDEN_KEY",
+          "/config/initial/constructor",
+          "forbidden key constructor"
+        ]
+      ]
+    },
+    {
+      "name": "dict-forbidden-constructor",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "FORBIDDEN_KEY",
+          "/config/cosmetics/constructor",
+          "forbidden key constructor"
+        ]
+      ]
+    },
+    {
+      "name": "fixed-prototype",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "FORBIDDEN_KEY",
+          "/config/initial/prototype",
+          "forbidden key prototype"
+        ]
+      ]
+    },
+    {
+      "name": "dict-forbidden-prototype",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "FORBIDDEN_KEY",
+          "/config/cosmetics/prototype",
+          "forbidden key prototype"
+        ]
+      ]
+    },
+    {
+      "name": "dict-illegal-a~slashes",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "ID_INVALID",
+          "/config/cosmetics/a~0~1b",
+          "invalid property name \"a~/b\""
+        ],
+        [
+          "ID_INVALID",
+          "/config/cosmetics/a~0~1b/id",
+          "string does not match pattern"
+        ]
+      ]
+    },
+    {
+      "name": "dict-legal-normal",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "null-proto-base",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "r3-event-discovery-valid",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "r3-event-extra-valid",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "r3-event-replacement-valid",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "r3-event-encounter-valid",
+      "pythonDraft202012": true,
+      "candidatePipeline": true,
+      "agree": true,
+      "candidateIssues": []
+    },
+    {
+      "name": "r3-event-discovery-wrong-trigger",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_ONEOF",
+          "/config/events/event.disc.bad",
+          "value does not match exactly one oneOf branch"
+        ]
+      ]
+    },
+    {
+      "name": "r3-oneof-inherited-extra",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/events/event.env/toLocaleString",
+          "unknown field toLocaleString"
+        ]
+      ]
+    },
+    {
+      "name": "r3-partial-record-inherited",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNKNOWN_FIELD",
+          "/config/populations/population.pond.carp/gradeMultipliers/toString",
+          "unknown field toString"
+        ]
+      ]
+    },
+    {
+      "name": "r3-condition-inherited-tag",
+      "pythonDraft202012": false,
+      "candidatePipeline": false,
+      "agree": true,
+      "candidateIssues": [
+        [
+          "SCHEMA_UNION_TAG",
+          "/config/rods/rod.basic/useCondition/type",
+          "unknown union tag \"toString\""
+        ]
+      ]
+    }
+  ],
+  "numericTotal": 34,
+  "numericMismatches": 0,
+  "numericRows": [
+    {
+      "name": "linear",
+      "n": 11,
+      "alpha": 1,
+      "exactFirst": "0.09090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909091",
+      "exactLast": "0.0909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909",
+      "exactMin": "0.0909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "single",
+      "n": 1,
+      "alpha": 9000000000000000,
+      "exactFirst": "1",
+      "exactLast": "1",
+      "exactMin": "1",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 0
+    },
+    {
+      "name": "half",
+      "n": 11,
+      "alpha": 0.5,
+      "exactFirst": "0.008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280992",
+      "exactLast": "0.1735537190082644628099173553719008264462809917355371900826446280991735537190082644628099173553719008",
+      "exactMin": "0.008264462809917355371900826446280991735537190082644628099173553719008264462809917355371900826446280992",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "double",
+      "n": 11,
+      "alpha": 2,
+      "exactFirst": "0.3015113445777636226468120669700624258115535041444866906416983769196804220553676224280766726480264228",
+      "exactLast": "0.0465374107544076845532240784727840013861164930168145592038583967454491586353630078005588282425505293",
+      "exactMin": "0.0465374107544076845532240784727840013861164930168145592038583967454491586353630078005588282425505293",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "1000",
+      "n": 11,
+      "alpha": 1000,
+      "exactFirst": "0.9976049773815044805848452140014203778242819472217687355029560600936872772916829217737798789207290363",
+      "exactLast": "0.0000953056379334343501462241514717445520322106802196196199279405458301175829036385649919961054333614",
+      "exactMin": "0.0000953056379334343501462241514717445520322106802196196199279405458301175829036385649919961054333614",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "small",
+      "n": 11,
+      "alpha": 0.01,
+      "exactFirst": "7.256571590148200129447161043984035571948221808071761731192165284048915558336337803569809053089149813E-105",
+      "exactLast": "0.9999274342840985179987055283895601596442805177819192823826880783471595108444166366219643019094691085",
+      "exactMin": "7.256571590148200129447161043984035571948221808071761731192165284048915558336337803569809053089149813E-105",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "tiny-pos",
+      "n": 11,
+      "alpha": 1e-300,
+      "exactFirst": "0E-1000098",
+      "exactLast": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "exactMin": "0E-1000098",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "large",
+      "n": 11,
+      "alpha": 9000000000000000,
+      "exactFirst": "0.9999999999999997335671919112921972641157710209818049805778867971755833639030006443058963482459119313",
+      "exactLast": "1.05900199782583177265870854612409708346978662466411262693198643982335922484264412683E-17",
+      "exactMin": "1.05900199782583177265870854612409708346978662466411262693198643982335922484264412683E-17",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 4
+    },
+    {
+      "name": "tail-075",
+      "n": 11,
+      "alpha": 1073097225628430,
+      "exactFirst": "0.9999999999999977654445323963015816756444462838667234899416044140687298842354200289690285681028756388",
+      "exactLast": "8.88178419700126047591958483304599270612894418410822674883431804513720617028847973192E-17",
+      "exactMin": "8.88178419700126047591958483304599270612894418410822674883431804513720617028847973192E-17",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "safe-n",
+      "n": 9007199254740736,
+      "alpha": 1,
+      "exactFirst": "1.110223024625188094859840509459867798810519726310951981523837473332080316978173530069312226189881281E-16",
+      "exactLast": "1.110223024625188094859840509459867798810519726310951981523837473332080316978173530069E-16",
+      "exactMin": "1.110223024625188094859840509459867798810519726310951981523837473332080316978173530069E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9007199254740735
+    },
+    {
+      "name": "max-safe-g-alpha1",
+      "n": 9007199254740831,
+      "alpha": 1,
+      "exactFirst": "1.110223024625176385205778634523767559634261728637960721781475860367583632106027644699782660536823882E-16",
+      "exactLast": "1.110223024625176385205778634523767559634261728637960721781475860367583632106027644700E-16",
+      "exactMin": "1.110223024625176385205778634523767559634261728637960721781475860367583632106027644699782660536823882E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9007199254740830
+    },
+    {
+      "name": "n11-hi-858477780502738",
+      "n": 11,
+      "alpha": 858477780502738,
+      "exactFirst": "0.9999999999999972068056654953582353313749966340654111600261076957505163678286602454537234921630285707",
+      "exactLast": "1.110223024625165306640478017864228490129235702022662875863124175896128660319488177020E-16",
+      "exactMin": "1.110223024625165306640478017864228490129235702022662875863124175896128660319488177020E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502739",
+      "n": 11,
+      "alpha": 858477780502739,
+      "exactFirst": "0.9999999999999972068056654953614889908149286686144350599013156764256703538184386089922091522434441164",
+      "exactLast": "1.110223024625164013394397758221394324908071018659125537079777122541447678012436722097E-16",
+      "exactMin": "1.110223024625164013394397758221394324908071018659125537079777122541447678012436722097E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502740",
+      "n": 11,
+      "alpha": 858477780502740,
+      "exactFirst": "0.9999999999999972068056654953647426502548606955833922094719819927882308928313604750010457544006416648",
+      "exactLast": "1.110223024625162720148317498581573041580022531362778252344768897881739300878086086887E-16",
+      "exactMin": "1.110223024625162720148317498581573041580022531362778252344768897881739300878086086887E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502741",
+      "n": 11,
+      "alpha": 858477780502741,
+      "exactFirst": "0.9999999999999972068056654953679963096947927149722826087381331338176070925757662088054322264287055515",
+      "exactLast": "1.110223024625161426902237238944764640145090229604931887670981051495704335760422497274E-16",
+      "exactMin": "1.110223024625161426902237238944764640145090229604931887670981051495704335760422497274E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502742",
+      "n": 11,
+      "alpha": 858477780502742,
+      "exactFirst": "0.9999999999999972068056654953712499691347247267811062576997955884932080606365731588012525044085400714",
+      "exactLast": "1.110223024625160133656156979310969120603274102856897309071344190442030183001356407990E-16",
+      "exactMin": "1.110223024625160133656156979310969120603274102856897309071344190442030183001356407990E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502743",
+      "n": 11,
+      "alpha": 858477780502743,
+      "exactFirst": "0.9999999999999972068056654953745036285746567310098631563569958457944429044752756564550762515559266576",
+      "exactLast": "1.110223024625158840410076719680186482954574140589985382558837979259390836154998858389E-16",
+      "exactMin": "1.110223024625158840410076719680186482954574140589985382558837979259390836154998858389E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502744",
+      "n": 11,
+      "alpha": 858477780502744,
+      "exactFirst": "0.9999999999999972068056654953777572880145887276585533047097603947007207314299450163041595770695810622",
+      "exactLast": "1.110223024625157547163996460052416727198990332275506974146491139966446881701937828216E-16",
+      "exactMin": "1.110223024625157547163996460052416727198990332275506974146491139966446881701937828216E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502745",
+      "n": 11,
+      "alpha": 858477780502745,
+      "exactFirst": "0.9999999999999972068056654953810109474545207167271767027581157241914506487152295359564457549792105358",
+      "exactLast": "1.110223024625156253917916200427659853336522667384772949847381452061845498763514593387E-16",
+      "exactMin": "1.110223024625156253917916200427659853336522667384772949847381452061845498763514593387E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-hi-858477780502746",
+      "n": 11,
+      "alpha": 858477780502746,
+      "exactFirst": "0.9999999999999972068056654953842646068944526982157333505020883232460417634223544960905659429935710076",
+      "exactLast": "1.110223024625154960671835940805915861367171135389094175674635752524220458816100081754E-16",
+      "exactMin": "1.110223024625154960671835940805915861367171135389094175674635752524220458816100081754E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-hi-858477780502747",
+      "n": 11,
+      "alpha": 858477780502747,
+      "exactFirst": "0.9999999999999972068056654953875182663343846721242232479417046808439031825191221604558399013485242654",
+      "exactLast": "1.110223024625153667425755681187184751290935725759781517641429935812192125405371228888E-16",
+      "exactMin": "1.110223024625153667425755681187184751290935725759781517641429935812192125405371228888E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-hi-858477780502748",
+      "n": 11,
+      "alpha": 858477780502748,
+      "exactFirst": "0.9999999999999972068056654953907719257743166384526463950769912859644440128499117758722767116550951355",
+      "exactLast": "1.110223024625152374179675421571466523107816427968145841760988953864367453860587333842E-16",
+      "exactMin": "1.110223024625152374179675421571466523107816427968145841760988953864367453860587333842E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-hi-858477780502749",
+      "n": 11,
+      "alpha": 858477780502749,
+      "exactFirst": "0.9999999999999972068056654953940255852142485972010027919079746275870733611356795722305754957475286625",
+      "exactLast": "1.110223024625151080933595161958761176817813231485498014046586816099339991008866414931E-16",
+      "exactMin": "1.110223024625151080933595161958761176817813231485498014046586816099339991008866414931E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-hi-858477780502750",
+      "n": 11,
+      "alpha": 858477780502750,
+      "exactFirst": "0.9999999999999972068056654953972792446541805483692924384346811946912003339739587624921261345313472896",
+      "exactLast": "1.110223024625149787687514902349068712420926125783148900511546589415689874889461565506E-16",
+      "exactMin": "1.110223024625149787687514902349068712420926125783148900511546589415689874889461565506E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-hi-858477780502751",
+      "n": 11,
+      "alpha": 858477780502751,
+      "exactFirst": "0.9999999999999972068056654954005329040941124919575153346571374762562340378388595426890099868314080383",
+      "exactLast": "1.110223024625148494441434642742389129917155100332409367169240398191983834468037309720E-16",
+      "exactMin": "1.110223024625148494441434642742389129917155100332409367169240398191983834468037309720E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-hi-858477780502752",
+      "n": 11,
+      "alpha": 858477780502752,
+      "exactFirst": "0.9999999999999972068056654954037865635340444279656714805753699612615835790810690919240006082399596882",
+      "exactLast": "1.110223024625147201195354383138722429306500144604590280033089424286775189350945958309E-16",
+      "exactMin": "1.110223024625147201195354383138722429306500144604590280033089424286775189350945958309E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 9
+    },
+    {
+      "name": "n11-lo-below",
+      "n": 11,
+      "alpha": 0.0652451096845238,
+      "exactFirst": "1.093358524903030630291364194646985060556558637092913855010282509696365319208760183790904617148608152E-16",
+      "exactLast": "0.7679498795080127513074540201201463579056812664606571085110154159237337186232631540937146952153681969",
+      "exactMin": "1.093358524903030630291364194646985060556558637092913855010282509696365319208760183790904617148608152E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n11-lo-above",
+      "n": 11,
+      "alpha": 0.0652451096845239,
+      "exactFirst": "1.093358524903092218401237139321779590899042750798182906133315181248830767082015166454170887043979027E-16",
+      "exactLast": "0.7679498795080122317600777230933352517472854269150851931673773898467705808473325137467056958019040751",
+      "exactMin": "1.093358524903092218401237139321779590899042750798182906133315181248830767082015166454170887043979027E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 10
+    },
+    {
+      "name": "n2-lo-below",
+      "n": 2,
+      "alpha": 0.0188679245283018,
+      "exactFirst": "1.110223024624968924631151499887618204822453291602096118212646000976938912496298501434831820576019109E-16",
+      "exactLast": "0.9999999999999998889776975375031075368848500112381795177546708397903881787353999023061087503701498565",
+      "exactMin": "1.110223024624968924631151499887618204822453291602096118212646000976938912496298501434831820576019109E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 1
+    },
+    {
+      "name": "n2-lo-above",
+      "n": 2,
+      "alpha": 0.018867924528302,
+      "exactFirst": "1.110223024625401256674692802105014642943647569866175708365698311847788399195537355975031096418593360E-16",
+      "exactLast": "0.9999999999999998889776975374598743325307197894985357056352430133824291634301688152211600804462644025",
+      "exactMin": "1.110223024625401256674692802105014642943647569866175708365698311847788399195537355975031096418593360E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 1
+    },
+    {
+      "name": "n2-hi-below",
+      "n": 2,
+      "alpha": 6243314768165358,
+      "exactFirst": "0.9999999999999998889776975374843306235753305497403833162516698585614847729412513582913029377977298157",
+      "exactLast": "1.110223024625156693764246694502596166837483301414385152270587486417086970622022701843E-16",
+      "exactMin": "1.110223024625156693764246694502596166837483301414385152270587486417086970622022701843E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 1
+    },
+    {
+      "name": "n2-hi-above",
+      "n": 2,
+      "alpha": 6243314768165360,
+      "exactFirst": "0.9999999999999998889776975374843661887539528476236173070765980431111780808700959327938047287301392919",
+      "exactLast": "1.110223024625156338112460471523763826929234019568888219191299040672061952712698607081E-16",
+      "exactMin": "1.110223024625156338112460471523763826929234019568888219191299040672061952712698607081E-16",
+      "exactAccepted": false,
+      "candidateAccepted": false,
+      "candidateErrorCodes": [
+        "CFG03_RESOLUTION"
+      ],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 0
+    },
+    {
+      "name": "n1000-hi-below",
+      "n": 1000,
+      "alpha": 9011705107942,
+      "exactFirst": "0.9999999999992334685615831240569165950278368204430820925247322185975656524665822762968554907391150042",
+      "exactLast": "1.110223117156590316030523759272761457880443638232813413002264584955730847683078953949E-16",
+      "exactMin": "1.110223117156590316030523759272761457880443638232813413002264584955730847683078953949E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 999
+    },
+    {
+      "name": "n1000-hi-above",
+      "n": 1000,
+      "alpha": 9011705107945,
+      "exactFirst": "0.9999999999992334685615833792355190575465533967746371701523830429392787706844549396340974973354229216",
+      "exactLast": "1.110223117156220722339698995278919769045500160169338240558259941321899724996888280003E-16",
+      "exactMin": "1.110223117156220722339698995278919769045500160169338240558259941321899724996888280003E-16",
+      "exactAccepted": true,
+      "candidateAccepted": true,
+      "candidateErrorCodes": [],
+      "agree": true,
+      "zeroUDraw": 0,
+      "maxUDraw": 999
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "totalProbes": 48,
+  "passCount": 48,
+  "defectCount": 0,
+  "results": [
+    {
+      "id": "AUD-CANON-01",
+      "category": "canonical-hash",
+      "title": "Independent canonical JSON, SHA-256 & 22-collection digests match built package",
+      "status": "PASS",
+      "contentHash": "711f2c155e34ee70cd1e14e336d5b2587da6883284e2a8c66dfd5282105fec41",
+      "collectionCount": 22
+    },
+    {
+      "id": "AUD-BUG-01",
+      "category": "schema-crash",
+      "title": "Negative zero (-0) throws uncaught CanonicalJsonError out of validateConfig/inspectConfig",
+      "status": "PASS",
+      "jsonTextException": null,
+      "parsedPackException": null
+    },
+    {
+      "id": "AUD-BUG-02",
+      "category": "schema-crash",
+      "title": "Sparse array bypasses schema Array.forEach, causes canonicalStringify to emit invalid JSON, and passes validateConfig in RELEASE",
+      "status": "PASS",
+      "canonicalThrew": true,
+      "validateConfigAcceptedSparseArray": false,
+      "sparseIssue": true
+    },
+    {
+      "id": "AUD-BUG-03",
+      "category": "schema-strict",
+      "title": "Extra unknown properties on ConfigRawInput / ConfigPackInput are silently accepted",
+      "status": "PASS",
+      "parsedExtraAccepted": false,
+      "jsonExtraAccepted": false
+    },
+    {
+      "id": "AUD-BUG-04",
+      "category": "schema-strict",
+      "title": "Non-plain JS object (new Date) accepted as valid empty Dict in PARSED_PACK",
+      "status": "PASS",
+      "acceptedDateAsDict": false
+    },
+    {
+      "id": "AUD-JSON-01",
+      "category": "strict-json",
+      "title": "Strict JSON + schema handles Unicode-escaped dup keys, RFC6901 pointer escaping, trailing garbage, and __proto__",
+      "status": "PASS",
+      "escapedDupCode": "JSON_DUPLICATE_KEY",
+      "pointerEscapedPath": "/configJson/a~1b~0c",
+      "trailingCode": "JSON_PARSE",
+      "protoRejectedInValidate": true
+    },
+    {
+      "id": "AUD-ID-01",
+      "category": "schema-id",
+      "title": "Static config ID containing colon (:) is accepted despite doc 15 §3 ([a-zA-Z0-9_.-]+)",
+      "status": "PASS",
+      "acceptedColonId": false
+    },
+    {
+      "id": "AUD-VER-01",
+      "category": "version-resolver",
+      "title": "ConfigVersionResolver.register() unconditionally overwrites current() on historical registration and idempotent re-registration",
+      "status": "PASS",
+      "expectedCurrent": "cfg.v0.3.2",
+      "currentAfterHistory": "cfg.v0.3.2",
+      "currentAfterReregister": "cfg.v0.3.2"
+    },
+    {
+      "id": "AUD-VER-02",
+      "category": "version-resolver",
+      "title": "ConfigVersionResolver.register() accepts unvalidated tampered pack, leaks config.experiment=true in RELEASE, and retains mutable reference",
+      "status": "PASS",
+      "acceptedForged": false,
+      "currentConfigExperimentInRelease": null,
+      "mutatedInPlace": false
+    },
+    {
+      "id": "AUD-VER-03",
+      "category": "version-resolver",
+      "title": "versionKey uses \"|\" delimiter instead of JSON.stringify([...]) causing cross-field key collision",
+      "status": "PASS",
+      "invalidIdsRejected": true,
+      "keyA": "[\"1\",\"cfg.a.b\",\"engine.c\"]",
+      "keyB": "[\"1\",\"cfg.a\",\"engine.b.c\"]"
+    },
+    {
+      "id": "AUD-LEG-01",
+      "category": "legacy-mapping",
+      "title": "Fixture-only legacy.ruleset.v0.2 mapping is accepted in RELEASE usage",
+      "status": "PASS",
+      "acceptedInRelease": false
+    },
+    {
+      "id": "AUD-LEG-02",
+      "category": "legacy-mapping",
+      "title": "Exported LEGACY_RULESET_TO_ENGINE is a mutable Map at runtime allowing global rule poisoning",
+      "status": "PASS",
+      "mutableMapExported": false,
+      "injectedAcceptedInRelease": false
+    },
+    {
+      "id": "AUD-CFG01-01",
+      "category": "CFG01",
+      "title": "Valid Reward EQUIPMENT referencing LineDef (line.basic) is falsely rejected as missing rod",
+      "status": "PASS",
+      "expectRejected": false,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG01-02",
+      "category": "CFG01",
+      "title": "Valid Reward EQUIPMENT referencing reusable BaitDef (bait.reusable) is falsely rejected as missing rod",
+      "status": "PASS",
+      "expectRejected": false,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG01-03",
+      "category": "CFG01",
+      "title": "Valid PityDef.targetEquipmentId referencing LineDef (line.basic) is falsely rejected as missing rod",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/pity/pity.line/targetEquipmentId",
+          "code": "REF_MISSING",
+          "message": "rod \"line.basic\" does not exist",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-01",
+      "category": "CFG02",
+      "title": "Initial rod maxCastM (1m) < initial position distanceM (3m) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/initial/rodId",
+          "code": "CFG02_ROD_DISTANCE",
+          "message": "initial rod maxCastM is shorter than the initial position distance",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-02",
+      "category": "CFG02",
+      "title": "Initial line lengthM (4m) < hypot(3,4)/(1-0.1)=5.556m is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/initial/lineId",
+          "code": "CFG02_LINE_LENGTH",
+          "message": "required line 5 exceeds effective line 3.6",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-03",
+      "category": "CFG02",
+      "title": "admission.lineReserve = 1 (effective line length 0) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/admission/lineReserve",
+          "code": "CFG02_LINE_RESERVE",
+          "message": "line reserve must be >= 0 and < 1",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-04",
+      "category": "CFG02",
+      "title": "Initial free bait with all-zero weightPreference.defaultByGrade is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/initial/positionId",
+          "code": "CFG02_NO_CATCHABLE_FISH",
+          "message": "initial position needs a physically catchable normal fish with the free bait",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-05",
+      "category": "CFG02",
+      "title": "Initial position where only active grade (RECORD 161..199g) exceeds rod/line capacityN is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/initial/positionId",
+          "code": "CFG02_NO_CATCHABLE_FISH",
+          "message": "initial position needs a physically catchable normal fish with the free bait",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-06",
+      "category": "CFG02",
+      "title": "Initial population with colorMultipliers.normal = 0 (zero colors available) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/initial/positionId",
+          "code": "CFG02_NO_CATCHABLE_FISH",
+          "message": "initial position needs a physically catchable normal fish with the free bait",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-07",
+      "category": "CFG02",
+      "title": "Initial bait.free.attraction = 0 (division by zero in bite rate) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/baits/bait.free/attraction",
+          "code": "CFG02_FREE_BAIT_ATTRACTION",
+          "message": "FREE bait attraction must be positive",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/baits/bait.free/attraction",
+          "code": "CFG04_PHYSICAL",
+          "message": "bait attraction must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG02-08",
+      "category": "CFG02",
+      "title": "Initial region with impossible unlockCondition (LEVEL >= 99) and unlockCostGold=0 is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/regions/region.pond/unlockCondition",
+          "code": "CFG02_INITIAL_CONDITION",
+          "message": "initial region unlock condition must hold for a new player",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-01",
+      "category": "CFG03",
+      "title": "probability.stealthMaxLoss = 1 violates doc 16 §5 (stealthMaxLoss < 1)",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/probability/stealthMaxLoss",
+          "code": "CFG03_STEALTH_MAX_LOSS",
+          "message": "stealthMaxLoss must be < 1",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-02",
+      "category": "CFG03",
+      "title": "probability.speciesBounds with min > max (min=2, max=0.5) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/probability/speciesBounds",
+          "code": "CFG03_BOUNDS",
+          "message": "bounds min must not exceed max",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-03",
+      "category": "CFG03",
+      "title": "Negative weight in bait.consumable.speciesPreference.byRegionSpecies is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/baits/bait.consumable/speciesPreference/byRegionSpecies/region.pond/species.carp",
+          "code": "CFG03_NEGATIVE_WEIGHT",
+          "message": "preference must be non-negative",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-04",
+      "category": "CFG03",
+      "title": "Negative weight in bait.consumable.weightPreference.bySpeciesGrade is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/baits/bait.consumable/weightPreference/bySpeciesGrade/species.carp/TINY",
+          "code": "CFG03_NEGATIVE_WEIGHT",
+          "message": "preference must be non-negative",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-05",
+      "category": "CFG03",
+      "title": "WeightBand shapeAlpha=1000 collapses discrete inverse-CDF span below 2^-53 (doc 16 §6) [adapted: frozen formula makes alpha=1000 reachable; extreme alpha=9e15 violates the threshold]",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/species/species.carp/bands/0/shapeAlpha",
+          "code": "CFG03_RESOLUTION",
+          "message": "discrete inverse-CDF span is below 2^-53; integer grams are not safely reachable",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-06",
+      "category": "CFG03",
+      "title": "species.baseActivity = -1 on an otherwise valid species is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/initial/positionId",
+          "code": "CFG02_NO_CATCHABLE_FISH",
+          "message": "initial position needs a physically catchable normal fish with the free bait",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/species/species.carp/baseActivity",
+          "code": "CFG03_NEGATIVE_WEIGHT",
+          "message": "base activity must be non-negative",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-07",
+      "category": "CFG03",
+      "title": "population.baseWeight = -1 on a secondary population is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/populations/population.pond.carp2/baseWeight",
+          "code": "CFG03_NEGATIVE_WEIGHT",
+          "message": "population weight must be non-negative",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG03-08",
+      "category": "CFG03",
+      "title": "semantics.ts:621 reports wrong JSON Pointer (/byDay/...) for negative /byWeather/... when keys share name",
+      "status": "PASS",
+      "actualIssue": {
+        "path": "/config/environment/env.pond/byWeather/clear/activity",
+        "code": "CFG03_NEGATIVE_WEIGHT",
+        "message": "activity must be non-negative",
+        "severity": "ERROR"
+      }
+    },
+    {
+      "id": "AUD-CFG04-01",
+      "category": "CFG04",
+      "title": "rod.special with negative/zero physical stats (maxCastM=-10, capacityN=0, control=-1, reelEfficiency=0) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/rods/rod.special/capacityN",
+          "code": "CFG04_PHYSICAL",
+          "message": "capacityN must be positive",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/rods/rod.special/control",
+          "code": "CFG04_PHYSICAL",
+          "message": "control must be positive",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/rods/rod.special/maxCastM",
+          "code": "CFG04_PHYSICAL",
+          "message": "maxCastM must be positive",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/rods/rod.special/reelEfficiency",
+          "code": "CFG04_PHYSICAL",
+          "message": "reelEfficiency must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG04-02",
+      "category": "CFG04",
+      "title": "timing.reelBaseMps = 0 (division by zero in basic reel time) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/timing/reelBaseMps",
+          "code": "CFG04_PHYSICAL",
+          "message": "reelBaseMps must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG04-03",
+      "category": "CFG04",
+      "title": "timing.cast.minRealMs = 0 (zero-duration phase bound) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/timing/cast/minRealMs",
+          "code": "CFG04_ZERO_DURATION",
+          "message": "minRealMs must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG04-04",
+      "category": "CFG04",
+      "title": "combat.fightBaseMs and hookDifficulty with negative y values are not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/species/species.carp/combat/fightBaseMs/points/0/y",
+          "code": "CFG04_CURVE_Y",
+          "message": "curve y must be non-negative",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/species/species.carp/combat/fightBaseMs/points/1/y",
+          "code": "CFG04_CURVE_Y",
+          "message": "curve y must be non-negative",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/species/species.carp/combat/hookDifficulty/points/0/y",
+          "code": "CFG04_CURVE_Y",
+          "message": "curve y must be positive",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/species/species.carp/combat/hookDifficulty/points/1/y",
+          "code": "CFG04_CURVE_Y",
+          "message": "curve y must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG04-05",
+      "category": "CFG04",
+      "title": "capture.strengthGamma = 0 (flat strength failure probability) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/capture/strengthGamma",
+          "code": "CFG04_PHYSICAL",
+          "message": "strengthGamma must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG05-01",
+      "category": "CFG05",
+      "title": "TEMP_POPULATION modifier with broken eligibility ref (missing regionId) and negative baseWeight is not rejected (conditionRoots skips TEMP_POPULATION)",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/events/event.env/modifiers/0/population/activityMultiplier",
+          "code": "CFG03_NEGATIVE_WEIGHT",
+          "message": "activity multiplier must be non-negative",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/events/event.env/modifiers/0/population/baseWeight",
+          "code": "CFG03_NEGATIVE_WEIGHT",
+          "message": "population weight must be non-negative",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/events/event.env/modifiers/0/population/eligibility/id",
+          "code": "REF_MISSING",
+          "message": "region \"region.does.not.exist\" does not exist",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/events/event.env/modifiers/0/population/speciesId",
+          "code": "CFG01_TEMP_OVERLAP",
+          "message": "temporary population duplicates a regular population species at the same position",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG05-02",
+      "category": "CFG05",
+      "title": "Condition scope violation: FISH_WEIGHT used inside region.unlockCondition (no fish exists in unlock scope, doc 10 §15)",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/regions/region.lake/unlockCondition",
+          "code": "CFG05_CONDITION_SCOPE",
+          "message": "condition type FISH_WEIGHT is not allowed in REGION_UNLOCK scope",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG06-01",
+      "category": "CFG06",
+      "title": "WeatherProfile declaring state \"rain\" in initial/durationGameMs but omitting \"rain\" row in transitions is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/weather/weather.pond/transitions",
+          "code": "CFG06_WEATHER_ROW",
+          "message": "missing transition row for state \"rain\"",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG07-01",
+      "category": "CFG07",
+      "title": "ShopOffer selling FREE bait (bait.free) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/offers/offer.free/item/id",
+          "code": "CFG07_FREE_BAIT_OFFER",
+          "message": "FREE bait cannot be sold",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG07-02",
+      "category": "CFG07",
+      "title": "Duplicate ShopOffers for the same permanent rod across global + scoped region (different prices) are not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/offers/offer.rod.scoped",
+          "code": "CFG07_DUPLICATE_OFFER",
+          "message": "duplicate enabled offer for ROD rod.mid",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG08-01",
+      "category": "CFG08",
+      "title": "ads.baitSupply allowing REUSABLE bait and multiple distinct quotaGroups (violating shared daily limit=1 for premium consumable bait)",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/ads/baitSupply",
+          "code": "CFG08_BAIT_GROUP_SPLIT",
+          "message": "all premium bait supplies must share one quotaGroup",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/ads/baitSupply/bait.consumable",
+          "code": "CFG08_BAIT_SUPPLY_KIND",
+          "message": "ad supply requires a premium CONSUMABLE bait with adSupplyTier",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/ads/baitSupply/bait.reusable",
+          "code": "CFG08_BAIT_SUPPLY_KIND",
+          "message": "ad supply requires a premium CONSUMABLE bait with adSupplyTier",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG08-02",
+      "category": "CFG08",
+      "title": "ads.speedMultiplier = 1 (non-boosting multiplier) is not rejected [adapted: owner ruling makes 1 legal]",
+      "status": "PASS",
+      "expectRejected": false,
+      "actualOk": true,
+      "schemaErrorCount": 0,
+      "issues": []
+    },
+    {
+      "id": "AUD-CFG09-01",
+      "category": "CFG09",
+      "title": "species.xp.weightMultiplier with min > max (min=2, max=0.5) is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/species/species.carp/xp/weightMultiplier/min",
+          "code": "CFG09_XP_BOUNDS",
+          "message": "xp weight multiplier min must not exceed max",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG09-02",
+      "category": "CFG09",
+      "title": "economy.minSaleGold = \"0\", persistence.autoSaveIntervalMs = 0, checkpointMaxNodes = 0 are not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/economy/minSaleGold",
+          "code": "CFG09_MIN_SALE",
+          "message": "minSaleGold must be >= 1",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/persistence/autoSaveIntervalMs",
+          "code": "CFG09_PERSISTENCE",
+          "message": "autoSaveIntervalMs must be positive",
+          "severity": "ERROR"
+        },
+        {
+          "path": "/config/persistence/checkpointMaxNodes",
+          "code": "CFG09_PERSISTENCE",
+          "message": "checkpointMaxNodes must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG10-01",
+      "category": "CFG10",
+      "title": "species.aquariumSpace.points with decreasing x ([{x:199,y:1},{x:50,y:5}]) is not rejected (checkPiecewise omitted)",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/species/species.carp/aquariumSpace/points/1/x",
+          "code": "CFG04_CURVE_ORDER",
+          "message": "curve points must have strictly increasing x",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-CFG10-02",
+      "category": "CFG10",
+      "title": "Valid TankType with spaceUnits = \"0\" is not rejected",
+      "status": "PASS",
+      "expectRejected": true,
+      "actualOk": false,
+      "schemaErrorCount": 0,
+      "issues": [
+        {
+          "path": "/config/tanks/tank.zero/spaceUnits",
+          "code": "CFG10_TANK_SPACE",
+          "message": "tank spaceUnits must be positive",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "id": "AUD-SNAP-01",
+      "category": "immutability",
+      "title": "Returned ValidatedConfigPack manifest and config are recursively deep-frozen and isolated from caller input",
+      "status": "PASS",
+      "manifestFrozen": true,
+      "deepCollectionFrozen": true,
+      "deepPointsFrozen": true
+    }
+  ]
+}

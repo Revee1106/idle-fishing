@@ -1,0 +1,36 @@
+{
+  "threshold": 1.1102230246251565e-16,
+  "note": "Exact decimal span decides acceptance. The frozen double sampler can still land in the last bucket for tail-below; the sampling formula is not changed.",
+  "cases": [
+    {
+      "name": "tail-above",
+      "n": 11,
+      "alpha": 858477780502743,
+      "exactFirst": "0.9999999999999972068056654953745036285746567310098631563569958457944429044752756564550762515559266576",
+      "exactLast": "1.110223024625158840410076719680186482954574140589985382558837979259390836154998858389E-16",
+      "exactSpanAtLeast2Pow53": true,
+      "doubleSamplerMaxUIndex": 10,
+      "validatorAccepted": true
+    },
+    {
+      "name": "tail-below",
+      "n": 11,
+      "alpha": 858477780502745,
+      "exactFirst": "0.9999999999999972068056654953810109474545207167271767027581157241914506487152295359564457549792105358",
+      "exactLast": "1.110223024625156253917916200427659853336522667384772949847381452061845498763514593387E-16",
+      "exactSpanAtLeast2Pow53": false,
+      "doubleSamplerMaxUIndex": 10,
+      "validatorAccepted": false
+    },
+    {
+      "name": "tail-075",
+      "n": 11,
+      "alpha": 1073097225628430,
+      "exactFirst": "0.9999999999999977654445323963015816756444462838667234899416044140687298842354200289690285681028756388",
+      "exactLast": "8.88178419700126047591958483304599270612894418410822674883431804513720617028847973192E-17",
+      "exactSpanAtLeast2Pow53": false,
+      "doubleSamplerMaxUIndex": 9,
+      "validatorAccepted": false
+    }
+  ]
+}

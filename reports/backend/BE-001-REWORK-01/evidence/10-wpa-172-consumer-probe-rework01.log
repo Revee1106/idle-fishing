@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "contractsSrcSha256": "e6f634040262743e8c758efd60a37723a98b7fb1c331c4ffe9159eec622f93b2",
+  "contractsExportCount": 172,
+  "genericContractsCount": 4,
+  "genericContracts": [
+    "Dict",
+    "Result",
+    "Page",
+    "DeepReadonly"
+  ],
+  "runtimeExportKeys": [],
+  "nodeNext172StrictCompile": "PASS",
+  "bundler172StrictCompile": "PASS",
+  "negativeTypeAssertions": "PASS (4/4 @ts-expect-error verified)",
+  "forbiddenScanContractsSrc": [],
+  "forbiddenScanGameConfigSrc": []
+}
+EXIT=0

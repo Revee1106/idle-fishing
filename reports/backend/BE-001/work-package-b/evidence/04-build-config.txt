@@ -1,0 +1,31 @@
+BE-001 B: game-config build
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+EXIT=0
+--- dist ---
+canonical.d.ts
+canonical.js
+config-api.d.ts
+config-api.js
+index.d.ts
+index.js
+manifest.d.ts
+manifest.js
+schema.d.ts
+schema.js
+semantics.d.ts
+semantics.js
+sha256.d.ts
+sha256.js
+strict-json.d.ts
+strict-json.js
+util.d.ts
+util.js
+version-resolver.d.ts
+version-resolver.js

@@ -1,0 +1,236 @@
+{
+  "probes": [
+    {
+      "id": "R3-BASE",
+      "group": "SANITY",
+      "expectedOk": true,
+      "actualOk": true,
+      "match": true,
+      "issues": [],
+      "note": "Baseline valid formal config"
+    },
+    {
+      "id": "R3-STAT-LTE-NOT-EMPTY-POOL",
+      "group": "N03-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "match": true,
+      "issues": [],
+      "note": "Valid non-initial position gated by attempts > 5 (NOT(STAT LTE 5)) must NOT be rejected as CFG02_EMPTY_POOL"
+    },
+    {
+      "id": "R3-STAT-LTE-NOT-ZERO-EMPTY-POOL",
+      "group": "N03-N04",
+      "expectedOk": true,
+      "actualOk": true,
+      "match": true,
+      "issues": [],
+      "note": "Valid non-initial position gated by attempts > 0 (NOT(STAT LTE 0)) must NOT be rejected as CFG02_EMPTY_POOL"
+    },
+    {
+      "id": "R3-STAT-LTE-FIGHT-BYPASS",
+      "group": "N03-N04-N07",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG04_STAGE_WORK",
+          "/config/timing/fight",
+          "fight work cannot complete within maxActiveMs at normal speed"
+        ]
+      ],
+      "note": "Reachable population (attempts > 0) with 500s fightBaseMs vs 60s maxActiveMs MUST be rejected with CFG04_STAGE_WORK"
+    },
+    {
+      "id": "R3-FIGHT-CURVE-BELOW-MINX",
+      "group": "N07",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG04_STAGE_WORK",
+          "/config/timing/fight",
+          "fight work cannot complete within maxActiveMs at normal speed"
+        ]
+      ],
+      "note": "Single-point constant fightBaseMs curve below minWeightG (x=1, y=500000ms > 60000ms) MUST be rejected with CFG04_STAGE_WORK"
+    },
+    {
+      "id": "R3-FIGHT-CURVE-ABOVE-MAXX",
+      "group": "N07",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG04_STAGE_WORK",
+          "/config/timing/fight",
+          "fight work cannot complete within maxActiveMs at normal speed"
+        ]
+      ],
+      "note": "Single-point constant fightBaseMs curve above maxWeightG (x=500, y=500000ms > 60000ms) MUST be rejected with CFG04_STAGE_WORK"
+    },
+    {
+      "id": "R3-EVENT-DISCOVERY-VALID",
+      "group": "N02",
+      "expectedOk": true,
+      "actualOk": true,
+      "match": true,
+      "issues": [],
+      "note": "Valid DISCOVERY event (trigger=AFTER_SETTLEMENT) MUST be accepted by validateGameConfigShape and validateConfig"
+    },
+    {
+      "id": "R3-EVENT-EXTRA-VALID",
+      "group": "N02",
+      "expectedOk": true,
+      "actualOk": true,
+      "match": true,
+      "issues": [],
+      "note": "Control: valid EXTRA event (trigger=AFTER_SETTLEMENT)"
+    },
+    {
+      "id": "R3-PROBE-SPECIES-BOUNDS-ZERO",
+      "group": "N06-PROBE",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG03_BOUNDS",
+          "/config/probability/speciesBounds",
+          "bounds max must be positive"
+        ]
+      ],
+      "note": "Probe: speciesBounds={min:0,max:0} clamps all speciesWeight to 0 (permanent empty pool)"
+    },
+    {
+      "id": "R3-PROBE-GRADE-BOUNDS-ZERO",
+      "group": "N06-PROBE",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG03_BOUNDS",
+          "/config/probability/gradeBounds",
+          "bounds max must be positive"
+        ]
+      ],
+      "note": "Probe: gradeBounds={min:0,max:0} clamps all gradeEnv to 0"
+    },
+    {
+      "id": "R3-PROBE-COLOR-BOUNDS-ZERO",
+      "group": "N06-PROBE",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG03_BOUNDS",
+          "/config/probability/colorBounds",
+          "bounds max must be positive"
+        ]
+      ],
+      "note": "Probe: colorBounds={min:0,max:0} clamps normal color weight to 0"
+    },
+    {
+      "id": "R3-PROBE-ACTIVITY-BOUNDS-ZERO",
+      "group": "N06",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG03_BOUNDS",
+          "/config/probability/activityBounds",
+          "bounds max must be positive"
+        ]
+      ],
+      "note": "activityBounds={min:0,max:0} must be rejected"
+    },
+    {
+      "id": "R3-PROBE-TIMING-ACTIVITY-ZERO",
+      "group": "N06",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG04_DURATION_ORDER",
+          "/config/timing/activity",
+          "bounds max must be positive"
+        ]
+      ],
+      "note": "timing.activity={min:0,max:0} must be rejected"
+    },
+    {
+      "id": "R3-PROBE-INITIAL-ELIGIBLE-ATTEMPTS-0",
+      "group": "N03",
+      "expectedOk": true,
+      "actualOk": true,
+      "match": true,
+      "issues": [],
+      "note": "ELIGIBLE_ATTEMPTS min=0 valid in replacement event"
+    },
+    {
+      "id": "R3-PROBE-REPLACEMENT-RECOVERY-BELOW-MIN",
+      "group": "N07",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG04_RECOVERY_WORK",
+          "/config/events/event.rep/recoveryMs",
+          "recoveryMs must fall within fight work bounds"
+        ]
+      ],
+      "note": "recoveryMs < fight.minWorkMs must be rejected"
+    },
+    {
+      "id": "R3-PROBE-REPLACEMENT-RECOVERY-ABOVE-MAXWORK",
+      "group": "N07",
+      "expectedOk": false,
+      "actualOk": false,
+      "match": true,
+      "issues": [
+        [
+          "ERROR",
+          "CFG04_RECOVERY_WORK",
+          "/config/events/event.rep/recoveryMs",
+          "recoveryMs must fall within fight work bounds"
+        ]
+      ],
+      "note": "recoveryMs > fight.maxWorkMs must be rejected"
+    }
+  ],
+  "n01Checks": {
+    "allFrozen": true,
+    "currentStillA": true,
+    "getStillA": true,
+    "manifestStillA": true,
+    "unregisteredB": true
+  },
+  "n10Checks": {
+    "runtimeRunConfigValidation": "undefined",
+    "runtimeValidateConfigForTesting": "function",
+    "distIndexJsHasRunConfigValidation": false,
+    "distIndexDtsHasRunConfigValidation": false,
+    "distConfigApiDtsHasRunConfigValidation": false,
+    "distConfigApiDtsHasValidationOptions": false,
+    "packageExports": [
+      "."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+# BE-001-REWORK-01 evidence manifest (SHA-256, actual file bytes)
+# Base candidate: 9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3; parent 250f377f9df3ce8d1a4312f097268a51f61965ec
+# New files are LF; hashes are computed over the exact on-disk bytes.
+# Last two entries are the unchanged frozen contract sources (references).
+#
+5324976749cde7eb7a73532aa2bce19ec8b231022f11acf2bcef985b976bbd86 *packages/game-config/src/util.ts
+892b53625783438689ae4d34a50a17dafb990cd487417e5ec48cec7d29b5203a *packages/game-config/src/canonical.ts
+e289d5459dd373481a02a72c28096fbe8af6b6592cbdf29ff1a6f96b21c4c341 *packages/game-config/src/manifest.ts
+0a5df4b5d544d98a2b337afcb905aa0935d76a15a4f6193455082698017120da *packages/game-config/src/schema.ts
+439d669a162d0ec2ed2f27d751fc045913c412d4a1d66d1a202318c3ed2f7a2a *packages/game-config/src/config-api.ts
+c7d6a3f49b0ccbe471e95e393ddf6dd8f0f5911955c5497e35e44a81c67b0338 *packages/game-config/src/version-resolver.ts
+6a4211b02af9e9e7e208ecce846a52da58531baa3c4b04462c03542166b9c5d3 *packages/game-config/src/semantics.ts
+6135278b7d331c040af813a2628e037ad037eab891d3242eef6207eda5499fd7 *packages/game-config/src/index.ts
+50da607f9d801a828d0d52c277811371ef9aa796086504253a2129602a315fbd *packages/game-config/src/json-schema.ts
+0cbdfbbb3dcdaa8987ed7a27f4330ccd905d484585c043e2d7ceb805f905213b *tests/backend/be-001/config-fixtures.ts
+76f61cfc38e173138f36f1227c07831b907d660f480437ea3ed36c18863a8ace *tests/backend/be-001/config-semantics.test.ts
+28783287bccff52bcec8f4f085eff675ffb32180561d37f92f8a66dc2b28c906 *tests/backend/be-001/config-usage-version.test.ts
+a51f6c0f4f328fc04ccb7552b3ac58ae12f3d76d73a002065cf9811f59394d15 *tests/backend/be-001/rework01-regressions.test.ts
+39e054d09aebea029a849a410696ae378eab419093d35c3b9326455625778aa0 *reports/backend/BE-001-REWORK-01/IMPLEMENTATION_REPORT.md
+5b01ccb45ba61fc7b3287819b280c3fa867ef633de4b6806fb35dbca0a98e1e1 *reports/backend/BE-001-REWORK-01/DEFECT_CLOSURE_MATRIX.md
+a513efa58020cbdbf3fe9d88861fbfe47d72c9668689d1e71fafc253789c9226 *reports/backend/BE-001-REWORK-01/DESIGN_CLARIFICATIONS.md
+ebfe2d0c48cc5ffc971fab8ba0c8f282c4c6504818d861b38d9abf42c865d6e1 *reports/backend/BE-001-REWORK-01/CONFIG_RULE_COVERAGE.md
+a56ed46f9f4becfffd2e6af3add37f97774cd19f5baad618a6f04c368ea13f4b *reports/backend/BE-001-REWORK-01/TEST_REPORT.md
+b881de7c4b38eafb7c77b935ea06565e4cb2359c927f649f04c2aa2600a31453 *reports/backend/BE-001-REWORK-01/ISSUE_REPORT.md
+5dd122d0a8d799f06b4c598323e65105abce8b56f3de93dfa0d7a42c9334b57b *reports/backend/BE-001-REWORK-01/ACCEPTANCE_CHECKLIST.md
+ea5cc4e910bda6535970cf831953a25aa7f932b269fbdae67df56995a49eeeee *reports/backend/BE-001-REWORK-01/evidence/00-original-audit-baseline.log
+bfecc5139a703fddb007e1410c1276ac0457a0d24a62388768f4161acc05210e *reports/backend/BE-001-REWORK-01/evidence/00-original-audit-baseline-results.json
+4e4dd10a47cddb22207faee34e953d2bef5c10c0967938dfdbfd883daca2eba6 *reports/backend/BE-001-REWORK-01/evidence/01-npm-ci.txt
+effa56f3bb28ede2c429ff10c6e5a326effa6847b1654795210d8277d486908f *reports/backend/BE-001-REWORK-01/evidence/02-build-contracts.txt
+403fd5fe0a0ff3151fe3671e3f7b7b5ffc053c9118e059d093a7e5ef96e52d4b *reports/backend/BE-001-REWORK-01/evidence/03-typecheck-contracts.txt
+0001d06303a4fac40dbbc74900c5e3d64eacbcb5c20c0ad00041405f30192510 *reports/backend/BE-001-REWORK-01/evidence/04-typecheck-config.txt
+6d6436ea2780243416d4497323ee8130dee1b9cf70740fefcb0e9615e34b6acc *reports/backend/BE-001-REWORK-01/evidence/05-build-config.txt
+45b8e602a6fdc2d053eeffecf198797b8b0f537d08b0b424ae66f97fd72719b6 *reports/backend/BE-001-REWORK-01/evidence/06-typecheck-consumers.txt
+f7606ae4dcf8ad046bdf4520909ef48d1583d9238d23375cdf4be938290bda39 *reports/backend/BE-001-REWORK-01/evidence/07-test-be001.txt
+5ef71b50f2db43d5c2f39582c69cdab62896652d93424242d38afe4a1546e026 *reports/backend/BE-001-REWORK-01/evidence/08-verify-be001.txt
+091786773a5460884dc5f546c4fc5e930bb8f08aa7698f24b6717c3069623786 *reports/backend/BE-001-REWORK-01/evidence/09-verify-s0.txt
+e863354e13fa6d30517ab2c354cfb46e44b7ad695c68ab3676f82d8f4c882512 *reports/backend/BE-001-REWORK-01/evidence/10-wpa-172-consumer-probe-rework01.mjs
+af9f35a436dd85a4f474e3c77689d631cddca471d0f2557316a8711cc1fb6a8e *reports/backend/BE-001-REWORK-01/evidence/10-wpa-172-consumer-probe-rework01.log
+72a5416cb057652f0ca22237bcc01ca447e00200204aa1bee40c5410bc05cb6d *reports/backend/BE-001-REWORK-01/evidence/11-wpb-adversarial-audit-rework01.mjs
+87d9224eb0cf1a45a9e3775e17d79c52ba9d0a16e7dc718da580cd778f4a528d *reports/backend/BE-001-REWORK-01/evidence/11-wpb-adversarial-audit-rework01.log
+5d58c146b51d0eaec9805bc8e49995cd0d4718bb9837553862bd07785f2f7de1 *reports/backend/BE-001-REWORK-01/evidence/11-wpb-adversarial-results-rework01.json
+40012cbb2afda303c18a2775fc21f3f59fe53c94c3f95271e5cbd70b3c78a376 *reports/backend/BE-001-REWORK-01/evidence/12-contract-identity.txt
+e6f634040262743e8c758efd60a37723a98b7fb1c331c4ffe9159eec622f93b2 *docs/interfaces/contracts.ts
+e6f634040262743e8c758efd60a37723a98b7fb1c331c4ffe9159eec622f93b2 *packages/contracts/src/index.ts

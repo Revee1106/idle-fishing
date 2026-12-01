@@ -1,0 +1,25 @@
+{
+  "name": "@idle-fishing/game-config",
+  "version": "0.0.0-contract",
+  "private": true,
+  "type": "module",
+  "description": "Formal configuration parsing, manifest/digest validation, semantic checks and immutable snapshots (BE-001 work package B).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@idle-fishing/contracts": "0.0.0-contract"
+  }
+}

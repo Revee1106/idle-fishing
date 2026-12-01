@@ -1,0 +1,22 @@
+{
+  "name": "@idle-fishing/contracts",
+  "version": "0.0.0-contract",
+  "private": true,
+  "type": "module",
+  "description": "Frozen v0.3 public interface contract (DESIGN-001 PASS). Type-only package mechanically mapped from docs/interfaces/contracts.ts.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

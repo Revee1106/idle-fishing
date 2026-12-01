@@ -1,0 +1,46 @@
+# BE-001 work package B evidence manifest (SHA-256, LF-normalized)
+# Base: 250f377f9df3ce8d1a4312f097268a51f61965ec (handoff/be-001-contracts)
+# Convention: sha256 of LF-normalized content (line-end CR removed).
+# This matches Git blob content under autocrlf normalization, so hashes are checkout-stable
+# and independent of the Windows working-tree CRLF state. Last two entries are the unchanged
+# frozen contract sources included as references.
+#
+91e7cf1f4b7828757717c70789ae0ff525c638ffa9121a66cf165e9ec89025e6 *packages/game-config/package.json
+562017a709ceb7abe1129509d3e481b176affd46ba8743c06d02e4cbc82e40f6 *packages/game-config/tsconfig.json
+88b8cb2b73bfda855174aca91f03215360e87016c15ce502313c70ba0b5b4e66 *packages/game-config/src/index.ts
+d8801c02dc4f0f3caf587d603090e16e9eb5c2e2f9e7c82fe180000e56d119df *packages/game-config/src/util.ts
+f2e577048ce32aeaa80fb90e7da7df6cf5219c3fcae865e956a1bbad0ccdef39 *packages/game-config/src/canonical.ts
+07181cdb74474aaf402f0f7aabd8c0a2e6d0804363b0f85135f6a89e486e4261 *packages/game-config/src/sha256.ts
+6feaff991c701a9f66faf0b6ff439babeeb90524eda65dd62715109cf765052b *packages/game-config/src/strict-json.ts
+e8da8ef2e43e8ccdb9e7305198f3e39ac5b3ce11e3e518c4e67d77e6e7af23ee *packages/game-config/src/schema.ts
+cfd24932072c667a2bc7f17ba38bf5042611bb7734eea5105c9e56490060eb16 *packages/game-config/src/manifest.ts
+e4f394f4497c9197067b5334b5fc860ceec6f32019e2c2050b8efcaa01152ebc *packages/game-config/src/semantics.ts
+8c14cb12c4d4bdeb60aad213b927e359f1d62e145fcbc7fb410cd0b21114601a *packages/game-config/src/config-api.ts
+0beb069a3a097699b1d0d54d87a07e9728bc4c3cf12269acd4ad74d6a60ee672 *packages/game-config/src/version-resolver.ts
+abf857c7293bd212961e66c3ca3cdc4a5f7457e372d9ea7785eed385723e49a6 *tests/backend/be-001/config-fixtures.ts
+fb0a9668bde28897056101ec8deda07c36374176b5fb712ec905a86a2b6f49d9 *tests/backend/be-001/config-tools.test.ts
+46650b23f391bce3e265207ef41ed46c94717bfa62b4ed4137d390412915823d *tests/backend/be-001/config-schema.test.ts
+0c104445d5f411e6f7485d6fcc6713277f1591c8eddf2b4d7eb7f3df624a4da9 *tests/backend/be-001/config-manifest.test.ts
+24d702a421b54eb05c552b496e89fdab7e24f01bf5bbca22dff06a494b3207d4 *tests/backend/be-001/config-usage-version.test.ts
+3a2ea623b44e403147f49b38a374bbb37533a5b608a63eef8716fd35c0086fa9 *tests/backend/be-001/config-semantics.test.ts
+74c4a3efc0c3c3dcf8ec08a7c7572abf34ecfa380a5c1f692fdbdae77b06b921 *tests/backend/be-001/config-api.test.ts
+1d07677e737925142c15c8599d8720fda041bc42310f7cbd6e9d5e231dde108a *package.json
+f519cf7c3215070927fb0ccd2b8791c17383ea98ac6f89d151a496dfad4836ff *package-lock.json
+d918e377d2294611c7936d6b34a989772863506b4fc2281045ea9743c51a9994 *tsconfig.test.json
+2ee944b3e5f4921e65b515a9c60e845b738d08858ea1a0ae35e9bb75f5c0a75e *reports/backend/BE-001/work-package-b/IMPLEMENTATION_REPORT.md
+67b98da1b316e74a3a04899a6e49bc0a46b944499cc3f68184edad353ec5c074 *reports/backend/BE-001/work-package-b/TEST_REPORT.md
+5be3de194aa60508eb7d32e77951c3de3d2166eb2d4d4768c85aea8075e41788 *reports/backend/BE-001/work-package-b/ISSUE_REPORT.md
+0d3a4340bc8cc2d0ac999ac5163063661191ec648ccf6e8344ded858950a6372 *reports/backend/BE-001/work-package-b/ACCEPTANCE_CHECKLIST.md
+24bc1b9f054d044ce4ca66aab250703bb9505bd10af85145615d41aa4d3e46ad *reports/backend/BE-001/work-package-b/BE-001-ACCEPTANCE-SUMMARY.md
+799558f089e4a7b0c9462b198ef46c32f68ee2d6ad70b5f59c2edff6a3dcbac6 *reports/backend/BE-001/work-package-b/CONFIG_RULE_MAPPING.md
+8a26a594920d032f7cedf2b5b604e10d485f2949dac262abca1c7cf3cf297440 *reports/backend/BE-001/work-package-b/evidence/01-install.txt
+1fb110b6916a77a10e7b6396d1b2b1ef119f41f3e475ac3ee05a6c5797fd0d99 *reports/backend/BE-001/work-package-b/evidence/02-typecheck-contracts.txt
+223e870a7323410e44cb0ba50761dcc6e4d55bae86d01cc468f93a50ac57e95b *reports/backend/BE-001/work-package-b/evidence/03-typecheck-config.txt
+501363eba43c9d20180ec1284266d1ac58a7e6cb896f7dc21abdb4eb58b3ccff *reports/backend/BE-001/work-package-b/evidence/04-build-config.txt
+ce0e1ae6e6fc897f2d25df738a86d609c3f003555d5bc8dd578628ba21d2637c *reports/backend/BE-001/work-package-b/evidence/05-typecheck-consumers.txt
+82d2accb49244201ef78571f7cd95be3bbf4ffe159e4aca2776d20d93e199311 *reports/backend/BE-001/work-package-b/evidence/06-test-be001.txt
+fb556598a631c60fb30ef7e9d90b69fda09aa325a1a1d76113550cc4b1c8a342 *reports/backend/BE-001/work-package-b/evidence/07-verify-be001.txt
+fba58afcdc4510348a95a6f244a7456b861a482dce038393b3d1404ae3e5a536 *reports/backend/BE-001/work-package-b/evidence/08-verify-s0.txt
+43e68a1529f2db8c8af9c5594d01cca8e6c78fff7cf2decbf53329b8ce3ae64c *reports/backend/BE-001/work-package-b/evidence/09-contract-identity.txt
+443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a *docs/interfaces/contracts.ts
+443477d3b1692775c3f9f3925d403e8b0eb434978f59ed9f18846efb9f8bc43a *packages/contracts/src/index.ts
