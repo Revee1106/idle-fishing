@@ -1,0 +1,69 @@
+﻿### 2026-12-01T23:38:14.9719559+08:00
+
+### npm run build:contracts
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+[exit code: 0]
+
+### npm run build
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+[exit code: 0]
+
+### npm run build:config
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+[exit code: 0]
+
+### npm run test:be002 (tail)
+✔ integrateWork rejects time reversal, negative rate and illegal Nat (0.5398ms)
+✔ completionTimeMs returns the first integer ms or null when unreachable/unsafe (0.2089ms)
+✔ safe ms helpers reject non-safe values (0.304ms)
+✔ continuous and sharded integration agree at the same terminal boundary (0.3194ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.6391
+
+[exit code: 0]
+
+### npm run test:be001 (tail)
+✔ R3-N04 speciesBounds, gradeBounds and colorBounds reject a zero maximum (9.7511ms)
+✔ R3-N04 zero lower bound with positive upper bound and positive equal bounds stay legal (6.115ms)
+✔ R3-N04 negative and inverted channel bounds stay rejected with field paths (16.8477ms)
+✔ R3-N04 activity bounds stay closed and no other multiplier becomes strictly positive (9.4099ms)
+ℹ tests 137
+ℹ suites 0
+ℹ pass 137
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2150.4369
+
+[exit code: 0]

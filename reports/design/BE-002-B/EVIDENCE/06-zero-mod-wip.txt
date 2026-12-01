@@ -1,0 +1,36 @@
+﻿date: 2026-12-02T06:32:36.7459670+08:00
+branch: dev/be-002
+HEAD: e5428f56fb9eba027f1c1f918d2ec75a4436086c
+origin/dev/be-002: e5428f56fb9eba027f1c1f918d2ec75a4436086c
+main: 6115f52e95866e577ac1424a8be8d8ab74c34253
+tracked files: 933
+--- git status --porcelain --untracked-files=all ---
+?? reports/design/BE-002-B/EVIDENCE/00-identity-before.txt
+?? reports/design/BE-002-B/EVIDENCE/01-build-and-baseline-tests.txt
+?? reports/design/BE-002-B/EVIDENCE/02-source-identity.txt
+?? reports/design/BE-002-B/EVIDENCE/03-copy-log.txt
+?? reports/design/BE-002-B/EVIDENCE/03-oracle/oracle-out.txt
+?? reports/design/BE-002-B/EVIDENCE/03-oracle/oracle-points.json
+?? reports/design/BE-002-B/EVIDENCE/03-oracle/oracle.py
+?? reports/design/BE-002-B/EVIDENCE/04-probe/probe-current.ts
+?? reports/design/BE-002-B/EVIDENCE/04-probe/probe-err.txt
+?? reports/design/BE-002-B/EVIDENCE/04-probe/probe-out.json
+?? reports/design/BE-002-B/EVIDENCE/05-shadow/semantics.ts
+?? reports/design/BE-002-B/EVIDENCE/05-shadow/util.ts
+?? reports/design/BE-002-B/HANDOFF.md
+?? reports/design/BE-002-B/TASK.md
+--- git diff --stat (tracked, worktree) ---
+--- git diff --cached --stat ---
+--- source hashes vs 02-source-identity.txt ---
+packages/game-core/src/math/numeric.ts match=True
+packages/game-core/src/math/draw.ts match=True
+packages/game-core/src/time/work.ts match=True
+packages/game-core/src/random/xoshiro.ts match=True
+packages/game-core/src/random/random-api.ts match=True
+packages/game-core/src/random/streams.ts match=True
+packages/game-config/src/semantics.ts match=True
+tests/backend/be-001/rework02-invariants.test.ts match=True
+ISSUES.md match=True
+DECISIONS.md match=True
+docs/interfaces/16-核心计算与配置接口.md match=True
+all source hashes match: True
