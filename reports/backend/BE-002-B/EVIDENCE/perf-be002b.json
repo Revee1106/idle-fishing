@@ -1,0 +1,124 @@
+{
+ "environment": {
+  "node": "v24.20.0",
+  "v8": "13.6.233.17-node.53",
+  "platform": "win32 x64",
+  "os": "unknown",
+  "cpus": 6
+ },
+ "note": "Spot micro-benchmark only. Full 24h/single-slice business performance is NOT_RUN until M03/M06/FSM exist.",
+ "results": [
+  {
+   "label": "ratio ordinary (A=100,K=100,D=1)",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 92.371,
+   "meanNs": 93.306
+  },
+  {
+   "label": "ratio tiny product (A=1,K=1e-300,D=1e-300)",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 91.785,
+   "meanNs": 92.258
+  },
+  {
+   "label": "ratio overflow fallback (A=1,K=1e308,D=2)",
+   "iterations": 20000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 2416.135,
+   "meanNs": 2508.525
+  },
+  {
+   "label": "lerpCurve interior segment",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 39.342,
+   "meanNs": 40.091
+  },
+  {
+   "label": "lerpCurve rescaled span (R09 branch)",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 41.676,
+   "meanNs": 42.178
+  },
+  {
+   "label": "certifySpan typical (n=11, alpha=1)",
+   "iterations": 50000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 1245.17,
+   "meanNs": 1275.088
+  },
+  {
+   "label": "certifySpan boundary (n=11, alpha=858477780502744)",
+   "iterations": 20000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 6137.305,
+   "meanNs": 6300.143
+  },
+  {
+   "label": "certifySpan boundary n=2 (alpha=6243314768165359)",
+   "iterations": 20000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 14456.175,
+   "meanNs": 14715.09
+  },
+  {
+   "label": "full config RELEASE validate",
+   "iterations": 200,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 1961837.5,
+   "meanNs": 1997478.854
+  },
+  {
+   "label": "roundMicro",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 76.475,
+   "meanNs": 76.776
+  },
+  {
+   "label": "actionRateMicro",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 15.573,
+   "meanNs": 16.01
+  },
+  {
+   "label": "integrateWork continuous 24h",
+   "iterations": 20000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 221.555,
+   "meanNs": 227.472
+  },
+  {
+   "label": "integrateWork 32 slices (24h)",
+   "iterations": 2000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 11239.05,
+   "meanNs": 11949.57
+  },
+  {
+   "label": "completionTimeMs",
+   "iterations": 200000,
+   "warmup": 2000,
+   "batches": 41,
+   "medianNs": 215.922,
+   "meanNs": 218.258
+  }
+ ]
+}
