@@ -19,6 +19,8 @@ import type {
   TankType,
 } from '@idle-fishing/contracts';
 import { hasOwn, isNat, isPlainObject, makeIssue, natToBigInt, pointer } from './util.ts';
+import { certifySpan, spanRejectionReason } from './span.ts';
+import { maxPiecewiseYInRangeConfig } from './curve.ts';
 
 const GRADES = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'] as const;
 const CONDITION_MAX_DEPTH = 32;
@@ -26,7 +28,6 @@ const CONDITION_MAX_NODES = 1024;
 const INITIAL_ALLOWANCE_MS = 28_800_000;
 const MAX_ALLOWANCE_MS = 86_400_000;
 const QUOTA_TIMEZONE_UTC8 = 480;
-const EPS_2_53 = 2 ** -53;
 
 type Dict<T> = Record<string, T>;
 
@@ -982,18 +983,6 @@ function checkCfg02(config: GameConfig, issues: ConfigIssue[]): void {
 // CFG03: bands, colors, weights, resolution
 // ---------------------------------------------------------------------------
 
-function inverseCdfMinMass(minG: number, maxG: number, alpha: number): number {
-  const n = maxG - minG + 1;
-  if (n <= 1) return 1;
-  if (!(alpha > 0) || !Number.isFinite(alpha)) return 0;
-  // Stable log-domain form of first=(1/n)^(1/alpha) and
-  // last=1-((n-1)/n)^(1/alpha). The naive subtraction loses the last bucket
-  // near the 2^-53 threshold for very large alpha.
-  const first = Math.exp(-Math.log(n) / alpha);
-  const last = -Math.expm1(Math.log1p(-1 / n) / alpha);
-  return Math.min(first, last);
-}
-
 interface BoundsRule {
   readonly minNonNegative?: boolean;
   readonly maxPositive?: boolean;
@@ -1055,9 +1044,16 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
       if (!(band.shapeAlpha > 0)) issues.push(makeIssue(`${bandPath}/shapeAlpha`, 'CFG03_SHAPE_ALPHA', 'shapeAlpha must be positive'));
       if (band.baseWeight < 0) issues.push(makeIssue(`${bandPath}/baseWeight`, 'CFG03_NEGATIVE_WEIGHT', 'band weight must be non-negative'));
       totalWeight += band.baseWeight;
-      const mass = inverseCdfMinMass(band.minG, band.maxG, band.shapeAlpha);
-      if (!(mass >= EPS_2_53)) {
-        issues.push(makeIssue(`${bandPath}/shapeAlpha`, 'CFG03_RESOLUTION', 'discrete inverse-CDF span is below 2^-53; integer grams are not safely reachable'));
+      // B-D01: the theoretical span is decided by the certified classifier,
+      // never by the runtime Math.pow values. UNRESOLVED is fail-closed.
+      const certificate = certifySpan(band.minG, band.maxG, band.shapeAlpha);
+      const rejection = spanRejectionReason(certificate);
+      if (rejection !== null) {
+        issues.push(makeIssue(
+          `${bandPath}/shapeAlpha`,
+          'CFG03_RESOLUTION',
+          `discrete inverse-CDF span is not certified at/above 2^-53 (${rejection}); integer grams are not safely reachable`
+        ));
       }
     });
     if (!(totalWeight > 0)) issues.push(makeIssue(`${speciesPath}/bands`, 'CFG03_ZERO_WEIGHT', 'weight bands must have positive total weight'));
@@ -1150,11 +1146,23 @@ function checkPiecewise(
     return;
   }
   points.forEach((point, index) => {
-    if (options.integerX === true && (!Number.isSafeInteger(point.x) || point.x < 1)) {
-      issues.push(makeIssue(`${path}/${index}/x`, 'CFG04_CURVE_X', 'weight curve x must be a positive integer gram'));
+    // B-D04: control points must be finite (new) and keep the existing domain
+    // rules; both map onto the same field codes, one issue per coordinate.
+    if (options.integerX === true) {
+      if (!Number.isSafeInteger(point.x) || point.x < 1) {
+        issues.push(makeIssue(`${path}/${index}/x`, 'CFG04_CURVE_X', 'weight curve x must be a finite positive integer gram'));
+      }
+    } else if (!Number.isFinite(point.x)) {
+      issues.push(makeIssue(`${path}/${index}/x`, 'CFG04_CURVE_X', 'curve x must be finite'));
     }
-    if (options.positiveY === true && !(point.y > 0)) issues.push(makeIssue(`${path}/${index}/y`, 'CFG04_CURVE_Y', 'curve y must be positive'));
-    if (options.nonNegativeY === true && point.y < 0) issues.push(makeIssue(`${path}/${index}/y`, 'CFG04_CURVE_Y', 'curve y must be non-negative'));
+    const yInDomain =
+      Number.isFinite(point.y) &&
+      (options.positiveY !== true || point.y > 0) &&
+      (options.nonNegativeY !== true || point.y >= 0);
+    if (!yInDomain) {
+      const rule = options.positiveY === true ? 'finite positive' : options.nonNegativeY === true ? 'finite non-negative' : 'finite';
+      issues.push(makeIssue(`${path}/${index}/y`, 'CFG04_CURVE_Y', `curve y must be ${rule}`));
+    }
   });
   for (let index = 1; index < points.length; index += 1) {
     if (!(points[index]!.x > points[index - 1]!.x)) {
@@ -1165,71 +1173,62 @@ function checkPiecewise(
 
 const MICRO_PER_MS = 1_000_000n;
 
-/** round(clamp(baseMs,minWorkMs,maxWorkMs) * 1e6), exactly as doc 16 §4. */
-function requiredWorkMicro(baseMs: number, bounds: { minWorkMs: number; maxWorkMs: number }): bigint | null {
-  const clamped = Math.min(bounds.maxWorkMs, Math.max(bounds.minWorkMs, baseMs));
+/**
+ * B-D04 frozen WorkBound: a certified finite base work, or an explicit reason
+ * for an uncertifiable bound. Uncertifiable paths must fail closed and can
+ * never be rescued by min/max clamping.
+ */
+type WorkBound = { certified: true; baseMs: number } | { certified: false; reason: string };
+
+/**
+ * B-D06 frozen configuration-side quantizer, independent of game-core:
+ * clamp, finite non-negative check, binary64 multiply + Math.round, safe
+ * integer check, positive-zero promotion to 1, then BigInt. Returns null when
+ * the value cannot be quantized (unquantizable).
+ */
+function quantizeCertifiedWork(
+  certifiedBaseMs: number,
+  bounds: { minWorkMs: number; maxWorkMs: number }
+): bigint | null {
+  const clamped = Math.min(bounds.maxWorkMs, Math.max(bounds.minWorkMs, certifiedBaseMs));
   if (!Number.isFinite(clamped) || clamped < 0) return null;
   const rounded = Math.round(clamped * 1_000_000);
-  if (!Number.isFinite(rounded)) return null;
-  return BigInt(rounded);
+  if (!Number.isSafeInteger(rounded)) return null;
+  const micro = rounded === 0 && clamped > 0 ? 1 : rounded;
+  return BigInt(micro);
 }
 
 /**
- * Normal speed is 1e6 micro-work per real ms. ceilDiv(required,1e6) <= maxActive
- * is equivalent to required <= maxActive*1e6 for positive integers.
+ * Stage work gate: certify first, then clamp, quantize and compare against the
+ * normal-speed budget. The field-level duration-order errors stay with
+ * CFG04_DURATION_ORDER and are not duplicated here. Normal speed is 1e6
+ * micro-work per real ms; equality with maxActiveMs * 1e6 is legal.
  */
 function checkStageWork(
-  baseMs: number,
+  bound: WorkBound,
   bounds: { minRealMs: number; maxActiveMs: number; minWorkMs: number; maxWorkMs: number },
   label: string,
   path: string,
   issues: ConfigIssue[]
 ): void {
   if (!(bounds.minWorkMs <= bounds.maxWorkMs)) return;
-  const required = requiredWorkMicro(baseMs, bounds);
+  if (!bound.certified) {
+    issues.push(makeIssue(path, 'CFG04_STAGE_WORK', `${label} work upper bound cannot be certified (uncertified: ${bound.reason})`));
+    return;
+  }
+  const required = quantizeCertifiedWork(bound.baseMs, bounds);
+  if (required === null) {
+    issues.push(makeIssue(path, 'CFG04_STAGE_WORK', `${label} work cannot be quantized to safe micro-units (unquantizable)`));
+    return;
+  }
   const limit = BigInt(bounds.maxActiveMs) * MICRO_PER_MS;
-  if (required === null || required > limit) {
-    issues.push(makeIssue(path, 'CFG04_STAGE_WORK', `${label} work cannot complete within maxActiveMs at normal speed`));
+  if (required > limit) {
+    issues.push(makeIssue(path, 'CFG04_STAGE_WORK', `${label} work cannot complete within maxActiveMs at normal speed (over-time)`));
   }
-}
-
-function piecewiseYAt(points: ReadonlyArray<{ x: number; y: number }>, x: number): number {
-  if (points.length === 0) return 0;
-  if (x <= points[0]!.x) return points[0]!.y;
-  const last = points[points.length - 1]!;
-  if (x >= last.x) return last.y;
-  for (let index = 1; index < points.length; index += 1) {
-    const left = points[index - 1]!;
-    const right = points[index]!;
-    if (x >= left.x && x <= right.x) {
-      const span = right.x - left.x;
-      return span > 0 ? left.y + ((right.y - left.y) * (x - left.x)) / span : Math.max(left.y, right.y);
-    }
-  }
-  return last.y;
-}
-
-function maxPiecewiseYInRange(
-  points: ReadonlyArray<{ x: number; y: number }>,
-  minX: number,
-  maxX: number
-): number {
-  if (points.length === 0) return 0;
-  // lerpCurve clamps outside the control-point domain: x below the first point
-  // takes the first y and x above the last point takes the last y. Evaluating
-  // both range endpoints through piecewiseYAt therefore covers ranges entirely
-  // left or right of the domain; a piecewise linear curve attains its maximum
-  // at a range endpoint or a control point, so interior points complete the
-  // exact maximum over the real weight interval.
-  let best = Math.max(piecewiseYAt(points, minX), piecewiseYAt(points, maxX));
-  for (const point of points) {
-    if (point.x > minX && point.x < maxX && point.y > best) best = point.y;
-  }
-  return Number.isFinite(best) ? Math.max(0, best) : 0;
 }
 
 /** Upper bound of cast work with zero agility reduction at every allowed position. */
-function maxCastBaseMs(config: GameConfig): number {
+function maxCastBaseBound(config: GameConfig): WorkBound {
   let upper = 0;
   for (const rod of Object.values(config.rods)) {
     let farthest = -Infinity;
@@ -1240,18 +1239,41 @@ function maxCastBaseMs(config: GameConfig): number {
       }
     }
     if (Number.isFinite(farthest)) {
-      upper = Math.max(upper, rod.castBaseMs + rod.castMsPerM * farthest);
+      const total = rod.castBaseMs + rod.castMsPerM * farthest;
+      if (!Number.isFinite(total)) return { certified: false, reason: 'cast work upper bound is not finite' };
+      upper = Math.max(upper, total);
     }
   }
-  return upper;
+  return { certified: true, baseMs: upper };
 }
 
-/** Upper bound of fight work over every configured rod/line/position/species path. */
-function maxFightBaseMs(config: GameConfig): number {
+/**
+ * PREPARE entry: the maximum configured prepare work. A non-finite value makes
+ * the stage uncertifiable; an empty map is a legitimate zero bound (PREPARE has
+ * no independent basic work).
+ */
+function prepareBound(values: readonly number[]): WorkBound {
+  let best = 0;
+  for (const value of values) {
+    if (!Number.isFinite(value)) return { certified: false, reason: 'prepare work upper bound is not finite' };
+    if (value > best) best = value;
+  }
+  return { certified: true, baseMs: best };
+}
+
+/**
+ * B-D02 scheme A: the complete fight work upper bound over every structurally
+ * reachable rod/line/position path, including fish that overload the gear but
+ * can still enter FIGHTING. Only permanently unsatisfiable paths are excluded.
+ * A path without reachable species keeps its basic reel work (curve
+ * contribution 0). Any uncertifiable curve/basic/sum poisons the whole bound,
+ * independent of path order. Three-valued `unknown` eligibility is retained.
+ */
+function maxFightBaseBound(config: GameConfig): WorkBound {
   const reserve = config.admission.lineReserve;
-  if (!(reserve >= 0) || !(reserve < 1)) return 0;
+  if (!(reserve >= 0) || !(reserve < 1)) return { certified: true, baseMs: 0 };
   const timing = config.timing;
-  if (!(timing.reelBaseMps > 0)) return 0;
+  if (!(timing.reelBaseMps > 0)) return { certified: true, baseMs: 0 };
 
   const speciesByPosition = new Map<string, Set<string>>();
   const addSpecies = (positionId: string, speciesId: string): void => {
@@ -1289,30 +1311,37 @@ function maxFightBaseMs(config: GameConfig): number {
         if (position.distanceM > rod.maxCastM || position.depthM > rod.maxDepthM) continue;
         const requiredLineM = Math.hypot(position.distanceM, position.depthM);
         if (!(requiredLineM <= line.lengthM * (1 - reserve))) continue;
-        const speciesIds = speciesByPosition.get(position.id);
-        if (speciesIds === undefined || speciesIds.size === 0) continue;
         let extra = 0;
-        for (const speciesId of speciesIds) {
-          const species = config.species[speciesId]!;
-          // Physical load grows monotonically with weight, so the lightest gram
-          // is the easiest one. A fish that overloads this rod/line at its
-          // minimum weight can never enter FIGHTING and adds no work.
-          if (!physicsOk(species, species.minWeightG, rod, line)) continue;
-          extra = Math.max(
-            extra,
-            maxPiecewiseYInRange(species.combat.fightBaseMs.points, species.minWeightG, species.maxWeightG)
-          );
+        const speciesIds = speciesByPosition.get(position.id);
+        if (speciesIds !== undefined) {
+          for (const speciesId of speciesIds) {
+            const species = config.species[speciesId]!;
+            const curveMax = maxPiecewiseYInRangeConfig(
+              species.combat.fightBaseMs.points,
+              species.minWeightG,
+              species.maxWeightG
+            );
+            if (curveMax === null) {
+              return { certified: false, reason: `fight curve maximum cannot be certified for ${speciesId}` };
+            }
+            if (!Number.isFinite(curveMax)) {
+              return { certified: false, reason: `fight curve maximum is not finite for ${speciesId}` };
+            }
+            if (curveMax > extra) extra = curveMax;
+          }
         }
         const basic = Math.max(
           1,
           (timing.reelOperationMs + (1000 * requiredLineM) / timing.reelBaseMps) / rod.reelEfficiency
         );
+        if (!Number.isFinite(basic)) return { certified: false, reason: 'fight basic work is not finite' };
         const total = basic + extra;
-        upper = Number.isFinite(total) ? Math.max(upper, total) : Infinity;
+        if (!Number.isFinite(total)) return { certified: false, reason: 'fight work upper bound is not finite' };
+        if (total > upper) upper = total;
       }
     }
   }
-  return upper;
+  return { certified: true, baseMs: upper };
 }
 
 /** Doc 18 §5: replacement recovery work must be positive and inside the fight work range. */
@@ -1401,10 +1430,9 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
     issues.push(makeIssue('/config/timing/maxRateMicro', 'CFG04_RATE', 'maxRateMicro must be at least 1000000'));
   }
 
-  const prepareUpper = Math.max(0, ...Object.values(timing.prepareMs));
-  checkStageWork(maxCastBaseMs(config), timing.cast, 'cast', '/config/timing/cast', issues);
-  checkStageWork(prepareUpper, timing.prepare, 'prepare', '/config/timing/prepare', issues);
-  checkStageWork(maxFightBaseMs(config), timing.fight, 'fight', '/config/timing/fight', issues);
+  checkStageWork(maxCastBaseBound(config), timing.cast, 'cast', '/config/timing/cast', issues);
+  checkStageWork(prepareBound(Object.values(timing.prepareMs)), timing.prepare, 'prepare', '/config/timing/prepare', issues);
+  checkStageWork(maxFightBaseBound(config), timing.fight, 'fight', '/config/timing/fight', issues);
   checkReplacementRecovery(config, issues);
 
   const capture = config.capture;
@@ -1629,7 +1657,13 @@ function checkCfg08(config: GameConfig, issues: ConfigIssue[]): void {
   }
 
   const ads = config.ads;
-  if (!(ads.speedMultiplier >= 1)) issues.push(makeIssue('/config/ads/speedMultiplier', 'CFG08_AD_SPEED', 'speedMultiplier must be >= 1'));
+  if (!(ads.speedMultiplier >= 1)) {
+    issues.push(makeIssue('/config/ads/speedMultiplier', 'CFG08_AD_SPEED', 'speedMultiplier must be >= 1'));
+  } else if (!Number.isSafeInteger(Math.round(ads.speedMultiplier * 1_000_000))) {
+    // B-D06: reject multipliers the runtime actionRateMicro would refuse
+    // (its pre-cap quantization gate); no new code and no early cap.
+    issues.push(makeIssue('/config/ads/speedMultiplier', 'CFG08_AD_SPEED', 'speedMultiplier exceeds the micro quantization range'));
+  }
   if (!(ads.speedDurationMs > 0)) issues.push(makeIssue('/config/ads/speedDurationMs', 'CFG08_AD_DURATION', 'speed duration must be positive'));
   if (!(ads.extensionMs > 0)) issues.push(makeIssue('/config/ads/extensionMs', 'CFG08_AD_EXTENSION', 'extension must be positive'));
   if (ads.extensionMs > MAX_ALLOWANCE_MS - INITIAL_ALLOWANCE_MS) {

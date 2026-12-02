@@ -20,7 +20,7 @@ function run(mutator: (config: GameConfig) => void): ConfigValidation {
   return validateConfig(rawParsed(mutatePack(mutator, FORMAL)), 'RELEASE');
 }
 
-function issuesOf(result: ConfigValidation): readonly { path: string; code: string; severity: string }[] {
+function issuesOf(result: ConfigValidation): readonly { path: string; code: string; severity: string; message: string }[] {
   return result.ok ? result.data.issues : result.error.issues;
 }
 
@@ -422,8 +422,13 @@ function sampleIndex(n: number, alpha: number, u: number): number {
   return Math.min(n - 1, Math.floor(n * Math.pow(u, alpha)));
 }
 
-test('R2-N05 stable log-domain threshold distinguishes both sides of 2^-53', () => {
-  const accepted = [1, 0.5, 2, 1000, 858477780502743];
+test('R2-N05 certified threshold distinguishes both sides of 2^-53', () => {
+  // BE-002-B revision: the span is decided by the B-D01 certified classifier
+  // (exact binary64 decoding + BigInt fixed-point atanh intervals), not by the
+  // log-domain double helper. The original conflict evidence stays: the double
+  // formula lands in the last bucket for 858477780502745 while the exact span
+  // is below 2^-53, so the configuration must reject it.
+  const accepted = [1, 0.5, 2, 1000, 858477780502743, 858477780502744];
   for (const alpha of accepted) {
     const result = resolutionResult(alpha);
     assert.equal(result.ok, true, `alpha=${alpha}: ${errorCodes(result).join(',')}`);
@@ -435,6 +440,27 @@ test('R2-N05 stable log-domain threshold distinguishes both sides of 2^-53', () 
     expectError(result, 'CFG03_RESOLUTION', '/config/species/species.carp/bands/5/shapeAlpha');
     assert.deepEqual(errorCodes(result), ['CFG03_RESOLUTION'], `alpha=${alpha} must fail only on resolution`);
   }
+});
+
+test('R2-N05 X01/X02: exact binary64 counterexamples are rejected at the real config entry', () => {
+  const bandPath = '/config/species/species.carp/bands/5/shapeAlpha';
+  // X01 (n = 2): the middle double is the ISS-007 exact counterexample that
+  // the old double helper accepted.
+  assert.equal(resolutionResult(6243314768165358, 2).ok, true);
+  expectError(resolutionResult(6243314768165359, 2), 'CFG03_RESOLUTION', bandPath);
+  expectError(resolutionResult(6243314768165360, 2), 'CFG03_RESOLUTION', bandPath);
+
+  // X02 (n = 11): 858477780502744 is the largest accepted double;
+  // 858477780502744.9 parses to the real double .875 (old mis-accept) and
+  // 858477780502745 is the canonical counterexample.
+  assert.equal(resolutionResult(858477780502744, 11).ok, true);
+  expectError(resolutionResult(858477780502744.9, 11), 'CFG03_RESOLUTION', bandPath);
+  expectError(resolutionResult(858477780502745, 11), 'CFG03_RESOLUTION', bandPath);
+
+  // X02 (n = 100): old mis-reject now accepted, old mis-accept now rejected.
+  const n100Accept = resolutionResult(0.12535577716556084, 100);
+  assert.equal(n100Accept.ok, true, errorCodes(n100Accept).join(','));
+  expectError(resolutionResult(90525377609554.86, 100), 'CFG03_RESOLUTION', bandPath);
 });
 
 test('R2-N05 single-gram and safe-integer ranges remain legal', () => {
@@ -452,9 +478,10 @@ test('R2-N05 U=0 and U=1-2^-53 reach the configured endpoints', () => {
   assert.equal(sampleIndex(11, 2, uMax), 10);
   assert.equal(sampleIndex(11, 1000, uMax), 10);
   assert.equal(sampleIndex(11, 858477780502743, uMax), 10);
-  // Documented floating-point conflict: the double formula happens to land in
-  // the last bucket for this alpha even though the exact decimal span is below
-  // 2^-53. The frozen resolution rule rejects it; the sampling formula is not changed.
+  // Diagnostic only, never a configuration pass condition: the legacy float
+  // expression happens to land in the last bucket for this alpha even though
+  // the exact theoretical span is below 2^-53. The certified classifier
+  // rejects the configuration; the legacy sampling formula is unchanged.
   assert.equal(sampleIndex(11, 858477780502745, uMax), 10);
   expectError(resolutionResult(858477780502745), 'CFG03_RESOLUTION');
 });
@@ -612,14 +639,21 @@ test('R2-N07 permanently ineligible populations contribute no fight work', () =>
   const livePath = run((config) => addHeavy(config, all()));
   expectError(livePath, 'CFG04_STAGE_WORK', '/config/timing/fight');
 
-  // A species that overloads every rod/line at its lightest gram can never be
-  // fought, so its configured fight work must not reject a legal config.
+  // BE-002-B B-D02 scheme A revision (approved R2-N07 change): a physically
+  // overloaded fish can still enter FIGHTING, so its complete work counts.
+  // The old ok:true expectation is replaced by CFG04_STAGE_WORK/over-time.
   const overloaded = run((config) => {
     addHeavy(config, all());
     const heavy = config.species['species.heavy']!;
     config.species['species.heavy'] = { ...heavy, combat: { ...heavy.combat, sustainN: 10_000 } };
   });
-  assert.equal(overloaded.ok, true, errorCodes(overloaded).join(','));
+  expectError(overloaded, 'CFG04_STAGE_WORK', '/config/timing/fight');
+  assert.ok(
+    issuesOf(overloaded).some(
+      (issue) => issue.code === 'CFG04_STAGE_WORK' && issue.path === '/config/timing/fight' && /over-time/.test(issue.message)
+    ),
+    `expected the over-time diagnostic, got ${issuesOf(overloaded).map((issue) => `${issue.code}:${issue.message}`).join('; ')}`
+  );
 });
 
 // ---------------------------------------------------------------------------
