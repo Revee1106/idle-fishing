@@ -44,16 +44,20 @@ const index = Math.min(n - 1, Math.max(0, Math.floor(n * Math.pow(u, alpha))));
 3. 不引入第三方数学库或 WASM。
 4. 不再扩大 xoshiro128** 周期、种子空间及有限游戏时长可达性研究。
 
-## 4. A / B / C / D 四种口径（冻结定义）
+## 4. A / B / C / D 四种口径（冻结定义，与 [ANALYSIS.md](ANALYSIS.md) §1 一致）
 
-| 口径 | 定义 | 冻结用途 |
+| 口径 | 名称与定义 | 冻结职责 |
 |---|---|---|
-| **A** | 纯数学实数公式（`U^α` 在实数域精确） | 仅用于理论推导的起点 |
-| **B** | U53 格点上的精确数学值：`floor(n·(j/2^53)^α)`，`U^α` 按实数精确 | 配置合法性（B-D01 跨度认证）与精确参考 |
-| **C** | 实际浮点实现值：`floor(n·fl(fl(u)^α))` + 夹取 | 运行时行为；$\alpha=1$ 已由方案 C 改为精确整数路径 |
-| **D** | 具体运行时/库的实测输出（V8、MSVC libm、未来 JSC） | 跨运行时证据与裁决 |
+| **A** | **精确实数逆 CDF 概率跨度**：桶 $i$ 区间 $I_i = [(i/n)^{1/\alpha}, ((i+1)/n)^{1/\alpha})$ 的精确宽度 $s_i = ((i+1)/n)^{1/\alpha} - (i/n)^{1/\alpha}$（$\alpha$ 取解析后 binary64 的精确有理值） | **配置合法性的唯一裁决口径**（B-D01 理论跨度认证：$\forall i,\ s_i \ge 2^{-53}$） |
+| **B** | **精确数学抽样器在 U53 格点上的可达性**：在 $\mathcal{L}_{53} = \{j/2^{53} \mid 0 \le j \le 2^{53}-1\}$ 上无限精度求值 $\lfloor n \cdot (j/2^{53})^\alpha \rfloor$，判断 $I_i \cap \mathcal{L}_{53} \neq \emptyset$ | 理论离散格点可达性与精确数学参考 |
+| **C** | **实际运行时抽样映射行为**：最终采用**方案 C**（`alpha === 1` 走 `BigInt` 精确整数路径；`alpha !== 1` 保持冻结浮点表达式 `Math.floor(n * Math.pow(u, alpha))` + 最终 `[a, b]` 夹取） | 运行时实际抽样行为与验收对象 |
+| **D** | **xoshiro128** 状态空间、正式种子派生及抽样序列的可达性**：非全零态空间 $S^*$（$|S^*| = 2^{128}-1$）、`deriveStreamWords` 初始态集与 `nextU53`（步长 2）全周期及有限游戏时长序列 | PRNG 可达性边界与有限时长未保证声明 |
 
-**冻结关系**：B ≠ C ≠ D。配置合法性只用 B；运行时验收用 C/D；不得用 D 的实际可达性替代 B 的配置判定（B-D01 已批准），也不得把 B 的结论当成 C 的保证。
+**冻结关系**：
+
+- **配置合法性只由口径 A 的 B-D01 理论跨度认证裁决，不是口径 B**；不得以口径 C 的实际浮点可达性替代口径 A 的配置判定（B-D01 已批准）。
+- **A 通过保证 B 下的全桶格点存在性，但不保证 C 全域精确或全桶可达，也不保证 D 在有限游戏时长内命中指定格点**。
+- **跨运行时实测（V8、MSVC libm、未来 Cocos / 微信真机 / JSC）属于验证证据，不重新定义为口径 D**。
 
 ## 5. RNG 已证结论与有限时长未保证事项
 
@@ -76,12 +80,16 @@ const index = Math.min(n - 1, Math.max(0, Math.floor(n * Math.pow(u, alpha))));
 2. **报告分层**（schema `b-d05-cross-runtime-report-v2`）：
    - **诊断层**：`powBits`、`powIsOne`、`scaledBits`、`rawIndex`、`clampedIndex`、`clampTriggered`、`weight` —— 反映该运行时的原生浮点表达式，**允许**跨 libm 差异；
    - **最终层**：`selectedAlgorithm`、`selectedIndex`、`selectedWeight` —— 冻结方案 C 的结果，**验收判据**。
-3. **判定规则**（`compareCrossRuntimeReports`）：
-   - `structureValid`（数量/ID/重复/缺失/多余/顺序）必须为真；
-   - `rngExactMatch` 必须为真（6/6 逐位一致）；
-   - **`sampleSelectedExactMatch` 必须为真**；
-   - `bigIntAvailableOnBothSides` 必须为真（否则视为运行环境不满足冻结前提，**不是通过**）；
-   - `samplePowBitDiffs` / `sampleRawIndexDiffs` / `sampleClampedIndexDiffs` 仅作诊断：**S01 的浮点跳桶不得被判为方案 C 失败**；反过来，**也不得用旧浮点表达式一致来冒充方案 C 通过**。
+3. **判定规则与门禁关系**（`compareCrossRuntimeReports`）：
+   - **硬门禁（任一失败直接不通过，不得放行）**：
+     - `structureValid === true`（数量 / ID / 重复 / 缺失 / 多余 / 顺序）；
+     - `rngExactMatch === true`（6/6 RNG 逐位一致）；
+     - `alpha = 1` 最终结果与独立精确参考完全一致（含 12 条黄金向量）；
+     - `bigIntAvailableOnBothSides === true`（目标环境支持 `BigInt`；**若目标环境因不支持 `BigInt` 导致编译、解析或加载失败，同样属于环境门禁失败，不得判为通过**）。
+   - **自动一致性通过与非 `alpha = 1` 差异收口**：
+     - `sampleSelectedExactMatch === true`（叠加上述全部硬门禁满足）表示**自动一致性通过**；
+     - **非 `alpha = 1` 最终重量存在跨运行时差异时（`sampleSelectedExactMatch === false`），不得自动放行**，须逐项登记诊断层与最终层差异并提交设计负责人裁决完成收口，收口前不得判为通过。
+   - **诊断层语义**：`samplePowBitDiffs` / `sampleRawIndexDiffs` / `sampleClampedIndexDiffs` 仅作诊断观测——**S01 的浮点跳桶不得被判为方案 C 失败**；反过来，**也不得用旧浮点表达式一致来冒充方案 C 通过**。
 4. **已有实测**：Node v24.20.0 基线（摘要 `907e22c4`，仅快速指纹）；Node v24.20.0 vs CPython/MSVC libm 在 52 条抽样上 **4 处 `powBits` 差、3 处 `rawIndex` 差、2 处 `clampedIndex` 差**（`CR_SMP_013` 非法配置、`CR_SMP_050` 即 S02 合法配置）；Node v22.16.0 与 Node v24.20.0 在 S02 上已出现 `clampedIndex` 分歧。
 5. **未实测**：Cocos Creator Web、微信 Android、微信 iOS JSC 均为 `NOT_RUN`。
 
@@ -105,14 +113,16 @@ const index = Math.min(n - 1, Math.max(0, Math.floor(n * Math.pow(u, alpha))));
 
 统一生产整改必须完成，未完成前**不得关闭 `ISS-008`**：
 
-1. **RNG 输出及状态逐位一致**：6 条 RNG 向量 `initialWords`、`finalWords`、`firstUBits`、`lastUBits`、`checksumXor32` 全等。
-2. **`alpha = 1` 最终重量映射与独立精确参考完全一致**：全部合法 `n` 用精确路径；黄金向量 12 条在目标运行时全通过。
-3. **非 `alpha = 1` 差异分别登记**：`powBits`、原始索引、夹取后索引、最终重量的差异**逐项**记录（不得合并成单一“通过/失败”）。
-4. **正式配置异常裁决**：正式配置实际抽样异常与跨平台最终重量差异，须由设计负责人逐项裁决；**已接受的非线性浮点限制不等于提前批准所有正式配置的跨平台结果差异**。
+1. **【硬门禁】RNG 输出及状态逐位一致**：6 条 RNG 向量 `initialWords`、`finalWords`、`firstUBits`、`lastUBits`、`checksumXor32` 全等（`rngExactMatch === true`）。
+2. **【硬门禁】`alpha = 1` 最终重量映射与独立精确参考完全一致**：全部合法 `n` 走精确 `BigInt` 路径；12 条黄金向量在目标运行时全通过。
+3. **【硬门禁】BigInt 运行环境支持与性能**：验证目标运行环境对 `BigInt` 路径的支持（运行期不可用时报 `alpha1-bigint-unavailable` 属环境门禁失败；**目标环境不支持 `BigInt` 导致编译、解析或加载失败时，同样属于环境门禁失败，不得判为通过**）及性能（Node 实测 128–176 ns/op，5 万次 6.4–8.8 ms）。
+4. **自动一致性通过与非 `alpha = 1` 差异裁决**：
+   - `sampleSelectedExactMatch === true`（且上述硬门禁及结构校验全通过）表示**自动一致性通过**；
+   - 非 `alpha = 1` 的 `powBits`、原始索引、夹取后索引、最终重量差异必须**逐项**登记（不得合并成单一“通过/失败”）；
+   - **非 `alpha = 1` 最终重量存在跨运行时差异时，不得自动放行**，须提交设计负责人逐项裁决并完成收口；**已接受的非线性浮点限制不等于提前批准所有正式配置的跨平台结果差异**。
 5. **真机验证**：Cocos Web、微信 Android、微信 iOS JSC 三端真机运行 58 条向量并归档原始 JSON。
-6. **BigInt 支持与性能**：验证目标运行环境对 BigInt 路径的支持（不可用时 `selectedAlgorithm` 会报 `alpha1-bigint-unavailable`，属环境不满足）及性能（Node 实测 128–176 ns/op，5 万次 6.4–8.8 ms）。
-7. **`R2-N05` 与 B-D01 边界**：保留原始冲突证据，生产阶段更新注释并补充 B-D01 边界测试。
-8. **完整回归与性能验收**：按既有计划执行完整生产回归及规定的性能验收。
+6. **`R2-N05` 与 B-D01 边界**：保留原始冲突证据，生产阶段更新注释并补充 B-D01 边界测试。
+7. **完整回归与性能验收**：按既有计划执行完整生产回归及规定的性能验收。
 
 ## 9. `engineVersion` 兼容性要求
 
