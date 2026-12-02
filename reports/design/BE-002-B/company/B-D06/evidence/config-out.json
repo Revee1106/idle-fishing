@@ -1,0 +1,464 @@
+[
+  {
+    "id": "control",
+    "hash": "bd729cf5c5062c4effa11d591a77d1844dd1dac81286bab443247238a66031b2",
+    "shape": [],
+    "ok": true,
+    "issues": []
+  },
+  {
+    "id": "cast-unsafe",
+    "hash": "d7ccd7faab238c5b0bfa69e29d829a078808ef1ee299bd79081d11b3f1ad81d5",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "stage": "cast",
+    "base": 1000000000000,
+    "bounds": {
+      "minRealMs": 100,
+      "maxActiveMs": 1000000000000,
+      "minWorkMs": 0,
+      "maxWorkMs": 1000000000000
+    },
+    "clamped": 1000000000000,
+    "previous": "1000000000000000000",
+    "proposed": {
+      "reason": "unquantizable",
+      "required": null
+    },
+    "runtime": "NUMERIC_LIMIT"
+  },
+  {
+    "id": "prepare-unsafe",
+    "hash": "3faeda6a003e258dec0aa45a83c52959bb3647516b73d9a2bae3ecc02544b261",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "stage": "prepare",
+    "base": 1000000000000,
+    "bounds": {
+      "minRealMs": 100,
+      "maxActiveMs": 1000000000000,
+      "minWorkMs": 0,
+      "maxWorkMs": 1000000000000
+    },
+    "clamped": 1000000000000,
+    "previous": "1000000000000000000",
+    "proposed": {
+      "reason": "unquantizable",
+      "required": null
+    },
+    "runtime": "NUMERIC_LIMIT"
+  },
+  {
+    "id": "fight-unsafe",
+    "hash": "d898c907c447f56952f2635ee6ba69cb61fed318a474836ab11e0a72da66f604",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "stage": "fight",
+    "base": 1000000000000,
+    "bounds": {
+      "minRealMs": 100,
+      "maxActiveMs": 1000000000000,
+      "minWorkMs": 0,
+      "maxWorkMs": 1000000000000
+    },
+    "clamped": 1000000000000,
+    "previous": "1000000000000000000",
+    "proposed": {
+      "reason": "unquantizable",
+      "required": null
+    },
+    "runtime": "NUMERIC_LIMIT"
+  },
+  {
+    "id": "cast-tiny-raw",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "shape": [
+      {
+        "path": "/config/rods/rod.basic/castBaseMs",
+        "code": "SCHEMA_TYPE",
+        "message": "expected integer",
+        "severity": "ERROR"
+      }
+    ],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/rods/rod.basic/castBaseMs",
+        "code": "SCHEMA_TYPE",
+        "message": "expected integer",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "cast-tiny-derived",
+    "hash": "520a4945d0bb6842464eef0141a7bf65dc61cc987311d4f017119fe6c90d8726",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "staticUpper": 1,
+    "doc16FormulaProbe": {
+      "stage": "cast",
+      "base": 1.00001000036265e-7,
+      "bounds": {
+        "minRealMs": 100,
+        "maxActiveMs": 5000,
+        "minWorkMs": 0,
+        "maxWorkMs": 5000
+      },
+      "clamped": 1.00001000036265e-7,
+      "previous": "0",
+      "proposed": {
+        "reason": "ok",
+        "required": "1"
+      },
+      "runtime": "1"
+    }
+  },
+  {
+    "id": "prepare-tiny-raw",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "shape": [
+      {
+        "path": "/config/timing/prepareMs/SUCCESS",
+        "code": "SCHEMA_TYPE",
+        "message": "expected integer",
+        "severity": "ERROR"
+      }
+    ],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/prepareMs/SUCCESS",
+        "code": "SCHEMA_TYPE",
+        "message": "expected integer",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "prepare-tiny-derived",
+    "hash": "685471a7e4fd36d617081aeb65cd5deb9f0db333b3f4d842c8e7d5972560e93a",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "staticUpper": 1,
+    "doc16FormulaProbe": {
+      "stage": "prepare",
+      "base": 1.00001000036265e-7,
+      "bounds": {
+        "minRealMs": 100,
+        "maxActiveMs": 5000,
+        "minWorkMs": 0,
+        "maxWorkMs": 5000
+      },
+      "clamped": 1.00001000036265e-7,
+      "previous": "0",
+      "proposed": {
+        "reason": "ok",
+        "required": "1"
+      },
+      "runtime": "1"
+    }
+  },
+  {
+    "id": "fight-tiny-curve",
+    "hash": "9bb51d0b050d50eccccaacf86970c9caa039f8f7fffdcc4696a3d5b623cad4d2",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "curve": 4e-7,
+    "basicFloor": 1,
+    "upper": 6000.0000004
+  },
+  {
+    "id": "finite-clamp",
+    "hash": "2137dd7a6c5e15c28ef33d7c8e1b52543027955af26fff4254f406102dcc12ae",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "stage": "fight",
+    "base": 5e+304,
+    "bounds": {
+      "minRealMs": 100,
+      "maxActiveMs": 60000,
+      "minWorkMs": 1,
+      "maxWorkMs": 60000
+    },
+    "clamped": 60000,
+    "previous": "60000000000",
+    "proposed": {
+      "reason": "ok",
+      "required": "60000000000"
+    },
+    "runtime": "60000000000"
+  },
+  {
+    "id": "cast-duration-order",
+    "hash": "a47b00094f353cd74a62cf046e3f12e15c974039327802bd23b3c8b9eee2f462",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/cast/minRealMs",
+        "code": "CFG04_DURATION_ORDER",
+        "message": "minRealMs must not exceed maxActiveMs",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "wait-duration-order",
+    "hash": "cc04de990f5cad5a34c9de2de68595849ed4793b60b6fc09dc8d2796f208be3a",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/wait/minRealMs",
+        "code": "CFG04_DURATION_ORDER",
+        "message": "minRealMs must not exceed maxActiveMs",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "fight-duration-order",
+    "hash": "893452c1b905e19127ff3c2c81dde4861c60a98e57761d42cb72d76cc42e9c9b",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/fight/minRealMs",
+        "code": "CFG04_DURATION_ORDER",
+        "message": "minRealMs must not exceed maxActiveMs",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "prepare-duration-order",
+    "hash": "eb36916ecd2adb74aa4b819e26fb04628aa690a7190d9c4addabe600cb7cdbde",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/prepare/minRealMs",
+        "code": "CFG04_DURATION_ORDER",
+        "message": "minRealMs must not exceed maxActiveMs",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "limit-equal",
+    "hash": "98dd379033251897473ac17305b3451284c73f0d10b46a0983dfde1296de1c9a",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "stage": "cast",
+    "base": 1000,
+    "bounds": {
+      "minRealMs": 100,
+      "maxActiveMs": 1000,
+      "minWorkMs": 100,
+      "maxWorkMs": 5000
+    },
+    "clamped": 1000,
+    "previous": "1000000000",
+    "proposed": {
+      "reason": "ok",
+      "required": "1000000000"
+    },
+    "runtime": "1000000000"
+  },
+  {
+    "id": "limit-plus-micro",
+    "hash": "3393446af823917467ab2359916c19895577985d1fa7cde70077cfa438aa8189",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/cast",
+        "code": "CFG04_STAGE_WORK",
+        "message": "cast work cannot complete within maxActiveMs at normal speed",
+        "severity": "ERROR"
+      }
+    ],
+    "stage": "cast",
+    "base": 1000.000001,
+    "bounds": {
+      "minRealMs": 100,
+      "maxActiveMs": 1000,
+      "minWorkMs": 100,
+      "maxWorkMs": 5000
+    },
+    "clamped": 1000.000001,
+    "previous": "1000000001",
+    "proposed": {
+      "reason": "over-time",
+      "required": "1000000001"
+    },
+    "runtime": "1000000001"
+  },
+  {
+    "id": "fractional-bound",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "shape": [
+      {
+        "path": "/config/timing/fight/minWorkMs",
+        "code": "SCHEMA_TYPE",
+        "message": "expected integer",
+        "severity": "ERROR"
+      }
+    ],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/fight/minWorkMs",
+        "code": "SCHEMA_TYPE",
+        "message": "expected integer",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "unsafe-bound",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "shape": [
+      {
+        "path": "/config/timing/prepare/maxActiveMs",
+        "code": "SCHEMA_NUMBER",
+        "message": "unsafe integer is not allowed",
+        "severity": "ERROR"
+      },
+      {
+        "path": "/config/timing/prepare/maxActiveMs",
+        "code": "SCHEMA_NUMBER",
+        "message": "must be <= 9007199254740991",
+        "severity": "ERROR"
+      }
+    ],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/prepare/maxActiveMs",
+        "code": "SCHEMA_NUMBER",
+        "message": "must be <= 9007199254740991",
+        "severity": "ERROR"
+      },
+      {
+        "path": "/config/timing/prepare/maxActiveMs",
+        "code": "SCHEMA_NUMBER",
+        "message": "unsafe integer is not allowed",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "large-active-budget",
+    "hash": "4ebcdf0f10c8c088ac6221fb3f70dc8322053a5b1d110dd8a8b1bdb571fbe875",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "limit": "9007199254740991000000"
+  },
+  {
+    "id": "cap-domain",
+    "hash": "7f327686da1a2d36b1bc9a4c89b8adfeb65db603f336ed798219214b519a20fd",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/timing/maxRateMicro",
+        "code": "CFG04_RATE",
+        "message": "maxRateMicro must be at least 1000000",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "ad-speed-unsafe",
+    "hash": "f72b61d3cbf1fa27c6e266652034c006964fd60da2ceaf344b459168d4eb7217",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "multiplier": 10000000000,
+    "cap": "2000000",
+    "runtime": "NUMERIC_LIMIT"
+  },
+  {
+    "id": "recovery-exact-integer",
+    "hash": "6a237580a37d622b679c77bef943dad6da0e63576187fa4c36931e5688a83b4d",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "recoveryMs": 1000000000000,
+    "doc18Work": "1000000000000000000",
+    "hypotheticalNumberPath": "NUMERIC_LIMIT"
+  },
+  {
+    "id": "recovery-over-time",
+    "hash": "f23de51e8e504e34fe00fa14f04da79494b11155d2af9a125540b63697560b94",
+    "shape": [],
+    "ok": false,
+    "issues": [
+      {
+        "path": "/config/events/event.replace/recoveryMs",
+        "code": "CFG04_RECOVERY_WORK",
+        "message": "recoveryMs cannot complete within fight.maxActiveMs at normal speed",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "physical-failure",
+    "hash": "2e2dbcc75b3009dc8c083f7034f309faf159bf39d45ba487fd6a134117cdb569",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "fullBound": {
+      "stage": "fight",
+      "base": 506000,
+      "bounds": {
+        "minRealMs": 100,
+        "maxActiveMs": 60000,
+        "minWorkMs": 1,
+        "maxWorkMs": 200000
+      },
+      "clamped": 200000,
+      "previous": "200000000000",
+      "proposed": {
+        "reason": "over-time",
+        "required": "200000000000"
+      },
+      "runtime": "200000000000"
+    }
+  },
+  {
+    "id": "permanently-ineligible",
+    "hash": "004cc089822bfab1eb28f1c161f00e4b9ea5de41c8c6410cecb29326af4cf661",
+    "shape": [],
+    "ok": true,
+    "issues": [],
+    "fullBound": {
+      "stage": "fight",
+      "base": 26000,
+      "bounds": {
+        "minRealMs": 100,
+        "maxActiveMs": 60000,
+        "minWorkMs": 1,
+        "maxWorkMs": 200000
+      },
+      "clamped": 26000,
+      "previous": "26000000000",
+      "proposed": {
+        "reason": "ok",
+        "required": "26000000000"
+      },
+      "runtime": "26000000000"
+    }
+  }
+]

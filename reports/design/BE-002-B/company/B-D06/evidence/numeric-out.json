@@ -1,0 +1,1892 @@
+{
+  "summary": {
+    "quant": 28,
+    "rates": 29,
+    "times": 29,
+    "schedules": 12,
+    "workBounds": 14,
+    "historical": 5
+  },
+  "quant": [
+    {
+      "id": "zero",
+      "input": "0",
+      "bits": "0000000000000000",
+      "product": "0",
+      "productBits": "0000000000000000",
+      "rounded": "0",
+      "roundedInteger": "0",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "0",
+      "workFromMs": "0",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "0"
+      }
+    },
+    {
+      "id": "negativeZero",
+      "input": "-0",
+      "bits": "8000000000000000",
+      "product": "-0",
+      "productBits": "8000000000000000",
+      "rounded": "-0",
+      "roundedInteger": "0",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "0",
+      "workFromMs": "0",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "0"
+      }
+    },
+    {
+      "id": "tiny",
+      "input": "4e-7",
+      "bits": "3e9ad7f29abcaf48",
+      "product": "0.39999999999999997",
+      "productBits": "3fd9999999999999",
+      "rounded": "0",
+      "roundedInteger": "0",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "1",
+      "workFromMs": "1",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "minSubnormal",
+      "input": "5e-324",
+      "bits": "0000000000000001",
+      "product": "4.940656e-318",
+      "productBits": "00000000000f4240",
+      "rounded": "0",
+      "roundedInteger": "0",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "1",
+      "workFromMs": "1",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "negative",
+      "input": "-1",
+      "bits": "bff0000000000000",
+      "product": "-1000000",
+      "productBits": "c12e848000000000",
+      "rounded": "-1000000",
+      "roundedInteger": "-1000000",
+      "safe": true,
+      "exactRationalRound": "-1000000",
+      "runtime": "INVALID_ARGUMENT",
+      "workFromMs": "INVALID_ARGUMENT",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "0"
+      }
+    },
+    {
+      "id": "negativeSubnormal",
+      "input": "-5e-324",
+      "bits": "8000000000000001",
+      "product": "-4.940656e-318",
+      "productBits": "80000000000f4240",
+      "rounded": "-0",
+      "roundedInteger": "0",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "INVALID_ARGUMENT",
+      "workFromMs": "INVALID_ARGUMENT",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "0"
+      }
+    },
+    {
+      "id": "large",
+      "input": "1000000000000",
+      "bits": "426d1a94a2000000",
+      "product": "1000000000000000000",
+      "productBits": "43abc16d674ec800",
+      "rounded": "1000000000000000000",
+      "roundedInteger": "1000000000000000000",
+      "safe": false,
+      "exactRationalRound": "1000000000000000000",
+      "runtime": "NUMERIC_LIMIT",
+      "workFromMs": "NUMERIC_LIMIT",
+      "currentWithWideBounds": "1000000000000000000",
+      "certifiedDecision": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    },
+    {
+      "id": "literal991",
+      "input": "9007199254.740992",
+      "bits": "4200c6f7a0b5ed8d",
+      "product": "9007199254740992",
+      "productBits": "4340000000000000",
+      "rounded": "9007199254740992",
+      "roundedInteger": "9007199254740992",
+      "safe": false,
+      "exactRationalRound": "9007199254740992",
+      "runtime": "NUMERIC_LIMIT",
+      "workFromMs": "NUMERIC_LIMIT",
+      "currentWithWideBounds": "9007199254740992",
+      "certifiedDecision": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    },
+    {
+      "id": "literal993",
+      "input": "9007199254.740993",
+      "bits": "4200c6f7a0b5ed8e",
+      "product": "9007199254740994",
+      "productBits": "4340000000000001",
+      "rounded": "9007199254740994",
+      "roundedInteger": "9007199254740994",
+      "safe": false,
+      "exactRationalRound": "9007199254740993",
+      "runtime": "NUMERIC_LIMIT",
+      "workFromMs": "NUMERIC_LIMIT",
+      "currentWithWideBounds": "9007199254740994",
+      "certifiedDecision": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    },
+    {
+      "id": "productOverflow",
+      "input": "1.7976931348623157e+308",
+      "bits": "7fefffffffffffff",
+      "product": "Infinity",
+      "productBits": "7ff0000000000000",
+      "rounded": "Infinity",
+      "roundedInteger": "inf",
+      "safe": false,
+      "exactRationalRound": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368000000",
+      "runtime": "NUMERIC_LIMIT",
+      "workFromMs": "NUMERIC_LIMIT",
+      "currentWithWideBounds": "9007199254740990951424",
+      "certifiedDecision": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    },
+    {
+      "id": "nan",
+      "input": "NaN",
+      "bits": "7ff8000000000000",
+      "product": "NaN",
+      "productBits": "7ff8000000000000",
+      "rounded": "NaN",
+      "roundedInteger": "nan",
+      "safe": false,
+      "exactRationalRound": null,
+      "runtime": "INVALID_ARGUMENT",
+      "workFromMs": "INVALID_ARGUMENT",
+      "currentWithWideBounds": null,
+      "certifiedDecision": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "inf",
+      "input": "Infinity",
+      "bits": "7ff0000000000000",
+      "product": "Infinity",
+      "productBits": "7ff0000000000000",
+      "rounded": "Infinity",
+      "roundedInteger": "inf",
+      "safe": false,
+      "exactRationalRound": null,
+      "runtime": "INVALID_ARGUMENT",
+      "workFromMs": "INVALID_ARGUMENT",
+      "currentWithWideBounds": "9007199254740990951424",
+      "certifiedDecision": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "negativeInf",
+      "input": "-Infinity",
+      "bits": "fff0000000000000",
+      "product": "-Infinity",
+      "productBits": "fff0000000000000",
+      "rounded": "-Infinity",
+      "roundedInteger": "-inf",
+      "safe": false,
+      "exactRationalRound": null,
+      "runtime": "INVALID_ARGUMENT",
+      "workFromMs": "INVALID_ARGUMENT",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "halfDown",
+      "input": "4.999999999999999e-7",
+      "bits": "3ea0c6f7a0b5ed8c",
+      "product": "0.4999999999999999",
+      "productBits": "3fdffffffffffffe",
+      "rounded": "0",
+      "roundedInteger": "0",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "1",
+      "workFromMs": "1",
+      "currentWithWideBounds": "0",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "half",
+      "input": "5e-7",
+      "bits": "3ea0c6f7a0b5ed8d",
+      "product": "0.5",
+      "productBits": "3fe0000000000000",
+      "rounded": "1",
+      "roundedInteger": "1",
+      "safe": true,
+      "exactRationalRound": "0",
+      "runtime": "1",
+      "workFromMs": "1",
+      "currentWithWideBounds": "1",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "halfUp",
+      "input": "5.000000000000001e-7",
+      "bits": "3ea0c6f7a0b5ed8e",
+      "product": "0.5000000000000001",
+      "productBits": "3fe0000000000001",
+      "rounded": "1",
+      "roundedInteger": "1",
+      "safe": true,
+      "exactRationalRound": "1",
+      "runtime": "1",
+      "workFromMs": "1",
+      "currentWithWideBounds": "1",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "half1Down",
+      "input": "0.0000014999999999999998",
+      "bits": "3eb92a737110e453",
+      "product": "1.4999999999999998",
+      "productBits": "3ff7ffffffffffff",
+      "rounded": "1",
+      "roundedInteger": "1",
+      "safe": true,
+      "exactRationalRound": "1",
+      "runtime": "1",
+      "workFromMs": "1",
+      "currentWithWideBounds": "1",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "half1",
+      "input": "0.0000015",
+      "bits": "3eb92a737110e454",
+      "product": "1.5",
+      "productBits": "3ff8000000000000",
+      "rounded": "2",
+      "roundedInteger": "2",
+      "safe": true,
+      "exactRationalRound": "2",
+      "runtime": "2",
+      "workFromMs": "2",
+      "currentWithWideBounds": "2",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "2"
+      }
+    },
+    {
+      "id": "half1Up",
+      "input": "0.0000015000000000000002",
+      "bits": "3eb92a737110e455",
+      "product": "1.5000000000000002",
+      "productBits": "3ff8000000000001",
+      "rounded": "2",
+      "roundedInteger": "2",
+      "safe": true,
+      "exactRationalRound": "2",
+      "runtime": "2",
+      "workFromMs": "2",
+      "currentWithWideBounds": "2",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "2"
+      }
+    },
+    {
+      "id": "half2Down",
+      "input": "0.0000024999999999999998",
+      "bits": "3ec4f8b588e368f0",
+      "product": "2.5",
+      "productBits": "4004000000000000",
+      "rounded": "3",
+      "roundedInteger": "3",
+      "safe": true,
+      "exactRationalRound": "2",
+      "runtime": "3",
+      "workFromMs": "3",
+      "currentWithWideBounds": "3",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "3"
+      }
+    },
+    {
+      "id": "half2",
+      "input": "0.0000025",
+      "bits": "3ec4f8b588e368f1",
+      "product": "2.5",
+      "productBits": "4004000000000000",
+      "rounded": "3",
+      "roundedInteger": "3",
+      "safe": true,
+      "exactRationalRound": "3",
+      "runtime": "3",
+      "workFromMs": "3",
+      "currentWithWideBounds": "3",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "3"
+      }
+    },
+    {
+      "id": "half2Up",
+      "input": "0.0000025000000000000006",
+      "bits": "3ec4f8b588e368f2",
+      "product": "2.5000000000000004",
+      "productBits": "4004000000000001",
+      "rounded": "3",
+      "roundedInteger": "3",
+      "safe": true,
+      "exactRationalRound": "3",
+      "runtime": "3",
+      "workFromMs": "3",
+      "currentWithWideBounds": "3",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "3"
+      }
+    },
+    {
+      "id": "half4Down",
+      "input": "0.000004499999999999999",
+      "bits": "3ed2dfd694ccab3e",
+      "product": "4.499999999999999",
+      "productBits": "4011ffffffffffff",
+      "rounded": "4",
+      "roundedInteger": "4",
+      "safe": true,
+      "exactRationalRound": "4",
+      "runtime": "4",
+      "workFromMs": "4",
+      "currentWithWideBounds": "4",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "4"
+      }
+    },
+    {
+      "id": "half4",
+      "input": "0.0000045",
+      "bits": "3ed2dfd694ccab3f",
+      "product": "4.5",
+      "productBits": "4012000000000000",
+      "rounded": "5",
+      "roundedInteger": "5",
+      "safe": true,
+      "exactRationalRound": "5",
+      "runtime": "5",
+      "workFromMs": "5",
+      "currentWithWideBounds": "5",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "5"
+      }
+    },
+    {
+      "id": "half4Up",
+      "input": "0.000004500000000000001",
+      "bits": "3ed2dfd694ccab40",
+      "product": "4.500000000000001",
+      "productBits": "4012000000000001",
+      "rounded": "5",
+      "roundedInteger": "5",
+      "safe": true,
+      "exactRationalRound": "5",
+      "runtime": "5",
+      "workFromMs": "5",
+      "currentWithWideBounds": "5",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "5"
+      }
+    },
+    {
+      "id": "safeEdgeDown",
+      "input": "9007199254.74099",
+      "bits": "4200c6f7a0b5ed8c",
+      "product": "9007199254740990",
+      "productBits": "433ffffffffffffe",
+      "rounded": "9007199254740990",
+      "roundedInteger": "9007199254740990",
+      "safe": true,
+      "exactRationalRound": "9007199254740990",
+      "runtime": "9007199254740990",
+      "workFromMs": "9007199254740990",
+      "currentWithWideBounds": "9007199254740990",
+      "certifiedDecision": {
+        "reason": "ok",
+        "required": "9007199254740990"
+      }
+    },
+    {
+      "id": "safeEdge",
+      "input": "9007199254.740992",
+      "bits": "4200c6f7a0b5ed8d",
+      "product": "9007199254740992",
+      "productBits": "4340000000000000",
+      "rounded": "9007199254740992",
+      "roundedInteger": "9007199254740992",
+      "safe": false,
+      "exactRationalRound": "9007199254740992",
+      "runtime": "NUMERIC_LIMIT",
+      "workFromMs": "NUMERIC_LIMIT",
+      "currentWithWideBounds": "9007199254740992",
+      "certifiedDecision": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    },
+    {
+      "id": "safeEdgeUp",
+      "input": "9007199254.740993",
+      "bits": "4200c6f7a0b5ed8e",
+      "product": "9007199254740994",
+      "productBits": "4340000000000001",
+      "rounded": "9007199254740994",
+      "roundedInteger": "9007199254740994",
+      "safe": false,
+      "exactRationalRound": "9007199254740993",
+      "runtime": "NUMERIC_LIMIT",
+      "workFromMs": "NUMERIC_LIMIT",
+      "currentWithWideBounds": "9007199254740994",
+      "certifiedDecision": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    }
+  ],
+  "rates": [
+    {
+      "speed": "1e-7",
+      "bits": "3e7ad7f29abcaf48",
+      "cap": null,
+      "expected": "1",
+      "result": "1"
+    },
+    {
+      "speed": "5e-324",
+      "bits": "0000000000000001",
+      "cap": "1",
+      "expected": "1",
+      "result": "1"
+    },
+    {
+      "speed": "2",
+      "bits": "4000000000000000",
+      "cap": "2000000",
+      "expected": "2000000",
+      "result": "2000000"
+    },
+    {
+      "speed": "3",
+      "bits": "4008000000000000",
+      "cap": "2000000",
+      "expected": "2000000",
+      "result": "2000000"
+    },
+    {
+      "speed": "1",
+      "bits": "3ff0000000000000",
+      "cap": "7",
+      "expected": "7",
+      "result": "7"
+    },
+    {
+      "speed": "0",
+      "bits": "0000000000000000",
+      "cap": null,
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "-1",
+      "bits": "bff0000000000000",
+      "cap": null,
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "NaN",
+      "bits": "7ff8000000000000",
+      "cap": null,
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "Infinity",
+      "bits": "7ff0000000000000",
+      "cap": null,
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "10000000000",
+      "bits": "4202a05f20000000",
+      "cap": null,
+      "expected": "NUMERIC_LIMIT",
+      "result": "NUMERIC_LIMIT"
+    },
+    {
+      "speed": "10000000000",
+      "bits": "4202a05f20000000",
+      "cap": "1",
+      "expected": "NUMERIC_LIMIT",
+      "result": "NUMERIC_LIMIT"
+    },
+    {
+      "speed": "10000000000",
+      "bits": "4202a05f20000000",
+      "cap": "00",
+      "expected": "NUMERIC_LIMIT",
+      "result": "NUMERIC_LIMIT"
+    },
+    {
+      "speed": "1.7976931348623157e+308",
+      "bits": "7fefffffffffffff",
+      "cap": "1",
+      "expected": "NUMERIC_LIMIT",
+      "result": "NUMERIC_LIMIT"
+    },
+    {
+      "speed": "1",
+      "bits": "3ff0000000000000",
+      "cap": "0",
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "1",
+      "bits": "3ff0000000000000",
+      "cap": "01",
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "1",
+      "bits": "3ff0000000000000",
+      "cap": "-1",
+      "expected": "INVALID_ARGUMENT",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "speed": "1",
+      "bits": "3ff0000000000000",
+      "cap": "1208925819614629174706176",
+      "expected": "1000000",
+      "result": "1000000"
+    },
+    {
+      "speed": "4.999999999999999e-7",
+      "bits": "3ea0c6f7a0b5ed8c",
+      "cap": null,
+      "expected": "1",
+      "result": "1"
+    },
+    {
+      "speed": "5e-7",
+      "bits": "3ea0c6f7a0b5ed8d",
+      "cap": null,
+      "expected": "1",
+      "result": "1"
+    },
+    {
+      "speed": "5.000000000000001e-7",
+      "bits": "3ea0c6f7a0b5ed8e",
+      "cap": null,
+      "expected": "1",
+      "result": "1"
+    },
+    {
+      "speed": "0.0000014999999999999998",
+      "bits": "3eb92a737110e453",
+      "cap": null,
+      "expected": "1",
+      "result": "1"
+    },
+    {
+      "speed": "0.0000015",
+      "bits": "3eb92a737110e454",
+      "cap": null,
+      "expected": "2",
+      "result": "2"
+    },
+    {
+      "speed": "0.0000015000000000000002",
+      "bits": "3eb92a737110e455",
+      "cap": null,
+      "expected": "2",
+      "result": "2"
+    },
+    {
+      "speed": "0.0000024999999999999998",
+      "bits": "3ec4f8b588e368f0",
+      "cap": null,
+      "expected": "3",
+      "result": "3"
+    },
+    {
+      "speed": "0.0000025",
+      "bits": "3ec4f8b588e368f1",
+      "cap": null,
+      "expected": "3",
+      "result": "3"
+    },
+    {
+      "speed": "0.0000025000000000000006",
+      "bits": "3ec4f8b588e368f2",
+      "cap": null,
+      "expected": "3",
+      "result": "3"
+    },
+    {
+      "speed": "0.000004499999999999999",
+      "bits": "3ed2dfd694ccab3e",
+      "cap": null,
+      "expected": "4",
+      "result": "4"
+    },
+    {
+      "speed": "0.0000045",
+      "bits": "3ed2dfd694ccab3f",
+      "cap": null,
+      "expected": "5",
+      "result": "5"
+    },
+    {
+      "speed": "0.000004500000000000001",
+      "bits": "3ed2dfd694ccab40",
+      "cap": null,
+      "expected": "5",
+      "result": "5"
+    }
+  ],
+  "times": [
+    {
+      "id": "exact",
+      "candidate": 1,
+      "integration": {
+        "done": "1000000",
+        "completedAtMs": 1,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "short",
+      "candidate": 2,
+      "integration": {
+        "done": "1000000",
+        "completedAtMs": null,
+        "reachedRequired": false
+      }
+    },
+    {
+      "id": "ceil",
+      "candidate": 2,
+      "integration": {
+        "done": "1000001",
+        "completedAtMs": 2,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "partialMs",
+      "candidate": 1,
+      "integration": {
+        "done": "1000000",
+        "completedAtMs": 1,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "span",
+      "candidate": null,
+      "integration": {
+        "done": "9007199254740991",
+        "completedAtMs": null,
+        "reachedRequired": false
+      }
+    },
+    {
+      "id": "exactMax",
+      "candidate": 9007199254740991,
+      "integration": {
+        "done": "9007199254740991",
+        "completedAtMs": 9007199254740991,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "sumUnsafe",
+      "candidate": null,
+      "integration": {
+        "done": "9007199254740990",
+        "completedAtMs": null,
+        "reachedRequired": false
+      }
+    },
+    {
+      "id": "atMax",
+      "candidate": 9007199254740991,
+      "integration": {
+        "done": "1",
+        "completedAtMs": 9007199254740991,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "pastMax",
+      "candidate": null,
+      "integration": {
+        "done": "1",
+        "completedAtMs": null,
+        "reachedRequired": false
+      }
+    },
+    {
+      "id": "zeroRequired",
+      "candidate": 5,
+      "integration": {
+        "done": "0",
+        "completedAtMs": 5,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "equal",
+      "candidate": 7,
+      "integration": {
+        "done": "5",
+        "completedAtMs": 7,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "above",
+      "candidate": 7,
+      "integration": {
+        "done": "5",
+        "completedAtMs": 7,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "stalled",
+      "candidate": null,
+      "integration": {
+        "done": "1",
+        "completedAtMs": null,
+        "reachedRequired": false
+      }
+    },
+    {
+      "id": "empty",
+      "candidate": 5,
+      "integration": {
+        "done": "1",
+        "completedAtMs": null,
+        "reachedRequired": false
+      }
+    },
+    {
+      "id": "reverse",
+      "candidate": 3,
+      "integration": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "badDone",
+      "candidate": "INVALID_ARGUMENT",
+      "integration": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "badRequired",
+      "candidate": "INVALID_ARGUMENT",
+      "integration": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "badRate",
+      "candidate": "INVALID_ARGUMENT",
+      "integration": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "unsafeStart",
+      "candidate": "INVALID_ARGUMENT",
+      "integration": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "unsafeEnd",
+      "candidate": 1,
+      "integration": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "power53_-1",
+      "candidate": 6,
+      "integration": {
+        "done": "9007199254740991",
+        "completedAtMs": 6,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power53_0",
+      "candidate": 6,
+      "integration": {
+        "done": "9007199254740992",
+        "completedAtMs": 6,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power53_1",
+      "candidate": 7,
+      "integration": {
+        "done": "9007199254740993",
+        "completedAtMs": 7,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power63_-1",
+      "candidate": 6,
+      "integration": {
+        "done": "9223372036854775807",
+        "completedAtMs": 6,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power63_0",
+      "candidate": 6,
+      "integration": {
+        "done": "9223372036854775808",
+        "completedAtMs": 6,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power63_1",
+      "candidate": 7,
+      "integration": {
+        "done": "9223372036854775809",
+        "completedAtMs": 7,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power200_-1",
+      "candidate": 6,
+      "integration": {
+        "done": "1606938044258990275541962092341162602522202993782792835301375",
+        "completedAtMs": 6,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power200_0",
+      "candidate": 6,
+      "integration": {
+        "done": "1606938044258990275541962092341162602522202993782792835301376",
+        "completedAtMs": 6,
+        "reachedRequired": true
+      }
+    },
+    {
+      "id": "power200_1",
+      "candidate": 7,
+      "integration": {
+        "done": "1606938044258990275541962092341162602522202993782792835301377",
+        "completedAtMs": 7,
+        "reachedRequired": true
+      }
+    }
+  ],
+  "schedules": [
+    {
+      "id": "switch",
+      "mode": "whole",
+      "done": "16",
+      "first": 8,
+      "steps": [
+        {
+          "start": 0,
+          "cut": 4,
+          "speed": "2",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 5,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 5,
+          "cut": 9,
+          "speed": "3",
+          "done": "16",
+          "completedAtMs": 8,
+          "reachedRequired": true
+        },
+        {
+          "start": 9,
+          "cut": 11,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 9,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "mode": "midpoints",
+      "done": "16",
+      "first": 8,
+      "steps": [
+        {
+          "start": 0,
+          "cut": 2,
+          "speed": "2",
+          "done": "4",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 2,
+          "cut": 4,
+          "speed": "2",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 4,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 5,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 5,
+          "cut": 7,
+          "speed": "3",
+          "done": "14",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 7,
+          "cut": 9,
+          "speed": "3",
+          "done": "16",
+          "completedAtMs": 8,
+          "reachedRequired": true
+        },
+        {
+          "start": 9,
+          "cut": 10,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 9,
+          "reachedRequired": true
+        },
+        {
+          "start": 10,
+          "cut": 11,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 10,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "mode": "thirds+empty",
+      "done": "16",
+      "first": 8,
+      "steps": [
+        {
+          "start": 0,
+          "cut": 0,
+          "speed": "2",
+          "done": "0",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 0,
+          "cut": 1,
+          "speed": "2",
+          "done": "2",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 1,
+          "cut": 2,
+          "speed": "2",
+          "done": "4",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 2,
+          "cut": 4,
+          "speed": "2",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 4,
+          "speed": "2",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 4,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 4,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 4,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 4,
+          "cut": 5,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 5,
+          "cut": 5,
+          "speed": "0",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 5,
+          "cut": 5,
+          "speed": "3",
+          "done": "8",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 5,
+          "cut": 6,
+          "speed": "3",
+          "done": "11",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 6,
+          "cut": 7,
+          "speed": "3",
+          "done": "14",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 7,
+          "cut": 9,
+          "speed": "3",
+          "done": "16",
+          "completedAtMs": 8,
+          "reachedRequired": true
+        },
+        {
+          "start": 9,
+          "cut": 9,
+          "speed": "3",
+          "done": "16",
+          "completedAtMs": 9,
+          "reachedRequired": true
+        },
+        {
+          "start": 9,
+          "cut": 9,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 9,
+          "reachedRequired": true
+        },
+        {
+          "start": 9,
+          "cut": 9,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 9,
+          "reachedRequired": true
+        },
+        {
+          "start": 9,
+          "cut": 10,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 9,
+          "reachedRequired": true
+        },
+        {
+          "start": 10,
+          "cut": 11,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 10,
+          "reachedRequired": true
+        },
+        {
+          "start": 11,
+          "cut": 11,
+          "speed": "8",
+          "done": "16",
+          "completedAtMs": 11,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "mode": "whole",
+      "done": "340282366920938463463374607431768211477",
+      "first": 77,
+      "steps": [
+        {
+          "start": 70,
+          "cut": 85,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211477",
+          "completedAtMs": 77,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "mode": "midpoints",
+      "done": "340282366920938463463374607431768211477",
+      "first": 77,
+      "steps": [
+        {
+          "start": 70,
+          "cut": 77,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211477",
+          "completedAtMs": 77,
+          "reachedRequired": true
+        },
+        {
+          "start": 77,
+          "cut": 85,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211477",
+          "completedAtMs": 77,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "mode": "thirds+empty",
+      "done": "340282366920938463463374607431768211477",
+      "first": 77,
+      "steps": [
+        {
+          "start": 70,
+          "cut": 70,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211456",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 70,
+          "cut": 75,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211471",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 75,
+          "cut": 80,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211477",
+          "completedAtMs": 77,
+          "reachedRequired": true
+        },
+        {
+          "start": 80,
+          "cut": 85,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211477",
+          "completedAtMs": 80,
+          "reachedRequired": true
+        },
+        {
+          "start": 85,
+          "cut": 85,
+          "speed": "3",
+          "done": "340282366920938463463374607431768211477",
+          "completedAtMs": 85,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "mode": "whole",
+      "done": "18133887294219437620592640",
+      "first": null,
+      "steps": [
+        {
+          "start": 0,
+          "cut": 15,
+          "speed": "1208925819614629174706176",
+          "done": "18133887294219437620592640",
+          "completedAtMs": null,
+          "reachedRequired": false
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "mode": "midpoints",
+      "done": "18133887294219437620592640",
+      "first": null,
+      "steps": [
+        {
+          "start": 0,
+          "cut": 7,
+          "speed": "1208925819614629174706176",
+          "done": "8462480737302404222943232",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 7,
+          "cut": 15,
+          "speed": "1208925819614629174706176",
+          "done": "18133887294219437620592640",
+          "completedAtMs": null,
+          "reachedRequired": false
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "mode": "thirds+empty",
+      "done": "18133887294219437620592640",
+      "first": null,
+      "steps": [
+        {
+          "start": 0,
+          "cut": 0,
+          "speed": "1208925819614629174706176",
+          "done": "0",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 0,
+          "cut": 5,
+          "speed": "1208925819614629174706176",
+          "done": "6044629098073145873530880",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 5,
+          "cut": 10,
+          "speed": "1208925819614629174706176",
+          "done": "12089258196146291747061760",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 10,
+          "cut": 15,
+          "speed": "1208925819614629174706176",
+          "done": "18133887294219437620592640",
+          "completedAtMs": null,
+          "reachedRequired": false
+        },
+        {
+          "start": 15,
+          "cut": 15,
+          "speed": "1208925819614629174706176",
+          "done": "18133887294219437620592640",
+          "completedAtMs": null,
+          "reachedRequired": false
+        }
+      ]
+    },
+    {
+      "id": "already",
+      "mode": "whole",
+      "done": "10",
+      "first": 1,
+      "steps": [
+        {
+          "start": 1,
+          "cut": 5,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 1,
+          "reachedRequired": true
+        },
+        {
+          "start": 5,
+          "cut": 20,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 5,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "already",
+      "mode": "midpoints",
+      "done": "10",
+      "first": 1,
+      "steps": [
+        {
+          "start": 1,
+          "cut": 3,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 1,
+          "reachedRequired": true
+        },
+        {
+          "start": 3,
+          "cut": 5,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 3,
+          "reachedRequired": true
+        },
+        {
+          "start": 5,
+          "cut": 12,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 5,
+          "reachedRequired": true
+        },
+        {
+          "start": 12,
+          "cut": 20,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 12,
+          "reachedRequired": true
+        }
+      ]
+    },
+    {
+      "id": "already",
+      "mode": "thirds+empty",
+      "done": "10",
+      "first": 1,
+      "steps": [
+        {
+          "start": 1,
+          "cut": 1,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 1,
+          "reachedRequired": true
+        },
+        {
+          "start": 1,
+          "cut": 2,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 1,
+          "reachedRequired": true
+        },
+        {
+          "start": 2,
+          "cut": 3,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 2,
+          "reachedRequired": true
+        },
+        {
+          "start": 3,
+          "cut": 5,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 3,
+          "reachedRequired": true
+        },
+        {
+          "start": 5,
+          "cut": 5,
+          "speed": "0",
+          "done": "10",
+          "completedAtMs": 5,
+          "reachedRequired": true
+        },
+        {
+          "start": 5,
+          "cut": 5,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 5,
+          "reachedRequired": true
+        },
+        {
+          "start": 5,
+          "cut": 10,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 5,
+          "reachedRequired": true
+        },
+        {
+          "start": 10,
+          "cut": 15,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 10,
+          "reachedRequired": true
+        },
+        {
+          "start": 15,
+          "cut": 20,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 15,
+          "reachedRequired": true
+        },
+        {
+          "start": 20,
+          "cut": 20,
+          "speed": "1",
+          "done": "10",
+          "completedAtMs": 20,
+          "reachedRequired": true
+        }
+      ]
+    }
+  ],
+  "wb": [
+    {
+      "id": "equal",
+      "bound": {
+        "certified": true,
+        "baseMs": 1000
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 2000,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "ok",
+        "required": "1000000000"
+      }
+    },
+    {
+      "id": "plusMicro",
+      "bound": {
+        "certified": true,
+        "baseMs": 1000.000001
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 2000,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "over-time",
+        "required": "1000000001"
+      }
+    },
+    {
+      "id": "uncertified",
+      "bound": {
+        "certified": false,
+        "reason": "cast work upper bound is not finite"
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 1,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "finiteClamp",
+      "bound": {
+        "certified": true,
+        "baseMs": 1.7976931348623157e+308
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 1000,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "ok",
+        "required": "1000000000"
+      }
+    },
+    {
+      "id": "unsafeAfterClamp",
+      "bound": {
+        "certified": true,
+        "baseMs": 1e+100
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 1000000000000,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "unquantizable",
+        "required": null
+      }
+    },
+    {
+      "id": "mixed",
+      "bound": {
+        "certified": false,
+        "reason": "curve maximum cannot be certified"
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 9007199254740991,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "reversed",
+      "bound": {
+        "certified": false,
+        "reason": "curve maximum cannot be certified"
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 9007199254740991,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "mixedStages",
+      "bound": {
+        "certified": false,
+        "reason": "prepare work upper bound is not finite"
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 2000,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "emptyFish",
+      "bound": {
+        "certified": true,
+        "baseMs": 6000
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 9007199254740991,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "ok",
+        "required": "6000000000"
+      }
+    },
+    {
+      "id": "zeroCurve",
+      "bound": {
+        "certified": true,
+        "baseMs": 6000
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 9007199254740991,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "ok",
+        "required": "6000000000"
+      }
+    },
+    {
+      "id": "sumOverflow",
+      "bound": {
+        "certified": false,
+        "reason": "fight work upper bound is not finite"
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 2000,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "emptyPrepare",
+      "bound": {
+        "certified": true,
+        "baseMs": 0
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 9007199254740991,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "ok",
+        "required": "0"
+      }
+    },
+    {
+      "id": "tiny",
+      "bound": {
+        "certified": true,
+        "baseMs": 4e-7
+      },
+      "bounds": {
+        "minWorkMs": 0,
+        "maxWorkMs": 9007199254740991,
+        "maxActiveMs": 9007199254740991
+      },
+      "result": {
+        "reason": "ok",
+        "required": "1"
+      }
+    },
+    {
+      "id": "minClamp",
+      "bound": {
+        "certified": true,
+        "baseMs": 4e-7
+      },
+      "bounds": {
+        "minWorkMs": 2,
+        "maxWorkMs": 2000,
+        "maxActiveMs": 1000
+      },
+      "result": {
+        "reason": "ok",
+        "required": "2000000"
+      }
+    }
+  ],
+  "historical": [
+    {
+      "id": "P062",
+      "base": "Infinity",
+      "bounds": {
+        "minRealMs": 0,
+        "maxActiveMs": 10,
+        "maxWorkMs": 10,
+        "minWorkMs": 0
+      },
+      "previous": "10000000",
+      "issues": [],
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    },
+    {
+      "id": "P063",
+      "base": "100",
+      "bounds": {
+        "minRealMs": 5000,
+        "maxActiveMs": 1000,
+        "maxWorkMs": 1000,
+        "minWorkMs": 0
+      },
+      "previous": "100000000",
+      "issues": [],
+      "result": {
+        "reason": "ok",
+        "required": "100000000"
+      }
+    },
+    {
+      "id": "P064",
+      "base": "1000",
+      "bounds": {
+        "minRealMs": 0,
+        "maxActiveMs": 1000,
+        "maxWorkMs": 2000,
+        "minWorkMs": 0
+      },
+      "previous": "1000000000",
+      "issues": [],
+      "result": {
+        "reason": "ok",
+        "required": "1000000000"
+      }
+    },
+    {
+      "id": "P065",
+      "base": "1000.0000005",
+      "bounds": {
+        "minRealMs": 0,
+        "maxActiveMs": 1000,
+        "maxWorkMs": 2000,
+        "minWorkMs": 0
+      },
+      "previous": "1000000001",
+      "issues": [
+        {
+          "path": "/probe",
+          "code": "CFG04_STAGE_WORK",
+          "message": "probe work cannot complete within maxActiveMs at normal speed",
+          "severity": "ERROR"
+        }
+      ],
+      "result": {
+        "reason": "over-time",
+        "required": "1000000001"
+      }
+    },
+    {
+      "id": "P066",
+      "base": "Infinity",
+      "bounds": {
+        "minRealMs": 0,
+        "maxActiveMs": 1000,
+        "maxWorkMs": 2000,
+        "minWorkMs": 0
+      },
+      "previous": "2000000000",
+      "issues": [
+        {
+          "path": "/probe",
+          "code": "CFG04_STAGE_WORK",
+          "message": "probe work cannot complete within maxActiveMs at normal speed",
+          "severity": "ERROR"
+        }
+      ],
+      "result": {
+        "reason": "uncertified",
+        "required": null
+      }
+    }
+  ]
+}
