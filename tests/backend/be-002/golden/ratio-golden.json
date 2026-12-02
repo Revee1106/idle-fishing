@@ -1,0 +1,1399 @@
+{
+ "schema": "ratio-golden-v1",
+ "description": "Frozen BE-002-B B-D03 goldens. Expected values come from the independent Python Fraction reference or the approved D03 report; they were not produced by the tested implementation.",
+ "source": {
+  "designCommit": "94a79fbf80fa9f37c2e3d367033bf06a04996e05",
+  "designBranch": "design/be002-b-company",
+  "extractedBy": "tests/backend/be-002/tools/extract-frozen-golden.mjs",
+  "files": {
+   "vectorsIn": {
+    "path": "reports/design/BE-002-B/company/B-D03/evidence/vectors-in.json",
+    "sha256": "effa5bd1761a449f54395a2993563657dec85ca9e65f002a1d7379e279d70f05"
+   },
+   "referenceOut": {
+    "path": "reports/design/BE-002-B/company/B-D03/evidence/ref-out.json",
+    "sha256": "cd2af2959c76cc622192340c552012a7b0768dafc1e748043fb6d762c99b201d"
+   },
+   "report": {
+    "path": "reports/design/BE-002-B/company/B-D03/REPORT.md",
+    "sha256": "9866e56cec23ec3cb5a4019a7a19a8dca7a72fe02227f583583191096d78522d"
+   }
+  }
+ },
+ "vectors": [
+  {
+   "id": "C1",
+   "group": "counterexample",
+   "a": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "kBits": "7fe1ccf385ebc8a0",
+   "dBits": "4000000000000000",
+   "kHexFloat": "0x1.1ccf385ebc8a0p+1023",
+   "dHexFloat": "0x1.0000000000000p+1",
+   "expect": {
+    "kind": "value",
+    "bits": "3fd5555555555555"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fd5555555555555",
+    "ulpFromReference": 0
+   },
+   "note": "10^308/(10^308+1e308*2) = 1/3; K*D overflows"
+  },
+  {
+   "id": "C2",
+   "group": "counterexample",
+   "a": "1",
+   "kBits": "2b2bff2ee48e0530",
+   "dBits": "7fe1ccf385ebc8a0",
+   "kHexFloat": "0x1.bff2ee48e0530p-333",
+   "dHexFloat": "0x1.1ccf385ebc8a0p+1023",
+   "expect": {
+    "kind": "value",
+    "bits": "14c0701bd527b498"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "14c0701bd527b497",
+    "ulpFromReference": 1
+   },
+   "note": "1/(1+1e-100*1e308) ~ 1e-208; current returns 1"
+  },
+  {
+   "id": "C3",
+   "group": "counterexample",
+   "a": "1",
+   "kBits": "000730d67819e8d2",
+   "dBits": "7fe1ccf385ebc8a0",
+   "kHexFloat": "0x0.730d67819e8d2p-1022",
+   "dHexFloat": "0x1.1ccf385ebc8a0p+1023",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "K*D ~ 1 so ratio ~ 0.5; current returns 1"
+  },
+  {
+   "id": "C4",
+   "group": "counterexample",
+   "a": "1",
+   "kBits": "01a56e1fc2f8f359",
+   "dBits": "7e37e43c8800759c",
+   "kHexFloat": "0x1.56e1fc2f8f359p-997",
+   "dHexFloat": "0x1.7e43c8800759cp+996",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "K*D ~ 1 so ratio ~ 0.5; current returns 1"
+  },
+  {
+   "id": "L1",
+   "group": "legit-one",
+   "a": "1",
+   "kBits": "0000000000000001",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x0.0000000000001p-1022",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "smallest subnormal: q = 4.94e-324 -> rounds to 1"
+  },
+  {
+   "id": "L2",
+   "group": "legit-one",
+   "a": "1",
+   "kBits": "00000000000007e8",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x0.00000000007e8p-1022",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "subnormal K: q << 2^-54 -> 1"
+  },
+  {
+   "id": "L3",
+   "group": "legit-one",
+   "a": "1",
+   "kBits": "16687e92154ef7ac",
+   "dBits": "16687e92154ef7ac",
+   "kHexFloat": "0x1.87e92154ef7acp-665",
+   "dHexFloat": "0x1.87e92154ef7acp-665",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "K*D underflows to 0, q <= 2^-1075 -> 1"
+  },
+  {
+   "id": "L4",
+   "group": "legit-one",
+   "a": "5",
+   "kBits": "01a56e1fc2f8f359",
+   "dBits": "3e45798ee2308c3a",
+   "kHexFloat": "0x1.56e1fc2f8f359p-997",
+   "dHexFloat": "0x1.5798ee2308c3ap-27",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "q = 2e-309, below half-ulp of 1 -> 1"
+  },
+  {
+   "id": "L5",
+   "group": "legit-one",
+   "a": "1",
+   "kBits": "3c670ef54646d497",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.70ef54646d497p-57",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "q = 1e-17 < 2^-54 -> 1"
+  },
+  {
+   "id": "L6",
+   "group": "legit-one",
+   "a": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.0000000000000p+0",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "A = DBL_MAX: q < 2^-53 -> 1"
+  },
+  {
+   "id": "L7",
+   "group": "legit-one",
+   "a": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368",
+   "kBits": "2b2bff2ee48e0530",
+   "dBits": "2b2bff2ee48e0530",
+   "kHexFloat": "0x1.bff2ee48e0530p-333",
+   "dHexFloat": "0x1.bff2ee48e0530p-333",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "q underflows, ratio indistinguishable from 1"
+  },
+  {
+   "id": "U1",
+   "group": "underflow",
+   "a": "1",
+   "kBits": "7fe1ccf385ebc8a0",
+   "dBits": "7fe1ccf385ebc8a0",
+   "kHexFloat": "0x1.1ccf385ebc8a0p+1023",
+   "dHexFloat": "0x1.1ccf385ebc8a0p+1023",
+   "expect": {
+    "kind": "numericLimit"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "UNDERFLOW",
+    "bits": null,
+    "ulpFromReference": null
+   },
+   "note": "ratio ~ 1e-616, below the binary64 range"
+  },
+  {
+   "id": "U2",
+   "group": "underflow",
+   "a": "1",
+   "kBits": "7fee42d130773b76",
+   "dBits": "7fee42d130773b76",
+   "kHexFloat": "0x1.e42d130773b76p+1023",
+   "dHexFloat": "0x1.e42d130773b76p+1023",
+   "expect": {
+    "kind": "numericLimit"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "UNDERFLOW",
+    "bits": null,
+    "ulpFromReference": null
+   },
+   "note": "existing A-F01 expectation: NUMERIC_LIMIT"
+  },
+  {
+   "id": "U3",
+   "group": "boundary",
+   "a": "1",
+   "kBits": "601dd55745cbb7ed",
+   "dBits": "601dd55745cbb7ed",
+   "kHexFloat": "0x1.dd55745cbb7edp+514",
+   "dHexFloat": "0x1.dd55745cbb7edp+514",
+   "expect": {
+    "kind": "value",
+    "bits": "000012688b70e62b"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "000012688b70e62b",
+    "ulpFromReference": 0
+   },
+   "note": "ratio 1e-310 is representable, must NOT throw"
+  },
+  {
+   "id": "U4",
+   "group": "underflow",
+   "a": "1",
+   "kBits": "7fefffffffffffff",
+   "dBits": "7fefffffffffffff",
+   "kHexFloat": "0x1.fffffffffffffp+1023",
+   "dHexFloat": "0x1.fffffffffffffp+1023",
+   "expect": {
+    "kind": "numericLimit"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "UNDERFLOW",
+    "bits": null,
+    "ulpFromReference": null
+   },
+   "note": "largest product, ratio ~ 3.1e-617 -> NUMERIC_LIMIT"
+  },
+  {
+   "id": "U5",
+   "group": "underflow",
+   "a": "1",
+   "kBits": "6974e718d7d7625a",
+   "dBits": "6974e718d7d7625a",
+   "kHexFloat": "0x1.4e718d7d7625ap+664",
+   "dHexFloat": "0x1.4e718d7d7625ap+664",
+   "expect": {
+    "kind": "numericLimit"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "UNDERFLOW",
+    "bits": null,
+    "ulpFromReference": null
+   },
+   "note": "ratio 1e-400 -> NUMERIC_LIMIT"
+  },
+  {
+   "id": "O01",
+   "group": "ordinary",
+   "a": "0",
+   "kBits": "4059000000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.9000000000000p+6",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "0000000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "A=0 short-circuit"
+  },
+  {
+   "id": "O02",
+   "group": "ordinary",
+   "a": "100",
+   "kBits": "4059000000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.9000000000000p+6",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "M01-02: 1/2"
+  },
+  {
+   "id": "O03",
+   "group": "ordinary",
+   "a": "100",
+   "kBits": "4059000000000000",
+   "dBits": "4000000000000000",
+   "kHexFloat": "0x1.9000000000000p+6",
+   "dHexFloat": "0x1.0000000000000p+1",
+   "expect": {
+    "kind": "value",
+    "bits": "3fd5555555555555"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fd5555555555555",
+    "ulpFromReference": 0
+   },
+   "note": "1/3"
+  },
+  {
+   "id": "O04",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.0000000000000p+0",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "1/2"
+  },
+  {
+   "id": "O05",
+   "group": "ordinary",
+   "a": "3",
+   "kBits": "401c000000000000",
+   "dBits": "4026000000000000",
+   "kHexFloat": "0x1.c000000000000p+2",
+   "dHexFloat": "0x1.6000000000000p+3",
+   "expect": {
+    "kind": "value",
+    "bits": "3fa3333333333333"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fa3333333333333",
+    "ulpFromReference": 0
+   },
+   "note": "small odd values"
+  },
+  {
+   "id": "O06",
+   "group": "ordinary",
+   "a": "1000000",
+   "kBits": "3f50624dd2f1a9fc",
+   "dBits": "408f400000000000",
+   "kHexFloat": "0x1.0624dd2f1a9fcp-10",
+   "dHexFloat": "0x1.f400000000000p+9",
+   "expect": {
+    "kind": "value",
+    "bits": "3feffffde7212f19"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3feffffde7212f18",
+    "ulpFromReference": 1
+   },
+   "note": "scaled"
+  },
+  {
+   "id": "O07",
+   "group": "ordinary",
+   "a": "123456789",
+   "kBits": "3fe0000000000000",
+   "dBits": "4004000000000000",
+   "kHexFloat": "0x1.0000000000000p-1",
+   "dHexFloat": "0x1.4000000000000p+1",
+   "expect": {
+    "kind": "value",
+    "bits": "3feffffffa906e3b"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3feffffffa906e3c",
+    "ulpFromReference": 1
+   },
+   "note": "typical"
+  },
+  {
+   "id": "O08",
+   "group": "ordinary",
+   "a": "9007199254740993",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.0000000000000p+0",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fefffffffffffff",
+    "ulpFromReference": 1
+   },
+   "note": "Nat above 2^53"
+  },
+  {
+   "id": "O09",
+   "group": "ordinary",
+   "a": "123456789012345678901234567890",
+   "kBits": "400a000000000000",
+   "dBits": "401e000000000000",
+   "kHexFloat": "0x1.a000000000000p+1",
+   "dHexFloat": "0x1.e000000000000p+2",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "big Nat"
+  },
+  {
+   "id": "O10",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "3f50624dd2f1a9fc",
+   "dBits": "408f400000000000",
+   "kHexFloat": "0x1.0624dd2f1a9fcp-10",
+   "dHexFloat": "0x1.f400000000000p+9",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "K*D = 1"
+  },
+  {
+   "id": "O11",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "408f400000000000",
+   "dBits": "408f400000000000",
+   "kHexFloat": "0x1.f400000000000p+9",
+   "dHexFloat": "0x1.f400000000000p+9",
+   "expect": {
+    "kind": "value",
+    "bits": "3eb0c6f6873c67ed"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3eb0c6f6873c67ed",
+    "ulpFromReference": 0
+   },
+   "note": "K*D = 1e6"
+  },
+  {
+   "id": "O12",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "7e37e43c8800759c",
+   "dBits": "01a56e1fc2f8f359",
+   "kHexFloat": "0x1.7e43c8800759cp+996",
+   "dHexFloat": "0x1.56e1fc2f8f359p-997",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "K*D ~ 1, opposite extremes"
+  },
+  {
+   "id": "O13",
+   "group": "ordinary",
+   "a": "7",
+   "kBits": "3fb999999999999a",
+   "dBits": "3fb999999999999a",
+   "kHexFloat": "0x1.999999999999ap-4",
+   "dHexFloat": "0x1.999999999999ap-4",
+   "expect": {
+    "kind": "value",
+    "bits": "3feff45057a56ea8"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3feff45057a56ea7",
+    "ulpFromReference": 1
+   },
+   "note": "small product"
+  },
+  {
+   "id": "O14",
+   "group": "ordinary",
+   "a": "42",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.0000000000000p+0",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3fef417d05f417d1"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fef417d05f417d0",
+    "ulpFromReference": 1
+   },
+   "note": "42/43"
+  },
+  {
+   "id": "O15",
+   "group": "ordinary",
+   "a": "1000000000000000000000000000000",
+   "kBits": "3ff0000000000000",
+   "dBits": "46293e5939a08cea",
+   "kHexFloat": "0x1.0000000000000p+0",
+   "dHexFloat": "0x1.93e5939a08ceap+99",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "equal magnitudes"
+  },
+  {
+   "id": "O16",
+   "group": "ordinary",
+   "a": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "kBits": "412e848000000000",
+   "dBits": "3ff0000000000000",
+   "kHexFloat": "0x1.e848000000000p+19",
+   "dHexFloat": "0x1.0000000000000p+0",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "A dominates"
+  },
+  {
+   "id": "O17",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "3eb0c6f7a0b5ed8d",
+   "dBits": "3eb0c6f7a0b5ed8d",
+   "kHexFloat": "0x1.0c6f7a0b5ed8dp-20",
+   "dHexFloat": "0x1.0c6f7a0b5ed8dp-20",
+   "expect": {
+    "kind": "value",
+    "bits": "3fefffffffffdcd0"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fefffffffffdcd1",
+    "ulpFromReference": 1
+   },
+   "note": "tiny product"
+  },
+  {
+   "id": "O18",
+   "group": "ordinary",
+   "a": "999999999999",
+   "kBits": "3f50624dd2f1a9fc",
+   "dBits": "3f50624dd2f1a9fc",
+   "kHexFloat": "0x1.0624dd2f1a9fcp-10",
+   "dHexFloat": "0x1.0624dd2f1a9fcp-10",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "near one"
+  },
+  {
+   "id": "O19",
+   "group": "ordinary",
+   "a": "2",
+   "kBits": "4000000000000000",
+   "dBits": "4000000000000000",
+   "kHexFloat": "0x1.0000000000000p+1",
+   "dHexFloat": "0x1.0000000000000p+1",
+   "expect": {
+    "kind": "value",
+    "bits": "3fd5555555555555"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fd5555555555555",
+    "ulpFromReference": 0
+   },
+   "note": "2/6"
+  },
+  {
+   "id": "O20",
+   "group": "ordinary",
+   "a": "10",
+   "kBits": "3fe0000000000000",
+   "dBits": "3fe0000000000000",
+   "kHexFloat": "0x1.0000000000000p-1",
+   "dHexFloat": "0x1.0000000000000p-1",
+   "expect": {
+    "kind": "value",
+    "bits": "3fef3831f3831f39"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fef3831f3831f38",
+    "ulpFromReference": 1
+   },
+   "note": "10/10.25"
+  },
+  {
+   "id": "O21",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "7fee42d130773b76",
+   "dBits": "000730d67819e8d2",
+   "kHexFloat": "0x1.e42d130773b76p+1023",
+   "dHexFloat": "0x0.730d67819e8d2p-1022",
+   "expect": {
+    "kind": "value",
+    "bits": "3fd7b425ed097b43"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fd7b425ed097b43",
+    "ulpFromReference": 0
+   },
+   "note": "product ~ 1.7, no overflow"
+  },
+  {
+   "id": "O22",
+   "group": "ordinary",
+   "a": "5",
+   "kBits": "0000000000000001",
+   "dBits": "7fe1ccf385ebc8a0",
+   "kHexFloat": "0x0.0000000000001p-1022",
+   "dHexFloat": "0x1.1ccf385ebc8a0p+1023",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fefffffffffffff",
+    "ulpFromReference": 1
+   },
+   "note": "MIN_VALUE * 1e308 ~ 4.9e-16"
+  },
+  {
+   "id": "O23",
+   "group": "ordinary",
+   "a": "17976931348623157",
+   "kBits": "3fe0000000000000",
+   "dBits": "4000000000000000",
+   "kHexFloat": "0x1.0000000000000p-1",
+   "dHexFloat": "0x1.0000000000000p+1",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fefffffffffffff",
+    "ulpFromReference": 1
+   },
+   "note": "17-digit A"
+  },
+  {
+   "id": "O24",
+   "group": "ordinary",
+   "a": "1",
+   "kBits": "0010000000000000",
+   "dBits": "7fd0000000000000",
+   "kHexFloat": "0x1.0000000000000p-1022",
+   "dHexFloat": "0x1.0000000000000p+1022",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/evidence/ref-out.json (Python Fraction, correctly rounded)",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "min-normal * 2^? "
+  },
+  {
+   "id": "P004",
+   "a": "1",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/REPORT.md probes",
+    "status": "OK",
+    "bits": "3fe0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "ratio(\"1\",1,1) = 1/2 (D03 REPORT P004)",
+   "group": "report-probe"
+  },
+  {
+   "id": "P005",
+   "a": "1",
+   "kBits": "7fe1ccf385ebc8a0",
+   "dBits": "7fe1ccf385ebc8a0",
+   "expect": {
+    "kind": "numericLimit"
+   },
+   "fallback": true,
+   "reference": {
+    "source": "company/B-D03/REPORT.md probes",
+    "status": "UNDERFLOW",
+    "bits": null,
+    "ulpFromReference": null
+   },
+   "note": "ratio(\"1\",1e308,1e308) ~ 1e-616 is not representable (D03 REPORT P005, same input as U1)",
+   "group": "report-probe"
+  },
+  {
+   "id": "P006",
+   "a": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "numericLimit"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/REPORT.md probes",
+    "status": "NAT_GATE",
+    "bits": null,
+    "ulpFromReference": null
+   },
+   "note": "A = 10^309 is not finitely representable (D03 REPORT P006)",
+   "group": "report-probe"
+  },
+  {
+   "id": "P007",
+   "a": "1",
+   "kBits": "0000000000000001",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "fallback": false,
+   "reference": {
+    "source": "company/B-D03/REPORT.md probes",
+    "status": "OK",
+    "bits": "3ff0000000000000",
+    "ulpFromReference": 0
+   },
+   "note": "ratio(\"1\",5e-324,1) correctly rounds to 1 (D03 REPORT P007, same input as L1)",
+   "group": "report-probe"
+  }
+ ],
+ "monotonicScans": [
+  {
+   "group": "monoA",
+   "expect": "nonDecreasing",
+   "vectors": [
+    {
+     "id": "MA00",
+     "a": "1",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA01",
+     "a": "2",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA02",
+     "a": "3",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA03",
+     "a": "5",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA04",
+     "a": "10",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA05",
+     "a": "100",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA06",
+     "a": "1000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA07",
+     "a": "10000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA08",
+     "a": "1000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA09",
+     "a": "1000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA10",
+     "a": "9007199254740991",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA11",
+     "a": "9007199254740992",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA12",
+     "a": "9007199254740994",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA13",
+     "a": "10000000000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA14",
+     "a": "18014398509481984",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA15",
+     "a": "1000000000000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA16",
+     "a": "1000000000000000000000000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA17",
+     "a": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA18",
+     "a": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    },
+    {
+     "id": "MA19",
+     "a": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "kBits": "3fe8000000000000",
+     "dBits": "4008000000000000"
+    }
+   ]
+  },
+  {
+   "group": "monoK",
+   "expect": "nonIncreasing",
+   "vectors": [
+    {
+     "id": "MK00",
+     "a": "98765432109876543210",
+     "kBits": "0000000000000001",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK01",
+     "a": "98765432109876543210",
+     "kBits": "00000000000007e8",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK02",
+     "a": "98765432109876543210",
+     "kBits": "000730d67819e8d2",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK03",
+     "a": "98765432109876543210",
+     "kBits": "01a56e1fc2f8f359",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK04",
+     "a": "98765432109876543210",
+     "kBits": "0c06e93f5da2824c",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK05",
+     "a": "98765432109876543210",
+     "kBits": "16687e92154ef7ac",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK06",
+     "a": "98765432109876543210",
+     "kBits": "20ca2fe76a3f9475",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK07",
+     "a": "98765432109876543210",
+     "kBits": "2b2bff2ee48e0530",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK08",
+     "a": "98765432109876543210",
+     "kBits": "358dee7a4ad4b81f",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK09",
+     "a": "98765432109876543210",
+     "kBits": "3bc79ca10c924223",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK10",
+     "a": "98765432109876543210",
+     "kBits": "3ddb7cdfd9d7bdbb",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK11",
+     "a": "98765432109876543210",
+     "kBits": "3ee4f8b588e368f1",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK12",
+     "a": "98765432109876543210",
+     "kBits": "3f50624dd2f1a9fc",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK13",
+     "a": "98765432109876543210",
+     "kBits": "3fb999999999999a",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK14",
+     "a": "98765432109876543210",
+     "kBits": "3fe0000000000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK15",
+     "a": "98765432109876543210",
+     "kBits": "3ff0000000000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK16",
+     "a": "98765432109876543210",
+     "kBits": "4000000000000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK17",
+     "a": "98765432109876543210",
+     "kBits": "4024000000000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK18",
+     "a": "98765432109876543210",
+     "kBits": "408f400000000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK19",
+     "a": "98765432109876543210",
+     "kBits": "412e848000000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK20",
+     "a": "98765432109876543210",
+     "kBits": "426d1a94a2000000",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK21",
+     "a": "98765432109876543210",
+     "kBits": "4a511b0ec57e649a",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK22",
+     "a": "98765432109876543210",
+     "kBits": "54b249ad2594c37d",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK23",
+     "a": "98765432109876543210",
+     "kBits": "5f138d352e5096af",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK24",
+     "a": "98765432109876543210",
+     "kBits": "6974e718d7d7625a",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK25",
+     "a": "98765432109876543210",
+     "kBits": "73d658e3ab795204",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK26",
+     "a": "98765432109876543210",
+     "kBits": "7e37e43c8800759c",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK27",
+     "a": "98765432109876543210",
+     "kBits": "7fac7b1f3cac7433",
+     "dBits": "3ff8000000000000"
+    },
+    {
+     "id": "MK28",
+     "a": "98765432109876543210",
+     "kBits": "7fefffffffffffff",
+     "dBits": "3ff8000000000000"
+    }
+   ]
+  },
+  {
+   "group": "monoD",
+   "expect": "nonIncreasing",
+   "vectors": [
+    {
+     "id": "MD00",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "0000000000000001"
+    },
+    {
+     "id": "MD01",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "00000000000007e8"
+    },
+    {
+     "id": "MD02",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "000730d67819e8d2"
+    },
+    {
+     "id": "MD03",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "01a56e1fc2f8f359"
+    },
+    {
+     "id": "MD04",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "16687e92154ef7ac"
+    },
+    {
+     "id": "MD05",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "2b2bff2ee48e0530"
+    },
+    {
+     "id": "MD06",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "358dee7a4ad4b81f"
+    },
+    {
+     "id": "MD07",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "3bc79ca10c924223"
+    },
+    {
+     "id": "MD08",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "3ddb7cdfd9d7bdbb"
+    },
+    {
+     "id": "MD09",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "3f50624dd2f1a9fc"
+    },
+    {
+     "id": "MD10",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "3fb999999999999a"
+    },
+    {
+     "id": "MD11",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "3ff0000000000000"
+    },
+    {
+     "id": "MD12",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "4000000000000000"
+    },
+    {
+     "id": "MD13",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "4024000000000000"
+    },
+    {
+     "id": "MD14",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "408f400000000000"
+    },
+    {
+     "id": "MD15",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "412e848000000000"
+    },
+    {
+     "id": "MD16",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "426d1a94a2000000"
+    },
+    {
+     "id": "MD17",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "4a511b0ec57e649a"
+    },
+    {
+     "id": "MD18",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "54b249ad2594c37d"
+    },
+    {
+     "id": "MD19",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "5f138d352e5096af"
+    },
+    {
+     "id": "MD20",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "6974e718d7d7625a"
+    },
+    {
+     "id": "MD21",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "73d658e3ab795204"
+    },
+    {
+     "id": "MD22",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "7e37e43c8800759c"
+    },
+    {
+     "id": "MD23",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "7fac7b1f3cac7433"
+    },
+    {
+     "id": "MD24",
+     "a": "42",
+     "kBits": "3fd0000000000000",
+     "dBits": "7fefffffffffffff"
+    }
+   ]
+  }
+ ]
+}

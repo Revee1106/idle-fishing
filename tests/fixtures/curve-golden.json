@@ -1,0 +1,3745 @@
+{
+ "schema": "curve-golden-v1",
+ "description": "Frozen BE-002-B B-D04 candidate A/R2 goldens shared by the independent game-core and game-config implementations. Values are IEEE-754 bit patterns so signed zero is preserved. frozenExpect comes from the approved candidate result; independentReference comes from the Python Fraction reference and differs only on the accepted-limit vectors (R01/R03/R04) and the reviewed R09/R10 points.",
+ "source": {
+  "designCommit": "94a79fbf80fa9f37c2e3d367033bf06a04996e05",
+  "designBranch": "design/be002-b-company",
+  "extractedBy": "tests/backend/be-002/tools/extract-frozen-golden.mjs",
+  "files": {
+   "vectorsIn": {
+    "path": "reports/design/BE-002-B/company/B-D04/evidence/vectors-in.json",
+    "sha256": "5e2c4a86321b7d25dcfb1a414ceb404f39dc020a958e9d47ceab6c121895b665"
+   },
+   "referenceOut": {
+    "path": "reports/design/BE-002-B/company/B-D04/evidence/ref-out.json",
+    "sha256": "6645368389217d56b88e6ae63754bf64edbe4dcb3c5339fabf840ecdd0da921d"
+   },
+   "frozenOut": {
+    "path": "reports/design/BE-002-B/company/B-D04/evidence/run-out.json",
+    "sha256": "8c9c36f3163984b4f43dc286b87c4ea90a7bcd6ec66216bce5230b3ac4057705"
+   },
+   "freeze": {
+    "path": "reports/design/BE-002-B/company/B-D04/FREEZE.md",
+    "sha256": "087fb12326300c6747d4662b2b5ad7a68658030156a35f13a15059b4b1c3595b"
+   }
+  }
+ },
+ "queries": [
+  {
+   "id": "P008",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "exact last point, y 1e308 -> 1; current 0",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "P009",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "exact middle point; current core 0",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "P010a",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "ffee42d130773b76"
+    }
+   ],
+   "note": "dy overflow, exact last point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "ffee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "ffee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "P010b",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "ffee42d130773b76"
+    }
+   ],
+   "note": "dy overflow, midpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "P011",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3fb999999999999a"
+    },
+    {
+     "xBits": "4008000000000000",
+     "yBits": "3fe6666666666666"
+    }
+   ],
+   "note": "ordinary exact last point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3fe6666666666666"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3fe6666666666666"
+   },
+   "acceptedLimit": false,
+   "xBits": "4008000000000000"
+  },
+  {
+   "id": "P012",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "config piecewiseYAt exact middle; current 0",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "P013",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "dy*dx finite",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fde42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fde42d130773b76"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "P016",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "ffee42d130773b76"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "current returns Infinity",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "H01",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4049000000000000",
+     "yBits": "402e000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "exact control point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "0000000000000000"
+  },
+  {
+   "id": "H02",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4049000000000000",
+     "yBits": "402e000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "exact control point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "402e000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "402e000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4049000000000000"
+  },
+  {
+   "id": "H03",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4049000000000000",
+     "yBits": "402e000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "exact control point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4034000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4034000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4059000000000000"
+  },
+  {
+   "id": "H04",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "exact first point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "0000000000000000"
+  },
+  {
+   "id": "H05",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "exact last point of 3",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4000000000000000"
+  },
+  {
+   "id": "H06",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "4014000000000000",
+     "yBits": "401c000000000000"
+    }
+   ],
+   "note": "single-point curve",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "401c000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "401c000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4010000000000000"
+  },
+  {
+   "id": "H07",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "4014000000000000",
+     "yBits": "401c000000000000"
+    }
+   ],
+   "note": "single-point curve",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "401c000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "401c000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "H08",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "4014000000000000",
+     "yBits": "401c000000000000"
+    }
+   ],
+   "note": "single-point curve",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "401c000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "401c000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4018000000000000"
+  },
+  {
+   "id": "H09",
+   "group": "hit",
+   "points": [
+    {
+     "xBits": "4014000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "single huge point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "C01",
+   "group": "clamp",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "c014000000000000"
+  },
+  {
+   "id": "C02",
+   "group": "clamp",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4034000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4034000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4062c00000000000"
+  },
+  {
+   "id": "C03",
+   "group": "clamp",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4034000000000000"
+  },
+  {
+   "id": "C04",
+   "group": "clamp",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "c034000000000000"
+  },
+  {
+   "id": "C05",
+   "group": "clamp",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "far clamp, large negative x",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "fe37e43c8800759c"
+  },
+  {
+   "id": "C06",
+   "group": "clamp",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "far clamp, large positive x",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "7e37e43c8800759c"
+  },
+  {
+   "id": "N01",
+   "group": "linear",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "402e000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "402e000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4049000000000000"
+  },
+  {
+   "id": "N02",
+   "group": "linear",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "4034000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4029000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4029000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4039000000000000"
+  },
+  {
+   "id": "N03",
+   "group": "linear",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bfe0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfe0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4004000000000000"
+  },
+  {
+   "id": "N04",
+   "group": "linear",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "01a56e1fc2f8f359"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "01b56e1fc2f8f359"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "01b01297d23ab683"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "01b01297d23ab683"
+   },
+   "acceptedLimit": false,
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "N05",
+   "group": "linear",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "01a56e1fc2f8f359"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "01956e1fc2f8f359"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "01956e1fc2f8f359"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "S01",
+   "group": "span",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "A-F03 original",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3fe0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "0000000000000000"
+  },
+  {
+   "id": "S02",
+   "group": "span",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "A-F03 quarter",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3fd0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3fd0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "ffdfffffffffffff"
+  },
+  {
+   "id": "S03",
+   "group": "span",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "A-F03 three quarters",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3fe8000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3fe8000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "7fdfffffffffffff"
+  },
+  {
+   "id": "S04",
+   "group": "span",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "A-F03 exact first",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "ffefffffffffffff"
+  },
+  {
+   "id": "S05",
+   "group": "span",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "A-F03 exact last",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "7fefffffffffffff"
+  },
+  {
+   "id": "Y01",
+   "group": "dyoverflow",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "ffee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "Y02",
+   "group": "dyoverflow",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "ffee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "ffde42d130773b75"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "ffde42d130773b76"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe8000000000000"
+  },
+  {
+   "id": "Y03",
+   "group": "dyoverflow",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "ffee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "ffee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "ffee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "Y04",
+   "group": "dyoverflow",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "ffee42d130773b76"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "P016 input",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "X01",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "X03",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "magnitude disparity midpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "X04",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fc1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fc1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe8000000000000"
+  },
+  {
+   "id": "X05",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "one ulp below the exact hit",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7c91ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7c91ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fefffffffffffff"
+  },
+  {
+   "id": "X06",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "reverse disparity",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7c91ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7c91ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ca0000000000000"
+  },
+  {
+   "id": "X07",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "valley exact hit",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff0000000000000"
+  },
+  {
+   "id": "X10",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000001"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000002"
+    }
+   ],
+   "note": "subnormal y",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000001"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000002"
+   },
+   "acceptedLimit": false,
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "X11",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "000730d67819e8d2"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "000e61acf033d1a4"
+    }
+   ],
+   "note": "near-min-normal y",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "000ac941b426dd3b"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "000ac941b426dd3b"
+   },
+   "acceptedLimit": false,
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "L03",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "legal exact last hit; current core 0, current config 1",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4000000000000000"
+  },
+  {
+   "id": "L04",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4008000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "legal exact middle hit; current 0 in both implementations",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "4000000000000000"
+  },
+  {
+   "id": "L05",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "412e848200000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "runtime integer query one gram before the endpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7eb2aa4f4a405be1"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7eb2aa4f4a405be2"
+   },
+   "acceptedLimit": false,
+   "xBits": "412e847e00000000"
+  },
+  {
+   "id": "L14",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff8000000000000"
+  },
+  {
+   "id": "L15",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "xBits": "3ff8000000000000"
+  },
+  {
+   "id": "R01",
+   "group": "accepted-limit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "review A: fraction t = MIN_VALUE/2 underflows; exact 2.4703282292062327e-16",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3cb1ccf385ebc8a0"
+   },
+   "acceptedLimit": true,
+   "xBits": "0000000000000001"
+  },
+  {
+   "id": "R02",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000001"
+    }
+   ],
+   "note": "review B: 2*0.5 cancels the 2^-52 bit in dy; exact 1.1102230246251565e-16",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ca0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ca0000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "R03",
+   "group": "accepted-limit",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "ffe1ccf385ebc8a0"
+    }
+   ],
+   "note": "review A with negative endpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bcb1ccf385ebc8a0"
+   },
+   "acceptedLimit": true,
+   "xBits": "0000000000000001"
+  },
+  {
+   "id": "R04",
+   "group": "accepted-limit",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "s-side fraction underflow with an overflowed span",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ca1ccf385ebc8a1"
+   },
+   "acceptedLimit": true,
+   "xBits": "3fffffffffffffff"
+  },
+  {
+   "id": "R05",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000001"
+    }
+   ],
+   "note": "review B off midpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bfdfffffffffffff"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfdfffffffffffff"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fd0000000000000"
+  },
+  {
+   "id": "R06",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "ffe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "opposite signs cancel exactly to zero",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "3fe0000000000000"
+  },
+  {
+   "id": "R07",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "fraction just above the underflow threshold",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3d61978cab5a0546"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3d61978cab5a0546"
+   },
+   "acceptedLimit": false,
+   "xBits": "00000000000007e8"
+  },
+  {
+   "id": "R08",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "fraction far above the underflow threshold",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4187d78400000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4187d78400000000"
+   },
+   "acceptedLimit": false,
+   "xBits": "01a56e1fc2f8f359"
+  },
+  {
+   "id": "R09a",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "ffd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "7fe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    }
+   ],
+   "note": "rescaled t=0 artifact; exact -0.9999999999999999; runtime anchor -1",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfefffffffffffff"
+   },
+   "acceptedLimit": false,
+   "xBits": "ffd6f8bc70100f4c"
+  },
+  {
+   "id": "R09b",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "ffd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "7fe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    }
+   ],
+   "note": "neighbouring double with tiny nonzero t; exact -0.9999999999999999",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfefffffffffffff"
+   },
+   "acceptedLimit": false,
+   "xBits": "ffd6f8bc70100f4b"
+  },
+  {
+   "id": "R10a",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "ffe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    },
+    {
+     "xBits": "7fd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    }
+   ],
+   "note": "mirror s=0 artifact near the right endpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfefffffffffffff"
+   },
+   "acceptedLimit": false,
+   "xBits": "7fd6f8bc70100f4b"
+  },
+  {
+   "id": "R10b",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "ffe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    },
+    {
+     "xBits": "7fd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    }
+   ],
+   "note": "mirror neighbouring double",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfefffffffffffff"
+   },
+   "acceptedLimit": false,
+   "xBits": "7fd6f8bc70100f4c"
+  }
+ ],
+ "ranges": [
+  {
+   "id": "P014",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "constant huge curve range",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "minXBits": "0000000000000000",
+   "maxXBits": "3ff0000000000000"
+  },
+  {
+   "id": "P015",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "ffee42d130773b76"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "current maxPiecewiseYInRange returns 0",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff0000000000000",
+   "maxXBits": "4000000000000000"
+  },
+  {
+   "id": "P017",
+   "group": "probe",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "large but finite y",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "minXBits": "0000000000000000",
+   "maxXBits": "4000000000000000"
+  },
+  {
+   "id": "S06",
+   "group": "span",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "A-F03 range max",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3fe8000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3fe8000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "ffdfffffffffffff",
+   "maxXBits": "7fdfffffffffffff"
+  },
+  {
+   "id": "Y05",
+   "group": "dyoverflow",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "ffee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "minXBits": "0000000000000000",
+   "maxXBits": "4000000000000000"
+  },
+  {
+   "id": "Y06",
+   "group": "dyoverflow",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "ffee42d130773b76"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "minXBits": "0000000000000000",
+   "maxXBits": "4000000000000000"
+  },
+  {
+   "id": "X02",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fee42d130773b76"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "7fee42d130773b76"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fee42d130773b76"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4000000000000000",
+   "maxXBits": "4020000000000000"
+  },
+  {
+   "id": "X08",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "minXBits": "0000000000000000",
+   "maxXBits": "4000000000000000"
+  },
+  {
+   "id": "X09",
+   "group": "extreme",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "all-zero curve",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "c014000000000000",
+   "maxXBits": "402e000000000000"
+  },
+  {
+   "id": "L01",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4026000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "note": "legal fightBaseMs; current static max 0 because dy*dx overflows",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe005419221015d"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe005419221015d"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff0000000000000",
+   "maxXBits": "4024000000000000"
+  },
+  {
+   "id": "L02",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4026000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "legal fightBaseMs; current static max 0 because dy*dx overflows",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fac7b1f3cac7434"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fac7b1f3cac7433"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4024000000000000",
+   "maxXBits": "4026000000000000"
+  },
+  {
+   "id": "L06",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "4049000000000000",
+     "yBits": "408f400000000000"
+    },
+    {
+     "xBits": "405e000000000000",
+     "yBits": "40e9e10000000000"
+    },
+    {
+     "xBits": "4068e00000000000",
+     "yBits": "408f400000000000"
+    }
+   ],
+   "note": "R3-N02 interior peak",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "40e9e10000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "40e9e10000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4049000000000000",
+   "maxXBits": "4068e00000000000"
+  },
+  {
+   "id": "L07",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "411e848000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "411e848000000000"
+    }
+   ],
+   "note": "R3-N02 constant at the hard limit",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "411e848000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "411e848000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff0000000000000",
+   "maxXBits": "4000000000000000"
+  },
+  {
+   "id": "L08",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "40ea5e0000000000"
+    }
+   ],
+   "note": "R3-N02 single point at the limit",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "40ea5e0000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "40ea5e0000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff0000000000000",
+   "maxXBits": "3ff0000000000000"
+  },
+  {
+   "id": "L09",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4014000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4024000000000000"
+    }
+   ],
+   "note": "curve left of range",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4034000000000000",
+   "maxXBits": "403e000000000000"
+  },
+  {
+   "id": "L10",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4014000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4024000000000000"
+    }
+   ],
+   "note": "curve right of range",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "c03e000000000000",
+   "maxXBits": "c034000000000000"
+  },
+  {
+   "id": "L11",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4008000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff0000000000000",
+   "maxXBits": "4008000000000000"
+  },
+  {
+   "id": "L12",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4008000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fd1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff8000000000000",
+   "maxXBits": "4008000000000000"
+  },
+  {
+   "id": "L13",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4008000000000000",
+     "yBits": "4014000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4014000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4004000000000000",
+   "maxXBits": "4008000000000000"
+  },
+  {
+   "id": "L16",
+   "group": "legal",
+   "points": [
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "412e848200000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "7fe1ccf385ebc8a0"
+   },
+   "acceptedLimit": false,
+   "minXBits": "3ff0000000000000",
+   "maxXBits": "412e848200000000"
+  },
+  {
+   "id": "M01",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "408f400000000000"
+    }
+   ],
+   "note": "maximum at the right range endpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "408c200000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "408c200000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4024000000000000",
+   "maxXBits": "4056800000000000"
+  },
+  {
+   "id": "M02",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "408f400000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "maximum at the left range endpoint",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "408c200000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "408c200000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4024000000000000",
+   "maxXBits": "4056800000000000"
+  },
+  {
+   "id": "M03",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4049000000000000",
+     "yBits": "408f400000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "interior control point",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "408f400000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "408f400000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4024000000000000",
+   "maxXBits": "4056800000000000"
+  },
+  {
+   "id": "M04",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "408f400000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "range entirely right of the domain",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "0000000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4059000000000000",
+   "maxXBits": "4069000000000000"
+  },
+  {
+   "id": "M05",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4014000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4024000000000000"
+    }
+   ],
+   "note": "degenerate range",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "401a000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "401a000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4008000000000000",
+   "maxXBits": "4008000000000000"
+  },
+  {
+   "id": "M06",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4000000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3ff0000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "0000000000000000",
+   "maxXBits": "0000000000000000"
+  },
+  {
+   "id": "M07",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4000000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4000000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4000000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4024000000000000",
+   "maxXBits": "4024000000000000"
+  },
+  {
+   "id": "M08",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4024000000000000"
+    }
+   ],
+   "note": "both clamps",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "c014000000000000",
+   "maxXBits": "402e000000000000"
+  },
+  {
+   "id": "M09",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4024000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "4024000000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "c014000000000000",
+   "maxXBits": "402e000000000000"
+  },
+  {
+   "id": "M10",
+   "group": "static",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "408f400000000000"
+    },
+    {
+     "xBits": "4059000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "note": "",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "408c200000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "408c200000000000"
+   },
+   "acceptedLimit": false,
+   "minXBits": "4024000000000000",
+   "maxXBits": "4056800000000000"
+  },
+  {
+   "id": "R09r",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "ffd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "7fe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    }
+   ],
+   "note": "range whose exact max is above the anchor; static max must cover x1",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "bff0000000000000"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "bfefffffffffffff"
+   },
+   "acceptedLimit": false,
+   "minXBits": "ffd6f8bc70100f4d",
+   "maxXBits": "ffd6f8bc70100f4b"
+  },
+  {
+   "id": "R10r",
+   "group": "review",
+   "points": [
+    {
+     "xBits": "ffe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    },
+    {
+     "xBits": "7fd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    }
+   ],
+   "note": "mirror range coverage",
+   "frozenExpect": {
+    "kind": "value",
+    "bits": "3f847ae147ae147b"
+   },
+   "independentReference": {
+    "kind": "value",
+    "bits": "3f847ae147ae147b"
+   },
+   "acceptedLimit": false,
+   "minXBits": "ffe4cebd992edf49",
+   "maxXBits": "7fd6f8bc70100f4c"
+  }
+ ],
+ "nonFinite": [
+  {
+   "id": "NF01",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "INF"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "xBits": "3fe0000000000000",
+   "coreExpect": "INVALID_ARGUMENT",
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF02",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "7ff8000000000000"
+    }
+   ],
+   "xBits": "3fe0000000000000",
+   "coreExpect": "INVALID_ARGUMENT",
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF03",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "INF"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "minXBits": "0000000000000000",
+   "maxXBits": "3ff0000000000000",
+   "coreExpect": null,
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF04",
+   "points": [],
+   "minXBits": "0000000000000000",
+   "maxXBits": "3ff0000000000000",
+   "coreExpect": null,
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF05",
+   "points": [
+    {
+     "xBits": "4024000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "0000000000000000",
+     "yBits": "4000000000000000"
+    }
+   ],
+   "xBits": "4014000000000000",
+   "coreExpect": "INVALID_ARGUMENT",
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF06",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4000000000000000"
+    }
+   ],
+   "minXBits": "4014000000000000",
+   "maxXBits": "4010000000000000",
+   "coreExpect": null,
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF07",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4000000000000000"
+    }
+   ],
+   "minXBits": "0000000000000000",
+   "maxXBits": "7ff0000000000000",
+   "coreExpect": null,
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  },
+  {
+   "id": "NF08",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "3ff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "4000000000000000"
+    }
+   ],
+   "xBits": "INF",
+   "coreExpect": "INVALID_ARGUMENT",
+   "configExpect": "null",
+   "note": "invalid curve/query/range input; core faults, config returns null"
+  }
+ ],
+ "signZero": [
+  {
+   "id": "Z01",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "8000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "8000000000000000"
+    }
+   ],
+   "expect": "minus0",
+   "frozenExpect": {
+    "core": "minus0",
+    "twin": "minus0",
+    "staticMax": "null"
+   },
+   "xBits": "0000000000000000"
+  },
+  {
+   "id": "Z02",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "8000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "8000000000000000"
+    }
+   ],
+   "expect": "plus0",
+   "frozenExpect": {
+    "core": "plus0",
+    "twin": "plus0",
+    "staticMax": "null"
+   },
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "Z03",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "8000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "8000000000000000"
+    }
+   ],
+   "expect": "plus0",
+   "frozenExpect": {
+    "core": "plus0",
+    "twin": "plus0",
+    "staticMax": "plus0"
+   },
+   "minXBits": "4000000000000000",
+   "maxXBits": "4020000000000000"
+  },
+  {
+   "id": "Z04",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "expect": "plus0",
+   "frozenExpect": {
+    "core": "plus0",
+    "twin": "plus0",
+    "staticMax": "null"
+   },
+   "xBits": "4014000000000000"
+  },
+  {
+   "id": "Z05",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "8000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "expect": "minus0",
+   "frozenExpect": {
+    "core": "minus0",
+    "twin": "minus0",
+    "staticMax": "null"
+   },
+   "xBits": "0000000000000000"
+  }
+ ],
+ "scans": [
+  {
+   "id": "SC01",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "xsBits": [
+    "0000000000000000",
+    "3fb4000000000000",
+    "3fc4000000000000",
+    "3fce000000000000",
+    "3fd4000000000000",
+    "3fd9000000000000",
+    "3fde000000000000",
+    "3fe1800000000000",
+    "3fe4000000000000",
+    "3fe6800000000000",
+    "3fe9000000000000",
+    "3feb800000000000",
+    "3fee000000000000",
+    "3ff0400000000000",
+    "3ff1800000000000",
+    "3ff2c00000000000",
+    "3ff4000000000000",
+    "3ff5400000000000",
+    "3ff6800000000000",
+    "3ff7c00000000000",
+    "3ff9000000000000",
+    "3ffa400000000000",
+    "3ffb800000000000",
+    "3ffcc00000000000",
+    "3ffe000000000000",
+    "3fff400000000000",
+    "4000400000000000",
+    "4000e00000000000",
+    "4001800000000000",
+    "4002200000000000",
+    "4002c00000000000",
+    "4003600000000000",
+    "4004000000000000",
+    "4004a00000000000",
+    "4005400000000000",
+    "4005e00000000000",
+    "4006800000000000",
+    "4007200000000000",
+    "4007c00000000000",
+    "4008600000000000",
+    "4009000000000000",
+    "4009a00000000000",
+    "400a400000000000",
+    "400ae00000000000",
+    "400b800000000000",
+    "400c200000000000",
+    "400cc00000000000",
+    "400d600000000000",
+    "400e000000000000",
+    "400ea00000000000",
+    "400f400000000000",
+    "400fe00000000000",
+    "4010400000000000",
+    "4010900000000000",
+    "4010e00000000000",
+    "4011300000000000",
+    "4011800000000000",
+    "4011d00000000000",
+    "4012200000000000",
+    "4012700000000000",
+    "4012c00000000000",
+    "4013100000000000",
+    "4013600000000000",
+    "4013b00000000000",
+    "4014000000000000",
+    "4014500000000000",
+    "4014a00000000000",
+    "4014f00000000000",
+    "4015400000000000",
+    "4015900000000000",
+    "4015e00000000000",
+    "4016300000000000",
+    "4016800000000000",
+    "4016d00000000000",
+    "4017200000000000",
+    "4017700000000000",
+    "4017c00000000000",
+    "4018100000000000",
+    "4018600000000000",
+    "4018b00000000000",
+    "4019000000000000",
+    "4019500000000000",
+    "4019a00000000000",
+    "4019f00000000000",
+    "401a400000000000",
+    "401a900000000000",
+    "401ae00000000000",
+    "401b300000000000",
+    "401b800000000000",
+    "401bd00000000000",
+    "401c200000000000",
+    "401c700000000000",
+    "401cc00000000000",
+    "401d100000000000",
+    "401d600000000000",
+    "401db00000000000",
+    "401e000000000000",
+    "401e500000000000",
+    "401ea00000000000",
+    "401ef00000000000",
+    "401f400000000000",
+    "401f900000000000",
+    "401fe00000000000",
+    "4020180000000000",
+    "4020400000000000",
+    "4020680000000000",
+    "4020900000000000",
+    "4020b80000000000",
+    "4020e00000000000",
+    "4021080000000000",
+    "4021300000000000",
+    "4021580000000000",
+    "4021800000000000",
+    "4021a80000000000",
+    "4021d00000000000",
+    "4021f80000000000",
+    "4022200000000000",
+    "4022480000000000",
+    "4022700000000000",
+    "4022980000000000",
+    "4022c00000000000",
+    "4022e80000000000",
+    "4023100000000000",
+    "4023380000000000",
+    "4023600000000000",
+    "4023880000000000",
+    "4023b00000000000",
+    "4023d80000000000",
+    "4024000000000000"
+   ],
+   "direction": "increasing",
+   "staticMaxBits": "7fe1ccf385ebc8a0",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC02",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "xsBits": [
+    "0000000000000000",
+    "3fb4000000000000",
+    "3fc4000000000000",
+    "3fce000000000000",
+    "3fd4000000000000",
+    "3fd9000000000000",
+    "3fde000000000000",
+    "3fe1800000000000",
+    "3fe4000000000000",
+    "3fe6800000000000",
+    "3fe9000000000000",
+    "3feb800000000000",
+    "3fee000000000000",
+    "3ff0400000000000",
+    "3ff1800000000000",
+    "3ff2c00000000000",
+    "3ff4000000000000",
+    "3ff5400000000000",
+    "3ff6800000000000",
+    "3ff7c00000000000",
+    "3ff9000000000000",
+    "3ffa400000000000",
+    "3ffb800000000000",
+    "3ffcc00000000000",
+    "3ffe000000000000",
+    "3fff400000000000",
+    "4000400000000000",
+    "4000e00000000000",
+    "4001800000000000",
+    "4002200000000000",
+    "4002c00000000000",
+    "4003600000000000",
+    "4004000000000000",
+    "4004a00000000000",
+    "4005400000000000",
+    "4005e00000000000",
+    "4006800000000000",
+    "4007200000000000",
+    "4007c00000000000",
+    "4008600000000000",
+    "4009000000000000",
+    "4009a00000000000",
+    "400a400000000000",
+    "400ae00000000000",
+    "400b800000000000",
+    "400c200000000000",
+    "400cc00000000000",
+    "400d600000000000",
+    "400e000000000000",
+    "400ea00000000000",
+    "400f400000000000",
+    "400fe00000000000",
+    "4010400000000000",
+    "4010900000000000",
+    "4010e00000000000",
+    "4011300000000000",
+    "4011800000000000",
+    "4011d00000000000",
+    "4012200000000000",
+    "4012700000000000",
+    "4012c00000000000",
+    "4013100000000000",
+    "4013600000000000",
+    "4013b00000000000",
+    "4014000000000000",
+    "4014500000000000",
+    "4014a00000000000",
+    "4014f00000000000",
+    "4015400000000000",
+    "4015900000000000",
+    "4015e00000000000",
+    "4016300000000000",
+    "4016800000000000",
+    "4016d00000000000",
+    "4017200000000000",
+    "4017700000000000",
+    "4017c00000000000",
+    "4018100000000000",
+    "4018600000000000",
+    "4018b00000000000",
+    "4019000000000000",
+    "4019500000000000",
+    "4019a00000000000",
+    "4019f00000000000",
+    "401a400000000000",
+    "401a900000000000",
+    "401ae00000000000",
+    "401b300000000000",
+    "401b800000000000",
+    "401bd00000000000",
+    "401c200000000000",
+    "401c700000000000",
+    "401cc00000000000",
+    "401d100000000000",
+    "401d600000000000",
+    "401db00000000000",
+    "401e000000000000",
+    "401e500000000000",
+    "401ea00000000000",
+    "401ef00000000000",
+    "401f400000000000",
+    "401f900000000000",
+    "401fe00000000000",
+    "4020180000000000",
+    "4020400000000000",
+    "4020680000000000",
+    "4020900000000000",
+    "4020b80000000000",
+    "4020e00000000000",
+    "4021080000000000",
+    "4021300000000000",
+    "4021580000000000",
+    "4021800000000000",
+    "4021a80000000000",
+    "4021d00000000000",
+    "4021f80000000000",
+    "4022200000000000",
+    "4022480000000000",
+    "4022700000000000",
+    "4022980000000000",
+    "4022c00000000000",
+    "4022e80000000000",
+    "4023100000000000",
+    "4023380000000000",
+    "4023600000000000",
+    "4023880000000000",
+    "4023b00000000000",
+    "4023d80000000000",
+    "4024000000000000"
+   ],
+   "direction": "decreasing",
+   "staticMaxBits": "7fe1ccf385ebc8a0",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC03",
+   "points": [
+    {
+     "xBits": "ffefffffffffffff",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "7fefffffffffffff",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "xsBits": [
+    "ffefffffffffffff",
+    "ffef7fffffffffff",
+    "ffeeffffffffffff",
+    "ffee7fffffffffff",
+    "ffedffffffffffff",
+    "ffed7fffffffffff",
+    "ffecffffffffffff",
+    "ffec7fffffffffff",
+    "ffebffffffffffff",
+    "ffeb7fffffffffff",
+    "ffeaffffffffffff",
+    "ffea7fffffffffff",
+    "ffe9ffffffffffff",
+    "ffe97fffffffffff",
+    "ffe8ffffffffffff",
+    "ffe87fffffffffff",
+    "ffe7ffffffffffff",
+    "ffe77fffffffffff",
+    "ffe6ffffffffffff",
+    "ffe67fffffffffff",
+    "ffe5ffffffffffff",
+    "ffe57fffffffffff",
+    "ffe4ffffffffffff",
+    "ffe47fffffffffff",
+    "ffe3ffffffffffff",
+    "ffe37fffffffffff",
+    "ffe2ffffffffffff",
+    "ffe27fffffffffff",
+    "ffe1ffffffffffff",
+    "ffe17fffffffffff",
+    "ffe0ffffffffffff",
+    "ffe07fffffffffff",
+    "ffdfffffffffffff",
+    "ffdeffffffffffff",
+    "ffddffffffffffff",
+    "ffdcffffffffffff",
+    "ffdbffffffffffff",
+    "ffdaffffffffffff",
+    "ffd9ffffffffffff",
+    "ffd8ffffffffffff",
+    "ffd7ffffffffffff",
+    "ffd6ffffffffffff",
+    "ffd5ffffffffffff",
+    "ffd4ffffffffffff",
+    "ffd3ffffffffffff",
+    "ffd2ffffffffffff",
+    "ffd1ffffffffffff",
+    "ffd0ffffffffffff",
+    "ffcfffffffffffff",
+    "ffcdffffffffffff",
+    "ffcbffffffffffff",
+    "ffc9ffffffffffff",
+    "ffc7ffffffffffff",
+    "ffc5ffffffffffff",
+    "ffc3ffffffffffff",
+    "ffc1ffffffffffff",
+    "ffbfffffffffffff",
+    "ffbbffffffffffff",
+    "ffb7ffffffffffff",
+    "ffb3ffffffffffff",
+    "ffafffffffffffff",
+    "ffa7ffffffffffff",
+    "ff9fffffffffffff",
+    "ff8fffffffffffff",
+    "0000000000000000",
+    "7f8fffffffffffff",
+    "7f9fffffffffffff",
+    "7fa7ffffffffffff",
+    "7fafffffffffffff",
+    "7fb3ffffffffffff",
+    "7fb7ffffffffffff",
+    "7fbbffffffffffff",
+    "7fbfffffffffffff",
+    "7fc1ffffffffffff",
+    "7fc3ffffffffffff",
+    "7fc5ffffffffffff",
+    "7fc7ffffffffffff",
+    "7fc9ffffffffffff",
+    "7fcbffffffffffff",
+    "7fcdffffffffffff",
+    "7fcfffffffffffff",
+    "7fd0ffffffffffff",
+    "7fd1ffffffffffff",
+    "7fd2ffffffffffff",
+    "7fd3ffffffffffff",
+    "7fd4ffffffffffff",
+    "7fd5ffffffffffff",
+    "7fd6ffffffffffff",
+    "7fd7ffffffffffff",
+    "7fd8ffffffffffff",
+    "7fd9ffffffffffff",
+    "7fdaffffffffffff",
+    "7fdbffffffffffff",
+    "7fdcffffffffffff",
+    "7fddffffffffffff",
+    "7fdeffffffffffff",
+    "7fdfffffffffffff",
+    "7fe07fffffffffff",
+    "7fe0ffffffffffff",
+    "7fe17fffffffffff",
+    "7fe1ffffffffffff",
+    "7fe27fffffffffff",
+    "7fe2ffffffffffff",
+    "7fe37fffffffffff",
+    "7fe3ffffffffffff",
+    "7fe47fffffffffff",
+    "7fe4ffffffffffff",
+    "7fe57fffffffffff",
+    "7fe5ffffffffffff",
+    "7fe67fffffffffff",
+    "7fe6ffffffffffff",
+    "7fe77fffffffffff",
+    "7fe7ffffffffffff",
+    "7fe87fffffffffff",
+    "7fe8ffffffffffff",
+    "7fe97fffffffffff",
+    "7fe9ffffffffffff",
+    "7fea7fffffffffff",
+    "7feaffffffffffff",
+    "7feb7fffffffffff",
+    "7febffffffffffff",
+    "7fec7fffffffffff",
+    "7fecffffffffffff",
+    "7fed7fffffffffff",
+    "7fedffffffffffff",
+    "7fee7fffffffffff",
+    "7feeffffffffffff",
+    "7fef7fffffffffff",
+    "7fefffffffffffff"
+   ],
+   "direction": "increasing",
+   "staticMaxBits": "3ff0000000000000",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC04",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "3ff0000000000000",
+     "yBits": "3ff0000000000000"
+    }
+   ],
+   "xsBits": [
+    "0000000000000000",
+    "3f80000000000000",
+    "3f90000000000000",
+    "3f98000000000000",
+    "3fa0000000000000",
+    "3fa4000000000000",
+    "3fa8000000000000",
+    "3fac000000000000",
+    "3fb0000000000000",
+    "3fb2000000000000",
+    "3fb4000000000000",
+    "3fb6000000000000",
+    "3fb8000000000000",
+    "3fba000000000000",
+    "3fbc000000000000",
+    "3fbe000000000000",
+    "3fc0000000000000",
+    "3fc1000000000000",
+    "3fc2000000000000",
+    "3fc3000000000000",
+    "3fc4000000000000",
+    "3fc5000000000000",
+    "3fc6000000000000",
+    "3fc7000000000000",
+    "3fc8000000000000",
+    "3fc9000000000000",
+    "3fca000000000000",
+    "3fcb000000000000",
+    "3fcc000000000000",
+    "3fcd000000000000",
+    "3fce000000000000",
+    "3fcf000000000000",
+    "3fd0000000000000",
+    "3fd0800000000000",
+    "3fd1000000000000",
+    "3fd1800000000000",
+    "3fd2000000000000",
+    "3fd2800000000000",
+    "3fd3000000000000",
+    "3fd3800000000000",
+    "3fd4000000000000",
+    "3fd4800000000000",
+    "3fd5000000000000",
+    "3fd5800000000000",
+    "3fd6000000000000",
+    "3fd6800000000000",
+    "3fd7000000000000",
+    "3fd7800000000000",
+    "3fd8000000000000",
+    "3fd8800000000000",
+    "3fd9000000000000",
+    "3fd9800000000000",
+    "3fda000000000000",
+    "3fda800000000000",
+    "3fdb000000000000",
+    "3fdb800000000000",
+    "3fdc000000000000",
+    "3fdc800000000000",
+    "3fdd000000000000",
+    "3fdd800000000000",
+    "3fde000000000000",
+    "3fde800000000000",
+    "3fdf000000000000",
+    "3fdf800000000000",
+    "3fe0000000000000",
+    "3fe0400000000000",
+    "3fe0800000000000",
+    "3fe0c00000000000",
+    "3fe1000000000000",
+    "3fe1400000000000",
+    "3fe1800000000000",
+    "3fe1c00000000000",
+    "3fe2000000000000",
+    "3fe2400000000000",
+    "3fe2800000000000",
+    "3fe2c00000000000",
+    "3fe3000000000000",
+    "3fe3400000000000",
+    "3fe3800000000000",
+    "3fe3c00000000000",
+    "3fe4000000000000",
+    "3fe4400000000000",
+    "3fe4800000000000",
+    "3fe4c00000000000",
+    "3fe5000000000000",
+    "3fe5400000000000",
+    "3fe5800000000000",
+    "3fe5c00000000000",
+    "3fe6000000000000",
+    "3fe6400000000000",
+    "3fe6800000000000",
+    "3fe6c00000000000",
+    "3fe7000000000000",
+    "3fe7400000000000",
+    "3fe7800000000000",
+    "3fe7c00000000000",
+    "3fe8000000000000",
+    "3fe8400000000000",
+    "3fe8800000000000",
+    "3fe8c00000000000",
+    "3fe9000000000000",
+    "3fe9400000000000",
+    "3fe9800000000000",
+    "3fe9c00000000000",
+    "3fea000000000000",
+    "3fea400000000000",
+    "3fea800000000000",
+    "3feac00000000000",
+    "3feb000000000000",
+    "3feb400000000000",
+    "3feb800000000000",
+    "3febc00000000000",
+    "3fec000000000000",
+    "3fec400000000000",
+    "3fec800000000000",
+    "3fecc00000000000",
+    "3fed000000000000",
+    "3fed400000000000",
+    "3fed800000000000",
+    "3fedc00000000000",
+    "3fee000000000000",
+    "3fee400000000000",
+    "3fee800000000000",
+    "3feec00000000000",
+    "3fef000000000000",
+    "3fef400000000000",
+    "3fef800000000000",
+    "3fefc00000000000",
+    "3ff0000000000000"
+   ],
+   "direction": "decreasing",
+   "staticMaxBits": "7fe1ccf385ebc8a0",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC05",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000001"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000002"
+    }
+   ],
+   "xsBits": [
+    "0000000000000000",
+    "3fb4000000000000",
+    "3fc4000000000000",
+    "3fce000000000000",
+    "3fd4000000000000",
+    "3fd9000000000000",
+    "3fde000000000000",
+    "3fe1800000000000",
+    "3fe4000000000000",
+    "3fe6800000000000",
+    "3fe9000000000000",
+    "3feb800000000000",
+    "3fee000000000000",
+    "3ff0400000000000",
+    "3ff1800000000000",
+    "3ff2c00000000000",
+    "3ff4000000000000",
+    "3ff5400000000000",
+    "3ff6800000000000",
+    "3ff7c00000000000",
+    "3ff9000000000000",
+    "3ffa400000000000",
+    "3ffb800000000000",
+    "3ffcc00000000000",
+    "3ffe000000000000",
+    "3fff400000000000",
+    "4000400000000000",
+    "4000e00000000000",
+    "4001800000000000",
+    "4002200000000000",
+    "4002c00000000000",
+    "4003600000000000",
+    "4004000000000000",
+    "4004a00000000000",
+    "4005400000000000",
+    "4005e00000000000",
+    "4006800000000000",
+    "4007200000000000",
+    "4007c00000000000",
+    "4008600000000000",
+    "4009000000000000",
+    "4009a00000000000",
+    "400a400000000000",
+    "400ae00000000000",
+    "400b800000000000",
+    "400c200000000000",
+    "400cc00000000000",
+    "400d600000000000",
+    "400e000000000000",
+    "400ea00000000000",
+    "400f400000000000",
+    "400fe00000000000",
+    "4010400000000000",
+    "4010900000000000",
+    "4010e00000000000",
+    "4011300000000000",
+    "4011800000000000",
+    "4011d00000000000",
+    "4012200000000000",
+    "4012700000000000",
+    "4012c00000000000",
+    "4013100000000000",
+    "4013600000000000",
+    "4013b00000000000",
+    "4014000000000000",
+    "4014500000000000",
+    "4014a00000000000",
+    "4014f00000000000",
+    "4015400000000000",
+    "4015900000000000",
+    "4015e00000000000",
+    "4016300000000000",
+    "4016800000000000",
+    "4016d00000000000",
+    "4017200000000000",
+    "4017700000000000",
+    "4017c00000000000",
+    "4018100000000000",
+    "4018600000000000",
+    "4018b00000000000",
+    "4019000000000000",
+    "4019500000000000",
+    "4019a00000000000",
+    "4019f00000000000",
+    "401a400000000000",
+    "401a900000000000",
+    "401ae00000000000",
+    "401b300000000000",
+    "401b800000000000",
+    "401bd00000000000",
+    "401c200000000000",
+    "401c700000000000",
+    "401cc00000000000",
+    "401d100000000000",
+    "401d600000000000",
+    "401db00000000000",
+    "401e000000000000",
+    "401e500000000000",
+    "401ea00000000000",
+    "401ef00000000000",
+    "401f400000000000",
+    "401f900000000000",
+    "401fe00000000000",
+    "4020180000000000",
+    "4020400000000000",
+    "4020680000000000",
+    "4020900000000000",
+    "4020b80000000000",
+    "4020e00000000000",
+    "4021080000000000",
+    "4021300000000000",
+    "4021580000000000",
+    "4021800000000000",
+    "4021a80000000000",
+    "4021d00000000000",
+    "4021f80000000000",
+    "4022200000000000",
+    "4022480000000000",
+    "4022700000000000",
+    "4022980000000000",
+    "4022c00000000000",
+    "4022e80000000000",
+    "4023100000000000",
+    "4023380000000000",
+    "4023600000000000",
+    "4023880000000000",
+    "4023b00000000000",
+    "4023d80000000000",
+    "4024000000000000"
+   ],
+   "direction": "increasing",
+   "staticMaxBits": "0000000000000002",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC06",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4014000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    },
+    {
+     "xBits": "4024000000000000",
+     "yBits": "0000000000000000"
+    }
+   ],
+   "xsBits": [
+    "0000000000000000",
+    "3fb4000000000000",
+    "3fc4000000000000",
+    "3fce000000000000",
+    "3fd4000000000000",
+    "3fd9000000000000",
+    "3fde000000000000",
+    "3fe1800000000000",
+    "3fe4000000000000",
+    "3fe6800000000000",
+    "3fe9000000000000",
+    "3feb800000000000",
+    "3fee000000000000",
+    "3ff0400000000000",
+    "3ff1800000000000",
+    "3ff2c00000000000",
+    "3ff4000000000000",
+    "3ff5400000000000",
+    "3ff6800000000000",
+    "3ff7c00000000000",
+    "3ff9000000000000",
+    "3ffa400000000000",
+    "3ffb800000000000",
+    "3ffcc00000000000",
+    "3ffe000000000000",
+    "3fff400000000000",
+    "4000400000000000",
+    "4000e00000000000",
+    "4001800000000000",
+    "4002200000000000",
+    "4002c00000000000",
+    "4003600000000000",
+    "4004000000000000",
+    "4004a00000000000",
+    "4005400000000000",
+    "4005e00000000000",
+    "4006800000000000",
+    "4007200000000000",
+    "4007c00000000000",
+    "4008600000000000",
+    "4009000000000000",
+    "4009a00000000000",
+    "400a400000000000",
+    "400ae00000000000",
+    "400b800000000000",
+    "400c200000000000",
+    "400cc00000000000",
+    "400d600000000000",
+    "400e000000000000",
+    "400ea00000000000",
+    "400f400000000000",
+    "400fe00000000000",
+    "4010400000000000",
+    "4010900000000000",
+    "4010e00000000000",
+    "4011300000000000",
+    "4011800000000000",
+    "4011d00000000000",
+    "4012200000000000",
+    "4012700000000000",
+    "4012c00000000000",
+    "4013100000000000",
+    "4013600000000000",
+    "4013b00000000000",
+    "4014000000000000",
+    "4014500000000000",
+    "4014a00000000000",
+    "4014f00000000000",
+    "4015400000000000",
+    "4015900000000000",
+    "4015e00000000000",
+    "4016300000000000",
+    "4016800000000000",
+    "4016d00000000000",
+    "4017200000000000",
+    "4017700000000000",
+    "4017c00000000000",
+    "4018100000000000",
+    "4018600000000000",
+    "4018b00000000000",
+    "4019000000000000",
+    "4019500000000000",
+    "4019a00000000000",
+    "4019f00000000000",
+    "401a400000000000",
+    "401a900000000000",
+    "401ae00000000000",
+    "401b300000000000",
+    "401b800000000000",
+    "401bd00000000000",
+    "401c200000000000",
+    "401c700000000000",
+    "401cc00000000000",
+    "401d100000000000",
+    "401d600000000000",
+    "401db00000000000",
+    "401e000000000000",
+    "401e500000000000",
+    "401ea00000000000",
+    "401ef00000000000",
+    "401f400000000000",
+    "401f900000000000",
+    "401fe00000000000",
+    "4020180000000000",
+    "4020400000000000",
+    "4020680000000000",
+    "4020900000000000",
+    "4020b80000000000",
+    "4020e00000000000",
+    "4021080000000000",
+    "4021300000000000",
+    "4021580000000000",
+    "4021800000000000",
+    "4021a80000000000",
+    "4021d00000000000",
+    "4021f80000000000",
+    "4022200000000000",
+    "4022480000000000",
+    "4022700000000000",
+    "4022980000000000",
+    "4022c00000000000",
+    "4022e80000000000",
+    "4023100000000000",
+    "4023380000000000",
+    "4023600000000000",
+    "4023880000000000",
+    "4023b00000000000",
+    "4023d80000000000",
+    "4024000000000000"
+   ],
+   "direction": "none",
+   "staticMaxBits": "7fe1ccf385ebc8a0",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC07",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "7fe1ccf385ebc8a0"
+    }
+   ],
+   "xsBits": [
+    "0000000000000001",
+    "0000000000000002",
+    "0000000000000004",
+    "0000000000000008",
+    "0000000000000010",
+    "0000000000000020",
+    "0000000000000040",
+    "0000000000000080",
+    "0000000000000100",
+    "0000000000000200",
+    "0000000000000400",
+    "0000000000000800",
+    "0000000000001000",
+    "0000000000002000",
+    "0000000000004000",
+    "0000000000008000",
+    "0000000000010000",
+    "0000000000020000",
+    "0000000000040000",
+    "0000000000080000",
+    "0000000000100000",
+    "0000000000200000",
+    "0000000000400000",
+    "0000000000800000",
+    "0000000001000000",
+    "0000000002000000",
+    "0000000004000000",
+    "0000000008000000",
+    "0000000010000000",
+    "0000000020000000",
+    "0000000040000000",
+    "0000000080000000",
+    "0000000100000000",
+    "0000000200000000",
+    "0000000400000000",
+    "0000000800000000",
+    "0000001000000000",
+    "0000002000000000",
+    "0000004000000000",
+    "0000008000000000",
+    "0000010000000000"
+   ],
+   "direction": "increasing",
+   "staticMaxBits": "3f31ccf385ebc8a0",
+   "acceptsBelowReference": true,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC08",
+   "points": [
+    {
+     "xBits": "0000000000000000",
+     "yBits": "0000000000000000"
+    },
+    {
+     "xBits": "4000000000000000",
+     "yBits": "ffe1ccf385ebc8a0"
+    }
+   ],
+   "xsBits": [
+    "0000000000000001",
+    "0000000000000002",
+    "0000000000000004",
+    "0000000000000008",
+    "0000000000000010",
+    "0000000000000020",
+    "0000000000000040",
+    "0000000000000080",
+    "0000000000000100",
+    "0000000000000200",
+    "0000000000000400",
+    "0000000000000800",
+    "0000000000001000",
+    "0000000000002000",
+    "0000000000004000",
+    "0000000000008000",
+    "0000000000010000",
+    "0000000000020000",
+    "0000000000040000",
+    "0000000000080000",
+    "0000000000100000",
+    "0000000000200000",
+    "0000000000400000",
+    "0000000000800000",
+    "0000000001000000",
+    "0000000002000000",
+    "0000000004000000",
+    "0000000008000000",
+    "0000000010000000",
+    "0000000020000000",
+    "0000000040000000",
+    "0000000080000000",
+    "0000000100000000",
+    "0000000200000000",
+    "0000000400000000",
+    "0000000800000000",
+    "0000001000000000",
+    "0000002000000000",
+    "0000004000000000",
+    "0000008000000000",
+    "0000010000000000"
+   ],
+   "direction": "decreasing",
+   "staticMaxBits": "0000000000000000",
+   "acceptsBelowReference": true,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC09",
+   "points": [
+    {
+     "xBits": "ffd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    },
+    {
+     "xBits": "7fe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    }
+   ],
+   "xsBits": [
+    "ffd6f8bc70100f4c",
+    "ffd6f8bc70100f4b"
+   ],
+   "direction": "increasing",
+   "staticMaxBits": "bff0000000000000",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  },
+  {
+   "id": "SC10",
+   "points": [
+    {
+     "xBits": "ffe4cebd992edf49",
+     "yBits": "3f847ae147ae147b"
+    },
+    {
+     "xBits": "7fd6f8bc70100f4d",
+     "yBits": "bff0000000000000"
+    }
+   ],
+   "xsBits": [
+    "7fd6f8bc70100f4b",
+    "7fd6f8bc70100f4c"
+   ],
+   "direction": "decreasing",
+   "staticMaxBits": "bff0000000000000",
+   "acceptsBelowReference": false,
+   "note": "static max covers every sample"
+  }
+ ]
+}
