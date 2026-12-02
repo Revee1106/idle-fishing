@@ -1,0 +1,128 @@
+{
+  "schema": "b-d05-golden-vectors-v1",
+  "generator": "gen-golden-vectors.py",
+  "note": "alpha === 1 only; expectations are produced independently by ref_golden.py",
+  "count": 12,
+  "vectors": [
+    {
+      "id": "G01",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000047",
+      "j": 4503599660924999,
+      "note": "S01 adjacent lattice point j1 (2^52 bucket skip)"
+    },
+    {
+      "id": "G02",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000048",
+      "j": 4503599660925000,
+      "note": "S01 adjacent lattice point j2; exact index 2^52"
+    },
+    {
+      "id": "G03",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fed1745d1745d17",
+      "j": 8188362958855447,
+      "note": "n=11 historical boundary offset j=8188362958855447"
+    },
+    {
+      "id": "G04",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "j": 0,
+      "note": "U=0 -> index 0, weight a"
+    },
+    {
+      "id": "G05",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "j": 9007199254740991,
+      "note": "U=uMax -> index n-1, weight b"
+    },
+    {
+      "id": "G06",
+      "a": 161,
+      "b": 161,
+      "n": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "j": 0,
+      "note": "n=1, U=0 -> index 0"
+    },
+    {
+      "id": "G07",
+      "a": 161,
+      "b": 161,
+      "n": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "j": 9007199254740991,
+      "note": "n=1, U=uMax -> index 0"
+    },
+    {
+      "id": "G08",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "j": 0,
+      "note": "n=MAX_SAFE_INTEGER, U=0"
+    },
+    {
+      "id": "G09",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3ca0000000000000",
+      "j": 1,
+      "note": "n=MAX_SAFE_INTEGER, U=2^-53"
+    },
+    {
+      "id": "G10",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "j": 9007199254740991,
+      "note": "n=MAX_SAFE_INTEGER, U=uMax"
+    },
+    {
+      "id": "G11",
+      "a": 9007199254740981,
+      "b": 9007199254740991,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "j": 9007199254740991,
+      "note": "a,b at safe ceiling, U=uMax -> weight b"
+    },
+    {
+      "id": "G12",
+      "a": 9007199254740981,
+      "b": 9007199254740991,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fed1745d1745d17",
+      "j": 8188362958855447,
+      "note": "a,b at safe ceiling, mid lattice point"
+    }
+  ]
+}

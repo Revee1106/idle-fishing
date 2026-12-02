@@ -1,0 +1,29 @@
+{
+ "runtimeLabel": "Node v24.20.0 / V8 13.6.233.17-node.53 / win32-x64",
+ "vectors": {
+  "rng": 6,
+  "samples": 52,
+  "goldens": 12
+ },
+ "baselineDigest": "907e22c4",
+ "candidateDigest": "907e22c4",
+ "gates": {
+  "schemaValid": true,
+  "structureValid": true,
+  "rngExactMatch": true,
+  "alpha1Checked": 7,
+  "alpha1Valid": true,
+  "goldensChecked": 12,
+  "goldensValid": true,
+  "bigIntAvailable": true,
+  "sampleSelectedExactMatch": true,
+  "hardGatesPassed": true
+ },
+ "diagnosticDifferences": {
+  "powBitDiffs": [],
+  "rawIndexDiffs": [],
+  "clampedIndexDiffs": []
+ },
+ "sampleSelectedDiffs": [],
+ "note": "Non-alpha=1 final differences are recorded, never auto-accepted. G2-01 (formal M05 sampler) is NOT_RUN."
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "be002-acceptance-assets-provenance-v1",
+ "designCommit": "94a79fbf80fa9f37c2e3d367033bf06a04996e05",
+ "designBranch": "design/be002-b-company",
+ "d05Freeze": "4e04d4e2784733bbb438e46aeac41f4d5171d8f1",
+ "d06Freeze": "1a193797abc3aee01935b29b90d8d662f2c89868",
+ "note": "Data files are verbatim copies of the frozen design evidence. IDs, input order, bit patterns, independent expectations and source digests are preserved. The Node baseline report is the frozen b-d05-cross-runtime-report-v2 produced by Node v24.20.0 / V8 (digest 907e22c4) and is used only as comparison baseline.",
+ "files": {
+  "cross-runtime/cross-runtime-vectors.json": {
+   "source": "reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-vectors.json",
+   "sha256": "27751e070ce731aefdf238c404cdf422563a837e79fb418fcd4fae88597511ca"
+  },
+  "cross-runtime/golden-vectors-in.json": {
+   "source": "reports/design/BE-002-B/company/B-D05/evidence/golden-vectors-in.json",
+   "sha256": "80bdf224fbb6a313469f1f800ebd1db3baa6040b14b83e6e18109a01ebb799ff"
+  },
+  "cross-runtime/golden-exact-out.json": {
+   "source": "reports/design/BE-002-B/company/B-D05/evidence/golden-exact-out.json",
+   "sha256": "8a9a0aa13a122bd469c3199028957421f4930145cd4c99a80969f6be4f2cca4c"
+  },
+  "cross-runtime/node-baseline-report.json": {
+   "source": "reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-v8-out.json",
+   "sha256": "0c326802217fe0157450c61cc5231fc01ae90ef5b1df19621bcfd52efe56ccb1"
+  },
+  "golden/d06-reference.json": {
+   "source": "reports/design/BE-002-B/company/B-D06/evidence/reference.json",
+   "sha256": "7f33c2c838bc5588db7131a33c52186911a807e8992ca5f3584478fd6baea4e5"
+  }
+ }
+}
