@@ -1,12 +1,16 @@
-﻿# B-D04-R1 zero-modification proof (before revision commit)
-timestamp : 2026-12-02T14:47:45+08:00
+﻿# B-D04-R2 zero-modification proof (before revision commit)
+timestamp : 2026-12-02T15:01:33+08:00
 worktree  : E:\idle-fishing-temp\be002-b-design
 branch    : design/be002-b-company
-HEAD      : a42f67d22d33b01b293b41370355942685fd5ada
+HEAD      : 2f61089f934761a7e9c2bc5e5123b3658181963f
 
 ## git status --porcelain=v1
  M reports/design/BE-002-B/company/B-D04/REPORT.md
  M reports/design/BE-002-B/company/B-D04/evidence/COMMANDS.md
+ M reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.json
+ M reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.txt
+ M reports/design/BE-002-B/company/B-D04/evidence/fail-closed.test.ts
+ M reports/design/BE-002-B/company/B-D04/evidence/fail-closed.ts
  M reports/design/BE-002-B/company/B-D04/evidence/gen-vectors.py
  M reports/design/BE-002-B/company/B-D04/evidence/perf-out.json
  M reports/design/BE-002-B/company/B-D04/evidence/perf-out.txt
@@ -18,26 +22,26 @@ HEAD      : a42f67d22d33b01b293b41370355942685fd5ada
  M reports/design/BE-002-B/company/B-D04/evidence/run-out.txt
  M reports/design/BE-002-B/company/B-D04/evidence/test-out.txt
  M reports/design/BE-002-B/company/B-D04/evidence/vectors-in.json
-?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.json
-?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.txt
-?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed.test.ts
-?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed.ts
 
 ## git diff --stat HEAD (tracked files)
- reports/design/BE-002-B/company/B-D04/REPORT.md    | 382 +++++++++++++--------
- .../BE-002-B/company/B-D04/evidence/COMMANDS.md    |  23 +-
- .../BE-002-B/company/B-D04/evidence/gen-vectors.py |  37 +-
+ reports/design/BE-002-B/company/B-D04/REPORT.md    | 489 ++++++++++-----------
+ .../BE-002-B/company/B-D04/evidence/COMMANDS.md    |  20 +-
+ .../company/B-D04/evidence/fail-closed-out.json    | 249 ++++++++++-
+ .../company/B-D04/evidence/fail-closed-out.txt     |  16 +
+ .../company/B-D04/evidence/fail-closed.test.ts     |  52 ++-
+ .../BE-002-B/company/B-D04/evidence/fail-closed.ts |  99 ++++-
+ .../BE-002-B/company/B-D04/evidence/gen-vectors.py |  48 +-
  .../BE-002-B/company/B-D04/evidence/perf-out.json  |  74 ++--
  .../BE-002-B/company/B-D04/evidence/perf-out.txt   |  26 +-
- .../company/B-D04/evidence/proto-lerp.test.ts      |  31 +-
- .../BE-002-B/company/B-D04/evidence/proto-lerp.ts  | 210 ++++++-----
- .../BE-002-B/company/B-D04/evidence/ref-out.json   | 138 ++++++++
- .../BE-002-B/company/B-D04/evidence/run-lerp.ts    |  65 +++-
- .../BE-002-B/company/B-D04/evidence/run-out.json   | 212 +++++++++++-
- .../BE-002-B/company/B-D04/evidence/run-out.txt    |  19 +-
- .../BE-002-B/company/B-D04/evidence/test-out.txt   |  61 +++-
- .../company/B-D04/evidence/vectors-in.json         | 322 +++++++++++++++++
- 13 files changed, 1263 insertions(+), 337 deletions(-)
+ .../company/B-D04/evidence/proto-lerp.test.ts      |  52 ++-
+ .../BE-002-B/company/B-D04/evidence/proto-lerp.ts  | 133 +++---
+ .../BE-002-B/company/B-D04/evidence/ref-out.json   |  50 +++
+ .../BE-002-B/company/B-D04/evidence/run-lerp.ts    |  43 +-
+ .../BE-002-B/company/B-D04/evidence/run-out.json   | 189 ++++++--
+ .../BE-002-B/company/B-D04/evidence/run-out.txt    |  16 +-
+ .../BE-002-B/company/B-D04/evidence/test-out.txt   |  70 ++-
+ .../company/B-D04/evidence/vectors-in.json         | 157 ++++++-
+ 17 files changed, 1271 insertions(+), 512 deletions(-)
 ## git diff --name-only HEAD -- packages tests docs config apps (production paths)
 none
 

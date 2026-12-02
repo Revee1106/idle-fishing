@@ -22,8 +22,8 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const vectorsDoc = JSON.parse(readFileSync(join(here, 'vectors-in.json'), 'utf8')) as {
-  vectors: { id: string; group: string; points: CurvePoint[]; query?: number; range?: [number, number] }[];
-  scans: { id: string; direction: string; points: CurvePoint[]; xs: number[] }[];
+  vectors: { id: string; group: string; points: CurvePoint[]; query?: number; range?: [number, number]; accepted?: number }[];
+  scans: { id: string; direction: string; points: CurvePoint[]; xs: number[]; accepted?: boolean }[];
 };
 const refDoc = JSON.parse(readFileSync(join(here, 'ref-out.json'), 'utf8')) as {
   vectorResults: Record<string, { kind: string; rounded: number }>;
@@ -168,6 +168,12 @@ test('B-D04-09 uncomputable curves report null, never 0', () => {
 test('B-D04-10 every generated vector matches the exact reference within 4 ulp', () => {
   let checked = 0;
   for (const v of vectorsDoc.vectors) {
+    if (v.accepted !== undefined) {
+      const value = lerpCurveA(v.points, v.query ?? v.range![0]);
+      if (v.query !== undefined) assert.ok(Object.is(value, v.accepted), `${v.id} accepted limit`);
+      checked++;
+      continue;
+    }
     const ref = refDoc.vectorResults[v.id]!.rounded;
     if (v.query !== undefined) {
       assert.ok(ulpDelta(lerpCurveA(v.points, v.query), ref) <= 4, `${v.id} query`);
@@ -178,7 +184,7 @@ test('B-D04-10 every generated vector matches the exact reference within 4 ulp',
     }
     checked++;
   }
-  assert.equal(checked, 88);
+  assert.equal(checked, 94);
 });
 
 test('B-D04-11 static maximum never falls below a sampled runtime value', () => {
@@ -212,7 +218,7 @@ test('B-D04-13 dense scans match the reference and keep their direction', () => 
     let previous: number | null = null;
     for (let i = 0; i < scan.xs.length; i++) {
       const value = lerpCurveA(scan.points, scan.xs[i]);
-      assert.ok(ulpDelta(value, refValues[i]) <= 4, `${scan.id} at x=${scan.xs[i]}`);
+      if (scan.accepted !== true) assert.ok(ulpDelta(value, refValues[i]) <= 4, `${scan.id} at x=${scan.xs[i]}`);
       if (previous !== null) {
         if (scan.direction === 'increasing') assert.ok(value >= previous, `${scan.id} x=${scan.xs[i]}`);
         if (scan.direction === 'decreasing') assert.ok(value <= previous, `${scan.id} x=${scan.xs[i]}`);
@@ -222,20 +228,38 @@ test('B-D04-13 dense scans match the reference and keep their direction', () => 
   }
 });
 
-test('B-D04-14 independent-review counterexamples are fixed', () => {
-  const nearA = lerpCurveA(P([[0, 0], [2, 1e308]]), Number.MIN_VALUE);
-  assert.equal(ulpDelta(nearA, 2.4703282292062327e-16) <= 1, true, `R01 ${nearA}`);
+test('B-D04-14 review counterexamples: R02 fixed, R01/R03/R04 are accepted limits', () => {
+  // R02 (sign cancellation) is fixed exactly by the opposite-sign convex branch.
   const nearB = lerpCurveA(P([[0, -1], [1, 1.0000000000000002]]), 0.5);
   assert.equal(ulpDelta(nearB, 1.1102230246251565e-16) <= 1, true, `R02 ${nearB}`);
-  const negative = lerpCurveA(P([[0, 0], [2, -1e308]]), Number.MIN_VALUE);
-  assert.equal(ulpDelta(negative, -2.4703282292062327e-16) <= 1, true, `R03 ${negative}`);
-  const sSide = lerpCurveA(P([[-Number.MAX_VALUE, 1e308], [2, 0]]), 1.9999999999999998);
-  assert.equal(ulpDelta(sSide, 1.2351641146031166e-16) <= 1, true, `R04 ${sSide}`);
-  // The rejected candidate B (no underflow guard) still returns 0 on R01/R03/R04.
-  assert.equal(lerpCurveB(P([[0, 0], [2, 1e308]]), Number.MIN_VALUE), 0);
+
+  // R2 accepted limitation: a fraction that rounds to zero returns the anchor.
+  assert.ok(Object.is(lerpCurveA(P([[0, 0], [2, 1e308]]), Number.MIN_VALUE), 0));
+  assert.ok(Object.is(lerpCurveA(P([[0, 0], [2, -1e308]]), Number.MIN_VALUE), 0));
+  assert.ok(Object.is(lerpCurveA(P([[-Number.MAX_VALUE, 1e308], [2, 0]]), 1.9999999999999998), 0));
 });
 
-test('B-D04-15 +0/-0 policy: an exact hit keeps -0, computed zeros are +0', () => {
+test('B-D04-15 R09 rescaled-fraction artifact stays monotone (R2 blocker)', () => {
+  const points = P([[-6.452489555564349e307, -1], [1.1689263966453524e308, 0.01]]);
+  const x1 = -6.452489555564348e307;
+  const x2 = -6.452489555564347e307;
+  const v1 = lerpCurveA(points, x1);
+  const v2 = lerpCurveA(points, x2);
+  assert.ok(v1 <= v2, `monotone: ${v1} -> ${v2}`);
+  assert.ok(Object.is(v1, -1) && Object.is(v2, -1), `values ${v1}, ${v2}`);
+  const staticMax = maxPiecewiseYInRangeConfig(points, points[0]!.x, x2);
+  assert.equal(staticMax, -1);
+  assert.ok(v1 <= (staticMax as number));
+
+  // s=0 mirror near the right endpoint.
+  const mirror = P([[-1.1689263966453524e308, 0.01], [6.452489555564349e307, -1]]);
+  const m1 = lerpCurveA(mirror, 6.452489555564347e307);
+  const m2 = lerpCurveA(mirror, 6.452489555564348e307);
+  assert.ok(m1 >= m2, `mirror monotone: ${m1} -> ${m2}`);
+  assert.ok(Object.is(m1, -1) && Object.is(m2, -1), `mirror values ${m1}, ${m2}`);
+});
+
+test('B-D04-16 +0/-0 policy: an exact hit keeps -0, computed zeros are +0', () => {
   const zeros = P([[0, -0], [10, -0]]);
   assert.ok(Object.is(lerpCurveA(zeros, 0), -0));
   assert.ok(Object.is(piecewiseYAtConfig(zeros, 0), -0));

@@ -4,17 +4,17 @@ cpu: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 logical)
 method: interleaved rounds=7, median reported
 
 case               implementation            median ns/call   M calls/s
-ordinary curve     production (current)                55.99        17.9
-ordinary curve     candidate A                         71.47        14.0
-ordinary curve     candidate B                         68.27        14.6
-disparity curve    production (current)                45.28        22.1
-disparity curve    candidate A                         62.03        16.1
-disparity curve    candidate B                         60.00        16.7
-static max         production (current)                34.60        28.9
-static max         candidate A twin                   111.96         8.9
+ordinary curve     production (current)                49.97        20.0
+ordinary curve     candidate A                         61.18        16.3
+ordinary curve     candidate B                         55.45        18.0
+disparity curve    production (current)                40.80        24.5
+disparity curve    candidate A                         48.73        20.5
+disparity curve    candidate B                         47.70        21.0
+static max         production (current)                32.09        31.2
+static max         candidate A twin                    90.25        11.1
 
-ordinary curve / candidate A vs production: x1.28
-ordinary curve / candidate B vs production: x1.22
-disparity curve / candidate A vs production: x1.37
-disparity curve / candidate B vs production: x1.33
-static max / candidate A twin vs production: x3.24
+ordinary curve / candidate A vs production: x1.22
+ordinary curve / candidate B vs production: x1.11
+disparity curve / candidate A vs production: x1.19
+disparity curve / candidate B vs production: x1.17
+static max / candidate A twin vs production: x2.81

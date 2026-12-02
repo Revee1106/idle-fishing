@@ -18,4 +18,20 @@ F11  null        6000      1000000/1000000  accept accept reject  accept/accept/
 old (silent 0) failures: 0/11
 naive (null -> Infinity) failures: 0/11
 fixed (certified WorkBound) failures: 0/11
+
+multi-path FIGHT (order independent) and PREPARE entries:
+  G01 paths=[1000,null] basic=6000: forward=reject reversed=reject expected=reject ok=true
+  G02 paths=[null,1000] basic=6000: forward=reject reversed=reject expected=reject ok=true
+  G03 paths=[1000,54000] basic=6000: forward=accept reversed=accept expected=accept ok=true
+  G04 paths=[] basic=6000: forward=accept reversed=accept expected=accept ok=true
+  G05 paths=[1e+308,1e+308] basic=1e+308: forward=reject reversed=reject expected=reject ok=true
+  G06 paths=[null] basic=6000: forward=reject reversed=reject expected=reject ok=true
+  G07 paths=[500000] basic=0: forward=accept reversed=accept expected=accept ok=true
+  G08 paths=[1000000000] basic=6000: forward=accept reversed=accept expected=accept ok=true
+  P01 values=[1000,2000]: verdict=accept expected=accept ok=true
+  P02 values=[1000,null]: verdict=reject expected=reject ok=true
+  P03 values=[]: verdict=accept expected=accept ok=true
+  P04 values=[null]: verdict=reject expected=reject ok=true
+  P05 values=[54000]: verdict=accept expected=accept ok=true
+path/prepare failures: 0
 ALL PASS: true

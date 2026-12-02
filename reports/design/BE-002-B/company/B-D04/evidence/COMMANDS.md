@@ -1,7 +1,7 @@
-# B-D04 evidence — commands and exit codes (revision R1)
+# B-D04 evidence — commands and exit codes (revision R2)
 
 工作目录：`reports/design/BE-002-B/company/B-D04/evidence`（除注明外）。
-固定起点：分支 `design/be002-b-company`，HEAD `a42f67d22d33b01b293b41370355942685fd5ada`（R1 修订开始时的审核基线），开工时 `git status --porcelain` 为空。
+审核基线：分支 `design/be002-b-company`，HEAD `2f61089f934761a7e9c2bc5e5123b3658181963f`（R1 提交），开工时 `git status --porcelain` 为空。
 
 ## 1. 环境
 
@@ -15,23 +15,23 @@
 
 | # | 命令 | 退出码 | 主要输出 |
 |---|---|---|---|
-| 1 | `python gen-vectors.py` | 0 | `vectors-in.json`：88 条有限向量、8 条非有限向量、8 条扫描、5 条 ±0 黄金向量 |
+| 1 | `python gen-vectors.py` | 0 | `vectors-in.json`：94 条有限向量（含 11 条 R 系列、3 条 accepted-limit）、8 条非有限、10 条扫描、5 条 ±0 黄金向量 |
 | 2 | `python ref_lerp.py` | 0 | `ref-out.json`：精确有理插值与区间最大值 |
 | 3 | `node run-lerp.ts` | 0 | `run-out.json` / `run-out.txt`，`ALL PASS: true` |
-| 4 | `node fail-closed.ts` | 0 | `fail-closed-out.json` / `fail-closed-out.txt`，`ALL PASS: true` |
-| 5 | `node --test proto-lerp.test.ts fail-closed.test.ts` | 0 | 21 tests / 21 pass / 0 fail（`test-out.txt`） |
+| 4 | `node fail-closed.ts` | 0 | `fail-closed-out.json` / `fail-closed-out.txt`：F01–F11、G01–G08、P01–P05，`ALL PASS: true` |
+| 5 | `node --test proto-lerp.test.ts fail-closed.test.ts` | 0 | 27 tests / 27 pass / 0 fail（`test-out.txt`） |
 | 6 | `node run-perf.ts` | 0 | `perf-out.json` / `perf-out.txt` |
 
-`run-lerp.ts` 额外执行：P008–P017 记录值复现、静态最大值覆盖性抽样、配置孪生 `Object.is` 逐位一致性、单调性扫描、非有限输入行为、±0 策略、基线副本与 `semantics.ts` 原文逐字一致检查。
-`fail-closed.ts` 额外执行：`requiredWorkMicro` / `checkStageWork` 原文逐字一致检查、旧接法（0）、朴素接法（Infinity）与推荐接法（WorkBound）在 11 条调用链向量上的接受/拒绝对比。
+`run-lerp.ts` 额外执行：P008–P017 记录值复现、R09/R10 单调与静态覆盖、accepted-limit 逐位验收、静态最大值覆盖抽样、配置孪生 `Object.is` 逐位一致、非有限输入、±0 策略、基线副本与 `semantics.ts` 原文逐字一致检查。
+`fail-closed.ts` 额外执行：`requiredWorkMicro` / `checkStageWork` 原文逐字一致检查；旧接法（0）、朴素接法（Infinity）与推荐接法（WorkBound）对比；CAST/PREPARE/FIGHT 三入口与多路径聚合（顺序无关）。
 
 ## 3. 结束态核验（提交前，工作区根目录执行）
 
 | # | 命令 | 预期 |
 |---|---|---|
-| 7 | `git -C E:\idle-fishing-temp\be002-b-design status --porcelain=v1` | 只有 `reports/design/BE-002-B/company/B-D04/` 下的未跟踪/已修改设计文件 |
-| 8 | `git -C E:\idle-fishing-temp\be002-b-design diff --stat HEAD`（提交前） | 若已有 R0 提交则只允许本目录内文件 |
-| 9 | `git -C E:\idle-fishing-temp\be002-b-design diff --name-only HEAD -- packages tests docs config apps` | 空 |
+| 7 | `git -C E:\idle-fishing-temp\be002-b-design status --porcelain=v1` | 只列出 `reports/design/BE-002-B/company/B-D04/` 下的设计/证据文件 |
+| 8 | `git -C E:\idle-fishing-temp\be002-b-design diff --name-only HEAD -- packages tests docs config apps` | 空 |
+| 9 | `git -C E:\idle-fishing-temp\be002-b-design rev-parse HEAD` | `2f61089f934761a7e9c2bc5e5123b3658181963f`（提交前） |
 
 结果见 [zero-mod-out.txt](zero-mod-out.txt)。
 

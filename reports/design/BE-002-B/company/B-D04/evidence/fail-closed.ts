@@ -101,6 +101,52 @@ export function maxCastBaseBound(baseMs: number): WorkBound {
   return { certified: true, baseMs };
 }
 
+/**
+ * PREPARE entry: the upper bound is the maximum finite prepareMs.  A non-finite
+ * value makes the stage uncertifiable; an empty map is a legitimate zero bound.
+ */
+export function prepareBound(values: readonly number[]): WorkBound {
+  let best = 0;
+  for (const value of values) {
+    if (!Number.isFinite(value)) return { certified: false, reason: 'prepare work upper bound is not finite' };
+    if (value > best) best = value;
+  }
+  return { certified: true, baseMs: best };
+}
+
+/**
+ * FIGHT entry over many species/position/gear paths.  Any uncertifiable path
+ * poisons the whole bound regardless of order; a later valid path can never
+ * overwrite it and no path is silently treated as zero.  An empty path set is a
+ * legitimate zero bound (no reachable species).
+ */
+export function maxFightBasePaths(paths: readonly (number | null)[], basicMs: number): WorkBound {
+  if (!Number.isFinite(basicMs)) return { certified: false, reason: 'basic work is not finite' };
+  if (paths.length === 0) return { certified: true, baseMs: basicMs };
+  let best = Number.NEGATIVE_INFINITY;
+  for (const path of paths) {
+    if (path === null) return { certified: false, reason: 'curve maximum cannot be certified' };
+    if (!Number.isFinite(path)) return { certified: false, reason: 'curve maximum is not finite' };
+    if (path > best) best = path;
+  }
+  const total = basicMs + best;
+  if (!Number.isFinite(total)) return { certified: false, reason: 'fight work upper bound is not finite' };
+  return { certified: true, baseMs: total };
+}
+
+/**
+ * Aggregates the bounds of several independent certified paths; any uncertified
+ * member makes the aggregate uncertified (order independent).
+ */
+export function aggregateBounds(bounds: readonly WorkBound[]): WorkBound {
+  let best = 0;
+  for (const bound of bounds) {
+    if (!bound.certified) return { certified: false, reason: bound.reason };
+    if (bound.baseMs > best) best = bound.baseMs;
+  }
+  return { certified: true, baseMs: best };
+}
+
 /** Recommended checkStageWork: reject uncertifiable before any clamping. */
 export function checkStageWorkFixed(bound: WorkBound, bounds: Bounds, label: string): Issue[] {
   const issues: Issue[] = [];
@@ -291,7 +337,43 @@ const rows = cases.map((c) => {
   return { ...c, oldVerdict, naiveVerdict, fixedVerdict, ok };
 });
 const failures = rows.filter((r) => !r.ok);
-const allPass = baselineVerbatim && failures.length === 0;
+
+// ---- multi-path FIGHT and PREPARE entries --------------------------------
+type PathCase = { id: string; paths: (number | null)[]; basicMs: number; bounds: Bounds; expect: 'accept' | 'reject'; note: string };
+const pathCases: PathCase[] = [
+  { id: 'G01', paths: [1000, null], basicMs: 6000, bounds: bounds(500000, 500000), expect: 'reject', note: 'an uncertifiable path followed by a valid one still fails' },
+  { id: 'G02', paths: [null, 1000], basicMs: 6000, bounds: bounds(500000, 500000), expect: 'reject', note: 'order reversed: same verdict' },
+  { id: 'G03', paths: [1000, 54000], basicMs: 6000, bounds: bounds(100000, 60000), expect: 'accept', note: 'all paths certified; R3-N02 boundary' },
+  { id: 'G04', paths: [], basicMs: 6000, bounds: bounds(500000, 500000), expect: 'accept', note: 'no reachable species: legitimate zero extra bound' },
+  { id: 'G05', paths: [1e308, 1e308], basicMs: 1e308, bounds: bounds(500000, 500000), expect: 'reject', note: 'finite paths, but the total overflows' },
+  { id: 'G06', paths: [Number.NaN], basicMs: 6000, bounds: bounds(500000, 500000), expect: 'reject', note: 'NaN path is uncertifiable' },
+  { id: 'G07', paths: [500000], basicMs: 0, bounds: bounds(500000, 500000), expect: 'accept', note: 'certified finite bound at the limit' },
+  { id: 'G08', paths: [1e9], basicMs: 6000, bounds: bounds(500000, 500000), expect: 'accept', note: 'legitimate huge finite path keeps normal clamp' },
+];
+type PrepareCase = { id: string; values: number[]; bounds: Bounds; expect: 'accept' | 'reject'; note: string };
+const prepareCases: PrepareCase[] = [
+  { id: 'P01', values: [1000, 2000], bounds: bounds(100000, 60000), expect: 'accept', note: 'all prepare values finite' },
+  { id: 'P02', values: [1000, Number.POSITIVE_INFINITY], bounds: bounds(100000, 60000), expect: 'reject', note: 'non-finite prepare value' },
+  { id: 'P03', values: [], bounds: bounds(100000, 60000), expect: 'accept', note: 'empty map is a legitimate zero bound' },
+  { id: 'P04', values: [Number.NaN], bounds: bounds(100000, 60000), expect: 'reject', note: 'NaN prepare value' },
+  { id: 'P05', values: [54000], bounds: bounds(100000, 60000), expect: 'accept', note: 'prepare equality boundary' },
+];
+
+const verdictOf = (issues: Issue[]): 'accept' | 'reject' => (issues.length === 0 ? 'accept' : 'reject');
+const pathRows = pathCases.map((c) => {
+  const bound = maxFightBasePaths(c.paths, c.basicMs);
+  const forward = verdictOf(checkStageWorkFixed(bound, c.bounds, 'fight'));
+  const reversedBound = maxFightBasePaths([...c.paths].reverse(), c.basicMs);
+  const reversed = verdictOf(checkStageWorkFixed(reversedBound, c.bounds, 'fight'));
+  const ok = forward === c.expect && reversed === c.expect;
+  return { ...c, certified: bound.certified, forward, reversed, ok };
+});
+const prepareRows = prepareCases.map((c) => {
+  const bound = prepareBound(c.values);
+  const verdict = verdictOf(checkStageWorkFixed(bound, c.bounds, 'prepare'));
+  return { ...c, certified: bound.certified, verdict, ok: verdict === c.expect };
+});
+const allPass = baselineVerbatim && failures.length === 0 && pathRows.every((r) => r.ok) && prepareRows.every((r) => r.ok);
 
 const summary = {
   environment: { node: process.version, v8: process.versions.v8, platform: `${process.platform} ${process.arch}` },
@@ -300,8 +382,12 @@ const summary = {
   oldFailures: rows.filter((r) => r.oldVerdict !== r.expectOld).length,
   naiveFailures: rows.filter((r) => r.naiveVerdict !== r.expectNaive).length,
   fixedFailures: rows.filter((r) => r.fixedVerdict !== r.expectFixed).length,
+  pathCases: pathRows.length,
+  pathFailures: pathRows.filter((r) => !r.ok).length,
+  prepareCases: prepareRows.length,
+  prepareFailures: prepareRows.filter((r) => !r.ok).length,
 };
-writeFileSync(join(here, 'fail-closed-out.json'), JSON.stringify({ allPass, summary, rows, failures }, null, 1) + '\n', 'utf8');
+writeFileSync(join(here, 'fail-closed-out.json'), JSON.stringify({ allPass, summary, rows, pathRows, prepareRows, failures }, null, 1) + '\n', 'utf8');
 
 const lines: string[] = [];
 lines.push('B-D04-R1 fail-closed propagation prototype');
@@ -318,6 +404,15 @@ lines.push('');
 lines.push(`old (silent 0) failures: ${summary.oldFailures}/${summary.cases}`);
 lines.push(`naive (null -> Infinity) failures: ${summary.naiveFailures}/${summary.cases}`);
 lines.push(`fixed (certified WorkBound) failures: ${summary.fixedFailures}/${summary.cases}`);
+lines.push('');
+lines.push('multi-path FIGHT (order independent) and PREPARE entries:');
+for (const r of pathRows) {
+  lines.push(`  ${r.id} paths=${JSON.stringify(r.paths)} basic=${r.basicMs}: forward=${r.forward} reversed=${r.reversed} expected=${r.expect} ok=${r.ok}`);
+}
+for (const r of prepareRows) {
+  lines.push(`  ${r.id} values=${JSON.stringify(r.values)}: verdict=${r.verdict} expected=${r.expect} ok=${r.ok}`);
+}
+lines.push(`path/prepare failures: ${summary.pathFailures + summary.prepareFailures}`);
 lines.push(`ALL PASS: ${allPass}`);
 writeFileSync(join(here, 'fail-closed-out.txt'), lines.join('\n') + '\n', 'utf8');
 console.log(lines.join('\n'));

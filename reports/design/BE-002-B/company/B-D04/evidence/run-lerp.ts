@@ -36,10 +36,11 @@ type Vector = {
   points: CurvePoint[];
   query?: number;
   range?: [number, number];
+  accepted?: number;
   note?: string;
 };
 type RefResult = { kind: 'query' | 'range'; rounded: number; exact: string; x?: number; minX?: number; maxX?: number };
-type Scan = { id: string; direction: 'increasing' | 'decreasing' | 'none'; points: CurvePoint[]; xs: number[] };
+type Scan = { id: string; direction: 'increasing' | 'decreasing' | 'none'; points: CurvePoint[]; xs: number[]; accepted?: boolean };
 type NonFiniteVector = { id: string; group: string; points: unknown[][]; query?: unknown; range?: unknown[]; note?: string };
 
 const vectorsDoc = JSON.parse(readFileSync(join(here, 'vectors-in.json'), 'utf8')) as {
@@ -221,6 +222,32 @@ for (const v of vectorsDoc.vectors) {
     }
     const ulpA = ulpDelta(valueA, ref.rounded);
     const ulpB = ulpDelta(valueB, ref.rounded);
+    if (v.accepted !== undefined) {
+      // R2 accepted precision limit: the documented anchor is returned, not the
+      // exact tiny correction.  Verified bitwise and excluded from ulp failures.
+      if (!Object.is(valueA, v.accepted)) {
+        failures.push({ id: v.id, detail: `A ${valueA} != accepted limit ${v.accepted}` });
+      }
+      if (!Object.is(valueB, v.accepted)) {
+        bFailures.push({ id: v.id, detail: `B ${valueB} != accepted limit ${v.accepted}` });
+      }
+      if (!Object.is(twin, valueA)) failures.push({ id: v.id, detail: `config twin ${String(twin)} != core ${valueA}` });
+      rows.push({
+        id: v.id,
+        group: v.group,
+        kind: 'query',
+        reference: ref.rounded,
+        candidateA: valueA,
+        candidateB: valueB,
+        current,
+        candidateAUlp: ulpA,
+        candidateBUlp: ulpB,
+        twinMatches: Object.is(twin, valueA),
+        staticCoversSamples: null,
+        denseMax: null,
+      });
+      continue;
+    }
     if (ulpA > maxUlp.A.ulp) maxUlp.A = { ulp: ulpA, id: v.id };
     if (ulpB > maxUlp.B.ulp) maxUlp.B = { ulp: ulpB, id: v.id };
     if (!closeEnough(valueA, ref.rounded)) failures.push({ id: v.id, detail: `A ${valueA} vs ref ${ref.rounded} (${ulpA} ulp)` });
@@ -311,6 +338,7 @@ const scanRows: {
   twinMatches: boolean;
   staticMax: number;
   coversScan: boolean;
+  accepted: boolean;
 }[] = [];
 for (const scan of vectorsDoc.scans) {
   const refValues = refDoc.scanResults[scan.id]!.rounded;
@@ -325,8 +353,10 @@ for (const scan of vectorsDoc.scans) {
     const twin = piecewiseYAtConfig(scan.points, scan.xs[i]);
     if (!Object.is(twin, value)) twinOk = false;
     const ulp = ulpDelta(value, refValues[i]);
-    if (ulp > scanUlp) scanUlp = ulp;
-    if (ulp > 4) failures.push({ id: scan.id, detail: `scan x=${scan.xs[i]}: ${value} vs ref ${refValues[i]} (${ulp} ulp)` });
+    if (scan.accepted !== true) {
+      if (ulp > scanUlp) scanUlp = ulp;
+      if (ulp > 4) failures.push({ id: scan.id, detail: `scan x=${scan.xs[i]}: ${value} vs ref ${refValues[i]} (${ulp} ulp)` });
+    }
     if (previous !== null) {
       if (scan.direction === 'increasing' && value < previous) monotone = false;
       if (scan.direction === 'decreasing' && value > previous) monotone = false;
@@ -355,6 +385,7 @@ for (const scan of vectorsDoc.scans) {
     twinMatches: twinOk,
     staticMax: staticMax ?? Number.NaN,
     coversScan: staticMax !== null,
+    accepted: scan.accepted === true,
   });
 }
 
@@ -470,8 +501,8 @@ push(`baseline copy verbatim vs live semantics.ts: ${baselineVerbatim}`);
 push(`probe records reused: ${probeRows.length}, reproduced matches: ${probeRows.filter((r) => r.matchesRecording).length}`);
 push('');
 push('candidate                         failures  maxUlp  vector');
-push(`A (anchored + underflow guard)    ${summary.candidateA.failures}         ${summary.candidateA.maxUlp}       ${summary.candidateA.maxUlpVector}`);
-push(`B (convex, no underflow guard)    ${summary.candidateB.failures}         ${summary.candidateB.maxUlp}       ${summary.candidateB.maxUlpVector}  ${summary.candidateB.failureIds.join(',')}`);
+push(`A (anchored + sign branch)       ${summary.candidateA.failures}         ${summary.candidateA.maxUlp}       ${summary.candidateA.maxUlpVector}`);
+push(`B (convex, no sign branch)       ${summary.candidateB.failures}         ${summary.candidateB.maxUlp}       ${summary.candidateB.maxUlpVector}  ${summary.candidateB.failureIds.join(',')}`);
 push('');
 push('P008-P017 reuse (recorded current -> new candidate A):');
 for (const r of probeRows) {
@@ -490,7 +521,7 @@ for (const r of rows.filter((x) => x.kind === 'range')) {
 push('');
 push('scans:');
 for (const s of scanRows) {
-  push(`  ${s.id} (${s.direction}, ${s.points} pts): maxUlp=${s.maxUlp} monotone=${s.monotone} twin=${s.twinMatches} staticMax=${s.staticMax}`);
+  push(`  ${s.id} (${s.direction}, ${s.points} pts): maxUlp=${s.accepted ? 'accepted' : s.maxUlp} monotone=${s.monotone} twin=${s.twinMatches} staticMax=${s.staticMax}`);
 }
 push('');
 push('+0/-0 golden vectors (exact hit keeps -0, computed zeros are +0):');

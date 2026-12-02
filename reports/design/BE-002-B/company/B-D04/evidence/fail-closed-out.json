@@ -10,7 +10,11 @@
   "cases": 11,
   "oldFailures": 0,
   "naiveFailures": 0,
-  "fixedFailures": 0
+  "fixedFailures": 0,
+  "pathCases": 8,
+  "pathFailures": 0,
+  "prepareCases": 5,
+  "prepareFailures": 0
  },
  "rows": [
   {
@@ -220,6 +224,249 @@
    "oldVerdict": "accept",
    "naiveVerdict": "accept",
    "fixedVerdict": "reject",
+   "ok": true
+  }
+ ],
+ "pathRows": [
+  {
+   "id": "G01",
+   "paths": [
+    1000,
+    null
+   ],
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "reject",
+   "note": "an uncertifiable path followed by a valid one still fails",
+   "certified": false,
+   "forward": "reject",
+   "reversed": "reject",
+   "ok": true
+  },
+  {
+   "id": "G02",
+   "paths": [
+    null,
+    1000
+   ],
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "reject",
+   "note": "order reversed: same verdict",
+   "certified": false,
+   "forward": "reject",
+   "reversed": "reject",
+   "ok": true
+  },
+  {
+   "id": "G03",
+   "paths": [
+    1000,
+    54000
+   ],
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expect": "accept",
+   "note": "all paths certified; R3-N02 boundary",
+   "certified": true,
+   "forward": "accept",
+   "reversed": "accept",
+   "ok": true
+  },
+  {
+   "id": "G04",
+   "paths": [],
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "accept",
+   "note": "no reachable species: legitimate zero extra bound",
+   "certified": true,
+   "forward": "accept",
+   "reversed": "accept",
+   "ok": true
+  },
+  {
+   "id": "G05",
+   "paths": [
+    1e+308,
+    1e+308
+   ],
+   "basicMs": 1e+308,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "reject",
+   "note": "finite paths, but the total overflows",
+   "certified": false,
+   "forward": "reject",
+   "reversed": "reject",
+   "ok": true
+  },
+  {
+   "id": "G06",
+   "paths": [
+    null
+   ],
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "reject",
+   "note": "NaN path is uncertifiable",
+   "certified": false,
+   "forward": "reject",
+   "reversed": "reject",
+   "ok": true
+  },
+  {
+   "id": "G07",
+   "paths": [
+    500000
+   ],
+   "basicMs": 0,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "accept",
+   "note": "certified finite bound at the limit",
+   "certified": true,
+   "forward": "accept",
+   "reversed": "accept",
+   "ok": true
+  },
+  {
+   "id": "G08",
+   "paths": [
+    1000000000
+   ],
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expect": "accept",
+   "note": "legitimate huge finite path keeps normal clamp",
+   "certified": true,
+   "forward": "accept",
+   "reversed": "accept",
+   "ok": true
+  }
+ ],
+ "prepareRows": [
+  {
+   "id": "P01",
+   "values": [
+    1000,
+    2000
+   ],
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expect": "accept",
+   "note": "all prepare values finite",
+   "certified": true,
+   "verdict": "accept",
+   "ok": true
+  },
+  {
+   "id": "P02",
+   "values": [
+    1000,
+    null
+   ],
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expect": "reject",
+   "note": "non-finite prepare value",
+   "certified": false,
+   "verdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "P03",
+   "values": [],
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expect": "accept",
+   "note": "empty map is a legitimate zero bound",
+   "certified": true,
+   "verdict": "accept",
+   "ok": true
+  },
+  {
+   "id": "P04",
+   "values": [
+    null
+   ],
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expect": "reject",
+   "note": "NaN prepare value",
+   "certified": false,
+   "verdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "P05",
+   "values": [
+    54000
+   ],
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expect": "accept",
+   "note": "prepare equality boundary",
+   "certified": true,
+   "verdict": "accept",
    "ok": true
   }
  ],

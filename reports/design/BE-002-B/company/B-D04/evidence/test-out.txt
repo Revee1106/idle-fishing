@@ -18,33 +18,55 @@ F11  null        6000      1000000/1000000  accept accept reject  accept/accept/
 old (silent 0) failures: 0/11
 naive (null -> Infinity) failures: 0/11
 fixed (certified WorkBound) failures: 0/11
+
+multi-path FIGHT (order independent) and PREPARE entries:
+  G01 paths=[1000,null] basic=6000: forward=reject reversed=reject expected=reject ok=true
+  G02 paths=[null,1000] basic=6000: forward=reject reversed=reject expected=reject ok=true
+  G03 paths=[1000,54000] basic=6000: forward=accept reversed=accept expected=accept ok=true
+  G04 paths=[] basic=6000: forward=accept reversed=accept expected=accept ok=true
+  G05 paths=[1e+308,1e+308] basic=1e+308: forward=reject reversed=reject expected=reject ok=true
+  G06 paths=[null] basic=6000: forward=reject reversed=reject expected=reject ok=true
+  G07 paths=[500000] basic=0: forward=accept reversed=accept expected=accept ok=true
+  G08 paths=[1000000000] basic=6000: forward=accept reversed=accept expected=accept ok=true
+  P01 values=[1000,2000]: verdict=accept expected=accept ok=true
+  P02 values=[1000,null]: verdict=reject expected=reject ok=true
+  P03 values=[]: verdict=accept expected=accept ok=true
+  P04 values=[null]: verdict=reject expected=reject ok=true
+  P05 values=[54000]: verdict=accept expected=accept ok=true
+path/prepare failures: 0
 ALL PASS: true
-✔ B-D04-F1 clamp happens before the finiteness check (documented hazard) (2.565ms)
-✔ B-D04-F2 uncertifiable bounds are rejected before clamping (0.7843ms)
-✔ B-D04-F3 a finite huge bound keeps the normal clamp semantics (0.5399ms)
-✔ B-D04-F4 R3-N02 equality boundary is unchanged (0.8574ms)
-✔ B-D04-F5 maxWorkMs above maxActiveMs still rejects a certified bound (0.9149ms)
-✔ B-D04-F6 uncertifiable stays rejected at every maxWorkMs/maxActiveMs pair (0.6649ms)
-✔ B-D04-01 exact first/middle/last control-point hits return the original y (3.5005ms)
-✔ B-D04-02 single-point curves and out-of-domain clamping (0.3485ms)
-✔ B-D04-03 ordinary linear interpolation (0.4849ms)
-✔ B-D04-04 A-F03 x-span overflow keeps interpolating (0.2714ms)
-✔ B-D04-05 y-difference overflow stays finite and exact at the endpoints (0.4057ms)
-✔ B-D04-06 extreme constants and magnitude disparity (0.2832ms)
-✔ B-D04-07 static maximum covers endpoints, interior peaks and clamped ends (0.3868ms)
-✔ B-D04-08 schema-legal positive-y curves with real reachable defects (0.302ms)
-✔ B-D04-09 uncomputable curves report null, never 0 (0.4682ms)
-✔ B-D04-10 every generated vector matches the exact reference within 4 ulp (1.7485ms)
-✔ B-D04-11 static maximum never falls below a sampled runtime value (9.3403ms)
-✔ B-D04-12 config twin is bit-identical to the core candidate (1.8311ms)
-✔ B-D04-13 dense scans match the reference and keep their direction (1.2193ms)
-✔ B-D04-14 independent-review counterexamples are fixed (0.237ms)
-✔ B-D04-15 +0/-0 policy: an exact hit keeps -0, computed zeros are +0 (0.1913ms)
-ℹ tests 21
+✔ B-D04-F1 clamp happens before the finiteness check (documented hazard) (1.2541ms)
+✔ B-D04-F2 uncertifiable bounds are rejected before clamping (0.2539ms)
+✔ B-D04-F3 a finite huge bound keeps the normal clamp semantics (0.1905ms)
+✔ B-D04-F4 R3-N02 equality boundary is unchanged (0.1715ms)
+✔ B-D04-F5 maxWorkMs above maxActiveMs still rejects a certified bound (0.2892ms)
+✔ B-D04-F6 uncertifiable stays rejected at every maxWorkMs/maxActiveMs pair (0.2255ms)
+✔ B-D04-F7 multi-path FIGHT: any uncertifiable path fails the whole bound (0.206ms)
+✔ B-D04-F8 no reachable path is a legitimate zero bound, not an error (0.1767ms)
+✔ B-D04-F9 multi-path accepted bounds use the maximum and keep the clamp (0.2791ms)
+✔ B-D04-F10 PREPARE entry is certified like FIGHT (1.0503ms)
+✔ B-D04-F11 aggregate bounds are order independent (0.4467ms)
+✔ B-D04-01 exact first/middle/last control-point hits return the original y (2.0594ms)
+✔ B-D04-02 single-point curves and out-of-domain clamping (0.2803ms)
+✔ B-D04-03 ordinary linear interpolation (0.3835ms)
+✔ B-D04-04 A-F03 x-span overflow keeps interpolating (0.2346ms)
+✔ B-D04-05 y-difference overflow stays finite and exact at the endpoints (0.3007ms)
+✔ B-D04-06 extreme constants and magnitude disparity (0.2108ms)
+✔ B-D04-07 static maximum covers endpoints, interior peaks and clamped ends (0.4487ms)
+✔ B-D04-08 schema-legal positive-y curves with real reachable defects (0.2554ms)
+✔ B-D04-09 uncomputable curves report null, never 0 (0.5668ms)
+✔ B-D04-10 every generated vector matches the exact reference within 4 ulp (1.0241ms)
+✔ B-D04-11 static maximum never falls below a sampled runtime value (3.8259ms)
+✔ B-D04-12 config twin is bit-identical to the core candidate (1.4708ms)
+✔ B-D04-13 dense scans match the reference and keep their direction (1.3006ms)
+✔ B-D04-14 review counterexamples: R02 fixed, R01/R03/R04 are accepted limits (0.2113ms)
+✔ B-D04-15 R09 rescaled-fraction artifact stays monotone (R2 blocker) (0.1759ms)
+✔ B-D04-16 +0/-0 policy: an exact hit keeps -0, computed zeros are +0 (0.1954ms)
+ℹ tests 27
 ℹ suites 0
-ℹ pass 21
+ℹ pass 27
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 596.7253
+ℹ duration_ms 259.8673

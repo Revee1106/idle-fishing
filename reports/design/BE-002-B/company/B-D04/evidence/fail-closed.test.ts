@@ -1,4 +1,4 @@
-/**
+﻿/**
  * B-D04-R1 tests -- fail-closed propagation of an uncertifiable work bound.
  *
  * PROTOTYPE TEST.  Run with:  node --test fail-closed.test.ts
@@ -11,6 +11,9 @@ import {
   checkStageWorkFixed,
   maxFightBaseBound,
   maxCastBaseBound,
+  maxFightBasePaths,
+  prepareBound,
+  aggregateBounds,
   type WorkBound,
 } from './fail-closed.ts';
 
@@ -79,4 +82,51 @@ test('B-D04-F6 uncertifiable stays rejected at every maxWorkMs/maxActiveMs pair'
       );
     }
   }
+});
+
+test('B-D04-F7 multi-path FIGHT: any uncertifiable path fails the whole bound', () => {
+  const b = bounds(500000, 500000);
+  for (const paths of [[1000, null], [null, 1000], [1000, 2000, null]] as (number | null)[][]) {
+    const bound = maxFightBasePaths(paths, 6000);
+    assert.equal(bound.certified, false);
+    assert.equal(accepted(checkStageWorkFixed(bound, b, 'fight')), false, JSON.stringify(paths));
+  }
+  // A later valid path can never overwrite an earlier failure (order reversed).
+  assert.equal(maxFightBasePaths([null, 54000], 6000).certified, false);
+  assert.equal(maxFightBasePaths([54000, null], 6000).certified, false);
+});
+
+test('B-D04-F8 no reachable path is a legitimate zero bound, not an error', () => {
+  const bound = maxFightBasePaths([], 6000);
+  assert.equal(bound.certified, true);
+  assert.equal((bound as Extract<WorkBound, { certified: true }>).baseMs, 6000);
+  assert.equal(accepted(checkStageWorkFixed(bound, bounds(500000, 500000), 'fight')), true);
+});
+
+test('B-D04-F9 multi-path accepted bounds use the maximum and keep the clamp', () => {
+  const bound = maxFightBasePaths([1000, 54000], 6000);
+  assert.equal(bound.certified, true);
+  assert.equal((bound as Extract<WorkBound, { certified: true }>).baseMs, 60000);
+  assert.equal(accepted(checkStageWorkFixed(bound, bounds(100000, 60000), 'fight')), true);
+  const huge = maxFightBasePaths([1e9], 6000);
+  assert.equal(accepted(checkStageWorkFixed(huge, bounds(500000, 500000), 'fight')), true);
+});
+
+test('B-D04-F10 PREPARE entry is certified like FIGHT', () => {
+  assert.equal(accepted(checkStageWorkFixed(prepareBound([1000, 2000]), bounds(100000, 60000), 'prepare')), true);
+  assert.equal(accepted(checkStageWorkFixed(prepareBound([1000, Number.POSITIVE_INFINITY]), bounds(100000, 60000), 'prepare')), false);
+  assert.equal(accepted(checkStageWorkFixed(prepareBound([Number.NaN]), bounds(100000, 60000), 'prepare')), false);
+  const empty = prepareBound([]);
+  assert.equal(empty.certified, true);
+  assert.equal(accepted(checkStageWorkFixed(empty, bounds(100000, 60000), 'prepare')), true);
+});
+
+test('B-D04-F11 aggregate bounds are order independent', () => {
+  const good = checkStageWorkFixed(maxFightBaseBound(1000, 6000), bounds(500000, 500000), 'fight');
+  assert.equal(good.length, 0);
+  const bad = maxFightBaseBound(null, 6000);
+  const forward = aggregateBounds([{ certified: true, baseMs: 60000 }, bad]);
+  const reverse = aggregateBounds([bad, { certified: true, baseMs: 60000 }]);
+  assert.equal(forward.certified, false);
+  assert.equal(reverse.certified, false);
 });

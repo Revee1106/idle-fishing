@@ -39,12 +39,14 @@ M = sys.float_info.max
 BIG = 1.7e308
 
 
-def vec(vid: str, group: str, points, query=None, rng=None, note: str = "") -> dict:
+def vec(vid: str, group: str, points, query=None, rng=None, note: str = "", accepted=None) -> dict:
     entry = {"id": vid, "group": group, "points": [{"x": float(x), "y": float(y)} for x, y in points], "note": note}
     if query is not None:
         entry["query"] = float(query)
     if rng is not None:
         entry["range"] = [float(rng[0]), float(rng[1])]
+    if accepted is not None:
+        entry["accepted"] = float(accepted)
     return entry
 
 
@@ -156,13 +158,13 @@ def main() -> None:
     vectors.append(vec("M10", "static", [(0, 1000), (100, 0)], rng=(10, 90)))
 
     # ---- independent-review counterexamples and underflow guards ----------
-    vectors.append(vec("R01", "review", [(0, 0), (2, 1e308)], 5e-324,
+    vectors.append(vec("R01", "accepted-limit", [(0, 0), (2, 1e308)], 5e-324, accepted=0.0,
                        note="review A: fraction t = MIN_VALUE/2 underflows; exact 2.4703282292062327e-16"))
     vectors.append(vec("R02", "review", [(0, -1), (1, 1.0000000000000002)], 0.5,
                        note="review B: 2*0.5 cancels the 2^-52 bit in dy; exact 1.1102230246251565e-16"))
-    vectors.append(vec("R03", "review", [(0, 0), (2, -1e308)], 5e-324,
+    vectors.append(vec("R03", "accepted-limit", [(0, 0), (2, -1e308)], 5e-324, accepted=0.0,
                        note="review A with negative endpoint"))
-    vectors.append(vec("R04", "review", [(-M, 1e308), (2, 0)], 1.9999999999999998,
+    vectors.append(vec("R04", "accepted-limit", [(-M, 1e308), (2, 0)], 1.9999999999999998, accepted=0.0,
                        note="s-side fraction underflow with an overflowed span"))
     vectors.append(vec("R05", "review", [(0, -1), (1, 1.0000000000000002)], 0.25,
                        note="review B off midpoint"))
@@ -172,6 +174,32 @@ def main() -> None:
                        note="fraction just above the underflow threshold"))
     vectors.append(vec("R08", "review", [(0, 0), (2, 1e308)], 1e-300,
                        note="fraction far above the underflow threshold"))
+
+    # R09 (second review): rescaled-span fraction rounds to 0 for x1, while the
+    # neighbouring double x2 gets a tiny nonzero fraction.  A guard on t===0
+    # broke monotonicity, so R2 removed the guards and accepts the anchor value.
+    R09_AX = -6.452489555564349e307
+    R09_BX = 1.1689263966453524e308
+    R09_X1 = -6.452489555564348e307
+    R09_X2 = -6.452489555564347e307
+    vectors.append(vec("R09a", "review", [(R09_AX, -1), (R09_BX, 0.01)], R09_X1,
+                       note="rescaled t=0 artifact; exact -0.9999999999999999; runtime anchor -1"))
+    vectors.append(vec("R09b", "review", [(R09_AX, -1), (R09_BX, 0.01)], R09_X2,
+                       note="neighbouring double with tiny nonzero t; exact -0.9999999999999999"))
+    vectors.append(vec("R09r", "review", [(R09_AX, -1), (R09_BX, 0.01)], rng=(R09_AX, R09_X2),
+                       note="range whose exact max is above the anchor; static max must cover x1"))
+
+    # R10: s=0 mirror path (x near the right endpoint, rescaled span).
+    R10_AX = -1.1689263966453524e308
+    R10_BX = 6.452489555564349e307
+    R10_X1 = 6.452489555564347e307
+    R10_X2 = 6.452489555564348e307
+    vectors.append(vec("R10a", "review", [(R10_AX, 0.01), (R10_BX, -1)], R10_X1,
+                       note="mirror s=0 artifact near the right endpoint"))
+    vectors.append(vec("R10b", "review", [(R10_AX, 0.01), (R10_BX, -1)], R10_X2,
+                       note="mirror neighbouring double"))
+    vectors.append(vec("R10r", "review", [(R10_AX, 0.01), (R10_BX, -1)], rng=(R10_AX, R10_X2),
+                       note="mirror range coverage"))
 
     # ---- non-finite inputs (encoded) -------------------------------------
     non_finite = [
@@ -196,12 +224,16 @@ def main() -> None:
         {"id": "SC04", "direction": "decreasing", "points": [(0, 1e308), (1, 1)], "xs": lin(0, 1)},
         {"id": "SC05", "direction": "increasing", "points": [(0, 5e-324), (10, 1e-323)], "xs": lin(0, 10)},
         {"id": "SC06", "direction": "none", "points": [(0, 0), (5, 1e308), (10, 0)], "xs": lin(0, 10)},
-        # Underflow-guard boundary scans: the fraction crosses 2^-1075 and the
-        # smallest normalised subnormal fractions.
+        # R2: no underflow guards remain, so these scans only check monotonicity
+        # and static coverage; their reference values are accepted limits.
         {"id": "SC07", "direction": "increasing", "points": [(0, 0), (2, 1e308)],
-         "xs": [5e-324 * (2.0 ** k) for k in range(0, 41)]},
+         "xs": [5e-324 * (2.0 ** k) for k in range(0, 41)], "accepted": True},
         {"id": "SC08", "direction": "decreasing", "points": [(0, 0), (2, -1e308)],
-         "xs": [5e-324 * (2.0 ** k) for k in range(0, 41)]},
+         "xs": [5e-324 * (2.0 ** k) for k in range(0, 41)], "accepted": True},
+        {"id": "SC09", "direction": "increasing", "points": [(R09_AX, -1), (R09_BX, 0.01)],
+         "xs": [R09_X1, R09_X2]},
+        {"id": "SC10", "direction": "decreasing", "points": [(R10_AX, 0.01), (R10_BX, -1)],
+         "xs": [R10_X1, R10_X2]},
     ]
     for scan in scans:
         scan["points"] = [{"x": float(x), "y": float(y)} for x, y in scan["points"]]

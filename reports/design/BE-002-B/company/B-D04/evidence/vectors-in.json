@@ -1414,7 +1414,7 @@
   },
   {
    "id": "R01",
-   "group": "review",
+   "group": "accepted-limit",
    "points": [
     {
      "x": 0.0,
@@ -1426,7 +1426,8 @@
     }
    ],
    "note": "review A: fraction t = MIN_VALUE/2 underflows; exact 2.4703282292062327e-16",
-   "query": 5e-324
+   "query": 5e-324,
+   "accepted": 0.0
   },
   {
    "id": "R02",
@@ -1446,7 +1447,7 @@
   },
   {
    "id": "R03",
-   "group": "review",
+   "group": "accepted-limit",
    "points": [
     {
      "x": 0.0,
@@ -1458,11 +1459,12 @@
     }
    ],
    "note": "review A with negative endpoint",
-   "query": 5e-324
+   "query": 5e-324,
+   "accepted": 0.0
   },
   {
    "id": "R04",
-   "group": "review",
+   "group": "accepted-limit",
    "points": [
     {
      "x": -1.7976931348623157e+308,
@@ -1474,7 +1476,8 @@
     }
    ],
    "note": "s-side fraction underflow with an overflowed span",
-   "query": 1.9999999999999998
+   "query": 1.9999999999999998,
+   "accepted": 0.0
   },
   {
    "id": "R05",
@@ -1539,6 +1542,108 @@
    ],
    "note": "fraction far above the underflow threshold",
    "query": 1e-300
+  },
+  {
+   "id": "R09a",
+   "group": "review",
+   "points": [
+    {
+     "x": -6.452489555564349e+307,
+     "y": -1.0
+    },
+    {
+     "x": 1.1689263966453524e+308,
+     "y": 0.01
+    }
+   ],
+   "note": "rescaled t=0 artifact; exact -0.9999999999999999; runtime anchor -1",
+   "query": -6.452489555564348e+307
+  },
+  {
+   "id": "R09b",
+   "group": "review",
+   "points": [
+    {
+     "x": -6.452489555564349e+307,
+     "y": -1.0
+    },
+    {
+     "x": 1.1689263966453524e+308,
+     "y": 0.01
+    }
+   ],
+   "note": "neighbouring double with tiny nonzero t; exact -0.9999999999999999",
+   "query": -6.452489555564347e+307
+  },
+  {
+   "id": "R09r",
+   "group": "review",
+   "points": [
+    {
+     "x": -6.452489555564349e+307,
+     "y": -1.0
+    },
+    {
+     "x": 1.1689263966453524e+308,
+     "y": 0.01
+    }
+   ],
+   "note": "range whose exact max is above the anchor; static max must cover x1",
+   "range": [
+    -6.452489555564349e+307,
+    -6.452489555564347e+307
+   ]
+  },
+  {
+   "id": "R10a",
+   "group": "review",
+   "points": [
+    {
+     "x": -1.1689263966453524e+308,
+     "y": 0.01
+    },
+    {
+     "x": 6.452489555564349e+307,
+     "y": -1.0
+    }
+   ],
+   "note": "mirror s=0 artifact near the right endpoint",
+   "query": 6.452489555564347e+307
+  },
+  {
+   "id": "R10b",
+   "group": "review",
+   "points": [
+    {
+     "x": -1.1689263966453524e+308,
+     "y": 0.01
+    },
+    {
+     "x": 6.452489555564349e+307,
+     "y": -1.0
+    }
+   ],
+   "note": "mirror neighbouring double",
+   "query": 6.452489555564348e+307
+  },
+  {
+   "id": "R10r",
+   "group": "review",
+   "points": [
+    {
+     "x": -1.1689263966453524e+308,
+     "y": 0.01
+    },
+    {
+     "x": 6.452489555564349e+307,
+     "y": -1.0
+    }
+   ],
+   "note": "mirror range coverage",
+   "range": [
+    -1.1689263966453524e+308,
+    6.452489555564348e+307
+   ]
   }
  ],
  "nonFinite": [
@@ -2596,7 +2701,8 @@
     1.35807730622e-312,
     2.716154612436e-312,
     5.43230922487e-312
-   ]
+   ],
+   "accepted": true
   },
   {
    "id": "SC08",
@@ -2653,6 +2759,43 @@
     1.35807730622e-312,
     2.716154612436e-312,
     5.43230922487e-312
+   ],
+   "accepted": true
+  },
+  {
+   "id": "SC09",
+   "direction": "increasing",
+   "points": [
+    {
+     "x": -6.452489555564349e+307,
+     "y": -1.0
+    },
+    {
+     "x": 1.1689263966453524e+308,
+     "y": 0.01
+    }
+   ],
+   "xs": [
+    -6.452489555564348e+307,
+    -6.452489555564347e+307
+   ]
+  },
+  {
+   "id": "SC10",
+   "direction": "decreasing",
+   "points": [
+    {
+     "x": -1.1689263966453524e+308,
+     "y": 0.01
+    },
+    {
+     "x": 6.452489555564349e+307,
+     "y": -1.0
+    }
+   ],
+   "xs": [
+    6.452489555564347e+307,
+    6.452489555564348e+307
    ]
   }
  ],
