@@ -69,7 +69,9 @@
 | `packages/game-core/src/math/numeric.ts` | 修改 | `ratio`、`lerpCurve` 按冻结规则替换；私有精确分解/有理舍入回退 |
 | `packages/game-config/src/span.ts` | 新增（私有） | D01 认证器与稳定诊断映射；不从 index 导出 |
 | `packages/game-config/src/curve.ts` | 新增（私有） | 配置侧独立冻结曲线与静态最大；不从 index 导出 |
-| `packages/game-config/src/semantics.ts` | 修改 | CFG03 认证接线、CFG04 曲线有限性、D02 上界、WorkBound、D06 量化、CFG08 预检 |
+| `packages/game-config/src/semantics.ts` | 修改 | CFG03 认证接线、CFG04 曲线有限性、D02 上界、WorkBound、D06 量化、CFG08 预检；R1：量化改调包内私有 `work-quantization.ts` |
+| `packages/game-config/src/work-quantization.ts` | 新增（R1，私有） | B-D06 配置侧实际量化函数：夹取→有限非负→`Math.round(x*1e6)`→安全整数→正数最小 1→`BigInt`；不从 index 导出，不依赖 game-core |
+| `packages/game-config/src/span.ts` | R1 修改 | 认证器增加正安全整数克重端点检查（0/负数/非安全整数 → `REJECT/OUT_OF_DOMAIN`）；预算与判据不变 |
 
 测试与共享文件：
 

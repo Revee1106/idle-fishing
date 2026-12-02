@@ -15,7 +15,7 @@
  */
 import type { Piecewise } from '@idle-fishing/contracts';
 import { lerpCurve, ratio, roundMicro } from '../../../../packages/game-core/src/math/index.ts';
-import { completionTimeMs, integrateWork } from '../../../../packages/game-core/src/time/index.ts';
+import { actionRateMicro, completionTimeMs, integrateWork, workFromMs } from '../../../../packages/game-core/src/time/index.ts';
 import {
   deriveStreamWords,
   next32,
@@ -44,6 +44,18 @@ export interface CrossRuntimeSampleVector {
   uBits: string;
   uJ: string;
   note: string;
+}
+
+/** Frozen alpha=1 golden inputs; the target runtime executes them itself. */
+export interface CrossRuntimeGoldenVector {
+  id: string;
+  a: number;
+  b: number;
+  n: number;
+  alphaBits: string;
+  uBits: string;
+  j: number;
+  note?: string;
 }
 
 export interface CrossRuntimeVectorPack {
@@ -83,11 +95,31 @@ export interface CrossRuntimeSampleOutcome {
   selectedWeight: number;
 }
 
+export interface CrossRuntimeGoldenOutcome {
+  id: string;
+  a: number;
+  b: number;
+  n: number;
+  alphaBits: string;
+  uBits: string;
+  j: number;
+  selectedAlgorithm: 'alpha1-bigint-exact' | 'float-pow-clamped' | 'alpha1-bigint-unavailable';
+  selectedIndex: number;
+  selectedWeight: number;
+}
+
 export interface CrossRuntimeReport {
-  schema: 'b-d05-cross-runtime-report-v2';
+  schema: 'b-d05-cross-runtime-report-v3' | 'b-d05-cross-runtime-report-v2';
   runtimeLabel: string;
   rngOutcomes: CrossRuntimeRngOutcome[];
   sampleOutcomes: CrossRuntimeSampleOutcome[];
+  /**
+   * Target-runtime execution of the 12 frozen goldens. This is the evidence
+   * that the target itself ran them; a v2 report without this block is an old
+   * report and must not pass the complete hard gates.
+   */
+  goldenOutcomes?: CrossRuntimeGoldenOutcome[];
+  /** Quick visual fingerprint over rng+sample outcomes only. */
   summaryDigestHex: string;
 }
 
@@ -142,7 +174,11 @@ function wordsEqual(a: readonly number[], b: readonly number[]): boolean {
   return a.length === 4 && b.length === 4 && a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3];
 }
 
-export function runCrossRuntimeSuite(pack: CrossRuntimeVectorPack, runtimeLabel: string): CrossRuntimeReport {
+export function runCrossRuntimeSuite(
+  pack: CrossRuntimeVectorPack,
+  goldens: readonly CrossRuntimeGoldenVector[],
+  runtimeLabel: string
+): CrossRuntimeReport {
   const rngOutcomes: CrossRuntimeRngOutcome[] = [];
   for (const vector of pack.rngVectors) {
     let words: MutableRngWords;
@@ -205,43 +241,97 @@ export function runCrossRuntimeSuite(pack: CrossRuntimeVectorPack, runtimeLabel:
   }
 
   const digestInput = JSON.stringify({ rngOutcomes, sampleOutcomes });
+  const goldenOutcomes: CrossRuntimeGoldenOutcome[] = goldens.map((golden) => {
+    const alpha = hexBEToFloat(golden.alphaBits);
+    const u = hexBEToFloat(golden.uBits);
+    // The goldens are alpha === 1 only; the diagnostic index is irrelevant to
+    // the exact path and is computed solely to satisfy the shared selector.
+    const diagnosticIndex = Math.min(golden.n - 1, Math.max(0, Math.floor(golden.n * Math.pow(u, alpha))));
+    const selected = selectFrozenIndex(golden.a, golden.n, alpha, u, diagnosticIndex);
+    return {
+      id: golden.id,
+      a: golden.a,
+      b: golden.b,
+      n: golden.n,
+      alphaBits: golden.alphaBits,
+      uBits: golden.uBits,
+      j: golden.j,
+      ...selected,
+    };
+  });
   return {
-    schema: 'b-d05-cross-runtime-report-v2',
+    schema: 'b-d05-cross-runtime-report-v3',
     runtimeLabel,
     rngOutcomes,
     sampleOutcomes,
+    goldenOutcomes,
     summaryDigestHex: fnv1aAscii(digestInput),
   };
 }
 
 // ---------------------------------------------------------------------------
-// Portable core math golden report: ratio (D03), curve (D04), quantization and
-// BigInt time integration (D06). The D01 configuration certifier is excluded
-// because it is only verified in its deployment (config build/load) environment.
+// Portable core math golden report v2: ratio (D03), curve (D04), quantization,
+// action-rate, completion time and BigInt integration/schedules (D06).
+// The D01 configuration certifier is excluded because it is only verified in
+// its deployment (config build/load) environment.
 // ---------------------------------------------------------------------------
+
+export type MathExpectation = { kind: 'value'; bits: string } | { kind: 'fault'; code: string };
+export type TextExpectation = { kind: 'value'; text: string } | { kind: 'fault'; code: string };
+export type CompletionExpectation = { kind: 'value'; value: number | null } | { kind: 'fault'; code: string };
+export type IntegrationExpectation =
+  | { kind: 'value'; done: string; completedAtMs: number | null; reachedRequired: boolean }
+  | { kind: 'fault'; code: string };
+export interface ScheduleExpectation {
+  done: string;
+  first: number | null;
+}
 
 export interface CoreMathRatioInput {
   id: string;
   a: string;
   kBits: string;
   dBits: string;
+  expect: MathExpectation;
 }
 export interface CoreMathCurveInput {
   id: string;
   points: Array<{ xBits: string; yBits: string }>;
   xBits: string;
+  expect: MathExpectation;
 }
 export interface CoreMathQuantInput {
   id: string;
   bits: string;
+  expect: TextExpectation;
 }
-export interface CoreMathTimeInput {
+export interface CoreMathWorkInput {
+  id: string;
+  bits: string;
+  expect: TextExpectation;
+}
+export interface CoreMathActionRateInput {
+  id: string;
+  multiplier: number | 'NAN' | 'INF' | '-INF';
+  cap: string | null;
+  expect: TextExpectation;
+}
+export interface CoreMathCompletionInput {
+  id: string;
+  done: string;
+  required: string;
+  start: number;
+  rate: string;
+  expect: CompletionExpectation;
+}
+export interface CoreMathIntegrationInput {
   id: string;
   done: string;
   required: string;
   start: number;
   end: number;
   rate: string;
+  expect: IntegrationExpectation;
 }
 export interface CoreMathScheduleInput {
   id: string;
@@ -249,39 +339,52 @@ export interface CoreMathScheduleInput {
   required: string;
   start: number;
   segments: Array<[number, string]>;
+  expect: ScheduleExpectation;
 }
+
 export interface CoreMathGoldenInput {
-  schema: 'be002-core-math-golden-input-v1';
+  schema: 'be002-core-math-golden-input-v2';
   ratio: CoreMathRatioInput[];
+  ratioInvalid: CoreMathRatioInput[];
   curveQueries: CoreMathCurveInput[];
+  curveInvalid: CoreMathCurveInput[];
   quant: CoreMathQuantInput[];
-  times: CoreMathTimeInput[];
+  work: CoreMathWorkInput[];
+  actionRate: CoreMathActionRateInput[];
+  completion: CoreMathCompletionInput[];
+  integrations: CoreMathIntegrationInput[];
   schedules: CoreMathScheduleInput[];
+  scheduleSlices: CoreMathScheduleInput[];
 }
 
 export type ValueOrFault = { id: string } & ({ kind: 'value'; bits: string } | { kind: 'fault'; code: string });
 export type TextOrFault = { id: string } & ({ kind: 'value'; text: string } | { kind: 'fault'; code: string });
-export interface CoreMathTimeResult {
-  id: string;
-  candidate: number | null | 'INVALID_ARGUMENT' | 'NUMERIC_LIMIT';
-  integration:
-    | { done: string; completedAtMs: number | null; reachedRequired: boolean }
-    | 'INVALID_ARGUMENT'
-    | 'NUMERIC_LIMIT';
-}
-export interface CoreMathScheduleResult {
+export type CompletionOutcome =
+  | { id: string; kind: 'value'; value: number | null }
+  | { id: string; kind: 'fault'; code: string };
+export type IntegrationOutcome =
+  | { id: string; kind: 'value'; done: string; completedAtMs: number | null; reachedRequired: boolean }
+  | { id: string; kind: 'fault'; code: string };
+export interface ScheduleOutcome {
   id: string;
   done: string;
   first: number | null;
 }
+
 export interface CoreMathReport {
-  schema: 'be002-core-math-report-v1';
+  schema: 'be002-core-math-report-v2';
   runtimeLabel: string;
   ratio: ValueOrFault[];
+  ratioInvalid: ValueOrFault[];
   curve: ValueOrFault[];
+  curveInvalid: ValueOrFault[];
   quant: TextOrFault[];
-  times: CoreMathTimeResult[];
-  schedules: CoreMathScheduleResult[];
+  work: TextOrFault[];
+  actionRate: TextOrFault[];
+  completion: CompletionOutcome[];
+  integrations: IntegrationOutcome[];
+  schedules: ScheduleOutcome[];
+  scheduleSlices: ScheduleOutcome[];
 }
 
 function faultCode(error: unknown): string {
@@ -292,12 +395,31 @@ function faultCode(error: unknown): string {
   return String(error);
 }
 
+function expandToken(token: string): number {
+  if (token === 'INF') return Number.POSITIVE_INFINITY;
+  if (token === '-INF') return Number.NEGATIVE_INFINITY;
+  if (token === 'NAN') return Number.NaN;
+  return hexBEToFloat(token);
+}
+
 function evaluateValueOrFault(id: string, fn: () => number): ValueOrFault {
   try {
     return { id, kind: 'value', bits: floatToHexBE(fn()) };
   } catch (error) {
     return { id, kind: 'fault', code: faultCode(error) };
   }
+}
+
+function evaluateTextOrFault(id: string, fn: () => string): TextOrFault {
+  try {
+    return { id, kind: 'value', text: fn() };
+  } catch (error) {
+    return { id, kind: 'fault', code: faultCode(error) };
+  }
+}
+
+function curveFromBits(points: Array<{ xBits: string; yBits: string }>): Piecewise {
+  return { points: points.map((point) => ({ x: expandToken(point.xBits), y: expandToken(point.yBits) })) };
 }
 
 /**
@@ -323,57 +445,92 @@ export function replaySchedule(
   return { done: currentDone, first };
 }
 
-function curveFromBits(points: Array<{ xBits: string; yBits: string }>): Piecewise {
-  return { points: points.map((point) => ({ x: hexBEToFloat(point.xBits), y: hexBEToFloat(point.yBits) })) };
+function actionRateMultiplier(value: number | 'NAN' | 'INF' | '-INF'): number {
+  if (value === 'NAN') return Number.NaN;
+  if (value === 'INF') return Number.POSITIVE_INFINITY;
+  if (value === '-INF') return Number.NEGATIVE_INFINITY;
+  return value;
 }
 
 export function buildCoreMathReport(input: CoreMathGoldenInput, runtimeLabel: string): CoreMathReport {
-  if (input.schema !== 'be002-core-math-golden-input-v1') {
+  if (input.schema !== 'be002-core-math-golden-input-v2') {
     throw new Error('unexpected core math golden schema: ' + String(input.schema));
   }
   const ratioResults: ValueOrFault[] = input.ratio.map((vector) =>
-    evaluateValueOrFault(vector.id, () => ratio(vector.a, hexBEToFloat(vector.kBits), hexBEToFloat(vector.dBits)))
+    evaluateValueOrFault(vector.id, () => ratio(vector.a, expandToken(vector.kBits), expandToken(vector.dBits)))
+  );
+  const ratioInvalidResults: ValueOrFault[] = input.ratioInvalid.map((vector) =>
+    evaluateValueOrFault(vector.id, () => ratio(vector.a, expandToken(vector.kBits), expandToken(vector.dBits)))
   );
   const curveResults: ValueOrFault[] = input.curveQueries.map((vector) =>
-    evaluateValueOrFault(vector.id, () => lerpCurve(curveFromBits(vector.points), hexBEToFloat(vector.xBits)))
+    evaluateValueOrFault(vector.id, () => lerpCurve(curveFromBits(vector.points), expandToken(vector.xBits)))
   );
-  const quantResults: TextOrFault[] = input.quant.map((vector) => {
+  const curveInvalidResults: ValueOrFault[] = input.curveInvalid.map((vector) =>
+    evaluateValueOrFault(vector.id, () => lerpCurve(curveFromBits(vector.points), expandToken(vector.xBits)))
+  );
+  const quantResults: TextOrFault[] = input.quant.map((vector) =>
+    evaluateTextOrFault(vector.id, () => roundMicro(expandToken(vector.bits)))
+  );
+  const workResults: TextOrFault[] = input.work.map((vector) =>
+    evaluateTextOrFault(vector.id, () => String(workFromMs(expandToken(vector.bits))))
+  );
+  const actionRateResults: TextOrFault[] = input.actionRate.map((vector) =>
+    evaluateTextOrFault(vector.id, () =>
+      String(
+        vector.cap === null
+          ? actionRateMicro(actionRateMultiplier(vector.multiplier))
+          : actionRateMicro(actionRateMultiplier(vector.multiplier), vector.cap)
+      )
+    )
+  );
+  const completionResults: CompletionOutcome[] = input.completion.map((vector) => {
     try {
-      return { id: vector.id, kind: 'value', text: roundMicro(hexBEToFloat(vector.bits)) };
+      return {
+        id: vector.id,
+        kind: 'value',
+        value: completionTimeMs(vector.done, vector.required, vector.start, BigInt(vector.rate)),
+      };
     } catch (error) {
       return { id: vector.id, kind: 'fault', code: faultCode(error) };
     }
   });
-  const timeResults: CoreMathTimeResult[] = input.times.map((vector) => {
-    let candidate: CoreMathTimeResult['candidate'];
-    try {
-      candidate = completionTimeMs(vector.done, vector.required, vector.start, BigInt(vector.rate));
-    } catch (error) {
-      candidate = faultCode(error) as 'INVALID_ARGUMENT' | 'NUMERIC_LIMIT';
-    }
+  const integrationResults: IntegrationOutcome[] = input.integrations.map((vector) => {
     try {
       const integration = integrateWork(vector.done, vector.required, vector.start, vector.end, BigInt(vector.rate));
-      return { id: vector.id, candidate, integration: { ...integration } };
+      return {
+        id: vector.id,
+        kind: 'value',
+        done: integration.done,
+        completedAtMs: integration.completedAtMs,
+        reachedRequired: integration.reachedRequired,
+      };
     } catch (error) {
-      return { id: vector.id, candidate, integration: faultCode(error) as 'INVALID_ARGUMENT' | 'NUMERIC_LIMIT' };
+      return { id: vector.id, kind: 'fault', code: faultCode(error) };
     }
   });
-  const scheduleResults: CoreMathScheduleResult[] = input.schedules.map((vector) => {
-    const result = replaySchedule(
-      vector.done,
-      vector.required,
-      vector.start,
-      vector.segments.map(([end, rate]) => [end, BigInt(rate)] as const)
-    );
-    return { id: vector.id, done: result.done, first: result.first };
-  });
+  const replay = (vectors: CoreMathScheduleInput[]): ScheduleOutcome[] =>
+    vectors.map((vector) => {
+      const result = replaySchedule(
+        vector.done,
+        vector.required,
+        vector.start,
+        vector.segments.map(([end, rate]) => [end, BigInt(rate)] as const)
+      );
+      return { id: vector.id, done: result.done, first: result.first };
+    });
   return {
-    schema: 'be002-core-math-report-v1',
+    schema: 'be002-core-math-report-v2',
     runtimeLabel,
     ratio: ratioResults,
+    ratioInvalid: ratioInvalidResults,
     curve: curveResults,
+    curveInvalid: curveInvalidResults,
     quant: quantResults,
-    times: timeResults,
-    schedules: scheduleResults,
+    work: workResults,
+    actionRate: actionRateResults,
+    completion: completionResults,
+    integrations: integrationResults,
+    schedules: replay(input.schedules),
+    scheduleSlices: replay(input.scheduleSlices),
   };
 }

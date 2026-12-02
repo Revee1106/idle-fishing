@@ -1,0 +1,85 @@
+== R1 changed files vs P4 (b8a6b07)
+M	packages/game-config/src/semantics.ts
+M	packages/game-config/src/span.ts
+M	tests/backend/be-001/span-certification.test.ts
+M	tests/backend/be-001/stage-work-quantization.test.ts
+M	tests/backend/be-002/cross-runtime.test.ts
+M	tests/backend/be-002/cross-runtime/compare.ts
+M	tests/backend/be-002/cross-runtime/run-node.mjs
+M	tests/backend/be-002/cross-runtime/runner.ts
+
+== R1 report/evidence changes
+ M reports/backend/BE-002-B/EVIDENCE/README.md
+ M reports/backend/BE-002-B/EVIDENCE/core-math-node-report.json
+ M reports/backend/BE-002-B/EVIDENCE/cross-runtime-gates.json
+ M reports/backend/BE-002-B/EVIDENCE/cross-runtime-node-report.json
+R  reports/backend/BE-002-B/EVIDENCE/configapi-before-after.json -> reports/backend/BE-002-B/EVIDENCE/semantics-layer-before-after.json
+ M reports/backend/BE-002-B/GATE_MATRIX.md
+ M reports/backend/BE-002-B/IMPLEMENTATION.md
+ M reports/backend/BE-002-B/SCOPE.md
+ M reports/backend/BE-002-B/TEST_REPORT.md
+?? reports/backend/BE-002-B/EVIDENCE/r1-be002-assets.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-build-cocos.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-cross-runtime-cli.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-git-scope.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-joint-curve.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-span-quantization.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-typecheck-cocos.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-typecheck.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-verify-be001.txt
+?? reports/backend/BE-002-B/EVIDENCE/r1-verify-be002.txt
+?? reports/backend/BE-002-B/EVIDENCE/release-configapi-before-after.json
+
+== full production diff vs baseline (production sources only)
+A	packages/game-config/src/curve.ts
+M	packages/game-config/src/semantics.ts
+A	packages/game-config/src/span.ts
+M	packages/game-core/src/math/numeric.ts
+
+== package/lock diff (must be empty)
+(end)
+
+== contracts diff (must be empty)
+(end)
+
+== public index diffs (must be empty)
+(end)
+
+== work-quantization not exported from index
+(not exported)
+
+== imported by semantics
+24:import { quantizeCertifiedWork } from './work-quantization.ts';
+
+== untracked production/test additions (R1)
+ M packages/game-config/src/semantics.ts
+ M packages/game-config/src/span.ts
+ M tests/backend/be-001/span-certification.test.ts
+ M tests/backend/be-001/stage-work-quantization.test.ts
+ M tests/backend/be-002/cross-runtime.test.ts
+ M tests/backend/be-002/cross-runtime/compare.ts
+ M tests/backend/be-002/cross-runtime/run-node.mjs
+ M tests/backend/be-002/cross-runtime/runner.ts
+?? packages/game-config/src/work-quantization.ts
+?? tests/backend/be-001/tools/
+?? tests/backend/be-001/work-quantization.test.ts
+?? tests/backend/be-002/core-math-report.test.ts
+?? tests/backend/be-002/cross-runtime/assemble.ts
+?? tests/backend/be-002/cross-runtime/harness.ts
+?? tests/backend/be-002/golden/core-math-cases.json
+
+== all production files vs baseline including untracked
+canonical.ts
+config-api.ts
+curve.ts
+index.ts
+json-schema.ts
+manifest.ts
+schema.ts
+semantics.ts
+sha256.ts
+span.ts
+strict-json.ts
+util.ts
+version-resolver.ts
+work-quantization.ts

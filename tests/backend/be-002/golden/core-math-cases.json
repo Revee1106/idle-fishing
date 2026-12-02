@@ -1,0 +1,323 @@
+{
+ "schema": "be002-core-math-cases-v1",
+ "source": {
+  "designCommit": "94a79fbf80fa9f37c2e3d367033bf06a04996e05",
+  "note": "Additional portable core-math cases for R1-04. Expectations restate the frozen B-D03 ratio error priority, the B-D06 work/quantization (roundMicro/workFromMs) and action-rate contracts, and equal-split replays of the frozen D06 schedules. No new numerics research.",
+  "references": [
+   "reports/design/BE-002-B/ALGORITHM_PROPOSAL.md",
+   "reports/design/BE-002-B/company/B-D06/FREEZE.md (sections 2, 4, 5, 6)",
+   "reports/design/BE-002-B/company/B-D06/evidence/reference.json"
+  ]
+ },
+ "ratioInvalid": [
+  {
+   "id": "RI-01",
+   "a": "01",
+   "kBits": "0000000000000000",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   },
+   "note": "K is validated before the Nat"
+  },
+  {
+   "id": "RI-02",
+   "a": "01",
+   "kBits": "3ff0000000000000",
+   "dBits": "0000000000000000",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   },
+   "note": "D is validated before the Nat"
+  },
+  {
+   "id": "RI-03",
+   "a": "1.5",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   },
+   "note": "non-canonical Nat"
+  },
+  {
+   "id": "RI-04",
+   "a": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "kBits": "3ff0000000000000",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "fault",
+    "code": "NUMERIC_LIMIT"
+   },
+   "note": "A is not finitely representable"
+  },
+  {
+   "id": "RI-05",
+   "a": "1",
+   "kBits": "7fee42d130773b76",
+   "dBits": "7fee42d130773b76",
+   "expect": {
+    "kind": "fault",
+    "code": "NUMERIC_LIMIT"
+   },
+   "note": "genuinely positive ratio underflows"
+  },
+  {
+   "id": "RI-06",
+   "a": "1",
+   "kBits": "7ff8000000000000",
+   "dBits": "3ff0000000000000",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   },
+   "note": "NaN K"
+  }
+ ],
+ "work": [
+  {
+   "id": "W-01",
+   "bits": "3e7ad7f29abcaf48",
+   "expect": {
+    "kind": "value",
+    "text": "1"
+   },
+   "note": "positive sub-micro promotes to 1"
+  },
+  {
+   "id": "W-02",
+   "bits": "0000000000000000",
+   "expect": {
+    "kind": "value",
+    "text": "0"
+   }
+  },
+  {
+   "id": "W-03",
+   "bits": "4090400000000000",
+   "expect": {
+    "kind": "value",
+    "text": "1040000000"
+   }
+  },
+  {
+   "id": "W-04",
+   "bits": "bff0000000000000",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   }
+  }
+ ],
+ "actionRate": [
+  {
+   "id": "AR-01",
+   "multiplier": 2,
+   "cap": "1500000",
+   "expect": {
+    "kind": "value",
+    "text": "1500000"
+   }
+  },
+  {
+   "id": "AR-02",
+   "multiplier": 2,
+   "cap": null,
+   "expect": {
+    "kind": "value",
+    "text": "2000000"
+   }
+  },
+  {
+   "id": "AR-03",
+   "multiplier": 0.5,
+   "cap": null,
+   "expect": {
+    "kind": "value",
+    "text": "500000"
+   }
+  },
+  {
+   "id": "AR-04",
+   "multiplier": 1e-9,
+   "cap": null,
+   "expect": {
+    "kind": "value",
+    "text": "1"
+   },
+   "note": "positive minimum 1 micro"
+  },
+  {
+   "id": "AR-05",
+   "multiplier": 10000000000,
+   "cap": "2000000",
+   "expect": {
+    "kind": "fault",
+    "code": "NUMERIC_LIMIT"
+   },
+   "note": "pre-cap safety gate"
+  },
+  {
+   "id": "AR-06",
+   "multiplier": 10000000000,
+   "cap": "0",
+   "expect": {
+    "kind": "fault",
+    "code": "NUMERIC_LIMIT"
+   },
+   "note": "unsafe scale before cap validation"
+  },
+  {
+   "id": "AR-07",
+   "multiplier": 1,
+   "cap": "0",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   },
+   "note": "illegal cap after the scale gate"
+  },
+  {
+   "id": "AR-08",
+   "multiplier": 0,
+   "cap": "0",
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   },
+   "note": "multiplier validated first"
+  },
+  {
+   "id": "AR-09",
+   "multiplier": "NAN",
+   "cap": null,
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   }
+  },
+  {
+   "id": "AR-10",
+   "multiplier": "-INF",
+   "cap": null,
+   "expect": {
+    "kind": "fault",
+    "code": "INVALID_ARGUMENT"
+   }
+  }
+ ],
+ "scheduleSlices": [
+  {
+   "id": "SL-01-switch",
+   "done": "0",
+   "required": "16",
+   "start": 0,
+   "segments": [
+    [
+     2,
+     "2"
+    ],
+    [
+     4,
+     "2"
+    ],
+    [
+     4,
+     "0"
+    ],
+    [
+     5,
+     "0"
+    ],
+    [
+     7,
+     "3"
+    ],
+    [
+     9,
+     "3"
+    ],
+    [
+     9,
+     "8"
+    ],
+    [
+     11,
+     "8"
+    ]
+   ],
+   "expect": {
+    "done": "16",
+    "first": 8
+   },
+   "note": "equal-split of the switch schedule"
+  },
+  {
+   "id": "SL-02-flat",
+   "done": "340282366920938463463374607431768211456",
+   "required": "340282366920938463463374607431768211477",
+   "start": 70,
+   "segments": [
+    [
+     77,
+     "3"
+    ],
+    [
+     85,
+     "3"
+    ]
+   ],
+   "expect": {
+    "done": "340282366920938463463374607431768211477",
+    "first": 77
+   }
+  },
+  {
+   "id": "SL-03-never",
+   "done": "0",
+   "required": "1606938044258990275541962092341162602522202993782792835301376",
+   "start": 0,
+   "segments": [
+    [
+     7,
+     "1208925819614629174706176"
+    ],
+    [
+     15,
+     "1208925819614629174706176"
+    ]
+   ],
+   "expect": {
+    "done": "18133887294219437620592640",
+    "first": null
+   }
+  },
+  {
+   "id": "SL-04-already",
+   "done": "12",
+   "required": "10",
+   "start": 1,
+   "segments": [
+    [
+     3,
+     "0"
+    ],
+    [
+     5,
+     "0"
+    ],
+    [
+     20,
+     "1"
+    ]
+   ],
+   "expect": {
+    "done": "10",
+    "first": 1
+   }
+  }
+ ]
+}

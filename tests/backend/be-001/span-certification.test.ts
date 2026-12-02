@@ -104,10 +104,37 @@ test('B-D01 degenerate and safe-integer domains stay accepted', () => {
   assert.equal(certifySpan(161, 161, 5e-324).verdict, 'ACCEPT');
   assert.equal(certifySpan(161, 161, 1.7976931348623157e308).verdict, 'ACCEPT');
   assert.equal(certifySpan(1, Number.MAX_SAFE_INTEGER, 1).verdict, 'ACCEPT');
-  // Defensive domain rejections (schema-valid inputs never reach these).
-  assert.equal(certifySpan(1.5, 2, 1).verdict, 'REJECT');
-  assert.equal(certifySpan(1, 2, Number.NaN).verdict, 'REJECT');
-  assert.equal(certifySpan(1, 2, 0).verdict, 'REJECT');
+  // Field-level band inversion stays with CFG03_BAND_RANGE: n <= 1 is the
+  // degenerate accept, not an OUT_OF_DOMAIN rejection.
+  assert.equal(certifySpan(3, 2, 1).verdict, 'ACCEPT');
+  assert.equal(certifySpan(3, 3, 1).verdict, 'ACCEPT');
+});
+
+test('B-D01 rejects illegal weight endpoints with OUT_OF_DOMAIN (defence in depth)', () => {
+  const illegal: Array<[number, number, string]> = [
+    [0, 2, 'minG=0'],
+    [-1, 2, 'minG<0'],
+    [1, 0, 'maxG=0'],
+    [1, -5, 'maxG<0'],
+    [1.5, 2, 'fractional minG'],
+    [1, 2.5, 'fractional maxG'],
+    [Number.NaN, 2, 'NaN minG'],
+    [1, Number.NaN, 'NaN maxG'],
+    [Number.POSITIVE_INFINITY, 2, 'infinite minG'],
+    [2 ** 53, 2 ** 53 + 2, 'unsafe minG'],
+    [1, 2 ** 53, 'unsafe maxG'],
+  ];
+  for (const [minG, maxG, label] of illegal) {
+    const certificate = certifySpan(minG, maxG, 1);
+    assert.equal(certificate.verdict, 'REJECT', label);
+    assert.equal(certificate.reason, 'OUT_OF_DOMAIN', label);
+    assert.equal(spanRejectionReason(certificate), 'OUT_OF_DOMAIN', label);
+  }
+  // alpha is irrelevant once the weight domain is illegal.
+  assert.equal(certifySpan(0, 0, 1).verdict, 'REJECT');
+  // Alpha field errors are a separate defensive rejection.
+  assert.equal(certifySpan(1, 2, Number.NaN).reason, 'ALPHA_NOT_POSITIVE_FINITE');
+  assert.equal(certifySpan(1, 2, 0).reason, 'ALPHA_NOT_POSITIVE_FINITE');
 });
 
 test('B-D01 certified classifier reproduces the archived 4602-point oracle', () => {

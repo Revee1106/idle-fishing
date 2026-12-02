@@ -21,6 +21,7 @@ import type {
 import { hasOwn, isNat, isPlainObject, makeIssue, natToBigInt, pointer } from './util.ts';
 import { certifySpan, spanRejectionReason } from './span.ts';
 import { maxPiecewiseYInRangeConfig } from './curve.ts';
+import { quantizeCertifiedWork } from './work-quantization.ts';
 
 const GRADES = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'] as const;
 const CONDITION_MAX_DEPTH = 32;
@@ -1181,28 +1182,11 @@ const MICRO_PER_MS = 1_000_000n;
 type WorkBound = { certified: true; baseMs: number } | { certified: false; reason: string };
 
 /**
- * B-D06 frozen configuration-side quantizer, independent of game-core:
- * clamp, finite non-negative check, binary64 multiply + Math.round, safe
- * integer check, positive-zero promotion to 1, then BigInt. Returns null when
- * the value cannot be quantized (unquantizable).
- */
-function quantizeCertifiedWork(
-  certifiedBaseMs: number,
-  bounds: { minWorkMs: number; maxWorkMs: number }
-): bigint | null {
-  const clamped = Math.min(bounds.maxWorkMs, Math.max(bounds.minWorkMs, certifiedBaseMs));
-  if (!Number.isFinite(clamped) || clamped < 0) return null;
-  const rounded = Math.round(clamped * 1_000_000);
-  if (!Number.isSafeInteger(rounded)) return null;
-  const micro = rounded === 0 && clamped > 0 ? 1 : rounded;
-  return BigInt(micro);
-}
-
-/**
- * Stage work gate: certify first, then clamp, quantize and compare against the
- * normal-speed budget. The field-level duration-order errors stay with
- * CFG04_DURATION_ORDER and are not duplicated here. Normal speed is 1e6
- * micro-work per real ms; equality with maxActiveMs * 1e6 is legal.
+ * Stage work gate: certify first (reject `certified:false` before any clamp),
+ * then clamp/quantize through the package-private B-D06 quantizer and compare
+ * against the normal-speed budget. The field-level duration-order errors stay
+ * with CFG04_DURATION_ORDER. Normal speed is 1e6 micro-work per real ms;
+ * equality with maxActiveMs * 1e6 is legal.
  */
 function checkStageWork(
   bound: WorkBound,

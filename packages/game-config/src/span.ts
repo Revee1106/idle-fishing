@@ -218,9 +218,12 @@ function certifyN(n: bigint, alpha: number, budget: SpanBudget): SpanCertificate
 
 /**
  * Certified classifier with the same domain/ordering as the production span
- * rule. n <= 1 is the degenerate accept (band range errors are reported by
- * their own field checks); out-of-domain or non-positive-finite alpha is a
- * defensive reject handled by the field validators.
+ * rule. Weight endpoints must be positive safe integers (schema `gram()`
+ * already enforces this; the check here is defence in depth so an illegal
+ * domain can never enter the certification pipeline). n <= 1 is the degenerate
+ * accept (band range errors are reported by their own field checks);
+ * out-of-domain or non-positive-finite alpha is a defensive reject handled by
+ * the field validators.
  */
 export function certifySpan(
   minG: number,
@@ -228,7 +231,12 @@ export function certifySpan(
   alpha: number,
   budget: SpanBudget = SPAN_BUDGET
 ): SpanCertificate {
-  if (!Number.isSafeInteger(minG) || !Number.isSafeInteger(maxG)) {
+  if (
+    !Number.isSafeInteger(minG) ||
+    !Number.isSafeInteger(maxG) ||
+    minG < 1 ||
+    maxG < 1
+  ) {
     return { verdict: 'REJECT', reason: 'OUT_OF_DOMAIN', n: 'NaN', first: null, last: null };
   }
   const n = BigInt(maxG) - BigInt(minG) + 1n;

@@ -1,0 +1,18 @@
+✔ B-D01 required binary64 boundary vectors keep their frozen verdicts (2.0454ms)
+✔ B-D01 stable rejection diagnostics and the fail-closed budget mapping (0.3094ms)
+✔ B-D01 degenerate and safe-integer domains stay accepted (0.1547ms)
+✔ B-D01 rejects illegal weight endpoints with OUT_OF_DOMAIN (defence in depth) (0.2052ms)
+✔ B-D01 certified classifier reproduces the archived 4602-point oracle (25.9263ms)
+✔ legal reference bit patterns quantize identically in config and core (3.4861ms)
+✔ unquantizable reference inputs keep their own frozen error semantics (0.8439ms)
+✔ the positive minimum 1 micro promotion is a direct, deletion-sensitive contract (0.1612ms)
+✔ the two-step binary64 multiply + Math.round path is preserved (0.1406ms)
+✔ legal clamping and unquantizable overflow stay aligned with the frozen gate (0.1935ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.9664

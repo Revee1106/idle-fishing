@@ -250,6 +250,60 @@ test('physically overloaded but reachable fish count toward the complete fight b
   expectOk(permanentlyIneligible);
 });
 
+test('a reachable physically-losing TEMP_POPULATION counts toward the complete fight bound', () => {
+  const outcome = run((config) => {
+    config.timing.fight.maxWorkMs = 200_000;
+    const carp = config.species['species.carp']!;
+    const heavy = cloneJson(carp);
+    heavy.id = 'species.temp.heavy';
+    heavy.nameKey = 'name.species.temp.heavy';
+    heavy.combat.sustainN = 10_000;
+    for (const point of heavy.combat.fightBaseMs.points) point.y = 500_000;
+    config.species['species.temp.heavy'] = heavy;
+    const population = cloneJson(config.populations['population.pond.carp']!);
+    population.id = 'population.temp.heavy';
+    population.speciesId = 'species.temp.heavy';
+    population.eligibility = all();
+    const event = config.events['event.env'] as Extract<GameConfig['events'][string], { category: 'ENVIRONMENT' }>;
+    event.modifiers = [{ channel: 'TEMP_POPULATION', regionId: 'region.pond', population }];
+  });
+  expectSingleError(outcome, 'CFG04_STAGE_WORK', '/config/timing/fight', OVER_TIME);
+});
+
+test('the frozen fight curve boundaries: 54000 equal, 54001 over, 500000 legally clamped', () => {
+  const equal = run((config) => {
+    config.timing.fight.maxWorkMs = 100_000;
+    for (const point of config.species['species.carp']!.combat.fightBaseMs.points) point.y = 54_000;
+  });
+  expectOk(equal);
+
+  const over = run((config) => {
+    config.timing.fight.maxWorkMs = 100_000;
+    for (const point of config.species['species.carp']!.combat.fightBaseMs.points) point.y = 54_001;
+  });
+  expectSingleError(over, 'CFG04_STAGE_WORK', '/config/timing/fight', OVER_TIME);
+
+  const clamped = run((config) => {
+    config.timing.fight.maxWorkMs = 500_000;
+    config.timing.fight.maxActiveMs = 500_000;
+    for (const point of config.species['species.carp']!.combat.fightBaseMs.points) point.y = 500_000;
+  });
+  expectOk(clamped);
+});
+
+test('a non-finite CAST upper bound is unreachable in the canonical JSON domain (documented)', () => {
+  // The canonical encoder rejects integer-valued numbers above 2^53-1, and
+  // every binary64 with |x| >= 2^52 is integer-valued. Configurable numeric
+  // inputs are therefore bounded by Number.MAX_SAFE_INTEGER (or by fractional
+  // values below 2^52), and castBaseMs + castMsPerM * distanceM <= ~8.1e31,
+  // far below binary64 overflow. The CAST fail-closed path is therefore only
+  // exercisable at the function level; the REAL-ENTRY fail-closed evidence is
+  // the FIGHT basic-work division path above (reelBaseMps = 5e-324 yields an
+  // uncertified bound that a tiny maxWorkMs must not mask).
+  assert.ok(Number.MAX_SAFE_INTEGER * Number.MAX_SAFE_INTEGER < Number.MAX_VALUE);
+  assert.ok(Number.MAX_SAFE_INTEGER + Number.MAX_SAFE_INTEGER < Number.MAX_VALUE);
+});
+
 test('an uncertified fight bound is not masked by a tiny maxWorkMs clamp', () => {
   const overflowBasic = run((config) => {
     config.timing.fight.maxWorkMs = 100;

@@ -1,5 +1,5 @@
 {
- "schema": "b-d05-cross-runtime-report-v2",
+ "schema": "b-d05-cross-runtime-report-v3",
  "runtimeLabel": "Node v24.20.0 / V8 13.6.233.17-node.53 / win32-x64",
  "rngOutcomes": [
   {
@@ -851,6 +851,152 @@
    "selectedAlgorithm": "float-pow-clamped",
    "selectedIndex": 4503599627370497,
    "selectedWeight": 4503599627370498
+  }
+ ],
+ "goldenOutcomes": [
+  {
+   "id": "G01",
+   "a": 1,
+   "b": 9007199187631986,
+   "n": 9007199187631986,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fe0000002000047",
+   "j": 4503599660924999,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 4503599627370495,
+   "selectedWeight": 4503599627370496
+  },
+  {
+   "id": "G02",
+   "a": 1,
+   "b": 9007199187631986,
+   "n": 9007199187631986,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fe0000002000048",
+   "j": 4503599660925000,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 4503599627370496,
+   "selectedWeight": 4503599627370497
+  },
+  {
+   "id": "G03",
+   "a": 161,
+   "b": 171,
+   "n": 11,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fed1745d1745d17",
+   "j": 8188362958855447,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 9,
+   "selectedWeight": 170
+  },
+  {
+   "id": "G04",
+   "a": 161,
+   "b": 171,
+   "n": 11,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x0000000000000000",
+   "j": 0,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 0,
+   "selectedWeight": 161
+  },
+  {
+   "id": "G05",
+   "a": 161,
+   "b": 171,
+   "n": 11,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fefffffffffffff",
+   "j": 9007199254740991,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 10,
+   "selectedWeight": 171
+  },
+  {
+   "id": "G06",
+   "a": 161,
+   "b": 161,
+   "n": 1,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x0000000000000000",
+   "j": 0,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 0,
+   "selectedWeight": 161
+  },
+  {
+   "id": "G07",
+   "a": 161,
+   "b": 161,
+   "n": 1,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fefffffffffffff",
+   "j": 9007199254740991,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 0,
+   "selectedWeight": 161
+  },
+  {
+   "id": "G08",
+   "a": 1,
+   "b": 9007199254740991,
+   "n": 9007199254740991,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x0000000000000000",
+   "j": 0,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 0,
+   "selectedWeight": 1
+  },
+  {
+   "id": "G09",
+   "a": 1,
+   "b": 9007199254740991,
+   "n": 9007199254740991,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3ca0000000000000",
+   "j": 1,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 0,
+   "selectedWeight": 1
+  },
+  {
+   "id": "G10",
+   "a": 1,
+   "b": 9007199254740991,
+   "n": 9007199254740991,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fefffffffffffff",
+   "j": 9007199254740991,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 9007199254740990,
+   "selectedWeight": 9007199254740991
+  },
+  {
+   "id": "G11",
+   "a": 9007199254740981,
+   "b": 9007199254740991,
+   "n": 11,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fefffffffffffff",
+   "j": 9007199254740991,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 10,
+   "selectedWeight": 9007199254740991
+  },
+  {
+   "id": "G12",
+   "a": 9007199254740981,
+   "b": 9007199254740991,
+   "n": 11,
+   "alphaBits": "0x3ff0000000000000",
+   "uBits": "0x3fed1745d1745d17",
+   "j": 8188362958855447,
+   "selectedAlgorithm": "alpha1-bigint-exact",
+   "selectedIndex": 9,
+   "selectedWeight": 9007199254740990
   }
  ],
  "summaryDigestHex": "907e22c4"

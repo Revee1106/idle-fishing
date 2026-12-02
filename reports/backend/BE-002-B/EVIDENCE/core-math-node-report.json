@@ -1,5 +1,5 @@
 {
- "schema": "be002-core-math-report-v1",
+ "schema": "be002-core-math-report-v2",
  "runtimeLabel": "Node v24.20.0 / V8 13.6.233.17-node.53 / win32-x64",
  "ratio": [
   {
@@ -221,6 +221,38 @@
    "id": "P007",
    "kind": "value",
    "bits": "0x3ff0000000000000"
+  }
+ ],
+ "ratioInvalid": [
+  {
+   "id": "RI-01",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "RI-02",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "RI-03",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "RI-04",
+   "kind": "fault",
+   "code": "NUMERIC_LIMIT"
+  },
+  {
+   "id": "RI-05",
+   "kind": "fault",
+   "code": "NUMERIC_LIMIT"
+  },
+  {
+   "id": "RI-06",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
   }
  ],
  "curve": [
@@ -533,6 +565,48 @@
    "id": "R10b",
    "kind": "value",
    "bits": "0xbff0000000000000"
+  },
+  {
+   "id": "Z01",
+   "kind": "value",
+   "bits": "0x8000000000000000"
+  },
+  {
+   "id": "Z02",
+   "kind": "value",
+   "bits": "0x0000000000000000"
+  },
+  {
+   "id": "Z04",
+   "kind": "value",
+   "bits": "0x0000000000000000"
+  },
+  {
+   "id": "Z05",
+   "kind": "value",
+   "bits": "0x8000000000000000"
+  }
+ ],
+ "curveInvalid": [
+  {
+   "id": "NF01",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "NF02",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "NF05",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "NF08",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
   }
  ],
  "quant": [
@@ -677,243 +751,418 @@
    "code": "NUMERIC_LIMIT"
   }
  ],
- "times": [
+ "work": [
+  {
+   "id": "W-01",
+   "kind": "value",
+   "text": "1"
+  },
+  {
+   "id": "W-02",
+   "kind": "value",
+   "text": "0"
+  },
+  {
+   "id": "W-03",
+   "kind": "value",
+   "text": "1040000000"
+  },
+  {
+   "id": "W-04",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  }
+ ],
+ "actionRate": [
+  {
+   "id": "AR-01",
+   "kind": "value",
+   "text": "1500000"
+  },
+  {
+   "id": "AR-02",
+   "kind": "value",
+   "text": "2000000"
+  },
+  {
+   "id": "AR-03",
+   "kind": "value",
+   "text": "500000"
+  },
+  {
+   "id": "AR-04",
+   "kind": "value",
+   "text": "1"
+  },
+  {
+   "id": "AR-05",
+   "kind": "fault",
+   "code": "NUMERIC_LIMIT"
+  },
+  {
+   "id": "AR-06",
+   "kind": "fault",
+   "code": "NUMERIC_LIMIT"
+  },
+  {
+   "id": "AR-07",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "AR-08",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "AR-09",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "AR-10",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  }
+ ],
+ "completion": [
   {
    "id": "exact",
-   "candidate": 1,
-   "integration": {
-    "done": "1000000",
-    "completedAtMs": 1,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 1
   },
   {
    "id": "short",
-   "candidate": 2,
-   "integration": {
-    "done": "1000000",
-    "completedAtMs": null,
-    "reachedRequired": false
-   }
+   "kind": "value",
+   "value": 2
   },
   {
    "id": "ceil",
-   "candidate": 2,
-   "integration": {
-    "done": "1000001",
-    "completedAtMs": 2,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 2
   },
   {
    "id": "partialMs",
-   "candidate": 1,
-   "integration": {
-    "done": "1000000",
-    "completedAtMs": 1,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 1
   },
   {
    "id": "span",
-   "candidate": null,
-   "integration": {
-    "done": "9007199254740991",
-    "completedAtMs": null,
-    "reachedRequired": false
-   }
+   "kind": "value",
+   "value": null
   },
   {
    "id": "exactMax",
-   "candidate": 9007199254740991,
-   "integration": {
-    "done": "9007199254740991",
-    "completedAtMs": 9007199254740991,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 9007199254740991
   },
   {
    "id": "sumUnsafe",
-   "candidate": null,
-   "integration": {
-    "done": "9007199254740990",
-    "completedAtMs": null,
-    "reachedRequired": false
-   }
+   "kind": "value",
+   "value": null
   },
   {
    "id": "atMax",
-   "candidate": 9007199254740991,
-   "integration": {
-    "done": "1",
-    "completedAtMs": 9007199254740991,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 9007199254740991
   },
   {
    "id": "pastMax",
-   "candidate": null,
-   "integration": {
-    "done": "1",
-    "completedAtMs": null,
-    "reachedRequired": false
-   }
+   "kind": "value",
+   "value": null
   },
   {
    "id": "zeroRequired",
-   "candidate": 5,
-   "integration": {
-    "done": "0",
-    "completedAtMs": 5,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 5
   },
   {
    "id": "equal",
-   "candidate": 7,
-   "integration": {
-    "done": "5",
-    "completedAtMs": 7,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 7
   },
   {
    "id": "above",
-   "candidate": 7,
-   "integration": {
-    "done": "5",
-    "completedAtMs": 7,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 7
   },
   {
    "id": "stalled",
-   "candidate": null,
-   "integration": {
-    "done": "1",
-    "completedAtMs": null,
-    "reachedRequired": false
-   }
+   "kind": "value",
+   "value": null
   },
   {
    "id": "empty",
-   "candidate": 5,
-   "integration": {
-    "done": "1",
-    "completedAtMs": null,
-    "reachedRequired": false
-   }
+   "kind": "value",
+   "value": 5
   },
   {
    "id": "reverse",
-   "candidate": 3,
-   "integration": "INVALID_ARGUMENT"
+   "kind": "value",
+   "value": 3
   },
   {
    "id": "badDone",
-   "candidate": "INVALID_ARGUMENT",
-   "integration": "INVALID_ARGUMENT"
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
   },
   {
    "id": "badRequired",
-   "candidate": "INVALID_ARGUMENT",
-   "integration": "INVALID_ARGUMENT"
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
   },
   {
    "id": "badRate",
-   "candidate": "INVALID_ARGUMENT",
-   "integration": "INVALID_ARGUMENT"
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
   },
   {
    "id": "unsafeStart",
-   "candidate": "INVALID_ARGUMENT",
-   "integration": "INVALID_ARGUMENT"
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
   },
   {
    "id": "unsafeEnd",
-   "candidate": 1,
-   "integration": "INVALID_ARGUMENT"
+   "kind": "value",
+   "value": 1
   },
   {
    "id": "power53_-1",
-   "candidate": 6,
-   "integration": {
-    "done": "9007199254740991",
-    "completedAtMs": 6,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 6
   },
   {
    "id": "power53_0",
-   "candidate": 6,
-   "integration": {
-    "done": "9007199254740992",
-    "completedAtMs": 6,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 6
   },
   {
    "id": "power53_1",
-   "candidate": 7,
-   "integration": {
-    "done": "9007199254740993",
-    "completedAtMs": 7,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 7
   },
   {
    "id": "power63_-1",
-   "candidate": 6,
-   "integration": {
-    "done": "9223372036854775807",
-    "completedAtMs": 6,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 6
   },
   {
    "id": "power63_0",
-   "candidate": 6,
-   "integration": {
-    "done": "9223372036854775808",
-    "completedAtMs": 6,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 6
   },
   {
    "id": "power63_1",
-   "candidate": 7,
-   "integration": {
-    "done": "9223372036854775809",
-    "completedAtMs": 7,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 7
   },
   {
    "id": "power200_-1",
-   "candidate": 6,
-   "integration": {
-    "done": "1606938044258990275541962092341162602522202993782792835301375",
-    "completedAtMs": 6,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 6
   },
   {
    "id": "power200_0",
-   "candidate": 6,
-   "integration": {
-    "done": "1606938044258990275541962092341162602522202993782792835301376",
-    "completedAtMs": 6,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 6
   },
   {
    "id": "power200_1",
-   "candidate": 7,
-   "integration": {
-    "done": "1606938044258990275541962092341162602522202993782792835301377",
-    "completedAtMs": 7,
-    "reachedRequired": true
-   }
+   "kind": "value",
+   "value": 7
+  }
+ ],
+ "integrations": [
+  {
+   "id": "exact",
+   "kind": "value",
+   "done": "1000000",
+   "completedAtMs": 1,
+   "reachedRequired": true
+  },
+  {
+   "id": "short",
+   "kind": "value",
+   "done": "1000000",
+   "completedAtMs": null,
+   "reachedRequired": false
+  },
+  {
+   "id": "ceil",
+   "kind": "value",
+   "done": "1000001",
+   "completedAtMs": 2,
+   "reachedRequired": true
+  },
+  {
+   "id": "partialMs",
+   "kind": "value",
+   "done": "1000000",
+   "completedAtMs": 1,
+   "reachedRequired": true
+  },
+  {
+   "id": "span",
+   "kind": "value",
+   "done": "9007199254740991",
+   "completedAtMs": null,
+   "reachedRequired": false
+  },
+  {
+   "id": "exactMax",
+   "kind": "value",
+   "done": "9007199254740991",
+   "completedAtMs": 9007199254740991,
+   "reachedRequired": true
+  },
+  {
+   "id": "sumUnsafe",
+   "kind": "value",
+   "done": "9007199254740990",
+   "completedAtMs": null,
+   "reachedRequired": false
+  },
+  {
+   "id": "atMax",
+   "kind": "value",
+   "done": "1",
+   "completedAtMs": 9007199254740991,
+   "reachedRequired": true
+  },
+  {
+   "id": "pastMax",
+   "kind": "value",
+   "done": "1",
+   "completedAtMs": null,
+   "reachedRequired": false
+  },
+  {
+   "id": "zeroRequired",
+   "kind": "value",
+   "done": "0",
+   "completedAtMs": 5,
+   "reachedRequired": true
+  },
+  {
+   "id": "equal",
+   "kind": "value",
+   "done": "5",
+   "completedAtMs": 7,
+   "reachedRequired": true
+  },
+  {
+   "id": "above",
+   "kind": "value",
+   "done": "5",
+   "completedAtMs": 7,
+   "reachedRequired": true
+  },
+  {
+   "id": "stalled",
+   "kind": "value",
+   "done": "1",
+   "completedAtMs": null,
+   "reachedRequired": false
+  },
+  {
+   "id": "empty",
+   "kind": "value",
+   "done": "1",
+   "completedAtMs": null,
+   "reachedRequired": false
+  },
+  {
+   "id": "reverse",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "badDone",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "badRequired",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "badRate",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "unsafeStart",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "unsafeEnd",
+   "kind": "fault",
+   "code": "INVALID_ARGUMENT"
+  },
+  {
+   "id": "power53_-1",
+   "kind": "value",
+   "done": "9007199254740991",
+   "completedAtMs": 6,
+   "reachedRequired": true
+  },
+  {
+   "id": "power53_0",
+   "kind": "value",
+   "done": "9007199254740992",
+   "completedAtMs": 6,
+   "reachedRequired": true
+  },
+  {
+   "id": "power53_1",
+   "kind": "value",
+   "done": "9007199254740993",
+   "completedAtMs": 7,
+   "reachedRequired": true
+  },
+  {
+   "id": "power63_-1",
+   "kind": "value",
+   "done": "9223372036854775807",
+   "completedAtMs": 6,
+   "reachedRequired": true
+  },
+  {
+   "id": "power63_0",
+   "kind": "value",
+   "done": "9223372036854775808",
+   "completedAtMs": 6,
+   "reachedRequired": true
+  },
+  {
+   "id": "power63_1",
+   "kind": "value",
+   "done": "9223372036854775809",
+   "completedAtMs": 7,
+   "reachedRequired": true
+  },
+  {
+   "id": "power200_-1",
+   "kind": "value",
+   "done": "1606938044258990275541962092341162602522202993782792835301375",
+   "completedAtMs": 6,
+   "reachedRequired": true
+  },
+  {
+   "id": "power200_0",
+   "kind": "value",
+   "done": "1606938044258990275541962092341162602522202993782792835301376",
+   "completedAtMs": 6,
+   "reachedRequired": true
+  },
+  {
+   "id": "power200_1",
+   "kind": "value",
+   "done": "1606938044258990275541962092341162602522202993782792835301377",
+   "completedAtMs": 7,
+   "reachedRequired": true
   }
  ],
  "schedules": [
@@ -934,6 +1183,28 @@
   },
   {
    "id": "already",
+   "done": "10",
+   "first": 1
+  }
+ ],
+ "scheduleSlices": [
+  {
+   "id": "SL-01-switch",
+   "done": "16",
+   "first": 8
+  },
+  {
+   "id": "SL-02-flat",
+   "done": "340282366920938463463374607431768211477",
+   "first": 77
+  },
+  {
+   "id": "SL-03-never",
+   "done": "18133887294219437620592640",
+   "first": null
+  },
+  {
+   "id": "SL-04-already",
    "done": "10",
    "first": 1
   }
