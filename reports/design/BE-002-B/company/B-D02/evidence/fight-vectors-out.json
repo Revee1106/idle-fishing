@@ -1,0 +1,4334 @@
+[
+ {
+  "id": "V01",
+  "axis": "baseline",
+  "desc": "fixture as-is (carp passes physics)",
+  "expect": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 26000,
+  "bBoundMicro": "26000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V02",
+  "axis": "R2-N07 dead",
+  "desc": "heavy 500000 ms, eligibility NOT(ALL)",
+  "expect": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 26000,
+  "bBoundMicro": "26000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V03",
+  "axis": "R2-N07 live",
+  "desc": "heavy 500000 ms, eligibility ALL",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 506000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "200000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "200000000000",
+      "nodeMs": "200000"
+     }
+    ],
+    "boundMicro": "200000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "200000000000",
+     "kind": "COMPLETE",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "200000000000",
+      "nodeMs": "200000"
+     }
+    ],
+    "boundMicro": "200000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "200000000000",
+     "kind": "COMPLETE",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V04",
+  "axis": "R2-N07 overloaded",
+  "desc": "heavy 500000 ms, sustainN 10000 (SUSTAIN fails at every gram)",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "100000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "100000000000",
+      "nodeMs": "100000"
+     }
+    ],
+    "boundMicro": "100000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "100000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "100000000000",
+      "nodeMs": "100000"
+     }
+    ],
+    "boundMicro": "100000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "100000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V05",
+  "axis": "SUSTAIN node == maxActiveMs",
+  "desc": "overloaded, fightBaseMs 114000 -> total 120000, node 60000 (equality legal)",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 120000,
+  "bBoundMicro": "60000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 114000,
+      "totalMicro": "120000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 114000,
+      "totalMicro": "119454545455",
+      "nodeMicro": "59727272727",
+      "nodeMs": "59727.272727"
+     }
+    ],
+    "boundMicro": "59727272727",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "59727272727",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V06",
+  "axis": "SUSTAIN node > maxActiveMs",
+  "desc": "overloaded, fightBaseMs 114001 -> node 60000.5",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 120001,
+  "bBoundMicro": "60000500000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 114001,
+      "totalMicro": "120001000000",
+      "nodeMicro": "60000500000",
+      "nodeMs": "60000.5"
+     }
+    ],
+    "boundMicro": "60000500000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "60000500000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 114001,
+      "totalMicro": "119455545455",
+      "nodeMicro": "59727772727",
+      "nodeMs": "59727.772727"
+     }
+    ],
+    "boundMicro": "59727772727",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "59727772727",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V07",
+  "axis": "BURST-only fail, equality",
+  "desc": "Fs 90, Fpeak 105 > 100; fightBaseMs 69000 -> total 75000, node 60000",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 75000,
+  "bBoundMicro": "60000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 69000,
+      "totalMicro": "75000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 69000,
+      "totalMicro": "74454545455",
+      "nodeMicro": "59563636364",
+      "nodeMs": "59563.636364"
+     }
+    ],
+    "boundMicro": "59563636364",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "59563636364",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V08",
+  "axis": "BURST-only fail, over",
+  "desc": "same with fightBaseMs 69001 -> node 60000.8",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 75001,
+  "bBoundMicro": "60000800000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 69001,
+      "totalMicro": "75001000000",
+      "nodeMicro": "60000800000",
+      "nodeMs": "60000.8"
+     }
+    ],
+    "boundMicro": "60000800000",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "60000800000",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 69001,
+      "totalMicro": "74455545455",
+      "nodeMicro": "59564436364",
+      "nodeMs": "59564.436364"
+     }
+    ],
+    "boundMicro": "59564436364",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "59564436364",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V09",
+  "axis": "tie load == cap passes",
+  "desc": "Fs = Fpeak = 100 = cap -> COMPLETE 106000",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 106000,
+  "aMaxFightBaseMs": 106000,
+  "bBoundMicro": "106000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 100000,
+      "totalMicro": "106000000000",
+      "nodeMicro": "106000000000",
+      "nodeMs": "106000"
+     }
+    ],
+    "boundMicro": "106000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "106000000000",
+     "kind": "COMPLETE",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 100000,
+      "totalMicro": "105454545455",
+      "nodeMicro": "105454545455",
+      "nodeMs": "105454.545455"
+     }
+    ],
+    "boundMicro": "105454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "105454545455",
+     "kind": "COMPLETE",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V10",
+  "axis": "just over cap",
+  "desc": "Fs = 100.5 > cap -> SUSTAIN node 53000",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 106000,
+  "bBoundMicro": "53000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 100000,
+      "totalMicro": "106000000000",
+      "nodeMicro": "53000000000",
+      "nodeMs": "53000"
+     }
+    ],
+    "boundMicro": "53000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "53000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 100000,
+      "totalMicro": "105454545455",
+      "nodeMicro": "52727272727",
+      "nodeMs": "52727.272727"
+     }
+    ],
+    "boundMicro": "52727272727",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "52727272727",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V11",
+  "axis": "ROD binding / ROD tie",
+  "desc": "line capacity 200; Fs 150: rod.basic(100) SUSTAIN fails, rod.special(150) tie passes",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 505454.54545454547,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "200000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "ROD",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "ROD",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "100000000000",
+      "nodeMs": "100000"
+     }
+    ],
+    "boundMicro": "100000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "100000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 150,
+    "binding": "ROD",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 150,
+    "binding": "ROD",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "200000000000",
+      "nodeMs": "200000"
+     }
+    ],
+    "boundMicro": "200000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "200000000000",
+     "kind": "COMPLETE",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V12",
+  "axis": "weight-dependent classes, all at limit",
+  "desc": "Fs 0.6w, Fpeak 0.8w: COMPLETE[50,125] BURST[126,166] SUSTAIN[167,199], each class node == 60000",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": false
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 120000,
+  "aMaxFightBaseMs": 120000,
+  "bBoundMicro": "60000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54000,
+      "totalMicro": "60000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 69000,
+      "totalMicro": "75000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 114000,
+      "totalMicro": "120000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "COMPLETE",
+     "argW": 125
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54000,
+      "totalMicro": "59454545455",
+      "nodeMicro": "59454545455",
+      "nodeMs": "59454.545455"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 69000,
+      "totalMicro": "74454545455",
+      "nodeMicro": "59563636364",
+      "nodeMs": "59563.636364"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 114000,
+      "totalMicro": "119454545455",
+      "nodeMicro": "59727272727",
+      "nodeMs": "59727.272727"
+     }
+    ],
+    "boundMicro": "59727272727",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "59727272727",
+     "kind": "SUSTAIN",
+     "argW": 167
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V13",
+  "axis": "weight-dependent classes, BURST over",
+  "desc": "V12 with x=126 raised to 69001 (BURST class min-weight endpoint)",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 120000,
+  "aMaxFightBaseMs": 120000,
+  "bBoundMicro": "60000800000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54000,
+      "totalMicro": "60000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 69001,
+      "totalMicro": "75001000000",
+      "nodeMicro": "60000800000",
+      "nodeMs": "60000.8"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 114000,
+      "totalMicro": "120000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000800000",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "60000800000",
+     "kind": "BURST",
+     "argW": 126
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54000,
+      "totalMicro": "59454545455",
+      "nodeMicro": "59454545455",
+      "nodeMs": "59454.545455"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 69001,
+      "totalMicro": "74455545455",
+      "nodeMicro": "59564436364",
+      "nodeMs": "59564.436364"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 114000,
+      "totalMicro": "119454545455",
+      "nodeMicro": "59727272727",
+      "nodeMs": "59727.272727"
+     }
+    ],
+    "boundMicro": "59727272727",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "59727272727",
+     "kind": "SUSTAIN",
+     "argW": 167
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V14",
+  "axis": "interior peak",
+  "desc": "COMPLETE class [50,125] peak at x=100 y=54000, other classes low",
+  "expect": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 60000,
+  "aMaxFightBaseMs": 60000,
+  "bBoundMicro": "60000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54000,
+      "totalMicro": "60000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 0,
+      "totalMicro": "6000000000",
+      "nodeMicro": "4800000000",
+      "nodeMs": "4800"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 0,
+      "totalMicro": "6000000000",
+      "nodeMicro": "3000000000",
+      "nodeMs": "3000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "COMPLETE",
+     "argW": 100
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54000,
+      "totalMicro": "59454545455",
+      "nodeMicro": "59454545455",
+      "nodeMs": "59454.545455"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 0,
+      "totalMicro": "5454545455",
+      "nodeMicro": "4363636364",
+      "nodeMs": "4363.636364"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 0,
+      "totalMicro": "5454545455",
+      "nodeMicro": "2727272727",
+      "nodeMs": "2727.272727"
+     }
+    ],
+    "boundMicro": "59454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "59454545455",
+     "kind": "COMPLETE",
+     "argW": 100
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V15",
+  "axis": "interior peak over",
+  "desc": "V14 with peak 54001",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 60001,
+  "aMaxFightBaseMs": 60001,
+  "bBoundMicro": "60001000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54001,
+      "totalMicro": "60001000000",
+      "nodeMicro": "60001000000",
+      "nodeMs": "60001"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 0,
+      "totalMicro": "6000000000",
+      "nodeMicro": "4800000000",
+      "nodeMs": "4800"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 0,
+      "totalMicro": "6000000000",
+      "nodeMicro": "3000000000",
+      "nodeMs": "3000"
+     }
+    ],
+    "boundMicro": "60001000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "60001000000",
+     "kind": "COMPLETE",
+     "argW": 100
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 126,
+    "wS": 167,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       125
+      ],
+      "extraMs": 54001,
+      "totalMicro": "59455545455",
+      "nodeMicro": "59455545455",
+      "nodeMs": "59455.545455"
+     },
+     {
+      "kind": "BURST",
+      "w": [
+       126,
+       166
+      ],
+      "extraMs": 0,
+      "totalMicro": "5454545455",
+      "nodeMicro": "4363636364",
+      "nodeMs": "4363.636364"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       167,
+       199
+      ],
+      "extraMs": 0,
+      "totalMicro": "5454545455",
+      "nodeMicro": "2727272727",
+      "nodeMs": "2727.272727"
+     }
+    ],
+    "boundMicro": "59455545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "59455545455",
+     "kind": "COMPLETE",
+     "argW": 100
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V16",
+  "axis": "maxWorkMs clamp",
+  "desc": "overloaded 500000 ms, maxWorkMs 120000 -> total 120000, node 60000",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "60000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "120000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "120000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V17",
+  "axis": "progress 0",
+  "desc": "sustainProgress 0, overloaded -> node 0 (terminates at 0 ms)",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "26000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "0",
+      "nodeMs": "0"
+     }
+    ],
+    "boundMicro": "0",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "0",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "0",
+      "nodeMs": "0"
+     }
+    ],
+    "boundMicro": "0",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "0",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V18",
+  "axis": "progress 1",
+  "desc": "sustainProgress = burstProgress = 1, overloaded -> node = totalWork",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "200000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "200000000000",
+      "nodeMs": "200000"
+     }
+    ],
+    "boundMicro": "200000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "200000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "200000000000",
+      "nodeMs": "200000"
+     }
+    ],
+    "boundMicro": "200000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "200000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V19",
+  "axis": "progress quantization",
+  "desc": "sustainProgress 1/3 (q=333333), total 180000.18 ms: quantized node <= 60000, exact 1/3 would exceed",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 180000.18,
+  "bBoundMicro": "59999999999",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 174000.18,
+      "totalMicro": "180000180000",
+      "nodeMicro": "59999999999",
+      "nodeMs": "59999.999999"
+     }
+    ],
+    "boundMicro": "59999999999",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "59999999999",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 174000.18,
+      "totalMicro": "179454725455",
+      "nodeMicro": "59818182000",
+      "nodeMs": "59818.182"
+     }
+    ],
+    "boundMicro": "59818182000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "59818182000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V20",
+  "axis": "M06-03 ROD_PHYSICAL",
+  "desc": "rod.basic cap 75, line 100, Fs 80: basic SUSTAIN fails (ROD), special passes",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 505454.54545454547,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "200000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 75,
+    "binding": "ROD",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 75,
+    "binding": "ROD",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "100000000000",
+      "nodeMs": "100000"
+     }
+    ],
+    "boundMicro": "100000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "100000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "200000000000",
+      "nodeMs": "200000"
+     }
+    ],
+    "boundMicro": "200000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "200000000000",
+     "kind": "COMPLETE",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V21",
+  "axis": "M06-04 LINE tie priority",
+  "desc": "rod.basic = line = 80, Fpeak 85 -> BURST fails, binding LINE; fightBaseMs 69000",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 75000,
+  "bBoundMicro": "60000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 80,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 80,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 69000,
+      "totalMicro": "75000000000",
+      "nodeMicro": "60000000000",
+      "nodeMs": "60000"
+     }
+    ],
+    "boundMicro": "60000000000",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "60000000000",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 80,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 80,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 69000,
+      "totalMicro": "74454545455",
+      "nodeMicro": "59563636364",
+      "nodeMs": "59563.636364"
+     }
+    ],
+    "boundMicro": "59563636364",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "59563636364",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V22",
+  "axis": "M06-07 extraWork 0, burst fails",
+  "desc": "BURST-only heavy with fightBaseMs 0 -> node = floor(basic*0.8) > 0",
+  "expect": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 26000,
+  "bBoundMicro": "26000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 0,
+      "totalMicro": "6000000000",
+      "nodeMicro": "4800000000",
+      "nodeMs": "4800"
+     }
+    ],
+    "boundMicro": "4800000000",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "4800000000",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 22,
+    "classes": [
+     {
+      "kind": "BURST",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 0,
+      "totalMicro": "5454545455",
+      "nodeMicro": "4363636364",
+      "nodeMs": "4363.636364"
+     }
+    ],
+    "boundMicro": "4363636364",
+    "boundKind": "BURST",
+    "brute": {
+     "boundMicro": "4363636364",
+     "kind": "BURST",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V23",
+  "axis": "TEMP_POPULATION live",
+  "desc": "overloaded heavy only via event.env TEMP_POPULATION",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "100000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "100000000000",
+      "nodeMs": "100000"
+     }
+    ],
+    "boundMicro": "100000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "100000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "100000000000",
+      "nodeMs": "100000"
+     }
+    ],
+    "boundMicro": "100000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "100000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V24",
+  "axis": "TEMP_POPULATION dead",
+  "desc": "same with eligibility NOT(ALL)",
+  "expect": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 26000,
+  "bBoundMicro": "26000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V25",
+  "axis": "non-finite load",
+  "desc": "sustainExponent 2000: COMPLETE[50,100] SUSTAIN[101,w) NONFINITE[w,199]; y 60000 above 100 g",
+  "expect": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": true,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_STAGE_WORK@/config/timing/fight"
+  ],
+  "curMaxFightBaseMs": 66000,
+  "aMaxFightBaseMs": 66000,
+  "bBoundMicro": "66000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 101,
+    "wS": 101,
+    "wInf": 143,
+    "loadEvals": 19,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       100
+      ],
+      "extraMs": 0,
+      "totalMicro": "6000000000",
+      "nodeMicro": "6000000000",
+      "nodeMs": "6000"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       101,
+       142
+      ],
+      "extraMs": 60000,
+      "totalMicro": "66000000000",
+      "nodeMicro": "33000000000",
+      "nodeMs": "33000"
+     },
+     {
+      "kind": "NONFINITE",
+      "w": [
+       143,
+       199
+      ],
+      "extraMs": 60000,
+      "totalMicro": "66000000000",
+      "nodeMicro": "66000000000",
+      "nodeMs": "66000"
+     }
+    ],
+    "boundMicro": "66000000000",
+    "boundKind": "NONFINITE",
+    "brute": {
+     "boundMicro": "66000000000",
+     "kind": "NONFINITE",
+     "argW": 143
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 101,
+    "wS": 101,
+    "wInf": 143,
+    "loadEvals": 19,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       100
+      ],
+      "extraMs": 0,
+      "totalMicro": "5454545455",
+      "nodeMicro": "5454545455",
+      "nodeMs": "5454.545455"
+     },
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       101,
+       142
+      ],
+      "extraMs": 60000,
+      "totalMicro": "65454545455",
+      "nodeMicro": "32727272727",
+      "nodeMs": "32727.272727"
+     },
+     {
+      "kind": "NONFINITE",
+      "w": [
+       143,
+       199
+      ],
+      "extraMs": 60000,
+      "totalMicro": "65454545455",
+      "nodeMicro": "65454545455",
+      "nodeMs": "65454.545455"
+     }
+    ],
+    "boundMicro": "65454545455",
+    "boundKind": "NONFINITE",
+    "brute": {
+     "boundMicro": "65454545455",
+     "kind": "NONFINITE",
+     "argW": 143
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V26",
+  "axis": "node order invalid",
+  "desc": "sustainProgress 0.9 > burstProgress 0.8 (NODE_ORDER), overloaded",
+  "expect": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "got": {
+   "cur": false,
+   "A": true,
+   "B": true
+  },
+  "errors": [
+   "CFG04_NODE_ORDER@/config/capture/sustainProgress"
+  ],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 506000,
+  "bBoundMicro": "160000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "160000000000",
+      "nodeMs": "160000"
+     }
+    ],
+    "boundMicro": "160000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "160000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.heavy",
+    "curFilterPass": false,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 50,
+    "wS": 50,
+    "wInf": 200,
+    "loadEvals": 15,
+    "classes": [
+     {
+      "kind": "SUSTAIN",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 500000,
+      "totalMicro": "200000000000",
+      "nodeMicro": "160000000000",
+      "nodeMs": "160000"
+     }
+    ],
+    "boundMicro": "160000000000",
+    "boundKind": "SUSTAIN",
+    "brute": {
+     "boundMicro": "160000000000",
+     "kind": "SUSTAIN",
+     "argW": 50
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ },
+ {
+  "id": "V27",
+  "axis": "unreachable position",
+  "desc": "overloaded heavy on a position at distance 20 (beyond every rod)",
+  "expect": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "got": {
+   "cur": false,
+   "A": false,
+   "B": false
+  },
+  "errors": [],
+  "curMaxFightBaseMs": 26000,
+  "aMaxFightBaseMs": 26000,
+  "bBoundMicro": "26000000000",
+  "maxActiveMicro": "60000000000",
+  "paths": [
+   {
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 6000,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "26000000000",
+      "nodeMicro": "26000000000",
+      "nodeMs": "26000"
+     }
+    ],
+    "boundMicro": "26000000000",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "26000000000",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   },
+   {
+    "rodId": "rod.special",
+    "lineId": "line.basic",
+    "positionId": "position.pond.shore",
+    "speciesId": "species.carp",
+    "curFilterPass": true,
+    "basicMs": 5454.545454545454,
+    "cap": 100,
+    "binding": "LINE",
+    "wB": 200,
+    "wS": 200,
+    "wInf": 200,
+    "loadEvals": 21,
+    "classes": [
+     {
+      "kind": "COMPLETE",
+      "w": [
+       50,
+       199
+      ],
+      "extraMs": 20000,
+      "totalMicro": "25454545455",
+      "nodeMicro": "25454545455",
+      "nodeMs": "25454.545455"
+     }
+    ],
+    "boundMicro": "25454545455",
+    "boundKind": "COMPLETE",
+    "brute": {
+     "boundMicro": "25454545455",
+     "kind": "COMPLETE",
+     "argW": 199
+    },
+    "binaryEqBrute": true
+   }
+  ]
+ }
+]

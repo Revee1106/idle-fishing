@@ -1,0 +1,4 @@
+# env: node v24.20.0, Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz, Windows_NT 10.0.19045
+fixture: paths=2 loadEvals=42 (max/path 21) | current 9.9 us | A 17.5 us | B 39.4 us | values cur=26000 A=26000 Bmicro=26000000000
+scaled 200 species x 10 rods x 10 lines x 20 positions, weight 50..199: paths=26532 loadEvals=551097 (max/path 23) | current 27513.6 us | A 15390.7 us | B 219907.8 us | values cur=29431.12423743285 A=29431.12423743285 Bmicro=28235624237
+scaled 200 species x 10 rods x 10 lines x 20 positions, weight 50..1e6: paths=26532 loadEvals=1235103 (max/path 56) | current 25671.2 us | A 26314.7 us | B 274296.3 us | values cur=29431.12423743285 A=29431.12423743285 Bmicro=26000000000

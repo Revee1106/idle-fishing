@@ -1,0 +1,83 @@
+# B-D02 fight work bound: current vs A vs B (true = CFG04_STAGE_WORK@/config/timing/fight)
+V01 [baseline] cur=false A=false B=false | curMs=26000 AMs=26000 Bms=26000 | errors=-
+   rod.basic species.carp: filter=true cap=100(LINE) basic=6000 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 26000 ms; COMPLETE[50,199] extra=20000 total=26000 node=26000
+   rod.special species.carp: filter=true cap=100(LINE) basic=5454.545454545454 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 25454.545455 ms; COMPLETE[50,199] extra=20000 total=25454.545455 node=25454.545455
+V02 [R2-N07 dead] cur=false A=false B=false | curMs=26000 AMs=26000 Bms=26000 | errors=-
+V03 [R2-N07 live] cur=true A=true B=true | curMs=506000 AMs=506000 Bms=200000 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 200000 ms; COMPLETE[50,199] extra=500000 total=200000 node=200000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 200000 ms; COMPLETE[50,199] extra=500000 total=200000 node=200000
+V04 [R2-N07 overloaded] cur=false A=true B=true | curMs=26000 AMs=506000 Bms=100000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 100000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=100000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 100000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=100000
+V05 [SUSTAIN node == maxActiveMs] cur=false A=true B=false | curMs=26000 AMs=120000 Bms=60000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 60000 ms; SUSTAIN[50,199] extra=114000 total=120000 node=60000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 59727.272727 ms; SUSTAIN[50,199] extra=114000 total=119454.545455 node=59727.272727
+V06 [SUSTAIN node > maxActiveMs] cur=false A=true B=true | curMs=26000 AMs=120001 Bms=60000.5 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 60000.5 ms; SUSTAIN[50,199] extra=114001 total=120001 node=60000.5
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 59727.772727 ms; SUSTAIN[50,199] extra=114001 total=119455.545455 node=59727.772727
+V07 [BURST-only fail, equality] cur=false A=true B=false | curMs=26000 AMs=75000 Bms=60000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=200 wInf=200 evals=22 -> BURST 60000 ms; BURST[50,199] extra=69000 total=75000 node=60000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=200 wInf=200 evals=22 -> BURST 59563.636364 ms; BURST[50,199] extra=69000 total=74454.545455 node=59563.636364
+V08 [BURST-only fail, over] cur=false A=true B=true | curMs=26000 AMs=75001 Bms=60000.8 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=200 wInf=200 evals=22 -> BURST 60000.8 ms; BURST[50,199] extra=69001 total=75001 node=60000.8
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=200 wInf=200 evals=22 -> BURST 59564.436364 ms; BURST[50,199] extra=69001 total=74455.545455 node=59564.436364
+V09 [tie load == cap passes] cur=true A=true B=true | curMs=106000 AMs=106000 Bms=106000 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 106000 ms; COMPLETE[50,199] extra=100000 total=106000 node=106000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 105454.545455 ms; COMPLETE[50,199] extra=100000 total=105454.545455 node=105454.545455
+V10 [just over cap] cur=false A=true B=false | curMs=26000 AMs=106000 Bms=53000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 53000 ms; SUSTAIN[50,199] extra=100000 total=106000 node=53000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 52727.272727 ms; SUSTAIN[50,199] extra=100000 total=105454.545455 node=52727.272727
+V11 [ROD binding / ROD tie] cur=true A=true B=true | curMs=505454.54545454547 AMs=506000 Bms=200000 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=false cap=100(ROD) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 100000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=100000
+   rod.special species.heavy: filter=true cap=150(ROD) basic=5454.545454545454 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 200000 ms; COMPLETE[50,199] extra=500000 total=200000 node=200000
+V12 [weight-dependent classes, all at limit] cur=true A=true B=false | curMs=120000 AMs=120000 Bms=60000 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=126 wS=167 wInf=200 evals=21 -> COMPLETE 60000 ms; COMPLETE[50,125] extra=54000 total=60000 node=60000 | BURST[126,166] extra=69000 total=75000 node=60000 | SUSTAIN[167,199] extra=114000 total=120000 node=60000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=126 wS=167 wInf=200 evals=21 -> SUSTAIN 59727.272727 ms; COMPLETE[50,125] extra=54000 total=59454.545455 node=59454.545455 | BURST[126,166] extra=69000 total=74454.545455 node=59563.636364 | SUSTAIN[167,199] extra=114000 total=119454.545455 node=59727.272727
+V13 [weight-dependent classes, BURST over] cur=true A=true B=true | curMs=120000 AMs=120000 Bms=60000.8 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=126 wS=167 wInf=200 evals=21 -> BURST 60000.8 ms; COMPLETE[50,125] extra=54000 total=60000 node=60000 | BURST[126,166] extra=69001 total=75001 node=60000.8 | SUSTAIN[167,199] extra=114000 total=120000 node=60000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=126 wS=167 wInf=200 evals=21 -> SUSTAIN 59727.272727 ms; COMPLETE[50,125] extra=54000 total=59454.545455 node=59454.545455 | BURST[126,166] extra=69001 total=74455.545455 node=59564.436364 | SUSTAIN[167,199] extra=114000 total=119454.545455 node=59727.272727
+V14 [interior peak] cur=false A=false B=false | curMs=60000 AMs=60000 Bms=60000 | errors=-
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=126 wS=167 wInf=200 evals=21 -> COMPLETE 60000 ms; COMPLETE[50,125] extra=54000 total=60000 node=60000 | BURST[126,166] extra=0 total=6000 node=4800 | SUSTAIN[167,199] extra=0 total=6000 node=3000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=126 wS=167 wInf=200 evals=21 -> COMPLETE 59454.545455 ms; COMPLETE[50,125] extra=54000 total=59454.545455 node=59454.545455 | BURST[126,166] extra=0 total=5454.545455 node=4363.636364 | SUSTAIN[167,199] extra=0 total=5454.545455 node=2727.272727
+V15 [interior peak over] cur=true A=true B=true | curMs=60001 AMs=60001 Bms=60001 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=126 wS=167 wInf=200 evals=21 -> COMPLETE 60001 ms; COMPLETE[50,125] extra=54001 total=60001 node=60001 | BURST[126,166] extra=0 total=6000 node=4800 | SUSTAIN[167,199] extra=0 total=6000 node=3000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=126 wS=167 wInf=200 evals=21 -> COMPLETE 59455.545455 ms; COMPLETE[50,125] extra=54001 total=59455.545455 node=59455.545455 | BURST[126,166] extra=0 total=5454.545455 node=4363.636364 | SUSTAIN[167,199] extra=0 total=5454.545455 node=2727.272727
+V16 [maxWorkMs clamp] cur=false A=true B=false | curMs=26000 AMs=506000 Bms=60000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 60000 ms; SUSTAIN[50,199] extra=500000 total=120000 node=60000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 60000 ms; SUSTAIN[50,199] extra=500000 total=120000 node=60000
+V17 [progress 0] cur=false A=true B=false | curMs=26000 AMs=506000 Bms=26000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 0 ms; SUSTAIN[50,199] extra=500000 total=200000 node=0
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 0 ms; SUSTAIN[50,199] extra=500000 total=200000 node=0
+V18 [progress 1] cur=false A=true B=true | curMs=26000 AMs=506000 Bms=200000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 200000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=200000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 200000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=200000
+V19 [progress quantization] cur=false A=true B=false | curMs=26000 AMs=180000.18 Bms=59999.999999 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 59999.999999 ms; SUSTAIN[50,199] extra=174000.18 total=180000.18 node=59999.999999
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 59818.182 ms; SUSTAIN[50,199] extra=174000.18 total=179454.725455 node=59818.182
+V20 [M06-03 ROD_PHYSICAL] cur=true A=true B=true | curMs=505454.54545454547 AMs=506000 Bms=200000 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=false cap=75(ROD) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 100000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=100000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=200 wS=200 wInf=200 evals=21 -> COMPLETE 200000 ms; COMPLETE[50,199] extra=500000 total=200000 node=200000
+V21 [M06-04 LINE tie priority] cur=false A=true B=false | curMs=26000 AMs=75000 Bms=60000 | errors=-
+   rod.basic species.heavy: filter=false cap=80(LINE) basic=6000 wB=50 wS=200 wInf=200 evals=22 -> BURST 60000 ms; BURST[50,199] extra=69000 total=75000 node=60000
+   rod.special species.heavy: filter=false cap=80(LINE) basic=5454.545454545454 wB=50 wS=200 wInf=200 evals=22 -> BURST 59563.636364 ms; BURST[50,199] extra=69000 total=74454.545455 node=59563.636364
+V22 [M06-07 extraWork 0, burst fails] cur=false A=false B=false | curMs=26000 AMs=26000 Bms=26000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=200 wInf=200 evals=22 -> BURST 4800 ms; BURST[50,199] extra=0 total=6000 node=4800
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=200 wInf=200 evals=22 -> BURST 4363.636364 ms; BURST[50,199] extra=0 total=5454.545455 node=4363.636364
+V23 [TEMP_POPULATION live] cur=false A=true B=true | curMs=26000 AMs=506000 Bms=100000 | errors=-
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 100000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=100000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 100000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=100000
+V24 [TEMP_POPULATION dead] cur=false A=false B=false | curMs=26000 AMs=26000 Bms=26000 | errors=-
+V25 [non-finite load] cur=true A=true B=true | curMs=66000 AMs=66000 Bms=66000 | errors=CFG04_STAGE_WORK@/config/timing/fight
+   rod.basic species.heavy: filter=true cap=100(LINE) basic=6000 wB=101 wS=101 wInf=143 evals=19 -> NONFINITE 66000 ms; COMPLETE[50,100] extra=0 total=6000 node=6000 | SUSTAIN[101,142] extra=60000 total=66000 node=33000 | NONFINITE[143,199] extra=60000 total=66000 node=66000
+   rod.special species.heavy: filter=true cap=100(LINE) basic=5454.545454545454 wB=101 wS=101 wInf=143 evals=19 -> NONFINITE 65454.545455 ms; COMPLETE[50,100] extra=0 total=5454.545455 node=5454.545455 | SUSTAIN[101,142] extra=60000 total=65454.545455 node=32727.272727 | NONFINITE[143,199] extra=60000 total=65454.545455 node=65454.545455
+V26 [node order invalid] cur=false A=true B=true | curMs=26000 AMs=506000 Bms=160000 | errors=CFG04_NODE_ORDER@/config/capture/sustainProgress
+   rod.basic species.heavy: filter=false cap=100(LINE) basic=6000 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 160000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=160000
+   rod.special species.heavy: filter=false cap=100(LINE) basic=5454.545454545454 wB=50 wS=50 wInf=200 evals=15 -> SUSTAIN 160000 ms; SUSTAIN[50,199] extra=500000 total=200000 node=160000
+V27 [unreachable position] cur=false A=false B=false | curMs=26000 AMs=26000 Bms=26000 | errors=-
+# compare with independent reference (100 paths, {"paths":100,"floatPowUses":0,"python":"3.14.3"})
+  note V19 rod.basic species.heavy: exact-progress bound 60000059999 vs quantized 59999999999
+  note V19 rod.special species.heavy: exact-progress bound 59818241818 vs quantized 59818182000
+  DIFF V25 rod.basic species.heavy: proto 66000000000 NONFINITE vs ref 33000000000 SUSTAIN (argW 101)
+  DIFF V25 rod.special species.heavy: proto 65454545455 NONFINITE vs ref 32727272727 SUSTAIN (argW 101)
+reference: equal=98 diff=2
+failures=0 findings=1

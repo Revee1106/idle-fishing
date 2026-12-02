@@ -1,0 +1,38 @@
+[
+ {
+  "name": "fixture",
+  "paths": 2,
+  "loadEvals": 42,
+  "perPathMaxEvals": 21,
+  "currentUs": 9.85418801734332,
+  "aUs": 17.458170391061454,
+  "bUs": 39.443531422561136,
+  "current": 26000,
+  "a": 26000,
+  "bMicro": "26000000000"
+ },
+ {
+  "name": "scaled 200 species x 10 rods x 10 lines x 20 positions, weight 50..199",
+  "paths": 26532,
+  "loadEvals": 551097,
+  "perPathMaxEvals": 23,
+  "currentUs": 27513.554545454543,
+  "aUs": 15390.689999999999,
+  "bUs": 219907.8,
+  "current": 29431.12423743285,
+  "a": 29431.12423743285,
+  "bMicro": "28235624237"
+ },
+ {
+  "name": "scaled 200 species x 10 rods x 10 lines x 20 positions, weight 50..1e6",
+  "paths": 26532,
+  "loadEvals": 1235103,
+  "perPathMaxEvals": 56,
+  "currentUs": 25671.208333333332,
+  "aUs": 26314.691666666666,
+  "bUs": 274296.25,
+  "current": 29431.12423743285,
+  "a": 29431.12423743285,
+  "bMicro": "26000000000"
+ }
+]

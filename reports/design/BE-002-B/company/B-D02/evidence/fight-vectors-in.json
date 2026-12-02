@@ -1,0 +1,4414 @@
+[
+ {
+  "vector": "V01",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 60000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V01",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 60000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V02",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V02",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V03",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V03",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V03",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V03",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V04",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V04",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V04",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V04",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V05",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V05",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 114000
+     },
+     {
+      "x": 199,
+      "y": 114000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V05",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V05",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 114000
+     },
+     {
+      "x": 199,
+      "y": 114000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V06",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V06",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 114001
+     },
+     {
+      "x": 199,
+      "y": 114001
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V06",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V06",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 114001
+     },
+     {
+      "x": 199,
+      "y": 114001
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V07",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V07",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 90,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 69000
+     },
+     {
+      "x": 199,
+      "y": 69000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V07",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V07",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 90,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 69000
+     },
+     {
+      "x": 199,
+      "y": 69000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V08",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V08",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 90,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 69001
+     },
+     {
+      "x": 199,
+      "y": 69001
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V08",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V08",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 90,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 69001
+     },
+     {
+      "x": 199,
+      "y": 69001
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V09",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V09",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 100,
+    "burstExtraN": 0,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 100000
+     },
+     {
+      "x": 199,
+      "y": 100000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V09",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V09",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 100,
+    "burstExtraN": 0,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 100000
+     },
+     {
+      "x": 199,
+      "y": 100000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V10",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V10",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 100.5,
+    "burstExtraN": 0,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 100000
+     },
+     {
+      "x": 199,
+      "y": 100000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V10",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V10",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 100.5,
+    "burstExtraN": 0,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 100000
+     },
+     {
+      "x": 199,
+      "y": 100000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V11",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 200,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V11",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 200,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 150,
+    "burstExtraN": 0,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V11",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 200,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V11",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 200,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 150,
+    "burstExtraN": 0,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V12",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V12",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 125,
+      "y": 54000
+     },
+     {
+      "x": 126,
+      "y": 69000
+     },
+     {
+      "x": 166,
+      "y": 69000
+     },
+     {
+      "x": 167,
+      "y": 114000
+     },
+     {
+      "x": 199,
+      "y": 114000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V12",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V12",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 125,
+      "y": 54000
+     },
+     {
+      "x": 126,
+      "y": 69000
+     },
+     {
+      "x": 166,
+      "y": 69000
+     },
+     {
+      "x": 167,
+      "y": 114000
+     },
+     {
+      "x": 199,
+      "y": 114000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V13",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V13",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 125,
+      "y": 54000
+     },
+     {
+      "x": 126,
+      "y": 69001
+     },
+     {
+      "x": 166,
+      "y": 69000
+     },
+     {
+      "x": 167,
+      "y": 114000
+     },
+     {
+      "x": 199,
+      "y": 114000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V13",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V13",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 125,
+      "y": 54000
+     },
+     {
+      "x": 126,
+      "y": 69001
+     },
+     {
+      "x": 166,
+      "y": 69000
+     },
+     {
+      "x": 167,
+      "y": 114000
+     },
+     {
+      "x": 199,
+      "y": 114000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V14",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V14",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 100,
+      "y": 54000
+     },
+     {
+      "x": 125,
+      "y": 0
+     },
+     {
+      "x": 199,
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V14",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V14",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 100,
+      "y": 54000
+     },
+     {
+      "x": 125,
+      "y": 0
+     },
+     {
+      "x": 199,
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V15",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V15",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 100,
+      "y": 54001
+     },
+     {
+      "x": 125,
+      "y": 0
+     },
+     {
+      "x": 199,
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V15",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V15",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 60,
+    "burstExtraN": 40,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 100,
+      "y": 54001
+     },
+     {
+      "x": 125,
+      "y": 0
+     },
+     {
+      "x": 199,
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V16",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 120000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V16",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 120000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V16",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 120000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V16",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 120000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V17",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V17",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V17",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V17",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V18",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 1,
+   "burstProgress": 1,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V18",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 1,
+   "burstProgress": 1,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V18",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 1,
+   "burstProgress": 1,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V18",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 1,
+   "burstProgress": 1,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V19",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.3333333333333333,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V19",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.3333333333333333,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 174000.18
+     },
+     {
+      "x": 199,
+      "y": 174000.18
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V19",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.3333333333333333,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V19",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.3333333333333333,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 174000.18
+     },
+     {
+      "x": 199,
+      "y": 174000.18
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V20",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 75,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V20",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 75,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 80,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V20",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V20",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 80,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V21",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 80,
+   "reelEfficiency": 1,
+   "lineCapacityN": 80,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V21",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 80,
+   "reelEfficiency": 1,
+   "lineCapacityN": 80,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 70,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 69000
+     },
+     {
+      "x": 199,
+      "y": 69000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V21",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 80,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V21",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 80,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 70,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 69000
+     },
+     {
+      "x": 199,
+      "y": 69000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V22",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V22",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 90,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 199,
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V22",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V22",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 90,
+    "burstExtraN": 30,
+    "sustainExponent": 0,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 199,
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V23",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V23",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V23",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V23",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V24",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V24",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V25",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V25",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 0,
+    "sustainExponent": 2000,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 100,
+      "y": 0
+     },
+     {
+      "x": 101,
+      "y": 60000
+     },
+     {
+      "x": 199,
+      "y": 60000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V25",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V25",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 0,
+    "sustainExponent": 2000,
+    "burstExponent": 0,
+    "points": [
+     {
+      "x": 50,
+      "y": 0
+     },
+     {
+      "x": 100,
+      "y": 0
+     },
+     {
+      "x": 101,
+      "y": 60000
+     },
+     {
+      "x": 199,
+      "y": 60000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V26",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.9,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V26",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.9,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V26",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.9,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V26",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.heavy",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.9,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 10000,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 500000
+     },
+     {
+      "x": 199,
+      "y": 500000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V27",
+  "rodId": "rod.basic",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 100,
+   "reelEfficiency": 1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ },
+ {
+  "vector": "V27",
+  "rodId": "rod.special",
+  "lineId": "line.basic",
+  "positionId": "position.pond.shore",
+  "speciesId": "species.carp",
+  "input": {
+   "rodCapacityN": 150,
+   "reelEfficiency": 1.1,
+   "lineCapacityN": 100,
+   "burstBuffer": 0.5,
+   "requiredLineM": 5,
+   "reelOperationMs": 1000,
+   "reelBaseMps": 1,
+   "fight": {
+    "minRealMs": 100,
+    "maxActiveMs": 60000,
+    "minWorkMs": 1,
+    "maxWorkMs": 200000
+   },
+   "sustainProgress": 0.5,
+   "burstProgress": 0.8,
+   "species": {
+    "minWeightG": 50,
+    "maxWeightG": 199,
+    "referenceG": 100,
+    "sustainN": 20,
+    "burstExtraN": 5,
+    "sustainExponent": 1,
+    "burstExponent": 1,
+    "points": [
+     {
+      "x": 50,
+      "y": 5000
+     },
+     {
+      "x": 199,
+      "y": 20000
+     }
+    ]
+   }
+  }
+ }
+]
