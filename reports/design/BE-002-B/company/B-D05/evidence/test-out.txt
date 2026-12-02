@@ -1,27 +1,32 @@
-✔ T1-01: u53FromTwoNext32 exact bounds [0, 1 - 2^-53] and U=1 impossible (2.0561ms)
-✔ T1-02: hi/lo carry boundaries and lowest kept bits have zero rounding error (0.2283ms)
-✔ T1-03: nextU53 consumes exactly two next32 calls and assertValidWords/deriveStreamWords enforce domain (0.7759ms)
-✔ T2-01: U=0 always yields weight a across legal and tiny alpha (0.4902ms)
-✔ T2-02: n=MAX_SAFE_INTEGER only accepts alpha=1.0 in binary64, and a+clampedIndex stays safe (1.261ms)
-✔ T3-01: ISS-008 counterexample (n=11, alpha=858477780502745, U=uMax) reproduced and separated by definition (0.4577ms)
-✔ T3-02: ISS-007 counterexample (n=2, alpha=6243314768165359) also separates theory vs float (0.3578ms)
-✔ T3-03: V8 pow(uMax, alpha)===1 exact binary64 boundary is nextDown(0.5); 0.5 does not overflow on V8 (0.4195ms)
-✔ T3-04: Clamping at small alpha only fixes float overflow; exact index is always n-1 when clamp fires (0.7749ms)
-✔ T3-05: Intermediate bucket probe windows are monotone in V8 and skip zero buckets in tail/head scans (3.0036ms)
-✔ T3-06: S01 (alpha=1) deterministic bucket skip at 2^52 reproduced and eliminated by Option C BigInt (0.7098ms)
-✔ T3-07: S02 cross-V8 divergence (Node 24 vs Node 22/MSVC) and S02b Node 24 non-alpha=1 jump verified (0.3271ms)
-✔ T4-01: outputScrambler and mix32 inverses are exact round-trip bijections (0.6219ms)
-✔ T4-02: Constructive state synthesis produces exact target U53 via production next32/nextU53 (1.5661ms)
-✔ T4-03: Exhaustive first-draw check confirms 0 hits over all 2^32 rootSeeds for U=0, 2^-53, uMax (2.0043ms)
-✔ T4-04: Production next32 transition has machine-verified full period 2^128-1 for both step-1 and step-2 (nextU53) (10423.1914ms)
-✔ T5-01: Cross-runtime suite is deterministic, checks nextU53 state, and passes structural checks (5.6116ms)
-✔ T5-02: V8 vs CPython/MSVC libm divergence separates powBits, rawIndex, and clampedIndex on 52 vectors (0.3083ms)
-✔ T5-03: compareCrossRuntimeReports detects missing, duplicate, extra, order, raw-only, and clamped diffs (1.1478ms)
-ℹ tests 19
+﻿✔ T1-01: u53FromTwoNext32 exact bounds [0, 1 - 2^-53] and U=1 impossible (2.3295ms)
+✔ T1-02: hi/lo carry boundaries and lowest kept bits have zero rounding error (0.2926ms)
+✔ T1-03: nextU53 consumes exactly two next32 calls and assertValidWords/deriveStreamWords enforce domain (0.9278ms)
+✔ T2-01: U=0 always yields weight a across legal and tiny alpha (0.5829ms)
+✔ T2-02: n=MAX_SAFE_INTEGER only accepts alpha=1.0 in binary64, and a+clampedIndex stays safe (1.6061ms)
+✔ T3-01: ISS-008 counterexample (n=11, alpha=858477780502745, U=uMax) reproduced and separated by definition (0.6353ms)
+✔ T3-02: ISS-007 counterexample (n=2, alpha=6243314768165359) also separates theory vs float (1.9375ms)
+✔ T3-03: V8 pow(uMax, alpha)===1 exact binary64 boundary is nextDown(0.5); 0.5 does not overflow on V8 (0.2827ms)
+✔ T3-04: Clamping at small alpha only fixes float overflow; exact index is always n-1 when clamp fires (0.3358ms)
+✔ T3-05: Intermediate bucket probe windows are monotone in V8 and skip zero buckets in tail/head scans (1.801ms)
+✔ T3-06: S01 (alpha=1) deterministic bucket skip at 2^52 reproduced and eliminated by Option C BigInt (0.4903ms)
+✔ T3-07: S02 cross-V8 divergence (Node 24 vs Node 22/MSVC) and S02b Node 24 non-alpha=1 jump verified (0.2464ms)
+✔ T4-01: outputScrambler and mix32 inverses are exact round-trip bijections (0.387ms)
+✔ T4-02: Constructive state synthesis produces exact target U53 via production next32/nextU53 (0.8591ms)
+✔ T4-03: Exhaustive first-draw check confirms 0 hits over all 2^32 rootSeeds for U=0, 2^-53, uMax (2.1303ms)
+✔ T4-04: Production next32 transition has machine-verified full period 2^128-1 for both step-1 and step-2 (nextU53) (5876.268ms)
+✔ T5-01: Cross-runtime suite is deterministic, checks nextU53 state, and passes structural checks (3.1434ms)
+✔ T5-02: V8 vs CPython/MSVC libm divergence separates powBits, rawIndex, and clampedIndex on 52 vectors (0.175ms)
+✔ T5-03: compareCrossRuntimeReports detects missing, duplicate, extra, order, raw-only, and clamped diffs (0.7079ms)
+✔ T6-01: frozen selection records algorithm, index and weight; alpha=1 uses the exact path (0.7071ms)
+✔ T6-02: comparator separates diagnostics from the frozen selection (S01 must not fail option C) (0.5063ms)
+✔ T6-03: S01 adjacent lattice points select exact 2^52 bucket while the float expression skips it (0.1707ms)
+✔ T6-04: goldens match the independent Python reference on all 12 vectors (0.3176ms)
+✔ T6-05: n=MAX_SAFE_INTEGER and safe-ceiling a,b stay exact and in range (0.2415ms)
+ℹ tests 24
 ℹ suites 0
-ℹ pass 19
+ℹ pass 24
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 10849.6248
+ℹ duration_ms 6245.1171

@@ -1,4 +1,6 @@
-# B-D05 已批准事项与仍需设计负责人裁决事项（R1）
+# B-D05 已批准事项与仍需设计负责人裁决事项（R1 → 冻结归档）
+
+> **冻结归档说明**：本文件保留 R1 时的裁决请求原文。最终裁决已于 `B-D05_APPROVED_FOR_FREEZE`（批准基线 `f00cd24772de50af464e07f1ed306927df5b2b1d`）落定：**方案 C 已批准**，D1 关闭；D2/D3/D5 转为**生产阶段验收门禁**，不再是设计阶段待裁决项；D4 按“B-D05 不单独升级 `engineVersion`”冻结。权威摘要见 [FREEZE.md](FREEZE.md)。
 
 本文件区分 **B-D05 独立审核（`B-D05_REVISION_REQUIRED`）已批准事项** 与 **R1 整改后仍需设计负责人裁决的事项**。本方不代替负责人作最终裁决，亦不在本轮修改任何生产源码、测试、schema 或 `engineVersion`。
 
@@ -23,8 +25,16 @@
 
 ### D1（R1 核心新增）理论合法配置在实际浮点抽样中的跳桶处置（方案 A / B / C）
 
+**裁决结果（已落定）：采纳方案 C，D1 关闭。**
+- 冻结算法：`alpha === 1` 使用 `const j = BigInt(u * 2 ** 53); const index = Number((BigInt(n) * j) >> 53n);`；`alpha !== 1` 保留原生 `Math.pow` + 乘法 + `floor` + 最终夹取。
+- 对**全部合法 $n$** 启用精确路径，不设人为阈值（$n$ 只需满足安全整数与 U53 输入契约）。
+- 归档补充证据：`golden-vectors-in.json` 12 条黄金向量 + `ref_golden.py` 独立精确参考，覆盖 S01 两个相邻格点、$n=11, j=8188362958855447$、$U=0$、$U=u_{\max}$、$n=1$、$n=\text{MAX\_SAFE\_INTEGER}$、$a,b$ 贴近安全整数上限；12/12 一致。
+- 已接受限制：非 $\alpha = 1$ 路径的极端浮点边界偏移与局部跳桶（S02/S02b 跨运行时风险保留，未证明对应桶全域不可达）。**该接受不等于提前批准所有正式配置的跨平台结果差异**，正式配置异常仍按 FREEZE.md §8 逐项裁决。
+
+**以下为 R1 时的候选方案原文，保留作决策背景。**
+
 **背景与新证据**：
-- **S01（$\alpha = 1$ 确定性跳桶）**：$n = 9007199187631986$（B-D01 合法），在 $2^{52}$ 指数边界处 binary64 乘法使相邻格点从 `4503599627370495` 跳至 `4503599627370497`，桶 $2^{52}$ 在全部 $2^{53}$ 格点上全域不可达。已证明对 $\alpha = 1$ 跳桶当且仅当 $n > 3\cdot 2^{51} = 6755399441055744$ 时可能发生。
+- **S01（$\alpha = 1$ 跳桶）**：$n = 9007199187631986$（B-D01 合法），在 $2^{52}$ 指数边界处 binary64 乘法使相邻格点从 `4503599627370495` 跳至 `4503599627370497`，该 $n$ 下桶 $2^{52}$ 在全部 $2^{53}$ 格点上不可达。已证明 $1 \le n \le 3\cdot 2^{51}$ 是**无跳桶的充分保证条件**；$n > 3\cdot 2^{51}$ 只表示保证失效，**不声称每个超过阈值的 $n$ 都必然跳桶**。
 - **S02 / S02b（非 $\alpha = 1$ 局部跳桶及跨 V8 版本分歧）**：
   - S02（$n = 9007199254740989, \alpha = \text{nextUp}(1)$，B-D01 合法）：Node v22.16.0 与 CPython/MSVC libm 在 $j_1 \to j_2$ 局部跳跃 `+2`（跳过 `6279819320405415`），Node v24.20.0 为 `+1`；
   - S02b（$n = 9007199187631986, \alpha = \text{nextUp}(1)$，B-D01 合法）：Node v24.20.0 与 MSVC libm 均在 $2^{52}$ 边界局部跳跃 `+2`。
@@ -43,28 +53,32 @@
 
 ---
 
-### D2 跨平台 `Math.pow` 不一致的处置时机（doc 19 §3）
+### D2 跨平台 `Math.pow` 不一致的处置时机（doc 19 §3）→ 转为生产验收门禁
 
-- **背景**：已实测在 52 条抽样向量上，Node v24.20.0 vs CPython/MSVC libm 存在 **4 处 `powBits` 差、3 处 `rawIndex` 差、2 处 `clampedIndex` 差**；且在 S02（`CR_SMP_050`，B-D01 合法）上 **Node v22.16.0 与 Node v24.20.0 之间即已存在 `clampedIndex` 分歧**。Cocos Web / 微信 Android / 微信 iOS JSC 仍为 `NOT_RUN`。
-- **推荐**：维持已批准结论（暂不引入第三方/WASM `pow` 库），推迟至 BE-002 最终跨运行时真机验收（执行本轮交付的 58 条向量 + 逐向量结构/分层比对器）获取 Cocos Web、微信 Android、微信 iOS JSC 实测数据后，按 doc 19 §3 决定接受原生 `Math.pow` 差异边界还是立项统一数学实现。
+**冻结口径**：维持“暂不引入第三方/WASM `pow` 库”。真机实测（Cocos Web、微信 Android、微信 iOS JSC）与差异裁决**推迟到统一生产整改阶段**执行，作为 FREEZE.md §8 的门禁项；设计阶段不再扩大研究范围。
 
----
-
-### D3 `R2-N05`（`rework02-invariants.test.ts:455-459`）注释与边界覆盖的后续更新
-
-- **推荐**：未来生产整改阶段（非本轮）保留 `R2-N05` 原始冲突断言，将注释中 “exact decimal span” 修正为 “exact binary64-rational inverse-CDF span”，并补充 `858477780502744.8` / `858477780502744.9`（配合 B-D01 落地）；若 D1 选择方案 B 且 $N_{\max} < 9007199254740736$，须同步批准更新 `rework02-invariants.test.ts:443`。
+**背景**（保留）：已实测在 52 条抽样向量上，Node v24.20.0 vs CPython/MSVC libm 存在 **4 处 `powBits` 差、3 处 `rawIndex` 差、2 处 `clampedIndex` 差**；且在 S02（`CR_SMP_050`，B-D01 合法）上 **Node v22.16.0 与 Node v24.20.0 之间即已存在 `clampedIndex` 分歧**。Cocos Web / 微信 Android / 微信 iOS JSC 仍为 `NOT_RUN`。这些差异属于**非 $\alpha=1$ 诊断层**，不改变方案 C 的 $\alpha=1$ 精确路径结论。
 
 ---
 
-### D4 `engineVersion` 变更影响评估（结合 HANDOFF §6 #9）
+### D3 `R2-N05`（`rework02-invariants.test.ts:455-459`）注释与边界覆盖的后续更新 → 生产阶段执行
 
-- **B-D05 自身**：无论 D1 选方案 A 或方案 C（当前生产 `game-core` 尚无正式重量抽样器实现），且保持冻结数学公式/夹取/RNG 不变、暂不替换 `Math.pow`，**均不单独触发 `engineVersion` 升级**。
-- **跨专项联动**：BE-002 合并 B-D01～B-D05 生产落地时是否统一升级 `engineVersion`（或若未来真机实测后决定替换 `Math.pow`），由设计负责人按 doc 19 §3 统一裁决。
+**冻结口径**：保留 `R2-N05` 原始冲突证据；生产阶段更新注释（“exact decimal span” → “exact binary64-rational inverse-CDF span”）并补充 `858477780502744.8` / `858477780502744.9` 边界测试（配合 B-D01 落地）。本设计阶段**不修改任何正式测试**。
 
 ---
 
-### D5 ISS-008 后续关闭条件确认（保持 OPEN）
+### D4 `engineVersion` 变更影响评估（结合 HANDOFF §6 #9）→ 已冻结
 
-1. D1–D4 裁决落定；
-2. 生产 `packages/game-core` 落地正式重量抽样器（按 D1 裁决的方案 A/B/C）并与 B-D01 联调通过；
-3. 在 Cocos Creator Web、微信 Android 真机、微信 iOS（JSC）真机执行 58 条 `cross-runtime-vectors.json` 并通过 `compareCrossRuntimeReports` 逐向量比对（RNG 6/6 逐位一致；抽样 52 条输出完整 `powBits`/`rawIndex`/`clampedIndex` 差异报告并由负责人确认可接受或按 D2 收口）。
+- **冻结口径**：B-D05 **不单独升级 `engineVersion`**；统一生产整改前由设计负责人确认版本兼容性义务（历史 Attempt、计算快照、冻结版本规则）。
+- 依据：方案 C 不改变冻结数学公式、$[a,b]$ 夹取、RNG 算法/种子派生/消费次数；仅把 $\alpha = 1$ 的边界格点从“浮点舍入值”改为“精确数学值”。跨专项统一升级与否由负责人在生产阶段裁决。
+
+---
+
+### D5 ISS-008 后续关闭条件确认（冻结后仍保持 OPEN）→ 生产门禁
+
+**冻结口径**：`ISS-008` 保持 **OPEN**；**设计冻结不等于生产问题关闭**。只有在下列全部完成后才可关闭：
+
+1. 生产 `packages/game-core` 落地正式重量抽样器（方案 C），并与 B-D01 联调通过；
+2. 在 Cocos Creator Web、微信 Android 真机、微信 iOS（JSC）真机执行 58 条 `cross-runtime-vectors.json`，并通过 `compareCrossRuntimeReports` 的**分层判定**：RNG 6/6 逐位一致、`sampleSelectedExactMatch === true`、`bigIntAvailableOnBothSides === true`；
+3. 非 $\alpha = 1$ 的 `powBits` / `rawIndex` / `clampedIndex` / 最终重量差异逐条登记，并由设计负责人对正式配置的实际异常逐项裁决；
+4. 目标运行环境对 BigInt 路径的支持与性能验证通过。

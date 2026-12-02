@@ -1,34 +1,59 @@
-=== B-D05 R1 Zero Production Modification Proof ===
-Workspace: E:\idle-fishing-temp\be002-b-design
-Branch: design/be002-b-company
-HEAD (pre-commit R1 parent): 4db4009d0345e2f805c771b7df2e1d75205e7bbe
-origin/design/be002-b-company: 4db4009d0345e2f805c771b7df2e1d75205e7bbe
-main: 6115f52e95866e577ac1424a8be8d8ab74c34253
-origin/dev/be-002: 01c2951f259b54b0ee0fa1e2794adf059932f9a2
+﻿# B-D05 freeze archival -- zero-production-modification proof
+timestamp : 2026-12-02T17:02:53+08:00
+worktree  : E:\idle-fishing-temp\be002-b-design
+branch    : design/be002-b-company
+HEAD      : f00cd24772de50af464e07f1ed306927df5b2b1d   (B-D05 approved baseline)
 
-=== git diff --name-status (against HEAD) ===
-M	reports/design/BE-002-B/company/B-D05/ANALYSIS.md
-M	reports/design/BE-002-B/company/B-D05/DECISIONS_REQUIRED.md
-M	reports/design/BE-002-B/company/B-D05/REPORT.md
-M	reports/design/BE-002-B/company/B-D05/VECTORS.md
-M	reports/design/BE-002-B/company/B-D05/evidence/COMMANDS.md
-M	reports/design/BE-002-B/company/B-D05/evidence/b-d05.test.ts
-M	reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-runner.ts
-M	reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-v8-out.json
-M	reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-vectors.json
-M	reports/design/BE-002-B/company/B-D05/evidence/proto-sampler.ts
-M	reports/design/BE-002-B/company/B-D05/evidence/ref-exact-out.json
-M	reports/design/BE-002-B/company/B-D05/evidence/ref_exact.py
-M	reports/design/BE-002-B/company/B-D05/evidence/run-experiments.ts
-M	reports/design/BE-002-B/company/B-D05/evidence/test-out.txt
-M	reports/design/BE-002-B/company/B-D05/evidence/v8-experiments-out.json
+## git status --porcelain=v1
+ M reports/design/BE-002-B/company/B-D05/ANALYSIS.md
+ M reports/design/BE-002-B/company/B-D05/DECISIONS_REQUIRED.md
+ M reports/design/BE-002-B/company/B-D05/REPORT.md
+ M reports/design/BE-002-B/company/B-D05/VECTORS.md
+ M reports/design/BE-002-B/company/B-D05/evidence/COMMANDS.md
+ M reports/design/BE-002-B/company/B-D05/evidence/b-d05.test.ts
+ M reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-runner.ts
+ M reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-v8-out.json
+ M reports/design/BE-002-B/company/B-D05/evidence/test-out.txt
+ M reports/design/BE-002-B/company/B-D05/evidence/v8-experiments-out.json
+?? reports/design/BE-002-B/company/B-D05/FREEZE.md
+?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-out.txt
+?? reports/design/BE-002-B/company/B-D05/evidence/gen-golden-vectors.py
+?? reports/design/BE-002-B/company/B-D05/evidence/golden-exact-out.json
+?? reports/design/BE-002-B/company/B-D05/evidence/golden-out.json
+?? reports/design/BE-002-B/company/B-D05/evidence/golden-out.txt
+?? reports/design/BE-002-B/company/B-D05/evidence/golden-vectors-in.json
+?? reports/design/BE-002-B/company/B-D05/evidence/ref_golden.py
+?? reports/design/BE-002-B/company/B-D05/evidence/run-cross-runtime.ts
+?? reports/design/BE-002-B/company/B-D05/evidence/run-goldens.ts
 
-=== git diff --name-status (outside B-D05, since c10341664dafc9c774ba401a436b2a630651689d) ===
-(empty - zero files modified outside reports/design/BE-002-B/company/B-D05/)
+## git diff --stat HEAD (tracked files)
+ reports/design/BE-002-B/company/B-D05/ANALYSIS.md  |   6 +-
+ .../BE-002-B/company/B-D05/DECISIONS_REQUIRED.md   |  40 +++-
+ reports/design/BE-002-B/company/B-D05/REPORT.md    |  40 +++-
+ reports/design/BE-002-B/company/B-D05/VECTORS.md   |  35 ++-
+ .../BE-002-B/company/B-D05/evidence/COMMANDS.md    |  33 ++-
+ .../BE-002-B/company/B-D05/evidence/b-d05.test.ts  | 103 ++++++++
+ .../company/B-D05/evidence/cross-runtime-runner.ts | 100 +++++++-
+ .../B-D05/evidence/cross-runtime-v8-out.json       | 264 ++++++++++++++++-----
+ .../BE-002-B/company/B-D05/evidence/test-out.txt   |  47 ++--
+ .../company/B-D05/evidence/v8-experiments-out.json |   2 +-
+ 10 files changed, 545 insertions(+), 125 deletions(-)
+## git diff --name-only HEAD -- packages tests docs config apps (production/doc/config paths)
+none
 
-=== Key production/test source SHA-256 checksums ===
-4bf2ad5639744d75ee2fd0aa2afae9d168242aed0eb00b9fc8ac2f96b7edb2d3  packages/game-core/src/random/xoshiro.ts
-9d714e55fb4df39b3770c60ce8ca58f20c21be2e7ad7e241c149d02e499bb3e9  packages/game-core/src/random/random-api.ts
-b0314883cc70f84a7ab09c1f36f9caab8a8a77a75e991f134b9d6c12d7ffd0c0  packages/game-core/src/random/streams.ts
-476d7a711cf1c2f50e7fefaadbf6f9614be5cda08cdbcd84bc51fe11da7bae34  packages/game-config/src/semantics.ts
-3db45ca2595166b8c68e97b00da6c479d3ba75cfabd9b12c7b4f536e6ba01c98  tests/backend/be-001/rework02-invariants.test.ts
+## B-D01..B-D04 directories untouched by this checkpoint
+none
+
+## production source object ids at HEAD (unchanged)
+8d019df3c1e0c1b29b7ad133eeee31c64ee09911  packages/game-core/src/random/xoshiro.ts
+33818b2e3a52434242b1fafe1ed7965bb3488ea6  packages/game-core/src/math/numeric.ts
+b956e31904e8d26b6c5cecbf9a9dca13d62281d0  packages/game-config/src/semantics.ts
+1dcac1bb2232f8977e4e0e6eb16fb48495d00b3c  tests/backend/be-002/math.test.ts
+9339334b866627a024ace505c0ecf560cf5c92d2  packages/contracts/src/index.ts
+
+## scope of the archival changes
+all changed paths are inside reports/design/BE-002-B/company/B-D05/
+
+## conclusion
+No production source, formal test, frozen design document, contract or config file changed.
+B-D05 freeze archival only adds FREEZE.md and updates B-D05 reports/evidence.

@@ -1,0 +1,25 @@
+B-D05 golden vectors -- option C (alpha === 1 exact BigInt path)
+node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+golden vectors: 12; exact reference: ref_golden.py (independent)
+
+id   n                     j                  selected exactIndex  weight          exactWeight     floatIdx  alg
+G01  9007199187631986      4503599660924999   4503599627370495 4503599627370495 4503599627370496 4503599627370496 4503599627370495 alpha1-bigint-exact
+G02  9007199187631986      4503599660925000   4503599627370496 4503599627370496 4503599627370497 4503599627370497 4503599627370497 alpha1-bigint-exact
+G03  11                    8188362958855447   9         9           170             170             10        alpha1-bigint-exact
+G04  11                    0                  0         0           161             161             0         alpha1-bigint-exact
+G05  11                    9007199254740991   10        10          171             171             10        alpha1-bigint-exact
+G06  1                     0                  0         0           161             161             0         alpha1-bigint-exact
+G07  1                     9007199254740991   0         0           161             161             0         alpha1-bigint-exact
+G08  9007199254740991      0                  0         0           1               1               0         alpha1-bigint-exact
+G09  9007199254740991      1                  0         0           1               1               0         alpha1-bigint-exact
+G10  9007199254740991      9007199254740991   9007199254740990 9007199254740990 9007199254740991 9007199254740991 9007199254740990 alpha1-bigint-exact
+G11  11                    9007199254740991   10        10          9007199254740991 9007199254740991 10        alpha1-bigint-exact
+G12  11                    8188362958855447   9         9           9007199254740990 9007199254740990 10        alpha1-bigint-exact
+
+U53 contract held: 12/12
+index == exact: 12/12
+weight == exact: 12/12
+range and safe integer: 12/12, 12/12
+pre-freeze float expression differs from exact on: G02, G03, G12
+failures: 0
+ALL PASS: true

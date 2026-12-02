@@ -57,22 +57,60 @@ export interface CrossRuntimeRngOutcome {
 export interface CrossRuntimeSampleOutcome {
   id: string;
   category: string;
+  /** Diagnostic: raw binary64 pow(u, alpha) as computed by this runtime. */
   powBits: string;
   powIsOne: boolean;
+  /** Diagnostic: raw binary64 n * pow(u, alpha). */
   scaledBits: string;
   rawIndex: number;
   clampedIndex: number;
   clampTriggered: boolean;
+  /** Diagnostic: a + clampedIndex (the pre-freeze float expression). */
   weight: number;
+  /**
+   * FINAL frozen algorithm (option C): 'alpha1-bigint-exact' when alpha === 1,
+   * otherwise 'float-pow-clamped'. 'alpha1-bigint-unavailable' is reported when
+   * a runtime lacks BigInt; that is a production-hardware gate, not a pass.
+   */
+  selectedAlgorithm: 'alpha1-bigint-exact' | 'float-pow-clamped' | 'alpha1-bigint-unavailable';
+  /** FINAL selected bucket index for the frozen algorithm. */
+  selectedIndex: number;
+  /** FINAL selected weight a + selectedIndex. */
+  selectedWeight: number;
 }
 
 export interface CrossRuntimeReport {
-  schema: 'b-d05-cross-runtime-report-v1';
+  schema: 'b-d05-cross-runtime-report-v2';
   runtimeLabel: string;
   rngOutcomes: CrossRuntimeRngOutcome[];
   sampleOutcomes: CrossRuntimeSampleOutcome[];
   /** Quick visual fingerprint only; NEVER replaces per-vector comparison. */
   summaryDigestHex: string;
+}
+
+const POW2_53 = 9007199254740992; // 2^53
+
+/**
+ * Option C final selection, kept byte-for-byte portable (no Node APIs).
+ * alpha === 1 uses exact integer arithmetic on the U53 lattice value
+ * j = u * 2^53, so the bucket index is exact for every legal n.
+ */
+export function selectFrozenIndex(
+  a: number,
+  n: number,
+  alpha: number,
+  u: number,
+  diagnosticClampedIndex: number,
+): Pick<CrossRuntimeSampleOutcome, 'selectedAlgorithm' | 'selectedIndex' | 'selectedWeight'> {
+  if (alpha === 1) {
+    if (typeof BigInt !== 'function') {
+      return { selectedAlgorithm: 'alpha1-bigint-unavailable', selectedIndex: -1, selectedWeight: Number.NaN };
+    }
+    const j = BigInt(u * POW2_53);
+    const index = Number((BigInt(n) * j) >> 53n);
+    return { selectedAlgorithm: 'alpha1-bigint-exact', selectedIndex: index, selectedWeight: a + index };
+  }
+  return { selectedAlgorithm: 'float-pow-clamped', selectedIndex: diagnosticClampedIndex, selectedWeight: a + diagnosticClampedIndex };
 }
 
 const F64_DV = new DataView(new ArrayBuffer(8));
@@ -164,6 +202,7 @@ export function runCrossRuntimeSuite(
     const scaledVal = s.n * powVal;
     const rawIndex = Math.floor(scaledVal);
     const clampedIndex = Math.min(s.n - 1, Math.max(0, rawIndex));
+    const selected = selectFrozenIndex(s.a, s.n, alpha, u, clampedIndex);
     sampleOutcomes.push({
       id: s.id,
       category: s.category,
@@ -174,12 +213,15 @@ export function runCrossRuntimeSuite(
       clampedIndex,
       clampTriggered: rawIndex !== clampedIndex,
       weight: s.a + clampedIndex,
+      selectedAlgorithm: selected.selectedAlgorithm,
+      selectedIndex: selected.selectedIndex,
+      selectedWeight: selected.selectedWeight,
     });
   }
 
   const digestInput = JSON.stringify({ rngOutcomes, sampleOutcomes });
   return {
-    schema: 'b-d05-cross-runtime-report-v1',
+    schema: 'b-d05-cross-runtime-report-v2',
     runtimeLabel,
     rngOutcomes,
     sampleOutcomes,
@@ -254,6 +296,8 @@ export interface CrossRuntimeComparison {
   sampleStructure: StructuralCheckResult;
   rngExactMatch: boolean;
   rngDiffs: Array<{ id: string; baseline: CrossRuntimeRngOutcome; candidate: CrossRuntimeRngOutcome }>;
+  /** Diagnostics only (raw binary64 expression); libm differences are expected here. */
+  sampleDiagnosticBitExactMatch: boolean;
   sampleBitExactMatch: boolean;
   sampleRawIndexExactMatch: boolean;
   sampleClampedIndexExactMatch: boolean;
@@ -268,12 +312,27 @@ export interface CrossRuntimeComparison {
   }>;
   sampleRawIndexDiffs: Array<{ id: string; baselineRawIdx: number; candidateRawIdx: number }>;
   sampleClampedIndexDiffs: Array<{ id: string; baselineClampedIdx: number; candidateClampedIdx: number }>;
+  /** FINAL frozen-algorithm results; these are the acceptance criterion. */
+  sampleSelectedExactMatch: boolean;
+  sampleSelectedDiffs: Array<{
+    id: string;
+    baselineAlgorithm: string;
+    candidateAlgorithm: string;
+    baselineSelectedIdx: number;
+    candidateSelectedIdx: number;
+    baselineSelectedWeight: number;
+    candidateSelectedWeight: number;
+  }>;
+  /** True when neither runtime reported the BigInt path as unavailable. */
+  bigIntAvailableOnBothSides: boolean;
 }
 
 /**
  * Per-vector comparison between baseline and candidate runtime reports.
  * Explicitly verifies vector counts, IDs, duplicates, missing/extra items, and separates
- * pow-bit equality, rawIndex equality, and clampedIndex equality.
+ * (a) raw float diagnostics, which MAY differ across libms, from
+ * (b) the final frozen-algorithm selection, which is the acceptance criterion.
+ * An S01 diagnostic jump alone must not be reported as an option-C failure.
  */
 export function compareCrossRuntimeReports(
   baseline: CrossRuntimeReport,
@@ -295,6 +354,8 @@ export function compareCrossRuntimeReports(
   const samplePowBitDiffs: CrossRuntimeComparison['samplePowBitDiffs'] = [];
   const sampleRawIndexDiffs: CrossRuntimeComparison['sampleRawIndexDiffs'] = [];
   const sampleClampedIndexDiffs: CrossRuntimeComparison['sampleClampedIndexDiffs'] = [];
+  const sampleSelectedDiffs: CrossRuntimeComparison['sampleSelectedDiffs'] = [];
+  let bigIntAvailableOnBothSides = true;
   for (const [id, b] of smpStruct.baseMap.entries()) {
     const c = smpStruct.candMap.get(id);
     if (!c) continue;
@@ -319,7 +380,30 @@ export function compareCrossRuntimeReports(
         candidateClampedIdx: c.clampedIndex,
       });
     }
+    if (
+      b.selectedAlgorithm !== c.selectedAlgorithm ||
+      b.selectedIndex !== c.selectedIndex ||
+      b.selectedWeight !== c.selectedWeight
+    ) {
+      sampleSelectedDiffs.push({
+        id,
+        baselineAlgorithm: b.selectedAlgorithm,
+        candidateAlgorithm: c.selectedAlgorithm,
+        baselineSelectedIdx: b.selectedIndex,
+        candidateSelectedIdx: c.selectedIndex,
+        baselineSelectedWeight: b.selectedWeight,
+        candidateSelectedWeight: c.selectedWeight,
+      });
+    }
+    if (b.selectedAlgorithm === 'alpha1-bigint-unavailable' || c.selectedAlgorithm === 'alpha1-bigint-unavailable') {
+      bigIntAvailableOnBothSides = false;
+    }
   }
+
+  const diagnosticMatch =
+    samplePowBitDiffs.length === 0 &&
+    sampleRawIndexDiffs.length === 0 &&
+    sampleClampedIndexDiffs.length === 0;
 
   return {
     structureValid,
@@ -327,15 +411,15 @@ export function compareCrossRuntimeReports(
     sampleStructure: smpStruct.check,
     rngExactMatch: rngStruct.check.valid && rngDiffs.length === 0,
     rngDiffs,
-    sampleBitExactMatch:
-      smpStruct.check.valid &&
-      samplePowBitDiffs.length === 0 &&
-      sampleRawIndexDiffs.length === 0 &&
-      sampleClampedIndexDiffs.length === 0,
+    sampleDiagnosticBitExactMatch: smpStruct.check.valid && diagnosticMatch,
+    sampleBitExactMatch: smpStruct.check.valid && diagnosticMatch,
     sampleRawIndexExactMatch: smpStruct.check.valid && sampleRawIndexDiffs.length === 0,
     sampleClampedIndexExactMatch: smpStruct.check.valid && sampleClampedIndexDiffs.length === 0,
     samplePowBitDiffs,
     sampleRawIndexDiffs,
     sampleClampedIndexDiffs,
+    sampleSelectedExactMatch: smpStruct.check.valid && sampleSelectedDiffs.length === 0,
+    sampleSelectedDiffs,
+    bigIntAvailableOnBothSides,
   };
 }

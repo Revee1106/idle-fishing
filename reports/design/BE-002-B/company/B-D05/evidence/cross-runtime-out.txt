@@ -1,0 +1,12 @@
+B-D05 cross-runtime report (frozen option C)
+runtime: Node v24.20.0 / V8 13.6.233.17-node.53 / win32-x64
+vectors: 6 RNG + 52 sample
+selection: 7 alpha1-bigint-exact, 45 float-pow-clamped
+digest: 907e22c4
+previous digest in v8-experiments-out.json: 907e22c4
+deterministic rerun digest: 907e22c4
+selected exact match: true
+diagnostic exact match: true
+bigInt available on both sides: true
+failures: 0
+ALL PASS: true

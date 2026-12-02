@@ -39,6 +39,7 @@ import {
 import {
   compareCrossRuntimeReports,
   runCrossRuntimeSuite,
+  selectFrozenIndex,
   type CrossRuntimeReport,
   type CrossRuntimeVectorPack,
 } from './cross-runtime-runner.ts';
@@ -329,4 +330,106 @@ test('T5-03: compareCrossRuntimeReports detects missing, duplicate, extra, order
   assert.equal(cmpRawOnly.sampleRawIndexDiffs.length, 1);
   assert.equal(cmpRawOnly.sampleClampedIndexExactMatch, true);
   assert.equal(cmpRawOnly.sampleClampedIndexDiffs.length, 0);
+});
+
+// ---------------- Topic 6 (freeze R1): option C selection & golden vectors ----------------
+
+const goldenPack = JSON.parse(readFileSync(resolve(HERE, 'golden-vectors-in.json'), 'utf8'));
+const goldenExact = JSON.parse(readFileSync(resolve(HERE, 'golden-exact-out.json'), 'utf8'));
+const goldenOut = JSON.parse(readFileSync(resolve(HERE, 'golden-out.json'), 'utf8'));
+
+test('T6-01: frozen selection records algorithm, index and weight; alpha=1 uses the exact path', () => {
+  for (const o of crV8.sampleOutcomes) {
+    assert.equal(typeof o.selectedAlgorithm, 'string', `${o.id} selectedAlgorithm`);
+    assert.equal(typeof o.selectedIndex, 'number', `${o.id} selectedIndex`);
+    assert.equal(typeof o.selectedWeight, 'number', `${o.id} selectedWeight`);
+  }
+  const alpha1 = crV8.sampleOutcomes.filter((o) => o.selectedAlgorithm === 'alpha1-bigint-exact');
+  assert.ok(alpha1.length > 0, 'expected at least one alpha=1 vector');
+  const aById = new Map(crPack.sampleVectors.map((v) => [v.id, v.a]));
+  for (const o of alpha1) {
+    assert.equal(o.selectedIndex >= 0 && Number.isInteger(o.selectedIndex), true, `${o.id} integer index`);
+    assert.equal(o.selectedWeight, aById.get(o.id)! + o.selectedIndex, `${o.id} weight = a + index`);
+  }
+});
+
+test('T6-02: comparator separates diagnostics from the frozen selection (S01 must not fail option C)', () => {
+  // Identical reports: both layers match.
+  const self = compareCrossRuntimeReports(crV8, crV8);
+  assert.equal(self.sampleDiagnosticBitExactMatch, true);
+  assert.equal(self.sampleSelectedExactMatch, true);
+
+  // Perturb ONLY a diagnostic raw index (as a different libm would). The frozen
+  // selection is untouched, so option C must still be reported as matching.
+  const diagnosticOnly: CrossRuntimeReport = {
+    ...crV8,
+    sampleOutcomes: crV8.sampleOutcomes.map((o, idx) => (idx === 0 ? { ...o, rawIndex: o.rawIndex + 1 } : o)),
+  };
+  const cmpDiag = compareCrossRuntimeReports(crV8, diagnosticOnly);
+  assert.equal(cmpDiag.sampleDiagnosticBitExactMatch, false);
+  assert.equal(cmpDiag.sampleSelectedExactMatch, true);
+  assert.equal(cmpDiag.sampleSelectedDiffs.length, 0);
+
+  // Perturb the frozen selection: option C must now report a difference.
+  const selectedOnly: CrossRuntimeReport = {
+    ...crV8,
+    sampleOutcomes: crV8.sampleOutcomes.map((o, idx) =>
+      idx === 1 ? { ...o, selectedIndex: o.selectedIndex + 1, selectedWeight: o.selectedWeight + 1 } : o,
+    ),
+  };
+  const cmpSel = compareCrossRuntimeReports(crV8, selectedOnly);
+  assert.equal(cmpSel.sampleSelectedExactMatch, false);
+  assert.equal(cmpSel.sampleSelectedDiffs.length, 1);
+  assert.equal(cmpSel.sampleSelectedDiffs[0]!.id, crV8.sampleOutcomes[1]!.id);
+});
+
+test('T6-03: S01 adjacent lattice points select exact 2^52 bucket while the float expression skips it', () => {
+  const s01 = crV8.sampleOutcomes.filter((o) => o.category === 'bucket_skip_s01');
+  assert.equal(s01.length, 2);
+  const [j1, j2] = s01;
+  // Diagnostic (pre-freeze float expression) jumps from 2^52-1 to 2^52+1.
+  assert.equal(j1!.rawIndex, 4503599627370495);
+  assert.equal(j2!.rawIndex, 4503599627370497);
+  // Frozen selection is exact and consecutive.
+  assert.equal(j1!.selectedIndex, 4503599627370495);
+  assert.equal(j2!.selectedIndex, 4503599627370496);
+  assert.equal(j2!.selectedIndex - j1!.selectedIndex, 1);
+});
+
+test('T6-04: goldens match the independent Python reference on all 12 vectors', () => {
+  assert.equal(goldenPack.count, 12);
+  assert.equal(goldenExact.count, 12);
+  assert.deepEqual(goldenExact.failures, []);
+  assert.equal(goldenOut.allPass, true);
+  assert.equal(goldenOut.summary.goldenCount, 12);
+  assert.equal(goldenOut.summary.indexMatchesExact, 12);
+  assert.equal(goldenOut.summary.weightMatchesExact, 12);
+  assert.equal(goldenOut.summary.rangeOk, 12);
+  assert.equal(goldenOut.summary.safeInteger, 12);
+  for (const row of goldenOut.rows) {
+    const exact = goldenExact.results.find((r: { id: string }) => r.id === row.id);
+    assert.ok(exact, `${row.id} present in exact reference`);
+    assert.equal(row.selectedIndex, exact.exactIndex, `${row.id} index`);
+    assert.equal(row.selectedWeight, exact.exactWeight, `${row.id} weight`);
+    assert.equal(row.uRecoveredJ, String(exact.j), `${row.id} U53 round-trip`);
+  }
+});
+
+test('T6-05: n=MAX_SAFE_INTEGER and safe-ceiling a,b stay exact and in range', () => {
+  const cases = goldenOut.rows.filter((r: { n: number }) => r.n === Number.MAX_SAFE_INTEGER);
+  assert.equal(cases.length, 3);
+  for (const c of cases) {
+    assert.equal(c.selectedAlgorithm, 'alpha1-bigint-exact');
+    assert.equal(Number.isSafeInteger(c.selectedWeight), true);
+    assert.ok(c.selectedWeight >= c.a && c.selectedWeight <= c.b);
+  }
+  const nearMax = goldenOut.rows.filter((r: { a: number }) => r.a === Number.MAX_SAFE_INTEGER - 10);
+  assert.equal(nearMax.length, 2);
+  for (const c of nearMax) {
+    assert.equal(Number.isSafeInteger(c.selectedWeight), true);
+    assert.ok(c.selectedWeight <= Number.MAX_SAFE_INTEGER);
+  }
+  // G11: uMax on n=11 must land exactly on b.
+  const g11 = nearMax.find((r: { id: string }) => r.id === 'G11');
+  assert.equal(g11.selectedWeight, Number.MAX_SAFE_INTEGER);
 });
