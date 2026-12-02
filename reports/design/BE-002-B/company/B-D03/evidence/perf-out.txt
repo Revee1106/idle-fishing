@@ -1,0 +1,30 @@
+B-D03 performance probe -- ratio
+node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+cpu: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 logical)
+method: interleaved rounds=7, median reported, shared driver loop, validation-only baseline row
+
+case                implementation              median ns/call   M calls/s
+ordinary            validation only                     288.74         3.5
+ordinary            production (current)                356.24         2.8
+ordinary            candidate A                         344.38         2.9
+ordinary            candidate B                         398.88         2.5
+overflow fallback   validation only                    2495.80         0.4
+overflow fallback   production (current)               3586.42         0.3
+overflow fallback   candidate A                        9575.09         0.1
+overflow fallback   candidate B                        8009.34         0.1
+
+ratios and net cost over validation:
+  ordinary / validation only vs production: x0.81
+  ordinary / candidate A vs production: x0.97
+  ordinary / candidate B vs production: x1.12
+  ordinary / validation only minus validation (ns): 0.0
+  ordinary / production (current) minus validation (ns): 67.5
+  ordinary / candidate A minus validation (ns): 55.6
+  ordinary / candidate B minus validation (ns): 110.1
+  overflow fallback / validation only vs production: x0.70
+  overflow fallback / candidate A vs production: x2.67
+  overflow fallback / candidate B vs production: x2.23
+  overflow fallback / validation only minus validation (ns): 0.0
+  overflow fallback / production (current) minus validation (ns): 1090.6
+  overflow fallback / candidate A minus validation (ns): 7079.3
+  overflow fallback / candidate B minus validation (ns): 5513.5

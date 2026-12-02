@@ -1,0 +1,59 @@
+B-D03 prototype run -- ratio stability
+environment: node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+vectors: 368 (exact-fallback triggers: 40, K*D underflow-to-zero: 35)
+
+candidate            failures  maxUlp  vector
+A (doc form)         0         2       R039
+B (sum form)         0         1       C2
+
+production ratio (current numeric.ts) vs reference:
+  exact matches: 278 / 368
+  within 4 ulp: 321 / 368
+  wrong values: 17 (forged 1: 16, forged 0: 0)
+  wrong throws: 0
+  unrepresentable: 30 correctly NUMERIC_LIMIT, 0 wrong
+
+required counterexamples (decimal-exact expectation / reference binary64 / candidate A / production):
+  C1: decimal=1/3 ref=0.3333333333333333 A=0.3333333333333333 prod=0.3333333333333333 relErr=0.000e+0
+  C2: decimal=1/10000000000000000000000000000000000000... ref=9.999999999999999e-209 A=1e-208 prod=1 relErr=0.000e+0
+  C3: decimal=1/2 ref=0.5 A=0.5 prod=1 relErr=0.000e+0
+  C4: decimal=1/2 ref=0.5 A=0.5 prod=1 relErr=0.000e+0
+
+monotonicity grids:
+  monoA (increasing, 20 points): reference=true(steps 12) A=true B=true steps=11
+  monoK (decreasing, 29 points): reference=true(steps 10) A=true B=true steps=10
+  monoD (decreasing, 25 points): reference=true(steps 17) A=true B=true steps=17
+
+boundary monotonicity sweep (A around 2^40..2^60, D likewise, 17 points each):
+  candidate A: 35/35 monotone, violations=0
+  candidate B: 24/35 monotone, violations=11
+    A p=1 @2^53: a=9007199254740993 -> a=9007199254740994: 1 -> 0.9999999999999998
+    A p=1 @2^54: a=18014398509481977 -> a=18014398509481978: 1 -> 0.9999999999999999
+    A p=2 @2^53: a=9007199254740991 -> a=9007199254740992: 0.9999999999999999 -> 0.9999999999999998
+    A p=2 @2^54: a=18014398509481986 -> a=18014398509481987: 1 -> 0.9999999999999998
+
+K*D overflow-branch switching sweep (12 adjacent doubles around DBL_MAX/d):
+  candidate A a=1: monotone=true
+  candidate A a=10^308: monotone=true
+  candidate B a=1: monotone=true
+  candidate B a=10^308: monotone=true
+
+invalid/precondition table:
+  I01 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I02 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I03 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I04 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I05 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I06 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I07 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I08 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I09 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I10 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I11 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I12 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I13 expected=INVALID_ARGUMENT A=PASS production=PASS
+  I14 expected=NUMERIC_LIMIT A=PASS production=PASS
+  I15 expected=NUMERIC_LIMIT A=PASS production=PASS
+  I16 expected=INVALID_ARGUMENT A=PASS production=PASS
+
+ALL PASS: true

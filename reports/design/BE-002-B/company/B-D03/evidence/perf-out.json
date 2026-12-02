@@ -1,0 +1,108 @@
+{
+ "environment": {
+  "node": "v24.20.0",
+  "v8": "13.6.233.17-node.53",
+  "platform": "win32 x64",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "cpuCount": 8
+ },
+ "method": "interleaved rounds=7, median reported, shared driver loop, validation-only baseline row",
+ "statistics": [
+  {
+   "case": "ordinary",
+   "implementation": "validation only",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 288.7356,
+   "minNsPerCall": 244.779,
+   "maxNsPerCall": 766.5064,
+   "millionCallsPerSecond": 3.46337618222346
+  },
+  {
+   "case": "ordinary",
+   "implementation": "production (current)",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 356.2384,
+   "minNsPerCall": 278.5652,
+   "maxNsPerCall": 568.9202,
+   "millionCallsPerSecond": 2.807108947266774
+  },
+  {
+   "case": "ordinary",
+   "implementation": "candidate A",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 344.3834,
+   "minNsPerCall": 289.2472,
+   "maxNsPerCall": 715.816,
+   "millionCallsPerSecond": 2.903740424190016
+  },
+  {
+   "case": "ordinary",
+   "implementation": "candidate B",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 398.8778,
+   "minNsPerCall": 272.9472,
+   "maxNsPerCall": 883.4748,
+   "millionCallsPerSecond": 2.5070334824349714
+  },
+  {
+   "case": "overflow fallback",
+   "implementation": "validation only",
+   "iterations": 100000,
+   "rounds": 7,
+   "medianNsPerCall": 2495.805,
+   "minNsPerCall": 1969.671,
+   "maxNsPerCall": 5085.902,
+   "millionCallsPerSecond": 0.4006723281666637
+  },
+  {
+   "case": "overflow fallback",
+   "implementation": "production (current)",
+   "iterations": 100000,
+   "rounds": 7,
+   "medianNsPerCall": 3586.421,
+   "minNsPerCall": 2470.859,
+   "maxNsPerCall": 11660.602,
+   "millionCallsPerSecond": 0.27882950718836413
+  },
+  {
+   "case": "overflow fallback",
+   "implementation": "candidate A",
+   "iterations": 100000,
+   "rounds": 7,
+   "medianNsPerCall": 9575.093,
+   "minNsPerCall": 6267.625,
+   "maxNsPerCall": 16558.832,
+   "millionCallsPerSecond": 0.10443762791651214
+  },
+  {
+   "case": "overflow fallback",
+   "implementation": "candidate B",
+   "iterations": 100000,
+   "rounds": 7,
+   "medianNsPerCall": 8009.337,
+   "minNsPerCall": 6968.816,
+   "maxNsPerCall": 16548.02,
+   "millionCallsPerSecond": 0.12485427944909797
+  }
+ ],
+ "ratios": {
+  "ordinary / validation only vs production": 0.8105122861544403,
+  "ordinary / candidate A vs production": 0.9667217234301524,
+  "ordinary / candidate B vs production": 1.1196934412460868,
+  "ordinary / validation only minus validation (ns)": 0,
+  "ordinary / production (current) minus validation (ns)": 67.50280000000004,
+  "ordinary / candidate A minus validation (ns)": 55.64780000000002,
+  "ordinary / candidate B minus validation (ns)": 110.1422,
+  "overflow fallback / validation only vs production": 0.6959040781882551,
+  "overflow fallback / candidate A vs production": 2.669818462472755,
+  "overflow fallback / candidate B vs production": 2.233239488615531,
+  "overflow fallback / validation only minus validation (ns)": 0,
+  "overflow fallback / production (current) minus validation (ns)": 1090.616,
+  "overflow fallback / candidate A minus validation (ns)": 7079.2880000000005,
+  "overflow fallback / candidate B minus validation (ns)": 5513.532000000001
+ }
+}

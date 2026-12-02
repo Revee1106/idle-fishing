@@ -1,0 +1,16 @@
+﻿✔ B-D03-01 required counterexamples no longer saturate to 1 (1.9702ms)
+✔ B-D03-02 legitimate roundings to 1 stay 1 (0.321ms)
+✔ B-D03-03 unrepresentable positive results are NUMERIC_LIMIT, never 0 (0.587ms)
+✔ B-D03-04 A = 0 returns 0, range is [0,1], invalid input codes kept (0.5505ms)
+✔ B-D03-05 all generated vectors agree with the independent exact reference (2.1475ms)
+✔ B-D03-06 monotonicity: non-decreasing in A, non-increasing in K and D (0.6897ms)
+✔ B-D03-07 monotonicity at binary64 boundaries (the candidate-B defect) (2.0392ms)
+✔ B-D03-08 decimal expectations and reference roundings for C1-C4 (0.3665ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.7422
