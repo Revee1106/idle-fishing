@@ -1,6 +1,6 @@
 # BE-002-B 综合设计交接 · READY_FOR_DESIGN_REVIEW
 
-B-D01～B-D06 已完成负责人算法及工程方案裁决。本检查点提交六份综合设计供负责人审查，统一生产整改尚未启动，生产修改为零。最新专项冻结是 B-D06 的 `1a193797abc3aee01935b29b90d8d662f2c89868`。设计分支为 design/be002-b-company，参照 main 为 `6115f52e95866e577ac1424a8be8d8ab74c34253`，dev/be-002 为 `01c2951f259b54b0ee0fa1e2794adf059932f9a2`。
+B-D01～B-D06 已完成负责人算法及工程方案裁决。本检查点提交六份综合设计供负责人审查，统一生产整改尚未启动，生产修改为零。综合评审基线：`5cf2ef7baae38e3c7e35973c5948ede31b797163`（技术方案通过；最终归档待发行事实与 `engineVersion` 裁决）。最新专项冻结是 B-D06 的 `1a193797abc3aee01935b29b90d8d662f2c89868`。设计分支为 design/be002-b-company，参照 main 为 `6115f52e95866e577ac1424a8be8d8ab74c34253`，dev/be-002 为 `01c2951f259b54b0ee0fa1e2794adf059932f9a2`。
 
 ## 决定来自哪里
 
@@ -30,11 +30,24 @@ B-D01～B-D06 已完成负责人算法及工程方案裁决。本检查点提交
 
 ## 尚待裁决与 NOT_RUN
 
-- **版本兼容**：正式发行事实（旧配置包、旧引擎、真实用户存档、可恢复 Attempt）均为 `UNKNOWN`；需负责人提供清单后按 [DESIGN_DECISIONS_REQUIRED.md](DESIGN_DECISIONS_REQUIRED.md) 的 A/B 方案签署 `engineVersion` 决定。
-- **D01 诊断命名**：预算耗尽的外部 issue code（沿用 `CFG03_RESOLUTION` + `BUDGET_EXHAUSTED` 或专用码）待确认。
+- **版本兼容**：正式发行事实（旧配置包、旧引擎、真实用户存档、可恢复 Attempt）均为 `UNKNOWN`；负责人当前推荐方案 A，但以书面确认无上述兼容义务为前提。该确认取得前不得改写 `UNKNOWN`，也不得自行签署 `engineVersion`。
+- **D01 诊断（已裁决）**：2026-12-02 评审确定沿用 `CFG03_RESOLUTION`、`shapeAlpha` 指针与 `ERROR` 严重性，以 `FIRST_BELOW`/`LAST_BELOW`/`BUDGET_EXHAUSTED` 区分；内部保留 `ACCEPT`/`REJECT`/`UNRESOLVED`，`UNRESOLVED` fail-closed，不新增专用公共错误码。
 - **M06 细节**：`progress` 百万分数量化与拆分整数尾差，留待后续业务模块裁决。
 - **目标端差异**：非线性最终重量差异须在真机实测后逐项裁决，不得自动放行。
-- **NOT_RUN**：整改后完整生产链、M03/M05/M06/FSM 与事务、历史包与存档装载、各目标端 58+12 向量、24h 与单切片性能、G2/G3 全部门禁。
+- **NOT_RUN**：整改后完整生产链、M03/M05/M06/FSM 与事务、历史包与存档装载、各目标端数学/抽样黄金与异常语义（含 B-D05 58+12）、24h 与单切片性能、G2/G3 全部门禁。
+
+## 评审意见落实（2026-12-02）
+
+评审基线 `5cf2ef7baae38e3c7e35973c5948ede31b797163`，技术方案通过；本轮只落实以下文档修正，不重开算法研究，不启动 B-D07。
+
+| 评审项 | 落实位置与结果 |
+|---|---|
+| D01 外部诊断 | `DESIGN_DECISIONS_REQUIRED.md` 改为已裁决；`ALGORITHM_PROPOSAL.md` 写入 `CFG03_RESOLUTION` + 三个稳定标识 + fail-closed；不再列为待确认项 |
+| 跨运行时门禁 | `ACCEPTANCE_VECTORS.md` 的 G3-01 扩展为 D01/D03/D04/D05/D06 数学与抽样黄金/异常语义；明确 B-D05 全部 `alpha=1` 向量与 12 条独立黄金为硬门禁；配置认证器只在其实际部署环境验证；`IMPLEMENTATION_SCOPE.md` 同步验收资产 |
+| 证据台账 | `EVIDENCE/07-synthesis-verification.md` 更正为 `numeric-out.json` 117 条 + `config-out.json` 25 条 = 142 条；零修改命令纳入 07 自身；登记 8 个新增、1 个修改 |
+| 版本裁决 | 维持 `UNKNOWN`；方案 A 仅为负责人当前推荐方向，前提未确认，未自行宣布无兼容义务 |
+
+最终综合设计归档（含冻结声明）**尚未执行**，待负责人完成发行事实确认与统一 `engineVersion` 裁决后另行授权。本检查点不构成最终冻结。
 
 ## 交接核对
 

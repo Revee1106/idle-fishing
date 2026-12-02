@@ -18,7 +18,7 @@ schema 先约束 minG、maxG 为正安全整数。保留 checkCfg03 对档范围
 1. 首桶取整数 k=⌊log₂n⌋、z=(n−2ᵏ)/(n+2ᵏ)、t=53α−k。以精确有理比较快速判 α≥(k+1)/53 为通过，α<k/53 为失败；剩余情形中 n 为二次幂直接通过。否则判 G=t·atanh(1/3)−atanh(z) 的符号。
 2. 末桶令 u=1/(2n−1)、v=1/(2⁵⁴−1)。α≤u(1−v²)/v 通过，α>u/((1−u²)v) 拒绝；余者判 H=atanh(u)−α·atanh(v)。先比较整数交叉乘积，保留边界的开闭性。
 3. 需要区间时迁入原型的 atanhBounds、定向移位和分母处理。按 128、256、512、1024、2048、4096 位逐级计算；逐项下取整/上取整，补上 9·xᴷ/(8K) 尾界，常量区间按精度缓存。差的下界用左下减右上，上界反之。lo≥0 通过，hi<0 拒绝，其余升级。任一端证明低于阈值则 REJECT，两端均证明通过才 ACCEPT，剩余为 UNRESOLVED。
-4. 将 checkCfg03 的 double 质量比较替换为证书判定。REJECT/LAST_BELOW 或 FIRST_BELOW 保持 CFG03_RESOLUTION 于现有 shapeAlpha 路径。UNRESOLVED 一律拒绝并保留 BUDGET_EXHAUSTED 诊断；外部 issue code 的命名证据见[待确认项](DESIGN_DECISIONS_REQUIRED.md)。生产禁用 epsilon、libm 快判和无限精度重试。
+4. 将 checkCfg03 的 double 质量比较替换为证书判定。内部保留 `ACCEPT`/`REJECT`/`UNRESOLVED` 三种状态；对外统一使用 `CFG03_RESOLUTION`、现有 `shapeAlpha` 字段指针与 `ERROR` 严重性，以稳定标识 `FIRST_BELOW`、`LAST_BELOW`、`BUDGET_EXHAUSTED` 区分原因。`UNRESOLVED` 一律 fail-closed 拒绝，不新增专用公共错误码。生产禁用 epsilon、libm 快判和无限精度重试。
 
 ## 核心 numeric.ts：两个独立函数
 
