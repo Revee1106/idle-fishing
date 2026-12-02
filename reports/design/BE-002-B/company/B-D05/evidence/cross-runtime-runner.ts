@@ -1,7 +1,10 @@
-// B-D05 portable cross-runtime deterministic verification runner.
+// B-D05 portable cross-runtime deterministic verification runner (R1).
 // Zero Node-specific dependencies inside core verification functions so it can be
 // embedded directly in Node, Cocos Creator Web, and WeChat MiniGame (iOS JSC / Android V8).
 // NOT production code.
+//
+// NOTE: `summaryDigestHex` is ONLY a quick visual fingerprint and MUST NOT replace
+// per-vector structural + field-by-field comparison via `compareCrossRuntimeReports`.
 
 import {
   deriveStreamWords,
@@ -68,6 +71,7 @@ export interface CrossRuntimeReport {
   runtimeLabel: string;
   rngOutcomes: CrossRuntimeRngOutcome[];
   sampleOutcomes: CrossRuntimeSampleOutcome[];
+  /** Quick visual fingerprint only; NEVER replaces per-vector comparison. */
   summaryDigestHex: string;
 }
 
@@ -99,6 +103,10 @@ function fnv1aAscii(text: string): string {
   return h.toString(16).padStart(8, '0');
 }
 
+function wordsEqual(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === 4 && b.length === 4 && a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3];
+}
+
 export function runCrossRuntimeSuite(
   pack: CrossRuntimeVectorPack,
   runtimeLabel: string,
@@ -122,13 +130,19 @@ export function runCrossRuntimeSuite(
       const s2 = next32(s1.state);
       const u = u53FromTwoNext32(s1.value, s2.value);
       const direct = nextU53(cur);
-      if (direct.u !== u) {
-        throw new Error(`nextU53 mismatch on vector ${v.id} step ${i}`);
+      if (!Object.is(direct.u, u)) {
+        throw new Error(`nextU53 u mismatch on vector ${v.id} step ${i}`);
+      }
+      if (!wordsEqual(direct.state, s2.state)) {
+        throw new Error(
+          `nextU53 final state mismatch on vector ${v.id} step ${i}: ` +
+            `direct=${JSON.stringify(direct.state)} vs twoNext32=${JSON.stringify(s2.state)}`,
+        );
       }
       if (i === 0) firstU = u;
       lastU = u;
       xor32 = (xor32 ^ s1.value ^ s2.value) >>> 0;
-      cur = s2.state;
+      cur = direct.state;
     }
     rngOutcomes.push({
       id: v.id,
@@ -173,57 +187,155 @@ export function runCrossRuntimeSuite(
   };
 }
 
-export function compareCrossRuntimeReports(
-  baseline: CrossRuntimeReport,
-  candidate: CrossRuntimeReport,
-): {
-  rngExactMatch: boolean;
-  rngDiffs: Array<{ id: string; baseline: CrossRuntimeRngOutcome; candidate: CrossRuntimeRngOutcome }>;
-  sampleBitExactMatch: boolean;
-  sampleIndexExactMatch: boolean;
-  samplePowBitDiffs: Array<{ id: string; baselinePowBits: string; candidatePowBits: string; baselineIdx: number; candidateIdx: number }>;
-  sampleIndexDiffs: Array<{ id: string; baselineIdx: number; candidateIdx: number; baselineRaw: number; candidateRaw: number }>;
-} {
-  const rngDiffs: Array<{ id: string; baseline: CrossRuntimeRngOutcome; candidate: CrossRuntimeRngOutcome }> = [];
-  for (let i = 0; i < baseline.rngOutcomes.length; i++) {
-    const b = baseline.rngOutcomes[i]!;
-    const c = candidate.rngOutcomes[i]!;
-    if (JSON.stringify(b) !== JSON.stringify(c)) {
-      rngDiffs.push({ id: b.id, baseline: b, candidate: c });
+export interface StructuralCheckResult {
+  valid: boolean;
+  countMatch: boolean;
+  baselineDuplicates: string[];
+  candidateDuplicates: string[];
+  missingIds: string[];
+  extraIds: string[];
+  orderMismatchIds: Array<{ index: number; baselineId: string; candidateId: string }>;
+}
+
+function checkIdStructure<T extends { id: string }>(
+  baseline: readonly T[],
+  candidate: readonly T[],
+): { check: StructuralCheckResult; baseMap: Map<string, T>; candMap: Map<string, T> } {
+  const baseMap = new Map<string, T>();
+  const candMap = new Map<string, T>();
+  const baselineDuplicates: string[] = [];
+  const candidateDuplicates: string[] = [];
+
+  for (const item of baseline) {
+    if (baseMap.has(item.id)) baselineDuplicates.push(item.id);
+    else baseMap.set(item.id, item);
+  }
+  for (const item of candidate) {
+    if (candMap.has(item.id)) candidateDuplicates.push(item.id);
+    else candMap.set(item.id, item);
+  }
+
+  const missingIds: string[] = [];
+  for (const id of baseMap.keys()) {
+    if (!candMap.has(id)) missingIds.push(id);
+  }
+  const extraIds: string[] = [];
+  for (const id of candMap.keys()) {
+    if (!baseMap.has(id)) extraIds.push(id);
+  }
+
+  const countMatch = baseline.length === candidate.length;
+  const orderMismatchIds: Array<{ index: number; baselineId: string; candidateId: string }> = [];
+  const minLen = Math.min(baseline.length, candidate.length);
+  for (let i = 0; i < minLen; i++) {
+    if (baseline[i]!.id !== candidate[i]!.id) {
+      orderMismatchIds.push({ index: i, baselineId: baseline[i]!.id, candidateId: candidate[i]!.id });
     }
   }
-  const samplePowBitDiffs: Array<{ id: string; baselinePowBits: string; candidatePowBits: string; baselineIdx: number; candidateIdx: number }> = [];
-  const sampleIndexDiffs: Array<{ id: string; baselineIdx: number; candidateIdx: number; baselineRaw: number; candidateRaw: number }> = [];
-  for (let i = 0; i < baseline.sampleOutcomes.length; i++) {
-    const b = baseline.sampleOutcomes[i]!;
-    const c = candidate.sampleOutcomes[i]!;
-    if (b.powBits !== c.powBits) {
-      samplePowBitDiffs.push({
-        id: b.id,
-        baselinePowBits: b.powBits,
-        candidatePowBits: c.powBits,
-        baselineIdx: b.clampedIndex,
-        candidateIdx: c.clampedIndex,
-      });
-    }
-    if (b.clampedIndex !== c.clampedIndex || b.rawIndex !== c.rawIndex) {
-      sampleIndexDiffs.push({
-        id: b.id,
-        baselineIdx: b.clampedIndex,
-        candidateIdx: c.clampedIndex,
-        baselineRaw: b.rawIndex,
-        candidateRaw: c.rawIndex,
-      });
-    }
-  }
+
+  const valid =
+    countMatch &&
+    baselineDuplicates.length === 0 &&
+    candidateDuplicates.length === 0 &&
+    missingIds.length === 0 &&
+    extraIds.length === 0 &&
+    orderMismatchIds.length === 0;
+
   return {
-    rngExactMatch: rngDiffs.length === 0,
-    rngDiffs,
-    sampleBitExactMatch: samplePowBitDiffs.length === 0 && sampleIndexDiffs.length === 0,
-    sampleIndexExactMatch: sampleIndexDiffs.length === 0,
-    samplePowBitDiffs,
-    sampleIndexDiffs,
+    check: { valid, countMatch, baselineDuplicates, candidateDuplicates, missingIds, extraIds, orderMismatchIds },
+    baseMap,
+    candMap,
   };
 }
 
+export interface CrossRuntimeComparison {
+  structureValid: boolean;
+  rngStructure: StructuralCheckResult;
+  sampleStructure: StructuralCheckResult;
+  rngExactMatch: boolean;
+  rngDiffs: Array<{ id: string; baseline: CrossRuntimeRngOutcome; candidate: CrossRuntimeRngOutcome }>;
+  sampleBitExactMatch: boolean;
+  sampleRawIndexExactMatch: boolean;
+  sampleClampedIndexExactMatch: boolean;
+  samplePowBitDiffs: Array<{
+    id: string;
+    baselinePowBits: string;
+    candidatePowBits: string;
+    baselineRawIdx: number;
+    candidateRawIdx: number;
+    baselineClampedIdx: number;
+    candidateClampedIdx: number;
+  }>;
+  sampleRawIndexDiffs: Array<{ id: string; baselineRawIdx: number; candidateRawIdx: number }>;
+  sampleClampedIndexDiffs: Array<{ id: string; baselineClampedIdx: number; candidateClampedIdx: number }>;
+}
 
+/**
+ * Per-vector comparison between baseline and candidate runtime reports.
+ * Explicitly verifies vector counts, IDs, duplicates, missing/extra items, and separates
+ * pow-bit equality, rawIndex equality, and clampedIndex equality.
+ */
+export function compareCrossRuntimeReports(
+  baseline: CrossRuntimeReport,
+  candidate: CrossRuntimeReport,
+): CrossRuntimeComparison {
+  const rngStruct = checkIdStructure(baseline.rngOutcomes, candidate.rngOutcomes);
+  const smpStruct = checkIdStructure(baseline.sampleOutcomes, candidate.sampleOutcomes);
+  const structureValid = rngStruct.check.valid && smpStruct.check.valid;
+
+  const rngDiffs: CrossRuntimeComparison['rngDiffs'] = [];
+  for (const [id, b] of rngStruct.baseMap.entries()) {
+    const c = rngStruct.candMap.get(id);
+    if (!c) continue;
+    if (JSON.stringify(b) !== JSON.stringify(c)) {
+      rngDiffs.push({ id, baseline: b, candidate: c });
+    }
+  }
+
+  const samplePowBitDiffs: CrossRuntimeComparison['samplePowBitDiffs'] = [];
+  const sampleRawIndexDiffs: CrossRuntimeComparison['sampleRawIndexDiffs'] = [];
+  const sampleClampedIndexDiffs: CrossRuntimeComparison['sampleClampedIndexDiffs'] = [];
+  for (const [id, b] of smpStruct.baseMap.entries()) {
+    const c = smpStruct.candMap.get(id);
+    if (!c) continue;
+    if (b.powBits !== c.powBits || b.scaledBits !== c.scaledBits) {
+      samplePowBitDiffs.push({
+        id,
+        baselinePowBits: b.powBits,
+        candidatePowBits: c.powBits,
+        baselineRawIdx: b.rawIndex,
+        candidateRawIdx: c.rawIndex,
+        baselineClampedIdx: b.clampedIndex,
+        candidateClampedIdx: c.clampedIndex,
+      });
+    }
+    if (b.rawIndex !== c.rawIndex) {
+      sampleRawIndexDiffs.push({ id, baselineRawIdx: b.rawIndex, candidateRawIdx: c.rawIndex });
+    }
+    if (b.clampedIndex !== c.clampedIndex || b.weight !== c.weight) {
+      sampleClampedIndexDiffs.push({
+        id,
+        baselineClampedIdx: b.clampedIndex,
+        candidateClampedIdx: c.clampedIndex,
+      });
+    }
+  }
+
+  return {
+    structureValid,
+    rngStructure: rngStruct.check,
+    sampleStructure: smpStruct.check,
+    rngExactMatch: rngStruct.check.valid && rngDiffs.length === 0,
+    rngDiffs,
+    sampleBitExactMatch:
+      smpStruct.check.valid &&
+      samplePowBitDiffs.length === 0 &&
+      sampleRawIndexDiffs.length === 0 &&
+      sampleClampedIndexDiffs.length === 0,
+    sampleRawIndexExactMatch: smpStruct.check.valid && sampleRawIndexDiffs.length === 0,
+    sampleClampedIndexExactMatch: smpStruct.check.valid && sampleClampedIndexDiffs.length === 0,
+    samplePowBitDiffs,
+    sampleRawIndexDiffs,
+    sampleClampedIndexDiffs,
+  };
+}

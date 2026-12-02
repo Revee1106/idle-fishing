@@ -3,9 +3,9 @@
 本文档整理 B-D05 的确定性验收向量目录，以及面向后续 **BE-002 最终跨运行时验收**（Node / Cocos Creator Web / 微信小游戏 Android / 微信小游戏 iOS JSC）的可复用验证协议与执行设计。
 
 机读源文件位于 `evidence/`：
-- `evidence/cross-runtime-vectors.json`（6 条 RNG 向量 + 46 条抽样向量，合计 52 条确定性跨运行时向量）
-- `evidence/cross-runtime-runner.ts`（零 Node 专属依赖的纯 TS/JS 核心验证器）
-- `evidence/cross-runtime-v8-out.json`（Node v24.20.0 / V8 13.6.233.17-node.41 基线输出，摘要 `c9b8a586`）
+- `evidence/cross-runtime-vectors.json`（6 条 RNG 向量 + 52 条抽样向量，合计 58 条确定性跨运行时向量；R1 新增 S01 / S02 / S02b 6 条跳桶黄金向量）
+- `evidence/cross-runtime-runner.ts`（零 Node 专属依赖的纯 TS/JS 核心验证器；R1 增强：逐向量 ID/数量/重复/缺失/顺序校验、`nextU53` 末态与两次 `next32` 末态比对、`rawIndex` 与 `clampedIndex` 分离比对）
+- `evidence/cross-runtime-v8-out.json`（Node v24.20.0 / V8 `13.6.233.17-node.53` 基线输出，参考摘要 `36da5459`——**仅作快速指纹，不可替代逐向量比对**）
 - `evidence/v8-experiments-out.json` 与 `evidence/ref-exact-out.json`（完整专项实验与 Python/mpmath 独立参考输出）
 
 ---
@@ -65,7 +65,9 @@
 
 ---
 
-## 4. 专项三：中间桶代表性边界向量摘要（321 个窗口点，全单调、0 桶跳过）
+## 4. 专项三：中间桶边界与合法配置跳桶黄金向量（R1 新增 S01/S02/S02b）
+
+### 4.1 中间桶代表性边界摘要（321 个窗口点，已测窗口单调、0 桶跳过）
 
 | 配置 | 边界桶 $i$ | 精确跃迁 $j^*$ | V8 跃迁 $j$ | 偏移 $\Delta j$ | 机理说明 |
 |---|---|---|---|---|---|
@@ -74,7 +76,18 @@
 | $n=11, \alpha=0.1$ | 9 / 10 | `1210843495113963` / `3472665229220070` | 小 2 / 小 4 | `-2 / -4` | 小 $\alpha$ 下斜率 $1/\alpha$ 放大 1 ulp 舍入 |
 | $n=100, \alpha=0.12535577716556084$ ($B^*$ 合法下限) | 1 | `2` | `1` | `-1` | $j=1$ 由桶 0 移入桶 1；桶 0 仍含 $j=0$，未跳过 |
 | $n=11/100/1000$ 在 $A^*$ 最大合法点 | 顶 25 格点 | 逐点一致 | 逐点一致 | `0` | 尾部最窄桶 0 差异、0 桶跳过 |
-| $n=2^{53}-1, \alpha=1$ | $1, 2^{52}, 2^{53}-2$ | 逐点一致 | 逐点一致 | `0` | 满安全整数跨度，0 桶跳过 |
+| $n=2^{53}-1, \alpha=1$ | $1, 2^{52}, 2^{53}-2$ | 逐点一致 | 逐点一致 | `0` | 仅局部采样；注意 $n > 3\cdot 2^{51}$ 时在 $2^{52}$ 等边界存在确定性跳桶（见 §4.2 S01） |
+
+### 4.2 合法配置实际浮点跳桶黄金向量（S01 / S02 / S02b，已纳入 `cross-runtime-vectors.json` `CR_SMP_047`～`052`）
+
+| 向量 ID | 编号 | $(n, \alpha)$（B-D01 均 `ACCEPT`） | 格点 $j$ | 精确参考索引 | Node v24.20.0 索引 | Node v22.16.0（审核）/ CPython MSVC 索引 | 方案 C (`BigInt` $\alpha=1$) | 说明 |
+|---|---|---|---|---|---|---|---|---|
+| `CR_SMP_047` | **S01 ($j_1$)** | `(9007199187631986, 1)` | `4503599660924999` | `4503599627370495` | `4503599627370495` | `4503599627370495` | `4503599627370495` | $x_1 = \dots 495.749999$ 舍入为 `.5` |
+| `CR_SMP_048` | **S01 ($j_2$)** | `(9007199187631986, 1)` | `4503599660925000` | **`4503599627370496`** | **`4503599627370497`** | **`4503599627370497`** | **`4503599627370496`** | 浮点确定性跳过 $2^{52}$；方案 C 精确 |
+| `CR_SMP_049` | **S02 ($j_1$)** | `(9007199254740989, nextUp(1))` | `6279819320405417` | `6279819320405414` | `6279819320405414` | `6279819320405414` | `6279819320405414` | 最窄跨度比 $2^{-53}$ 大 $1.23\times 10^{-32}$ |
+| `CR_SMP_050` | **S02 ($j_2$)** | `(9007199254740989, nextUp(1))` | `6279819320405418` | **`6279819320405415`** | **`6279819320405415`** | **`6279819320405416`** | `6279819320405415` | **跨 V8 版本（Node 22 vs 24）及 MSVC 实测分歧** |
+| `CR_SMP_051` | **S02b ($j_1$)** | `(9007199187631986, nextUp(1))` | `4503599660925000` | `4503599627370496` | `4503599627370495` | `4503599627370495` | `4503599627370495` | Node 24 合法非 $\alpha=1$ 跃迁前点 |
+| `CR_SMP_052` | **S02b ($j_2$)** | `(9007199187631986, nextUp(1))` | `4503599660925001` | `4503599627370497` | **`4503599627370497`** | **`4503599627370497`** | `4503599627370497` | **Node 24 与 MSVC 均在 $2^{52}$ 局部跳跃 +2** |
 
 ---
 
@@ -99,19 +112,23 @@
 
 | 环境 | JS 引擎 / 数学库 | B-D05 当前状态 | BE-002 最终验收要求 |
 |---|---|---|---|
-| Node.js `v24.20.0` (Windows x64) | V8 `13.6.233.17` | **MEASURED**（基线摘要 `c9b8a586`） | 作为参考基线之一 |
-| CPython `3.14.3` / MSVC CRT | MSVC libm `pow` | **MEASURED**（辅助比对：3 位差 / 2 索引差） | 证明跨 libm 确实存在分歧 |
+| Node.js `v24.20.0` (Windows x64) | V8 `13.6.233.17-node.53` | **MEASURED**（58 条向量，参考指纹 `36da5459`） | 作为参考基线之一 |
+| Node.js `v22.16.0`（独立审核环境） | V8 (Node 22) | **AUDITED（S01/S02 定点）** | 已在 S02 与 Node 24 出现分歧 |
+| CPython `3.14.3` / MSVC CRT | MSVC libm `pow` | **MEASURED**（52 条抽样比对：4 `powBits` 差 / 3 `rawIndex` 差 / 2 `clampedIndex` 差） | 证明跨 libm 及跨 V8 均存在真实分歧 |
 | Cocos Creator 3.8.8 Web | Chrome V8 / Safari WebKit | **NOT_RUN** | 必须实测并归档原始 JSON |
 | 微信小游戏真机（Android） | Android V8 / X5 | **NOT_RUN** | 必须实测并归档原始 JSON |
 | 微信小游戏真机（iOS） | Apple JSC (`JavaScriptCore`) | **NOT_RUN** | **高优先级实测**（JSC 与 V8 `Math.pow` 最可能存在 ulp 差） |
 
-### 6.2 执行协议与判定分层
+### 6.2 执行协议与判定分层（R1 增强）
 
-1. **输入载体**：直接加载 `evidence/cross-runtime-vectors.json`（以 `alphaBits`、`uBits` 大端 IEEE 754 64 位十六进制精确重建 binary64，消除各端 JSON 十进制解析差异干扰）。
-2. **执行载体**：调用 `evidence/cross-runtime-runner.ts` 的 `runCrossRuntimeSuite(pack, runtimeLabel)`（仅依赖标准 `DataView`、`Math.imul`、`Math.pow`、`Math.floor` 与生产 `xoshiro.ts`，无任何 `node:*` API，可直接打进 Cocos/微信调试页或测试脚本）。
-3. **两层比对标准**（调用 `compareCrossRuntimeReports(nodeBaseline, targetReport)`）：
-   - **硬性必过层（RNG & 位运算）**：`rngExactMatch === true`（6 条 RNG 向量全部 `initialWords`、`finalWords`、`firstUBits`、`lastUBits`、`checksumXor32` 逐位一致）。任何差异均为严重阻断故障（意味着平台破坏了 ECMA-262 确定性整数/位运算语义）。
-   - **观测与裁决层（`Math.pow` 抽样）**：
-     - 分别报告 `samplePowBitDiffs`（`Math.pow` 原始 64 位差）与 `sampleIndexDiffs`（`rawIndex` / `clampedIndex` 差）；
-     - 特别区分：**夹取后合法配置索引是否一致**（如 `CR_SMP_025` 在 $\alpha=0.5$ 处虽然 V8 与 MSVC `powBits`/`rawIndex` 不同，但 `clampedIndex` 均为 10），与**非法配置在超阈区域的平台差异**（如 `CR_SMP_013`，已被 B-D01 拒绝，生产中不会进入运行期）。
-     - 若 iOS JSC / Android 真机在 **B-D01 合法配置**上出现不可接受的 `clampedIndex` 分歧，按 doc 19 §3 提交设计负责人裁决是否引入统一确定性数学实现（禁止开发 AI 自行引入第三方 `pow` 库或 WASM）。
+1. **输入载体**：直接加载 `evidence/cross-runtime-vectors.json`（6 条 RNG + 52 条抽样，含 S01/S02/S02b；以大端 IEEE 754 64 位十六进制 `alphaBits`/`uBits` 精确重建 binary64，消除各端 JSON 十进制解析干扰）。
+2. **执行载体**：调用 `evidence/cross-runtime-runner.ts` 的 `runCrossRuntimeSuite(pack, runtimeLabel)`：
+   - 仅依赖标准 `DataView`、`Math.imul`、`Math.pow`、`Math.floor` 与生产 `xoshiro.ts`，无任何 `node:*` API；
+   - 每步同时校验 `nextU53(cur)` 返回的 `u` **以及实际末态四词 `direct.state`** 均与两次 `next32` 逐位一致。
+3. **强制逐向量结构与分层比对**（调用 `compareCrossRuntimeReports(nodeBaseline, targetReport)`；**`summaryDigestHex` 仅作人工快速指纹，绝不可替代逐向量验证**）：
+   - **结构前置层**：必须满足 `structureValid === true`——显式校验 RNG 与抽样向量的数量一致、无重复 ID、无缺失 ID、无多余 ID、顺序一致；任一不满足即强制判定比对不通过。
+   - **硬性必过层（RNG & 位运算）**：`rngExactMatch === true`（6 条 RNG 向量全部 `initialWords`、`finalWords`、`firstUBits`、`lastUBits`、`checksumXor32` 逐位一致）。
+   - **观测与裁决层（`Math.pow` 抽样，三层分离）**：
+     - 独立输出 `samplePowBitDiffs`（`powBits`/`scaledBits` 差）、`sampleRawIndexDiffs`（`rawIndex` 差）、`sampleClampedIndexDiffs`（`clampedIndex`/`weight` 差）；
+     - 例如在 Node v24.20.0 vs CPython/MSVC libm 的 52 条向量中：4 处 `powBits` 差（`CR_SMP_009`/`013`/`025`/`050`），3 处 `rawIndex` 差（`013`/`025`/`050`），仅 2 处 `clampedIndex` 差（`013` 属 B-D01 拒绝配置；`050` 即 S02 属极端大 $n$ 的 B-D01 合法配置，且在 Node 22 与 Node 24 间同样分歧）；
+     - 若 Cocos Web / 微信 Android / 微信 iOS JSC 真机在**正式业务合法配置**上出现不可接受的 `clampedIndex` 分歧，按 doc 19 §3 提交设计负责人裁决。

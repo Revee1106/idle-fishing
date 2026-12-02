@@ -609,6 +609,78 @@
       "uBits": "0x3fefffffffffffff",
       "uJ": "9007199254740991",
       "note": "n=MAX_SAFE_INTEGER alpha=1 @ uMax"
+    },
+    {
+      "id": "CR_SMP_047",
+      "category": "bucket_skip_s01",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alpha": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000047",
+      "uJ": "4503599660924999",
+      "note": "S01 j1: alpha=1 exact=4503599627370495, float=4503599627370495"
+    },
+    {
+      "id": "CR_SMP_048",
+      "category": "bucket_skip_s01",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alpha": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000048",
+      "uJ": "4503599660925000",
+      "note": "S01 j2: alpha=1 exact=4503599627370496, float=4503599627370497 (skips 2^52)"
+    },
+    {
+      "id": "CR_SMP_049",
+      "category": "bucket_skip_s02",
+      "a": 1,
+      "b": 9007199254740989,
+      "n": 9007199254740989,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe64f765fd8ada9",
+      "uJ": "6279819320405417",
+      "note": "S02 j1: exact=6279819320405414"
+    },
+    {
+      "id": "CR_SMP_050",
+      "category": "bucket_skip_s02",
+      "a": 1,
+      "b": 9007199254740989,
+      "n": 9007199254740989,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe64f765fd8adaa",
+      "uJ": "6279819320405418",
+      "note": "S02 j2: exact=6279819320405415, Node22/MSVC=6279819320405416, Node24=6279819320405415"
+    },
+    {
+      "id": "CR_SMP_051",
+      "category": "bucket_skip_s02b",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe0000002000048",
+      "uJ": "4503599660925000",
+      "note": "S02b j1: Node 24 legal non-alpha=1 pre-jump across 2^52"
+    },
+    {
+      "id": "CR_SMP_052",
+      "category": "bucket_skip_s02b",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe0000002000049",
+      "uJ": "4503599660925001",
+      "note": "S02b j2: Node 24 legal non-alpha=1 jumps +2 across 2^52"
     }
   ]
 }

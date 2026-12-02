@@ -417,6 +417,51 @@ def main():
                 "pointDiffs": point_diffs,
             })
 
+    # --- 5b. Topic 3.4 (R1): S01 / S02 / S02b independent exact + CPython/MSVC libm verification ---
+    t34_ref = {}
+    for key in ("s01", "s02", "s02bNode24"):
+        rec = v8["topic3_4_bucketSkipAndOptionsABC"][key]
+        n = rec["n"]
+        alpha = hex_to_f64(rec["alphaBits"])
+        j1 = int(rec["j1"])
+        j2 = int(rec["j2"])
+        sp = exact_span_check(n, alpha)
+        ex1 = exact_sample_index(n, alpha, j1)
+        ex2 = exact_sample_index(n, alpha, j2)
+        py_s1 = n * math.pow(j1 / POW2_53, alpha)
+        py_s2 = n * math.pow(j2 / POW2_53, alpha)
+        py_i1 = min(n - 1, max(0, math.floor(py_s1)))
+        py_i2 = min(n - 1, max(0, math.floor(py_s2)))
+        t34_ref[key] = {
+            "id": rec["id"],
+            "n": n,
+            "alpha": rec["alpha"],
+            "alphaBits": rec["alphaBits"],
+            "exactSpan": sp,
+            "bd01MatchesExact": (rec["bd01Verdict"] == "ACCEPT") == sp["accept"],
+            "j1": str(j1),
+            "j2": str(j2),
+            "exactScaled1": ex1["exactScaledStr"],
+            "exactScaled2": ex2["exactScaledStr"],
+            "exactIdx1": ex1["exactIndex"],
+            "exactIdx2": ex2["exactIndex"],
+            "exactJump": ex2["exactIndex"] - ex1["exactIndex"],
+            "v8Node24Idx1": rec["floatPair"]["clamped1"],
+            "v8Node24Idx2": rec["floatPair"]["clamped2"],
+            "v8Node24Jump": rec["floatPair"]["clampedJump"],
+            "optionCIdx1": rec["optionCPair"]["idx1"],
+            "optionCIdx2": rec["optionCPair"]["idx2"],
+            "optionCMatchesExact": (
+                rec["optionCPair"]["idx1"] == ex1["exactIndex"]
+                and rec["optionCPair"]["idx2"] == ex2["exactIndex"]
+            ),
+            "pyLibmScaled1": py_s1,
+            "pyLibmScaled2": py_s2,
+            "pyLibmIdx1": py_i1,
+            "pyLibmIdx2": py_i2,
+            "pyLibmJump": py_i2 - py_i1,
+        }
+
     # --- 6. Topic 4: Independent Python verification of xoshiro128** GF(2)^128 full period ---
     cols_from_prod = [int(h, 16) for h in v8["topic4_xoshiroReachability"]["transitionColsHex"]]
     # Also independently build the transition matrix in Python from the doc 19 §3 specification
@@ -461,7 +506,8 @@ def main():
     cr_v8 = json.loads((HERE / "cross-runtime-v8-out.json").read_text(encoding="utf-8"))
     v8_by_id = {r["id"]: r for r in cr_v8["sampleOutcomes"]}
     cr_pow_bit_diffs = []
-    cr_idx_diffs = []
+    cr_raw_idx_diffs = []
+    cr_clamped_idx_diffs = []
     for sv in cr_pack["sampleVectors"]:
         alpha = hex_to_f64(sv["alphaBits"])
         u = hex_to_f64(sv["uBits"])
@@ -478,17 +524,26 @@ def main():
                 "alpha": sv["alpha"],
                 "v8PowBits": v8_r["powBits"],
                 "pyLibmPowBits": py_pow_hex,
+                "v8RawIdx": v8_r["rawIndex"],
+                "pyLibmRawIdx": py_raw,
                 "v8ClampedIdx": v8_r["clampedIndex"],
                 "pyLibmClampedIdx": py_clamped,
             })
-        if py_clamped != v8_r["clampedIndex"] or py_raw != v8_r["rawIndex"]:
-            cr_idx_diffs.append({
+        if py_raw != v8_r["rawIndex"]:
+            cr_raw_idx_diffs.append({
                 "id": sv["id"],
                 "category": sv["category"],
                 "n": sv["n"],
                 "alpha": sv["alpha"],
                 "v8RawIdx": v8_r["rawIndex"],
                 "pyLibmRawIdx": py_raw,
+            })
+        if py_clamped != v8_r["clampedIndex"]:
+            cr_clamped_idx_diffs.append({
+                "id": sv["id"],
+                "category": sv["category"],
+                "n": sv["n"],
+                "alpha": sv["alpha"],
                 "v8ClampedIdx": v8_r["clampedIndex"],
                 "pyLibmClampedIdx": py_clamped,
             })
@@ -527,6 +582,7 @@ def main():
             "pointDisagreements": mid_diffs,
             "tailHeadComparison": tail_head_comparison,
         },
+        "topic3_4_bucketSkipExact": t34_ref,
         "topic4_xoshiroPeriodPythonVerify": {
             "prodMatrixMatchesSpec": prod_matches_spec_matrix,
             "allPrimeFactorsVerified": all_prime_verified,
@@ -540,9 +596,11 @@ def main():
         "topic5_v8VsPyLibmCrossCompare": {
             "sampleVectorsCompared": len(cr_pack["sampleVectors"]),
             "powBitDiffCount": len(cr_pow_bit_diffs),
-            "indexDiffCount": len(cr_idx_diffs),
+            "rawIndexDiffCount": len(cr_raw_idx_diffs),
+            "clampedIndexDiffCount": len(cr_clamped_idx_diffs),
             "powBitDiffs": cr_pow_bit_diffs,
-            "indexDiffs": cr_idx_diffs,
+            "rawIndexDiffs": cr_raw_idx_diffs,
+            "clampedIndexDiffs": cr_clamped_idx_diffs,
         },
     }
 
@@ -554,8 +612,11 @@ def main():
     print(f"Topic 3.1 ISS-008: exactSpanAccept={c_iss['exactSpan']['accept']}, exactIdx={c_iss['exactIndex']}, v8Idx={c_iss['v8ClampedIndex']}, pyLibmIdx={c_iss['pyLibmClampedIndex']}")
     print(f"Topic 3.2 small alpha: checked={small_alpha_checked}, exactAllLastAtUmax={small_alpha_exact_all_in_last_bucket_at_umax}, clampOnlyFixesOverflow={small_alpha_clamp_only_fixes_overflow}, diffs={len(small_alpha_ref_diffs)}")
     print(f"Topic 3.3 mid buckets: points={mid_total_points}, v8!=exact={mid_exact_disagreements}, v8!=pyLibm={mid_libm_disagreements}")
+    print(f"Topic 3.4 S01: exactJump={t34_ref['s01']['exactJump']}, v8Jump={t34_ref['s01']['v8Node24Jump']}, pyJump={t34_ref['s01']['pyLibmJump']}, optCExact={t34_ref['s01']['optionCMatchesExact']}")
+    print(f"Topic 3.4 S02: exactJump={t34_ref['s02']['exactJump']}, v8Node24Jump={t34_ref['s02']['v8Node24Jump']}, pyJump={t34_ref['s02']['pyLibmJump']}")
+    print(f"Topic 3.4 S02b: exactJump={t34_ref['s02bNode24']['exactJump']}, v8Node24Jump={t34_ref['s02bNode24']['v8Node24Jump']}, pyJump={t34_ref['s02bNode24']['pyLibmJump']}")
     print(f"Topic 4 xoshiro period independent Python proof: {out['topic4_xoshiroPeriodPythonVerify']['independentFullPeriodProved']}")
-    print(f"Topic 5 V8 vs CPython/MSVC libm on {len(cr_pack['sampleVectors'])} vectors: powBitDiffs={len(cr_pow_bit_diffs)}, indexDiffs={len(cr_idx_diffs)}")
+    print(f"Topic 5 V8 vs CPython/MSVC libm on {len(cr_pack['sampleVectors'])} vectors: powBitDiffs={len(cr_pow_bit_diffs)}, rawIndexDiffs={len(cr_raw_idx_diffs)}, clampedIndexDiffs={len(cr_clamped_idx_diffs)}")
 
 
 if __name__ == "__main__":

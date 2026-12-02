@@ -1,34 +1,30 @@
-=== B-D05 Zero Production Modification Proof ===
+=== B-D05 R1 Zero Production Modification Proof ===
 Workspace: E:\idle-fishing-temp\be002-b-design
 Branch: design/be002-b-company
-HEAD (pre-commit parent): c10341664dafc9c774ba401a436b2a630651689d
-origin/design/be002-b-company: c10341664dafc9c774ba401a436b2a630651689d
+HEAD (pre-commit R1 parent): 4db4009d0345e2f805c771b7df2e1d75205e7bbe
+origin/design/be002-b-company: 4db4009d0345e2f805c771b7df2e1d75205e7bbe
 main: 6115f52e95866e577ac1424a8be8d8ab74c34253
 origin/dev/be-002: 01c2951f259b54b0ee0fa1e2794adf059932f9a2
 
-=== git diff --stat (tracked files) ===
-(empty - zero tracked files modified)
+=== git diff --name-status (against HEAD) ===
+M	reports/design/BE-002-B/company/B-D05/ANALYSIS.md
+M	reports/design/BE-002-B/company/B-D05/DECISIONS_REQUIRED.md
+M	reports/design/BE-002-B/company/B-D05/REPORT.md
+M	reports/design/BE-002-B/company/B-D05/VECTORS.md
+M	reports/design/BE-002-B/company/B-D05/evidence/COMMANDS.md
+M	reports/design/BE-002-B/company/B-D05/evidence/b-d05.test.ts
+M	reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-runner.ts
+M	reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-v8-out.json
+M	reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-vectors.json
+M	reports/design/BE-002-B/company/B-D05/evidence/proto-sampler.ts
+M	reports/design/BE-002-B/company/B-D05/evidence/ref-exact-out.json
+M	reports/design/BE-002-B/company/B-D05/evidence/ref_exact.py
+M	reports/design/BE-002-B/company/B-D05/evidence/run-experiments.ts
+M	reports/design/BE-002-B/company/B-D05/evidence/test-out.txt
+M	reports/design/BE-002-B/company/B-D05/evidence/v8-experiments-out.json
 
-=== git diff --cached --stat ===
-(empty)
-
-=== git status --porcelain (untracked restricted strictly to B-D05) ===
-?? reports/design/BE-002-B/company/B-D05/ANALYSIS.md
-?? reports/design/BE-002-B/company/B-D05/DECISIONS_REQUIRED.md
-?? reports/design/BE-002-B/company/B-D05/REPORT.md
-?? reports/design/BE-002-B/company/B-D05/VECTORS.md
-?? reports/design/BE-002-B/company/B-D05/evidence/COMMANDS.md
-?? reports/design/BE-002-B/company/B-D05/evidence/b-d05.test.ts
-?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-runner.ts
-?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-v8-out.json
-?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-vectors.json
-?? reports/design/BE-002-B/company/B-D05/evidence/proto-sampler.ts
-?? reports/design/BE-002-B/company/B-D05/evidence/ref-exact-out.json
-?? reports/design/BE-002-B/company/B-D05/evidence/ref_exact.py
-?? reports/design/BE-002-B/company/B-D05/evidence/run-experiments.ts
-?? reports/design/BE-002-B/company/B-D05/evidence/test-out.txt
-?? reports/design/BE-002-B/company/B-D05/evidence/v8-experiments-out.json
-?? reports/design/BE-002-B/company/B-D05/evidence/xoshiro-construct.ts
+=== git diff --name-status (outside B-D05, since c10341664dafc9c774ba401a436b2a630651689d) ===
+(empty - zero files modified outside reports/design/BE-002-B/company/B-D05/)
 
 === Key production/test source SHA-256 checksums ===
 4bf2ad5639744d75ee2fd0aa2afae9d168242aed0eb00b9fc8ac2f96b7edb2d3  packages/game-core/src/random/xoshiro.ts

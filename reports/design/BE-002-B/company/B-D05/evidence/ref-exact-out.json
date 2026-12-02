@@ -1673,6 +1673,107 @@
       }
     ]
   },
+  "topic3_4_bucketSkipExact": {
+    "s01": {
+      "id": "S01_alpha1_skip_at_2p52",
+      "n": 9007199187631986,
+      "alpha": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "exactSpan": {
+        "firstOk": true,
+        "lastOk": true,
+        "accept": true,
+        "firstSpanStr": "1.110223032896980230435263e-16",
+        "lastSpanStr": "1.110223032896980230435263e-16",
+        "lastSpanMinusEpsStr": "8.27182369001e-25"
+      },
+      "bd01MatchesExact": true,
+      "j1": "4503599660924999",
+      "j2": "4503599660925000",
+      "exactScaled1": "4503599627370495.74999894201644",
+      "exactScaled2": "4503599627370496.74999893456584",
+      "exactIdx1": 4503599627370495,
+      "exactIdx2": 4503599627370496,
+      "exactJump": 1,
+      "v8Node24Idx1": 4503599627370495,
+      "v8Node24Idx2": 4503599627370497,
+      "v8Node24Jump": 2,
+      "optionCIdx1": 4503599627370495,
+      "optionCIdx2": 4503599627370496,
+      "optionCMatchesExact": true,
+      "pyLibmScaled1": 4503599627370495.5,
+      "pyLibmScaled2": 4503599627370497.0,
+      "pyLibmIdx1": 4503599627370495,
+      "pyLibmIdx2": 4503599627370497,
+      "pyLibmJump": 2
+    },
+    "s02": {
+      "id": "S02_non_alpha1_node22_jump",
+      "n": 9007199254740989,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "exactSpan": {
+        "firstOk": true,
+        "lastOk": true,
+        "accept": true,
+        "firstSpanStr": "1.110223024625165966522729e-16",
+        "lastSpanStr": "1.110223024625156663683148e-16",
+        "lastSpanMinusEpsStr": "1.23259516441e-32"
+      },
+      "bd01MatchesExact": true,
+      "j1": "6279819320405417",
+      "j2": "6279819320405418",
+      "exactScaled1": "6279819320405414.4054636731351",
+      "exactScaled2": "6279819320405415.4054636731351",
+      "exactIdx1": 6279819320405414,
+      "exactIdx2": 6279819320405415,
+      "exactJump": 1,
+      "v8Node24Idx1": 6279819320405414,
+      "v8Node24Idx2": 6279819320405415,
+      "v8Node24Jump": 1,
+      "optionCIdx1": 6279819320405414,
+      "optionCIdx2": 6279819320405415,
+      "optionCMatchesExact": true,
+      "pyLibmScaled1": 6279819320405414.0,
+      "pyLibmScaled2": 6279819320405416.0,
+      "pyLibmIdx1": 6279819320405414,
+      "pyLibmIdx2": 6279819320405416,
+      "pyLibmJump": 2
+    },
+    "s02bNode24": {
+      "id": "S02b_non_alpha1_node24_jump",
+      "n": 9007199187631986,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "exactSpan": {
+        "firstOk": true,
+        "lastOk": true,
+        "accept": true,
+        "firstSpanStr": "1.110223032896989286755876e-16",
+        "lastSpanStr": "1.110223032896979983916228e-16",
+        "lastSpanMinusEpsStr": "8.27182344349e-25"
+      },
+      "bd01MatchesExact": true,
+      "j1": "4503599660925000",
+      "j2": "4503599660925001",
+      "exactScaled1": "4503599627370496.05685176145649",
+      "exactScaled2": "4503599627370497.05685175400589",
+      "exactIdx1": 4503599627370496,
+      "exactIdx2": 4503599627370497,
+      "exactJump": 1,
+      "v8Node24Idx1": 4503599627370495,
+      "v8Node24Idx2": 4503599627370497,
+      "v8Node24Jump": 2,
+      "optionCIdx1": 4503599627370495,
+      "optionCIdx2": 4503599627370497,
+      "optionCMatchesExact": false,
+      "pyLibmScaled1": 4503599627370495.5,
+      "pyLibmScaled2": 4503599627370497.0,
+      "pyLibmIdx1": 4503599627370495,
+      "pyLibmIdx2": 4503599627370497,
+      "pyLibmJump": 2
+    }
+  },
   "topic4_xoshiroPeriodPythonVerify": {
     "prodMatrixMatchesSpec": true,
     "allPrimeFactorsVerified": true,
@@ -1684,9 +1785,10 @@
     "independentFullPeriodProved": true
   },
   "topic5_v8VsPyLibmCrossCompare": {
-    "sampleVectorsCompared": 46,
-    "powBitDiffCount": 3,
-    "indexDiffCount": 2,
+    "sampleVectorsCompared": 52,
+    "powBitDiffCount": 4,
+    "rawIndexDiffCount": 3,
+    "clampedIndexDiffCount": 2,
     "powBitDiffs": [
       {
         "id": "CR_SMP_009",
@@ -1695,6 +1797,8 @@
         "alpha": 6243314768165358,
         "v8PowBits": "0x3fe0000000000000",
         "pyLibmPowBits": "0x3fe0000000000001",
+        "v8RawIdx": 1,
+        "pyLibmRawIdx": 1,
         "v8ClampedIdx": 1,
         "pyLibmClampedIdx": 1
       },
@@ -1705,26 +1809,6 @@
         "alpha": 90525377609555.44,
         "v8PowBits": "0x3fefae147ae147ad",
         "pyLibmPowBits": "0x3fefae147ae147ae",
-        "v8ClampedIdx": 98,
-        "pyLibmClampedIdx": 99
-      },
-      {
-        "id": "CR_SMP_025",
-        "category": "small_alpha_clamp",
-        "n": 11,
-        "alpha": 0.5,
-        "v8PowBits": "0x3fefffffffffffff",
-        "pyLibmPowBits": "0x3ff0000000000000",
-        "v8ClampedIdx": 10,
-        "pyLibmClampedIdx": 10
-      }
-    ],
-    "indexDiffs": [
-      {
-        "id": "CR_SMP_013",
-        "category": "cross_libm_diff",
-        "n": 100,
-        "alpha": 90525377609555.44,
         "v8RawIdx": 98,
         "pyLibmRawIdx": 99,
         "v8ClampedIdx": 98,
@@ -1735,10 +1819,68 @@
         "category": "small_alpha_clamp",
         "n": 11,
         "alpha": 0.5,
+        "v8PowBits": "0x3fefffffffffffff",
+        "pyLibmPowBits": "0x3ff0000000000000",
         "v8RawIdx": 10,
         "pyLibmRawIdx": 11,
         "v8ClampedIdx": 10,
         "pyLibmClampedIdx": 10
+      },
+      {
+        "id": "CR_SMP_050",
+        "category": "bucket_skip_s02",
+        "n": 9007199254740989,
+        "alpha": 1.0000000000000002,
+        "v8PowBits": "0x3fe64f765fd8ada9",
+        "pyLibmPowBits": "0x3fe64f765fd8adaa",
+        "v8RawIdx": 6279819320405415,
+        "pyLibmRawIdx": 6279819320405416,
+        "v8ClampedIdx": 6279819320405415,
+        "pyLibmClampedIdx": 6279819320405416
+      }
+    ],
+    "rawIndexDiffs": [
+      {
+        "id": "CR_SMP_013",
+        "category": "cross_libm_diff",
+        "n": 100,
+        "alpha": 90525377609555.44,
+        "v8RawIdx": 98,
+        "pyLibmRawIdx": 99
+      },
+      {
+        "id": "CR_SMP_025",
+        "category": "small_alpha_clamp",
+        "n": 11,
+        "alpha": 0.5,
+        "v8RawIdx": 10,
+        "pyLibmRawIdx": 11
+      },
+      {
+        "id": "CR_SMP_050",
+        "category": "bucket_skip_s02",
+        "n": 9007199254740989,
+        "alpha": 1.0000000000000002,
+        "v8RawIdx": 6279819320405415,
+        "pyLibmRawIdx": 6279819320405416
+      }
+    ],
+    "clampedIndexDiffs": [
+      {
+        "id": "CR_SMP_013",
+        "category": "cross_libm_diff",
+        "n": 100,
+        "alpha": 90525377609555.44,
+        "v8ClampedIdx": 98,
+        "pyLibmClampedIdx": 99
+      },
+      {
+        "id": "CR_SMP_050",
+        "category": "bucket_skip_s02",
+        "n": 9007199254740989,
+        "alpha": 1.0000000000000002,
+        "v8ClampedIdx": 6279819320405415,
+        "pyLibmClampedIdx": 6279819320405416
       }
     ]
   }

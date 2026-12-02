@@ -22,7 +22,9 @@ import {
   hexBits,
   nextDown,
   nextUp,
+  sampleIndexAlpha1ExactBigInt,
   sampleIndexClamped,
+  sampleIndexOptionC,
   sampleIndexRaw,
   sampleWeightTrace,
   stepUlp,
@@ -498,6 +500,137 @@ const extremeHeadScans = [
   };
 });
 
+// ---------------- 5b. Topic 3.4 (R1): S01/S02 bucket skips, Options A/B/C & perf ----------------
+function evalPairSkip(
+  id: string,
+  a: number,
+  b: number,
+  alpha: number,
+  j1: bigint,
+  j2: bigint,
+  note: string,
+) {
+  const n = b - a + 1;
+  const cert = certifySpan(a, b, alpha);
+  const u1 = u53FromIndex(j1);
+  const u2 = u53FromIndex(j2);
+  const t1 = sampleWeightTrace(a, b, alpha, u1);
+  const t2 = sampleWeightTrace(a, b, alpha, u2);
+  const optC1 = sampleIndexOptionC(n, alpha, u1);
+  const optC2 = sampleIndexOptionC(n, alpha, u2);
+  return {
+    id,
+    note,
+    a,
+    b,
+    n,
+    alpha,
+    alphaBits: hexBits(alpha),
+    bd01Verdict: cert.verdict,
+    bd01Reason: cert.reason,
+    j1: j1.toString(),
+    j2: j2.toString(),
+    floatPair: {
+      scaled1: t1.scaledVal,
+      scaled1Bits: t1.scaledBits,
+      raw1: t1.rawIndex,
+      clamped1: t1.clampedIndex,
+      scaled2: t2.scaledVal,
+      scaled2Bits: t2.scaledBits,
+      raw2: t2.rawIndex,
+      clamped2: t2.clampedIndex,
+      clampedJump: t2.clampedIndex - t1.clampedIndex,
+      skippedBucketInCurrentNode: t2.clampedIndex - t1.clampedIndex >= 2 ? t1.clampedIndex + 1 : null,
+    },
+    optionCPair: {
+      idx1: optC1,
+      idx2: optC2,
+      jump: optC2 - optC1,
+      skippedBucket: optC2 - optC1 >= 2 ? optC1 + 1 : null,
+    },
+  };
+}
+
+const s01Record = evalPairSkip(
+  'S01_alpha1_skip_at_2p52',
+  1,
+  9007199187631986,
+  1,
+  4503599660924999n,
+  4503599660925000n,
+  'Audit S01: alpha=1 deterministic bucket skip at 2^52 exponent boundary (n > 3*2^51)',
+);
+
+const s02Record = evalPairSkip(
+  'S02_non_alpha1_node22_jump',
+  1,
+  9007199254740989,
+  1.0000000000000002,
+  6279819320405417n,
+  6279819320405418n,
+  'Audit S02: Node 22.16.0 & MSVC libm jump +2 (skip 6279819320405415); Node 24.20.0 gives +1 (cross-V8 divergence)',
+);
+
+const s02bNode24Record = evalPairSkip(
+  'S02b_non_alpha1_node24_jump',
+  1,
+  9007199187631986,
+  1.0000000000000002,
+  4503599660925000n,
+  4503599660925001n,
+  'Node 24.20.0 B-D01-legal non-alpha=1 local jump +2 across 2^52 boundary',
+);
+
+// Option C alpha=1 BigInt performance microbenchmark (2,000,000 iterations per n)
+function benchmarkSamplingPaths() {
+  const N_ITERS = 2_000_000;
+  const benchNs = [11, 1000, 9007199187631986];
+  const rows = [];
+  for (const n of benchNs) {
+    const us = new Float64Array(1024);
+    for (let i = 0; i < 1024; i++) {
+      us[i] = (4503599660924500 + i) / POW2_53;
+    }
+    let sink = 0;
+    for (let i = 0; i < 50_000; i++) {
+      const u = us[i & 1023]!;
+      sink += sampleIndexClamped(n, 1, u);
+      sink += sampleIndexAlpha1ExactBigInt(n, u);
+    }
+    const t0 = performance.now();
+    for (let i = 0; i < N_ITERS; i++) {
+      const u = us[i & 1023]!;
+      sink += Math.min(n - 1, Math.floor(n * Math.pow(u, 1)));
+    }
+    const t1 = performance.now();
+    for (let i = 0; i < N_ITERS; i++) {
+      const u = us[i & 1023]!;
+      sink += Math.min(n - 1, Math.floor(n * u));
+    }
+    const t2 = performance.now();
+    for (let i = 0; i < N_ITERS; i++) {
+      const u = us[i & 1023]!;
+      sink += sampleIndexAlpha1ExactBigInt(n, u);
+    }
+    const t3 = performance.now();
+    rows.push({
+      n,
+      iters: N_ITERS,
+      powFloatMs: Number((t1 - t0).toFixed(2)),
+      powFloatNsPerOp: Number((((t1 - t0) * 1e6) / N_ITERS).toFixed(2)),
+      mulFloatMs: Number((t2 - t1).toFixed(2)),
+      mulFloatNsPerOp: Number((((t2 - t1) * 1e6) / N_ITERS).toFixed(2)),
+      bigintAlpha1Ms: Number((t3 - t2).toFixed(2)),
+      bigintAlpha1NsPerOp: Number((((t3 - t2) * 1e6) / N_ITERS).toFixed(2)),
+      estMsPer50kDrawsBigInt: Number(((((t3 - t2) * 1e6) / N_ITERS) * 50_000 / 1e6).toFixed(2)),
+      sinkNonZero: sink > 0,
+    });
+  }
+  return rows;
+}
+
+const perfBenchRows = benchmarkSamplingPaths();
+
 // ---------------- 6. Topic 4: xoshiro128** reachability & algebraic proofs ----------------
 // 6.1 Bijection spot verification for outputScrambler & mix32
 const scramblerSpotInputs = [0, 1, 2, 5, 9, 0x7fffffff, 0x80000000, 0xffffffe0, 0xffffffff, 0x12345678, 0xdeadbeef];
@@ -640,6 +773,14 @@ for (const mp of midBucketProbePoints) {
 pushSV('safe_int', Number.MAX_SAFE_INTEGER - 10, Number.MAX_SAFE_INTEGER, 0.3, (1n << 53n) - 1n, 'high-a clamp keeps weight<=MAX_SAFE_INTEGER');
 pushSV('safe_int', 1, Number.MAX_SAFE_INTEGER, 1, (1n << 53n) - 1n, 'n=MAX_SAFE_INTEGER alpha=1 @ uMax');
 
+// Audit R1 bucket-skip golden vectors: S01, S02, and Node 24 non-alpha=1 jump (S02b)
+pushSV('bucket_skip_s01', 1, 9007199187631986, 1, 4503599660924999n, 'S01 j1: alpha=1 exact=4503599627370495, float=4503599627370495');
+pushSV('bucket_skip_s01', 1, 9007199187631986, 1, 4503599660925000n, 'S01 j2: alpha=1 exact=4503599627370496, float=4503599627370497 (skips 2^52)');
+pushSV('bucket_skip_s02', 1, 9007199254740989, 1.0000000000000002, 6279819320405417n, 'S02 j1: exact=6279819320405414');
+pushSV('bucket_skip_s02', 1, 9007199254740989, 1.0000000000000002, 6279819320405418n, 'S02 j2: exact=6279819320405415, Node22/MSVC=6279819320405416, Node24=6279819320405415');
+pushSV('bucket_skip_s02b', 1, 9007199187631986, 1.0000000000000002, 4503599660925000n, 'S02b j1: Node 24 legal non-alpha=1 pre-jump across 2^52');
+pushSV('bucket_skip_s02b', 1, 9007199187631986, 1.0000000000000002, 4503599660925001n, 'S02b j2: Node 24 legal non-alpha=1 jumps +2 across 2^52');
+
 const vectorPack: CrossRuntimeVectorPack = {
   schema: 'b-d05-cross-runtime-v1',
   generatedBy: `Node ${process.version} / V8 ${process.versions.v8}`,
@@ -687,6 +828,13 @@ const output = {
     extremeTailScans,
     extremeHeadScans,
   },
+  topic3_4_bucketSkipAndOptionsABC: {
+    s01: s01Record,
+    s02: s02Record,
+    s02bNode24: s02bNode24Record,
+    alpha1SkipThresholdExact: (3n * (1n << 51n)).toString(),
+    perfBenchmark: perfBenchRows,
+  },
   topic4_xoshiroReachability: {
     scramblerBijectionChecks,
     twoOutputDirectChecks,
@@ -725,6 +873,8 @@ console.log(`Topic 3.1 ISS-008 n=11 a=858477780502745: B-D01=${iss008Cases[3]!.b
 console.log(`Topic 3.2 pow(uMax, alpha)===1 boundary: largest=${powOneBisections[0]!.largestAlphaPowEqOne} (${powOneBisections[0]!.largestAlphaPowEqOneBits}), ulpFromHalf=${powOneBisections[0]!.ulpFromHalf}`);
 console.log(`Topic 3.3 tail skipped buckets: ${extremeTailScans.map((s) => `${s.id}:${JSON.stringify(s.skippedBucketsInV8TailScan)}`).join(', ')}`);
 console.log(`Topic 3.3 head skipped buckets: ${extremeHeadScans.map((s) => `${s.id}:${JSON.stringify(s.skippedBucketsInV8HeadScan)}`).join(', ')}`);
+console.log(`Topic 3.4 S01 floatJump=${s01Record.floatPair.clampedJump} (skipped=${s01Record.floatPair.skippedBucketInCurrentNode}), optCJump=${s01Record.optionCPair.jump}`);
+console.log(`Topic 3.4 S02 Node24Jump=${s02Record.floatPair.clampedJump} (Node22/MSVC=2), S02b Node24Jump=${s02bNode24Record.floatPair.clampedJump} (skipped=${s02bNode24Record.floatPair.skippedBucketInCurrentNode})`);
 console.log(`Topic 4 constructions verified: ${targetU53Constructions.filter((c) => c.uExactMatch && c.r1Match && c.r2Match).length}/${targetU53Constructions.length}`);
 console.log(`Topic 4 first-draw exhaustive hits: zero=${firstDrawZero.hitsFound}, 2^-53=${firstDrawMinNonZero.hitsFound}, uMax=${firstDrawUmax.hitsFound}`);
 console.log(`Topic 4 period proof: full128=${periodProof.provedFullPeriod128}, step2=${periodProof.provedStep2FullPeriod}`);

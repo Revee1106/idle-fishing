@@ -20,7 +20,9 @@ import {
   U_MAX,
   nextDown,
   nextUp,
+  sampleIndexAlpha1ExactBigInt,
   sampleIndexClamped,
+  sampleIndexOptionC,
   sampleIndexRaw,
   sampleWeightTrace,
   u53FromIndex,
@@ -177,6 +179,45 @@ test('T3-05: Intermediate bucket probe windows are monotone in V8 and skip zero 
   assert.equal(sampleIndexClamped(11, 1, u53FromIndex(jShift)), 10);
 });
 
+// ---------------- Topic 3.4 (R1): S01/S02 bucket skips & Options A/B/C ----------------
+
+test('T3-06: S01 (alpha=1) deterministic bucket skip at 2^52 reproduced and eliminated by Option C BigInt', () => {
+  const n = 9007199187631986;
+  const j1 = 4503599660924999n;
+  const j2 = 4503599660925000n;
+  const u1 = u53FromIndex(j1);
+  const u2 = u53FromIndex(j2);
+  assert.equal(certifySpan(1, n, 1).verdict, 'ACCEPT');
+  assert.equal(n * u1, 4503599627370495.5);
+  assert.equal(n * u2, 4503599627370497);
+  assert.equal(sampleIndexClamped(n, 1, u1), 4503599627370495);
+  assert.equal(sampleIndexClamped(n, 1, u2), 4503599627370497);
+  // Exact Option C BigInt path produces exact consecutive indices (no skip of 2^52)
+  assert.equal(sampleIndexAlpha1ExactBigInt(n, u1), 4503599627370495);
+  assert.equal(sampleIndexAlpha1ExactBigInt(n, u2), 4503599627370496);
+  assert.equal(sampleIndexOptionC(n, 1, u2), 4503599627370496);
+  assert.equal(refOut.topic3_4_bucketSkipExact.s01.optionCMatchesExact, true);
+  assert.equal(refOut.topic3_4_bucketSkipExact.s01.exactJump, 1);
+  assert.equal(refOut.topic3_4_bucketSkipExact.s01.v8Node24Jump, 2);
+});
+
+test('T3-07: S02 cross-V8 divergence (Node 24 vs Node 22/MSVC) and S02b Node 24 non-alpha=1 jump verified', () => {
+  const s02 = refOut.topic3_4_bucketSkipExact.s02;
+  assert.equal(s02.exactSpan.accept, true);
+  assert.equal(s02.bd01MatchesExact, true);
+  assert.equal(s02.exactIdx1, 6279819320405414);
+  assert.equal(s02.exactIdx2, 6279819320405415);
+  // Node 24 gives +1 here while MSVC libm (and Node 22.16.0 audit) gives +2
+  assert.equal(s02.v8Node24Jump, 1);
+  assert.equal(s02.pyLibmJump, 2);
+  // S02b: Node 24 itself also exhibits a +2 local jump on a B-D01-legal non-alpha=1 config
+  const s02b = refOut.topic3_4_bucketSkipExact.s02bNode24;
+  assert.equal(s02b.exactSpan.accept, true);
+  assert.equal(s02b.exactJump, 1);
+  assert.equal(s02b.v8Node24Jump, 2);
+  assert.equal(s02b.pyLibmJump, 2);
+});
+
 // ---------------- Topic 4: xoshiro128** reachability & algebraic proofs ----------------
 
 test('T4-01: outputScrambler and mix32 inverses are exact round-trip bijections', () => {
@@ -236,17 +277,56 @@ test('T4-04: Production next32 transition has machine-verified full period 2^128
 
 // ---------------- Topic 5: Cross-runtime deterministic suite ----------------
 
-test('T5-01: Cross-runtime suite is deterministic and reproducible on Node/V8', () => {
+test('T5-01: Cross-runtime suite is deterministic, checks nextU53 state, and passes structural checks', () => {
   const rerun = runCrossRuntimeSuite(crPack, 'Node rerun');
   assert.equal(rerun.summaryDigestHex, crV8.summaryDigestHex);
   const cmp = compareCrossRuntimeReports(crV8, rerun);
+  assert.equal(cmp.structureValid, true);
   assert.equal(cmp.rngExactMatch, true);
   assert.equal(cmp.sampleBitExactMatch, true);
-  assert.equal(cmp.sampleIndexExactMatch, true);
+  assert.equal(cmp.sampleRawIndexExactMatch, true);
+  assert.equal(cmp.sampleClampedIndexExactMatch, true);
 });
 
-test('T5-02: V8 vs CPython/MSVC libm divergence is captured on cross-runtime vectors (powBitDiffs=3, indexDiffs=2)', () => {
-  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.sampleVectorsCompared, 46);
-  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.powBitDiffCount, 3);
-  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.indexDiffCount, 2);
+test('T5-02: V8 vs CPython/MSVC libm divergence separates powBits, rawIndex, and clampedIndex on 52 vectors', () => {
+  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.sampleVectorsCompared, 52);
+  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.powBitDiffCount, 4);
+  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.rawIndexDiffCount, 3);
+  assert.equal(refOut.topic5_v8VsPyLibmCrossCompare.clampedIndexDiffCount, 2);
+});
+
+test('T5-03: compareCrossRuntimeReports detects missing, duplicate, extra, order, raw-only, and clamped diffs', () => {
+  // Missing vector
+  const missingCand: CrossRuntimeReport = {
+    ...crV8,
+    sampleOutcomes: crV8.sampleOutcomes.slice(0, -1),
+  };
+  const cmpMissing = compareCrossRuntimeReports(crV8, missingCand);
+  assert.equal(cmpMissing.structureValid, false);
+  assert.equal(cmpMissing.sampleStructure.countMatch, false);
+  assert.equal(cmpMissing.sampleStructure.missingIds.length, 1);
+  assert.equal(cmpMissing.sampleClampedIndexExactMatch, false);
+
+  // Duplicate ID
+  const dupCand: CrossRuntimeReport = {
+    ...crV8,
+    sampleOutcomes: [crV8.sampleOutcomes[0]!, ...crV8.sampleOutcomes.slice(0, -1)],
+  };
+  const cmpDup = compareCrossRuntimeReports(crV8, dupCand);
+  assert.equal(cmpDup.structureValid, false);
+  assert.deepEqual(cmpDup.sampleStructure.candidateDuplicates, [crV8.sampleOutcomes[0]!.id]);
+
+  // Raw-only diff (clamped unchanged) vs clamped diff
+  const rawOnlyCand: CrossRuntimeReport = {
+    ...crV8,
+    sampleOutcomes: crV8.sampleOutcomes.map((o, idx) =>
+      idx === 0 ? { ...o, rawIndex: o.rawIndex + 1 } : o,
+    ),
+  };
+  const cmpRawOnly = compareCrossRuntimeReports(crV8, rawOnlyCand);
+  assert.equal(cmpRawOnly.structureValid, true);
+  assert.equal(cmpRawOnly.sampleRawIndexExactMatch, false);
+  assert.equal(cmpRawOnly.sampleRawIndexDiffs.length, 1);
+  assert.equal(cmpRawOnly.sampleClampedIndexExactMatch, true);
+  assert.equal(cmpRawOnly.sampleClampedIndexDiffs.length, 0);
 });

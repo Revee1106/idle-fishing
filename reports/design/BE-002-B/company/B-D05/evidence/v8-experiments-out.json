@@ -10598,6 +10598,140 @@
       }
     ]
   },
+  "topic3_4_bucketSkipAndOptionsABC": {
+    "s01": {
+      "id": "S01_alpha1_skip_at_2p52",
+      "note": "Audit S01: alpha=1 deterministic bucket skip at 2^52 exponent boundary (n > 3*2^51)",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alpha": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "bd01Verdict": "ACCEPT",
+      "bd01Reason": "CERTIFIED",
+      "j1": "4503599660924999",
+      "j2": "4503599660925000",
+      "floatPair": {
+        "scaled1": 4503599627370495.5,
+        "scaled1Bits": "0x432fffffffffffff",
+        "raw1": 4503599627370495,
+        "clamped1": 4503599627370495,
+        "scaled2": 4503599627370497,
+        "scaled2Bits": "0x4330000000000001",
+        "raw2": 4503599627370497,
+        "clamped2": 4503599627370497,
+        "clampedJump": 2,
+        "skippedBucketInCurrentNode": 4503599627370496
+      },
+      "optionCPair": {
+        "idx1": 4503599627370495,
+        "idx2": 4503599627370496,
+        "jump": 1,
+        "skippedBucket": null
+      }
+    },
+    "s02": {
+      "id": "S02_non_alpha1_node22_jump",
+      "note": "Audit S02: Node 22.16.0 & MSVC libm jump +2 (skip 6279819320405415); Node 24.20.0 gives +1 (cross-V8 divergence)",
+      "a": 1,
+      "b": 9007199254740989,
+      "n": 9007199254740989,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "bd01Verdict": "ACCEPT",
+      "bd01Reason": "CERTIFIED",
+      "j1": "6279819320405417",
+      "j2": "6279819320405418",
+      "floatPair": {
+        "scaled1": 6279819320405414,
+        "scaled1Bits": "0x43364f765fd8ada6",
+        "raw1": 6279819320405414,
+        "clamped1": 6279819320405414,
+        "scaled2": 6279819320405415,
+        "scaled2Bits": "0x43364f765fd8ada7",
+        "raw2": 6279819320405415,
+        "clamped2": 6279819320405415,
+        "clampedJump": 1,
+        "skippedBucketInCurrentNode": null
+      },
+      "optionCPair": {
+        "idx1": 6279819320405414,
+        "idx2": 6279819320405415,
+        "jump": 1,
+        "skippedBucket": null
+      }
+    },
+    "s02bNode24": {
+      "id": "S02b_non_alpha1_node24_jump",
+      "note": "Node 24.20.0 B-D01-legal non-alpha=1 local jump +2 across 2^52 boundary",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alpha": 1.0000000000000002,
+      "alphaBits": "0x3ff0000000000001",
+      "bd01Verdict": "ACCEPT",
+      "bd01Reason": "CERTIFIED",
+      "j1": "4503599660925000",
+      "j2": "4503599660925001",
+      "floatPair": {
+        "scaled1": 4503599627370495.5,
+        "scaled1Bits": "0x432fffffffffffff",
+        "raw1": 4503599627370495,
+        "clamped1": 4503599627370495,
+        "scaled2": 4503599627370497,
+        "scaled2Bits": "0x4330000000000001",
+        "raw2": 4503599627370497,
+        "clamped2": 4503599627370497,
+        "clampedJump": 2,
+        "skippedBucketInCurrentNode": 4503599627370496
+      },
+      "optionCPair": {
+        "idx1": 4503599627370495,
+        "idx2": 4503599627370497,
+        "jump": 2,
+        "skippedBucket": 4503599627370496
+      }
+    },
+    "alpha1SkipThresholdExact": "6755399441055744",
+    "perfBenchmark": [
+      {
+        "n": 11,
+        "iters": 2000000,
+        "powFloatMs": 66.43,
+        "powFloatNsPerOp": 33.21,
+        "mulFloatMs": 11.09,
+        "mulFloatNsPerOp": 5.54,
+        "bigintAlpha1Ms": 256.21,
+        "bigintAlpha1NsPerOp": 128.1,
+        "estMsPer50kDrawsBigInt": 6.41,
+        "sinkNonZero": true
+      },
+      {
+        "n": 1000,
+        "iters": 2000000,
+        "powFloatMs": 71.56,
+        "powFloatNsPerOp": 35.78,
+        "mulFloatMs": 6.97,
+        "mulFloatNsPerOp": 3.48,
+        "bigintAlpha1Ms": 307.31,
+        "bigintAlpha1NsPerOp": 153.65,
+        "estMsPer50kDrawsBigInt": 7.68,
+        "sinkNonZero": true
+      },
+      {
+        "n": 9007199187631986,
+        "iters": 2000000,
+        "powFloatMs": 77,
+        "powFloatNsPerOp": 38.5,
+        "mulFloatMs": 32.09,
+        "mulFloatNsPerOp": 16.05,
+        "bigintAlpha1Ms": 351.64,
+        "bigintAlpha1NsPerOp": 175.82,
+        "estMsPer50kDrawsBigInt": 8.79,
+        "sinkNonZero": true
+      }
+    ]
+  },
   "topic4_xoshiroReachability": {
     "scramblerBijectionChecks": [
       {
@@ -11125,9 +11259,9 @@
   "topic5_crossRuntime": {
     "vectorPackCounts": {
       "rngVectors": 6,
-      "sampleVectors": 46
+      "sampleVectors": 52
     },
-    "v8SummaryDigestHex": "c9b8a586",
+    "v8SummaryDigestHex": "36da5459",
     "environments": {
       "Node/V8": "MEASURED (v24.20.0, V8 13.6.233.17-node.53)",
       "Cocos Creator Web": "NOT_RUN",

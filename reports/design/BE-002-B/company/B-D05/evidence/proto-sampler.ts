@@ -122,3 +122,25 @@ export function u53FromIndex(j: bigint): number {
   }
   return Number(j) / POW2_53;
 }
+
+/**
+ * Option C shadow prototype for alpha === 1: exact BigInt integer arithmetic.
+ * For any valid U53 value u = j / 2^53 (0 <= j <= 2^53 - 1) and safe integer n in [1, 2^53 - 1],
+ * returns exact floor(n * j / 2^53) in [0, n - 1] with zero rounding, zero bucket skips,
+ * and zero boundary shifts.
+ */
+export function sampleIndexAlpha1ExactBigInt(n: number, u: number): number {
+  const j = BigInt(u * POW2_53);
+  return Number((BigInt(n) * j) >> 53n);
+}
+
+/**
+ * Option C combined shadow prototype: exact BigInt path when alpha === 1,
+ * frozen binary64 + clamp path otherwise.
+ */
+export function sampleIndexOptionC(n: number, alpha: number, u: number): number {
+  if (alpha === 1) {
+    return sampleIndexAlpha1ExactBigInt(n, u);
+  }
+  return sampleIndexClamped(n, alpha, u);
+}

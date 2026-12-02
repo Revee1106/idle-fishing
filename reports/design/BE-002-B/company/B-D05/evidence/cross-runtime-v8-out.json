@@ -629,7 +629,73 @@
       "clampedIndex": 9007199254740990,
       "clampTriggered": false,
       "weight": 9007199254740991
+    },
+    {
+      "id": "CR_SMP_047",
+      "category": "bucket_skip_s01",
+      "powBits": "0x3fe0000002000047",
+      "powIsOne": false,
+      "scaledBits": "0x432fffffffffffff",
+      "rawIndex": 4503599627370495,
+      "clampedIndex": 4503599627370495,
+      "clampTriggered": false,
+      "weight": 4503599627370496
+    },
+    {
+      "id": "CR_SMP_048",
+      "category": "bucket_skip_s01",
+      "powBits": "0x3fe0000002000048",
+      "powIsOne": false,
+      "scaledBits": "0x4330000000000001",
+      "rawIndex": 4503599627370497,
+      "clampedIndex": 4503599627370497,
+      "clampTriggered": false,
+      "weight": 4503599627370498
+    },
+    {
+      "id": "CR_SMP_049",
+      "category": "bucket_skip_s02",
+      "powBits": "0x3fe64f765fd8ada8",
+      "powIsOne": false,
+      "scaledBits": "0x43364f765fd8ada6",
+      "rawIndex": 6279819320405414,
+      "clampedIndex": 6279819320405414,
+      "clampTriggered": false,
+      "weight": 6279819320405415
+    },
+    {
+      "id": "CR_SMP_050",
+      "category": "bucket_skip_s02",
+      "powBits": "0x3fe64f765fd8ada9",
+      "powIsOne": false,
+      "scaledBits": "0x43364f765fd8ada7",
+      "rawIndex": 6279819320405415,
+      "clampedIndex": 6279819320405415,
+      "clampTriggered": false,
+      "weight": 6279819320405416
+    },
+    {
+      "id": "CR_SMP_051",
+      "category": "bucket_skip_s02b",
+      "powBits": "0x3fe0000002000047",
+      "powIsOne": false,
+      "scaledBits": "0x432fffffffffffff",
+      "rawIndex": 4503599627370495,
+      "clampedIndex": 4503599627370495,
+      "clampTriggered": false,
+      "weight": 4503599627370496
+    },
+    {
+      "id": "CR_SMP_052",
+      "category": "bucket_skip_s02b",
+      "powBits": "0x3fe0000002000048",
+      "powIsOne": false,
+      "scaledBits": "0x4330000000000001",
+      "rawIndex": 4503599627370497,
+      "clampedIndex": 4503599627370497,
+      "clampTriggered": false,
+      "weight": 4503599627370498
     }
   ],
-  "summaryDigestHex": "c9b8a586"
+  "summaryDigestHex": "36da5459"
 }
