@@ -25,11 +25,14 @@
  *   - the result is clamped to the segment endpoint range; NaN is reported as a
  *     fault/null; computed zeros are normalised to +0.
  *
- * Accepted limitation: when the (possibly rescaled) fraction rounds to 0 while x
- * is strictly inside the segment, the anchor value is returned.  The lost
- * correction is bounded by about one interpolation step (see REPORT §…); it only
- * occurs for generic double inputs with subnormal/zero fractions and is not
- * reachable for formal integer-gram curves (t, s >= 2^-53 there).
+ * Accepted limitation (frozen, no general bound claimed): when the fraction
+ * rounds to 0 while x is strictly inside the segment, the anchor value is
+ * returned.  This only occurs for generic double inputs whose exact fraction is
+ * below half the smallest subnormal or whose rescaled x difference rounds to the
+ * same double (R01/R03/R04/R09/R10).  It is not reachable for formal
+ * integer-gram curves: there the x span is at most 2^53-2, the scaling branch is
+ * never entered, and t, s >= 2^-53.  The lost correction is NOT bounded by any
+ * general expression; only the measured points are recorded.
  *
  * Config twin: game-config may only depend on contracts, so the same arithmetic
  * must be duplicated there.  `piecewiseYAtConfig` is a deliberate second copy

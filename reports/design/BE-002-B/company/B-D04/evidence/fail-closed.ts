@@ -117,8 +117,11 @@ export function prepareBound(values: readonly number[]): WorkBound {
 /**
  * FIGHT entry over many species/position/gear paths.  Any uncertifiable path
  * poisons the whole bound regardless of order; a later valid path can never
- * overwrite it and no path is silently treated as zero.  An empty path set is a
- * legitimate zero bound (no reachable species).
+ * overwrite it and no path is silently treated as zero.
+ *
+ * An empty path set means "no reachable species contributes curve work": the
+ * curve contribution is 0 while the stage bound remains `basicMs` (basic reel
+ * work), so the result is `basicMs`, never 0 by itself.
  */
 export function maxFightBasePaths(paths: readonly (number | null)[], basicMs: number): WorkBound {
   if (!Number.isFinite(basicMs)) return { certified: false, reason: 'basic work is not finite' };

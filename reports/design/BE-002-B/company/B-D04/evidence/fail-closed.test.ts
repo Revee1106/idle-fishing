@@ -1,4 +1,4 @@
-﻿/**
+/**
  * B-D04-R1 tests -- fail-closed propagation of an uncertifiable work bound.
  *
  * PROTOTYPE TEST.  Run with:  node --test fail-closed.test.ts
@@ -96,10 +96,12 @@ test('B-D04-F7 multi-path FIGHT: any uncertifiable path fails the whole bound', 
   assert.equal(maxFightBasePaths([54000, null], 6000).certified, false);
 });
 
-test('B-D04-F8 no reachable path is a legitimate zero bound, not an error', () => {
+test('B-D04-F8 no reachable path zeroes the curve contribution only, not the stage bound', () => {
   const bound = maxFightBasePaths([], 6000);
   assert.equal(bound.certified, true);
+  // Empty path set = zero curve contribution; basic reel work (6000) remains.
   assert.equal((bound as Extract<WorkBound, { certified: true }>).baseMs, 6000);
+  assert.notEqual((bound as Extract<WorkBound, { certified: true }>).baseMs, 0);
   assert.equal(accepted(checkStageWorkFixed(bound, bounds(500000, 500000), 'fight')), true);
 });
 

@@ -1,55 +1,39 @@
-﻿# B-D04-R2 zero-modification proof (before revision commit)
-timestamp : 2026-12-02T15:01:33+08:00
+﻿# B-D04 freeze archival -- zero-production-modification proof
+timestamp : 2026-12-02T15:18:24+08:00
 worktree  : E:\idle-fishing-temp\be002-b-design
 branch    : design/be002-b-company
-HEAD      : 2f61089f934761a7e9c2bc5e5123b3658181963f
+HEAD      : 5ffcda10bc0f0f240d4b6b404fa54012297249a9   (R2 approved baseline)
 
 ## git status --porcelain=v1
  M reports/design/BE-002-B/company/B-D04/REPORT.md
  M reports/design/BE-002-B/company/B-D04/evidence/COMMANDS.md
- M reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.json
- M reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.txt
  M reports/design/BE-002-B/company/B-D04/evidence/fail-closed.test.ts
  M reports/design/BE-002-B/company/B-D04/evidence/fail-closed.ts
- M reports/design/BE-002-B/company/B-D04/evidence/gen-vectors.py
- M reports/design/BE-002-B/company/B-D04/evidence/perf-out.json
- M reports/design/BE-002-B/company/B-D04/evidence/perf-out.txt
- M reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.test.ts
  M reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.ts
- M reports/design/BE-002-B/company/B-D04/evidence/ref-out.json
- M reports/design/BE-002-B/company/B-D04/evidence/run-lerp.ts
- M reports/design/BE-002-B/company/B-D04/evidence/run-out.json
- M reports/design/BE-002-B/company/B-D04/evidence/run-out.txt
  M reports/design/BE-002-B/company/B-D04/evidence/test-out.txt
- M reports/design/BE-002-B/company/B-D04/evidence/vectors-in.json
+?? reports/design/BE-002-B/company/B-D04/FREEZE.md
 
 ## git diff --stat HEAD (tracked files)
- reports/design/BE-002-B/company/B-D04/REPORT.md    | 489 ++++++++++-----------
- .../BE-002-B/company/B-D04/evidence/COMMANDS.md    |  20 +-
- .../company/B-D04/evidence/fail-closed-out.json    | 249 ++++++++++-
- .../company/B-D04/evidence/fail-closed-out.txt     |  16 +
- .../company/B-D04/evidence/fail-closed.test.ts     |  52 ++-
- .../BE-002-B/company/B-D04/evidence/fail-closed.ts |  99 ++++-
- .../BE-002-B/company/B-D04/evidence/gen-vectors.py |  48 +-
- .../BE-002-B/company/B-D04/evidence/perf-out.json  |  74 ++--
- .../BE-002-B/company/B-D04/evidence/perf-out.txt   |  26 +-
- .../company/B-D04/evidence/proto-lerp.test.ts      |  52 ++-
- .../BE-002-B/company/B-D04/evidence/proto-lerp.ts  | 133 +++---
- .../BE-002-B/company/B-D04/evidence/ref-out.json   |  50 +++
- .../BE-002-B/company/B-D04/evidence/run-lerp.ts    |  43 +-
- .../BE-002-B/company/B-D04/evidence/run-out.json   | 189 ++++++--
- .../BE-002-B/company/B-D04/evidence/run-out.txt    |  16 +-
- .../BE-002-B/company/B-D04/evidence/test-out.txt   |  70 ++-
- .../company/B-D04/evidence/vectors-in.json         | 157 ++++++-
- 17 files changed, 1271 insertions(+), 512 deletions(-)
-## git diff --name-only HEAD -- packages tests docs config apps (production paths)
+ reports/design/BE-002-B/company/B-D04/REPORT.md    | 68 ++++++++++++++--------
+ .../BE-002-B/company/B-D04/evidence/COMMANDS.md    | 33 ++++++++---
+ .../company/B-D04/evidence/fail-closed.test.ts     |  8 ++-
+ .../BE-002-B/company/B-D04/evidence/fail-closed.ts |  7 ++-
+ .../BE-002-B/company/B-D04/evidence/proto-lerp.ts  | 13 +++--
+ .../BE-002-B/company/B-D04/evidence/test-out.txt   | 56 +++++++++---------
+ 6 files changed, 113 insertions(+), 72 deletions(-)
+## git diff --name-only HEAD -- packages tests docs config apps (production/doc/config paths)
 none
 
-## production source hashes (git rev-parse HEAD:<path>)
+## production source object ids at HEAD (unchanged by this checkpoint)
 33818b2e3a52434242b1fafe1ed7965bb3488ea6  packages/game-core/src/math/numeric.ts
 b956e31904e8d26b6c5cecbf9a9dca13d62281d0  packages/game-config/src/semantics.ts
 1dcac1bb2232f8977e4e0e6eb16fb48495d00b3c  tests/backend/be-002/math.test.ts
 ef3ce111116cfa6a496424b5a0118939dd800313  tests/backend/be-001/rework03-regressions.test.ts
+9339334b866627a024ace505c0ecf560cf5c92d2  packages/contracts/src/index.ts
+
+## scope of the archival commit (added/modified paths)
+all changed paths are inside reports/design/BE-002-B/company/B-D04/
 
 ## conclusion
-all changes are confined to reports/design/BE-002-B/company/B-D04/; production paths are untouched.
+No production source, formal test, frozen document, contract or config file changed.
+The freeze archival only edits REPORT.md, adds FREEZE.md and updates evidence under B-D04.
