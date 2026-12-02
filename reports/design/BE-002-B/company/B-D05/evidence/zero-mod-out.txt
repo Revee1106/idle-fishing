@@ -1,0 +1,38 @@
+=== B-D05 Zero Production Modification Proof ===
+Workspace: E:\idle-fishing-temp\be002-b-design
+Branch: design/be002-b-company
+HEAD (pre-commit parent): c10341664dafc9c774ba401a436b2a630651689d
+origin/design/be002-b-company: c10341664dafc9c774ba401a436b2a630651689d
+main: 6115f52e95866e577ac1424a8be8d8ab74c34253
+origin/dev/be-002: 01c2951f259b54b0ee0fa1e2794adf059932f9a2
+
+=== git diff --stat (tracked files) ===
+(empty - zero tracked files modified)
+
+=== git diff --cached --stat ===
+(empty)
+
+=== git status --porcelain (untracked restricted strictly to B-D05) ===
+?? reports/design/BE-002-B/company/B-D05/ANALYSIS.md
+?? reports/design/BE-002-B/company/B-D05/DECISIONS_REQUIRED.md
+?? reports/design/BE-002-B/company/B-D05/REPORT.md
+?? reports/design/BE-002-B/company/B-D05/VECTORS.md
+?? reports/design/BE-002-B/company/B-D05/evidence/COMMANDS.md
+?? reports/design/BE-002-B/company/B-D05/evidence/b-d05.test.ts
+?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-runner.ts
+?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-v8-out.json
+?? reports/design/BE-002-B/company/B-D05/evidence/cross-runtime-vectors.json
+?? reports/design/BE-002-B/company/B-D05/evidence/proto-sampler.ts
+?? reports/design/BE-002-B/company/B-D05/evidence/ref-exact-out.json
+?? reports/design/BE-002-B/company/B-D05/evidence/ref_exact.py
+?? reports/design/BE-002-B/company/B-D05/evidence/run-experiments.ts
+?? reports/design/BE-002-B/company/B-D05/evidence/test-out.txt
+?? reports/design/BE-002-B/company/B-D05/evidence/v8-experiments-out.json
+?? reports/design/BE-002-B/company/B-D05/evidence/xoshiro-construct.ts
+
+=== Key production/test source SHA-256 checksums ===
+4bf2ad5639744d75ee2fd0aa2afae9d168242aed0eb00b9fc8ac2f96b7edb2d3  packages/game-core/src/random/xoshiro.ts
+9d714e55fb4df39b3770c60ce8ca58f20c21be2e7ad7e241c149d02e499bb3e9  packages/game-core/src/random/random-api.ts
+b0314883cc70f84a7ab09c1f36f9caab8a8a77a75e991f134b9d6c12d7ffd0c0  packages/game-core/src/random/streams.ts
+476d7a711cf1c2f50e7fefaadbf6f9614be5cda08cdbcd84bc51fe11da7bae34  packages/game-config/src/semantics.ts
+3db45ca2595166b8c68e97b00da6c479d3ba75cfabd9b12c7b4f536e6ba01c98  tests/backend/be-001/rework02-invariants.test.ts
