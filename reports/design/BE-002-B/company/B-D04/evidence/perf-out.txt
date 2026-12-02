@@ -1,0 +1,20 @@
+B-D04 performance probe -- curve interpolation and static maximum
+node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+cpu: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 logical)
+method: interleaved rounds=7, median reported
+
+case               implementation            median ns/call   M calls/s
+ordinary curve     production (current)                91.06        11.0
+ordinary curve     candidate A                        113.70         8.8
+ordinary curve     candidate B                        112.49         8.9
+disparity curve    production (current)                77.19        13.0
+disparity curve    candidate A                         92.39        10.8
+disparity curve    candidate B                         93.05        10.7
+static max         production (current)                50.11        20.0
+static max         candidate A twin                   242.23         4.1
+
+ordinary curve / candidate A vs production: x1.25
+ordinary curve / candidate B vs production: x1.24
+disparity curve / candidate A vs production: x1.20
+disparity curve / candidate B vs production: x1.21
+static max / candidate A twin vs production: x4.83

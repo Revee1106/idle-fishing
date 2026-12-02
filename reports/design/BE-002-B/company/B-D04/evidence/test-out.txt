@@ -1,0 +1,21 @@
+﻿✔ B-D04-01 exact first/middle/last control-point hits return the original y (3.5292ms)
+✔ B-D04-02 single-point curves and out-of-domain clamping (0.3329ms)
+✔ B-D04-03 ordinary linear interpolation (0.4467ms)
+✔ B-D04-04 A-F03 x-span overflow keeps interpolating (0.262ms)
+✔ B-D04-05 y-difference overflow stays finite and exact at the endpoints (0.3436ms)
+✔ B-D04-06 extreme constants and magnitude disparity (0.2482ms)
+✔ B-D04-07 static maximum covers endpoints, interior peaks and clamped ends (0.3692ms)
+✔ B-D04-08 schema-legal positive-y curves with real reachable defects (0.2514ms)
+✔ B-D04-09 uncomputable curves report null, never 0 (0.4453ms)
+✔ B-D04-10 every generated vector matches the exact reference within 4 ulp (1.78ms)
+✔ B-D04-11 static maximum never falls below a sampled runtime value (5.1762ms)
+✔ B-D04-12 config twin is bit-identical to the core candidate (1.7317ms)
+✔ B-D04-13 dense scans match the reference and keep their direction (0.954ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.8825

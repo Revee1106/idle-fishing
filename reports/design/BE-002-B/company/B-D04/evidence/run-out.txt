@@ -1,0 +1,89 @@
+B-D04 curve prototype run
+environment: node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+vectors: 80 finite, 8 non-finite, 6 scans
+baseline copy verbatim vs live semantics.ts: true
+probe records reused: 10, reproduced matches: 10
+
+candidate             failures  maxUlp  vector
+A (convex + clamp)    0         1       Y02
+B (endpoint stable)   0         1       Y02
+
+P008-P017 reuse (recorded current -> new candidate A):
+  P008: recorded=0 reproduced=0 match=true new=1
+  P009: recorded=0 reproduced=0 match=true new=1
+  P010: recorded=-1.7e+308 reproduced=-1.7e+308 match=true new=-1.7e+308
+  P011: recorded=0.7 reproduced=0.7 match=true new=0.7
+  P012: recorded=0 reproduced=0 match=true new=1
+  P013: recorded=8.5e+307 reproduced=8.5e+307 match=true new=8.5e+307
+  P014: recorded=1.7e+308 reproduced=1.7e+308 match=true new=1.7e+308
+  P015: recorded=0 reproduced=0 match=true new=1.7e+308
+  P016: recorded="NUM:Infinity" reproduced=null match=true new=0
+  P017: recorded=1e+308 reproduced=1e+308 match=true new=1e+308
+
+key legal/static vectors (current vs new vs reference):
+  P008: current=0 new=1 ref=1 ulp=0
+  P009: current=0 new=1 ref=1 ulp=0
+  P012: current=0 new=1 ref=1 ulp=0
+  P015: current=0 new=1.7e+308 ref=1.7e+308 ulp=0
+  P016: current=0 new=0 ref=0 ulp=0
+  L01: current=0 new=9e+307 ref=9e+307 ulp=0
+  L02: current=0 new=1.0000000000000001e+307 ref=1e+307 ulp=1
+  L03: current=0 new=1 ref=1 ulp=0
+  L04: current=0 new=1 ref=1 ulp=0
+  L05: current=1.999999999991046e+302 new=1.9999999999999998e+302 ref=2e+302 ulp=1
+
+static maxima (range vectors):
+  P014: A=1.7e+308 ref=1.7e+308 current=1.7e+308 samples=true coverCount=yes
+  P015: A=1.7e+308 ref=1.7e+308 current=0 samples=true coverCount=yes
+  P017: A=1e+308 ref=1e+308 current=1e+308 samples=true coverCount=yes
+  S06: A=0.75 ref=0.75 current=0 samples=true coverCount=yes
+  Y05: A=1.7e+308 ref=1.7e+308 current=1.7e+308 samples=true coverCount=yes
+  Y06: A=1.7e+308 ref=1.7e+308 current=1.7e+308 samples=true coverCount=yes
+  X02: A=1.7e+308 ref=1.7e+308 current=1.7e+308 samples=true coverCount=yes
+  X08: A=1e+308 ref=1e+308 current=1e+308 samples=true coverCount=yes
+  X09: A=0 ref=0 current=0 samples=true coverCount=yes
+  L01: A=9e+307 ref=9e+307 current=0 samples=true coverCount=yes
+  L02: A=1.0000000000000001e+307 ref=1e+307 current=0 samples=true coverCount=yes
+  L06: A=53000 ref=53000 current=53000 samples=true coverCount=yes
+  L07: A=500000 ref=500000 current=500000 samples=true coverCount=yes
+  L08: A=54000 ref=54000 current=54000 samples=true coverCount=yes
+  L09: A=10 ref=10 current=10 samples=true coverCount=yes
+  L10: A=5 ref=5 current=5 samples=true coverCount=yes
+  L11: A=1e+308 ref=1e+308 current=1e+308 samples=true coverCount=yes
+  L12: A=5e+307 ref=5e+307 current=5e+307 samples=true coverCount=yes
+  L13: A=5 ref=5 current=5 samples=true coverCount=yes
+  L16: A=1e+308 ref=1e+308 current=1e+308 samples=true coverCount=yes
+  M01: A=900 ref=900 current=900 samples=true coverCount=yes
+  M02: A=900 ref=900 current=900 samples=true coverCount=yes
+  M03: A=1000 ref=1000 current=1000 samples=true coverCount=yes
+  M04: A=0 ref=0 current=0 samples=true coverCount=yes
+  M05: A=6.5 ref=6.5 current=6.5 samples=true coverCount=yes
+  M06: A=1 ref=1 current=1 samples=true coverCount=yes
+  M07: A=2 ref=2 current=2 samples=true coverCount=yes
+  M08: A=10 ref=10 current=10 samples=true coverCount=yes
+  M09: A=10 ref=10 current=10 samples=true coverCount=yes
+  M10: A=900 ref=900 current=900 samples=true coverCount=yes
+
+scans:
+  SC01 (increasing, 129 pts): maxUlp=0 monotone=true twin=true staticMax=1e+308
+  SC02 (decreasing, 129 pts): maxUlp=0 monotone=true twin=true staticMax=1e+308
+  SC03 (increasing, 129 pts): maxUlp=1 monotone=true twin=true staticMax=1
+  SC04 (decreasing, 129 pts): maxUlp=1 monotone=true twin=true staticMax=1e+308
+  SC05 (increasing, 129 pts): maxUlp=1 monotone=true twin=true staticMax=1e-323
+  SC06 (none, 129 pts): maxUlp=0 monotone=true twin=true staticMax=1e+308
+
+non-finite inputs (core must fault, config must return null, never 0):
+  NF01: core=INVALID_ARGUMENT configQuery=null configMax=n/a currentWouldReturn=NaN
+  NF02: core=INVALID_ARGUMENT configQuery=null configMax=n/a currentWouldReturn=NaN
+  NF03: core=null configQuery=n/a configMax=null currentWouldReturn=0
+  NF04: core=null configQuery=n/a configMax=null currentWouldReturn=0
+  NF05: core=INVALID_ARGUMENT configQuery=null configMax=n/a currentWouldReturn=1
+  NF06: core=null configQuery=n/a configMax=null currentWouldReturn=1.5
+  NF07: core=null configQuery=n/a configMax=null currentWouldReturn=2
+  NF08: core=INVALID_ARGUMENT configQuery=null configMax=n/a currentWouldReturn=2
+
+current implementation wrong/throwing on 12 of 80 vectors: P008,P009,P012,P015,S06,X05,X07,L01,L02,L03,L04,L05
+config twin identical to core on every vector and scan: true
+static max covers every sampled runtime value: true
+failures: 0
+ALL PASS: true

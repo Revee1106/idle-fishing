@@ -1,0 +1,99 @@
+{
+ "environment": {
+  "node": "v24.20.0",
+  "v8": "13.6.233.17-node.53",
+  "platform": "win32 x64",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "cpuCount": 8
+ },
+ "method": "interleaved rounds=7, median reported",
+ "statistics": [
+  {
+   "case": "ordinary curve",
+   "implementation": "production (current)",
+   "iterations": 1000000,
+   "rounds": 7,
+   "medianNsPerCall": 91.064,
+   "minNsPerCall": 65.786,
+   "maxNsPerCall": 141.5999,
+   "millionCallsPerSecond": 10.981287885443205
+  },
+  {
+   "case": "ordinary curve",
+   "implementation": "candidate A",
+   "iterations": 1000000,
+   "rounds": 7,
+   "medianNsPerCall": 113.7037,
+   "minNsPerCall": 78.3471,
+   "maxNsPerCall": 133.2973,
+   "millionCallsPerSecond": 8.794788560090833
+  },
+  {
+   "case": "ordinary curve",
+   "implementation": "candidate B",
+   "iterations": 1000000,
+   "rounds": 7,
+   "medianNsPerCall": 112.4874,
+   "minNsPerCall": 89.1867,
+   "maxNsPerCall": 201.866,
+   "millionCallsPerSecond": 8.889884555959156
+  },
+  {
+   "case": "disparity curve",
+   "implementation": "production (current)",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 77.1858,
+   "minNsPerCall": 51.181,
+   "maxNsPerCall": 84.6196,
+   "millionCallsPerSecond": 12.955750928279555
+  },
+  {
+   "case": "disparity curve",
+   "implementation": "candidate A",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 92.3856,
+   "minNsPerCall": 74.6452,
+   "maxNsPerCall": 296.3692,
+   "millionCallsPerSecond": 10.8241977104657
+  },
+  {
+   "case": "disparity curve",
+   "implementation": "candidate B",
+   "iterations": 500000,
+   "rounds": 7,
+   "medianNsPerCall": 93.0536,
+   "minNsPerCall": 71.6748,
+   "maxNsPerCall": 148.4744,
+   "millionCallsPerSecond": 10.746494493496222
+  },
+  {
+   "case": "static max",
+   "implementation": "production (current)",
+   "iterations": 1000000,
+   "rounds": 7,
+   "medianNsPerCall": 50.1091,
+   "minNsPerCall": 37.512,
+   "maxNsPerCall": 91.9257,
+   "millionCallsPerSecond": 19.95645501515693
+  },
+  {
+   "case": "static max",
+   "implementation": "candidate A twin",
+   "iterations": 1000000,
+   "rounds": 7,
+   "medianNsPerCall": 242.2282,
+   "minNsPerCall": 193.494,
+   "maxNsPerCall": 324.2446,
+   "millionCallsPerSecond": 4.128338484123649
+  }
+ ],
+ "ratios": {
+  "ordinary curve / candidate A vs production": 1.2486130633400685,
+  "ordinary curve / candidate B vs production": 1.2352565228850039,
+  "disparity curve / candidate A vs production": 1.1969248229596636,
+  "disparity curve / candidate B vs production": 1.2055792645797543,
+  "static max / candidate A twin vs production": 4.834016176702435
+ }
+}

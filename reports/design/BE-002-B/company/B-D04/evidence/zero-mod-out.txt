@@ -1,0 +1,38 @@
+﻿# B-D04 zero-modification proof (before commit)
+timestamp : 2026-12-02T14:31:28+08:00
+worktree  : E:\idle-fishing-temp\be002-b-design
+branch    : design/be002-b-company
+HEAD      : dab33a83a779386f3641a0deeb60531136cb03c3
+
+## git status --porcelain=v1
+?? reports/design/BE-002-B/company/B-D04/
+
+## git diff --stat HEAD (tracked files)
+## git diff --name-only HEAD (tracked files)
+
+## git ls-files --others --exclude-standard (new files only)
+reports/design/BE-002-B/company/B-D04/REPORT.md
+reports/design/BE-002-B/company/B-D04/evidence/COMMANDS.md
+reports/design/BE-002-B/company/B-D04/evidence/current-config-baseline.ts
+reports/design/BE-002-B/company/B-D04/evidence/gen-vectors.py
+reports/design/BE-002-B/company/B-D04/evidence/perf-out.json
+reports/design/BE-002-B/company/B-D04/evidence/perf-out.txt
+reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.test.ts
+reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.ts
+reports/design/BE-002-B/company/B-D04/evidence/ref-out.json
+reports/design/BE-002-B/company/B-D04/evidence/ref_lerp.py
+reports/design/BE-002-B/company/B-D04/evidence/run-lerp.ts
+reports/design/BE-002-B/company/B-D04/evidence/run-out.json
+reports/design/BE-002-B/company/B-D04/evidence/run-out.txt
+reports/design/BE-002-B/company/B-D04/evidence/run-perf.ts
+reports/design/BE-002-B/company/B-D04/evidence/test-out.txt
+reports/design/BE-002-B/company/B-D04/evidence/vectors-in.json
+
+## production source hashes (git rev-parse HEAD:<path>)
+33818b2e3a52434242b1fafe1ed7965bb3488ea6  packages/game-core/src/math/numeric.ts
+b956e31904e8d26b6c5cecbf9a9dca13d62281d0  packages/game-config/src/semantics.ts
+1dcac1bb2232f8977e4e0e6eb16fb48495d00b3c  tests/backend/be-002/math.test.ts
+ef3ce111116cfa6a496424b5a0118939dd800313  tests/backend/be-001/rework03-regressions.test.ts
+
+## conclusion
+tracked diff is empty; all listed files are new and live under reports/design/BE-002-B/company/B-D04/.
