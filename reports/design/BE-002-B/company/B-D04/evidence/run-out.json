@@ -6,8 +6,8 @@
    "v8": "13.6.233.17-node.53",
    "platform": "win32 x64"
   },
-  "vectors": 80,
-  "scans": 6,
+  "vectors": 88,
+  "scans": 8,
   "nonFiniteVectors": 8,
   "baselineVerbatimMatch": true,
   "probeRecordsReused": 10,
@@ -18,12 +18,17 @@
    "maxUlpVector": "Y02"
   },
   "candidateB": {
-   "failures": 0,
-   "maxUlp": 1,
-   "maxUlpVector": "Y02"
+   "failures": 3,
+   "maxUlp": null,
+   "maxUlpVector": "R01",
+   "failureIds": [
+    "R01",
+    "R03",
+    "R04"
+   ]
   },
   "current": {
-   "wrongOrThrowing": 12,
+   "wrongOrThrowing": 16,
    "ids": [
     "P008",
     "P009",
@@ -36,7 +41,11 @@
     "L02",
     "L03",
     "L04",
-    "L05"
+    "L05",
+    "R01",
+    "R02",
+    "R03",
+    "R04"
    ]
   },
   "staticCoverage": {
@@ -44,6 +53,7 @@
    "allCovered": true
   },
   "twinIdentical": true,
+  "zeroSignsPass": true,
   "legalFailureCount": 0
  },
  "probeRows": [
@@ -1238,6 +1248,118 @@
    "twinMatches": true,
    "staticCoversSamples": true,
    "denseMax": 900
+  },
+  {
+   "id": "R01",
+   "group": "review",
+   "kind": "query",
+   "reference": 2.4703282292062327e-16,
+   "candidateA": 2.4703282292062327e-16,
+   "candidateB": 0,
+   "current": 0,
+   "candidateAUlp": 0,
+   "candidateBUlp": null,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R02",
+   "group": "review",
+   "kind": "query",
+   "reference": 1.1102230246251565e-16,
+   "candidateA": 1.1102230246251565e-16,
+   "candidateB": 1.1102230246251565e-16,
+   "current": 0,
+   "candidateAUlp": 0,
+   "candidateBUlp": 0,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R03",
+   "group": "review",
+   "kind": "query",
+   "reference": -2.4703282292062327e-16,
+   "candidateA": -2.4703282292062327e-16,
+   "candidateB": 0,
+   "current": 0,
+   "candidateAUlp": 0,
+   "candidateBUlp": null,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R04",
+   "group": "review",
+   "kind": "query",
+   "reference": 1.2351641146031166e-16,
+   "candidateA": 1.2351641146031166e-16,
+   "candidateB": 0,
+   "current": 0,
+   "candidateAUlp": 0,
+   "candidateBUlp": null,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R05",
+   "group": "review",
+   "kind": "query",
+   "reference": -0.49999999999999994,
+   "candidateA": -0.49999999999999994,
+   "candidateB": -0.49999999999999994,
+   "current": -0.5,
+   "candidateAUlp": 0,
+   "candidateBUlp": 0,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R06",
+   "group": "review",
+   "kind": "query",
+   "reference": 0,
+   "candidateA": 0,
+   "candidateB": 0,
+   "current": 0,
+   "candidateAUlp": 0,
+   "candidateBUlp": 0,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R07",
+   "group": "review",
+   "kind": "query",
+   "reference": 4.999944335913415e-13,
+   "candidateA": 4.999944335913415e-13,
+   "candidateB": 4.999944335913415e-13,
+   "current": 4.999944335913415e-13,
+   "candidateAUlp": 0,
+   "candidateBUlp": 0,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
+  },
+  {
+   "id": "R08",
+   "group": "review",
+   "kind": "query",
+   "reference": 50000000,
+   "candidateA": 50000000,
+   "candidateB": 50000000,
+   "current": 50000000,
+   "candidateAUlp": 0,
+   "candidateBUlp": 0,
+   "twinMatches": true,
+   "staticCoversSamples": null,
+   "denseMax": null
   }
  ],
  "scanRows": [
@@ -1299,6 +1421,26 @@
    "monotone": true,
    "twinMatches": true,
    "staticMax": 1e+308,
+   "coversScan": true
+  },
+  {
+   "id": "SC07",
+   "direction": "increasing",
+   "points": 41,
+   "maxUlp": 0,
+   "monotone": true,
+   "twinMatches": true,
+   "staticMax": 0.00027161546124355486,
+   "coversScan": true
+  },
+  {
+   "id": "SC08",
+   "direction": "decreasing",
+   "points": 41,
+   "maxUlp": 0,
+   "monotone": true,
+   "twinMatches": true,
+   "staticMax": -2.4703282292062327e-16,
    "coversScan": true
   }
  ],
@@ -1366,6 +1508,62 @@
    "configMax": "n/a",
    "currentWouldReturn": 2,
    "ok": true
+  }
+ ],
+ "signRows": [
+  {
+   "id": "Z01",
+   "expect": "minus0",
+   "core": "minus0",
+   "twin": "minus0",
+   "staticMax": "null",
+   "ok": true
+  },
+  {
+   "id": "Z02",
+   "expect": "plus0",
+   "core": "plus0",
+   "twin": "plus0",
+   "staticMax": "null",
+   "ok": true
+  },
+  {
+   "id": "Z03",
+   "expect": "plus0",
+   "core": "plus0",
+   "twin": "plus0",
+   "staticMax": "plus0",
+   "ok": true
+  },
+  {
+   "id": "Z04",
+   "expect": "plus0",
+   "core": "plus0",
+   "twin": "plus0",
+   "staticMax": "null",
+   "ok": true
+  },
+  {
+   "id": "Z05",
+   "expect": "minus0",
+   "core": "minus0",
+   "twin": "minus0",
+   "staticMax": "null",
+   "ok": true
+  }
+ ],
+ "bFailures": [
+  {
+   "id": "R01",
+   "detail": "B 0 vs ref 2.4703282292062327e-16 (Infinity ulp)"
+  },
+  {
+   "id": "R03",
+   "detail": "B 0 vs ref -2.4703282292062327e-16 (Infinity ulp)"
+  },
+  {
+   "id": "R04",
+   "detail": "B 0 vs ref 1.2351641146031166e-16 (Infinity ulp)"
   }
  ],
  "failures": []

@@ -1,12 +1,12 @@
 B-D04 curve prototype run
 environment: node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
-vectors: 80 finite, 8 non-finite, 6 scans
+vectors: 88 finite, 8 non-finite, 8 scans
 baseline copy verbatim vs live semantics.ts: true
 probe records reused: 10, reproduced matches: 10
 
-candidate             failures  maxUlp  vector
-A (convex + clamp)    0         1       Y02
-B (endpoint stable)   0         1       Y02
+candidate                         failures  maxUlp  vector
+A (anchored + underflow guard)    0         1       Y02
+B (convex, no underflow guard)    3         Infinity       R01  R01,R03,R04
 
 P008-P017 reuse (recorded current -> new candidate A):
   P008: recorded=0 reproduced=0 match=true new=1
@@ -71,6 +71,15 @@ scans:
   SC04 (decreasing, 129 pts): maxUlp=1 monotone=true twin=true staticMax=1e+308
   SC05 (increasing, 129 pts): maxUlp=1 monotone=true twin=true staticMax=1e-323
   SC06 (none, 129 pts): maxUlp=0 monotone=true twin=true staticMax=1e+308
+  SC07 (increasing, 41 pts): maxUlp=0 monotone=true twin=true staticMax=0.00027161546124355486
+  SC08 (decreasing, 41 pts): maxUlp=0 monotone=true twin=true staticMax=-2.4703282292062327e-16
+
++0/-0 golden vectors (exact hit keeps -0, computed zeros are +0):
+  Z01: expect=minus0 core=minus0 twin=minus0 staticMax=null ok=true
+  Z02: expect=plus0 core=plus0 twin=plus0 staticMax=null ok=true
+  Z03: expect=plus0 core=plus0 twin=plus0 staticMax=plus0 ok=true
+  Z04: expect=plus0 core=plus0 twin=plus0 staticMax=null ok=true
+  Z05: expect=minus0 core=minus0 twin=minus0 staticMax=null ok=true
 
 non-finite inputs (core must fault, config must return null, never 0):
   NF01: core=INVALID_ARGUMENT configQuery=null configMax=n/a currentWouldReturn=NaN
@@ -82,7 +91,7 @@ non-finite inputs (core must fault, config must return null, never 0):
   NF07: core=null configQuery=n/a configMax=null currentWouldReturn=2
   NF08: core=INVALID_ARGUMENT configQuery=null configMax=n/a currentWouldReturn=2
 
-current implementation wrong/throwing on 12 of 80 vectors: P008,P009,P012,P015,S06,X05,X07,L01,L02,L03,L04,L05
+current implementation wrong/throwing on 16 of 88 vectors: P008,P009,P012,P015,S06,X05,X07,L01,L02,L03,L04,L05,R01,R02,R03,R04
 config twin identical to core on every vector and scan: true
 static max covers every sampled runtime value: true
 failures: 0

@@ -1,0 +1,21 @@
+B-D04-R1 fail-closed propagation prototype
+node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+verbatim copy vs live semantics.ts: true
+
+case curveMax     basicMs   bounds(maxWork/maxActive)  old    naive  fixed   expected
+F01  null        6000       500000/500000   accept accept reject  accept/accept/reject
+F02  1e+308      1e+308     500000/500000   accept accept reject  accept/accept/reject
+F03  null        6000       100000/500000   accept accept reject  accept/accept/reject
+F04  1000000000  6000       500000/500000   accept accept accept  accept/accept/accept
+F05  54000       6000       100000/60000    accept accept accept  accept/accept/accept
+F06  54001       6000       100000/60000    reject reject reject  reject/reject/reject
+F07  500000      0          500000/500000   accept accept accept  accept/accept/accept
+F08  NaN         6000       500000/500000   accept accept reject  accept/accept/reject
+F09  0           Infinity   500000/500000   accept accept reject  accept/accept/reject
+F10  1e+100      1e+100     500000/400000   reject reject reject  reject/reject/reject
+F11  null        6000      1000000/1000000  accept accept reject  accept/accept/reject
+
+old (silent 0) failures: 0/11
+naive (null -> Infinity) failures: 0/11
+fixed (certified WorkBound) failures: 0/11
+ALL PASS: true

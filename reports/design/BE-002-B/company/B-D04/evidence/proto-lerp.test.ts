@@ -171,7 +171,6 @@ test('B-D04-10 every generated vector matches the exact reference within 4 ulp',
     const ref = refDoc.vectorResults[v.id]!.rounded;
     if (v.query !== undefined) {
       assert.ok(ulpDelta(lerpCurveA(v.points, v.query), ref) <= 4, `${v.id} query`);
-      assert.ok(ulpDelta(lerpCurveB(v.points, v.query), ref) <= 4, `${v.id} query B`);
     } else {
       const max = maxPiecewiseYInRangeConfig(v.points, v.range![0], v.range![1]);
       assert.notEqual(max, null, `${v.id} static max`);
@@ -179,7 +178,7 @@ test('B-D04-10 every generated vector matches the exact reference within 4 ulp',
     }
     checked++;
   }
-  assert.equal(checked, 80);
+  assert.equal(checked, 88);
 });
 
 test('B-D04-11 static maximum never falls below a sampled runtime value', () => {
@@ -197,12 +196,12 @@ test('B-D04-12 config twin is bit-identical to the core candidate', () => {
   for (const v of vectorsDoc.vectors) {
     const xs = v.query !== undefined ? [v.query] : linspace(v.range![0], v.range![1], 9);
     for (const x of xs) {
-      assert.equal(piecewiseYAtConfig(v.points, x), lerpCurveA(v.points, x), `${v.id} at x=${x}`);
+      assert.ok(Object.is(piecewiseYAtConfig(v.points, x), lerpCurveA(v.points, x)), `${v.id} at x=${x}`);
     }
   }
   for (const scan of vectorsDoc.scans) {
     for (const x of scan.xs) {
-      assert.equal(piecewiseYAtConfig(scan.points, x), lerpCurveA(scan.points, x), `${scan.id} at x=${x}`);
+      assert.ok(Object.is(piecewiseYAtConfig(scan.points, x), lerpCurveA(scan.points, x)), `${scan.id} at x=${x}`);
     }
   }
 });
@@ -221,4 +220,28 @@ test('B-D04-13 dense scans match the reference and keep their direction', () => 
       previous = value;
     }
   }
+});
+
+test('B-D04-14 independent-review counterexamples are fixed', () => {
+  const nearA = lerpCurveA(P([[0, 0], [2, 1e308]]), Number.MIN_VALUE);
+  assert.equal(ulpDelta(nearA, 2.4703282292062327e-16) <= 1, true, `R01 ${nearA}`);
+  const nearB = lerpCurveA(P([[0, -1], [1, 1.0000000000000002]]), 0.5);
+  assert.equal(ulpDelta(nearB, 1.1102230246251565e-16) <= 1, true, `R02 ${nearB}`);
+  const negative = lerpCurveA(P([[0, 0], [2, -1e308]]), Number.MIN_VALUE);
+  assert.equal(ulpDelta(negative, -2.4703282292062327e-16) <= 1, true, `R03 ${negative}`);
+  const sSide = lerpCurveA(P([[-Number.MAX_VALUE, 1e308], [2, 0]]), 1.9999999999999998);
+  assert.equal(ulpDelta(sSide, 1.2351641146031166e-16) <= 1, true, `R04 ${sSide}`);
+  // The rejected candidate B (no underflow guard) still returns 0 on R01/R03/R04.
+  assert.equal(lerpCurveB(P([[0, 0], [2, 1e308]]), Number.MIN_VALUE), 0);
+});
+
+test('B-D04-15 +0/-0 policy: an exact hit keeps -0, computed zeros are +0', () => {
+  const zeros = P([[0, -0], [10, -0]]);
+  assert.ok(Object.is(lerpCurveA(zeros, 0), -0));
+  assert.ok(Object.is(piecewiseYAtConfig(zeros, 0), -0));
+  assert.ok(Object.is(lerpCurveA(zeros, 5), 0));
+  assert.ok(Object.is(piecewiseYAtConfig(zeros, 5), 0));
+  assert.ok(Object.is(maxPiecewiseYInRangeConfig(zeros, 2, 8), 0));
+  assert.ok(Object.is(lerpCurveA(P([[0, -1], [10, 1]]), 5), 0));
+  assert.ok(Object.is(lerpCurveA(P([[0, -0], [10, 0]]), 0), -0));
 });

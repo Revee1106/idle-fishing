@@ -1,32 +1,45 @@
-﻿# B-D04 zero-modification proof (before commit)
-timestamp : 2026-12-02T14:31:28+08:00
+﻿# B-D04-R1 zero-modification proof (before revision commit)
+timestamp : 2026-12-02T14:47:45+08:00
 worktree  : E:\idle-fishing-temp\be002-b-design
 branch    : design/be002-b-company
-HEAD      : dab33a83a779386f3641a0deeb60531136cb03c3
+HEAD      : a42f67d22d33b01b293b41370355942685fd5ada
 
 ## git status --porcelain=v1
-?? reports/design/BE-002-B/company/B-D04/
+ M reports/design/BE-002-B/company/B-D04/REPORT.md
+ M reports/design/BE-002-B/company/B-D04/evidence/COMMANDS.md
+ M reports/design/BE-002-B/company/B-D04/evidence/gen-vectors.py
+ M reports/design/BE-002-B/company/B-D04/evidence/perf-out.json
+ M reports/design/BE-002-B/company/B-D04/evidence/perf-out.txt
+ M reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.test.ts
+ M reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.ts
+ M reports/design/BE-002-B/company/B-D04/evidence/ref-out.json
+ M reports/design/BE-002-B/company/B-D04/evidence/run-lerp.ts
+ M reports/design/BE-002-B/company/B-D04/evidence/run-out.json
+ M reports/design/BE-002-B/company/B-D04/evidence/run-out.txt
+ M reports/design/BE-002-B/company/B-D04/evidence/test-out.txt
+ M reports/design/BE-002-B/company/B-D04/evidence/vectors-in.json
+?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.json
+?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed-out.txt
+?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed.test.ts
+?? reports/design/BE-002-B/company/B-D04/evidence/fail-closed.ts
 
 ## git diff --stat HEAD (tracked files)
-## git diff --name-only HEAD (tracked files)
-
-## git ls-files --others --exclude-standard (new files only)
-reports/design/BE-002-B/company/B-D04/REPORT.md
-reports/design/BE-002-B/company/B-D04/evidence/COMMANDS.md
-reports/design/BE-002-B/company/B-D04/evidence/current-config-baseline.ts
-reports/design/BE-002-B/company/B-D04/evidence/gen-vectors.py
-reports/design/BE-002-B/company/B-D04/evidence/perf-out.json
-reports/design/BE-002-B/company/B-D04/evidence/perf-out.txt
-reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.test.ts
-reports/design/BE-002-B/company/B-D04/evidence/proto-lerp.ts
-reports/design/BE-002-B/company/B-D04/evidence/ref-out.json
-reports/design/BE-002-B/company/B-D04/evidence/ref_lerp.py
-reports/design/BE-002-B/company/B-D04/evidence/run-lerp.ts
-reports/design/BE-002-B/company/B-D04/evidence/run-out.json
-reports/design/BE-002-B/company/B-D04/evidence/run-out.txt
-reports/design/BE-002-B/company/B-D04/evidence/run-perf.ts
-reports/design/BE-002-B/company/B-D04/evidence/test-out.txt
-reports/design/BE-002-B/company/B-D04/evidence/vectors-in.json
+ reports/design/BE-002-B/company/B-D04/REPORT.md    | 382 +++++++++++++--------
+ .../BE-002-B/company/B-D04/evidence/COMMANDS.md    |  23 +-
+ .../BE-002-B/company/B-D04/evidence/gen-vectors.py |  37 +-
+ .../BE-002-B/company/B-D04/evidence/perf-out.json  |  74 ++--
+ .../BE-002-B/company/B-D04/evidence/perf-out.txt   |  26 +-
+ .../company/B-D04/evidence/proto-lerp.test.ts      |  31 +-
+ .../BE-002-B/company/B-D04/evidence/proto-lerp.ts  | 210 ++++++-----
+ .../BE-002-B/company/B-D04/evidence/ref-out.json   | 138 ++++++++
+ .../BE-002-B/company/B-D04/evidence/run-lerp.ts    |  65 +++-
+ .../BE-002-B/company/B-D04/evidence/run-out.json   | 212 +++++++++++-
+ .../BE-002-B/company/B-D04/evidence/run-out.txt    |  19 +-
+ .../BE-002-B/company/B-D04/evidence/test-out.txt   |  61 +++-
+ .../company/B-D04/evidence/vectors-in.json         | 322 +++++++++++++++++
+ 13 files changed, 1263 insertions(+), 337 deletions(-)
+## git diff --name-only HEAD -- packages tests docs config apps (production paths)
+none
 
 ## production source hashes (git rev-parse HEAD:<path>)
 33818b2e3a52434242b1fafe1ed7965bb3488ea6  packages/game-core/src/math/numeric.ts
@@ -35,4 +48,4 @@ b956e31904e8d26b6c5cecbf9a9dca13d62281d0  packages/game-config/src/semantics.ts
 ef3ce111116cfa6a496424b5a0118939dd800313  tests/backend/be-001/rework03-regressions.test.ts
 
 ## conclusion
-tracked diff is empty; all listed files are new and live under reports/design/BE-002-B/company/B-D04/.
+all changes are confined to reports/design/BE-002-B/company/B-D04/; production paths are untouched.

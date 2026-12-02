@@ -1,21 +1,50 @@
-﻿✔ B-D04-01 exact first/middle/last control-point hits return the original y (3.5292ms)
-✔ B-D04-02 single-point curves and out-of-domain clamping (0.3329ms)
-✔ B-D04-03 ordinary linear interpolation (0.4467ms)
-✔ B-D04-04 A-F03 x-span overflow keeps interpolating (0.262ms)
-✔ B-D04-05 y-difference overflow stays finite and exact at the endpoints (0.3436ms)
-✔ B-D04-06 extreme constants and magnitude disparity (0.2482ms)
-✔ B-D04-07 static maximum covers endpoints, interior peaks and clamped ends (0.3692ms)
-✔ B-D04-08 schema-legal positive-y curves with real reachable defects (0.2514ms)
-✔ B-D04-09 uncomputable curves report null, never 0 (0.4453ms)
-✔ B-D04-10 every generated vector matches the exact reference within 4 ulp (1.78ms)
-✔ B-D04-11 static maximum never falls below a sampled runtime value (5.1762ms)
-✔ B-D04-12 config twin is bit-identical to the core candidate (1.7317ms)
-✔ B-D04-13 dense scans match the reference and keep their direction (0.954ms)
-ℹ tests 13
+﻿B-D04-R1 fail-closed propagation prototype
+node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+verbatim copy vs live semantics.ts: true
+
+case curveMax     basicMs   bounds(maxWork/maxActive)  old    naive  fixed   expected
+F01  null        6000       500000/500000   accept accept reject  accept/accept/reject
+F02  1e+308      1e+308     500000/500000   accept accept reject  accept/accept/reject
+F03  null        6000       100000/500000   accept accept reject  accept/accept/reject
+F04  1000000000  6000       500000/500000   accept accept accept  accept/accept/accept
+F05  54000       6000       100000/60000    accept accept accept  accept/accept/accept
+F06  54001       6000       100000/60000    reject reject reject  reject/reject/reject
+F07  500000      0          500000/500000   accept accept accept  accept/accept/accept
+F08  NaN         6000       500000/500000   accept accept reject  accept/accept/reject
+F09  0           Infinity   500000/500000   accept accept reject  accept/accept/reject
+F10  1e+100      1e+100     500000/400000   reject reject reject  reject/reject/reject
+F11  null        6000      1000000/1000000  accept accept reject  accept/accept/reject
+
+old (silent 0) failures: 0/11
+naive (null -> Infinity) failures: 0/11
+fixed (certified WorkBound) failures: 0/11
+ALL PASS: true
+✔ B-D04-F1 clamp happens before the finiteness check (documented hazard) (2.565ms)
+✔ B-D04-F2 uncertifiable bounds are rejected before clamping (0.7843ms)
+✔ B-D04-F3 a finite huge bound keeps the normal clamp semantics (0.5399ms)
+✔ B-D04-F4 R3-N02 equality boundary is unchanged (0.8574ms)
+✔ B-D04-F5 maxWorkMs above maxActiveMs still rejects a certified bound (0.9149ms)
+✔ B-D04-F6 uncertifiable stays rejected at every maxWorkMs/maxActiveMs pair (0.6649ms)
+✔ B-D04-01 exact first/middle/last control-point hits return the original y (3.5005ms)
+✔ B-D04-02 single-point curves and out-of-domain clamping (0.3485ms)
+✔ B-D04-03 ordinary linear interpolation (0.4849ms)
+✔ B-D04-04 A-F03 x-span overflow keeps interpolating (0.2714ms)
+✔ B-D04-05 y-difference overflow stays finite and exact at the endpoints (0.4057ms)
+✔ B-D04-06 extreme constants and magnitude disparity (0.2832ms)
+✔ B-D04-07 static maximum covers endpoints, interior peaks and clamped ends (0.3868ms)
+✔ B-D04-08 schema-legal positive-y curves with real reachable defects (0.302ms)
+✔ B-D04-09 uncomputable curves report null, never 0 (0.4682ms)
+✔ B-D04-10 every generated vector matches the exact reference within 4 ulp (1.7485ms)
+✔ B-D04-11 static maximum never falls below a sampled runtime value (9.3403ms)
+✔ B-D04-12 config twin is bit-identical to the core candidate (1.8311ms)
+✔ B-D04-13 dense scans match the reference and keep their direction (1.2193ms)
+✔ B-D04-14 independent-review counterexamples are fixed (0.237ms)
+✔ B-D04-15 +0/-0 policy: an exact hit keeps -0, computed zeros are +0 (0.1913ms)
+ℹ tests 21
 ℹ suites 0
-ℹ pass 13
+ℹ pass 21
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 400.8825
+ℹ duration_ms 596.7253

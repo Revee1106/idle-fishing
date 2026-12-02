@@ -1,0 +1,227 @@
+{
+ "allPass": true,
+ "summary": {
+  "environment": {
+   "node": "v24.20.0",
+   "v8": "13.6.233.17-node.53",
+   "platform": "win32 x64"
+  },
+  "baselineVerbatim": true,
+  "cases": 11,
+  "oldFailures": 0,
+  "naiveFailures": 0,
+  "fixedFailures": 0
+ },
+ "rows": [
+  {
+   "id": "F01",
+   "curveMax": null,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "reject",
+   "note": "review example: uncertifiable curve, maxWorkMs == maxActiveMs; Infinity clamps to 500000 and passes",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F02",
+   "curveMax": 1e+308,
+   "basicMs": 1e+308,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "reject",
+   "note": "finite inputs but the sum overflows to Infinity",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F03",
+   "curveMax": null,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "reject",
+   "note": "naive Infinity is clamped to maxWorkMs=100000, still below maxActiveMs=500000",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F04",
+   "curveMax": 1000000000,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "accept",
+   "note": "legitimate finite huge bound: normal clamp semantics must be preserved",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "accept",
+   "ok": true
+  },
+  {
+   "id": "F05",
+   "curveMax": 54000,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "accept",
+   "note": "R3-N02 equality boundary",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "accept",
+   "ok": true
+  },
+  {
+   "id": "F06",
+   "curveMax": 54001,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 100000,
+    "minRealMs": 1,
+    "maxActiveMs": 60000
+   },
+   "expectOld": "reject",
+   "expectNaive": "reject",
+   "expectFixed": "reject",
+   "note": "R3-N02 one millisecond over",
+   "oldVerdict": "reject",
+   "naiveVerdict": "reject",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F07",
+   "curveMax": 500000,
+   "basicMs": 0,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "accept",
+   "note": "certified finite bound exactly at the limit",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "accept",
+   "ok": true
+  },
+  {
+   "id": "F08",
+   "curveMax": null,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "reject",
+   "note": "NaN bound: current wiring converts it to Infinity and then clamps",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F09",
+   "curveMax": 0,
+   "basicMs": null,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 500000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "reject",
+   "note": "basic work overflow",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F10",
+   "curveMax": 1e+100,
+   "basicMs": 1e+100,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 500000,
+    "minRealMs": 1,
+    "maxActiveMs": 400000
+   },
+   "expectOld": "reject",
+   "expectNaive": "reject",
+   "expectFixed": "reject",
+   "note": "certified finite bound above the active limit; normal clamp to maxWorkMs still exceeds maxActiveMs",
+   "oldVerdict": "reject",
+   "naiveVerdict": "reject",
+   "fixedVerdict": "reject",
+   "ok": true
+  },
+  {
+   "id": "F11",
+   "curveMax": null,
+   "basicMs": 6000,
+   "bounds": {
+    "minWorkMs": 1,
+    "maxWorkMs": 1000000,
+    "minRealMs": 1,
+    "maxActiveMs": 1000000
+   },
+   "expectOld": "accept",
+   "expectNaive": "accept",
+   "expectFixed": "reject",
+   "note": "same fail-open with a larger equal pair",
+   "oldVerdict": "accept",
+   "naiveVerdict": "accept",
+   "fixedVerdict": "reject",
+   "ok": true
+  }
+ ],
+ "failures": []
+}

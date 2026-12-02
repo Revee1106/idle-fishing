@@ -47,6 +47,7 @@ const vectorsDoc = JSON.parse(readFileSync(join(here, 'vectors-in.json'), 'utf8'
   vectors: Vector[];
   nonFinite: NonFiniteVector[];
   scans: Scan[];
+  signVectors: { id: string; points: CurvePoint[]; query?: number; range?: [number, number]; expect: 'plus0' | 'minus0' }[];
 };
 const refDoc = JSON.parse(readFileSync(join(here, 'ref-out.json'), 'utf8')) as {
   vectorResults: Record<string, RefResult>;
@@ -202,6 +203,7 @@ const rows: {
   denseMax: number | null;
 }[] = [];
 const failures: { id: string; detail: string }[] = [];
+const bFailures: { id: string; detail: string }[] = [];
 const maxUlp = { A: { ulp: 0, id: '' }, B: { ulp: 0, id: '' } };
 
 for (const v of vectorsDoc.vectors) {
@@ -222,8 +224,8 @@ for (const v of vectorsDoc.vectors) {
     if (ulpA > maxUlp.A.ulp) maxUlp.A = { ulp: ulpA, id: v.id };
     if (ulpB > maxUlp.B.ulp) maxUlp.B = { ulp: ulpB, id: v.id };
     if (!closeEnough(valueA, ref.rounded)) failures.push({ id: v.id, detail: `A ${valueA} vs ref ${ref.rounded} (${ulpA} ulp)` });
-    if (!closeEnough(valueB, ref.rounded)) failures.push({ id: v.id, detail: `B ${valueB} vs ref ${ref.rounded} (${ulpB} ulp)` });
-    if (twin !== valueA) failures.push({ id: v.id, detail: `config twin ${String(twin)} != core ${valueA}` });
+    if (!closeEnough(valueB, ref.rounded)) bFailures.push({ id: v.id, detail: `B ${valueB} vs ref ${ref.rounded} (${ulpB} ulp)` });
+    if (!Object.is(twin, valueA)) failures.push({ id: v.id, detail: `config twin ${String(twin)} != core ${valueA}` });
     rows.push({
       id: v.id,
       group: v.group,
@@ -234,7 +236,7 @@ for (const v of vectorsDoc.vectors) {
       current,
       candidateAUlp: ulpA,
       candidateBUlp: ulpB,
-      twinMatches: twin === valueA,
+      twinMatches: Object.is(twin, valueA),
       staticCoversSamples: null,
       denseMax: null,
     });
@@ -256,7 +258,7 @@ for (const v of vectorsDoc.vectors) {
     if (ulpA > maxUlp.A.ulp) maxUlp.A = { ulp: ulpA, id: v.id };
     if (ulpB > maxUlp.B.ulp) maxUlp.B = { ulp: ulpB, id: v.id };
     if (!closeEnough(maxA, ref.rounded)) failures.push({ id: v.id, detail: `A max ${maxA} vs ref ${ref.rounded} (${ulpA} ulp)` });
-    if (!closeEnough(maxB, ref.rounded)) failures.push({ id: v.id, detail: `B max ${maxB} vs ref ${ref.rounded} (${ulpB} ulp)` });
+    if (!closeEnough(maxB, ref.rounded)) bFailures.push({ id: v.id, detail: `B max ${maxB} vs ref ${ref.rounded} (${ulpB} ulp)` });
 
     const samples = linspace(minX, maxX, 65);
     let denseMax = -Infinity;
@@ -265,7 +267,7 @@ for (const v of vectorsDoc.vectors) {
     for (const x of samples) {
       const value = lerpCurveA(v.points, x);
       const twin = piecewiseYAtConfig(v.points, x);
-      if (twin !== value) {
+      if (!Object.is(twin, value)) {
         twinOk = false;
         failures.push({ id: v.id, detail: `twin mismatch at x=${x}` });
         break;
@@ -321,7 +323,7 @@ for (const scan of vectorsDoc.scans) {
     const value = lerpCurveA(scan.points, scan.xs[i]);
     values.push(value);
     const twin = piecewiseYAtConfig(scan.points, scan.xs[i]);
-    if (twin !== value) twinOk = false;
+    if (!Object.is(twin, value)) twinOk = false;
     const ulp = ulpDelta(value, refValues[i]);
     if (ulp > scanUlp) scanUlp = ulp;
     if (ulp > 4) failures.push({ id: scan.id, detail: `scan x=${scan.xs[i]}: ${value} vs ref ${refValues[i]} (${ulp} ulp)` });
@@ -393,6 +395,36 @@ for (const v of vectorsDoc.nonFinite) {
   nonFiniteRows.push({ id: v.id, coreCode, configQuery, configMax, currentWouldReturn, ok });
 }
 
+// ---- +0 / -0 policy vectors ----------------------------------------------
+// Exact hits preserve a stored -0; every computed zero is normalised to +0.
+const signRows: { id: string; expect: string; core: string; twin: string; staticMax: string; ok: boolean }[] = [];
+const describeZero = (value: number | null): string => {
+  if (value === null) return 'null';
+  if (Object.is(value, -0)) return 'minus0';
+  if (Object.is(value, 0)) return 'plus0';
+  return String(value);
+};
+for (const v of vectorsDoc.signVectors) {
+  let coreValue: number | null;
+  let twinValue: number | null;
+  let maxValue: number | null = null;
+  if (v.query !== undefined) {
+    coreValue = lerpCurveA(v.points, v.query);
+    twinValue = piecewiseYAtConfig(v.points, v.query);
+  } else {
+    maxValue = maxPiecewiseYInRangeConfig(v.points, v.range![0], v.range![1]);
+    coreValue = maxValue;
+    twinValue = maxValue;
+  }
+  const expected = v.expect;
+  const ok =
+    describeZero(coreValue) === expected &&
+    describeZero(twinValue) === expected &&
+    (maxValue === null || describeZero(maxValue) === expected);
+  if (!ok) failures.push({ id: v.id, detail: `zero sign: core=${describeZero(coreValue)} twin=${describeZero(twinValue)} expected=${expected}` });
+  signRows.push({ id: v.id, expect: expected, core: describeZero(coreValue), twin: describeZero(twinValue), staticMax: describeZero(maxValue), ok });
+}
+
 // ---- summary and output ---------------------------------------------------
 const currentWrong = rows.filter((r) => {
   const current = r.current;
@@ -408,22 +440,24 @@ const summary = {
   baselineVerbatimMatch: baselineVerbatim,
   probeRecordsReused: probeRows.length,
   probeReproductionMatches: probeRows.filter((r) => r.matchesRecording).length,
-  candidateA: { failures: failures.filter((f) => f.detail.startsWith('A ') || f.detail.startsWith('A max')).length, maxUlp: maxUlp.A.ulp, maxUlpVector: maxUlp.A.id },
-  candidateB: { failures: failures.filter((f) => f.detail.startsWith('B ') || f.detail.startsWith('B max')).length, maxUlp: maxUlp.B.ulp, maxUlpVector: maxUlp.B.id },
+  candidateA: { failures: failures.length, maxUlp: maxUlp.A.ulp, maxUlpVector: maxUlp.A.id },
+  candidateB: { failures: bFailures.length, maxUlp: maxUlp.B.ulp, maxUlpVector: maxUlp.B.id, failureIds: bFailures.map((f) => f.id) },
   current: { wrongOrThrowing: currentWrong.length, ids: currentWrong.map((r) => r.id) },
   staticCoverage: { rangeVectors: rows.filter((r) => r.kind === 'range').length, allCovered: rows.filter((r) => r.kind === 'range').every((r) => r.staticCoversSamples === true) },
   twinIdentical: rows.every((r) => r.twinMatches) && scanRows.every((s) => s.twinMatches),
+  zeroSignsPass: signRows.every((r) => r.ok),
   legalFailureCount: legalRows.filter((r) => !closeEnough(r.candidateA, r.reference)).length,
 };
 const allPass =
   failures.length === 0 &&
   baselineVerbatim &&
   probeRows.every((r) => r.matchesRecording) &&
-  summary.legalFailureCount === 0;
+  summary.legalFailureCount === 0 &&
+  summary.zeroSignsPass;
 
 writeFileSync(
   join(here, 'run-out.json'),
-  JSON.stringify({ allPass, summary, probeRows, rows, scanRows, nonFiniteRows, failures }, null, 1) + '\n',
+  JSON.stringify({ allPass, summary, probeRows, rows, scanRows, nonFiniteRows, signRows, bFailures, failures }, null, 1) + '\n',
   'utf8'
 );
 
@@ -435,9 +469,9 @@ push(`vectors: ${vectorsDoc.vectors.length} finite, ${vectorsDoc.nonFinite.lengt
 push(`baseline copy verbatim vs live semantics.ts: ${baselineVerbatim}`);
 push(`probe records reused: ${probeRows.length}, reproduced matches: ${probeRows.filter((r) => r.matchesRecording).length}`);
 push('');
-push('candidate             failures  maxUlp  vector');
-push(`A (convex + clamp)    ${summary.candidateA.failures}         ${summary.candidateA.maxUlp}       ${summary.candidateA.maxUlpVector}`);
-push(`B (endpoint stable)   ${summary.candidateB.failures}         ${summary.candidateB.maxUlp}       ${summary.candidateB.maxUlpVector}`);
+push('candidate                         failures  maxUlp  vector');
+push(`A (anchored + underflow guard)    ${summary.candidateA.failures}         ${summary.candidateA.maxUlp}       ${summary.candidateA.maxUlpVector}`);
+push(`B (convex, no underflow guard)    ${summary.candidateB.failures}         ${summary.candidateB.maxUlp}       ${summary.candidateB.maxUlpVector}  ${summary.candidateB.failureIds.join(',')}`);
 push('');
 push('P008-P017 reuse (recorded current -> new candidate A):');
 for (const r of probeRows) {
@@ -457,6 +491,11 @@ push('');
 push('scans:');
 for (const s of scanRows) {
   push(`  ${s.id} (${s.direction}, ${s.points} pts): maxUlp=${s.maxUlp} monotone=${s.monotone} twin=${s.twinMatches} staticMax=${s.staticMax}`);
+}
+push('');
+push('+0/-0 golden vectors (exact hit keeps -0, computed zeros are +0):');
+for (const r of signRows) {
+  push(`  ${r.id}: expect=${r.expect} core=${r.core} twin=${r.twin} staticMax=${r.staticMax} ok=${r.ok}`);
 }
 push('');
 push('non-finite inputs (core must fault, config must return null, never 0):');

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """B-D04 evidence: deterministic curve vectors for the interpolation / static
 maximum study.
 
@@ -155,6 +155,24 @@ def main() -> None:
     vectors.append(vec("M09", "static", [(0, 10), (10, 0)], rng=(-5, 15)))
     vectors.append(vec("M10", "static", [(0, 1000), (100, 0)], rng=(10, 90)))
 
+    # ---- independent-review counterexamples and underflow guards ----------
+    vectors.append(vec("R01", "review", [(0, 0), (2, 1e308)], 5e-324,
+                       note="review A: fraction t = MIN_VALUE/2 underflows; exact 2.4703282292062327e-16"))
+    vectors.append(vec("R02", "review", [(0, -1), (1, 1.0000000000000002)], 0.5,
+                       note="review B: 2*0.5 cancels the 2^-52 bit in dy; exact 1.1102230246251565e-16"))
+    vectors.append(vec("R03", "review", [(0, 0), (2, -1e308)], 5e-324,
+                       note="review A with negative endpoint"))
+    vectors.append(vec("R04", "review", [(-M, 1e308), (2, 0)], 1.9999999999999998,
+                       note="s-side fraction underflow with an overflowed span"))
+    vectors.append(vec("R05", "review", [(0, -1), (1, 1.0000000000000002)], 0.25,
+                       note="review B off midpoint"))
+    vectors.append(vec("R06", "review", [(0, -1e308), (1, 1e308)], 0.5,
+                       note="opposite signs cancel exactly to zero"))
+    vectors.append(vec("R07", "review", [(0, 0), (2, 1e308)], 1e-320,
+                       note="fraction just above the underflow threshold"))
+    vectors.append(vec("R08", "review", [(0, 0), (2, 1e308)], 1e-300,
+                       note="fraction far above the underflow threshold"))
+
     # ---- non-finite inputs (encoded) -------------------------------------
     non_finite = [
         {"id": "NF01", "group": "nonfinite", "points": [["0", "INF"], ["1", "1"]], "query": "0.5"},
@@ -178,9 +196,25 @@ def main() -> None:
         {"id": "SC04", "direction": "decreasing", "points": [(0, 1e308), (1, 1)], "xs": lin(0, 1)},
         {"id": "SC05", "direction": "increasing", "points": [(0, 5e-324), (10, 1e-323)], "xs": lin(0, 10)},
         {"id": "SC06", "direction": "none", "points": [(0, 0), (5, 1e308), (10, 0)], "xs": lin(0, 10)},
+        # Underflow-guard boundary scans: the fraction crosses 2^-1075 and the
+        # smallest normalised subnormal fractions.
+        {"id": "SC07", "direction": "increasing", "points": [(0, 0), (2, 1e308)],
+         "xs": [5e-324 * (2.0 ** k) for k in range(0, 41)]},
+        {"id": "SC08", "direction": "decreasing", "points": [(0, 0), (2, -1e308)],
+         "xs": [5e-324 * (2.0 ** k) for k in range(0, 41)]},
     ]
     for scan in scans:
         scan["points"] = [{"x": float(x), "y": float(y)} for x, y in scan["points"]]
+
+    # Sign policy vectors: an exact hit preserves a stored -0, every computed
+    # zero is normalised to +0.  Handled by the TypeScript side only.
+    sign_vectors = [
+        {"id": "Z01", "points": [{"x": 0, "y": -0.0}, {"x": 10, "y": -0.0}], "query": 0, "expect": "minus0"},
+        {"id": "Z02", "points": [{"x": 0, "y": -0.0}, {"x": 10, "y": -0.0}], "query": 5, "expect": "plus0"},
+        {"id": "Z03", "points": [{"x": 0, "y": -0.0}, {"x": 10, "y": -0.0}], "range": [2, 8], "expect": "plus0"},
+        {"id": "Z04", "points": [{"x": 0, "y": -1}, {"x": 10, "y": 1}], "query": 5, "expect": "plus0"},
+        {"id": "Z05", "points": [{"x": 0, "y": -0.0}, {"x": 10, "y": 0.0}], "query": 0, "expect": "minus0"},
+    ]
 
     payload = {
         "generator": "gen-vectors.py",
@@ -188,6 +222,7 @@ def main() -> None:
         "vectors": vectors,
         "nonFinite": non_finite,
         "scans": scans,
+        "signVectors": sign_vectors,
     }
     OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT}: {len(vectors)} finite vectors, {len(non_finite)} non-finite, {len(scans)} scans")
