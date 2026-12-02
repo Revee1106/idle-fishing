@@ -157,7 +157,7 @@ git diff --name-only 5cf2ef7..HEAD | Select-String -NotMatch `
 | 3 | 已批准规则与待裁决事项分离 | `DESIGN_DECISIONS_REQUIRED.md` 裁决登记（D01 已裁决） |
 | 4 | 所有生产修改有已批准来源 | `IMPLEMENTATION_SCOPE.md` 每行对应专项与 X 编号 |
 | 5 | 历史测试预期变更有依据 | `ACCEPTANCE_VECTORS.md` R2-N05/R2-N07 段 |
-| 6 | 版本兼容建议有事实前提 | `DESIGN_DECISIONS_REQUIRED.md` 仓库事实表 + `UNKNOWN`；A 仅为推荐方向 |
+| 6 | 版本兼容建议有事实前提 | `DESIGN_DECISIONS_REQUIRED.md` 仓库事实 + 负责人 2026-12-02 书面确认；方案 A 已批准，未来正式发行仍保留版本门禁 |
 | 7 | 未完成业务验收未标通过 | 全部整改后结果 `NOT_RUN`；G2/G3 未签署 |
 | 8 | 证据与文件引用可定位 | §7；链接检查通过 |
 | 9 | 零生产修改 | §6；8 新增 + 1 修改 |
@@ -173,19 +173,19 @@ git diff --name-only 5cf2ef7..HEAD | Select-String -NotMatch `
 | D01 外部诊断 | `DESIGN_DECISIONS_REQUIRED.md` 改为「已裁决」；`ALGORITHM_PROPOSAL.md` 写入 `CFG03_RESOLUTION` + `shapeAlpha` 指针 + `ERROR` + `FIRST_BELOW`/`LAST_BELOW`/`BUDGET_EXHAUSTED`，内部三态、`UNRESOLVED` fail-closed、不新增公共错误码 |
 | 跨运行时门禁 | `ACCEPTANCE_VECTORS.md` G3-01 扩展至 D01/D03/D04/D05/D06；明确 `alpha=1` 全量向量与 12 条黄金为硬门禁；配置认证器只在部署环境验证；`IMPLEMENTATION_SCOPE.md` 同步目标端数学资产 |
 | 证据台账 | 更正为 `numeric-out.json` 117 条 + `config-out.json` 25 条 = 142 条；零修改命令纳入 07 自身；登记 8 新增 + 1 修改 |
-| 版本裁决 | 维持 `UNKNOWN`；方案 A 记录为负责人**推荐方向**、前提未确认；未自行宣布无兼容义务 |
+| 版本裁决 | 负责人 2026-12-02 书面确认发行事实并批准方案 A；`UNKNOWN` 已按确认更新；未来正式发行后仍按 doc 19 保留版本兼容门禁 |
 
-**最终综合设计归档（含冻结声明）尚未执行**，待负责人完成发行事实与统一 `engineVersion` 裁决后另行授权。
+**最终综合设计归档已于 2026-12-02 执行**，权威摘要见 [FREEZE.md](../FREEZE.md)；本检查点所在提交为最终冻结提交。
 
 ## 11. 未完成项与风险（不阻塞本轮收口）
 
 | 项 | 状态 | 去向 |
 |---|---|---|
-| 发布事实（正式包、旧引擎、用户存档、可恢复 Attempt） | **UNKNOWN** | 负责人提供；决定 A/B 兼容路径 |
+| 发布事实（正式包、旧引擎、用户存档、可恢复 Attempt） | **已确认（2026-12-02）**：尚未正式发行，无必须兼容的历史，开发测试存档可重建 | 方案 A 已批准；正式发行后恢复版本门禁 |
 | M06 progress 百万分数量化与拆分尾差 | 未裁决 | 后续 M06 |
 | 跨运行时非线性浮点差异 | 未实测 | G3-01/02，逐项裁决 |
 | 24h 离线结算、单切片、正式业务全链 | `NOT_RUN` | G2/G3 |
 
 ## 12. 声明
 
-本文件不改变任何专项冻结、不关闭 ISS-007/008/009、不构成最终设计冻结、生产整改或发行放行；只证明本轮综合设计在身份、来源、数量、勘误与零修改方面可复核。
+本文件不改变任何专项冻结、不关闭 ISS-007/008/009、不构成生产整改或发行放行；综合设计最终冻结见 [FREEZE.md](../FREEZE.md)。本文件只证明综合设计在身份、来源、数量、勘误与零修改方面可复核。
