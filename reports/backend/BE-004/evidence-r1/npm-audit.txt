@@ -1,0 +1,5 @@
+{ error: '[NOT_IMPLEMENTED] /-/npm/v1/security/* not implemented yet' }
+npm warn audit 404 Not Found - POST https://registry.npmmirror.com/-/npm/v1/security/advisories/bulk - [NOT_IMPLEMENTED] /-/npm/v1/security/* not implemented yet
+npm error audit endpoint returned an error
+npm error A complete log of this run can be found in: C:\Users\catji\AppData\Local\npm-cache\_logs\2026-12-03T13_44_21_458Z-debug-0.log
+ExitCode=1

@@ -1291,6 +1291,8 @@ function prepareBound(values: readonly number[]): WorkBound {
  * B-D02 scheme A: the complete fight work upper bound over every structurally
  * reachable rod/line/position path, including fish that overload the gear but
  * can still enter FIGHTING. Only permanently unsatisfiable paths are excluded.
+ * M04 weights species independently of activity. A positive-activity neighbor
+ * can enable a bite that draws a zero-activity population in the same pool.
  * A path without reachable species keeps its basic reel work (curve
  * contribution 0). Any uncertifiable curve/basic/sum poisons the whole bound,
  * independent of path order. Three-valued `unknown` eligibility is retained.
@@ -1303,14 +1305,13 @@ function maxFightBaseBound(config: GameConfig): WorkBound {
 
   const speciesByPosition = new Map<string, Set<string>>();
   const addSpecies = (positionId: string, speciesId: string): void => {
-    const species = config.species[speciesId];
-    if (species === undefined || !(species.baseActivity > 0)) return;
+    if (config.species[speciesId] === undefined) return;
     const set = speciesByPosition.get(positionId) ?? new Set<string>();
     set.add(speciesId);
     speciesByPosition.set(positionId, set);
   };
   for (const population of Object.values(config.populations)) {
-    if (population.baseWeight > 0 && population.activityMultiplier > 0 && !isPermanentlyUnsatisfiable(config, population.eligibility)) {
+    if (population.baseWeight > 0 && !isPermanentlyUnsatisfiable(config, population.eligibility)) {
       addSpecies(population.positionId, population.speciesId);
     }
   }
@@ -1320,7 +1321,6 @@ function maxFightBaseBound(config: GameConfig): WorkBound {
       if (modifier.channel !== 'TEMP_POPULATION') continue;
       if (
         modifier.population.baseWeight > 0 &&
-        modifier.population.activityMultiplier > 0 &&
         !isPermanentlyUnsatisfiable(config, modifier.population.eligibility)
       ) {
         addSpecies(modifier.population.positionId, modifier.population.speciesId);
