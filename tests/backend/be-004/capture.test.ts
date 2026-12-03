@@ -184,16 +184,19 @@ test('fault-injected nonfinite load and mismatched locked fish are rejected', ()
   assert.throws(() => capture({ ...fish, grade: 'NORMAL' }, snap, risks, config), fault('CONFIG_INVALID'));
 });
 
-test('released exponent=2000 leads to zero strength difficulty for an actually sampled fish', () => {
-  const baseline = configFixture();
-  const raw = structuredClone(baseline);
+test('the former RELEASE exponent conflict rejects before sampling and under explicit runtime fault injection', () => {
+  const raw = configFixture();
   raw.species['species.carp'].combat.sustainExponent = 2000;
-  const { config, fish, snap } = scenario(release(raw));
+  const result = validateConfig(rawJson(sealConfig(raw)), 'RELEASE');
+  assert.equal(result.ok, false);
+  assert.equal('data' in result, false);
+  assert.ok(result.error.issues.some(({ path, code, message }) => path === '/config/species/species.carp/combat/sustainExponent' &&
+    code === 'CFG04_PHYSICAL' && message.startsWith('SUSTAIN_POW_UNREPRESENTABLE ')));
+  const { config, fish, snap } = scenario(release());
   assert.equal(fish.weightG, 50);
-  assert.equal(combat(fish, config).sustainN, 0);
-  assert.equal(capture(fish, snap, risks, release(baseline)).physicalPass, true);
-  assert.throws(() => capture(fish, snap, risks, config),
-    { ...fault('NUMERIC_LIMIT'), message: 'strength difficulty underflows binary64' });
+  assert.equal(capture(fish, snap, risks, config).physicalPass, true);
+  assert.throws(() => combat(fish, raw), { ...fault('NUMERIC_LIMIT'), message: 'sustain power underflows binary64' });
+  assert.throws(() => capture(fish, snap, risks, raw), fault('NUMERIC_LIMIT'));
 });
 
 test('node fraction uses the zero and upper endpoints and a BigInt floor on quantized millionths', () => {

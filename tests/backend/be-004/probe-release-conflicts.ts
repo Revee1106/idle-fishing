@@ -11,7 +11,13 @@ for (const blocker of ['normal-day-zero', 'sustain-underflow']) {
   if (blocker === 'normal-day-zero') raw.environment['env.pond'].byDay['phase.day'].color.normal = 0;
   else raw.species['species.carp'].combat.sustainExponent = 2000;
   const pack = validateConfig(rawJson(sealConfig(raw)), 'RELEASE');
-  if (!pack.ok) throw new Error('blocker has changed: ' + JSON.stringify(pack.error));
+  if (!pack.ok) {
+    console.log(JSON.stringify({
+      blocker, change, hash: raw.contentHash, release: pack.ok, error: pack.error,
+      hasSnapshot: 'data' in pack, modelsInvoked: false,
+    }, null, 2));
+    continue;
+  }
   const { config, issues } = pack.data;
   const snap = cast(config);
   const ctx = context(config);

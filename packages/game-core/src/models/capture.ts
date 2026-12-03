@@ -26,8 +26,11 @@ function combatAt(weight: number, species: Species) {
   const profile = species.combat;
   const reference = positive(profile.referenceG ?? species.referenceG, 'combat reference weight');
   const w = weight / reference;
-  const sustainN = finiteResult(positive(profile.sustainN, 'sustain force') *
-    Math.pow(w, nonnegative(profile.sustainExponent, 'sustain exponent')), 'sustain load');
+  const sustainBase = positive(profile.sustainN, 'sustain force');
+  const power = finiteResult(Math.pow(w, nonnegative(profile.sustainExponent, 'sustain exponent')), 'sustain power');
+  if (power <= 0) throw numericLimit('sustain power underflows binary64');
+  const sustainN = finiteResult(sustainBase * power, 'sustain load');
+  if (sustainN <= 0) throw numericLimit('sustain load underflows binary64');
   const burstExtraN = finiteResult(nonnegative(profile.burstExtraN, 'burst force') *
     Math.pow(w, nonnegative(profile.burstExponent, 'burst exponent')), 'burst load');
   return {

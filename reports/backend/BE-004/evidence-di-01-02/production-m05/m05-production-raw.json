@@ -1,0 +1,648 @@
+{
+  "schema": "be-004-m05-production-v1",
+  "runtime": "Node v24.20.0 / V8 13.6.233.17-node.53 / Cocos ESM",
+  "samples": [
+    {
+      "id": "CR_SMP_001",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "weightG": 161,
+      "index": 0
+    },
+    {
+      "id": "CR_SMP_002",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x01a56e1fc2f8f359",
+      "uBits": "0x0000000000000000",
+      "weightG": 161,
+      "index": 0
+    },
+    {
+      "id": "CR_SMP_003",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 171,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_004",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c6",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 171,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_005",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c7",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 171,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_006",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c8",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 171,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_007",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46cd",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 171,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_008",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46ce",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 170,
+      "index": 9
+    },
+    {
+      "id": "CR_SMP_009",
+      "a": 1,
+      "b": 2,
+      "n": 2,
+      "alphaBits": "0x43362e42fefa39ee",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 2,
+      "index": 1
+    },
+    {
+      "id": "CR_SMP_010",
+      "a": 1,
+      "b": 2,
+      "n": 2,
+      "alphaBits": "0x43362e42fefa39ef",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 2,
+      "index": 1
+    },
+    {
+      "id": "CR_SMP_011",
+      "a": 1,
+      "b": 2,
+      "n": 2,
+      "alphaBits": "0x43362e42fefa39f0",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 1,
+      "index": 0
+    },
+    {
+      "id": "CR_SMP_012",
+      "a": 1,
+      "b": 100,
+      "n": 100,
+      "alphaBits": "0x42d495453e6fd4db",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 100,
+      "index": 99
+    },
+    {
+      "id": "CR_SMP_013",
+      "a": 1,
+      "b": 100,
+      "n": 100,
+      "alphaBits": "0x42d495453e6fd4dc",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 99,
+      "index": 98
+    },
+    {
+      "id": "CR_SMP_014",
+      "a": 1,
+      "b": 1000,
+      "n": 1000,
+      "alphaBits": "0x42a064670d979c72",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 1000,
+      "index": 999
+    },
+    {
+      "id": "CR_SMP_015",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3f847ae147ae147b",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_016",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3f847ae147ae147b",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_017",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fb999999999999a",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_018",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fb999999999999a",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_019",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fd3333333333333",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_020",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fd3333333333333",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_021",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fdf5c28f5c28f5c",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_022",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fdf5c28f5c28f5c",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_023",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fdfffffffffffff",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_024",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fdfffffffffffff",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_025",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fe0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_026",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fe0000000000000",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_027",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fe0000000000001",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_028",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fe0000000000001",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_029",
+      "a": 1,
+      "b": 2,
+      "n": 2,
+      "alphaBits": "0x3f93521cfb2b78c2",
+      "uBits": "0x3ca0000000000000",
+      "weightG": 1,
+      "index": 0
+    },
+    {
+      "id": "CR_SMP_030",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fb0b5af6308ac3c",
+      "uBits": "0x3ca0000000000000",
+      "weightG": 1,
+      "index": 0
+    },
+    {
+      "id": "CR_SMP_031",
+      "a": 1,
+      "b": 100,
+      "n": 100,
+      "alphaBits": "0x3fc00ba879a53736",
+      "uBits": "0x3ca0000000000000",
+      "weightG": 2,
+      "index": 1
+    },
+    {
+      "id": "CR_SMP_032",
+      "a": 1,
+      "b": 1000,
+      "n": 1000,
+      "alphaBits": "0x3fc8117cb677d2d1",
+      "uBits": "0x3ca0000000000000",
+      "weightG": 2,
+      "index": 1
+    },
+    {
+      "id": "CR_SMP_033",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fd3333333333333",
+      "uBits": "0x3fb27c493f05b2f8",
+      "weightG": 5,
+      "index": 4
+    },
+    {
+      "id": "CR_SMP_034",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x3fd3333333333333",
+      "uBits": "0x3fb27c493f05b300",
+      "weightG": 6,
+      "index": 5
+    },
+    {
+      "id": "CR_SMP_035",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x4000000000000000",
+      "uBits": "0x3fe5930b9707ea11",
+      "weightG": 5,
+      "index": 4
+    },
+    {
+      "id": "CR_SMP_036",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x4000000000000000",
+      "uBits": "0x3fe5930b9707ea12",
+      "weightG": 6,
+      "index": 5
+    },
+    {
+      "id": "CR_SMP_037",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c6",
+      "uBits": "0x3feffffffffffffd",
+      "weightG": 9,
+      "index": 8
+    },
+    {
+      "id": "CR_SMP_038",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c6",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 10,
+      "index": 9
+    },
+    {
+      "id": "CR_SMP_039",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c6",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 10,
+      "index": 9
+    },
+    {
+      "id": "CR_SMP_040",
+      "a": 1,
+      "b": 11,
+      "n": 11,
+      "alphaBits": "0x4308663f793c46c6",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 11,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_041",
+      "a": 1,
+      "b": 100,
+      "n": 100,
+      "alphaBits": "0x42d495453e6fd4b6",
+      "uBits": "0x3feffffffffffffd",
+      "weightG": 98,
+      "index": 97
+    },
+    {
+      "id": "CR_SMP_042",
+      "a": 1,
+      "b": 100,
+      "n": 100,
+      "alphaBits": "0x42d495453e6fd4b6",
+      "uBits": "0x3feffffffffffffe",
+      "weightG": 99,
+      "index": 98
+    },
+    {
+      "id": "CR_SMP_043",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000000000000",
+      "weightG": 4503599627370496,
+      "index": 4503599627370495
+    },
+    {
+      "id": "CR_SMP_044",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000000000001",
+      "weightG": 4503599627370497,
+      "index": 4503599627370496
+    },
+    {
+      "id": "CR_SMP_045",
+      "a": 9007199254740981,
+      "b": 9007199254740991,
+      "n": 11,
+      "alphaBits": "0x3fd3333333333333",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 9007199254740991,
+      "index": 10
+    },
+    {
+      "id": "CR_SMP_046",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 9007199254740991,
+      "index": 9007199254740990
+    },
+    {
+      "id": "CR_SMP_047",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000047",
+      "weightG": 4503599627370496,
+      "index": 4503599627370495
+    },
+    {
+      "id": "CR_SMP_048",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000048",
+      "weightG": 4503599627370497,
+      "index": 4503599627370496
+    },
+    {
+      "id": "CR_SMP_049",
+      "a": 1,
+      "b": 9007199254740989,
+      "n": 9007199254740989,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe64f765fd8ada9",
+      "weightG": 6279819320405415,
+      "index": 6279819320405414
+    },
+    {
+      "id": "CR_SMP_050",
+      "a": 1,
+      "b": 9007199254740989,
+      "n": 9007199254740989,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe64f765fd8adaa",
+      "weightG": 6279819320405416,
+      "index": 6279819320405415
+    },
+    {
+      "id": "CR_SMP_051",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe0000002000048",
+      "weightG": 4503599627370496,
+      "index": 4503599627370495
+    },
+    {
+      "id": "CR_SMP_052",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000001",
+      "uBits": "0x3fe0000002000049",
+      "weightG": 4503599627370498,
+      "index": 4503599627370497
+    }
+  ],
+  "goldens": [
+    {
+      "id": "G01",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000047",
+      "weightG": 4503599627370496,
+      "index": 4503599627370495
+    },
+    {
+      "id": "G02",
+      "a": 1,
+      "b": 9007199187631986,
+      "n": 9007199187631986,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fe0000002000048",
+      "weightG": 4503599627370497,
+      "index": 4503599627370496
+    },
+    {
+      "id": "G03",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fed1745d1745d17",
+      "weightG": 170,
+      "index": 9
+    },
+    {
+      "id": "G04",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "weightG": 161,
+      "index": 0
+    },
+    {
+      "id": "G05",
+      "a": 161,
+      "b": 171,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 171,
+      "index": 10
+    },
+    {
+      "id": "G06",
+      "a": 161,
+      "b": 161,
+      "n": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "weightG": 161,
+      "index": 0
+    },
+    {
+      "id": "G07",
+      "a": 161,
+      "b": 161,
+      "n": 1,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 161,
+      "index": 0
+    },
+    {
+      "id": "G08",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x0000000000000000",
+      "weightG": 1,
+      "index": 0
+    },
+    {
+      "id": "G09",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3ca0000000000000",
+      "weightG": 1,
+      "index": 0
+    },
+    {
+      "id": "G10",
+      "a": 1,
+      "b": 9007199254740991,
+      "n": 9007199254740991,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 9007199254740991,
+      "index": 9007199254740990
+    },
+    {
+      "id": "G11",
+      "a": 9007199254740981,
+      "b": 9007199254740991,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fefffffffffffff",
+      "weightG": 9007199254740991,
+      "index": 10
+    },
+    {
+      "id": "G12",
+      "a": 9007199254740981,
+      "b": 9007199254740991,
+      "n": 11,
+      "alphaBits": "0x3ff0000000000000",
+      "uBits": "0x3fed1745d1745d17",
+      "weightG": 9007199254740990,
+      "index": 9
+    }
+  ]
+}

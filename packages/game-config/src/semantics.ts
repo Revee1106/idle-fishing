@@ -23,6 +23,7 @@ import { certifySpan, spanRejectionReason } from './span.ts';
 import { maxPiecewiseYInRangeConfig } from './curve.ts';
 import { quantizeCertifiedWork } from './work-quantization.ts';
 import { waitRateRejection } from './wait-rate-certification.ts';
+import { rodControlEndpoints, sustainDifficultyRejection } from './sustain-difficulty-certification.ts';
 
 const GRADES = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'] as const;
 const CONDITION_MAX_DEPTH = 32;
@@ -1027,6 +1028,12 @@ function checkBounds(
   }
 }
 
+function checkNormalColorWeight(value: number, path: string, issues: ConfigIssue[]): void {
+  if (!Number.isFinite(value) || value <= 0) {
+    issues.push(makeIssue(path, 'CFG03_NORMAL_COLOR_WEIGHT', 'normal color modifier must be finite and positive'));
+  }
+}
+
 function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
   const probability = config.probability;
   if (!(probability.stealthMaxLoss < 1)) {
@@ -1111,7 +1118,21 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
     }
     for (const [colorId, value] of Object.entries(population.colorMultipliers)) {
       if (value < 0) issues.push(makeIssue(`${populationPath}/colorMultipliers/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color multiplier must be non-negative'));
+      if (colorId === 'normal') checkNormalColorWeight(value, pointer(populationPath, 'colorMultipliers', colorId), issues);
     }
+  }
+
+  for (const [key, event] of Object.entries(config.events)) {
+    if (event.category !== 'ENVIRONMENT') continue;
+    event.modifiers.forEach((modifier, index) => {
+      const path = pointer(P.events(key), 'modifiers', index);
+      if (modifier.channel === 'TEMP_POPULATION' && hasOwn(modifier.population.colorMultipliers, 'normal')) {
+        checkNormalColorWeight(modifier.population.colorMultipliers.normal,
+          pointer(path, 'population', 'colorMultipliers', 'normal'), issues);
+      } else if (modifier.channel === 'COLOR_WEIGHT' && modifier.colorId === 'normal') {
+        checkNormalColorWeight(modifier.factor, pointer(path, 'factor'), issues);
+      }
+    });
   }
 
   for (const [key, bait] of Object.entries(config.baits)) {
@@ -1145,10 +1166,11 @@ function checkCfg03(config: GameConfig, issues: ConfigIssue[]): void {
       }
       for (const [colorId, value] of Object.entries(factors.color)) {
         if (value < 0) issues.push(makeIssue(`${path}/color/${colorId}`, 'CFG03_NEGATIVE_WEIGHT', 'color weight must be non-negative'));
+        if (colorId === 'normal') checkNormalColorWeight(value, pointer(path, 'color', colorId), issues);
       }
     };
-    for (const [phase, factors] of Object.entries(profile.byDay)) checkFactors(factors, `${profilePath}/byDay/${phase}`);
-    for (const [weatherId, factors] of Object.entries(profile.byWeather)) checkFactors(factors, `${profilePath}/byWeather/${weatherId}`);
+    for (const [phase, factors] of Object.entries(profile.byDay)) checkFactors(factors, pointer(profilePath, 'byDay', phase));
+    for (const [weatherId, factors] of Object.entries(profile.byWeather)) checkFactors(factors, pointer(profilePath, 'byWeather', weatherId));
   }
 }
 
@@ -1455,9 +1477,14 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   orderedRange(capture.strengthNodeRange, '/config/capture/strengthNodeRange');
   orderedRange(capture.hookNodeRange, '/config/capture/hookNodeRange');
 
+  const controls = rodControlEndpoints(config.rods);
   for (const [key, species] of Object.entries(config.species)) {
     const speciesPath = P.species(key);
     const combat = species.combat;
+    const rejection = sustainDifficultyRejection(species, capture.forceReferenceN, controls);
+    if (rejection !== undefined) {
+      issues.push(makeIssue(pointer(speciesPath, 'combat', rejection.field), 'CFG04_PHYSICAL', rejection.message));
+    }
     if (!(combat.sustainN > 0)) issues.push(makeIssue(`${speciesPath}/combat/sustainN`, 'CFG04_PHYSICAL', 'sustainN must be positive'));
     if (combat.burstExtraN < 0) issues.push(makeIssue(`${speciesPath}/combat/burstExtraN`, 'CFG04_PHYSICAL', 'burstExtraN must be non-negative'));
     if (combat.sustainExponent < 0) issues.push(makeIssue(`${speciesPath}/combat/sustainExponent`, 'CFG04_PHYSICAL', 'sustainExponent must be non-negative'));

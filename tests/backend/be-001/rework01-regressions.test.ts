@@ -304,12 +304,22 @@ test('R01-RES discrete resolution: moderate alpha passes, extreme alpha is rejec
 });
 
 test('R01-ECO zero weights and zero activity remain legal when not the only population', () => {
-  const result = run((config) => {
+  function zeroPopulation(config: GameConfig, colorId: string): void {
     config.populations['population.pond.zero'] = {
       id: 'population.pond.zero', positionId: 'position.pond.shore', speciesId: 'species.carp',
-      baseWeight: 0, activityMultiplier: 0, gradeMultipliers: { TINY: 0 }, colorMultipliers: { normal: 0 },
+      baseWeight: 0, activityMultiplier: 0, gradeMultipliers: { TINY: 0 }, colorMultipliers: { [colorId]: 0 },
       environmentProfileId: 'env.pond', eligibility: all(),
     };
+  }
+
+  const original = run((config) => zeroPopulation(config, 'normal'));
+  assert.equal(original.ok, false);
+  assert.equal(has(original, 'CFG03_NORMAL_COLOR_WEIGHT', '/config/populations/population.pond.zero/colorMultipliers/normal'), true);
+
+  const result = run((config) => {
+    const colors = config.species['species.carp'].colors;
+    colors.push({ ...colors[0], id: 'gold' });
+    zeroPopulation(config, 'gold');
   });
   assert.equal(result.ok, true);
 });

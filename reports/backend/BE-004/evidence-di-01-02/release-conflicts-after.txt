@@ -1,0 +1,47 @@
+{
+  "blocker": "normal-day-zero",
+  "change": {
+    "path": "/config/environment/env.pond/byDay/phase.day/color/normal",
+    "value": 0
+  },
+  "hash": "c94fce5a0daf549225b9a67e9ceb99b10e611d1a31a7e9057accafff3152a16e",
+  "release": false,
+  "error": {
+    "code": "CONFIG_INVALID",
+    "retryable": false,
+    "issues": [
+      {
+        "path": "/config/environment/env.pond/byDay/phase.day/color/normal",
+        "code": "CFG03_NORMAL_COLOR_WEIGHT",
+        "message": "normal color modifier must be finite and positive",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "hasSnapshot": false,
+  "modelsInvoked": false
+}
+{
+  "blocker": "sustain-underflow",
+  "change": {
+    "path": "/config/species/species.carp/combat/sustainExponent",
+    "value": 2000
+  },
+  "hash": "79303552131d3b58f86816dd57fbef8670f980bbeaa4883ddf6b46f0718e1568",
+  "release": false,
+  "error": {
+    "code": "CONFIG_INVALID",
+    "retryable": false,
+    "issues": [
+      {
+        "path": "/config/species/species.carp/combat/sustainExponent",
+        "code": "CFG04_PHYSICAL",
+        "message": "SUSTAIN_POW_UNREPRESENTABLE endpoint=min weightG=50 wRef=100 sustainExponent=2000 sustainN=20 forceReferenceN=50 C_min=1 C_max=1.2 control=1.2 r=0.5 pow=0",
+        "severity": "ERROR"
+      }
+    ]
+  },
+  "hasSnapshot": false,
+  "modelsInvoked": false
+}
+ExitCode=0

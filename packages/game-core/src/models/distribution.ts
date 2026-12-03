@@ -1,6 +1,7 @@
 import type {
   BaitDef, Bounds, Candidate, CoreApi, DeepReadonly, EnvFactors, Grade, PopulationDef, SpeciesDef,
 } from '@idle-fishing/contracts';
+import { numericLimit } from '../faults.ts';
 import { evaluatePopulationCondition } from './conditions.ts';
 import { modelModifiers, populationsAt, type ResolvedModifier } from './model-environment.ts';
 import { configFault, lockedPosition, lockedVersion, nonnegative, own, proportion, requiredDef } from './invariants.ts';
@@ -58,6 +59,12 @@ function activityAverage(entries: readonly { activity: number; baseWeight: numbe
   const { scaled, total } = maxScaled(entries.map(({ baseWeight }) => baseWeight));
   const sum = entries.reduce((acc, { activity }, i) => acc + scaled[i] * (activity / maxActivity), 0);
   return sum / total * maxActivity;
+}
+
+function requireNormalProbability(probability: number, populationId: string): void {
+  if (!Number.isFinite(probability) || probability <= 0) {
+    throw numericLimit(`normal color probability is not representable: ${populationId}`);
+  }
 }
 
 export const distribution: CoreApi['distribution'] = (cast, ctx, conditionState) => {
@@ -119,10 +126,12 @@ export const distribution: CoreApi['distribution'] = (cast, ctx, conditionState)
         ? factors : [...factors, luckMultiplier(luck, curve)], 'color weight');
       return { id: color.id, weight };
     });
-    if (!colorWeights.some(({ id, weight }) => id === 'normal' && weight > 0)) {
+    const normalIndex = colorWeights.findIndex(({ id }) => id === 'normal');
+    if (normalIndex === -1 || !(colorWeights[normalIndex].weight > 0)) {
       throw configFault(`normal color must remain positive: ${pop.id}`);
     }
     const colorProbabilities = probabilities(colorWeights.map(({ weight }) => weight));
+    requireNormalProbability(colorProbabilities[normalIndex], pop.id);
     const colors = colorWeights.map(({ id }, i) => ({ id, probability: colorProbabilities[i] }));
     const special = colors.reduce((sum, color) => color.id === 'normal' ? sum : sum + color.probability, 0);
     const cap = proportion(rules.specialColorCap, 'special color cap');
@@ -131,6 +140,7 @@ export const distribution: CoreApi['distribution'] = (cast, ctx, conditionState)
         color.probability = color.id === 'normal' ? 1 - cap : color.probability * (cap / special);
       }
     }
+    requireNormalProbability(colors[normalIndex].probability, pop.id);
     candidates.push({ populationId: pop.id, speciesId: species.id, weight, probability: 0, grades, colors });
     const activityEnv = channelFactor('ACTIVITY', day, weather, events, rules.activityBounds);
     const activity = product([species.baseActivity, pop.activityMultiplier, activityEnv], 'population activity');

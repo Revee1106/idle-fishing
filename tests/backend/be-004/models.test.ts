@@ -34,13 +34,16 @@ test('M04-02 explicit regional bait zero takes precedence; M04-03 zero grades yi
   assert.equal(waitRate(cast(config), result, config, 1), '0');
 });
 
-test('released DAY profile that forbids normal is rejected by the runtime guard', () => {
+test('the former RELEASE day conflict is rejected both at the entrance and under runtime fault injection', () => {
   const raw = configFixture();
   raw.environment['env.pond'].byDay['phase.day'].color.normal = 0;
   const pack = validateConfig(rawJson(sealConfig(raw)), 'RELEASE');
-  assert.equal(pack.ok, true, 'tracks the unresolved RELEASE validation gap');
-  const config = pack.data.config;
-  assert.throws(() => distribution(cast(config), context(config), state(config)), fault('CONFIG_INVALID'));
+  assert.equal(pack.ok, false);
+  assert.equal('data' in pack, false);
+  assert.ok(pack.error.issues.some(({ code, path }) =>
+    code === 'CFG03_NORMAL_COLOR_WEIGHT' && path === '/config/environment/env.pond/byDay/phase.day/color/normal'));
+  const legal = release();
+  assert.throws(() => distribution(cast(legal), { ...context(legal), config: raw }, state(legal)), fault('CONFIG_INVALID'));
 });
 
 test('M05-01 first and last U53 coordinates flow through individual', () => {
