@@ -26,7 +26,7 @@ function checkSelectionReferences(state: GameState, pick: Selection, config: Con
   }
 }
 
-function baitReservation(state: GameState, baitId: Id): bigint {
+export function baitReservation(state: GameState, baitId: Id): bigint {
   const request = state.ads.request;
   if (request?.target.kind !== 'BAIT' || request.target.baitId !== baitId) return 0n;
   const pending = request.status === 'CREATED' || request.status === 'SHOWING';

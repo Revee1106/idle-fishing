@@ -1,0 +1,18 @@
+ package.json                                |  3 ++
+ packages/game-core/src/engine/index.ts      |  7 +++
+ packages/game-core/src/engine/start.ts      |  2 +-
+ packages/game-core/src/models/conditions.ts | 80 ++++++++++++++++++++++++++++-
+ tsconfig.test.json                          |  5 +-
+ 5 files changed, 94 insertions(+), 3 deletions(-)
+ M package.json
+ M packages/game-core/src/engine/index.ts
+ M packages/game-core/src/engine/start.ts
+ M packages/game-core/src/models/conditions.ts
+ M tsconfig.test.json
+?? packages/game-core/src/engine/catch-facts.ts
+?? packages/game-core/src/engine/gold.ts
+?? packages/game-core/src/engine/ownership.ts
+?? packages/game-core/src/engine/rewards.ts
+?? packages/game-core/src/engine/settle.ts
+?? reports/backend/BE-007/
+?? tests/backend/be-007/

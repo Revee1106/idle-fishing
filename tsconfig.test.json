@@ -12,7 +12,10 @@
     "tests/backend/be-001/**/*.ts",
     "tests/backend/be-002/**/*.ts",
     "tests/backend/be-003/**/*.ts",
-    "tests/backend/be-004/**/*.ts"
+    "tests/backend/be-004/**/*.ts",
+    "tests/backend/be-005/**/*.ts",
+    "tests/backend/be-006/**/*.ts",
+    "tests/backend/be-007/**/*.ts"
   ],
   "exclude": [
     "tests/backend/be-000/cocos-probe",

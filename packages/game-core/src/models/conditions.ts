@@ -1,4 +1,4 @@
-import type { CastSnapshot, Cmp, Condition, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot, GameState, Id, PlannedFish, Selection, StatKey } from '@idle-fishing/contracts';
+import type { CastSnapshot, Cmp, Condition, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot, GameState, Id, Outcome, PlannedFish, Selection, StatKey } from '@idle-fishing/contracts';
 import { isNat, natToBigInt } from '../math/nat.ts';
 import { configFault, own, requiredDef } from './invariants.ts';
 
@@ -296,4 +296,82 @@ function matchesContext<T>(dict: Readonly<Record<Id, T>>, expected: Id, actual: 
   requiredDef(dict, expected, field);
   if (actual === undefined) throw configFault(`missing condition context: ${field}`);
   return actual === expected;
+}
+
+const OUTCOMES: readonly Outcome[] = ['SUCCESS', 'FAILURE', 'EMPTY', 'REPLACEMENT', 'CANCELLED'];
+
+/**
+ * Settlement-time condition context (doc 18 §9.2/§9.3): persistent facts,
+ * cast/current-environment context, the terminal outcome and, only for real
+ * captures, the locked fish. FISH_* leaves require a fish; callers that have
+ * no capture must skip such trees instead of evaluating them without context.
+ */
+export function evaluateSettlementCondition(
+  condition: Node, cast: CastSnapshot, environment: EnvironmentSnapshot,
+  state: PersistentFacts & Pick<DeepReadonly<GameState>, 'pity'>,
+  config: ConfigSnapshot, outcome: Outcome, fish?: DeepReadonly<PlannedFish>,
+  levelContext: 'CAST' | 'CURRENT' = 'CAST',
+): boolean {
+  if (!OUTCOMES.includes(outcome)) throw configFault('missing condition context: outcome');
+  // Achievements/discoveries read the live player level; attempt events keep the cast level.
+  const effectiveCast = levelContext === 'CURRENT' ? { ...cast, level: state.level } : cast;
+  return evaluateAttemptCondition(condition, effectiveCast, environment, state, config, (node) => {
+    switch (node.type) {
+      case 'OUTCOME':
+        if (!OUTCOMES.includes(node.value)) throw configFault('invalid OUTCOME condition value');
+        return node.value === outcome;
+      case 'FISH_SPECIES':
+        if (!fish) throw configFault('missing condition context: fish');
+        requiredDef(config.species, node.id, 'fish species');
+        return node.id === fish.speciesId;
+      case 'FISH_COLOR':
+        if (!fish) throw configFault('missing condition context: fish');
+        if (!Object.values(config.species).some((species) => species.colors.some(({ id }) => id === node.id))) {
+          throw configFault(`missing fish color: ${node.id}`);
+        }
+        return node.id === fish.colorId;
+      case 'FISH_WEIGHT': {
+        if (!fish) throw configFault('missing condition context: fish');
+        const actual = weight(fish.weightG, 'fish weight');
+        const threshold = weight(node.weightG, 'FISH_WEIGHT threshold');
+        switch (node.cmp) {
+          case 'EQ': return actual === threshold;
+          case 'LTE': return actual <= threshold;
+          case 'GTE': return actual >= threshold;
+          default: throw configFault('invalid FISH_WEIGHT comparison');
+        }
+      }
+      case 'ELIGIBLE_ATTEMPTS': {
+        const actual = readPityCount(state, config, node.pityId);
+        return actual >= contextNat(node.min, 'ELIGIBLE_ATTEMPTS minimum');
+      }
+      default:
+        return undefined;
+    }
+  });
+}
+
+/** True when a condition tree contains FISH_* leaves that need a real capture. */
+export function conditionNeedsFish(condition: Node): boolean {
+  let nodes = 0;
+  function walk(node: Node, depth: number): boolean {
+    if (++nodes > 1024) throw configFault('condition exceeds 1024 nodes');
+    if (depth > 32) throw configFault('condition exceeds 32 levels');
+    if (!node || typeof node !== 'object') throw configFault('missing condition node');
+    switch (node.type) {
+      case 'ALL':
+      case 'ANY':
+        if (!Array.isArray(node.children)) throw configFault('missing condition children');
+        return node.children.some((child) => walk(child, depth + 1));
+      case 'NOT':
+        return walk(node.child, depth + 1);
+      case 'FISH_SPECIES':
+      case 'FISH_COLOR':
+      case 'FISH_WEIGHT':
+        return true;
+      default:
+        return false;
+    }
+  }
+  return walk(condition, 1);
 }

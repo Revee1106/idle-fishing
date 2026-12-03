@@ -1,0 +1,4 @@
+{
+  "extends": "../be-002/tsconfig.cocos-consumer.json",
+  "include": ["cocos-consumer.mts"]
+}

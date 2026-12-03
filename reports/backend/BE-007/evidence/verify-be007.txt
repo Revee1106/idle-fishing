@@ -1,0 +1,99 @@
+
+> idle-fishing@0.1.0 verify:be007
+> npm run build:contracts && npm run build:cocos && tsc -p tests/backend/be-007/tsconfig.source.json && npm run test:be007 && npm run typecheck:be007:consumers && node tests/backend/be-007/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 13 .mjs + 13 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 13 .mjs + 13 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 test:be007
+> node --test "tests/backend/be-007/**/*.test.ts"
+
+✔ cancelled or missing terminal outcomes are rejected without a candidate (32.2852ms)
+✔ a self-declared success with a physically impossible plan is rejected (19.4411ms)
+✔ a mismatched attempt id is NOT_FOUND and an ordinary tie catch does not force a commit (21.2604ms)
+✔ real createFishingEngine(settleAttempt) runs cast, capture, archive, preparation and the next debit once (89.5265ms)
+✔ TX-T13 offline settlement attributes new-catch auto sale, XP and gold to the session only (14.5685ms)
+✔ CONS-T01 production settlement matches one-shot, minute, random and budget-1 partitions for eight hours (47513.2225ms)
+ℹ 432 catches; 547/1325/8913 slices
+✔ CONS-T02 online and offline eight-hour settlement states match after explicit session attribution (5438.7294ms)
+ℹ 432 session successes; 45094 auto-sale gold; 280 slices
+✔ EVENT replacement grants its locked reward once and consumes no capture RNG (54.0937ms)
+✔ EVENT-T01 eligible extra events each draw one U, honor the cap and never repeat claimed rewards (16.2903ms)
+✔ all reward item types apply in FIFO order and consume their event claim (11.5306ms)
+✔ TX-T19 bait rewards respect stock limit and ad reservation, report overflow and still consume the claim (13.1841ms)
+✔ duplicate special equipment converts through duplicateRewardId without duplicating ownership (10.7692ms)
+✔ a DISCOVERY event reward unlocks the discovery, log and positions exactly once (7.8581ms)
+✔ achievements run FIFO after capture facts, do not skip stages and auto-evaluate discoveries (22.2157ms)
+✔ EVENT-T02 pity accumulates only on valid attempts and resets when its target is owned (13.9299ms)
+✔ maxEventSteps overrun fails the whole settlement and leaves the input untouched (8.0259ms)
+✔ TX-T03 retain wins over an explicit sell rule and no old fish is sold retroactively (37.8343ms)
+✔ TX-T01 full STOP warehouse creates exactly one pending fish, pauses on preparation and keeps rewards once (14.5702ms)
+✔ TX-T02 SMART protected catch sells the lowest stable id unprotected old fish and stores the new one (9.1326ms)
+✔ TX-T16 SMART compares the new catch with legal old fish for both price orders (16.2593ms)
+✔ TX-T17 equal prices sell the earlier catch, then the smallest UTF-16 id for equal times (13.7045ms)
+✔ TX-T18 protected new fish only replaces an unprotected old candidate and otherwise stays pending (25.0126ms)
+✔ TX-T04 a pending fish moved to a tank can resume the retained preparation without a second reward (6.8651ms)
+✔ actual sale uses the current effective pricing configuration, not the locked cast version (16.327ms)
+✔ TX-T12 ties only increase tie counters; a strict record writes history without reaching the reward threshold (38.1209ms)
+✔ first RECORD catch claims all lower milestones and updates the species reward baseline once (13.4467ms)
+✔ record history links each strict refresh to its actual archive and keeps MIN/MAX scopes (9.0627ms)
+✔ TX-T09 settlement trimming keeps the latest window while the terminal watermark still rejects old attempts (15.5491ms)
+✔ SUCCESS settlement writes archive, five record scopes, statistics and first/milestone XP once (30.8994ms)
+✔ FAILURE settlement uses the real first-failure work and grants only failure XP (12.0666ms)
+✔ EMPTY settlement keeps zero XP and no capture facts (6.8144ms)
+✔ repeat settlement is rejected by the terminal watermark without changes (8.2976ms)
+✔ inconsistent terminal fight facts are rejected as invariant violations (6.4466ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53573.6863
+
+> idle-fishing@0.1.0 typecheck:be007:consumers
+> tsc -p tests/backend/be-007/tsconfig.node-consumer.json && tsc -p tests/backend/be-007/tsconfig.cocos-consumer.json
+
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "productionSettlement": "REAL",
+  "outcome": "SUCCESS",
+  "xp": "224",
+  "gold": "100",
+  "archives": [
+    "test.epoch:archive:1"
+  ],
+  "engineOutcome": "SUCCESS"
+}
