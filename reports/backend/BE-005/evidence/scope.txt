@@ -1,0 +1,28 @@
+Current branch
+dev/be-005
+Frozen parent
+825f2772693e431b17988843e8e12f63014ed1a2
+Scope outside reports
+M	package.json
+A	packages/game-core/src/models/economy.ts
+A	packages/game-core/src/models/experience.ts
+M	packages/game-core/src/models/index.ts
+A	tests/backend/be-005/cocos-consumer.mts
+A	tests/backend/be-005/dist-consumer.mjs
+A	tests/backend/be-005/economy.test.ts
+A	tests/backend/be-005/experience.test.ts
+A	tests/backend/be-005/fixtures.ts
+A	tests/backend/be-005/joint-chain.test.ts
+A	tests/backend/be-005/joint-chain.ts
+A	tests/backend/be-005/node-consumer.mts
+A	tests/backend/be-005/tsconfig.cocos-consumer.json
+A	tests/backend/be-005/tsconfig.node-consumer.json
+A	tests/backend/be-005/tsconfig.source.json
+Version and workspace resolution
+v24.20.0
+11.4.2
+@idle-fishing/game-core/models file:///E:/idle-fishing-backend/packages/game-core/dist/models/index.js
+@idle-fishing/contracts file:///E:/idle-fishing-backend/packages/contracts/dist/index.js
+@idle-fishing/game-config file:///E:/idle-fishing-backend/packages/game-config/dist/index.js
+Report bundle: reports/backend/BE-005/
+Root test/verify definitions, production dependencies and lock file unchanged
