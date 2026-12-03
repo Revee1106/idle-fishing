@@ -59,5 +59,5 @@ async function emit(directory, selected) {
 
 await rm(new URL('spike/', COCOS), { recursive: true, force: true });
 await emit('spike/');
-for (const module of ['environment/', 'random/', 'math/', 'time/', 'models/']) await emit(module);
+for (const module of ['environment/', 'random/', 'math/', 'time/', 'models/', 'engine/']) await emit(module);
 await emit('./', ['faults.js', 'faults.d.ts']);

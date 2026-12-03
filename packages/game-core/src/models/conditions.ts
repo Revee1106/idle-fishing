@@ -1,4 +1,4 @@
-import type { CastSnapshot, Cmp, Condition, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot, GameState, Id, Selection, StatKey } from '@idle-fishing/contracts';
+import type { CastSnapshot, Cmp, Condition, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot, GameState, Id, PlannedFish, Selection, StatKey } from '@idle-fishing/contracts';
 import { isNat, natToBigInt } from '../math/nat.ts';
 import { configFault, own, requiredDef } from './invariants.ts';
 
@@ -210,6 +210,60 @@ export function potentiallyEligible(condition: Node, selection: Selection, confi
 export function evaluatePopulationCondition(
   condition: Node, cast: CastSnapshot, environment: EnvironmentSnapshot, state: PersistentFacts, config: ConfigSnapshot,
 ): boolean {
+  return evaluateAttemptCondition(condition, cast, environment, state, config);
+}
+
+export function readPityCount(state: Pick<DeepReadonly<GameState>, 'pity'>, config: ConfigSnapshot, id: Id): bigint {
+  requiredDef(config.pity, id, 'pity');
+  const counts = state?.pity;
+  if (!counts || typeof counts !== 'object' || Array.isArray(counts)) throw configFault('missing condition context: pity');
+  return Object.prototype.hasOwnProperty.call(counts, id) ? contextNat(counts[id], `pity ${id}`) : 0n;
+}
+
+export function evaluateReplacementCondition(
+  condition: Node, cast: CastSnapshot, environment: EnvironmentSnapshot,
+  state: PersistentFacts & Pick<DeepReadonly<GameState>, 'pity'>, config: ConfigSnapshot,
+): boolean {
+  return evaluateAttemptCondition(condition, cast, environment, state, config, (node) =>
+    node.type === 'ELIGIBLE_ATTEMPTS'
+      ? readPityCount(state, config, node.pityId) >= contextNat(node.min, 'ELIGIBLE_ATTEMPTS minimum')
+      : undefined);
+}
+
+export function evaluateEncounterCondition(
+  condition: Node, cast: CastSnapshot, environment: EnvironmentSnapshot, state: PersistentFacts, config: ConfigSnapshot,
+  fish: DeepReadonly<PlannedFish>,
+): boolean {
+  return evaluateAttemptCondition(condition, cast, environment, state, config, (node) => {
+    switch (node.type) {
+      case 'FISH_SPECIES':
+        return matchesContext(config.species, node.id, fish?.speciesId, 'fish species');
+      case 'FISH_COLOR':
+        if (!Object.values(config.species).some((species) => species.colors.some(({ id }) => id === node.id))) {
+          throw configFault(`missing fish color: ${node.id}`);
+        }
+        if (!fish?.colorId) throw configFault('missing condition context: fish color');
+        return fish.colorId === node.id;
+      case 'FISH_WEIGHT': {
+        const actual = weight(fish?.weightG, 'fish weight');
+        const threshold = weight(node.weightG, 'FISH_WEIGHT threshold');
+        switch (node.cmp) {
+          case 'EQ': return actual === threshold;
+          case 'LTE': return actual <= threshold;
+          case 'GTE': return actual >= threshold;
+          default: throw configFault('invalid FISH_WEIGHT comparison');
+        }
+      }
+      default:
+        return undefined;
+    }
+  });
+}
+
+function evaluateAttemptCondition(
+  condition: Node, cast: CastSnapshot, environment: EnvironmentSnapshot, state: PersistentFacts, config: ConfigSnapshot,
+  extraFact?: (node: Node) => boolean | undefined,
+): boolean {
   return evaluateTree(condition, (node) => {
     switch (node.type) {
       case 'LEVEL':
@@ -233,7 +287,7 @@ export function evaluatePopulationCondition(
         if (!environment?.weatherId) throw configFault('missing condition context: weather');
         return node.id === environment.weatherId;
       default:
-        return runtimeFact(persistentLeaf(node, config), state);
+        return extraFact?.(node) ?? runtimeFact(persistentLeaf(node, config), state);
     }
   }) === true;
 }

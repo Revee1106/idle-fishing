@@ -1,0 +1,35 @@
+Current branch
+dev/be-006
+Frozen parent
+f92cf6b406b60c4c6fea52f334ae77725e6fc910
+Staged production, tests and build integration
+M	package.json
+M	packages/game-core/package.json
+M	packages/game-core/scripts/emit-cocos-mjs.mjs
+A	packages/game-core/src/engine/advance.ts
+A	packages/game-core/src/engine/bite.ts
+A	packages/game-core/src/engine/index.ts
+A	packages/game-core/src/engine/settlement.ts
+A	packages/game-core/src/engine/stages.ts
+A	packages/game-core/src/engine/start.ts
+A	packages/game-core/src/engine/state.ts
+A	packages/game-core/src/engine/world.ts
+M	packages/game-core/src/models/conditions.ts
+A	tests/backend/be-006/boundary.test.ts
+A	tests/backend/be-006/cocos-consumer.mts
+A	tests/backend/be-006/dist-consumer.mjs
+A	tests/backend/be-006/events.test.ts
+A	tests/backend/be-006/fixtures.ts
+A	tests/backend/be-006/fsm.test.ts
+A	tests/backend/be-006/node-consumer.mts
+A	tests/backend/be-006/start.test.ts
+A	tests/backend/be-006/tsconfig.cocos-consumer.json
+A	tests/backend/be-006/tsconfig.node-consumer.json
+A	tests/backend/be-006/tsconfig.source.json
+Workspace and engine resolution
+v24.20.0
+11.4.2
+@idle-fishing/game-core/models file:///E:/idle-fishing-backend/packages/game-core/dist/models/index.js
+@idle-fishing/game-core/engine file:///E:/idle-fishing-backend/packages/game-core/dist/engine/index.js
+@idle-fishing/contracts file:///E:/idle-fishing-backend/packages/contracts/dist/index.js
+@idle-fishing/game-config file:///E:/idle-fishing-backend/packages/game-config/dist/index.js

@@ -1,0 +1,284 @@
+TAP version 13
+# Subtest: settlement rejection returns its exact error without leaking interval, RNG or candidate mutations
+ok 1 - settlement rejection returns its exact error without leaking interval, RNG or candidate mutations
+  ---
+  duration_ms: 75.8478
+  type: 'test'
+  ...
+# Subtest: a settlement result with inconsistent clock, locked cast or preparation is rejected atomically
+ok 2 - a settlement result with inconsistent clock, locked cast or preparation is rejected atomically
+  ---
+  duration_ms: 69.3817
+  type: 'test'
+  ...
+# Subtest: a mustCommit PENDING handoff forwards bait overflow and preserves prepare until the pause clears
+ok 3 - a mustCommit PENDING handoff forwards bait overflow and preserves prepare until the pause clears
+  ---
+  duration_ms: 28.9458
+  type: 'test'
+  ...
+# {"terminal":{"at":1700000022625,"attempt":{"id":"test.epoch:attempt:1","seq":"1","cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"phase":"SETTLING","baitDebitKey":"[\\"bait\\",\\"test.epoch:attempt:1\\"]","activeElapsedMs":22625,"settled":false,"work":{"done":"20781879195","required":"20781879195","activeMs":20782,"emptyMs":0},"fish":{"id":"test.epoch:fish:1","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"normal","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"fight":{"baseWork":"5500000000","extraWork":"15281879195","totalWork":"20781879195","physicalPass":true,"successProbability":1,"nodes":[{"id":"sustain","kind":"SUSTAIN","work":"10390939597","loadN":40},{"id":"burst","kind":"BURST","work":"16625503356","loadN":61},{"id":"complete","kind":"COMPLETE","work":"20781879195"}],"cursor":3},"outcome":"SUCCESS"}},"prepare":{"cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"outcome":"SUCCESS","work":{"done":"0","required":"2333333333","activeMs":0,"emptyMs":0}},"mustCommit":true,"baitOverflow":[{"code":"BAIT_REWARD_OVERFLOW","baitId":"bait.consumable","granted":"0","overflow":"1"}]}
+# Subtest: WORLD_ONLY drains simultaneous speed expiry, ad request timeout and UTC+8 rollover even at maxNodes=1
+ok 4 - WORLD_ONLY drains simultaneous speed expiry, ad request timeout and UTC+8 rollover even at maxNodes=1
+  ---
+  duration_ms: 32.815
+  type: 'test'
+  ...
+# Subtest: offline target lock cannot be exceeded by active fishing, while the same session can advance the world
+ok 5 - offline target lock cannot be exceeded by active fishing, while the same session can advance the world
+  ---
+  duration_ms: 11.4661
+  type: 'test'
+  ...
+# Subtest: an unrepresentable completion timestamp still advances other legitimate boundaries
+ok 6 - an unrepresentable completion timestamp still advances other legitimate boundaries
+  ---
+  duration_ms: 6.911
+  type: 'test'
+  ...
+# Subtest: old cast work, wait demand and RNG use the locked config while latest and older worlds both advance
+ok 7 - old cast work, wait demand and RNG use the locked config while latest and older worlds both advance
+  ---
+  duration_ms: 14.253
+  type: 'test'
+  ...
+# Subtest: normal bite locks the actual species/individual/capture trajectory and snapshot without an event draw
+ok 8 - normal bite locks the actual species/individual/capture trajectory and snapshot without an event draw
+  ---
+  duration_ms: 80.0274
+  type: 'test'
+  ...
+# Subtest: replacement uses one capped event draw in ID order and keeps ordinary streams untouched
+ok 9 - replacement uses one capped event draw in ID order and keeps ordinary streams untouched
+  ---
+  duration_ms: 41.4055
+  type: 'test'
+  ...
+# Subtest: legal replacement candidates that miss draw once before the normal fish
+ok 10 - legal replacement candidates that miss draw once before the normal fish
+  ---
+  duration_ms: 21.9585
+  type: 'test'
+  ...
+# Subtest: RELEASE replacement recovery retains exact Nat work beyond the safe Number range
+ok 11 - RELEASE replacement recovery retains exact Nat work beyond the safe Number range
+  ---
+  duration_ms: 7.1019
+  type: 'test'
+  ...
+# Subtest: a saturated replacement cap of one covers the largest U53 draw
+ok 12 - a saturated replacement cap of one covers the largest U53 draw
+  ---
+  duration_ms: 20.9436
+  type: 'test'
+  ...
+# Subtest: a permanent claim and ineligible cast level exclude candidates without drawing
+ok 13 - a permanent claim and ineligible cast level exclude candidates without drawing
+  ---
+  duration_ms: 12.0533
+  type: 'test'
+  ...
+# Subtest: luck and capped pity interpolate from locked attributes and the persistent eligible count
+ok 14 - luck and capped pity interpolate from locked attributes and the persistent eligible count
+  ---
+  duration_ms: 66.4452
+  type: 'test'
+  ...
+# Subtest: encounter selects the first valid ID against the locked fish and costs no additional draws
+ok 15 - encounter selects the first valid ID against the locked fish and costs no additional draws
+  ---
+  duration_ms: 7.1474
+  type: 'test'
+  ...
+# Subtest: an invalid bite or planning failure preserves the waiting attempt and all RNG streams
+ok 16 - an invalid bite or planning failure preserves the waiting attempt and all RNG streams
+  ---
+  duration_ms: 12.8151
+  type: 'test'
+  ...
+# Subtest: runtime conditions reject hidden forbidden predicates and missing facts
+ok 17 - runtime conditions reject hidden forbidden predicates and missing facts
+  ---
+  duration_ms: 6.2332
+  type: 'test'
+  ...
+# Subtest: FSM-T01 test settlement adapter receives a single normal terminal attempt before preparation and the next debit
+ok 18 - FSM-T01 test settlement adapter receives a single normal terminal attempt before preparation and the next debit
+  ---
+  duration_ms: 53.7981
+  type: 'test'
+  ...
+# Subtest: FSM-T02 WAITING pause, JSON round trip and resume preserve progress and exact wait RNG
+ok 19 - FSM-T02 WAITING pause, JSON round trip and resume preserve progress and exact wait RNG
+  ---
+  duration_ms: 14.3845
+  type: 'test'
+  ...
+# Subtest: FSM-T03 offline deadline and WORLD_ONLY preserve locked fish and fight cursor for online resume
+ok 20 - FSM-T03 offline deadline and WORLD_ONLY preserve locked fish and fight cursor for online resume
+  ---
+  duration_ms: 19.76
+  type: 'test'
+  ...
+# Subtest: FSM-T04 budget-one event group expires ad and switches environment before locking the bite
+ok 21 - FSM-T04 budget-one event group expires ad and switches environment before locking the bite
+  ---
+  duration_ms: 13.5518
+  type: 'test'
+  ...
+# Subtest: FSM-T05 success on the deadline settles once and freezes preparation before buying or debiting bait
+ok 22 - FSM-T05 success on the deadline settles once and freezes preparation before buying or debiting bait
+  ---
+  duration_ms: 10.3142
+  type: 'test'
+  ...
+# Subtest: FSM-T06 six equal-work nodes respect type order and the first failure wins over COMPLETE
+ok 23 - FSM-T06 six equal-work nodes respect type order and the first failure wins over COMPLETE
+  ---
+  duration_ms: 13.0273
+  type: 'test'
+  ...
+# Subtest: FSM-T07 empty 300ms, valid 100ms, empty 200ms retains work and settles EMPTY at the cumulative timeout
+ok 24 - FSM-T07 empty 300ms, valid 100ms, empty 200ms retains work and settles EMPTY at the cumulative timeout
+  ---
+  duration_ms: 8.9386
+  type: 'test'
+  ...
+# Subtest: FSM-T08 replacement recovery resumes its existing event and cancels without rewards or a bait refund
+ok 25 - FSM-T08 replacement recovery resumes its existing event and cancels without rewards or a bait refund
+  ---
+  duration_ms: 10.2499
+  type: 'test'
+  ...
+# Subtest: FSM-T09 command-reserved target settles a due catch and withholds the next cast on a reserved target
+ok 26 - FSM-T09 command-reserved target settles a due catch and withholds the next cast on a reserved target
+  ---
+  duration_ms: 8.7008
+  type: 'test'
+  ...
+# Subtest: multiple distinct work nodes crossed in 1ms settle at the first failed node even when the fight is physically impossible
+ok 27 - multiple distinct work nodes crossed in 1ms settle at the first failed node even when the fight is physically impossible
+  ---
+  duration_ms: 10.7414
+  type: 'test'
+  ...
+# Subtest: work-zero physical failure settles on the bite millisecond with a zero-extra-work plan
+ok 28 - work-zero physical failure settles on the bite millisecond with a zero-extra-work plan
+  ---
+  duration_ms: 9.4472
+  type: 'test'
+  ...
+# Subtest: successful fight exhausts work and still waits for its minimum real time
+ok 29 - successful fight exhausts work and still waits for its minimum real time
+  ---
+  duration_ms: 8.0128
+  type: 'test'
+  ...
+# Subtest: physically possible fight hands measured first-node progress to the official pure failure XP model
+ok 30 - physically possible fight hands measured first-node progress to the official pure failure XP model
+  ---
+  duration_ms: 23.7374
+  type: 'test'
+  ...
+# Subtest: a zero-activity pool retains full wait work; recovery on the hard timeout gives the valid bite precedence
+ok 31 - a zero-activity pool retains full wait work; recovery on the hard timeout gives the valid bite precedence
+  ---
+  duration_ms: 17.2711
+  type: 'test'
+  ...
+# Subtest: CONS-T01 full eight-hour implemented state and terminal facts match target, minute, random, budget, and mustCommit slices
+ok 32 - CONS-T01 full eight-hour implemented state and terminal facts match target, minute, random, budget, and mustCommit slices
+  ---
+  duration_ms: 4723.0968
+  type: 'test'
+  ...
+# 565 terminal observations; 480/1285/8914 slices
+# Subtest: CONS-T02 online and offline eight-hour implemented state and terminal facts match with explicit report attribution
+ok 33 - CONS-T02 online and offline eight-hour implemented state and terminal facts match with explicit report attribution
+  ---
+  duration_ms: 1163.9606
+  type: 'test'
+  ...
+# 565 terminal observations; 566 baits used; 570 bought
+# Subtest: initializes a complete disabled candidate with world streams for every release region
+ok 34 - initializes a complete disabled candidate with world streams for every release region
+  ---
+  duration_ms: 62.6904
+  type: 'test'
+  ...
+# Subtest: business day is a decimal ID with UTC+8 midnight rollover and safe integer inputs
+ok 35 - business day is a decimal ID with UTC+8 midnight rollover and safe integer inputs
+  ---
+  duration_ms: 0.686
+  type: 'test'
+  ...
+# Subtest: permit, existing attempt, prepare and pause suppress consumption and resolver calls
+ok 36 - permit, existing attempt, prepare and pause suppress consumption and resolver calls
+  ---
+  duration_ms: 19.4501
+  type: 'test'
+  ...
+# Subtest: existing consumable stock debits once, snapshots the active version, and preserves RNG and input
+ok 37 - existing consumable stock debits once, snapshots the active version, and preserves RNG and input
+  ---
+  duration_ms: 24.2773
+  type: 'test'
+  ...
+# Subtest: TX-T05 and TX-T06 buy a partial batch, debit one, and account to the active session only before deadline
+ok 38 - TX-T05 and TX-T06 buy a partial batch, debit one, and account to the active session only before deadline
+  ---
+  duration_ms: 8.0149
+  type: 'test'
+  ...
+# Subtest: BUY checks the offer scope and persistent condition and subtracts only live same-bait ad reservation
+ok 39 - BUY checks the offer scope and persistent condition and subtracts only live same-bait ad reservation
+  ---
+  duration_ms: 30.7631
+  type: 'test'
+  ...
+# Subtest: TX-T07 and TX-T08 fall back only when the free bait is admissible and compatible, preserving preferred
+ok 40 - TX-T07 and TX-T08 fall back only when the free bait is admissible and compatible, preserving preferred
+  ---
+  duration_ms: 7.6299
+  type: 'test'
+  ...
+# Subtest: reusable bait starts without stock, cost, or reference value
+ok 41 - reusable bait starts without stock, cost, or reference value
+  ---
+  duration_ms: 7.5289
+  type: 'test'
+  ...
+# Subtest: a release-valid site with a temporarily empty weather pool still starts
+ok 42 - a release-valid site with a temporarily empty weather pool still starts
+  ---
+  duration_ms: 9.8891
+  type: 'test'
+  ...
+# Subtest: pending precedes warehouse and admission, while full selling policies preserve held fish
+ok 43 - pending precedes warehouse and admission, while full selling policies preserve held fish
+  ---
+  duration_ms: 10.2663
+  type: 'test'
+  ...
+# Subtest: invalid hidden selection, missing version, duplicate offer, and post-quote cast fault leave input untouched
+ok 44 - invalid hidden selection, missing version, duplicate offer, and post-quote cast fault leave input untouched
+  ---
+  duration_ms: 10.2833
+  type: 'test'
+  ...
+# Subtest: pause and restore keep stage facts and RNG, and cancellation is terminal without a refund or rewards
+ok 45 - pause and restore keep stage facts and RNG, and cancellation is terminal without a refund or rewards
+  ---
+  duration_ms: 7.2141
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6782.6637
+ExitCode=0
