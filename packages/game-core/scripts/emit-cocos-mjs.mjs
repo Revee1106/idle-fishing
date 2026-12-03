@@ -1,5 +1,5 @@
 /**
- * Convert the tsc spike and formal environment ESM outputs to Cocos assets.
+ * Convert the tsc spike and formal core ESM outputs to Cocos assets.
  *
  * Cocos Creator 3.8 asset-db treats plain .js assets as CommonJS, which breaks
  * ESM files using import/export. Renaming to .mjs and rewriting relative
@@ -59,8 +59,5 @@ async function emit(directory, selected) {
 
 await rm(new URL('spike/', COCOS), { recursive: true, force: true });
 await emit('spike/');
-await emit('environment/');
-await emit('random/', ['random-api.js', 'random-api.d.ts', 'streams.js', 'streams.d.ts',
-  'xoshiro.js', 'xoshiro.d.ts', 'utf8.js', 'utf8.d.ts']);
-await emit('math/', ['draw.js', 'draw.d.ts']);
+for (const module of ['environment/', 'random/', 'math/', 'time/']) await emit(module);
 await emit('./', ['faults.js', 'faults.d.ts']);

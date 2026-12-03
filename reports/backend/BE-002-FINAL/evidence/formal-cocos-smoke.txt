@@ -1,0 +1,4 @@
+> node tests/backend/be-002/dist-consumer.mjs --cocos-artifact
+BE-002 Cocos ESM artifact matches the Node package under Node
+BE-002 dist consumer OK
+Exit code: 0

@@ -1,37 +1,12 @@
 import assert from 'node:assert/strict';
 import { cpus, totalmem } from 'node:os';
 import { performance } from 'node:perf_hooks';
-import type { EventDef, RngState } from '@idle-fishing/contracts';
-import { makeConfig } from '../be-001/config-fixtures.ts';
+import { makePerformanceEnvironmentFixture } from './environment-fixtures.ts';
 import {
   advanceEnvironment, initializeEnvironment, projectEnvironment, type EnvironmentMetrics, type EnvironmentState,
 } from '../../../packages/game-core/src/environment/index.ts';
 
-const config = makeConfig();
-const originalRegion = config.regions['region.pond'];
-const regionIds = ['region.pond', 'region.delta', 'region.hidden'];
-const clear = { min: 900_000, max: 1_800_000 };
-config.weather[originalRegion.weatherProfileId] = {
-  id: originalRegion.weatherProfileId,
-  initial: { clear: 3, rain: 1 },
-  transitions: { clear: { clear: 2, rain: 1 }, rain: { clear: 1, rain: 1 } },
-  durationGameMs: { clear, rain: { min: 600_000, max: 1_200_000 } },
-};
-config.events = {};
-for (const regionId of regionIds) {
-  const checks = [600_000, 840_000].map((period, index): Extract<EventDef, { category: 'ENVIRONMENT' }> => ({
-    id: `event.${regionId}.${index}`, category: 'ENVIRONMENT', regionId, stackGroup: 'group.weather',
-    eligibility: index === 0 ? { type: 'ALL', children: [] } : { type: 'WEATHER', id: 'rain' },
-    checkEveryGameMs: period, durationGameMs: 960_000, chance: index === 0 ? 0.35 : 0.55,
-    modifiers: [{ channel: 'ACTIVITY', regionId, factor: 0.8 }],
-  }));
-  config.regions[regionId] = {
-    ...originalRegion, id: regionId, hidden: regionId === 'region.hidden', eventIds: checks.map((event) => event.id),
-  };
-  for (const event of checks) config.events[event.id] = event;
-}
-const rootSeed = 1_314_159;
-const rng: RngState = { algorithm: 'XOSHIRO128SS_V1', streams: { species: [10, 20, 30, 40] } };
+const { config, regionIds, rootSeed, rng } = makePerformanceEnvironmentFixture();
 const initial = initializeEnvironment([config], rng, rootSeed, config.world.anchorRealMs);
 const target = initial.cursorMs + 86_400_000;
 const sliceBudget = 48;

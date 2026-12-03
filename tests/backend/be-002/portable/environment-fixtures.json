@@ -1,0 +1,5530 @@
+{
+ "cases": [
+  {
+   "id": "ENV-RELEASE-LIFECYCLE",
+   "configs": [
+    {
+     "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.v0.3.0",
+      "engineVersion": "engine.v0.3"
+     },
+     "cosmetics": {},
+     "contentHash": "d61063b6a1928ed7c6633164db44884c9d2f2083c601f6fd07247c81b2b8dc5a",
+     "experiment": false,
+     "initial": {
+      "regionId": "region.pond",
+      "positionId": "position.pond.shore",
+      "rodId": "rod.basic",
+      "lineId": "line.basic",
+      "freeBaitId": "bait.free",
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "gold": "100"
+     },
+     "attributes": {
+      "initial": {
+       "strength": "10",
+       "skill": "10",
+       "agility": "10",
+       "perception": "10",
+       "luck": "10"
+      },
+      "pointsPerLevel": "5",
+      "castAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "reelAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "prepareAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "bitePerception": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "fightStrength": {
+       "k": 100,
+       "maxEffect": 0.5
+      }
+     },
+     "admission": {
+      "lineReserve": 0.1
+     },
+     "timing": {
+      "cast": {
+       "minRealMs": 100,
+       "maxActiveMs": 5000,
+       "minWorkMs": 100,
+       "maxWorkMs": 5000
+      },
+      "wait": {
+       "minRealMs": 100,
+       "maxActiveMs": 60000,
+       "minWorkMs": 0,
+       "maxWorkMs": 0
+      },
+      "fight": {
+       "minRealMs": 100,
+       "maxActiveMs": 60000,
+       "minWorkMs": 1,
+       "maxWorkMs": 60000
+      },
+      "prepare": {
+       "minRealMs": 100,
+       "maxActiveMs": 5000,
+       "minWorkMs": 100,
+       "maxWorkMs": 5000
+      },
+      "prepareMs": {
+       "SUCCESS": 2500,
+       "FAILURE": 2500,
+       "EMPTY": 2500,
+       "REPLACEMENT": 2500,
+       "CANCELLED": 2500,
+       "STRENGTH": 2500,
+       "HOOK": 2500,
+       "LINE_PHYSICAL": 2500,
+       "ROD_PHYSICAL": 2500,
+       "LINE_OPERATION": 2500,
+       "ROD_OPERATION": 2500
+      },
+      "reelOperationMs": 1000,
+      "reelBaseMps": 1,
+      "signalRodWeight": 0.5,
+      "signalMaxReduction": 0.5,
+      "triangle": {
+       "a": 0.3,
+       "mode": 0.8,
+       "b": 1.9
+      },
+      "activity": {
+       "min": 0.8,
+       "max": 1.2
+      },
+      "emptyTimeoutMs": 5000,
+      "maxRateMicro": "2000000"
+     },
+     "probability": {
+      "stealthMaxLoss": 0.5,
+      "speciesLuck": {
+       "COMMON": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "UNCOMMON": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "RARE": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "EPIC": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "LEGENDARY": {
+        "k": 100,
+        "maxMultiplier": 2
+       }
+      },
+      "gradeLuck": {
+       "TINY": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "SMALL": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "NORMAL": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "LARGE": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "GIANT": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "RECORD": {
+        "k": 100,
+        "maxMultiplier": 2
+       }
+      },
+      "colorLuck": {},
+      "activityBounds": {
+       "min": 0.8,
+       "max": 1.2
+      },
+      "speciesBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "gradeBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "colorBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "specialColorCap": 0.1,
+      "replacementCap": 0.2,
+      "extraCap": 0.2
+     },
+     "capture": {
+      "forceReferenceN": 50,
+      "strengthK": 100,
+      "strengthMaxRisk": 0.5,
+      "strengthGamma": 1,
+      "hookSkill": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "errorSkill": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "hookControlExponent": 0.5,
+      "sustainProgress": 0.5,
+      "burstProgress": 0.8,
+      "strengthNodeRange": [
+       0.2,
+       0.6
+      ],
+      "hookNodeRange": [
+       0.3,
+       0.7
+      ]
+     },
+     "growth": {
+      "nextLevelA": 10,
+      "nextLevelB": 2,
+      "failRatio": 0.5,
+      "failXpCap": "100",
+      "capabilityExponent": 0.5,
+      "recordRelativeThreshold": 0.1,
+      "recordAbsoluteThresholdG": 10,
+      "recordRewardXp": "5",
+      "maxLevelUpsPerTransaction": 100
+     },
+     "economy": {
+      "minSaleGold": "1",
+      "resetInitialGold": "1000",
+      "resetMultiplier": 2,
+      "resetCapGold": "100000",
+      "freeResetCount": 1,
+      "freeResetMaxLevel": "10"
+     },
+     "offline": {
+      "tiers": [
+       {
+        "minLevel": "1",
+        "allowanceMs": 28800000
+       },
+       {
+        "minLevel": "10",
+        "allowanceMs": 86400000
+       }
+      ],
+      "maxMs": 86400000
+     },
+     "ads": {
+      "speedMultiplier": 2,
+      "speedDurationMs": 1800000,
+      "speedDailyLimit": 6,
+      "extensionMs": 1800000,
+      "extensionDailyLimit": 1,
+      "goldRate": 0.1,
+      "goldCap": "1000",
+      "goldClaimWindowMs": 86400000,
+      "requestTimeoutMs": 60000,
+      "baitSupply": {},
+      "resetDailyLimit": 1,
+      "quotaTimezoneOffsetMinutes": 480
+     },
+     "persistence": {
+      "autoSaveIntervalMs": 30000,
+      "checkpointMaxNodes": 500,
+      "deleteConfirmMs": 60000,
+      "clockToleranceMs": 2000
+     },
+     "inventory": {
+      "baitStockLimit": "99",
+      "maxBatch": 10,
+      "maxPageSize": 50,
+      "maxEventSteps": 1000,
+      "maxLedgerEntries": 1000,
+      "maxRecentSettlements": 50,
+      "maxClosedReports": 20
+     },
+     "world": {
+      "anchorRealMs": 1700000000000,
+      "anchorGameMs": 59964,
+      "speed": 12,
+      "dayPhases": [
+       {
+        "id": "phase.day",
+        "startMinute": 0,
+        "endMinute": 1
+       },
+       {
+        "id": "phase.night",
+        "startMinute": 1,
+        "endMinute": 1440
+       }
+      ]
+     },
+     "rods": {
+      "rod.basic": {
+       "id": "rod.basic",
+       "nameKey": "name.rod.basic",
+       "type": "basic",
+       "quality": "common",
+       "isSpecial": false,
+       "statBonus": {
+        "strength": "10",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "0"
+       },
+       "maxCastM": 10,
+       "maxDepthM": 10,
+       "capacityN": 100,
+       "control": 1,
+       "sensitivity": 0.5,
+       "reelEfficiency": 1,
+       "castBaseMs": 1000,
+       "castMsPerM": 100,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      },
+      "rod.special": {
+       "id": "rod.special",
+       "nameKey": "name.rod.special",
+       "type": "special",
+       "quality": "special",
+       "isSpecial": true,
+       "statBonus": {
+        "strength": "10",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "1"
+       },
+       "maxCastM": 15,
+       "maxDepthM": 15,
+       "capacityN": 150,
+       "control": 1.2,
+       "sensitivity": 0.6,
+       "reelEfficiency": 1.1,
+       "castBaseMs": 900,
+       "castMsPerM": 90,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "lines": {
+      "line.basic": {
+       "id": "line.basic",
+       "nameKey": "name.line.basic",
+       "material": "nylon",
+       "quality": "common",
+       "lengthM": 10,
+       "capacityN": 100,
+       "stealth": 0.5,
+       "burstBuffer": 0.5,
+       "signal": 0.5,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "baits": {
+      "bait.free": {
+       "id": "bait.free",
+       "nameKey": "name.bait.free",
+       "kind": "FREE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "0"
+      },
+      "bait.consumable": {
+       "id": "bait.consumable",
+       "nameKey": "name.bait.consumable",
+       "kind": "CONSUMABLE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "10"
+      },
+      "bait.reusable": {
+       "id": "bait.reusable",
+       "nameKey": "name.bait.reusable",
+       "kind": "REUSABLE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "0"
+      }
+     },
+     "regions": {
+      "region.pond": {
+       "id": "region.pond",
+       "nameKey": "name.region.pond",
+       "waterType": "FRESH",
+       "hidden": false,
+       "unlockCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "unlockCostGold": "0",
+       "weatherProfileId": "weather.pond",
+       "eventIds": [
+        "event.b-same-group",
+        "event.c-other-group",
+        "event.a-migration"
+       ]
+      }
+     },
+     "positions": {
+      "position.pond.shore": {
+       "id": "position.pond.shore",
+       "regionId": "region.pond",
+       "distanceBand": "near",
+       "depthBand": "shallow",
+       "distanceM": 3,
+       "depthM": 4,
+       "hidden": false,
+       "enabled": true,
+       "biteBaseMs": 5000
+      }
+     },
+     "populations": {
+      "population.pond.carp": {
+       "id": "population.pond.carp",
+       "positionId": "position.pond.shore",
+       "speciesId": "species.carp",
+       "baseWeight": 1,
+       "activityMultiplier": 1,
+       "gradeMultipliers": {},
+       "colorMultipliers": {},
+       "environmentProfileId": "env.pond",
+       "eligibility": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "species": {
+      "species.carp": {
+       "id": "species.carp",
+       "nameKey": "name.species.carp",
+       "rarity": "COMMON",
+       "diet": "omnivore",
+       "waterType": "FRESH",
+       "visibility": "NORMAL",
+       "minWeightG": 50,
+       "maxWeightG": 199,
+       "referenceG": 100,
+       "wariness": 0.5,
+       "baseActivity": 1,
+       "bands": [
+        {
+         "grade": "TINY",
+         "minG": 50,
+         "maxG": 60,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "SMALL",
+         "minG": 61,
+         "maxG": 80,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "NORMAL",
+         "minG": 81,
+         "maxG": 100,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "LARGE",
+         "minG": 101,
+         "maxG": 130,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "GIANT",
+         "minG": 131,
+         "maxG": 160,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "RECORD",
+         "minG": 161,
+         "maxG": 199,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        }
+       ],
+       "colors": [
+        {
+         "id": "normal",
+         "baseWeight": 1,
+         "priceMultiplier": 1,
+         "xpBonusRate": 0,
+         "assetKey": "asset.carp"
+        }
+       ],
+       "combat": {
+        "sustainN": 20,
+        "burstExtraN": 5,
+        "sustainExponent": 1,
+        "burstExponent": 1,
+        "hookDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseHookRisk": 0.1,
+        "errorDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseErrorRisk": 0.05,
+        "errorExtraForceN": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0
+          },
+          {
+           "x": 199,
+           "y": 20
+          }
+         ]
+        },
+        "fightBaseMs": {
+         "points": [
+          {
+           "x": 50,
+           "y": 5000
+          },
+          {
+           "x": 199,
+           "y": 20000
+          }
+         ]
+        }
+       },
+       "xp": {
+        "baseXp": "10",
+        "weightExponent": 1,
+        "weightMultiplier": {
+         "min": 0.5,
+         "max": 2
+        },
+        "firstSpeciesXp": "5",
+        "firstRegionXp": "5",
+        "firstColorXp": {},
+        "milestoneXp": {}
+       },
+       "price": {
+        "baseGold": "10",
+        "weightExponent": 1
+       },
+       "aquariumSpace": {
+        "points": [
+         {
+          "x": 50,
+          "y": 1
+         },
+         {
+          "x": 199,
+          "y": 5
+         }
+        ]
+       },
+       "compatibilityTags": [],
+       "habitHintKeys": [],
+       "publicRegionIds": [
+        "region.pond"
+       ]
+      },
+      "species.visitor": {
+       "id": "species.visitor",
+       "nameKey": "name.species.visitor",
+       "rarity": "COMMON",
+       "diet": "omnivore",
+       "waterType": "FRESH",
+       "visibility": "NORMAL",
+       "minWeightG": 50,
+       "maxWeightG": 199,
+       "referenceG": 100,
+       "wariness": 0.5,
+       "baseActivity": 1,
+       "bands": [
+        {
+         "grade": "TINY",
+         "minG": 50,
+         "maxG": 60,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "SMALL",
+         "minG": 61,
+         "maxG": 80,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "NORMAL",
+         "minG": 81,
+         "maxG": 100,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "LARGE",
+         "minG": 101,
+         "maxG": 130,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "GIANT",
+         "minG": 131,
+         "maxG": 160,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "RECORD",
+         "minG": 161,
+         "maxG": 199,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        }
+       ],
+       "colors": [
+        {
+         "id": "normal",
+         "baseWeight": 1,
+         "priceMultiplier": 1,
+         "xpBonusRate": 0,
+         "assetKey": "asset.carp"
+        }
+       ],
+       "combat": {
+        "sustainN": 20,
+        "burstExtraN": 5,
+        "sustainExponent": 1,
+        "burstExponent": 1,
+        "hookDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseHookRisk": 0.1,
+        "errorDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseErrorRisk": 0.05,
+        "errorExtraForceN": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0
+          },
+          {
+           "x": 199,
+           "y": 20
+          }
+         ]
+        },
+        "fightBaseMs": {
+         "points": [
+          {
+           "x": 50,
+           "y": 5000
+          },
+          {
+           "x": 199,
+           "y": 20000
+          }
+         ]
+        }
+       },
+       "xp": {
+        "baseXp": "10",
+        "weightExponent": 1,
+        "weightMultiplier": {
+         "min": 0.5,
+         "max": 2
+        },
+        "firstSpeciesXp": "5",
+        "firstRegionXp": "5",
+        "firstColorXp": {},
+        "milestoneXp": {}
+       },
+       "price": {
+        "baseGold": "10",
+        "weightExponent": 1
+       },
+       "aquariumSpace": {
+        "points": [
+         {
+          "x": 50,
+          "y": 1
+         },
+         {
+          "x": 199,
+          "y": 5
+         }
+        ]
+       },
+       "compatibilityTags": [],
+       "habitHintKeys": [],
+       "publicRegionIds": [
+        "region.pond"
+       ]
+      }
+     },
+     "weather": {
+      "weather.pond": {
+       "id": "weather.pond",
+       "initial": {
+        "clear": 1
+       },
+       "transitions": {
+        "clear": {
+         "rain": 1
+        },
+        "rain": {
+         "rain": 1
+        }
+       },
+       "durationGameMs": {
+        "clear": {
+         "min": 36,
+         "max": 36
+        },
+        "rain": {
+         "min": 1200,
+         "max": 1200
+        }
+       }
+      }
+     },
+     "environment": {
+      "env.pond": {
+       "id": "env.pond",
+       "byDay": {
+        "phase.day": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        },
+        "phase.night": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        }
+       },
+       "byWeather": {
+        "clear": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        },
+        "rain": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        }
+       }
+      }
+     },
+     "events": {
+      "event.c-other-group": {
+       "id": "event.c-other-group",
+       "category": "ENVIRONMENT",
+       "regionId": "region.pond",
+       "stackGroup": "different",
+       "checkEveryGameMs": 36,
+       "durationGameMs": 24,
+       "chance": 1,
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "modifiers": [
+        {
+         "channel": "SPECIES_WEIGHT",
+         "regionId": "region.pond",
+         "positionId": "position.pond.shore",
+         "speciesId": "species.carp",
+         "factor": 0
+        }
+       ]
+      },
+      "event.b-same-group": {
+       "id": "event.b-same-group",
+       "category": "ENVIRONMENT",
+       "regionId": "region.pond",
+       "stackGroup": "migration",
+       "checkEveryGameMs": 36,
+       "durationGameMs": 24,
+       "chance": 1,
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "modifiers": [
+        {
+         "channel": "ACTIVITY",
+         "regionId": "region.pond",
+         "positionId": "position.pond.shore",
+         "speciesId": "species.visitor",
+         "factor": 0.8
+        }
+       ]
+      },
+      "event.a-migration": {
+       "id": "event.a-migration",
+       "category": "ENVIRONMENT",
+       "regionId": "region.pond",
+       "stackGroup": "migration",
+       "checkEveryGameMs": 36,
+       "durationGameMs": 24,
+       "chance": 1,
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "modifiers": [
+        {
+         "channel": "TEMP_POPULATION",
+         "regionId": "region.pond",
+         "population": {
+          "id": "population.visitor",
+          "positionId": "position.pond.shore",
+          "speciesId": "species.visitor",
+          "baseWeight": 1,
+          "activityMultiplier": 1,
+          "gradeMultipliers": {},
+          "colorMultipliers": {},
+          "environmentProfileId": "env.pond",
+          "eligibility": {
+           "type": "LEVEL",
+           "min": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "pity": {},
+     "discoveries": {},
+     "achievements": {},
+     "rewards": {},
+     "offers": {
+      "offer.bait": {
+       "id": "offer.bait",
+       "item": {
+        "kind": "BAIT",
+        "id": "bait.consumable"
+       },
+       "priceGold": "10",
+       "condition": {
+        "type": "ALL",
+        "children": []
+       },
+       "enabled": true
+      }
+     },
+     "warehouse": {
+      "warehouse.0": {
+       "id": "warehouse.0",
+       "capacity": 20,
+       "costGold": "0"
+      },
+      "warehouse.1": {
+       "id": "warehouse.1",
+       "previousId": "warehouse.0",
+       "capacity": 40,
+       "costGold": "100"
+      }
+     },
+     "slots": {
+      "slot.0": {
+       "id": "slot.0",
+       "capacity": 1,
+       "costGold": "0"
+      },
+      "slot.1": {
+       "id": "slot.1",
+       "previousId": "slot.0",
+       "capacity": 2,
+       "costGold": "100"
+      }
+     },
+     "tanks": {}
+    }
+   ],
+   "rootSeed": 123456,
+   "rng": {
+    "algorithm": "XOSHIRO128SS_V1",
+    "streams": {
+     "capture": [
+      10,
+      20,
+      30,
+      40
+     ]
+    }
+   },
+   "plans": [
+    {
+     "id": "fixed-ms",
+     "budgets": [
+      100
+     ],
+     "stepMs": 1,
+     "restore": false
+    },
+    {
+     "id": "node-one",
+     "budgets": [
+      1
+     ],
+     "stepMs": null,
+     "restore": false
+    },
+    {
+     "id": "alternating",
+     "budgets": [
+      1,
+      7
+     ],
+     "stepMs": 2,
+     "restore": false
+    },
+    {
+     "id": "json-restore",
+     "budgets": [
+      2,
+      1
+     ],
+     "stepMs": 2,
+     "restore": true
+    }
+   ],
+   "at": 1700000000000,
+   "target": 1700000000005,
+   "checkpoints": [
+    1700000000000,
+    1700000000002,
+    1700000000003,
+    1700000000004,
+    1700000000005
+   ]
+  },
+  {
+   "id": "ENV-MULTI-VERSION-TIES",
+   "configs": [
+    {
+     "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.final.a",
+      "engineVersion": "engine.v0.3"
+     },
+     "cosmetics": {},
+     "contentHash": "7decb9379ab1ebb51de663c7bc58ed09f5cb69a19e99c33725ea881303391b66",
+     "experiment": false,
+     "initial": {
+      "regionId": "region.pond",
+      "positionId": "position.pond.shore",
+      "rodId": "rod.basic",
+      "lineId": "line.basic",
+      "freeBaitId": "bait.free",
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "gold": "100"
+     },
+     "attributes": {
+      "initial": {
+       "strength": "10",
+       "skill": "10",
+       "agility": "10",
+       "perception": "10",
+       "luck": "10"
+      },
+      "pointsPerLevel": "5",
+      "castAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "reelAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "prepareAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "bitePerception": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "fightStrength": {
+       "k": 100,
+       "maxEffect": 0.5
+      }
+     },
+     "admission": {
+      "lineReserve": 0.1
+     },
+     "timing": {
+      "cast": {
+       "minRealMs": 100,
+       "maxActiveMs": 5000,
+       "minWorkMs": 100,
+       "maxWorkMs": 5000
+      },
+      "wait": {
+       "minRealMs": 100,
+       "maxActiveMs": 60000,
+       "minWorkMs": 0,
+       "maxWorkMs": 0
+      },
+      "fight": {
+       "minRealMs": 100,
+       "maxActiveMs": 60000,
+       "minWorkMs": 1,
+       "maxWorkMs": 60000
+      },
+      "prepare": {
+       "minRealMs": 100,
+       "maxActiveMs": 5000,
+       "minWorkMs": 100,
+       "maxWorkMs": 5000
+      },
+      "prepareMs": {
+       "SUCCESS": 2500,
+       "FAILURE": 2500,
+       "EMPTY": 2500,
+       "REPLACEMENT": 2500,
+       "CANCELLED": 2500,
+       "STRENGTH": 2500,
+       "HOOK": 2500,
+       "LINE_PHYSICAL": 2500,
+       "ROD_PHYSICAL": 2500,
+       "LINE_OPERATION": 2500,
+       "ROD_OPERATION": 2500
+      },
+      "reelOperationMs": 1000,
+      "reelBaseMps": 1,
+      "signalRodWeight": 0.5,
+      "signalMaxReduction": 0.5,
+      "triangle": {
+       "a": 0.3,
+       "mode": 0.8,
+       "b": 1.9
+      },
+      "activity": {
+       "min": 0.8,
+       "max": 1.2
+      },
+      "emptyTimeoutMs": 5000,
+      "maxRateMicro": "2000000"
+     },
+     "probability": {
+      "stealthMaxLoss": 0.5,
+      "speciesLuck": {
+       "COMMON": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "UNCOMMON": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "RARE": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "EPIC": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "LEGENDARY": {
+        "k": 100,
+        "maxMultiplier": 2
+       }
+      },
+      "gradeLuck": {
+       "TINY": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "SMALL": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "NORMAL": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "LARGE": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "GIANT": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "RECORD": {
+        "k": 100,
+        "maxMultiplier": 2
+       }
+      },
+      "colorLuck": {},
+      "activityBounds": {
+       "min": 0.8,
+       "max": 1.2
+      },
+      "speciesBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "gradeBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "colorBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "specialColorCap": 0.1,
+      "replacementCap": 0.2,
+      "extraCap": 0.2
+     },
+     "capture": {
+      "forceReferenceN": 50,
+      "strengthK": 100,
+      "strengthMaxRisk": 0.5,
+      "strengthGamma": 1,
+      "hookSkill": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "errorSkill": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "hookControlExponent": 0.5,
+      "sustainProgress": 0.5,
+      "burstProgress": 0.8,
+      "strengthNodeRange": [
+       0.2,
+       0.6
+      ],
+      "hookNodeRange": [
+       0.3,
+       0.7
+      ]
+     },
+     "growth": {
+      "nextLevelA": 10,
+      "nextLevelB": 2,
+      "failRatio": 0.5,
+      "failXpCap": "100",
+      "capabilityExponent": 0.5,
+      "recordRelativeThreshold": 0.1,
+      "recordAbsoluteThresholdG": 10,
+      "recordRewardXp": "5",
+      "maxLevelUpsPerTransaction": 100
+     },
+     "economy": {
+      "minSaleGold": "1",
+      "resetInitialGold": "1000",
+      "resetMultiplier": 2,
+      "resetCapGold": "100000",
+      "freeResetCount": 1,
+      "freeResetMaxLevel": "10"
+     },
+     "offline": {
+      "tiers": [
+       {
+        "minLevel": "1",
+        "allowanceMs": 28800000
+       },
+       {
+        "minLevel": "10",
+        "allowanceMs": 86400000
+       }
+      ],
+      "maxMs": 86400000
+     },
+     "ads": {
+      "speedMultiplier": 2,
+      "speedDurationMs": 1800000,
+      "speedDailyLimit": 6,
+      "extensionMs": 1800000,
+      "extensionDailyLimit": 1,
+      "goldRate": 0.1,
+      "goldCap": "1000",
+      "goldClaimWindowMs": 86400000,
+      "requestTimeoutMs": 60000,
+      "baitSupply": {},
+      "resetDailyLimit": 1,
+      "quotaTimezoneOffsetMinutes": 480
+     },
+     "persistence": {
+      "autoSaveIntervalMs": 30000,
+      "checkpointMaxNodes": 500,
+      "deleteConfirmMs": 60000,
+      "clockToleranceMs": 2000
+     },
+     "inventory": {
+      "baitStockLimit": "99",
+      "maxBatch": 10,
+      "maxPageSize": 50,
+      "maxEventSteps": 1000,
+      "maxLedgerEntries": 1000,
+      "maxRecentSettlements": 50,
+      "maxClosedReports": 20
+     },
+     "world": {
+      "anchorRealMs": 1700000000000,
+      "anchorGameMs": 59964,
+      "speed": 12,
+      "dayPhases": [
+       {
+        "id": "phase.day",
+        "startMinute": 0,
+        "endMinute": 1
+       },
+       {
+        "id": "phase.night",
+        "startMinute": 1,
+        "endMinute": 1440
+       }
+      ]
+     },
+     "rods": {
+      "rod.basic": {
+       "id": "rod.basic",
+       "nameKey": "name.rod.basic",
+       "type": "basic",
+       "quality": "common",
+       "isSpecial": false,
+       "statBonus": {
+        "strength": "10",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "0"
+       },
+       "maxCastM": 10,
+       "maxDepthM": 10,
+       "capacityN": 100,
+       "control": 1,
+       "sensitivity": 0.5,
+       "reelEfficiency": 1,
+       "castBaseMs": 1000,
+       "castMsPerM": 100,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      },
+      "rod.special": {
+       "id": "rod.special",
+       "nameKey": "name.rod.special",
+       "type": "special",
+       "quality": "special",
+       "isSpecial": true,
+       "statBonus": {
+        "strength": "10",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "1"
+       },
+       "maxCastM": 15,
+       "maxDepthM": 15,
+       "capacityN": 150,
+       "control": 1.2,
+       "sensitivity": 0.6,
+       "reelEfficiency": 1.1,
+       "castBaseMs": 900,
+       "castMsPerM": 90,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "lines": {
+      "line.basic": {
+       "id": "line.basic",
+       "nameKey": "name.line.basic",
+       "material": "nylon",
+       "quality": "common",
+       "lengthM": 10,
+       "capacityN": 100,
+       "stealth": 0.5,
+       "burstBuffer": 0.5,
+       "signal": 0.5,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "baits": {
+      "bait.free": {
+       "id": "bait.free",
+       "nameKey": "name.bait.free",
+       "kind": "FREE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "0"
+      },
+      "bait.consumable": {
+       "id": "bait.consumable",
+       "nameKey": "name.bait.consumable",
+       "kind": "CONSUMABLE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "10"
+      },
+      "bait.reusable": {
+       "id": "bait.reusable",
+       "nameKey": "name.bait.reusable",
+       "kind": "REUSABLE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "0"
+      }
+     },
+     "regions": {
+      "region.pond": {
+       "id": "region.pond",
+       "nameKey": "name.region.pond",
+       "waterType": "FRESH",
+       "hidden": false,
+       "unlockCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "unlockCostGold": "0",
+       "weatherProfileId": "weather.pond",
+       "eventIds": [
+        "event.region.pond.c",
+        "event.region.pond.b",
+        "event.region.pond.a"
+       ]
+      },
+      "region.hidden": {
+       "id": "region.hidden",
+       "nameKey": "name.region.pond",
+       "waterType": "FRESH",
+       "hidden": true,
+       "unlockCondition": {
+        "type": "ANY",
+        "children": []
+       },
+       "unlockCostGold": "0",
+       "weatherProfileId": "weather.pond",
+       "eventIds": [
+        "event.region.hidden.c",
+        "event.region.hidden.b",
+        "event.region.hidden.a"
+       ]
+      }
+     },
+     "positions": {
+      "position.pond.shore": {
+       "id": "position.pond.shore",
+       "regionId": "region.pond",
+       "distanceBand": "near",
+       "depthBand": "shallow",
+       "distanceM": 3,
+       "depthM": 4,
+       "hidden": false,
+       "enabled": true,
+       "biteBaseMs": 5000
+      }
+     },
+     "populations": {
+      "population.pond.carp": {
+       "id": "population.pond.carp",
+       "positionId": "position.pond.shore",
+       "speciesId": "species.carp",
+       "baseWeight": 1,
+       "activityMultiplier": 1,
+       "gradeMultipliers": {},
+       "colorMultipliers": {},
+       "environmentProfileId": "env.pond",
+       "eligibility": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "species": {
+      "species.carp": {
+       "id": "species.carp",
+       "nameKey": "name.species.carp",
+       "rarity": "COMMON",
+       "diet": "omnivore",
+       "waterType": "FRESH",
+       "visibility": "NORMAL",
+       "minWeightG": 50,
+       "maxWeightG": 199,
+       "referenceG": 100,
+       "wariness": 0.5,
+       "baseActivity": 1,
+       "bands": [
+        {
+         "grade": "TINY",
+         "minG": 50,
+         "maxG": 60,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "SMALL",
+         "minG": 61,
+         "maxG": 80,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "NORMAL",
+         "minG": 81,
+         "maxG": 100,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "LARGE",
+         "minG": 101,
+         "maxG": 130,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "GIANT",
+         "minG": 131,
+         "maxG": 160,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "RECORD",
+         "minG": 161,
+         "maxG": 199,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        }
+       ],
+       "colors": [
+        {
+         "id": "normal",
+         "baseWeight": 1,
+         "priceMultiplier": 1,
+         "xpBonusRate": 0,
+         "assetKey": "asset.carp"
+        }
+       ],
+       "combat": {
+        "sustainN": 20,
+        "burstExtraN": 5,
+        "sustainExponent": 1,
+        "burstExponent": 1,
+        "hookDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseHookRisk": 0.1,
+        "errorDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseErrorRisk": 0.05,
+        "errorExtraForceN": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0
+          },
+          {
+           "x": 199,
+           "y": 20
+          }
+         ]
+        },
+        "fightBaseMs": {
+         "points": [
+          {
+           "x": 50,
+           "y": 5000
+          },
+          {
+           "x": 199,
+           "y": 20000
+          }
+         ]
+        }
+       },
+       "xp": {
+        "baseXp": "10",
+        "weightExponent": 1,
+        "weightMultiplier": {
+         "min": 0.5,
+         "max": 2
+        },
+        "firstSpeciesXp": "5",
+        "firstRegionXp": "5",
+        "firstColorXp": {},
+        "milestoneXp": {}
+       },
+       "price": {
+        "baseGold": "10",
+        "weightExponent": 1
+       },
+       "aquariumSpace": {
+        "points": [
+         {
+          "x": 50,
+          "y": 1
+         },
+         {
+          "x": 199,
+          "y": 5
+         }
+        ]
+       },
+       "compatibilityTags": [],
+       "habitHintKeys": [],
+       "publicRegionIds": [
+        "region.pond"
+       ]
+      },
+      "species.visitor": {
+       "id": "species.visitor",
+       "nameKey": "name.species.visitor",
+       "rarity": "COMMON",
+       "diet": "omnivore",
+       "waterType": "FRESH",
+       "visibility": "NORMAL",
+       "minWeightG": 50,
+       "maxWeightG": 199,
+       "referenceG": 100,
+       "wariness": 0.5,
+       "baseActivity": 1,
+       "bands": [
+        {
+         "grade": "TINY",
+         "minG": 50,
+         "maxG": 60,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "SMALL",
+         "minG": 61,
+         "maxG": 80,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "NORMAL",
+         "minG": 81,
+         "maxG": 100,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "LARGE",
+         "minG": 101,
+         "maxG": 130,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "GIANT",
+         "minG": 131,
+         "maxG": 160,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "RECORD",
+         "minG": 161,
+         "maxG": 199,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        }
+       ],
+       "colors": [
+        {
+         "id": "normal",
+         "baseWeight": 1,
+         "priceMultiplier": 1,
+         "xpBonusRate": 0,
+         "assetKey": "asset.carp"
+        }
+       ],
+       "combat": {
+        "sustainN": 20,
+        "burstExtraN": 5,
+        "sustainExponent": 1,
+        "burstExponent": 1,
+        "hookDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseHookRisk": 0.1,
+        "errorDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseErrorRisk": 0.05,
+        "errorExtraForceN": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0
+          },
+          {
+           "x": 199,
+           "y": 20
+          }
+         ]
+        },
+        "fightBaseMs": {
+         "points": [
+          {
+           "x": 50,
+           "y": 5000
+          },
+          {
+           "x": 199,
+           "y": 20000
+          }
+         ]
+        }
+       },
+       "xp": {
+        "baseXp": "10",
+        "weightExponent": 1,
+        "weightMultiplier": {
+         "min": 0.5,
+         "max": 2
+        },
+        "firstSpeciesXp": "5",
+        "firstRegionXp": "5",
+        "firstColorXp": {},
+        "milestoneXp": {}
+       },
+       "price": {
+        "baseGold": "10",
+        "weightExponent": 1
+       },
+       "aquariumSpace": {
+        "points": [
+         {
+          "x": 50,
+          "y": 1
+         },
+         {
+          "x": 199,
+          "y": 5
+         }
+        ]
+       },
+       "compatibilityTags": [],
+       "habitHintKeys": [],
+       "publicRegionIds": [
+        "region.pond"
+       ]
+      }
+     },
+     "weather": {
+      "weather.pond": {
+       "id": "weather.pond",
+       "initial": {
+        "clear": 1
+       },
+       "transitions": {
+        "clear": {
+         "rain": 1
+        },
+        "rain": {
+         "clear": 1
+        }
+       },
+       "durationGameMs": {
+        "clear": {
+         "min": 12,
+         "max": 12
+        },
+        "rain": {
+         "min": 13,
+         "max": 36
+        }
+       }
+      }
+     },
+     "environment": {
+      "env.pond": {
+       "id": "env.pond",
+       "byDay": {
+        "phase.day": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        },
+        "phase.night": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        }
+       },
+       "byWeather": {
+        "clear": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        },
+        "rain": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        }
+       }
+      }
+     },
+     "events": {
+      "event.region.pond.a": {
+       "id": "event.region.pond.a",
+       "regionId": "region.pond",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.day"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 24,
+       "modifiers": []
+      },
+      "event.region.pond.b": {
+       "id": "event.region.pond.b",
+       "regionId": "region.pond",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": []
+      },
+      "event.region.pond.c": {
+       "id": "event.region.pond.c",
+       "regionId": "region.pond",
+       "category": "ENVIRONMENT",
+       "stackGroup": "independent",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": [
+        {
+         "channel": "PROHIBIT",
+         "regionId": "region.pond"
+        }
+       ]
+      },
+      "event.region.hidden.a": {
+       "id": "event.region.hidden.a",
+       "regionId": "region.hidden",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.day"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 24,
+       "modifiers": []
+      },
+      "event.region.hidden.b": {
+       "id": "event.region.hidden.b",
+       "regionId": "region.hidden",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": []
+      },
+      "event.region.hidden.c": {
+       "id": "event.region.hidden.c",
+       "regionId": "region.hidden",
+       "category": "ENVIRONMENT",
+       "stackGroup": "independent",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": [
+        {
+         "channel": "PROHIBIT",
+         "regionId": "region.hidden"
+        }
+       ]
+      }
+     },
+     "pity": {},
+     "discoveries": {},
+     "achievements": {},
+     "rewards": {},
+     "offers": {
+      "offer.bait": {
+       "id": "offer.bait",
+       "item": {
+        "kind": "BAIT",
+        "id": "bait.consumable"
+       },
+       "priceGold": "10",
+       "condition": {
+        "type": "ALL",
+        "children": []
+       },
+       "enabled": true
+      }
+     },
+     "warehouse": {
+      "warehouse.0": {
+       "id": "warehouse.0",
+       "capacity": 20,
+       "costGold": "0"
+      },
+      "warehouse.1": {
+       "id": "warehouse.1",
+       "previousId": "warehouse.0",
+       "capacity": 40,
+       "costGold": "100"
+      }
+     },
+     "slots": {
+      "slot.0": {
+       "id": "slot.0",
+       "capacity": 1,
+       "costGold": "0"
+      },
+      "slot.1": {
+       "id": "slot.1",
+       "previousId": "slot.0",
+       "capacity": 2,
+       "costGold": "100"
+      }
+     },
+     "tanks": {}
+    },
+    {
+     "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.final.b",
+      "engineVersion": "engine.v0.3"
+     },
+     "cosmetics": {},
+     "contentHash": "d25839c38b273c2306dd43ab67a1cea31cff7507962cf23d89bc3f335c442d27",
+     "experiment": false,
+     "initial": {
+      "regionId": "region.pond",
+      "positionId": "position.pond.shore",
+      "rodId": "rod.basic",
+      "lineId": "line.basic",
+      "freeBaitId": "bait.free",
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "gold": "100"
+     },
+     "attributes": {
+      "initial": {
+       "strength": "10",
+       "skill": "10",
+       "agility": "10",
+       "perception": "10",
+       "luck": "10"
+      },
+      "pointsPerLevel": "5",
+      "castAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "reelAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "prepareAgility": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "bitePerception": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "fightStrength": {
+       "k": 100,
+       "maxEffect": 0.5
+      }
+     },
+     "admission": {
+      "lineReserve": 0.1
+     },
+     "timing": {
+      "cast": {
+       "minRealMs": 100,
+       "maxActiveMs": 5000,
+       "minWorkMs": 100,
+       "maxWorkMs": 5000
+      },
+      "wait": {
+       "minRealMs": 100,
+       "maxActiveMs": 60000,
+       "minWorkMs": 0,
+       "maxWorkMs": 0
+      },
+      "fight": {
+       "minRealMs": 100,
+       "maxActiveMs": 60000,
+       "minWorkMs": 1,
+       "maxWorkMs": 60000
+      },
+      "prepare": {
+       "minRealMs": 100,
+       "maxActiveMs": 5000,
+       "minWorkMs": 100,
+       "maxWorkMs": 5000
+      },
+      "prepareMs": {
+       "SUCCESS": 2500,
+       "FAILURE": 2500,
+       "EMPTY": 2500,
+       "REPLACEMENT": 2500,
+       "CANCELLED": 2500,
+       "STRENGTH": 2500,
+       "HOOK": 2500,
+       "LINE_PHYSICAL": 2500,
+       "ROD_PHYSICAL": 2500,
+       "LINE_OPERATION": 2500,
+       "ROD_OPERATION": 2500
+      },
+      "reelOperationMs": 1000,
+      "reelBaseMps": 1,
+      "signalRodWeight": 0.5,
+      "signalMaxReduction": 0.5,
+      "triangle": {
+       "a": 0.3,
+       "mode": 0.8,
+       "b": 1.9
+      },
+      "activity": {
+       "min": 0.8,
+       "max": 1.2
+      },
+      "emptyTimeoutMs": 5000,
+      "maxRateMicro": "2000000"
+     },
+     "probability": {
+      "stealthMaxLoss": 0.5,
+      "speciesLuck": {
+       "COMMON": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "UNCOMMON": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "RARE": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "EPIC": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "LEGENDARY": {
+        "k": 100,
+        "maxMultiplier": 2
+       }
+      },
+      "gradeLuck": {
+       "TINY": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "SMALL": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "NORMAL": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "LARGE": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "GIANT": {
+        "k": 100,
+        "maxMultiplier": 2
+       },
+       "RECORD": {
+        "k": 100,
+        "maxMultiplier": 2
+       }
+      },
+      "colorLuck": {},
+      "activityBounds": {
+       "min": 0.8,
+       "max": 1.2
+      },
+      "speciesBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "gradeBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "colorBounds": {
+       "min": 0.5,
+       "max": 2
+      },
+      "specialColorCap": 0.1,
+      "replacementCap": 0.2,
+      "extraCap": 0.2
+     },
+     "capture": {
+      "forceReferenceN": 50,
+      "strengthK": 100,
+      "strengthMaxRisk": 0.5,
+      "strengthGamma": 1,
+      "hookSkill": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "errorSkill": {
+       "k": 100,
+       "maxEffect": 0.5
+      },
+      "hookControlExponent": 0.5,
+      "sustainProgress": 0.5,
+      "burstProgress": 0.8,
+      "strengthNodeRange": [
+       0.2,
+       0.6
+      ],
+      "hookNodeRange": [
+       0.3,
+       0.7
+      ]
+     },
+     "growth": {
+      "nextLevelA": 10,
+      "nextLevelB": 2,
+      "failRatio": 0.5,
+      "failXpCap": "100",
+      "capabilityExponent": 0.5,
+      "recordRelativeThreshold": 0.1,
+      "recordAbsoluteThresholdG": 10,
+      "recordRewardXp": "5",
+      "maxLevelUpsPerTransaction": 100
+     },
+     "economy": {
+      "minSaleGold": "1",
+      "resetInitialGold": "1000",
+      "resetMultiplier": 2,
+      "resetCapGold": "100000",
+      "freeResetCount": 1,
+      "freeResetMaxLevel": "10"
+     },
+     "offline": {
+      "tiers": [
+       {
+        "minLevel": "1",
+        "allowanceMs": 28800000
+       },
+       {
+        "minLevel": "10",
+        "allowanceMs": 86400000
+       }
+      ],
+      "maxMs": 86400000
+     },
+     "ads": {
+      "speedMultiplier": 2,
+      "speedDurationMs": 1800000,
+      "speedDailyLimit": 6,
+      "extensionMs": 1800000,
+      "extensionDailyLimit": 1,
+      "goldRate": 0.1,
+      "goldCap": "1000",
+      "goldClaimWindowMs": 86400000,
+      "requestTimeoutMs": 60000,
+      "baitSupply": {},
+      "resetDailyLimit": 1,
+      "quotaTimezoneOffsetMinutes": 480
+     },
+     "persistence": {
+      "autoSaveIntervalMs": 30000,
+      "checkpointMaxNodes": 500,
+      "deleteConfirmMs": 60000,
+      "clockToleranceMs": 2000
+     },
+     "inventory": {
+      "baitStockLimit": "99",
+      "maxBatch": 10,
+      "maxPageSize": 50,
+      "maxEventSteps": 1000,
+      "maxLedgerEntries": 1000,
+      "maxRecentSettlements": 50,
+      "maxClosedReports": 20
+     },
+     "world": {
+      "anchorRealMs": 1700000000000,
+      "anchorGameMs": 59964,
+      "speed": 12,
+      "dayPhases": [
+       {
+        "id": "phase.day",
+        "startMinute": 0,
+        "endMinute": 1
+       },
+       {
+        "id": "phase.night",
+        "startMinute": 1,
+        "endMinute": 1440
+       }
+      ]
+     },
+     "rods": {
+      "rod.basic": {
+       "id": "rod.basic",
+       "nameKey": "name.rod.basic",
+       "type": "basic",
+       "quality": "common",
+       "isSpecial": false,
+       "statBonus": {
+        "strength": "10",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "0"
+       },
+       "maxCastM": 10,
+       "maxDepthM": 10,
+       "capacityN": 100,
+       "control": 1,
+       "sensitivity": 0.5,
+       "reelEfficiency": 1,
+       "castBaseMs": 1000,
+       "castMsPerM": 100,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      },
+      "rod.special": {
+       "id": "rod.special",
+       "nameKey": "name.rod.special",
+       "type": "special",
+       "quality": "special",
+       "isSpecial": true,
+       "statBonus": {
+        "strength": "10",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "1"
+       },
+       "maxCastM": 15,
+       "maxDepthM": 15,
+       "capacityN": 150,
+       "control": 1.2,
+       "sensitivity": 0.6,
+       "reelEfficiency": 1.1,
+       "castBaseMs": 900,
+       "castMsPerM": 90,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "lines": {
+      "line.basic": {
+       "id": "line.basic",
+       "nameKey": "name.line.basic",
+       "material": "nylon",
+       "quality": "common",
+       "lengthM": 10,
+       "capacityN": 100,
+       "stealth": 0.5,
+       "burstBuffer": 0.5,
+       "signal": 0.5,
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "baits": {
+      "bait.free": {
+       "id": "bait.free",
+       "nameKey": "name.bait.free",
+       "kind": "FREE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "0"
+      },
+      "bait.consumable": {
+       "id": "bait.consumable",
+       "nameKey": "name.bait.consumable",
+       "kind": "CONSUMABLE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "10"
+      },
+      "bait.reusable": {
+       "id": "bait.reusable",
+       "nameKey": "name.bait.reusable",
+       "kind": "REUSABLE",
+       "attraction": 1,
+       "speciesPreference": {
+        "default": 1,
+        "byDiet": {},
+        "bySpecies": {},
+        "byRegionSpecies": {}
+       },
+       "weightPreference": {
+        "defaultByGrade": {
+         "TINY": 1,
+         "SMALL": 1,
+         "NORMAL": 1,
+         "LARGE": 1,
+         "GIANT": 1,
+         "RECORD": 1
+        },
+        "bySpeciesGrade": {}
+       },
+       "useCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "referenceGold": "0"
+      }
+     },
+     "regions": {
+      "region.pond": {
+       "id": "region.pond",
+       "nameKey": "name.region.pond",
+       "waterType": "FRESH",
+       "hidden": false,
+       "unlockCondition": {
+        "type": "ALL",
+        "children": []
+       },
+       "unlockCostGold": "0",
+       "weatherProfileId": "weather.pond",
+       "eventIds": [
+        "event.region.pond.c",
+        "event.region.pond.b",
+        "event.region.pond.a"
+       ]
+      },
+      "region.hidden": {
+       "id": "region.hidden",
+       "nameKey": "name.region.pond",
+       "waterType": "FRESH",
+       "hidden": true,
+       "unlockCondition": {
+        "type": "ANY",
+        "children": []
+       },
+       "unlockCostGold": "0",
+       "weatherProfileId": "weather.pond",
+       "eventIds": [
+        "event.region.hidden.c",
+        "event.region.hidden.b",
+        "event.region.hidden.a"
+       ]
+      }
+     },
+     "positions": {
+      "position.pond.shore": {
+       "id": "position.pond.shore",
+       "regionId": "region.pond",
+       "distanceBand": "near",
+       "depthBand": "shallow",
+       "distanceM": 3,
+       "depthM": 4,
+       "hidden": false,
+       "enabled": true,
+       "biteBaseMs": 5000
+      }
+     },
+     "populations": {
+      "population.pond.carp": {
+       "id": "population.pond.carp",
+       "positionId": "position.pond.shore",
+       "speciesId": "species.carp",
+       "baseWeight": 1,
+       "activityMultiplier": 1,
+       "gradeMultipliers": {},
+       "colorMultipliers": {},
+       "environmentProfileId": "env.pond",
+       "eligibility": {
+        "type": "ALL",
+        "children": []
+       }
+      }
+     },
+     "species": {
+      "species.carp": {
+       "id": "species.carp",
+       "nameKey": "name.species.carp",
+       "rarity": "COMMON",
+       "diet": "omnivore",
+       "waterType": "FRESH",
+       "visibility": "NORMAL",
+       "minWeightG": 50,
+       "maxWeightG": 199,
+       "referenceG": 100,
+       "wariness": 0.5,
+       "baseActivity": 1,
+       "bands": [
+        {
+         "grade": "TINY",
+         "minG": 50,
+         "maxG": 60,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "SMALL",
+         "minG": 61,
+         "maxG": 80,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "NORMAL",
+         "minG": 81,
+         "maxG": 100,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "LARGE",
+         "minG": 101,
+         "maxG": 130,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "GIANT",
+         "minG": 131,
+         "maxG": 160,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "RECORD",
+         "minG": 161,
+         "maxG": 199,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        }
+       ],
+       "colors": [
+        {
+         "id": "normal",
+         "baseWeight": 1,
+         "priceMultiplier": 1,
+         "xpBonusRate": 0,
+         "assetKey": "asset.carp"
+        }
+       ],
+       "combat": {
+        "sustainN": 20,
+        "burstExtraN": 5,
+        "sustainExponent": 1,
+        "burstExponent": 1,
+        "hookDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseHookRisk": 0.1,
+        "errorDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseErrorRisk": 0.05,
+        "errorExtraForceN": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0
+          },
+          {
+           "x": 199,
+           "y": 20
+          }
+         ]
+        },
+        "fightBaseMs": {
+         "points": [
+          {
+           "x": 50,
+           "y": 5000
+          },
+          {
+           "x": 199,
+           "y": 20000
+          }
+         ]
+        }
+       },
+       "xp": {
+        "baseXp": "10",
+        "weightExponent": 1,
+        "weightMultiplier": {
+         "min": 0.5,
+         "max": 2
+        },
+        "firstSpeciesXp": "5",
+        "firstRegionXp": "5",
+        "firstColorXp": {},
+        "milestoneXp": {}
+       },
+       "price": {
+        "baseGold": "10",
+        "weightExponent": 1
+       },
+       "aquariumSpace": {
+        "points": [
+         {
+          "x": 50,
+          "y": 1
+         },
+         {
+          "x": 199,
+          "y": 5
+         }
+        ]
+       },
+       "compatibilityTags": [],
+       "habitHintKeys": [],
+       "publicRegionIds": [
+        "region.pond"
+       ]
+      },
+      "species.visitor": {
+       "id": "species.visitor",
+       "nameKey": "name.species.visitor",
+       "rarity": "COMMON",
+       "diet": "omnivore",
+       "waterType": "FRESH",
+       "visibility": "NORMAL",
+       "minWeightG": 50,
+       "maxWeightG": 199,
+       "referenceG": 100,
+       "wariness": 0.5,
+       "baseActivity": 1,
+       "bands": [
+        {
+         "grade": "TINY",
+         "minG": 50,
+         "maxG": 60,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "SMALL",
+         "minG": 61,
+         "maxG": 80,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "NORMAL",
+         "minG": 81,
+         "maxG": 100,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "LARGE",
+         "minG": 101,
+         "maxG": 130,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "GIANT",
+         "minG": 131,
+         "maxG": 160,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        },
+        {
+         "grade": "RECORD",
+         "minG": 161,
+         "maxG": 199,
+         "baseWeight": 1,
+         "shapeAlpha": 1
+        }
+       ],
+       "colors": [
+        {
+         "id": "normal",
+         "baseWeight": 1,
+         "priceMultiplier": 1,
+         "xpBonusRate": 0,
+         "assetKey": "asset.carp"
+        }
+       ],
+       "combat": {
+        "sustainN": 20,
+        "burstExtraN": 5,
+        "sustainExponent": 1,
+        "burstExponent": 1,
+        "hookDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseHookRisk": 0.1,
+        "errorDifficulty": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0.1
+          },
+          {
+           "x": 199,
+           "y": 0.5
+          }
+         ]
+        },
+        "baseErrorRisk": 0.05,
+        "errorExtraForceN": {
+         "points": [
+          {
+           "x": 50,
+           "y": 0
+          },
+          {
+           "x": 199,
+           "y": 20
+          }
+         ]
+        },
+        "fightBaseMs": {
+         "points": [
+          {
+           "x": 50,
+           "y": 5000
+          },
+          {
+           "x": 199,
+           "y": 20000
+          }
+         ]
+        }
+       },
+       "xp": {
+        "baseXp": "10",
+        "weightExponent": 1,
+        "weightMultiplier": {
+         "min": 0.5,
+         "max": 2
+        },
+        "firstSpeciesXp": "5",
+        "firstRegionXp": "5",
+        "firstColorXp": {},
+        "milestoneXp": {}
+       },
+       "price": {
+        "baseGold": "10",
+        "weightExponent": 1
+       },
+       "aquariumSpace": {
+        "points": [
+         {
+          "x": 50,
+          "y": 1
+         },
+         {
+          "x": 199,
+          "y": 5
+         }
+        ]
+       },
+       "compatibilityTags": [],
+       "habitHintKeys": [],
+       "publicRegionIds": [
+        "region.pond"
+       ]
+      }
+     },
+     "weather": {
+      "weather.pond": {
+       "id": "weather.pond",
+       "initial": {
+        "clear": 1
+       },
+       "transitions": {
+        "clear": {
+         "rain": 1
+        },
+        "rain": {
+         "clear": 1
+        }
+       },
+       "durationGameMs": {
+        "clear": {
+         "min": 12,
+         "max": 12
+        },
+        "rain": {
+         "min": 13,
+         "max": 36
+        }
+       }
+      }
+     },
+     "environment": {
+      "env.pond": {
+       "id": "env.pond",
+       "byDay": {
+        "phase.day": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        },
+        "phase.night": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        }
+       },
+       "byWeather": {
+        "clear": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        },
+        "rain": {
+         "activity": 1,
+         "speciesWeight": 1,
+         "grade": {},
+         "color": {},
+         "prohibited": false
+        }
+       }
+      }
+     },
+     "events": {
+      "event.region.pond.a": {
+       "id": "event.region.pond.a",
+       "regionId": "region.pond",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.day"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 24,
+       "modifiers": []
+      },
+      "event.region.pond.b": {
+       "id": "event.region.pond.b",
+       "regionId": "region.pond",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": []
+      },
+      "event.region.pond.c": {
+       "id": "event.region.pond.c",
+       "regionId": "region.pond",
+       "category": "ENVIRONMENT",
+       "stackGroup": "independent",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": [
+        {
+         "channel": "PROHIBIT",
+         "regionId": "region.pond"
+        }
+       ]
+      },
+      "event.region.hidden.a": {
+       "id": "event.region.hidden.a",
+       "regionId": "region.hidden",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "rain"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.day"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 24,
+       "modifiers": []
+      },
+      "event.region.hidden.b": {
+       "id": "event.region.hidden.b",
+       "regionId": "region.hidden",
+       "category": "ENVIRONMENT",
+       "stackGroup": "shared",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": []
+      },
+      "event.region.hidden.c": {
+       "id": "event.region.hidden.c",
+       "regionId": "region.hidden",
+       "category": "ENVIRONMENT",
+       "stackGroup": "independent",
+       "eligibility": {
+        "type": "ALL",
+        "children": [
+         {
+          "type": "WEATHER",
+          "id": "clear"
+         },
+         {
+          "type": "DAY_PHASE",
+          "id": "phase.night"
+         }
+        ]
+       },
+       "chance": 1,
+       "checkEveryGameMs": 12,
+       "durationGameMs": 12,
+       "modifiers": [
+        {
+         "channel": "PROHIBIT",
+         "regionId": "region.hidden"
+        }
+       ]
+      }
+     },
+     "pity": {},
+     "discoveries": {},
+     "achievements": {},
+     "rewards": {},
+     "offers": {
+      "offer.bait": {
+       "id": "offer.bait",
+       "item": {
+        "kind": "BAIT",
+        "id": "bait.consumable"
+       },
+       "priceGold": "10",
+       "condition": {
+        "type": "ALL",
+        "children": []
+       },
+       "enabled": true
+      }
+     },
+     "warehouse": {
+      "warehouse.0": {
+       "id": "warehouse.0",
+       "capacity": 20,
+       "costGold": "0"
+      },
+      "warehouse.1": {
+       "id": "warehouse.1",
+       "previousId": "warehouse.0",
+       "capacity": 40,
+       "costGold": "100"
+      }
+     },
+     "slots": {
+      "slot.0": {
+       "id": "slot.0",
+       "capacity": 1,
+       "costGold": "0"
+      },
+      "slot.1": {
+       "id": "slot.1",
+       "previousId": "slot.0",
+       "capacity": 2,
+       "costGold": "100"
+      }
+     },
+     "tanks": {}
+    }
+   ],
+   "rootSeed": 123456,
+   "rng": {
+    "algorithm": "XOSHIRO128SS_V1",
+    "streams": {
+     "capture": [
+      10,
+      20,
+      30,
+      40
+     ]
+    }
+   },
+   "plans": [
+    {
+     "id": "fixed-ms",
+     "budgets": [
+      100
+     ],
+     "stepMs": 1,
+     "restore": false
+    },
+    {
+     "id": "node-one",
+     "budgets": [
+      1
+     ],
+     "stepMs": null,
+     "restore": false
+    },
+    {
+     "id": "alternating",
+     "budgets": [
+      1,
+      7
+     ],
+     "stepMs": 2,
+     "restore": false
+    },
+    {
+     "id": "json-restore",
+     "budgets": [
+      2,
+      1
+     ],
+     "stepMs": 2,
+     "restore": true
+    }
+   ],
+   "at": 1700000000000,
+   "target": 1700000000004,
+   "checkpoints": [
+    1700000000000,
+    1700000000001,
+    1700000000002,
+    1700000000003,
+    1700000000004
+   ]
+  }
+ ],
+ "performance": {
+  "config": {
+   "version": {
+    "schemaVersion": 1,
+    "configVersion": "cfg.v0.3.0",
+    "engineVersion": "engine.v0.3"
+   },
+   "cosmetics": {},
+   "contentHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "experiment": true,
+   "initial": {
+    "regionId": "region.pond",
+    "positionId": "position.pond.shore",
+    "rodId": "rod.basic",
+    "lineId": "line.basic",
+    "freeBaitId": "bait.free",
+    "warehouseTierId": "warehouse.0",
+    "slotTierId": "slot.0",
+    "gold": "100"
+   },
+   "attributes": {
+    "initial": {
+     "strength": "10",
+     "skill": "10",
+     "agility": "10",
+     "perception": "10",
+     "luck": "10"
+    },
+    "pointsPerLevel": "5",
+    "castAgility": {
+     "k": 100,
+     "maxEffect": 0.5
+    },
+    "reelAgility": {
+     "k": 100,
+     "maxEffect": 0.5
+    },
+    "prepareAgility": {
+     "k": 100,
+     "maxEffect": 0.5
+    },
+    "bitePerception": {
+     "k": 100,
+     "maxEffect": 0.5
+    },
+    "fightStrength": {
+     "k": 100,
+     "maxEffect": 0.5
+    }
+   },
+   "admission": {
+    "lineReserve": 0.1
+   },
+   "timing": {
+    "cast": {
+     "minRealMs": 100,
+     "maxActiveMs": 5000,
+     "minWorkMs": 100,
+     "maxWorkMs": 5000
+    },
+    "wait": {
+     "minRealMs": 100,
+     "maxActiveMs": 60000,
+     "minWorkMs": 0,
+     "maxWorkMs": 0
+    },
+    "fight": {
+     "minRealMs": 100,
+     "maxActiveMs": 60000,
+     "minWorkMs": 1,
+     "maxWorkMs": 60000
+    },
+    "prepare": {
+     "minRealMs": 100,
+     "maxActiveMs": 5000,
+     "minWorkMs": 100,
+     "maxWorkMs": 5000
+    },
+    "prepareMs": {
+     "SUCCESS": 2500,
+     "FAILURE": 2500,
+     "EMPTY": 2500,
+     "REPLACEMENT": 2500,
+     "CANCELLED": 2500,
+     "STRENGTH": 2500,
+     "HOOK": 2500,
+     "LINE_PHYSICAL": 2500,
+     "ROD_PHYSICAL": 2500,
+     "LINE_OPERATION": 2500,
+     "ROD_OPERATION": 2500
+    },
+    "reelOperationMs": 1000,
+    "reelBaseMps": 1,
+    "signalRodWeight": 0.5,
+    "signalMaxReduction": 0.5,
+    "triangle": {
+     "a": 0.3,
+     "mode": 0.8,
+     "b": 1.9
+    },
+    "activity": {
+     "min": 0.8,
+     "max": 1.2
+    },
+    "emptyTimeoutMs": 5000,
+    "maxRateMicro": "2000000"
+   },
+   "probability": {
+    "stealthMaxLoss": 0.5,
+    "speciesLuck": {
+     "COMMON": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "UNCOMMON": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "RARE": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "EPIC": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "LEGENDARY": {
+      "k": 100,
+      "maxMultiplier": 2
+     }
+    },
+    "gradeLuck": {
+     "TINY": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "SMALL": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "NORMAL": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "LARGE": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "GIANT": {
+      "k": 100,
+      "maxMultiplier": 2
+     },
+     "RECORD": {
+      "k": 100,
+      "maxMultiplier": 2
+     }
+    },
+    "colorLuck": {},
+    "activityBounds": {
+     "min": 0.8,
+     "max": 1.2
+    },
+    "speciesBounds": {
+     "min": 0.5,
+     "max": 2
+    },
+    "gradeBounds": {
+     "min": 0.5,
+     "max": 2
+    },
+    "colorBounds": {
+     "min": 0.5,
+     "max": 2
+    },
+    "specialColorCap": 0.1,
+    "replacementCap": 0.2,
+    "extraCap": 0.2
+   },
+   "capture": {
+    "forceReferenceN": 50,
+    "strengthK": 100,
+    "strengthMaxRisk": 0.5,
+    "strengthGamma": 1,
+    "hookSkill": {
+     "k": 100,
+     "maxEffect": 0.5
+    },
+    "errorSkill": {
+     "k": 100,
+     "maxEffect": 0.5
+    },
+    "hookControlExponent": 0.5,
+    "sustainProgress": 0.5,
+    "burstProgress": 0.8,
+    "strengthNodeRange": [
+     0.2,
+     0.6
+    ],
+    "hookNodeRange": [
+     0.3,
+     0.7
+    ]
+   },
+   "growth": {
+    "nextLevelA": 10,
+    "nextLevelB": 2,
+    "failRatio": 0.5,
+    "failXpCap": "100",
+    "capabilityExponent": 0.5,
+    "recordRelativeThreshold": 0.1,
+    "recordAbsoluteThresholdG": 10,
+    "recordRewardXp": "5",
+    "maxLevelUpsPerTransaction": 100
+   },
+   "economy": {
+    "minSaleGold": "1",
+    "resetInitialGold": "1000",
+    "resetMultiplier": 2,
+    "resetCapGold": "100000",
+    "freeResetCount": 1,
+    "freeResetMaxLevel": "10"
+   },
+   "offline": {
+    "tiers": [
+     {
+      "minLevel": "1",
+      "allowanceMs": 28800000
+     },
+     {
+      "minLevel": "10",
+      "allowanceMs": 86400000
+     }
+    ],
+    "maxMs": 86400000
+   },
+   "ads": {
+    "speedMultiplier": 2,
+    "speedDurationMs": 1800000,
+    "speedDailyLimit": 6,
+    "extensionMs": 1800000,
+    "extensionDailyLimit": 1,
+    "goldRate": 0.1,
+    "goldCap": "1000",
+    "goldClaimWindowMs": 86400000,
+    "requestTimeoutMs": 60000,
+    "baitSupply": {},
+    "resetDailyLimit": 1,
+    "quotaTimezoneOffsetMinutes": 480
+   },
+   "persistence": {
+    "autoSaveIntervalMs": 30000,
+    "checkpointMaxNodes": 500,
+    "deleteConfirmMs": 60000,
+    "clockToleranceMs": 2000
+   },
+   "inventory": {
+    "baitStockLimit": "99",
+    "maxBatch": 10,
+    "maxPageSize": 50,
+    "maxEventSteps": 1000,
+    "maxLedgerEntries": 1000,
+    "maxRecentSettlements": 50,
+    "maxClosedReports": 20
+   },
+   "world": {
+    "anchorRealMs": 1700000000000,
+    "anchorGameMs": 0,
+    "speed": 12,
+    "dayPhases": [
+     {
+      "id": "phase.day",
+      "startMinute": 0,
+      "endMinute": 720
+     },
+     {
+      "id": "phase.night",
+      "startMinute": 720,
+      "endMinute": 1440
+     }
+    ]
+   },
+   "rods": {
+    "rod.basic": {
+     "id": "rod.basic",
+     "nameKey": "name.rod.basic",
+     "type": "basic",
+     "quality": "common",
+     "isSpecial": false,
+     "statBonus": {
+      "strength": "10",
+      "skill": "10",
+      "agility": "10",
+      "perception": "10",
+      "luck": "0"
+     },
+     "maxCastM": 10,
+     "maxDepthM": 10,
+     "capacityN": 100,
+     "control": 1,
+     "sensitivity": 0.5,
+     "reelEfficiency": 1,
+     "castBaseMs": 1000,
+     "castMsPerM": 100,
+     "useCondition": {
+      "type": "ALL",
+      "children": []
+     }
+    },
+    "rod.special": {
+     "id": "rod.special",
+     "nameKey": "name.rod.special",
+     "type": "special",
+     "quality": "special",
+     "isSpecial": true,
+     "statBonus": {
+      "strength": "10",
+      "skill": "10",
+      "agility": "10",
+      "perception": "10",
+      "luck": "1"
+     },
+     "maxCastM": 15,
+     "maxDepthM": 15,
+     "capacityN": 150,
+     "control": 1.2,
+     "sensitivity": 0.6,
+     "reelEfficiency": 1.1,
+     "castBaseMs": 900,
+     "castMsPerM": 90,
+     "useCondition": {
+      "type": "ALL",
+      "children": []
+     }
+    }
+   },
+   "lines": {
+    "line.basic": {
+     "id": "line.basic",
+     "nameKey": "name.line.basic",
+     "material": "nylon",
+     "quality": "common",
+     "lengthM": 10,
+     "capacityN": 100,
+     "stealth": 0.5,
+     "burstBuffer": 0.5,
+     "signal": 0.5,
+     "useCondition": {
+      "type": "ALL",
+      "children": []
+     }
+    }
+   },
+   "baits": {
+    "bait.free": {
+     "id": "bait.free",
+     "nameKey": "name.bait.free",
+     "kind": "FREE",
+     "attraction": 1,
+     "speciesPreference": {
+      "default": 1,
+      "byDiet": {},
+      "bySpecies": {},
+      "byRegionSpecies": {}
+     },
+     "weightPreference": {
+      "defaultByGrade": {
+       "TINY": 1,
+       "SMALL": 1,
+       "NORMAL": 1,
+       "LARGE": 1,
+       "GIANT": 1,
+       "RECORD": 1
+      },
+      "bySpeciesGrade": {}
+     },
+     "useCondition": {
+      "type": "ALL",
+      "children": []
+     },
+     "referenceGold": "0"
+    },
+    "bait.consumable": {
+     "id": "bait.consumable",
+     "nameKey": "name.bait.consumable",
+     "kind": "CONSUMABLE",
+     "attraction": 1,
+     "speciesPreference": {
+      "default": 1,
+      "byDiet": {},
+      "bySpecies": {},
+      "byRegionSpecies": {}
+     },
+     "weightPreference": {
+      "defaultByGrade": {
+       "TINY": 1,
+       "SMALL": 1,
+       "NORMAL": 1,
+       "LARGE": 1,
+       "GIANT": 1,
+       "RECORD": 1
+      },
+      "bySpeciesGrade": {}
+     },
+     "useCondition": {
+      "type": "ALL",
+      "children": []
+     },
+     "referenceGold": "10"
+    },
+    "bait.reusable": {
+     "id": "bait.reusable",
+     "nameKey": "name.bait.reusable",
+     "kind": "REUSABLE",
+     "attraction": 1,
+     "speciesPreference": {
+      "default": 1,
+      "byDiet": {},
+      "bySpecies": {},
+      "byRegionSpecies": {}
+     },
+     "weightPreference": {
+      "defaultByGrade": {
+       "TINY": 1,
+       "SMALL": 1,
+       "NORMAL": 1,
+       "LARGE": 1,
+       "GIANT": 1,
+       "RECORD": 1
+      },
+      "bySpeciesGrade": {}
+     },
+     "useCondition": {
+      "type": "ALL",
+      "children": []
+     },
+     "referenceGold": "0"
+    }
+   },
+   "regions": {
+    "region.pond": {
+     "id": "region.pond",
+     "nameKey": "name.region.pond",
+     "waterType": "FRESH",
+     "hidden": false,
+     "unlockCondition": {
+      "type": "ALL",
+      "children": []
+     },
+     "unlockCostGold": "0",
+     "weatherProfileId": "weather.pond",
+     "eventIds": [
+      "event.region.pond.0",
+      "event.region.pond.1"
+     ]
+    },
+    "region.delta": {
+     "id": "region.delta",
+     "nameKey": "name.region.pond",
+     "waterType": "FRESH",
+     "hidden": false,
+     "unlockCondition": {
+      "type": "ALL",
+      "children": []
+     },
+     "unlockCostGold": "0",
+     "weatherProfileId": "weather.pond",
+     "eventIds": [
+      "event.region.delta.0",
+      "event.region.delta.1"
+     ]
+    },
+    "region.hidden": {
+     "id": "region.hidden",
+     "nameKey": "name.region.pond",
+     "waterType": "FRESH",
+     "hidden": true,
+     "unlockCondition": {
+      "type": "ALL",
+      "children": []
+     },
+     "unlockCostGold": "0",
+     "weatherProfileId": "weather.pond",
+     "eventIds": [
+      "event.region.hidden.0",
+      "event.region.hidden.1"
+     ]
+    }
+   },
+   "positions": {
+    "position.pond.shore": {
+     "id": "position.pond.shore",
+     "regionId": "region.pond",
+     "distanceBand": "near",
+     "depthBand": "shallow",
+     "distanceM": 3,
+     "depthM": 4,
+     "hidden": false,
+     "enabled": true,
+     "biteBaseMs": 5000
+    }
+   },
+   "populations": {
+    "population.pond.carp": {
+     "id": "population.pond.carp",
+     "positionId": "position.pond.shore",
+     "speciesId": "species.carp",
+     "baseWeight": 1,
+     "activityMultiplier": 1,
+     "gradeMultipliers": {},
+     "colorMultipliers": {},
+     "environmentProfileId": "env.pond",
+     "eligibility": {
+      "type": "ALL",
+      "children": []
+     }
+    }
+   },
+   "species": {
+    "species.carp": {
+     "id": "species.carp",
+     "nameKey": "name.species.carp",
+     "rarity": "COMMON",
+     "diet": "omnivore",
+     "waterType": "FRESH",
+     "visibility": "NORMAL",
+     "minWeightG": 50,
+     "maxWeightG": 199,
+     "referenceG": 100,
+     "wariness": 0.5,
+     "baseActivity": 1,
+     "bands": [
+      {
+       "grade": "TINY",
+       "minG": 50,
+       "maxG": 60,
+       "baseWeight": 1,
+       "shapeAlpha": 1
+      },
+      {
+       "grade": "SMALL",
+       "minG": 61,
+       "maxG": 80,
+       "baseWeight": 1,
+       "shapeAlpha": 1
+      },
+      {
+       "grade": "NORMAL",
+       "minG": 81,
+       "maxG": 100,
+       "baseWeight": 1,
+       "shapeAlpha": 1
+      },
+      {
+       "grade": "LARGE",
+       "minG": 101,
+       "maxG": 130,
+       "baseWeight": 1,
+       "shapeAlpha": 1
+      },
+      {
+       "grade": "GIANT",
+       "minG": 131,
+       "maxG": 160,
+       "baseWeight": 1,
+       "shapeAlpha": 1
+      },
+      {
+       "grade": "RECORD",
+       "minG": 161,
+       "maxG": 199,
+       "baseWeight": 1,
+       "shapeAlpha": 1
+      }
+     ],
+     "colors": [
+      {
+       "id": "normal",
+       "baseWeight": 1,
+       "priceMultiplier": 1,
+       "xpBonusRate": 0,
+       "assetKey": "asset.carp"
+      }
+     ],
+     "combat": {
+      "sustainN": 20,
+      "burstExtraN": 5,
+      "sustainExponent": 1,
+      "burstExponent": 1,
+      "hookDifficulty": {
+       "points": [
+        {
+         "x": 50,
+         "y": 0.1
+        },
+        {
+         "x": 199,
+         "y": 0.5
+        }
+       ]
+      },
+      "baseHookRisk": 0.1,
+      "errorDifficulty": {
+       "points": [
+        {
+         "x": 50,
+         "y": 0.1
+        },
+        {
+         "x": 199,
+         "y": 0.5
+        }
+       ]
+      },
+      "baseErrorRisk": 0.05,
+      "errorExtraForceN": {
+       "points": [
+        {
+         "x": 50,
+         "y": 0
+        },
+        {
+         "x": 199,
+         "y": 20
+        }
+       ]
+      },
+      "fightBaseMs": {
+       "points": [
+        {
+         "x": 50,
+         "y": 5000
+        },
+        {
+         "x": 199,
+         "y": 20000
+        }
+       ]
+      }
+     },
+     "xp": {
+      "baseXp": "10",
+      "weightExponent": 1,
+      "weightMultiplier": {
+       "min": 0.5,
+       "max": 2
+      },
+      "firstSpeciesXp": "5",
+      "firstRegionXp": "5",
+      "firstColorXp": {},
+      "milestoneXp": {}
+     },
+     "price": {
+      "baseGold": "10",
+      "weightExponent": 1
+     },
+     "aquariumSpace": {
+      "points": [
+       {
+        "x": 50,
+        "y": 1
+       },
+       {
+        "x": 199,
+        "y": 5
+       }
+      ]
+     },
+     "compatibilityTags": [],
+     "habitHintKeys": [],
+     "publicRegionIds": [
+      "region.pond"
+     ]
+    }
+   },
+   "weather": {
+    "weather.pond": {
+     "id": "weather.pond",
+     "initial": {
+      "clear": 3,
+      "rain": 1
+     },
+     "transitions": {
+      "clear": {
+       "clear": 2,
+       "rain": 1
+      },
+      "rain": {
+       "clear": 1,
+       "rain": 1
+      }
+     },
+     "durationGameMs": {
+      "clear": {
+       "min": 900000,
+       "max": 1800000
+      },
+      "rain": {
+       "min": 600000,
+       "max": 1200000
+      }
+     }
+    }
+   },
+   "environment": {
+    "env.pond": {
+     "id": "env.pond",
+     "byDay": {
+      "phase.day": {
+       "activity": 1,
+       "speciesWeight": 1,
+       "grade": {},
+       "color": {},
+       "prohibited": false
+      },
+      "phase.night": {
+       "activity": 1,
+       "speciesWeight": 1,
+       "grade": {},
+       "color": {},
+       "prohibited": false
+      }
+     },
+     "byWeather": {
+      "clear": {
+       "activity": 1,
+       "speciesWeight": 1,
+       "grade": {},
+       "color": {},
+       "prohibited": false
+      }
+     }
+    }
+   },
+   "events": {
+    "event.region.pond.0": {
+     "id": "event.region.pond.0",
+     "category": "ENVIRONMENT",
+     "regionId": "region.pond",
+     "stackGroup": "group.weather",
+     "eligibility": {
+      "type": "ALL",
+      "children": []
+     },
+     "checkEveryGameMs": 600000,
+     "durationGameMs": 960000,
+     "chance": 0.35,
+     "modifiers": [
+      {
+       "channel": "ACTIVITY",
+       "regionId": "region.pond",
+       "factor": 0.8
+      }
+     ]
+    },
+    "event.region.pond.1": {
+     "id": "event.region.pond.1",
+     "category": "ENVIRONMENT",
+     "regionId": "region.pond",
+     "stackGroup": "group.weather",
+     "eligibility": {
+      "type": "WEATHER",
+      "id": "rain"
+     },
+     "checkEveryGameMs": 840000,
+     "durationGameMs": 960000,
+     "chance": 0.55,
+     "modifiers": [
+      {
+       "channel": "ACTIVITY",
+       "regionId": "region.pond",
+       "factor": 0.8
+      }
+     ]
+    },
+    "event.region.delta.0": {
+     "id": "event.region.delta.0",
+     "category": "ENVIRONMENT",
+     "regionId": "region.delta",
+     "stackGroup": "group.weather",
+     "eligibility": {
+      "type": "ALL",
+      "children": []
+     },
+     "checkEveryGameMs": 600000,
+     "durationGameMs": 960000,
+     "chance": 0.35,
+     "modifiers": [
+      {
+       "channel": "ACTIVITY",
+       "regionId": "region.delta",
+       "factor": 0.8
+      }
+     ]
+    },
+    "event.region.delta.1": {
+     "id": "event.region.delta.1",
+     "category": "ENVIRONMENT",
+     "regionId": "region.delta",
+     "stackGroup": "group.weather",
+     "eligibility": {
+      "type": "WEATHER",
+      "id": "rain"
+     },
+     "checkEveryGameMs": 840000,
+     "durationGameMs": 960000,
+     "chance": 0.55,
+     "modifiers": [
+      {
+       "channel": "ACTIVITY",
+       "regionId": "region.delta",
+       "factor": 0.8
+      }
+     ]
+    },
+    "event.region.hidden.0": {
+     "id": "event.region.hidden.0",
+     "category": "ENVIRONMENT",
+     "regionId": "region.hidden",
+     "stackGroup": "group.weather",
+     "eligibility": {
+      "type": "ALL",
+      "children": []
+     },
+     "checkEveryGameMs": 600000,
+     "durationGameMs": 960000,
+     "chance": 0.35,
+     "modifiers": [
+      {
+       "channel": "ACTIVITY",
+       "regionId": "region.hidden",
+       "factor": 0.8
+      }
+     ]
+    },
+    "event.region.hidden.1": {
+     "id": "event.region.hidden.1",
+     "category": "ENVIRONMENT",
+     "regionId": "region.hidden",
+     "stackGroup": "group.weather",
+     "eligibility": {
+      "type": "WEATHER",
+      "id": "rain"
+     },
+     "checkEveryGameMs": 840000,
+     "durationGameMs": 960000,
+     "chance": 0.55,
+     "modifiers": [
+      {
+       "channel": "ACTIVITY",
+       "regionId": "region.hidden",
+       "factor": 0.8
+      }
+     ]
+    }
+   },
+   "pity": {},
+   "discoveries": {},
+   "achievements": {},
+   "rewards": {},
+   "offers": {
+    "offer.bait": {
+     "id": "offer.bait",
+     "item": {
+      "kind": "BAIT",
+      "id": "bait.consumable"
+     },
+     "priceGold": "10",
+     "condition": {
+      "type": "ALL",
+      "children": []
+     },
+     "enabled": true
+    }
+   },
+   "warehouse": {
+    "warehouse.0": {
+     "id": "warehouse.0",
+     "capacity": 20,
+     "costGold": "0"
+    },
+    "warehouse.1": {
+     "id": "warehouse.1",
+     "previousId": "warehouse.0",
+     "capacity": 40,
+     "costGold": "100"
+    }
+   },
+   "slots": {
+    "slot.0": {
+     "id": "slot.0",
+     "capacity": 1,
+     "costGold": "0"
+    },
+    "slot.1": {
+     "id": "slot.1",
+     "previousId": "slot.0",
+     "capacity": 2,
+     "costGold": "100"
+    }
+   },
+   "tanks": {}
+  },
+  "regionIds": [
+   "region.pond",
+   "region.delta",
+   "region.hidden"
+  ],
+  "rootSeed": 1314159,
+  "rng": {
+   "algorithm": "XOSHIRO128SS_V1",
+   "streams": {
+    "species": [
+     10,
+     20,
+     30,
+     40
+    ]
+   }
+  },
+  "at": 1700000000000,
+  "target": 1700086400000,
+  "sliceBudget": 48,
+  "warmups": 2,
+  "samples": 5
+ },
+ "oracle": [
+  {
+   "id": "ENV-RELEASE-LIFECYCLE",
+   "frames": [
+    {
+     "state": {
+      "cursorMs": 1700000000000,
+      "environment": {
+       "[\"cfg.v0.3.0\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.v0.3.0",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000003,
+        "active": [],
+        "nextChecks": {
+         "event.a-migration": 1700000000003,
+         "event.b-same-group": 1700000000003,
+         "event.c-other-group": 1700000000003
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+         2790820398,
+         3350751274,
+         2120406404,
+         2290733563
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "at": 1700000000003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59964,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000002,
+      "environment": {
+       "[\"cfg.v0.3.0\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.v0.3.0",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000003,
+        "active": [],
+        "nextChecks": {
+         "event.a-migration": 1700000000003,
+         "event.b-same-group": 1700000000003,
+         "event.c-other-group": 1700000000003
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+         2790820398,
+         3350751274,
+         2120406404,
+         2290733563
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "at": 1700000000003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59988,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000003,
+      "environment": {
+       "[\"cfg.v0.3.0\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.v0.3.0",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000103,
+        "active": [
+         {
+          "eventId": "event.a-migration",
+          "startAt": 1700000000003,
+          "endAt": 1700000000005
+         },
+         {
+          "eventId": "event.c-other-group",
+          "startAt": 1700000000003,
+          "endAt": 1700000000005
+         }
+        ],
+        "nextChecks": {
+         "event.a-migration": 1700000000006,
+         "event.b-same-group": 1700000000006,
+         "event.c-other-group": 1700000000006
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+         4136989264,
+         1330650391,
+         300163179,
+         2700560930
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "at": 1700007195003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60000,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.a-migration",
+         "event.c-other-group"
+        ]
+       },
+       "modifiers": [
+        {
+         "eventId": "event.a-migration",
+         "modifier": {
+          "channel": "TEMP_POPULATION",
+          "regionId": "region.pond",
+          "population": {
+           "id": "population.visitor",
+           "positionId": "position.pond.shore",
+           "speciesId": "species.visitor",
+           "baseWeight": 1,
+           "activityMultiplier": 1,
+           "gradeMultipliers": {},
+           "colorMultipliers": {},
+           "environmentProfileId": "env.pond",
+           "eligibility": {
+            "type": "LEVEL",
+            "min": "1"
+           }
+          }
+         }
+        },
+        {
+         "eventId": "event.c-other-group",
+         "modifier": {
+          "channel": "SPECIES_WEIGHT",
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "speciesId": "species.carp",
+          "factor": 0
+         }
+        }
+       ],
+       "temporaryPopulations": [
+        {
+         "id": "population.visitor",
+         "positionId": "position.pond.shore",
+         "speciesId": "species.visitor",
+         "baseWeight": 1,
+         "activityMultiplier": 1,
+         "gradeMultipliers": {},
+         "colorMultipliers": {},
+         "environmentProfileId": "env.pond",
+         "eligibility": {
+          "type": "LEVEL",
+          "min": "1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000004,
+      "environment": {
+       "[\"cfg.v0.3.0\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.v0.3.0",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000103,
+        "active": [
+         {
+          "eventId": "event.a-migration",
+          "startAt": 1700000000003,
+          "endAt": 1700000000005
+         },
+         {
+          "eventId": "event.c-other-group",
+          "startAt": 1700000000003,
+          "endAt": 1700000000005
+         }
+        ],
+        "nextChecks": {
+         "event.a-migration": 1700000000006,
+         "event.b-same-group": 1700000000006,
+         "event.c-other-group": 1700000000006
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+         4136989264,
+         1330650391,
+         300163179,
+         2700560930
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "at": 1700007195003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60012,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.a-migration",
+         "event.c-other-group"
+        ]
+       },
+       "modifiers": [
+        {
+         "eventId": "event.a-migration",
+         "modifier": {
+          "channel": "TEMP_POPULATION",
+          "regionId": "region.pond",
+          "population": {
+           "id": "population.visitor",
+           "positionId": "position.pond.shore",
+           "speciesId": "species.visitor",
+           "baseWeight": 1,
+           "activityMultiplier": 1,
+           "gradeMultipliers": {},
+           "colorMultipliers": {},
+           "environmentProfileId": "env.pond",
+           "eligibility": {
+            "type": "LEVEL",
+            "min": "1"
+           }
+          }
+         }
+        },
+        {
+         "eventId": "event.c-other-group",
+         "modifier": {
+          "channel": "SPECIES_WEIGHT",
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "speciesId": "species.carp",
+          "factor": 0
+         }
+        }
+       ],
+       "temporaryPopulations": [
+        {
+         "id": "population.visitor",
+         "positionId": "position.pond.shore",
+         "speciesId": "species.visitor",
+         "baseWeight": 1,
+         "activityMultiplier": 1,
+         "gradeMultipliers": {},
+         "colorMultipliers": {},
+         "environmentProfileId": "env.pond",
+         "eligibility": {
+          "type": "LEVEL",
+          "min": "1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000005,
+      "environment": {
+       "[\"cfg.v0.3.0\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.v0.3.0",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000103,
+        "active": [],
+        "nextChecks": {
+         "event.a-migration": 1700000000006,
+         "event.b-same-group": 1700000000006,
+         "event.c-other-group": 1700000000006
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+         4136989264,
+         1330650391,
+         300163179,
+         2700560930
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "at": 1700007195003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.v0.3.0",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60024,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ENV-MULTI-VERSION-TIES",
+   "frames": [
+    {
+     "state": {
+      "cursorMs": 1700000000000,
+      "environment": {
+       "[\"cfg.final.a\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.a",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000001,
+        "active": [],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000001,
+         "event.region.hidden.b": 1700000000001,
+         "event.region.hidden.c": 1700000000001
+        }
+       },
+       "[\"cfg.final.a\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.a",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000001,
+        "active": [],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000001,
+         "event.region.pond.b": 1700000000001,
+         "event.region.pond.c": 1700000000001
+        }
+       },
+       "[\"cfg.final.b\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.b",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000001,
+        "active": [],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000001,
+         "event.region.hidden.b": 1700000000001,
+         "event.region.hidden.c": 1700000000001
+        }
+       },
+       "[\"cfg.final.b\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.b",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000001,
+        "active": [],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000001,
+         "event.region.pond.b": 1700000000001,
+         "event.region.pond.c": 1700000000001
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.hidden\"]": [
+         2628615917,
+         1440072441,
+         1221110405,
+         1073042780
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.pond\"]": [
+         3927862813,
+         957945830,
+         3577866269,
+         3399470524
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.hidden\"]": [
+         2253726944,
+         939792772,
+         3116064490,
+         1010188875
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.pond\"]": [
+         380056500,
+         864518807,
+         1919517710,
+         2456589792
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.final.a",
+       "at": 1700000000003
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "at": 1700000000003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 59964,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59964,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 59964,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59964,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000001,
+      "environment": {
+       "[\"cfg.final.a\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.a",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000003,
+        "active": [
+         {
+          "eventId": "event.region.hidden.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000002,
+         "event.region.hidden.b": 1700000000002,
+         "event.region.hidden.c": 1700000000002
+        }
+       },
+       "[\"cfg.final.a\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.a",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000003,
+        "active": [
+         {
+          "eventId": "event.region.pond.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000002,
+         "event.region.pond.b": 1700000000002,
+         "event.region.pond.c": 1700000000002
+        }
+       },
+       "[\"cfg.final.b\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.b",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000003,
+        "active": [
+         {
+          "eventId": "event.region.hidden.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000002,
+         "event.region.hidden.b": 1700000000002,
+         "event.region.hidden.c": 1700000000002
+        }
+       },
+       "[\"cfg.final.b\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.b",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000004,
+        "active": [
+         {
+          "eventId": "event.region.pond.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000002,
+         "event.region.pond.b": 1700000000002,
+         "event.region.pond.c": 1700000000002
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.hidden\"]": [
+         2832128410,
+         746578534,
+         2751472254,
+         1313531120
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.pond\"]": [
+         4128942721,
+         3537389115,
+         172534183,
+         267917727
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.hidden\"]": [
+         597553016,
+         2146499199,
+         511487081,
+         273250157
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.pond\"]": [
+         2810736113,
+         2627539952,
+         2466417606,
+         2595551910
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.final.a",
+       "at": 1700000000003
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "at": 1700000000003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 59976,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.hidden.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59976,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.pond.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 59976,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.hidden.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59976,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.pond.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000002,
+      "environment": {
+       "[\"cfg.final.a\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.a",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000003,
+        "active": [
+         {
+          "eventId": "event.region.hidden.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000003,
+         "event.region.hidden.b": 1700000000003,
+         "event.region.hidden.c": 1700000000003
+        }
+       },
+       "[\"cfg.final.a\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.a",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000003,
+        "active": [
+         {
+          "eventId": "event.region.pond.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000003,
+         "event.region.pond.b": 1700000000003,
+         "event.region.pond.c": 1700000000003
+        }
+       },
+       "[\"cfg.final.b\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.b",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000003,
+        "active": [
+         {
+          "eventId": "event.region.hidden.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000003,
+         "event.region.hidden.b": 1700000000003,
+         "event.region.hidden.c": 1700000000003
+        }
+       },
+       "[\"cfg.final.b\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.b",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000004,
+        "active": [
+         {
+          "eventId": "event.region.pond.a",
+          "startAt": 1700000000001,
+          "endAt": 1700000000003
+         }
+        ],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000003,
+         "event.region.pond.b": 1700000000003,
+         "event.region.pond.c": 1700000000003
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.hidden\"]": [
+         2832128410,
+         746578534,
+         2751472254,
+         1313531120
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.pond\"]": [
+         4128942721,
+         3537389115,
+         172534183,
+         267917727
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.hidden\"]": [
+         597553016,
+         2146499199,
+         511487081,
+         273250157
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.pond\"]": [
+         2810736113,
+         2627539952,
+         2466417606,
+         2595551910
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.final.a",
+       "at": 1700000000003
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "at": 1700000000003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 59988,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.hidden.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59988,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.pond.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 59988,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.hidden.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 59988,
+        "dayPhaseId": "phase.day",
+        "weatherId": "rain",
+        "activeEvents": [
+         "event.region.pond.a"
+        ]
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000003,
+      "environment": {
+       "[\"cfg.final.a\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.a",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000004,
+        "active": [
+         {
+          "eventId": "event.region.hidden.b",
+          "startAt": 1700000000003,
+          "endAt": 1700000000004
+         },
+         {
+          "eventId": "event.region.hidden.c",
+          "startAt": 1700000000003,
+          "endAt": 1700000000004
+         }
+        ],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000004,
+         "event.region.hidden.b": 1700000000004,
+         "event.region.hidden.c": 1700000000004
+        }
+       },
+       "[\"cfg.final.a\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.a",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000004,
+        "active": [
+         {
+          "eventId": "event.region.pond.b",
+          "startAt": 1700000000003,
+          "endAt": 1700000000004
+         },
+         {
+          "eventId": "event.region.pond.c",
+          "startAt": 1700000000003,
+          "endAt": 1700000000004
+         }
+        ],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000004,
+         "event.region.pond.b": 1700000000004,
+         "event.region.pond.c": 1700000000004
+        }
+       },
+       "[\"cfg.final.b\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.b",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000004,
+        "active": [
+         {
+          "eventId": "event.region.hidden.b",
+          "startAt": 1700000000003,
+          "endAt": 1700000000004
+         },
+         {
+          "eventId": "event.region.hidden.c",
+          "startAt": 1700000000003,
+          "endAt": 1700000000004
+         }
+        ],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000004,
+         "event.region.hidden.b": 1700000000004,
+         "event.region.hidden.c": 1700000000004
+        }
+       },
+       "[\"cfg.final.b\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.b",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000004,
+        "active": [],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000004,
+         "event.region.pond.b": 1700000000004,
+         "event.region.pond.c": 1700000000004
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.hidden\"]": [
+         3487920427,
+         2840760560,
+         119254795,
+         1423857866
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.pond\"]": [
+         3432679636,
+         3933440721,
+         1922630828,
+         662317658
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.hidden\"]": [
+         1921065733,
+         3408525265,
+         3217418294,
+         2133917782
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.pond\"]": [
+         2810736113,
+         2627539952,
+         2466417606,
+         2595551910
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.final.a",
+       "at": 1700007195003
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "at": 1700007195003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 60000,
+        "dayPhaseId": "phase.night",
+        "weatherId": "clear",
+        "activeEvents": [
+         "event.region.hidden.b",
+         "event.region.hidden.c"
+        ]
+       },
+       "modifiers": [
+        {
+         "eventId": "event.region.hidden.c",
+         "modifier": {
+          "channel": "PROHIBIT",
+          "regionId": "region.hidden"
+         }
+        }
+       ],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60000,
+        "dayPhaseId": "phase.night",
+        "weatherId": "clear",
+        "activeEvents": [
+         "event.region.pond.b",
+         "event.region.pond.c"
+        ]
+       },
+       "modifiers": [
+        {
+         "eventId": "event.region.pond.c",
+         "modifier": {
+          "channel": "PROHIBIT",
+          "regionId": "region.pond"
+         }
+        }
+       ],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 60000,
+        "dayPhaseId": "phase.night",
+        "weatherId": "clear",
+        "activeEvents": [
+         "event.region.hidden.b",
+         "event.region.hidden.c"
+        ]
+       },
+       "modifiers": [
+        {
+         "eventId": "event.region.hidden.c",
+         "modifier": {
+          "channel": "PROHIBIT",
+          "regionId": "region.hidden"
+         }
+        }
+       ],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60000,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      }
+     ]
+    },
+    {
+     "state": {
+      "cursorMs": 1700000000004,
+      "environment": {
+       "[\"cfg.final.a\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.a",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000006,
+        "active": [],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000005,
+         "event.region.hidden.b": 1700000000005,
+         "event.region.hidden.c": 1700000000005
+        }
+       },
+       "[\"cfg.final.a\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.a",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000007,
+        "active": [],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000005,
+         "event.region.pond.b": 1700000000005,
+         "event.region.pond.c": 1700000000005
+        }
+       },
+       "[\"cfg.final.b\",\"region.hidden\"]": {
+        "regionId": "region.hidden",
+        "configVersion": "cfg.final.b",
+        "weatherId": "rain",
+        "nextWeatherAt": 1700000000006,
+        "active": [],
+        "nextChecks": {
+         "event.region.hidden.a": 1700000000005,
+         "event.region.hidden.b": 1700000000005,
+         "event.region.hidden.c": 1700000000005
+        }
+       },
+       "[\"cfg.final.b\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.final.b",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000000005,
+        "active": [
+         {
+          "eventId": "event.region.pond.b",
+          "startAt": 1700000000004,
+          "endAt": 1700000000005
+         },
+         {
+          "eventId": "event.region.pond.c",
+          "startAt": 1700000000004,
+          "endAt": 1700000000005
+         }
+        ],
+        "nextChecks": {
+         "event.region.pond.a": 1700000000005,
+         "event.region.pond.b": 1700000000005,
+         "event.region.pond.c": 1700000000005
+        }
+       }
+      },
+      "rng": {
+       "algorithm": "XOSHIRO128SS_V1",
+       "streams": {
+        "capture": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.hidden\"]": [
+         4071372184,
+         1826488850,
+         200685295,
+         3655556271
+        ],
+        "[\"environment\",\"cfg.final.a\",\"region.pond\"]": [
+         2181853597,
+         1344300117,
+         3371314786,
+         3226087846
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.hidden\"]": [
+         2801500429,
+         809526734,
+         1397099756,
+         907838399
+        ],
+        "[\"environment\",\"cfg.final.b\",\"region.pond\"]": [
+         3300206906,
+         1526551308,
+         1891236536,
+         2075028723
+        ]
+       }
+      }
+     },
+     "nextPhases": [
+      {
+       "configVersion": "cfg.final.a",
+       "at": 1700007195003
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "at": 1700007195003
+      }
+     ],
+     "projections": [
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 60012,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.a",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60012,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.hidden",
+        "gameMs": 60012,
+        "dayPhaseId": "phase.night",
+        "weatherId": "rain",
+        "activeEvents": []
+       },
+       "modifiers": [],
+       "temporaryPopulations": []
+      },
+      {
+       "configVersion": "cfg.final.b",
+       "snapshot": {
+        "regionId": "region.pond",
+        "gameMs": 60012,
+        "dayPhaseId": "phase.night",
+        "weatherId": "clear",
+        "activeEvents": [
+         "event.region.pond.b",
+         "event.region.pond.c"
+        ]
+       },
+       "modifiers": [
+        {
+         "eventId": "event.region.pond.c",
+         "modifier": {
+          "channel": "PROHIBIT",
+          "regionId": "region.pond"
+         }
+        }
+       ],
+       "temporaryPopulations": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

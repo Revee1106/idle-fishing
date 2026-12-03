@@ -1,53 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { EventDef, RngState } from '@idle-fishing/contracts';
+import type { RngState } from '@idle-fishing/contracts';
 import { validateConfig } from '../../../packages/game-config/src/index.ts';
 import {
   advanceEnvironment, environmentKey, initializeEnvironment, projectEnvironment, type EnvironmentState,
 } from '../../../packages/game-core/src/environment/index.ts';
 import { drawU53, environmentStreamName } from '../../../packages/game-core/src/random/index.ts';
-import { makeConfig, rawJson, sealConfig } from '../be-001/config-fixtures.ts';
+import { rawJson, sealConfig } from '../be-001/config-fixtures.ts';
+import { makeReleaseEnvironmentFixture } from './environment-fixtures.ts';
 
 const regionId = 'region.pond';
-const positionId = 'position.pond.shore';
 const seed = 123_456;
 const rng: RngState = { algorithm: 'XOSHIRO128SS_V1', streams: { capture: [10, 20, 30, 40] } };
-type EnvironmentEvent = Extract<EventDef, { category: 'ENVIRONMENT' }>;
 
 test('C-R1-05 a validated RELEASE snapshot drives weather, event and temporary population lifecycle through restore', (t) => {
-  const config = makeConfig({ experiment: false });
-  config.world.anchorGameMs = 59_964;
-  config.world.dayPhases[0].endMinute = 1;
-  config.world.dayPhases[1].startMinute = 1;
-  config.weather['weather.pond'] = {
-    id: 'weather.pond', initial: { clear: 1 }, transitions: { clear: { rain: 1 }, rain: { rain: 1 } },
-    durationGameMs: { clear: { min: 36, max: 36 }, rain: { min: 1200, max: 1200 } },
-  };
-  config.environment['env.pond'].byWeather.rain = structuredClone(config.environment['env.pond'].byWeather.clear);
-  const visitor = structuredClone(config.species['species.carp']);
-  visitor.id = 'species.visitor';
-  visitor.nameKey = 'name.species.visitor';
-  config.species[visitor.id] = visitor;
-  const population = structuredClone(config.populations['population.pond.carp']);
-  population.id = 'population.visitor';
-  population.speciesId = visitor.id;
-  population.eligibility = { type: 'LEVEL', min: '1' };
-  const base: EnvironmentEvent = {
-    id: 'event.a-migration', category: 'ENVIRONMENT', regionId, stackGroup: 'migration',
-    checkEveryGameMs: 36, durationGameMs: 24, chance: 1,
-    eligibility: { type: 'ALL', children: [{ type: 'WEATHER', id: 'rain' }, { type: 'DAY_PHASE', id: 'phase.night' }] },
-    modifiers: [{ channel: 'TEMP_POPULATION', regionId, population }],
-  };
-  const blocked: EnvironmentEvent = {
-    ...base, id: 'event.b-same-group',
-    modifiers: [{ channel: 'ACTIVITY', regionId, positionId, speciesId: visitor.id, factor: 0.8 }],
-  };
-  const independent: EnvironmentEvent = {
-    ...base, id: 'event.c-other-group', stackGroup: 'different',
-    modifiers: [{ channel: 'SPECIES_WEIGHT', regionId, positionId, speciesId: 'species.carp', factor: 0 }],
-  };
-  config.events = { [independent.id]: independent, [blocked.id]: blocked, [base.id]: base };
-  config.regions[regionId].eventIds = [blocked.id, independent.id, base.id];
+  const { config, base, independent, population, visitor } = makeReleaseEnvironmentFixture();
   const released = validateConfig(rawJson(sealConfig(config)), 'RELEASE');
   assert.equal(released.ok, true, JSON.stringify(released));
   if (!released.ok) return;

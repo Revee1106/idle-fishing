@@ -1,0 +1,25 @@
+Frozen baseline: 6231b324bb6b2afbe94d3bd4af4dbeb46086f7d9
+Frozen game-core/src Git tree: 57a6de233eb2cd15cfa451fb45a2dc173336fb0c
+git diff --quiet <frozen baseline> -- <protected paths>: exit 0
+packages/game-core/src
+packages/game-core/package.json
+packages/game-config
+packages/game-application
+packages/contracts
+docs
+config
+apps
+package.json
+package-lock.json
+ISSUES.md
+tests/backend/be-002/cross-runtime
+tests/backend/be-002/golden
+tests/fixtures
+reports/backend/BE-002-A
+reports/backend/BE-002-B
+reports/backend/BE-002-C
+Modified tracked files prior to staging:
+M	packages/game-core/scripts/emit-cocos-mjs.mjs
+M	tests/backend/be-002/environment-cocos-consumer.mts
+M	tests/backend/be-002/environment-perf.ts
+M	tests/backend/be-002/environment-release-lifecycle-r1.test.ts
