@@ -1,0 +1,191 @@
+{
+  "schema": "be002-final-build-manifest-v1",
+  "target": "wechatgame",
+  "buildId": "be002-wechatgame-20261203025712",
+  "startedAtUtc": "2026-12-03T02:57:13.068Z",
+  "finishedAtUtc": "2026-12-03T02:59:05.642Z",
+  "durationMs": 112574,
+  "command": "\"C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe\" --project E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project --build configPath=E:\\idle-fishing-frontend\\apps\\game-client\\build-configs\\buildConfig_wechatgame_be002.json",
+  "cocosRawExitCode": 36,
+  "outDir": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project\\build\\be002-wechatgame",
+  "bundleIdentitySha256": "d1da0eeaf9ebd0cb958899d5580b567ebf9ed0ebcceffa8ee133d6fe99debe20",
+  "fileCount": 30,
+  "totalBytes": 2173214,
+  "totalKB": 2122.28,
+  "syncManifestSummary": {
+    "final01CandidateSha": "b820d85c1b1b7d800cb8d0534ae088555aaba9c5",
+    "frozenCoreSha": "6231b324bb6b2afbe94d3bd4af4dbeb46086f7d9",
+    "consumedFormalArtifactCount": 51,
+    "artifactManifestSha256": "d247053adaac15b197960e7d1f73240fe7d25cc5ed5456cbbaf03f3e4a96ddc4"
+  },
+  "checks": {
+    "rawOk": true,
+    "missingClassErr": false,
+    "buildFailedPattern": false,
+    "missingRequired": [],
+    "foundBuildId": true,
+    "foundFormalSchema": true,
+    "foundBigIntLiteralInBundle": true,
+    "foundBigIntCallInBundle": true,
+    "foundSpikeMarker": false
+  },
+  "bundleScriptFiles": [
+    {
+      "rel": "assets/main/index.js",
+      "bytes": 290492,
+      "sha256": "dbb65fd841901d4974b27bd221b2b28d8b99c5c9f3c1a2a10908e47459a55f25"
+    }
+  ],
+  "files": [
+    {
+      "rel": "application.js",
+      "bytes": 3302,
+      "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+    },
+    {
+      "rel": "assets/internal/config.json",
+      "bytes": 1925,
+      "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+    },
+    {
+      "rel": "assets/internal/import/0b/0b0f7a282.json",
+      "bytes": 117126,
+      "sha256": "1c31e605c04ca108616054a2234ffd45f411d09bab5824a8e662780fcacc5169"
+    },
+    {
+      "rel": "assets/internal/index.js",
+      "bytes": 45110,
+      "sha256": "19bd675acfdd6f12d4bfec92fa4fa354b57c1dee7256325dce20ebfc5657b58c"
+    },
+    {
+      "rel": "assets/main/config.json",
+      "bytes": 602,
+      "sha256": "6bdd4e83ad424456c452cd59c3e269cfd3266604768d406c8b229159e062b1c8"
+    },
+    {
+      "rel": "assets/main/import/b2/b20025c0-4f8c-4b91-9e2a-6c5d4e3f2a11.json",
+      "bytes": 1892,
+      "sha256": "4d941e34f2466e88ca14366bb3c0e524b3c27cc89983ea20cd7e4915bbc0f935"
+    },
+    {
+      "rel": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+      "bytes": 192,
+      "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+    },
+    {
+      "rel": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+      "bytes": 480,
+      "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+    },
+    {
+      "rel": "assets/main/index.js",
+      "bytes": 290492,
+      "sha256": "dbb65fd841901d4974b27bd221b2b28d8b99c5c9f3c1a2a10908e47459a55f25"
+    },
+    {
+      "rel": "assets/resources/config.json",
+      "bytes": 517,
+      "sha256": "2e1cf948854b4cfbb6e13df0cac7bca0f68a758ca0500184fb6fb2d42f5a6e46"
+    },
+    {
+      "rel": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+      "bytes": 72,
+      "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+    },
+    {
+      "rel": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@6c48a.json",
+      "bytes": 149,
+      "sha256": "521683d6dc4be86b9f84880b4c28919b8ae3560261611a3ffa6a927b04e13fda"
+    },
+    {
+      "rel": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+      "bytes": 523,
+      "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+    },
+    {
+      "rel": "assets/resources/index.js",
+      "bytes": 605,
+      "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+    },
+    {
+      "rel": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+      "bytes": 72,
+      "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+    },
+    {
+      "rel": "cocos-js/cc.js",
+      "bytes": 1522281,
+      "sha256": "df6be329b55938babf53f26e8f79022235bbd1199ac6ad3fa1687d60f92294a2"
+    },
+    {
+      "rel": "engine-adapter.js",
+      "bytes": 20342,
+      "sha256": "5b649b336c4be870e7d40cad6b5231623032a77444644e42af34ad31fd9fd031"
+    },
+    {
+      "rel": "first-screen.js",
+      "bytes": 18878,
+      "sha256": "524c06a6cda6410b8e87ffc9454c7e2c0ad4b21303000bf477dde987a9a051ba"
+    },
+    {
+      "rel": "game.js",
+      "bytes": 2608,
+      "sha256": "ae7c0256508b4f8c2b0a97e67291c43e9c9317cecfc6db7b2495b0818a22aa05"
+    },
+    {
+      "rel": "game.json",
+      "bytes": 186,
+      "sha256": "3a34225ebbeadbe9f6973fa0406c33ccf3f77c892f4f50a0f7104709d8ecc0d0"
+    },
+    {
+      "rel": "logo.png",
+      "bytes": 14496,
+      "sha256": "9e6a5832c6bc9c5f2da97dc54d916fd257a6ab35e9ffd57dbe88c435bd535940"
+    },
+    {
+      "rel": "project.config.json",
+      "bytes": 466,
+      "sha256": "c676d0e163d721a0d95ec5f0f653483b5799c3722aba316abd10ebb8168ca702"
+    },
+    {
+      "rel": "slogan.png",
+      "bytes": 11482,
+      "sha256": "b3113554f80c03f9ce51d12ea7c17d68bf7914b89d092743cc54cd370d7f65a9"
+    },
+    {
+      "rel": "src/chunks/bundle.js",
+      "bytes": 4679,
+      "sha256": "cb48dfeb4538a73485e1cb6a124ef70bdb4bb626b2b069a826e67af9be4a1645"
+    },
+    {
+      "rel": "src/effect.bin",
+      "bytes": 5755,
+      "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+    },
+    {
+      "rel": "src/import-map.js",
+      "bytes": 210,
+      "sha256": "f3cf39bc861d3a2ffd0bfc7d2e7df4397e54d13f71d3f74fbe213219e728bbdc"
+    },
+    {
+      "rel": "src/polyfills.bundle.js",
+      "bytes": 8394,
+      "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+    },
+    {
+      "rel": "src/settings.json",
+      "bytes": 2004,
+      "sha256": "0705049505aa4c2ca92f64e5a0b29a5575ad9354c890ef6810ce3ac7937a7732"
+    },
+    {
+      "rel": "src/system.bundle.js",
+      "bytes": 8319,
+      "sha256": "9e52437715d2e6a8acacb41f1c64d916e4b455d2a9d448f09cecd551dc084b84"
+    },
+    {
+      "rel": "web-adapter.js",
+      "bytes": 90055,
+      "sha256": "699ad028d891e2671b6be8c46bd7835d9dadbda23758b072e3db22085edea34f"
+    }
+  ]
+}

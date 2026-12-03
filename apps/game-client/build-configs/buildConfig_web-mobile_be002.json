@@ -1,0 +1,44 @@
+{
+  "name": "idle-fishing-be002-web",
+  "server": "",
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "debug": false,
+  "md5Cache": false,
+  "skipCompressTexture": true,
+  "sourceMaps": false,
+  "polyfills": {
+    "asyncFunctions": false
+  },
+  "experimentalEraseModules": false,
+  "startSceneAssetBundle": false,
+  "bundleConfigs": [],
+  "useBuiltinServer": false,
+  "mainBundleIsRemote": false,
+  "mainBundleCompressionType": "merge_dep",
+  "useSplashScreen": false,
+  "bundleCommonChunk": false,
+  "packAutoAtlas": false,
+  "startScene": "b20025c0-4f8c-4b91-9e2a-6c5d4e3f2a11",
+  "outputName": "be002-web-mobile",
+  "taskName": "be002-web-mobile",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Be002Acceptance.scene",
+      "uuid": "b20025c0-4f8c-4b91-9e2a-6c5d4e3f2a11"
+    }
+  ],
+  "packages": {
+    "web-mobile": {
+      "orientation": "portrait",
+      "embedWebDebugger": false,
+      "__version__": "1.0.1"
+    },
+    "cocos-service": {
+      "configID": "default",
+      "services": [],
+      "__version__": "3.0.9"
+    }
+  },
+  "__version__": "1.3.9"
+}
