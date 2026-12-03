@@ -22,32 +22,52 @@ if (!logFile || !outDir) {
   process.exit(2);
 }
 
-const lines = fs.readFileSync(path.resolve(logFile), 'utf8').split(/\r?\n/);
+const rawText = fs.readFileSync(path.resolve(logFile), 'utf8').replace(/\r\n/g, '\n');
 const files = new Map();
 
-for (const line of lines) {
-  const begin = line.match(/\[BE002_EXPORT_BEGIN\|([^|]+)\|chars=(\d+)\|bytes=(\d+)\|chunks=(\d+)\|fnv1a=([0-9a-f]{8})\]/);
-  if (begin) {
-    files.set(begin[1], {
-      expectedChars: Number(begin[2]),
-      expectedBytes: Number(begin[3]),
-      expectedChunks: Number(begin[4]),
-      expectedFnv1a: begin[5],
-      chunks: new Map(),
-      ended: false,
-    });
-    continue;
-  }
-  const chunk = line.match(/\[BE002_EXPORT_CHUNK\|([^|]+)\|(\d+)\/(\d+)\](.*)$/);
-  if (chunk) {
-    const rec = files.get(chunk[1]);
-    if (rec) rec.chunks.set(Number(chunk[2]), chunk[4]);
-    continue;
-  }
-  const end = line.match(/\[BE002_EXPORT_END\|([^|]+)\|fnv1a=([0-9a-f]{8})\]/);
-  if (end) {
-    const rec = files.get(end[1]);
-    if (rec && rec.expectedFnv1a === end[2]) rec.ended = true;
+// Match multi-line chunks safely (pretty-printed JSON contains newlines)
+const markerRe =
+  /\[BE002_EXPORT_(BEGIN|CHUNK|END)\|([^\]]+)\]/g;
+const markers = [];
+for (const m of rawText.matchAll(markerRe)) {
+  markers.push({ kind: m[1], meta: m[2], start: m.index, end: m.index + m[0].length });
+}
+
+for (let i = 0; i < markers.length; i++) {
+  const cur = markers[i];
+  if (cur.kind === 'BEGIN') {
+    const bm = cur.meta.match(/^([^|]+)\|chars=(\d+)\|bytes=(\d+)\|chunks=(\d+)\|fnv1a=([0-9a-f]{8})$/);
+    if (bm) {
+      files.set(bm[1], {
+        expectedChars: Number(bm[2]),
+        expectedBytes: Number(bm[3]),
+        expectedChunks: Number(bm[4]),
+        expectedFnv1a: bm[5],
+        chunks: new Map(),
+        ended: false,
+      });
+    }
+  } else if (cur.kind === 'CHUNK') {
+    const cm = cur.meta.match(/^([^|]+)\|(\d+)\/(\d+)$/);
+    if (cm) {
+      const rec = files.get(cm[1]);
+      if (rec) {
+        const nextStart = i + 1 < markers.length ? markers[i + 1].start : rawText.length;
+        // Strip only the trailing newline (and optional DevTools log prefix on the next marker's line)
+        let body = rawText.slice(cur.end, nextStart);
+        const lastNl = body.lastIndexOf('\n');
+        if (lastNl !== -1 && i + 1 < markers.length) {
+          body = body.slice(0, lastNl);
+        }
+        rec.chunks.set(Number(cm[2]), body);
+      }
+    }
+  } else if (cur.kind === 'END') {
+    const em = cur.meta.match(/^([^|]+)\|fnv1a=([0-9a-f]{8})$/);
+    if (em) {
+      const rec = files.get(em[1]);
+      if (rec && rec.expectedFnv1a === em[2]) rec.ended = true;
+    }
   }
 }
 

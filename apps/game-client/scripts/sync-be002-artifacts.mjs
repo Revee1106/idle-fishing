@@ -27,6 +27,8 @@ const stagingRoot = path.join(clientRoot, 'build/be002-project');
 
 const target = process.argv[2] || 'web-mobile';
 const buildIdArg = process.argv.find((a) => a.startsWith('--build-id='));
+const collectorUrlArg = process.argv.find((a) => a.startsWith('--collector-url='));
+const collectorUrl = collectorUrlArg ? collectorUrlArg.slice('--collector-url='.length) : null;
 const buildId = buildIdArg
   ? buildIdArg.slice('--build-id='.length)
   : `be002-${target}-${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}`;
@@ -223,6 +225,7 @@ export const BE002_BUILD_META = {
   cocosCreatorVersion: ${JSON.stringify(COCOS_VERSION)},
   consumedArtifactCount: ${consumedArtifacts.length},
   artifactManifestSha256: ${JSON.stringify(artifactManifestSha256)},
+  localCollectorUrl: ${JSON.stringify(collectorUrl)},
 } as const;
 `;
 fs.writeFileSync(path.join(stagingAssets, 'scripts', 'be002-build-meta.ts'), buildMetaTs, 'utf8');

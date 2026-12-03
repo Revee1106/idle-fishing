@@ -1,76 +1,113 @@
 # BE-002 FINAL-02 测试与比较报告（TEST_REPORT）
 
-## 1. 构建与产物核验结果
+## 1. 构建、产物核验与既有回归汇总
 
 | 检查项 | 命令 | 退出码 | 结果摘要 | 证据 |
 |---|---|---:|---|---|
-| 依赖安装与 Workspace Junction 核验 | `npm ci` + `node_modules\@idle-fishing` 检查 | 0 | 3 个 workspace junction 全部指向 `E:\idle-fishing-frontend\packages\*` | [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) |
-| 正式产物构建与 69/69 SHA-256 核验 | `npm run build:contracts && npm run build:cocos && node tests/backend/be-002/portable/build.mjs` + `sync-be002-artifacts.mjs` | 0 | 69/69 文件哈希与 FINAL-01 清单完全一致；隔离同步 51 个正式文件（排除 18 个 legacy `spike/` 文件） | [be002-sync-manifest.json](evidence/be002-sync-manifest.json) |
-| Cocos Web 构建 | `node apps/game-client/scripts/build-be002-cocos.mjs web-mobile` | 0（Cocos 原始码 36） | 25 文件，2210.95 KB；BigInt 字面量与调用完整保留；0 `Missing class`；0 spike 标记 | [build-web-mobile.log](evidence/web/build-web-mobile.log) · [build-identity.json](evidence/web/build-identity.json) |
-| Cocos 微信小游戏构建 | `node apps/game-client/scripts/build-be002-cocos.mjs wechatgame` | 0（Cocos 原始码 36） | 30 文件，2122.28 KB；BigInt 字面量与调用完整保留；0 `Missing class`；0 spike 标记 | [build-wechatgame.log](evidence/wechat-devtools/build-wechatgame.log) · [build-identity.json](evidence/wechat-devtools/build-identity.json) |
-| 微信小游戏包静态审计 | `node tests/frontend/be-002-final/audit-be002-wechat-build.mjs` | 0 | **14/14 PASS**（`game.js`/`game.json`/`project.config.json`/`src/settings.json`/`assets/main/index.js`、`enhance=true`、BigInt 原样保留、0 polyfill、0 spike） | [wechat-build-audit.json](evidence/wechat-devtools/wechat-build-audit.json) |
-| 既有前端单测回归 | `npm --prefix apps/game-client run test:frontend` | 0 | **36/36 PASS**，零回归 | 运行于本轮终端验证 |
+| 依赖安装与 Workspace Junction 核验 | `npm ci` + junction 检查 | 0 | 3 个 workspace junction 均指向 `E:\idle-fishing-frontend\packages\*` | [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md) |
+| 正式产物构建与 69/69 SHA-256 核验 | `npm run build:contracts && npm run build:cocos && node tests/backend/be-002/portable/build.mjs` + `sync-be002-artifacts.mjs` | 0 | 69/69 文件与 FINAL-01 清单完全一致；隔离同步 51 个正式文件（排除 18 个 legacy `spike/` 文件） | [be002-sync-manifest.json](evidence/be002-sync-manifest.json) |
+| Cocos Web 构建 | `node apps/game-client/scripts/build-be002-cocos.mjs web-mobile` | 0（Cocos 36） | 25 文件，2210.95 KB；BigInt 保留；0 spike 标记 | [build-web-mobile.log](evidence/web/build-web-mobile.log) · [build-identity.json](evidence/web/build-identity.json) |
+| Cocos 微信小游戏构建（目标端 B） | `node apps/game-client/scripts/build-be002-cocos.mjs wechatgame` + 仅更新 `appid` | 0（Cocos 36） | 30 文件，2122.28 KB；静态审计 **14/14 PASS**；29/30 文件（含全部 13 JS）零变化 | [build-wechatgame.log](evidence/wechat-devtools/build-wechatgame.log) · [appid-patch-manifest.json](evidence/wechat-devtools/appid-patch-manifest.json) · [wechat-build-audit.json](evidence/wechat-devtools/wechat-build-audit.json) |
+| Cocos 微信小游戏构建（目标端 C 导出接线版 r3） | `node apps/game-client/scripts/build-be002-cocos.mjs wechatgame --out-name=be002-wechatgame-r3 --collector-url=...` | 0（Cocos 36） | 30 文件，2126.40 KB；静态审计 **14/14 PASS**；消费完全一致的 51 个正式后端产物 | [build-wechatgame-r3.log](evidence/android/build-wechatgame-r3.log) · [build-identity-r3.json](evidence/android/build-identity-r3.json) · [wechat-build-audit-r3.json](evidence/android/wechat-build-audit-r3.json) |
+| 既有前端单测回归 | `npm --prefix apps/game-client run test:frontend` | 0 | **36/36 PASS**，零回归 | 本轮终端实测 |
 
-## 2. 目标端 A：Cocos Web 实测详情
+---
 
-- **实际浏览器**：Chrome `158.0.8127.37` / V8 `15.8.62.31` / Windows 10 x64（`C:\Program Files\Google\Chrome\Application\chrome.exe`）
+## 2. 目标端 A：Cocos Web 实测结果
+
+- **浏览器与引擎**：Chrome `158.0.8127.37` / V8 `15.8.62.31` / Windows 10 x64
 - **runtimeLabel**：`Cocos 3.8.8 web-mobile / Win32 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36`
-- **构建包身份**：`buildId = be002-web-mobile-20261203025150`，`bundleIdentitySha256 = 76c14c7c1c9871d50328938cdaf292dc88b1a6c83bae211410ea4e670bbb1593`
-- **控制台与错误**：`consoleErrorCount = 0`，`uncaughtExceptionCount = 0`，`error-log.json = []`（见 [console.log](evidence/web/console.log)）
-- **页面截图**：[web-boot.png](evidence/web/web-boot.png) · [web-correctness-done.png](evidence/web/web-correctness-done.png) · [web-perf-done.png](evidence/web/web-perf-done.png)
+- **包身份**：`buildId = be002-web-mobile-20261203025150`，Bundle SHA-256 `76c14c7c1c9871d50328938cdaf292dc88b1a6c83bae211410ea4e670bbb1593`
+- **控制台与错误**：`consoleErrorCount = 0`、`uncaughtExceptionCount = 0`、`error-log.json = []`（[console.log](evidence/web/console.log)）
+- **原始报告与比较**：
+  - [target-raw.json](evidence/web/target-raw.json)（`399,277` B，SHA-256 `5b729414ed5569b36b9f9f945322075e28dccf5124cede5075f6085fe522de57`）
+  - 官方比较器（[target-gates.json](evidence/web/target-gates.json) / [official-compare.log](evidence/web/official-compare.log)）：**`PASS`（退出码 `0`）**，0 最终差异，0 诊断位差异，228/228 `coreMath`，2/2 `environment`
+  - 补充全状态比较（[supplementary-comparison.json](evidence/web/supplementary-comparison.json)）：`rng02 = EXACT_MATCH`，`rng03 = EXACT_MATCH`，24h 性能 5 采样全状态 `EXACT_MATCH`
+- **24h 环境专项性能**（`performance.now`，[environment-performance.json](evidence/web/environment-performance.json)）：
+  - 5 次采样连续推进：`76.50 / 66.60 / 64.60 / 50.30 / 57.50 ms`（区间 **50.30–76.50 ms**）
+  - 5 次采样分片总耗时：`104.90 / 97.60 / 93.90 / 83.80 / 88.80 ms`（区间 **83.80–104.90 ms**，266 片）
+  - 5 次采样最大单片：`5.40 / 5.70 / 3.60 / 1.10 / 1.50 ms`（最大 **5.70 ms**）
+  - 操作计数：`24` 日相边界、`2640` 天气切换、`8886` 事件检查、`1520` 事件开始、`1518` 事件到期、`266` 切片；`matchesContinuous = true`。
+- **截图**：[web-boot.png](evidence/web/web-boot.png) · [web-correctness-done.png](evidence/web/web-correctness-done.png) · [web-perf-done.png](evidence/web/web-perf-done.png)
 
-### 2.1 正确性验收与官方比较
+---
 
-- 原始报告：[target-raw.json](evidence/web/target-raw.json)（完整未截断 UTF-8，`399,277` 字节，SHA-256 `5b729414ed5569b36b9f9f945322075e28dccf5124cede5075f6085fe522de57`）
-- 官方比较命令：
-  `node tests/backend/be-002/portable/run-node.mjs compare reports/frontend/BE-002-FINAL/evidence/web/target-raw.json reports/frontend/BE-002-FINAL/evidence/web/target-gates.json`
-- **实际退出码**：`0`（`PASS`）
-- **官方门禁细项**（详见 [target-gates.json](evidence/web/target-gates.json) 与 [official-compare.log](evidence/web/official-compare.log)）：
-  - `foundation`（RNG-01/02/03、UTF-8、U53、Nat）：`PASS`（`issues = []`）
-  - `d05` v3：
-    - `schemaValid=true`、`baselineValid=true`、`structureValid=true`
-    - `rngExactMatch=true`（6 条 RNG 向量全精确匹配）
-    - `alpha1Exact`: `7/7 PASS`
-    - `goldens`: `12/12 PASS`（目标端真实执行）
-    - `bigIntAvailable=true`
-    - `sampleSelectedExactMatch=true`（52 条抽样向量 0 最终差异）
-    - `diagnosticDifferences`: `powBitDiffs=[]`、`rawIndexDiffs=[]`、`clampedIndexDiffs=[]`（连纯诊断层也 0 位差异）
-    - `hardGatesPassed=true`、`overallStatus=PASS`
-  - `coreMath` v2：`valid=true`，228/228 项全通过（`ratio=44`, `ratioInvalid=6`, `curve=66`, `curveInvalid=4`, `quant=28`, `work=4`, `actionRate=10`, `completion=29`, `integrations=29`, `schedules=4`, `scheduleSlices=4`）
-  - `environment`：`2/2` RELEASE 用例全通过（`ENV-RELEASE-LIFECYCLE`、`ENV-MULTI-VERSION-TIES` 全部轨迹与恢复状态精确一致）
+## 3. 目标端 B：微信开发者工具实测结果
 
-### 2.2 补充跨端精确全状态比较（对比 FINAL-01 冻结 Node 基线）
+- **工具与运行时**：微信开发者工具 `Stable v2.01.2510280` / 基础库 `3.18.1` / 模拟机型 `iPhone 12/13 (Pro)` (`iOS 10.0.1` / `WeChat 8.0.5`) / JS 引擎版本未知（NW.js `0.54.1` 内核，未直接暴露 V8 版本故标 `unknown`）
+- **runtimeLabel**：`Cocos 3.8.8 wechatgame / WeChat DevTools (devtools) / iOS 10.0.1 / WeChat 8.0.5 / SDK 3.18.1`
+- **包身份**：`buildId = be002-wechatgame-20261203025712`，AppID `wxe5a726b21f022962`，Bundle SHA-256 `79622eee6598513a705ac7ef698713b15e2bd2589632f07e808c8e78c5f86f6c`
+- **能力探测**：`hasBigInt = true`、`hasDataView = true`、`hasDataViewBigUint64 = true`、`hasTextEncoder = true`、`hasWxFileSystemManager = true`（[runtime-metadata.json](evidence/wechat-devtools/runtime-metadata.json)）
+- **原始报告与比较**：
+  - [target-raw.json](evidence/wechat-devtools/target-raw.json)（`399,036` B，SHA-256 `056c48029abedc152f664836e1fcebe7b23b300e75af53ea8bd6219d0eb01aec`）
+  - 官方比较器（[target-gates.json](evidence/wechat-devtools/target-gates.json) / [official-compare.log](evidence/wechat-devtools/official-compare.log)）：**`REVIEW_REQUIRED`（退出码 `2`）**
+    - 全部硬门禁通过：`hardGatesPassed = true`、`rngExactMatch = true`（6/6）、`alpha1Exact = 7/7`、`goldens = 12/12`、`bigIntAvailable = true`、`coreMath = 228/228`、`environment = 2/2`
+    - 捕获 **4 条非线性最终差异**（`CR_SMP_007`、`CR_SMP_013`、`CR_SMP_031`、`CR_SMP_050`）与 **1 条纯诊断位差异**（`CR_SMP_030`），详见第 5 节。
+  - 补充全状态比较（[supplementary-comparison.json](evidence/wechat-devtools/supplementary-comparison.json)）：`rng02 = EXACT_MATCH`，`rng03 = EXACT_MATCH`，24h 性能 5 采样全状态 `EXACT_MATCH`
+- **24h 环境专项性能**（`wx.getPerformance().now()` 校准 `ms`，`ratio = 1.003`，[environment-performance.json](evidence/wechat-devtools/environment-performance.json)）：
+  - 5 次采样连续推进：`172.20 / 218.20 / 176.60 / 122.70 / 92.00 ms`（区间 **92.00–218.20 ms**）
+  - 5 次采样分片总耗时：`235.40 / 326.40 / 273.90 / 173.30 / 198.00 ms`（区间 **173.30–326.40 ms**，266 片）
+  - 5 次采样最大单片：`4.10 / 10.20 / 9.40 / 2.20 / 9.00 ms`（最大 **10.20 ms**）
+  - 操作计数：`24 / 2640 / 8886 / 1520 / 1518`，`266` 切片；`matchesContinuous = true`。
+- **截图**：[wechat-devtools-perf-done.jpg](evidence/wechat-devtools/wechat-devtools-perf-done.jpg)
 
-详见 [supplementary-comparison.json](evidence/web/supplementary-comparison.json)：
-1. `foundation.rng02`：连续 1000 抽、恢复 1000 抽及结束四词逐项 `Object.is` 精确比对 -> **`EXACT_MATCH`（0 diff）**。
-2. `foundation.rng03`：环境流名、初始/观测 wait 四词及前后各 5 次抽样逐项 `Object.is` 精确比对 -> **`EXACT_MATCH`（0 diff）**。
-3. 24 小时环境专项 5 次采样（`one` 与 `split` 的 `state`、全部 RNG 四词、`projections`、`metrics`、`slices`）剔除 `runtimeLabel`/`timer`/实际耗时后与 FINAL-01 冻结 Node 性能报告逐项精确比对 -> **`EXACT_MATCH`（0 diff）**。
+---
 
-### 2.3 24 小时环境专项性能（仅环境模块，非完整捕鱼 G3-03）
+## 4. 目标端 C：真机（HUAWEI PLA-AL10 / HarmonyOS 4.3.0）实测结果
 
-原始性能文件：[environment-performance.json](evidence/web/environment-performance.json)（`47,174` 字节，SHA-256 `e052e38c0a101aa262de02a05cd53bf650eda08161746ae2cd162010b2040dec`）
+- **设备与真实系统**：
+  - 设备型号：`HUAWEI PLA-AL10`（ABI：`arm64-v8a`，`benchmarkLevel = 30`）
+  - 真实操作系统：**HarmonyOS 4.3.0**（微信小游戏运行时报告 `platform = android`、`system = Android 12` / API `31` 兼容层；按规范明确标注，**不自动等同于全部原生 Android 机型**）
+  - 微信客户端版本：`8.0.80`（`host.version = 671109183`）
+  - 基础库版本：`3.18.2 [1685]`
+  - JS 引擎版本：运行时未直接暴露，标为 `unknown`
+- **runtimeLabel**：`Cocos 3.8.8 wechatgame / WECHAT_ANDROID / HUAWEI PLA-AL10 / Android 12 / WeChat 8.0.80 / SDK 3.18.2`
+- **包身份**：`buildId = be002-wechatgame-20261203055728`，AppID `wxe5a726b21f022962`，Bundle SHA-256 `68d4a135235e88040968be8706231f87ccf611145a30196e605a603233294905`（消费与目标端 A/B 完全一致的 51 个正式后端产物 `d247053adaac15b197960e7d1f73240fe7d25cc5ed5456cbbaf03f3e4a96ddc4`）
+- **能力探测**：`hasBigInt = true`、`hasDataView = true`、`hasDataViewBigUint64 = true`、**`hasTextEncoder = false`**（后端纯 JS `random/utf8.mjs` 不依赖 `TextEncoder`，UTF-8 黄金精确通过）、`hasWxFileSystemManager = true`（[runtime-metadata.json](evidence/android/runtime-metadata.json)）
+- **错误日志**：[error-log.json](evidence/android/error-log.json) = `[]`（0 报错）
+- **原始报告与比较**：
+  - [target-raw.json](evidence/android/target-raw.json)（`399,065` B，SHA-256 `e4856c92561cebee55e066899084a6b286b6c70a015d96f422b2abb53372e6a7`）
+  - 官方比较器（[target-gates.json](evidence/android/target-gates.json) / [official-compare.log](evidence/android/official-compare.log)）：**`REVIEW_REQUIRED`（退出码 `2`）**
+    - 全部硬门禁通过：`hardGatesPassed = true`、`rngExactMatch = true`（6/6）、`alpha1Exact = 7/7`、`goldens = 12/12`、`bigIntAvailable = true`、`coreMath = 228/228`、`environment = 2/2`
+    - 捕获 **1 条非线性最终差异**（`CR_SMP_049`），其余 51 条抽样向量（含微信开发者工具差异的 `CR_SMP_007/013/030/031/050`）全部与 Node 逐位一致，详见第 5 节。
+  - 补充全状态比较（[supplementary-comparison.json](evidence/android/supplementary-comparison.json)）：`rng02 = EXACT_MATCH`，`rng03 = EXACT_MATCH`，24h 性能 5 采样全状态 `EXACT_MATCH`
+- **24h 环境专项性能**（`wx.getPerformance().now() / 1000`，实测校准 `us -> ms`，`ratio = 996.70`，[environment-performance.json](evidence/android/environment-performance.json)）：
+  - 5 次采样连续推进：`26.18 / 27.07 / 25.74 / 25.92 / 26.67 ms`（区间 **25.74–27.07 ms**）
+  - 5 次采样分片总耗时：`35.50 / 34.67 / 34.07 / 33.84 / 34.77 ms`（区间 **33.84–35.50 ms**，266 片）
+  - 5 次采样最大单片：`0.56 / 0.39 / 0.41 / 0.25 / 0.48 ms`（最大 **0.56 ms**）
+  - 操作计数：`24 / 2640 / 8886 / 1520 / 1518`，`266` 切片；`matchesContinuous = true`。
+- **截图**：[android-perf-done.jpg](evidence/android/android-perf-done.jpg) · [android-remote-debug-panel.png](evidence/android/android-remote-debug-panel.png) · [android-remote-debug-screen.jpg](evidence/android/android-remote-debug-screen.jpg) · [android-r2-harmonyos-screen.jpg](evidence/android/android-r2-harmonyos-screen.jpg)
 
-- 冻结负载：24h（86,400,000 ms）、3 地区、6 周期事件、`rootSeed=1314159`、48 节点切片预算、2 次预热、5 次正式采样。
-- 实际计时 API：`performance.now (DOMHighResTimeStamp ms)`（校准比 `0.996`）。
-- 操作计数（每次采样连续与分片完全一致，且与 Node 冻结计数精确一致）：
-  - 日相边界 `24`、天气切换 `2640`、事件检查 `8886`、事件开始 `1520`、事件到期 `1518`、切片数 `266`。
-- 连续与分片一致性：`matchesContinuous = true`，`issues = []`。
+---
 
-| 采样序号 | 连续推进（ms） | 分片总耗时（ms） | 最大单片耗时（ms） | 切片数 |
-|---:|---:|---:|---:|---:|
-| Sample 1 | 76.50 | 104.90 | 5.40 | 266 |
-| Sample 2 | 66.60 | 97.60 | 5.70 | 266 |
-| Sample 3 | 64.60 | 93.90 | 3.60 | 266 |
-| Sample 4 | 50.30 | 83.80 | 1.10 | 266 |
-| Sample 5 | 57.50 | 88.80 | 1.50 | 266 |
-| **汇总区间** | **50.30–76.50 ms** | **83.80–104.90 ms** | **1.10–5.70 ms（最大 5.70 ms）** | **266** |
+## 5. `REVIEW_REQUIRED` 非线性差异与纯诊断层差异全量明细（交负责人 FINAL-03 裁决）
 
-> 观察记录：连续推进（50.30–76.50 ms）远低于 200 ms 目标观察值及 500 ms 硬上限参考；最大单片耗时（前两次采样 5.40 / 5.70 ms，后三次稳定在 1.10–3.60 ms）高于 4 ms 观察目标、低于 8 ms 参考硬上限（与 FINAL-01 Node 最大单片 5.54 ms 处于同一量级）。本测量仅为环境专项，不宣称 G3-03 完整捕鱼性能 PASS。
+> 按规范：所有 `REVIEW_REQUIRED` 非线性最终差异及纯诊断位差异均完整记录，前端不自行裁定可接受，不调整黄金数据，不修改抽样算法。
 
-## 3. 目标端 B/C/D 状态
+### 5.1 微信开发者工具（`Stable 2.01.2510280` / SDK `3.18.1`）vs Node 基线
 
-- **目标端 B（微信开发者工具）**：Cocos `wechatgame` 构建与静态审计已通过（14/14 PASS）；因本机微信开发者工具 CLI 服务端口处于关闭状态（见 [wechat-cli-check.log](evidence/wechat-devtools/wechat-cli-check.log)）且需要用户登录/导入运行，运行时实测当前为 `NOT_RUN`（`WAITING_FOR_DEVICE`）。
-- **目标端 C（Android 真机）**：`NOT_RUN`（需用户扫码预览真实 `be002-wechatgame` 构建包并导出报告）。
-- **目标端 D（iOS 真机）**：`NOT_RUN`（需用户扫码预览真实 `be002-wechatgame` 构建包并导出报告）。
+| 向量 ID | 类别 | 冻结输入（`a, b, n, alpha, alphaBits, uBits, uJ`） | 端 | `powBits` | `scaledBits` | `rawIndex` | `clampedIndex` | `selectedIndex` | `selectedWeight` | 判定层说明 |
+|---|---|---|---|---|---|---:|---:|---:|---:|---|
+| `CR_SMP_007` | `iss008` | `a=161, b=171, n=11, alpha=858477780502745.6 (0x4308663f793c46cd), uBits=0x3fefffffffffffff, uJ=9007199254740991` | Node | `0x3fed1745d1745d17` | `0x4024000000000000` | `10` | `10` | `10` | `171` | **最终层差异（REVIEW_REQUIRED）**；`powIsOne=false, clampTriggered=false, algo=float-pow-clamped` |
+| `CR_SMP_007` | `iss008` | 同上 | 微信工具 | `0x3fed1745d1745d16` | `0x4023ffffffffffff` | `9` | `9` | `9` | `170` | 1 ULP 导致 `selectedIndex` 10 -> 9、`selectedWeight` 171 -> 170 |
+| `CR_SMP_013` | `cross_libm_diff` | `a=1, b=100, n=100, alpha=90525377609555.44 (0x42d495453e6fd4dc), uBits=0x3fefffffffffffff, uJ=9007199254740991` | Node | `0x3fefae147ae147ad` | `0x4058bfffffffffff` | `98` | `98` | `98` | `99` | **最终层差异（REVIEW_REQUIRED）**；`powIsOne=false, clampTriggered=false, algo=float-pow-clamped` |
+| `CR_SMP_013` | `cross_libm_diff` | 同上 | 微信工具 | `0x3fefae147ae147ae` | `0x4058c00000000000` | `99` | `99` | `99` | `100` | 1 ULP 导致 `selectedIndex` 98 -> 99、`selectedWeight` 99 -> 100 |
+| `CR_SMP_030` | `first_bucket_B` | `a=1, b=11, n=11, alpha=0.06527229469126977 (0x3fb0b5af6308ac3c), uBits=0x3ca0000000000000, uJ=1` | Node | `0x3fb745d1745d1743` | `0x3feffffffffffffc` | `0` | `0` | `0` | `1` | **纯诊断层差异（最终选择一致）** |
+| `CR_SMP_030` | `first_bucket_B` | 同上 | 微信工具 | `0x3fb745d1745d1742` | `0x3feffffffffffffb` | `0` | `0` | `0` | `1` | 1 ULP 仅体现在 `powBits`/`scaledBits`，索引与重量均为 `0 / 1` |
+| `CR_SMP_031` | `first_bucket_B` | `a=1, b=100, n=100, alpha=0.12535577716556084 (0x3fc00ba879a53736), uBits=0x3ca0000000000000, uJ=1` | Node | `0x3f847ae147ae147b` | `0x3ff0000000000000` | `1` | `1` | `1` | `2` | **最终层差异（REVIEW_REQUIRED）**；`powIsOne=false, clampTriggered=false, algo=float-pow-clamped` |
+| `CR_SMP_031` | `first_bucket_B` | 同上 | 微信工具 | `0x3f847ae147ae147a` | `0x3fefffffffffffff` | `0` | `0` | `0` | `1` | 1 ULP 导致 `selectedIndex` 1 -> 0、`selectedWeight` 2 -> 1 |
+| `CR_SMP_050` | `bucket_skip_s02` | `a=1, b=9007199254740989, n=9007199254740989, alpha=1.0000000000000002 (0x3ff0000000000001), uBits=0x3fe64f765fd8adaa, uJ=6279819320405418` | Node | `0x3fe64f765fd8ada9` | `0x43364f765fd8ada7` | `6279819320405415` | `6279819320405415` | `6279819320405415` | `6279819320405416` | **最终层差异（REVIEW_REQUIRED）**；`powIsOne=false, clampTriggered=false, algo=float-pow-clamped` |
+| `CR_SMP_050` | `bucket_skip_s02` | 同上 | 微信工具 | `0x3fe64f765fd8adaa` | `0x43364f765fd8ada8` | `6279819320405416` | `6279819320405416` | `6279819320405416` | `6279819320405417` | 1 ULP 导致 `selectedIndex` +1、`selectedWeight` +1 |
 
-详见 [DEVICE_ACTIONS.md](DEVICE_ACTIONS.md)。
+### 5.2 真机 `HUAWEI PLA-AL10`（HarmonyOS 4.3.0 / Android 12 兼容层 / `arm64-v8a` / 微信 `8.0.80` / SDK `3.18.2`）vs Node 基线
+
+| 向量 ID | 类别 | 冻结输入（`a, b, n, alpha, alphaBits, uBits, uJ`） | 端 | `powBits` | `scaledBits` | `rawIndex` | `clampedIndex` | `selectedIndex` | `selectedWeight` | 判定层说明 |
+|---|---|---|---|---|---|---:|---:|---:|---:|---|
+| `CR_SMP_049` | `bucket_skip_s02` | `a=1, b=9007199254740989, n=9007199254740989, alpha=1.0000000000000002 (0x3ff0000000000001), uBits=0x3fe64f765fd8ada9, uJ=6279819320405417` | Node | `0x3fe64f765fd8ada8` | `0x43364f765fd8ada6` | `6279819320405414` | `6279819320405414` | `6279819320405414` | `6279819320405415` | **最终层差异（REVIEW_REQUIRED）**；`powIsOne=false, clampTriggered=false, algo=float-pow-clamped` |
+| `CR_SMP_049` | `bucket_skip_s02` | 同上 | 真机 PLA-AL10 | `0x3fe64f765fd8ada9` | `0x43364f765fd8ada7` | `6279819320405415` | `6279819320405415` | `6279819320405415` | `6279819320405416` | 1 ULP 导致 `selectedIndex` +1、`selectedWeight` +1；其余 51 条抽样向量全部与 Node 精确逐位一致 |
+
+---
+
+## 6. 目标端 D：iOS 真机状态
+
+- **状态**：`NOT_RUN`（用户确认当前无物理 iPhone/iPad 真机可用，严禁以桌面 Safari、浏览器设备模拟或微信开发者工具模拟器替代）。详见 [evidence/ios/STATUS.json](evidence/ios/STATUS.json)。

@@ -1,8 +1,0 @@
-{
-  "target": "android",
-  "status": "NOT_RUN",
-  "reason": "Requires physical Android WeChat device preview/QR scan by user using the audited be002-wechatgame package.",
-  "packagePath": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project\\build\\be002-wechatgame",
-  "packageBundleIdentitySha256": "d1da0eeaf9ebd0cb958899d5580b567ebf9ed0ebcceffa8ee133d6fe99debe20",
-  "collectorCommand": "node tests/frontend/be-002-final/collect-target-evidence.mjs android <exported-files-dir>"
-}

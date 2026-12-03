@@ -1,0 +1,137 @@
+{
+  "schema": "be002-final-supplementary-comparison-v1",
+  "comparedAtUtc": "2026-12-03T06:04:04.694Z",
+  "officialComparator": {
+    "command": "node tests/backend/be-002/portable/run-node.mjs compare reports/frontend/BE-002-FINAL/evidence/android/target-raw.json reports/frontend/BE-002-FINAL/evidence/android/target-gates.json",
+    "exitCode": 2,
+    "status": "REVIEW_REQUIRED",
+    "issues": [],
+    "coreMathValid": true,
+    "environmentCases": 2,
+    "d05Summary": {
+      "overallStatus": "REVIEW_REQUIRED",
+      "hardGatesPassed": true,
+      "rngExactMatch": true,
+      "alpha1Checked": 7,
+      "alpha1Failures": [],
+      "goldensChecked": 12,
+      "goldenFailures": [],
+      "bigIntAvailable": true,
+      "sampleSelectedExactMatch": false,
+      "sampleSelectedDiffCount": 1,
+      "sampleSelectedDiffs": [
+        {
+          "id": "CR_SMP_049",
+          "baselineAlgorithm": "float-pow-clamped",
+          "candidateAlgorithm": "float-pow-clamped",
+          "baselineSelectedIdx": 6279819320405414,
+          "candidateSelectedIdx": 6279819320405415,
+          "baselineSelectedWeight": 6279819320405415,
+          "candidateSelectedWeight": 6279819320405416
+        }
+      ],
+      "diagnosticDifferences": {
+        "powBitDiffs": [
+          {
+            "id": "CR_SMP_049",
+            "baselinePowBits": "0x3fe64f765fd8ada8",
+            "candidatePowBits": "0x3fe64f765fd8ada9",
+            "baselineRawIdx": 6279819320405414,
+            "candidateRawIdx": 6279819320405415,
+            "baselineClampedIdx": 6279819320405414,
+            "candidateClampedIdx": 6279819320405415
+          }
+        ],
+        "rawIndexDiffs": [
+          {
+            "id": "CR_SMP_049",
+            "baselineRawIdx": 6279819320405414,
+            "candidateRawIdx": 6279819320405415
+          }
+        ],
+        "clampedIndexDiffs": [
+          {
+            "id": "CR_SMP_049",
+            "baselineClampedIdx": 6279819320405414,
+            "candidateClampedIdx": 6279819320405415
+          }
+        ]
+      }
+    }
+  },
+  "supplementaryFoundationRng": {
+    "baselineFile": "reports/backend/BE-002-FINAL/evidence/portable-node/target-raw.json",
+    "baselineSha256": "8ef97b57884e6204cf6314d12837997421748cc9f0cf2da22086b2e8c95ec10e",
+    "targetSha256": "e4856c92561cebee55e066899084a6b286b6c70a015d96f422b2abb53372e6a7",
+    "targetRuntimeLabel": "Cocos 3.8.8 wechatgame / WECHAT_ANDROID / HUAWEI PLA-AL10 / Android 12 / WeChat 8.0.80 / SDK 3.18.2",
+    "rng02": {
+      "status": "EXACT_MATCH",
+      "continuousLength": 1000,
+      "restoredLength": 1000,
+      "diffCount": 0,
+      "diffs": []
+    },
+    "rng03": {
+      "status": "EXACT_MATCH",
+      "withoutEnvironmentLength": 5,
+      "withEnvironmentLength": 5,
+      "diffCount": 0,
+      "diffs": []
+    }
+  },
+  "supplementaryEnvironmentPerformance": {
+    "status": "EXACT_MATCH",
+    "baselineFile": "reports/backend/BE-002-FINAL/evidence/portable-node/environment-performance.json",
+    "baselineSha256": "4891c952bddf7129526793e1080c25104d96e517443977d03b62cea1aff9fa54",
+    "targetSha256": "65fd735bb5e23377f9519773423ad0c607b72c77c059149a5b21ebdbec2be53b",
+    "targetRuntimeLabel": "Cocos 3.8.8 wechatgame / WECHAT_ANDROID / HUAWEI PLA-AL10 / Android 12 / WeChat 8.0.80 / SDK 3.18.2",
+    "targetTimer": "wx.getPerformance().now() / 1000 (calibrated us->ms, ratio=996.70)",
+    "excludedFields": [
+      "runtimeLabel",
+      "timer",
+      "samples[*].continuousMs",
+      "samples[*].slicedTotalMs",
+      "samples[*].maxSliceMs"
+    ],
+    "matchesContinuous": true,
+    "timingStats": {
+      "sampleCount": 5,
+      "continuousMs": [
+        26.176025390625,
+        27.068115234375,
+        25.7421875,
+        25.9189453125,
+        26.6669921875
+      ],
+      "slicedTotalMs": [
+        35.503173828125,
+        34.666015625,
+        34.06591796875,
+        33.843017578125,
+        34.77490234375
+      ],
+      "maxSliceMs": [
+        0.56396484375,
+        0.39404296875,
+        0.4140625,
+        0.2529296875,
+        0.48193359375
+      ],
+      "slices": [
+        266,
+        266,
+        266,
+        266,
+        266
+      ],
+      "minContinuousMs": 25.7421875,
+      "maxContinuousMs": 27.068115234375,
+      "minSlicedTotalMs": 33.843017578125,
+      "maxSlicedTotalMs": 35.503173828125,
+      "overallMaxSliceMs": 0.56396484375
+    },
+    "diffCount": 0,
+    "diffs": []
+  },
+  "supplementaryExactMatch": true
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "be002-final-runtime-metadata-v1",
+  "final01CandidateSha": "b820d85c1b1b7d800cb8d0534ae088555aaba9c5",
+  "frozenCoreSha": "6231b324bb6b2afbe94d3bd4af4dbeb46086f7d9",
+  "buildId": "be002-wechatgame-20261203055728",
+  "buildTimeUtc": "2026-12-03T05:57:29.358Z",
+  "buildTarget": "wechatgame",
+  "artifactManifestSha256": "d247053adaac15b197960e7d1f73240fe7d25cc5ed5456cbbaf03f3e4a96ddc4",
+  "cocosCreatorVersion": "3.8.8",
+  "hostKind": "WECHAT_ANDROID",
+  "runtimeLabel": "Cocos 3.8.8 wechatgame / WECHAT_ANDROID / HUAWEI PLA-AL10 / Android 12 / WeChat 8.0.80 / SDK 3.18.2",
+  "jsEngineVersion": "unknown",
+  "startedAtUtc": "2026-12-03T06:03:16.306Z",
+  "capabilities": {
+    "hasBigInt": true,
+    "hasDataView": true,
+    "hasDataViewBigUint64": true,
+    "hasTextEncoder": false,
+    "hasWxGlobal": true,
+    "hasWxFileSystemManager": true,
+    "hasWxShareFileMessage": false
+  },
+  "timer": {
+    "available": true,
+    "timerLabel": "wx.getPerformance().now() / 1000 (calibrated us->ms, ratio=996.70)",
+    "apiName": "wx.getPerformance().now",
+    "unit": "us_to_ms",
+    "divider": 1000,
+    "calibrationWallMs": 60,
+    "calibrationRawDelta": 59802,
+    "calibrationRatio": 996.7,
+    "rawSample": 1796277796246410
+  },
+  "platformDetails": {
+    "platform": "android",
+    "brand": "HUAWEI",
+    "model": "PLA-AL10",
+    "system": "Android 12",
+    "wxVersion": "8.0.80",
+    "sdkVersion": "3.18.2",
+    "abi": "arm64-v8a",
+    "cpuType": "unknown",
+    "benchmarkLevel": 30,
+    "host": {
+      "env": "WeChat",
+      "version": 671109183
+    },
+    "userDataPathPresent": true
+  }
+}

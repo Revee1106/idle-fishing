@@ -2,11 +2,11 @@
   "schema": "be002-final-wechat-audit-v1",
   "status": "PASS",
   "buildDir": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project\\build\\be002-wechatgame",
-  "bundleIdentitySha256": "d1da0eeaf9ebd0cb958899d5580b567ebf9ed0ebcceffa8ee133d6fe99debe20",
+  "bundleIdentitySha256": "79622eee6598513a705ac7ef698713b15e2bd2589632f07e808c8e78c5f86f6c",
   "fileCount": 30,
-  "totalBytes": 2173214,
+  "totalBytes": 2173219,
   "totalKB": 2122.28,
-  "appid": "touristappid",
+  "appid": "wxe5a726b21f022962",
   "compileType": "game",
   "gameJson": {
     "deviceOrientation": "portrait",
@@ -62,7 +62,7 @@
     {
       "name": "project_config_compileType_game",
       "status": "PASS",
-      "detail": "compileType=game, appid=touristappid"
+      "detail": "compileType=game, appid=wxe5a726b21f022962"
     },
     {
       "name": "game_json_valid",

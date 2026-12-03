@@ -23,6 +23,8 @@ const stagingRoot = path.join(clientRoot, 'build/be002-project');
 const target = process.argv[2] || 'web-mobile';
 const logArg = process.argv.find((a) => a.startsWith('--log='));
 const manifestArg = process.argv.find((a) => a.startsWith('--manifest='));
+const outNameArg = process.argv.find((a) => a.startsWith('--out-name='));
+const collectorUrlArg = process.argv.find((a) => a.startsWith('--collector-url='));
 
 const CONFIG_MAP = {
   'web-mobile': {
@@ -53,7 +55,9 @@ const buildId = `be002-${target}-${new Date().toISOString().replace(/[-:.TZ]/g, 
 
 // Step 1: Sync & verify formal artifacts
 const syncScript = path.join(__dirname, 'sync-be002-artifacts.mjs');
-const syncRes = spawnSync(process.execPath, [syncScript, target, `--build-id=${buildId}`], {
+const syncArgs = [syncScript, target, `--build-id=${buildId}`];
+if (collectorUrlArg) syncArgs.push(collectorUrlArg);
+const syncRes = spawnSync(process.execPath, syncArgs, {
   cwd: repoRoot,
   encoding: 'utf8',
 });
@@ -65,7 +69,16 @@ if (syncRes.status !== 0) {
 }
 
 // Step 2: Clean previous build output so zero stale build residue can survive
-const { configPath, outName } = CONFIG_MAP[target];
+const { configPath: baseConfigPath, outName: defaultOutName } = CONFIG_MAP[target];
+const outName = outNameArg ? outNameArg.slice('--out-name='.length) : defaultOutName;
+let configPath = baseConfigPath;
+if (outName !== defaultOutName) {
+  const cfgObj = JSON.parse(fs.readFileSync(baseConfigPath, 'utf8'));
+  cfgObj.outputName = outName;
+  cfgObj.taskName = outName;
+  configPath = path.join(stagingRoot, `buildConfig_${outName}.json`);
+  fs.writeFileSync(configPath, JSON.stringify(cfgObj, null, 2) + '\n', 'utf8');
+}
 const outDir = path.join(stagingRoot, 'build', outName);
 if (fs.existsSync(outDir)) {
   fs.rmSync(outDir, { recursive: true, force: true });

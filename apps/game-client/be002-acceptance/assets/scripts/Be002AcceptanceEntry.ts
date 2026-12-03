@@ -130,6 +130,20 @@ interface WxMiniGameApi {
     success?: () => void;
     fail?: (err: unknown) => void;
   }) => void;
+  getClipboardData?: (opts: {
+    success?: (res: { data: string }) => void;
+    fail?: (err: unknown) => void;
+  }) => void;
+  request?: (opts: {
+    url: string;
+    method?: 'GET' | 'POST';
+    header?: Record<string, string>;
+    data?: string;
+    dataType?: string;
+    timeout?: number;
+    success?: (res: { statusCode: number; data: unknown }) => void;
+    fail?: (err: unknown) => void;
+  }) => void;
   showToast?: (opts: { title: string; icon?: string; duration?: number }) => void;
 }
 
@@ -600,6 +614,63 @@ export class Be002AcceptanceEntry extends Component {
     }
   }
 
+  private async tryWxClipboardCopy(label: string, content: string): Promise<{ ok: boolean; detail: string }> {
+    const wx = getWx();
+    if (!wx || typeof wx.setClipboardData !== 'function') {
+      return { ok: false, detail: 'wx.setClipboardData unavailable' };
+    }
+    const expectedFnv = fnv1aHex(content);
+    const setRes = await new Promise<{ ok: boolean; err?: string }>((resolve) => {
+      wx.setClipboardData!({
+        data: content,
+        success: () => resolve({ ok: true }),
+        fail: (err) => resolve({ ok: false, err: String((err as { errMsg?: string })?.errMsg ?? err) }),
+      });
+    });
+    if (!setRes.ok) {
+      return { ok: false, detail: `Clipboard copy failed for ${label}: ${setRes.err}` };
+    }
+    if (typeof wx.getClipboardData === 'function') {
+      const verify = await new Promise<{ ok: boolean; detail: string }>((resolve) => {
+        wx.getClipboardData!({
+          success: (res) => {
+            const got = typeof res?.data === 'string' ? res.data : '';
+            const gotFnv = fnv1aHex(got);
+            if (got.length === content.length && gotFnv === expectedFnv) {
+              resolve({
+                ok: true,
+                detail: `Copied & verified ${label} to clipboard (${utf8ByteLength(content)} B, fnv1a=${expectedFnv})`,
+              });
+            } else {
+              resolve({
+                ok: false,
+                detail: `Clipboard readback mismatch for ${label}: expected ${content.length}/${expectedFnv}, got ${got.length}/${gotFnv}`,
+              });
+            }
+          },
+          fail: (err) =>
+            resolve({
+              ok: true,
+              detail: `Copied ${label} to clipboard (${utf8ByteLength(content)} B, fnv1a=${expectedFnv}; readback skipped: ${String((err as { errMsg?: string })?.errMsg ?? err)})`,
+            }),
+        });
+      });
+      return verify;
+    }
+    return {
+      ok: true,
+      detail: `Copied ${label} to clipboard (${utf8ByteLength(content)} B, fnv1a=${expectedFnv})`,
+    };
+  }
+
+  private compactJsonLossless(prettyJson: string): string {
+    try {
+      return JSON.stringify(JSON.parse(prettyJson));
+    } catch {
+      return prettyJson;
+    }
+  }
+
   private async exportJsonFile(fileName: string, content: string | null): Promise<{ ok: boolean; detail: string }> {
     if (!content) {
       const msg = `Cannot export ${fileName}: data not generated yet`;
@@ -631,6 +702,19 @@ export class Be002AcceptanceEntry extends Component {
           });
         });
       }
+      if (this.metadata?.hostKind !== 'WECHAT_DEVTOOLS') {
+        const compact = this.compactJsonLossless(content);
+        const clipRes = await this.tryWxClipboardCopy(fileName, compact);
+        this.appendLog(clipRes.detail);
+        if (typeof wx.showToast === 'function') {
+          wx.showToast({
+            title: clipRes.ok ? `Copied ${fileName}` : `Saved ${fileName}`,
+            icon: 'none',
+            duration: 2200,
+          });
+        }
+        return { ok: true, detail: `${writeRes.detail} | ${clipRes.detail}` };
+      }
       if (typeof wx.showToast === 'function') {
         wx.showToast({ title: `Saved ${fileName}`, icon: 'none', duration: 2000 });
       }
@@ -640,6 +724,111 @@ export class Be002AcceptanceEntry extends Component {
     const dlRes = this.triggerWebDownload(fileName, content);
     this.appendLog(dlRes.detail);
     return dlRes;
+  }
+
+  private async tryWxLocalCollectorUpload(fileName: string, content: string): Promise<{ ok: boolean; detail: string }> {
+    const collectorUrl = (BE002_BUILD_META as { localCollectorUrl?: string | null }).localCollectorUrl;
+    if (!collectorUrl) {
+      return { ok: false, detail: 'No local collector URL configured' };
+    }
+    const wx = getWx();
+    if (!wx || typeof wx.request !== 'function') {
+      return { ok: false, detail: 'wx.request unavailable' };
+    }
+    const fnv = fnv1aHex(content);
+    const endpoint = `${collectorUrl.replace(/\/+$/, '')}/upload?file=${encodeURIComponent(fileName)}`;
+    return await new Promise((resolve) => {
+      wx.request!({
+        url: endpoint,
+        method: 'POST',
+        header: {
+          'content-type': 'application/json; charset=utf-8',
+          'x-be002-fnv1a': fnv,
+        },
+        data: content,
+        dataType: 'json',
+        timeout: 15000,
+        success: (res) => {
+          const body = (res.data ?? {}) as { ok?: boolean; bytes?: number; fnv1a?: string; error?: string };
+          if (res.statusCode === 200 && body.ok) {
+            resolve({
+              ok: true,
+              detail: `Uploaded ${fileName} -> PC OK (${body.bytes ?? utf8ByteLength(content)} B, fnv1a=${body.fnv1a ?? fnv})`,
+            });
+          } else {
+            resolve({
+              ok: false,
+              detail: `Upload ${fileName} HTTP ${res.statusCode}: ${body.error ?? JSON.stringify(res.data)}`,
+            });
+          }
+        },
+        fail: (err) => {
+          resolve({
+            ok: false,
+            detail: `Upload ${fileName} failed: ${String((err as { errMsg?: string })?.errMsg ?? err)}`,
+          });
+        },
+      });
+    });
+  }
+
+  private async exportAllBundleOrMetadata(): Promise<{ ok: boolean; detail: string }> {
+    const metaText = this.metadata ? JSON.stringify(this.metadata, null, 2) + '\n' : null;
+    const wx = getWx();
+    const collectorUrl = (BE002_BUILD_META as { localCollectorUrl?: string | null }).localCollectorUrl;
+    if (wx && collectorUrl && this.metadata?.hostKind !== 'WECHAT_DEVTOOLS') {
+      const filesToSend: Array<{ name: string; text: string | null }> = [
+        { name: 'runtime-metadata.json', text: metaText },
+        { name: 'target-raw.json', text: this.targetRawJson },
+        { name: 'environment-performance.json', text: this.performanceJson },
+        { name: 'error-log.json', text: JSON.stringify(this.errors, null, 2) + '\n' },
+      ];
+      let sent = 0;
+      let failed = 0;
+      for (let i = 0; i < filesToSend.length; i++) {
+        const item = filesToSend[i];
+        if (!item.text) continue;
+        this.tryWriteWxFile(item.name, item.text);
+        const up = await this.tryWxLocalCollectorUpload(item.name, item.text);
+        this.appendLog(up.detail);
+        if (up.ok) sent += 1;
+        else failed += 1;
+      }
+      if (typeof wx.showToast === 'function') {
+        wx.showToast({
+          title: failed === 0 ? `Uploaded ${sent} files!` : `Upload err (${sent} ok, ${failed} fail)`,
+          icon: 'none',
+          duration: 2500,
+        });
+      }
+      if (sent > 0 && failed === 0) {
+        return { ok: true, detail: `Uploaded ${sent} verified UTF-8 JSON file(s) to PC collector` };
+      }
+    }
+    if (wx && this.metadata?.hostKind !== 'WECHAT_DEVTOOLS' && this.targetRawJson && this.performanceJson) {
+      if (metaText) this.tryWriteWxFile('runtime-metadata.json', metaText);
+      if (this.errors.length > 0) this.tryWriteWxFile('error-log.json', JSON.stringify(this.errors, null, 2) + '\n');
+      const bundle = JSON.stringify({
+        meta: this.metadata,
+        raw: JSON.parse(this.targetRawJson),
+        perf: JSON.parse(this.performanceJson),
+        errors: this.errors,
+      });
+      const clipRes = await this.tryWxClipboardCopy('ALL-IN-ONE bundle', bundle);
+      this.appendLog(clipRes.detail);
+      if (clipRes.ok) {
+        if (typeof wx.showToast === 'function') {
+          wx.showToast({ title: 'Copied ALL JSON bundle', icon: 'none', duration: 2500 });
+        }
+        return clipRes;
+      }
+      this.appendLog('Bundle too large for single clipboard; use Buttons 2, 4, and 5 separately.');
+    }
+    const metaRes = await this.exportJsonFile('runtime-metadata.json', metaText);
+    if (this.errors.length > 0) {
+      await this.exportJsonFile('error-log.json', JSON.stringify(this.errors, null, 2) + '\n');
+    }
+    return metaRes;
   }
 
   private dumpChunksToConsole(which: 'raw' | 'perf' | 'meta' | 'errors'): { ok: boolean; chunks: number } {
@@ -1007,20 +1196,12 @@ export class Be002AcceptanceEntry extends Component {
       },
       {
         name: 'BtnExportMeta',
-        text: '5. Export Metadata/Errors',
+        text: '5. Copy ALL / Meta JSON',
         color: PALETTE.cardAlt,
         x: -174,
         y: 74,
         action: () => {
-          void (async () => {
-            await this.exportJsonFile(
-              'runtime-metadata.json',
-              this.metadata ? JSON.stringify(this.metadata, null, 2) + '\n' : null
-            );
-            if (this.errors.length > 0) {
-              await this.exportJsonFile('error-log.json', JSON.stringify(this.errors, null, 2) + '\n');
-            }
-          })();
+          void this.exportAllBundleOrMetadata();
         },
       },
       {

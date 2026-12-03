@@ -1,0 +1,189 @@
+Command: node tests/backend/be-002/portable/run-node.mjs compare reports/frontend/BE-002-FINAL/evidence/wechat-devtools/target-raw.json reports/frontend/BE-002-FINAL/evidence/wechat-devtools/target-gates.json
+ExitCode: 2
+TargetRawSHA256: 056c48029abedc152f664836e1fcebe7b23b300e75af53ea8bd6219d0eb01aec
+TargetGatesExists: true
+
+=== STDOUT ===
+{
+  "status": "REVIEW_REQUIRED",
+  "issues": [],
+  "d05": {
+    "schemaValid": true,
+    "baselineValid": true,
+    "candidateIssues": [],
+    "baselineIssues": [],
+    "structureValid": true,
+    "rngExactMatch": true,
+    "alpha1Exact": {
+      "valid": true,
+      "checked": 7,
+      "failures": []
+    },
+    "baselineAlpha1Exact": {
+      "valid": true,
+      "checked": 7,
+      "failures": []
+    },
+    "goldens": {
+      "valid": true,
+      "checked": 12,
+      "failures": []
+    },
+    "bigIntAvailable": true,
+    "sampleSelectedExactMatch": false,
+    "sampleSelectedDiffs": [
+      {
+        "id": "CR_SMP_007",
+        "baselineAlgorithm": "float-pow-clamped",
+        "candidateAlgorithm": "float-pow-clamped",
+        "baselineSelectedIdx": 10,
+        "candidateSelectedIdx": 9,
+        "baselineSelectedWeight": 171,
+        "candidateSelectedWeight": 170
+      },
+      {
+        "id": "CR_SMP_013",
+        "baselineAlgorithm": "float-pow-clamped",
+        "candidateAlgorithm": "float-pow-clamped",
+        "baselineSelectedIdx": 98,
+        "candidateSelectedIdx": 99,
+        "baselineSelectedWeight": 99,
+        "candidateSelectedWeight": 100
+      },
+      {
+        "id": "CR_SMP_031",
+        "baselineAlgorithm": "float-pow-clamped",
+        "candidateAlgorithm": "float-pow-clamped",
+        "baselineSelectedIdx": 1,
+        "candidateSelectedIdx": 0,
+        "baselineSelectedWeight": 2,
+        "candidateSelectedWeight": 1
+      },
+      {
+        "id": "CR_SMP_050",
+        "baselineAlgorithm": "float-pow-clamped",
+        "candidateAlgorithm": "float-pow-clamped",
+        "baselineSelectedIdx": 6279819320405415,
+        "candidateSelectedIdx": 6279819320405416,
+        "baselineSelectedWeight": 6279819320405416,
+        "candidateSelectedWeight": 6279819320405417
+      }
+    ],
+    "diagnosticDifferences": {
+      "powBitDiffs": [
+        {
+          "id": "CR_SMP_007",
+          "baselinePowBits": "0x3fed1745d1745d17",
+          "candidatePowBits": "0x3fed1745d1745d16",
+          "baselineRawIdx": 10,
+          "candidateRawIdx": 9,
+          "baselineClampedIdx": 10,
+          "candidateClampedIdx": 9
+        },
+        {
+          "id": "CR_SMP_013",
+          "baselinePowBits": "0x3fefae147ae147ad",
+          "candidatePowBits": "0x3fefae147ae147ae",
+          "baselineRawIdx": 98,
+          "candidateRawIdx": 99,
+          "baselineClampedIdx": 98,
+          "candidateClampedIdx": 99
+        },
+        {
+          "id": "CR_SMP_030",
+          "baselinePowBits": "0x3fb745d1745d1743",
+          "candidatePowBits": "0x3fb745d1745d1742",
+          "baselineRawIdx": 0,
+          "candidateRawIdx": 0,
+          "baselineClampedIdx": 0,
+          "candidateClampedIdx": 0
+        },
+        {
+          "id": "CR_SMP_031",
+          "baselinePowBits": "0x3f847ae147ae147b",
+          "candidatePowBits": "0x3f847ae147ae147a",
+          "baselineRawIdx": 1,
+          "candidateRawIdx": 0,
+          "baselineClampedIdx": 1,
+          "candidateClampedIdx": 0
+        },
+        {
+          "id": "CR_SMP_050",
+          "baselinePowBits": "0x3fe64f765fd8ada9",
+          "candidatePowBits": "0x3fe64f765fd8adaa",
+          "baselineRawIdx": 6279819320405415,
+          "candidateRawIdx": 6279819320405416,
+          "baselineClampedIdx": 6279819320405415,
+          "candidateClampedIdx": 6279819320405416
+        }
+      ],
+      "rawIndexDiffs": [
+        {
+          "id": "CR_SMP_007",
+          "baselineRawIdx": 10,
+          "candidateRawIdx": 9
+        },
+        {
+          "id": "CR_SMP_013",
+          "baselineRawIdx": 98,
+          "candidateRawIdx": 99
+        },
+        {
+          "id": "CR_SMP_031",
+          "baselineRawIdx": 1,
+          "candidateRawIdx": 0
+        },
+        {
+          "id": "CR_SMP_050",
+          "baselineRawIdx": 6279819320405415,
+          "candidateRawIdx": 6279819320405416
+        }
+      ],
+      "clampedIndexDiffs": [
+        {
+          "id": "CR_SMP_007",
+          "baselineClampedIdx": 10,
+          "candidateClampedIdx": 9
+        },
+        {
+          "id": "CR_SMP_013",
+          "baselineClampedIdx": 98,
+          "candidateClampedIdx": 99
+        },
+        {
+          "id": "CR_SMP_031",
+          "baselineClampedIdx": 1,
+          "candidateClampedIdx": 0
+        },
+        {
+          "id": "CR_SMP_050",
+          "baselineClampedIdx": 6279819320405415,
+          "candidateClampedIdx": 6279819320405416
+        }
+      ]
+    },
+    "hardGatesPassed": true,
+    "overallStatus": "REVIEW_REQUIRED"
+  },
+  "coreMath": {
+    "valid": true,
+    "issues": [],
+    "checked": {
+      "ratio": 44,
+      "ratioInvalid": 6,
+      "curve": 66,
+      "curveInvalid": 4,
+      "quant": 28,
+      "work": 4,
+      "actionRate": 10,
+      "completion": 29,
+      "integrations": 29,
+      "schedules": 4,
+      "scheduleSlices": 4
+    }
+  },
+  "environmentCases": 2
+}
+
+
+=== STDERR ===
