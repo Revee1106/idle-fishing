@@ -1,0 +1,207 @@
+import type { Cmp, Condition, ConfigSnapshot, DeepReadonly, GameState, Id, Selection, StatKey } from '@idle-fishing/contracts';
+import { isNat, natToBigInt } from '../math/nat.ts';
+import { configFault, own, requiredDef } from './invariants.ts';
+
+type Verdict = boolean | 'unknown';
+type Node = DeepReadonly<Condition>;
+const STAT_KEYS: readonly StatKey[] = [
+  'attempts', 'successes', 'failures', 'empty', 'cancelled', 'caughtWeightG', 'goldIn',
+  'goldOut', 'baitUsed', 'fishingMs', 'paidResets',
+];
+type PersistentLeaf = {
+  kind: 'LEVEL'; minimum: bigint;
+} | {
+  kind: 'REGION_UNLOCKED' | 'POSITION_DISCOVERED' | 'DISCOVERY' | 'ACHIEVEMENT'; id: Id;
+} | {
+  kind: 'EQUIPMENT_OWNED'; id: Id; pool: 'ownedRods' | 'ownedLines' | 'ownedReusableBaits';
+} | {
+  kind: 'SPECIES_COUNT'; minimum: number; region?: Id;
+} | {
+  kind: 'RECORD'; scope: string; minimum: number;
+} | {
+  kind: 'STAT'; key: StatKey; cmp: Cmp; expected: bigint;
+};
+type PersistentFacts = Pick<DeepReadonly<GameState>,
+  'level' | 'unlockedRegions' | 'discoveredPositions' | 'discoveries' | 'achievements' |
+  'ownedRods' | 'ownedLines' | 'ownedReusableBaits' | 'stats' | 'records'>;
+
+function evaluateTree(condition: Node, atom: (node: Node) => Verdict): Verdict {
+  let nodes = 0;
+  function walk(node: Node, depth: number): Verdict {
+    if (++nodes > 1024) throw configFault('condition exceeds 1024 nodes');
+    if (depth > 32) throw configFault('condition exceeds 32 levels');
+    if (!node || typeof node !== 'object') throw configFault('missing condition node');
+    switch (node.type) {
+      case 'ALL':
+      case 'ANY': {
+        if (!Array.isArray(node.children)) throw configFault('missing condition children');
+        // Traverse every child so an invalid branch cannot be hidden by short circuit.
+        const values = Array.from(node.children, (child) => walk(child, depth + 1));
+        const isAll = node.type === 'ALL';
+        if (values.includes(!isAll)) return !isAll;
+        return values.includes('unknown') ? 'unknown' : isAll;
+      }
+      case 'NOT': {
+        const value = walk(node.child, depth + 1);
+        return value === 'unknown' ? value : !value;
+      }
+      default:
+        return atom(node);
+    }
+  }
+  return walk(condition, 1);
+}
+
+function contextNat(value: unknown, label: string): bigint {
+  if (!isNat(value)) throw configFault(`missing or invalid Nat for ${label}`);
+  return natToBigInt(value);
+}
+
+function count(value: number, label: string): number {
+  if (!Number.isSafeInteger(value) || value < 0) throw configFault(`invalid ${label}`);
+  return value;
+}
+
+function weight(value: number, label: string): number {
+  if (count(value, label) === 0) throw configFault(`invalid ${label}`);
+  return value;
+}
+
+function persistentLeaf(node: Node, config: ConfigSnapshot): PersistentLeaf {
+  switch (node.type) {
+    case 'LEVEL':
+      return { kind: node.type, minimum: contextNat(node.min, 'LEVEL minimum') };
+    case 'REGION_UNLOCKED':
+      requiredDef(config.regions, node.id, 'region');
+      return { kind: node.type, id: node.id };
+    case 'POSITION_DISCOVERED':
+      requiredDef(config.positions, node.id, 'position');
+      return { kind: node.type, id: node.id };
+    case 'DISCOVERY':
+      requiredDef(config.discoveries, node.id, 'discovery');
+      return { kind: node.type, id: node.id };
+    case 'ACHIEVEMENT':
+      requiredDef(config.achievements, node.id, 'achievement');
+      return { kind: node.type, id: node.id };
+    case 'EQUIPMENT_OWNED': {
+      const bait = own(config.baits, node.id);
+      if (own(config.rods, node.id)) return { kind: node.type, id: node.id, pool: 'ownedRods' };
+      if (own(config.lines, node.id)) return { kind: node.type, id: node.id, pool: 'ownedLines' };
+      if (bait?.kind === 'REUSABLE') return { kind: node.type, id: node.id, pool: 'ownedReusableBaits' };
+      throw configFault(`invalid equipment ownership reference: ${node.id}`);
+    }
+    case 'SPECIES_COUNT':
+      if (node.regionId !== undefined) requiredDef(config.regions, node.regionId, 'region');
+      return { kind: node.type, minimum: count(node.min, 'species minimum'), region: node.regionId };
+    case 'RECORD': {
+      requiredDef(config.species, node.speciesId, 'species');
+      if (node.regionId !== undefined) requiredDef(config.regions, node.regionId, 'region');
+      const scope = node.regionId === undefined ? ['species', node.speciesId] : ['regionSpecies', node.regionId, node.speciesId];
+      return { kind: node.type, scope: JSON.stringify(scope), minimum: weight(node.minG, 'record minimum') };
+    }
+    case 'STAT':
+      if (!STAT_KEYS.includes(node.key) || !['EQ', 'LTE', 'GTE'].includes(node.cmp)) throw configFault('invalid STAT predicate');
+      return { kind: node.type, key: node.key, cmp: node.cmp, expected: contextNat(node.value, 'STAT expected value') };
+    default:
+      throw configFault(`condition ${node.type} is unavailable in the persistent context`);
+  }
+}
+
+function contains(values: readonly Id[] | undefined, id: Id, field: string): boolean {
+  if (!Array.isArray(values)) throw configFault(`missing condition context: ${field}`);
+  return values.includes(id);
+}
+
+function runtimeFact(leaf: PersistentLeaf, state: PersistentFacts): boolean {
+  switch (leaf.kind) {
+    case 'LEVEL':
+      return contextNat(state?.level, 'player level') >= leaf.minimum;
+    case 'REGION_UNLOCKED':
+      return contains(state?.unlockedRegions, leaf.id, 'unlockedRegions');
+    case 'POSITION_DISCOVERED':
+      return contains(state?.discoveredPositions, leaf.id, 'discoveredPositions');
+    case 'DISCOVERY':
+      return contains(state?.discoveries, leaf.id, 'discoveries');
+    case 'ACHIEVEMENT':
+      return contains(state?.achievements, leaf.id, 'achievements');
+    case 'EQUIPMENT_OWNED':
+      return contains(state?.[leaf.pool], leaf.id, leaf.pool);
+    case 'SPECIES_COUNT': {
+      const species = state?.stats?.bySpecies;
+      if (!species) throw configFault('missing successful species statistics');
+      let seen = 0;
+      for (const facts of Object.values(species)) {
+        if (contextNat(facts?.count, 'successful species count') === 0n) continue;
+        if (leaf.region === undefined || contains(facts.regions, leaf.region, 'successful species regions')) seen++;
+      }
+      return seen >= leaf.minimum;
+    }
+    case 'RECORD': {
+      if (!state?.records) throw configFault('missing record context');
+      const record = own(state.records, leaf.scope);
+      return record !== undefined && weight(record.maxG, 'maximum record') >= leaf.minimum;
+    }
+    case 'STAT': {
+      if (!state?.stats?.counts) throw configFault('missing aggregate statistics');
+      const actual = contextNat(own(state.stats.counts, leaf.key), leaf.key);
+      if (leaf.cmp === 'EQ') return actual === leaf.expected;
+      return leaf.cmp === 'GTE' ? actual >= leaf.expected : actual <= leaf.expected;
+    }
+  }
+}
+
+export function evaluatePersistentCondition(condition: Node, state: PersistentFacts, config: ConfigSnapshot): boolean {
+  return evaluateTree(condition, (node) => runtimeFact(persistentLeaf(node, config), state)) === true;
+}
+
+function potentialFact(leaf: PersistentLeaf, config: ConfigSnapshot): Verdict {
+  switch (leaf.kind) {
+    case 'LEVEL':
+      return leaf.minimum <= 1n ? true : 'unknown';
+    case 'REGION_UNLOCKED':
+      return leaf.id === config.initial.regionId ? true : 'unknown';
+    case 'EQUIPMENT_OWNED':
+      return leaf.id === config.initial.rodId || leaf.id === config.initial.lineId ? true : 'unknown';
+    case 'SPECIES_COUNT':
+      return leaf.minimum === 0 ? true : 'unknown';
+    case 'STAT':
+      return leaf.cmp === 'GTE' && leaf.expected === 0n ? true : 'unknown';
+    default:
+      return 'unknown';
+  }
+}
+
+/** Static potential only. Current selection facts are fixed; changing world/player facts stay unknown. */
+export function potentiallyEligible(condition: Node, selection: Selection, config: ConfigSnapshot, environmentOnly = false): boolean {
+  const verdict = evaluateTree(condition, (node) => {
+    switch (node.type) {
+      case 'CURRENT_REGION':
+        requiredDef(config.regions, node.id, 'region');
+        return node.id === selection.regionId;
+      case 'DAY_PHASE':
+        if (!config.world.dayPhases.some(({ id }) => id === node.id)) throw configFault(`missing day phase: ${node.id}`);
+        return 'unknown';
+      case 'WEATHER':
+        if (!Object.values(config.weather).some((profile) => own(profile.durationGameMs, node.id))) {
+          throw configFault(`missing weather: ${node.id}`);
+        }
+        return 'unknown';
+      default:
+        if (environmentOnly) throw configFault(`condition ${node.type} is unavailable for environment events`);
+        if (node.type === 'CURRENT_POSITION') {
+          requiredDef(config.positions, node.id, 'position');
+          return node.id === selection.positionId;
+        }
+        if (node.type === 'CURRENT_BAIT') {
+          requiredDef(config.baits, node.id, 'bait');
+          return node.id === selection.baitId;
+        }
+        if (node.type === 'CURRENT_ROD') {
+          requiredDef(config.rods, node.id, 'rod');
+          return node.id === selection.rodId;
+        }
+        return potentialFact(persistentLeaf(node, config), config);
+    }
+  });
+  return verdict !== false;
+}

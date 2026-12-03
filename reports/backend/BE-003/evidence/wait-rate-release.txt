@@ -1,0 +1,20 @@
+> node tests/backend/be-003/probe-wait-rate-release.ts
+{
+  "accepted": true,
+  "contentHash": "8cfafd103a4194d76eacb43a811a8fa51e8d62c9bf1b706ef38bc990ddce1f4d",
+  "baitId": "bait.free",
+  "attraction": 10000000000,
+  "biteBaseMs": 1000,
+  "activity": 1,
+  "speedMultiplier": 1,
+  "meanMs": 1e-7,
+  "meanBits": "0x3e7ad7f29abcaf48",
+  "rawRate": 10000000000000000,
+  "rateBits": "0x4341c37937e08000",
+  "isSafeInteger": false,
+  "runtime": {
+    "code": "NUMERIC_LIMIT",
+    "message": "wait rate cannot be represented as safe integer work"
+  }
+}
+Exit code: 0

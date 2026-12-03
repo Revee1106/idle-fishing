@@ -1,0 +1,102 @@
+Parent 492c7f9f6bcaaa34d55e44fe7d6099764a3352ff
+Frozen source, contract, config, historic tests and evidence: git diff --quiet <baseline> -- <paths below> returned 0.
+packages/contracts
+packages/game-config
+packages/game-application
+packages/game-core/src/math
+packages/game-core/src/random
+packages/game-core/src/time
+packages/game-core/src/environment
+packages/game-core/src/spike
+packages/game-core/src/faults.ts
+apps
+docs
+config
+ISSUES.md
+package-lock.json
+tests/backend/be-000
+tests/backend/be-001
+tests/backend/be-002
+tests/integration
+tests/fixtures
+reports/backend/BE-002-A
+reports/backend/BE-002-B
+reports/backend/BE-002-C
+reports/backend/BE-002-FINAL
+Model imports and re-exports:
+packages/game-core/src/models\time.ts:1:import type { CoreApi, Curve, Nat, DurationBounds, Outcome, Failure } from '@idle-fishing/contracts';
+packages/game-core/src/models\time.ts:2:import { invalidArgument, numericLimit } from '../faults.ts';
+packages/game-core/src/models\time.ts:3:import { clamp, ratio } from '../math/numeric.ts';
+packages/game-core/src/models\time.ts:4:import { natFromBigInt, natToBigInt } from '../math/nat.ts';
+packages/game-core/src/models\time.ts:5:import { workFromMs } from '../time/work.ts';
+packages/game-core/src/models\time.ts:6:import { configFault, finiteResult, lockedPosition, lockedVersion, nonnegative, own, positive, proportion, requiredDef } from './invariants.ts';
+packages/game-core/src/models\stats.ts:1:import type { CoreApi, Stat } from '@idle-fishing/contracts';
+packages/game-core/src/models\stats.ts:2:import { invalidArgument } from '../faults.ts';
+packages/game-core/src/models\stats.ts:3:import { natFromBigInt, natToBigInt } from '../math/nat.ts';
+packages/game-core/src/models\conditions.ts:1:import type { Cmp, Condition, ConfigSnapshot, DeepReadonly, GameState, Id, Selection, StatKey } from '@idle-fishing/contracts';
+packages/game-core/src/models\conditions.ts:2:import { isNat, natToBigInt } from '../math/nat.ts';
+packages/game-core/src/models\conditions.ts:3:import { configFault, own, requiredDef } from './invariants.ts';
+packages/game-core/src/models\admission.ts:1:import type { ConfigSnapshot, CoreApi, DeepReadonly, ErrorCode, Id, PopulationDef, Selection } from '@idle-fishing/contracts';
+packages/game-core/src/models\admission.ts:2:import { evaluatePersistentCondition, potentiallyEligible } from './conditions.ts';
+packages/game-core/src/models\admission.ts:3:import { configFault, finiteResult, lockedPosition, nonnegative, own, positive, proportion, requiredDef } from './invariants.ts';
+packages/game-core/src/models\invariants.ts:1:import type { CastSnapshot, ConfigSnapshot, Id, Selection } from '@idle-fishing/contracts';
+packages/game-core/src/models\invariants.ts:2:import { CoreFault, numericLimit } from '../faults.ts';
+packages/game-core/src/models\index.ts:1:import type { CoreApi } from '@idle-fishing/contracts';
+packages/game-core/src/models\index.ts:2:import { admission } from './admission.ts';
+packages/game-core/src/models\index.ts:3:import { effectiveStats } from './stats.ts';
+packages/game-core/src/models\index.ts:4:import { castWork, prepareWork, waitDemand, waitRate } from './time.ts';
+packages/game-core/src/models\index.ts:6:export { admission, hasStructuralCandidate } from './admission.ts';
+packages/game-core/src/models\index.ts:7:export { evaluatePersistentCondition } from './conditions.ts';
+packages/game-core/src/models\index.ts:8:export { effectiveStats } from './stats.ts';
+packages/game-core/src/models\index.ts:9:export { castWork, prepareWork, waitDemand, waitRate } from './time.ts';
+
+Staged scope (including this report):
+M	package.json
+M	packages/game-core/package.json
+M	packages/game-core/scripts/emit-cocos-mjs.mjs
+A	packages/game-core/src/models/admission.ts
+A	packages/game-core/src/models/conditions.ts
+A	packages/game-core/src/models/index.ts
+A	packages/game-core/src/models/invariants.ts
+A	packages/game-core/src/models/stats.ts
+A	packages/game-core/src/models/time.ts
+A	reports/backend/BE-003/ACCEPTANCE_MATRIX.md
+A	reports/backend/BE-003/IMPLEMENTATION_REPORT.md
+A	reports/backend/BE-003/ISSUE_REPORT.md
+A	reports/backend/BE-003/SELF_REVIEW.md
+A	reports/backend/BE-003/TEST_REPORT.md
+A	reports/backend/BE-003/evidence/build-cocos.txt
+A	reports/backend/BE-003/evidence/build-portable.txt
+A	reports/backend/BE-003/evidence/curve-consistency.txt
+A	reports/backend/BE-003/evidence/legacy-node.txt
+A	reports/backend/BE-003/evidence/legacy-node/core-math-node-report.json
+A	reports/backend/BE-003/evidence/legacy-node/cross-runtime-gates.json
+A	reports/backend/BE-003/evidence/legacy-node/cross-runtime-node-report.json
+A	reports/backend/BE-003/evidence/model-coverage.txt
+A	reports/backend/BE-003/evidence/npm-audit.txt
+A	reports/backend/BE-003/evidence/portable-node.txt
+A	reports/backend/BE-003/evidence/portable-node/environment-performance.json
+A	reports/backend/BE-003/evidence/portable-node/runtime-metadata.json
+A	reports/backend/BE-003/evidence/portable-node/target-gates.json
+A	reports/backend/BE-003/evidence/portable-node/target-raw.json
+A	reports/backend/BE-003/evidence/scope.txt
+A	reports/backend/BE-003/evidence/targeted-green.txt
+A	reports/backend/BE-003/evidence/targeted-red.txt
+A	reports/backend/BE-003/evidence/typecheck-cocos.txt
+A	reports/backend/BE-003/evidence/typecheck.txt
+A	reports/backend/BE-003/evidence/verify-be001.txt
+A	reports/backend/BE-003/evidence/verify-be002.txt
+A	reports/backend/BE-003/evidence/verify-be003.txt
+A	reports/backend/BE-003/evidence/verify.txt
+A	reports/backend/BE-003/evidence/wait-rate-release.txt
+A	tests/backend/be-003/admission.test.ts
+A	tests/backend/be-003/cocos-consumer.mts
+A	tests/backend/be-003/dist-consumer.mjs
+A	tests/backend/be-003/fixtures.ts
+A	tests/backend/be-003/node-consumer.mts
+A	tests/backend/be-003/probe-wait-rate-release.ts
+A	tests/backend/be-003/stats-conditions.test.ts
+A	tests/backend/be-003/time-models.test.ts
+A	tests/backend/be-003/tsconfig.cocos-consumer.json
+A	tests/backend/be-003/tsconfig.node-consumer.json
+M	tsconfig.test.json

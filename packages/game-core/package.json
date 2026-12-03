@@ -31,6 +31,10 @@
       "types": "./dist/environment/index.d.ts",
       "import": "./dist/environment/index.js"
     },
+    "./models": {
+      "types": "./dist/models/index.d.ts",
+      "import": "./dist/models/index.js"
+    },
     "./faults": {
       "types": "./dist/faults.d.ts",
       "import": "./dist/faults.js"

@@ -1,0 +1,7 @@
+> node tests/backend/be-002/portable/run-node.mjs run reports/backend/BE-003/evidence/portable-node
+{
+  "status": "PASS",
+  "environmentCases": 2,
+  "issues": []
+}
+Exit code: 0
