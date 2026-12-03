@@ -27,6 +27,10 @@
       "types": "./dist/time/index.d.ts",
       "import": "./dist/time/index.js"
     },
+    "./environment": {
+      "types": "./dist/environment/index.d.ts",
+      "import": "./dist/environment/index.js"
+    },
     "./faults": {
       "types": "./dist/faults.d.ts",
       "import": "./dist/faults.js"

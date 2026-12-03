@@ -1,0 +1,57 @@
+Baseline a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1
+git diff --quiet a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1 -- <protected paths> -> exit 0
+docs
+packages/contracts
+packages/game-config
+packages/game-application
+apps
+config
+package-lock.json
+package.json
+ISSUES.md
+reports/backend/BE-002-B
+tests/backend/be-001
+tests/backend/be-002/cross-runtime
+packages/game-core/src/random
+packages/game-core/src/math
+packages/game-core/src/time
+packages/game-core/src/spike
+Allowlist-excluded tracked diff empty; no extraneous untracked paths.
+Pure environment source dependency scan produced no platform, wall clock, system random or game-config matches.
+Staged candidate paths (excluding this evidence file itself):
+M	packages/game-core/package.json
+M	packages/game-core/scripts/emit-cocos-mjs.mjs
+A	packages/game-core/src/environment/condition.ts
+A	packages/game-core/src/environment/environment-data.ts
+A	packages/game-core/src/environment/index.ts
+A	packages/game-core/src/environment/projection.ts
+A	packages/game-core/src/environment/scheduler.ts
+A	packages/game-core/src/environment/weather.ts
+A	packages/game-core/src/environment/world-time.ts
+A	reports/backend/BE-002-C/IMPLEMENTATION_REPORT.md
+A	reports/backend/BE-002-C/ISSUE_REPORT.md
+A	reports/backend/BE-002-C/SELF_REVIEW.md
+A	reports/backend/BE-002-C/TEST_REPORT.md
+A	reports/backend/BE-002-C/evidence/build-cocos.txt
+A	reports/backend/BE-002-C/evidence/cross-runtime.txt
+A	reports/backend/BE-002-C/evidence/cross-runtime/core-math-node-report.json
+A	reports/backend/BE-002-C/evidence/cross-runtime/cross-runtime-gates.json
+A	reports/backend/BE-002-C/evidence/cross-runtime/cross-runtime-node-report.json
+A	reports/backend/BE-002-C/evidence/curve-consistency.txt
+A	reports/backend/BE-002-C/evidence/environment-cocos-smoke.txt
+A	reports/backend/BE-002-C/evidence/environment-cocos-types.txt
+A	reports/backend/BE-002-C/evidence/environment-performance.json
+A	reports/backend/BE-002-C/evidence/environment-red.txt
+A	reports/backend/BE-002-C/evidence/environment.txt
+A	reports/backend/BE-002-C/evidence/npm-audit.txt
+A	reports/backend/BE-002-C/evidence/typecheck-cocos.txt
+A	reports/backend/BE-002-C/evidence/typecheck.txt
+A	reports/backend/BE-002-C/evidence/verify-be001.txt
+A	reports/backend/BE-002-C/evidence/verify-be002.txt
+A	reports/backend/BE-002-C/evidence/verify.txt
+M	tests/backend/be-002/dist-consumer.mjs
+A	tests/backend/be-002/environment-cocos-consumer.mts
+A	tests/backend/be-002/environment-perf.ts
+A	tests/backend/be-002/environment.test.ts
+M	tests/backend/be-002/formal-consumer.mts
+A	tests/backend/be-002/tsconfig.environment-cocos-artifact.json

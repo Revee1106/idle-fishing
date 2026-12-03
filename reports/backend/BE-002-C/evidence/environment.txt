@@ -1,0 +1,21 @@
+> node --test tests/backend/be-002/environment.test.ts
+✔ C1 world time uses exact signed anchor arithmetic and half-open daily phases (8.6898ms)
+✔ C2 weather initializes hidden regions, executes every switch and preserves draw counts across same-weather draws (13.2173ms)
+✔ C2 positive weights use stable ID order and an extreme integer duration stays representable (3.09ms)
+✔ C3 resolves only environment predicates and rejects missing contexts, references, and over-budget trees (7.9865ms)
+✔ C4 ties remove expired events before weather and check in ID order against the new weather and day phase (6.1615ms)
+✔ C5 projection keeps raw modifiers, zero and prohibit and detaches temporary personal eligibility (2.8ms)
+✔ C6/C7 complete candidate and RNG agree across time slices, node budgets, exact boundaries and JSON recovery (220.0009ms)
+✔ invalid inputs and failed candidates leave state, RNG and configuration intact (7.9461ms)
+✔ separate out-of-range weather, event check and expiry calculations fail atomically (6.4679ms)
+✔ RELEASE fixtures wire directly into the environment entry and reject invalid CFG06 durations at ingress (155.6211ms)
+✔ restored state cannot lose expected streams or schedule keys, and time cannot move backwards (3.0527ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1059.0187
+Exit code: 0

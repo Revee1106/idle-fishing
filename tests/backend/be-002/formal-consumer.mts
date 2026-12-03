@@ -6,6 +6,7 @@
  * types and values by a platform-neutral consumer. It performs no I/O.
  */
 import type { RngState, Nat, Piecewise, ClockProvider } from '@idle-fishing/contracts';
+import { worldTimeAt, nextDayPhaseAt, type EnvironmentState, environmentKey } from '@idle-fishing/game-core/environment';
 import {
   PRNG_ALGORITHM,
   BUSINESS_STREAMS,
@@ -50,6 +51,9 @@ const integration = integrateWork(work, ceiling, 0, 10, rate);
 const completion: number | null = completionTimeMs('0', '1000', 0, rate);
 const clock: ClockProvider = new VirtualClock(0, 0);
 const derived: [number, number, number, number] = deriveStreamWords(0, environmentStreamName('v0.3', 'r.a'));
+const world = { anchorRealMs: 5, anchorGameMs: 0, speed: 12 as const,
+  dayPhases: [{ id: 'phase.all', startMinute: 0, endMinute: 1440 }] };
+const environment: EnvironmentState = { cursorMs: 5, rng: initial, environment: {} };
 
 export const consumerProbe = {
   u,
@@ -63,4 +67,7 @@ export const consumerProbe = {
   completion,
   wall: clock.wallNowMs(),
   derived,
+  gameTime: worldTimeAt(world, environment.cursorMs),
+  dayBoundary: nextDayPhaseAt(world, environment.cursorMs),
+  regionKey: environmentKey('v0.3', 'r.a'),
 };

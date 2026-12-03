@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { drawU53, deriveStreamWords, fnv1a32, next32 } from '@idle-fishing/game-core/random';
 import { ratio } from '@idle-fishing/game-core/math';
 import { actionRateMicro, integrateWork, VirtualClock } from '@idle-fishing/game-core/time';
+import * as environment from '@idle-fishing/game-core/environment';
 
 let words = [1, 2, 3, 4];
 const seq = [];
@@ -42,5 +43,29 @@ const clock = new VirtualClock(10, 0);
 clock.advance(5);
 assert.equal(clock.wallNowMs(), 15);
 assert.equal(clock.monotonicNowMs(), 5);
+
+function verifyEnvironment(api) {
+  const cfg = {
+    version: { configVersion: 'cfg.dist' },
+    world: { anchorRealMs: 0, anchorGameMs: 0, speed: 12, dayPhases: [{ id: 'phase.all', startMinute: 0, endMinute: 1440 }] },
+    regions: { pond: { id: 'pond', weatherProfileId: 'weather.pond', eventIds: [] } },
+    weather: { 'weather.pond': { id: 'weather.pond', initial: { clear: 1 }, transitions: { clear: { clear: 1 } },
+      durationGameMs: { clear: { min: 12, max: 12 } } } },
+    events: {},
+  };
+  const initial = api.initializeEnvironment([cfg], rng, 8, 0);
+  const result = api.advanceEnvironment([cfg], initial, 8, 2, 2);
+  assert.equal(result.metrics.weatherChanges, 2);
+  assert.equal(result.reachedTarget, true);
+  assert.deepEqual(api.projectEnvironment(cfg, result.state.environment, 'pond', 2).snapshot,
+    { regionId: 'pond', gameMs: 24, dayPhaseId: 'phase.all', weatherId: 'clear', activeEvents: [] });
+  return result;
+}
+const environmentResult = verifyEnvironment(environment);
+if (process.argv.includes('--cocos-artifact')) {
+  const cocos = await import('../../../packages/game-core/dist/cocos/environment/index.mjs');
+  assert.deepEqual(verifyEnvironment(cocos), environmentResult);
+  console.log('BE-002 Cocos ESM artifact matches the Node package under Node');
+}
 
 console.log('BE-002 dist consumer OK');

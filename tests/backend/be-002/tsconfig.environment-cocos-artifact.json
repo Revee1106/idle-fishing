@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.cocos-consumer.json",
+  "include": ["environment-cocos-consumer.mts"]
+}
