@@ -1,0 +1,53 @@
+✔ the portable core-math report passes the frozen expectations (38.4262ms)
+✔ ratio error priority and the unquantizable faults are recorded exactly (17.5624ms)
+✔ curve signed zero and invalid inputs are covered independently (9.7648ms)
+✔ quantization, work and action-rate keep their frozen semantics (11.8209ms)
+✔ completion and integration keep both nulls, safe bounds and big Nat exactness (11.4629ms)
+✔ the four frozen schedules and their equal-split replays agree (16.9966ms)
+✔ core-math structure and result tampering is rejected (22.0321ms)
+✔ null, arrays and empty objects are rejected without throwing (10.8586ms)
+✔ the overall status maps to the contractual CLI exit codes (1.7379ms)
+✔ tampered data makes the CLI decision path (harness) fail (52.029ms)
+✔ the production RNG reproduces the 6 frozen RNG vectors bit-for-bit (11.8812ms)
+✔ the target report carries the 12 goldens executed by this runtime (3.0433ms)
+✔ the 12 goldens pass the exact comparison against the independent Python expectations (3.86ms)
+✔ both reports are structurally valid and the complete gate set passes on Node (8.5457ms)
+✔ an old v2 report without target golden evidence fails the complete hard gates (3.3381ms)
+✔ malformed golden evidence (null block) fails safely on either side (4.5684ms)
+✔ malformed golden evidence (non-array object block) fails safely on either side (3.409ms)
+✔ malformed golden evidence (null row) fails safely on either side (2.6596ms)
+✔ malformed golden evidence (non-object row) fails safely on either side (3.3777ms)
+✔ malformed golden evidence (wrong field type) fails safely on either side (2.4517ms)
+✔ incomplete, duplicated or substituted golden sets are blocked (3.433ms)
+✔ frozen golden inputs themselves must stay complete and consistent (2.4446ms)
+✔ tampering with Python golden expectation identity (id) fails (2.8261ms)
+✔ tampering with Python golden expectation identity (a) fails (2.192ms)
+✔ tampering with Python golden expectation identity (b) fails (2.4112ms)
+✔ tampering with Python golden expectation identity (n) fails (2.8923ms)
+✔ tampering with Python golden expectation identity (alphaBits) fails (3.4309ms)
+✔ tampering with Python golden expectation identity (uBits) fails (2.428ms)
+✔ tampering with Python golden expectation identity (j) fails (2.2216ms)
+✔ malformed baseline and candidate reports fail without throwing (7.3086ms)
+✔ illegal non-linear final results are rejected structurally (9.9755ms)
+✔ illegal non-linear relation (selectedIndex differs) fails on either or both sides (3.1451ms)
+✔ illegal non-linear relation (selectedWeight differs) fails on either or both sides (4.0664ms)
+✔ illegal non-linear relation (unsafe clampedIndex) fails on either or both sides (4.7658ms)
+✔ illegal non-linear relation (fractional clampedIndex) fails on either or both sides (3.635ms)
+✔ illegal non-linear relation (negative clampedIndex) fails on either or both sides (3.8246ms)
+✔ illegal non-linear relation (oversized clampedIndex) fails on either or both sides (3.3611ms)
+✔ illegal non-linear relation (weight differs from a + clampedIndex) fails on either or both sides (3.2422ms)
+✔ a non-linear final difference requires review instead of automatic pass (4.1655ms)
+✔ diagnostic-only differences do not fail or require review (2.7529ms)
+✔ the frozen alpha=1 exact result can differ from the legacy float diagnostics (3.3382ms)
+✔ tampering with an alpha=1 baseline result fails the baseline exact check (2.966ms)
+✔ BigInt-unavailable results fail the environment gate (3.1369ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 613.259
+
+Exit code: 0

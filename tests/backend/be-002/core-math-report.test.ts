@@ -271,14 +271,24 @@ test('tampered data makes the CLI decision path (harness) fail', () => {
 
   const tamperedBaseline = loadData();
   tamperedBaseline.baseline = clone(tamperedBaseline.baseline) as Record<string, unknown>;
-  const vector = tamperedBaseline.vectors.sampleVectors.find((entry) => entry.id === 'CR_SMP_002')!;
+  const vector = tamperedBaseline.vectors.sampleVectors.find((entry) => entry.id === 'CR_SMP_050')!;
   const baselineOutcomes = (tamperedBaseline.baseline as Record<string, unknown>).sampleOutcomes as Array<{
     id: string;
+    powBits: string;
+    scaledBits: string;
+    rawIndex: number;
+    clampedIndex: number;
+    weight: number;
     selectedIndex: number;
     selectedWeight: number;
   }>;
-  const baselineOutcome = baselineOutcomes.find((entry) => entry.id === 'CR_SMP_002')!;
-  baselineOutcome.selectedIndex += 1;
-  baselineOutcome.selectedWeight = vector.a + baselineOutcome.selectedIndex;
+  const baselineOutcome = baselineOutcomes.find((entry) => entry.id === vector.id)!;
+  baselineOutcome.powBits = '0x3fe64f765fd8ada8';
+  baselineOutcome.scaledBits = '0x43364f765fd8ada6';
+  baselineOutcome.rawIndex -= 1;
+  baselineOutcome.clampedIndex = baselineOutcome.rawIndex;
+  baselineOutcome.weight = vector.a + baselineOutcome.clampedIndex;
+  baselineOutcome.selectedIndex = baselineOutcome.clampedIndex;
+  baselineOutcome.selectedWeight = baselineOutcome.weight;
   assert.equal(runAcceptance(tamperedBaseline).overall, 'REVIEW_REQUIRED');
 });

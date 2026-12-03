@@ -357,8 +357,22 @@ export function validateReportShape(report: unknown, options: ReportShapeOptions
       if (item.selectedAlgorithm !== 'alpha1-bigint-exact' && item.selectedAlgorithm !== 'alpha1-bigint-unavailable') {
         issues.push(`sample ${id} alpha=1 must use the exact algorithm identifier`);
       }
-    } else if (item.selectedAlgorithm !== 'float-pow-clamped') {
-      issues.push(`sample ${id} non-alpha=1 must use the float-pow-clamped identifier`);
+    } else {
+      if (item.selectedAlgorithm !== 'float-pow-clamped') {
+        issues.push(`sample ${id} non-alpha=1 must use the float-pow-clamped identifier`);
+      }
+      if (!isSafeUnit(item.clampedIndex)) {
+        issues.push(`sample ${id} clampedIndex must be a safe integer`);
+      } else {
+        if (item.clampedIndex < 0 || item.clampedIndex > vector.n - 1) {
+          issues.push(`sample ${id} clampedIndex out of [0, n-1]`);
+        }
+        if (item.weight !== vector.a + item.clampedIndex) {
+          issues.push(`sample ${id} weight != a + clampedIndex`);
+        }
+      }
+      if (item.selectedIndex !== item.clampedIndex) issues.push(`sample ${id} selectedIndex != clampedIndex`);
+      if (item.selectedWeight !== item.weight) issues.push(`sample ${id} selectedWeight != weight`);
     }
   });
   for (const vector of options.pack.sampleVectors) {
@@ -501,6 +515,15 @@ export function checkGoldenVectors(
       return;
     }
     checked += 1;
+    if (expectation.a !== input.a || expectation.b !== input.b || expectation.n !== input.n) {
+      failures.push(`${input.id}: golden expectation a/b/n identity differs from the frozen input`);
+    }
+    if (expectation.alphaBits !== input.alphaBits || expectation.uBits !== input.uBits) {
+      failures.push(`${input.id}: golden expectation alphaBits/uBits identity differs from the frozen input`);
+    }
+    if (expectation.j !== input.j) {
+      failures.push(`${input.id}: golden expectation j identity differs from the frozen input`);
+    }
     if (outcome.a !== input.a || outcome.b !== input.b || outcome.n !== input.n) failures.push(`${input.id}: input identity`);
     if (outcome.alphaBits !== input.alphaBits || outcome.uBits !== input.uBits) failures.push(`${input.id}: bit identity`);
     if (outcome.j !== input.j) failures.push(`${input.id}: U53 identity`);
@@ -657,7 +680,16 @@ export function evaluateD05Gates(args: {
   const baselineAlpha1Exact = canCompare && base !== null
     ? checkAlpha1Exact(args.pack, base)
     : { valid: false, checked: 0, failures: ['baseline report is not structurally valid'] };
-  const goldens = checkGoldenVectors(args.goldens, args.goldenExpectations, cand?.goldenOutcomes);
+  const goldens: GoldenExactCheck = canCompare
+    ? checkGoldenVectors(args.goldens, args.goldenExpectations, cand.goldenOutcomes)
+    : {
+        valid: false,
+        checked: 0,
+        failures: [
+          ...baselineValidity.issues.map((issue) => `baseline report structure: ${issue}`),
+          ...candidateValidity.issues.map((issue) => `candidate report structure: ${issue}`),
+        ],
+      };
   const hardGatesPassed =
     baselineValidity.valid &&
     candidateValidity.valid &&

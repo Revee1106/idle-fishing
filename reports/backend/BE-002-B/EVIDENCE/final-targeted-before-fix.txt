@@ -1,0 +1,432 @@
+✔ the portable core-math report passes the frozen expectations (62.3504ms)
+✔ ratio error priority and the unquantizable faults are recorded exactly (15.5784ms)
+✔ curve signed zero and invalid inputs are covered independently (21.31ms)
+✔ quantization, work and action-rate keep their frozen semantics (14.4074ms)
+✔ completion and integration keep both nulls, safe bounds and big Nat exactness (12.7921ms)
+✔ the four frozen schedules and their equal-split replays agree (30.4942ms)
+✔ core-math structure and result tampering is rejected (30.4475ms)
+✔ null, arrays and empty objects are rejected without throwing (31.0776ms)
+✔ the overall status maps to the contractual CLI exit codes (0.7656ms)
+✔ tampered data makes the CLI decision path (harness) fail (93.6878ms)
+✔ the production RNG reproduces the 6 frozen RNG vectors bit-for-bit (33.4837ms)
+✔ the target report carries the 12 goldens executed by this runtime (8.5567ms)
+✔ the 12 goldens pass the exact comparison against the independent Python expectations (7.43ms)
+✔ both reports are structurally valid and the complete gate set passes on Node (11.2933ms)
+✖ an old v2 report without target golden evidence fails the complete hard gates (41.234ms)
+✖ malformed golden evidence (null block) fails safely on either side (9.9753ms)
+✖ malformed golden evidence (non-array object block) fails safely on either side (4.38ms)
+✖ malformed golden evidence (null row) fails safely on either side (2.7721ms)
+✖ malformed golden evidence (non-object row) fails safely on either side (4.0155ms)
+✖ malformed golden evidence (wrong field type) fails safely on either side (2.7409ms)
+✔ incomplete, duplicated or substituted golden sets are blocked (5.5766ms)
+✔ frozen golden inputs themselves must stay complete and consistent (4.3353ms)
+✔ tampering with Python golden expectation identity (id) fails (4.2287ms)
+✖ tampering with Python golden expectation identity (a) fails (3.7477ms)
+✖ tampering with Python golden expectation identity (b) fails (3.0403ms)
+✖ tampering with Python golden expectation identity (n) fails (3.4192ms)
+✖ tampering with Python golden expectation identity (alphaBits) fails (4.5533ms)
+✖ tampering with Python golden expectation identity (uBits) fails (3.6736ms)
+✖ tampering with Python golden expectation identity (j) fails (2.8864ms)
+✔ malformed baseline and candidate reports fail without throwing (34.5786ms)
+✔ illegal non-linear final results are rejected structurally (13.8415ms)
+✖ illegal non-linear relation (selectedIndex differs) fails on either or both sides (4.8671ms)
+✖ illegal non-linear relation (selectedWeight differs) fails on either or both sides (5.6916ms)
+✖ illegal non-linear relation (unsafe clampedIndex) fails on either or both sides (3.9983ms)
+✖ illegal non-linear relation (fractional clampedIndex) fails on either or both sides (26.2316ms)
+✖ illegal non-linear relation (negative clampedIndex) fails on either or both sides (3.8901ms)
+✖ illegal non-linear relation (oversized clampedIndex) fails on either or both sides (4.1291ms)
+✖ illegal non-linear relation (weight differs from a + clampedIndex) fails on either or both sides (4.2919ms)
+✔ a non-linear final difference requires review instead of automatic pass (4.3867ms)
+✔ diagnostic-only differences do not fail or require review (3.9688ms)
+✔ the frozen alpha=1 exact result can differ from the legacy float diagnostics (2.8459ms)
+✔ tampering with an alpha=1 baseline result fails the baseline exact check (5.3962ms)
+✔ BigInt-unavailable results fail the environment gate (10.1026ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 24
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1515.9634
+
+✖ failing tests:
+
+test at tests\backend\be-002\cross-runtime.test.ts:153:1
+✖ an old v2 report without target golden evidence fails the complete hard gates (41.234ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(gates.goldens.failures.some((failure) => /candidate.*golden/i.test(failure)))
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:166:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:178:3
+✖ malformed golden evidence (null block) fails safely on either side (9.9753ms)
+  TypeError: Cannot read properties of null (reading 'length')
+      at checkGoldenVectors (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime/compare.ts:481:22)
+      at evaluateD05Gates (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime/compare.ts:660:19)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:183:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests\backend\be-002\cross-runtime.test.ts:178:3
+✖ malformed golden evidence (non-array object block) fails safely on either side (4.38ms)
+  TypeError: targetOutcomes is not iterable
+      at checkGoldenVectors (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime/compare.ts:485:25)
+      at evaluateD05Gates (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime/compare.ts:660:19)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:183:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests\backend\be-002\cross-runtime.test.ts:178:3
+✖ malformed golden evidence (null row) fails safely on either side (2.7721ms)
+  TypeError: Cannot read properties of null (reading 'id')
+      at checkGoldenVectors (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime/compare.ts:486:26)
+      at evaluateD05Gates (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime/compare.ts:660:19)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:183:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests\backend\be-002\cross-runtime.test.ts:178:3
+✖ malformed golden evidence (non-object row) fails safely on either side (4.0155ms)
+  AssertionError [ERR_ASSERTION]: candidate
+
+  11 !== 0
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:187:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 11,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:178:3
+✖ malformed golden evidence (wrong field type) fails safely on either side (2.7409ms)
+  AssertionError [ERR_ASSERTION]: candidate
+
+  12 !== 0
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:187:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:255:3
+✖ tampering with Python golden expectation identity (a) fails (3.7477ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:262:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:255:3
+✖ tampering with Python golden expectation identity (b) fails (3.0403ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:262:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:255:3
+✖ tampering with Python golden expectation identity (n) fails (3.4192ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:262:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:255:3
+✖ tampering with Python golden expectation identity (alphaBits) fails (4.5533ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:262:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:255:3
+✖ tampering with Python golden expectation identity (uBits) fails (3.6736ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:262:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:255:3
+✖ tampering with Python golden expectation identity (j) fails (2.8864ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:262:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (selectedIndex differs) fails on either or both sides (4.8671ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'REVIEW_REQUIRED'
+  - 'FAIL'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:335:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REVIEW_REQUIRED',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (selectedWeight differs) fails on either or both sides (5.6916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'PASS' !== 'FAIL'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:335:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (unsafe clampedIndex) fails on either or both sides (3.9983ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'PASS' !== 'FAIL'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:335:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (fractional clampedIndex) fails on either or both sides (26.2316ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'PASS' !== 'FAIL'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:335:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (negative clampedIndex) fails on either or both sides (3.8901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'PASS' !== 'FAIL'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:335:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (oversized clampedIndex) fails on either or both sides (4.1291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'PASS' !== 'FAIL'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:335:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASS',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\cross-runtime.test.ts:329:3
+✖ illegal non-linear relation (weight differs from a + clampedIndex) fails on either or both sides (4.2919ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /weight != a \+ clampedIndex/. Input:
+
+  'sample CR_SMP_002 selectedWeight != a + selectedIndex'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/cross-runtime.test.ts:336:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sample CR_SMP_002 selectedWeight != a + selectedIndex',
+    expected: /weight != a \+ clampedIndex/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+Exit code: 1

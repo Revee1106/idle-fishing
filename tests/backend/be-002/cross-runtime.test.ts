@@ -162,7 +162,34 @@ test('an old v2 report without target golden evidence fails the complete hard ga
   assert.equal(gates.hardGatesPassed, false);
   assert.equal(gates.overallStatus, 'FAIL');
   assert.equal(gates.goldens.valid, false);
+  assert.equal(gates.goldens.checked, 0);
+  assert.ok(gates.goldens.failures.some((failure) => /candidate.*golden/i.test(failure)));
 });
+
+const malformedGoldens = [
+  { name: 'null block', replace: () => null, issue: /missing goldenOutcomes/ },
+  { name: 'non-array object block', replace: () => ({}), issue: /missing goldenOutcomes/ },
+  { name: 'null row', replace: (rows: CrossRuntimeGoldenOutcome[]) => [null, ...rows.slice(1)], issue: /golden\[0\] not an object/ },
+  { name: 'non-object row', replace: (rows: CrossRuntimeGoldenOutcome[]) => [42, ...rows.slice(1)], issue: /golden\[0\] not an object/ },
+  { name: 'wrong field type', replace: (rows: CrossRuntimeGoldenOutcome[]) => [{ ...rows[0], selectedIndex: '0' }, ...rows.slice(1)], issue: /golden G01 selectedIndex must be a safe integer/ },
+];
+
+for (const { name, replace, issue } of malformedGoldens) {
+  test(`malformed golden evidence (${name}) fails safely on either side`, () => {
+    const report = runTarget();
+    const invalid = { ...report, goldenOutcomes: replace(report.goldenOutcomes!) };
+    for (const side of ['candidate', 'baseline'] as const) {
+      const args = side === 'candidate' ? argsFor(invalid) : argsFor(report, invalid);
+      const gates = evaluateD05Gates(args);
+      assert.equal(gates.overallStatus, 'FAIL', side);
+      assert.equal(gates.hardGatesPassed, false, side);
+      assert.equal(gates.goldens.valid, false, side);
+      assert.equal(gates.goldens.checked, 0, side);
+      assert.ok(gates.goldens.failures.some((failure) => failure.includes(side) && issue.test(failure)),
+        gates.goldens.failures.join('; '));
+    }
+  });
+}
 
 // ---------------------------------------------------------------------------
 // R1-02: golden-set completeness false-pass paths
@@ -214,6 +241,30 @@ test('frozen golden inputs themselves must stay complete and consistent', () => 
   assert.equal(checkGoldenVectors(duplicateInputs, goldensExact.results, report.goldenOutcomes).valid, false, 'duplicate input');
 });
 
+const tamperedGoldenIdentity = {
+  id: 'GXX',
+  a: -1,
+  b: -1,
+  n: -1,
+  alphaBits: '0x3ff0000000000001',
+  uBits: '0x3feffffffffffffe',
+  j: -1,
+};
+
+for (const [field, value] of Object.entries(tamperedGoldenIdentity)) {
+  test(`tampering with Python golden expectation identity (${field}) fails`, () => {
+    const report = runTarget();
+    const expectations = clone(goldensExact.results);
+    expectations[0] = { ...expectations[0]!, [field]: value };
+    const gates = evaluateD05Gates({ ...argsFor(report), goldenExpectations: expectations });
+    assert.equal(gates.baselineValid, true);
+    assert.equal(gates.schemaValid, true);
+    assert.equal(gates.goldens.valid, false);
+    assert.match(gates.goldens.failures.join('; '), field === 'id' ? /expectation IDs\/order/ : /G01.*expectation.*identity/);
+    assert.equal(gates.overallStatus, 'FAIL');
+  });
+}
+
 // ---------------------------------------------------------------------------
 // R1-03: integrated status and malformed-report handling
 // ---------------------------------------------------------------------------
@@ -264,14 +315,51 @@ test('illegal non-linear final results are rejected structurally', () => {
   }
 });
 
+const invalidNonLinearRelations = [
+  { name: 'selectedIndex differs', changes: { selectedIndex: 1, selectedWeight: 162 }, issue: /selectedIndex != clampedIndex/ },
+  { name: 'selectedWeight differs', changes: { weight: 162 }, issue: /selectedWeight != weight/ },
+  { name: 'unsafe clampedIndex', changes: { clampedIndex: 2 ** 53 }, issue: /clampedIndex must be a safe integer/ },
+  { name: 'fractional clampedIndex', changes: { clampedIndex: 0.5 }, issue: /clampedIndex must be a safe integer/ },
+  { name: 'negative clampedIndex', changes: { clampedIndex: -1 }, issue: /clampedIndex out of/ },
+  { name: 'oversized clampedIndex', changes: { clampedIndex: 999 }, issue: /clampedIndex out of/ },
+  { name: 'weight differs from a + clampedIndex', changes: { weight: 162, selectedWeight: 162 }, issue: /weight != a \+ clampedIndex/ },
+];
+
+for (const { name, changes, issue } of invalidNonLinearRelations) {
+  test(`illegal non-linear relation (${name}) fails on either or both sides`, () => {
+    const report = runTarget();
+    const invalid = clone(report);
+    Object.assign(invalid.sampleOutcomes.find((entry) => entry.id === 'CR_SMP_002')!, changes);
+
+    const candidateInvalid = evaluateD05Gates(argsFor(invalid));
+    assert.equal(candidateInvalid.overallStatus, 'FAIL');
+    assert.match(candidateInvalid.candidateIssues.join('; '), issue);
+
+    const baselineInvalid = evaluateD05Gates(argsFor(report, invalid));
+    assert.equal(baselineInvalid.overallStatus, 'FAIL');
+    assert.match(baselineInvalid.baselineIssues.join('; '), issue);
+
+    const bothInvalid = evaluateD05Gates(argsFor(invalid, invalid));
+    assert.equal(bothInvalid.overallStatus, 'FAIL');
+    assert.match(bothInvalid.candidateIssues.join('; '), issue);
+    assert.match(bothInvalid.baselineIssues.join('; '), issue);
+  });
+}
+
 test('a non-linear final difference requires review instead of automatic pass', () => {
   const report = runTarget();
-  const nonLinearId = 'CR_SMP_002';
+  const nonLinearId = 'CR_SMP_050';
   const vector = vectors.sampleVectors.find((entry) => entry.id === nonLinearId)!;
   const alteredBaseline = clone(baseline);
   const outcome = alteredBaseline.sampleOutcomes.find((entry) => entry.id === nonLinearId)!;
-  outcome.selectedIndex += 1;
-  outcome.selectedWeight = vector.a + outcome.selectedIndex;
+  // One ULP below the frozen pow gives the adjacent bucket for this vector.
+  outcome.powBits = '0x3fe64f765fd8ada8';
+  outcome.scaledBits = '0x43364f765fd8ada6';
+  outcome.rawIndex -= 1;
+  outcome.clampedIndex = outcome.rawIndex;
+  outcome.weight = vector.a + outcome.clampedIndex;
+  outcome.selectedIndex = outcome.clampedIndex;
+  outcome.selectedWeight = outcome.weight;
   assert.deepEqual(baselineShape(alteredBaseline).issues, [], 'the altered baseline stays structurally valid');
   const gates = evaluateD05Gates(argsFor(report, alteredBaseline));
   assert.equal(gates.hardGatesPassed, true, gates.candidateIssues.concat(gates.baselineIssues).join('; '));
@@ -286,11 +374,26 @@ test('diagnostic-only differences do not fail or require review', () => {
   const alteredBaseline = clone(baseline);
   const outcome = alteredBaseline.sampleOutcomes.find((entry) => entry.id === nonLinearId)!;
   outcome.powBits = '0x0000000000000001';
-  outcome.scaledBits = '0x0000000000000001';
+  outcome.scaledBits = '0x000000000000000b';
   const gates = evaluateD05Gates(argsFor(report, alteredBaseline));
   assert.equal(gates.hardGatesPassed, true);
   assert.deepEqual(gates.diagnosticDifferences.powBitDiffs.map((diff) => diff.id), [nonLinearId]);
   assert.equal(gates.sampleSelectedExactMatch, true);
+  assert.equal(gates.overallStatus, 'PASS');
+});
+
+test('the frozen alpha=1 exact result can differ from the legacy float diagnostics', () => {
+  const report = runTarget();
+  for (const side of [baseline, report]) {
+    const outcome = side.sampleOutcomes.find((entry) => entry.id === 'CR_SMP_048')!;
+    assert.equal(outcome.selectedAlgorithm, 'alpha1-bigint-exact');
+    assert.equal(outcome.selectedIndex, 4503599627370496);
+    assert.equal(outcome.clampedIndex, 4503599627370497);
+    assert.notEqual(outcome.selectedWeight, outcome.weight);
+  }
+  const gates = evaluateD05Gates(argsFor(report));
+  assert.equal(gates.baselineAlpha1Exact.valid, true);
+  assert.equal(gates.alpha1Exact.valid, true);
   assert.equal(gates.overallStatus, 'PASS');
 });
 
