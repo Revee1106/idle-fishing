@@ -1,0 +1,6 @@
+{
+  "extends": "../be-002/tsconfig.node-consumer.json",
+  "include": [
+    "node-consumer.mts"
+  ]
+}

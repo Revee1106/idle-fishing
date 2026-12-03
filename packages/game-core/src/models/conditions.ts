@@ -1,4 +1,4 @@
-import type { Cmp, Condition, ConfigSnapshot, DeepReadonly, GameState, Id, Selection, StatKey } from '@idle-fishing/contracts';
+import type { CastSnapshot, Cmp, Condition, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot, GameState, Id, Selection, StatKey } from '@idle-fishing/contracts';
 import { isNat, natToBigInt } from '../math/nat.ts';
 import { configFault, own, requiredDef } from './invariants.ts';
 
@@ -204,4 +204,42 @@ export function potentiallyEligible(condition: Node, selection: Selection, confi
     }
   });
   return verdict !== false;
+}
+
+/** POPULATION uses the cast for LEVEL and selection, with other facts read at evaluation time. */
+export function evaluatePopulationCondition(
+  condition: Node, cast: CastSnapshot, environment: EnvironmentSnapshot, state: PersistentFacts, config: ConfigSnapshot,
+): boolean {
+  return evaluateTree(condition, (node) => {
+    switch (node.type) {
+      case 'LEVEL':
+        return contextNat(cast?.level, 'cast level') >= contextNat(node.min, 'LEVEL minimum');
+      case 'CURRENT_REGION':
+        return matchesContext(config.regions, node.id, cast?.selection?.regionId, 'region');
+      case 'CURRENT_POSITION':
+        return matchesContext(config.positions, node.id, cast?.selection?.positionId, 'position');
+      case 'CURRENT_BAIT':
+        return matchesContext(config.baits, node.id, cast?.selection?.baitId, 'bait');
+      case 'CURRENT_ROD':
+        return matchesContext(config.rods, node.id, cast?.selection?.rodId, 'rod');
+      case 'DAY_PHASE':
+        if (!config.world.dayPhases.some(({ id }) => id === node.id)) throw configFault(`missing day phase: ${node.id}`);
+        if (!environment?.dayPhaseId) throw configFault('missing condition context: day phase');
+        return node.id === environment.dayPhaseId;
+      case 'WEATHER':
+        if (!Object.values(config.weather).some((profile) => own(profile.durationGameMs, node.id))) {
+          throw configFault(`missing weather: ${node.id}`);
+        }
+        if (!environment?.weatherId) throw configFault('missing condition context: weather');
+        return node.id === environment.weatherId;
+      default:
+        return runtimeFact(persistentLeaf(node, config), state);
+    }
+  }) === true;
+}
+
+function matchesContext<T>(dict: Readonly<Record<Id, T>>, expected: Id, actual: Id | undefined, field: string): boolean {
+  requiredDef(dict, expected, field);
+  if (actual === undefined) throw configFault(`missing condition context: ${field}`);
+  return actual === expected;
 }

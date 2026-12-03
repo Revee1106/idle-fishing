@@ -1,0 +1,94 @@
+✖ M04-01 selects B at the cumulative boundary and leaves base-weighted activity unchanged (55.6307ms)
+✖ M04-02 explicit regional bait zero takes precedence; M04-03 zero grades yield an empty pool (24.893ms)
+✖ released DAY profile that forbids normal is rejected by the runtime guard (17.3127ms)
+✖ M05-01 first and last U53 coordinates flow through individual (11.8352ms)
+✖ M06-01/M06-02/M06-05 distinguish physical, operational and theoretical outcomes (12.566ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 566.0686
+
+✖ failing tests:
+
+test at tests\backend\be-004\models.test.ts:10:1
+✖ M04-01 selects B at the cumulative boundary and leaves base-weighted activity unchanged (55.6307ms)
+  TypeError: distribution is not a function
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:16:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests\backend\be-004\models.test.ts:24:1
+✖ M04-02 explicit regional bait zero takes precedence; M04-03 zero grades yield an empty pool (24.893ms)
+  TypeError: distribution is not a function
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:29:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\backend\be-004\models.test.ts:37:1
+✖ released DAY profile that forbids normal is rejected by the runtime guard (17.3127ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    Comparison {
+  +   name: 'TypeError'
+  -   code: 'CONFIG_INVALID',
+  -   name: 'CoreFault'
+    }
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:43:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: distribution is not a function
+        at file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:43:23
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:43:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1397:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+        at Test.postRun (node:internal/test_runner/test:1537:19)
+        at Test.run (node:internal/test_runner/test:1462:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),
+    expected: { name: 'CoreFault', code: 'CONFIG_INVALID' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\models.test.ts:46:1
+✖ M05-01 first and last U53 coordinates flow through individual (11.8352ms)
+  TypeError: distribution is not a function
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:50:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at tests\backend\be-004\models.test.ts:61:1
+✖ M06-01/M06-02/M06-05 distinguish physical, operational and theoretical outcomes (12.566ms)
+  TypeError: distribution is not a function
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/models.test.ts:69:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+ExitCode=1

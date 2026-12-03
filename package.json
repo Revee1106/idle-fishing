@@ -33,6 +33,9 @@
     "test:be003": "node --test \"tests/backend/be-003/**/*.test.ts\"",
     "typecheck:be003:consumers": "tsc -p tests/backend/be-003/tsconfig.node-consumer.json && tsc -p tests/backend/be-003/tsconfig.cocos-consumer.json",
     "verify:be003": "npm run build:contracts && npm run build:cocos && npm run typecheck && npm run test:be003 && npm run typecheck:be003:consumers && node tests/backend/be-003/dist-consumer.mjs",
+    "test:be004": "node --test \"tests/backend/be-004/**/*.test.ts\"",
+    "typecheck:be004:consumers": "tsc -p tests/backend/be-004/tsconfig.node-consumer.json && tsc -p tests/backend/be-004/tsconfig.cocos-consumer.json",
+    "verify:be004": "npm run build:contracts && npm run build:cocos && npm run typecheck && npm run test:be004 && npm run typecheck:be004:consumers && node tests/backend/be-004/dist-consumer.mjs && node tests/backend/be-004/build-portable.mjs",
     "verify": "npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test"
   },
   "devDependencies": {
