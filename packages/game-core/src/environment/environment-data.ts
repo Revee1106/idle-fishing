@@ -1,8 +1,8 @@
-import type { ConfigSnapshot, DeepReadonly, EventDef, Id, RegionEnvironment, RngState } from '@idle-fishing/contracts';
+import type { ConfigSnapshot, DeepReadonly, Dict, EventDef, Id, Ms, RegionEnvironment, RngState } from '@idle-fishing/contracts';
 import { CoreFault, invalidArgument } from '../faults.ts';
 import { assertValidWords, PRNG_ALGORITHM } from '../random/xoshiro.ts';
 import { assertStreamKey, environmentStreamName, isContentId } from '../random/streams.ts';
-import { configFault } from './world-time.ts';
+import { configFault, durationInRealMs, isMs } from './world-time.ts';
 
 export type EnvironmentEvent = DeepReadonly<Extract<EventDef, { category: 'ENVIRONMENT' }>>;
 export type SavedRng = DeepReadonly<RngState>;
@@ -57,14 +57,50 @@ export function regionRules(config: ConfigSnapshot, regionId: Id) {
     seen.add(id);
     const event = own(config.events, id);
     if (!event || event.id !== id) throw configFault(`missing event ${id} for ${regionId}`);
-    if (event.category !== 'ENVIRONMENT') continue;
-    if (event.regionId !== regionId || !isContentId(event.stackGroup)) {
+    if (event.category !== 'ENVIRONMENT' || event.regionId !== regionId || !isContentId(event.stackGroup)) {
       throw configFault(`invalid environment event scope or stack group: ${id}`);
     }
     events.set(id, event);
   }
-  const version = config.version.configVersion;
-  return { regionId, profile, events, key: environmentKey(version, regionId), stream: environmentStreamName(version, regionId) };
+  const configVersion = config.version.configVersion;
+  return {
+    regionId, configVersion, profile, events,
+    key: environmentKey(configVersion, regionId), stream: environmentStreamName(configVersion, regionId),
+  };
+}
+
+/** Validate the region as of a cursor after its entire same-time group has been processed. */
+export function readSavedRegion(
+  environment: Readonly<Dict<SavedRegion>>, rules: ReturnType<typeof regionRules>, at: Ms,
+): SavedRegion {
+  if (!isRecord(environment)) throw invalidSavedState('invalid environment dictionary');
+  const input = own(environment, rules.key);
+  if (!isRecord(input) || input.regionId !== rules.regionId || input.configVersion !== rules.configVersion ||
+      !isContentId(input.weatherId) || !own(rules.profile.durationGameMs, input.weatherId) ||
+      !isMs(input.nextWeatherAt) || input.nextWeatherAt <= at ||
+      !Array.isArray(input.active) || !isRecord(input.nextChecks)) {
+    throw invalidSavedState(`invalid saved environment region: ${rules.key}`);
+  }
+  const maxWeatherDuration = durationInRealMs(rules.profile.durationGameMs[input.weatherId].max);
+  if (input.nextWeatherAt - at > maxWeatherDuration) throw invalidSavedState('saved weather boundary exceeds its maximum duration');
+  if (Object.keys(input.nextChecks).length !== rules.events.size) throw invalidSavedState('saved event check set differs from config');
+  for (const [id, event] of rules.events) {
+    const next = own(input.nextChecks, id);
+    if (!isMs(next) || next <= at || next - at > durationInRealMs(event.checkEveryGameMs)) {
+      throw invalidSavedState(`invalid next check for ${id}`);
+    }
+  }
+  const groups = new Set<Id>();
+  for (const entry of input.active) {
+    const event = entry && rules.events.get(entry.eventId);
+    if (!event || groups.has(event.stackGroup) || !isMs(entry.startAt) || entry.startAt > at ||
+        !isMs(entry.endAt) || entry.endAt <= at ||
+        entry.endAt - entry.startAt !== durationInRealMs(event.durationGameMs)) {
+      throw invalidSavedState(`invalid active environment event: ${rules.key}`);
+    }
+    groups.add(event.stackGroup);
+  }
+  return input;
 }
 
 export function invalidSavedState(message: string): CoreFault {

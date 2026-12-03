@@ -57,7 +57,7 @@ function verifyEnvironment(api) {
   const result = api.advanceEnvironment([cfg], initial, 8, 2, 2);
   assert.equal(result.metrics.weatherChanges, 2);
   assert.equal(result.reachedTarget, true);
-  assert.deepEqual(api.projectEnvironment(cfg, result.state.environment, 'pond', 2).snapshot,
+  assert.deepEqual(api.projectEnvironment(cfg, result.state, 'pond').snapshot,
     { regionId: 'pond', gameMs: 24, dayPhaseId: 'phase.all', weatherId: 'clear', activeEvents: [] });
   return result;
 }

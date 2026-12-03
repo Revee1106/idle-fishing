@@ -5,7 +5,7 @@ import { randomApi } from '../random/random-api.ts';
 import { isContentId } from '../random/streams.ts';
 import { compileEnvironmentCondition, environmentReferences } from './condition.ts';
 import {
-  cloneEnvironmentRng, compareIds, invalidSavedState, isRecord, own, regionRules, type SavedRng,
+  cloneEnvironmentRng, compareIds, invalidSavedState, isRecord, own, readSavedRegion, regionRules, type SavedRegion, type SavedRng,
 } from './environment-data.ts';
 import { drawWeather, validateWeather } from './weather.ts';
 import {
@@ -81,36 +81,11 @@ function prepare(configs: readonly ConfigSnapshot[], from: Ms, to: Ms) {
 
 type Rules = ReturnType<typeof prepare>['regions'][number];
 
-function cloneRegion(input: DeepReadonly<RegionEnvironment>, rules: Rules, at: Ms): RegionEnvironment {
-  if (!isRecord(input) || input.regionId !== rules.regionId || input.configVersion !== rules.version ||
-      !isContentId(input.weatherId) || !own(rules.profile.durationGameMs, input.weatherId) ||
-      !isMs(input.nextWeatherAt) || input.nextWeatherAt <= at ||
-      !Array.isArray(input.active) || !isRecord(input.nextChecks)) {
-    throw invalidSavedState(`invalid saved environment region: ${rules.key}`);
-  }
-  const maxWeatherDuration = durationInRealMs(rules.profile.durationGameMs[input.weatherId].max);
-  if (input.nextWeatherAt - at > maxWeatherDuration) throw invalidSavedState('saved weather boundary exceeds its maximum duration');
-  const nextChecks: Dict<Ms> = {};
-  if (Object.keys(input.nextChecks).length !== rules.checks.length) throw invalidSavedState('saved event check set differs from config');
-  for (const { event, period } of rules.checks) {
-    const next = own(input.nextChecks, event.id);
-    if (!isMs(next) || next <= at || next - at > period) throw invalidSavedState(`invalid next check for ${event.id}`);
-    nextChecks[event.id] = next;
-  }
-  const groups = new Set<Id>();
-  const active: RegionEnvironment['active'] = [];
-  for (const entry of input.active) {
-    const event = entry && rules.events.get(entry.eventId);
-    if (!event || groups.has(event.stackGroup) || !isMs(entry.startAt) || entry.startAt > at ||
-        !isMs(entry.endAt) || entry.endAt <= at ||
-        entry.endAt - entry.startAt !== durationInRealMs(event.durationGameMs)) {
-      throw invalidSavedState(`invalid active environment event: ${rules.key}`);
-    }
-    groups.add(event.stackGroup);
-    active.push({ eventId: entry.eventId, startAt: entry.startAt, endAt: entry.endAt });
-  }
+function cloneRegion(input: SavedRegion, rules: Rules): RegionEnvironment {
+  const active = input.active.map(({ eventId, startAt, endAt }) => ({ eventId, startAt, endAt }));
   active.sort((a, b) => compareIds(a.eventId, b.eventId));
-  return { regionId: rules.regionId, configVersion: rules.version, weatherId: input.weatherId,
+  const nextChecks = Object.fromEntries(rules.checks.map(({ event }) => [event.id, input.nextChecks[event.id]]));
+  return { regionId: input.regionId, configVersion: input.configVersion, weatherId: input.weatherId,
     nextWeatherAt: input.nextWeatherAt, active, nextChecks };
 }
 
@@ -158,9 +133,8 @@ export function advanceEnvironment(
   if (Object.keys(input.environment).length !== regions.length) throw invalidSavedState('saved environment region set differs from config');
   const environment: EnvironmentState['environment'] = {};
   for (const rules of regions) {
-    const saved = own(input.environment, rules.key);
-    if (!saved || !own(rng.streams, rules.stream)) throw invalidSavedState(`missing environment region or RNG stream: ${rules.key}`);
-    environment[rules.key] = cloneRegion(saved, rules, cursor);
+    if (!own(rng.streams, rules.stream)) throw invalidSavedState(`missing environment RNG stream: ${rules.key}`);
+    environment[rules.key] = cloneRegion(readSavedRegion(input.environment, rules, cursor), rules);
   }
   const metrics: EnvironmentMetrics = { dayPhaseBoundaries: 0, weatherChanges: 0, eventChecks: 0, eventStarts: 0, eventExpirations: 0 };
   const phases = Array.from(versions, ([version, { world }]) => ({ version, world, next: phaseBoundary(world, cursor),

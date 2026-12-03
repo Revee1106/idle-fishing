@@ -1,0 +1,91 @@
+> node --test tests/backend/be-001/environment-release-r1.test.ts tests/backend/be-002/environment-projection-r1.test.ts tests/backend/be-002/environment-release-lifecycle-r1.test.ts tests/backend/be-002/environment.test.ts
+✔ C-R1-01 RELEASE rejects repeated day phase IDs at the duplicate id field (196.837ms)
+ℹ duplicate phases: RELEASE=REJECTED; initialization=CONFIG_INVALID
+▶ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (34.3696ms)
+  ℹ ACTIVITY: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (19.738ms)
+  ✔ missing positionId (27.4919ms)
+  ✔ missing speciesId (16.6346ms)
+  ✔ position in another region (16.7602ms)
+✔ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference (143.1376ms)
+▶ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (18.7911ms)
+  ℹ SPECIES_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (11.1094ms)
+  ✔ missing positionId (11.5628ms)
+  ✔ missing speciesId (13.4639ms)
+  ✔ position in another region (13.7994ms)
+✔ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (90.2104ms)
+▶ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (16.7607ms)
+  ℹ GRADE_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (15.4203ms)
+  ✔ missing positionId (14.7945ms)
+  ✔ missing speciesId (18.2544ms)
+  ✔ position in another region (9.73ms)
+✔ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (92.2208ms)
+▶ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (14.53ms)
+  ℹ COLOR_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (15.508ms)
+  ✔ missing positionId (17.0279ms)
+  ✔ missing speciesId (13.2147ms)
+  ✔ position in another region (12.4036ms)
+✔ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (85.407ms)
+▶ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (12.2894ms)
+  ℹ PROHIBIT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (14.6874ms)
+  ✔ missing positionId (13.4895ms)
+  ✔ missing speciesId (15.7033ms)
+  ✔ position in another region (10.4269ms)
+✔ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference (81.1394ms)
+▶ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations
+  ✔ unmounted environment event (11.2535ms)
+  ℹ unmounted event: RELEASE=REJECTED
+  ✔ wrong region (11.5211ms)
+  ✔ duplicate ID (6.1619ms)
+  ✔ personal event in environment list (10.5442ms)
+✔ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations (49.5549ms)
+▶ C-R1-04 refuses a projection when an event check or weather change is due
+  ✔ unprocessed event check at t=1 (7.0298ms)
+  ℹ cursor=0, nextCheck=1, nextWeather=10, requested t=1: rejected
+  ✔ unprocessed weather boundary (5.2098ms)
+✔ C-R1-04 refuses a projection when an event check or weather change is due (26.1812ms)
+▶ C-R1-04 rejects damaged candidate identities, checks and active events without mutation
+  ✔ weather due (3.6146ms)
+  ✔ check due (2.1263ms)
+  ✔ check missing (2.0515ms)
+  ✔ check with wrong ID (2.1248ms)
+  ✔ check beyond fixed period (1.7803ms)
+  ✔ wrong region (1.7511ms)
+  ✔ wrong version (2.0716ms)
+  ✔ future active (1.6018ms)
+  ✔ expired active (6.6963ms)
+  ✔ invalid active duration (9.6331ms)
+  ✔ unknown active (1.9726ms)
+  ✔ two active events in one group (1.9674ms)
+✔ C-R1-04 rejects damaged candidate identities, checks and active events without mutation (54.2265ms)
+✔ C-R1-05 a validated RELEASE snapshot drives weather, event and temporary population lifecycle through restore (159.1133ms)
+ℹ RELEASE accepted configHash=d61063b6a1928ed7c6633164db44884c9d2f2083c601f6fd07247c81b2b8dc5a; at+3 rain/phase.night starts 2 events; at+5 expires both; complete RNG equals 6 official draws
+✔ C1 world time uses exact signed anchor arithmetic and half-open daily phases (13.7456ms)
+✔ C2 weather initializes hidden regions, executes every switch and preserves draw counts across same-weather draws (13.3745ms)
+✔ C2 positive weights use stable ID order and an extreme integer duration stays representable (5.593ms)
+✔ C3 resolves only environment predicates and rejects missing contexts, references, and over-budget trees (9.6033ms)
+✔ C4 ties remove expired events before weather and check in ID order against the new weather and day phase (5.8106ms)
+✔ C5 projection keeps raw modifiers, zero and prohibit and detaches temporary personal eligibility (3.7476ms)
+✔ C6/C7 complete candidate and RNG agree across time slices, node budgets, exact boundaries and JSON recovery (220.2586ms)
+✔ invalid inputs and failed candidates leave state, RNG and configuration intact (6.2561ms)
+✔ separate out-of-range weather, event check and expiry calculations fail atomically (5.9138ms)
+✔ RELEASE fixtures wire directly into the environment entry and reject invalid CFG06 durations at ingress (129.8158ms)
+✔ restored state cannot lose expected streams or schedule keys, and time cannot move backwards (4.8022ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1634.7062
+Exit code: 0

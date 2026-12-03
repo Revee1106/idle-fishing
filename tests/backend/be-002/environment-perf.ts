@@ -56,7 +56,7 @@ function runSliced() {
 }
 
 const views = (state: EnvironmentState) =>
-  regionIds.map((id) => projectEnvironment(config, state.environment, id, state.cursorMs));
+  regionIds.map((id) => projectEnvironment(config, state, id));
 const warmups = 2;
 const samples = 5;
 const durations = [];

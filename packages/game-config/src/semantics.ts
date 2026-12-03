@@ -574,6 +574,7 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
     }
   }
 
+  const mountedEnvironmentEvents = new Set<string>();
   for (const [key, region] of Object.entries(config.regions)) {
     requireRef(issues, config.weather, region.weatherProfileId, `${P.regions(key)}/weatherProfileId`, 'weather profile');
     for (let index = 0; index < region.eventIds.length; index += 1) {
@@ -583,6 +584,8 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
         issues.push(makeIssue(`${P.regions(key)}/eventIds/${index}`, 'REF_MISSING', `event ${JSON.stringify(eventId)} does not exist`));
       } else if (event.category !== 'ENVIRONMENT' || event.regionId !== key) {
         issues.push(makeIssue(`${P.regions(key)}/eventIds/${index}`, 'CFG01_EVENT_SCOPE', 'region event must be an ENVIRONMENT event for this region'));
+      } else {
+        mountedEnvironmentEvents.add(eventId);
       }
     }
   }
@@ -634,15 +637,31 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
     const eventPath = P.events(key);
     if (event.category === 'ENVIRONMENT') {
       requireRef(issues, config.regions, event.regionId, `${eventPath}/regionId`, 'region');
+      if (hasOwn(config.regions, event.regionId) && !mountedEnvironmentEvents.has(key)) {
+        issues.push(makeIssue(`${eventPath}/regionId`, 'CFG01_EVENT_SCOPE', 'environment event must be listed in its region eventIds'));
+      }
       event.modifiers.forEach((modifier, index) => {
         const modifierPath = `${eventPath}/modifiers/${index}`;
-        if (modifier.channel !== 'TEMP_POPULATION') return;
-        const population = modifier.population;
-        const populationPath = `${modifierPath}/population`;
         requireRef(issues, config.regions, modifier.regionId, pointer(modifierPath, 'regionId'), 'region');
         if (modifier.regionId !== event.regionId) {
-          issues.push(makeIssue(pointer(modifierPath, 'regionId'), 'CFG01_EVENT_SCOPE', 'temporary population region must match the event region'));
+          issues.push(makeIssue(pointer(modifierPath, 'regionId'), 'CFG01_EVENT_SCOPE', 'modifier region must match the event region'));
         }
+        if (modifier.channel !== 'TEMP_POPULATION') {
+          if (modifier.positionId !== undefined) {
+            const path = pointer(modifierPath, 'positionId');
+            requireRef(issues, config.positions, modifier.positionId, path, 'position');
+            const position = config.positions[modifier.positionId];
+            if (position !== undefined && position.regionId !== modifier.regionId) {
+              issues.push(makeIssue(path, 'CFG01_EVENT_SCOPE', 'modifier position must belong to the modifier region'));
+            }
+          }
+          if (modifier.speciesId !== undefined) {
+            requireRef(issues, config.species, modifier.speciesId, pointer(modifierPath, 'speciesId'), 'species');
+          }
+          return;
+        }
+        const population = modifier.population;
+        const populationPath = `${modifierPath}/population`;
         requireRef(issues, config.positions, population.positionId, `${populationPath}/positionId`, 'position');
         const position = config.positions[population.positionId];
         if (position !== undefined && position.regionId !== modifier.regionId) {
@@ -1477,7 +1496,12 @@ function checkCfg06(config: GameConfig, issues: ConfigIssue[]): void {
   if (phases.length === 0) {
     issues.push(makeIssue('/config/world/dayPhases', 'CFG06_DAY_PHASES', 'day phases must not be empty'));
   } else {
+    const phaseIds = new Set<string>();
     phases.forEach((phase, index) => {
+      if (phaseIds.has(phase.id)) {
+        issues.push(makeIssue(`/config/world/dayPhases/${index}/id`, 'CFG01_DUPLICATE_ID', `duplicate day phase id ${JSON.stringify(phase.id)}`));
+      }
+      phaseIds.add(phase.id);
       if (phase.startMinute >= phase.endMinute) issues.push(makeIssue(`/config/world/dayPhases/${index}`, 'CFG06_DAY_PHASE_RANGE', 'startMinute must be less than endMinute'));
       if (index === 0 && phase.startMinute !== 0) issues.push(makeIssue(`/config/world/dayPhases/${index}/startMinute`, 'CFG06_DAY_PHASE_GAP', 'first phase must start at 0'));
       if (index > 0 && phase.startMinute !== phases[index - 1]!.endMinute) {

@@ -1,0 +1,223 @@
+{
+  "scope": "environment only; 24h of accepted logical real time",
+  "fixture": {
+    "source": "BE-001 makeConfig with synthetic multi-region environment overlay defined in this file",
+    "regionIds": [
+      "region.pond",
+      "region.delta",
+      "region.hidden"
+    ],
+    "configVersion": "cfg.v0.3.0",
+    "rootSeed": 1314159,
+    "fixtureStart": 1700000000000,
+    "target": 1700086400000,
+    "weather": {
+      "weather.pond": {
+        "id": "weather.pond",
+        "initial": {
+          "clear": 3,
+          "rain": 1
+        },
+        "transitions": {
+          "clear": {
+            "clear": 2,
+            "rain": 1
+          },
+          "rain": {
+            "clear": 1,
+            "rain": 1
+          }
+        },
+        "durationGameMs": {
+          "clear": {
+            "min": 900000,
+            "max": 1800000
+          },
+          "rain": {
+            "min": 600000,
+            "max": 1200000
+          }
+        }
+      }
+    },
+    "events": {
+      "event.region.pond.0": {
+        "id": "event.region.pond.0",
+        "category": "ENVIRONMENT",
+        "regionId": "region.pond",
+        "stackGroup": "group.weather",
+        "eligibility": {
+          "type": "ALL",
+          "children": []
+        },
+        "checkEveryGameMs": 600000,
+        "durationGameMs": 960000,
+        "chance": 0.35,
+        "modifiers": [
+          {
+            "channel": "ACTIVITY",
+            "regionId": "region.pond",
+            "factor": 0.8
+          }
+        ]
+      },
+      "event.region.pond.1": {
+        "id": "event.region.pond.1",
+        "category": "ENVIRONMENT",
+        "regionId": "region.pond",
+        "stackGroup": "group.weather",
+        "eligibility": {
+          "type": "WEATHER",
+          "id": "rain"
+        },
+        "checkEveryGameMs": 840000,
+        "durationGameMs": 960000,
+        "chance": 0.55,
+        "modifiers": [
+          {
+            "channel": "ACTIVITY",
+            "regionId": "region.pond",
+            "factor": 0.8
+          }
+        ]
+      },
+      "event.region.delta.0": {
+        "id": "event.region.delta.0",
+        "category": "ENVIRONMENT",
+        "regionId": "region.delta",
+        "stackGroup": "group.weather",
+        "eligibility": {
+          "type": "ALL",
+          "children": []
+        },
+        "checkEveryGameMs": 600000,
+        "durationGameMs": 960000,
+        "chance": 0.35,
+        "modifiers": [
+          {
+            "channel": "ACTIVITY",
+            "regionId": "region.delta",
+            "factor": 0.8
+          }
+        ]
+      },
+      "event.region.delta.1": {
+        "id": "event.region.delta.1",
+        "category": "ENVIRONMENT",
+        "regionId": "region.delta",
+        "stackGroup": "group.weather",
+        "eligibility": {
+          "type": "WEATHER",
+          "id": "rain"
+        },
+        "checkEveryGameMs": 840000,
+        "durationGameMs": 960000,
+        "chance": 0.55,
+        "modifiers": [
+          {
+            "channel": "ACTIVITY",
+            "regionId": "region.delta",
+            "factor": 0.8
+          }
+        ]
+      },
+      "event.region.hidden.0": {
+        "id": "event.region.hidden.0",
+        "category": "ENVIRONMENT",
+        "regionId": "region.hidden",
+        "stackGroup": "group.weather",
+        "eligibility": {
+          "type": "ALL",
+          "children": []
+        },
+        "checkEveryGameMs": 600000,
+        "durationGameMs": 960000,
+        "chance": 0.35,
+        "modifiers": [
+          {
+            "channel": "ACTIVITY",
+            "regionId": "region.hidden",
+            "factor": 0.8
+          }
+        ]
+      },
+      "event.region.hidden.1": {
+        "id": "event.region.hidden.1",
+        "category": "ENVIRONMENT",
+        "regionId": "region.hidden",
+        "stackGroup": "group.weather",
+        "eligibility": {
+          "type": "WEATHER",
+          "id": "rain"
+        },
+        "checkEveryGameMs": 840000,
+        "durationGameMs": 960000,
+        "chance": 0.55,
+        "modifiers": [
+          {
+            "channel": "ACTIVITY",
+            "regionId": "region.hidden",
+            "factor": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "environment": {
+    "node": "v24.20.0",
+    "v8": "13.6.233.17-node.53",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "logicalCpus": 8,
+    "ramBytes": 21298561024
+  },
+  "warmups": 2,
+  "samples": 5,
+  "sliceBudget": 48,
+  "metrics": {
+    "dayPhaseBoundaries": 24,
+    "weatherChanges": 2640,
+    "eventChecks": 8886,
+    "eventStarts": 1520,
+    "eventExpirations": 1518
+  },
+  "durations": [
+    {
+      "continuousMs": 44.62080000000003,
+      "slicedTotalMs": 58.50159999999994,
+      "maxSliceMs": 0.7687000000000808,
+      "slices": 266
+    },
+    {
+      "continuousMs": 33.60429999999997,
+      "slicedTotalMs": 74.16089999999986,
+      "maxSliceMs": 1.4148000000000138,
+      "slices": 266
+    },
+    {
+      "continuousMs": 45.80199999999991,
+      "slicedTotalMs": 58.21589999999992,
+      "maxSliceMs": 0.7944999999999709,
+      "slices": 266
+    },
+    {
+      "continuousMs": 35.05130000000008,
+      "slicedTotalMs": 58.08249999999998,
+      "maxSliceMs": 0.9140999999999622,
+      "slices": 266
+    },
+    {
+      "continuousMs": 37.0311999999999,
+      "slicedTotalMs": 72.78459999999995,
+      "maxSliceMs": 0.9371999999998479,
+      "slices": 266
+    }
+  ],
+  "equality": {
+    "stateIncludingRng": true,
+    "snapshotsAndProjections": true,
+    "operationCounts": true,
+    "nonEnvironmentStream": true
+  }
+}

@@ -1,0 +1,882 @@
+> node --test tests/backend/be-001/environment-release-r1.test.ts tests/backend/be-002/environment-projection-r1.test.ts
+✖ C-R1-01 RELEASE rejects repeated day phase IDs at the duplicate id field (289.4354ms)
+ℹ duplicate phases: RELEASE=ACCEPTED; initialization=CONFIG_INVALID
+▶ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference
+  ✖ mismatched region (62.4971ms)
+  ℹ ACTIVITY: RELEASE=ACCEPTED; projection=CONFIG_INVALID
+  ✖ missing regionId (28.7479ms)
+  ✖ missing positionId (21.3299ms)
+  ✖ missing speciesId (13.1228ms)
+  ✖ position in another region (16.3167ms)
+✖ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference (210.4946ms)
+▶ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✖ mismatched region (17.578ms)
+  ℹ SPECIES_WEIGHT: RELEASE=ACCEPTED; projection=CONFIG_INVALID
+  ✖ missing regionId (12.2919ms)
+  ✖ missing positionId (11.8718ms)
+  ✖ missing speciesId (13.2482ms)
+  ✖ position in another region (13.507ms)
+✖ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (91.3858ms)
+▶ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✖ mismatched region (19.268ms)
+  ℹ GRADE_WEIGHT: RELEASE=ACCEPTED; projection=CONFIG_INVALID
+  ✖ missing regionId (15.5314ms)
+  ✖ missing positionId (17.0979ms)
+  ✖ missing speciesId (13.9266ms)
+  ✖ position in another region (13.6087ms)
+✖ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (96.5101ms)
+▶ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✖ mismatched region (15.0228ms)
+  ℹ COLOR_WEIGHT: RELEASE=ACCEPTED; projection=CONFIG_INVALID
+  ✖ missing regionId (15.6497ms)
+  ✖ missing positionId (10.9077ms)
+  ✖ missing speciesId (12.7263ms)
+  ✖ position in another region (11.4135ms)
+✖ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (78.086ms)
+▶ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference
+  ✖ mismatched region (11.0329ms)
+  ℹ PROHIBIT: RELEASE=ACCEPTED; projection=CONFIG_INVALID
+  ✖ missing regionId (9.7255ms)
+  ✖ missing positionId (8.355ms)
+  ✖ missing speciesId (13.0889ms)
+  ✖ position in another region (14.9779ms)
+✖ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference (71.5274ms)
+▶ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations
+  ✖ unmounted environment event (19.6776ms)
+  ℹ unmounted event: RELEASE=ACCEPTED
+  ✔ wrong region (12.237ms)
+  ✔ duplicate ID (5.0669ms)
+  ✖ personal event in environment list (10.7476ms)
+✖ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations (63.9411ms)
+▶ C-R1-04 refuses a projection when an event check or weather change is due
+  ✖ unprocessed event check at t=1 (9.4406ms)
+  ℹ cursor=0, nextCheck=1, nextWeather=10, requested t=1: accepted: {"regionId":"region.pond","gameMs":12,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}
+  ✔ unprocessed weather boundary (134.2526ms)
+✖ C-R1-04 refuses a projection when an event check or weather change is due (203.5889ms)
+▶ C-R1-04 rejects damaged candidate identities, checks and active events without mutation
+  ✔ weather due (4.462ms)
+  ✖ check due (1.6549ms)
+  ✖ check missing (6.7891ms)
+  ✖ check with wrong ID (1.2647ms)
+  ✖ check beyond fixed period (1.2608ms)
+  ✔ wrong region (2.9914ms)
+  ✔ wrong version (2.2788ms)
+  ✖ future active (2.916ms)
+  ✖ expired active (1.9827ms)
+  ✖ invalid active duration (4.3786ms)
+  ✔ unknown active (4.3067ms)
+  ✔ two active events in one group (7.072ms)
+✖ C-R1-04 rejects damaged candidate identities, checks and active events without mutation (53.8449ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 8
+ℹ fail 44
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2270.9693
+
+✖ failing tests:
+
+test at tests\backend\be-001\environment-release-r1.test.ts:42:1
+✖ C-R1-01 RELEASE rejects repeated day phase IDs at the duplicate id field (289.4354ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_DUPLICATE_ID at /config/world/dayPhases/1/id
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:55:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:81:13
+✖ mismatched region (62.4971ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:92:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:81:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing regionId (28.7479ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing positionId (21.3299ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing speciesId (13.1228ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/speciesId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:99:13
+✖ position in another region (16.3167ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:100:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:99:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:81:13
+✖ mismatched region (17.578ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:92:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:81:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing regionId (12.2919ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing positionId (11.8718ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing speciesId (13.2482ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/speciesId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:99:13
+✖ position in another region (13.507ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:100:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:99:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:81:13
+✖ mismatched region (19.268ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:92:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:81:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing regionId (15.5314ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing positionId (17.0979ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing speciesId (13.9266ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/speciesId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:99:13
+✖ position in another region (13.6087ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:100:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:99:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:81:13
+✖ mismatched region (15.0228ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:92:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:81:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing regionId (15.6497ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing positionId (10.9077ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing speciesId (12.7263ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/speciesId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:99:13
+✖ position in another region (11.4135ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:100:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:99:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:81:13
+✖ mismatched region (11.0329ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:92:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:81:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing regionId (9.7255ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing positionId (8.355ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:95:15
+✖ missing speciesId (13.0889ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected REF_MISSING at /config/events/event.env/modifiers/0/speciesId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:95:15)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:99:13
+✖ position in another region (14.9779ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/modifiers/0/positionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:100:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:99:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:108:11
+✖ unmounted environment event (19.6776ms)
+  AssertionError [ERR_ASSERTION]: RELEASE accepted invalid input; expected CFG01_EVENT_SCOPE at /config/events/event.env/regionId
+
+  true !== false
+
+      at expectError (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:22:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:113:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:108:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-001\environment-release-r1.test.ts:126:11
+✖ personal event in environment list (10.7476ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'accepted'
+  - 'CONFIG_INVALID'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:135:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/environment-release-r1.test.ts:126:11)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'accepted',
+    expected: 'CONFIG_INVALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:38:11
+✖ unprocessed event check at t=1 (9.4406ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:47:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:38:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ check due (1.6549ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ check missing (6.7891ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ check with wrong ID (1.2647ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ check beyond fixed period (1.2608ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ future active (2.916ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ expired active (1.9827ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-002\environment-projection-r1.test.ts:78:13
+✖ invalid active duration (4.3786ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:82:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at TestContext.test (node:internal/test_runner/test:399:20)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-002/environment-projection-r1.test.ts:78:13)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'INVARIANT_VIOLATION' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+Exit code: 1

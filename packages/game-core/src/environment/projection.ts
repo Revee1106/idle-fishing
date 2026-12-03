@@ -1,8 +1,9 @@
 import type {
-  Condition, ConfigSnapshot, DeepReadonly, Dict, EnvironmentSnapshot, Id, Modifier, Ms, PopulationDef,
+  Condition, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot, Id, Modifier, PopulationDef,
 } from '@idle-fishing/contracts';
-import { compareIds, invalidSavedState, own, regionRules, type SavedRegion } from './environment-data.ts';
-import { configFault, isMs, phaseAtGameTime, validateDayPhases, worldTimeAt } from './world-time.ts';
+import { compareIds, readSavedRegion, regionRules } from './environment-data.ts';
+import type { EnvironmentState } from './scheduler.ts';
+import { configFault, phaseAtGameTime, validateDayPhases, worldTimeAt } from './world-time.ts';
 
 export interface EnvironmentProjection {
   configVersion: Id;
@@ -32,33 +33,21 @@ function copyPopulation(population: DeepReadonly<PopulationDef>): PopulationDef 
   };
 }
 
-/** Pure projection of a region at the supplied, already advanced logical time. */
+/** Pure projection of a region at the candidate's already advanced cursor. */
 export function projectEnvironment(
-  config: ConfigSnapshot, environment: Readonly<Dict<SavedRegion>>, regionId: Id, at: Ms,
+  config: ConfigSnapshot, state: DeepReadonly<Pick<EnvironmentState, 'cursorMs' | 'environment'>>, regionId: Id,
 ): EnvironmentProjection {
+  const at = state.cursorMs;
   const gameMs = worldTimeAt(config.world, at);
   validateDayPhases(config.world.dayPhases);
-  const { key, profile, events } = regionRules(config, regionId);
-  const region = own(environment, key);
-  const configVersion = config.version.configVersion;
-  if (!region || region.regionId !== regionId || region.configVersion !== configVersion ||
-      !own(profile.durationGameMs, region.weatherId) || !isMs(region.nextWeatherAt) || region.nextWeatherAt <= at ||
-      !Array.isArray(region.active)) {
-    throw invalidSavedState(`missing, mismatched or stale environment projection source: ${key}`);
-  }
+  const rules = regionRules(config, regionId);
+  const region = readSavedRegion(state.environment, rules, at);
   const dayPhaseId = phaseAtGameTime(config.world.dayPhases, gameMs).id;
   const activeEvents: Id[] = [];
   const modifiers: EnvironmentProjection['modifiers'] = [];
   const temporaryPopulations: PopulationDef[] = [];
-  const groups = new Set<Id>();
-  for (const active of [...region.active].sort((a, b) => compareIds(a?.eventId, b?.eventId))) {
-    if (!active || !isMs(active.startAt) || !isMs(active.endAt) || active.endAt <= active.startAt) {
-      throw invalidSavedState('invalid event interval in environment projection');
-    }
-    if (at < active.startAt || at >= active.endAt) continue;
-    const event = events.get(active.eventId);
-    if (!event || groups.has(event.stackGroup)) throw invalidSavedState(`invalid active event: ${active.eventId}`);
-    groups.add(event.stackGroup);
+  for (const active of [...region.active].sort((a, b) => compareIds(a.eventId, b.eventId))) {
+    const event = rules.events.get(active.eventId)!;
     activeEvents.push(active.eventId);
     for (const modifier of event.modifiers) {
       if (modifier.regionId !== regionId) throw configFault(`invalid modifier scope: ${event.id}`);
@@ -70,6 +59,6 @@ export function projectEnvironment(
       }
     }
   }
-  return { configVersion, snapshot: { regionId, gameMs, dayPhaseId, weatherId: region.weatherId, activeEvents },
+  return { configVersion: rules.configVersion, snapshot: { regionId, gameMs, dayPhaseId, weatherId: region.weatherId, activeEvents },
     modifiers, temporaryPopulations };
 }

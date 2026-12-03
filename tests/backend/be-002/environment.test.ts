@@ -200,7 +200,7 @@ test('C5 projection keeps raw modifiers, zero and prohibit and detaches temporar
     ] }),
   ]);
   const view = (state: ReturnType<typeof boot>) =>
-    projectEnvironment(cfg, state.environment, region, state.cursorMs);
+    projectEnvironment(cfg, state, region);
   const initial = boot([cfg]);
   assert.deepEqual(view(initial).temporaryPopulations, []);
   const live = advanceEnvironment([cfg], initial, rootSeed, 2, 100).state;
@@ -235,8 +235,8 @@ test('C6/C7 complete candidate and RNG agree across time slices, node budgets, e
   const initial = boot(configs);
   const target = 300;
   const complete = advanceEnvironment(configs, initial, rootSeed, target, 100_000).state;
-  assert.deepEqual(projectEnvironment(configs[0], complete.environment, region, target).temporaryPopulations, [population]);
-  assert.deepEqual(projectEnvironment(configs[0], complete.environment, hidden, target).temporaryPopulations, []);
+  assert.deepEqual(projectEnvironment(configs[0], complete, region).temporaryPopulations, [population]);
+  assert.deepEqual(projectEnvironment(configs[0], complete, hidden).temporaryPopulations, []);
   assert.deepEqual(boot([...configs].reverse()), initial);
   assert.deepEqual(complete.rng.streams.wait, rng.streams.wait);
   assert.deepEqual(complete.rng.streams.capture, rng.streams.capture);
@@ -261,7 +261,7 @@ test('C6/C7 complete candidate and RNG agree across time slices, node budgets, e
     assert.deepEqual(state, complete, mode);
     for (const config of configs) {
       for (const id of [region, hidden]) {
-        const project = (candidate: typeof state) => projectEnvironment(config, candidate.environment, id, candidate.cursorMs);
+        const project = (candidate: typeof state) => projectEnvironment(config, candidate, id);
         assert.deepEqual(project(state), project(complete), mode);
       }
     }
@@ -277,7 +277,7 @@ test('invalid inputs and failed candidates leave state, RNG and configuration in
   assert.throws(() => advanceEnvironment([cfg], state, rootSeed, 1, 0), code('INVALID_ARGUMENT'));
   assert.throws(() => advanceEnvironment([], state, rootSeed, 1, 1), code('VERSION_UNSUPPORTED'));
   assert.throws(() => advanceEnvironment([cfg], { ...state, rng: { ...rng, streams: { wait: [0, 0, 0, 0] } } }, rootSeed, 0, 1), code('INVALID_ARGUMENT'));
-  assert.throws(() => projectEnvironment(cfg, state.environment, 'missing', 0), code('CONFIG_INVALID'));
+  assert.throws(() => projectEnvironment(cfg, state, 'missing'), code('CONFIG_INVALID'));
   const bad = structuredClone(state);
   regionState(cfg, bad).nextWeatherAt = 0;
   assert.throws(() => advanceEnvironment([cfg], bad, rootSeed, 1, 1), code('INVARIANT_VIOLATION'));
@@ -332,7 +332,7 @@ test('RELEASE fixtures wire directly into the environment entry and reject inval
   const state = initializeEnvironment([config], rng, rootSeed, at);
   const result = advanceEnvironment([config], state, rootSeed, at + 60_000, 20_000);
   assert.equal(result.reachedTarget, true);
-  assert.equal(projectEnvironment(config, result.state.environment, region, at + 60_000).snapshot.gameMs, 720_000);
+  assert.equal(projectEnvironment(config, result.state, region).snapshot.gameMs, 720_000);
   for (const target of ['weather', 'period', 'expiry'] as const) {
     const invalid = structuredClone(cfg);
     const profile = invalid.weather[invalid.regions[region].weatherProfileId];
