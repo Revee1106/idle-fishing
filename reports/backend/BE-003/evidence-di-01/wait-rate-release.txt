@@ -1,0 +1,12 @@
+{
+  "accepted": false,
+  "issues": [
+    {
+      "path": "/config/timing/wait",
+      "code": "CFG04_RATE",
+      "message": "WAIT_RATE_QUANTIZATION T_min=1000 A_max=1.2 B_max=10000000000 P_min=1 S_min=1 meanMin=8.333333333333334e-8 V_max=2 rateMax=24000000000000000",
+      "severity": "ERROR"
+    }
+  ]
+}
+ExitCode=0

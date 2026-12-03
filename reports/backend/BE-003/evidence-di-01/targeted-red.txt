@@ -1,0 +1,263 @@
+✖ W01 original attraction=1e10 pack is rejected by RELEASE (48.6869ms)
+✔ W02 normal RELEASE supports zero minimum activity, a large Nat cap, and positive rounding to one (20.0725ms)
+✖ W03 individually safe activity and bait exceed the quantization bound in combination (48.4931ms)
+✖ W04 an uncapped advertising multiplier makes a safe normal rate unquantizable (19.8633ms)
+✔ W05 the speed cap keeps the same advertising multiplier safe without capping the final rate (12.3475ms)
+✖ W06 full perception reduction has a zero lower factor (13.735ms)
+✖ W07 maximum signal includes a rod the initial player does not own (8.8369ms)
+✔ W08 full signal-reduction coefficient is legal when the combined signal stays below one (14.083ms)
+✖ W09 the M04 activity bound comes from probability, independently of timing.activity (11.1552ms)
+✖ W10 overflow endpoints are blocked by RELEASE canonicalization and the CFG04 guard (9.1112ms)
+✖ W11 adjacent binary64 attractions straddle the last safe integer rate (23.7483ms)
+✔ W12 injected invalid or unquantizable wait inputs still fail without mutating inputs (10.1437ms)
+✖ W13 all four ConfigApi purposes enforce the same wait-rate hard error (14.139ms)
+✖ W14 dictionary insertion order preserves the bound and the order of multiple diagnostics (9.0644ms)
+✖ W15 the gate rejects an unrepresentable mean, including zero in the semantic guard (8.1045ms)
+✔ W16 a disabled position does not lower the wait bound (9.3742ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 5
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.7784
+
+✖ failing tests:
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:30:1
+✖ W01 original attraction=1e10 pack is rejected by RELEASE (48.6869ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:33:29)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:48:1
+✖ W03 individually safe activity and bait exceed the quantization bound in combination (48.4931ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:56:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:59:1
+✖ W04 an uncapped advertising multiplier makes a safe normal rate unquantizable (19.8633ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:64:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:74:1
+✖ W06 full perception reduction has a zero lower factor (13.735ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:77:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:80:1
+✖ W07 maximum signal includes a rod the initial player does not own (8.8369ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:85:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:96:1
+✖ W09 the M04 activity bound comes from probability, independently of timing.activity (11.1552ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:100:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:106:1
+✖ W10 overflow endpoints are blocked by RELEASE canonicalization and the CFG04 guard (9.1112ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^WAIT_RATE_ACTIVITY_PRODUCT .*activityProductMax=Infinity/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:122:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^WAIT_RATE_ACTIVITY_PRODUCT .*activityProductMax=Infinity/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:125:1
+✖ W11 adjacent binary64 attractions straddle the last safe integer rate (23.7483ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:146:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:164:1
+✖ W13 all four ConfigApi purposes enforce the same wait-rate hard error (14.139ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:166:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:172:1
+✖ W14 dictionary insertion order preserves the bound and the order of multiple diagnostics (9.0644ms)
+  AssertionError [ERR_ASSERTION]: [{"path":"/config/timing/wait","code":"CFG04_WAIT_WORK","message":"dimensionless wait must use zero work bounds","severity":"ERROR"}]
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:24:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:177:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-003\wait-rate-certification.test.ts:191:1
+✖ W15 the gate rejects an unrepresentable mean, including zero in the semantic guard (8.1045ms)
+  AssertionError [ERR_ASSERTION]: unsafe configuration yielded a usable snapshot
+
+  true !== false
+
+      at rejected (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:20:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-003/wait-rate-certification.test.ts:194:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1

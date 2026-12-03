@@ -1,0 +1,37 @@
+✔ W01 original attraction=1e10 pack is rejected by RELEASE (102.1391ms)
+✔ W02 normal RELEASE supports zero minimum activity, a large Nat cap, and positive rounding to one (45.3937ms)
+✔ W03 individually safe activity and bait exceed the quantization bound in combination (104.3774ms)
+✔ W04 an uncapped advertising multiplier makes a safe normal rate unquantizable (72.2094ms)
+✔ W05 the speed cap keeps the same advertising multiplier safe without capping the final rate (30.7893ms)
+✔ W06 full perception reduction has a zero lower factor (30.0861ms)
+✔ W07 maximum signal includes a rod the initial player does not own (33.5821ms)
+✔ W08 full signal-reduction coefficient is legal when the combined signal stays below one (30.8408ms)
+✔ W09 the M04 activity bound comes from probability, independently of timing.activity (75.8269ms)
+✔ W10 overflow endpoints are blocked by RELEASE canonicalization and the CFG04 guard (19.6559ms)
+✔ W11 adjacent binary64 attractions straddle the last safe integer rate (76.7847ms)
+✔ W12 injected invalid or unquantizable wait inputs still fail without mutating inputs (42.8701ms)
+✔ W13 all four ConfigApi purposes enforce the same wait-rate hard error (132.1325ms)
+✔ W14 dictionary insertion order preserves the bound and the order of multiple diagnostics (62.5315ms)
+✔ W15 the gate rejects an unrepresentable mean, including zero in the semantic guard (27.725ms)
+✔ W16 a disabled position does not lower the wait bound (40.0978ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1424.0924
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------
+ℹ file                          | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------
+ℹ packages                      |        |          |         |
+ℹ  game-config                  |        |          |         |
+ℹ   src                         |        |          |         |
+ℹ    wait-rate-certification.ts |  87.50 |    86.67 |  100.00 | 24-25 27-28 32-33 35-36
+ℹ --------------------------------------------------------------------------------------
+ℹ all files                     |  87.50 |    86.67 |  100.00 |
+ℹ --------------------------------------------------------------------------------------
+ℹ end of coverage report
+ExitCode=0

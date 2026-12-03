@@ -22,6 +22,7 @@ import { hasOwn, isNat, isPlainObject, makeIssue, natToBigInt, pointer } from '.
 import { certifySpan, spanRejectionReason } from './span.ts';
 import { maxPiecewiseYInRangeConfig } from './curve.ts';
 import { quantizeCertifiedWork } from './work-quantization.ts';
+import { waitRateRejection } from './wait-rate-certification.ts';
 
 const GRADES = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'] as const;
 const CONDITION_MAX_DEPTH = 32;
@@ -1432,6 +1433,9 @@ function checkCfg04(config: GameConfig, issues: ConfigIssue[]): void {
   if (natCmp(timing.maxRateMicro, '1000000') < 0) {
     issues.push(makeIssue('/config/timing/maxRateMicro', 'CFG04_RATE', 'maxRateMicro must be at least 1000000'));
   }
+
+  const waitRateIssue = waitRateRejection(config);
+  if (waitRateIssue !== undefined) issues.push(makeIssue('/config/timing/wait', 'CFG04_RATE', waitRateIssue));
 
   checkStageWork(maxCastBaseBound(config), timing.cast, 'cast', '/config/timing/cast', issues);
   checkStageWork(prepareBound(Object.values(timing.prepareMs)), timing.prepare, 'prepare', '/config/timing/prepare', issues);
