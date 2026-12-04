@@ -1,0 +1,232 @@
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: clear important links (83.7869ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: replace important event ID (46.2759ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: drop important association field (45.7204ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: drop acquired rod association (49.5336ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: replace acquired rod association (45.5282ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: drop permanent archive (41.3201ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable cast fact (44.3738ms)
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable archive fact (45.5035ms)
+✖ ARCHIVE-INV-T02 the permanent first/record archive cannot be deleted by dropping its references (47.8423ms)
+✖ ARCHIVE-INV-T03 an UNKNOWN archive cannot be filled with empty arrays and then deleted (41.6053ms)
+✔ ARCHIVE-INV-T04 a discovery reference is append-only and cannot be removed to free its archive (39.6576ms)
+✔ ARCHIVE-INV-T05 the adjacent transition still allows a genuine ordinary sale and trim (43.3284ms)
+✖ ARCHIVE-INV-T06 an illegal candidate inside a pending recovery is rejected without writes (61.6777ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 2
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1086.5064
+
+✖ failing tests:
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: clear important links (83.7869ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: replace important event ID (46.2759ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: drop important association field (45.7204ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: drop acquired rod association (49.5336ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: replace acquired rod association (45.5282ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: drop permanent archive (41.3201ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable cast fact (44.3738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:74:3
+✖ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable archive fact (45.5035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:83:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:92:1
+✖ ARCHIVE-INV-T02 the permanent first/record archive cannot be deleted by dropping its references (47.8423ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:111:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:115:1
+✖ ARCHIVE-INV-T03 an UNKNOWN archive cannot be filled with empty arrays and then deleted (41.6053ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:127:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\archive-invariants.test.ts:184:1
+✖ ARCHIVE-INV-T06 an illegal candidate inside a pending recovery is rejected without writes (61.6777ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'RECOVERED_VALID'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/archive-invariants.test.ts:207:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RECOVERED_VALID',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

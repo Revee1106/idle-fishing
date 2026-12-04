@@ -1,0 +1,69 @@
+✔ DELETE-AUTH-T01: an ordinary confirmation still deletes and clears the generation (54.119ms)
+✖ DELETE-AUTH-T02: a token that expires while waiting for the storage lock cannot write a tombstone (35.8586ms)
+✖ DELETE-AUTH-T03: evidence scanning that crosses the deadline is rejected before the tombstone (31.8353ms)
+✔ DELETE-AUTH-T04: the exact expiry boundary is valid and one millisecond later is not (61.418ms)
+✖ DELETE-AUTH-T05: invalid and rolled-back clocks cannot extend or revive a token (58.4667ms)
+✔ DELETE-AUTH-T06: after an expired rejection a fresh challenge deletes normally (39.4924ms)
+✔ DELETE-AUTH-T07: a tombstone write that starts before expiry completes safely after it (32.5598ms)
+✔ DELETE-AUTH-T08: verifiable FROZEN evidence keeps controlled deletion; unverifiable identity still refuses (70.9363ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 785.5566
+
+✖ failing tests:
+
+test at tests\backend\be-009\delete-authorization.test.ts:62:1
+✖ DELETE-AUTH-T02: a token that expires while waiting for the storage lock cannot write a tombstone (35.8586ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/delete-authorization.test.ts:91:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\delete-authorization.test.ts:100:1
+✖ DELETE-AUTH-T03: evidence scanning that crosses the deadline is rejected before the tombstone (31.8353ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/delete-authorization.test.ts:118:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\delete-authorization.test.ts:142:1
+✖ DELETE-AUTH-T05: invalid and rolled-back clocks cannot extend or revive a token (58.4667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/delete-authorization.test.ts:172:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,21 @@
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: clear important links (64.2424ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: replace important event ID (33.5667ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: drop important association field (31.1261ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: drop acquired rod association (38.7596ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: replace acquired rod association (31.6966ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: drop permanent archive (33.3956ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable cast fact (31.7865ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable archive fact (32.1697ms)
+✔ ARCHIVE-INV-T02 the permanent first/record archive cannot be deleted by dropping its references (43.9859ms)
+✔ ARCHIVE-INV-T03 an UNKNOWN archive cannot be filled with empty arrays and then deleted (34.4911ms)
+✔ ARCHIVE-INV-T04 a discovery reference is append-only and cannot be removed to free its archive (39.2932ms)
+✔ ARCHIVE-INV-T05 the adjacent transition still allows a genuine ordinary sale and trim (48.8312ms)
+✔ ARCHIVE-INV-T06 an illegal candidate inside a pending recovery is rejected without writes (50.7823ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 917.4368

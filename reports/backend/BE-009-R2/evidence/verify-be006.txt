@@ -1,0 +1,1949 @@
+
+> idle-fishing@0.1.0 verify:be006
+> npm run build:contracts && npm run build:cocos && tsc -p tests/backend/be-006/tsconfig.source.json && npm run test:be006 && npm run typecheck:be006:consumers && node tests/backend/be-006/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 test:be006
+> node --test "tests/backend/be-006/**/*.test.ts"
+
+✔ settlement rejection returns its exact error without leaking interval, RNG or candidate mutations (55.9326ms)
+✔ a settlement result with inconsistent clock, locked cast or preparation is rejected atomically (43.186ms)
+✔ a mustCommit PENDING handoff forwards bait overflow and preserves prepare until the pause clears (18.6735ms)
+ℹ {"terminal":{"at":1700000022625,"attempt":{"id":"test.epoch:attempt:1","seq":"1","cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"phase":"SETTLING","baitDebitKey":"[\"bait\",\"test.epoch:attempt:1\"]","activeElapsedMs":22625,"settled":false,"work":{"done":"20781879195","required":"20781879195","activeMs":20782,"emptyMs":0},"fish":{"id":"test.epoch:fish:1","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"normal","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"fight":{"baseWork":"5500000000","extraWork":"15281879195","totalWork":"20781879195","physicalPass":true,"successProbability":1,"nodes":[{"id":"sustain","kind":"SUSTAIN","work":"10390939597","loadN":40},{"id":"burst","kind":"BURST","work":"16625503356","loadN":61},{"id":"complete","kind":"COMPLETE","work":"20781879195"}],"cursor":3},"outcome":"SUCCESS"}},"prepare":{"cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"outcome":"SUCCESS","work":{"done":"0","required":"2333333333","activeMs":0,"emptyMs":0}},"mustCommit":true,"baitOverflow":[{"code":"BAIT_REWARD_OVERFLOW","baitId":"bait.consumable","granted":"0","overflow":"1"}]}
+✔ WORLD_ONLY drains simultaneous speed expiry, ad request timeout and UTC+8 rollover even at maxNodes=1 (12.3695ms)
+✔ offline target lock cannot be exceeded by active fishing, while the same session can advance the world (8.5929ms)
+✔ an unrepresentable completion timestamp still advances other legitimate boundaries (6.55ms)
+✔ old cast work, wait demand and RNG use the locked config while latest and older worlds both advance (15.3358ms)
+✔ normal bite locks the actual species/individual/capture trajectory and snapshot without an event draw (66.5715ms)
+✔ replacement uses one capped event draw in ID order and keeps ordinary streams untouched (27.757ms)
+✔ legal replacement candidates that miss draw once before the normal fish (15.2221ms)
+✔ RELEASE replacement recovery retains exact Nat work beyond the safe Number range (7.1553ms)
+✔ a saturated replacement cap of one covers the largest U53 draw (7.3584ms)
+✔ a permanent claim and ineligible cast level exclude candidates without drawing (11.9544ms)
+✔ luck and capped pity interpolate from locked attributes and the persistent eligible count (41.0547ms)
+✔ encounter selects the first valid ID against the locked fish and costs no additional draws (7.2392ms)
+✔ an invalid bite or planning failure preserves the waiting attempt and all RNG streams (6.1424ms)
+✔ runtime conditions reject hidden forbidden predicates and missing facts (7.3768ms)
+✔ FSM-T01 test settlement adapter receives a single normal terminal attempt before preparation and the next debit (62.9637ms)
+✔ FSM-T02 WAITING pause, JSON round trip and resume preserve progress and exact wait RNG (13.7892ms)
+✔ FSM-T03 offline deadline and WORLD_ONLY preserve locked fish and fight cursor for online resume (13.1295ms)
+✔ FSM-T04 budget-one event group expires ad and switches environment before locking the bite (21.3682ms)
+✔ FSM-T05 success on the deadline settles once and freezes preparation before buying or debiting bait (15.3977ms)
+✔ FSM-T06 six equal-work nodes respect type order and the first failure wins over COMPLETE (14.634ms)
+✔ FSM-T07 empty 300ms, valid 100ms, empty 200ms retains work and settles EMPTY at the cumulative timeout (7.8088ms)
+✔ FSM-T08 replacement recovery resumes its existing event and cancels without rewards or a bait refund (7.8441ms)
+✔ FSM-T09 command-reserved target settles a due catch and withholds the next cast on a reserved target (7.5084ms)
+✔ multiple distinct work nodes crossed in 1ms settle at the first failed node even when the fight is physically impossible (9.3937ms)
+✔ work-zero physical failure settles on the bite millisecond with a zero-extra-work plan (7.7131ms)
+✔ successful fight exhausts work and still waits for its minimum real time (7.3891ms)
+✔ physically possible fight hands measured first-node progress to the official pure failure XP model (6.7187ms)
+✔ a zero-activity pool retains full wait work; recovery on the hard timeout gives the valid bite precedence (7.2839ms)
+✔ CONS-T01 full eight-hour implemented state and terminal facts match target, minute, random, budget, and mustCommit slices (3876.7507ms)
+ℹ 565 terminal observations; 480/1285/8914 slices
+✔ CONS-T02 online and offline eight-hour implemented state and terminal facts match with explicit report attribution (1093.0433ms)
+ℹ 565 terminal observations; 566 baits used; 570 bought
+✔ initializes a complete disabled candidate with world streams for every release region (39.8539ms)
+✔ business day is a decimal ID with UTC+8 midnight rollover and safe integer inputs (0.5647ms)
+✔ permit, existing attempt, prepare and pause suppress consumption and resolver calls (14.5235ms)
+✔ existing consumable stock debits once, snapshots the active version, and preserves RNG and input (20.3376ms)
+✔ TX-T05 and TX-T06 buy a partial batch, debit one, and account to the active session only before deadline (8.1391ms)
+✔ BUY checks the offer scope and persistent condition and subtracts only live same-bait ad reservation (19.8447ms)
+✔ TX-T07 and TX-T08 fall back only when the free bait is admissible and compatible, preserving preferred (7.2058ms)
+✔ reusable bait starts without stock, cost, or reference value (6.8682ms)
+✔ a release-valid site with a temporarily empty weather pool still starts (6.6949ms)
+✔ pending precedes warehouse and admission, while full selling policies preserve held fish (6.5863ms)
+✔ invalid hidden selection, missing version, duplicate offer, and post-quote cast fault leave input untouched (6.0983ms)
+✔ pause and restore keep stage facts and RNG, and cancellation is terminal without a refund or rewards (5.778ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5570.5095
+
+> idle-fishing@0.1.0 typecheck:be006:consumers
+> tsc -p tests/backend/be-006/tsconfig.node-consumer.json && tsc -p tests/backend/be-006/tsconfig.cocos-consumer.json
+
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "settlement": "TEST_ADAPTER_ONLY",
+  "result": {
+    "initial": {
+      "cursorMs": 1700000000000,
+      "environment": {
+        "[\"cfg.v0.3.0\",\"region.pond\"]": {
+          "regionId": "region.pond",
+          "configVersion": "cfg.v0.3.0",
+          "weatherId": "clear",
+          "nextWeatherAt": 1700000000124,
+          "active": [],
+          "nextChecks": {
+            "event.env": 1700000005000
+          }
+        }
+      },
+      "rng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+            831443566,
+            3233703101,
+            3979494001,
+            3971114477
+          ]
+        }
+      },
+      "version": {
+        "schemaVersion": 1,
+        "configVersion": "cfg.v0.3.0",
+        "engineVersion": "engine.v0.3"
+      },
+      "rootSeed": 89,
+      "playerId": "fixture.player",
+      "saveEpoch": "fixture.epoch",
+      "stateRevision": "0",
+      "level": "1",
+      "xpInLevel": "0",
+      "totalXp": "0",
+      "unspentPoints": "0",
+      "totalPointsGranted": "0",
+      "allocated": {
+        "strength": "0",
+        "skill": "0",
+        "agility": "0",
+        "perception": "0",
+        "luck": "0"
+      },
+      "paidResets": "0",
+      "freeResetsUsed": 0,
+      "gold": "100",
+      "ownedRods": [
+        "rod.basic"
+      ],
+      "ownedLines": [
+        "line.basic"
+      ],
+      "ownedReusableBaits": [],
+      "baitStock": {},
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "discoveredPositions": [],
+      "discoveries": [],
+      "discoveryLog": {},
+      "achievements": [],
+      "cosmetics": [],
+      "claims": [],
+      "pity": {},
+      "fishing": {
+        "enabled": false,
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "preferredBaitId": "bait.free",
+        "lastSelectionByRegion": {},
+        "nextAttemptSeq": "1",
+        "lastTerminalAttemptSeq": "0",
+        "policies": {
+          "retain": [],
+          "sell": [],
+          "overflow": "STOP",
+          "replenish": {
+            "enabled": false,
+            "batch": 1,
+            "reserveGold": "0",
+            "onInsufficient": "STOP"
+          }
+        }
+      },
+      "fish": {},
+      "archives": {},
+      "records": {},
+      "recordHistory": [],
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "tanks": {},
+      "stats": {
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "0",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "failureCounts": {
+          "STRENGTH": "0",
+          "HOOK": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_PHYSICAL": "0",
+          "LINE_OPERATION": "0",
+          "ROD_OPERATION": "0"
+        },
+        "bySpecies": {},
+        "byRegionSpecies": {},
+        "dimensions": {}
+      },
+      "ledger": [],
+      "recentSettlements": [],
+      "reports": {},
+      "ads": {
+        "speedUntil": 0,
+        "speedMultiplier": 1,
+        "nextOfflineExtensionMs": 0,
+        "quotaDay": "19676",
+        "usedByDay": {},
+        "lastTerminalSeq": "0",
+        "nextSeq": "1"
+      },
+      "clock": {
+        "lastWallMs": 1700000000000,
+        "highWaterMs": 1700000000000
+      },
+      "nextObjectSeq": "1",
+      "lastClientCommandSeq": "0"
+    },
+    "castState": {
+      "cursorMs": 1700000000000,
+      "environment": {
+        "[\"cfg.v0.3.0\",\"region.pond\"]": {
+          "regionId": "region.pond",
+          "configVersion": "cfg.v0.3.0",
+          "weatherId": "clear",
+          "nextWeatherAt": 1700000000124,
+          "active": [],
+          "nextChecks": {
+            "event.env": 1700000005000
+          }
+        }
+      },
+      "rng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+            831443566,
+            3233703101,
+            3979494001,
+            3971114477
+          ]
+        }
+      },
+      "version": {
+        "schemaVersion": 1,
+        "configVersion": "cfg.v0.3.0",
+        "engineVersion": "engine.v0.3"
+      },
+      "rootSeed": 89,
+      "playerId": "fixture.player",
+      "saveEpoch": "fixture.epoch",
+      "stateRevision": "1",
+      "level": "1",
+      "xpInLevel": "0",
+      "totalXp": "0",
+      "unspentPoints": "0",
+      "totalPointsGranted": "0",
+      "allocated": {
+        "strength": "0",
+        "skill": "0",
+        "agility": "0",
+        "perception": "0",
+        "luck": "0"
+      },
+      "paidResets": "0",
+      "freeResetsUsed": 0,
+      "gold": "100",
+      "ownedRods": [
+        "rod.basic"
+      ],
+      "ownedLines": [
+        "line.basic"
+      ],
+      "ownedReusableBaits": [],
+      "baitStock": {
+        "bait.consumable": "1"
+      },
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "discoveredPositions": [],
+      "discoveries": [],
+      "discoveryLog": {},
+      "achievements": [],
+      "cosmetics": [],
+      "claims": [],
+      "pity": {},
+      "fishing": {
+        "enabled": true,
+        "phase": "CASTING",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.consumable"
+        },
+        "preferredBaitId": "bait.consumable",
+        "lastSelectionByRegion": {},
+        "nextAttemptSeq": "2",
+        "lastTerminalAttemptSeq": "0",
+        "policies": {
+          "retain": [],
+          "sell": [],
+          "overflow": "STOP",
+          "replenish": {
+            "enabled": false,
+            "batch": 1,
+            "reserveGold": "0",
+            "onInsufficient": "STOP"
+          }
+        },
+        "attempt": {
+          "id": "fixture.epoch:attempt:1",
+          "seq": "1",
+          "cast": {
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.consumable"
+            },
+            "version": {
+              "schemaVersion": 1,
+              "configVersion": "cfg.v0.3.0",
+              "engineVersion": "engine.v0.3"
+            },
+            "stats": {
+              "strength": "10",
+              "skill": "10",
+              "agility": "10",
+              "perception": "10",
+              "luck": "0"
+            },
+            "level": "1",
+            "requiredLineM": 5,
+            "baitReferenceGold": "10",
+            "startedAt": 1700000000000
+          },
+          "phase": "CASTING",
+          "baitDebitKey": "[\"bait\",\"fixture.epoch:attempt:1\"]",
+          "activeElapsedMs": 0,
+          "settled": false,
+          "work": {
+            "done": "0",
+            "required": "1252727273",
+            "activeMs": 0,
+            "emptyMs": 0
+          }
+        }
+      },
+      "fish": {},
+      "archives": {},
+      "records": {},
+      "recordHistory": [],
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "tanks": {},
+      "stats": {
+        "counts": {
+          "attempts": "1",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "0",
+          "baitUsed": "1",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "failureCounts": {
+          "STRENGTH": "0",
+          "HOOK": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_PHYSICAL": "0",
+          "LINE_OPERATION": "0",
+          "ROD_OPERATION": "0"
+        },
+        "bySpecies": {},
+        "byRegionSpecies": {},
+        "dimensions": {
+          "[\"baitUsed\",\"bait\",\"bait.consumable\"]": "1",
+          "[\"baitUsed\",\"rod\",\"rod.basic\"]": "1",
+          "[\"baitUsed\",\"line\",\"line.basic\"]": "1",
+          "[\"baitUsed\",\"region\",\"region.pond\"]": "1",
+          "[\"baitUsed\",\"position\",\"position.pond.shore\"]": "1",
+          "[\"baitUsed\",\"dayPhase\",\"phase.day\"]": "1",
+          "[\"baitUsed\",\"weather\",\"clear\"]": "1"
+        }
+      },
+      "ledger": [],
+      "recentSettlements": [],
+      "reports": {},
+      "ads": {
+        "speedUntil": 0,
+        "speedMultiplier": 1,
+        "nextOfflineExtensionMs": 0,
+        "quotaDay": "19676",
+        "usedByDay": {},
+        "lastTerminalSeq": "0",
+        "nextSeq": "1"
+      },
+      "clock": {
+        "lastWallMs": 1700000000000,
+        "highWaterMs": 1700000000000
+      },
+      "nextObjectSeq": "1",
+      "lastClientCommandSeq": "0"
+    },
+    "records": [
+      {
+        "at": 1700000000124,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000216,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000364,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000471,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000603,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000738,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000849,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000000965,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001063,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001182,
+        "phase": "CASTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001253,
+        "phase": "WAITING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001289,
+        "phase": "WAITING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001452,
+        "phase": "WAITING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001568,
+        "phase": "WAITING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001726,
+        "phase": "WAITING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001848,
+        "phase": "WAITING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001882,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000001996,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002095,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002223,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002352,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002489,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002589,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002683,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002786,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000002944,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003044,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003137,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003302,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003403,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003512,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003628,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003749,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003844,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000003967,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004114,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004275,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004442,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004580,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004725,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004859,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000004994,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005000,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005129,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005269,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005377,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005512,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005598,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005732,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005819,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000005967,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006075,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006198,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006328,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006481,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006598,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006736,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006867,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000006965,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007112,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007230,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007357,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007456,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007602,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007765,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000007887,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008013,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008097,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008223,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008361,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008526,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008680,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008771,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000008869,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009034,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009166,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009282,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009406,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009521,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009666,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009801,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000009912,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010000,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010065,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010161,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010279,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010435,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010581,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010668,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010769,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000010936,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011049,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011161,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011250,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011393,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011545,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011669,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011785,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000011873,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012023,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012129,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012275,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012386,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012548,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012700,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012764,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012836,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000012943,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013036,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013180,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013330,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013439,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013562,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013722,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013866,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000013963,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014089,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014235,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014380,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014476,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014629,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014747,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014861,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000014968,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015000,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015117,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015244,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015349,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015468,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015582,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015691,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015802,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000015928,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016070,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016230,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016346,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016442,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016540,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016633,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016770,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000016910,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017005,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017137,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017251,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017371,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017485,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017643,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017801,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000017907,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018058,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018163,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018251,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018358,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018485,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018632,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018764,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018849,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000018994,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019118,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019282,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019294,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019376,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019517,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019611,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019741,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019841,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000019942,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020000,
+        "phase": "FIGHTING",
+        "nodes": 2,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020105,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020244,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020384,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020478,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020613,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020758,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020870,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000020961,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021093,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021211,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021369,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021502,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021623,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021758,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000021847,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022006,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022100,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022212,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022334,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022440,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022574,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022738,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000022903,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000023055,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000023218,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000023345,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000023467,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000023562,
+        "phase": "FIGHTING",
+        "nodes": 1,
+        "mustCommit": false
+      },
+      {
+        "at": 1700000023646,
+        "phase": "PREPARING",
+        "nodes": 2,
+        "mustCommit": true
+      }
+    ],
+    "terminal": [
+      {
+        "at": 1700000023646,
+        "attempt": {
+          "id": "fixture.epoch:attempt:1",
+          "seq": "1",
+          "cast": {
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.consumable"
+            },
+            "version": {
+              "schemaVersion": 1,
+              "configVersion": "cfg.v0.3.0",
+              "engineVersion": "engine.v0.3"
+            },
+            "stats": {
+              "strength": "10",
+              "skill": "10",
+              "agility": "10",
+              "perception": "10",
+              "luck": "0"
+            },
+            "level": "1",
+            "requiredLineM": 5,
+            "baitReferenceGold": "10",
+            "startedAt": 1700000000000
+          },
+          "phase": "SETTLING",
+          "baitDebitKey": "[\"bait\",\"fixture.epoch:attempt:1\"]",
+          "activeElapsedMs": 23646,
+          "settled": false,
+          "work": {
+            "done": "21763812623",
+            "required": "21763812623",
+            "activeMs": 21764,
+            "emptyMs": 0
+          },
+          "fish": {
+            "id": "fixture.epoch:fish:1",
+            "speciesId": "species.carp",
+            "populationId": "population.pond.carp",
+            "weightG": 169,
+            "grade": "RECORD",
+            "colorId": "normal",
+            "biteAt": 1700000001882,
+            "environment": {
+              "regionId": "region.pond",
+              "gameMs": 22584,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            }
+          },
+          "fight": {
+            "baseWork": "5727272727",
+            "extraWork": "16036539896",
+            "totalWork": "21763812623",
+            "physicalPass": true,
+            "successProbability": 1,
+            "nodes": [
+              {
+                "id": "sustain",
+                "kind": "SUSTAIN",
+                "work": "10881906311",
+                "loadN": 40
+              },
+              {
+                "id": "burst",
+                "kind": "BURST",
+                "work": "17411050098",
+                "loadN": 61
+              },
+              {
+                "id": "complete",
+                "kind": "COMPLETE",
+                "work": "21763812623"
+              }
+            ],
+            "cursor": 3
+          },
+          "outcome": "SUCCESS"
+        }
+      }
+    ],
+    "state": {
+      "cursorMs": 1700000023646,
+      "environment": {
+        "[\"cfg.v0.3.0\",\"region.pond\"]": {
+          "regionId": "region.pond",
+          "configVersion": "cfg.v0.3.0",
+          "weatherId": "clear",
+          "nextWeatherAt": 1700000023682,
+          "active": [
+            {
+              "eventId": "event.env",
+              "startAt": 1700000020000,
+              "endAt": 1700000025000
+            }
+          ],
+          "nextChecks": {
+            "event.env": 1700000025000
+          }
+        }
+      },
+      "rng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ],
+          "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+            3669331422,
+            1847643552,
+            651304973,
+            2843886924
+          ]
+        }
+      },
+      "version": {
+        "schemaVersion": 1,
+        "configVersion": "cfg.v0.3.0",
+        "engineVersion": "engine.v0.3"
+      },
+      "rootSeed": 89,
+      "playerId": "fixture.player",
+      "saveEpoch": "fixture.epoch",
+      "stateRevision": "198",
+      "level": "1",
+      "xpInLevel": "0",
+      "totalXp": "0",
+      "unspentPoints": "0",
+      "totalPointsGranted": "0",
+      "allocated": {
+        "strength": "0",
+        "skill": "0",
+        "agility": "0",
+        "perception": "0",
+        "luck": "0"
+      },
+      "paidResets": "0",
+      "freeResetsUsed": 0,
+      "gold": "100",
+      "ownedRods": [
+        "rod.basic"
+      ],
+      "ownedLines": [
+        "line.basic"
+      ],
+      "ownedReusableBaits": [],
+      "baitStock": {
+        "bait.consumable": "1"
+      },
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "discoveredPositions": [],
+      "discoveries": [],
+      "discoveryLog": {},
+      "achievements": [],
+      "cosmetics": [],
+      "claims": [],
+      "pity": {},
+      "fishing": {
+        "enabled": true,
+        "phase": "PREPARING",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.consumable"
+        },
+        "preferredBaitId": "bait.consumable",
+        "lastSelectionByRegion": {},
+        "nextAttemptSeq": "2",
+        "lastTerminalAttemptSeq": "1",
+        "policies": {
+          "retain": [],
+          "sell": [],
+          "overflow": "STOP",
+          "replenish": {
+            "enabled": false,
+            "batch": 1,
+            "reserveGold": "0",
+            "onInsufficient": "STOP"
+          }
+        },
+        "prepare": {
+          "cast": {
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.consumable"
+            },
+            "version": {
+              "schemaVersion": 1,
+              "configVersion": "cfg.v0.3.0",
+              "engineVersion": "engine.v0.3"
+            },
+            "stats": {
+              "strength": "10",
+              "skill": "10",
+              "agility": "10",
+              "perception": "10",
+              "luck": "0"
+            },
+            "level": "1",
+            "requiredLineM": 5,
+            "baitReferenceGold": "10",
+            "startedAt": 1700000000000
+          },
+          "outcome": "SUCCESS",
+          "work": {
+            "done": "0",
+            "required": "2409090909",
+            "activeMs": 0,
+            "emptyMs": 0
+          }
+        }
+      },
+      "fish": {},
+      "archives": {},
+      "records": {},
+      "recordHistory": [],
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "tanks": {},
+      "stats": {
+        "counts": {
+          "attempts": "1",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "0",
+          "baitUsed": "1",
+          "fishingMs": "23646",
+          "paidResets": "0"
+        },
+        "failureCounts": {
+          "STRENGTH": "0",
+          "HOOK": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_PHYSICAL": "0",
+          "LINE_OPERATION": "0",
+          "ROD_OPERATION": "0"
+        },
+        "bySpecies": {},
+        "byRegionSpecies": {},
+        "dimensions": {
+          "[\"baitUsed\",\"bait\",\"bait.consumable\"]": "1",
+          "[\"baitUsed\",\"rod\",\"rod.basic\"]": "1",
+          "[\"baitUsed\",\"line\",\"line.basic\"]": "1",
+          "[\"baitUsed\",\"region\",\"region.pond\"]": "1",
+          "[\"baitUsed\",\"position\",\"position.pond.shore\"]": "1",
+          "[\"baitUsed\",\"dayPhase\",\"phase.day\"]": "1",
+          "[\"baitUsed\",\"weather\",\"clear\"]": "1"
+        }
+      },
+      "ledger": [],
+      "recentSettlements": [],
+      "reports": {},
+      "ads": {
+        "speedUntil": 0,
+        "speedMultiplier": 1,
+        "nextOfflineExtensionMs": 0,
+        "quotaDay": "19676",
+        "usedByDay": {},
+        "lastTerminalSeq": "0",
+        "nextSeq": "1"
+      },
+      "clock": {
+        "lastWallMs": 1700000000000,
+        "highWaterMs": 1700000000000
+      },
+      "nextObjectSeq": "1",
+      "lastClientCommandSeq": "0"
+    }
+  }
+}
