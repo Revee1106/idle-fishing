@@ -1,5 +1,5 @@
 import type {
-  Attempt, AttemptSettlement, BaitOverflowNotice, CatchFlags, ConfigSnapshot, EngineApi, GameState, Nat,
+  Attempt, AttemptSettlement, BaitOverflowNotice, CatchFlags, ConfigSnapshot, EngineApi, GameState, Id, Nat,
   VersionResolver,
 } from '@idle-fishing/contracts';
 import { CoreFault } from '../faults.ts';
@@ -118,12 +118,14 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     candidate.rng = selected.rng;
   }
 
+  const importantEvents = new Set<Id>();
   const context: RewardContext = {
     state: candidate, snapshot: input, config: locked, current, cast: attempt.cast, environment,
     outcome, ...(caughtFish === undefined ? {} : { caughtFish }), attemptId: attempt.id,
     ...(archiveIdValue === undefined ? {} : { archiveId: archiveIdValue }),
     ...(trace === undefined ? {} : { trace }),
     ...(session === undefined ? {} : { session }),
+    importantEvents,
     notices: [], eventIds: [], goldEntries: [], claims, goldDelta: 0n, xpTotal: 0n, mustCommit: false,
   };
   const processor = new RewardProcessor(context);
@@ -161,6 +163,12 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
   }
 
   processor.runCascade();
+
+  // The durable association belongs to the same candidate transaction and is
+  // final before recentSettlements trimming can drop its evidence (C03).
+  if (outcome === 'SUCCESS' && archiveIdValue !== undefined) {
+    candidate.archives[archiveIdValue].importantEventIds = [...importantEvents].sort();
+  }
 
   if (session) {
     session.acc.completedAttempts = addNat(session.acc.completedAttempts);

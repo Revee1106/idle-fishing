@@ -92,7 +92,9 @@ export interface WorkState {done:Nat;required:Nat;activeMs:Ms;emptyMs:Ms}
 export interface Attempt {id:Id;seq:Nat;activeElapsedMs:Ms;encounterKey?:Id;cast:CastSnapshot;phase:'CASTING'|'WAITING'|'FIGHTING'|'SETTLING';work:WorkState;baitDebitKey:Id;fish?:PlannedFish;fight?:FightPlan;replacementEventId?:Id;outcome?:Outcome;failure?:Failure;settled:boolean}
 export interface FishingState {enabled:boolean;phase:Phase;pausedFrom?:Exclude<Phase,'PAUSED'>;pauseReason?:PauseReason;attempt?:Attempt;prepare?:{work:WorkState;cast:CastSnapshot;outcome:Outcome;failure?:Failure};selection:Selection;preferredBaitId:Id;lastSelectionByRegion:Dict<Selection>;policies:Policies;nextAttemptSeq:Nat;lastTerminalAttemptSeq:Nat}
 export interface CatchFlags {firstSpecies:boolean;firstRegion:boolean;firstColor:boolean;newRecord:boolean}
-export interface CatchArchive {id:Id;rarityAtCatch:Rarity;fish:PlannedFish;cast:CastSnapshot;catchAt:Ms;catchEnvironment:EnvironmentSnapshot;flags:CatchFlags}
+export interface CatchArchive {id:Id;rarityAtCatch:Rarity;fish:PlannedFish;cast:CastSnapshot;catchAt:Ms;catchEnvironment:EnvironmentSnapshot;flags:CatchFlags;
+  /** 仅内部持久化；不进入公开投影。字段缺失表示历史关联未知，必须保守保留。 */
+  importantEventIds?:Id[]}
 export type Owner = {kind:'WAREHOUSE'}|{kind:'PENDING'}|{kind:'TANK';tankId:Id};
 export interface FishInstance {id:Id;rarityAtCatch:Rarity;archiveId:Id;speciesId:Id;weightG:Gram;grade:Grade;colorId:Id;catchAt:Ms;owner:Owner;manualLocked:boolean;flags:CatchFlags}
 export interface RecordEntry {scopeKey:Id;maxG:Gram;maxFishId:Id;minG:Gram;minFishId:Id;maxTies:Nat;minTies:Nat;rewardBaselineG?:Gram;milestones:Grade[]}
@@ -212,9 +214,11 @@ export type PersistenceView =
   | {status:'READY';identity:SaveIdentity;revision:Nat}
   | {status:'FROZEN';reason:SaveFailure|'SAVE_CORRUPT'|'VERSION_UNSUPPORTED'|'SAVE_UNCERTAIN'|'MIGRATION_FAILED';confirmedFloor:Nat|null;backupRevision?:Nat;corruptMarkerPreview?:CorruptMarkerRecoveryPreview};
 export interface RecoveryOwner {isDestroyed():boolean}
+/** 恢复专用失败原因；其他 SaveFailure 使用场景保持不变。 */
+export type RecoveryFailureReason = SaveFailure|'CLOCK_ERROR';
 export type RecoveryResult =
   | {outcome:'RECOVERED_VALID';save:Extract<LoadResult,{kind:'VALID'}>}
-  | {outcome:'FAILED';reason:SaveFailure;corruptMarkerPreview?:CorruptMarkerRecoveryPreview}
+  | {outcome:'FAILED';reason:RecoveryFailureReason;corruptMarkerPreview?:CorruptMarkerRecoveryPreview}
   | {outcome:'CANCELLED_DESTROYED';mutationStarted:false}
   | {outcome:'COMPLETED_AFTER_DESTROY';mutationStarted:true;result:LoadResult};
 export type RecoverSaveRequest =

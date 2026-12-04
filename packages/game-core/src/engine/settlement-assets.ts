@@ -61,6 +61,9 @@ export function validateAssets(
     if (archive.id !== id || fishArchives.has(archive.fish.id) || !archive.fish.id ||
         !grammage(archive.fish.weightG) || !Number.isSafeInteger(archive.catchAt) ||
         archive.catchAt < archive.fish.biteAt || archive.catchAt > state.cursorMs) invalid('invalid catch archive identity');
+    if (archive.importantEventIds !== undefined && !unique(archive.importantEventIds)) {
+      invalid('invalid important event association');
+    }
     const key = JSON.stringify(archive.cast.version);
     if (!archiveVersions.has(key)) {
       requireVersion(versions, archive.cast.version);

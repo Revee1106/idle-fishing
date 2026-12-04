@@ -40,6 +40,8 @@ export interface RewardContext {
   readonly notices: BaitOverflowNotice[];
   readonly goldEntries: GoldEntry[];
   readonly eventIds: Id[];
+  /** Stable ids of personal events that produced a permanent important fact. */
+  readonly importantEvents?: Set<Id>;
   readonly claims: Set<Id>;
   goldDelta: bigint;
   xpTotal: bigint;
@@ -180,6 +182,7 @@ export class RewardProcessor {
     ctx.mustCommit = true;
     const fresh = eventClaim(ctx, claim);
     if (claim !== undefined && !fresh) return;
+    if (claim !== undefined) ctx.importantEvents?.add(eventId);
     this.enqueueRewardDef(rewardId, { kind: 'EVENT', id: eventId });
   }
 
@@ -274,12 +277,14 @@ export class RewardProcessor {
         const kind = grantEquipment(ctx, reward.equipmentId);
         this.publish('INVENTORY_CHANGED', reward.equipmentId);
         if (kind === 'ROD' && requiredDef(ctx.config.rods, reward.equipmentId, 'reward rod').isSpecial) {
+          if (source.kind === 'EVENT') ctx.importantEvents?.add(source.id);
           ctx.mustCommit = true;
         }
         return;
       }
       case 'DISCOVERY':
         if (unlockDiscovery(ctx, reward.discoveryId, source.id, ctx.archiveId)) {
+          if (source.kind === 'EVENT') ctx.importantEvents?.add(source.id);
           this.publish('DISCOVERY_UNLOCKED', reward.discoveryId);
         }
         return;

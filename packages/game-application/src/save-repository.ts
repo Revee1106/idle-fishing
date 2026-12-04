@@ -1,7 +1,7 @@
 import type {
   CommitResult, ConfigUsage, ControlledCorruptMarkerRecoveryConfirmation, CorruptMarkerRecoveryPreview,
-  DeleteBinding, FilePort, GameState, Id, LoadResult, MigrationApi, Nat, RepositoryRecoverOptions,
-  RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, VersionResolver,
+  DeleteBinding, FilePort, GameState, Id, LoadResult, MigrationApi, Nat, RecoveryFailureReason,
+  RepositoryRecoverOptions, RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, VersionResolver,
 } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical, sha256HexUtf8 } from '@idle-fishing/game-config';
 import { fail } from './ports.ts';
@@ -326,7 +326,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   }
 
   recover(options: RepositoryRecoverOptions): Promise<RecoveryResult> {
-    const failed = (reason: SaveFailure): RecoveryResult => ({ outcome: 'FAILED', reason });
+    const failed = (reason: RecoveryFailureReason): RecoveryResult => ({ outcome: 'FAILED', reason });
     return this.withLock(async () => {
       let mutationStarted = false;
       const cancelled = (): RecoveryResult => ({ outcome: 'CANCELLED_DESTROYED', mutationStarted: false });
@@ -339,6 +339,10 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         if (options.owner.isDestroyed()) return cancelled();
         const scan = await this.scan();
         if (options.owner.isDestroyed()) return cancelled();
+        // Strict recovery clock gate: a device wall below the trusted high-water
+        // mark (or an invalid sample) forbids every recovery write and returns
+        // the dedicated recovery-only CLOCK_ERROR reason.
+        if (!this.recoveryClockValid(scan, options)) return failed('CLOCK_ERROR');
         result = await this.recoverScan(scan, options, mutate);
       } catch (error) {
         if (error instanceof OwnerDestroyed) return cancelled();
@@ -355,14 +359,17 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     }, reason => options.owner.isDestroyed() ? { outcome: 'CANCELLED_DESTROYED', mutationStarted: false } : failed(reason));
   }
 
+  private recoveryClockValid(scan: Scan, options: RepositoryRecoverOptions): boolean {
+    const wall = this.options.recoveryWall?.();
+    if (wall === undefined) return true;
+    const highest = scan.complete[0];
+    const recoveredState = highest?.kind === 'VALID' ? highest.state : options.initialCommitState;
+    return Number.isSafeInteger(wall) && wall >= (recoveredState?.clock.highWaterMs ?? 0);
+  }
+
   private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
     const identity = identityOf(scan.generation);
     const highest = scan.complete[0];
-    const wall = this.options.recoveryWall?.();
-    const recoveredState = highest?.kind === 'VALID' ? highest.state : options.initialCommitState;
-    if (wall !== undefined && (!Number.isSafeInteger(wall) || wall < (recoveredState?.clock.highWaterMs ?? 0))) {
-      return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
-    }
     if (options.mode === 'CONFIRM_CORRUPT_MARKER') {
       const active = this.preview;
       if (!active || !scan.txCorrupt || scan.issue || scan.conflict ||

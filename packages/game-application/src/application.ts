@@ -294,7 +294,7 @@ export class GameApplication implements ApplicationApi {
       if (this.formalSave) {
         const config = this.options.versions.get(candidate.version);
         if (!config) return fail('VERSION_UNSUPPORTED', candidate.version.configVersion);
-        trimSaveHistory(candidate, config, this.options.versions);
+        trimSaveHistory(candidate, config);
       }
       result = await this.options.save.commit(deepCopy(candidate), this.physicalRevision);
     } catch {
@@ -1158,14 +1158,36 @@ export class GameApplication implements ApplicationApi {
         if (this.formalSave) {
           const restored = await this.restoreForeground(true);
           if (!restored.ok) {
-            return { outcome: 'FAILED', reason: restored.error.code === 'CLOCK_ERROR'
-              ? 'CONCURRENT_RECOVERY_STATE_CHANGED' : 'PENDING_RECOVERY_REQUIRED' };
+            // A clock rejection after a physically confirmed recovery keeps the
+            // real committed state and persistence view; only the business gate
+            // stays closed until the wall clock is acceptable again.
+            if (restored.error.code === 'CLOCK_ERROR') {
+              return { outcome: 'FAILED', reason: 'CLOCK_ERROR' };
+            }
+            return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
           }
         }
         this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
         return result;
       }
       if (result.outcome === 'FAILED') {
+        if (result.reason === 'CLOCK_ERROR') {
+          // The clock is the failure cause of this attempt, not a replacement
+          // diagnosis: keep the confirmed floor, backup preview and the active
+          // confirmation context so a corrected clock can retry the same
+          // legal recovery (BE-009-D01 C02).
+          this.clockFrozen = true;
+          return result;
+        }
+        const current = this.persistenceValue;
+        if (result.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED' &&
+            result.corruptMarkerPreview === undefined &&
+            !(current.status === 'FROZEN' && current.corruptMarkerPreview !== undefined)) {
+          // The repository could not prove an identity at all and produced no
+          // refreshed preview. Never degrade an existing frozen/corrupt
+          // diagnosis into a less specific one (BE-009-D01 C04).
+          return result;
+        }
         this.persistenceValue = {
           status: 'FROZEN',
           reason: result.reason,

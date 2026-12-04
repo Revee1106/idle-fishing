@@ -134,7 +134,10 @@ const owner = byTag('kind', {
   TANK: shape({ kind: oneOf('TANK'), tankId: id }),
 });
 const fish = shape({ id, rarityAtCatch: rarity, archiveId: id, speciesId: id, weightG: positive, grade, colorId: id, catchAt: ms, owner, manualLocked: bool, flags });
-const archive = shape({ id, rarityAtCatch: rarity, fish: plannedFish, cast, catchAt: ms, catchEnvironment: environment, flags });
+const archive = shape({
+  id, rarityAtCatch: rarity, fish: plannedFish, cast, catchAt: ms, catchEnvironment: environment, flags,
+  importantEventIds: optional(ids),
+});
 const recordEntry = shape({
   scopeKey: id, maxG: positive, maxFishId: id, minG: positive, minFishId: id, maxTies: nat, minTies: nat,
   rewardBaselineG: optional(positive), milestones: array(grade),
