@@ -1,0 +1,24 @@
+{
+  "schema": "be002-final-wechat-appid-patch-v1",
+  "patchedAtUtc": "2026-12-03T03:55:16.418Z",
+  "buildDir": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project\\build\\be002-wechatgame",
+  "changedField": "project.config.json#appid",
+  "beforeAppid": "touristappid",
+  "afterAppid": "wxe5a726b21f022962",
+  "beforeBundleIdentitySha256": "d1da0eeaf9ebd0cb958899d5580b567ebf9ed0ebcceffa8ee133d6fe99debe20",
+  "afterBundleIdentitySha256": "79622eee6598513a705ac7ef698713b15e2bd2589632f07e808c8e78c5f86f6c",
+  "totalFileCount": 30,
+  "changedFileCount": 1,
+  "changedFiles": [
+    {
+      "rel": "project.config.json",
+      "beforeSha256": "c676d0e163d721a0d95ec5f0f653483b5799c3722aba316abd10ebb8168ca702",
+      "afterSha256": "26f7869d2f4e036359c1e9bdcfe78a39258a8f2d17033c54c4abf2d56935a1f3",
+      "beforeBytes": 466,
+      "afterBytes": 471
+    }
+  ],
+  "allJsUnchanged": true,
+  "unchangedJsFileCount": 13,
+  "mainIndexJsSha256": "dbb65fd841901d4974b27bd221b2b28d8b99c5c9f3c1a2a10908e47459a55f25"
+}

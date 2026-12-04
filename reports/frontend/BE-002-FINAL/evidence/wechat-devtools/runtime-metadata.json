@@ -1,0 +1,51 @@
+{
+  "schema": "be002-final-runtime-metadata-v1",
+  "final01CandidateSha": "b820d85c1b1b7d800cb8d0534ae088555aaba9c5",
+  "frozenCoreSha": "6231b324bb6b2afbe94d3bd4af4dbeb46086f7d9",
+  "buildId": "be002-wechatgame-20261203025712",
+  "buildTimeUtc": "2026-12-03T02:57:12.744Z",
+  "buildTarget": "wechatgame",
+  "artifactManifestSha256": "d247053adaac15b197960e7d1f73240fe7d25cc5ed5456cbbaf03f3e4a96ddc4",
+  "cocosCreatorVersion": "3.8.8",
+  "hostKind": "WECHAT_DEVTOOLS",
+  "runtimeLabel": "Cocos 3.8.8 wechatgame / WeChat DevTools (devtools) / iOS 10.0.1 / WeChat 8.0.5 / SDK 3.18.1",
+  "jsEngineVersion": "unknown",
+  "startedAtUtc": "2026-12-03T04:00:57.805Z",
+  "capabilities": {
+    "hasBigInt": true,
+    "hasDataView": true,
+    "hasDataViewBigUint64": true,
+    "hasTextEncoder": true,
+    "hasWxGlobal": true,
+    "hasWxFileSystemManager": true,
+    "hasWxShareFileMessage": false
+  },
+  "timer": {
+    "available": true,
+    "timerLabel": "wx.getPerformance().now() (calibrated ms, ratio=1.00)",
+    "apiName": "wx.getPerformance().now",
+    "unit": "ms",
+    "divider": 1,
+    "calibrationWallMs": 60,
+    "calibrationRawDelta": 60.19999998807907,
+    "calibrationRatio": 1.003,
+    "rawSample": 80682.70000004768
+  },
+  "platformDetails": {
+    "platform": "devtools",
+    "brand": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "system": "iOS 10.0.1",
+    "wxVersion": "8.0.5",
+    "sdkVersion": "3.18.1",
+    "abi": "unknown",
+    "cpuType": "unknown",
+    "benchmarkLevel": -1,
+    "host": {
+      "appId": "wxe5a726b21f022962",
+      "env": "devtools",
+      "version": "2.01.2510280"
+    },
+    "userDataPathPresent": true
+  }
+}

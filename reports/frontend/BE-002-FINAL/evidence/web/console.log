@@ -1,0 +1,16 @@
+# Cocos Web Console Log (http://127.0.0.1:63037/)
+ConsoleMessageCount: 11
+ConsoleErrorCount: 0
+UncaughtExceptionCount: 0
+
+[2026-12-03T02:55:43.500Z] [TIMEEND] LoadScene db://assets/scenes/Be002Acceptance.scene: 19.85107421875 ms
+[2026-12-03T02:55:43.786Z] [LOG] [BE002-ACCEPTANCE] Initialized on WEB
+[2026-12-03T02:55:43.788Z] [LOG] [BE002-ACCEPTANCE] Candidate: b820d85c1b1b | Core: 6231b324bb6b
+[2026-12-03T02:55:43.789Z] [LOG] [BE002-ACCEPTANCE] Timer: performance.now (DOMHighResTimeStamp ms)
+[2026-12-03T02:55:43.790Z] [LOG] [BE002-ACCEPTANCE] BigInt=true, DataView=true, BigUint64=true
+[2026-12-03T02:55:45.500Z] [LOG] [BE002-ACCEPTANCE] Starting runTargetAcceptance(targetInputs, runtimeLabel)...
+[2026-12-03T02:55:45.657Z] [LOG] [BE002-ACCEPTANCE] Correctness completed in 90.5 ms | schema=be002-final-target-report-v1 | bytes=399277 | d05.rng=6 | d05.smp=52 | d05.gold=12 | envCases=2
+[2026-12-03T02:55:46.980Z] [LOG] [BE002-ACCEPTANCE] Triggered Web download: target-raw.json (399277 B)
+[2026-12-03T02:55:46.993Z] [LOG] [BE002-ACCEPTANCE] Starting runEnvironmentPerformance(performanceInput, monotonicNowMs, timerLabel, runtimeLabel)...
+[2026-12-03T02:55:48.276Z] [LOG] [BE002-ACCEPTANCE] 24h Env Perf done in 1195.5 ms | matchesContinuous=true | cont=50.30..76.50 ms | maxSlice=5.70 ms | slices=266 | bytes=47174
+[2026-12-03T02:55:49.562Z] [LOG] [BE002-ACCEPTANCE] Triggered Web download: environment-performance.json (47174 B)

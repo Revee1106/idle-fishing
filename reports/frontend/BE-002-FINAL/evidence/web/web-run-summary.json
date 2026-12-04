@@ -1,0 +1,47 @@
+{
+  "schema": "be002-final-web-run-summary-v1",
+  "chromeExe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "cdpBrowserVersion": {
+    "browser": "Chrome/158.0.8127.37",
+    "protocolVersion": "1.3",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "v8Version": "15.8.62.31",
+    "webKitVersion": "537.36 (@b8c2be851f62f6a394ec57955d7f31335d7cb6d4)"
+  },
+  "buildId": "be002-web-mobile-20261203025150",
+  "bundleIdentitySha256": "76c14c7c1c9871d50328938cdaf292dc88b1a6c83bae211410ea4e670bbb1593",
+  "runtimeLabel": "Cocos 3.8.8 web-mobile / Win32 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "correctnessRun": {
+    "ok": true,
+    "bytes": 399277,
+    "elapsedMs": 90.5
+  },
+  "performanceRun": {
+    "ok": true,
+    "bytes": 47174,
+    "elapsedMs": 1195.5
+  },
+  "exportChecks": {
+    "exportRawRes": {
+      "ok": true,
+      "detail": "Triggered Web download: target-raw.json (399277 B)"
+    },
+    "exportPerfRes": {
+      "ok": true,
+      "detail": "Triggered Web download: environment-performance.json (47174 B)"
+    }
+  },
+  "finalStatus": {
+    "status": "PERFORMANCE_DONE",
+    "busy": false,
+    "hostKind": "WEB",
+    "runtimeLabel": "Cocos 3.8.8 web-mobile / Win32 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "targetRawBytes": 399277,
+    "performanceBytes": 47174,
+    "errorCount": 0,
+    "errors": []
+  },
+  "consoleErrorCount": 0,
+  "uncaughtExceptionCount": 0,
+  "compareExitCode": 0
+}

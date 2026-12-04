@@ -1,0 +1,104 @@
+{
+  "schema": "be002-final-wechat-audit-v1",
+  "status": "PASS",
+  "buildDir": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project\\build\\be002-wechatgame-r3",
+  "bundleIdentitySha256": "68d4a135235e88040968be8706231f87ccf611145a30196e605a603233294905",
+  "fileCount": 30,
+  "totalBytes": 2177429,
+  "totalKB": 2126.4,
+  "appid": "wxe5a726b21f022962",
+  "compileType": "game",
+  "gameJson": {
+    "deviceOrientation": "portrait",
+    "networkTimeout": {
+      "request": 5000,
+      "connectSocket": 5000,
+      "uploadFile": 5000,
+      "downloadFile": 500000
+    }
+  },
+  "mainJsAnalysis": {
+    "bytes": 294701,
+    "sha256": "5886ae321748884f2b670aab9452fd5ff8419b7d3d5dbcfb0582723c8253c037",
+    "hasBe002Entry": true,
+    "hasFormalReportSchema": true,
+    "hasEnvPerfSchema": true,
+    "hasBigIntCall": true,
+    "hasBigIntLiteral": true,
+    "hasJsbiOrBigIntPolyfill": false,
+    "hasLegacySpike": false
+  },
+  "checks": [
+    {
+      "name": "wechat_build_dir_exists",
+      "status": "PASS",
+      "detail": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project\\build\\be002-wechatgame-r3"
+    },
+    {
+      "name": "required_file_game.js",
+      "status": "PASS",
+      "detail": "game.js"
+    },
+    {
+      "name": "required_file_game.json",
+      "status": "PASS",
+      "detail": "game.json"
+    },
+    {
+      "name": "required_file_project.config.json",
+      "status": "PASS",
+      "detail": "project.config.json"
+    },
+    {
+      "name": "required_file_src/settings.json",
+      "status": "PASS",
+      "detail": "src/settings.json"
+    },
+    {
+      "name": "required_file_assets/main/index.js",
+      "status": "PASS",
+      "detail": "assets/main/index.js"
+    },
+    {
+      "name": "project_config_compileType_game",
+      "status": "PASS",
+      "detail": "compileType=game, appid=wxe5a726b21f022962"
+    },
+    {
+      "name": "game_json_valid",
+      "status": "PASS",
+      "detail": "{\"deviceOrientation\":\"portrait\",\"networkTimeout\":{\"request\":5000,\"connectSocket\":5000,\"uploadFile\":5000,\"downloadFile\":500000}}"
+    },
+    {
+      "name": "bundle_has_Be002AcceptanceEntry",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "bundle_has_formal_target_schema",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "bundle_has_env_perf_schema",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "bundle_preserves_BigInt",
+      "status": "PASS",
+      "detail": "call=true, literal=true"
+    },
+    {
+      "name": "bundle_no_BigInt_polyfill",
+      "status": "PASS",
+      "detail": "polyfill=false"
+    },
+    {
+      "name": "bundle_no_legacy_spike",
+      "status": "PASS",
+      "detail": "legacySpike=false"
+    }
+  ],
+  "errors": []
+}

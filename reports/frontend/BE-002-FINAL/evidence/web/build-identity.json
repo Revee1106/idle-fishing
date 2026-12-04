@@ -1,0 +1,37 @@
+{
+  "target": "web-mobile",
+  "buildId": "be002-web-mobile-20261203025150",
+  "startedAtUtc": "2026-12-03T02:51:51.086Z",
+  "finishedAtUtc": "2026-12-03T02:55:11.934Z",
+  "durationMs": 200848,
+  "command": "\"C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe\" --project E:\\idle-fishing-frontend\\apps\\game-client\\build\\be002-project --build configPath=E:\\idle-fishing-frontend\\apps\\game-client\\build-configs\\buildConfig_web-mobile_be002.json",
+  "cocosRawExitCode": 36,
+  "bundleIdentitySha256": "76c14c7c1c9871d50328938cdaf292dc88b1a6c83bae211410ea4e670bbb1593",
+  "fileCount": 25,
+  "totalBytes": 2264017,
+  "totalKB": 2210.95,
+  "syncManifestSummary": {
+    "final01CandidateSha": "b820d85c1b1b7d800cb8d0534ae088555aaba9c5",
+    "frozenCoreSha": "6231b324bb6b2afbe94d3bd4af4dbeb46086f7d9",
+    "consumedFormalArtifactCount": 51,
+    "artifactManifestSha256": "d247053adaac15b197960e7d1f73240fe7d25cc5ed5456cbbaf03f3e4a96ddc4"
+  },
+  "checks": {
+    "rawOk": true,
+    "missingClassErr": false,
+    "buildFailedPattern": false,
+    "missingRequired": [],
+    "foundBuildId": true,
+    "foundFormalSchema": true,
+    "foundBigIntLiteralInBundle": true,
+    "foundBigIntCallInBundle": true,
+    "foundSpikeMarker": false
+  },
+  "bundleScriptFiles": [
+    {
+      "rel": "assets/main/index.js",
+      "bytes": 290492,
+      "sha256": "09779368ab82d7034714fd88dbad5bc531c698fc8b66a32e2948f2c251a94eef"
+    }
+  ]
+}

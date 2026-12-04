@@ -1,0 +1,105 @@
+{
+  "schema": "be002-final-supplementary-comparison-v1",
+  "comparedAtUtc": "2026-12-03T02:57:10.113Z",
+  "officialComparator": {
+    "command": "node tests/backend/be-002/portable/run-node.mjs compare reports/frontend/BE-002-FINAL/evidence/web/target-raw.json reports/frontend/BE-002-FINAL/evidence/web/target-gates.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "issues": [],
+    "coreMathValid": true,
+    "environmentCases": 2,
+    "d05Summary": {
+      "overallStatus": "PASS",
+      "hardGatesPassed": true,
+      "rngExactMatch": true,
+      "alpha1Checked": 7,
+      "alpha1Failures": [],
+      "goldensChecked": 12,
+      "goldenFailures": [],
+      "bigIntAvailable": true,
+      "sampleSelectedExactMatch": true,
+      "sampleSelectedDiffCount": 0,
+      "sampleSelectedDiffs": [],
+      "diagnosticDifferences": {
+        "powBitDiffs": [],
+        "rawIndexDiffs": [],
+        "clampedIndexDiffs": []
+      }
+    }
+  },
+  "supplementaryFoundationRng": {
+    "baselineFile": "reports/backend/BE-002-FINAL/evidence/portable-node/target-raw.json",
+    "baselineSha256": "8ef97b57884e6204cf6314d12837997421748cc9f0cf2da22086b2e8c95ec10e",
+    "targetSha256": "5b729414ed5569b36b9f9f945322075e28dccf5124cede5075f6085fe522de57",
+    "targetRuntimeLabel": "Cocos 3.8.8 web-mobile / Win32 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "rng02": {
+      "status": "EXACT_MATCH",
+      "continuousLength": 1000,
+      "restoredLength": 1000,
+      "diffCount": 0,
+      "diffs": []
+    },
+    "rng03": {
+      "status": "EXACT_MATCH",
+      "withoutEnvironmentLength": 5,
+      "withEnvironmentLength": 5,
+      "diffCount": 0,
+      "diffs": []
+    }
+  },
+  "supplementaryEnvironmentPerformance": {
+    "status": "EXACT_MATCH",
+    "baselineFile": "reports/backend/BE-002-FINAL/evidence/portable-node/environment-performance.json",
+    "baselineSha256": "4891c952bddf7129526793e1080c25104d96e517443977d03b62cea1aff9fa54",
+    "targetSha256": "e052e38c0a101aa262de02a05cd53bf650eda08161746ae2cd162010b2040dec",
+    "targetRuntimeLabel": "Cocos 3.8.8 web-mobile / Win32 / Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "targetTimer": "performance.now (DOMHighResTimeStamp ms)",
+    "excludedFields": [
+      "runtimeLabel",
+      "timer",
+      "samples[*].continuousMs",
+      "samples[*].slicedTotalMs",
+      "samples[*].maxSliceMs"
+    ],
+    "matchesContinuous": true,
+    "timingStats": {
+      "sampleCount": 5,
+      "continuousMs": [
+        76.5,
+        66.59999999403954,
+        64.59999999403954,
+        50.30000001192093,
+        57.5
+      ],
+      "slicedTotalMs": [
+        104.90000000596046,
+        97.59999999403954,
+        93.90000000596046,
+        83.7999999821186,
+        88.7999999821186
+      ],
+      "maxSliceMs": [
+        5.4000000059604645,
+        5.700000017881393,
+        3.5999999940395355,
+        1.0999999940395355,
+        1.5
+      ],
+      "slices": [
+        266,
+        266,
+        266,
+        266,
+        266
+      ],
+      "minContinuousMs": 50.30000001192093,
+      "maxContinuousMs": 76.5,
+      "minSlicedTotalMs": 83.7999999821186,
+      "maxSlicedTotalMs": 104.90000000596046,
+      "overallMaxSliceMs": 5.700000017881393
+    },
+    "diffCount": 0,
+    "diffs": []
+  },
+  "supplementaryExactMatch": true
+}

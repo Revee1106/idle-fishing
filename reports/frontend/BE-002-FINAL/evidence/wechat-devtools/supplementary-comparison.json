@@ -1,0 +1,230 @@
+{
+  "schema": "be002-final-supplementary-comparison-v1",
+  "comparedAtUtc": "2026-12-03T04:22:41.897Z",
+  "officialComparator": {
+    "command": "node tests/backend/be-002/portable/run-node.mjs compare reports/frontend/BE-002-FINAL/evidence/wechat-devtools/target-raw.json reports/frontend/BE-002-FINAL/evidence/wechat-devtools/target-gates.json",
+    "exitCode": 2,
+    "status": "REVIEW_REQUIRED",
+    "issues": [],
+    "coreMathValid": true,
+    "environmentCases": 2,
+    "d05Summary": {
+      "overallStatus": "REVIEW_REQUIRED",
+      "hardGatesPassed": true,
+      "rngExactMatch": true,
+      "alpha1Checked": 7,
+      "alpha1Failures": [],
+      "goldensChecked": 12,
+      "goldenFailures": [],
+      "bigIntAvailable": true,
+      "sampleSelectedExactMatch": false,
+      "sampleSelectedDiffCount": 4,
+      "sampleSelectedDiffs": [
+        {
+          "id": "CR_SMP_007",
+          "baselineAlgorithm": "float-pow-clamped",
+          "candidateAlgorithm": "float-pow-clamped",
+          "baselineSelectedIdx": 10,
+          "candidateSelectedIdx": 9,
+          "baselineSelectedWeight": 171,
+          "candidateSelectedWeight": 170
+        },
+        {
+          "id": "CR_SMP_013",
+          "baselineAlgorithm": "float-pow-clamped",
+          "candidateAlgorithm": "float-pow-clamped",
+          "baselineSelectedIdx": 98,
+          "candidateSelectedIdx": 99,
+          "baselineSelectedWeight": 99,
+          "candidateSelectedWeight": 100
+        },
+        {
+          "id": "CR_SMP_031",
+          "baselineAlgorithm": "float-pow-clamped",
+          "candidateAlgorithm": "float-pow-clamped",
+          "baselineSelectedIdx": 1,
+          "candidateSelectedIdx": 0,
+          "baselineSelectedWeight": 2,
+          "candidateSelectedWeight": 1
+        },
+        {
+          "id": "CR_SMP_050",
+          "baselineAlgorithm": "float-pow-clamped",
+          "candidateAlgorithm": "float-pow-clamped",
+          "baselineSelectedIdx": 6279819320405415,
+          "candidateSelectedIdx": 6279819320405416,
+          "baselineSelectedWeight": 6279819320405416,
+          "candidateSelectedWeight": 6279819320405417
+        }
+      ],
+      "diagnosticDifferences": {
+        "powBitDiffs": [
+          {
+            "id": "CR_SMP_007",
+            "baselinePowBits": "0x3fed1745d1745d17",
+            "candidatePowBits": "0x3fed1745d1745d16",
+            "baselineRawIdx": 10,
+            "candidateRawIdx": 9,
+            "baselineClampedIdx": 10,
+            "candidateClampedIdx": 9
+          },
+          {
+            "id": "CR_SMP_013",
+            "baselinePowBits": "0x3fefae147ae147ad",
+            "candidatePowBits": "0x3fefae147ae147ae",
+            "baselineRawIdx": 98,
+            "candidateRawIdx": 99,
+            "baselineClampedIdx": 98,
+            "candidateClampedIdx": 99
+          },
+          {
+            "id": "CR_SMP_030",
+            "baselinePowBits": "0x3fb745d1745d1743",
+            "candidatePowBits": "0x3fb745d1745d1742",
+            "baselineRawIdx": 0,
+            "candidateRawIdx": 0,
+            "baselineClampedIdx": 0,
+            "candidateClampedIdx": 0
+          },
+          {
+            "id": "CR_SMP_031",
+            "baselinePowBits": "0x3f847ae147ae147b",
+            "candidatePowBits": "0x3f847ae147ae147a",
+            "baselineRawIdx": 1,
+            "candidateRawIdx": 0,
+            "baselineClampedIdx": 1,
+            "candidateClampedIdx": 0
+          },
+          {
+            "id": "CR_SMP_050",
+            "baselinePowBits": "0x3fe64f765fd8ada9",
+            "candidatePowBits": "0x3fe64f765fd8adaa",
+            "baselineRawIdx": 6279819320405415,
+            "candidateRawIdx": 6279819320405416,
+            "baselineClampedIdx": 6279819320405415,
+            "candidateClampedIdx": 6279819320405416
+          }
+        ],
+        "rawIndexDiffs": [
+          {
+            "id": "CR_SMP_007",
+            "baselineRawIdx": 10,
+            "candidateRawIdx": 9
+          },
+          {
+            "id": "CR_SMP_013",
+            "baselineRawIdx": 98,
+            "candidateRawIdx": 99
+          },
+          {
+            "id": "CR_SMP_031",
+            "baselineRawIdx": 1,
+            "candidateRawIdx": 0
+          },
+          {
+            "id": "CR_SMP_050",
+            "baselineRawIdx": 6279819320405415,
+            "candidateRawIdx": 6279819320405416
+          }
+        ],
+        "clampedIndexDiffs": [
+          {
+            "id": "CR_SMP_007",
+            "baselineClampedIdx": 10,
+            "candidateClampedIdx": 9
+          },
+          {
+            "id": "CR_SMP_013",
+            "baselineClampedIdx": 98,
+            "candidateClampedIdx": 99
+          },
+          {
+            "id": "CR_SMP_031",
+            "baselineClampedIdx": 1,
+            "candidateClampedIdx": 0
+          },
+          {
+            "id": "CR_SMP_050",
+            "baselineClampedIdx": 6279819320405415,
+            "candidateClampedIdx": 6279819320405416
+          }
+        ]
+      }
+    }
+  },
+  "supplementaryFoundationRng": {
+    "baselineFile": "reports/backend/BE-002-FINAL/evidence/portable-node/target-raw.json",
+    "baselineSha256": "8ef97b57884e6204cf6314d12837997421748cc9f0cf2da22086b2e8c95ec10e",
+    "targetSha256": "056c48029abedc152f664836e1fcebe7b23b300e75af53ea8bd6219d0eb01aec",
+    "targetRuntimeLabel": "Cocos 3.8.8 wechatgame / WeChat DevTools (devtools) / iOS 10.0.1 / WeChat 8.0.5 / SDK 3.18.1",
+    "rng02": {
+      "status": "EXACT_MATCH",
+      "continuousLength": 1000,
+      "restoredLength": 1000,
+      "diffCount": 0,
+      "diffs": []
+    },
+    "rng03": {
+      "status": "EXACT_MATCH",
+      "withoutEnvironmentLength": 5,
+      "withEnvironmentLength": 5,
+      "diffCount": 0,
+      "diffs": []
+    }
+  },
+  "supplementaryEnvironmentPerformance": {
+    "status": "EXACT_MATCH",
+    "baselineFile": "reports/backend/BE-002-FINAL/evidence/portable-node/environment-performance.json",
+    "baselineSha256": "4891c952bddf7129526793e1080c25104d96e517443977d03b62cea1aff9fa54",
+    "targetSha256": "becc4fc4b57b672c29a5d590a4465d2f45ba511691e585932d7d2c43777db4ea",
+    "targetRuntimeLabel": "Cocos 3.8.8 wechatgame / WeChat DevTools (devtools) / iOS 10.0.1 / WeChat 8.0.5 / SDK 3.18.1",
+    "targetTimer": "wx.getPerformance().now() (calibrated ms, ratio=1.00)",
+    "excludedFields": [
+      "runtimeLabel",
+      "timer",
+      "samples[*].continuousMs",
+      "samples[*].slicedTotalMs",
+      "samples[*].maxSliceMs"
+    ],
+    "matchesContinuous": true,
+    "timingStats": {
+      "sampleCount": 5,
+      "continuousMs": [
+        172.19999998807907,
+        218.19999998807907,
+        176.60000002384186,
+        122.69999998807907,
+        92
+      ],
+      "slicedTotalMs": [
+        235.39999997615814,
+        326.39999997615814,
+        273.89999997615814,
+        173.30000001192093,
+        198
+      ],
+      "maxSliceMs": [
+        4.100000023841858,
+        10.199999988079071,
+        9.400000035762787,
+        2.199999988079071,
+        9
+      ],
+      "slices": [
+        266,
+        266,
+        266,
+        266,
+        266
+      ],
+      "minContinuousMs": 92,
+      "maxContinuousMs": 218.19999998807907,
+      "minSlicedTotalMs": 173.30000001192093,
+      "maxSlicedTotalMs": 326.39999997615814,
+      "overallMaxSliceMs": 10.199999988079071
+    },
+    "diffCount": 0,
+    "diffs": []
+  },
+  "supplementaryExactMatch": true
+}
