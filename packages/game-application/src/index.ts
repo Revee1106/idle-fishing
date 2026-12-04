@@ -17,6 +17,9 @@ export { fail, storageErrorFor } from './ports.ts';
 export { createReadApi } from './views.ts';
 export type { ReadAccess } from './views.ts';
 export { SerialQueue } from './queue.ts';
+export { ThreeSlotSaveRepository } from './save-repository.ts';
+export type { SaveDomainLock, ThreeSlotSaveOptions } from './save-repository.ts';
+export { validateSaveState } from './save-validation.ts';
 export {
   base64urlDecode, base64urlEncode, decodeCursor, encodeCursor, filterHash, validateLimit,
 } from './pagination.ts';

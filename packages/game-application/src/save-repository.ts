@@ -1,0 +1,456 @@
+import type {
+  CommitResult, ConfigUsage, ControlledCorruptMarkerRecoveryConfirmation, CorruptMarkerRecoveryPreview,
+  DeleteBinding, FilePort, GameState, Id, LoadResult, Nat, RepositoryRecoverOptions,
+  RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, VersionResolver,
+} from '@idle-fishing/contracts';
+import { canonicalStringify, sha256HexCanonical, sha256HexUtf8 } from '@idle-fishing/game-config';
+import { fail } from './ports.ts';
+import {
+  compareRevision, decodeSlot, generationPath, historyPath, isId, isRevision, makeEnvelope, nextRevision,
+  parseGeneration, parseHistory, parseTransaction, removeReadBack, slots, transactionPath, writeMetadata, writeReadBack,
+  type CompleteSlot, type Generation, type History, type Slot, type Transaction,
+} from './save-format.ts';
+import { validateSaveState, validateSaveTransition } from './save-validation.ts';
+
+/** Must cover every cooperating execution context that can access the same files. */
+export interface SaveDomainLock {
+  run<T>(domain: Id, task: () => Promise<T>): Promise<T>;
+}
+export interface ThreeSlotSaveOptions {
+  domain: Id;
+  files: FilePort;
+  lock?: SaveDomainLock;
+  versions: VersionResolver;
+  newId(): Id;
+  usage?: ConfigUsage;
+}
+
+type ValidSlot = Extract<Slot, { kind: 'VALID' }>;
+type Valid = Extract<LoadResult, { kind: 'VALID' }>;
+type Read = { raw: string | null } | { raw?: never; io: true };
+type Mutation = () => void;
+interface Scan {
+  generation: Generation | null;
+  history: History | null;
+  transaction: Transaction | null;
+  txCorrupt: boolean;
+  complete: CompleteSlot[];
+  all: Slot[];
+  records: Read[];
+  floor: Nat | null;
+  issue?: SaveFailure | 'CORRUPT';
+  conflict: boolean;
+}
+
+const ok = <T>(data: T): Result<T> => ({ ok: true, data });
+const same = (a: unknown, b: unknown): boolean => canonicalStringify(a) === canonicalStringify(b);
+const isComplete = (slot: Slot): slot is CompleteSlot => slot.kind === 'VALID' || slot.kind === 'UNSUPPORTED';
+const isIO = (read: Read): read is Extract<Read, { io: true }> => 'io' in read;
+const identityOf = (value: Generation | null): SaveIdentity | null =>
+  value?.epoch == null ? null : { generation: value.generation, epoch: value.epoch };
+const sameEpoch = (left: SaveIdentity, right: SaveIdentity | null): boolean =>
+  left.epoch === right?.epoch && left.generation === right.generation;
+const noMutation = () => {};
+class OwnerDestroyed extends Error {}
+
+export class ThreeSlotSaveRepository implements SaveRepository {
+  private readonly identities = new WeakMap<object, SaveIdentity>();
+  private readonly usage: ConfigUsage;
+  private readonly options: ThreeSlotSaveOptions;
+  private initial: { epoch: string; hash?: string } | null = null;
+  private preview: { confirmation: ControlledCorruptMarkerRecoveryConfirmation; evidence: string } | null = null;
+  private verification = false;
+
+  constructor(options: ThreeSlotSaveOptions) {
+    if (!isId(options.domain)) throw new Error('A storage domain is required');
+    this.options = options;
+    this.usage = options.usage ?? 'RELEASE';
+  }
+
+  /** Identity observed in the same locked operation as the formal result. */
+  identityFor(result: object): SaveIdentity | null {
+    const identity = this.identities.get(result);
+    return identity ? { ...identity } : null;
+  }
+
+  private attach<T extends object>(result: T, identity: SaveIdentity | null): T {
+    if (identity) this.identities.set(result, identity);
+    return result;
+  }
+
+  private async withLock<T>(task: () => Promise<T>, onFailure: (reason: SaveFailure) => T): Promise<T> {
+    const lock = this.options.lock;
+    if (!lock) return onFailure('LOCK_UNAVAILABLE');
+    let entered = false;
+    try {
+      return await lock.run(this.options.domain, () => {
+        entered = true;
+        return task();
+      });
+    } catch {
+      return onFailure(entered ? 'IO_UNAVAILABLE' : 'LOCK_UNAVAILABLE');
+    }
+  }
+
+  private async scan(): Promise<Scan> {
+    const { domain, files, versions } = this.options;
+    const records = await Promise.all([generationPath, historyPath, transactionPath, ...slots].map(async (path): Promise<Read> => {
+      try { return { raw: await files.read(path) }; } catch { return { io: true }; }
+    }));
+    const [generationRaw, historyRaw, txRaw] = records;
+    const all: Slot[] = records.slice(3).map((read, i) => isIO(read) ? { kind: 'IO', slot: i }
+      : decodeSlot(i, read.raw, versions, this.usage));
+    let generation: Generation | null = null;
+    let history: History | null = null;
+    let transaction: Transaction | null = null;
+    let issue: Scan['issue'];
+    let txCorrupt = false;
+    try { generation = parseGeneration(generationRaw.raw ?? null, domain); } catch { issue = 'CORRUPT'; }
+    try { history = parseHistory(historyRaw.raw ?? null, domain); } catch { issue ??= 'HISTORY_STATE_CORRUPT'; }
+    try { transaction = parseTransaction(txRaw.raw ?? null, domain); } catch { txCorrupt = true; }
+    if (isIO(generationRaw)) issue = 'IO_UNAVAILABLE';
+    else if (isIO(historyRaw)) issue ??= 'HISTORY_STATE_UNREADABLE';
+    else if (isIO(txRaw)) issue ??= 'TX_STATE_UNREADABLE';
+    else if (all.some(slot => slot.kind === 'IO')) issue ??= 'PARTIAL_IO_UNAVAILABLE';
+
+    const identity = identityOf(generation);
+    const complete = all.filter(isComplete)
+      .filter(slot => !generation?.retired.includes(slot.envelope.epoch))
+      .sort((a, b) => compareRevision(b.envelope.revision, a.envelope.revision) || a.slot - b.slot);
+    let conflict = complete.some(slot => slot.envelope.epoch !== identity?.epoch) ||
+      complete.some((slot, i) => i > 0 && complete[i - 1].envelope.revision === slot.envelope.revision &&
+        complete[i - 1].envelope.sha256 !== slot.envelope.sha256);
+
+    if (history && !sameEpoch(history, identity)) {
+      if (!generation?.retired.includes(history.epoch)) conflict = true;
+      history = null;
+    }
+    if (transaction && !sameEpoch(transaction, identity)) {
+      if (!generation?.retired.includes(transaction.epoch)) conflict = true;
+      transaction = null;
+    }
+    if (history && transaction) {
+      if (history.revision !== transaction.expectedRevision && history.revision !== transaction.targetRevision) conflict = true;
+      if (history.revision === transaction.targetRevision && history.candidate !== transaction.candidate) conflict = true;
+    }
+    const floor = history?.revision ?? transaction?.expectedRevision ?? null;
+    if (history && complete.some(slot => slot.envelope.revision === history?.revision && slot.envelope.sha256 !== history.candidate)) {
+      conflict = true;
+    }
+    return { generation, history, transaction, txCorrupt, complete, all, records, floor, issue, conflict };
+  }
+
+  private frozen(scan: Scan, reason: SaveFailure, corruptMarkerPreview?: CorruptMarkerRecoveryPreview): LoadResult {
+    const backup = scan.complete.find(slot => slot.kind === 'VALID');
+    return {
+      kind: 'FROZEN', reason, confirmedFloor: scan.floor,
+      ...(backup ? { backup: { epoch: backup.envelope.epoch, revision: backup.envelope.revision } } : {}),
+      ...(corruptMarkerPreview ? { corruptMarkerPreview } : {}),
+    };
+  }
+
+  private valid(scan: Scan, slot: ValidSlot, recovered: boolean): Valid {
+    return this.attach({
+      kind: 'VALID', state: slot.state, schemaVersion: slot.schemaVersion, epoch: slot.envelope.epoch,
+      revision: slot.envelope.revision, recovered,
+    }, identityOf(scan.generation));
+  }
+
+  private evidence(scan: Scan): string {
+    return sha256HexCanonical(scan.records.map(read => isIO(read) ? 'IO' : read.raw === null ? null : sha256HexUtf8(read.raw)));
+  }
+
+  private corruptPreview(scan: Scan): CorruptMarkerRecoveryPreview | undefined {
+    const raw = scan.records[2].raw;
+    if (!scan.txCorrupt || raw == null) return undefined;
+    const { domain } = this.options;
+    const identity = identityOf(scan.generation);
+    const highest = scan.complete[0];
+    const corruptMarkerSha256 = sha256HexUtf8(raw);
+    const slotsSnapshotSha256 = scan.all.some(slot => slot.kind === 'IO') ? null :
+      sha256HexCanonical(scan.records.slice(3).map(read => read.raw == null ? null : sha256HexUtf8(read.raw)));
+    const verifiedRevision = highest?.kind === 'VALID' ? highest.envelope.revision : null;
+    if (!identity || !verifiedRevision || !slotsSnapshotSha256 || scan.issue || scan.conflict ||
+        !scan.history || scan.history.revision !== verifiedRevision) {
+      this.preview = null;
+      return { canConfirmRecovery: false, domain, identity, corruptMarkerSha256, verifiedRevision, slotsSnapshotSha256,
+        warning: 'No completely verified save at the confirmed revision.' };
+    }
+    const binding = {
+      domain, identity, expectedCorruptMarkerSha256: corruptMarkerSha256,
+      expectedValidRevision: verifiedRevision, expectedSlotsSnapshotSha256: slotsSnapshotSha256,
+    };
+    const evidence = this.evidence(scan);
+    if (this.preview?.evidence !== evidence) {
+      this.preview = { evidence, confirmation: { token: this.options.newId(), binding } };
+    }
+    const confirmation = this.preview.confirmation;
+    return { canConfirmRecovery: true, domain, identity, corruptMarkerSha256, verifiedRevision, slotsSnapshotSha256,
+      warning: 'Confirm a full verification write of the current save.', confirmation: JSON.parse(canonicalStringify(confirmation)) };
+  }
+
+  private classify(scan: Scan, allowInitial = false): LoadResult {
+    if (scan.records[0].raw === undefined) return this.frozen(scan, 'IO_UNAVAILABLE');
+    if (scan.issue === 'CORRUPT' || scan.conflict) return { kind: 'CORRUPT', detail: 'untrusted save generation or conflicting evidence' };
+    if (scan.generation?.epoch === null) return { kind: 'DELETED' };
+    if (scan.issue) return this.frozen(scan, scan.issue, this.corruptPreview(scan));
+    const highest = scan.complete[0];
+    if (highest?.kind === 'UNSUPPORTED') return { kind: 'UNSUPPORTED', detail: highest.detail };
+    if (scan.txCorrupt) return this.frozen(scan, 'TX_STATE_CORRUPT', this.corruptPreview(scan));
+    if (scan.transaction) return this.frozen(scan, 'PENDING_RECOVERY_REQUIRED');
+    if (this.verification) return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
+    if (!scan.generation) {
+      if (scan.records.every(read => read.raw === null)) return { kind: 'EMPTY' };
+      return { kind: 'CORRUPT', detail: 'files without save generation' };
+    }
+    if (!scan.history) {
+      if (allowInitial && !highest && scan.all.every(slot => slot.kind === 'EMPTY')) return { kind: 'EMPTY' };
+      return this.frozen(scan, highest ? 'HISTORY_STATE_CORRUPT' : 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+    }
+    if (!highest) {
+      return scan.all.some(slot => slot.kind === 'CORRUPT') ? { kind: 'CORRUPT', detail: 'all save slots are invalid' }
+        : this.frozen(scan, 'SAVE_DISAPPEARED_PENDING_RECOVERY');
+    }
+    if (highest.envelope.revision !== scan.history.revision) return this.frozen(scan, 'REVISION_REGRESSION_PENDING_RECOVERY');
+    return this.valid(scan, highest, scan.all.some(slot => slot.kind === 'CORRUPT'));
+  }
+
+  load(): Promise<LoadResult> {
+    return this.withLock(async () => this.classify(await this.scan()), reason => ({ kind: 'FROZEN', reason, confirmedFloor: null }));
+  }
+
+  beginEpoch(epoch: Id): Promise<Result<void>> {
+    return this.withLock(async () => {
+      if (!isId(epoch)) return fail('INVALID_ARGUMENT');
+      const scan = await this.scan();
+      const previous = scan.generation;
+      if (previous?.epoch === epoch && this.initial?.epoch === epoch && !scan.history && !scan.transaction &&
+          !scan.issue && !scan.conflict) return ok(undefined);
+      const load = this.classify(scan);
+      if (scan.records.some(isIO)) return fail('SAVE_IO', 'incomplete generation evidence');
+      if (load.kind !== 'EMPTY' && load.kind !== 'DELETED') return fail('SAVE_UNCERTAIN', 'storage already has an active generation');
+      if (previous?.retired.includes(epoch)) return fail('SAVE_UNCERTAIN', 'epoch was already retired');
+      const generation: Generation = { generation: nextRevision(previous?.generation ?? null), epoch, retired: previous?.retired ?? [] };
+      this.initial = { epoch };
+      try {
+        if (load.kind === 'DELETED') await this.cleanup();
+        await writeMetadata(this.options.files, this.options.domain, generationPath, generation);
+        this.verification = false;
+      } catch {
+        return fail('SAVE_UNCERTAIN', 'generation authorization was not confirmed');
+      }
+      return this.attach(ok(undefined), { generation: generation.generation, epoch });
+    }, reason => fail('SAVE_IO', reason));
+  }
+
+  private selectSlot(scan: Scan, highest?: CompleteSlot): number {
+    const available = scan.all.find(slot => slot.kind === 'EMPTY' || slot.kind === 'CORRUPT');
+    if (available) return available.slot;
+    const replacement = scan.complete.filter(slot => slot.slot !== highest?.slot)
+      .sort((a, b) => compareRevision(a.envelope.revision, b.envelope.revision) || a.slot - b.slot)[0];
+    if (!replacement) throw new Error('no safe save slot');
+    return replacement.slot;
+  }
+
+  private async writeCandidate(
+    state: Readonly<GameState>, scan: Scan, identity: SaveIdentity, previous: Nat | null, mutate: Mutation,
+  ): Promise<CommitResult> {
+    const envelope = makeEnvelope(state, nextRevision(previous));
+    const slot = this.selectSlot(scan, scan.complete[0]);
+    const marker: Transaction = {
+      ...identity, expectedRevision: previous, targetRevision: envelope.revision, slot,
+      candidate: envelope.sha256, requiresWriteVerification: true,
+    };
+    if (previous === null && this.initial?.epoch === identity.epoch) this.initial.hash = envelope.sha256;
+    const { domain, files } = this.options;
+    mutate();
+    try {
+      await writeMetadata(files, domain, transactionPath, marker);
+      await writeReadBack(files, slots[slot], canonicalStringify(envelope));
+      await this.confirm(marker);
+    } catch {
+      this.verification = true;
+      return { kind: 'UNCERTAIN', detail: 'candidate, history or transaction cleanup was not confirmed' };
+    }
+    this.verification = false;
+    this.initial = null;
+    return this.attach({ kind: 'COMMITTED', revision: envelope.revision }, identity);
+  }
+
+  private async confirm(marker: Transaction): Promise<void> {
+    const { domain, files } = this.options;
+    const history: History = {
+      generation: marker.generation, epoch: marker.epoch, revision: marker.targetRevision, candidate: marker.candidate,
+    };
+    await writeMetadata(files, domain, historyPath, history);
+    await removeReadBack(files, transactionPath);
+  }
+
+  commit(state: Readonly<GameState>, expectedRevision: Nat | null): Promise<CommitResult> {
+    return this.withLock(async () => {
+      const scan = await this.scan();
+      const identity = identityOf(scan.generation);
+      if (!identity || identity.epoch !== state?.saveEpoch) return { kind: 'CONFLICT', detail: 'save epoch changed' };
+      const initial = expectedRevision === null && this.initial?.epoch === identity.epoch;
+      const load = this.classify(scan, initial);
+      if (load.kind === 'FROZEN') return { kind: 'FROZEN', reason: load.reason };
+      if (!(initial && load.kind === 'EMPTY') && !(load.kind === 'VALID' && load.revision === expectedRevision)) {
+        return { kind: 'CONFLICT', detail: 'save revision changed or is unavailable' };
+      }
+      try {
+        const serialized = canonicalStringify(state);
+        const candidate = validateSaveState(JSON.parse(serialized), this.options.versions, this.usage);
+        if (!candidate.ok) return { kind: 'FAILED', detail: candidate.error.detail ?? candidate.error.code };
+        const before = scan.complete[0];
+        if (before?.kind === 'VALID') validateSaveTransition(before.state, candidate.data);
+        return await this.writeCandidate(candidate.data, scan, identity, expectedRevision, noMutation);
+      } catch (error) {
+        return { kind: 'FAILED', detail: error instanceof Error ? error.message : 'invalid save candidate' };
+      }
+    }, reason => ({ kind: 'FROZEN', reason }));
+  }
+
+  recover(options: RepositoryRecoverOptions): Promise<RecoveryResult> {
+    const failed = (reason: SaveFailure): RecoveryResult => ({ outcome: 'FAILED', reason });
+    return this.withLock(async () => {
+      let mutationStarted = false;
+      const cancelled = (): RecoveryResult => ({ outcome: 'CANCELLED_DESTROYED', mutationStarted: false });
+      const mutate = () => {
+        if (!mutationStarted && options.owner.isDestroyed()) throw new OwnerDestroyed();
+        mutationStarted = true;
+      };
+      let result: LoadResult;
+      try {
+        if (options.owner.isDestroyed()) return cancelled();
+        const scan = await this.scan();
+        if (options.owner.isDestroyed()) return cancelled();
+        result = await this.recoverScan(scan, options, mutate);
+      } catch (error) {
+        if (error instanceof OwnerDestroyed) return cancelled();
+        if (!mutationStarted) return failed('IO_UNAVAILABLE');
+        this.verification = true;
+        result = { kind: 'FROZEN', reason: 'WRITE_CAPABILITY_UNAVAILABLE', confirmedFloor: null };
+      }
+      if (options.owner.isDestroyed()) {
+        return mutationStarted ? { outcome: 'COMPLETED_AFTER_DESTROY', mutationStarted: true, result } : cancelled();
+      }
+      if (result.kind === 'VALID') return { outcome: 'RECOVERED_VALID', save: result };
+      if (result.kind === 'FROZEN') return { outcome: 'FAILED', reason: result.reason, corruptMarkerPreview: result.corruptMarkerPreview };
+      return failed('CONCURRENT_RECOVERY_STATE_CHANGED');
+    }, reason => options.owner.isDestroyed() ? { outcome: 'CANCELLED_DESTROYED', mutationStarted: false } : failed(reason));
+  }
+
+  private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
+    const identity = identityOf(scan.generation);
+    const highest = scan.complete[0];
+    if (options.mode === 'CONFIRM_CORRUPT_MARKER') {
+      const active = this.preview;
+      if (!active || !scan.txCorrupt || scan.issue || scan.conflict ||
+          !same(options.confirmation, active.confirmation) || active.evidence !== this.evidence(scan) ||
+          !identity || highest?.kind !== 'VALID') {
+        return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED', this.corruptPreview(scan));
+      }
+      this.preview = null;
+      return this.checkpoint(scan, highest, identity, mutate);
+    }
+    const load = this.classify(scan);
+    if (!identity || scan.issue || scan.conflict || scan.txCorrupt || load.kind === 'UNSUPPORTED') return load;
+    const tx = scan.transaction;
+    if (tx?.expectedRevision === null || (!tx && !scan.history && !highest)) {
+      const candidate = options.initialCommitState;
+      if (this.initial?.epoch !== identity.epoch || !candidate || candidate.saveEpoch !== identity.epoch) {
+        return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+      }
+      const envelope = makeEnvelope(candidate, '1');
+      if (envelope.sha256 !== this.initial.hash || (tx && envelope.sha256 !== tx.candidate)) {
+        return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+      }
+      if (highest?.kind === 'VALID' && highest.envelope.sha256 === envelope.sha256 && tx) {
+        mutate();
+        await writeReadBack(this.options.files, slots[highest.slot], highest.raw);
+        await this.confirm(tx);
+        this.initial = null;
+        this.verification = false;
+      } else {
+        const commit = await this.writeCandidate(candidate, scan, identity, null, mutate);
+        if (commit.kind !== 'COMMITTED') return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
+      }
+      return this.recoveredLoad();
+    }
+    if (!tx && !this.verification) return load;
+    if (highest?.kind !== 'VALID' || !scan.floor) return this.frozen(scan, 'SAVE_DISAPPEARED_PENDING_RECOVERY');
+    if (tx && highest.envelope.revision === tx.targetRevision) {
+      if (highest.slot !== tx.slot || highest.envelope.sha256 !== tx.candidate) {
+        return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+      }
+      const previous = scan.complete.find(s => s.envelope.revision === tx.expectedRevision);
+      if (previous?.kind !== 'VALID') return this.frozen(scan, 'REVISION_REGRESSION_PENDING_RECOVERY');
+      validateSaveTransition(previous.state, highest.state);
+      // The locked scan already verified the full candidate. Confirm it without
+      // overwriting it, then prove further writes on a different slot.
+      mutate();
+      await writeMetadata(this.options.files, this.options.domain, historyPath, {
+        ...identity, revision: tx.targetRevision, candidate: tx.candidate,
+      } satisfies History);
+    } else if (highest.envelope.revision !== scan.floor ||
+        (tx && highest.envelope.revision !== tx.expectedRevision)) {
+      return this.frozen(scan, 'REVISION_REGRESSION_PENDING_RECOVERY');
+    }
+    return this.checkpoint(scan, highest, identity, mutate);
+  }
+
+  private async checkpoint(scan: Scan, slot: ValidSlot, identity: SaveIdentity, mutate: Mutation): Promise<LoadResult> {
+    const commit = await this.writeCandidate(slot.state, scan, identity, slot.envelope.revision, mutate);
+    return commit.kind === 'COMMITTED' ? this.recoveredLoad() : this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
+  }
+
+  private async recoveredLoad(): Promise<LoadResult> {
+    const scan = await this.scan();
+    const result = this.classify(scan);
+    const highest = scan.complete[0];
+    return result.kind === 'VALID' && highest?.kind === 'VALID' ? this.valid(scan, highest, true) : result;
+  }
+
+  private binding(scan: Scan): DeleteBinding {
+    return {
+      domain: this.options.domain, identity: identityOf(scan.generation),
+      revision: scan.complete[0]?.envelope.revision ?? scan.floor, evidenceHash: this.evidence(scan),
+    };
+  }
+
+  observe(): Promise<Result<Omit<DeleteBinding, 'domain'>>> {
+    return this.withLock(async () => {
+      const scan = await this.scan();
+      if (scan.records.some(isIO)) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
+      const { identity, revision, evidenceHash } = this.binding(scan);
+      return ok({ identity, revision, evidenceHash });
+    }, reason => fail('SAVE_IO', reason));
+  }
+
+  private async cleanup(): Promise<void> {
+    for (const path of [...slots, transactionPath, historyPath]) await removeReadBack(this.options.files, path);
+  }
+
+  clear(binding: DeleteBinding): Promise<Result<void>> {
+    return this.withLock(async () => {
+      const scan = await this.scan();
+      if (scan.records.some(isIO)) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
+      if (scan.generation?.epoch === null || scan.records.every(read => read.raw === null) ||
+          !same(this.binding(scan), binding)) return fail('CONFIRM_REQUIRED', 'save evidence changed');
+      const previous = scan.generation;
+      if (!previous) return fail('SAVE_CORRUPT', 'generation cannot be established');
+      const epoch = previous.epoch!;
+      const tombstone = { generation: nextRevision(previous.generation), epoch: null, retired: [...previous.retired, epoch] };
+      try {
+        await writeMetadata(this.options.files, this.options.domain, generationPath, tombstone);
+      } catch {
+        return fail('SAVE_UNCERTAIN', 'delete tombstone was not confirmed');
+      }
+      this.preview = null;
+      this.initial = null;
+      this.verification = false;
+      try { await this.cleanup(); } catch { /* The confirmed tombstone fences retired slots. */ }
+      return ok(undefined);
+    }, reason => fail('SAVE_IO', reason));
+  }
+}
