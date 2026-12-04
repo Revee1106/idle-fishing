@@ -10,7 +10,8 @@
   },
   "script": {
     "importMap": "",
-    "preserveSymlinks": false
+    "preserveSymlinks": false,
+    "loose": false
   },
   "custom_joint_texture_layouts": []
 }

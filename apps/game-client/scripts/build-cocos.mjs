@@ -17,13 +17,39 @@ const clientRoot = path.resolve(__dirname, '..');
 const target = process.argv[2] || 'web-mobile';
 
 const CONFIG_MAP = {
-  'web-mobile': path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile.json'),
-  wechatgame: path.join(clientRoot, 'build-configs', 'buildConfig_wechatgame.json'),
+  'web-mobile': {
+    configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile.json'),
+    outName: 'web-mobile',
+  },
+  'web-mobile-fe002-dev': {
+    configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_fe002_dev.json'),
+    outName: 'web-mobile-fe002-dev',
+  },
+  'web-mobile-s0': {
+    configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_s0.json'),
+    outName: 'web-mobile-s0',
+  },
+  wechatgame: {
+    configPath: path.join(clientRoot, 'build-configs', 'buildConfig_wechatgame.json'),
+    outName: 'wechatgame',
+  },
 };
 
 if (!CONFIG_MAP[target]) {
-  console.error(`Unsupported target "${target}". Expected: web-mobile | wechatgame`);
+  console.error(
+    `Unsupported target "${target}". Expected: web-mobile | web-mobile-fe002-dev | web-mobile-s0 | wechatgame`
+  );
   process.exit(2);
+}
+
+// Ensure formal BE-008 dist/cocos runtime artifacts are synced & audited before Cocos build
+const syncScript = path.join(__dirname, 'sync-be008-runtime.mjs');
+if (fs.existsSync(syncScript)) {
+  const syncRes = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
+  if (syncRes.status !== 0) {
+    console.error(`[FE-002 Build] BE-008 runtime artifact sync failed with exit code ${syncRes.status}`);
+    process.exit(syncRes.status || 1);
+  }
 }
 
 const cocosExe =
@@ -35,22 +61,23 @@ if (!fs.existsSync(cocosExe)) {
   process.exit(3);
 }
 
-const configPath = CONFIG_MAP[target];
+const { configPath, outName } = CONFIG_MAP[target];
 const args = ['--project', clientRoot, '--build', `configPath=${configPath}`];
 
-console.log(`[FE-000 Build] Target: ${target}`);
-console.log(`[FE-000 Build] Exe: ${cocosExe}`);
-console.log(`[FE-000 Build] Args: ${JSON.stringify(args)}`);
+console.log(`[FE-002 Build] Target: ${target}`);
+console.log(`[FE-002 Build] Exe: ${cocosExe}`);
+console.log(`[FE-002 Build] Args: ${JSON.stringify(args)}`);
 
 const t0 = Date.now();
 const result = spawnSync(cocosExe, args, {
   cwd: clientRoot,
   encoding: 'utf8',
   windowsHide: true,
+  maxBuffer: 50 * 1024 * 1024,
 });
 const elapsedMs = Date.now() - t0;
 
-const outDir = path.join(clientRoot, 'build', target);
+const outDir = path.join(clientRoot, 'build', outName);
 const exists = fs.existsSync(outDir);
 
 function dirSize(dir) {
@@ -106,10 +133,10 @@ if (!rawOk) {
 
 // Strict artifact manifest validation (V02 + I02)
 const errors = [];
-if (target === 'web-mobile') {
+if (target === 'web-mobile' || target === 'web-mobile-fe002-dev' || target === 'web-mobile-s0') {
   for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources', 'assets/spike-pack']) {
     if (!fs.existsSync(path.join(outDir, rel))) {
-      errors.push(`Missing required web-mobile artifact: ${rel}`);
+      errors.push(`Missing required ${target} artifact: ${rel}`);
     }
   }
 } else if (target === 'wechatgame') {

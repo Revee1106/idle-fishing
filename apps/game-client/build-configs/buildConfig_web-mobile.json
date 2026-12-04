@@ -19,13 +19,13 @@
   "useSplashScreen": false,
   "bundleCommonChunk": false,
   "packAutoAtlas": false,
-  "startScene": "1f0e2d3c-4b5a-4678-9abc-def012345678",
+  "startScene": "fe002101-4a1b-4c2d-8e3f-112233445566",
   "outputName": "web-mobile",
   "taskName": "web-mobile",
   "scenes": [
     {
-      "url": "db://assets/scenes/Boot.scene",
-      "uuid": "1f0e2d3c-4b5a-4678-9abc-def012345678"
+      "url": "db://assets/scenes/MainGame.scene",
+      "uuid": "fe002101-4a1b-4c2d-8e3f-112233445566"
     }
   ],
   "packages": {

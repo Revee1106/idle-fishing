@@ -5,7 +5,20 @@
  *   (returning to the same pageId creates a fresh mount context and never revives an exited context).
  */
 
-export type ShellPageId = 'boot' | 'home' | 'recovery' | 'deleted' | 'reports';
+export type ShellPageId =
+  | 'boot'
+  | 'home'
+  | 'gear'
+  | 'stats'
+  | 'shop'
+  | 'warehouse'
+  | 'aquarium'
+  | 'policies'
+  | 'collection'
+  | 'ads'
+  | 'recovery'
+  | 'deleted'
+  | 'reports';
 
 export type UnsubscribeFn = () => void;
 

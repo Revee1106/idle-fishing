@@ -14,5 +14,8 @@
     "./fe001-shell.test.ts",
     "../../../apps/game-client/assets/scripts/app/**/*.ts",
     "../../../apps/game-client/assets/scripts/testing/**/*.ts"
+  ],
+  "exclude": [
+    "../../../apps/game-client/assets/scripts/testing/Fe002DevBootEntry.ts"
   ]
 }

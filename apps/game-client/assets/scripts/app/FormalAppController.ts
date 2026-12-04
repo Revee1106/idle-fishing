@@ -18,6 +18,9 @@
  * - Pre-initial-commit & in-flight operation command gates (CMD-T20, R1-04)
  */
 import type {
+  AchievementView,
+  AdmissionResult,
+  Aggregate,
   ApplicationApi,
   ApplicationNotice,
   ApplicationUpdate,
@@ -28,23 +31,40 @@ import type {
   CommandReply,
   ControlledCorruptMarkerRecoveryConfirmation,
   CorruptMarkerRecoveryPreview,
+  DeleteChallenge,
+  EquipmentView,
   ErrorCode,
   Id,
   Nat,
+  OfferView,
   OfflineReport,
+  Page,
+  PageRequest,
   PersistenceView,
   PlayerView,
   Policies,
+  PublicCatchArchive,
+  PublicFish,
   PublicFishing,
+  PublicRecordEntry,
+  ReadApi,
   RecoveryResult,
+  RegionView,
   Result,
   RunState,
   SaveFailure,
+  Selection,
+  SpeciesView,
   StartNewGameReply,
+  TankView,
 } from '@idle-fishing/contracts';
 import type { ShellPageId, UnsubscribeFn } from './ShellNavigation';
 
-export type ShellBindingMode = 'PRODUCTION_REAL' | 'PRODUCTION_UNBOUND' | 'EXPLICIT_DEV_MOCK';
+export type ShellBindingMode =
+  | 'PRODUCTION_REAL'
+  | 'PRODUCTION_UNBOUND'
+  | 'EXPLICIT_DEV_MOCK'
+  | 'EXPLICIT_DEV_REAL_ENGINE';
 
 export interface ShellNoticeEntry {
   readonly id: string;
@@ -69,6 +89,7 @@ export interface LastCommandFeedback {
   readonly seq: Nat;
   readonly expectedRevision: Nat;
   readonly commandType: Command['type'];
+  readonly envelope?: CommandEnvelope;
   readonly ok: boolean;
   readonly reply?: CommandReply;
   readonly errorCode?: ErrorCode;
@@ -103,7 +124,13 @@ export interface ShellInventorySummary {
   readonly warehouseTierId: Id;
   readonly capacity: number;
   readonly count: number;
+  readonly pending?: PublicFish;
 }
+
+export type ShellTankCatalogItem = ReturnType<ReadApi['tankCatalog']>[number];
+export type ShellDiscoveryItem = ReturnType<ReadApi['discoveries']>[number];
+export type ShellAdOptionItem = ReturnType<ReadApi['adOptions']>[number];
+export type ShellAdStatus = ReturnType<ReadApi['adStatus']>;
 
 export interface ShellViewState {
   readonly bindingMode: ShellBindingMode;
@@ -119,12 +146,24 @@ export interface ShellViewState {
   readonly canStartNewGame: boolean;
   readonly canConfirmCorruptMarker: boolean;
   readonly canRecoverStandard: boolean;
+  readonly canRequestDelete: boolean;
   readonly corruptMarkerPreview: CorruptMarkerRecoveryPreview | null;
   readonly activeReconfirmationPrompt: ActiveReconfirmationPrompt | null;
+  readonly activeDeleteChallenge: DeleteChallenge | null;
   readonly player: PlayerView | null;
   readonly fishing: PublicFishing | null;
   readonly policies: Policies | null;
   readonly inventory: ShellInventorySummary | null;
+  readonly regions: readonly RegionView[];
+  readonly offers: readonly OfferView[];
+  readonly equipmentCatalog: readonly EquipmentView[];
+  readonly tanks: readonly TankView[];
+  readonly tankCatalog: readonly ShellTankCatalogItem[];
+  readonly achievements: readonly AchievementView[];
+  readonly discoveries: readonly ShellDiscoveryItem[];
+  readonly statistics: Aggregate | null;
+  readonly adOptions: readonly ShellAdOptionItem[];
+  readonly adStatus: ShellAdStatus;
   readonly reports: readonly OfflineReport[];
   readonly offlineOverflowSummary: readonly OfflineOverflowRow[];
   readonly notices: readonly ShellNoticeEntry[];
@@ -138,6 +177,7 @@ export interface ShellViewState {
   readonly commandInFlight: boolean;
   readonly startNewGameInFlight: boolean;
   readonly recoveryInFlight: boolean;
+  readonly deleteInFlight: boolean;
 }
 
 export interface FormalAppControllerOptions {
@@ -290,7 +330,7 @@ function sameReadyIdentity(a: PersistenceView, b: PersistenceView): boolean {
   return a.identity.generation === b.identity.generation && a.identity.epoch === b.identity.epoch;
 }
 
-type OperationKind = 'INIT' | 'COMMAND' | 'RECOVERY' | 'NEW_GAME';
+type OperationKind = 'INIT' | 'COMMAND' | 'RECOVERY' | 'NEW_GAME' | 'DELETE';
 
 interface ActiveOperationOwner {
   readonly token: number;
@@ -321,6 +361,7 @@ interface SyncOverrides {
   readonly lastCommand?: LastCommandFeedback;
   readonly lastRecovery?: LastRecoveryFeedback | null;
   readonly lastNewGame?: LastNewGameFeedback | null;
+  readonly activeDeleteChallenge?: DeleteChallenge | null;
   readonly initialized?: boolean;
   readonly updateReasons?: readonly ApplicationUpdateReason[];
 }
@@ -367,12 +408,24 @@ export class FormalAppController {
       canStartNewGame: false,
       canConfirmCorruptMarker: false,
       canRecoverStandard: false,
+      canRequestDelete: false,
       corruptMarkerPreview: null,
       activeReconfirmationPrompt: null,
+      activeDeleteChallenge: null,
       player: null,
       fishing: null,
       policies: null,
       inventory: null,
+      regions: [],
+      offers: [],
+      equipmentCatalog: [],
+      tanks: [],
+      tankCatalog: [],
+      achievements: [],
+      discoveries: [],
+      statistics: null,
+      adOptions: [],
+      adStatus: undefined,
       reports: [],
       offlineOverflowSummary: [],
       notices: [],
@@ -393,6 +446,7 @@ export class FormalAppController {
       commandInFlight: false,
       startNewGameInFlight: false,
       recoveryInFlight: false,
+      deleteInFlight: false,
     };
   }
 
@@ -437,6 +491,10 @@ export class FormalAppController {
     return this.activeOp?.kind === 'NEW_GAME';
   }
 
+  private isDeleteInFlight(): boolean {
+    return this.activeOp?.kind === 'DELETE';
+  }
+
   private hasActiveOperation(): boolean {
     return this.activeOp !== null;
   }
@@ -451,6 +509,8 @@ export class FormalAppController {
         return 'NEW_GAME_IN_FLIGHT';
       case 'RECOVERY':
         return 'RECOVERY_IN_FLIGHT';
+      case 'DELETE':
+        return 'DELETE_IN_FLIGHT';
       default:
         return 'SHELL_OPERATION_IN_FLIGHT';
     }
@@ -484,10 +544,12 @@ export class FormalAppController {
       commandInFlight: kind === 'COMMAND',
       startNewGameInFlight: kind === 'NEW_GAME',
       recoveryInFlight: kind === 'RECOVERY',
+      deleteInFlight: kind === 'DELETE',
       canDispatchBusinessCommands: false,
       canStartNewGame: false,
       canConfirmCorruptMarker: false,
       canRecoverStandard: false,
+      canRequestDelete: false,
     });
   }
 
@@ -766,6 +828,7 @@ export class FormalAppController {
                 seq: envelope.seq,
                 expectedRevision: envelope.expectedRevision,
                 commandType: command.type,
+                envelope,
                 ok: true,
                 reply: res.data,
               }
@@ -779,6 +842,7 @@ export class FormalAppController {
               seq: envelope.seq,
               expectedRevision: envelope.expectedRevision,
               commandType: command.type,
+              envelope,
               ok: false,
               errorCode: res.error.code,
               errorDetail: res.error.detail,
@@ -787,6 +851,166 @@ export class FormalAppController {
           : undefined,
       };
     });
+    return res;
+  }
+
+  /**
+   * Legal idempotent retry of a previously constructed CommandEnvelope (FE-002-D).
+   * Preserves original seq / expectedRevision / command verbatim without fabricating a new seq.
+   */
+  async dispatchCommandWithEnvelope(envelope: CommandEnvelope): Promise<Result<CommandReply>> {
+    if (this.destroyed) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
+    }
+    if (this.hasActiveOperation()) {
+      return {
+        ok: false,
+        error: {
+          code: 'BUSY',
+          detail: this.getActiveOperationDetail(),
+          retryable: true,
+        },
+      };
+    }
+
+    const initialSnap = this.readLiveCoreSnapshot();
+    if (!initialSnap.ok) {
+      const blocked: Result<CommandReply> = {
+        ok: false,
+        error: { code: 'NOT_RUNNING', detail: `COMMAND_READ_UNAVAILABLE:${initialSnap.errorMessage}`, retryable: true },
+      };
+      this.publishDegradedProjection({ lastError: blocked.error }, initialSnap.errorMessage);
+      return blocked;
+    }
+    if (initialSnap.meta.runState !== 'RUNNING' || initialSnap.persistence.status !== 'READY') {
+      const blocked: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code: 'NOT_RUNNING',
+          detail: `COMMAND_GATE_BLOCKED:${initialSnap.meta.runState}:${initialSnap.persistence.status}`,
+          retryable: false,
+        },
+      };
+      this.publishProjectionFromSnapshot(initialSnap, { lastError: blocked.error });
+      return blocked;
+    }
+
+    const opToken = this.acquireOperation('COMMAND');
+    this.lastCommandOwnerToken = opToken;
+    this.publishOperationStarted('COMMAND');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+
+    let res: Result<CommandReply>;
+    try {
+      res = await this.app.dispatch(envelope);
+    } catch (err) {
+      res = {
+        ok: false,
+        error: {
+          code: 'BUSY',
+          detail: `DISPATCH_EXCEPTION:${err instanceof Error ? err.message : String(err)}`,
+          retryable: true,
+        },
+      };
+    } finally {
+      if (this.destroyed) {
+        this.releaseOperation(opToken);
+      }
+    }
+
+    if (this.destroyed) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return res;
+    }
+
+    const isLatestOp = opToken === this.lastCommandOwnerToken;
+    this.settleOperationAndPublish(opToken, () => {
+      if (res.ok === true) {
+        return {
+          lastError: null,
+          lastCommand: isLatestOp
+            ? {
+                seq: envelope.seq,
+                expectedRevision: envelope.expectedRevision,
+                commandType: envelope.command.type,
+                envelope,
+                ok: true,
+                reply: res.data,
+              }
+            : undefined,
+        };
+      }
+      return {
+        lastError: res.error,
+        lastCommand: isLatestOp
+          ? {
+              seq: envelope.seq,
+              expectedRevision: envelope.expectedRevision,
+              commandType: envelope.command.type,
+              envelope,
+              ok: false,
+              errorCode: res.error.code,
+              errorDetail: res.error.detail,
+              retryable: res.error.retryable,
+            }
+          : undefined,
+      };
+    });
+    return res;
+  }
+
+  /**
+   * Drives formal ApplicationApi.tick() while in RUNNING + READY without fabricating
+   * business rewards or mutating state on the frontend.
+   */
+  async tick(): Promise<Result<void>> {
+    if (this.destroyed) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
+    }
+    if (this.hasActiveOperation()) {
+      return { ok: false, error: { code: 'BUSY', detail: this.getActiveOperationDetail(), retryable: true } };
+    }
+    const snap = this.readLiveCoreSnapshot(undefined, 1);
+    if (!snap.ok) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: snap.errorMessage, retryable: true } };
+    }
+    if (snap.meta.runState !== 'RUNNING' || snap.persistence.status !== 'READY') {
+      return {
+        ok: false,
+        error: { code: 'NOT_RUNNING', detail: `TICK_GATE_BLOCKED:${snap.meta.runState}:${snap.persistence.status}`, retryable: false },
+      };
+    }
+
+    let res: Result<void>;
+    try {
+      res = await this.app.tick();
+    } catch (err) {
+      res = {
+        ok: false,
+        error: {
+          code: 'BUSY',
+          detail: `TICK_EXCEPTION:${err instanceof Error ? err.message : String(err)}`,
+          retryable: true,
+        },
+      };
+    }
+    if (this.destroyed) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    this.syncFromReadApi(res.ok === true ? {} : { lastError: res.error });
     return res;
   }
 
@@ -1258,6 +1482,174 @@ export class FormalAppController {
     return res;
   }
 
+  async requestDelete(): Promise<Result<DeleteChallenge>> {
+    if (this.destroyed) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
+    }
+    if (this.hasActiveOperation()) {
+      return { ok: false, error: { code: 'BUSY', detail: this.getActiveOperationDetail(), retryable: true } };
+    }
+
+    const opToken = this.acquireOperation('DELETE');
+    this.publishOperationStarted('DELETE');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+
+    let res: Result<DeleteChallenge>;
+    try {
+      res = await this.app.requestDelete();
+    } catch (err) {
+      res = {
+        ok: false,
+        error: {
+          code: 'SAVE_IO',
+          detail: `REQUEST_DELETE_EXCEPTION:${err instanceof Error ? err.message : String(err)}`,
+          retryable: true,
+        },
+      };
+    } finally {
+      if (this.destroyed) {
+        this.releaseOperation(opToken);
+      }
+    }
+
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return this.destroyed
+        ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
+        : res;
+    }
+
+    this.settleOperationAndPublish(opToken, () => {
+      if (res.ok === true) {
+        return { lastError: null, activeDeleteChallenge: res.data };
+      }
+      return { lastError: res.error, activeDeleteChallenge: null };
+    });
+    return res;
+  }
+
+  async confirmDelete(token: Id): Promise<Result<void>> {
+    if (this.destroyed) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+    if (!this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'REAL_APPLICATION_API_NOT_YET_BOUND', retryable: false } };
+    }
+    if (this.hasActiveOperation()) {
+      return { ok: false, error: { code: 'BUSY', detail: this.getActiveOperationDetail(), retryable: true } };
+    }
+
+    const opToken = this.acquireOperation('DELETE');
+    this.publishOperationStarted('DELETE');
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+
+    let res: Result<void>;
+    try {
+      res = await this.app.confirmDelete(token);
+    } catch (err) {
+      res = {
+        ok: false,
+        error: {
+          code: 'SAVE_UNCERTAIN',
+          detail: `CONFIRM_DELETE_EXCEPTION:${err instanceof Error ? err.message : String(err)}`,
+          retryable: false,
+        },
+      };
+    } finally {
+      if (this.destroyed) {
+        this.releaseOperation(opToken);
+      }
+    }
+
+    if (this.destroyed || !this.isOperationOwner(opToken)) {
+      this.releaseOperation(opToken);
+      return this.destroyed
+        ? { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } }
+        : res;
+    }
+
+    this.settleOperationAndPublish(opToken, () => ({
+      lastError: res.ok === true ? null : res.error,
+      activeDeleteChallenge: null,
+    }));
+    return res;
+  }
+
+  clearDeleteChallenge(): void {
+    if (this.destroyed) return;
+    if (this.state.activeDeleteChallenge !== null) {
+      this.updateState({ activeDeleteChallenge: null });
+    }
+  }
+
+  // --- Synchronous pure ReadApi query pass-throughs (opaque cursor preserved verbatim) ---
+
+  queryFish(
+    req: Parameters<ReadApi['fish']>[0]
+  ): Result<Page<PublicFish>> {
+    if (this.destroyed || !this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'APP_UNAVAILABLE', retryable: false } };
+    }
+    return this.app.read.fish(req);
+  }
+
+  queryFishArchive(id: Id): Result<PublicCatchArchive> {
+    if (this.destroyed || !this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'APP_UNAVAILABLE', retryable: false } };
+    }
+    return this.app.read.fishArchive(id);
+  }
+
+  queryEncyclopedia(
+    req: Parameters<ReadApi['encyclopedia']>[0]
+  ): Result<Page<SpeciesView>> {
+    if (this.destroyed || !this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'APP_UNAVAILABLE', retryable: false } };
+    }
+    return this.app.read.encyclopedia(req);
+  }
+
+  queryRecords(
+    req: Parameters<ReadApi['records']>[0]
+  ): Result<Page<PublicRecordEntry>> {
+    if (this.destroyed || !this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'APP_UNAVAILABLE', retryable: false } };
+    }
+    return this.app.read.records(req);
+  }
+
+  queryRecordHistory(
+    req: Parameters<ReadApi['recordHistory']>[0]
+  ): ReturnType<ReadApi['recordHistory']> {
+    if (this.destroyed || !this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'APP_UNAVAILABLE', retryable: false } };
+    }
+    return this.app.read.recordHistory(req);
+  }
+
+  queryReports(req: PageRequest): Result<Page<OfflineReport>> {
+    if (this.destroyed || !this.app) {
+      return { ok: false, error: { code: 'NOT_RUNNING', detail: 'APP_UNAVAILABLE', retryable: false } };
+    }
+    return this.app.read.reports(req);
+  }
+
+  queryAdmission(selection: Selection): AdmissionResult {
+    if (this.destroyed || !this.app) {
+      return { allowed: false, reasons: ['NOT_RUNNING'], requiredLineM: 0, effectiveLineM: 0 };
+    }
+    return this.app.read.admission(selection);
+  }
+
   async handlePlatformHide(): Promise<Result<void>> {
     if (this.destroyed || !this.app) {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_UNAVAILABLE', retryable: false } };
@@ -1324,11 +1716,14 @@ export class FormalAppController {
       canStartNewGame: false,
       canConfirmCorruptMarker: false,
       canRecoverStandard: false,
+      canRequestDelete: false,
       activeReconfirmationPrompt: null,
+      activeDeleteChallenge: null,
       initInFlight: false,
       commandInFlight: false,
       startNewGameInFlight: false,
       recoveryInFlight: false,
+      deleteInFlight: false,
     };
     this.viewListeners.clear();
   }
@@ -1485,7 +1880,9 @@ export class FormalAppController {
       canStartNewGame: false,
       canConfirmCorruptMarker: false,
       canRecoverStandard: false,
+      canRequestDelete: false,
       activeReconfirmationPrompt: null,
+      activeDeleteChallenge: overrides.activeDeleteChallenge === undefined ? null : overrides.activeDeleteChallenge,
       notices: mergedNotices,
       updateCount: overrides.updateReasons ? this.state.updateCount + 1 : this.state.updateCount,
       lastUpdateReasons: overrides.updateReasons ? [...overrides.updateReasons] : this.state.lastUpdateReasons,
@@ -1501,6 +1898,7 @@ export class FormalAppController {
       commandInFlight: this.isCommandInFlight(),
       startNewGameInFlight: this.isStartNewGameInFlight(),
       recoveryInFlight: this.isRecoveryInFlight(),
+      deleteInFlight: this.isDeleteInFlight(),
     });
   }
 
@@ -1541,6 +1939,16 @@ export class FormalAppController {
     let fishing: PublicFishing | null = null;
     let policies: Policies | null = null;
     let inventory: ShellInventorySummary | null = null;
+    let regions: readonly RegionView[] = [];
+    let offers: readonly OfferView[] = [];
+    let equipmentCatalog: readonly EquipmentView[] = [];
+    let tanks: readonly TankView[] = [];
+    let tankCatalog: readonly ShellTankCatalogItem[] = [];
+    let achievements: readonly AchievementView[] = [];
+    let discoveries: readonly ShellDiscoveryItem[] = [];
+    let statistics: Aggregate | null = null;
+    let adOptions: readonly ShellAdOptionItem[] = [];
+    let adStatus: ShellAdStatus = undefined;
     let reports: readonly OfflineReport[] = [];
 
     if (
@@ -1562,7 +1970,18 @@ export class FormalAppController {
           warehouseTierId: inv.warehouseTierId,
           capacity: inv.capacity,
           count: inv.count,
+          ...(inv.pending ? { pending: { ...inv.pending, owner: { ...inv.pending.owner } } } : {}),
         };
+        regions = read.regions();
+        offers = read.offers();
+        equipmentCatalog = read.equipmentCatalog();
+        tanks = read.tanks();
+        tankCatalog = read.tankCatalog();
+        achievements = read.achievements();
+        discoveries = read.discoveries();
+        statistics = read.statistics();
+        adOptions = read.adOptions();
+        adStatus = read.adStatus();
         const repRes = read.reports({ limit: this.reportPageLimit });
         if (repRes.ok) {
           reports = [...repRes.data.items];
@@ -1586,6 +2005,15 @@ export class FormalAppController {
       Boolean(corruptMarkerPreview?.canConfirmRecovery);
     const canRecoverStandard =
       !this.destroyed && !anyInFlight && isStandardRecoveryEligible(persistence);
+    const canRequestDelete =
+      !this.destroyed && !anyInFlight && runState === 'RUNNING' && persistence.status === 'READY';
+
+    const nextDeleteChallenge =
+      overrides.activeDeleteChallenge !== undefined
+        ? overrides.activeDeleteChallenge
+        : runState === 'RUNNING' && persistence.status === 'READY'
+          ? this.state.activeDeleteChallenge
+          : null;
 
     const appended = overrides.appendedNotices ?? [];
     const mergedNotices =
@@ -1611,12 +2039,24 @@ export class FormalAppController {
       canStartNewGame,
       canConfirmCorruptMarker,
       canRecoverStandard,
+      canRequestDelete,
       corruptMarkerPreview,
       activeReconfirmationPrompt,
+      activeDeleteChallenge: nextDeleteChallenge,
       player,
       fishing,
       policies,
       inventory,
+      regions,
+      offers,
+      equipmentCatalog,
+      tanks,
+      tankCatalog,
+      achievements,
+      discoveries,
+      statistics,
+      adOptions,
+      adStatus,
       reports,
       offlineOverflowSummary: buildOfflineOverflowSummary(reports),
       notices: mergedNotices,
@@ -1630,6 +2070,7 @@ export class FormalAppController {
       commandInFlight: this.isCommandInFlight(),
       startNewGameInFlight: this.isStartNewGameInFlight(),
       recoveryInFlight: this.isRecoveryInFlight(),
+      deleteInFlight: this.isDeleteInFlight(),
     });
   }
 
