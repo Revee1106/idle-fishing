@@ -1,0 +1,10 @@
+> node tests/backend/be-004/run-production-m05.mjs run reports/backend/BE-007/evidence-r2/production-m05
+{
+  "samples": 52,
+  "goldens": 12,
+  "status": "PASS",
+  "problems": [],
+  "nonlinearDifferences": [],
+  "diagnosticDifferences": []
+}
+ExitCode=0

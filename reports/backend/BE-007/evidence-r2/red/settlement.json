@@ -1,0 +1,449 @@
+{
+  "input": {
+    "cursorMs": 1700000000000,
+    "environment": {
+      "[\"cfg.v0.3.0\",\"region.pond\"]": {
+        "regionId": "region.pond",
+        "configVersion": "cfg.v0.3.0",
+        "weatherId": "clear",
+        "nextWeatherAt": 1700000060000,
+        "active": [],
+        "nextChecks": {
+          "event.env": 1700000005000
+        }
+      }
+    },
+    "rng": {
+      "algorithm": "XOSHIRO128SS_V1",
+      "streams": {
+        "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+          831443566,
+          3233703101,
+          3979494001,
+          3971114477
+        ]
+      }
+    },
+    "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.v0.3.0",
+      "engineVersion": "engine.v0.3"
+    },
+    "rootSeed": 89,
+    "playerId": "test.player",
+    "saveEpoch": "test.epoch",
+    "stateRevision": "0",
+    "level": "1",
+    "xpInLevel": "0",
+    "totalXp": "0",
+    "unspentPoints": "0",
+    "totalPointsGranted": "0",
+    "allocated": {
+      "strength": "0",
+      "skill": "0",
+      "agility": "0",
+      "perception": "0",
+      "luck": "0"
+    },
+    "paidResets": "0",
+    "freeResetsUsed": 0,
+    "gold": "100",
+    "ownedRods": [
+      "rod.basic"
+    ],
+    "ownedLines": [
+      "line.basic"
+    ],
+    "ownedReusableBaits": [],
+    "baitStock": {},
+    "unlockedRegions": [
+      "region.pond"
+    ],
+    "discoveredPositions": [],
+    "discoveries": [],
+    "discoveryLog": {},
+    "achievements": [],
+    "cosmetics": [],
+    "claims": [],
+    "pity": {},
+    "fishing": {
+      "enabled": false,
+      "phase": "SETTLING",
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "preferredBaitId": "bait.free",
+      "lastSelectionByRegion": {},
+      "nextAttemptSeq": "2",
+      "lastTerminalAttemptSeq": "0",
+      "policies": {
+        "retain": [],
+        "sell": [],
+        "overflow": "STOP",
+        "replenish": {
+          "enabled": false,
+          "batch": 1,
+          "reserveGold": "0",
+          "onInsufficient": "STOP"
+        }
+      },
+      "attempt": {
+        "id": "test.epoch:attempt:1",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "10",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1699999999000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 1000,
+        "work": {
+          "done": "1000000000",
+          "required": "1000000000",
+          "activeMs": 1000,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "[\"bait\",\"test.epoch:attempt:1\"]",
+        "replacementEventId": "event.replacement",
+        "outcome": "REPLACEMENT",
+        "settled": false
+      }
+    },
+    "fish": {},
+    "archives": {},
+    "records": {},
+    "recordHistory": [],
+    "warehouseTierId": "warehouse.0",
+    "slotTierId": "slot.0",
+    "tanks": {},
+    "stats": {
+      "counts": {
+        "attempts": "1",
+        "successes": "0",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "0",
+        "goldIn": "0",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "0",
+        "paidResets": "0"
+      },
+      "failureCounts": {
+        "STRENGTH": "0",
+        "HOOK": "0",
+        "LINE_PHYSICAL": "0",
+        "ROD_PHYSICAL": "0",
+        "LINE_OPERATION": "0",
+        "ROD_OPERATION": "0"
+      },
+      "bySpecies": {},
+      "byRegionSpecies": {},
+      "dimensions": {}
+    },
+    "ledger": [],
+    "recentSettlements": [],
+    "reports": {},
+    "ads": {
+      "speedUntil": 0,
+      "speedMultiplier": 1,
+      "nextOfflineExtensionMs": 0,
+      "quotaDay": "19676",
+      "usedByDay": {},
+      "lastTerminalSeq": "0",
+      "nextSeq": "1"
+    },
+    "clock": {
+      "lastWallMs": 1700000000000,
+      "highWaterMs": 1700000000000
+    },
+    "nextObjectSeq": "1",
+    "lastClientCommandSeq": "0"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "state": {
+        "cursorMs": 1700000000000,
+        "environment": {
+          "[\"cfg.v0.3.0\",\"region.pond\"]": {
+            "regionId": "region.pond",
+            "configVersion": "cfg.v0.3.0",
+            "weatherId": "clear",
+            "nextWeatherAt": 1700000060000,
+            "active": [],
+            "nextChecks": {
+              "event.env": 1700000005000
+            }
+          }
+        },
+        "rng": {
+          "algorithm": "XOSHIRO128SS_V1",
+          "streams": {
+            "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+              831443566,
+              3233703101,
+              3979494001,
+              3971114477
+            ]
+          }
+        },
+        "version": {
+          "schemaVersion": 1,
+          "configVersion": "cfg.v0.3.0",
+          "engineVersion": "engine.v0.3"
+        },
+        "rootSeed": 89,
+        "playerId": "test.player",
+        "saveEpoch": "test.epoch",
+        "stateRevision": "0",
+        "level": "3",
+        "xpInLevel": "0",
+        "totalXp": "30",
+        "unspentPoints": "10",
+        "totalPointsGranted": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "paidResets": "0",
+        "freeResetsUsed": 0,
+        "gold": "100",
+        "ownedRods": [
+          "rod.basic"
+        ],
+        "ownedLines": [
+          "line.basic"
+        ],
+        "ownedReusableBaits": [],
+        "baitStock": {},
+        "unlockedRegions": [
+          "region.pond"
+        ],
+        "discoveredPositions": [],
+        "discoveries": [],
+        "discoveryLog": {},
+        "achievements": [],
+        "cosmetics": [],
+        "claims": [
+          "[\"event\",\"claim.replacement\"]"
+        ],
+        "pity": {},
+        "fishing": {
+          "enabled": false,
+          "phase": "PREPARING",
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "preferredBaitId": "bait.free",
+          "lastSelectionByRegion": {},
+          "nextAttemptSeq": "2",
+          "lastTerminalAttemptSeq": "1",
+          "policies": {
+            "retain": [],
+            "sell": [],
+            "overflow": "STOP",
+            "replenish": {
+              "enabled": false,
+              "batch": 1,
+              "reserveGold": "0",
+              "onInsufficient": "STOP"
+            }
+          },
+          "prepare": {
+            "cast": {
+              "selection": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.free"
+              },
+              "stats": {
+                "strength": "10",
+                "skill": "20",
+                "agility": "20",
+                "perception": "20",
+                "luck": "10"
+              },
+              "level": "1",
+              "version": {
+                "schemaVersion": 1,
+                "configVersion": "cfg.v0.3.0",
+                "engineVersion": "engine.v0.3"
+              },
+              "requiredLineM": 5,
+              "baitReferenceGold": "0",
+              "startedAt": 1699999999000
+            },
+            "outcome": "REPLACEMENT",
+            "work": {
+              "done": "0",
+              "required": "200000000",
+              "activeMs": 0,
+              "emptyMs": 0
+            }
+          }
+        },
+        "fish": {},
+        "archives": {},
+        "records": {},
+        "recordHistory": [],
+        "warehouseTierId": "warehouse.0",
+        "slotTierId": "slot.0",
+        "tanks": {},
+        "stats": {
+          "counts": {
+            "attempts": "1",
+            "successes": "0",
+            "failures": "0",
+            "empty": "0",
+            "cancelled": "0",
+            "caughtWeightG": "0",
+            "goldIn": "0",
+            "goldOut": "0",
+            "baitUsed": "0",
+            "fishingMs": "0",
+            "paidResets": "0"
+          },
+          "failureCounts": {
+            "STRENGTH": "0",
+            "HOOK": "0",
+            "LINE_PHYSICAL": "0",
+            "ROD_PHYSICAL": "0",
+            "LINE_OPERATION": "0",
+            "ROD_OPERATION": "0"
+          },
+          "bySpecies": {},
+          "byRegionSpecies": {},
+          "dimensions": {}
+        },
+        "ledger": [],
+        "recentSettlements": [
+          {
+            "attemptId": "test.epoch:attempt:1",
+            "at": 1700000000000,
+            "activeElapsedMs": 1000,
+            "outcome": "REPLACEMENT",
+            "xp": "30",
+            "goldDelta": "0",
+            "referenceBaitGold": "0",
+            "eventIds": [
+              "event.replacement"
+            ],
+            "progress": 1
+          }
+        ],
+        "reports": {},
+        "ads": {
+          "speedUntil": 0,
+          "speedMultiplier": 1,
+          "nextOfflineExtensionMs": 0,
+          "quotaDay": "19676",
+          "usedByDay": {},
+          "lastTerminalSeq": "0",
+          "nextSeq": "1"
+        },
+        "clock": {
+          "lastWallMs": 1700000000000,
+          "highWaterMs": 1700000000000
+        },
+        "nextObjectSeq": "1",
+        "lastClientCommandSeq": "0"
+      },
+      "settlement": {
+        "attemptId": "test.epoch:attempt:1",
+        "at": 1700000000000,
+        "activeElapsedMs": 1000,
+        "outcome": "REPLACEMENT",
+        "xp": "30",
+        "goldDelta": "0",
+        "referenceBaitGold": "0",
+        "eventIds": [
+          "event.replacement"
+        ],
+        "progress": 1
+      },
+      "mustCommit": true
+    }
+  },
+  "trace": [
+    {
+      "kind": "ATTEMPT_SETTLED",
+      "id": "test.epoch:attempt:1",
+      "operationId": "test.epoch:attempt:1",
+      "at": 1700000000000,
+      "level": "1",
+      "gold": "100",
+      "goldIn": "0"
+    },
+    {
+      "kind": "XP_GRANTED",
+      "id": "10",
+      "operationId": "test.epoch:attempt:1",
+      "at": 1700000000000,
+      "level": "1",
+      "gold": "100",
+      "goldIn": "0"
+    },
+    {
+      "kind": "LEVEL_UP",
+      "id": "2",
+      "operationId": "test.epoch:attempt:1",
+      "at": 1700000000000,
+      "level": "2",
+      "gold": "100",
+      "goldIn": "0"
+    },
+    {
+      "kind": "XP_GRANTED",
+      "id": "20",
+      "operationId": "test.epoch:attempt:1",
+      "at": 1700000000000,
+      "level": "2",
+      "gold": "100",
+      "goldIn": "0"
+    },
+    {
+      "kind": "LEVEL_UP",
+      "id": "3",
+      "operationId": "test.epoch:attempt:1",
+      "at": 1700000000000,
+      "level": "3",
+      "gold": "100",
+      "goldIn": "0"
+    }
+  ]
+}

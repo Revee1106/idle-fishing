@@ -1,0 +1,128 @@
+{
+  "usage": "RELEASE",
+  "ok": true,
+  "manifest": {
+    "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.v0.3.0",
+      "engineVersion": "engine.v0.3"
+    },
+    "contentPackId": "pack.be001.fixture",
+    "contentHash": "5891099ae6f7a336e0df542b08f104e69796966a9e8939a0eff300aa1e12023b",
+    "experiment": false,
+    "enabledFeatures": [],
+    "collections": [
+      {
+        "collection": "achievements",
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "collection": "baits",
+        "count": 3,
+        "sha256": "e833795849ff68836be67390c06da71ce0122fbae8aef94a5b5146a1f3212a43"
+      },
+      {
+        "collection": "cosmetics",
+        "count": 1,
+        "sha256": "78aec4a11e25e805e6fc7ec45e160c96e1d5519cf1843286edfb2fed19ce4f0c"
+      },
+      {
+        "collection": "discoveries",
+        "count": 2,
+        "sha256": "f1366f9ef44b55e7b8de764645e6ff26227675f485ade68f8f7221c0fe900839"
+      },
+      {
+        "collection": "environment",
+        "count": 1,
+        "sha256": "a8222899b9a2c611245ee54cfbc853c3121a005a517c9211cb9d92d503141b00"
+      },
+      {
+        "collection": "events",
+        "count": 2,
+        "sha256": "6215452b1416e2c49805baeab769634f77c0f23f1d233223aed6ab002b630b49"
+      },
+      {
+        "collection": "initial",
+        "count": 1,
+        "sha256": "3fd83155dd7dca2a87576882a4bc6700dfd6309d247d2ba6df2a84a0a474cb6d"
+      },
+      {
+        "collection": "lines",
+        "count": 1,
+        "sha256": "8808fe6611f0c5a916e7c72ea3a7ff876d896024bdf3e2fa37f334c2d1cd6587"
+      },
+      {
+        "collection": "offers",
+        "count": 1,
+        "sha256": "6602e0a39fcb5a9b1a5ea087e24dc42cd021747be1bafd2531ca73d5524682b1"
+      },
+      {
+        "collection": "pity",
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "collection": "populations",
+        "count": 1,
+        "sha256": "08deb14dc256d37998cf3e678a7c693c9ad0ce4857795e390b38c4ac12fb3d72"
+      },
+      {
+        "collection": "positions",
+        "count": 1,
+        "sha256": "f3bfd1af6de18d0b11f399c7f77a1f307b6e8fd7be7582fd5ebfb4e8e0e47b61"
+      },
+      {
+        "collection": "regions",
+        "count": 1,
+        "sha256": "8a06a6f225f24dea8ec50a78fd436c901a791e37f9ffb1e0db62923c33a8f1e8"
+      },
+      {
+        "collection": "rewards",
+        "count": 8,
+        "sha256": "4de3775f3991c027900a5b3c5c3579bf72f2fe7d5d98d7a592307826942bd2d6"
+      },
+      {
+        "collection": "rods",
+        "count": 2,
+        "sha256": "a4973e084f78a76627b17e4007220b4c60f3579ea02e5abba0cdda69718e0ce4"
+      },
+      {
+        "collection": "rules",
+        "count": 1,
+        "sha256": "18e633decba3f7a479ea263535eaac9d7ada2dc0db49ed4c7780fe30fd695691"
+      },
+      {
+        "collection": "slots",
+        "count": 2,
+        "sha256": "36fdb2c8a39ed8bf8acc808eacbf3074afb28c940567a2384f4c18ef4296832a"
+      },
+      {
+        "collection": "species",
+        "count": 1,
+        "sha256": "39003211a9369d800651585ae1972a737aceb7c772d30c81165d8ae595d10815"
+      },
+      {
+        "collection": "tanks",
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "collection": "warehouse",
+        "count": 2,
+        "sha256": "7d8d96db91e5b844fe4f834c9f69b2273d2fb6454f5a833cfc0c131d6a77a69d"
+      },
+      {
+        "collection": "weather",
+        "count": 1,
+        "sha256": "c35f44b95c6f39dc1be6b9722d62f1aced70fab54a830f4696f0f6fb9c797309"
+      },
+      {
+        "collection": "world",
+        "count": 1,
+        "sha256": "1674ee85fb73da0e6de5e0bb8e8a42765fbf45fde647bf0fa3e776bc65890f81"
+      }
+    ]
+  },
+  "issues": []
+}

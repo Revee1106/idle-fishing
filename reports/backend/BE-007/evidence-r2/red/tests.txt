@@ -1,0 +1,87 @@
+✖ R2-01A real RELEASE replacement rejects two separate level-ups above the transaction cap (143.7413ms)
+ℹ {"output":{"level":"3","xpInLevel":"0","totalXp":"30","unspentPoints":"10","totalPointsGranted":"10"},"xp":"30","trace":[["ATTEMPT_SETTLED","test.epoch:attempt:1","1"],["XP_GRANTED","10","1"],["LEVEL_UP","2","2"],["XP_GRANTED","20","2"],["LEVEL_UP","3","3"]]}
+✔ R2-01B two level-ups exactly at the budget preserve points, XP and ordered events (27.1069ms)
+ℹ {"final":{"level":"3","xpInLevel":"0","totalXp":"30","unspentPoints":"10","totalPointsGranted":"10"},"xpEvents":[["XP_GRANTED","10","1"],["LEVEL_UP","2","2"],["XP_GRANTED","20","2"],["LEVEL_UP","3","3"]]}
+✔ R2-01C a positive XP reward that cannot level up still applies after reaching the cap (28.0487ms)
+ℹ {"level":"2","xpInLevel":"9","totalXp":"19","unspentPoints":"5","totalPointsGranted":"5"}
+✖ R2-01D capture XP and the level-triggered achievement share a single budget (61.5561ms)
+ℹ {"xp":["10","20"],"achievement":["achievement.level2"],"result":{"level":"3","xpInLevel":"0","totalXp":"30","unspentPoints":"10","totalPointsGranted":"10"}}
+✖ R2-01E real advanceUntil discards time, RNG and all candidate rewards when the cap is exceeded (77.8908ms)
+ℹ {"beforeCursor":1700000000000,"controlCursor":1700000002100,"controlGold":"107","controlClaims":["[\"firstSpecies\",\"species.carp\"]","[\"firstRegion\",\"region.pond\",\"species.carp\"]","[\"event\",\"claim.extra.gold\"]","[\"achievement\",\"achievement.level2\"]"],"controlRngChanged":true,"controlBait":"2","controlPity":{"pity.discovery":"1"},"controlArchives":["test.epoch:archive:1"],"controlRecordCount":5,"result":{"cursor":1700000002100,"level":"3","xpInLevel":"0","totalXp":"30","unspentPoints":"10","totalPointsGranted":"10"}}
+✔ R2-01F two successive production transactions each receive a new budget (29.4261ms)
+ℹ {"first":{"level":"2","xpInLevel":"10","totalXp":"20","unspentPoints":"5","totalPointsGranted":"5"},"second":{"level":"3","xpInLevel":"10","totalXp":"40","unspentPoints":"10","totalPointsGranted":"10"}}
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1289.5163
+
+✖ failing tests:
+
+test at tests\backend\be-007\r2-level-budget.test.ts:90:1
+✖ R2-01A real RELEASE replacement rejects two separate level-ups above the transaction cap (143.7413ms)
+  AssertionError [ERR_ASSERTION]: the whole transaction must reject cumulative level-up overflow
+
+  true !== false
+
+      at expectAtomicLimit (file:///E:/idle-fishing-backend/tests/backend/be-007/r2-level-budget.test.ts:80:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-007/r2-level-budget.test.ts:101:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-007\r2-level-budget.test.ts:129:1
+✖ R2-01D capture XP and the level-triggered achievement share a single budget (61.5561ms)
+  AssertionError [ERR_ASSERTION]: the whole transaction must reject cumulative level-up overflow
+
+  true !== false
+
+      at expectAtomicLimit (file:///E:/idle-fishing-backend/tests/backend/be-007/r2-level-budget.test.ts:80:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-007/r2-level-budget.test.ts:142:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-007\r2-level-budget.test.ts:145:1
+✖ R2-01E real advanceUntil discards time, RNG and all candidate rewards when the cap is exceeded (77.8908ms)
+  AssertionError [ERR_ASSERTION]: the whole transaction must reject cumulative level-up overflow
+
+  true !== false
+
+      at expectAtomicLimit (file:///E:/idle-fishing-backend/tests/backend/be-007/r2-level-budget.test.ts:80:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-007/r2-level-budget.test.ts:172:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1

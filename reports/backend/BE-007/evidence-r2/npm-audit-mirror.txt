@@ -1,0 +1,6 @@
+> npm audit
+npm warn audit 404 Not Found - POST https://registry.npmmirror.com/-/npm/v1/security/advisories/bulk - [NOT_IMPLEMENTED] /-/npm/v1/security/* not implemented yet
+{ error: '[NOT_IMPLEMENTED] /-/npm/v1/security/* not implemented yet' }
+npm error audit endpoint returned an error
+npm error A complete log of this run can be found in: C:\Users\WANGWENJIE10\AppData\Local\npm-cache\_logs\2026-12-04T02_29_12_017Z-debug-0.log
+ExitCode=1

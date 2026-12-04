@@ -32,7 +32,7 @@
 | 重复装备转换 | PASS | duplicateRewardId 转换；所有权不重复；转换链有环时 EVENT_LIMIT |
 | 一次性奖励键 | PASS | `['event',claim]`、`['firstSpecies',id]` 等永久去重 |
 | FIFO 奖励队列 | PASS | FIFO 保存每个事件的中间事实；100→150 的金币 EQ、逐级升级及 XP/金币成就链实测 |
-| XP 发放与逐级升级 | PASS | 多级扣除精确需求；unspent/totalPointsGranted 同步；maxLevelUpsPerTransaction 触发 NUMERIC_LIMIT |
+| XP 发放与逐级升级 | PASS | 多级扣除精确需求，unspent/totalPointsGranted 同步。所有 XP 来源共享同一结算升级预算，累计超限整笔返回 NUMERIC_LIMIT。R2-01A～F 验证边界、FIFO 轨迹、正式 advanceUntil 回滚与独立结算预算。 [R2](R2_REMEDIATION.md) |
 | 成就、发现、阶段成就 | PASS | 阶段不跳级；发现写日志、解锁地区/位置；隐藏/重复不发 |
 | 奖励环及 maxEventSteps | PASS | 越界整笔 EVENT_LIMIT，输入不变（`events.test.ts`） |
 

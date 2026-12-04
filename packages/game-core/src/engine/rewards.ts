@@ -2,7 +2,7 @@ import type {
   AchievementDef, Attempt, BaitOverflowNotice, CastSnapshot, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot,
   EventDef, GameState, GoldEntry, Id, Nat, OfflineSession, Outcome, PlannedFish, Reward, RewardDef,
 } from '@idle-fishing/contracts';
-import { CoreFault } from '../faults.ts';
+import { CoreFault, numericLimit } from '../faults.ts';
 import { lerpCurve } from '../math/numeric.ts';
 import { natFromBigInt, natToBigInt } from '../math/nat.ts';
 import { evaluateSettlementCondition, conditionNeedsFish, conditionAuthorizesOutcome } from '../models/conditions.ts';
@@ -139,6 +139,7 @@ export class RewardProcessor {
   private inDirectPhase = true;
   private readonly maxSteps: number;
   private steps = 0;
+  private transactionLevels = 0n;
   private readonly claimSet: Set<Id>;
   private readonly ctx: RewardContext;
 
@@ -289,6 +290,11 @@ export class RewardProcessor {
     if (value === 0n) return;
     const previousLevel = natToBigInt(ctx.state.level);
     const granted = coreModels.grantXp(ctx.state, amount, ctx.config);
+    const nextLevels = this.transactionLevels + natToBigInt(granted.levels);
+    if (nextLevels > BigInt(ctx.config.growth.maxLevelUpsPerTransaction)) {
+      throw numericLimit('level-up transaction limit exceeded');
+    }
+    this.transactionLevels = nextLevels;
     ctx.state.level = granted.level;
     ctx.state.xpInLevel = granted.xpInLevel;
     ctx.state.totalXp = granted.totalXp;
