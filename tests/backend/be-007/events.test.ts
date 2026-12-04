@@ -29,11 +29,13 @@ test('EVENT replacement grants its locked reward once and consumes no capture RN
   assert.equal(data.state.archives && Object.keys(data.state.archives).length, 0);
   assert.equal(data.state.stats.bySpecies[speciesId], undefined);
 
-  const second = runSettlement(nextTerminal(cfg, data.state, {
-    outcome: 'REPLACEMENT', replacementEventId: 'event.replacement',
-  }), cfg);
-  assert.equal(second.state.gold, '125', 'the permanent claim key blocks a second reward');
-  assert.equal(second.state.claims.filter((key) => key === JSON.stringify(['event', 'claim.replacement'])).length, 1);
+  const second = nextTerminal(cfg, data.state, { outcome: 'REPLACEMENT', replacementEventId: 'event.replacement' });
+  const before = structuredClone(second);
+  const rejected = runSettlementResult(second, cfg);
+  assert.ok(!rejected.ok && rejected.error.code === 'INVARIANT_VIOLATION');
+  assert.deepEqual(second, before);
+  assert.equal(second.gold, '125', 'the permanent claim key blocks a second reward');
+  assert.equal(second.claims.filter((key) => key === JSON.stringify(['event', 'claim.replacement'])).length, 1);
 });
 
 test('EVENT-T01 eligible extra events each draw one U, honor the cap and never repeat claimed rewards', () => {
@@ -186,9 +188,11 @@ test('EVENT-T02 pity accumulates only on valid attempts and resets when its targ
   const fail = nextTerminal(cfg, reset.state, {
     outcome: 'FAILURE', failure: 'HOOK', weightG: 100,
     fight: {
-      totalWork: '1000', baseWork: '1000', extraWork: '0', physicalPass: false, successProbability: 0, cursor: 1,
-      nodes: [{ id: 'hook', kind: 'HOOK', work: '400', failure: 'HOOK' },
-        { id: 'complete', kind: 'COMPLETE', work: '1000' }],
+      totalWork: '1000000000', baseWork: '1000000000', extraWork: '0', physicalPass: false, successProbability: 0, cursor: 1,
+      nodes: [{ id: 'hook', kind: 'HOOK', work: '400000000', failure: 'HOOK' },
+        { id: 'sustain', kind: 'SUSTAIN', work: '500000000', loadN: 20 },
+        { id: 'burst', kind: 'BURST', work: '800000000', failure: 'LINE_PHYSICAL', loadN: 150 },
+        { id: 'complete', kind: 'COMPLETE', work: '1000000000' }],
     },
   });
   const failed = runSettlement(fail, cfg);

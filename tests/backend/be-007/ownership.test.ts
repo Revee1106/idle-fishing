@@ -4,7 +4,7 @@ import type { FishInstance, GameConfig } from '@idle-fishing/contracts';
 import { resumeFishing, settleAttempt } from '../../../packages/game-core/src/engine/index.ts';
 import { coreModels } from '../../../packages/game-core/src/models/index.ts';
 import {
-  config, gameState, oldFish, runSettlement, scenarioConfig, speciesId, terminalState, unwrap, versionsFor,
+  config, gameState, installArchivedFish, oldFish, runSettlement, scenarioConfig, speciesId, terminalState, unwrap, versionsFor,
 } from './fixtures.ts';
 
 function price(fish: { speciesId: string; weightG: number; colorId: string }, cfg: Parameters<typeof coreModels.salePrice>[1]) {
@@ -18,8 +18,8 @@ function withWarehouse(capacity: number, alter?: (raw: GameConfig) => void) {
   });
 }
 
-function fillWarehouse(state: ReturnType<typeof gameState>, fish: FishInstance[]) {
-  for (const item of fish) state.fish[item.id] = item;
+function fillWarehouse(state: ReturnType<typeof gameState>, cfg: ReturnType<typeof config>, fish: FishInstance[]) {
+  for (const item of fish) installArchivedFish(state, cfg, item);
 }
 
 test('TX-T03 retain wins over an explicit sell rule and no old fish is sold retroactively', () => {
@@ -28,7 +28,7 @@ test('TX-T03 retain wins over an explicit sell rule and no old fish is sold retr
   state.fishing.policies.retain = [{ id: 'retain.normal', enabled: true, predicate: { type: 'COLOR', ids: ['normal'] } }];
   state.fishing.policies.sell = [{ id: 'sell.carp', enabled: true, predicate: { type: 'SPECIES', ids: [speciesId] } }];
   const data = runSettlement(state, cfg);
-  const archive = Object.values(data.state.archives)[0];
+  const archive = data.state.archives["test.epoch:archive:1"];
   assert.equal(data.state.fish[archive.fish.id].owner.kind, 'WAREHOUSE');
   assert.equal(data.state.gold, '100');
   assert.equal(data.settlement.goldDelta, '0');
@@ -38,7 +38,7 @@ test('TX-T03 retain wins over an explicit sell rule and no old fish is sold retr
 test('TX-T01 full STOP warehouse creates exactly one pending fish, pauses on preparation and keeps rewards once', () => {
   const cfg = withWarehouse(1);
   const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100, colorId: 'gold' });
-  fillWarehouse(state, [oldFish(cfg, 'old.1', 100, state.cursorMs)]);
+  fillWarehouse(state, cfg, [oldFish(cfg, 'old.1', 100, state.cursorMs)]);
   state.fishing.policies.overflow = 'STOP';
   state.fishing.policies.retain = [{ id: 'retain.firstColor', enabled: true, predicate: { type: 'FIRST_COLOR' } }];
   const data = runSettlement(state, cfg);
@@ -59,14 +59,14 @@ test('TX-T02 SMART protected catch sells the lowest stable id unprotected old fi
   const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100 });
   const first = oldFish(cfg, 'fish.b', 100, state.cursorMs);
   const second = oldFish(cfg, 'fish.a', 100, state.cursorMs);
-  fillWarehouse(state, [first, second]);
+  fillWarehouse(state, cfg, [first, second]);
   state.fishing.policies.overflow = 'SMART_SELL';
   state.fishing.policies.retain = [{ id: 'retain.first', enabled: true, predicate: { type: 'FIRST_SPECIES' } }];
   const expected = price(first, cfg);
   const data = runSettlement(state, cfg);
   assert.equal(data.state.fish['fish.a'], undefined, 'stable id order sells fish.a first');
   assert.ok(data.state.fish['fish.b']);
-  const archive = Object.values(data.state.archives)[0];
+  const archive = data.state.archives["test.epoch:archive:1"];
   assert.equal(data.state.fish[archive.fish.id].owner.kind, 'WAREHOUSE');
   assert.equal(data.state.gold, (100n + BigInt(expected)).toString());
   const sale = data.state.ledger.find(({ reason }) => reason === 'AUTO_SALE');
@@ -83,14 +83,14 @@ test('TX-T16 SMART compares the new catch with legal old fish for both price ord
         ? { ...color, priceMultiplier: 5 } : { ...color, priceMultiplier: 1 });
     });
     const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100, colorId: newColor });
-    fillWarehouse(state, [oldFish(cfg, 'old.1', 100, state.cursorMs, oldColor)]);
+    fillWarehouse(state, cfg, [oldFish(cfg, 'old.1', 100, state.cursorMs, oldColor)]);
     state.fishing.policies.overflow = 'SMART_SELL';
     return runSettlement(state, cfg);
   };
 
   const cheapNew = make('normal', 'gold');
   assert.equal(cheapNew.state.fish['old.1'] !== undefined, true);
-  const archiveCheap = Object.values(cheapNew.state.archives)[0];
+  const archiveCheap = cheapNew.state.archives["test.epoch:archive:1"];
   assert.equal(cheapNew.state.fish[archiveCheap.fish.id], undefined, 'cheap new catch is auto-sold');
   const cheapSale = cheapNew.state.ledger.find(({ reason }) => reason === 'AUTO_SALE');
   assert.ok(cheapSale && cheapSale.reason === 'AUTO_SALE');
@@ -98,7 +98,7 @@ test('TX-T16 SMART compares the new catch with legal old fish for both price ord
 
   const expensiveNew = make('gold', 'normal');
   assert.equal(expensiveNew.state.fish['old.1'], undefined, 'cheaper old fish is sold');
-  const archiveExpensive = Object.values(expensiveNew.state.archives)[0];
+  const archiveExpensive = expensiveNew.state.archives["test.epoch:archive:1"];
   assert.equal(expensiveNew.state.fish[archiveExpensive.fish.id].owner.kind, 'WAREHOUSE');
   const expensiveSale = expensiveNew.state.ledger.find(({ reason }) => reason === 'AUTO_SALE');
   assert.ok(expensiveSale && expensiveSale.reason === 'AUTO_SALE');
@@ -107,18 +107,18 @@ test('TX-T16 SMART compares the new catch with legal old fish for both price ord
 
 test('TX-T17 equal prices sell the earlier catch, then the smallest UTF-16 id for equal times', () => {
   const cfg = withWarehouse(1);
-  const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100 });
-  fillWarehouse(state, [oldFish(cfg, 'z.old', 100, state.cursorMs - 1000)]);
+  const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100 }, cfg.world.anchorRealMs + 1000);
+  fillWarehouse(state, cfg, [oldFish(cfg, 'z.old', 100, state.cursorMs - 1000)]);
   state.fishing.policies.overflow = 'SMART_SELL';
   const earlier = runSettlement(state, cfg);
   assert.equal(earlier.state.fish['z.old'], undefined, 'earlier catch loses to the later catch');
 
   const cfg2 = withWarehouse(1);
   const state2 = terminalState(cfg2, { outcome: 'SUCCESS', weightG: 100 });
-  fillWarehouse(state2, [oldFish(cfg2, 'z.old', 100, state2.cursorMs)]);
+  fillWarehouse(state2, cfg2, [oldFish(cfg2, 'z.old', 100, state2.cursorMs)]);
   state2.fishing.policies.overflow = 'SMART_SELL';
   const byId = runSettlement(state2, cfg2);
-  const archive = Object.values(byId.state.archives)[0];
+  const archive = byId.state.archives["test.epoch:archive:1"];
   assert.equal(byId.state.fish['z.old'] !== undefined, true, 'new id sorts before z.old');
   assert.equal(byId.state.fish[archive.fish.id], undefined);
 });
@@ -129,20 +129,20 @@ test('TX-T18 protected new fish only replaces an unprotected old candidate and o
   const locked = oldFish(cfg, 'old.locked', 100, state.cursorMs);
   locked.manualLocked = true;
   const open = oldFish(cfg, 'old.open', 100, state.cursorMs);
-  fillWarehouse(state, [locked, open]);
+  fillWarehouse(state, cfg, [locked, open]);
   state.fishing.policies.overflow = 'SMART_SELL';
   state.fishing.policies.retain = [{ id: 'retain.newOnly', enabled: true, predicate: { type: 'FIRST_SPECIES' } }];
   const data = runSettlement(state, cfg);
   assert.ok(data.state.fish['old.locked'], 'manual lock protects old fish');
   assert.equal(data.state.fish['old.open'], undefined, 'only the unprotected old fish is sold');
-  const archive = Object.values(data.state.archives)[0];
+  const archive = data.state.archives["test.epoch:archive:1"];
   assert.equal(data.state.fish[archive.fish.id].owner.kind, 'WAREHOUSE');
 
   const pendingCfg = withWarehouse(1);
   const pendingState = terminalState(pendingCfg, { outcome: 'SUCCESS', weightG: 100 });
   const onlyLocked = oldFish(pendingCfg, 'old.locked', 100, pendingState.cursorMs);
   onlyLocked.manualLocked = true;
-  fillWarehouse(pendingState, [onlyLocked]);
+  fillWarehouse(pendingState, pendingCfg, [onlyLocked]);
   pendingState.fishing.policies.overflow = 'SMART_SELL';
   pendingState.fishing.policies.retain = [{ id: 'retain.newOnly', enabled: true, predicate: { type: 'FIRST_SPECIES' } }];
   const pending = runSettlement(pendingState, pendingCfg);
@@ -152,23 +152,24 @@ test('TX-T18 protected new fish only replaces an unprotected old candidate and o
   const sellNewState = terminalState(sellNewCfg, { outcome: 'SUCCESS', weightG: 100 });
   const protectedOld = oldFish(sellNewCfg, 'old.locked', 100, sellNewState.cursorMs);
   protectedOld.manualLocked = true;
-  fillWarehouse(sellNewState, [protectedOld]);
+  fillWarehouse(sellNewState, sellNewCfg, [protectedOld]);
   sellNewState.fishing.policies.overflow = 'SMART_SELL';
   const sellNew = runSettlement(sellNewState, sellNewCfg);
-  const sellNewArchive = Object.values(sellNew.state.archives)[0];
+  const sellNewArchive = sellNew.state.archives["test.epoch:archive:1"];
   assert.equal(sellNew.state.fish[sellNewArchive.fish.id], undefined, 'unprotected new catch is sold when no old candidate exists');
 });
 
 test('TX-T04 a pending fish moved to a tank can resume the retained preparation without a second reward', () => {
   const cfg = withWarehouse(1);
   const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100, colorId: 'gold' });
-  fillWarehouse(state, [oldFish(cfg, 'old.1', 100, state.cursorMs)]);
+  fillWarehouse(state, cfg, [oldFish(cfg, 'old.1', 100, state.cursorMs)]);
   state.fishing.policies.overflow = 'STOP';
   state.fishing.policies.retain = [{ id: 'retain.firstColor', enabled: true, predicate: { type: 'FIRST_COLOR' } }];
   const settled = runSettlement(state, cfg);
   const pending = Object.values(settled.state.fish).find(({ owner }) => owner.kind === 'PENDING');
   assert.ok(pending);
   const before = structuredClone(settled.state);
+  settled.state.tanks['tank.fixture'] = { id: 'tank.fixture', typeId: Object.keys(cfg.tanks)[0], slot: 0 };
   pending.owner = { kind: 'TANK', tankId: 'tank.fixture' };
   const resumed = resumeFishing(settled.state, true, versionsFor(cfg));
   assert.equal(resumed.fishing.phase, 'PREPARING');
@@ -189,7 +190,7 @@ test('actual sale uses the current effective pricing configuration, not the lock
   });
   const state = terminalState(oldCfg, { outcome: 'SUCCESS', weightG: 100 });
   state.version = { ...current.version };
-  fillWarehouse(state, [oldFish(oldCfg, 'old.1', 100, state.cursorMs)]);
+  fillWarehouse(state, oldCfg, [oldFish(oldCfg, 'old.1', 100, state.cursorMs)]);
   state.fishing.policies.overflow = 'SELL_NEW';
   const result = unwrap(settleAttempt(state, state.fishing.attempt!.id, versionsFor(current, oldCfg)));
   const sale = result.state.ledger.find(({ reason }) => reason === 'AUTO_SALE');

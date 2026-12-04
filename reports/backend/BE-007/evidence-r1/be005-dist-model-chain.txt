@@ -1,0 +1,1139 @@
+{
+  "node": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "methods": [
+    "effectiveStats",
+    "admission",
+    "castWork",
+    "waitDemand",
+    "waitRate",
+    "prepareWork",
+    "distribution",
+    "individual",
+    "combat",
+    "capture",
+    "xpNormal",
+    "xpSettlement",
+    "grantXp",
+    "salePrice",
+    "resetCost",
+    "replenishQuote",
+    "offlineGold"
+  ],
+  "cases": [
+    {
+      "which": "success",
+      "configHash": "431d0dabc13df19a814282de01abceae77525db57bcc1184304da5ed33c6ea70",
+      "pricingHash": "e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511",
+      "seed": 89,
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5,
+        "effectiveLineM": 5
+      },
+      "castWork": "1213333333",
+      "wait": {
+        "demand": "628820502",
+        "rate": "1000000",
+        "waitStarts": 1700000001214,
+        "waitEnd": 1700000001843,
+        "biteAt": 1700000001843
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 1,
+        "candidates": [
+          {
+            "populationId": "population.pond.carp",
+            "speciesId": "species.carp",
+            "weight": 0.9545454545454545,
+            "probability": 1,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "SMALL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "LARGE",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "GIANT",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "RECORD",
+                "weight": 1.0909090909090908
+              }
+            ],
+            "colors": [
+              {
+                "id": "gold",
+                "probability": 0.1
+              },
+              {
+                "id": "normal",
+                "probability": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      "fish": {
+        "id": "fixture.joint-fish",
+        "speciesId": "species.carp",
+        "populationId": "population.pond.carp",
+        "weightG": 169,
+        "grade": "RECORD",
+        "colorId": "gold",
+        "biteAt": 1700000001843,
+        "environment": {
+          "regionId": "region.pond",
+          "gameMs": 22116,
+          "dayPhaseId": "phase.day",
+          "weatherId": "clear",
+          "activeEvents": []
+        }
+      },
+      "physiology": {
+        "sustainN": 33.8,
+        "burstExtraN": 8.45,
+        "hookDifficulty": 0.41946308724832215,
+        "errorDifficulty": 0.41946308724832215
+      },
+      "plan": {
+        "baseWork": "5500000000",
+        "extraWork": "15041524930",
+        "totalWork": "20541524930",
+        "physicalPass": true,
+        "successProbability": 1,
+        "nodes": [
+          {
+            "id": "sustain",
+            "kind": "SUSTAIN",
+            "work": "10270762465",
+            "loadN": 33.8
+          },
+          {
+            "id": "burst",
+            "kind": "BURST",
+            "work": "16433219944",
+            "loadN": 38.025
+          },
+          {
+            "id": "complete",
+            "kind": "COMPLETE",
+            "work": "20541524930"
+          }
+        ],
+        "cursor": 0
+      },
+      "facts": {
+        "id": "fixture.attempt",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "20",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1700000000000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 22385,
+        "work": {
+          "done": "20541524930",
+          "required": "20541524930",
+          "activeMs": 20542,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "fixture.debit",
+        "fish": {
+          "id": "fixture.joint-fish",
+          "speciesId": "species.carp",
+          "populationId": "population.pond.carp",
+          "weightG": 169,
+          "grade": "RECORD",
+          "colorId": "gold",
+          "biteAt": 1700000001843,
+          "environment": {
+            "regionId": "region.pond",
+            "gameMs": 22116,
+            "dayPhaseId": "phase.day",
+            "weatherId": "clear",
+            "activeEvents": []
+          }
+        },
+        "fight": {
+          "baseWork": "5500000000",
+          "extraWork": "15041524930",
+          "totalWork": "20541524930",
+          "physicalPass": true,
+          "successProbability": 1,
+          "nodes": [
+            {
+              "id": "sustain",
+              "kind": "SUSTAIN",
+              "work": "10270762465",
+              "loadN": 33.8
+            },
+            {
+              "id": "burst",
+              "kind": "BURST",
+              "work": "16433219944",
+              "loadN": 38.025
+            },
+            {
+              "id": "complete",
+              "kind": "COMPLETE",
+              "work": "20541524930"
+            }
+          ],
+          "cursor": 3
+        },
+        "outcome": "SUCCESS",
+        "settled": false
+      },
+      "prepare": "2333333333",
+      "normalXp": "260",
+      "xp": {
+        "total": "327",
+        "parts": {
+          "normal": "260",
+          "color": "26",
+          "firstSpecies": "11",
+          "firstRegion": "13",
+          "firstColor": "17"
+        },
+        "newClaimKeys": [
+          "[\"firstSpecies\",\"species.carp\"]",
+          "[\"firstRegion\",\"region.pond\",\"species.carp\"]",
+          "[\"firstColor\",\"species.carp\",\"gold\"]"
+        ],
+        "recordBaselineG": 169
+      },
+      "growth": {
+        "level": "3",
+        "xpInLevel": "117",
+        "totalXp": "417",
+        "unspent": "10000009",
+        "totalPointsGranted": "10000009",
+        "levels": "2"
+      },
+      "price": "468",
+      "reset": "1000",
+      "replenish": {
+        "quantity": "150",
+        "cost": "3000"
+      },
+      "offline": {
+        "eligible": "3500",
+        "reward": "1000"
+      },
+      "trace": [
+        {
+          "stream": "wait",
+          "u": 0.1351536529939541,
+          "words": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ]
+        },
+        {
+          "stream": "species",
+          "u": 0.4306690234745719,
+          "words": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.868477293244946,
+          "words": [
+            3330277023,
+            1627925356,
+            2169110168,
+            2541523903
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.21803295958135516,
+          "words": [
+            3019109012,
+            1096135968,
+            457001035,
+            3316040735
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.03288752681418394,
+          "words": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.04594617171097215,
+          "words": [
+            2295756258,
+            896190675,
+            707152128,
+            3095566778
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8853537821694685,
+          "words": [
+            3492781269,
+            3854912088,
+            1203231849,
+            2378364584
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8399771539685665,
+          "words": [
+            4153584001,
+            3615087229,
+            523311257,
+            3561824893
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.2097776807623155,
+          "words": [
+            1824275197,
+            3496702460,
+            1533530265,
+            3546014912
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.4434303195936159,
+          "words": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      ],
+      "finalRng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      }
+    },
+    {
+      "which": "feasibleFailure",
+      "configHash": "41c0f8a995d0a44816370c6444c98aaae0b5e8153f4db0d715e8bc671e429bc7",
+      "pricingHash": "e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511",
+      "seed": 89,
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5,
+        "effectiveLineM": 5
+      },
+      "castWork": "1213333333",
+      "wait": {
+        "demand": "628820502",
+        "rate": "1000000",
+        "waitStarts": 1700000001214,
+        "waitEnd": 1700000001843,
+        "biteAt": 1700000001843
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 1,
+        "candidates": [
+          {
+            "populationId": "population.pond.carp",
+            "speciesId": "species.carp",
+            "weight": 0.9545454545454545,
+            "probability": 1,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "SMALL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "LARGE",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "GIANT",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "RECORD",
+                "weight": 1.0909090909090908
+              }
+            ],
+            "colors": [
+              {
+                "id": "gold",
+                "probability": 0.1
+              },
+              {
+                "id": "normal",
+                "probability": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      "fish": {
+        "id": "fixture.joint-fish",
+        "speciesId": "species.carp",
+        "populationId": "population.pond.carp",
+        "weightG": 169,
+        "grade": "RECORD",
+        "colorId": "gold",
+        "biteAt": 1700000001843,
+        "environment": {
+          "regionId": "region.pond",
+          "gameMs": 22116,
+          "dayPhaseId": "phase.day",
+          "weatherId": "clear",
+          "activeEvents": []
+        }
+      },
+      "physiology": {
+        "sustainN": 33.8,
+        "burstExtraN": 8.45,
+        "hookDifficulty": 0.41946308724832215,
+        "errorDifficulty": 0.41946308724832215
+      },
+      "plan": {
+        "baseWork": "5500000000",
+        "extraWork": "15041524930",
+        "totalWork": "20541524930",
+        "physicalPass": true,
+        "successProbability": 0.9228310502283105,
+        "nodes": [
+          {
+            "id": "strength",
+            "kind": "STRENGTH",
+            "work": "4108304986",
+            "failure": "STRENGTH"
+          },
+          {
+            "id": "sustain",
+            "kind": "SUSTAIN",
+            "work": "10270762465",
+            "loadN": 33.8
+          },
+          {
+            "id": "burst",
+            "kind": "BURST",
+            "work": "16433219944",
+            "loadN": 38.025
+          },
+          {
+            "id": "complete",
+            "kind": "COMPLETE",
+            "work": "20541524930"
+          }
+        ],
+        "cursor": 0
+      },
+      "facts": {
+        "id": "fixture.attempt",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "20",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1700000000000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 5952,
+        "work": {
+          "done": "4108304986",
+          "required": "20541524930",
+          "activeMs": 4109,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "fixture.debit",
+        "fish": {
+          "id": "fixture.joint-fish",
+          "speciesId": "species.carp",
+          "populationId": "population.pond.carp",
+          "weightG": 169,
+          "grade": "RECORD",
+          "colorId": "gold",
+          "biteAt": 1700000001843,
+          "environment": {
+            "regionId": "region.pond",
+            "gameMs": 22116,
+            "dayPhaseId": "phase.day",
+            "weatherId": "clear",
+            "activeEvents": []
+          }
+        },
+        "fight": {
+          "baseWork": "5500000000",
+          "extraWork": "15041524930",
+          "totalWork": "20541524930",
+          "physicalPass": true,
+          "successProbability": 0.9228310502283105,
+          "nodes": [
+            {
+              "id": "strength",
+              "kind": "STRENGTH",
+              "work": "4108304986",
+              "failure": "STRENGTH"
+            },
+            {
+              "id": "sustain",
+              "kind": "SUSTAIN",
+              "work": "10270762465",
+              "loadN": 33.8
+            },
+            {
+              "id": "burst",
+              "kind": "BURST",
+              "work": "16433219944",
+              "loadN": 38.025
+            },
+            {
+              "id": "complete",
+              "kind": "COMPLETE",
+              "work": "20541524930"
+            }
+          ],
+          "cursor": 1
+        },
+        "outcome": "FAILURE",
+        "settled": false,
+        "failure": "STRENGTH"
+      },
+      "prepare": "2333333333",
+      "normalXp": "260",
+      "xp": {
+        "total": "9",
+        "parts": {
+          "failure": "9"
+        },
+        "newClaimKeys": []
+      },
+      "growth": {
+        "level": "1",
+        "xpInLevel": "99",
+        "totalXp": "99",
+        "unspent": "9999999",
+        "totalPointsGranted": "9999999",
+        "levels": "0"
+      },
+      "price": "468",
+      "reset": "1000",
+      "replenish": {
+        "quantity": "150",
+        "cost": "3000"
+      },
+      "offline": {
+        "eligible": "3500",
+        "reward": "1000"
+      },
+      "trace": [
+        {
+          "stream": "wait",
+          "u": 0.1351536529939541,
+          "words": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ]
+        },
+        {
+          "stream": "species",
+          "u": 0.4306690234745719,
+          "words": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.868477293244946,
+          "words": [
+            3330277023,
+            1627925356,
+            2169110168,
+            2541523903
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.21803295958135516,
+          "words": [
+            3019109012,
+            1096135968,
+            457001035,
+            3316040735
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.03288752681418394,
+          "words": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.04594617171097215,
+          "words": [
+            2295756258,
+            896190675,
+            707152128,
+            3095566778
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8853537821694685,
+          "words": [
+            3492781269,
+            3854912088,
+            1203231849,
+            2378364584
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8399771539685665,
+          "words": [
+            4153584001,
+            3615087229,
+            523311257,
+            3561824893
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.2097776807623155,
+          "words": [
+            1824275197,
+            3496702460,
+            1533530265,
+            3546014912
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.4434303195936159,
+          "words": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      ],
+      "finalRng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      }
+    },
+    {
+      "which": "physicalFailure",
+      "configHash": "566d848f02d1f248624dd27f2bdf02d51fb6597ca02fba7437ba03449c174edf",
+      "pricingHash": "e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511",
+      "seed": 89,
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5,
+        "effectiveLineM": 5
+      },
+      "castWork": "1213333333",
+      "wait": {
+        "demand": "628820502",
+        "rate": "1000000",
+        "waitStarts": 1700000001214,
+        "waitEnd": 1700000001843,
+        "biteAt": 1700000001843
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 1,
+        "candidates": [
+          {
+            "populationId": "population.pond.carp",
+            "speciesId": "species.carp",
+            "weight": 0.9545454545454545,
+            "probability": 1,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "SMALL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "LARGE",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "GIANT",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "RECORD",
+                "weight": 1.0909090909090908
+              }
+            ],
+            "colors": [
+              {
+                "id": "gold",
+                "probability": 0.1
+              },
+              {
+                "id": "normal",
+                "probability": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      "fish": {
+        "id": "fixture.joint-fish",
+        "speciesId": "species.carp",
+        "populationId": "population.pond.carp",
+        "weightG": 169,
+        "grade": "RECORD",
+        "colorId": "gold",
+        "biteAt": 1700000001843,
+        "environment": {
+          "regionId": "region.pond",
+          "gameMs": 22116,
+          "dayPhaseId": "phase.day",
+          "weatherId": "clear",
+          "activeEvents": []
+        }
+      },
+      "physiology": {
+        "sustainN": 33.8,
+        "burstExtraN": 8.45,
+        "hookDifficulty": 0.41946308724832215,
+        "errorDifficulty": 0.41946308724832215
+      },
+      "plan": {
+        "baseWork": "5500000000",
+        "extraWork": "15041524930",
+        "totalWork": "20541524930",
+        "physicalPass": false,
+        "successProbability": 0,
+        "nodes": [
+          {
+            "id": "strength",
+            "kind": "STRENGTH",
+            "work": "4108304986",
+            "failure": "STRENGTH"
+          },
+          {
+            "id": "sustain",
+            "kind": "SUSTAIN",
+            "work": "10270762465",
+            "failure": "LINE_PHYSICAL",
+            "loadN": 33.8
+          },
+          {
+            "id": "burst",
+            "kind": "BURST",
+            "work": "16433219944",
+            "failure": "LINE_PHYSICAL",
+            "loadN": 38.025
+          },
+          {
+            "id": "complete",
+            "kind": "COMPLETE",
+            "work": "20541524930"
+          }
+        ],
+        "cursor": 0
+      },
+      "facts": {
+        "id": "fixture.attempt",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "20",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1700000000000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 5952,
+        "work": {
+          "done": "4108304986",
+          "required": "20541524930",
+          "activeMs": 4109,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "fixture.debit",
+        "fish": {
+          "id": "fixture.joint-fish",
+          "speciesId": "species.carp",
+          "populationId": "population.pond.carp",
+          "weightG": 169,
+          "grade": "RECORD",
+          "colorId": "gold",
+          "biteAt": 1700000001843,
+          "environment": {
+            "regionId": "region.pond",
+            "gameMs": 22116,
+            "dayPhaseId": "phase.day",
+            "weatherId": "clear",
+            "activeEvents": []
+          }
+        },
+        "fight": {
+          "baseWork": "5500000000",
+          "extraWork": "15041524930",
+          "totalWork": "20541524930",
+          "physicalPass": false,
+          "successProbability": 0,
+          "nodes": [
+            {
+              "id": "strength",
+              "kind": "STRENGTH",
+              "work": "4108304986",
+              "failure": "STRENGTH"
+            },
+            {
+              "id": "sustain",
+              "kind": "SUSTAIN",
+              "work": "10270762465",
+              "failure": "LINE_PHYSICAL",
+              "loadN": 33.8
+            },
+            {
+              "id": "burst",
+              "kind": "BURST",
+              "work": "16433219944",
+              "failure": "LINE_PHYSICAL",
+              "loadN": 38.025
+            },
+            {
+              "id": "complete",
+              "kind": "COMPLETE",
+              "work": "20541524930"
+            }
+          ],
+          "cursor": 1
+        },
+        "outcome": "FAILURE",
+        "settled": false,
+        "failure": "STRENGTH"
+      },
+      "prepare": "2333333333",
+      "normalXp": "260",
+      "xp": {
+        "total": "0",
+        "parts": {
+          "failure": "0"
+        },
+        "newClaimKeys": []
+      },
+      "growth": {
+        "level": "1",
+        "xpInLevel": "90",
+        "totalXp": "90",
+        "unspent": "9999999",
+        "totalPointsGranted": "9999999",
+        "levels": "0"
+      },
+      "price": "468",
+      "reset": "1000",
+      "replenish": {
+        "quantity": "150",
+        "cost": "3000"
+      },
+      "offline": {
+        "eligible": "3500",
+        "reward": "1000"
+      },
+      "trace": [
+        {
+          "stream": "wait",
+          "u": 0.1351536529939541,
+          "words": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ]
+        },
+        {
+          "stream": "species",
+          "u": 0.4306690234745719,
+          "words": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.868477293244946,
+          "words": [
+            3330277023,
+            1627925356,
+            2169110168,
+            2541523903
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.21803295958135516,
+          "words": [
+            3019109012,
+            1096135968,
+            457001035,
+            3316040735
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.03288752681418394,
+          "words": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.04594617171097215,
+          "words": [
+            2295756258,
+            896190675,
+            707152128,
+            3095566778
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8853537821694685,
+          "words": [
+            3492781269,
+            3854912088,
+            1203231849,
+            2378364584
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8399771539685665,
+          "words": [
+            4153584001,
+            3615087229,
+            523311257,
+            3561824893
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.2097776807623155,
+          "words": [
+            1824275197,
+            3496702460,
+            1533530265,
+            3546014912
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.4434303195936159,
+          "words": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      ],
+      "finalRng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      }
+    }
+  ]
+}
+ExitCode=0

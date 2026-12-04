@@ -1,66 +1,23 @@
 import type {
-  Attempt, AttemptSettlement, BaitOverflowNotice, CatchFlags, ConfigSnapshot, EngineApi, GameState, Nat, Outcome,
+  Attempt, AttemptSettlement, BaitOverflowNotice, CatchFlags, ConfigSnapshot, EngineApi, GameState, Nat,
   VersionResolver,
 } from '@idle-fishing/contracts';
 import { CoreFault } from '../faults.ts';
+import { invalid, terminalAttemptSeq, validateTerminal, type TerminalOutcome } from './terminal.ts';
 import { natFromBigInt, natToBigInt } from '../math/nat.ts';
 import { coreModels } from '../models/index.ts';
 import { requiredDef } from '../models/invariants.ts';
 import {
-  applyEmptyFacts, applyFailureFacts, applySuccessFacts, archiveId, captureFlags, catchEnvironment, makeArchive,
+  applyEmptyFacts, applyFailureFacts, applySuccessFacts, captureFlags, catchEnvironment, makeArchive,
 } from './catch-facts.ts';
 import { addNat } from './gold.ts';
 import { assignCatch } from './ownership.ts';
-import { RewardProcessor, replacementEvent, selectExtraEvents, type RewardContext } from './rewards.ts';
+import { validateAssets, validateLevelRemainder, validateSettlementGold } from './settlement-assets.ts';
+import { RewardProcessor, replacementEvent, selectExtraEvents, type DomainEventTrace, type RewardContext } from './rewards.ts';
 import { copyState, requireVersion, sameVersion } from './state.ts';
-
-type TerminalOutcome = Exclude<Outcome, 'CANCELLED'>;
 
 function noFlags(): CatchFlags {
   return { firstSpecies: false, firstRegion: false, firstColor: false, newRecord: false };
-}
-
-function invalid(message: string): never {
-  throw new CoreFault('INVARIANT_VIOLATION', message);
-}
-
-function terminalAttemptId(saveEpoch: string, attemptId: string): bigint | undefined {
-  const prefix = `${saveEpoch}:attempt:`;
-  if (!attemptId.startsWith(prefix)) return undefined;
-  const suffix = attemptId.slice(prefix.length);
-  if (!/^(0|[1-9][0-9]*)$/.test(suffix)) return undefined;
-  return BigInt(suffix);
-}
-
-function validateTerminal(input: Readonly<GameState>, attempt: Attempt, outcome: TerminalOutcome): void {
-  const { fishing } = input;
-  const seq = natToBigInt(attempt.seq);
-  if (fishing.phase !== 'SETTLING' || attempt.phase !== 'SETTLING' || attempt.settled ||
-      fishing.prepare !== undefined || seq !== natToBigInt(fishing.lastTerminalAttemptSeq) + 1n ||
-      seq + 1n !== natToBigInt(fishing.nextAttemptSeq) || attempt.outcome !== outcome) {
-    invalid('terminal attempt facts are inconsistent');
-  }
-  const cast = attempt.cast;
-  if (!cast || !cast.selection) invalid('terminal attempt has no locked cast');
-  if (outcome === 'SUCCESS') {
-    const { fish, fight } = attempt;
-    if (!fish || !fight || !fight.physicalPass || fight.cursor !== fight.nodes.length ||
-        attempt.work.done !== attempt.work.required || attempt.work.required !== fight.totalWork) {
-      invalid('successful attempt has incomplete fight facts');
-    }
-    if (fish.environment.regionId !== cast.selection.regionId) invalid('fish environment region differs from the cast');
-  } else if (outcome === 'FAILURE') {
-    const { fish, fight, failure } = attempt;
-    if (!fish || !fight || !failure) invalid('failure attempt lacks fish, plan or failure');
-    const first = fight.nodes.find((node) => node.failure !== undefined);
-    if (first?.failure !== failure || attempt.work.done !== first.work || fight.totalWork !== attempt.work.required) {
-      invalid('terminal failure does not match the first failure node');
-    }
-  } else if (outcome === 'REPLACEMENT') {
-    if (!attempt.replacementEventId || attempt.fish || attempt.fight) invalid('replacement attempt has inconsistent facts');
-  } else if (outcome === 'EMPTY') {
-    if (attempt.fish || attempt.fight || attempt.replacementEventId) invalid('empty attempt has rewards facts');
-  }
 }
 
 function validPityAttempt(attempt: Attempt, outcome: TerminalOutcome): boolean {
@@ -84,42 +41,21 @@ function validateCandidate(input: Readonly<GameState>, candidate: GameState, att
       candidate.fishing.enabled !== input.fishing.enabled) {
     invalid('settlement did not produce the required preparation boundary');
   }
-  if (natToBigInt(candidate.gold) < 0n || natToBigInt(candidate.level) < 1n) invalid('settlement violated asset invariants');
-  const claims = new Set(candidate.claims);
-  if (claims.size !== candidate.claims.length) invalid('duplicate permanent claim key');
-  const pending = Object.values(candidate.fish).filter(({ owner }) => owner.kind === 'PENDING').length;
-  if (pending > 1) invalid('more than one pending fish');
-  for (const record of Object.values(candidate.records)) {
-    if (!Number.isSafeInteger(record.maxG) || !Number.isSafeInteger(record.minG) ||
-        record.maxG <= 0 || record.minG <= 0 || record.minG > record.maxG ||
-        natToBigInt(record.maxTies) < 1n || natToBigInt(record.minTies) < 1n) {
-      invalid('record scope is inconsistent');
-    }
-  }
-  for (const archive of Object.values(candidate.archives)) {
-    if (archive.catchAt < 0 || archive.fish.id.length === 0) invalid('archive identity is inconsistent');
-  }
   if (outcome === 'SUCCESS' && candidate.fishing.prepare!.outcome !== 'SUCCESS') invalid('prepare outcome differs');
 }
 
-function settle(input: Readonly<GameState>, attemptId: string, versions: VersionResolver):
+function settle(input: Readonly<GameState>, attemptId: string, versions: VersionResolver, trace?: DomainEventTrace[]):
   { state: GameState; settlement: AttemptSettlement; mustCommit: boolean; baitOverflow?: readonly BaitOverflowNotice[] } {
   const fishing = input.fishing;
-  const attempt = fishing.attempt;
-  if (!attempt) {
-    const expired = terminalAttemptId(input.saveEpoch, attemptId);
-    if (expired !== undefined && expired <= natToBigInt(fishing.lastTerminalAttemptSeq)) {
-      throw new CoreFault('STALE_COMMAND', 'attempt was already settled at the terminal watermark');
-    }
-    throw new CoreFault('NOT_FOUND', 'no active attempt matches the settlement request');
+  const requested = terminalAttemptSeq(input.saveEpoch, attemptId);
+  if (requested !== undefined && requested <= natToBigInt(fishing.lastTerminalAttemptSeq)) {
+    throw new CoreFault('STALE_COMMAND', 'attempt was already settled at the terminal watermark');
   }
-  if (attempt.id !== attemptId) throw new CoreFault('NOT_FOUND', 'settlement attempt id does not match the active attempt');
-  const rawOutcome = attempt.outcome;
-  if (rawOutcome === undefined || rawOutcome === 'CANCELLED') invalid('settlement requires a legal terminal outcome');
-  const outcome: TerminalOutcome = rawOutcome;
-  validateTerminal(input, attempt, outcome);
-
+  const attempt = fishing.attempt;
+  if (!attempt || attempt.id !== attemptId) throw new CoreFault('NOT_FOUND', 'settlement attempt id does not match the active attempt');
+  if (!attempt.cast?.version) invalid('terminal attempt has no locked cast version');
   const locked = requireVersion(versions, attempt.cast.version);
+  const outcome = validateTerminal(input, attempt, locked);
   const current = sameVersion(input.version, attempt.cast.version) ? locked : requireVersion(versions, input.version);
   const region = requiredDef(locked.regions, attempt.cast.selection.regionId, 'cast region');
   const position = requiredDef(locked.positions, attempt.cast.selection.positionId, 'cast position');
@@ -127,20 +63,22 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
   const environment = catchEnvironment(locked, input, attempt.cast.selection.regionId);
 
   const candidate = copyState(input);
+  if (validateAssets(candidate, current, locked, versions) !== 0) invalid('active attempt has a pending fish');
   const cursor = candidate.cursorMs;
   const session = candidate.offline && candidate.cursorMs >= candidate.offline.startedAt &&
     candidate.cursorMs <= candidate.offline.deadline ? candidate.offline : undefined;
-  const fish = outcome === 'SUCCESS' || outcome === 'FAILURE' ? attempt.fish : undefined;
-  const flags: CatchFlags = outcome === 'SUCCESS' && fish !== undefined
-    ? captureFlags(input, fish, attempt.cast.selection.regionId) : noFlags();
+  const caughtFish = outcome === 'SUCCESS' ? attempt.fish : undefined;
+  const historyStart = candidate.recordHistory.length;
+  const flags: CatchFlags = outcome === 'SUCCESS' && caughtFish !== undefined
+    ? captureFlags(input, caughtFish, attempt.cast.selection.regionId) : noFlags();
 
   let archiveIdValue: string | undefined;
   if (outcome === 'SUCCESS') {
-    if (!fish) invalid('success has no fish');
+    if (!caughtFish) invalid('success has no captured fish');
     const archive = makeArchive(candidate, locked, attempt, flags, cursor);
     candidate.archives[archive.id] = archive;
     archiveIdValue = archive.id;
-    applySuccessFacts(candidate, fish, attempt.cast, archive.id, cursor);
+    applySuccessFacts(candidate, caughtFish, attempt.cast, archive.id, cursor);
   } else if (outcome === 'FAILURE') {
     applyFailureFacts(candidate, attempt);
   } else if (outcome === 'EMPTY') {
@@ -149,8 +87,8 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
 
   const claims = new Set(candidate.claims);
   let captureXp: Nat = '0';
-  if (outcome === 'SUCCESS' && fish) {
-    const speciesScope = JSON.stringify(['species', fish.speciesId]);
+  if (outcome === 'SUCCESS' && caughtFish) {
+    const speciesScope = JSON.stringify(['species', caughtFish.speciesId]);
     const recordBefore = input.records[speciesScope];
     const xp = coreModels.xpSettlement(attempt, flags, recordBefore, input.claims, locked);
     captureXp = xp.total;
@@ -164,7 +102,7 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     if (!speciesRecord) invalid('successful capture did not establish the species record');
     if (xp.recordBaselineG !== undefined) speciesRecord.rewardBaselineG = xp.recordBaselineG;
     for (const grade of ['LARGE', 'GIANT', 'RECORD'] as const) {
-      const key = JSON.stringify(['milestone', fish.speciesId, grade]);
+      const key = JSON.stringify(['milestone', caughtFish.speciesId, grade]);
       if (claims.has(key) && !speciesRecord.milestones.includes(grade)) speciesRecord.milestones.push(grade);
     }
   } else if (outcome === 'FAILURE') {
@@ -175,18 +113,27 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
   const validAttempt = validPityAttempt(attempt, outcome);
   let extraEvents: ReturnType<typeof selectExtraEvents>['events'] = [];
   if (validAttempt) {
-    const selected = selectExtraEvents(locked, attempt.cast, environment, input, outcome, fish, candidate.rng);
+    const selected = selectExtraEvents(locked, attempt.cast, environment, input, outcome, caughtFish, candidate.rng);
     extraEvents = selected.events;
     candidate.rng = selected.rng;
   }
 
   const context: RewardContext = {
     state: candidate, snapshot: input, config: locked, current, cast: attempt.cast, environment,
-    outcome, ...(fish === undefined ? {} : { fish }), attemptId: attempt.id,
+    outcome, ...(caughtFish === undefined ? {} : { caughtFish }), attemptId: attempt.id,
+    ...(archiveIdValue === undefined ? {} : { archiveId: archiveIdValue }),
+    ...(trace === undefined ? {} : { trace }),
     ...(session === undefined ? {} : { session }),
-    notices: [], eventIds: [], claims, goldDelta: 0n, xpTotal: 0n, mustCommit: false,
+    notices: [], eventIds: [], goldEntries: [], claims, goldDelta: 0n, xpTotal: 0n, mustCommit: false,
   };
   const processor = new RewardProcessor(context);
+  if (caughtFish) {
+    processor.publish('FISH_CAUGHT', caughtFish.id);
+    const changed = [...new Set(candidate.recordHistory.slice(historyStart).map(({ scopeKey }) => scopeKey))].sort();
+    for (const scope of changed) processor.publish('RECORD_CHANGED', scope);
+  } else {
+    processor.publish('ATTEMPT_SETTLED', attempt.id);
+  }
   processor.queueXp(captureXp);
   if (outcome === 'REPLACEMENT') {
     const event = replacementEvent(locked, attempt);
@@ -194,7 +141,8 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     processor.queueEventReward(event.id, event.rewardId, event.claimKey);
   }
   for (const event of extraEvents) processor.queueEventReward(event.id, event.rewardId, event.claimKey);
-  processor.run();
+  processor.runDirectRewards();
+  processor.updatePity(validAttempt);
 
   let pending = false;
   let ownershipGold = 0n;
@@ -202,19 +150,25 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     const archive = candidate.archives[archiveIdValue];
     const assigned = assignCatch({
       state: candidate, current, attemptId: attempt.id, ...(session === undefined ? {} : { session }),
+      onSale: (entry) => {
+        context.goldEntries.push(entry);
+        processor.publish('GOLD_CHANGED', entry.id);
+      },
     }, archive);
     pending = assigned.pending;
     ownershipGold = assigned.goldDelta;
-    processor.run();
+    if (candidate.fish[archive.fish.id] !== undefined) processor.publish('INVENTORY_CHANGED', archive.fish.id);
   }
+
+  processor.runCascade();
 
   if (session) {
     session.acc.completedAttempts = addNat(session.acc.completedAttempts);
-    if (outcome === 'SUCCESS' && fish && archiveIdValue !== undefined) {
+    if (outcome === 'SUCCESS' && caughtFish && archiveIdValue !== undefined) {
       session.acc.successes = addNat(session.acc.successes);
-      const price = coreModels.salePrice(fish, current);
+      const price = coreModels.salePrice(caughtFish, current);
       session.acc.fishValueGold = addNat(session.acc.fishValueGold, natToBigInt(price));
-      if (flags.firstSpecies || flags.firstRegion || flags.firstColor || flags.newRecord || fish.colorId !== 'normal') {
+      if (flags.firstSpecies || flags.firstRegion || flags.firstColor || flags.newRecord || caughtFish.colorId !== 'normal') {
         if (!session.acc.highlightArchiveIds.includes(archiveIdValue)) session.acc.highlightArchiveIds.push(archiveIdValue);
       }
     } else if (outcome === 'FAILURE' && attempt.failure) {
@@ -226,14 +180,15 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     }
   }
 
-  processor.updatePity(validAttempt);
+  processor.closePityTargets();
 
   const prepareRequired = coreModels.prepareWork(attempt.cast, outcome, attempt.failure, locked);
   const nextFishing = candidate.fishing;
+  const prepareCast = nextFishing.attempt!.cast;
   delete nextFishing.attempt;
   nextFishing.lastTerminalAttemptSeq = attempt.seq;
   nextFishing.prepare = {
-    cast: attempt.cast,
+    cast: prepareCast,
     outcome,
     ...(attempt.failure === undefined ? {} : { failure: attempt.failure }),
     work: { done: '0', required: prepareRequired, activeMs: 0, emptyMs: 0 },
@@ -256,7 +211,7 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     activeElapsedMs: attempt.activeElapsedMs,
     outcome,
     ...(attempt.failure === undefined ? {} : { failure: attempt.failure }),
-    ...(outcome === 'SUCCESS' && fish ? { fishId: fish.id } : {}),
+    ...(outcome === 'SUCCESS' && caughtFish ? { fishId: caughtFish.id } : {}),
     xp: natFromBigInt(context.xpTotal),
     goldDelta: (context.goldDelta + ownershipGold).toString(),
     referenceBaitGold: attempt.cast.baitReferenceGold,
@@ -269,14 +224,26 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
   const gainedClaims = candidate.claims.length > input.claims.length;
   const mustCommit = context.mustCommit || gainedClaims || pending ||
     flags.firstSpecies || flags.firstRegion || flags.firstColor || flags.newRecord ||
-    (fish !== undefined && fish.colorId !== 'normal');
+    (caughtFish !== undefined && caughtFish.colorId !== 'normal');
   validateCandidate(input, candidate, attempt, outcome);
+  const pendingCount = validateAssets(candidate, current, locked, versions);
+  if (pending !== (pendingCount === 1) || candidate.fishing.phase !== (pending ? 'PAUSED' : 'PREPARING')) {
+    invalid('prepared phase does not match pending ownership');
+  }
+  validateLevelRemainder(candidate, locked, current, context.xpTotal);
+  validateSettlementGold(input, candidate, context.goldEntries, context.goldDelta + ownershipGold);
 
   const notices = [...context.notices];
   return {
     state: candidate, settlement, mustCommit,
     ...(notices.length === 0 ? {} : { baitOverflow: notices }),
   };
+}
+
+/** Internal audit entry. The public settlement contract is unchanged. */
+export function settleWithTrace(state: Readonly<GameState>, attemptId: string, versions: VersionResolver) {
+  const trace: DomainEventTrace[] = [];
+  return { ...settle(state, attemptId, versions, trace), trace };
 }
 
 export const settleAttempt: EngineApi['settleAttempt'] = (state, attemptId, versions) => {

@@ -7,7 +7,7 @@ import {
 import { natToBigInt } from '../../../packages/game-core/src/math/nat.ts';
 import { offlineSession } from '../be-006/fixtures.ts';
 import {
-  baitId, gameState, oldFish, runSettlement, scenarioConfig, speciesId, terminalState, unwrap, versionsFor,
+  baitId, gameState, installArchivedFish, oldFish, runSettlement, scenarioConfig, speciesId, terminalState, unwrap, versionsFor,
 } from './fixtures.ts';
 
 function rig(cfg: ConfigSnapshot) {
@@ -62,7 +62,7 @@ test('TX-T13 offline settlement attributes new-catch auto sale, XP and gold to t
   });
   const zero = cfg.world.anchorRealMs;
   const state = terminalState(cfg, { outcome: 'SUCCESS', weightG: 100 });
-  state.fish['old.1'] = oldFish(cfg, 'old.1', 100, zero);
+  installArchivedFish(state, cfg, oldFish(cfg, 'old.1', 100, zero));
   state.fishing.policies.overflow = 'SELL_NEW';
   state.offline = offlineSession(zero, zero + 8 * 60 * 60 * 1000);
   const data = runSettlement(state, cfg);

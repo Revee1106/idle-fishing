@@ -1,11 +1,11 @@
 import type {
   AchievementDef, Attempt, BaitOverflowNotice, CastSnapshot, ConfigSnapshot, DeepReadonly, EnvironmentSnapshot,
-  EventDef, GameState, Id, Nat, OfflineSession, Outcome, PlannedFish, Reward, RewardDef,
+  EventDef, GameState, GoldEntry, Id, Nat, OfflineSession, Outcome, PlannedFish, Reward, RewardDef,
 } from '@idle-fishing/contracts';
 import { CoreFault } from '../faults.ts';
 import { lerpCurve } from '../math/numeric.ts';
 import { natFromBigInt, natToBigInt } from '../math/nat.ts';
-import { evaluateSettlementCondition, conditionNeedsFish } from '../models/conditions.ts';
+import { evaluateSettlementCondition, conditionNeedsFish, conditionAuthorizesOutcome } from '../models/conditions.ts';
 import { luckMultiplier } from '../models/distribution-math.ts';
 import { coreModels } from '../models/index.ts';
 import { configFault, own, positive, proportion, requiredDef } from '../models/invariants.ts';
@@ -24,10 +24,13 @@ export interface RewardContext {
   readonly cast: CastSnapshot;
   readonly environment: EnvironmentSnapshot;
   readonly outcome: Outcome;
-  readonly fish?: PlannedFish;
+  readonly caughtFish?: PlannedFish;
+  readonly archiveId?: Id;
+  readonly trace?: DomainEventTrace[];
   readonly attemptId: Id;
   readonly session?: OfflineSession;
   readonly notices: BaitOverflowNotice[];
+  readonly goldEntries: GoldEntry[];
   readonly eventIds: Id[];
   readonly claims: Set<Id>;
   goldDelta: bigint;
@@ -35,9 +38,31 @@ export interface RewardContext {
   mustCommit: boolean;
 }
 
-type Action =
-  | { kind: 'reward'; reward: Reward; source: RewardSource; chain: readonly Id[] }
-  | { kind: 'xp'; amount: Nat };
+type Facts = Pick<GameState, 'level' | 'stats' | 'records' | 'pity' | 'unlockedRegions' | 'discoveredPositions' |
+  'discoveries' | 'achievements' | 'ownedRods' | 'ownedLines' | 'ownedReusableBaits'>;
+export type DomainEventKind = 'ATTEMPT_SETTLED' | 'FISH_CAUGHT' | 'RECORD_CHANGED' | 'DISCOVERY_UNLOCKED' |
+  'XP_GRANTED' | 'LEVEL_UP' | 'GOLD_CHANGED' | 'ACHIEVEMENT_COMPLETED' | 'INVENTORY_CHANGED';
+export interface DomainEventTrace {
+  readonly kind: DomainEventKind;
+  readonly id: Id;
+  readonly operationId: Id;
+  readonly at: number;
+  readonly archiveId?: Id;
+  readonly level: Nat;
+  readonly gold: Nat;
+  readonly goldIn: Nat;
+}
+type RewardAction = { kind: 'reward'; reward: Reward; source: RewardSource; chain: readonly Id[] };
+type Action = RewardAction | { kind: 'xp'; amount: Nat } | { kind: 'event'; event: DomainEventTrace; facts: Facts };
+
+function snapshotFacts(s: GameState, level = s.level): Facts {
+  // Catch statistics and records are applied once, before the first event. Only
+  // their mutable aggregate counters can change during reward processing.
+  return { level, stats: { ...s.stats, counts: { ...s.stats.counts } }, records: s.records, pity: s.pity,
+    discoveries: [...s.discoveries], achievements: [...s.achievements],
+    unlockedRegions: [...s.unlockedRegions], discoveredPositions: [...s.discoveredPositions],
+    ownedRods: [...s.ownedRods], ownedLines: [...s.ownedLines], ownedReusableBaits: [...s.ownedReusableBaits] };
+}
 
 function compareIds(a: Id, b: Id): number {
   return a < b ? -1 : a > b ? 1 : 0;
@@ -108,6 +133,10 @@ function unlockDiscovery(ctx: RewardContext, discoveryId: Id, sourceId: Id, arch
 
 export class RewardProcessor {
   private readonly queue: Action[] = [];
+  private readonly direct: RewardAction[] = [];
+  private readonly deferredXp: Nat[] = [];
+  private readonly autoDiscoveries: Id[] = [];
+  private inDirectPhase = true;
   private readonly maxSteps: number;
   private steps = 0;
   private readonly claimSet: Set<Id>;
@@ -127,10 +156,12 @@ export class RewardProcessor {
 
   private enqueueRewardDef(rewardId: Id, source: RewardSource, chain: readonly Id[] = []): void {
     if (chain.includes(rewardId)) throw new CoreFault('EVENT_LIMIT', 'reward conversion cycle');
+    this.step(); // Even an empty reward definition is a real chain step.
     const def: DeepReadonly<RewardDef> = requiredDef(this.ctx.config.rewards, rewardId, 'reward');
     const nextChain = [...chain, rewardId];
+    const destination = this.inDirectPhase ? this.direct : this.queue;
     for (const reward of def.items) {
-      this.queue.push({ kind: 'reward', reward: { ...reward } as Reward, source, chain: nextChain });
+      destination.push({ kind: 'reward', reward: { ...reward } as Reward, source, chain: nextChain });
     }
   }
 
@@ -143,18 +174,39 @@ export class RewardProcessor {
     this.enqueueRewardDef(rewardId, { kind: 'EVENT', id: eventId });
   }
 
+  publish(kind: DomainEventKind, id: Id, level = this.ctx.state.level): void {
+    this.step();
+    const { state, attemptId, archiveId } = this.ctx;
+    const event: DomainEventTrace = { kind, id, operationId: attemptId, at: state.cursorMs,
+      ...(archiveId === undefined ? {} : { archiveId }), level, gold: state.gold, goldIn: state.stats.counts.goldIn };
+    this.queue.push({ kind: 'event', event, facts: snapshotFacts(state, level) });
+  }
+
   queueXp(amount: Nat): void {
-    if (natToBigInt(amount) > 0n) this.queue.push({ kind: 'xp', amount });
+    if (natToBigInt(amount) === 0n) return;
+    if (this.inDirectPhase) this.deferredXp.push(amount);
+    else this.queue.push({ kind: 'xp', amount });
+  }
+
+  runDirectRewards(): void {
+    for (let i = 0; i < this.direct.length; i++) {
+      this.step();
+      this.applyReward(this.direct[i]);
+    }
+    this.direct.length = 0;
+    this.inDirectPhase = false;
   }
 
   private applyGold(amount: Nat, source: RewardSource): void {
     const ctx = this.ctx;
     const value = natToBigInt(amount);
     if (value === 0n) return;
-    recordGold(ctx.state, {
+    const entry = recordGold(ctx.state, {
       delta: value, reason: source.kind === 'ACHIEVEMENT' ? 'ACHIEVEMENT' : 'EVENT',
       config: ctx.config, attemptId: ctx.attemptId, session: ctx.session,
     });
+    ctx.goldEntries.push(entry);
+    this.publish('GOLD_CHANGED', entry.id);
     ctx.goldDelta += value;
     ctx.mustCommit = true;
   }
@@ -173,6 +225,7 @@ export class RewardProcessor {
     const granted = count < available ? count : available;
     const overflow = count - granted;
     ctx.state.baitStock[reward.baitId] = natFromBigInt(stock + granted);
+    if (granted > 0n) this.publish('INVENTORY_CHANGED', reward.baitId);
     if (overflow > 0n) {
       ctx.notices.push({
         code: 'BAIT_REWARD_OVERFLOW', baitId: reward.baitId,
@@ -196,7 +249,7 @@ export class RewardProcessor {
         this.applyGold(reward.amount, source);
         return;
       case 'XP':
-        this.queue.push({ kind: 'xp', amount: reward.amount });
+        this.queueXp(reward.amount);
         return;
       case 'BAIT':
         this.applyBait(reward);
@@ -207,17 +260,23 @@ export class RewardProcessor {
           return;
         }
         const kind = grantEquipment(ctx, reward.equipmentId);
+        this.publish('INVENTORY_CHANGED', reward.equipmentId);
         if (kind === 'ROD' && requiredDef(ctx.config.rods, reward.equipmentId, 'reward rod').isSpecial) {
           ctx.mustCommit = true;
         }
         return;
       }
       case 'DISCOVERY':
-        unlockDiscovery(ctx, reward.discoveryId, source.id);
+        if (unlockDiscovery(ctx, reward.discoveryId, source.id, ctx.archiveId)) {
+          this.publish('DISCOVERY_UNLOCKED', reward.discoveryId);
+        }
         return;
       case 'COSMETIC':
         requiredDef(ctx.config.cosmetics, reward.cosmeticId, 'cosmetic');
-        if (!ctx.state.cosmetics.includes(reward.cosmeticId)) ctx.state.cosmetics.push(reward.cosmeticId);
+        if (!ctx.state.cosmetics.includes(reward.cosmeticId)) {
+          ctx.state.cosmetics.push(reward.cosmeticId);
+          this.publish('INVENTORY_CHANGED', reward.cosmeticId);
+        }
         return;
       default:
         throw configFault('unknown reward item');
@@ -228,6 +287,7 @@ export class RewardProcessor {
     const ctx = this.ctx;
     const value = natToBigInt(amount);
     if (value === 0n) return;
+    const previousLevel = natToBigInt(ctx.state.level);
     const granted = coreModels.grantXp(ctx.state, amount, ctx.config);
     ctx.state.level = granted.level;
     ctx.state.xpInLevel = granted.xpInLevel;
@@ -235,51 +295,52 @@ export class RewardProcessor {
     ctx.state.unspentPoints = granted.unspent;
     ctx.state.totalPointsGranted = granted.totalPointsGranted;
     ctx.xpTotal += value;
+    this.publish('XP_GRANTED', amount, natFromBigInt(previousLevel));
+    const lastLevel = natToBigInt(granted.level);
+    for (let level = previousLevel + 1n; level <= lastLevel; level++) {
+      const id = natFromBigInt(level);
+      this.publish('LEVEL_UP', id, id);
+    }
     if (ctx.session) {
       ctx.session.acc.xp = addNat(ctx.session.acc.xp, value);
       ctx.session.acc.levels = addNat(ctx.session.acc.levels, natToBigInt(granted.levels));
     }
   }
 
-  private drain(): void {
-    while (this.queue.length > 0) {
-      const action = this.queue.shift()!;
-      this.step();
-      if (action.kind === 'reward') this.applyReward(action);
-      else this.applyXp(action.amount);
-    }
-  }
-
-  private conditionValue(
-    condition: DeepReadonly<EventDef>['eligibility'], state: Readonly<GameState>, levelContext: 'CAST' | 'CURRENT' = 'CAST',
-  ): boolean {
+  private conditionValue(condition: DeepReadonly<EventDef>['eligibility'], facts: Facts): boolean {
     const ctx = this.ctx;
-    if (conditionNeedsFish(condition) && ctx.fish === undefined) return false;
-    return evaluateSettlementCondition(condition, ctx.cast, ctx.environment, state, ctx.config, ctx.outcome, ctx.fish,
-      levelContext);
+    if (conditionNeedsFish(condition) && ctx.caughtFish === undefined) return false;
+    const overlay = (base: readonly Id[], extra: readonly Id[]): Id[] => [...new Set([...base, ...extra])];
+    const discovered = this.autoDiscoveries.map((id) => ctx.config.discoveries[id]);
+    const state: Facts = { ...facts, achievements: ctx.state.achievements,
+      discoveries: overlay(facts.discoveries, this.autoDiscoveries),
+      unlockedRegions: overlay(facts.unlockedRegions, discovered.flatMap((def) => def.unlockRegionIds)),
+      discoveredPositions: overlay(facts.discoveredPositions, discovered.flatMap((def) => def.unlockPositionIds)),
+    };
+    return evaluateSettlementCondition(condition, ctx.cast, ctx.environment, state, ctx.config, ctx.outcome, ctx.caughtFish, 'CURRENT');
   }
 
-  private completeAchievement(def: DeepReadonly<AchievementDef>): boolean {
+  private completeAchievement(def: DeepReadonly<AchievementDef>, facts: Facts): boolean {
     const ctx = this.ctx;
     const key = claimKey('achievement', def.id);
     if (ctx.state.achievements.includes(def.id) || this.claimSet.has(key)) return false;
-    if (!this.conditionValue(def.condition, ctx.state, 'CURRENT')) return false;
+    if (!this.conditionValue(def.condition, facts)) return false;
     addClaim(this.ctx, key);
     ctx.state.achievements.push(def.id);
     if (ctx.session && !ctx.session.acc.achievementIds.includes(def.id)) ctx.session.acc.achievementIds.push(def.id);
     ctx.mustCommit = true;
+    this.publish('ACHIEVEMENT_COMPLETED', def.id);
     this.enqueueRewardDef(def.rewardId, { kind: 'ACHIEVEMENT', id: def.id });
     return true;
   }
 
-  private achievementsPass(): boolean {
+  private achievementsPass(facts: Facts): void {
     const ctx = this.ctx;
-    let changed = false;
     const defs = Object.values(ctx.config.achievements).sort((a, b) => compareIds(a.id, b.id));
     const groups = new Map<string, typeof defs>();
     for (const def of defs) {
       if (def.stageGroup === undefined) {
-        if (this.completeAchievement(def)) changed = true;
+        this.completeAchievement(def, facts);
         continue;
       }
       const list = groups.get(def.stageGroup) ?? [];
@@ -290,33 +351,49 @@ export class RewardProcessor {
       const stages = groups.get(groupId)!.sort((a, b) => (a.stageOrder ?? 0) - (b.stageOrder ?? 0));
       for (const def of stages) {
         if (ctx.state.achievements.includes(def.id) || this.claimSet.has(claimKey('achievement', def.id))) continue;
-        if (!this.completeAchievement(def)) break;
-        changed = true;
+        if (!this.completeAchievement(def, facts)) break;
       }
     }
-    return changed;
   }
 
-  private discoveriesPass(): boolean {
+  private discoveriesPass(facts: Facts): void {
     const ctx = this.ctx;
-    let changed = false;
     for (const def of Object.values(ctx.config.discoveries).sort((a, b) => compareIds(a.id, b.id))) {
       if (ctx.state.discoveries.includes(def.id) || this.claimSet.has(claimKey('discovery', def.id))) continue;
-      if (!this.conditionValue(def.condition, ctx.state, 'CURRENT')) continue;
-      if (unlockDiscovery(ctx, def.id, 'settlement', ctx.fish?.id)) changed = true;
+      if (!this.conditionValue(def.condition, facts)) continue;
+      if (unlockDiscovery(ctx, def.id, 'settlement', ctx.archiveId)) {
+        this.autoDiscoveries.push(def.id);
+        this.publish('DISCOVERY_UNLOCKED', def.id);
+      }
     }
-    return changed;
   }
 
-  /** Drain rewards and evaluate achievements/discoveries until the transaction is stable. */
-  run(): void {
-    const ctx = this.ctx;
-    for (;;) {
-      this.drain();
-      const achievements = this.achievementsPass();
-      const discoveries = this.discoveriesPass();
-      this.drain();
-      if (!achievements && !discoveries && this.queue.length === 0) return;
+  /** Domain events are visited in insertion order with the facts captured at their own business step. */
+  runCascade(): void {
+    for (const amount of this.deferredXp) this.queue.push({ kind: 'xp', amount });
+    for (let i = 0; i < this.queue.length; i++) {
+      const action = this.queue[i];
+      if (action.kind === 'event') {
+        this.ctx.trace?.push(action.event);
+        this.achievementsPass(action.facts);
+        this.discoveriesPass(action.facts);
+      } else {
+        this.step();
+        if (action.kind === 'reward') this.applyReward(action);
+        else this.applyXp(action.amount);
+      }
+    }
+  }
+
+  private targetOwned(def: ConfigSnapshot['pity'][string]): boolean {
+    const { config, state } = this.ctx;
+    return (def.targetDiscoveryId !== undefined && state.discoveries.includes(def.targetDiscoveryId)) ||
+      (def.targetEquipmentId !== undefined && ownedEquipment(config, state, def.targetEquipmentId));
+  }
+
+  closePityTargets(): void {
+    for (const def of Object.values(this.ctx.config.pity)) {
+      if (this.targetOwned(def)) this.ctx.state.pity[def.id] = '0';
     }
   }
 
@@ -324,19 +401,26 @@ export class RewardProcessor {
   updatePity(validAttempt: boolean): void {
     const ctx = this.ctx;
     for (const def of Object.values(ctx.config.pity).sort((a, b) => compareIds(a.id, b.id))) {
-      const targetOwned = (def.targetDiscoveryId !== undefined && ctx.state.discoveries.includes(def.targetDiscoveryId)) ||
-        (def.targetEquipmentId !== undefined && ownedEquipment(ctx.config, ctx.state, def.targetEquipmentId));
-      if (targetOwned) {
+      if (this.targetOwned(def)) {
         ctx.state.pity[def.id] = '0';
         continue;
       }
       if (!validAttempt) continue;
-      if (conditionNeedsFish(def.eligible) && ctx.fish === undefined) continue;
-      if (!evaluateSettlementCondition(def.eligible, ctx.cast, ctx.environment, ctx.snapshot, ctx.config,
-        ctx.outcome, ctx.fish)) continue;
+      if (conditionNeedsFish(def.eligible) && ctx.caughtFish === undefined) continue;
+      const evaluate = (condition: typeof def.eligible) => evaluateSettlementCondition(
+        condition, ctx.cast, ctx.environment, ctx.snapshot, ctx.config, ctx.outcome, ctx.caughtFish,
+      );
+      if (ctx.outcome === 'SUCCESS' ? !evaluate(def.eligible)
+        : !allowsOutcomePity(ctx.config, def.id) || !conditionAuthorizesOutcome(def.eligible, evaluate, ctx.outcome)) continue;
       ctx.state.pity[def.id] = addNat(ctx.state.pity[def.id] ?? '0');
     }
   }
+}
+
+// Mirrors the frozen ConfigApi PITY whitelist for runtime fault injection.
+function allowsOutcomePity(config: ConfigSnapshot, pityId: Id): boolean {
+  const events = Object.values(config.events).filter((event) => 'pityId' in event && event.pityId === pityId);
+  return events.length > 0 && events.every((event) => event.category !== 'REPLACEMENT');
 }
 
 function pityFactor(snapshot: Readonly<GameState>, config: ConfigSnapshot, pityId: Id): number {

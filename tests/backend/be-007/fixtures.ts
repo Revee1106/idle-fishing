@@ -257,8 +257,9 @@ export function plannedFish(
 export function fightPlan(total = '1000', overrides: Partial<FightPlan> = {}): FightPlan {
   return {
     totalWork: total, baseWork: total, extraWork: '0', physicalPass: true, successProbability: 1,
-    cursor: 2,
+    cursor: 3,
     nodes: [{ id: 'sustain', kind: 'SUSTAIN', work: natFromBigInt(natToBigInt(total) / 2n) },
+      { id: 'burst', kind: 'BURST', work: natFromBigInt(natToBigInt(total) * 8n / 10n) },
       { id: 'complete', kind: 'COMPLETE', work: total }],
     ...overrides,
   };
@@ -276,21 +277,26 @@ export interface TerminalSpec {
 function attachTerminal(state: GameState, cfg: ConfigSnapshot, spec: TerminalSpec): GameState {
   const seq = state.fishing.nextAttemptSeq;
   const id = `${state.saveEpoch}:attempt:${seq}`;
-  const cast = castFor(cfg, state.fishing.selection.baitId, state.cursorMs);
+  const activeMs = spec.outcome === 'EMPTY' ? cfg.timing.emptyTimeoutMs : Math.max(1000, cfg.timing.fight.minRealMs);
+  const cast = castFor(cfg, state.fishing.selection.baitId, state.cursorMs - activeMs);
   const fish = spec.outcome === 'SUCCESS' || spec.outcome === 'FAILURE'
     ? plannedFish(cfg, state, spec.weightG ?? 100, spec.colorId ?? 'normal', `${state.saveEpoch}:fish:${seq}`)
     : undefined;
   let fight: FightPlan | undefined;
   let required = '1000';
   if (spec.outcome === 'SUCCESS') {
-    fight = spec.fight ?? fightPlan();
+    fight = spec.fight ?? coreModels.capture(fish!, cast,
+      { strength: 1 - 2 ** -53, hook: 1 - 2 ** -53, error: 1 - 2 ** -53, strengthAt: 0, hookAt: 0 }, cfg);
+    if (spec.fight === undefined) fight.cursor = fight.nodes.length;
     required = fight.totalWork;
     if (fight.cursor !== fight.nodes.length) throw new Error('success fixture plan is incomplete');
   } else if (spec.outcome === 'FAILURE') {
     const failure = spec.failure ?? 'HOOK';
     fight = spec.fight ?? {
-      totalWork: '1000', baseWork: '1000', extraWork: '0', physicalPass: true, successProbability: 0.5, cursor: 1,
-      nodes: [{ id: 'hook', kind: 'HOOK', work: '400', failure }, { id: 'complete', kind: 'COMPLETE', work: '1000' }],
+      totalWork: '1000000000', baseWork: '1000000000', extraWork: '0', physicalPass: true, successProbability: 0.5, cursor: 1,
+      nodes: [{ id: 'hook', kind: 'HOOK', work: '400000000', failure },
+        { id: 'sustain', kind: 'SUSTAIN', work: '500000000', loadN: 20 }, { id: 'burst', kind: 'BURST', work: '800000000', loadN: 25 },
+        { id: 'complete', kind: 'COMPLETE', work: '1000000000' }],
     };
     required = fight.totalWork;
   } else if (spec.outcome === 'REPLACEMENT') {
@@ -301,10 +307,10 @@ function attachTerminal(state: GameState, cfg: ConfigSnapshot, spec: TerminalSpe
     required = natFromBigInt(BigInt(def.recoveryMs) * 1_000_000n);
   }
   const attempt: Attempt = {
-    id, seq, cast, phase: 'SETTLING', activeElapsedMs: 1000,
+    id, seq, cast, phase: 'SETTLING', activeElapsedMs: activeMs,
     work: {
-      done: spec.outcome === 'FAILURE' ? '400' : required,
-      required, activeMs: 1000, emptyMs: 0,
+      done: spec.outcome === 'FAILURE' ? fight!.nodes[fight!.cursor - 1].work : spec.outcome === 'EMPTY' ? '0' : required,
+      required, activeMs, emptyMs: spec.outcome === 'EMPTY' ? activeMs : 0,
     },
     baitDebitKey: JSON.stringify(['bait', id]),
     ...(fish === undefined ? {} : { fish }),
@@ -321,8 +327,8 @@ function attachTerminal(state: GameState, cfg: ConfigSnapshot, spec: TerminalSpe
   return state;
 }
 
-export function terminalState(cfg: ConfigSnapshot, spec: TerminalSpec): GameState {
-  return attachTerminal(gameState(cfg), cfg, spec);
+export function terminalState(cfg: ConfigSnapshot, spec: TerminalSpec, at = cfg.world.anchorRealMs): GameState {
+  return attachTerminal(gameState(cfg, at), cfg, spec);
 }
 
 export function nextTerminal(cfg: ConfigSnapshot, previous: GameState, spec: TerminalSpec): GameState {
@@ -344,6 +350,17 @@ export function oldFish(
     speciesId, weightG, grade: band.grade, colorId, catchAt, owner, manualLocked: false,
     flags: { firstSpecies: false, firstRegion: false, firstColor: false, newRecord: false },
   };
+}
+
+export function installArchivedFish(state: GameState, cfg: ConfigSnapshot, fish: FishInstance): void {
+  const historical = gameState(cfg, fish.catchAt);
+  const locked = plannedFish(cfg, historical, fish.weightG, fish.colorId, fish.id);
+  state.archives[fish.archiveId] = {
+    id: fish.archiveId, fish: locked, cast: castFor(cfg, cfg.initial.freeBaitId, fish.catchAt),
+    flags: { ...fish.flags }, rarityAtCatch: fish.rarityAtCatch, catchAt: fish.catchAt,
+    catchEnvironment: { ...locked.environment, activeEvents: [...locked.environment.activeEvents] },
+  };
+  state.fish[fish.id] = fish;
 }
 
 export function addStock(state: GameState, bait = baitId, amount = '10'): void {

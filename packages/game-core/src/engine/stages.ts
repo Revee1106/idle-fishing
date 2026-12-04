@@ -23,7 +23,7 @@ function compareNodes(a: FightNode, b: FightNode): number {
   return byKind || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
-function validatePlan(fight: FightPlan): void {
+export function validatePlan(fight: FightPlan): void {
   if (!Number.isSafeInteger(fight.cursor) || fight.cursor < 0 || fight.cursor > fight.nodes.length) {
     invariant('invalid fight plan cursor');
   }

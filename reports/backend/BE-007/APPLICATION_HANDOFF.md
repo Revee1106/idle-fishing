@@ -47,15 +47,16 @@ IF-009 生成报告时使用上述累计与 `offlineGold(acc, config)` 计算广
 
 - REPLACEMENT 奖励在回收成功结算时发放；取消不消费 claim、不发奖。
 - EXTRA/DISCOVERY 仅在有效尝试触发；事件资格使用结算前快照；每个候选一次 `personal-event` U。
-- 软保底在结算后更新；目标取得归零。
-- 奖励队列与成就/发现评估在结算内完成；IF-008 不需要也不得重复发奖。
+- 默认探索保底只对 SUCCESS 累计；其他合法结果需配置白名单与满足条件分支中的明确 OUTCOME。每次尝试按 pityId 累计最多一次，目标取得归零。
+- 同一候选内先处理个人事件直接奖励，再做鱼获归属与自动出售，最后按 FIFO 领域事件统一处理 XP、升级与成就连锁。每个事件保存自身的中间事实。IF-008 使用完成后的金币及库存，无需重复判定或发奖。
+- `lastTerminalAttemptSeq` 优先于当前活动尝试身份。合法历史 ID 在下一尝试存在时仍返回 STALE_COMMAND；失败计划鱼不进入捕获条件。
 - 成就条件使用当前玩家等级；与捕获现场相关的 FISH_* 成就仅在真实捕获结算中评估。
 
 ## 7. 查询投影注意
 
 - `stats.bySpecies` 为全局鱼种统计；`stats.byRegionSpecies` 键为 `JSON.stringify(['regionSpecies',regionId,speciesId])`。
 - 纪录 `scopeKey` 固定五类 JSON 数组；`rewardBaselineG` 为内部字段，ReadApi 不得公开。
-- `discoveryLog` 的 `sourceId` 为触发事件/成就 ID 或 `'settlement'`；查询层按公开规则过滤。
+- `discoveryLog` 的 `sourceId` 为触发事件/成就 ID 或 `'settlement'`。真实捕获时可关联实际 `CatchArchive.id`；其余结果没有捕获档案引用。查询层按公开规则过滤。
 - 已售普通鱼档案仍存在；裁剪策略与引用保护由 IF-009 完成。
 
 ## 8. 未实现边界

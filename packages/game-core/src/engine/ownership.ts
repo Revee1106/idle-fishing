@@ -1,5 +1,5 @@
 import type {
-  CatchArchive, ConfigSnapshot, FishInstance, FishPredicate, FishRule, GameState, Id, Nat,
+  CatchArchive, ConfigSnapshot, FishInstance, FishPredicate, FishRule, GameState, GoldEntry, Id, Nat,
   OfflineSession, Policies,
 } from '@idle-fishing/contracts';
 import { CoreFault } from '../faults.ts';
@@ -52,6 +52,7 @@ export interface OwnershipContext {
   readonly current: ConfigSnapshot;
   readonly attemptId: Id;
   readonly session?: OfflineSession;
+  readonly onSale?: (entry: GoldEntry) => void;
 }
 
 export interface OwnershipResult {
@@ -61,11 +62,12 @@ export interface OwnershipResult {
 
 function sell(ctx: OwnershipContext, fish: FishInstance, origin: 'NEW_CATCH' | 'WAREHOUSE_CLEANUP'): bigint {
   const price = saleValue(fish, ctx.current);
-  recordGold(ctx.state, {
+  const entry = recordGold(ctx.state, {
     delta: natToBigInt(price), reason: 'AUTO_SALE', config: ctx.current,
     attemptId: ctx.attemptId, session: ctx.session,
     autoSale: { origin, fishId: fish.id },
   });
+  ctx.onSale?.(entry);
   if (ctx.session && origin === 'NEW_CATCH') {
     ctx.session.acc.newFishAutoSaleGold = addNat(ctx.session.acc.newFishAutoSaleGold, natToBigInt(price));
   }

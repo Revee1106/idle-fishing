@@ -313,6 +313,7 @@ export function evaluateSettlementCondition(
   levelContext: 'CAST' | 'CURRENT' = 'CAST',
 ): boolean {
   if (!OUTCOMES.includes(outcome)) throw configFault('missing condition context: outcome');
+  if (outcome !== 'SUCCESS' && fish !== undefined) throw configFault('non-success has no caught fish context');
   // Achievements/discoveries read the live player level; attempt events keep the cast level.
   const effectiveCast = levelContext === 'CURRENT' ? { ...cast, level: state.level } : cast;
   return evaluateAttemptCondition(condition, effectiveCast, environment, state, config, (node) => {
@@ -374,4 +375,23 @@ export function conditionNeedsFish(condition: Node): boolean {
     }
   }
   return walk(condition, 1);
+}
+
+/** A satisfied branch must positively name the result; negating other outcomes cannot authorize it. */
+export function conditionAuthorizesOutcome(
+  condition: Node, evaluate: (leaf: Node) => boolean, outcome: Outcome,
+): boolean {
+  function inspect(node: Node, negate: boolean): { valid: boolean; authorized: boolean } {
+    if (node.type === 'NOT') return inspect(node.child, !negate);
+    if (node.type === 'ALL' || node.type === 'ANY') {
+      const branches = node.children.map((child) => inspect(child, negate));
+      const all = (node.type === 'ALL') !== negate;
+      const valid = all ? branches.every((branch) => branch.valid) : branches.some((branch) => branch.valid);
+      return { valid, authorized: valid && branches.some((branch) => branch.authorized) };
+    }
+    const valid = evaluate(node) !== negate;
+    return { valid, authorized: valid && !negate && node.type === 'OUTCOME' && node.value === outcome };
+  }
+  // The full evaluator enforces reference checks and the depth/node budget before the proof walk.
+  return evaluate(condition) && inspect(condition, false).authorized;
 }
