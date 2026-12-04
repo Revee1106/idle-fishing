@@ -1,6 +1,6 @@
 import type {
   CommitResult, ConfigUsage, ControlledCorruptMarkerRecoveryConfirmation, CorruptMarkerRecoveryPreview,
-  DeleteBinding, FilePort, GameState, Id, LoadResult, MigrationApi, Nat, RecoveryFailureReason,
+  DeleteBinding, FilePort, GameState, Id, LoadResult, MigrationApi, Ms, Nat, RecoveryFailureReason,
   RepositoryRecoverOptions, RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, VersionResolver,
 } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical, sha256HexUtf8 } from '@idle-fishing/game-config';
@@ -25,6 +25,25 @@ export interface ThreeSlotSaveOptions {
   usage?: ConfigUsage;
   migration?: MigrationApi;
   recoveryWall?(): number;
+}
+
+/**
+ * Application-owned delete authorization. The repository re-samples the
+ * trusted wall clock inside the storage-domain lock immediately before the
+ * first tombstone write, so a token that expired while waiting for the lock or
+ * while evidence was being read cannot retire the generation (FR-001).
+ */
+export interface DeleteAuthorization {
+  token: Id;
+  issuedAt: Ms;
+  expiresAt: Ms;
+  now(): Ms;
+}
+
+/** Lock-scoped diagnostic from the same authoritative scan that produced a failed recovery. */
+export interface RecoveryFailureDiagnostic {
+  confirmedFloor: Nat | null;
+  backupRevision?: Nat;
 }
 
 type ValidSlot = Extract<Slot, { kind: 'VALID' }>;
@@ -62,6 +81,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   private initial: { epoch: string; hash?: string } | null = null;
   private preview: { confirmation: ControlledCorruptMarkerRecoveryConfirmation; evidence: string } | null = null;
   private verification = false;
+  private readonly recoveryDiagnostics = new WeakMap<object, RecoveryFailureDiagnostic>();
 
   constructor(options: ThreeSlotSaveOptions) {
     if (!isId(options.domain)) throw new Error('A storage domain is required');
@@ -73,6 +93,12 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   identityFor(result: object): SaveIdentity | null {
     const identity = this.identities.get(result);
     return identity ? { ...identity } : null;
+  }
+
+  /** Same-scan diagnostic for a failed recovery result, when the scan could verify it. */
+  recoveryDiagnostic(result: object): RecoveryFailureDiagnostic | null {
+    const diagnostic = this.recoveryDiagnostics.get(result);
+    return diagnostic ? { ...diagnostic } : null;
   }
 
   private attach<T extends object>(result: T, identity: SaveIdentity | null): T {
@@ -339,10 +365,13 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         if (options.owner.isDestroyed()) return cancelled();
         const scan = await this.scan();
         if (options.owner.isDestroyed()) return cancelled();
-        // Strict recovery clock gate: a device wall below the trusted high-water
-        // mark (or an invalid sample) forbids every recovery write and returns
-        // the dedicated recovery-only CLOCK_ERROR reason.
-        if (!this.recoveryClockValid(scan, options)) return failed('CLOCK_ERROR');
+        const load = this.classify(scan);
+        // The strict clock gate applies only when recovery may use a trusted
+        // candidate. Unreadable or conflicting identities keep their own
+        // diagnosis instead of being reported as a clock problem (FR-004).
+        if ((load.kind === 'VALID' || load.kind === 'FROZEN') && !this.recoveryClockValid(scan, options)) {
+          return failed('CLOCK_ERROR');
+        }
         result = await this.recoverScan(scan, options, mutate);
       } catch (error) {
         if (error instanceof OwnerDestroyed) return cancelled();
@@ -354,8 +383,19 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         return mutationStarted ? { outcome: 'COMPLETED_AFTER_DESTROY', mutationStarted: true, result } : cancelled();
       }
       if (result.kind === 'VALID') return { outcome: 'RECOVERED_VALID', save: result };
-      if (result.kind === 'FROZEN') return { outcome: 'FAILED', reason: result.reason, corruptMarkerPreview: result.corruptMarkerPreview };
-      return failed('CONCURRENT_RECOVERY_STATE_CHANGED');
+      if (result.kind === 'FROZEN') {
+        const failure: RecoveryResult = {
+          outcome: 'FAILED', reason: result.reason, corruptMarkerPreview: result.corruptMarkerPreview,
+        };
+        this.recoveryDiagnostics.set(failure, {
+          confirmedFloor: result.confirmedFloor,
+          ...(result.backup === undefined ? {} : { backupRevision: result.backup.revision }),
+        });
+        return failure;
+      }
+      const conflicting = failed('CONCURRENT_RECOVERY_STATE_CHANGED');
+      this.recoveryDiagnostics.set(conflicting, { confirmedFloor: null });
+      return conflicting;
     }, reason => options.owner.isDestroyed() ? { outcome: 'CANCELLED_DESTROYED', mutationStarted: false } : failed(reason));
   }
 
@@ -365,6 +405,26 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     const highest = scan.complete[0];
     const recoveredState = highest?.kind === 'VALID' ? highest.state : options.initialCommitState;
     return Number.isSafeInteger(wall) && wall >= (recoveredState?.clock.highWaterMs ?? 0);
+  }
+
+  /**
+   * The only additional first-commit recovery source: transaction, target slot
+   * and trusted history all confirm the same revision-1 candidate. No other
+   * complete revision may exist beyond identical duplicates of that candidate.
+   */
+  private trustedFirstCandidate(scan: Scan, identity: SaveIdentity, tx: Transaction | null): ValidSlot | null {
+    if (!tx || tx.expectedRevision !== null || tx.targetRevision !== '1') return null;
+    if (scan.issue !== undefined || scan.conflict || scan.txCorrupt) return null;
+    const history = scan.history;
+    if (!history || history.generation !== identity.generation || history.epoch !== identity.epoch ||
+        history.revision !== '1' || history.candidate !== tx.candidate) return null;
+    const target = scan.complete.find(slot => slot.slot === tx.slot);
+    if (target?.kind !== 'VALID' || target.envelope.revision !== '1' ||
+        target.envelope.epoch !== identity.epoch || target.envelope.sha256 !== tx.candidate) return null;
+    const onlyConfirmedDuplicates = scan.complete.every(slot => slot.slot === tx.slot ||
+      (slot.envelope.revision === '1' && slot.envelope.epoch === identity.epoch &&
+        slot.envelope.sha256 === tx.candidate));
+    return onlyConfirmedDuplicates ? target : null;
   }
 
   private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
@@ -384,18 +444,25 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     if (!identity || scan.issue || scan.conflict || scan.txCorrupt || load.kind === 'UNSUPPORTED') return load;
     const tx = scan.transaction;
     if (tx?.expectedRevision === null || (!tx && !scan.history && !highest)) {
-      const candidate = options.initialCommitState;
-      if (this.initial?.epoch !== identity.epoch || !candidate || candidate.saveEpoch !== identity.epoch) {
-        return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+      const memory = ((): { state: Readonly<GameState>; conflict: boolean } | null => {
+        const candidate = options.initialCommitState;
+        if (this.initial?.epoch !== identity.epoch || !candidate || candidate.saveEpoch !== identity.epoch) return null;
+        const envelope = makeEnvelope(candidate, '1');
+        if (envelope.sha256 !== this.initial.hash || (tx && envelope.sha256 !== tx.candidate)) return null;
+        return { state: candidate, conflict: highest !== undefined && highest.envelope.sha256 !== envelope.sha256 };
+      })();
+      if (memory !== null) {
+        if (memory.conflict) return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+        const commit = await this.writeCandidate(memory.state, scan, identity, null, mutate);
+        if (commit.kind !== 'COMMITTED') return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
+        return this.recoveredLoad();
       }
-      const envelope = makeEnvelope(candidate, '1');
-      if (envelope.sha256 !== this.initial.hash || (tx && envelope.sha256 !== tx.candidate)) {
-        return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
-      }
-      if (highest && highest.envelope.sha256 !== envelope.sha256) return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
-      const commit = await this.writeCandidate(candidate, scan, identity, null, mutate);
-      if (commit.kind !== 'COMMITTED') return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
-      return this.recoveredLoad();
+      // D03: after a refresh the original in-memory candidate may be gone while
+      // the transaction, target slot and trusted history already agree on the
+      // exact first candidate. Recover only from that locked disk evidence.
+      const trusted = this.trustedFirstCandidate(scan, identity, tx);
+      if (trusted !== null) return this.checkpoint(scan, trusted, identity, mutate);
+      return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
     }
     if (!tx && !this.verification) return load;
     if (highest?.kind !== 'VALID' || !scan.floor) return this.frozen(scan, 'SAVE_DISAPPEARED_PENDING_RECOVERY');
@@ -466,6 +533,22 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   }
 
   clear(binding: DeleteBinding): Promise<Result<void>> {
+    return this.clearTask(binding, null);
+  }
+
+  /** Formal application path: the same lock-scoped transaction plus the final validity gate. */
+  clearAuthorized(binding: DeleteBinding, authorization: DeleteAuthorization): Promise<Result<void>> {
+    return this.clearTask(binding, authorization);
+  }
+
+  private authorizationValid(authorization: DeleteAuthorization): boolean {
+    const wall = authorization.now();
+    return isId(authorization.token) && Number.isSafeInteger(authorization.issuedAt) &&
+      Number.isSafeInteger(authorization.expiresAt) &&
+      Number.isSafeInteger(wall) && wall >= authorization.issuedAt && wall <= authorization.expiresAt;
+  }
+
+  private clearTask(binding: DeleteBinding, authorization: DeleteAuthorization | null): Promise<Result<void>> {
     return this.withLock(async () => {
       const scan = await this.scan();
       if (scan.records.some(isIO)) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
@@ -473,6 +556,11 @@ export class ThreeSlotSaveRepository implements SaveRepository {
           !same(this.binding(scan), binding)) return fail('CONFIRM_REQUIRED', 'save evidence changed');
       const previous = this.deletionIdentity(scan);
       if (!previous) return fail('SAVE_CORRUPT', 'generation cannot be established');
+      // The final authorization check must remain between the evidence scan and
+      // the first possible persistent modification.
+      if (authorization !== null && !this.authorizationValid(authorization)) {
+        return fail('CONFIRM_REQUIRED', 'delete authorization is no longer valid');
+      }
       const retired = new Set([...(scan.generation?.retired ?? []), previous.epoch]);
       for (const slot of scan.complete) retired.add(slot.envelope.epoch);
       const tombstone = { generation: nextRevision(previous.generation), epoch: null, retired: [...retired] };

@@ -345,7 +345,9 @@ test('R2-02D/E frozen diagnostics survive, corrupt-marker confirmation is gated 
     confirmation: { token: 'wrong.token', binding: preview.confirmation!.binding },
   });
   assert.equal(wrongToken.outcome, 'FAILED');
-  if (wrongToken.outcome === 'FAILED') assert.equal(wrongToken.reason, 'CORRUPT_MARKER_NO_VALID_SAVE');
+  // A valid local preview with a stale/foreign token is a concurrent-state
+  // change; only the absence of any recoverable preview is NO_VALID_SAVE (FR-005).
+  if (wrongToken.outcome === 'FAILED') assert.equal(wrongToken.reason, 'CONCURRENT_RECOVERY_STATE_CHANGED');
   const rejectedSubmit = observed.options as RepositoryRecoverOptions | undefined;
   assert.equal(rejectedSubmit, undefined, 'a mismatched preview token never reaches the repository');
 

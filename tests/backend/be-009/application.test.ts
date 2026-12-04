@@ -187,15 +187,20 @@ for (const fault of ['write', 'readback', 'history', 'clear'] as const) {
     assert.equal((await app.startNewGame()).ok, false);
     failWrite = false;
     assert.equal((await app.startNewGame()).ok, false);
-    const reopened = await setup(path, () => start);
-    assert.equal(unwrap(await reopened.initialize()).state, 'ERROR');
-    const failed = await reopened.recoverSave({ mode: 'STANDARD' });
-    assert.equal(failed.outcome, 'FAILED');
-    assert.equal(failed.reason, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+    if (fault !== 'clear') {
+      const reopened = await setup(path, () => start);
+      assert.equal(unwrap(await reopened.initialize()).state, 'ERROR');
+      const failed = await reopened.recoverSave({ mode: 'STANDARD' });
+      assert.equal(failed.outcome, 'FAILED');
+      assert.equal(failed.reason, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
+    }
+    // The same-instance exact candidate remains the primary recovery path.
+    // The cross-refresh trusted-history exception (D03) has its own suite.
     const recovered = await app.recoverSave({ mode: 'STANDARD' });
     assert.equal(recovered.outcome, 'RECOVERED_VALID');
     assert.equal(recovered.save.revision, '1');
     assert.equal(app.read.commandMetadata().runState, 'RUNNING');
+    assert.equal(app.read.player().gold, config.initial.gold);
   });
 }
 

@@ -119,6 +119,7 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
   }
 
   const importantEvents = new Set<Id>();
+  const acquiredSpecialRods = new Set<Id>();
   const context: RewardContext = {
     state: candidate, snapshot: input, config: locked, current, cast: attempt.cast, environment,
     outcome, ...(caughtFish === undefined ? {} : { caughtFish }), attemptId: attempt.id,
@@ -126,6 +127,7 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     ...(trace === undefined ? {} : { trace }),
     ...(session === undefined ? {} : { session }),
     importantEvents,
+    acquiredSpecialRods,
     notices: [], eventIds: [], goldEntries: [], claims, goldDelta: 0n, xpTotal: 0n, mustCommit: false,
   };
   const processor = new RewardProcessor(context);
@@ -164,10 +166,11 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
 
   processor.runCascade();
 
-  // The durable association belongs to the same candidate transaction and is
-  // final before recentSettlements trimming can drop its evidence (C03).
+  // The durable associations belong to the same candidate transaction and are
+  // final before recentSettlements trimming can drop their evidence (C03/D02).
   if (outcome === 'SUCCESS' && archiveIdValue !== undefined) {
     candidate.archives[archiveIdValue].importantEventIds = [...importantEvents].sort();
+    candidate.archives[archiveIdValue].acquiredSpecialRodIds = [...acquiredSpecialRods].sort();
   }
 
   if (session) {

@@ -42,6 +42,8 @@ export interface RewardContext {
   readonly eventIds: Id[];
   /** Stable ids of personal events that produced a permanent important fact. */
   readonly importantEvents?: Set<Id>;
+  /** Stable ids of special rods actually first granted inside this transaction. */
+  readonly acquiredSpecialRods?: Set<Id>;
   readonly claims: Set<Id>;
   goldDelta: bigint;
   xpTotal: bigint;
@@ -277,6 +279,7 @@ export class RewardProcessor {
         const kind = grantEquipment(ctx, reward.equipmentId);
         this.publish('INVENTORY_CHANGED', reward.equipmentId);
         if (kind === 'ROD' && requiredDef(ctx.config.rods, reward.equipmentId, 'reward rod').isSpecial) {
+          ctx.acquiredSpecialRods?.add(reward.equipmentId);
           if (source.kind === 'EVENT') ctx.importantEvents?.add(source.id);
           ctx.mustCommit = true;
         }

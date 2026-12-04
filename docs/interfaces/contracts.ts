@@ -94,7 +94,9 @@ export interface FishingState {enabled:boolean;phase:Phase;pausedFrom?:Exclude<P
 export interface CatchFlags {firstSpecies:boolean;firstRegion:boolean;firstColor:boolean;newRecord:boolean}
 export interface CatchArchive {id:Id;rarityAtCatch:Rarity;fish:PlannedFish;cast:CastSnapshot;catchAt:Ms;catchEnvironment:EnvironmentSnapshot;flags:CatchFlags;
   /** 仅内部持久化；不进入公开投影。字段缺失表示历史关联未知，必须保守保留。 */
-  importantEventIds?:Id[]}
+  importantEventIds?:Id[];
+  /** 仅内部持久化；本次捕获事务内实际首次获得的特殊钓竿 ID；缺失同样表示历史未知。 */
+  acquiredSpecialRodIds?:Id[]}
 export type Owner = {kind:'WAREHOUSE'}|{kind:'PENDING'}|{kind:'TANK';tankId:Id};
 export interface FishInstance {id:Id;rarityAtCatch:Rarity;archiveId:Id;speciesId:Id;weightG:Gram;grade:Grade;colorId:Id;catchAt:Ms;owner:Owner;manualLocked:boolean;flags:CatchFlags}
 export interface RecordEntry {scopeKey:Id;maxG:Gram;maxFishId:Id;minG:Gram;minFishId:Id;maxTies:Nat;minTies:Nat;rewardBaselineG?:Gram;milestones:Grade[]}

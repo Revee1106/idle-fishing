@@ -11,6 +11,7 @@ import {
 } from '../../../packages/game-application/src/index.ts';
 import { commandConfig, unwrap, versionsFor } from '../be-008/fixtures.ts';
 import { openNodeStore } from './node-store.ts';
+import { hour, offlineApp } from './offline-fixture.ts';
 
 const config = commandConfig();
 const versions = versionsFor(config);
@@ -102,7 +103,7 @@ test('C01-T01: onShow publishes only after the report commit and repeated SHOW n
   assert.equal(repo.order.filter(entry => entry === 'commit:report').length, 1);
 });
 
-test('C01-T02: a persisted report survives a crash before the UI reads it and stays queryable without new income', async t => {
+test('C01-T02: a persisted report survives a no-UI-read re-instantiation and stays queryable without new income', async t => {
   const path = await mkdtemp(join(tmpdir(), 'be009-report-crash-'));
   t.after(() => rm(path, { force: true, recursive: true }));
   const wall = { value: start };
@@ -110,8 +111,12 @@ test('C01-T02: a persisted report survives a crash before the UI reads it and st
   await driveOffline(first.app, wall);
   unwrap(await first.app.onShow());
   const gold = first.app.read.player().gold;
-  const report = unwrap(first.app.read.reports({ limit: 10 })).items[0];
-  // The UI never reads the report; a fresh instance (post-crash) loads the same files.
+  // Read the persisted record through the repository, not through the UI API.
+  const persisted = await first.repo.load();
+  assert.equal(persisted.kind, 'VALID');
+  const report = Object.values((persisted.state as GameState).reports)[0];
+  assert.ok(report);
+  // A fresh instance (same-process re-instantiation) loads the same files.
   const second = await setup(path, () => wall.value);
   const init = unwrap(await second.app.initialize());
   assert.equal(init.state, 'RUNNING');
@@ -121,6 +126,30 @@ test('C01-T02: a persisted report survives a crash before the UI reads it and st
   unwrap(await second.app.onShow());
   assert.equal(unwrap(second.app.read.reports({ limit: 10 })).items.length, 1);
   assert.equal(second.app.read.player().gold, gold);
+});
+
+test('C01-T02b: a real child process exits before the first report read and the report survives', async t => {
+  const { spawnSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const path = await mkdtemp(join(tmpdir(), 'be009-report-process-'));
+  t.after(() => rm(path, { force: true, recursive: true }));
+  const child = spawnSync(process.execPath, [
+    fileURLToPath(new URL('./offline-report-child.ts', import.meta.url)), path,
+  ], { encoding: 'utf8', timeout: 90_000 });
+  assert.equal(child.status, 77, child.stdout + child.stderr);
+  const reopened = await offlineApp(path, () => start + 8 * hour);
+  const persisted = await reopened.repo.load();
+  assert.equal(persisted.kind, 'VALID');
+  const state = persisted.state as GameState;
+  assert.equal(state.offline, undefined);
+  const saved = Object.values(state.reports);
+  assert.equal(saved.length, 1);
+  const init = unwrap(await reopened.app.initialize());
+  assert.equal(init.state, 'RUNNING');
+  assert.deepEqual(unwrap(reopened.app.read.reports({ limit: 10 })).items, saved);
+  unwrap(await reopened.app.onShow());
+  assert.deepEqual(unwrap(reopened.app.read.reports({ limit: 10 })).items, saved);
+  assert.equal(reopened.app.read.player().gold, state.gold);
 });
 
 test('C01-T03: a failed report commit publishes no report and recovery grants it exactly once', async t => {

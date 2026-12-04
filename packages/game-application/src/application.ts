@@ -108,6 +108,7 @@ export class GameApplication implements ApplicationApi {
   private dirty = false;
 
   private activeChallenge: DeleteChallenge | null = null;
+  private activeChallengeIssuedAt: Ms | null = null;
   private deleteConsumed = false;
   private readonly formalSave: ThreeSlotSaveRepository | null;
   private foreground = true;
@@ -1123,11 +1124,13 @@ export class GameApplication implements ApplicationApi {
       if (request.mode === 'CONFIRM_CORRUPT_MARKER') {
         const persistence = this.persistenceValue;
         const preview = persistence.status === 'FROZEN' ? persistence.corruptMarkerPreview : undefined;
-        if (!preview || preview.confirmation === undefined ||
-            preview.confirmation.token !== request.confirmation.token) {
+        if (!preview || preview.confirmation === undefined) {
           return { outcome: 'FAILED', reason: 'CORRUPT_MARKER_NO_VALID_SAVE' };
         }
-        if (this.formalSave && canonicalStringify(preview.confirmation) !== canonicalStringify(request.confirmation)) {
+        // A valid local preview with a stale, foreign or forged token is a
+        // concurrent-state change, not the absence of a recoverable save.
+        if (preview.confirmation.token !== request.confirmation.token ||
+            (this.formalSave && canonicalStringify(preview.confirmation) !== canonicalStringify(request.confirmation))) {
           return { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' };
         }
       }
@@ -1179,19 +1182,32 @@ export class GameApplication implements ApplicationApi {
           this.clockFrozen = true;
           return result;
         }
+        const diagnostic = this.formalSave?.recoveryDiagnostic(result) ?? null;
         const current = this.persistenceValue;
         if (result.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED' &&
             result.corruptMarkerPreview === undefined &&
             !(current.status === 'FROZEN' && current.corruptMarkerPreview !== undefined)) {
           // The repository could not prove an identity at all and produced no
           // refreshed preview. Never degrade an existing frozen/corrupt
-          // diagnosis into a less specific one (BE-009-D01 C04).
+          // diagnosis into a less specific one (BE-009-D01 C04); only replace
+          // values that the same locked scan could still verify.
+          if (diagnostic !== null) {
+            this.persistenceValue = {
+              status: 'FROZEN',
+              reason: current.status === 'FROZEN' ? current.reason : 'CONCURRENT_RECOVERY_STATE_CHANGED',
+              confirmedFloor: diagnostic.confirmedFloor,
+              ...(diagnostic.backupRevision === undefined ? {} : { backupRevision: diagnostic.backupRevision }),
+            };
+            this.publish(['PERSISTENCE_CHANGED']);
+          }
           return result;
         }
         this.persistenceValue = {
           status: 'FROZEN',
           reason: result.reason,
-          confirmedFloor: this.physicalRevision === '0' ? null : this.physicalRevision,
+          confirmedFloor: diagnostic !== null ? diagnostic.confirmedFloor
+            : this.physicalRevision === '0' ? null : this.physicalRevision,
+          ...(diagnostic?.backupRevision === undefined ? {} : { backupRevision: diagnostic.backupRevision }),
           ...(result.corruptMarkerPreview === undefined ? {} : { corruptMarkerPreview: deepCopy(result.corruptMarkerPreview) }),
         };
         this.publish(['PERSISTENCE_CHANGED']);
@@ -1245,6 +1261,9 @@ export class GameApplication implements ApplicationApi {
       if (!Number.isSafeInteger(window) || window <= 0) return fail('CONFIG_INVALID', 'deleteConfirmMs is invalid');
       const wall = this.options.clock.wallNowMs();
       if (!Number.isSafeInteger(wall) || wall < 0) return fail('CLOCK_ERROR', 'the wall clock is invalid');
+      if (this.state !== null && wall < this.state.clock.highWaterMs) {
+        return fail('CLOCK_ERROR', 'the wall clock moved before the stored high-water mark');
+      }
       const expiresAt = wall + window;
       if (!Number.isSafeInteger(expiresAt)) return fail('NUMERIC_LIMIT', 'the delete deadline exceeds the safe range');
       const token = this.options.identity.newId();
@@ -1260,6 +1279,7 @@ export class GameApplication implements ApplicationApi {
         },
       };
       this.activeChallenge = deepCopy(challenge);
+      this.activeChallengeIssuedAt = wall;
       this.deleteConsumed = false;
       return { ok: true, data: deepCopy(challenge) };
     } catch (error) {
@@ -1282,6 +1302,12 @@ export class GameApplication implements ApplicationApi {
       const wall = this.options.clock.wallNowMs();
       if (!Number.isSafeInteger(wall) || wall < 0) return fail('CONFIRM_REQUIRED', 'the wall clock is invalid');
       if (wall > challenge.expiresAt) return fail('CONFIRM_REQUIRED', 'the delete challenge expired');
+      if (this.state !== null && wall < this.state.clock.highWaterMs) {
+        return fail('CONFIRM_REQUIRED', 'the wall clock moved before the stored high-water mark');
+      }
+      if (this.activeChallengeIssuedAt === null || wall < this.activeChallengeIssuedAt) {
+        return fail('CONFIRM_REQUIRED', 'the delete challenge was issued under a later wall clock');
+      }
       const frozen = this.formalSave !== null && this.persistenceValue.status === 'FROZEN';
       if (!frozen && (this.runStateValue !== 'RUNNING' || this.persistenceValue.status !== 'READY')) {
         return fail('CONFIRM_REQUIRED', 'the save is no longer deletable');
@@ -1296,7 +1322,15 @@ export class GameApplication implements ApplicationApi {
       }
       let cleared;
       try {
-        cleared = await this.options.save.clear(deepCopy(challenge.binding));
+        const authorization = {
+          token,
+          issuedAt: this.activeChallengeIssuedAt,
+          expiresAt: challenge.expiresAt,
+          now: () => this.options.clock.wallNowMs(),
+        };
+        cleared = this.formalSave
+          ? await this.formalSave.clearAuthorized(deepCopy(challenge.binding), authorization)
+          : await this.options.save.clear(deepCopy(challenge.binding));
       } catch {
         this.freezePersistence('SAVE_UNCERTAIN');
         return fail('SAVE_UNCERTAIN', 'the delete marker write threw unexpectedly');
@@ -1311,6 +1345,7 @@ export class GameApplication implements ApplicationApi {
       this.identityValue = null;
       this.physicalRevision = '0';
       this.activeChallenge = null;
+      this.activeChallengeIssuedAt = null;
       this.runStateValue = 'DELETED';
       this.persistenceValue = { status: 'DELETED' };
       this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);

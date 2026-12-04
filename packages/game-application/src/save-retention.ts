@@ -1,18 +1,15 @@
-import type { ConfigSnapshot, GameState } from '@idle-fishing/contracts';
+import type { CatchArchive, ConfigSnapshot, GameState, Id } from '@idle-fishing/contracts';
 import { trimLedger, trimSettlements } from '@idle-fishing/game-core/engine';
 
-export function trimSaveHistory(state: GameState, config: ConfigSnapshot): void {
-  trimLedger(state, config);
-  trimSettlements(state, config);
+export interface ArchiveReferences {
+  /** Archive ids referenced by held fish, record history, discoveries, reports and offline sessions. */
+  readonly keep: Set<Id>;
+  /** Captured fish ids referenced by records, statistics, settlements, ledgers and receipts. */
+  readonly fishReferences: Set<Id>;
+}
 
-  const request = state.ads.request;
-  const activeReport = request?.target.kind === 'GOLD' && ['CREATED', 'SHOWING', 'COMPLETED'].includes(request.status)
-    ? request.target.reportId : undefined;
-  const closed = Object.values(state.reports)
-    .filter(report => report.id !== activeReport && (report.adClaimed || report.claimExpiresAt <= state.cursorMs))
-    .sort((a, b) => b.endedAt - a.endedAt || (a.id < b.id ? 1 : a.id === b.id ? 0 : -1));
-  for (const report of closed.slice(config.inventory.maxClosedReports)) delete state.reports[report.id];
-
+/** Reference sets shared by trimming and the adjacent-transaction archive guard. */
+export function archiveReferences(state: GameState): ArchiveReferences {
   const keep = new Set([
     ...Object.values(state.fish).map(fish => fish.archiveId),
     ...state.recordHistory.map(record => record.archiveId),
@@ -28,11 +25,37 @@ export function trimSaveHistory(state: GameState, config: ConfigSnapshot): void 
     ...state.ledger.flatMap(entry => entry.reason === 'AUTO_SALE' ? [entry.autoSale.fishId] : []),
     ...(state.lastCommandReceipt?.reply.ok ? state.lastCommandReceipt.reply.data.fishIds : []),
   ]);
+  return { keep, fishReferences };
+}
+
+/**
+ * A missing association field means the historical link is unknown and the
+ * archive is preserved; only confirmed empty associations may be trimmed.
+ */
+export function archiveProtected(
+  state: GameState, archive: CatchArchive, references: ArchiveReferences = archiveReferences(state),
+): boolean {
+  if (references.keep.has(archive.id) || references.fishReferences.has(archive.fish.id)) return true;
+  if (Object.values(archive.flags).some(Boolean)) return true;
+  if (archive.importantEventIds === undefined || archive.importantEventIds.length > 0) return true;
+  if (archive.acquiredSpecialRodIds === undefined || archive.acquiredSpecialRodIds.length > 0) return true;
+  return false;
+}
+
+export function trimSaveHistory(state: GameState, config: ConfigSnapshot): void {
+  trimLedger(state, config);
+  trimSettlements(state, config);
+
+  const request = state.ads.request;
+  const activeReport = request?.target.kind === 'GOLD' && ['CREATED', 'SHOWING', 'COMPLETED'].includes(request.status)
+    ? request.target.reportId : undefined;
+  const closed = Object.values(state.reports)
+    .filter(report => report.id !== activeReport && (report.adClaimed || report.claimExpiresAt <= state.cursorMs))
+    .sort((a, b) => b.endedAt - a.endedAt || (a.id < b.id ? 1 : a.id === b.id ? 0 : -1));
+  for (const report of closed.slice(config.inventory.maxClosedReports)) delete state.reports[report.id];
+
+  const references = archiveReferences(state);
   for (const [id, archive] of Object.entries(state.archives)) {
-    if (keep.has(id) || fishReferences.has(archive.fish.id) || Object.values(archive.flags).some(Boolean)) continue;
-    // A missing field means the historical association is unknown, so it is
-    // preserved; only a confirmed empty association may be trimmed (C03).
-    if (archive.importantEventIds === undefined || archive.importantEventIds.length > 0) continue;
-    delete state.archives[id];
+    if (!archiveProtected(state, archive, references)) delete state.archives[id];
   }
 }

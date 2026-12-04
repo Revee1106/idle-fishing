@@ -20,7 +20,10 @@ export function trimLedger(state: GameState, config: ConfigSnapshot): void {
   const limit = config.inventory.maxLedgerEntries;
   if (!Number.isSafeInteger(limit) || limit < 1) throw configFault('invalid ledger limit');
   if (state.ledger.length > limit) {
-    state.ledger.sort((a, b) => a.at - b.at || (a.id === b.id ? 0 : a.id < b.id ? -1 : 1));
+    // The ledger is append-only; a stable sort by timestamp keeps the real
+    // creation order for same-millisecond entries, so the retained suffix
+    // remains balance-continuous (FR-006).
+    state.ledger.sort((a, b) => a.at - b.at);
     state.ledger.splice(0, state.ledger.length - limit);
   }
 }

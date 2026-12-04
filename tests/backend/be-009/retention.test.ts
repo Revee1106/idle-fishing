@@ -12,7 +12,9 @@ test('SAVE-T08: protect historical, important and live references while dropping
   });
   const at = state.cursorMs - 10000;
   const original = offlineReport(state);
-  const archive = (id: string, flags: CatchArchive['flags'], important?: string[]): CatchArchive => ({
+  const archive = (
+    id: string, flags: CatchArchive['flags'], important?: string[], acquired?: string[],
+  ): CatchArchive => ({
     id, rarityAtCatch: 'COMMON', flags, catchAt: at,
     cast: {
       selection: state.fishing.selection, stats: state.allocated, level: '1',
@@ -25,16 +27,19 @@ test('SAVE-T08: protect historical, important and live references while dropping
     },
     catchEnvironment: { regionId: 'region.pond', gameMs: 0, dayPhaseId: 'day', weatherId: 'clear', activeEvents: [] },
     ...(important === undefined ? {} : { importantEventIds: important }),
+    ...(acquired === undefined ? {} : { acquiredSpecialRodIds: acquired }),
   });
   const ordinary = { firstSpecies: false, firstRegion: false, firstColor: false, newRecord: false };
   state.archives = {
-    first: archive('first', { ...ordinary, firstSpecies: true }),
-    ordinary: archive('ordinary', ordinary, []),
+    first: archive('first', { ...ordinary, firstSpecies: true }, [], []),
+    ordinary: archive('ordinary', ordinary, [], []),
     unknown: archive('unknown', ordinary),
-    important: archive('important', ordinary, ['event.extra.gold']),
-    recorded: archive('recorded', ordinary, []),
-    reported: archive('reported', ordinary, []),
-    held: archive('held', ordinary, []),
+    important: archive('important', ordinary, ['event.extra.gold'], []),
+    rod: archive('rod', ordinary, [], ['rod.special']),
+    rodUnknown: archive('rodUnknown', ordinary, [], undefined),
+    recorded: archive('recorded', ordinary, [], []),
+    reported: archive('reported', ordinary, [], []),
+    held: archive('held', ordinary, [], []),
   };
   const held: FishInstance = {
     id: 'fish.held', rarityAtCatch: 'COMMON', archiveId: 'held', speciesId: 'species.carp', weightG: 100,
@@ -58,7 +63,8 @@ test('SAVE-T08: protect historical, important and live references while dropping
   state.fishing.lastTerminalAttemptSeq = '10';
   state.fishing.nextAttemptSeq = '11';
   trimSaveHistory(state, config);
-  assert.deepEqual(Object.keys(state.archives).sort(), ['first', 'held', 'important', 'recorded', 'reported', 'unknown']);
+  assert.deepEqual(Object.keys(state.archives).sort(),
+    ['first', 'held', 'important', 'recorded', 'reported', 'rod', 'rodUnknown', 'unknown']);
   assert.deepEqual(Object.keys(state.reports).sort(), ['active', 'open', 'retained']);
   assert.deepEqual(state.claims, ['unique.claim']);
   assert.equal(state.fishing.lastTerminalAttemptSeq, '10');

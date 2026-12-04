@@ -136,7 +136,7 @@ const owner = byTag('kind', {
 const fish = shape({ id, rarityAtCatch: rarity, archiveId: id, speciesId: id, weightG: positive, grade, colorId: id, catchAt: ms, owner, manualLocked: bool, flags });
 const archive = shape({
   id, rarityAtCatch: rarity, fish: plannedFish, cast, catchAt: ms, catchEnvironment: environment, flags,
-  importantEventIds: optional(ids),
+  importantEventIds: optional(ids), acquiredSpecialRodIds: optional(ids),
 });
 const recordEntry = shape({
   scopeKey: id, maxG: positive, maxFishId: id, minG: positive, minFishId: id, maxTies: nat, minTies: nat,

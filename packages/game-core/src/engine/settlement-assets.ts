@@ -28,6 +28,17 @@ export function validateAssets(
         !Number.isSafeInteger(entry.at) || entry.at < 0 || entry.at > state.cursorMs ||
         (entry.reason === 'AUTO_SALE' && !entry.autoSale?.fishId)) invalid('invalid retained gold ledger entry');
   }
+  for (let index = 1; index < state.ledger.length; index += 1) {
+    const previous = state.ledger[index - 1];
+    const entry = state.ledger[index];
+    if (entry.at < previous.at ||
+        BigInt(previous.balanceAfter) + BigInt(entry.delta) !== BigInt(entry.balanceAfter)) {
+      invalid('inconsistent retained gold ledger sequence');
+    }
+  }
+  if (state.ledger.length > 0 && state.ledger[state.ledger.length - 1].balanceAfter !== state.gold) {
+    invalid('retained gold ledger does not close at the current balance');
+  }
   const level = amount(state.level);
   if (level < 1n || amount(state.xpInLevel) > amount(state.totalXp) ||
       amount(state.unspentPoints) + Object.values(state.allocated).reduce((sum, value) => sum + amount(value), 0n) !==
@@ -63,6 +74,9 @@ export function validateAssets(
         archive.catchAt < archive.fish.biteAt || archive.catchAt > state.cursorMs) invalid('invalid catch archive identity');
     if (archive.importantEventIds !== undefined && !unique(archive.importantEventIds)) {
       invalid('invalid important event association');
+    }
+    if (archive.acquiredSpecialRodIds !== undefined && !unique(archive.acquiredSpecialRodIds)) {
+      invalid('invalid special rod association');
     }
     const key = JSON.stringify(archive.cast.version);
     if (!archiveVersions.has(key)) {

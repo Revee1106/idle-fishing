@@ -6,6 +6,7 @@ import { isNat } from '@idle-fishing/game-core/math';
 import { CoreFault } from '@idle-fishing/game-core/faults';
 import { canonicalStringify } from '@idle-fishing/game-config';
 import { fail } from './ports.ts';
+import { archiveProtected } from './save-retention.ts';
 import { check, checkSchemaOne, checkVersion, record } from './save-schema.ts';
 
 const MAX_OFFLINE_MS = 86_400_000;
@@ -244,5 +245,47 @@ export function validateSaveTransition(before: GameState, after: GameState): voi
         canonicalStringify({ ...oldAttempt.fight, cursor: 0 }) ===
         canonicalStringify({ ...newAttempt.fight, cursor: 0 }), 'locked fight plan');
     }
+  }
+  checkArchiveTransition(before, after);
+}
+
+/**
+ * Permanent capture history is append-only and already-confirmed archives are
+ * immutable. A candidate may only drop an archive that the resulting state no
+ * longer references and that carries no permanent fact (D02/FR-002).
+ */
+function checkArchiveTransition(before: GameState, after: GameState): void {
+  for (const [id, archive] of Object.entries(before.archives)) {
+    const next = own(after.archives, id);
+    if (next === undefined) {
+      check(!archiveProtected(after, archive), `archive.${id}.retention`);
+    } else {
+      check(canonicalStringify(archive) === canonicalStringify(next), `archive.${id}.immutable`);
+    }
+  }
+  for (const [id, archive] of Object.entries(after.archives)) {
+    if (own(before.archives, id) !== undefined) continue;
+    check(archive.importantEventIds !== undefined && archive.acquiredSpecialRodIds !== undefined,
+      `archive.${id}.associations`);
+  }
+  check(after.recordHistory.length >= before.recordHistory.length, 'recordHistory.length');
+  before.recordHistory.forEach((entry, index) => {
+    check(canonicalStringify(entry) === canonicalStringify(after.recordHistory[index]), `recordHistory[${index}]`);
+  });
+  for (const [id, entry] of Object.entries(before.discoveryLog)) {
+    check(canonicalStringify(entry) === canonicalStringify(own(after.discoveryLog, id)), `discoveryLog.${id}`);
+  }
+  for (const key of Object.keys(before.records)) {
+    check(own(after.records, key) !== undefined, `records.${key}`);
+  }
+  for (const [key, stats] of Object.entries(before.stats.bySpecies)) {
+    const next = own(after.stats.bySpecies, key);
+    check(next !== undefined && next.firstFishId === stats.firstFishId && next.firstAt === stats.firstAt,
+      `stats.bySpecies.${key}.first`);
+  }
+  for (const [key, stats] of Object.entries(before.stats.byRegionSpecies)) {
+    const next = own(after.stats.byRegionSpecies, key);
+    check(next !== undefined && next.firstFishId === stats.firstFishId && next.firstAt === stats.firstAt,
+      `stats.byRegionSpecies.${key}.first`);
   }
 }

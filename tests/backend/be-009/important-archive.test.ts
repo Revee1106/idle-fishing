@@ -13,7 +13,7 @@ import { trimSaveHistory } from '../../../packages/game-application/src/save-ret
 import { ThreeSlotSaveRepository, createReadApi, validateSaveState } from '../../../packages/game-application/src/index.ts';
 import { createPersistentGameApplication } from '../../../packages/game-application/src/index.ts';
 import { createProductionFishingEngine } from '../../../packages/game-core/src/engine/index.ts';
-import { commandConfig, unwrap, versionsFor } from '../be-008/fixtures.ts';
+import { commandConfig, expectCommand, unwrap, versionsFor } from '../be-008/fixtures.ts';
 import { openNodeStore } from './node-store.ts';
 
 function onlyArchive(state: GameState): CatchArchive {
@@ -117,52 +117,75 @@ test('ARCHIVE-T07: historical archives with a missing field stay UNKNOWN while i
   assert.equal(validateSaveState(data.state, versions).ok, true);
   const archive = onlyArchive(data.state);
   delete archive.importantEventIds;
-  assert.equal(validateSaveState(data.state, versions).ok, true, 'missing field remains a valid old archive');
+  delete archive.acquiredSpecialRodIds;
+  assert.equal(validateSaveState(data.state, versions).ok, true, 'missing fields remain a valid old archive');
   for (const invalid of [[''], ['a', 'a'], ['ok', '']]) {
     const broken = structuredClone(data.state);
     Object.values(broken.archives)[0].importantEventIds = invalid;
     assert.equal(validateSaveState(broken, versions).ok, false, JSON.stringify(invalid));
+    const rodBroken = structuredClone(data.state);
+    Object.values(rodBroken.archives)[0].acquiredSpecialRodIds = invalid;
+    assert.equal(validateSaveState(rodBroken, versions).ok, false, JSON.stringify(invalid));
   }
   const textual = structuredClone(data.state) as unknown as { archives: Record<string, Record<string, unknown>> };
   textual.archives[archive.id].importantEventIds = 'event.extra.gold';
   assert.equal(validateSaveState(textual as unknown as GameState, versions).ok, false);
+  textual.archives[archive.id].importantEventIds = [];
+  textual.archives[archive.id].acquiredSpecialRodIds = 'rod.special';
+  assert.equal(validateSaveState(textual as unknown as GameState, versions).ok, false);
 });
 
-test('ARCHIVE-T08: old-file load and save keep the missing field and conservative retention', async () => {
+test('ARCHIVE-T08: real-file load, save and the three association states without any other reference', async t => {
   const cfg = focusedEventConfig(['event.extra.gold'], raw => { raw.probability.extraCap = 1; });
-  const data = runSettlement(terminalState(cfg, { outcome: 'SUCCESS', weightG: 100 }), cfg);
-  const state = data.state;
-  delete onlyArchive(state).importantEventIds;
-  const versions = engineVersions(cfg);
-  const files = new Map<string, string>();
-  const repo = (domain = 'archive-old') => new ThreeSlotSaveRepository({
-    domain, versions, newId: randomUUID,
-    files: {
-      read: async path => files.get(path) ?? null,
-      write: async (path, text) => { files.set(path, text); },
-      remove: async path => { files.delete(path); },
-      list: async () => [...files.keys()],
-    },
-    lock: { run: async (_domain, task) => task() },
-  });
-  const writer = repo();
-  engineUnwrap(await writer.beginEpoch(state.saveEpoch));
-  assert.equal((await writer.commit(state, null)).kind, 'COMMITTED');
-  const loaded = await repo().load();
-  assert.equal(loaded.kind, 'VALID');
-  const reloaded = loaded.state as GameState;
-  assert.equal(Object.values(reloaded.archives)[0].importantEventIds, undefined);
-  // A real save of the loaded old snapshot keeps the UNKNOWN semantics.
-  assert.equal((await repo().commit({ ...reloaded, stateRevision: '1' }, '1')).kind, 'COMMITTED');
-  const loadedAgain = await repo().load();
-  assert.equal(loadedAgain.kind, 'VALID');
-  const again = loadedAgain.state as GameState;
-  assert.equal(Object.values(again.archives)[0].importantEventIds, undefined);
-  // The archive is not a live/report/record/reference holder, yet UNKNOWN keeps it.
-  for (const fish of Object.values(again.fish)) delete again.fish[fish.id];
-  trimSaveHistory(again, cfg);
-  assert.equal(Object.keys(again.archives).length, 1);
-  assert.equal(validateSaveState(again, versions).ok, true);
+  const first = runSettlement(terminalState(cfg, { outcome: 'SUCCESS', weightG: 100 }), cfg).state;
+  const second = runSettlement(nextTerminal(cfg, first, { outcome: 'SUCCESS', weightG: 100 }), cfg).state;
+  const archive = Object.values(second.archives).find(value => !Object.values(value.flags).some(Boolean));
+  assert.ok(archive);
+  const sold = expectCommand(second, cfg, {
+    type: 'SELL_FISH', fishIds: [archive.fish.id], confirmProtected: false,
+  }).state;
+  // Simulate an expired recent-settlement reference to isolate the storage semantics.
+  sold.recentSettlements = sold.recentSettlements.filter(entry => entry.fishId !== archive.fish.id);
+  assert.ok(!sold.fish[archive.fish.id]);
+  assert.ok(!sold.recordHistory.some(entry => entry.archiveId === archive.id));
+  assert.ok(!Object.values(sold.records).some(entry => [entry.minFishId, entry.maxFishId].includes(archive.fish.id)));
+  assert.ok(![...Object.values(sold.stats.bySpecies), ...Object.values(sold.stats.byRegionSpecies)]
+    .some(entry => entry.firstFishId === archive.fish.id));
+  assert.ok(!Object.values(sold.discoveryLog).some(entry => entry.archiveId === archive.id));
+  assert.ok(!Object.values(sold.reports).some(report => report.acc.highlightArchiveIds.includes(archive.id)));
+  assert.ok(!sold.offline?.acc.highlightArchiveIds.includes(archive.id));
+  assert.ok(!sold.ledger.some(entry => entry.autoSale?.fishId === archive.fish.id));
+  assert.ok(!(sold.lastCommandReceipt?.reply.ok && sold.lastCommandReceipt.reply.data.fishIds.includes(archive.fish.id)));
+  assert.equal(validateSaveState(sold, engineVersions(cfg)).ok, true);
+  for (const links of [undefined, [] as string[], ['event.extra.gold']]) {
+    const path = await mkdtemp(join(tmpdir(), 'be009-archive-real-'));
+    t.after(() => rm(path, { force: true, recursive: true }));
+    const storage = await openNodeStore(path);
+    const state = structuredClone(sold);
+    if (links === undefined) {
+      delete state.archives[archive.id].importantEventIds;
+      delete state.archives[archive.id].acquiredSpecialRodIds;
+    } else {
+      state.archives[archive.id].importantEventIds = links;
+      state.archives[archive.id].acquiredSpecialRodIds = [];
+    }
+    const repo = (domain = 'archive-real') => new ThreeSlotSaveRepository({
+      ...storage, domain, versions: engineVersions(cfg), newId: randomUUID,
+    });
+    const writer = repo();
+    engineUnwrap(await writer.beginEpoch(state.saveEpoch));
+    assert.equal((await writer.commit(state, null)).kind, 'COMMITTED');
+    const loaded = await repo().load();
+    assert.equal(loaded.kind, 'VALID');
+    const reloaded = loaded.state as GameState;
+    assert.deepEqual(reloaded.archives[archive.id].importantEventIds, links);
+    trimSaveHistory(reloaded, cfg);
+    assert.equal(Object.prototype.hasOwnProperty.call(reloaded.archives, archive.id), links === undefined || links.length > 0);
+    assert.equal((await repo().commit(reloaded, '1')).kind, 'COMMITTED');
+    const again = await repo().load();
+    assert.equal(again.kind, 'VALID');
+    assert.equal(Object.prototype.hasOwnProperty.call((again.state as GameState).archives, archive.id), links === undefined || links.length > 0);
+  }
 });
 
 test('ARCHIVE-T09: ordinary sold archives stay bounded across many captures while important history survives', () => {
