@@ -1,0 +1,21 @@
+✔ ARCHIVE-T01: a fresh one-time EXTRA event records its stable id in the same settlement candidate (37.7123ms)
+✔ ARCHIVE-T02: repeatable gold/bait events alone leave a confirmed empty association (9.4104ms)
+✔ ARCHIVE-T03: a special rod actually granted by an event marks it; a duplicate conversion does not (9.3161ms)
+✔ ARCHIVE-T04: discoveries keep both the authoritative log reference and the real event attribution (7.453ms)
+✔ ARCHIVE-T05: repeated and non-capture outcomes never create false capture archives (9.1393ms)
+✔ ARCHIVE-T06: multiple important events are de-duplicated and stably sorted (6.7724ms)
+✔ ARCHIVE-T07: historical archives with a missing field stay UNKNOWN while invalid associations are rejected (13.9545ms)
+✔ ARCHIVE-T08: old-file load and save keep the missing field and conservative retention (22.3994ms)
+✔ ARCHIVE-T09: ordinary sold archives stay bounded across many captures while important history survives (14.5505ms)
+✔ ARCHIVE-T10: a version switch preserves the association and never rewrites catch facts (14.4896ms)
+✔ ARCHIVE-T11: the public archive projection never exposes internal event associations (6.9138ms)
+✔ ARCHIVE-T12: real-file reload, command replay and recovery keep exactly one association (200.0028ms)
+✔ SAVE-T08: protect historical, important and live references while dropping confirmed ordinary archives (31.0532ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 756.266

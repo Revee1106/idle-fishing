@@ -1,0 +1,506 @@
+✖ CLOCK-R01: recovery one millisecond below highWater returns CLOCK_ERROR before any write and keeps the confirmation (68.4281ms)
+✔ CLOCK-R01b: recovery at exactly highWater is legal (49.5212ms)
+✖ CLOCK-R01c: invalid wall samples are structured CLOCK_ERROR with zero writes (28.1094ms)
+✖ CLOCK-R01d: the exact pending first candidate survives a clock rejection and recovers after correction (31.2578ms)
+✖ CLOCK-R02: application recovery preserves the original diagnosis, preview and files on CLOCK_ERROR (51.1679ms)
+✖ CLOCK-R03: a failed first commit keeps its pending candidate across a clock rejection (69.5143ms)
+✖ CLOCK-R04: a later clock sample keeps the real committed recovery and only gates business writes (49.786ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 769.4581
+
+✖ failing tests:
+
+test at tests\backend\be-009\recovery-clock.test.ts:55:1
+✖ CLOCK-R01: recovery one millisecond below highWater returns CLOCK_ERROR before any write and keeps the confirmation (68.4281ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   outcome: 'RECOVERED_VALID',
+  +   save: {
+  +     epoch: 'clock.epoch',
+  +     kind: 'VALID',
+  +     recovered: true,
+  +     revision: '2',
+  +     schemaVersion: 1,
+  +     state: {
+  +       achievements: [],
+  +       ads: {
+  +         lastTerminalSeq: '0',
+  +         nextOfflineExtensionMs: 0,
+  +         nextSeq: '1',
+  +         quotaDay: '19676',
+  +         speedMultiplier: 1,
+  +         speedUntil: 0,
+  +         usedByDay: {}
+  +       },
+  +       allocated: {
+  +         agility: '0',
+  +         luck: '0',
+  +         perception: '0',
+  +         skill: '0',
+  +         strength: '0'
+  +       },
+  +       archives: {},
+  +       baitStock: {},
+  +       claims: [],
+  +       clock: {
+  +         highWaterMs: 1700000000000,
+  +         lastWallMs: 1700000000000
+  +       },
+  +       cosmetics: [],
+  +       cursorMs: 1700000000000,
+  +       discoveredPositions: [],
+  +       discoveries: [],
+  +       discoveryLog: {},
+  +       environment: {
+  +         '["cfg.v0.3.0","region.pond"]': {
+  +           active: [],
+  +           configVersion: 'cfg.v0.3.0',
+  +           nextChecks: {
+  +             'event.env': 1700000005000
+  +           },
+  +           nextWeatherAt: 1700000060000,
+  +           regionId: 'region.pond',
+  +           weatherId: 'clear'
+  +         },
+  +         '["cfg.v0.3.0","region.river"]': {
+  +           active: [],
+  +           configVersion: 'cfg.v0.3.0',
+  +           nextChecks: {},
+  +           nextWeatherAt: 1700000060000,
+  +           regionId: 'region.river',
+  +           weatherId: 'clear'
+  +         }
+  +       },
+  +       fish: {},
+  +       fishing: {
+  +         enabled: false,
+  +         lastSelectionByRegion: {},
+  +         lastTerminalAttemptSeq: '0',
+  +         nextAttemptSeq: '1',
+  +         phase: 'IDLE',
+  +         policies: {
+  +           overflow: 'STOP',
+  +           replenish: {
+  +             batch: 1,
+  +             enabled: false,
+  +             onInsufficient: 'STOP',
+  +             reserveGold: '0'
+  +           },
+  +           retain: [],
+  +           sell: []
+  +         },
+  +         preferredBaitId: 'bait.free',
+  +         selection: {
+  +           baitId: 'bait.free',
+  +           lineId: 'line.basic',
+  +           positionId: 'position.pond.shore',
+  +           regionId: 'region.pond',
+  +           rodId: 'rod.basic'
+  +         }
+  +       },
+  +       freeResetsUsed: 0,
+  +       gold: '100',
+  +       lastClientCommandSeq: '0',
+  +       ledger: [],
+  +       level: '1',
+  +       nextObjectSeq: '1',
+  +       ownedLines: [
+  +         'line.basic'
+  +       ],
+  +       ownedReusableBaits: [],
+  +       ownedRods: [
+  +         'rod.basic'
+  +       ],
+  +       paidResets: '0',
+  +       pity: {},
+  +       playerId: 'player',
+  +       recentSettlements: [],
+  +       recordHistory: [],
+  +       records: {},
+  +       reports: {},
+  +       rng: {
+  +         algorithm: 'XOSHIRO128SS_V1',
+  +         streams: {
+  +           '["environment","cfg.v0.3.0","region.pond"]': [
+  +             2269328365,
+  +             1530823025,
+  +             798022195,
+  +             2574247748
+  +           ],
+  +           '["environment","cfg.v0.3.0","region.river"]': [
+  +             1316713509,
+  +             2966121956,
+  +             2599038326,
+  +             2147498362
+  +           ]
+  +         }
+  +       },
+  +       rootSeed: 42,
+  +       saveEpoch: 'clock.epoch',
+  +       slotTierId: 'slot.0',
+  +       stateRevision: '0',
+  +       stats: {
+  +         byRegionSpecies: {},
+  +         bySpecies: {},
+  +         counts: {
+  +           attempts: '0',
+  +           baitUsed: '0',
+  +           cancelled: '0',
+  +           caughtWeightG: '0',
+  +           empty: '0',
+  +           failures: '0',
+  +           fishingMs: '0',
+  +           goldIn: '0',
+  +           goldOut: '0',
+  +           paidResets: '0',
+  +           successes: '0'
+  +         },
+  +         dimensions: {},
+  +         failureCounts: {
+  +           HOOK: '0',
+  +           LINE_OPERATION: '0',
+  +           LINE_PHYSICAL: '0',
+  +           ROD_OPERATION: '0',
+  +           ROD_PHYSICAL: '0',
+  +           STRENGTH: '0'
+  +         }
+  +       },
+  +       tanks: {},
+  +       totalPointsGranted: '0',
+  +       totalXp: '0',
+  +       unlockedRegions: [
+  +         'region.pond'
+  +       ],
+  +       unspentPoints: '0',
+  +       version: {
+  +         configVersion: 'cfg.v0.3.0',
+  +         engineVersion: 'engine.v0.3',
+  +         schemaVersion: 1
+  +       },
+  +       warehouseTierId: 'warehouse.0',
+  +       xpInLevel: '0'
+  +     }
+  +   }
+  -   outcome: 'FAILED',
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:67:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'RECOVERED_VALID', save: { kind: 'VALID', state: [Object], schemaVersion: 1, epoch: 'clock.epoch', revision: '2', recovered: true } },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\recovery-clock.test.ts:89:1
+✖ CLOCK-R01c: invalid wall samples are structured CLOCK_ERROR with zero writes (28.1094ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   corruptMarkerPreview: {
+  +     canConfirmRecovery: true,
+  +     confirmation: {
+  +       binding: {
+  +         domain: 'recovery-clock',
+  +         expectedCorruptMarkerSha256: '45aca6e3ba1561040eca4caaff1c20d3ae7c0bda7e2e36766e3dccdf01b0632a',
+  +         expectedSlotsSnapshotSha256: '43b6073fde8dba1a5d920e971eddb87d5381887e697be43a23f0ca5d4458fdbf',
+  +         expectedValidRevision: '1',
+  +         identity: {
+  +           epoch: 'clock.epoch',
+  +           generation: '1'
+  +         }
+  +       },
+  +       token: 'b4a2af85-6626-4fa8-881e-b2f87d9b0b53'
+  +     },
+  +     corruptMarkerSha256: '45aca6e3ba1561040eca4caaff1c20d3ae7c0bda7e2e36766e3dccdf01b0632a',
+  +     domain: 'recovery-clock',
+  +     identity: {
+  +       epoch: 'clock.epoch',
+  +       generation: '1'
+  +     },
+  +     slotsSnapshotSha256: '43b6073fde8dba1a5d920e971eddb87d5381887e697be43a23f0ca5d4458fdbf',
+  +     verifiedRevision: '1',
+  +     warning: 'Confirm a full verification write of the current save.'
+  +   },
+      outcome: 'FAILED',
+  +   reason: 'TX_STATE_CORRUPT'
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:96:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'FAILED', reason: 'TX_STATE_CORRUPT', corruptMarkerPreview: { canConfirmRecovery: true, domain: 'recovery-clock', identity: [Object], corruptMarkerSha256: '45aca6e3ba1561040eca4caaff1c20d3ae7c0bda7e2e36766e3dccdf01b0632a', verifiedRevision: '1', slotsSnapshotSha256: '43b6073fde8dba1a5d920e971eddb87d5381887e697be43a23f0ca5d4458fdbf', warning: 'Confirm a full verification write of the current save.', confirmation: [Object] } },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\recovery-clock.test.ts:101:1
+✖ CLOCK-R01d: the exact pending first candidate survives a clock rejection and recovers after correction (31.2578ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   outcome: 'RECOVERED_VALID',
+  +   save: {
+  +     epoch: 'clock.epoch',
+  +     kind: 'VALID',
+  +     recovered: true,
+  +     revision: '1',
+  +     schemaVersion: 1,
+  +     state: {
+  +       achievements: [],
+  +       ads: {
+  +         lastTerminalSeq: '0',
+  +         nextOfflineExtensionMs: 0,
+  +         nextSeq: '1',
+  +         quotaDay: '19676',
+  +         speedMultiplier: 1,
+  +         speedUntil: 0,
+  +         usedByDay: {}
+  +       },
+  +       allocated: {
+  +         agility: '0',
+  +         luck: '0',
+  +         perception: '0',
+  +         skill: '0',
+  +         strength: '0'
+  +       },
+  +       archives: {},
+  +       baitStock: {},
+  +       claims: [],
+  +       clock: {
+  +         highWaterMs: 1700000000000,
+  +         lastWallMs: 1700000000000
+  +       },
+  +       cosmetics: [],
+  +       cursorMs: 1700000000000,
+  +       discoveredPositions: [],
+  +       discoveries: [],
+  +       discoveryLog: {},
+  +       environment: {
+  +         '["cfg.v0.3.0","region.pond"]': {
+  +           active: [],
+  +           configVersion: 'cfg.v0.3.0',
+  +           nextChecks: {
+  +             'event.env': 1700000005000
+  +           },
+  +           nextWeatherAt: 1700000060000,
+  +           regionId: 'region.pond',
+  +           weatherId: 'clear'
+  +         },
+  +         '["cfg.v0.3.0","region.river"]': {
+  +           active: [],
+  +           configVersion: 'cfg.v0.3.0',
+  +           nextChecks: {},
+  +           nextWeatherAt: 1700000060000,
+  +           regionId: 'region.river',
+  +           weatherId: 'clear'
+  +         }
+  +       },
+  +       fish: {},
+  +       fishing: {
+  +         enabled: false,
+  +         lastSelectionByRegion: {},
+  +         lastTerminalAttemptSeq: '0',
+  +         nextAttemptSeq: '1',
+  +         phase: 'IDLE',
+  +         policies: {
+  +           overflow: 'STOP',
+  +           replenish: {
+  +             batch: 1,
+  +             enabled: false,
+  +             onInsufficient: 'STOP',
+  +             reserveGold: '0'
+  +           },
+  +           retain: [],
+  +           sell: []
+  +         },
+  +         preferredBaitId: 'bait.free',
+  +         selection: {
+  +           baitId: 'bait.free',
+  +           lineId: 'line.basic',
+  +           positionId: 'position.pond.shore',
+  +           regionId: 'region.pond',
+  +           rodId: 'rod.basic'
+  +         }
+  +       },
+  +       freeResetsUsed: 0,
+  +       gold: '100',
+  +       lastClientCommandSeq: '0',
+  +       ledger: [],
+  +       level: '1',
+  +       nextObjectSeq: '1',
+  +       ownedLines: [
+  +         'line.basic'
+  +       ],
+  +       ownedReusableBaits: [],
+  +       ownedRods: [
+  +         'rod.basic'
+  +       ],
+  +       paidResets: '0',
+  +       pity: {},
+  +       playerId: 'player',
+  +       recentSettlements: [],
+  +       recordHistory: [],
+  +       records: {},
+  +       reports: {},
+  +       rng: {
+  +         algorithm: 'XOSHIRO128SS_V1',
+  +         streams: {
+  +           '["environment","cfg.v0.3.0","region.pond"]': [
+  +             2269328365,
+  +             1530823025,
+  +             798022195,
+  +             2574247748
+  +           ],
+  +           '["environment","cfg.v0.3.0","region.river"]': [
+  +             1316713509,
+  +             2966121956,
+  +             2599038326,
+  +             2147498362
+  +           ]
+  +         }
+  +       },
+  +       rootSeed: 42,
+  +       saveEpoch: 'clock.epoch',
+  +       slotTierId: 'slot.0',
+  +       stateRevision: '0',
+  +       stats: {
+  +         byRegionSpecies: {},
+  +         bySpecies: {},
+  +         counts: {
+  +           attempts: '0',
+  +           baitUsed: '0',
+  +           cancelled: '0',
+  +           caughtWeightG: '0',
+  +           empty: '0',
+  +           failures: '0',
+  +           fishingMs: '0',
+  +           goldIn: '0',
+  +           goldOut: '0',
+  +           paidResets: '0',
+  +           successes: '0'
+  +         },
+  +         dimensions: {},
+  +         failureCounts: {
+  +           HOOK: '0',
+  +           LINE_OPERATION: '0',
+  +           LINE_PHYSICAL: '0',
+  +           ROD_OPERATION: '0',
+  +           ROD_PHYSICAL: '0',
+  +           STRENGTH: '0'
+  +         }
+  +       },
+  +       tanks: {},
+  +       totalPointsGranted: '0',
+  +       totalXp: '0',
+  +       unlockedRegions: [
+  +         'region.pond'
+  +       ],
+  +       unspentPoints: '0',
+  +       version: {
+  +         configVersion: 'cfg.v0.3.0',
+  +         engineVersion: 'engine.v0.3',
+  +         schemaVersion: 1
+  +       },
+  +       warehouseTierId: 'warehouse.0',
+  +       xpInLevel: '0'
+  +     }
+  +   }
+  -   outcome: 'FAILED',
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:121:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'RECOVERED_VALID', save: { kind: 'VALID', state: [Object], schemaVersion: 1, epoch: 'clock.epoch', revision: '1', recovered: true } },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\recovery-clock.test.ts:131:1
+✖ CLOCK-R02: application recovery preserves the original diagnosis, preview and files on CLOCK_ERROR (51.1679ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      outcome: 'FAILED',
+  +   reason: 'CONCURRENT_RECOVERY_STATE_CHANGED'
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:147:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\recovery-clock.test.ts:158:1
+✖ CLOCK-R03: a failed first commit keeps its pending candidate across a clock rejection (69.5143ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      outcome: 'FAILED',
+  +   reason: 'CONCURRENT_RECOVERY_STATE_CHANGED'
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:181:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\recovery-clock.test.ts:192:1
+✖ CLOCK-R04: a later clock sample keeps the real committed recovery and only gates business writes (49.786ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      outcome: 'FAILED',
+  +   reason: 'CONCURRENT_RECOVERY_STATE_CHANGED'
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:207:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,15 @@
+✔ CLOCK-R01: recovery one millisecond below highWater returns CLOCK_ERROR before any write and keeps the confirmation (86.0451ms)
+✔ CLOCK-R01b: recovery at exactly highWater is legal (42.2536ms)
+✔ CLOCK-R01c: invalid wall samples are structured CLOCK_ERROR with zero writes (120.6166ms)
+✔ CLOCK-R01d: the exact pending first candidate survives a clock rejection and recovers after correction (32.3812ms)
+✔ CLOCK-R02: application recovery preserves the original diagnosis, preview and files on CLOCK_ERROR (97.1153ms)
+✔ CLOCK-R03: a failed first commit keeps its pending candidate across a clock rejection (70.2061ms)
+✔ CLOCK-R04: a later clock sample keeps the real committed recovery and only gates business writes (45.7811ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 942.2296

@@ -1,0 +1,122 @@
+
+> idle-fishing@0.1.0 verify:be009
+> npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-009/tsconfig.source.json && npm run test:be009 && tsc -p tests/backend/be-009/tsconfig.node-consumer.json && tsc -p tests/backend/be-009/tsconfig.cocos-consumer.json && node tests/backend/be-009/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-application\dist\cocos\
+
+> idle-fishing@0.1.0 test:be009
+> node --test "tests/backend/be-009/**/*.test.ts"
+
+✔ LIFE-T02: file reopen synthesizes a single offline session and initializes with the committed report (343.4055ms)
+✔ CLOCK-T03: startup rejects a backward wall even one millisecond within online tolerance (61.4031ms)
+✔ SAVE-T05/T12: replay after reopen uses the saved receipt and an old instance cannot replay across deletion (274.2739ms)
+✔ LIFE-T01/T03: hide during a real settlement retains the original target across the next show (328.5526ms)
+✔ CLOCK-T01/T03: front tolerance is inclusive, backstep beyond it grants no extra time (102.0812ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through write failure (221.0475ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through readback failure (222.4517ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through history failure (993.0744ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through clear failure (157.5199ms)
+✔ SAVE-T12: expired and cross-instance deletion challenges and changed revisions do not clear storage (85.2166ms)
+✔ SAVE-T13: ApplicationApi forwards the entire confirmation and binding to the physical repository (178.6661ms)
+✔ CLOCK-T03: strict recovery rejects even a one millisecond rollback before any storage write (416.7055ms)
+✔ LIFE-T04: independent Worker contexts share exclusive lock across real file CAS (595.0148ms)
+✔ SAVE-T02/T09: unreadable then missing confirmed slot cannot revive lower slot across reopen (169.7424ms)
+✔ SAVE-T04/T11: marker deliberately interrupts a complete file commit (147.2208ms)
+✔ SAVE-T04/T11: truncated deliberately interrupts a complete file commit (130.3976ms)
+✔ SAVE-T04/T11: written deliberately interrupts a complete file commit (157.2658ms)
+✔ SAVE-T04/T11: readback deliberately interrupts a complete file commit (80.8416ms)
+✔ SAVE-T04/T11: history deliberately interrupts a complete file commit (80.3634ms)
+✔ SAVE-T04/T11: clear deliberately interrupts a complete file commit (208.3198ms)
+✔ SAVE-T10/T15: first-write recovery needs the exact same owner and initial candidate (72.3434ms)
+✔ SAVE-T07/T12: tombstone stays authoritative after cleanup failure and old writer is fenced (178.0064ms)
+✔ SAVE-T07/T12: damaged generation is frozen, and unconfirmed marker readback never deletes slots (77.0961ms)
+✔ SAVE-T13/T14: confirmation rejects incorrect binding, cross-instance and snapshot drift (96.6889ms)
+✔ LIFE-T04: independent repositories contend for the same directory and missing lock freezes (338.9052ms)
+✔ LIFE-T04: destroyed after scan cancels before write, destroyed during write keeps actual result (720.6314ms)
+✔ LIFE-T04: destruction while waiting for the domain lock has no persistent effects (92.6924ms)
+✔ SAVE-T06 / APP-T03: exit a separate process during hour 4, reopen checkpoint 3h and compare all state (3375.756ms)
+✔ CLOCK-T02: 48-hour jump settles only the eight-hour allowance and advances the rest as world time (2405.5819ms)
+✔ SAVE-T01: first commit and five rotations are read from a fresh repository (43.2927ms)
+✔ SAVE-T03: authenticated future schema in the highest slot blocks fallback (3.4991ms)
+✔ negative schema and snapshot checks reject corrupt nested values (13.7183ms)
+✔ valid SHA-256 wrapping bad GameState cannot promote a higher slot (3.1933ms)
+✔ same physical revision with different valid payloads fails closed (4.556ms)
+✔ physical order and CAS remain exact beyond Number.MAX_SAFE_INTEGER (7.4213ms)
+✔ SAVE-T08: protect historical and live references while dropping ordinary archives and closed reports (60.1922ms)
+✔ VER-T02: RELEASE validates both packs and rejects missing or experimental compatibility inputs (170.2906ms)
+✔ VER-T01/T03: old-version offline settlement, one persistent achievement grant and a locked cast (1351.1849ms)
+✔ VER-T04: real owned tank and equipment prevent incompatible config activation (331.631ms)
+✔ VER-T04: deleting a captured species or its observed legacy color preserves the old file (330.7884ms)
+✔ VER-T04/T05: reject incompatible inventory and grant only new points from carried XP (21.9987ms)
+✔ VER-T02: schema fixture validates the old shape first, rejects failure and persists successful migration on a new slot (52.3588ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6891.494
+Node: emitted API first commit and real file reopen PASS
+Cocos ESM in Node: emitted API first commit and real file reopen PASS
