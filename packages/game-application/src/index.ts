@@ -1,0 +1,22 @@
+/**
+ * BE-008 formal application package public surface.
+ *
+ * Consumers assemble the application with the required ports (see
+ * reports/backend/BE-008/FRONTEND_HANDOFF.md and PERSISTENCE_HANDOFF.md):
+ *
+ *   const app = createGameApplication({
+ *     versions, engine: createProductionFishingEngine(), save, clock, identity, storageDomain,
+ *   });
+ *   await app.initialize();
+ *   const meta = app.read.commandMetadata();
+ *   await app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'START_FISHING' } });
+ */
+export { GameApplication, createGameApplication } from './application.ts';
+export type { AdCoordinator, DeleteEvidencePort, GameApplicationOptions } from './ports.ts';
+export { fail, storageErrorFor } from './ports.ts';
+export { createReadApi } from './views.ts';
+export type { ReadAccess } from './views.ts';
+export { SerialQueue } from './queue.ts';
+export {
+  base64urlDecode, base64urlEncode, decodeCursor, encodeCursor, filterHash, validateLimit,
+} from './pagination.ts';

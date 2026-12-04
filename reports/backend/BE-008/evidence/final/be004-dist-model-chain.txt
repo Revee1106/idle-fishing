@@ -1,0 +1,210 @@
+> node tests/backend/be-004/dist-consumer.mjs
+{
+  "node": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "modelChain": {
+    "seed": 89,
+    "configHash": "c8136dda782f54779d818face11d7a60a59151953a5c2ac9dbbb2469cb0b5b8c",
+    "work": "1213333333",
+    "demand": "628820502",
+    "rate": "1000000",
+    "fish": {
+      "id": "fixture.fish",
+      "speciesId": "species.carp",
+      "populationId": "population.pond.carp",
+      "weightG": 169,
+      "grade": "RECORD",
+      "colorId": "normal",
+      "biteAt": 1700000000000,
+      "environment": {
+        "regionId": "region.pond",
+        "gameMs": 0,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+      }
+    },
+    "physiology": {
+      "sustainN": 40,
+      "burstExtraN": 30,
+      "hookDifficulty": 1,
+      "errorDifficulty": 1
+    },
+    "plan": {
+      "baseWork": "5500000000",
+      "extraWork": "15281879195",
+      "totalWork": "20781879195",
+      "physicalPass": true,
+      "successProbability": 0.736,
+      "nodes": [
+        {
+          "id": "strength",
+          "kind": "STRENGTH",
+          "work": "5900204104",
+          "failure": "STRENGTH"
+        },
+        {
+          "id": "sustain",
+          "kind": "SUSTAIN",
+          "work": "10390939597",
+          "loadN": 40
+        },
+        {
+          "id": "burst",
+          "kind": "BURST",
+          "work": "16625503356",
+          "loadN": 61
+        },
+        {
+          "id": "complete",
+          "kind": "COMPLETE",
+          "work": "20781879195"
+        }
+      ],
+      "cursor": 0
+    },
+    "prepare": "2333333333",
+    "trace": [
+      {
+        "stream": "wait",
+        "step": "demand",
+        "bits": "3fc14cb703c5a0a8",
+        "words": [
+          4274693434,
+          3537967658,
+          903955578,
+          3801795740
+        ]
+      },
+      {
+        "stream": "species",
+        "step": "species",
+        "bits": "3fdb9014cece4e86",
+        "words": [
+          4183435010,
+          2961065740,
+          3640557868,
+          2204026691
+        ]
+      },
+      {
+        "stream": "individual",
+        "step": "grade",
+        "bits": "3febca90e479c7d8",
+        "words": [
+          3330277023,
+          1627925356,
+          2169110168,
+          2541523903
+        ]
+      },
+      {
+        "stream": "individual",
+        "step": "weight",
+        "bits": "3fcbe881076d0eac",
+        "words": [
+          3019109012,
+          1096135968,
+          457001035,
+          3316040735
+        ]
+      },
+      {
+        "stream": "individual",
+        "step": "color",
+        "bits": "3fa0d6a24839fb00",
+        "words": [
+          1158836339,
+          3711923851,
+          45844340,
+          2543764368
+        ]
+      },
+      {
+        "stream": "capture",
+        "step": "strength",
+        "bits": "3fa78641b1c00360",
+        "words": [
+          2295756258,
+          896190675,
+          707152128,
+          3095566778
+        ]
+      },
+      {
+        "stream": "capture",
+        "step": "hook",
+        "bits": "3fec54d17479d94b",
+        "words": [
+          3492781269,
+          3854912088,
+          1203231849,
+          2378364584
+        ]
+      },
+      {
+        "stream": "capture",
+        "step": "error",
+        "bits": "3feae117c4b5d42c",
+        "words": [
+          4153584001,
+          3615087229,
+          523311257,
+          3561824893
+        ]
+      },
+      {
+        "stream": "capture",
+        "step": "strengthAt",
+        "bits": "3fcad9febb270618",
+        "words": [
+          1824275197,
+          3496702460,
+          1533530265,
+          3546014912
+        ]
+      },
+      {
+        "stream": "capture",
+        "step": "hookAt",
+        "bits": "3fdc6129902d66f2",
+        "words": [
+          211145792,
+          1761879613,
+          4018376101,
+          3420195608
+        ]
+      }
+    ],
+    "finalRng": {
+      "algorithm": "XOSHIRO128SS_V1",
+      "streams": {
+        "wait": [
+          4274693434,
+          3537967658,
+          903955578,
+          3801795740
+        ],
+        "species": [
+          4183435010,
+          2961065740,
+          3640557868,
+          2204026691
+        ],
+        "individual": [
+          1158836339,
+          3711923851,
+          45844340,
+          2543764368
+        ],
+        "capture": [
+          211145792,
+          1761879613,
+          4018376101,
+          3420195608
+        ]
+      }
+    }
+  }
+}
+ExitCode=0

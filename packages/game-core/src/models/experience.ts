@@ -142,6 +142,18 @@ export const xpSettlement: CoreApi['xpSettlement'] = (attempt, flags, recordBefo
     ...(recordBaselineG === undefined ? {} : { recordBaselineG }) };
 };
 
+/** ceil(A * level^B) >= 1 with the frozen finite-range guards (doc 16 M07). */
+export function nextLevelXp(level: Nat, config: ConfigSnapshot): Nat {
+  const value = natToBigInt(level);
+  if (value < 1n) throw invalidArgument('level must be positive');
+  const formulaLevel = Number(value);
+  if (!Number.isSafeInteger(formulaLevel)) throw numericLimit('level exceeds the safe continuous formula range');
+  const a = positive(config.growth.nextLevelA, 'next-level base');
+  const b = positive(config.growth.nextLevelB, 'next-level exponent');
+  const next = finiteResult(a * Math.pow(formulaLevel, b), 'next-level XP');
+  return natFromBigInt(BigInt(Math.max(1, Math.ceil(next))));
+}
+
 export const grantXp: CoreApi['grantXp'] = (state, amount, config) => {
   let level = natToBigInt(state.level);
   if (level < 1n) throw invalidArgument('level must be positive');
@@ -151,9 +163,7 @@ export const grantXp: CoreApi['grantXp'] = (state, amount, config) => {
   const unspent = natToBigInt(state.unspentPoints);
   const granted = natToBigInt(state.totalPointsGranted);
   const pointsPerLevel = natToBigInt(config.attributes.pointsPerLevel);
-  const { nextLevelA, nextLevelB, maxLevelUpsPerTransaction } = config.growth;
-  const a = positive(nextLevelA, 'next-level base');
-  const b = positive(nextLevelB, 'next-level exponent');
+  const { maxLevelUpsPerTransaction } = config.growth;
   if (!Number.isSafeInteger(maxLevelUpsPerTransaction) || maxLevelUpsPerTransaction < 1) {
     throw new CoreFault('CONFIG_INVALID', 'invalid level-up transaction limit');
   }
@@ -161,10 +171,7 @@ export const grantXp: CoreApi['grantXp'] = (state, amount, config) => {
   let levels = 0n;
 
   for (;;) {
-    const formulaLevel = Number(level);
-    if (!Number.isSafeInteger(formulaLevel)) throw numericLimit('level exceeds the safe continuous formula range');
-    const next = finiteResult(a * Math.pow(formulaLevel, b), 'next-level XP');
-    const required = BigInt(Math.max(1, Math.ceil(next)));
+    const required = BigInt(nextLevelXp(natFromBigInt(level), config));
     if (remaining < required) break;
     if (levels === limit) throw numericLimit('level-up transaction limit exceeded');
     remaining -= required;

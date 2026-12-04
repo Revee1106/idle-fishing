@@ -1,0 +1,1020 @@
+/**
+ * BE-008 IF-008: formal ApplicationApi coordinator.
+ *
+ * One instance owns one storage-domain session. All entry points run on a
+ * single FIFO queue; every player write is validated, advanced to "now",
+ * transformed by the pure engine, and persisted before its success reply is
+ * published. Persistence failures, uncertainty and epoch changes freeze
+ * business writes honestly instead of pretending success.
+ */
+import type {
+  ApplicationApi, ApplicationNotice, ApplicationUpdate, ApplicationUpdateReason, AdTarget, Command, CommandEnvelope,
+  CommandReply, ConfigSnapshot, DeleteChallenge, ErrorCode, GameState, Id, LoadResult, Ms, Nat, OfflineAccumulator,
+  PersistenceView, ReadApi, RecoverSaveRequest, RecoveryResult, Result, RunState, SaveFailure, SaveIdentity,
+  StartNewGameReply,
+} from '@idle-fishing/contracts';
+import { initializeState, validateCommand } from '@idle-fishing/game-core/engine';
+import { CoreFault } from '@idle-fishing/game-core/faults';
+import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math';
+import { sha256HexCanonical } from '@idle-fishing/game-config';
+import { createReadApi } from './views.ts';
+import { SerialQueue } from './queue.ts';
+import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOptions } from './ports.ts';
+
+const MAX_ADVANCE_SLICES = 10_000;
+const COMMAND_ABORT_ERRORS = new Set<ErrorCode>([
+  'NOT_RUNNING', 'BUSY', 'CLOCK_ERROR', 'CONFIG_INVALID', 'VERSION_UNSUPPORTED', 'MIGRATION_FAILED',
+  'SAVE_CORRUPT', 'SAVE_IO', 'SAVE_UNCERTAIN', 'NUMERIC_LIMIT', 'EVENT_LIMIT', 'INVARIANT_VIOLATION',
+]);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isLoadableState(value: unknown): value is GameState {
+  if (!isRecord(value)) return false;
+  const version = value.version;
+  const clock = value.clock;
+  return typeof value.playerId === 'string' && value.playerId.length > 0 &&
+    typeof value.saveEpoch === 'string' && value.saveEpoch.length > 0 &&
+    isRecord(version) && typeof version.schemaVersion === 'number' &&
+    typeof version.configVersion === 'string' && typeof version.engineVersion === 'string' &&
+    isNat(value.stateRevision) && isRecord(value.fishing) && isRecord(clock) &&
+    isRecord(value.ads) && isRecord(value.rng) &&
+    typeof value.cursorMs === 'number' && Number.isSafeInteger(value.cursorMs) && value.cursorMs >= 0 &&
+    typeof clock.lastWallMs === 'number' && typeof clock.highWaterMs === 'number';
+}
+
+function zeroOfflineAcc(): OfflineAccumulator {
+  return {
+    fishingMs: 0, pausedMs: 0, lostMs: 0, attempts: '0', completedAttempts: '0', successes: '0',
+    failures: {
+      STRENGTH: '0', HOOK: '0', LINE_PHYSICAL: '0', ROD_PHYSICAL: '0', LINE_OPERATION: '0', ROD_OPERATION: '0',
+    },
+    empty: '0', replacement: '0', xp: '0', levels: '0', goldIn: '0', goldOut: '0',
+    newFishAutoSaleGold: '0', consumedBaitReferenceGold: '0', fishValueGold: '0',
+    baitUsed: {}, baitBought: {}, baitOverflow: {}, highlightArchiveIds: [], discoveryIds: [], achievementIds: [],
+  };
+}
+
+function mapFault(error: unknown): Failure {
+  if (error instanceof CoreFault) {
+    return { ok: false, error: { code: error.code, retryable: false, ...(error.detail === undefined ? {} : { detail: error.detail }) } };
+  }
+  return fail('INVARIANT_VIOLATION', 'application task failed to produce a safe result');
+}
+
+interface PreparedCommand {
+  readonly seq: Nat;
+  readonly expectedRevision: Nat;
+  readonly command: Command;
+  readonly requestHash: string;
+}
+
+interface CreateGameOutcome {
+  readonly identity: SaveIdentity;
+  readonly physicalRevision: Nat;
+}
+
+export class GameApplication implements ApplicationApi {
+  readonly read: ReadApi;
+
+  private readonly options: GameApplicationOptions;
+  private readonly queue = new SerialQueue();
+  private readonly listeners = new Set<(update: ApplicationUpdate) => void>();
+
+  private state: GameState | null = null;
+  private confirmed: GameState | null = null;
+  private runStateValue: RunState = 'INITIALIZING';
+  private persistenceValue: PersistenceView = { status: 'INITIALIZING' };
+  private identityValue: SaveIdentity | null = null;
+  private physicalRevision: Nat = '0';
+  private generationBig = 0n;
+  private currentEpoch: Id | null = null;
+  private pendingInitial: { epoch: Id; state: GameState } | null = null;
+
+  private initPromise: Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> | null = null;
+  private newGameInFlight = false;
+
+  private anchorLogicalMs: Ms | null = null;
+  private anchorMonoMs: Ms | null = null;
+  private lastCommitMonoMs: Ms | null = null;
+  private dirty = false;
+
+  private activeChallenge: DeleteChallenge | null = null;
+  private deleteConsumed = false;
+
+  constructor(options: GameApplicationOptions) {
+    this.options = options;
+    if (!options || typeof options !== 'object') throw new Error('application options are required');
+    for (const name of ['versions', 'engine', 'save', 'clock', 'identity'] as const) {
+      if (!options[name] || typeof options[name] !== 'object') throw new Error(`missing required dependency: ${name}`);
+    }
+    if (typeof (options.engine as { applyCommand?: unknown }).applyCommand !== 'function' ||
+        typeof (options.engine as { advanceUntil?: unknown }).advanceUntil !== 'function' ||
+        typeof (options.engine as { tryStart?: unknown }).tryStart !== 'function') {
+      throw new Error('the formal engine API is required');
+    }
+    for (const name of ['beginEpoch', 'load', 'commit', 'recover', 'clear'] as const) {
+      if (typeof (options.save as unknown as Record<string, unknown>)[name] !== 'function') {
+        throw new Error(`the save repository port is incomplete: ${name}`);
+      }
+    }
+    if (typeof options.clock.wallNowMs !== 'function' || typeof options.clock.monotonicNowMs !== 'function') {
+      throw new Error('the clock provider is incomplete');
+    }
+    if (typeof options.identity.newId !== 'function' || typeof options.identity.seed32 !== 'function') {
+      throw new Error('the identity provider is incomplete');
+    }
+    if (typeof options.storageDomain !== 'string' || options.storageDomain.length === 0) {
+      throw new Error('the storage domain identity is required');
+    }
+    if (options.lifecycle) {
+      options.lifecycle.subscribe((event) => {
+        if (event === 'HIDE') void this.onHide();
+        else void this.onShow();
+      });
+    }
+    this.read = createReadApi({
+      state: () => this.state,
+      config: () => this.configForState(),
+      runState: () => this.runStateValue,
+      persistence: () => this.persistenceValue,
+      nextSeq: () => this.nextSeq(),
+    });
+  }
+
+  // ---------------------------------------------------------------- accessors
+
+  private allowsConfiguration(config: ConfigSnapshot): boolean {
+    return (this.options.usage ?? 'RELEASE') !== 'RELEASE' || !config.experiment;
+  }
+
+  private activeConfiguration(): Result<ConfigSnapshot> {
+    try {
+      const config = this.options.versions.current();
+      if (this.allowsConfiguration(config)) return { ok: true, data: config };
+      return fail('CONFIG_INVALID', 'experimental configuration is disabled in RELEASE');
+    } catch {
+      return fail('CONFIG_INVALID', 'no configuration has been activated');
+    }
+  }
+
+  private configForState(): ConfigSnapshot | null {
+    const state = this.state;
+    if (!state) return null;
+    const config = this.options.versions.get(state.version);
+    return config && this.allowsConfiguration(config) ? config : null;
+  }
+
+  private nextSeq(): Nat {
+    const state = this.state;
+    return state ? natFromBigInt(natToBigInt(state.lastClientCommandSeq) + 1n) : '1';
+  }
+
+  private currentIdentity(): SaveIdentity | null {
+    return this.identityValue ? { ...this.identityValue } : null;
+  }
+
+  private persistenceGate(): Failure | null {
+    const persistence = this.persistenceValue;
+    if (persistence.status === 'READY') return null;
+    if (persistence.status === 'FROZEN') return fail(storageErrorFor(persistence.reason), 'persistence is frozen');
+    if (persistence.status === 'DELETED') return fail('NOT_RUNNING', 'the save has been deleted');
+    return fail('NOT_RUNNING', 'the application is initializing');
+  }
+
+  private resetAnchors(mono?: Ms): void {
+    this.anchorLogicalMs = this.state ? this.state.cursorMs : 0;
+    const sample = mono ?? this.options.clock.monotonicNowMs();
+    this.anchorMonoMs = Number.isSafeInteger(sample) && sample >= 0 ? sample : 0;
+  }
+
+  private sampleClock(): { ok: true; target: Ms; wall: Ms } | Failure {
+    const state = this.state;
+    const config = this.configForState();
+    if (!state) return fail('NOT_RUNNING', 'no committed state');
+    if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+    const mono = this.options.clock.monotonicNowMs();
+    const wall = this.options.clock.wallNowMs();
+    if (!Number.isSafeInteger(mono) || mono < 0 || !Number.isSafeInteger(wall) || wall < 0) {
+      return fail('CLOCK_ERROR', 'the clock provider returned an invalid time');
+    }
+    const tolerance = config.persistence.clockToleranceMs;
+    if (!Number.isSafeInteger(tolerance) || tolerance < 0) return fail('CONFIG_INVALID', 'clockToleranceMs is invalid');
+    if (wall + tolerance < state.clock.highWaterMs) {
+      return fail('CLOCK_ERROR', 'the device wall clock moved before the stored high-water mark');
+    }
+    if (this.anchorMonoMs === null || this.anchorLogicalMs === null || mono < this.anchorMonoMs) {
+      this.resetAnchors(mono);
+    }
+    const target = this.anchorLogicalMs! + (mono - this.anchorMonoMs!);
+    if (!Number.isSafeInteger(target) || target < 0) return fail('NUMERIC_LIMIT', 'the clock target exceeded the safe range');
+    return { ok: true, target: Math.max(target, state.cursorMs), wall };
+  }
+
+  // ----------------------------------------------------------------- publish
+
+  private publish(reasons: ApplicationUpdateReason[], notices: readonly ApplicationNotice[] = []): void {
+    if (reasons.length === 0 && notices.length === 0) return;
+    const state = this.state;
+    const base: ApplicationUpdate = {
+      revision: state ? state.stateRevision : '0',
+      runState: this.runStateValue,
+      persistence: deepCopy(this.persistenceValue),
+      reasons: [...reasons],
+      ...(notices.length === 0 ? {} : { notices: notices.map((notice) => ({ ...notice })) }),
+    };
+    for (const listener of [...this.listeners]) {
+      try {
+        listener(deepCopy(base));
+      } catch (error) {
+        try {
+          this.options.telemetry?.record({
+            code: 'LISTENER_ERROR', at: this.state ? this.state.cursorMs : 0,
+            fields: { message: error instanceof Error ? error.message : 'unknown' },
+          });
+        } catch {
+          // telemetry must never affect committed state
+        }
+      }
+    }
+  }
+
+  subscribe(listener: (update: ApplicationUpdate) => void): () => void {
+    if (typeof listener !== 'function') return () => undefined;
+    this.listeners.add(listener);
+    let active = true;
+    return () => {
+      if (!active) return;
+      active = false;
+      this.listeners.delete(listener);
+    };
+  }
+
+  // ------------------------------------------------------------ persistence
+
+  private freezePersistence(reason: SaveFailure | 'SAVE_CORRUPT' | 'VERSION_UNSUPPORTED' | 'SAVE_UNCERTAIN' | 'MIGRATION_FAILED',
+    floor: Nat | null = this.physicalRevision === '0' ? null : this.physicalRevision): void {
+    this.state = this.confirmed;
+    this.dirty = false;
+    this.persistenceValue = { status: 'FROZEN', reason, confirmedFloor: floor };
+    this.publish(['PERSISTENCE_CHANGED']);
+  }
+
+  private async commitCandidate(candidate: GameState): Promise<{ ok: true; revision: Nat } | Failure> {
+    if (this.currentEpoch === null || candidate.saveEpoch !== this.currentEpoch) {
+      return fail('NOT_RUNNING', 'SAVE_EPOCH_CHANGED');
+    }
+    let result;
+    try {
+      result = await this.options.save.commit(deepCopy(candidate), this.physicalRevision);
+    } catch {
+      this.freezePersistence('IO_UNAVAILABLE');
+      return fail('SAVE_IO', 'the save commit threw unexpectedly');
+    }
+    switch (result.kind) {
+      case 'COMMITTED': {
+        this.confirmed = deepCopy(candidate);
+        this.state = candidate;
+        this.dirty = false;
+        this.physicalRevision = result.revision;
+        this.lastCommitMonoMs = this.options.clock.monotonicNowMs();
+        const identity = this.currentIdentity();
+        if (identity) this.persistenceValue = { status: 'READY', identity, revision: result.revision };
+        return { ok: true, revision: result.revision };
+      }
+      case 'CONFLICT': {
+        this.freezePersistence('SAVE_UNCERTAIN');
+        return fail('SAVE_UNCERTAIN', 'SAVE_CONFLICT');
+      }
+      case 'FAILED': {
+        this.freezePersistence('IO_UNAVAILABLE');
+        return fail('SAVE_IO', result.detail);
+      }
+      case 'UNCERTAIN': {
+        this.freezePersistence('SAVE_UNCERTAIN');
+        return fail('SAVE_UNCERTAIN', result.detail);
+      }
+      case 'FROZEN': {
+        this.freezePersistence(result.reason);
+        return fail(storageErrorFor(result.reason), 'persistence is frozen');
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ initialization
+
+  initialize(): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> {
+    if (!this.initPromise) {
+      const task = this.queue.enqueue('initialize', () => this.initializeTask());
+      this.initPromise = task;
+      void task.finally(() => {
+        if (this.initPromise === task) this.initPromise = null;
+      });
+    }
+    return this.initPromise;
+  }
+
+  private async initializeTask(): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> {
+    try {
+      this.runStateValue = 'INITIALIZING';
+      this.persistenceValue = { status: 'INITIALIZING' };
+      this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      const active = this.activeConfiguration();
+      if (!active.ok) {
+        this.runStateValue = 'ERROR';
+        this.publish(['RUN_STATE_CHANGED']);
+        return active;
+      }
+      let load: LoadResult;
+      try {
+        load = await this.options.save.load();
+      } catch {
+        this.runStateValue = 'ERROR';
+        this.freezePersistence('IO_UNAVAILABLE', null);
+        return fail('SAVE_IO', 'the save load threw unexpectedly');
+      }
+      switch (load.kind) {
+        case 'EMPTY': {
+          const created = await this.createGameRecord('INITIALIZING');
+          if (!created.ok) return created;
+          return { ok: true, data: { state: 'RUNNING', revision: '0', reportIds: [] } };
+        }
+        case 'DELETED': {
+          this.state = null;
+          this.confirmed = null;
+          this.currentEpoch = null;
+          this.identityValue = null;
+          this.physicalRevision = '0';
+          this.runStateValue = 'DELETED';
+          this.persistenceValue = { status: 'DELETED' };
+          this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+          return { ok: true, data: { state: 'DELETED', revision: '0', reportIds: [] } };
+        }
+        case 'VALID': {
+          const adopted = this.adoptLoaded(load);
+          if (!adopted.ok) {
+            return { ok: true, data: { state: 'ERROR', revision: '0', reportIds: [] } };
+          }
+          this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+          return {
+            ok: true,
+            data: { state: this.runStateValue, revision: this.state ? this.state.stateRevision : '0', reportIds: [] },
+          };
+        }
+        case 'FROZEN': {
+          this.state = null;
+          this.confirmed = null;
+          this.runStateValue = 'ERROR';
+          this.persistenceValue = {
+            status: 'FROZEN',
+            reason: load.reason,
+            confirmedFloor: load.confirmedFloor,
+            ...(load.backup === undefined ? {} : { backupRevision: load.backup.revision }),
+            ...(load.corruptMarkerPreview === undefined ? {} : { corruptMarkerPreview: deepCopy(load.corruptMarkerPreview) }),
+          };
+          this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+          return { ok: true, data: { state: 'ERROR', revision: '0', reportIds: [] } };
+        }
+        case 'CORRUPT':
+        case 'UNSUPPORTED': {
+          this.state = null;
+          this.confirmed = null;
+          this.runStateValue = 'ERROR';
+          this.persistenceValue = {
+            status: 'FROZEN',
+            reason: load.kind === 'CORRUPT' ? 'SAVE_CORRUPT' : 'VERSION_UNSUPPORTED',
+            confirmedFloor: null,
+          };
+          this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+          return { ok: true, data: { state: 'ERROR', revision: '0', reportIds: [] } };
+        }
+        default:
+          return fail('INVARIANT_VIOLATION', 'the save repository returned an unknown load result');
+      }
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  private adoptLoaded(load: Extract<LoadResult, { kind: 'VALID' }>): Result<void> {
+    if (!isLoadableState(load.state)) {
+      this.runStateValue = 'ERROR';
+      this.persistenceValue = { status: 'FROZEN', reason: 'SAVE_CORRUPT', confirmedFloor: load.revision };
+      this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return fail('SAVE_CORRUPT', 'the loaded payload is not a valid game state');
+    }
+    const state = load.state;
+    if (state.saveEpoch !== load.epoch) {
+      this.runStateValue = 'ERROR';
+      this.persistenceValue = { status: 'FROZEN', reason: 'SAVE_CORRUPT', confirmedFloor: load.revision };
+      this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return fail('SAVE_CORRUPT', 'the payload epoch does not match the loaded epoch');
+    }
+    const config = this.options.versions.get(state.version);
+    if (!config || !this.allowsConfiguration(config)) {
+      this.runStateValue = 'ERROR';
+      this.persistenceValue = { status: 'FROZEN', reason: 'VERSION_UNSUPPORTED', confirmedFloor: load.revision };
+      this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return fail('VERSION_UNSUPPORTED', 'the save version has no registered configuration');
+    }
+    this.currentEpoch = load.epoch;
+    this.physicalRevision = load.revision;
+    if (this.generationBig === 0n) this.generationBig = 1n;
+    this.identityValue = { generation: natFromBigInt(this.generationBig), epoch: load.epoch };
+    this.state = deepCopy(state);
+    this.confirmed = deepCopy(state);
+    this.dirty = false;
+    this.pendingInitial = null;
+    this.runStateValue = state.offline !== undefined ? 'OFFLINE_SETTLING' : 'RUNNING';
+    this.persistenceValue = { status: 'READY', identity: this.currentIdentity()!, revision: load.revision };
+    this.resetAnchors();
+    return { ok: true, data: undefined };
+  }
+
+  private async createGameRecord(mode: 'INITIALIZING' | 'DELETED'): Promise<Result<CreateGameOutcome>> {
+    const active = this.activeConfiguration();
+    if (!active.ok) return active;
+    const config = active.data;
+    const playerId = this.options.identity.newId();
+    const epoch = this.options.identity.newId();
+    const seed = this.options.identity.seed32();
+    if (typeof playerId !== 'string' || playerId.length === 0 ||
+        typeof epoch !== 'string' || epoch.length === 0 ||
+        !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+      return fail('INVALID_ARGUMENT', 'the identity provider returned an invalid identity');
+    }
+    const at = this.options.clock.wallNowMs();
+    if (!Number.isSafeInteger(at) || at < 0) return fail('CLOCK_ERROR', 'the wall clock is invalid');
+    let begin;
+    try {
+      begin = await this.options.save.beginEpoch(epoch);
+    } catch {
+      this.runStateValue = 'ERROR';
+      this.freezePersistence('IO_UNAVAILABLE', null);
+      return fail('SAVE_IO', 'beginEpoch threw unexpectedly');
+    }
+    if (!begin.ok) {
+      const code = storageErrorFor(begin.error.code);
+      this.runStateValue = mode === 'DELETED' ? 'ERROR' : this.runStateValue;
+      this.freezePersistence(code === 'SAVE_IO' ? 'IO_UNAVAILABLE' : code === 'SAVE_CORRUPT' ? 'SAVE_CORRUPT'
+        : code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'SAVE_UNCERTAIN', null);
+      return { ok: false, error: begin.error };
+    }
+    this.generationBig += 1n;
+    this.currentEpoch = epoch;
+    this.physicalRevision = '0';
+    const initial = initializeState(config, { playerId, saveEpoch: epoch, rootSeed: seed, at });
+    this.pendingInitial = { epoch, state: deepCopy(initial) };
+    let commit;
+    try {
+      commit = await this.options.save.commit(deepCopy(initial), null);
+    } catch {
+      this.runStateValue = 'ERROR';
+      this.freezePersistence('IO_UNAVAILABLE', null);
+      return fail('SAVE_IO', 'the initial commit threw unexpectedly');
+    }
+    if (commit.kind !== 'COMMITTED') {
+      const reason: SaveFailure | 'SAVE_UNCERTAIN' = commit.kind === 'UNCERTAIN' ? 'SAVE_UNCERTAIN'
+        : commit.kind === 'CONFLICT' ? 'SAVE_UNCERTAIN'
+          : commit.kind === 'FROZEN' ? commit.reason : 'IO_UNAVAILABLE';
+      this.runStateValue = 'ERROR';
+      this.freezePersistence(reason, null);
+      return fail(storageErrorFor(reason), 'the initial commit was not confirmed');
+    }
+    this.pendingInitial = null;
+    this.physicalRevision = commit.revision;
+    this.state = initial;
+    this.confirmed = deepCopy(initial);
+    this.dirty = false;
+    this.identityValue = { generation: natFromBigInt(this.generationBig), epoch };
+    this.persistenceValue = { status: 'READY', identity: this.currentIdentity()!, revision: commit.revision };
+    this.runStateValue = 'RUNNING';
+    this.lastCommitMonoMs = this.options.clock.monotonicNowMs();
+    this.resetAnchors();
+    this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED', 'STATE_CHANGED']);
+    return { ok: true, data: { identity: this.currentIdentity()!, physicalRevision: commit.revision } };
+  }
+
+  startNewGame(): Promise<Result<StartNewGameReply>> {
+    if (this.newGameInFlight) return Promise.resolve(fail('BUSY', 'NEW_GAME_IN_PROGRESS', true));
+    this.newGameInFlight = true;
+    const task = this.queue.enqueue('startNewGame', () => this.startNewGameTask());
+    return task.finally(() => {
+      this.newGameInFlight = false;
+    });
+  }
+
+  private async startNewGameTask(): Promise<Result<StartNewGameReply>> {
+    try {
+      const persistence = this.persistenceValue;
+      if (persistence.status === 'FROZEN') {
+        return fail(storageErrorFor(persistence.reason), 'persistence is frozen; startNewGame cannot bypass it');
+      }
+      if (this.runStateValue === 'DELETED' && persistence.status === 'DELETED') {
+        const created = await this.createGameRecord('DELETED');
+        if (!created.ok) return created;
+        return {
+          ok: true,
+          data: {
+            state: 'RUNNING',
+            identity: deepCopy(created.data.identity),
+            revision: '0',
+            physicalRevision: created.data.physicalRevision,
+          },
+        };
+      }
+      if (this.runStateValue === 'RUNNING' && persistence.status === 'READY') {
+        return fail('NO_CHANGE', 'SAVE_ALREADY_ACTIVE');
+      }
+      if (this.runStateValue === 'INITIALIZING' || this.runStateValue === 'MIGRATING' ||
+          this.runStateValue === 'OFFLINE_SETTLING' || this.runStateValue === 'BACKGROUND') {
+        return fail('NOT_RUNNING', `run state is ${this.runStateValue}`);
+      }
+      return fail('NOT_RUNNING', 'startNewGame requires the confirmed DELETED state');
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  // ------------------------------------------------------------------ advance
+
+  private async runAdvance(
+    target: Ms, wall: Ms, allowStartAtTarget: boolean,
+  ): Promise<Result<GameState>> {
+    let candidate = this.state;
+    if (!candidate) return fail('NOT_RUNNING', 'no committed state');
+    const config = this.configForState();
+    if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+    const maxNodes = config.persistence.checkpointMaxNodes;
+    if (!Number.isSafeInteger(maxNodes) || maxNodes < 1) return fail('CONFIG_INVALID', 'checkpointMaxNodes is invalid');
+
+    for (let slice = 0; slice < MAX_ADVANCE_SLICES; slice += 1) {
+      const result = this.options.engine.advanceUntil(candidate, target, {
+        mode: 'ONLINE', versions: this.options.versions, maxNodes, allowStartAtTarget,
+      });
+      if (!result.ok) return result;
+      const data = result.data;
+      candidate = data.state;
+      if (wall >= candidate.clock.highWaterMs) candidate.clock.lastWallMs = wall;
+      candidate.clock.highWaterMs = Math.max(candidate.clock.highWaterMs, candidate.cursorMs);
+      const notices: ApplicationNotice[] = (data.baitOverflow ?? []).map((notice) => ({ kind: 'BAIT_OVERFLOW', ...notice }));
+      if (data.mustCommit || notices.length > 0) {
+        const committed = await this.commitCandidate(candidate);
+        if (!committed.ok) return committed;
+        this.publish(notices.length > 0
+          ? ['STATE_CHANGED', 'PERSISTENCE_CHANGED', 'NOTICE_PUBLISHED'] : ['STATE_CHANGED', 'PERSISTENCE_CHANGED'], notices);
+      }
+      if (data.reachedTarget) return { ok: true, data: candidate };
+    }
+    return fail('INVARIANT_VIOLATION', 'advance did not reach its target');
+  }
+
+  // ----------------------------------------------------------------- dispatch
+
+  private prepareCommand(envelope: CommandEnvelope): Result<PreparedCommand> {
+    if (this.runStateValue !== 'RUNNING') return fail('NOT_RUNNING', 'the application is not running');
+    const gate = this.persistenceGate();
+    if (gate) return gate;
+    const raw: unknown = envelope;
+    if (!isRecord(raw) || Object.keys(raw).sort().join(',') !== 'command,expectedRevision,seq') {
+      return fail('INVALID_ARGUMENT', 'the command envelope has undefined or missing fields');
+    }
+    if (!isNat(raw.seq) || raw.seq === '0' || !isNat(raw.expectedRevision)) {
+      return fail('INVALID_ARGUMENT', 'seq must be a positive Nat and expectedRevision a canonical Nat');
+    }
+    const { seq, expectedRevision } = raw;
+    try {
+      const command = validateCommand(raw.command);
+      return { ok: true, data: { seq, expectedRevision, command, requestHash: sha256HexCanonical({ seq, expectedRevision, command }) } };
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  dispatch(envelope: CommandEnvelope): Promise<Result<CommandReply>> {
+    const sessionEpoch = this.currentEpoch;
+    const prepared = this.prepareCommand(envelope);
+    return this.queue.enqueue('dispatch', () => this.dispatchTask(prepared, sessionEpoch));
+  }
+
+  private async dispatchTask(prepared: Result<PreparedCommand>, sessionEpoch: Id | null): Promise<Result<CommandReply>> {
+    try {
+      if (this.runStateValue !== 'RUNNING') return fail('NOT_RUNNING', 'the application is not running');
+      const gate = this.persistenceGate();
+      if (gate) return gate;
+      const state = this.state;
+      if (!state || this.currentEpoch === null) return fail('NOT_RUNNING', 'no active save');
+      if (sessionEpoch !== this.currentEpoch) return fail('NOT_RUNNING', 'SAVE_EPOCH_CHANGED');
+      if (!prepared.ok) return prepared;
+      const { seq, expectedRevision, command, requestHash } = prepared.data;
+
+      const seqBig = natToBigInt(seq);
+      const lastBig = natToBigInt(state.lastClientCommandSeq);
+      if (seqBig < lastBig) return fail('STALE_COMMAND', 'the command sequence was already processed');
+      if (seqBig === lastBig) {
+        const receipt = state.lastCommandReceipt;
+        if (!receipt || receipt.seq !== seq) {
+          return fail('INVARIANT_VIOLATION', 'the stored command receipt does not match the last sequence');
+        }
+        if (receipt.requestHash === requestHash) return deepCopy(receipt.reply);
+        return fail('COMMAND_CONFLICT', 'the same sequence was used with a different request');
+      }
+      if (seqBig !== lastBig + 1n) return fail('INVALID_ARGUMENT', 'the command sequence must be contiguous');
+      if (expectedRevision !== state.stateRevision) {
+        return fail('STALE_REVISION', 'expectedRevision does not match the current business revision');
+      }
+
+      const clock = this.sampleClock();
+      if (!clock.ok) return clock;
+      const advanced = await this.runAdvance(clock.target, clock.wall, false);
+      if (!advanced.ok) return advanced;
+      let next = advanced.data;
+      let outcome: Result<Omit<CommandReply, 'revision'>>;
+      if (command.type === 'BEGIN_AD') {
+        outcome = await this.beginAdOutcome(next, command.target);
+      } else {
+        const applied = this.options.engine.applyCommand(next, command, this.options.versions);
+        outcome = applied.ok ? { ok: true, data: applied.data.reply } : applied;
+        if (applied.ok) next = applied.data.state;
+      }
+
+      if (!outcome.ok && COMMAND_ABORT_ERRORS.has(outcome.error.code)) return outcome;
+      if (next.fishing.enabled && next.fishing.phase === 'IDLE') {
+        const started = this.options.engine.tryStart(next, this.options.versions, true);
+        if (!started.ok) return started;
+        next = started.data;
+      }
+
+      // advanceUntil may have returned the exact state from a just-confirmed
+      // checkpoint. The receipt belongs only to the next physical commit.
+      if (next === this.state) next = deepCopy(next);
+      const reply: Result<CommandReply> = outcome.ok
+        ? { ok: true, data: { ...outcome.data, revision: next.stateRevision } } : outcome;
+      next.lastClientCommandSeq = seq;
+      next.lastCommandReceipt = { seq, requestHash, reply: deepCopy(reply) };
+      const committed = await this.commitCandidate(next);
+      if (!committed.ok) return committed;
+      this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return deepCopy(reply);
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  private async beginAdOutcome(state: GameState, target: AdTarget): Promise<Result<Omit<CommandReply, 'revision'>>> {
+    const config = this.options.versions.get(state.version);
+    if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+    const request = state.ads.request;
+    if (request && (request.status === 'CREATED' || request.status === 'SHOWING')) {
+      return fail('AD_IN_PROGRESS', 'an advertising request is already active');
+    }
+    if (target.kind === 'GOLD') {
+      const report = state.reports[target.reportId];
+      if (!report) return fail('NOT_FOUND', 'the report does not exist');
+      if (report.adClaimed) return fail('ALREADY_CLAIMED', 'the report reward was already claimed');
+      if (report.claimExpiresAt <= state.cursorMs) return fail('AD_EXPIRED', 'the report claim window has expired');
+    }
+    if (target.kind === 'BAIT' && !config.baits[target.baitId]) {
+      return fail('NOT_FOUND', 'the bait does not exist');
+    }
+    const coordinator = this.options.ad;
+    if (!coordinator) return fail('AD_UNAVAILABLE', 'no advertising capability is configured');
+    let result;
+    try {
+      result = await coordinator.beginAd(target);
+    } catch {
+      return fail('AD_UNAVAILABLE', 'the advertising coordinator failed');
+    }
+    if (!result.ok) return result;
+    const adRequestId = result.data?.adRequestId;
+    if (typeof adRequestId !== 'string' || adRequestId.length === 0) {
+      return fail('INVARIANT_VIOLATION', 'the advertising coordinator returned no request identity');
+    }
+    return {
+      ok: true,
+      data: { changed: false, goldDelta: '0', fishIds: [], objectIds: [], notices: [], adRequestId },
+    };
+  }
+
+  // --------------------------------------------------------------------- tick
+
+  tick(): Promise<Result<void>> {
+    return this.queue.enqueue('tick', () => this.tickTask(), true);
+  }
+
+  private async tickTask(): Promise<Result<void>> {
+    try {
+      if (this.runStateValue !== 'RUNNING') return fail('NOT_RUNNING', `run state is ${this.runStateValue}`);
+      const gate = this.persistenceGate();
+      if (gate) return gate;
+      const state = this.state;
+      const config = this.configForState();
+      if (!state) return fail('NOT_RUNNING', 'no committed state');
+      if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+      const clock = this.sampleClock();
+      if (!clock.ok) return clock;
+      const advanced = await this.runAdvance(clock.target, clock.wall, true);
+      if (!advanced.ok) return advanced;
+      const candidate = advanced.data;
+      const interval = config.persistence.autoSaveIntervalMs;
+      if (!Number.isSafeInteger(interval) || interval < 0) return fail('CONFIG_INVALID', 'autoSaveIntervalMs is invalid');
+      const changed = candidate.stateRevision !== this.state!.stateRevision;
+      const clockChanged = candidate.clock.lastWallMs !== this.state!.clock.lastWallMs ||
+        candidate.clock.highWaterMs !== this.state!.clock.highWaterMs;
+      if (this.dirty || changed || clockChanged) {
+        const mono = this.options.clock.monotonicNowMs();
+        const elapsed = this.lastCommitMonoMs === null ? Number.POSITIVE_INFINITY : mono - this.lastCommitMonoMs;
+        if (elapsed >= interval) {
+          const committed = await this.commitCandidate(candidate);
+          if (!committed.ok) return committed;
+          this.publish(changed ? ['STATE_CHANGED', 'PERSISTENCE_CHANGED'] : ['PERSISTENCE_CHANGED']);
+        } else {
+          this.state = candidate;
+          this.dirty = true;
+          if (changed) this.publish(['STATE_CHANGED']);
+        }
+      }
+      return { ok: true, data: undefined };
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  // -------------------------------------------------------------- lifecycle
+
+  onHide(): Promise<Result<void>> {
+    return this.queue.enqueue('hide', () => this.hideTask());
+  }
+
+  private async hideTask(): Promise<Result<void>> {
+    try {
+      if (this.runStateValue !== 'RUNNING') return fail('NO_CHANGE', `run state is ${this.runStateValue}`);
+      const gate = this.persistenceGate();
+      if (gate) return gate;
+      const config = this.configForState();
+      const state = this.state;
+      if (!config || !state) return fail('NOT_RUNNING', 'no committed state');
+      const clock = this.sampleClock();
+      if (!clock.ok) return clock;
+      const advanced = await this.runAdvance(clock.target, clock.wall, false);
+      if (!advanced.ok) return advanced;
+      const current = advanced.data === this.state ? deepCopy(advanced.data) : advanced.data;
+      if (current.offline !== undefined) {
+        this.runStateValue = 'BACKGROUND';
+        this.publish(['RUN_STATE_CHANGED']);
+        return { ok: true, data: undefined };
+      }
+      let permanent = 0;
+      for (const tier of config.offline.tiers) {
+        if (natToBigInt(tier.minLevel) <= natToBigInt(current.level)) {
+          permanent = Math.max(permanent, tier.allowanceMs);
+        }
+      }
+      if (!Number.isSafeInteger(permanent) || permanent <= 0) {
+        return fail('CONFIG_INVALID', 'no offline allowance tier matches the player level');
+      }
+      const extension = current.ads.nextOfflineExtensionMs;
+      if (!Number.isSafeInteger(extension) || extension < 0) return fail('CONFIG_INVALID', 'nextOfflineExtensionMs is invalid');
+      const allowance = Math.min(permanent + extension, config.offline.maxMs);
+      if (!Number.isSafeInteger(allowance) || allowance <= 0) return fail('CONFIG_INVALID', 'the offline allowance is invalid');
+      const startedAt = current.cursorMs;
+      const deadline = startedAt + allowance;
+      if (!Number.isSafeInteger(deadline)) return fail('NUMERIC_LIMIT', 'the offline deadline exceeds the safe range');
+      const sessionId = `${current.saveEpoch}:offline:${current.nextObjectSeq}`;
+      current.nextObjectSeq = natFromBigInt(natToBigInt(current.nextObjectSeq) + 1n);
+      current.offline = {
+        id: sessionId, startedAt, allowanceMs: allowance, deadline, settledUntil: startedAt,
+        extensionMs: extension, acc: zeroOfflineAcc(),
+      };
+      current.ads.nextOfflineExtensionMs = 0;
+      current.stateRevision = natFromBigInt(natToBigInt(current.stateRevision) + 1n);
+      const committed = await this.commitCandidate(current);
+      if (!committed.ok) return committed;
+      this.runStateValue = 'BACKGROUND';
+      this.publish(['STATE_CHANGED', 'RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return { ok: true, data: undefined };
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  onShow(): Promise<Result<void>> {
+    return this.queue.enqueue('show', () => this.showTask());
+  }
+
+  private async showTask(): Promise<Result<void>> {
+    try {
+      if (this.runStateValue === 'RUNNING') {
+        if (this.state?.offline === undefined) {
+          this.resetAnchors();
+          return { ok: true, data: undefined };
+        }
+      }
+      if (this.runStateValue === 'OFFLINE_SETTLING') {
+        // The full offline settlement, report generation and checkpoint
+        // recovery belong to IF-009; repeated onShow stays gated.
+        return { ok: true, data: undefined };
+      }
+      if (this.runStateValue !== 'BACKGROUND') return fail('NO_CHANGE', `run state is ${this.runStateValue}`);
+      const gate = this.persistenceGate();
+      if (gate) return gate;
+      const state = this.state;
+      if (!state) return fail('NOT_RUNNING', 'no committed state');
+      const session = state.offline;
+      if (!session) {
+        this.runStateValue = 'RUNNING';
+        this.resetAnchors();
+        this.publish(['RUN_STATE_CHANGED']);
+        return { ok: true, data: undefined };
+      }
+      const wall = this.options.clock.wallNowMs();
+      if (!Number.isSafeInteger(wall) || wall < Math.max(state.clock.highWaterMs, session.startedAt)) {
+        return fail('CLOCK_ERROR', 'the wall clock is below the accepted offline boundary');
+      }
+      let changed = false;
+      if (session.target === undefined) {
+        const candidate = deepCopy(state);
+        candidate.offline!.target = Math.min(wall, session.deadline);
+        candidate.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
+        const committed = await this.commitCandidate(candidate);
+        if (!committed.ok) return committed;
+        changed = true;
+      }
+      this.runStateValue = 'OFFLINE_SETTLING';
+      this.publish(changed ? ['STATE_CHANGED', 'RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED'] : ['RUN_STATE_CHANGED']);
+      return { ok: true, data: undefined };
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  // ------------------------------------------------------------- recoverSave
+
+  recoverSave(request: RecoverSaveRequest): Promise<RecoveryResult> {
+    return this.queue.enqueue('recoverSave', () => this.recoverTask(request));
+  }
+
+  private async recoverTask(request: RecoverSaveRequest): Promise<RecoveryResult> {
+    try {
+      const owner = { isDestroyed: () => false };
+      let result: RecoveryResult;
+      try {
+        if (request.mode === 'STANDARD') {
+          const initial = this.pendingInitial && this.pendingInitial.epoch === this.currentEpoch
+            ? deepCopy(this.pendingInitial.state) : undefined;
+          result = await this.options.save.recover({
+            owner, mode: 'STANDARD',
+            ...(initial === undefined ? {} : { initialCommitState: initial }),
+          });
+        } else {
+          result = await this.options.save.recover({
+            owner, mode: 'CONFIRM_CORRUPT_MARKER', confirmation: request.confirmation,
+          });
+        }
+      } catch {
+        result = { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+      }
+      if (result.outcome === 'RECOVERED_VALID') {
+        const adopted = this.adoptLoaded(result.save);
+        if (!adopted.ok) {
+          return { outcome: 'FAILED', reason: 'TX_STATE_CORRUPT' };
+        }
+        this.pendingInitial = null;
+        this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+        return result;
+      }
+      if (result.outcome === 'FAILED') {
+        this.persistenceValue = {
+          status: 'FROZEN',
+          reason: result.reason,
+          confirmedFloor: this.physicalRevision === '0' ? null : this.physicalRevision,
+          ...(result.corruptMarkerPreview === undefined ? {} : { corruptMarkerPreview: deepCopy(result.corruptMarkerPreview) }),
+        };
+        this.publish(['PERSISTENCE_CHANGED']);
+      }
+      return result;
+    } catch (error) {
+      return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
+    }
+  }
+
+  // ------------------------------------------------------------------ delete
+
+  requestDelete(): Promise<Result<DeleteChallenge>> {
+    return this.queue.enqueue('requestDelete', () => this.requestDeleteTask());
+  }
+
+  private async requestDeleteTask(): Promise<Result<DeleteChallenge>> {
+    try {
+      if (this.runStateValue === 'DELETED' && this.persistenceValue.status === 'DELETED') {
+        return fail('NO_CHANGE', 'the save is already deleted');
+      }
+      if (this.runStateValue !== 'RUNNING') return fail('NOT_RUNNING', `run state is ${this.runStateValue}`);
+      const gate = this.persistenceGate();
+      if (gate) return gate;
+      const evidencePort = this.options.deleteEvidence;
+      if (!evidencePort) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
+      let observed;
+      try {
+        observed = await evidencePort.observe();
+      } catch {
+        return fail('SAVE_IO', 'delete evidence observation failed');
+      }
+      if (!observed.ok) return observed;
+      const observedData = observed.data;
+      if (typeof observedData.evidenceHash !== 'string' || observedData.evidenceHash.length === 0) {
+        return fail('SAVE_IO', 'delete evidence is unavailable');
+      }
+      const identity = this.currentIdentity();
+      if (!identity) return fail('NOT_RUNNING', 'no active save identity');
+      if (observedData.identity?.epoch !== identity.epoch || observedData.identity.generation !== identity.generation ||
+          observedData.revision !== this.physicalRevision) {
+        return fail('CONFIRM_REQUIRED', 'delete evidence no longer matches the active save');
+      }
+      const config = this.configForState();
+      if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+      const window = config.persistence.deleteConfirmMs;
+      if (!Number.isSafeInteger(window) || window <= 0) return fail('CONFIG_INVALID', 'deleteConfirmMs is invalid');
+      const wall = this.options.clock.wallNowMs();
+      if (!Number.isSafeInteger(wall) || wall < 0) return fail('CLOCK_ERROR', 'the wall clock is invalid');
+      const expiresAt = wall + window;
+      if (!Number.isSafeInteger(expiresAt)) return fail('NUMERIC_LIMIT', 'the delete deadline exceeds the safe range');
+      const token = this.options.identity.newId();
+      if (typeof token !== 'string' || token.length === 0) return fail('INVALID_ARGUMENT', 'the identity provider returned no token');
+      const challenge: DeleteChallenge = {
+        token,
+        expiresAt,
+        binding: {
+          domain: this.options.storageDomain,
+          identity: deepCopy(observedData.identity),
+          revision: observedData.revision,
+          evidenceHash: observedData.evidenceHash,
+        },
+      };
+      this.activeChallenge = deepCopy(challenge);
+      this.deleteConsumed = false;
+      return { ok: true, data: deepCopy(challenge) };
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+
+  confirmDelete(token: Id): Promise<Result<void>> {
+    return this.queue.enqueue('confirmDelete', () => this.confirmDeleteTask(token));
+  }
+
+  private async confirmDeleteTask(token: Id): Promise<Result<void>> {
+    try {
+      const challenge = this.activeChallenge;
+      if (!challenge || typeof token !== 'string' || challenge.token !== token) {
+        return fail('CONFIRM_REQUIRED', 'a valid delete challenge is required');
+      }
+      if (this.deleteConsumed) return fail('CONFIRM_REQUIRED', 'the delete challenge was already consumed');
+      this.deleteConsumed = true;
+      const wall = this.options.clock.wallNowMs();
+      if (!Number.isSafeInteger(wall) || wall < 0) return fail('CONFIRM_REQUIRED', 'the wall clock is invalid');
+      if (wall > challenge.expiresAt) return fail('CONFIRM_REQUIRED', 'the delete challenge expired');
+      if (this.runStateValue !== 'RUNNING') return fail('CONFIRM_REQUIRED', 'the save is no longer deletable');
+      if (this.persistenceValue.status !== 'READY') return fail('CONFIRM_REQUIRED', 'persistence is not ready');
+      const identity = this.currentIdentity();
+      if (!identity || !challenge.binding.identity ||
+          challenge.binding.identity.epoch !== identity.epoch ||
+          challenge.binding.identity.generation !== identity.generation) {
+        return fail('CONFIRM_REQUIRED', 'the save identity changed; request a new challenge');
+      }
+      if (challenge.binding.revision !== null && challenge.binding.revision !== this.physicalRevision) {
+        return fail('CONFIRM_REQUIRED', 'the save revision changed; request a new challenge');
+      }
+      let cleared;
+      try {
+        cleared = await this.options.save.clear(deepCopy(challenge.binding));
+      } catch {
+        this.freezePersistence('SAVE_UNCERTAIN');
+        return fail('SAVE_UNCERTAIN', 'the delete marker write threw unexpectedly');
+      }
+      if (!cleared.ok) {
+        if (cleared.error.code === 'SAVE_UNCERTAIN') this.freezePersistence('SAVE_UNCERTAIN');
+        return cleared;
+      }
+      this.state = null;
+      this.confirmed = null;
+      this.currentEpoch = null;
+      this.identityValue = null;
+      this.physicalRevision = '0';
+      this.activeChallenge = null;
+      this.runStateValue = 'DELETED';
+      this.persistenceValue = { status: 'DELETED' };
+      this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return { ok: true, data: undefined };
+    } catch (error) {
+      return mapFault(error);
+    }
+  }
+}
+
+/** Fail-fast constructor validating the required dependency boundary (doc 19 §6). */
+export function createGameApplication(options: GameApplicationOptions): GameApplication {
+  return new GameApplication(options);
+}

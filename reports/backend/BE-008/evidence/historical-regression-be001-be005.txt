@@ -1,0 +1,1789 @@
+=== verify:be001 ===
+
+> idle-fishing@0.1.0 verify:be001
+> npm run typecheck:contracts && npm run build:contracts && npm run typecheck:config && npm run build:config && npm run typecheck:contracts:consumers && npm run test:be001
+
+
+> idle-fishing@0.1.0 typecheck:contracts
+> npm run typecheck -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:config
+> npm run typecheck -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:contracts:consumers
+> tsc -p tests/backend/be-001/tsconfig.node-consumer.json && tsc -p tests/backend/be-001/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 test:be001
+> node --test "tests/backend/be-001/**/*.test.ts"
+
+✔ CFG-T11k inspect and validate share one pipeline and return identical issues (158.9812ms)
+✔ CFG-T11l warning-only packs return an immutable snapshot independent of the raw input (16.8632ms)
+✔ CFG-T11m multiple errors are reported deterministically in path/code order (43.4242ms)
+✔ CFG-T11n failed validation never exposes a partial snapshot (32.4088ms)
+✔ CFG-T13a a complete pack covers the 22 sorted collections with matching hashes (93.0969ms)
+✔ CFG-T13b tampered collection content fails digest and content hash checks (30.6663ms)
+✔ CFG-T13c collection count and completeness are enforced (48.0908ms)
+✔ CFG-T13d manifest/config version, experiment and contentHash consistency are enforced (122.4771ms)
+✔ CFG-T13e unsupported feature flags are rejected (83.1608ms)
+✔ CFG-T14c object key order does not change the content hash; array order does (77.1745ms)
+✔ CFG-T14d JSON_TEXT and PARSED_PACK agree on the same pack (49.1081ms)
+✔ CFG-T11a unknown fields are rejected with JSON Pointer paths (40.0425ms)
+✔ CFG-T11b missing required fields are rejected without defaulting (17.1454ms)
+✔ CFG-T11c discriminated unions reject mixed variants and unknown tags (19.2646ms)
+✔ CFG-T11d non-canonical Nat, negative durations and unsafe numbers are rejected (46.21ms)
+✔ CFG-T11e forbidden dictionary keys are rejected (7.1296ms)
+✔ CFG-T11f malformed raw input, JSON errors and invalid usage are reported (5.7696ms)
+✔ CFG-T14a duplicate keys in JSON_TEXT are rejected before object construction (26.5757ms)
+✔ CFG-T14b PARSED_PACK cannot detect keys lost before parsing (documented boundary) (67.5295ms)
+✔ CFG-T11g a complete valid experimental pack passes development usage (19.7133ms)
+✔ CFG-01 baseline fixture is a valid experimental configuration (100.6203ms)
+✔ CFG-T01a dictionary key must equal the object id (26.2444ms)
+✔ CFG-T01b missing references are reported with JSON Pointer paths (37.137ms)
+✔ CFG-T01c normal rods cannot have luck; special rods cannot be sold in offers (39.4641ms)
+✔ CFG-T01d condition references are validated (13.974ms)
+✔ CFG-T05a region unlock cycles are rejected (13.0469ms)
+✔ CFG-T05b reward conversion cycles are rejected (14.5236ms)
+✔ CFG-T05c condition depth and node budgets are enforced (22.4148ms)
+✔ CFG-T02 initial pond, free bait and catchability rules (81.1322ms)
+✔ CFG-T03 weight bands, references and normal color rules (130.8335ms)
+✔ CFG-T04 timing, triangle, curves and node ordering (71.635ms)
+✔ CFG-T06 day phases, weather and environment events (54.453ms)
+✔ CFG-T07 offers and warehouse/slot chains (62.6805ms)
+✔ CFG-T08 offline tiers, ad extension and bait supply limits (61.644ms)
+✔ CFG-T09 reset economics and safe integer ranges (54.5471ms)
+✔ CFG-T10 aquarium space, tank upgrades, achievements and pity targets (140.2387ms)
+✔ CFG-T12c Nat levels compare numerically, not lexicographically (23.1361ms)
+✔ TOOL-01 SHA-256 matches published vectors and node:crypto (6.4243ms)
+✔ TOOL-02 canonical JSON sorts keys by UTF-16 and keeps array order (2.8025ms)
+✔ TOOL-03 UTF-8 byte lengths for ASCII, CJK and emoji (0.5561ms)
+✔ TOOL-04 strict JSON parser rejects duplicate keys before building objects (2.6153ms)
+✔ TOOL-05 ID, Nat and Signed guards reject non-canonical forms (0.9781ms)
+✔ TOOL-06 issue sorting is stable by path then code; deepFreeze is recursive (11.1867ms)
+✔ CFG-T11h experiment packs are allowed for non-release usages and rejected for RELEASE (148.8938ms)
+✔ CFG-T11i formal packs pass every usage without an experiment warning (74.3695ms)
+✔ CFG-T12a VersionResolver matches the exact triple and never falls back (76.9481ms)
+✔ CFG-T12b the same version triple cannot map to different content (70.2329ms)
+✔ CFG-T15a a RELEASE resolver refuses experimental packs including history (45.7371ms)
+✔ CFG-T15b formal legacy mapping is empty; fixture mappings are isolated to non-release tests (59.6975ms)
+✔ CFG-T15c business day timezone is fixed to UTC+8 (480) (27.7097ms)
+✔ CFG-T11j unknown schema versions are rejected and never resolved (27.5313ms)
+✔ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (61.4994ms)
+✔ CONTRACT-A2 contract package has no runtime or platform dependency (6.2826ms)
+✔ CONTRACT-A3 package metadata exposes one sealed type entry (3.6032ms)
+✔ C-R1-01 RELEASE rejects repeated day phase IDs at the duplicate id field (143.2534ms)
+ℹ duplicate phases: RELEASE=REJECTED; initialization=CONFIG_INVALID
+▶ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (42.2335ms)
+  ℹ ACTIVITY: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (20.0148ms)
+  ✔ missing positionId (31.306ms)
+  ✔ missing speciesId (30.513ms)
+  ✔ position in another region (36.7049ms)
+✔ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference (205.9384ms)
+▶ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (51.5742ms)
+  ℹ SPECIES_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (29.0708ms)
+  ✔ missing positionId (35.7508ms)
+  ✔ missing speciesId (21.9278ms)
+  ✔ position in another region (14.6714ms)
+✔ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (173.78ms)
+▶ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (79.7794ms)
+  ℹ GRADE_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (15.2064ms)
+  ✔ missing positionId (46.9834ms)
+  ✔ missing speciesId (14.5671ms)
+  ✔ position in another region (13.7076ms)
+✔ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (205.7669ms)
+▶ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (17.7727ms)
+  ℹ COLOR_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (30.911ms)
+  ✔ missing positionId (13.4426ms)
+  ✔ missing speciesId (24.3964ms)
+  ✔ position in another region (13.9236ms)
+✔ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (168.667ms)
+▶ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (23.1941ms)
+  ℹ PROHIBIT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (26.4386ms)
+  ✔ missing positionId (16.9924ms)
+  ✔ missing speciesId (13.1789ms)
+  ✔ position in another region (11.9844ms)
+✔ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference (120.8963ms)
+▶ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations
+  ✔ unmounted environment event (16.4678ms)
+  ℹ unmounted event: RELEASE=REJECTED
+  ✔ wrong region (14.8118ms)
+  ✔ duplicate ID (13.2529ms)
+  ✔ personal event in environment list (15.2956ms)
+✔ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations (75.9059ms)
+✔ R01-STRICT negative zero yields a structured issue instead of an exception (97.2466ms)
+✔ R01-STRICT sparse arrays are rejected and never serialized as invalid JSON (11.5079ms)
+✔ R01-STRICT non-plain objects, undefined elements, bigint and cycles are rejected (67.373ms)
+✔ R01-STRICT raw/pack/top-level extra fields and dangerous keys are rejected (68.3179ms)
+✔ R01-SCHEMA exported schemas are standard JSON Schema and drive validation (36.754ms)
+✔ R01-VER registration and activation are separated and failures have no side effects (66.8451ms)
+✔ R01-VER RELEASE resolver rejects manifest/config experiment mismatch and forged packs (11.9103ms)
+✔ R01-VER version keys are structured and cannot collide (0.5013ms)
+✔ R01-LEG formal mapping is empty; fixture mappings stay in the non-release test entry (37.554ms)
+✔ R01-SNAP issues and snapshots are deeply frozen (27.6733ms)
+✔ R01-COND deep condition input is rejected by the depth guard without crashing (71.2714ms)
+✔ R01-COND condition scope matrix: population allows CURRENT_*, region unlock rejects FISH_* (65.1915ms)
+✔ R01-COND encounter allows FISH_* but not OUTCOME; discovery rejects ELIGIBLE_ATTEMPTS (72.2936ms)
+✔ R01-COND TEMP_POPULATION is validated like a normal population (12.0973ms)
+✔ R01-RES discrete resolution: moderate alpha passes, extreme alpha is rejected, single-gram passes (73.4276ms)
+✔ R01-ECO zero weights and zero activity remain legal when not the only population (70.3033ms)
+✔ R01-ECO legal zero values (initial gold, fail XP cap) are accepted (13.9449ms)
+✔ R01-ECO physical limit equality is accepted (27.2233ms)
+✔ R01-SHOP disabled historical offers may coexist with one enabled offer (12.2046ms)
+✔ R01-AD all premium baits may share one daily group with limit 1 (41.4682ms)
+✔ R01-EQUIP equipment rewards cover rods/lines/reusable baits; pity targets only special rods (48.681ms)
+✔ R01-SPEED speedMultiplier = 1 is legal (10.9683ms)
+✔ R01-PATH byWeather negative activity reports the exact byWeather pointer (16.9806ms)
+✔ R01-INI initial geometry equality at the physical limit is legal (17.1939ms)
+✔ R2-N01 first and idempotent registration wrappers are deeply frozen and cannot change current() (126.0203ms)
+✔ R2-N01 caller input, failed registration and explicit activation stay isolated (49.641ms)
+✔ R2-N01 validateConfig returns a frozen complete wrapper (24.0913ms)
+✔ R2-N02 inherited property names are unknown fields on fixed objects (53.1217ms)
+✔ R2-N02 dangerous fixed-object keys are rejected (29.0949ms)
+✔ R2-N02 required fields are checked on input own properties only (17.3191ms)
+✔ R2-N02 dictionary keys keep their own-property semantics, including safe inherited names (30.6983ms)
+✔ R2-N02 null-prototype configuration keeps the same schema semantics (61.628ms)
+✔ R2-N03 initial selection is not a discovery (161.3308ms)
+✔ R2-N03 every initial fact leaf matches the documented initialization (43.4119ms)
+✔ R2-N03 zero-start counters satisfy closed bounds but never open lower bounds (33.0763ms)
+✔ R2-N04 structurally false eligibility cannot satisfy initial catchability (85.621ms)
+✔ R2-N04 initial facts exclude impossible state conditions but keep dynamic weather/day (120.7017ms)
+✔ R2-N04 a false population does not hide another legal fish; other positions are checked too (64.6324ms)
+✔ R2-N05 certified threshold distinguishes both sides of 2^-53 (119.4833ms)
+✔ R2-N05 X01/X02: exact binary64 counterexamples are rejected at the real config entry (82.9308ms)
+✔ R2-N05 single-gram and safe-integer ranges remain legal (16.2686ms)
+✔ R2-N05 U=0 and U=1-2^-53 reach the configured endpoints (8.9719ms)
+✔ R2-N06 negative and zero activity bounds are rejected, legal zero lower bounds remain (53.538ms)
+✔ R2-N07 cast work equality passes and one millisecond over the cap fails (17.1959ms)
+✔ R2-N07 actual base work above the cap fails even when maxWorkMs is larger; clamped work passes (39.4095ms)
+✔ R2-N07 prepare and fight upper bounds and replacement recovery are checked (40.662ms)
+✔ R2-N07 permanently ineligible populations contribute no fight work (37.1744ms)
+✔ R2-N08 temporary population outer region, inner position and water must resolve (36.6609ms)
+✔ R2-N08 legal temporary population and overlap/id uniqueness rules (42.2935ms)
+✔ R2-N09 raw shell, pack and dynamic dictionary keys are escaped (26.3555ms)
+✔ R2-N10 low-level injected executor is not a public package export (0.5083ms)
+✔ R2-N10 RELEASE always uses the formal empty mapping and the test entry refuses RELEASE (20.1559ms)
+✔ R2-N10 normal RELEASE validation and registration stay consistent (14.3496ms)
+✔ R3-N01 NOT(STAT attempts LTE 5) gated legal non-initial position keeps a non-empty pool (105.3835ms)
+✔ R3-N01 NOT(STAT attempts LTE 0) gated legal non-initial position keeps a non-empty pool (27.6557ms)
+✔ R3-N01 reachable NOT(STAT attempts LTE 0) heavy species is included in the fight work bound (15.7555ms)
+✔ R3-N01 adjacent STAT atoms and bool combinators keep conservative potential reachability (677.772ms)
+✔ R3-N01 weather, day phase and equipment growth conditions stay conservative on the fight bound (30.8379ms)
+✔ R3-N01 truly unsatisfiable populations are still excluded from the fight work bound (16.8707ms)
+✔ R3-N01 real initial state evaluation is unchanged for STAT atoms (19.4179ms)
+✔ R3-N01 unknown is never treated as proven true for mandatory initial facts (9.3276ms)
+✔ R3-N02 single-point curve entirely left of the species domain is clamped and rejected (8.1128ms)
+✔ R3-N02 single-point curve entirely right of the species domain is clamped and rejected (9.7878ms)
+✔ R3-N02 single-point constant curve below the domain stays legal within the hard limit (11.077ms)
+✔ R3-N02 clamped endpoint equal to the hard limit is legal and one millisecond over is rejected (21.5626ms)
+✔ R3-N02 partially overlapping curve uses its interior peak (21.1462ms)
+✔ R3-N02 interval fully covering the curve scans every control point (10.157ms)
+✔ R3-N02 interior peak below the hard limit is legal (12.5144ms)
+✔ R3-N02 smallest legal six-gram species interval evaluates interior peaks (16.3223ms)
+✔ R3-N02 single-gram weight interval uses the clamped point value only (12.6244ms)
+✔ R3-N02 legal zero extra fight work stays legal (15.2814ms)
+✔ R3-N02 normal work bounds and hard-limit rules are not loosened (17.5201ms)
+✔ R3-N03 valid EXTRA and DISCOVERY events sharing AFTER_SETTLEMENT are both accepted (11.2131ms)
+✔ R3-N03 each EventDef branch has a legal passing sample (22.418ms)
+✔ R3-N03 wrong category is an unknown union tag (5.818ms)
+✔ R3-N03 correct category with a wrong trigger falls back to full oneOf matching (6.142ms)
+✔ R3-N03 missing discriminator fields are rejected without a false tag report (11.4737ms)
+✔ R3-N03 cross-variant fields stay rejected without reordering branches (15.2385ms)
+✔ R3-N03 other discriminated unions keep standard oneOf semantics (43.5661ms)
+✔ R3-N03 condition depth and node budgets keep their exact boundaries (166.4724ms)
+✔ R3-N04 speciesBounds, gradeBounds and colorBounds reject a zero maximum (19.1976ms)
+✔ R3-N04 zero lower bound with positive upper bound and positive equal bounds stay legal (14.2513ms)
+✔ R3-N04 negative and inverted channel bounds stay rejected with field paths (38.3607ms)
+✔ R3-N04 activity bounds stay closed and no other multiplier becomes strictly positive (16.6692ms)
+✔ B-D01 required binary64 boundary vectors keep their frozen verdicts (7.5419ms)
+✔ B-D01 stable rejection diagnostics and the fail-closed budget mapping (0.8658ms)
+✔ B-D01 degenerate and safe-integer domains stay accepted (0.502ms)
+✔ B-D01 rejects illegal weight endpoints with OUT_OF_DOMAIN (defence in depth) (0.6554ms)
+✔ B-D01 certified classifier reproduces the archived 4602-point oracle (75.5459ms)
+✔ control configuration still validates (92.1193ms)
+✔ three stages with 1e12 ms raw work are rejected as unquantizable (was falsely accepted) (62.3847ms)
+✔ derived sub-micro work stays legal and matches the core roundMicro channel (46.4026ms)
+✔ a legitimate huge finite bound is still clampable and passes (14.8663ms)
+✔ four duration-order errors keep their own field paths without stage-work duplication (52.7324ms)
+✔ budget equality is legal and one micro over the budget is over-time (25.6096ms)
+✔ large active budgets and schema-invalid bounds keep their rules (20.6654ms)
+✔ the ad speed multiplier is rejected when it exceeds the micro range (18.5784ms)
+✔ replacement recovery keeps the exact integer conversion rule (27.0154ms)
+✔ physically overloaded but reachable fish count toward the complete fight bound (29.1379ms)
+✔ a reachable physically-losing TEMP_POPULATION counts toward the complete fight bound (23.3424ms)
+✔ the frozen fight curve boundaries: 54000 equal, 54001 over, 500000 legally clamped (43.1004ms)
+✔ a non-finite CAST upper bound is unreachable in the canonical JSON domain (documented) (0.4263ms)
+✔ an uncertified fight bound is not masked by a tiny maxWorkMs clamp (11.0047ms)
+✔ multi-path certification is order-independent in both species insertion orders (33.4625ms)
+✔ legal reference bit patterns quantize identically in config and core (3.3233ms)
+✔ unquantizable reference inputs keep their own frozen error semantics (2.438ms)
+✔ the positive minimum 1 micro promotion is a direct, deletion-sensitive contract (0.4536ms)
+✔ the two-step binary64 multiply + Math.round path is preserved (0.45ms)
+✔ legal clamping and unquantizable overflow stay aligned with the frozen gate (0.5681ms)
+ℹ tests 199
+ℹ suites 0
+ℹ pass 199
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3801.4525
+EXIT:0
+=== verify:be002 ===
+
+> idle-fishing@0.1.0 verify:be002
+> npm run build:contracts && npm run build && npm run test:be002 && npm run typecheck:be002:consumers && npm run smoke:be002:dist
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 test:be002
+> node --test "tests/backend/be-002/**/*.test.ts"
+
+✔ VirtualClock starts at the configured samples and satisfies ClockProvider (3.5281ms)
+✔ advance moves both clocks by the same real duration (normal progress) (0.507ms)
+✔ device wall clock rollback and forward jump are reproducible (0.5415ms)
+✔ monotonic reset and independent advances are supported (0.5003ms)
+✔ illegal Ms inputs are rejected (1.7034ms)
+✔ clock reads no real Date.now / performance.now (15.5928ms)
+✔ deterministic: identical operation sequences yield identical samples (0.5926ms)
+✔ the portable core-math report passes the frozen expectations (72.6897ms)
+✔ ratio error priority and the unquantizable faults are recorded exactly (49.271ms)
+✔ curve signed zero and invalid inputs are covered independently (21.2545ms)
+✔ quantization, work and action-rate keep their frozen semantics (36.1016ms)
+✔ completion and integration keep both nulls, safe bounds and big Nat exactness (17.5083ms)
+✔ the four frozen schedules and their equal-split replays agree (15.6694ms)
+✔ core-math structure and result tampering is rejected (74.2785ms)
+✔ null, arrays and empty objects are rejected without throwing (21.8304ms)
+✔ the overall status maps to the contractual CLI exit codes (0.6151ms)
+✔ tampered data makes the CLI decision path (harness) fail (191.9337ms)
+✔ the production RNG reproduces the 6 frozen RNG vectors bit-for-bit (18.8563ms)
+✔ the target report carries the 12 goldens executed by this runtime (3.4253ms)
+✔ the 12 goldens pass the exact comparison against the independent Python expectations (4.7975ms)
+✔ both reports are structurally valid and the complete gate set passes on Node (11.4311ms)
+✔ an old v2 report without target golden evidence fails the complete hard gates (13.339ms)
+✔ malformed golden evidence (null block) fails safely on either side (3.8452ms)
+✔ malformed golden evidence (non-array object block) fails safely on either side (4.6515ms)
+✔ malformed golden evidence (null row) fails safely on either side (3.6024ms)
+✔ malformed golden evidence (non-object row) fails safely on either side (3.5937ms)
+✔ malformed golden evidence (wrong field type) fails safely on either side (3.4387ms)
+✔ incomplete, duplicated or substituted golden sets are blocked (4.7753ms)
+✔ frozen golden inputs themselves must stay complete and consistent (2.8005ms)
+✔ tampering with Python golden expectation identity (id) fails (19.8806ms)
+✔ tampering with Python golden expectation identity (a) fails (3.8643ms)
+✔ tampering with Python golden expectation identity (b) fails (4.4622ms)
+✔ tampering with Python golden expectation identity (n) fails (3.4548ms)
+✔ tampering with Python golden expectation identity (alphaBits) fails (10.3142ms)
+✔ tampering with Python golden expectation identity (uBits) fails (2.8945ms)
+✔ tampering with Python golden expectation identity (j) fails (2.7241ms)
+✔ malformed baseline and candidate reports fail without throwing (9.5385ms)
+✔ illegal non-linear final results are rejected structurally (34.3784ms)
+✔ illegal non-linear relation (selectedIndex differs) fails on either or both sides (5.1279ms)
+✔ illegal non-linear relation (selectedWeight differs) fails on either or both sides (4.511ms)
+✔ illegal non-linear relation (unsafe clampedIndex) fails on either or both sides (4.2595ms)
+✔ illegal non-linear relation (fractional clampedIndex) fails on either or both sides (4.2428ms)
+✔ illegal non-linear relation (negative clampedIndex) fails on either or both sides (5.4734ms)
+✔ illegal non-linear relation (oversized clampedIndex) fails on either or both sides (26.8006ms)
+✔ illegal non-linear relation (weight differs from a + clampedIndex) fails on either or both sides (12.2232ms)
+✔ a non-linear final difference requires review instead of automatic pass (6.6205ms)
+✔ diagnostic-only differences do not fail or require review (3.5151ms)
+✔ the frozen alpha=1 exact result can differ from the legacy float diagnostics (4.1438ms)
+✔ tampering with an alpha=1 baseline result fails the baseline exact check (3.7908ms)
+✔ BigInt-unavailable results fail the environment gate (6.6772ms)
+▶ C-R1-04 refuses a projection when an event check or weather change is due
+  ✔ unprocessed event check at t=1 (29.7239ms)
+  ℹ cursor=0, nextCheck=1, nextWeather=10, requested t=1: rejected
+  ✔ unprocessed weather boundary (4.5019ms)
+✔ C-R1-04 refuses a projection when an event check or weather change is due (57.6843ms)
+▶ C-R1-04 rejects damaged candidate identities, checks and active events without mutation
+  ✔ weather due (3.6657ms)
+  ✔ check due (2.5297ms)
+  ✔ check missing (2.444ms)
+  ✔ check with wrong ID (2.2735ms)
+  ✔ check beyond fixed period (3.1885ms)
+  ✔ wrong region (2.1098ms)
+  ✔ wrong version (2.5096ms)
+  ✔ future active (5.4364ms)
+  ✔ expired active (1.7954ms)
+  ✔ invalid active duration (3.6647ms)
+  ✔ unknown active (1.7152ms)
+  ✔ two active events in one group (6.6794ms)
+✔ C-R1-04 rejects damaged candidate identities, checks and active events without mutation (48.488ms)
+✔ C-R1-05 a validated RELEASE snapshot drives weather, event and temporary population lifecycle through restore (155.0561ms)
+ℹ RELEASE accepted configHash=d61063b6a1928ed7c6633164db44884c9d2f2083c601f6fd07247c81b2b8dc5a; at+3 rain/phase.night starts 2 events; at+5 expires both; complete RNG equals 6 official draws
+✔ C1 world time uses exact signed anchor arithmetic and half-open daily phases (7.786ms)
+✔ C2 weather initializes hidden regions, executes every switch and preserves draw counts across same-weather draws (30.2274ms)
+✔ C2 positive weights use stable ID order and an extreme integer duration stays representable (3.777ms)
+✔ C3 resolves only environment predicates and rejects missing contexts, references, and over-budget trees (12.2626ms)
+✔ C4 ties remove expired events before weather and check in ID order against the new weather and day phase (5.2056ms)
+✔ C5 projection keeps raw modifiers, zero and prohibit and detaches temporary personal eligibility (4.1753ms)
+✔ C6/C7 complete candidate and RNG agree across time slices, node budgets, exact boundaries and JSON recovery (352.5732ms)
+✔ invalid inputs and failed candidates leave state, RNG and configuration intact (6.2134ms)
+✔ separate out-of-range weather, event check and expiry calculations fail atomically (48.7983ms)
+✔ RELEASE fixtures wire directly into the environment entry and reject invalid CFG06 durations at ingress (232.0897ms)
+✔ restored state cannot lose expected streams or schedule keys, and time cannot move backwards (4.0334ms)
+✔ ratio golden vectors match the frozen candidate exactly; fallback matches the reference (18.6095ms)
+✔ ratio keeps validation priority: K, then D, then the Nat, then finiteness (1.5806ms)
+✔ ratio monotonic scans from the frozen evidence stay ordered (1.4257ms)
+✔ ratio stays monotone across the finite-product to overflow-fallback boundary (1.2652ms)
+✔ lerpCurve golden queries match the frozen candidate A/R2 results bit-for-bit (2.3187ms)
+✔ lerpCurve preserves stored negative zero on exact hits and outside the domain (0.5682ms)
+✔ lerpCurve rejects non-finite control points and queries with INVALID_ARGUMENT (0.9603ms)
+✔ lerpCurve monotonic scans stay ordered and never produce NaN (6.8421ms)
+✔ lerpCurve validation keeps the frozen error surface (1.2954ms)
+✔ accepted-limit vectors keep their frozen anchor exactly (R01/R03/R04) (4.0134ms)
+✔ ratio matches M01-02 and stays in [0,1) for finite positive inputs (4.2575ms)
+✔ ratio reports NUMERIC_LIMIT for a non-representable numerator and rejects bad K/D (3.1794ms)
+✔ A-F01 ratio avoids intermediate multiplication overflow and forged zero (1.2726ms)
+✔ lerpCurve clamps endpoints and interpolates linearly (1.2654ms)
+✔ lerpCurve rejects empty, duplicate-x, descending, non-finite input (0.9619ms)
+✔ A-F03 lerpCurve interpolates correctly when the x-span overflows (1.1618ms)
+✔ clamp bounds and validates but never revives a zero prohibition (0.6657ms)
+✔ roundMicro rounds, promotes sub-micro positives to 1, rejects negatives (0.5997ms)
+✔ ceilDiv computes the exact ceiling with a positive divisor (0.5565ms)
+✔ mulNatByMultiplier quantizes once and supports round/floor/ceil beyond 2^53 (0.698ms)
+✔ weightDraw: M04-01 strict-greater selection, U=0, U near 1 (0.7626ms)
+✔ weightDraw: U=1 rejected, zero weights excluded, all-zero -> null (0.4719ms)
+✔ weightDraw: exact cumulative boundary lands on the next item (0.2712ms)
+✔ weightDraw: extremely large finite weights do not overflow (0.3642ms)
+✔ A-F02 weightDraw U=0 selects the first positive-weight item despite subnormal underflow (0.4223ms)
+✔ weightDraw: BY_ID sorting is order-independent; GIVEN honors the supplied order (0.7979ms)
+✔ weightDraw: invalid weights and duplicate ids are rejected (0.6238ms)
+✔ probabilityDraw is strict U<p: p=0 never, p=1 always (0.6726ms)
+✔ fixed fixtures reproduce the real RELEASE packs, manual oracle, and original 24h load (211.0183ms)
+✔ both portable environment cases and the frozen suites pass from raw JSON (110.1798ms)
+✔ malformed reports, duplicate or reordered IDs, and wrong config identity fail (117.4775ms)
+✔ mutating all trajectories identically still fails the manual timeline (24.5563ms)
+✔ malformed slice, mixed runtime labels, and missing target goldens fail (101.6144ms)
+✔ a self-consistent non-linear selection difference still requires review (18.9427ms)
+✔ RNG-01 xoshiro128** from state [1,2,3,4] matches the frozen vector (4.894ms)
+✔ RNG-02 serialize/restore after 1000 draws equals the continuous 2000-draw tail (21.2644ms)
+✔ RNG-03 advancing the environment stream 100 times leaves the wait stream unchanged (2.414ms)
+✔ UTF-8 stream-name derivation matches independent Python goldens (0.6969ms)
+✔ RandomApi.next U53 sequence matches independent Python goldens (0.6413ms)
+✔ U53 formula boundaries: 0 and the maximum representable value (1 - 2^-53) (0.4323ms)
+✔ rootSeed boundaries 0 and 0xffffffff both produce valid draws (0.7311ms)
+✔ an invalid rootSeed is rejected even when the stream already exists (1.276ms)
+✔ each logical sample consumes exactly two next32 calls (0.8801ms)
+✔ environment stream names are the JSON combo array and validate each Id (1.0114ms)
+✔ different valid environment combo keys derive different stream state (0.4757ms)
+✔ algorithm id constant is the frozen value (0.2945ms)
+✔ rejects a wrong algorithm id (5.0961ms)
+✔ rejects a null/array streams container (0.6189ms)
+✔ rejects damaged four-word state: wrong length, non-uint32, all-zero, sparse (1.714ms)
+✔ rejects dangerous dictionary keys among stored streams (0.5513ms)
+✔ rejects empty and dangerous stream parameter names (0.6666ms)
+✔ an inherited stream property is not treated as an existing stream (3.1683ms)
+✔ input state is not mutated and can be deep-frozen (pure function) (0.8575ms)
+✔ output candidate is independent and never shares mutable arrays with input (0.8115ms)
+✔ lazy initialization consumes no other stream (0.9596ms)
+✔ a failed draw does not pollute the input state (1.1403ms)
+✔ roundMicro reproduces the independent quantization reference (4.3886ms)
+✔ actionRateMicro keeps the pre-cap safety gate and error priority (1.2764ms)
+✔ completionTimeMs keeps both null semantics and the safe-integer boundary (0.6486ms)
+✔ zero-length integration at or above the threshold reports the segment start (1.0942ms)
+✔ large Nat work (2^53 / 2^63 / 2^200 neighborhoods) integrates exactly (1.8928ms)
+✔ reference completion candidates and integrations match the archived expectations (5.0628ms)
+✔ rate schedules latch the first completion and stay slice-independent (0.9945ms)
+✔ workFromMs stays the roundMicro wrapper (0.5255ms)
+✔ workFromMs converts action ms to micro-work with the positive->1 rule (5.1262ms)
+✔ actionRateMicro quantizes once and honors the maxRateMicro cap (0.815ms)
+✔ integrateWork completes at the exact millisecond and clamps to required (1.6063ms)
+✔ integrateWork partial interval keeps exact BigInt work and no completion (1.2956ms)
+✔ rate switch: old rate integrates only up to the boundary (M03-04, 700ms) (0.7097ms)
+✔ zero rate never divides and never fabricates a completion time (0.59ms)
+✔ dt=0 is a no-op; already-satisfied work reports completion at the start (0.8517ms)
+✔ zero work threshold is satisfied at the interval start (0.5293ms)
+✔ integrateWork: work beyond 2^53 uses BigInt exactly (0.6391ms)
+✔ integrateWork rejects time reversal, negative rate and illegal Nat (1.0937ms)
+✔ completionTimeMs returns the first integer ms or null when unreachable/unsafe (0.5907ms)
+✔ safe ms helpers reject non-safe values (0.9772ms)
+✔ continuous and sharded integration agree at the same terminal boundary (0.688ms)
+ℹ tests 155
+ℹ suites 0
+ℹ pass 155
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2727.6944
+
+> idle-fishing@0.1.0 typecheck:be002:consumers
+> tsc -p tests/backend/be-002/tsconfig.node-consumer.json && tsc -p tests/backend/be-002/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 smoke:be002:dist
+> node tests/backend/be-002/dist-consumer.mjs
+
+BE-002 dist consumer OK
+EXIT:0
+=== verify:be003 ===
+
+> idle-fishing@0.1.0 verify:be003
+> npm run build:contracts && npm run build:cocos && npm run typecheck && npm run test:be003 && npm run typecheck:be003:consumers && node tests/backend/be-003/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 typecheck
+> tsc -p tsconfig.test.json
+
+tests/backend/be-002/portable/index.ts(18,17): error TS2742: The inferred type of 'runTargetAcceptance' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/projection.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/index.ts(18,17): error TS2742: The inferred type of 'runTargetAcceptance' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/scheduler.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/index.ts(18,17): error TS2742: The inferred type of 'runTargetAcceptance' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/random/xoshiro.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/prepare-fixtures.ts(112,17): error TS2742: The inferred type of 'prepareFixtures' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/projection.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/prepare-fixtures.ts(112,17): error TS2742: The inferred type of 'prepareFixtures' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/scheduler.ts'. This is likely not portable. A type annotation is necessary.
+EXIT:2
+=== verify:be004 ===
+
+> idle-fishing@0.1.0 verify:be004
+> npm run build:contracts && npm run build:cocos && npm run typecheck && npm run test:be004 && npm run typecheck:be004:consumers && node tests/backend/be-004/dist-consumer.mjs && node tests/backend/be-004/build-portable.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 typecheck
+> tsc -p tsconfig.test.json
+
+tests/backend/be-002/portable/index.ts(18,17): error TS2742: The inferred type of 'runTargetAcceptance' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/projection.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/index.ts(18,17): error TS2742: The inferred type of 'runTargetAcceptance' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/scheduler.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/index.ts(18,17): error TS2742: The inferred type of 'runTargetAcceptance' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/random/xoshiro.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/prepare-fixtures.ts(112,17): error TS2742: The inferred type of 'prepareFixtures' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/projection.ts'. This is likely not portable. A type annotation is necessary.
+tests/backend/be-002/portable/prepare-fixtures.ts(112,17): error TS2742: The inferred type of 'prepareFixtures' cannot be named without a reference to '../../../../node_modules/@idle-fishing/game-core/src/environment/scheduler.ts'. This is likely not portable. A type annotation is necessary.
+EXIT:2
+=== verify:be005 ===
+
+> idle-fishing@0.1.0 verify:be005
+> npm run build:contracts && npm run build:cocos && tsc -p tests/backend/be-005/tsconfig.source.json && npm run test:be005 && npm run typecheck:be005:consumers && node tests/backend/be-005/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 test:be005
+> node --test "tests/backend/be-005/**/*.test.ts"
+
+✔ M08-01 RELEASE price uses the current reference, color and actual historical grams (149.7295ms)
+ℹ {"original":"300","current":"180","historicalWeight":225,"historicalPrice":"450"}
+✔ M08-01 zero price multiplier, minimum price, large Nat and single final quantization (59.8716ms)
+✔ M08-01 missing definitions, invalid weights and unsafe price factors fail explicitly (41.9537ms)
+✔ M08-02 reset uses completed Nat count and stops at the cap even for enormous counts (51.903ms)
+ℹ {"paidResets":["0","1","7","100","9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"],"costs":["1000","2000","100000","100000","100000"],"exactBigIntOneReset":"81129638414606681695789005144063"}
+✔ M08-02 controlled zero reset fee terminates while the existing RELEASE gate rejects it (30.19ms)
+ℹ {"contentHash":"315f449e4619fb147cbb75c455490cd2e09956b88790ce2719c67007c69b4daa","release":{"ok":false,"error":{"code":"CONFIG_INVALID","retryable":false,"issues":[{"path":"/config/economy/resetInitialGold","code":"CFG09_RESET","message":"reset initial gold must be positive","severity":"ERROR"}]}},"controlledModelQuote":"0"}
+✔ M08-02 invalid reset multiplier, cap and Nat input are rejected (16.0616ms)
+✔ M08-03 quote respects reserve, available stock capacity and the caller’s effective ad limit (18.6416ms)
+ℹ {"normal":{"quantity":"150","cost":"3000"},"reservedStock":{"quantity":"100","cost":"2000"}}
+✔ M08-03 large inventory and balances are exact and invalid quote input faults (0.9609ms)
+✔ M08-04 only new auto-sale and consumed reference value determine the ad quote (20.3964ms)
+ℹ {"adQuote":{"eligible":"3500","reward":"1000"},"independentLedgerNetGold":"4300"}
+✔ M08-04 no income, reference cost, zero rate, cap boundaries and large Nat are exact (55.352ms)
+✔ M07-01 RELEASE XP uses the reference override; color adds 20 separately (93.3603ms)
+✔ M07-01 XP clamps each bound and uses minimum 1 with zero configured base (104.5755ms)
+✔ M07-01 large XP is precise and invalid or overflowing inputs throw typed faults (19.8964ms)
+✔ M07-02 failure XP uses the actual first terminal node, independent of elapsed time and overrun (20.8627ms)
+✔ M07-02 failure XP is floored, supports large base experience and respects the exact cap (56.3704ms)
+✔ M07-02 zero-progress and all non-fish outcomes return no fish reward (18.6748ms)
+✔ M07-02 missing terminal facts, mismatched failure and impossible progress are rejected (25.0075ms)
+✔ M07-03 ordinary record XP follows the carried baseline through consecutive record updates (19.9804ms)
+ℹ {"ordinaryRecordChain":[[10000,"0",10000],[10001,"0",10000],[10099,"0",10000],[10100,"19",10100],[10101,"0",10100],[10201,"19",10201]]}
+✔ M07-03 record flags, ties and missing or mismatched history do not produce incorrect rewards (35.9834ms)
+✔ M07-04 first rewards use stable keys, deduplicate against claims and ignore normal color (37.8002ms)
+ℹ {"firstRewards":{"total":"261","parts":{"normal":"200","color":"20","firstSpecies":"11","firstRegion":"13","firstColor":"17"},"newClaimKeys":["[\"firstSpecies\",\"species.carp\"]","[\"firstRegion\",\"region.pond\",\"species.carp\"]","[\"firstColor\",\"species.carp\",\"gold\"]"],"recordBaselineG":100}}
+✔ M07-04 RECORD fills configured milestones in ascending order and respects persisted histories (32.431ms)
+ℹ {"milestones":{"total":"1250","parts":{"normal":"500","color":"50","milestoneLARGE":"50","milestoneGIANT":"150","milestoneRECORD":"500"},"newClaimKeys":["[\"milestone\",\"species.carp\",\"LARGE\"]","[\"milestone\",\"species.carp\",\"GIANT\"]","[\"milestone\",\"species.carp\",\"RECORD\"]"],"recordBaselineG":10000},"partial":{"total":"786","parts":{"normal":"260","color":"26","milestoneLARGE":"0","milestoneRECORD":"500"},"newClaimKeys":["[\"milestone\",\"species.carp\",\"LARGE\"]","[\"milestone\",\"species.carp\",\"RECORD\"]"],"recordBaselineG":169}}
+✔ M07-05 growth retains overflow XP, awards exact points and leaves allocated stats alone (11.7772ms)
+✔ M07-05 exact transaction limit passes, additional level is atomic, and zero grant normalizes (53.037ms)
+ℹ {"exact":{"level":"3","xpInLevel":"299","totalXp":"599","unspent":"18014398509481986","totalPointsGranted":"18014398509481986","levels":"2"},"beyondLimit":"NUMERIC_LIMIT","normalized":{"level":"3","xpInLevel":"40","totalXp":"340","unspent":"18014398509481986","totalPointsGranted":"18014398509481986","levels":"2"}}
+✔ M07-05 invalid Nat or level and nonfinite continuous work fail without artificial player caps (63.2607ms)
+✔ IF-005 full CoreApi model chain uses RELEASE, real RNG, locked terminal plans and current economy (238.4013ms)
+ℹ [{"which":"success","configHash":"431d0dabc13df19a814282de01abceae77525db57bcc1184304da5ed33c6ea70","pricingHash":"e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511","seed":89,"admission":{"allowed":true,"reasons":[],"requiredLineM":5,"effectiveLineM":5},"castWork":"1213333333","wait":{"demand":"628820502","rate":"1000000","waitStarts":1700000001214,"waitEnd":1700000001843,"biteAt":1700000001843},"distribution":{"empty":false,"activity":1,"candidates":[{"populationId":"population.pond.carp","speciesId":"species.carp","weight":0.9545454545454545,"probability":1,"grades":[{"grade":"TINY","weight":1.0909090909090908},{"grade":"SMALL","weight":1.0909090909090908},{"grade":"NORMAL","weight":1.0909090909090908},{"grade":"LARGE","weight":1.0909090909090908},{"grade":"GIANT","weight":1.0909090909090908},{"grade":"RECORD","weight":1.0909090909090908}],"colors":[{"id":"gold","probability":0.1},{"id":"normal","probability":0.9}]}]},"fish":{"id":"fixture.joint-fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"gold","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"physiology":{"sustainN":33.8,"burstExtraN":8.45,"hookDifficulty":0.41946308724832215,"errorDifficulty":0.41946308724832215},"plan":{"baseWork":"5500000000","extraWork":"15041524930","totalWork":"20541524930","physicalPass":true,"successProbability":1,"nodes":[{"id":"sustain","kind":"SUSTAIN","work":"10270762465","loadN":33.8},{"id":"burst","kind":"BURST","work":"16433219944","loadN":38.025},{"id":"complete","kind":"COMPLETE","work":"20541524930"}],"cursor":0},"facts":{"id":"fixture.attempt","seq":"1","cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"phase":"SETTLING","activeElapsedMs":22385,"work":{"done":"20541524930","required":"20541524930","activeMs":20542,"emptyMs":0},"baitDebitKey":"fixture.debit","fish":{"id":"fixture.joint-fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"gold","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"fight":{"baseWork":"5500000000","extraWork":"15041524930","totalWork":"20541524930","physicalPass":true,"successProbability":1,"nodes":[{"id":"sustain","kind":"SUSTAIN","work":"10270762465","loadN":33.8},{"id":"burst","kind":"BURST","work":"16433219944","loadN":38.025},{"id":"complete","kind":"COMPLETE","work":"20541524930"}],"cursor":3},"outcome":"SUCCESS","settled":false},"prepare":"2333333333","normalXp":"260","xp":{"total":"327","parts":{"normal":"260","color":"26","firstSpecies":"11","firstRegion":"13","firstColor":"17"},"newClaimKeys":["[\"firstSpecies\",\"species.carp\"]","[\"firstRegion\",\"region.pond\",\"species.carp\"]","[\"firstColor\",\"species.carp\",\"gold\"]"],"recordBaselineG":169},"growth":{"level":"3","xpInLevel":"117","totalXp":"417","unspent":"10000009","totalPointsGranted":"10000009","levels":"2"},"price":"468","reset":"1000","replenish":{"quantity":"150","cost":"3000"},"offline":{"eligible":"3500","reward":"1000"},"trace":[{"stream":"wait","u":0.1351536529939541,"words":[4274693434,3537967658,903955578,3801795740]},{"stream":"species","u":0.4306690234745719,"words":[4183435010,2961065740,3640557868,2204026691]},{"stream":"individual","u":0.868477293244946,"words":[3330277023,1627925356,2169110168,2541523903]},{"stream":"individual","u":0.21803295958135516,"words":[3019109012,1096135968,457001035,3316040735]},{"stream":"individual","u":0.03288752681418394,"words":[1158836339,3711923851,45844340,2543764368]},{"stream":"capture","u":0.04594617171097215,"words":[2295756258,896190675,707152128,3095566778]},{"stream":"capture","u":0.8853537821694685,"words":[3492781269,3854912088,1203231849,2378364584]},{"stream":"capture","u":0.8399771539685665,"words":[4153584001,3615087229,523311257,3561824893]},{"stream":"capture","u":0.2097776807623155,"words":[1824275197,3496702460,1533530265,3546014912]},{"stream":"capture","u":0.4434303195936159,"words":[211145792,1761879613,4018376101,3420195608]}],"finalRng":{"algorithm":"XOSHIRO128SS_V1","streams":{"wait":[4274693434,3537967658,903955578,3801795740],"species":[4183435010,2961065740,3640557868,2204026691],"individual":[1158836339,3711923851,45844340,2543764368],"capture":[211145792,1761879613,4018376101,3420195608]}}},{"which":"feasibleFailure","configHash":"41c0f8a995d0a44816370c6444c98aaae0b5e8153f4db0d715e8bc671e429bc7","pricingHash":"e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511","seed":89,"admission":{"allowed":true,"reasons":[],"requiredLineM":5,"effectiveLineM":5},"castWork":"1213333333","wait":{"demand":"628820502","rate":"1000000","waitStarts":1700000001214,"waitEnd":1700000001843,"biteAt":1700000001843},"distribution":{"empty":false,"activity":1,"candidates":[{"populationId":"population.pond.carp","speciesId":"species.carp","weight":0.9545454545454545,"probability":1,"grades":[{"grade":"TINY","weight":1.0909090909090908},{"grade":"SMALL","weight":1.0909090909090908},{"grade":"NORMAL","weight":1.0909090909090908},{"grade":"LARGE","weight":1.0909090909090908},{"grade":"GIANT","weight":1.0909090909090908},{"grade":"RECORD","weight":1.0909090909090908}],"colors":[{"id":"gold","probability":0.1},{"id":"normal","probability":0.9}]}]},"fish":{"id":"fixture.joint-fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"gold","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"physiology":{"sustainN":33.8,"burstExtraN":8.45,"hookDifficulty":0.41946308724832215,"errorDifficulty":0.41946308724832215},"plan":{"baseWork":"5500000000","extraWork":"15041524930","totalWork":"20541524930","physicalPass":true,"successProbability":0.9228310502283105,"nodes":[{"id":"strength","kind":"STRENGTH","work":"4108304986","failure":"STRENGTH"},{"id":"sustain","kind":"SUSTAIN","work":"10270762465","loadN":33.8},{"id":"burst","kind":"BURST","work":"16433219944","loadN":38.025},{"id":"complete","kind":"COMPLETE","work":"20541524930"}],"cursor":0},"facts":{"id":"fixture.attempt","seq":"1","cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"phase":"SETTLING","activeElapsedMs":5952,"work":{"done":"4108304986","required":"20541524930","activeMs":4109,"emptyMs":0},"baitDebitKey":"fixture.debit","fish":{"id":"fixture.joint-fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"gold","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"fight":{"baseWork":"5500000000","extraWork":"15041524930","totalWork":"20541524930","physicalPass":true,"successProbability":0.9228310502283105,"nodes":[{"id":"strength","kind":"STRENGTH","work":"4108304986","failure":"STRENGTH"},{"id":"sustain","kind":"SUSTAIN","work":"10270762465","loadN":33.8},{"id":"burst","kind":"BURST","work":"16433219944","loadN":38.025},{"id":"complete","kind":"COMPLETE","work":"20541524930"}],"cursor":1},"outcome":"FAILURE","settled":false,"failure":"STRENGTH"},"prepare":"2333333333","normalXp":"260","xp":{"total":"9","parts":{"failure":"9"},"newClaimKeys":[]},"growth":{"level":"1","xpInLevel":"99","totalXp":"99","unspent":"9999999","totalPointsGranted":"9999999","levels":"0"},"price":"468","reset":"1000","replenish":{"quantity":"150","cost":"3000"},"offline":{"eligible":"3500","reward":"1000"},"trace":[{"stream":"wait","u":0.1351536529939541,"words":[4274693434,3537967658,903955578,3801795740]},{"stream":"species","u":0.4306690234745719,"words":[4183435010,2961065740,3640557868,2204026691]},{"stream":"individual","u":0.868477293244946,"words":[3330277023,1627925356,2169110168,2541523903]},{"stream":"individual","u":0.21803295958135516,"words":[3019109012,1096135968,457001035,3316040735]},{"stream":"individual","u":0.03288752681418394,"words":[1158836339,3711923851,45844340,2543764368]},{"stream":"capture","u":0.04594617171097215,"words":[2295756258,896190675,707152128,3095566778]},{"stream":"capture","u":0.8853537821694685,"words":[3492781269,3854912088,1203231849,2378364584]},{"stream":"capture","u":0.8399771539685665,"words":[4153584001,3615087229,523311257,3561824893]},{"stream":"capture","u":0.2097776807623155,"words":[1824275197,3496702460,1533530265,3546014912]},{"stream":"capture","u":0.4434303195936159,"words":[211145792,1761879613,4018376101,3420195608]}],"finalRng":{"algorithm":"XOSHIRO128SS_V1","streams":{"wait":[4274693434,3537967658,903955578,3801795740],"species":[4183435010,2961065740,3640557868,2204026691],"individual":[1158836339,3711923851,45844340,2543764368],"capture":[211145792,1761879613,4018376101,3420195608]}}},{"which":"physicalFailure","configHash":"566d848f02d1f248624dd27f2bdf02d51fb6597ca02fba7437ba03449c174edf","pricingHash":"e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511","seed":89,"admission":{"allowed":true,"reasons":[],"requiredLineM":5,"effectiveLineM":5},"castWork":"1213333333","wait":{"demand":"628820502","rate":"1000000","waitStarts":1700000001214,"waitEnd":1700000001843,"biteAt":1700000001843},"distribution":{"empty":false,"activity":1,"candidates":[{"populationId":"population.pond.carp","speciesId":"species.carp","weight":0.9545454545454545,"probability":1,"grades":[{"grade":"TINY","weight":1.0909090909090908},{"grade":"SMALL","weight":1.0909090909090908},{"grade":"NORMAL","weight":1.0909090909090908},{"grade":"LARGE","weight":1.0909090909090908},{"grade":"GIANT","weight":1.0909090909090908},{"grade":"RECORD","weight":1.0909090909090908}],"colors":[{"id":"gold","probability":0.1},{"id":"normal","probability":0.9}]}]},"fish":{"id":"fixture.joint-fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"gold","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"physiology":{"sustainN":33.8,"burstExtraN":8.45,"hookDifficulty":0.41946308724832215,"errorDifficulty":0.41946308724832215},"plan":{"baseWork":"5500000000","extraWork":"15041524930","totalWork":"20541524930","physicalPass":false,"successProbability":0,"nodes":[{"id":"strength","kind":"STRENGTH","work":"4108304986","failure":"STRENGTH"},{"id":"sustain","kind":"SUSTAIN","work":"10270762465","failure":"LINE_PHYSICAL","loadN":33.8},{"id":"burst","kind":"BURST","work":"16433219944","failure":"LINE_PHYSICAL","loadN":38.025},{"id":"complete","kind":"COMPLETE","work":"20541524930"}],"cursor":0},"facts":{"id":"fixture.attempt","seq":"1","cast":{"selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"stats":{"strength":"20","skill":"20","agility":"20","perception":"20","luck":"10"},"level":"1","version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"requiredLineM":5,"baitReferenceGold":"0","startedAt":1700000000000},"phase":"SETTLING","activeElapsedMs":5952,"work":{"done":"4108304986","required":"20541524930","activeMs":4109,"emptyMs":0},"baitDebitKey":"fixture.debit","fish":{"id":"fixture.joint-fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"gold","biteAt":1700000001843,"environment":{"regionId":"region.pond","gameMs":22116,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"fight":{"baseWork":"5500000000","extraWork":"15041524930","totalWork":"20541524930","physicalPass":false,"successProbability":0,"nodes":[{"id":"strength","kind":"STRENGTH","work":"4108304986","failure":"STRENGTH"},{"id":"sustain","kind":"SUSTAIN","work":"10270762465","failure":"LINE_PHYSICAL","loadN":33.8},{"id":"burst","kind":"BURST","work":"16433219944","failure":"LINE_PHYSICAL","loadN":38.025},{"id":"complete","kind":"COMPLETE","work":"20541524930"}],"cursor":1},"outcome":"FAILURE","settled":false,"failure":"STRENGTH"},"prepare":"2333333333","normalXp":"260","xp":{"total":"0","parts":{"failure":"0"},"newClaimKeys":[]},"growth":{"level":"1","xpInLevel":"90","totalXp":"90","unspent":"9999999","totalPointsGranted":"9999999","levels":"0"},"price":"468","reset":"1000","replenish":{"quantity":"150","cost":"3000"},"offline":{"eligible":"3500","reward":"1000"},"trace":[{"stream":"wait","u":0.1351536529939541,"words":[4274693434,3537967658,903955578,3801795740]},{"stream":"species","u":0.4306690234745719,"words":[4183435010,2961065740,3640557868,2204026691]},{"stream":"individual","u":0.868477293244946,"words":[3330277023,1627925356,2169110168,2541523903]},{"stream":"individual","u":0.21803295958135516,"words":[3019109012,1096135968,457001035,3316040735]},{"stream":"individual","u":0.03288752681418394,"words":[1158836339,3711923851,45844340,2543764368]},{"stream":"capture","u":0.04594617171097215,"words":[2295756258,896190675,707152128,3095566778]},{"stream":"capture","u":0.8853537821694685,"words":[3492781269,3854912088,1203231849,2378364584]},{"stream":"capture","u":0.8399771539685665,"words":[4153584001,3615087229,523311257,3561824893]},{"stream":"capture","u":0.2097776807623155,"words":[1824275197,3496702460,1533530265,3546014912]},{"stream":"capture","u":0.4434303195936159,"words":[211145792,1761879613,4018376101,3420195608]}],"finalRng":{"algorithm":"XOSHIRO128SS_V1","streams":{"wait":[4274693434,3537967658,903955578,3801795740],"species":[4183435010,2961065740,3640557868,2204026691],"individual":[1158836339,3711923851,45844340,2543764368],"capture":[211145792,1761879613,4018376101,3420195608]}}}]
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1459.8675
+
+> idle-fishing@0.1.0 typecheck:be005:consumers
+> tsc -p tests/backend/be-005/tsconfig.node-consumer.json && tsc -p tests/backend/be-005/tsconfig.cocos-consumer.json
+
+{
+  "node": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "methods": [
+    "effectiveStats",
+    "admission",
+    "castWork",
+    "waitDemand",
+    "waitRate",
+    "prepareWork",
+    "distribution",
+    "individual",
+    "combat",
+    "capture",
+    "xpNormal",
+    "xpSettlement",
+    "grantXp",
+    "salePrice",
+    "resetCost",
+    "replenishQuote",
+    "offlineGold"
+  ],
+  "cases": [
+    {
+      "which": "success",
+      "configHash": "431d0dabc13df19a814282de01abceae77525db57bcc1184304da5ed33c6ea70",
+      "pricingHash": "e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511",
+      "seed": 89,
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5,
+        "effectiveLineM": 5
+      },
+      "castWork": "1213333333",
+      "wait": {
+        "demand": "628820502",
+        "rate": "1000000",
+        "waitStarts": 1700000001214,
+        "waitEnd": 1700000001843,
+        "biteAt": 1700000001843
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 1,
+        "candidates": [
+          {
+            "populationId": "population.pond.carp",
+            "speciesId": "species.carp",
+            "weight": 0.9545454545454545,
+            "probability": 1,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "SMALL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "LARGE",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "GIANT",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "RECORD",
+                "weight": 1.0909090909090908
+              }
+            ],
+            "colors": [
+              {
+                "id": "gold",
+                "probability": 0.1
+              },
+              {
+                "id": "normal",
+                "probability": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      "fish": {
+        "id": "fixture.joint-fish",
+        "speciesId": "species.carp",
+        "populationId": "population.pond.carp",
+        "weightG": 169,
+        "grade": "RECORD",
+        "colorId": "gold",
+        "biteAt": 1700000001843,
+        "environment": {
+          "regionId": "region.pond",
+          "gameMs": 22116,
+          "dayPhaseId": "phase.day",
+          "weatherId": "clear",
+          "activeEvents": []
+        }
+      },
+      "physiology": {
+        "sustainN": 33.8,
+        "burstExtraN": 8.45,
+        "hookDifficulty": 0.41946308724832215,
+        "errorDifficulty": 0.41946308724832215
+      },
+      "plan": {
+        "baseWork": "5500000000",
+        "extraWork": "15041524930",
+        "totalWork": "20541524930",
+        "physicalPass": true,
+        "successProbability": 1,
+        "nodes": [
+          {
+            "id": "sustain",
+            "kind": "SUSTAIN",
+            "work": "10270762465",
+            "loadN": 33.8
+          },
+          {
+            "id": "burst",
+            "kind": "BURST",
+            "work": "16433219944",
+            "loadN": 38.025
+          },
+          {
+            "id": "complete",
+            "kind": "COMPLETE",
+            "work": "20541524930"
+          }
+        ],
+        "cursor": 0
+      },
+      "facts": {
+        "id": "fixture.attempt",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "20",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1700000000000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 22385,
+        "work": {
+          "done": "20541524930",
+          "required": "20541524930",
+          "activeMs": 20542,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "fixture.debit",
+        "fish": {
+          "id": "fixture.joint-fish",
+          "speciesId": "species.carp",
+          "populationId": "population.pond.carp",
+          "weightG": 169,
+          "grade": "RECORD",
+          "colorId": "gold",
+          "biteAt": 1700000001843,
+          "environment": {
+            "regionId": "region.pond",
+            "gameMs": 22116,
+            "dayPhaseId": "phase.day",
+            "weatherId": "clear",
+            "activeEvents": []
+          }
+        },
+        "fight": {
+          "baseWork": "5500000000",
+          "extraWork": "15041524930",
+          "totalWork": "20541524930",
+          "physicalPass": true,
+          "successProbability": 1,
+          "nodes": [
+            {
+              "id": "sustain",
+              "kind": "SUSTAIN",
+              "work": "10270762465",
+              "loadN": 33.8
+            },
+            {
+              "id": "burst",
+              "kind": "BURST",
+              "work": "16433219944",
+              "loadN": 38.025
+            },
+            {
+              "id": "complete",
+              "kind": "COMPLETE",
+              "work": "20541524930"
+            }
+          ],
+          "cursor": 3
+        },
+        "outcome": "SUCCESS",
+        "settled": false
+      },
+      "prepare": "2333333333",
+      "normalXp": "260",
+      "xp": {
+        "total": "327",
+        "parts": {
+          "normal": "260",
+          "color": "26",
+          "firstSpecies": "11",
+          "firstRegion": "13",
+          "firstColor": "17"
+        },
+        "newClaimKeys": [
+          "[\"firstSpecies\",\"species.carp\"]",
+          "[\"firstRegion\",\"region.pond\",\"species.carp\"]",
+          "[\"firstColor\",\"species.carp\",\"gold\"]"
+        ],
+        "recordBaselineG": 169
+      },
+      "growth": {
+        "level": "3",
+        "xpInLevel": "117",
+        "totalXp": "417",
+        "unspent": "10000009",
+        "totalPointsGranted": "10000009",
+        "levels": "2"
+      },
+      "price": "468",
+      "reset": "1000",
+      "replenish": {
+        "quantity": "150",
+        "cost": "3000"
+      },
+      "offline": {
+        "eligible": "3500",
+        "reward": "1000"
+      },
+      "trace": [
+        {
+          "stream": "wait",
+          "u": 0.1351536529939541,
+          "words": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ]
+        },
+        {
+          "stream": "species",
+          "u": 0.4306690234745719,
+          "words": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.868477293244946,
+          "words": [
+            3330277023,
+            1627925356,
+            2169110168,
+            2541523903
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.21803295958135516,
+          "words": [
+            3019109012,
+            1096135968,
+            457001035,
+            3316040735
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.03288752681418394,
+          "words": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.04594617171097215,
+          "words": [
+            2295756258,
+            896190675,
+            707152128,
+            3095566778
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8853537821694685,
+          "words": [
+            3492781269,
+            3854912088,
+            1203231849,
+            2378364584
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8399771539685665,
+          "words": [
+            4153584001,
+            3615087229,
+            523311257,
+            3561824893
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.2097776807623155,
+          "words": [
+            1824275197,
+            3496702460,
+            1533530265,
+            3546014912
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.4434303195936159,
+          "words": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      ],
+      "finalRng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      }
+    },
+    {
+      "which": "feasibleFailure",
+      "configHash": "41c0f8a995d0a44816370c6444c98aaae0b5e8153f4db0d715e8bc671e429bc7",
+      "pricingHash": "e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511",
+      "seed": 89,
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5,
+        "effectiveLineM": 5
+      },
+      "castWork": "1213333333",
+      "wait": {
+        "demand": "628820502",
+        "rate": "1000000",
+        "waitStarts": 1700000001214,
+        "waitEnd": 1700000001843,
+        "biteAt": 1700000001843
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 1,
+        "candidates": [
+          {
+            "populationId": "population.pond.carp",
+            "speciesId": "species.carp",
+            "weight": 0.9545454545454545,
+            "probability": 1,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "SMALL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "LARGE",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "GIANT",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "RECORD",
+                "weight": 1.0909090909090908
+              }
+            ],
+            "colors": [
+              {
+                "id": "gold",
+                "probability": 0.1
+              },
+              {
+                "id": "normal",
+                "probability": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      "fish": {
+        "id": "fixture.joint-fish",
+        "speciesId": "species.carp",
+        "populationId": "population.pond.carp",
+        "weightG": 169,
+        "grade": "RECORD",
+        "colorId": "gold",
+        "biteAt": 1700000001843,
+        "environment": {
+          "regionId": "region.pond",
+          "gameMs": 22116,
+          "dayPhaseId": "phase.day",
+          "weatherId": "clear",
+          "activeEvents": []
+        }
+      },
+      "physiology": {
+        "sustainN": 33.8,
+        "burstExtraN": 8.45,
+        "hookDifficulty": 0.41946308724832215,
+        "errorDifficulty": 0.41946308724832215
+      },
+      "plan": {
+        "baseWork": "5500000000",
+        "extraWork": "15041524930",
+        "totalWork": "20541524930",
+        "physicalPass": true,
+        "successProbability": 0.9228310502283105,
+        "nodes": [
+          {
+            "id": "strength",
+            "kind": "STRENGTH",
+            "work": "4108304986",
+            "failure": "STRENGTH"
+          },
+          {
+            "id": "sustain",
+            "kind": "SUSTAIN",
+            "work": "10270762465",
+            "loadN": 33.8
+          },
+          {
+            "id": "burst",
+            "kind": "BURST",
+            "work": "16433219944",
+            "loadN": 38.025
+          },
+          {
+            "id": "complete",
+            "kind": "COMPLETE",
+            "work": "20541524930"
+          }
+        ],
+        "cursor": 0
+      },
+      "facts": {
+        "id": "fixture.attempt",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "20",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1700000000000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 5952,
+        "work": {
+          "done": "4108304986",
+          "required": "20541524930",
+          "activeMs": 4109,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "fixture.debit",
+        "fish": {
+          "id": "fixture.joint-fish",
+          "speciesId": "species.carp",
+          "populationId": "population.pond.carp",
+          "weightG": 169,
+          "grade": "RECORD",
+          "colorId": "gold",
+          "biteAt": 1700000001843,
+          "environment": {
+            "regionId": "region.pond",
+            "gameMs": 22116,
+            "dayPhaseId": "phase.day",
+            "weatherId": "clear",
+            "activeEvents": []
+          }
+        },
+        "fight": {
+          "baseWork": "5500000000",
+          "extraWork": "15041524930",
+          "totalWork": "20541524930",
+          "physicalPass": true,
+          "successProbability": 0.9228310502283105,
+          "nodes": [
+            {
+              "id": "strength",
+              "kind": "STRENGTH",
+              "work": "4108304986",
+              "failure": "STRENGTH"
+            },
+            {
+              "id": "sustain",
+              "kind": "SUSTAIN",
+              "work": "10270762465",
+              "loadN": 33.8
+            },
+            {
+              "id": "burst",
+              "kind": "BURST",
+              "work": "16433219944",
+              "loadN": 38.025
+            },
+            {
+              "id": "complete",
+              "kind": "COMPLETE",
+              "work": "20541524930"
+            }
+          ],
+          "cursor": 1
+        },
+        "outcome": "FAILURE",
+        "settled": false,
+        "failure": "STRENGTH"
+      },
+      "prepare": "2333333333",
+      "normalXp": "260",
+      "xp": {
+        "total": "9",
+        "parts": {
+          "failure": "9"
+        },
+        "newClaimKeys": []
+      },
+      "growth": {
+        "level": "1",
+        "xpInLevel": "99",
+        "totalXp": "99",
+        "unspent": "9999999",
+        "totalPointsGranted": "9999999",
+        "levels": "0"
+      },
+      "price": "468",
+      "reset": "1000",
+      "replenish": {
+        "quantity": "150",
+        "cost": "3000"
+      },
+      "offline": {
+        "eligible": "3500",
+        "reward": "1000"
+      },
+      "trace": [
+        {
+          "stream": "wait",
+          "u": 0.1351536529939541,
+          "words": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ]
+        },
+        {
+          "stream": "species",
+          "u": 0.4306690234745719,
+          "words": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.868477293244946,
+          "words": [
+            3330277023,
+            1627925356,
+            2169110168,
+            2541523903
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.21803295958135516,
+          "words": [
+            3019109012,
+            1096135968,
+            457001035,
+            3316040735
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.03288752681418394,
+          "words": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.04594617171097215,
+          "words": [
+            2295756258,
+            896190675,
+            707152128,
+            3095566778
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8853537821694685,
+          "words": [
+            3492781269,
+            3854912088,
+            1203231849,
+            2378364584
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8399771539685665,
+          "words": [
+            4153584001,
+            3615087229,
+            523311257,
+            3561824893
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.2097776807623155,
+          "words": [
+            1824275197,
+            3496702460,
+            1533530265,
+            3546014912
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.4434303195936159,
+          "words": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      ],
+      "finalRng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      }
+    },
+    {
+      "which": "physicalFailure",
+      "configHash": "566d848f02d1f248624dd27f2bdf02d51fb6597ca02fba7437ba03449c174edf",
+      "pricingHash": "e05986cdca9b9965d4f371c718729026d358e711d42ff6d86bd5b1f3aac71511",
+      "seed": 89,
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5,
+        "effectiveLineM": 5
+      },
+      "castWork": "1213333333",
+      "wait": {
+        "demand": "628820502",
+        "rate": "1000000",
+        "waitStarts": 1700000001214,
+        "waitEnd": 1700000001843,
+        "biteAt": 1700000001843
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 1,
+        "candidates": [
+          {
+            "populationId": "population.pond.carp",
+            "speciesId": "species.carp",
+            "weight": 0.9545454545454545,
+            "probability": 1,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "SMALL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "LARGE",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "GIANT",
+                "weight": 1.0909090909090908
+              },
+              {
+                "grade": "RECORD",
+                "weight": 1.0909090909090908
+              }
+            ],
+            "colors": [
+              {
+                "id": "gold",
+                "probability": 0.1
+              },
+              {
+                "id": "normal",
+                "probability": 0.9
+              }
+            ]
+          }
+        ]
+      },
+      "fish": {
+        "id": "fixture.joint-fish",
+        "speciesId": "species.carp",
+        "populationId": "population.pond.carp",
+        "weightG": 169,
+        "grade": "RECORD",
+        "colorId": "gold",
+        "biteAt": 1700000001843,
+        "environment": {
+          "regionId": "region.pond",
+          "gameMs": 22116,
+          "dayPhaseId": "phase.day",
+          "weatherId": "clear",
+          "activeEvents": []
+        }
+      },
+      "physiology": {
+        "sustainN": 33.8,
+        "burstExtraN": 8.45,
+        "hookDifficulty": 0.41946308724832215,
+        "errorDifficulty": 0.41946308724832215
+      },
+      "plan": {
+        "baseWork": "5500000000",
+        "extraWork": "15041524930",
+        "totalWork": "20541524930",
+        "physicalPass": false,
+        "successProbability": 0,
+        "nodes": [
+          {
+            "id": "strength",
+            "kind": "STRENGTH",
+            "work": "4108304986",
+            "failure": "STRENGTH"
+          },
+          {
+            "id": "sustain",
+            "kind": "SUSTAIN",
+            "work": "10270762465",
+            "failure": "LINE_PHYSICAL",
+            "loadN": 33.8
+          },
+          {
+            "id": "burst",
+            "kind": "BURST",
+            "work": "16433219944",
+            "failure": "LINE_PHYSICAL",
+            "loadN": 38.025
+          },
+          {
+            "id": "complete",
+            "kind": "COMPLETE",
+            "work": "20541524930"
+          }
+        ],
+        "cursor": 0
+      },
+      "facts": {
+        "id": "fixture.attempt",
+        "seq": "1",
+        "cast": {
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "stats": {
+            "strength": "20",
+            "skill": "20",
+            "agility": "20",
+            "perception": "20",
+            "luck": "10"
+          },
+          "level": "1",
+          "version": {
+            "schemaVersion": 1,
+            "configVersion": "cfg.v0.3.0",
+            "engineVersion": "engine.v0.3"
+          },
+          "requiredLineM": 5,
+          "baitReferenceGold": "0",
+          "startedAt": 1700000000000
+        },
+        "phase": "SETTLING",
+        "activeElapsedMs": 5952,
+        "work": {
+          "done": "4108304986",
+          "required": "20541524930",
+          "activeMs": 4109,
+          "emptyMs": 0
+        },
+        "baitDebitKey": "fixture.debit",
+        "fish": {
+          "id": "fixture.joint-fish",
+          "speciesId": "species.carp",
+          "populationId": "population.pond.carp",
+          "weightG": 169,
+          "grade": "RECORD",
+          "colorId": "gold",
+          "biteAt": 1700000001843,
+          "environment": {
+            "regionId": "region.pond",
+            "gameMs": 22116,
+            "dayPhaseId": "phase.day",
+            "weatherId": "clear",
+            "activeEvents": []
+          }
+        },
+        "fight": {
+          "baseWork": "5500000000",
+          "extraWork": "15041524930",
+          "totalWork": "20541524930",
+          "physicalPass": false,
+          "successProbability": 0,
+          "nodes": [
+            {
+              "id": "strength",
+              "kind": "STRENGTH",
+              "work": "4108304986",
+              "failure": "STRENGTH"
+            },
+            {
+              "id": "sustain",
+              "kind": "SUSTAIN",
+              "work": "10270762465",
+              "failure": "LINE_PHYSICAL",
+              "loadN": 33.8
+            },
+            {
+              "id": "burst",
+              "kind": "BURST",
+              "work": "16433219944",
+              "failure": "LINE_PHYSICAL",
+              "loadN": 38.025
+            },
+            {
+              "id": "complete",
+              "kind": "COMPLETE",
+              "work": "20541524930"
+            }
+          ],
+          "cursor": 1
+        },
+        "outcome": "FAILURE",
+        "settled": false,
+        "failure": "STRENGTH"
+      },
+      "prepare": "2333333333",
+      "normalXp": "260",
+      "xp": {
+        "total": "0",
+        "parts": {
+          "failure": "0"
+        },
+        "newClaimKeys": []
+      },
+      "growth": {
+        "level": "1",
+        "xpInLevel": "90",
+        "totalXp": "90",
+        "unspent": "9999999",
+        "totalPointsGranted": "9999999",
+        "levels": "0"
+      },
+      "price": "468",
+      "reset": "1000",
+      "replenish": {
+        "quantity": "150",
+        "cost": "3000"
+      },
+      "offline": {
+        "eligible": "3500",
+        "reward": "1000"
+      },
+      "trace": [
+        {
+          "stream": "wait",
+          "u": 0.1351536529939541,
+          "words": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ]
+        },
+        {
+          "stream": "species",
+          "u": 0.4306690234745719,
+          "words": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.868477293244946,
+          "words": [
+            3330277023,
+            1627925356,
+            2169110168,
+            2541523903
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.21803295958135516,
+          "words": [
+            3019109012,
+            1096135968,
+            457001035,
+            3316040735
+          ]
+        },
+        {
+          "stream": "individual",
+          "u": 0.03288752681418394,
+          "words": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.04594617171097215,
+          "words": [
+            2295756258,
+            896190675,
+            707152128,
+            3095566778
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8853537821694685,
+          "words": [
+            3492781269,
+            3854912088,
+            1203231849,
+            2378364584
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.8399771539685665,
+          "words": [
+            4153584001,
+            3615087229,
+            523311257,
+            3561824893
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.2097776807623155,
+          "words": [
+            1824275197,
+            3496702460,
+            1533530265,
+            3546014912
+          ]
+        },
+        {
+          "stream": "capture",
+          "u": 0.4434303195936159,
+          "words": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      ],
+      "finalRng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "wait": [
+            4274693434,
+            3537967658,
+            903955578,
+            3801795740
+          ],
+          "species": [
+            4183435010,
+            2961065740,
+            3640557868,
+            2204026691
+          ],
+          "individual": [
+            1158836339,
+            3711923851,
+            45844340,
+            2543764368
+          ],
+          "capture": [
+            211145792,
+            1761879613,
+            4018376101,
+            3420195608
+          ]
+        }
+      }
+    }
+  ]
+}
+EXIT:0

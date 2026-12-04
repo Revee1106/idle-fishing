@@ -5,7 +5,9 @@ import type {
 import { CoreFault, numericLimit } from '../faults.ts';
 import { lerpCurve } from '../math/numeric.ts';
 import { natFromBigInt, natToBigInt } from '../math/nat.ts';
-import { evaluateSettlementCondition, conditionNeedsFish, conditionAuthorizesOutcome } from '../models/conditions.ts';
+import {
+  evaluatePersistentOnlyCondition, evaluateSettlementCondition, conditionNeedsFish, conditionAuthorizesOutcome,
+} from '../models/conditions.ts';
 import { luckMultiplier } from '../models/distribution-math.ts';
 import { coreModels } from '../models/index.ts';
 import { configFault, own, positive, proportion, requiredDef } from '../models/invariants.ts';
@@ -21,13 +23,18 @@ export interface RewardContext {
   readonly snapshot: Readonly<GameState>;
   readonly config: ConfigSnapshot;
   readonly current: ConfigSnapshot;
-  readonly cast: CastSnapshot;
-  readonly environment: EnvironmentSnapshot;
-  readonly outcome: Outcome;
+  /** Settlement facts. A command transaction (persistentOnly) has none of these. */
+  readonly cast?: CastSnapshot;
+  readonly environment?: EnvironmentSnapshot;
+  readonly outcome?: Outcome;
   readonly caughtFish?: PlannedFish;
   readonly archiveId?: Id;
   readonly trace?: DomainEventTrace[];
-  readonly attemptId: Id;
+  readonly attemptId?: Id;
+  /** Non-capture command operation label, used when no attempt exists. */
+  readonly operationId?: Id;
+  /** Evaluate only persistent (A+B) conditions; context leaves resolve to unknown. */
+  readonly persistentOnly?: boolean;
   readonly session?: OfflineSession;
   readonly notices: BaitOverflowNotice[];
   readonly goldEntries: GoldEntry[];
@@ -177,8 +184,10 @@ export class RewardProcessor {
 
   publish(kind: DomainEventKind, id: Id, level = this.ctx.state.level): void {
     this.step();
-    const { state, attemptId, archiveId } = this.ctx;
-    const event: DomainEventTrace = { kind, id, operationId: attemptId, at: state.cursorMs,
+    const { state, attemptId, operationId, archiveId } = this.ctx;
+    const operation = attemptId ?? operationId;
+    if (operation === undefined) throw new CoreFault('INVARIANT_VIOLATION', 'reward event has no operation identity');
+    const event: DomainEventTrace = { kind, id, operationId: operation, at: state.cursorMs,
       ...(archiveId === undefined ? {} : { archiveId }), level, gold: state.gold, goldIn: state.stats.counts.goldIn };
     this.queue.push({ kind: 'event', event, facts: snapshotFacts(state, level) });
   }
@@ -204,7 +213,8 @@ export class RewardProcessor {
     if (value === 0n) return;
     const entry = recordGold(ctx.state, {
       delta: value, reason: source.kind === 'ACHIEVEMENT' ? 'ACHIEVEMENT' : 'EVENT',
-      config: ctx.config, attemptId: ctx.attemptId, session: ctx.session,
+      config: ctx.config, ...(ctx.attemptId === undefined ? {} : { attemptId: ctx.attemptId }),
+      session: ctx.session,
     });
     ctx.goldEntries.push(entry);
     this.publish('GOLD_CHANGED', entry.id);
@@ -323,6 +333,10 @@ export class RewardProcessor {
       unlockedRegions: overlay(facts.unlockedRegions, discovered.flatMap((def) => def.unlockRegionIds)),
       discoveredPositions: overlay(facts.discoveredPositions, discovered.flatMap((def) => def.unlockPositionIds)),
     };
+    if (ctx.persistentOnly === true) return evaluatePersistentOnlyCondition(condition, state, ctx.config);
+    if (ctx.cast === undefined || ctx.environment === undefined || ctx.outcome === undefined) {
+      throw new CoreFault('INVARIANT_VIOLATION', 'settlement reward context is incomplete');
+    }
     return evaluateSettlementCondition(condition, ctx.cast, ctx.environment, state, ctx.config, ctx.outcome, ctx.caughtFish, 'CURRENT');
   }
 
@@ -406,6 +420,12 @@ export class RewardProcessor {
   /** Pity counts advance once per valid settled attempt unless the target is owned. */
   updatePity(validAttempt: boolean): void {
     const ctx = this.ctx;
+    const cast = ctx.cast;
+    const environment = ctx.environment;
+    const outcome = ctx.outcome;
+    if (cast === undefined || environment === undefined || outcome === undefined) {
+      throw new CoreFault('INVARIANT_VIOLATION', 'pity updates require a settlement context');
+    }
     for (const def of Object.values(ctx.config.pity).sort((a, b) => compareIds(a.id, b.id))) {
       if (this.targetOwned(def)) {
         ctx.state.pity[def.id] = '0';
@@ -414,10 +434,10 @@ export class RewardProcessor {
       if (!validAttempt) continue;
       if (conditionNeedsFish(def.eligible) && ctx.caughtFish === undefined) continue;
       const evaluate = (condition: typeof def.eligible) => evaluateSettlementCondition(
-        condition, ctx.cast, ctx.environment, ctx.snapshot, ctx.config, ctx.outcome, ctx.caughtFish,
+        condition, cast, environment, ctx.snapshot, ctx.config, outcome, ctx.caughtFish,
       );
-      if (ctx.outcome === 'SUCCESS' ? !evaluate(def.eligible)
-        : !allowsOutcomePity(ctx.config, def.id) || !conditionAuthorizesOutcome(def.eligible, evaluate, ctx.outcome)) continue;
+      if (outcome === 'SUCCESS' ? !evaluate(def.eligible)
+        : !allowsOutcomePity(ctx.config, def.id) || !conditionAuthorizesOutcome(def.eligible, evaluate, outcome)) continue;
       ctx.state.pity[def.id] = addNat(ctx.state.pity[def.id] ?? '0');
     }
   }

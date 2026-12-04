@@ -9,11 +9,12 @@ import { effectiveStats } from './stats.ts';
 import { castWork, prepareWork, waitDemand, waitRate } from './time.ts';
 
 export { admission, hasStructuralCandidate } from './admission.ts';
+export { aquariumSpaceFor, tankSpaceForFish } from './aquarium.ts';
 export { capture, combat } from './capture.ts';
-export { evaluatePersistentCondition } from './conditions.ts';
+export { evaluatePersistentCondition, evaluatePersistentOnlyCondition } from './conditions.ts';
 export { distribution } from './distribution.ts';
 export { offlineGold, replenishQuote, resetCost, salePrice } from './economy.ts';
-export { grantXp, xpClaimKey, xpNormal, xpSettlement } from './experience.ts';
+export { grantXp, nextLevelXp, xpClaimKey, xpNormal, xpSettlement } from './experience.ts';
 export { individual, sampleWeightG } from './individual.ts';
 export { effectiveStats } from './stats.ts';
 export { castWork, prepareWork, waitDemand, waitRate } from './time.ts';

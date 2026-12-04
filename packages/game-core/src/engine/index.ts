@@ -1,12 +1,15 @@
 import type { EngineApi } from '@idle-fishing/contracts';
 import { invalidArgument } from '../faults.ts';
 import { advanceWith } from './advance.ts';
+import { applyCommand } from './commands.ts';
 import { settleAttempt as productionSettle } from './settle.ts';
 import { tryStart } from './start.ts';
 
 export { initializeState, pauseFishing, resumeFishing, cancelAttempt } from './state.ts';
-export { tryStart } from './start.ts';
+export { tryStart, baitReservation } from './start.ts';
 export { settleAttempt } from './settle.ts';
+export { applyCommand, validateCommand } from './commands.ts';
+export { protectedFish } from './ownership.ts';
 
 /** Bind the required IF-007 port; engine owns only start and temporal progression. */
 export function createFishingEngine(settleAttempt: EngineApi['settleAttempt']): Pick<EngineApi, 'tryStart' | 'advanceUntil'> {
@@ -14,7 +17,8 @@ export function createFishingEngine(settleAttempt: EngineApi['settleAttempt']): 
   return { tryStart, advanceUntil: advanceWith(settleAttempt) };
 }
 
-/** Production wiring: the real IF-007 settlement is the only settlement used here. */
-export function createProductionFishingEngine(): Pick<EngineApi, 'tryStart' | 'advanceUntil' | 'settleAttempt'> {
-  return { tryStart, advanceUntil: advanceWith(productionSettle), settleAttempt: productionSettle };
+/** Production wiring: the real IF-007 settlement and IF-008 commands are the only ones used here. */
+export function createProductionFishingEngine():
+  Pick<EngineApi, 'tryStart' | 'advanceUntil' | 'settleAttempt' | 'applyCommand'> {
+  return { tryStart, advanceUntil: advanceWith(productionSettle), settleAttempt: productionSettle, applyCommand };
 }

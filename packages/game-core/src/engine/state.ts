@@ -133,12 +133,15 @@ export function resumeFishing(state: Readonly<GameState>, reasonCleared: boolean
   return candidate;
 }
 
-/** Cancel work while retaining the enable flag for the calling STOP or selection command. */
-export function cancelAttempt(state: Readonly<GameState>): GameState {
-  const candidate = copyState(state);
+/**
+ * Cancel-or-clear on a caller-owned candidate without touching the revision.
+ * The calling command transaction owns the single revision increment. Returns
+ * true when anything was cleared.
+ */
+export function cancelCandidate(candidate: GameState): boolean {
   const fishing = candidate.fishing;
   const attempt = fishing.attempt;
-  if (fishing.phase === 'IDLE' && !attempt && !fishing.prepare) return candidate;
+  if (fishing.phase === 'IDLE' && !attempt && !fishing.prepare) return false;
   if (attempt) {
     const seq = natToBigInt(attempt.seq);
     if (attempt.phase === 'SETTLING' || attempt.settled || attempt.outcome || fishing.prepare ||
@@ -153,6 +156,14 @@ export function cancelAttempt(state: Readonly<GameState>): GameState {
   delete fishing.prepare;
   delete fishing.pausedFrom;
   delete fishing.pauseReason;
-  candidate.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
+  return true;
+}
+
+/** Cancel work while retaining the enable flag for the calling STOP or selection command. */
+export function cancelAttempt(state: Readonly<GameState>): GameState {
+  const candidate = copyState(state);
+  if (cancelCandidate(candidate)) {
+    candidate.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
+  }
   return candidate;
 }

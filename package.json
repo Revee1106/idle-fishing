@@ -8,7 +8,8 @@
   "workspaces": [
     "packages/game-core",
     "packages/contracts",
-    "packages/game-config"
+    "packages/game-config",
+    "packages/game-application"
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.test.json",
@@ -45,6 +46,12 @@
     "test:be007": "node --test \"tests/backend/be-007/**/*.test.ts\"",
     "typecheck:be007:consumers": "tsc -p tests/backend/be-007/tsconfig.node-consumer.json && tsc -p tests/backend/be-007/tsconfig.cocos-consumer.json",
     "verify:be007": "npm run build:contracts && npm run build:cocos && tsc -p tests/backend/be-007/tsconfig.source.json && npm run test:be007 && npm run typecheck:be007:consumers && node tests/backend/be-007/dist-consumer.mjs",
+    "build:application": "npm run build -w @idle-fishing/game-application",
+    "build:cocos:application": "npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application",
+    "test:be008": "node --test \"tests/backend/be-008/**/*.test.ts\"",
+    "typecheck:be008:consumers": "tsc -p tests/backend/be-008/tsconfig.node-consumer.json && tsc -p tests/backend/be-008/tsconfig.cocos-consumer.json",
+    "smoke:be008:dist": "node tests/backend/be-008/dist-consumer.mjs",
+    "verify:be008": "npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-008/tsconfig.source.json && npm run test:be008 && npm run typecheck:be008:consumers && npm run smoke:be008:dist",
     "verify": "npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test"
   },
   "devDependencies": {

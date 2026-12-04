@@ -154,6 +154,35 @@ export function evaluatePersistentCondition(condition: Node, state: PersistentFa
   return evaluateTree(condition, (node) => runtimeFact(persistentLeaf(node, config), state)) === true;
 }
 
+/**
+ * Command-transaction evaluation (doc 18 §9.2/§10, BE-008): a non-capture
+ * command only carries persistent facts. Context-dependent leaves (current
+ * selection/environment, outcome, fish, pity attempts) resolve to `unknown`,
+ * which propagates through NOT/ALL/ANY and can never authorize completion.
+ */
+export function evaluatePersistentOnlyCondition(
+  condition: Node, state: PersistentFacts, config: ConfigSnapshot,
+): boolean {
+  return evaluateTree(condition, (node) => {
+    switch (node.type) {
+      case 'CURRENT_REGION':
+      case 'CURRENT_POSITION':
+      case 'CURRENT_BAIT':
+      case 'CURRENT_ROD':
+      case 'DAY_PHASE':
+      case 'WEATHER':
+      case 'OUTCOME':
+      case 'FISH_SPECIES':
+      case 'FISH_COLOR':
+      case 'FISH_WEIGHT':
+      case 'ELIGIBLE_ATTEMPTS':
+        return 'unknown';
+      default:
+        return runtimeFact(persistentLeaf(node, config), state);
+    }
+  }) === true;
+}
+
 function potentialFact(leaf: PersistentLeaf, config: ConfigSnapshot): Verdict {
   switch (leaf.kind) {
     case 'LEVEL':

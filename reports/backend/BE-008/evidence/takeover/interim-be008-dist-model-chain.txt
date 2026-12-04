@@ -1,0 +1,25 @@
+> node tests/backend/be-008/dist-consumer.mjs
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "application": "REAL",
+  "settlement": "REAL",
+  "buyReply": {
+    "changed": true,
+    "goldDelta": "-20",
+    "fishIds": [],
+    "objectIds": [
+      "bait.consumable"
+    ],
+    "notices": [],
+    "revision": "1"
+  },
+  "gold": "80",
+  "successes": "1",
+  "fishIds": [
+    "dist.id.2:fish:1"
+  ],
+  "commits": 5,
+  "revision": "4"
+}
+ExitCode=0

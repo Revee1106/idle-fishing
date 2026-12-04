@@ -46,7 +46,8 @@ export function baitReservation(state: GameState, baitId: Id): bigint {
   return reserved;
 }
 
-function quotePurchase(state: GameState, selection: Selection, referenceGold: Nat, config: ConfigSnapshot) {
+/** Frozen replenishment quote for the selected consumable bait (shared with CMD06). */
+export function quoteBaitPurchase(state: GameState, selection: Selection, referenceGold: Nat, config: ConfigSnapshot) {
   const { replenish } = state.fishing.policies;
   if (!Number.isSafeInteger(replenish.batch) || replenish.batch < 1 || replenish.batch > config.inventory.maxBatch) {
     throw invalidArgument('replenish batch is outside the configured limit');
@@ -144,7 +145,7 @@ export function startOnCandidate(state: GameState, versions: VersionResolver, pe
 
   let bait = requiredDef(config.baits, selection.baitId, 'selected bait');
   let stock: Nat = '0';
-  let purchase: ReturnType<typeof quotePurchase>;
+  let purchase: ReturnType<typeof quoteBaitPurchase>;
   if (bait.kind === 'CONSUMABLE') {
     if (!isNat(bait.referenceGold) || bait.referenceGold === '0') {
       throw configFault('consumable bait reference value must be positive');
@@ -152,7 +153,7 @@ export function startOnCandidate(state: GameState, versions: VersionResolver, pe
     stock = own(state.baitStock, selection.baitId) ?? '0';
     if (natToBigInt(stock) === 0n) {
       const { replenish } = fishing.policies;
-      purchase = replenish.enabled ? quotePurchase(state, selection, bait.referenceGold, config) : undefined;
+      purchase = replenish.enabled ? quoteBaitPurchase(state, selection, bait.referenceGold, config) : undefined;
       if (purchase) {
         stock = purchase.quantity;
       } else {

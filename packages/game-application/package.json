@@ -1,0 +1,27 @@
+{
+  "name": "@idle-fishing/game-application",
+  "version": "0.0.0-contract",
+  "private": true,
+  "type": "module",
+  "description": "BE-008/IF-008 formal application coordinator: ApplicationApi, serial queue, persistence coordination and the read-only projection layer.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:cocos": "node scripts/emit-cocos-mjs.mjs"
+  },
+  "dependencies": {
+    "@idle-fishing/contracts": "0.0.0-contract",
+    "@idle-fishing/game-config": "0.0.0-contract",
+    "@idle-fishing/game-core": "0.0.0-spike"
+  }
+}

@@ -1,0 +1,24 @@
+✔ TA-01 a pending or uncertain player commit cannot publish balances, ownership or command metadata (100.152ms)
+✔ TA-02 a real first-catch checkpoint exposes no fish or XP before commit confirmation (57.1816ms)
+✔ TA-03 a queued command uses its validated input snapshot even if the caller changes the envelope (45.4842ms)
+✔ TA-04 a backwards resume clock cannot commit an offline target below the session start (35.346ms)
+✔ TA-05 an undisclosed region or special rod matches an unknown id in direct read probes (38.46ms)
+✔ TA-06 cursors reject additional or nonmatching sort-key fields (45.2476ms)
+✔ TA-07 batch sale qualifies a gold achievement at the actual intermediate wallet event (21.8283ms)
+✔ TA-08 changing gear cannot bypass a storage or clock pause on the active attempt (30.0381ms)
+✔ TA-09 a rejected command keeps a confirmed same-call catch and publishes its advancement income once (34.1742ms)
+✔ TA-10 uncertain deletion blocks writes and leaves the last confirmed state visible (24.1132ms)
+✔ TA-11 stale delete observations cannot be used to sign a fresh challenge (24.848ms)
+✔ TA-12 player policy references do not distinguish an undisclosed species from an unknown id (18.8281ms)
+✔ TA-13 at the exact preparation boundary a player command runs before the next cast starts (32.0353ms)
+✔ TA-14 release initialization rejects an experimental resolver before invoking storage (22.1071ms)
+✔ TA-15 command reward overflow never publishes, commits or consumes a command sequence (23.9094ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1627.2603
+ExitCode=0

@@ -1,0 +1,31 @@
+✔ TA-13 at the exact preparation boundary a player command runs before the next cast starts (142.0883ms)
+✖ TA-14 release initialization rejects an experimental resolver before invoking storage (29.5228ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2021.5298
+
+✖ failing tests:
+
+test at tests\backend\be-008\takeover-regressions.test.ts:267:1
+✖ TA-14 release initialization rejects an experimental resolver before invoking storage (29.5228ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"data":{"state":"RUNNING","revision":"0","reportIds":[]}}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:271:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1
