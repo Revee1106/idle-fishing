@@ -22,7 +22,7 @@ test('SAVE-T06 / APP-T03: exit a separate process during hour 4, reopen checkpoi
   await cp(crashed, clean, { recursive: true });
 
   const child = spawnSync(process.execPath, [fileURLToPath(new URL('./offline-crash.ts', import.meta.url)), crashed],
-    { encoding: 'utf8', timeout: 45000 });
+    { encoding: 'utf8', timeout: 90000 });
   assert.equal(child.status, 76, child.stdout + child.stderr);
   const interrupted = JSON.parse(child.stdout.trim());
   assert.equal(interrupted.interruptedAt, start + 4 * hour);

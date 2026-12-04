@@ -143,6 +143,44 @@ test('VER-T04: real owned tank and equipment prevent incompatible config activat
   assert.ok(intact.read.inventory().lines.includes('line.plus'));
 });
 
+test('VER-T04: deleting a captured species or its observed legacy color preserves the old file', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'be009-compat-species-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const storage = await openNodeStore(dir);
+  const legacy = (keepColor: boolean) => commandConfig(raw => {
+    raw.version.configVersion = keepColor ? 'fixture.archive.legacy' : 'fixture.archive.no-color';
+    const species = structuredClone(raw.species['species.carp']);
+    species.id = 'species.legacy';
+    if (keepColor) species.colors.push({ ...species.colors[0], id: 'legacycolor', baseWeight: 1000 });
+    raw.species[species.id] = species;
+    raw.populations['population.pond.carp'].speciesId = species.id;
+  });
+  const old = legacy(true);
+  let wall = start;
+  const make = (versions: VersionResolver) => createPersistentGameApplication({
+    versions, engine: createProductionFishingEngine(), storage, storageDomain: 'compat-species',
+    identity: { newId: randomUUID, seed32: () => 43 },
+    clock: { wallNowMs: () => wall, monotonicNowMs: () => wall - start },
+  });
+  const original = make(versionsFor(old));
+  unwrap(await original.initialize());
+  unwrap(await original.dispatch({ seq: '1', expectedRevision: '0', command: { type: 'START_FISHING' } }));
+  wall += 5000;
+  const meta = original.read.commandMetadata();
+  unwrap(await original.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'STOP_FISHING' } }));
+  const captured = unwrap(original.read.fish({ sort: 'TIME_DESC', limit: 10 })).items;
+  assert.ok(captured.some(fish => fish.speciesId === 'species.legacy' && fish.colorId === 'legacycolor'));
+  const disk = () => Promise.all(slots.map(path => storage.files.read(path)));
+  const originals = await disk();
+  for (const replacement of [v1, legacy(false)]) {
+    const app = make(versionsFor(replacement, old));
+    const resumed = await app.initialize();
+    assert.equal(resumed.ok, false);
+    if (!resumed.ok) assert.equal(resumed.error.code, 'MIGRATION_FAILED');
+    assert.deepEqual(await disk(), originals);
+  }
+});
+
 test('VER-T04/T05: reject incompatible inventory and grant only new points from carried XP', () => {
   const state = memory();
   state.totalXp = '195';

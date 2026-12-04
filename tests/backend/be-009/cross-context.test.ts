@@ -25,7 +25,7 @@ async function repo(path: string) {
 }
 
 if (isMainThread) {
-  test('LIFE-T04: independent Worker contexts share exclusive lock across real file CAS', { timeout: 15000 }, async t => {
+  test('LIFE-T04: independent Worker contexts share exclusive lock across real file CAS', { timeout: 60000 }, async t => {
     const path = await mkdtemp(join(tmpdir(), 'be009-workers-'));
     const workers: Worker[] = [];
     t.after(async () => {

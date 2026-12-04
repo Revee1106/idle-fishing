@@ -249,3 +249,28 @@ test('SAVE-T13: ApplicationApi forwards the entire confirmation and binding to t
   assert.deepEqual(sent?.confirmation, confirmation);
   assert.deepEqual(sent?.confirmation?.binding, confirmation.binding);
 });
+
+test('CLOCK-T03: strict recovery rejects even a one millisecond rollback before any storage write', async t => {
+  const path = await mkdtemp(join(tmpdir(), 'be009-recovery-clock-'));
+  t.after(() => rm(path, { recursive: true, force: true }));
+  const initial = await setup(path, () => start);
+  unwrap(await initial.initialize());
+  const store = await openNodeStore(path);
+  await store.files.write(transactionPath, 'bad-marker');
+  const paths = [...slots, historyPath, transactionPath];
+  const before = await Promise.all(paths.map(file => store.files.read(file)));
+  let wall = start - 1;
+  const recovering = await setup(path, () => wall);
+  await recovering.initialize();
+  const view = recovering.read.persistence();
+  assert.equal(view.status, 'FROZEN');
+  assert.ok(view.corruptMarkerPreview?.canConfirmRecovery);
+  const request = { mode: 'CONFIRM_CORRUPT_MARKER', confirmation: view.corruptMarkerPreview.confirmation } as const;
+  assert.equal((await recovering.recoverSave(request)).outcome, 'FAILED');
+  assert.deepEqual(await Promise.all(paths.map(file => store.files.read(file))), before);
+  wall = start;
+  const preview = await recovering.recoverSave({ mode: 'STANDARD' });
+  assert.equal(preview.outcome, 'FAILED');
+  assert.ok(preview.corruptMarkerPreview?.canConfirmRecovery);
+  assert.equal((await recovering.recoverSave({ ...request, confirmation: preview.corruptMarkerPreview.confirmation })).outcome, 'RECOVERED_VALID');
+});

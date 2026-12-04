@@ -17,7 +17,7 @@
 | npm run build:cocos | 0 | 构建 | [build-cocos.txt](evidence/build-cocos.txt) |
 | npm run typecheck:cocos | 0 | Cocos 消费端类型检查 | [typecheck-cocos.txt](evidence/typecheck-cocos.txt) |
 | node --test tests/integration/curve-consistency.test.ts | 0 | 6 / 0 / 0 | [curve-consistency.txt](evidence/curve-consistency.txt) |
-| npm run verify:be009 | 0 | 40 / 0 / 0，Node 与 Cocos ESM 消费通过 | [verify-be009.txt](evidence/verify-be009.txt) |
+| npm run verify:be009 | 0 | 42 / 0 / 0，Node 与 Cocos ESM 消费通过 | [verify-be009.txt](evidence/verify-be009.txt) |
 | npm audit --json --registry=https://registry.npmjs.org/ | 0 | 0 已报告漏洞。默认镜像安全端点返回 HTTP 404 | [官方 Registry 审计](evidence/npm-audit-official.txt) |
 
 新增红证据来自目标导出缺失的编译/装载验证，绿证据来自同入口及后续真实文件运行。最后一个合法鱼缸槽位的回归也单独记录。[仓库红](evidence/persistence-red.txt) · [仓库绿](evidence/persistence-green.txt) · [应用红](evidence/application-red.txt) · [鱼缸槽位红](evidence/tank-slot-red.txt) · [鱼缸槽位绿](evidence/tank-slot-green.txt)。

@@ -25,11 +25,11 @@
 | LIFE-T04 / 19 §4 | cross-context/disk-faults.test，独立 Worker 竞争、缺锁和销毁三阶段 | PASS | 浏览器多标签、微信运行域另记 NOT_RUN |
 | CLOCK-T01 / 19 §2 | application.test，前台拒绝回拨且保留计划、不消费时间 | PASS | 真实采样由测试时钟控制 |
 | CLOCK-T02 / 19 §2 | offline-consistency.test，48h 前跳，仅 8h 有效区间及 40h 世界时间 | PASS | 不提供可信服务器时间能力 |
-| CLOCK-T03 / 19 §2 | application.test，容差边界与启动严格拒绝 | PASS | 恢复失败结果类型限制见 C02 |
+| CLOCK-T03 / 19 §2 | application.test，前台容差边界、启动严格拒绝、恢复回拨 1 ms 零写入，时钟修复后同页重试 | PASS | 恢复失败结果类型限制见 C02 |
 | VER-T01 / 19 §9 | versions.test，旧报告配置、旧档案与锁定抛竿、新版未售鱼定价和新抛竿 | PASS | 受控配置版本 |
 | VER-T02 / 19 §9 | versions.test，缺包、实验包、旧 Schema 失败和成功、原槽保留 | PASS | 受控测试 Schema 0，非发行历史 |
 | VER-T03 / 19 §9 | versions.test，持久事实成就一次发奖、无现场不发奖 | PASS | 受控版本夹具 |
-| VER-T04 / 19 §9 | versions.test，拒绝不兼容库存及删除持有装备/鱼缸，保持原数据 | BLOCKED | 删除旧鱼种与颜色的独立实际夹具仍待覆盖 |
+| VER-T04 / 19 §9 | versions.test，拒绝不兼容库存、删除持有装备/鱼缸、删除已捕获鱼种/体色。直接比较迁移拒绝前后槽位字节 | PASS | 受控配置版本和正式引擎生成的真实鱼获 |
 | VER-T05 / 19 §9 | versions.test，剩余 XP 跨两个阈值，totalXp、分配、原状态保留 | PASS | 受控版本夹具 |
 | APP-T03 / 17 §6.2，18 §11 | offline-consistency.test，饵料奖励多检查点及子进程恢复，整份报告一致 | PASS | 沿用正式 OFFLINE 事件及奖励逻辑 |
 | onShow reportIds / 任务 F4 | application.test，对已确认报告可读。正式返回 void | BLOCKED | 见 C01 |
