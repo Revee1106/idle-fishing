@@ -362,6 +362,15 @@ function commandFault(code: ErrorCode, message: string): CoreFault {
   return new CoreFault(code, message);
 }
 
+/**
+ * Public disclosure rule (R1-02): undisclosed hidden content must look exactly
+ * like a nonexistent id at every public write entry. The internal admission
+ * model keeps its formal LOCKED/NOT_OWNED semantics for legal states.
+ */
+function contentNotAvailable(): CoreFault {
+  return commandFault('NOT_FOUND', 'referenced content is not available');
+}
+
 function requireGold(tx: CommandTx, cost: bigint): void {
   if (natToBigInt(tx.state.gold) < cost) throw commandFault('INSUFFICIENT_GOLD', 'gold balance is insufficient');
 }
@@ -432,17 +441,22 @@ function requireSelectable(
 ): void {
   const { regionId, positionId, rodId, lineId, baitId } = selection;
   const region = own(tx.config.regions, regionId);
-  if (!region) throw commandFault('NOT_FOUND', `missing region: ${regionId}`);
+  if (!region) throw contentNotAvailable();
   const position = own(tx.config.positions, positionId);
-  if (!position) throw commandFault('NOT_FOUND', `missing position: ${positionId}`);
-  if (!own(tx.config.rods, rodId)) throw commandFault('NOT_FOUND', `missing rod: ${rodId}`);
-  if (!own(tx.config.lines, lineId)) throw commandFault('NOT_FOUND', `missing line: ${lineId}`);
-  if (!own(tx.config.baits, baitId)) throw commandFault('NOT_FOUND', `missing bait: ${baitId}`);
+  if (!position) throw contentNotAvailable();
+  const rod = own(tx.config.rods, rodId);
+  if (!rod) throw contentNotAvailable();
+  if (!own(tx.config.lines, lineId)) throw contentNotAvailable();
+  if (!own(tx.config.baits, baitId)) throw contentNotAvailable();
   if (region.hidden && !tx.state.unlockedRegions.includes(region.id)) {
-    throw commandFault('LOCKED', 'region is not available');
+    throw contentNotAvailable();
   }
   if (position.hidden && !tx.state.discoveredPositions.includes(position.id)) {
-    throw commandFault('LOCKED', 'position is not discovered');
+    throw contentNotAvailable();
+  }
+  if (rod.isSpecial && !tx.state.ownedRods.includes(rod.id)) {
+    // Unowned special rods are hidden content until a legitimate reward grants them.
+    throw contentNotAvailable();
   }
   if (position.regionId !== region.id || !position.enabled) {
     throw commandFault('INVALID_SELECTION', 'position does not belong to the selected region');
@@ -748,8 +762,8 @@ function cmdBuy(tx: CommandTx, command: Extract<Command, { type: 'BUY' }>): void
 
 function cmdUnlockRegion(tx: CommandTx, command: Extract<Command, { type: 'UNLOCK_REGION' }>): void {
   const region = own(tx.config.regions, command.regionId);
-  if (!region) throw commandFault('NOT_FOUND', `missing region: ${command.regionId}`);
-  if (region.hidden) throw commandFault('LOCKED', 'hidden regions unlock only through discovery rewards');
+  if (!region) throw contentNotAvailable();
+  if (region.hidden) throw contentNotAvailable();
   if (tx.state.unlockedRegions.includes(region.id)) throw commandFault('ALREADY_OWNED', 'the region is already unlocked');
   if (!evaluatePersistentCondition(region.unlockCondition, tx.state, tx.config)) {
     throw commandFault('LOCKED', 'the unlock conditions are not met');

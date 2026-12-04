@@ -25,9 +25,9 @@
 
 - 描述：契约的 FROZEN reason 集合为 `SaveFailure | 'SAVE_CORRUPT' | 'VERSION_UNSUPPORTED' | 'SAVE_UNCERTAIN' | 'MIGRATION_FAILED'`，不含 `SAVE_IO`。因此 IO 类冻结使用 `IO_UNAVAILABLE`（SaveFailure），而命令/初始化返回的业务错误码仍为 `SAVE_IO`（映射见 `ports.storageErrorFor`）。
 
-## BE8-ISS-05：玩家策略的隐藏引用
+## BE8-ISS-05：玩家策略的隐藏引用（CLOSED by R1-02 public rule）
 
-接管后按 doc 17 CMD07 过滤未披露的隐藏鱼种及仅属此类鱼的体色。玩家输入的隐藏物种和未知物种同样返回 NOT_FOUND，正式配置内部策略按原规则保留。TA-12 使用通过 RELEASE 的隐藏物种夹具验证。
+接管后按 doc 17 CMD07 过滤未披露的隐藏鱼种及仅属此类鱼的体色。玩家输入的隐藏物种和未知物种同样返回 NOT_FOUND，正式配置内部策略按原规则保留。TA-12 使用通过 RELEASE 的隐藏物种夹具验证。R1-02 将同一公开披露规则扩展到选择/换区/恢复/解锁与未获得特殊竿（见 BE8-ISS-13）。
 
 ## BE8-ISS-06：合法配置下“升级鱼缸生态不兼容”不可达（DECIDED，规则冻结）
 
@@ -51,12 +51,47 @@
 
 TA-05 的 RELEASE 夹具加入隐藏地区，实际验证图鉴筛选与未知地区结果一致，并覆盖未获得特殊竿。CMD11 既有发布策略及隐藏解锁路径保持 doc 17 口径；正式内容中各隐藏地区或位置的专项语义继续按真实内容验收。
 
-## BE8-ISS-11：`initialize` 重新调用会重新 `load()`（DECIDED）
+## BE8-ISS-11：`initialize` 重复调用口径（SUPERSEDED by R1-01）
 
-- 描述：按 doc 19 §6“仅单次并发（共享正在进行的 Promise）”，应用只共享进行中的初始化；完成后再次调用会重新 `load()`（用于删除后确认 `DELETED`，CMD-T22）。不在初始化成功缓存上提供二次业务副作用。
+- 原描述（已撤销）：完成后再次调用一律重新 `load()`。
+- R1-01 修正：重复 `initialize()` 是幂等状态读取。健康 RUNNING/BACKGROUND/OFFLINE_SETTLING 直接返回实时状态与 revision，不 `load/adopt`、不重置单调锚点、不重复通知；`DELETED` 只报告 `DELETED` 且不读取旧槽；首提交未确认（`pendingInitial`）保持 `ERROR`，不清候选、不新建世代，恢复只经 `recoverSave`。`recoverSave` 仅在 `persistence=FROZEN` 时进入仓库恢复，否则 `FAILED/CONCURRENT_RECOVERY_STATE_CHANGED`。
 
 ## 接管发现及状态
 
 TA-01～TA-15 的失败复现和修复状态见接管报告及验收矩阵。提交候选提前可见、逆向目标、隐藏 ID 探测、排序键、命令中间钱包事件、换装暂停绕过、删除不确定与陈旧证据、同刻启动、实验包激活和技术失败序号问题均已复验。
 
 保持 ISS-006 为 DEFERRED_NON_BLOCKING，ISS-007/008/009 为 OPEN。SAVE-T06、真实存档和版本、真实生命周期、真机、完整 24 小时捕鱼性能、广告及发行门禁保持原状态。engineVersion=engine.v0.3，schemaVersion=1。
+
+## R1 定点整改新增登记（2026-12-04）
+
+## BE8-ISS-12：`recoverSave` 拒绝原因使用现有 SaveFailure 值（DECIDED）
+
+- 健康/不可恢复场景返回 `{outcome:'FAILED', reason:'CONCURRENT_RECOVERY_STATE_CHANGED'}`；`CONFIRM_CORRUPT_MARKER` 缺少当前预览凭证返回 `CORRUPT_MARKER_NO_VALID_SAVE`。
+- 不扩展 `RecoveryResult`/`SaveFailure` 公共联合类型；真实绑定比对仍由仓库在锁内完成（IF-009）。
+
+## BE8-ISS-13：公开写入口“未披露”集合（DECIDED，负责人本轮裁决）
+
+- 未披露隐藏对象统一表现为不存在：隐藏未解锁地区、隐藏未发现位置、未获得特殊竿在 CHANGE_SELECTION / CHANGE_REGION / RESTORE_PREFERRED_BAIT / UNLOCK_REGION 中与未知 ID 返回完全相同的 `NOT_FOUND`（code/detail/field/retryable 一致）。
+- 普通已公开但未拥有装备保持 `NOT_OWNED`；普通已公开但未解锁地区保持 `LOCKED`；已发现隐藏地区/已获得特殊竿按正式准入正常工作；内部 M02 与发现解锁路径未改。
+- 说明：`START_FISHING`/`RESUME_FISHING` 作用于存档内既有 selection；公开命令无法写入隐藏 selection，故不存在同型探测路径。若 IF-009 恢复出非法隐藏 selection，引擎按 `CONFIG_INVALID` 拒绝（技术故障而非公开探测结果）。
+
+## BE8-ISS-14：BAIT 广告“正常可取得”定义（DECIDED，供 IF-010 对齐）
+
+- 资格 = 带 `adSupplyTier` 的 `CONSUMABLE` + 存在 `ads.baitSupply` + `useCondition` 已满足（已解锁）+ 作用域内启用且条件满足的饵销售 offer。
+- 纯奖励/无销售渠道的饵不获得广告资格；库存空间按扣除有效预留后的容量检查；配额仍按 `quotaGroup/dailyLimit` 预览。
+- 真实请求创建、奖励锁定与回调发奖留 IF-010（H04/H05）。
+
+## BE8-ISS-15：广告能力投影端口（DECIDED，应用内部端口）
+
+- `AdCoordinator` 增加可选同步只读 `isAvailable(target)`；缺失、抛错或 false 均视为“能力未知/不可用”，预览与命令一致 `AD_UNAVAILABLE`。
+- 该接口不进入公共契约；禁止在能力查询中接触 SDK/时钟/网络/RNG/存档/配额。
+- 非 RUNNING/READY 时预览统一 `NOT_RUNNING`（即使能力可用也不得显示为可执行）。
+
+## BE8-ISS-16：重复 initialize 保护的范围（DECIDED）
+
+- 保护对象：所有已 `publish` 的普通内存进度（含尚未到自动保存间隔的 dirty 状态）。
+- 允许丢弃的仅有未确认私有候选（`commitCandidate` 内部候选与 `pendingInitial`）；后者必须经 `recoverSave(STANDARD)` 与仓库确认，不得通过重复 `initialize()` 清除或换代。
+
+## BE8-ISS-17：初始化门禁不影响合法恢复（DECIDED）
+
+- `persistence=FROZEN`（IO/不确定/损坏/不支持）时 `recoverSave` 仍可执行；R1-01D/E 验证真实冻结恢复与首提交候选恢复均保持 `READY/RUNNING`。

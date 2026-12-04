@@ -13,10 +13,14 @@ import type {
 
 /**
  * Advertising coordinator boundary (IF-010 fills the real implementation).
- * `beginAd` validates availability and hands the request to the platform; it
- * must never report success without a real request identity.
+ * `isAvailable` is a synchronous, side-effect-free capability projection: it
+ * must not touch the SDK, clock, network, RNG, save or quota. When absent or
+ * false, the application reports `AD_UNAVAILABLE` instead of pretending the
+ * target is executable. `beginAd` validates availability and hands the request
+ * to the platform; it must never report success without a real request id.
  */
 export interface AdCoordinator {
+  isAvailable?(target: AdTarget): boolean;
   beginAd(target: AdTarget): Promise<Result<{ adRequestId: Id }>>;
 }
 

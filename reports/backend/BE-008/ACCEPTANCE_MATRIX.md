@@ -123,7 +123,7 @@
 | `npm run verify:be005` | PASS（25/25） |
 | `npm run verify:be006` | PASS（45/45） |
 | `npm run verify:be007` | PASS（60/60，保留 432/119 次捕获 CONS 与 R2 六项升级保护） |
-| `npm run verify:be008` | PASS（108/108 + 双产物消费链） |
+| `npm run verify:be008` | PASS（125/125 + 双产物消费链；含 R1 17 项） |
 | `npm run verify` | PASS（BE-000 82/82） |
 | `npm run typecheck` / `build:cocos` / `typecheck:cocos` | PASS |
 | `node --test tests/integration/curve-consistency.test.ts` | PASS（双包 6/6） |
@@ -147,3 +147,43 @@
 | TA-10/11/15 | PASS | 删除结果不确定冻结，陈旧证据不能签发挑战。命令经验预算超限时无提交、无回执序号消费、无资产变化 |
 
 原有 93 项历史测试保留。 [接管用例完整日志](evidence/final/targeted-final.txt) · [全量回归](TEST_REPORT.md)
+
+## 11. R1 定点整改验收（2026-12-04）
+
+红测证据：[red-before-fix.txt](evidence-r1/red-before-fix.txt)。绿测与回归：[green-after-fix.txt](evidence-r1/green-after-fix.txt) · [full-regression.txt](evidence-r1/full-regression.txt)。详见 [R1_REMEDIATION.md](R1_REMEDIATION.md)。
+
+### R1-01 重复初始化/恢复入口不回退正常业务进度
+
+| ID | 用例 | 必须断言 | 结果 |
+|---|---|---|---|
+| R1-01A | 健康 RUNNING/READY 重复 `initialize()` | 返回实时状态；不 load、不 adopt、不新建世代、不重置锚点、不发通知；并发仍共享单任务 | PASS |
+| R1-01B | 已发布未落盘普通进度后重复 `initialize()` | phase/progress/fishingMs/金币/revision 保留；后续时钟继续累计 | PASS |
+| R1-01C | 健康实例误调 `recoverSave(STANDARD)` | `FAILED/CONCURRENT_RECOVERY_STATE_CHANGED`；不调用仓库、不改状态、不发通知 | PASS |
+| R1-01D | 真实冻结（`SAVE_IO`）合法恢复 | `RECOVERED_VALID` 后 READY/RUNNING，命令恢复执行 | PASS |
+| R1-01E | 首提交不确定后重复 `initialize()` | 保持 ERROR；不 reload、不新建世代；`recoverSave` 携带同世代 `initialCommitState` 成功 | PASS |
+| R1-01F | DELETED 后 `initialize()` | 仍返回 DELETED；不读取旧 VALID 槽、不复活世代 | PASS |
+| R1-01G | 并发 `initialize()` | 共享同一 Promise、单次 load、相同结果 | PASS |
+
+### R1-02 公开写入口隐藏 ID 探测
+
+| ID | 用例 | 必须断言 | 结果 |
+|---|---|---|---|
+| R1-02A | 隐藏地区 / 隐藏位置 / 未获得特殊竿 vs 未知 ID（CHANGE_SELECTION、CHANGE_REGION、UNLOCK_REGION） | 完整公开结果 deepEqual、统一 NOT_FOUND，无 detail/field 差异 | PASS |
+| R1-02B | 失败隐藏探测 | 不取消尝试、不扣饵、不改 RNG；原等待继续推进 | PASS |
+| R1-02C | 已发现地区 / 已获得特殊竿 | 正常换区/装备；普通未拥有装备仍 `NOT_OWNED` | PASS |
+| 既有 | TA-12 策略隐藏鱼、Q-T02 查询防泄漏 | 保持通过 | PASS |
+
+### R1-03 广告可用性投影
+
+| ID | 用例 | 必须断言 | 结果 |
+|---|---|---|---|
+| R1-03A | 无 AdCoordinator | 所有目标 `available=false`，`BEGIN_AD` 返回 `AD_UNAVAILABLE` | PASS |
+| R1-03B | 显式不可用能力协调器 | 查询与命令一致 `AD_UNAVAILABLE`；`beginAd` 未被调用 | PASS |
+| R1-03C | 合法测试能力 | SPEED/EXTENSION 可用、RESET 无点数 `AD_UNAVAILABLE`、`BEGIN_AD` 协议交接 | PASS |
+| R1-03D | BACKGROUND / OFFLINE_SETTLING / FROZEN | 不显示可执行广告（`NOT_RUNNING`） | PASS |
+| R1-03E | 业务资格不足 | 保持真实原因（无点数 `AD_UNAVAILABLE`、配额满 `AD_LIMIT`） | PASS |
+| R1-03F | 未解锁/不可正常取得的高级饵 | 预览与命令 `AD_UNAVAILABLE`；`beginAd` 前拒绝；合法饵只验证协议 | PASS |
+| R1-03G | 库存满 / 配额满 / 活动请求 | `STOCK_LIMIT` / `AD_LIMIT` / `AD_IN_PROGRESS` | PASS |
+| R1-03H | 连续 100 次 ad 查询 | 权威状态深度相等；无资产/配额/RNG/保存变化 | PASS |
+
+R1 后 BE-008 测试总数：125/125（原 108 项业务断言全部保留，新增 R1 17 项）。

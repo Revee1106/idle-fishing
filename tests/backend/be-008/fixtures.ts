@@ -125,6 +125,15 @@ export function commandConfig(alter?: (raw: ReturnType<typeof baseRaw>) => void)
 // Engine-level helpers.
 // ---------------------------------------------------------------------------
 
+/** RELEASE-valid premium bait advertising supply for R1-03 scenarios. */
+export function adSupplyConfig(alter?: (raw: RawConfig) => void): ConfigSnapshot {
+  return commandConfig((raw) => {
+    raw.baits['bait.consumable'].adSupplyTier = 'tier.premium';
+    raw.ads.baitSupply['bait.consumable'] = { count: '5', quotaGroup: 'ad.premium', dailyLimit: 1 };
+    alter?.(raw);
+  });
+}
+
 export function freshState(cfg: ConfigSnapshot, at = cfg.world.anchorRealMs): GameState {
   return gameState(cfg, at);
 }
@@ -324,6 +333,8 @@ export class MemorySave implements SaveRepository {
   beginEpochResult: Result<void> = { ok: true, data: undefined };
   nextCommit: CommitMode = 'OK';
   recoverResult: import('@idle-fishing/contracts').RecoveryResult | null = null;
+  recoverWith: ((options: import('@idle-fishing/contracts').RepositoryRecoverOptions)
+    => import('@idle-fishing/contracts').RecoveryResult) | null = null;
   clearResult: Result<void> = { ok: true, data: undefined };
   readonly calls: string[] = [];
   readonly begunEpochs: Id[] = [];
@@ -366,6 +377,7 @@ export class MemorySave implements SaveRepository {
   async recover(options: import('@idle-fishing/contracts').RepositoryRecoverOptions):
     Promise<import('@idle-fishing/contracts').RecoveryResult> {
     this.calls.push(`recover:${options.mode}`);
+    if (this.recoverWith) return this.recoverWith(options);
     if (this.recoverResult) return this.recoverResult;
     if (!this.committed) return { outcome: 'FAILED', reason: 'IO_UNAVAILABLE' };
     return {
@@ -403,6 +415,11 @@ export class FakeAdCoordinator implements AdCoordinator {
   readonly targets: import('@idle-fishing/contracts').AdTarget[] = [];
   mode: 'OK' | 'UNAVAILABLE' = 'OK';
   gate: Promise<void> | null = null;
+
+  /** Synchronous, side-effect-free capability projection (test capability only). */
+  isAvailable(_target: import('@idle-fishing/contracts').AdTarget): boolean {
+    return this.mode === 'OK';
+  }
 
   async beginAd(target: import('@idle-fishing/contracts').AdTarget):
     Promise<Result<{ adRequestId: Id }>> {

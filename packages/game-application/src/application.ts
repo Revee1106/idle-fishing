@@ -18,6 +18,7 @@ import { CoreFault } from '@idle-fishing/game-core/faults';
 import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math';
 import { sha256HexCanonical } from '@idle-fishing/game-config';
 import { createReadApi } from './views.ts';
+import { baitAdCapacity, baitAdQualification } from './ad-policy.ts';
 import { SerialQueue } from './queue.ts';
 import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOptions } from './ports.ts';
 
@@ -141,10 +142,22 @@ export class GameApplication implements ApplicationApi {
       runState: () => this.runStateValue,
       persistence: () => this.persistenceValue,
       nextSeq: () => this.nextSeq(),
+      adCapability: (target) => this.adCapability(target),
     });
   }
 
   // ---------------------------------------------------------------- accessors
+
+  /** Side-effect-free platform capability projection for a single ad target. */
+  private adCapability(target: AdTarget): boolean {
+    const coordinator = this.options.ad;
+    if (!coordinator || typeof coordinator.isAvailable !== 'function') return false;
+    try {
+      return coordinator.isAvailable(target) === true;
+    } catch {
+      return false;
+    }
+  }
 
   private allowsConfiguration(config: ConfigSnapshot): boolean {
     return (this.options.usage ?? 'RELEASE') !== 'RELEASE' || !config.experiment;
@@ -318,6 +331,22 @@ export class GameApplication implements ApplicationApi {
 
   private async initializeTask(): Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>> {
     try {
+      // A live published state must never be replaced by a repository re-read:
+      // only unconfirmed private candidates may go through the recovery path
+      // (doc 19 §6; R1-01). Repeated initialize() is an idempotent status read.
+      if (this.state !== null && this.currentEpoch !== null) {
+        return { ok: true, data: { state: this.runStateValue, revision: this.state.stateRevision, reportIds: [] } };
+      }
+      if (this.pendingInitial !== null) {
+        // The first authorized generation is waiting for its confirmed commit.
+        // Never clear it or authorize another generation here.
+        return { ok: true, data: { state: this.runStateValue, revision: '0', reportIds: [] } };
+      }
+      if (this.runStateValue === 'DELETED' && this.persistenceValue.status === 'DELETED') {
+        // A deleted domain is never re-read or auto-created here; startNewGame()
+        // is the only explicit way to authorize a new generation.
+        return { ok: true, data: { state: 'DELETED', revision: '0', reportIds: [] } };
+      }
       this.runStateValue = 'INITIALIZING';
       this.persistenceValue = { status: 'INITIALIZING' };
       this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
@@ -666,6 +695,13 @@ export class GameApplication implements ApplicationApi {
   private async beginAdOutcome(state: GameState, target: AdTarget): Promise<Result<Omit<CommandReply, 'revision'>>> {
     const config = this.options.versions.get(state.version);
     if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+    const coordinator = this.options.ad;
+    if (!coordinator || typeof coordinator.isAvailable !== 'function') {
+      return fail('AD_UNAVAILABLE', 'no advertising capability is configured');
+    }
+    if (!this.adCapability(target)) {
+      return fail('AD_UNAVAILABLE', 'the advertising target is unavailable on this platform');
+    }
     const request = state.ads.request;
     if (request && (request.status === 'CREATED' || request.status === 'SHOWING')) {
       return fail('AD_IN_PROGRESS', 'an advertising request is already active');
@@ -676,11 +712,13 @@ export class GameApplication implements ApplicationApi {
       if (report.adClaimed) return fail('ALREADY_CLAIMED', 'the report reward was already claimed');
       if (report.claimExpiresAt <= state.cursorMs) return fail('AD_EXPIRED', 'the report claim window has expired');
     }
-    if (target.kind === 'BAIT' && !config.baits[target.baitId]) {
-      return fail('NOT_FOUND', 'the bait does not exist');
+    if (target.kind === 'BAIT') {
+      const qualification = baitAdQualification(state, config, target.baitId);
+      if (qualification) return qualification;
+      if (baitAdCapacity(state, config, target.baitId).space <= 0n) {
+        return fail('STOCK_LIMIT', 'the bait stock has no room for the reward');
+      }
     }
-    const coordinator = this.options.ad;
-    if (!coordinator) return fail('AD_UNAVAILABLE', 'no advertising capability is configured');
     let result;
     try {
       result = await coordinator.beginAd(target);
@@ -858,6 +896,21 @@ export class GameApplication implements ApplicationApi {
 
   private async recoverTask(request: RecoverSaveRequest): Promise<RecoveryResult> {
     try {
+      // Recovery is only admissible from a genuinely frozen persistence state
+      // (including the unconfirmed first commit). A healthy RUNNING/READY or
+      // DELETED/BACKGROUND instance must not re-read an older slot over the
+      // published state (R1-01).
+      if (this.persistenceValue.status !== 'FROZEN') {
+        return { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' };
+      }
+      if (request.mode === 'CONFIRM_CORRUPT_MARKER') {
+        const persistence = this.persistenceValue;
+        const preview = persistence.status === 'FROZEN' ? persistence.corruptMarkerPreview : undefined;
+        if (!preview || preview.confirmation === undefined ||
+            preview.confirmation.token !== request.confirmation.token) {
+          return { outcome: 'FAILED', reason: 'CORRUPT_MARKER_NO_VALID_SAVE' };
+        }
+      }
       const owner = { isDestroyed: () => false };
       let result: RecoveryResult;
       try {

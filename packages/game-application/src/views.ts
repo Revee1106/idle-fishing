@@ -7,7 +7,7 @@
  * to NOT_FOUND exactly like unknown ids.
  */
 import type {
-  AchievementView, AdmissionResult, Aggregate, ApplicationNotice, ConfigSnapshot, DeepReadonly, EquipmentView,
+  AchievementView, AdmissionResult, AdTarget, Aggregate, ApplicationNotice, ConfigSnapshot, DeepReadonly, EquipmentView,
   ErrorCode, FishInstance, GameState, Grade, Id, Nat, OfferView, OfflineReport, Owner, Page, PageRequest,
   PersistenceView, PlayerView, Policies, PublicCatchArchive, PublicFish, PublicFishing, PublicRecordEntry,
   Rarity, ReadApi, RegionView, RunState, Selection, SpeciesView, TankView, Water,
@@ -17,6 +17,7 @@ import { evaluatePersistentCondition } from '@idle-fishing/game-core/models';
 import { coreModels, nextLevelXp, tankSpaceForFish } from '@idle-fishing/game-core/models';
 import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math';
 import { decodeCursor, encodeCursor, filterHash, validateLimit } from './pagination.ts';
+import { baitAdCapacity, baitAdQualification } from './ad-policy.ts';
 import { deepCopy, fail, type CommandError, type Failure } from './ports.ts';
 
 export interface ReadAccess {
@@ -25,6 +26,11 @@ export interface ReadAccess {
   runState(): RunState;
   persistence(): PersistenceView;
   nextSeq(): Nat;
+  /**
+   * Synchronous platform capability projection (IF-010). Absence means the
+   * capability is unknown and must never be reported as available.
+   */
+  adCapability?(target: AdTarget): boolean;
 }
 
 interface Context {
@@ -764,66 +770,76 @@ export function createReadApi(access: ReadAccess): ReadApi {
       const { state, config } = ctx.data;
       const rows: ReturnType<ReadApi['adOptions']> = [];
       const ads = config.ads;
-      const activeRequest = state.ads.request &&
+      // Public executability is the intersection of the run state, the real
+      // platform capability (side-effect-free projection) and business
+      // eligibility. Unknown capability is never reported as available.
+      const runnable = access.runState() === 'RUNNING' && access.persistence().status === 'READY';
+      const capable = (target: AdTarget): boolean => {
+        if (!access.adCapability) return false;
+        try {
+          return access.adCapability(target) === true;
+        } catch {
+          return false;
+        }
+      };
+      const activeRequest = state.ads.request !== undefined &&
         (state.ads.request.status === 'CREATED' || state.ads.request.status === 'SHOWING');
-      const requestReason: ErrorCode = 'AD_IN_PROGRESS';
-      const blockedByRequest = activeRequest ? requestReason : undefined;
+      const gate = (
+        target: AdTarget, businessAvailable: boolean, businessReason?: ErrorCode,
+      ): { available: boolean; reason?: ErrorCode } => {
+        if (!runnable) return { available: false, reason: 'NOT_RUNNING' };
+        if (!capable(target)) return { available: false, reason: 'AD_UNAVAILABLE' };
+        if (activeRequest) return { available: false, reason: 'AD_IN_PROGRESS' };
+        return businessAvailable ? { available: true } : { available: false, reason: businessReason ?? 'AD_UNAVAILABLE' };
+      };
+      const push = (
+        target: ReturnType<ReadApi['adOptions']>[number]['target'],
+        businessAvailable: boolean, businessReason?: ErrorCode, rewardPreview?: Nat,
+      ): void => {
+        rows.push({
+          target,
+          ...gate(target, businessAvailable, businessReason),
+          ...(rewardPreview === undefined ? {} : { rewardPreview }),
+        });
+      };
 
       const speedAvailable = ads.speedMultiplier > 1 && quotaUsed(state, 'SPEED') < ads.speedDailyLimit;
-      rows.push({
-        target: { kind: 'SPEED' },
-        available: !blockedByRequest && speedAvailable,
-        ...(blockedByRequest !== undefined ? { reason: blockedByRequest }
-          : speedAvailable ? {} : { reason: ads.speedMultiplier > 1 ? 'AD_LIMIT' as ErrorCode : 'AD_UNAVAILABLE' as ErrorCode }),
-      });
+      push({ kind: 'SPEED' }, speedAvailable, ads.speedMultiplier > 1 ? 'AD_LIMIT' : 'AD_UNAVAILABLE');
+
       const allowance = allowanceFor(state.level, config);
       const extensionRoom = Math.max(0, config.offline.maxMs - allowance - state.ads.nextOfflineExtensionMs);
       const extensionAvailable = extensionRoom > 0 && quotaUsed(state, 'EXTENSION') < ads.extensionDailyLimit;
-      rows.push({
-        target: { kind: 'EXTENSION' },
-        available: !blockedByRequest && extensionAvailable,
-        ...(blockedByRequest !== undefined ? { reason: blockedByRequest }
-          : extensionAvailable ? { rewardPreview: String(Math.min(ads.extensionMs, extensionRoom)) } : { reason: extensionRoom > 0 ? 'AD_LIMIT' as ErrorCode : 'AD_UNAVAILABLE' as ErrorCode }),
-      });
+      push(
+        { kind: 'EXTENSION' }, extensionAvailable,
+        extensionRoom > 0 ? 'AD_LIMIT' : 'AD_UNAVAILABLE',
+        extensionRoom > 0 ? String(Math.min(ads.extensionMs, extensionRoom)) : undefined,
+      );
+
       let allocated = 0n;
       for (const value of Object.values(state.allocated)) allocated += natToBigInt(value);
       const resetAvailable = allocated > 0n && quotaUsed(state, 'RESET') < ads.resetDailyLimit;
-      rows.push({
-        target: { kind: 'RESET' },
-        available: !blockedByRequest && resetAvailable,
-        ...(blockedByRequest !== undefined ? { reason: blockedByRequest }
-          : resetAvailable ? {} : { reason: allocated > 0n ? 'AD_LIMIT' as ErrorCode : 'AD_UNAVAILABLE' as ErrorCode }),
-      });
+      push({ kind: 'RESET' }, resetAvailable, allocated > 0n ? 'AD_LIMIT' : 'AD_UNAVAILABLE');
+
       const now = state.cursorMs;
       for (const report of Object.values(state.reports).sort((a, b) => compareIds(a.id, b.id))) {
         if (report.adClaimed || report.adRewardGold === '0') continue;
         if (!isNat(report.adRewardGold) || natToBigInt(report.adRewardGold) === 0n) continue;
         if (report.claimExpiresAt <= now) continue;
-        rows.push({
-          target: { kind: 'GOLD', reportId: report.id },
-          available: blockedByRequest === undefined,
-          ...(blockedByRequest !== undefined ? { reason: blockedByRequest } : {}),
-          rewardPreview: report.adRewardGold,
-        });
+        push({ kind: 'GOLD', reportId: report.id }, true, undefined, report.adRewardGold);
       }
-      const limit = natToBigInt(config.inventory.baitStockLimit);
+
       for (const baitId of Object.keys(ads.baitSupply).sort(compareIds)) {
         const supply = ads.baitSupply[baitId];
         const bait = config.baits[baitId];
         if (!bait || bait.kind !== 'CONSUMABLE') continue;
-        const reserved = baitReservation(state, baitId);
-        const space = limit - natToBigInt(state.baitStock[baitId] ?? '0') - reserved;
-        const available = space > 0n && quotaUsed(state, supply.quotaGroup) < supply.dailyLimit;
-        const granted = space > 0n
-          ? (natToBigInt(supply.count) < space ? natToBigInt(supply.count) : space)
-          : 0n;
-        rows.push({
-          target: { kind: 'BAIT', baitId },
-          available: !blockedByRequest && available,
-          ...(blockedByRequest !== undefined ? { reason: blockedByRequest }
-            : available ? {} : { reason: space > 0n ? 'AD_LIMIT' as ErrorCode : 'STOCK_LIMIT' as ErrorCode }),
-          rewardPreview: natFromBigInt(granted),
-        });
+        const qualification = baitAdQualification(state, config, baitId);
+        const capacity = baitAdCapacity(state, config, baitId);
+        const quotaOk = quotaUsed(state, supply.quotaGroup) < supply.dailyLimit;
+        const businessAvailable = qualification === null && capacity.space > 0n && quotaOk;
+        const businessReason: ErrorCode = qualification !== null
+          ? qualification.error.code
+          : capacity.space <= 0n ? 'STOCK_LIMIT' : 'AD_LIMIT';
+        push({ kind: 'BAIT', baitId }, businessAvailable, businessReason, capacity.granted);
       }
       return rows;
     },

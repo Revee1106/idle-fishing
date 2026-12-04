@@ -20,7 +20,10 @@ function deep<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-function readFor(state: GameState, cfg: ConfigSnapshot, revisionForPersistence = '1'): ReadApi {
+function readFor(
+  state: GameState, cfg: ConfigSnapshot, revisionForPersistence = '1',
+  adCapability?: (target: import('@idle-fishing/contracts').AdTarget) => boolean,
+): ReadApi {
   return createReadApi({
     state: () => state,
     config: () => cfg,
@@ -29,6 +32,7 @@ function readFor(state: GameState, cfg: ConfigSnapshot, revisionForPersistence =
       status: 'READY', identity: { generation: '1', epoch: state.saveEpoch }, revision: revisionForPersistence,
     }),
     nextSeq: () => natFromBigInt(natToBigInt(state.lastClientCommandSeq) + 1n),
+    ...(adCapability === undefined ? {} : { adCapability }),
   });
 }
 
@@ -408,7 +412,10 @@ test('tanks and tankCatalog derive the exact aquarium geometry', () => {
 test('ad previews expose eligibility without spending quota or assets', () => {
   const cfg = commandConfig();
   const state = freshState(cfg);
-  const read = readFor(state, cfg);
+  const noCapability = readFor(state, cfg).adOptions();
+  assert.equal(noCapability.every((option) => option.available === false), true,
+    'an unknown platform capability never reports an executable ad');
+  const read = readFor(state, cfg, '1', () => true);
   const options = read.adOptions();
   const speed = options.find((option) => option.target.kind === 'SPEED')!;
   assert.equal(speed.available, true);
@@ -436,13 +443,15 @@ test('ad previews expose eligibility without spending quota or assets', () => {
     configVersion: cfg.version.configVersion,
   };
   withReport.reports[report.id] = report;
-  const goldOptions = readFor(withReport, cfg).adOptions().filter((option) => option.target.kind === 'GOLD');
+  const goldOptions = readFor(withReport, cfg, '1', () => true).adOptions()
+    .filter((option) => option.target.kind === 'GOLD');
   assert.equal(goldOptions.length, 1);
   assert.equal(goldOptions[0].rewardPreview, '5');
 
   const exhausted = deep(state) as GameState;
   exhausted.ads.usedByDay[exhausted.ads.quotaDay] = { SPEED: 6 };
-  const limited = readFor(exhausted, cfg).adOptions().find((option) => option.target.kind === 'SPEED')!;
+  const limited = readFor(exhausted, cfg, '1', () => true).adOptions()
+    .find((option) => option.target.kind === 'SPEED')!;
   assert.equal(limited.available, false);
   assert.equal(limited.reason, 'AD_LIMIT');
 });

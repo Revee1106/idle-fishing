@@ -41,7 +41,7 @@ const init = await app.initialize();
 约束：
 - 缺少 `versions/engine/save/clock/identity/storageDomain` 时构造函数直接抛错；不存在默认成功保存器或默认广告能力。
 - 应用层不会读取 `Date.now`、不分配 seq、不直接改 `GameState`。
-- `initialize()` 共享正在进行的 Promise；完成后再次调用会重新 `load()`（用于 `DELETED` 复核）。
+- `initialize()` 共享正在进行的 Promise；完成后再次调用是**幂等状态读取**（R1-01）：健康 RUNNING/BACKGROUND/OFFLINE_SETTLING 直接返回当前状态与真实 revision，不重新读取存档、不覆盖已发布进度、不重置时钟锚点、不重复通知。`DELETED` 重复调用仍只报告 `DELETED`；首提交未确认时保持 `ERROR` 并等待 `recoverSave`。
 
 ## 3. 运行状态（RunState）
 
@@ -107,7 +107,7 @@ app.read.tanks();            // 鱼缸占用（与 MOVE_FISH 同一空间算法�
 app.read.tankCatalog();      // 鱼缸目录公开字段
 app.read.reports(req);       // 已完成离线报告（只读，不重算收益）
 app.read.statistics();       // 生涯聚合
-app.read.adOptions();        // 广告资格预览（不占额度、不发奖）
+app.read.adOptions();        // 广告可执行资格预览（= 运行态 + 平台能力 + 业务资格；不占额度、不发奖）
 app.read.adStatus();         // 当前请求状态（不返凭证）
 app.read.admission(selection); // 正式 M02 公开准入
 app.read.equipmentCatalog(); // 装备目录（隐藏未获得特殊竿不展示）
@@ -161,7 +161,9 @@ await app.initialize();
 
 - 真实三槽存档/扫描/恢复/迁移/删除物理证据：IF-009。
 - 离线补算与报告生成（APP-T03 检查点）：IF-009。
-- 真实广告请求/回调/发奖：IF-010；当前 `BEGIN_AD` 在无协调器时返回 `AD_UNAVAILABLE`。
+- 真实广告请求/回调/发奖：IF-010；当前 `BEGIN_AD` 在无协调器、协调器 `isAvailable(target)=false` 或饵未合法解锁/不可正常取得时返回 `AD_UNAVAILABLE`，且不会调用 `beginAd`。
+- `adOptions().available` 只有在 `RUNNING + READY`、平台能力可用、无活动请求且业务资格满足时才为 `true`；不可执行原因依次为 `NOT_RUNNING / AD_UNAVAILABLE / AD_IN_PROGRESS / AD_LIMIT / STOCK_LIMIT`。`rewardPreview` 可在不可用时保留。
+- 健康实例调用 `recoverSave()` 返回 `{outcome:'FAILED', reason:'CONCURRENT_RECOVERY_STATE_CHANGED'}`（不改变业务状态）；仅在 `persistence=FROZEN` 时走真实恢复。`CONFIRM_CORRUPT_MARKER` 必须携带最近一次合法预览的凭证，否则 `CORRUPT_MARKER_NO_VALID_SAVE`。
 - 微信真机、性能与正式内容：后续工作包。
 - `engineVersion` 保持 `engine.v0.3`，`schemaVersion` 保持 `1`。
 
