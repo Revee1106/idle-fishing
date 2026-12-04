@@ -1,4 +1,4 @@
-import type { ConfigUsage, FilePort, GameState, SaveEnvelope, SaveIdentity, VersionResolver } from '@idle-fishing/contracts';
+import type { ConfigUsage, FilePort, GameState, MigrationApi, SaveEnvelope, SaveIdentity, VersionResolver } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical } from '@idle-fishing/game-config';
 import { isNat } from '@idle-fishing/game-core/math';
 import { record } from './save-schema.ts';
@@ -87,7 +87,7 @@ type SlotData = { envelope: SaveEnvelope; raw: string; schemaVersion: number };
 export type Slot =
   | { slot: number; kind: 'EMPTY' | 'CORRUPT' | 'IO' }
   | ({ slot: number; kind: 'UNSUPPORTED'; detail?: string } & SlotData)
-  | ({ slot: number; kind: 'VALID'; state: GameState } & SlotData);
+  | ({ slot: number; kind: 'VALID'; state: GameState; source?: unknown } & SlotData);
 export type CompleteSlot = Extract<Slot, { kind: 'VALID' | 'UNSUPPORTED' }>;
 
 export function makeEnvelope(state: Readonly<GameState>, revision: string): SaveEnvelope {
@@ -98,7 +98,7 @@ export function makeEnvelope(state: Readonly<GameState>, revision: string): Save
   return { magic, format, revision, epoch, payload, sha256: sha256HexCanonical([magic, format, revision, epoch, payload]) };
 }
 
-export function decodeSlot(slot: number, raw: string | null, versions: VersionResolver, usage: ConfigUsage): Slot {
+export function decodeSlot(slot: number, raw: string | null, versions: VersionResolver, usage: ConfigUsage, migration?: MigrationApi): Slot {
   if (raw === null) return { slot, kind: 'EMPTY' };
   try {
     const parsed: unknown = JSON.parse(raw);
@@ -112,6 +112,15 @@ export function decodeSlot(slot: number, raw: string | null, versions: VersionRe
     if (!record(state) || state.saveEpoch !== epoch || canonicalStringify(state) !== payload) return { slot, kind: 'CORRUPT' };
     const { schemaVersion } = saveVersion(state);
     const envelope: SaveEnvelope = { magic, format, revision, epoch, payload, sha256 };
+    if (schemaVersion < 1 && migration) {
+      const migrated = migration.migrate(state, schemaVersion, 1);
+      if (!migrated.ok || migrated.data.saveEpoch !== epoch) {
+        return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
+      }
+      const verified = validateSaveState(migrated.data, versions, usage);
+      if (!verified.ok) return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
+      return { slot, kind: 'VALID', raw, envelope, schemaVersion, state: verified.data, source: state };
+    }
     const result = validateSaveState(state, versions, usage);
     if (result.ok) return { slot, kind: 'VALID', raw, envelope, state: result.data, schemaVersion };
     if (result.error.code === 'VERSION_UNSUPPORTED') {

@@ -1,6 +1,6 @@
 import type {
   CommitResult, ConfigUsage, ControlledCorruptMarkerRecoveryConfirmation, CorruptMarkerRecoveryPreview,
-  DeleteBinding, FilePort, GameState, Id, LoadResult, Nat, RepositoryRecoverOptions,
+  DeleteBinding, FilePort, GameState, Id, LoadResult, MigrationApi, Nat, RepositoryRecoverOptions,
   RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, VersionResolver,
 } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical, sha256HexUtf8 } from '@idle-fishing/game-config';
@@ -23,6 +23,8 @@ export interface ThreeSlotSaveOptions {
   versions: VersionResolver;
   newId(): Id;
   usage?: ConfigUsage;
+  migration?: MigrationApi;
+  recoveryWall?(): number;
 }
 
 type ValidSlot = Extract<Slot, { kind: 'VALID' }>;
@@ -99,7 +101,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     }));
     const [generationRaw, historyRaw, txRaw] = records;
     const all: Slot[] = records.slice(3).map((read, i) => isIO(read) ? { kind: 'IO', slot: i }
-      : decodeSlot(i, read.raw, versions, this.usage));
+      : decodeSlot(i, read.raw, versions, this.usage, this.options.migration));
     let generation: Generation | null = null;
     let history: History | null = null;
     let transaction: Transaction | null = null;
@@ -151,7 +153,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
 
   private valid(scan: Scan, slot: ValidSlot, recovered: boolean): Valid {
     return this.attach({
-      kind: 'VALID', state: slot.state, schemaVersion: slot.schemaVersion, epoch: slot.envelope.epoch,
+      kind: 'VALID', state: slot.source ?? slot.state, schemaVersion: slot.schemaVersion, epoch: slot.envelope.epoch,
       revision: slot.envelope.revision, recovered,
     }, identityOf(scan.generation));
   }
@@ -216,7 +218,10 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   }
 
   load(): Promise<LoadResult> {
-    return this.withLock(async () => this.classify(await this.scan()), reason => ({ kind: 'FROZEN', reason, confirmedFloor: null }));
+    return this.withLock(async () => {
+      const scan = await this.scan();
+      return this.attach(this.classify(scan), identityOf(scan.generation));
+    }, reason => ({ kind: 'FROZEN', reason, confirmedFloor: null }));
   }
 
   beginEpoch(epoch: Id): Promise<Result<void>> {
@@ -266,6 +271,16 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     mutate();
     try {
       await writeMetadata(files, domain, transactionPath, marker);
+    } catch {
+      this.verification = true;
+      try {
+        const observed = await files.read(transactionPath);
+        // Repair the intent if the write demonstrably left the marker absent.
+        if (observed === null) await writeMetadata(files, domain, transactionPath, marker);
+      } catch { /* The next scan treats unresolved marker evidence as frozen. */ }
+      return { kind: 'FAILED', detail: 'write-ahead marker was not confirmed before the candidate write' };
+    }
+    try {
       await writeReadBack(files, slots[slot], canonicalStringify(envelope));
       await this.confirm(marker);
     } catch {
@@ -343,6 +358,11 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
     const identity = identityOf(scan.generation);
     const highest = scan.complete[0];
+    const wall = this.options.recoveryWall?.();
+    const recoveredState = highest?.kind === 'VALID' ? highest.state : options.initialCommitState;
+    if (wall !== undefined && (!Number.isSafeInteger(wall) || wall < (recoveredState?.clock.highWaterMs ?? 0))) {
+      return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+    }
     if (options.mode === 'CONFIRM_CORRUPT_MARKER') {
       const active = this.preview;
       if (!active || !scan.txCorrupt || scan.issue || scan.conflict ||
@@ -365,16 +385,9 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       if (envelope.sha256 !== this.initial.hash || (tx && envelope.sha256 !== tx.candidate)) {
         return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
       }
-      if (highest?.kind === 'VALID' && highest.envelope.sha256 === envelope.sha256 && tx) {
-        mutate();
-        await writeReadBack(this.options.files, slots[highest.slot], highest.raw);
-        await this.confirm(tx);
-        this.initial = null;
-        this.verification = false;
-      } else {
-        const commit = await this.writeCandidate(candidate, scan, identity, null, mutate);
-        if (commit.kind !== 'COMMITTED') return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
-      }
+      if (highest && highest.envelope.sha256 !== envelope.sha256) return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+      const commit = await this.writeCandidate(candidate, scan, identity, null, mutate);
+      if (commit.kind !== 'COMMITTED') return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
       return this.recoveredLoad();
     }
     if (!tx && !this.verification) return load;
@@ -411,9 +424,22 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     return result.kind === 'VALID' && highest?.kind === 'VALID' ? this.valid(scan, highest, true) : result;
   }
 
+  private deletionIdentity(scan: Scan): SaveIdentity | null {
+    if (scan.generation) return identityOf(scan.generation);
+    // A damaged generation file may still have corroborating, domain-bound
+    // history or transaction metadata. This identity is only for retirement.
+    let history: History | null = null;
+    let tx: Transaction | null = null;
+    try { history = parseHistory(scan.records[1].raw ?? null, this.options.domain); } catch { /* no verified history */ }
+    try { tx = parseTransaction(scan.records[2].raw ?? null, this.options.domain); } catch { /* no verified transaction */ }
+    if (history && tx && !sameEpoch(history, tx)) return null;
+    const known = history ?? tx;
+    return known ? { generation: known.generation, epoch: known.epoch } : null;
+  }
+
   private binding(scan: Scan): DeleteBinding {
     return {
-      domain: this.options.domain, identity: identityOf(scan.generation),
+      domain: this.options.domain, identity: this.deletionIdentity(scan),
       revision: scan.complete[0]?.envelope.revision ?? scan.floor, evidenceHash: this.evidence(scan),
     };
   }
@@ -423,6 +449,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       const scan = await this.scan();
       if (scan.records.some(isIO)) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
       const { identity, revision, evidenceHash } = this.binding(scan);
+      if (!identity) return fail('SAVE_CORRUPT', 'no verifiable generation to retire');
       return ok({ identity, revision, evidenceHash });
     }, reason => fail('SAVE_IO', reason));
   }
@@ -437,10 +464,11 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       if (scan.records.some(isIO)) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
       if (scan.generation?.epoch === null || scan.records.every(read => read.raw === null) ||
           !same(this.binding(scan), binding)) return fail('CONFIRM_REQUIRED', 'save evidence changed');
-      const previous = scan.generation;
+      const previous = this.deletionIdentity(scan);
       if (!previous) return fail('SAVE_CORRUPT', 'generation cannot be established');
-      const epoch = previous.epoch!;
-      const tombstone = { generation: nextRevision(previous.generation), epoch: null, retired: [...previous.retired, epoch] };
+      const retired = new Set([...(scan.generation?.retired ?? []), previous.epoch]);
+      for (const slot of scan.complete) retired.add(slot.envelope.epoch);
+      const tombstone = { generation: nextRevision(previous.generation), epoch: null, retired: [...retired] };
       try {
         await writeMetadata(this.options.files, this.options.domain, generationPath, tombstone);
       } catch {

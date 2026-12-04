@@ -20,6 +20,7 @@ const REMAINING_TS_SPECIFIER = /(?:from\s*["']|import\s*\(\s*["'])\.{1,2}\/[^"']
 const BARE_REWRITES = [
   ['@idle-fishing/game-core/engine', '../../../game-core/dist/cocos/engine/index.mjs'],
   ['@idle-fishing/game-core/models', '../../../game-core/dist/cocos/models/index.mjs'],
+  ['@idle-fishing/game-core/environment', '../../../game-core/dist/cocos/environment/index.mjs'],
   ['@idle-fishing/game-core/math', '../../../game-core/dist/cocos/math/index.mjs'],
   ['@idle-fishing/game-core/faults', '../../../game-core/dist/cocos/faults.mjs'],
   ['@idle-fishing/game-config', '../../../game-config/dist/cocos/index.mjs'],

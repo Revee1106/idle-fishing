@@ -8,7 +8,7 @@
  */
 import type {
   AdTarget, ClockProvider, ConfigUsage, EngineApi, ErrorCode, Id, IdentityProvider, LifecycleProvider,
-  Result, SaveIdentity, SaveRepository, TelemetryProvider, VersionResolver, Nat,
+  MigrationApi, RecoveryOwner, Result, SaveIdentity, SaveRepository, TelemetryProvider, VersionResolver, Nat,
 } from '@idle-fishing/contracts';
 
 /**
@@ -47,6 +47,8 @@ export interface GameApplicationOptions {
   readonly ad?: AdCoordinator;
   readonly deleteEvidence?: DeleteEvidencePort;
   readonly lifecycle?: LifecycleProvider;
+  readonly recoveryOwner?: RecoveryOwner;
+  readonly migration?: MigrationApi;
   readonly telemetry?: TelemetryProvider;
   readonly usage?: ConfigUsage;
 }
@@ -65,8 +67,9 @@ export function storageErrorFor(reason: string): ErrorCode {
     case 'HISTORY_STATE_CORRUPT':
       return 'SAVE_CORRUPT';
     case 'VERSION_UNSUPPORTED':
-    case 'MIGRATION_FAILED':
       return 'VERSION_UNSUPPORTED';
+    case 'MIGRATION_FAILED':
+      return 'MIGRATION_FAILED';
     case 'SAVE_UNCERTAIN':
     case 'PENDING_RECOVERY_REQUIRED':
     case 'CONCURRENT_RECOVERY_STATE_CHANGED':

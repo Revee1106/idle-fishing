@@ -13,14 +13,19 @@ import type {
   PersistenceView, ReadApi, RecoverSaveRequest, RecoveryResult, Result, RunState, SaveFailure, SaveIdentity,
   StartNewGameReply,
 } from '@idle-fishing/contracts';
-import { initializeState, validateCommand } from '@idle-fishing/game-core/engine';
+import { initializeState, resumeFishing, sameVersion, validateCommand } from '@idle-fishing/game-core/engine';
 import { CoreFault } from '@idle-fishing/game-core/faults';
 import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math';
-import { sha256HexCanonical } from '@idle-fishing/game-config';
+import { canonicalStringify, sha256HexCanonical } from '@idle-fishing/game-config';
+import { coreModels } from '@idle-fishing/game-core/models';
 import { createReadApi } from './views.ts';
 import { adBusinessQualification } from './ad-policy.ts';
 import { SerialQueue } from './queue.ts';
 import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOptions } from './ports.ts';
+import { ThreeSlotSaveRepository, type ThreeSlotSaveOptions } from './save-repository.ts';
+import { trimSaveHistory } from './save-retention.ts';
+import { activeAdPending, migrateConfiguration } from './save-migration.ts';
+import { validateSaveState } from './save-validation.ts';
 
 const MAX_ADVANCE_SLICES = 10_000;
 const COMMAND_ABORT_ERRORS = new Set<ErrorCode>([
@@ -104,9 +109,14 @@ export class GameApplication implements ApplicationApi {
 
   private activeChallenge: DeleteChallenge | null = null;
   private deleteConsumed = false;
+  private readonly formalSave: ThreeSlotSaveRepository | null;
+  private foreground = true;
+  private clockFrozen = false;
+  private structurePending = false;
 
   constructor(options: GameApplicationOptions) {
     this.options = options;
+    this.formalSave = options?.save instanceof ThreeSlotSaveRepository ? options.save : null;
     if (!options || typeof options !== 'object') throw new Error('application options are required');
     for (const name of ['versions', 'engine', 'save', 'clock', 'identity'] as const) {
       if (!options[name] || typeof options[name] !== 'object') throw new Error(`missing required dependency: ${name}`);
@@ -215,7 +225,7 @@ export class GameApplication implements ApplicationApi {
     }
     const tolerance = config.persistence.clockToleranceMs;
     if (!Number.isSafeInteger(tolerance) || tolerance < 0) return fail('CONFIG_INVALID', 'clockToleranceMs is invalid');
-    if (wall + tolerance < state.clock.highWaterMs) {
+    if (state.clock.highWaterMs - wall > tolerance) {
       return fail('CLOCK_ERROR', 'the device wall clock moved before the stored high-water mark');
     }
     if (this.anchorMonoMs === null || this.anchorLogicalMs === null || mono < this.anchorMonoMs) {
@@ -281,6 +291,11 @@ export class GameApplication implements ApplicationApi {
     }
     let result;
     try {
+      if (this.formalSave) {
+        const config = this.options.versions.get(candidate.version);
+        if (!config) return fail('VERSION_UNSUPPORTED', candidate.version.configVersion);
+        trimSaveHistory(candidate, config, this.options.versions);
+      }
       result = await this.options.save.commit(deepCopy(candidate), this.physicalRevision);
     } catch {
       this.freezePersistence('IO_UNAVAILABLE');
@@ -335,6 +350,7 @@ export class GameApplication implements ApplicationApi {
       // only unconfirmed private candidates may go through the recovery path
       // (doc 19 §6; R1-01). Repeated initialize() is an idempotent status read.
       if (this.state !== null && this.currentEpoch !== null) {
+        if (this.clockFrozen) return fail('CLOCK_ERROR', 'the wall clock is below the accepted high-water mark');
         return { ok: true, data: { state: this.runStateValue, revision: this.state.stateRevision, reportIds: [] } };
       }
       if (this.pendingInitial !== null) {
@@ -370,6 +386,7 @@ export class GameApplication implements ApplicationApi {
         this.freezePersistence('IO_UNAVAILABLE', null);
         return fail('SAVE_IO', 'the save load threw unexpectedly');
       }
+      this.identityValue = this.formalSave?.identityFor(load) ?? this.identityValue;
       switch (load.kind) {
         case 'EMPTY': {
           const created = await this.createGameRecord('INITIALIZING');
@@ -391,6 +408,12 @@ export class GameApplication implements ApplicationApi {
           const adopted = this.adoptLoaded(load);
           if (!adopted.ok) {
             return { ok: true, data: { state: 'ERROR', revision: '0', reportIds: [] } };
+          }
+          if (this.formalSave) {
+            const restored = await this.restoreForeground(true);
+            if (!restored.ok) return restored;
+            this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+            return { ok: true, data: { state: this.runStateValue, revision: this.state!.stateRevision, reportIds: restored.data } };
           }
           this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
           return {
@@ -419,7 +442,8 @@ export class GameApplication implements ApplicationApi {
           this.runStateValue = 'ERROR';
           this.persistenceValue = {
             status: 'FROZEN',
-            reason: load.kind === 'CORRUPT' ? 'SAVE_CORRUPT' : 'VERSION_UNSUPPORTED',
+            reason: load.kind === 'CORRUPT' ? 'SAVE_CORRUPT'
+              : load.detail === 'MIGRATION_FAILED' ? 'MIGRATION_FAILED' : 'VERSION_UNSUPPORTED',
             confirmedFloor: null,
           };
           this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
@@ -434,13 +458,34 @@ export class GameApplication implements ApplicationApi {
   }
 
   private adoptLoaded(load: Extract<LoadResult, { kind: 'VALID' }>): Result<void> {
-    if (!isLoadableState(load.state)) {
+    let raw = load.state;
+    const migration = this.options.migration;
+    this.structurePending = false;
+    if (this.formalSave && migration && load.schemaVersion < 1) {
+      const result = migration.migrate(raw, load.schemaVersion, 1);
+      if (!result.ok) {
+        this.runStateValue = 'ERROR';
+        this.freezePersistence('MIGRATION_FAILED', load.revision);
+        return result;
+      }
+      raw = result.data;
+      this.structurePending = true;
+    }
+    if (!isLoadableState(raw)) {
       this.runStateValue = 'ERROR';
       this.persistenceValue = { status: 'FROZEN', reason: 'SAVE_CORRUPT', confirmedFloor: load.revision };
       this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
       return fail('SAVE_CORRUPT', 'the loaded payload is not a valid game state');
     }
-    const state = load.state;
+    const state = raw;
+    if (this.formalSave) {
+      const verified = validateSaveState(raw, this.options.versions, this.options.usage);
+      if (!verified.ok) {
+        this.runStateValue = 'ERROR';
+        this.freezePersistence(verified.error.code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'SAVE_CORRUPT', load.revision);
+        return verified;
+      }
+    }
     if (state.saveEpoch !== load.epoch) {
       this.runStateValue = 'ERROR';
       this.persistenceValue = { status: 'FROZEN', reason: 'SAVE_CORRUPT', confirmedFloor: load.revision };
@@ -456,8 +501,10 @@ export class GameApplication implements ApplicationApi {
     }
     this.currentEpoch = load.epoch;
     this.physicalRevision = load.revision;
-    if (this.generationBig === 0n) this.generationBig = 1n;
-    this.identityValue = { generation: natFromBigInt(this.generationBig), epoch: load.epoch };
+    const identity = this.formalSave?.identityFor(load);
+    if (this.formalSave && !identity) return fail('SAVE_CORRUPT', 'the load has no authoritative generation');
+    if (!this.formalSave && this.generationBig === 0n) this.generationBig = 1n;
+    this.identityValue = identity ?? { generation: natFromBigInt(this.generationBig), epoch: load.epoch };
     this.state = deepCopy(state);
     this.confirmed = deepCopy(state);
     this.dirty = false;
@@ -497,7 +544,7 @@ export class GameApplication implements ApplicationApi {
         : code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'SAVE_UNCERTAIN', null);
       return { ok: false, error: begin.error };
     }
-    this.generationBig += 1n;
+    if (!this.formalSave) this.generationBig += 1n;
     this.currentEpoch = epoch;
     this.physicalRevision = '0';
     const initial = initializeState(config, { playerId, saveEpoch: epoch, rootSeed: seed, at });
@@ -523,7 +570,13 @@ export class GameApplication implements ApplicationApi {
     this.state = initial;
     this.confirmed = deepCopy(initial);
     this.dirty = false;
-    this.identityValue = { generation: natFromBigInt(this.generationBig), epoch };
+    const generation = this.formalSave?.identityFor(commit);
+    if (this.formalSave && !generation) {
+      this.runStateValue = 'ERROR';
+      this.freezePersistence('SAVE_UNCERTAIN');
+      return fail('SAVE_UNCERTAIN', 'the committed save has no authoritative generation');
+    }
+    this.identityValue = generation ?? { generation: natFromBigInt(this.generationBig), epoch };
     this.persistenceValue = { status: 'READY', identity: this.currentIdentity()!, revision: commit.revision };
     this.runStateValue = 'RUNNING';
     this.lastCommitMonoMs = this.options.clock.monotonicNowMs();
@@ -592,8 +645,11 @@ export class GameApplication implements ApplicationApi {
       if (!result.ok) return result;
       const data = result.data;
       candidate = data.state;
-      if (wall >= candidate.clock.highWaterMs) candidate.clock.lastWallMs = wall;
-      candidate.clock.highWaterMs = Math.max(candidate.clock.highWaterMs, candidate.cursorMs);
+      const prior = candidate.clock.highWaterMs;
+      candidate.clock.highWaterMs = Math.max(prior, candidate.cursorMs);
+      if (wall >= prior && (!this.formalSave || wall <= candidate.clock.highWaterMs)) {
+        candidate.clock.lastWallMs = wall;
+      }
       const notices: ApplicationNotice[] = (data.baitOverflow ?? []).map((notice) => ({ kind: 'BAIT_OVERFLOW', ...notice }));
       if (data.mustCommit || notices.length > 0) {
         const committed = await this.commitCandidate(candidate);
@@ -653,7 +709,21 @@ export class GameApplication implements ApplicationApi {
         if (!receipt || receipt.seq !== seq) {
           return fail('INVARIANT_VIOLATION', 'the stored command receipt does not match the last sequence');
         }
-        if (receipt.requestHash === requestHash) return deepCopy(receipt.reply);
+        if (receipt.requestHash === requestHash) {
+          if (this.formalSave) {
+            const observed = await this.formalSave.load();
+            const identity = this.formalSave.identityFor(observed);
+            if (identity?.epoch !== this.currentEpoch || identity?.generation !== this.identityValue?.generation) {
+              this.freezePersistence('SAVE_UNCERTAIN');
+              return fail('NOT_RUNNING', 'SAVE_EPOCH_CHANGED');
+            }
+            if (observed.kind !== 'VALID' || observed.revision !== this.physicalRevision) {
+              this.freezePersistence('SAVE_UNCERTAIN');
+              return fail('SAVE_UNCERTAIN', 'the confirmed command receipt is no longer current');
+            }
+          }
+          return deepCopy(receipt.reply);
+        }
         return fail('COMMAND_CONFLICT', 'the same sequence was used with a different request');
       }
       if (seqBig !== lastBig + 1n) return fail('INVALID_ARGUMENT', 'the command sequence must be contiguous');
@@ -782,6 +852,12 @@ export class GameApplication implements ApplicationApi {
   // -------------------------------------------------------------- lifecycle
 
   onHide(): Promise<Result<void>> {
+    if (this.formalSave) {
+      this.foreground = false;
+      if (this.runStateValue === 'OFFLINE_SETTLING') {
+        return this.queue.enqueue('hide', async () => ({ ok: true, data: undefined }));
+      }
+    }
     return this.queue.enqueue('hide', () => this.hideTask());
   }
 
@@ -803,31 +879,9 @@ export class GameApplication implements ApplicationApi {
         this.publish(['RUN_STATE_CHANGED']);
         return { ok: true, data: undefined };
       }
-      let permanent = 0;
-      for (const tier of config.offline.tiers) {
-        if (natToBigInt(tier.minLevel) <= natToBigInt(current.level)) {
-          permanent = Math.max(permanent, tier.allowanceMs);
-        }
-      }
-      if (!Number.isSafeInteger(permanent) || permanent <= 0) {
-        return fail('CONFIG_INVALID', 'no offline allowance tier matches the player level');
-      }
-      const extension = current.ads.nextOfflineExtensionMs;
-      if (!Number.isSafeInteger(extension) || extension < 0) return fail('CONFIG_INVALID', 'nextOfflineExtensionMs is invalid');
-      const allowance = Math.min(permanent + extension, config.offline.maxMs);
-      if (!Number.isSafeInteger(allowance) || allowance <= 0) return fail('CONFIG_INVALID', 'the offline allowance is invalid');
-      const startedAt = current.cursorMs;
-      const deadline = startedAt + allowance;
-      if (!Number.isSafeInteger(deadline)) return fail('NUMERIC_LIMIT', 'the offline deadline exceeds the safe range');
-      const sessionId = `${current.saveEpoch}:offline:${current.nextObjectSeq}`;
-      current.nextObjectSeq = natFromBigInt(natToBigInt(current.nextObjectSeq) + 1n);
-      current.offline = {
-        id: sessionId, startedAt, allowanceMs: allowance, deadline, settledUntil: startedAt,
-        extensionMs: extension, acc: zeroOfflineAcc(),
-      };
-      current.ads.nextOfflineExtensionMs = 0;
-      current.stateRevision = natFromBigInt(natToBigInt(current.stateRevision) + 1n);
-      const committed = await this.commitCandidate(current);
+      const session = this.openOffline(current, config);
+      if (!session.ok) return session;
+      const committed = await this.commitCandidate(session.data);
       if (!committed.ok) return committed;
       this.runStateValue = 'BACKGROUND';
       this.publish(['STATE_CHANGED', 'RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
@@ -837,12 +891,45 @@ export class GameApplication implements ApplicationApi {
     }
   }
 
+  private openOffline(current: GameState, config: ConfigSnapshot): Result<GameState> {
+    let permanent = 0;
+    for (const tier of config.offline.tiers) {
+      if (natToBigInt(tier.minLevel) <= natToBigInt(current.level)) {
+        permanent = Math.max(permanent, tier.allowanceMs);
+      }
+    }
+    if (!Number.isSafeInteger(permanent) || permanent <= 0) {
+      return fail('CONFIG_INVALID', 'no offline allowance tier matches the player level');
+    }
+    const extension = current.ads.nextOfflineExtensionMs;
+    if (!Number.isSafeInteger(extension) || extension < 0) return fail('CONFIG_INVALID', 'nextOfflineExtensionMs is invalid');
+    const allowance = Math.min(permanent + extension, config.offline.maxMs);
+    if (!Number.isSafeInteger(allowance) || allowance <= 0) return fail('CONFIG_INVALID', 'the offline allowance is invalid');
+    const startedAt = current.cursorMs;
+    const deadline = startedAt + allowance;
+    if (!Number.isSafeInteger(deadline)) return fail('NUMERIC_LIMIT', 'the offline deadline exceeds the safe range');
+    const sessionId = `${current.saveEpoch}:offline:${current.nextObjectSeq}`;
+    current.nextObjectSeq = natFromBigInt(natToBigInt(current.nextObjectSeq) + 1n);
+    current.offline = {
+      id: sessionId, startedAt, allowanceMs: allowance, deadline, settledUntil: startedAt,
+      extensionMs: extension, acc: zeroOfflineAcc(),
+    };
+    current.ads.nextOfflineExtensionMs = 0;
+    current.stateRevision = natFromBigInt(natToBigInt(current.stateRevision) + 1n);
+    return { ok: true, data: current };
+  }
+
   onShow(): Promise<Result<void>> {
+    if (this.formalSave) this.foreground = true;
     return this.queue.enqueue('show', () => this.showTask());
   }
 
   private async showTask(): Promise<Result<void>> {
     try {
+      if (this.formalSave && this.state && this.persistenceValue.status === 'READY') {
+        const restore = await this.restoreForeground(this.clockFrozen);
+        return restore.ok ? { ok: true, data: undefined } : restore;
+      }
       if (this.runStateValue === 'RUNNING') {
         if (this.state?.offline === undefined) {
           this.resetAnchors();
@@ -887,6 +974,137 @@ export class GameApplication implements ApplicationApi {
     }
   }
 
+  private async restoreForeground(synthesize: boolean): Promise<Result<Id[]>> {
+    const state = this.state;
+    const config = this.configForState();
+    if (!state || !config) return fail('NOT_RUNNING', 'no committed state');
+    const wall = this.options.clock.wallNowMs();
+    const mono = this.options.clock.monotonicNowMs();
+    // A duplicate SHOW on a running application must leave its monotonic anchor intact.
+    if (!synthesize && !state.offline && this.runStateValue === 'RUNNING') return { ok: true, data: [] };
+    if (!Number.isSafeInteger(wall) || wall < state.clock.highWaterMs ||
+        !Number.isSafeInteger(mono) || mono < 0) {
+      this.clockFrozen = true;
+      this.runStateValue = 'ERROR';
+      this.publish(['RUN_STATE_CHANGED']);
+      return fail('CLOCK_ERROR', 'the wall clock is below the accepted high-water mark or a clock sample is invalid', true);
+    }
+    this.clockFrozen = false;
+    const active = this.activeConfiguration();
+    if (!active.ok) return active;
+    if (!sameVersion(config.version, active.data.version) && activeAdPending(state)) {
+      this.runStateValue = 'ERROR';
+      this.freezePersistence('MIGRATION_FAILED');
+      return fail('MIGRATION_FAILED', 'advertising recovery must conclude before configuration changes');
+    }
+    if (!state.offline && synthesize && wall > state.cursorMs) {
+      const opened = this.openOffline(deepCopy(state), config);
+      if (!opened.ok) return opened;
+      const saved = await this.commitCandidate(opened.data);
+      if (!saved.ok) return saved;
+    }
+    if (!this.state!.offline) {
+      const upgraded = await this.upgradeSaveConfiguration(active.data);
+      if (!upgraded.ok) return upgraded;
+      this.runStateValue = 'RUNNING';
+      this.resetAnchors(mono);
+      return { ok: true, data: [] };
+    }
+    this.runStateValue = 'OFFLINE_SETTLING';
+    const offline = this.state!.offline;
+    if (offline.target === undefined) {
+      const locked = deepCopy(this.state!);
+      locked.offline!.target = Math.min(wall, offline.deadline);
+      locked.clock.highWaterMs = Math.max(locked.clock.highWaterMs, wall);
+      locked.clock.lastWallMs = Math.max(locked.clock.lastWallMs, wall);
+      locked.stateRevision = natFromBigInt(natToBigInt(locked.stateRevision) + 1n);
+      const saved = await this.commitCandidate(locked);
+      if (!saved.ok) return saved;
+    }
+    this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+    const target = this.state!.offline!.target!;
+    const fishing = await this.advanceOffline('OFFLINE', target, config);
+    if (!fishing.ok) return fishing;
+    if (!this.foreground) {
+      this.runStateValue = 'BACKGROUND';
+      this.publish(['RUN_STATE_CHANGED']);
+      return { ok: true, data: [] };
+    }
+    const finishedMono = this.options.clock.monotonicNowMs();
+    const worldTarget = Math.max(this.state!.cursorMs, wall + Math.max(0, finishedMono - mono));
+    if (!Number.isSafeInteger(worldTarget)) return fail('NUMERIC_LIMIT', 'invalid recovery world target');
+    const world = await this.advanceOffline('WORLD_ONLY', worldTarget, config);
+    if (!world.ok) return world;
+    if (!this.foreground) {
+      this.runStateValue = 'BACKGROUND';
+      this.publish(['RUN_STATE_CHANGED']);
+      return { ok: true, data: [] };
+    }
+    let final = deepCopy(this.state!);
+    const session = final.offline!;
+    const seq = session.id.slice(`${final.saveEpoch}:offline:`.length);
+    const id = `${final.saveEpoch}:report:${seq}`;
+    const { eligible, reward } = coreModels.offlineGold(session.acc, config);
+    const claimExpiresAt = final.cursorMs + config.ads.goldClaimWindowMs;
+    if (!Number.isSafeInteger(claimExpiresAt)) return fail('NUMERIC_LIMIT', 'report expiry is outside the safe time range');
+    final.reports[id] = {
+      id, sessionId: session.id, startedAt: session.startedAt, endedAt: final.cursorMs, deadline: session.deadline,
+      acc: session.acc, adEligibleGold: eligible, adRewardGold: reward, claimExpiresAt,
+      adClaimed: false, configVersion: config.version.configVersion,
+    };
+    delete final.offline;
+    if (final.fishing.pauseReason === 'OFFLINE_LIMIT') final = resumeFishing(final, true, this.options.versions);
+    final.stateRevision = natFromBigInt(natToBigInt(final.stateRevision) + 1n);
+    final.clock.lastWallMs = Math.max(final.clock.lastWallMs, wall);
+    const saved = await this.commitCandidate(final);
+    if (!saved.ok) return saved;
+    const upgraded = await this.upgradeSaveConfiguration(active.data);
+    if (!upgraded.ok) return upgraded;
+    this.runStateValue = this.foreground ? 'RUNNING' : 'BACKGROUND';
+    this.resetAnchors();
+    this.publish(['STATE_CHANGED', 'RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+    return { ok: true, data: [id] };
+  }
+
+  private async upgradeSaveConfiguration(active: ConfigSnapshot): Promise<Result<void>> {
+    const state = this.state!;
+    if (sameVersion(state.version, active.version) && !this.structurePending) return { ok: true, data: undefined };
+    this.runStateValue = 'MIGRATING';
+    this.publish(['RUN_STATE_CHANGED']);
+    const migrated = migrateConfiguration(state, active, this.options.versions, this.options.usage ?? 'RELEASE');
+    if (!migrated.ok) {
+      this.runStateValue = 'ERROR';
+      this.freezePersistence(migrated.error.code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'MIGRATION_FAILED');
+      return migrated;
+    }
+    const result = await this.commitCandidate(migrated.data);
+    if (!result.ok) return result;
+    this.structurePending = false;
+    return { ok: true, data: undefined };
+  }
+
+  private async advanceOffline(mode: 'OFFLINE' | 'WORLD_ONLY', target: Ms, config: ConfigSnapshot): Promise<Result<void>> {
+    // If an earlier checkpoint has already advanced world time beyond the fishing target,
+    // the original fishing interval is complete and must never be replayed.
+    while (this.state!.cursorMs < target) {
+      const state = this.state!;
+      const advanced = this.options.engine.advanceUntil(state, target, {
+        mode, versions: this.options.versions, maxNodes: config.persistence.checkpointMaxNodes,
+        ...(mode === 'OFFLINE' ? { deadline: state.offline!.deadline } : {}), allowStartAtTarget: false,
+      });
+      if (!advanced.ok) return advanced;
+      const candidate = advanced.data.state;
+      if (candidate.cursorMs === state.cursorMs && candidate.stateRevision === state.stateRevision) {
+        return fail('INVARIANT_VIOLATION', 'offline advancement made no progress');
+      }
+      candidate.clock.highWaterMs = Math.max(candidate.cursorMs, state.clock.highWaterMs);
+      const saved = await this.commitCandidate(candidate);
+      if (!saved.ok) return saved;
+      if (!this.foreground) break;
+    }
+    return { ok: true, data: undefined };
+  }
+
   // ------------------------------------------------------------- recoverSave
 
   recoverSave(request: RecoverSaveRequest): Promise<RecoveryResult> {
@@ -909,8 +1127,11 @@ export class GameApplication implements ApplicationApi {
             preview.confirmation.token !== request.confirmation.token) {
           return { outcome: 'FAILED', reason: 'CORRUPT_MARKER_NO_VALID_SAVE' };
         }
+        if (this.formalSave && canonicalStringify(preview.confirmation) !== canonicalStringify(request.confirmation)) {
+          return { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' };
+        }
       }
-      const owner = { isDestroyed: () => false };
+      const owner = this.options.recoveryOwner ?? { isDestroyed: () => false };
       let result: RecoveryResult;
       try {
         if (request.mode === 'STANDARD') {
@@ -934,6 +1155,13 @@ export class GameApplication implements ApplicationApi {
           return { outcome: 'FAILED', reason: 'TX_STATE_CORRUPT' };
         }
         this.pendingInitial = null;
+        if (this.formalSave) {
+          const restored = await this.restoreForeground(true);
+          if (!restored.ok) {
+            return { outcome: 'FAILED', reason: restored.error.code === 'CLOCK_ERROR'
+              ? 'CONCURRENT_RECOVERY_STATE_CHANGED' : 'PENDING_RECOVERY_REQUIRED' };
+          }
+        }
         this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
         return result;
       }
@@ -963,9 +1191,12 @@ export class GameApplication implements ApplicationApi {
       if (this.runStateValue === 'DELETED' && this.persistenceValue.status === 'DELETED') {
         return fail('NO_CHANGE', 'the save is already deleted');
       }
-      if (this.runStateValue !== 'RUNNING') return fail('NOT_RUNNING', `run state is ${this.runStateValue}`);
-      const gate = this.persistenceGate();
-      if (gate) return gate;
+      const frozen = this.formalSave !== null && this.persistenceValue.status === 'FROZEN';
+      if (!frozen && this.runStateValue !== 'RUNNING') return fail('NOT_RUNNING', `run state is ${this.runStateValue}`);
+      if (!frozen) {
+        const gate = this.persistenceGate();
+        if (gate) return gate;
+      }
       const evidencePort = this.options.deleteEvidence;
       if (!evidencePort) return fail('SAVE_IO', 'DELETE_EVIDENCE_UNAVAILABLE');
       let observed;
@@ -980,12 +1211,13 @@ export class GameApplication implements ApplicationApi {
         return fail('SAVE_IO', 'delete evidence is unavailable');
       }
       const identity = this.currentIdentity();
-      if (!identity) return fail('NOT_RUNNING', 'no active save identity');
-      if (observedData.identity?.epoch !== identity.epoch || observedData.identity.generation !== identity.generation ||
-          observedData.revision !== this.physicalRevision) {
+      if (!identity && !frozen) return fail('NOT_RUNNING', 'no active save identity');
+      if ((identity && (observedData.identity?.epoch !== identity.epoch || observedData.identity.generation !== identity.generation)) ||
+          (!frozen && observedData.revision !== this.physicalRevision)) {
         return fail('CONFIRM_REQUIRED', 'delete evidence no longer matches the active save');
       }
-      const config = this.configForState();
+      const active = this.activeConfiguration();
+      const config = this.configForState() ?? (frozen && active.ok ? active.data : null);
       if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
       const window = config.persistence.deleteConfirmMs;
       if (!Number.isSafeInteger(window) || window <= 0) return fail('CONFIG_INVALID', 'deleteConfirmMs is invalid');
@@ -1028,15 +1260,16 @@ export class GameApplication implements ApplicationApi {
       const wall = this.options.clock.wallNowMs();
       if (!Number.isSafeInteger(wall) || wall < 0) return fail('CONFIRM_REQUIRED', 'the wall clock is invalid');
       if (wall > challenge.expiresAt) return fail('CONFIRM_REQUIRED', 'the delete challenge expired');
-      if (this.runStateValue !== 'RUNNING') return fail('CONFIRM_REQUIRED', 'the save is no longer deletable');
-      if (this.persistenceValue.status !== 'READY') return fail('CONFIRM_REQUIRED', 'persistence is not ready');
+      const frozen = this.formalSave !== null && this.persistenceValue.status === 'FROZEN';
+      if (!frozen && (this.runStateValue !== 'RUNNING' || this.persistenceValue.status !== 'READY')) {
+        return fail('CONFIRM_REQUIRED', 'the save is no longer deletable');
+      }
       const identity = this.currentIdentity();
-      if (!identity || !challenge.binding.identity ||
-          challenge.binding.identity.epoch !== identity.epoch ||
-          challenge.binding.identity.generation !== identity.generation) {
+      if ((!identity && !frozen) || (identity && (challenge.binding.identity?.epoch !== identity.epoch ||
+          challenge.binding.identity.generation !== identity.generation))) {
         return fail('CONFIRM_REQUIRED', 'the save identity changed; request a new challenge');
       }
-      if (challenge.binding.revision !== null && challenge.binding.revision !== this.physicalRevision) {
+      if (!frozen && challenge.binding.revision !== this.physicalRevision) {
         return fail('CONFIRM_REQUIRED', 'the save revision changed; request a new challenge');
       }
       let cleared;
@@ -1069,4 +1302,17 @@ export class GameApplication implements ApplicationApi {
 /** Fail-fast constructor validating the required dependency boundary (doc 19 §6). */
 export function createGameApplication(options: GameApplicationOptions): GameApplication {
   return new GameApplication(options);
+}
+
+export interface PersistentGameApplicationOptions extends Omit<GameApplicationOptions, 'save' | 'deleteEvidence'> {
+  readonly storage: Pick<ThreeSlotSaveOptions, 'files' | 'lock'>;
+}
+
+export function createPersistentGameApplication(options: PersistentGameApplicationOptions): GameApplication {
+  const save = new ThreeSlotSaveRepository({
+    ...options.storage, versions: options.versions, domain: options.storageDomain,
+    newId: () => options.identity.newId(), usage: options.usage, migration: options.migration,
+    recoveryWall: () => options.clock.wallNowMs(),
+  });
+  return createGameApplication({ ...options, save, deleteEvidence: save });
 }

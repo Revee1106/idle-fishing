@@ -1,0 +1,35 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"ok":false,"error":{"code":"CONFIG_INVALID","retryable":false,"issues":[{"path":"/config/initial/warehouse.1/capacity","code":"CFG07_CHAIN_CAPACITY","message":"warehouse capacity must strictly increase","severity":"ERROR"},{"path":"/config/offline/tiers/0/allowanceMs","code":"CFG08_OFFLINE_MAX","message":"last tier must reach maxMs","severity":"ERROR"}]}}
+    at release (file:///E:/idle-fishing-backend/tests/backend/be-003/fixtures.ts:27:10)
+    at commandConfig (file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts:123:10)
+    at file:///E:/idle-fishing-backend/tests/backend/be-009/offline-fixture.ts:9:23
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
+✖ tests\backend\be-009\offline-consistency.test.ts (1870.475ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1911.6617
+
+✖ failing tests:
+
+test at tests\backend\be-009\offline-consistency.test.ts:1:1
+✖ tests\backend\be-009\offline-consistency.test.ts (1870.475ms)
+  'test failed'

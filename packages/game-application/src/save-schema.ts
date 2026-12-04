@@ -90,7 +90,7 @@ const failures = ['STRENGTH', 'HOOK', 'LINE_PHYSICAL', 'ROD_PHYSICAL', 'LINE_OPE
 const failure = oneOf(...failures);
 const failCounts = shape(Object.fromEntries(failures.map(key => [key, nat])));
 const stats = shape({ strength: nat, skill: nat, agility: nat, perception: nat, luck: nat });
-const version = shape({ schemaVersion: positive, engineVersion: id, configVersion: id } satisfies Shape<Version>);
+const version = shape({ schemaVersion: ms, engineVersion: id, configVersion: id } satisfies Shape<Version>);
 const selection = shape({ regionId: id, positionId: id, rodId: id, lineId: id, baitId: id });
 const cast = shape({ selection, stats, level: nat, version, requiredLineM: nonnegative, baitReferenceGold: nat, startedAt: ms });
 const environment = shape({ regionId: id, gameMs: ms, dayPhaseId: id, weatherId: id, activeEvents: ids });
@@ -180,7 +180,7 @@ const adTarget = byTag('kind', {
 const request = shape({
   id, seq: nat, expiresAt: ms, completedAt: optional(ms), target: adTarget,
   status: oneOf('CREATED', 'SHOWING', 'COMPLETED', 'REWARDED', 'CANCELLED', 'FAILED'),
-  createdAt: ms, quotaDay: id, quotaGroup: id, configVersion: id, reward: optional(nat),
+  createdAt: ms, quotaDay: nat, quotaGroup: id, configVersion: id, reward: optional(nat),
   durationMs: optional(ms), failureCode: optional(id),
 });
 const reply = shape({
@@ -215,7 +215,7 @@ const schema = shape({
   discoveryLog: dictionary(shape({ at: ms, sourceId: id, archiveId: optional(id) })),
   achievements: ids, cosmetics: ids, claims: ids, pity: nats, fishing, fish: dictionary(fish), archives: dictionary(archive),
   records: dictionary(recordEntry), recordHistory: array(shape({ scopeKey: id, kind: oneOf('MIN', 'MAX'), archiveId: id, at: ms })),
-  warehouseTierId: id, slotTierId: id, tanks: dictionary(shape({ id, typeId: id, slot: ms })),
+  warehouseTierId: id, slotTierId: id, tanks: dictionary(shape({ id, typeId: id, slot: positive })),
   stats: shape({ counts, failureCounts: failCounts, bySpecies: dictionary(speciesStats), byRegionSpecies: dictionary(speciesStats), dimensions: nats }),
   ledger: array(goldEntry), recentSettlements: array(settlement),
   environment: dictionary(shape({
@@ -226,7 +226,7 @@ const schema = shape({
   offline: optional(offline), reports: dictionary(report),
   ads: shape({
     speedUntil: ms, speedMultiplier: numberRange(1, Number.MAX_SAFE_INTEGER), nextOfflineExtensionMs: ms,
-    quotaDay: id, usedByDay: dictionary(dictionary(ms)), request: optional(request), lastTerminalSeq: nat, nextSeq: nat,
+    quotaDay: nat, usedByDay: dictionary(dictionary(ms)), request: optional(request), lastTerminalSeq: nat, nextSeq: nat,
   }),
   clock: shape({ lastWallMs: ms, highWaterMs: ms }), nextObjectSeq: nat, lastClientCommandSeq: nat,
   lastCommandReceipt: optional(shape({

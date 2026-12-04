@@ -20,7 +20,7 @@ export async function openNodeStore(path: string): Promise<{ files: FilePort; lo
   return {
     files: {
       async read(name) {
-        try { return await readFile(entry(name), 'utf8'); }
+        try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await readFile(entry(name))); }
         catch (error) { if (isMissing(error)) return null; throw error; }
       },
       async write(name, text) {

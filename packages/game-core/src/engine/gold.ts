@@ -16,6 +16,15 @@ export interface GoldRecordOptions {
   readonly autoSale?: { origin: AutoSaleOrigin; fishId: Id };
 }
 
+export function trimLedger(state: GameState, config: ConfigSnapshot): void {
+  const limit = config.inventory.maxLedgerEntries;
+  if (!Number.isSafeInteger(limit) || limit < 1) throw configFault('invalid ledger limit');
+  if (state.ledger.length > limit) {
+    state.ledger.sort((a, b) => a.at - b.at || (a.id === b.id ? 0 : a.id < b.id ? -1 : 1));
+    state.ledger.splice(0, state.ledger.length - limit);
+  }
+}
+
 /**
  * Apply one signed gold change to the candidate and append a trimmed ledger
  * entry. Settlement only produces non-negative deltas today, but the helper
@@ -54,9 +63,6 @@ export function recordGold(state: GameState, options: GoldRecordOptions): GoldEn
     else session.acc.goldOut = natFromBigInt(natToBigInt(session.acc.goldOut) - delta);
   }
   state.ledger.push(entry);
-  if (state.ledger.length > maxEntries) {
-    state.ledger.sort((a, b) => a.at - b.at || (a.id === b.id ? 0 : a.id < b.id ? -1 : 1));
-    state.ledger.splice(0, state.ledger.length - maxEntries);
-  }
+  trimLedger(state, config);
   return entry;
 }

@@ -25,7 +25,7 @@ function validPityAttempt(attempt: Attempt, outcome: TerminalOutcome): boolean {
   return outcome === 'FAILURE' && attempt.fight?.physicalPass === true;
 }
 
-function trimSettlements(state: GameState, config: ConfigSnapshot): void {
+export function trimSettlements(state: GameState, config: ConfigSnapshot): void {
   const limit = config.inventory.maxRecentSettlements;
   if (!Number.isSafeInteger(limit) || limit < 1) invalid('invalid settlement retention limit');
   if (state.recentSettlements.length > limit) {

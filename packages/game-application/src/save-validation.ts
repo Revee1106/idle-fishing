@@ -1,6 +1,8 @@
 import type { ConfigSnapshot, ConfigUsage, GameState, OfflineAccumulator, Result, Version, VersionResolver } from '@idle-fishing/contracts';
-import { validateAssets, validateFishing } from '@idle-fishing/game-core/engine';
-import { nextLevelXp, tankSpaceForFish } from '@idle-fishing/game-core/models';
+import { advanceEnvironment } from '@idle-fishing/game-core/environment';
+import { businessDay, validateAssets, validateFishing, worldConfigs } from '@idle-fishing/game-core/engine';
+import { coreModels, nextLevelXp, tankSpaceForFish } from '@idle-fishing/game-core/models';
+import { isNat } from '@idle-fishing/game-core/math';
 import { CoreFault } from '@idle-fishing/game-core/faults';
 import { canonicalStringify } from '@idle-fishing/game-config';
 import { fail } from './ports.ts';
@@ -71,8 +73,9 @@ function checkDefinitions(state: GameState, config: ConfigSnapshot, get: (versio
     planned(archive.fish, locked);
     check(own(config.species, archive.fish.speciesId)?.colors.some(color => color.id === archive.fish.colorId), 'archive.compatibility');
   }
+  const firstCatches = new Map(Object.values(state.archives).map(entry => [entry.fish.id, entry.catchAt]));
   for (const stats of [...Object.values(state.stats.bySpecies), ...Object.values(state.stats.byRegionSpecies)]) {
-    check(Object.values(state.archives).some(entry => entry.fish.id === stats.firstFishId && entry.catchAt === stats.firstAt) &&
+    check(firstCatches.get(stats.firstFishId) === stats.firstAt &&
       BigInt(stats.count) > 0n && stats.minG <= stats.maxG, 'stats.firstFishId');
   }
 }
@@ -83,10 +86,12 @@ function checkTanks(state: GameState, config: ConfigSnapshot): void {
   const usedSlots = new Set<number>();
   const usedSpace = new Map<string, bigint>();
   for (const [id, tank] of Object.entries(state.tanks)) {
-    check(id === tank.id && own(config.tanks, tank.typeId) && tank.slot < slots.capacity && !usedSlots.has(tank.slot), 'tanks');
+    check(id === tank.id && own(config.tanks, tank.typeId) && tank.slot <= slots.capacity && !usedSlots.has(tank.slot), 'tanks');
     usedSlots.add(tank.slot);
   }
   for (const fish of Object.values(state.fish)) {
+    const archive = own(state.archives, fish.archiveId);
+    check(archive && canonicalStringify(archive.flags) === canonicalStringify(fish.flags), 'fish.flags');
     if (fish.owner.kind !== 'TANK') continue;
     const tankId = fish.owner.tankId;
     const tank = own(state.tanks, tankId);
@@ -100,29 +105,45 @@ function checkTanks(state: GameState, config: ConfigSnapshot): void {
   }
 }
 
-function checkTimeline(state: GameState): void {
+function checkTimeline(state: GameState, get: (version: Version) => ConfigSnapshot): void {
   const { clock, cursorMs, offline, lastClientCommandSeq, lastCommandReceipt, ads } = state;
   check(clock.lastWallMs <= clock.highWaterMs && cursorMs <= clock.highWaterMs, 'clock');
+  check(ads.quotaDay === businessDay(cursorMs), 'ads.quotaDay');
+  check(state.nextObjectSeq !== '0', 'nextObjectSeq');
+  const sessionPrefix = `${state.saveEpoch}:offline:`;
+  const sessionSeq = (id: string): string => {
+    const seq = id.slice(sessionPrefix.length);
+    check(id.startsWith(sessionPrefix) && isNat(seq) && seq !== '0' &&
+      BigInt(seq) < BigInt(state.nextObjectSeq), 'offline.sessionId');
+    return seq;
+  };
   check(lastCommandReceipt === undefined
     ? lastClientCommandSeq === '0'
     : lastCommandReceipt.seq !== '0' && lastCommandReceipt.seq === lastClientCommandSeq &&
       (!lastCommandReceipt.reply.ok || BigInt(lastCommandReceipt.reply.data.revision) <= BigInt(state.stateRevision)),
   'lastCommandReceipt');
   if (offline) {
+    sessionSeq(offline.id);
     const { startedAt, allowanceMs, deadline, settledUntil, target, extensionMs, acc } = offline;
     check(allowanceMs <= MAX_OFFLINE_MS && deadline - startedAt === allowanceMs && extensionMs <= allowanceMs &&
       startedAt <= settledUntil && settledUntil <= cursorMs && settledUntil <= deadline &&
       (target === undefined ? settledUntil === startedAt : target >= settledUntil && target <= deadline) &&
-      BigInt(acc.fishingMs) + BigInt(acc.pausedMs) === BigInt(settledUntil - startedAt), 'offline.timeline');
+      BigInt(acc.fishingMs) + BigInt(acc.pausedMs) === BigInt(settledUntil - startedAt) &&
+      acc.lostMs === Math.max(0, cursorMs - deadline), 'offline.timeline');
     validateAccumulator(state, acc, true);
   }
   const sessions = new Set<string>();
   for (const [id, report] of Object.entries(state.reports)) {
+    check(id === `${state.saveEpoch}:report:${sessionSeq(report.sessionId)}`, 'offline.reportId');
     check(report.id === id && !sessions.has(report.sessionId) && report.sessionId !== offline?.id &&
       report.startedAt <= report.endedAt && report.endedAt <= cursorMs && report.deadline >= report.startedAt &&
       report.deadline - report.startedAt <= MAX_OFFLINE_MS && report.claimExpiresAt >= report.endedAt &&
       BigInt(report.adEligibleGold) <= BigInt(report.acc.newFishAutoSaleGold) &&
       (!report.adClaimed || report.adRewardGold !== '0'), 'report');
+    const config = get({ ...state.version, configVersion: report.configVersion });
+    const locked = coreModels.offlineGold(report.acc, config);
+    check(locked.eligible === report.adEligibleGold && locked.reward === report.adRewardGold &&
+      report.claimExpiresAt - report.endedAt === config.ads.goldClaimWindowMs, 'report.lockedReward');
     validateAccumulator(state, report.acc, !report.adClaimed && cursorMs < report.claimExpiresAt);
     sessions.add(report.sessionId);
   }
@@ -137,6 +158,7 @@ function checkTimeline(state: GameState): void {
       (request.completedAt === undefined || request.completedAt >= request.createdAt && request.completedAt <= request.expiresAt) &&
       (request.status !== 'COMPLETED' || request.completedAt !== undefined) &&
       (terminal || request.target.kind !== 'GOLD' || !!own(state.reports, request.target.reportId)), 'ads.request');
+    if (!terminal) get({ ...state.version, configVersion: request.configVersion });
   } else {
     check(BigInt(ads.nextSeq) === BigInt(ads.lastTerminalSeq) + 1n, 'ads.watermark');
   }
@@ -162,11 +184,14 @@ export function validateSaveState(raw: unknown, versions: VersionResolver, usage
     for (const archive of Object.values(raw.archives)) get(archive.cast.version);
     validateAssets(raw, config, config, versions);
     validateFishing(raw);
+    const environmental = worldConfigs(raw, versions);
+    for (const cfg of environmental) get(cfg.version);
+    advanceEnvironment(environmental, raw, raw.rootSeed, raw.cursorMs, 1);
     const xpRules = raw.fishing.prepare ? get(raw.fishing.prepare.cast.version) : config;
     check(BigInt(raw.xpInLevel) < BigInt(nextLevelXp(raw.level, xpRules)), 'xpInLevel');
     checkDefinitions(raw, config, get);
     checkTanks(raw, config);
-    checkTimeline(raw);
+    checkTimeline(raw, get);
     return { ok: true, data: raw };
   } catch (error) {
     const code = error instanceof CoreFault && error.code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'SAVE_CORRUPT';
@@ -184,8 +209,15 @@ export function validateSaveTransition(before: GameState, after: GameState): voi
   ];
   const old = watermarks(before);
   check(watermarks(after).every((value, index) => BigInt(value) >= BigInt(old[index])), 'business watermarks');
+  const change = (key: keyof GameState['stats']['counts']) => BigInt(after.stats.counts[key]) - BigInt(before.stats.counts[key]);
+  for (const key of Object.keys(before.stats.counts) as (keyof GameState['stats']['counts'])[]) {
+    check(change(key) >= 0n, `stats.counts.${key}`);
+  }
+  check(BigInt(after.gold) - BigInt(before.gold) === change('goldIn') - change('goldOut'), 'gold transaction balance');
+  check(BigInt(after.lastClientCommandSeq) <= BigInt(before.lastClientCommandSeq) + 1n, 'command sequence continuity');
+  check(Object.keys(before.rng.streams).every(key => own(after.rng.streams, key)), 'rng stream continuity');
   check(before.cursorMs <= after.cursorMs && before.clock.highWaterMs <= after.clock.highWaterMs &&
-    before.clock.lastWallMs <= after.clock.lastWallMs && before.ads.quotaDay <= after.ads.quotaDay, 'clock watermarks');
+    before.clock.lastWallMs <= after.clock.lastWallMs && BigInt(before.ads.quotaDay) <= BigInt(after.ads.quotaDay), 'clock watermarks');
   for (const field of ['claims', 'achievements', 'discoveries', 'ownedRods', 'ownedLines', 'ownedReusableBaits', 'unlockedRegions', 'discoveredPositions', 'cosmetics'] as const) {
     const next = new Set(after[field]);
     check(before[field].every(id => next.has(id)), field);
@@ -199,5 +231,18 @@ export function validateSaveTransition(before: GameState, after: GameState): voi
     check(a.id === b.id && a.startedAt === b.startedAt && a.allowanceMs === b.allowanceMs &&
       a.deadline === b.deadline && a.extensionMs === b.extensionMs &&
       a.settledUntil <= b.settledUntil && (a.target === undefined || a.target === b.target), 'offline lock');
+  }
+  if (before.fishing.attempt && before.fishing.attempt.id === after.fishing.attempt?.id) {
+    check(canonicalStringify(before.fishing.attempt.cast) === canonicalStringify(after.fishing.attempt.cast), 'locked cast');
+    const oldAttempt = before.fishing.attempt;
+    const newAttempt = after.fishing.attempt;
+    if (oldAttempt.fish) {
+      check(canonicalStringify(oldAttempt.fish) === canonicalStringify(newAttempt.fish), 'locked fish');
+    }
+    if (oldAttempt.fight) {
+      check(newAttempt.fight && oldAttempt.fight.cursor <= newAttempt.fight.cursor &&
+        canonicalStringify({ ...oldAttempt.fight, cursor: 0 }) ===
+        canonicalStringify({ ...newAttempt.fight, cursor: 0 }), 'locked fight plan');
+    }
   }
 }
