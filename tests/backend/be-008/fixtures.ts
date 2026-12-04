@@ -11,7 +11,9 @@ import type {
   ClockProvider, Command, ConfigSnapshot, DeleteBinding, FishInstance, GameState, Id, IdentityProvider, LoadResult,
   Nat, PersistenceView, Result, SaveRepository, Selection, VersionResolver,
 } from '@idle-fishing/contracts';
-import { applyCommand, createProductionFishingEngine } from '../../../packages/game-core/src/engine/index.ts';
+import {
+  applyCommand, createProductionFishingEngine, initializeState,
+} from '../../../packages/game-core/src/engine/index.ts';
 import { natFromBigInt, natToBigInt } from '../../../packages/game-core/src/math/nat.ts';
 import type { AdCoordinator, DeleteEvidencePort } from '../../../packages/game-application/src/index.ts';
 import { createGameApplication, type GameApplication } from '../../../packages/game-application/src/index.ts';
@@ -125,13 +127,56 @@ export function commandConfig(alter?: (raw: ReturnType<typeof baseRaw>) => void)
 // Engine-level helpers.
 // ---------------------------------------------------------------------------
 
-/** RELEASE-valid premium bait advertising supply for R1-03 scenarios. */
+/** RELEASE-valid premium bait advertising supply for R1-03/R2-01 scenarios. */
 export function adSupplyConfig(alter?: (raw: RawConfig) => void): ConfigSnapshot {
   return commandConfig((raw) => {
     raw.baits['bait.consumable'].adSupplyTier = 'tier.premium';
     raw.ads.baitSupply['bait.consumable'] = { count: '5', quotaGroup: 'ad.premium', dailyLimit: 1 };
     alter?.(raw);
   });
+}
+
+/**
+ * A VALID load result backed by a real initialized state, for app-level
+ * business-gate scenarios (R2). `mutate` edits the persisted snapshot only.
+ */
+export function validStateLoad(
+  cfg: ConfigSnapshot, mutate?: (state: GameState) => void,
+): Extract<LoadResult, { kind: 'VALID' }> {
+  const state = initializeState(cfg, {
+    playerId: 'loaded.player', saveEpoch: 'loaded.epoch', rootSeed: 89, at: cfg.world.anchorRealMs,
+  });
+  mutate?.(state);
+  return {
+    kind: 'VALID',
+    state: JSON.parse(JSON.stringify(state)) as GameState,
+    schemaVersion: 1,
+    epoch: state.saveEpoch,
+    revision: '1',
+    recovered: false,
+  };
+}
+
+export function offlineReport(
+  state: GameState, overrides: Partial<import('@idle-fishing/contracts').OfflineReport> = {},
+): import('@idle-fishing/contracts').OfflineReport {
+  const id = `${state.saveEpoch}:report:1`;
+  return {
+    id, sessionId: `${state.saveEpoch}:offline:1`,
+    startedAt: state.cursorMs, endedAt: state.cursorMs + 1000, deadline: state.cursorMs + 2000,
+    acc: {
+      fishingMs: 1000, pausedMs: 0, lostMs: 0, attempts: '1', completedAttempts: '1', successes: '1',
+      failures: {
+        STRENGTH: '0', HOOK: '0', LINE_PHYSICAL: '0', ROD_PHYSICAL: '0', LINE_OPERATION: '0', ROD_OPERATION: '0',
+      },
+      empty: '0', replacement: '0', xp: '10', levels: '0', goldIn: '20', goldOut: '10',
+      newFishAutoSaleGold: '20', consumedBaitReferenceGold: '10', fishValueGold: '20',
+      baitUsed: {}, baitBought: {}, baitOverflow: {}, highlightArchiveIds: [], discoveryIds: [], achievementIds: [],
+    },
+    adEligibleGold: '10', adRewardGold: '5', claimExpiresAt: state.cursorMs + 90_000_000, adClaimed: false,
+    configVersion: state.version.configVersion,
+    ...overrides,
+  };
 }
 
 export function freshState(cfg: ConfigSnapshot, at = cfg.world.anchorRealMs): GameState {
@@ -330,6 +375,7 @@ export type CommitMode = 'OK' | 'FAILED' | 'UNCERTAIN' | 'CONFLICT' | 'FROZEN';
 
 export class MemorySave implements SaveRepository {
   loadResult: LoadResult = { kind: 'EMPTY' };
+  loadThrows = false;
   beginEpochResult: Result<void> = { ok: true, data: undefined };
   nextCommit: CommitMode = 'OK';
   recoverResult: import('@idle-fishing/contracts').RecoveryResult | null = null;
@@ -356,6 +402,7 @@ export class MemorySave implements SaveRepository {
 
   async load(): Promise<LoadResult> {
     this.calls.push('load');
+    if (this.loadThrows) throw new Error('INJECTED_LOAD_IO');
     return this.loadResult;
   }
 

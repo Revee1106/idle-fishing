@@ -95,3 +95,18 @@ TA-01～TA-15 的失败复现和修复状态见接管报告及验收矩阵。提
 ## BE8-ISS-17：初始化门禁不影响合法恢复（DECIDED）
 
 - `persistence=FROZEN`（IO/不确定/损坏/不支持）时 `recoverSave` 仍可执行；R1-01D/E 验证真实冻结恢复与首提交候选恢复均保持 `READY/RUNNING`。
+
+## R2 最终定点整改登记（2026-12-04）
+
+## BE8-ISS-18：广告业务资格单一来源（DECIDED，冻结前必修已收口）
+
+- `ad-policy.ts` 的 `adBusinessQualification(state, config, target)` 是 SPEED/EXTENSION/RESET/GOLD/BAIT 的唯一业务资格来源；`ReadApi.adOptions` 与 `BEGIN_AD` 必须共用，不得新增第二套规则。
+- BAIT 的“正常可取得”口径维持 BE8-ISS-14；GOLD 使用报告锁值预览，不重新计算；已关闭/零奖励报告不展示。
+- 应用门禁顺序（运行态 → 平台能力 → 活动请求 → 业务资格）与业务拒绝回执/seq 协议保持 R1/冻结契约。
+- 真实配额写入、请求持久化、SDK 与发奖仍由 IF-010 承接（H04/H05）。
+
+## BE8-ISS-19：无活动存档的冻结初始化门禁（DECIDED，冻结前必修已收口）
+
+- `initialize()` 对 `state=null && pendingInitial=null && persistence=FROZEN` 重复调用返回当前 `ERROR/FROZEN`，不重新 `load`、不采纳旧 `VALID`、不因 `EMPTY` 建新世代、不清除冻结诊断、不虚增 revision、不重复通知。
+- 覆盖首次 load 的 FROZEN、CORRUPT、UNSUPPORTED 与 IO 失败；恢复仅经 `recoverSave`（STANDARD/CONFIRM_CORRUPT_MARKER 门禁不变）。
+- 健康实例、首提交不确定与 DELETED 的 R1 行为保持不变（BE8-ISS-11/R1-01）。

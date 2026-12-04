@@ -123,7 +123,7 @@
 | `npm run verify:be005` | PASS（25/25） |
 | `npm run verify:be006` | PASS（45/45） |
 | `npm run verify:be007` | PASS（60/60，保留 432/119 次捕获 CONS 与 R2 六项升级保护） |
-| `npm run verify:be008` | PASS（125/125 + 双产物消费链；含 R1 17 项） |
+| `npm run verify:be008` | PASS（137/137 + 双产物消费链；含 R1 17 项与 R2 12 项） |
 | `npm run verify` | PASS（BE-000 82/82） |
 | `npm run typecheck` / `build:cocos` / `typecheck:cocos` | PASS |
 | `node --test tests/integration/curve-consistency.test.ts` | PASS（双包 6/6） |
@@ -187,3 +187,34 @@
 | R1-03H | 连续 100 次 ad 查询 | 权威状态深度相等；无资产/配额/RNG/保存变化 | PASS |
 
 R1 后 BE-008 测试总数：125/125（原 108 项业务断言全部保留，新增 R1 17 项）。
+
+## 12. R2 最终定点整改验收（2026-12-04）
+
+红测：[red-before-fix.txt](evidence-r2/red-before-fix.txt)。绿测与回归：[green-after-fix.txt](evidence-r2/green-after-fix.txt) · [full-regression.txt](evidence-r2/full-regression.txt)。详见 [R2_REMEDIATION.md](R2_REMEDIATION.md)。
+
+### R2-01 广告查询与命令共用完整业务资格
+
+| ID | 用例 | 必须断言 | 结果 |
+|---|---|---|---|
+| R2-01A | RESET 无已分配点 | 查询 `AD_UNAVAILABLE`；命令同 code；`beginAd` 0 次 | PASS |
+| R2-01B | SPEED 当日配额满 | 查询/命令 `AD_LIMIT`；`beginAd` 0 次 | PASS |
+| R2-01C | EXTENSION 无剩余空间 | 查询/命令 `AD_UNAVAILABLE`；`beginAd` 0 次 | PASS |
+| R2-01D | BAIT 共享日配额满 | 查询/命令 `AD_LIMIT`；`beginAd` 0 次 | PASS |
+| R2-01E | GOLD 锁定奖励为 0 | 不展示且命令 `AD_UNAVAILABLE`；`beginAd` 0 次 | PASS |
+| R2-01F | GOLD 已领取/过期/不存在 | `ALREADY_CLAIMED`/`AD_EXPIRED`/`NOT_FOUND` | PASS |
+| R2-01G | 五类合法目标 | 预览可用；协议交接各返回独立 `adRequestId`；revision 不变 | PASS |
+| R2-01H | 业务拒绝回执协议 | seq 消费、幂等重放、revision 不变、无伪造请求 | PASS |
+| R2-01I | 活动广告请求 | 查询/命令 `AD_IN_PROGRESS`；`beginAd` 0 次 | PASS |
+| 既有 | R1-03A—H、平台能力与时序门禁 | 全部保留通过 | PASS |
+
+### R2-02 无活动状态的 FROZEN 初始化门禁
+
+| ID | 用例 | 必须断言 | 结果 |
+|---|---|---|---|
+| R2-02A/B | 无状态 FROZEN 后重复 initialize（load 改 VALID/EMPTY） | 保持 ERROR/FROZEN；不 reload、不 adopt、不建档、无通知 | PASS |
+| R2-02C | CORRUPT / UNSUPPORTED / 首次 load IO 失败 | 重复 initialize 全部保持冻结 | PASS |
+| R2-02D | 冻结诊断保真 | `reason/confirmedFloor/backupRevision/corruptMarkerPreview` 深度不变；错误 confirm token 不入仓库 | PASS |
+| R2-02E | 合法 recoverSave | 正确 token 透传 `CONFIRM_CORRUPT_MARKER`；STANDARD `RECOVERED_VALID` 后恢复读写 | PASS |
+| 既有 | R1-01A—G、CMD-T22/T23 | 健康实例与首提交/DELETED 行为全部保留 | PASS |
+
+R2 后 BE-008 测试总数：137/137（原 125 项业务断言全部保留，新增 R2 12 项）。

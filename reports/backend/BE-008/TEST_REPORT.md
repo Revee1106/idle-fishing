@@ -1,6 +1,6 @@
 # BE-008 测试报告
 
-Windows x64，Node v24.20.0，npm 11.4.2，TypeScript 5.9.3。接管时完整命令退出 0，93/93；接管新增 15 项后 108/108；R1 定点整改新增 17 项后 **BE-008 合计 125/125**。 [接管基线](evidence/takeover/verify-be008.txt) · [接管新增用例](evidence/final/targeted-final.txt) · [R1 红测](evidence-r1/red-before-fix.txt) · [R1 绿测](evidence-r1/green-after-fix.txt)
+Windows x64，Node v24.20.0，npm 11.4.2，TypeScript 5.9.3。接管时完整命令退出 0，93/93；接管新增 15 项后 108/108；R1 定点整改新增 17 项后 125/125；**R2 定点整改新增 12 项后 BE-008 合计 137/137**。 [接管基线](evidence/takeover/verify-be008.txt) · [接管新增用例](evidence/final/targeted-final.txt) · [R1 红测](evidence-r1/red-before-fix.txt) · [R1 绿测](evidence-r1/green-after-fix.txt) · [R2 红测](evidence-r2/red-before-fix.txt) · [R2 绿测](evidence-r2/green-after-fix.txt)
 
 ## 联合测试
 
@@ -13,7 +13,7 @@ Windows x64，Node v24.20.0，npm 11.4.2，TypeScript 5.9.3。接管时完整命
 | npm run verify:be005 | 25/25。 [日志](evidence/final/verify-be005.txt) |
 | npm run verify:be006 | 45/45。 [日志](evidence/final/verify-be006.txt) |
 | npm run verify:be007 | 60/60。原 432 次捕获与综合 119 次捕获的八小时 CONS、R2 六项均通过。 [日志](evidence/final/verify-be007.txt) |
-| npm run verify:be008 | 125/125，完整 EngineApi、ApplicationApi、ReadApi 源码、消费者声明和正式运行链通过。 [日志](evidence/final/verify-be008.txt) · [R1 verify](evidence-r1/verify-be008.txt) |
+| npm run verify:be008 | 137/137，完整 EngineApi、ApplicationApi、ReadApi 源码、消费者声明和正式运行链通过。 [日志](evidence/final/verify-be008.txt) · [R1 verify](evidence-r1/verify-be008.txt) · [R2 verify](evidence-r2/verify-be008.txt) |
 | npm run verify | BE-000 82/82。 [日志](evidence/final/verify.txt) |
 | npm run typecheck / build:cocos / typecheck:cocos | 全部通过。 [类型](evidence/final/typecheck.txt) · [构建](evidence/final/build-cocos.txt) · [Cocos 类型](evidence/final/typecheck-cocos.txt) |
 | 双包曲线联调 | 6/6。 [日志](evidence/final/curve-consistency.txt) |
@@ -44,3 +44,15 @@ R1 用例说明：
 - R1-01 使用真实 `createProductionFishingEngine`；可控仓库的 `load()` 精确返回最近一次 `COMMIT` 的物理快照，`commit()` 只在成功时更新快照，`recover()` 返回当前确认快照或注入结果；未使用“load 永远 EMPTY”的简化替身。
 - R1-02 使用真实 `ConfigApi` RELEASE 校验的隐藏地区/隐藏位置夹具；同类型命令对未知 ID 与真实未披露 ID 的完整 `Result` 深比较一致。
 - R1-03 的能力输入为明确的测试端口（`isAvailable` + `beginAd`），只验证协议与投影一致性，不冒充真实 SDK；真实广告事务仍为 IF-010。
+
+## R2 最终定点整改测试（2026-12-04）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 红测（整改前） | 8 项按预期失败：R2-01A—E/H（命令越过业务资格进入 beginAd）、R2-02A/B/C（无状态 FROZEN 被旧 VALID 复活/新建世代） | [red-before-fix.txt](evidence-r2/red-before-fix.txt) |
+| 绿测（整改后） | 12/12 通过（R2-01A—I、R2-02A—E） | [green-after-fix.txt](evidence-r2/green-after-fix.txt) |
+| BE-008 全套 | 137/137（原 125 项业务断言全部保留） | [be008-suite.txt](evidence-r2/be008-suite.txt) |
+| verify:be008 | 退出 0：源码类型检查、NodeNext/Cocos 声明消费、Node dist + Cocos ESM 运行链 | [verify-be008.txt](evidence-r2/verify-be008.txt) |
+| 完整历史回归 | be001—be008、verify、typecheck、build:cocos、typecheck:cocos、曲线联调全部退出 0 | [full-regression.txt](evidence-r2/full-regression.txt) |
+
+R2 用例说明：广告业务状态通过合法 `LoadResult.VALID`（真实 `initializeState` 快照）注入；`FakeAdCoordinator.isAvailable` 返回 true，确保测试协调器不替代应用的业务资格检查；FROZEN 场景为可控仓库端口故障注入，不声明正式物理仓库允许非法扫描结果。

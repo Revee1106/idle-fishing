@@ -12,12 +12,14 @@ import type {
   PersistenceView, PlayerView, Policies, PublicCatchArchive, PublicFish, PublicFishing, PublicRecordEntry,
   Rarity, ReadApi, RegionView, RunState, Selection, SpeciesView, TankView, Water,
 } from '@idle-fishing/contracts';
-import { baitReservation, protectedFish } from '@idle-fishing/game-core/engine';
+import { protectedFish } from '@idle-fishing/game-core/engine';
 import { evaluatePersistentCondition } from '@idle-fishing/game-core/models';
 import { coreModels, nextLevelXp, tankSpaceForFish } from '@idle-fishing/game-core/models';
 import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math';
 import { decodeCursor, encodeCursor, filterHash, validateLimit } from './pagination.ts';
-import { baitAdCapacity, baitAdQualification } from './ad-policy.ts';
+import {
+  adBusinessQualification, offlineAllowanceMs, type AdBusinessQualification,
+} from './ad-policy.ts';
 import { deepCopy, fail, type CommandError, type Failure } from './ports.ts';
 
 export interface ReadAccess {
@@ -187,22 +189,7 @@ function statProgress(state: GameState, condition: unknown): { current: Nat; tar
 }
 
 function allowanceFor(level: Nat, config: ConfigSnapshot): number {
-  let result = 0;
-  for (const tier of config.offline.tiers) {
-    if (natToBigInt(tier.minLevel) <= natToBigInt(level)) {
-      result = Math.max(result, tier.allowanceMs);
-    }
-  }
-  if (!Number.isSafeInteger(result) || result < 0) return 0;
-  return result;
-}
-
-function quotaUsed(state: GameState, group: Id): number {
-  const day = state.ads.quotaDay;
-  const entries = state.ads.usedByDay[day];
-  if (!entries) return 0;
-  const value = entries[group];
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0;
+  return offlineAllowanceMs(level, config);
 }
 
 export function createReadApi(access: ReadAccess): ReadApi {
@@ -784,62 +771,40 @@ export function createReadApi(access: ReadAccess): ReadApi {
       };
       const activeRequest = state.ads.request !== undefined &&
         (state.ads.request.status === 'CREATED' || state.ads.request.status === 'SHOWING');
-      const gate = (
-        target: AdTarget, businessAvailable: boolean, businessReason?: ErrorCode,
-      ): { available: boolean; reason?: ErrorCode } => {
+      const gate = (target: AdTarget, qualification: AdBusinessQualification): { available: boolean; reason?: ErrorCode } => {
         if (!runnable) return { available: false, reason: 'NOT_RUNNING' };
         if (!capable(target)) return { available: false, reason: 'AD_UNAVAILABLE' };
         if (activeRequest) return { available: false, reason: 'AD_IN_PROGRESS' };
-        return businessAvailable ? { available: true } : { available: false, reason: businessReason ?? 'AD_UNAVAILABLE' };
+        return qualification.available
+          ? { available: true }
+          : { available: false, reason: qualification.reason ?? 'AD_UNAVAILABLE' };
       };
       const push = (
         target: ReturnType<ReadApi['adOptions']>[number]['target'],
-        businessAvailable: boolean, businessReason?: ErrorCode, rewardPreview?: Nat,
+        qualification: AdBusinessQualification,
       ): void => {
         rows.push({
           target,
-          ...gate(target, businessAvailable, businessReason),
-          ...(rewardPreview === undefined ? {} : { rewardPreview }),
+          ...gate(target, qualification),
+          ...(qualification.rewardPreview === undefined ? {} : { rewardPreview: qualification.rewardPreview }),
         });
       };
 
-      const speedAvailable = ads.speedMultiplier > 1 && quotaUsed(state, 'SPEED') < ads.speedDailyLimit;
-      push({ kind: 'SPEED' }, speedAvailable, ads.speedMultiplier > 1 ? 'AD_LIMIT' : 'AD_UNAVAILABLE');
+      // One shared business qualification decides both the preview and BEGIN_AD.
+      push({ kind: 'SPEED' }, adBusinessQualification(state, config, { kind: 'SPEED' }));
+      push({ kind: 'EXTENSION' }, adBusinessQualification(state, config, { kind: 'EXTENSION' }));
+      push({ kind: 'RESET' }, adBusinessQualification(state, config, { kind: 'RESET' }));
 
-      const allowance = allowanceFor(state.level, config);
-      const extensionRoom = Math.max(0, config.offline.maxMs - allowance - state.ads.nextOfflineExtensionMs);
-      const extensionAvailable = extensionRoom > 0 && quotaUsed(state, 'EXTENSION') < ads.extensionDailyLimit;
-      push(
-        { kind: 'EXTENSION' }, extensionAvailable,
-        extensionRoom > 0 ? 'AD_LIMIT' : 'AD_UNAVAILABLE',
-        extensionRoom > 0 ? String(Math.min(ads.extensionMs, extensionRoom)) : undefined,
-      );
-
-      let allocated = 0n;
-      for (const value of Object.values(state.allocated)) allocated += natToBigInt(value);
-      const resetAvailable = allocated > 0n && quotaUsed(state, 'RESET') < ads.resetDailyLimit;
-      push({ kind: 'RESET' }, resetAvailable, allocated > 0n ? 'AD_LIMIT' : 'AD_UNAVAILABLE');
-
-      const now = state.cursorMs;
       for (const report of Object.values(state.reports).sort((a, b) => compareIds(a.id, b.id))) {
-        if (report.adClaimed || report.adRewardGold === '0') continue;
-        if (!isNat(report.adRewardGold) || natToBigInt(report.adRewardGold) === 0n) continue;
-        if (report.claimExpiresAt <= now) continue;
-        push({ kind: 'GOLD', reportId: report.id }, true, undefined, report.adRewardGold);
+        const qualification = adBusinessQualification(state, config, { kind: 'GOLD', reportId: report.id });
+        if (!qualification.available) continue;
+        push({ kind: 'GOLD', reportId: report.id }, qualification);
       }
 
       for (const baitId of Object.keys(ads.baitSupply).sort(compareIds)) {
-        const supply = ads.baitSupply[baitId];
         const bait = config.baits[baitId];
         if (!bait || bait.kind !== 'CONSUMABLE') continue;
-        const qualification = baitAdQualification(state, config, baitId);
-        const capacity = baitAdCapacity(state, config, baitId);
-        const quotaOk = quotaUsed(state, supply.quotaGroup) < supply.dailyLimit;
-        const businessAvailable = qualification === null && capacity.space > 0n && quotaOk;
-        const businessReason: ErrorCode = qualification !== null
-          ? qualification.error.code
-          : capacity.space <= 0n ? 'STOCK_LIMIT' : 'AD_LIMIT';
-        push({ kind: 'BAIT', baitId }, businessAvailable, businessReason, capacity.granted);
+        push({ kind: 'BAIT', baitId }, adBusinessQualification(state, config, { kind: 'BAIT', baitId }));
       }
       return rows;
     },

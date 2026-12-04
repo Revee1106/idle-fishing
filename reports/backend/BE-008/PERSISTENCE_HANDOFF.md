@@ -93,6 +93,7 @@
 - 应用会向 `commit` 传入完整候选 JSON 深拷贝；仓库必须自行完成 Schema 与 I01—12 校验、回读与历史确认。
 - 首提交：`beginEpoch` 成功后用 `expectedRevision=null` 调用一次 `commit`；若该提交结果不确定，应用保留 `pendingInitial` 供同页 `recoverSave(STANDARD)` 使用，跨刷新应为 `INITIAL_COMMIT_STATE_UNAVAILABLE`（由仓库实现并验证）。重复 `initialize()` 不会清除 `pendingInitial`、不会重新读取、不会授权第二世代（R1-01）。
 - 重复 `initialize()` 是幂等状态读取：健康实例直接返回实时 `state/revision`，不 `load/adopt`、不重置单调锚点、不重复通知；`DELETED` 实例只报告 `DELETED`，绝不复活旧槽（R1-01）。
+- 无活动存档的冻结态（`state=null`、`pendingInitial=null`、`persistence=FROZEN`、`runState=ERROR`，来自首次 load 的 FROZEN/CORRUPT/UNSUPPORTED 或 IO 失败）在重复 `initialize()` 时保持冻结（R2-02）：不重新 `load`、不采纳旧 `VALID`、不因 `EMPTY` 新建世代、不清除 `reason/confirmedFloor/backupRevision/corruptMarkerPreview/pendingInitial`、不虚增 revision、不重复通知；恢复只经 `recoverSave`。
 - 删除：`clear(binding)` 的锁内证据比对与标记写入由仓库实现；应用只保证挑战的单调性与过期规则。
 
 ## 9. 遗留门禁清单（IF-008 如实保留）
@@ -122,3 +123,10 @@
 | H06 | 后续 | BE8-ISS-02 的 TS2742 类型检查工程范围保持现状；不修改历史 BE-002 源码 |
 
 R1-01 语义补充：只有“未确认私有候选”（`commitCandidate` 内部候选 / `pendingInitial`）允许丢弃；任何已经 `publish` 的普通内存进度不得因重复 `initialize()`/误调 `recoverSave()` 回退。
+
+## 12. R2 补充（2026-12-04）
+
+- 广告业务资格已统一为 `adBusinessQualification(state, config, target)`：`ReadApi.adOptions` 与 `BEGIN_AD` 共用同一同步纯读取计算（SPEED/EXTENSION/RESET/GOLD/BAIT）。
+- 应用门禁顺序保持 R1 裁决：运行态 → 平台能力（`AdCoordinator.isAvailable`）→ 活动请求 → 业务资格；任何一项不满足都不会调用 `beginAd`，业务拒绝按现有协议保存回执并消费 seq。
+- IF-010 接入时：`isAvailable` 必须是同步只读平台能力；真实 `BEGIN_AD` 仍需重构为“候选 AdRequest 创建并确认提交 → 队列外启动 SDK”（H04），并把 `quotaDay/usedByDay` 的真实更新、活动期间资产命令阻断、COMPLETED 持久化与恢复发奖放在统一事务中（H05）。本轮不写配额/预留、不建请求、不发奖。
+- 无状态 FROZEN 的重复 `initialize()` 门禁见 §9 与 R2-02；`recoverSave` 仍是唯一恢复入口。

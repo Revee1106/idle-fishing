@@ -18,7 +18,7 @@ import { CoreFault } from '@idle-fishing/game-core/faults';
 import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math';
 import { sha256HexCanonical } from '@idle-fishing/game-config';
 import { createReadApi } from './views.ts';
-import { baitAdCapacity, baitAdQualification } from './ad-policy.ts';
+import { adBusinessQualification } from './ad-policy.ts';
 import { SerialQueue } from './queue.ts';
 import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOptions } from './ports.ts';
 
@@ -346,6 +346,12 @@ export class GameApplication implements ApplicationApi {
         // A deleted domain is never re-read or auto-created here; startNewGame()
         // is the only explicit way to authorize a new generation.
         return { ok: true, data: { state: 'DELETED', revision: '0', reportIds: [] } };
+      }
+      if (this.persistenceValue.status === 'FROZEN') {
+        // A stateless frozen initialization (state=null, pendingInitial=null)
+        // keeps every diagnostic and is only recovered through recoverSave().
+        // The frontend reads the full reason/floor/preview via persistence().
+        return { ok: true, data: { state: this.runStateValue, revision: '0', reportIds: [] } };
       }
       this.runStateValue = 'INITIALIZING';
       this.persistenceValue = { status: 'INITIALIZING' };
@@ -706,18 +712,11 @@ export class GameApplication implements ApplicationApi {
     if (request && (request.status === 'CREATED' || request.status === 'SHOWING')) {
       return fail('AD_IN_PROGRESS', 'an advertising request is already active');
     }
-    if (target.kind === 'GOLD') {
-      const report = state.reports[target.reportId];
-      if (!report) return fail('NOT_FOUND', 'the report does not exist');
-      if (report.adClaimed) return fail('ALREADY_CLAIMED', 'the report reward was already claimed');
-      if (report.claimExpiresAt <= state.cursorMs) return fail('AD_EXPIRED', 'the report claim window has expired');
-    }
-    if (target.kind === 'BAIT') {
-      const qualification = baitAdQualification(state, config, target.baitId);
-      if (qualification) return qualification;
-      if (baitAdCapacity(state, config, target.baitId).space <= 0n) {
-        return fail('STOCK_LIMIT', 'the bait stock has no room for the reward');
-      }
+    // The exact same synchronous business qualification used by ReadApi.adOptions
+    // decides whether the command may reach the coordinator (R2-01).
+    const qualification = adBusinessQualification(state, config, target);
+    if (!qualification.available) {
+      return fail(qualification.reason ?? 'AD_UNAVAILABLE', 'advertising prerequisites are not met');
     }
     let result;
     try {

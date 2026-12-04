@@ -41,7 +41,7 @@ const init = await app.initialize();
 约束：
 - 缺少 `versions/engine/save/clock/identity/storageDomain` 时构造函数直接抛错；不存在默认成功保存器或默认广告能力。
 - 应用层不会读取 `Date.now`、不分配 seq、不直接改 `GameState`。
-- `initialize()` 共享正在进行的 Promise；完成后再次调用是**幂等状态读取**（R1-01）：健康 RUNNING/BACKGROUND/OFFLINE_SETTLING 直接返回当前状态与真实 revision，不重新读取存档、不覆盖已发布进度、不重置时钟锚点、不重复通知。`DELETED` 重复调用仍只报告 `DELETED`；首提交未确认时保持 `ERROR` 并等待 `recoverSave`。
+- `initialize()` 共享正在进行的 Promise；完成后再次调用是**幂等状态读取**（R1-01/R2-02）：健康 RUNNING/BACKGROUND/OFFLINE_SETTLING 直接返回当前状态与真实 revision，不重新读取存档、不覆盖已发布进度、不重置时钟锚点、不重复通知；`DELETED` 重复调用仍只报告 `DELETED`；首提交未确认时保持 `ERROR` 并等待 `recoverSave`；**无活动存档的 FROZEN/CORRUPT/UNSUPPORTED/IO 冻结**同样保持 `ERROR/FROZEN`，不重新 load、不采纳旧快照、不新建世代，恢复仅经 `recoverSave`。前端用 `read.persistence()` 读取完整冻结诊断（reason/confirmedFloor/backupRevision/corruptMarkerPreview）。
 
 ## 3. 运行状态（RunState）
 
@@ -161,8 +161,8 @@ await app.initialize();
 
 - 真实三槽存档/扫描/恢复/迁移/删除物理证据：IF-009。
 - 离线补算与报告生成（APP-T03 检查点）：IF-009。
-- 真实广告请求/回调/发奖：IF-010；当前 `BEGIN_AD` 在无协调器、协调器 `isAvailable(target)=false` 或饵未合法解锁/不可正常取得时返回 `AD_UNAVAILABLE`，且不会调用 `beginAd`。
-- `adOptions().available` 只有在 `RUNNING + READY`、平台能力可用、无活动请求且业务资格满足时才为 `true`；不可执行原因依次为 `NOT_RUNNING / AD_UNAVAILABLE / AD_IN_PROGRESS / AD_LIMIT / STOCK_LIMIT`。`rewardPreview` 可在不可用时保留。
+- 真实广告请求/回调/发奖：IF-010；`BEGIN_AD` 与 `adOptions` 使用**同一份**同步业务资格（SPEED 倍率/配额、EXTENSION 剩余空间/配额、RESET 已分配点/配额、GOLD 存在/未领/未过期/正奖励、BAIT 解锁/渠道/库存/共享配额）。不满足时两者返回相同原因且不会调用协调器；无协调器/`isAvailable(target)=false` 时为 `AD_UNAVAILABLE`。
+- `adOptions().available` 只有在 `RUNNING + READY`、平台能力可用、无活动请求且业务资格满足时才为 `true`；不可执行原因依次为 `NOT_RUNNING / AD_UNAVAILABLE / AD_IN_PROGRESS / AD_LIMIT / STOCK_LIMIT`。`rewardPreview` 可在不可用时保留；已关闭/零奖励报告不展示。
 - 健康实例调用 `recoverSave()` 返回 `{outcome:'FAILED', reason:'CONCURRENT_RECOVERY_STATE_CHANGED'}`（不改变业务状态）；仅在 `persistence=FROZEN` 时走真实恢复。`CONFIRM_CORRUPT_MARKER` 必须携带最近一次合法预览的凭证，否则 `CORRUPT_MARKER_NO_VALID_SAVE`。
 - 微信真机、性能与正式内容：后续工作包。
 - `engineVersion` 保持 `engine.v0.3`，`schemaVersion` 保持 `1`。
