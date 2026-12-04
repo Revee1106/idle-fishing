@@ -15,6 +15,8 @@ import { _decorator, Component, resources, SpriteFrame } from 'cc';
 import type { Command } from '@idle-fishing/contracts';
 import type { ShellPageId } from '../app/ShellNavigation';
 import { MainGameShellView } from '../ui/MainGameShellView';
+import { registerDisplayLabels } from '../ui/GameTheme';
+import { DEV_DISPLAY_LABELS } from './DevConfigFixture';
 import {
   createDevCorruptMarkerPreview,
   createIsolatedDevGameApplication,
@@ -52,6 +54,7 @@ export class Fe002DevBootEntry extends Component {
   }
 
   private async bootstrap(): Promise<void> {
+    registerDisplayLabels(DEV_DISPLAY_LABELS);
     const whiteFrame = await this.loadWhiteFrame();
     if (this.destroyedFlag || !this.isValid) return;
 

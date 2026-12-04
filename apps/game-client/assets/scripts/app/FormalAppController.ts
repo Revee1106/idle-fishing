@@ -53,6 +53,7 @@ import type {
   Result,
   RunState,
   SaveFailure,
+  SaveIdentity,
   Selection,
   SpeciesView,
   StartNewGameReply,
@@ -65,6 +66,13 @@ export type ShellBindingMode =
   | 'PRODUCTION_UNBOUND'
   | 'EXPLICIT_DEV_MOCK'
   | 'EXPLICIT_DEV_REAL_ENGINE';
+
+export interface CommandRetryHandle {
+  readonly kind: 'COMMAND_RETRY_HANDLE';
+  readonly seq: Nat;
+  readonly expectedRevision: Nat;
+  readonly commandType: Command['type'];
+}
 
 export interface ShellNoticeEntry {
   readonly id: string;
@@ -90,6 +98,7 @@ export interface LastCommandFeedback {
   readonly expectedRevision: Nat;
   readonly commandType: Command['type'];
   readonly envelope?: CommandEnvelope;
+  readonly retryHandle?: CommandRetryHandle;
   readonly ok: boolean;
   readonly reply?: CommandReply;
   readonly errorCode?: ErrorCode;
@@ -183,6 +192,7 @@ export interface ShellViewState {
 export interface FormalAppControllerOptions {
   readonly bindingMode: ShellBindingMode;
   readonly reportPageLimit?: number;
+  readonly storageDomain?: Id;
   readonly onListenerError?: (error: unknown) => void;
 }
 
@@ -219,15 +229,102 @@ function buildOfflineOverflowSummary(reports: readonly OfflineReport[]): readonl
   return rows;
 }
 
+function deepCloneJson<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function deepFreeze<T>(value: T): T {
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      deepFreeze(value[i]);
+    }
+  } else {
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record);
+    for (let i = 0; i < keys.length; i += 1) {
+      deepFreeze(record[keys[i]]);
+    }
+  }
+  return Object.freeze(value);
+}
+
+function canonicalJson(value: unknown): string {
+  if (value === null || typeof value !== 'object') {
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalJson(item)).join(',')}]`;
+  }
+  const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj)
+    .filter((k) => obj[k] !== undefined)
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(',')}}`;
+}
+
 function extractActiveCorruptPreview(persistence: PersistenceView): CorruptMarkerRecoveryPreview | null {
-  if (persistence.status !== 'FROZEN' || persistence.reason !== 'TX_STATE_CORRUPT') {
+  if (persistence.status !== 'FROZEN') {
+    return null;
+  }
+  if (
+    persistence.reason !== 'TX_STATE_CORRUPT' &&
+    persistence.reason !== 'CONCURRENT_RECOVERY_STATE_CHANGED'
+  ) {
     return null;
   }
   return persistence.corruptMarkerPreview ?? null;
 }
 
+function isValidConfirmableCorruptPreview(
+  preview: CorruptMarkerRecoveryPreview | null | undefined
+): preview is Extract<CorruptMarkerRecoveryPreview, { canConfirmRecovery: true }> {
+  if (!preview || preview.canConfirmRecovery !== true) return false;
+  if (typeof preview.domain !== 'string' || preview.domain.length === 0) return false;
+  if (
+    !preview.identity ||
+    typeof preview.identity.generation !== 'string' ||
+    preview.identity.generation.length === 0 ||
+    typeof preview.identity.epoch !== 'string' ||
+    preview.identity.epoch.length === 0
+  ) {
+    return false;
+  }
+  if (
+    typeof preview.corruptMarkerSha256 !== 'string' ||
+    preview.corruptMarkerSha256.length === 0 ||
+    typeof preview.verifiedRevision !== 'string' ||
+    preview.verifiedRevision.length === 0 ||
+    typeof preview.slotsSnapshotSha256 !== 'string' ||
+    preview.slotsSnapshotSha256.length === 0
+  ) {
+    return false;
+  }
+  const conf = preview.confirmation;
+  if (!conf || typeof conf.token !== 'string' || conf.token.length === 0 || !conf.binding) {
+    return false;
+  }
+  return (
+    conf.binding.domain === preview.domain &&
+    conf.binding.identity?.generation === preview.identity.generation &&
+    conf.binding.identity?.epoch === preview.identity.epoch &&
+    conf.binding.expectedCorruptMarkerSha256 === preview.corruptMarkerSha256 &&
+    conf.binding.expectedValidRevision === preview.verifiedRevision &&
+    conf.binding.expectedSlotsSnapshotSha256 === preview.slotsSnapshotSha256
+  );
+}
+
 function isStandardRecoveryEligible(persistence: PersistenceView): boolean {
-  return persistence.status === 'FROZEN' && persistence.reason !== 'TX_STATE_CORRUPT';
+  if (persistence.status !== 'FROZEN') return false;
+  if (persistence.reason === 'TX_STATE_CORRUPT' || persistence.reason === 'CORRUPT_MARKER_NO_VALID_SAVE') {
+    return false;
+  }
+  if (persistence.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED' && persistence.corruptMarkerPreview !== undefined) {
+    return false;
+  }
+  return true;
 }
 
 export function computeCorruptPreviewKey(preview: CorruptMarkerRecoveryPreview | null): string | null {
@@ -309,11 +406,8 @@ function resolveActiveReconfirmationKey(
   if (result.outcome !== 'FAILED' || result.reason !== 'CONCURRENT_RECOVERY_STATE_CHANGED') {
     return null;
   }
-  if (liveAfter.status !== 'FROZEN' || liveAfter.reason !== 'TX_STATE_CORRUPT') {
-    return null;
-  }
   const livePreview = extractActiveCorruptPreview(liveAfter);
-  if (!livePreview || !livePreview.canConfirmRecovery) {
+  if (!isValidConfirmableCorruptPreview(livePreview)) {
     return null;
   }
   if (!result.corruptMarkerPreview) {
@@ -328,6 +422,18 @@ function resolveActiveReconfirmationKey(
 function sameReadyIdentity(a: PersistenceView, b: PersistenceView): boolean {
   if (a.status !== 'READY' || b.status !== 'READY') return false;
   return a.identity.generation === b.identity.generation && a.identity.epoch === b.identity.epoch;
+}
+
+interface InternalRetryRecord {
+  readonly controller: FormalAppController;
+  readonly app: ApplicationApi;
+  readonly generation: Nat;
+  readonly epoch: Id;
+  readonly storageDomain: Id | null;
+  readonly envelopeSnapshot: CommandEnvelope;
+  readonly canonicalSnapshotJson: string;
+  readonly handle: CommandRetryHandle;
+  revoked: boolean;
 }
 
 type OperationKind = 'INIT' | 'COMMAND' | 'RECOVERY' | 'NEW_GAME' | 'DELETE';
@@ -358,7 +464,7 @@ interface SyncOverrides {
   readonly overridePersistence?: PersistenceView;
   readonly lastError?: ShellViewState['lastError'];
   readonly appendedNotices?: readonly ShellNoticeEntry[];
-  readonly lastCommand?: LastCommandFeedback;
+  readonly lastCommand?: LastCommandFeedback | null;
   readonly lastRecovery?: LastRecoveryFeedback | null;
   readonly lastNewGame?: LastNewGameFeedback | null;
   readonly activeDeleteChallenge?: DeleteChallenge | null;
@@ -370,8 +476,11 @@ export class FormalAppController {
   private readonly app: ApplicationApi | null;
   private readonly bindingMode: ShellBindingMode;
   private readonly reportPageLimit: number;
+  private readonly boundStorageDomain: Id | null;
   private readonly onListenerError?: (error: unknown) => void;
   private readonly viewListeners = new Set<(state: ShellViewState) => void>();
+  private readonly retryContexts = new WeakMap<object, InternalRetryRecord>();
+  private readonly activeRetryRecords = new Set<InternalRetryRecord>();
   private appUnsubscribe: UnsubscribeFn | null = null;
   private nextOpToken = 0;
   private activeOp: ActiveOperationOwner | null = null;
@@ -379,6 +488,7 @@ export class FormalAppController {
     readonly token: number;
     readonly promise: Promise<Result<{ state: RunState; revision: Nat; reportIds: Id[] }>>;
   } | null = null;
+  private activeReadyIdentity: SaveIdentity | null = null;
   private lastCommandOwnerToken = 0;
   private activeReconfirmationPreviewKey: string | null = null;
   private noticeSeq = 1;
@@ -391,6 +501,7 @@ export class FormalAppController {
     this.app = app;
     this.bindingMode = options.bindingMode;
     this.reportPageLimit = options.reportPageLimit ?? 20;
+    this.boundStorageDomain = options.storageDomain ?? null;
     this.onListenerError = options.onListenerError;
 
     const initialPersistence: PersistenceView = { status: 'INITIALIZING' };
@@ -536,6 +647,13 @@ export class FormalAppController {
       this.activeInitPromise = null;
     }
     return released;
+  }
+
+  private revokeAllRetryContexts(): void {
+    for (const rec of this.activeRetryRecords) {
+      rec.revoked = true;
+    }
+    this.activeRetryRecords.clear();
   }
 
   private publishOperationStarted(kind: OperationKind): void {
@@ -710,11 +828,12 @@ export class FormalAppController {
       return blocked;
     }
 
-    const envelope: CommandEnvelope = {
+    const frozenCommand = deepFreeze(deepCloneJson(command));
+    const envelope: CommandEnvelope = deepFreeze({
       seq: liveMeta.nextSeq,
       expectedRevision: liveMeta.revision,
-      command,
-    };
+      command: frozenCommand,
+    });
 
     // Phase 2: Acquire ownership & publish start notification.
     const opToken = this.acquireOperation('COMMAND');
@@ -747,7 +866,7 @@ export class FormalAppController {
       sameReadyIdentity(livePersistence, postSnap.persistence);
     const metaMatches =
       postSnap.meta.nextSeq === envelope.seq && postSnap.meta.revision === envelope.expectedRevision;
-    if (!stateValid || !metaMatches) {
+    if (!stateValid || !metaMatches || postSnap.persistence.status !== 'READY') {
       const code: ErrorCode = !stateValid ? 'NOT_RUNNING' : 'STALE_REVISION';
       const detail = !stateValid
         ? `COMMAND_GATE_CHANGED_DURING_PUBLISH:${postSnap.meta.runState}:${postSnap.persistence.status}`
@@ -767,7 +886,7 @@ export class FormalAppController {
             ? {
                 seq: envelope.seq,
                 expectedRevision: envelope.expectedRevision,
-                commandType: command.type,
+                commandType: frozenCommand.type,
                 ok: false,
                 errorCode: cancelled.error.code,
                 errorDetail: cancelled.error.detail,
@@ -778,10 +897,32 @@ export class FormalAppController {
       return cancelled;
     }
 
+    const submittedIdentity = postSnap.persistence.identity;
+    const retryHandle: CommandRetryHandle = deepFreeze({
+      kind: 'COMMAND_RETRY_HANDLE',
+      seq: envelope.seq,
+      expectedRevision: envelope.expectedRevision,
+      commandType: frozenCommand.type,
+    });
+    const retryRecord: InternalRetryRecord = {
+      controller: this,
+      app: this.app,
+      generation: submittedIdentity.generation,
+      epoch: submittedIdentity.epoch,
+      storageDomain: this.boundStorageDomain,
+      envelopeSnapshot: envelope,
+      canonicalSnapshotJson: canonicalJson(envelope),
+      handle: retryHandle,
+      revoked: false,
+    };
+    this.retryContexts.set(retryHandle, retryRecord);
+    this.retryContexts.set(envelope, retryRecord);
+    this.activeRetryRecords.add(retryRecord);
+
     // Zero synchronous notifications between final live verification above and app.dispatch below.
     let res: Result<CommandReply>;
     try {
-      res = await this.app.dispatch(envelope);
+      res = await this.app.dispatch(deepCloneJson(envelope));
     } catch (err) {
       res = {
         ok: false,
@@ -818,7 +959,17 @@ export class FormalAppController {
       }
     }
 
-    this.settleOperationAndPublish(opToken, () => {
+    this.settleOperationAndPublish(opToken, (snap) => {
+      const generationChangedDuringAwait =
+        snap.ok &&
+        (snap.persistence.status === 'DELETED' ||
+          (snap.persistence.status === 'READY' &&
+            (snap.persistence.identity.generation !== submittedIdentity.generation ||
+              snap.persistence.identity.epoch !== submittedIdentity.epoch)));
+      if (generationChangedDuringAwait) {
+        this.revokeAllRetryContexts();
+        return { lastCommand: null };
+      }
       if (res.ok === true) {
         return {
           lastError: null,
@@ -827,8 +978,9 @@ export class FormalAppController {
             ? {
                 seq: envelope.seq,
                 expectedRevision: envelope.expectedRevision,
-                commandType: command.type,
+                commandType: frozenCommand.type,
                 envelope,
+                retryHandle,
                 ok: true,
                 reply: res.data,
               }
@@ -841,8 +993,9 @@ export class FormalAppController {
           ? {
               seq: envelope.seq,
               expectedRevision: envelope.expectedRevision,
-              commandType: command.type,
+              commandType: frozenCommand.type,
               envelope,
+              retryHandle,
               ok: false,
               errorCode: res.error.code,
               errorDetail: res.error.detail,
@@ -855,10 +1008,18 @@ export class FormalAppController {
   }
 
   /**
-   * Legal idempotent retry of a previously constructed CommandEnvelope (FE-002-D).
-   * Preserves original seq / expectedRevision / command verbatim without fabricating a new seq.
+   * Legal idempotent retry via an opaque controller-bound CommandRetryHandle.
    */
-  async dispatchCommandWithEnvelope(envelope: CommandEnvelope): Promise<Result<CommandReply>> {
+  async retryCommand(handle: CommandRetryHandle): Promise<Result<CommandReply>> {
+    return this.dispatchCommandWithEnvelope(handle);
+  }
+
+  /**
+   * Legal idempotent retry of a controller-originated CommandEnvelope or CommandRetryHandle (FE-002-R1-02).
+   * Rejects naked/unknown-origin, tampered, cross-instance, cross-generation, and revoked contexts
+   * WITHOUT forwarding to app.dispatch.
+   */
+  async dispatchCommandWithEnvelope(target: CommandEnvelope | CommandRetryHandle): Promise<Result<CommandReply>> {
     if (this.destroyed) {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
     }
@@ -876,6 +1037,29 @@ export class FormalAppController {
       };
     }
 
+    const record =
+      typeof target === 'object' && target !== null ? this.retryContexts.get(target as object) : undefined;
+    if (!record || record.controller !== this || record.app !== this.app || record.revoked) {
+      const code: ErrorCode = record?.revoked ? 'STALE_COMMAND' : 'INVALID_ARGUMENT';
+      const detail = record?.revoked ? 'RETRY_CONTEXT_REVOKED' : 'UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT';
+      return { ok: false, error: { code, detail, retryable: false } };
+    }
+    if (target !== record.handle) {
+      let targetCanonical = '';
+      try {
+        targetCanonical = canonicalJson(target);
+      } catch {
+        targetCanonical = '';
+      }
+      if (targetCanonical !== record.canonicalSnapshotJson) {
+        return {
+          ok: false,
+          error: { code: 'INVALID_ARGUMENT', detail: 'RETRY_ENVELOPE_MODIFIED', retryable: false },
+        };
+      }
+    }
+
+    // Phase 1: Pre-publish live ReadApi + generation/epoch/domain verification.
     const initialSnap = this.readLiveCoreSnapshot();
     if (!initialSnap.ok) {
       const blocked: Result<CommandReply> = {
@@ -897,18 +1081,84 @@ export class FormalAppController {
       this.publishProjectionFromSnapshot(initialSnap, { lastError: blocked.error });
       return blocked;
     }
+    const initIdentity = initialSnap.persistence.identity;
+    const domainMismatch =
+      this.boundStorageDomain !== null &&
+      record.storageDomain !== null &&
+      this.boundStorageDomain !== record.storageDomain;
+    if (initIdentity.generation !== record.generation || initIdentity.epoch !== record.epoch || domainMismatch) {
+      record.revoked = true;
+      this.activeRetryRecords.delete(record);
+      const rejected: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code: 'STALE_COMMAND',
+          detail: domainMismatch ? 'RETRY_STORAGE_DOMAIN_MISMATCH' : 'RETRY_CONTEXT_GENERATION_MISMATCH',
+          retryable: false,
+        },
+      };
+      this.publishProjectionFromSnapshot(initialSnap, { lastError: rejected.error });
+      return rejected;
+    }
 
+    // Phase 2: Acquire ownership & publish start notification.
     const opToken = this.acquireOperation('COMMAND');
     this.lastCommandOwnerToken = opToken;
     this.publishOperationStarted('COMMAND');
+
+    // Phase 3: Re-verify ownership, live RunState/Persistence, generation/epoch & record validity AFTER sync publish.
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
     }
+    const postSnap = this.readLiveCoreSnapshot(undefined, 1);
+    if (!postSnap.ok) {
+      const blocked: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code: 'NOT_RUNNING',
+          detail: `COMMAND_POST_PUBLISH_READ_FAILED:${postSnap.errorMessage}`,
+          retryable: true,
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({ lastError: blocked.error }));
+      return blocked;
+    }
+    const postIdentityOk =
+      postSnap.persistence.status === 'READY' &&
+      postSnap.persistence.identity.generation === record.generation &&
+      postSnap.persistence.identity.epoch === record.epoch &&
+      sameReadyIdentity(initialSnap.persistence, postSnap.persistence);
+    const contextValid =
+      !record.revoked &&
+      record.controller === this &&
+      record.app === this.app &&
+      postSnap.meta.runState === 'RUNNING' &&
+      postIdentityOk;
+    if (!contextValid) {
+      const isGenDrift = record.revoked || (postSnap.persistence.status === 'READY' && !postIdentityOk);
+      if (isGenDrift) {
+        record.revoked = true;
+        this.activeRetryRecords.delete(record);
+      }
+      const cancelled: Result<CommandReply> = {
+        ok: false,
+        error: {
+          code: isGenDrift ? 'STALE_COMMAND' : 'NOT_RUNNING',
+          detail: isGenDrift
+            ? 'RETRY_CONTEXT_GENERATION_CHANGED_DURING_PUBLISH'
+            : `COMMAND_GATE_CHANGED_DURING_PUBLISH:${postSnap.meta.runState}:${postSnap.persistence.status}`,
+          retryable: false,
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({ lastError: cancelled.error }));
+      return cancelled;
+    }
 
+    // Zero synchronous notifications between final live verification above and app.dispatch below.
     let res: Result<CommandReply>;
     try {
-      res = await this.app.dispatch(envelope);
+      res = await this.app.dispatch(deepCloneJson(record.envelopeSnapshot));
     } catch (err) {
       res = {
         ok: false,
@@ -934,16 +1184,27 @@ export class FormalAppController {
     }
 
     const isLatestOp = opToken === this.lastCommandOwnerToken;
-    this.settleOperationAndPublish(opToken, () => {
+    this.settleOperationAndPublish(opToken, (snap) => {
+      const generationChangedDuringAwait =
+        snap.ok &&
+        (snap.persistence.status === 'DELETED' ||
+          (snap.persistence.status === 'READY' &&
+            (snap.persistence.identity.generation !== record.generation ||
+              snap.persistence.identity.epoch !== record.epoch)));
+      if (generationChangedDuringAwait) {
+        this.revokeAllRetryContexts();
+        return { lastCommand: null };
+      }
       if (res.ok === true) {
         return {
           lastError: null,
           lastCommand: isLatestOp
             ? {
-                seq: envelope.seq,
-                expectedRevision: envelope.expectedRevision,
-                commandType: envelope.command.type,
-                envelope,
+                seq: record.envelopeSnapshot.seq,
+                expectedRevision: record.envelopeSnapshot.expectedRevision,
+                commandType: record.envelopeSnapshot.command.type,
+                envelope: record.envelopeSnapshot,
+                retryHandle: record.handle,
                 ok: true,
                 reply: res.data,
               }
@@ -954,10 +1215,11 @@ export class FormalAppController {
         lastError: res.error,
         lastCommand: isLatestOp
           ? {
-              seq: envelope.seq,
-              expectedRevision: envelope.expectedRevision,
-              commandType: envelope.command.type,
-              envelope,
+              seq: record.envelopeSnapshot.seq,
+              expectedRevision: record.envelopeSnapshot.expectedRevision,
+              commandType: record.envelopeSnapshot.command.type,
+              envelope: record.envelopeSnapshot,
+              retryHandle: record.handle,
               ok: false,
               errorCode: res.error.code,
               errorDetail: res.error.detail,
@@ -1034,11 +1296,18 @@ export class FormalAppController {
     const livePersistence = initialSnap.persistence;
     if (!isStandardRecoveryEligible(livePersistence)) {
       this.publishProjectionFromSnapshot(initialSnap, {});
-      if (livePersistence.status === 'FROZEN' && livePersistence.reason === 'TX_STATE_CORRUPT') {
+      if (
+        livePersistence.status === 'FROZEN' &&
+        (livePersistence.reason === 'TX_STATE_CORRUPT' ||
+          livePersistence.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED' ||
+          livePersistence.reason === 'CORRUPT_MARKER_NO_VALID_SAVE')
+      ) {
         return {
           outcome: 'FAILED',
-          reason: 'TX_STATE_CORRUPT',
-          corruptMarkerPreview: livePersistence.corruptMarkerPreview,
+          reason: livePersistence.reason,
+          ...(livePersistence.corruptMarkerPreview
+            ? { corruptMarkerPreview: livePersistence.corruptMarkerPreview }
+            : {}),
         };
       }
       return { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
@@ -1062,11 +1331,16 @@ export class FormalAppController {
     if (!isStandardRecoveryEligible(postSnap.persistence)) {
       const postPersistence = postSnap.persistence;
       const cancelled: RecoveryResult =
-        postPersistence.status === 'FROZEN' && postPersistence.reason === 'TX_STATE_CORRUPT'
+        postPersistence.status === 'FROZEN' &&
+        (postPersistence.reason === 'TX_STATE_CORRUPT' ||
+          postPersistence.reason === 'CONCURRENT_RECOVERY_STATE_CHANGED' ||
+          postPersistence.reason === 'CORRUPT_MARKER_NO_VALID_SAVE')
           ? {
               outcome: 'FAILED',
-              reason: 'TX_STATE_CORRUPT',
-              corruptMarkerPreview: postPersistence.corruptMarkerPreview,
+              reason: postPersistence.reason,
+              ...(postPersistence.corruptMarkerPreview
+                ? { corruptMarkerPreview: postPersistence.corruptMarkerPreview }
+                : {}),
             }
           : { outcome: 'FAILED', reason: 'PENDING_RECOVERY_REQUIRED' };
       this.settleOperationAndPublish(opToken, () => ({}));
@@ -1128,30 +1402,13 @@ export class FormalAppController {
     }
 
     const livePersistence = initialSnap.persistence;
-    if (livePersistence.status !== 'FROZEN' || livePersistence.reason !== 'TX_STATE_CORRUPT') {
+    const livePreview = extractActiveCorruptPreview(livePersistence);
+    if (!isValidConfirmableCorruptPreview(livePreview)) {
       this.activeReconfirmationPreviewKey = null;
       const failRes: RecoveryResult = {
         outcome: 'FAILED',
         reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
-      };
-      this.publishProjectionFromSnapshot(initialSnap, {
-        lastRecovery: {
-          mode: 'CONFIRM_CORRUPT_MARKER',
-          outcome: 'FAILED',
-          reason: failRes.reason,
-          requiresReconfirmation: false,
-        },
-      });
-      return failRes;
-    }
-
-    const livePreview = livePersistence.corruptMarkerPreview ?? null;
-    if (!livePreview || !livePreview.canConfirmRecovery) {
-      this.activeReconfirmationPreviewKey = null;
-      const failRes: RecoveryResult = {
-        outcome: 'FAILED',
-        reason: 'CORRUPT_MARKER_NO_VALID_SAVE',
-        corruptMarkerPreview: livePreview ?? undefined,
+        ...(livePreview ? { corruptMarkerPreview: livePreview } : {}),
       };
       this.publishProjectionFromSnapshot(initialSnap, {
         lastRecovery: {
@@ -1165,9 +1422,9 @@ export class FormalAppController {
     }
 
     const shownPreview = this.state.corruptMarkerPreview;
-    const candidate =
+    const rawCandidate =
       explicitConfirmation ?? (shownPreview && shownPreview.canConfirmRecovery ? shownPreview.confirmation : null);
-    if (!candidate) {
+    if (!rawCandidate) {
       this.activeReconfirmationPreviewKey = null;
       const failRes: RecoveryResult = {
         outcome: 'FAILED',
@@ -1184,6 +1441,7 @@ export class FormalAppController {
       });
       return failRes;
     }
+    const candidate = deepCloneJson(rawCandidate);
 
     // Refuse stale/unreviewed confirmation whenever live preview differs from what the user confirmed.
     if (!confirmationsMatch(candidate, livePreview.confirmation)) {
@@ -1229,19 +1487,14 @@ export class FormalAppController {
 
     const postPersistence = postSnap.persistence;
     const postPreview = extractActiveCorruptPreview(postPersistence);
-    const stillConfirmable =
-      postPersistence.status === 'FROZEN' &&
-      postPersistence.reason === 'TX_STATE_CORRUPT' &&
-      postPreview !== null &&
-      postPreview.canConfirmRecovery;
+    const stillConfirmable = isValidConfirmableCorruptPreview(postPreview);
     if (
       !stillConfirmable ||
       !postPreview ||
-      !postPreview.canConfirmRecovery ||
       !previewsExactlyMatch(livePreview, postPreview) ||
       !confirmationsMatch(candidate, postPreview.confirmation)
     ) {
-      if (stillConfirmable && postPreview && postPreview.canConfirmRecovery) {
+      if (stillConfirmable && postPreview) {
         const driftRes: RecoveryResult = {
           outcome: 'FAILED',
           reason: 'CONCURRENT_RECOVERY_STATE_CHANGED',
@@ -1249,8 +1502,9 @@ export class FormalAppController {
         };
         this.settleOperationAndPublish(opToken, (snap) => {
           const latestPreview = snap.ok ? extractActiveCorruptPreview(snap.persistence) : null;
-          const key =
-            latestPreview && latestPreview.canConfirmRecovery ? computeCorruptPreviewKey(latestPreview) : null;
+          const key = isValidConfirmableCorruptPreview(latestPreview)
+            ? computeCorruptPreviewKey(latestPreview)
+            : null;
           this.activeReconfirmationPreviewKey = key;
           return {
             lastRecovery: {
@@ -1464,9 +1718,11 @@ export class FormalAppController {
     this.settleOperationAndPublish(opToken, () => {
       if (res.ok === true) {
         this.activeReconfirmationPreviewKey = null;
+        this.revokeAllRetryContexts();
         return {
           overrideRunState: res.data.state,
           lastError: null,
+          lastCommand: null,
           lastNewGame: { ok: true, reply: res.data },
         };
       }
@@ -1577,10 +1833,17 @@ export class FormalAppController {
         : res;
     }
 
-    this.settleOperationAndPublish(opToken, () => ({
-      lastError: res.ok === true ? null : res.error,
-      activeDeleteChallenge: null,
-    }));
+    this.settleOperationAndPublish(opToken, () => {
+      if (res.ok === true) {
+        this.revokeAllRetryContexts();
+        this.activeReconfirmationPreviewKey = null;
+      }
+      return {
+        lastError: res.ok === true ? null : res.error,
+        activeDeleteChallenge: null,
+        ...(res.ok === true ? { lastCommand: null } : {}),
+      };
+    });
     return res;
   }
 
@@ -1700,6 +1963,8 @@ export class FormalAppController {
     this.activeOp = null;
     this.activeInitPromise = null;
     this.activeReconfirmationPreviewKey = null;
+    this.activeReadyIdentity = null;
+    this.revokeAllRetryContexts();
     const unsub = this.appUnsubscribe;
     this.appUnsubscribe = null;
     if (unsub) {
@@ -1914,15 +2179,38 @@ export class FormalAppController {
     const runState = overrides.overrideRunState ?? meta.runState;
     // R1-03: Always source revision from live ReadApi commandMetadata so projections stay atomic and support legal rev 0 new epochs.
     const revision = meta.revision;
-    // R2-04 / R1-13: Active recovery target ALWAYS comes from the authoritative ReadApi persistence view.
+
+    // FE-002-R1-02: Revoke retry contexts on DELETED or generation/epoch transition.
+    let identityChanged = false;
+    if (persistence.status === 'DELETED' || runState === 'DELETED') {
+      if (this.activeReadyIdentity !== null || this.activeRetryRecords.size > 0) {
+        identityChanged = true;
+      }
+      this.revokeAllRetryContexts();
+      this.activeReadyIdentity = null;
+    } else if (persistence.status === 'READY') {
+      if (
+        this.activeReadyIdentity !== null &&
+        (this.activeReadyIdentity.generation !== persistence.identity.generation ||
+          this.activeReadyIdentity.epoch !== persistence.identity.epoch)
+      ) {
+        identityChanged = true;
+        this.revokeAllRetryContexts();
+      }
+      this.activeReadyIdentity = {
+        generation: persistence.identity.generation,
+        epoch: persistence.identity.epoch,
+      };
+    }
+
+    // R2-04 / R1-13 / FE-002-R1-03: Active recovery target ALWAYS comes from the authoritative ReadApi persistence view.
     const corruptMarkerPreview = extractActiveCorruptPreview(persistence);
 
-    // R1-13 / R2-04: Clear stale reconfirmation instruction whenever leaving confirmable TX_STATE_CORRUPT or changing preview target.
+    // R1-13 / R2-04 / FE-002-R1-03: Clear stale reconfirmation instruction whenever leaving confirmable corrupt-marker freeze or changing preview target.
     const previewKey = computeCorruptPreviewKey(corruptMarkerPreview);
     if (
       persistence.status !== 'FROZEN' ||
-      persistence.reason !== 'TX_STATE_CORRUPT' ||
-      !corruptMarkerPreview?.canConfirmRecovery ||
+      !isValidConfirmableCorruptPreview(corruptMarkerPreview) ||
       !previewKey ||
       (this.activeReconfirmationPreviewKey !== null && this.activeReconfirmationPreviewKey !== previewKey)
     ) {
@@ -2000,9 +2288,7 @@ export class FormalAppController {
     const canConfirmCorruptMarker =
       !this.destroyed &&
       !anyInFlight &&
-      persistence.status === 'FROZEN' &&
-      persistence.reason === 'TX_STATE_CORRUPT' &&
-      Boolean(corruptMarkerPreview?.canConfirmRecovery);
+      isValidConfirmableCorruptPreview(corruptMarkerPreview);
     const canRecoverStandard =
       !this.destroyed && !anyInFlight && isStandardRecoveryEligible(persistence);
     const canRequestDelete =
@@ -2063,7 +2349,12 @@ export class FormalAppController {
       updateCount: overrides.updateReasons ? this.state.updateCount + 1 : this.state.updateCount,
       lastUpdateReasons: overrides.updateReasons ? [...overrides.updateReasons] : this.state.lastUpdateReasons,
       lastError: overrides.lastError === undefined ? this.state.lastError : overrides.lastError,
-      lastCommand: overrides.lastCommand === undefined ? this.state.lastCommand : overrides.lastCommand,
+      lastCommand:
+        overrides.lastCommand !== undefined
+          ? overrides.lastCommand
+          : identityChanged
+            ? null
+            : this.state.lastCommand,
       lastRecovery: nextLastRecovery,
       lastNewGame: overrides.lastNewGame === undefined ? this.state.lastNewGame : overrides.lastNewGame,
       initInFlight: this.isInitInFlight(),

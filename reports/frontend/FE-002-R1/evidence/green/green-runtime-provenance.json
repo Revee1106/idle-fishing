@@ -1,0 +1,1341 @@
+{
+  "schema": "fe002-runtime-provenance-v1",
+  "generatedAtUtc": "2026-12-04T15:07:08.878Z",
+  "builtDuringSync": false,
+  "backendFrozenSha": "90fb179b029bbe3a894118bfe2fd93d53eacec3d",
+  "backendVerifiedSha": "90fb179b029bbe3a894118bfe2fd93d53eacec3d",
+  "workspaceHeadSha": "1d7e7e89145a3798fce03beed9ffad5b39eb9b6c",
+  "versions": {
+    "node": "v24.20.0",
+    "typescript": "5.9.3",
+    "cocosCreator": "3.8.8"
+  },
+  "buildCommands": [
+    "npm run build:contracts",
+    "npm run build:config",
+    "npm run build:cocos",
+    "npm run build:application",
+    "npm run build:cocos:application"
+  ],
+  "contractsDistIndexDtsSha256": "5eca8b90997a20138ff7691839082e22d5af0f8620ec79817ddf1f2117a59ba5",
+  "syncedDestination": "apps/game-client/assets/scripts/runtime-dist",
+  "syncedFileCount": 146,
+  "mjsModuleCount": 73,
+  "excludedLegacySpikeCount": 18,
+  "combinedManifestSha256": "18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f",
+  "audit": {
+    "status": "PASS",
+    "bareWorkspaceImports": 0,
+    "nodeOnlyImports": 0,
+    "cjsSyntaxCount": 0,
+    "unresolvableTsImports": 0,
+    "brokenRelativeImports": 0
+  },
+  "importGraph": {
+    "game-config/dist/cocos/canonical.mjs": [
+      "game-config/dist/cocos/util.mjs",
+      "game-config/dist/cocos/sha256.mjs"
+    ],
+    "game-config/dist/cocos/config-api.mjs": [
+      "game-config/dist/cocos/strict-json.mjs",
+      "game-config/dist/cocos/schema.mjs",
+      "game-config/dist/cocos/manifest.mjs",
+      "game-config/dist/cocos/semantics.mjs",
+      "game-config/dist/cocos/util.mjs"
+    ],
+    "game-config/dist/cocos/curve.mjs": [],
+    "game-config/dist/cocos/index.mjs": [
+      "game-config/dist/cocos/util.mjs",
+      "game-config/dist/cocos/canonical.mjs",
+      "game-config/dist/cocos/sha256.mjs",
+      "game-config/dist/cocos/json-schema.mjs",
+      "game-config/dist/cocos/strict-json.mjs",
+      "game-config/dist/cocos/schema.mjs",
+      "game-config/dist/cocos/manifest.mjs",
+      "game-config/dist/cocos/semantics.mjs",
+      "game-config/dist/cocos/config-api.mjs",
+      "game-config/dist/cocos/version-resolver.mjs"
+    ],
+    "game-config/dist/cocos/json-schema.mjs": [
+      "game-config/dist/cocos/util.mjs"
+    ],
+    "game-config/dist/cocos/manifest.mjs": [
+      "game-config/dist/cocos/canonical.mjs",
+      "game-config/dist/cocos/util.mjs"
+    ],
+    "game-config/dist/cocos/schema.mjs": [
+      "game-config/dist/cocos/json-schema.mjs",
+      "game-config/dist/cocos/manifest.mjs"
+    ],
+    "game-config/dist/cocos/semantics.mjs": [
+      "game-config/dist/cocos/util.mjs",
+      "game-config/dist/cocos/span.mjs",
+      "game-config/dist/cocos/curve.mjs",
+      "game-config/dist/cocos/work-quantization.mjs",
+      "game-config/dist/cocos/wait-rate-certification.mjs",
+      "game-config/dist/cocos/sustain-difficulty-certification.mjs"
+    ],
+    "game-config/dist/cocos/sha256.mjs": [],
+    "game-config/dist/cocos/span.mjs": [],
+    "game-config/dist/cocos/strict-json.mjs": [
+      "game-config/dist/cocos/util.mjs"
+    ],
+    "game-config/dist/cocos/sustain-difficulty-certification.mjs": [],
+    "game-config/dist/cocos/util.mjs": [],
+    "game-config/dist/cocos/version-resolver.mjs": [
+      "game-config/dist/cocos/config-api.mjs",
+      "game-config/dist/cocos/manifest.mjs",
+      "game-config/dist/cocos/util.mjs"
+    ],
+    "game-config/dist/cocos/wait-rate-certification.mjs": [
+      "game-config/dist/cocos/util.mjs"
+    ],
+    "game-config/dist/cocos/work-quantization.mjs": [],
+    "game-core/dist/cocos/engine/advance.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/time/index.mjs",
+      "game-core/dist/cocos/engine/settlement.mjs",
+      "game-core/dist/cocos/engine/stages.mjs",
+      "game-core/dist/cocos/engine/start.mjs",
+      "game-core/dist/cocos/engine/state.mjs",
+      "game-core/dist/cocos/engine/world.mjs"
+    ],
+    "game-core/dist/cocos/engine/bite.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/draw.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/models/capture.mjs",
+      "game-core/dist/cocos/models/conditions.mjs",
+      "game-core/dist/cocos/models/distribution-math.mjs",
+      "game-core/dist/cocos/models/individual.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/random/index.mjs"
+    ],
+    "game-core/dist/cocos/engine/catch-facts.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/engine/commands.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/conditions.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/engine/state.mjs",
+      "game-core/dist/cocos/engine/start.mjs",
+      "game-core/dist/cocos/engine/settlement-assets.mjs",
+      "game-core/dist/cocos/engine/stages.mjs",
+      "game-core/dist/cocos/engine/gold.mjs",
+      "game-core/dist/cocos/engine/ownership.mjs",
+      "game-core/dist/cocos/engine/rewards.mjs"
+    ],
+    "game-core/dist/cocos/engine/gold.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/engine/index.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/engine/advance.mjs",
+      "game-core/dist/cocos/engine/commands.mjs",
+      "game-core/dist/cocos/engine/settle.mjs",
+      "game-core/dist/cocos/engine/start.mjs",
+      "game-core/dist/cocos/engine/state.mjs",
+      "game-core/dist/cocos/engine/start.mjs",
+      "game-core/dist/cocos/engine/settle.mjs",
+      "game-core/dist/cocos/engine/commands.mjs",
+      "game-core/dist/cocos/engine/ownership.mjs"
+    ],
+    "game-core/dist/cocos/engine/ownership.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/engine/catch-facts.mjs",
+      "game-core/dist/cocos/engine/gold.mjs"
+    ],
+    "game-core/dist/cocos/engine/rewards.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/conditions.mjs",
+      "game-core/dist/cocos/models/distribution-math.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/random/index.mjs",
+      "game-core/dist/cocos/engine/start.mjs",
+      "game-core/dist/cocos/engine/gold.mjs"
+    ],
+    "game-core/dist/cocos/engine/settle.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/engine/terminal.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/engine/catch-facts.mjs",
+      "game-core/dist/cocos/engine/gold.mjs",
+      "game-core/dist/cocos/engine/ownership.mjs",
+      "game-core/dist/cocos/engine/settlement-assets.mjs",
+      "game-core/dist/cocos/engine/rewards.mjs",
+      "game-core/dist/cocos/engine/state.mjs"
+    ],
+    "game-core/dist/cocos/engine/settlement-assets.mjs": [
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/engine/catch-facts.mjs",
+      "game-core/dist/cocos/engine/start.mjs",
+      "game-core/dist/cocos/engine/state.mjs",
+      "game-core/dist/cocos/engine/terminal.mjs"
+    ],
+    "game-core/dist/cocos/engine/settlement.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/engine/world.mjs"
+    ],
+    "game-core/dist/cocos/engine/stages.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/random/index.mjs",
+      "game-core/dist/cocos/time/index.mjs",
+      "game-core/dist/cocos/engine/bite.mjs",
+      "game-core/dist/cocos/engine/world.mjs"
+    ],
+    "game-core/dist/cocos/engine/start.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/engine/state.mjs"
+    ],
+    "game-core/dist/cocos/engine/state.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/engine/terminal.mjs": [
+      "game-core/dist/cocos/environment/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/model-environment.mjs",
+      "game-core/dist/cocos/engine/stages.mjs",
+      "game-core/dist/cocos/engine/state.mjs"
+    ],
+    "game-core/dist/cocos/engine/world.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/engine/state.mjs",
+      "game-core/dist/cocos/engine/state.mjs"
+    ],
+    "game-core/dist/cocos/environment/condition.mjs": [
+      "game-core/dist/cocos/random/streams.mjs",
+      "game-core/dist/cocos/environment/world-time.mjs"
+    ],
+    "game-core/dist/cocos/environment/environment-data.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/random/xoshiro.mjs",
+      "game-core/dist/cocos/random/streams.mjs",
+      "game-core/dist/cocos/environment/world-time.mjs"
+    ],
+    "game-core/dist/cocos/environment/index.mjs": [
+      "game-core/dist/cocos/environment/world-time.mjs",
+      "game-core/dist/cocos/environment/condition.mjs",
+      "game-core/dist/cocos/environment/environment-data.mjs",
+      "game-core/dist/cocos/environment/projection.mjs",
+      "game-core/dist/cocos/environment/scheduler.mjs"
+    ],
+    "game-core/dist/cocos/environment/projection.mjs": [
+      "game-core/dist/cocos/environment/environment-data.mjs",
+      "game-core/dist/cocos/environment/world-time.mjs"
+    ],
+    "game-core/dist/cocos/environment/scheduler.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/draw.mjs",
+      "game-core/dist/cocos/random/random-api.mjs",
+      "game-core/dist/cocos/random/streams.mjs",
+      "game-core/dist/cocos/environment/condition.mjs",
+      "game-core/dist/cocos/environment/environment-data.mjs",
+      "game-core/dist/cocos/environment/weather.mjs",
+      "game-core/dist/cocos/environment/world-time.mjs"
+    ],
+    "game-core/dist/cocos/environment/weather.mjs": [
+      "game-core/dist/cocos/math/draw.mjs",
+      "game-core/dist/cocos/random/random-api.mjs",
+      "game-core/dist/cocos/random/streams.mjs",
+      "game-core/dist/cocos/environment/environment-data.mjs",
+      "game-core/dist/cocos/environment/world-time.mjs"
+    ],
+    "game-core/dist/cocos/environment/world-time.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/random/streams.mjs"
+    ],
+    "game-core/dist/cocos/faults.mjs": [],
+    "game-core/dist/cocos/math/draw.mjs": [
+      "game-core/dist/cocos/faults.mjs"
+    ],
+    "game-core/dist/cocos/math/index.mjs": [
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/math/draw.mjs"
+    ],
+    "game-core/dist/cocos/math/nat.mjs": [
+      "game-core/dist/cocos/faults.mjs"
+    ],
+    "game-core/dist/cocos/math/numeric.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs"
+    ],
+    "game-core/dist/cocos/models/admission.mjs": [
+      "game-core/dist/cocos/models/conditions.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/aquarium.mjs": [
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/capture.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/draw.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/time/work.mjs",
+      "game-core/dist/cocos/models/model-environment.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/models/distribution-math.mjs"
+    ],
+    "game-core/dist/cocos/models/conditions.mjs": [
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/distribution-math.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/distribution.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/models/conditions.mjs",
+      "game-core/dist/cocos/models/model-environment.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/models/distribution-math.mjs"
+    ],
+    "game-core/dist/cocos/models/economy.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/experience.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/index.mjs": [
+      "game-core/dist/cocos/models/admission.mjs",
+      "game-core/dist/cocos/models/capture.mjs",
+      "game-core/dist/cocos/models/distribution.mjs",
+      "game-core/dist/cocos/models/economy.mjs",
+      "game-core/dist/cocos/models/experience.mjs",
+      "game-core/dist/cocos/models/individual.mjs",
+      "game-core/dist/cocos/models/stats.mjs",
+      "game-core/dist/cocos/models/time.mjs",
+      "game-core/dist/cocos/models/admission.mjs",
+      "game-core/dist/cocos/models/aquarium.mjs",
+      "game-core/dist/cocos/models/capture.mjs",
+      "game-core/dist/cocos/models/conditions.mjs",
+      "game-core/dist/cocos/models/distribution.mjs",
+      "game-core/dist/cocos/models/economy.mjs",
+      "game-core/dist/cocos/models/experience.mjs",
+      "game-core/dist/cocos/models/individual.mjs",
+      "game-core/dist/cocos/models/stats.mjs",
+      "game-core/dist/cocos/models/time.mjs"
+    ],
+    "game-core/dist/cocos/models/individual.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/draw.mjs",
+      "game-core/dist/cocos/time/work.mjs",
+      "game-core/dist/cocos/models/model-environment.mjs",
+      "game-core/dist/cocos/models/invariants.mjs",
+      "game-core/dist/cocos/models/distribution-math.mjs"
+    ],
+    "game-core/dist/cocos/models/invariants.mjs": [
+      "game-core/dist/cocos/faults.mjs"
+    ],
+    "game-core/dist/cocos/models/model-environment.mjs": [
+      "game-core/dist/cocos/environment/world-time.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/models/stats.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs"
+    ],
+    "game-core/dist/cocos/models/time.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/numeric.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/time/work.mjs",
+      "game-core/dist/cocos/models/invariants.mjs"
+    ],
+    "game-core/dist/cocos/random/index.mjs": [
+      "game-core/dist/cocos/random/utf8.mjs",
+      "game-core/dist/cocos/random/streams.mjs",
+      "game-core/dist/cocos/random/xoshiro.mjs",
+      "game-core/dist/cocos/random/random-api.mjs"
+    ],
+    "game-core/dist/cocos/random/random-api.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/random/streams.mjs",
+      "game-core/dist/cocos/random/xoshiro.mjs"
+    ],
+    "game-core/dist/cocos/random/streams.mjs": [
+      "game-core/dist/cocos/faults.mjs"
+    ],
+    "game-core/dist/cocos/random/utf8.mjs": [
+      "game-core/dist/cocos/faults.mjs"
+    ],
+    "game-core/dist/cocos/random/xoshiro.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/random/utf8.mjs"
+    ],
+    "game-core/dist/cocos/time/clock.mjs": [
+      "game-core/dist/cocos/faults.mjs"
+    ],
+    "game-core/dist/cocos/time/index.mjs": [
+      "game-core/dist/cocos/time/work.mjs",
+      "game-core/dist/cocos/time/clock.mjs"
+    ],
+    "game-core/dist/cocos/time/work.mjs": [
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/nat.mjs",
+      "game-core/dist/cocos/math/numeric.mjs"
+    ],
+    "game-application/dist/cocos/ad-policy.mjs": [
+      "game-core/dist/cocos/engine/index.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/math/index.mjs",
+      "game-application/dist/cocos/ports.mjs"
+    ],
+    "game-application/dist/cocos/application.mjs": [
+      "game-core/dist/cocos/engine/index.mjs",
+      "game-core/dist/cocos/faults.mjs",
+      "game-core/dist/cocos/math/index.mjs",
+      "game-config/dist/cocos/index.mjs",
+      "game-application/dist/cocos/views.mjs",
+      "game-application/dist/cocos/ad-policy.mjs",
+      "game-application/dist/cocos/queue.mjs",
+      "game-application/dist/cocos/ports.mjs"
+    ],
+    "game-application/dist/cocos/index.mjs": [
+      "game-application/dist/cocos/application.mjs",
+      "game-application/dist/cocos/ports.mjs",
+      "game-application/dist/cocos/views.mjs",
+      "game-application/dist/cocos/queue.mjs",
+      "game-application/dist/cocos/pagination.mjs"
+    ],
+    "game-application/dist/cocos/pagination.mjs": [
+      "game-config/dist/cocos/index.mjs",
+      "game-core/dist/cocos/math/index.mjs",
+      "game-application/dist/cocos/ports.mjs"
+    ],
+    "game-application/dist/cocos/ports.mjs": [],
+    "game-application/dist/cocos/queue.mjs": [],
+    "game-application/dist/cocos/views.mjs": [
+      "game-core/dist/cocos/engine/index.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/models/index.mjs",
+      "game-core/dist/cocos/math/index.mjs",
+      "game-application/dist/cocos/pagination.mjs",
+      "game-application/dist/cocos/ad-policy.mjs",
+      "game-application/dist/cocos/ports.mjs"
+    ]
+  },
+  "artifacts": [
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/ad-policy.d.mts",
+      "bytes": 2152,
+      "sha256": "1d60240ea23fcd98e86c591c587c864e78936b9512952bae41d55264755dfdea"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/ad-policy.mjs",
+      "bytes": 6506,
+      "sha256": "4cd16731f00a76e07ba36f1a520eb3d0e8be886e9c2a19f2546bce8aab8ae89e"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/application.d.mts",
+      "bytes": 2966,
+      "sha256": "24845890a8b5b7a79f871360cf1ca304860200306ea52201dc51930ef17b99c2"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/application.mjs",
+      "bytes": 52683,
+      "sha256": "d9e9ebf60a331d77d6c2d9e223b0927b037e26888ca924476335a6f0d7311612"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/index.d.mts",
+      "bytes": 1030,
+      "sha256": "0db445a903745fcbe5bc8a48db280f44579105b91756113576d6899b020dd44d"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/index.mjs",
+      "bytes": 889,
+      "sha256": "f52c862a8b72391c4cb7d2304064edb7c3d24de2dd8e5749d9ac90ea820b438d"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/pagination.d.mts",
+      "bytes": 1001,
+      "sha256": "b0943c5c39bb7eae0ae8c1d2fe0c086b74ad1ce0227f53feb6f316967238735f"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/pagination.mjs",
+      "bytes": 7289,
+      "sha256": "a54e8a1ca2ec33e13445ae07e6faae221262d7f3ea6cc426afb2ee771f1bd1e1"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/ports.d.mts",
+      "bytes": 2805,
+      "sha256": "f0613313db4e237d159a0471a8896e4e524a06d4521192e5276aba8b1259ac0d"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/ports.mjs",
+      "bytes": 764,
+      "sha256": "5bd187390c7d22ba7f89fd083ea2d8113d6d8f2f43ae7fdfd559a41201b6abea"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/queue.d.mts",
+      "bytes": 810,
+      "sha256": "ad4ac183a18f485724a395af3cd51d99a1130a92eb924ff42c372f086c6349bb"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/queue.mjs",
+      "bytes": 1130,
+      "sha256": "253ec6118087bf2a275b9c43b12377fe864afd2356b57975708562888cb94ef1"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/views.d.mts",
+      "bytes": 926,
+      "sha256": "85f48b38fbeb5df90fb7537b362da70657825dc314858888fdcea05a3729adf6"
+    },
+    {
+      "workspace": "game-application",
+      "relativePath": "game-application/dist/cocos/views.mjs",
+      "bytes": 41584,
+      "sha256": "ba425064dfb4d04e54ffc5c58642547de81bcb860f0a72dbd02efc523b8d50bf"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/canonical.d.mts",
+      "bytes": 431,
+      "sha256": "13270a6fec502f8920d6879e078cc01ad3153c2875b30e545f14c9a2e01b0613"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/canonical.mjs",
+      "bytes": 4592,
+      "sha256": "b23c26806886b215d53d649a35f4618611414e3cfccc0b119e9d628f4cc5c531"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/config-api.d.mts",
+      "bytes": 1070,
+      "sha256": "c3f90e312448f1f88263d1c46d5d470e0d806a9b3aa82241d622fb43183876af"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/config-api.mjs",
+      "bytes": 7985,
+      "sha256": "1bc645167a17c6aa403643f640eb40366153606ead47f7efd76947309765f337"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/curve.d.mts",
+      "bytes": 1726,
+      "sha256": "5cab935e086b2fa8787862312f3ce3febdfb12809ce1f0590118c6d1c29ef00a"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/curve.mjs",
+      "bytes": 4884,
+      "sha256": "b94db82a718b1fad2a3b3a841d71ce1252fa750365a65084a5fb8a3c08a4ca39"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/index.d.mts",
+      "bytes": 677,
+      "sha256": "1e7b37794df7bd82bfb924c2ed4a20cebfe27ea0c222440ee6c8109123194eb6"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/index.mjs",
+      "bytes": 677,
+      "sha256": "a3f5ca6147b3ae7cf032cff707651fe70983720eaedc39ad582001682ec20679"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/json-schema.d.mts",
+      "bytes": 1631,
+      "sha256": "5a93ec627b170fb5b36d8fd4dbc62f4f03e002de7e43682fcd23805001f4e2a1"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/json-schema.mjs",
+      "bytes": 15302,
+      "sha256": "94ecab35b304c483bddf7abcfca67af5c6c5960e0c59a875bee1898ebe49c3c9"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/manifest.d.mts",
+      "bytes": 2066,
+      "sha256": "f24a72cf442702f68cde29ec8d69aaf326c3df7ec00bf85ff97f22fe1f6ac352"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/manifest.mjs",
+      "bytes": 7866,
+      "sha256": "80a897c6085ee3bb21b30a9ed9b356547613dccee7455583ba20af9961a01bf9"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/schema.d.mts",
+      "bytes": 1199,
+      "sha256": "031a1c62037f5df7798bdc5a912909178ee696b6af8b2f07361893765b771793"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/schema.mjs",
+      "bytes": 19807,
+      "sha256": "f8d939f5137068b12c3d295bee19a3144ad098d5e8a0ec82c4943a5953817002"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/semantics.d.mts",
+      "bytes": 880,
+      "sha256": "6146e3dae8ae2f0a2514ec6491be5198992a008606759c2e1da0cfd1a53d074e"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/semantics.mjs",
+      "bytes": 101890,
+      "sha256": "a408bdd9a354920ab89dcd43c39ca5d043f33518acef23b97ff602e9cf51cb76"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/sha256.d.mts",
+      "bytes": 71,
+      "sha256": "e23a4988757e93a3991a821b7d3409ad3783a3c4651a8958cf717323060b8866"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/sha256.mjs",
+      "bytes": 3344,
+      "sha256": "7a6e74f257289e95aa037db3793551be3789a81e0d80da65dd3e5001e0772023"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/span.d.mts",
+      "bytes": 2537,
+      "sha256": "0878c16fec40ec47789870e71424bc6e0b0ed0f24a8487589301b36019482be3"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/span.mjs",
+      "bytes": 8650,
+      "sha256": "30ade65d6bfa365701841e30c3d54d95f18aecef36fa92b1e9486f1a90fd929d"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/strict-json.d.mts",
+      "bytes": 645,
+      "sha256": "2de4176f43c0e4e5666f51ebacccd18b35c69a7237104dd6675e29ede20bd92e"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/strict-json.mjs",
+      "bytes": 6343,
+      "sha256": "ffc7bc8641ff97a77921aab3fec6a5aecfbce5d997f589e4464162fb07f217bf"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/sustain-difficulty-certification.d.mts",
+      "bytes": 551,
+      "sha256": "0731b7455c0729399124ae8fa8c621bfda67a35b081cbf5a4b5259898b2144df"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/sustain-difficulty-certification.mjs",
+      "bytes": 2607,
+      "sha256": "6c35c5e1acd372eba23b63e9bb045feb9c358ea6dc8df3b95b3fc6b87e5ff3f8"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/util.d.mts",
+      "bytes": 2832,
+      "sha256": "e76fc3b2d7cbf6786ce12a4062508b7218b7f539f38c3f4ce2bcfecf9b91ae3d"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/util.mjs",
+      "bytes": 6555,
+      "sha256": "27e046e3873f7b7e379f50cafdbc21f444c710f66998a40634f7c94f36d0b84e"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/version-resolver.d.mts",
+      "bytes": 1162,
+      "sha256": "34c1c57c99fab34d0beed5dd0efe7d1e9367ba354227172020c6e677b06029e0"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/version-resolver.mjs",
+      "bytes": 3229,
+      "sha256": "8337fd42744042fa86369f9c4599aab002a61632e9b2186fd776fee3b40e1c7c"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/wait-rate-certification.d.mts",
+      "bytes": 238,
+      "sha256": "1adac41fb07e92b763b983f3edb5b85a6dff07f7f20f91bec1df6d381b39294e"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/wait-rate-certification.mjs",
+      "bytes": 3909,
+      "sha256": "78de0560d08e23763c01602116303551cbbfef4496d571e5a2dc6eb84a95731a"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/work-quantization.d.mts",
+      "bytes": 1109,
+      "sha256": "794bf8c107d5e00e93240e7f4f0650c5b4cf9c195a78aee79574593bb9d4b88e"
+    },
+    {
+      "workspace": "game-config",
+      "relativePath": "game-config/dist/cocos/work-quantization.mjs",
+      "bytes": 1313,
+      "sha256": "2dbb2374d484a1430523e974ec541010db4c8936abcfd6100b69d4a109c143fe"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/advance.d.mts",
+      "bytes": 165,
+      "sha256": "2a5df68b91c54c44faf55ec7e8fd87cd2440b1ed1e9d59e3051eb92f759166b9"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/advance.mjs",
+      "bytes": 8226,
+      "sha256": "cefce5c5fe0748634660f8a6e53cab5b02b45d5c3b14937fc4bb98d3d57c2425"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/bite.d.mts",
+      "bytes": 329,
+      "sha256": "50dacf6dfbf5d034600743a55d2e80635840cd70ad418a95f8c7799a76677381"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/bite.mjs",
+      "bytes": 5503,
+      "sha256": "61a194d04475654d8e5b03675475c2d49a15685917b7f921efd8249227910974"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/catch-facts.d.mts",
+      "bytes": 1317,
+      "sha256": "f0e5b62686932e93dd2658e110aa9ee80a8862177b427158cec35838a1f85a51"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/catch-facts.mjs",
+      "bytes": 8681,
+      "sha256": "a2953b65fd02891e2da61e88ca5776ddd4e300eab84b9906455f35d5b157ef8f"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/commands.d.mts",
+      "bytes": 771,
+      "sha256": "47d0515ff9e54932c650fe029754a5241c77b86083f81eaa0fff333b6db42ad8"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/commands.mjs",
+      "bytes": 48251,
+      "sha256": "db60634cec78f08c150137d34ee4acc807e1811a33bf134fb09928ffae805659"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/gold.d.mts",
+      "bytes": 790,
+      "sha256": "83d83cb60005221e49a35f68abce1e03c9a45bbd498ccd38b6c4a0eb087576c5"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/gold.mjs",
+      "bytes": 2387,
+      "sha256": "7572f6a1e9c171ee5e152323ac713ccb87d3e84537a1e41f8d01c7e9394a55a5"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/index.d.mts",
+      "bytes": 826,
+      "sha256": "ab05f4300fd70e0612369473c4bc0ee18fb6b078f5ca27c2d447e653cdfe3a79"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/index.mjs",
+      "bytes": 1149,
+      "sha256": "23fd3cea554b3beac9153b34d1e6976635ddf42d804010745a60749c2c36b777"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/ownership.d.mts",
+      "bytes": 1184,
+      "sha256": "ddc08b14dbe05f82bc3ad9f807f8b872c79ed0bb539f96646d641caaeb3677c4"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/ownership.mjs",
+      "bytes": 5211,
+      "sha256": "2b32ca5779ef000d62f747a2909c38e58f0de5f36b3152c5fe2f48228f23c306"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/rewards.d.mts",
+      "bytes": 3769,
+      "sha256": "05cf1f9f779099dd11df783bd370cbd828c2082694a774fceccf75196d630ffc"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/rewards.mjs",
+      "bytes": 21297,
+      "sha256": "1615d83e7f5b1bf831b2dc6e42e24f42f4e32680e723148fb134d7618b858a98"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/settle.d.mts",
+      "bytes": 601,
+      "sha256": "4315947df1fc5425a67386e82c4d5acf74a86c0a87b818355d9d36fee6c673a0"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/settle.mjs",
+      "bytes": 12964,
+      "sha256": "4e089eff5b4de89459e6be08571fb7dd320d2d390a27ad6cd87c2a3339ef1470"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/settlement-assets.d.mts",
+      "bytes": 534,
+      "sha256": "4a243fa3bf61672cd24def4496eeb027cfb292fc323dab39508cae0914d62395"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/settlement-assets.mjs",
+      "bytes": 7768,
+      "sha256": "67b8dede30ef0761732e9e9318eb6d82c87d3243c242c6b2233a9f8e887d73cf"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/settlement.d.mts",
+      "bytes": 662,
+      "sha256": "b877c214e99451c82daa2f53198c12fc2110beec0d18382ff2b4fa9bd7e42273"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/settlement.mjs",
+      "bytes": 3274,
+      "sha256": "74367c4b68398418da4d4250d8b1a4a73c2afd78376fe2b509b452e5f90f31ef"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/stages.d.mts",
+      "bytes": 1073,
+      "sha256": "1549979ace9f6428d0c3cfd572a4bb987b3eb80f0e1079d0233e6f927ad4215a"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/stages.mjs",
+      "bytes": 10094,
+      "sha256": "95d688f4eae3fe54d336cf4a277757a6ede3fb8960c00f286feedfa918d722ce"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/start.d.mts",
+      "bytes": 756,
+      "sha256": "442d07f38f366529164b8efec077e82cf61afb628bb2c77a99199e4e06bed271"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/start.mjs",
+      "bytes": 11575,
+      "sha256": "15c99c2adb6078a48cd64fd9447deb74d4ac730a54a2971be3e15f8755a09ea8"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/state.d.mts",
+      "bytes": 42784,
+      "sha256": "b4087b05c97a24f4d099eb4d63a3644bc249d856717ae8c919aa635918be9e32"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/state.mjs",
+      "bytes": 8066,
+      "sha256": "60bed98176e398bbae9def46c3175622e9395dca27d38126611dd209295b9ea8"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/terminal.d.mts",
+      "bytes": 441,
+      "sha256": "d1488ced2cf47a346f28de62a7ced8450253eb1ee92a26369a203f0b57b8c689"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/terminal.mjs",
+      "bytes": 9042,
+      "sha256": "0740e3473bf31175684b29ecf99e79ce661dbfcc16b247e22105a1505ffd5973"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/world.d.mts",
+      "bytes": 566,
+      "sha256": "d8a187d3a1596aef75421e117a9688d998117d83d6b233929e4dfc7e8b047bbb"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/engine/world.mjs",
+      "bytes": 3532,
+      "sha256": "16fc06c39da2f384d0ba4db51fa995e4bbd597e1a9de8057c9152d0a8492d7ee"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/condition.d.mts",
+      "bytes": 756,
+      "sha256": "d5812d173afc97aaea86a6ada665fa3d1acfb61630871891c5da9290786e900b"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/condition.mjs",
+      "bytes": 3253,
+      "sha256": "b6ada49b98cbfe4b4db56c4a04ef945d919b298ffbd8f45501aa4b1b1ba97832"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/environment-data.d.mts",
+      "bytes": 24545,
+      "sha256": "40c5c69b0c7bd4caef5cbd98c6b5975e13dd34bf933780e49358c7eea767f2fd"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/environment-data.mjs",
+      "bytes": 5062,
+      "sha256": "e9fd4daa81d9745d40e94871f7e619bae0f3dcbeb53e7eca041dc113dbc112bf"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/index.d.mts",
+      "bytes": 453,
+      "sha256": "da77520073a2300f3506b7bb474443d9d16196971786f903a3893f35d6f279ce"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/index.mjs",
+      "bytes": 318,
+      "sha256": "7d28e4d2361a39865dd8f2f51b786605fa59ec21d7a7e386c00ee54177e1e583"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/projection.d.mts",
+      "bytes": 660,
+      "sha256": "825baf45fea89de762fc2773b63e171507782cab882521a7eed957fc71899ff1"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/projection.mjs",
+      "bytes": 2317,
+      "sha256": "6af25947c9a4b89a98345958f6a9849a8f033ac4711142ea2ee08d1557f7bddd"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/scheduler.d.mts",
+      "bytes": 1180,
+      "sha256": "89120fe72b02b8c864859c9bdbb43eadf36bfe35add779b004d1ad0507662605"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/scheduler.mjs",
+      "bytes": 10569,
+      "sha256": "fb39592b72612c55835816189b55e4485fe329d952993a4c4cc64d39fdecf5e7"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/weather.d.mts",
+      "bytes": 415,
+      "sha256": "4a5729712393cebd5c3be1f0b64c1e43160a7eb7908cc245f74d758b1e6616c3"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/weather.mjs",
+      "bytes": 2881,
+      "sha256": "cb76b6fe1d09a8d7209a07cd490c359ee45b8988c593388cc010a2c4af13b38e"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/world-time.d.mts",
+      "bytes": 1049,
+      "sha256": "0b939ab94a4c75eea5e6918a08dff3e412b290af177850ccdc1a7ebec74fb785"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/environment/world-time.mjs",
+      "bytes": 3168,
+      "sha256": "70df9df8cebbe4fa3458aff6e2c33e0da00761d8efe5618c1d4b20086d37a22d"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/faults.d.mts",
+      "bytes": 780,
+      "sha256": "4ec2ee65c0f66365d4d7d7445abd6f080ac644b0ef61fe7240c11e5816dc1575"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/faults.mjs",
+      "bytes": 427,
+      "sha256": "cf04d8e0e6a03e763f89fa1a49f14b72b89671066258cc7c3a41f36e333d09e2"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/draw.d.mts",
+      "bytes": 1373,
+      "sha256": "668c467e6fe684834d05126c5440a20f6994fef64e7fb19b3097d01e090ce53d"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/draw.mjs",
+      "bytes": 3328,
+      "sha256": "200965df5cbffc4af5cfbe2fd31d4cb983734428b8d46127ba4752c061c83887"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/index.d.mts",
+      "bytes": 244,
+      "sha256": "bf7e0bc64bbe53bc7cb4a511135e7510c246f30bd9a68982fbe99d8190f16e85"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/index.mjs",
+      "bytes": 244,
+      "sha256": "779f945be8c70c4b640d357b0bd92ad56470f8877735d1ed502dc3b5b1f65871"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/nat.d.mts",
+      "bytes": 1015,
+      "sha256": "546d5b7e985080cf31406d282cdf47c59c951ae9d62c443ae386a0d1266506c7"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/nat.mjs",
+      "bytes": 1654,
+      "sha256": "e5832c7c2f62bff8e2253d12a0cf31e1c7d2c69d8224b6033873ba499f3edf6a"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/numeric.d.mts",
+      "bytes": 1978,
+      "sha256": "0c2e788a15bbd09769489f8ff26d0ed031935dfd9382ec6aabbcbacfd4c21048"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/math/numeric.mjs",
+      "bytes": 9193,
+      "sha256": "3394462a8ad06a49e0579368945e41a5a2d1ee624d8780bf8b239d8cc344710c"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/admission.d.mts",
+      "bytes": 307,
+      "sha256": "4adec25b225021ecda6e9424fe8c4c8933fd82e6e09673cef11956155a03a16b"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/admission.mjs",
+      "bytes": 6152,
+      "sha256": "cee9dee614564365d172e2ef0c0b8aaf8e7ac10183f04ad4d28ad09df5d541b5"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/aquarium.d.mts",
+      "bytes": 568,
+      "sha256": "4cdb79235069fb524897ca4cfbaa464c49db0ba672070109da9da10a43dcef00"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/aquarium.mjs",
+      "bytes": 840,
+      "sha256": "c9aaf74d9e6949f2fba87e1814529676a1d2fbc8688940d2a7dfb3f0ff425c66"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/capture.d.mts",
+      "bytes": 154,
+      "sha256": "a0218a8d429dea08aad7f7aa83c7611b45c5c2859f06ee2f7cfde1c6ad7d0a58"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/capture.mjs",
+      "bytes": 9883,
+      "sha256": "b09ffd2eb5858f5e1004f9b7bb393ead01e607c6dd17875fcbd733ea008fbc4d"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/conditions.d.mts",
+      "bytes": 3112,
+      "sha256": "2fd3800a16117bf6bdf095ce0c77deb15c8b9ef89513ed6028585f58f9cf1ae1"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/conditions.mjs",
+      "bytes": 19397,
+      "sha256": "70abf0fd5a5bb75f144cb0d2e1c8d89e1605d3ec380fc64634105e278685a969"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/distribution-math.d.mts",
+      "bytes": 634,
+      "sha256": "0847f84621dc9cf515b764a534a2a19e242d49c784bcf60f3e9f58870fcaef46"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/distribution-math.mjs",
+      "bytes": 1784,
+      "sha256": "75681fee70af1abfe0a6ee767e8caa3966ac60bad9f80d21a41aea22815e0194"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/distribution.d.mts",
+      "bytes": 341,
+      "sha256": "ae3afdd6bb6094a16016516b764053e784855dec2a2ef25ec09b579c859614ce"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/distribution.mjs",
+      "bytes": 8757,
+      "sha256": "cc0bfb0368187ada0c182da1ce7e318a5659e1a6b01805c3eab88693bc05e054"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/economy.d.mts",
+      "bytes": 286,
+      "sha256": "4503b4243e79dbd1916df471bbde260f69f00febcfc2468edeecc36065140fe4"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/economy.mjs",
+      "bytes": 3642,
+      "sha256": "bc0942e2db250c41d67397ac0360799de62568c6b5179e2d4b1d41b1ecb8262e"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/experience.d.mts",
+      "bytes": 860,
+      "sha256": "d5e1e16c2f65625e519aa4512427c8ea206c29db385e8fec584db835a6df7b56"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/experience.mjs",
+      "bytes": 9101,
+      "sha256": "3bdd7e259c3e445953b633f042b1a48de222624cbb1064bec14664254232dee4"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/index.d.mts",
+      "bytes": 791,
+      "sha256": "ea8ddcf6e776758cc5bd862ac3a41d09d5fc6478e96281c815ad1e1ea357ca3c"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/index.mjs",
+      "bytes": 1398,
+      "sha256": "8389be5abb39b029ec5283c30a635af5032fa5d710ad390c96353453ff29d27d"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/individual.d.mts",
+      "bytes": 207,
+      "sha256": "b338fe4fa4c4dcbe319315ed09c58f2d7e26030a53d51a1ab30905e6dc8d6d8b"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/individual.mjs",
+      "bytes": 4272,
+      "sha256": "9ba4c997c3bfe9b865345ea1a6e1b62099ec3cddbf3434c6c9144fbfa37715d9"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/invariants.d.mts",
+      "bytes": 1200,
+      "sha256": "f974468bd1e2c25932661bbf0ba33e533718ae146aaa08ef039354eaccfc3b5b"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/invariants.mjs",
+      "bytes": 1816,
+      "sha256": "fc89dc4912fff6424769c434ad1f24d4cc1a918465ed4d62ad20a28ffb86590f"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/model-environment.d.mts",
+      "bytes": 757,
+      "sha256": "564c21f48532daa72d38bdaa693344e982f3920fa4a9bb0713e8c3e2305aa892"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/model-environment.mjs",
+      "bytes": 4271,
+      "sha256": "1a4d788f56f1692f760d33aca115d938ef9ef69b8aee6c26b9c6b4c4ca735b45"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/stats.d.mts",
+      "bytes": 120,
+      "sha256": "eb43f62186d091964637a88c811c1b26118ab716d1be1e0b8747c072322d4428"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/stats.mjs",
+      "bytes": 583,
+      "sha256": "25138ac29922ce388f50470c475e16a242b43cfaa976902f46c0807edb515407"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/time.d.mts",
+      "bytes": 274,
+      "sha256": "7851a07cf312663288cc000fb0d50224addac9b005e73c1e94242158055d8249"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/models/time.mjs",
+      "bytes": 5464,
+      "sha256": "28d15f2fafabc82526827803d9c9d5867631e6ca6e226baa24d0885a3eb83e2f"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/index.d.mts",
+      "bytes": 268,
+      "sha256": "69cbabc066ce41089637cc3c156f49b6cc21e99bfd71cf8465b7e58c69576787"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/index.mjs",
+      "bytes": 268,
+      "sha256": "bb87a79f4b1bd9eec412ea278e518da354196aec2253ed72e6fa2fed0d51777d"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/random-api.d.mts",
+      "bytes": 1340,
+      "sha256": "b58c881ecbc2d672abf65e25ffb25d6061951b327c900322dd901de7a269d5de"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/random-api.mjs",
+      "bytes": 2015,
+      "sha256": "b7a5512bda40e9d61923ec36e441593d0805f25066c2835781a7e2f41da6942b"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/streams.d.mts",
+      "bytes": 1039,
+      "sha256": "829e88001a6ce4176e5e7aaee28bbaed791cd8c3b2ba6727ea85a618e75a266f"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/streams.mjs",
+      "bytes": 2573,
+      "sha256": "12fd23a36db0d07a624c500379d561259144073586e819f9d897610ae789f589"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/utf8.d.mts",
+      "bytes": 60,
+      "sha256": "05b4c02bef2c8de15fb9bec8508f31866dd3d7cf46d26cc333eb6170034736d1"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/utf8.mjs",
+      "bytes": 1399,
+      "sha256": "14988bacfa2333145e4af85b686616954b9965f0de45887d2a9cc8551721b5bb"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/xoshiro.d.mts",
+      "bytes": 1569,
+      "sha256": "c0036136ba831ea175d916ba016baeeeec060841e2939f19b73597104c9b47bf"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/random/xoshiro.mjs",
+      "bytes": 4159,
+      "sha256": "ac57cc4d2da88858589c276fc691831fd4ac638b043a9787f2351ed9fec60a67"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/time/clock.d.mts",
+      "bytes": 1519,
+      "sha256": "ea54dc4b6c7d6b0bf3ae93b19c45ecab5fd4fe3d86cec40dbb3e0e7ae7c2d8bf"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/time/clock.mjs",
+      "bytes": 2287,
+      "sha256": "dcc2ece1023cb83a651509d67069f3cea55c9249d686c8d9a7a1149f092b31ee"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/time/index.d.mts",
+      "bytes": 184,
+      "sha256": "e64c18015994e2abfa6708f2aa0ffb402019ced79b9ef83d80b7094ef711c663"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/time/index.mjs",
+      "bytes": 184,
+      "sha256": "6b5de848686fb5283a3489773e998c202169dbffe91a426c712431a220461cee"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/time/work.d.mts",
+      "bytes": 2839,
+      "sha256": "a2d8ecbef1507d8eb2e51f7184b8bb20c1a5d6b31ba95f3933d7f5f91269ddd8"
+    },
+    {
+      "workspace": "game-core",
+      "relativePath": "game-core/dist/cocos/time/work.mjs",
+      "bytes": 4618,
+      "sha256": "312107ea53db1ff732cb6d5a90e8f26823e223396f63afa22c1fb28e59dc14e1"
+    }
+  ]
+}

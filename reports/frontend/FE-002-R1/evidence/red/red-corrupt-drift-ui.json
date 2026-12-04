@@ -1,0 +1,105 @@
+{
+  "mode": "red",
+  "executedAtUtc": "2026-12-04T14:51:37.289Z",
+  "steps": [
+    {
+      "clicked": "BtnSaveConfirmCorrupt",
+      "x": 286.69875,
+      "y": 350.67875,
+      "enabled": true,
+      "text": "确认损坏标记受控恢复"
+    },
+    {
+      "clicked": "BtnDialogConfirm",
+      "x": 270.075,
+      "y": 536.7574999999999,
+      "enabled": true,
+      "text": "确认放弃损坏标记并恢复"
+    }
+  ],
+  "afterDriftB": {
+    "persistence": {
+      "status": "FROZEN",
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "confirmedFloor": null,
+      "corruptMarkerPreview": {
+        "canConfirmRecovery": true,
+        "domain": "dev.audit.corrupt-drift",
+        "identity": {
+          "generation": "1",
+          "epoch": "dev.epoch.prebuilt"
+        },
+        "corruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "verifiedRevision": "1",
+        "slotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+        "confirmation": {
+          "token": "audit-v2",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+          }
+        }
+      }
+    },
+    "lastRecovery": {
+      "mode": "CONFIRM_CORRUPT_MARKER",
+      "outcome": "FAILED",
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "requiresReconfirmation": false
+    },
+    "reconfirm": null,
+    "canConfirm": false,
+    "canStandard": true,
+    "corruptMarkerPreview": null,
+    "received": [
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v1",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        }
+      }
+    ]
+  },
+  "btnConfirmAfterDriftB": {
+    "name": "BtnSaveConfirmCorrupt",
+    "text": "确认损坏标记受控恢复",
+    "enabled": false,
+    "center": [
+      286.69875,
+      350.67875
+    ],
+    "w": 334,
+    "h": 46
+  },
+  "btnStdAfterDriftB": {
+    "name": "BtnSaveRecoverStd",
+    "text": "执行标准恢复",
+    "enabled": true,
+    "center": [
+      103.30125000000001,
+      350.67875
+    ],
+    "w": 334,
+    "h": 46
+  },
+  "persistenceCardTextAfterB": "存档状态、受控恢复与删除（BE-009 正式三槽待接入）",
+  "reproducedFailure": true,
+  "consoleErrors": []
+}

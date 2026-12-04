@@ -1,11 +1,14 @@
 /**
- * Reproducible Cocos Creator 3.8.8 CLI build runner for FE-000 / FE-000-R1.
- * Usage: node scripts/build-cocos.mjs <web-mobile|wechatgame>
+ * Reproducible Cocos Creator 3.8.8 CLI build runner with build-time project staging isolation.
+ * Usage: node scripts/build-cocos.mjs <web-mobile|web-mobile-fe002-dev|web-mobile-s0|wechatgame>
  *
- * Strictly validates build artifacts (not just exit code / non-empty directory):
- * - web-mobile: verifies index.html, src/settings.json, assets/main, assets/resources, assets/spike-pack
- * - wechatgame: verifies game.js, game.json subpackages registration for spike-pack,
- *   subpackage root entry game.js + config.json + manifest + icon assets!
+ * Isolation guarantee (FE-002-R1-01):
+ * - Every target builds inside a clean, freshly staged Cocos project directory under
+ *   `.build-staging/<target>/` populated ONLY with that target's explicit asset allowlist.
+ * - Formal targets (`web-mobile`, `wechatgame`) physically exclude ALL FE-002 dev/test/mock,
+ *   fault-injection, virtual-clock, and S0 spike scripts/scenes from `assets/` BEFORE Cocos compiles.
+ * - Sequential builds never share `library/`, `temp/`, or `assets/` caches across targets.
+ * - Post-build validation runs both structural checks and full-bundle isolation auditing.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(clientRoot, '../..');
 const target = process.argv[2] || 'web-mobile';
 
 const CONFIG_MAP = {
@@ -42,6 +46,146 @@ if (!CONFIG_MAP[target]) {
   process.exit(2);
 }
 
+const FORMAL_CORE_ASSETS = [
+  'resources.meta',
+  'resources/textures.meta',
+  'resources/textures/white_pixel.png',
+  'resources/textures/white_pixel.png.meta',
+  'scenes.meta',
+  'scenes/MainGame.scene',
+  'scenes/MainGame.scene.meta',
+  'scripts.meta',
+  'scripts/app.meta',
+  'scripts/app',
+  'scripts/bootstrap.meta',
+  'scripts/bootstrap/FormalGameBootEntry.ts',
+  'scripts/bootstrap/FormalGameBootEntry.ts.meta',
+  'scripts/platform.meta',
+  'scripts/platform/PlatformTypes.ts',
+  'scripts/platform/PlatformTypes.ts.meta',
+  'scripts/platform/RuntimeClockProvider.ts',
+  'scripts/platform/RuntimeClockProvider.ts.meta',
+  'scripts/platform/WeChatLifecycleProvider.ts',
+  'scripts/platform/WeChatLifecycleProvider.ts.meta',
+  'scripts/runtime-dist.meta',
+  'scripts/runtime-dist',
+  'scripts/ui.meta',
+  'scripts/ui/CodeFirstFactory.ts',
+  'scripts/ui/CodeFirstFactory.ts.meta',
+  'scripts/ui/ConfirmDialog.ts',
+  'scripts/ui/ConfirmDialog.ts.meta',
+  'scripts/ui/GameTheme.ts',
+  'scripts/ui/GameTheme.ts.meta',
+  'scripts/ui/MainGameShellView.ts',
+  'scripts/ui/MainGameShellView.ts.meta',
+  'scripts/ui/panels.meta',
+  'scripts/ui/panels',
+];
+
+const TARGET_ASSET_ALLOWLISTS = {
+  'web-mobile': [...FORMAL_CORE_ASSETS],
+  wechatgame: [
+    ...FORMAL_CORE_ASSETS,
+    'subpackages.meta',
+    'subpackages/spike-pack.meta',
+    'subpackages/spike-pack',
+  ],
+  'web-mobile-fe002-dev': [
+    'resources.meta',
+    'resources/textures.meta',
+    'resources/textures/white_pixel.png',
+    'resources/textures/white_pixel.png.meta',
+    'scenes.meta',
+    'scenes/Fe002Dev.scene',
+    'scenes/Fe002Dev.scene.meta',
+    'scripts.meta',
+    'scripts/app.meta',
+    'scripts/app',
+    'scripts/platform.meta',
+    'scripts/platform/PlatformTypes.ts',
+    'scripts/platform/PlatformTypes.ts.meta',
+    'scripts/platform/RuntimeClockProvider.ts',
+    'scripts/platform/RuntimeClockProvider.ts.meta',
+    'scripts/platform/WeChatLifecycleProvider.ts',
+    'scripts/platform/WeChatLifecycleProvider.ts.meta',
+    'scripts/runtime-dist.meta',
+    'scripts/runtime-dist',
+    'scripts/testing.meta',
+    'scripts/testing/DevConfigFixture.ts',
+    'scripts/testing/DevConfigFixture.ts.meta',
+    'scripts/testing/DevRuntimePorts.ts',
+    'scripts/testing/DevRuntimePorts.ts.meta',
+    'scripts/testing/Fe002DevBootEntry.ts',
+    'scripts/testing/Fe002DevBootEntry.ts.meta',
+    'scripts/ui.meta',
+    'scripts/ui/CodeFirstFactory.ts',
+    'scripts/ui/CodeFirstFactory.ts.meta',
+    'scripts/ui/ConfirmDialog.ts',
+    'scripts/ui/ConfirmDialog.ts.meta',
+    'scripts/ui/GameTheme.ts',
+    'scripts/ui/GameTheme.ts.meta',
+    'scripts/ui/MainGameShellView.ts',
+    'scripts/ui/MainGameShellView.ts.meta',
+    'scripts/ui/panels.meta',
+    'scripts/ui/panels',
+  ],
+  'web-mobile-s0': [
+    'resources.meta',
+    'resources',
+    'scenes.meta',
+    'scenes/Boot.scene',
+    'scenes/Boot.scene.meta',
+    'subpackages.meta',
+    'subpackages/spike-pack.meta',
+    'subpackages/spike-pack',
+    'scripts.meta',
+    'scripts/bootstrap.meta',
+    'scripts/bootstrap/BootEntry.ts',
+    'scripts/bootstrap/BootEntry.ts.meta',
+    'scripts/platform.meta',
+    'scripts/platform',
+    'scripts/shared.meta',
+    'scripts/shared',
+    'scripts/ui.meta',
+    'scripts/ui/CodeFirstFactory.ts',
+    'scripts/ui/CodeFirstFactory.ts.meta',
+    'scripts/ui/OverviewPage.ts',
+    'scripts/ui/OverviewPage.ts.meta',
+    'scripts/ui/PageRouter.ts',
+    'scripts/ui/PageRouter.ts.meta',
+    'scripts/ui/PlatformPage.ts',
+    'scripts/ui/PlatformPage.ts.meta',
+    'scripts/ui/ResponsiveCanvas.ts',
+    'scripts/ui/ResponsiveCanvas.ts.meta',
+  ],
+};
+
+const FORBIDDEN_STAGED_FORMAL_PATTERNS = [
+  /scripts\/testing\//i,
+  /DevConfigFixture/i,
+  /DevRuntimePorts/i,
+  /Fe002DevBootEntry/i,
+  /MockApplicationApi/i,
+  /\/BootEntry\.ts(?:\.meta)?$/i,
+  /FaultInjectingFilePort/i,
+  /ExperimentalAdProvider/i,
+  /PlatformVerificationSuite/i,
+  /BrowserFilePort/i,
+  /WeChatClockProvider/i,
+  /WeChatFilePort/i,
+  /SingleWriterSaveCoordinator/i,
+  /FormalShellView/i,
+  /OverviewPage/i,
+  /PlatformPage/i,
+  /PageRouter/i,
+  /ResponsiveCanvas/i,
+  /SharedCoreBridge/i,
+  /Fe002Dev\.scene/i,
+  /Boot\.scene/i,
+  /spike_fixture\.json/i,
+  /spike_badge\.png/i,
+];
+
 // Ensure formal BE-008 dist/cocos runtime artifacts are synced & audited before Cocos build
 const syncScript = path.join(__dirname, 'sync-be008-runtime.mjs');
 if (fs.existsSync(syncScript)) {
@@ -61,24 +205,89 @@ if (!fs.existsSync(cocosExe)) {
   process.exit(3);
 }
 
+function copyPathSync(src, dst) {
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    fs.mkdirSync(dst, { recursive: true });
+    for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+      copyPathSync(path.join(src, entry.name), path.join(dst, entry.name));
+    }
+  } else {
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+  }
+}
+
+function listFilesRel(root, base = root) {
+  const out = [];
+  if (!fs.existsSync(root)) return out;
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+    const full = path.join(root, entry.name);
+    if (entry.isDirectory()) out.push(...listFilesRel(full, base));
+    else out.push(path.relative(base, full).replace(/\\/g, '/'));
+  }
+  return out.sort();
+}
+
+function stageIsolatedProject(targetName) {
+  const stagingDir = path.join(clientRoot, '.build-staging', targetName);
+  fs.rmSync(stagingDir, { recursive: true, force: true });
+  fs.mkdirSync(stagingDir, { recursive: true });
+
+  // Copy project scaffolding (settings, tsconfig, package.json, .creator, profiles)
+  for (const item of ['.creator', 'settings', 'profiles', 'tsconfig.json']) {
+    const src = path.join(clientRoot, item);
+    if (fs.existsSync(src)) {
+      copyPathSync(src, path.join(stagingDir, item));
+    }
+  }
+  const pkgJson = JSON.parse(fs.readFileSync(path.join(clientRoot, 'package.json'), 'utf8'));
+  if (pkgJson.dependencies && pkgJson.dependencies['@idle-fishing/game-core']) {
+    pkgJson.dependencies['@idle-fishing/game-core'] = 'file:../../../../packages/game-core';
+  }
+  fs.writeFileSync(path.join(stagingDir, 'package.json'), JSON.stringify(pkgJson, null, 2) + '\n', 'utf8');
+
+  // Copy ONLY allowlisted assets
+  const allowlist = TARGET_ASSET_ALLOWLISTS[targetName];
+  const srcAssets = path.join(clientRoot, 'assets');
+  const dstAssets = path.join(stagingDir, 'assets');
+  fs.mkdirSync(dstAssets, { recursive: true });
+  for (const rel of allowlist) {
+    const src = path.join(srcAssets, rel);
+    if (!fs.existsSync(src)) {
+      throw new Error(`Missing allowlisted asset for target=${targetName}: ${src}`);
+    }
+    copyPathSync(src, path.join(dstAssets, rel));
+  }
+
+  // Pre-build isolation guard on staged formal project
+  const stagedFiles = listFilesRel(dstAssets);
+  if (targetName === 'web-mobile' || targetName === 'wechatgame') {
+    const violations = [];
+    for (const f of stagedFiles) {
+      for (const re of FORBIDDEN_STAGED_FORMAL_PATTERNS) {
+        if (re.test(f)) violations.push({ file: f, pattern: re.source });
+      }
+      if (targetName === 'web-mobile' && /spike-pack/i.test(f)) {
+        violations.push({ file: f, pattern: 'spike-pack' });
+      }
+    }
+    if (violations.length > 0) {
+      throw new Error(`Staged formal project ${targetName} contains forbidden assets: ${JSON.stringify(violations)}`);
+    }
+  }
+
+  return { stagingDir, stagedAssetCount: stagedFiles.length };
+}
+
 const { configPath, outName } = CONFIG_MAP[target];
-const args = ['--project', clientRoot, '--build', `configPath=${configPath}`];
-
-console.log(`[FE-002 Build] Target: ${target}`);
-console.log(`[FE-002 Build] Exe: ${cocosExe}`);
-console.log(`[FE-002 Build] Args: ${JSON.stringify(args)}`);
-
-const t0 = Date.now();
-const result = spawnSync(cocosExe, args, {
-  cwd: clientRoot,
-  encoding: 'utf8',
-  windowsHide: true,
-  maxBuffer: 50 * 1024 * 1024,
-});
-const elapsedMs = Date.now() - t0;
-
 const outDir = path.join(clientRoot, 'build', outName);
-const exists = fs.existsSync(outDir);
+
+const { stagingDir, stagedAssetCount } = stageIsolatedProject(target);
+let result;
+let elapsedMs = 0;
+let totalStats = { bytes: 0, files: 0 };
+let exists = false;
 
 function dirSize(dir) {
   if (!fs.existsSync(dir)) return { bytes: 0, files: 0 };
@@ -98,7 +307,35 @@ function dirSize(dir) {
   return { bytes, files };
 }
 
-const totalStats = dirSize(outDir);
+try {
+  const args = ['--project', stagingDir, '--build', `configPath=${configPath}`];
+  console.log(`[FE-002 Build] Target: ${target}`);
+  console.log(`[FE-002 Build] Isolated Staging Project: ${stagingDir} (${stagedAssetCount} asset files)`);
+  console.log(`[FE-002 Build] Exe: ${cocosExe}`);
+  console.log(`[FE-002 Build] Args: ${JSON.stringify(args)}`);
+
+  const t0 = Date.now();
+  result = spawnSync(cocosExe, args, {
+    cwd: stagingDir,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 50 * 1024 * 1024,
+  });
+  elapsedMs = Date.now() - t0;
+
+  const stagedOutDir = path.join(stagingDir, 'build', outName);
+  if (fs.existsSync(stagedOutDir)) {
+    fs.rmSync(outDir, { recursive: true, force: true });
+    copyPathSync(stagedOutDir, outDir);
+  } else {
+    fs.rmSync(outDir, { recursive: true, force: true });
+  }
+  exists = fs.existsSync(outDir);
+  totalStats = dirSize(outDir);
+} finally {
+  fs.rmSync(stagingDir, { recursive: true, force: true });
+}
+
 console.log(`[FE-000 Build] Raw Exit Code: ${result.status}`);
 console.log(`[FE-000 Build] Duration: ${elapsedMs} ms`);
 console.log(`[FE-000 Build] Output Exists: ${exists} (${outDir})`);
@@ -131,16 +368,32 @@ if (!rawOk) {
   process.exit(result.status && result.status !== 36 ? result.status : 1);
 }
 
-// Strict artifact manifest validation (V02 + I02)
+// Strict artifact manifest & isolation validation
 const errors = [];
-if (target === 'web-mobile' || target === 'web-mobile-fe002-dev' || target === 'web-mobile-s0') {
+if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
+  for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources']) {
+    if (!fs.existsSync(path.join(outDir, rel))) {
+      errors.push(`Missing required ${target} artifact: ${rel}`);
+    }
+  }
+  const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
+  if (fs.existsSync(isoAudit)) {
+    const check = spawnSync(process.execPath, [isoAudit, `--targets=${target}`], {
+      cwd: repoRoot,
+      stdio: 'inherit',
+    });
+    if (check.status !== 0) {
+      errors.push(`Isolation audit failed for ${target} with exit code ${check.status}`);
+    }
+  }
+} else if (target === 'web-mobile-s0') {
   for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources', 'assets/spike-pack']) {
     if (!fs.existsSync(path.join(outDir, rel))) {
       errors.push(`Missing required ${target} artifact: ${rel}`);
     }
   }
 } else if (target === 'wechatgame') {
-  const verifier = path.resolve(clientRoot, '../../tests/frontend/fe-000/verify-wechat-build.mjs');
+  const verifier = path.resolve(repoRoot, 'tests/frontend/fe-000/verify-wechat-build.mjs');
   if (fs.existsSync(verifier)) {
     const check = spawnSync(process.execPath, [verifier, outDir], { cwd: clientRoot, stdio: 'inherit' });
     if (check.status !== 0) {
@@ -149,6 +402,16 @@ if (target === 'web-mobile' || target === 'web-mobile-fe002-dev' || target === '
   } else {
     errors.push(`Missing WeChat artifact verifier: ${verifier}`);
   }
+  const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
+  if (fs.existsSync(isoAudit)) {
+    const check = spawnSync(process.execPath, [isoAudit, '--targets=wechatgame'], {
+      cwd: repoRoot,
+      stdio: 'inherit',
+    });
+    if (check.status !== 0) {
+      errors.push(`Isolation audit failed for wechatgame with exit code ${check.status}`);
+    }
+  }
 }
 
 if (errors.length > 0) {
@@ -156,5 +419,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`[FE-000 Build] SUCCESS (Cocos raw status=${result.status}, artifact checks PASSED)`);
+console.log(`[FE-000 Build] SUCCESS (Cocos raw status=${result.status}, artifact & isolation checks PASSED)`);
 process.exit(0);

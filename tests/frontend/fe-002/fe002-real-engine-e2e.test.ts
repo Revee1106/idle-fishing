@@ -490,14 +490,17 @@ describe('FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End V
     assert.equal(replay.ok, true);
     assert.equal(bundle.controller.getState().player?.gold, '290');
 
-    // STALE_REVISION does NOT consume seq
+    // STALE_REVISION does NOT consume seq (direct ApplicationApi contract; unknown naked envelopes are rejected by controller)
     const meta = bundle.app.read.commandMetadata();
     const staleEnv: CommandEnvelope = {
       seq: meta.nextSeq,
       expectedRevision: '99999',
       command: { type: 'BUY', offerId: 'offer.bait', quantity: '1' },
     };
-    const staleRes = await bundle.controller.dispatchCommandWithEnvelope(staleEnv);
+    const unknownOriginReject = await bundle.controller.dispatchCommandWithEnvelope(staleEnv);
+    assert.equal(unknownOriginReject.ok, false);
+    if (!unknownOriginReject.ok) assert.equal(unknownOriginReject.error.code, 'INVALID_ARGUMENT');
+    const staleRes = await bundle.app.dispatch(staleEnv);
     assert.equal(staleRes.ok, false);
     if (!staleRes.ok) assert.equal(staleRes.error.code, 'STALE_REVISION');
     assert.equal(bundle.app.read.commandMetadata().nextSeq, meta.nextSeq);

@@ -12,7 +12,7 @@
  */
 import { _decorator, Component, resources, SpriteFrame } from 'cc';
 import { assembleProductionApplication } from '../app/ProductionRuntimeAssembly';
-import { RuntimeClockProvider } from '../platform/WeChatClockProvider';
+import { RuntimeClockProvider } from '../platform/RuntimeClockProvider';
 import { MainGameShellView } from '../ui/MainGameShellView';
 
 const { ccclass } = _decorator;

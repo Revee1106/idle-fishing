@@ -1,0 +1,65 @@
+[
+  {
+    "id": "retired-session-envelope-red",
+    "priorPersistence": {
+      "status": "READY",
+      "identity": {
+        "generation": "1",
+        "epoch": "dev.id.2"
+      },
+      "revision": "1"
+    },
+    "newPersistence": {
+      "status": "READY",
+      "identity": {
+        "generation": "2",
+        "epoch": "dev.id.5"
+      },
+      "revision": "1"
+    },
+    "oldEnvelope": {
+      "seq": "1",
+      "expectedRevision": "0",
+      "command": {
+        "type": "BUY",
+        "offerId": "offer.bait",
+        "quantity": "1"
+      }
+    },
+    "newMeta": {
+      "revision": "0",
+      "nextSeq": "1",
+      "runState": "RUNNING"
+    },
+    "goldBefore": "300",
+    "replayResult": {
+      "ok": true,
+      "data": {
+        "changed": true,
+        "goldDelta": "-10",
+        "fishIds": [],
+        "objectIds": [
+          "bait.consumable"
+        ],
+        "notices": [],
+        "revision": "1"
+      }
+    },
+    "goldAfter": "290",
+    "reproduced300To290": true
+  },
+  {
+    "id": "retry-live-post-publish-state-red",
+    "forcedRunState": "ERROR",
+    "forwarded": 1,
+    "res": {
+      "ok": false,
+      "error": {
+        "code": "NOT_RUNNING",
+        "detail": "probe-port",
+        "retryable": false
+      }
+    },
+    "reproducedUnexpectedForward": true
+  }
+]

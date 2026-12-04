@@ -19,7 +19,10 @@ import {
   formatSaveFailure,
   RUN_STATE_TEXT,
 } from '../../app/ErrorMessages';
-import type { ShellViewState } from '../../app/FormalAppController';
+import {
+  computeCorruptPreviewKey,
+  type ShellViewState,
+} from '../../app/FormalAppController';
 import {
   createButton,
   createLayoutContainer,
@@ -58,6 +61,7 @@ export class SaveAndReportsPanel implements GamePanel {
   private reportCursor: Id | undefined = undefined;
   private reportNextCursor: Id | undefined = undefined;
   private lastState: ShellViewState | null = null;
+  private activeCorruptDialogPreviewKey: string | null = null;
 
   constructor(ctx: PanelHostContext) {
     this.ctx = ctx;
@@ -165,11 +169,17 @@ export class SaveAndReportsPanel implements GamePanel {
     const s = this.lastState;
     const p = s?.corruptMarkerPreview;
     if (!s || !s.canConfirmCorruptMarker || !p || !p.canConfirmRecovery) return;
-    // Capture the exact confirmation object verbatim from the displayed preview
-    const boundConfirmation = p.confirmation;
+    // Capture an immutable verbatim copy of the displayed confirmation object and track preview key
+    const boundConfirmation = JSON.parse(JSON.stringify(p.confirmation)) as typeof p.confirmation;
+    const dialogPreviewKey = computeCorruptPreviewKey(p);
+    this.activeCorruptDialogPreviewKey = dialogPreviewKey;
+    const isReconfirm = s.activeReconfirmationPrompt !== null;
     this.ctx.dialog.showConfirm({
-      title: '损坏事务标记受控恢复确认',
+      title: isReconfirm ? '状态漂移：请重新核验损坏标记确认' : '损坏事务标记受控恢复确认',
       body: [
+        ...(isReconfirm
+          ? ['⚠ 检测到并发恢复状态已变化，旧确认已失效，请核对最新预览信息：', '']
+          : []),
         `存储域：${p.domain}`,
         `备份身份：世代 ${p.identity.generation} / ${p.identity.epoch}`,
         `已核验物理版本：rev=${p.verifiedRevision}`,
@@ -181,7 +191,11 @@ export class SaveAndReportsPanel implements GamePanel {
       confirmLabel: '确认放弃损坏标记并恢复',
       danger: true,
       onConfirm: () => {
+        this.activeCorruptDialogPreviewKey = null;
         void this.ctx.controller.confirmCorruptMarkerRecovery(boundConfirmation);
+      },
+      onCancel: () => {
+        this.activeCorruptDialogPreviewKey = null;
       },
     });
   }
@@ -220,6 +234,16 @@ export class SaveAndReportsPanel implements GamePanel {
 
   render(s: ShellViewState): void {
     this.lastState = s;
+    const currentPreviewKey = computeCorruptPreviewKey(s.corruptMarkerPreview);
+    if (
+      this.activeCorruptDialogPreviewKey !== null &&
+      (!s.canConfirmCorruptMarker || currentPreviewKey !== this.activeCorruptDialogPreviewKey)
+    ) {
+      this.activeCorruptDialogPreviewKey = null;
+      if (this.ctx.dialog.isVisible()) {
+        this.ctx.dialog.hide();
+      }
+    }
     const per = s.persistence;
     const lines: string[] = [
       `运行态：${RUN_STATE_TEXT[s.runState]}（${s.runState}） | 逻辑版本：rev=${s.revision} | 绑定模式：${s.bindingMode}`,
@@ -237,7 +261,7 @@ export class SaveAndReportsPanel implements GamePanel {
       if (per.corruptMarkerPreview) {
         const cp = per.corruptMarkerPreview;
         lines.push(
-          `损坏标记预览：canConfirm=${String(cp.canConfirmRecovery)} | rev=${cp.verifiedRevision ?? '无'} | marker=${shortHash(cp.corruptMarkerSha256)}`
+          `损坏标记预览：canConfirm=${String(cp.canConfirmRecovery)} | rev=${cp.verifiedRevision ?? '无'} | marker=${shortHash(cp.corruptMarkerSha256)} | slots=${shortHash(cp.slotsSnapshotSha256)}`
         );
         lines.push(`警告：${cp.warning}`);
       }

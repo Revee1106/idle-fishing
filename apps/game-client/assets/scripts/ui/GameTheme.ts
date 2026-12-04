@@ -30,48 +30,19 @@ export const GAME_THEME = {
   progressFill: new Color(56, 189, 248, 255),
 } as const;
 
-const DEV_KEY_LABELS: Readonly<Record<string, string>> = {
-  'name.rod.basic': '基础竹竿',
-  'name.rod.plus': '进阶碳素竿',
-  'name.rod.special': '秘境特制竿',
-  'name.line.basic': '基础尼龙线',
-  'name.line.plus': '高强编织线',
-  'name.bait.free': '免费通用饵',
-  'name.bait.consumable': '精制红虫饵',
-  'name.bait.reusable': '金属亮片拟饵',
-  'name.region.pond': '静水鱼塘',
-  'name.region.river': '清溪河湾',
-  'name.region.secret': '幽渊秘境',
-  'name.species.carp': '池塘鲤鱼',
-  'name.species.perch': '深水鲈鱼',
-  'name.species.abyss': '渊影奇鱼',
-  'name.species.hidden': '幻鳞秘鱼',
-  'hint.carp.pond': '常见于静水浅滩，昼夜皆可垂钓',
-  'hint.perch.deep': '栖息于较深水域，需要更长鱼线与深水竿',
-  'hint.abyss.unknown': '传闻栖息于未知特殊水域',
-  'name.achievement.catch1': '初尝鱼获（捕获 1 条）',
-  'name.achievement.catch5': '熟能生巧（捕获 5 条）',
-  'name.achievement.complex': '进阶钓手（复合条件）',
-  'name.achievement.hidden': '隐藏大师成就',
-  'log.discovery.secret': '发现隐秘深渊水域线索',
-  'position.pond.shore': '鱼塘岸边（近/浅）',
-  'position.pond.deep': '鱼塘深区（远/深）',
-  'position.river.bank': '河湾浅滩（近/浅）',
-  'position.secret.abyss': '秘境深渊',
-  'tank.basic': '基础淡水缸',
-  'tank.premium': '豪华淡水缸',
-  'tank.salt': '海水观赏缸',
-  'tank.deep': '深渊特殊缸',
-  'warehouse.0': '初始鱼护（8格）',
-  'warehouse.1': '扩充鱼箱（25格）',
-  'warehouse.2': '大型冷库（60格）',
-  'slot.0': '初始缸位（1槽）',
-  'slot.1': '扩展缸位（2槽）',
-  'slot.2': '展厅缸位（3槽）',
-  normal: '普通体色',
-  gold: '金色异色',
-};
+let runtimeDisplayLabels: Record<string, string> = {};
+
+/**
+ * Registers display labels at runtime from an authorized content/localization pack
+ * (or isolated dev harness in dev builds). Formal builds carry zero dev fixture labels.
+ */
+export function registerDisplayLabels(labels: Readonly<Record<string, string>>): void {
+  runtimeDisplayLabels = {
+    ...runtimeDisplayLabels,
+    ...labels,
+  };
+}
 
 export function localizeKey(key: string): string {
-  return DEV_KEY_LABELS[key] ?? key;
+  return runtimeDisplayLabels[key] ?? key;
 }
