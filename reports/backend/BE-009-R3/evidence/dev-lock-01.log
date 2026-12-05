@@ -1,0 +1,36 @@
+✔ LIFE-T04: verified shared-memory lock serializes two Worker commits over real files (1279.4241ms)
+✔ LIFE-T04-DETECT: the harness detects a broken provider overlapping exclusive sections (356.8563ms)
+✔ LIFE-T04-DOUBLE-COMMIT-DETECT: broken provider can double-commit and the harness sees it (379.4302ms)
+✔ LIFE-T04-INPROCESS: the in-process directory lock stays exclusive within one process (42.9527ms)
+✖ LIFE-T04-HOLDER-EXIT: a terminated lock holder blocks writes instead of allowing a double commit (10593.0201ms)
+✔ LIFE-T04-DOMAIN-ISOLATION: independent storage domains do not block each other (31.281ms)
+✔ LIFE-T04-OLD-GENERATION: a writer from a retired generation is refused (38.1156ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13130.8438
+
+✖ failing tests:
+
+test at tests\backend\be-009\cross-context.test.ts:138:3
+✖ LIFE-T04-HOLDER-EXIT: a terminated lock holder blocks writes instead of allowing a double commit (10593.0201ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ERROR:two-party barrier timed out'
+  - 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/cross-context.test.ts:161:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ERROR:two-party barrier timed out',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
