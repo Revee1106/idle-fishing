@@ -4,6 +4,7 @@
 - 分支：`dev/be-009`
 - 整改起点：`22105606cc9fa717fa3cbd1b62b5e7db31d5a21a`
 - 代码与测试提交：`44ffc119281457ca4478f1897dc6b661abe5f766`
+- 报告与证据提交：`f5f88e2`（报告/探针脚本）与分支头（证据日志）；完整远端 SHA 见交付说明
 
 ## 1. 阶段
 
@@ -57,7 +58,7 @@
 
 ## 6. 复核方式
 
-1. 核对 `dev/be-009` 本地与远端 SHA（本报告所在提交为分支头）。
+1. 核对 `dev/be-009` 本地与远端 SHA（报告与证据日志位于整改提交 `44ffc11` 之后的分支头历史）。
 2. `npm run verify:be009`（210/210）。
 3. `npm run verify` 与 `verify:be001`～`verify:be008`（807）+ `node --test tests/integration/curve-consistency.test.ts`（6）。
 4. `node --test reports/backend/BE-009-R5/evidence/independent-boundaries-r3.test.mjs`（3/3）、`independent-r2-boundaries.test.mjs`（16/16）、`real-r1-save.test.mjs`（1/1）、`business-ledger.test.mjs`（2/2）。
