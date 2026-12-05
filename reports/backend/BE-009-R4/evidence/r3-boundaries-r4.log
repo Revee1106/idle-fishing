@@ -1,0 +1,14 @@
+SETTLEMENT {"ledgerLimit":3,"beforeGold":"100","afterGold":"124","beforeGoldIn":"0","afterGoldIn":"24","priorLedger":[],"retained":[{"id":"199894a2-53fc-4901-a352-989386165cdd:gold:2","at":1700000002100,"delta":"11","balanceAfter":"111","configVersion":"cfg.v0.3.0","attemptId":"199894a2-53fc-4901-a352-989386165cdd:attempt:1","sessionId":"199894a2-53fc-4901-a352-989386165cdd:offline:1","reason":"EVENT"},{"id":"199894a2-53fc-4901-a352-989386165cdd:gold:3","at":1700000002100,"delta":"13","balanceAfter":"124","configVersion":"cfg.v0.3.0","attemptId":"199894a2-53fc-4901-a352-989386165cdd:attempt:1","sessionId":"199894a2-53fc-4901-a352-989386165cdd:offline:1","reason":"EVENT"}],"result":{"kind":"COMMITTED","revision":"8"},"appResult":{"ok":true},"previousRevision":"3","storedKind":"VALID","storedRevision":"8","storedGold":"124","unchangedFiles":false}
+✔ A legal fishing settlement commits with ledger retention 3 (3053.5728ms)
+SETTLEMENT {"ledgerLimit":1,"beforeGold":"100","afterGold":"124","beforeGoldIn":"0","afterGoldIn":"24","priorLedger":[],"retained":[{"id":"a8631767-4a31-4825-a4fa-3f29469a8f8a:gold:3","at":1700000002100,"delta":"13","balanceAfter":"124","configVersion":"cfg.v0.3.0","attemptId":"a8631767-4a31-4825-a4fa-3f29469a8f8a:attempt:1","sessionId":"a8631767-4a31-4825-a4fa-3f29469a8f8a:offline:1","reason":"EVENT"}],"result":{"kind":"COMMITTED","revision":"8"},"appResult":{"ok":true},"previousRevision":"3","storedKind":"VALID","storedRevision":"8","storedGold":"124","unchangedFiles":false}
+✔ A legal fishing settlement commits with ledger retention 1 (2925.0467ms)
+UNRELATED_DAMAGE {"strict":{"ok":false,"error":{"code":"SAVE_CORRUPT","retryable":false,"detail":"inconsistent retained gold ledger sequence"}},"fromRevision":"1","rawGold":"115","rawLedger":[{"id":"review.epoch:gold:1","at":1699999999998,"delta":"5","balanceAfter":"105","configVersion":"cfg.v0.3.0","reason":"EVENT"},{"id":"review.epoch:gold:2","at":1699999999999,"delta":"5","balanceAfter":"110","configVersion":"cfg.v0.3.0","reason":"EVENT"},{"id":"review.epoch:gold:3","at":1700000000000,"delta":"5","balanceAfter":"116","configVersion":"cfg.v0.3.0","reason":"EVENT"}],"resultKind":"CORRUPT","unchangedFiles":true}
+✔ Different-timestamp ledger corruption is not an R1 compatibility checkpoint (642.8819ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10602.303
