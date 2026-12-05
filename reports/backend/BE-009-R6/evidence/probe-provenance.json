@@ -1,0 +1,45 @@
+{
+  "source": "E:/idle-fishing-review-output/BE-009-R5-REVIEW/evidence",
+  "target": "reports/backend/BE-009-R6/evidence/probes",
+  "rewrite": "file:///E:/idle-fishing-review-be009-r5/ -> file:///E:/idle-fishing-backend/",
+  "files": {
+    "d04-watermark.test.mjs": {
+      "original": "98c5a757cb92754eb2c81a70d30fdd3803ca40ac8403c18c58b8b827a7d95e38",
+      "rewritten": "6f478741c7bc9bbda1dc970d0c1fa75a3b29c086038a20642f3b4325efe1a9c1"
+    },
+    "pending-and-allocations.test.mjs": {
+      "original": "143e663b333bac867561f2dd828b39ba1d0009ccd25cc908f7110f19b61295ac",
+      "rewritten": "7c4cc24ee160f81bb8a90a0a820d7e484b830ed31df8e37d59032c4cfb7dc4de"
+    },
+    "retention-and-d04.test.mjs": {
+      "original": "c71584428e3603e32e6ec57e50fd922a2fe92c3a692e3090426443fe037afa20",
+      "rewritten": "ae55ca577cd418c0d56b1077e32521c79f5f1b992f68dcf0981e63865b7d1d7b"
+    },
+    "independent-boundaries.test.mjs": {
+      "original": "7ff1778d53ca03a817262efa74ed9ae229d4644a44aa36e3ab5f371642e708e1",
+      "rewritten": "e541dbacde30a0ad75791174c33c066be94474afdd4c809342f24cdcb9acbd00"
+    },
+    "independent-r2-boundaries.test.mjs": {
+      "original": "67d44eb83ab1eade4daf308c40933f91cd86e1272b0edea92117fed812e66c74",
+      "rewritten": "b963900b766f321ed3814fabd3e027681339e0197d23181adc2cec88b4087ad2"
+    },
+    "independent-original-on-r2.test.mjs": {
+      "original": "57255ed372590a9ff6712a054ccbffc88174ac8b2b13e30fa51d1f552bba090d",
+      "rewritten": "f8c751fb19f6af0f46ef814968a3762385cac2ab825d75b1ad5d8e5b06922b71"
+    },
+    "capacity2-independent.test.mjs": {
+      "original": "b1553daa180e9d90d688ef6c5ad5ef7617af6014fc7f42cc2033b288d001f52f",
+      "rewritten": "2310fe428fb1d2f9292aae227e0ad7824a59c1153c2915a5cf948a7f934ddd5e"
+    },
+    "business-ledger.test.mjs": {
+      "original": "388fd5c0b762bc2e492a869a7a9a8e375f94ba7b9115ab42cd210c85abf66c4e",
+      "rewritten": "07e74441de87840499cf28e795d2602ea8f563104dd2363531ca3d45e642d3fa"
+    },
+    "real-r1-save.test.mjs": {
+      "original": "23193b1d9e37f9921b0a6020d5222e5784785a527e66851642c043aa498cdfbe",
+      "rewritten": "13eee8f0f37adf93d8df267009553ed08701d6d54afa48c2d558dd200df65b52"
+    }
+  },
+  "verification": "assertions unchanged; after normalizing CRLF/LF and reverting the workspace path, every file equals the R5 review original byte-for-byte",
+  "normalizedOnlyPathRewritten": true
+}
