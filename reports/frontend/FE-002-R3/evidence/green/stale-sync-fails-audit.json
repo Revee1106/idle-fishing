@@ -1,0 +1,21 @@
+{
+  "schema": "fe002-r1-build-isolation-audit-v1",
+  "auditedAtUtc": "2026-12-05T09:27:48.718Z",
+  "buildRoot": "C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-QjxW0J\\sync-fails\\apps\\game-client\\build",
+  "overallStatus": "FAIL",
+  "targets": {
+    "web-mobile": {
+      "status": "FAIL",
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "FAIL",
+          "detail": "C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-QjxW0J\\sync-fails\\apps\\game-client\\build\\web-mobile"
+        }
+      ],
+      "failures": [
+        "build_dir_exists: C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-QjxW0J\\sync-fails\\apps\\game-client\\build\\web-mobile"
+      ]
+    }
+  }
+}

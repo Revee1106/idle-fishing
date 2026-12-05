@@ -1,0 +1,159 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe002-runtime-provenance.json
+[FE-002 Build] Target: wechatgame
+[FE-002 Build] Isolated Staging Project: E:\idle-fishing-frontend\apps\game-client\.build-staging\wechatgame (235 asset files)
+[FE-002 Build] Exe: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
+[FE-002 Build] Args: ["--project","E:\\idle-fishing-frontend\\apps\\game-client\\.build-staging\\wechatgame","--build","configPath=E:\\idle-fishing-frontend\\apps\\game-client\\build-configs\\buildConfig_wechatgame.json"]
+[FE-000 Build] Raw Exit Code: 36
+[FE-000 Build] Duration: 60616 ms
+[FE-000 Build] Output Exists: true (E:\idle-fishing-frontend\apps\game-client\build\wechatgame)
+[FE-000 Build] Total Output: 37 files, 2394.78 KB (2452257 bytes)
+--- STDOUT TAIL ---
+2026-12-5 17:32:32 - debug: // ---- build task cocos-service：onAfterBuild ----
+
+2026-12-5 17:32:32 - debug: // ---- build task cocos-service：onAfterBuild ---- (2ms)
+
+2026-12-5 17:32:32 - debug: cocos-service:(onAfterBuild) in 2 ms ✓, progress: 64%
+
+2026-12-5 17:32:32 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 64%
+
+2026-12-5 17:32:32 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+
+2026-12-5 17:32:32 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (1ms)
+
+2026-12-5 17:32:32 - debug: adsense-h5g-plugin:(onAfterBuild) in 1 ms ✓, progress: 65%
+
+2026-12-5 17:32:32 - log: Asset DB is resume!
+
+2026-12-5 17:32:32 - debug: builder:build-project-total (19744ms)
+
+2026-12-5 17:32:32 - debug: build task(wechatgame) in 19744!
+
+2026-12-5 17:32:32 - debug: [Build Memory track]: builder:build-project-total start:244.40MB, end 235.77MB, increase: -8839.64KB
+
+2026-12-5 17:32:32 - debug: ================================ build Task (wechatgame) Finished in (19 s)ms ================================
+
+
+{
+  "buildDir": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\wechatgame",
+  "status": "PASS",
+  "appid": "touristappid",
+  "compileType": "game",
+  "gameJson": {
+    "deviceOrientation": "portrait",
+    "networkTimeout": {
+      "request": 5000,
+      "connectSocket": 5000,
+      "uploadFile": 5000,
+      "downloadFile": 500000
+    },
+    "subpackages": [
+      {
+        "name": "spike-pack",
+        "root": "subpackages/spike-pack/"
+      }
+    ]
+  },
+  "sizes": {
+    "totalFiles": 37,
+    "totalBytes": 2452257,
+    "totalKB": 2394.78,
+    "mainFiles": 30,
+    "mainBytes": 2449660,
+    "mainKB": 2392.25,
+    "subpackageRoot": "subpackages/spike-pack",
+    "subpackageFiles": 7,
+    "subpackageBytes": 2597,
+    "subpackageKB": 2.54
+  },
+  "subpackageFileList": [
+    {
+      "rel": "config.json",
+      "bytes": 563
+    },
+    {
+      "rel": "game.js",
+      "bytes": 608
+    },
+    {
+      "rel": "47cd4a6d-1822-4566-8f1f-d589e3abc836.json",
+      "bytes": 292
+    },
+    {
+      "rel": "99611724-5348-4028-858a-4fc3a5c16d90.json",
+      "bytes": 72
+    },
+    {
+      "rel": "99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json",
+      "bytes": 149
+    },
+    {
+      "rel": "99611724-5348-4028-858a-4fc3a5c16d90@f9941.json",
+      "bytes": 600
+    },
+    {
+      "rel": "99611724-5348-4028-858a-4fc3a5c16d90.png",
+      "bytes": 313
+    }
+  ],
+  "checks": [
+    {
+      "name": "wechatgame_dir_exists",
+      "status": "PASS",
+      "detail": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\wechatgame"
+    },
+    {
+      "name": "main_game_js",
+      "status": "PASS",
+      "detail": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\wechatgame\\game.js"
+    },
+    {
+      "name": "project_config_json",
+      "status": "PASS",
+      "detail": "compileType=game, appid=touristappid"
+    },
+    {
+      "name": "game_json_subpackages_registered",
+      "status": "PASS",
+      "detail": "{\"name\":\"spike-pack\",\"root\":\"subpackages/spike-pack/\"}"
+    },
+    {
+      "name": "subpackage_root_exists",
+      "status": "PASS",
+      "detail": "subpackages/spike-pack"
+    },
+    {
+      "name": "subpackage_entry_js",
+      "status": "PASS",
+      "detail": "config.json, game.js, 47cd4a6d-1822-4566-8f1f-d589e3abc836.json, 99611724-5348-4028-858a-4fc3a5c16d90.json, 99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json, 99611724-5348-4028-858a-4fc3a5c16d90@f9941.json, 99611724-5348-4028-858a-4fc3a5c16d90.png"
+    },
+    {
+      "name": "subpackage_bundle_config",
+      "status": "PASS",
+      "detail": "file=config.json, name=spike-pack, manifestInPaths=true, iconInPaths=true"
+    },
+    {
+      "name": "subpackage_manifest_asset",
+      "status": "PASS",
+      "detail": "Found spike-pack-v1 payload inside subpackage"
+    },
+    {
+      "name": "subpackage_icon_png",
+      "status": "PASS",
+      "detail": "99611724-5348-4028-858a-4fc3a5c16d90.png (313 B)"
+    },
+    {
+      "name": "settings_json_subpackages",
+      "status": "PASS",
+      "detail": "assets.subpackages=[\"spike-pack\"]"
+    }
+  ],
+  "errors": []
+}
+
+[WeChat Audit] PASS (10/10 checks passed)
+[FE-002-R1 Build Audit] wechatgame: status=PASS files=37 bytes=2452257 digest=41e159ef18dc2d36143085afdbd11da72637ac3b61ec1af3a756cf07e3d436bb launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] OVERALL: PASS
+[FE-000 Build] SUCCESS (Cocos raw status=36, artifact & isolation checks PASSED)
+EXIT=0

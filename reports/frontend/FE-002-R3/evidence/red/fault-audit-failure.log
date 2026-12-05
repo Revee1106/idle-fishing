@@ -1,0 +1,13 @@
+[FE-002 Build] Target: web-mobile
+[FE-002 Build] Isolated Staging Project: C:\Users\catji\AppData\Local\Temp\fe002-r2-faults-fHtH4X\audit-failure\apps\game-client\.build-staging\web-mobile (229 asset files)
+[FE-002 Build] Exe: C:/ProgramData/cocos/editors/Creator/3.8.8/CocosCreator.exe
+[FE-002 Build] Args: ["--project","C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-fHtH4X\\audit-failure\\apps\\game-client\\.build-staging\\web-mobile","--build","configPath=C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-fHtH4X\\audit-failure\\apps\\game-client\\build-configs\\buildConfig_web-mobile.json"]
+[FE-000 Build] Raw Exit Code: 36
+[FE-000 Build] Duration: 28 ms
+[FE-000 Build] Output Exists: true (C:\Users\catji\AppData\Local\Temp\fe002-r2-faults-fHtH4X\audit-failure\apps\game-client\build\web-mobile)
+[FE-000 Build] Total Output: 25 files, 2479.54 KB (2539045 bytes)
+--- STDOUT TAIL ---
+controlled handoff of genuine verified build bytes
+
+controlled audit failure
+[FE-000 Build] ARTIFACT ERROR: Isolation audit failed for web-mobile with exit code 12

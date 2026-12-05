@@ -1,0 +1,56 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe002-runtime-provenance.json
+[FE-002 Build] Target: web-mobile
+[FE-002 Build] Isolated Staging Project: E:\idle-fishing-frontend\apps\game-client\.build-staging\web-mobile (229 asset files)
+[FE-002 Build] Exe: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
+[FE-002 Build] Args: ["--project","E:\\idle-fishing-frontend\\apps\\game-client\\.build-staging\\web-mobile","--build","configPath=E:\\idle-fishing-frontend\\apps\\game-client\\build-configs\\buildConfig_web-mobile.json"]
+[FE-000 Build] Raw Exit Code: 36
+[FE-000 Build] Duration: 62014 ms
+[FE-000 Build] Output Exists: true (E:\idle-fishing-frontend\apps\game-client\build\web-mobile)
+[FE-000 Build] Total Output: 25 files, 2480.77 KB (2540311 bytes)
+--- STDOUT TAIL ---
+2026-12-5 17:31:30 - debug: cocos-service:(onAfterBuild) start..., progress: 56%
+
+2026-12-5 17:31:30 - debug: // ---- build task cocos-service：onAfterBuild ----
+
+2026-12-5 17:31:30 - debug: // ---- build task cocos-service：onAfterBuild ---- (1ms)
+
+2026-12-5 17:31:30 - debug: cocos-service:(onAfterBuild) in 1 ms ✓, progress: 58%
+
+2026-12-5 17:31:30 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 58%
+
+2026-12-5 17:31:30 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+
+2026-12-5 17:31:30 - debug: adsense-h5g-plugin:(onAfterBuild) in 0 ms ✓, progress: 60%
+
+2026-12-5 17:31:30 - log: Asset DB is resume!
+
+2026-12-5 17:31:30 - debug: builder:build-project-total (19337ms)
+
+2026-12-5 17:31:30 - debug: build task(web-mobile) in 19337!
+
+2026-12-5 17:31:30 - debug: [Build Memory track]: builder:build-project-total start:244.34MB, end 239.03MB, increase: -5428.95KB
+
+2026-12-5 17:31:30 - debug: ================================ build Task (web-mobile) Finished in (19 s)ms ================================
+
+
+--- STDERR TAIL ---
+Warn: [Assets] 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
+    at console.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
+    at NewConsole.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\asset-db\dist\worker\console.ccc:1:1637)
+    at NewConsole.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\console.ccc:1:2358)
+    at getSplashSettings (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\setting-task\utils\project-options.ccc:1:1879)
+    at patchOptionsToSettings (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\setting-task\utils\project-options.ccc:1:1289)
+    at BuildTask.handle (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\setting-task\options.ccc:1:334)
+    at BuildTask.runBuildTask (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:13628)
+    at BuildTask.run (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:4767)
+    at build (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\index.ccc:1:4763)
+    at Ipc.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\msg-util.ccc:1:210)
+2026-12-5 17:31:30 - warn: 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
+
+
+[FE-002-R1 Build Audit] web-mobile: status=PASS files=25 bytes=2540311 digest=4bc771deb5a3e0a69d366c0a14aa6c5ea6179298db0f8bbc01b49d80239b1dab launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] OVERALL: PASS
+[FE-000 Build] SUCCESS (Cocos raw status=36, artifact & isolation checks PASSED)
+EXIT=0

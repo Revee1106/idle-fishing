@@ -1,0 +1,27 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe002-runtime-provenance.json
+▶ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008)
+  ✔ R1-02-01: Same-generation idempotent replay via original envelope and opaque retryHandle never double-charges (48.2993ms)
+  ✔ R1-02-02: Same-generation SAVE_UNCERTAIN -> FROZEN -> recoverStandard -> retryHandle replays safely (16.0147ms)
+  ✔ R1-02-03 & R1-02-04: Rejects old envelope & handle after delete + startNewGame even when seq/rev match and gold/capacity suffice (300 stays 300, 0 app.dispatch calls) (14.6905ms)
+  ✔ R1-02-05: Rejects unknown-origin naked envelopes and re-wrapped clones with 0 app.dispatch calls (11.8984ms)
+  ✔ R1-02-06: Saved envelope snapshot is deeply immutable against caller mutation (12.6961ms)
+  ✔ R1-02-07: Cross-controller and cross-application instance retry contexts are rejected with 0 dispatch calls (20.6265ms)
+  ✔ R1-02-08 & R1-02-09: Post-publish synchronous listener drift to ERROR or DELETED cancels retry with 0 app.dispatch calls (11.2683ms)
+  ✔ R1-02-10: Destroy invalidates retry context and late dispatch response after generation change does not pollute new UI (12.2578ms)
+✔ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008) (149.2308ms)
+▶ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008)
+  ✔ R1-03-01..05: Drift A->B->C updates authoritative preview directly, blocks old confirmations & STANDARD, and completes on manual C (20.9215ms)
+  ✔ R1-03-06 & R1-03-07: Unconfirmable preview and non-corrupt FROZEN are safely gated (28.3804ms)
+  ✔ R1-03-08: Mismatched RecoveryResult preview vs authoritative ReadApi persistence never opens reconfirmation, and destroy invalidates (16.4215ms)
+✔ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008) (66.0126ms)
+ℹ tests 11
+ℹ suites 2
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.4287
+EXIT=0

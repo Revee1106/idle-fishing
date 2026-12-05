@@ -1,0 +1,13 @@
+
+file:///C:/Users/catji/AppData/Local/Temp/fe002-r2-faults-fHtH4X/missing-asset/apps/game-client/scripts/build-cocos.mjs:305
+      throw new Error(`Missing allowlisted asset for target=${targetName}: ${src}`);
+            ^
+
+Error: Missing allowlisted asset for target=web-mobile: C:\Users\catji\AppData\Local\Temp\fe002-r2-faults-fHtH4X\missing-asset\apps\game-client\assets\scenes\MainGame.scene
+    at stageIsolatedProject (file:///C:/Users/catji/AppData/Local/Temp/fe002-r2-faults-fHtH4X/missing-asset/apps/game-client/scripts/build-cocos.mjs:305:13)
+    at file:///C:/Users/catji/AppData/Local/Temp/fe002-r2-faults-fHtH4X/missing-asset/apps/game-client/scripts/build-cocos.mjs:362:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.20.0

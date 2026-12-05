@@ -1,0 +1,106 @@
+﻿=== npm run build:contracts ===
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+EXIT=0
+=== npm run build:config ===
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+EXIT=0
+=== npm run build:cocos ===
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\fe-r3-cold\packages\game-core\dist\cocos\
+EXIT=0
+=== npm run build:application ===
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+EXIT=0
+=== npm run build:cocos:application ===
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\fe-r3-cold\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\fe-r3-cold\packages\game-application\dist\cocos\
+EXIT=0
+=== npm run smoke:be008:dist ===
+
+> idle-fishing@0.1.0 smoke:be008:dist
+> node tests/backend/be-008/dist-consumer.mjs
+
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "application": "REAL",
+  "settlement": "REAL",
+  "buyReply": {
+    "changed": true,
+    "goldDelta": "-20",
+    "fishIds": [],
+    "objectIds": [
+      "bait.consumable"
+    ],
+    "notices": [],
+    "revision": "1"
+  },
+  "gold": "80",
+  "successes": "1",
+  "fishIds": [
+    "dist.id.2:fish:1"
+  ],
+  "commits": 5,
+  "revision": "4"
+}
+EXIT=0
+=== node apps/game-client/scripts/sync-be008-runtime.mjs ===
+[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\fe-r3-cold\apps\game-client\build\fe002-runtime-provenance.json
+EXIT=0

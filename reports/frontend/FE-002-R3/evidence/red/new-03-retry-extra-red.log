@@ -1,0 +1,24 @@
+﻿{"kind":"growth","rows":[{"iterations":1200,"passed":30,"failed":1170,"refs":48,"collected":48,"max":1,"final":[{"seq":"1200","pending":false,"sessionRevoked":false}],"gold":"0"},{"iterations":3000,"passed":30,"failed":2970,"refs":118,"collected":118,"max":1,"final":[{"seq":"3000","pending":false,"sessionRevoked":false}],"gold":"0"}]}
+{"kind":"historical-retry","beforeReplay":[{"seq":"2","pending":true,"sessionRevoked":false}],"afterReplay":[{"seq":"1","pending":false,"sessionRevoked":false}],"final":[{"seq":"2","pending":false,"sessionRevoked":false}],"replayed":{"changed":true,"goldDelta":"-10","fishIds":[],"objectIds":["bait.consumable"],"notices":[],"revision":"1"},"retried":{"changed":true,"goldDelta":"-10","fishIds":[],"objectIds":["bait.consumable"],"notices":[],"revision":"2"}}
+node : node:internal/modules/run_main:107
+At line:14 char:1
++ node --expose-gc "$redDir/_tmp_retry_extra_red.mjs" 2>&1 | Out-File - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: idempotent replay of the older success must keep the newer unresolved retry record
+    at file:///E:/idle-fishing-frontend/reports/frontend/FE-002-R3/evidence/red/_tmp_retry_extra_red.mjs:74:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
+EXIT=1

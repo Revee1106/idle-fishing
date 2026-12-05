@@ -1,0 +1,37 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe002-runtime-provenance.json
+▶ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene
+  ✔ A01: Formal production modules have ZERO imports from testing/ or dev fixtures (7.5182ms)
+  ✔ A02: Formal build configs point strictly to MainGame.scene (S0 Boot.scene and Fe002Dev.scene excluded) (1.2626ms)
+  ✔ A03: assembleProductionApplication stays PRODUCTION_UNBOUND when formal content or real persistence is missing (1.1235ms)
+  ✔ A04: createProductionAppShell(null) preserves FE-001 unbound fail-closed semantics (0.1814ms)
+✔ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene (11.35ms)
+▶ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker
+  ✔ A05: Every ErrorCode and SaveFailure maps to non-empty user-readable Chinese copy (0.4011ms)
+  ✔ A06: ShellRouter navigates across all FE-002 panels without losing mount lifecycle safety (0.4306ms)
+  ✔ A07: GameForegroundTicker ticks ONLY when foreground + RUNNING + READY and stops on HIDE/destroy (2.5229ms)
+✔ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker (3.6173ms)
+▶ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification
+  ✔ B01: Real engine assembly, shared initialize, idempotent repeat initialize, and destroy late-update guard (50.2803ms)
+  ✔ B02: Complete real fishing loop (START -> tick progression -> real settlement -> STOP -> PAUSED/RESUME) (34.6396ms)
+  ✔ B03: Illegal gear/position/region switch rejected without auto-substitution; legal unlock & region switch succeeds (24.4955ms)
+  ✔ B04: Real attribute ALLOCATE & RESET (FREE & GOLD), and ad reset blocked without AdCoordinator (31.8178ms)
+  ✔ B05: Shop BUY success & failures (ALREADY_OWNED, INSUFFICIENT_GOLD, STOCK_LIMIT) + warehouse/slot expansion (17.1134ms)
+  ✔ B06: Warehouse pagination + opaque cursor + STALE_REVISION reset, lock/protected sell confirm, archive & PENDING flow (71.4509ms)
+  ✔ B07: Aquarium BUY_TANK, UPGRADE_TANK, legal MOVE_FISH & illegal MOVE_FISH (TANK_INCOMPATIBLE / INVALID_ARGUMENT) (31.6359ms)
+  ✔ B08: SET_POLICIES + Hidden-content protection (species, region, special rod, hidden achievement, complex achievement) (15.942ms)
+  ✔ B09: Rapid double-click BUSY guard, idempotent replay via original envelope, and STALE_REVISION does not consume seq (12.7753ms)
+  ✔ B10: Persistence FROZEN gate (revision unchanged), STANDARD recovery, CORRUPT_MARKER preview/drift, DELETE -> DELETED -> startNewGame (34.0818ms)
+  ✔ B11: Lifecycle onHide -> BACKGROUND -> onShow -> OFFLINE_SETTLING blocks asset commands and stops ticker (12.3794ms)
+  ✔ B12: Ads (AD_UNAVAILABLE without coordinator; isolated FakeAd handoff never forges REWARDED) & OfflineReport read-only display (39.8399ms)
+✔ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification (378.2326ms)
+ℹ tests 19
+ℹ suites 3
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 616.8851
+EXIT=0

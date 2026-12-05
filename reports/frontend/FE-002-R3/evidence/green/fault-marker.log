@@ -1,0 +1,15 @@
+[FE-002 Build] Target: web-mobile
+[FE-002 Build] Isolated Staging Project: C:\Users\catji\AppData\Local\Temp\fe002-r2-faults-QjxW0J\marker\apps\game-client\.build-staging\web-mobile (229 asset files)
+[FE-002 Build] Exe: C:/ProgramData/cocos/editors/Creator/3.8.8/CocosCreator.exe
+[FE-002 Build] Args: ["--project","C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-QjxW0J\\marker\\apps\\game-client\\.build-staging\\web-mobile","--build","configPath=C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r2-faults-QjxW0J\\marker\\apps\\game-client\\build-configs\\buildConfig_web-mobile.json"]
+[FE-000 Build] Raw Exit Code: 36
+[FE-000 Build] Duration: 26 ms
+[FE-000 Build] Output Exists: true (C:\Users\catji\AppData\Local\Temp\fe002-r2-faults-QjxW0J\marker\apps\game-client\build\web-mobile)
+[FE-000 Build] Total Output: 25 files, 2479.58 KB (2539088 bytes)
+--- STDOUT TAIL ---
+controlled handoff of genuine verified build bytes
+[FE-002-R1 Build Audit] web-mobile: status=FAIL files=25 bytes=2539088 digest=ebf9a15d515aaec24658a78356defb51300d383674bc233bb8e873386f09f20c launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] OVERALL: FAIL
+
+  FAIL -> formal_zero_dev_markers_in_artifacts: [{"marker":"DevRuntimePorts","file":"assets/main/index.js","offset":550271,"excerpt":"}\n    };\n    });\n});\n/* DevRuntimePorts isolated audit probe */"}]
+[FE-000 Build] ARTIFACT ERROR: Isolation audit failed for web-mobile with exit code 1
