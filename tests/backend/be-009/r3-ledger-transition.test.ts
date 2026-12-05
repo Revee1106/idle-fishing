@@ -58,6 +58,7 @@ test('FR-006-R3-01: rewriting or dropping already-confirmed ledger entries is re
   const next = (BigInt(state.gold) + 10n).toString();
   appended.gold = next;
   appended.stats.counts.goldIn = (BigInt(state.stats.counts.goldIn) + 10n).toString();
+  appended.nextObjectSeq = '4';
   appended.ledger.push({ ...state.ledger[1], id: `${state.saveEpoch}:gold:3`, delta: '10', balanceAfter: next });
   assert.equal((await new ThreeSlotSaveRepository({ ...store, domain, versions, newId: randomUUID })
     .commit(appended, '1')).kind, 'COMMITTED');
@@ -78,6 +79,7 @@ test('FR-006-R3-02: a legal prefix trim plus append keeps the suffix identity', 
   const next = (BigInt(state.gold) + 10n).toString();
   candidate.gold = next;
   candidate.stats.counts.goldIn = (BigInt(state.stats.counts.goldIn) + 10n).toString();
+  candidate.nextObjectSeq = '4';
   candidate.ledger.push({ ...state.ledger[1], id: `${state.saveEpoch}:gold:3`, delta: '10', balanceAfter: next });
   trimSaveHistory(candidate, config);
   assert.deepEqual(candidate.ledger.map(entry => entry.id), [`${state.saveEpoch}:gold:2`, `${state.saveEpoch}:gold:3`]);

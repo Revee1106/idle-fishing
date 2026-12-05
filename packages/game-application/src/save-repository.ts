@@ -388,6 +388,15 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         const serialized = canonicalStringify(state);
         const candidate = validateSaveState(JSON.parse(serialized), this.options.versions, this.usage);
         if (!candidate.ok) return { kind: 'FAILED', detail: candidate.error.detail ?? candidate.error.code };
+        const versionConfig = this.options.versions.get(candidate.data.version);
+        if (!versionConfig) return { kind: 'FAILED', detail: 'VERSION_UNSUPPORTED' };
+        const maxEntries = versionConfig.inventory.maxLedgerEntries;
+        if (!Number.isSafeInteger(maxEntries) || maxEntries < 1) {
+          return { kind: 'FAILED', detail: 'invalid ledger limit' };
+        }
+        if (candidate.data.ledger.length > maxEntries) {
+          return { kind: 'FAILED', detail: 'retained ledger exceeds capacity' };
+        }
         const before = scan.complete[0];
         if (before?.kind === 'VALID') validateSaveTransition(before.state, candidate.data);
         return await this.writeCandidate(candidate.data, scan, identity, expectedRevision, noMutation);

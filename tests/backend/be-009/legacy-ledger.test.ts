@@ -136,21 +136,42 @@ test('LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix
   assert.equal((loaded.state as GameState).ledger[0].balanceAfter, state.gold);
 });
 
-test('LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail', async t => {
+test('LEGACY-R3-04: an R1-sorted same-millisecond order is rebuilt without dropping detail', async t => {
   const path = await fixture(t);
   const store = await openNodeStore(path);
-  const config = legacyConfig(5);
-  const state = legacyState(config, { entries: 5 });
-  assert.equal(state.ledger.length, 5);
-  const orderedIds = state.ledger.map(entry => entry.id);
-  state.ledger.reverse();
+  const config = legacyConfig(3);
+  const generation = commandConfig(raw => { raw.inventory.maxLedgerEntries = 1000; });
+  const state = initializeState(generation, { playerId: 'legacy', saveEpoch: 'legacy.epoch', rootSeed: 42, at: start });
+  state.nextObjectSeq = '8';
+  const older = recordGold(state, { config: generation, reason: 'EVENT', delta: 1n });
+  older.at = start - 1;
+  const sameMsIds: string[] = [];
+  for (let index = 0; index < 3; index += 1) {
+    sameMsIds.push(recordGold(state, { config: generation, reason: 'EVENT', delta: 1n }).id);
+  }
+  applyLegacyTrim(state, config);
+  // The real R1 comparator keeps the same set but stores it in string order.
+  assert.deepEqual(state.ledger.map(entry => entry.id), [sameMsIds[1], sameMsIds[2], sameMsIds[0]]);
   await writeLegacySave(store, state);
   const loaded = await repository(store, config).load();
   assert.equal(loaded.kind, 'VALID');
   if (loaded.kind !== 'VALID') return;
-  assert.deepEqual((loaded.state as GameState).ledger.map(entry => entry.id), orderedIds);
-  assert.equal((loaded.state as GameState).ledger.length, 5);
+  assert.deepEqual((loaded.state as GameState).ledger.map(entry => entry.id), sameMsIds);
+  assert.equal((loaded.state as GameState).ledger.length, 3);
   assert.equal((loaded.state as GameState).gold, state.gold);
+});
+
+test('LEGACY-R3-04b: an arbitrary hand-reversed order is not an R1 compatibility shape', async t => {
+  const path = await fixture(t);
+  const store = await openNodeStore(path);
+  const config = legacyConfig(5);
+  const state = legacyState(config, { entries: 5 });
+  state.ledger.reverse();
+  await writeLegacySave(store, state);
+  const before = await digestFiles(path);
+  const loaded = await repository(store, config).load();
+  assert.equal(loaded.kind, 'CORRUPT');
+  assert.equal(await digestFiles(path), before);
 });
 
 test('LEGACY-R3-05: a legal continuous save is never rewritten', async t => {

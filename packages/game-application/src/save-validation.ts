@@ -223,19 +223,60 @@ export type CompatValidation =
   | { ok: true; data: GameState; legacy?: LegacyLedgerAdjustment }
   | { ok: false };
 
+const MAX_LEGACY_SEQUENCE_SCAN = 1_000_000n;
+
+function goldSequenceOf(id: string, prefix: string): bigint | null {
+  if (typeof id !== 'string' || !id.startsWith(prefix)) return null;
+  const value = id.slice(prefix.length);
+  return /^[1-9][0-9]*$/.test(value) ? BigInt(value) : null;
+}
+
+function allocationSequenceOf(id: string, prefix: string): bigint | null {
+  if (typeof id !== 'string' || !id.startsWith(prefix)) return null;
+  const value = id.slice(prefix.length);
+  return /^[1-9][0-9]*$/.test(value) ? BigInt(value) : null;
+}
+
+function r1EntryCompare(a: GoldEntry, b: GoldEntry): number {
+  return a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
+function sameAtGroupReorder(stored: readonly GoldEntry[], numeric: readonly GoldEntry[]): boolean {
+  const groups = new Map<number, { stored: string[]; numeric: string[] }>();
+  const add = (entry: GoldEntry, key: 'stored' | 'numeric'): void => {
+    const group = groups.get(entry.at) ?? { stored: [], numeric: [] };
+    group[key].push(entry.id);
+    groups.set(entry.at, group);
+  };
+  stored.forEach(entry => add(entry, 'stored'));
+  numeric.forEach(entry => add(entry, 'numeric'));
+  return [...groups.values()].some(group =>
+    group.stored.length >= 2 && canonicalStringify(group.stored) !== canonicalStringify(group.numeric));
+}
+
+function prefixContinuous(entries: readonly GoldEntry[]): boolean {
+  for (let index = 1; index < entries.length; index += 1) {
+    const previous = entries[index - 1];
+    const entry = entries[index];
+    if (BigInt(previous.balanceAfter) + BigInt(entry.delta) !== BigInt(entry.balanceAfter)) return false;
+  }
+  return true;
+}
+
 /**
  * BE-009-D04: recognizes a save produced by the R1 same-millisecond ledger trim
  * (timestamp, then lexicographic entry id). The physical envelope, epoch,
  * revision, history and transaction binding are verified by the caller before
  * this analysis; only the retained ledger detail is adjusted.
  *
- * The strict rules stay authoritative for every newly produced candidate. This
- * entry accepts only ledger-only failures whose retained entries can be rebuilt
- * in true creation order and, when a suffix ending at the current gold exists,
- * keeps that deterministic suffix. A broken prefix is only dropped when the
- * ledger sits exactly at the configured trim limit (the only shape the old
- * writer could persist) and dropping it cannot remove the sole protection of a
- * still-present archive.
+ * Recognition is limited to the observable R1 signature: the stored order is
+ * exactly the R1 `(at, id)` order; the retained prefix is internally
+ * balance-continuous; and for a destructive cleanup the ledger is at the
+ * configured limit, the latest same-millisecond group has at least two
+ * retained entries, the unaccounted sequence tail is gold (non-gold
+ * allocations visible, no report trimming possible) and applying the R1
+ * comparator to the reconstructed set selects exactly the retained set. The
+ * strict rules stay authoritative for every newly produced candidate.
  */
 export function validateSaveStateCompat(
   raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE',
@@ -247,31 +288,29 @@ export function validateSaveStateCompat(
   if (!structure.ok) return { ok: false };
   const state = structure.data as GameState;
   let limit: number;
+  let maxReports: number;
   try {
-    limit = configResolver(versions, usage)(saveVersion(state)).inventory.maxLedgerEntries;
+    const config = configResolver(versions, usage)(saveVersion(state));
+    limit = config.inventory.maxLedgerEntries;
+    maxReports = config.inventory.maxClosedReports;
   } catch {
     return { ok: false };
   }
-  if (!Number.isSafeInteger(limit) || limit < 1) return { ok: false };
-  const ledger = state.ledger;
-  if (ledger.length === 0) return { ok: false };
-  const prefix = `${state.saveEpoch}:gold:`;
-  const sequence = (entry: GoldEntry): bigint | null => {
-    if (typeof entry.id !== 'string' || !entry.id.startsWith(prefix)) return null;
-    const raw = entry.id.slice(prefix.length);
-    if (!/^[1-9][0-9]*$/.test(raw)) return null;
-    return BigInt(raw);
-  };
-  const sequences = ledger.map(sequence);
-  if (sequences.some(value => value === null)) return { ok: false };
-  for (let index = 1; index < ledger.length; index += 1) {
-    if (ledger[index].at < ledger[index - 1].at) return { ok: false };
+  if (!Number.isSafeInteger(limit) || limit < 1 || !Number.isSafeInteger(maxReports) || maxReports < 1) {
+    return { ok: false };
   }
+  const ledger = state.ledger;
+  if (ledger.length === 0 || ledger.length > limit) return { ok: false };
+  const prefix = `${state.saveEpoch}:gold:`;
+  const sequences = ledger.map(entry => goldSequenceOf(entry.id, prefix));
+  if (sequences.some(value => value === null)) return { ok: false };
+  // The R1 writer persisted its `(at, id string)` sort order in place.
+  if (canonicalStringify([...ledger].sort(r1EntryCompare)) !== canonicalStringify(ledger)) return { ok: false };
   const ordered = ledger
     .map((entry, index) => ({ entry, seq: sequences[index]! }))
     .sort((a, b) => a.entry.at - b.entry.at || (a.seq < b.seq ? -1 : a.seq > b.seq ? 1 : 0));
   let start = ordered.length;
-  if (ordered.length > 0 && BigInt(ordered[ordered.length - 1].entry.balanceAfter) === BigInt(state.gold)) {
+  if (BigInt(ordered[ordered.length - 1].entry.balanceAfter) === BigInt(state.gold)) {
     start = ordered.length - 1;
     while (start > 0) {
       const previous = ordered[start - 1].entry;
@@ -280,23 +319,65 @@ export function validateSaveStateCompat(
       else break;
     }
   }
-  const reordered = ordered.map(item => item.entry);
+  if (!prefixContinuous(ordered.slice(0, start).map(item => item.entry))) return { ok: false };
   if (start === 0) {
-    if (canonicalStringify(reordered) === canonicalStringify(ledger)) return { ok: false };
-    return finishLegacyLedger(state, reordered, {
+    const numeric = ordered.map(item => item.entry);
+    if (canonicalStringify(numeric) === canonicalStringify(ledger)) return { ok: false };
+    if (!sameAtGroupReorder(ledger, numeric)) return { ok: false };
+    return finishLegacyLedger(state, numeric, {
       mode: 'REORDER', originalEntries: ledger.length, retainedEntries: ledger.length, removedEntries: 0,
     }, versions, usage);
   }
-  // The retained tail does not close at the current balance. Only the exact
-  // shape the legacy trim could persist is eligible for a destructive cleanup.
   if (ledger.length !== limit) return { ok: false };
-  const kept = reordered.slice(start);
-  const dropped = reordered.slice(0, start);
+  const maxAt = Math.max(...ledger.map(entry => entry.at));
+  const latestGroup = ledger.filter(entry => entry.at === maxAt);
+  if (latestGroup.length < 2) return { ok: false };
+  // A trimmed report would hide a non-gold sequence allocation and make the
+  // unaccounted tail ambiguous; stay conservative.
+  if (Object.keys(state.reports).length >= maxReports) return { ok: false };
+  const retainedSeqs = new Set(sequences as bigint[]);
+  const nonGold = new Set<bigint>();
+  const account = (id: string, kind: 'tank' | 'offline'): boolean => {
+    const kindPrefix = `${state.saveEpoch}:${kind}:`;
+    const seq = allocationSequenceOf(id, kindPrefix);
+    if (seq !== null) {
+      nonGold.add(seq);
+      return true;
+    }
+    return !id.startsWith(kindPrefix);
+  };
+  for (const tankId of Object.keys(state.tanks)) if (!account(tankId, 'tank')) return { ok: false };
+  if (state.offline !== undefined && !account(state.offline.id, 'offline')) return { ok: false };
+  for (const report of Object.values(state.reports)) if (!account(report.sessionId, 'offline')) return { ok: false };
+  let groupMin: bigint | null = null;
+  for (const entry of latestGroup) {
+    const seq = goldSequenceOf(entry.id, prefix)!;
+    groupMin = groupMin === null || seq < groupMin ? seq : groupMin;
+  }
+  if (groupMin === null) return { ok: false };
+  const next = BigInt(state.nextObjectSeq);
+  if (next <= groupMin || next - groupMin > MAX_LEGACY_SEQUENCE_SCAN) return { ok: false };
+  const missing: bigint[] = [];
+  for (let seq = groupMin; seq < next; seq += 1n) {
+    if (!retainedSeqs.has(seq) && !nonGold.has(seq)) missing.push(seq);
+  }
+  if (missing.length === 0) return { ok: false };
+  const reconstructed = [
+    ...ledger.map(entry => ({ id: entry.id, at: entry.at })),
+    ...missing.map(seq => ({ id: `${prefix}${seq}`, at: maxAt })),
+  ].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const retainedIds = new Set(ledger.map(entry => entry.id));
+  const selectedIds = new Set(reconstructed.slice(-limit).map(item => item.id));
+  if (selectedIds.size !== retainedIds.size || [...selectedIds].some(id => !retainedIds.has(id))) {
+    return { ok: false };
+  }
+  const kept = ordered.slice(start).map(item => item.entry);
+  const dropped = ordered.slice(0, start).map(item => item.entry);
   const droppedIds = new Set(dropped.map(entry => entry.id));
-  const droppedInOriginalOrder = ledger.filter(entry => droppedIds.has(entry.id));
-  const r1Order = [...droppedInOriginalOrder].sort((a, b) =>
-    a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  if (canonicalStringify(droppedInOriginalOrder) !== canonicalStringify(r1Order)) return { ok: false };
+  const droppedOriginal = ledger.filter(entry => droppedIds.has(entry.id));
+  if (canonicalStringify(droppedOriginal) !== canonicalStringify([...droppedOriginal].sort(r1EntryCompare))) {
+    return { ok: false };
+  }
   const withoutDropped: GameState = { ...state, ledger: kept };
   const references = archiveReferences(withoutDropped);
   for (const entry of dropped) {
@@ -376,7 +457,7 @@ export function validateSaveTransition(
   }
   checkArchiveTransition(before, after);
   if (options.ledgerCompat !== true) {
-    checkLedgerTransition(before.ledger, after.ledger,
+    checkLedgerTransition(before, after,
       BigInt(after.stats.counts.goldIn) - BigInt(before.stats.counts.goldIn),
       BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut));
   }
@@ -386,30 +467,98 @@ export function validateSaveTransition(
  * A confirmed ledger is append-only in detail: surviving entries must be an
  * unchanged suffix of the previous ledger, new entries are appended, and the
  * new detail must reconcile with the aggregate gold counters (FR-006).
+ *
+ * A single transaction may append more entries than the configured retention
+ * capacity; the ledger then keeps only the latest suffix. The aggregate goldIn
+ * / goldOut deltas still describe the whole transaction, so the visible new
+ * entries are checked as a suffix and the uniquely recoverable trimmed net is
+ * verified through the first retained pre-balance and the balance equation.
  */
 function checkLedgerTransition(
-  before: readonly GoldEntry[], after: readonly GoldEntry[], goldIn: bigint, goldOut: bigint,
+  before: GameState, after: GameState, goldIn: bigint, goldOut: bigint,
 ): void {
-  const index = new Map(before.map((entry, position) => [entry.id, position]));
+  const previous = before.ledger;
+  const next = after.ledger;
+  const index = new Map(previous.map((entry, position) => [entry.id, position]));
   let retained = 0;
-  while (retained < after.length && index.has(after[retained].id)) retained += 1;
-  const start = before.length - retained;
+  while (retained < next.length && index.has(next[retained].id)) retained += 1;
+  const start = previous.length - retained;
   check(start >= 0, 'ledger retained suffix');
   for (let position = 0; position < retained; position += 1) {
-    const previous = before[start + position];
-    const entry = after[position];
-    check(entry.id === previous.id && canonicalStringify(entry) === canonicalStringify(previous),
+    const old = previous[start + position];
+    const entry = next[position];
+    check(entry.id === old.id && canonicalStringify(entry) === canonicalStringify(old),
       'confirmed ledger entry was rewritten');
   }
-  let incoming = 0n;
-  let outgoing = 0n;
-  for (let position = retained; position < after.length; position += 1) {
-    check(!index.has(after[position].id), 'confirmed ledger entry order changed');
-    const delta = BigInt(after[position].delta);
-    if (delta >= 0n) incoming += delta;
-    else outgoing -= delta;
+  const prefix = `${after.saveEpoch}:gold:`;
+  const goldSeq = (id: string): bigint | null => {
+    if (typeof id !== 'string' || !id.startsWith(prefix)) return null;
+    const value = id.slice(prefix.length);
+    return /^[1-9][0-9]*$/.test(value) ? BigInt(value) : null;
+  };
+  const newEntries = next.slice(retained);
+  let visibleIn = 0n;
+  let visibleOut = 0n;
+  let previousSeq: bigint | null = null;
+  const visibleSeqs: bigint[] = [];
+  for (const entry of newEntries) {
+    check(!index.has(entry.id), 'confirmed ledger entry order changed');
+    const seq = goldSeq(entry.id);
+    check(seq !== null && seq >= BigInt(before.nextObjectSeq), 'new ledger entry identity');
+    check(previousSeq === null || seq! > previousSeq, 'new ledger entry order');
+    previousSeq = seq;
+    visibleSeqs.push(seq!);
+    const delta = BigInt(entry.delta);
+    if (delta >= 0n) visibleIn += delta; else visibleOut -= delta;
   }
-  check(incoming === goldIn && outgoing === goldOut, 'ledger aggregate mismatch');
+  if (newEntries.length === 0) {
+    check(goldIn === 0n && goldOut === 0n, 'ledger aggregate mismatch');
+    return;
+  }
+  const beforeNext = BigInt(before.nextObjectSeq);
+  const afterNext = BigInt(after.nextObjectSeq);
+  check(afterNext >= beforeNext, 'nextObjectSeq regressed');
+  let trimmedNewEntries: number | null = null;
+  if (afterNext - beforeNext <= 1_000_000n) {
+    // Account for every sequence allocated in this transaction. Tanks and the
+    // offline session are the only non-gold consumers of nextObjectSeq.
+    const nonGold = new Set<bigint>();
+    const account = (id: string, kind: string): void => {
+      const kindPrefix = `${after.saveEpoch}:${kind}:`;
+      if (!id.startsWith(kindPrefix)) return;
+      const value = id.slice(kindPrefix.length);
+      if (!/^[1-9][0-9]*$/.test(value)) return;
+      const seq = BigInt(value);
+      if (seq >= beforeNext && seq < afterNext) nonGold.add(seq);
+    };
+    for (const tankId of Object.keys(after.tanks)) {
+      if (own(before.tanks, tankId) === undefined) account(tankId, 'tank');
+    }
+    if (after.offline !== undefined && before.offline?.id !== after.offline.id) {
+      account(after.offline.id, 'offline');
+    }
+    const allocated: bigint[] = [];
+    for (let seq = beforeNext; seq < afterNext; seq += 1n) {
+      if (!nonGold.has(seq)) allocated.push(seq);
+    }
+    check(allocated.length >= visibleSeqs.length, 'new ledger entry sequence');
+    const expected = allocated.slice(allocated.length - visibleSeqs.length);
+    check(expected.length === visibleSeqs.length && expected.every((seq, index) => seq === visibleSeqs[index]),
+      'new ledger entry sequence');
+    trimmedNewEntries = allocated.length - visibleSeqs.length;
+  }
+  if (visibleIn === goldIn && visibleOut === goldOut) return;
+  // When every allocated entry is visible, no trimmed detail may explain an
+  // aggregate mismatch.
+  check(trimmedNewEntries !== 0, 'ledger aggregate mismatch');
+  const oldTail = retained > 0 ? BigInt(next[retained - 1].balanceAfter) : BigInt(before.gold);
+  const first = next[retained];
+  const firstPreBalance = BigInt(first.balanceAfter) - BigInt(first.delta);
+  const trimmedNet = firstPreBalance - oldTail;
+  const remainingIn = goldIn - visibleIn;
+  const remainingOut = goldOut - visibleOut;
+  check(remainingIn >= 0n && remainingOut >= 0n, 'ledger aggregate mismatch');
+  check(remainingIn - remainingOut === trimmedNet, 'ledger aggregate mismatch');
 }
 
 /**
