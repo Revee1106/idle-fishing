@@ -398,7 +398,9 @@ export class ThreeSlotSaveRepository implements SaveRepository {
           return { kind: 'FAILED', detail: 'retained ledger exceeds capacity' };
         }
         const before = scan.complete[0];
-        if (before?.kind === 'VALID') validateSaveTransition(before.state, candidate.data);
+        if (before?.kind === 'VALID') {
+          validateSaveTransition(before.state, candidate.data, { ledgerCapacity: maxEntries });
+        }
         return await this.writeCandidate(candidate.data, scan, identity, expectedRevision, noMutation);
       } catch (error) {
         return { kind: 'FAILED', detail: error instanceof Error ? error.message : 'invalid save candidate' };
@@ -575,8 +577,14 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       }
       const previous = scan.complete.find(s => s.envelope.revision === tx.expectedRevision);
       if (previous?.kind !== 'VALID') return this.frozen(scan, 'REVISION_REGRESSION_PENDING_RECOVERY');
+      // The recovery path adopts the same candidate under the same retention
+      // invariant as the commit path (FR-006 / BE-009-R5).
+      const adoptedConfig = this.options.versions.get(highest.state.version);
+      const ledgerCapacity = adoptedConfig?.inventory.maxLedgerEntries;
       validateSaveTransition(previous.state, highest.state, {
         ledgerCompat: previous.legacy !== undefined || highest.legacy !== undefined,
+        ...(typeof ledgerCapacity === 'number' && Number.isSafeInteger(ledgerCapacity) && ledgerCapacity >= 1
+          ? { ledgerCapacity } : {}),
       });
       // The locked scan already verified the full candidate. Confirm it without
       // overwriting it, then prove further writes on a different slot.

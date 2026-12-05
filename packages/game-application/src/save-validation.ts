@@ -223,7 +223,7 @@ export type CompatValidation =
   | { ok: true; data: GameState; legacy?: LegacyLedgerAdjustment }
   | { ok: false };
 
-const MAX_LEGACY_SEQUENCE_SCAN = 1_000_000n;
+const MAX_SEQUENCE_SCAN = 1_000_000n;
 
 function goldSequenceOf(id: string, prefix: string): bigint | null {
   if (typeof id !== 'string' || !id.startsWith(prefix)) return null;
@@ -270,13 +270,17 @@ function prefixContinuous(entries: readonly GoldEntry[]): boolean {
  * this analysis; only the retained ledger detail is adjusted.
  *
  * Recognition is limited to the observable R1 signature: the stored order is
- * exactly the R1 `(at, id)` order; the retained prefix is internally
- * balance-continuous; and for a destructive cleanup the ledger is at the
- * configured limit, the latest same-millisecond group has at least two
- * retained entries, the unaccounted sequence tail is gold (non-gold
- * allocations visible, no report trimming possible) and applying the R1
- * comparator to the reconstructed set selects exactly the retained set. The
- * strict rules stay authoritative for every newly produced candidate.
+ * exactly the R1 `(at, id)` order; the creation order has monotonic timestamps;
+ * the retained prefix is internally balance-continuous; and for a destructive
+ * cleanup the ledger is at the configured limit, the latest same-millisecond
+ * group has at least two retained entries, the unaccounted sequence tail is
+ * gold (non-gold allocations visible, no report trimming possible) and applying
+ * the R1 comparator to the reconstructed set selects exactly the retained set.
+ * Every visible anomaly must also be attributable at its own creation position:
+ * an interior gap only explains the break between its neighbours, while a
+ * retained detail that does not close at the current balance needs missing gold
+ * identifiers created *after* the last retained one. The strict rules stay
+ * authoritative for every newly produced candidate.
  */
 export function validateSaveStateCompat(
   raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE',
@@ -308,7 +312,12 @@ export function validateSaveStateCompat(
   if (canonicalStringify([...ledger].sort(r1EntryCompare)) !== canonicalStringify(ledger)) return { ok: false };
   const ordered = ledger
     .map((entry, index) => ({ entry, seq: sequences[index]! }))
-    .sort((a, b) => a.entry.at - b.entry.at || (a.seq < b.seq ? -1 : a.seq > b.seq ? 1 : 0));
+    .sort((a, b) => (a.seq < b.seq ? -1 : a.seq > b.seq ? 1 : 0));
+  // Creation order is the sequence order, and the R1 cursor is monotonic: a
+  // pair whose timestamps run backwards has no known historical explanation.
+  for (let index = 1; index < ordered.length; index += 1) {
+    if (ordered[index].entry.at < ordered[index - 1].entry.at) return { ok: false };
+  }
   let start = ordered.length;
   if (BigInt(ordered[ordered.length - 1].entry.balanceAfter) === BigInt(state.gold)) {
     start = ordered.length - 1;
@@ -356,7 +365,7 @@ export function validateSaveStateCompat(
   }
   if (groupMin === null) return { ok: false };
   const next = BigInt(state.nextObjectSeq);
-  if (next <= groupMin || next - groupMin > MAX_LEGACY_SEQUENCE_SCAN) return { ok: false };
+  if (next <= groupMin || next - groupMin > MAX_SEQUENCE_SCAN) return { ok: false };
   const missing: bigint[] = [];
   for (let seq = groupMin; seq < next; seq += 1n) {
     if (!retainedSeqs.has(seq) && !nonGold.has(seq)) missing.push(seq);
@@ -369,6 +378,16 @@ export function validateSaveStateCompat(
   const retainedIds = new Set(ledger.map(entry => entry.id));
   const selectedIds = new Set(reconstructed.slice(-limit).map(item => item.id));
   if (selectedIds.size !== retainedIds.size || [...selectedIds].some(id => !retainedIds.has(id))) {
+    return { ok: false };
+  }
+  // Attribute every visible anomaly to the R1 lexicographic trim. A missing
+  // identifier only explains a break at its own creation position: an interior
+  // gap cannot explain the difference between the last retained entry and the
+  // current balance, and only entries created after the last retained one can.
+  if (start === ordered.length) {
+    const lastSeq = ordered[ordered.length - 1].seq;
+    if (!missing.some(seq => seq > lastSeq)) return { ok: false };
+  } else if (!missing.some(seq => seq > ordered[start - 1].seq && seq < ordered[start].seq)) {
     return { ok: false };
   }
   const kept = ordered.slice(start).map(item => item.entry);
@@ -406,6 +425,12 @@ function finishLegacyLedger(
 export interface TransitionValidationOptions {
   /** Legacy-compatible states already passed BE-009-D04 structural recognition; only their ledger detail differs. */
   readonly ledgerCompat?: boolean;
+  /**
+   * Retention capacity of the adopted candidate's version. When present, the
+   * precise retention invariant `A = min(B + N, C)` is enforced in addition to
+   * the aggregate reconciliation (FR-006 / BE-009-R5).
+   */
+  readonly ledgerCapacity?: number;
 }
 
 export function validateSaveTransition(
@@ -459,7 +484,8 @@ export function validateSaveTransition(
   if (options.ledgerCompat !== true) {
     checkLedgerTransition(before, after,
       BigInt(after.stats.counts.goldIn) - BigInt(before.stats.counts.goldIn),
-      BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut));
+      BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut),
+      options.ledgerCapacity);
   }
 }
 
@@ -469,13 +495,23 @@ export function validateSaveTransition(
  * new detail must reconcile with the aggregate gold counters (FR-006).
  *
  * A single transaction may append more entries than the configured retention
- * capacity; the ledger then keeps only the latest suffix. The aggregate goldIn
- * / goldOut deltas still describe the whole transaction, so the visible new
- * entries are checked as a suffix and the uniquely recoverable trimmed net is
- * verified through the first retained pre-balance and the balance equation.
+ * capacity; the ledger then keeps only the latest suffix. For one effective
+ * capacity `C`, with `B` previously confirmed entries and `N` gold entries
+ * allocated by the transaction, the retained detail must be exactly
+ * `A = min(B + N, C)`: `min(N, C)` new entries and `min(B, max(0, C - N))`
+ * unchanged old entries. Entries are trimmed after every allocation, so the
+ * final window over the true append sequence is this single suffix; capacity
+ * changes are evaluated against the candidate's own version, which is the
+ * configuration that produced the committed detail. `N` is inferred from the
+ * `nextObjectSeq` span minus the only non-gold allocation paths (new tanks and
+ * a new offline session); a span that exceeds the verification scan cannot be
+ * treated as legal trimming. The aggregate goldIn / goldOut deltas still
+ * describe the whole transaction, so the visible new entries are checked as a
+ * suffix and the uniquely recoverable trimmed net is verified through the
+ * first retained pre-balance and the balance equation.
  */
 function checkLedgerTransition(
-  before: GameState, after: GameState, goldIn: bigint, goldOut: bigint,
+  before: GameState, after: GameState, goldIn: bigint, goldOut: bigint, capacity: number | undefined,
 ): void {
   const previous = before.ledger;
   const next = after.ledger;
@@ -513,44 +549,48 @@ function checkLedgerTransition(
   }
   if (newEntries.length === 0) {
     check(goldIn === 0n && goldOut === 0n, 'ledger aggregate mismatch');
-    return;
   }
   const beforeNext = BigInt(before.nextObjectSeq);
   const afterNext = BigInt(after.nextObjectSeq);
   check(afterNext >= beforeNext, 'nextObjectSeq regressed');
-  let trimmedNewEntries: number | null = null;
-  if (afterNext - beforeNext <= 1_000_000n) {
-    // Account for every sequence allocated in this transaction. Tanks and the
-    // offline session are the only non-gold consumers of nextObjectSeq.
-    const nonGold = new Set<bigint>();
-    const account = (id: string, kind: string): void => {
-      const kindPrefix = `${after.saveEpoch}:${kind}:`;
-      if (!id.startsWith(kindPrefix)) return;
-      const value = id.slice(kindPrefix.length);
-      if (!/^[1-9][0-9]*$/.test(value)) return;
-      const seq = BigInt(value);
-      if (seq >= beforeNext && seq < afterNext) nonGold.add(seq);
-    };
-    for (const tankId of Object.keys(after.tanks)) {
-      if (own(before.tanks, tankId) === undefined) account(tankId, 'tank');
-    }
-    if (after.offline !== undefined && before.offline?.id !== after.offline.id) {
-      account(after.offline.id, 'offline');
-    }
-    const allocated: bigint[] = [];
-    for (let seq = beforeNext; seq < afterNext; seq += 1n) {
-      if (!nonGold.has(seq)) allocated.push(seq);
-    }
-    check(allocated.length >= visibleSeqs.length, 'new ledger entry sequence');
-    const expected = allocated.slice(allocated.length - visibleSeqs.length);
-    check(expected.length === visibleSeqs.length && expected.every((seq, index) => seq === visibleSeqs[index]),
-      'new ledger entry sequence');
-    trimmedNewEntries = allocated.length - visibleSeqs.length;
+  // Every sequence allocated in this transaction must be accounted for. An
+  // unverifiable span can never be explained as legal trimming.
+  check(afterNext - beforeNext <= MAX_SEQUENCE_SCAN, 'ledger sequence range');
+  // Tanks and the offline session are the only non-gold consumers of nextObjectSeq.
+  const nonGold = new Set<bigint>();
+  const account = (id: string, kind: string): void => {
+    const kindPrefix = `${after.saveEpoch}:${kind}:`;
+    if (!id.startsWith(kindPrefix)) return;
+    const value = id.slice(kindPrefix.length);
+    if (!/^[1-9][0-9]*$/.test(value)) return;
+    const seq = BigInt(value);
+    if (seq >= beforeNext && seq < afterNext) nonGold.add(seq);
+  };
+  for (const tankId of Object.keys(after.tanks)) {
+    if (own(before.tanks, tankId) === undefined) account(tankId, 'tank');
   }
+  if (after.offline !== undefined && before.offline?.id !== after.offline.id) {
+    account(after.offline.id, 'offline');
+  }
+  const allocated: bigint[] = [];
+  for (let seq = beforeNext; seq < afterNext; seq += 1n) {
+    if (!nonGold.has(seq)) allocated.push(seq);
+  }
+  check(allocated.length >= visibleSeqs.length, 'new ledger entry sequence');
+  const expected = allocated.slice(allocated.length - visibleSeqs.length);
+  check(expected.length === visibleSeqs.length && expected.every((seq, index) => seq === visibleSeqs[index]),
+    'new ledger entry sequence');
+  if (capacity !== undefined) {
+    check(Number.isSafeInteger(capacity) && capacity >= 1, 'ledger capacity');
+    check(retained === Math.min(previous.length, Math.max(0, capacity - allocated.length)),
+      'ledger retention count');
+    check(newEntries.length === Math.min(allocated.length, capacity), 'ledger retention count');
+  }
+  if (newEntries.length === 0) return;
   if (visibleIn === goldIn && visibleOut === goldOut) return;
   // When every allocated entry is visible, no trimmed detail may explain an
   // aggregate mismatch.
-  check(trimmedNewEntries !== 0, 'ledger aggregate mismatch');
+  check(allocated.length - newEntries.length !== 0, 'ledger aggregate mismatch');
   const oldTail = retained > 0 ? BigInt(next[retained - 1].balanceAfter) : BigInt(before.gold);
   const first = next[retained];
   const firstPreBalance = BigInt(first.balanceAfter) - BigInt(first.delta);
