@@ -22,7 +22,7 @@ export { ThreeSlotSaveRepository } from './save-repository.ts';
 export type { SaveDomainLock, ThreeSlotSaveOptions } from './save-repository.ts';
 export { createWebSaveDomainLock } from './save-domain-lock.ts';
 export type { WebSaveLockManager } from './save-domain-lock.ts';
-export { validateSaveState } from './save-validation.ts';
+export { validateObjectIdentity, validateSaveState, validateSaveStateWithIdentity } from './save-validation.ts';
 export { createSaveMigration, loadPersistentVersions } from './save-migration.ts';
 export type { SchemaMigrationStep } from './save-migration.ts';
 export {

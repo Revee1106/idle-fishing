@@ -4,7 +4,7 @@ import { initializeEnvironment } from '@idle-fishing/game-core/environment';
 import { awardMigrationAchievements, sameVersion } from '@idle-fishing/game-core/engine';
 import { grantXp } from '@idle-fishing/game-core/models';
 import { deepCopy, fail } from './ports.ts';
-import { saveVersion, validateSaveState, validateSaveTransition } from './save-validation.ts';
+import { saveVersion, validateSaveStateWithIdentity, validateSaveTransition } from './save-validation.ts';
 import { record } from './save-schema.ts';
 
 /** Load and validate the active pack and its declared compatibility packs before opening storage. */
@@ -75,7 +75,7 @@ export function createSaveMigration(
             destination.engineVersion !== sourceVersion.engineVersion) {
           return fail('MIGRATION_FAILED', 'structural migration changed a rule version');
         }
-        const validated = validateSaveState(candidate, versions, usage);
+        const validated = validateSaveStateWithIdentity(candidate, versions, usage);
         if (!validated.ok) return fail('MIGRATION_FAILED', validated.error.detail ?? validated.error.code);
         if (record(raw)) {
           for (const key of ['saveEpoch', 'playerId', 'rootSeed', 'stateRevision', 'cursorMs', 'totalXp',
@@ -127,11 +127,11 @@ export function migrateConfiguration(
     candidate.xpInLevel = growth.xpInLevel;
     candidate.unspentPoints = growth.unspent;
     candidate.totalPointsGranted = growth.totalPointsGranted;
-    const compatible = validateSaveState(candidate, versions, usage);
+    const compatible = validateSaveStateWithIdentity(candidate, versions, usage);
     if (!compatible.ok) return fail('MIGRATION_FAILED', compatible.error.detail ?? compatible.error.code);
     awardMigrationAchievements(candidate, previous, current);
     candidate.stateRevision = (BigInt(candidate.stateRevision) + 1n).toString();
-    const result = validateSaveState(candidate, versions, usage);
+    const result = validateSaveStateWithIdentity(candidate, versions, usage);
     if (!result.ok) return fail('MIGRATION_FAILED', result.error.detail ?? result.error.code);
     validateSaveTransition(state, candidate);
     return result;

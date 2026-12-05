@@ -2,7 +2,7 @@ import type { ConfigUsage, FilePort, GameState, MigrationApi, SaveEnvelope, Save
 import { canonicalStringify, sha256HexCanonical } from '@idle-fishing/game-config';
 import { isNat } from '@idle-fishing/game-core/math';
 import { record } from './save-schema.ts';
-import { saveVersion, validateSaveState, validateSaveStateCompat, type LegacyLedgerAdjustment } from './save-validation.ts';
+import { saveVersion, validateSaveStateCompat, validateSaveStateWithIdentity, type LegacyLedgerAdjustment } from './save-validation.ts';
 
 export const slots = ['save_slot_0.json', 'save_slot_1.json', 'save_slot_2.json'] as const;
 export const generationPath = 'save_generation.json';
@@ -117,11 +117,11 @@ export function decodeSlot(slot: number, raw: string | null, versions: VersionRe
       if (!migrated.ok || migrated.data.saveEpoch !== epoch) {
         return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
       }
-      const verified = validateSaveState(migrated.data, versions, usage);
+      const verified = validateSaveStateWithIdentity(migrated.data, versions, usage);
       if (!verified.ok) return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
       return { slot, kind: 'VALID', raw, envelope, schemaVersion, state: verified.data, source: state };
     }
-    const result = validateSaveState(state, versions, usage);
+    const result = validateSaveStateWithIdentity(state, versions, usage);
     if (result.ok) return { slot, kind: 'VALID', raw, envelope, state: result.data, schemaVersion };
     if (result.error.code === 'VERSION_UNSUPPORTED') {
       return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: result.error.detail };

@@ -9,12 +9,14 @@ export interface ArchiveReferences {
 }
 
 /** Reference sets shared by trimming and the adjacent-transaction archive guard. */
-export function archiveReferences(state: GameState): ArchiveReferences {
+export function archiveReferences(
+  state: GameState, reports: GameState['reports'] = state.reports,
+): ArchiveReferences {
   const keep = new Set([
     ...Object.values(state.fish).map(fish => fish.archiveId),
     ...state.recordHistory.map(record => record.archiveId),
     ...Object.values(state.discoveryLog).flatMap(log => log.archiveId === undefined ? [] : [log.archiveId]),
-    ...Object.values(state.reports).flatMap(report => report.acc.highlightArchiveIds),
+    ...Object.values(reports).flatMap(report => report.acc.highlightArchiveIds),
     ...(state.offline?.acc.highlightArchiveIds ?? []),
   ]);
   const fishReferences = new Set([

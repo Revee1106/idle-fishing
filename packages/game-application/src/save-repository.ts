@@ -10,7 +10,7 @@ import {
   parseGeneration, parseHistory, parseTransaction, removeReadBack, slots, transactionPath, writeMetadata, writeReadBack,
   type CompleteSlot, type Generation, type History, type Slot, type Transaction,
 } from './save-format.ts';
-import { validateSaveState, validateSaveTransition } from './save-validation.ts';
+import { validateSaveStateCompat, validateSaveStateWithIdentity, validateSaveTransition } from './save-validation.ts';
 
 /** Must cover every cooperating execution context that can access the same files. */
 export interface SaveDomainLock {
@@ -386,7 +386,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       }
       try {
         const serialized = canonicalStringify(state);
-        const candidate = validateSaveState(JSON.parse(serialized), this.options.versions, this.usage);
+        const candidate = validateSaveStateWithIdentity(JSON.parse(serialized), this.options.versions, this.usage);
         if (!candidate.ok) return { kind: 'FAILED', detail: candidate.error.detail ?? candidate.error.code };
         const versionConfig = this.options.versions.get(candidate.data.version);
         if (!versionConfig) return { kind: 'FAILED', detail: 'VERSION_UNSUPPORTED' };
@@ -533,6 +533,29 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     return onlyConfirmedDuplicates ? target : null;
   }
 
+  /**
+   * BE-009-R6: a D04 compatibility checkpoint is the unique, zero-reward
+   * adjustment of the trusted previous physical payload. Recompute it from the
+   * raw bytes of the confirmed slot and require the pending candidate to equal
+   * that exact result. Any legacy marker that cannot prove this identity is
+   * not authorized to change ledger detail or any other field.
+   */
+  private authorizedCompatCheckpoint(previous: ValidSlot, candidate: ValidSlot): boolean {
+    if (previous.legacy === undefined) return false;
+    let payload: unknown;
+    try {
+      const envelope: unknown = JSON.parse(previous.raw);
+      if (typeof envelope !== 'object' || envelope === null) return false;
+      const { payload: text } = envelope as { payload?: unknown };
+      if (typeof text !== 'string') return false;
+      payload = JSON.parse(text);
+    } catch {
+      return false;
+    }
+    const allowed = validateSaveStateCompat(payload, this.options.versions, this.usage);
+    return allowed.ok && allowed.legacy !== undefined && same(allowed.data, candidate.state);
+  }
+
   private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
     const identity = identityOf(scan.generation);
     const highest = scan.complete[0];
@@ -549,6 +572,21 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     const load = this.classify(scan);
     if (!identity || scan.issue || scan.conflict || scan.txCorrupt || load.kind === 'UNSUPPORTED') return load;
     const tx = scan.transaction;
+    // A legacy-involved pending transaction is only recoverable as the exact
+    // compatibility checkpoint or from an untouched predecessor slot. An
+    // unverifiable file at the marked target is frozen instead of being
+    // replaced by a floor checkpoint (BE-009-R6).
+    if (tx !== null && tx.expectedRevision !== null &&
+        scan.complete.some(slot => slot.kind === 'VALID' && slot.legacy !== undefined)) {
+      const target = scan.all.find(slot => slot.slot === tx.slot);
+      if (target !== undefined && target.kind !== 'EMPTY') {
+        const valid = target.kind === 'VALID';
+        const untouched = valid && compareRevision(target.envelope.revision, tx.expectedRevision) <= 0;
+        const verified = valid && target.envelope.revision === tx.targetRevision &&
+          target.envelope.sha256 === tx.candidate;
+        if (!untouched && !verified) return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+      }
+    }
     if (tx?.expectedRevision === null || (!tx && !scan.history && !highest)) {
       // D03: trusted physical history decides first. A confirmed revision 1 is
       // always checkpointed at the next physical revision, whether or not the
@@ -577,15 +615,23 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       }
       const previous = scan.complete.find(s => s.envelope.revision === tx.expectedRevision);
       if (previous?.kind !== 'VALID') return this.frozen(scan, 'REVISION_REGRESSION_PENDING_RECOVERY');
-      // The recovery path adopts the same candidate under the same retention
-      // invariant as the commit path (FR-006 / BE-009-R5).
-      const adoptedConfig = this.options.versions.get(highest.state.version);
-      const ledgerCapacity = adoptedConfig?.inventory.maxLedgerEntries;
-      validateSaveTransition(previous.state, highest.state, {
-        ledgerCompat: previous.legacy !== undefined || highest.legacy !== undefined,
-        ...(typeof ledgerCapacity === 'number' && Number.isSafeInteger(ledgerCapacity) && ledgerCapacity >= 1
-          ? { ledgerCapacity } : {}),
-      });
+      if (previous.legacy !== undefined || highest.legacy !== undefined) {
+        // Compatibility is authorized only as the exact deterministic
+        // adjustment of the previous physical state; it never skips ordinary
+        // ledger or business invariants for any other candidate (BE-009-R6).
+        if (!this.authorizedCompatCheckpoint(previous, highest)) {
+          return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+        }
+      } else {
+        // The recovery path adopts the same candidate under the same retention
+        // invariant as the commit path (FR-006 / BE-009-R5).
+        const adoptedConfig = this.options.versions.get(highest.state.version);
+        const ledgerCapacity = adoptedConfig?.inventory.maxLedgerEntries;
+        validateSaveTransition(previous.state, highest.state, {
+          ...(typeof ledgerCapacity === 'number' && Number.isSafeInteger(ledgerCapacity) && ledgerCapacity >= 1
+            ? { ledgerCapacity } : {}),
+        });
+      }
       // The locked scan already verified the full candidate. Confirm it without
       // overwriting it, then prove further writes on a different slot.
       mutate();

@@ -25,7 +25,7 @@ import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOpti
 import { ThreeSlotSaveRepository, type ThreeSlotSaveOptions } from './save-repository.ts';
 import { trimSaveHistory } from './save-retention.ts';
 import { activeAdPending, migrateConfiguration } from './save-migration.ts';
-import { validateSaveState } from './save-validation.ts';
+import { validateSaveStateWithIdentity } from './save-validation.ts';
 
 const MAX_ADVANCE_SLICES = 10_000;
 const COMMAND_ABORT_ERRORS = new Set<ErrorCode>([
@@ -480,7 +480,7 @@ export class GameApplication implements ApplicationApi {
     }
     const state = raw;
     if (this.formalSave) {
-      const verified = validateSaveState(raw, this.options.versions, this.options.usage);
+      const verified = validateSaveStateWithIdentity(raw, this.options.versions, this.options.usage);
       if (!verified.ok) {
         this.runStateValue = 'ERROR';
         this.freezePersistence(verified.error.code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'SAVE_CORRUPT', load.revision);

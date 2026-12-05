@@ -211,6 +211,56 @@ export function validateSaveState(
   }
 }
 
+/**
+ * Formal identity for every object created from the shared `nextObjectSeq`
+ * water line (BE-009-R6). Gold entries, tanks and offline sessions form one
+ * allocation sequence: each real object owns exactly one positive sequence
+ * below the current water line. A report references the sequence of the
+ * session it was derived from and is not a second allocation. Trimmed history
+ * may leave gaps; a gap never authorizes a reused sequence.
+ */
+export function validateObjectIdentity(state: GameState): void {
+  const next = BigInt(state.nextObjectSeq);
+  check(next > 0n, 'nextObjectSeq');
+  const owners = new Map<string, string>();
+  const claim = (seq: bigint, owner: string, path: string): void => {
+    check(!owners.has(seq.toString()), `${path}.conflict`);
+    owners.set(seq.toString(), owner);
+  };
+  for (const entry of state.ledger) {
+    const seq = allocationSequenceOf(entry.id, `${state.saveEpoch}:gold:`);
+    check(seq !== null && seq < next, 'ledger.identity');
+    claim(seq!, 'gold', 'ledger.identity');
+  }
+  for (const [id, tank] of Object.entries(state.tanks)) {
+    check(tank.id === id, 'tanks.identity');
+    const seq = allocationSequenceOf(id, `${state.saveEpoch}:tank:`);
+    check(seq !== null && seq < next, 'tanks.identity');
+    claim(seq!, 'tank', 'tanks.identity');
+  }
+  const sessions = state.offline === undefined ? [] : [state.offline.id];
+  for (const report of Object.values(state.reports)) sessions.push(report.sessionId);
+  for (const id of sessions) {
+    const seq = allocationSequenceOf(id, `${state.saveEpoch}:offline:`);
+    check(seq !== null && seq < next, 'offline.identity');
+    claim(seq!, 'offline', 'offline.identity');
+  }
+}
+
+/** Structural/domain validation plus the formal object identity rules. */
+export function validateSaveStateWithIdentity(
+  raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE', options: SaveValidationOptions = {},
+): Result<GameState> {
+  const state = validateSaveState(raw, versions, usage, options);
+  if (!state.ok) return state;
+  try {
+    validateObjectIdentity(state.data);
+  } catch (error) {
+    return fail('SAVE_CORRUPT', error instanceof Error ? error.message : 'invalid object identity');
+  }
+  return state;
+}
+
 /** Known historical ledger defect recognized by the BE-009-D04 compatibility boundary. */
 export interface LegacyLedgerAdjustment {
   readonly mode: 'REORDER' | 'CLEAR_PREFIX';
@@ -285,12 +335,19 @@ function prefixContinuous(entries: readonly GoldEntry[]): boolean {
 export function validateSaveStateCompat(
   raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE',
 ): CompatValidation {
-  const strict = validateSaveState(raw, versions, usage);
+  const strict = validateSaveStateWithIdentity(raw, versions, usage);
   if (strict.ok) return { ok: true, data: strict.data };
   if (strict.error.code !== 'SAVE_CORRUPT') return { ok: false };
   const structure = validateSaveState(raw, versions, usage, { ledgerTail: false });
   if (!structure.ok) return { ok: false };
   const state = structure.data as GameState;
+  // Compatibility only rewrites the recognized ledger defect; object identity,
+  // the water line and the shared sequence are never relaxed (BE-009-R6).
+  try {
+    validateObjectIdentity(state);
+  } catch {
+    return { ok: false };
+  }
   let limit: number;
   let maxReports: number;
   try {
@@ -416,15 +473,13 @@ function finishLegacyLedger(
   versions: VersionResolver, usage: ConfigUsage,
 ): CompatValidation {
   const candidate: GameState = { ...state, ledger: [...ledger] };
-  const verified = validateSaveState(candidate, versions, usage);
+  const verified = validateSaveStateWithIdentity(candidate, versions, usage);
   if (!verified.ok) return { ok: false };
   return { ok: true, data: verified.data, legacy };
 }
 
 /** Checks persisted facts observable at two adjacent confirmed commits. */
 export interface TransitionValidationOptions {
-  /** Legacy-compatible states already passed BE-009-D04 structural recognition; only their ledger detail differs. */
-  readonly ledgerCompat?: boolean;
   /**
    * Retention capacity of the adopted candidate's version. When present, the
    * precise retention invariant `A = min(B + N, C)` is enforced in addition to
@@ -480,13 +535,12 @@ export function validateSaveTransition(
         canonicalStringify({ ...newAttempt.fight, cursor: 0 }), 'locked fight plan');
     }
   }
-  checkArchiveTransition(before, after);
-  if (options.ledgerCompat !== true) {
-    checkLedgerTransition(before, after,
-      BigInt(after.stats.counts.goldIn) - BigInt(before.stats.counts.goldIn),
-      BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut),
-      options.ledgerCapacity);
-  }
+  const reports = after.reports;
+  checkArchiveTransition(before, after, reports);
+  checkLedgerTransition(before, after,
+    BigInt(after.stats.counts.goldIn) - BigInt(before.stats.counts.goldIn),
+    BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut),
+    options.ledgerCapacity, reports);
 }
 
 /**
@@ -502,16 +556,23 @@ export function validateSaveTransition(
  * unchanged old entries. Entries are trimmed after every allocation, so the
  * final window over the true append sequence is this single suffix; capacity
  * changes are evaluated against the candidate's own version, which is the
- * configuration that produced the committed detail. `N` is inferred from the
- * `nextObjectSeq` span minus the only non-gold allocation paths (new tanks and
- * a new offline session); a span that exceeds the verification scan cannot be
- * treated as legal trimming. The aggregate goldIn / goldOut deltas still
- * describe the whole transaction, so the visible new entries are checked as a
- * suffix and the uniquely recoverable trimmed net is verified through the
- * first retained pre-balance and the balance equation.
+ * configuration that produced the committed detail.
+ *
+ * Allocation attribution (BE-009-R6): the `nextObjectSeq` span must equal the
+ * gold entries plus the tanks and the offline session the transaction really
+ * created. Every new tank/session must carry its formal identity inside the
+ * span and must not reuse another allocation; existing tanks cannot vanish or
+ * be renamed; reports only reference the session they close. Only sequences
+ * left after this exhaustive attribution may be explained as trimmed gold, and
+ * a span that exceeds the verification scan cannot be treated as legal
+ * trimming. The aggregate goldIn / goldOut deltas still describe the whole
+ * transaction, so the visible new entries are checked as a suffix and the
+ * uniquely recoverable trimmed net is verified through the first retained
+ * pre-balance and the balance equation.
  */
 function checkLedgerTransition(
   before: GameState, after: GameState, goldIn: bigint, goldOut: bigint, capacity: number | undefined,
+  reports: GameState['reports'],
 ): void {
   const previous = before.ledger;
   const next = after.ledger;
@@ -556,26 +617,47 @@ function checkLedgerTransition(
   // Every sequence allocated in this transaction must be accounted for. An
   // unverifiable span can never be explained as legal trimming.
   check(afterNext - beforeNext <= MAX_SEQUENCE_SCAN, 'ledger sequence range');
-  // Tanks and the offline session are the only non-gold consumers of nextObjectSeq.
-  const nonGold = new Set<bigint>();
-  const account = (id: string, kind: string): void => {
-    const kindPrefix = `${after.saveEpoch}:${kind}:`;
-    if (!id.startsWith(kindPrefix)) return;
-    const value = id.slice(kindPrefix.length);
-    if (!/^[1-9][0-9]*$/.test(value)) return;
-    const seq = BigInt(value);
-    if (seq >= beforeNext && seq < afterNext) nonGold.add(seq);
+  // Tanks and the offline session are the only non-gold consumers of
+  // nextObjectSeq. Each newly observed object must be identifiable inside the
+  // allocated span; anything unattributable is rejected instead of being
+  // silently folded into trimmed gold (BE-009-R6).
+  const claimed = new Map<bigint, 'tank' | 'offline'>();
+  const claim = (seq: bigint, kind: 'tank' | 'offline', path: string): void => {
+    check(seq >= beforeNext && seq < afterNext, path);
+    check(!claimed.has(seq), 'new object allocation conflict');
+    claimed.set(seq, kind);
   };
-  for (const tankId of Object.keys(after.tanks)) {
-    if (own(before.tanks, tankId) === undefined) account(tankId, 'tank');
+  for (const id of Object.keys(before.tanks)) {
+    check(own(after.tanks, id) !== undefined, 'tank identity continuity');
   }
-  if (after.offline !== undefined && before.offline?.id !== after.offline.id) {
-    account(after.offline.id, 'offline');
+  for (const [id, tank] of Object.entries(before.tanks)) {
+    const current = own(after.tanks, id)!;
+    check(current.id === id && current.slot === tank.slot, 'tank identity continuity');
+  }
+  for (const [id, tank] of Object.entries(after.tanks)) {
+    if (own(before.tanks, id) !== undefined) continue;
+    check(tank.id === id, 'new tank identity');
+    const seq = allocationSequenceOf(id, `${after.saveEpoch}:tank:`);
+    check(seq !== null, 'new tank identity');
+    claim(seq!, 'tank', 'new tank allocation range');
+  }
+  if (before.offline !== undefined && after.offline !== undefined) {
+    check(before.offline.id === after.offline.id, 'offline identity continuity');
+  } else if (before.offline === undefined && after.offline !== undefined) {
+    const seq = allocationSequenceOf(after.offline.id, `${after.saveEpoch}:offline:`);
+    check(seq !== null, 'new offline identity');
+    claim(seq!, 'offline', 'new offline allocation range');
+  }
+  // A report is derived from the session it closes; it never allocates.
+  for (const [id, report] of Object.entries(reports)) {
+    if (own(before.reports, id) !== undefined) continue;
+    check(before.offline !== undefined && report.sessionId === before.offline.id, 'report session allocation');
   }
   const allocated: bigint[] = [];
   for (let seq = beforeNext; seq < afterNext; seq += 1n) {
-    if (!nonGold.has(seq)) allocated.push(seq);
+    if (!claimed.has(seq)) allocated.push(seq);
   }
+  for (const seq of visibleSeqs) check(!claimed.has(seq), 'new ledger entry sequence');
   check(allocated.length >= visibleSeqs.length, 'new ledger entry sequence');
   const expected = allocated.slice(allocated.length - visibleSeqs.length);
   check(expected.length === visibleSeqs.length && expected.every((seq, index) => seq === visibleSeqs[index]),
@@ -606,10 +688,12 @@ function checkLedgerTransition(
  * immutable. A candidate may only drop an archive that the resulting state no
  * longer references and that carries no permanent fact (D02/FR-002).
  */
-function checkArchiveTransition(before: GameState, after: GameState): void {
+function checkArchiveTransition(
+  before: GameState, after: GameState, reports: GameState['reports'],
+): void {
   const anyDropped = Object.keys(before.archives).some(id => own(after.archives, id) === undefined);
   // Every removed archive shares one reference snapshot (BE009-R2-F08).
-  const references = anyDropped ? archiveReferences(after) : null;
+  const references = anyDropped ? archiveReferences(after, reports) : null;
   for (const [id, archive] of Object.entries(before.archives)) {
     const next = own(after.archives, id);
     if (next === undefined) {
