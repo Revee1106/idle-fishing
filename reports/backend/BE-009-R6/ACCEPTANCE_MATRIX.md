@@ -89,4 +89,4 @@
 - `evidence/verify-be009.log`、`verify-be009-official.log`：246/246 + 消费者
 - `evidence/r4-nine.log`、`r2-r3-boundaries.log`、`original-19.log`、`real-and-business.log`
 - `evidence/verify.log`、`verify-be001.log` … `verify-be008.log`、`curve-consistency-6.log`
-- `evidence/environment.txt`、`git-*.log`（见 TEST_REPORT）
+- `evidence/environment.txt`、`git-start.txt`、`git-scope.txt`、`remote-head.txt`
