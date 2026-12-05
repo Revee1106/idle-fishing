@@ -1,0 +1,68 @@
+﻿
+> idle-fishing-client@0.0.0-spike typecheck
+> node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json
+
+assets/scripts/app/BusinessRuntimeBridge.ts(26,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/app/BusinessRuntimeBridge.ts(33,8): error TS2307: Cannot find module '../runtime-dist/game-application/dist/cocos/index.mjs' or its corresponding type declarations.
+assets/scripts/app/BusinessRuntimeBridge.ts(37,8): error TS2307: Cannot find module '../runtime-dist/game-core/dist/cocos/engine/index.mjs' or its corresponding type declarations.
+assets/scripts/app/BusinessRuntimeBridge.ts(42,8): error TS2307: Cannot find module '../runtime-dist/game-config/dist/cocos/index.mjs' or its corresponding type declarations.
+assets/scripts/app/ErrorMessages.ts(21,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/app/FormalAppController.ts(61,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/app/FormalAppEntry.ts(10,37): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/app/ProductionRuntimeAssembly.ts(20,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/bootstrap/BootEntry.ts(21,74): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/bootstrap/BootEntry.ts(22,73): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+assets/scripts/bootstrap/BootEntry.ts(188,80): error TS2339: Property 'isValid' does not exist on type 'BootEntry'.
+assets/scripts/bootstrap/BootEntry.ts(471,10): error TS2339: Property 'node' does not exist on type 'BootEntry'.
+assets/scripts/bootstrap/BootEntry.ts(474,35): error TS2339: Property 'node' does not exist on type 'BootEntry'.
+assets/scripts/bootstrap/BootEntry.ts(767,12): error TS2339: Property 'node' does not exist on type 'BootEntry'.
+assets/scripts/bootstrap/BootEntry.ts(1002,10): error TS2339: Property 'schedule' does not exist on type 'BootEntry'.
+assets/scripts/bootstrap/FormalGameBootEntry.ts(13,63): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/bootstrap/FormalGameBootEntry.ts(52,37): error TS2339: Property 'isValid' does not exist on type 'FormalGameBootEntry'.
+assets/scripts/bootstrap/FormalGameBootEntry.ts(78,10): error TS2339: Property 'node' does not exist on type 'FormalGameBootEntry'.
+assets/scripts/platform/BrowserFilePort.ts(24,28): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+assets/scripts/platform/PlatformVerificationSuite.ts(14,8): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+assets/scripts/platform/SingleWriterSaveCoordinator.ts(63,8): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+assets/scripts/shared/SharedCoreBridge.ts(29,8): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+assets/scripts/shared/SharedCoreBridge.ts(30,84): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+assets/scripts/testing/DevConfigFixture.ts(17,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/testing/DevRuntimePorts.ts(34,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/testing/Fe002DevBootEntry.ts(14,63): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/testing/Fe002DevBootEntry.ts(15,30): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/testing/Fe002DevBootEntry.ts(59,37): error TS2339: Property 'isValid' does not exist on type 'Fe002DevBootEntry'.
+assets/scripts/testing/Fe002DevBootEntry.ts(80,10): error TS2339: Property 'node' does not exist on type 'Fe002DevBootEntry'.
+assets/scripts/testing/Fe002DevBootEntry.ts(83,37): error TS2339: Property 'isValid' does not exist on type 'Fe002DevBootEntry'.
+assets/scripts/testing/MockApplicationApi.ts(41,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/testing/MockApplicationApi.ts(271,72): error TS2698: Spread types may only be created from object types.
+assets/scripts/ui/CodeFirstFactory.ts(26,8): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/ConfirmDialog.ts(10,49): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/FormalShellView.ts(27,8): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/FormalShellView.ts(28,66): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/GameTheme.ts(7,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/MainGameShellView.ts(22,8): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/OverviewPage.ts(8,49): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/PageRouter.ts(5,27): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/AdsPanel.ts(10,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/AdsPanel.ts(11,31): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/AquariumPanel.ts(7,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/CollectionPanel.ts(11,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/CollectionPanel.ts(12,25): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/FishingMainPanel.ts(12,42): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/GearAndRegionPanel.ts(9,29): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/GearAndRegionPanel.ts(10,32): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/PanelTypes.ts(4,44): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/PoliciesPanel.ts(7,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/PoliciesPanel.ts(8,41): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/SaveAndReportsPanel.ts(14,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/SaveAndReportsPanel.ts(15,25): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/SaveAndReportsPanel.ts(316,63): error TS2339: Property 'granted' does not exist on type 'unknown'.
+assets/scripts/ui/panels/SaveAndReportsPanel.ts(316,80): error TS2339: Property 'overflow' does not exist on type 'unknown'.
+assets/scripts/ui/panels/ShopPanel.ts(9,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/ShopPanel.ts(10,32): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/StatsPanel.ts(9,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/StatsPanel.ts(10,34): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/panels/WarehousePanel.ts(11,23): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/panels/WarehousePanel.ts(12,52): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+assets/scripts/ui/PlatformPage.ts(5,82): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/ui/ResponsiveCanvas.ts(5,53): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+EXIT=2

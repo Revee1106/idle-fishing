@@ -1,0 +1,12 @@
+﻿
+> idle-fishing-client@0.0.0-spike typecheck
+> node scripts/prepare-cc-declarations.mjs && node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json
+
+[FE-002 Typecheck Prep] Preparing BE-008 workspace declarations and runtime-dist...
+[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\fe-r2-cold\apps\game-client\build\fe002-runtime-provenance.json
+[FE-002 Typecheck Prep] Generating real Cocos 3.8.8 declarations via C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe...
+[FE-002 Typecheck Prep] Real Cocos declarations ready at E:\fe-r2-cold\apps\game-client\temp\declarations
+[FE-002 Typecheck Prep] PASS (E:\fe-r2-cold\apps\game-client\temp\declarations)
+EXIT=0

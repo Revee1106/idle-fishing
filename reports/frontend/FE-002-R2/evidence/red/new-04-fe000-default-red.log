@@ -1,0 +1,16 @@
+﻿node : file:///E:/idle-fishing-frontend/tests/frontend/fe-000/verify-web-build.mjs:192
+At line:3 char:1
++ node tests/frontend/fe-000/verify-web-build.mjs --out-dir=reports/fro ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///E:/idle...b-build.mjs:192:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  throw new Error(`Timed out waiting for ${label}`);
+        ^
+
+Error: Timed out waiting for BootEntry ready
+    at waitUntil (file:///E:/idle-fishing-frontend/tests/frontend/fe-000/verify-web-build.mjs:192:9)
+    at async file:///E:/idle-fishing-frontend/tests/frontend/fe-000/verify-web-build.mjs:391:3
+
+Node.js v24.20.0
+EXIT=1

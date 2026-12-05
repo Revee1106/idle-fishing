@@ -1,0 +1,12 @@
+﻿[FE-001 Web E2E] Assertions: 0/0 PASS
+node : [FE-001 Web E2E] FAILURES:
+At line:6 char:1
++ node tests/frontend/fe-001/verify-fe001-web.mjs --out-dir=reports/fro ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([FE-001 Web E2E] FAILURES::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+UNCAUGHT_RUNNER_ERROR: Error: Timed out waiting for BootEntry ready
+    at waitUntil (file:///E:/idle-fishing-frontend/tests/frontend/fe-001/verify-fe001-web.mjs:164:9)
+    at async file:///E:/idle-fishing-frontend/tests/frontend/fe-001/verify-fe001-web.mjs:224:3
+EXIT=1

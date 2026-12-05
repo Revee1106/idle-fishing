@@ -1,0 +1,23 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\fe-r2-clean\apps\game-client\build\fe002-runtime-provenance.json
+node : file:///E:/fe-r2-clean/apps/game-client/scripts/build-cocos.mjs:258
+At line:17 char:1
++ node apps/game-client/scripts/build-cocos.mjs web-mobile 2>&1 | Out-F ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///E:/fe-r...d-cocos.mjs:258:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+      throw new Error(`Missing allowlisted asset for target=${targetName}: ${src}`);
+            ^
+
+Error: Missing allowlisted asset for target=web-mobile: E:\fe-r2-clean\apps\game-client\assets\scripts\runtime-dist.met
+a
+    at stageIsolatedProject (file:///E:/fe-r2-clean/apps/game-client/scripts/build-cocos.mjs:258:13)
+    at file:///E:/fe-r2-clean/apps/game-client/scripts/build-cocos.mjs:286:42
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.20.0
+EXIT=1

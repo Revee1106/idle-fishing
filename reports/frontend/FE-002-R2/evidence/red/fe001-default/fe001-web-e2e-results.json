@@ -1,0 +1,16 @@
+{
+  "host": {
+    "chromeExe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "url": "http://127.0.0.1:14674/",
+    "portrait": "390x844",
+    "landscape": "844x390"
+  },
+  "consoleErrors": [],
+  "uncaughtExceptions": [],
+  "screenshots": [],
+  "checks": {},
+  "assertions": [],
+  "failures": [
+    "UNCAUGHT_RUNNER_ERROR: Error: Timed out waiting for BootEntry ready\n    at waitUntil (file:///E:/idle-fishing-frontend/tests/frontend/fe-001/verify-fe001-web.mjs:164:9)\n    at async file:///E:/idle-fishing-frontend/tests/frontend/fe-001/verify-fe001-web.mjs:224:3"
+  ]
+}
