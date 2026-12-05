@@ -93,6 +93,14 @@ export interface OfflineOverflowRow {
   readonly adClaimed: boolean;
 }
 
+export interface PendingRetryCommandContext {
+  readonly seq: Nat;
+  readonly expectedRevision: Nat;
+  readonly commandType: Command['type'];
+  readonly envelope: CommandEnvelope;
+  readonly retryHandle: CommandRetryHandle;
+}
+
 export interface LastCommandFeedback {
   readonly seq: Nat;
   readonly expectedRevision: Nat;
@@ -180,6 +188,7 @@ export interface ShellViewState {
   readonly lastUpdateReasons: readonly ApplicationUpdateReason[];
   readonly lastError: { readonly code: ErrorCode | 'APP_UNBOUND'; readonly detail?: string; readonly retryable: boolean } | null;
   readonly lastCommand: LastCommandFeedback | null;
+  readonly pendingRetryCommand: PendingRetryCommandContext | null;
   readonly lastRecovery: LastRecoveryFeedback | null;
   readonly lastNewGame: LastNewGameFeedback | null;
   readonly initInFlight: boolean;
@@ -558,6 +567,7 @@ export class FormalAppController {
             }
           : null,
       lastCommand: null,
+      pendingRetryCommand: null,
       lastRecovery: null,
       lastNewGame: null,
       initInFlight: false,
@@ -681,20 +691,58 @@ export class FormalAppController {
       this.activeRetryRecords.delete(record);
       return;
     }
-    record.pendingUncertain = this.isUncertainCommandOutcome(res, snap);
-    if (res.ok === true || record.pendingUncertain) {
-      this.activeRetryRecords.clear();
-      this.activeRetryRecords.add(record);
-      return;
+
+    const uncertain = this.isUncertainCommandOutcome(res, snap);
+    const isTransientBlock = res.ok === false && (res.error.code === 'BUSY' || res.error.code === 'NOT_RUNNING');
+    if (uncertain) {
+      record.pendingUncertain = true;
+    } else if (record.pendingUncertain && !isTransientBlock) {
+      // Only a definitive non-transient outcome on this same record resolves its own pending uncertain state.
+      record.pendingUncertain = false;
     }
-    // Retain at most any unresolved SAVE_UNCERTAIN record plus the latest command record.
+
+    const recordSeq = BigInt(record.envelopeSnapshot.seq);
+    const readyNextSeq =
+      res.ok === true && snap.ok && snap.persistence.status === 'READY' ? BigInt(snap.meta.nextSeq) : null;
+
+    // Preserve unresolved pendingUncertain records across historical replays, failures, and stale retries.
     for (const existing of Array.from(this.activeRetryRecords)) {
       if (existing === record) continue;
       if (!existing.pendingUncertain) {
         this.activeRetryRecords.delete(existing);
+        continue;
+      }
+      const existingSeq = BigInt(existing.envelopeSnapshot.seq);
+      const supersededByNewerCommit =
+        readyNextSeq !== null && recordSeq >= existingSeq && readyNextSeq > existingSeq;
+      if (supersededByNewerCommit) {
+        existing.pendingUncertain = false;
+        this.activeRetryRecords.delete(existing);
       }
     }
+
     this.activeRetryRecords.add(record);
+  }
+
+  private getActivePendingRetryRecord(): InternalRetryRecord | null {
+    for (const rec of this.activeRetryRecords) {
+      if (rec.pendingUncertain && !rec.revoked && !rec.session.revoked && rec.session === this.currentRetrySession) {
+        return rec;
+      }
+    }
+    return null;
+  }
+
+  private buildPendingRetryCommandView(): PendingRetryCommandContext | null {
+    const pending = this.getActivePendingRetryRecord();
+    if (!pending) return null;
+    return {
+      seq: pending.envelopeSnapshot.seq,
+      expectedRevision: pending.envelopeSnapshot.expectedRevision,
+      commandType: pending.envelopeSnapshot.command.type,
+      envelope: pending.envelopeSnapshot,
+      retryHandle: pending.handle,
+    };
   }
 
   getRetainedRetryRecordCount(): number {
@@ -1060,6 +1108,25 @@ export class FormalAppController {
    */
   async retryCommand(handle: CommandRetryHandle): Promise<Result<CommandReply>> {
     return this.dispatchCommandWithEnvelope(handle);
+  }
+
+  /**
+   * Retries the controller-retained pending SAVE_UNCERTAIN command context without requiring
+   * callers to retain an external handle reference across intermediate historical operations.
+   */
+  async retryPendingCommand(): Promise<Result<CommandReply>> {
+    const pending = this.getActivePendingRetryRecord();
+    if (!pending) {
+      return {
+        ok: false,
+        error: {
+          code: 'INVALID_ARGUMENT',
+          detail: 'NO_PENDING_RETRY_COMMAND',
+          retryable: false,
+        },
+      };
+    }
+    return this.dispatchCommandWithEnvelope(pending.handle);
   }
 
   /**
@@ -2037,6 +2104,7 @@ export class FormalAppController {
       activeReconfirmationPrompt: null,
       activeDeleteChallenge: null,
       lastCommand: null,
+      pendingRetryCommand: null,
       initInFlight: false,
       commandInFlight: false,
       startNewGameInFlight: false,
@@ -2210,6 +2278,7 @@ export class FormalAppController {
         retryable: true,
       },
       lastCommand: overrides.lastCommand === undefined ? this.state.lastCommand : overrides.lastCommand,
+      pendingRetryCommand: this.buildPendingRetryCommandView(),
       lastRecovery: nextLastRecovery,
       lastNewGame: overrides.lastNewGame === undefined ? this.state.lastNewGame : overrides.lastNewGame,
       initInFlight: this.isInitInFlight(),
@@ -2408,6 +2477,7 @@ export class FormalAppController {
           : identityChanged
             ? null
             : this.state.lastCommand,
+      pendingRetryCommand: this.buildPendingRetryCommandView(),
       lastRecovery: nextLastRecovery,
       lastNewGame: overrides.lastNewGame === undefined ? this.state.lastNewGame : overrides.lastNewGame,
       initInFlight: this.isInitInFlight(),

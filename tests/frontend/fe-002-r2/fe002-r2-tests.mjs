@@ -160,9 +160,10 @@ test('NEW-03-03: SAVE_UNCERTAIN record remains retained across recoverStandard, 
 
 test('NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbidden markers', () => {
   const webBuild = path.join(repoRoot, 'apps/game-client/build/web-mobile');
-  if (!fs.existsSync(webBuild)) {
-    return;
-  }
+  assert.ok(
+    fs.existsSync(webBuild),
+    `Precondition missing for NEW-06-01: run build-cocos.mjs web-mobile first (${webBuild})`
+  );
   const auditScript = path.join(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
   for (const marker of ['DevRuntimePorts', 'PlatformVerificationSuite', 'FormalShellView', 'SharedCoreBridge']) {
     const tmpRoot = path.join(__dirname, `.tmp-audit-${marker}`);
@@ -202,9 +203,10 @@ test('NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbid
 
 test('NEW-06-02: Archived 1d7e7e8 candidate negative audit still fails isolation checks', () => {
   const oldCandRoot = 'E:\\idle-fishing-review-output\\FE-002-R1\\candidate\\apps\\game-client\\build';
-  if (!fs.existsSync(path.join(oldCandRoot, 'web-mobile')) || !fs.existsSync(path.join(oldCandRoot, 'wechatgame'))) {
-    return;
-  }
+  assert.ok(
+    fs.existsSync(path.join(oldCandRoot, 'web-mobile')) && fs.existsSync(path.join(oldCandRoot, 'wechatgame')),
+    `Precondition missing for NEW-06-02: archived candidate builds not found under ${oldCandRoot}`
+  );
   const tmpOut = path.join(__dirname, '.tmp-old-cand-audit.json');
   const auditScript = path.join(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
   try {
