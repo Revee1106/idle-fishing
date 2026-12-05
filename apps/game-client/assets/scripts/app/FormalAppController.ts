@@ -433,6 +433,26 @@ function sameReadyIdentity(a: PersistenceView, b: PersistenceView): boolean {
   return a.identity.generation === b.identity.generation && a.identity.epoch === b.identity.epoch;
 }
 
+function sameRetryCommandScope(a: InternalRetryRecord, b: InternalRetryRecord): boolean {
+  return (
+    a.controller === b.controller &&
+    a.app === b.app &&
+    a.session === b.session &&
+    !a.revoked &&
+    !b.revoked &&
+    !a.session.revoked &&
+    !b.session.revoked &&
+    a.generation === b.generation &&
+    a.epoch === b.epoch &&
+    a.storageDomain === b.storageDomain &&
+    a.envelopeSnapshot.seq === b.envelopeSnapshot.seq
+  );
+}
+
+function sameLogicalRetryCommand(a: InternalRetryRecord, b: InternalRetryRecord): boolean {
+  return sameRetryCommandScope(a, b) && a.canonicalSnapshotJson === b.canonicalSnapshotJson;
+}
+
 interface RetrySessionToken {
   revoked: boolean;
 }
@@ -705,7 +725,9 @@ export class FormalAppController {
     const readyNextSeq =
       res.ok === true && snap.ok && snap.persistence.status === 'READY' ? BigInt(snap.meta.nextSeq) : null;
 
-    // Preserve unresolved pendingUncertain records across historical replays, failures, and stale retries.
+    let canonicalPendingReuse: InternalRetryRecord | null = null;
+    // Preserve unresolved pendingUncertain records across historical replays, failures, and stale retries,
+    // while keeping same-seq pending contexts strictly bounded without merging distinct commands.
     for (const existing of Array.from(this.activeRetryRecords)) {
       if (existing === record) continue;
       if (!existing.pendingUncertain) {
@@ -718,7 +740,30 @@ export class FormalAppController {
       if (supersededByNewerCommit) {
         existing.pendingUncertain = false;
         this.activeRetryRecords.delete(existing);
+        continue;
       }
+      if (record.pendingUncertain && sameRetryCommandScope(existing, record)) {
+        if (sameLogicalRetryCommand(existing, record)) {
+          // Equivalent logical command repeated under SAVE_UNCERTAIN: retain the single canonical record
+          // with its original immutable envelope and alias the new handle/envelope keys to it.
+          canonicalPendingReuse = existing;
+        } else {
+          // Distinct canonical command at the same seq entered SAVE_UNCERTAIN: never merge distinct envelopes
+          // and never grow unbounded; authoritatively revoke the older pending context.
+          existing.pendingUncertain = false;
+          existing.revoked = true;
+          this.activeRetryRecords.delete(existing);
+        }
+      }
+    }
+
+    if (canonicalPendingReuse !== null) {
+      record.pendingUncertain = false;
+      record.revoked = true;
+      this.activeRetryRecords.delete(record);
+      this.retryContexts.set(record.handle, canonicalPendingReuse);
+      this.retryContexts.set(record.envelopeSnapshot, canonicalPendingReuse);
+      return;
     }
 
     this.activeRetryRecords.add(record);
@@ -1012,7 +1057,6 @@ export class FormalAppController {
     };
     this.retryContexts.set(retryHandle, retryRecord);
     this.retryContexts.set(envelope, retryRecord);
-    this.activeRetryRecords.add(retryRecord);
 
     // Zero synchronous notifications between final live verification above and app.dispatch below.
     let res: Result<CommandReply>;
@@ -1035,10 +1079,12 @@ export class FormalAppController {
     }
 
     if (this.destroyed) {
+      retryRecord.revoked = true;
       this.releaseOperation(opToken);
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
     }
     if (!this.isOperationOwner(opToken)) {
+      retryRecord.revoked = true;
       this.releaseOperation(opToken);
       return res;
     }

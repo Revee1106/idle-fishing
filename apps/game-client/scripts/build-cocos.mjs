@@ -318,10 +318,6 @@ if (!outRel || outRel.startsWith('..') || path.isAbsolute(outRel)) {
   console.error(`[FE-002 Build] FAIL: Output path escapes build root: ${outDir}`);
   process.exit(2);
 }
-if (!fs.existsSync(configPath)) {
-  console.error(`[FE-002 Build] FAIL: Missing Cocos build config: ${configPath}`);
-  process.exit(2);
-}
 const stagingDir = path.join(clientRoot, '.build-staging', target);
 
 let stagedAssetCount = 0;
@@ -354,11 +350,15 @@ function buildExitError(message, exitCode) {
   return err;
 }
 
-// Invalidate ONLY this validated target's previous output BEFORE sync, toolchain, staging, or build checks
+// Invalidate ONLY this validated target's previous output BEFORE config, sync, toolchain, staging, or build checks
 // so any failure cannot leave stale artifacts acceptable to standalone verification scripts.
 fs.rmSync(outDir, { recursive: true, force: true });
 
 try {
+  if (!fs.existsSync(configPath)) {
+    throw buildExitError(`[FE-002 Build] FAIL: Missing Cocos build config: ${configPath}`, 2);
+  }
+
   // Ensure formal BE-008 dist/cocos runtime artifacts are synced & audited before Cocos build
   const syncScript = path.join(__dirname, 'sync-be008-runtime.mjs');
   if (!fs.existsSync(syncScript)) {
