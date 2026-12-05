@@ -1,0 +1,54 @@
+{
+  "writer": "E:/idle-fishing-review-be009-r4-r1 @ 7dbb21b13ec333242cce7400554e3ebe568b568b",
+  "configVersion": {
+    "schemaVersion": 1,
+    "configVersion": "cfg.v0.3.0",
+    "engineVersion": "engine.v0.3"
+  },
+  "revision": "13",
+  "gold": "9880",
+  "commandSeq": "12",
+  "nextObjectSeq": "13",
+  "ledger": [
+    [
+      "2e5b3241-2ce1-4f26-abf3-fb207fd9273c:gold:7",
+      1700000000000,
+      "-10",
+      "9930"
+    ],
+    [
+      "2e5b3241-2ce1-4f26-abf3-fb207fd9273c:gold:8",
+      1700000000000,
+      "-10",
+      "9920"
+    ],
+    [
+      "2e5b3241-2ce1-4f26-abf3-fb207fd9273c:gold:9",
+      1700000000000,
+      "-10",
+      "9910"
+    ]
+  ],
+  "hashes": [
+    [
+      "save_generation.json",
+      "b56b0e7f70fecc298d2022013ed30c688e81f749715f0d710a4db9454c18af0e"
+    ],
+    [
+      "save_history_meta.json",
+      "f25be92cb4496a75776b103929543221343feae7146e8370408768f903ee104a"
+    ],
+    [
+      "save_slot_0.json",
+      "53a3e967a2562ee4751351bc60c777fa6a54e469279242532139519ad2933fe6"
+    ],
+    [
+      "save_slot_1.json",
+      "e6226f0826a8c14d754752a2c8d46a3c3c29949786f9156d6c19e92427933363"
+    ],
+    [
+      "save_slot_2.json",
+      "59985c3a62a2640b67113411b9dcaacf33a0b1d074132fb0690cb7f42035150f"
+    ]
+  ]
+}

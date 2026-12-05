@@ -1,0 +1,17 @@
+✔ D04-R5-01: a same-millisecond order defect is rebuilt without dropping detail (98.7994ms)
+✔ D04-R5-02: an interior gap explains the junction break it created (53.1549ms)
+✔ D04-R5-03: the same interior-gap shape freezes when the tail balance is wrong (39.9434ms)
+✔ D04-R5-04: an interior zero-delta gap cannot excuse a wrong tail balance (64.9204ms)
+✔ D04-R5-05: no missing tail identifier means a wrong tail balance stays frozen (37.5831ms)
+✔ D04-R5-06: a genuine dropped tail (controlled) still upgrades and clears the fragment (54.9006ms)
+✔ D04-R5-07: a genuine tail plus a manually reversed stored order is not the R1 shape (31.5589ms)
+✔ D04-R5-08: creation order with reversed timestamps has no historical explanation (35.986ms)
+✔ D04-R5-09: a missing tail explains the balance but not an arbitrary rewrite of retained detail (33.9221ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 863.3251
