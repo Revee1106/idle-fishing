@@ -1,0 +1,209 @@
+{
+  "rows": [
+    {
+      "id": "same-seq-repeated-uncertainty-bounded",
+      "completed": false,
+      "error": "AssertionError [ERR_ASSERTION]: pending retry records grew unbounded: [{\"cycle\":0,\"retained\":1,\"pending\":1},{\"cycle\":1,\"retained\":2,\"pending\":2},{\"cycle\":2,\"retained\":3,\"pending\":3},{\"cycle\":3,\"retained\":4,\"pending\":4},{\"cycle\":4,\"retained\":5,\"pending\":5},{\"cycle\":5,\"retained\":6,\"pending\":6},{\"cycle\":6,\"retained\":7,\"pending\":7},{\"cycle\":7,\"retained\":8,\"pending\":8},{\"cycle\":8,\"retained\":9,\"pending\":9},{\"cycle\":9,\"retained\":10,\"pending\":10},{\"cycle\":10,\"retained\":11,\"pending\":11},{\"cycle\":11,\"retained\":12,\"pending\":12},{\"cycle\":12,\"retained\":13,\"pending\":13},{\"cycle\":13,\"retained\":14,\"pending\":14},{\"cycle\":14,\"retained\":15,\"pending\":15},{\"cycle\":15,\"retained\":16,\"pending\":16},{\"cycle\":16,\"retained\":17,\"pending\":17},{\"cycle\":17,\"retained\":18,\"pending\":18},{\"cycle\":18,\"retained\":19,\"pending\":19},{\"cycle\":19,\"retained\":20,\"pending\":20}]\n    at file:///C:/Users/catji/AppData/Local/Temp/fe002-r4-red/retry-boundaries-review.mjs:88:10\n    at async verify (file:///C:/Users/catji/AppData/Local/Temp/fe002-r4-red/retry-boundaries-review.mjs:24:5)\n    at async file:///C:/Users/catji/AppData/Local/Temp/fe002-r4-red/retry-boundaries-review.mjs:68:1",
+      "counts": [
+        {
+          "cycle": 0,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 1,
+          "retained": 2,
+          "pending": 2
+        },
+        {
+          "cycle": 2,
+          "retained": 3,
+          "pending": 3
+        },
+        {
+          "cycle": 3,
+          "retained": 4,
+          "pending": 4
+        },
+        {
+          "cycle": 4,
+          "retained": 5,
+          "pending": 5
+        },
+        {
+          "cycle": 5,
+          "retained": 6,
+          "pending": 6
+        },
+        {
+          "cycle": 6,
+          "retained": 7,
+          "pending": 7
+        },
+        {
+          "cycle": 7,
+          "retained": 8,
+          "pending": 8
+        },
+        {
+          "cycle": 8,
+          "retained": 9,
+          "pending": 9
+        },
+        {
+          "cycle": 9,
+          "retained": 10,
+          "pending": 10
+        },
+        {
+          "cycle": 10,
+          "retained": 11,
+          "pending": 11
+        },
+        {
+          "cycle": 11,
+          "retained": 12,
+          "pending": 12
+        },
+        {
+          "cycle": 12,
+          "retained": 13,
+          "pending": 13
+        },
+        {
+          "cycle": 13,
+          "retained": 14,
+          "pending": 14
+        },
+        {
+          "cycle": 14,
+          "retained": 15,
+          "pending": 15
+        },
+        {
+          "cycle": 15,
+          "retained": 16,
+          "pending": 16
+        },
+        {
+          "cycle": 16,
+          "retained": 17,
+          "pending": 17
+        },
+        {
+          "cycle": 17,
+          "retained": 18,
+          "pending": 18
+        },
+        {
+          "cycle": 18,
+          "retained": 19,
+          "pending": 19
+        },
+        {
+          "cycle": 19,
+          "retained": 20,
+          "pending": 20
+        }
+      ],
+      "maxRetained": 20,
+      "pendingView": {
+        "seq": "1",
+        "expectedRevision": "0",
+        "frozen": true
+      },
+      "afterResolveRetained": 1,
+      "afterResolvePending": null
+    },
+    {
+      "id": "busy-does-not-clear-pending",
+      "completed": true,
+      "pendingAfterBusy": {
+        "seq": "2",
+        "expectedRevision": "1",
+        "frozen": true
+      },
+      "recordsAfterBusy": [
+        {
+          "seq": "2",
+          "pending": true,
+          "revoked": false
+        }
+      ],
+      "notRunning": {
+        "ok": true,
+        "data": {
+          "changed": true,
+          "goldDelta": "-10",
+          "fishIds": [],
+          "objectIds": [
+            "bait.consumable"
+          ],
+          "notices": [],
+          "revision": "2"
+        }
+      }
+    },
+    {
+      "id": "stale-untrusted-does-not-clear-pending",
+      "completed": true,
+      "naked": "INVALID_ARGUMENT",
+      "clone": "INVALID_ARGUMENT",
+      "pending": {
+        "seq": "2",
+        "expectedRevision": "1",
+        "frozen": true
+      }
+    },
+    {
+      "id": "definitive-termination-releases",
+      "completed": true,
+      "retry": {
+        "ok": true,
+        "data": {
+          "changed": true,
+          "goldDelta": "-10",
+          "fishIds": [],
+          "objectIds": [
+            "bait.consumable"
+          ],
+          "notices": [],
+          "revision": "2"
+        }
+      },
+      "gold": "280",
+      "revision": "2",
+      "nextSeq": "3",
+      "pending": null,
+      "retained": 1
+    },
+    {
+      "id": "new-authoritative-commit-resolves-old-pending",
+      "completed": true,
+      "committed": {
+        "ok": true
+      },
+      "gold": "280",
+      "nextSeq": "3",
+      "pending": null,
+      "retained": [
+        {
+          "seq": "2",
+          "pending": false,
+          "revoked": false
+        }
+      ]
+    },
+    {
+      "id": "generation-and-destroy-invalidate",
+      "completed": true,
+      "pendingAfterNewGame": null,
+      "oldPending": "STALE_COMMAND",
+      "oldHistory": "STALE_COMMAND",
+      "dispatchDelta": 0,
+      "gold": "300",
+      "afterDestroy": "INVALID_ARGUMENT"
+    }
+  ],
+  "generatedAt": "2026-12-05T14:43:34.909Z"
+}

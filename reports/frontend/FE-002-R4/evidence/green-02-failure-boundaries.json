@@ -1,0 +1,115 @@
+{
+  "sameOutputSha256": "e195d583c022d499375f3edb21bc77fc032ccc1f8a5f858d4ac41ed87f98265e",
+  "scratch": "C:\\Users\\catji\\AppData\\Local\\Temp\\fe002-r3-review-faults-JHJzeg",
+  "observations": [
+    {
+      "name": "audit-absent",
+      "exit": 1,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "audit-failure",
+      "exit": 1,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "marker",
+      "exit": 1,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "missing-asset",
+      "exit": 1,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "raw-cocos-failure",
+      "exit": 9,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "sync-absent",
+      "exit": 1,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false,
+      "auditOfResidualOutput": 1
+    },
+    {
+      "name": "sync-fails",
+      "exit": 7,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false,
+      "auditOfResidualOutput": 1
+    },
+    {
+      "name": "cocos-tool-missing",
+      "exit": 3,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false,
+      "auditOfResidualOutput": 1
+    },
+    {
+      "name": "invalid-target",
+      "exit": 2,
+      "previousOutputExists": true,
+      "siblingIntact": true
+    },
+    {
+      "name": "declaration-tool-missing",
+      "exit": 1,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": false,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "declaration-cli-failure",
+      "exit": 9,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": false,
+      "stagedTypesAfter": false
+    },
+    {
+      "name": "config-missing",
+      "exit": 2,
+      "stageExists": false,
+      "previousOutputExists": false,
+      "publishedDeclarations": false,
+      "siblingIntact": true,
+      "stagedTypesAfter": false,
+      "auditOfResidualOutput": 1
+    }
+  ]
+}

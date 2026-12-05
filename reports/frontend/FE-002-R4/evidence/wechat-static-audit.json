@@ -1,0 +1,55 @@
+{
+  "schema": "fe002-wechat-static-audit-v1",
+  "auditedAtUtc": "2026-12-05T14:54:49.123Z",
+  "buildDir": "apps/game-client/build/wechatgame",
+  "status": "PASS",
+  "realDeviceVerificationStatus": "NOT_RUN (static build audit only; does NOT claim device PASS)",
+  "launchScene": "db://assets/scenes/MainGame.scene",
+  "fileCount": 37,
+  "totalBytes": 2452880,
+  "totalKB": 2395.39,
+  "bundleIdentitySha256": "c4537885055f223063f1be06270e10ac1efef8117f0dde313684720981a43c59",
+  "checks": [
+    {
+      "name": "wechat_build_dir_exists",
+      "status": "PASS",
+      "detail": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\wechatgame"
+    },
+    {
+      "name": "formal_launch_scene_is_main_game",
+      "status": "PASS",
+      "detail": "launchScene=db://assets/scenes/MainGame.scene"
+    },
+    {
+      "name": "dev_and_s0_scenes_excluded_from_settings",
+      "status": "PASS",
+      "detail": "settings scenes verified clean"
+    },
+    {
+      "name": "game_js_exists",
+      "status": "PASS",
+      "detail": "game.js"
+    },
+    {
+      "name": "game_json_exists",
+      "status": "PASS",
+      "detail": "game.json"
+    },
+    {
+      "name": "project_config_json_exists",
+      "status": "PASS",
+      "detail": "project.config.json"
+    },
+    {
+      "name": "main_bundle_has_formal_engine_and_entry",
+      "status": "PASS",
+      "detail": "hasFormalEntrySymbol=true"
+    },
+    {
+      "name": "main_bundle_zero_node_builtins",
+      "status": "PASS",
+      "detail": "hits=[]"
+    }
+  ],
+  "errors": []
+}
