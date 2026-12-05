@@ -424,15 +424,21 @@ function sameReadyIdentity(a: PersistenceView, b: PersistenceView): boolean {
   return a.identity.generation === b.identity.generation && a.identity.epoch === b.identity.epoch;
 }
 
+interface RetrySessionToken {
+  revoked: boolean;
+}
+
 interface InternalRetryRecord {
   readonly controller: FormalAppController;
   readonly app: ApplicationApi;
+  readonly session: RetrySessionToken;
   readonly generation: Nat;
   readonly epoch: Id;
   readonly storageDomain: Id | null;
   readonly envelopeSnapshot: CommandEnvelope;
   readonly canonicalSnapshotJson: string;
   readonly handle: CommandRetryHandle;
+  pendingUncertain: boolean;
   revoked: boolean;
 }
 
@@ -481,6 +487,7 @@ export class FormalAppController {
   private readonly viewListeners = new Set<(state: ShellViewState) => void>();
   private readonly retryContexts = new WeakMap<object, InternalRetryRecord>();
   private readonly activeRetryRecords = new Set<InternalRetryRecord>();
+  private currentRetrySession: RetrySessionToken = { revoked: false };
   private appUnsubscribe: UnsubscribeFn | null = null;
   private nextOpToken = 0;
   private activeOp: ActiveOperationOwner | null = null;
@@ -650,10 +657,48 @@ export class FormalAppController {
   }
 
   private revokeAllRetryContexts(): void {
+    this.currentRetrySession.revoked = true;
+    this.currentRetrySession = { revoked: false };
     for (const rec of this.activeRetryRecords) {
       rec.revoked = true;
     }
     this.activeRetryRecords.clear();
+  }
+
+  private isUncertainCommandOutcome(res: Result<CommandReply>, snap: LiveCoreSnapshot): boolean {
+    if (res.ok === true) return false;
+    if (res.error.code === 'SAVE_UNCERTAIN') return true;
+    if (res.error.detail?.startsWith('DISPATCH_EXCEPTION:')) return true;
+    return snap.ok && snap.persistence.status === 'FROZEN';
+  }
+
+  private retainAndPruneRetryRecord(
+    record: InternalRetryRecord,
+    snap: LiveCoreSnapshot,
+    res: Result<CommandReply>
+  ): void {
+    if (record.revoked || record.session.revoked || record.session !== this.currentRetrySession) {
+      this.activeRetryRecords.delete(record);
+      return;
+    }
+    record.pendingUncertain = this.isUncertainCommandOutcome(res, snap);
+    if (res.ok === true || record.pendingUncertain) {
+      this.activeRetryRecords.clear();
+      this.activeRetryRecords.add(record);
+      return;
+    }
+    // Retain at most any unresolved SAVE_UNCERTAIN record plus the latest command record.
+    for (const existing of Array.from(this.activeRetryRecords)) {
+      if (existing === record) continue;
+      if (!existing.pendingUncertain) {
+        this.activeRetryRecords.delete(existing);
+      }
+    }
+    this.activeRetryRecords.add(record);
+  }
+
+  getRetainedRetryRecordCount(): number {
+    return this.activeRetryRecords.size;
   }
 
   private publishOperationStarted(kind: OperationKind): void {
@@ -907,12 +952,14 @@ export class FormalAppController {
     const retryRecord: InternalRetryRecord = {
       controller: this,
       app: this.app,
+      session: this.currentRetrySession,
       generation: submittedIdentity.generation,
       epoch: submittedIdentity.epoch,
       storageDomain: this.boundStorageDomain,
       envelopeSnapshot: envelope,
       canonicalSnapshotJson: canonicalJson(envelope),
       handle: retryHandle,
+      pendingUncertain: false,
       revoked: false,
     };
     this.retryContexts.set(retryHandle, retryRecord);
@@ -970,6 +1017,7 @@ export class FormalAppController {
         this.revokeAllRetryContexts();
         return { lastCommand: null };
       }
+      this.retainAndPruneRetryRecord(retryRecord, snap, res);
       if (res.ok === true) {
         return {
           lastError: null,
@@ -1039,9 +1087,10 @@ export class FormalAppController {
 
     const record =
       typeof target === 'object' && target !== null ? this.retryContexts.get(target as object) : undefined;
-    if (!record || record.controller !== this || record.app !== this.app || record.revoked) {
-      const code: ErrorCode = record?.revoked ? 'STALE_COMMAND' : 'INVALID_ARGUMENT';
-      const detail = record?.revoked ? 'RETRY_CONTEXT_REVOKED' : 'UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT';
+    const isRevoked = Boolean(record && (record.revoked || record.session.revoked));
+    if (!record || record.controller !== this || record.app !== this.app || isRevoked) {
+      const code: ErrorCode = isRevoked ? 'STALE_COMMAND' : 'INVALID_ARGUMENT';
+      const detail = isRevoked ? 'RETRY_CONTEXT_REVOKED' : 'UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT';
       return { ok: false, error: { code, detail, retryable: false } };
     }
     if (target !== record.handle) {
@@ -1131,12 +1180,14 @@ export class FormalAppController {
       sameReadyIdentity(initialSnap.persistence, postSnap.persistence);
     const contextValid =
       !record.revoked &&
+      !record.session.revoked &&
       record.controller === this &&
       record.app === this.app &&
       postSnap.meta.runState === 'RUNNING' &&
       postIdentityOk;
     if (!contextValid) {
-      const isGenDrift = record.revoked || (postSnap.persistence.status === 'READY' && !postIdentityOk);
+      const isGenDrift =
+        record.revoked || record.session.revoked || (postSnap.persistence.status === 'READY' && !postIdentityOk);
       if (isGenDrift) {
         record.revoked = true;
         this.activeRetryRecords.delete(record);
@@ -1195,6 +1246,7 @@ export class FormalAppController {
         this.revokeAllRetryContexts();
         return { lastCommand: null };
       }
+      this.retainAndPruneRetryRecord(record, snap, res);
       if (res.ok === true) {
         return {
           lastError: null,
@@ -1984,6 +2036,7 @@ export class FormalAppController {
       canRequestDelete: false,
       activeReconfirmationPrompt: null,
       activeDeleteChallenge: null,
+      lastCommand: null,
       initInFlight: false,
       commandInFlight: false,
       startNewGameInFlight: false,

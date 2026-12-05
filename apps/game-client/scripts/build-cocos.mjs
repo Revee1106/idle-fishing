@@ -1,6 +1,6 @@
 /**
  * Reproducible Cocos Creator 3.8.8 CLI build runner with build-time project staging isolation.
- * Usage: node scripts/build-cocos.mjs <web-mobile|web-mobile-fe002-dev|web-mobile-s0|wechatgame>
+ * Usage: node scripts/build-cocos.mjs <web-mobile|web-mobile-fe002-dev|web-mobile-fe001-dev|web-mobile-s0|wechatgame>
  *
  * Isolation guarantee (FE-002-R1-01):
  * - Every target builds inside a clean, freshly staged Cocos project directory under
@@ -29,6 +29,10 @@ const CONFIG_MAP = {
     configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_fe002_dev.json'),
     outName: 'web-mobile-fe002-dev',
   },
+  'web-mobile-fe001-dev': {
+    configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_fe001_dev.json'),
+    outName: 'web-mobile-fe001-dev',
+  },
   'web-mobile-s0': {
     configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_s0.json'),
     outName: 'web-mobile-s0',
@@ -41,7 +45,7 @@ const CONFIG_MAP = {
 
 if (!CONFIG_MAP[target]) {
   console.error(
-    `Unsupported target "${target}". Expected: web-mobile | web-mobile-fe002-dev | web-mobile-s0 | wechatgame`
+    `Unsupported target "${target}". Expected: web-mobile | web-mobile-fe002-dev | web-mobile-fe001-dev | web-mobile-s0 | wechatgame`
   );
   process.exit(2);
 }
@@ -158,6 +162,48 @@ const TARGET_ASSET_ALLOWLISTS = {
     'scripts/ui/ResponsiveCanvas.ts',
     'scripts/ui/ResponsiveCanvas.ts.meta',
   ],
+  'web-mobile-fe001-dev': [
+    'resources.meta',
+    'resources',
+    'scenes.meta',
+    'scenes/Boot.scene',
+    'scenes/Boot.scene.meta',
+    'subpackages.meta',
+    'subpackages/spike-pack.meta',
+    'subpackages/spike-pack',
+    'scripts.meta',
+    'scripts/app.meta',
+    'scripts/app',
+    'scripts/bootstrap.meta',
+    'scripts/bootstrap/BootEntry.ts',
+    'scripts/bootstrap/BootEntry.ts.meta',
+    'scripts/platform.meta',
+    'scripts/platform',
+    'scripts/runtime-dist.meta',
+    'scripts/runtime-dist',
+    'scripts/shared.meta',
+    'scripts/shared',
+    'scripts/testing.meta',
+    'scripts/testing/MockApplicationApi.ts',
+    'scripts/testing/MockApplicationApi.ts.meta',
+    'scripts/ui.meta',
+    'scripts/ui/CodeFirstFactory.ts',
+    'scripts/ui/CodeFirstFactory.ts.meta',
+    'scripts/ui/ConfirmDialog.ts',
+    'scripts/ui/ConfirmDialog.ts.meta',
+    'scripts/ui/FormalShellView.ts',
+    'scripts/ui/FormalShellView.ts.meta',
+    'scripts/ui/GameTheme.ts',
+    'scripts/ui/GameTheme.ts.meta',
+    'scripts/ui/OverviewPage.ts',
+    'scripts/ui/OverviewPage.ts.meta',
+    'scripts/ui/PageRouter.ts',
+    'scripts/ui/PageRouter.ts.meta',
+    'scripts/ui/PlatformPage.ts',
+    'scripts/ui/PlatformPage.ts.meta',
+    'scripts/ui/ResponsiveCanvas.ts',
+    'scripts/ui/ResponsiveCanvas.ts.meta',
+  ],
 };
 
 const FORBIDDEN_STAGED_FORMAL_PATTERNS = [
@@ -188,12 +234,14 @@ const FORBIDDEN_STAGED_FORMAL_PATTERNS = [
 
 // Ensure formal BE-008 dist/cocos runtime artifacts are synced & audited before Cocos build
 const syncScript = path.join(__dirname, 'sync-be008-runtime.mjs');
-if (fs.existsSync(syncScript)) {
-  const syncRes = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
-  if (syncRes.status !== 0) {
-    console.error(`[FE-002 Build] BE-008 runtime artifact sync failed with exit code ${syncRes.status}`);
-    process.exit(syncRes.status || 1);
-  }
+if (!fs.existsSync(syncScript)) {
+  console.error(`[FE-002 Build] FAIL: Missing BE-008 sync script: ${syncScript}`);
+  process.exit(1);
+}
+const syncRes = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
+if (syncRes.status !== 0) {
+  console.error(`[FE-002 Build] BE-008 runtime artifact sync failed with exit code ${syncRes.status}`);
+  process.exit(syncRes.status || 1);
 }
 
 const cocosExe =
@@ -229,8 +277,7 @@ function listFilesRel(root, base = root) {
   return out.sort();
 }
 
-function stageIsolatedProject(targetName) {
-  const stagingDir = path.join(clientRoot, '.build-staging', targetName);
+function stageIsolatedProject(targetName, stagingDir) {
   fs.rmSync(stagingDir, { recursive: true, force: true });
   fs.mkdirSync(stagingDir, { recursive: true });
 
@@ -282,8 +329,9 @@ function stageIsolatedProject(targetName) {
 
 const { configPath, outName } = CONFIG_MAP[target];
 const outDir = path.join(clientRoot, 'build', outName);
+const stagingDir = path.join(clientRoot, '.build-staging', target);
 
-const { stagingDir, stagedAssetCount } = stageIsolatedProject(target);
+let stagedAssetCount = 0;
 let result;
 let elapsedMs = 0;
 let totalStats = { bytes: 0, files: 0 };
@@ -307,7 +355,13 @@ function dirSize(dir) {
   return { bytes, files };
 }
 
+// Clear stale build output up front so failed/aborted builds cannot leave prior artifacts behind
+fs.rmSync(outDir, { recursive: true, force: true });
+
 try {
+  const staged = stageIsolatedProject(target, stagingDir);
+  stagedAssetCount = staged.stagedAssetCount;
+
   const args = ['--project', stagingDir, '--build', `configPath=${configPath}`];
   console.log(`[FE-002 Build] Target: ${target}`);
   console.log(`[FE-002 Build] Isolated Staging Project: ${stagingDir} (${stagedAssetCount} asset files)`);
@@ -322,6 +376,14 @@ try {
     maxBuffer: 50 * 1024 * 1024,
   });
   elapsedMs = Date.now() - t0;
+
+  // Refresh Cocos-generated TypeScript engine declarations for clientRoot when produced by formal/dev builds
+  const stagedDeclDir = path.join(stagingDir, 'temp', 'declarations');
+  if (fs.existsSync(path.join(stagedDeclDir, 'cc.d.ts'))) {
+    const clientDeclDir = path.join(clientRoot, 'temp', 'declarations');
+    fs.rmSync(clientDeclDir, { recursive: true, force: true });
+    copyPathSync(stagedDeclDir, clientDeclDir);
+  }
 
   const stagedOutDir = path.join(stagingDir, 'build', outName);
   if (fs.existsSync(stagedOutDir)) {
@@ -364,11 +426,12 @@ if (result.stderr) {
 
 const rawOk = (result.status === 36 || result.status === 0) && exists && totalStats.files > 0 && !missingClassErr;
 if (!rawOk) {
+  fs.rmSync(outDir, { recursive: true, force: true });
   console.error(`[FE-000 Build] FAILED (status=${result.status}, outputExists=${exists}, missingClass=${missingClassErr})`);
   process.exit(result.status && result.status !== 36 ? result.status : 1);
 }
 
-// Strict artifact manifest & isolation validation
+// Strict artifact manifest & isolation validation (fail closed if any audit script is missing)
 const errors = [];
 if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
   for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources']) {
@@ -377,7 +440,9 @@ if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
     }
   }
   const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
-  if (fs.existsSync(isoAudit)) {
+  if (!fs.existsSync(isoAudit)) {
+    errors.push(`Missing required isolation audit script: ${isoAudit}`);
+  } else {
     const check = spawnSync(process.execPath, [isoAudit, `--targets=${target}`], {
       cwd: repoRoot,
       stdio: 'inherit',
@@ -386,7 +451,7 @@ if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
       errors.push(`Isolation audit failed for ${target} with exit code ${check.status}`);
     }
   }
-} else if (target === 'web-mobile-s0') {
+} else if (target === 'web-mobile-s0' || target === 'web-mobile-fe001-dev') {
   for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources', 'assets/spike-pack']) {
     if (!fs.existsSync(path.join(outDir, rel))) {
       errors.push(`Missing required ${target} artifact: ${rel}`);
@@ -403,7 +468,9 @@ if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
     errors.push(`Missing WeChat artifact verifier: ${verifier}`);
   }
   const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
-  if (fs.existsSync(isoAudit)) {
+  if (!fs.existsSync(isoAudit)) {
+    errors.push(`Missing required isolation audit script: ${isoAudit}`);
+  } else {
     const check = spawnSync(process.execPath, [isoAudit, '--targets=wechatgame'], {
       cwd: repoRoot,
       stdio: 'inherit',
@@ -415,6 +482,7 @@ if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
 }
 
 if (errors.length > 0) {
+  fs.rmSync(outDir, { recursive: true, force: true });
   for (const e of errors) console.error(`[FE-000 Build] ARTIFACT ERROR: ${e}`);
   process.exit(1);
 }

@@ -70,6 +70,67 @@ function sha256Text(text) {
   return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
+const RUNTIME_DIST_ROOT_UUID = '0eb909ad-3d19-43bd-a75f-2202a3d27b4b';
+
+function deterministicUuid(seed) {
+  const hex = sha256Text(`idle-fishing-cocos-meta:${seed}`);
+  const b = Buffer.from(hex.slice(0, 32), 'hex');
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = b.toString('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+}
+
+function buildDirectoryMetaJson(uuid) {
+  return (
+    JSON.stringify(
+      {
+        ver: '1.2.0',
+        importer: 'directory',
+        imported: true,
+        uuid,
+        files: [],
+        subMetas: {},
+        userData: {},
+      },
+      null,
+      2
+    ) + '\n'
+  );
+}
+
+function ensureRuntimeDistMetadata() {
+  const rootMetaPath = path.join(clientRoot, 'assets/scripts/runtime-dist.meta');
+  if (!fs.existsSync(rootMetaPath)) {
+    fs.writeFileSync(rootMetaPath, buildDirectoryMetaJson(RUNTIME_DIST_ROOT_UUID), 'utf8');
+  } else {
+    let parsed;
+    try {
+      parsed = JSON.parse(fs.readFileSync(rootMetaPath, 'utf8'));
+    } catch {
+      throw new Error(`Invalid JSON in ${rootMetaPath}`);
+    }
+    if (parsed.importer !== 'directory' || typeof parsed.uuid !== 'string' || !parsed.uuid) {
+      throw new Error(`Invalid Cocos directory metadata schema in ${rootMetaPath}`);
+    }
+  }
+
+  // Deterministically create directory .meta files inside runtime-dist/ so directory UUIDs stay stable across clean checkouts
+  const walkDirs = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const subDir = path.join(dir, entry.name);
+      const rel = path.relative(destRoot, subDir).replace(/\\/g, '/');
+      const metaFile = `${subDir}.meta`;
+      if (!fs.existsSync(metaFile)) {
+        fs.writeFileSync(metaFile, buildDirectoryMetaJson(deterministicUuid(`runtime-dist/${rel}`)), 'utf8');
+      }
+      walkDirs(subDir);
+    }
+  };
+  walkDirs(destRoot);
+}
+
 function walkFiles(dir, base = dir) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
@@ -226,6 +287,8 @@ if (auditErrors.length > 0) {
   console.error(JSON.stringify(auditErrors, null, 2));
   process.exit(1);
 }
+
+ensureRuntimeDistMetadata();
 
 // Also record contracts d.ts digest for provenance
 const contractsDtsPath = path.join(repoRoot, 'packages/contracts/dist/index.d.ts');

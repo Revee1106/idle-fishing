@@ -34,7 +34,30 @@ import { safeRemoveOutputDir } from './safe-path-guard.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
-const webBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile');
+const buildDirArg = process.argv.find((a) => a.startsWith('--build-dir='));
+const webBuildDir = buildDirArg
+  ? path.resolve(repoRoot, buildDirArg.slice('--build-dir='.length))
+  : process.env.VERIFY_WEB_BUILD_DIR
+    ? path.resolve(repoRoot, process.env.VERIFY_WEB_BUILD_DIR)
+    : path.join(repoRoot, 'apps/game-client/build/web-mobile-s0');
+if (!fs.existsSync(webBuildDir) || !fs.existsSync(path.join(webBuildDir, 'src/settings.json'))) {
+  console.error(
+    `[FE-000 Web E2E] FAIL: S0 Web build not found at ${webBuildDir}. ` +
+      `Build it first with: node apps/game-client/scripts/build-cocos.mjs web-mobile-s0 (or pass --build-dir=...)`
+  );
+  process.exit(1);
+}
+{
+  const settings = JSON.parse(fs.readFileSync(path.join(webBuildDir, 'src/settings.json'), 'utf8'));
+  const launchScene = settings?.launch?.launchScene || '';
+  if (!launchScene.includes('Boot.scene')) {
+    console.error(
+      `[FE-000 Web E2E] FAIL: Target ${webBuildDir} launchScene is "${launchScene}" instead of S0 Boot.scene. ` +
+        `Formal apps/game-client/build/web-mobile uses MainGame.scene; use build/web-mobile-s0.`
+    );
+    process.exit(1);
+  }
+}
 const outDirArg = process.argv.find((a) => a.startsWith('--out-dir='));
 const evidenceDir = outDirArg
   ? path.resolve(repoRoot, outDirArg.slice('--out-dir='.length))

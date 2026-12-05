@@ -10,7 +10,7 @@
     "@idle-fishing/game-core": "file:../../packages/game-core"
   },
   "scripts": {
-    "typecheck": "node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json",
+    "typecheck": "node scripts/prepare-cc-declarations.mjs && node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.typecheck.json",
     "build:web": "node scripts/build-cocos.mjs web-mobile",
     "build:wechat": "node scripts/build-cocos.mjs wechatgame",
     "build:all": "node scripts/build-cocos.mjs web-mobile && node scripts/build-cocos.mjs wechatgame",
