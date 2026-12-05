@@ -1,0 +1,221 @@
+✔ LIFE-T02: file reopen synthesizes a single offline session and initializes with the committed report (321.8891ms)
+✔ CLOCK-T03: startup rejects a backward wall even one millisecond within online tolerance (50.5096ms)
+✔ SAVE-T05/T12: replay after reopen uses the saved receipt and an old instance cannot replay across deletion (123.0393ms)
+✔ LIFE-T01/T03: hide during a real settlement retains the original target across the next show (184.283ms)
+✔ CLOCK-T01/T03: front tolerance is inclusive, backstep beyond it grants no extra time (59.5665ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through write failure (85.8182ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through readback failure (97.9955ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through history failure (114.0212ms)
+✔ SAVE-T15: app startNewGame preserves its exact first candidate through clear failure (113.6702ms)
+✔ SAVE-T12: expired and cross-instance deletion challenges and changed revisions do not clear storage (44.4927ms)
+✔ SAVE-T13: ApplicationApi forwards the entire confirmation and binding to the physical repository (53.9565ms)
+✔ CLOCK-T03: strict recovery rejects even a one millisecond rollback before any storage write (87.4026ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: clear important links (98.3282ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: replace important event ID (44.0099ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: drop important association field (58.3859ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: drop acquired rod association (41.3902ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: replace acquired rod association (69.1257ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: drop permanent archive (65.7819ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable cast fact (53.8111ms)
+✔ ARCHIVE-INV-T01 adjacent transaction rejects: rewrite immutable archive fact (34.7121ms)
+✔ ARCHIVE-INV-T02 the permanent first/record archive cannot be deleted by dropping its references (52.6418ms)
+✔ ARCHIVE-INV-T03 an UNKNOWN archive cannot be filled with empty arrays and then deleted (34.759ms)
+✔ ARCHIVE-INV-T04 a discovery reference is append-only and cannot be removed to free its archive (79.0671ms)
+✔ ARCHIVE-INV-T05 the adjacent transition still allows a genuine ordinary sale and trim (68.8918ms)
+✔ ARCHIVE-INV-T06 an illegal candidate inside a pending recovery is rejected without writes (52.0864ms)
+✔ C04-T01: with every authority corrupted, repository recovery, deletion and new generations all stay refused (98.613ms)
+✔ C04-T02: application initialize, startNewGame, recoverSave and deletion never bypass the frozen diagnosis (102.8755ms)
+✔ C04-T03: an old corrupt-marker confirmation cannot authorize a later fully damaged scan (75.4801ms)
+✔ C04-T04: controllable deletion still works for a damaged generation with trustworthy history (124.4734ms)
+✔ LIFE-T04: verified shared-memory lock serializes two Worker commits over real files (1589.6608ms)
+✔ LIFE-T04-DETECT: the harness detects a broken provider overlapping exclusive sections (433.8779ms)
+✔ LIFE-T04-DOUBLE-COMMIT-DETECT: broken provider can double-commit and the harness sees it (697.5968ms)
+✔ LIFE-T04-INPROCESS: the in-process directory lock stays exclusive within one process (62.018ms)
+✔ DELETE-AUTH-T01: an ordinary confirmation still deletes and clears the generation (88.9048ms)
+✔ DELETE-AUTH-T02: a token that expires while waiting for the storage lock cannot write a tombstone (54.2729ms)
+✔ DELETE-AUTH-T03: evidence scanning that crosses the deadline is rejected before the tombstone (33.7527ms)
+✔ DELETE-AUTH-T04: the exact expiry boundary is valid and one millisecond later is not (85.3404ms)
+✔ DELETE-AUTH-T05: invalid and rolled-back clocks cannot extend or revive a token (94.0123ms)
+✔ DELETE-AUTH-T06: after an expired rejection a fresh challenge deletes normally (37.5313ms)
+✔ DELETE-AUTH-T07: a tombstone write that starts before expiry completes safely after it (50.8395ms)
+✔ DELETE-AUTH-T08: verifiable FROZEN evidence keeps controlled deletion; unverifiable identity still refuses (102.9006ms)
+✔ SAVE-T02/T09: unreadable then missing confirmed slot cannot revive lower slot across reopen (74.0251ms)
+✔ SAVE-T04/T11: marker deliberately interrupts a complete file commit (91.434ms)
+✔ SAVE-T04/T11: truncated deliberately interrupts a complete file commit (58.9861ms)
+✔ SAVE-T04/T11: written deliberately interrupts a complete file commit (65.5251ms)
+✔ SAVE-T04/T11: readback deliberately interrupts a complete file commit (89.4388ms)
+✔ SAVE-T04/T11: history deliberately interrupts a complete file commit (77.3455ms)
+✔ SAVE-T04/T11: clear deliberately interrupts a complete file commit (86.391ms)
+✔ SAVE-T10/T15: first-write recovery needs the exact same owner and initial candidate (65.1291ms)
+✔ SAVE-T07/T12: tombstone stays authoritative after cleanup failure and old writer is fenced (79.9151ms)
+✔ SAVE-T07/T12: damaged generation is frozen, and unconfirmed marker readback never deletes slots (85.9023ms)
+✔ SAVE-T13/T14: confirmation rejects incorrect binding, cross-instance and snapshot drift (194.1904ms)
+✔ LIFE-T04: independent repositories contend for the same directory and missing lock freezes (125.4936ms)
+✔ LIFE-T04: destroyed after scan cancels before write, destroyed during write keeps actual result (80.4623ms)
+✔ LIFE-T04: destruction while waiting for the domain lock has no persistent effects (54.3632ms)
+✔ D03-T01: a first candidate confirmed by trusted history recovers after refresh at the next physical revision (545.2823ms)
+✔ D03-T02: missing or damaged trusted history still rejects (1368.5645ms)
+✔ D03-T03: a candidate hash mismatch or wrong target slot rejects (1200.3961ms)
+✔ D03-T04: a wrong generation or a damaged target slot rejects (1127.58ms)
+✔ D03-T05: an extra conflicting complete revision prevents the trusted-history exception (568.8678ms)
+✔ D03-T06: a rolled-back wall clock returns CLOCK_ERROR and performs no recovery write (583.735ms)
+✔ D03-T07: a checkpoint slot failure is frozen, retried safely and grants no extra assets (580.9903ms)
+✔ D03-T07: a checkpoint history failure is frozen, retried safely and grants no extra assets (497.632ms)
+✔ D03-T07: a checkpoint clear failure is frozen, retried safely and grants no extra assets (461.1709ms)
+✔ ARCHIVE-T01: a fresh one-time EXTRA event records its stable id in the same settlement candidate (47.1307ms)
+✔ ARCHIVE-T02: repeatable gold/bait events alone leave a confirmed empty association (12.2278ms)
+✔ ARCHIVE-T03: a special rod actually granted by an event marks it; a duplicate conversion does not (10.8625ms)
+✔ ARCHIVE-T04: discoveries keep both the authoritative log reference and the real event attribution (10.3739ms)
+✔ ARCHIVE-T05: repeated and non-capture outcomes never create false capture archives (8.8621ms)
+✔ ARCHIVE-T06: multiple important events are de-duplicated and stably sorted (7.7356ms)
+✔ ARCHIVE-T07: historical archives with a missing field stay UNKNOWN while invalid associations are rejected (17.1638ms)
+✔ ARCHIVE-T08: real-file load, save and the three association states without any other reference (247.2735ms)
+✔ ARCHIVE-T09: ordinary sold archives stay bounded across many captures while important history survives (19.5142ms)
+✔ ARCHIVE-T10: a version switch preserves the association and never rewrites catch facts (18.6628ms)
+✔ ARCHIVE-T11: the public archive projection never exposes internal event associations (10.3324ms)
+✔ ARCHIVE-T12: real-file reload, command replay and recovery keep exactly one association (378.9817ms)
+✔ LEDGER-T01: same-millisecond entries trim as a continuous suffix (43.467ms)
+✔ LEDGER-T02: a retained tail that does not close at the current balance is rejected on commit (86.9613ms)
+✔ LEGACY-R3-01: original twelve same-millisecond buys load and persist a strict checkpoint (203.7368ms)
+✔ LEGACY-R3-02: same-millisecond 9->10 keeps the verifiable closing suffix (75.4493ms)
+✔ LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix (54.7675ms)
+✔ LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail (74.4791ms)
+✔ LEGACY-R3-05: a legal continuous save is never rewritten (47.6021ms)
+✔ LEGACY-R3-06: compat slot failure stays frozen and recovers without asset change (77.9168ms)
+✔ LEGACY-R3-06: compat history failure stays frozen and recovers without asset change (114.1266ms)
+✔ LEGACY-R3-06: compat clear failure stays frozen and recovers without asset change (128.8645ms)
+✔ LEGACY-R3-07: pending legacy candidate binds history hash and recovers strictly (121.6669ms)
+✔ LEGACY-R3-08: a fresh candidate with a broken ledger or tampered tail is rejected (48.7569ms)
+✔ LEGACY-R3-09: unrecognized illegal shapes never pass the compatibility entry (73.8518ms)
+✔ LEGACY-R3-10: dropped automatic-sale detail cannot silently unprotect an archive (71.8398ms)
+✔ LEGACY-R3-11: an application opens the compatible save and keeps buying, saving and reopening (302.3518ms)
+✔ SAVE-T06 / APP-T03: exit a separate process during hour 4, reopen checkpoint 3h and compare all state (2172.168ms)
+✔ CLOCK-T02: 48-hour jump settles only the eight-hour allowance and advances the rest as world time (1659.639ms)
+✔ C01-T01: onShow publishes only after the report commit and repeated SHOW never creates a second report (424.7428ms)
+✔ C01-T02: a persisted report survives a no-UI-read re-instantiation and stays queryable without new income (243.4028ms)
+✔ C01-T02b: a real child process exits before the first report read and the report survives (1338.6227ms)
+✔ C01-T03: a failed report commit publishes no report and recovery grants it exactly once (411.2253ms)
+✔ C01-T04: an uncertain report commit stays unpublished until reopen, then appears exactly once (516.891ms)
+✔ DELETE-R3-01: an observable rollback between the confirmation sample and the locked sample is refused (58.2703ms)
+✔ DELETE-R3-02: the locked sample cannot fall below the application accepted high-water (59.3771ms)
+✔ DELETE-R3-03: repository authorization reconstructs the confirmation floor, boundary and monotonic guard (59.415ms)
+✔ D03-R3-01 (A): an unconfirmed same-instance first candidate still recovers at revision 1 (81.5011ms)
+✔ D03-R3-02 (B): a confirmed first candidate recovers at revision 2 even with the original memory candidate (64.9412ms)
+✔ D03-R3-03 (C): a refreshed application checkpoints the confirmed candidate at revision 2 (58.7418ms)
+✔ D03-R3-04: confirmed history with conflicting evidence freezes without a new revision 1 (34.7832ms)
+✔ D03-R3-05: confirmed history with a missing target slot also refuses the memory fallback (49.5693ms)
+✖ FR-006-R3-01: rewriting or dropping already-confirmed ledger entries is rejected (96.6502ms)
+✔ FR-006-R3-02: a legal prefix trim plus append keeps the suffix identity (70.0235ms)
+✔ FR-008-R3-01: archive transition builds the retained reference set once (35.5713ms)
+✔ FR-004-R3-01: an unbound same-epoch high slot cannot decide a clock diagnosis (132.0292ms)
+✔ FR-005-R3-01: a failed checkpoint clear publishes the freshly confirmed floor and backup (84.3388ms)
+✔ CLOCK-R01: recovery one millisecond below highWater returns CLOCK_ERROR before any write and keeps the confirmation (132.172ms)
+✔ CLOCK-R01b: recovery at exactly highWater is legal (60.2264ms)
+✖ CLOCK-R01c: invalid wall samples are structured CLOCK_ERROR with zero writes (136.2095ms)
+✔ CLOCK-R01d: the exact pending first candidate survives a clock rejection and recovers after correction (55.8506ms)
+✔ CLOCK-R02: application recovery preserves the original diagnosis, preview and files on CLOCK_ERROR (61.5399ms)
+✔ CLOCK-R03: a failed first commit keeps its pending candidate across a clock rejection (107.562ms)
+✔ CLOCK-R04: a later clock sample keeps the real committed recovery and only gates business writes (81.2332ms)
+✔ DIAG-T01: A→B drift keeps the authoritative floor/backup and never writes with the stale token (85.9751ms)
+✔ DIAG-T02: after a same-domain rev2 recovery the app shows the current floor and then completes on the new preview (127.6418ms)
+✔ DIAG-T03: an unrelated generation cannot decide the recovery clock error (53.8ms)
+✔ DIAG-T04: a stale cross-instance token is a concurrent change, not a missing save (44.9055ms)
+✔ DIAG-T05: without any recoverable preview the confirmation reports NO_VALID_SAVE (244.1952ms)
+✔ SAVE-T01: first commit and five rotations are read from a fresh repository (50.874ms)
+✔ SAVE-T03: authenticated future schema in the highest slot blocks fallback (2.0959ms)
+✔ negative schema and snapshot checks reject corrupt nested values (5.7591ms)
+✔ valid SHA-256 wrapping bad GameState cannot promote a higher slot (3.6304ms)
+✔ same physical revision with different valid payloads fails closed (2.1873ms)
+✔ physical order and CAS remain exact beyond Number.MAX_SAFE_INTEGER (3.1651ms)
+✔ SAVE-T08: protect historical, important and live references while dropping confirmed ordinary archives (60.1923ms)
+✔ D02-T01: an achievement-granted special rod is recorded on an otherwise ordinary sold capture (120.6111ms)
+✔ D02-T02: a random-event special rod records both the event and the acquired rod (11.7294ms)
+✔ D02-T03: a legal reward chain records multiple first special rods in stable order (12.7256ms)
+✔ D02-T04: ordinary rods and non-capture outcomes create no special-rod association (18.8515ms)
+✔ D02-T05: both association fields stay UNKNOWN on old archives and follow conservative retention (10.3265ms)
+✔ D02-T06: the acquisition survives settlement and ledger trimming in a long ordinary run (18.9501ms)
+✔ D02-T07: a config version switch preserves the rod association and catch facts (18.4572ms)
+✔ D02-T08: the public archive projection never exposes the rod association (13.3743ms)
+✔ D02-T09: real command replay and reopen keep exactly one rod association (217.7827ms)
+✔ VER-T02: RELEASE validates both packs and rejects missing or experimental compatibility inputs (90.4341ms)
+✔ VER-T01/T03: old-version offline settlement, one persistent achievement grant and a locked cast (351.8732ms)
+✔ VER-T04: real owned tank and equipment prevent incompatible config activation (76.7402ms)
+✔ VER-T04: deleting a captured species or its observed legacy color preserves the old file (129.7007ms)
+✔ VER-T04/T05: reject incompatible inventory and grant only new points from carried XP (8.8456ms)
+✔ VER-T02: schema fixture validates the old shape first, rejects failure and persists successful migration on a new slot (38.2258ms)
+ℹ tests 145
+ℹ suites 0
+ℹ pass 143
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8639.8892
+
+✖ failing tests:
+
+test at tests\backend\be-009\r3-ledger-transition.test.ts:32:1
+✖ FR-006-R3-01: rewriting or dropping already-confirmed ledger entries is rejected (96.6502ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/r3-ledger-transition.test.ts:53:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\recovery-clock.test.ts:89:1
+✖ CLOCK-R01c: invalid wall samples are structured CLOCK_ERROR with zero writes (136.2095ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   corruptMarkerPreview: {
+  +     canConfirmRecovery: true,
+  +     confirmation: {
+  +       binding: {
+  +         domain: 'recovery-clock',
+  +         expectedCorruptMarkerSha256: '45aca6e3ba1561040eca4caaff1c20d3ae7c0bda7e2e36766e3dccdf01b0632a',
+  +         expectedSlotsSnapshotSha256: '43b6073fde8dba1a5d920e971eddb87d5381887e697be43a23f0ca5d4458fdbf',
+  +         expectedValidRevision: '1',
+  +         identity: {
+  +           epoch: 'clock.epoch',
+  +           generation: '1'
+  +         }
+  +       },
+  +       token: '160aafbb-82e7-4696-b5df-c0097c454e7d'
+  +     },
+  +     corruptMarkerSha256: '45aca6e3ba1561040eca4caaff1c20d3ae7c0bda7e2e36766e3dccdf01b0632a',
+  +     domain: 'recovery-clock',
+  +     identity: {
+  +       epoch: 'clock.epoch',
+  +       generation: '1'
+  +     },
+  +     slotsSnapshotSha256: '43b6073fde8dba1a5d920e971eddb87d5381887e697be43a23f0ca5d4458fdbf',
+  +     verifiedRevision: '1',
+  +     warning: 'Confirm a full verification write of the current save.'
+  +   },
+      outcome: 'FAILED',
+  +   reason: 'TX_STATE_CORRUPT'
+  -   reason: 'CLOCK_ERROR'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/recovery-clock.test.ts:96:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'FAILED', reason: 'TX_STATE_CORRUPT', corruptMarkerPreview: { canConfirmRecovery: true, domain: 'recovery-clock', identity: [Object], corruptMarkerSha256: '45aca6e3ba1561040eca4caaff1c20d3ae7c0bda7e2e36766e3dccdf01b0632a', verifiedRevision: '1', slotsSnapshotSha256: '43b6073fde8dba1a5d920e971eddb87d5381887e697be43a23f0ca5d4458fdbf', warning: 'Confirm a full verification write of the current save.', confirmation: [Object] } },
+    expected: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

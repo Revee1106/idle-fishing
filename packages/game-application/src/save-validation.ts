@@ -1,4 +1,4 @@
-import type { ConfigSnapshot, ConfigUsage, GameState, OfflineAccumulator, Result, Version, VersionResolver } from '@idle-fishing/contracts';
+import type { ConfigSnapshot, ConfigUsage, GameState, GoldEntry, OfflineAccumulator, Result, Version, VersionResolver } from '@idle-fishing/contracts';
 import { advanceEnvironment } from '@idle-fishing/game-core/environment';
 import { businessDay, validateAssets, validateFishing, worldConfigs } from '@idle-fishing/game-core/engine';
 import { coreModels, nextLevelXp, tankSpaceForFish } from '@idle-fishing/game-core/models';
@@ -6,7 +6,7 @@ import { isNat } from '@idle-fishing/game-core/math';
 import { CoreFault } from '@idle-fishing/game-core/faults';
 import { canonicalStringify } from '@idle-fishing/game-config';
 import { fail } from './ports.ts';
-import { archiveProtected } from './save-retention.ts';
+import { archiveProtected, archiveReferences } from './save-retention.ts';
 import { check, checkSchemaOne, checkVersion, record } from './save-schema.ts';
 
 const MAX_OFFLINE_MS = 86_400_000;
@@ -166,24 +166,35 @@ function checkTimeline(state: GameState, get: (version: Version) => ConfigSnapsh
 }
 
 /** Validates the current structure before resolving its rules or inspecting state relationships. */
-export function validateSaveState(raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE'): Result<GameState> {
+export interface SaveValidationOptions {
+  /** Structural mode used only to recognize a known legacy ledger defect; formal candidates stay strict. */
+  readonly ledgerTail?: boolean;
+}
+
+function configResolver(versions: VersionResolver, usage: ConfigUsage): (key: Version) => ConfigSnapshot {
+  return (key: Version): ConfigSnapshot => {
+    const config = versions.get(key);
+    if (!config || (usage === 'RELEASE' && config.experiment) ||
+        config.version.configVersion !== key.configVersion || config.version.engineVersion !== key.engineVersion ||
+        config.version.schemaVersion !== key.schemaVersion) {
+      throw new CoreFault('VERSION_UNSUPPORTED', key.configVersion);
+    }
+    return config;
+  };
+}
+
+export function validateSaveState(
+  raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE', options: SaveValidationOptions = {},
+): Result<GameState> {
   try {
     const version = saveVersion(raw);
     if (version.schemaVersion !== 1) return fail('VERSION_UNSUPPORTED', `schemaVersion=${version.schemaVersion}`);
     checkSchemaOne(raw);
-    const get = (key: Version): ConfigSnapshot => {
-      const config = versions.get(key);
-      if (!config || (usage === 'RELEASE' && config.experiment) ||
-          config.version.configVersion !== key.configVersion || config.version.engineVersion !== key.engineVersion ||
-          config.version.schemaVersion !== key.schemaVersion) {
-        throw new CoreFault('VERSION_UNSUPPORTED', key.configVersion);
-      }
-      return config;
-    };
+    const get = configResolver(versions, usage);
     const config = get(version);
     get(raw.fishing.attempt?.cast.version ?? raw.fishing.prepare?.cast.version ?? version);
     for (const archive of Object.values(raw.archives)) get(archive.cast.version);
-    validateAssets(raw, config, config, versions);
+    validateAssets(raw, config, config, versions, { ledgerTail: options.ledgerTail });
     validateFishing(raw);
     const environmental = worldConfigs(raw, versions);
     for (const cfg of environmental) get(cfg.version);
@@ -200,8 +211,125 @@ export function validateSaveState(raw: unknown, versions: VersionResolver, usage
   }
 }
 
+/** Known historical ledger defect recognized by the BE-009-D04 compatibility boundary. */
+export interface LegacyLedgerAdjustment {
+  readonly mode: 'REORDER' | 'CLEAR_PREFIX';
+  readonly originalEntries: number;
+  readonly retainedEntries: number;
+  readonly removedEntries: number;
+}
+
+export type CompatValidation =
+  | { ok: true; data: GameState; legacy?: LegacyLedgerAdjustment }
+  | { ok: false };
+
+/**
+ * BE-009-D04: recognizes a save produced by the R1 same-millisecond ledger trim
+ * (timestamp, then lexicographic entry id). The physical envelope, epoch,
+ * revision, history and transaction binding are verified by the caller before
+ * this analysis; only the retained ledger detail is adjusted.
+ *
+ * The strict rules stay authoritative for every newly produced candidate. This
+ * entry accepts only ledger-only failures whose retained entries can be rebuilt
+ * in true creation order and, when a suffix ending at the current gold exists,
+ * keeps that deterministic suffix. A broken prefix is only dropped when the
+ * ledger sits exactly at the configured trim limit (the only shape the old
+ * writer could persist) and dropping it cannot remove the sole protection of a
+ * still-present archive.
+ */
+export function validateSaveStateCompat(
+  raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE',
+): CompatValidation {
+  const strict = validateSaveState(raw, versions, usage);
+  if (strict.ok) return { ok: true, data: strict.data };
+  if (strict.error.code !== 'SAVE_CORRUPT') return { ok: false };
+  const structure = validateSaveState(raw, versions, usage, { ledgerTail: false });
+  if (!structure.ok) return { ok: false };
+  const state = structure.data as GameState;
+  let limit: number;
+  try {
+    limit = configResolver(versions, usage)(saveVersion(state)).inventory.maxLedgerEntries;
+  } catch {
+    return { ok: false };
+  }
+  if (!Number.isSafeInteger(limit) || limit < 1) return { ok: false };
+  const ledger = state.ledger;
+  if (ledger.length === 0) return { ok: false };
+  const prefix = `${state.saveEpoch}:gold:`;
+  const sequence = (entry: GoldEntry): bigint | null => {
+    if (typeof entry.id !== 'string' || !entry.id.startsWith(prefix)) return null;
+    const raw = entry.id.slice(prefix.length);
+    if (!/^[1-9][0-9]*$/.test(raw)) return null;
+    return BigInt(raw);
+  };
+  const sequences = ledger.map(sequence);
+  if (sequences.some(value => value === null)) return { ok: false };
+  for (let index = 1; index < ledger.length; index += 1) {
+    if (ledger[index].at < ledger[index - 1].at) return { ok: false };
+  }
+  const ordered = ledger
+    .map((entry, index) => ({ entry, seq: sequences[index]! }))
+    .sort((a, b) => a.entry.at - b.entry.at || (a.seq < b.seq ? -1 : a.seq > b.seq ? 1 : 0));
+  let start = ordered.length;
+  if (ordered.length > 0 && BigInt(ordered[ordered.length - 1].entry.balanceAfter) === BigInt(state.gold)) {
+    start = ordered.length - 1;
+    while (start > 0) {
+      const previous = ordered[start - 1].entry;
+      const entry = ordered[start].entry;
+      if (BigInt(previous.balanceAfter) + BigInt(entry.delta) === BigInt(entry.balanceAfter)) start -= 1;
+      else break;
+    }
+  }
+  const reordered = ordered.map(item => item.entry);
+  if (start === 0) {
+    if (canonicalStringify(reordered) === canonicalStringify(ledger)) return { ok: false };
+    return finishLegacyLedger(state, reordered, {
+      mode: 'REORDER', originalEntries: ledger.length, retainedEntries: ledger.length, removedEntries: 0,
+    }, versions, usage);
+  }
+  // The retained tail does not close at the current balance. Only the exact
+  // shape the legacy trim could persist is eligible for a destructive cleanup.
+  if (ledger.length !== limit) return { ok: false };
+  const kept = reordered.slice(start);
+  const dropped = reordered.slice(0, start);
+  const droppedIds = new Set(dropped.map(entry => entry.id));
+  const droppedInOriginalOrder = ledger.filter(entry => droppedIds.has(entry.id));
+  const r1Order = [...droppedInOriginalOrder].sort((a, b) =>
+    a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  if (canonicalStringify(droppedInOriginalOrder) !== canonicalStringify(r1Order)) return { ok: false };
+  const withoutDropped: GameState = { ...state, ledger: kept };
+  const references = archiveReferences(withoutDropped);
+  for (const entry of dropped) {
+    if (entry.reason !== 'AUTO_SALE') continue;
+    const fishId = entry.autoSale?.fishId;
+    if (!fishId) return { ok: false };
+    const archive = Object.values(state.archives).find(item => item.fish.id === fishId);
+    if (archive && !archiveProtected(withoutDropped, archive, references)) return { ok: false };
+  }
+  return finishLegacyLedger(state, kept, {
+    mode: 'CLEAR_PREFIX', originalEntries: ledger.length, retainedEntries: kept.length, removedEntries: dropped.length,
+  }, versions, usage);
+}
+
+function finishLegacyLedger(
+  state: GameState, ledger: readonly GoldEntry[], legacy: LegacyLedgerAdjustment,
+  versions: VersionResolver, usage: ConfigUsage,
+): CompatValidation {
+  const candidate: GameState = { ...state, ledger: [...ledger] };
+  const verified = validateSaveState(candidate, versions, usage);
+  if (!verified.ok) return { ok: false };
+  return { ok: true, data: verified.data, legacy };
+}
+
 /** Checks persisted facts observable at two adjacent confirmed commits. */
-export function validateSaveTransition(before: GameState, after: GameState): void {
+export interface TransitionValidationOptions {
+  /** Legacy-compatible states already passed BE-009-D04 structural recognition; only their ledger detail differs. */
+  readonly ledgerCompat?: boolean;
+}
+
+export function validateSaveTransition(
+  before: GameState, after: GameState, options: TransitionValidationOptions = {},
+): void {
   check(before.saveEpoch === after.saveEpoch && before.playerId === after.playerId && before.rootSeed === after.rootSeed, 'identity');
   const watermarks = (state: GameState) => [
     state.stateRevision, state.level, state.totalXp, state.totalPointsGranted, state.paidResets, state.nextObjectSeq,
@@ -247,6 +375,41 @@ export function validateSaveTransition(before: GameState, after: GameState): voi
     }
   }
   checkArchiveTransition(before, after);
+  if (options.ledgerCompat !== true) {
+    checkLedgerTransition(before.ledger, after.ledger,
+      BigInt(after.stats.counts.goldIn) - BigInt(before.stats.counts.goldIn),
+      BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut));
+  }
+}
+
+/**
+ * A confirmed ledger is append-only in detail: surviving entries must be an
+ * unchanged suffix of the previous ledger, new entries are appended, and the
+ * new detail must reconcile with the aggregate gold counters (FR-006).
+ */
+function checkLedgerTransition(
+  before: readonly GoldEntry[], after: readonly GoldEntry[], goldIn: bigint, goldOut: bigint,
+): void {
+  const index = new Map(before.map((entry, position) => [entry.id, position]));
+  let retained = 0;
+  while (retained < after.length && index.has(after[retained].id)) retained += 1;
+  const start = before.length - retained;
+  check(start >= 0, 'ledger retained suffix');
+  for (let position = 0; position < retained; position += 1) {
+    const previous = before[start + position];
+    const entry = after[position];
+    check(entry.id === previous.id && canonicalStringify(entry) === canonicalStringify(previous),
+      'confirmed ledger entry was rewritten');
+  }
+  let incoming = 0n;
+  let outgoing = 0n;
+  for (let position = retained; position < after.length; position += 1) {
+    check(!index.has(after[position].id), 'confirmed ledger entry order changed');
+    const delta = BigInt(after[position].delta);
+    if (delta >= 0n) incoming += delta;
+    else outgoing -= delta;
+  }
+  check(incoming === goldIn && outgoing === goldOut, 'ledger aggregate mismatch');
 }
 
 /**
@@ -255,10 +418,13 @@ export function validateSaveTransition(before: GameState, after: GameState): voi
  * longer references and that carries no permanent fact (D02/FR-002).
  */
 function checkArchiveTransition(before: GameState, after: GameState): void {
+  const anyDropped = Object.keys(before.archives).some(id => own(after.archives, id) === undefined);
+  // Every removed archive shares one reference snapshot (BE009-R2-F08).
+  const references = anyDropped ? archiveReferences(after) : null;
   for (const [id, archive] of Object.entries(before.archives)) {
     const next = own(after.archives, id);
     if (next === undefined) {
-      check(!archiveProtected(after, archive), `archive.${id}.retention`);
+      check(!archiveProtected(after, archive, references ?? undefined), `archive.${id}.retention`);
     } else {
       check(canonicalStringify(archive) === canonicalStringify(next), `archive.${id}.immutable`);
     }

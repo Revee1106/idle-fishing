@@ -2,7 +2,7 @@ import type { ConfigUsage, FilePort, GameState, MigrationApi, SaveEnvelope, Save
 import { canonicalStringify, sha256HexCanonical } from '@idle-fishing/game-config';
 import { isNat } from '@idle-fishing/game-core/math';
 import { record } from './save-schema.ts';
-import { saveVersion, validateSaveState } from './save-validation.ts';
+import { saveVersion, validateSaveState, validateSaveStateCompat, type LegacyLedgerAdjustment } from './save-validation.ts';
 
 export const slots = ['save_slot_0.json', 'save_slot_1.json', 'save_slot_2.json'] as const;
 export const generationPath = 'save_generation.json';
@@ -87,7 +87,7 @@ type SlotData = { envelope: SaveEnvelope; raw: string; schemaVersion: number };
 export type Slot =
   | { slot: number; kind: 'EMPTY' | 'CORRUPT' | 'IO' }
   | ({ slot: number; kind: 'UNSUPPORTED'; detail?: string } & SlotData)
-  | ({ slot: number; kind: 'VALID'; state: GameState; source?: unknown } & SlotData);
+  | ({ slot: number; kind: 'VALID'; state: GameState; source?: unknown; legacy?: LegacyLedgerAdjustment } & SlotData);
 export type CompleteSlot = Extract<Slot, { kind: 'VALID' | 'UNSUPPORTED' }>;
 
 export function makeEnvelope(state: Readonly<GameState>, revision: string): SaveEnvelope {
@@ -125,6 +125,16 @@ export function decodeSlot(slot: number, raw: string | null, versions: VersionRe
     if (result.ok) return { slot, kind: 'VALID', raw, envelope, state: result.data, schemaVersion };
     if (result.error.code === 'VERSION_UNSUPPORTED') {
       return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: result.error.detail };
+    }
+    // BE-009-D04: physical envelope/hash/epoch/revision were verified above;
+    // only a recognized historical ledger defect may be adjusted, and the
+    // adjusted state is persisted by a real transaction before business opens.
+    const compat = validateSaveStateCompat(state, versions, usage);
+    if (compat.ok) {
+      return {
+        slot, kind: 'VALID', raw, envelope, schemaVersion, state: compat.data,
+        ...(compat.legacy === undefined ? {} : { legacy: compat.legacy }),
+      };
     }
   } catch {
     return { slot, kind: 'CORRUPT' };

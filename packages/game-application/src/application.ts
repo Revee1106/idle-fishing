@@ -1322,15 +1322,33 @@ export class GameApplication implements ApplicationApi {
       }
       let cleared;
       try {
+        // The confirmation-stage sample and the trusted high-water form the
+        // lower bound the lock-time sample must respect (BE009-R2-F03).
+        const highWater = this.state === null ? 0 : this.state.clock.highWaterMs;
+        const trustedFloorMs = Math.max(wall, Number.isSafeInteger(highWater) ? highWater : 0);
+        const monotonicAtConfirm = this.options.clock.monotonicNowMs();
         const authorization = {
           token,
           issuedAt: this.activeChallengeIssuedAt,
           expiresAt: challenge.expiresAt,
+          trustedFloorMs,
+          ...(Number.isSafeInteger(monotonicAtConfirm) ? { monotonicAtConfirm } : {}),
           now: () => this.options.clock.wallNowMs(),
+          monotonicNow: () => this.options.clock.monotonicNowMs(),
         };
-        cleared = this.formalSave
-          ? await this.formalSave.clearAuthorized(deepCopy(challenge.binding), authorization)
-          : await this.options.save.clear(deepCopy(challenge.binding));
+        if (this.formalSave) {
+          cleared = await this.formalSave.clearAuthorized(deepCopy(challenge.binding), authorization);
+        } else {
+          // Compatibility boundary: a structurally compatible repository that
+          // exposes the authorized delete entry is still called through it.
+          // Plain createGameApplication callers with a custom SaveRepository
+          // remain on the frozen legacy entry and are not the formal platform
+          // delete path; formal entry points must use createPersistentGameApplication.
+          const compatible = this.options.save as { clearAuthorized?: ThreeSlotSaveRepository['clearAuthorized'] };
+          cleared = typeof compatible.clearAuthorized === 'function'
+            ? await compatible.clearAuthorized.call(this.options.save, deepCopy(challenge.binding), authorization)
+            : await this.options.save.clear(deepCopy(challenge.binding));
+        }
       } catch {
         this.freezePersistence('SAVE_UNCERTAIN');
         return fail('SAVE_UNCERTAIN', 'the delete marker write threw unexpectedly');

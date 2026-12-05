@@ -32,12 +32,21 @@ export interface ThreeSlotSaveOptions {
  * trusted wall clock inside the storage-domain lock immediately before the
  * first tombstone write, so a token that expired while waiting for the lock or
  * while evidence was being read cannot retire the generation (FR-001).
+ * The caller also passes the confirmation-stage sample / trusted high-water and
+ * optional monotonic samples so an observable rollback inside the same
+ * operation cannot pass a stale window (BE009-R2-F03).
  */
 export interface DeleteAuthorization {
   token: Id;
   issuedAt: Ms;
   expiresAt: Ms;
+  /** max(application confirmation sample, trusted high-water) at challenge confirmation. */
+  trustedFloorMs?: Ms;
+  /** Monotonic clock value sampled with the confirmation-stage wall sample, when reliable. */
+  monotonicAtConfirm?: number;
   now(): Ms;
+  /** Optional monotonic sample taken inside the lock, when the platform provides one. */
+  monotonicNow?(): number | undefined;
 }
 
 /** Lock-scoped diagnostic from the same authoritative scan that produced a failed recovery. */
@@ -246,8 +255,32 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   load(): Promise<LoadResult> {
     return this.withLock(async () => {
       const scan = await this.scan();
-      return this.attach(this.classify(scan), identityOf(scan.generation));
+      const identity = identityOf(scan.generation);
+      const result = this.classify(scan);
+      const highest = scan.complete[0];
+      if (result.kind === 'VALID' && !this.verification && identity &&
+          highest?.kind === 'VALID' && highest.legacy !== undefined) {
+        // BE-009-D04: a recognized legacy ledger is persisted through a real,
+        // locked, zero-reward checkpoint before any business state is exposed.
+        const commit = await this.writeCandidate(highest.state, scan, identity, highest.envelope.revision, noMutation);
+        if (commit.kind !== 'COMMITTED') return this.attach(await this.failureAfterWrite(), identity);
+        const fresh = await this.scan();
+        return this.attach(this.classify(fresh), identityOf(fresh.generation));
+      }
+      return this.attach(result, identity);
     }, reason => ({ kind: 'FROZEN', reason, confirmedFloor: null }));
+  }
+
+  /** Truthful diagnosis from a fresh locked scan after a physical write attempt failed. */
+  private async failureAfterWrite(): Promise<LoadResult> {
+    try {
+      const fresh = await this.scan();
+      const classified = this.classify(fresh);
+      if (classified.kind === 'FROZEN') return classified;
+      return this.frozen(fresh, 'WRITE_CAPABILITY_UNAVAILABLE');
+    } catch {
+      return { kind: 'FROZEN', reason: 'WRITE_CAPABILITY_UNAVAILABLE', confirmedFloor: null };
+    }
   }
 
   beginEpoch(epoch: Id): Promise<Result<void>> {
@@ -287,6 +320,19 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     state: Readonly<GameState>, scan: Scan, identity: SaveIdentity, previous: Nat | null, mutate: Mutation,
   ): Promise<CommitResult> {
     const envelope = makeEnvelope(state, nextRevision(previous));
+    // Confirmed-floor protection: a first-candidate write is only legal while the
+    // locked scan proves that no trusted history exists and no complete slot has
+    // reached a different revision. This stops every caller from reusing an
+    // already-confirmed revision (BE009-R2-F01).
+    if (previous === null) {
+      const confirmedFloor = scan.history !== null ||
+        (scan.transaction !== null && scan.transaction.expectedRevision !== null) ||
+        scan.complete.some(slot => slot.envelope.epoch !== identity.epoch ||
+          slot.envelope.revision !== '1' || slot.envelope.sha256 !== envelope.sha256);
+      if (confirmedFloor) {
+        return { kind: 'FAILED', detail: 'a confirmed revision already exists for this generation' };
+      }
+    }
     const slot = this.selectSlot(scan, scan.complete[0]);
     const marker: Transaction = {
       ...identity, expectedRevision: previous, targetRevision: envelope.revision, slot,
@@ -365,11 +411,14 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         if (options.owner.isDestroyed()) return cancelled();
         const scan = await this.scan();
         if (options.owner.isDestroyed()) return cancelled();
-        const load = this.classify(scan);
-        // The strict clock gate applies only when recovery may use a trusted
-        // candidate. Unreadable or conflicting identities keep their own
-        // diagnosis instead of being reported as a clock problem (FR-004).
-        if ((load.kind === 'VALID' || load.kind === 'FROZEN') && !this.recoveryClockValid(scan, options)) {
+        // An invalid wall sample is a clock failure for this recovery attempt,
+        // independent of which recovery path would be selected (C02).
+        const wallSample = this.options.recoveryWall?.();
+        if (wallSample !== undefined && (!Number.isSafeInteger(wallSample) || wallSample < 0)) return failed('CLOCK_ERROR');
+        // FR-004: gate only the candidate the locked path would actually adopt.
+        // Slots that cannot be adopted keep their real diagnosis.
+        const clockCandidate = this.recoveryClockCandidate(scan, options);
+        if (clockCandidate !== null && !this.recoveryClockValid(clockCandidate, wallSample)) {
           return failed('CLOCK_ERROR');
         }
         result = await this.recoverScan(scan, options, mutate);
@@ -377,7 +426,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         if (error instanceof OwnerDestroyed) return cancelled();
         if (!mutationStarted) return failed('IO_UNAVAILABLE');
         this.verification = true;
-        result = { kind: 'FROZEN', reason: 'WRITE_CAPABILITY_UNAVAILABLE', confirmedFloor: null };
+        result = await this.failureAfterWrite();
       }
       if (options.owner.isDestroyed()) {
         return mutationStarted ? { outcome: 'COMPLETED_AFTER_DESTROY', mutationStarted: true, result } : cancelled();
@@ -399,12 +448,58 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     }, reason => options.owner.isDestroyed() ? { outcome: 'CANCELLED_DESTROYED', mutationStarted: false } : failed(reason));
   }
 
-  private recoveryClockValid(scan: Scan, options: RepositoryRecoverOptions): boolean {
-    const wall = this.options.recoveryWall?.();
-    if (wall === undefined) return true;
+  private firstCommitMemoryCandidate(
+    scan: Scan, identity: SaveIdentity, options: RepositoryRecoverOptions,
+  ): { state: Readonly<GameState>; conflict: boolean } | null {
+    const candidate = options.initialCommitState;
+    const tx = scan.transaction;
     const highest = scan.complete[0];
-    const recoveredState = highest?.kind === 'VALID' ? highest.state : options.initialCommitState;
-    return Number.isSafeInteger(wall) && wall >= (recoveredState?.clock.highWaterMs ?? 0);
+    if (this.initial?.epoch !== identity.epoch || !candidate || candidate.saveEpoch !== identity.epoch) return null;
+    const envelope = makeEnvelope(candidate, '1');
+    if (envelope.sha256 !== this.initial.hash || (tx && envelope.sha256 !== tx.candidate)) return null;
+    return { state: candidate, conflict: highest !== undefined && highest.envelope.sha256 !== envelope.sha256 };
+  }
+
+  private corruptPreviewAuthorized(scan: Scan, options: RepositoryRecoverOptions): boolean {
+    if (options.mode !== 'CONFIRM_CORRUPT_MARKER') return false;
+    const active = this.preview;
+    return Boolean(active && scan.txCorrupt && scan.issue === undefined && !scan.conflict &&
+      same(options.confirmation, active.confirmation) && active.evidence === this.evidence(scan) &&
+      identityOf(scan.generation) !== null && scan.complete[0]?.kind === 'VALID');
+  }
+
+  /** The state whose high-water mark the locked recovery path will adopt; null when no write is planned. */
+  private recoveryClockCandidate(scan: Scan, options: RepositoryRecoverOptions): GameState | null {
+    const identity = identityOf(scan.generation);
+    const highest = scan.complete[0];
+    if (options.mode === 'CONFIRM_CORRUPT_MARKER') {
+      if (!this.corruptPreviewAuthorized(scan, options)) return null;
+      return highest?.kind === 'VALID' ? highest.state : null;
+    }
+    const load = this.classify(scan);
+    if (!identity || scan.issue || scan.conflict || scan.txCorrupt || load.kind === 'UNSUPPORTED') return null;
+    const tx = scan.transaction;
+    if (tx?.expectedRevision === null || (!tx && !scan.history && !highest)) {
+      const trusted = this.trustedFirstCandidate(scan, identity, tx);
+      if (trusted !== null) return trusted.state;
+      if (scan.history !== null) return null;
+      const memory = this.firstCommitMemoryCandidate(scan, identity, options);
+      return memory !== null && !memory.conflict ? memory.state : null;
+    }
+    if (!tx && !this.verification) return null;
+    if (highest?.kind !== 'VALID' || !scan.floor) return null;
+    if (tx && highest.envelope.revision === tx.targetRevision) {
+      if (highest.slot !== tx.slot || highest.envelope.sha256 !== tx.candidate) return null;
+      const previous = scan.complete.find(slot => slot.envelope.revision === tx.expectedRevision);
+      return previous?.kind === 'VALID' ? highest.state : null;
+    }
+    if (highest.envelope.revision !== scan.floor ||
+        (tx && highest.envelope.revision !== tx.expectedRevision)) return null;
+    return highest.state;
+  }
+
+  private recoveryClockValid(state: Readonly<GameState>, wall: number | undefined): boolean {
+    return wall === undefined || (Number.isSafeInteger(wall) && wall >= state.clock.highWaterMs);
   }
 
   /**
@@ -444,24 +539,23 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     if (!identity || scan.issue || scan.conflict || scan.txCorrupt || load.kind === 'UNSUPPORTED') return load;
     const tx = scan.transaction;
     if (tx?.expectedRevision === null || (!tx && !scan.history && !highest)) {
-      const memory = ((): { state: Readonly<GameState>; conflict: boolean } | null => {
-        const candidate = options.initialCommitState;
-        if (this.initial?.epoch !== identity.epoch || !candidate || candidate.saveEpoch !== identity.epoch) return null;
-        const envelope = makeEnvelope(candidate, '1');
-        if (envelope.sha256 !== this.initial.hash || (tx && envelope.sha256 !== tx.candidate)) return null;
-        return { state: candidate, conflict: highest !== undefined && highest.envelope.sha256 !== envelope.sha256 };
-      })();
+      // D03: trusted physical history decides first. A confirmed revision 1 is
+      // always checkpointed at the next physical revision, whether or not the
+      // original in-memory candidate still exists (BE009-R2-F01).
+      const trusted = this.trustedFirstCandidate(scan, identity, tx);
+      if (trusted !== null) return this.checkpoint(scan, trusted, identity, mutate);
+      if (scan.history !== null) {
+        // Confirmed history exists but does not satisfy the trusted exception;
+        // never fall back to the unconfirmed first-candidate path.
+        return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
+      }
+      const memory = this.firstCommitMemoryCandidate(scan, identity, options);
       if (memory !== null) {
         if (memory.conflict) return this.frozen(scan, 'CONCURRENT_RECOVERY_STATE_CHANGED');
         const commit = await this.writeCandidate(memory.state, scan, identity, null, mutate);
         if (commit.kind !== 'COMMITTED') return this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
         return this.recoveredLoad();
       }
-      // D03: after a refresh the original in-memory candidate may be gone while
-      // the transaction, target slot and trusted history already agree on the
-      // exact first candidate. Recover only from that locked disk evidence.
-      const trusted = this.trustedFirstCandidate(scan, identity, tx);
-      if (trusted !== null) return this.checkpoint(scan, trusted, identity, mutate);
       return this.frozen(scan, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
     }
     if (!tx && !this.verification) return load;
@@ -472,7 +566,9 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       }
       const previous = scan.complete.find(s => s.envelope.revision === tx.expectedRevision);
       if (previous?.kind !== 'VALID') return this.frozen(scan, 'REVISION_REGRESSION_PENDING_RECOVERY');
-      validateSaveTransition(previous.state, highest.state);
+      validateSaveTransition(previous.state, highest.state, {
+        ledgerCompat: previous.legacy !== undefined || highest.legacy !== undefined,
+      });
       // The locked scan already verified the full candidate. Confirm it without
       // overwriting it, then prove further writes on a different slot.
       mutate();
@@ -488,7 +584,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
 
   private async checkpoint(scan: Scan, slot: ValidSlot, identity: SaveIdentity, mutate: Mutation): Promise<LoadResult> {
     const commit = await this.writeCandidate(slot.state, scan, identity, slot.envelope.revision, mutate);
-    return commit.kind === 'COMMITTED' ? this.recoveredLoad() : this.frozen(scan, 'WRITE_CAPABILITY_UNAVAILABLE');
+    return commit.kind === 'COMMITTED' ? this.recoveredLoad() : this.failureAfterWrite();
   }
 
   private async recoveredLoad(): Promise<LoadResult> {
@@ -541,11 +637,40 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     return this.clearTask(binding, authorization);
   }
 
-  private authorizationValid(authorization: DeleteAuthorization): boolean {
+  /** Highest same-generation trusted clock evidence from the locked scan. */
+  private clockEvidenceFloor(scan: Scan, identity: SaveIdentity | null): number {
+    let floor = 0;
+    for (const slot of scan.complete) {
+      if (slot.kind !== 'VALID') continue;
+      if (identity && slot.envelope.epoch !== identity.epoch) continue;
+      const value = slot.state.clock.highWaterMs;
+      if (Number.isSafeInteger(value)) floor = Math.max(floor, value);
+    }
+    return floor;
+  }
+
+  private authorizationValid(authorization: DeleteAuthorization, evidenceFloor: number): boolean {
     const wall = authorization.now();
-    return isId(authorization.token) && Number.isSafeInteger(authorization.issuedAt) &&
-      Number.isSafeInteger(authorization.expiresAt) &&
-      Number.isSafeInteger(wall) && wall >= authorization.issuedAt && wall <= authorization.expiresAt;
+    if (!isId(authorization.token) || !Number.isSafeInteger(authorization.issuedAt) ||
+        !Number.isSafeInteger(authorization.expiresAt) || !Number.isSafeInteger(wall)) {
+      return false;
+    }
+    // The lock-time sample must stay inside the original window and must not
+    // fall below any trustworthy lower bound already observed by this operation
+    // (confirmation sample, accepted high-water, locked evidence high-water).
+    const trustedFloor = Math.max(
+      authorization.issuedAt,
+      Number.isSafeInteger(authorization.trustedFloorMs) ? authorization.trustedFloorMs! : authorization.issuedAt,
+      evidenceFloor,
+    );
+    if (wall < trustedFloor || wall > authorization.expiresAt) return false;
+    const monotonicAtConfirm = authorization.monotonicAtConfirm;
+    const monotonicNow = authorization.monotonicNow?.();
+    if (Number.isSafeInteger(monotonicAtConfirm) && Number.isSafeInteger(monotonicNow) &&
+        monotonicNow! < monotonicAtConfirm!) {
+      return false;
+    }
+    return true;
   }
 
   private clearTask(binding: DeleteBinding, authorization: DeleteAuthorization | null): Promise<Result<void>> {
@@ -558,7 +683,8 @@ export class ThreeSlotSaveRepository implements SaveRepository {
       if (!previous) return fail('SAVE_CORRUPT', 'generation cannot be established');
       // The final authorization check must remain between the evidence scan and
       // the first possible persistent modification.
-      if (authorization !== null && !this.authorizationValid(authorization)) {
+      if (authorization !== null &&
+          !this.authorizationValid(authorization, this.clockEvidenceFloor(scan, previous))) {
         return fail('CONFIRM_REQUIRED', 'delete authorization is no longer valid');
       }
       const retired = new Set([...(scan.generation?.retired ?? []), previous.epoch]);

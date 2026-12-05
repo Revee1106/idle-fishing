@@ -1,0 +1,271 @@
+A->B diagnostic {"first":{"status":"FROZEN","reason":"TX_STATE_CORRUPT","confirmedFloor":"1","backupRevision":"1","corruptMarkerPreview":{"canConfirmRecovery":true,"domain":"review-domain","identity":{"generation":"1","epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b"},"corruptMarkerSha256":"1b27b9bcbf5746c9dc89a83e55c49b4651fdf6f4174b548da7e4e196e4489dcf","verifiedRevision":"1","slotsSnapshotSha256":"f86582aac51f1ab54b673e6252184b96a334364e26611ef520d5f9514cc3be31","warning":"Confirm a full verification write of the current save.","confirmation":{"binding":{"domain":"review-domain","expectedCorruptMarkerSha256":"1b27b9bcbf5746c9dc89a83e55c49b4651fdf6f4174b548da7e4e196e4489dcf","expectedSlotsSnapshotSha256":"f86582aac51f1ab54b673e6252184b96a334364e26611ef520d5f9514cc3be31","expectedValidRevision":"1","identity":{"epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b","generation":"1"}},"token":"1e6eb74a-eab5-4eeb-a151-bdadaa1c9144"}}},"app":{"status":"FROZEN","reason":"CONCURRENT_RECOVERY_STATE_CHANGED","confirmedFloor":null,"corruptMarkerPreview":{"canConfirmRecovery":true,"domain":"review-domain","identity":{"generation":"1","epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b"},"corruptMarkerSha256":"f47d431006a3d7823812bef2ba1a71d7b8fb031c183b7b8980b13ca9e6eaea50","verifiedRevision":"1","slotsSnapshotSha256":"f86582aac51f1ab54b673e6252184b96a334364e26611ef520d5f9514cc3be31","warning":"Confirm a full verification write of the current save.","confirmation":{"binding":{"domain":"review-domain","expectedCorruptMarkerSha256":"f47d431006a3d7823812bef2ba1a71d7b8fb031c183b7b8980b13ca9e6eaea50","expectedSlotsSnapshotSha256":"f86582aac51f1ab54b673e6252184b96a334364e26611ef520d5f9514cc3be31","expectedValidRevision":"1","identity":{"epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b","generation":"1"}},"token":"2f36e348-d13c-413c-80cf-4695792e8ddb"}}},"diskB":{"kind":"FROZEN","reason":"TX_STATE_CORRUPT","confirmedFloor":"1","backup":{"epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b","revision":"1"},"corruptMarkerPreview":{"canConfirmRecovery":true,"domain":"review-domain","identity":{"generation":"1","epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b"},"corruptMarkerSha256":"f47d431006a3d7823812bef2ba1a71d7b8fb031c183b7b8980b13ca9e6eaea50","verifiedRevision":"1","slotsSnapshotSha256":"f86582aac51f1ab54b673e6252184b96a334364e26611ef520d5f9514cc3be31","warning":"Confirm a full verification write of the current save.","confirmation":{"binding":{"domain":"review-domain","expectedCorruptMarkerSha256":"f47d431006a3d7823812bef2ba1a71d7b8fb031c183b7b8980b13ca9e6eaea50","expectedSlotsSnapshotSha256":"f86582aac51f1ab54b673e6252184b96a334364e26611ef520d5f9514cc3be31","expectedValidRevision":"1","identity":{"epoch":"0ad3bc2e-8d36-46ef-bb56-c0d07e57523b","generation":"1"}},"token":"b1949d28-6ae3-4884-8daa-6bcea5d10590"}}}}
+✖ R-A06 real files: A -> B -> C, clock gate, authoritative floor and backup (87.8248ms)
+A->B revision change {"inApp":{"status":"FROZEN","reason":"CONCURRENT_RECOVERY_STATE_CHANGED","confirmedFloor":null,"corruptMarkerPreview":{"canConfirmRecovery":true,"domain":"review-domain","identity":{"generation":"1","epoch":"a14357f0-d6ff-4509-97b0-461479d47fde"},"corruptMarkerSha256":"c8fae17436279065cb38b54493aea96a17f122dd6de0e7522801430bd72bb30f","verifiedRevision":"2","slotsSnapshotSha256":"83eaf2aae5a8153ec37ff44cfd6d5dc98fe863f0ba6a1fbb1e5002f7b34e8f0d","warning":"Confirm a full verification write of the current save.","confirmation":{"binding":{"domain":"review-domain","expectedCorruptMarkerSha256":"c8fae17436279065cb38b54493aea96a17f122dd6de0e7522801430bd72bb30f","expectedSlotsSnapshotSha256":"83eaf2aae5a8153ec37ff44cfd6d5dc98fe863f0ba6a1fbb1e5002f7b34e8f0d","expectedValidRevision":"2","identity":{"epoch":"a14357f0-d6ff-4509-97b0-461479d47fde","generation":"1"}},"token":"cb724bce-c048-4c85-9730-f2da11a5037d"}}},"diskFloor":"2"}
+✖ R-A06 direct refreshed confirmation and application view on changed confirmed revision (76.8603ms)
+✔ R-A10 real ordinary sold fish retention: UNKNOWN (60.7666ms)
+✔ R-A10 real ordinary sold fish retention: confirmed empty (48.8924ms)
+✔ R-A10 real ordinary sold fish retention: permanent (47.4749ms)
+{"label":"clear important links","result":{"kind":"COMMITTED","revision":"2"},"reopenedRevision":"2","actual":{"cast":{"baitReferenceGold":"0","level":"1","requiredLineM":5,"selection":{"baitId":"bait.free","lineId":"line.basic","positionId":"position.pond.shore","regionId":"region.pond","rodId":"rod.basic"},"startedAt":1699999999000,"stats":{"agility":"20","luck":"10","perception":"20","skill":"20","strength":"10"},"version":{"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3","schemaVersion":1}},"catchAt":1700000000000,"catchEnvironment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"fish":{"biteAt":1700000000000,"colorId":"normal","environment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"grade":"NORMAL","id":"test.epoch:fish:2","populationId":"population.pond.carp","speciesId":"species.carp","weightG":100},"flags":{"firstColor":false,"firstRegion":false,"firstSpecies":false,"newRecord":false},"id":"test.epoch:archive:2","importantEventIds":[],"rarityAtCatch":"COMMON"},"changedFiles":[["save_history_meta.json","4beca771534a0dc0e67032c524a2a90aaa871b1862202cd02238079e7ffa9127"],["save_slot_1.json","6012d986e36093a683fdc86268fbd23dd90064174c054428d92c503d77ce3639"]]}
+✖ R-A10 adjacent transaction must reject: clear important links (49.0311ms)
+{"label":"replace important event ID","result":{"kind":"COMMITTED","revision":"2"},"reopenedRevision":"2","actual":{"cast":{"baitReferenceGold":"0","level":"1","requiredLineM":5,"selection":{"baitId":"bait.free","lineId":"line.basic","positionId":"position.pond.shore","regionId":"region.pond","rodId":"rod.basic"},"startedAt":1699999999000,"stats":{"agility":"20","luck":"10","perception":"20","skill":"20","strength":"10"},"version":{"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3","schemaVersion":1}},"catchAt":1700000000000,"catchEnvironment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"fish":{"biteAt":1700000000000,"colorId":"normal","environment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"grade":"NORMAL","id":"test.epoch:fish:2","populationId":"population.pond.carp","speciesId":"species.carp","weightG":100},"flags":{"firstColor":false,"firstRegion":false,"firstSpecies":false,"newRecord":false},"id":"test.epoch:archive:2","importantEventIds":["event.extra.dup"],"rarityAtCatch":"COMMON"},"changedFiles":[["save_history_meta.json","1a8fe9f5c36d295a945f75039e67e4f7d3d231b61c24ff33cf4c1ec131e45aa8"],["save_slot_1.json","337cc8afada4a62ac759573ac4eaca82189bc0ea1b7a9c161ca018e76e2a7bda"]]}
+✖ R-A10 adjacent transaction must reject: replace important event ID (48.6092ms)
+{"label":"drop association field","result":{"kind":"COMMITTED","revision":"2"},"reopenedRevision":"2","actual":{"cast":{"baitReferenceGold":"0","level":"1","requiredLineM":5,"selection":{"baitId":"bait.free","lineId":"line.basic","positionId":"position.pond.shore","regionId":"region.pond","rodId":"rod.basic"},"startedAt":1699999999000,"stats":{"agility":"20","luck":"10","perception":"20","skill":"20","strength":"10"},"version":{"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3","schemaVersion":1}},"catchAt":1700000000000,"catchEnvironment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"fish":{"biteAt":1700000000000,"colorId":"normal","environment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"grade":"NORMAL","id":"test.epoch:fish:2","populationId":"population.pond.carp","speciesId":"species.carp","weightG":100},"flags":{"firstColor":false,"firstRegion":false,"firstSpecies":false,"newRecord":false},"id":"test.epoch:archive:2","rarityAtCatch":"COMMON"},"changedFiles":[["save_history_meta.json","478a7fd182a36149de4e1437ee6117d41fe2b933c874ffaa59b02962b1e1c28c"],["save_slot_1.json","9e5d0dcbd92f13643e2fe3e9b00c9bfec677b51cd0f4da684a543bea52f5937d"]]}
+✖ R-A10 adjacent transaction must reject: drop association field (44.3791ms)
+{"label":"drop permanent archive","result":{"kind":"COMMITTED","revision":"2"},"reopenedRevision":"2","actual":null,"changedFiles":[["save_history_meta.json","e71f8ff0e81436f75c0b8ef7aabca74f4a03b317ab1d8aa364066b32909ae49d"],["save_slot_1.json","e56574a6908b6b8ba2c8ecb07d1e9cb2f944ef39add9d18f510f6b7092469a68"]]}
+✖ R-A10 adjacent transaction must reject: drop permanent archive (55.3372ms)
+{"label":"rewrite immutable cast fact","result":{"kind":"COMMITTED","revision":"2"},"reopenedRevision":"2","actual":{"cast":{"baitReferenceGold":"0","level":"1","requiredLineM":6,"selection":{"baitId":"bait.free","lineId":"line.basic","positionId":"position.pond.shore","regionId":"region.pond","rodId":"rod.basic"},"startedAt":1699999999000,"stats":{"agility":"20","luck":"10","perception":"20","skill":"20","strength":"10"},"version":{"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3","schemaVersion":1}},"catchAt":1700000000000,"catchEnvironment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"fish":{"biteAt":1700000000000,"colorId":"normal","environment":{"activeEvents":[],"dayPhaseId":"phase.day","gameMs":0,"regionId":"region.pond","weatherId":"clear"},"grade":"NORMAL","id":"test.epoch:fish:2","populationId":"population.pond.carp","speciesId":"species.carp","weightG":100},"flags":{"firstColor":false,"firstRegion":false,"firstSpecies":false,"newRecord":false},"id":"test.epoch:archive:2","importantEventIds":["event.extra.gold"],"rarityAtCatch":"COMMON"},"changedFiles":[["save_history_meta.json","e0c4c19c485946fb8843a544cdccbc8e798a3fa0aa6cade28654fc1883f70647"],["save_slot_1.json","69f5526714742ab5a078cf9efc693d20ed584b48e1af8534e29d9059e54c6b09"]]}
+✖ R-A10 adjacent transaction must reject: rewrite immutable cast fact (44.1544ms)
+queued deletion {"result":{"ok":true},"reopened":"DELETED","at":1700000060001,"expiresAt":1700000060000}
+✖ R-A05 queued confirmation expires before the exclusive lock is granted (31.5386ms)
+foreign slot clock {"baseline":{"kind":"CORRUPT","detail":"untrusted save generation or conflicting evidence"},"outcome":{"outcome":"FAILED","reason":"CLOCK_ERROR"},"wall":1700000000000,"ownHighWater":1700000000000,"foreignHighWater":1700000010000}
+✖ R-A07 unrelated generation cannot determine recovery CLOCK_ERROR (32.5168ms)
+ledger tail {"result":{"kind":"COMMITTED","revision":"2"},"gold":"225","ledgerTail":{"at":1700000000000,"balanceAfter":"325","configVersion":"cfg.v0.3.0","delta":"100","id":"test.epoch:gold:2","reason":"SALE"}}
+D02 pending {"archive":"test.epoch:archive:2","importantEventIds":[],"rod":"rod.special","achievement":"achievement.capture2-rod"}
+✖ R-A11 physical commit must refuse an inconsistent tail ledger balance (45.8894ms)
+✔ R-A10 D02 achievement-only rod source has no permanent association today (9.0969ms)
+✔ R-A03 restart after clear removed the marker but lost its return: command applied once (47.0657ms)
+✔ R-A02 sustained real-file rolling commits and periodic reopen, independent domains (1437.5578ms)
+confirmed first candidate {"history":{"candidate":"dd800220db2705be3e2f1c1572a52ce06f3f2dff8a2d4152ee17417c03d73892","epoch":"58f4f601-e6bd-4e50-a7d7-8427b17eeda5","generation":"1","revision":"1"},"marker":{"candidate":"dd800220db2705be3e2f1c1572a52ce06f3f2dff8a2d4152ee17417c03d73892","epoch":"58f4f601-e6bd-4e50-a7d7-8427b17eeda5","expectedRevision":null,"generation":"1","requiresWriteVerification":true,"slot":0,"targetRevision":"1"},"outcome":{"outcome":"FAILED","reason":"INITIAL_COMMIT_STATE_UNAVAILABLE"},"before":[["save_generation.json","9a49b41e3cc6d6ba195ce72984e4e6c15657024711db32b784cb3f85bf4bc75a"],["save_history_meta.json","a416125f4fffbb1abbc93d3caaa88fab007ea020e064c1969bf9e6a6a05a53f3"],["save_slot_0.json","bcc2983635b30b501c812d71f05c3c1dd8f699bf101578945a7a77cab22404f5"],["save_tx_state.json","f6333b18e8ea42ce85083ead2af3a5a9968d43459ac96a3b632d038aa65ce21e"]],"after":[["save_generation.json","9a49b41e3cc6d6ba195ce72984e4e6c15657024711db32b784cb3f85bf4bc75a"],["save_history_meta.json","a416125f4fffbb1abbc93d3caaa88fab007ea020e064c1969bf9e6a6a05a53f3"],["save_slot_0.json","bcc2983635b30b501c812d71f05c3c1dd8f699bf101578945a7a77cab22404f5"],["save_tx_state.json","f6333b18e8ea42ce85083ead2af3a5a9968d43459ac96a3b632d038aa65ce21e"]],"displayed":{"status":"FROZEN","reason":"INITIAL_COMMIT_STATE_UNAVAILABLE","confirmedFloor":null}}
+✖ R-A03 confirmed first candidate survives restart when the transaction marker cannot be cleared (27.886ms)
+report child exit 77 report 797f8eb3-4631-4436-a55b-0bd2eccb0cd5:report:1 gold 100
+✔ R-A08 separate process commits a report, exits before report read, and reopen sees it once (925.2178ms)
+cross-instance recovery token {"outcome":"FAILED","reason":"CORRUPT_MARKER_NO_VALID_SAVE"}
+✖ R-A06 application must classify a cross-instance corrupt marker token as stale (30.027ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 7
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3599.7641
+
+✖ failing tests:
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:40:1
+✖ R-A06 real files: A -> B -> C, clock gate, authoritative floor and backup (87.8248ms)
+  AssertionError [ERR_ASSERTION]: the app must display the current authoritative floor
+  
+  null !== '1'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:81:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:85:1
+✖ R-A06 direct refreshed confirmation and application view on changed confirmed revision (76.8603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '2'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:108:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:173:3
+✖ R-A10 adjacent transaction must reject: clear important links (49.0311ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:193:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:173:3
+✖ R-A10 adjacent transaction must reject: replace important event ID (48.6092ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:193:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:173:3
+✖ R-A10 adjacent transaction must reject: drop association field (44.3791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:193:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:173:3
+✖ R-A10 adjacent transaction must reject: drop permanent archive (55.3372ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:193:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:173:3
+✖ R-A10 adjacent transaction must reject: rewrite immutable cast fact (44.1544ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:193:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:201:1
+✖ R-A05 queued confirmation expires before the exclusive lock is granted (31.5386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CONFIRM_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:232:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CONFIRM_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:236:1
+✖ R-A07 unrelated generation cannot determine recovery CLOCK_ERROR (32.5168ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      outcome: 'FAILED',
+  +   reason: 'CLOCK_ERROR'
+  -   reason: 'CONCURRENT_RECOVERY_STATE_CHANGED'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:254:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { outcome: 'FAILED', reason: 'CLOCK_ERROR' },
+    expected: { outcome: 'FAILED', reason: 'CONCURRENT_RECOVERY_STATE_CHANGED' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:257:1
+✖ R-A11 physical commit must refuse an inconsistent tail ledger balance (45.8894ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:269:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:349:1
+✖ R-A03 confirmed first candidate survives restart when the transaction marker cannot be cleared (27.886ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'RECOVERED_VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:371:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'RECOVERED_VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-FULL-REVIEW\evidence\review-probes.test.mjs:415:1
+✖ R-A06 application must classify a cross-instance corrupt marker token as stale (30.027ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'CORRUPT_MARKER_NO_VALID_SAVE'
+  - 'CONCURRENT_RECOVERY_STATE_CHANGED'
+       ^
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-FULL-REVIEW/evidence/review-probes.test.mjs:431:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT_MARKER_NO_VALID_SAVE',
+    expected: 'CONCURRENT_RECOVERY_STATE_CHANGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -194,11 +194,13 @@ for (const fault of ['write', 'readback', 'history', 'clear'] as const) {
       assert.equal(failed.outcome, 'FAILED');
       assert.equal(failed.reason, 'INITIAL_COMMIT_STATE_UNAVAILABLE');
     }
-    // The same-instance exact candidate remains the primary recovery path.
-    // The cross-refresh trusted-history exception (D03) has its own suite.
+    // D03/BE009-R2-F01: when the first candidate was already confirmed by
+    // trusted history and only the marker clear failed, recovery performs the
+    // normal zero-reward checkpoint at revision 2. Partially written candidates
+    // without trusted history remain the same-instance revision 1 path.
     const recovered = await app.recoverSave({ mode: 'STANDARD' });
     assert.equal(recovered.outcome, 'RECOVERED_VALID');
-    assert.equal(recovered.save.revision, '1');
+    assert.equal(recovered.save.revision, fault === 'clear' ? '2' : '1');
     assert.equal(app.read.commandMetadata().runState, 'RUNNING');
     assert.equal(app.read.player().gold, config.initial.gold);
   });

@@ -16,8 +16,18 @@ const grammage = (value: number) => Number.isSafeInteger(value) && value > 0;
 const unique = (ids: readonly string[]) =>
   ids.every((id) => typeof id === 'string' && id.length > 0) && new Set(ids).size === ids.length;
 
+export interface AssetValidationOptions {
+  /**
+   * Internal historical-compatibility probe: keep every per-entry rule but skip
+   * the retained-tail order/closure checks. Formal candidates always use the
+   * default strict mode; only legacy-save recognition may call the structural mode.
+   */
+  readonly ledgerTail?: boolean;
+}
+
 export function validateAssets(
   state: GameState, current: ConfigSnapshot, locked: ConfigSnapshot, versions: VersionResolver,
+  options: AssetValidationOptions = {},
 ): number {
   amount(state.gold);
   const ledgerIds = state.ledger.map(({ id }) => id);
@@ -28,16 +38,18 @@ export function validateAssets(
         !Number.isSafeInteger(entry.at) || entry.at < 0 || entry.at > state.cursorMs ||
         (entry.reason === 'AUTO_SALE' && !entry.autoSale?.fishId)) invalid('invalid retained gold ledger entry');
   }
-  for (let index = 1; index < state.ledger.length; index += 1) {
-    const previous = state.ledger[index - 1];
-    const entry = state.ledger[index];
-    if (entry.at < previous.at ||
-        BigInt(previous.balanceAfter) + BigInt(entry.delta) !== BigInt(entry.balanceAfter)) {
-      invalid('inconsistent retained gold ledger sequence');
+  if (options.ledgerTail !== false) {
+    for (let index = 1; index < state.ledger.length; index += 1) {
+      const previous = state.ledger[index - 1];
+      const entry = state.ledger[index];
+      if (entry.at < previous.at ||
+          BigInt(previous.balanceAfter) + BigInt(entry.delta) !== BigInt(entry.balanceAfter)) {
+        invalid('inconsistent retained gold ledger sequence');
+      }
     }
-  }
-  if (state.ledger.length > 0 && state.ledger[state.ledger.length - 1].balanceAfter !== state.gold) {
-    invalid('retained gold ledger does not close at the current balance');
+    if (state.ledger.length > 0 && state.ledger[state.ledger.length - 1].balanceAfter !== state.gold) {
+      invalid('retained gold ledger does not close at the current balance');
+    }
   }
   const level = amount(state.level);
   if (level < 1n || amount(state.xpInLevel) > amount(state.totalXp) ||

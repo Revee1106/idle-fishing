@@ -1,0 +1,205 @@
+✖ LEGACY-R3-01: original twelve same-millisecond buys load and persist a strict checkpoint (27.5131ms)
+✖ LEGACY-R3-02: same-millisecond 9->10 keeps the verifiable closing suffix (15.1092ms)
+✖ LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix (12.7452ms)
+✖ LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail (51.5798ms)
+✔ LEGACY-R3-05: a legal continuous save is never rewritten (46.3301ms)
+✖ LEGACY-R3-06: compat slot failure stays frozen and recovers without asset change (34.6566ms)
+✖ LEGACY-R3-06: compat history failure stays frozen and recovers without asset change (38.3307ms)
+✖ LEGACY-R3-06: compat clear failure stays frozen and recovers without asset change (30.7066ms)
+✖ LEGACY-R3-07: pending legacy candidate binds history hash and recovers strictly (65.8772ms)
+✔ LEGACY-R3-08: a fresh candidate with a broken ledger or tampered tail is rejected (38.6383ms)
+✔ LEGACY-R3-09: unrecognized illegal shapes never pass the compatibility entry (36.6121ms)
+✔ LEGACY-R3-10: dropped automatic-sale detail cannot silently unprotect an archive (36.476ms)
+✔ LEGACY-R3-11: an application opens the compatible save and keeps buying, saving and reopening (127.6293ms)
+✔ DELETE-R3-01: an observable rollback between the confirmation sample and the locked sample is refused (72.969ms)
+✔ DELETE-R3-02: the locked sample cannot fall below the application accepted high-water (81.2095ms)
+✔ DELETE-R3-03: repository authorization reconstructs the confirmation floor, boundary and monotonic guard (50.5228ms)
+✔ D03-R3-01 (A): an unconfirmed same-instance first candidate still recovers at revision 1 (77.854ms)
+✔ D03-R3-02 (B): a confirmed first candidate recovers at revision 2 even with the original memory candidate (68.1043ms)
+✔ D03-R3-03 (C): a refreshed application checkpoints the confirmed candidate at revision 2 (61.3797ms)
+✔ D03-R3-04: confirmed history with conflicting evidence freezes without a new revision 1 (32.9559ms)
+✔ D03-R3-05: confirmed history with a missing target slot also refuses the memory fallback (23.7164ms)
+✖ FR-006-R3-01: rewriting or dropping already-confirmed ledger entries is rejected (95.497ms)
+✔ FR-006-R3-02: a legal prefix trim plus append keeps the suffix identity (65.436ms)
+✔ FR-008-R3-01: archive transition builds the retained reference set once (27.397ms)
+✔ FR-004-R3-01: an unbound same-epoch high slot cannot decide a clock diagnosis (66.6712ms)
+✔ FR-005-R3-01: a failed checkpoint clear publishes the freshly confirmed floor and backup (88.16ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 17
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1138.8857
+
+✖ failing tests:
+
+test at tests\backend\be-009\legacy-ledger.test.ts:84:1
+✖ LEGACY-R3-01: original twelve same-millisecond buys load and persist a strict checkpoint (27.5131ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:90:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:106:1
+✖ LEGACY-R3-02: same-millisecond 9->10 keeps the verifiable closing suffix (15.1092ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'legacy.epoch:gold:10',
+  +   'legacy.epoch:gold:11',
+      'legacy.epoch:gold:12',
+  -   'legacy.epoch:gold:8',
+  -   'legacy.epoch:gold:9'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:111:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'legacy.epoch:gold:10', 'legacy.epoch:gold:11', 'legacy.epoch:gold:12' ],
+    expected: [ 'legacy.epoch:gold:12', 'legacy.epoch:gold:8', 'legacy.epoch:gold:9' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:120:1
+✖ LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix (12.7452ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'legacy.epoch:gold:100',
+  +   'legacy.epoch:gold:101',
+      'legacy.epoch:gold:102',
+  -   'legacy.epoch:gold:98',
+  -   'legacy.epoch:gold:99'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:125:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'legacy.epoch:gold:100', 'legacy.epoch:gold:101', 'legacy.epoch:gold:102' ],
+    expected: [ 'legacy.epoch:gold:102', 'legacy.epoch:gold:98', 'legacy.epoch:gold:99' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:134:1
+✖ LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail (51.5798ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'CORRUPT' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:144:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:165:3
+✖ LEGACY-R3-06: compat slot failure stays frozen and recovers without asset change (34.6566ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'VALID' !== 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:185:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'VALID',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:165:3
+✖ LEGACY-R3-06: compat history failure stays frozen and recovers without asset change (38.3307ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'VALID' !== 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:185:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'VALID',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:165:3
+✖ LEGACY-R3-06: compat clear failure stays frozen and recovers without asset change (30.7066ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'VALID' !== 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:185:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'VALID',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:200:1
+✖ LEGACY-R3-07: pending legacy candidate binds history hash and recovers strictly (65.8772ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:220:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\r3-ledger-transition.test.ts:32:1
+✖ FR-006-R3-01: rewriting or dropping already-confirmed ledger entries is rejected (95.497ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/r3-ledger-transition.test.ts:53:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

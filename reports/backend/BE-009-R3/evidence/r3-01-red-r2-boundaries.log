@@ -1,0 +1,167 @@
+initial {"mode":"A","beforeHistory":null,"beforeTx":{"body":{"candidate":"c331f1219137d40fb3d4d2eb22e2177f0b81c8f86283804c227e9ed29e60e314","epoch":"ce45c55e-7396-4a66-81cb-f13862da0642","expectedRevision":null,"generation":"1","requiresWriteVerification":true,"slot":0,"targetRevision":"1"},"sha256":"fe0dd4bb227567858e3e7bd06d537bc20bd613d26af592b51369aca5d6aaf569"},"afterHistory":{"body":{"candidate":"c331f1219137d40fb3d4d2eb22e2177f0b81c8f86283804c227e9ed29e60e314","epoch":"ce45c55e-7396-4a66-81cb-f13862da0642","generation":"1","revision":"1"},"sha256":"e078569466b8be3d3a29b47d163ae58ad29f4191c1f3c706993cdb481550f416"},"afterTx":null,"physicalWrites":[["save_slot_0.json","1","c331f1219137d40fb3d4d2eb22e2177f0b81c8f86283804c227e9ed29e60e314"]],"observedRevisions":["1",null,null],"result":"RECOVERED_VALID","revision":"1","stateEqual":true}
+✔ INITIAL A exact physical checkpoint and business state (64.262ms)
+initial {"mode":"B","beforeHistory":{"body":{"candidate":"f894e0194dfcb8470e236bd37529b704668b89b145b2a0ef68d4f3c2e3076ee1","epoch":"21f78461-924c-45ee-b7a4-d0718eea0765","generation":"1","revision":"1"},"sha256":"ca3acbd9081ea29c80f53e60e0b713d45bc1d8ef7fd9160074173699c6e5e284"},"beforeTx":{"body":{"candidate":"f894e0194dfcb8470e236bd37529b704668b89b145b2a0ef68d4f3c2e3076ee1","epoch":"21f78461-924c-45ee-b7a4-d0718eea0765","expectedRevision":null,"generation":"1","requiresWriteVerification":true,"slot":0,"targetRevision":"1"},"sha256":"7d81e1dea5903a02951548000a9946a1d7c9d1810d361d489941fbf48458ddb2"},"afterHistory":{"body":{"candidate":"f894e0194dfcb8470e236bd37529b704668b89b145b2a0ef68d4f3c2e3076ee1","epoch":"21f78461-924c-45ee-b7a4-d0718eea0765","generation":"1","revision":"1"},"sha256":"ca3acbd9081ea29c80f53e60e0b713d45bc1d8ef7fd9160074173699c6e5e284"},"afterTx":null,"physicalWrites":[["save_slot_1.json","1","f894e0194dfcb8470e236bd37529b704668b89b145b2a0ef68d4f3c2e3076ee1"]],"observedRevisions":["1","1",null],"result":"RECOVERED_VALID","revision":"1","stateEqual":true}
+✖ INITIAL B exact physical checkpoint and business state (49.4186ms)
+initial {"mode":"C","beforeHistory":{"body":{"candidate":"bd61928cd119691371e1cd2025fb84ef54e9c1ba3c6effac0a69917bd56b3255","epoch":"7dbf31d4-7c85-4c67-ad9d-5d03b93aa1a2","generation":"1","revision":"1"},"sha256":"4d275a11e66b6cd7c9f85f6d900504b6769ff1dabd2a73b0b677adb06118a4b5"},"beforeTx":{"body":{"candidate":"bd61928cd119691371e1cd2025fb84ef54e9c1ba3c6effac0a69917bd56b3255","epoch":"7dbf31d4-7c85-4c67-ad9d-5d03b93aa1a2","expectedRevision":null,"generation":"1","requiresWriteVerification":true,"slot":0,"targetRevision":"1"},"sha256":"8e851bc76b7553a60084aa5a995905c5a494816d7f09a6843fbcf95d69bfd20a"},"afterHistory":{"body":{"candidate":"17c171d44d1463bc6eb29bb809de21691f5ff34bc8eced59c3f719295e594c9e","epoch":"7dbf31d4-7c85-4c67-ad9d-5d03b93aa1a2","generation":"1","revision":"2"},"sha256":"c34db4797a77cd6627ab9c9a3bf5d00f853f00a216733677cd54749bc778f372"},"afterTx":null,"physicalWrites":[["save_slot_1.json","2","17c171d44d1463bc6eb29bb809de21691f5ff34bc8eced59c3f719295e594c9e"]],"observedRevisions":["1","2",null],"result":"RECOVERED_VALID","revision":"2","stateEqual":true}
+✔ INITIAL C exact physical checkpoint and business state (42.0857ms)
+delete observable rollback {"observed":[1700000060000,1700000000001],"issuedAt":1700000000000,"expiresAt":1700000060000,"outcome":{"ok":true},"read":"DELETED","before":[["save_generation.json","ff489e77850f3ccab6eb24007a1a14b6a4baaf20e8a6e82a04f02310f492bc8c"],["save_history_meta.json","ec23693ae449c1fc886d73cee8bba6e7524e9b0a255c784acfcf5f30b6612ff0"],["save_slot_0.json","83549bb4533acaa44953b59903aca9fa4a4aed405655bb638d060e03eb67c258"]],"after":[["save_generation.json","e3ea4c1280405276d5266b1107969f675cd73548ef5351c4f9fe431a6293d3f3"]]}
+✖ DELETE observed in-window rollback between application and locked samples (36.0467ms)
+unconfirmed slot as clock authority {"view":{"status":"FROZEN","reason":"REVISION_REGRESSION_PENDING_RECOVERY","confirmedFloor":"1","backupRevision":"2"},"outcome":{"outcome":"FAILED","reason":"CLOCK_ERROR"},"actualWall":1700000000000,"confirmedHighWater":1700000000000,"unconfirmedHighWater":1700000010000}
+✖ CLOCK a non-adoptable higher same-epoch slot cannot decide a rollback diagnosis (36.564ms)
+✔ CLOCK highest complete unsupported slot keeps its version diagnosis (31.2988ms)
+after successful history write and failed clear {"recovery":{"outcome":"FAILED","reason":"WRITE_CAPABILITY_UNAVAILABLE"},"actual":{"kind":"FROZEN","reason":"PENDING_RECOVERY_REQUIRED","confirmedFloor":"2","backup":{"epoch":"99ca0f48-050c-4d81-a121-30786d01c317","revision":"2"}},"view":{"status":"FROZEN","reason":"WRITE_CAPABILITY_UNAVAILABLE","confirmedFloor":"1","backupRevision":"1"},"bytes":[["save_generation.json","812b2f286c84ec55b1082035c86abb45a9fc45f5356acedbaafab4bfac60d734"],["save_history_meta.json","f86d4ba16dd5180940fa7ce4ab35c5805bd18fdccf2b16d7906fb437eac218f2"],["save_slot_0.json","7320fb19a6a3ff9bc41f867929a7eb0bed617654996d87a41e0dafb650001ad6"],["save_slot_1.json","69947903e4588c923501425605d2f27e627e630889c52ea651d50ea459144787"],["save_tx_state.json","caf6797a86425467e846c4746562df1e23042fee9b09fe586dce7ca1f76839a7"]]}
+✖ DIAG checkpoint clear failure must expose the newly confirmed floor (64.7852ms)
+✔ D02 achievement grant, sell, real write/read, two-field trim and public projection (64.5066ms)
+archive benchmark {"removed":1500,"referenceBuilds":1500,"observedMs":5.745499999999993,"physicalMs":122.03989999999999,"references":{"held":1,"history":10,"recordScopes":5,"retainedReports":0}}
+✔ ARCHIVE batch legal physical trim repeats reference scans (456.6542ms)
+historical R1 ledger {"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"entries":[["legacy:gold:7","107"],["legacy:gold:8","108"],["legacy:gold:9","109"]],"gold":"112","modern":"CORRUPT","validation":{"code":"SAVE_CORRUPT","retryable":false,"detail":"retained gold ledger does not close at the current balance"},"unchanged":true}
+✖ LEDGER legal R1 writer at a single timestamp still opens at same schema and engine (421.8562ms)
+ledger confirmed rewrite {"outcome":{"kind":"COMMITTED","revision":"2"},"ledger":[{"at":1700000000000,"balanceAfter":"160","configVersion":"cfg.v0.3.0","delta":"60","id":"ledger:gold:1","reason":"EVENT"},{"at":1700000000000,"balanceAfter":"120","configVersion":"cfg.v0.3.0","delta":"-40","id":"ledger:gold:2","reason":"BAIT_BUY"}],"gold":"120","goldIn":"50","goldOut":"30"}
+✖ LEDGER well-balanced rewrite of an already committed record is not a retained suffix (49.6828ms)
+delete highWater observed mismatch {"precheckRejection":{"ok":false,"error":{"code":"CONFIRM_REQUIRED","retryable":false,"detail":"the wall clock moved before the stored high-water mark"}},"outcome":{"ok":true},"authorizationIssuedAt":1700000001000,"currentHighWater":1700000002000,"lockSample":1700000001001,"final":"DELETED"}
+✖ DELETE locked sample must respect the in-memory high-water precheck (56.0299ms)
+✔ ARCHIVE real manual lock, tank ownership changes and whole-generation deletion stay legal (84.7921ms)
+✔ ARCHIVE expired report pruning remains legal and protects the most recent report (3928.1923ms)
+✔ D02 candidate slot failure cannot publish special rod; real recovery and commit award it once (77.722ms)
+✔ D03 refresh with unreadable non-target slot cannot adopt a confirmed first candidate (39.597ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 9
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6195.2924
+
+✖ failing tests:
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:52:3
+✖ INITIAL B exact physical checkpoint and business state (49.4186ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '1'
+  -   '2'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:96:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '1' ],
+    expected: [ '2' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:102:1
+✖ DELETE observed in-window rollback between application and locked samples (36.0467ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CONFIRM_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:120:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CONFIRM_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:124:1
+✖ CLOCK a non-adoptable higher same-epoch slot cannot decide a rollback diagnosis (36.564ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'CLOCK_ERROR'
+  - 'REVISION_REGRESSION_PENDING_RECOVERY'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:140:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CLOCK_ERROR',
+    expected: 'REVISION_REGRESSION_PENDING_RECOVERY',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:160:1
+✖ DIAG checkpoint clear failure must expose the newly confirmed floor (64.7852ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== '2'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:182:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:270:1
+✖ LEDGER legal R1 writer at a single timestamp still opens at same schema and engine (421.8562ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'CORRUPT' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:291:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:295:1
+✖ LEDGER well-balanced rewrite of an already committed record is not a retained suffix (49.6828ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'COMMITTED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:316:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'COMMITTED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at reports\backend\BE-009-R3\evidence\r3-r2-boundaries-red.test.mjs:321:1
+✖ DELETE locked sample must respect the in-memory high-water precheck (56.0299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'CONFIRM_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-r2-boundaries-red.test.mjs:357:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'CONFIRM_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
