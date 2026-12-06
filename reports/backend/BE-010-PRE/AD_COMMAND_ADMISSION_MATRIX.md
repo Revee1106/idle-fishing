@@ -1,57 +1,79 @@
-# BE-010-PRE · 广告请求与普通命令准入矩阵
+# BE-010-PRE · 广告请求与普通命令准入矩阵（R1 修订）
+
+> **R1 修订（BE-010-PRE-R1）**：本文件已按 D-04（活动窗口含 COMPLETED）与 D-05 拟采用 C 全面更新，取代原 PRE 版本。D-05 的最终产品选择仍需负责人确认。
 
 - 命令全集：`packages/contracts/src/index.ts:125-131`（19 条）。
-- 活动窗口定义：**【建议】** `ads.request.status ∈ {CREATED, SHOWING, COMPLETED}`；终态 `REWARDED/FAILED/CANCELLED` 不阻断普通命令。
+- 活动窗口（**已批准 D-04**）：`ads.request.status ∈ {CREATED, SHOWING, COMPLETED}`；终态 `REWARDED/FAILED/CANCELLED` 不阻断普通命令。
 - 准入语义：业务拒绝发生在正常参数/序号/推进校验之后，**消费 seq 并持久化拒绝回执**（17 §1）；参数/运行态等入队前拒绝不消费 seq。
-- 标注：**【批准】** 来自 19 §8.1/§8.3、17、18；**【建议】** 待裁决（`DESIGN_DECISIONS_REQUIRED.md` D-04/D-05）。
+- 标注：**【已批准】** 来自 19/17/18 与 R1 决议；**【拟采用/待确认】** D-05 C。
 
-## 1. 总体规则
+## 1. 总体规则（D-05 拟采用 C）
 
-- 允许：只读查询（无 seq、无副作用）、`tick`/时间推进、自动钓鱼与结算、`onHide/onShow` 生命周期、内部广告回调。
-- 阻断：**会直接改变金币/库存/归属/属性**的玩家命令；第二个 `BEGIN_AD`。
-- 不阻断但需保持预留：自动补货、自动出售、离线检查点、成就/事件/鱼饵奖励等**内部**入库路径必须尊重 `baitReservation`（见 `AD_REWARD_AND_RESERVATION_SPEC.md` §5）。
+- **允许**：
+  - 只读查询（无 seq、无副作用）；
+  - 正常时间推进 `tick()`；
+  - **已有**自动钓鱼与自动结算（不新增玩家命令）；
+  - 内部奖励/成就/补货（必须遵守 `baitReservation`）；
+  - 平台生命周期 `onHide/onShow`；
+  - 内部广告回调/看门狗任务。
+- **阻断**：活动窗口内**全部玩家新写命令**（含钓鱼控制、选择、策略、属性、经济、归属、新广告请求），返回 `AD_IN_PROGRESS`。
+- **幂等重放**：同 seq+hash 的历史命令重放**优先于**活动窗口 gate，返回原存储回执，不视为新的活动期间写命令。
+- 自动补货、事件奖励及成就奖励继续遵守库存预留（见 `AD_REWARD_AND_RESERVATION_SPEC.md` §3/§5）。
 
-## 2. 逐条命令准入
+## 2. 逐条命令准入（活动窗口内）
 
-| # | Command | 类别 | CREATED/SHOWING | COMPLETED | 返回 | 消费 seq | 资产影响 | 依据/备注 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | `START_FISHING` | 钓鱼控制 | **【建议】允许** | 允许 | 正常 | 是 | 可能内部自动补货（需尊重预留） | 19 §8.1"允许正常钓鱼"；若负责人要求严格"无资产"，需改为阻断（D-05） |
-| 2 | `STOP_FISHING` | 钓鱼控制 | 允许 | 允许 | 正常 | 是 | 无直接资产；取消不退饵 | 不改变经济资产 |
-| 3 | `RESUME_FISHING` | 钓鱼控制 | 允许 | 允许 | 正常 | 是 | 无直接资产 | 同上 |
-| 4 | `RESTORE_PREFERRED_BAIT` | 选择/补货 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 可能补货/换饵 | 选择变化可能触发资产 |
-| 5 | `CHANGE_SELECTION` | 选择 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 可能取消尝试/补货 | 选择变化，资产相关 |
-| 6 | `CHANGE_REGION` | 选择 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 可能取消尝试/补货 | 同上 |
-| 7 | `SET_POLICIES` | 策略 | **【建议】允许** | 允许 | 正常 | 是 | 无即时资产；影响后续自动处置 | 非资产命令；若负责人要求冻结经济行为可阻断（D-05） |
-| 8 | `ALLOCATE` | 属性 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 改变属性 | 19 §8.1/§8.3（RESET 播放期间禁止改变属性） |
-| 9 | `RESET`（FREE/GOLD） | 属性/资产 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 改变属性；GOLD 扣金币 | 广告重置只经 `BEGIN_AD{RESET}` |
-| 10 | `BUY` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 扣金币/加库存/购装备 | 典型资产命令 |
-| 11 | `UNLOCK_REGION` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 扣金币/解锁 | — |
-| 12 | `EXPAND_WAREHOUSE` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 扣金币/扩容量 | — |
-| 13 | `SET_FISH_LOCK` | 归属保护 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 改变保护标记（影响自动出售结果） | 建议阻断以冻结经济结果（D-05）；若批准为"非资产"可放行 |
-| 14 | `SELL_FISH` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 加金币/删持有 | 典型资产命令 |
-| 15 | `BUY_TANK` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 扣金币/分配坦克 | 分配对象序号，资产相关 |
-| 16 | `EXPAND_TANK_SLOTS` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 扣金币/扩容 | — |
-| 17 | `UPGRADE_TANK` | 经济 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 扣金币/改 typeId | — |
-| 18 | `MOVE_FISH` | 归属 | **阻断** | 阻断 | `AD_IN_PROGRESS` | 是 | 改归属 | 改变持有/鱼缸占用 |
-| 19 | `BEGIN_AD` | 广告 | **阻断** | **阻断** | `AD_IN_PROGRESS` | 是 | 无 | 19 §8.1"无 active request"；COMPLETED 纳入活动窗口为**【建议】** |
+| # | Command | 类别 | 处理 | 返回 | 消费 seq | 说明 |
+|---|---|---|---|---|---|---|
+| 1 | `START_FISHING` | 钓鱼控制 | **阻断** | `AD_IN_PROGRESS` | 是（新命令） | D-05 C：全部玩家新写命令阻断；已有钓鱼继续自动推进 |
+| 2 | `STOP_FISHING` | 钓鱼控制 | **阻断** | `AD_IN_PROGRESS` | 是 | 同上 |
+| 3 | `RESUME_FISHING` | 钓鱼控制 | **阻断** | `AD_IN_PROGRESS` | 是 | 同上 |
+| 4 | `RESTORE_PREFERRED_BAIT` | 选择/补货 | **阻断** | `AD_IN_PROGRESS` | 是 | 选择/补货 |
+| 5 | `CHANGE_SELECTION` | 选择 | **阻断** | `AD_IN_PROGRESS` | 是 | 选择/资产相关 |
+| 6 | `CHANGE_REGION` | 选择 | **阻断** | `AD_IN_PROGRESS` | 是 | 同上 |
+| 7 | `SET_POLICIES` | 策略 | **阻断** | `AD_IN_PROGRESS` | 是 | D-05 C 冻结玩家写操作 |
+| 8 | `ALLOCATE` | 属性 | **阻断** | `AD_IN_PROGRESS` | 是 | D-12 / D-05 C |
+| 9 | `RESET`（FREE/GOLD） | 属性/资产 | **阻断** | `AD_IN_PROGRESS` | 是 | 广告重置只经 `BEGIN_AD{RESET}` |
+| 10 | `BUY` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 11 | `UNLOCK_REGION` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 12 | `EXPAND_WAREHOUSE` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 13 | `SET_FISH_LOCK` | 归属保护 | **阻断** | `AD_IN_PROGRESS` | 是 | D-05 C 冻结经济结果 |
+| 14 | `SELL_FISH` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 15 | `BUY_TANK` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 16 | `EXPAND_TANK_SLOTS` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 17 | `UPGRADE_TANK` | 经济 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 18 | `MOVE_FISH` | 归属 | **阻断** | `AD_IN_PROGRESS` | 是 | — |
+| 19 | `BEGIN_AD` | 广告 | **阻断** | `AD_IN_PROGRESS` | 是 | 单活动请求（D-04） |
 
-## 3. 只读查询（不消费 seq、不阻断）
+> 终态（`REWARDED/FAILED/CANCELLED`）后，上述命令恢复正常准入。
 
-`read.*`（`commandMetadata/player/fishing/policies/inventory/fish/fishArchive/regions/offers/encyclopedia/records/recordHistory/achievements/discoveries/tanks/tankCatalog/reports/statistics/adOptions/adStatus/admission/equipmentCatalog`）在活动窗口内全部允许；不得读取时钟、推进随机或触发奖励（17 §5）。
+## 3. 幂等重放与序号
 
-## 4. 生命周期间接入口
+- 同 `seq + requestHash` 的重放返回 `state.lastCommandReceipt`，**不推进时间、不重放、不返回 `AD_IN_PROGRESS`**；该检查先于活动窗口 gate（`application.ts:705-729`）。
+- 旧 `seq` 返回 `STALE_COMMAND`；同 `seq` 不同 hash 返回 `COMMAND_CONFLICT`；跳号 `INVALID_ARGUMENT`。
+- 新命令被活动窗口拒绝时：保留已合法推进状态、命令自身无资产变化、消费 seq、写拒绝回执。
+- 拒绝不得清除活动请求、不得释放预留、不得改变配额。
+
+## 4. 只读查询（不消费 seq、不阻断）
+
+`read.*`（`commandMetadata/player/fishing/policies/inventory/fish/fishArchive/regions/offers/encyclopedia/records/recordHistory/achievements/discoveries/tanks/tankCatalog/reports/statistics/adOptions/adStatus/admission/equipmentCatalog`）全部允许；不得读取时钟、推进随机或触发奖励（17 §5）。
+
+## 5. 生命周期间接入口
 
 | 入口 | 活动窗口内 | 说明 |
 |---|---|---|
-| `tick()` | 允许 | 正常推进；可触发广告超时事件（需与成功回调仲裁，D03.3） |
+| `tick()` | 允许 | 正常推进；广告超时由应用 `AdArbiter` 仲裁（D-17） |
 | `onHide()` | 允许 | 创建离线会话；活动请求保留预留/状态 |
 | `onShow()` | 允许 | 先完成离线补算/恢复，再处理广告回调/发奖（19 §8.2） |
 | `recoverSave()` | 允许 | 按 BE-009 协议；恢复后先处理 COMPLETED 发奖 |
 | `requestDelete()/confirmDelete()` | 允许 | 删除后旧请求随旧世代隔离；迟到回调忽略 |
 | `startNewGame()` | 允许（DELETED 时） | 新世代无旧请求；旧回调按 epoch/requestId 拒绝 |
 
-## 5. 拒绝回执与幂等
+## 6. 内部自动路径（允许但必须遵守预留）
 
-- `AD_IN_PROGRESS` 是正常业务拒绝：保留合法推进状态，命令自身无资产变化，写拒绝回执并消费 seq（17 §1）。
-- 同 seq+hash 重放返回已存回执（`application.ts:708-728`），不会重复执行。
-- 拒绝不得清除活动请求、不得释放预留、不得改变配额。
+| 路径 | 活动窗口内 | 约束 |
+|---|---|---|
+| 自动钓鱼/自动结算 | 允许（已有钓鱼） | 不改玩家选择/策略 |
+| 自动补货 | 允许 | `limit - stock - reservation` |
+| 自动出售 | 允许 | 按当前策略；不新增玩家命令 |
+| 事件/成就/鱼饵奖励 | 允许 | 尊重 `baitReservation` |
+| 离线检查点/恢复 | 允许 | 按 BE-009 |

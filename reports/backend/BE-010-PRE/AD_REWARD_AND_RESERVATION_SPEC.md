@@ -2,6 +2,7 @@
 
 - 依据：19 §8.1/§8.3、18 §10、16 经济/补货、`20` AD-T03～AD-T07、TX-T19、CFG-T08。
 - 所有数值来自 `config.ads`；**不新增、不调整**任何广告收益数值。
+- **R1 修订（BE-010-PRE-R1）**：§3 的 COMPLETED 预留描述已按冻结 `start.ts` 更正；权威：`../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §1.5/§2。
 
 ## 1. 五类权益总览
 
@@ -81,9 +82,12 @@
 `baitReservation(state, baitId)`（`packages/game-core/src/engine/start.ts:30-48`）定义：
 
 - 仅当 `request.target.kind === 'BAIT'` 且 `target.baitId === baitId`；
-- `status ∈ {CREATED, SHOWING, COMPLETED}` 且未过 `expiresAt` 时预留 `request.reward`；
-- 终态（REWARDED/FAILED/CANCELLED）或已过期 → 0；
+- **`CREATED/SHOWING` 且未过 `expiresAt`** 时预留 `request.reward`；`CREATED/SHOWING` 过期 → 0；
+- **`COMPLETED` 无论是否过期均持续预留**，直到 `REWARDED/FAILED/CANCELLED`（**R1 更正**；原"COMPLETED 或已过期 → 0"废止）；
+- 终态（REWARDED/FAILED/CANCELLED）→ 0；
 - 非法请求（序号越界、`createdAt/expiresAt` 异常、`COMPLETED` 缺 `completedAt`）→ `INVARIANT_VIOLATION`。
+
+> 该行为严格来自冻结 `start.ts:30-48`：仅 `pending`（CREATED/SHOWING）在 `expiresAt < cursorMs` 时释放；`COMPLETED` 不受 `expiresAt` 限制。
 
 所有真实入库路径必须使用该边界：
 
@@ -109,3 +113,4 @@
 - 其余权益无金币流水。
 - 成就级联复用引擎 FIFO（18 §10）；广告不得触发广告专属成就（CFG08 禁止）。
 - 所有效果、配额、终态、流水、统计、报告标记必须**同一候选事务**提交；失败整笔回滚（18 §12 I01-I12）。
+- **R1 修订**：广告直接奖励（锁值）不等于整笔事务金币增量；合法成就/事件级联可追加金币/鱼饵/XP；AD 流水可能被 R5 同事务合法裁剪。验证见 `../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §2。

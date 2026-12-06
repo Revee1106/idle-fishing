@@ -2,7 +2,8 @@
 
 - 依据：`packages/contracts/src/index.ts`、`packages/game-application/src/ports.ts`、`docs/interfaces/19`、BE-008 冻结报告。
 - 结论先行：**核心持久化契约足够表达完整设计**；需要演进的是**应用内部广告端口**与**BE-008 旧阶段测试**；本轮**不建议**修改公共 `packages/contracts`，**不建议**提升 `schemaVersion` / `engineVersion`。
-- 所有变更方案均为**待负责人批准**，本轮不实施。
+- **R1 修订（BE-010-PRE-R1）**：D-01（端口演进）与 D-07（旧测试迁移）已批准；D-02 采用应用记录时间；新增 D-17（广告超时归属，待批准）。权威：`../BE-010-PRE-R1/CONTRACT_FEASIBILITY_REPORT.md`、`DECISION_DISPOSITION.md`。
+- 本轮仍不实施任何契约/代码变更。
 
 ## 1. 现有类型是否足够
 
@@ -36,7 +37,7 @@ export interface AdCoordinator {
 - 无法表达"先持久化 CREATED、再在队列外启动 SDK"。
 - 无法表达"请求重放不得重复启动播放"（平台侧无持久化知识）。
 
-### 建议方案（D-01，待批准）
+### 已批准方案（D-01 · A）
 
 **方案 A（推荐）**：以公共 `AdProvider`（`contracts.ts:242`）作为正式播放端口：
 
@@ -60,7 +61,8 @@ readonly adProvider?: AdProvider;   // { isAvailable(target); show(requestId,tar
 
 现状：`show(): Promise<'COMPLETED'|'CANCELLED'|'FAILED'>`（无时间戳、无错误码）。
 
-- **建议不修改公共契约**：应用在 promise `.then`（回调到达点）自行采样 `wallNowMs/monotonicNowMs`，并映射失败为稳定 `failureCode`（`AD_TIME_UNVERIFIED` 等内部 Id）。
+- **已批准采用 A（R1）**：应用在 promise `.then`（回调到达点）自行采样 `wallNowMs/monotonicNowMs`，并映射失败为稳定 `failureCode`（`AD_TIME_UNVERIFIED` 等内部 Id）。
+- 兑现正式回调规则需要应用层拥有广告超时仲裁（**D-17**，待批准）；在 D-17 下**不改公共契约**。若 D-17 被否，则按 R1 `CONTRACT_FEASIBILITY_REPORT.md` §2.4 升级为 `CONTRACT_BLOCKED` 并最小调整。
 - 若负责人认为"接收时刻必须由平台提供"（更精确），则需最小扩展，例如：
   ```ts
   show(requestId, target): Promise<{result:'COMPLETED'|'CANCELLED'|'FAILED'; receivedAtWallMs?: Ms; errorCode?: Id}>
@@ -106,7 +108,7 @@ readonly adProvider?: AdProvider;   // { isAvailable(target); show(requestId,tar
   - 只对明确完整观看返回 `COMPLETED`；
   - 未知结果不得当作成功（19 §1）。
 
-## 8. 对 BE-008 测试的影响（必须由负责人裁决）
+## 8. 对 BE-008 测试的影响（D-07 已批准迁移，精确表见 R1）
 
 以下测试编码了旧阶段 `beginAd` 语义，正式化后会失效：
 
@@ -119,7 +121,7 @@ readonly adProvider?: AdProvider;   // { isAvailable(target); show(requestId,tar
 | 多处 `ad.targets.length === 0` | "never reached beginAd" | 改为"never called show"（拒绝路径语义不变） |
 | `tests/backend/be-008/r2-remediation.test.ts:112-118`（R2-01I） | 手工构造 `SHOWING` 请求 → AD_IN_PROGRESS | 与正式语义一致，可保留 |
 
-详见 `DESIGN_DECISIONS_REQUIRED.md` D-07。**不得直接修改历史断言**；需负责人批准迁移方案后，在 BE-010 实现阶段更新测试与夹具。
+**D-07 已批准仅迁移上表所列断言**；精确迁移表见 `../BE-010-PRE-R1/LEGACY_TEST_MIGRATION_PLAN.md`。**本轮不修改任何测试**；在 BE-010 实现阶段执行迁移，且不重写历史结果。
 
 ## 9. 最小设计决议清单（摘要）
 

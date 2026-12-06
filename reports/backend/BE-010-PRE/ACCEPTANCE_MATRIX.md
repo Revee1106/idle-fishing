@@ -1,6 +1,7 @@
 # BE-010-PRE · 实施前验收矩阵
 
 - 本矩阵是 **设计验收规格**，不是已执行测试报告。
+- **R1 修订（BE-010-PRE-R1）**：M5/M6/M8 已按后台回调、COMPLETED 预留、级联/裁剪收口；新增 M5-11～M5-16、M6-09、M7-09～M7-10、M8-11 与 RC-01～RC-06。
 - 分类：**P**=正常正向路径；**R**=正常拒绝路径；**F**=可控故障恢复；**X**=平台待验证（`NOT_RUN`/`BLOCKED`）。
 - 每条包含：初始条件（Init）、输入/事件（Event）、预期状态（State）、资产变化（Asset）、持久化要求（Persist）、可观察结果（Observe）。
 - 现有用例引用：`AD-T01～AD-T08`（20 §5）、`TX-T19`、`CFG-T08`、`SAVE-T08`、`CMD-T04`、`FSM-T04`。
@@ -76,13 +77,19 @@
 | M5-01 | P | 前台有效 | 回调 `<=expiresAt` | COMPLETED | — | completedAt=receiptLogical | 有效 |
 | M5-02 | R | 前台 | 回调 `>expiresAt` | FAILED | 无 | 终态 | AD_EXPIRED |
 | M5-03 | F | 有效回调后队列延迟（同锚点） | 迟到处理 | COMPLETED | 正常 | 用 receiptLogical | 不凭空延长 |
-| M5-04 | F | 回调时后台/离线 | 处理 | FAILED（建议 D-03） | 无 | 终态 | AD_TIME_UNVERIFIED |
+| M5-04 | P | 回调时后台/离线，墙钟 `<=deadline` | 处理（补算后） | COMPLETED→REWARDED | 正常 | completedAt 合法（D-19） | 正常发奖（D-03 修订） |
 | M5-05 | R | 墙钟回拨 | 采样 | CLOCK_ERROR | 无 | 冻结 | 不伪造完成 |
 | M5-06 | P | 发起日 D | 次日成功 | REWARDED | 正常 | 计入 D | AD-T06 |
 | M5-07 | P | 活动请求跨日 | 日切换 | 保留 | — | 发起日计数保留 | 不裁剪 activeDay |
 | M5-08 | P | `completedAt==expiresAt` | 回调 | 有效 | 正常 | — | 边界包含 |
 | M5-09 | R | `cursor==expiresAt+1` | 无回调 | FAILED | 无 | 超时 | 边界排除 |
 | M5-10 | X | 真实设备时钟/真机 | — | — | — | — | `NOT_RUN` |
+| M5-11 | P | 前台 | 极快回调先于 SHOWING | CREATED→COMPLETED | 正常 | COMPLETED | 不回退状态 |
+| M5-12 | F | 推进任务已入队，回调随后到达 | 仲裁 | COMPLETED | 正常 | 核心不自动失败（D-17） | 有效结果优先 |
+| M5-13 | F | 推进等待存档提交时回调到达 | 仲裁 | 不受影响 | 正常 | 正常提交 | 回调后处理 |
+| M5-14 | F | 锚点重建 | 回调 | COMPLETED | 正常 | D-19 表示 | 不因锚点失败 |
+| M5-15 | R | 墙钟 `>deadline` | 回调 | FAILED/AD_EXPIRED | 无 | 终态 | 不夹取合法化 |
+| M5-16 | F | 销毁/删除/新世代 | 旧回调 | 忽略 | 无 | 无 | 不写旧世代 |
 
 ## 6. BAIT 预留与其他库存变动矩阵
 
@@ -96,6 +103,7 @@
 | M6-06 | R | 预留 2 + stock=limit-1 | 任何入库 | 拒绝/裁剪 | 不超限 | 原子 | 预留不变量 |
 | M6-07 | P | 广告奖励 + 同事务其他变动 | 结算 | — | 边界一致 | 原子 | 无部分入账 |
 | M6-08 | P | 离线检查点含预留 | 恢复 | — | 不重复/不侵占 | 检查点 | TX-T19/APP-T03 |
+| M6-09 | P | COMPLETED 且 `cursor>expiresAt` | 其他入库 | COMPLETED | 预留仍生效 | 原子 | 冻结 `baitReservation` 行为 |
 
 ## 7. 前后台及配置迁移矩阵
 
@@ -109,6 +117,8 @@
 | M7-06 | P | 已生效 SPEED | 版本切换 | 保持倍率至到期 | 正常 | 提交 | 不叠乘 |
 | M7-07 | P | 播放中 | 重复 HIDE/SHOW | 幂等 | 无重复额度 | — | LIFE-T01 |
 | M7-08 | X | 真机前后台/文件系统 | — | — | — | — | `NOT_RUN` |
+| M7-09 | P | 播放期间升级（永久额度提高） | 发奖 | EXTENSION | 按当前剩余空间封顶 | 原子 | 不裁剪已存临时额度 |
+| M7-10 | P | 发奖后升级 | 下次离线 | — | `min(permanent+stored,max)`；临时一次性消耗 | 原子 | 合法状态不判损坏 |
 
 ## 8. 广告状态及相邻事务验证矩阵
 
@@ -118,12 +128,24 @@
 | M8-02 | R | REWARDED | 再次 REWARDED | 拒绝/忽略 | 不重复 | — | T-AD-04 |
 | M8-03 | R | FAILED | 回到 COMPLETED | 拒绝 | 无 | — | T-AD-02 |
 | M8-04 | R | COMPLETED | 直接写权益但非 REWARDED | 拒绝 | 无 | — | T-AD-09 |
-| M8-05 | R | REWARDED(GOLD) | 缺失 AD 流水/金额不符 | 拒绝 | 无 | — | T-AD-05/10 |
+| M8-05 | R | REWARDED(GOLD) | AD 流水缺失且不满足 R5 合法裁剪 / 金额不符 | 拒绝 | 无 | — | T-AD-05/10；合法裁剪见 M8-11 |
 | M8-06 | R | REWARDED(BAIT) | `stock+reward>limit` | 拒绝 | 无 | — | T-AD-05 |
 | M8-07 | R | REWARDED | 配额未+1 或重复+1 | 拒绝 | — | — | T-AD-06 |
 | M8-08 | R | 活动 GOLD | 删除报告 | 拒绝 | 无 | 保留 | T-AD-08 |
 | M8-09 | P | 合法 REWARDED | 提交 | 通过 | 正常 | — | 全量不变量 |
 | M8-10 | F | 不合法恢复候选 | 恢复 | 冻结 | 无 | 诊断 | 不开放写权 |
+| M8-11 | P | REWARDED(GOLD) 且 AD 流水被 R5 合法裁剪 | 校验 | 通过 | 无 | — | 后缀/余额连续；确定性重算 |
+
+## 8A. 奖励级联与裁剪矩阵（R1 新增）
+
+| ID | 类 | Init | Event | State | Asset | Persist | Observe |
+|---|---|---|---|---|---|---|---|
+| RC-01 | P | GOLD 奖励触发成就金币 | REWARDED | 正常 | 直接奖励 + 成就金币 | 原子 | 非广告重复发奖 |
+| RC-02 | P | 广告奖励触发合法鱼饵/XP | REWARDED | 正常 | 直接 + 级联 | 原子 | 库存/XP 正确 |
+| RC-03 | P | 流水容量 1/2/3 | REWARDED | 正常 | R5 精确保留 | 原子 | 后缀/余额连续 |
+| RC-04 | P | AD 流水被同事务裁剪 | REWARDED | 正常 | 验证接受裁剪 | 原子 | 不误判缺失 |
+| RC-05 | P | 失败/取消与正常结算同推进批次 | tick/终态 | 正常 | 各自独立 | 原子 | 互不干扰 |
+| RC-06 | P | 非广告金币/库存/等级变化 | 普通推进 | 正常 | 正常 | 原子 | 不误判广告重复 |
 
 ## 9. 正常业务回归矩阵（BE-010 必须继承）
 

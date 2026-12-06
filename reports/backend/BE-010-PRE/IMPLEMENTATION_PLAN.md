@@ -1,13 +1,14 @@
 # BE-010-PRE · 后续实现计划（本轮不执行）
 
 - 本文件仅描述 BE-010 正式实现阶段的计划；**本轮不创建/修改任何生产代码、契约、配置、测试**。
-- 进入实现的前置条件：`DESIGN_DECISIONS_REQUIRED.md` 中阻塞项（至少 D-01、D-07，建议 D-03/D-04/D-05/D-06）获负责人批准。
+- **R1 修订（BE-010-PRE-R1）**：D-01、D-03、D-04、D-06、D-07 等已批准；仍未批准 **D-05（产品选择）、D-17（广告超时归属）、D-18、D-19**。
+- 进入实现的前置条件：D-05、D-17（以及建议的 D-18/D-19）获负责人批准。
 
 ## 1. 阶段划分
 
 ### Phase 0 · 决议与基线锁定
 
-- 获取 D-01、D-07 批准；确认 D-03/D-04/D-05/D-06/D-09/D-15 语义。
+- 获取 D-05、D-17 批准；确认 D-18/D-19；D-01/D-03/D-04/D-06/D-07/D-09/D-15 已批准。
 - 锁定实现分支（建议从 `dev/be-010` 或其后继分支）与 BE-009 冻结 SHA `03c64fc…`。
 - 确认不修改 `packages/contracts`、`schemaVersion=1`、`engineVersion=engine.v0.3`（除非 D-02 选 B）。
 
@@ -26,10 +27,11 @@
 
 ### Phase 2 · 回调、完成与失败（AD-D01/D03）
 
-- 回调接收时刻采样（队列外）与逻辑时刻换算（D-03/A）。
-- `COMPLETED` 持久化（`completedAt`）；`CANCELLED/FAILED` 终态与预留释放。
-- 成功回调与超时仲裁（D-15）。
-- 重复/迟到/非当前/跨 epoch 回调忽略。
+- 内存 `AdPlaybackSession`：回调到达点采样墙钟/单调钟；`deadlineWallMs = startedWallMs + requestTimeoutMs`。
+- **应用 `AdArbiter`**（D-17）：核心退出广告自动超时；推进前检查已到证据；`PENDING` 不写超时；看门狗兜底。
+- `COMPLETED` 持久化（`completedAt` 合法表示）；`CANCELLED/FAILED` 终态与预留释放。
+- 有效结果优先于超时（D-15），FIFO 不重排。
+- 重复/迟到/非当前/跨 epoch 回调忽略；已确认终态不回退。
 
 ### Phase 3 · 发奖事务（H05 / AD-D02）
 
@@ -53,8 +55,8 @@
 
 ### Phase 6 · 测试与回归
 
-- 新增 `tests/backend/be-010/`（或等价）覆盖 `ACCEPTANCE_MATRIX.md` M1～M8。
-- 迁移/替代 BE-008 旧阶段测试（D-07 批准后）。
+- 新增 `tests/backend/be-010/`（或等价）覆盖 `ACCEPTANCE_MATRIX.md` M1～M8、M5-11～M5-16、M6-09、M7-09～M7-10、M8-11、RC-01～RC-06。
+- 按 `../BE-010-PRE-R1/LEGACY_TEST_MIGRATION_PLAN.md` 迁移 BE-008 旧阶段断言（D-07 已批准；本轮不改）。
 - 执行完整回归门禁（见 §4）。
 - 真实平台项标记 `NOT_RUN/BLOCKED`，不得以 fake 冒充。
 

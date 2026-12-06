@@ -2,6 +2,7 @@
 
 - 依据：`docs/interfaces/19-平台适配存档广告与版本接口.md` §8/§9、`17` CMD19、`18` §3/§6/§10/§11、`20` AD-T01～AD-T08。
 - 标注约定：**【已批准】** 直接来自 15～23 号冻结文档；**【建议】** 本轮设计提出、尚未获负责人批准，登记于 `DESIGN_DECISIONS_REQUIRED.md`。
+- **R1 修订（BE-010-PRE-R1）**：D03.2/D03.3/D04 已按 `../BE-010-PRE-R1/` 收口；冲突时以 R1 为准。权威：`CALLBACK_TIME_AND_ARBITRATION_SPEC.md`、`AD_TRANSITION_AND_REWARD_INVARIANTS.md`。
 
 ---
 
@@ -60,8 +61,9 @@ sequenceDiagram
 
 1. **必须在队列内**完成校验、请求构造、CREATED 持久化与回执。
 2. `show()` 必须在 CREATED 提交成功之后、在**队列之外**调用，避免 SDK 等待阻塞业务队列。
-3. `SHOWING` 在 `show()` 调用发起后作为独立内部任务持久化；**不得**把 SHOWING 当作"可重播"的授权。
+3. `SHOWING` 在 `show()` 调用发起后作为独立内部任务持久化；**不得**把 SHOWING 当作"可重播"的授权。若极快回调先于 SHOWING 保存，允许 `CREATED→COMPLETED`，SHOWING 任务变为 no-op（R1 修订；见 R1 不变量 §1.2）。
 4. 回调通过内部任务重新入队；队列外只做时钟采样与结果封装，不改业务状态。
+5. 启动 SDK 前必须核对实例未销毁、epoch/generation 未变、`requestId` 仍为当前请求、运行态允许且请求仍为 `CREATED`；每个请求最多一次播放；命令重放（同 seq+hash）只返回存储回执，不再启动 SDK（R1 修订）。
 
 ### D01.3 命令成功回执的含义
 
@@ -152,6 +154,7 @@ sequenceDiagram
 - GOLD 奖励写 AD 流水并进入统计与成就级联（同一候选事务）。
 - 不得产生广告专属成就（配置 CFG08 禁止）。
 - BAIT/SPEED/EXTENSION/RESET 不发金币流水；RESET 也不写金币流水（无扣款）。
+- **R1 修订**：广告直接奖励（锁值）不等于整笔事务金币增量；合法级联可能追加金币/鱼饵/XP；AD 流水可能被 R5 同事务合法裁剪。验证方法见 `../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §2。
 
 ---
 
@@ -173,22 +176,22 @@ sequenceDiagram
 
 **【已批准】**：回调有效性与"接收有效时刻"绑定；若在有效期内到达但队列稍晚处理，按记录的完成时刻判有效，不凭空延长（19 §8.2）。
 
-**【建议】具体规则（待确认）**：
+**【已批准/R1 修订】**：回调有效性由**接收时刻的墙钟截止证据**决定，与队列处理时刻、后台/前台、锚点重建无关。原"后台/离线一律保守失败"废止。
 
-1. 在 `show()` promise 的 `.then`（回调到达点，**队列外**）采样 `receivedWallMs = clock.wallNowMs()` 与 `receivedMonoMs = clock.monotonicNowMs()`，随结果入队。
-2. 队列处理时：
-   - **前台连续运行且单调锚点未重建**：`receiptLogical = min(anchorLogical + (receivedMono - anchorMono), cursorAfterAdvance)`，并夹到 `>= createdAt`；若 `receiptLogical <= expiresAt` → 有效；否则 `FAILED/AD_EXPIRED`。
-   - **期间经历后台/离线/恢复/锚点重建**：无法可信还原接收逻辑时刻 → **保守失败**（`failureCode='AD_TIME_UNVERIFIED'` 或等价稳定诊断），不发奖、不重播。此为用户可见损失，但符合 19 §10"纯客户端限制，不伪造完整回调"。
-   - **墙钟回拨**（`wall < highWater`）：`CLOCK_ERROR` 冻结，不发奖。
-3. `completedAt` 永远写逻辑时间，且 `<= expiresAt`；`COMPLETED` 可晚于 `expiresAt` 才被处理（奖励可延迟），但 `completedAt` 不得越过 `expiresAt`。
+1. 在 `show()` promise 的 `.then`（回调到达点，**队列外**）采样 `receivedWallMs` 与 `receivedMonoMs`，记录到内存播放会话。
+2. `COMPLETED` 时间有效当且仅当：`receivedWallMs` 为合法非负安全整数、`>= startedWallMs`、`<= deadlineWallMs = startedWallMs + requestTimeoutMs`（**包含**），且未处于墙钟回拨。
+3. 合法性仅由墙钟证据决定；`completedAt` 写逻辑时间并必须落在 `[createdAt, expiresAt]`。前台用单调锚点换算；后台/锚点重建时按 D-19 保守表示（`min(expiresAt, max(createdAt, cursorAtProcessing))`，诊断 `AD_COMPLETION_TIME_INFERRED`）。**不得**用夹取把非法回调变成合法。
+4. 后台、前后台切换、锚点重建**本身不导致失败**；有可信证据的明确成功回调在生命周期补算后正常发奖。仅 `wallMs` 非法/回拨/无法验证时 `AD_TIME_UNVERIFIED`/`CLOCK_ERROR`。
+5. `COMPLETED` 可晚于 `expiresAt` 才被处理（奖励可延迟），但 `completedAt` 不得越过 `expiresAt`；`COMPLETED` 不再受播放期限限制。
 
 ### D03.3 成功回调与超时同存的裁决
 
-**【建议】**（需负责人确认）：有效成功回调**优先于**超时。
+**【已批准目标 / R1 修订】**：有效成功回调优先于超时，且**不破坏已冻结 FIFO**。
 
-- 超时判定为 `cursor` 越过 `expiresAt`（当前核心在 `expiresAt < at` 时失败，边界为 `expiresAt+1`，`world.ts:46-48,64`）。
-- 只要存在一个**可验证接收逻辑时刻 `<= expiresAt`** 的成功回调，该请求必须完成并进入 COMPLETED/REWARDED；不得因队列在回调之后才推进时间而先判超时。
-- 实现要求：在推进时间越过 `expiresAt` 之前，先处理已到达且可验证的成功回调（或让回调任务在时间推进任务前出队）。若回调在进程崩溃时丢失，则按 FAILED（无重播）。
+- 到期边界：`completedAt <= expiresAt` 有效；超时从 `expiresAt + 1` 开始。
+- 广告超时终态由应用 `AdArbiter` 负责（D-17，待批准）；核心不再自动失败广告。推进越过 `expiresAt` 前先检查内存接收证据；`promiseState=PENDING` 时不写超时终态。
+- 回调/看门狗作为内部任务**追加到队尾**，不插队玩家命令、生命周期、删除、恢复；"优先"通过"未决期间不提交超时 + 推进前检查已到证据"实现，而非重排队列。
+- 只要存在可验证的墙钟有效成功回调，该请求必须完成并进入 COMPLETED/REWARDED；进程崩溃丢失回调则按 FAILED（无重播）。
 
 ### D03.4 到期边界
 
@@ -209,10 +212,12 @@ sequenceDiagram
 - 活动请求（含 `COMPLETED`）的发起日配额计数不得被日裁剪删除（`world.ts:79-82` 已保留 `activeDay`）。
 - `quotaDay` 只前进不回退（`save-validation.ts:510`）。
 
-### D03.7 BAIT 预留跨日
+### D03.7 BAIT 预留跨日与 COMPLETED
 
-- BAIT 预留从 `CREATED` 持续到 `REWARDED/FAILED/CANCELLED`；跨日不变（`baitReservation` 按 status 判定，与会话日无关）。
+- **R1 修订（按冻结 `start.ts:30-48`）**：`CREATED/SHOWING` 在 `cursorMs > expiresAt` 后释放预留；**`COMPLETED` 无论是否超过 `expiresAt` 均持续预留**，直到 `REWARDED/FAILED/CANCELLED`。原"COMPLETED 或已过期 → 0"描述废止。
+- 跨日不变（预留按请求状态判定，与会话日无关）。
 - 日裁剪必须保留活动请求发起日计数，直至请求终止。
+- SHOWING 跨过期但平台 promise 未决的 BAIT 边界见 R1 D-18。
 
 ---
 
@@ -220,11 +225,11 @@ sequenceDiagram
 
 完整的 19 条 Command 逐项矩阵见 `AD_COMMAND_ADMISSION_MATRIX.md`。要点：
 
-- **活动窗口**【建议】：`status ∈ {CREATED, SHOWING, COMPLETED}`。`COMPLETED` 虽已结束播放，但奖励未收尾，必须阻止新请求与改变资产/属性的命令，直到 `REWARDED/FAILED/CANCELLED`。
-- **允许**：只读查询（无副作用、无 seq）、正常时间推进/tick、自动钓鱼结算、平台生命周期 `onHide/onShow`、内部广告回调。
-- **拒绝**（业务拒绝，消费 seq 并持久化拒绝回执）：所有玩家资产/属性命令，以及第二个 `BEGIN_AD`，返回 `AD_IN_PROGRESS`。
-- **钓鱼控制**：`STOP_FISHING`/`RESUME_FISHING` 不改变经济资产，**【建议】** 允许；`START_FISHING` 若会触发自动补货（扣金币/加库存）则视为资产命令拒绝，否则允许（待负责人确认，见决策 D-05）。
-- **命令回执与 seq**：活动窗口内的拒绝是"正常业务拒绝"，保留已合法推进状态、消费 seq、记录拒绝回执（17 §1）。
+- **活动窗口（已批准 D-04）**：`status ∈ {CREATED, SHOWING, COMPLETED}`，直到 `REWARDED/FAILED/CANCELLED`。
+- **允许（R1 修订，D-05 拟采用 C，待最终产品确认）**：只读查询（无副作用、无 seq）、正常时间推进/tick、**已有**自动钓鱼与自动结算、内部奖励/成就/补货（遵守预留）、平台生命周期 `onHide/onShow`、内部广告回调。
+- **拒绝**：活动期间**全部玩家新写命令**（含 `START/STOP/RESUME_FISHING`、`CHANGE_SELECTION/REGION`、`RESTORE_PREFERRED_BAIT`、`SET_POLICIES`、`ALLOCATE`、`RESET`、`BUY`、`UNLOCK_REGION`、`EXPAND_*`、`SET_FISH_LOCK`、`SELL_FISH`、`BUY_TANK`、`UPGRADE_TANK`、`MOVE_FISH`、第二个 `BEGIN_AD`），返回 `AD_IN_PROGRESS`。
+- **幂等重放**：同 seq+hash 的历史命令重放**优先于**活动窗口 gate，返回原存储回执，不判为新的活动期间写命令。
+- **命令回执与 seq**：活动窗口内的正常业务拒绝保留已合法推进状态、消费 seq、记录拒绝回执（17 §1）。
 - **BAIT 锁定值/预留**：创建时 `reward=min(supply.count, limit-stock-有效预留)`；所有真实入库路径（购买、自动补货、成就/事件/鱼饵奖励、离线检查点）都必须按同一 `baitReservation` 边界执行；`REWARDED/CANCELLED/FAILED` 释放预留（`REWARDED` 是"兑现预留"，不是"再扣预留"）。
 - **GOLD 与报告保留**：活动 GOLD 请求（CREATED/SHOWING/COMPLETED）引用的报告不得裁剪（`save-retention.ts:51-57`）；`REWARDED` 后 `adClaimed=true` 方可进入正常裁剪窗口。
 - **RESET 播放期间**：禁止 `ALLOCATE`/`RESET`/`CHANGE_SELECTION` 等改变属性或资产的操作；钓鱼继续；`unspent` 不参与返还，返还的是 `allocated`。

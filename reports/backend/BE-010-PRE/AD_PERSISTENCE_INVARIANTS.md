@@ -2,6 +2,7 @@
 
 - 依据：15 §5（I01-I12）、19 §4、BE-009 冻结校验（`save-validation.ts`、`save-schema.ts`）。
 - 目标：定义**增量**不变量；不重定义 BE-009 已冻结的普通业务、流水保留、对象身份、恢复与兼容规则。
+- **R1 修订（BE-010-PRE-R1）**：S-AD-15/S-AD-17/T-AD-05/T-AD-10 已按级联、裁剪与 EXTENSION 收口；权威：`../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §2/§4/§5。
 
 ## 1. 水位归属（必须先明确）
 
@@ -34,9 +35,9 @@
 | S-AD-12 | 无 request ⇒ `nextSeq == lastTerminalSeq + 1` | 已校验（`:164`） | 保持 |
 | S-AD-13 | `quotaDay == businessDay(cursorMs)` | 已校验（`:112`） | 保持 |
 | S-AD-14 | `nextOfflineExtensionMs <= 24h` | 已校验（`:152`） | 保持 |
-| S-AD-15 | `usedByDay` 键为合法业务日、值为非负安全整数 | schema 基本校验 | **新增语义校验** |
+| S-AD-15 | `usedByDay` 键为合法业务日、值为非负安全整数；**允许仅保留当前日/前一日/活动请求发起日**，不要求完整历史 | schema 基本校验 | **新增语义校验（R1 澄清）** |
 | S-AD-16 | `SPEED`: `speedUntil >= 0`；`speedUntil > cursor ⇒ speedMultiplier >= 1` | schema 部分 | **新增** |
-| S-AD-17 | `EXTENSION`: `0 <= nextOfflineExtensionMs <= maxOfflineMs - permanentAllowance`（若适用） | 未校验 | **新增（建议）** |
+| S-AD-17 | `EXTENSION`: 仅要求 `0 <= nextOfflineExtensionMs <= maxOfflineMs`（S-AD-14）；**不得**要求 `<= maxOfflineMs - permanentNow`（升级后会误判合法存档） | S-AD-14 已校验上限 | **R1 修订** |
 | S-AD-18 | `GOLD`: 若 `REWARDED` 且目标报告仍存在，则 `report.adClaimed == true` | 未校验 | **新增** |
 | S-AD-19 | BAIT 活动请求：`stock + reservation <= limit` | 部分（入库路径） | **状态级校验** |
 | S-AD-20 | 请求锁字段在状态内自洽（`reward/durationMs` 与 `configVersion`/目标匹配） | 未校验 | **新增（建议）** |
@@ -56,7 +57,7 @@
 | T-AD-07 | **GOLD 报告标记单调**：`adClaimed` 只 false→true；`true` 不得回退；`REWARDED` 时报告奖励必须等于 `request.reward` | 防重复领取 |
 | T-AD-08 | **预览/保留**：活动 GOLD 报告不得消失；活动 BAIT 预留边界不得被侵占 | `save-retention` + `baitReservation` |
 | T-AD-09 | **无幽灵奖励**：除 `REWARDED` 事务外，`speedUntil/nextOfflineExtensionMs/baitStock/gold/adClaimed/allocated` 不得因广告状态字段变化而改变 | 防 COMPLETED 直接发奖 |
-| T-AD-10 | **AD 流水**：`REWARDED` 的 GOLD 事务必须恰好新增一条 `reason='AD'` 且 `delta=request.reward` 的流水；其他广告状态转换不得新增 AD 流水 | 已冻结金币平衡 + 新增对应 |
+| T-AD-10 | **AD 流水**：`REWARDED` 的 GOLD 事务必须**创建**恰好一条 `reason='AD'` 且 `delta=request.reward` 的流水；该条目可能被 R5 精确保留同事务合法裁剪；验证必须接受合法裁剪（后缀/余额连续） | R1 修订 |
 | T-AD-11 | **失败/取消无资产**：`FAILED/CANCELLED` 事务不得改变金币、库存、属性、配额；只写终态/`lastTerminalSeq`/释放预留 | 19 §8.2 |
 | T-AD-12 | **CLOCK/配额不回退**：`quotaDay` 单调；`usedByDay` 历史键只允许按日裁剪，不重写 | 已有 |
 
@@ -66,8 +67,8 @@
 |---|---|
 | SPEED | `after.speedUntil == max(before.cursorMs, before.speedUntil) + request.durationMs`；无有效加速时 `after.speedMultiplier == config(request.configVersion).ads.speedMultiplier`；有有效加速时倍率不变 |
 | EXTENSION | `after.nextOfflineExtensionMs == min(24h - permanentNow, before.nextOfflineExtensionMs + request.durationMs)`；`<=24h` |
-| GOLD | `after.gold - before.gold == request.reward`；`stats.goldIn` 增加同额；新增 AD 流水；`report.adClaimed=true` |
-| BAIT | `after.baitStock[baitId] - before.baitStock[baitId] == request.reward`；`stock+reward<=limit`；共享配额 +1 |
+| GOLD | **直接广告奖励 = `request.reward`**（创建一条 AD 流水）；整笔金币增量 = 直接奖励 + 合法级联（成就/事件），不等于单独的 `request.reward`；`stats.goldIn` 与完整事务一致；`report.adClaimed=true`；AD 流水可被 R5 合法裁剪 |
+| BAIT | `after.baitStock[baitId] - before.baitStock[baitId]` 含直接 `request.reward` 兑现预留 + 合法鱼饵级联（如有）；`stock+reward<=limit`；共享配额 +1 |
 | RESET | `after.unspentPoints == before.unspentPoints + sum(before.allocated)`；`after.allocated` 全 0；`paidResets/freeResetsUsed` 不变；金币不变 |
 | 所有非 GOLD | `usedByDay[request.quotaDay][request.quotaGroup]` +1 |
 

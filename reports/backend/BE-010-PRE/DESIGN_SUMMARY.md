@@ -5,18 +5,13 @@
 - 日期：2026-12-06
 - 分支：`dev/be-010`（基于 BE-009 冻结归档 `f152de61fd5a4adeba14991e5dc3489d92eb0105`）
 - 代码基线：`03c64fc6e1057c9cee8c813450d1b43b447384f4`（未改动）
+- **R1 修订（BE-010-PRE-R1）**：本摘要已被 `../BE-010-PRE-R1/DESIGN_SUMMARY.md` 取代；PRE 材料保留历史可追溯。
 
 ## 1. 最终状态
 
-**`BE-010_PRE_DESIGN_DECISION_REQUIRED`**
+**R1 最终状态见 `../BE-010-PRE-R1/DESIGN_SUMMARY.md`：`BE-010_PRE_R1_DESIGN_DECISION_REQUIRED`。**
 
-理由：设计本身已完成，但存在必须由设计负责人裁决后才能进入实现的规则/端口/测试迁移事项，主要是：
-
-- **D-01** 内部广告端口演进（`beginAd` → `show`）——H04 前置阻塞；
-- **D-07** BE-008 旧阶段广告测试迁移——需授权修改历史断言；
-- **D-03/D-04/D-05/D-06** 影响正式语义（后台回调有效性、`COMPLETED` 活动窗口、钓鱼/策略命令准入、终态字段严格性）。
-
-完整清单见 `DESIGN_DECISIONS_REQUIRED.md`（16 项）。
+原 PRE 状态（历史）：`BE-010_PRE_DESIGN_DECISION_REQUIRED`。R1 已处置 D-01～D-16（D-05 待最终产品确认），并新增 D-17/D-18/D-19 最小裁决。
 
 ## 2. 设计结论摘要
 
