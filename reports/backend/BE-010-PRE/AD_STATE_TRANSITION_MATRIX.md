@@ -3,6 +3,7 @@
 - 依据：`AdRequest.status` 六值（`packages/contracts/src/index.ts:118`）、`AdState`（`:119`）、19 §8.2/§8.3。
 - 标注：**【已批准】** 来自冻结文档；**【建议】** 待裁决（见 `DESIGN_DECISIONS_REQUIRED.md`）。
 - **R1 修订（BE-010-PRE-R1）**：已删除 `COMPLETED→FAILED`，新增 `CREATED→COMPLETED`，并更正 COMPLETED 预留。权威：`../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §1。
+- **R2 取代（BE-010-PRE-R2）**：本文中 `completedAt` 的夹取/表示（D-19）已被 `../BE-010-PRE-R2/FINAL_CALLBACK_AND_TIMEOUT_SPEC.md` 的精确映射取代；预留规则以 R2 为准。
 
 ## 1. 请求状态机
 

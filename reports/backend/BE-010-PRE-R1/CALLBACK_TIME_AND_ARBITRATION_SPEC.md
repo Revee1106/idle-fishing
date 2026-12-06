@@ -1,6 +1,7 @@
 # BE-010-PRE-R1 · 回调时间证据与确定性仲裁规范
 
 - 取代：`BE-010-PRE/AD_TRANSACTION_SPEC.md` §D03.2（"后台/离线一律保守失败"）、`AD_RECOVERY_MATRIX.md` C-07、`ACCEPTANCE_MATRIX.md` M5-04 的旧口径。
+- **R2 取代（BE-010-PRE-R2）**：本文 §1.2～§3.1（`startedWallMs + requestTimeoutMs` 墙钟窗口）、§2（D-19 夹取表示）、§3.1（D-17 的采纳状态）已被 `../BE-010-PRE-R2/FINAL_CALLBACK_AND_TIMEOUT_SPEC.md` 取代；D-17/D-19 不再是已批准机制。
 - 目标：兑现 D-03（后台不是失败条件）与 D-15（有效结果优先于超时），同时**不破坏**已冻结 FIFO 应用队列、BE-009 时钟规则与三槽恢复。
 
 ---

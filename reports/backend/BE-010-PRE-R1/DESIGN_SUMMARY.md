@@ -6,10 +6,11 @@
 - 修订起点：`3b4107863206cf4bd78786c40e2e0aeb5a33138a`
 - BE-009 冻结归档：`f152de61fd5a4adeba14991e5dc3489d92eb0105`
 - 代码基线：`03c64fc6e1057c9cee8c813450d1b43b447384f4`（未改动）
+- **已被 BE-010-PRE-R2 取代**：R2 最终状态为 `BE-010_PRE_R2_CONTRACT_BLOCKED`；D-17/D-18/D-19 的 `DESIGN_ADOPTED` 已撤销。权威：`../BE-010-PRE-R2/DESIGN_SUMMARY.md`。
 
-## 1. 最终状态
+## 1. 最终状态（历史）
 
-**`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**
+**R1 曾判定 `BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`；已被 R2 取代，最终见 `../BE-010-PRE-R2/DESIGN_SUMMARY.md`。**
 
 - **D-03** 已由负责人正式批准（后台不失败、可信证据正常发奖、禁止夹取合法化）。
 - **D-05** 已由负责人正式批准方案 C（活动窗口阻断全部 19 类玩家新写命令；不暂停挂机；重放不算新写）。
@@ -32,7 +33,7 @@
 ## 3. 设计决议处置
 
 - **APPROVED/CONFIRMED**：D-01、D-02、D-03、D-04、D-05、D-06、D-07、D-08、D-09、D-10、D-11、D-12、D-13、D-14、D-15、D-16。
-- **DESIGN_ADOPTED**：D-17、D-18、D-19（内部机制，非产品决议）。
+- ~~**DESIGN_ADOPTED**：D-17、D-18、D-19~~ → **已被 R2 撤销**，现为待审核设计，不得视为批准。
 - **PENDING**：无。
 
 详见 `DECISION_DISPOSITION.md`。
@@ -63,4 +64,4 @@
 
 ## 7. 下一步
 
-等待负责人对 `BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW` 作出正式设计冻结及代码实现授权。实现阶段需执行 D-07 测试迁移、D-17 内部核心调整、D-18/D-19 边界测试；平台门禁保持 `NOT_RUN`。
+R1 状态已被 R2 取代；等待负责人处理 R2 的最小契约调整及后续设计冻结。实现阶段需执行 D-07 测试迁移、D-17 内部核心调整、D-18/D-19 边界测试；平台门禁保持 `NOT_RUN`。

@@ -2,6 +2,7 @@
 
 - 取代：`BE-010-PRE/AD_STATE_TRANSITION_MATRIX.md` §1 的 `COMPLETED→FAILED`、§2 的 COMPLETED 预留描述；`AD_PERSISTENCE_INVARIANTS.md` T-AD-05 的"整笔金币增量 = 广告奖励"与 S-AD-17 的过严 EXTENSION 上限；`AD_REWARD_AND_RESERVATION_SPEC.md` §3 的"COMPLETED 过期释放预留"。
 - 依据：19 §8.2/§8.3/§9、18 §10、BE-009 R5 精确保留（`save-validation.ts`、`save-retention.ts`）、冻结 `start.ts:30-48`。
+- **R2 取代（BE-010-PRE-R2）**：本文 §1.5（SHOWING 过期释放预留）、§2.3（较弱组合校验）、§4.3（EXTENSION 重复扣除 E0 的错误公式）已被 `../BE-010-PRE-R2/REWARD_RESERVATION_AND_VERIFICATION_SPEC.md` 取代；D-18 不再是已批准机制。
 
 ---
 

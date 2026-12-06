@@ -3,6 +3,7 @@
 - 依据：19 §8.1/§8.3、18 §10、16 经济/补货、`20` AD-T03～AD-T07、TX-T19、CFG-T08。
 - 所有数值来自 `config.ads`；**不新增、不调整**任何广告收益数值。
 - **R1 修订（BE-010-PRE-R1）**：§3 的 COMPLETED 预留描述已按冻结 `start.ts` 更正；权威：`../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §1.5/§2。
+- **R2 取代（BE-010-PRE-R2）**：本文 §3 的预留行为已被 `../BE-010-PRE-R2/REWARD_RESERVATION_AND_VERIFICATION_SPEC.md` §1 取代：活动三态（CREATED/SHOWING/COMPLETED）持续预留，终态释放，REWARDED 同事务兑现；不再按 pending 过期释放。
 
 ## 1. 五类权益总览
 

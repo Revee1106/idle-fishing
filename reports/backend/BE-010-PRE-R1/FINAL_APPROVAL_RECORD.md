@@ -4,7 +4,7 @@
 - 上一轮候选：`3b4107863206cf4bd78786c40e2e0aeb5a33138a`
 - 整改起点（本轮）：`3b4107863206cf4bd78786c40e2e0aeb5a33138a`
 - 分支：`dev/be-010`
-- 状态：**BE-010_PRE_R1_DESIGN_AUTHORIZED** → **BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW**
+- 状态：**BE-010_PRE_R1_DESIGN_AUTHORIZED** → **BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW**（历史记录；已被 `BE-010-PRE-R2` 取代，R2 为 `BE-010_PRE_R2_CONTRACT_BLOCKED`）
 
 ## 1. 授权确认
 
@@ -48,6 +48,4 @@ D-01、D-02、D-04、D-06～D-16 按上一轮设计审核意见处理。附加�
 
 ## 5. 最终状态
 
-**`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**
-
-无剩余产品裁决；无 `CONTRACT_BLOCKED`。等待负责人正式设计冻结及代码实现授权。
+R1 曾判定 **`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**；已被 **BE-010-PRE-R2** 取代。R2 判 `BE-010_PRE_R2_CONTRACT_BLOCKED`（现有 `AdProvider` 无法提供平台接收时刻）。D-17/D-18/D-19 的 R1 采纳已撤销。

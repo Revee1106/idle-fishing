@@ -3,6 +3,7 @@
 - 依据：`packages/contracts/src/index.ts`、`packages/game-application/src/ports.ts`、`docs/interfaces/19`、BE-008 冻结报告。
 - 结论先行：**核心持久化契约足够表达完整设计**；需要演进的是**应用内部广告端口**与**BE-008 旧阶段测试**；本轮**不建议**修改公共 `packages/contracts`，**不建议**提升 `schemaVersion` / `engineVersion`。
 - **R1 修订（BE-010-PRE-R1）**：D-01（端口演进）、D-02、D-03、D-05、D-07 等已批准；D-17（广告超时归属）作为 D-15 的内部机制已采纳。权威：`../BE-010-PRE-R1/CONTRACT_FEASIBILITY_REPORT.md`、`DECISION_DISPOSITION.md`。
+- **R2 取代（BE-010-PRE-R2）**：R2 复核认定现有 `AdProvider.show` 无法提供平台接收时刻，**PRE-R2-01 判 CONTRACT_BLOCKED**；需最小公共契约调整 `AdPlaybackResult`。D-17 采纳状态已撤销。权威：`../BE-010-PRE-R2/FINAL_CALLBACK_AND_TIMEOUT_SPEC.md` §7、`FINAL_DESIGN_DISPOSITION.md` §3。
 - 本轮仍不实施任何契约/代码变更。
 
 ## 1. 现有类型是否足够

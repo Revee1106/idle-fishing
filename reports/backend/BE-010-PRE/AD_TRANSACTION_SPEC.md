@@ -3,6 +3,7 @@
 - 依据：`docs/interfaces/19-平台适配存档广告与版本接口.md` §8/§9、`17` CMD19、`18` §3/§6/§10/§11、`20` AD-T01～AD-T08。
 - 标注约定：**【已批准】** 直接来自 15～23 号冻结文档；**【建议】** 本轮设计提出、尚未获负责人批准，登记于 `DESIGN_DECISIONS_REQUIRED.md`。
 - **R1 修订（BE-010-PRE-R1）**：D03.2/D03.3/D04 已按 `../BE-010-PRE-R1/` 收口；冲突时以 R1 为准。权威：`CALLBACK_TIME_AND_ARBITRATION_SPEC.md`、`AD_TRANSITION_AND_REWARD_INVARIANTS.md`。
+- **R2 取代（BE-010-PRE-R2）**：本文 §D03.2/D03.3 的时间判定已被 `../BE-010-PRE-R2/FINAL_CALLBACK_AND_TIMEOUT_SPEC.md` 取代；不再使用 `startedWallMs + requestTimeoutMs` 或夹取。R2 最终为 `BE-010_PRE_R2_CONTRACT_BLOCKED`。
 
 ---
 

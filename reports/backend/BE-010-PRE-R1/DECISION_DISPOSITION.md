@@ -1,8 +1,9 @@
 # BE-010-PRE-R1 · 正式决议处置矩阵（最终）
 
 - 依据：项目负责人对 BE-010-PRE 的正式设计决议与执行授权（2026-12-06）。
-- 当前状态：**BE-010_PRE_R1_DESIGN_AUTHORIZED** → 设计收口完成，最终 `BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`。
-- 本矩阵为唯一决议状态来源；无剩余待裁决事项。
+- 当前状态：**已被 `BE-010-PRE-R2` 取代**。R1 曾判定 `BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`；R2 审核后为 `BE-010_PRE_R2_CONTRACT_BLOCKED`。
+- **D-17/D-18/D-19 的 `DESIGN_ADOPTED` 已撤销**，R2 中作为待审核设计；不得视为已批准。
+- R2 权威：`../BE-010-PRE-R2/FINAL_DESIGN_DISPOSITION.md`。
 
 ## 1. 正式产品裁决摘要
 
@@ -43,9 +44,9 @@
 | **D-14** | 采用 A：旧配置缺失冻结，不重算 | **APPROVED** | `VERSION_UNSUPPORTED` |
 | **D-15** | 有效结果优先于超时 | **APPROVED（带约束）** | 不破坏 FIFO、不撤销已确认终态；实现见 D-17 |
 | **D-16** | 采用 A：不新增公共通知类型 | **APPROVED** | 订阅 + `ReadApi` |
-| **D-17** | 广告超时终态由应用 `AdArbiter` 负责 | **DESIGN_ADOPTED** | D-15 的内部实现机制；不改公共契约/持久化格式；详见 §4 |
-| **D-18** | SHOWING 跨过期但平台 promise 未决的 BAIT 边界 | **DESIGN_ADOPTED** | 正常路径在边界前处理有效回调；病态容量冲突确定性冻结；不放宽不变量 |
-| **D-19** | 后台可信完成时间的 `completedAt` 表示 | **DESIGN_ADOPTED** | 合法性由墙钟截止证据决定；逻辑表示不用于合法化 |
+| **D-17** | 广告超时终态由应用 `AdArbiter` 负责 | **REVOKED（R2 待审核）** | R2 PRE-R2-02 重新设计；依赖 R2-01 契约 |
+| **D-18** | SHOWING 跨过期但平台 promise 未决的 BAIT 边界 | **REVOKED（R2 待审核）** | R2 PRE-R2-03 改为活动三态持续预留 |
+| **D-19** | 后台可信完成时间的 `completedAt` 表示 | **REVOKED（R2 待审核）** | R2 PRE-R2-01 改为精确映射，禁止夹取 |
 
 ## 3. D-06 兼容证据（不得拒绝合法旧档）
 
@@ -57,7 +58,9 @@
 | 现有测试 | 未构造 `REWARDED/FAILED/CANCELLED` 请求 | 新规则不破坏现有测试 |
 | 历史证据 | 不修改任何历史存档/日志/测试结果 | 兼容由代码与夹具事实证明 |
 
-## 4. D-17/D-18/D-19 的设计采纳说明
+## 4. D-17/D-18/D-19 的设计采纳说明（已撤销）
+
+> **R1 曾将这三项标为 `DESIGN_ADOPTED`；该状态已被 BE-010-PRE-R2 撤销。** R2 重新设计且尚未批准；以下仅为 R1 历史内容。
 
 这三项是本轮为兑现已批准的 D-03/D-05/D-15 而提出的**内部设计机制**，不改变产品规则、不修改公共契约、不修改持久化格式、不提升版本：
 
@@ -75,6 +78,6 @@
 
 ## 6. 最终状态
 
-**`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**
+R1 曾判定 **`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**；该结论已被 **`BE-010-PRE-R2`** 取代。
 
-无 `CONTRACT_BLOCKED`：推荐路径不需要修改公共契约或持久化格式；`AdProvider + ClockProvider + 内部 AdArbiter` 足以兑现已批准规则。
+R2 判定：**`BE-010_PRE_R2_CONTRACT_BLOCKED`**（现有 `AdProvider.show` 无法提供平台接收时刻）。详见 `../BE-010-PRE-R2/FINAL_DESIGN_DISPOSITION.md`。

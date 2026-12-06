@@ -2,6 +2,7 @@
 
 - 针对 BE-010-PRE 候选 `3b41078` 的审核结论与五项必修，逐项说明本轮处理。
 - 权威修订文档：`CALLBACK_TIME_AND_ARBITRATION_SPEC.md`、`AD_TRANSITION_AND_REWARD_INVARIANTS.md`、`LEGACY_TEST_MIGRATION_PLAN.md`、`CONTRACT_FEASIBILITY_REPORT.md`。
+- **R2 取代（BE-010-PRE-R2）**：本文的最终状态与 D-17/D-18/D-19 采纳结论已被 `../BE-010-PRE-R2/` 取代；R2 最终为 `BE-010_PRE_R2_CONTRACT_BLOCKED`。
 
 ---
 
@@ -128,4 +129,4 @@
 - 五项必修及最新九项必修均已处理；D-01～D-16 已全部处置。
 - **D-03/D-05 已由负责人正式批准**；D-02/D-06/D-07/D-15 的附加约束继续有效。
 - **D-17**（广告超时归属）、**D-18**（SHOWING 迟到有效 BAIT 边界）、**D-19**（后台完成时间表示）作为内部设计机制采纳，不改公共契约/持久化格式/版本。
-- 因此最终状态：**`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**；无剩余产品裁决，无 `CONTRACT_BLOCKED`。
+- R1 曾判定 **`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**；该状态已被 **BE-010-PRE-R2** 取代（R2 判 `CONTRACT_BLOCKED`）。D-17/D-18/D-19 的采纳已撤销。

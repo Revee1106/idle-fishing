@@ -3,6 +3,7 @@
 - 依据：15 §5（I01-I12）、19 §4、BE-009 冻结校验（`save-validation.ts`、`save-schema.ts`）。
 - 目标：定义**增量**不变量；不重定义 BE-009 已冻结的普通业务、流水保留、对象身份、恢复与兼容规则。
 - **R1 修订（BE-010-PRE-R1）**：S-AD-15/S-AD-17/T-AD-05/T-AD-10 已按级联、裁剪与 EXTENSION 收口；权威：`../BE-010-PRE-R1/AD_TRANSITION_AND_REWARD_INVARIANTS.md` §2/§4/§5。
+- **R2 取代（BE-010-PRE-R2）**：T-AD-05/T-AD-10 的较弱组合校验已被 `../BE-010-PRE-R2/REWARD_RESERVATION_AND_VERIFICATION_SPEC.md` §2 的唯一 `T_ad` 确定性重算取代；不接受退化验证。
 
 ## 1. 水位归属（必须先明确）
 

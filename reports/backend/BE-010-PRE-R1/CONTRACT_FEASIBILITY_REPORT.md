@@ -1,7 +1,8 @@
 # BE-010-PRE-R1 · 契约可行性报告
 
 - 范围：`AdProvider`、`ClockProvider`、内部任务模型是否足以兑现 D-01/D-02/D-03/D-15。
-- 结论：**无需修改公共契约**。D-17 已作为 D-15 的内部实现机制采纳；若实现阶段发现核心不得退出广告自动超时，再按 §2.4 提交最小契约调整并标记 `CONTRACT_BLOCKED`。
+- 结论：**无需修改公共契约**。D-17 曾作为 D-15 的内部实现机制采纳；若实现阶段发现核心不得退出广告自动超时，再按 §2.4 提交最小契约调整并标记 `CONTRACT_BLOCKED`。
+- **R2 取代（BE-010-PRE-R2）**：R2 复核认定现有 `AdProvider.show` 无法提供平台接收时刻，**PRE-R2-01 判 CONTRACT_BLOCKED**。权威：`../BE-010-PRE-R2/FINAL_CALLBACK_AND_TIMEOUT_SPEC.md` §7、`FINAL_DESIGN_DISPOSITION.md` §3。D-17 的 `DESIGN_ADOPTED` 已撤销。
 
 ---
 

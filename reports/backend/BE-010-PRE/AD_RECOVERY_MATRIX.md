@@ -3,6 +3,7 @@
 - 依据：19 §4/§5/§8.2/§9、18 §11、23（D03/FR-003/FR-004）、BE-009 三槽协议。
 - 原则：**不自动重播未完成请求**；不改变 BE-009 已冻结的三槽、D03 首提交、D04 兼容检查点与 C04 边界。
 - **R1 修订（BE-010-PRE-R1）**：C-07 与 R-05 已按 D-03 修订/D-17 收口；权威：`../BE-010-PRE-R1/CALLBACK_TIME_AND_ARBITRATION_SPEC.md`、`AD_TRANSITION_AND_REWARD_INVARIANTS.md`。
+- **R2 取代（BE-010-PRE-R2）**：本文 V-01/V-03/V-05 的版本迁移顺序已被 `../BE-010-PRE-R2/RECOVERY_AND_VERSION_ORDER.md` 取代（旧配置恢复→广告收尾→新配置迁移）。R2 最终为 `BE-010_PRE_R2_CONTRACT_BLOCKED`。
 
 ## 1. 崩溃/退出恢复矩阵
 
