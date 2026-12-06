@@ -1,0 +1,17 @@
+✔ D03-T01: a first candidate confirmed by trusted history recovers after refresh at the next physical revision (495.8757ms)
+✔ D03-T02: missing or damaged trusted history still rejects (851.5585ms)
+✔ D03-T03: a candidate hash mismatch or wrong target slot rejects (858.9353ms)
+✔ D03-T04: a wrong generation or a damaged target slot rejects (850.0088ms)
+✔ D03-T05: an extra conflicting complete revision prevents the trusted-history exception (472.5051ms)
+✔ D03-T06: a rolled-back wall clock returns CLOCK_ERROR and performs no recovery write (431.6267ms)
+✔ D03-T07: a checkpoint slot failure is frozen, retried safely and grants no extra assets (455.3859ms)
+✔ D03-T07: a checkpoint history failure is frozen, retried safely and grants no extra assets (450.6863ms)
+✔ D03-T07: a checkpoint clear failure is frozen, retried safely and grants no extra assets (454.9842ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5727.4004

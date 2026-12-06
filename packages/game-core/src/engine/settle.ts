@@ -1,5 +1,5 @@
 import type {
-  Attempt, AttemptSettlement, BaitOverflowNotice, CatchFlags, ConfigSnapshot, EngineApi, GameState, Nat,
+  Attempt, AttemptSettlement, BaitOverflowNotice, CatchFlags, ConfigSnapshot, EngineApi, GameState, Id, Nat,
   VersionResolver,
 } from '@idle-fishing/contracts';
 import { CoreFault } from '../faults.ts';
@@ -25,7 +25,7 @@ function validPityAttempt(attempt: Attempt, outcome: TerminalOutcome): boolean {
   return outcome === 'FAILURE' && attempt.fight?.physicalPass === true;
 }
 
-function trimSettlements(state: GameState, config: ConfigSnapshot): void {
+export function trimSettlements(state: GameState, config: ConfigSnapshot): void {
   const limit = config.inventory.maxRecentSettlements;
   if (!Number.isSafeInteger(limit) || limit < 1) invalid('invalid settlement retention limit');
   if (state.recentSettlements.length > limit) {
@@ -118,12 +118,16 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
     candidate.rng = selected.rng;
   }
 
+  const importantEvents = new Set<Id>();
+  const acquiredSpecialRods = new Set<Id>();
   const context: RewardContext = {
     state: candidate, snapshot: input, config: locked, current, cast: attempt.cast, environment,
     outcome, ...(caughtFish === undefined ? {} : { caughtFish }), attemptId: attempt.id,
     ...(archiveIdValue === undefined ? {} : { archiveId: archiveIdValue }),
     ...(trace === undefined ? {} : { trace }),
     ...(session === undefined ? {} : { session }),
+    importantEvents,
+    acquiredSpecialRods,
     notices: [], eventIds: [], goldEntries: [], claims, goldDelta: 0n, xpTotal: 0n, mustCommit: false,
   };
   const processor = new RewardProcessor(context);
@@ -161,6 +165,13 @@ function settle(input: Readonly<GameState>, attemptId: string, versions: Version
   }
 
   processor.runCascade();
+
+  // The durable associations belong to the same candidate transaction and are
+  // final before recentSettlements trimming can drop their evidence (C03/D02).
+  if (outcome === 'SUCCESS' && archiveIdValue !== undefined) {
+    candidate.archives[archiveIdValue].importantEventIds = [...importantEvents].sort();
+    candidate.archives[archiveIdValue].acquiredSpecialRodIds = [...acquiredSpecialRods].sort();
+  }
 
   if (session) {
     session.acc.completedAttempts = addNat(session.acc.completedAttempts);

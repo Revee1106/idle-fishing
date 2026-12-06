@@ -1,0 +1,58 @@
+﻿diff --git "a/E:\\idle-fishing-review-output\\BE-009-R5-REVIEW\\evidence\\original-independent-r2-boundaries.test.mjs" "b/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-r2-boundaries.test.mjs"
+index 0cb57b8..7067642 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R5-REVIEW\\evidence\\original-independent-r2-boundaries.test.mjs"
++++ "b/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-r2-boundaries.test.mjs"
+@@ -4,14 +4,14 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/index.ts';
+-import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/save-format.ts';
+-import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/save-retention.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-core/src/engine/index.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-config/src/index.ts';
+-import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-007/fixtures.ts';
+-import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-009/node-store.ts';
++import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
++import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
++import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-retention.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
++import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
++import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
+ 
+ async function fixture(t, prefix) {
+   const dir = await mkdtemp(join(tmpdir(), prefix));
+@@ -39,8 +39,8 @@ const owner = { isDestroyed: () => false };
+ 
+ 
+ 
+-const { writeMetadata } = await import('file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/save-format.ts');
+-const { validateSaveTransition } = await import('file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/save-validation.ts');
++const { writeMetadata } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts');
++const { validateSaveTransition } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts');
+ 
+ async function metadata(store) {
+   const values = await Promise.all([generationPath, historyPath, transactionPath, ...slots].map(name => store.files.read(name)));
+@@ -269,7 +269,7 @@ test('ARCHIVE batch legal physical trim repeats reference scans', async t => {
+ 
+ test('LEDGER legal R1 writer at a single timestamp still opens at same schema and engine', async t => {
+   const { dir, store } = await fixture(t, 'be009-r2-legacy-ledger-');
+-  const oldRoot = 'file:///E:/idle-fishing-review-be009-r4-r1/';
++  const oldRoot = 'file:///E:/idle-fishing-review-be009-r6-opus-r1/';
+   const oldApp = await import(oldRoot + 'packages/game-application/src/index.ts');
+   const oldEngine = await import(oldRoot + 'packages/game-core/src/engine/index.ts');
+   const { recordGold } = await import(oldRoot + 'packages/game-core/src/engine/gold.ts');
+@@ -295,8 +295,8 @@ test('LEDGER legal R1 writer at a single timestamp still opens at same schema an
+ test('LEDGER well-balanced rewrite of an already committed record is not a retained suffix', async t => {
+   const { store, dir } = await fixture(t, 'be009-r2-ledger-rewrite-');
+   const config = commandConfig();
+-  const { recordGold } = await import('file:///E:/idle-fishing-review-be009-r4/packages/game-core/src/engine/gold.ts');
+-  const { initializeState } = await import('file:///E:/idle-fishing-review-be009-r4/packages/game-core/src/engine/index.ts');
++  const { recordGold } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts');
++  const { initializeState } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts');
+   const state = initializeState(config, { playerId: 'ledger', saveEpoch: 'ledger', at: start, rootSeed: 42 });
+   recordGold(state, { config, reason: 'EVENT', delta: 50n });
+   recordGold(state, { config, reason: 'BAIT_BUY', delta: -30n });

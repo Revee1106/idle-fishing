@@ -1,0 +1,16 @@
+✔ DELETE-AUTH-T01: an ordinary confirmation still deletes and clears the generation (53.7033ms)
+✔ DELETE-AUTH-T02: a token that expires while waiting for the storage lock cannot write a tombstone (30.9302ms)
+✔ DELETE-AUTH-T03: evidence scanning that crosses the deadline is rejected before the tombstone (33.2151ms)
+✔ DELETE-AUTH-T04: the exact expiry boundary is valid and one millisecond later is not (58.111ms)
+✔ DELETE-AUTH-T05: invalid and rolled-back clocks cannot extend or revive a token (52.5622ms)
+✔ DELETE-AUTH-T06: after an expired rejection a fresh challenge deletes normally (33.5502ms)
+✔ DELETE-AUTH-T07: a tombstone write that starts before expiry completes safely after it (31.4602ms)
+✔ DELETE-AUTH-T08: verifiable FROZEN evidence keeps controlled deletion; unverifiable identity still refuses (77.0154ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 780.4954

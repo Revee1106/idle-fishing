@@ -1,0 +1,119 @@
+LEGAL_CAPACITY_3 {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"129","goldIn":"29","goldOut":"0","nextObjectSeq":"4","ledger":[["review.epoch:gold:1","5","105"],["review.epoch:gold:2","11","116"],["review.epoch:gold:3","13","129"]],"sameFiles":false}
+✔ Controlled legal control: normal engine retention succeeds at capacity 3 (101.3272ms)
+LEGAL_CAPACITY_1 {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"129","goldIn":"29","goldOut":"0","nextObjectSeq":"4","ledger":[["review.epoch:gold:3","13","129"]],"sameFiles":false}
+✔ Controlled legal control: normal engine retention succeeds at capacity 1 (58.4904ms)
+✔ R4-LEDGER-05 control: original deletion fails at the goldIn watermark (10.6464ms)
+DELETE_OLD_NO_APPEND {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"120","goldIn":"50","goldOut":"30","nextObjectSeq":"3","ledger":[["review.epoch:gold:2","-30","120"]],"sameFiles":false}
+✖ DELETE_OLD_NO_APPEND must reject the unsupported omission at the repository boundary (55.2286ms)
+DELETE_OLD_WITH_APPEND_ROOM {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"133","goldIn":"63","goldOut":"30","nextObjectSeq":"4","ledger":[["review.epoch:gold:2","-30","120"],["review.epoch:gold:3","13","133"]],"sameFiles":false}
+✖ DELETE_OLD_WITH_APPEND_ROOM must reject the unsupported omission at the repository boundary (54.7291ms)
+DELETE_NEW_WITH_ROOM {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"124","goldIn":"24","goldOut":"0","nextObjectSeq":"3","ledger":[["review.epoch:gold:2","13","124"]],"sameFiles":false}
+✖ DELETE_NEW_WITH_ROOM must reject the unsupported omission at the repository boundary (51.4647ms)
+CONFIG_SHRINK {"before":{"result":"CONTROL","loaded":"VALID","revision":"4","gold":"70","goldIn":"0","goldOut":"30","nextObjectSeq":"4","ledger":[["ad049e3e-f8d6-44d9-8c3e-cf84d6fd2da7:gold:1","-10","90"],["ad049e3e-f8d6-44d9-8c3e-cf84d6fd2da7:gold:2","-10","80"],["ad049e3e-f8d6-44d9-8c3e-cf84d6fd2da7:gold:3","-10","70"]]},"after":{"result":"MIGRATED","loaded":"VALID","revision":"5","gold":"70","goldIn":"0","goldOut":"30","nextObjectSeq":"4","ledger":[["ad049e3e-f8d6-44d9-8c3e-cf84d6fd2da7:gold:3","-10","70"]]}}
+✔ Application-level configuration migration from capacity 3 to 1 clips only the old prefix (130.9999ms)
+MIXED_CAPACITY_1 {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"106","goldIn":"10","goldOut":"4","nextObjectSeq":"3","ledger":[["review.epoch:gold:2","-4","106"]],"sameFiles":false}
+✔ A valid mixed income and expense batch may lose its prefix at capacity 1 (56.331ms)
+D04_INTERIOR_ONLY {"retained":[["review.epoch:gold:11","5","150"],["review.epoch:gold:9","5","145"]],"onlyMissingSequenceAfter9":"10","nextObjectSeq":"12","controlGold":"150","brokenGold":"151","result":"LOAD","loaded":"VALID","revision":"2","gold":"151","goldIn":"50","goldOut":"0","ledger":[],"sameFiles":false}
+✖ D04 must freeze a wrong current balance when the only missing gold ID precedes the last retained entry (58.0999ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 5
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1013.568
+
+✖ failing tests:
+
+test at tests\backend\be-009\r5-independent-probes.test.ts:133:3
+✖ DELETE_OLD_NO_APPEND must reject the unsupported omission at the repository boundary (55.2286ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   kind: 'COMMITTED',
+  +   sameFiles: false
+  -   kind: 'FAILED',
+  -   sameFiles: true
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/r5-independent-probes.test.ts:145:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'COMMITTED', sameFiles: false },
+    expected: { kind: 'FAILED', sameFiles: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\r5-independent-probes.test.ts:133:3
+✖ DELETE_OLD_WITH_APPEND_ROOM must reject the unsupported omission at the repository boundary (54.7291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   kind: 'COMMITTED',
+  +   sameFiles: false
+  -   kind: 'FAILED',
+  -   sameFiles: true
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/r5-independent-probes.test.ts:145:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'COMMITTED', sameFiles: false },
+    expected: { kind: 'FAILED', sameFiles: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\r5-independent-probes.test.ts:133:3
+✖ DELETE_NEW_WITH_ROOM must reject the unsupported omission at the repository boundary (51.4647ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   kind: 'COMMITTED',
+  +   sameFiles: false
+  -   kind: 'FAILED',
+  -   sameFiles: true
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/r5-independent-probes.test.ts:145:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'COMMITTED', sameFiles: false },
+    expected: { kind: 'FAILED', sameFiles: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\r5-independent-probes.test.ts:202:1
+✖ D04 must freeze a wrong current balance when the only missing gold ID precedes the last retained entry (58.0999ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   kind: 'VALID',
+  +   sameFiles: false
+  -   kind: 'CORRUPT',
+  -   sameFiles: true
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/r5-independent-probes.test.ts:240:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'VALID', sameFiles: false },
+    expected: { kind: 'CORRUPT', sameFiles: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

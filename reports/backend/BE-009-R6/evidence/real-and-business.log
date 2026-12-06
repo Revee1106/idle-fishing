@@ -1,0 +1,19 @@
+BUSINESS {"capacity":100,"checkpointMaxNodes":100000,"checkpointCommits":10,"revisions":["4","14"],"gold":["100","1385"],"goldIn":"1285","sales":"1285","ledger":[["AUTO_SALE","75","175"],["AUTO_SALE","116","291"],["AUTO_SALE","128","419"],["AUTO_SALE","212","631"],["AUTO_SALE","82","713"],["AUTO_SALE","98","811"],["AUTO_SALE","134","945"],["AUTO_SALE","76","1021"],["AUTO_SALE","98","1119"],["AUTO_SALE","91","1210"],["AUTO_SALE","101","1311"],["AUTO_SALE","74","1385"]]}
+BUSINESS {"capacity":1,"checkpointMaxNodes":100000,"checkpointCommits":10,"revisions":["4","14"],"gold":["100","1385"],"goldIn":"1285","sales":"1285","ledger":[["AUTO_SALE","74","1385"]]}
+BUSINESS {"capacity":1,"checkpointMaxNodes":1,"checkpointCommits":85,"revisions":["4","89"],"gold":["100","1385"],"goldIn":"1285","sales":"1285","ledger":[["AUTO_SALE","74","1385"]]}
+✔ Actual offline auto-sales exceed capacity both in a single checkpoint and across checkpoints (3059.2927ms)
+BUSINESS {"capacity":1,"checkpointMaxNodes":500,"checkpointCommits":5,"revisions":["3","8"],"gold":["100","124"],"goldIn":"24","sales":"0","ledger":[["EVENT","13","124"]]}
+✔ An actual duplicate-rod reward cascade records two incomes despite capacity 1 (167.0401ms)
+R3-D04 compat accounting {"originalRevision":"13","originalGold":"9880","originalLedger":[["ae5cdbe3-b416-417e-953b-8d09d00fe4ed:gold:7","-10","9930"],["ae5cdbe3-b416-417e-953b-8d09d00fe4ed:gold:8","-10","9920"],["ae5cdbe3-b416-417e-953b-8d09d00fe4ed:gold:9","-10","9910"]],"upgradedRevision":"14","upgradedGold":"9880","upgradedLedger":[],"removedEntries":3,"goldPreserved":true,"commandSeqPreserved":true,"strictValid":true}
+R1 normal public commands into R2 {"oldPhysical":"13","oldGold":"9880","staleLedgerTail":"9910","oldReceipt":"12","started":{"ok":true,"data":{"state":"RUNNING","revision":"12","reportIds":[]}},"frozen":{"status":"READY","identity":{"generation":"1","epoch":"ae5cdbe3-b416-417e-953b-8d09d00fe4ed"},"revision":"14"},"unchangedFiles":5}
+R1_CONTINUATION {"revision":"15","gold":"9870","commandSeq":"13"}
+R1_FISHING_REOPEN {"revision":"22","gold":"9870","attempts":"3","settlements":2,"reports":1}
+✔ Twelve legitimate R1 BUY commands open through a real compatibility checkpoint (795.4659ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3676.0067

@@ -1,0 +1,11 @@
+{"label":"NEG drop old prefix, spare capacity, no append","capacity":3,"accepted":false,"reason":"ledger retention count"}
+{"label":"NEG drop old prefix, spare capacity, with append","capacity":3,"accepted":false,"reason":"ledger retention count"}
+{"label":"NEG omit a new entry that fits","capacity":3,"accepted":false,"reason":"ledger retention count"}
+{"label":"NEG keep a non-suffix of the new sequence","capacity":3,"accepted":false,"reason":"new ledger entry sequence"}
+{"label":"NEG over-trim at capacity 1","capacity":1,"accepted":false,"reason":"ledger retention count"}
+{"label":"NEG retain an old entry beyond the post-transaction window","capacity":2,"accepted":false,"reason":"ledger retention count"}
+{"label":"NEG unverifiable sequence span","capacity":3,"accepted":false,"reason":"ledger sequence range"}
+{"label":"POS C=3 B=2 N=2","capacity":3,"accepted":true,"ledger":["-30","11","13"]}
+{"label":"POS C=1 B=2 N=2","capacity":1,"accepted":true,"ledger":["-2"]}
+{"label":"POS C=2 B=0 N=3","capacity":2,"accepted":true,"ledger":["11","13"]}
+{"label":"POS C=10 B=1 N=2","capacity":10,"accepted":true,"ledger":["50","11","13"]}

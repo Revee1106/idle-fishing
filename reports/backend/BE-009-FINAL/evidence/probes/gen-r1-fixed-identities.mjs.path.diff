@@ -1,0 +1,22 @@
+﻿diff --git "a/E:\\idle-fishing-review-output\\BE-009-R5-REVIEW\\evidence\\original-gen-r1-fixed-identities.mjs" "b/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\gen-r1-fixed-identities.mjs"
+index 380ce9d..c82f21b 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R5-REVIEW\\evidence\\original-gen-r1-fixed-identities.mjs"
++++ "b/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\gen-r1-fixed-identities.mjs"
+@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
+ import { createHash } from 'node:crypto';
+ import { readdir, readFile } from 'node:fs/promises';
+ import { join } from 'node:path';
+-const root = 'file:///E:/idle-fishing-review-be009-r4-r1/';
++const root = 'file:///E:/idle-fishing-review-be009-r6-opus-r1/';
+ const { createPersistentGameApplication, ThreeSlotSaveRepository } = await import(root + 'packages/game-application/src/index.ts');
+ const { createProductionFishingEngine } = await import(root + 'packages/game-core/src/engine/index.ts');
+ const { commandConfig, versionsFor } = await import(root + 'tests/backend/be-008/fixtures.ts');
+@@ -35,7 +35,7 @@ const names = (await readdir(out)).sort();
+ const hashes = [];
+ for (const name of names) hashes.push([name, createHash('sha256').update(await readFile(join(out, name))).digest('hex')]);
+ console.log(JSON.stringify({
+-  writer: 'E:/idle-fishing-review-be009-r4-r1 @ 7dbb21b13ec333242cce7400554e3ebe568b568b',
++  writer: 'E:/idle-fishing-review-be009-r6-opus-r1 @ 7dbb21b13ec333242cce7400554e3ebe568b568b',
+   configVersion: cfg.version, revision: loaded.revision, gold: loaded.state.gold,
+   commandSeq: loaded.state.lastClientCommandSeq, nextObjectSeq: loaded.state.nextObjectSeq,
+   ledger: loaded.state.ledger.map(e => [e.id, e.at, e.delta, e.balanceAfter]),

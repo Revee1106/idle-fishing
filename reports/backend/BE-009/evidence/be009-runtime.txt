@@ -1,0 +1,35 @@
+✔ LIFE-T02: file reopen synthesizes a single offline session and initializes with the committed report (1766.7833ms)
+✔ CLOCK-T03: startup rejects a backward wall even one millisecond within online tolerance (230.2626ms)
+✔ SAVE-T05/T12: replay after reopen uses the saved receipt and an old instance cannot replay across deletion (796.1679ms)
+✔ LIFE-T01/T03: hide during a real settlement retains the original target across the next show (430.0864ms)
+✔ CLOCK-T01/T03: front tolerance is inclusive, backstep beyond it grants no extra time (169.0025ms)
+✔ SAVE-T02/T09: unreadable then missing confirmed slot cannot revive lower slot across reopen (458.4666ms)
+✔ SAVE-T04/T11: marker deliberately interrupts a complete file commit (365.8125ms)
+✔ SAVE-T04/T11: truncated deliberately interrupts a complete file commit (414.8852ms)
+✔ SAVE-T04/T11: written deliberately interrupts a complete file commit (549.9008ms)
+✔ SAVE-T04/T11: readback deliberately interrupts a complete file commit (687.59ms)
+✔ SAVE-T04/T11: history deliberately interrupts a complete file commit (284.3683ms)
+✔ SAVE-T04/T11: clear deliberately interrupts a complete file commit (285.6636ms)
+✔ SAVE-T10/T15: first-write recovery needs the exact same owner and initial candidate (107.7729ms)
+✔ SAVE-T07/T12: tombstone stays authoritative after cleanup failure and old writer is fenced (480.6725ms)
+✔ SAVE-T13/T14: confirmation rejects incorrect binding, cross-instance and snapshot drift (210.7087ms)
+✔ LIFE-T04: independent repositories contend for the same directory and missing lock freezes (147.8617ms)
+✔ LIFE-T04: destroyed after scan cancels before write, destroyed during write keeps actual result (174.6997ms)
+✔ SAVE-T06 / APP-T03: exit a separate process during hour 4, reopen checkpoint 3h and compare all state (5873.1932ms)
+✔ CLOCK-T02: 48-hour jump settles only the eight-hour allowance and advances the rest as world time (2588.7615ms)
+✔ SAVE-T01: first commit and five rotations are read from a fresh repository (165.1896ms)
+✔ SAVE-T03: authenticated future schema in the highest slot blocks fallback (8.1036ms)
+✔ negative schema and snapshot checks reject corrupt nested values (13.0394ms)
+✔ SAVE-T08: protect historical and live references while dropping ordinary archives and closed reports (179.5538ms)
+✔ VER-T01/T03: old-version offline settlement, one persistent achievement grant and a locked cast (1588.7146ms)
+✔ VER-T04/T05: reject incompatible inventory and grant only new points from carried XP (50.4111ms)
+✔ VER-T02: schema fixture validates the old shape first, rejects failure and persists successful migration on a new slot (209.1422ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11980.3548
+EXIT_CODE=0

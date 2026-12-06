@@ -1,0 +1,46 @@
+{
+  "writerCommit": "7dbb21b13ec333242cce7400554e3ebe568b568b",
+  "writerWorkspace": "E:/idle-fishing-review-be009 (R1 fixed-SHA checkout)",
+  "generatedBy": "reports/backend/BE-009-R4/evidence/gen-r1-save.mjs",
+  "configUpdate": {
+    "initial.gold": "10000",
+    "inventory.maxLedgerEntries": 3,
+    "inventory.baitStockLimit": "100"
+  },
+  "commands": "12 x BUY offer.bait quantity 1 with a fixed wall clock",
+  "strictState": "SAVE_CORRUPT (retained gold ledger does not close at the current balance)",
+  "result": {
+    "revision": "13",
+    "gold": "9880",
+    "lastClientCommandSeq": "12",
+    "nextObjectSeq": "13",
+    "saveEpoch": "2e5b3241-2ce1-4f26-abf3-fb207fd9273c",
+    "ledger": [
+      [
+        "2e5b3241-2ce1-4f26-abf3-fb207fd9273c:gold:7",
+        "-10",
+        "9930",
+        1700000000000
+      ],
+      [
+        "2e5b3241-2ce1-4f26-abf3-fb207fd9273c:gold:8",
+        "-10",
+        "9920",
+        1700000000000
+      ],
+      [
+        "2e5b3241-2ce1-4f26-abf3-fb207fd9273c:gold:9",
+        "-10",
+        "9910",
+        1700000000000
+      ]
+    ]
+  },
+  "files": {
+    "save_generation.json": "b56b0e7f70fecc298d2022013ed30c688e81f749715f0d710a4db9454c18af0e",
+    "save_history_meta.json": "f25be92cb4496a75776b103929543221343feae7146e8370408768f903ee104a",
+    "save_slot_0.json": "53a3e967a2562ee4751351bc60c777fa6a54e469279242532139519ad2933fe6",
+    "save_slot_1.json": "e6226f0826a8c14d754752a2c8d46a3c3c29949786f9156d6c19e92427933363",
+    "save_slot_2.json": "59985c3a62a2640b67113411b9dcaacf33a0b1d074132fb0690cb7f42035150f"
+  }
+}

@@ -1,0 +1,26 @@
+✔ LEGACY-R3-01: original twelve same-millisecond buys load and persist a strict checkpoint (82.1356ms)
+✔ LEGACY-R3-02: same-millisecond 9->10 keeps the verifiable closing suffix (55.0881ms)
+✔ LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix (51.6551ms)
+✔ LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail (43.6685ms)
+✔ LEGACY-R3-05: a legal continuous save is never rewritten (38.3087ms)
+✔ LEGACY-R3-06: compat slot failure stays frozen and recovers without asset change (59.8346ms)
+✔ LEGACY-R3-06: compat history failure stays frozen and recovers without asset change (68.6921ms)
+✔ LEGACY-R3-06: compat clear failure stays frozen and recovers without asset change (69.7232ms)
+✔ LEGACY-R3-07: pending legacy candidate binds history hash and recovers strictly (72.9506ms)
+✔ LEGACY-R3-08: a fresh candidate with a broken ledger or tampered tail is rejected (33.8981ms)
+✔ LEGACY-R3-09: unrecognized illegal shapes never pass the compatibility entry (95.0587ms)
+✔ LEGACY-R3-10: dropped automatic-sale detail cannot silently unprotect an archive (41.6044ms)
+✔ LEGACY-R3-11: an application opens the compatible save and keeps buying, saving and reopening (132.9917ms)
+✔ D03-R3-01 (A): an unconfirmed same-instance first candidate still recovers at revision 1 (50.0957ms)
+✔ D03-R3-02 (B): a confirmed first candidate recovers at revision 2 even with the original memory candidate (41.412ms)
+✔ D03-R3-03 (C): a refreshed application checkpoints the confirmed candidate at revision 2 (43.7176ms)
+✔ D03-R3-04: confirmed history with conflicting evidence freezes without a new revision 1 (28.3165ms)
+✔ D03-R3-05: confirmed history with a missing target slot also refuses the memory fallback (24.2614ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1276.8718

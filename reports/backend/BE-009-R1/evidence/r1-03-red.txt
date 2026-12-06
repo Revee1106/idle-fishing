@@ -1,0 +1,251 @@
+✖ ARCHIVE-T01: a fresh one-time EXTRA event records its stable id in the same settlement candidate (37.9428ms)
+✖ ARCHIVE-T02: repeatable gold/bait events alone leave a confirmed empty association (11.0475ms)
+✖ ARCHIVE-T03: a special rod actually granted by an event marks it; a duplicate conversion does not (8.3303ms)
+✖ ARCHIVE-T04: discoveries keep both the authoritative log reference and the real event attribution (8.2127ms)
+✔ ARCHIVE-T05: repeated and non-capture outcomes never create false capture archives (8.5593ms)
+✖ ARCHIVE-T06: multiple important events are de-duplicated and stably sorted (7.5514ms)
+✖ ARCHIVE-T07: historical archives with a missing field stay UNKNOWN while invalid associations are rejected (13.6042ms)
+✔ ARCHIVE-T08: old-file load and save keep the missing field and conservative retention (22.3938ms)
+✖ ARCHIVE-T09: ordinary sold archives stay bounded across many captures while important history survives (15.4942ms)
+✖ ARCHIVE-T10: a version switch preserves the association and never rewrites catch facts (14.8567ms)
+✔ ARCHIVE-T11: the public archive projection never exposes internal event associations (6.1803ms)
+✖ ARCHIVE-T12: real-file reload, command replay and recovery keep exactly one association (218.2671ms)
+✖ SAVE-T08: protect historical, important and live references while dropping confirmed ordinary archives (33.0732ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 3
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 794.4414
+
+✖ failing tests:
+
+test at tests\backend\be-009\important-archive.test.ts:25:1
+✖ ARCHIVE-T01: a fresh one-time EXTRA event records its stable id in the same settlement candidate (37.9428ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'event.extra.gold'
+  - ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'event.extra.gold' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:41:1
+✖ ARCHIVE-T02: repeatable gold/bait events alone leave a confirmed empty association (11.0475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:51:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:54:1
+✖ ARCHIVE-T03: a special rod actually granted by an event marks it; a duplicate conversion does not (8.3303ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'event.extra.dup'
+  - ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:58:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'event.extra.dup' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:65:1
+✖ ARCHIVE-T04: discoveries keep both the authoritative log reference and the real event attribution (8.2127ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'event.extra.hidden'
+  - ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:82:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'event.extra.hidden' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:96:1
+✖ ARCHIVE-T06: multiple important events are de-duplicated and stably sorted (7.5514ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'event.extra.alpha',
+  -   'event.extra.zed'
+  - ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:110:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'event.extra.alpha', 'event.extra.zed' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:113:1
+✖ ARCHIVE-T07: historical archives with a missing field stay UNKNOWN while invalid associations are rejected (13.6042ms)
+  AssertionError [ERR_ASSERTION]: ["a","a"]
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:124:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:168:1
+✖ ARCHIVE-T09: ordinary sold archives stay bounded across many captures while important history survives (15.4942ms)
+  AssertionError [ERR_ASSERTION]: ["test.epoch:archive:1","test.epoch:archive:2","test.epoch:archive:3","test.epoch:archive:4","test.epoch:archive:5","test.epoch:archive:6","test.epoch:archive:7","test.epoch:archive:8","test.epoch:archive:9","test.epoch:archive:10"]
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:187:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:200:1
+✖ ARCHIVE-T10: a version switch preserves the association and never rewrites catch facts (14.8567ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'event.extra.gold'
+  - ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:212:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'event.extra.gold' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\important-archive.test.ts:233:1
+✖ ARCHIVE-T12: real-file reload, command replay and recovery keep exactly one association (218.2671ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/important-archive.test.ts:267:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\retention.test.ts:8:1
+✖ SAVE-T08: protect historical, important and live references while dropping confirmed ordinary archives (33.0732ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'first',
+      'held',
+  -   'important',
+      'recorded',
+      'reported',
+  -   'unknown'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/retention.test.ts:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'first', 'held', 'recorded', 'reported' ],
+    expected: [ 'first', 'held', 'important', 'recorded', 'reported', 'unknown' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

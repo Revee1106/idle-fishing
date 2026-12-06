@@ -1,0 +1,79 @@
+SETTLEMENT {"ledgerLimit":3,"beforeGold":"100","afterGold":"124","beforeGoldIn":"0","afterGoldIn":"24","priorLedger":[],"retained":[{"id":"31d79eea-9573-4365-a058-7e0084d77b04:gold:2","at":1700000002100,"delta":"11","balanceAfter":"111","configVersion":"cfg.v0.3.0","attemptId":"31d79eea-9573-4365-a058-7e0084d77b04:attempt:1","sessionId":"31d79eea-9573-4365-a058-7e0084d77b04:offline:1","reason":"EVENT"},{"id":"31d79eea-9573-4365-a058-7e0084d77b04:gold:3","at":1700000002100,"delta":"13","balanceAfter":"124","configVersion":"cfg.v0.3.0","attemptId":"31d79eea-9573-4365-a058-7e0084d77b04:attempt:1","sessionId":"31d79eea-9573-4365-a058-7e0084d77b04:offline:1","reason":"EVENT"}],"result":{"kind":"COMMITTED","revision":"8"},"appResult":{"ok":true},"previousRevision":"3","storedKind":"VALID","storedRevision":"8","storedGold":"124","unchangedFiles":false}
+✔ A legal fishing settlement commits with ledger retention 3 (481.1208ms)
+SETTLEMENT {"ledgerLimit":1,"beforeGold":"100","afterGold":"124","beforeGoldIn":"0","afterGoldIn":"24","priorLedger":[],"retained":[{"id":"4e538251-1b6e-4ab3-89bb-fc0f6863cee6:gold:3","at":1700000002100,"delta":"13","balanceAfter":"124","configVersion":"cfg.v0.3.0","attemptId":"4e538251-1b6e-4ab3-89bb-fc0f6863cee6:attempt:1","sessionId":"4e538251-1b6e-4ab3-89bb-fc0f6863cee6:offline:1","reason":"EVENT"}],"result":{"kind":"FAILED","detail":"ledger aggregate mismatch"},"appResult":{"ok":false,"error":{"code":"SAVE_IO","retryable":false,"detail":"ledger aggregate mismatch"}},"previousRevision":"3","storedKind":"VALID","storedRevision":"4","storedGold":"100","unchangedFiles":false}
+✖ A legal fishing settlement commits with ledger retention 1 (110.6158ms)
+UNRELATED_DAMAGE {"strict":{"ok":false,"error":{"code":"SAVE_CORRUPT","retryable":false,"detail":"inconsistent retained gold ledger sequence"}},"fromRevision":"1","rawGold":"115","rawLedger":[{"id":"review.epoch:gold:1","at":1699999999998,"delta":"5","balanceAfter":"105","configVersion":"cfg.v0.3.0","reason":"EVENT"},{"id":"review.epoch:gold:2","at":1699999999999,"delta":"5","balanceAfter":"110","configVersion":"cfg.v0.3.0","reason":"EVENT"},{"id":"review.epoch:gold:3","at":1700000000000,"delta":"5","balanceAfter":"116","configVersion":"cfg.v0.3.0","reason":"EVENT"}],"resultKind":"VALID","resultRevision":"2","resultGold":"115","resultLedger":[],"unchangedFiles":false}
+✖ Different-timestamp ledger corruption is not an R1 compatibility checkpoint (101.5226ms)
+R3-D04 compat accounting {"originalRevision":"13","originalGold":"9880","originalLedger":[["da5765c1-48e0-4f71-a61e-b0e9f5ce5c29:gold:7","-10","9930"],["da5765c1-48e0-4f71-a61e-b0e9f5ce5c29:gold:8","-10","9920"],["da5765c1-48e0-4f71-a61e-b0e9f5ce5c29:gold:9","-10","9910"]],"upgradedRevision":"14","upgradedGold":"9880","upgradedLedger":[],"removedEntries":3,"goldPreserved":true,"commandSeqPreserved":true,"strictValid":true}
+R1 normal public commands into R2 {"oldPhysical":"13","oldGold":"9880","staleLedgerTail":"9910","oldReceipt":"12","started":{"ok":true,"data":{"state":"RUNNING","revision":"12","reportIds":[]}},"frozen":{"status":"READY","identity":{"generation":"1","epoch":"da5765c1-48e0-4f71-a61e-b0e9f5ce5c29"},"revision":"14"},"unchangedFiles":5}
+R1_CONTINUATION {"revision":"15","gold":"9870","commandSeq":"13"}
+✔ Twelve legitimate R1 BUY commands open through a real compatibility checkpoint (1114.2863ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1771.7137
+
+✖ failing tests:
+
+test at ..\idle-fishing-review-output\BE-009-R3-QUALITY-REVIEW\evidence\independent-boundaries.test.mjs:35:3
+✖ A legal fishing settlement commits with ledger retention 1 (110.6158ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'COMMITTED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-R3-QUALITY-REVIEW/evidence/independent-boundaries.test.mjs:84:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'COMMITTED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-009-R3-QUALITY-REVIEW\evidence\independent-boundaries.test.mjs:90:1
+✖ Different-timestamp ledger corruption is not an R1 compatibility checkpoint (101.5226ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      files: [
+        [
+          'save_generation.json',
+          '501ef706b5d8cc8e21a66530bc908cb9a0e6f58298d071df89d1a3f97e053ca1'
+  ...
+          'save_history_meta.json',
+  +       'c916dfb3b587c554a0e9705f1c22fa3c0d0c27009e4ff571396eb155e8a52b06'
+  -       '8f2f133705215b9254b5e0ddca880d9469738136654a31c772a8d871835f65d6'
+        ],
+        [
+          'save_slot_0.json',
+          '7cf45b58fde54ac3bf8b100bfae73498b43d0693c8aea59c80618f0e225bbe01'
+        ],
+  +     [
+  +       'save_slot_1.json',
+  +       'ab55da4a9844339940074f6c781627d670761078490676217eeccc8d09e33a9c'
+  +     ]
+      ],
+  +   kind: 'VALID'
+  -   kind: 'CORRUPT'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-009-R3-QUALITY-REVIEW/evidence/independent-boundaries.test.mjs:124:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'VALID', files: [ [Array], [Array], [Array], [Array] ] },
+    expected: { kind: 'CORRUPT', files: [ [Array], [Array], [Array] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

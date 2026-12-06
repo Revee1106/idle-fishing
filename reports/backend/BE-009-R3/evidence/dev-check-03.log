@@ -1,0 +1,189 @@
+✖ LEGACY-R3-01: original twelve same-millisecond buys load and persist a strict checkpoint (55.8639ms)
+✖ LEGACY-R3-02: same-millisecond 9->10 keeps the verifiable closing suffix (37.4395ms)
+✖ LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix (35.1633ms)
+✖ LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail (32.4728ms)
+✔ LEGACY-R3-05: a legal continuous save is never rewritten (36.4638ms)
+✖ LEGACY-R3-06: compat slot failure stays frozen and recovers without asset change (30.1324ms)
+✖ LEGACY-R3-06: compat history failure stays frozen and recovers without asset change (29.8658ms)
+✖ LEGACY-R3-06: compat clear failure stays frozen and recovers without asset change (33.2098ms)
+✖ LEGACY-R3-07: pending legacy candidate binds history hash and recovers strictly (48.3903ms)
+✔ LEGACY-R3-08: a fresh candidate with a broken ledger or tampered tail is rejected (34.7511ms)
+✔ LEGACY-R3-09: unrecognized illegal shapes never pass the compatibility entry (80.616ms)
+✔ LEGACY-R3-10: dropped automatic-sale detail cannot silently unprotect an archive (36.6487ms)
+✖ LEGACY-R3-11: an application opens the compatible save and keeps buying, saving and reopening (31.7055ms)
+✔ D03-R3-01 (A): an unconfirmed same-instance first candidate still recovers at revision 1 (54.6226ms)
+✔ D03-R3-02 (B): a confirmed first candidate recovers at revision 2 even with the original memory candidate (42.2375ms)
+✔ D03-R3-03 (C): a refreshed application checkpoints the confirmed candidate at revision 2 (39.2294ms)
+✔ D03-R3-04: confirmed history with conflicting evidence freezes without a new revision 1 (26.4437ms)
+✔ D03-R3-05: confirmed history with a missing target slot also refuses the memory fallback (21.3941ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 9
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1447.7194
+
+✖ failing tests:
+
+test at tests\backend\be-009\legacy-ledger.test.ts:87:1
+✖ LEGACY-R3-01: original twelve same-millisecond buys load and persist a strict checkpoint (55.8639ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'CORRUPT' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:97:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:109:1
+✖ LEGACY-R3-02: same-millisecond 9->10 keeps the verifiable closing suffix (37.4395ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'CORRUPT' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:117:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:123:1
+✖ LEGACY-R3-03: same-millisecond 99->100 keeps the verifiable closing suffix (35.1633ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'CORRUPT' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:131:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:137:1
+✖ LEGACY-R3-04: ordering-only defect is rebuilt deterministically without dropping detail (32.4728ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'CORRUPT' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:147:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:168:3
+✖ LEGACY-R3-06: compat slot failure stays frozen and recovers without asset change (30.1324ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'CORRUPT'
+  - 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:188:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:168:3
+✖ LEGACY-R3-06: compat history failure stays frozen and recovers without asset change (29.8658ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'CORRUPT'
+  - 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:188:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:168:3
+✖ LEGACY-R3-06: compat clear failure stays frozen and recovers without asset change (33.2098ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'CORRUPT'
+  - 'FROZEN'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:188:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CORRUPT',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:203:1
+✖ LEGACY-R3-07: pending legacy candidate binds history hash and recovers strictly (48.3903ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'RECOVERED_VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:219:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'RECOVERED_VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\legacy-ledger.test.ts:291:1
+✖ LEGACY-R3-11: an application opens the compatible save and keeps buying, saving and reopening (31.7055ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ERROR' !== 'RUNNING'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/legacy-ledger.test.ts:302:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ERROR',
+    expected: 'RUNNING',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

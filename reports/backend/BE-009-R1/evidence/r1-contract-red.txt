@@ -1,0 +1,42 @@
+✖ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (27.2037ms)
+✔ CONTRACT-A2 contract package has no runtime or platform dependency (3.4247ms)
+✔ CONTRACT-A3 package metadata exposes one sealed type entry (1.3177ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.317
+
+✖ failing tests:
+
+test at tests\backend\be-001\contracts-mapping.test.ts:9:1
+✖ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (27.2037ms)
+  AssertionError [ERR_ASSERTION]: packages/contracts/src/index.ts must equal docs/interfaces/contracts.ts byte-for-byte
+  + actual - expected
+  ... Skipped lines
+  
+  + Buffer(34446) [Uint8Array] [
+  - Buffer(34445) [Uint8Array] [
+      47,
+      42,
+      42,
+      32,
+      230,
+  ...
+      10,
+  +   10
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-001/contracts-mapping.test.ts:12:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 2f 2a 2a 20 e6 8e a5 e5 8f a3 e8 a7 84 e6 a0 bc 20 76 30 2e 33 20 e6 ad a3 e5 bc 8f e5 86 bb e7 bb 93 ef bc 88 44 45 53 49 47 4e 2d 30 30 31 20 50 41 ... 34396 more bytes>,
+    expected: <Buffer 2f 2a 2a 20 e6 8e a5 e5 8f a3 e8 a7 84 e6 a0 bc 20 76 30 2e 33 20 e6 ad a3 e5 bc 8f e5 86 bb e7 bb 93 ef bc 88 44 45 53 49 47 4e 2d 30 30 31 20 50 41 ... 34395 more bytes>,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,34 @@
+✔ LIFE-T04: verified shared-memory lock serializes two Worker commits over real files (1316.3432ms)
+✔ LIFE-T04-DETECT: the harness detects a broken provider overlapping exclusive sections (354.3176ms)
+✔ LIFE-T04-DOUBLE-COMMIT-DETECT: broken provider can double-commit and the harness sees it (374.36ms)
+✔ LIFE-T04-INPROCESS: the in-process directory lock stays exclusive within one process (38.3945ms)
+✖ LIFE-T04-HOLDER-EXIT: a terminated lock holder blocks writes instead of allowing a double commit (31120.5289ms)
+✔ LIFE-T04-DOMAIN-ISOLATION: independent storage domains do not block each other (40.3362ms)
+✔ LIFE-T04-OLD-GENERATION: a writer from a retired generation is refused (39.1153ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33678.4984
+
+✖ failing tests:
+
+test at tests\backend\be-009\cross-context.test.ts:138:3
+✖ LIFE-T04-HOLDER-EXIT: a terminated lock holder blocks writes instead of allowing a double commit (31120.5289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'FROZEN' !== 'VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/cross-context.test.ts:163:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FROZEN',
+    expected: 'VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

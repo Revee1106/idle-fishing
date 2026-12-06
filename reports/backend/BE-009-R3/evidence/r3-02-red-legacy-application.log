@@ -1,0 +1,29 @@
+R1 normal public commands into R2 {"oldPhysical":"13","oldGold":"9880","staleLedgerTail":"9910","oldReceipt":"12","started":{"ok":true,"data":{"state":"ERROR","revision":"0","reportIds":[]}},"frozen":{"status":"FROZEN","reason":"SAVE_CORRUPT","confirmedFloor":null},"unchangedFiles":5}
+✖ Twelve legitimate R1 BUY commands persist a save the R2 ApplicationApi refuses to open (501.1637ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 906.2703
+
+✖ failing tests:
+
+test at reports\backend\BE-009-R3\evidence\r3-legacy-application-probe.test.mjs:44:1
+✖ Twelve legitimate R1 BUY commands persist a save the R2 ApplicationApi refuses to open (501.1637ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ERROR' !== 'RUNNING'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/reports/backend/BE-009-R3/evidence/r3-legacy-application-probe.test.mjs:84:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ERROR',
+    expected: 'RUNNING',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -7,6 +7,7 @@ import { CoreFault, invalidArgument } from '../faults.ts';
 import { isNat, natFromBigInt, natToBigInt } from '../math/nat.ts';
 import { coreModels, evaluatePersistentCondition, hasStructuralCandidate } from '../models/index.ts';
 import { configFault, own, requiredDef } from '../models/invariants.ts';
+import { trimLedger } from './gold.ts';
 import { copyState, pauseCandidate, requireVersion, selectionDefinitions } from './state.ts';
 
 function add(value: Nat, amount = 1n): Nat {
@@ -90,10 +91,7 @@ function recordPurchase(
   state.nextObjectSeq = add(state.nextObjectSeq);
   state.stats.counts.goldOut = add(state.stats.counts.goldOut, cost);
   state.ledger.push(entry);
-  if (state.ledger.length > maxEntries) {
-    state.ledger.sort((a, b) => a.at - b.at || (a.id === b.id ? 0 : a.id < b.id ? -1 : 1));
-    state.ledger.splice(0, state.ledger.length - maxEntries);
-  }
+  trimLedger(state, config);
   if (session) {
     session.acc.goldOut = add(session.acc.goldOut, cost);
     addTo(session.acc.baitBought, attempt.cast.selection.baitId, natToBigInt(purchase.quantity));

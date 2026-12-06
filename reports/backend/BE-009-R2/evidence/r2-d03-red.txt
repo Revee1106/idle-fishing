@@ -1,0 +1,95 @@
+✖ D03-T01: a first candidate confirmed by trusted history recovers after refresh at the next physical revision (442.3796ms)
+✔ D03-T02: missing or damaged trusted history still rejects (864.4095ms)
+✔ D03-T03: a candidate hash mismatch or wrong target slot rejects (913.2976ms)
+✔ D03-T04: a wrong generation or a damaged target slot rejects (843.8462ms)
+✔ D03-T05: an extra conflicting complete revision prevents the trusted-history exception (428.658ms)
+✔ D03-T06: a rolled-back wall clock returns CLOCK_ERROR and performs no recovery write (418.3534ms)
+✖ D03-T07: a checkpoint slot failure is frozen, retried safely and grants no extra assets (420.8627ms)
+✖ D03-T07: a checkpoint history failure is frozen, retried safely and grants no extra assets (454.0384ms)
+✖ D03-T07: a checkpoint clear failure is frozen, retried safely and grants no extra assets (420.328ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 5
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5615.4223
+
+✖ failing tests:
+
+test at tests\backend\be-009\first-commit-recovery.test.ts:56:1
+✖ D03-T01: a first candidate confirmed by trusted history recovers after refresh at the next physical revision (442.3796ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'RECOVERED_VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/first-commit-recovery.test.ts:64:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'RECOVERED_VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\first-commit-recovery.test.ts:151:3
+✖ D03-T07: a checkpoint slot failure is frozen, retried safely and grants no extra assets (420.8627ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'RECOVERED_VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/first-commit-recovery.test.ts:175:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'RECOVERED_VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\first-commit-recovery.test.ts:151:3
+✖ D03-T07: a checkpoint history failure is frozen, retried safely and grants no extra assets (454.0384ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'RECOVERED_VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/first-commit-recovery.test.ts:175:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'RECOVERED_VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-009\first-commit-recovery.test.ts:151:3
+✖ D03-T07: a checkpoint clear failure is frozen, retried safely and grants no extra assets (420.328ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'RECOVERED_VALID'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/first-commit-recovery.test.ts:175:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'RECOVERED_VALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

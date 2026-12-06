@@ -1,0 +1,17 @@
+commit a1a5e65db19b3e7fc08f2bc76de004bee09cc49d
+typecheck clone exit=0 HEAD=a1a5e65db19b3e7fc08f2bc76de004bee09cc49d
+typecheck npm-ci exit=0
+typecheck dist-before=0
+typecheck command exit=0
+build-cocos clone exit=0 HEAD=a1a5e65db19b3e7fc08f2bc76de004bee09cc49d
+build-cocos npm-ci exit=0
+build-cocos dist-before=0
+build-cocos command exit=0
+typecheck-cocos clone exit=0 HEAD=a1a5e65db19b3e7fc08f2bc76de004bee09cc49d
+typecheck-cocos npm-ci exit=0
+typecheck-cocos dist-before=0
+typecheck-cocos command exit=0
+verify clone exit=0 HEAD=a1a5e65db19b3e7fc08f2bc76de004bee09cc49d
+verify npm-ci exit=0
+verify dist-before=0
+verify command exit=0

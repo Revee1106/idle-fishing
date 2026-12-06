@@ -35,10 +35,15 @@ export interface RewardContext {
   readonly operationId?: Id;
   /** Evaluate only persistent (A+B) conditions; context leaves resolve to unknown. */
   readonly persistentOnly?: boolean;
+  readonly migrationAchievements?: ReadonlySet<Id>;
   readonly session?: OfflineSession;
   readonly notices: BaitOverflowNotice[];
   readonly goldEntries: GoldEntry[];
   readonly eventIds: Id[];
+  /** Stable ids of personal events that produced a permanent important fact. */
+  readonly importantEvents?: Set<Id>;
+  /** Stable ids of special rods actually first granted inside this transaction. */
+  readonly acquiredSpecialRods?: Set<Id>;
   readonly claims: Set<Id>;
   goldDelta: bigint;
   xpTotal: bigint;
@@ -179,6 +184,7 @@ export class RewardProcessor {
     ctx.mustCommit = true;
     const fresh = eventClaim(ctx, claim);
     if (claim !== undefined && !fresh) return;
+    if (claim !== undefined) ctx.importantEvents?.add(eventId);
     this.enqueueRewardDef(rewardId, { kind: 'EVENT', id: eventId });
   }
 
@@ -273,12 +279,15 @@ export class RewardProcessor {
         const kind = grantEquipment(ctx, reward.equipmentId);
         this.publish('INVENTORY_CHANGED', reward.equipmentId);
         if (kind === 'ROD' && requiredDef(ctx.config.rods, reward.equipmentId, 'reward rod').isSpecial) {
+          ctx.acquiredSpecialRods?.add(reward.equipmentId);
+          if (source.kind === 'EVENT') ctx.importantEvents?.add(source.id);
           ctx.mustCommit = true;
         }
         return;
       }
       case 'DISCOVERY':
         if (unlockDiscovery(ctx, reward.discoveryId, source.id, ctx.archiveId)) {
+          if (source.kind === 'EVENT') ctx.importantEvents?.add(source.id);
           this.publish('DISCOVERY_UNLOCKED', reward.discoveryId);
         }
         return;
@@ -342,6 +351,7 @@ export class RewardProcessor {
 
   private completeAchievement(def: DeepReadonly<AchievementDef>, facts: Facts): boolean {
     const ctx = this.ctx;
+    if (ctx.migrationAchievements && !ctx.migrationAchievements.has(def.id)) return false;
     const key = claimKey('achievement', def.id);
     if (ctx.state.achievements.includes(def.id) || this.claimSet.has(key)) return false;
     if (!this.conditionValue(def.condition, facts)) return false;
@@ -396,7 +406,7 @@ export class RewardProcessor {
       if (action.kind === 'event') {
         this.ctx.trace?.push(action.event);
         this.achievementsPass(action.facts);
-        this.discoveriesPass(action.facts);
+        if (!this.ctx.migrationAchievements) this.discoveriesPass(action.facts);
       } else {
         this.step();
         if (action.kind === 'reward') this.applyReward(action);
@@ -441,6 +451,21 @@ export class RewardProcessor {
       ctx.state.pity[def.id] = addNat(ctx.state.pity[def.id] ?? '0');
     }
   }
+}
+
+/** Evaluate only new achievements using the existing persistent-fact reward cascade. */
+export function awardMigrationAchievements(state: GameState, previous: ConfigSnapshot, current: ConfigSnapshot): void {
+  const added = Object.keys(current.achievements).filter(id => !own(previous.achievements, id));
+  if (added.length === 0) return;
+  const operationId = `${state.saveEpoch}:version:${current.version.configVersion}`;
+  const processor = new RewardProcessor({
+    state, snapshot: state, config: current, current, operationId,
+    persistentOnly: true, migrationAchievements: new Set(added), notices: [], goldEntries: [], eventIds: [],
+    claims: new Set(state.claims), goldDelta: 0n, xpTotal: 0n, mustCommit: false,
+  });
+  processor.publish('INVENTORY_CHANGED', operationId);
+  processor.runDirectRewards();
+  processor.runCascade();
 }
 
 // Mirrors the frozen ConfigApi PITY whitelist for runtime fault injection.

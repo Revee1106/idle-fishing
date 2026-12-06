@@ -10,6 +10,13 @@ export { tryStart, baitReservation } from './start.ts';
 export { settleAttempt } from './settle.ts';
 export { applyCommand, validateCommand } from './commands.ts';
 export { protectedFish } from './ownership.ts';
+export { validateFishing } from './stages.ts';
+export { validateAssets } from './settlement-assets.ts';
+export { trimLedger } from './gold.ts';
+export { trimSettlements } from './settle.ts';
+export { awardMigrationAchievements } from './rewards.ts';
+export { businessDay, sameVersion } from './state.ts';
+export { worldConfigs } from './world.ts';
 
 /** Bind the required IF-007 port; engine owns only start and temporal progression. */
 export function createFishingEngine(settleAttempt: EngineApi['settleAttempt']): Pick<EngineApi, 'tryStart' | 'advanceUntil'> {

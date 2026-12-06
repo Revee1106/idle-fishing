@@ -305,7 +305,10 @@ export function installFish(state: GameState, cfg: ConfigSnapshot, options: Inst
 }
 
 export function setGold(state: GameState, gold: Nat): void {
+  // Test-only synthetic balance: drop the retained ledger so the mandatory
+  // balance continuity and tail checks stay meaningful for later commands.
   state.gold = gold;
+  state.ledger = [];
 }
 
 export function installBaitReservation(state: GameState, cfg: ConfigSnapshot, baitId: string, reward: Nat): void {

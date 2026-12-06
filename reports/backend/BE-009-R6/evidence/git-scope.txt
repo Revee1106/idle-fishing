@@ -1,0 +1,29 @@
+--- status
+ M packages/game-application/src/application.ts
+ M packages/game-application/src/index.ts
+ M packages/game-application/src/save-format.ts
+ M packages/game-application/src/save-migration.ts
+ M packages/game-application/src/save-repository.ts
+ M packages/game-application/src/save-retention.ts
+ M packages/game-application/src/save-validation.ts
+?? reports/backend/BE-009-R6/
+?? tests/backend/be-009/r6-allocation-attribution.test.ts
+?? tests/backend/be-009/r6-compat-authorization.test.ts
+?? tests/backend/be-009/r6-object-identity.test.ts
+--- diff stat
+ packages/game-application/src/application.ts     |   4 +-
+ packages/game-application/src/index.ts           |   2 +-
+ packages/game-application/src/save-format.ts     |   6 +-
+ packages/game-application/src/save-migration.ts  |   8 +-
+ packages/game-application/src/save-repository.ts |  68 ++++++++--
+ packages/game-application/src/save-retention.ts  |   6 +-
+ packages/game-application/src/save-validation.ts | 154 +++++++++++++++++------
+ 7 files changed, 190 insertions(+), 58 deletions(-)
+--- source files
+packages/game-application/src/application.ts
+packages/game-application/src/index.ts
+packages/game-application/src/save-format.ts
+packages/game-application/src/save-migration.ts
+packages/game-application/src/save-repository.ts
+packages/game-application/src/save-retention.ts
+packages/game-application/src/save-validation.ts
