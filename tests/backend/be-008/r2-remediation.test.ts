@@ -14,7 +14,7 @@ import type {
   LoadResult, ReadApi, RecoveryResult, RepositoryRecoverOptions, Result,
 } from '@idle-fishing/contracts';
 import {
-  adSupplyConfig, appHarness, commandConfig, FakeAdCoordinator, offlineReport, validStateLoad,
+  adSupplyConfig, appHarness, commandConfig, FakeAdProvider, offlineReport, validStateLoad,
 } from './fixtures.ts';
 
 type CommandResult = Result<CommandReply>;
@@ -27,7 +27,7 @@ function loads(h: { save: { calls: string[] } }): number {
   return h.save.calls.filter((call) => call === 'load').length;
 }
 
-async function readyApp(cfg: ConfigSnapshot, ad: FakeAdCoordinator) {
+async function readyApp(cfg: ConfigSnapshot, ad: FakeAdProvider) {
   const h = appHarness(cfg, { ad });
   const init = await h.app.initialize();
   assert.ok(init.ok, JSON.stringify(init));
@@ -35,7 +35,7 @@ async function readyApp(cfg: ConfigSnapshot, ad: FakeAdCoordinator) {
 }
 
 async function loadedApp(
-  cfg: ConfigSnapshot, mutate?: (state: GameState) => void, ad = new FakeAdCoordinator(),
+  cfg: ConfigSnapshot, mutate?: (state: GameState) => void, ad = new FakeAdProvider(),
 ) {
   const h = appHarness(cfg, { ad });
   h.save.loadResult = validStateLoad(cfg, mutate);
@@ -63,7 +63,7 @@ function adRow(
 // ---------------------------------------------------------------------------
 
 test('R2-01A RESET with no allocated points is rejected by both preview and command', async () => {
-  const ad = new FakeAdCoordinator();
+  const ad = new FakeAdProvider();
   const h = await readyApp(commandConfig(), ad);
   const reset = adRow(h, 'RESET')!;
   assert.equal(reset.available, false);
@@ -146,7 +146,7 @@ test('R2-01F claimed, expired and unknown GOLD reports keep their formal reasons
   assert.equal(expiredResult.ok, false);
   if (!expiredResult.ok) assert.equal(expiredResult.error.code, 'AD_EXPIRED');
 
-  const unknown = await readyApp(commandConfig(), new FakeAdCoordinator());
+  const unknown = await readyApp(commandConfig(), new FakeAdProvider());
   const unknownResult = await beginAd(unknown, { kind: 'GOLD', reportId: 'report.missing' });
   assert.equal(unknownResult.ok, false);
   if (!unknownResult.ok) assert.equal(unknownResult.error.code, 'NOT_FOUND');
@@ -176,6 +176,8 @@ test('R2-01G all five legally qualified targets still hand off through the proto
     assert.ok(result.ok, JSON.stringify(result));
     assert.ok(result.data.adRequestId);
     ids.push(result.data.adRequestId!);
+    ad.cancel(result.data.adRequestId!);
+    assert.ok((await h.app.tick()).ok);
   }
   assert.equal(ad.targets.length, 5);
   assert.deepEqual(ad.targets, targets);

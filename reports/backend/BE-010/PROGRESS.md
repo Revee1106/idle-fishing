@@ -19,9 +19,9 @@
 
 ## 2. 提交记录
 
-- Phase 0 设计冻结归档：本分支 Phase 0 提交（见 `git log -- reports/backend/BE-010`）。
-- 生产实现与测试：紧随其后的实现提交（见 `git log`）。
-- 正式候选 SHA / 远端 SHA 记录于交付回复与 `EVIDENCE_MANIFEST.md`。
+- Phase 0 设计冻结归档：`24e38e9e5f478dff8b07b26bc9c46b74153a645e`。
+- 生产实现与测试：紧随其后的实现提交（SHA 记录于交付回复与 `EVIDENCE_MANIFEST.md`）。
+- 正式候选 SHA / 远端 SHA 记录于交付回复。
 
 ## 3. 结果摘要
 

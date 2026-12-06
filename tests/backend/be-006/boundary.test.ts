@@ -107,7 +107,7 @@ test('a mustCommit PENDING handoff forwards bait overflow and preserves prepare 
   t.diagnostic(JSON.stringify({ terminal: adapter.terminal[0], prepare: later.state.fishing.prepare, mustCommit: result.mustCommit, baitOverflow }));
 });
 
-test('WORLD_ONLY drains simultaneous speed expiry, ad request timeout and UTC+8 rollover even at maxNodes=1', () => {
+test('WORLD_ONLY drains simultaneous speed expiry and UTC+8 rollover even at maxNodes=1', () => {
   const { cfg, init } = scenario();
   const dayMs = 86_400_000;
   const offsetMs = 28_800_000;
@@ -132,13 +132,15 @@ test('WORLD_ONLY drains simultaneous speed expiry, ad request timeout and UTC+8 
   assert.equal(lastValid.mustCommit, false);
   const result = unwrap(engine.advanceUntil(initial, midnight + 1, args));
   assert.equal(result.state.cursorMs, midnight);
-  assert.equal(result.processedNodes, 3);
-  assert.equal(result.mustCommit, true);
+  // BE-010-R2: the core no longer owns the formal advertising timeout, so the
+  // same-time group only drains SPEED expiry and the UTC+8 rollover.
+  assert.equal(result.processedNodes, 2);
+  assert.equal(result.mustCommit, false);
   assert.equal(result.reachedTarget, false);
   assert.equal(result.state.ads.speedMultiplier, 1);
-  assert.equal(result.state.ads.request?.status, 'FAILED');
-  assert.equal(result.state.ads.request?.failureCode, 'AD_EXPIRED');
-  assert.equal(result.state.ads.lastTerminalSeq, '1');
+  assert.equal(result.state.ads.request?.status, 'SHOWING');
+  assert.equal(result.state.ads.request?.failureCode, undefined);
+  assert.equal(result.state.ads.lastTerminalSeq, '0');
   assert.deepEqual(result.state.ads.usedByDay, { [previous]: { bait: 1 } });
   assert.deepEqual(result.state.fishing, before.fishing);
   assert.deepEqual(result.state.rng, before.rng);

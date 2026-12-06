@@ -8,14 +8,14 @@
  */
 import assert from 'node:assert/strict';
 import type {
-  ClockProvider, Command, ConfigSnapshot, DeleteBinding, FishInstance, GameState, Id, IdentityProvider, LoadResult,
-  Nat, PersistenceView, Result, SaveRepository, Selection, VersionResolver,
+  AdPlaybackResult, AdResultReceiver, AdTarget, ClockProvider, Command, ConfigSnapshot, DeleteBinding, FishInstance,
+  GameState, Id, IdentityProvider, LoadResult, Nat, PersistenceView, Result, SaveRepository, Selection, VersionResolver,
 } from '@idle-fishing/contracts';
 import {
   applyCommand, createProductionFishingEngine, initializeState,
 } from '../../../packages/game-core/src/engine/index.ts';
 import { natFromBigInt, natToBigInt } from '../../../packages/game-core/src/math/nat.ts';
-import type { AdCoordinator, DeleteEvidencePort } from '../../../packages/game-application/src/index.ts';
+import type { AdBoundary, DeleteEvidencePort } from '../../../packages/game-application/src/index.ts';
 import { createGameApplication, type GameApplication } from '../../../packages/game-application/src/index.ts';
 import { baseRaw, gameState, unwrap, versionsFor } from '../be-007/fixtures.ts';
 import { release } from '../be-003/fixtures.ts';
@@ -461,22 +461,33 @@ export class FakeEvidence implements DeleteEvidencePort {
   }
 }
 
-export class FakeAdCoordinator implements AdCoordinator {
-  readonly targets: import('@idle-fishing/contracts').AdTarget[] = [];
-  mode: 'OK' | 'UNAVAILABLE' = 'OK';
-  gate: Promise<void> | null = null;
+export class FakeAdProvider implements AdBoundary {
+  readonly targets: AdTarget[] = [];
+  readonly requestIds: Id[] = [];
+  readonly receivers = new Map<Id, AdResultReceiver>();
+  mode: 'OK' | 'UNAVAILABLE' | 'THROW' = 'OK';
+  autoResult: AdPlaybackResult | null = null;
 
   /** Synchronous, side-effect-free capability projection (test capability only). */
-  isAvailable(_target: import('@idle-fishing/contracts').AdTarget): boolean {
-    return this.mode === 'OK';
+  isAvailable(_target: AdTarget): boolean {
+    return this.mode !== 'UNAVAILABLE';
   }
 
-  async beginAd(target: import('@idle-fishing/contracts').AdTarget):
-    Promise<Result<{ adRequestId: Id }>> {
-    if (this.gate) await this.gate;
+  show(requestId: Id, target: AdTarget, onResult: AdResultReceiver): void {
+    if (this.mode === 'UNAVAILABLE') throw new Error('advertising is unavailable');
     this.targets.push(target);
-    if (this.mode === 'UNAVAILABLE') return { ok: false, error: { code: 'AD_UNAVAILABLE', retryable: false } };
-    return { ok: true, data: { adRequestId: `test.ad.${this.targets.length}` } };
+    this.requestIds.push(requestId);
+    this.receivers.set(requestId, onResult);
+    if (this.autoResult !== null) onResult(this.autoResult);
+    if (this.mode === 'THROW') throw new Error('advertising playback failed');
+  }
+
+  emit(requestId: Id, result: AdPlaybackResult): void {
+    this.receivers.get(requestId)?.(result);
+  }
+
+  cancel(requestId: Id): void {
+    this.emit(requestId, { result: 'CANCELLED', errorCode: 'AD_CANCELLED' });
   }
 }
 
@@ -491,7 +502,7 @@ export interface AppHarness {
 }
 
 export function appHarness(cfg: ConfigSnapshot, options?: {
-  ad?: AdCoordinator; load?: LoadResult; withEvidence?: boolean;
+  ad?: AdBoundary; load?: LoadResult; withEvidence?: boolean;
 }): AppHarness {
   const save = new MemorySave();
   if (options?.load) save.loadResult = options.load;

@@ -30,9 +30,9 @@ function checkSelectionReferences(state: GameState, pick: Selection, config: Con
 export function baitReservation(state: GameState, baitId: Id): bigint {
   const request = state.ads.request;
   if (request?.target.kind !== 'BAIT' || request.target.baitId !== baitId) return 0n;
-  const pending = request.status === 'CREATED' || request.status === 'SHOWING';
-  if (!pending && request.status !== 'COMPLETED') return 0n;
-  if (pending && request.expiresAt < state.cursorMs) return 0n;
+  // BE-010-R2: CREATED/SHOWING/COMPLETED all keep the reservation until the
+  // request reaches a terminal state; only the application arbiter ends it.
+  if (request.status !== 'CREATED' && request.status !== 'SHOWING' && request.status !== 'COMPLETED') return 0n;
   if (natToBigInt(request.seq) <= natToBigInt(state.ads.lastTerminalSeq) ||
       natToBigInt(request.seq) >= natToBigInt(state.ads.nextSeq) ||
       request.createdAt > state.cursorMs || request.expiresAt <= request.createdAt) {

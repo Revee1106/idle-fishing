@@ -8,10 +8,10 @@
  * business writes honestly instead of pretending success.
  */
 import type {
-  ApplicationApi, ApplicationNotice, ApplicationUpdate, ApplicationUpdateReason, AdTarget, Command, CommandEnvelope,
-  CommandReply, ConfigSnapshot, DeleteChallenge, ErrorCode, GameState, Id, LoadResult, Ms, Nat, OfflineAccumulator,
-  PersistenceView, ReadApi, RecoverSaveRequest, RecoveryResult, Result, RunState, SaveFailure, SaveIdentity,
-  StartNewGameReply,
+  ApplicationApi, ApplicationNotice, ApplicationUpdate, ApplicationUpdateReason, AdPlaybackResult, AdTarget, Command,
+  CommandEnvelope, CommandReply, ConfigSnapshot, DeleteChallenge, ErrorCode, GameState, Id, LoadResult, Ms, Nat,
+  OfflineAccumulator, PersistenceView, ReadApi, RecoverSaveRequest, RecoveryResult, Result, RunState, SaveFailure,
+  SaveIdentity, StartNewGameReply,
 } from '@idle-fishing/contracts';
 import { initializeState, resumeFishing, sameVersion, validateCommand } from '@idle-fishing/game-core/engine';
 import { CoreFault } from '@idle-fishing/game-core/faults';
@@ -19,12 +19,14 @@ import { isNat, natFromBigInt, natToBigInt } from '@idle-fishing/game-core/math'
 import { canonicalStringify, sha256HexCanonical } from '@idle-fishing/game-config';
 import { coreModels } from '@idle-fishing/game-core/models';
 import { createReadApi } from './views.ts';
-import { adBusinessQualification } from './ad-policy.ts';
+import { adBusinessQualification, baitAdCapacity, offlineAllowanceMs } from './ad-policy.ts';
+import { applyAdReward } from './ad-reward.ts';
+import { mapAdReceipt, type AdAnchorSample, type AdOfflineEvidence } from './ad-time.ts';
 import { SerialQueue } from './queue.ts';
 import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOptions } from './ports.ts';
 import { ThreeSlotSaveRepository, type ThreeSlotSaveOptions } from './save-repository.ts';
 import { trimSaveHistory } from './save-retention.ts';
-import { activeAdPending, migrateConfiguration } from './save-migration.ts';
+import { migrateConfiguration } from './save-migration.ts';
 import { validateSaveStateWithIdentity } from './save-validation.ts';
 
 const MAX_ADVANCE_SLICES = 10_000;
@@ -115,6 +117,18 @@ export class GameApplication implements ApplicationApi {
   private clockFrozen = false;
   private structurePending = false;
 
+  private readonly adAnchors: AdAnchorSample[] = [];
+  private adAnchorGeneration = 0;
+  private adSession: {
+    requestId: Id; target: AdTarget; createdAt: Ms; expiresAt: Ms;
+    startedMono: Ms; startedWall: Ms; settled: boolean; receipt?: AdPlaybackResult;
+  } | null = null;
+  private pendingAdReceipt: { requestId: Id; result: AdPlaybackResult } | null = null;
+  private adWatchdog: unknown = null;
+  private adOfflineStart: AdOfflineEvidence | null = null;
+  private pendingHideSample: { mono: Ms; wall: Ms } | null = null;
+  private static readonly AD_WATCHDOG_MS = 5000;
+
   constructor(options: GameApplicationOptions) {
     this.options = options;
     this.formalSave = options?.save instanceof ThreeSlotSaveRepository ? options.save : null;
@@ -143,8 +157,18 @@ export class GameApplication implements ApplicationApi {
     }
     if (options.lifecycle) {
       options.lifecycle.subscribe((event) => {
-        if (event === 'HIDE') void this.onHide();
-        else void this.onShow();
+        if (event === 'HIDE') {
+          const mono = this.options.clock.monotonicNowMs();
+          const wall = this.options.clock.wallNowMs();
+          this.pendingHideSample = {
+            mono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
+            wall: Number.isSafeInteger(wall) && wall >= 0 ? wall : 0,
+          };
+          void this.onHide();
+        } else {
+          this.pendingHideSample = null;
+          void this.onShow();
+        }
       });
     }
     this.read = createReadApi({
@@ -212,6 +236,14 @@ export class GameApplication implements ApplicationApi {
     this.anchorLogicalMs = this.state ? this.state.cursorMs : 0;
     const sample = mono ?? this.options.clock.monotonicNowMs();
     this.anchorMonoMs = Number.isSafeInteger(sample) && sample >= 0 ? sample : 0;
+    const wall = this.options.clock.wallNowMs();
+    this.adAnchors.push({
+      generation: ++this.adAnchorGeneration,
+      anchorLogical: this.anchorLogicalMs,
+      anchorMono: this.anchorMonoMs,
+      wall: Number.isSafeInteger(wall) && wall >= 0 ? wall : this.anchorMonoMs,
+    });
+    if (this.adAnchors.length > 64) this.adAnchors.shift();
   }
 
   private sampleClock(): { ok: true; target: Ms; wall: Ms } | Failure {
@@ -632,6 +664,8 @@ export class GameApplication implements ApplicationApi {
   private async runAdvance(
     target: Ms, wall: Ms, allowStartAtTarget: boolean,
   ): Promise<Result<GameState>> {
+    const pending = await this.processPendingAdReceipt();
+    if (!pending.ok) return pending;
     let candidate = this.state;
     if (!candidate) return fail('NOT_RUNNING', 'no committed state');
     const config = this.configForState();
@@ -737,9 +771,18 @@ export class GameApplication implements ApplicationApi {
       const advanced = await this.runAdvance(clock.target, clock.wall, false);
       if (!advanced.ok) return advanced;
       let next = advanced.data;
+      let adStart: { requestId: Id; target: AdTarget } | null = null;
       let outcome: Result<Omit<CommandReply, 'revision'>>;
-      if (command.type === 'BEGIN_AD') {
-        outcome = await this.beginAdOutcome(next, command.target);
+      if (this.adActivityActive(next)) {
+        outcome = fail('AD_IN_PROGRESS', 'an advertising request is active');
+      } else if (command.type === 'BEGIN_AD') {
+        const created = this.createAdRequest(next, command.target);
+        if (created.ok) {
+          adStart = created.data.start;
+          outcome = { ok: true, data: created.data.reply };
+        } else {
+          outcome = created;
+        }
       } else {
         const applied = this.options.engine.applyCommand(next, command, this.options.versions);
         outcome = applied.ok ? { ok: true, data: applied.data.reply } : applied;
@@ -762,6 +805,9 @@ export class GameApplication implements ApplicationApi {
       next.lastCommandReceipt = { seq, requestHash, reply: deepCopy(reply) };
       const committed = await this.commitCandidate(next);
       if (!committed.ok) return committed;
+      const timeout = await this.adTimeoutAfterAdvance();
+      if (!timeout.ok) return timeout;
+      if (adStart !== null) this.startAdPlayback(adStart);
       this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
       return deepCopy(reply);
     } catch (error) {
@@ -769,41 +815,317 @@ export class GameApplication implements ApplicationApi {
     }
   }
 
-  private async beginAdOutcome(state: GameState, target: AdTarget): Promise<Result<Omit<CommandReply, 'revision'>>> {
+  private adActivityActive(state: GameState): boolean {
+    const request = state.ads.request;
+    return request !== undefined &&
+      (request.status === 'CREATED' || request.status === 'SHOWING' || request.status === 'COMPLETED');
+  }
+
+  private createAdRequest(
+    state: GameState, target: AdTarget,
+  ): Result<{ reply: Omit<CommandReply, 'revision'>; start: { requestId: Id; target: AdTarget } }> {
     const config = this.options.versions.get(state.version);
     if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
-    const coordinator = this.options.ad;
-    if (!coordinator || typeof coordinator.isAvailable !== 'function') {
+    const provider = this.options.ad;
+    if (!provider || typeof provider.isAvailable !== 'function' || typeof provider.show !== 'function') {
       return fail('AD_UNAVAILABLE', 'no advertising capability is configured');
     }
     if (!this.adCapability(target)) {
       return fail('AD_UNAVAILABLE', 'the advertising target is unavailable on this platform');
     }
-    const request = state.ads.request;
-    if (request && (request.status === 'CREATED' || request.status === 'SHOWING')) {
-      return fail('AD_IN_PROGRESS', 'an advertising request is already active');
-    }
-    // The exact same synchronous business qualification used by ReadApi.adOptions
-    // decides whether the command may reach the coordinator (R2-01).
+    if (this.adActivityActive(state)) return fail('AD_IN_PROGRESS', 'an advertising request is already active');
     const qualification = adBusinessQualification(state, config, target);
     if (!qualification.available) {
       return fail(qualification.reason ?? 'AD_UNAVAILABLE', 'advertising prerequisites are not met');
     }
-    let result;
-    try {
-      result = await coordinator.beginAd(target);
-    } catch {
-      return fail('AD_UNAVAILABLE', 'the advertising coordinator failed');
+    const seq = state.ads.nextSeq;
+    const id = `${state.saveEpoch}:ad:${seq}`;
+    const createdAt = state.cursorMs;
+    const expiresAt = createdAt + config.ads.requestTimeoutMs;
+    if (!Number.isSafeInteger(expiresAt)) return fail('NUMERIC_LIMIT', 'the ad expiry exceeds the safe range');
+    let quotaGroup: Id = target.kind;
+    let reward: Nat | undefined;
+    let durationMs: Ms | undefined;
+    switch (target.kind) {
+      case 'SPEED':
+        durationMs = config.ads.speedDurationMs;
+        break;
+      case 'EXTENSION': {
+        const room = Math.max(0, config.offline.maxMs -
+          offlineAllowanceMs(state.level, config) - state.ads.nextOfflineExtensionMs);
+        durationMs = Math.min(config.ads.extensionMs, room);
+        break;
+      }
+      case 'RESET':
+        break;
+      case 'GOLD': {
+        const report = state.reports[target.reportId];
+        if (!report) return fail('NOT_FOUND', 'the report does not exist');
+        reward = report.adRewardGold;
+        quotaGroup = 'GOLD';
+        break;
+      }
+      case 'BAIT': {
+        const supply = config.ads.baitSupply[target.baitId];
+        if (!supply) return fail('AD_UNAVAILABLE', 'the bait advertising supply is not configured');
+        reward = baitAdCapacity(state, config, target.baitId).granted;
+        quotaGroup = supply.quotaGroup;
+        break;
+      }
     }
-    if (!result.ok) return result;
-    const adRequestId = result.data?.adRequestId;
-    if (typeof adRequestId !== 'string' || adRequestId.length === 0) {
-      return fail('INVARIANT_VIOLATION', 'the advertising coordinator returned no request identity');
+    if ((target.kind === 'SPEED' || target.kind === 'EXTENSION') &&
+        (durationMs === undefined || !Number.isSafeInteger(durationMs) || durationMs <= 0)) {
+      return fail('AD_UNAVAILABLE', 'the advertising duration is not executable');
     }
+    state.ads.request = {
+      id, seq, expiresAt, target, status: 'CREATED', createdAt,
+      quotaDay: state.ads.quotaDay, quotaGroup, configVersion: state.version.configVersion,
+      ...(reward === undefined ? {} : { reward }),
+      ...(durationMs === undefined ? {} : { durationMs }),
+    };
+    state.ads.nextSeq = natFromBigInt(natToBigInt(seq) + 1n);
+    state.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
     return {
       ok: true,
-      data: { changed: false, goldDelta: '0', fishIds: [], objectIds: [], notices: [], adRequestId },
+      data: {
+        reply: { changed: false, goldDelta: '0', fishIds: [], objectIds: [], notices: [], adRequestId: id },
+        start: { requestId: id, target },
+      },
     };
+  }
+
+  private startAdPlayback(start: { requestId: Id; target: AdTarget }): void {
+    const request = this.state?.ads.request;
+    if (!request || request.id !== start.requestId || request.status !== 'CREATED') return;
+    if (this.currentEpoch === null) return;
+    const mono = this.options.clock.monotonicNowMs();
+    const wall = this.options.clock.wallNowMs();
+    this.adSession = {
+      requestId: start.requestId, target: start.target, createdAt: request.createdAt, expiresAt: request.expiresAt,
+      startedMono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
+      startedWall: Number.isSafeInteger(wall) && wall >= 0 ? wall : 0,
+      settled: false,
+    };
+    const provider = this.options.ad!;
+    try {
+      provider.show(start.requestId, start.target, (result) => this.registerAdResult(start.requestId, result));
+    } catch {
+      this.registerAdResult(start.requestId, { result: 'FAILED', errorCode: 'AD_UNAVAILABLE' });
+    }
+    void this.queue.enqueue('adCallback', () => this.persistAdShowing(start.requestId));
+    this.adWatchdog = this.scheduleWatchdog(() => {
+      void this.queue.enqueue('adCallback', () => this.adWatchdogTask(start.requestId));
+    }, GameApplication.AD_WATCHDOG_MS);
+  }
+
+  private registerAdResult(requestId: Id, result: AdPlaybackResult): void {
+    const session = this.adSession;
+    if (!session || session.requestId !== requestId || session.settled) return;
+    const copy: AdPlaybackResult = {
+      result: result.result,
+      ...(result.receivedAtMonotonicMs === undefined ? {} : { receivedAtMonotonicMs: result.receivedAtMonotonicMs }),
+      ...(result.receivedAtWallMs === undefined ? {} : { receivedAtWallMs: result.receivedAtWallMs }),
+      ...(result.errorCode === undefined ? {} : { errorCode: result.errorCode }),
+    };
+    session.settled = true;
+    session.receipt = copy;
+    this.pendingAdReceipt = { requestId, result: copy };
+    this.clearAdWatchdog();
+    void this.queue.enqueue('adCallback', () => this.adResultTask(requestId));
+  }
+
+  private async persistAdShowing(requestId: Id): Promise<Result<void>> {
+    const state = this.state;
+    if (!state) return { ok: true, data: undefined };
+    const request = state.ads.request;
+    if (!request || request.id !== requestId || request.status !== 'CREATED') return { ok: true, data: undefined };
+    const candidate = deepCopy(state);
+    candidate.ads.request!.status = 'SHOWING';
+    candidate.stateRevision = natFromBigInt(natToBigInt(candidate.stateRevision) + 1n);
+    const saved = await this.commitCandidate(candidate);
+    if (!saved.ok) return saved;
+    this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+    return { ok: true, data: undefined };
+  }
+
+  private offlineEvidence(): AdOfflineEvidence | undefined {
+    if (this.adOfflineStart !== null) return this.adOfflineStart;
+    if (this.pendingHideSample === null || this.state === null) return undefined;
+    const config = this.configForState();
+    if (!config) return undefined;
+    const permanent = offlineAllowanceMs(this.state.level, config);
+    const extension = this.state.ads.nextOfflineExtensionMs;
+    const allowance = Math.min(permanent + extension, config.offline.maxMs);
+    return {
+      sessionId: 'pending-hide', startedAt: this.state.cursorMs, allowanceMs: allowance,
+      startWall: this.pendingHideSample.wall, startMono: this.pendingHideSample.mono,
+    };
+  }
+
+  private async advanceConfirmedTo(target: Ms): Promise<Result<void>> {
+    const state = this.state;
+    if (!state) return fail('NOT_RUNNING', 'no committed state');
+    if (state.cursorMs >= target) return { ok: true, data: undefined };
+    const wall = this.options.clock.wallNowMs();
+    const advanced = await this.runAdvance(target, wall, false);
+    if (!advanced.ok) return advanced;
+    const candidate = advanced.data;
+    if (candidate.cursorMs !== this.state!.cursorMs || candidate.stateRevision !== this.state!.stateRevision) {
+      const saved = await this.commitCandidate(candidate);
+      if (!saved.ok) return saved;
+    }
+    return { ok: true, data: undefined };
+  }
+
+  private scheduleWatchdog(task: () => void, delayMs: number): unknown {
+    const host = globalThis as { setTimeout?: (fn: () => void, ms: number) => unknown };
+    return typeof host.setTimeout === 'function' ? host.setTimeout(task, delayMs) : null;
+  }
+
+  private cancelWatchdog(handle: unknown): void {
+    if (handle === null) return;
+    const host = globalThis as { clearTimeout?: (h: unknown) => void };
+    if (typeof host.clearTimeout === 'function') host.clearTimeout(handle);
+  }
+
+  private clearAdWatchdog(): void {
+    if (this.adWatchdog !== null) {
+      this.cancelWatchdog(this.adWatchdog);
+      this.adWatchdog = null;
+    }
+  }
+
+  private async finishAdFailure(requestId: Id, code: Id): Promise<Result<void>> {
+    this.clearAdWatchdog();
+    const state = this.state;
+    if (!state) return { ok: true, data: undefined };
+    const request = state.ads.request;
+    if (!request || request.id !== requestId) return { ok: true, data: undefined };
+    if (request.status === 'FAILED' || request.status === 'CANCELLED' || request.status === 'REWARDED') {
+      return { ok: true, data: undefined };
+    }
+    const candidate = deepCopy(state);
+    const target = candidate.ads.request!;
+    target.status = code === 'AD_CANCELLED' ? 'CANCELLED' : 'FAILED';
+    target.failureCode = code;
+    candidate.ads.lastTerminalSeq = target.seq;
+    candidate.stateRevision = natFromBigInt(natToBigInt(candidate.stateRevision) + 1n);
+    const saved = await this.commitCandidate(candidate);
+    if (!saved.ok) return saved;
+    this.adSession = null;
+    this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+    return { ok: true, data: undefined };
+  }
+
+  private async adWatchdogTask(requestId: Id): Promise<Result<void>> {
+    this.clearAdWatchdog();
+    if (!this.adSession || this.adSession.requestId !== requestId || this.adSession.settled) {
+      return { ok: true, data: undefined };
+    }
+    return this.finishAdFailure(requestId, 'AD_ABANDONED');
+  }
+
+  private async processPendingAdReceipt(): Promise<Result<void>> {
+    if (this.pendingAdReceipt === null) return { ok: true, data: undefined };
+    return this.adResultTask(this.pendingAdReceipt.requestId);
+  }
+
+  private async adResultTask(requestId: Id): Promise<Result<void>> {
+    const receipt = this.pendingAdReceipt;
+    if (receipt === null || receipt.requestId !== requestId) return { ok: true, data: undefined };
+    this.pendingAdReceipt = null;
+    const state = this.state;
+    if (!state) return { ok: true, data: undefined };
+    const request = state.ads.request;
+    if (!request || request.id !== requestId) return { ok: true, data: undefined };
+    if (request.status === 'FAILED' || request.status === 'CANCELLED' || request.status === 'REWARDED') {
+      return { ok: true, data: undefined };
+    }
+    const config = this.configForState();
+    if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
+    const result = receipt.result;
+    if (result.result !== 'COMPLETED') {
+      const code = result.errorCode ?? (result.result === 'CANCELLED' ? 'AD_CANCELLED' : 'AD_UNAVAILABLE');
+      return this.finishAdFailure(requestId, code);
+    }
+    const mapping = mapAdReceipt(result, this.adAnchors, this.offlineEvidence(), config.persistence.clockToleranceMs);
+    if (!mapping.ok) return this.finishAdFailure(requestId, mapping.reason);
+    if (mapping.logical < request.createdAt || mapping.logical > request.expiresAt) {
+      return this.finishAdFailure(requestId, 'AD_EXPIRED');
+    }
+    const advanced = await this.advanceConfirmedTo(mapping.logical);
+    if (!advanced.ok) return advanced;
+    const completed = deepCopy(this.state!);
+    const completedRequest = completed.ads.request!;
+    if (completedRequest.id !== requestId) return { ok: true, data: undefined };
+    completedRequest.status = 'COMPLETED';
+    completedRequest.completedAt = mapping.logical;
+    completed.stateRevision = natFromBigInt(natToBigInt(completed.stateRevision) + 1n);
+    const completedSaved = await this.commitCandidate(completed);
+    if (!completedSaved.ok) return completedSaved;
+    let rewarded: GameState;
+    try {
+      rewarded = applyAdReward(this.state!, this.options.versions, this.options.usage ?? 'RELEASE');
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'advertising reward failed';
+      this.freezePersistence('PROBE_FAILED');
+      return fail('INVARIANT_VIOLATION', detail);
+    }
+    const rewardedSaved = await this.commitCandidate(rewarded);
+    if (!rewardedSaved.ok) return rewardedSaved;
+    this.clearAdWatchdog();
+    this.adSession = null;
+    this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+    return { ok: true, data: undefined };
+  }
+
+  private async adTimeoutAfterAdvance(): Promise<Result<void>> {
+    const state = this.state;
+    const request = state?.ads.request;
+    if (!state || !request) return { ok: true, data: undefined };
+    if (request.status !== 'CREATED' && request.status !== 'SHOWING') return { ok: true, data: undefined };
+    if (this.pendingAdReceipt !== null) return this.processPendingAdReceipt();
+    if (state.cursorMs > request.expiresAt) return this.finishAdFailure(request.id, 'AD_EXPIRED');
+    return { ok: true, data: undefined };
+  }
+
+  private async concludeAdsOnRecovery(): Promise<Result<void>> {
+    const request = this.state?.ads.request;
+    if (!request) return { ok: true, data: undefined };
+    if (request.status !== 'CREATED' && request.status !== 'SHOWING' && request.status !== 'COMPLETED') {
+      return { ok: true, data: undefined };
+    }
+    if (this.pendingAdReceipt !== null) {
+      const processed = await this.adResultTask(this.pendingAdReceipt.requestId);
+      if (!processed.ok) return processed;
+    }
+    const current = this.state?.ads.request;
+    if (!current) return { ok: true, data: undefined };
+    if (current.status === 'COMPLETED') {
+      let rewarded: GameState;
+      try {
+        rewarded = applyAdReward(this.state!, this.options.versions, this.options.usage ?? 'RELEASE');
+      } catch {
+        this.freezePersistence('PROBE_FAILED');
+        return fail('VERSION_UNSUPPORTED', 'the completed advertising reward cannot be replayed');
+      }
+      const saved = await this.commitCandidate(rewarded);
+      if (!saved.ok) return saved;
+      this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return { ok: true, data: undefined };
+    }
+    if (current.status === 'CREATED' || current.status === 'SHOWING') {
+      return this.finishAdFailure(current.id, 'AD_ABANDONED');
+    }
+    return { ok: true, data: undefined };
+  }
+
+  private clearAdState(): void {
+    this.clearAdWatchdog();
+    this.adSession = null;
+    this.pendingAdReceipt = null;
+    this.adOfflineStart = null;
+    this.pendingHideSample = null;
   }
 
   // --------------------------------------------------------------------- tick
@@ -844,6 +1166,8 @@ export class GameApplication implements ApplicationApi {
           if (changed) this.publish(['STATE_CHANGED']);
         }
       }
+      const timeout = await this.adTimeoutAfterAdvance();
+      if (!timeout.ok) return timeout;
       return { ok: true, data: undefined };
     } catch (error) {
       return mapFault(error);
@@ -917,6 +1241,12 @@ export class GameApplication implements ApplicationApi {
     };
     current.ads.nextOfflineExtensionMs = 0;
     current.stateRevision = natFromBigInt(natToBigInt(current.stateRevision) + 1n);
+    const mono = this.options.clock.monotonicNowMs();
+    this.adOfflineStart = {
+      sessionId, startedAt, allowanceMs: allowance, startWall: current.clock.lastWallMs,
+      startMono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
+    };
+    this.pendingHideSample = null;
     return { ok: true, data: current };
   }
 
@@ -993,11 +1323,7 @@ export class GameApplication implements ApplicationApi {
     this.clockFrozen = false;
     const active = this.activeConfiguration();
     if (!active.ok) return active;
-    if (!sameVersion(config.version, active.data.version) && activeAdPending(state)) {
-      this.runStateValue = 'ERROR';
-      this.freezePersistence('MIGRATION_FAILED');
-      return fail('MIGRATION_FAILED', 'advertising recovery must conclude before configuration changes');
-    }
+    // R2: advertising recovery/conclusion happens before version migration.
     if (!state.offline && synthesize && wall > state.cursorMs) {
       const opened = this.openOffline(deepCopy(state), config);
       if (!opened.ok) return opened;
@@ -1005,6 +1331,9 @@ export class GameApplication implements ApplicationApi {
       if (!saved.ok) return saved;
     }
     if (!this.state!.offline) {
+      const concluded = await this.concludeAdsOnRecovery();
+      if (!concluded.ok) return concluded;
+      this.adOfflineStart = null;
       const upgraded = await this.upgradeSaveConfiguration(active.data);
       if (!upgraded.ok) return upgraded;
       this.runStateValue = 'RUNNING';
@@ -1059,6 +1388,9 @@ export class GameApplication implements ApplicationApi {
     final.clock.lastWallMs = Math.max(final.clock.lastWallMs, wall);
     const saved = await this.commitCandidate(final);
     if (!saved.ok) return saved;
+    const concluded = await this.concludeAdsOnRecovery();
+    if (!concluded.ok) return concluded;
+    this.adOfflineStart = null;
     const upgraded = await this.upgradeSaveConfiguration(active.data);
     if (!upgraded.ok) return upgraded;
     this.runStateValue = this.foreground ? 'RUNNING' : 'BACKGROUND';
@@ -1085,6 +1417,8 @@ export class GameApplication implements ApplicationApi {
   }
 
   private async advanceOffline(mode: 'OFFLINE' | 'WORLD_ONLY', target: Ms, config: ConfigSnapshot): Promise<Result<void>> {
+    const pending = await this.processPendingAdReceipt();
+    if (!pending.ok) return pending;
     // If an earlier checkpoint has already advanced world time beyond the fishing target,
     // the original fishing interval is complete and must never be replayed.
     while (this.state!.cursorMs < target) {
@@ -1103,7 +1437,7 @@ export class GameApplication implements ApplicationApi {
       if (!saved.ok) return saved;
       if (!this.foreground) break;
     }
-    return { ok: true, data: undefined };
+    return this.adTimeoutAfterAdvance();
   }
 
   // ------------------------------------------------------------- recoverSave
@@ -1388,6 +1722,16 @@ export function createPersistentGameApplication(options: PersistentGameApplicati
     ...options.storage, versions: options.versions, domain: options.storageDomain,
     newId: () => options.identity.newId(), usage: options.usage, migration: options.migration,
     recoveryWall: () => options.clock.wallNowMs(),
+    adRewardVerifier: (before, after) => {
+      const config = options.versions.get(before.version);
+      if (!config) return false;
+      try {
+        const expected = applyAdReward(before, options.versions, options.usage ?? 'RELEASE');
+        return canonicalStringify(expected) === canonicalStringify(after);
+      } catch {
+        return false;
+      }
+    },
   });
   return createGameApplication({ ...options, save, deleteEvidence: save });
 }

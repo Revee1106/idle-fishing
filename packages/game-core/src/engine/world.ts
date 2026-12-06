@@ -40,12 +40,7 @@ export function nextRightsAt(state: GameState): Ms[] {
   const dayBoundary = ((time + UTC8) / DAY + 1n) * DAY - UTC8;
   if (dayBoundary <= BigInt(Number.MAX_SAFE_INTEGER)) boundaries.push(Number(dayBoundary));
   if (state.ads.speedUntil > state.cursorMs) boundaries.push(state.ads.speedUntil);
-  const request = pendingRequest(state);
-  // A platform completion at expiresAt still qualifies. The first expired
-  // instant is the following millisecond; successful callbacks run elsewhere.
-  if (request && request.expiresAt >= state.cursorMs && request.expiresAt < Number.MAX_SAFE_INTEGER) {
-    boundaries.push(request.expiresAt + 1);
-  }
+  // BE-010-R2: formal advertising timeout is owned by the application arbiter.
   return boundaries;
 }
 
@@ -60,18 +55,7 @@ export function expireRights(state: GameState): { processed: number; mustCommit:
   }
 
   let mustCommit = false;
-  const request = pendingRequest(state);
-  if (request && request.expiresAt < at) {
-    if (natToBigInt(request.seq) <= natToBigInt(ads.lastTerminalSeq)) {
-      throw new CoreFault('INVARIANT_VIOLATION', 'active ad request is already terminal');
-    }
-    request.status = 'FAILED';
-    request.failureCode = 'AD_EXPIRED';
-    ads.lastTerminalSeq = request.seq;
-    mustCommit = true;
-    processed++;
-  }
-
+  // BE-010-R2: the application arbiter owns the formal advertising timeout.
   const day = businessDay(at);
   if (natToBigInt(day) > natToBigInt(ads.quotaDay)) {
     ads.quotaDay = day;

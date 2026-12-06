@@ -239,7 +239,9 @@ export interface SaveRepository {
 export interface IdentityProvider {newId():Id;seed32():number}
 export interface ClockProvider {wallNowMs():Ms;monotonicNowMs():Ms}
 export interface FilePort {read(path:Id):Promise<string|null>;write(path:Id,text:string):Promise<void>;remove(path:Id):Promise<void>;list(path:Id):Promise<Id[]>}
-export interface AdProvider {isAvailable(target:AdTarget):boolean;show(requestId:Id,target:AdTarget):Promise<'COMPLETED'|'CANCELLED'|'FAILED'>}
+export interface AdPlaybackResult {result:'COMPLETED'|'CANCELLED'|'FAILED';receivedAtMonotonicMs?:Ms;receivedAtWallMs?:Ms;errorCode?:Id}
+export type AdResultReceiver = (result:AdPlaybackResult)=>void;
+export interface AdProvider {isAvailable(target:AdTarget):boolean;show(requestId:Id,target:AdTarget,onResult:AdResultReceiver):void}
 export interface LifecycleProvider {subscribe(listener:(event:'SHOW'|'HIDE')=>void):()=>void}
 export type ConfigCollectionKey =
   | 'rules'|'rods'|'lines'|'baits'|'regions'|'positions'

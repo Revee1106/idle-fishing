@@ -232,7 +232,7 @@ test('TX-T05 and TX-T06 buy a partial batch, debit one, and account to the activ
   }
 });
 
-test('BUY checks the offer scope and persistent condition and subtracts only live same-bait ad reservation', () => {
+test('BUY checks the offer scope and persistent condition and subtracts the active same-bait ad reservation', () => {
   const config = offeredConfig((raw) => {
     raw.inventory.baitStockLimit = '4';
     raw.baits[consumed].adSupplyTier = 'advanced';
@@ -247,7 +247,9 @@ test('BUY checks the offer scope and persistent condition and subtracts only liv
   };
   assert.equal(start(state, config).baitStock[consumed], '1');
   assert.equal(start({ ...state, cursorMs: state.ads.request.expiresAt }, config).baitStock[consumed], '1');
-  assert.equal(start({ ...state, cursorMs: state.ads.request.expiresAt + 1 }, config).baitStock[consumed], '3');
+  // BE-010 D-18: CREATED/SHOWING/COMPLETED keep the reservation until a
+  // terminal state; expiry no longer releases a pending reservation.
+  assert.equal(start({ ...state, cursorMs: state.ads.request.expiresAt + 1 }, config).baitStock[consumed], '1');
   state.ads.request.status = 'COMPLETED';
   state.ads.request.completedAt = state.ads.request.expiresAt;
   assert.equal(start({ ...state, cursorMs: state.ads.request.expiresAt + 1 }, config).baitStock[consumed], '1');

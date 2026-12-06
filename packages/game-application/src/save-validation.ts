@@ -155,9 +155,11 @@ function checkTimeline(state: GameState, get: (version: Version) => ConfigSnapsh
     const terminal = ['REWARDED', 'FAILED', 'CANCELLED'].includes(request.status);
     check(BigInt(request.seq) + 1n === BigInt(ads.nextSeq) &&
       (terminal ? request.seq === ads.lastTerminalSeq : BigInt(request.seq) === BigInt(ads.lastTerminalSeq) + 1n) &&
+      request.id === `${state.saveEpoch}:ad:${request.seq}` &&
       request.createdAt <= cursorMs && request.createdAt <= request.expiresAt &&
       (request.completedAt === undefined || request.completedAt >= request.createdAt && request.completedAt <= request.expiresAt) &&
-      (request.status !== 'COMPLETED' || request.completedAt !== undefined) &&
+      ((request.status !== 'COMPLETED' && request.status !== 'REWARDED') || request.completedAt !== undefined) &&
+      (request.status !== 'FAILED' || request.failureCode !== undefined) &&
       (terminal || request.target.kind !== 'GOLD' || !!own(state.reports, request.target.reportId)), 'ads.request');
     if (!terminal) get({ ...state.version, configVersion: request.configVersion });
   } else {

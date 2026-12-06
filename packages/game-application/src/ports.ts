@@ -7,22 +7,19 @@
  * entries, the serial queue and the honest failure surfaces.
  */
 import type {
-  AdTarget, ClockProvider, ConfigUsage, EngineApi, ErrorCode, Id, IdentityProvider, LifecycleProvider,
+  AdProvider, AdTarget, ClockProvider, ConfigUsage, EngineApi, ErrorCode, Id, IdentityProvider, LifecycleProvider,
   MigrationApi, RecoveryOwner, Result, SaveIdentity, SaveRepository, TelemetryProvider, VersionResolver, Nat,
 } from '@idle-fishing/contracts';
 
 /**
- * Advertising coordinator boundary (IF-010 fills the real implementation).
- * `isAvailable` is a synchronous, side-effect-free capability projection: it
- * must not touch the SDK, clock, network, RNG, save or quota. When absent or
- * false, the application reports `AD_UNAVAILABLE` instead of pretending the
- * target is executable. `beginAd` validates availability and hands the request
- * to the platform; it must never report success without a real request id.
+ * Advertising playback boundary (BE-010). `isAvailable` is a synchronous,
+ * side-effect-free capability projection. `show` starts playback and returns
+ * immediately; the platform adapter samples receipt evidence in its own clock
+ * domain and calls `onResult` synchronously. The application registers the
+ * evidence immutably and appends the formal processing task to its FIFO queue;
+ * no game state is touched during registration.
  */
-export interface AdCoordinator {
-  isAvailable?(target: AdTarget): boolean;
-  beginAd(target: AdTarget): Promise<Result<{ adRequestId: Id }>>;
-}
+export type AdBoundary = AdProvider;
 
 /**
  * Delete-evidence boundary (IF-009 fills the real lock-scoped scan). The
@@ -44,7 +41,7 @@ export interface GameApplicationOptions {
   readonly identity: IdentityProvider;
   /** Storage-domain identity for delete challenge bindings. */
   readonly storageDomain: Id;
-  readonly ad?: AdCoordinator;
+  readonly ad?: AdBoundary;
   readonly deleteEvidence?: DeleteEvidencePort;
   readonly lifecycle?: LifecycleProvider;
   readonly recoveryOwner?: RecoveryOwner;

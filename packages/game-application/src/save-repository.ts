@@ -25,6 +25,8 @@ export interface ThreeSlotSaveOptions {
   usage?: ConfigUsage;
   migration?: MigrationApi;
   recoveryWall?(): number;
+  /** BE-010: exact deterministic COMPLETED -> REWARDED recompute verification. */
+  adRewardVerifier?(before: Readonly<GameState>, after: Readonly<GameState>): boolean;
 }
 
 /**
@@ -400,6 +402,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         const before = scan.complete[0];
         if (before?.kind === 'VALID') {
           validateSaveTransition(before.state, candidate.data, { ledgerCapacity: maxEntries });
+          this.verifyAdReward(before.state, candidate.data);
         }
         return await this.writeCandidate(candidate.data, scan, identity, expectedRevision, noMutation);
       } catch (error) {
@@ -556,6 +559,17 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     return allowed.ok && allowed.legacy !== undefined && same(allowed.data, candidate.state);
   }
 
+  private verifyAdReward(before: Readonly<GameState>, after: Readonly<GameState>): void {
+    const beforeRequest = before.ads.request;
+    const afterRequest = after.ads.request;
+    if (beforeRequest?.status !== 'COMPLETED' ||
+        afterRequest?.status !== 'REWARDED' ||
+        beforeRequest.id !== afterRequest.id) return;
+    const verifier = this.options.adRewardVerifier;
+    if (typeof verifier !== 'function') throw new Error('the advertising reward verifier is not configured');
+    if (!verifier(before, after)) throw new Error('the advertising reward transform does not match the candidate');
+  }
+
   private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
     const identity = identityOf(scan.generation);
     const highest = scan.complete[0];
@@ -631,6 +645,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
           ...(typeof ledgerCapacity === 'number' && Number.isSafeInteger(ledgerCapacity) && ledgerCapacity >= 1
             ? { ledgerCapacity } : {}),
         });
+        this.verifyAdReward(previous.state, highest.state);
       }
       // The locked scan already verified the full candidate. Confirm it without
       // overwriting it, then prove further writes on a different slot.

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Command, Result, CommandReply } from '@idle-fishing/contracts';
 import {
-  appHarness, commandConfig, FakeAdCoordinator, type AppHarness,
+  appHarness, commandConfig, FakeAdProvider, type AppHarness,
 } from './fixtures.ts';
 
 function deep<T>(value: T): T {
@@ -175,19 +175,17 @@ test('concurrent commands execute strictly FIFO on one queue', async () => {
 });
 
 test('consecutive queued ticks merge and never merge across commands', async () => {
-  const ad = new FakeAdCoordinator();
-  let release!: () => void;
-  ad.gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
+  const ad = new FakeAdProvider();
   const h = await readyApp({ ad });
   const gateCommand = dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   const tickA = h.app.tick();
   const tickB = h.app.tick();
   assert.equal(tickA, tickB, 'unstarted ticks share one queued task');
-  release();
-  assert.ok((await gateCommand).ok);
+  const gateResult = await gateCommand;
+  assert.ok(gateResult.ok, JSON.stringify(gateResult));
   assert.ok((await tickA).ok);
+  ad.cancel(gateResult.data.adRequestId!);
+  assert.ok((await h.app.tick()).ok);
   const command = await dispatch(h, { type: 'START_FISHING' });
   assert.ok(command.ok);
   const tickC = h.app.tick();
@@ -435,7 +433,7 @@ test('BEGIN_AD without an advertising capability is rejected without fabricating
 });
 
 test('BEGIN_AD hands the validated target to the injected coordinator and returns its request id', async () => {
-  const ad = new FakeAdCoordinator();
+  const ad = new FakeAdProvider();
   const h = await readyApp({ ad });
   const meta = metadata(h);
   const result = await h.app.dispatch({
@@ -443,10 +441,14 @@ test('BEGIN_AD hands the validated target to the injected coordinator and return
     command: { type: 'BEGIN_AD', target: { kind: 'SPEED' } },
   });
   assert.ok(result.ok, JSON.stringify(result));
-  assert.equal(result.data.adRequestId, 'test.ad.1');
+  assert.ok(result.data.adRequestId);
+  assert.equal(result.data.adRequestId, ad.requestIds[0]);
   assert.equal(result.data.changed, false);
   assert.deepEqual(ad.targets, [{ kind: 'SPEED' }]);
-  assert.equal(metadata(h).revision, meta.revision, 'the ad gate does not fake state changes');
+  assert.ok(Number(metadata(h).revision) > Number(meta.revision), 'the created request is a real commit');
+
+  ad.cancel(result.data.adRequestId!);
+  assert.ok((await h.app.tick()).ok);
 
   const unknownGold = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'GOLD', reportId: 'report.unknown' } });
   assert.equal(unknownGold.ok, false);

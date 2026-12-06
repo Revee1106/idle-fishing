@@ -6,7 +6,7 @@ import type {
   ApplicationApi, ApplicationUpdate, CommandEnvelope, CommandReply, EngineApi, ReadApi, Result,
 } from '@idle-fishing/contracts';
 import {
-  base64urlDecode, createGameApplication, type AdCoordinator, type DeleteEvidencePort, type GameApplicationOptions,
+  base64urlDecode, createGameApplication, type AdBoundary, type DeleteEvidencePort, type GameApplicationOptions,
 } from '@idle-fishing/game-application';
 import { createProductionFishingEngine } from '@idle-fishing/game-core/engine';
 
@@ -50,4 +50,4 @@ export async function exercise(app: ApplicationApi, envelope: CommandEnvelope): 
   return reply;
 }
 
-export type Ports = { ad: AdCoordinator; evidence: DeleteEvidencePort };
+export type Ports = { ad: AdBoundary; evidence: DeleteEvidencePort };

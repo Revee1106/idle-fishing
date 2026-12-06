@@ -15,7 +15,7 @@ import type {
 } from '@idle-fishing/contracts';
 import { createReadApi } from '../../../packages/game-application/src/index.ts';
 import {
-  advanceBy, advanceTo, appHarness, commandConfig, adSupplyConfig, FakeAdCoordinator, freshState,
+  advanceBy, advanceTo, appHarness, commandConfig, adSupplyConfig, FakeAdProvider, freshState,
   installBaitReservation, runCommand, selectionFor, waitingState,
 } from './fixtures.ts';
 
@@ -368,7 +368,7 @@ test('R1-03A without an advertising coordinator nothing is executable', async ()
 });
 
 test('R1-03B an explicitly unavailable coordinator rejects both previews and commands', async () => {
-  const ad = new FakeAdCoordinator();
+  const ad = new FakeAdProvider();
   ad.mode = 'UNAVAILABLE';
   const configured = appHarness(commandConfig(), { ad });
   assert.ok((await configured.app.initialize()).ok);
@@ -382,7 +382,7 @@ test('R1-03B an explicitly unavailable coordinator rejects both previews and com
 });
 
 test('R1-03C an available test capability keeps the real business eligibility assertions', async () => {
-  const ad = new FakeAdCoordinator();
+  const ad = new FakeAdProvider();
   const h = appHarness(commandConfig(), { ad });
   assert.ok((await h.app.initialize()).ok);
   const options = h.app.read.adOptions();
@@ -393,11 +393,12 @@ test('R1-03C an available test capability keeps the real business eligibility as
   assert.equal(reset.reason, 'AD_UNAVAILABLE', 'no allocated points is a business gap');
   const command = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   assert.ok(command.ok, JSON.stringify(command));
-  assert.equal(command.data.adRequestId, 'test.ad.1');
+  assert.equal(command.data.adRequestId, ad.requestIds[0]);
+  assert.equal(ad.targets.length, 1);
 });
 
 test('R1-03D non-runnable states never advertise executable options', async () => {
-  const ad = new FakeAdCoordinator();
+  const ad = new FakeAdProvider();
   const backgrounded = appHarness(commandConfig(), { ad });
   assert.ok((await backgrounded.app.initialize()).ok);
   assert.ok((await backgrounded.app.onHide()).ok);
@@ -465,7 +466,7 @@ test('R1-03F premium bait ads require legal unlock and normal obtainability', as
   assert.equal(unofferedOption.available, false);
   assert.equal(unofferedOption.reason, 'AD_UNAVAILABLE');
 
-  const ad = new FakeAdCoordinator();
+  const ad = new FakeAdProvider();
   const lockedHarness = appHarness(lockedCfg, { ad });
   assert.ok((await lockedHarness.app.initialize()).ok);
   const rejected = await dispatch(lockedHarness, { type: 'BEGIN_AD', target: { kind: 'BAIT', baitId: 'bait.consumable' } });
