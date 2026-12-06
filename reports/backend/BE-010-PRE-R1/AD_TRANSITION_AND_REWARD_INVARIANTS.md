@@ -41,6 +41,7 @@ stateDiagram-v2
 - `COMPLETED` 必须**真实独立物理提交**（D-09），不得与权益变化同批。
 - `COMPLETED` 之后，**唯一正常业务终态是 `REWARDED`**。
 - `COMPLETED` **不再受原播放期限限制**：即使 `cursorMs > expiresAt`，只要 `completedAt ∈ [createdAt, expiresAt]` 且完成证据有效，仍可发奖。
+- 权益**只从实际发奖逻辑时刻生效**，不追溯增加已结算的挂机收益（D-03）。
 - `COMPLETED` 的 BAIT 预留**持续保留直至正式发奖**（见 §1.5）。
 - 活动 GOLD 报告在 `CREATED/SHOWING/COMPLETED` 期间不得裁剪。
 

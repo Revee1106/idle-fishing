@@ -3,7 +3,7 @@
 - 任务编号：BE-010-PRE
 - 执行者：DeepSeek
 - 状态：`DESIGN_AUTHORIZED`（仅设计，不实现）
-- 最终状态：见 `DESIGN_SUMMARY.md`（本轮判定为 `BE-010_PRE_DESIGN_DECISION_REQUIRED`）
+- 最终状态：见 `DESIGN_SUMMARY.md`（历史 PRE 判定为 `BE-010_PRE_DESIGN_DECISION_REQUIRED`；最终见 `../BE-010-PRE-R1/DESIGN_SUMMARY.md`：`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`）
 - 日期：2026-12-06
 - 分支：`dev/be-010`（从 BE-009 冻结归档提交 `f152de61fd5a4adeba14991e5dc3489d92eb0105` 建立）
 

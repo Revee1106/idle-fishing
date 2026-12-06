@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|
 | C-1 | 后台回调一律失败 vs 恢复发奖 | PRE `AD_TRANSACTION_SPEC.md` §D03.2；`AD_RECOVERY_MATRIX.md` C-07；`ACCEPTANCE_MATRIX.md` M5-04 | 后台/离线 → 保守 `FAILED` | **后台不是失败条件**；墙钟证据有效且在补算后处理 → 正常发奖；仅无法验证 → `AD_TIME_UNVERIFIED` | R1 仲裁 spec §1.4/§4；三处就地修订 |
 | C-2 | COMPLETED→FAILED vs 保留完成权益 | PRE `AD_STATE_TRANSITION_MATRIX.md` 状态机/S7 | `COMPLETED --> FAILED` | **删除该转换**；`COMPLETED` 唯一正常终态 `REWARDED`；发奖失败保持 `COMPLETED` 并冻结 | R1 不变量 §1.1/§1.4；状态矩阵就地修订 |
-| C-3 | 活动命令允许范围不一致 | PRE `AD_COMMAND_ADMISSION_MATRIX.md` | START/STOP/RESUME、SET_POLICIES 等部分允许 | **D-05 C（拟采用）**：阻断全部玩家新写命令；仅已有自动钓鱼/内部奖励/tick/只读/生命周期 | R1 准入矩阵（PRE 文件就地替换） |
+| C-3 | 活动命令允许范围不一致 | PRE `AD_COMMAND_ADMISSION_MATRIX.md` | START/STOP/RESUME、SET_POLICIES 等部分允许 | **D-05 C（已批准）**：阻断全部 19 类玩家新写命令；仅已有自动钓鱼/内部奖励/tick/只读/生命周期 | R1 准入矩阵（PRE 文件就地替换） |
 | C-4 | COMPLETED 过期后预留是否释放 | PRE `AD_REWARD_AND_RESERVATION_SPEC.md` §3；`AD_PERSISTENCE_INVARIANTS.md` | "COMPLETED 或已过期 → 0" | **COMPLETED 预留持续至发奖**；仅 `CREATED/SHOWING` 过期释放（按冻结 `start.ts`） | R1 不变量 §1.5；两处就地修订 |
 | C-5 | 精确广告奖励 vs 合法级联金额 | PRE `AD_PERSISTENCE_INVARIANTS.md` T-AD-05 | `after.gold-before.gold == request.reward` | **直接奖励=锁值；整笔含合法级联**；用 `AdRewardRecomputeVerifier`/组合校验 | R1 不变量 §2 |
 | C-6 | 完整新增流水 vs 有限留存流水 | PRE `AD_PERSISTENCE_INVARIANTS.md` T-AD-10 | 必须保留 AD 条目 | **AD 流水可被 R5 合法裁剪**；验证接受裁剪并校验后缀/余额连续 | R1 不变量 §2.3 |
@@ -48,7 +48,7 @@
 | 是否存在"整笔金币增量=广告奖励" | 已更正（C-5） |
 | 是否要求永久保留 AD 流水 | 已更正（C-6） |
 | 是否要求完整配额历史 | 已澄清（C-7） |
-| 活动命令允许范围 | 统一为 D-05 C（待最终确认） |
+| 活动命令允许范围 | 统一为 D-05 C（已批准） |
 
 ## 5. 历史可追溯
 

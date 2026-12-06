@@ -49,4 +49,6 @@
 
 ## 5. 最终状态
 
-见 `DESIGN_SUMMARY.md`。本轮判定：**`BE-010_PRE_R1_DESIGN_DECISION_REQUIRED`**（剩余最小裁决：D-05 最终产品确认、D-17 广告超时归属、D-18 迟到有效 BAIT 边界）。
+见 `DESIGN_SUMMARY.md`。D-03/D-05 已由负责人正式批准；D-17/D-18/D-19 作为内部设计机制采纳；无剩余产品裁决、无 `CONTRACT_BLOCKED`。
+
+本轮最终判定：**`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**。

@@ -1,7 +1,7 @@
 # BE-010-PRE-R1 · 契约可行性报告
 
 - 范围：`AdProvider`、`ClockProvider`、内部任务模型是否足以兑现 D-01/D-02/D-03/D-15。
-- 结论：**在批准 D-17 的前提下，无需修改公共契约**；若 D-17 被否，则为 `CONTRACT_BLOCKED`，需最小契约调整。
+- 结论：**无需修改公共契约**。D-17 已作为 D-15 的内部实现机制采纳；若实现阶段发现核心不得退出广告自动超时，再按 §2.4 提交最小契约调整并标记 `CONTRACT_BLOCKED`。
 
 ---
 
@@ -85,11 +85,12 @@ export interface AdProvider {
 | `engineVersion` | 保持 `engine.v0.3` |
 | 新持久化字段 | 不需要 |
 | 内部端口 | `AdCoordinator.beginAd` → `AdProvider.show`（D-01） |
-| 内部核心行为 | 广告超时归属迁移到应用（D-17，待批准） |
+| 内部核心行为 | 广告超时归属迁移到应用（D-17，已采纳） |
 | 前端 | 通过 `subscribe` + `read.adStatus/reports` 消费，无新方法 |
 
 ## 5. 结论
 
-- **不需要 CONTRACT_BLOCKED**（推荐路径，D-17 获批前提）。
-- 若 D-17 被否，则正式判定 `BE-010_PRE_R1_CONTRACT_BLOCKED`，采用 §2.4 最小调整并等待设计方批准。
+- **不需要 CONTRACT_BLOCKED**：D-15 已批准，D-17 作为其内部实现机制采纳；`AdProvider + ClockProvider + AdArbiter` 足以兑现已批准规则。
+- 公共契约不变是**优先方案**（D-02 附加约束），不是绝对限制；若实现阶段确需调整，按 §2.4 提交最小契约方案并单独裁决。
+- 若实现阶段发现必须依赖被禁止的核心超时行为，则在那一阶段重新评估并提交 `CONTRACT_BLOCKED`，而不是放宽规则。
 - 无论哪条路径，均不得以降低正常广告领取成功率来回避契约问题。

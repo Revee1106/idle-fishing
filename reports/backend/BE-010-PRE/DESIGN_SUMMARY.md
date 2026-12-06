@@ -9,9 +9,9 @@
 
 ## 1. 最终状态
 
-**R1 最终状态见 `../BE-010-PRE-R1/DESIGN_SUMMARY.md`：`BE-010_PRE_R1_DESIGN_DECISION_REQUIRED`。**
+**R1 最终状态见 `../BE-010-PRE-R1/DESIGN_SUMMARY.md`：`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`。**
 
-原 PRE 状态（历史）：`BE-010_PRE_DESIGN_DECISION_REQUIRED`。R1 已处置 D-01～D-16（D-05 待最终产品确认），并新增 D-17/D-18/D-19 最小裁决。
+原 PRE 状态（历史）：`BE-010_PRE_DESIGN_DECISION_REQUIRED`。R1 已处置 D-01～D-16（D-03/D-05 已由负责人正式批准），D-17/D-18/D-19 作为内部设计机制采纳。
 
 ## 2. 设计结论摘要
 

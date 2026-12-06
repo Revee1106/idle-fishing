@@ -23,7 +23,7 @@
    - `BE-010-PRE/AD_RECOVERY_MATRIX.md` C-07。
    - `BE-010-PRE/ACCEPTANCE_MATRIX.md` M5-03/M5-04 并新增 M5-11～M5-14。
 
-**结论**：在 D-17 批准时，现有 `AdProvider/ClockProvider` 足够，无公共契约变更；若 D-17 被否，升级为 `CONTRACT_BLOCKED` 并采用 `peekResult` 最小调整（见 `CONTRACT_FEASIBILITY_REPORT.md`）。
+**结论**：D-17 已作为 D-15 的内部实现机制采纳；现有 `AdProvider/ClockProvider` 足够，无公共契约变更。若实现阶段发现核心不得退出广告自动超时，再升级为 `CONTRACT_BLOCKED` 并采用 `peekResult` 最小调整（见 `CONTRACT_FEASIBILITY_REPORT.md`）。
 
 ---
 
@@ -85,7 +85,7 @@
 
 **本轮处理**：
 
-1. `BE-010-PRE/AD_COMMAND_ADMISSION_MATRIX.md` 已按 **D-05 C（拟采用，待最终确认）** 更新：阻断活动期间**全部玩家新写命令**；允许已有自动钓鱼、内部奖励、tick、只读查询、生命周期。
+1. `BE-010-PRE/AD_COMMAND_ADMISSION_MATRIX.md` 已按 **D-05 C（已批准）** 更新：阻断活动期间**全部 19 类玩家新写命令**；允许已有自动钓鱼、自动出售、自动补货、事件/成就奖励、tick、只读查询、生命周期与合法幂等重放。
 2. 明确幂等重放优先于活动窗口 gate：同 seq+hash 返回存储回执，不返回 `AD_IN_PROGRESS`；新命令才受 gate 约束。
 3. 自动补货/事件/成就继续遵守 `baitReservation`。
 4. `LEGACY_TEST_MIGRATION_PLAN.md` 提供 M-01～M-12 精确表（文件:行、旧断言、旧语义、新预期、依据、保留验证、历史影响）；本轮不改测试。
@@ -109,8 +109,23 @@
 
 ---
 
+## 最新授权九项必修映射
+
+| # | 必修事项 | 解决位置 |
+|---|---|---|
+| 1 | 后台回调可信时间证据及超时仲裁 | `CALLBACK_TIME_AND_ARBITRATION_SPEC.md` §1～§4（墙钟截止证据、AdArbiter、九场景） |
+| 2 | COMPLETED 不得降级为 FAILED | `AD_TRANSITION_AND_REWARD_INVARIANTS.md` §1.1/§1.4；PRE 状态矩阵 S7 |
+| 3 | COMPLETED 超过原播放期限仍保留 BAIT 预留与 GOLD 报告 | 同上 §1.3/§1.5；PRE `AD_REWARD_AND_RESERVATION_SPEC.md` §3；`save-retention.ts` 规则 |
+| 4 | 广告直接奖励与合法成就级联的事务验证 | 同上 §2（`T_ad`、`AdRewardRecomputeVerifier`、RC-01～RC-06） |
+| 5 | BE-009 有限流水裁剪与广告奖励验证兼容 | 同上 §2.3/§2.4（AD 流水可裁剪、后缀/余额连续）；M8-11 |
+| 6 | 离线临时额度与后续等级提升的合法关系 | 同上 §4（废止过严 S-AD-17；升级不裁剪）；M7-09/M7-10 |
+| 7 | 全部玩家新写命令的统一准入规则 | PRE `AD_COMMAND_ADMISSION_MATRIX.md`（19 条，D-05 C）；不暂停挂机 |
+| 8 | 历史测试迁移与合法旧档兼容 | `LEGACY_TEST_MIGRATION_PLAN.md` M-01～M-12；D-06 兼容证据 |
+| 9 | 全部设计文档之间的规则一致性 | `DESIGN_CONSISTENCY_CHECK.md`（七类冲突统一） |
+
 ## 结论
 
-- 五项必修均已处理；D-01～D-16 已处置（D-05 待产品最终确认）。
-- 新增最小裁决：**D-17**（广告超时归属）、**D-18**（SHOWING 迟到有效 BAIT 边界）、**D-19**（后台完成时间表示）。
-- 因此最终状态：**`BE-010_PRE_R1_DESIGN_DECISION_REQUIRED`**；若 D-17 被否，则转为 `BE-010_PRE_R1_CONTRACT_BLOCKED`。
+- 五项必修及最新九项必修均已处理；D-01～D-16 已全部处置。
+- **D-03/D-05 已由负责人正式批准**；D-02/D-06/D-07/D-15 的附加约束继续有效。
+- **D-17**（广告超时归属）、**D-18**（SHOWING 迟到有效 BAIT 边界）、**D-19**（后台完成时间表示）作为内部设计机制采纳，不改公共契约/持久化格式/版本。
+- 因此最终状态：**`BE-010_PRE_R1_DESIGN_READY_FOR_REVIEW`**；无剩余产品裁决，无 `CONTRACT_BLOCKED`。

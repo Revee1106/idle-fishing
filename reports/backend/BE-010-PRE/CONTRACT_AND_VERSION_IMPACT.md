@@ -2,7 +2,7 @@
 
 - 依据：`packages/contracts/src/index.ts`、`packages/game-application/src/ports.ts`、`docs/interfaces/19`、BE-008 冻结报告。
 - 结论先行：**核心持久化契约足够表达完整设计**；需要演进的是**应用内部广告端口**与**BE-008 旧阶段测试**；本轮**不建议**修改公共 `packages/contracts`，**不建议**提升 `schemaVersion` / `engineVersion`。
-- **R1 修订（BE-010-PRE-R1）**：D-01（端口演进）与 D-07（旧测试迁移）已批准；D-02 采用应用记录时间；新增 D-17（广告超时归属，待批准）。权威：`../BE-010-PRE-R1/CONTRACT_FEASIBILITY_REPORT.md`、`DECISION_DISPOSITION.md`。
+- **R1 修订（BE-010-PRE-R1）**：D-01（端口演进）、D-02、D-03、D-05、D-07 等已批准；D-17（广告超时归属）作为 D-15 的内部机制已采纳。权威：`../BE-010-PRE-R1/CONTRACT_FEASIBILITY_REPORT.md`、`DECISION_DISPOSITION.md`。
 - 本轮仍不实施任何契约/代码变更。
 
 ## 1. 现有类型是否足够
@@ -62,7 +62,7 @@ readonly adProvider?: AdProvider;   // { isAvailable(target); show(requestId,tar
 现状：`show(): Promise<'COMPLETED'|'CANCELLED'|'FAILED'>`（无时间戳、无错误码）。
 
 - **已批准采用 A（R1）**：应用在 promise `.then`（回调到达点）自行采样 `wallNowMs/monotonicNowMs`，并映射失败为稳定 `failureCode`（`AD_TIME_UNVERIFIED` 等内部 Id）。
-- 兑现正式回调规则需要应用层拥有广告超时仲裁（**D-17**，待批准）；在 D-17 下**不改公共契约**。若 D-17 被否，则按 R1 `CONTRACT_FEASIBILITY_REPORT.md` §2.4 升级为 `CONTRACT_BLOCKED` 并最小调整。
+- 兑现正式回调规则需要应用层拥有广告超时仲裁（**D-17，已采纳**）；在 D-17 下**不改公共契约**。若实现阶段发现必须依赖被禁止的核心行为，则按 R1 `CONTRACT_FEASIBILITY_REPORT.md` §2.4 提交最小调整并另行裁决。
 - 若负责人认为"接收时刻必须由平台提供"（更精确），则需最小扩展，例如：
   ```ts
   show(requestId, target): Promise<{result:'COMPLETED'|'CANCELLED'|'FAILED'; receivedAtWallMs?: Ms; errorCode?: Id}>

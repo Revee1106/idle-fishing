@@ -80,7 +80,7 @@ receipt?: { result:'COMPLETED'|'CANCELLED'|'FAILED'; wallMs; monoMs; errorCode? 
 
 - 将广告超时终态从 `game-core.world.expireRights` 移出，由应用 `AdArbiter` 负责；核心仍负责 SPEED 到期（`speedUntil`）与业务日/配额推进。
 - 核心**不再**把 `CREATED/SHOWING` 自动置 `FAILED`。
-- 该调整不改变三槽协议、存档格式或公开契约；**需 D-17 批准**。
+- 该调整不改变三槽协议、存档格式或公开契约；**D-17 作为 D-15 的内部实现机制已采纳**（见 `DECISION_DISPOSITION.md`）。
 
 ### 3.2 仲裁任务（保持 FIFO）
 
@@ -161,10 +161,10 @@ sequenceDiagram
 |---|---|---|
 | `AdProvider.show()` | ✅ | promise 结算即回调到达；应用在 `.then` 采样墙钟/单调钟 |
 | `ClockProvider.wallNowMs/monotonicNowMs` | ✅ | 墙钟证据 + 单调锚点换算 |
-| 内部任务模型 | ✅（需 D-17） | 应用 `AdPlaybackSession` + `AdArbiter` + 看门狗；核心退出广告超时 |
+| 内部任务模型 | ✅（D-17 已采纳） | 应用 `AdPlaybackSession` + `AdArbiter` + 看门狗；核心退出广告超时 |
 | 公共契约 | ✅ 不需修改 | 不新增字段/方法 |
 
-**若 D-17 被否决**（核心必须保留广告自动超时），则现有接口无法确定性兑现"有效结果优先"，将升级为 **`CONTRACT_BLOCKED`**，最小调整建议：
+**备选（仅在实现阶段发现核心不得退出广告自动超时时启用）**：现有接口无法确定性兑现"有效结果优先"，需提交 **`CONTRACT_BLOCKED`** 并采用以下最小调整（当前不启用）：
 
 ```ts
 // 方案（需设计方批准，本轮不实施）

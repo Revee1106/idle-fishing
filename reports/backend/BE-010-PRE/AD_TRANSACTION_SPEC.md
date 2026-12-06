@@ -189,7 +189,7 @@ sequenceDiagram
 **【已批准目标 / R1 修订】**：有效成功回调优先于超时，且**不破坏已冻结 FIFO**。
 
 - 到期边界：`completedAt <= expiresAt` 有效；超时从 `expiresAt + 1` 开始。
-- 广告超时终态由应用 `AdArbiter` 负责（D-17，待批准）；核心不再自动失败广告。推进越过 `expiresAt` 前先检查内存接收证据；`promiseState=PENDING` 时不写超时终态。
+- 广告超时终态由应用 `AdArbiter` 负责（D-17，已采纳）；核心不再自动失败广告。推进越过 `expiresAt` 前先检查内存接收证据；`promiseState=PENDING` 时不写超时终态。
 - 回调/看门狗作为内部任务**追加到队尾**，不插队玩家命令、生命周期、删除、恢复；"优先"通过"未决期间不提交超时 + 推进前检查已到证据"实现，而非重排队列。
 - 只要存在可验证的墙钟有效成功回调，该请求必须完成并进入 COMPLETED/REWARDED；进程崩溃丢失回调则按 FAILED（无重播）。
 
@@ -226,7 +226,7 @@ sequenceDiagram
 完整的 19 条 Command 逐项矩阵见 `AD_COMMAND_ADMISSION_MATRIX.md`。要点：
 
 - **活动窗口（已批准 D-04）**：`status ∈ {CREATED, SHOWING, COMPLETED}`，直到 `REWARDED/FAILED/CANCELLED`。
-- **允许（R1 修订，D-05 拟采用 C，待最终产品确认）**：只读查询（无副作用、无 seq）、正常时间推进/tick、**已有**自动钓鱼与自动结算、内部奖励/成就/补货（遵守预留）、平台生命周期 `onHide/onShow`、内部广告回调。
+- **允许（R1 修订，D-05 已批准 C）**：只读查询（无副作用、无 seq）、正常时间推进/tick、**已有**自动钓鱼与自动结算、自动出售、内部奖励/成就/补货（遵守预留）、平台生命周期 `onHide/onShow`、内部广告回调、合法历史命令幂等重放、BE-009 恢复/受控删除。
 - **拒绝**：活动期间**全部玩家新写命令**（含 `START/STOP/RESUME_FISHING`、`CHANGE_SELECTION/REGION`、`RESTORE_PREFERRED_BAIT`、`SET_POLICIES`、`ALLOCATE`、`RESET`、`BUY`、`UNLOCK_REGION`、`EXPAND_*`、`SET_FISH_LOCK`、`SELL_FISH`、`BUY_TANK`、`UPGRADE_TANK`、`MOVE_FISH`、第二个 `BEGIN_AD`），返回 `AD_IN_PROGRESS`。
 - **幂等重放**：同 seq+hash 的历史命令重放**优先于**活动窗口 gate，返回原存储回执，不判为新的活动期间写命令。
 - **命令回执与 seq**：活动窗口内的正常业务拒绝保留已合法推进状态、消费 seq、记录拒绝回执（17 §1）。
