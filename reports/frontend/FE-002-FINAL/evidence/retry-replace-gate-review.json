@@ -1,0 +1,21 @@
+{
+  "first": "SAVE_UNCERTAIN/GATE_1",
+  "differentWithoutRecover": "NOT_RUNNING/COMMAND_GATE_BLOCKED:RUNNING:FROZEN",
+  "differentWithoutRecoverDispatchDelta": 0,
+  "pendingUnchangedWithoutRecover": true,
+  "H1StillAcceptedAfterRejectedDifferent": "OK",
+  "retained": 1,
+  "econNoRecover": {
+    "gold": "300",
+    "revision": "0",
+    "nextSeq": "1"
+  },
+  "recover": "RECOVERED_VALID",
+  "pendingAfterRecoverIsH1": true,
+  "econFinal": {
+    "gold": "290",
+    "revision": "1",
+    "nextSeq": "2"
+  },
+  "retainedFinal": 1
+}

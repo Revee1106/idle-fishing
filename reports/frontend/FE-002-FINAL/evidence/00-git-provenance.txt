@@ -1,0 +1,20 @@
+﻿HEAD: 66b702425a41a7cd64be2f7a09eac131fb845e39
+66b702425a41a7cd64be2f7a09eac131fb845e39	refs/heads/dev/fe-002
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/main
+66b7024 docs(fe-002-r5): add reports, matrix, and equivalent-handle red/green evidence
+86647d2 fix(fe-002-r5): track handle vs envelope kind in retry WeakMap bindings
+ahead/behind R4: 0	2
+--- 93f2ed5..86647d2
+ .../assets/scripts/app/FormalAppController.ts      |  50 ++--
+ tests/frontend/fe-002-r5/.gitignore                |   1 +
+ tests/frontend/fe-002-r5/fe002-r5-tests.mjs        | 319 +++++++++++++++++++++
+ tests/frontend/fe-002-r5/run-fe002-r5-tests.mjs    |  66 +++++
+ 4 files changed, 416 insertions(+), 20 deletions(-)
+--- 86647d2..66b7024 non-report files:
+--- packages/config/docs vs 90fb179
+--- build scripts/tests history vs R4
+--- dev workspace / main / backend status
+frontend 66b702425a41a7cd64be2f7a09eac131fb845e39 dirty=0
+main 6115f52e95866e577ac1424a8be8d8ab74c34253 dirty=0
+backend 03c64fc6e1057c9cee8c813450d1b43b447384f4 dirty=0
+review status:

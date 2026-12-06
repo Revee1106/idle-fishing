@@ -1,0 +1,158 @@
+[
+  {
+    "name": "formal-web-production-unbound-fail-closed",
+    "status": "PASS",
+    "detail": {
+      "mode": "PRODUCTION_UNBOUND",
+      "blocked": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)",
+        "REAL_PERSISTENCE_UNAVAILABLE (BE-009 three-slot SaveRepository not yet integrated)",
+        "IDENTITY_PROVIDER_MISSING",
+        "STORAGE_DOMAIN_MISSING"
+      ],
+      "globals": {
+        "dev": false,
+        "spike": false
+      },
+      "devImport": "REJECTED:chunks:///_virtual/Fe002DevBootEntry.ts,  (SystemJS https://git.io/JvFET#3)",
+      "bootImport": "OK"
+    },
+    "steps": []
+  },
+  {
+    "name": "dev-real-clicks-fishing-start-stop",
+    "status": "PASS",
+    "detail": {
+      "before": {
+        "route": "home",
+        "phase": "IDLE",
+        "gold": "300"
+      },
+      "started": {
+        "phase": "CASTING",
+        "enabled": true
+      },
+      "advancedUpdates": 1,
+      "stoppedEnabled": false
+    },
+    "steps": [
+      {
+        "name": "BtnStartFishing",
+        "x": 72,
+        "y": 454,
+        "enabled": true,
+        "text": "开始垂钓"
+      },
+      {
+        "name": "BtnStopFishing",
+        "x": 194,
+        "y": 454,
+        "enabled": true,
+        "text": "停止垂钓"
+      }
+    ]
+  },
+  {
+    "name": "dev-real-clicks-shop-buy",
+    "status": "PASS",
+    "detail": {
+      "goldBefore": "300",
+      "goldAfter": "290",
+      "buyOk": true,
+      "invBefore": {},
+      "invAfter": {
+        "bait.consumable": "1"
+      }
+    },
+    "steps": [
+      {
+        "name": "NavBtn_shop",
+        "x": 270,
+        "y": 717,
+        "enabled": true,
+        "text": "商店"
+      },
+      {
+        "name": "BtnBuyOne",
+        "x": 240,
+        "y": 297,
+        "enabled": true,
+        "text": "购买 x1 (10金)"
+      }
+    ]
+  },
+  {
+    "name": "dev-real-clicks-tank-slot-second-upgrade-P2",
+    "status": "PASS",
+    "detail": {
+      "goldBefore": "290",
+      "firstReceipt": {
+        "type": "EXPAND_TANK_SLOTS",
+        "ok": true
+      },
+      "secondReceipt": {
+        "type": "EXPAND_TANK_SLOTS",
+        "ok": false,
+        "errorCode": "NOT_NEXT_TIER"
+      },
+      "goldAfter": "190",
+      "reproducedStaleTier": true
+    },
+    "steps": [
+      {
+        "name": "BtnExpandSlot",
+        "x": 287,
+        "y": 329,
+        "enabled": true,
+        "text": "扩容鱼缸槽位"
+      },
+      {
+        "name": "BtnExpandSlot",
+        "x": 287,
+        "y": 329,
+        "enabled": true,
+        "text": "扩容鱼缸槽位"
+      }
+    ]
+  },
+  {
+    "name": "dev-real-clicks-dialog-background-navigation-P2",
+    "status": "PASS",
+    "detail": {
+      "dialogOpened": "⚠ 危险操作：确认永久删除存档",
+      "routeAfterNav": "shop",
+      "dialogStillVisible": true,
+      "reproducedBackgroundNav": true
+    },
+    "steps": [
+      {
+        "name": "NavBtn_reports",
+        "x": 346,
+        "y": 747,
+        "enabled": true,
+        "text": "存档/报告"
+      },
+      {
+        "name": "BtnSaveRequestDelete",
+        "x": 103,
+        "y": 383,
+        "enabled": true,
+        "text": "删除当前存档（需二次确认）"
+      },
+      {
+        "name": "NavBtn_shop",
+        "x": 270,
+        "y": 717,
+        "enabled": true,
+        "text": "商店"
+      },
+      {
+        "name": "BtnDialogCancel",
+        "x": 120,
+        "y": 537,
+        "enabled": true,
+        "text": "取消删除"
+      }
+    ]
+  }
+]

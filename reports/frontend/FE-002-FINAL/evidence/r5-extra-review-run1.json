@@ -1,0 +1,202 @@
+{
+  "repo": "E:\\idle-fishing-review-fe002-r5",
+  "node": "v24.20.0",
+  "gc": true,
+  "rows": [
+    {
+      "id": "L1-alias-clone-unregistered-rejected-no-dispatch",
+      "res": {
+        "cloneH2": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "cloneE2": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "spreadH3": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "nakedEnv": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "nullT": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "stringT": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT"
+      },
+      "dispatchDelta": 0,
+      "econ": {
+        "gold": "300",
+        "bait": "0",
+        "revision": "0",
+        "nextSeq": "1"
+      },
+      "pendingSeq": "1",
+      "finalH3": "OK",
+      "finalEcon": {
+        "gold": "290",
+        "bait": "1",
+        "revision": "1",
+        "nextSeq": "2"
+      },
+      "completed": true
+    },
+    {
+      "id": "L2-alias-cross-controller-cross-app-rejected",
+      "res": {
+        "sameAppH2": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "sameAppE3": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "otherAppH2": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+        "otherAppE3": "INVALID_ARGUMENT/UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT"
+      },
+      "dispatchDelta": 0,
+      "otherDispatchDelta": 0,
+      "owner": "OK",
+      "completed": true
+    },
+    {
+      "id": "L3-alias-delete-newgame-generation-switch",
+      "tally": {
+        "STALE_COMMAND/RETRY_CONTEXT_REVOKED": 10,
+        "INVALID_ARGUMENT/NO_PENDING_RETRY_COMMAND": 1
+      },
+      "dispatchDelta": 0,
+      "econ": {
+        "gold": "300",
+        "bait": "0",
+        "revision": "0",
+        "nextSeq": "1"
+      },
+      "retained": 0,
+      "completed": true
+    },
+    {
+      "id": "L4-alias-destroy",
+      "tally": {
+        "NOT_RUNNING/SHELL_DESTROYED": 8,
+        "INVALID_ARGUMENT/NO_PENDING_RETRY_COMMAND": 1
+      },
+      "dispatchDelta": 0,
+      "econ": {
+        "gold": "300",
+        "bait": "0",
+        "revision": "0",
+        "nextSeq": "1"
+      },
+      "completed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: |  |   assert.ok(out.every((c) => c.startsWith('NOT_RUNNING/SHELL_DESTROYED')))"
+    },
+    {
+      "id": "L5-alias-of-revoked-canonical-is-stale",
+      "oldAliases": {
+        "STALE_COMMAND/RETRY_CONTEXT_REVOKED": 6
+      },
+      "dispatchDelta": 0,
+      "pendingQty": "2",
+      "retained": 1,
+      "pendingRetry": "OK",
+      "econ": {
+        "gold": "280",
+        "bait": "2",
+        "revision": "1",
+        "nextSeq": "2"
+      },
+      "completed": true
+    },
+    {
+      "id": "L6-seq1-history-seq2-pending-with-aliases",
+      "histReplay": "OK",
+      "histEnvReplay": "OK",
+      "pendingAfterHist": "2",
+      "econAfterHist": {
+        "gold": "290",
+        "bait": "1",
+        "revision": "1",
+        "nextSeq": "2"
+      },
+      "pendingRetry": "OK",
+      "econAfterPending": {
+        "gold": "280",
+        "bait": "2",
+        "revision": "2",
+        "nextSeq": "3"
+      },
+      "aliasReplays": {
+        "OK": 8
+      },
+      "dispatchDelta": 11,
+      "econ": {
+        "gold": "280",
+        "bait": "2",
+        "revision": "2",
+        "nextSeq": "3"
+      },
+      "pending": null,
+      "completed": true
+    },
+    {
+      "id": "L7-alias-busy-not-running-keep-pending",
+      "busy": "BUSY/COMMAND_IN_FLIGHT",
+      "inflight": "SAVE_UNCERTAIN/R5REV_L7_busy",
+      "pendingAfterBusy": "1",
+      "frozen": "NOT_RUNNING/COMMAND_GATE_BLOCKED:RUNNING:FROZEN",
+      "frozenDispatch": 0,
+      "pendingAfterFrozen": "1",
+      "final": "OK",
+      "econ": {
+        "gold": "290",
+        "bait": "1",
+        "revision": "1",
+        "nextSeq": "2"
+      },
+      "completed": true
+    },
+    {
+      "id": "M-gc-alias-keys-20-rounds",
+      "gcSupported": true,
+      "N": 20,
+      "aliasKeys": 19,
+      "collectedH": 18,
+      "collectedE": 18,
+      "retainedMax": 1,
+      "heapDeltaKB": 25,
+      "lastAliasHeldByState": true,
+      "pendingIsFirst": true,
+      "commit": "OK",
+      "econ": {
+        "gold": "290",
+        "bait": "1",
+        "revision": "1",
+        "nextSeq": "2"
+      },
+      "completed": true
+    },
+    {
+      "id": "M-gc-alias-keys-100-rounds",
+      "gcSupported": true,
+      "N": 100,
+      "aliasKeys": 99,
+      "collectedH": 98,
+      "collectedE": 98,
+      "retainedMax": 1,
+      "heapDeltaKB": 378,
+      "lastAliasHeldByState": true,
+      "pendingIsFirst": true,
+      "commit": "OK",
+      "econ": {
+        "gold": "290",
+        "bait": "1",
+        "revision": "1",
+        "nextSeq": "2"
+      },
+      "completed": true
+    }
+  ],
+  "memory": [
+    {
+      "N": 20,
+      "aliasKeys": 19,
+      "collectedH": 18,
+      "collectedE": 18,
+      "retainedMax": 1,
+      "heapDeltaKB": 25
+    },
+    {
+      "N": 100,
+      "aliasKeys": 99,
+      "collectedH": 98,
+      "collectedE": 98,
+      "retainedMax": 1,
+      "heapDeltaKB": 378
+    }
+  ]
+}
