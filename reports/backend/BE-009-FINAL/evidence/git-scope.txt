@@ -1,0 +1,218 @@
+﻿=== git log 686c7da..03c64fc ===
+03c64fc docs(be-009-r6): record delivery candidate and final review status
+32fcd63 docs(be-009-r6): archive regression, probe and real-R1 evidence logs
+2a202b3 docs(be-009-r6): record identity spec, authorization matrix and evidence
+e4faf7b fix(be-009-r6): bind object identity, compat checkpoints and allocation attribution
+=== git diff --stat 686c7da..32fcd63 ===
+ packages/game-application/src/application.ts       |    4 +-
+ packages/game-application/src/index.ts             |    2 +-
+ packages/game-application/src/save-format.ts       |    6 +-
+ packages/game-application/src/save-migration.ts    |    8 +-
+ packages/game-application/src/save-repository.ts   |   68 +-
+ packages/game-application/src/save-retention.ts    |    6 +-
+ packages/game-application/src/save-validation.ts   |  154 +-
+ reports/backend/BE-009-R6/ACCEPTANCE_MATRIX.md     |   92 +
+ .../COMPATIBILITY_AUTHORIZATION_REPORT.md          |   90 +
+ reports/backend/BE-009-R6/DESIGN_DISPOSITION.md    |   65 +
+ reports/backend/BE-009-R6/IMPLEMENTATION_REPORT.md |   96 +
+ reports/backend/BE-009-R6/ISSUE_REPORT.md          |   29 +
+ .../backend/BE-009-R6/OBJECT_ALLOCATION_REPORT.md  |   96 +
+ .../OBJECT_IDENTITY_AND_TRANSITION_SPEC.md         |  288 +++
+ reports/backend/BE-009-R6/PROGRESS.md              |   27 +
+ reports/backend/BE-009-R6/TASK.md                  |   35 +
+ reports/backend/BE-009-R6/TEST_REPORT.md           |   74 +
+ reports/backend/BE-009-R6/evidence/README.md       |   41 +
+ .../BE-009-R6/evidence/curve-consistency-6.log     |   14 +
+ reports/backend/BE-009-R6/evidence/environment.txt |    6 +
+ reports/backend/BE-009-R6/evidence/git-scope.txt   |   29 +
+ reports/backend/BE-009-R6/evidence/git-start.txt   |    7 +
+ reports/backend/BE-009-R6/evidence/original-19.log |   67 +
+ .../BE-009-R6/evidence/probe-provenance.json       |   45 +
+ .../backend/BE-009-R6/evidence/probes-r5-six.log   |   21 +
+ .../evidence/probes/business-ledger.test.mjs       |  117 ++
+ .../evidence/probes/capacity2-independent.test.mjs |  130 ++
+ .../evidence/probes/d04-watermark.test.mjs         |  103 ++
+ .../probes/independent-boundaries.test.mjs         |  127 ++
+ .../probes/independent-original-on-r2.test.mjs     |  436 +++++
+ .../probes/independent-r2-boundaries.test.mjs      |  474 +++++
+ .../probes/pending-and-allocations.test.mjs        |  177 ++
+ .../evidence/probes/real-r1-save.test.mjs          |  155 ++
+ .../evidence/probes/retention-and-d04.test.mjs     |  207 +++
+ .../BE-009-R6/evidence/r2-r3-boundaries.log        |   44 +
+ reports/backend/BE-009-R6/evidence/r4-nine.log     |   25 +
+ .../BE-009-R6/evidence/real-and-business.log       |   19 +
+ .../backend/BE-009-R6/evidence/verify-be001.log    |  264 +++
+ .../backend/BE-009-R6/evidence/verify-be002.log    |  208 +++
+ .../backend/BE-009-R6/evidence/verify-be003.log    |  126 ++
+ .../backend/BE-009-R6/evidence/verify-be004.log    |  374 ++++
+ .../backend/BE-009-R6/evidence/verify-be005.log    | 1237 +++++++++++++
+ .../backend/BE-009-R6/evidence/verify-be006.log    | 1949 ++++++++++++++++++++
+ .../backend/BE-009-R6/evidence/verify-be007.log    |  151 ++
+ .../backend/BE-009-R6/evidence/verify-be008.log    |  258 +++
+ .../BE-009-R6/evidence/verify-be009-official.log   |  346 ++++
+ .../backend/BE-009-R6/evidence/verify-be009.log    |  266 +++
+ reports/backend/BE-009-R6/evidence/verify.log      |  230 +++
+ .../be-009/r6-allocation-attribution.test.ts       |  344 ++++
+ .../backend/be-009/r6-compat-authorization.test.ts |  348 ++++
+ tests/backend/be-009/r6-object-identity.test.ts    |  327 ++++
+ 51 files changed, 9754 insertions(+), 58 deletions(-)
+=== git diff --stat 32fcd63..03c64fc ===
+ reports/backend/BE-009-R6/ACCEPTANCE_MATRIX.md     |  2 +-
+ reports/backend/BE-009-R6/PROGRESS.md              |  4 +++-
+ reports/backend/BE-009-R6/evidence/remote-head.txt | 13 +++++++++++++
+ 3 files changed, 17 insertions(+), 2 deletions(-)
+=== non-application/non-report diff 686c7da..03c64fc ===
+(empty)
+=== historical tests diff 686c7da..03c64fc ===
+(empty)
+=== schemaVersion / engineVersion constants R5 vs R6 ===
+R5 (686c7da):
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/contracts/src/index.ts:17:export type Version = {schemaVersion:number; configVersion:Id; engineVersion:Id};
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/contracts/src/index.ts:208:  | {kind:'VALID';state:unknown;schemaVersion:number;epoch:Id;revision:Nat;recovered:boolean}
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/contracts/src/index.ts:305:export interface SimulationReport {scenarioId:Id;configVersion:Id;engineVersion:Id;strategyVersion:Id;seeds:number[];metrics:Dict<{mean:number;p10:number;p25:number;p50:number;p75:number;p90:number;min:number;max:number}>;violations:{seed:number;at:Ms;code:Id;trace:Id}[];blocked:Id[]}
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/application.ts:46:    isRecord(version) && typeof version.schemaVersion === 'number' &&
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/application.ts:47:    typeof version.configVersion === 'string' && typeof version.engineVersion === 'string' &&
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/application.ts:465:    if (this.formalSave && migration && load.schemaVersion < 1) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/application.ts:466:      const result = migration.migrate(raw, load.schemaVersion, 1);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:86:type SlotData = { envelope: SaveEnvelope; raw: string; schemaVersion: number };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:113:    const { schemaVersion } = saveVersion(state);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:115:    if (schemaVersion < 1 && migration) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:116:      const migrated = migration.migrate(state, schemaVersion, 1);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:118:        return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:121:      if (!verified.ok) return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:122:      return { slot, kind: 'VALID', raw, envelope, schemaVersion, state: verified.data, source: state };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:125:    if (result.ok) return { slot, kind: 'VALID', raw, envelope, state: result.data, schemaVersion };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:127:      return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: result.error.detail };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-format.ts:135:        slot, kind: 'VALID', raw, envelope, schemaVersion, state: compat.data,
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-migration.ts:64:        if (sourceVersion.schemaVersion !== from) return fail('MIGRATION_FAILED', 'schema source label mismatch');
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-migration.ts:68:          if (!step || saveVersion(candidate).schemaVersion !== revision || !step.validate(candidate)) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-migration.ts:74:        if (destination.schemaVersion !== to || destination.configVersion !== sourceVersion.configVersion ||
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-migration.ts:75:            destination.engineVersion !== sourceVersion.engineVersion) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-migration.ts:107:    if (!previous || current.version.engineVersion !== state.version.engineVersion || current.version.schemaVersion !== 1) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-repository.ts:191:      kind: 'VALID', state: slot.source ?? slot.state, schemaVersion: slot.schemaVersion, epoch: slot.envelope.epoch,
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-schema.ts:93:const version = shape({ schemaVersion: ms, engineVersion: id, configVersion: id } satisfies Shape<Version>);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-validation.ts:178:        config.version.configVersion !== key.configVersion || config.version.engineVersion !== key.engineVersion ||
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-validation.ts:179:        config.version.schemaVersion !== key.schemaVersion) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-application/src/save-validation.ts:191:    if (version.schemaVersion !== 1) return fail('VERSION_UNSUPPORTED', `schemaVersion=${version.schemaVersion}`);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:61:export function isSupportedSchemaVersion(schemaVersion: number): boolean {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:62:  return SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:113:    a.schemaVersion === b.schemaVersion &&
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:115:    a.engineVersion === b.engineVersion
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:121:  return JSON.stringify([String(version.schemaVersion), version.configVersion, version.engineVersion]);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:136:  if (!isSupportedSchemaVersion(config.version.schemaVersion)) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:139:        pointer('/config', 'version', 'schemaVersion'),
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:141:        `schemaVersion ${config.version.schemaVersion} is not supported`
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:145:  for (const field of ['schemaVersion', 'configVersion', 'engineVersion'] as const) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:175:    } else if (mapped !== config.version.engineVersion) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/manifest.ts:180:          `legacy ruleset maps to ${mapped}, not ${config.version.engineVersion}`
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-config/src/schema.ts:98:const Version = obj({ schemaVersion: intNonNeg, configVersion: id(), engineVersion: id() });
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/engine/state.ts:13:  return a.schemaVersion === b.schemaVersion && a.configVersion === b.configVersion && a.engineVersion === b.engineVersion;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/models/invariants.ts:40:  if (!a || a.schemaVersion !== b.schemaVersion || a.configVersion !== b.configVersion || a.engineVersion !== b.engineVersion) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/migration.ts:32:  if (v1.schemaVersion !== 1) throw new MigrationError('expected schemaVersion 1');
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/migration.ts:47:    schemaVersion: 2,
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/migration.ts:160:  const version = (raw as { schemaVersion?: unknown } | null)?.schemaVersion;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/migration.ts:161:  if (version !== 2) throw new MigrationError(`expected schemaVersion 2, got ${String(version)}`);
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/offline.ts:81:    schemaVersion: 2,
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/offline.ts:103:    schemaVersion: state.schemaVersion,
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:47:  const schemaVersion = s.schemaVersion;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:48:  if (schemaVersion !== 1 && schemaVersion !== 2) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:49:    add('schemaVersion', 'unsupported schemaVersion');
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:72:  if (schemaVersion === 1) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:283:  readonly schemaVersion: number;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:329:  const schemaVersion = (state as { schemaVersion?: unknown }).schemaVersion;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:330:  if (typeof schemaVersion !== 'number' || !Number.isSafeInteger(schemaVersion) || schemaVersion < 1) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:331:    return { ok: false, detail: 'missing or invalid schemaVersion' };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:333:  if (SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion)) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:347:  return { ok: true, value: { envelope: e as unknown as SpikeEnvelope, state, schemaVersion, revision: e.revision } };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:458:    const schemaVersion = top.parsed.schemaVersion;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:459:    if (!SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion)) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:460:      return { kind: 'UNSUPPORTED', detail: `schema ${schemaVersion}` };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:481:      schemaVersion,
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:522:      if (!SUPPORTED_SCHEMA_VERSIONS.includes(top.parsed.schemaVersion)) {
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/save.ts:523:        return { kind: 'FAILED', detail: `cannot commit over unsupported schema ${top.parsed.schemaVersion}` };
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/types.ts:56:  schemaVersion: 2;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/types.ts:82:  schemaVersion: 1;
+686c7da15ef7cdec9e02bf98862927c3760999d3:packages/game-core/src/spike/types.ts:112:      schemaVersion: number;
+R6 (03c64fc):
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/contracts/src/index.ts:17:export type Version = {schemaVersion:number; configVersion:Id; engineVersion:Id};
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/contracts/src/index.ts:208:  | {kind:'VALID';state:unknown;schemaVersion:number;epoch:Id;revision:Nat;recovered:boolean}
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/contracts/src/index.ts:305:export interface SimulationReport {scenarioId:Id;configVersion:Id;engineVersion:Id;strategyVersion:Id;seeds:number[];metrics:Dict<{mean:number;p10:number;p25:number;p50:number;p75:number;p90:number;min:number;max:number}>;violations:{seed:number;at:Ms;code:Id;trace:Id}[];blocked:Id[]}
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/application.ts:46:    isRecord(version) && typeof version.schemaVersion === 'number' &&
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/application.ts:47:    typeof version.configVersion === 'string' && typeof version.engineVersion === 'string' &&
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/application.ts:465:    if (this.formalSave && migration && load.schemaVersion < 1) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/application.ts:466:      const result = migration.migrate(raw, load.schemaVersion, 1);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:86:type SlotData = { envelope: SaveEnvelope; raw: string; schemaVersion: number };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:113:    const { schemaVersion } = saveVersion(state);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:115:    if (schemaVersion < 1 && migration) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:116:      const migrated = migration.migrate(state, schemaVersion, 1);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:118:        return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:121:      if (!verified.ok) return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: 'MIGRATION_FAILED' };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:122:      return { slot, kind: 'VALID', raw, envelope, schemaVersion, state: verified.data, source: state };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:125:    if (result.ok) return { slot, kind: 'VALID', raw, envelope, state: result.data, schemaVersion };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:127:      return { slot, kind: 'UNSUPPORTED', raw, envelope, schemaVersion, detail: result.error.detail };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-format.ts:135:        slot, kind: 'VALID', raw, envelope, schemaVersion, state: compat.data,
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-migration.ts:64:        if (sourceVersion.schemaVersion !== from) return fail('MIGRATION_FAILED', 'schema source label mismatch');
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-migration.ts:68:          if (!step || saveVersion(candidate).schemaVersion !== revision || !step.validate(candidate)) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-migration.ts:74:        if (destination.schemaVersion !== to || destination.configVersion !== sourceVersion.configVersion ||
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-migration.ts:75:            destination.engineVersion !== sourceVersion.engineVersion) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-migration.ts:107:    if (!previous || current.version.engineVersion !== state.version.engineVersion || current.version.schemaVersion !== 1) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-repository.ts:191:      kind: 'VALID', state: slot.source ?? slot.state, schemaVersion: slot.schemaVersion, epoch: slot.envelope.epoch,
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-schema.ts:93:const version = shape({ schemaVersion: ms, engineVersion: id, configVersion: id } satisfies Shape<Version>);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-validation.ts:178:        config.version.configVersion !== key.configVersion || config.version.engineVersion !== key.engineVersion ||
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-validation.ts:179:        config.version.schemaVersion !== key.schemaVersion) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-application/src/save-validation.ts:191:    if (version.schemaVersion !== 1) return fail('VERSION_UNSUPPORTED', `schemaVersion=${version.schemaVersion}`);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:61:export function isSupportedSchemaVersion(schemaVersion: number): boolean {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:62:  return SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:113:    a.schemaVersion === b.schemaVersion &&
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:115:    a.engineVersion === b.engineVersion
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:121:  return JSON.stringify([String(version.schemaVersion), version.configVersion, version.engineVersion]);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:136:  if (!isSupportedSchemaVersion(config.version.schemaVersion)) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:139:        pointer('/config', 'version', 'schemaVersion'),
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:141:        `schemaVersion ${config.version.schemaVersion} is not supported`
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:145:  for (const field of ['schemaVersion', 'configVersion', 'engineVersion'] as const) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:175:    } else if (mapped !== config.version.engineVersion) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/manifest.ts:180:          `legacy ruleset maps to ${mapped}, not ${config.version.engineVersion}`
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-config/src/schema.ts:98:const Version = obj({ schemaVersion: intNonNeg, configVersion: id(), engineVersion: id() });
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/engine/state.ts:13:  return a.schemaVersion === b.schemaVersion && a.configVersion === b.configVersion && a.engineVersion === b.engineVersion;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/models/invariants.ts:40:  if (!a || a.schemaVersion !== b.schemaVersion || a.configVersion !== b.configVersion || a.engineVersion !== b.engineVersion) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/migration.ts:32:  if (v1.schemaVersion !== 1) throw new MigrationError('expected schemaVersion 1');
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/migration.ts:47:    schemaVersion: 2,
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/migration.ts:160:  const version = (raw as { schemaVersion?: unknown } | null)?.schemaVersion;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/migration.ts:161:  if (version !== 2) throw new MigrationError(`expected schemaVersion 2, got ${String(version)}`);
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/offline.ts:81:    schemaVersion: 2,
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/offline.ts:103:    schemaVersion: state.schemaVersion,
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:47:  const schemaVersion = s.schemaVersion;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:48:  if (schemaVersion !== 1 && schemaVersion !== 2) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:49:    add('schemaVersion', 'unsupported schemaVersion');
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:72:  if (schemaVersion === 1) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:283:  readonly schemaVersion: number;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:329:  const schemaVersion = (state as { schemaVersion?: unknown }).schemaVersion;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:330:  if (typeof schemaVersion !== 'number' || !Number.isSafeInteger(schemaVersion) || schemaVersion < 1) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:331:    return { ok: false, detail: 'missing or invalid schemaVersion' };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:333:  if (SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion)) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:347:  return { ok: true, value: { envelope: e as unknown as SpikeEnvelope, state, schemaVersion, revision: e.revision } };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:458:    const schemaVersion = top.parsed.schemaVersion;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:459:    if (!SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion)) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:460:      return { kind: 'UNSUPPORTED', detail: `schema ${schemaVersion}` };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:481:      schemaVersion,
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:522:      if (!SUPPORTED_SCHEMA_VERSIONS.includes(top.parsed.schemaVersion)) {
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/save.ts:523:        return { kind: 'FAILED', detail: `cannot commit over unsupported schema ${top.parsed.schemaVersion}` };
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/types.ts:56:  schemaVersion: 2;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/types.ts:82:  schemaVersion: 1;
+03c64fc6e1057c9cee8c813450d1b43b447384f4:packages/game-core/src/spike/types.ts:112:      schemaVersion: number;
+=== BE-008 (90fb179) vs R6 (03c64fc) packages/game-core ===
+ packages/game-core/src/engine/gold.ts              | 17 ++++++++++---
+ packages/game-core/src/engine/index.ts             |  7 ++++++
+ packages/game-core/src/engine/rewards.ts           | 27 +++++++++++++++++++-
+ packages/game-core/src/engine/settle.ts            | 15 +++++++++--
+ packages/game-core/src/engine/settlement-assets.ts | 29 ++++++++++++++++++++++
+ packages/game-core/src/engine/start.ts             |  6 ++---
+ 6 files changed, 90 insertions(+), 11 deletions(-)
+=== BE-008 (90fb179) vs R5 (686c7da) packages/game-core ===
+ packages/game-core/src/engine/gold.ts              | 17 ++++++++++---
+ packages/game-core/src/engine/index.ts             |  7 ++++++
+ packages/game-core/src/engine/rewards.ts           | 27 +++++++++++++++++++-
+ packages/game-core/src/engine/settle.ts            | 15 +++++++++--
+ packages/game-core/src/engine/settlement-assets.ts | 29 ++++++++++++++++++++++
+ packages/game-core/src/engine/start.ts             |  6 ++---
+ 6 files changed, 90 insertions(+), 11 deletions(-)

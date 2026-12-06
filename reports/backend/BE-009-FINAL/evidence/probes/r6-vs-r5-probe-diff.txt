@@ -1,0 +1,305 @@
+﻿=== business-ledger.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\business-ledger.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\business-ledger.test.mjs"
+index bdfb7e8..6bdd312 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\business-ledger.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\business-ledger.test.mjs"
+@@ -4,10 +4,10 @@ import { mkdtemp, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { ThreeSlotSaveRepository, createGameApplication, createPersistentGameApplication } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { focusedEventConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { ThreeSlotSaveRepository, createGameApplication, createPersistentGameApplication } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { focusedEventConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ async function settle(t, keepEvents, alter, { sale = false, ms = 30_000 } = {}) {
+   const config = focusedEventConfig(keepEvents, alter);
+=== capacity2-independent.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\capacity2-independent.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\capacity2-independent.test.mjs"
+index 6d87fa0..55e7969 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\capacity2-independent.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\capacity2-independent.test.mjs"
+@@ -5,15 +5,15 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { ThreeSlotSaveRepository, createGameApplication } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { validateSaveState, validateSaveTransition } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { initializeState, createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { recordGold } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts';
+-import { focusedEventConfig, terminalState, runSettlement, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
+-import { commandConfig } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { ThreeSlotSaveRepository, createGameApplication } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { validateSaveState, validateSaveTransition } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-validation.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { initializeState, createProductionFishingEngine } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { recordGold } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/gold.ts';
++import { focusedEventConfig, terminalState, runSettlement, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts';
++import { commandConfig } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ const domain = 'independent-r3-quality';
+ async function fixture(t, cfg) {
+=== d04-watermark.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\d04-watermark.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\d04-watermark.test.mjs"
+index 452ec45..a2fa529 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\d04-watermark.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\d04-watermark.test.mjs"
+@@ -4,15 +4,15 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { ThreeSlotSaveRepository, createPersistentGameApplication } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { validateSaveState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { createProductionFishingEngine, initializeState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { recordGold } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts';
+-import { trimLedger as r1Trim } from 'file:///E:/idle-fishing-review-be009-r6-opus-r1/packages/game-core/src/engine/gold.ts';
+-import { commandConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { ThreeSlotSaveRepository, createPersistentGameApplication } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { validateSaveState } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-validation.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { createProductionFishingEngine, initializeState } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { recordGold } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/gold.ts';
++import { trimLedger as r1Trim } from 'file:///E:/idle-fishing-review-be009-r4-r1/packages/game-core/src/engine/gold.ts';
++import { commandConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ const domain = 'r5-independent-pending';
+ 
+=== independent-boundaries.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-boundaries.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\independent-boundaries.test.mjs"
+index 67dd7bd..54d14ef 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-boundaries.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\independent-boundaries.test.mjs"
+@@ -5,15 +5,15 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { ThreeSlotSaveRepository, createGameApplication } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { validateSaveState, validateSaveTransition } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { initializeState, createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { recordGold } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts';
+-import { focusedEventConfig, terminalState, runSettlement, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
+-import { commandConfig } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { ThreeSlotSaveRepository, createGameApplication } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { validateSaveState, validateSaveTransition } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-validation.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { initializeState, createProductionFishingEngine } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { recordGold } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/gold.ts';
++import { focusedEventConfig, terminalState, runSettlement, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts';
++import { commandConfig } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ const domain = 'independent-r3-quality';
+ async function fixture(t, cfg) {
+=== independent-original-on-r2.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-original-on-r2.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\independent-original-on-r2.test.mjs"
+index 03c599e..1a19cd0 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-original-on-r2.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\independent-original-on-r2.test.mjs"
+@@ -4,14 +4,14 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-retention.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
+-import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { trimSaveHistory } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-retention.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts';
++import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ async function fixture(t, prefix) {
+   const dir = await mkdtemp(join(tmpdir(), prefix));
+@@ -376,7 +376,7 @@ test('R-A03 confirmed first candidate survives restart when the transaction mark
+ test('R-A08 separate process commits a report, exits before report read, and reopen sees it once', async t => {
+   const { dir } = await fixture(t, 'be009-review-process-report-');
+   const { spawnSync } = await import('node:child_process');
+-  const location = 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/offline-fixture.ts';
++  const location = 'file:///E:/idle-fishing-backend/tests/backend/be-009/offline-fixture.ts';
+   const source = `
+     import assert from 'node:assert/strict';
+     import { offlineApp, start, hour } from '${location}';
+=== independent-r2-boundaries.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-r2-boundaries.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\independent-r2-boundaries.test.mjs"
+index 7067642..306afe6 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-r2-boundaries.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\independent-r2-boundaries.test.mjs"
+@@ -4,14 +4,14 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-retention.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
+-import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { trimSaveHistory } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-retention.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts';
++import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ async function fixture(t, prefix) {
+   const dir = await mkdtemp(join(tmpdir(), prefix));
+@@ -39,8 +39,8 @@ const owner = { isDestroyed: () => false };
+ 
+ 
+ 
+-const { writeMetadata } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts');
+-const { validateSaveTransition } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts');
++const { writeMetadata } = await import('file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts');
++const { validateSaveTransition } = await import('file:///E:/idle-fishing-backend/packages/game-application/src/save-validation.ts');
+ 
+ async function metadata(store) {
+   const values = await Promise.all([generationPath, historyPath, transactionPath, ...slots].map(name => store.files.read(name)));
+@@ -269,7 +269,7 @@ test('ARCHIVE batch legal physical trim repeats reference scans', async t => {
+ 
+ test('LEDGER legal R1 writer at a single timestamp still opens at same schema and engine', async t => {
+   const { dir, store } = await fixture(t, 'be009-r2-legacy-ledger-');
+-  const oldRoot = 'file:///E:/idle-fishing-review-be009-r6-opus-r1/';
++  const oldRoot = 'file:///E:/idle-fishing-review-be009-r4-r1/';
+   const oldApp = await import(oldRoot + 'packages/game-application/src/index.ts');
+   const oldEngine = await import(oldRoot + 'packages/game-core/src/engine/index.ts');
+   const { recordGold } = await import(oldRoot + 'packages/game-core/src/engine/gold.ts');
+@@ -295,8 +295,8 @@ test('LEDGER legal R1 writer at a single timestamp still opens at same schema an
+ test('LEDGER well-balanced rewrite of an already committed record is not a retained suffix', async t => {
+   const { store, dir } = await fixture(t, 'be009-r2-ledger-rewrite-');
+   const config = commandConfig();
+-  const { recordGold } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts');
+-  const { initializeState } = await import('file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts');
++  const { recordGold } = await import('file:///E:/idle-fishing-backend/packages/game-core/src/engine/gold.ts');
++  const { initializeState } = await import('file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts');
+   const state = initializeState(config, { playerId: 'ledger', saveEpoch: 'ledger', at: start, rootSeed: 42 });
+   recordGold(state, { config, reason: 'EVENT', delta: 50n });
+   recordGold(state, { config, reason: 'BAIT_BUY', delta: -30n });
+=== pending-and-allocations.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\pending-and-allocations.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\pending-and-allocations.test.mjs"
+index 8074b2d..bfbc9e5 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\pending-and-allocations.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\pending-and-allocations.test.mjs"
+@@ -4,16 +4,16 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { ThreeSlotSaveRepository } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { generationPath, historyPath, makeEnvelope, slots, transactionPath, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { validateSaveState, validateSaveStateCompat, validateSaveTransition } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { migrateConfiguration } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-migration.ts';
+-import { initializeState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { recordGold, trimLedger } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts';
+-import { trimLedger as r1Trim } from 'file:///E:/idle-fishing-review-be009-r6-opus-r1/packages/game-core/src/engine/gold.ts';
+-import { commandConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { ThreeSlotSaveRepository } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { generationPath, historyPath, makeEnvelope, slots, transactionPath, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { validateSaveState, validateSaveStateCompat, validateSaveTransition } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-validation.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { migrateConfiguration } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-migration.ts';
++import { initializeState } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { recordGold, trimLedger } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/gold.ts';
++import { trimLedger as r1Trim } from 'file:///E:/idle-fishing-review-be009-r4-r1/packages/game-core/src/engine/gold.ts';
++import { commandConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ const domain = 'r5-independent-pending';
+ const recovery = { owner: { isDestroyed: () => false }, mode: 'STANDARD' };
+=== real-r1-save.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\real-r1-save.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\real-r1-save.test.mjs"
+index f69fd6c..27d35a3 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\real-r1-save.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\real-r1-save.test.mjs"
+@@ -4,14 +4,14 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-retention.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
+-import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { trimSaveHistory } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-retention.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts';
++import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ async function fixture(t, prefix) {
+   const dir = await mkdtemp(join(tmpdir(), prefix));
+@@ -47,7 +47,7 @@ const owner = { isDestroyed: () => false };
+ // assertion block is replaced; the R1 save generation and all business checks remain.
+ test('Twelve legitimate R1 BUY commands open through a real compatibility checkpoint', async t => {
+   const { dir, store } = await fixture(t, 'be009-legacy-live-');
+-  const oldRoot = 'file:///E:/idle-fishing-review-be009-r6-opus-r1/';
++  const oldRoot = 'file:///E:/idle-fishing-review-be009-r4-r1/';
+   const { createPersistentGameApplication: oldApplication, ThreeSlotSaveRepository: OldRepo } =
+     await import(oldRoot + 'packages/game-application/src/index.ts');
+   const { createProductionFishingEngine: oldEngine } = await import(oldRoot + 'packages/game-core/src/engine/index.ts');
+=== retention-and-d04.test.mjs ===
+diff --git "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\retention-and-d04.test.mjs" "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\retention-and-d04.test.mjs"
+index f7b8bcb..6167b78 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\retention-and-d04.test.mjs"
++++ "b/E:\\idle-fishing-review-be009-r6-opus\\reports\\backend\\BE-009-R6\\evidence\\probes\\retention-and-d04.test.mjs"
+@@ -4,15 +4,15 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { ThreeSlotSaveRepository, createPersistentGameApplication } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
+-import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
+-import { validateSaveState, validateSaveStateCompat, validateSaveTransition } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-validation.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
+-import { createProductionFishingEngine, initializeState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
+-import { recordGold } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/gold.ts';
+-import { trimLedger as trimWithR1 } from 'file:///E:/idle-fishing-review-be009-r6-opus-r1/packages/game-core/src/engine/gold.ts';
+-import { commandConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
++import { ThreeSlotSaveRepository, createPersistentGameApplication } from 'file:///E:/idle-fishing-backend/packages/game-application/src/index.ts';
++import { generationPath, historyPath, makeEnvelope, slots, writeMetadata, writeReadBack } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-format.ts';
++import { validateSaveState, validateSaveStateCompat, validateSaveTransition } from 'file:///E:/idle-fishing-backend/packages/game-application/src/save-validation.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-backend/packages/game-config/src/index.ts';
++import { createProductionFishingEngine, initializeState } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/index.ts';
++import { recordGold } from 'file:///E:/idle-fishing-backend/packages/game-core/src/engine/gold.ts';
++import { trimLedger as trimWithR1 } from 'file:///E:/idle-fishing-review-be009-r4-r1/packages/game-core/src/engine/gold.ts';
++import { commandConfig, unwrap, versionsFor } from 'file:///E:/idle-fishing-backend/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-backend/tests/backend/be-009/node-store.ts';
+ 
+ const domain = 'independent-r4-retention';
+ 
