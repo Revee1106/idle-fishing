@@ -1,0 +1,124 @@
+
+> idle-fishing@0.1.0 verify:be010
+> npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-010/tsconfig.source.json && node --test "tests/backend/be-010/*.test.ts" && node tests/backend/be-010/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-application\dist\cocos\
+✔ BE-010 CREATE: BEGIN_AD persists CREATED, starts playback once and blocks player writes (50.6358ms)
+✔ BE-010 SPEED: trustworthy completion rewards once and consumes the initiation-day quota (26.3125ms)
+✔ BE-010 TIME: a completion without trustworthy evidence fails as AD_TIME_UNVERIFIED (13.9591ms)
+✔ BE-010 TIMEOUT: the application arbiter fails at expiresAt+1 and releases the request (16.6072ms)
+✔ BE-010 GOLD: the locked report value is paid once, an AD ledger entry is written and the report is claimed (14.5563ms)
+✔ BE-010 BAIT: the locked reservation is fulfilled atomically without exceeding the stock limit (15.8609ms)
+✔ BE-010 RESET: the reward returns allocated points without changing paid/free reset counters (10.7215ms)
+✔ BE-010 EXTENSION: the formal cap does not subtract the stored extension twice (AD-T04) (10.3453ms)
+✔ BE-010 DUPLICATE: a repeated platform notification cannot reward twice (17.334ms)
+✔ BE-010 SPEED: an active speed keeps its multiplier and only appends duration (10.2259ms)
+✔ BE-010 FAILED: an explicit platform failure becomes a terminal failure (11.4427ms)
+✔ BE-010 GATE: every player write command is rejected during the active window (32.9883ms)
+✔ BE-010 QUOTA: a cross-day completion consumes the initiation day (10.2049ms)
+✔ BE-010 LEDGER: capacity 1 retains exactly one entry after an AD reward (8.8754ms)
+✔ BE-010 CASCADE: a legal achievement gold reward follows the AD reward and can trim the AD ledger entry (25.0029ms)
+✔ Phase 0 TIME: a foreground receipt maps exactly through its anchor generation (2.1129ms)
+✔ Phase 0 TIME: a background receipt maps exactly through the offline interval (0.2315ms)
+✔ Phase 0 TIME: the offline fishing allowance is not an ad-validity bound (0.1522ms)
+✔ Phase 0 TIME: a receipt outside every anchor interval is not mapped from the foreground (0.1394ms)
+✔ Phase 0 TIME: missing or inconsistent evidence never fabricates a logical time (0.2164ms)
+✔ Phase 0 TIME: a receipt after expiresAt is mapped (never clamped) and rejected by the caller (0.2038ms)
+✔ Phase 0 TIME: an anchor rebuild keeps earlier evidence mappable through the old generation (0.1532ms)
+✔ R1-05: locked fields, active replacement, COMPLETED downgrade and missing quota are rejected (188.5719ms)
+✔ R1-06: show is not called inside the dispatch task; it runs after the queue releases (63.1013ms)
+✔ R1-06: a replay never launches a second playback (18.5359ms)
+✔ R1-06: a fast synchronous result is registered and processed, not lost (15.1647ms)
+✔ R1-06: a synchronous show throw becomes a terminal failure (12.5937ms)
+✔ R1-01: the watchdog uses the original expiry plus grace, not five seconds from start (14.3261ms)
+✔ R1-01: a valid result before the watchdog wins and the watchdog cannot overwrite it (14.7673ms)
+✔ R1-02: success at expiresAt is valid and expiresAt+1 is rejected (37.8025ms)
+✔ R1-02: a wall rollback before the next tick makes the receipt unverifiable (17.4906ms)
+✔ R1-03/R1-04: a background result survives offline catch-up and rewards once (226.3813ms)
+✔ BE-010 REPO: a forged REWARDED candidate is rejected; the exact transform is accepted (172.0338ms)
+✔ BE-010 RECOVERY: a persisted COMPLETED request is rewarded once before commands reopen (91.2916ms)
+✔ BE-010 TIMEOUT-REPO: a real ApplicationApi with the three-slot store fails at expiresAt+1 (103.8882ms)
+✔ BE-010 COLD: a persisted CREATED request is legally terminated without replay (198.0494ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1344.112
+Node: emitted AdProvider synchronous result reward PASS
+Cocos ESM in Node: emitted AdProvider synchronous result reward PASS

@@ -176,6 +176,7 @@ test('R2-01G all five legally qualified targets still hand off through the proto
     assert.ok(result.ok, JSON.stringify(result));
     assert.ok(result.data.adRequestId);
     ids.push(result.data.adRequestId!);
+    h.timers.runDelay(0);
     ad.cancel(result.data.adRequestId!);
     assert.ok((await h.app.tick()).ok);
   }

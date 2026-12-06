@@ -23,7 +23,7 @@ import { adBusinessQualification, baitAdCapacity, offlineAllowanceMs } from './a
 import { applyAdReward } from './ad-reward.ts';
 import { mapAdReceipt, type AdAnchorSample, type AdOfflineEvidence } from './ad-time.ts';
 import { SerialQueue } from './queue.ts';
-import { deepCopy, fail, storageErrorFor, type Failure, type GameApplicationOptions } from './ports.ts';
+import { deepCopy, fail, storageErrorFor, type AdTimers, type Failure, type GameApplicationOptions } from './ports.ts';
 import { ThreeSlotSaveRepository, type ThreeSlotSaveOptions } from './save-repository.ts';
 import { trimSaveHistory } from './save-retention.ts';
 import { migrateConfiguration } from './save-migration.ts';
@@ -123,15 +123,29 @@ export class GameApplication implements ApplicationApi {
     requestId: Id; target: AdTarget; createdAt: Ms; expiresAt: Ms;
     startedMono: Ms; startedWall: Ms; settled: boolean; receipt?: AdPlaybackResult;
   } | null = null;
-  private pendingAdReceipt: { requestId: Id; result: AdPlaybackResult } | null = null;
+  private pendingAdReceipt: { requestId: Id; result: AdPlaybackResult; highWaterMs: Ms } | null = null;
   private adWatchdog: unknown = null;
   private adOfflineStart: AdOfflineEvidence | null = null;
-  private pendingHideSample: { mono: Ms; wall: Ms } | null = null;
-  private static readonly AD_WATCHDOG_MS = 5000;
+  private pendingHideSample: { mono: Ms; wall: Ms; logical: Ms; allowanceMs: Ms } | null = null;
+  private readonly adCreatedMono = new Map<Id, Ms>();
+  private adProcessing = false;
+  private readonly timers: AdTimers;
+  private static readonly AD_WATCHDOG_GRACE_MS = 5000;
 
   constructor(options: GameApplicationOptions) {
     this.options = options;
     this.formalSave = options?.save instanceof ThreeSlotSaveRepository ? options.save : null;
+    this.timers = options?.timers ?? {
+      setTimeout: (task, delayMs) => {
+        const host = globalThis as { setTimeout?: (fn: () => void, ms: number) => unknown };
+        return typeof host.setTimeout === 'function' ? host.setTimeout(task, delayMs) : null;
+      },
+      clearTimeout: (handle) => {
+        if (handle === null) return;
+        const host = globalThis as { clearTimeout?: (h: unknown) => void };
+        if (typeof host.clearTimeout === 'function') host.clearTimeout(handle);
+      },
+    };
     if (!options || typeof options !== 'object') throw new Error('application options are required');
     for (const name of ['versions', 'engine', 'save', 'clock', 'identity'] as const) {
       if (!options[name] || typeof options[name] !== 'object') throw new Error(`missing required dependency: ${name}`);
@@ -160,13 +174,22 @@ export class GameApplication implements ApplicationApi {
         if (event === 'HIDE') {
           const mono = this.options.clock.monotonicNowMs();
           const wall = this.options.clock.wallNowMs();
+          const state = this.state;
+          const config = this.configForState();
+          const logical = state?.cursorMs ?? 0;
+          const allowance = state && config
+            ? Math.min(offlineAllowanceMs(state.level, config) + state.ads.nextOfflineExtensionMs, config.offline.maxMs)
+            : 0;
+          this.closeCurrentAnchor(Number.isSafeInteger(mono) && mono >= 0 ? mono : 0);
           this.pendingHideSample = {
             mono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
             wall: Number.isSafeInteger(wall) && wall >= 0 ? wall : 0,
+            logical,
+            allowanceMs: allowance,
           };
           void this.onHide();
         } else {
-          this.pendingHideSample = null;
+          // Keep the HIDE evidence until the offline recovery actually completes.
           void this.onShow();
         }
       });
@@ -232,10 +255,19 @@ export class GameApplication implements ApplicationApi {
     return fail('NOT_RUNNING', 'the application is initializing');
   }
 
+  private closeCurrentAnchor(mono: Ms): void {
+    const last = this.adAnchors[this.adAnchors.length - 1];
+    if (last !== undefined && last.endMono === undefined && mono >= last.anchorMono) {
+      this.adAnchors[this.adAnchors.length - 1] = { ...last, endMono: mono };
+    }
+  }
+
   private resetAnchors(mono?: Ms): void {
-    this.anchorLogicalMs = this.state ? this.state.cursorMs : 0;
     const sample = mono ?? this.options.clock.monotonicNowMs();
-    this.anchorMonoMs = Number.isSafeInteger(sample) && sample >= 0 ? sample : 0;
+    const monoValue = Number.isSafeInteger(sample) && sample >= 0 ? sample : 0;
+    this.closeCurrentAnchor(monoValue);
+    this.anchorLogicalMs = this.state ? this.state.cursorMs : 0;
+    this.anchorMonoMs = monoValue;
     const wall = this.options.clock.wallNowMs();
     this.adAnchors.push({
       generation: ++this.adAnchorGeneration,
@@ -807,7 +839,7 @@ export class GameApplication implements ApplicationApi {
       if (!committed.ok) return committed;
       const timeout = await this.adTimeoutAfterAdvance();
       if (!timeout.ok) return timeout;
-      if (adStart !== null) this.startAdPlayback(adStart);
+      if (adStart !== null) this.scheduleAdLaunch(adStart);
       this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
       return deepCopy(reply);
     } catch (error) {
@@ -834,6 +866,9 @@ export class GameApplication implements ApplicationApi {
       return fail('AD_UNAVAILABLE', 'the advertising target is unavailable on this platform');
     }
     if (this.adActivityActive(state)) return fail('AD_IN_PROGRESS', 'an advertising request is already active');
+    this.clearAdWatchdog();
+    this.adSession = null;
+    this.pendingAdReceipt = null;
     const qualification = adBusinessQualification(state, config, target);
     if (!qualification.available) {
       return fail(qualification.reason ?? 'AD_UNAVAILABLE', 'advertising prerequisites are not met');
@@ -885,6 +920,8 @@ export class GameApplication implements ApplicationApi {
     };
     state.ads.nextSeq = natFromBigInt(natToBigInt(seq) + 1n);
     state.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
+    const createdMono = this.options.clock.monotonicNowMs();
+    this.adCreatedMono.set(id, Number.isSafeInteger(createdMono) && createdMono >= 0 ? createdMono : 0);
     return {
       ok: true,
       data: {
@@ -894,7 +931,18 @@ export class GameApplication implements ApplicationApi {
     };
   }
 
-  private startAdPlayback(start: { requestId: Id; target: AdTarget }): void {
+  /** Schedules the real platform call after the dispatching queue task is released. */
+  private scheduleAdLaunch(start: { requestId: Id; target: AdTarget }): void {
+    const epoch = this.currentEpoch;
+    const generation = this.identityValue?.generation;
+    this.timers.setTimeout(() => {
+      if (this.currentEpoch === null || this.currentEpoch !== epoch) return;
+      if (generation !== undefined && this.identityValue?.generation !== generation) return;
+      this.launchAdPlayback(start);
+    }, 0);
+  }
+
+  private launchAdPlayback(start: { requestId: Id; target: AdTarget }): void {
     const request = this.state?.ads.request;
     if (!request || request.id !== start.requestId || request.status !== 'CREATED') return;
     if (this.currentEpoch === null) return;
@@ -913,9 +961,21 @@ export class GameApplication implements ApplicationApi {
       this.registerAdResult(start.requestId, { result: 'FAILED', errorCode: 'AD_UNAVAILABLE' });
     }
     void this.queue.enqueue('adCallback', () => this.persistAdShowing(start.requestId));
-    this.adWatchdog = this.scheduleWatchdog(() => {
-      void this.queue.enqueue('adCallback', () => this.adWatchdogTask(start.requestId));
-    }, GameApplication.AD_WATCHDOG_MS);
+    this.armAdWatchdog(start.requestId, request);
+  }
+
+  private armAdWatchdog(requestId: Id, request: NonNullable<GameState['ads']['request']>): void {
+    this.clearAdWatchdog();
+    const total = Math.max(0, request.expiresAt - request.createdAt);
+    const nowMono = this.options.clock.monotonicNowMs();
+    const createdMono = this.adCreatedMono.get(requestId);
+    const elapsed = createdMono !== undefined && Number.isSafeInteger(nowMono) && nowMono >= createdMono
+      ? nowMono - createdMono
+      : Math.max(0, total - Math.max(0, request.expiresAt - (this.state?.cursorMs ?? request.createdAt)));
+    const delay = Math.max(0, total - elapsed) + GameApplication.AD_WATCHDOG_GRACE_MS;
+    this.adWatchdog = this.timers.setTimeout(() => {
+      void this.queue.enqueue('adCallback', () => this.adWatchdogTask(requestId));
+    }, delay);
   }
 
   private registerAdResult(requestId: Id, result: AdPlaybackResult): void {
@@ -929,7 +989,8 @@ export class GameApplication implements ApplicationApi {
     };
     session.settled = true;
     session.receipt = copy;
-    this.pendingAdReceipt = { requestId, result: copy };
+    // Capture the accepted high-water at receipt time, not at processing time.
+    this.pendingAdReceipt = { requestId, result: copy, highWaterMs: this.state?.clock.highWaterMs ?? 0 };
     this.clearAdWatchdog();
     void this.queue.enqueue('adCallback', () => this.adResultTask(requestId));
   }
@@ -950,21 +1011,22 @@ export class GameApplication implements ApplicationApi {
 
   private offlineEvidence(): AdOfflineEvidence | undefined {
     if (this.adOfflineStart !== null) return this.adOfflineStart;
-    if (this.pendingHideSample === null || this.state === null) return undefined;
-    const config = this.configForState();
-    if (!config) return undefined;
-    const permanent = offlineAllowanceMs(this.state.level, config);
-    const extension = this.state.ads.nextOfflineExtensionMs;
-    const allowance = Math.min(permanent + extension, config.offline.maxMs);
+    if (this.pendingHideSample === null) return undefined;
+    // Values captured at HIDE notification, never inferred from processing-time state.
     return {
-      sessionId: 'pending-hide', startedAt: this.state.cursorMs, allowanceMs: allowance,
-      startWall: this.pendingHideSample.wall, startMono: this.pendingHideSample.mono,
+      sessionId: 'pending-hide',
+      startedAt: this.pendingHideSample.logical,
+      allowanceMs: this.pendingHideSample.allowanceMs,
+      startWall: this.pendingHideSample.wall,
+      startMono: this.pendingHideSample.mono,
     };
   }
 
   private async advanceConfirmedTo(target: Ms): Promise<Result<void>> {
     const state = this.state;
     if (!state) return fail('NOT_RUNNING', 'no committed state');
+    // A background interval is never advanced as ordinary ONLINE fishing.
+    if (state.offline !== undefined || !this.foreground) return { ok: true, data: undefined };
     if (state.cursorMs >= target) return { ok: true, data: undefined };
     const wall = this.options.clock.wallNowMs();
     const advanced = await this.runAdvance(target, wall, false);
@@ -977,20 +1039,9 @@ export class GameApplication implements ApplicationApi {
     return { ok: true, data: undefined };
   }
 
-  private scheduleWatchdog(task: () => void, delayMs: number): unknown {
-    const host = globalThis as { setTimeout?: (fn: () => void, ms: number) => unknown };
-    return typeof host.setTimeout === 'function' ? host.setTimeout(task, delayMs) : null;
-  }
-
-  private cancelWatchdog(handle: unknown): void {
-    if (handle === null) return;
-    const host = globalThis as { clearTimeout?: (h: unknown) => void };
-    if (typeof host.clearTimeout === 'function') host.clearTimeout(handle);
-  }
-
   private clearAdWatchdog(): void {
     if (this.adWatchdog !== null) {
-      this.cancelWatchdog(this.adWatchdog);
+      this.timers.clearTimeout(this.adWatchdog);
       this.adWatchdog = null;
     }
   }
@@ -1001,7 +1052,9 @@ export class GameApplication implements ApplicationApi {
     if (!state) return { ok: true, data: undefined };
     const request = state.ads.request;
     if (!request || request.id !== requestId) return { ok: true, data: undefined };
-    if (request.status === 'FAILED' || request.status === 'CANCELLED' || request.status === 'REWARDED') {
+    // A reliably confirmed COMPLETED is never downgraded to FAILED.
+    if (request.status === 'COMPLETED' || request.status === 'FAILED' ||
+        request.status === 'CANCELLED' || request.status === 'REWARDED') {
       return { ok: true, data: undefined };
     }
     const candidate = deepCopy(state);
@@ -1012,77 +1065,110 @@ export class GameApplication implements ApplicationApi {
     candidate.stateRevision = natFromBigInt(natToBigInt(candidate.stateRevision) + 1n);
     const saved = await this.commitCandidate(candidate);
     if (!saved.ok) return saved;
+    this.pendingAdReceipt = null;
     this.adSession = null;
+    this.adCreatedMono.delete(requestId);
     this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
     return { ok: true, data: undefined };
   }
 
   private async adWatchdogTask(requestId: Id): Promise<Result<void>> {
     this.clearAdWatchdog();
+    if (this.clockFrozen || this.persistenceValue.status !== 'READY') {
+      // Never write an unverified terminal while the clock/storage is frozen.
+      return { ok: true, data: undefined };
+    }
     if (!this.adSession || this.adSession.requestId !== requestId || this.adSession.settled) {
       return { ok: true, data: undefined };
     }
+    const request = this.state?.ads.request;
+    if (!request || request.id !== requestId) return { ok: true, data: undefined };
     return this.finishAdFailure(requestId, 'AD_ABANDONED');
   }
 
   private async processPendingAdReceipt(): Promise<Result<void>> {
     if (this.pendingAdReceipt === null) return { ok: true, data: undefined };
+    if (this.state?.offline !== undefined || !this.foreground) return { ok: true, data: undefined };
     return this.adResultTask(this.pendingAdReceipt.requestId);
   }
 
   private async adResultTask(requestId: Id): Promise<Result<void>> {
     const receipt = this.pendingAdReceipt;
     if (receipt === null || receipt.requestId !== requestId) return { ok: true, data: undefined };
-    this.pendingAdReceipt = null;
+    if (this.adProcessing) return { ok: true, data: undefined };
     const state = this.state;
     if (!state) return { ok: true, data: undefined };
+    // Background receipts are processed only after BE-009 offline/world catch-up.
+    if (state.offline !== undefined || !this.foreground) return { ok: true, data: undefined };
     const request = state.ads.request;
-    if (!request || request.id !== requestId) return { ok: true, data: undefined };
+    if (!request || request.id !== requestId) {
+      this.pendingAdReceipt = null;
+      return { ok: true, data: undefined };
+    }
     if (request.status === 'FAILED' || request.status === 'CANCELLED' || request.status === 'REWARDED') {
+      this.pendingAdReceipt = null;
+      this.adCreatedMono.delete(requestId);
       return { ok: true, data: undefined };
     }
     const config = this.configForState();
     if (!config) return fail('VERSION_UNSUPPORTED', 'the state version has no registered configuration');
     const result = receipt.result;
-    if (result.result !== 'COMPLETED') {
-      const code = result.errorCode ?? (result.result === 'CANCELLED' ? 'AD_CANCELLED' : 'AD_UNAVAILABLE');
-      return this.finishAdFailure(requestId, code);
-    }
-    const mapping = mapAdReceipt(result, this.adAnchors, this.offlineEvidence(), config.persistence.clockToleranceMs);
-    if (!mapping.ok) return this.finishAdFailure(requestId, mapping.reason);
-    if (mapping.logical < request.createdAt || mapping.logical > request.expiresAt) {
-      return this.finishAdFailure(requestId, 'AD_EXPIRED');
-    }
-    const advanced = await this.advanceConfirmedTo(mapping.logical);
-    if (!advanced.ok) return advanced;
-    const completed = deepCopy(this.state!);
-    const completedRequest = completed.ads.request!;
-    if (completedRequest.id !== requestId) return { ok: true, data: undefined };
-    completedRequest.status = 'COMPLETED';
-    completedRequest.completedAt = mapping.logical;
-    completed.stateRevision = natFromBigInt(natToBigInt(completed.stateRevision) + 1n);
-    const completedSaved = await this.commitCandidate(completed);
-    if (!completedSaved.ok) return completedSaved;
-    let rewarded: GameState;
+    this.adProcessing = true;
     try {
-      rewarded = applyAdReward(this.state!, this.options.versions, this.options.usage ?? 'RELEASE');
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : 'advertising reward failed';
-      this.freezePersistence('PROBE_FAILED');
-      return fail('INVARIANT_VIOLATION', detail);
+      if (result.result !== 'COMPLETED') {
+        const code = result.errorCode ?? (result.result === 'CANCELLED' ? 'AD_CANCELLED' : 'AD_UNAVAILABLE');
+        return await this.finishAdFailure(requestId, code);
+      }
+      const mapping = mapAdReceipt(
+        result, this.adAnchors, this.offlineEvidence(),
+        config.persistence.clockToleranceMs, receipt.highWaterMs,
+      );
+      if (!mapping.ok) return await this.finishAdFailure(requestId, mapping.reason);
+      if (mapping.logical < request.createdAt || mapping.logical > request.expiresAt) {
+        return await this.finishAdFailure(requestId, 'AD_EXPIRED');
+      }
+      const advanced = await this.advanceConfirmedTo(mapping.logical);
+      if (!advanced.ok) return advanced;
+      const completed = deepCopy(this.state!);
+      const completedRequest = completed.ads.request!;
+      if (completedRequest.id !== requestId) {
+        this.pendingAdReceipt = null;
+        return { ok: true, data: undefined };
+      }
+      completedRequest.status = 'COMPLETED';
+      completedRequest.completedAt = mapping.logical;
+      completed.stateRevision = natFromBigInt(natToBigInt(completed.stateRevision) + 1n);
+      const completedSaved = await this.commitCandidate(completed);
+      if (!completedSaved.ok) {
+        // Keep the trusted receipt for a same-process recovery retry.
+        return completedSaved;
+      }
+      let rewarded: GameState;
+      try {
+        rewarded = applyAdReward(this.state!, this.options.versions, this.options.usage ?? 'RELEASE');
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : 'advertising reward failed';
+        this.freezePersistence('PROBE_FAILED');
+        return fail('INVARIANT_VIOLATION', detail);
+      }
+      const rewardedSaved = await this.commitCandidate(rewarded);
+      if (!rewardedSaved.ok) return rewardedSaved;
+      this.clearAdWatchdog();
+      this.adSession = null;
+      this.pendingAdReceipt = null;
+      this.adCreatedMono.delete(requestId);
+      this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+      return { ok: true, data: undefined };
+    } finally {
+      this.adProcessing = false;
     }
-    const rewardedSaved = await this.commitCandidate(rewarded);
-    if (!rewardedSaved.ok) return rewardedSaved;
-    this.clearAdWatchdog();
-    this.adSession = null;
-    this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
-    return { ok: true, data: undefined };
   }
 
   private async adTimeoutAfterAdvance(): Promise<Result<void>> {
     const state = this.state;
     const request = state?.ads.request;
     if (!state || !request) return { ok: true, data: undefined };
+    if (state.offline !== undefined || !this.foreground) return { ok: true, data: undefined };
     if (request.status !== 'CREATED' && request.status !== 'SHOWING') return { ok: true, data: undefined };
     if (this.pendingAdReceipt !== null) return this.processPendingAdReceipt();
     if (state.cursorMs > request.expiresAt) return this.finishAdFailure(request.id, 'AD_EXPIRED');
@@ -1090,11 +1176,6 @@ export class GameApplication implements ApplicationApi {
   }
 
   private async concludeAdsOnRecovery(): Promise<Result<void>> {
-    const request = this.state?.ads.request;
-    if (!request) return { ok: true, data: undefined };
-    if (request.status !== 'CREATED' && request.status !== 'SHOWING' && request.status !== 'COMPLETED') {
-      return { ok: true, data: undefined };
-    }
     if (this.pendingAdReceipt !== null) {
       const processed = await this.adResultTask(this.pendingAdReceipt.requestId);
       if (!processed.ok) return processed;
@@ -1111,10 +1192,22 @@ export class GameApplication implements ApplicationApi {
       }
       const saved = await this.commitCandidate(rewarded);
       if (!saved.ok) return saved;
+      this.clearAdWatchdog();
+      this.adSession = null;
+      this.pendingAdReceipt = null;
+      this.adCreatedMono.delete(current.id);
       this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
       return { ok: true, data: undefined };
     }
     if (current.status === 'CREATED' || current.status === 'SHOWING') {
+      const session = this.adSession;
+      if (session !== null && session.requestId === current.id && !session.settled) {
+        // Same-process playback is still alive: do not close a valid request on SHOW.
+        if (this.state!.cursorMs > current.expiresAt) {
+          return this.finishAdFailure(current.id, 'AD_EXPIRED');
+        }
+        return { ok: true, data: undefined };
+      }
       return this.finishAdFailure(current.id, 'AD_ABANDONED');
     }
     return { ok: true, data: undefined };
@@ -1126,6 +1219,8 @@ export class GameApplication implements ApplicationApi {
     this.pendingAdReceipt = null;
     this.adOfflineStart = null;
     this.pendingHideSample = null;
+    this.adCreatedMono.clear();
+    this.adProcessing = false;
   }
 
   // --------------------------------------------------------------------- tick
@@ -1264,6 +1359,7 @@ export class GameApplication implements ApplicationApi {
       if (this.runStateValue === 'RUNNING') {
         if (this.state?.offline === undefined) {
           this.resetAnchors();
+          this.pendingHideSample = null;
           return { ok: true, data: undefined };
         }
       }
@@ -1334,6 +1430,7 @@ export class GameApplication implements ApplicationApi {
       const concluded = await this.concludeAdsOnRecovery();
       if (!concluded.ok) return concluded;
       this.adOfflineStart = null;
+      this.pendingHideSample = null;
       const upgraded = await this.upgradeSaveConfiguration(active.data);
       if (!upgraded.ok) return upgraded;
       this.runStateValue = 'RUNNING';
@@ -1391,6 +1488,7 @@ export class GameApplication implements ApplicationApi {
     const concluded = await this.concludeAdsOnRecovery();
     if (!concluded.ok) return concluded;
     this.adOfflineStart = null;
+    this.pendingHideSample = null;
     const upgraded = await this.upgradeSaveConfiguration(active.data);
     if (!upgraded.ok) return upgraded;
     this.runStateValue = this.foreground ? 'RUNNING' : 'BACKGROUND';
@@ -1417,8 +1515,7 @@ export class GameApplication implements ApplicationApi {
   }
 
   private async advanceOffline(mode: 'OFFLINE' | 'WORLD_ONLY', target: Ms, config: ConfigSnapshot): Promise<Result<void>> {
-    const pending = await this.processPendingAdReceipt();
-    if (!pending.ok) return pending;
+    // Background advertising evidence is concluded only after this BE-009 catch-up.
     // If an earlier checkpoint has already advanced world time beyond the fishing target,
     // the original fishing interval is complete and must never be replayed.
     while (this.state!.cursorMs < target) {
@@ -1437,7 +1534,7 @@ export class GameApplication implements ApplicationApi {
       if (!saved.ok) return saved;
       if (!this.foreground) break;
     }
-    return this.adTimeoutAfterAdvance();
+    return { ok: true, data: undefined };
   }
 
   // ------------------------------------------------------------- recoverSave

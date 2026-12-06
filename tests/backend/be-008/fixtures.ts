@@ -15,7 +15,7 @@ import {
   applyCommand, createProductionFishingEngine, initializeState,
 } from '../../../packages/game-core/src/engine/index.ts';
 import { natFromBigInt, natToBigInt } from '../../../packages/game-core/src/math/nat.ts';
-import type { AdBoundary, DeleteEvidencePort } from '../../../packages/game-application/src/index.ts';
+import type { AdBoundary, AdTimers, DeleteEvidencePort } from '../../../packages/game-application/src/index.ts';
 import { createGameApplication, type GameApplication } from '../../../packages/game-application/src/index.ts';
 import { baseRaw, gameState, unwrap, versionsFor } from '../be-007/fixtures.ts';
 import { release } from '../be-003/fixtures.ts';
@@ -491,6 +491,36 @@ export class FakeAdProvider implements AdBoundary {
   }
 }
 
+export class FakeTimers implements AdTimers {
+  private seq = 0;
+  private readonly tasks = new Map<number, { run: () => void; delayMs: number }>();
+
+  setTimeout(run: () => void, delayMs: number): unknown {
+    const id = ++this.seq;
+    this.tasks.set(id, { run, delayMs });
+    return id;
+  }
+
+  clearTimeout(handle: unknown): void {
+    if (typeof handle === 'number') this.tasks.delete(handle);
+  }
+
+  /** Runs queued tasks whose delay is <= maxDelayMs (sorted by delay). */
+  runDelay(maxDelayMs: number): void {
+    const due = [...this.tasks.entries()]
+      .filter(([, task]) => task.delayMs <= maxDelayMs)
+      .sort((a, b) => a[1].delayMs - b[1].delayMs);
+    for (const [id, task] of due) {
+      this.tasks.delete(id);
+      task.run();
+    }
+  }
+
+  pending(): number {
+    return this.tasks.size;
+  }
+}
+
 export interface AppHarness {
   readonly app: GameApplication;
   readonly cfg: ConfigSnapshot;
@@ -499,6 +529,7 @@ export interface AppHarness {
   readonly identity: FakeIdentity;
   readonly evidence: FakeEvidence;
   readonly versions: VersionResolver;
+  readonly timers: FakeTimers;
 }
 
 export function appHarness(cfg: ConfigSnapshot, options?: {
@@ -510,6 +541,7 @@ export function appHarness(cfg: ConfigSnapshot, options?: {
   const identity = new FakeIdentity();
   const versions = versionsFor(cfg);
   const evidence = new FakeEvidence(() => app.read.persistence());
+  const timers = new FakeTimers();
   const app: GameApplication = createGameApplication({
     versions,
     engine: createProductionFishingEngine(),
@@ -517,8 +549,9 @@ export function appHarness(cfg: ConfigSnapshot, options?: {
     clock,
     identity,
     storageDomain: 'test.domain',
+    timers,
     ...(options?.ad === undefined ? {} : { ad: options.ad }),
     ...(options?.withEvidence === false ? {} : { deleteEvidence: evidence }),
   });
-  return { app, cfg, save, clock, identity, evidence, versions };
+  return { app, cfg, save, clock, identity, evidence, versions, timers };
 }

@@ -543,6 +543,82 @@ export function validateSaveTransition(
     BigInt(after.stats.counts.goldIn) - BigInt(before.stats.counts.goldIn),
     BigInt(after.stats.counts.goldOut) - BigInt(before.stats.counts.goldOut),
     options.ledgerCapacity, reports);
+  checkAdAdjacentTransition(before, after);
+}
+
+/** BE-010 adjacent advertising transaction invariants (S-AD/T-AD). */
+function checkAdAdjacentTransition(before: GameState, after: GameState): void {
+  type Request = NonNullable<GameState['ads']['request']>;
+  const terminal = (request: Request): boolean =>
+    request.status === 'REWARDED' || request.status === 'FAILED' || request.status === 'CANCELLED';
+  const beforeAd = before.ads.request;
+  const afterAd = after.ads.request;
+  check(BigInt(after.ads.nextSeq) >= BigInt(before.ads.nextSeq), 'ads.nextSeq');
+  check(BigInt(after.ads.lastTerminalSeq) >= BigInt(before.ads.lastTerminalSeq), 'ads.lastTerminalSeq');
+  if (beforeAd === undefined && afterAd === undefined) return;
+  if (afterAd === undefined) throw new Error('ads.request disappeared');
+
+  if (beforeAd === undefined || beforeAd.id !== afterAd.id) {
+    if (beforeAd !== undefined) check(terminal(beforeAd), 'ads.activeReplacement');
+    check(afterAd.status === 'CREATED', 'ads.newRequest');
+    check(afterAd.seq === before.ads.nextSeq, 'ads.newRequest.seq');
+    check(BigInt(after.ads.nextSeq) === BigInt(before.ads.nextSeq) + 1n, 'ads.newRequest.nextSeq');
+    check(afterAd.id === `${after.saveEpoch}:ad:${afterAd.seq}`, 'ads.newRequest.id');
+    check(after.ads.lastTerminalSeq === before.ads.lastTerminalSeq, 'ads.newRequest.terminal');
+    return;
+  }
+
+  const lock = (request: Request) => canonicalStringify({
+    id: request.id, seq: request.seq, expiresAt: request.expiresAt, target: request.target,
+    createdAt: request.createdAt, quotaDay: request.quotaDay, quotaGroup: request.quotaGroup,
+    configVersion: request.configVersion,
+    reward: request.reward ?? null, durationMs: request.durationMs ?? null,
+  });
+  check(lock(beforeAd) === lock(afterAd), 'ads.lock');
+  const allowed: Record<string, readonly string[]> = {
+    CREATED: ['CREATED', 'SHOWING', 'COMPLETED', 'FAILED', 'CANCELLED'],
+    SHOWING: ['SHOWING', 'COMPLETED', 'FAILED', 'CANCELLED'],
+    COMPLETED: ['COMPLETED', 'REWARDED'],
+    REWARDED: ['REWARDED'],
+    FAILED: ['FAILED'],
+    CANCELLED: ['CANCELLED'],
+  };
+  check((allowed[beforeAd.status] ?? []).includes(afterAd.status), 'ads.status');
+  check(after.ads.nextSeq === before.ads.nextSeq, 'ads.nextSeq');
+
+  const beforeTerminal = terminal(beforeAd);
+  if (terminal(afterAd) && !beforeTerminal) {
+    check(BigInt(after.ads.lastTerminalSeq) === BigInt(before.ads.lastTerminalSeq) + 1n, 'ads.lastTerminalSeq');
+    check(after.ads.lastTerminalSeq === afterAd.seq, 'ads.lastTerminalSeq');
+  } else {
+    check(after.ads.lastTerminalSeq === before.ads.lastTerminalSeq, 'ads.lastTerminalSeq');
+  }
+
+  const quota = (state: GameState) => state.ads.usedByDay[afterAd.quotaDay]?.[afterAd.quotaGroup] ?? 0;
+  if (afterAd.status === 'REWARDED' && afterAd.target.kind !== 'GOLD') {
+    check(quota(after) === quota(before) + 1, 'ads.quota');
+  } else {
+    check(quota(after) === quota(before), 'ads.quota');
+  }
+
+  if (afterAd.target.kind === 'GOLD') {
+    const beforeReport = before.reports[afterAd.target.reportId];
+    const afterReport = after.reports[afterAd.target.reportId];
+    if (afterAd.status === 'REWARDED') {
+      check(beforeReport !== undefined && beforeReport.adClaimed === false, 'ads.goldClaim');
+      check(afterReport !== undefined && afterReport.adClaimed === true, 'ads.goldClaim');
+    } else {
+      check((beforeReport?.adClaimed ?? false) === (afterReport?.adClaimed ?? false), 'ads.goldClaim');
+    }
+  }
+
+  check(afterAd.status !== 'COMPLETED' || afterAd.completedAt !== undefined, 'ads.completedAt');
+  check(afterAd.status !== 'REWARDED' || afterAd.completedAt !== undefined, 'ads.completedAt');
+  check(afterAd.status !== 'FAILED' || afterAd.failureCode !== undefined, 'ads.failureCode');
+  if (afterAd.target.kind === 'BAIT' &&
+      (afterAd.status === 'CREATED' || afterAd.status === 'SHOWING' || afterAd.status === 'COMPLETED')) {
+    check(BigInt(afterAd.reward ?? '0') > 0n, 'ads.baitReservation');
+  }
 }
 
 /**

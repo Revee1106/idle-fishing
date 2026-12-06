@@ -393,6 +393,7 @@ test('R1-03C an available test capability keeps the real business eligibility as
   assert.equal(reset.reason, 'AD_UNAVAILABLE', 'no allocated points is a business gap');
   const command = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   assert.ok(command.ok, JSON.stringify(command));
+  h.timers.runDelay(0);
   assert.equal(command.data.adRequestId, ad.requestIds[0]);
   assert.equal(ad.targets.length, 1);
 });
@@ -478,6 +479,7 @@ test('R1-03F premium bait ads require legal unlock and normal obtainability', as
   assert.ok((await okHarness.app.initialize()).ok);
   const accepted = await dispatch(okHarness, { type: 'BEGIN_AD', target: { kind: 'BAIT', baitId: 'bait.consumable' } });
   assert.ok(accepted.ok, JSON.stringify(accepted));
+  okHarness.timers.runDelay(0);
   assert.deepEqual(ad.targets, [{ kind: 'BAIT', baitId: 'bait.consumable' }]);
 });
 

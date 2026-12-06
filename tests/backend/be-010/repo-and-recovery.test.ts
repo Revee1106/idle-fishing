@@ -17,23 +17,12 @@ import { openNodeStore } from '../be-009/node-store.ts';
 const config = commandConfig();
 const usage = 'AUTOMATED_TEST';
 
-function completedState(cfg = config): GameState {
-  const epoch = 'ad.epoch';
-  const state = initializeState(cfg, {
-    playerId: 'ad.player', saveEpoch: epoch, rootSeed: 89, at: cfg.world.anchorRealMs,
-  });
-  state.ads.nextSeq = '2';
-  // COMPLETED is still a non-terminal request: lastTerminalSeq advances only
-  // when the reward/failure terminal is committed.
-  state.ads.lastTerminalSeq = '0';
-  state.ads.request = {
-    id: `${epoch}:ad:1`, seq: '1', expiresAt: state.cursorMs + 60_000, target: { kind: 'SPEED' },
-    status: 'COMPLETED', createdAt: state.cursorMs, completedAt: state.cursorMs + 100,
-    quotaDay: state.ads.quotaDay, quotaGroup: 'SPEED', configVersion: cfg.version.configVersion,
-    durationMs: cfg.ads.speedDurationMs,
-  };
-  state.stateRevision = '1';
-  return state;
+function completedFrom(created: GameState): GameState {
+  const completed = JSON.parse(JSON.stringify(created)) as GameState;
+  completed.ads.request!.status = 'COMPLETED';
+  completed.ads.request!.completedAt = completed.cursorMs + 100;
+  completed.stateRevision = '2';
+  return completed;
 }
 
 function createdState(cfg = config): GameState {
@@ -93,21 +82,27 @@ test('BE-010 REPO: a forged REWARDED candidate is rejected; the exact transform 
   });
   const first = await repo.commit(initial, null);
   assert.equal(first.kind, 'COMMITTED', JSON.stringify(first));
-  const completed = completedState();
-  const second = await repo.commit(completed, '1');
+  const created = createdState();
+  const second = await repo.commit(created, '1');
   assert.equal(second.kind, 'COMMITTED', JSON.stringify(second));
+  const completed = completedFrom(created);
+  const third = await repo.commit(completed, '2');
+  assert.equal(third.kind, 'COMMITTED', JSON.stringify(third));
 
   const forged: GameState = JSON.parse(JSON.stringify(completed));
   forged.ads.request!.status = 'REWARDED';
   forged.ads.lastTerminalSeq = '1';
   forged.ads.speedUntil = completed.cursorMs + config.ads.speedDurationMs + 1;
-  forged.stateRevision = '2';
-  const rejected = await repo.commit(forged, '2');
+  const day = forged.ads.usedByDay[forged.ads.request!.quotaDay] ?? {};
+  day['SPEED'] = (day['SPEED'] ?? 0) + 1;
+  forged.ads.usedByDay[forged.ads.request!.quotaDay] = day;
+  forged.stateRevision = '3';
+  const rejected = await repo.commit(forged, '3');
   assert.equal(rejected.kind, 'FAILED');
   if (rejected.kind === 'FAILED') assert.match(rejected.detail, /advertising reward/i);
 
   const exact = applyAdReward(completed, versions, usage);
-  const accepted = await repo.commit(exact, '2');
+  const accepted = await repo.commit(exact, '3');
   assert.equal(accepted.kind, 'COMMITTED');
 });
 
@@ -133,8 +128,11 @@ test('BE-010 RECOVERY: a persisted COMPLETED request is rewarded once before com
   });
   const first = await repo.commit(initial, null);
   assert.equal(first.kind, 'COMMITTED', JSON.stringify(first));
-  const second = await repo.commit(completedState(), '1');
+  const created = createdState();
+  const second = await repo.commit(created, '1');
   assert.equal(second.kind, 'COMMITTED', JSON.stringify(second));
+  const third = await repo.commit(completedFrom(created), '2');
+  assert.equal(third.kind, 'COMMITTED', JSON.stringify(third));
 
   const storage2 = await openNodeStore(path);
   const ad = new FakeAdProvider();

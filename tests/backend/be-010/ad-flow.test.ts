@@ -28,6 +28,7 @@ async function ready(
 }
 
 function complete(h: AppHarness, ad: FakeAdProvider, id: string, offset = 100): void {
+  h.timers.runDelay(0);
   h.clock.advance(offset);
   ad.emit(id, {
     result: 'COMPLETED',
@@ -42,6 +43,8 @@ test('BE-010 CREATE: BEGIN_AD persists CREATED, starts playback once and blocks 
   const revision = meta(h).revision;
   const created = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   assert.ok(created.ok, JSON.stringify(created));
+  h.timers.runDelay(0);
+  assert.ok((await h.app.tick()).ok);
   const id = created.data.adRequestId!;
   assert.equal(id, ad.requestIds[0]);
   assert.equal(ad.targets.length, 1);
@@ -81,6 +84,7 @@ test('BE-010 TIME: a completion without trustworthy evidence fails as AD_TIME_UN
   const h = await ready(commandConfig(), ad);
   const created = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   assert.ok(created.ok);
+  h.timers.runDelay(0);
   ad.emit(created.data.adRequestId!, { result: 'COMPLETED' });
   assert.ok((await h.app.tick()).ok);
   assert.equal(h.app.read.adStatus()?.status, 'FAILED');
@@ -92,6 +96,7 @@ test('BE-010 TIMEOUT: the application arbiter fails at expiresAt+1 and releases 
   const h = await ready(adSupplyConfig(), ad);
   const created = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   assert.ok(created.ok);
+  h.timers.runDelay(0);
   const committed = h.save.committed!.state;
   const timeout = committed.ads.request!.expiresAt - committed.cursorMs;
   h.clock.advance(timeout + 1);
@@ -239,6 +244,7 @@ test('BE-010 FAILED: an explicit platform failure becomes a terminal failure', a
   const h = await ready(adSupplyConfig(), ad);
   const created = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'BAIT', baitId: 'bait.consumable' } });
   assert.ok(created.ok, JSON.stringify(created));
+  h.timers.runDelay(0);
   ad.emit(created.data.adRequestId!, { result: 'FAILED', errorCode: 'AD_UNAVAILABLE' });
   assert.ok((await h.app.tick()).ok);
   assert.equal(h.app.read.adStatus()?.status, 'FAILED');
@@ -250,6 +256,8 @@ test('BE-010 GATE: every player write command is rejected during the active wind
   const h = await ready(commandConfig(), ad);
   const created = await dispatch(h, { type: 'BEGIN_AD', target: { kind: 'SPEED' } });
   assert.ok(created.ok, JSON.stringify(created));
+  h.timers.runDelay(0);
+  assert.ok((await h.app.tick()).ok);
   const selection = h.app.read.fishing().selection;
   const policies = h.app.read.policies();
   const zero = { strength: '0', skill: '0', agility: '0', perception: '0', luck: '0' } as const;
@@ -277,4 +285,86 @@ test('BE-010 GATE: every player write command is rejected during the active wind
   ad.cancel(created.data.adRequestId!);
   assert.ok((await h.app.tick()).ok);
   assert.equal(h.app.read.adStatus()?.status, 'CANCELLED');
+});
+
+test('BE-010 QUOTA: a cross-day completion consumes the initiation day', () => {
+  const cfg = commandConfig();
+  const state = initializeState(cfg, {
+    playerId: 'ad.player', saveEpoch: 'ad.epoch', rootSeed: 89, at: cfg.world.anchorRealMs,
+  });
+  const initiationDay = state.ads.quotaDay;
+  state.cursorMs += 86_400_000;
+  state.ads.quotaDay = String(BigInt(initiationDay) + 1n);
+  state.ads.nextSeq = '2';
+  state.ads.request = {
+    id: 'ad.epoch:ad:1', seq: '1', expiresAt: state.cursorMs + 60_000, target: { kind: 'SPEED' },
+    status: 'COMPLETED', createdAt: state.cursorMs - 1_000, completedAt: state.cursorMs - 500,
+    quotaDay: initiationDay, quotaGroup: 'SPEED', configVersion: state.version.configVersion,
+    durationMs: cfg.ads.speedDurationMs,
+  };
+  const rewarded = applyAdReward(state, versionsFor(cfg), 'AUTOMATED_TEST');
+  assert.equal(rewarded.ads.usedByDay[initiationDay]?.['SPEED'], 1);
+  assert.equal(rewarded.ads.usedByDay[String(BigInt(initiationDay) + 1n)]?.['SPEED'], undefined);
+});
+
+test('BE-010 LEDGER: capacity 1 retains exactly one entry after an AD reward', () => {
+  const cfg = commandConfig(raw => { raw.inventory.maxLedgerEntries = 1; });
+  const state = initializeState(cfg, {
+    playerId: 'ad.player', saveEpoch: 'ad.epoch', rootSeed: 89, at: cfg.world.anchorRealMs,
+  });
+  const report = offlineReport(state);
+  state.reports[report.id] = report;
+  state.ads.nextSeq = '2';
+  state.ads.request = {
+    id: 'ad.epoch:ad:1', seq: '1', expiresAt: state.cursorMs + 60_000,
+    target: { kind: 'GOLD', reportId: report.id }, status: 'COMPLETED',
+    createdAt: state.cursorMs, completedAt: state.cursorMs + 100,
+    quotaDay: state.ads.quotaDay, quotaGroup: 'GOLD', configVersion: state.version.configVersion,
+    reward: report.adRewardGold,
+  };
+  const rewarded = applyAdReward(state, versionsFor(cfg), 'AUTOMATED_TEST');
+  assert.equal(rewarded.ledger.length, 1);
+  assert.equal(rewarded.ledger[0].reason, 'AD');
+  assert.equal(rewarded.ledger[0].delta, report.adRewardGold);
+});
+
+test('BE-010 CASCADE: a legal achievement gold reward follows the AD reward and can trim the AD ledger entry', () => {
+  const cfg = commandConfig(raw => {
+    raw.inventory.maxLedgerEntries = 1;
+    raw.achievements['ach.ad.trigger'] = {
+      id: 'ach.ad.trigger', nameKey: 'ach.ad.trigger', visibility: 'NORMAL',
+      condition: { type: 'ALL', children: [] }, rewardId: 'reward.ad.gold',
+    };
+    raw.rewards['reward.ad.gold'] = {
+      id: 'reward.ad.gold',
+      items: [
+        { type: 'GOLD', amount: '7' },
+        { type: 'XP', amount: '10' },
+        { type: 'BAIT', baitId: 'bait.consumable', count: '1' },
+      ],
+    };
+  });
+  const state = initializeState(cfg, {
+    playerId: 'ad.player', saveEpoch: 'ad.epoch', rootSeed: 89, at: cfg.world.anchorRealMs,
+  });
+  const report = offlineReport(state);
+  state.reports[report.id] = report;
+  state.ads.nextSeq = '2';
+  state.ads.request = {
+    id: 'ad.epoch:ad:1', seq: '1', expiresAt: state.cursorMs + 60_000,
+    target: { kind: 'GOLD', reportId: report.id }, status: 'COMPLETED',
+    createdAt: state.cursorMs, completedAt: state.cursorMs + 100,
+    quotaDay: state.ads.quotaDay, quotaGroup: 'GOLD', configVersion: state.version.configVersion,
+    reward: report.adRewardGold,
+  };
+  const before = BigInt(state.gold);
+  const beforeXp = BigInt(state.totalXp);
+  const beforeBait = BigInt(state.baitStock['bait.consumable'] ?? '0');
+  const rewarded = applyAdReward(state, versionsFor(cfg), 'AUTOMATED_TEST');
+  assert.ok(rewarded.achievements.includes('ach.ad.trigger'));
+  assert.ok(BigInt(rewarded.gold) >= before + 5n + 7n);
+  assert.ok(BigInt(rewarded.totalXp) >= beforeXp + 10n);
+  assert.ok(BigInt(rewarded.baitStock['bait.consumable'] ?? '0') >= beforeBait + 1n);
+  assert.equal(rewarded.ledger.length, 1);
+  assert.equal(rewarded.ledger[0].reason, 'ACHIEVEMENT');
 });

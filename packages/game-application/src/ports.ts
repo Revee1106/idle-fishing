@@ -21,6 +21,12 @@ import type {
  */
 export type AdBoundary = AdProvider;
 
+/** Internal timer port so tests can drive the watchdog and out-of-queue launch deterministically. */
+export interface AdTimers {
+  setTimeout(task: () => void, delayMs: number): unknown;
+  clearTimeout(handle: unknown): void;
+}
+
 /**
  * Delete-evidence boundary (IF-009 fills the real lock-scoped scan). The
  * application cannot observe the three slots itself; without this port
@@ -42,6 +48,7 @@ export interface GameApplicationOptions {
   /** Storage-domain identity for delete challenge bindings. */
   readonly storageDomain: Id;
   readonly ad?: AdBoundary;
+  readonly timers?: AdTimers;
   readonly deleteEvidence?: DeleteEvidencePort;
   readonly lifecycle?: LifecycleProvider;
   readonly recoveryOwner?: RecoveryOwner;

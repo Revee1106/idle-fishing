@@ -13,7 +13,7 @@
  */
 export { GameApplication, createGameApplication, createPersistentGameApplication } from './application.ts';
 export type { PersistentGameApplicationOptions } from './application.ts';
-export type { AdBoundary, DeleteEvidencePort, GameApplicationOptions } from './ports.ts';
+export type { AdBoundary, AdTimers, DeleteEvidencePort, GameApplicationOptions } from './ports.ts';
 export { fail, storageErrorFor } from './ports.ts';
 export { createReadApi } from './views.ts';
 export type { ReadAccess } from './views.ts';

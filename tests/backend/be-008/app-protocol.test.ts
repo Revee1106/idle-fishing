@@ -183,6 +183,7 @@ test('consecutive queued ticks merge and never merge across commands', async () 
   assert.equal(tickA, tickB, 'unstarted ticks share one queued task');
   const gateResult = await gateCommand;
   assert.ok(gateResult.ok, JSON.stringify(gateResult));
+  h.timers.runDelay(0);
   assert.ok((await tickA).ok);
   ad.cancel(gateResult.data.adRequestId!);
   assert.ok((await h.app.tick()).ok);
@@ -441,6 +442,7 @@ test('BEGIN_AD hands the validated target to the injected coordinator and return
     command: { type: 'BEGIN_AD', target: { kind: 'SPEED' } },
   });
   assert.ok(result.ok, JSON.stringify(result));
+  h.timers.runDelay(0);
   assert.ok(result.data.adRequestId);
   assert.equal(result.data.adRequestId, ad.requestIds[0]);
   assert.equal(result.data.changed, false);

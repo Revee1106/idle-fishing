@@ -55,7 +55,8 @@
     "verify:be008": "npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-008/tsconfig.source.json && npm run test:be008 && npm run typecheck:be008:consumers && npm run smoke:be008:dist",
     "test:be009": "node --test \"tests/backend/be-009/**/*.test.ts\"",
     "verify:be009": "npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-009/tsconfig.source.json && npm run test:be009 && tsc -p tests/backend/be-009/tsconfig.node-consumer.json && tsc -p tests/backend/be-009/tsconfig.cocos-consumer.json && node tests/backend/be-009/dist-consumer.mjs",
-    "verify": "npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test"
+    "verify": "npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test",
+    "verify:be010": "npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-010/tsconfig.source.json && node --test \"tests/backend/be-010/*.test.ts\" && node tests/backend/be-010/dist-consumer.mjs"
   },
   "devDependencies": {
     "@types/node": "24.19.2",

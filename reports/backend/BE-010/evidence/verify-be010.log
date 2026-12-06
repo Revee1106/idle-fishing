@@ -1,0 +1,29 @@
+✔ BE-010 CREATE: BEGIN_AD persists CREATED, starts playback once and blocks player writes (91.8175ms)
+✔ BE-010 SPEED: trustworthy completion rewards once and consumes the initiation-day quota (33.4809ms)
+✔ BE-010 TIME: a completion without trustworthy evidence fails as AD_TIME_UNVERIFIED (40.1675ms)
+✔ BE-010 TIMEOUT: the application arbiter fails at expiresAt+1 and releases the request (49.085ms)
+✔ BE-010 GOLD: the locked report value is paid once, an AD ledger entry is written and the report is claimed (35.3076ms)
+✔ BE-010 BAIT: the locked reservation is fulfilled atomically without exceeding the stock limit (20.3741ms)
+✔ BE-010 RESET: the reward returns allocated points without changing paid/free reset counters (12.0934ms)
+✔ BE-010 EXTENSION: the formal cap does not subtract the stored extension twice (AD-T04) (17.9267ms)
+✔ BE-010 DUPLICATE: a repeated platform notification cannot reward twice (18.0424ms)
+✔ BE-010 SPEED: an active speed keeps its multiplier and only appends duration (45.1926ms)
+✔ BE-010 FAILED: an explicit platform failure becomes a terminal failure (38.3959ms)
+✔ BE-010 GATE: every player write command is rejected during the active window (68.382ms)
+✔ Phase 0 TIME: a foreground receipt maps exactly through its anchor generation (17.6621ms)
+✔ Phase 0 TIME: a background receipt maps exactly through the offline interval (0.2443ms)
+✔ Phase 0 TIME: missing or inconsistent evidence never fabricates a logical time (0.241ms)
+✔ Phase 0 TIME: a receipt after expiresAt is mapped (never clamped) and rejected by the caller (1.1301ms)
+✔ Phase 0 TIME: an anchor rebuild keeps earlier evidence mappable through the old generation (2.0214ms)
+✔ BE-010 REPO: a forged REWARDED candidate is rejected; the exact transform is accepted (326.6363ms)
+✔ BE-010 RECOVERY: a persisted COMPLETED request is rewarded once before commands reopen (705.8752ms)
+✔ BE-010 TIMEOUT-REPO: a real ApplicationApi with the three-slot store fails at expiresAt+1 (445.7188ms)
+✔ BE-010 COLD: a persisted CREATED request is legally terminated without replay (422.3548ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3824.5668
