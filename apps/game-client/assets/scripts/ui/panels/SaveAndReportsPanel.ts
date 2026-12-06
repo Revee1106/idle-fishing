@@ -78,7 +78,7 @@ export class SaveAndReportsPanel implements GamePanel {
     );
     this.node.addChild(col);
 
-    const persistCard = createTextCard('PersistenceCard', 676, 290, '存档状态、受控恢复与删除（BE-009 正式三槽待接入）', ctx.assets);
+    const persistCard = createTextCard('PersistenceCard', 676, 290, '存档状态、受控恢复与删除（BE-009 正式三槽协议）', ctx.assets);
     this.persistenceBody = persistCard.bodyLabel;
     col.addChild(persistCard.card);
 
@@ -268,7 +268,11 @@ export class SaveAndReportsPanel implements GamePanel {
       if (s.activeReconfirmationPrompt) {
         lines.push('⚠ 检测到并发状态漂移（CONCURRENT_RECOVERY_STATE_CHANGED），请重新核验最新预览后再确认。');
       }
-      lines.push('注：冻结态下的合法删除受 BE-008 限制（H02），待 BE-009 接入后复验。');
+      lines.push('提示：当前处于冻结态；如确认放弃恢复，可发起受控删除（由后端锁内权威证据核验是否允许）。');
+    }
+
+    if (s.lastError?.code === 'CONFIRM_REQUIRED') {
+      lines.push('⚠ 删除确认凭证已过期、已消费或时钟异常，请重新点击“删除当前存档”获取新凭证。');
     }
 
     if (s.lastRecovery) {
@@ -284,9 +288,9 @@ export class SaveAndReportsPanel implements GamePanel {
       );
     }
     if (s.bindingMode === 'EXPLICIT_DEV_REAL_ENGINE') {
-      lines.push('开发隔离提示：当前使用内存 SaveRepository 验证交互，不代表 BE-009 真机三槽持久化与离线补算已验收。');
+      lines.push('开发隔离提示：当前为显式开发隔离环境，不代表微信真机运行态或正式发行内容已验收。');
     } else if (s.bindingMode === 'PRODUCTION_UNBOUND') {
-      lines.push('正式模式阻断：正式内容包（ISS-005）与真实三槽存档（BE-009）尚未装配，已安全阻断且不回退测试夹具。');
+      lines.push('正式模式阻断：正式内容包（ISS-005）或必要平台能力尚未就绪，已安全阻断且不回退测试夹具。');
     }
 
     this.persistenceBody.string = lines.join('\n');
@@ -304,11 +308,11 @@ export class SaveAndReportsPanel implements GamePanel {
     }
     if (repRes.ok === false) {
       this.reportNextCursor = undefined;
-      this.reportsBody.string = `离线报告暂不可用（${formatErrorCode(repRes.error.code)}）\n注：真实离线补算由 BE-009 承接。`;
+      this.reportsBody.string = `离线报告暂不可用（${formatErrorCode(repRes.error.code)}）`;
     } else {
       this.reportNextCursor = repRes.data.nextCursor;
       if (repRes.data.items.length === 0) {
-        this.reportsBody.string = '当前暂无已完成离线报告。\n说明：真实离线补算由 BE-009 承接，前端绝不自行推算或补造离线报告。';
+        this.reportsBody.string = '当前暂无已完成离线报告。\n说明：离线报告仅在后端持久化确认后由 ReadApi 只读展示，绝不二次发奖。';
       } else {
         const repLines: string[] = [`已完成离线报告总数：${repRes.data.total}（查看/关闭不修改基础资产）`, ''];
         for (const r of repRes.data.items) {

@@ -99,7 +99,7 @@ export const PAUSE_REASON_TEXT: Readonly<Record<PauseReason, string>> = {
 export const RUN_STATE_TEXT: Readonly<Record<RunState, string>> = {
   INITIALIZING: '初始化中',
   MIGRATING: '版本迁移中',
-  OFFLINE_SETTLING: '离线结算门禁（待 BE-009 正式补算）',
+  OFFLINE_SETTLING: '离线结算中',
   RUNNING: '正常运行',
   BACKGROUND: '后台挂起',
   RECOVERING: '恢复核验中',

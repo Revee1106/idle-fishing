@@ -1,0 +1,468 @@
+{
+  "schema": "fe003-chrome-persistence-v1",
+  "executedAtUtc": "2026-12-06T15:12:05.858Z",
+  "status": "PASS",
+  "checks": {
+    "formal_capable_host_only_iss005": {
+      "status": "PASS",
+      "detail": {
+        "entry": "FormalGameBootEntry",
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "blockedReasons": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+        ],
+        "dbNames": [],
+        "hasDevHarness": false
+      }
+    },
+    "formal_rejects_missing_locks": {
+      "status": "PASS",
+      "detail": {
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "blockedReasons": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)",
+          "SAVE_DOMAIN_LOCK_UNAVAILABLE (reliable exclusive SaveDomainLock not available)"
+        ]
+      }
+    },
+    "formal_rejects_missing_indexeddb": {
+      "status": "PASS",
+      "detail": {
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "blockedReasons": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)",
+          "REAL_PERSISTENCE_UNAVAILABLE (BE-009 FilePort not available)"
+        ]
+      }
+    },
+    "formal_rejects_missing_crypto": {
+      "status": "PASS",
+      "detail": {
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "blockedReasons": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)",
+          "IDENTITY_PROVIDER_MISSING"
+        ]
+      }
+    },
+    "P01_first_boot_real_idb": {
+      "status": "PASS",
+      "detail": {
+        "runState": "RUNNING",
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "e57f2da1-5af6-4aa8-88c9-6fbe66229fda"
+          },
+          "revision": "1"
+        },
+        "gold": "300",
+        "rev": "0",
+        "nextSeq": "1",
+        "fileKeys": [
+          "save_generation.json",
+          "save_history_meta.json",
+          "save_slot_0.json"
+        ]
+      }
+    },
+    "P02_reopen_preserves_identity": {
+      "status": "PASS",
+      "detail": {
+        "runState": "RUNNING",
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "e57f2da1-5af6-4aa8-88c9-6fbe66229fda"
+          },
+          "revision": "6"
+        },
+        "gold": "300",
+        "rev": "5"
+      }
+    },
+    "P03_mouse_buy_and_reload_persisted": {
+      "status": "PASS",
+      "detail": {
+        "gold": "290",
+        "bait": "1",
+        "rev": "12",
+        "nextSeq": "2",
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "e57f2da1-5af6-4aa8-88c9-6fbe66229fda"
+          },
+          "revision": "12"
+        }
+      }
+    },
+    "P04_fishing_catch_and_reload_persisted": {
+      "status": "PASS",
+      "detail": {
+        "fishingPreReload": {
+          "successes": "1",
+          "gold": "350",
+          "rev": "6",
+          "fishCount": 1,
+          "pendingCount": 0,
+          "off": 2500
+        },
+        "fishingPostReload": {
+          "runState": "RUNNING",
+          "successes": "1",
+          "gold": "350",
+          "rev": "11",
+          "fishCount": 1,
+          "pendingCount": 0
+        }
+      }
+    },
+    "P05_P14_offline_settlement_duplicate_lifecycle_and_reload": {
+      "status": "PASS",
+      "detail": {
+        "p05": {
+          "reportsBefore": 1,
+          "h1Ok": true,
+          "h2Code": "NO_CHANGE",
+          "s1Ok": true,
+          "s2Ok": true,
+          "runState": "RUNNING",
+          "reportsCount": 2,
+          "goldBeforeRead": "400"
+        },
+        "p05AfterReload": {
+          "runState": "RUNNING",
+          "reportsCount": 3,
+          "gold": "400",
+          "reportId": "c47b65d5-5e57-4c35-9045-779c102212ad:report:5"
+        }
+      }
+    },
+    "P06_commit_write_failure_and_recover": {
+      "status": "PASS",
+      "detail": {
+        "buyOk": false,
+        "buyCode": "SAVE_UNCERTAIN",
+        "frozenStatus": "FROZEN",
+        "goldDuringFreeze": "290",
+        "goldBefore": "290",
+        "recOutcome": "RECOVERED_VALID",
+        "afterStatus": "READY"
+      }
+    },
+    "P07_P08_P09_uncertain_recover_retry_idb": {
+      "status": "PASS",
+      "detail": {
+        "buyACode": "SAVE_UNCERTAIN",
+        "recA": "RECOVERED_VALID",
+        "retryAOk": true,
+        "replayAOk": true,
+        "goldAfterA": "280",
+        "expectedGoldA": "280",
+        "baitAfterA": "2",
+        "expectedBaitA": "2",
+        "revBefore": "22",
+        "revAfterA": "29",
+        "seqAfterA": "3",
+        "expectedSeqA": "3",
+        "replayRevMatches": true,
+        "replayGoldMatches": true,
+        "buyBCode": "SAVE_UNCERTAIN",
+        "recB": "RECOVERED_VALID",
+        "retryBCode": "STALE_REVISION",
+        "freshAfterBOk": true,
+        "goldAfterB": "270",
+        "expectedGoldB": "270",
+        "baitAfterB": "3",
+        "expectedBaitB": "3",
+        "seqAfterB": "4",
+        "expectedSeqB": "4"
+      }
+    },
+    "P12_same_domain_multi_instance_serialized": {
+      "status": "PASS",
+      "detail": {
+        "secInitOk": true,
+        "buySecOk": true,
+        "buyPrimaryOk": false,
+        "buyPrimaryCode": "SAVE_UNCERTAIN",
+        "hasTxAfter": false
+      }
+    },
+    "P16_clock_error_preserves_preview_and_frozen_delete_enabled": {
+      "status": "PASS",
+      "detail": {
+        "frozenBefore": "FROZEN",
+        "hasPreviewBefore": true,
+        "failedOutcome": "FAILED",
+        "failedReason": "CLOCK_ERROR",
+        "previewPreserved": true,
+        "canRequestDeleteInFrozen": true
+      }
+    },
+    "P11_corrupt_recover_frozen_delete_and_start_new_game": {
+      "status": "PASS",
+      "detail": {
+        "stayedDeleted": true,
+        "runState": "RUNNING",
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "3",
+            "epoch": "cdbf4fa0-9a2a-44de-8095-58652ab97c95"
+          },
+          "revision": "1"
+        },
+        "gold": "300"
+      }
+    },
+    "P15_destroy_honors_boundary": {
+      "status": "PASS",
+      "detail": {
+        "cmdOk": false,
+        "cmdCode": "NOT_RUNNING",
+        "recOutcome": "CANCELLED_DESTROYED",
+        "snap": {
+          "destroyed": true
+        }
+      }
+    },
+    "P17_s0_legacy_save_untouched": {
+      "status": "PASS",
+      "detail": {
+        "p17S0Intact": "{\"legacy\":\"s0-sentinel\"}"
+      }
+    },
+    "P10_idb_unavailable_never_empty": {
+      "status": "PASS",
+      "detail": {
+        "initOk": true,
+        "initState": "ERROR",
+        "runState": "ERROR",
+        "persistence": {
+          "status": "FROZEN",
+          "reason": "IO_UNAVAILABLE",
+          "confirmedFloor": null
+        }
+      }
+    },
+    "P13_2_dual_tab_empty_domain_init_race": {
+      "status": "PASS",
+      "detail": {
+        "initA": {
+          "ok": true,
+          "data": {
+            "state": "RUNNING",
+            "revision": "0",
+            "reportIds": []
+          }
+        },
+        "initB": {
+          "ok": false,
+          "error": {
+            "code": "SAVE_UNCERTAIN",
+            "retryable": false,
+            "detail": "storage already has an active generation"
+          }
+        },
+        "stA0": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "2b95650f-092a-4fa0-a7fd-02b5832c454f"
+          },
+          "revision": "1"
+        },
+        "stB0": {
+          "status": "FROZEN",
+          "reason": "SAVE_UNCERTAIN",
+          "confirmedFloor": null
+        },
+        "stC": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "2b95650f-092a-4fa0-a7fd-02b5832c454f"
+          },
+          "revision": "6"
+        }
+      }
+    },
+    "P13_1_dual_tab_concurrent_writes": {
+      "status": "PASS",
+      "detail": {
+        "stA0": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "9a027854-faa0-421d-9ef1-5c8b8d560c91"
+          },
+          "revision": "1"
+        },
+        "stB0": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "9a027854-faa0-421d-9ef1-5c8b8d560c91"
+          },
+          "revision": "6"
+        },
+        "buyA": {
+          "ok": false,
+          "error": {
+            "code": "SAVE_UNCERTAIN",
+            "retryable": false,
+            "detail": "SAVE_CONFLICT"
+          }
+        },
+        "buyB": {
+          "ok": true,
+          "data": {
+            "changed": true,
+            "goldDelta": "-10",
+            "fishIds": [],
+            "objectIds": [
+              "bait.consumable"
+            ],
+            "notices": [],
+            "revision": "7"
+          }
+        },
+        "stA1": {
+          "gold": "300",
+          "pers": {
+            "status": "FROZEN",
+            "reason": "SAVE_UNCERTAIN",
+            "confirmedFloor": "1"
+          }
+        },
+        "stB1": {
+          "gold": "290",
+          "pers": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "9a027854-faa0-421d-9ef1-5c8b8d560c91"
+            },
+            "revision": "7"
+          }
+        }
+      }
+    },
+    "P13_3_dual_tab_normal_lock_release": {
+      "status": "PASS",
+      "detail": {
+        "buyB": {
+          "ok": true,
+          "data": {
+            "changed": true,
+            "goldDelta": "-10",
+            "fishIds": [],
+            "objectIds": [
+              "bait.consumable"
+            ],
+            "notices": [],
+            "revision": "7"
+          }
+        },
+        "holdDone": true,
+        "elapsed": 1389
+      }
+    },
+    "P13_4_5_abnormal_close_lock_takeover_and_tx_recovery": {
+      "status": "PASS",
+      "detail": {
+        "tabBInit": {
+          "ok": true,
+          "data": {
+            "state": "ERROR",
+            "revision": "0",
+            "reportIds": []
+          }
+        },
+        "tabBFreeze": {
+          "status": "FROZEN",
+          "reason": "PENDING_RECOVERY_REQUIRED",
+          "confirmedFloor": "2",
+          "backupRevision": "2"
+        },
+        "tabBRec": "RECOVERED_VALID",
+        "goldAfter": "290"
+      }
+    },
+    "P13_6_old_generation_tab_cannot_overwrite_new": {
+      "status": "PASS",
+      "detail": {
+        "aPersBefore": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "3c2ad7e6-13eb-4cb1-80ab-c5e73a7403b2"
+          },
+          "revision": "1"
+        },
+        "bNewGen": {
+          "epoch": "30c91d8d-60ba-4c46-ad4b-7442008b6806",
+          "generation": "3",
+          "gold": "290"
+        },
+        "staleWrite": {
+          "ok": false,
+          "error": {
+            "code": "SAVE_UNCERTAIN",
+            "retryable": false,
+            "detail": "SAVE_CONFLICT"
+          }
+        },
+        "bVerify": {
+          "epoch": "30c91d8d-60ba-4c46-ad4b-7442008b6806",
+          "generation": "3",
+          "gold": "290"
+        }
+      }
+    },
+    "P13_7_distinct_domains_non_blocking": {
+      "status": "PASS",
+      "detail": {
+        "buyY": {
+          "ok": true,
+          "data": {
+            "changed": true,
+            "goldDelta": "-10",
+            "fishIds": [],
+            "objectIds": [
+              "bait.consumable"
+            ],
+            "notices": [],
+            "revision": "2"
+          }
+        },
+        "elapsed": 687
+      }
+    },
+    "P13_8_missing_web_locks_fail_closed": {
+      "status": "PASS",
+      "detail": {
+        "lockAvailable": false,
+        "persistence": {
+          "status": "FROZEN",
+          "reason": "LOCK_UNAVAILABLE",
+          "confirmedFloor": null
+        },
+        "fileCount": 0
+      }
+    },
+    "zero_console_or_page_errors": {
+      "status": "PASS",
+      "detail": {
+        "errorCount": 0,
+        "primaryErrors": []
+      }
+    }
+  },
+  "failures": []
+}

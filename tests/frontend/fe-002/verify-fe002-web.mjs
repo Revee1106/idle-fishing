@@ -22,7 +22,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
 const prodBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile');
 const devBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile-fe002-dev');
-const evidenceDir = path.join(repoRoot, 'reports/frontend/FE-002/evidence');
+const evidenceDir = process.env.FE002_WEB_EVIDENCE_DIR
+  ? path.resolve(repoRoot, process.env.FE002_WEB_EVIDENCE_DIR)
+  : path.join(repoRoot, 'reports/frontend/FE-002/evidence');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -266,7 +268,8 @@ try {
       prodStatus.bindingMode === 'PRODUCTION_UNBOUND' &&
       prodStatus.snapshot.bound === false &&
       prodStatus.snapshot.canDispatchBusinessCommands === false &&
-      prodStatus.blockedReasons.length >= 2 &&
+      prodStatus.blockedReasons.length >= 1 &&
+      prodStatus.blockedReasons.some((r) => r.includes('FORMAL_CONTENT_CONFIG_MISSING')) &&
       prodStatus.hasDevHarness === false &&
       prodStatus.hasSpikeHarness === false,
     JSON.stringify({ bindingMode: prodStatus.bindingMode, blockedReasons: prodStatus.blockedReasons })

@@ -285,7 +285,7 @@ syncBuiltinESMExports();
       }
       if (sync !== 'absent') {
         fs.writeFileSync(
-          path.join(client, 'scripts/sync-be008-runtime.mjs'),
+          path.join(client, 'scripts/sync-be009-runtime.mjs'),
           sync === 'failure' ? 'console.error("controlled sync failure"); process.exit(7);\n' : 'process.exit(0);\n',
           'utf8'
         );

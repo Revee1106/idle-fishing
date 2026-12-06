@@ -242,8 +242,8 @@ test('NEW-06-03: Pre-build staging failure cleans up .build-staging/<target> and
       path.join(repoRoot, 'apps/game-client/scripts/build-cocos.mjs'),
       path.join(tmpClient, 'scripts/build-cocos.mjs')
     );
-    // Provide a stub sync-be008-runtime.mjs that exits 0 without populating all allowlisted assets
-    fs.writeFileSync(path.join(tmpClient, 'scripts/sync-be008-runtime.mjs'), 'process.exit(0);\n', 'utf8');
+    // Provide a stub sync-be009-runtime.mjs that exits 0 without populating all allowlisted assets
+    fs.writeFileSync(path.join(tmpClient, 'scripts/sync-be009-runtime.mjs'), 'process.exit(0);\n', 'utf8');
 
     const res = spawnSync(process.execPath, [path.join(tmpClient, 'scripts/build-cocos.mjs'), 'web-mobile'], {
       cwd: tmpClient,

@@ -141,3 +141,42 @@ export function detectRuntimeEnv(): RuntimeEnvKind {
   }
   return 'NODE';
 }
+
+export class PlatformFileIoError extends Error {
+  readonly code: string;
+  readonly targetPath: string;
+
+  constructor(code: string, targetPath: string, message: string) {
+    super(`[${code}] ${targetPath}: ${message}`);
+    this.name = 'PlatformFileIoError';
+    this.code = code;
+    this.targetPath = targetPath;
+  }
+}
+
+const SAFE_STORAGE_SEGMENT = /^[A-Za-z0-9._-]+$/;
+
+/**
+ * Validates and normalizes a relative path within a single controlled storage domain.
+ * Rejects empty segments, '.', '..', leading slashes, and unsafe characters.
+ */
+export function sanitizeRelativeStoragePath(relPath: string): string {
+  const trimmed = relPath.trim();
+  if (!trimmed || trimmed.includes('..') || trimmed.startsWith('/') || trimmed.startsWith('\\')) {
+    throw new PlatformFileIoError('INVALID_PATH', relPath, 'Path must stay relative inside storage domain');
+  }
+  const parts = trimmed.split('/').filter(Boolean);
+  if (parts.length === 0 || parts.some((p) => p === '.' || !SAFE_STORAGE_SEGMENT.test(p))) {
+    throw new PlatformFileIoError('INVALID_PATH', relPath, 'Path contains disallowed segment');
+  }
+  return parts.join('/');
+}
+
+/**
+ * Validates a directory parameter for FilePort.list(): '' and '.' denote the domain root.
+ */
+export function sanitizeRelativeListDir(dir: string): string {
+  const trimmed = dir.trim();
+  if (trimmed === '' || trimmed === '.') return '';
+  return sanitizeRelativeStoragePath(trimmed);
+}

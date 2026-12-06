@@ -1,13 +1,13 @@
 /**
- * FE-001 / FE-002 Production Shell Entry Point.
+ * FE-001 / FE-002 / FE-003 Production Shell Entry Point.
  *
  * STRICT ISOLATION GUARANTEES:
- * - ZERO imports from `testing/` (never imports MockApplicationApi, DevMemorySaveRepository,
- *   DevFakeAdCoordinator, or DevConfigFixture).
+ * - ZERO imports from `testing/` (never imports DevConfigFixture, DevRuntimePorts,
+ *   Fe002DevBootEntry, or Fe003DevBootEntry).
  * - When real backend ApplicationApi is not yet provided, stays explicitly in PRODUCTION_UNBOUND
  *   fail-closed state and NEVER silently falls back to a mock or dev fixture.
  */
-import type { ApplicationApi } from '@idle-fishing/contracts';
+import type { ApplicationApi, Id } from '@idle-fishing/contracts';
 import { FormalAppController } from './FormalAppController';
 import { ShellRouter } from './ShellNavigation';
 
@@ -20,10 +20,14 @@ export interface ProductionShellBundle {
 
 export function createProductionAppShell(
   realApp: ApplicationApi | null,
-  blockedReasons: readonly string[] = []
+  blockedReasons: readonly string[] = [],
+  storageDomain?: Id | null
 ): ProductionShellBundle {
   const bindingMode = realApp ? 'PRODUCTION_REAL' : 'PRODUCTION_UNBOUND';
-  const controller = new FormalAppController(realApp, { bindingMode });
+  const controller = new FormalAppController(realApp, {
+    bindingMode,
+    ...(storageDomain ? { storageDomain } : {}),
+  });
   const router = new ShellRouter();
   return {
     controller,

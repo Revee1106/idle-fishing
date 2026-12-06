@@ -48,6 +48,7 @@ import type {
   PublicFishing,
   PublicRecordEntry,
   ReadApi,
+  RecoveryFailureReason,
   RecoveryResult,
   RegionView,
   Result,
@@ -117,7 +118,7 @@ export interface LastCommandFeedback {
 export interface LastRecoveryFeedback {
   readonly mode: 'STANDARD' | 'CONFIRM_CORRUPT_MARKER';
   readonly outcome: RecoveryResult['outcome'];
-  readonly reason?: SaveFailure;
+  readonly reason?: RecoveryFailureReason;
   readonly requiresReconfirmation: boolean;
 }
 
@@ -2111,7 +2112,11 @@ export class FormalAppController {
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_UNAVAILABLE', retryable: false } };
     }
     try {
-      return await this.app.onShow();
+      const res = await this.app.onShow();
+      if (!this.destroyed) {
+        this.syncFromReadApi(res.ok === true ? { lastError: null } : { lastError: res.error });
+      }
+      return res;
     } catch (err) {
       return {
         ok: false,
@@ -2470,12 +2475,14 @@ export class FormalAppController {
     const canRecoverStandard =
       !this.destroyed && !anyInFlight && isStandardRecoveryEligible(persistence);
     const canRequestDelete =
-      !this.destroyed && !anyInFlight && runState === 'RUNNING' && persistence.status === 'READY';
+      !this.destroyed &&
+      !anyInFlight &&
+      ((runState === 'RUNNING' && persistence.status === 'READY') || persistence.status === 'FROZEN');
 
     const nextDeleteChallenge =
       overrides.activeDeleteChallenge !== undefined
         ? overrides.activeDeleteChallenge
-        : runState === 'RUNNING' && persistence.status === 'READY'
+        : (runState === 'RUNNING' && persistence.status === 'READY') || persistence.status === 'FROZEN'
           ? this.state.activeDeleteChallenge
           : null;
 

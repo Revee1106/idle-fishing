@@ -267,7 +267,7 @@ test('R4-02-01: Missing config for valid formal target invalidates stale output 
         const src = path.join(repoRoot, 'apps/game-client', item);
         if (fs.existsSync(src)) fs.cpSync(src, path.join(client, item), { recursive: true });
       }
-      fs.writeFileSync(path.join(client, 'scripts/sync-be008-runtime.mjs'), 'process.exit(0);\n', 'utf8');
+      fs.writeFileSync(path.join(client, 'scripts/sync-be009-runtime.mjs'), 'process.exit(0);\n', 'utf8');
       const dstAudit = path.join(root, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
       fs.mkdirSync(path.dirname(dstAudit), { recursive: true });
       fs.copyFileSync(realAudit, dstAudit);

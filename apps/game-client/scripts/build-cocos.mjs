@@ -1,11 +1,11 @@
 /**
  * Reproducible Cocos Creator 3.8.8 CLI build runner with build-time project staging isolation.
- * Usage: node scripts/build-cocos.mjs <web-mobile|web-mobile-fe002-dev|web-mobile-fe001-dev|web-mobile-s0|wechatgame>
+ * Usage: node scripts/build-cocos.mjs <web-mobile|web-mobile-fe003-dev|web-mobile-fe002-dev|web-mobile-fe001-dev|web-mobile-s0|wechatgame>
  *
- * Isolation guarantee (FE-002-R1-01):
+ * Isolation guarantee (FE-002-R1-01 / FE-003-D):
  * - Every target builds inside a clean, freshly staged Cocos project directory under
  *   `.build-staging/<target>/` populated ONLY with that target's explicit asset allowlist.
- * - Formal targets (`web-mobile`, `wechatgame`) physically exclude ALL FE-002 dev/test/mock,
+ * - Formal targets (`web-mobile`, `wechatgame`) physically exclude ALL dev/test/mock,
  *   fault-injection, virtual-clock, and S0 spike scripts/scenes from `assets/` BEFORE Cocos compiles.
  * - Sequential builds never share `library/`, `temp/`, or `assets/` caches across targets.
  * - Post-build validation runs both structural checks and full-bundle isolation auditing.
@@ -25,6 +25,10 @@ const CONFIG_MAP = {
   'web-mobile': {
     configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile.json'),
     outName: 'web-mobile',
+  },
+  'web-mobile-fe003-dev': {
+    configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_fe003_dev.json'),
+    outName: 'web-mobile-fe003-dev',
   },
   'web-mobile-fe002-dev': {
     configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile_fe002_dev.json'),
@@ -46,7 +50,7 @@ const CONFIG_MAP = {
 
 if (!CONFIG_MAP[target]) {
   console.error(
-    `Unsupported target "${target}". Expected: web-mobile | web-mobile-fe002-dev | web-mobile-fe001-dev | web-mobile-s0 | wechatgame`
+    `Unsupported target "${target}". Expected: web-mobile | web-mobile-fe003-dev | web-mobile-fe002-dev | web-mobile-fe001-dev | web-mobile-s0 | wechatgame`
   );
   process.exit(2);
 }
@@ -70,6 +74,12 @@ const FORMAL_CORE_ASSETS = [
   'scripts/platform/PlatformTypes.ts.meta',
   'scripts/platform/RuntimeClockProvider.ts',
   'scripts/platform/RuntimeClockProvider.ts.meta',
+  'scripts/platform/RuntimeIdentityProvider.ts',
+  'scripts/platform/RuntimeIdentityProvider.ts.meta',
+  'scripts/platform/WebIndexedDbFilePort.ts',
+  'scripts/platform/WebIndexedDbFilePort.ts.meta',
+  'scripts/platform/WeChatFsFilePort.ts',
+  'scripts/platform/WeChatFsFilePort.ts.meta',
   'scripts/platform/WeChatLifecycleProvider.ts',
   'scripts/platform/WeChatLifecycleProvider.ts.meta',
   'scripts/runtime-dist.meta',
@@ -94,6 +104,49 @@ const TARGET_ASSET_ALLOWLISTS = {
     'subpackages.meta',
     'subpackages/spike-pack.meta',
     'subpackages/spike-pack',
+  ],
+  'web-mobile-fe003-dev': [
+    'resources.meta',
+    'resources/textures.meta',
+    'resources/textures/white_pixel.png',
+    'resources/textures/white_pixel.png.meta',
+    'scenes.meta',
+    'scenes/Fe003Dev.scene',
+    'scenes/Fe003Dev.scene.meta',
+    'scripts.meta',
+    'scripts/app.meta',
+    'scripts/app',
+    'scripts/platform.meta',
+    'scripts/platform/PlatformTypes.ts',
+    'scripts/platform/PlatformTypes.ts.meta',
+    'scripts/platform/RuntimeClockProvider.ts',
+    'scripts/platform/RuntimeClockProvider.ts.meta',
+    'scripts/platform/RuntimeIdentityProvider.ts',
+    'scripts/platform/RuntimeIdentityProvider.ts.meta',
+    'scripts/platform/WebIndexedDbFilePort.ts',
+    'scripts/platform/WebIndexedDbFilePort.ts.meta',
+    'scripts/platform/WeChatFsFilePort.ts',
+    'scripts/platform/WeChatFsFilePort.ts.meta',
+    'scripts/platform/WeChatLifecycleProvider.ts',
+    'scripts/platform/WeChatLifecycleProvider.ts.meta',
+    'scripts/runtime-dist.meta',
+    'scripts/runtime-dist',
+    'scripts/testing.meta',
+    'scripts/testing/DevConfigFixture.ts',
+    'scripts/testing/DevConfigFixture.ts.meta',
+    'scripts/testing/Fe003DevBootEntry.ts',
+    'scripts/testing/Fe003DevBootEntry.ts.meta',
+    'scripts/ui.meta',
+    'scripts/ui/CodeFirstFactory.ts',
+    'scripts/ui/CodeFirstFactory.ts.meta',
+    'scripts/ui/ConfirmDialog.ts',
+    'scripts/ui/ConfirmDialog.ts.meta',
+    'scripts/ui/GameTheme.ts',
+    'scripts/ui/GameTheme.ts.meta',
+    'scripts/ui/MainGameShellView.ts',
+    'scripts/ui/MainGameShellView.ts.meta',
+    'scripts/ui/panels.meta',
+    'scripts/ui/panels',
   ],
   'web-mobile-fe002-dev': [
     'resources.meta',
@@ -212,6 +265,7 @@ const FORBIDDEN_STAGED_FORMAL_PATTERNS = [
   /DevConfigFixture/i,
   /DevRuntimePorts/i,
   /Fe002DevBootEntry/i,
+  /Fe003DevBootEntry/i,
   /MockApplicationApi/i,
   /\/BootEntry\.ts(?:\.meta)?$/i,
   /FaultInjectingFilePort/i,
@@ -228,6 +282,7 @@ const FORBIDDEN_STAGED_FORMAL_PATTERNS = [
   /ResponsiveCanvas/i,
   /SharedCoreBridge/i,
   /Fe002Dev\.scene/i,
+  /Fe003Dev\.scene/i,
   /Boot\.scene/i,
   /spike_fixture\.json/i,
   /spike_badge\.png/i,
@@ -359,15 +414,15 @@ try {
     throw buildExitError(`[FE-002 Build] FAIL: Missing Cocos build config: ${configPath}`, 2);
   }
 
-  // Ensure formal BE-008 dist/cocos runtime artifacts are synced & audited before Cocos build
-  const syncScript = path.join(__dirname, 'sync-be008-runtime.mjs');
+  // Ensure formal BE-009 dist/cocos runtime artifacts are synced & audited before Cocos build
+  const syncScript = path.join(__dirname, 'sync-be009-runtime.mjs');
   if (!fs.existsSync(syncScript)) {
-    throw buildExitError(`[FE-002 Build] FAIL: Missing BE-008 sync script: ${syncScript}`, 1);
+    throw buildExitError(`[FE-003 Build] FAIL: Missing BE-009 sync script: ${syncScript}`, 1);
   }
   const syncRes = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
   if (syncRes.status !== 0) {
     throw buildExitError(
-      `[FE-002 Build] BE-008 runtime artifact sync failed with exit code ${syncRes.status}`,
+      `[FE-003 Build] BE-009 runtime artifact sync failed with exit code ${syncRes.status}`,
       syncRes.status || 1
     );
   }
@@ -452,7 +507,7 @@ try {
 
   // Strict artifact manifest & isolation validation (fail closed if any audit script is missing)
   const errors = [];
-  if (target === 'web-mobile' || target === 'web-mobile-fe002-dev') {
+  if (target === 'web-mobile' || target === 'web-mobile-fe002-dev' || target === 'web-mobile-fe003-dev') {
     for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources']) {
       if (!fs.existsSync(path.join(outDir, rel))) {
         errors.push(`Missing required ${target} artifact: ${rel}`);

@@ -1,21 +1,40 @@
 /**
- * FE-002 Formal Production Game Entry Component (attached to Canvas in MainGame.scene).
+ * FE-003 Formal Production Game Entry Component (attached to Canvas in MainGame.scene).
  *
- * STRICT ISOLATION RULES (FE-002-B §5):
- * - ZERO imports from `testing/` (no MockApplicationApi, DevMemorySaveRepository,
- *   DevFakeAdCoordinator, or DevConfigFixture).
- * - Uses ONLY `assembleProductionApplication` (`ProductionRuntimeAssembly.ts`) with
- *   real platform clock (`RuntimeClockProvider`).
- * - While formal content packs (ISS-005) and real BE-009 SaveRepository are not yet
- *   integrated, explicitly stays in `PRODUCTION_UNBOUND` fail-closed mode and renders
- *   the clear blocked diagnostic inside `MainGameShellView` without any silent fallback.
+ * STRICT ISOLATION & FAIL-CLOSED RULES (DEC-03, DEC-04, DEC-05):
+ * - ZERO imports from `testing/` (no DevConfigFixture, DevRuntimePorts, Fe002DevBootEntry,
+ *   or Fe003DevBootEntry).
+ * - Instantiates and verifies real platform capabilities per runtime host (Web vs WeChat)
+ *   without creating formal save files, generations, tx markers, or write probes while
+ *   ISS-005 (`versions`) or any required platform capability is missing.
+ * - On Web: uses `WebIndexedDbFilePort` (`idle_fishing_prod_v1` / `prod.web.main`),
+ *   `createWebSaveDomainLock(navigator.locks)`, `RuntimeClockProvider`, `RuntimeIdentityProvider`.
+ * - On WeChat: `WeChatFsFilePort` (`idle_fishing_prod_v1` / `prod.wechat.main`), NO fake memory lock
+ *   (`lock: null`, blocked until `FE-003-WX-SPIKE` / verified lock), and records unverified
+ *   WeChat clock/identity gate honestly.
+ * - While ISS-005 (`versions === null`) or any platform capability is absent, explicitly stays
+ *   in `PRODUCTION_UNBOUND` without calling `initialize()` or writing any persistent data.
  */
 import { _decorator, Component, resources, SpriteFrame } from 'cc';
+import { createWebSaveDomainLock, type FilePort, type SaveDomainLock } from '../app/BusinessRuntimeBridge';
 import { assembleProductionApplication } from '../app/ProductionRuntimeAssembly';
+import { detectRuntimeEnv } from '../platform/PlatformTypes';
 import { RuntimeClockProvider } from '../platform/RuntimeClockProvider';
+import { RuntimeIdentityProvider } from '../platform/RuntimeIdentityProvider';
+import {
+  DEFAULT_FORMAL_WEB_IDB_NAME,
+  WebIndexedDbFilePort,
+} from '../platform/WebIndexedDbFilePort';
+import {
+  DEFAULT_FORMAL_WECHAT_SAVE_DIR,
+  WeChatFsFilePort,
+} from '../platform/WeChatFsFilePort';
 import { MainGameShellView } from '../ui/MainGameShellView';
 
 const { ccclass } = _decorator;
+
+export const FORMAL_WEB_STORAGE_DOMAIN = 'prod.web.main';
+export const FORMAL_WECHAT_STORAGE_DOMAIN = 'prod.wechat.main';
 
 @ccclass('FormalGameBootEntry')
 export class FormalGameBootEntry extends Component {
@@ -51,16 +70,53 @@ export class FormalGameBootEntry extends Component {
     const whiteFrame = await this.loadWhiteFrame();
     if (this.destroyedFlag || !this.isValid) return;
 
-    const clock = new RuntimeClockProvider();
+    const env = detectRuntimeEnv();
+    const isWeChat = env === 'WECHAT_DEVICE' || env === 'WECHAT_DEVTOOLS' || env === 'WECHAT_MOCK';
 
-    // Formal production assembly: formal content (ISS-005) and real persistence (BE-009)
-    // are explicitly null until delivered and audited — NEVER substitute dev fixtures!
+    const clock = new RuntimeClockProvider();
+    const identity = RuntimeIdentityProvider.isSupported() ? new RuntimeIdentityProvider() : null;
+    const additionalBlockedReasons: string[] = [];
+
+    let files: FilePort | null = null;
+    let lock: SaveDomainLock | null = null;
+    let storageDomain: string | null = null;
+
+    if (isWeChat) {
+      storageDomain = FORMAL_WECHAT_STORAGE_DOMAIN;
+      const wxCap = WeChatFsFilePort.probeCapability();
+      if (wxCap.available) {
+        files = new WeChatFsFilePort({ namespaceDir: DEFAULT_FORMAL_WECHAT_SAVE_DIR });
+      } else {
+        additionalBlockedReasons.push(`WECHAT_FS_UNAVAILABLE: ${wxCap.reason ?? 'unknown'}`);
+      }
+      // DEC-03: WeChat lacks a verified cross-instance SaveDomainLock; never substitute a memory lock.
+      lock = null;
+      additionalBlockedReasons.push('WECHAT_RELIABLE_LOCK_UNSUPPORTED (FE-003-WX-SPIKE)');
+      additionalBlockedReasons.push('WECHAT_CLOCK_UNIT_UNVERIFIED (ISS-003)');
+    } else {
+      storageDomain = FORMAL_WEB_STORAGE_DOMAIN;
+      if (WebIndexedDbFilePort.isSupported()) {
+        files = new WebIndexedDbFilePort({
+          databaseName: DEFAULT_FORMAL_WEB_IDB_NAME,
+          storageDomain: FORMAL_WEB_STORAGE_DOMAIN,
+        });
+      }
+      const lockMgr = (globalThis as { navigator?: { locks?: unknown } }).navigator?.locks;
+      lock =
+        createWebSaveDomainLock(lockMgr as Parameters<typeof createWebSaveDomainLock>[0]) ?? null;
+    }
+
+    // Formal production assembly: ISS-005 formal content (`versions`) stays explicitly null until delivered.
+    // Zero formal saves, generations, tx markers, or write probes are created while PRODUCTION_UNBOUND.
     const bundle = assembleProductionApplication({
       versions: null,
-      save: null,
+      files,
+      lock,
       clock,
-      identity: null,
-      storageDomain: null,
+      identity,
+      storageDomain,
+      recoveryOwner: { isDestroyed: () => this.destroyedFlag || bundle.controller.isDestroyed() },
+      additionalBlockedReasons,
     });
     this.controllerDestroy = () => bundle.controller.destroy();
     this.routerDestroy = () => bundle.router.destroy();
@@ -83,6 +139,8 @@ export class FormalGameBootEntry extends Component {
       entry: 'FormalGameBootEntry',
       bindingMode: bundle.bindingMode,
       blockedReasons: [...bundle.blockedReasons],
+      runtimeHost: env,
+      storageDomain,
       getSnapshot: () => (this.destroyedFlag ? { destroyed: true } : shellView.getSnapshot()),
     };
   }

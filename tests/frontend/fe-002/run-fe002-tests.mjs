@@ -16,17 +16,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
 const compiledDir = path.join(__dirname, '.compiled');
 const tscBin = path.join(repoRoot, 'node_modules', 'typescript', 'bin', 'tsc');
-const syncScript = path.join(repoRoot, 'apps', 'game-client', 'scripts', 'sync-be008-runtime.mjs');
+const syncScript = path.join(repoRoot, 'apps', 'game-client', 'scripts', 'sync-be009-runtime.mjs');
 
 if (!fs.existsSync(tscBin)) {
   console.error('[FE-002 Tests] FAIL: TypeScript compiler missing at', tscBin);
   process.exit(2);
 }
 
-// 1. Sync & audit BE-008 formal dist/cocos artifacts
+// 1. Sync & audit BE-009 formal dist/cocos artifacts
 const syncRes = spawnSync(process.execPath, [syncScript], { cwd: repoRoot, stdio: 'inherit' });
 if (syncRes.status !== 0) {
-  console.error('[FE-002 Tests] FAIL: BE-008 runtime artifact sync failed');
+  console.error('[FE-002 Tests] FAIL: BE-009 runtime artifact sync failed');
   process.exit(syncRes.status || 1);
 }
 

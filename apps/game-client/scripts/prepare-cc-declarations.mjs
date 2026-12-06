@@ -53,26 +53,27 @@ function hasValidDeclarations(declDir) {
   return true;
 }
 
-function ensureBe008RuntimeAndDeclarations() {
+function ensureBe009RuntimeAndDeclarations() {
   const requiredPaths = [
     path.join(repoRoot, 'packages/contracts/dist/index.d.ts'),
-    path.join(repoRoot, 'packages/game-core/dist/index.d.ts'),
+    path.join(repoRoot, 'packages/game-core/dist/faults.d.ts'),
     path.join(clientRoot, 'assets/scripts/runtime-dist/game-application/dist/cocos/index.d.mts'),
+    path.join(clientRoot, 'assets/scripts/runtime-dist/game-application/dist/cocos/save-repository.d.mts'),
     path.join(clientRoot, 'assets/scripts/runtime-dist/game-core/dist/cocos/engine/index.d.mts'),
     path.join(clientRoot, 'assets/scripts/runtime-dist/game-config/dist/cocos/index.d.mts'),
   ];
   if (requiredPaths.every((p) => fs.existsSync(p))) {
     return;
   }
-  const syncScript = path.join(__dirname, 'sync-be008-runtime.mjs');
+  const syncScript = path.join(__dirname, 'sync-be009-runtime.mjs');
   if (!fs.existsSync(syncScript)) {
-    throw prepError(`[FE-002 Typecheck Prep] FAIL: missing sync script: ${syncScript}`, 1);
+    throw prepError(`[FE-003 Typecheck Prep] FAIL: missing sync script: ${syncScript}`, 1);
   }
-  console.log('[FE-002 Typecheck Prep] Preparing BE-008 workspace declarations and runtime-dist...');
+  console.log('[FE-003 Typecheck Prep] Preparing BE-009 workspace declarations and runtime-dist...');
   const res = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
   if (res.status !== 0) {
     throw prepError(
-      `[FE-002 Typecheck Prep] FAIL: BE-008 sync failed with exit code ${res.status}`,
+      `[FE-003 Typecheck Prep] FAIL: BE-009 sync failed with exit code ${res.status}`,
       res.status || 1
     );
   }
@@ -170,7 +171,7 @@ function generateRealCocosDeclarations(targetDeclDir) {
 }
 
 try {
-  ensureBe008RuntimeAndDeclarations();
+  ensureBe009RuntimeAndDeclarations();
 
   const clientDeclDir = path.join(clientRoot, 'temp', 'declarations');
   if (!hasValidDeclarations(clientDeclDir)) {

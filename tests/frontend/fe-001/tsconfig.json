@@ -16,6 +16,7 @@
     "../../../apps/game-client/assets/scripts/testing/**/*.ts"
   ],
   "exclude": [
-    "../../../apps/game-client/assets/scripts/testing/Fe002DevBootEntry.ts"
+    "../../../apps/game-client/assets/scripts/testing/Fe002DevBootEntry.ts",
+    "../../../apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts"
   ]
 }

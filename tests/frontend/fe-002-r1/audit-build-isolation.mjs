@@ -82,6 +82,7 @@ const FORBIDDEN_FORMAL_MODULES = [
   'DevConfigFixture.ts',
   'DevRuntimePorts.ts',
   'Fe002DevBootEntry.ts',
+  'Fe003DevBootEntry.ts',
   'MockApplicationApi.ts',
   'BootEntry.ts',
   'FaultInjectingFilePort.ts',
@@ -111,6 +112,7 @@ const FORBIDDEN_FORMAL_MARKERS = [
   'createIsolatedDevGameApplication',
   'createExplicitDevMockShell',
   'Fe002DevBootEntry',
+  'Fe003DevBootEntry',
   'MockApplicationApi',
   '/_virtual/BootEntry.ts',
   'chunks:///_virtual/BootEntry.ts',
@@ -131,9 +133,12 @@ const FORBIDDEN_FORMAL_MARKERS = [
   'MemoryFilePort',
   'VirtualClockProvider',
   '__FE002_DEV_HARNESS__',
+  '__FE003_DEV_HARNESS__',
   '__SPIKE_HARNESS__',
   'DEV_INJECTED_UNCERTAIN',
   'pack.fe002.dev.isolated',
+  'dev.fe003.web.persistent',
+  'idle_fishing_fe003_dev_v1',
   'region.secret',
   'species.hidden',
   'achievement.hidden',
@@ -145,7 +150,12 @@ const REQUIRED_FORMAL_SYMBOLS = [
   'FormalGameBootEntry',
   'assembleProductionApplication',
   'createProductionFishingEngine',
-  'createGameApplication',
+  'createPersistentGameApplication',
+  'ThreeSlotSaveRepository',
+  'createWebSaveDomainLock',
+  'WebIndexedDbFilePort',
+  'WeChatFsFilePort',
+  'RuntimeIdentityProvider',
   'FormalAppController',
   'MainGameShellView',
   '__FORMAL_GAME_STATUS__',
@@ -233,6 +243,7 @@ for (const targetName of targets) {
       sceneUrls.length === 1 &&
         sceneUrls[0] === 'db://assets/scenes/MainGame.scene' &&
         !JSON.stringify(settingsJson).includes('Fe002Dev.scene') &&
+        !JSON.stringify(settingsJson).includes('Fe003Dev.scene') &&
         !JSON.stringify(settingsJson).includes('Boot.scene'),
       `sceneUrls=${JSON.stringify(sceneUrls)}`
     );
@@ -326,6 +337,27 @@ for (const targetName of targets) {
       mainJs.includes('createProductionFishingEngine') &&
       mainJs.includes('createGameApplication');
     addCheck('dev_bundle_has_real_engine_and_harness', hasDevHarness, `hasDevHarness=${hasDevHarness}`);
+  } else if (targetName === 'web-mobile-fe003-dev') {
+    addCheck(
+      'dev_launch_scene_fe003_dev',
+      launchScene === 'db://assets/scenes/Fe003Dev.scene',
+      `launchScene=${launchScene}`
+    );
+    const mainJs = textFiles.find((t) => t.file === 'assets/main/index.js')?.text ?? '';
+    const hasPersistentHarness =
+      mainJs.includes('Fe003DevBootEntry') &&
+      mainJs.includes('__FE003_DEV_HARNESS__') &&
+      mainJs.includes('createProductionFishingEngine') &&
+      mainJs.includes('createPersistentGameApplication') &&
+      mainJs.includes('ThreeSlotSaveRepository') &&
+      mainJs.includes('WebIndexedDbFilePort') &&
+      mainJs.includes('createWebSaveDomainLock');
+    addCheck('fe003_dev_bundle_has_real_be009_persistence', hasPersistentHarness, `hasPersistentHarness=${hasPersistentHarness}`);
+    const hasRamMockLeak =
+      mainJs.includes('DevMemorySaveRepository') ||
+      mainJs.includes('MockApplicationApi') ||
+      mainJs.includes('DevFakeAdCoordinator');
+    addCheck('fe003_dev_bundle_zero_ram_save_or_fake_ad', !hasRamMockLeak, `hasRamMockLeak=${hasRamMockLeak}`);
   }
 
   const targetStatus = failures.length === 0 ? 'PASS' : 'FAIL';
