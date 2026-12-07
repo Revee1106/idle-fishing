@@ -1,0 +1,34 @@
+R3-01 lifecycle before expiry {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":59999,"receiptWall":1700000059999,"expectedLogical":1700000059999,"completedAt":1700000059999,"status":"REWARDED","revision":"9"}
+✔ R3-01 lifecycle: before expiry in the notified-HIDE window uses the notification base (506.3667ms)
+R3-01 lifecycle exactly expiresAt {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60000,"receiptWall":1700000060000,"expectedLogical":1700000060000,"completedAt":1700000060000,"status":"REWARDED","revision":"9"}
+✔ R3-01 lifecycle: exactly expiresAt in the notified-HIDE window uses the notification base (424.2452ms)
+R3-01 lifecycle expiresAt+1 {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60001,"receiptWall":1700000060001,"expectedLogical":1700000060001,"status":"FAILED","failure":"AD_EXPIRED","revision":"8"}
+✔ R3-01 lifecycle: expiresAt+1 in the notified-HIDE window uses the notification base (261.682ms)
+R3-01 direct before expiry {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":59999,"receiptWall":1700000059999,"expectedLogical":1700000059999,"completedAt":1700000059999,"status":"REWARDED","revision":"9"}
+✔ R3-01 direct: before expiry in the notified-HIDE window uses the notification base (286.1702ms)
+R3-01 direct exactly expiresAt {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60000,"receiptWall":1700000060000,"expectedLogical":1700000060000,"completedAt":1700000060000,"status":"REWARDED","revision":"9"}
+✔ R3-01 direct: exactly expiresAt in the notified-HIDE window uses the notification base (337.2382ms)
+R3-01 direct expiresAt+1 {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60001,"receiptWall":1700000060001,"expectedLogical":1700000060001,"status":"FAILED","failure":"AD_EXPIRED","revision":"8"}
+✔ R3-01 direct: expiresAt+1 in the notified-HIDE window uses the notification base (408.9975ms)
+R3-02 lifecycle {"parked":1,"publishedCursor":1700000000000,"hiddenStartedAt":1700000001500,"completedAt":1700000001500,"status":"REWARDED","offlineStatusCommitted":"SHOWING","finalRevision":"9"}
+✔ R3-02 lifecycle: a receipt delivered after the real HIDE notification is preserved exactly (273.9567ms)
+R3-02 direct {"parked":1,"publishedCursor":1700000000000,"hiddenStartedAt":1700000001500,"completedAt":1700000001500,"status":"REWARDED","offlineStatusCommitted":"SHOWING","finalRevision":"9"}
+✔ R3-02 direct: a receipt delivered after the real HIDE notification is preserved exactly (255.9134ms)
+R3-03 lifecycle {"sessionStart":1700000000000,"receiptMono":5000,"sessionEndedAt":1700000005000,"completedAt":1700000005000,"status":"REWARDED","speedUntil":1700001805000,"cursor":1700000005000,"revision":"8"}
+✔ R3-03 lifecycle: a receipt during the real SHOW recovery is paid once with the exact time (295.9089ms)
+R3-03 direct {"sessionStart":1700000000000,"receiptMono":5000,"sessionEndedAt":1700000005000,"completedAt":1700000005000,"status":"REWARDED","speedUntil":1700001805000,"cursor":1700000005000,"revision":"8"}
+✔ R3-03 direct: a receipt during the real SHOW recovery is paid once with the exact time (257.6946ms)
+R3-03 ANOMALY {"status":"FAILED","failure":"AD_TIME_UNVERIFIED"}
+✔ R3-03 ANOMALY: an unverifiable clock during SHOW recovery never fabricates a completion (229.5908ms)
+R3-01 RECOVERY {"sessionStart":1700000000000,"completedAt":1700000005000,"status":"REWARDED","quota":{"19676":{"SPEED":1}},"calls":1}
+✔ R3-01 RECOVERY: a same-process fault never remaps an already trusted receipt (304.4906ms)
+R3-01 REPEAT {"completedAt":1700000003000,"cursor":1700000003000}
+✔ R3-01 REPEAT: a repeated HIDE keeps the first trusted notification evidence (312.0537ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5039.1529

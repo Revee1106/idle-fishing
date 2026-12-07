@@ -127,7 +127,9 @@ export class GameApplication implements ApplicationApi {
   private adWatchdog: unknown = null;
   private adWatchdogRequestId: Id | null = null;
   private adOfflineStart: AdOfflineEvidence | null = null;
-  private pendingHideSample: { mono: Ms; wall: Ms; logical: Ms; allowanceMs: Ms } | null = null;
+  private pendingHideSample: {
+    mono: Ms; wall: Ms; logical: Ms; allowanceMs: Ms; trusted: boolean;
+  } | null = null;
   private readonly adCreatedMono = new Map<Id, Ms>();
   private adProcessing = false;
   private readonly timers: AdTimers;
@@ -173,20 +175,30 @@ export class GameApplication implements ApplicationApi {
     if (options.lifecycle) {
       options.lifecycle.subscribe((event) => {
         if (event === 'HIDE') {
+          if (!this.foreground) {
+            // A repeated HIDE notification never replaces the evidence of the
+            // first real background transition.
+            void this.onHide();
+            return;
+          }
           const mono = this.options.clock.monotonicNowMs();
           const wall = this.options.clock.wallNowMs();
           const state = this.state;
           const config = this.configForState();
-          const logical = state?.cursorMs ?? 0;
           const allowance = state && config
             ? Math.min(offlineAllowanceMs(state.level, config) + state.ads.nextOfflineExtensionMs, config.offline.maxMs)
             : 0;
+          // The logical time of this notification comes from the same anchor
+          // generation as the sampled monotonic/wall pair; the published cursor
+          // may still lag behind a queued advance and is never substituted.
+          const logical = this.notificationLogical(mono, wall, config);
           this.closeCurrentAnchor(Number.isSafeInteger(mono) && mono >= 0 ? mono : 0);
           this.pendingHideSample = {
             mono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
             wall: Number.isSafeInteger(wall) && wall >= 0 ? wall : 0,
-            logical,
+            logical: logical ?? 0,
             allowanceMs: allowance,
+            trusted: logical !== null,
           };
           void this.onHide();
         } else {
@@ -263,6 +275,28 @@ export class GameApplication implements ApplicationApi {
     }
   }
 
+  /**
+   * Logical time of a lifecycle notification on the same base as its sampled
+   * monotonic/wall pair. Requires exactly one covering anchor generation and a
+   * consistent wall clock; nothing is clamped or taken from the published
+   * cursor. Returns null when the instant cannot be proven.
+   */
+  private notificationLogical(mono: Ms, wall: Ms, config: ConfigSnapshot | null): Ms | null {
+    if (config === null || !Number.isSafeInteger(mono) || mono < 0 ||
+        !Number.isSafeInteger(wall) || wall < 0) return null;
+    const tolerance = config.persistence.clockToleranceMs;
+    if (!Number.isSafeInteger(tolerance) || tolerance < 0) return null;
+    const highWater = this.state?.clock.highWaterMs;
+    if (highWater !== undefined && highWater - wall > tolerance) return null;
+    const matches = this.adAnchors.filter(anchor =>
+      anchor.anchorMono <= mono && (anchor.endMono === undefined || mono < anchor.endMono));
+    if (matches.length !== 1) return null;
+    const anchor = matches[0];
+    if (Math.abs((mono - anchor.anchorMono) - (wall - anchor.wall)) > tolerance) return null;
+    const logical = anchor.anchorLogical + (mono - anchor.anchorMono);
+    return Number.isSafeInteger(logical) && logical >= 0 ? logical : null;
+  }
+
   private resetAnchors(mono?: Ms): void {
     const sample = mono ?? this.options.clock.monotonicNowMs();
     const monoValue = Number.isSafeInteger(sample) && sample >= 0 ? sample : 0;
@@ -279,7 +313,7 @@ export class GameApplication implements ApplicationApi {
     if (this.adAnchors.length > 64) this.adAnchors.shift();
   }
 
-  private sampleClock(): { ok: true; target: Ms; wall: Ms } | Failure {
+  private sampleClock(): { ok: true; target: Ms; wall: Ms; mono: Ms } | Failure {
     const state = this.state;
     const config = this.configForState();
     if (!state) return fail('NOT_RUNNING', 'no committed state');
@@ -299,7 +333,7 @@ export class GameApplication implements ApplicationApi {
     }
     const target = this.anchorLogicalMs! + (mono - this.anchorMonoMs!);
     if (!Number.isSafeInteger(target) || target < 0) return fail('NUMERIC_LIMIT', 'the clock target exceeded the safe range');
-    return { ok: true, target: Math.max(target, state.cursorMs), wall };
+    return { ok: true, target: Math.max(target, state.cursorMs), wall, mono };
   }
 
   // ----------------------------------------------------------------- publish
@@ -1033,8 +1067,9 @@ export class GameApplication implements ApplicationApi {
 
   private offlineEvidence(): AdOfflineEvidence | undefined {
     if (this.adOfflineStart !== null) return this.adOfflineStart;
-    if (this.pendingHideSample === null) return undefined;
-    // Values captured at HIDE notification, never inferred from processing-time state.
+    if (this.pendingHideSample === null || !this.pendingHideSample.trusted) return undefined;
+    // Values captured at HIDE notification on one consistent base, never
+    // inferred from processing-time state.
     return {
       sessionId: 'pending-hide',
       startedAt: this.pendingHideSample.logical,
@@ -1324,7 +1359,7 @@ export class GameApplication implements ApplicationApi {
         this.publish(['RUN_STATE_CHANGED']);
         return { ok: true, data: undefined };
       }
-      const session = this.openOffline(current, config);
+      const session = this.openOffline(current, config, { mono: clock.mono, wall: clock.wall });
       if (!session.ok) return session;
       const committed = await this.commitCandidate(session.data);
       if (!committed.ok) return committed;
@@ -1336,7 +1371,13 @@ export class GameApplication implements ApplicationApi {
     }
   }
 
-  private openOffline(current: GameState, config: ConfigSnapshot): Result<GameState> {
+  private openOffline(
+    current: GameState, config: ConfigSnapshot, sample: { mono: Ms; wall: Ms },
+  ): Result<GameState> {
+    if (!Number.isSafeInteger(sample.mono) || sample.mono < 0 ||
+        !Number.isSafeInteger(sample.wall) || sample.wall < 0) {
+      return fail('CLOCK_ERROR', 'the offline session sample is invalid');
+    }
     let permanent = 0;
     for (const tier of config.offline.tiers) {
       if (natToBigInt(tier.minLevel) <= natToBigInt(current.level)) {
@@ -1361,10 +1402,10 @@ export class GameApplication implements ApplicationApi {
     };
     current.ads.nextOfflineExtensionMs = 0;
     current.stateRevision = natFromBigInt(natToBigInt(current.stateRevision) + 1n);
-    const mono = this.options.clock.monotonicNowMs();
+    // Keep the monotonic/wall pair that was sampled together; a later resample
+    // after storage IO must never mix different instants.
     this.adOfflineStart = {
-      sessionId, startedAt, allowanceMs: allowance, startWall: current.clock.lastWallMs,
-      startMono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
+      sessionId, startedAt, allowanceMs: allowance, startWall: sample.wall, startMono: sample.mono,
     };
     this.pendingHideSample = null;
     return { ok: true, data: current };
@@ -1446,7 +1487,7 @@ export class GameApplication implements ApplicationApi {
     if (!active.ok) return active;
     // R2: advertising recovery/conclusion happens before version migration.
     if (!state.offline && synthesize && wall > state.cursorMs) {
-      const opened = this.openOffline(deepCopy(state), config);
+      const opened = this.openOffline(deepCopy(state), config, { mono, wall });
       if (!opened.ok) return opened;
       const saved = await this.commitCandidate(opened.data);
       if (!saved.ok) return saved;

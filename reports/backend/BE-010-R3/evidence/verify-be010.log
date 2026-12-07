@@ -1,0 +1,233 @@
+
+> idle-fishing@0.1.0 verify:be010
+> npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-010/tsconfig.source.json && node --test "tests/backend/be-010/*.test.ts" && node tests/backend/be-010/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-application\dist\cocos\
+✔ BE-010 CREATE: BEGIN_AD persists CREATED, starts playback once and blocks player writes (183.4417ms)
+✔ BE-010 SPEED: trustworthy completion rewards once and consumes the initiation-day quota (95.0168ms)
+✔ BE-010 TIME: a completion without trustworthy evidence fails as AD_TIME_UNVERIFIED (116.593ms)
+✔ BE-010 TIMEOUT: the application arbiter fails at expiresAt+1 and releases the request (93.002ms)
+✔ BE-010 GOLD: the locked report value is paid once, an AD ledger entry is written and the report is claimed (59.1452ms)
+✔ BE-010 BAIT: the locked reservation is fulfilled atomically without exceeding the stock limit (45.063ms)
+✔ BE-010 RESET: the reward returns allocated points without changing paid/free reset counters (35.0112ms)
+✔ BE-010 EXTENSION: the formal cap does not subtract the stored extension twice (AD-T04) (28.0727ms)
+✔ BE-010 DUPLICATE: a repeated platform notification cannot reward twice (34.1191ms)
+✔ BE-010 SPEED: an active speed keeps its multiplier and only appends duration (44.9702ms)
+✔ BE-010 FAILED: an explicit platform failure becomes a terminal failure (35.8135ms)
+✔ BE-010 GATE: every player write command is rejected during the active window (71.5624ms)
+✔ BE-010 QUOTA: a cross-day completion consumes the initiation day (31.141ms)
+✔ BE-010 LEDGER: capacity 1 retains exactly one entry after an AD reward (29.0712ms)
+✔ BE-010 CASCADE: a legal achievement gold reward follows the AD reward and can trim the AD ledger entry (36.4981ms)
+✔ Phase 0 TIME: a foreground receipt maps exactly through its anchor generation (5.2406ms)
+✔ Phase 0 TIME: a background receipt maps exactly through the offline interval (1.0875ms)
+✔ Phase 0 TIME: the offline fishing allowance is not an ad-validity bound (11.3865ms)
+✔ Phase 0 TIME: a receipt outside every anchor interval is not mapped from the foreground (0.441ms)
+✔ Phase 0 TIME: missing or inconsistent evidence never fabricates a logical time (0.4815ms)
+✔ Phase 0 TIME: a receipt after expiresAt is mapped (never clamped) and rejected by the caller (0.4573ms)
+✔ Phase 0 TIME: an anchor rebuild keeps earlier evidence mappable through the old generation (0.3403ms)
+✔ R1-05: locked fields, active replacement, COMPLETED downgrade and missing quota are rejected (1484.3592ms)
+✔ R1-06: show is not called inside the dispatch task; it runs after the queue releases (191.1469ms)
+✔ R1-06: a replay never launches a second playback (79.7643ms)
+✔ R1-06: a fast synchronous result is registered and processed, not lost (57.6905ms)
+✔ R1-06: a synchronous show throw becomes a terminal failure (47.1004ms)
+✔ R1-01: the watchdog uses the original expiry plus grace, not five seconds from start (54.0992ms)
+✔ R1-01: a valid result before the watchdog wins and the watchdog cannot overwrite it (59.9236ms)
+✔ R1-02: success at expiresAt is valid and expiresAt+1 is rejected (98.4708ms)
+✔ R1-02: a wall rollback before the next tick makes the receipt unverifiable (78.6539ms)
+✔ R1-03/R1-04: a background result survives offline catch-up and rewards once (2921.566ms)
+R2-06 capacity 1 {"ledger":["ACHIEVEMENT"],"gold":"106","nextSeq":"5","level":"5"}
+✔ R2-06 CASCADE capacity 1: ad reward, achievement chain, exact conservation and retention (3002.5266ms)
+R2-06 capacity 2 {"ledger":["ACHIEVEMENT","ACHIEVEMENT"],"gold":"106","nextSeq":"5","level":"5"}
+✔ R2-06 CASCADE capacity 2: ad reward, achievement chain, exact conservation and retention (1158.0756ms)
+R2-06 capacity 3 {"ledger":["AD","ACHIEVEMENT","ACHIEVEMENT"],"gold":"106","nextSeq":"5","level":"5"}
+✔ R2-06 CASCADE capacity 3: ad reward, achievement chain, exact conservation and retention (688.7474ms)
+✔ R2-06 RECOVERY: an uncertain REWARDED candidate is verified on the recovery path too (1112.157ms)
+✔ R2-06 FORGED: a plausible but non-transform REWARDED candidate is rejected (569.7852ms)
+R2-02 COMPLETED marker {"physical":"SHOWING","persistedAtFreeze":"IO_UNAVAILABLE","pays":true,"gold":"101","calls":1}
+✔ R2-02 COMPLETED marker: real three-slot fault, same-process recovery, exactly-once reward (2824.8717ms)
+R2-02 COMPLETED slot-before {"physical":"SHOWING","persistedAtFreeze":"SAVE_UNCERTAIN","pays":true,"gold":"101","calls":1}
+✔ R2-02 COMPLETED slot-before: real three-slot fault, same-process recovery, exactly-once reward (1166.4544ms)
+R2-02 COMPLETED slot-after {"physical":"COMPLETED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":true,"gold":"101","calls":1}
+✔ R2-02 COMPLETED slot-after: real three-slot fault, same-process recovery, exactly-once reward (893.6754ms)
+R2-02 COMPLETED history {"physical":"COMPLETED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":true,"gold":"101","calls":1}
+✔ R2-02 COMPLETED history: real three-slot fault, same-process recovery, exactly-once reward (1148.8378ms)
+R2-02 COMPLETED remove {"physical":"COMPLETED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":true,"gold":"101","calls":1}
+✔ R2-02 COMPLETED remove: real three-slot fault, same-process recovery, exactly-once reward (1150.171ms)
+R2-02 REWARDED slot-before {"physical":"COMPLETED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":true,"gold":"101","calls":1}
+✔ R2-02 REWARDED slot-before: real three-slot fault, same-process recovery, exactly-once reward (1360.7408ms)
+R2-02 REWARDED slot-after {"physical":"REWARDED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":false,"gold":"101","calls":1}
+✔ R2-02 REWARDED slot-after: real three-slot fault, same-process recovery, exactly-once reward (1197.7814ms)
+R2-02 REWARDED history {"physical":"REWARDED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":false,"gold":"101","calls":1}
+✔ R2-02 REWARDED history: real three-slot fault, same-process recovery, exactly-once reward (689.1822ms)
+R2-02 REWARDED remove {"physical":"REWARDED","persistedAtFreeze":"SAVE_UNCERTAIN","pays":false,"gold":"101","calls":1}
+✔ R2-02 REWARDED remove: real three-slot fault, same-process recovery, exactly-once reward (645.6048ms)
+✔ R2-02 COLD: a physically confirmed COMPLETED is paid on cold start without new evidence (610.0676ms)
+✔ R2-02 COLD: an unwritten COMPLETED candidate loses its memory evidence and terminates legally (460.9327ms)
+R2-02 ORDINARY {"recovery":"RECOVERED_VALID","retry":true}
+✔ R2-02 ORDINARY: a failed ordinary commit freezes, recovers and the command can be retried (245.0693ms)
+✔ R2-05 GOLD: a report whose claim window expires during playback still pays the locked value once (7787.7742ms)
+✔ R2-05 GOLD: an ad that outlives its request window fails without claiming the report (2502.3587ms)
+✔ R2-05 GOLD: a report that already expired before initiation is rejected by the business gate (1574.1598ms)
+✔ R2-05 CROSS-DAY: quota belongs to the initiation day and later history is trimmed legally (3667.5591ms)
+✔ R2-05 SHARED BAIT: premium baits share one initiation-day quota group (2065.6461ms)
+✔ R2-05 SPEED: an already settled offline interval is never retroactively boosted (2399.7754ms)
+✔ R2-05 SPEED: rewardAt is the confirmed pre-state cursor, not the receipt time (358.9778ms)
+✔ R2-05 EXTENSION: the locked session keeps its allowance and only the next session grows once (609.9635ms)
+✔ R2-03 TIME: two covering anchor generations are ambiguous and rejected (24.4453ms)
+✔ R2-03 A: a receipt delivered while the HIDE task is still queued keeps its evidence (2889.8007ms)
+✔ R2-03 B: direct onHide/onShow preserves a receipt captured before the offline rebuild (1193.9806ms)
+✔ R2-03 IO: a receipt registered while a real advance waits for storage is processed afterwards (845.4221ms)
+✔ R2-03 AMBIGUITY: a monotonic reset that overlaps generations never maps a receipt (787.1068ms)
+✔ R2-03 ALLOWANCE: the offline fishing allowance ending before the ad does not invalidate the receipt (4455.4668ms)
+✔ R2-03 INVALID: unverifiable wall samples never fabricate a completion (349.5973ms)
+✔ R2-03 CYCLES: repeated foreground/background switches keep the earned reward (1467.5381ms)
+✔ R2-01 REPO: an ordinary commit after REWARDED succeeds for SPEED and GOLD (1666.0905ms)
+✔ R2-01 REPO: an ordinary commit cannot rewrite REWARDED terminal facts or quota (1595.3399ms)
+✔ R2-01 REPO: day-rollover trims pass, retained-day quota deletion is rejected (5256.1532ms)
+✔ R2-01 REPO: a new CREATED request replaces a terminal one without quota changes (639.2514ms)
+✔ R2-01 REPO: every unchanged request status survives an ordinary commit (1697.887ms)
+R2-01 SPEED reward {"physicalRevision":"6","gold":"100","quota":{"day":"19676","group":"SPEED","used":1},"status":"REWARDED","completedAt":1700000000100,"calls":1}
+R2-01 SPEED closed {"physicalRevision":"19","gold":"20","status":"CANCELLED","quota":{"19676":{"SPEED":1}},"calls":2}
+✔ R2-01 E2E SPEED: reward, ordinary business, recovery, reopen, next ad and no duplicate (1505.0306ms)
+R2-01 EXTENSION reward {"physicalRevision":"6","gold":"100","quota":{"day":"19676","group":"EXTENSION","used":1},"status":"REWARDED","completedAt":1700000000100,"calls":1}
+R2-01 EXTENSION closed {"physicalRevision":"19","gold":"20","status":"CANCELLED","quota":{"19676":{"EXTENSION":1}},"calls":2}
+✔ R2-01 E2E EXTENSION: reward, ordinary business, recovery, reopen, next ad and no duplicate (1427.3643ms)
+R2-01 GOLD reward {"physicalRevision":"6","gold":"101","quota":{"day":"19676","group":"GOLD","used":0},"status":"REWARDED","completedAt":1700000000100,"calls":1}
+R2-01 GOLD closed {"physicalRevision":"19","gold":"21","status":"CANCELLED","quota":{},"calls":2}
+✔ R2-01 E2E GOLD: reward, ordinary business, recovery, reopen, next ad and no duplicate (2021.8558ms)
+R2-01 BAIT reward {"physicalRevision":"6","gold":"1000","quota":{"day":"19676","group":"ad.premium","used":1},"status":"REWARDED","completedAt":1700000000100,"calls":1}
+R2-01 BAIT closed {"physicalRevision":"19","gold":"920","status":"CANCELLED","quota":{"19676":{"ad.premium":1}},"calls":2}
+✔ R2-01 E2E BAIT: reward, ordinary business, recovery, reopen, next ad and no duplicate (1300.1037ms)
+R2-01 RESET reward {"physicalRevision":"6","gold":"100","quota":{"day":"19676","group":"RESET","used":1},"status":"REWARDED","completedAt":1700000000100,"calls":1}
+R2-01 RESET closed {"physicalRevision":"19","gold":"20","status":"CANCELLED","quota":{"19676":{"RESET":1}},"calls":2}
+✔ R2-01 E2E RESET: reward, ordinary business, recovery, reopen, next ad and no duplicate (1143.6133ms)
+R2-04 ORDER {"sequence":["cfg.v0.3.0:REWARDED","cfg.r2.next:REWARDED"]}
+✔ R2-04 ORDER: an old COMPLETED pays the old locked reward, then migrates, then commands open (1139.6617ms)
+✔ R2-04 SHOWING: an old SHOWING request is legally terminated before migration (843.5957ms)
+✔ R2-04 REWARDED: a confirmed REWARDED migrates without paying twice (624.4959ms)
+✔ R2-04 MISSING: a missing old configuration freezes instead of recomputing (365.5468ms)
+R2-04 SAME-PROCESS {"sequence":["cfg.v0.3.0:CREATED","cfg.v0.3.0:SHOWING","cfg.v0.3.0:SHOWING","cfg.v0.3.0:COMPLETED","cfg.v0.3.0:COMPLETED","cfg.v0.3.0:COMPLETED","cfg.v0.3.0:REWARDED","cfg.r2.next:REWARDED"],"gold":"101"}
+✔ R2-04 SAME-PROCESS: a frozen COMPLETED reward finishes in the old version then migrates (1420.6696ms)
+R2-07 STALE {"firstId":"262cd22b-1435-40dd-90b7-5537572368a5:ad:1","secondId":"262cd22b-1435-40dd-90b7-5537572368a5:ad:2","calls":2}
+✔ R2-07 STALE: a late watchdog task of an old request never disarms the new one (1434.2495ms)
+✔ R2-07 DEADLINE: five seconds never ends a valid ad; the exact expiry+grace boundary does (691.1231ms)
+✔ R2-07 NORMAL: the normal arbiter fails at expiresAt+1 with AD_EXPIRED, not the watchdog code (1031.0378ms)
+✔ R2-07 LATE: a delayed host timer and an anomalous clock still arbitrate honestly (782.2393ms)
+✔ R2-07 RECEIPT: a valid registered receipt wins over a queued watchdog task (776.2803ms)
+✔ R2-07 FROZEN: a frozen store suppresses the watchdog write and arbitrates after recovery (888.923ms)
+✔ R2-07 LAUNCH: an SDK launch after the original expiry never reopens the window (383.6221ms)
+R2-07 DELETE {"status":"CREATED"}
+✔ R2-07 DELETE: a deleted and recreated generation ignores the old watchdog generation (563.869ms)
+R3-01 lifecycle before expiry {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":59999,"receiptWall":1700000059999,"expectedLogical":1700000059999,"completedAt":1700000059999,"status":"REWARDED","revision":"9"}
+✔ R3-01 lifecycle: before expiry in the notified-HIDE window uses the notification base (1695.6046ms)
+R3-01 lifecycle exactly expiresAt {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60000,"receiptWall":1700000060000,"expectedLogical":1700000060000,"completedAt":1700000060000,"status":"REWARDED","revision":"9"}
+✔ R3-01 lifecycle: exactly expiresAt in the notified-HIDE window uses the notification base (1007.7222ms)
+R3-01 lifecycle expiresAt+1 {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60001,"receiptWall":1700000060001,"expectedLogical":1700000060001,"status":"FAILED","failure":"AD_EXPIRED","revision":"8"}
+✔ R3-01 lifecycle: expiresAt+1 in the notified-HIDE window uses the notification base (775.6381ms)
+R3-01 direct before expiry {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":59999,"receiptWall":1700000059999,"expectedLogical":1700000059999,"completedAt":1700000059999,"status":"REWARDED","revision":"9"}
+✔ R3-01 direct: before expiry in the notified-HIDE window uses the notification base (911.5282ms)
+R3-01 direct exactly expiresAt {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60000,"receiptWall":1700000060000,"expectedLogical":1700000060000,"completedAt":1700000060000,"status":"REWARDED","revision":"9"}
+✔ R3-01 direct: exactly expiresAt in the notified-HIDE window uses the notification base (597.7092ms)
+R3-01 direct expiresAt+1 {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60001,"receiptWall":1700000060001,"expectedLogical":1700000060001,"status":"FAILED","failure":"AD_EXPIRED","revision":"8"}
+✔ R3-01 direct: expiresAt+1 in the notified-HIDE window uses the notification base (508.062ms)
+R3-02 lifecycle {"parked":1,"publishedCursor":1700000000000,"hiddenStartedAt":1700000001500,"completedAt":1700000001500,"status":"REWARDED","offlineStatusCommitted":"SHOWING","finalRevision":"9"}
+✔ R3-02 lifecycle: a receipt delivered after the real HIDE notification is preserved exactly (376.3481ms)
+R3-02 direct {"parked":1,"publishedCursor":1700000000000,"hiddenStartedAt":1700000001500,"completedAt":1700000001500,"status":"REWARDED","offlineStatusCommitted":"SHOWING","finalRevision":"9"}
+✔ R3-02 direct: a receipt delivered after the real HIDE notification is preserved exactly (405.4499ms)
+R3-03 lifecycle {"sessionStart":1700000000000,"receiptMono":5000,"sessionEndedAt":1700000005000,"completedAt":1700000005000,"status":"REWARDED","speedUntil":1700001805000,"cursor":1700000005000,"revision":"8"}
+✔ R3-03 lifecycle: a receipt during the real SHOW recovery is paid once with the exact time (448.8177ms)
+R3-03 direct {"sessionStart":1700000000000,"receiptMono":5000,"sessionEndedAt":1700000005000,"completedAt":1700000005000,"status":"REWARDED","speedUntil":1700001805000,"cursor":1700000005000,"revision":"8"}
+✔ R3-03 direct: a receipt during the real SHOW recovery is paid once with the exact time (511.0155ms)
+R3-03 ANOMALY {"status":"FAILED","failure":"AD_TIME_UNVERIFIED"}
+✔ R3-03 ANOMALY: an unverifiable clock during SHOW recovery never fabricates a completion (396.5185ms)
+R3-01 RECOVERY {"sessionStart":1700000000000,"completedAt":1700000005000,"status":"REWARDED","quota":{"19676":{"SPEED":1}},"calls":1}
+✔ R3-01 RECOVERY: a same-process fault never remaps an already trusted receipt (539.9298ms)
+R3-01 REPEAT {"completedAt":1700000003000,"cursor":1700000003000}
+✔ R3-01 REPEAT: a repeated HIDE keeps the first trusted notification evidence (446.8425ms)
+✔ BE-010 REPO: a forged REWARDED candidate is rejected; the exact transform is accepted (486.2539ms)
+✔ BE-010 RECOVERY: a persisted COMPLETED request is rewarded once before commands reopen (297.5239ms)
+✔ BE-010 TIMEOUT-REPO: a real ApplicationApi with the three-slot store fails at expiresAt+1 (385.9953ms)
+✔ BE-010 COLD: a persisted CREATED request is legally terminated without replay (349.0041ms)
+ℹ tests 105
+ℹ suites 0
+ℹ pass 105
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23702.1291
+Node: emitted AdProvider synchronous result reward PASS
+Cocos ESM in Node: emitted AdProvider synchronous result reward PASS

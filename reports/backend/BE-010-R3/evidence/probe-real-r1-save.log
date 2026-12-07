@@ -1,0 +1,13 @@
+R3-D04 compat accounting {"originalRevision":"13","originalGold":"9880","originalLedger":[["e0b03ab9-d22e-4ab1-9f79-c5bd0fafd336:gold:7","-10","9930"],["e0b03ab9-d22e-4ab1-9f79-c5bd0fafd336:gold:8","-10","9920"],["e0b03ab9-d22e-4ab1-9f79-c5bd0fafd336:gold:9","-10","9910"]],"upgradedRevision":"14","upgradedGold":"9880","upgradedLedger":[],"removedEntries":3,"goldPreserved":true,"commandSeqPreserved":true,"strictValid":true}
+R1 normal public commands into R2 {"oldPhysical":"13","oldGold":"9880","staleLedgerTail":"9910","oldReceipt":"12","started":{"ok":true,"data":{"state":"RUNNING","revision":"12","reportIds":[]}},"frozen":{"status":"READY","identity":{"generation":"1","epoch":"e0b03ab9-d22e-4ab1-9f79-c5bd0fafd336"},"revision":"14"},"unchangedFiles":5}
+R1_CONTINUATION {"revision":"15","gold":"9870","commandSeq":"13"}
+R1_FISHING_REOPEN {"revision":"22","gold":"9870","attempts":"3","settlements":2,"reports":1}
+✔ Twelve legitimate R1 BUY commands open through a real compatibility checkpoint (1990.6918ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3312.1093

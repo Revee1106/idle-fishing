@@ -1,0 +1,139 @@
+# worktree: /e/idle-fishing-temp/be010-r2
+# HEAD: cea64a29400fddddc73cc8716ed6a1542203f274
+# test: tests/backend/be-010/r3-lifecycle-windows.test.ts
+
+R3-01 lifecycle before expiry {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":59999,"receiptWall":1700000059999,"expectedLogical":1700000059999,"completedAt":1700000000999,"status":"REWARDED","revision":"9"}
+✖ R3-01 lifecycle: before expiry in the notified-HIDE window uses the notification base (401.1836ms)
+R3-01 lifecycle exactly expiresAt {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60000,"receiptWall":1700000060000,"expectedLogical":1700000060000,"completedAt":1700000001000,"status":"REWARDED","revision":"9"}
+✖ R3-01 lifecycle: exactly expiresAt in the notified-HIDE window uses the notification base (462.9823ms)
+R3-01 lifecycle expiresAt+1 {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60001,"receiptWall":1700000060001,"expectedLogical":1700000060001,"completedAt":1700000001001,"status":"REWARDED","revision":"9"}
+✖ R3-01 lifecycle: expiresAt+1 in the notified-HIDE window uses the notification base (277.5472ms)
+R3-01 direct before expiry {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":59999,"receiptWall":1700000059999,"expectedLogical":1700000059999,"completedAt":1700000059999,"status":"REWARDED","revision":"9"}
+✔ R3-01 direct: before expiry in the notified-HIDE window uses the notification base (311.3147ms)
+R3-01 direct exactly expiresAt {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60000,"receiptWall":1700000060000,"expectedLogical":1700000060000,"completedAt":1700000060000,"status":"REWARDED","revision":"9"}
+✔ R3-01 direct: exactly expiresAt in the notified-HIDE window uses the notification base (269.9509ms)
+R3-01 direct expiresAt+1 {"cursorAtNotification":1700000000000,"hideMono":59000,"receiptMono":60001,"receiptWall":1700000060001,"expectedLogical":1700000060001,"status":"FAILED","failure":"AD_EXPIRED","revision":"8"}
+✔ R3-01 direct: expiresAt+1 in the notified-HIDE window uses the notification base (254.2483ms)
+R3-02 lifecycle {"parked":1,"publishedCursor":1700000000000,"hiddenStartedAt":1700000001500,"completedAt":1700000000500,"status":"REWARDED","offlineStatusCommitted":"SHOWING","finalRevision":"9"}
+✖ R3-02 lifecycle: a receipt delivered after the real HIDE notification is preserved exactly (304.5488ms)
+R3-02 direct {"parked":1,"publishedCursor":1700000000000,"hiddenStartedAt":1700000001500,"completedAt":1700000001500,"status":"REWARDED","offlineStatusCommitted":"SHOWING","finalRevision":"9"}
+✔ R3-02 direct: a receipt delivered after the real HIDE notification is preserved exactly (316.7316ms)
+R3-03 lifecycle {"sessionStart":1700000000000,"receiptMono":5000,"sessionEndedAt":1700000005000,"completedAt":1700000005000,"status":"REWARDED","speedUntil":1700001805000,"cursor":1700000005000,"revision":"8"}
+✔ R3-03 lifecycle: a receipt during the real SHOW recovery is paid once with the exact time (290.7341ms)
+R3-03 direct {"sessionStart":1700000000000,"receiptMono":5000,"sessionEndedAt":1700000005000,"completedAt":1700000005000,"status":"REWARDED","speedUntil":1700001805000,"cursor":1700000005000,"revision":"8"}
+✔ R3-03 direct: a receipt during the real SHOW recovery is paid once with the exact time (328.2278ms)
+R3-03 ANOMALY {"status":"FAILED","failure":"AD_TIME_UNVERIFIED"}
+✔ R3-03 ANOMALY: an unverifiable clock during SHOW recovery never fabricates a completion (244.0622ms)
+R3-01 RECOVERY {"sessionStart":1700000000000,"completedAt":1700000005000,"status":"REWARDED","quota":{"19676":{"SPEED":1}},"calls":1}
+✔ R3-01 RECOVERY: a same-process fault never remaps an already trusted receipt (462.7867ms)
+R3-01 REPEAT {"completedAt":1700000001000,"cursor":1700000003000}
+✖ R3-01 REPEAT: a repeated HIDE keeps the first trusted notification evidence (266.6904ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 8
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5003.7377
+
+✖ failing tests:
+
+test at tests\backend\be-010\r3-lifecycle-windows.test.ts:144:5
+✖ R3-01 lifecycle: before expiry in the notified-HIDE window uses the notification base (401.1836ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000000999
+  - 1700000059999
+            ^
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r2/tests/backend/be-010/r3-lifecycle-windows.test.ts:195:16)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000999,
+    expected: 1700000059999,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r3-lifecycle-windows.test.ts:144:5
+✖ R3-01 lifecycle: exactly expiresAt in the notified-HIDE window uses the notification base (462.9823ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000001000
+  - 1700000060000
+            ^
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r2/tests/backend/be-010/r3-lifecycle-windows.test.ts:195:16)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000001000,
+    expected: 1700000060000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r3-lifecycle-windows.test.ts:144:5
+✖ R3-01 lifecycle: expiresAt+1 in the notified-HIDE window uses the notification base (277.5472ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r2/tests/backend/be-010/r3-lifecycle-windows.test.ts:193:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r3-lifecycle-windows.test.ts:208:3
+✖ R3-02 lifecycle: a receipt delivered after the real HIDE notification is preserved exactly (304.5488ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000000500
+  - 1700000001500
+             ^
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r2/tests/backend/be-010/r3-lifecycle-windows.test.ts:258:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000500,
+    expected: 1700000001500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r3-lifecycle-windows.test.ts:400:1
+✖ R3-01 REPEAT: a repeated HIDE keeps the first trusted notification evidence (266.6904ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000001000
+  - 1700000003000
+             ^
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r2/tests/backend/be-010/r3-lifecycle-windows.test.ts:424:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000001000,
+    expected: 1700000003000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
