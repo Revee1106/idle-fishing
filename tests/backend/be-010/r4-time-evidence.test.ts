@@ -91,7 +91,8 @@ async function check(w: Scenario, expected: number | 'AD_EXPIRED' | 'AD_TIME_UNV
   const request = final.ads.request!;
   const rewarded = typeof expected === 'number';
   const uses = final.ads.usedByDay[request.quotaDay]?.[request.quotaGroup] ?? 0;
-  const awards = w.physicalWrites.filter(write => write.status === 'REWARDED').length;
+  const awards = w.physicalWrites.filter((write, index, writes) =>
+    write.status === 'REWARDED' && writes[index - 1]?.status !== 'REWARDED').length;
   const ledger = final.ledger.filter(entry => entry.reason === 'AD');
   console.log(JSON.stringify({
     request: request.id, expected, actual: request.completedAt ?? request.failureCode,
@@ -102,12 +103,16 @@ async function check(w: Scenario, expected: number | 'AD_EXPIRED' | 'AD_TIME_UNV
   assert.equal(request.status, rewarded ? 'REWARDED' : 'FAILED');
   assert.equal(request.completedAt, rewarded ? expected : undefined);
   assert.equal(request.failureCode, rewarded ? undefined : expected);
-  assert.equal(uses, rewarded ? 1 : 0);
-  assert.equal(ledger.length, rewarded && request.target.kind === 'GOLD' ? 1 : 0);
+  const gold = request.target.kind === 'GOLD';
+  assert.equal(uses, rewarded && !gold ? 1 : 0);
+  if (request.target.kind === 'GOLD') {
+    assert.equal(final.reports[request.target.reportId]?.adClaimed, rewarded);
+  }
+  assert.equal(ledger.length, rewarded && gold ? 1 : 0);
+  assert.equal(awards, rewarded ? 1 : 0);
   if (rewarded) {
     const completions = w.physicalWrites.filter(write => write.status === 'COMPLETED');
     assert.deepEqual(completions.map(write => write.completedAt), [expected]);
-    assert.ok(awards >= 1);
   }
   assert.equal(app.ad.targets.length, app === w.env ? 1 : 0);
   assert.equal(final.offline, undefined);
@@ -287,3 +292,65 @@ test('R4 deletion and new generation isolate the old request and time base', { t
   assert.equal(disk.ads.usedByDay[disk.ads.request!.quotaDay]?.SPEED, 1);
   assert.ok((await w.env.send({ type: 'START_FISHING' })).ok);
 });
+
+for (const realHide of [false, true]) {
+  for (const offset of [-1, 0, 1]) {
+    test(`R4 recovery report write realHide=${realHide} offset=${offset}`, { timeout: 15000 }, async t => {
+      const w = await setup(t, 'direct');
+      const { clock } = w.env;
+      clock.advance(1_000);
+      if (realHide) {
+        assert.ok((await w.notify('HIDE')).ok);
+      }
+      clock.advance(1_000);
+      w.failWrite();
+      const failed = await (realHide ? w.notify('SHOW') : w.env.app.tick());
+      assert.equal(failed.ok, false);
+      assert.equal(w.env.app.read.persistence().status, 'FROZEN');
+
+      clock.advance(57_000);
+      const gate = w.hold(state => state.offline === undefined && Object.keys(state.reports).length > 0);
+      const recovery = w.env.app.recoverSave({ mode: 'STANDARD' });
+      const candidate = await gate.reached;
+      assert.equal(candidate.ads.request!.status, 'SHOWING');
+      const persisted = (await w.env.newest())!;
+      assert.ok(persisted.offline);
+      clock.advance(w.request.expiresAt + offset - clock.wall);
+      w.deliver();
+      clock.advance(100);
+      console.log(JSON.stringify({
+        event: 'REPORT_COMMIT_BARRIER', candidateCursor: candidate.cursorMs, persistedCursor: persisted.cursorMs,
+        offline: persisted.offline.id, startedAt: persisted.offline.startedAt, realHide, offset,
+        receiptLogical: w.request.expiresAt + offset,
+      }));
+      gate.release();
+      assert.equal((await recovery).outcome, 'RECOVERED_VALID');
+      await check(w, offset > 0 ? 'AD_EXPIRED' : w.request.expiresAt + offset);
+    });
+  }
+}
+for (const entry of ['direct', 'provider'] as const) {
+  test(`R4 ${entry} second HIDE at final report commit retains the registered receipt`, { timeout: 15000 }, async t => {
+    const w = await setup(t, entry);
+    const { clock } = w.env;
+    clock.advance(1_000);
+    await w.notify('HIDE');
+    clock.advance(1_000);
+    const gate = w.hold(state => state.offline === undefined && Object.keys(state.reports).length > 0);
+    const showing = w.notify('SHOW');
+    const candidate = await gate.reached;
+    clock.advance(500);
+    const hiding = w.notify('HIDE');
+    clock.advance(500);
+    w.deliver();
+    const received = clock.wall;
+    console.log(JSON.stringify({ event: 'SECOND_HIDE_AT_REPORT', candidateCursor: candidate.cursorMs, received }));
+    gate.release();
+    await showing;
+    await hiding;
+    assert.equal((await w.env.newest())!.ads.request!.status, 'SHOWING', 'a newer HIDE defers settlement');
+    clock.advance(1_000);
+    await w.notify('SHOW');
+    await check(w, received);
+  });
+}

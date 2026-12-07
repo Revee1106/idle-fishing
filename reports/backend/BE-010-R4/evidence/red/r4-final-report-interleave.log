@@ -1,0 +1,60 @@
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"9b41f7de-7162-4d54-8730-d29b6b8a2745:ad:1"}
+{"event":"SHOW","entry":"direct","mono":2000,"wall":1700000002000,"request":"9b41f7de-7162-4d54-8730-d29b6b8a2745:ad:1"}
+{"event":"HIDE","entry":"direct","mono":2500,"wall":1700000002500,"request":"9b41f7de-7162-4d54-8730-d29b6b8a2745:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":3000,"wall":1700000003000,"request":"9b41f7de-7162-4d54-8730-d29b6b8a2745:ad:1"}
+{"event":"SECOND_HIDE_AT_REPORT","candidateCursor":1700000002000,"received":1700000003000}
+✖ R4 direct second HIDE at final report commit retains the registered receipt (1188.7824ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"043c9d80-1aa0-48e8-9388-303399ffd377:ad:1"}
+{"event":"SHOW","entry":"provider","mono":2000,"wall":1700000002000,"request":"043c9d80-1aa0-48e8-9388-303399ffd377:ad:1"}
+{"event":"HIDE","entry":"provider","mono":2500,"wall":1700000002500,"request":"043c9d80-1aa0-48e8-9388-303399ffd377:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":3000,"wall":1700000003000,"request":"043c9d80-1aa0-48e8-9388-303399ffd377:ad:1"}
+{"event":"SECOND_HIDE_AT_REPORT","candidateCursor":1700000002000,"received":1700000003000}
+✖ R4 provider second HIDE at final report commit retains the registered receipt (2600.7471ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13826.9976
+
+✖ failing tests:
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:333:3
+✖ R4 direct second HIDE at final report commit retains the registered receipt (1188.7824ms)
+  AssertionError [ERR_ASSERTION]: a newer HIDE defers settlement
+  + actual - expected
+  
+  + 'FAILED'
+  - 'SHOWING'
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:351:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'SHOWING',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:333:3
+✖ R4 provider second HIDE at final report commit retains the registered receipt (2600.7471ms)
+  AssertionError [ERR_ASSERTION]: a newer HIDE defers settlement
+  + actual - expected
+  
+  + 'FAILED'
+  - 'SHOWING'
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:351:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'SHOWING',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -81,3 +81,113 @@ export function mapAdReceipt(
 
   return UNVERIFIED;
 }
+
+export interface AdTimeBasis {
+  readonly logical: Ms;
+  readonly mono: Ms;
+  readonly wall: Ms;
+}
+
+function project(
+  basis: AdTimeBasis, mono: Ms, wall: Ms, tolerance: Ms, highWater: Ms,
+): Ms | undefined {
+  if (!safe(basis.mono) || !safe(basis.wall) || !safe(mono) || !safe(wall) ||
+      !safe(tolerance) || mono < basis.mono || highWater - wall > tolerance) return undefined;
+  const elapsed = mono - basis.mono;
+  if (Math.abs(elapsed - (wall - basis.wall)) > tolerance) return undefined;
+  const logical = basis.logical + elapsed;
+  return safe(logical) ? logical : undefined;
+}
+
+/** Receipt evidence owned by one save identity, independent of the world cursor. */
+export class AdTimeEvidence {
+  private readonly anchors: AdAnchorSample[] = [];
+  private active: AdTimeBasis | undefined;
+  private suspended: AdTimeBasis | undefined;
+  private away: AdOfflineEvidence | undefined;
+  private generation = 0;
+  private visibleValue = true;
+  private versionValue = 0;
+
+  get visible(): boolean { return this.visibleValue; }
+  get version(): number { return this.versionValue; }
+
+  hide(mono: Ms, wall: Ms, tolerance: Ms | undefined, highWater: Ms, allowanceMs: Ms): void {
+    if (!this.visibleValue) return;
+    this.visibleValue = false;
+    this.versionValue += 1;
+    const active = this.active;
+    if (active === undefined) return;
+    this.suspended = active;
+    const logical = tolerance === undefined ? UNVERIFIED :
+      mapAdReceipt({ result: 'COMPLETED', receivedAtMonotonicMs: mono, receivedAtWallMs: wall },
+        this.anchors, undefined, tolerance, highWater);
+    this.close(mono);
+    this.away = logical.ok ? {
+      sessionId: `hide:${this.versionValue}`, startedAt: logical.logical, allowanceMs, startWall: wall, startMono: mono,
+    } : undefined;
+  }
+
+  show(): number {
+    if (!this.visibleValue) {
+      this.visibleValue = true;
+      this.versionValue += 1;
+    }
+    return this.versionValue;
+  }
+
+  resume(
+    version: number, mono: Ms, wall: Ms, tolerance: Ms, highWater: Ms, basis?: AdTimeBasis | null,
+  ): void {
+    if (!this.visibleValue || version !== this.versionValue) return;
+    // A matching SHOW has completed the business transition. Even when its
+    // foreground clock is unusable, the old background interval ends here.
+    this.away = undefined;
+    const source = basis === undefined ? this.active ?? this.suspended : basis;
+    const logical = source == null ? undefined : project(source, mono, wall, tolerance, highWater);
+    if (logical === undefined) {
+      this.suspended = source ?? undefined;
+      this.close(mono);
+      return;
+    }
+    if (basis === undefined && this.active !== undefined) return;
+
+    this.close(mono);
+    this.active = { logical, mono, wall };
+    this.anchors.push({ generation: ++this.generation, anchorLogical: logical, anchorMono: mono, wall });
+    if (this.anchors.length > 64) this.anchors.shift();
+    this.suspended = undefined;
+  }
+
+  invalidateForeground(mono: Ms): void {
+    if (this.active === undefined) return;
+    this.suspended = undefined;
+    this.close(mono);
+  }
+
+  map(result: AdPlaybackResult, tolerance: Ms, highWater: Ms): AdTimeMapping {
+    if (this.active === undefined) return mapAdReceipt(result, [], this.away, tolerance, highWater);
+    const mono = result.receivedAtMonotonicMs;
+    if (!safe(mono) || mono < this.active.mono) return UNVERIFIED;
+    return mapAdReceipt(result, this.anchors, undefined, tolerance, highWater);
+  }
+
+  clear(): void {
+    this.anchors.length = 0;
+    this.active = undefined;
+    this.suspended = undefined;
+    this.away = undefined;
+    this.versionValue += 1;
+  }
+
+  private close(mono: Ms): void {
+    if (this.active === undefined) return;
+    const anchor = this.anchors[this.anchors.length - 1]!;
+    this.active = undefined;
+    if (!safe(mono) || mono < anchor.anchorMono) {
+      this.anchors.pop();
+      return;
+    }
+    this.anchors[this.anchors.length - 1] = { ...anchor, endMono: mono };
+  }
+}
