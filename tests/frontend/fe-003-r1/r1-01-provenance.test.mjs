@@ -42,6 +42,7 @@ describe('FE-003-R1-01 Runtime Provenance & Build Integrity', () => {
     execFileSync('git', ['clone', '--quiet', repoRoot, caseDir], { stdio: 'inherit' });
     for (const rel of [
       'apps/game-client/scripts/sync-be009-runtime.mjs',
+      'apps/game-client/scripts/be009-frozen-fingerprint.mjs',
       'apps/game-client/scripts/build-cocos.mjs',
       'apps/game-client/scripts/prepare-cc-declarations.mjs',
       'tests/frontend/fe-002-r1/audit-build-isolation.mjs',

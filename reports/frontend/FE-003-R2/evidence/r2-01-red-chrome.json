@@ -1,0 +1,216 @@
+{
+  "schema": "fe003-r2-01-chrome-v1",
+  "label": "RED_BASELINE_6126fa4",
+  "executedAtUtc": "2026-12-07T04:39:37.271Z",
+  "overallStatus": "FAIL",
+  "passCount": 3,
+  "failCount": 7,
+  "assertions": {
+    "1_reject_s0_legacy_db": false,
+    "2_reject_fe003_dev_db_from_other_port": false,
+    "3_reject_formal_prod_db": true,
+    "4_reject_own_port_db": true,
+    "5_reject_preexisting_probe_prefix_db": false,
+    "6_concurrent_probes_isolated_and_cleaned": false,
+    "7_normal_probe_reports_actual_side_effects_and_awaits_delete": false,
+    "8_blocked_and_error_delete_never_fake_success": false,
+    "9_default_no_create_zero_side_effects": true,
+    "10_all_business_dbs_preserved_and_zero_residual_probes": false
+  },
+  "raw": {
+    "c1": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "s0AfterC1": {
+      "exists": true,
+      "openError": true
+    },
+    "c2": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "devAfterC2": {
+      "exists": true,
+      "openError": true
+    },
+    "c3": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": false,
+      "reason": "PROBE_DATABASE_MUST_BE_ISOLATED_FROM_FORMAL_SAVE_DB"
+    },
+    "prodAfterC3": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "prod.web.main/save_slot_0.json": "PROD_SENTINEL"
+      }
+    },
+    "c4": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": false,
+      "reason": "PROBE_DATABASE_MUST_BE_ISOLATED_FROM_FORMAL_SAVE_DB"
+    },
+    "ownAfterC4": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "other.domain/save_slot_0.json": "OTHER_PORT_SENTINEL"
+      }
+    },
+    "c5": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "foreignAfterC5": {
+      "exists": true,
+      "openError": true
+    },
+    "c6a": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "c6b": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "dbsAfterC6": [
+      "idle_fishing_absent_formal_check__probe",
+      "idle_fishing_other_port_db",
+      "idle_fishing_prod_v1"
+    ],
+    "c7": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "dbsAfterC7Immediate": [
+      "idle_fishing_absent_formal_check__probe",
+      "idle_fishing_other_port_db",
+      "idle_fishing_prod_v1"
+    ],
+    "c8Blocked": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "c8Error": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "createdDatabase": false,
+      "wroteData": true,
+      "reason": null
+    },
+    "c9Absent": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": "NOT_PROBED",
+      "databaseExists": false,
+      "createdDatabase": false,
+      "wroteData": false,
+      "reason": null
+    },
+    "absentSnap": {
+      "exists": false
+    },
+    "c9Existing": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": "NOT_PROBED",
+      "databaseExists": true,
+      "createdDatabase": false,
+      "wroteData": false,
+      "reason": null
+    },
+    "allFinalDbs": [
+      "idle_fishing_other_port_db",
+      "idle_fishing_prod_v1"
+    ],
+    "s0Final": {
+      "exists": false
+    },
+    "devFinal": {
+      "exists": false
+    },
+    "prodFinal": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "prod.web.main/save_slot_0.json": "PROD_SENTINEL"
+      }
+    },
+    "ownFinal": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "other.domain/save_slot_0.json": "OTHER_PORT_SENTINEL"
+      }
+    },
+    "foreignFinal": {
+      "exists": false
+    }
+  }
+}

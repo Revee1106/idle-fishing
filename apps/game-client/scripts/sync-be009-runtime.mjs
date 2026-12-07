@@ -24,30 +24,32 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  auditFilteredCocosRuntimeAndDeclarations,
+  BE009_PACKAGE_NAMES as PACKAGE_NAMES,
+  COCOS_VERSION,
+  collectAllPackageDistInventory,
+  computeBe009InputDigest,
+  EXPECTED_BE009_SHA,
+  FROZEN_BE009_RUNTIME_FINGERPRINT,
+  getActualToolchainMetadata,
+  sha256Buffer,
+  sha256Text,
+  verifyAgainstFrozenBe009Fingerprint,
+  verifyBe009GitProvenance,
+  verifyRuntimeDistDirectoryParity,
+  walkRelativeFiles as walkFiles,
+} from './be009-frozen-fingerprint.mjs';
+
+export { EXPECTED_BE009_SHA };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(clientRoot, '../..');
 
-export const EXPECTED_BE009_SHA = '03c64fc6e1057c9cee8c813450d1b43b447384f4';
-const COCOS_VERSION = '3.8.8';
 const RUNTIME_DIST_ROOT_UUID = '0eb909ad-3d19-43bd-a75f-2202a3d27b4b';
-
-const PROTECTED_BE009_PATHS = [
-  'packages/',
-  'docs/',
-  'config/',
-  'package.json',
-  'package-lock.json',
-  'tsconfig.base.json',
-  'tsconfig.test.json',
-  'tsconfig.cocos-consumer.json',
-  'tests/backend/',
-];
-
-const PACKAGE_NAMES = ['contracts', 'game-config', 'game-core', 'game-application'];
 
 const shouldBuild = process.argv.includes('--build');
 const strictCache = process.argv.includes('--strict-cache') || process.argv.includes('--no-build');
@@ -99,71 +101,12 @@ function syncError(message, exitCode = 1) {
   return err;
 }
 
-function sha256Buffer(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
-
-function sha256Text(text) {
-  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
-}
-
-function runGit(args) {
-  return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-}
-
-function verifyGitProvenance() {
-  if (!fs.existsSync(path.join(repoRoot, '.git'))) {
-    throw syncError(`[FE-003 Sync] FAIL: ${repoRoot} is not a git repository; cannot verify BE-009 provenance.`, 1);
+function verifyGitProvenanceOrThrow() {
+  const res = verifyBe009GitProvenance(repoRoot);
+  if (!res.ok) {
+    throw syncError(`[FE-003 Sync] FAIL: ${res.reason}`, 1);
   }
-
-  let headSha;
-  let verifiedBe009Sha;
-  try {
-    headSha = runGit(['rev-parse', 'HEAD']);
-    verifiedBe009Sha = runGit(['rev-parse', `${EXPECTED_BE009_SHA}^{commit}`]);
-  } catch (err) {
-    throw syncError(
-      `[FE-003 Sync] FAIL: Unable to resolve HEAD or BE-009 commit ${EXPECTED_BE009_SHA}: ${err.message}`,
-      1
-    );
-  }
-
-  const ancestorCheck = spawnSync('git', ['merge-base', '--is-ancestor', verifiedBe009Sha, headSha], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
-  if (ancestorCheck.status !== 0) {
-    throw syncError(
-      `[FE-003 Sync] FAIL: Fixed BE-009 commit ${verifiedBe009Sha} is NOT an ancestor of HEAD (${headSha}).`,
-      1
-    );
-  }
-
-  const diffCheck = spawnSync(
-    'git',
-    ['diff', '--name-only', verifiedBe009Sha, 'HEAD', '--', ...PROTECTED_BE009_PATHS],
-    { cwd: repoRoot, encoding: 'utf8' }
-  );
-  if (diffCheck.status !== 0 || diffCheck.stdout.trim().length > 0) {
-    throw syncError(
-      `[FE-003 Sync] FAIL: Protected backend/contract/root files differ from frozen BE-009:\n${diffCheck.stdout || diffCheck.stderr}`,
-      1
-    );
-  }
-
-  const dirtyCheck = spawnSync(
-    'git',
-    ['status', '--porcelain', '--untracked-files=all', '--', ...PROTECTED_BE009_PATHS],
-    { cwd: repoRoot, encoding: 'utf8' }
-  );
-  if (dirtyCheck.status !== 0 || dirtyCheck.stdout.trim().length > 0) {
-    throw syncError(
-      `[FE-003 Sync] FAIL: Uncommitted/untracked modifications detected in protected backend/shared paths:\n${dirtyCheck.stdout || dirtyCheck.stderr}`,
-      1
-    );
-  }
-
-  return { headSha, verifiedBe009Sha };
+  return { headSha: res.headSha, verifiedBe009Sha: res.verifiedBe009Sha };
 }
 
 function deterministicUuid(seed) {
@@ -224,84 +167,12 @@ function ensureRuntimeDistMetadata() {
   walkDirs(destRoot);
 }
 
-function walkFiles(dir, base = dir, ignoreDirs = []) {
-  const out = [];
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (ignoreDirs.includes(entry.name)) continue;
-      out.push(...walkFiles(full, base, ignoreDirs));
-    } else {
-      out.push(path.relative(base, full).replace(/\\/g, '/'));
-    }
+function computeInputDigestOrThrow(verifiedBe009Sha, toolchain) {
+  const res = computeBe009InputDigest(repoRoot, verifiedBe009Sha, toolchain);
+  if (!res.ok) {
+    throw syncError(`[FE-003 Sync] FAIL: Missing expected input file for provenance digest: ${res.missingInput}`, 1);
   }
-  return out.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-}
-
-function getTypeScriptVersion() {
-  try {
-    const tsPkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'node_modules/typescript/package.json'), 'utf8'));
-    return String(tsPkg.version || 'unknown');
-  } catch {
-    return 'unknown';
-  }
-}
-
-function computeInputDigest(verifiedBe009Sha, tsVersion) {
-  const inputFiles = [
-    'package.json',
-    'package-lock.json',
-    'tsconfig.base.json',
-    'tsconfig.test.json',
-    'tsconfig.cocos-consumer.json',
-    'apps/game-client/scripts/sync-be009-runtime.mjs',
-  ];
-  for (const pkg of PACKAGE_NAMES) {
-    const pkgRoot = path.join(repoRoot, 'packages', pkg);
-    const rels = walkFiles(pkgRoot, pkgRoot, ['dist', 'node_modules', '.git']);
-    for (const rel of rels) {
-      inputFiles.push(`packages/${pkg}/${rel}`);
-    }
-  }
-  inputFiles.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-
-  const lines = [`be009=${verifiedBe009Sha}`, `ts=${tsVersion}`, `cocos=${COCOS_VERSION}`];
-  for (const rel of inputFiles) {
-    const full = path.join(repoRoot, rel);
-    if (!fs.existsSync(full)) {
-      throw syncError(`[FE-003 Sync] FAIL: Missing expected input file for provenance digest: ${rel}`, 1);
-    }
-    const hash = sha256Buffer(fs.readFileSync(full));
-    lines.push(`${hash}  ${rel}`);
-  }
-  return {
-    inputFileCount: inputFiles.length,
-    inputDigestSha256: sha256Text(lines.join('\n') + '\n'),
-  };
-}
-
-function collectPackageDistInventory() {
-  const entries = [];
-  for (const pkg of PACKAGE_NAMES) {
-    const distDir = path.join(repoRoot, 'packages', pkg, 'dist');
-    if (!fs.existsSync(distDir)) continue;
-    for (const rel of walkFiles(distDir, distDir)) {
-      const full = path.join(distDir, rel);
-      const buf = fs.readFileSync(full);
-      entries.push({
-        relativePath: `packages/${pkg}/dist/${rel}`,
-        bytes: buf.length,
-        sha256: sha256Buffer(buf),
-      });
-    }
-  }
-  entries.sort((a, b) => (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
-  const manifestText = entries.map((e) => `${e.sha256}  ${e.relativePath}`).join('\n') + '\n';
-  return {
-    entries,
-    manifestSha256: sha256Text(manifestText),
-  };
+  return { inputFileCount: res.inputFileCount, inputDigestSha256: res.inputDigestSha256 };
 }
 
 function verifyDistPairingAndRequiredModules() {
@@ -372,7 +243,7 @@ function verifyDistPairingAndRequiredModules() {
   return null;
 }
 
-function validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, currentDist) {
+function validateTrustedCache(verifiedBe009Sha, toolchain, inputDigestSha256, currentDist) {
   if (!fs.existsSync(trustedCachePath)) {
     return { valid: false, reason: 'trusted build cache missing' };
   }
@@ -388,8 +259,8 @@ function validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, cu
   if (cache.backendVerifiedSha !== verifiedBe009Sha) {
     return { valid: false, reason: 'trusted build cache backend SHA mismatch' };
   }
-  if (cache.typescriptVersion !== tsVersion) {
-    return { valid: false, reason: 'trusted build cache TypeScript version mismatch' };
+  if (cache.typescriptVersion !== toolchain.typescript || cache.nodeVersion !== toolchain.node) {
+    return { valid: false, reason: 'trusted build cache Node.js or TypeScript toolchain version mismatch' };
   }
   if (cache.inputDigestSha256 !== inputDigestSha256) {
     return { valid: false, reason: 'trusted build cache input digest mismatch' };
@@ -416,7 +287,27 @@ function validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, cu
       return { valid: false, reason: `dist entry mismatch at ${cur.relativePath}` };
     }
   }
-  // In strict-cache mode, if the default provenance manifest exists, ensure it is not stale/mismatched vs cache
+
+  // Mandatory independent verification against frozen BE-009 runtime fingerprint (never trust self-reported cache alone!)
+  const diskCocosMetrics = auditFilteredCocosRuntimeAndDeclarations(repoRoot);
+  const frozenErrors = verifyAgainstFrozenBe009Fingerprint(diskCocosMetrics, toolchain);
+  if (frozenErrors.length > 0) {
+    return {
+      valid: false,
+      reason: `frozen BE-009 fingerprint mismatch: ${frozenErrors.join('; ')}`,
+    };
+  }
+  if (
+    cache.contractsDistIndexDtsSha256 !== FROZEN_BE009_RUNTIME_FINGERPRINT.expectedContractsDistIndexDtsSha256 ||
+    cache.combinedManifestSha256 !== FROZEN_BE009_RUNTIME_FINGERPRINT.expectedCombinedManifestSha256
+  ) {
+    return {
+      valid: false,
+      reason: 'trusted build cache declaration/combined digest disagrees with frozen BE-009 fingerprint',
+    };
+  }
+
+  // In strict-cache mode, if the default provenance manifest exists, ensure it matches disk, cache, and frozen fingerprint
   if (strictCache) {
     if (!fs.existsSync(defaultProvenancePath)) {
       return { valid: false, reason: 'runtime provenance manifest missing in strict-cache check' };
@@ -429,11 +320,13 @@ function validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, cu
     }
     if (
       prov?.schema !== 'fe003-runtime-provenance-v1' ||
+      prov?.frozenFingerprintVerified !== true ||
       prov?.inputDigestSha256 !== inputDigestSha256 ||
-      prov?.contractsDistIndexDtsSha256 !== cache.contractsDistIndexDtsSha256 ||
+      prov?.contractsDistIndexDtsSha256 !== diskCocosMetrics.contractsDistIndexDtsSha256 ||
+      prov?.combinedManifestSha256 !== diskCocosMetrics.combinedManifestSha256 ||
       prov?.trustedCacheManifestSha256 !== cache.allDistManifestSha256
     ) {
-      return { valid: false, reason: 'runtime provenance manifest stale or mismatched against trusted build cache' };
+      return { valid: false, reason: 'runtime provenance manifest stale or mismatched against disk/cache/frozen fingerprint' };
     }
   }
   return { valid: true, cache };
@@ -509,21 +402,21 @@ function cleanOutputsOnFailure() {
 }
 
 try {
-  const { headSha, verifiedBe009Sha } = verifyGitProvenance();
-  const tsVersion = getTypeScriptVersion();
-  const { inputFileCount, inputDigestSha256 } = computeInputDigest(verifiedBe009Sha, tsVersion);
+  const { headSha, verifiedBe009Sha } = verifyGitProvenanceOrThrow();
+  const toolchain = getActualToolchainMetadata(repoRoot);
+  const { inputFileCount, inputDigestSha256 } = computeInputDigestOrThrow(verifiedBe009Sha, toolchain);
 
   let builtDuringSync = false;
   let provenanceSource = 'VERIFIED_TRUSTED_BUILD_CACHE';
-  let currentDist = collectPackageDistInventory();
+  let currentDist = collectAllPackageDistInventory(repoRoot);
 
   if (shouldBuild) {
     runCleanWorkspaceBuilds();
     builtDuringSync = true;
     provenanceSource = 'CLEAN_SOURCE_BUILD';
-    currentDist = collectPackageDistInventory();
+    currentDist = collectAllPackageDistInventory(repoRoot);
   } else {
-    const cacheCheck = validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, currentDist);
+    const cacheCheck = validateTrustedCache(verifiedBe009Sha, toolchain, inputDigestSha256, currentDist);
     if (!cacheCheck.valid) {
       if (strictCache) {
         throw syncError(`[FE-003 Sync] FAIL: Trusted build cache rejected (${cacheCheck.reason})`, 1);
@@ -532,23 +425,38 @@ try {
       runCleanWorkspaceBuilds();
       builtDuringSync = true;
       provenanceSource = 'CLEAN_SOURCE_BUILD';
-      currentDist = collectPackageDistInventory();
+      currentDist = collectAllPackageDistInventory(repoRoot);
     }
   }
 
-  const contractsDtsPath = path.join(repoRoot, 'packages/contracts/dist/index.d.ts');
-  const contractsDtsHash = sha256Buffer(fs.readFileSync(contractsDtsPath));
+  const diskMetrics = auditFilteredCocosRuntimeAndDeclarations(repoRoot);
+  const fingerprintErrors = verifyAgainstFrozenBe009Fingerprint(diskMetrics, toolchain);
+  if (fingerprintErrors.length > 0) {
+    throw syncError(
+      `[FE-003 Sync] FAIL: Built/cached BE-009 artifacts diverge from independent frozen fingerprint ` +
+        `(escalate to design authority if caused by toolchain difference): ${fingerprintErrors.join('; ')}`,
+      1
+    );
+  }
+
+  const contractsDtsHash = diskMetrics.contractsDistIndexDtsSha256;
 
   if (builtDuringSync) {
     const cacheDoc = {
       schema: 'fe003-trusted-build-cache-v1',
       builtAtUtc: new Date().toISOString(),
       backendVerifiedSha: verifiedBe009Sha,
-      typescriptVersion: tsVersion,
-      nodeVersion: process.version,
+      frozenFingerprintSchema: FROZEN_BE009_RUNTIME_FINGERPRINT.schema,
+      frozenFingerprintVerified: true,
+      typescriptVersion: toolchain.typescript,
+      nodeVersion: toolchain.node,
+      toolchain,
       inputFileCount,
       inputDigestSha256,
       contractsDistIndexDtsSha256: contractsDtsHash,
+      combinedManifestSha256: diskMetrics.combinedManifestSha256,
+      syncedFileCount: diskMetrics.fileCount,
+      mjsModuleCount: diskMetrics.mjsCount,
       allDistManifestSha256: currentDist.manifestSha256,
       allDistFiles: currentDist.entries,
     };
@@ -632,6 +540,15 @@ try {
 
   ensureRuntimeDistMetadata();
 
+  const rtCheck = verifyRuntimeDistDirectoryParity(repoRoot);
+  const rtFpErrors = rtCheck.ok ? verifyAgainstFrozenBe009Fingerprint(rtCheck, toolchain) : rtCheck.errors;
+  if (rtFpErrors.length > 0) {
+    throw syncError(
+      `[FE-003 Sync] FAIL: Synced runtime-dist failed independent frozen BE-009 verification: ${rtFpErrors.join('; ')}`,
+      1
+    );
+  }
+
   artifacts.sort((a, b) => (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
   const manifestLines = artifacts.map((a) => `${a.sha256}  ${a.relativePath}`).join('\n') + '\n';
   const combinedManifestSha256 = sha256Text(manifestLines);
@@ -646,6 +563,8 @@ try {
     backendBaseline: 'BE-009',
     backendFrozenSha: EXPECTED_BE009_SHA,
     backendVerifiedSha: verifiedBe009Sha,
+    frozenFingerprintSchema: FROZEN_BE009_RUNTIME_FINGERPRINT.schema,
+    frozenFingerprintVerified: true,
     workspaceHeadSha: headSha,
     gitProvenanceVerified: true,
     protectedPathsZeroDiff: true,
@@ -654,10 +573,11 @@ try {
     inputDigestSha256,
     trustedCacheManifestSha256: currentDist.manifestSha256,
     versions: {
-      node: process.version,
-      typescript: tsVersion,
+      node: toolchain.node,
+      typescript: toolchain.typescript,
       cocosCreator: COCOS_VERSION,
     },
+    toolchain,
     buildCommands: BUILD_COMMANDS,
     contractsDistIndexDtsSha256: contractsDtsHash,
     syncedDestination: path.relative(repoRoot, destRoot).replace(/\\/g, '/'),

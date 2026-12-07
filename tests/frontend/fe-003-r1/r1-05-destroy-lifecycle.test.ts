@@ -30,6 +30,7 @@ import {
   type SaveDomainLock,
 } from '../../../apps/game-client/assets/scripts/app/BusinessRuntimeBridge';
 import { FormalAppController } from '../../../apps/game-client/assets/scripts/app/FormalAppController';
+import { assembleProductionApplication } from '../../../apps/game-client/assets/scripts/app/ProductionRuntimeAssembly';
 import { buildValidatedDevConfigPack } from '../../../apps/game-client/assets/scripts/testing/DevConfigFixture';
 import { RuntimeIdentityProvider } from '../../../apps/game-client/assets/scripts/platform/RuntimeIdentityProvider';
 
@@ -378,6 +379,93 @@ describe('FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification', () => 
         assert.equal(files.writeCalls, 0);
         assert.equal(files.removeCalls, 0);
         assert.deepEqual(files.snapshot(), snapBefore);
+      }
+
+      // Case 4B (FE-003-R2 NEW-03): Real formal assembly RecoveryOwner binding + real ctrl.destroy()
+      // invoked after scan completes and BEFORE first persistent mutation
+      {
+        const { files, lock } = await setupFrozenDir('before-mutation-real-controller');
+        let bundle!: ReturnType<typeof assembleProductionApplication>;
+        bundle = assembleProductionApplication({
+          versions,
+          files,
+          lock,
+          clock,
+          identity,
+          storageDomain: domain,
+          recoveryOwner: { isDestroyed: () => bundle.controller.isDestroyed() },
+        });
+        assert.equal(bundle.bindingMode, 'PRODUCTION_REAL');
+        const ctrl = bundle.controller;
+        await ctrl.initialize();
+        assert.equal(ctrl.getState().persistence.status, 'FROZEN');
+
+        let subscriberCallsAfterDestroy = 0;
+        let uiRenderCallsAfterDestroy = 0;
+        let uiMounted = true;
+        ctrl.subscribe((st) => {
+          if (ctrl.isDestroyed() || !uiMounted) {
+            subscriberCallsAfterDestroy += 1;
+            uiRenderCallsAfterDestroy += 1;
+          }
+          assert.equal(st.destroyed, false);
+        });
+
+        const snapBefore = files.snapshot();
+        files.resetOpCounts();
+        let readsInRecover = 0;
+        files.readHook = () => {
+          readsInRecover += 1;
+          // scan() reads generation, history, tx, slot0, slot1, slot2 (6 reads).
+          // Call REAL controller destroy() right before BE-009 enters mutate().
+          if (readsInRecover === 6) {
+            uiMounted = false;
+            ctrl.destroy();
+          }
+        };
+
+        const recRes = await ctrl.recoverStandard();
+        assert.equal(recRes.outcome, 'CANCELLED_DESTROYED');
+        assert.equal(recRes.mutationStarted, false);
+        assert.equal(ctrl.isDestroyed(), true);
+        assert.equal(ctrl.getState().destroyed, true);
+        assert.equal(files.writeCalls, 0);
+        assert.equal(files.removeCalls, 0);
+        assert.deepEqual(files.snapshot(), snapBefore);
+        assert.equal(subscriberCallsAfterDestroy, 0);
+        assert.equal(uiRenderCallsAfterDestroy, 0);
+
+        // Fresh formal instance in the same storageDomain cleanly recovers & takes over
+        files.readHook = null;
+        let freshBundle!: ReturnType<typeof assembleProductionApplication>;
+        freshBundle = assembleProductionApplication({
+          versions,
+          files,
+          lock,
+          clock,
+          identity,
+          storageDomain: domain,
+          recoveryOwner: { isDestroyed: () => freshBundle.controller.isDestroyed() },
+        });
+        assert.equal(freshBundle.bindingMode, 'PRODUCTION_REAL');
+        const initFresh = await freshBundle.controller.initialize();
+        assert.equal(initFresh.ok, true);
+        assert.equal(freshBundle.controller.getState().persistence.status, 'FROZEN');
+        const recFresh = await freshBundle.controller.recoverStandard();
+        assert.equal(recFresh.outcome, 'RECOVERED_VALID');
+        if (recFresh.outcome === 'RECOVERED_VALID') {
+          assert.equal(recFresh.save.kind, 'VALID');
+        }
+        assert.equal(freshBundle.controller.getState().persistence.status, 'READY');
+        assert.equal(freshBundle.controller.getState().player?.gold, '300');
+        const postTakeoverBuy = await freshBundle.controller.dispatchCommand({
+          type: 'BUY',
+          offerId: 'offer.bait',
+          quantity: '1',
+        });
+        assert.equal(postTakeoverBuy.ok, true);
+        assert.equal(freshBundle.controller.getState().player?.gold, '290');
+        freshBundle.controller.destroy();
       }
 
       // Case 5: Destroy AFTER first persistent mutation started -> COMPLETED_AFTER_DESTROY + clean disk recovery + 0 late notifications

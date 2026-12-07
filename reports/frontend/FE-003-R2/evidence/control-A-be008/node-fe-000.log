@@ -1,0 +1,47 @@
+✔ [NODE/T02/T03] Shared @idle-fishing/game-core golden PRNG, BigInt & BE-000 epoch.be000 hashes (281.7695ms)
+✔ [MOCK-WX/T04] WeChatFilePort CRUD, ENOENT->null, IO/quota errors, path guard & 3-slot save (77.3253ms)
+✔ [NODE-MEMORY/T04/T05/T07] MemoryFilePort 3-slot rotation, fault injection & v1->v2 migration (7.2794ms)
+✔ [MOCK-WX/I01/I05/T08] Local unsubscribe keeps siblings alive; suites dispose wx hooks on normal & fault exits (76.0651ms)
+✔ [MOCK-DOM/I05/T08] Suites dispose DOM visibilitychange listeners on normal & post-subscribe fault exits (36.6397ms)
+✔ [NODE/I03/T08] Unsupported monotonic source freezes +48h jump; rollback/recovery & deadline clamp (0.8748ms)
+✔ [MOCK-WX/I04/T09] Ad SDK single-instance guard, load/show reject cleanup, duplicate callback & 5-case stub (3.288ms)
+✔ [NODE/COMPAT-SAVE] 5bcc9ac save protocol: UNCERTAIN, unknown slot, post-write unreadable, conflict, mixed epoch, UNSUPPORTED & lock mismatch (60.8433ms)
+✔ [NODE/COMPAT-OFFLINE-MIGRATION] 5bcc9ac offline checkpoints, overflow/allowance guards & in-progress FIGHTING/PREPARING migration (10.2566ms)
+✔ [NODE/COMPAT-LEGACY-358B111] Real pre-R1 (358b111) v2 Spike saves load & advance cleanly on 5bcc9ac (49.8443ms)
+✔ [NODE/P1-01/COMPAT-SAVE-BOOT-UNAVAILABLE] Storage probe failure returns STORAGE_UNAVAILABLE (never EMPTY or false COMMITTED) and recovers original save (6.6316ms)
+✔ [NODE/P2-04/COMPAT-SAVE-CONCURRENT-COMMIT] SingleWriterSaveCoordinator prevents double COMMITTED across same & shared-namespace callers (42.2052ms)
+✔ [NODE/P1-03/COMPAT-RUNNER-ZERO-AND-SKIP-GUARD] Supervised Node 24 runner accurately counts nested leaves and blocks early exit / unsafe out-dir (186200.8554ms)
+✔ [NODE/P1-01/TEST-01-A-B-C-D-E] Runtime storage freeze/recovery & WeChat missing-FS fail-closed (N1+N2) (17.8052ms)
+✔ [NODE/P2-05/COMPAT-SAFE-PATH-GUARD] Output dir deletion guard enforces exact allowlist and blocks traversal, roots, UNC & Windows junctions (143.1307ms)
+✔ [NODE/P1-01/A02-UNCERTAIN-CROSS-COORDINATOR-FREEZE] UNCERTAIN freezes the entire shared namespace across ALL coordinator instances until explicit verified loadSafe() (16.83ms)
+✔ [NODE/P1-02/A03-PARTIAL-IO-NO-PREMATURE-UNFREEZE] Partial slot IO unavailability stays frozen and distinguishes missing vs corrupt vs IO error (29.879ms)
+✔ [NODE/A05/CROSS-TAB-LOCK-VS-TASK-ERROR-CLASSIFICATION] Task exception inside Web Lock is not misclassified as CROSS_TAB_LOCK_REJECTED (10.1915ms)
+✔ [NODE/REWORK-04/A02-SHARED-TX-MARKER-PROTOCOL] Persistent tx marker enforces write-ahead gate, fault isolation, crash/reload survival, recovery & domain isolation (53.8828ms)
+✔ [NODE/REWORK-04/P2-IDB-UNAVAILABLE-AND-LEGACY-LOCALSTORAGE] Missing IndexedDB fails closed, never misclassifies browser as Node, and preserves/reports legacy localStorage saves (1.5468ms)
+✔ [NODE/REWORK-05/REV4-01-RECOVERY-SAFETY-MATRIX] Prior-valid EMPTY, partial-IO FROZEN EMPTY, unknown EMPTY, initial-create EMPTY & revision regression (15.2021ms)
+✔ [NODE/REWORK-05/REV4-03-CONTROLLED-CORRUPT-MARKER-RECOVERY] Distinguishes IO vs corrupt vs valid marker and enforces controlled re-verified recovery (12.3198ms)
+✔ [MOCK-WX/REV4-08/1-MARKER-ROUNDTRIP-AND-TRUNCATION] WeChat tx marker roundtrip, list filter & truncated write detection (9.9307ms)
+✔ [MOCK-WX/REV4-08/2-MARKER-WRITE-FAIL] WeChat marker write failure -> STORAGE_UNAVAILABLE, zero slot writes, recovers rev 1 (12.6023ms)
+✔ [MOCK-WX/REV4-08/3-MARKER-READ-FAIL] WeChat marker read failure -> TX_STATE_UNREADABLE, zero slot writes (6.4734ms)
+✔ [MOCK-WX/REV4-08/4-MARKER-CORRUPT-CONTROLLED-RECOVERY] WeChat truncated marker -> TX_STATE_CORRUPT -> controlled recovery preserves slots (9.7573ms)
+✔ [MOCK-WX/REV4-08/5-MARKER-CLEAR-FAIL] WeChat committed-but-unlink-failed -> UNCERTAIN, marker retained, recovers rev 2 (8.7895ms)
+✔ [MOCK-WX/REV4-08/6-PREWRITE-VS-QUOTA-RECOVERY] WeChat deterministic PRE_WRITE_ERROR vs conservative QUOTA freeze + explicit recovery (22.4139ms)
+✔ [MOCK-WX/REV4-08/7-CROSS-COORDINATOR-AND-EMPTY-GUARD] WeChat cross-coordinator UNCERTAIN freeze, lost-slots EMPTY guard & stale CONFLICT (10.4931ms)
+✔ [NODE/REWORK-06/R5-01-CONFIRMED-REVISION-MONOTONIC-GUARD] Confirmed revision floor never regresses across partial IO, slot loss, new coordinator, history-write failure, or corrupt metadata (48.3641ms)
+✔ [NODE/REWORK-06/R5-02-WRITE-CAPABILITY-CHECKPOINT-RECOVERY] Persistent slot write failure keeps frozen until real write capability recovers via zero-gain checkpoint commit (82.5181ms)
+✔ [NODE/REWORK-06/R5-03-RECOVERY-OWNER-CANCELLATION] Queued STANDARD & CONFIRM_CORRUPT_MARKER cancel with zero disk mutation when owner destroyed before mutation (8.9735ms)
+✔ [MOCK-WX/REWORK-06/R5-01-02-03-WECHAT-INVARIANTS] WeChat FilePort enforces monotonic history, truncated history detection, write-verified recovery & owner cancel (7.749ms)
+✔ [NODE/REWORK-07/R5-02-EMPTY-CAPACITY-COUNTEREXAMPLE] Astra 2304/2552 constant-quota initial-create stays frozen until actual initial state persists cleanly (41.4848ms)
+✔ [NODE/REWORK-07/R5-03-PRE-PROBE-CANCELLATION-BOUNDARY] Pre-probe cancellation executes 0 probe writes, post-start probe records mutation truthfully, and probe failure cleans up (4.6771ms)
+✔ [NODE/REWORK-08/R5-02-CROSS-REFRESH-INITIAL-STATE-UNAVAILABLE] Lost pending initial state across reload/new coordinator stays frozen (INITIAL_COMMIT_STATE_UNAVAILABLE) without substituting default state (33.0761ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187630.5226
+
+[FE-000 Test Summary] total=36 pass=36 fail=0 skip=0 todo=0 containerFail=0 procErr=0
+

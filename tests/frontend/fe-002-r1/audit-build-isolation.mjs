@@ -16,6 +16,15 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  collectAllPackageDistInventory,
+  computeBe009InputDigest,
+  FROZEN_BE009_RUNTIME_FINGERPRINT,
+  getActualToolchainMetadata,
+  verifyAgainstFrozenBe009Fingerprint,
+  verifyBe009GitProvenance,
+  verifyRuntimeDistDirectoryParity,
+} from '../../../apps/game-client/scripts/be009-frozen-fingerprint.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRepoRoot = path.resolve(__dirname, '../../..');
@@ -366,43 +375,72 @@ for (const targetName of targets) {
   ) {
     const provPath = path.join(defaultBuildRoot, 'fe003-runtime-provenance.json');
     const cachePath = path.join(defaultBuildRoot, 'fe003-trusted-build-cache.json');
-    const runtimeDistRoot = path.join(defaultRepoRoot, 'apps/game-client/assets/scripts/runtime-dist');
-    let provOk = false;
-    let provDetail = 'provenance missing';
-    if (fs.existsSync(provPath) && fs.existsSync(cachePath) && fs.existsSync(runtimeDistRoot)) {
+    const provenanceFailures = [];
+
+    const gitRes = verifyBe009GitProvenance(defaultRepoRoot);
+    if (!gitRes.ok) {
+      provenanceFailures.push(`gitProvenance: ${gitRes.reason}`);
+    }
+
+    const toolchain = getActualToolchainMetadata(defaultRepoRoot);
+    const inputInfo = gitRes.ok
+      ? computeBe009InputDigest(defaultRepoRoot, gitRes.verifiedBe009Sha, toolchain)
+      : { ok: false, inputDigestSha256: null, missingInput: 'git_failed' };
+    if (!inputInfo.ok) {
+      provenanceFailures.push(`inputDigest computation failed (${inputInfo.missingInput ?? 'unknown'})`);
+    }
+
+    const actualAllDist = collectAllPackageDistInventory(defaultRepoRoot);
+    const rtCheck = verifyRuntimeDistDirectoryParity(defaultRepoRoot);
+    if (!rtCheck.ok) {
+      provenanceFailures.push(...rtCheck.errors);
+    }
+    const fingerprintErrors = verifyAgainstFrozenBe009Fingerprint(rtCheck, toolchain);
+    if (fingerprintErrors.length > 0) {
+      provenanceFailures.push(...fingerprintErrors);
+    }
+
+    if (!fs.existsSync(provPath) || !fs.existsSync(cachePath)) {
+      provenanceFailures.push('missing fe003-runtime-provenance.json or fe003-trusted-build-cache.json');
+    } else {
       try {
         const prov = JSON.parse(fs.readFileSync(provPath, 'utf8'));
         const cache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-        const actualRuntimeFiles = walkFiles(runtimeDistRoot).filter((f) => !f.file.endsWith('.meta'));
-        const actualManifestText =
-          actualRuntimeFiles
-            .map((f) => `${f.sha256}  ${f.file}`)
-            .sort((a, b) => (a.split('  ')[1] < b.split('  ')[1] ? -1 : 1))
-            .join('\n') + '\n';
-        const actualCombined = sha256(Buffer.from(actualManifestText, 'utf8'));
-        const contractsDtsPath = path.join(defaultRepoRoot, 'packages/contracts/dist/index.d.ts');
-        const actualContractsDts = fs.existsSync(contractsDtsPath)
-          ? sha256(fs.readFileSync(contractsDtsPath))
-          : null;
-        provOk =
-          prov.schema === 'fe003-runtime-provenance-v1' &&
-          cache.schema === 'fe003-trusted-build-cache-v1' &&
-          prov.backendFrozenSha === '03c64fc6e1057c9cee8c813450d1b43b447384f4' &&
-          prov.gitProvenanceVerified === true &&
-          prov.protectedPathsZeroDiff === true &&
-          prov.declarationEsmPairingVerified === true &&
-          typeof prov.inputDigestSha256 === 'string' &&
-          prov.inputDigestSha256 === cache.inputDigestSha256 &&
-          prov.trustedCacheManifestSha256 === cache.allDistManifestSha256 &&
-          prov.combinedManifestSha256 === actualCombined &&
-          prov.contractsDistIndexDtsSha256 === actualContractsDts;
-        provDetail = provOk
-          ? `verified ${prov.provenanceSource} combined=${prov.combinedManifestSha256}`
-          : `provenance/cache/runtime-dist mismatch`;
+        if (prov.schema !== 'fe003-runtime-provenance-v1') provenanceFailures.push('invalid provenance schema');
+        if (cache.schema !== 'fe003-trusted-build-cache-v1') provenanceFailures.push('invalid cache schema');
+        if (prov.backendFrozenSha !== FROZEN_BE009_RUNTIME_FINGERPRINT.backendFrozenSha) {
+          provenanceFailures.push('provenance backendFrozenSha mismatch');
+        }
+        if (prov.gitProvenanceVerified !== true || prov.protectedPathsZeroDiff !== true || prov.declarationEsmPairingVerified !== true) {
+          provenanceFailures.push('provenance verification flags not true');
+        }
+        if (!inputInfo.ok || prov.inputDigestSha256 !== inputInfo.inputDigestSha256 || cache.inputDigestSha256 !== inputInfo.inputDigestSha256) {
+          provenanceFailures.push('inputDigestSha256 mismatch against actual repository inputs on disk');
+        }
+        if (cache.allDistManifestSha256 !== actualAllDist.manifestSha256 || prov.trustedCacheManifestSha256 !== actualAllDist.manifestSha256) {
+          provenanceFailures.push('allDistManifestSha256 mismatch against actual packages/*/dist files on disk');
+        }
+        if (prov.combinedManifestSha256 !== rtCheck.combinedManifestSha256 || prov.combinedManifestSha256 !== FROZEN_BE009_RUNTIME_FINGERPRINT.expectedCombinedManifestSha256) {
+          provenanceFailures.push('combinedManifestSha256 mismatch against runtime-dist and/or frozen BE-009 fingerprint');
+        }
+        if (prov.contractsDistIndexDtsSha256 !== rtCheck.contractsDistIndexDtsSha256 || cache.contractsDistIndexDtsSha256 !== rtCheck.contractsDistIndexDtsSha256) {
+          provenanceFailures.push('contractsDistIndexDtsSha256 mismatch against disk or frozen BE-009 fingerprint');
+        }
+        if (prov.syncedFileCount !== FROZEN_BE009_RUNTIME_FINGERPRINT.expectedSyncedFileCount || prov.mjsModuleCount !== FROZEN_BE009_RUNTIME_FINGERPRINT.expectedMjsModuleCount) {
+          provenanceFailures.push('syncedFileCount / mjsModuleCount mismatch against frozen BE-009 baseline');
+        }
+        if (cache.nodeVersion !== toolchain.node || prov.versions?.node !== toolchain.node || cache.typescriptVersion !== toolchain.typescript || prov.versions?.typescript !== toolchain.typescript) {
+          provenanceFailures.push('recorded Node.js / TypeScript toolchain metadata mismatch against actual host toolchain');
+        }
       } catch (e) {
-        provDetail = `provenance parse error: ${e instanceof Error ? e.message : String(e)}`;
+        provenanceFailures.push(`provenance/cache parse error: ${e instanceof Error ? e.message : String(e)}`);
       }
     }
+
+    const provOk = provenanceFailures.length === 0;
+    const provDetail = provOk
+      ? `verified independent frozen BE-009 fingerprint combined=${rtCheck.combinedManifestSha256} node=${toolchain.node} ts=${toolchain.typescript}`
+      : provenanceFailures.join('; ');
     addCheck('fe003_be009_runtime_provenance_verified', provOk, provDetail);
   }
 

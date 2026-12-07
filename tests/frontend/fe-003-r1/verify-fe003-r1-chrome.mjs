@@ -24,7 +24,10 @@ const repoRoot = path.resolve(__dirname, '../../..');
 const prodBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile');
 const devBuildDir = path.join(repoRoot, 'apps/game-client/build/web-mobile-fe003-dev');
 const compiledRoot = path.join(__dirname, '.compiled');
-const evidenceDir = path.join(repoRoot, 'reports/frontend/FE-003-R1/evidence/chrome');
+const outDirArg = process.argv.find((a) => a.startsWith('--out-dir='))?.slice('--out-dir='.length);
+const evidenceDir = outDirArg
+  ? path.resolve(repoRoot, outDirArg)
+  : path.join(repoRoot, 'reports/frontend/FE-003-R1/evidence/chrome');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -462,7 +465,6 @@ try {
     const probeExisting = await port.probeAvailability();
     const probeRw = await noCreatePort.probeAvailability({
       mode: 'VERIFY_READ_WRITE',
-      probeDatabaseName: 'idle_fishing_r1_explicit_probe',
     });
     const dbsAfterRw = (await indexedDB.databases()).map((d) => d.name);
 

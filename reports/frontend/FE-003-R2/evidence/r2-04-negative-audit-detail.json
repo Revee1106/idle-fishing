@@ -1,0 +1,763 @@
+{
+  "schema": "fe002-r1-build-isolation-audit-v1",
+  "auditedAtUtc": "2026-12-07T05:04:22.326Z",
+  "buildRoot": "E:\\idle-fishing-review-output\\FE-002-R1\\candidate\\apps\\game-client\\build",
+  "overallStatus": "FAIL",
+  "targets": {
+    "web-mobile": {
+      "status": "FAIL",
+      "fileCount": 36,
+      "totalBytes": 2802541,
+      "bundleDigestSha256": "94113981725315d10bb07e9021151dc2b1e26f450bf0c113b23567690c00b46f",
+      "launchScene": "db://assets/scenes/MainGame.scene",
+      "mainScenes": {
+        "db://assets/scenes/MainGame.scene": 0
+      },
+      "mainModuleDepsCount": 117,
+      "mainModuleDeps": [
+        "./BusinessRuntimeBridge.ts",
+        "./ErrorMessages.ts",
+        "./FormalAppController.ts",
+        "./FormalAppEntry.ts",
+        "./GameForegroundTicker.ts",
+        "./ProductionRuntimeAssembly.ts",
+        "./ShellNavigation.ts",
+        "./ViewportSafeArea.ts",
+        "./BootEntry.ts",
+        "./FormalGameBootEntry.ts",
+        "./BrowserFilePort.ts",
+        "./ExperimentalAdProvider.ts",
+        "./FaultInjectingFilePort.ts",
+        "./PlatformTypes.ts",
+        "./PlatformVerificationSuite.ts",
+        "./SingleWriterSaveCoordinator.ts",
+        "./WeChatClockProvider.ts",
+        "./WeChatFilePort.ts",
+        "./WeChatLifecycleProvider.ts",
+        "./ad-policy.mjs",
+        "./application.mjs",
+        "./index6.mjs",
+        "./pagination.mjs",
+        "./ports.mjs",
+        "./queue.mjs",
+        "./views.mjs",
+        "./canonical.mjs",
+        "./config-api.mjs",
+        "./curve.mjs",
+        "./index3.mjs",
+        "./json-schema.mjs",
+        "./manifest.mjs",
+        "./schema.mjs",
+        "./semantics.mjs",
+        "./sha256.mjs",
+        "./span.mjs",
+        "./strict-json.mjs",
+        "./sustain-difficulty-certification.mjs",
+        "./util.mjs",
+        "./version-resolver.mjs",
+        "./wait-rate-certification.mjs",
+        "./work-quantization.mjs",
+        "./advance.mjs",
+        "./bite.mjs",
+        "./catch-facts.mjs",
+        "./commands.mjs",
+        "./gold.mjs",
+        "./index8.mjs",
+        "./ownership.mjs",
+        "./rewards.mjs",
+        "./settle.mjs",
+        "./settlement-assets.mjs",
+        "./settlement.mjs",
+        "./stages.mjs",
+        "./start.mjs",
+        "./state.mjs",
+        "./terminal.mjs",
+        "./world.mjs",
+        "./condition.mjs",
+        "./environment-data.mjs",
+        "./index2.mjs",
+        "./projection.mjs",
+        "./scheduler.mjs",
+        "./weather.mjs",
+        "./world-time.mjs",
+        "./faults.mjs",
+        "./draw.mjs",
+        "./index.mjs",
+        "./nat.mjs",
+        "./numeric.mjs",
+        "./admission.mjs",
+        "./aquarium.mjs",
+        "./capture.mjs",
+        "./conditions.mjs",
+        "./distribution-math.mjs",
+        "./distribution.mjs",
+        "./economy.mjs",
+        "./experience.mjs",
+        "./index4.mjs",
+        "./individual.mjs",
+        "./invariants.mjs",
+        "./model-environment.mjs",
+        "./stats.mjs",
+        "./time.mjs",
+        "./index5.mjs",
+        "./random-api.mjs",
+        "./streams.mjs",
+        "./utf8.mjs",
+        "./xoshiro.mjs",
+        "./clock.mjs",
+        "./index7.mjs",
+        "./work.mjs",
+        "./SharedCoreBridge.ts",
+        "./DevConfigFixture.ts",
+        "./DevRuntimePorts.ts",
+        "./Fe002DevBootEntry.ts",
+        "./MockApplicationApi.ts",
+        "./CodeFirstFactory.ts",
+        "./ConfirmDialog.ts",
+        "./FormalShellView.ts",
+        "./GameTheme.ts",
+        "./MainGameShellView.ts",
+        "./OverviewPage.ts",
+        "./PageRouter.ts",
+        "./PlatformPage.ts",
+        "./ResponsiveCanvas.ts",
+        "./AdsPanel.ts",
+        "./AquariumPanel.ts",
+        "./CollectionPanel.ts",
+        "./FishingMainPanel.ts",
+        "./GearAndRegionPanel.ts",
+        "./PanelTypes.ts",
+        "./PoliciesPanel.ts",
+        "./SaveAndReportsPanel.ts",
+        "./ShopPanel.ts",
+        "./StatsPanel.ts",
+        "./WarehousePanel.ts"
+      ],
+      "registeredModulesCount": 133,
+      "subpackages": [],
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\idle-fishing-review-output\\FE-002-R1\\candidate\\apps\\game-client\\build\\web-mobile"
+        },
+        {
+          "name": "formal_launch_scene_main_game",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/MainGame.scene"
+        },
+        {
+          "name": "formal_only_main_game_scene_in_configs",
+          "status": "PASS",
+          "detail": "sceneUrls=[\"db://assets/scenes/MainGame.scene\"]"
+        },
+        {
+          "name": "formal_zero_dev_modules_registered",
+          "status": "FAIL",
+          "detail": "[{\"modName\":\"DevConfigFixture.ts\",\"hitInDeps\":[\"./DevConfigFixture.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevConfigFixture.ts\"]},{\"modName\":\"DevRuntimePorts.ts\",\"hitInDeps\":[\"./DevRuntimePorts.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevRuntimePorts.ts\"]},{\"modName\":\"Fe002DevBootEntry.ts\",\"hitInDeps\":[\"./Fe002DevBootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/Fe002DevBootEntry.ts\"]},{\"modName\":\"MockApplicationApi.ts\",\"hitInDeps\":[\"./MockApplicationApi.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/MockApplicationApi.ts\"]},{\"modName\":\"BootEntry.ts\",\"hitInDeps\":[\"./BootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BootEntry.ts\"]},{\"modName\":\"FaultInjectingFilePort.ts\",\"hitInDeps\":[\"./FaultInjectingFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FaultInjectingFilePort.ts\"]},{\"modName\":\"ExperimentalAdProvider.ts\",\"hitInDeps\":[\"./ExperimentalAdProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ExperimentalAdProvider.ts\"]},{\"modName\":\"PlatformVerificationSuite.ts\",\"hitInDeps\":[\"./PlatformVerificationSuite.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformVerificationSuite.ts\"]},{\"modName\":\"BrowserFilePort.ts\",\"hitInDeps\":[\"./BrowserFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BrowserFilePort.ts\"]},{\"modName\":\"WeChatClockProvider.ts\",\"hitInDeps\":[\"./WeChatClockProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatClockProvider.ts\"]},{\"modName\":\"WeChatFilePort.ts\",\"hitInDeps\":[\"./WeChatFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatFilePort.ts\"]},{\"modName\":\"SingleWriterSaveCoordinator.ts\",\"hitInDeps\":[\"./SingleWriterSaveCoordinator.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SingleWriterSaveCoordinator.ts\"]},{\"modName\":\"OverviewPage.ts\",\"hitInDeps\":[\"./OverviewPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/OverviewPage.ts\"]},{\"modName\":\"PlatformPage.ts\",\"hitInDeps\":[\"./PlatformPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformPage.ts\"]},{\"modName\":\"PageRouter.ts\",\"hitInDeps\":[\"./PageRouter.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PageRouter.ts\"]},{\"modName\":\"ResponsiveCanvas.ts\",\"hitInDeps\":[\"./ResponsiveCanvas.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ResponsiveCanvas.ts\"]},{\"modName\":\"FormalShellView.ts\",\"hitInDeps\":[\"./FormalShellView.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FormalShellView.ts\"]},{\"modName\":\"SharedCoreBridge.ts\",\"hitInDeps\":[\"./SharedCoreBridge.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SharedCoreBridge.ts\"]}]"
+        },
+        {
+          "name": "formal_zero_dev_markers_in_artifacts",
+          "status": "FAIL",
+          "detail": "[{\"marker\":\"DevConfigFixture\",\"file\":\"assets/main/index.js\",\"offset\":188418,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevConfigFixture.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevRuntimePorts\",\"file\":\"assets/main/index.js\",\"offset\":202870,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevRuntimePorts.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevMemorySaveRepository\",\"file\":\"assets/main/index.js\",\"offset\":207059,\"excerpt\":\"his.seed}}]),e}()),f=e(\\\"DevMemorySaveRepository\\\",function(){function e(){var t=\"},{\"marker\":\"DevFakeAdCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":213550,\"excerpt\":\"uments)})}]),e}()),g=e(\\\"DevFakeAdCoordinator\\\",function(){function e(){var t=\"},{\"marker\":\"DevControllableClock\",\"file\":\"assets/main/index.js\",\"offset\":205638,\"excerpt\":\"Ports\\\",void 0);var m=e(\\\"DevControllableClock\\\",function(){function e(t){var i\"},{\"marker\":\"DevIdentityProvider\",\"file\":\"assets/main/index.js\",\"offset\":206721,\"excerpt\":\"allMs-e)}}]),e}()),p=e(\\\"DevIdentityProvider\\\",function(){function e(){var t=\"},{\"marker\":\"DevDeleteEvidencePort\",\"file\":\"assets/main/index.js\",\"offset\":213288,\"excerpt\":\"uments)})}]),e}()),E=e(\\\"DevDeleteEvidencePort\\\",function(){function e(t){n(thi\"},{\"marker\":\"createControlledOfflineReportFixture\",\"file\":\"assets/main/index.js\",\"offset\":203584,\"excerpt\":\"e(JSON.stringify(e))}e({createControlledOfflineReportFixture:R,createDevCorruptMarkerPreview\"},{\"marker\":\"createIsolatedDevGameApplication\",\"file\":\"assets/main/index.js\",\"offset\":204549,\"excerpt\":\"otsSnapshotSha256:c}}}},createIsolatedDevGameApplication:function(e){var t,n,o,r;if(!0!=\"},{\"marker\":\"createExplicitDevMockShell\",\"file\":\"assets/main/index.js\",\"offset\":384186,\"excerpt\":\"],execute:function(){e({createExplicitDevMockShell:function(e){if(!0!==e.explicitD\"},{\"marker\":\"Fe002DevBootEntry\",\"file\":\"assets/main/index.js\",\"offset\":248980,\"excerpt\":\"ter(\\\"chunks:///_virtual/Fe002DevBootEntry.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"MockApplicationApi\",\"file\":\"assets/main/index.js\",\"offset\":364906,\"excerpt\":\"e002DevBootEntry.ts\\\",\\\"./MockApplicationApi.ts\\\",\\\"./CodeFirstFactory.ts\\\",\\\"./\"},{\"marker\":\"/_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59363,\"excerpt\":\"stem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"chunks:///_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59354,\"excerpt\":\"}}));\\n\\nSystem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"FaultInjectingFilePort\",\"file\":\"assets/main/index.js\",\"offset\":243067,\"excerpt\":\"ter(\\\"chunks:///_virtual/FaultInjectingFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdProvider\",\"file\":\"assets/main/index.js\",\"offset\":239145,\"excerpt\":\"ter(\\\"chunks:///_virtual/ExperimentalAdProvider.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdStubCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":241326,\"excerpt\":\"rguments)})}]),e}()),e(\\\"ExperimentalAdStubCoordinator\\\",function(){function e(){a(this\"},{\"marker\":\"PlatformVerificationSuite\",\"file\":\"assets/main/index.js\",\"offset\":59469,\"excerpt\":\"\\\"./PlatformTypes.ts\\\",\\\"./PlatformVerificationSuite.ts\\\",\\\"./SingleWriterSaveCoordina\"},{\"marker\":\"BrowserFilePort\",\"file\":\"assets/main/index.js\",\"offset\":82460,\"excerpt\":\"ter(\\\"chunks:///_virtual/BrowserFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"WeChatClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":299698,\"excerpt\":\"nRuntimeAssembly.ts\\\",\\\"./WeChatClockProvider.ts\\\",\\\"./MainGameShellView.ts\\\"],(\"},{\"marker\":\"WeChatFilePort\",\"file\":\"assets/main/index.js\",\"offset\":59537,\"excerpt\":\"rSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./WeChatLifecycleProvider.\"},{\"marker\":\"SingleWriterSaveCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":59502,\"excerpt\":\"erificationSuite.ts\\\",\\\"./SingleWriterSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./We\"},{\"marker\":\"OverviewPage\",\"file\":\"assets/main/index.js\",\"offset\":59614,\"excerpt\":\"CodeFirstFactory.ts\\\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./Platfo\"},{\"marker\":\"PlatformPage\",\"file\":\"assets/main/index.js\",\"offset\":59652,\"excerpt\":\"s\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(f\"},{\"marker\":\"PageRouter\",\"file\":\"assets/main/index.js\",\"offset\":59634,\"excerpt\":\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./Resp\"},{\"marker\":\"ResponsiveCanvas\",\"file\":\"assets/main/index.js\",\"offset\":59672,\"excerpt\":\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(function(e){var t,r,o,i,n\"},{\"marker\":\"FormalShellView\",\"file\":\"assets/main/index.js\",\"offset\":302042,\"excerpt\":\"ter(\\\"chunks:///_virtual/FormalShellView.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"SharedCoreBridge\",\"file\":\"assets/main/index.js\",\"offset\":364810,\"excerpt\":\"x7.mjs\\\",\\\"./work.mjs\\\",\\\"./SharedCoreBridge.ts\\\",\\\"./DevConfigFixture.ts\\\",\\\"./\"},{\"marker\":\"MemoryFilePort\",\"file\":\"assets/main/index.js\",\"offset\":102714,\"excerpt\":\")})}]),e}());var T=1;e(\\\"MemoryFilePort\\\",function(){function e(){var t=\"},{\"marker\":\"VirtualClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":434481,\"excerpt\":\"untimeClockProvider,w=e.VirtualClockProvider,v=e.MonotonicTimelineGuard},fun\"},{\"marker\":\"__FE002_DEV_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":250980,\"excerpt\":\"is.isValid&&(globalThis.__FE002_DEV_HARNESS__={ready:!0,entry:\\\"Fe002DevBootEn\"},{\"marker\":\"__SPIKE_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":80723,\"excerpt\":\"hedule(K,.5),globalThis.__SPIKE_HARNESS__={ready:!0,env:g(),getCurrentPag\"},{\"marker\":\"DEV_INJECTED_UNCERTAIN\",\"file\":\"assets/main/index.js\",\"offset\":251709,\"excerpt\":\"ind:\\\"UNCERTAIN\\\",detail:\\\"DEV_INJECTED_UNCERTAIN\\\"}),r.controller.dispatchCommand\"},{\"marker\":\"pack.fe002.dev.isolated\",\"file\":\"assets/main/index.js\",\"offset\":189987,\"excerpt\":\"(\\\"DEV_CONTENT_PACK_ID\\\",\\\"pack.fe002.dev.isolated\\\");function g(){var e=arguments.\"},{\"marker\":\"region.secret\",\"file\":\"assets/main/index.js\",\"offset\":196923,\"excerpt\":\"her.pond\\\",eventIds:[]},\\\"region.secret\\\":{id:\\\"region.secret\\\",nameKey:\\\"n\"},{\"marker\":\"species.hidden\",\"file\":\"assets/main/index.js\",\"offset\":199255,\"excerpt\":\"],publicRegionIds:[]}),\\\"species.hidden\\\":y(\\\"species.hidden\\\",\\\"name.speci\"},{\"marker\":\"achievement.hidden\",\"file\":\"assets/main/index.js\",\"offset\":200905,\"excerpt\":\"dId:\\\"reward.ach.gold\\\"},\\\"achievement.hidden\\\":{id:\\\"achievement.hidden\\\",nameK\"},{\"marker\":\"achievement.complex\",\"file\":\"assets/main/index.js\",\"offset\":200667,\"excerpt\":\":\\\"catch\\\",stageOrder:1},\\\"achievement.complex\\\":{id:\\\"achievement.complex\\\",name\"},{\"marker\":\"rod.special\",\"file\":\"assets/main/index.js\",\"offset\":195102,\"excerpt\":\"erM:90,useCondition:r},\\\"rod.special\\\":{id:\\\"rod.special\\\",nameKey:\\\"nam\"}]"
+        },
+        {
+          "name": "formal_required_production_symbols_present",
+          "status": "FAIL",
+          "detail": "missing=[\"createPersistentGameApplication\",\"ThreeSlotSaveRepository\",\"createWebSaveDomainLock\",\"WebIndexedDbFilePort\",\"WeChatFsFilePort\",\"RuntimeIdentityProvider\"]"
+        },
+        {
+          "name": "formal_zero_node_builtins",
+          "status": "PASS",
+          "detail": "0 node:* imports"
+        },
+        {
+          "name": "formal_web_zero_spike_assets",
+          "status": "FAIL",
+          "detail": "[{\"file\":\"assets/spike-pack/config.json\",\"size\":563,\"sha256\":\"e543508fbe99a1ffc8043c9b03af5d5208971ae4556c2c34c7baaac3a6049fd5\"},{\"file\":\"assets/spike-pack/import/47/47cd4a6d-1822-4566-8f1f-d589e3abc836.json\",\"size\":292,\"sha256\":\"acfdbff46d04c99717489c2bba64567c154a10650cde03a0e45c97713ac6377c\"},{\"file\":\"assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90.json\",\"size\":72,\"sha256\":\"60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d\"},{\"file\":\"assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json\",\"size\":149,\"sha256\":\"2fb84b20c666e52623924461299e978d8563bb9f8a14b2cdc0eff97dbf29e24e\"},{\"file\":\"assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@f9941.json\",\"size\":600,\"sha256\":\"189a85e1baf3133cc8a7ee782e0cfe63ef2326370648f9a339064cfd2541fe08\"},{\"file\":\"assets/spike-pack/index.js\",\"size\":608,\"sha256\":\"726506eddb11fff465792eaa8b05bedc262759fff4444d8a5b0871ecd450250b\"},{\"file\":\"assets/spike-pack/native/99/99611724-5348-4028-858a-4fc3a5c16d90.png\",\"size\":313,\"sha256\":\"a9733687991f1c6596bd3c0279ad94762289cecbeef676e70763f014c5544707\"}]"
+        }
+      ],
+      "failures": [
+        "formal_zero_dev_modules_registered: [{\"modName\":\"DevConfigFixture.ts\",\"hitInDeps\":[\"./DevConfigFixture.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevConfigFixture.ts\"]},{\"modName\":\"DevRuntimePorts.ts\",\"hitInDeps\":[\"./DevRuntimePorts.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevRuntimePorts.ts\"]},{\"modName\":\"Fe002DevBootEntry.ts\",\"hitInDeps\":[\"./Fe002DevBootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/Fe002DevBootEntry.ts\"]},{\"modName\":\"MockApplicationApi.ts\",\"hitInDeps\":[\"./MockApplicationApi.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/MockApplicationApi.ts\"]},{\"modName\":\"BootEntry.ts\",\"hitInDeps\":[\"./BootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BootEntry.ts\"]},{\"modName\":\"FaultInjectingFilePort.ts\",\"hitInDeps\":[\"./FaultInjectingFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FaultInjectingFilePort.ts\"]},{\"modName\":\"ExperimentalAdProvider.ts\",\"hitInDeps\":[\"./ExperimentalAdProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ExperimentalAdProvider.ts\"]},{\"modName\":\"PlatformVerificationSuite.ts\",\"hitInDeps\":[\"./PlatformVerificationSuite.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformVerificationSuite.ts\"]},{\"modName\":\"BrowserFilePort.ts\",\"hitInDeps\":[\"./BrowserFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BrowserFilePort.ts\"]},{\"modName\":\"WeChatClockProvider.ts\",\"hitInDeps\":[\"./WeChatClockProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatClockProvider.ts\"]},{\"modName\":\"WeChatFilePort.ts\",\"hitInDeps\":[\"./WeChatFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatFilePort.ts\"]},{\"modName\":\"SingleWriterSaveCoordinator.ts\",\"hitInDeps\":[\"./SingleWriterSaveCoordinator.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SingleWriterSaveCoordinator.ts\"]},{\"modName\":\"OverviewPage.ts\",\"hitInDeps\":[\"./OverviewPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/OverviewPage.ts\"]},{\"modName\":\"PlatformPage.ts\",\"hitInDeps\":[\"./PlatformPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformPage.ts\"]},{\"modName\":\"PageRouter.ts\",\"hitInDeps\":[\"./PageRouter.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PageRouter.ts\"]},{\"modName\":\"ResponsiveCanvas.ts\",\"hitInDeps\":[\"./ResponsiveCanvas.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ResponsiveCanvas.ts\"]},{\"modName\":\"FormalShellView.ts\",\"hitInDeps\":[\"./FormalShellView.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FormalShellView.ts\"]},{\"modName\":\"SharedCoreBridge.ts\",\"hitInDeps\":[\"./SharedCoreBridge.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SharedCoreBridge.ts\"]}]",
+        "formal_zero_dev_markers_in_artifacts: [{\"marker\":\"DevConfigFixture\",\"file\":\"assets/main/index.js\",\"offset\":188418,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevConfigFixture.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevRuntimePorts\",\"file\":\"assets/main/index.js\",\"offset\":202870,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevRuntimePorts.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevMemorySaveRepository\",\"file\":\"assets/main/index.js\",\"offset\":207059,\"excerpt\":\"his.seed}}]),e}()),f=e(\\\"DevMemorySaveRepository\\\",function(){function e(){var t=\"},{\"marker\":\"DevFakeAdCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":213550,\"excerpt\":\"uments)})}]),e}()),g=e(\\\"DevFakeAdCoordinator\\\",function(){function e(){var t=\"},{\"marker\":\"DevControllableClock\",\"file\":\"assets/main/index.js\",\"offset\":205638,\"excerpt\":\"Ports\\\",void 0);var m=e(\\\"DevControllableClock\\\",function(){function e(t){var i\"},{\"marker\":\"DevIdentityProvider\",\"file\":\"assets/main/index.js\",\"offset\":206721,\"excerpt\":\"allMs-e)}}]),e}()),p=e(\\\"DevIdentityProvider\\\",function(){function e(){var t=\"},{\"marker\":\"DevDeleteEvidencePort\",\"file\":\"assets/main/index.js\",\"offset\":213288,\"excerpt\":\"uments)})}]),e}()),E=e(\\\"DevDeleteEvidencePort\\\",function(){function e(t){n(thi\"},{\"marker\":\"createControlledOfflineReportFixture\",\"file\":\"assets/main/index.js\",\"offset\":203584,\"excerpt\":\"e(JSON.stringify(e))}e({createControlledOfflineReportFixture:R,createDevCorruptMarkerPreview\"},{\"marker\":\"createIsolatedDevGameApplication\",\"file\":\"assets/main/index.js\",\"offset\":204549,\"excerpt\":\"otsSnapshotSha256:c}}}},createIsolatedDevGameApplication:function(e){var t,n,o,r;if(!0!=\"},{\"marker\":\"createExplicitDevMockShell\",\"file\":\"assets/main/index.js\",\"offset\":384186,\"excerpt\":\"],execute:function(){e({createExplicitDevMockShell:function(e){if(!0!==e.explicitD\"},{\"marker\":\"Fe002DevBootEntry\",\"file\":\"assets/main/index.js\",\"offset\":248980,\"excerpt\":\"ter(\\\"chunks:///_virtual/Fe002DevBootEntry.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"MockApplicationApi\",\"file\":\"assets/main/index.js\",\"offset\":364906,\"excerpt\":\"e002DevBootEntry.ts\\\",\\\"./MockApplicationApi.ts\\\",\\\"./CodeFirstFactory.ts\\\",\\\"./\"},{\"marker\":\"/_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59363,\"excerpt\":\"stem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"chunks:///_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59354,\"excerpt\":\"}}));\\n\\nSystem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"FaultInjectingFilePort\",\"file\":\"assets/main/index.js\",\"offset\":243067,\"excerpt\":\"ter(\\\"chunks:///_virtual/FaultInjectingFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdProvider\",\"file\":\"assets/main/index.js\",\"offset\":239145,\"excerpt\":\"ter(\\\"chunks:///_virtual/ExperimentalAdProvider.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdStubCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":241326,\"excerpt\":\"rguments)})}]),e}()),e(\\\"ExperimentalAdStubCoordinator\\\",function(){function e(){a(this\"},{\"marker\":\"PlatformVerificationSuite\",\"file\":\"assets/main/index.js\",\"offset\":59469,\"excerpt\":\"\\\"./PlatformTypes.ts\\\",\\\"./PlatformVerificationSuite.ts\\\",\\\"./SingleWriterSaveCoordina\"},{\"marker\":\"BrowserFilePort\",\"file\":\"assets/main/index.js\",\"offset\":82460,\"excerpt\":\"ter(\\\"chunks:///_virtual/BrowserFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"WeChatClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":299698,\"excerpt\":\"nRuntimeAssembly.ts\\\",\\\"./WeChatClockProvider.ts\\\",\\\"./MainGameShellView.ts\\\"],(\"},{\"marker\":\"WeChatFilePort\",\"file\":\"assets/main/index.js\",\"offset\":59537,\"excerpt\":\"rSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./WeChatLifecycleProvider.\"},{\"marker\":\"SingleWriterSaveCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":59502,\"excerpt\":\"erificationSuite.ts\\\",\\\"./SingleWriterSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./We\"},{\"marker\":\"OverviewPage\",\"file\":\"assets/main/index.js\",\"offset\":59614,\"excerpt\":\"CodeFirstFactory.ts\\\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./Platfo\"},{\"marker\":\"PlatformPage\",\"file\":\"assets/main/index.js\",\"offset\":59652,\"excerpt\":\"s\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(f\"},{\"marker\":\"PageRouter\",\"file\":\"assets/main/index.js\",\"offset\":59634,\"excerpt\":\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./Resp\"},{\"marker\":\"ResponsiveCanvas\",\"file\":\"assets/main/index.js\",\"offset\":59672,\"excerpt\":\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(function(e){var t,r,o,i,n\"},{\"marker\":\"FormalShellView\",\"file\":\"assets/main/index.js\",\"offset\":302042,\"excerpt\":\"ter(\\\"chunks:///_virtual/FormalShellView.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"SharedCoreBridge\",\"file\":\"assets/main/index.js\",\"offset\":364810,\"excerpt\":\"x7.mjs\\\",\\\"./work.mjs\\\",\\\"./SharedCoreBridge.ts\\\",\\\"./DevConfigFixture.ts\\\",\\\"./\"},{\"marker\":\"MemoryFilePort\",\"file\":\"assets/main/index.js\",\"offset\":102714,\"excerpt\":\")})}]),e}());var T=1;e(\\\"MemoryFilePort\\\",function(){function e(){var t=\"},{\"marker\":\"VirtualClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":434481,\"excerpt\":\"untimeClockProvider,w=e.VirtualClockProvider,v=e.MonotonicTimelineGuard},fun\"},{\"marker\":\"__FE002_DEV_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":250980,\"excerpt\":\"is.isValid&&(globalThis.__FE002_DEV_HARNESS__={ready:!0,entry:\\\"Fe002DevBootEn\"},{\"marker\":\"__SPIKE_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":80723,\"excerpt\":\"hedule(K,.5),globalThis.__SPIKE_HARNESS__={ready:!0,env:g(),getCurrentPag\"},{\"marker\":\"DEV_INJECTED_UNCERTAIN\",\"file\":\"assets/main/index.js\",\"offset\":251709,\"excerpt\":\"ind:\\\"UNCERTAIN\\\",detail:\\\"DEV_INJECTED_UNCERTAIN\\\"}),r.controller.dispatchCommand\"},{\"marker\":\"pack.fe002.dev.isolated\",\"file\":\"assets/main/index.js\",\"offset\":189987,\"excerpt\":\"(\\\"DEV_CONTENT_PACK_ID\\\",\\\"pack.fe002.dev.isolated\\\");function g(){var e=arguments.\"},{\"marker\":\"region.secret\",\"file\":\"assets/main/index.js\",\"offset\":196923,\"excerpt\":\"her.pond\\\",eventIds:[]},\\\"region.secret\\\":{id:\\\"region.secret\\\",nameKey:\\\"n\"},{\"marker\":\"species.hidden\",\"file\":\"assets/main/index.js\",\"offset\":199255,\"excerpt\":\"],publicRegionIds:[]}),\\\"species.hidden\\\":y(\\\"species.hidden\\\",\\\"name.speci\"},{\"marker\":\"achievement.hidden\",\"file\":\"assets/main/index.js\",\"offset\":200905,\"excerpt\":\"dId:\\\"reward.ach.gold\\\"},\\\"achievement.hidden\\\":{id:\\\"achievement.hidden\\\",nameK\"},{\"marker\":\"achievement.complex\",\"file\":\"assets/main/index.js\",\"offset\":200667,\"excerpt\":\":\\\"catch\\\",stageOrder:1},\\\"achievement.complex\\\":{id:\\\"achievement.complex\\\",name\"},{\"marker\":\"rod.special\",\"file\":\"assets/main/index.js\",\"offset\":195102,\"excerpt\":\"erM:90,useCondition:r},\\\"rod.special\\\":{id:\\\"rod.special\\\",nameKey:\\\"nam\"}]",
+        "formal_required_production_symbols_present: missing=[\"createPersistentGameApplication\",\"ThreeSlotSaveRepository\",\"createWebSaveDomainLock\",\"WebIndexedDbFilePort\",\"WeChatFsFilePort\",\"RuntimeIdentityProvider\"]",
+        "formal_web_zero_spike_assets: [{\"file\":\"assets/spike-pack/config.json\",\"size\":563,\"sha256\":\"e543508fbe99a1ffc8043c9b03af5d5208971ae4556c2c34c7baaac3a6049fd5\"},{\"file\":\"assets/spike-pack/import/47/47cd4a6d-1822-4566-8f1f-d589e3abc836.json\",\"size\":292,\"sha256\":\"acfdbff46d04c99717489c2bba64567c154a10650cde03a0e45c97713ac6377c\"},{\"file\":\"assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90.json\",\"size\":72,\"sha256\":\"60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d\"},{\"file\":\"assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json\",\"size\":149,\"sha256\":\"2fb84b20c666e52623924461299e978d8563bb9f8a14b2cdc0eff97dbf29e24e\"},{\"file\":\"assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@f9941.json\",\"size\":600,\"sha256\":\"189a85e1baf3133cc8a7ee782e0cfe63ef2326370648f9a339064cfd2541fe08\"},{\"file\":\"assets/spike-pack/index.js\",\"size\":608,\"sha256\":\"726506eddb11fff465792eaa8b05bedc262759fff4444d8a5b0871ecd450250b\"},{\"file\":\"assets/spike-pack/native/99/99611724-5348-4028-858a-4fc3a5c16d90.png\",\"size\":313,\"sha256\":\"a9733687991f1c6596bd3c0279ad94762289cecbeef676e70763f014c5544707\"}]"
+      ],
+      "files": [
+        {
+          "file": "application.js",
+          "size": 3302,
+          "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+        },
+        {
+          "file": "assets/internal/config.json",
+          "size": 1925,
+          "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+        },
+        {
+          "file": "assets/internal/import/0b/0b0f7a282.json",
+          "size": 183708,
+          "sha256": "4436abc5b0607e56136f40624532487c1843327950c3ada497ed3986e70218d1"
+        },
+        {
+          "file": "assets/internal/index.js",
+          "size": 47689,
+          "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+        },
+        {
+          "file": "assets/main/config.json",
+          "size": 588,
+          "sha256": "a4f7f73aa50f0f747e24c61e89c2f22884a76f82068dd77a2844e6e2c307f94d"
+        },
+        {
+          "file": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+          "size": 192,
+          "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+        },
+        {
+          "file": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+          "size": 480,
+          "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+        },
+        {
+          "file": "assets/main/import/fe/fe002101-4a1b-4c2d-8e3f-112233445566.json",
+          "size": 1877,
+          "sha256": "7c8f2c4c46d0037a4095476737ce2ae5930a93bf3baba74853a57070b1a4c88c"
+        },
+        {
+          "file": "assets/main/index.js",
+          "size": 784477,
+          "sha256": "68051c23e2ce75ef3a9bea5aa6123bcf7a726fc5a918abdfbe78c5e9e203878c"
+        },
+        {
+          "file": "assets/resources/config.json",
+          "size": 823,
+          "sha256": "0f575fa5b94ae15ec8f8104f4ec9a55155e8618d6876b3dc5eb14f00510f732a"
+        },
+        {
+          "file": "assets/resources/import/04/048311957.json",
+          "size": 119,
+          "sha256": "5488da76b80908e60dbbedf0430e75037ed02214781f6f9fa6090e32f1e0e9c2"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+          "size": 523,
+          "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+        },
+        {
+          "file": "assets/resources/import/5f/5fb4e05a-39ab-4e9a-95f2-b038a3580d40.json",
+          "size": 823,
+          "sha256": "0079989e12854703fa5ae6189bd1b1c240d6591246344a8ebb9e29ed41760876"
+        },
+        {
+          "file": "assets/resources/import/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0@f9941.json",
+          "size": 591,
+          "sha256": "8dfa623128b6aaffa2a63b94e09aab3ceb7e35e020a8147ca65fd95e2ea04e0e"
+        },
+        {
+          "file": "assets/resources/index.js",
+          "size": 605,
+          "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+        },
+        {
+          "file": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+          "size": 72,
+          "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+        },
+        {
+          "file": "assets/resources/native/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0.png",
+          "size": 441,
+          "sha256": "54299fcc75e0e12a48c25ed83060efa440f48b5b9aa24b00094876a95eabf973"
+        },
+        {
+          "file": "assets/spike-pack/config.json",
+          "size": 563,
+          "sha256": "e543508fbe99a1ffc8043c9b03af5d5208971ae4556c2c34c7baaac3a6049fd5"
+        },
+        {
+          "file": "assets/spike-pack/import/47/47cd4a6d-1822-4566-8f1f-d589e3abc836.json",
+          "size": 292,
+          "sha256": "acfdbff46d04c99717489c2bba64567c154a10650cde03a0e45c97713ac6377c"
+        },
+        {
+          "file": "assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json",
+          "size": 149,
+          "sha256": "2fb84b20c666e52623924461299e978d8563bb9f8a14b2cdc0eff97dbf29e24e"
+        },
+        {
+          "file": "assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@f9941.json",
+          "size": 600,
+          "sha256": "189a85e1baf3133cc8a7ee782e0cfe63ef2326370648f9a339064cfd2541fe08"
+        },
+        {
+          "file": "assets/spike-pack/index.js",
+          "size": 608,
+          "sha256": "726506eddb11fff465792eaa8b05bedc262759fff4444d8a5b0871ecd450250b"
+        },
+        {
+          "file": "assets/spike-pack/native/99/99611724-5348-4028-858a-4fc3a5c16d90.png",
+          "size": 313,
+          "sha256": "a9733687991f1c6596bd3c0279ad94762289cecbeef676e70763f014c5544707"
+        },
+        {
+          "file": "cocos-js/cc.js",
+          "size": 1677662,
+          "sha256": "87ce5a0c1e768eb3a4a18772a350beca453f9f75327a718e2cbed72d5055549f"
+        },
+        {
+          "file": "index.html",
+          "size": 2158,
+          "sha256": "00aec77e5d4bef339160f88841e3e6d804f2dff3ba4bfd2bde6728e16391e2af"
+        },
+        {
+          "file": "index.js",
+          "size": 818,
+          "sha256": "4317cb547b4d105f69346b925d961df7f951002fd5a4aaae807a361aa1ad49cd"
+        },
+        {
+          "file": "src/chunks/bundle.js",
+          "size": 41868,
+          "sha256": "6a650cdb1b998e5912f929d2a7e7e5df865d830f32447e9cee3f7c933cd93767"
+        },
+        {
+          "file": "src/effect.bin",
+          "size": 5755,
+          "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+        },
+        {
+          "file": "src/import-map.json",
+          "size": 40,
+          "sha256": "2be73d8f2e7e1d814627714ace691b6e1a9d445c779426a224e7f3685f0fa278"
+        },
+        {
+          "file": "src/polyfills.bundle.js",
+          "size": 8394,
+          "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+        },
+        {
+          "file": "src/settings.json",
+          "size": 21328,
+          "sha256": "2fa0cfa53b0bb65066ee8a222802ba2f56b8ccf609a8d15dd6bd2792a4bf2b22"
+        },
+        {
+          "file": "src/system.bundle.js",
+          "size": 12259,
+          "sha256": "90f192f3b04f7fcb5bba9c15745cdd1a798d9b855f752c5ee7e48bb526dd543d"
+        },
+        {
+          "file": "style.css",
+          "size": 1283,
+          "sha256": "b9dac5de1b7792243a6432dfe553901f0a235f41edb42c719d482d1c17016a2f"
+        }
+      ]
+    },
+    "wechatgame": {
+      "status": "FAIL",
+      "fileCount": 41,
+      "totalBytes": 2711879,
+      "bundleDigestSha256": "847ae47d965194640010a2e7e13a09e64ca03feb04fbbde1fe73e6be2f836ab4",
+      "launchScene": "db://assets/scenes/MainGame.scene",
+      "mainScenes": {
+        "db://assets/scenes/MainGame.scene": 0
+      },
+      "mainModuleDepsCount": 117,
+      "mainModuleDeps": [
+        "./BusinessRuntimeBridge.ts",
+        "./ErrorMessages.ts",
+        "./FormalAppController.ts",
+        "./FormalAppEntry.ts",
+        "./GameForegroundTicker.ts",
+        "./ProductionRuntimeAssembly.ts",
+        "./ShellNavigation.ts",
+        "./ViewportSafeArea.ts",
+        "./BootEntry.ts",
+        "./FormalGameBootEntry.ts",
+        "./BrowserFilePort.ts",
+        "./ExperimentalAdProvider.ts",
+        "./FaultInjectingFilePort.ts",
+        "./PlatformTypes.ts",
+        "./PlatformVerificationSuite.ts",
+        "./SingleWriterSaveCoordinator.ts",
+        "./WeChatClockProvider.ts",
+        "./WeChatFilePort.ts",
+        "./WeChatLifecycleProvider.ts",
+        "./ad-policy.mjs",
+        "./application.mjs",
+        "./index7.mjs",
+        "./pagination.mjs",
+        "./ports.mjs",
+        "./queue.mjs",
+        "./views.mjs",
+        "./canonical.mjs",
+        "./config-api.mjs",
+        "./curve.mjs",
+        "./index5.mjs",
+        "./json-schema.mjs",
+        "./manifest.mjs",
+        "./schema.mjs",
+        "./semantics.mjs",
+        "./sha256.mjs",
+        "./span.mjs",
+        "./strict-json.mjs",
+        "./sustain-difficulty-certification.mjs",
+        "./util.mjs",
+        "./version-resolver.mjs",
+        "./wait-rate-certification.mjs",
+        "./work-quantization.mjs",
+        "./advance.mjs",
+        "./bite.mjs",
+        "./catch-facts.mjs",
+        "./commands.mjs",
+        "./gold.mjs",
+        "./index4.mjs",
+        "./ownership.mjs",
+        "./rewards.mjs",
+        "./settle.mjs",
+        "./settlement-assets.mjs",
+        "./settlement.mjs",
+        "./stages.mjs",
+        "./start.mjs",
+        "./state.mjs",
+        "./terminal.mjs",
+        "./world.mjs",
+        "./condition.mjs",
+        "./environment-data.mjs",
+        "./index6.mjs",
+        "./projection.mjs",
+        "./scheduler.mjs",
+        "./weather.mjs",
+        "./world-time.mjs",
+        "./faults.mjs",
+        "./draw.mjs",
+        "./index2.mjs",
+        "./nat.mjs",
+        "./numeric.mjs",
+        "./admission.mjs",
+        "./aquarium.mjs",
+        "./capture.mjs",
+        "./conditions.mjs",
+        "./distribution-math.mjs",
+        "./distribution.mjs",
+        "./economy.mjs",
+        "./experience.mjs",
+        "./index8.mjs",
+        "./individual.mjs",
+        "./invariants.mjs",
+        "./model-environment.mjs",
+        "./stats.mjs",
+        "./time.mjs",
+        "./index.mjs",
+        "./random-api.mjs",
+        "./streams.mjs",
+        "./utf8.mjs",
+        "./xoshiro.mjs",
+        "./clock.mjs",
+        "./index3.mjs",
+        "./work.mjs",
+        "./SharedCoreBridge.ts",
+        "./DevConfigFixture.ts",
+        "./DevRuntimePorts.ts",
+        "./Fe002DevBootEntry.ts",
+        "./MockApplicationApi.ts",
+        "./CodeFirstFactory.ts",
+        "./ConfirmDialog.ts",
+        "./FormalShellView.ts",
+        "./GameTheme.ts",
+        "./MainGameShellView.ts",
+        "./OverviewPage.ts",
+        "./PageRouter.ts",
+        "./PlatformPage.ts",
+        "./ResponsiveCanvas.ts",
+        "./AdsPanel.ts",
+        "./AquariumPanel.ts",
+        "./CollectionPanel.ts",
+        "./FishingMainPanel.ts",
+        "./GearAndRegionPanel.ts",
+        "./PanelTypes.ts",
+        "./PoliciesPanel.ts",
+        "./SaveAndReportsPanel.ts",
+        "./ShopPanel.ts",
+        "./StatsPanel.ts",
+        "./WarehousePanel.ts"
+      ],
+      "registeredModulesCount": 133,
+      "subpackages": [
+        "spike-pack"
+      ],
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\idle-fishing-review-output\\FE-002-R1\\candidate\\apps\\game-client\\build\\wechatgame"
+        },
+        {
+          "name": "formal_launch_scene_main_game",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/MainGame.scene"
+        },
+        {
+          "name": "formal_only_main_game_scene_in_configs",
+          "status": "PASS",
+          "detail": "sceneUrls=[\"db://assets/scenes/MainGame.scene\"]"
+        },
+        {
+          "name": "formal_zero_dev_modules_registered",
+          "status": "FAIL",
+          "detail": "[{\"modName\":\"DevConfigFixture.ts\",\"hitInDeps\":[\"./DevConfigFixture.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevConfigFixture.ts\"]},{\"modName\":\"DevRuntimePorts.ts\",\"hitInDeps\":[\"./DevRuntimePorts.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevRuntimePorts.ts\"]},{\"modName\":\"Fe002DevBootEntry.ts\",\"hitInDeps\":[\"./Fe002DevBootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/Fe002DevBootEntry.ts\"]},{\"modName\":\"MockApplicationApi.ts\",\"hitInDeps\":[\"./MockApplicationApi.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/MockApplicationApi.ts\"]},{\"modName\":\"BootEntry.ts\",\"hitInDeps\":[\"./BootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BootEntry.ts\"]},{\"modName\":\"FaultInjectingFilePort.ts\",\"hitInDeps\":[\"./FaultInjectingFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FaultInjectingFilePort.ts\"]},{\"modName\":\"ExperimentalAdProvider.ts\",\"hitInDeps\":[\"./ExperimentalAdProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ExperimentalAdProvider.ts\"]},{\"modName\":\"PlatformVerificationSuite.ts\",\"hitInDeps\":[\"./PlatformVerificationSuite.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformVerificationSuite.ts\"]},{\"modName\":\"BrowserFilePort.ts\",\"hitInDeps\":[\"./BrowserFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BrowserFilePort.ts\"]},{\"modName\":\"WeChatClockProvider.ts\",\"hitInDeps\":[\"./WeChatClockProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatClockProvider.ts\"]},{\"modName\":\"WeChatFilePort.ts\",\"hitInDeps\":[\"./WeChatFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatFilePort.ts\"]},{\"modName\":\"SingleWriterSaveCoordinator.ts\",\"hitInDeps\":[\"./SingleWriterSaveCoordinator.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SingleWriterSaveCoordinator.ts\"]},{\"modName\":\"OverviewPage.ts\",\"hitInDeps\":[\"./OverviewPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/OverviewPage.ts\"]},{\"modName\":\"PlatformPage.ts\",\"hitInDeps\":[\"./PlatformPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformPage.ts\"]},{\"modName\":\"PageRouter.ts\",\"hitInDeps\":[\"./PageRouter.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PageRouter.ts\"]},{\"modName\":\"ResponsiveCanvas.ts\",\"hitInDeps\":[\"./ResponsiveCanvas.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ResponsiveCanvas.ts\"]},{\"modName\":\"FormalShellView.ts\",\"hitInDeps\":[\"./FormalShellView.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FormalShellView.ts\"]},{\"modName\":\"SharedCoreBridge.ts\",\"hitInDeps\":[\"./SharedCoreBridge.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SharedCoreBridge.ts\"]}]"
+        },
+        {
+          "name": "formal_zero_dev_markers_in_artifacts",
+          "status": "FAIL",
+          "detail": "[{\"marker\":\"DevConfigFixture\",\"file\":\"assets/main/index.js\",\"offset\":188419,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevConfigFixture.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevRuntimePorts\",\"file\":\"assets/main/index.js\",\"offset\":202871,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevRuntimePorts.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevMemorySaveRepository\",\"file\":\"assets/main/index.js\",\"offset\":207060,\"excerpt\":\"his.seed}}]),e}()),f=e(\\\"DevMemorySaveRepository\\\",function(){function e(){var t=\"},{\"marker\":\"DevFakeAdCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":213551,\"excerpt\":\"uments)})}]),e}()),g=e(\\\"DevFakeAdCoordinator\\\",function(){function e(){var t=\"},{\"marker\":\"DevControllableClock\",\"file\":\"assets/main/index.js\",\"offset\":205639,\"excerpt\":\"Ports\\\",void 0);var m=e(\\\"DevControllableClock\\\",function(){function e(t){var i\"},{\"marker\":\"DevIdentityProvider\",\"file\":\"assets/main/index.js\",\"offset\":206722,\"excerpt\":\"allMs-e)}}]),e}()),p=e(\\\"DevIdentityProvider\\\",function(){function e(){var t=\"},{\"marker\":\"DevDeleteEvidencePort\",\"file\":\"assets/main/index.js\",\"offset\":213289,\"excerpt\":\"uments)})}]),e}()),E=e(\\\"DevDeleteEvidencePort\\\",function(){function e(t){n(thi\"},{\"marker\":\"createControlledOfflineReportFixture\",\"file\":\"assets/main/index.js\",\"offset\":203585,\"excerpt\":\"e(JSON.stringify(e))}e({createControlledOfflineReportFixture:R,createDevCorruptMarkerPreview\"},{\"marker\":\"createIsolatedDevGameApplication\",\"file\":\"assets/main/index.js\",\"offset\":204550,\"excerpt\":\"otsSnapshotSha256:c}}}},createIsolatedDevGameApplication:function(e){var t,n,o,r;if(!0!=\"},{\"marker\":\"createExplicitDevMockShell\",\"file\":\"assets/main/index.js\",\"offset\":384187,\"excerpt\":\"],execute:function(){e({createExplicitDevMockShell:function(e){if(!0!==e.explicitD\"},{\"marker\":\"Fe002DevBootEntry\",\"file\":\"assets/main/index.js\",\"offset\":248981,\"excerpt\":\"ter(\\\"chunks:///_virtual/Fe002DevBootEntry.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"MockApplicationApi\",\"file\":\"assets/main/index.js\",\"offset\":364907,\"excerpt\":\"e002DevBootEntry.ts\\\",\\\"./MockApplicationApi.ts\\\",\\\"./CodeFirstFactory.ts\\\",\\\"./\"},{\"marker\":\"/_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59364,\"excerpt\":\"stem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"chunks:///_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59355,\"excerpt\":\"}}));\\n\\nSystem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"FaultInjectingFilePort\",\"file\":\"assets/main/index.js\",\"offset\":243068,\"excerpt\":\"ter(\\\"chunks:///_virtual/FaultInjectingFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdProvider\",\"file\":\"assets/main/index.js\",\"offset\":239146,\"excerpt\":\"ter(\\\"chunks:///_virtual/ExperimentalAdProvider.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdStubCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":241327,\"excerpt\":\"rguments)})}]),e}()),e(\\\"ExperimentalAdStubCoordinator\\\",function(){function e(){a(this\"},{\"marker\":\"PlatformVerificationSuite\",\"file\":\"assets/main/index.js\",\"offset\":59470,\"excerpt\":\"\\\"./PlatformTypes.ts\\\",\\\"./PlatformVerificationSuite.ts\\\",\\\"./SingleWriterSaveCoordina\"},{\"marker\":\"BrowserFilePort\",\"file\":\"assets/main/index.js\",\"offset\":82461,\"excerpt\":\"ter(\\\"chunks:///_virtual/BrowserFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"WeChatClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":299699,\"excerpt\":\"nRuntimeAssembly.ts\\\",\\\"./WeChatClockProvider.ts\\\",\\\"./MainGameShellView.ts\\\"],(\"},{\"marker\":\"WeChatFilePort\",\"file\":\"assets/main/index.js\",\"offset\":59538,\"excerpt\":\"rSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./WeChatLifecycleProvider.\"},{\"marker\":\"SingleWriterSaveCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":59503,\"excerpt\":\"erificationSuite.ts\\\",\\\"./SingleWriterSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./We\"},{\"marker\":\"OverviewPage\",\"file\":\"assets/main/index.js\",\"offset\":59615,\"excerpt\":\"CodeFirstFactory.ts\\\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./Platfo\"},{\"marker\":\"PlatformPage\",\"file\":\"assets/main/index.js\",\"offset\":59653,\"excerpt\":\"s\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(f\"},{\"marker\":\"PageRouter\",\"file\":\"assets/main/index.js\",\"offset\":59635,\"excerpt\":\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./Resp\"},{\"marker\":\"ResponsiveCanvas\",\"file\":\"assets/main/index.js\",\"offset\":59673,\"excerpt\":\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(function(e){var t,r,o,i,n\"},{\"marker\":\"FormalShellView\",\"file\":\"assets/main/index.js\",\"offset\":302043,\"excerpt\":\"ter(\\\"chunks:///_virtual/FormalShellView.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"SharedCoreBridge\",\"file\":\"assets/main/index.js\",\"offset\":364811,\"excerpt\":\"x3.mjs\\\",\\\"./work.mjs\\\",\\\"./SharedCoreBridge.ts\\\",\\\"./DevConfigFixture.ts\\\",\\\"./\"},{\"marker\":\"MemoryFilePort\",\"file\":\"assets/main/index.js\",\"offset\":102715,\"excerpt\":\")})}]),e}());var T=1;e(\\\"MemoryFilePort\\\",function(){function e(){var t=\"},{\"marker\":\"VirtualClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":434483,\"excerpt\":\"untimeClockProvider,w=e.VirtualClockProvider,v=e.MonotonicTimelineGuard},fun\"},{\"marker\":\"__FE002_DEV_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":250981,\"excerpt\":\"is.isValid&&(globalThis.__FE002_DEV_HARNESS__={ready:!0,entry:\\\"Fe002DevBootEn\"},{\"marker\":\"__SPIKE_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":80724,\"excerpt\":\"hedule(K,.5),globalThis.__SPIKE_HARNESS__={ready:!0,env:g(),getCurrentPag\"},{\"marker\":\"DEV_INJECTED_UNCERTAIN\",\"file\":\"assets/main/index.js\",\"offset\":251710,\"excerpt\":\"ind:\\\"UNCERTAIN\\\",detail:\\\"DEV_INJECTED_UNCERTAIN\\\"}),r.controller.dispatchCommand\"},{\"marker\":\"pack.fe002.dev.isolated\",\"file\":\"assets/main/index.js\",\"offset\":189988,\"excerpt\":\"(\\\"DEV_CONTENT_PACK_ID\\\",\\\"pack.fe002.dev.isolated\\\");function g(){var e=arguments.\"},{\"marker\":\"region.secret\",\"file\":\"assets/main/index.js\",\"offset\":196924,\"excerpt\":\"her.pond\\\",eventIds:[]},\\\"region.secret\\\":{id:\\\"region.secret\\\",nameKey:\\\"n\"},{\"marker\":\"species.hidden\",\"file\":\"assets/main/index.js\",\"offset\":199256,\"excerpt\":\"],publicRegionIds:[]}),\\\"species.hidden\\\":y(\\\"species.hidden\\\",\\\"name.speci\"},{\"marker\":\"achievement.hidden\",\"file\":\"assets/main/index.js\",\"offset\":200906,\"excerpt\":\"dId:\\\"reward.ach.gold\\\"},\\\"achievement.hidden\\\":{id:\\\"achievement.hidden\\\",nameK\"},{\"marker\":\"achievement.complex\",\"file\":\"assets/main/index.js\",\"offset\":200668,\"excerpt\":\":\\\"catch\\\",stageOrder:1},\\\"achievement.complex\\\":{id:\\\"achievement.complex\\\",name\"},{\"marker\":\"rod.special\",\"file\":\"assets/main/index.js\",\"offset\":195103,\"excerpt\":\"erM:90,useCondition:r},\\\"rod.special\\\":{id:\\\"rod.special\\\",nameKey:\\\"nam\"}]"
+        },
+        {
+          "name": "formal_required_production_symbols_present",
+          "status": "FAIL",
+          "detail": "missing=[\"createPersistentGameApplication\",\"ThreeSlotSaveRepository\",\"createWebSaveDomainLock\",\"WebIndexedDbFilePort\",\"WeChatFsFilePort\",\"RuntimeIdentityProvider\"]"
+        },
+        {
+          "name": "formal_zero_node_builtins",
+          "status": "PASS",
+          "detail": "0 node:* imports"
+        },
+        {
+          "name": "wechat_game_json_exists",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "wechat_zero_dev_subpackages",
+          "status": "PASS",
+          "detail": "[{\"name\":\"spike-pack\",\"root\":\"subpackages/spike-pack/\"}]"
+        }
+      ],
+      "failures": [
+        "formal_zero_dev_modules_registered: [{\"modName\":\"DevConfigFixture.ts\",\"hitInDeps\":[\"./DevConfigFixture.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevConfigFixture.ts\"]},{\"modName\":\"DevRuntimePorts.ts\",\"hitInDeps\":[\"./DevRuntimePorts.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/DevRuntimePorts.ts\"]},{\"modName\":\"Fe002DevBootEntry.ts\",\"hitInDeps\":[\"./Fe002DevBootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/Fe002DevBootEntry.ts\"]},{\"modName\":\"MockApplicationApi.ts\",\"hitInDeps\":[\"./MockApplicationApi.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/MockApplicationApi.ts\"]},{\"modName\":\"BootEntry.ts\",\"hitInDeps\":[\"./BootEntry.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BootEntry.ts\"]},{\"modName\":\"FaultInjectingFilePort.ts\",\"hitInDeps\":[\"./FaultInjectingFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FaultInjectingFilePort.ts\"]},{\"modName\":\"ExperimentalAdProvider.ts\",\"hitInDeps\":[\"./ExperimentalAdProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ExperimentalAdProvider.ts\"]},{\"modName\":\"PlatformVerificationSuite.ts\",\"hitInDeps\":[\"./PlatformVerificationSuite.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformVerificationSuite.ts\"]},{\"modName\":\"BrowserFilePort.ts\",\"hitInDeps\":[\"./BrowserFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/BrowserFilePort.ts\"]},{\"modName\":\"WeChatClockProvider.ts\",\"hitInDeps\":[\"./WeChatClockProvider.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatClockProvider.ts\"]},{\"modName\":\"WeChatFilePort.ts\",\"hitInDeps\":[\"./WeChatFilePort.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/WeChatFilePort.ts\"]},{\"modName\":\"SingleWriterSaveCoordinator.ts\",\"hitInDeps\":[\"./SingleWriterSaveCoordinator.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SingleWriterSaveCoordinator.ts\"]},{\"modName\":\"OverviewPage.ts\",\"hitInDeps\":[\"./OverviewPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/OverviewPage.ts\"]},{\"modName\":\"PlatformPage.ts\",\"hitInDeps\":[\"./PlatformPage.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PlatformPage.ts\"]},{\"modName\":\"PageRouter.ts\",\"hitInDeps\":[\"./PageRouter.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/PageRouter.ts\"]},{\"modName\":\"ResponsiveCanvas.ts\",\"hitInDeps\":[\"./ResponsiveCanvas.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/ResponsiveCanvas.ts\"]},{\"modName\":\"FormalShellView.ts\",\"hitInDeps\":[\"./FormalShellView.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/FormalShellView.ts\"]},{\"modName\":\"SharedCoreBridge.ts\",\"hitInDeps\":[\"./SharedCoreBridge.ts\"],\"hitInDeclared\":[\"chunks:///_virtual/SharedCoreBridge.ts\"]}]",
+        "formal_zero_dev_markers_in_artifacts: [{\"marker\":\"DevConfigFixture\",\"file\":\"assets/main/index.js\",\"offset\":188419,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevConfigFixture.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevRuntimePorts\",\"file\":\"assets/main/index.js\",\"offset\":202871,\"excerpt\":\"ter(\\\"chunks:///_virtual/DevRuntimePorts.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"DevMemorySaveRepository\",\"file\":\"assets/main/index.js\",\"offset\":207060,\"excerpt\":\"his.seed}}]),e}()),f=e(\\\"DevMemorySaveRepository\\\",function(){function e(){var t=\"},{\"marker\":\"DevFakeAdCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":213551,\"excerpt\":\"uments)})}]),e}()),g=e(\\\"DevFakeAdCoordinator\\\",function(){function e(){var t=\"},{\"marker\":\"DevControllableClock\",\"file\":\"assets/main/index.js\",\"offset\":205639,\"excerpt\":\"Ports\\\",void 0);var m=e(\\\"DevControllableClock\\\",function(){function e(t){var i\"},{\"marker\":\"DevIdentityProvider\",\"file\":\"assets/main/index.js\",\"offset\":206722,\"excerpt\":\"allMs-e)}}]),e}()),p=e(\\\"DevIdentityProvider\\\",function(){function e(){var t=\"},{\"marker\":\"DevDeleteEvidencePort\",\"file\":\"assets/main/index.js\",\"offset\":213289,\"excerpt\":\"uments)})}]),e}()),E=e(\\\"DevDeleteEvidencePort\\\",function(){function e(t){n(thi\"},{\"marker\":\"createControlledOfflineReportFixture\",\"file\":\"assets/main/index.js\",\"offset\":203585,\"excerpt\":\"e(JSON.stringify(e))}e({createControlledOfflineReportFixture:R,createDevCorruptMarkerPreview\"},{\"marker\":\"createIsolatedDevGameApplication\",\"file\":\"assets/main/index.js\",\"offset\":204550,\"excerpt\":\"otsSnapshotSha256:c}}}},createIsolatedDevGameApplication:function(e){var t,n,o,r;if(!0!=\"},{\"marker\":\"createExplicitDevMockShell\",\"file\":\"assets/main/index.js\",\"offset\":384187,\"excerpt\":\"],execute:function(){e({createExplicitDevMockShell:function(e){if(!0!==e.explicitD\"},{\"marker\":\"Fe002DevBootEntry\",\"file\":\"assets/main/index.js\",\"offset\":248981,\"excerpt\":\"ter(\\\"chunks:///_virtual/Fe002DevBootEntry.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"MockApplicationApi\",\"file\":\"assets/main/index.js\",\"offset\":364907,\"excerpt\":\"e002DevBootEntry.ts\\\",\\\"./MockApplicationApi.ts\\\",\\\"./CodeFirstFactory.ts\\\",\\\"./\"},{\"marker\":\"/_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59364,\"excerpt\":\"stem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"chunks:///_virtual/BootEntry.ts\",\"file\":\"assets/main/index.js\",\"offset\":59355,\"excerpt\":\"}}));\\n\\nSystem.register(\\\"chunks:///_virtual/BootEntry.ts\\\",[\\\"./rollupPluginModLoBabelHelp\"},{\"marker\":\"FaultInjectingFilePort\",\"file\":\"assets/main/index.js\",\"offset\":243068,\"excerpt\":\"ter(\\\"chunks:///_virtual/FaultInjectingFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdProvider\",\"file\":\"assets/main/index.js\",\"offset\":239146,\"excerpt\":\"ter(\\\"chunks:///_virtual/ExperimentalAdProvider.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"ExperimentalAdStubCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":241327,\"excerpt\":\"rguments)})}]),e}()),e(\\\"ExperimentalAdStubCoordinator\\\",function(){function e(){a(this\"},{\"marker\":\"PlatformVerificationSuite\",\"file\":\"assets/main/index.js\",\"offset\":59470,\"excerpt\":\"\\\"./PlatformTypes.ts\\\",\\\"./PlatformVerificationSuite.ts\\\",\\\"./SingleWriterSaveCoordina\"},{\"marker\":\"BrowserFilePort\",\"file\":\"assets/main/index.js\",\"offset\":82461,\"excerpt\":\"ter(\\\"chunks:///_virtual/BrowserFilePort.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"WeChatClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":299699,\"excerpt\":\"nRuntimeAssembly.ts\\\",\\\"./WeChatClockProvider.ts\\\",\\\"./MainGameShellView.ts\\\"],(\"},{\"marker\":\"WeChatFilePort\",\"file\":\"assets/main/index.js\",\"offset\":59538,\"excerpt\":\"rSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./WeChatLifecycleProvider.\"},{\"marker\":\"SingleWriterSaveCoordinator\",\"file\":\"assets/main/index.js\",\"offset\":59503,\"excerpt\":\"erificationSuite.ts\\\",\\\"./SingleWriterSaveCoordinator.ts\\\",\\\"./WeChatFilePort.ts\\\",\\\"./We\"},{\"marker\":\"OverviewPage\",\"file\":\"assets/main/index.js\",\"offset\":59615,\"excerpt\":\"CodeFirstFactory.ts\\\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./Platfo\"},{\"marker\":\"PlatformPage\",\"file\":\"assets/main/index.js\",\"offset\":59653,\"excerpt\":\"s\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(f\"},{\"marker\":\"PageRouter\",\"file\":\"assets/main/index.js\",\"offset\":59635,\"excerpt\":\",\\\"./OverviewPage.ts\\\",\\\"./PageRouter.ts\\\",\\\"./PlatformPage.ts\\\",\\\"./Resp\"},{\"marker\":\"ResponsiveCanvas\",\"file\":\"assets/main/index.js\",\"offset\":59673,\"excerpt\":\",\\\"./PlatformPage.ts\\\",\\\"./ResponsiveCanvas.ts\\\"],(function(e){var t,r,o,i,n\"},{\"marker\":\"FormalShellView\",\"file\":\"assets/main/index.js\",\"offset\":302043,\"excerpt\":\"ter(\\\"chunks:///_virtual/FormalShellView.ts\\\",[\\\"./rollupPluginModLoBabelH\"},{\"marker\":\"SharedCoreBridge\",\"file\":\"assets/main/index.js\",\"offset\":364811,\"excerpt\":\"x3.mjs\\\",\\\"./work.mjs\\\",\\\"./SharedCoreBridge.ts\\\",\\\"./DevConfigFixture.ts\\\",\\\"./\"},{\"marker\":\"MemoryFilePort\",\"file\":\"assets/main/index.js\",\"offset\":102715,\"excerpt\":\")})}]),e}());var T=1;e(\\\"MemoryFilePort\\\",function(){function e(){var t=\"},{\"marker\":\"VirtualClockProvider\",\"file\":\"assets/main/index.js\",\"offset\":434483,\"excerpt\":\"untimeClockProvider,w=e.VirtualClockProvider,v=e.MonotonicTimelineGuard},fun\"},{\"marker\":\"__FE002_DEV_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":250981,\"excerpt\":\"is.isValid&&(globalThis.__FE002_DEV_HARNESS__={ready:!0,entry:\\\"Fe002DevBootEn\"},{\"marker\":\"__SPIKE_HARNESS__\",\"file\":\"assets/main/index.js\",\"offset\":80724,\"excerpt\":\"hedule(K,.5),globalThis.__SPIKE_HARNESS__={ready:!0,env:g(),getCurrentPag\"},{\"marker\":\"DEV_INJECTED_UNCERTAIN\",\"file\":\"assets/main/index.js\",\"offset\":251710,\"excerpt\":\"ind:\\\"UNCERTAIN\\\",detail:\\\"DEV_INJECTED_UNCERTAIN\\\"}),r.controller.dispatchCommand\"},{\"marker\":\"pack.fe002.dev.isolated\",\"file\":\"assets/main/index.js\",\"offset\":189988,\"excerpt\":\"(\\\"DEV_CONTENT_PACK_ID\\\",\\\"pack.fe002.dev.isolated\\\");function g(){var e=arguments.\"},{\"marker\":\"region.secret\",\"file\":\"assets/main/index.js\",\"offset\":196924,\"excerpt\":\"her.pond\\\",eventIds:[]},\\\"region.secret\\\":{id:\\\"region.secret\\\",nameKey:\\\"n\"},{\"marker\":\"species.hidden\",\"file\":\"assets/main/index.js\",\"offset\":199256,\"excerpt\":\"],publicRegionIds:[]}),\\\"species.hidden\\\":y(\\\"species.hidden\\\",\\\"name.speci\"},{\"marker\":\"achievement.hidden\",\"file\":\"assets/main/index.js\",\"offset\":200906,\"excerpt\":\"dId:\\\"reward.ach.gold\\\"},\\\"achievement.hidden\\\":{id:\\\"achievement.hidden\\\",nameK\"},{\"marker\":\"achievement.complex\",\"file\":\"assets/main/index.js\",\"offset\":200668,\"excerpt\":\":\\\"catch\\\",stageOrder:1},\\\"achievement.complex\\\":{id:\\\"achievement.complex\\\",name\"},{\"marker\":\"rod.special\",\"file\":\"assets/main/index.js\",\"offset\":195103,\"excerpt\":\"erM:90,useCondition:r},\\\"rod.special\\\":{id:\\\"rod.special\\\",nameKey:\\\"nam\"}]",
+        "formal_required_production_symbols_present: missing=[\"createPersistentGameApplication\",\"ThreeSlotSaveRepository\",\"createWebSaveDomainLock\",\"WebIndexedDbFilePort\",\"WeChatFsFilePort\",\"RuntimeIdentityProvider\"]"
+      ],
+      "files": [
+        {
+          "file": "application.js",
+          "size": 3302,
+          "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+        },
+        {
+          "file": "assets/internal/config.json",
+          "size": 1925,
+          "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+        },
+        {
+          "file": "assets/internal/import/0b/0b0f7a282.json",
+          "size": 117126,
+          "sha256": "1c31e605c04ca108616054a2234ffd45f411d09bab5824a8e662780fcacc5169"
+        },
+        {
+          "file": "assets/internal/index.js",
+          "size": 47689,
+          "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+        },
+        {
+          "file": "assets/main/config.json",
+          "size": 588,
+          "sha256": "a4f7f73aa50f0f747e24c61e89c2f22884a76f82068dd77a2844e6e2c307f94d"
+        },
+        {
+          "file": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+          "size": 192,
+          "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+        },
+        {
+          "file": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+          "size": 480,
+          "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+        },
+        {
+          "file": "assets/main/import/fe/fe002101-4a1b-4c2d-8e3f-112233445566.json",
+          "size": 1877,
+          "sha256": "7c8f2c4c46d0037a4095476737ce2ae5930a93bf3baba74853a57070b1a4c88c"
+        },
+        {
+          "file": "assets/main/index.js",
+          "size": 784478,
+          "sha256": "212ce2a7fa5e1b96504dfe8188b81e82274133fd2f1f0384a9b62d4d7442f3a1"
+        },
+        {
+          "file": "assets/resources/config.json",
+          "size": 823,
+          "sha256": "0f575fa5b94ae15ec8f8104f4ec9a55155e8618d6876b3dc5eb14f00510f732a"
+        },
+        {
+          "file": "assets/resources/import/04/048311957.json",
+          "size": 119,
+          "sha256": "5488da76b80908e60dbbedf0430e75037ed02214781f6f9fa6090e32f1e0e9c2"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+          "size": 523,
+          "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+        },
+        {
+          "file": "assets/resources/import/5f/5fb4e05a-39ab-4e9a-95f2-b038a3580d40.json",
+          "size": 823,
+          "sha256": "0079989e12854703fa5ae6189bd1b1c240d6591246344a8ebb9e29ed41760876"
+        },
+        {
+          "file": "assets/resources/import/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0@f9941.json",
+          "size": 591,
+          "sha256": "8dfa623128b6aaffa2a63b94e09aab3ceb7e35e020a8147ca65fd95e2ea04e0e"
+        },
+        {
+          "file": "assets/resources/index.js",
+          "size": 605,
+          "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+        },
+        {
+          "file": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+          "size": 72,
+          "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+        },
+        {
+          "file": "assets/resources/native/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0.png",
+          "size": 441,
+          "sha256": "54299fcc75e0e12a48c25ed83060efa440f48b5b9aa24b00094876a95eabf973"
+        },
+        {
+          "file": "cocos-js/cc.js",
+          "size": 1522281,
+          "sha256": "df6be329b55938babf53f26e8f79022235bbd1199ac6ad3fa1687d60f92294a2"
+        },
+        {
+          "file": "engine-adapter.js",
+          "size": 20342,
+          "sha256": "5b649b336c4be870e7d40cad6b5231623032a77444644e42af34ad31fd9fd031"
+        },
+        {
+          "file": "first-screen.js",
+          "size": 18878,
+          "sha256": "524c06a6cda6410b8e87ffc9454c7e2c0ad4b21303000bf477dde987a9a051ba"
+        },
+        {
+          "file": "game.js",
+          "size": 2608,
+          "sha256": "ae7c0256508b4f8c2b0a97e67291c43e9c9317cecfc6db7b2495b0818a22aa05"
+        },
+        {
+          "file": "game.json",
+          "size": 314,
+          "sha256": "e39fb16b0091d637d107152ae0bea46bd8f629ef592231fe8e653127a12d0090"
+        },
+        {
+          "file": "logo.png",
+          "size": 14496,
+          "sha256": "9e6a5832c6bc9c5f2da97dc54d916fd257a6ab35e9ffd57dbe88c435bd535940"
+        },
+        {
+          "file": "project.config.json",
+          "size": 460,
+          "sha256": "db0c41edf0f214ce4b53813b8b2521f58a31e2c5785f998aa2d85fa462f23c72"
+        },
+        {
+          "file": "slogan.png",
+          "size": 11482,
+          "sha256": "b3113554f80c03f9ce51d12ea7c17d68bf7914b89d092743cc54cd370d7f65a9"
+        },
+        {
+          "file": "src/chunks/bundle.js",
+          "size": 41868,
+          "sha256": "6a650cdb1b998e5912f929d2a7e7e5df865d830f32447e9cee3f7c933cd93767"
+        },
+        {
+          "file": "src/effect.bin",
+          "size": 5755,
+          "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+        },
+        {
+          "file": "src/import-map.js",
+          "size": 210,
+          "sha256": "f3cf39bc861d3a2ffd0bfc7d2e7df4397e54d13f71d3f74fbe213219e728bbdc"
+        },
+        {
+          "file": "src/polyfills.bundle.js",
+          "size": 8394,
+          "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+        },
+        {
+          "file": "src/settings.json",
+          "size": 2022,
+          "sha256": "ac84a5d17d97edeb31d39b175ee8bec2f06fd934e991ebaaef239f102eaf257a"
+        },
+        {
+          "file": "src/system.bundle.js",
+          "size": 8319,
+          "sha256": "9e52437715d2e6a8acacb41f1c64d916e4b455d2a9d448f09cecd551dc084b84"
+        },
+        {
+          "file": "subpackages/spike-pack/config.json",
+          "size": 563,
+          "sha256": "e543508fbe99a1ffc8043c9b03af5d5208971ae4556c2c34c7baaac3a6049fd5"
+        },
+        {
+          "file": "subpackages/spike-pack/game.js",
+          "size": 608,
+          "sha256": "726506eddb11fff465792eaa8b05bedc262759fff4444d8a5b0871ecd450250b"
+        },
+        {
+          "file": "subpackages/spike-pack/import/47/47cd4a6d-1822-4566-8f1f-d589e3abc836.json",
+          "size": 292,
+          "sha256": "acfdbff46d04c99717489c2bba64567c154a10650cde03a0e45c97713ac6377c"
+        },
+        {
+          "file": "subpackages/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "subpackages/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json",
+          "size": 149,
+          "sha256": "2fb84b20c666e52623924461299e978d8563bb9f8a14b2cdc0eff97dbf29e24e"
+        },
+        {
+          "file": "subpackages/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@f9941.json",
+          "size": 600,
+          "sha256": "189a85e1baf3133cc8a7ee782e0cfe63ef2326370648f9a339064cfd2541fe08"
+        },
+        {
+          "file": "subpackages/spike-pack/native/99/99611724-5348-4028-858a-4fc3a5c16d90.png",
+          "size": 313,
+          "sha256": "a9733687991f1c6596bd3c0279ad94762289cecbeef676e70763f014c5544707"
+        },
+        {
+          "file": "web-adapter.js",
+          "size": 90055,
+          "sha256": "699ad028d891e2671b6be8c46bd7835d9dadbda23758b072e3db22085edea34f"
+        }
+      ]
+    }
+  }
+}

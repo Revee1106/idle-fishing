@@ -21,7 +21,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
 const fe002FinalEvidence = path.join(repoRoot, 'reports/frontend/FE-002-FINAL/evidence');
-const outRoot = path.join(repoRoot, 'reports/frontend/FE-003-R1/evidence');
+const outRootArg = process.argv.find((a) => a.startsWith('--out-root='))?.slice('--out-root='.length);
+const outRoot = outRootArg
+  ? path.resolve(repoRoot, outRootArg)
+  : path.join(repoRoot, 'reports/frontend/FE-003-R1/evidence');
 const outA = path.join(outRoot, 'control-A-be008');
 const outB = path.join(outRoot, 'control-B-be009');
 
