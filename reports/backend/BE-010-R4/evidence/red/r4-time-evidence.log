@@ -1,0 +1,347 @@
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1"}
+{"event":"RECEIPT","kind":"mono","mono":1200,"wall":1700000121000,"request":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1"}
+{"event":"SHOW","entry":"direct","mono":1200,"wall":1700000121000,"request":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1"}
+{"request":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1","expected":"AD_TIME_UNVERIFIED","actual":1700000001200,"cursor":1700000121000,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"e6df4db3-00bb-402d-8482-7d381cdf7544","cursor":1700000121000,"request":{"completedAt":1700000001200,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"e6df4db3-00bb-402d-8482-7d381cdf7544","cursor":1700000121000,"request":{"completedAt":1700000001200,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"e6df4db3-00bb-402d-8482-7d381cdf7544","cursor":1700000121000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e6df4db3-00bb-402d-8482-7d381cdf7544:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+✖ R4 direct backend sleep-mono (1580.3674ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":6000,"wall":1700000006000,"request":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1"}
+{"event":"SHOW","entry":"direct","mono":6000,"wall":1700000006000,"request":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1"}
+{"request":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1","expected":1700000006000,"actual":1700000006000,"cursor":1700000006000,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"1b3749b9-ae72-4392-9e62-75023e40e480","cursor":1700000006000,"request":{"completedAt":1700000006000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"1b3749b9-ae72-4392-9e62-75023e40e480","cursor":1700000006000,"request":{"completedAt":1700000006000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"1b3749b9-ae72-4392-9e62-75023e40e480","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"1b3749b9-ae72-4392-9e62-75023e40e480:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000006000}
+✔ R4 direct backend normal (771.3793ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":1000,"wall":1699999998999,"request":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1"}
+{"event":"SHOW","entry":"direct","mono":1000,"wall":1700000001000,"request":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1"}
+{"request":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1","expected":"AD_TIME_UNVERIFIED","actual":"AD_TIME_UNVERIFIED","cursor":1700000001000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":0,"revision":"7","epoch":"7368360b-699b-4cf7-bc87-793dbafc1852","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"7368360b-699b-4cf7-bc87-793dbafc1852","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":1,"revision":"5","epoch":"7368360b-699b-4cf7-bc87-793dbafc1852","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"7368360b-699b-4cf7-bc87-793dbafc1852:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"7368360b-699b-4cf7-bc87-793dbafc1852:offline:1"}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000001000}
+✔ R4 direct backend bad-wall (670.4574ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":100,"wall":1700000006000,"request":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1"}
+{"event":"SHOW","entry":"direct","mono":100,"wall":1700000006000,"request":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1"}
+{"request":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1","expected":1700000006000,"actual":"AD_TIME_UNVERIFIED","cursor":1700000006000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"8","epoch":"bc8fe2aa-7c04-4332-879a-b7c5c126f999","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"bc8fe2aa-7c04-4332-879a-b7c5c126f999","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"bc8fe2aa-7c04-4332-879a-b7c5c126f999","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"bc8fe2aa-7c04-4332-879a-b7c5c126f999:offline:1"}]}
+✖ R4 direct backend reset (786.2859ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":59999,"wall":1700000059999,"request":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1"}
+{"event":"SHOW","entry":"direct","mono":59999,"wall":1700000059999,"request":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1"}
+{"request":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1","expected":1700000059999,"actual":1700000059999,"cursor":1700000059999,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142","cursor":1700000059999,"request":{"completedAt":1700000059999,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142","cursor":1700000059999,"request":{"completedAt":1700000059999,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142","cursor":1700000059999,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"ef4828e9-abd5-4b26-bcb1-fe9a4eb8d142:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000059999}
+✔ R4 direct backend minus-one (1141.3201ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":60000,"wall":1700000060000,"request":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1"}
+{"event":"SHOW","entry":"direct","mono":60000,"wall":1700000060000,"request":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1"}
+{"request":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1","expected":1700000060000,"actual":1700000060000,"cursor":1700000060000,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"03733491-4538-4eef-b127-bbb4bc148cb5","cursor":1700000060000,"request":{"completedAt":1700000060000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"03733491-4538-4eef-b127-bbb4bc148cb5","cursor":1700000060000,"request":{"completedAt":1700000060000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"03733491-4538-4eef-b127-bbb4bc148cb5","cursor":1700000060000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"03733491-4538-4eef-b127-bbb4bc148cb5:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000060000}
+✔ R4 direct backend exact (718.7436ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":60001,"wall":1700000060001,"request":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1"}
+{"event":"SHOW","entry":"direct","mono":60001,"wall":1700000060001,"request":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1"}
+{"request":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1","expected":"AD_EXPIRED","actual":"AD_EXPIRED","cursor":1700000060001,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"8","epoch":"b552a643-2304-467a-b2fc-dd00618f9de1","cursor":1700000060001,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_EXPIRED","id":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"b552a643-2304-467a-b2fc-dd00618f9de1","cursor":1700000060001,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"b552a643-2304-467a-b2fc-dd00618f9de1","cursor":1700000060001,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"b552a643-2304-467a-b2fc-dd00618f9de1:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"b552a643-2304-467a-b2fc-dd00618f9de1:offline:1"}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000060001}
+✔ R4 direct backend plus-one (1108.0867ms)
+{"event":"HIDE","entry":"direct","mono":0,"wall":1699999997999,"request":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1"}
+{"event":"SHOW","entry":"direct","mono":0,"wall":1699999997999,"request":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1"}
+{"event":"SHOW","entry":"direct","mono":5000,"wall":1700000005000,"request":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1"}
+{"event":"SHOW","entry":"direct","mono":5000,"wall":1700000005000,"request":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":5500,"wall":1700000005500,"request":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1"}
+{"request":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1","expected":1700000005500,"actual":1700000005500,"cursor":1700000005500,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"6","epoch":"389fc85f-4a83-486e-9371-15311d2231d2","cursor":1700000005500,"request":{"completedAt":1700000005500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"5","epoch":"389fc85f-4a83-486e-9371-15311d2231d2","cursor":1700000005500,"request":{"completedAt":1700000005500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"4","epoch":"389fc85f-4a83-486e-9371-15311d2231d2","cursor":1700000005500,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"389fc85f-4a83-486e-9371-15311d2231d2:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000005500}
+✔ R4 direct failed HIDE, invalid and duplicate SHOW, badReceipt=false (503.7846ms)
+{"event":"HIDE","entry":"direct","mono":0,"wall":1699999997999,"request":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1"}
+{"event":"SHOW","entry":"direct","mono":0,"wall":1699999997999,"request":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1"}
+{"event":"RECEIPT","kind":"mono","mono":0,"wall":1699999997999,"request":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1"}
+{"event":"SHOW","entry":"direct","mono":5000,"wall":1700000005000,"request":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1"}
+{"event":"SHOW","entry":"direct","mono":5000,"wall":1700000005000,"request":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1"}
+{"request":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1","expected":"AD_TIME_UNVERIFIED","actual":1700000000000,"cursor":1700000005500,"status":"REWARDED","uses":1,"awards":2,"ledger":[],"records":[{"slot":2,"revision":"6","epoch":"7af30a58-65b9-4a79-8719-bbb128c63075","cursor":1700000005500,"request":{"completedAt":1700000000000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"5","epoch":"7af30a58-65b9-4a79-8719-bbb128c63075","cursor":1700000000000,"request":{"completedAt":1700000000000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"4","epoch":"7af30a58-65b9-4a79-8719-bbb128c63075","cursor":1700000000000,"request":{"completedAt":1700000000000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"7af30a58-65b9-4a79-8719-bbb128c63075:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}}]}
+✖ R4 direct failed HIDE, invalid and duplicate SHOW, badReceipt=true (580.2064ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"event":"HIDE","entry":"direct","mono":1500,"wall":1700000001500,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"event":"SHOW","entry":"direct","mono":5000,"wall":1700000005000,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"event":"HIDE","entry":"direct","mono":6000,"wall":1700000006000,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":6500,"wall":1700000006500,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"event":"SHOW","entry":"direct","mono":6500,"wall":1700000006500,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"event":"SHOW","entry":"direct","mono":6500,"wall":1700000006500,"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1"}
+{"request":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1","expected":1700000006500,"actual":1700000006500,"cursor":1700000006500,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":0,"revision":"10","epoch":"1435049f-edbf-47b5-9375-fbe0cc863d41","cursor":1700000006500,"request":{"completedAt":1700000006500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"9","epoch":"1435049f-edbf-47b5-9375-fbe0cc863d41","cursor":1700000006500,"request":{"completedAt":1700000006500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"1435049f-edbf-47b5-9375-fbe0cc863d41","cursor":1700000006500,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"1435049f-edbf-47b5-9375-fbe0cc863d41:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000006500}
+✔ R4 direct HIDE → SHOW → HIDE holds evidence across the interrupted restore (783.6136ms)
+{"event":"HIDE","entry":"direct","mono":1000,"wall":1700000001000,"request":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1"}
+{"event":"SHOW","entry":"direct","mono":1000,"wall":1700000001000,"request":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1"}
+{"event":"SYNTHETIC_CANDIDATE","cursor":1700000000000,"offline":{"acc":{"achievementIds":[],"attempts":"0","baitBought":{},"baitOverflow":{},"baitUsed":{},"completedAttempts":"0","consumedBaitReferenceGold":"0","discoveryIds":[],"empty":"0","failures":{"HOOK":"0","LINE_OPERATION":"0","LINE_PHYSICAL":"0","ROD_OPERATION":"0","ROD_PHYSICAL":"0","STRENGTH":"0"},"fishValueGold":"0","fishingMs":0,"goldIn":"0","goldOut":"0","highlightArchiveIds":[],"levels":"0","lostMs":0,"newFishAutoSaleGold":"0","pausedMs":0,"replacement":"0","successes":"0","xp":"0"},"allowanceMs":28800000,"deadline":1700028800000,"extensionMs":0,"id":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:offline:1","settledUntil":1700000000000,"startedAt":1700000000000}}
+{"event":"RECEIPT","kind":"both","mono":6500,"wall":1700000006500,"request":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1"}
+{"request":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1","expected":1700000006500,"actual":1700000000500,"cursor":1700000006500,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":1,"revision":"11","epoch":"e0b0b700-8c5e-43f5-90f7-59531d26a04b","cursor":1700000006500,"request":{"completedAt":1700000000500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"10","epoch":"e0b0b700-8c5e-43f5-90f7-59531d26a04b","cursor":1700000006500,"request":{"completedAt":1700000000500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"9","epoch":"e0b0b700-8c5e-43f5-90f7-59531d26a04b","cursor":1700000006500,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e0b0b700-8c5e-43f5-90f7-59531d26a04b:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+✖ R4 direct failed HIDE write, SHOW, storage recovery and new receipt (1283.1016ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1"}
+{"event":"RECEIPT","kind":"mono","mono":1200,"wall":1700000121000,"request":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1"}
+{"event":"SHOW","entry":"provider","mono":1200,"wall":1700000121000,"request":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1"}
+{"request":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1","expected":"AD_TIME_UNVERIFIED","actual":"AD_TIME_UNVERIFIED","cursor":1700000121000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"8","epoch":"2f8e3c9d-a39d-446c-b7b2-553337fddfef","cursor":1700000121000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"2f8e3c9d-a39d-446c-b7b2-553337fddfef","cursor":1700000121000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"2f8e3c9d-a39d-446c-b7b2-553337fddfef","cursor":1700000121000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"2f8e3c9d-a39d-446c-b7b2-553337fddfef:offline:1"}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000121000}
+✔ R4 provider backend sleep-mono (636.7572ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":6000,"wall":1700000006000,"request":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1"}
+{"event":"SHOW","entry":"provider","mono":6000,"wall":1700000006000,"request":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1"}
+{"request":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1","expected":1700000006000,"actual":1700000006000,"cursor":1700000006000,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"f0e06055-bfc5-4dda-888d-3568e0bea49e","cursor":1700000006000,"request":{"completedAt":1700000006000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"f0e06055-bfc5-4dda-888d-3568e0bea49e","cursor":1700000006000,"request":{"completedAt":1700000006000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"f0e06055-bfc5-4dda-888d-3568e0bea49e","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"f0e06055-bfc5-4dda-888d-3568e0bea49e:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000006000}
+✔ R4 provider backend normal (491.4028ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":1000,"wall":1699999998999,"request":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1"}
+{"event":"SHOW","entry":"provider","mono":1000,"wall":1700000001000,"request":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1"}
+{"request":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1","expected":"AD_TIME_UNVERIFIED","actual":"AD_TIME_UNVERIFIED","cursor":1700000001000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":0,"revision":"7","epoch":"e5fad0b1-11b4-45b4-8c37-423232c2ee63","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"e5fad0b1-11b4-45b4-8c37-423232c2ee63","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":1,"revision":"5","epoch":"e5fad0b1-11b4-45b4-8c37-423232c2ee63","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"e5fad0b1-11b4-45b4-8c37-423232c2ee63:offline:1"}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000001000}
+✔ R4 provider backend bad-wall (582.5634ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":100,"wall":1700000006000,"request":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1"}
+{"event":"SHOW","entry":"provider","mono":100,"wall":1700000006000,"request":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1"}
+{"request":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1","expected":1700000006000,"actual":"AD_TIME_UNVERIFIED","cursor":1700000006000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"8","epoch":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee","cursor":1700000006000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"74d2bb19-ab17-4a35-ba80-6db0ca2a88ee:offline:1"}]}
+✖ R4 provider backend reset (467.7361ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":59999,"wall":1700000059999,"request":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1"}
+{"event":"SHOW","entry":"provider","mono":59999,"wall":1700000059999,"request":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1"}
+{"request":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1","expected":1700000059999,"actual":1700000059999,"cursor":1700000059999,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"8b0bddc1-8546-4994-ad99-f48f6eae209f","cursor":1700000059999,"request":{"completedAt":1700000059999,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"8b0bddc1-8546-4994-ad99-f48f6eae209f","cursor":1700000059999,"request":{"completedAt":1700000059999,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"8b0bddc1-8546-4994-ad99-f48f6eae209f","cursor":1700000059999,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"8b0bddc1-8546-4994-ad99-f48f6eae209f:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000059999}
+✔ R4 provider backend minus-one (1220.4818ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":60000,"wall":1700000060000,"request":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1"}
+{"event":"SHOW","entry":"provider","mono":60000,"wall":1700000060000,"request":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1"}
+{"request":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1","expected":1700000060000,"actual":1700000060000,"cursor":1700000060000,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":2,"revision":"9","epoch":"43db8b9d-61a9-455b-a6df-3d30375efd42","cursor":1700000060000,"request":{"completedAt":1700000060000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"43db8b9d-61a9-455b-a6df-3d30375efd42","cursor":1700000060000,"request":{"completedAt":1700000060000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"43db8b9d-61a9-455b-a6df-3d30375efd42","cursor":1700000060000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"43db8b9d-61a9-455b-a6df-3d30375efd42:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000060000}
+✔ R4 provider backend exact (1233.2387ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":60001,"wall":1700000060001,"request":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1"}
+{"event":"SHOW","entry":"provider","mono":60001,"wall":1700000060001,"request":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1"}
+{"request":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1","expected":"AD_EXPIRED","actual":"AD_EXPIRED","cursor":1700000060001,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"8","epoch":"38e4c940-ae91-4b83-9d88-99365afe9180","cursor":1700000060001,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_EXPIRED","id":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"38e4c940-ae91-4b83-9d88-99365afe9180","cursor":1700000060001,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"38e4c940-ae91-4b83-9d88-99365afe9180","cursor":1700000060001,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"38e4c940-ae91-4b83-9d88-99365afe9180:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"38e4c940-ae91-4b83-9d88-99365afe9180:offline:1"}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000060001}
+✔ R4 provider backend plus-one (844.8125ms)
+{"event":"HIDE","entry":"provider","mono":0,"wall":1699999997999,"request":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1"}
+{"event":"SHOW","entry":"provider","mono":0,"wall":1699999997999,"request":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1"}
+{"event":"SHOW","entry":"provider","mono":5000,"wall":1700000005000,"request":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1"}
+{"event":"SHOW","entry":"provider","mono":5000,"wall":1700000005000,"request":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":5500,"wall":1700000005500,"request":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1"}
+{"request":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1","expected":1700000005500,"actual":"AD_TIME_UNVERIFIED","cursor":1700000005000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"5","epoch":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc","cursor":1700000005000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"4","epoch":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc","cursor":1700000005000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"3","epoch":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc","cursor":1700000000000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"4078fe70-dfcf-4e61-94e3-4c096d82c4bc:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+✖ R4 provider failed HIDE, invalid and duplicate SHOW, badReceipt=false (1168.3237ms)
+{"event":"HIDE","entry":"provider","mono":0,"wall":1699999997999,"request":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1"}
+{"event":"SHOW","entry":"provider","mono":0,"wall":1699999997999,"request":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1"}
+{"event":"RECEIPT","kind":"mono","mono":0,"wall":1699999997999,"request":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1"}
+{"event":"SHOW","entry":"provider","mono":5000,"wall":1700000005000,"request":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1"}
+{"event":"SHOW","entry":"provider","mono":5000,"wall":1700000005000,"request":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1"}
+{"request":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1","expected":"AD_TIME_UNVERIFIED","actual":"AD_TIME_UNVERIFIED","cursor":1700000005500,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"5","epoch":"9d616941-ade0-4893-845e-773b45e9bc72","cursor":1700000005500,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"4","epoch":"9d616941-ade0-4893-845e-773b45e9bc72","cursor":1700000000000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_TIME_UNVERIFIED","id":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"3","epoch":"9d616941-ade0-4893-845e-773b45e9bc72","cursor":1700000000000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"9d616941-ade0-4893-845e-773b45e9bc72:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000005500}
+✔ R4 provider failed HIDE, invalid and duplicate SHOW, badReceipt=true (670.5373ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"event":"HIDE","entry":"provider","mono":1500,"wall":1700000001500,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"event":"SHOW","entry":"provider","mono":5000,"wall":1700000005000,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"event":"HIDE","entry":"provider","mono":6000,"wall":1700000006000,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":6500,"wall":1700000006500,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"event":"SHOW","entry":"provider","mono":6500,"wall":1700000006500,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"event":"SHOW","entry":"provider","mono":6500,"wall":1700000006500,"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1"}
+{"request":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1","expected":1700000006500,"actual":1700000006500,"cursor":1700000006500,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":0,"revision":"10","epoch":"d7023290-945c-4e0f-8305-24a73a62940d","cursor":1700000006500,"request":{"completedAt":1700000006500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"9","epoch":"d7023290-945c-4e0f-8305-24a73a62940d","cursor":1700000006500,"request":{"completedAt":1700000006500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":1,"revision":"8","epoch":"d7023290-945c-4e0f-8305-24a73a62940d","cursor":1700000006500,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"d7023290-945c-4e0f-8305-24a73a62940d:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000006500}
+✔ R4 provider HIDE → SHOW → HIDE holds evidence across the interrupted restore (1118.5649ms)
+{"event":"HIDE","entry":"provider","mono":1000,"wall":1700000001000,"request":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1"}
+{"event":"SHOW","entry":"provider","mono":1000,"wall":1700000001000,"request":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1"}
+{"event":"SYNTHETIC_CANDIDATE","cursor":1700000000000,"offline":{"acc":{"achievementIds":[],"attempts":"0","baitBought":{},"baitOverflow":{},"baitUsed":{},"completedAttempts":"0","consumedBaitReferenceGold":"0","discoveryIds":[],"empty":"0","failures":{"HOOK":"0","LINE_OPERATION":"0","LINE_PHYSICAL":"0","ROD_OPERATION":"0","ROD_PHYSICAL":"0","STRENGTH":"0"},"fishValueGold":"0","fishingMs":0,"goldIn":"0","goldOut":"0","highlightArchiveIds":[],"levels":"0","lostMs":0,"newFishAutoSaleGold":"0","pausedMs":0,"replacement":"0","successes":"0","xp":"0"},"allowanceMs":28800000,"deadline":1700028800000,"extensionMs":0,"id":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:offline:1","settledUntil":1700000000000,"startedAt":1700000000000}}
+{"event":"RECEIPT","kind":"both","mono":6500,"wall":1700000006500,"request":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1"}
+{"request":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1","expected":1700000006500,"actual":1700000000500,"cursor":1700000006500,"status":"REWARDED","uses":1,"awards":1,"ledger":[],"records":[{"slot":1,"revision":"11","epoch":"d482b45f-5c0f-4e70-8cc0-fe023a830f67","cursor":1700000006500,"request":{"completedAt":1700000000500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"REWARDED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"10","epoch":"d482b45f-5c0f-4e70-8cc0-fe023a830f67","cursor":1700000006500,"request":{"completedAt":1700000000500,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"COMPLETED","target":{"kind":"SPEED"}}},{"slot":2,"revision":"9","epoch":"d482b45f-5c0f-4e70-8cc0-fe023a830f67","cursor":1700000006500,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"d482b45f-5c0f-4e70-8cc0-fe023a830f67:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}}]}
+✖ R4 provider failed HIDE write, SHOW, storage recovery and new receipt (1560.268ms)
+{"event":"RECEIPT","kind":"both","mono":2000,"wall":1700000002000,"request":"r2.epoch:ad:1"}
+{"event":"HIDE","entry":"direct","mono":2000,"wall":1700000002000,"request":"r2.epoch:ad:1"}
+{"event":"SHOW","entry":"direct","mono":4000,"wall":1700000004000,"request":"r2.epoch:ad:1"}
+{"request":"r2.epoch:ad:1","expected":1700000002000,"actual":1700000002000,"cursor":1700000005000,"status":"REWARDED","uses":0,"awards":1,"ledger":[{"at":1700000005000,"balanceAfter":"101","configVersion":"cfg.v0.3.0","delta":"1","id":"r2.epoch:gold:3","reason":"AD"}],"records":[{"slot":1,"revision":"11","epoch":"r2.epoch","cursor":1700000005000,"request":{"completedAt":1700000002000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"expiresAt":1700000060000,"id":"r2.epoch:ad:1","quotaDay":"19676","quotaGroup":"GOLD","reward":"1","seq":"1","status":"REWARDED","target":{"kind":"GOLD","reportId":"r2.epoch:report:1"}}},{"slot":0,"revision":"10","epoch":"r2.epoch","cursor":1700000005000,"request":{"completedAt":1700000002000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"expiresAt":1700000060000,"id":"r2.epoch:ad:1","quotaDay":"19676","quotaGroup":"GOLD","reward":"1","seq":"1","status":"COMPLETED","target":{"kind":"GOLD","reportId":"r2.epoch:report:1"}}},{"slot":2,"revision":"9","epoch":"r2.epoch","cursor":1700000005000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"expiresAt":1700000060000,"id":"r2.epoch:ad:1","quotaDay":"19676","quotaGroup":"GOLD","reward":"1","seq":"1","status":"SHOWING","target":{"kind":"GOLD","reportId":"r2.epoch:report:1"}}}]}
+✖ R4 gold ledger recovery across physical fault, registered before HIDE=true (1185.2039ms)
+{"event":"HIDE","entry":"direct","mono":2000,"wall":1700000002000,"request":"r2.epoch:ad:1"}
+{"event":"RECEIPT","kind":"both","mono":3000,"wall":1700000003000,"request":"r2.epoch:ad:1"}
+{"event":"SHOW","entry":"direct","mono":4000,"wall":1700000004000,"request":"r2.epoch:ad:1"}
+{"request":"r2.epoch:ad:1","expected":1700000003000,"actual":1700000003000,"cursor":1700000005000,"status":"REWARDED","uses":0,"awards":1,"ledger":[{"at":1700000005000,"balanceAfter":"101","configVersion":"cfg.v0.3.0","delta":"1","id":"r2.epoch:gold:3","reason":"AD"}],"records":[{"slot":1,"revision":"11","epoch":"r2.epoch","cursor":1700000005000,"request":{"completedAt":1700000003000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"expiresAt":1700000060000,"id":"r2.epoch:ad:1","quotaDay":"19676","quotaGroup":"GOLD","reward":"1","seq":"1","status":"REWARDED","target":{"kind":"GOLD","reportId":"r2.epoch:report:1"}}},{"slot":0,"revision":"10","epoch":"r2.epoch","cursor":1700000005000,"request":{"completedAt":1700000003000,"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"expiresAt":1700000060000,"id":"r2.epoch:ad:1","quotaDay":"19676","quotaGroup":"GOLD","reward":"1","seq":"1","status":"COMPLETED","target":{"kind":"GOLD","reportId":"r2.epoch:report:1"}}},{"slot":2,"revision":"9","epoch":"r2.epoch","cursor":1700000005000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"expiresAt":1700000060000,"id":"r2.epoch:ad:1","quotaDay":"19676","quotaGroup":"GOLD","reward":"1","seq":"1","status":"SHOWING","target":{"kind":"GOLD","reportId":"r2.epoch:report:1"}}}]}
+✖ R4 gold ledger recovery across physical fault, registered before HIDE=false (2100.2541ms)
+{"event":"HIDE","entry":"direct","mono":0,"wall":1700000000000,"request":"25d80833-4a91-4fdb-8d18-abd91c398cd5:ad:1"}
+{"request":"25d80833-4a91-4fdb-8d18-abd91c398cd5:ad:1","expected":"AD_ABANDONED","actual":"AD_ABANDONED","cursor":1700000001000,"status":"FAILED","uses":0,"awards":0,"ledger":[],"records":[{"slot":1,"revision":"8","epoch":"25d80833-4a91-4fdb-8d18-abd91c398cd5","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"failureCode":"AD_ABANDONED","id":"25d80833-4a91-4fdb-8d18-abd91c398cd5:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"FAILED","target":{"kind":"SPEED"}}},{"slot":0,"revision":"7","epoch":"25d80833-4a91-4fdb-8d18-abd91c398cd5","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"25d80833-4a91-4fdb-8d18-abd91c398cd5:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}}},{"slot":2,"revision":"6","epoch":"25d80833-4a91-4fdb-8d18-abd91c398cd5","cursor":1700000001000,"request":{"configVersion":"cfg.v0.3.0","createdAt":1700000000000,"durationMs":1800000,"expiresAt":1700000060000,"id":"25d80833-4a91-4fdb-8d18-abd91c398cd5:ad:1","quotaDay":"19676","quotaGroup":"SPEED","seq":"1","status":"SHOWING","target":{"kind":"SPEED"}},"offline":"25d80833-4a91-4fdb-8d18-abd91c398cd5:offline:1"}]}
+{"event":"BUSINESS_RESUMED","cursor":1700000001000}
+✔ R4 cold startup loses memory evidence and ends the old live request (1583.0454ms)
+{"event":"RECEIPT","kind":"both","mono":5000,"wall":1700000005000,"request":"a1c670aa-5b59-4fa2-929d-6b8bf09c6031:ad:1"}
+✔ R4 deletion and new generation isolate the old request and time base (650.4346ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 17
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28586.9285
+
+✖ failing tests:
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:121:5
+✖ R4 direct backend sleep-mono (1580.3674ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:102:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:121:5
+✖ R4 direct backend reset (786.2859ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:102:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:162:5
+✖ R4 direct failed HIDE, invalid and duplicate SHOW, badReceipt=true (580.2064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:102:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:177:7)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:208:3
+✖ R4 direct failed HIDE write, SHOW, storage recovery and new receipt (1283.1016ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000000500
+  - 1700000006500
+             ^
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:103:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:226:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000500,
+    expected: 1700000006500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:121:5
+✖ R4 provider backend reset (467.7361ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:102:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:157:7)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:162:5
+✖ R4 provider failed HIDE, invalid and duplicate SHOW, badReceipt=false (1168.3237ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:102:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:177:7)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:208:3
+✖ R4 provider failed HIDE write, SHOW, storage recovery and new receipt (1560.268ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000000500
+  - 1700000006500
+             ^
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:103:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:226:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000500,
+    expected: 1700000006500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:231:3
+✖ R4 gold ledger recovery across physical fault, registered before HIDE=true (1185.2039ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:105:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:253:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\r4-time-evidence.test.ts:231:3
+✖ R4 gold ledger recovery across physical fault, registered before HIDE=false (2100.2541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at check (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:105:10)
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/tests/backend/be-010/r4-time-evidence.test.ts:253:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
