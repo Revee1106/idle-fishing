@@ -1,5 +1,5 @@
 /**
- * FE-003-A Reproducible BE-009 Formal Runtime Artifact Sync & Provenance Audit Script.
+ * FE-003-R1 Reproducible BE-009 Formal Runtime Artifact Sync & Provenance Audit Script.
  *
  * Syncs unmodified BE-009 (03c64fc6e1057c9cee8c813450d1b43b447384f4) `dist/cocos/` ESM
  * & declaration artifacts for:
@@ -7,13 +7,19 @@
  * - packages/game-core/dist/cocos/ (EXCLUDING legacy spike/ and acceptance/)
  * - packages/game-application/dist/cocos/
  *
- * Enforces §4.5 provenance rules (DESIGN_DISPOSITION.md):
- * 1. Verifies fixed BE-009 frozen commit is a true ancestor of HEAD.
- * 2. Verifies protected backend/contracts/docs/root-config paths match BE-009 with 0 diff.
- * 3. Verifies 0 uncommitted modifications in protected backend/shared paths.
- * 4. Cleans destination strictly before sync so stale BE-008 files cannot remain.
- * 5. Verifies byte-for-byte SHA-256 parity between built ESM/d.mts and synced copies.
- * 6. Audits all .mjs relative imports & syntax and writes `fe003-runtime-provenance.json`.
+ * Enforces FE-003-R1-01 provenance & build integrity rules:
+ * 1. Fixed BE-009 Git ancestor check, 0 protected diff vs BE-009, 0 uncommitted changes (incl. untracked).
+ * 2. Computes full input digest (`inputDigestSha256`) across all BE-009 package sources/configs/scripts
+ *    and root manifest/tsconfig/toolchain versions.
+ * 3. With `--build` (used by `build-cocos.mjs`), ALWAYS cleans `packages/<pkg>/dist` and performs a fresh
+ *    build from frozen BE-009 source (`CLEAN_SOURCE_BUILD`).
+ * 4. Without `--build`, ONLY reuses existing `dist/` when `fe003-trusted-build-cache.json` exists AND
+ *    matches `inputDigestSha256`, every file in `packages/<pkg>/dist` (no missing, modified, or extra files),
+ *    and 1:1 `.mjs` <-> `.d.mts` <-> `.js`/`.d.ts` declaration parity. Otherwise:
+ *    - With `--strict-cache` / `--no-build`: fails closed and clears stale outputs.
+ *    - Default mode: rejects untrusted/stale `dist/`, cleans `packages/<pkg>/dist`, and rebuilds cleanly.
+ * 5. Cleans `assets/scripts/runtime-dist/`, verifies byte-for-byte SHA-256 parity and ESM import hygiene,
+ *    and cleans up `runtime-dist/`, provenance, and cache manifests on any failure (fail-closed).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -35,17 +41,21 @@ const PROTECTED_BE009_PATHS = [
   'config/',
   'package.json',
   'package-lock.json',
-  'tsconfig.json',
+  'tsconfig.base.json',
   'tsconfig.test.json',
   'tsconfig.cocos-consumer.json',
   'tests/backend/',
 ];
 
+const PACKAGE_NAMES = ['contracts', 'game-config', 'game-core', 'game-application'];
+
 const shouldBuild = process.argv.includes('--build');
+const strictCache = process.argv.includes('--strict-cache') || process.argv.includes('--no-build');
 const outArg = process.argv.find((a) => a.startsWith('--out='));
 
 const destRoot = path.join(clientRoot, 'assets/scripts/runtime-dist');
 const defaultProvenancePath = path.join(clientRoot, 'build/fe003-runtime-provenance.json');
+const trustedCachePath = path.join(clientRoot, 'build/fe003-trusted-build-cache.json');
 const provenancePath = outArg ? path.resolve(repoRoot, outArg.slice('--out='.length)) : defaultProvenancePath;
 
 const BUILD_COMMANDS = [
@@ -59,23 +69,35 @@ const BUILD_COMMANDS = [
 const WORKSPACES = [
   {
     name: 'game-config',
+    pkgDir: path.join(repoRoot, 'packages/game-config'),
+    distDir: path.join(repoRoot, 'packages/game-config/dist'),
     srcDir: path.join(repoRoot, 'packages/game-config/dist/cocos'),
     dstDir: path.join(destRoot, 'game-config/dist/cocos'),
     excludePrefixes: [],
   },
   {
     name: 'game-core',
+    pkgDir: path.join(repoRoot, 'packages/game-core'),
+    distDir: path.join(repoRoot, 'packages/game-core/dist'),
     srcDir: path.join(repoRoot, 'packages/game-core/dist/cocos'),
     dstDir: path.join(destRoot, 'game-core/dist/cocos'),
     excludePrefixes: ['spike/', 'acceptance/'],
   },
   {
     name: 'game-application',
+    pkgDir: path.join(repoRoot, 'packages/game-application'),
+    distDir: path.join(repoRoot, 'packages/game-application/dist'),
     srcDir: path.join(repoRoot, 'packages/game-application/dist/cocos'),
     dstDir: path.join(destRoot, 'game-application/dist/cocos'),
     excludePrefixes: [],
   },
 ];
+
+function syncError(message, exitCode = 1) {
+  const err = new Error(message);
+  err.exitCode = exitCode;
+  return err;
+}
 
 function sha256Buffer(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
@@ -91,8 +113,7 @@ function runGit(args) {
 
 function verifyGitProvenance() {
   if (!fs.existsSync(path.join(repoRoot, '.git'))) {
-    console.error(`[FE-003 Sync] FAIL: ${repoRoot} is not a git repository; cannot verify BE-009 provenance.`);
-    process.exit(1);
+    throw syncError(`[FE-003 Sync] FAIL: ${repoRoot} is not a git repository; cannot verify BE-009 provenance.`, 1);
   }
 
   let headSha;
@@ -101,8 +122,10 @@ function verifyGitProvenance() {
     headSha = runGit(['rev-parse', 'HEAD']);
     verifiedBe009Sha = runGit(['rev-parse', `${EXPECTED_BE009_SHA}^{commit}`]);
   } catch (err) {
-    console.error(`[FE-003 Sync] FAIL: Unable to resolve HEAD or BE-009 commit ${EXPECTED_BE009_SHA}: ${err.message}`);
-    process.exit(1);
+    throw syncError(
+      `[FE-003 Sync] FAIL: Unable to resolve HEAD or BE-009 commit ${EXPECTED_BE009_SHA}: ${err.message}`,
+      1
+    );
   }
 
   const ancestorCheck = spawnSync('git', ['merge-base', '--is-ancestor', verifiedBe009Sha, headSha], {
@@ -110,10 +133,10 @@ function verifyGitProvenance() {
     encoding: 'utf8',
   });
   if (ancestorCheck.status !== 0) {
-    console.error(
-      `[FE-003 Sync] FAIL: Fixed BE-009 commit ${verifiedBe009Sha} is NOT an ancestor of HEAD (${headSha}).`
+    throw syncError(
+      `[FE-003 Sync] FAIL: Fixed BE-009 commit ${verifiedBe009Sha} is NOT an ancestor of HEAD (${headSha}).`,
+      1
     );
-    process.exit(1);
   }
 
   const diffCheck = spawnSync(
@@ -122,20 +145,22 @@ function verifyGitProvenance() {
     { cwd: repoRoot, encoding: 'utf8' }
   );
   if (diffCheck.status !== 0 || diffCheck.stdout.trim().length > 0) {
-    console.error('[FE-003 Sync] FAIL: Protected backend/contract/root files differ from frozen BE-009:');
-    console.error(diffCheck.stdout || diffCheck.stderr);
-    process.exit(1);
+    throw syncError(
+      `[FE-003 Sync] FAIL: Protected backend/contract/root files differ from frozen BE-009:\n${diffCheck.stdout || diffCheck.stderr}`,
+      1
+    );
   }
 
   const dirtyCheck = spawnSync(
     'git',
-    ['status', '--porcelain', '--', ...PROTECTED_BE009_PATHS],
+    ['status', '--porcelain', '--untracked-files=all', '--', ...PROTECTED_BE009_PATHS],
     { cwd: repoRoot, encoding: 'utf8' }
   );
   if (dirtyCheck.status !== 0 || dirtyCheck.stdout.trim().length > 0) {
-    console.error('[FE-003 Sync] FAIL: Uncommitted modifications detected in protected backend/shared paths:');
-    console.error(dirtyCheck.stdout || dirtyCheck.stderr);
-    process.exit(1);
+    throw syncError(
+      `[FE-003 Sync] FAIL: Uncommitted/untracked modifications detected in protected backend/shared paths:\n${dirtyCheck.stdout || dirtyCheck.stderr}`,
+      1
+    );
   }
 
   return { headSha, verifiedBe009Sha };
@@ -177,10 +202,10 @@ function ensureRuntimeDistMetadata() {
     try {
       parsed = JSON.parse(fs.readFileSync(rootMetaPath, 'utf8'));
     } catch {
-      throw new Error(`Invalid JSON in ${rootMetaPath}`);
+      throw syncError(`Invalid JSON in ${rootMetaPath}`, 1);
     }
     if (parsed.importer !== 'directory' || typeof parsed.uuid !== 'string' || !parsed.uuid) {
-      throw new Error(`Invalid Cocos directory metadata schema in ${rootMetaPath}`);
+      throw syncError(`Invalid Cocos directory metadata schema in ${rootMetaPath}`, 1);
     }
   }
 
@@ -199,13 +224,14 @@ function ensureRuntimeDistMetadata() {
   walkDirs(destRoot);
 }
 
-function walkFiles(dir, base = dir) {
+function walkFiles(dir, base = dir, ignoreDirs = []) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      out.push(...walkFiles(full, base));
+      if (ignoreDirs.includes(entry.name)) continue;
+      out.push(...walkFiles(full, base, ignoreDirs));
     } else {
       out.push(path.relative(base, full).replace(/\\/g, '/'));
     }
@@ -213,27 +239,227 @@ function walkFiles(dir, base = dir) {
   return out.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
-function runWorkspaceBuildsIfNeeded() {
-  const missingSaveRepoDist = !fs.existsSync(
-    path.join(repoRoot, 'packages/game-application/dist/cocos/save-repository.mjs')
-  );
-  const missingAny =
-    missingSaveRepoDist ||
-    !fs.existsSync(path.join(repoRoot, 'packages/contracts/dist/index.d.ts')) ||
-    WORKSPACES.some((w) => !fs.existsSync(w.srcDir) || walkFiles(w.srcDir).length === 0);
+function getTypeScriptVersion() {
+  try {
+    const tsPkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'node_modules/typescript/package.json'), 'utf8'));
+    return String(tsPkg.version || 'unknown');
+  } catch {
+    return 'unknown';
+  }
+}
 
-  if (!shouldBuild && !missingAny) return false;
+function computeInputDigest(verifiedBe009Sha, tsVersion) {
+  const inputFiles = [
+    'package.json',
+    'package-lock.json',
+    'tsconfig.base.json',
+    'tsconfig.test.json',
+    'tsconfig.cocos-consumer.json',
+    'apps/game-client/scripts/sync-be009-runtime.mjs',
+  ];
+  for (const pkg of PACKAGE_NAMES) {
+    const pkgRoot = path.join(repoRoot, 'packages', pkg);
+    const rels = walkFiles(pkgRoot, pkgRoot, ['dist', 'node_modules', '.git']);
+    for (const rel of rels) {
+      inputFiles.push(`packages/${pkg}/${rel}`);
+    }
+  }
+  inputFiles.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
-  console.log('[FE-003 Sync] Building BE-009 workspace packages from clean frozen source...');
+  const lines = [`be009=${verifiedBe009Sha}`, `ts=${tsVersion}`, `cocos=${COCOS_VERSION}`];
+  for (const rel of inputFiles) {
+    const full = path.join(repoRoot, rel);
+    if (!fs.existsSync(full)) {
+      throw syncError(`[FE-003 Sync] FAIL: Missing expected input file for provenance digest: ${rel}`, 1);
+    }
+    const hash = sha256Buffer(fs.readFileSync(full));
+    lines.push(`${hash}  ${rel}`);
+  }
+  return {
+    inputFileCount: inputFiles.length,
+    inputDigestSha256: sha256Text(lines.join('\n') + '\n'),
+  };
+}
+
+function collectPackageDistInventory() {
+  const entries = [];
+  for (const pkg of PACKAGE_NAMES) {
+    const distDir = path.join(repoRoot, 'packages', pkg, 'dist');
+    if (!fs.existsSync(distDir)) continue;
+    for (const rel of walkFiles(distDir, distDir)) {
+      const full = path.join(distDir, rel);
+      const buf = fs.readFileSync(full);
+      entries.push({
+        relativePath: `packages/${pkg}/dist/${rel}`,
+        bytes: buf.length,
+        sha256: sha256Buffer(buf),
+      });
+    }
+  }
+  entries.sort((a, b) => (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
+  const manifestText = entries.map((e) => `${e.sha256}  ${e.relativePath}`).join('\n') + '\n';
+  return {
+    entries,
+    manifestSha256: sha256Text(manifestText),
+  };
+}
+
+function verifyDistPairingAndRequiredModules() {
+  const requiredFiles = [
+    'packages/contracts/dist/index.js',
+    'packages/contracts/dist/index.d.ts',
+    'packages/game-core/dist/faults.js',
+    'packages/game-core/dist/faults.d.ts',
+    'packages/game-config/dist/index.js',
+    'packages/game-config/dist/index.d.ts',
+    'packages/game-application/dist/index.js',
+    'packages/game-application/dist/index.d.ts',
+    'packages/game-application/dist/cocos/save-repository.mjs',
+    'packages/game-application/dist/cocos/save-repository.d.mts',
+    'packages/game-application/dist/cocos/save-domain-lock.mjs',
+    'packages/game-application/dist/cocos/save-domain-lock.d.mts',
+    'packages/game-application/dist/cocos/save-format.mjs',
+    'packages/game-application/dist/cocos/save-format.d.mts',
+    'packages/game-core/dist/cocos/engine/settlement-assets.mjs',
+    'packages/game-core/dist/cocos/engine/settlement-assets.d.mts',
+  ];
+  for (const rel of requiredFiles) {
+    const full = path.join(repoRoot, rel);
+    if (!fs.existsSync(full) || fs.statSync(full).size === 0) {
+      return `Missing or empty required BE-009 artifact: ${rel}`;
+    }
+  }
+
+  // Verify exact 1:1 pairing between .mjs, .d.mts, and source .js / .d.ts in each workspace dist
+  for (const ws of WORKSPACES) {
+    if (!fs.existsSync(ws.srcDir)) {
+      return `Missing dist/cocos directory: ${ws.name}`;
+    }
+    const cocosFiles = walkFiles(ws.srcDir, ws.srcDir);
+    if (cocosFiles.length === 0) {
+      return `Empty dist/cocos directory: ${ws.name}`;
+    }
+    const mjsSet = new Set();
+    const dmtsSet = new Set();
+    for (const rel of cocosFiles) {
+      if (rel.endsWith('.mjs')) {
+        const stem = rel.slice(0, -4);
+        mjsSet.add(stem);
+        const jsPath = path.join(ws.distDir, `${stem}.js`);
+        const dtsPath = path.join(ws.distDir, `${stem}.d.ts`);
+        if (!fs.existsSync(jsPath) || !fs.existsSync(dtsPath)) {
+          return `Missing matching base JS/d.ts in ${ws.name}/dist for cocos module ${rel}`;
+        }
+      } else if (rel.endsWith('.d.mts')) {
+        const stem = rel.slice(0, -6);
+        dmtsSet.add(stem);
+      } else {
+        return `Unexpected non-ESM/non-declaration file in ${ws.name}/dist/cocos: ${rel}`;
+      }
+    }
+    for (const stem of mjsSet) {
+      if (!dmtsSet.has(stem)) {
+        return `Missing matching .d.mts declaration for ${ws.name}/dist/cocos/${stem}.mjs`;
+      }
+    }
+    for (const stem of dmtsSet) {
+      if (!mjsSet.has(stem)) {
+        return `Orphan .d.mts declaration without .mjs runtime in ${ws.name}/dist/cocos/${stem}.d.mts`;
+      }
+    }
+  }
+
+  return null;
+}
+
+function validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, currentDist) {
+  if (!fs.existsSync(trustedCachePath)) {
+    return { valid: false, reason: 'trusted build cache missing' };
+  }
+  let cache;
+  try {
+    cache = JSON.parse(fs.readFileSync(trustedCachePath, 'utf8'));
+  } catch {
+    return { valid: false, reason: 'trusted build cache unreadable JSON' };
+  }
+  if (cache?.schema !== 'fe003-trusted-build-cache-v1') {
+    return { valid: false, reason: 'trusted build cache schema mismatch' };
+  }
+  if (cache.backendVerifiedSha !== verifiedBe009Sha) {
+    return { valid: false, reason: 'trusted build cache backend SHA mismatch' };
+  }
+  if (cache.typescriptVersion !== tsVersion) {
+    return { valid: false, reason: 'trusted build cache TypeScript version mismatch' };
+  }
+  if (cache.inputDigestSha256 !== inputDigestSha256) {
+    return { valid: false, reason: 'trusted build cache input digest mismatch' };
+  }
+  const pairingErr = verifyDistPairingAndRequiredModules();
+  if (pairingErr) {
+    return { valid: false, reason: `dist pairing/module check failed: ${pairingErr}` };
+  }
+  if (cache.allDistManifestSha256 !== currentDist.manifestSha256) {
+    return { valid: false, reason: 'packages/*/dist manifest SHA-256 mismatch (stale, modified, missing, or extra file)' };
+  }
+  if (!Array.isArray(cache.allDistFiles) || cache.allDistFiles.length !== currentDist.entries.length) {
+    return { valid: false, reason: 'packages/*/dist file count mismatch' };
+  }
+  for (let i = 0; i < currentDist.entries.length; i += 1) {
+    const cur = currentDist.entries[i];
+    const cached = cache.allDistFiles[i];
+    if (
+      !cached ||
+      cached.relativePath !== cur.relativePath ||
+      cached.bytes !== cur.bytes ||
+      cached.sha256 !== cur.sha256
+    ) {
+      return { valid: false, reason: `dist entry mismatch at ${cur.relativePath}` };
+    }
+  }
+  // In strict-cache mode, if the default provenance manifest exists, ensure it is not stale/mismatched vs cache
+  if (strictCache) {
+    if (!fs.existsSync(defaultProvenancePath)) {
+      return { valid: false, reason: 'runtime provenance manifest missing in strict-cache check' };
+    }
+    let prov;
+    try {
+      prov = JSON.parse(fs.readFileSync(defaultProvenancePath, 'utf8'));
+    } catch {
+      return { valid: false, reason: 'runtime provenance manifest unreadable JSON' };
+    }
+    if (
+      prov?.schema !== 'fe003-runtime-provenance-v1' ||
+      prov?.inputDigestSha256 !== inputDigestSha256 ||
+      prov?.contractsDistIndexDtsSha256 !== cache.contractsDistIndexDtsSha256 ||
+      prov?.trustedCacheManifestSha256 !== cache.allDistManifestSha256
+    ) {
+      return { valid: false, reason: 'runtime provenance manifest stale or mismatched against trusted build cache' };
+    }
+  }
+  return { valid: true, cache };
+}
+
+function cleanAllPackageDists() {
+  for (const pkg of PACKAGE_NAMES) {
+    const distDir = path.join(repoRoot, 'packages', pkg, 'dist');
+    fs.rmSync(distDir, { recursive: true, force: true });
+  }
+}
+
+function runCleanWorkspaceBuilds() {
+  console.log('[FE-003 Sync] Cleaning packages/*/dist and building BE-009 packages from verified frozen source...');
+  cleanAllPackageDists();
   for (const cmd of BUILD_COMMANDS) {
     console.log(`[FE-003 Sync] > ${cmd}`);
     const res = spawnSync(cmd, { cwd: repoRoot, shell: true, stdio: 'inherit' });
     if (res.status !== 0) {
-      console.error(`[FE-003 Sync] FAIL: build command failed (${cmd}) with status ${res.status}`);
-      process.exit(res.status || 1);
+      throw syncError(`[FE-003 Sync] FAIL: build command failed (${cmd}) with status ${res.status}`, res.status || 1);
     }
   }
-  return true;
+  const pairingErr = verifyDistPairingAndRequiredModules();
+  if (pairingErr) {
+    throw syncError(`[FE-003 Sync] FAIL: Clean build produced incomplete/mismatched dist: ${pairingErr}`, 1);
+  }
 }
 
 function extractImports(mjsText) {
@@ -275,167 +501,195 @@ function auditMjsFile(relKey, text) {
   return { imports, violations };
 }
 
-const { headSha, verifiedBe009Sha } = verifyGitProvenance();
-const builtDuringSync = runWorkspaceBuildsIfNeeded();
-
-// Verify BE-009 key module exists in source dist before copying (prevents stale BE-008 dist mix-in)
-const requiredBe009Files = [
-  'packages/game-application/dist/cocos/save-repository.mjs',
-  'packages/game-application/dist/cocos/save-domain-lock.mjs',
-  'packages/game-application/dist/cocos/save-format.mjs',
-  'packages/game-core/dist/cocos/engine/settlement-assets.mjs',
-];
-for (const rel of requiredBe009Files) {
-  const full = path.join(repoRoot, rel);
-  if (!fs.existsSync(full)) {
-    console.error(`[FE-003 Sync] FAIL: Missing required BE-009 artifact (${rel}); stale/incomplete dist rejected.`);
-    process.exit(1);
-  }
-}
-
-// Clean destination strictly before copying so no stale BE-008 file can remain
-if (fs.existsSync(destRoot)) {
+function cleanOutputsOnFailure() {
   fs.rmSync(destRoot, { recursive: true, force: true });
-}
-fs.mkdirSync(destRoot, { recursive: true });
-
-const artifacts = [];
-const mjsTargets = [];
-const importGraph = {};
-const auditErrors = [];
-let excludedCount = 0;
-
-for (const ws of WORKSPACES) {
-  if (!fs.existsSync(ws.srcDir)) {
-    console.error(`[FE-003 Sync] FAIL: missing source dist/cocos directory: ${ws.srcDir}`);
-    process.exit(1);
-  }
-  const files = walkFiles(ws.srcDir);
-  if (files.length === 0) {
-    console.error(`[FE-003 Sync] FAIL: empty source dist/cocos directory: ${ws.srcDir}`);
-    process.exit(1);
-  }
-  for (const rel of files) {
-    if (ws.excludePrefixes.some((p) => rel.startsWith(p))) {
-      excludedCount += 1;
-      continue;
-    }
-    const src = path.join(ws.srcDir, rel);
-    const dst = path.join(ws.dstDir, rel);
-    fs.mkdirSync(path.dirname(dst), { recursive: true });
-    fs.copyFileSync(src, dst);
-
-    const srcBuf = fs.readFileSync(src);
-    const dstBuf = fs.readFileSync(dst);
-    const srcHash = sha256Buffer(srcBuf);
-    const dstHash = sha256Buffer(dstBuf);
-    if (srcHash !== dstHash) {
-      console.error(`[FE-003 Sync] FAIL: SHA-256 mismatch after copy on ${ws.name}/${rel}`);
-      process.exit(1);
-    }
-
-    const logicalPath = `${ws.name}/dist/cocos/${rel}`;
-    artifacts.push({
-      workspace: ws.name,
-      relativePath: logicalPath,
-      bytes: dstBuf.length,
-      sha256: dstHash,
-    });
-
-    if (rel.endsWith('.mjs')) {
-      mjsTargets.push({ logicalPath, dst });
-    }
-  }
+  fs.rmSync(defaultProvenancePath, { force: true });
+  fs.rmSync(provenancePath, { force: true });
+  fs.rmSync(trustedCachePath, { force: true });
 }
 
-for (const { logicalPath, dst } of mjsTargets) {
-  const text = fs.readFileSync(dst, 'utf8');
-  const { imports, violations } = auditMjsFile(logicalPath, text);
-  const resolvedImports = [];
-  for (const spec of imports) {
-    if (/^\.{1,2}\//.test(spec)) {
-      const targetFull = path.resolve(path.dirname(dst), spec);
-      if (!fs.existsSync(targetFull)) {
-        violations.push(`broken relative import: ${spec} -> ${path.relative(destRoot, targetFull)}`);
-      } else {
-        resolvedImports.push(path.relative(destRoot, targetFull).replace(/\\/g, '/'));
+try {
+  const { headSha, verifiedBe009Sha } = verifyGitProvenance();
+  const tsVersion = getTypeScriptVersion();
+  const { inputFileCount, inputDigestSha256 } = computeInputDigest(verifiedBe009Sha, tsVersion);
+
+  let builtDuringSync = false;
+  let provenanceSource = 'VERIFIED_TRUSTED_BUILD_CACHE';
+  let currentDist = collectPackageDistInventory();
+
+  if (shouldBuild) {
+    runCleanWorkspaceBuilds();
+    builtDuringSync = true;
+    provenanceSource = 'CLEAN_SOURCE_BUILD';
+    currentDist = collectPackageDistInventory();
+  } else {
+    const cacheCheck = validateTrustedCache(verifiedBe009Sha, tsVersion, inputDigestSha256, currentDist);
+    if (!cacheCheck.valid) {
+      if (strictCache) {
+        throw syncError(`[FE-003 Sync] FAIL: Trusted build cache rejected (${cacheCheck.reason})`, 1);
+      }
+      console.log(`[FE-003 Sync] Cache check failed (${cacheCheck.reason}); rebuilding cleanly from frozen BE-009...`);
+      runCleanWorkspaceBuilds();
+      builtDuringSync = true;
+      provenanceSource = 'CLEAN_SOURCE_BUILD';
+      currentDist = collectPackageDistInventory();
+    }
+  }
+
+  const contractsDtsPath = path.join(repoRoot, 'packages/contracts/dist/index.d.ts');
+  const contractsDtsHash = sha256Buffer(fs.readFileSync(contractsDtsPath));
+
+  if (builtDuringSync) {
+    const cacheDoc = {
+      schema: 'fe003-trusted-build-cache-v1',
+      builtAtUtc: new Date().toISOString(),
+      backendVerifiedSha: verifiedBe009Sha,
+      typescriptVersion: tsVersion,
+      nodeVersion: process.version,
+      inputFileCount,
+      inputDigestSha256,
+      contractsDistIndexDtsSha256: contractsDtsHash,
+      allDistManifestSha256: currentDist.manifestSha256,
+      allDistFiles: currentDist.entries,
+    };
+    fs.mkdirSync(path.dirname(trustedCachePath), { recursive: true });
+    fs.writeFileSync(trustedCachePath, JSON.stringify(cacheDoc, null, 2) + '\n', 'utf8');
+  }
+
+  // Clean destination strictly before copying so no stale file can remain
+  fs.rmSync(destRoot, { recursive: true, force: true });
+  fs.mkdirSync(destRoot, { recursive: true });
+
+  const artifacts = [];
+  const mjsTargets = [];
+  const importGraph = {};
+  const auditErrors = [];
+  let excludedCount = 0;
+
+  for (const ws of WORKSPACES) {
+    const files = walkFiles(ws.srcDir);
+    if (files.length === 0) {
+      throw syncError(`[FE-003 Sync] FAIL: empty source dist/cocos directory: ${ws.srcDir}`, 1);
+    }
+    for (const rel of files) {
+      if (ws.excludePrefixes.some((p) => rel.startsWith(p))) {
+        excludedCount += 1;
+        continue;
+      }
+      const src = path.join(ws.srcDir, rel);
+      const dst = path.join(ws.dstDir, rel);
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.copyFileSync(src, dst);
+
+      const srcBuf = fs.readFileSync(src);
+      const dstBuf = fs.readFileSync(dst);
+      const srcHash = sha256Buffer(srcBuf);
+      const dstHash = sha256Buffer(dstBuf);
+      if (srcHash !== dstHash) {
+        throw syncError(`[FE-003 Sync] FAIL: SHA-256 mismatch after copy on ${ws.name}/${rel}`, 1);
+      }
+
+      const logicalPath = `${ws.name}/dist/cocos/${rel}`;
+      artifacts.push({
+        workspace: ws.name,
+        relativePath: logicalPath,
+        bytes: dstBuf.length,
+        sha256: dstHash,
+      });
+
+      if (rel.endsWith('.mjs')) {
+        mjsTargets.push({ logicalPath, dst });
       }
     }
   }
-  importGraph[logicalPath] = resolvedImports;
-  if (violations.length > 0) {
-    auditErrors.push({ file: logicalPath, violations });
+
+  for (const { logicalPath, dst } of mjsTargets) {
+    const text = fs.readFileSync(dst, 'utf8');
+    const { imports, violations } = auditMjsFile(logicalPath, text);
+    const resolvedImports = [];
+    for (const spec of imports) {
+      if (/^\.{1,2}\//.test(spec)) {
+        const targetFull = path.resolve(path.dirname(dst), spec);
+        if (!fs.existsSync(targetFull)) {
+          violations.push(`broken relative import: ${spec} -> ${path.relative(destRoot, targetFull)}`);
+        } else {
+          resolvedImports.push(path.relative(destRoot, targetFull).replace(/\\/g, '/'));
+        }
+      }
+    }
+    importGraph[logicalPath] = resolvedImports;
+    if (violations.length > 0) {
+      auditErrors.push({ file: logicalPath, violations });
+    }
   }
+
+  if (auditErrors.length > 0) {
+    throw syncError(
+      `[FE-003 Sync] FAIL: Runtime artifact audit violations detected:\n${JSON.stringify(auditErrors, null, 2)}`,
+      1
+    );
+  }
+
+  ensureRuntimeDistMetadata();
+
+  artifacts.sort((a, b) => (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
+  const manifestLines = artifacts.map((a) => `${a.sha256}  ${a.relativePath}`).join('\n') + '\n';
+  const combinedManifestSha256 = sha256Text(manifestLines);
+
+  const provenance = {
+    schema: 'fe003-runtime-provenance-v1',
+    generatedAtUtc: new Date().toISOString(),
+    provenanceSource,
+    builtDuringSync,
+    cleanDistRemovedBeforeBuild: builtDuringSync,
+    cacheVerified: !builtDuringSync,
+    backendBaseline: 'BE-009',
+    backendFrozenSha: EXPECTED_BE009_SHA,
+    backendVerifiedSha: verifiedBe009Sha,
+    workspaceHeadSha: headSha,
+    gitProvenanceVerified: true,
+    protectedPathsZeroDiff: true,
+    declarationEsmPairingVerified: true,
+    inputFileCount,
+    inputDigestSha256,
+    trustedCacheManifestSha256: currentDist.manifestSha256,
+    versions: {
+      node: process.version,
+      typescript: tsVersion,
+      cocosCreator: COCOS_VERSION,
+    },
+    buildCommands: BUILD_COMMANDS,
+    contractsDistIndexDtsSha256: contractsDtsHash,
+    syncedDestination: path.relative(repoRoot, destRoot).replace(/\\/g, '/'),
+    syncedFileCount: artifacts.length,
+    mjsModuleCount: Object.keys(importGraph).length,
+    excludedLegacySpikeCount: excludedCount,
+    combinedManifestSha256,
+    audit: {
+      status: 'PASS',
+      bareWorkspaceImports: 0,
+      nodeOnlyImports: 0,
+      cjsSyntaxCount: 0,
+      unresolvableTsImports: 0,
+      brokenRelativeImports: 0,
+    },
+    importGraph,
+    artifacts,
+  };
+
+  fs.mkdirSync(path.dirname(provenancePath), { recursive: true });
+  fs.writeFileSync(provenancePath, JSON.stringify(provenance, null, 2) + '\n', 'utf8');
+
+  console.log(
+    `[FE-003 Sync] PASS (${provenanceSource}): synced ${artifacts.length} BE-009 dist/cocos files ` +
+      `(${Object.keys(importGraph).length} .mjs modules, excluded ${excludedCount} legacy spike/acceptance files)`
+  );
+  console.log(`[FE-003 Sync] inputDigestSha256=${inputDigestSha256}`);
+  console.log(`[FE-003 Sync] combinedManifestSha256=${combinedManifestSha256}`);
+  console.log(`[FE-003 Sync] contractsDistIndexDtsSha256=${contractsDtsHash}`);
+  console.log(`[FE-003 Sync] provenance -> ${provenancePath}`);
+} catch (err) {
+  cleanOutputsOnFailure();
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exitCode = typeof err?.exitCode === 'number' && err.exitCode !== 0 ? err.exitCode : 1;
 }
-
-if (auditErrors.length > 0) {
-  console.error('[FE-003 Sync] FAIL: Runtime artifact audit violations detected:');
-  console.error(JSON.stringify(auditErrors, null, 2));
-  process.exit(1);
-}
-
-ensureRuntimeDistMetadata();
-
-const contractsDtsPath = path.join(repoRoot, 'packages/contracts/dist/index.d.ts');
-if (!fs.existsSync(contractsDtsPath)) {
-  console.error('[FE-003 Sync] FAIL: Missing packages/contracts/dist/index.d.ts');
-  process.exit(1);
-}
-const contractsDtsHash = sha256Buffer(fs.readFileSync(contractsDtsPath));
-
-artifacts.sort((a, b) => (a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0));
-const manifestLines = artifacts.map((a) => `${a.sha256}  ${a.relativePath}`).join('\n') + '\n';
-const combinedManifestSha256 = sha256Text(manifestLines);
-
-let tsVersion = 'unknown';
-try {
-  const tsPkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'node_modules/typescript/package.json'), 'utf8'));
-  tsVersion = tsPkg.version;
-} catch {
-  // ignore
-}
-
-const provenance = {
-  schema: 'fe003-runtime-provenance-v1',
-  generatedAtUtc: new Date().toISOString(),
-  builtDuringSync,
-  backendBaseline: 'BE-009',
-  backendFrozenSha: EXPECTED_BE009_SHA,
-  backendVerifiedSha: verifiedBe009Sha,
-  workspaceHeadSha: headSha,
-  gitProvenanceVerified: true,
-  protectedPathsZeroDiff: true,
-  versions: {
-    node: process.version,
-    typescript: tsVersion,
-    cocosCreator: COCOS_VERSION,
-  },
-  buildCommands: BUILD_COMMANDS,
-  contractsDistIndexDtsSha256: contractsDtsHash,
-  syncedDestination: path.relative(repoRoot, destRoot).replace(/\\/g, '/'),
-  syncedFileCount: artifacts.length,
-  mjsModuleCount: Object.keys(importGraph).length,
-  excludedLegacySpikeCount: excludedCount,
-  combinedManifestSha256,
-  audit: {
-    status: 'PASS',
-    bareWorkspaceImports: 0,
-    nodeOnlyImports: 0,
-    cjsSyntaxCount: 0,
-    unresolvableTsImports: 0,
-    brokenRelativeImports: 0,
-  },
-  importGraph,
-  artifacts,
-};
-
-fs.mkdirSync(path.dirname(provenancePath), { recursive: true });
-fs.writeFileSync(provenancePath, JSON.stringify(provenance, null, 2) + '\n', 'utf8');
-
-console.log(
-  `[FE-003 Sync] PASS: synced ${artifacts.length} unmodified BE-009 dist/cocos files ` +
-    `(${Object.keys(importGraph).length} .mjs modules, excluded ${excludedCount} legacy spike/acceptance files)`
-);
-console.log(`[FE-003 Sync] combinedManifestSha256=${combinedManifestSha256}`);
-console.log(`[FE-003 Sync] contractsDistIndexDtsSha256=${contractsDtsHash}`);
-console.log(`[FE-003 Sync] provenance -> ${provenancePath}`);

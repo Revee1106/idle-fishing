@@ -1,0 +1,208 @@
+{
+  "rows": [
+    {
+      "id": "same-seq-repeated-uncertainty-bounded",
+      "completed": true,
+      "counts": [
+        {
+          "cycle": 0,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 1,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 2,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 3,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 4,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 5,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 6,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 7,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 8,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 9,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 10,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 11,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 12,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 13,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 14,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 15,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 16,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 17,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 18,
+          "retained": 1,
+          "pending": 1
+        },
+        {
+          "cycle": 19,
+          "retained": 1,
+          "pending": 1
+        }
+      ],
+      "maxRetained": 1,
+      "pendingView": {
+        "seq": "1",
+        "expectedRevision": "0",
+        "frozen": true
+      },
+      "afterResolveRetained": 1,
+      "afterResolvePending": null
+    },
+    {
+      "id": "busy-does-not-clear-pending",
+      "completed": true,
+      "pendingAfterBusy": {
+        "seq": "2",
+        "expectedRevision": "1",
+        "frozen": true
+      },
+      "recordsAfterBusy": [
+        {
+          "seq": "2",
+          "pending": true,
+          "revoked": false
+        }
+      ],
+      "notRunning": {
+        "ok": true,
+        "data": {
+          "changed": true,
+          "goldDelta": "-10",
+          "fishIds": [],
+          "objectIds": [
+            "bait.consumable"
+          ],
+          "notices": [],
+          "revision": "2"
+        }
+      }
+    },
+    {
+      "id": "stale-untrusted-does-not-clear-pending",
+      "completed": true,
+      "naked": "INVALID_ARGUMENT",
+      "clone": "INVALID_ARGUMENT",
+      "pending": {
+        "seq": "2",
+        "expectedRevision": "1",
+        "frozen": true
+      }
+    },
+    {
+      "id": "definitive-termination-releases",
+      "completed": true,
+      "retry": {
+        "ok": true,
+        "data": {
+          "changed": true,
+          "goldDelta": "-10",
+          "fishIds": [],
+          "objectIds": [
+            "bait.consumable"
+          ],
+          "notices": [],
+          "revision": "2"
+        }
+      },
+      "gold": "280",
+      "revision": "2",
+      "nextSeq": "3",
+      "pending": null,
+      "retained": 1
+    },
+    {
+      "id": "new-authoritative-commit-resolves-old-pending",
+      "completed": true,
+      "committed": {
+        "ok": true
+      },
+      "gold": "280",
+      "nextSeq": "3",
+      "pending": null,
+      "retained": [
+        {
+          "seq": "2",
+          "pending": false,
+          "revoked": false
+        }
+      ]
+    },
+    {
+      "id": "generation-and-destroy-invalidate",
+      "completed": true,
+      "pendingAfterNewGame": null,
+      "oldPending": "STALE_COMMAND",
+      "oldHistory": "STALE_COMMAND",
+      "dispatchDelta": 0,
+      "gold": "300",
+      "afterDestroy": "INVALID_ARGUMENT"
+    }
+  ],
+  "generatedAt": "2026-12-07T03:21:30.444Z"
+}

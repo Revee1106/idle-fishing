@@ -414,12 +414,12 @@ try {
     throw buildExitError(`[FE-002 Build] FAIL: Missing Cocos build config: ${configPath}`, 2);
   }
 
-  // Ensure formal BE-009 dist/cocos runtime artifacts are synced & audited before Cocos build
+  // Ensure formal BE-009 dist/cocos runtime artifacts are cleanly rebuilt from frozen source before Cocos build
   const syncScript = path.join(__dirname, 'sync-be009-runtime.mjs');
   if (!fs.existsSync(syncScript)) {
     throw buildExitError(`[FE-003 Build] FAIL: Missing BE-009 sync script: ${syncScript}`, 1);
   }
-  const syncRes = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
+  const syncRes = spawnSync(process.execPath, [syncScript, '--build'], { cwd: clientRoot, stdio: 'inherit' });
   if (syncRes.status !== 0) {
     throw buildExitError(
       `[FE-003 Build] BE-009 runtime artifact sync failed with exit code ${syncRes.status}`,

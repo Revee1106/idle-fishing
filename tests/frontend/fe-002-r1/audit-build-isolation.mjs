@@ -28,9 +28,9 @@ function getArg(prefix) {
 const buildRootArg = getArg('--build-root=');
 const outArg = getArg('--out=');
 const targetsArg = getArg('--targets=');
-const buildRoot = buildRootArg
-  ? path.resolve(buildRootArg)
-  : path.join(defaultRepoRoot, 'apps/game-client/build');
+const defaultBuildRoot = path.join(defaultRepoRoot, 'apps/game-client/build');
+const buildRoot = buildRootArg ? path.resolve(buildRootArg) : defaultBuildRoot;
+const isDefaultRepoBuildRoot = path.resolve(buildRoot) === path.resolve(defaultBuildRoot);
 const targets = targetsArg
   ? targetsArg.split(',').map((s) => s.trim()).filter(Boolean)
   : ['web-mobile', 'web-mobile-fe002-dev', 'wechatgame'];
@@ -358,6 +358,52 @@ for (const targetName of targets) {
       mainJs.includes('MockApplicationApi') ||
       mainJs.includes('DevFakeAdCoordinator');
     addCheck('fe003_dev_bundle_zero_ram_save_or_fake_ad', !hasRamMockLeak, `hasRamMockLeak=${hasRamMockLeak}`);
+  }
+
+  if (
+    isDefaultRepoBuildRoot &&
+    (targetName === 'web-mobile' || targetName === 'wechatgame' || targetName === 'web-mobile-fe003-dev')
+  ) {
+    const provPath = path.join(defaultBuildRoot, 'fe003-runtime-provenance.json');
+    const cachePath = path.join(defaultBuildRoot, 'fe003-trusted-build-cache.json');
+    const runtimeDistRoot = path.join(defaultRepoRoot, 'apps/game-client/assets/scripts/runtime-dist');
+    let provOk = false;
+    let provDetail = 'provenance missing';
+    if (fs.existsSync(provPath) && fs.existsSync(cachePath) && fs.existsSync(runtimeDistRoot)) {
+      try {
+        const prov = JSON.parse(fs.readFileSync(provPath, 'utf8'));
+        const cache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+        const actualRuntimeFiles = walkFiles(runtimeDistRoot).filter((f) => !f.file.endsWith('.meta'));
+        const actualManifestText =
+          actualRuntimeFiles
+            .map((f) => `${f.sha256}  ${f.file}`)
+            .sort((a, b) => (a.split('  ')[1] < b.split('  ')[1] ? -1 : 1))
+            .join('\n') + '\n';
+        const actualCombined = sha256(Buffer.from(actualManifestText, 'utf8'));
+        const contractsDtsPath = path.join(defaultRepoRoot, 'packages/contracts/dist/index.d.ts');
+        const actualContractsDts = fs.existsSync(contractsDtsPath)
+          ? sha256(fs.readFileSync(contractsDtsPath))
+          : null;
+        provOk =
+          prov.schema === 'fe003-runtime-provenance-v1' &&
+          cache.schema === 'fe003-trusted-build-cache-v1' &&
+          prov.backendFrozenSha === '03c64fc6e1057c9cee8c813450d1b43b447384f4' &&
+          prov.gitProvenanceVerified === true &&
+          prov.protectedPathsZeroDiff === true &&
+          prov.declarationEsmPairingVerified === true &&
+          typeof prov.inputDigestSha256 === 'string' &&
+          prov.inputDigestSha256 === cache.inputDigestSha256 &&
+          prov.trustedCacheManifestSha256 === cache.allDistManifestSha256 &&
+          prov.combinedManifestSha256 === actualCombined &&
+          prov.contractsDistIndexDtsSha256 === actualContractsDts;
+        provDetail = provOk
+          ? `verified ${prov.provenanceSource} combined=${prov.combinedManifestSha256}`
+          : `provenance/cache/runtime-dist mismatch`;
+      } catch (e) {
+        provDetail = `provenance parse error: ${e instanceof Error ? e.message : String(e)}`;
+      }
+    }
+    addCheck('fe003_be009_runtime_provenance_verified', provOk, provDetail);
   }
 
   const targetStatus = failures.length === 0 ? 'PASS' : 'FAIL';

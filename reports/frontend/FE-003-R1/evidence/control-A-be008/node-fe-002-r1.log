@@ -1,0 +1,27 @@
+[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> C:\Users\WANGWE~1\AppData\Local\Temp\fe003-r1-06-be008-oz01lF\fe002-clone\apps\game-client\build\fe002-runtime-provenance.json
+▶ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008)
+  ✔ R1-02-01: Same-generation idempotent replay via original envelope and opaque retryHandle never double-charges (169.9392ms)
+  ✔ R1-02-02: Same-generation SAVE_UNCERTAIN -> FROZEN -> recoverStandard -> retryHandle replays safely (116.996ms)
+  ✔ R1-02-03 & R1-02-04: Rejects old envelope & handle after delete + startNewGame even when seq/rev match and gold/capacity suffice (300 stays 300, 0 app.dispatch calls) (69.7112ms)
+  ✔ R1-02-05: Rejects unknown-origin naked envelopes and re-wrapped clones with 0 app.dispatch calls (42.215ms)
+  ✔ R1-02-06: Saved envelope snapshot is deeply immutable against caller mutation (45.6719ms)
+  ✔ R1-02-07: Cross-controller and cross-application instance retry contexts are rejected with 0 dispatch calls (72.7212ms)
+  ✔ R1-02-08 & R1-02-09: Post-publish synchronous listener drift to ERROR or DELETED cancels retry with 0 app.dispatch calls (39.9979ms)
+  ✔ R1-02-10: Destroy invalidates retry context and late dispatch response after generation change does not pollute new UI (46.5143ms)
+✔ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008) (610.2566ms)
+▶ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008)
+  ✔ R1-03-01..05: Drift A->B->C updates authoritative preview directly, blocks old confirmations & STANDARD, and completes on manual C (72.7151ms)
+  ✔ R1-03-06 & R1-03-07: Unconfirmable preview and non-corrupt FROZEN are safely gated (106.2133ms)
+  ✔ R1-03-08: Mismatched RecoveryResult preview vs authoritative ReadApi persistence never opens reconfirmation, and destroy invalidates (61.6886ms)
+✔ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008) (241.6113ms)
+ℹ tests 11
+ℹ suites 2
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1570.9862
+

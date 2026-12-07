@@ -36,15 +36,28 @@ export const FE003_DEV_STORAGE_DOMAIN = 'dev.fe003.web.persistent';
 type InjectedFaultRule = {
   readonly op: 'read' | 'write' | 'remove' | 'list';
   readonly pathPattern?: string;
-  readonly mode: 'THROW' | 'WRITE_THEN_THROW_UNCERTAIN';
+  readonly mode: 'THROW' | 'WRITE_THEN_THROW_UNCERTAIN' | 'PAUSE_BEFORE' | 'PAUSE_AFTER';
   readonly message?: string;
+};
+
+type PausedOpInfo = {
+  readonly op: InjectedFaultRule['op'];
+  readonly path: string;
+  readonly mode: 'PAUSE_BEFORE' | 'PAUSE_AFTER';
 };
 
 function createPassThroughFaultFilePort(inner: FilePort): {
   readonly port: FilePort;
   armFault: (rule: InjectedFaultRule | null) => void;
+  waitForPausedOp: () => Promise<PausedOpInfo>;
+  resumePausedOp: () => void;
+  getPausedOp: () => PausedOpInfo | null;
 } {
   let nextRule: InjectedFaultRule | null = null;
+  let pausedInfo: PausedOpInfo | null = null;
+  let pausedResume: (() => void) | null = null;
+  let pauseNotifyWaiters: Array<(info: PausedOpInfo) => void> = [];
+
   const matches = (op: InjectedFaultRule['op'], p: string): InjectedFaultRule | null => {
     if (!nextRule || nextRule.op !== op) return null;
     if (nextRule.pathPattern && !p.includes(nextRule.pathPattern)) return null;
@@ -52,35 +65,70 @@ function createPassThroughFaultFilePort(inner: FilePort): {
     nextRule = null;
     return rule;
   };
+
+  const enterPause = (op: InjectedFaultRule['op'], p: string, mode: 'PAUSE_BEFORE' | 'PAUSE_AFTER'): Promise<void> => {
+    pausedInfo = { op, path: p, mode };
+    const waiters = pauseNotifyWaiters;
+    pauseNotifyWaiters = [];
+    for (const w of waiters) w(pausedInfo);
+    return new Promise<void>((resolve) => {
+      pausedResume = resolve;
+    });
+  };
+
   return {
     armFault: (rule) => {
       nextRule = rule;
     },
+    waitForPausedOp: () => {
+      if (pausedInfo) return Promise.resolve(pausedInfo);
+      return new Promise<PausedOpInfo>((resolve) => {
+        pauseNotifyWaiters.push(resolve);
+      });
+    },
+    resumePausedOp: () => {
+      pausedInfo = null;
+      const fn = pausedResume;
+      pausedResume = null;
+      fn?.();
+    },
+    getPausedOp: () => pausedInfo,
     port: {
       read: async (p) => {
         const rule = matches('read', p);
-        if (rule) throw new Error(rule.message ?? `INJECTED_READ_FAULT:${p}`);
-        return inner.read(p);
+        if (rule?.mode === 'PAUSE_BEFORE') await enterPause('read', p, 'PAUSE_BEFORE');
+        if (rule?.mode === 'THROW') throw new Error(rule.message ?? `INJECTED_READ_FAULT:${p}`);
+        const res = await inner.read(p);
+        if (rule?.mode === 'PAUSE_AFTER') await enterPause('read', p, 'PAUSE_AFTER');
+        return res;
       },
       write: async (p, text) => {
         const rule = matches('write', p);
+        if (rule?.mode === 'PAUSE_BEFORE') await enterPause('write', p, 'PAUSE_BEFORE');
         if (rule?.mode === 'THROW') {
           throw new Error(rule.message ?? `INJECTED_WRITE_FAULT:${p}`);
         }
         await inner.write(p, text);
+        if (rule?.mode === 'PAUSE_AFTER') await enterPause('write', p, 'PAUSE_AFTER');
         if (rule?.mode === 'WRITE_THEN_THROW_UNCERTAIN') {
           throw new Error(rule.message ?? `INJECTED_UNCERTAIN_AFTER_WRITE:${p}`);
         }
       },
       remove: async (p) => {
         const rule = matches('remove', p);
-        if (rule) throw new Error(rule.message ?? `INJECTED_REMOVE_FAULT:${p}`);
-        return inner.remove(p);
+        if (rule?.mode === 'PAUSE_BEFORE') await enterPause('remove', p, 'PAUSE_BEFORE');
+        if (rule?.mode === 'THROW') throw new Error(rule.message ?? `INJECTED_REMOVE_FAULT:${p}`);
+        const res = await inner.remove(p);
+        if (rule?.mode === 'PAUSE_AFTER') await enterPause('remove', p, 'PAUSE_AFTER');
+        return res;
       },
       list: async (p) => {
         const rule = matches('list', p);
-        if (rule) throw new Error(rule.message ?? `INJECTED_LIST_FAULT:${p}`);
-        return inner.list(p);
+        if (rule?.mode === 'PAUSE_BEFORE') await enterPause('list', p, 'PAUSE_BEFORE');
+        if (rule?.mode === 'THROW') throw new Error(rule.message ?? `INJECTED_LIST_FAULT:${p}`);
+        const res = await inner.list(p);
+        if (rule?.mode === 'PAUSE_AFTER') await enterPause('list', p, 'PAUSE_AFTER');
+        return res;
       },
     },
   };
@@ -132,7 +180,8 @@ export class Fe003DevBootEntry extends Component {
     if (this.destroyedFlag || !this.isValid) return;
 
     const params = readQueryParams();
-    const storageDomain: Id = params.get('domain')?.trim() || FE003_DEV_STORAGE_DOMAIN;
+    const rawDomain = params.get('domain');
+    const storageDomain: Id = rawDomain !== null && rawDomain.length > 0 ? rawDomain : FE003_DEV_STORAGE_DOMAIN;
     const autoTick = params.get('autoTick') !== '0';
     const deferInit = params.get('deferInit') === '1';
 
@@ -233,6 +282,9 @@ export class Fe003DevBootEntry extends Component {
       armNextFileFault: (rule: InjectedFaultRule | null) => {
         faultWrapped.armFault(rule);
       },
+      waitForPausedFileOp: () => faultWrapped.waitForPausedOp(),
+      resumePausedFileOp: () => faultWrapped.resumePausedOp(),
+      getPausedFileOp: () => faultWrapped.getPausedOp(),
       setClockOffsets: (wallMs: number, monoMs: number) => {
         wallOffsetMs = wallMs;
         monoOffsetMs = monoMs;

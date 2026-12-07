@@ -1,0 +1,18 @@
+=== PROTECTED DIFF VS BE-009 (03c64fc6) ===
+(empty)
+
+=== FROZEN REPORTS DIFF VS 5c82bab6 ===
+(empty)
+
+=== ALLOWED WORKSPACE STATUS ===
+M apps/game-client/assets/scripts/app/ProductionRuntimeAssembly.ts
+ M apps/game-client/assets/scripts/platform/PlatformTypes.ts
+ M apps/game-client/assets/scripts/platform/WeChatFsFilePort.ts
+ M apps/game-client/assets/scripts/platform/WebIndexedDbFilePort.ts
+ M apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts
+ M apps/game-client/scripts/build-cocos.mjs
+ M apps/game-client/scripts/prepare-cc-declarations.mjs
+ M apps/game-client/scripts/sync-be009-runtime.mjs
+ M tests/frontend/fe-002-r1/audit-build-isolation.mjs
+?? reports/frontend/FE-003-R1/
+?? tests/frontend/fe-003-r1/

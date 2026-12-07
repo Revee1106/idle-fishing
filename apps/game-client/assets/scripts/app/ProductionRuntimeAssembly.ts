@@ -31,6 +31,7 @@ import {
   type SaveDomainLock,
 } from './BusinessRuntimeBridge';
 import { createProductionAppShell, type ProductionShellBundle } from './FormalAppEntry';
+import { sanitizeStorageDomain } from '../platform/PlatformTypes';
 
 export interface ProductionAssemblyPorts {
   readonly versions: VersionResolver | null;
@@ -124,8 +125,14 @@ export function assembleProductionApplication(ports: ProductionAssemblyPorts): P
     }
   }
 
-  if (!ports.storageDomain || ports.storageDomain.trim().length === 0) {
+  if (typeof ports.storageDomain !== 'string' || ports.storageDomain.length === 0) {
     blockedReasons.push('STORAGE_DOMAIN_MISSING');
+  } else {
+    try {
+      sanitizeStorageDomain(ports.storageDomain);
+    } catch {
+      blockedReasons.push('STORAGE_DOMAIN_INVALID');
+    }
   }
 
   if (ports.additionalBlockedReasons) {

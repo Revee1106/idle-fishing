@@ -1,0 +1,56 @@
+{
+  "candidateSha": "5c82bab6b3bcdc4a255bbf61faee8eab1b39c1ea",
+  "executedAtUtc": "2026-12-07T01:45:06.339Z",
+  "r1_01_red": {
+    "staleDistAcceptedWithoutBuild": {
+      "exitCode": 0,
+      "builtDuringSync": false,
+      "syncedFileCount": 12,
+      "combinedManifestSha256": "af3e93c38e8c7ae1f3d020e7131445b9b9dd76de7dadb8842ccee9f9fa56a421",
+      "stdout": "[FE-003 Sync] PASS: synced 12 unmodified BE-009 dist/cocos files (8 .mjs modules, excluded 0 legacy spike/acceptance files)\n[FE-003 Sync] combinedManifestSha256=af3e93c38e8c7ae1f3d020e7131445b9b9dd76de7dadb8842ccee9f9fa56a421\n[FE-003 Sync] contractsDistIndexDtsSha256=3a1789fb670a3e66ae4324cbc9f469da3a038d08d1fd7e9913da99e43b06da56\n[FE-003 Sync] provenance -> C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\fe003-r1-red-mZ9vHY\\repo\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+      "stderr": "",
+      "staleFileCopiedToRuntimeDist": true,
+      "saveRepoContainsStaleFake": true
+    },
+    "prepareDeclSkippedSyncWhenFilesExist": {
+      "exitCode": 0,
+      "provenanceCreated": false,
+      "stdout": "[FE-002 Typecheck Prep] PASS (C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\fe003-r1-red-mZ9vHY\\repo\\apps\\game-client\\temp\\declarations)"
+    }
+  },
+  "r1_02_red": {
+    "probeAvailabilityCreatedDatabase": {
+      "dbsBefore": [],
+      "probeRes": {
+        "available": true,
+        "reason": null
+      },
+      "dbsAfter": [
+        "idle_fishing_probe_red_5c82"
+      ],
+      "createdDbUnexpectedly": true
+    },
+    "existingNullAndUndefinedReturnedNull": {
+      "readNullKey": null,
+      "readUndefinedKey": null
+    }
+  },
+  "r1_03_red": {
+    "pathSilentNormalization": {
+      "trimmedSpacePath": "save_slot_0.json",
+      "doubleSlashCollapsed": "a/b",
+      "trailingSlashStripped": "save_slot_0.json",
+      "trimmedListDir": ""
+    },
+    "wechatSwallowedNonEnoent": {
+      "serviceNotFoundReturned": null,
+      "deviceNotExistReturned": null
+    },
+    "chromeDomainLeakAndTrimAlias": {
+      "fooListed": [
+        "bar/save_slot_0.json"
+      ],
+      "trimmedDomain": "foo"
+    }
+  }
+}

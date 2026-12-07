@@ -54,28 +54,30 @@ function hasValidDeclarations(declDir) {
 }
 
 function ensureBe009RuntimeAndDeclarations() {
-  const requiredPaths = [
-    path.join(repoRoot, 'packages/contracts/dist/index.d.ts'),
-    path.join(repoRoot, 'packages/game-core/dist/faults.d.ts'),
-    path.join(clientRoot, 'assets/scripts/runtime-dist/game-application/dist/cocos/index.d.mts'),
-    path.join(clientRoot, 'assets/scripts/runtime-dist/game-application/dist/cocos/save-repository.d.mts'),
-    path.join(clientRoot, 'assets/scripts/runtime-dist/game-core/dist/cocos/engine/index.d.mts'),
-    path.join(clientRoot, 'assets/scripts/runtime-dist/game-config/dist/cocos/index.d.mts'),
-  ];
-  if (requiredPaths.every((p) => fs.existsSync(p))) {
-    return;
-  }
   const syncScript = path.join(__dirname, 'sync-be009-runtime.mjs');
   if (!fs.existsSync(syncScript)) {
     throw prepError(`[FE-003 Typecheck Prep] FAIL: missing sync script: ${syncScript}`, 1);
   }
-  console.log('[FE-003 Typecheck Prep] Preparing BE-009 workspace declarations and runtime-dist...');
+  // Always invoke sync-be009-runtime.mjs so provenance, trusted cache, and declaration parity are NEVER skipped.
+  console.log('[FE-003 Typecheck Prep] Verifying BE-009 provenance, declarations, and runtime-dist...');
   const res = spawnSync(process.execPath, [syncScript], { cwd: clientRoot, stdio: 'inherit' });
   if (res.status !== 0) {
     throw prepError(
       `[FE-003 Typecheck Prep] FAIL: BE-009 sync failed with exit code ${res.status}`,
       res.status || 1
     );
+  }
+
+  const requiredPaths = [
+    path.join(repoRoot, 'packages/contracts/dist/index.d.ts'),
+    path.join(clientRoot, 'assets/scripts/runtime-dist/game-application/dist/cocos/index.d.mts'),
+    path.join(clientRoot, 'assets/scripts/runtime-dist/game-core/dist/cocos/engine/index.d.mts'),
+    path.join(clientRoot, 'assets/scripts/runtime-dist/game-config/dist/cocos/index.d.mts'),
+  ];
+  for (const p of requiredPaths) {
+    if (!fs.existsSync(p)) {
+      throw prepError(`[FE-003 Typecheck Prep] FAIL: Required declaration missing after sync: ${p}`, 1);
+    }
   }
 }
 

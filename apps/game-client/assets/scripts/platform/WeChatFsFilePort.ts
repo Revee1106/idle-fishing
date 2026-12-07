@@ -14,6 +14,7 @@ import {
   PlatformFileIoError,
   sanitizeRelativeListDir,
   sanitizeRelativeStoragePath,
+  sanitizeStorageDomain,
 } from './PlatformTypes';
 
 export const DEFAULT_FORMAL_WECHAT_SAVE_DIR = 'idle_fishing_prod_v1';
@@ -50,8 +51,17 @@ function extractErrText(err: unknown): string {
   return String(err);
 }
 
-function isNotFoundError(err: unknown): boolean {
-  return /no such file|enoent|not exist|not found/i.test(extractErrText(err));
+function isTrustedTargetMissingError(err: unknown): boolean {
+  if (err && typeof err === 'object') {
+    const code = (err as { code?: unknown }).code;
+    if (code === 'ENOENT') return true;
+  }
+  const text = extractErrText(err).trim();
+  // Accept ONLY explicit POSIX/WeChat target-file-missing messages ("no such file or directory" / ENOENT),
+  // never broad "not found" / "not exist" phrases that could swallow service/API/permission/device errors.
+  return /^(?:(?:readFileSync|unlinkSync|accessSync|readdirSync|statSync):fail(?:\s*[:,]?\s*))?(?:ENOENT:\s*)?no such file or directory(?:$|[\s,:])/i.test(
+    text
+  );
 }
 
 function isQuotaError(err: unknown): boolean {
@@ -66,7 +76,7 @@ export class WeChatFsFilePort implements FilePort {
   readonly namespaceDir: string;
 
   constructor(options: WeChatFsFilePortOptions = {}) {
-    this.namespaceDir = sanitizeRelativeStoragePath(options.namespaceDir ?? DEFAULT_FORMAL_WECHAT_SAVE_DIR);
+    this.namespaceDir = sanitizeStorageDomain(options.namespaceDir ?? DEFAULT_FORMAL_WECHAT_SAVE_DIR);
   }
 
   static probeCapability(): { available: boolean; reason: string | null } {
@@ -117,7 +127,7 @@ export class WeChatFsFilePort implements FilePort {
     try {
       fs.accessSync(rootDir);
     } catch (accessErr) {
-      if (!isNotFoundError(accessErr)) {
+      if (!isTrustedTargetMissingError(accessErr)) {
         throw new PlatformFileIoError('ACCESS_IO_ERROR', this.namespaceDir, extractErrText(accessErr));
       }
       try {
@@ -142,7 +152,7 @@ export class WeChatFsFilePort implements FilePort {
       return content;
     } catch (err) {
       if (err instanceof PlatformFileIoError) throw err;
-      if (isNotFoundError(err)) return null;
+      if (isTrustedTargetMissingError(err)) return null;
       throw new PlatformFileIoError('READ_IO_ERROR', clean, extractErrText(err));
     }
   }
@@ -173,25 +183,24 @@ export class WeChatFsFilePort implements FilePort {
     try {
       fs.unlinkSync(full);
     } catch (err) {
-      if (isNotFoundError(err)) return;
+      if (isTrustedTargetMissingError(err)) return;
       throw new PlatformFileIoError('REMOVE_IO_ERROR', clean, extractErrText(err));
     }
   }
 
   async list(dir: Id = ''): Promise<Id[]> {
-    const cleanDir = sanitizeRelativeListDir(dir);
-    const { fs, rootDir } = this.resolveHealthyFs(cleanDir || '.');
-    const target = cleanDir ? `${rootDir}/${cleanDir}` : rootDir;
+    sanitizeRelativeListDir(dir);
+    const { fs, rootDir } = this.resolveHealthyFs('.');
     try {
-      const entries = fs.readdirSync(target);
-      const out = entries
-        .filter((e) => typeof e === 'string' && e.length > 0 && e !== '.' && e !== '..')
-        .map((e) => (cleanDir ? `${cleanDir}/${e}` : e));
+      const entries = fs.readdirSync(rootDir);
+      const out = entries.filter(
+        (e) => typeof e === 'string' && e.length > 0 && e !== '.' && e !== '..' && !e.includes('/') && !e.includes('\\')
+      );
       out.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
       return out;
     } catch (err) {
-      if (isNotFoundError(err)) return [];
-      throw new PlatformFileIoError('LIST_IO_ERROR', cleanDir || '.', extractErrText(err));
+      if (isTrustedTargetMissingError(err)) return [];
+      throw new PlatformFileIoError('LIST_IO_ERROR', '.', extractErrText(err));
     }
   }
 }

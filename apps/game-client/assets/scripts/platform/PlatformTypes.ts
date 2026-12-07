@@ -157,26 +157,68 @@ export class PlatformFileIoError extends Error {
 const SAFE_STORAGE_SEGMENT = /^[A-Za-z0-9._-]+$/;
 
 /**
- * Validates and normalizes a relative path within a single controlled storage domain.
- * Rejects empty segments, '.', '..', leading slashes, and unsafe characters.
+ * Validates a formal storage domain identifier without silent normalization or trimming.
+ * Rejects empty strings, whitespace, '/', '\\', '.', '..', and unsafe characters so every
+ * accepted domain maps injectively and unambiguously to storage keys and domain locks.
  */
-export function sanitizeRelativeStoragePath(relPath: string): string {
-  const trimmed = relPath.trim();
-  if (!trimmed || trimmed.includes('..') || trimmed.startsWith('/') || trimmed.startsWith('\\')) {
-    throw new PlatformFileIoError('INVALID_PATH', relPath, 'Path must stay relative inside storage domain');
+export function sanitizeStorageDomain(domain: string): string {
+  if (
+    typeof domain !== 'string' ||
+    domain.length === 0 ||
+    /\s/.test(domain) ||
+    domain === '.' ||
+    domain === '..' ||
+    domain.includes('..') ||
+    domain.includes('/') ||
+    domain.includes('\\') ||
+    !SAFE_STORAGE_SEGMENT.test(domain)
+  ) {
+    throw new PlatformFileIoError(
+      'INVALID_STORAGE_DOMAIN',
+      String(domain),
+      'Storage domain must match ^[A-Za-z0-9._-]+$ with no whitespace, separators, or dot segments'
+    );
   }
-  const parts = trimmed.split('/').filter(Boolean);
-  if (parts.length === 0 || parts.some((p) => p === '.' || !SAFE_STORAGE_SEGMENT.test(p))) {
-    throw new PlatformFileIoError('INVALID_PATH', relPath, 'Path contains disallowed segment');
-  }
-  return parts.join('/');
+  return domain;
 }
 
 /**
- * Validates a directory parameter for FilePort.list(): '' and '.' denote the domain root.
+ * Validates a flat relative storage filename within a single controlled storage domain
+ * without silent trimming or path rewriting. Rejects whitespace, empty strings, '.', '..',
+ * '/', '\\', duplicate separators, and unsafe characters.
+ */
+export function sanitizeRelativeStoragePath(relPath: string): string {
+  if (
+    typeof relPath !== 'string' ||
+    relPath.length === 0 ||
+    /\s/.test(relPath) ||
+    relPath === '.' ||
+    relPath === '..' ||
+    relPath.includes('..') ||
+    relPath.includes('/') ||
+    relPath.includes('\\') ||
+    !SAFE_STORAGE_SEGMENT.test(relPath)
+  ) {
+    throw new PlatformFileIoError(
+      'INVALID_PATH',
+      String(relPath),
+      'Path must be a flat relative filename matching ^[A-Za-z0-9._-]+$ inside storage domain'
+    );
+  }
+  return relPath;
+}
+
+/**
+ * Validates a directory parameter for FilePort.list(): strictly '' or '.' denote the domain root.
+ * Rejects whitespace-padded aliases or subdirectory paths.
  */
 export function sanitizeRelativeListDir(dir: string): string {
-  const trimmed = dir.trim();
-  if (trimmed === '' || trimmed === '.') return '';
-  return sanitizeRelativeStoragePath(trimmed);
+  if (typeof dir !== 'string' || (dir !== '' && dir !== '.')) {
+    throw new PlatformFileIoError(
+      'INVALID_PATH',
+      String(dir),
+      'FilePort.list only accepts "" or "." as domain root'
+    );
+  }
+  return '';
 }
