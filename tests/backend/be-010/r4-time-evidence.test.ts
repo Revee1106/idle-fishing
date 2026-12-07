@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import type { FilePort, GameState } from '@idle-fishing/contracts';
 import { slots, transactionPath } from '../../../packages/game-application/src/save-format.ts';
-import { commandConfig } from '../be-008/fixtures.ts';
+import { appHarness, commandConfig, FakeAdProvider, validStateLoad } from '../be-008/fixtures.ts';
 import { openNodeStore } from '../be-009/node-store.ts';
 import { attachReport, FakeLifecycle, makeR2Env, type R2Env } from './r2-fixtures.ts';
 
@@ -354,3 +354,28 @@ for (const entry of ['direct', 'provider'] as const) {
     await check(w, received);
   });
 }
+
+test('R4 custom save port: cold historical cursor cannot seed a new ad clock away from the real sample', async () => {
+  const ad = new FakeAdProvider();
+  const { app, clock, timers, save } = appHarness(cfg, { ad, load: validStateLoad(cfg) });
+  clock.advance(59_000);
+  assert.ok((await app.initialize()).ok);
+  const meta = app.read.commandMetadata();
+  const created = await app.dispatch({
+    seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'BEGIN_AD', target: { kind: 'SPEED' } },
+  });
+  assert.ok(created.ok);
+  timers.runDelay(0);
+  assert.ok((await app.tick()).ok);
+  const request = save.committed!.state.ads.request!;
+  assert.equal(request.status, 'SHOWING');
+  clock.advance(1_001);
+  assert.equal(clock.wall, request.expiresAt + 1);
+  ad.emit(request.id, { result: 'COMPLETED', receivedAtMonotonicMs: clock.mono, receivedAtWallMs: clock.wall });
+  assert.ok((await app.tick()).ok);
+  const final = save.committed!.state;
+  assert.equal(final.ads.request!.status, 'FAILED');
+  assert.equal(final.ads.request!.failureCode, 'AD_TIME_UNVERIFIED');
+  assert.equal(final.ads.request!.completedAt, undefined);
+  assert.equal(final.ads.usedByDay[request.quotaDay]?.SPEED, undefined);
+});

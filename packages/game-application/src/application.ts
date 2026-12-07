@@ -783,6 +783,7 @@ export class GameApplication implements ApplicationApi {
 
       const clock = this.sampleClock();
       if (!clock.ok) return clock;
+      const notification = this.adTime.version;
       const advanced = await this.runAdvance(clock.target, clock.wall, false);
       if (!advanced.ok) return advanced;
       let next = advanced.data;
@@ -822,7 +823,16 @@ export class GameApplication implements ApplicationApi {
       if (!committed.ok) return committed;
       const timeout = await this.adTimeoutAfterAdvance();
       if (!timeout.ok) return timeout;
-      if (adStart !== null) this.scheduleAdLaunch(adStart);
+      if (adStart !== null) {
+        // A custom repository can open RUNNING without formal world recovery.
+        // A new request can establish its first anchor only at a confirmed
+        // online cursor whose logical time matches the accepted clock sample.
+        if (!this.formalSave && !this.adTime.hasEstablishedAnchor && next.offline === undefined &&
+            next.cursorMs === clock.wall && clock.target === clock.wall) {
+          this.resumeAdTime(notification, { logical: clock.wall, mono: clock.mono, wall: clock.wall });
+        }
+        this.scheduleAdLaunch(adStart);
+      }
       this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
       return deepCopy(reply);
     } catch (error) {

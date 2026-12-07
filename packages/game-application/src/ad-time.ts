@@ -111,6 +111,7 @@ export class AdTimeEvidence {
 
   get visible(): boolean { return this.visibleValue; }
   get version(): number { return this.versionValue; }
+  get hasEstablishedAnchor(): boolean { return this.generation > 0; }
 
   hide(mono: Ms, wall: Ms, tolerance: Ms | undefined, highWater: Ms, allowanceMs: Ms): void {
     if (!this.visibleValue) return;
@@ -174,6 +175,7 @@ export class AdTimeEvidence {
 
   clear(): void {
     this.anchors.length = 0;
+    this.generation = 0;
     this.active = undefined;
     this.suspended = undefined;
     this.away = undefined;
