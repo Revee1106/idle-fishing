@@ -47,12 +47,13 @@ export function mapAdReceipt(
   const wall = result.receivedAtWallMs;
 
   if (safe(mono)) {
-    let match: AdAnchorSample | undefined;
-    for (const anchor of anchors) {
-      if (anchor.anchorMono <= mono && (anchor.endMono === undefined || mono < anchor.endMono)) {
-        if (match === undefined || anchor.anchorMono >= match.anchorMono) match = anchor;
-      }
-    }
+    // A receipt must fall into exactly one recorded anchor generation. Two
+    // covering generations (for example after a monotonic reset) leave the
+    // interval ambiguous: reject instead of preferring the newer anchor.
+    const matches = anchors.filter(anchor =>
+      anchor.anchorMono <= mono && (anchor.endMono === undefined || mono < anchor.endMono));
+    if (matches.length > 1) return UNVERIFIED;
+    const match = matches[0];
     if (match !== undefined) {
       const logical = match.anchorLogical + (mono - match.anchorMono);
       if (!safe(logical)) return UNVERIFIED;

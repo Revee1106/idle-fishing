@@ -1,0 +1,7 @@
+# worktree: /e/idle-fishing-temp/be010-r1
+# HEAD: 1773b9ad3f70d0d307b724ad2e4adda63eb5af72
+
+R1 RED: ordinary command after REWARDED => {"ok":false,"error":{"code":"SAVE_IO","retryable":false,"detail":"ads.quota"}}
+R1 RED: persistence => {"status":"FROZEN","reason":"IO_UNAVAILABLE","confirmedFloor":"6"}
+R1 REWARDED->REWARDED RED CONFIRMED
+

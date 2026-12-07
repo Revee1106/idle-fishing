@@ -1,0 +1,36 @@
+✖ R2-07 STALE: a late watchdog task of an old request never disarms the new one (680.3087ms)
+✔ R2-07 DEADLINE: five seconds never ends a valid ad; the exact expiry+grace boundary does (680.0363ms)
+✔ R2-07 NORMAL: the normal arbiter fails at expiresAt+1 with AD_EXPIRED, not the watchdog code (704.2948ms)
+✔ R2-07 LATE: a delayed host timer and an anomalous clock still arbitrate honestly (328.3689ms)
+✔ R2-07 RECEIPT: a valid registered receipt wins over a queued watchdog task (461.1557ms)
+✔ R2-07 FROZEN: a frozen store suppresses the watchdog write and arbitrates after recovery (1163.8353ms)
+✔ R2-07 LAUNCH: an SDK launch after the original expiry never reopens the window (359.5895ms)
+R2-07 DELETE {"status":"CREATED"}
+✔ R2-07 DELETE: a deleted and recreated generation ignores the old watchdog generation (815.334ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8611.5017
+
+✖ failing tests:
+
+test at tests\backend\be-010-red\r2-watchdog.test.ts:75:1
+✖ R2-07 STALE: a late watchdog task of an old request never disarms the new one (680.3087ms)
+  AssertionError [ERR_ASSERTION]: the current watchdog survives the stale task
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-watchdog.test.ts:100:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,258 @@
+
+> idle-fishing@0.1.0 verify:be008
+> npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-008/tsconfig.source.json && npm run test:be008 && npm run typecheck:be008:consumers && npm run smoke:be008:dist
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-backend\packages\game-application\dist\cocos\
+
+> idle-fishing@0.1.0 test:be008
+> node --test "tests/backend/be-008/**/*.test.ts"
+
+✔ APP-T01 run-state and persistence updates carry the real revision and never inflate it (454.7201ms)
+✔ APP-T02 online auto-farm overflow is published only after the confirmed commit (143.8074ms)
+✔ APP-T02 player-command overflow rides on the CommandReply, not on the subscription (99.1593ms)
+✔ APP-T03 offline bait overflow stays an aggregated report projection without re-crediting (49.6827ms)
+✔ APP-T04 unsubscribe is idempotent, listener exceptions are isolated and callbacks dispatch asynchronously (47.9411ms)
+✔ CMD-T20 commands before the initial commit are rejected with zero asset changes (215.1409ms)
+✔ CMD-T12 duplicate seq+hash returns the stored receipt; conflicts and stale sequences are rejected (97.147ms)
+✔ a failure receipt is idempotent and consumes its sequence exactly once (42.6635ms)
+✔ CMD-T13 a stale expectedRevision is rejected without consuming the sequence or charging (112.8052ms)
+✔ structural envelope errors and gaps never consume a sequence (75.5812ms)
+✔ concurrent commands execute strictly FIFO on one queue (65.2072ms)
+✔ consecutive queued ticks merge and never merge across commands (134.0617ms)
+✔ COMMIT failure freezes writes, keeps the confirmed state and recovers via the repository port (65.2823ms)
+✔ COMMIT uncertainty freezes writes and never pretends the command succeeded (43.3977ms)
+✔ a changed wall clock beyond tolerance blocks commands until it recovers (35.104ms)
+✔ CMD-T22 after deletion initialize reports DELETED and startNewGame creates exactly one new epoch (72.3141ms)
+✔ CMD-T23 concurrent startNewGame calls create one generation; later calls are NO_CHANGE (53.0813ms)
+✔ CMD-T24 startNewGame never bypasses storage, run-state or initial-commit gates (325.2142ms)
+✔ an old-generation queued command never pollutes the new epoch (53.5199ms)
+✔ delete challenges are one-time, expiring and bound to the current revision (131.8332ms)
+✔ requestDelete requires an evidence port instead of inventing one (30.1005ms)
+✔ BEGIN_AD without an advertising capability is rejected without fabricating a request id (34.1256ms)
+✔ BEGIN_AD hands the validated target to the injected coordinator and returns its request id (34.9677ms)
+✔ CMD14 locking only flips manualLocked and protects the fish from automatic sales (181.7967ms)
+✔ CMD-T08 a protected batch is rejected atomically; a confirmed resend sells each fish once (64.4725ms)
+✔ CMD15 a retain rule protects fish until the rule set changes (59.0856ms)
+✔ CMD16 BUY_TANK validates slots, capacity, duplicates and balance; ids are stable (60.1914ms)
+✔ CMD-T21 an upgrade needs the full target price (99 rejected, 100 charged) and keeps the tank (84.841ms)
+✔ CMD17 upgrades validate every resident fish for space and keep ownership unchanged (36.9474ms)
+✔ CMD-T09/T10 moves enforce warehouse capacity, water, weight, space and single ownership (42.4451ms)
+✔ CMD18 SPECIAL fish require a compatibility-tag intersection with the target tank (33.5162ms)
+✔ CMD18 fish full rejects the move while the space computation excludes the moving fish (30.2543ms)
+✔ TX-T04 moving the pending fish into a tank allows resume without duplicated capture rewards (186.7299ms)
+✔ CMD15 selling the pending fish keeps the pause and grants coins without capture rewards (127.5224ms)
+✔ CMD08 ALLOCATE validates Nat inputs and updates allocated/unspent exactly (243.689ms)
+✔ CMD-T03 allocating during a fight never changes the locked cast; the next cast uses the new stats (173.149ms)
+✔ CMD-T04 gold resets charge the configured escalating cost exactly once per reset (46.7674ms)
+✔ CMD-T04 free reset uses the entitlement without gold; the AD method is not accepted (68.413ms)
+✔ CMD-T05 permanent equipment is quantity-1, owned-once and never auto-equipped (46.1688ms)
+✔ CMD10 reusable bait is owned once; a free bait offer cannot be purchased (64.5814ms)
+✔ CMD-T06 consumable purchases are all-or-nothing and respect the advertising reservation (71.2491ms)
+✔ CMD-T07 a paid region never unlocks or charges by itself; the manual command does it once (80.2462ms)
+✔ CMD05 switching to an unlocked region is free and stores the previous selection (73.5183ms)
+✔ CMD-T11 warehouse expansion follows the chain only and keeps existing fish (37.5597ms)
+✔ CMD13 tank-slot expansion follows the chain, charges once and keeps tanks intact (32.6445ms)
+✔ CMD01 START starts from IDLE, never double-starts and never pre-debits the free bait (283.2182ms)
+✔ CMD01 missing bait pauses with PAUSED/NO_BAIT and creates no attempt id (64.5029ms)
+✔ CMD01 free fallback keeps the preferred bait and only changes the effective selection (61.1268ms)
+✔ CMD01 auto replenishment buys within the frozen quote and debits one unit atomically (41.2512ms)
+✔ CMD06 restore requires stock or a legal purchase and never cancels on failure (64.4829ms)
+✔ CMD06 disabled fishing cannot replenish through the restore command (75.4225ms)
+✔ CMD-T01 an illegal change is rejected and keeps work, RNG and the active attempt (76.8654ms)
+✔ CMD-T02/CMD04/CMD05 legal change cancels, saves lastSelectionByRegion and only debits the new bait (44.2819ms)
+✔ CMD05 changing a disabled configuration updates the selection without starting (46.9537ms)
+✔ CMD07 SET_POLICIES validates fully, keeps the active attempt and protects immediately (58.5664ms)
+✔ CMD07 rejects complex predicates, duplicate rules, invalid weight ranges and bad batches (48.0376ms)
+✔ CMD07 identical policies return NO_CHANGE (31.3111ms)
+✔ CMD03 resume refuses unresolved causes and restores the original attempt without a new bait debit (40.1134ms)
+✔ CMD03 resume keeps the original attempt identity, work and RNG when paused mid-fight (40.6606ms)
+✔ CMD03 OFFLINE_LIMIT resumes online, storage and clock causes stay blocked (50.0664ms)
+✔ CMD03 pending fish blocks resume until the pending catch is resolved, then prepares again (55.7805ms)
+✔ CMD03 resume with no work runs the normal start flow (28.1171ms)
+✔ commands reject hidden or unknown content references without mutating the input (30.1002ms)
+✔ the full EngineApi, ApplicationApi and ReadApi contracts compile and run (249.8266ms)
+✔ a real settlement, purchase, move and continued-fishing loop closes through the application (273.2574ms)
+✔ a same-instant catch is settled before a STOP or CHANGE command (92.406ms)
+✔ a normal business rejection keeps the legally advanced state and its income (61.4014ms)
+✔ CommandReply.goldDelta only reflects the command itself, never prior advancement income (60.8889ms)
+✔ manual sales never count as offline NEW_CATCH advertising income (31.9773ms)
+✔ a non-capture achievement cannot reuse the previous capture facts (43.2467ms)
+✔ multiple XP reward sources share the single-transaction level-up budget (55.5943ms)
+✔ the aquarium accumulates huge Nat space exactly with BigInt (48.4718ms)
+✔ undisclosed ids are indistinguishable from unknown ids across queries (43.5755ms)
+✔ every command leaves its input state immutable, on success and on failure (58.0485ms)
+✔ a replayed receipt is fully isolated from caller mutations (58.1466ms)
+✔ tick advancement advances the revision and publishes one consistent update (52.6894ms)
+✔ a stale selection rejections and old-epoch receipts never duplicate gains (66.0555ms)
+✔ Q-T01 one hundred queries leave the authority state, revision and saves untouched (444.0274ms)
+✔ Q-T02 hidden species, locked giants and failed attempts stay undisclosed (79.9178ms)
+✔ Q-T02 settled success of the normal species reveals only that species (44.2481ms)
+✔ Q-T03 limit=2 pages are stable without duplicates or omissions for every order (50.0328ms)
+✔ Q-T03 cursors reject tampering, filter changes, sort changes and stale revisions (33.4992ms)
+✔ Q-T03 PRICE_DESC orders huge Nat prices as BigInt and breaks ties by time then ID (109.7962ms)
+✔ Q-T04 sold fish keep archives while referenced; a trimmed ordinary archive is NOT_FOUND (58.9484ms)
+✔ player, policies and inventory expose whitelisted projections (44.5848ms)
+✔ regions and offers apply public filtering, eligibility and admission reasons (44.4616ms)
+✔ equipmentCatalog hides unowned special rods and reports bait stock semantics (40.5791ms)
+✔ admission collapses unknown and undisclosed references to the same NOT_FOUND answer (35.2945ms)
+✔ records, history, achievements, discoveries and statistics are whitelisted projections (50.3006ms)
+✔ tanks and tankCatalog derive the exact aquarium geometry (29.3114ms)
+✔ ad previews expose eligibility without spending quota or assets (73.3513ms)
+✔ fishing progress is a real work ratio clamps to 0..1 and exposes only public encounter keys (46.926ms)
+✔ commandMetadata and persistence are independent projections (48.0171ms)
+✔ R1-01A a healthy RUNNING/READY initialize returns the live status without reloading (117.6462ms)
+✔ R1-01B published but not-yet-autosaved progress survives a repeated initialize (63.1864ms)
+✔ R1-01C a healthy recoverSave is rejected without touching the repository or state (34.6834ms)
+✔ R1-01D a genuinely frozen persistence still recovers through the repository port (35.2752ms)
+✔ R1-01E an unconfirmed first commit survives repeated initialize and recovers once (30.7666ms)
+✔ R1-01F initialize after DELETED never resurrects an older valid snapshot (34.4769ms)
+✔ R1-02A a hidden region, hidden position and unowned special rod match unknown IDs in write commands (87.321ms)
+✔ R1-02B a failed hidden probe keeps the attempt, work, bait and RNG untouched (34.7039ms)
+✔ R1-02C discovered regions and owned special rods keep their normal legal behavior (54.0522ms)
+✔ R1-03A without an advertising coordinator nothing is executable (36.373ms)
+✔ R1-03B an explicitly unavailable coordinator rejects both previews and commands (33.4149ms)
+✔ R1-03C an available test capability keeps the real business eligibility assertions (32.0943ms)
+✔ R1-03D non-runnable states never advertise executable options (92.3009ms)
+✔ R1-03E business gaps still surface their real reasons (28.1456ms)
+✔ R1-03F premium bait ads require legal unlock and normal obtainability (78.4189ms)
+✔ R1-03G stock capacity, quota and active requests block bait ads correctly (18.3817ms)
+✔ R1-03H one hundred ad previews change no asset, quota, RNG or save state (32.0659ms)
+✔ R2-01A RESET with no allocated points is rejected by both preview and command (117.6682ms)
+✔ R2-01B SPEED with a full daily quota is AD_LIMIT in both preview and command (39.6047ms)
+✔ R2-01C EXTENSION without remaining room is rejected by both preview and command (32.5641ms)
+✔ R2-01D BAIT with a full shared daily quota is AD_LIMIT in both preview and command (32.2424ms)
+✔ R2-01E GOLD with a zero locked reward never reaches beginAd (40.9741ms)
+✔ R2-01F claimed, expired and unknown GOLD reports keep their formal reasons (97.0496ms)
+✔ R2-01G all five legally qualified targets still hand off through the protocol (54.5382ms)
+✔ R2-01H a business rejection keeps the normal receipt protocol and idempotency (30.6742ms)
+✔ R2-01I an active advertising request keeps the AD_IN_PROGRESS boundary (39.1844ms)
+✔ R2-02A/B a stateless FROZEN keeps its diagnostics and never reads an older VALID or EMPTY slot (31.311ms)
+✔ R2-02C CORRUPT, UNSUPPORTED and a throwing first load stay frozen afterwards (36.8124ms)
+✔ R2-02D/E frozen diagnostics survive, corrupt-marker confirmation is gated and recovery opens writes (37.3201ms)
+✔ TA-01 a pending or uncertain player commit cannot publish balances, ownership or command metadata (125.8697ms)
+✔ TA-02 a real first-catch checkpoint exposes no fish or XP before commit confirmation (100.3504ms)
+✔ TA-03 a queued command uses its validated input snapshot even if the caller changes the envelope (38.973ms)
+✔ TA-04 a backwards resume clock cannot commit an offline target below the session start (35.1899ms)
+✔ TA-05 an undisclosed region or special rod matches an unknown id in direct read probes (33.4098ms)
+✔ TA-06 cursors reject additional or nonmatching sort-key fields (57.8109ms)
+✔ TA-07 batch sale qualifies a gold achievement at the actual intermediate wallet event (32.6147ms)
+✔ TA-08 changing gear cannot bypass a storage or clock pause on the active attempt (44.7708ms)
+✔ TA-09 a rejected command keeps a confirmed same-call catch and publishes its advancement income once (47.7644ms)
+✔ TA-10 uncertain deletion blocks writes and leaves the last confirmed state visible (28.6563ms)
+✔ TA-11 stale delete observations cannot be used to sign a fresh challenge (27.6265ms)
+✔ TA-12 player policy references do not distinguish an undisclosed species from an unknown id (23.4124ms)
+✔ TA-13 at the exact preparation boundary a player command runs before the next cast starts (37.6183ms)
+✔ TA-14 release initialization rejects an experimental resolver before invoking storage (25.0369ms)
+✔ TA-15 command reward overflow never publishes, commits or consumes a command sequence (44.268ms)
+ℹ tests 137
+ℹ suites 0
+ℹ pass 137
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5846.7988
+
+> idle-fishing@0.1.0 typecheck:be008:consumers
+> tsc -p tests/backend/be-008/tsconfig.node-consumer.json && tsc -p tests/backend/be-008/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 smoke:be008:dist
+> node tests/backend/be-008/dist-consumer.mjs
+
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "application": "REAL",
+  "settlement": "REAL",
+  "buyReply": {
+    "changed": true,
+    "goldDelta": "-20",
+    "fishIds": [],
+    "objectIds": [
+      "bait.consumable"
+    ],
+    "notices": [],
+    "revision": "1"
+  },
+  "gold": "80",
+  "successes": "1",
+  "fishIds": [
+    "dist.id.2:fish:1"
+  ],
+  "commits": 5,
+  "revision": "4"
+}

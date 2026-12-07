@@ -1,0 +1,79 @@
+✖ R2-03 TIME: two covering anchor generations are ambiguous and rejected (10.9692ms)
+✔ R2-03 A: a receipt delivered while the HIDE task is still queued keeps its evidence (676.8483ms)
+✔ R2-03 B: direct onHide/onShow preserves a receipt captured before the offline rebuild (505.811ms)
+✔ R2-03 IO: a receipt registered while a real advance waits for storage is processed afterwards (420.4705ms)
+✖ R2-03 AMBIGUITY: a monotonic reset that overlaps generations never maps a receipt (457.8199ms)
+✔ R2-03 ALLOWANCE: the offline fishing allowance ending before the ad does not invalidate the receipt (2080.0747ms)
+✔ R2-03 INVALID: unverifiable wall samples never fabricate a completion (231.347ms)
+✖ R2-03 CYCLES: repeated foreground/background switches keep the earned reward (603.8758ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6186.8986
+
+✖ failing tests:
+
+test at tests\backend\be-010-red\r2-lifecycle.test.ts:22:1
+✖ R2-03 TIME: two covering anchor generations are ambiguous and rejected (10.9692ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   logical: 3000,
+  +   ok: true
+  -   ok: false,
+  -   reason: 'AD_TIME_UNVERIFIED'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-lifecycle.test.ts:24:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ok: true, logical: 3000 },
+    expected: { ok: false, reason: 'AD_TIME_UNVERIFIED' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-lifecycle.test.ts:155:1
+✖ R2-03 AMBIGUITY: a monotonic reset that overlaps generations never maps a receipt (457.8199ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-lifecycle.test.ts:177:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-lifecycle.test.ts:220:1
+✖ R2-03 CYCLES: repeated foreground/background switches keep the earned reward (603.8758ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'FROZEN' !== 'READY'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-lifecycle.test.ts:239:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FROZEN',
+    expected: 'READY',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

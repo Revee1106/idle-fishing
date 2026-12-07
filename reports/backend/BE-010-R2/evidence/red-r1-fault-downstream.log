@@ -1,0 +1,176 @@
+✖ R2-02 COMPLETED marker: real three-slot fault, same-process recovery, exactly-once reward (687.8552ms)
+✖ R2-02 COMPLETED slot-before: real three-slot fault, same-process recovery, exactly-once reward (642.6953ms)
+✖ R2-02 COMPLETED slot-after: real three-slot fault, same-process recovery, exactly-once reward (1129.3196ms)
+✖ R2-02 COMPLETED history: real three-slot fault, same-process recovery, exactly-once reward (377.4594ms)
+✖ R2-02 COMPLETED remove: real three-slot fault, same-process recovery, exactly-once reward (577.2066ms)
+✖ R2-02 REWARDED slot-before: real three-slot fault, same-process recovery, exactly-once reward (480.2998ms)
+✖ R2-02 REWARDED slot-after: real three-slot fault, same-process recovery, exactly-once reward (753.2044ms)
+✖ R2-02 REWARDED history: real three-slot fault, same-process recovery, exactly-once reward (305.7593ms)
+✖ R2-02 REWARDED remove: real three-slot fault, same-process recovery, exactly-once reward (375.6495ms)
+✔ R2-02 COLD: a physically confirmed COMPLETED is paid on cold start without new evidence (636.531ms)
+✔ R2-02 COLD: an unwritten COMPLETED candidate loses its memory evidence and terminates legally (341.0415ms)
+R2-02 ORDINARY {"recovery":"RECOVERED_VALID","retry":true}
+✔ R2-02 ORDINARY: a failed ordinary commit freezes, recovers and the command can be retried (247.2926ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 3
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9805.4574
+
+✖ failing tests:
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 COMPLETED marker: real three-slot fault, same-process recovery, exactly-once reward (687.8552ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 COMPLETED slot-before: real three-slot fault, same-process recovery, exactly-once reward (642.6953ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 COMPLETED slot-after: real three-slot fault, same-process recovery, exactly-once reward (1129.3196ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 COMPLETED history: real three-slot fault, same-process recovery, exactly-once reward (377.4594ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 COMPLETED remove: real three-slot fault, same-process recovery, exactly-once reward (577.2066ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 REWARDED slot-before: real three-slot fault, same-process recovery, exactly-once reward (480.2998ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 REWARDED slot-after: real three-slot fault, same-process recovery, exactly-once reward (753.2044ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 REWARDED history: real three-slot fault, same-process recovery, exactly-once reward (305.7593ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010-red\r2-faults.test.ts:149:3
+✖ R2-02 REWARDED remove: real three-slot fault, same-process recovery, exactly-once reward (375.6495ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await kit.env.send({ type: 'START_FISHING' })).ok)
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-temp/be010-r1/tests/backend/be-010-red/r2-faults.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,25 @@
+LEGAL_CAPACITY_3 {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"129","goldIn":"29","goldOut":"0","nextObjectSeq":"4","ledger":[["review.epoch:gold:1","5","105"],["review.epoch:gold:2","11","116"],["review.epoch:gold:3","13","129"]],"sameFiles":false}
+✔ Controlled legal control: normal engine retention succeeds at capacity 3 (1761.1546ms)
+LEGAL_CAPACITY_1 {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"129","goldIn":"29","goldOut":"0","nextObjectSeq":"4","ledger":[["review.epoch:gold:3","13","129"]],"sameFiles":false}
+✔ Controlled legal control: normal engine retention succeeds at capacity 1 (5300.6725ms)
+✔ R4-LEDGER-05 control: original deletion fails at the goldIn watermark (83.7007ms)
+DELETE_OLD_NO_APPEND {"result":"FAILED","detail":"ledger retention count","loaded":"VALID","revision":"1","gold":"120","goldIn":"50","goldOut":"30","nextObjectSeq":"3","ledger":[["review.epoch:gold:1","50","150"],["review.epoch:gold:2","-30","120"]],"sameFiles":true}
+✔ DELETE_OLD_NO_APPEND must reject the unsupported omission at the repository boundary (1060.5559ms)
+DELETE_OLD_WITH_APPEND_ROOM {"result":"FAILED","detail":"ledger retention count","loaded":"VALID","revision":"1","gold":"120","goldIn":"50","goldOut":"30","nextObjectSeq":"3","ledger":[["review.epoch:gold:1","50","150"],["review.epoch:gold:2","-30","120"]],"sameFiles":true}
+✔ DELETE_OLD_WITH_APPEND_ROOM must reject the unsupported omission at the repository boundary (307.8789ms)
+DELETE_NEW_WITH_ROOM {"result":"FAILED","detail":"ledger retention count","loaded":"VALID","revision":"1","gold":"100","goldIn":"0","goldOut":"0","nextObjectSeq":"1","ledger":[],"sameFiles":true}
+✔ DELETE_NEW_WITH_ROOM must reject the unsupported omission at the repository boundary (101.3673ms)
+CONFIG_SHRINK {"before":{"result":"CONTROL","loaded":"VALID","revision":"4","gold":"70","goldIn":"0","goldOut":"30","nextObjectSeq":"4","ledger":[["be420892-9951-4716-a29c-33d48a0cb74b:gold:1","-10","90"],["be420892-9951-4716-a29c-33d48a0cb74b:gold:2","-10","80"],["be420892-9951-4716-a29c-33d48a0cb74b:gold:3","-10","70"]]},"after":{"result":"MIGRATED","loaded":"VALID","revision":"5","gold":"70","goldIn":"0","goldOut":"30","nextObjectSeq":"4","ledger":[["be420892-9951-4716-a29c-33d48a0cb74b:gold:3","-10","70"]]}}
+✔ Application-level configuration migration from capacity 3 to 1 clips only the old prefix (639.3379ms)
+MIXED_CAPACITY_1 {"result":"COMMITTED","loaded":"VALID","revision":"2","gold":"106","goldIn":"10","goldOut":"4","nextObjectSeq":"3","ledger":[["review.epoch:gold:2","-4","106"]],"sameFiles":false}
+✔ A valid mixed income and expense batch may lose its prefix at capacity 1 (136.8131ms)
+D04_INTERIOR_ONLY {"retained":[["review.epoch:gold:11","5","150"],["review.epoch:gold:9","5","145"]],"onlyMissingSequenceAfter9":"10","controlGold":"150","brokenGold":"151","result":"LOAD","loaded":"CORRUPT","sameFiles":true}
+✔ D04 must freeze a wrong current balance when the only missing gold ID precedes the last retained entry (233.378ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11079.6566

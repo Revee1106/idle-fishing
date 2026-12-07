@@ -1,0 +1,208 @@
+
+> idle-fishing@0.1.0 verify:be002
+> npm run build:contracts && npm run build && npm run test:be002 && npm run typecheck:be002:consumers && npm run smoke:be002:dist
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 test:be002
+> node --test "tests/backend/be-002/**/*.test.ts"
+
+✔ VirtualClock starts at the configured samples and satisfies ClockProvider (2.3253ms)
+✔ advance moves both clocks by the same real duration (normal progress) (0.4366ms)
+✔ device wall clock rollback and forward jump are reproducible (0.4821ms)
+✔ monotonic reset and independent advances are supported (0.4683ms)
+✔ illegal Ms inputs are rejected (1.5626ms)
+✔ clock reads no real Date.now / performance.now (2.8876ms)
+✔ deterministic: identical operation sequences yield identical samples (0.415ms)
+✔ the portable core-math report passes the frozen expectations (109.2384ms)
+✔ ratio error priority and the unquantizable faults are recorded exactly (21.8331ms)
+✔ curve signed zero and invalid inputs are covered independently (22.1762ms)
+✔ quantization, work and action-rate keep their frozen semantics (17.6342ms)
+✔ completion and integration keep both nulls, safe bounds and big Nat exactness (16.5541ms)
+✔ the four frozen schedules and their equal-split replays agree (27.4016ms)
+✔ core-math structure and result tampering is rejected (88.8062ms)
+✔ null, arrays and empty objects are rejected without throwing (34.3542ms)
+✔ the overall status maps to the contractual CLI exit codes (1.1633ms)
+✔ tampered data makes the CLI decision path (harness) fail (119.1267ms)
+✔ the production RNG reproduces the 6 frozen RNG vectors bit-for-bit (45.1947ms)
+✔ the target report carries the 12 goldens executed by this runtime (5.6005ms)
+✔ the 12 goldens pass the exact comparison against the independent Python expectations (6.4242ms)
+✔ both reports are structurally valid and the complete gate set passes on Node (14.3212ms)
+✔ an old v2 report without target golden evidence fails the complete hard gates (7.7188ms)
+✔ malformed golden evidence (null block) fails safely on either side (3.0015ms)
+✔ malformed golden evidence (non-array object block) fails safely on either side (7.8232ms)
+✔ malformed golden evidence (null row) fails safely on either side (4.6493ms)
+✔ malformed golden evidence (non-object row) fails safely on either side (3.5137ms)
+✔ malformed golden evidence (wrong field type) fails safely on either side (3.4119ms)
+✔ incomplete, duplicated or substituted golden sets are blocked (7.1356ms)
+✔ frozen golden inputs themselves must stay complete and consistent (2.7047ms)
+✔ tampering with Python golden expectation identity (id) fails (32.2001ms)
+✔ tampering with Python golden expectation identity (a) fails (4.9861ms)
+✔ tampering with Python golden expectation identity (b) fails (4.0973ms)
+✔ tampering with Python golden expectation identity (n) fails (7.4723ms)
+✔ tampering with Python golden expectation identity (alphaBits) fails (2.64ms)
+✔ tampering with Python golden expectation identity (uBits) fails (2.4936ms)
+✔ tampering with Python golden expectation identity (j) fails (3.3042ms)
+✔ malformed baseline and candidate reports fail without throwing (20.6581ms)
+✔ illegal non-linear final results are rejected structurally (11.335ms)
+✔ illegal non-linear relation (selectedIndex differs) fails on either or both sides (6.0963ms)
+✔ illegal non-linear relation (selectedWeight differs) fails on either or both sides (3.6401ms)
+✔ illegal non-linear relation (unsafe clampedIndex) fails on either or both sides (4.595ms)
+✔ illegal non-linear relation (fractional clampedIndex) fails on either or both sides (7.6362ms)
+✔ illegal non-linear relation (negative clampedIndex) fails on either or both sides (33.0426ms)
+✔ illegal non-linear relation (oversized clampedIndex) fails on either or both sides (5.2113ms)
+✔ illegal non-linear relation (weight differs from a + clampedIndex) fails on either or both sides (9.3968ms)
+✔ a non-linear final difference requires review instead of automatic pass (5.1983ms)
+✔ diagnostic-only differences do not fail or require review (3.5872ms)
+✔ the frozen alpha=1 exact result can differ from the legacy float diagnostics (2.85ms)
+✔ tampering with an alpha=1 baseline result fails the baseline exact check (4.1176ms)
+✔ BigInt-unavailable results fail the environment gate (4.3773ms)
+▶ C-R1-04 refuses a projection when an event check or weather change is due
+  ✔ unprocessed event check at t=1 (4.1167ms)
+  ℹ cursor=0, nextCheck=1, nextWeather=10, requested t=1: rejected
+  ✔ unprocessed weather boundary (5.1715ms)
+✔ C-R1-04 refuses a projection when an event check or weather change is due (38.7697ms)
+▶ C-R1-04 rejects damaged candidate identities, checks and active events without mutation
+  ✔ weather due (17.595ms)
+  ✔ check due (2.2438ms)
+  ✔ check missing (2.5563ms)
+  ✔ check with wrong ID (2.5603ms)
+  ✔ check beyond fixed period (2.6156ms)
+  ✔ wrong region (1.9507ms)
+  ✔ wrong version (2.5893ms)
+  ✔ future active (3.5224ms)
+  ✔ expired active (3.7531ms)
+  ✔ invalid active duration (2.207ms)
+  ✔ unknown active (2.2416ms)
+  ✔ two active events in one group (4.6561ms)
+✔ C-R1-04 rejects damaged candidate identities, checks and active events without mutation (85.0534ms)
+✔ C-R1-05 a validated RELEASE snapshot drives weather, event and temporary population lifecycle through restore (157.1131ms)
+ℹ RELEASE accepted configHash=d61063b6a1928ed7c6633164db44884c9d2f2083c601f6fd07247c81b2b8dc5a; at+3 rain/phase.night starts 2 events; at+5 expires both; complete RNG equals 6 official draws
+✔ C1 world time uses exact signed anchor arithmetic and half-open daily phases (14.8761ms)
+✔ C2 weather initializes hidden regions, executes every switch and preserves draw counts across same-weather draws (13.5894ms)
+✔ C2 positive weights use stable ID order and an extreme integer duration stays representable (3.3384ms)
+✔ C3 resolves only environment predicates and rejects missing contexts, references, and over-budget trees (9.0351ms)
+✔ C4 ties remove expired events before weather and check in ID order against the new weather and day phase (15.3017ms)
+✔ C5 projection keeps raw modifiers, zero and prohibit and detaches temporary personal eligibility (4.4077ms)
+✔ C6/C7 complete candidate and RNG agree across time slices, node budgets, exact boundaries and JSON recovery (386.9731ms)
+✔ invalid inputs and failed candidates leave state, RNG and configuration intact (6.8313ms)
+✔ separate out-of-range weather, event check and expiry calculations fail atomically (22.8635ms)
+✔ RELEASE fixtures wire directly into the environment entry and reject invalid CFG06 durations at ingress (185.1654ms)
+✔ restored state cannot lose expected streams or schedule keys, and time cannot move backwards (3.295ms)
+✔ ratio golden vectors match the frozen candidate exactly; fallback matches the reference (9.4293ms)
+✔ ratio keeps validation priority: K, then D, then the Nat, then finiteness (1.6466ms)
+✔ ratio monotonic scans from the frozen evidence stay ordered (1.3224ms)
+✔ ratio stays monotone across the finite-product to overflow-fallback boundary (1.3658ms)
+✔ lerpCurve golden queries match the frozen candidate A/R2 results bit-for-bit (3.1932ms)
+✔ lerpCurve preserves stored negative zero on exact hits and outside the domain (0.6682ms)
+✔ lerpCurve rejects non-finite control points and queries with INVALID_ARGUMENT (0.9182ms)
+✔ lerpCurve monotonic scans stay ordered and never produce NaN (7.2569ms)
+✔ lerpCurve validation keeps the frozen error surface (1.4242ms)
+✔ accepted-limit vectors keep their frozen anchor exactly (R01/R03/R04) (2.794ms)
+✔ ratio matches M01-02 and stays in [0,1) for finite positive inputs (3.818ms)
+✔ ratio reports NUMERIC_LIMIT for a non-representable numerator and rejects bad K/D (1.6536ms)
+✔ A-F01 ratio avoids intermediate multiplication overflow and forged zero (1.2418ms)
+✔ lerpCurve clamps endpoints and interpolates linearly (1.0817ms)
+✔ lerpCurve rejects empty, duplicate-x, descending, non-finite input (0.9187ms)
+✔ A-F03 lerpCurve interpolates correctly when the x-span overflows (0.6113ms)
+✔ clamp bounds and validates but never revives a zero prohibition (1.0175ms)
+✔ roundMicro rounds, promotes sub-micro positives to 1, rejects negatives (0.8574ms)
+✔ ceilDiv computes the exact ceiling with a positive divisor (0.742ms)
+✔ mulNatByMultiplier quantizes once and supports round/floor/ceil beyond 2^53 (5.7177ms)
+✔ weightDraw: M04-01 strict-greater selection, U=0, U near 1 (1.0589ms)
+✔ weightDraw: U=1 rejected, zero weights excluded, all-zero -> null (0.67ms)
+✔ weightDraw: exact cumulative boundary lands on the next item (0.3665ms)
+✔ weightDraw: extremely large finite weights do not overflow (0.4417ms)
+✔ A-F02 weightDraw U=0 selects the first positive-weight item despite subnormal underflow (1.1941ms)
+✔ weightDraw: BY_ID sorting is order-independent; GIVEN honors the supplied order (0.3996ms)
+✔ weightDraw: invalid weights and duplicate ids are rejected (0.7054ms)
+✔ probabilityDraw is strict U<p: p=0 never, p=1 always (1.1222ms)
+✔ fixed fixtures reproduce the real RELEASE packs, manual oracle, and original 24h load (346.7888ms)
+✔ both portable environment cases and the frozen suites pass from raw JSON (190.5056ms)
+✔ malformed reports, duplicate or reordered IDs, and wrong config identity fail (155.4478ms)
+✔ mutating all trajectories identically still fails the manual timeline (35.7425ms)
+✔ malformed slice, mixed runtime labels, and missing target goldens fail (148.5754ms)
+✔ a self-consistent non-linear selection difference still requires review (22.4824ms)
+✔ RNG-01 xoshiro128** from state [1,2,3,4] matches the frozen vector (18.782ms)
+✔ RNG-02 serialize/restore after 1000 draws equals the continuous 2000-draw tail (47.9051ms)
+✔ RNG-03 advancing the environment stream 100 times leaves the wait stream unchanged (2.2405ms)
+✔ UTF-8 stream-name derivation matches independent Python goldens (0.772ms)
+✔ RandomApi.next U53 sequence matches independent Python goldens (0.73ms)
+✔ U53 formula boundaries: 0 and the maximum representable value (1 - 2^-53) (0.4373ms)
+✔ rootSeed boundaries 0 and 0xffffffff both produce valid draws (0.7358ms)
+✔ an invalid rootSeed is rejected even when the stream already exists (1.1587ms)
+✔ each logical sample consumes exactly two next32 calls (1.5938ms)
+✔ environment stream names are the JSON combo array and validate each Id (2.0278ms)
+✔ different valid environment combo keys derive different stream state (0.5975ms)
+✔ algorithm id constant is the frozen value (0.3996ms)
+✔ rejects a wrong algorithm id (5.0384ms)
+✔ rejects a null/array streams container (0.5858ms)
+✔ rejects damaged four-word state: wrong length, non-uint32, all-zero, sparse (1.5948ms)
+✔ rejects dangerous dictionary keys among stored streams (0.5764ms)
+✔ rejects empty and dangerous stream parameter names (1.3261ms)
+✔ an inherited stream property is not treated as an existing stream (3.1686ms)
+✔ input state is not mutated and can be deep-frozen (pure function) (0.8894ms)
+✔ output candidate is independent and never shares mutable arrays with input (0.7587ms)
+✔ lazy initialization consumes no other stream (0.5967ms)
+✔ a failed draw does not pollute the input state (0.7535ms)
+✔ roundMicro reproduces the independent quantization reference (8.4212ms)
+✔ actionRateMicro keeps the pre-cap safety gate and error priority (3.0009ms)
+✔ completionTimeMs keeps both null semantics and the safe-integer boundary (40.0077ms)
+✔ zero-length integration at or above the threshold reports the segment start (1.5288ms)
+✔ large Nat work (2^53 / 2^63 / 2^200 neighborhoods) integrates exactly (2.4996ms)
+✔ reference completion candidates and integrations match the archived expectations (4.6613ms)
+✔ rate schedules latch the first completion and stay slice-independent (1.0849ms)
+✔ workFromMs stays the roundMicro wrapper (0.5675ms)
+✔ workFromMs converts action ms to micro-work with the positive->1 rule (3.9864ms)
+✔ actionRateMicro quantizes once and honors the maxRateMicro cap (0.8802ms)
+✔ integrateWork completes at the exact millisecond and clamps to required (0.9264ms)
+✔ integrateWork partial interval keeps exact BigInt work and no completion (2.2912ms)
+✔ rate switch: old rate integrates only up to the boundary (M03-04, 700ms) (1.0024ms)
+✔ zero rate never divides and never fabricates a completion time (0.563ms)
+✔ dt=0 is a no-op; already-satisfied work reports completion at the start (0.6421ms)
+✔ zero work threshold is satisfied at the interval start (0.5474ms)
+✔ integrateWork: work beyond 2^53 uses BigInt exactly (0.5979ms)
+✔ integrateWork rejects time reversal, negative rate and illegal Nat (0.9445ms)
+✔ completionTimeMs returns the first integer ms or null when unreachable/unsafe (0.7019ms)
+✔ safe ms helpers reject non-safe values (0.7747ms)
+✔ continuous and sharded integration agree at the same terminal boundary (0.8672ms)
+ℹ tests 155
+ℹ suites 0
+ℹ pass 155
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3223.9295
+
+> idle-fishing@0.1.0 typecheck:be002:consumers
+> tsc -p tests/backend/be-002/tsconfig.node-consumer.json && tsc -p tests/backend/be-002/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 smoke:be002:dist
+> node tests/backend/be-002/dist-consumer.mjs
+
+BE-002 dist consumer OK

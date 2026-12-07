@@ -546,7 +546,69 @@ export function validateSaveTransition(
   checkAdAdjacentTransition(before, after);
 }
 
-/** BE-010 adjacent advertising transaction invariants (S-AD/T-AD). */
+/**
+ * Days the core `expireRights` day rollover is allowed to keep. Every other
+ * day key in `usedByDay` is legal history the engine trims at a boundary, so a
+ * later ordinary commit may observe its disappearance.
+ */
+function retainedQuotaDays(state: GameState): Set<string> {
+  const current = BigInt(state.ads.quotaDay);
+  const days = new Set<string>([state.ads.quotaDay, (current - 1n).toString()]);
+  const request = state.ads.request;
+  if (request !== undefined &&
+      (request.status === 'CREATED' || request.status === 'SHOWING' || request.status === 'COMPLETED')) {
+    days.add(request.quotaDay);
+  }
+  return days;
+}
+
+/**
+ * Quota may only grow by the single confirmed reward increment. Any other
+ * increase is illegal; a whole day key may disappear only through the formal
+ * day-rollover trim, never for a day the engine would still retain.
+ */
+function checkQuotaTransition(
+  before: GameState, after: GameState, increment: { day: string; group: string } | null,
+): void {
+  const beforeUsed = before.ads.usedByDay;
+  const afterUsed = after.ads.usedByDay;
+  const retained = retainedQuotaDays(after);
+  const value = (used: GameState['ads']['usedByDay'], day: string, group: string): number => {
+    if (!Object.prototype.hasOwnProperty.call(used, day)) return 0;
+    const groups = used[day] as Readonly<Record<string, number>>;
+    return Object.prototype.hasOwnProperty.call(groups, group) ? groups[group]! : 0;
+  };
+  for (const [day, groups] of Object.entries(beforeUsed)) {
+    if (!Object.prototype.hasOwnProperty.call(afterUsed, day)) {
+      check(!retained.has(day), 'ads.quota.trim');
+      continue;
+    }
+    const next = afterUsed[day] as Readonly<Record<string, number>>;
+    for (const group of Object.keys(groups)) {
+      // A surviving day keeps every group it had; only whole days are trimmed.
+      check(Object.prototype.hasOwnProperty.call(next, group), 'ads.quota.trim');
+    }
+  }
+  for (const [day, groups] of Object.entries(afterUsed)) {
+    for (const [group, next] of Object.entries(groups)) {
+      check(Number.isSafeInteger(next) && next >= 0, 'ads.quota');
+      const previous = value(beforeUsed, day, group);
+      const rewarded = increment !== null && day === increment.day && group === increment.group;
+      check(next === (rewarded ? previous + 1 : previous), 'ads.quota');
+    }
+  }
+}
+
+/**
+ * BE-010 adjacent advertising transaction invariants (S-AD/T-AD).
+ *
+ * Only the real COMPLETED -> REWARDED transform pays a reward, consumes quota
+ * and flips a GOLD report. A terminal REWARDED request persists across every
+ * ordinary commit, so REWARDED -> REWARDED must keep the lock, the terminal
+ * fields and the quota unchanged and must not re-claim the report. Completed
+ * history trimming (day rollover, closed reports) stays legal, and the next
+ * CREATED request may replace a terminal one without touching success quota.
+ */
 function checkAdAdjacentTransition(before: GameState, after: GameState): void {
   type Request = NonNullable<GameState['ads']['request']>;
   const terminal = (request: Request): boolean =>
@@ -555,7 +617,10 @@ function checkAdAdjacentTransition(before: GameState, after: GameState): void {
   const afterAd = after.ads.request;
   check(BigInt(after.ads.nextSeq) >= BigInt(before.ads.nextSeq), 'ads.nextSeq');
   check(BigInt(after.ads.lastTerminalSeq) >= BigInt(before.ads.lastTerminalSeq), 'ads.lastTerminalSeq');
-  if (beforeAd === undefined && afterAd === undefined) return;
+  if (beforeAd === undefined && afterAd === undefined) {
+    checkQuotaTransition(before, after, null);
+    return;
+  }
   if (afterAd === undefined) throw new Error('ads.request disappeared');
 
   if (beforeAd === undefined || beforeAd.id !== afterAd.id) {
@@ -565,6 +630,8 @@ function checkAdAdjacentTransition(before: GameState, after: GameState): void {
     check(BigInt(after.ads.nextSeq) === BigInt(before.ads.nextSeq) + 1n, 'ads.newRequest.nextSeq');
     check(afterAd.id === `${after.saveEpoch}:ad:${afterAd.seq}`, 'ads.newRequest.id');
     check(after.ads.lastTerminalSeq === before.ads.lastTerminalSeq, 'ads.newRequest.terminal');
+    // Opening a request never consumes or rewrites success quota.
+    checkQuotaTransition(before, after, null);
     return;
   }
 
@@ -594,27 +661,42 @@ function checkAdAdjacentTransition(before: GameState, after: GameState): void {
     check(after.ads.lastTerminalSeq === before.ads.lastTerminalSeq, 'ads.lastTerminalSeq');
   }
 
-  const quota = (state: GameState) => state.ads.usedByDay[afterAd.quotaDay]?.[afterAd.quotaGroup] ?? 0;
-  if (afterAd.status === 'REWARDED' && afterAd.target.kind !== 'GOLD') {
-    check(quota(after) === quota(before) + 1, 'ads.quota');
-  } else {
-    check(quota(after) === quota(before), 'ads.quota');
-  }
+  // The one reward transition: a confirmed COMPLETED becoming REWARDED.
+  const rewardedNow = beforeAd.status !== 'REWARDED' && afterAd.status === 'REWARDED';
+  checkQuotaTransition(
+    before, after,
+    rewardedNow && afterAd.target.kind !== 'GOLD'
+      ? { day: afterAd.quotaDay, group: afterAd.quotaGroup } : null,
+  );
 
   if (afterAd.target.kind === 'GOLD') {
-    const beforeReport = before.reports[afterAd.target.reportId];
-    const afterReport = after.reports[afterAd.target.reportId];
-    if (afterAd.status === 'REWARDED') {
+    const reportId = afterAd.target.reportId;
+    const beforeReport = before.reports[reportId];
+    const afterReport = after.reports[reportId];
+    if (rewardedNow) {
       check(beforeReport !== undefined && beforeReport.adClaimed === false, 'ads.goldClaim');
       check(afterReport !== undefined && afterReport.adClaimed === true, 'ads.goldClaim');
     } else {
-      check((beforeReport?.adClaimed ?? false) === (afterReport?.adClaimed ?? false), 'ads.goldClaim');
+      // An active request keeps its report; a terminated one may leave a
+      // closed report (claimed or expired) to the formal history trim.
+      if (!terminal(afterAd)) check(afterReport !== undefined, 'ads.goldReport');
+      if (afterReport !== undefined) {
+        check((beforeReport?.adClaimed ?? false) === afterReport.adClaimed, 'ads.goldClaim');
+      } else if (beforeReport !== undefined) {
+        check(beforeReport.adClaimed || beforeReport.claimExpiresAt <= after.cursorMs, 'ads.goldClaim.trim');
+      }
     }
   }
 
+  // Terminal facts already confirmed stay continuous; a terminal request is
+  // never rewritten behind the player's back.
+  check(beforeAd.completedAt === undefined || afterAd.completedAt === beforeAd.completedAt, 'ads.completedAt');
+  check(beforeAd.failureCode === undefined || afterAd.failureCode === beforeAd.failureCode, 'ads.failureCode');
   check(afterAd.status !== 'COMPLETED' || afterAd.completedAt !== undefined, 'ads.completedAt');
   check(afterAd.status !== 'REWARDED' || afterAd.completedAt !== undefined, 'ads.completedAt');
   check(afterAd.status !== 'FAILED' || afterAd.failureCode !== undefined, 'ads.failureCode');
+  check(afterAd.status !== 'FAILED' || afterAd.completedAt === undefined, 'ads.completedAt');
+  check(afterAd.status !== 'CANCELLED' || afterAd.completedAt === undefined, 'ads.completedAt');
   if (afterAd.target.kind === 'BAIT' &&
       (afterAd.status === 'CREATED' || afterAd.status === 'SHOWING' || afterAd.status === 'COMPLETED')) {
     check(BigInt(afterAd.reward ?? '0') > 0n, 'ads.baitReservation');

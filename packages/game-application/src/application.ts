@@ -21,7 +21,7 @@ import { coreModels } from '@idle-fishing/game-core/models';
 import { createReadApi } from './views.ts';
 import { adBusinessQualification, baitAdCapacity, offlineAllowanceMs } from './ad-policy.ts';
 import { applyAdReward } from './ad-reward.ts';
-import { mapAdReceipt, type AdAnchorSample, type AdOfflineEvidence } from './ad-time.ts';
+import { mapAdReceipt, type AdAnchorSample, type AdOfflineEvidence, type AdTimeMapping } from './ad-time.ts';
 import { SerialQueue } from './queue.ts';
 import { deepCopy, fail, storageErrorFor, type AdTimers, type Failure, type GameApplicationOptions } from './ports.ts';
 import { ThreeSlotSaveRepository, type ThreeSlotSaveOptions } from './save-repository.ts';
@@ -123,8 +123,9 @@ export class GameApplication implements ApplicationApi {
     requestId: Id; target: AdTarget; createdAt: Ms; expiresAt: Ms;
     startedMono: Ms; startedWall: Ms; settled: boolean; receipt?: AdPlaybackResult;
   } | null = null;
-  private pendingAdReceipt: { requestId: Id; result: AdPlaybackResult; highWaterMs: Ms } | null = null;
+  private pendingAdReceipt: { requestId: Id; result: AdPlaybackResult; highWaterMs: Ms; mapping: AdTimeMapping } | null = null;
   private adWatchdog: unknown = null;
+  private adWatchdogRequestId: Id | null = null;
   private adOfflineStart: AdOfflineEvidence | null = null;
   private pendingHideSample: { mono: Ms; wall: Ms; logical: Ms; allowanceMs: Ms } | null = null;
   private readonly adCreatedMono = new Map<Id, Ms>();
@@ -466,6 +467,7 @@ export class GameApplication implements ApplicationApi {
           this.physicalRevision = '0';
           this.runStateValue = 'DELETED';
           this.persistenceValue = { status: 'DELETED' };
+          this.clearAdState();
           this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
           return { ok: true, data: { state: 'DELETED', revision: '0', reportIds: [] } };
         }
@@ -566,6 +568,11 @@ export class GameApplication implements ApplicationApi {
     }
     this.currentEpoch = load.epoch;
     this.physicalRevision = load.revision;
+    if (this.adSession !== null && !this.adSession.requestId.startsWith(`${load.epoch}:`)) {
+      // A different generation was adopted: no live advertising task may leak
+      // across the identity boundary.
+      this.clearAdState();
+    }
     const identity = this.formalSave?.identityFor(load);
     if (this.formalSave && !identity) return fail('SAVE_CORRUPT', 'the load has no authoritative generation');
     if (!this.formalSave && this.generationBig === 0n) this.generationBig = 1n;
@@ -583,6 +590,8 @@ export class GameApplication implements ApplicationApi {
   private async createGameRecord(mode: 'INITIALIZING' | 'DELETED'): Promise<Result<CreateGameOutcome>> {
     const active = this.activeConfiguration();
     if (!active.ok) return active;
+    // A brand-new generation owns no advertising session, watchdog or receipt.
+    this.clearAdState();
     const config = active.data;
     const playerId = this.options.identity.newId();
     const epoch = this.options.identity.newId();
@@ -976,6 +985,7 @@ export class GameApplication implements ApplicationApi {
     this.adWatchdog = this.timers.setTimeout(() => {
       void this.queue.enqueue('adCallback', () => this.adWatchdogTask(requestId));
     }, delay);
+    this.adWatchdogRequestId = requestId;
   }
 
   private registerAdResult(requestId: Id, result: AdPlaybackResult): void {
@@ -989,10 +999,22 @@ export class GameApplication implements ApplicationApi {
     };
     session.settled = true;
     session.receipt = copy;
-    // Capture the accepted high-water at receipt time, not at processing time.
-    this.pendingAdReceipt = { requestId, result: copy, highWaterMs: this.state?.clock.highWaterMs ?? 0 };
+    // Capture the accepted high-water and the exact mapping evidence at receipt
+    // time. A later anchor rebuild, synthesized offline session or recovery
+    // must never replace evidence that was already trustworthy.
+    const highWaterMs = this.state?.clock.highWaterMs ?? 0;
+    this.pendingAdReceipt = { requestId, result: copy, highWaterMs, mapping: this.mapReceipt(copy, highWaterMs) };
     this.clearAdWatchdog();
     void this.queue.enqueue('adCallback', () => this.adResultTask(requestId));
+  }
+
+  /** Maps a delivery to the accepted timeline using the evidence valid at that instant. */
+  private mapReceipt(result: AdPlaybackResult, highWaterMs: Ms): AdTimeMapping {
+    const config = this.configForState();
+    if (!config) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    const tolerance = config.persistence.clockToleranceMs;
+    if (!Number.isSafeInteger(tolerance) || tolerance < 0) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    return mapAdReceipt(result, [...this.adAnchors], this.offlineEvidence(), tolerance, highWaterMs);
   }
 
   private async persistAdShowing(requestId: Id): Promise<Result<void>> {
@@ -1044,6 +1066,7 @@ export class GameApplication implements ApplicationApi {
       this.timers.clearTimeout(this.adWatchdog);
       this.adWatchdog = null;
     }
+    this.adWatchdogRequestId = null;
   }
 
   private async finishAdFailure(requestId: Id, code: Id): Promise<Result<void>> {
@@ -1073,6 +1096,9 @@ export class GameApplication implements ApplicationApi {
   }
 
   private async adWatchdogTask(requestId: Id): Promise<Result<void>> {
+    // A delayed task for an older request must never clear the live watchdog of
+    // the current request: verify identity before touching the timer.
+    if (this.adWatchdogRequestId !== requestId) return { ok: true, data: undefined };
     this.clearAdWatchdog();
     if (this.clockFrozen || this.persistenceValue.status !== 'READY') {
       // Never write an unverified terminal while the clock/storage is frozen.
@@ -1119,10 +1145,9 @@ export class GameApplication implements ApplicationApi {
         const code = result.errorCode ?? (result.result === 'CANCELLED' ? 'AD_CANCELLED' : 'AD_UNAVAILABLE');
         return await this.finishAdFailure(requestId, code);
       }
-      const mapping = mapAdReceipt(
-        result, this.adAnchors, this.offlineEvidence(),
-        config.persistence.clockToleranceMs, receipt.highWaterMs,
-      );
+      // The mapping was fixed when the platform delivered this receipt; a later
+      // rebuild or recovery cannot invalidate or replace it.
+      const mapping = receipt.mapping;
       if (!mapping.ok) return await this.finishAdFailure(requestId, mapping.reason);
       if (mapping.logical < request.createdAt || mapping.logical > request.expiresAt) {
         return await this.finishAdFailure(requestId, 'AD_EXPIRED');
@@ -1797,6 +1822,7 @@ export class GameApplication implements ApplicationApi {
       this.activeChallengeIssuedAt = null;
       this.runStateValue = 'DELETED';
       this.persistenceValue = { status: 'DELETED' };
+      this.clearAdState();
       this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
       return { ok: true, data: undefined };
     } catch (error) {
