@@ -1,0 +1,11 @@
+D04_VALID_GOLD_ID {"result":"VALID","adjustedRevision":"2","historyRevision":"2","nextObjectSeq":"12","retained":["r5.review:gold:9","r5.review:gold:11"],"sameFiles":false,"business":{"ok":true,"data":{"changed":true,"goldDelta":"-10","fishIds":[],"objectIds":["bait.consumable"],"notices":[],"revision":"1"}}}
+D04_UNALLOCATED_GOLD_ID {"result":"CORRUPT","historyRevision":"1","nextObjectSeq":"11","sameFiles":true}
+✔ D04 must freeze a R1-sorted ledger containing an ID not yet allocated by its own watermark (962.3596ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3364.726

@@ -1,0 +1,11 @@
+✔ P4A BAIT reservation holds through CREATED/SHOWING/COMPLETED across BUY & auto-replenish, then fulfills atomically (7647.3542ms)
+✔ P4B CONFIRM_CORRUPT_MARKER with persisted COMPLETED ad rewards once cleanly (1075.1633ms)
+✔ P4C production default autoSaveIntervalMs=30000 with uncommitted dirty ticks before ad completion (816.3099ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13378.0262

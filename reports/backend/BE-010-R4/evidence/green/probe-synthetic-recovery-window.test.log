@@ -1,0 +1,18 @@
+P1A offset=-1 {"createdAt":1700000000000,"expiresAt":1700000060000,"receiptAt":1700000059999,"actualStatus":"REWARDED","actualCompletedAt":1700000059999}
+✔ P1A synthetic recovery during openOffline write: expiresAt-1 (1062.5929ms)
+P1A offset=0 {"createdAt":1700000000000,"expiresAt":1700000060000,"receiptAt":1700000060000,"actualStatus":"REWARDED","actualCompletedAt":1700000060000}
+✔ P1A synthetic recovery during openOffline write: expiresAt+0 (1366.7999ms)
+P1A offset=1 {"createdAt":1700000000000,"expiresAt":1700000060000,"receiptAt":1700000060001,"actualStatus":"FAILED","actualFailureCode":"AD_EXPIRED"}
+✔ P1A synthetic recovery during openOffline write: expiresAt+1 (488.2713ms)
+P1B {"expiresAt":1700000060000,"receiptAt":1700000060001,"status":"FAILED","failureCode":"AD_EXPIRED"}
+✔ P1B synthetic recovery during final report write (after advanceOffline): expiresAt+1 (1378.9942ms)
+P1C {"expiresAt":1700000060000,"receiptAt":1700000060001,"status":"FAILED","failureCode":"AD_EXPIRED"}
+✔ P1C real HIDE -> frozen onShow -> recoverSave: adoptLoaded resetAnchors poisons adAnchors for expiresAt+1 (1080.8165ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8277.7869

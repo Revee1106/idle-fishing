@@ -1,0 +1,40 @@
+Candidate 5d380120cdb4b39801c2265f0858feb801f1a508 | Advertising | C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\Advertising
+verify-be010-clean | 0 | npm.cmd run verify:be010
+r4-time-evidence | 0 | node --test tests/backend/be-010/r4-time-evidence.test.ts
+probe-additional-checks.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\probe-additional-checks.test.mjs
+probe-anchor-gaps.test | 1 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\probe-anchor-gaps.test.mjs
+probe-direct-hide-asymmetry.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\probe-direct-hide-asymmetry.test.mjs
+probe-synthetic-recovery-window.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\probe-synthetic-recovery-window.test.mjs
+historical-business-ledger.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\business-ledger.test.mjs
+historical-capacity2-independent.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\capacity2-independent.test.mjs
+historical-d04-watermark.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\d04-watermark.test.mjs
+historical-independent-boundaries.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\independent-boundaries.test.mjs
+historical-independent-original-on-r2.test | 1 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\independent-original-on-r2.test.mjs
+historical-independent-r2-boundaries.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\independent-r2-boundaries.test.mjs
+historical-pending-and-allocations.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\pending-and-allocations.test.mjs
+historical-real-r1-save.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\real-r1-save.test.mjs
+historical-retention-and-d04.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\retention-and-d04.test.mjs
+coverage-be010 | 0 | node --experimental-test-coverage --test tests/backend/be-010/*.test.ts
+Candidate 5d380120cdb4b39801c2265f0858feb801f1a508 | EarlyHistory | C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory
+verify-be009 | 0 | npm.cmd run verify:be009
+verify | 0 | npm.cmd run verify
+verify-be001 | 0 | npm.cmd run verify:be001
+verify-be002 | 0 | npm.cmd run verify:be002
+verify-be003 | 0 | npm.cmd run verify:be003
+verify-be004 | 0 | npm.cmd run verify:be004
+Candidate 5d380120cdb4b39801c2265f0858feb801f1a508 | LateHistory | C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\LateHistory
+setup-build-contracts | 0 | npm.cmd run build:contracts
+setup-build-config | 0 | npm.cmd run build:config
+setup-build-cocos | 0 | npm.cmd run build:cocos
+setup-build-application | 0 | npm.cmd run build:application
+setup-build-cocos-application | 0 | npm.cmd run build:cocos:application
+verify-be005 | 0 | npm.cmd run verify:be005
+verify-be006 | 0 | npm.cmd run verify:be006
+verify-be007 | 0 | npm.cmd run verify:be007
+verify-be008 | 0 | npm.cmd run verify:be008
+curve-consistency | 0 | node --test tests/integration/curve-consistency.test.ts
+r5-retention-matrix | 0 | node --test tests/backend/be-009/r5-retention-matrix.test.ts
+d02 | 0 | node --test tests/backend/be-009/special-rod-archive.test.ts
+save-t06 | 0 | node --test tests/backend/be-009/offline-consistency.test.ts
+typecheck | 0 | npm.cmd run typecheck
+typecheck-cocos | 0 | npm.cmd run typecheck:cocos

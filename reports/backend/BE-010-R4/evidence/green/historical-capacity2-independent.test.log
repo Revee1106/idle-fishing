@@ -1,0 +1,12 @@
+SETTLEMENT {"ledgerLimit":2,"beforeGold":"100","afterGold":"124","beforeGoldIn":"0","afterGoldIn":"24","priorLedger":[],"retained":[{"id":"92b0c875-08de-4460-a339-79843977001a:gold:2","at":1700000002100,"delta":"11","balanceAfter":"111","configVersion":"cfg.v0.3.0","attemptId":"92b0c875-08de-4460-a339-79843977001a:attempt:1","sessionId":"92b0c875-08de-4460-a339-79843977001a:offline:1","reason":"EVENT"},{"id":"92b0c875-08de-4460-a339-79843977001a:gold:3","at":1700000002100,"delta":"13","balanceAfter":"124","configVersion":"cfg.v0.3.0","attemptId":"92b0c875-08de-4460-a339-79843977001a:attempt:1","sessionId":"92b0c875-08de-4460-a339-79843977001a:offline:1","reason":"EVENT"}],"result":{"kind":"COMMITTED","revision":"8"},"appResult":{"ok":true},"previousRevision":"3","storedKind":"VALID","storedRevision":"8","storedGold":"124","unchangedFiles":false}
+✔ A legal fishing settlement commits with ledger retention 2 (1832.2196ms)
+UNRELATED_DAMAGE {"strict":{"ok":false,"error":{"code":"SAVE_CORRUPT","retryable":false,"detail":"inconsistent retained gold ledger sequence"}},"fromRevision":"1","rawGold":"115","rawLedger":[{"id":"review.epoch:gold:1","at":1699999999998,"delta":"5","balanceAfter":"105","configVersion":"cfg.v0.3.0","reason":"EVENT"},{"id":"review.epoch:gold:2","at":1699999999999,"delta":"5","balanceAfter":"110","configVersion":"cfg.v0.3.0","reason":"EVENT"},{"id":"review.epoch:gold:3","at":1700000000000,"delta":"5","balanceAfter":"116","configVersion":"cfg.v0.3.0","reason":"EVENT"}],"resultKind":"CORRUPT","unchangedFiles":true}
+✔ Different-timestamp ledger corruption is not an R1 compatibility checkpoint (342.1436ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5648.4548
