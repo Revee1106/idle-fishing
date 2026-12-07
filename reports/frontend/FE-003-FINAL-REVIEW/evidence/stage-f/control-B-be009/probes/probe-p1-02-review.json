@@ -1,0 +1,427 @@
+{
+  "rows": [
+    {
+      "id": "cross-generation-retired-envelope-and-handle",
+      "completed": true,
+      "afterBuy": {
+        "gold": "290",
+        "meta": {
+          "revision": "1",
+          "nextSeq": "2",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.id.2"
+          },
+          "revision": "2"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {
+            "bait.consumable": "1"
+          },
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "1",
+          "ok": true
+        }
+      },
+      "before": {
+        "gold": "300",
+        "meta": {
+          "revision": "0",
+          "nextSeq": "1",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "2",
+            "epoch": "dev.id.5"
+          },
+          "revision": "1"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {},
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": null
+      },
+      "replayEnv": {
+        "ok": false,
+        "error": {
+          "code": "STALE_COMMAND",
+          "detail": "RETRY_CONTEXT_REVOKED",
+          "retryable": false
+        }
+      },
+      "replayHandle": {
+        "ok": false,
+        "error": {
+          "code": "STALE_COMMAND",
+          "detail": "RETRY_CONTEXT_REVOKED",
+          "retryable": false
+        }
+      },
+      "after": {
+        "gold": "300",
+        "meta": {
+          "revision": "0",
+          "nextSeq": "1",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "2",
+            "epoch": "dev.id.5"
+          },
+          "revision": "1"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {},
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": null
+      },
+      "dispatchCallsDuringReplays": 0,
+      "goldStayed300": true,
+      "invUnchanged": true,
+      "revisionUnchanged": true,
+      "nextSeqUnchanged": true,
+      "lastCommandCleared": true
+    },
+    {
+      "id": "same-generation-idempotent-and-history-replay",
+      "completed": true,
+      "afterFirst": {
+        "gold": "290",
+        "meta": {
+          "revision": "1",
+          "nextSeq": "2",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.id.2"
+          },
+          "revision": "2"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {
+            "bait.consumable": "1"
+          },
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "1",
+          "ok": true
+        }
+      },
+      "firstReceiptBait": null,
+      "replay1Bait": null,
+      "afterSecond": {
+        "gold": "280",
+        "meta": {
+          "revision": "2",
+          "nextSeq": "3",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.id.2"
+          },
+          "revision": "3"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {
+            "bait.consumable": "2"
+          },
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "2",
+          "ok": true
+        }
+      },
+      "oldSeqReplay": {
+        "ok": false,
+        "error": {
+          "code": "STALE_COMMAND",
+          "retryable": false,
+          "detail": "the command sequence was already processed"
+        }
+      },
+      "latestReplayOk": true,
+      "dispatchCalls": 2,
+      "goldAfterAll": "280"
+    },
+    {
+      "id": "save-uncertain-recovery-legal-retry",
+      "completed": true,
+      "uncertain": {
+        "ok": false,
+        "error": {
+          "code": "SAVE_UNCERTAIN",
+          "retryable": false,
+          "detail": "REVIEW_P1_02_UNCERTAIN"
+        }
+      },
+      "frozen": {
+        "gold": "300",
+        "meta": {
+          "revision": "0",
+          "nextSeq": "1",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "FROZEN",
+          "reason": "SAVE_UNCERTAIN",
+          "confirmedFloor": "1"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {},
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "1",
+          "ok": false,
+          "errorCode": "SAVE_UNCERTAIN"
+        }
+      },
+      "recovered": "RECOVERED_VALID",
+      "beforeRetry": {
+        "gold": "300",
+        "meta": {
+          "revision": "0",
+          "nextSeq": "1",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.id.2"
+          },
+          "revision": "1"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {},
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "1",
+          "ok": false,
+          "errorCode": "SAVE_UNCERTAIN"
+        }
+      },
+      "retryOk": true,
+      "afterRetry": {
+        "gold": "290",
+        "meta": {
+          "revision": "1",
+          "nextSeq": "2",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.id.2"
+          },
+          "revision": "2"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {
+            "bait.consumable": "1"
+          },
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "1",
+          "ok": true
+        }
+      },
+      "afterReplay": {
+        "gold": "290",
+        "meta": {
+          "revision": "1",
+          "nextSeq": "2",
+          "runState": "RUNNING"
+        },
+        "persistence": {
+          "status": "READY",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.id.2"
+          },
+          "revision": "2"
+        },
+        "inv": {
+          "rods": 1,
+          "lines": 1,
+          "reusableBaits": 0,
+          "baitStock": {
+            "bait.consumable": "1"
+          },
+          "count": 0,
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8
+        },
+        "runState": "RUNNING",
+        "lastCommand": {
+          "seq": "1",
+          "ok": true
+        }
+      },
+      "dispatchDelta": 2
+    },
+    {
+      "id": "unknown-clone-tamper-rejected",
+      "completed": true,
+      "results": [
+        "INVALID_ARGUMENT",
+        "INVALID_ARGUMENT",
+        "INVALID_ARGUMENT",
+        "INVALID_ARGUMENT"
+      ],
+      "dispatchDelta": 0
+    },
+    {
+      "id": "cross-controller-and-cross-app-rejected",
+      "completed": true,
+      "crossController": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "detail": "UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+          "retryable": false
+        }
+      },
+      "crossControllerEnv": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "detail": "UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+          "retryable": false
+        }
+      },
+      "dispatchDeltaOnB": 0
+    },
+    {
+      "id": "sync-listener-state-drift-no-dispatch",
+      "completed": true,
+      "res": {
+        "ok": false,
+        "error": {
+          "code": "NOT_RUNNING",
+          "detail": "COMMAND_GATE_CHANGED_DURING_PUBLISH:ERROR:READY",
+          "retryable": false
+        }
+      },
+      "forwardedDelta": 0,
+      "forced": "ERROR"
+    },
+    {
+      "id": "destroy-invalidates-handle",
+      "completed": true,
+      "res": {
+        "ok": false,
+        "error": {
+          "code": "NOT_RUNNING",
+          "detail": "SHELL_DESTROYED",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "id": "late-receipt-generation-switch",
+      "completed": true,
+      "dispatchResOk": true,
+      "switched": true,
+      "persistenceStatus": "READY",
+      "persistenceEpoch": "dev.id.5",
+      "gold": "300",
+      "lastCommand": null,
+      "runState": "RUNNING",
+      "nextSeq": "1"
+    },
+    {
+      "id": "retry-record-growth",
+      "completed": true,
+      "commands": 1200,
+      "before": {
+        "rss": 81408000,
+        "heapUsed": 22574280,
+        "records": 0
+      },
+      "after": {
+        "rss": 83214336,
+        "heapUsed": 25070216,
+        "records": 1
+      },
+      "recordsRetained": 1,
+      "heapDeltaBytes": 2495936,
+      "finalGold": "0",
+      "lastSeq": "1201",
+      "lastRetryOk": "INSUFFICIENT_GOLD",
+      "dispatchCalls": 1201
+    }
+  ],
+  "generatedAt": "2026-12-07T16:10:30.950Z"
+}

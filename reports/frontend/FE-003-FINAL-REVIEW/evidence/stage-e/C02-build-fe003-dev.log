@@ -1,0 +1,139 @@
+﻿[FE-003 Sync] Cleaning packages/*/dist and building BE-009 packages from verified frozen source...
+[FE-003 Sync] > npm run build:contracts
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:config
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:cocos
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-core\dist\cocos\
+[FE-003 Sync] > npm run build:application
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:cocos:application
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-review-fe003-final-20261207-2215\packages\game-application\dist\cocos\
+[FE-003 Sync] PASS (CLEAN_SOURCE_BUILD): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=ce1a65786c7e7b35a79811bb3340c72411bafe74baea6c9f3b768a06607f808a
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-review-fe003-final-20261207-2215\apps\game-client\build\fe003-runtime-provenance.json
+[FE-002 Build] Target: web-mobile-fe003-dev
+[FE-002 Build] Isolated Staging Project: E:\idle-fishing-review-fe003-final-20261207-2215\apps\game-client\.build-staging\web-mobile-fe003-dev (251 asset files)
+[FE-002 Build] Exe: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
+[FE-002 Build] Args: ["--project","E:\\idle-fishing-review-fe003-final-20261207-2215\\apps\\game-client\\.build-staging\\web-mobile-fe003-dev","--build","configPath=E:\\idle-fishing-review-fe003-final-20261207-2215\\apps\\game-client\\build-configs\\buildConfig_web-mobile_fe003_dev.json"]
+[FE-000 Build] Raw Exit Code: 36
+[FE-000 Build] Duration: 67887 ms
+[FE-000 Build] Output Exists: true (E:\idle-fishing-review-fe003-final-20261207-2215\apps\game-client\build\web-mobile-fe003-dev)
+[FE-000 Build] Total Output: 25 files, 2605.09 KB (2667614 bytes)
+--- STDOUT TAIL ---
+2026-12-7 23:28:29 - debug: // ---- build task cocos-service：onAfterBuild ----
+
+2026-12-7 23:28:29 - debug: // ---- build task cocos-service：onAfterBuild ---- (1ms)
+
+2026-12-7 23:28:29 - debug: cocos-service:(onAfterBuild) in 1 ms ✓, progress: 58%
+
+2026-12-7 23:28:29 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 58%
+
+2026-12-7 23:28:29 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+
+2026-12-7 23:28:29 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (1ms)
+
+2026-12-7 23:28:29 - debug: adsense-h5g-plugin:(onAfterBuild) in 1 ms ✓, progress: 60%
+
+2026-12-7 23:28:29 - log: Asset DB is resume!
+
+2026-12-7 23:28:29 - debug: builder:build-project-total (21987ms)
+
+2026-12-7 23:28:29 - debug: build task(web-mobile-fe003-dev) in 21987!
+
+2026-12-7 23:28:29 - debug: [Build Memory track]: builder:build-project-total start:249.07MB, end 259.72MB, increase: 10.66MB
+
+2026-12-7 23:28:29 - debug: ================================ build Task (web-mobile-fe003-dev) Finished in (21 s)ms ================================
+
+
+--- STDERR TAIL ---
+[1504:1207/232722.378:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[1504:1207/232722.378:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+Warn: [Assets] 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
+    at console.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
+    at NewConsole.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\asset-db\dist\worker\console.ccc:1:1637)
+    at NewConsole.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\console.ccc:1:2358)
+    at getSplashSettings (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\setting-task\utils\project-options.ccc:1:1879)
+    at patchOptionsToSettings (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\setting-task\utils\project-options.ccc:1:1289)
+    at BuildTask.handle (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\setting-task\options.ccc:1:334)
+    at BuildTask.runBuildTask (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:13628)
+    at BuildTask.run (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:4767)
+    at build (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\index.ccc:1:4763)
+    at Ipc.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\msg-util.ccc:1:210)
+2026-12-7 23:28:29 - warn: 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
+
+
+[FE-002-R1 Build Audit] web-mobile-fe003-dev: status=PASS files=25 bytes=2667614 digest=ec10a9430992e3d36801690540eb33948b520a2446460da61b7c314ad3f2b2ae launch=db://assets/scenes/Fe003Dev.scene
+[FE-002-R1 Build Audit] OVERALL: PASS
+[FE-000 Build] SUCCESS (Cocos raw status=36, artifact & isolation checks PASSED)

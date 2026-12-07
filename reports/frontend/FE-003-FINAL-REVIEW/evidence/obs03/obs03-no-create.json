@@ -1,0 +1,261 @@
+{
+  "schema": "fe003-review-obs03-no-create-conditions-v1",
+  "executedAtUtc": "2026-12-07T15:56:25.704Z",
+  "assertions": {
+    "a_absent_db_no_create": true,
+    "a_absent_db_reports_not_probed": true,
+    "b_present_db_no_write": true,
+    "c_stale_absent_enumeration_no_side_effects": true,
+    "d_stale_present_enumeration_aborts_without_create": true,
+    "e_version_mismatch_fails_without_side_effects": true,
+    "f_blocked_open_fails_without_side_effects": true,
+    "f_blocked_open_did_not_upgrade_version": true,
+    "g1_extra_store_untouched": true,
+    "g2_foreign_only_store_not_created": true,
+    "h_databases_api_unavailable_no_side_effects": true,
+    "business_sentinel_intact": true,
+    "newer_version_sentinel_intact": true,
+    "blocked_open_sentinel_intact": true,
+    "absent_target_never_created": true
+  },
+  "raw": {
+    "cases": {
+      "a": {
+        "report": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": false,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "unchanged": true,
+        "dbStillAbsent": true
+      },
+      "b": {
+        "report": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "unchanged": true
+      },
+      "c": {
+        "report": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": false,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "unchanged": true
+      },
+      "d": {
+        "report": {
+          "available": false,
+          "apiSupported": true,
+          "accessible": false,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": "[STORAGE_UNAVAILABLE] .: Database obs03_absent does not exist and createIfMissing=false"
+        },
+        "unchanged": true,
+        "dbStillAbsent": true
+      },
+      "e": {
+        "report": {
+          "available": false,
+          "apiSupported": true,
+          "accessible": false,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": "[STORAGE_UNAVAILABLE] .: indexedDB.open error: The requested version (1) is less than the existing version (3)."
+        },
+        "unchanged": true
+      },
+      "f": {
+        "report": {
+          "available": false,
+          "apiSupported": true,
+          "accessible": false,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": "[STORAGE_UNAVAILABLE] .: indexedDB.open blocked by another connection"
+        },
+        "unchanged": true,
+        "blockedEvents": 1,
+        "heldVersion": 1,
+        "versionAfterRelease": 1,
+        "storesAfterRelease": [
+          "files"
+        ],
+        "sentinelAfterRelease": "OBS03_BLOCKED_SENTINEL"
+      },
+      "g1": {
+        "report": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "unchanged": true
+      },
+      "g2": {
+        "report": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "unchanged": true
+      },
+      "h": {
+        "report": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": "UNKNOWN_WITHOUT_CREATE",
+          "writable": "NOT_PROBED",
+          "databaseExists": "UNKNOWN",
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "reportAbsent": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": "UNKNOWN_WITHOUT_CREATE",
+          "writable": "NOT_PROBED",
+          "databaseExists": "UNKNOWN",
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "unchanged": true
+      }
+    },
+    "finalInventory": {
+      "idle_fishing_prod_v1": {
+        "exists": true,
+        "version": 1,
+        "stores": [
+          "files"
+        ],
+        "data": {
+          "files": {
+            "prod.web.main/save_slot_0.json": "OBS03_PROD_SENTINEL"
+          }
+        }
+      },
+      "obs03_newer_version": {
+        "exists": true,
+        "version": 3,
+        "stores": [
+          "files"
+        ],
+        "data": {
+          "files": {
+            "obs03_newer/save_slot_0.json": "OBS03_NEWER_SENTINEL"
+          }
+        }
+      },
+      "obs03_extra_stores": {
+        "exists": true,
+        "version": 1,
+        "stores": [
+          "files",
+          "other"
+        ],
+        "data": {
+          "files": {
+            "obs03_extra/save_slot_0.json": "OBS03_EXTRA_FILES_SENTINEL"
+          },
+          "other": {
+            "foreign_key": "OBS03_EXTRA_SENTINEL"
+          }
+        }
+      },
+      "obs03_foreign_only": {
+        "exists": true,
+        "version": 1,
+        "stores": [
+          "other"
+        ],
+        "data": {
+          "other": {
+            "foreign_key": "OBS03_FOREIGN_ONLY_SENTINEL"
+          }
+        }
+      },
+      "obs03_blocked_open": {
+        "exists": true,
+        "version": 1,
+        "stores": [
+          "files"
+        ],
+        "data": {
+          "files": {
+            "obs03_blocked/save_slot_0.json": "OBS03_BLOCKED_SENTINEL"
+          }
+        }
+      },
+      "obs03_absent": {
+        "exists": false,
+        "version": 1
+      }
+    }
+  }
+}

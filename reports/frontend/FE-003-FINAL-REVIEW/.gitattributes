@@ -1,0 +1,5 @@
+# Evidence archive: preserve original bytes exactly.
+# `-text` disables all EOL / text normalization on add and checkout, so every archived
+# report, log, JSON, probe and screenshot round-trips byte-for-byte through Git
+# regardless of the host's core.autocrlf setting.
+* -text

@@ -1,0 +1,58 @@
+﻿▶ FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea
+  ✔ FE001-NAV-01: register, navigate, back, replace, idempotent re-entry, paired cleanups & destroy (1.9951ms)
+  ✔ FE001-VP-01: narrow portrait, notched mobile portrait, and landscape safe-area layouts stay reachable (0.4464ms)
+✔ FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea (3.7232ms)
+▶ FE-001 Contract Hygiene & Production vs Mock Isolation
+  ✔ FE001-CONTRACT-01: FE-001 scripts consume @idle-fishing/contracts strictly via import type with zero mock leaks in production entry (2.319ms)
+  ✔ FE001-ISOLATION-01: production entry stays PRODUCTION_UNBOUND without silent mock fallback (2.9302ms)
+✔ FE-001 Contract Hygiene & Production vs Mock Isolation (5.5333ms)
+▶ FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20)
+  ✔ CMD-T20: blocks business commands before initial save confirmation, then dispatches with seq & expectedRevision (3.216ms)
+  ✔ FE001-CMD-FEEDBACK-01: handles CommandReply baitOverflow, BUSY, STALE_REVISION refresh, and SAVE_UNCERTAIN without optimistic assets (1.385ms)
+✔ FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20) (4.8663ms)
+▶ FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04)
+  ✔ APP-T01: refreshes runState & persistence when business revision stays strictly unchanged (never forged) (0.8171ms)
+  ✔ APP-T02: delivers online BAIT_REWARD_OVERFLOW only after commit succeeds; UI consumption never re-grants rewards (0.8886ms)
+  ✔ APP-T03: projects OfflineReport.acc.baitOverflow summary without double-counting across checkpoint recovery refreshes (1.6596ms)
+  ✔ APP-T04: enforces idempotent unsubscribe, listener exception isolation, destroy cleanup & late async callback protection (0.6249ms)
+✔ FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04) (4.3162ms)
+▶ FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14)
+  ✔ SAVE-T13: preview -> bound ControlledCorruptMarkerRecoveryConfirmation -> RECOVERED_VALID; token replay rejected (0.7627ms)
+  ✔ SAVE-T14: concurrent state drift returns CONCURRENT_RECOVERY_STATE_CHANGED, refreshes preview & refuses old confirmation (0.5076ms)
+✔ FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14) (1.379ms)
+▶ FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15)
+  ✔ CMD-T22: initialize() on DELETED stays DELETED; startNewGame() creates one new epoch and enters RUNNING (0.4702ms)
+  ✔ CMD-T23: concurrent duplicate startNewGame and calling startNewGame after RUNNING never create multiple epochs (0.367ms)
+  ✔ CMD-T24: forbids startNewGame from bypassing FROZEN, revision regression, INITIAL_COMMIT_STATE_UNAVAILABLE, or INITIALIZING (0.3489ms)
+  ✔ SAVE-T15: startNewGame interrupted mid-creation transitions to FROZEN and refuses creating a third epoch (0.3145ms)
+✔ FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15) (1.6579ms)
+▶ FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13)
+  ✔ R1-01 & Exception Safety: single in-flight command serialization, sync throw & async rejection release locks for retry (0.8794ms)
+  ✔ R1-03: late successful CommandReply preserves fresher ReadApi revision AND legal new-epoch reset to revision 0 works (1.2804ms)
+  ✔ R1-08 & R1-05: retryable startNewGame failure restores canStartNewGame=true; standard recovery gated to non-TX_STATE_CORRUPT freeze (0.7513ms)
+  ✔ R1-02 & R1-13: incompatible freeze reason & stale confirmation blocked locally; activeReconfirmationPrompt clears on recovery/DELETED (0.5481ms)
+  ✔ R1-06: platform hide/show forwarding reaches ApplicationApi and stops cleanly after destroy (0.3946ms)
+  ✔ R1-12: ShellRouter mount context stays permanently disposed after returning to same pageId (0.2751ms)
+  ✔ R1-10: computeCanvasSafeTransform places root strictly inside asymmetric narrow & landscape safe rectangles (0.4791ms)
+✔ FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13) (4.9545ms)
+▶ FE-001-REWORK-02 Targeted Invariants & Boundary Regression Suite (R2-01..R2-04)
+  ✔ R2-01 / X01: sync subscriber re-entry on command success & failure preserves new operation owner lock (1.138ms)
+  ✔ R2-01 Adjacent: sync throw, async rejection, init/recovery/newGame sync re-entry & destroy safety (0.9871ms)
+  ✔ R2-01 Adjacent: initialize promise ownership & subscriber sync retry after init failure (0.3271ms)
+  ✔ R2-03 / X02: recoverStandard re-reads live persistence and blocks TX_STATE_CORRUPT, READY, DELETED without sending (0.4066ms)
+  ✔ R2-04 / X04 & C1-C3: live ReadApi is sole recovery target authority across drift, non-drift, READY, DELETED & generation change (0.6549ms)
+✔ FE-001-REWORK-02 Targeted Invariants & Boundary Regression Suite (R2-01..R2-04) (3.707ms)
+▶ FE-001-REWORK-03 Unified Operation Lifecycle Regression Suite (R3-01..R3-03)
+  ✔ R3-01 / Z01, Z02, Z07, Z08: post-publish live re-verification cancels stale intents across all 4 entries and preserves valid single calls (1.4945ms)
+  ✔ R3-02 / Z03 & Z09: single transient ReadApi throw recovers projection immediately while preserving real receipt (0.6751ms)
+  ✔ R3-02 Persistent ReadApi Fault: releases lock, fails write gates closed, preserves real receipt, and recovers once reads heal (0.3021ms)
+  ✔ R3-03 / Z06 & C02: synchronous reentrant initialize shares pending result across success, failure, throw, and destroy (0.5295ms)
+✔ FE-001-REWORK-03 Unified Operation Lifecycle Regression Suite (R3-01..R3-03) (3.178ms)
+ℹ tests 32
+ℹ suites 9
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.323

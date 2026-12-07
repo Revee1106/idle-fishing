@@ -1,0 +1,76 @@
+﻿{
+    "schema":  "fe003-review-obs04-artifact-provenance-v1",
+    "executedAtUtc":  "2026-12-08T00:22:48.5331927+08:00",
+    "steps":  {
+                  "legitRebuild":  {
+                                       "provenanceSource":  "VERIFIED_TRUSTED_BUILD_CACHE",
+                                       "builtDuringSync":  false,
+                                       "backendFrozenSha":  "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+                                       "backendVerifiedSha":  "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+                                       "syncedFileCount":  160,
+                                       "mjsModuleCount":  80,
+                                       "combinedManifestSha256":  "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+                                       "contractsDistIndexDtsSha256":  "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+                                       "inputDigestSha256":  "ce1a65786c7e7b35a79811bb3340c72411bafe74baea6c9f3b768a06607f808a",
+                                       "node":  "v24.20.0",
+                                       "typescript":  "5.9.3",
+                                       "cocosCreator":  "3.8.8",
+                                       "cacheSchema":  "fe003-trusted-build-cache-v1",
+                                       "cacheInputDigestMatchesProvenance":  true,
+                                       "cacheCombinedMatchesProvenance":  true,
+                                       "toolchainCompilerSha":  "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983"
+                                   },
+                  "copyPristineAuditExit":  0,
+                  "symbolRemovedAuditExit":  1,
+                  "symbolRemovedFailures":  [
+                                                "formal_required_production_symbols_present: missing=[\"ThreeSlotSaveRepository\"]"
+                                            ],
+                  "embeddedRuntimeRewrittenFiles":  1,
+                  "embeddedRuntimeRewrittenAuditExit":  0,
+                  "embeddedRuntimeRewrittenStatus":  "PASS",
+                  "embeddedRuntimeRewrittenFailures":  [
+
+                                                       ],
+                  "strictCacheExitAfterBuildCopyTamper":  0,
+                  "scratchHead":  "20f2e3746c14973dadb683ce8ee088670b2f3055",
+                  "scratchBaselineSyncExit":  0,
+                  "scratchBaselineCombined":  "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+                  "scratchBaselineFileCount":  160,
+                  "wrongSourceSyncExit":  1,
+                  "wrongSourceRuntimeDistPresent":  false,
+                  "wrongSourceProvenancePresent":  false,
+                  "wrongSourceCachePresent":  false,
+                  "wrongSourceLogTail":  [
+                                             "node.exe : [FE-003 Sync] FAIL: Uncommitted changes in protected BE-009 paths:  M packages/game-application/src/index.ts",
+                                             "At E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\probes\\obs04-artifact-provenance.ps1:116 char:1",
+                                             "+ \u0026 node apps/game-client/scripts/sync-be009-runtime.mjs --build 2\u003e\u00261 | ...",
+                                             "+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                                             "    + CategoryInfo          : NotSpecified: ([FE-003 Sync] F...on/src/index.ts:String) [], RemoteException",
+                                             "    + FullyQualifiedErrorId : NativeCommandError",
+                                             " ",
+                                             ""
+                                         ],
+                  "restoredSyncExit":  0,
+                  "restoredCombinedMatchesBaseline":  true,
+                  "finalRealAuditExit":  0,
+                  "finalStrictCacheExit":  0
+              },
+    "assertions":  {
+                       "A_legit_provenance_has_frozen_counts":  true,
+                       "A_legit_provenance_has_frozen_digests":  true,
+                       "A_legit_provenance_records_real_toolchain":  true,
+                       "A_trusted_cache_matches_provenance":  true,
+                       "B0_pristine_copy_audit_passes":  true,
+                       "B1_missing_formal_symbol_is_detected":  true,
+                       "B2_embedded_runtime_rewrite_not_detected__documented_gap":  true,
+                       "B3_strict_cache_does_not_cover_build_output__documented_gap":  true,
+                       "C_baseline_scratch_sync_passes":  true,
+                       "C_wrong_source_fails_closed":  true,
+                       "C_wrong_source_leaves_no_artifacts":  true,
+                       "D_restored_source_rebuild_matches_baseline":  true,
+                       "D_final_real_audit_and_strict_cache_pass":  true
+                   },
+    "failed":  [
+
+               ]
+}

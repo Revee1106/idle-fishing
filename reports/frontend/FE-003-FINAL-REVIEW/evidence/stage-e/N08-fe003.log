@@ -1,0 +1,23 @@
+﻿[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=ce1a65786c7e7b35a79811bb3340c72411bafe74baea6c9f3b768a06607f808a
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-review-fe003-final-20261207-2215\apps\game-client\build\fe003-runtime-provenance.json
+▶ FE-003-B Platform Ports & Fail-Closed Capability Gates
+  ✔ L4 WeChatFsFilePort conforms strictly to BE-009 FilePort with zero constructor writes (3.9629ms)
+  ✔ WebIndexedDbFilePort rejects when indexedDB is unavailable without falling back to localStorage (0.8111ms)
+  ✔ ProductionRuntimeAssembly rejects Date.now clock fallback, missing crypto identity, missing lock, and experimental config (36.341ms)
+✔ FE-003-B Platform Ports & Fail-Closed Capability Gates (42.2839ms)
+▶ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics
+  ✔ Real ThreeSlotSaveRepository: SAVE_UNCERTAIN -> recoverStandard -> retryPendingCommand -> single charge (290/1/1/2) & reopen (60.948ms)
+  ✔ BE-009 D03 first-commit clear failure recovers to physical rev=2 & FROZEN state allows legal delete (closing FE002-H02) (42.9865ms)
+  ✔ BE-009 CLOCK_ERROR preserves corruptMarkerPreview (D01 C02), RecoveryOwner honors destroy boundaries, & OFFLINE_SETTLING blocks in-flight commands (297.0383ms)
+✔ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics (401.2737ms)
+ℹ tests 6
+ℹ suites 2
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 678.2915

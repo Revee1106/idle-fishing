@@ -1,0 +1,94 @@
+{
+  "schema": "fe003-review-obs01-real-blocked-delete-v1",
+  "executedAtUtc": "2026-12-07T15:48:09.676Z",
+  "compiledRoot": "E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\compiled",
+  "assertions": {
+    "A_real_second_connection_was_open_before_delete": true,
+    "A_delete_request_is_a_real_IDBOpenDBRequest": true,
+    "A_real_blocked_event_observed_and_trusted": true,
+    "A_report_while_blocked_is_BLOCKED_not_success": true,
+    "A_probe_db_still_present_at_resolve_time": true,
+    "A_late_real_completion_does_not_change_reported_result": true,
+    "A_late_real_completion_actually_deleted_after_release": true,
+    "B_injected_synthetic_block_is_distinguishable_from_real": true,
+    "B_injected_block_leaves_real_residual_db_unlike_real_failure": true,
+    "business_databases_untouched": true,
+    "no_residual_probe_dbs_left_by_real_case": true
+  },
+  "raw": {
+    "obs": {
+      "realBlockedEvents": 1,
+      "realSuccessEvents": 1,
+      "realErrorEvents": 0,
+      "blockedEventTrusted": [
+        true,
+        false
+      ],
+      "successEventTrusted": [
+        true
+      ],
+      "injectedSyntheticEvents": 1,
+      "blockerOpenedBeforeDelete": 1,
+      "deleteRequestsSeen": 1,
+      "realDeleteRequestInstances": 1
+    },
+    "reportA": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "probeDatabaseName": "__idle_fishing_idb_probe__obs01_real_block",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": false,
+      "cleanupStatus": "BLOCKED",
+      "reason": "PROBE_DELETE_BLOCKED: deleteDatabase blocked by another open connection"
+    },
+    "dbsAtResolve": [
+      "__idle_fishing_idb_probe__obs01_real_block",
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_prod_v1"
+    ],
+    "blockedWhileBlocked": true,
+    "blockerReleaseState": {
+      "opened": true,
+      "closed": false
+    },
+    "dbsAfterLateCompletion": [
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_prod_v1"
+    ],
+    "reportAUnchanged": true,
+    "reportB": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "probeDatabaseName": "__idle_fishing_idb_probe__obs01_injected_block",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": false,
+      "cleanupStatus": "BLOCKED",
+      "reason": "PROBE_DELETE_BLOCKED: deleteDatabase blocked by another open connection"
+    },
+    "dbsAfterInjected": [
+      "__idle_fishing_idb_probe__obs01_injected_block",
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_prod_v1"
+    ],
+    "injectedResidualPresent": true,
+    "syntheticRequestsUsed": 1,
+    "businessBefore": "{\"s0\":{\"stores\":[\"files\"],\"data\":{\"files\":{\"save_slot_0.json\":\"OBS01_S0_SENTINEL\"}}},\"dev\":{\"stores\":[\"files\"],\"data\":{\"files\":{\"dev.fe003.web.persistent/save_slot_0.json\":\"OBS01_DEV_SENTINEL\"}}},\"prod\":{\"stores\":[\"files\"],\"data\":{\"files\":{\"prod.web.main/save_slot_0.json\":\"OBS01_PROD_SENTINEL\"}}}}",
+    "businessAfter": "{\"s0\":{\"stores\":[\"files\"],\"data\":{\"files\":{\"save_slot_0.json\":\"OBS01_S0_SENTINEL\"}}},\"dev\":{\"stores\":[\"files\"],\"data\":{\"files\":{\"dev.fe003.web.persistent/save_slot_0.json\":\"OBS01_DEV_SENTINEL\"}}},\"prod\":{\"stores\":[\"files\"],\"data\":{\"files\":{\"prod.web.main/save_slot_0.json\":\"OBS01_PROD_SENTINEL\"}}}}",
+    "finalDbs": [
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_prod_v1"
+    ]
+  }
+}
