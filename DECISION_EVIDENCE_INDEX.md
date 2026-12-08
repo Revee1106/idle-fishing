@@ -7,8 +7,10 @@
 
 | 类型 | 含义 | 能证明什么 |
 |---|---|---|
-| A-FROZEN | 正式冻结设计、契约、决策登记或冻结授权 | 对应范围的当前正式规则/冻结状态 |
-| B-OWNER | 用户明确确认/裁决 | 用户意图、授权或决策；若只有检索摘要，逐字原文仍需核对 |
+| A-APPROVED-BASELINE | 正式批准/归档的设计基线，且文档内部保留已确认/暂定/待定/后续状态 | 只能证明文档明确标记的设计范围和状态；不能把暂定数值或待定项升级为冻结 |
+| A-FROZEN | 明确冻结的正式契约、冻结授权或最终冻结基线 | 对应范围的当前正式冻结规则 |
+| B-OWNER | 可直接核对的用户明确确认/裁决原文 | 用户意图、授权或决策 |
+| B-OWNER-SUMMARY | 历史对话检索到用户消息的日期与摘要，但未恢复逐字全文 | 可作为历史线索；正式引用须标明摘要，不伪装成原话 |
 | C-REPORT | 实施、测试、审核、同步报告 | 报告范围内实际交付、测试和分支状态，不自动证明用户批准产品规则 |
 | D-CHAT-REVIEW | 历史助手在对话中给出的审核结论/摘要 | 可追溯当时曾报告的审核结论；没有原始审核材料时不能替代正式审核档案，也不能证明负责人批准 |
 | E-SUGGESTION | 助手建议或模型建议 | 仅供讨论，不能当成用户决定 |
@@ -20,21 +22,40 @@
 
 | 文档 | 内容 | 证据 |
 |---|---|---|
-| [00 阅读指南与基线索引](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/00-阅读指南与基线索引.md) | 已确认/暂定/待定/后续状态定义；关键修订与阅读优先级 | A-FROZEN |
-| [01 产品定位与核心规则](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/01-产品定位与核心规则.md) | 产品定位、核心循环、硬边界与首版不做内容 | A-FROZEN |
-| [02 角色装备与地区生态](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/02-角色装备与地区生态.md) | 属性、鱼竿/鱼线/鱼饵、地区位置、生态和世界时间 | A-FROZEN（数值/内容候选除外） |
-| [03 挂机与结算规则](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/03-挂机与结算规则.md) | 在线/离线、自动补货、仓库、配置变更 | A-FROZEN |
-| [04 收藏记录与随机事件](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/04-收藏记录与随机事件.md) | 图鉴、纪录、成就、水族馆和事件 | A-FROZEN |
-| [05 核心计算模型](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/05-核心计算模型.md) | 八个核心计算模型 | A-FROZEN（具体正式数值仍受配置/后续裁决约束） |
-| [06 经济成长与商业化](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/06-经济成长与商业化.md) | 金币、经验、重置、补货、广告权益 | A-FROZEN（正式数值按批准配置） |
-| [07 首版范围与内容规划](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/07-首版范围与内容规划.md) | P0/P1/P2 和首版边界 | A-FROZEN |
-| [08 数值模拟与验收](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/08-数值模拟与验收.md) | 模拟策略、指标和验收 | A-FROZEN（目标不等于已通过） |
+| [00 阅读指南与基线索引](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/00-阅读指南与基线索引.md) | 已确认/暂定/待定/后续状态定义；关键修订与阅读优先级 | A-APPROVED-BASELINE |
+| [01 产品定位与核心规则](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/01-产品定位与核心规则.md) | 产品定位、核心循环、硬边界与首版不做内容 | A-APPROVED-BASELINE |
+| [02 角色装备与地区生态](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/02-角色装备与地区生态.md) | 属性、鱼竿/鱼线/鱼饵、地区位置、生态和世界时间 | A-APPROVED-BASELINE（配置、名称、数值仍暂定） |
+| [03 挂机与结算规则](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/03-挂机与结算规则.md) | 在线/离线、自动补货、仓库、配置变更 | A-APPROVED-BASELINE |
+| [04 收藏记录与随机事件](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/04-收藏记录与随机事件.md) | 图鉴、纪录、成就、水族馆和事件 | A-APPROVED-BASELINE |
+| [05 核心计算模型](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/05-核心计算模型.md) | 八个核心模型结构与依赖 | A-APPROVED-BASELINE（系数、概率、时间边界、配置值待模拟） |
+| [06 经济成长与商业化](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/06-经济成长与商业化.md) | 金币、经验、重置、补货、广告权益 | A-APPROVED-BASELINE（广告时长/次数、费用和收益系数保留暂定状态） |
+| [07 首版范围与内容规划](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/07-首版范围与内容规划.md) | P0/P1/P2 和首版内容预算 | A-APPROVED-BASELINE（预算认可不等于具体鱼种/装备名单和阈值冻结） |
+| [08 数值模拟与验收](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/08-数值模拟与验收.md) | 模拟策略、指标和验收 | A-APPROVED-BASELINE（验收目标不等于已通过） |
 | [09 待决事项与开发交接](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/09-待决事项与开发交接.md) | 当时待决事项 | A-HISTORICAL；必须结合后续 15—21 和任务报告 |
 | [10 数据配置结构与模型契约](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/10-数据配置结构与模型契约.md) | 数据配置与模型契约 | A-HISTORICAL；由 v0.3 对应接口文档修订/补充 |
 | [11 技术架构与零成本存储](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/11-技术架构与零成本存储.md) | 共享核心、平台适配和存储架构 | A-HISTORICAL；结合后续冻结 |
 | [12 运行状态机与结算事务](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/12-运行状态机与结算事务.md) | 状态机、同刻事件和原子结算 | A-HISTORICAL；结合 v0.3 15—20 |
 | [13 AI 开发规范与验收门禁](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/13-AI开发规范与验收门禁.md) | Code First、AI交付与测试门禁 | A-HISTORICAL；结合当前 AGENTS 与任务书 |
 | [14 开发路线与技术验证任务](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/14-开发路线与技术验证任务.md) | S0—S6 路线及 SPIKE-001 | A-HISTORICAL；状态以实际 GATE-01 和后续任务为准 |
+
+### 2026-11-24 至 2026-11-25 用户明确产品决定（历史对话摘要 + v0.2 正式基线）
+
+> 本节中的用户消息由历史对话检索恢复为带时间戳的摘要，不是逐字引文；对应 v0.2 正式文档用于确认归档规则。不得将助手提案、暂定参数或文档中的示例值误写成用户原话。
+
+| 日期/时间 | 用户明确确认或提出的内容 | 尚未因此冻结的内容 | 证据 |
+|---|---|---|---|
+| 11-24 05:37 | 初始方向为微信挂机钓鱼；玩家选择地区、鱼竿、鱼饵、鱼线和属性；地区有不同鱼种/重量，并支持成就 | 具体鱼种名单、数量、权重、售价 | B-OWNER-SUMMARY + v0.2 01/02/07 |
+| 11-24 05:44 | 初期鱼获只用于出售或私人水族馆；不规划私人鱼塘；奖杯陈列室留到后期比赛 | 鱼缸规格、空间、价格及具体 UI | B-OWNER-SUMMARY + v0.2 01/04/07 |
+| 11-24 05:50—05:55 | 用户认可五项属性职责划分和自由加点；主动选择地区、水平距离和水层，受地区、鱼竿、鱼线支持约束 | 五项属性的具体曲线、K值、数值上限、初始点数；具体装备参数 | B-OWNER-SUMMARY + v0.2 02/05 |
+| 11-24 06:00 | 用户认可鱼种稀有度与个体稀有度独立、重量连续生成、特殊体色独立记录 | 稀有权重、重量分布、体色概率和40组配置 | B-OWNER-SUMMARY + v0.2 02/05 |
+| 11-24 06:03 | 现实2小时=游戏24小时；接受自动钓鱼/离线挂机方向；初始离线8小时、最高24小时，可由等级/激励广告提升 | 等级节点、广告单次扩展量、离线补算性能 | B-OWNER-SUMMARY + v0.2 03/06/11/12 |
+| 11-24 06:08 | 无限等级、后期经验需求显著增加；首版装备购买替换、后期可改装但不强化；失败经验有上限、无正数下限、允许为0 | XP系数、上限、等级曲线、装备价格和改装细节 | B-OWNER-SUMMARY + v0.2 01/02/05/06 |
+| 11-24 06:15 | 仓库满时按玩家配置自动出售，可按个体等级/重量/鱼种稀有度等条件；自动购买鱼饵采用主动开启+最低金币保留量；离线额度8—24小时 | 初始仓库容量、上限、补货阈值/批次、自动出售完整组合与优先级细节 | B-OWNER-SUMMARY + v0.2 03/06/09/12 |
+| 11-24 06:19 | 成就可奖励特殊鱼竿；常规鱼竿仅增加力量、技巧、敏捷、感知，排除幸运；特殊渠道鱼竿可以额外增加幸运 | 每根鱼竿的具体加点和物理数值；特殊竿不保证全面优于常规竿 | B-OWNER-SUMMARY + v0.2 02/04/07 |
+| 11-24 06:43 | 明确不开放内购；不开放强制广告；仅玩家主动选择激励视频；免费基础鱼饵不通过广告获取；效率广告每次现实30分钟、每日最多6次（次数可再议）；其他鱼饵可少量广告获取，越稀有数量越少，高级鱼饵最多一次广告激励 | 广告倍率、确切次数/跨日口径、各鱼饵广告数量、SDK资格与平台回调 | B-OWNER-SUMMARY + v0.2 00/06/09 |
+| 11-25 01:12 | 用户“可以”确认完整顶层产品方向及状态机/结算事务方案 | 不代表每个具体数值、公式、Schema字段、工具链版本或技术门禁都获批准/通过 | B-OWNER-SUMMARY + v0.2 00/09/11—14 |
+
+**自动化边界的证据说明：** v0.2 文档01明确完整钓鱼行为由系统自动执行，不做手动抛竿、控制拉力或收线；历史 11-24 用户消息明确的是“挂机钓鱼/自动钓鱼”方向，没有恢复到用户逐项否决手动小游戏的原句。该边界应引用 11-25 顶层确认和正式 v0.2 基线，不应伪称为 11-24 的逐字用户原话。
 
 ### v0.3 正式接口与设计冻结
 
