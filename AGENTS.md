@@ -1,8 +1,9 @@
 # AGENTS.md - Idle Fishing
 
 ## 新对话上下文恢复（强制）
-- 每个新对话开始项目工作前，先阅读根目录 `PROJECT_CONTEXT.md`，再阅读 `DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`ISSUES.md`。
-- 阅读 `DECISION_LEDGER.md`、`DECISION_EVIDENCE_INDEX.md`、`MISSING_DECISIONS.md` 和 `CONFLICTING_DECISIONS.md`，区分有效决策、证据缺口和历史冲突。
+- 治理分支 `docs/project-context-governance` 是当前待独立审核的管理文档所在分支，尚未合并 main 或业务分支。启动时先核实该远端分支 HEAD，再从该固定 SHA 只读读取治理入口，不要求切换现有开发工作区或将治理文档合并到业务分支；正式契约、任务书和报告仍从各自经核实的正式基线/任务分支读取。治理候选仅在本次已授权的管理及审核范围内使用，不视为已冻结的正式项目规范。
+- 每个新对话开始项目工作前，先阅读治理分支根目录 `PROJECT_CONTEXT.md`，再阅读 `DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`ISSUES.md`。
+- 从 `DECISION_LEDGER.md` 定位本任务相关决策，再按需读取 `DECISION_EVIDENCE_INDEX.md`、`MISSING_DECISIONS.md` 和 `CONFLICTING_DECISIONS.md` 对应章节，区分有效决策、证据缺口和历史冲突；涉及新授权、冻结或冲突时核对相关完整条款。不得为节省上下文跳过相关正式规则、契约及门禁。
 - 每个任务按当时额度动态分配模型角色，不得把历史分工固化为永久职责；记录任务级模型分配和中途切换。
 - 根据任务读取对应分支的最新任务书、专项报告和冻结基线；读取前必须核实 GitHub 远端分支 HEAD。
 - 本文件与 `PROJECT_CONTEXT.md` 只负责规则和导航，不取代正式设计、任务书、独立审核材料和冻结授权。

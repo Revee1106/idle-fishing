@@ -19,7 +19,7 @@
 ### 证据等级
 
 - **A — 正式冻结/批准文档**：正式基线、负责人决策登记、冻结授权、最终验收报告。
-- **B — 用户明确确认**：历史对话中用户直接确认；若当前仅能检索到摘要，需在证据索引标明“摘要可见、逐字原文待核”。
+- **B — 用户确认来源**：细分 B-OWNER（直接可核原文）与 B-OWNER-SUMMARY（仅检索摘要）；若仅能检索到摘要，不将其当逐字授权，具体证据等级见索引。
 - **C — 任务/实现报告**：可证明交付、测试或分支状态，不能单独证明产品决策由用户批准。
 - **D — 历史助手审核/对话摘要**：可记录当时助手曾给出的审核结论，但不能替代正式独立审核报告，也不能证明用户最终批准。
 - **E — 助手建议/推断**：不能作为用户决策。
@@ -268,7 +268,7 @@
 | BE-008 | `BE-008_FINAL_PASS / HISTORICAL_FREEZE_ACCEPTED`（历史审核与后续采用已核实，原始审核日志待补） | 2026-12-04 07:32Z 静态审核建议通过尚未冻结；07:39Z 归档的《渠道.txt》明确最终审核通过、正式冻结、不安排 R3；历史对话摘要恢复用户以“可以”接受 BE-009/FE-002 并行，07:42:49Z 助手以此为共同冻结基线下达任务。BE-009 实施报告、FE-002 正式冻结档均交叉确认同一 SHA。137/137 为已报告测试结果，不是本轮复跑；不宣称真实广告、平台等门禁通过。 | [ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ACCEPTANCE_MATRIX.md)；[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ISSUE_REPORT.md)；候选/dev/be-008 HEAD `90fb179b029bbe3a894118bfe2fd93d53eacec3d`；[BE-009 实施报告](https://github.com/Revee1106/idle-fishing/blob/f152de61fd5a4adeba14991e5dc3489d92eb0105/reports/backend/BE-009/IMPLEMENTATION_REPORT.md)；[FE-002 冻结记录](https://github.com/Revee1106/idle-fishing/blob/3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6/reports/frontend/FE-002-FINAL/FROZEN_BASELINE.md)；[补证记录](reports/project-governance/PM-001-A/evidence/HISTORICAL_REVIEW_RECOVERY_20261208.md) |
 | BE-009 | FINAL_PASS / FROZEN | 存档一致性、恢复和对象身份完整性；正式冻结代码 SHA 见上文 | `reports/backend/BE-009-FINAL/` |
 | FE-002 | FINAL_PASS / FROZEN | 前端重试、正式/开发隔离和交互验收；冻结时消费 BE-008 基线 | `reports/frontend/FE-002-FINAL/` |
-| BE-010 | F07 设计返工待独立审核 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`；代码/设计候选 `51d53c94...`，当前远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`（候选后 1 个报告/证据提交）；未冻结，R5-B 未授权 | [原始 TASK-A2](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2.md)、[后续 TASK-A2-REVIEW-REWORK](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md)、F07 报告及设计基线 |
+| BE-010 | F07 设计返工待独立审核 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`；F07-R2 前版 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`，最新第三轮设计候选/远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`（9 个设计及报告文件变更，包含权威基线；须审核最新设计）；未冻结，R5-B 未授权 | [原始 TASK-A2](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2.md)、[后续 TASK-A2-REVIEW-REWORK](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md)、F07 报告及设计基线 |
 | FE-003 | R3 候选待独立审核 | `FE-003_R3_READY_FOR_REVIEW`；代码候选 `c27b7ae0...`，当前远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`（候选后 1 个报告/证据提交）；未 FINAL_PASS，FE-004 未授权 | [原始 R3 TASK.md](https://github.com/Revee1106/idle-fishing/blob/dev/fe-003/reports/frontend/FE-003-R3/TASK.md)、R3 实施报告和问题矩阵 |
 
 > 以上任务行严格区分实现/自审、历史助手独立审核结论、下游任务基线引用和负责人最终授权。历史助手曾给出 REVIEW PASS，不等于负责人已经批准冻结；下游报告把某 SHA 当作冻结基线，也只证明当时的工程依赖关系。没有独立审核原始材料或负责人冻结授权时，不得把任务登记为正式 FROZEN。

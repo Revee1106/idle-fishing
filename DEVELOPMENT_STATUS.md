@@ -8,7 +8,7 @@
 
 - **BE-009：`BE-009_FINAL_PASS`，已正式冻结。** 正式冻结代码 SHA：`03c64fc6e1057c9cee8c813450d1b43b447384f4`；远端归档 HEAD：`f152de61fd5a4adeba14991e5dc3489d92eb0105`。
 - **FE-002：`FE-002_FINAL_PASS`，已正式冻结。** 正式冻结代码 SHA：`66b702425a41a7cd64be2f7a09eac131fb845e39`；远端归档 HEAD：`3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6`。
-- **BE-010：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`**，远端 HEAD `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；设计返工待独立审核，未冻结，R5-B 未授权。
+- **BE-010：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`**，最新设计候选/远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`；设计返工待独立审核，未冻结，R5-B 未授权。
 - **FE-003：`FE-003_R3_READY_FOR_REVIEW`**，代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`，远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`；待独立审核，不是 FINAL_PASS。
 - **工程恢复：`WORKSPACE_SYNC_READY`**；BE-010 / FE-003 前置 READY 不等于执行授权。
 
@@ -19,7 +19,7 @@
 | `main` | `6115f52e95866e577ac1424a8be8d8ab74c34253` |
 | `dev/be-009` | `f152de61fd5a4adeba14991e5dc3489d92eb0105` |
 | `dev/fe-002` | `3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6` |
-| `dev/be-010` | `51d53c94cdf589cf3ca5fa58d13f7c3398c75106` |
+| `dev/be-010` | `71fd39334a3b7da2ac527095d08a06cd82634ef2` |
 | `dev/fe-003` | `6bed67c72c7339028f9b0573643baf9e36d41878` |
 
 远端 HEAD、候选 SHA、正式冻结代码 SHA、冻结归档提交 SHA 必须分别记录。
@@ -27,7 +27,7 @@
 ## 2. 当前审核工作
 
 ### BE-010
-R5-A2-F07 第二轮设计修订已提交推送。唯一设计入口为 `reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md`。F07-R2 尚待独立审核；R5-B 生产实现未授权。
+上一轮 F07-R2 设计提交 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；后续第三轮定点设计修订 `71fd39334a3b7da2ac527095d08a06cd82634ef2` 是本次远端核对时的最新设计候选。后者修改 9 个 BE-010-R5 文档，包含 R5_B_DESIGN_BASELINE.md、BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md 等权威设计，不是单纯证据归档；两者均未冻结，独立审核须覆盖最新设计及相对前版的变更。 唯一设计入口为 `reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md`。R5-B 生产实现未授权。
 
 ### FE-003
 R3-01（构建产物可信来源闭环）与 R3-02（开发入口 RecoveryOwner）均为 `CLOSED (READY FOR REVIEW)`。代码候选之后的提交只更新 `reports/frontend/FE-003-R3/` 报告与证据。R3 尚待独立审核和负责人最终裁决；FE-004 未授权。
@@ -55,11 +55,11 @@ R3-01（构建产物可信来源闭环）与 R3-02（开发入口 RecoveryOwner�
 
 - PM-001 基础上下文文档已提交初稿。
 - PM-001-A 历史决策重建：`PARTIAL_RECOVERY_COMPLETE / EVIDENCE_GAPS_REMAIN`；决策台账、证据索引、缺口清单和冲突清单已更新。已补 2026-11-24/25 产品决策摘要与 v0.2 顶层批准范围；数值/公式/Schema/平台门禁仍保留暂定或待验证状态。另已从远端原样找回 BE-010-R5-A2 `TASK-A2.md`（提交 `41f15b3...`）与 FE-003-R3 `TASK.md`（提交 `b02cf48...`），不以重生成内容替代；原始工程恢复报告全文仍待找回。新增补证：BE-003 DI-01 获批，整体授权未核实；BE-004/005/006 历史 FINAL_PASS 与下游采用已记录；BE-007 后续 FINAL_PASS 与冻结父基线已恢复；BE-008 FINAL_PASS、冻结采用及用户接受并行任务已恢复。原始审核/授权材料缺口见 MISSING_DECISIONS.md，不自动回退业务状态。
-- PM-001 整体尚未进入独立审核；须先处理关键证据缺口，再统一审核。
+- PM-001/PM-001-A 联合独立审核候选已准备；历史证据缺口保留，审核按实际影响区分阻塞/非阻塞。缺口未关闭不自动回退既有基线，也不自动授予新任务权限。 当前尚无独立审核结论。
 
 ## 7. 下一步
 
-1. 补充 PM-001-A 关键历史对话和专项报告证据。
-2. BE-010 F07-R2 设计独立审核；审核通过不自动授权 R5-B。
+1. 固定候选，执行 PM-001/PM-001-A 联合独立审核；只将影响当前规则、基线、权限或门禁的缺口作为阻塞。
+2. BE-010 最新第三轮定点设计修订独立审核；审核通过不自动授权 R5-B。
 3. FE-003 R3 独立审核；审核通过后仍需负责人最终裁决。
 4. 新开发任务必须有正式任务书及负责人明确授权。
