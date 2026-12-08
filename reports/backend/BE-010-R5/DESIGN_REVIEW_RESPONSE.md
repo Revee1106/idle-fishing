@@ -82,7 +82,7 @@
 完整矩阵见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md)。A1 §5 的"`currentVersion !== hideVersion` 可跳过建档"规则**作废**，替换为责任判定：
 
 - 责任证据 = 物理 `state.offline` / 已提交报告覆盖 / 活跃 `PENDING_HIDE_COMMIT`；版本只用于 `SHOW` 仲裁。
-- 0ms 仅在"已到达 SHOW 的 `b<=start`"或报告/会话覆盖时允许跳过；`a==C` 不足；1ms/3s/65s 一律建档或复用已有覆盖会话（F07-R2 修订）。
+- 0ms 仅在**真实零区间 `b<=a`** 或 `realCovered(a,b)` 时允许跳过；`b<=start`/`a==C` 不足；1ms/3s/65s 一律建档或复用已有覆盖会话（F07-R3 修订）。
 - 报告提交窗口后的区间必须新会话；报告不可追加；`WORLD_ONLY` 只属于会话内的世界追赶，不作为通用替代。
 - 不新增离线额度/收益规则；不强制每次 `HIDE` 出新报告；重复 `HIDE` 复用同一会话。
 

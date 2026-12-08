@@ -1,7 +1,7 @@
 # BE-010-R5-A2-F07 · 定点设计返工报告
 
 - **起点**：`3b006a39942c54fad2c9c9c6954625228fa15fc6`
-- **状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（第二轮定点修订；未冻结、未进入 R5-B）
+- **状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（第三轮定点修订；未冻结、未进入 R5-B）
 - **唯一权威基线**：[R5_B_DESIGN_BASELINE.md](R5_B_DESIGN_BASELINE.md)
 - **范围**：仅 `reports/backend/BE-010-R5/` 设计文档；生产源码/测试/契约/配置零修改
 - **轮次说明**：前半部分为 F07-R1 记录；**F07-R2（文末）已取代**其中"`δ/e0` 数值可解释 `C>a`""`a==C` 可零时间"等表述。当前权威规则以 [R5_B_DESIGN_BASELINE.md](R5_B_DESIGN_BASELINE.md) 与 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md) 为准。
@@ -179,7 +179,7 @@ createdAt=1000, expiresAt=61000, C=65000, L(m)=2000
 **修订**（矩阵 §2、§5.5；LIFECYCLE §3/§5）：
 
 - **三阶段**：`onHide` 同步创建 `PENDING_HIDE_COMMIT`；`hideTask` 出队先保证责任（即使可见性已回 true，若 `lastCompletedShowVersion < latestShow.version` 也必须先建档）；`showTask` 先消费遗留 PENDING 再 `restoreForeground`。
-- **零时间唯一条件**：已到达 SHOW 的 `b` 可证明且 `b <= start`，或报告/会话覆盖；`a==C` 不构成零证据；1ms/3s/65s 一律不得跳过。
+- **零时间唯一条件**：真实零区间 = `a`、`b` 均可证明且 **`b<=a`**；`b>a` 必须 `realCovered(a,b)` 或 `start<=b` 时由新会话覆盖且 `[a,start)` 有真实覆盖；`b<=start`/`a==C` 不足；1ms/3s/65s 不得跳过（F07-R3）。
 - **PENDING 生命周期**：创建/保留/消费/清除/禁止表（矩阵 §2.2）。
 - **14 阶段表**：统一加 `reuseOrClassify` 前置条件。
 
@@ -243,3 +243,43 @@ createdAt=1000, expiresAt=61000, C=65000, L(m)=2000
 - 未修改生产源码/测试/契约/配置/BE-009；未扩大容差；未改窗口/端点；`COMPLETED/REWARDED` 仍两次独立提交。
 - 未解决/需冻结裁决：`AHEAD_UNEXPLAINED` 诊断在进程重启后丢失（内存态限制）；`advanceLedger` 跨重启丢失后只能依赖报告覆盖；`lineageProven` 的 `tol` 边界需 R5-B 实测。
 - R5-B 必测：`ACC-F07-OWN-01..06`、`ACC-F07-AHEAD-01..04`、`ACC-F07-LINEAGE-01..06`、`ACC-F07-BORN-01..02`、`ACC-F07-MIGRATE`、`ACC-F07-WATCHDOG`、`ACC-F07-GATE`。
+
+---
+
+# 第三轮（F07-R3）定点修订
+
+起点：`51d53c94cdf589cf3ca5fa58d13f7c3398c75106`。不重写已通过的 P1-02～P1-05。
+
+## R3-P1-01：真实零时间与业务坐标分离
+
+**原问题**：`b<=start` 被当作零时间；`C>a` 时 `start=C` 可大于 `a`，反例 `a=2000,C=65000,b=3000` 有 1000ms 真实后台却被误判零。
+
+**修订**：
+- 真实零区间唯一条件：`a`、`b` 均可证明且 **`b<=a`**。
+- `b>a`：必须 `realCovered(a,b)`（已提交报告/已结会话）或 `start<=b` 且 `[a,start)` 有真实覆盖；`explainAhead` 只解释坐标，**不能**替代覆盖。
+- `start>b` 且无覆盖 → `AHEAD_UNEXPLAINED`（不建档、不回滚）。
+- 反例：`a=2000,C=65000,EXPLAINED_PROJECTION,b=3000` → `start=65000>b`、无报告 → 冻结，不得因 `3000<=65000` 判零。
+- `offline.startedAt>a` 复用需 `explainAhead` **且** `realCovered(a,startedAt)`。
+- `INV-T06` 同步改为 `b<=a`/`realCovered`，不是文本替换。
+
+## R3-P2-01：冷启动裁决
+
+**修订**（矩阵 §5.7，基线 §7）：
+- 冷启动不假设旧 AHEAD 已解释，不重建内存 ledger。
+- 只按持久化 `offline`/报告 + BE-009 `synthesize` 恢复；活动广告按 R4 终态（无 session `SHOWING`→`AD_ABANDONED`；持久化 `COMPLETED`→确定性重放）；不发未证明奖励。
+- 记录 `COLD_START_DIAGNOSTIC`；不声称旧偏移已解释。
+- **显式限制**：失败关闭仅限进程生命周期；跨重启保留诊断需修改三槽协议（禁止）。影响：被冻结区间可能由 BE-009 重新合成或不被补算；不追溯广告奖励。该限制交项目负责人冻结裁决，不标记 PASS。
+
+## R3-P2-02：wall fallback 前向跳变
+
+**修订**（矩阵 §5.8）：
+- 回拨超过容差 → BE-009 `CLOCK_ERROR`，不 fallback。
+- 正常前跳 → `start=max(C,sampledWall)`，不做 ONLINE。
+- 大幅前跳 → BE-009 未禁止，不新增拒绝/上限/容差；仍取同一 `start`；若 `b` 可证明且 `start>b` → `AHEAD_UNEXPLAINED`；否则按 BE-009 结算。
+- 唯一安全阀是 `realCovered`/真实零；离线收益公式不变。
+
+## R3 兼容性与未解决
+
+- 未改 P1-02～P1-05 的 wall fallback/来源链/出生标记/lineage 设计。
+- 未改生产源码/测试/契约/配置/BE-009；未扩大容差；未改窗口/三槽。
+- 未解决（需冻结裁决）：冷启动无法保留 AHEAD 诊断（协议限制）；`realCovered` 依赖持久化报告，跨重启后仅报告可用；`start>b` 的冻结行为需 R5-B `ACC-F07-ZERO/COVER/COLD/WALL` 实测。

@@ -79,10 +79,23 @@
 
 | 步骤 | 内容 | 状态 | 产物 |
 |---|---|---|---|
-| P1-01 | 三阶段交接、PENDING 生命周期、零时间仅 `b<=start` | `DONE` | `BACKGROUND` §2/§5；`LIFECYCLE` §3/§5 |
+| P1-01 | 三阶段交接、PENDING 生命周期、真实零 `b<=a`/`realCovered` | `DONE` | `BACKGROUND` §2/§5；`LIFECYCLE` §3/§5；`INV-T06` |
 | P1-02 | `a` 不可证明唯一规则（wall fallback / CLOCK_ERROR） | `DONE` | `BACKGROUND` §2/§5.2 |
 | P1-03 | `advanceLedger`/`basisLedger` 来源证明；数值不足 | `DONE` | `BACKGROUND` §5.2/§5.5 |
 | P1-04 | 出生标记绑定 `createAdRequest` | `DONE` | `R5_B` §6.4.1 |
 | P1-05 | `lineageProven` 跨世代；away 优先；EVIDENCE_LOST | `DONE` | `R5_B` §6.4.2/§6.4.3 |
 | P2-01 | AHEAD 恢复不静默；保持冻结/诊断/PENDING | `DONE` | `BACKGROUND` §5.5；`R5_B` §7 |
 | P2-02 | 证据表述修正（哈希 ≠ 测试） | `DONE` | `EVIDENCE_MANIFEST`/`REMOTE`/`PROGRESS`/`F07` |
+
+---
+
+# F07-R3 · 第三轮定点修订
+
+- **起点**：`51d53c94cdf589cf3ca5fa58d13f7c3398c75106`
+
+| 步骤 | 内容 | 状态 | 产物 |
+|---|---|---|---|
+| R3-P1-01 | 真实零 `b<=a`、`realCovered`；`start>b` 冻结；INV-T06 统一 | `DONE` | `BACKGROUND` §2/§4/§5；`LIFECYCLE`；`INVARIANT`；`DESIGN_REVIEW_RESPONSE` |
+| R3-P2-01 | 冷启动确定裁决与显式限制 | `DONE` | `BACKGROUND` §5.7；`R5_B` §7 |
+| R3-P2-02 | wall fallback 前跳边界 | `DONE` | `BACKGROUND` §5.8 |
+| R3-ACC | 新增 ZERO/COVER/COLD/WALL 验收 | `DONE` | `IMPLEMENTATION_ACCEPTANCE_PLAN` §7 |

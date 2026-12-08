@@ -237,16 +237,17 @@ onShowRestoreEnd(req):
 ## 7. 后台区间责任算法（F04 摘要）
 权威细节见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md) §2–§5。
 
-- 责任证据：物理 `offline` / 已提交报告覆盖 / **已到达 SHOW 的 `b<=start`** / 活跃 `PENDING` / `FROZEN_RECOVERY_REQUIRED`；**版本号与队列历史不是证据**。
+- 责任证据：物理 `offline` / 已提交报告覆盖 `realCovered` / **真实零区间 `b<=a`** / 活跃 `PENDING` / `FROZEN_RECOVERY_REQUIRED`；**版本号与队列历史不是证据**。
 - **三阶段**：`onHide` 同步创建 `PENDING`；`hideTask` 出队先保证责任（即使 `platformVisible` 已为 true，若 `showTask` 未完成也不得假设其接管）；`showTask` 先消费遗留 PENDING 再结算，并记录 `lastCompletedShowVersion`。
 - `onHide` 固定 `a = sampledLogical`；`hideTask` 出队另采样仅用于建档与诊断；`a` 是 ONLINE 推进上限。
-- `a==C` **不是**零时间：只有已到达 SHOW 的 `b<=start` 或报告/会话覆盖才是零/已结算；1ms/3s/65s 一律不得因 `a==C` 跳过。
-- `C<a`：`runAdvance(a)` 结算 `[C,a)`；`C=a`：开会话（除非 `b<=start`）；`C>a`：必须 `explainAhead` 来源链/报告（数值 `δ/e0` 不足），否则 `AHEAD_UNEXPLAINED`。
-- **`a` 不可证明的唯一规则**：BE-009 wall 门禁通过才 `start=max(C,sampledWall)`，否则 `CLOCK_ERROR`；不伪造 `a`、不做 ONLINE。
+- `a==C` **不是**零时间：真实零 = `a`、`b` 可证明且 `b<=a`；`b>a` 必须 `realCovered(a,b)` 或 `start<=b` 且 `[a,start)` 有真实覆盖；1ms/3s/65s 一律不得跳过。
+- `C<a`：`runAdvance(a)` 结算 `[C,a)`；`C=a`：开会话（除非真实零/覆盖）；`C>a`：必须 `explainAhead` 来源链/报告（数值 `δ/e0` 不足），否则 `AHEAD_UNEXPLAINED`；`explainAhead` 不替代 `realCovered`。
+- **`a` 不可证明的唯一规则**：BE-009 wall 门禁通过才 `start=max(C,sampledWall)`，否则 `CLOCK_ERROR`；不伪造 `a`、不做 ONLINE。**前向跳变不新增拒绝/上限**：仍按 BE-009 接受墙钟；若 `start>b` 且无 `realCovered` → `AHEAD_UNEXPLAINED`。
+- **冷启动裁决（P2-01）**：冷启动不假设旧 AHEAD 已解释，也不重建内存 ledger；只按持久化 `offline`/报告与 BE-009 `synthesize` 恢复；活动广告按 R4 终态，不发未证明奖励；记录 `COLD_START_DIAGNOSTIC`。失败关闭仅限进程生命周期；跨重启保留诊断需修改存档协议（禁止），此限制交冻结裁决。
 - `AHEAD_UNEXPLAINED`：不建档、不改 `C`、不改报告；冻结 `SAVE_UNCERTAIN`。`recoverSave` 物理成功**不代表**偏移已解释：在 `adoptLoaded`/`restoreForeground` 之前拦截，保持 FROZEN/诊断/PENDING，返回 `PENDING_RECOVERY_REQUIRED`，不静默恢复业务（重启丢失为已知内存态限制）。
 - `HIDE1→SHOW1→HIDE2`：SHOW1 未提交最终报告 → 仍属 bg1；报告已提交 → 新会话从 `max(endedAt,a)`；已发布 RUNNING → 真正前台。
 - 最终报告窗口：`[R_end,a]` 前台（可证明时），`[a,b]` 后台，新会话 `startedAt=max(R_end,a)`；必须同时断言 `offline` 边界、`acc/lostMs`、额度与金额。
-- 0ms 仅"已到达 SHOW 的 `b<=start`"或报告覆盖时跳过；不新增额度、不强制每次 HIDE 出新报告。
+- 0ms 仅真实零 `b<=a` 或 `realCovered(a,b)` 时跳过；`b<=start` 不足；不新增额度、不强制每次 HIDE 出新报告。
 
 ---
 
@@ -321,7 +322,7 @@ onShowRestoreEnd(req):
 | A2 `R5_B` §6.1 (F07 前) | 恢复期无回调 live `SHOWING` 按 `C` 判定 | `adClockNow` 证据链；`C` 仅 `bornCursor`（§6.4） |
 | A2 `BACKGROUND` §5.5 (F07 前) | `if (offline != null) return OK` | `reuseOrClassify`（`startedAt<=a` 或 `explainAhead` 来源链/报告） |
 | A2 `BACKGROUND` §5 (F07 前) | `hideTask` 用未来 `b`/出队采样判定跳过 | 不依赖 `b`；通知 `a` 为 ONLINE 上限；`b` 仅 SHOW 结算 |
-| F07-R1 `BACKGROUND` §2/§5.5 | `platformVisible=true && a==C` → NO_TIME_SKIP | 仅已到达 SHOW 的 `b<=start` 或报告/会话覆盖；`a==C` 不跳过 |
+| F07-R1 `BACKGROUND` §2/§5.5 | `platformVisible=true && a==C` → NO_TIME_SKIP | 真实零 `b<=a` 或 `realCovered`；`a==C`/`b<=start` 不跳过 |
 | F07-R1 `BACKGROUND` §5.5 | `a undefined → classifyAhead` 与 `a undefined → wall fallback` 并存 | 唯一规则：BE-009 wall 门禁的 wall-fallback，否则 `CLOCK_ERROR` |
 | F07-R1 `BACKGROUND` §5.5 | `C-L(m_hide)` 匹配 `δ/e0` 即视为可解释 | 必须 `explainAhead` 来源链/报告；数值匹配不足 |
 | F07-R1 `R5_B` §6.4 | `bornProven` 在 `launchAdPlayback` 记录 | 绑定 `createAdRequest`；启动不得改写 |
