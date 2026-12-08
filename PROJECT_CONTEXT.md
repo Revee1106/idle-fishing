@@ -223,3 +223,7 @@ Idle Fishing 是面向微信小游戏的轻量挂机钓鱼项目。
 - `CONFLICTING_DECISIONS.md`：已解决的版本关系与待补冲突。
 
 这四份文件用于帮助恢复决策，不取代正式设计文档、任务书、冻结报告或用户最终裁决。
+
+### 12.1 历史任务审核状态证据提醒
+
+PM-001-A 已纠正早期状态摘要：BE-004/005/006 的历史助手对话曾报告独立审核 PASS，且 BE-005/006 下游任务报告将前置 SHA 当作冻结基线；但当前未找到相应独立审核原始文件或负责人单独冻结授权。BE-007 R2 候选 `678dfd956e8682240fd9fa235aeb95436ea30cb5` 在用户消息中仍明确等待独立审核，远端仅找到实现者 `SELF_REVIEW.md`。这些任务不得仅凭旧摘要或子项全绿登记为负责人正式批准的 `FROZEN`；详见 `DECISION_LEDGER.md`、`DECISION_EVIDENCE_INDEX.md` 和 `MISSING_DECISIONS.md`。
