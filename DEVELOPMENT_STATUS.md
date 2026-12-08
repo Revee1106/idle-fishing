@@ -1,35 +1,59 @@
 # Development Status
 
-- **当前阶段**：**S0 技术验证阶段完成**；**v0.3 正式接口契约已冻结（DESIGN-001：PASS）**；**S1 正式配置与核心开发阶段具备进入条件，等待负责人正式任务书**。
-- **最近更新时间**：2026-11-29
+> 状态快照：2026-12-08。每次新对话必须重新核验 GitHub 远端分支 HEAD。
 
-## 阶段与门禁状态
+## 当前总体状态
 
-| 项目 | 当前状态 | 追溯依据 |
-| --- | --- | --- |
-| `BE-000` | **PASS** | 共享核心校验 82/82 + 性能基准 5/5 |
-| `FE-000` | **PASS** | 冻结候选 `candidate/fe-000-rework08` @ `ff6941f013fefd385c904920d69c1b12d43742c6`；Astra FINAL 独立复验 `PASS`（`archive/20261128-rework08-astra-final` @ `a039ade9472a9097ba24c3871f85035f5203f65c`，76/76） |
-| `GATE-01` | **CONDITIONAL_PASS** | `12 PASS`（T01～T08、T10～T13）+ `1 批准延后 BLOCKED`（T09 真实激励广告）+ `0 FAIL`；完整验收归档 `archive/20261128-gate01-final` @ `bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3`（55/55，清单 SHA-256 `11ef1eaa63cd632fc05055794f9750e00f77ea48fca6e6dd1d0c41b49ac7afa7`） |
-| `S0 技术验证阶段` | **完成** | 冻结候选已快进合并至 `main` 并标记技术基线标签 `baseline/s0-gate01` |
-| `T09 真实激励广告` | **批准延后，仍未验收** | 仅完成适配器与 5 态 Stub 验证；商业化与发布前必须完成真实微信激励广告验证 |
-| `BE-001` | **允许安排任务，尚未启动** | 等待负责人下达正式任务书 |
-| `FE-001` | **允许安排任务，尚未启动** | 等待负责人下达正式任务书 |
+项目已完成 S0 技术验证及 S1-GATE-01 第一批基础任务（BE-001 + FE-001）。后续成果仍分布在独立分支，尚未合并到 `main`。
 
-## 保留的技术能力边界
+- **BE-009：`BE-009_FINAL_PASS`，已正式冻结。** 正式冻结代码 SHA：`03c64fc6e1057c9cee8c813450d1b43b447384f4`；远端归档 HEAD：`f152de61fd5a4adeba14991e5dc3489d92eb0105`。
+- **FE-002：`FE-002_FINAL_PASS`，已正式冻结。** 正式冻结代码 SHA：`66b702425a41a7cd64be2f7a09eac131fb845e39`；远端归档 HEAD：`3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6`。
+- **BE-010：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`**，远端 HEAD `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；设计返工待独立审核，未冻结，R5-B 未授权。
+- **FE-003：`FE-003_R3_READY_FOR_REVIEW`**，代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`，远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`；待独立审核，不是 FINAL_PASS。
+- **工程恢复：`WORKSPACE_SYNC_READY`**；BE-010 / FE-003 前置 READY 不等于执行授权。
 
-1. 从未成功持久化且已经丢失的内存数据不保证恢复。
-2. 不允许使用默认初始状态冒充成功恢复。
-3. 真机内存指标暂未取得（微信小游戏运行时 `performance.memory` 不可用），内存预算暂不冻结。
-4. 当前性能实测（`HUAWEI-PLA-AL10`：24h 连续 59ms / 分片 56ms / 60 片 / 最大单片 2ms / 平均 0.933ms）与暂定预算基于 S0 代表性实验负载及已测试设备；正式规则及完整内容完成后必须重新测量和确认。
-5. 真实激励视频广告（T09）仍未验证，批准延后不代表通过。
+## 1. 远端分支快照
 
-## 下一步
+| 分支 | 远端 HEAD |
+|---|---|
+| `main` | `6115f52e95866e577ac1424a8be8d8ab74c34253` |
+| `dev/be-009` | `f152de61fd5a4adeba14991e5dc3489d92eb0105` |
+| `dev/fe-002` | `3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6` |
+| `dev/be-010` | `51d53c94cdf589cf3ca5fa58d13f7c3398c75106` |
+| `dev/fe-003` | `6bed67c72c7339028f9b0573643baf9e36d41878` |
 
-1. 等待负责人下达 S1 阶段 `BE-001` 与 `FE-001` 正式任务书。
-2. 在后续商业化及发布前门禁中安排 `T09` 真实激励视频广告验收与多机型正式性能重测。
+远端 HEAD、候选 SHA、正式冻结代码 SHA、冻结归档提交 SHA 必须分别记录。
 
-正式业务开发尚未启动。
+## 2. 当前审核工作
 
-## DESIGN-001 设计收口
+### BE-010
+R5-A2-F07 第二轮设计修订已提交推送。唯一设计入口为 `reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md`。F07-R2 尚待独立审核；R5-B 生产实现未授权。
 
-DESIGN-001 最终审查 PASS，v0.3 正式接口契约已冻结（最终设计候选 `b3b1e8d755b4149929449ff717f57409d24d3b72`）；E01～E13 及补充决策已冻结。GATE-01 维持 CONDITIONAL_PASS，T09 真实激励广告保持批准延后 BLOCKED（不代表通过）；正式数值、完整生态及多设备性能仍待验证。BE-001、FE-001 具备安排任务条件，均为建议任务书，尚未启动。[设计交付报告](reports/design/DESIGN-001/DELIVERY.md)
+### FE-003
+R3-01（构建产物可信来源闭环）与 R3-02（开发入口 RecoveryOwner）均为 `CLOSED (READY FOR REVIEW)`。代码候选之后的提交只更新 `reports/frontend/FE-003-R3/` 报告与证据。R3 尚待独立审核和负责人最终裁决；FE-004 未授权。
+
+## 3. 已完成冻结工作
+
+- BE-009：Claude Opus 5.5 独立审核通过，负责人于 2026-12-06 裁决 `BE-009_FINAL_PASS`；R6-01/02/03 全部关闭。权威报告：`reports/backend/BE-009-FINAL/FINAL_ACCEPTANCE_REPORT.md`。
+- FE-002：Claude Opus 5.5 独立审核通过，裁决 `FE-002_FINAL_PASS`；权威报告：`reports/frontend/FE-002-FINAL/FINAL_ACCEPTANCE_REPORT.md`。
+- 两项 FINAL_PASS 只覆盖各自任务范围，不代表整个游戏达到发行条件。
+
+## 4. 未完成门禁与延期事项
+
+正式内容配置、真实微信广告、微信文件系统/平台锁、Android/iOS 真机、多机型性能、平台数据清除和发行专项仍按 `ISSUES.md`、各任务 `DEFERRED_ITEMS.md` 及后续正式任务书管理。
+
+根目录 `ISSUES.md` 保留原 ISS-001～ISS-020 主账；任务分支的新增问题、延期和关闭结论，以专项报告和冻结归档为准。
+
+## 5. 已知滞后文档
+
+- `reports/backend/DEVELOPMENT_STATUS.md` 仍停留在 2026-11-25 的 BE-000-R1。
+- `reports/frontend/DEVELOPMENT_STATUS.md` 仍停留在 FE-000-R1。
+
+本治理分支不越权修改后端/前端所有权范围内的状态文件。新对话先读根目录 `PROJECT_CONTEXT.md` 和本文件，再读取任务专项报告。
+
+## 6. 下一步
+
+1. PM-001 项目上下文与状态文档独立审核。
+2. BE-010 F07-R2 设计独立审核；审核通过不自动授权 R5-B。
+3. FE-003 R3 独立审核；审核通过后仍需负责人最终裁决。
+4. 新开发任务必须有正式任务书及负责人明确授权。
