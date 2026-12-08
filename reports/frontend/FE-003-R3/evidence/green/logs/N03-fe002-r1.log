@@ -1,0 +1,29 @@
+﻿[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008)
+  ✔ R1-02-01: Same-generation idempotent replay via original envelope and opaque retryHandle never double-charges (95.0567ms)
+  ✔ R1-02-02: Same-generation SAVE_UNCERTAIN -> FROZEN -> recoverStandard -> retryHandle replays safely (34.6806ms)
+  ✔ R1-02-03 & R1-02-04: Rejects old envelope & handle after delete + startNewGame even when seq/rev match and gold/capacity suffice (300 stays 300, 0 app.dispatch calls) (31.963ms)
+  ✔ R1-02-05: Rejects unknown-origin naked envelopes and re-wrapped clones with 0 app.dispatch calls (26.3745ms)
+  ✔ R1-02-06: Saved envelope snapshot is deeply immutable against caller mutation (25.4093ms)
+  ✔ R1-02-07: Cross-controller and cross-application instance retry contexts are rejected with 0 dispatch calls (46.9926ms)
+  ✔ R1-02-08 & R1-02-09: Post-publish synchronous listener drift to ERROR or DELETED cancels retry with 0 app.dispatch calls (26.6985ms)
+  ✔ R1-02-10: Destroy invalidates retry context and late dispatch response after generation change does not pollute new UI (25.7427ms)
+✔ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008) (315.28ms)
+▶ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008)
+  ✔ R1-03-01..05: Drift A->B->C updates authoritative preview directly, blocks old confirmations & STANDARD, and completes on manual C (43.3869ms)
+  ✔ R1-03-06 & R1-03-07: Unconfirmable preview and non-corrupt FROZEN are safely gated (59.3176ms)
+  ✔ R1-03-08: Mismatched RecoveryResult preview vs authoritative ReadApi persistence never opens reconfirmation, and destroy invalidates (34.1096ms)
+✔ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008) (137.5473ms)
+ℹ tests 11
+ℹ suites 2
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 952.3634
