@@ -14,6 +14,7 @@
 | S1-GATE-01 | S1 | BE-001 + FE-001 联合验收 | PASS / FROZEN | `d507968925dd19bea773b8e8bea9d574bec0336c` |
 | BE-009 | S1+ | 存档一致性与恢复 | FINAL_PASS / FREEZE_ARCHIVED | 正式冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` |
 | FE-002 | S1+ | 前端重试、构建隔离与交互验收 | FINAL_PASS / FREEZE_ARCHIVED | 正式冻结代码 `66b702425a41a7cd64be2f7a09eac131fb845e39` |
+| PM-001 / PM-001-A | 项目治理 | 项目上下文与历史决策恢复 | PASS / FROZEN | [正式冻结记录](reports/project-governance/PM-001/FROZEN_BASELINE.md)；历史证据缺口保留 |
 
 ## 2. 当前审核门禁
 
@@ -21,8 +22,6 @@
 |---|---|---|---|
 | BE-010 R5-A2-F07 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW` | F07-R2 前版设计 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；当前第三轮设计候选/远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`（9 个设计及报告文件变更，包含权威基线）；R4 基线 `1f45ee0294db8131a9160644ef4409f6498b8119` | 独立审核最新第三轮设计及前版差异；未冻结，R5-B 未授权 |
 | FE-003-R3 | `FE-003_R3_READY_FOR_REVIEW` | 代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；当前远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`（候选后 1 个报告/证据提交） | 独立审核；未 FINAL_PASS，FE-004 未授权 |
-| PM-001-A | `PARTIAL_RECOVERY_COMPLETE / EVIDENCE_GAPS_REMAIN` | 决策台账、证据索引、缺口/冲突清单已建立 | 与 PM-001 联合独立审核；剩余缺口按实际影响分类 |
-| PM-001 | `READY_FOR_INDEPENDENT_REVIEW` | `docs/project-context-governance` 基于 `main @ 6115f52e` | PM-001/PM-001-A 固定候选联合审核；不自动合并 |
 
 ## 3. 尚未授权的后续工作
 

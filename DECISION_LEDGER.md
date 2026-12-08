@@ -270,6 +270,7 @@
 | FE-002 | FINAL_PASS / FROZEN | 前端重试、正式/开发隔离和交互验收；冻结时消费 BE-008 基线 | `reports/frontend/FE-002-FINAL/` |
 | BE-010 | F07 设计返工待独立审核 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`；F07-R2 前版 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`，最新第三轮设计候选/远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`（9 个设计及报告文件变更，包含权威基线；须审核最新设计）；未冻结，R5-B 未授权 | [原始 TASK-A2](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2.md)、[后续 TASK-A2-REVIEW-REWORK](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md)、F07 报告及设计基线 |
 | FE-003 | R3 候选待独立审核 | `FE-003_R3_READY_FOR_REVIEW`；代码候选 `c27b7ae0...`，当前远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`（候选后 1 个报告/证据提交）；未 FINAL_PASS，FE-004 未授权 | [原始 R3 TASK.md](https://github.com/Revee1106/idle-fishing/blob/dev/fe-003/reports/frontend/FE-003-R3/TASK.md)、R3 实施报告和问题矩阵 |
+| PM-001 / PM-001-A | PASS / FROZEN | 2026-12-08 负责人批准治理冻结及本次归档、合并和推送；4 项 P3 与 22 项缺口保留；后续研发另需授权 | [正式冻结记录](reports/project-governance/PM-001/FROZEN_BASELINE.md) |
 
 > 以上任务行严格区分实现/自审、历史助手独立审核结论、下游任务基线引用和负责人最终授权。历史助手曾给出 REVIEW PASS，不等于负责人已经批准冻结；下游报告把某 SHA 当作冻结基线，也只证明当时的工程依赖关系。没有独立审核原始材料或负责人冻结授权时，不得把任务登记为正式 FROZEN。
 
