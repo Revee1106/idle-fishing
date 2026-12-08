@@ -19,8 +19,8 @@
 
 | Task | 当前状态 | 候选 / 基线 | 下一步 |
 |---|---|---|---|
-| BE-010 R5-A2-F07 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW` | 远端 HEAD `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；R4 基线 `1f45ee0294db8131a9160644ef4409f6498b8119` | 独立审核 F07-R2；未冻结，R5-B 未授权 |
-| FE-003-R3 | `FE-003_R3_READY_FOR_REVIEW` | 代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878` | 独立审核；未 FINAL_PASS，FE-004 未授权 |
+| BE-010 R5-A2-F07 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW` | F07 代码/设计候选 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；当前远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`（候选后 1 个报告/证据提交）；R4 基线 `1f45ee0294db8131a9160644ef4409f6498b8119` | 独立审核 F07-R2；未冻结，R5-B 未授权 |
+| FE-003-R3 | `FE-003_R3_READY_FOR_REVIEW` | 代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；当前远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`（候选后 1 个报告/证据提交） | 独立审核；未 FINAL_PASS，FE-004 未授权 |
 | PM-001-A | `PARTIAL_RECOVERY_COMPLETE / EVIDENCE_GAPS_REMAIN` | 决策台账、证据索引、缺口/冲突清单已建立 | 补关键历史证据后进入 PM-001 独立审核 |
 | PM-001 | `IN_PROGRESS` | `docs/project-context-governance` 基于 `main @ 6115f52e` | PM-001-A 证据补齐后统一审核；不自动合并 |
 
