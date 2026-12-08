@@ -92,6 +92,17 @@
 | BE-008 | `dev/be-008 @ 90fb179b029bbe3a894118bfe2fd93d53eacec3d` | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/IMPLEMENTATION_REPORT.md)、[ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ACCEPTANCE_MATRIX.md)、[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ISSUE_REPORT.md) | R2 候选待审核；137/137 子项 PASS 不等于整体 FINAL_PASS；离线补算/存档/真实广告由后续工作包承接 |
 **BE-004 至 BE-007 审核归档检索范围说明：** 本轮检查了对应 `dev/be-004`—`dev/be-007` 的完整 Git tree、当前远端分支列表及 GitHub Pull Requests（当前列表为空）。四个 dev 分支均只找到实现者 `SELF_REVIEW.md`，未发现独立审核报告或对应 archive review 分支；BE-004/005/006 的历史审核结论目前只从旧对话恢复，BE-007 R2 仍有用户明确等待独立审核的记录。此结论仅表示当前仓库/PR范围内未找到材料，不排除曾存在于外部工具或未归档对话中的材料。
 
+### 2026-12-08 两份正式任务书原文（远端原件，不是重建稿）
+
+| 任务书 | 原始路径 | 原始归档提交 | 当前分支 HEAD | 文件 Git blob SHA-1 |
+|---|---|---|---|---|
+| BE-010-R5-A2 | [TASK-A2.md](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2.md) | `41f15b365e2b57fdf3118660c5fb2a1193ccf868`（2026-12-08 02:40:59Z） | `dev/be-010 @ 71fd39334a3b7da2ac527095d08a06cd82634ef2` | `b67b8f7ee5b24644ddae09b7dab5795f598302cd` |
+| FE-003-R3 | [TASK.md](https://github.com/Revee1106/idle-fishing/blob/dev/fe-003/reports/frontend/FE-003-R3/TASK.md) | `b02cf486a28610a5b84b0dc4c2e57604e465a6e5`（2026-12-08 02:21:40Z） | `dev/fe-003 @ 6bed67c72c7339028f9b0573643baf9e36d41878` | `5d6a8ce2b72c2045cc5eb6598fe8738c92c60d53` |
+
+另有后续任务书 [BE-010-R5-A2-REVIEW-REWORK](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md)，归档提交 `e11c938a17d56edec780b91746f5864c8908373f`（2026-12-08 03:26:42Z），文件 Git blob SHA-1 `3103a6594ed730c89d840b2beadd047d3af7c261`。它是 A2 之后的负责人定点设计返工任务，不是上述两份原始任务书之一。
+
+任务书内容边界：BE-010-R5-A2 明确 R5-A 证据门禁当时为 `BE-010_R5_A_EVIDENCE_BLOCKED`，方案 B 仅为原则认可、最终内部设计未批准、R5-B 未授权；FE-003-R3 明确只授权 R3-01 / R3-02 两项定点收口，其余观察项延期。任务书归档本身不改变后续授权状态。
+
 ## 3. 历史对话线索（按时间）
 
 > 以下是对历史对话的检索索引，不是逐字引文。需要在正式审核报告中引用原话时，应回到原对话查看上下文。
@@ -115,7 +126,9 @@
 | 2026-12-05 | BE-009-D04 | 历史流水兼容与新事务严格分离、资产优先、禁止伪造、原子提交等裁决 | 与 BE-009 R 报告交叉核对 |
 | 2026-12-06 | BE-009-R6 | 独立审核建议冻结后，材料仍等待项目负责人正式裁决；负责人随后完成最终裁决 | 说明审核 PASS/建议不自动等于最终冻结 |
 | 2026-12-07 | 项目开发恢复衔接 | 用户当时阶段性安排 ChatGPT 总体设计/裁决、DeepSeek 后端、Neon 前端、Claude Opus 5.5 独立验收；用户随后说明 Opus 5.5 额度用完 | 记录当时分配和后续额度切换 |
-| 2026-12-08 | 工程恢复与本次模型池澄清 | 当前主要模型池五个模型；角色按额度动态分配；项目治理工作获授权 | 当前模型池权威来源 |
+| 2026-12-08 02:10:50Z | 工程恢复与任务授权边界 | 用户确认 `WORKSPACE_SYNC_READY`、`BE010_R5_A2_PREREQUISITES_READY`、`FE003_R3_PREREQUISITES_READY`；同时明确工程就绪不等于执行授权，两份正式任务书当时仍待找回。用户提供的七分支 SHA 是当时快照，不得覆盖后续更新 HEAD | 记录当时状态，不将前置 READY 升级为任务授权 |
+| 2026-12-08 02:13—03:26Z | 两份正式任务书恢复 | 用户明确要求找回 BE-010-R5-A2 与 FE-003-R3 原文，不得重生成冒充；随后远端提交分别归档 `TASK-A2.md`、`FE-003-R3/TASK.md`，并另归档 A2 后续 REVIEW-REWORK 任务书 | 以原始文件、提交和 SHA 为证据，不用摘要替代 |
+| 2026-12-08 08:26Z | 模型池澄清 | 用户明确当前主要模型池为 GPT-6.2 Sol、GPT-6.2 Astra、Gemini Neon High、Gemini Hydrogen High、DeepSeek 4.1 Flash 1017；角色取决于额度 | 当前模型池权威来源 |
 
 ## 4. 仍需补取原始对话/报告的证据
 
