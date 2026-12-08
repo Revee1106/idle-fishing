@@ -25,20 +25,30 @@ LifecycleNotification = {
 
 ## 2. 责任判定权威顺序（取代版本比较）
 
-对任意真实后台区间 `[a, b]`（`a = HIDE 采样逻辑`，`b = 下一次 SHOW 采样逻辑`）：
+> 判定分两个时刻：**`hideTask` 出队时**只需证明"当前 HIDE 区间已被拥有/可以拥有"；**SHOW 结算时**才使用下一次 SHOW 采样 `b` 计算覆盖与报告。`hideTask` **不依赖未来 `b`**，不得因尚未收到 SHOW 而拒绝建档。
 
-1. `persistence.status === 'FROZEN'` → `FROZEN_RECOVERY_REQUIRED`（不写盘；恢复时按 BE-009 `synthesize`）。
-2. `state.offline !== undefined` 且 `offline.startedAt <= a` → `OWNED_BY_OFFLINE_SESSION`；**不新建、不重开额度**。
-3. 已提交报告覆盖：存在 `reports[id]` 使 `startedAt <= a && b <= endedAt` → `COVERED_BY_REPORT`；合法跳过（区间已被真实结算）。
-4. `state.offline === undefined` 且无报告覆盖 → `PENDING_HIDE_COMMIT`：必须由 `hideTask`（或防御性地由 `showTask`）建立**新的** `offline` 会话，`startedAt = 当前 C`，随后由下一次 SHOW 按 BE-009 结算。
-5. 仅当 `b <= a`（真实持续时间为 0）且不存在未覆盖的 `[C0, a)` 时间 → 允许 `NO_TIME_SKIP`。
+`hideTask` 出队时的判定顺序：
 
-> `a` 是 **`onHide` 通知瞬间固定的逻辑采样**（§5.1），不是出队时的 `sampleClock()`；`[C,a)` 的 ONLINE 推进上限就是 `a`，`a` 之后一律后台。若通知时 `a` 不可证明，不得伪造；责任保持 `PENDING`/由恢复期的 `synthesize` 从持久化游标处理（§5.2）。
+1. `persistence.status === 'FROZEN'` → `FROZEN_RECOVERY_REQUIRED`（不写盘）。
+2. `state.offline !== undefined` → 执行 `reuseOrClassify(offline, a, C)`：
+   - `offline.startedAt <= a`（或 `a` 不可证明且 `offline.startedAt <= C`）→ `OWNED_BY_OFFLINE_SESSION`；**不新建、不重开额度**；
+   - `offline.startedAt > a`：`[a, offline.startedAt)` 必须由已提交报告覆盖或 `δ/e0` 解释；可解释 → 复用；否则 `AHEAD_UNEXPLAINED`（§5.6）；
+   - **不得仅凭 `offline != null` 就返回 OK**。
+3. 无 `offline` 且 `C >= a`（或 `a` 不可证明）→ `classifyAhead(C, a)`：
+   - `EXPLAINED_BY_REPORT`：存在已提交报告 `R` 满足 `R.startedAt <= a && R.endedAt >= C`；
+   - `EXPLAINED_BY_DELTA`：PF 可采纳，`C>a` 由 `δ/e0` 解释（`TIME_COORDINATE_PROOF.md` PF-4）；
+   - `UNEXPLAINED` → `AHEAD_UNEXPLAINED`（§5.6），**不得**从 `C` 新建会话并宣称 `[a,C]` 已覆盖。
+4. 仍处于后台（`platformVisible === false`）→ `PENDING_HIDE_COMMIT`：`hideTask` **必须建立**新 `offline`（`startedAt` 按 §5.5），责任转为 `OWNED_BY_OFFLINE_SESSION`。
+5. 已回到前台（`platformVisible === true`）且无 `offline`：
+   - 若 `a` 可证明且 `a == C`（或 `[a,C]` 被报告覆盖）→ `NO_TIME_SKIP`（无未来后台，0ms）；
+   - 否则 → `AHEAD_UNEXPLAINED`（本应由 `showTask` 已拥有，出现即不一致，进入 §5.6）。
+
+> `a` 是 **`onHide` 通知瞬间固定的逻辑采样**（§5.1），不是出队时的 `sampleClock()`；`[C,a)` 的 ONLINE 推进上限就是 `a`，`a` 之后一律后台。若通知时 `a` 不可证明，不得伪造；用 `sampledWall` 作为 BE-009 恢复语义的起算下界（§5.2），或保持 `PENDING`。
 
 **关键否定规则**：
 
-- `notification.version` 与 `currentVersion` 不同**不是**跳过条件；版本只用于防止陈旧 `SHOW` 覆盖新 `HIDE`，不用于否定真实时间区间。
-- 队列里"曾经存在 `hideTask`"**不是**结算证据；证据只能是物理 `offline`、已提交报告覆盖，或仍活跃的 `PENDING` 责任。
+- `notification.version` 与 `currentVersion` 不同**不是**跳过条件；版本只用于 `showTask` 的"最新 SHOW"仲裁。
+- 队列里"曾经存在 `hideTask`"**不是**结算证据；证据只能是物理 `offline`、已提交报告覆盖，或活跃 `PENDING` 责任。
 - `WORLD_ONLY` 不是被跳过后台区间的通用替代；它只属于某个已存在的 `offline` 会话在 `deadline` 之后的世界追赶。
 
 ---
@@ -49,7 +59,7 @@ LifecycleNotification = {
 
 | # | 场景 | 通知时序 | 真实区间 | 责任归属 | 归入原会话？ | 新会话？ | 允许跳过？ | 推进依据（OFFLINE / WORLD_ONLY / 前台） | 额度与收益 | 防重 / 防漏 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 正常前台 HIDE | HIDE 时无 offline | `[C0, b]`，`Δ>0` | `hideTask` 建档 | 否 | **是** | 否 | 会话内 `OFFLINE` 至 `deadline`，其后 `WORLD_ONLY` 至 `b` | `openOffline` 原规则；报告在 SHOW 结清时生成一次 | 物理 `offline` 存在即复用；`checkpoint` 单调 |
+| 1 | 正常前台 HIDE | HIDE 时无 offline | `[C0, b]`，`Δ>0` | `hideTask` 建档 | 否 | **是** | 否 | 会话内 `OFFLINE` 至 `deadline`，其后 `WORLD_ONLY` 至 `b` | `openOffline` 原规则；报告在 SHOW 结清时生成一次 | `offline` 存在且 `startedAt<=a` 才复用；`checkpoint` 单调 |
 | 2 | HIDE/SHOW 同队列等待，Δ=0 | HIDE 先入队，SHOW 紧随，前序长任务使 `C≥a` | `[a,a]` | `COVERED_BY_REPORT` 或 `NO_TIME_SKIP` | — | 否 | **仅此时允许** | 无（无时间） | 无报告、无收益 | 以 `C≥a` 与报告覆盖双重确认 |
 | 3 | 同队列等待，Δ=1ms | 同上 | `[a, a+1]` | 必须建档/复用 | 否 | **是**（若无覆盖） | 否 | `OFFLINE`（1ms 在额度内） | 会话结算；报告可为 0 收益但 `startedAt/endedAt` 精确 | 1ms 不得被"版本已过期"吞掉 |
 | 4 | 同队列等待，Δ=3s | 同上 | `[a, a+3000]` | 必须建档/复用 | 否 | **是** | 否 | `OFFLINE` | 3s 收益按 BE-009 | 同上 |
@@ -68,6 +78,25 @@ LifecycleNotification = {
 
 ---
 
+## 3.1 F07-02 必覆盖场景与执行分支
+
+| # | 场景 | 判定 | 执行 | 责任/报告 |
+|---|---|---|---|---|
+| 1 | `C < a` | HIDE 采样时游标落后 | `runAdvance(a)`（仅 `[C,a)` 前台）→ `openOffline(a)` | OWNED；SHOW 出报告 |
+| 2 | `C = a` | 已对齐 | 直接 `openOffline(C)` | OWNED |
+| 3 | `C > a` 且可解释 | 报告覆盖 或 `δ/e0` | 不推进 ONLINE；`openOffline(C)` | OWNED；`[a,C]` 不计额外离线 |
+| 4 | `C > a` 且不可解释 | `classifyAhead=UNEXPLAINED` | `AHEAD_UNEXPLAINED_BRANCH`：不建档、不改 `C`、冻结 `SAVE_UNCERTAIN` → `recoverSave` | 失败关闭；诊断上报 |
+| 5 | 已有 `offline` 且覆盖 `a` | `offline.startedAt <= a` | 复用；不改额度 | OWNED（原会话） |
+| 6 | 已有 `offline` 但不覆盖 `a` | `offline.startedAt > a` | 若 `[a,startedAt)` 由报告/`δ` 解释 → 复用；否则 `AHEAD_UNEXPLAINED` | OWNED / 失败关闭 |
+| 7 | 报告覆盖 `[a,C]` | `R.startedAt<=a && R.endedAt>=C` | 前台已回：跳过（0 未来后台）；仍在后台：从 `C` 建档 | COVERED / OWNED |
+| 8 | `HIDE→SHOW→HIDE` | 见 §5.3 | bg1 复用/结清；bg2 按 SHOW1 完成度 | 一份或两份报告，按阶段 |
+| 9 | SHOW 未完成最终报告时再 HIDE | 仍属 bg1 | 复用原 `offline`；HIDE2 不新建 | 一份合并报告（BE-009） |
+| 10 | SHOW 已提交报告但未发布 RUNNING 时再 HIDE | 报告已闭、bg2 新起 | 从 `max(R_end,a)` 建档 | 报告 #2 |
+| 11 | 已发布 RUNNING 后 HIDE | 真正前台 | ONLINE 至 `a`，再建档 | 报告 #2 |
+| 12 | `Δ=0 / 1ms / 3s / 65s` | `Δ=0` 且 `C>=a` 且无未覆盖才跳过；其余必须建档/复用 | `openOffline`；会话内 `OFFLINE`→`WORLD_ONLY` | 0ms 可零报告；其余一份报告 |
+
+---
+
 ## 4. 0 / 1ms / 3s / 65s 的合法合并与跳过判定表
 
 | Δ | 是否可跳过 | 合法条件 | 责任动作 |
@@ -78,7 +107,7 @@ LifecycleNotification = {
 | 3s | 否 | 同上 | 建档或复用 |
 | 65s | 否 | 同上 | 建档；`OFFLINE`+`WORLD_ONLY`，超额度 `lostMs` |
 
-> 说明：`Δ=1ms/3s/65s` 的"可合并"仅指并入**已存在且覆盖该区间**的会话，不指并入一份已经提交的报告。已提交报告无法被追加（BE-009 报告不可变），因此报告后的区间必须新会话。
+> 说明：`Δ` 在 **SHOW 结算时**由 `b - a` 计算；`hideTask` 出队时不知道 `b`，只负责"拥有当前区间"（§2、§5.5）。`Δ=1ms/3s/65s` 的"可合并"仅指并入**已存在且覆盖该区间**的会话，不指并入一份已经提交的报告。已提交报告无法被追加（BE-009 报告不可变），因此报告后的区间必须新会话。
 
 ---
 
@@ -96,7 +125,7 @@ LifecycleNotification = {
 
 `hideTask` 出队时**重新采样** `(m_x, w_x)`，仅用于：`openOffline` 参数合法性、`runStateValue` 发布、诊断；**绝不**用 `w_x/m_x` 反推 HIDE 时刻，也绝不把出队时刻当作在线推进目标。
 
-**ONLINE 推进上限**：仅当 `a` 可证明且 `a > C` 时，执行 `runAdvance(a)`，把 `[C,a)` 作为前台在线结算；之后一律从 `max(C,a)` 开后台会话。`a` 不可证明（UNPROVEN）→ 不做 ONLINE 推进，直接从 `C` 开会话并记录 `HIDE_SAMPLE_UNPROVEN`（等价 BE-009 `synthesize` 的保守语义）。这样真实 65s 后台驻留（`a` 之后）不会被误算为前台。
+**ONLINE 推进上限**：仅当 `a` 可证明且 `a > C` 时，执行 `runAdvance(a)`，把 `[C,a)` 作为前台在线结算；之后一律从 `max(C,a)` 开后台会话。`a` 不可证明（UNPROVEN）→ 不做 ONLINE 推进；用 `sampledWall` 作为 BE-009 恢复语义的起算下界 `start = max(C, sampledWall)`（墙钟必须通过 BE-009 highWater 门禁），并记录 `HIDE_SAMPLE_UNPROVEN`。这样真实 65s 后台驻留（`a` 之后）不会被误算为前台，也不会因未来采样缺失而放弃建档责任。
 
 ### 5.2 `C` 与 `a` 的三种关系
 
@@ -130,21 +159,55 @@ LifecycleNotification = {
 4. **世界/收益**：`OFFLINE` 至 `deadline`，其后 `WORLD_ONLY` 至 `b`；超 `deadline` 记 `lostMs`；额度与 `adEligibleGold/adRewardGold` 按 BE-009。**不能仅凭首尾相接证明正确**，R5-B 必须同时断言 `offline.startedAt/deadline/settledUntil`、`acc.fishingMs/lostMs`、报告金额与配额。
 5. **不可证明 `a`**：从 `R_end` 起按恢复语义处理，记录诊断；不得跳过。
 
-### 5.5 算法
+### 5.5 算法（AHEAD_UNEXPLAINED 已进入执行分支）
 
 ```
+classifyAhead(C, a):
+  if a == undefined:            return UNEXPLAINED
+  if C <= a:                    return NOT_AHEAD
+  if exists report R: R.startedAt <= a and R.endedAt >= C:
+                                return EXPLAINED_BY_REPORT
+  if PF-1b/PF-2 admissible at hide and C - L(m_hide) matches δ/e0:
+                                return EXPLAINED_BY_DELTA
+  return UNEXPLAINED
+
+reuseOrClassify(offline, a, C):
+  aEff = (a != undefined ? a : C)
+  if offline.startedAt <= aEff: return REUSE
+  if classifyAhead(offline.startedAt, aEff) != UNEXPLAINED: return REUSE
+  return AHEAD_UNEXPLAINED
+
+AHEAD_UNEXPLAINED_BRANCH(reason):
+  # 不新建 offline、不宣称 [a,C] 已覆盖、不回滚 C、不改报告
+  telemetry.record('AHEAD_UNEXPLAINED', {confirmedFloor, reason})
+  freezePersistence('SAVE_UNCERTAIN')     # 复用既有 FROZEN/recoverSave 路径，不新增错误码/协议
+  return fail('SAVE_UNCERTAIN', 'AHEAD_UNEXPLAINED')
+
 hideTask(notification):
-  if persistence == FROZEN: return STORAGE_ERROR
-  if state.offline != null:                       # HIDE1/HIDE2 连续后台
-      return OK (reuse; no allowance, no report)
+  if persistence == FROZEN:                   return STORAGE_ERROR
   a = notification.sampledLogical
-  if a != undefined and a > C:
-      advance = ONLINE runAdvance(a)              # 只结算 [C,a)
-      if not advance.ok: return advance           # 责任保持 PENDING/FROZEN
-  start = (a != undefined ? max(C,a) : C)         # a 不可证明时从 C 起（诊断）
-  if coveredByReportOrSession(start, b): return OK
-  if b <= start and no uncovered: return OK       # 真实 0ms
-  session = openOffline(start)                    # BE-009 原函数
+  C = state.cursorMs
+  if state.offline != null:
+      r = reuseOrClassify(offline, a, C)
+      if r == REUSE:                          return OK      # no allowance, no report
+      return AHEAD_UNEXPLAINED_BRANCH('offline-not-cover')
+  if a == undefined:
+      if not wallGateOk(notification.sampledWall): return CLOCK_ERROR
+      start = max(C, notification.sampledWall)             # BE-009 恢复语义下界
+      diag HIDE_SAMPLE_UNPROVEN
+  else if a > C:
+      advance = ONLINE runAdvance(a)                       # 只结算 [C,a)
+      if not advance.ok:                      return advance
+      start = state.cursorMs                               # == a
+  else:
+      start = C
+      cls = classifyAhead(C, a)
+      if cls == UNEXPLAINED:                  return AHEAD_UNEXPLAINED_BRANCH('cursor-ahead')
+  if platformVisible == true:
+      # SHOW 已执行；当前 HIDE 不应再拥有未来后台
+      if a != undefined and a >= C and reportCovers(a, C): return OK   # 0ms / 已结清
+      return AHEAD_UNEXPLAINED_BRANCH('visible-without-owner')
+  session = openOffline(start)                             # BE-009 原函数
   commit(session) or FROZEN
   runState = BACKGROUND
 ```
@@ -152,9 +215,21 @@ hideTask(notification):
 ```
 showTask(notification):
   if state.offline == null and pendingClaim and not covered:
-      ensureOwnershipAsAbove()                    # 不依赖队列历史
-  restoreForeground(...)                          # BE-009 结算
+      # 防御：HIDE 任务未建档/异常；用同一 ensureOwnership 逻辑（含 AHEAD_UNEXPLAINED 分支）
+      ensureOwnershipAsAbove()
+  restoreForeground(...)                                  # BE-009 结算（使用 SHOW 采样 b）
 ```
+
+**`AHEAD_UNEXPLAINED` 语义**：`[a,C]` 无法由已提交报告/离线事务或 `δ/e0` 解释，属于冻结规则无法归因的状态。设计选择**失败关闭**：不写新会话、不宣称覆盖、不改历史；通过既有 `SAVE_UNCERTAIN` 冻结进入 `recoverSave`。R5-B 必须同时上报诊断；若恢复仍无法解释，报告设计冲突，不得静默放行。
+
+### 5.6 HIDE/SHOW 四个采样时刻
+
+| 时刻 | 取值 | 用途 | 禁止 |
+|---|---|---|---|
+| HIDE 通知采样 `a` | `onHide` 同步映射 | ONLINE 推进上限、区间起点、责任判定 | 不得用出队时刻替代 |
+| HIDE 出队采样 `(m_x,w_x)` | `hideTask` 执行时 | `openOffline` 参数合法性、诊断 | 不得作为 ONLINE 目标或 HIDE 时刻 |
+| SHOW 通知采样 `b` | `onShow` 同步映射 | SHOW 结算目标/覆盖审计 | 不得用于 `hideTask` 跳过 |
+| SHOW 出队采样 | `showTask` 执行时 | 恢复参数/诊断 | 不得回写 `b` |
 
 **版本规则**：`showTask` 使用 `notification.version` 只做"我是否仍是最新 SHOW"的仲裁（防止陈旧 SHOW 覆盖新 HIDE）；**不得**用 `notification.version !== currentVersion` 跳过 `hideTask` 的建档职责。
 

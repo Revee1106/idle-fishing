@@ -137,3 +137,20 @@
 | `ACC-CROSSDAY-01..02` | 跨业务日 + GOLD 报告领取边界 | `quotaDay` 使用业务 `C`；GOLD 资格用 `report.claimExpiresAt` 与 `C`（D-11）；广告窗口用 `L`；三者口径分别断言，不混用 |
 | `ACC-SDK-01` | SDK 延迟启动 / 异步 `persistAdShowing` | `createdAt` 固定在请求创建采样；SDK 延迟与异步提交耗时只消耗窗口，不重开/不顺延 |
 | `ACC-AD-PHYS-01..02` | `COMPLETED` 与 `REWARDED` 分别故障 | 两者为两次独立物理提交；同一任务连续完成；任一失败由 `recoverSave` 按 `COMPLETED` 前态重放，奖励仅 1 次 |
+
+---
+
+## 7. F07 定点验收
+
+| 用例 ID | 场景 | 必验断言 |
+|---|---|---|
+| `ACC-F07-RECOVERY-01` | 任务书反例：`createdAt=1000, expiresAt=61000, C=65000, adClockNow=2000` | 恢复期**不得** `AD_EXPIRED`；保留 `SHOWING`；PF 重建后仅 `adClockNow>61000` 才过期；`C` 不参与 |
+| `ACC-F07-RECOVERY-02` | 同上但 `adClockNow` 不可用（mono 重置且无 `away`） | SHOW 收尾单次 `AD_ABANDONED`（非 `AD_EXPIRED`），不无限保留；不发奖、无 `completedAt` |
+| `ACC-F07-RECOVERY-03` | 已登记可信/不可信回调 + 恢复窗口 | 先处理固定 `mapping`（D-15），跨恢复不改判；不重复仲裁 |
+| `ACC-F07-RECOVERY-04` | 真实后台使 `adClockNow>expiresAt` | 正常 `AD_EXPIRED`（严格 `>`，含端点合法） |
+| `ACC-F07-OWN-01..03` | `offline.startedAt<a`、`=a`、`>a`（可解释/不可解释） | 仅 `<=a` 或可解释时复用；不可解释 → `AHEAD_UNEXPLAINED`；不得仅凭 `offline!=null` 返回 |
+| `ACC-F07-AHEAD-01` | `C>a` 且无报告、无 `δ/e0` | 不建档、不改 `C`、不改报告；冻结 `SAVE_UNCERTAIN` → `recoverSave`；诊断上报；不静默放行 |
+| `ACC-F07-SAMPLE-01` | HIDE/SHOW 通知采样与出队采样 | ONLINE 推进上限 = HIDE 通知 `a`；出队时刻不得作为目标；`hideTask` 不依赖未来 `b` |
+| `ACC-F07-GATE-01..02` | BE-009 `H-w>tol` 与广告 `\|Δm-Δw\|>tol` 分别注入 | 前者 `CLOCK_ERROR`、阻断业务（原样）；后者仅广告 `UNPROVEN`，普通业务推进成功 |
+| `ACC-F07-WATCHDOG-01` | 基座失效/单调重置 + 看门狗 | 撤销看门狗，不用 `C` 兜底；终态仅由 SHOW 收尾或回调产生；不重复 |
+| `ACC-F07-UNPROVEN-01` | 全目录 UNPROVEN 规则 | `BEGIN_AD` 成功、`SHOWING`、`AD_TIME_UNVERIFIED`、无 `completedAt`/配额/奖励/流水；原 `r4-time-evidence:358-381` 不变 |

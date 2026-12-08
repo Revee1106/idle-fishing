@@ -1,6 +1,6 @@
 # BE-010-R5-B · 待审批内部设计基线（唯一入口）
 
-- **状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（**待冻结裁决，未授权实施**）
+- **状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（**待冻结裁决，未授权实施**）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`
 - **上位依据**：`reports/backend/BE-010/FINAL_DESIGN_SPEC.md`（D-01..D-19、§2、§3、§6）与 BE-009 冻结三槽/离线规则。本文件**不得**与之冲突；冲突时以上位文件为准并报告。
 - **专项引用**：
@@ -39,10 +39,12 @@ LogicalTimeCoordinator {
 ```
 L(m) = L0 + (m - m0)
 L(m) - w = e0 + (m - m0) - (w - w0)
-PF 可采纳: m≥m0, 安全整数, H-w≤tol, |Δm-Δw|≤tol
+BE-009 业务时钟门禁: m,w 安全整数 且 H - w ≤ tol        -> 违反: CLOCK_ERROR（原样，阻断业务）
+广告证据门禁:      PF-2 且 |Δm - Δw| ≤ tol              -> 违反: 仅广告降级 UNPROVEN
 δ = C - L(m) ≤ 2·tol - e0        （关系，不是固定上界）
 ```
 
+- **两类门禁严格分离（F07-04）**：`H-w>tol` 属于 BE-009，继续 `CLOCK_ERROR`；`|Δm-Δw|>tol` 只表示广告时间证据不可信，关闭广告基座、固定已登记回调、后续广告走 R4 UNPROVEN；普通业务推进不因广告门禁失败被额外阻断。`clockToleranceMs` 不扩大。
 - `2·tol` 仅是 `e0=0` 特例；**不**据此设合法性阈值，**不**改为 `3·tol`，**不**扩大 `clockToleranceMs`。
 - `project` 不重绑 `wall`：`e0_new = e0_prev + [(m-m0)-(w-w0)]`，`|Δe0|≤tol`；多步可累计。正式存档每次 `SHOW` 由 `adBasis`（`|e0|≤tol`）或精确 `C==w`（`e0=0`）重锚，不跨世代累计。
 - 业务与广告职责分离：广告 `PF-1` 失败只降级**广告证据**；BE-009 允许的普通在线推进不因广告墙钟交叉校验失败而被额外阻断。
@@ -110,9 +112,9 @@ PF 可采纳: m≥m0, 安全整数, H-w≤tol, |Δm-Δw|≤tol
 | 6 | `registerAdResult`（L975） | 广告 | 立即固定 `mapping`（`adTime.map`） | 固定 `UNVERIFIED` | 后台经 `away`；失败固定 |
 | 7 | `mapReceipt`（L996） | 广告 | `L(m_r)`；唯一世代/墙钟校验 | `UNVERIFIED` | 同左 |
 | 8 | `advanceConfirmedTo`（L1018） | 业务 | 仅前台且无 `offline`；`C←max(C,mapping.logical)` | 不执行（无合法映射） | 后台/恢复不调用 |
-| 9 | 正常超时仲裁（L1170） | 广告 | `L(m) > expiresAt` | `C > expiresAt` | `offline`/`!foreground` 时跳过 |
-| 10 | `armAdWatchdog`（L960） | 广告 | `total=expiresAt-createdAt`；`elapsed=m-m_b` | `elapsed=m-createdMono` | — |
-| 11 | 看门狗兜底（L1069） | 广告 | 到达则 `AD_ABANDONED`；冻结/非 READY 不写 | 同左 | — |
+| 9 | 正常超时仲裁（L1170） | 广告 | `adClockNow > expiresAt`（PF 时 `L(m)`） | `C > expiresAt`（R4） | `offline`/`!foreground` 不仲裁；恢复期用 §6.4 的 `adClockNow`，**禁止**用超前 `C` |
+| 10 | `armAdWatchdog`（L960） | 广告 | `total=expiresAt-createdAt`；`elapsed=m-m_b`；基座失效/单调重置时撤销，不用 `C` 兜底 | `elapsed=m-createdMono`（R4） | — |
+| 11 | 看门狗兜底（L1069） | 广告 | 到达则 `AD_ABANDONED`；基座失效/冻结/非 READY 不写 | 同左（R4） | — |
 | 12 | `completedAt`（L1135） | 广告 | `=mapping.logical=L(m_r)` | 不存在 | 已落盘不可改 |
 | 13 | `rewardAt`（`ad-reward.ts:45`） | 业务 | `=COMPLETED 前态 C`（先 `advanceConfirmedTo`） | 不适用 | 恢复重放同值 |
 | 14 | `quotaDay`（L910） | 业务 | `=state.ads.quotaDay`（`businessDay(C)`） | 同左 | 同左 |
@@ -121,10 +123,10 @@ PF 可采纳: m≥m0, 安全整数, H-w≤tol, |Δm-Δw|≤tol
 ### 6.1 超时仲裁不提前终止合法广告的证明
 
 - PF 下 `expiresAt = L(m_b)+timeout`，仲裁用 `L(m)`，二者同线，`L(m) > expiresAt ⇔ m-m_b > timeout`，与真实经过一致；`C` 的超前不参与。
-- UNPROVEN 下不存在"合法广告"（无映射），`C > expiresAt` 只决定无证据请求的超时终态。
+- UNPROVEN 下 `bornCursor` 广告不存在可信映射，`C > expiresAt` 只决定无证据请求的超时终态；PF 期创建的广告证据链按 §6.4 处理，不复用此条。
 - `offline`/`!foreground` 时仲裁不执行，避免后台误杀；恢复时 `concludeAdsOnRecovery` 按登记映射/`away` 处理。
-- 看门狗只兜底平台未决，延迟 `timeout+5000ms`，与 D-17 一致。
-- **恢复窗口**：`restoreForeground` 内 PF 尚未重建时，live `SHOWING` 无回调按 `C` 处理（R4 语义）；此时没有可信完成证据，不存在"合法广告被提前发奖/终止"；恢复完成后下一次 tick 以 `L` 正确仲裁。已登记回调始终按登记时固定 `mapping`。
+- 看门狗只兜底平台未决，延迟 `timeout+5000ms`，与 D-17 一致。**基座失效（单调重置/广告证据门禁失败）时撤销看门狗，不得用 `C` 兜底**；由 §6.4 的 SHOW 收尾分支给出确定性终态。
+- **恢复窗口（F07-03）**：`restoreForeground` 内 PF 尚未重建时，**不得**用 `C > expiresAt` 判定 PF 期创建的广告。必须用 §6.4 的 `adClockNow`（请求自身锚点/`away`/`suspended` 证据链）；证据链可用且未过期 → 保留 `SHOWING` 并延后到 PF 重建；证据链不可用 → `EVIDENCE_LOST`，在本次 SHOW 收尾以 `AD_ABANDONED` 终结（不是 `AD_EXPIRED`），不无限保留。已登记回调始终先按固定 `mapping` 处理（D-15）。
 
 ### 6.2 跨业务日与 GOLD
 
@@ -138,8 +140,80 @@ PF 可采纳: m≥m0, 安全整数, H-w≤tol, |Δm-Δw|≤tol
 
 ---
 
-## 7. 后台区间责任算法（F04 摘要）
+### 6.4 恢复期与 AHEAD_GAP 的广告仲裁（F07-03）
 
+#### 6.4.1 请求来源标记（内部，不持久化、不改公开契约）
+
+- `bornProven`：创建时处于 PF（广告三元组在 `L` 上）。
+- `bornCursor`：创建时处于 UNPROVEN（R4 契约，`createdAt=C`）。
+- 标记保存在内存 `adSession`；进程重启后丢失 → 按 R4 冷启动路径（无 session 时 `AD_ABANDONED`）。
+- **不修改** `AdRequest`/`AdPlaybackResult`/存档结构。
+
+#### 6.4.2 `adClockNow(request)`：只用广告自身证据链
+
+```
+adClockNow(req):
+  1. 当前 mode == PROVEN_FOREGROUND            -> L(m)
+  2. req 的 anchor 世代覆盖 m 且墙钟校验通过    -> anchorLogical + (m - anchorMono)
+  3. away 存在且墙钟/ highWater 合法            -> away.startedAt + (w - away.startWall)
+  4. suspended 的 project(m, w) 成功            -> projectedLogical
+  5. 否则                                       -> undefined（EVIDENCE_LOST）
+```
+
+**禁止**用业务 `C` 作为 `adClockNow`。`C` 只在 `bornCursor`（R4 UNPROVEN 契约）中使用。
+
+> 实现要求（内部，不持久化）：`launchAdPlayback` 时记录 `bornProven` 与该请求的 anchor 世代/基座快照 `(L_b,m_b,generation)`，以便仲裁时定位"请求自身证据链"；不得写入存档或公开类型。若快照缺失（进程重启），按冷启动 R4 处理。
+
+#### 6.4.3 仲裁状态表
+
+| 状态 | 已登记回调 | 无回调，`bornProven` | 无回调，`bornCursor` |
+|---|---|---|---|
+| **PF** | 先按固定 `mapping` 处理（D-15），永不改判 | `adClockNow` 定义：`>expiresAt` → `AD_EXPIRED`；否则保留；`undefined` → `EVIDENCE_LOST` | 不适用（PF 下新建即 `bornProven`） |
+| **BACKGROUND_AWAY** | 登记后延后到 SHOW/`conclude`；不重复仲裁 | 不做正常超时；看门狗仅在单调连续时按 R4 兜底；基座失效则撤销 | 同 R4 看门狗 |
+| **恢复中，PF 未重建**（`conclude`） | 先处理回调 | `adClockNow` 同上；`undefined` → `EVIDENCE_LOST`，在本次 SHOW 收尾统一 `AD_ABANDONED` | `C > expiresAt` → `AD_EXPIRED`（R4） |
+| **UNPROVEN**（PF 期广告后基座失效） | 先按登记时固定的 `mapping` 处理（可信则完成，不可信则 `FAILED`），不改判 | 无回调 → `EVIDENCE_LOST` → SHOW 收尾 `AD_ABANDONED` | `C > expiresAt`（R4） |
+| **冷启动**（无内存 session） | 无内存回调 | **`AD_ABANDONED`**（R4，不用 `C` 过期） | 同左 |
+
+#### 6.4.4 反例验证（任务书给定）
+
+```
+createdAt=1000, timeout=60000, expiresAt=61000
+C=65000, L(m)=2000
+```
+
+| 路径 | 结果 |
+|---|---|
+| 旧设计：恢复期 `C > expiresAt` | `65000>61000` → 误判 `AD_EXPIRED`（**错误**：广告仅经过 1000ms） |
+| 新设计：`adClockNow=2000` | `2000>61000` 为假 → **保留 `SHOWING`**；PF 重建后仅当 `L>61000` 才过期 |
+| `adClockNow` 不可用 | `EVIDENCE_LOST` → 本次 SHOW 收尾 `AD_ABANDONED`（证据不可恢复，非"过期"），不无限保留 |
+| 真实后台已使广告钟到达 65000 | `65000>61000` → `AD_EXPIRED`（正确） |
+
+#### 6.4.5 可执行级伪代码
+
+```
+arbitrate(req, ctx):                    // tick 或 conclude；foreground && READY && offline==null
+  if req.terminal: return
+  if pendingReceipt(req): processReceipt(req); return       // D-15：有效结果优先
+  if req.bornCursor:                                        // R4 UNPROVEN 契约
+      if ctx.C > req.expiresAt: terminate(AD_EXPIRED); return
+      return
+  now = adClockNow(req, ctx)
+  if now === undefined: markEvidenceLost(req); return        // 不在此时用 C 过期
+  if now > req.expiresAt: terminate(AD_EXPIRED)              // 严格 >，含端点
+  // else keep SHOWING；等 PF 重建后的下一次仲裁
+
+onShowRestoreEnd(req):
+  if req.terminal or pendingReceipt(req): return             // 回调优先
+  if markEvidenceLost(req): terminate(AD_ABANDONED)          // 单次、确定性收尾
+```
+
+- `AD_ABANDONED` 只在"证据不可恢复且无已登记回调"时使用；**不是** `AD_EXPIRED`，不改变 `expiresAt` 语义。
+- 已登记回调（可信或不可信）一律先处理，跨恢复不改判（INV-T08）。
+- 仲裁点唯一：前台 `tick`、`concludeAdsOnRecovery`、看门狗；终态守卫防重复；`offline`/`!foreground` 不做正常超时。
+- 看门狗：`bornProven` 且单调连续时按 `total+5000ms` 兜底；基座失效时撤销（不用 `C`）；`bornCursor` 维持 R4。
+- `COMPLETED`、`REWARDED` 仍是两次独立物理提交，同一 FIFO 任务连续完成；失败走冻结恢复。
+
+## 7. 后台区间责任算法（F04 摘要）
 权威细节见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md) §2–§5。
 
 - 责任证据：物理 `offline` / 已提交报告覆盖 / 活跃 `PENDING` / `FROZEN_RECOVERY_REQUIRED`；**版本号与队列历史不是证据**。
@@ -220,3 +294,6 @@ PF 可采纳: m≥m0, 安全整数, H-w≤tol, |Δm-Δw|≤tol
 | A2 `PROPOSED` §3.3 / `UNPROVEN` | `δ>2·tol` 或 `UNPROVEN` 直接拒绝/降级 | 按 PF 可采纳性；UNPROVEN 保留 R4 广告契约 |
 | A2 `BACKGROUND` §5 | `hideTask` 用出队 `sampleClock()` 作推进目标 | 通知固定 `a` 为上限 |
 | A2 `DESIGN_REVIEW_RESPONSE` §5 | "物理原子事务" | 两次独立提交、同一 FIFO 任务连续完成 |
+| A2 `R5_B` §6.1 (F07 前) | 恢复期无回调 live `SHOWING` 按 `C` 判定 | `adClockNow` 证据链；`C` 仅 `bornCursor`（§6.4） |
+| A2 `BACKGROUND` §5.5 (F07 前) | `if (offline != null) return OK` | `reuseOrClassify`（`startedAt<=a` 或报告/`δ` 可解释） |
+| A2 `BACKGROUND` §5 (F07 前) | `hideTask` 用未来 `b`/出队采样判定跳过 | 不依赖 `b`；通知 `a` 为 ONLINE 上限；`b` 仅 SHOW 结算 |

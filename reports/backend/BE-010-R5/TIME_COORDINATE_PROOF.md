@@ -24,13 +24,26 @@
 
 ## 2. PROVEN_FOREGROUND 的持续不变量（非仅 resume 时刻）
 
-**PF-1（样本可采纳）**：`m, w` 为非负安全整数；`H - w ≤ tol`（BE-009 原校验，不放宽）；`|(m - m0) - (w - w0)| ≤ tol`。
+**PF-1a（BE-009 业务时钟门禁，原样保留）**：`m, w` 必须为非负安全整数；`H - w ≤ tol`（`save-validation.ts:111` 与运行期 `sampleClock`）。违反时按 BE-009 原语义 `CLOCK_ERROR`：阻止该次业务提交/恢复，**不得**因本设计绕过、弱化或改写 high-water 保护。
 
-**PF-2（单调有效）**：`m ≥ m0`；出现 `m < m0` 时 PF 立即失效（不是"容忍"，而是降级，见 §5）。
+**PF-1b（广告时间证据门禁，新增且仅作用于广告证据）**：`|(m - m0) - (w - w0)| ≤ tol`。违反时**只**关闭当前广告基座（封口 `active`/世代）、清 `suspended`、广告证据降级为 `UNPROVEN`；已登记回调保留固定结果；后续广告按 R4 `UNPROVEN` 契约；**普通业务推进不因 PF-1b 失败而额外阻断**。
+
+**PF-2（广告世代单调有效）**：`m ≥ m0`；出现 `m < m0` 时广告基座失效（降级 `UNPROVEN`）；业务侧仍按 BE-009 的单调重置规则处理（两者结论可能不同，职责分离）。
+
+**PF-3（两类门禁的分离，F07-04）**：
+
+| 门禁 | 条件 | 失败后果 | 是否阻断业务 |
+|---|---|---|---|
+| **BE-009 业务时钟门禁** | `H - w > tol`（或样本非法） | `CLOCK_ERROR`；按 BE-009 阻止该次业务提交/恢复、设 `clockFrozen` 等既有处理 | **是**（原样，不得弱化） |
+| **广告时间证据门禁**（新增） | `\|(m-m0)-(w-w0)\| > tol`（或 `m < m0` 使广告世代失效） | 只关闭广告基座/降级 `UNPROVEN`；已登记回调固定；后续广告走 R4 UNPROVEN | **否**（普通在线推进不受影响） |
+
+- 两个条件可同时成立或只成立其一；实现必须先走 BE-009 门禁，再走广告证据门禁。
+- `clockToleranceMs` 不扩大；BE-009 的 high-water 保护、三槽协议、离线结算零修改。
+- 广告门禁失败**不得**被实现为新的 `CLOCK_ERROR`，也不得复用 `clockFrozen` 阻断业务。
 
 **PF-3（游标不倒退）**：任何提交满足 `C_after ≥ C_before`（`save-validation.ts:511`）。
 
-**PF-4（游标超前与初始偏差 e0）**：定义 `e0 = L0 - w0`。由 PF-1：
+**PF-4（游标超前与初始偏差 e0）**：定义 `e0 = L0 - w0`。由 PF-1b：
 
 ```
 L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
@@ -45,9 +58,9 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 **结论（A2 修订）**：
 
 1. `2·tol` **不是**可无条件成立的全局上界；它是 `e0 = 0` 时的特例。R4 的 `adBasis` 允许 `|L0 - w0| ≤ tol`，因此 `e0 ≠ 0`。
-2. 一次合法 `project` 产生 `e0_new = e0_prev + [(m - m0) - (w - w0)]`，故 `|e0_new - e0_prev| ≤ tol`；**连续多次合法投影可以累计偏差**，不存在仅凭 PF-1 推出的固定全局上界。
+2. 一次合法 `project` 产生 `e0_new = e0_prev + [(m - m0) - (w - w0)]`，故 `|e0_new - e0_prev| ≤ tol`；**连续多次合法投影可以累计偏差**，不存在仅凭 PF-1b 推出的固定全局上界。
 3. 设计不依赖 `δ` 的固定上界来保证广告正确性。广告正确性只要求：**创建、过期、接收映射、超时仲裁全部使用同一条 `L`**（见 `R5_B_DESIGN_BASELINE.md` 时间消费者矩阵）。`δ` 作为可追踪量记录，用于诊断与验收，不用于夹取或重开窗口。
-4. 正式存档每次 `SHOW` 都由 `adBasis`（`|e0| ≤ tol`）或精确 `C == w`（`e0 = 0`）重新建立基座，因此 `e0` **不跨正式恢复世代累计**。自定义端口在 `project` 路径上可累计；若累计导致 PF-1 无法成立（墙钟/单调差超容差），广告证据降级为 `UNPROVEN`，而不是继续使用不可证明的 `e0`。
+4. 正式存档每次 `SHOW` 都由 `adBasis`（`|e0| ≤ tol`）或精确 `C == w`（`e0 = 0`）重新建立基座，因此 `e0` **不跨正式恢复世代累计**。自定义端口在 `project` 路径上可累计；若累计导致 PF-1b 无法成立（墙钟/单调差超容差），广告证据降级为 `UNPROVEN`，而不是继续使用不可证明的 `e0`。
 5. 若 `δ > 0`，业务 `C` 超前广告直线 `L`；这是 AHEAD_GAP，不是错误（详见 §3.1）。若 `δ > 0` 大到 `expiresAt ≤ C`，广告仍在 `L` 上获得完整 `requestTimeoutMs`，因为所有广告消费者都使用 `L`；业务日/配额仍按业务 `C` 口径（§7）。
 
 **PF-5（广告三元组同线）**：任何被创建并被接受回调的广告，`createdAt = L(m_b)`、`expiresAt = createdAt + requestTimeoutMs`、`completedAt = L(m_r)`，且满足 `createdAt ≤ C`（`save-validation.ts:159`）。三者由同一条 `L` 决定，`completedAt - createdAt = m_r - m_b` 严格成立。
@@ -71,17 +84,17 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 > 这里 `projectedLogical = L(m)`。这是 A1 方案中 `target ≠ mappedLogical` 的真实分支。
 
-1. **先判定 PF 是否可采纳**（PF-1/PF-2）。不可采纳 → `UNPROVEN_CURSOR_ONLY`（仅广告证据降级，见 §5），业务推进不受广告墙钟交叉校验影响。
+1. **先判定 PF 是否可采纳**（PF-1b/PF-2）。不可采纳 → `UNPROVEN_CURSOR_ONLY`（仅广告证据降级，见 §5），业务推进不受广告墙钟交叉校验影响。
 2. PF 可采纳时，计算并记录 `δ = C - L(m)`（`δ` 可为负，表示业务游标落后）。
    - `δ ≤ 0`（常规落后）：业务 `T(m)=L(m)`；提交后 `C=L(m)`，`createdAt=L(m_b)=C`。
    - `δ > 0`（AHEAD_GAP）：业务 `T(m)=C`；广告仍取 `L(m)`。**不要求 `δ` 落在固定上界内**；只要求：
-     (A1) PF-1/PF-2 可采纳；
+     (A1) PF-1b/PF-2 可采纳；
      (A2) `δ` 由已提交事务解释（`WORLD_ONLY` 终点、已登记回调映射、同身份收养、合法投影）；
      (A3) 全部广告消费者使用 `L`（`R5_B_DESIGN_BASELINE.md` §6）；
      (A4) `createdAt = L(m_b) ≤ C`（创建前 `dispatch` 已 `runAdvance(max(L,C))`，成立）。
-3. **基座投影不重绑 wall**：`resume`/`project` 只按 `(logical, mono, wall_sample)` 建立新世代；`wall` 始终是建立时的真实采样，不会写成 `logical`，因此 `e0` 的变化可被测量：`e0_new = e0_prev + [(m-m0)-(w-w0)]`，单步 `|Δe0| ≤ tol`，多步可累计。正式恢复每次重锚，不跨世代累计；自定义端口累计到 PF-1 失败即降级。
+3. **基座投影不重绑 wall**：`resume`/`project` 只按 `(logical, mono, wall_sample)` 建立新世代；`wall` 始终是建立时的真实采样，不会写成 `logical`，因此 `e0` 的变化可被测量：`e0_new = e0_prev + [(m-m0)-(w-w0)]`，单步 `|Δe0| ≤ tol`，多步可累计。正式恢复每次重锚，不跨世代累计；自定义端口累计到 PF-1b 失败即降级。
 4. **偏移解释**：`δ` 必须能由已提交事务解释；无法解释的超前（如无报告/回调对应的 `C>a`）按 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §5.2 记录 `AHEAD_UNEXPLAINED` 并走恢复，不得回滚 `C` 或重写历史报告。
-5. **降级条件**（只影响广告证据）：`m < m0`；`m/w` 非法；PF-1 墙钟/单调差不成立；`L` 或 `expiresAt` 越安全整数；配置缺失。**不因** `δ` 数值大而降级，也不因广告墙钟校验失败阻断业务在线推进。
+5. **降级条件**（只影响广告证据）：`m < m0`；`m/w` 非法；PF-1b 墙钟/单调差不成立；`L` 或 `expiresAt` 越安全整数；配置缺失。**不因** `δ` 数值大而降级，也不因广告墙钟校验失败阻断业务在线推进。
 
 **新广告行为结论**：`projectedLogical < C` 时，广告不是"必须拒绝"，也不是"把 `createdAt` 拉到 `C`"；合法行为是**广告继续在已验证直线 `L` 上运行**，与业务游标保留可解释的 `δ`。PF 失效时**广告创建仍按 R4 成功**（`createdAt=C`），只是回调固定 `AD_TIME_UNVERIFIED`（§5），并按 §5 的证明事件恢复广告证据。
 
@@ -99,9 +112,9 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 ### INV-T01（三元组同坐标）
 
-- **前提**：广告在 `PF` 且 PF-1/PF-2 成立时创建。
+- **前提**：广告在 `PF` 且 PF-1b/PF-2 成立时创建。
 - **证明**：`createdAt=L(m_b)`、`completedAt=L(m_r)`、`expiresAt=createdAt+timeout` 均由唯一 `L` 定义；`completedAt-createdAt = m_r-m_b`，无夹取、无重开。
-- **非前提**：PF 不成立时不得创建广告；已登记但不可信的回调固定为 `AD_TIME_UNVERIFIED`，不产生 `completedAt`，故不存在"违反 T01 的三元组"。
+- **非前提**：PF 不成立时广告仍按 R4 创建（`createdAt=C`），但回调固定 `AD_TIME_UNVERIFIED`、不产生 `completedAt`，因此不存在"违反 T01 的三元组"；不得据此拒绝 `BEGIN_AD`。
 - **结论**：`CONDITIONAL_PROVEN`（条件明确、可验收）。
 
 ### INV-T02（异步时间差不被永久丢弃）

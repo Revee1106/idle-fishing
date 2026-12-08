@@ -144,7 +144,7 @@
 | 进程重启 | 由持久化推导：`offline` → `OWNED`；否则 `wall>cursor` 时由 `initialize`（正式端口）合成 | 物理槽 | 自定义端口：保持 `OFFLINE_SETTLING` 门禁（既有行为），不新增结算 |
 | `recoverSave` | `OWNED` 或 `FROZEN` | 三槽扫描 | 事务前态恢复；`adoptLoaded` 不重置同身份基座 |
 
-**防重复**：`sessionId` 由 `epoch:offline:nextObjectSeq` 决定；失败提交不推进 `state`；恢复按物理最新槽裁决，已存在 `offline` 即复用；不因写失败重复分配身份或重复创建会话。
+**防重复**：`sessionId` 由 `epoch:offline:nextObjectSeq` 决定；失败提交不推进 `state`；恢复按物理最新槽裁决，已存在 `offline` 且 `startedAt<=a`（或报告/`δ` 可解释）才复用；不因写失败重复分配身份或重复创建会话。
 
 ---
 

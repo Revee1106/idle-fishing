@@ -17,7 +17,7 @@
 | **INV-T06** | 每段真实后台区间有结算责任 | 责任证据 = 物理 `offline` / 已提交报告覆盖 / 活跃 `PENDING` / `FROZEN_RECOVERY_REQUIRED`；队列历史不是证据 | 所有权矩阵 §2–§5；0ms 仅 `b<=a && C>=a` 且无未覆盖 | 孤立 `BACKGROUND+offline=null` | `ACC-LIFE-04..10` | `CONDITIONAL_PROVEN` |
 | **INV-T07** | 恢复后命令与新广告可继续 | 合法证明事件重建 PF；新广告在 PF 用 `L`，UNPROVEN 仍按 R4 可进入 SHOWING（回调不可信） | `IND-C1` 实测；`r4-time-evidence:358-381` 冻结契约 | 永久拒绝/恢复后仍残留 BACKGROUND | `ACC-UNPROVEN-*`、全部场景收尾 | `CONDITIONAL_PROVEN` |
 | **INV-T08** | 已登记可信/不可信判定不可变 | `registerAdResult` 同步固定 `mapping`；`completedAt` 物理锁死 | `IND-C2`/`IND-D1` PASS；`save-validation.ts:693` | 恢复后重算/重解释 | `ACC-AD-*` | `PROVEN` |
-| **INV-T09** | 异常时间不靠夹取/重开/未证明基座掩盖 | 无 clamp；不重开 `expiresAt`；PF 不成立即广告证据降级；UNPROVEN 不再生成可信 `completedAt` | 数学路径无容差放大；`e0` 显式而非假定 0 | 为消除红测改窗口/游标 | `ACC-TIME-05..07`、`ACC-E0-*` | `CONDITIONAL_PROVEN` |
+| **INV-T09** | 异常时间不靠夹取/重开/未证明基座掩盖 | 无 clamp；不重开 `expiresAt`；PF-1b 失败只降级广告证据；UNPROVEN 不再生成可信 `completedAt`；BE-009 的 `H-w>tol` 仍原样 `CLOCK_ERROR` | 数学路径无容差放大；`e0` 显式而非假定 0；两类门禁分离 | 为消除红测改窗口/游标；借广告门禁弱化 BE-009 | `ACC-TIME-05..07`、`ACC-E0-*`、`ACC-F07-GATE-*` | `CONDITIONAL_PROVEN` |
 | **INV-T10** | BE-009 物理存档与离线冻结规则不变 | 只改 `ad-time.ts`/`application.ts` 与测试；三槽、`offline`、迁移校验零修改 | BE-009 246 项结构不变 | 写新协议/放宽校验 | `verify:be009` 246/246 | `PROVEN` |
 | **INV-T11** | 持续时间坐标一致 | 业务 `T=max(L,C)`、广告严格 `L`；`e0`/`δ` 记录；消费者统一矩阵 | `TIME_COORDINATE_PROOF.md`；`R5_B_DESIGN_BASELINE.md` §6 | 超时用 `C` 误杀 AHEAD_GAP 广告 | `ACC-ADV-01..03`、`ACC-EXP-01..03` | `IMPLEMENTATION_PENDING` |
 | **INV-T12** | 责任证据层级 | 见 T06；通知采样 `a` 与出队采样分离；C<a/=a/>a 分别处理 | 所有权矩阵 §5.1–§5.5 | 把 65s 后台误算前台 | `ACC-INTERVAL-*`、`ACC-CELL-*` | `IMPLEMENTATION_PENDING` |
@@ -32,3 +32,11 @@
 4. **`2·tol`**：只是 `e0=0` 的特例关系，不是冻结参数；不机械改为 `3·tol`，也不扩大 `clockToleranceMs`。
 5. **UNPROVEN**：保留 R4 公开契约（`BEGIN_AD` 成功、`SHOWING`、`AD_TIME_UNVERIFIED`、无 `completedAt`、无配额消耗）。
 6. **COMPLETED/REWARDED**：两次独立物理提交，同一业务任务内连续完成；不是单一原子事务。
+
+## F07 补充口径（与基线 §2/§6.4 一致）
+
+1. **两类门禁分离**：`H-w>tol` 是 BE-009 业务门禁（`CLOCK_ERROR`，可阻断业务）；`|Δm-Δw|>tol`/`m<m0` 只降级广告证据（`UNPROVEN`），不阻断普通业务，不新增 `CLOCK_ERROR`。
+2. **恢复期广告仲裁**：PF 期创建的广告在 PF 未重建时用 `adClockNow`（请求锚点/`away`/`suspended`）判定；证据可用且 `≤expiresAt` → 保留；`>expiresAt` → `AD_EXPIRED`；证据不可用 → `EVIDENCE_LOST` → SHOW 收尾 `AD_ABANDONED`；**禁止**用超前 `C` 判定过期。`C` 只用于 `bornCursor`（R4 UNPROVEN 契约）。
+3. **`AHEAD_UNEXPLAINED`**：`C>a` 且无报告/`δ` 解释时，不建档、不改 `C`、不改报告；冻结 `SAVE_UNCERTAIN` 走 `recoverSave`，属失败关闭。
+4. **`offline` 复用**：必须验证 `offline.startedAt <= a`（或 `startedAt>a` 时有报告/`δ` 解释）；`offline != null` 本身不是覆盖证据。
+5. **UNPROVEN**：所有文档统一为"广告仍可创建、回调不可信、无 `completedAt`/配额/奖励"。正文若有冲突，以 `R5_B_DESIGN_BASELINE.md §5` 为准。

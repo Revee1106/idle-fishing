@@ -1,6 +1,6 @@
 # BE-010-R5-A2 · 待办清单与收口记录
 
-- **当前状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（设计收口完成，**非 FROZEN**）
+- **当前状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（设计返工待审，**非 FROZEN**）
 - **原 R5-A 证据门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED` → **已解除**
 - **固定候选基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（R4 源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
 

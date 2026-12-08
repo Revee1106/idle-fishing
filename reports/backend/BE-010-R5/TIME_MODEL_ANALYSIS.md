@@ -152,7 +152,7 @@
   - 最终报告提交（L1508）、广告收尾（L1510）、迁移提交（L1512）期间到达的 `HIDE` 无法触发 `break`，导致报告删除了 `offline` 后出现孤立 `BACKGROUND + offline===undefined`（`IND-B1`/`DP-B1`/`DP-B2`）。
 - **目标/正确语义**：
   - **绝不在通知期将 `hideTask` 降级为空操作**。
-  - 若 `HIDE` 到达并打断于 `commitCandidate(final)` **之前**：不生成报告，保留原 `offline` 会话；紧随其后的 `hideTask` 在 FIFO 出队时检查发现 `state.offline !== undefined`，**复用原会话**且不额外增加离线额度，仅维持 `BACKGROUND`（不破坏 BE-009 `LIFE-T01/T03`）。
+  - 若 `HIDE` 到达并打断于 `commitCandidate(final)` **之前**：不生成报告，保留原 `offline` 会话；紧随其后的 `hideTask` 在 FIFO 出队时须经 `reuseOrClassify`（`offline.startedAt <= a` 或报告/`δ` 可解释）才复用，否则 `AHEAD_UNEXPLAINED`；复用不增加额度，仅维持 `BACKGROUND`（不破坏 BE-009 `LIFE-T01/T03`）。
   - 若 `HIDE` 到达于 `commitCandidate(final)` **瞬间或之后**（包括报告落盘、`concludeAdsOnRecovery`、`MIGRATING`）：`final.offline` 已物理删除、`reports[id]` 已物理确认；`restoreForeground` 必须暂停后续 `concludeAdsOnRecovery` / `upgradeSaveConfiguration` / 切 `RUNNING`，并将协调器保持在合法可交接状态；紧随其后的 `hideTask` 出队执行时看到 `state.offline === undefined`，**立即以当前已推进逻辑基座打开并提交新的 `offline` 会话**，同时将 `away` 证据绑定到最新时间基准，确保新后台区间拥有明确结算责任！
   - 边界划分：`LIFE-T01/T03` 原会话复用属于 **BE-009 冻结语义**；报告提交后由后续 `hideTask` 承接新会话属于 **BE-010 R5 状态机设计**。
 

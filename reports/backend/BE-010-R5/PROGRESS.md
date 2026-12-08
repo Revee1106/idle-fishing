@@ -1,6 +1,6 @@
 # BE-010-R5-A · 阶段推进记录（HOME A1 + 公司 A2）
 
-- **当前阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（A2 设计收口，**非 FROZEN**）
+- **当前阶段状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（F07 定点返工待审，**非 FROZEN**）
 - **R5-A 整体证据门禁**：原 `BE-010_R5_A_EVIDENCE_BLOCKED` **已解除**（原探针复跑一致、`61/61` 哈希）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
 
@@ -54,3 +54,19 @@
 | R6 | F05：清除文档冲突 | `DONE` | `LIFECYCLE` §3/§4、`INVARIANT` 重写、`PROPOSED` §3.2/3.3、`ACCEPTANCE` |
 | R7 | F06：时间消费者统一矩阵 | `DONE` | `R5_B_DESIGN_BASELINE.md` §6 |
 | R8 | 生成唯一设计入口与复审报告 | `DONE` | `R5_B_DESIGN_BASELINE.md`、`A2_REVIEW_REWORK_REPORT.md` |
+
+---
+
+# R5-A2-F07 · 定点设计返工记录
+
+- **起点**：`3b006a39942c54fad2c9c9c6954625228fa15fc6`
+- **状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`
+
+| 步骤 | 内容 | 状态 | 产物 |
+|---|---|---|---|
+| F07-01 | 清除 UNPROVEN 禁令，统一 R4 公开契约 | `DONE` | `LIFECYCLE` §6.1、`TIME_COORDINATE_PROOF` §4 |
+| F07-02 | offline 复用 + AHEAD_UNEXPLAINED + 四采样点 + 12 场景 | `DONE` | `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX` §2/§3.1/§5 |
+| F07-03 | 恢复期 `adClockNow` 仲裁 + 反例 + 伪代码 | `DONE` | `R5_B_DESIGN_BASELINE` §6.4 |
+| F07-04 | BE-009 门禁与广告证据门禁分离 | `DONE` | `TIME_COORDINATE_PROOF` PF-1a/1b/PF-3 |
+| F07-C | 全目录一致性检查 | `DONE` | `F07_REWORK_REPORT.md` §全目录 |
+| F07-R | 复审报告、验收补充、清单刷新 | `DONE` | `F07_REWORK_REPORT.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN` §7、`EVIDENCE_MANIFEST` |

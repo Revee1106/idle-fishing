@@ -124,6 +124,8 @@ export type TimeCoordinateMode =
 
 - `R5-DESIGN-02` 的完整模式转换见 `LIFECYCLE_TRANSITION_DESIGN.md` §6。
 - `R5-DESIGN-04` 的广告物理事务阶段见 `DESIGN_REVIEW_RESPONSE.md` §5：**事务开始前可暂停；一旦开始（`advanceConfirmedTo`/`COMPLETED`），在同一 FIFO 任务内连续完成 `COMPLETED→REWARDED`（两次独立物理提交，不是单一原子事务）**；不接受 A1 的"延期 COMPLETED"路径。
+- `F07-03` 的恢复期仲裁见 `R5_B_DESIGN_BASELINE.md` §6.4：PF 期广告在 PF 未重建时只用 `adClockNow` 证据链，禁止用超前 `C` 判过期。
+- `F07-04` 的两类门禁见 `TIME_COORDINATE_PROOF.md` PF-1a/1b：BE-009 `CLOCK_ERROR` 原样保留；广告证据门禁失败只降级广告。
 
 ### 3.5 禁止清单核查（§8 必核）
 
