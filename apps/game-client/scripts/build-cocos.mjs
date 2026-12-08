@@ -20,8 +20,11 @@ const clientRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(clientRoot, '../..');
 const buildRoot = path.resolve(clientRoot, 'build');
 const target = process.argv[2] || 'web-mobile';
+const isDirectCli = Boolean(
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))
+);
 
-const CONFIG_MAP = {
+export const CONFIG_MAP = {
   'web-mobile': {
     configPath: path.join(clientRoot, 'build-configs', 'buildConfig_web-mobile.json'),
     outName: 'web-mobile',
@@ -48,7 +51,7 @@ const CONFIG_MAP = {
   },
 };
 
-if (!CONFIG_MAP[target]) {
+if (isDirectCli && !CONFIG_MAP[target]) {
   console.error(
     `Unsupported target "${target}". Expected: web-mobile | web-mobile-fe003-dev | web-mobile-fe002-dev | web-mobile-fe001-dev | web-mobile-s0 | wechatgame`
   );
@@ -97,7 +100,7 @@ const FORMAL_CORE_ASSETS = [
   'scripts/ui/panels',
 ];
 
-const TARGET_ASSET_ALLOWLISTS = {
+export const TARGET_ASSET_ALLOWLISTS = {
   'web-mobile': [...FORMAL_CORE_ASSETS],
   wechatgame: [
     ...FORMAL_CORE_ASSETS,
@@ -362,25 +365,6 @@ function stageIsolatedProject(targetName, stagingDir) {
   return { stagingDir, stagedAssetCount: stagedFiles.length };
 }
 
-const { configPath, outName } = CONFIG_MAP[target];
-if (!outName || /[\\/]|\.\./.test(outName)) {
-  console.error(`[FE-002 Build] FAIL: Unsafe build output name "${outName}" for target "${target}"`);
-  process.exit(2);
-}
-const outDir = path.resolve(buildRoot, outName);
-const outRel = path.relative(buildRoot, outDir);
-if (!outRel || outRel.startsWith('..') || path.isAbsolute(outRel)) {
-  console.error(`[FE-002 Build] FAIL: Output path escapes build root: ${outDir}`);
-  process.exit(2);
-}
-const stagingDir = path.join(clientRoot, '.build-staging', target);
-
-let stagedAssetCount = 0;
-let result;
-let elapsedMs = 0;
-let totalStats = { bytes: 0, files: 0 };
-let exists = false;
-
 function dirSize(dir) {
   if (!fs.existsSync(dir)) return { bytes: 0, files: 0 };
   let bytes = 0;
@@ -405,165 +389,246 @@ function buildExitError(message, exitCode) {
   return err;
 }
 
-// Invalidate ONLY this validated target's previous output BEFORE config, sync, toolchain, staging, or build checks
-// so any failure cannot leave stale artifacts acceptable to standalone verification scripts.
-fs.rmSync(outDir, { recursive: true, force: true });
-
-try {
-  if (!fs.existsSync(configPath)) {
-    throw buildExitError(`[FE-002 Build] FAIL: Missing Cocos build config: ${configPath}`, 2);
+async function runBuildCli() {
+  const { configPath, outName } = CONFIG_MAP[target];
+  if (!outName || /[\\/]|\.\./.test(outName)) {
+    console.error(`[FE-002 Build] FAIL: Unsafe build output name "${outName}" for target "${target}"`);
+    process.exit(2);
   }
-
-  // Ensure formal BE-009 dist/cocos runtime artifacts are cleanly rebuilt from frozen source before Cocos build
-  const syncScript = path.join(__dirname, 'sync-be009-runtime.mjs');
-  if (!fs.existsSync(syncScript)) {
-    throw buildExitError(`[FE-003 Build] FAIL: Missing BE-009 sync script: ${syncScript}`, 1);
+  const outDir = path.resolve(buildRoot, outName);
+  const outRel = path.relative(buildRoot, outDir);
+  if (!outRel || outRel.startsWith('..') || path.isAbsolute(outRel)) {
+    console.error(`[FE-002 Build] FAIL: Output path escapes build root: ${outDir}`);
+    process.exit(2);
   }
-  const syncRes = spawnSync(process.execPath, [syncScript, '--build'], { cwd: clientRoot, stdio: 'inherit' });
-  if (syncRes.status !== 0) {
-    throw buildExitError(
-      `[FE-003 Build] BE-009 runtime artifact sync failed with exit code ${syncRes.status}`,
-      syncRes.status || 1
-    );
-  }
+  const artifactRecordPath = path.join(buildRoot, `fe003-artifact-provenance-${target}.json`);
+  const stagingDir = path.join(clientRoot, '.build-staging', target);
 
-  const cocosExe =
-    process.env.COCOS_CREATOR_EXE !== undefined
-      ? process.env.COCOS_CREATOR_EXE
-      : 'C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe';
-  if (!cocosExe || !fs.existsSync(cocosExe)) {
-    throw buildExitError(`CocosCreator.exe not found at: ${cocosExe || '<empty>'}`, 3);
-  }
+  let stagedAssetCount = 0;
+  let result;
+  let elapsedMs = 0;
+  let totalStats = { bytes: 0, files: 0 };
+  let exists = false;
 
-  const staged = stageIsolatedProject(target, stagingDir);
-  stagedAssetCount = staged.stagedAssetCount;
-
-  const args = ['--project', stagingDir, '--build', `configPath=${configPath}`];
-  console.log(`[FE-002 Build] Target: ${target}`);
-  console.log(`[FE-002 Build] Isolated Staging Project: ${stagingDir} (${stagedAssetCount} asset files)`);
-  console.log(`[FE-002 Build] Exe: ${cocosExe}`);
-  console.log(`[FE-002 Build] Args: ${JSON.stringify(args)}`);
-
-  const t0 = Date.now();
-  result = spawnSync(cocosExe, args, {
-    cwd: stagingDir,
-    encoding: 'utf8',
-    windowsHide: true,
-    maxBuffer: 50 * 1024 * 1024,
-  });
-  elapsedMs = Date.now() - t0;
-
-  // Refresh Cocos-generated TypeScript engine declarations for clientRoot when produced by formal/dev builds
-  const stagedDeclDir = path.join(stagingDir, 'temp', 'declarations');
-  if (fs.existsSync(path.join(stagedDeclDir, 'cc.d.ts'))) {
-    const clientDeclDir = path.join(clientRoot, 'temp', 'declarations');
-    fs.rmSync(clientDeclDir, { recursive: true, force: true });
-    copyPathSync(stagedDeclDir, clientDeclDir);
-  }
-
-  const stagedOutDir = path.join(stagingDir, 'build', outName);
-  if (fs.existsSync(stagedOutDir)) {
-    fs.rmSync(outDir, { recursive: true, force: true });
-    copyPathSync(stagedOutDir, outDir);
-  } else {
-    fs.rmSync(outDir, { recursive: true, force: true });
-  }
-  exists = fs.existsSync(outDir);
-  totalStats = dirSize(outDir);
-
-  console.log(`[FE-000 Build] Raw Exit Code: ${result.status}`);
-  console.log(`[FE-000 Build] Duration: ${elapsedMs} ms`);
-  console.log(`[FE-000 Build] Output Exists: ${exists} (${outDir})`);
-  console.log(
-    `[FE-000 Build] Total Output: ${totalStats.files} files, ${(totalStats.bytes / 1024).toFixed(2)} KB (${totalStats.bytes} bytes)`
-  );
-
-  const combinedLog = `${result.stdout || ''}\n${result.stderr || ''}`;
-  const workerExitWarn = /Workers failed to exit gracefully/i.test(combinedLog);
-  const missingClassErr = /Missing class:|Script .+ is missing or invalid/i.test(combinedLog);
-  if (workerExitWarn) {
-    console.log('[FE-000 Build] Notice: Cocos CLI stderr contained "Workers failed to exit gracefully"');
-  }
-  if (missingClassErr) {
-    console.error('[FE-000 Build] ERROR: Missing class / invalid scene script detected in Cocos log');
-  }
-
-  if (result.stdout) {
-    const tail = result.stdout.split(/\r?\n/).slice(-25).join('\n');
-    console.log('--- STDOUT TAIL ---\n' + tail);
-  }
-  if (result.stderr) {
-    const tail = result.stderr.split(/\r?\n/).slice(-25).join('\n');
-    console.log('--- STDERR TAIL ---\n' + tail);
-  }
-
-  const rawOk = (result.status === 36 || result.status === 0) && exists && totalStats.files > 0 && !missingClassErr;
-  if (!rawOk) {
-    throw buildExitError(
-      `[FE-000 Build] FAILED (status=${result.status}, outputExists=${exists}, missingClass=${missingClassErr})`,
-      result.status && result.status !== 36 ? result.status : 1
-    );
-  }
-
-  // Strict artifact manifest & isolation validation (fail closed if any audit script is missing)
-  const errors = [];
-  if (target === 'web-mobile' || target === 'web-mobile-fe002-dev' || target === 'web-mobile-fe003-dev') {
-    for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources']) {
-      if (!fs.existsSync(path.join(outDir, rel))) {
-        errors.push(`Missing required ${target} artifact: ${rel}`);
-      }
-    }
-    const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
-    if (!fs.existsSync(isoAudit)) {
-      errors.push(`Missing required isolation audit script: ${isoAudit}`);
-    } else {
-      const check = spawnSync(process.execPath, [isoAudit, `--targets=${target}`], {
-        cwd: repoRoot,
-        stdio: 'inherit',
-      });
-      if (check.status !== 0) {
-        errors.push(`Isolation audit failed for ${target} with exit code ${check.status}`);
-      }
-    }
-  } else if (target === 'web-mobile-s0' || target === 'web-mobile-fe001-dev') {
-    for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources', 'assets/spike-pack']) {
-      if (!fs.existsSync(path.join(outDir, rel))) {
-        errors.push(`Missing required ${target} artifact: ${rel}`);
-      }
-    }
-  } else if (target === 'wechatgame') {
-    const verifier = path.resolve(repoRoot, 'tests/frontend/fe-000/verify-wechat-build.mjs');
-    if (fs.existsSync(verifier)) {
-      const check = spawnSync(process.execPath, [verifier, outDir], { cwd: clientRoot, stdio: 'inherit' });
-      if (check.status !== 0) {
-        errors.push(`WeChat artifact verifier failed with exit code ${check.status}`);
-      }
-    } else {
-      errors.push(`Missing WeChat artifact verifier: ${verifier}`);
-    }
-    const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
-    if (!fs.existsSync(isoAudit)) {
-      errors.push(`Missing required isolation audit script: ${isoAudit}`);
-    } else {
-      const check = spawnSync(process.execPath, [isoAudit, '--targets=wechatgame'], {
-        cwd: repoRoot,
-        stdio: 'inherit',
-      });
-      if (check.status !== 0) {
-        errors.push(`Isolation audit failed for wechatgame with exit code ${check.status}`);
-      }
-    }
-  }
-
-  if (errors.length > 0) {
-    throw buildExitError(errors.map((e) => `[FE-000 Build] ARTIFACT ERROR: ${e}`).join('\n'), 1);
-  }
-
-  console.log(`[FE-000 Build] SUCCESS (Cocos raw status=${result.status}, artifact & isolation checks PASSED)`);
-} catch (err) {
+  // Invalidate ONLY this validated target's previous output and artifact record BEFORE config, sync, toolchain,
+  // staging, or build checks so any failure cannot leave stale artifacts or reusable trusted build records.
   fs.rmSync(outDir, { recursive: true, force: true });
-  console.error(err instanceof Error ? err.message : String(err));
-  process.exitCode = typeof err?.exitCode === 'number' && err.exitCode !== 0 ? err.exitCode : 1;
-} finally {
-  fs.rmSync(stagingDir, { recursive: true, force: true });
+  fs.rmSync(artifactRecordPath, { force: true });
+
+  try {
+    if (!fs.existsSync(configPath)) {
+      throw buildExitError(`[FE-002 Build] FAIL: Missing Cocos build config: ${configPath}`, 2);
+    }
+
+    // Ensure formal BE-009 dist/cocos runtime artifacts are cleanly rebuilt from frozen source before Cocos build
+    const syncScript = path.join(__dirname, 'sync-be009-runtime.mjs');
+    if (!fs.existsSync(syncScript)) {
+      throw buildExitError(`[FE-003 Build] FAIL: Missing BE-009 sync script: ${syncScript}`, 1);
+    }
+    const syncRes = spawnSync(process.execPath, [syncScript, '--build'], { cwd: clientRoot, stdio: 'inherit' });
+    if (syncRes.status !== 0) {
+      throw buildExitError(
+        `[FE-003 Build] BE-009 runtime artifact sync failed with exit code ${syncRes.status}`,
+        syncRes.status || 1
+      );
+    }
+
+    const cocosExe =
+      process.env.COCOS_CREATOR_EXE !== undefined
+        ? process.env.COCOS_CREATOR_EXE
+        : 'C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe';
+    if (!cocosExe || !fs.existsSync(cocosExe)) {
+      throw buildExitError(`CocosCreator.exe not found at: ${cocosExe || '<empty>'}`, 3);
+    }
+
+    const staged = stageIsolatedProject(target, stagingDir);
+    stagedAssetCount = staged.stagedAssetCount;
+
+    const args = ['--project', stagingDir, '--build', `configPath=${configPath}`];
+    console.log(`[FE-002 Build] Target: ${target}`);
+    console.log(`[FE-002 Build] Isolated Staging Project: ${stagingDir} (${stagedAssetCount} asset files)`);
+    console.log(`[FE-002 Build] Exe: ${cocosExe}`);
+    console.log(`[FE-002 Build] Args: ${JSON.stringify(args)}`);
+
+    const t0 = Date.now();
+    result = spawnSync(cocosExe, args, {
+      cwd: stagingDir,
+      encoding: 'utf8',
+      windowsHide: true,
+      maxBuffer: 50 * 1024 * 1024,
+    });
+    elapsedMs = Date.now() - t0;
+
+    // Refresh Cocos-generated TypeScript engine declarations for clientRoot when produced by formal/dev builds
+    const stagedDeclDir = path.join(stagingDir, 'temp', 'declarations');
+    if (fs.existsSync(path.join(stagedDeclDir, 'cc.d.ts'))) {
+      const clientDeclDir = path.join(clientRoot, 'temp', 'declarations');
+      fs.rmSync(clientDeclDir, { recursive: true, force: true });
+      copyPathSync(stagedDeclDir, clientDeclDir);
+    }
+
+    const stagedOutDir = path.join(stagingDir, 'build', outName);
+    if (fs.existsSync(stagedOutDir)) {
+      fs.rmSync(outDir, { recursive: true, force: true });
+      copyPathSync(stagedOutDir, outDir);
+    } else {
+      fs.rmSync(outDir, { recursive: true, force: true });
+    }
+    exists = fs.existsSync(outDir);
+    totalStats = dirSize(outDir);
+
+    console.log(`[FE-000 Build] Raw Exit Code: ${result.status}`);
+    console.log(`[FE-000 Build] Duration: ${elapsedMs} ms`);
+    console.log(`[FE-000 Build] Output Exists: ${exists} (${outDir})`);
+    console.log(
+      `[FE-000 Build] Total Output: ${totalStats.files} files, ${(totalStats.bytes / 1024).toFixed(2)} KB (${totalStats.bytes} bytes)`
+    );
+
+    const combinedLog = `${result.stdout || ''}\n${result.stderr || ''}`;
+    const workerExitWarn = /Workers failed to exit gracefully/i.test(combinedLog);
+    const missingClassErr = /Missing class:|Script .+ is missing or invalid/i.test(combinedLog);
+    if (workerExitWarn) {
+      console.log('[FE-000 Build] Notice: Cocos CLI stderr contained "Workers failed to exit gracefully"');
+    }
+    if (missingClassErr) {
+      console.error('[FE-000 Build] ERROR: Missing class / invalid scene script detected in Cocos log');
+    }
+
+    if (result.stdout) {
+      const tail = result.stdout.split(/\r?\n/).slice(-25).join('\n');
+      console.log('--- STDOUT TAIL ---\n' + tail);
+    }
+    if (result.stderr) {
+      const tail = result.stderr.split(/\r?\n/).slice(-25).join('\n');
+      console.log('--- STDERR TAIL ---\n' + tail);
+    }
+
+    const rawOk = (result.status === 36 || result.status === 0) && exists && totalStats.files > 0 && !missingClassErr;
+    if (!rawOk) {
+      throw buildExitError(
+        `[FE-000 Build] FAILED (status=${result.status}, outputExists=${exists}, missingClass=${missingClassErr})`,
+        result.status && result.status !== 36 ? result.status : 1
+      );
+    }
+
+    // Strict artifact manifest & isolation validation (fail closed if any audit script is missing)
+    const errors = [];
+    let structuralIsolationAuditStatus = 'N/A';
+    let wechatStaticAuditStatus = 'N/A';
+    if (target === 'web-mobile' || target === 'web-mobile-fe002-dev' || target === 'web-mobile-fe003-dev') {
+      for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources']) {
+        if (!fs.existsSync(path.join(outDir, rel))) {
+          errors.push(`Missing required ${target} artifact: ${rel}`);
+        }
+      }
+      const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
+      if (!fs.existsSync(isoAudit)) {
+        errors.push(`Missing required isolation audit script: ${isoAudit}`);
+        structuralIsolationAuditStatus = 'FAIL';
+      } else {
+        const check = spawnSync(process.execPath, [isoAudit, `--targets=${target}`], {
+          cwd: repoRoot,
+          stdio: 'inherit',
+        });
+        if (check.status !== 0) {
+          errors.push(`Isolation audit failed for ${target} with exit code ${check.status}`);
+          structuralIsolationAuditStatus = 'FAIL';
+        } else {
+          structuralIsolationAuditStatus = 'PASS';
+        }
+      }
+    } else if (target === 'web-mobile-s0' || target === 'web-mobile-fe001-dev') {
+      for (const rel of ['index.html', 'src/settings.json', 'assets/main', 'assets/resources', 'assets/spike-pack']) {
+        if (!fs.existsSync(path.join(outDir, rel))) {
+          errors.push(`Missing required ${target} artifact: ${rel}`);
+        }
+      }
+    } else if (target === 'wechatgame') {
+      const verifier = path.resolve(repoRoot, 'tests/frontend/fe-000/verify-wechat-build.mjs');
+      if (fs.existsSync(verifier)) {
+        const check = spawnSync(process.execPath, [verifier, outDir], { cwd: clientRoot, stdio: 'inherit' });
+        if (check.status !== 0) {
+          errors.push(`WeChat artifact verifier failed with exit code ${check.status}`);
+          wechatStaticAuditStatus = 'FAIL';
+        } else {
+          wechatStaticAuditStatus = 'PASS';
+        }
+      } else {
+        errors.push(`Missing WeChat artifact verifier: ${verifier}`);
+        wechatStaticAuditStatus = 'FAIL';
+      }
+      const isoAudit = path.resolve(repoRoot, 'tests/frontend/fe-002-r1/audit-build-isolation.mjs');
+      if (!fs.existsSync(isoAudit)) {
+        errors.push(`Missing required isolation audit script: ${isoAudit}`);
+        structuralIsolationAuditStatus = 'FAIL';
+      } else {
+        const check = spawnSync(process.execPath, [isoAudit, '--targets=wechatgame'], {
+          cwd: repoRoot,
+          stdio: 'inherit',
+        });
+        if (check.status !== 0) {
+          errors.push(`Isolation audit failed for wechatgame with exit code ${check.status}`);
+          structuralIsolationAuditStatus = 'FAIL';
+        } else {
+          structuralIsolationAuditStatus = 'PASS';
+        }
+      }
+    }
+
+    if (errors.length > 0) {
+      throw buildExitError(errors.map((e) => `[FE-000 Build] ARTIFACT ERROR: ${e}`).join('\n'), 1);
+    }
+
+    // Emit and immediately self-verify the trusted build artifact provenance record (FE-003-R3-01)
+    const provModPath = path.join(__dirname, 'build-artifact-provenance.mjs');
+    if (!fs.existsSync(provModPath)) {
+      throw buildExitError(`[FE-003 Build] FAIL: Missing artifact provenance module: ${provModPath}`, 1);
+    }
+    const { createTrustedBuildArtifactRecord, verifyFinalBuildArtifactProvenance } = await import(
+      new URL(`file:///${provModPath.replace(/\\/g, '/')}`).href
+    );
+    const { recordPath, record } = createTrustedBuildArtifactRecord({
+      repoRoot,
+      clientRoot,
+      buildRoot,
+      target,
+      allowlistRelPaths: TARGET_ASSET_ALLOWLISTS[target],
+      stagingDir,
+      outDir,
+      cocosExe,
+      cocosRawExitCode: result.status,
+      buildDurationMs: elapsedMs,
+      structuralIsolationAuditStatus,
+      wechatStaticAuditStatus,
+    });
+    const selfVerify = verifyFinalBuildArtifactProvenance({
+      repoRoot,
+      buildRoot,
+      target,
+      allowlistRelPaths: TARGET_ASSET_ALLOWLISTS[target],
+      cocosExeOverride: cocosExe,
+    });
+    if (!selfVerify.ok) {
+      throw buildExitError(
+        `[FE-003 Build] FAIL: Post-build artifact provenance self-check failed: ${selfVerify.failures.join('; ')}`,
+        1
+      );
+    }
+    console.log(
+      `[FE-003 Build] Trusted artifact provenance emitted & verified: ${recordPath} ` +
+        `(files=${record.artifactFileCount}, bundleDigest=${record.bundleDigestSha256})`
+    );
+    console.log(`[FE-000 Build] SUCCESS (Cocos raw status=${result.status}, artifact, isolation & provenance checks PASSED)`);
+  } catch (err) {
+    fs.rmSync(outDir, { recursive: true, force: true });
+    fs.rmSync(artifactRecordPath, { force: true });
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exitCode = typeof err?.exitCode === 'number' && err.exitCode !== 0 ? err.exitCode : 1;
+  } finally {
+    fs.rmSync(stagingDir, { recursive: true, force: true });
+  }
+}
+
+if (isDirectCli) {
+  await runBuildCli();
 }

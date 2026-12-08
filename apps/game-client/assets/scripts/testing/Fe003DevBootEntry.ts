@@ -52,11 +52,13 @@ function createPassThroughFaultFilePort(inner: FilePort): {
   waitForPausedOp: () => Promise<PausedOpInfo>;
   resumePausedOp: () => void;
   getPausedOp: () => PausedOpInfo | null;
+  getIoCounts: () => { read: number; write: number; remove: number; list: number };
 } {
   let nextRule: InjectedFaultRule | null = null;
   let pausedInfo: PausedOpInfo | null = null;
   let pausedResume: (() => void) | null = null;
   let pauseNotifyWaiters: Array<(info: PausedOpInfo) => void> = [];
+  const ioCounts = { read: 0, write: 0, remove: 0, list: 0 };
 
   const matches = (op: InjectedFaultRule['op'], p: string): InjectedFaultRule | null => {
     if (!nextRule || nextRule.op !== op) return null;
@@ -93,8 +95,10 @@ function createPassThroughFaultFilePort(inner: FilePort): {
       fn?.();
     },
     getPausedOp: () => pausedInfo,
+    getIoCounts: () => ({ ...ioCounts }),
     port: {
       read: async (p) => {
+        ioCounts.read += 1;
         const rule = matches('read', p);
         if (rule?.mode === 'PAUSE_BEFORE') await enterPause('read', p, 'PAUSE_BEFORE');
         if (rule?.mode === 'THROW') throw new Error(rule.message ?? `INJECTED_READ_FAULT:${p}`);
@@ -103,6 +107,7 @@ function createPassThroughFaultFilePort(inner: FilePort): {
         return res;
       },
       write: async (p, text) => {
+        ioCounts.write += 1;
         const rule = matches('write', p);
         if (rule?.mode === 'PAUSE_BEFORE') await enterPause('write', p, 'PAUSE_BEFORE');
         if (rule?.mode === 'THROW') {
@@ -115,6 +120,7 @@ function createPassThroughFaultFilePort(inner: FilePort): {
         }
       },
       remove: async (p) => {
+        ioCounts.remove += 1;
         const rule = matches('remove', p);
         if (rule?.mode === 'PAUSE_BEFORE') await enterPause('remove', p, 'PAUSE_BEFORE');
         if (rule?.mode === 'THROW') throw new Error(rule.message ?? `INJECTED_REMOVE_FAULT:${p}`);
@@ -123,6 +129,7 @@ function createPassThroughFaultFilePort(inner: FilePort): {
         return res;
       },
       list: async (p) => {
+        ioCounts.list += 1;
         const rule = matches('list', p);
         if (rule?.mode === 'PAUSE_BEFORE') await enterPause('list', p, 'PAUSE_BEFORE');
         if (rule?.mode === 'THROW') throw new Error(rule.message ?? `INJECTED_LIST_FAULT:${p}`);
@@ -146,12 +153,14 @@ export class Fe003DevBootEntry extends Component {
   private shellView: MainGameShellView | null = null;
   private secondaryControllers: FormalAppController[] = [];
   private destroyedFlag = false;
+  private componentDestroyed = false;
 
   start(): void {
     void this.bootstrap();
   }
 
   onDestroy(): void {
+    this.componentDestroyed = true;
     this.destroyedFlag = true;
     for (const c of this.secondaryControllers) {
       c.destroy();
@@ -208,7 +217,8 @@ export class Fe003DevBootEntry extends Component {
 
     const { versions } = buildValidatedDevConfigPack();
 
-    const createBoundController = () => {
+    const createBoundController = (isPrimary = false) => {
+      let ctrl!: FormalAppController;
       const app = createPersistentGameApplication({
         versions,
         engine: createProductionFishingEngine(),
@@ -217,16 +227,19 @@ export class Fe003DevBootEntry extends Component {
         identity,
         storageDomain,
         usage: 'RELEASE',
-        recoveryOwner: { isDestroyed: () => this.destroyedFlag },
+        recoveryOwner: {
+          isDestroyed: () =>
+            this.componentDestroyed || (isPrimary && this.destroyedFlag) || ctrl.isDestroyed(),
+        },
       });
-      const ctrl = new FormalAppController(app, {
+      ctrl = new FormalAppController(app, {
         bindingMode: 'EXPLICIT_DEV_REAL_ENGINE',
         storageDomain,
       });
       return { app, ctrl };
     };
 
-    const primary = createBoundController();
+    const primary = createBoundController(true);
     this.controller = primary.ctrl;
     this.router = new ShellRouter();
 
@@ -285,6 +298,14 @@ export class Fe003DevBootEntry extends Component {
       waitForPausedFileOp: () => faultWrapped.waitForPausedOp(),
       resumePausedFileOp: () => faultWrapped.resumePausedOp(),
       getPausedFileOp: () => faultWrapped.getPausedOp(),
+      getFileIoCounts: () => faultWrapped.getIoCounts(),
+      isComponentAlive: () => !this.componentDestroyed && this.isValid,
+      isPrimaryControllerDestroyed: () => primary.ctrl.isDestroyed(),
+      destroyPrimaryControllerOnly: () => {
+        primary.ctrl.destroy();
+      },
+      subscribePrimary: (listener: (state: ReturnType<FormalAppController['getState']>) => void) =>
+        primary.ctrl.subscribe(listener),
       setClockOffsets: (wallMs: number, monoMs: number) => {
         wallOffsetMs = wallMs;
         monoOffsetMs = monoMs;
@@ -300,14 +321,19 @@ export class Fe003DevBootEntry extends Component {
       writeRawDomainFile: (relPath: Id, text: string) => rawFilePort.write(relPath, text),
       removeRawDomainFile: (relPath: Id) => rawFilePort.remove(relPath),
       createSecondaryInstance: async () => {
-        const sec = createBoundController();
+        const sec = createBoundController(false);
         this.secondaryControllers.push(sec.ctrl);
         const secInit = await sec.ctrl.initialize();
         return {
           init: secInit,
           getState: () => sec.ctrl.getState(),
+          subscribe: (listener: (state: ReturnType<FormalAppController['getState']>) => void) =>
+            sec.ctrl.subscribe(listener),
           dispatchCommand: (cmd: Command) => sec.ctrl.dispatchCommand(cmd),
           recoverStandard: () => sec.ctrl.recoverStandard(),
+          confirmCorruptMarkerRecovery: (
+            conf?: Parameters<FormalAppController['confirmCorruptMarkerRecovery']>[0]
+          ) => sec.ctrl.confirmCorruptMarkerRecovery(conf),
           destroy: () => sec.ctrl.destroy(),
         };
       },

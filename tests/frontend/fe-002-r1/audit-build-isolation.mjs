@@ -35,14 +35,32 @@ function getArg(prefix) {
 }
 
 const buildRootArg = getArg('--build-root=');
+const repoRootArg = getArg('--repo-root=');
 const outArg = getArg('--out=');
 const targetsArg = getArg('--targets=');
+const verifyArtifactProvenance = process.argv.includes('--verify-artifact-provenance');
+const repoRootForProvenance = repoRootArg ? path.resolve(repoRootArg) : defaultRepoRoot;
 const defaultBuildRoot = path.join(defaultRepoRoot, 'apps/game-client/build');
 const buildRoot = buildRootArg ? path.resolve(buildRootArg) : defaultBuildRoot;
 const isDefaultRepoBuildRoot = path.resolve(buildRoot) === path.resolve(defaultBuildRoot);
 const targets = targetsArg
   ? targetsArg.split(',').map((s) => s.trim()).filter(Boolean)
   : ['web-mobile', 'web-mobile-fe002-dev', 'wechatgame'];
+
+let artifactProvenanceApi = null;
+if (verifyArtifactProvenance) {
+  const provModUrl = new URL(
+    `file:///${path.join(defaultRepoRoot, 'apps/game-client/scripts/build-artifact-provenance.mjs').replace(/\\/g, '/')}`
+  ).href;
+  const buildCocosUrl = new URL(
+    `file:///${path.join(defaultRepoRoot, 'apps/game-client/scripts/build-cocos.mjs').replace(/\\/g, '/')}`
+  ).href;
+  const [{ verifyFinalBuildArtifactProvenance }, { TARGET_ASSET_ALLOWLISTS }] = await Promise.all([
+    import(provModUrl),
+    import(buildCocosUrl),
+  ]);
+  artifactProvenanceApi = { verifyFinalBuildArtifactProvenance, TARGET_ASSET_ALLOWLISTS };
+}
 
 const sha256 = (buf) => createHashSha256(buf);
 function createHashSha256(buf) {
@@ -170,10 +188,18 @@ const REQUIRED_FORMAL_SYMBOLS = [
   '__FORMAL_GAME_STATUS__',
 ];
 
+const verificationScope = verifyArtifactProvenance
+  ? 'FULL_STRUCTURAL_ISOLATION_AND_FINAL_ARTIFACT_PROVENANCE'
+  : isDefaultRepoBuildRoot
+    ? 'STRUCTURAL_ISOLATION_AND_RUNTIME_SYNC_ONLY'
+    : 'STRUCTURAL_ISOLATION_ONLY';
+
 const report = {
   schema: 'fe002-r1-build-isolation-audit-v1',
   auditedAtUtc: new Date().toISOString(),
   buildRoot,
+  verificationScope,
+  finalArtifactIntegrityVerified: false,
   overallStatus: 'PASS',
   targets: {},
 };
@@ -444,6 +470,23 @@ for (const targetName of targets) {
     addCheck('fe003_be009_runtime_provenance_verified', provOk, provDetail);
   }
 
+  if (verifyArtifactProvenance && artifactProvenanceApi) {
+    const allowlist = artifactProvenanceApi.TARGET_ASSET_ALLOWLISTS[targetName] ?? [];
+    const artRes = artifactProvenanceApi.verifyFinalBuildArtifactProvenance({
+      repoRoot: repoRootForProvenance,
+      buildRoot,
+      target: targetName,
+      allowlistRelPaths: allowlist,
+    });
+    addCheck(
+      'fe003_final_artifact_provenance_verified',
+      artRes.ok,
+      artRes.ok
+        ? `verified final bundle against ${artRes.recordPath} (files=${artRes.actualFileCount}, digest=${artRes.actualBundleDigestSha256})`
+        : artRes.failures.join('; ')
+    );
+  }
+
   const targetStatus = failures.length === 0 ? 'PASS' : 'FAIL';
   if (targetStatus === 'FAIL') report.overallStatus = 'FAIL';
 
@@ -464,6 +507,8 @@ for (const targetName of targets) {
   };
 }
 
+report.finalArtifactIntegrityVerified = Boolean(verifyArtifactProvenance && report.overallStatus === 'PASS');
+
 const serialized = JSON.stringify(report, null, 2) + '\n';
 if (outArg) {
   const outPath = path.resolve(outArg);
@@ -479,6 +524,12 @@ for (const [name, t] of Object.entries(report.targets)) {
     console.error(`  FAIL -> ${f}`);
   }
 }
+console.log(
+  `[FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=${report.verificationScope} finalArtifactIntegrityVerified=${report.finalArtifactIntegrityVerified}` +
+    (verifyArtifactProvenance
+      ? ''
+      : ' (structural audit alone does NOT verify final bundle bytes against a trusted build record; run verify-build-artifacts.mjs or pass --verify-artifact-provenance)')
+);
 console.log(`[FE-002-R1 Build Audit] OVERALL: ${report.overallStatus}`);
 if (report.overallStatus !== 'PASS') {
   process.exit(1);

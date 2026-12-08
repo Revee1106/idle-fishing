@@ -608,6 +608,9 @@ try {
   console.log(`[FE-003 Sync] combinedManifestSha256=${combinedManifestSha256}`);
   console.log(`[FE-003 Sync] contractsDistIndexDtsSha256=${contractsDtsHash}`);
   console.log(`[FE-003 Sync] provenance -> ${provenancePath}`);
+  console.log(
+    '[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)'
+  );
 } catch (err) {
   cleanOutputsOnFailure();
   console.error(err instanceof Error ? err.message : String(err));
