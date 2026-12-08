@@ -1,6 +1,6 @@
 # PM-001 项目上下文治理变更报告
 
-- 状态：`READY_FOR_INDEPENDENT_REVIEW`
+- 状态：`BASELINE_DRAFTED / PM-001-A_IN_PROGRESS`
 - 日期：2026-12-08
 - 分支：`docs/project-context-governance`
 - 基线：`main @ 6115f52e95866e577ac1424a8be8d8ab74c34253`
@@ -24,4 +24,4 @@
 不修改业务源码、测试、公共契约、正式配置、正式设计文档、DECISIONS/ISSUES 历史记录或 BE/FE 专项工作区；不合并 main，不创建冻结 tag，不执行 amend/rebase/force push。
 
 ## 结论
-PM-001 已完成项目管理文档初稿，状态为 `READY_FOR_INDEPENDENT_REVIEW`。独立审核通过前不合并 main。
+PM-001 基础项目管理文档初稿已完成，但历史决策重建（PM-001-A）尚在补证阶段。PM-001 整体暂不进入独立审核；待 PM-001-A 证据缺口处理后统一审核。不得合并 main。
