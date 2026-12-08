@@ -30,13 +30,25 @@
 
 **PF-3（游标不倒退）**：任何提交满足 `C_after ≥ C_before`（`save-validation.ts:511`）。
 
-**PF-4（游标超前受 highWater 约束）**：`C ≤ H`（`save-validation.ts:111`）；而采纳样本满足 `H ≤ w + tol`，且基座建立时 `L0` 与 `w0` 处于同一墙钟纪元，PF-1 给出 `L(m) ≥ w - tol`。因此：
+**PF-4（游标超前与初始偏差 e0）**：定义 `e0 = L0 - w0`。由 PF-1：
 
 ```
-C - L(m) ≤ H - (w - tol) ≤ (w + tol) - (w - tol) = 2·tol
+L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 ```
 
-即：**在 PF 可采纳的持续区间内，业务游标最多超前逻辑直线 `2·tol`，不可能出现 3s/65s 级超前**。超过该界的唯一原因只能是 PF 已不可采纳（单调重置/墙钟异常），此时必须降级为 `UNPROVEN_CURSOR_ONLY`，不得继续当作 PF 使用。
+又 `C ≤ H`（`save-validation.ts:111`）且采纳样本满足 `H ≤ w + tol`，因此：
+
+```
+δ := C - L(m) ≤ (w + tol) - (w + e0 - tol) = 2·tol - e0
+```
+
+**结论（A2 修订）**：
+
+1. `2·tol` **不是**可无条件成立的全局上界；它是 `e0 = 0` 时的特例。R4 的 `adBasis` 允许 `|L0 - w0| ≤ tol`，因此 `e0 ≠ 0`。
+2. 一次合法 `project` 产生 `e0_new = e0_prev + [(m - m0) - (w - w0)]`，故 `|e0_new - e0_prev| ≤ tol`；**连续多次合法投影可以累计偏差**，不存在仅凭 PF-1 推出的固定全局上界。
+3. 设计不依赖 `δ` 的固定上界来保证广告正确性。广告正确性只要求：**创建、过期、接收映射、超时仲裁全部使用同一条 `L`**（见 `R5_B_DESIGN_BASELINE.md` 时间消费者矩阵）。`δ` 作为可追踪量记录，用于诊断与验收，不用于夹取或重开窗口。
+4. 正式存档每次 `SHOW` 都由 `adBasis`（`|e0| ≤ tol`）或精确 `C == w`（`e0 = 0`）重新建立基座，因此 `e0` **不跨正式恢复世代累计**。自定义端口在 `project` 路径上可累计；若累计导致 PF-1 无法成立（墙钟/单调差超容差），广告证据降级为 `UNPROVEN`，而不是继续使用不可证明的 `e0`。
+5. 若 `δ > 0`，业务 `C` 超前广告直线 `L`；这是 AHEAD_GAP，不是错误（详见 §3.1）。若 `δ > 0` 大到 `expiresAt ≤ C`，广告仍在 `L` 上获得完整 `requestTimeoutMs`，因为所有广告消费者都使用 `L`；业务日/配额仍按业务 `C` 口径（§7）。
 
 **PF-5（广告三元组同线）**：任何被创建并被接受回调的广告，`createdAt = L(m_b)`、`expiresAt = createdAt + requestTimeoutMs`、`completedAt = L(m_r)`，且满足 `createdAt ≤ C`（`save-validation.ts:159`）。三者由同一条 `L` 决定，`completedAt - createdAt = m_r - m_b` 严格成立。
 
@@ -49,7 +61,7 @@ C - L(m) ≤ H - (w - tol) ≤ (w + tol) - (w - tol) = 2·tol
 | 1 | **普通在线推进**（`sampleClock`→`runAdvance`） | `C ≤ L(m)`（上一次提交后 `C` 落后于直线） | `T(m)=L(m)`；提交后 `C=L(m)`；`createdAt=L(m_b)=C` | 是；`T=mapped` 恒等 |
 | 2 | **广告接收后的 `advanceConfirmedTo(L(m_r))`** | 前台且无 offline 才执行（`application.ts:1022`）；`m_r ≤ m_now ⇒ L(m_r) ≤ L(m_now)` | `C ← max(C, L(m_r))`，仍满足 `C ≤ L(m_now)` | 是；`completedAt=L(m_r)` 落在 `[createdAt, expiresAt]` |
 | 3 | **后台映射导致已确认游标超前** | `advanceConfirmedTo` 在 `offline≠undefined` 或 `!foreground` 时直接返回（L1022）；后台回调只登记 `pendingAdReceipt`，不改 `C` | 后台不推进 `C`；SHOW 时先按 BE-009 结算离线/世界，再在 `!offline` 分支结论回调 | 后台映射不直接改写业务坐标；恢复后按 §3.1 的 `AHEAD_GAP` 规则 |
-| 4 | **同进程恢复收养（`adoptLoaded`）** | 同身份保留 `adTime`；若 `m < A.mono` 则 PF 失效；否则 `C - L(m) ≤ 2·tol` | 同身份**不重置**基座（修复 `R5-AUDIT-03`）；PF 不可采纳则降级 `UNPROVEN` | 是；旧 `anchors[]` 世代不回写 |
+| 4 | **同进程恢复收养（`adoptLoaded`）** | 同身份保留 `adTime`；若 `m < A.mono` 则 PF 失效；否则按 `δ = C - L(m) ≤ 2·tol - e0` 记录（`e0` 随基座携带） | 同身份**不重置**基座（修复 `R5-AUDIT-03`）；PF 不可采纳则降级 `UNPROVEN` | 是；旧 `anchors[]` 世代不回写 |
 | 5 | **`WORLD_ONLY` 推进** | `worldTarget=max(C, worldAtSample)`；仅当 `worldTarget==worldAtSample` 且墙钟一致时建立 `adBasis`（L1480） | `adBasis` 合法 ⇒ 新 PF 于 `(worldAtSample, finishedMono)`；`adBasis=null`（`C>worldAtSample`）⇒ 从 `suspended` 投影，得到 `L_now`，与 `C` 的差按 §3.1 处理 | 是；`WORLD_ONLY` 只推进世界，不夹取广告时间 |
 | 6 | **允许的墙钟偏差** | `|(m-m0)-(w-w0)| ≤ tol`，`H-w ≤ tol` | 仅在该界内维持 PF；越界即 `CLOCK_ERROR`/`UNPROVEN`，不放大容差 | 是 |
 | 7 | **单调时钟异常（`m < A.mono`）** | PF 直接失效（`invalidateForeground`，L265） | 关闭旧世代、清 `suspended`、降级 `UNPROVEN_CURSOR_ONLY`；业务用 `worldFallback` 相对推进；广告诚实 `AD_TIME_UNVERIFIED` | 不再产生 `completedAt`，不产生虚假坐标 |
@@ -59,15 +71,19 @@ C - L(m) ≤ H - (w - tol) ≤ (w + tol) - (w - tol) = 2·tol
 
 > 这里 `projectedLogical = L(m)`。这是 A1 方案中 `target ≠ mappedLogical` 的真实分支。
 
-1. **先判定 PF 是否可采纳**（PF-1/PF-2）。不可采纳 → `UNPROVEN_CURSOR_ONLY`，见 §5。
-2. PF 可采纳时，由 PF-4 得 `δ = C - L(m) ≤ 2·tol`。此时：
-   - 业务推进：`T(m) = max(L(m), C) = C`，**不倒退、不跳跃**；
-   - 广告坐标：**仍取 `L(m)`**，不得写成 `max`，也不得把 `C` 强行当作逻辑时刻；
-   - 新广告创建条件：`createdAt = L(m_b) ≤ C`（满足 `save-validation.ts:159`），`expiresAt = createdAt + timeout`，回调映射仍为 `L(m_r)`；窗口长度不被扣减。
-3. **偏移解释**：`δ` 属于 `INV-T04` 的"已确认游标超前偏移"，其来源必须是可解释的已提交事务（`WORLD_ONLY` 的墙钟终点、已登记回调的映射、`adoptLoaded` 的同身份收养），且被 `H` 与 `tol` 双重约束。**不得**通过修改 `createdAt/expiresAt/completedAt` 或扩大 `tol` 让 `δ=0`。
-4. 若 `δ > 2·tol`（说明 PF 资料本身不可采纳），一律按 §5 降级，**禁止**以 `max` 掩盖。
+1. **先判定 PF 是否可采纳**（PF-1/PF-2）。不可采纳 → `UNPROVEN_CURSOR_ONLY`（仅广告证据降级，见 §5），业务推进不受广告墙钟交叉校验影响。
+2. PF 可采纳时，计算并记录 `δ = C - L(m)`（`δ` 可为负，表示业务游标落后）。
+   - `δ ≤ 0`（常规落后）：业务 `T(m)=L(m)`；提交后 `C=L(m)`，`createdAt=L(m_b)=C`。
+   - `δ > 0`（AHEAD_GAP）：业务 `T(m)=C`；广告仍取 `L(m)`。**不要求 `δ` 落在固定上界内**；只要求：
+     (A1) PF-1/PF-2 可采纳；
+     (A2) `δ` 由已提交事务解释（`WORLD_ONLY` 终点、已登记回调映射、同身份收养、合法投影）；
+     (A3) 全部广告消费者使用 `L`（`R5_B_DESIGN_BASELINE.md` §6）；
+     (A4) `createdAt = L(m_b) ≤ C`（创建前 `dispatch` 已 `runAdvance(max(L,C))`，成立）。
+3. **基座投影不重绑 wall**：`resume`/`project` 只按 `(logical, mono, wall_sample)` 建立新世代；`wall` 始终是建立时的真实采样，不会写成 `logical`，因此 `e0` 的变化可被测量：`e0_new = e0_prev + [(m-m0)-(w-w0)]`，单步 `|Δe0| ≤ tol`，多步可累计。正式恢复每次重锚，不跨世代累计；自定义端口累计到 PF-1 失败即降级。
+4. **偏移解释**：`δ` 必须能由已提交事务解释；无法解释的超前（如无报告/回调对应的 `C>a`）按 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §5.2 记录 `AHEAD_UNEXPLAINED` 并走恢复，不得回滚 `C` 或重写历史报告。
+5. **降级条件**（只影响广告证据）：`m < m0`；`m/w` 非法；PF-1 墙钟/单调差不成立；`L` 或 `expiresAt` 越安全整数；配置缺失。**不因** `δ` 数值大而降级，也不因广告墙钟校验失败阻断业务在线推进。
 
-**新广告行为结论**：`projectedLogical < C` 时，广告不是"必须拒绝"，也不是"把 `createdAt` 拉到 `C`"；合法行为是**广告继续在已验证直线 `L` 上运行**，与业务游标保留可解释的 `δ`。只有 PF 失效时才拒绝广告（`AD_TIME_UNVERIFIED`），并按 §6 恢复。
+**新广告行为结论**：`projectedLogical < C` 时，广告不是"必须拒绝"，也不是"把 `createdAt` 拉到 `C`"；合法行为是**广告继续在已验证直线 `L` 上运行**，与业务游标保留可解释的 `δ`。PF 失效时**广告创建仍按 R4 成功**（`createdAt=C`），只是回调固定 `AD_TIME_UNVERIFIED`（§5），并按 §5 的证明事件恢复广告证据。
 
 ### 3.2 为什么不能对 `createdAt/expiresAt/completedAt` 做对齐
 
@@ -113,7 +129,7 @@ C - L(m) ≤ H - (w - tol) ≤ (w + tol) - (w - tol) = 2·tol
 允许且仅允许三类偏移：
 
 1. **落盘滞后偏移**：`L(m) - C = Δm_io ≥ 0`，由下一 `runAdvance` 兑现；
-2. **游标超前偏移**：`C - L(m) = δ ≤ 2·tol`，由 `H`（BE-009 冻结字段）与 `tol` 约束，来源为已提交事务；
+2. **游标超前偏移**：`C - L(m) = δ ≤ 2·tol - e0`；`e0` 为当前基座的初始逻辑-墙钟偏差，按 PF-4 追踪，来源为已提交事务，禁止夹取或重写；
 3. **后台时钟源差**：`away`/`project` 的墙钟与单调差 `≤ tol`（`ad-time.ts:63,76,97`）。
 
 - 任何不属于以上三类的偏移都意味着 PF 失效，必须降级，而不是解释。
@@ -121,22 +137,25 @@ C - L(m) ≤ H - (w - tol) ≤ (w + tol) - (w - tol) = 2·tol
 
 ---
 
-## 5. `UNPROVEN_CURSOR_ONLY` 的广告与业务行为
+## 5. `UNPROVEN_CURSOR_ONLY` 的广告与业务行为（F03：保留 R4 公开契约）
 
 | 项目 | 行为 |
 |---|---|
 | 业务推进 | `T(m) = max(worldFallback.logical + (m - worldFallback.mono), C)`，`worldFallback` 以 `C` 为逻辑原点的相对推进；不创造可信逻辑时刻 |
-| 广告创建 | 拒绝，返回 `AD_TIME_UNVERIFIED`（不生成 `createdAt`） |
-| 已登记回调 | 保持登记时固定的不可信结论（`INV-T08`），**绝不**因后续时钟恢复而重解释 |
-| 恢复条件 | 必须出现新的**证明事件**（见 `LIFECYCLE_TRANSITION_DESIGN.md` §6 矩阵）：合法 `HIDE→SHOW` 的 `project` 成功、正式恢复中的 `adBasis`、新建存档、或精确 `C==w`；仅"墙钟看起来正常"不足以恢复 |
-| 是否永久拒绝 | 否。正常 HIDE→SHOW / 下次合法恢复即可重建 PF；拒绝窗口只覆盖"没有合法证明"的区间 |
+| 广告创建 | **允许**，保持 R4 公开语义：`BEGIN_AD` 成功，请求 `CREATED→SHOWING`；`id/seq` 正常分配，`createdAt = C`，`expiresAt = createdAt + requestTimeoutMs`（不夹取、不重开） |
+| 活动窗口/看门狗 | 与 R4 相同：`createdMono` 取创建时采样；看门狗以 `expiresAt - createdAt` 为总窗口并在 `+5000ms` 兜底；正常超时按 `C > expiresAt`（UNPROVEN 下无合法广告证据，提前/延后超时都不产生奖励） |
+| 接收证据登记 | `mapReceipt` 因无 `active` 且无 `away` 固定为 `AD_TIME_UNVERIFIED`；登记后不可变 |
+| 不可信回调终态 | `FAILED / AD_TIME_UNVERIFIED`，`completedAt` 不存在，不消耗配额、不发奖、不写 AD 流水；`lastTerminalSeq` 正常推进 |
+| 恢复条件 | 出现证明事件后**只影响新广告**；已登记旧回调不重解释（`INV-T08`） |
+| 下一条广告 | 旧请求终态后即可 `BEGIN_AD`；若仍 UNPROVEN，仍按 R4 语义进入 `SHOWING` 并在回调时不可信失败；若已恢复 PF，则使用 `L` 正常发奖 |
+| 是否永久拒绝 | 否；UNPROVEN 不阻断 `BEGIN_AD`，也不阻断普通业务 |
 
 ---
 
 ## 6. 数值与并发边界
 
-- `L0, m0, C` 为安全整数；`L(m)`、`expiresAt` 越界返回 `NUMERIC_LIMIT`，不夹取。
-- `m` 采样非安全整数或为负 → `CLOCK_ERROR`，PF 失效。
+- `L0, w0, e0, m0, C` 为安全整数；`L(m)`、`e0 + [(m-m0)-(w-w0)]`、`expiresAt` 越界返回 `NUMERIC_LIMIT`，不夹取。
+- `m` 采样非安全整数或为负 → `CLOCK_ERROR`，**PF 广告证据**失效；BE-009 普通业务仍按其原有门禁处理（不额外附加广告墙钟交叉校验）。
 - 同一 `m` 命中多个 anchor 世代（单调重置后重叠）→ `AD_TIME_UNVERIFIED`（`ad-time.ts:53-55`），不偏向新世代。
 - `anchors[]` 上限 64，关闭世代保留精确 `[anchorMono, endMono)`；超限仅影响很旧回调（已超过 60s 窗口），不影响新广告。
 
@@ -146,4 +165,4 @@ C - L(m) ≤ H - (w - tol) ≤ (w + tol) - (w - tol) = 2·tol
 
 - `R5-DESIGN-01` **设计闭环**：业务坐标与广告坐标的恒等关系被替换为"同一 `L` + 可证明的 `δ`"；`projectedLogical < C` 的合法转换与新广告行为已定义。
 - 未采用：强制对齐 `createdAt=C`、重开窗口、夹取 `completedAt`、扩大容差、无条件绑定历史游标。
-- 待 R5-B 实现验证：PF-4 的 `2·tol` 界、AHEAD_GAP 分支、`UNPROVEN` 恢复门禁（见 `IMPLEMENTATION_ACCEPTANCE_PLAN.md` 的 `ACC-TIME-*`、`ACC-ADV-*`、`ACC-UNPROVEN-*`）。
+- 待 R5-B 实现验证：`e0/δ` 的记录与投影累计、AHEAD_GAP 分支、`UNPROVEN` 兼容与恢复门禁（见 `IMPLEMENTATION_ACCEPTANCE_PLAN.md` 的 `ACC-TIME-*`、`ACC-E0-*`、`ACC-ADV-*`、`ACC-UNPROVEN-*`）。

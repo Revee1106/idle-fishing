@@ -215,12 +215,12 @@
 | `completedAt` | `L(m_r)` | 映射在 `[createdAt, expiresAt]` 内 |
 
 - **恒等条件**：`cursorMs ≤ L(m)` 时 `target = mappedLogical = createdAt = cursorMs`（R4 常规路径）。
-- **AHEAD_GAP**：`cursorMs > L(m)` 时业务保留 `target=cursorMs`，广告仍取 `L`；`δ=cursorMs-L(m) ≤ 2·tol`（`PF-4`）。详见 `TIME_COORDINATE_PROOF.md`。
+- **AHEAD_GAP**：`cursorMs > L(m)` 时业务保留 `target=cursorMs`，广告仍取 `L`；`δ=cursorMs-L(m) ≤ 2·tol - e0`（`e0=L0-w0`，关系式，不是固定上界）。详见 `TIME_COORDINATE_PROOF.md` §3.1。
 - 因此 A1 §3.2 的"逐毫秒恒等"应理解为**条件恒等**；无条件恒等既不成立，也不应通过把 `createdAt` 拉到 `cursorMs` 来制造。
 
 ### 4.2 对 20 项时间量的补充结论
 
-1. `cursorMs`（第 3 项）：允许在 IO 期间滞后；A2 明确允许在已证明的 `WORLD_ONLY`/回调映射后**短暂超前** `L`，但受 `highWaterMs` 约束（`δ ≤ 2·tol`）。
+1. `cursorMs`（第 3 项）：允许在 IO 期间滞后；A2 明确允许在已证明的 `WORLD_ONLY`/回调映射后**超前** `L`，关系为 `δ ≤ 2·tol - e0`（`e0` 随基座追踪），不以固定上界作为降级阈值。
 2. `clock.highWaterMs`（第 4 项）：不只是上限校验，还是 `AHEAD_GAP` 的证明来源（`C ≤ H ≤ w+tol`）。
 3. `anchorLogicalMs/anchorMonoMs`（第 6/7 项）：由统一协调器取代；**禁止**在异步提交后用滞后 `C` 与新 `mono` 重建（`resetWorldAnchor` 缺陷）。
 4. `resetWorldAnchor`（第 8 项）：A2 结论为**删除该机制**，由 `resume/project` 与正式 `adBasis` 取代；同身份收养不得重置（`DP-A2-AUDIT03`）。

@@ -10,7 +10,7 @@
 ## 1. R5-B 建议实施范围（需待 R5-A2 审核通过并另行授权）
 
 - **允许修改生产源码**：
-  - `packages/game-application/src/ad-time.ts`：引入统一时间基座状态机（`PROVEN_FOREGROUND` / `BACKGROUND_AWAY` / `UNPROVEN_CURSOR_ONLY`），合并原 `anchorLogicalMs/anchorMonoMs` 职责，增加 `projectedLogical >= confirmedCursorMs` 校验及后台/恢复交接方法。
+  - `packages/game-application/src/ad-time.ts`：引入统一时间基座状态机（`PROVEN_FOREGROUND` / `BACKGROUND_AWAY` / `UNPROVEN_CURSOR_ONLY`），合并原 `anchorLogicalMs/anchorMonoMs` 职责；记录 `e0` 与 `δ=C-L(m)`（**不再要求** `projectedLogical >= confirmedCursorMs`）及后台/恢复交接方法。
   - `packages/game-application/src/application.ts`：移除独立 `anchorLogicalMs` / `anchorMonoMs` / `resetWorldAnchor()`；改写 `createGameRecord`、`adoptLoaded`、`sampleClock`、`onHide`、`hideTask`、`onShow`、`showTask`、`restoreForeground`（含严格保持“旧配置补算 → 广告收尾 → 新配置迁移”及 `PENDING_HIDE_COMMIT` 交接）。
 - **绝对禁止修改范围**：
   - `packages/contracts/`、`docs/`、`config/`、`packages/game-core/`、`packages/game-config/`
@@ -27,13 +27,13 @@
 1. 真实 `createdAt`（精确等于发起瞬间逻辑时间基座 `trueLogicalAtBegin`）
 2. 精确 `expiresAt`（`=== createdAt + cfg.ads.requestTimeoutMs`）
 3. 精确 `completedAt`（成功发奖场景严格等于接收逻辑映射值；失败场景为 `undefined`）
-4. 业务逻辑时间坐标与广告证据坐标关系（常规路径 `createdAt = L(m_b) = cursorMs`，误差 `0ms`；AHEAD_GAP 时允许 `0 < cursorMs - L(m_b) ≤ 2·tol`，且必须由 `INV-T04` 证据解释，禁止通过修改 `createdAt` 归零）
-5. 物理最新槽位 `cursorMs`（推进追平至当前逻辑时刻，且满足 `cursorMs <= clock.highWaterMs`）
+4. 业务逻辑时间坐标与广告证据坐标关系（常规路径 `createdAt = L(m_b) = cursorMs`，误差 `0ms`；AHEAD_GAP 时记录 `e0 = L0 - w0` 与 `δ = cursorMs - L(m_b)`，满足 `δ ≤ 2·tol - e0`，且全部广告消费者使用 `L`；禁止修改 `createdAt` 归零）
+5. 物理最新槽位 `cursorMs`（按场景完成有界推进；允许仍落后或按 `WORLD_ONLY` 推进到恢复终点，**不要求**通过无限追加提交追平实时墙钟；`cursorMs <= clock.highWaterMs`）
 6. 广告物理终态（`REWARDED` / `FAILED` + 精确 `failureCode` / `CANCELLED`）
 7. 奖励及配额次数（`usedByDay[quotaDay][quotaGroup]`、加速 `speedUntil` / 扩展 `nextOfflineExtensionMs` / 预留释放等仅生效 1 次）
 8. 业务流水（`GOLD` 广告精确生成 1 条 `reason === 'AD'` 金币流水；非 `GOLD` 或失败为 0 条）
-9. 离线会话及报告数量（`Object.keys(reports).length` 与实际完整后台次数一一对应，无重复报告、无遗漏报告）
-10. 离线区间覆盖情况（`report.startedAt`、`report.endedAt`、双后台场景下 `report2.startedAt >= report1.endedAt` 且无缝覆盖后台停驻区间）
+9. 离线会话及报告数量（按冻结场景判定：真实 `Δ>0` 后台对应一个 `offline` 会话与一份报告；`Δ=0 && C>=a` 且无未覆盖区间时**允许零报告**；`HIDE1→SHOW1→HIDE2` 在恢复中断时允许一份合并报告。不得无理由新增报告，也不得遗漏真实区间）
+10. 离线区间覆盖情况（`report.startedAt/endedAt` 与 `offline.startedAt/deadline/settledUntil` 连续覆盖真实后台；边界相等合法；不得重叠；不得用首尾相接替代 `acc/lostMs/额度` 断言）
 11. 不重复结算（同一后台区间只产出一份报告；已 `REWARDED` / `COMPLETED` 广告绝不二次发奖）
 12. 不遗漏合法结算责任（每次完整 `HIDE` 后台驻留后要么存在 `offline` 会话，要么在下次 `SHOW` 后转化为完整报告）
 13. 后续业务连续性（场景收尾后发送 `START_FISHING` 等合法玩家命令必须返回 `ok: true` 且物理推进）
@@ -47,10 +47,10 @@
 | **ACC-AD-01..06** | **广告 6 个全阶段** | 1. 恢复前已有活动广告（`SHOWING`，收到回调后 `HIDE` 进冻结再恢复）；<br>2. 恢复期间（`OFFLINE` / 最终报告 barrier 内）收到有效/过期/不可信回调；<br>3. 恢复完成后新发起广告；<br>4. 新广告发起后 `100ms` 合法完成；<br>5. 正常超时（`expiresAt + 1` → `AD_EXPIRED`，看门狗兜底 `AD_ABANDONED`）；<br>6. 紧接发起下一条新广告并完成。 | 恢复前/中已登记回调按登记瞬间 `mapping` 不可变执行（INV-T08）；恢复后新广告不提前过期（INV-T01）；连续多条广告配额/终态连续递增且无旧请求状态残留。 |
 | **ACC-LIFE-01..03** | **双入口对称性 + `HIDE→SHOW→HIDE` + 重复 `SHOW/HIDE`** | `direct`（`app.onHide/onShow`）与 `provider`（`FakeLifecycle.emit`）成对跑：<br>1. `HIDE -> SHOW (OFFLINE 推进中 barrier) -> HIDE`（复用原 `offline`）；<br>2. 连续重复 `HIDE -> HIDE`（间隔 5s）与重复 `SHOW -> SHOW`（`NO_CHANGE`/幂等不重置基座）；<br>3. `HIDE -> SHOW` 极短交错（`HIDE` 尚未出队时立刻 `SHOW`）。 | 两条入口产生逐字段等价的 `createdAt`/`completedAt`/报告数量/物理状态；复用旧会话不额外发报告；重复 `SHOW` 不破坏连续单调基准。 |
 | **ACC-LIFE-04..07** | **三大写盘窗口 `HIDE`（最终报告 / 奖励收尾 / 配置迁移）** | `direct` 与 `provider` 双入口分别在以下 barrier 内触发 `HIDE`，后台驻留 `65,000ms` 后再 `SHOW`：<br>1. 最终报告 `commitCandidate(final)` barrier（原 `IND-B1`/`DP-B1`）；<br>2. 恢复中 `concludeAdsOnRecovery` 写 `COMPLETED` 及写 `REWARDED` barrier；<br>3. `upgradeSaveConfiguration` (`MIGRATING`) barrier（原 `DP-B2`）。 | 在报告/迁移提交期间 `HIDE` 后，`hideTask` 在 FIFO 出队时创建 `offline #2` 承接 65s 后台区间；若存在未决广告且延迟在 `HIDE` 后完成，按 `away` 映射并留待下次 `SHOW`；下次 `SHOW` 生成报告 #2（`report2.startedAt >= report1.endedAt`）；新广告 `100ms` 完成 `REWARDED`。 |
-| **ACC-CUSTOM-01..03** | **自定义存档端口 + `HIDE` 失败恢复** | 1. 冷加载滞后历史游标发起广告 → `AD_TIME_UNVERIFIED`（守住原 R4 用例）；<br>2. 新开局/对齐后 `HIDE` 失败（`CLOCK_ERROR` / 写失败）经过 `65,000ms` 再 `SHOW`（原 `IND-A3`/`DP-A3`）；<br>3. 自定义端口 `recoverSave` 同进程恢复（验证 `R5-AUDIT-03`）。 | 滞后冷加载诚实 `AD_TIME_UNVERIFIED`；`HIDE` 失败后 `SHOW` 经 `suspended` 投影统一对齐业务与广告坐标，新广告 `100ms` 完成 `REWARDED`。 |
+| **ACC-CUSTOM-01..03** | **自定义存档端口 + `HIDE` 失败恢复** | 1. 冷加载滞后历史游标发起广告：`BEGIN_AD` 成功、请求 `SHOWING`，回调固定 `AD_TIME_UNVERIFIED`（守住原 R4 用例）；<br>2. 新开局/对齐后 `HIDE` 失败（`CLOCK_ERROR` / 写失败）经过 `65,000ms` 再 `SHOW`（原 `IND-A3`/`DP-A3`）；<br>3. 自定义端口 `recoverSave` 同进程恢复（验证 `R5-AUDIT-03`）。 | 冷加载诚实 `AD_TIME_UNVERIFIED` 且不产生 `completedAt`/配额；`HIDE` 失败后 `SHOW` 经 `suspended` 投影统一对齐业务与广告坐标，新广告 `100ms` 完成 `REWARDED`；同进程恢复不重置基座。 |
 | **ACC-COLD-01..02** | **冷启动 vs 同进程恢复** | 1. 后台中 `reopen()` 冷启动：丢失内存证据，原活体 `SHOWING` 终结为 `AD_ABANDONED`，合成本次恢复后新开广告 `100ms` `REWARDED`；<br>2. 同进程 `FROZEN -> recoverSave` 恢复：保留有效内存 `away`/`anchors`/`pendingAdReceipt`。 | 冷启动不伪造历史内存证据，新广告坐标对齐；同进程恢复不断开已有有效证据链。 |
 | **ACC-GEN-01** | **删除与新世代隔离** | 旧世代存在活动广告与 `PROVEN_FOREGROUND` 锚点 → `requestDelete` → `confirmDelete` → 经过 65s → `startNewGame`（首提交 barrier 推进 65s）→ 新开广告。 | 旧请求与旧 `anchors` 彻底隔离清除；新世代在 65s 首提交后新开广告仍 `REWARDED`。 |
-| **ACC-CLOCK-01..03** | **单调重置与墙钟异常边界** | 1. 前台单调回退 `mono < active.mono`；<br>2. 恢复期墙钟 `< highWaterMs` → `CLOCK_ERROR` → 墙钟恢复 → `onShow()`/`recoverSave()` 重入；<br>3. 后台墙钟漂移导致 `completedAt > projectedLogical` 时 `resume` 保护检查。 | 单调重置后前台广告拒绝（`AD_TIME_UNVERIFIED`），世界相对推进不断；`CLOCK_ERROR` 期间不伪造基座；后台超前边界诚实退回 `UNPROVEN_CURSOR_ONLY`（INV-T09）。 |
+| **ACC-CLOCK-01..03** | **单调重置与墙钟异常边界** | 1. 前台单调回退 `mono < active.mono`；<br>2. 恢复期墙钟 `< highWaterMs` → `CLOCK_ERROR` → 墙钟恢复 → `onShow()`/`recoverSave()` 重入；<br>3. 后台墙钟漂移使 `C > L(m)`（AHEAD_GAP）以及 `e0 ≠ 0` 的基座。 | 单调重置后广告证据降级为 `AD_TIME_UNVERIFIED`（业务仍按 BE-009 推进）；`CLOCK_ERROR` 期间不伪造基座；AHEAD_GAP 记录 `δ/e0`、广告仍在 `L` 上正常发奖，不以 `C` 提前超时。 |
 
 ---
 
@@ -100,8 +100,8 @@
 | `ACC-MIGRATE-03` | `MIGRATING` 提交中 `HIDE`（`DP-B2` 绿测化） | `hideTask` 不再 `NO_CHANGE`；新会话承接；`runStateValue` 不被抢设 |
 | `ACC-AUDIT-04` | 孤立后台 + 后台登记回调 + 65s 后 `SHOW`（`DP-A2-AUDIT04` 绿测化） | 新广告 `createdAt` 等于 `SHOW` 后 `L`；`cursor` 与 `wall` 同刻；`completedAt` 精确；旧回调映射不变 |
 | `ACC-CUSTOM-04` | 自定义端口同进程 `recoverSave` + 65s（`DP-A2-AUDIT03` 绿测化） | 不重置同身份基座；`lagMs === 0`；新广告 `REWARDED`；`completedAt = createdAt + 100ms` |
-| `ACC-ADV-01..03` | AHEAD_GAP：构造 `WORLD_ONLY` 墙钟漂移/已登记回调使 `C > L`；分别在 `δ=0`、`0<δ≤2tol`、`δ>2tol` | `δ=0` 常规恒等；`0<δ≤2tol` 广告仍 `REWARDED`，`createdAt=L`，`createdAt<=C`，`δ` 可解释；`δ>2tol` 降级 `AD_TIME_UNVERIFIED`（不夹取） |
-| `ACC-UNPROVEN-01..04` | mono 重置后广告拒绝；墙钟恢复但无证明事件不升级；HIDE→SHOW 重建后新广告成功；自定义端口/新世代 | 旧回调固定不可信；新广告仅在证明事件后 `REWARDED`；不永久拒绝 |
+| `ACC-ADV-01..03` | AHEAD_GAP：构造 `WORLD_ONLY`/已登记回调使 `C > L`；分别覆盖 `δ=0`、`δ>0` 且 `e0≠0`、PF-1 失效 | `δ=0` 常规恒等；`δ>0` 且 PF 可采纳：广告仍 `REWARDED`，`createdAt=L≤C`，`δ/e0` 被记录且可解释，**不按 δ 数值降级**；只有 PF-1 失效才把广告回调降为 `AD_TIME_UNVERIFIED`（不夹取），业务推进不受阻 |
+| `ACC-UNPROVEN-01..04` | mono 重置后广告仍可创建但回调不可信；墙钟恢复但无证明事件不升级；HIDE→SHOW 重建后新广告成功；自定义端口/新世代 | 旧回调固定不可信；UNPROVEN 下 `BEGIN_AD` 成功、最终 `AD_TIME_UNVERIFIED`、无 `completedAt`/配额；证明事件后新广告 `REWARDED`；不永久拒绝 |
 | `ACC-UNCERTAIN-01..03` | `COMPLETED` 写失败/`SAVE_UNCERTAIN`/恢复中重放 | `applyAdReward` 前态确定；奖励仅 1 次；`completedAt` 不变；配额/流水仅 1 条 |
 | `ACC-AD-07..08` | `HIDE` 在 `COMPLETED` 写入中、`REWARDED` 写入中 | 事务连续完成；`hideTask` 在其后建档；终态不可撤销；无可见性导致的中断 |
 | `ACC-TIME-08` | `createdAt/expiresAt/completedAt` 精确性 | `expiresAt = createdAt + cfg.ads.requestTimeoutMs`；`completedAt = L(m_r)`；无夹取、无重开 |
@@ -120,3 +120,20 @@
 8. 迁移前后旧配置权益锁定、新配置命令可用；
 9. 下一条广告与普通命令连续性；
 10. 不存在未解释的报告重叠/空洞。
+
+---
+
+## 6. 复审定点新增验收场景（F02/F03/F06）
+
+| 用例 ID | 场景 | 必验断言 |
+|---|---|---|
+| `ACC-E0-01..03` | 非零初始偏差：`adBasis` 的 `\|L0-w0\| = 0`、`tol/2`、`tol`；随后多次合法 `project` | 记录 `e0` 与 `δ = C - L(m)`；`δ ≤ 2·tol - e0` 仅作关系记录，不作为降级阈值；投影单步 `\|Δe0\| ≤ tol`；PF-1 失效时广告证据才降级 |
+| `ACC-E0-04` | 自定义端口连续 `HIDE→SHOW` 多轮（每次 `project`） | `e0` 可累计但不被静默夹取；累计到 PF-1 不成立时广告回调 `AD_TIME_UNVERIFIED`；业务推进不受阻 |
+| `ACC-EXP-01..03` | AHEAD_GAP 下回调时刻为 `expiresAt-1 / expiresAt / expiresAt+1` | `expiresAt-1`、`expiresAt`（含）`REWARDED`；`expiresAt+1` 精确 `AD_EXPIRED`；超时仲裁使用 `L`，不使用超前 `C` |
+| `ACC-UNPROVEN-05` | 冷加载自定义端口（原 R4 测试 358-381） | `BEGIN_AD` 成功；`SHOWING`；回调 `FAILED/AD_TIME_UNVERIFIED`；`completedAt === undefined`；`usedByDay[quotaDay].SPEED === undefined`；后续新广告仍可发起 |
+| `ACC-UNPROVEN-06` | UNPROVEN 下正常超时与看门狗 | 超时按 `C > expiresAt`；看门狗 `expiresAt-createdAt+5000ms` 兜底；不产生奖励/配额 |
+| `ACC-CELL-01..03` | `C<a`、`C=a`、`C>a`（HIDE 出队时） | `C<a`：先 `runAdvance(a)` 再开会话；`C=a`：直接开；`C>a`：不回滚、不重写报告，按报告覆盖/`δ` 解释；解释不了记 `AHEAD_UNEXPLAINED` |
+| `ACC-INTERVAL-11..13` | HIDE/SHOW 同时排在长任务后；`HIDE1→SHOW1(中断)→HIDE2→SHOW2` | 区分 bg1/bg2；恢复中断复用旧会话（一份报告）；报告已提交后再 HIDE 建新会话；不得把 SHOW1→HIDE2 无条件算作第二后台 |
+| `ACC-CROSSDAY-01..02` | 跨业务日 + GOLD 报告领取边界 | `quotaDay` 使用业务 `C`；GOLD 资格用 `report.claimExpiresAt` 与 `C`（D-11）；广告窗口用 `L`；三者口径分别断言，不混用 |
+| `ACC-SDK-01` | SDK 延迟启动 / 异步 `persistAdShowing` | `createdAt` 固定在请求创建采样；SDK 延迟与异步提交耗时只消耗窗口，不重开/不顺延 |
+| `ACC-AD-PHYS-01..02` | `COMPLETED` 与 `REWARDED` 分别故障 | 两者为两次独立物理提交；同一任务连续完成；任一失败由 `recoverSave` 按 `COMPLETED` 前态重放，奖励仅 1 次 |

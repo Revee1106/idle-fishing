@@ -18,7 +18,7 @@
 
 **与 `BE10-OBS-A` 的区别**：`BE10-OBS-A` 是"运行中热切配置 + 活体广告 → `MIGRATION_FAILED` 防御守卫"，正式路径不支持热切，故保持**非阻断观察项**，不重开。`R5-AUDIT-01` 是**生命周期所有权被 `runStateValue` 抢设导致 `hideTask` 被 `NO_CHANGE` 杀死**，与配置热切无关；`R5-AUDIT-02` 是**正式升级窗口中缺少前台/活体广告门控**。两者均不以 `BE10-OBS-A` 为整改依据。
 
-**AUDIT-04 的定量边界**：在 PF 可采纳时 `C - L(m) ≤ 2·tol`（`TIME_COORDINATE_PROOF.md` §2 PF-4）；`DP-A2-AUDIT04` 观测到的 65s 差异来自 `L` 与 `C` 的双轨原点，而不是 `mono` 旧采样单独造成。旧采样只会在 `conclude` 期间时钟前进时放大偏移，因此按 `QA-01` 统一收口，不新增协议改动。
+**AUDIT-04 的定量边界**：PF 可采纳时 `δ = C - L(m) ≤ 2·tol - e0`，其中 `e0 = L0 - w0` 随基座携带（`TIME_COORDINATE_PROOF.md` §2 PF-4）。`DP-A2-AUDIT04` 的 65s 差异来自 `L` 与 `C` 的双轨原点，而不是 `mono` 旧采样单独造成。
 
 ---
 
@@ -26,9 +26,9 @@
 
 完整证明见 [TIME_COORDINATE_PROOF.md](TIME_COORDINATE_PROOF.md)。要点：
 
-1. **PF 持续不变量**：`PF-1..PF-5`，其中 `C ≤ H ≤ w + tol` 且 `L(m) ≥ w - tol` ⇒ `C - L(m) ≤ 2·tol`；任何更大超前都意味着 PF 不可采纳，必须降级。
-2. **业务与广告不再共用 `max`**：业务 `T(m)=max(L(m),C)`；广告三元组严格取 `L`。A1 的 `target=mappedLogical` 只在 `C ≤ L` 时成立，A2 明确其在 `C > L` 时保留 `δ`，不强制对齐。
-3. `projectedLogical < C` 的合法转换：PF 可采纳 → 继续使用 `L` 创建/判定广告（`createdAt ≤ C` 由 `save-validation.ts:159` 保证），`δ` 由 `INV-T04` 解释；PF 不可采纳或 `δ > 2·tol` → `UNPROVEN_CURSOR_ONLY`，广告诚实 `AD_TIME_UNVERIFIED`，由 §3 的证明事件恢复。
+1. **PF 持续不变量**：`PF-1..PF-5`。`L(m)-w = e0 + Δm - Δw`，故 `L(m) ≥ w + e0 - tol`；结合 `C ≤ H ≤ w + tol` 得 `δ = C - L(m) ≤ 2·tol - e0`。**不声称固定全局上界**；`e0` 由基座携带，单次 `project` 变化 `≤tol`，正式恢复重锚。
+2. **业务与广告职责分离**：业务 `T=max(L,C)`；广告严格取 `L`。A1 的 `target=mappedLogical` 只在 `δ≤0` 时成立；`δ>0` 时保留 `δ`，不强制对齐。
+3. `projectedLogical < C` 的合法转换：PF 可采纳 → 继续使用 `L` 创建/判定广告（`createdAt ≤ C` 由 `save-validation.ts:159` 保证），`δ` 由 `INV-T04` 解释；只有 PF 不可采纳（`m<m0`、PF-1 失败、数值越界、配置缺失）才把**广告证据**降级为 `UNPROVEN_CURSOR_ONLY`，业务推进不受广告墙钟交叉校验额外阻断。
 4. 未采用任何禁止手段；`INV-T01..T04` 以 `CONDITIONAL_PROVEN` 给出，条件在文中显式列出。
 
 ---
@@ -57,12 +57,14 @@
 | **正常 `SHOW`（`resume`）** | 若 `version` 匹配且 `project` 成功 → `PF`（新世代）；否则 → `UNPROVEN` | `project(suspended)` 成功 → `PF`；失败 → `UNPROVEN`（`suspended` 保留） | `project` 无源 → 保持 `UNPROVEN`；仅当正式恢复给出 `adBasis` 或 `C==w` 的精确证明才进入 `PF` |
 | **自定义端口 `SHOW`（无 `restoreForeground`）** | 若 `C==wall && target==wall` → `PF`；否则 → `UNPROVEN` | `project` 成功 → `PF`；否则 `UNPROVEN` | 保持 `UNPROVEN`，直到对齐写入/证明事件 |
 | **新世代/删除** | `clear()` → `UNPROVEN`（或 `DELETED`） | 同左 | 同左 |
-| **`WORLD_ONLY` 结束** | 由 `adBasis` 重建 `PF`；`adBasis=null` → `UNPROVEN` 或按 `δ≤2tol` 保留 `PF` | 由 `resume` 决定 | 保持 |
+| **`WORLD_ONLY` 结束** | 由 `adBasis` 重建 `PF`；`adBasis=null` → `UNPROVEN`，或按 `δ`/PF 可采纳性保留 `PF` | 由 `resume` 决定 | 保持 |
 | **后台回调登记** | 不改变模式；固定 `mapping` | 由 `away` 映射；失败固定 `AD_TIME_UNVERIFIED` | 无 `away` → 固定 `AD_TIME_UNVERIFIED` |
 
-### 3.3 `UNPROVEN → 正常广告` 的必要条件（非永久拒绝）
+### 3.3 `UNPROVEN` 的公开业务契约与恢复条件（F03）
 
-必须同时满足：
+**公开契约不变**：`UNPROVEN` 下 `BEGIN_AD` 仍成功，请求 `CREATED→SHOWING`，`createdAt=C`、`expiresAt=createdAt+requestTimeoutMs`；回调在登记时固定为 `AD_TIME_UNVERIFIED`，终态 `FAILED`、`completedAt` 不存在、不消耗配额、不发奖；看门狗与正常超时保持 R4（超时按 `C > expiresAt`）。原 `r4-time-evidence.test.ts:358-381` 不受影响。
+
+恢复为 PF 后**只影响新广告**；旧回调不重解释。必要条件是出现 §3.1 中至少一种证明来源，并满足：
 
 1. 出现 §3.1 中至少一种**证明来源**，建立新的 `PROVEN_FOREGROUND` 世代（`active` 与 `anchors[]` 同刻写入）；
 2. 旧锚点世代关闭（`close(mono)`），新世代不与旧世代重叠（重叠回调仍 `AD_TIME_UNVERIFIED`）；
@@ -93,7 +95,7 @@
 | HIDE 到达阶段 | 是否已开始物理事务 | 允许暂停？ | 必须安全完成？ | 处理 |
 |---|---|---|---|---|
 | 结果已登记、`adResultTask` 尚未开始 | 否（仅内存 `pendingAdReceipt` 固定） | **是**（暂停"开始"） | 否 | `!foreground`/`offline` 时任务早退（`application.ts:1099`），保留固定映射，下一次 `SHOW` 由 `concludeAdsOnRecovery` 继续；不新增语义，R4 已有该延期路径 |
-| `advanceConfirmedTo` 提交中 | 是（已开始） | 否 | **是** | FIFO 原子性：`hideTask` 排在其后；本任务继续 `COMPLETED→REWARDED` |
+| `advanceConfirmedTo` 提交中 | 是（已开始） | 否 | **是** | FIFO 串行：`hideTask` 排在其后；本任务连续完成 `COMPLETED→REWARDED`（两次独立提交） |
 | `COMPLETED` 写入前（同一任务已推进） | 是 | 否 | **是** | 同上；不得因可见性回滚 |
 | `COMPLETED` 写入中 | 是 | 否 | **是** | IO 完成后继续 |
 | `COMPLETED` 已确认、`REWARDED` 写入前 | 是 | **否** | **是** | 同一任务立即写 `REWARDED`；**不采纳 A1 的"延期 COMPLETED/发奖"路径**（见 §5.2） |
@@ -108,7 +110,7 @@
 - **D-18 活动广告预留**：`reward` 在创建时锁定，`applyAdReward` 使用 `COMPLETED` 前态与锁定奖励，确定性可重放。
 - **`rewardAt` 冻结**：按 `FINAL_DESIGN_SPEC.md` §6，`rewardAt = before.cursorMs`（已确认 `COMPLETED` 物理前态）；它由先执行的 `advanceConfirmedTo(mapping.logical)` 决定，不在发奖或迁移时用处理时刻重算。
 - **FINAL_DESIGN_SPEC §2.6 顺序**：旧配置补算 → 广告收尾 → 配置迁移 → 开放命令。A2 在 L3 中新增"存在活体广告/未结 offline 时不得开始迁移"，从结构上保证顺序；`DP-A2-AUDIT02` 证明 R4 缺失该门控。
-- **为什么不能"延期 COMPLETED 发奖"**：`COMPLETED` 的写入是广告事务的确定性前态；把 `COMPLETED` 本身延期到下一次 `SHOW`，会让 `completedAt` 与业务游标/离线结算的相对顺序变得依赖平台可见性，超出冻结语义授权。A2 结论：**只能在事务开始前暂停，开始后必须原子完成**；恢复期重放只针对已冻结的 `COMPLETED` 前态。若未来要求延迟 `COMPLETED`，需设计方正式修改 D-09/§2.6，本阶段不扩大授权（不触发 `DESIGN_BLOCKED`，因为当前设计不需要该延期）。
+- **为什么不能"延期 COMPLETED 发奖"**：`COMPLETED` 的写入是广告事务的确定性前态；把 `COMPLETED` 本身延期到下一次 `SHOW`，会让 `completedAt` 与业务游标/离线结算的相对顺序变得依赖平台可见性，超出冻结语义授权。A2 结论：**只能在事务开始前暂停；一旦开始，就在同一 FIFO 业务任务内连续完成两次独立物理提交（`COMPLETED`、`REWARDED`），不是单一原子事务**；任一提交失败由 `recoverSave` 按冻结协议以 `COMPLETED` 前态确定性重放。若未来要求延迟 `COMPLETED`，需设计方正式修改 D-09/§2.6，本阶段不扩大授权。
 - **不追溯收益**：迁移不重算旧奖励；报告 `adRewardGold` 与 `adClaimed` 不可变。
 
 ---
@@ -161,7 +163,7 @@
 
 **剩余风险（进入 R5-B 前需实现验证）**：
 
-1. `PF-4` 的 `2·tol` 界依赖 BE-009 `highWater`/`tol` 原校验；R5-B 必须用边界测试证明不放大容差。
+1. `PF-4` 的关系 `δ ≤ 2·tol - e0` 依赖 `e0` 追踪与 BE-009 `highWater/tol` 原校验；R5-B 必须用 `ACC-E0-*` 证明不放大容差、不假定 `e0=0`。
 2. `AHEAD_GAP` 分支在真实平台很少出现，需构造 `WORLD_ONLY` + 墙钟漂移用例验证 `createdAt ≤ cursor` 与回调不被误判。
 3. `UNPROVEN` 恢复门禁必须证明"仅时钟正常不升级"；`IND-C2`/`IND-D1` 已给出现有证据，R5-B 补自定义端口与新世代。
 4. `hideTask` 在 `PENDING` 期间写失败后，`recoverSave` 的首要动作需保证"先物理裁决、后合成"，避免 `SAVE_UNCERTAIN` 双开。

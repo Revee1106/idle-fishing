@@ -35,3 +35,22 @@
 | 5 | 五项设计收口 `R5-DESIGN-01～05` | `DONE` | `TIME_COORDINATE_PROOF.md`、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md`、`DESIGN_REVIEW_RESPONSE.md`、`LIFECYCLE` §5–§7、`PROPOSED` §3 |
 | 6 | 设计文档终校与验收方案更新 | `DONE` | 10 份原文档 + 4 份新增文档 |
 | 7 | 受保护范围检查、提交并推送 | `DONE` | 任务书提交 `41f15b3`；A2 交付提交 `46dce77`；已推送 `origin/dev/be-010`（远端 `46dce77`）；仅 `reports/backend/BE-010-R5/`，零生产源码改动 |
+
+---
+
+# R5-A2 复审修订 · 定点推进记录
+
+- **起点**：`85acf5e5d5ac878c070ff813aeb77af6dd16c05c`
+- **状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（待冻结裁决）
+- **任务书**：`TASK-A2-REVIEW-REWORK.md`
+
+| 步骤 | 内容 | 状态 | 产物 |
+|---|---|---|---|
+| R1 | 归档复审任务书 | `DONE` | `TASK-A2-REVIEW-REWORK.md` |
+| R2 | F01：补齐 40 个被 `*.log` 忽略的真实证据日志 | `DONE` | 提交 `b2e4c75`；远端克隆 61/61、8/8、6/6、A1 4/4；见 `REMOTE_EVIDENCE_VERIFICATION.md` |
+| R3 | F02：`e0` 数学修订 | `DONE` | `TIME_COORDINATE_PROOF.md`、`PROPOSED_TIME_MODEL.md`、`INVARIANT_VERIFICATION_MATRIX.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN.md` |
+| R4 | F03：UNPROVEN 保留 R4 公开契约 | `DONE` | 同上 + `LIFECYCLE_TRANSITION_DESIGN.md` §6 |
+| R5 | F04：责任算法细化（通知/出队采样、C<a/=a/>a、交错、报告窗口） | `DONE` | `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §5 |
+| R6 | F05：清除文档冲突 | `DONE` | `LIFECYCLE` §3/§4、`INVARIANT` 重写、`PROPOSED` §3.2/3.3、`ACCEPTANCE` |
+| R7 | F06：时间消费者统一矩阵 | `DONE` | `R5_B_DESIGN_BASELINE.md` §6 |
+| R8 | 生成唯一设计入口与复审报告 | `DONE` | `R5_B_DESIGN_BASELINE.md`、`A2_REVIEW_REWORK_REPORT.md` |

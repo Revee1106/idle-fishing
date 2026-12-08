@@ -91,30 +91,29 @@ export type TimeCoordinateMode =
      - 在 `WORLD_ONLY` 之前采样的 `(mono, wall)` 定义了报告时刻的逻辑目标 `worldAtSample`（或 `worldTarget`）。注意：若 `worldTarget === worldAtSample` 且 `Math.abs(finishedWall - worldAtSample) <= tolerance`，则 `{ logical: worldAtSample, mono: finishedMono, wall: finishedWall }` 是已经证明对应同一时刻的基准！
      - `WORLD_ONLY` → `commitCandidate(final)` → `concludeAdsOnRecovery` → `upgradeSaveConfiguration` 依次完成后（期间若未再次 `HIDE` 且 `platformVisible === true`）：
        - **禁止调用无参 `resetWorldAnchor()`（即禁止把 `final.cursorMs` 绑到后置 `mono`）**。
-       - 如果 `adBasis` 合法有效且 `concludeAdsOnRecovery` 未将 `state.cursorMs` 推到超过该直线预测值（即 `project(adBasis, nowMono, nowWall) >= state.cursorMs`）：直接以 **`adBasis` 原点（`mono = finishedMono, logical = worldAtSample`）** 建立唯一 `PROVEN_FOREGROUND`（`active` + 新 `anchors` 世代，或以 `(nowMono, nowWall)` 沿 `adBasis` 投影得 `projectedLogical`，前提是保证业务 `sampleClock()` 亦从同一 `(projectedLogical, nowMono)` 出发！）。
+       - 如果 `adBasis` 合法有效：直接以 **`adBasis` 原点（`mono = finishedMono, logical = worldAtSample`）** 建立唯一 `PROVEN_FOREGROUND`（`active` + 新 `anchors` 世代），或以 `(nowMono, nowWall)` 沿 `adBasis` 投影得 `projectedLogical`。**不再要求 `projectedLogical >= state.cursorMs`**：若 `projectedLogical < C`，按 AHEAD_GAP 记录 `δ = C - projectedLogical`（PF-4），业务不被回退、广告仍取 `L`；若 `projectedLogical ≥ C` 则为常规落后。
        - **注意细节**：沿 `adBasis` 投影得 `(projectedLogical, nowMono, nowWall)` 与直接把 `active` 设为 `{ logical: projectedLogical, mono: nowMono, wall: nowWall }` 是**同一条直线**（因为 `projectedLogical + (futureMono - nowMono) === adBasis.logical + (nowMono - adBasis.mono) + (futureMono - nowMono)`）！R4 之所以错，是因为 L1516 把 `AdTimeEvidence` 设在了 `projectedLogical` 处，而 L1515 却把 `anchorLogicalMs` 设在了滞后的 `final.cursorMs` 处！在方案 B 中，统一协调器只有这**一个** `(projectedLogical, nowMono)`，因此 **0ms 失步**！
    - **自定义端口 `HIDE` 失败后 `SHOW`（`DP-A3`）** & **`BACKGROUND + !offline` 返回 `RUNNING`**：
      - 在 `showTask` 与 `restoreForeground` 中，**禁止先调用 `resetWorldAnchor()` 绑定滞后 `state.cursorMs`**。
      - 统一调用协调器的 `resume(...)`：
-       - 若从 `suspended`（`PROVEN_FOREGROUND` 挂起基座）成功投影出 `projectedLogical >= state.cursorMs`：协调器进入 `PROVEN_FOREGROUND`，唯一的 `(logical, mono)` 原点即 `{ logical: projectedLogical, mono, wall }`。下一次 `dispatch` / `BEGIN_AD` / `tick` 自动沿此坐标推进 `cursorMs` 至 `projectedLogical + Δmono`，绝不发生 65s 滞后！
-       - 若无 `suspended` 或投影失败（如冷加载自定义端口、`mono` 回退或时钟漂移）：协调器保持/进入 `UNPROVEN_CURSOR_ONLY`（`worldFallback = { logical: state.cursorMs, mono }`），**`active` 保持 `undefined`**，广告回调诚实判 `AD_TIME_UNVERIFIED`（守住 `r4-time-evidence.test.ts:358-381`）。
+       - 若从 `suspended`（`PROVEN_FOREGROUND` 挂起基座）成功投影：协调器进入 `PROVEN_FOREGROUND`，唯一的 `(logical, mono)` 原点即 `{ logical: projectedLogical, mono, wall }`。**不再要求 `projectedLogical >= C`**：`projectedLogical < C` 按 AHEAD_GAP 记录 `δ`；`projectedLogical ≥ C` 为常规落后。下一次 `dispatch` / `BEGIN_AD` / `tick` 沿此坐标推进，广告不会被 65s 滞后错杀。
+       - 若无 `suspended` 或投影失败（冷加载自定义端口、`mono` 回退或时钟漂移）：协调器保持/进入 `UNPROVEN_CURSOR_ONLY`（`worldFallback = { logical: C, mono }`），`active = undefined`；此时 **R4 公开行为保持不变**：`BEGIN_AD` 仍成功并进入 `SHOWING`，回调固定 `AD_TIME_UNVERIFIED`，`completedAt` 不存在，不消耗配额（守住 `r4-time-evidence.test.ts:358-381`）。
 
-### 3.3 防护边界：当已确认 `state.cursorMs > projectedLogical` 时（A2 重定义）
+### 3.3 防护边界：`C` 与 `L(m)` 的判断顺序（A2 统一）
 
-`projectedLogical = L(m)`。与 A1 不同，A2 **不无条件降级**，按证据强度分三档：
+统一判断顺序（**不是**按 `δ` 数值分档）：
 
-1. **PF 可采纳且 `δ = cursorMs - L(m) ≤ 2·tol`**（`PF-1/PF-4`）：
-   - 业务推进保持 `target = cursorMs`（不倒退）；
-   - 广告继续在 `L` 上创建/判定：`createdAt = L(m_b)`、`completedAt = L(m_r)`、`expiresAt` 不变；
-   - `δ` 作为 `INV-T04` 的"已确认游标超前偏移"保留，来源必须是已提交事务（`WORLD_ONLY` 终点、已登记回调映射、同身份收养）。
-   - 这是**有证明的坐标分离**，不是强制对齐。
-2. **PF 可采纳但 `δ > 2·tol`**：说明 PF 资料本身不可采纳（单调/墙钟越界），按第 3 档处理，**禁止**用 `max` 掩盖。
-3. **PF 不可采纳**（`m < A.mono`、墙钟越界、`project` 失败）：
-   - 降级 `UNPROVEN_CURSOR_ONLY`，`worldFallback = { logical: cursorMs, mono: m }`，`active = undefined`；
-   - 广告诚实 `AD_TIME_UNVERIFIED`（不产生 `completedAt`）；
-   - 按 `LIFECYCLE_TRANSITION_DESIGN.md` §6 的证明事件恢复，不因"时钟后来正常"自动升级。
+1. 先判定 PF 可采纳：`m ≥ m0`、样本为安全整数、`H - w ≤ tol`、`|(m-m0)-(w-w0)| ≤ tol`。
+   - 不可采纳 → 广告证据进入 `UNPROVEN_CURSOR_ONLY`；**业务推进仍按 BE-009 原门禁**，不因广告墙钟交叉校验失败额外阻断。
+2. PF 可采纳时计算 `δ = C - L(m)` 并记录 `e0 = L0 - w0`（`δ ≤ 2·tol - e0` 只是关系，不是合法性阈值）。
+   - `δ ≤ 0`：常规落后，`target = L(m)`。
+   - `δ > 0`：AHEAD_GAP。业务 `target = C`；广告仍取 `L`；`createdAt = L(m_b) ≤ C`。
+3. 广告合法性只要求：`createdAt = L`、`expiresAt = createdAt + requestTimeoutMs`、接收映射 = `L`、超时仲裁 = `L`（UNPROVEN 用 R4 的 `C > expiresAt`）。
+4. 只有 PF-1/PF-2 失败、安全整数越界、配置缺失才降级；**不因 `δ` 大、不因 `e0` 非零而降级**。
 
-**禁止**：把 `active.logical` 篡改为 `cursorMs`、把 `createdAt` 改为 `cursorMs`、把 `completedAt` 夹取到 `expiresAt`、放大 `tol`。`DP-A2-AUDIT04` 的红测（`lag=65100ms`）就是 AHEAD_GAP 被旧 `resetWorldAnchor` 错误处理后的实际后果。
+**关于 `e0` 与累计**：`resume/project` 不把 `wall` 重写为 `logical`，`e0_new = e0_prev + [(m-m0)-(w-w0)]`，单步 `|Δe0| ≤ tol`；正式存档每次 SHOW 由 `adBasis`（`|e0|≤tol`）或精确 `C==w`（`e0=0`）重锚，因此不跨正式恢复世代累计。自定义端口多次 `project` 可累计；累计到 PF-1 不成立即降级，不使用不可证明的 `e0`。**不声称固定全局上界**，也不为此扩大 `clockToleranceMs`。
+
+**禁止**：把 `active.logical` 或 `createdAt` 篡改为 `C`、把 `completedAt` 夹取到 `expiresAt`、放大 `tol`、用 `max` 掩盖坐标问题。`DP-A2-AUDIT04` 的 `lag=65100ms` 是旧 `resetWorldAnchor` 把 `C` 与 `L` 拆成两轨的实际后果。
 
 ### 3.4 `adoptLoaded()` 的同身份 vs 换代处理（A2 确认，修复 `R5-AUDIT-03`）
 
@@ -124,7 +123,7 @@ export type TimeCoordinateMode =
 ### 3.5 新增：恢复矩阵与广告事务交接
 
 - `R5-DESIGN-02` 的完整模式转换见 `LIFECYCLE_TRANSITION_DESIGN.md` §6。
-- `R5-DESIGN-04` 的广告物理事务阶段见 `DESIGN_REVIEW_RESPONSE.md` §5：**事务开始前可暂停；一旦开始（`advanceConfirmedTo`/`COMPLETED`）必须原子完成 `COMPLETED→REWARDED`；不接受 A1 的"延期 COMPLETED"路径**。
+- `R5-DESIGN-04` 的广告物理事务阶段见 `DESIGN_REVIEW_RESPONSE.md` §5：**事务开始前可暂停；一旦开始（`advanceConfirmedTo`/`COMPLETED`），在同一 FIFO 任务内连续完成 `COMPLETED→REWARDED`（两次独立物理提交，不是单一原子事务）**；不接受 A1 的"延期 COMPLETED"路径。
 
 ### 3.5 禁止清单核查（§8 必核）
 
