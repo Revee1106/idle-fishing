@@ -26,6 +26,7 @@
 | CF-013 | 2026-12-04 DeepSeek 整改 BE-009、Codex 审核 FE-002、Gemini 实现 FE-002 | 当时按任务安排的不同角色，不代表长期绑定 |
 | CF-014 | 2026-12-07 ChatGPT 主控、DeepSeek 后端、Gemini Neon 前端、Claude Opus 5.5 独立验收 | 当时阶段性安排；2026-12-08 用户明确当前主要模型池及动态角色原则，后者优先 |
 | CF-015 | 助手曾建议 Astra 永久负责总设计/最终复审，或 DeepSeek/Gemini 永久固定后端/前端 | 这些建议不构成用户决策；若被写入过任何摘要，应删除固定角色含义 |
+| CF-016 | 旧助手摘要曾把 BE-008 写成 FINAL_PASS/FROZEN | 当前可核实的 dev/be-008 HEAD 为 `90fb179b...`，历史任务状态为 `BE-008_R2_READY_FOR_REVIEW`；R2 的 137/137 子项 PASS 不等于整体 FINAL_PASS。按 READY_FOR_REVIEW 管理，等待独立审核和负责人裁决 |
 
 当前有效规则：主要模型池为 GPT-6.2 Sol、GPT-6.2 Astra、Gemini Neon High、Gemini Hydrogen High、DeepSeek 4.1 Flash 1017；角色按任务及额度动态分配。独立审核仍须与该候选实现者分离。
 
