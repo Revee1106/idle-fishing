@@ -1,5 +1,13 @@
 # AGENTS.md - Idle Fishing
 
+## 新对话上下文恢复（强制）
+- 每个新对话开始项目工作前，先阅读根目录 `PROJECT_CONTEXT.md`，再阅读 `DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`ISSUES.md`。
+- 根据任务读取对应分支的最新任务书、专项报告和冻结基线；读取前必须核实 GitHub 远端分支 HEAD。
+- 本文件与 `PROJECT_CONTEXT.md` 只负责规则和导航，不取代正式设计、任务书、独立审核材料和冻结授权。
+- `PREREQUISITES_READY` 不等于 `AUTHORIZED`；没有正式任务书和项目负责人明确授权，不得开始实现。
+- `READY_FOR_REVIEW` 不等于 `FINAL_PASS`；实现者自审不能替代独立审核。
+- 正式冻结代码 SHA、远端分支 HEAD、冻结归档提交 SHA 必须分别记录。
+
 ## 项目定位
 单 Git 仓库、多模块、前后端分离开发。前端和后端由两个独立 AI 负责。
 本项目初期不建设实际服务端；“后端”指客户端及 Node.js 共用的 TypeScript 业务规则引擎。
@@ -18,7 +26,7 @@
 后端 AI 维护：packages/game-core/、packages/game-application/、packages/game-config/、apps/simulator/、tests/backend/、reports/backend/。
 前端 AI 维护：apps/game-client/、tests/frontend/、reports/frontend/。
 联调共享：tests/integration/、tests/fixtures/、reports/integration/。
-根目录构建配置、锁文件和公共工具必须在任务开始前指定唯一修改责任方。禁止两个 AI 同时修改同一共享文件。
+根构建配置、锁文件和公共工具必须在任务开始前指定唯一修改责任方。禁止两个 AI 同时修改同一共享文件。
 
 ## 模块依赖
 - contracts 不依赖其他业务模块。
