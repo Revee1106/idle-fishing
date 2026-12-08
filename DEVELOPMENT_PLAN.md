@@ -29,7 +29,7 @@
 |---|---|---|---|
 | BE-010 R5-B | 广告时间模型生产实现 | NOT_STARTED / NOT_AUTHORIZED | F07 独立审核、负责人裁决、正式任务书及授权 |
 | FE-004 | 前端后续集成 | NOT_STARTED / NOT_AUTHORIZED | FE-003 独立审核及最终裁决、正式任务书及授权 |
-| PM-002 | 对话生命周期、角色授权、GitHub 同步与任务交接协议 | PM-002_READY_FOR_REVIEW；独立审核者待分配 | [正式任务与启动登记](reports/project-governance/PM-002/TASK.md)；[候选交付](reports/project-governance/PM-002/DELIVERY.md)；审核、冻结及合并需独立授权 |
+| PM-002 | 对话生命周期、角色授权、GitHub 同步与任务交接协议 | PM-002_READY_FOR_REVIEW；Gemini Hydrogen High 独审已授权，待接手 | [正式任务与启动登记](reports/project-governance/PM-002/TASK.md)；[候选交付](reports/project-governance/PM-002/DELIVERY.md)；[独审任务书](reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md)；冻结及合并需独立授权 |
 | PM-003 | 新对话恢复验收 | PLANNED | PM-002 完成 |
 
 ## 4. 基线和授权规则
