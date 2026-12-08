@@ -268,8 +268,8 @@
 | BE-008 | `BE-008_R2_READY_FOR_REVIEW`（非 FINAL_PASS） | R2 包含广告资格与命令共用同步纯读取检查、FROZEN 初始化门禁等；远端候选已推送，但不得从验收矩阵中的 PASS 子项推导整体 FINAL_PASS | [ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ACCEPTANCE_MATRIX.md)；[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ISSUE_REPORT.md)；候选/dev/be-008 HEAD `90fb179b029bbe3a894118bfe2fd93d53eacec3d` |
 | BE-009 | FINAL_PASS / FROZEN | 存档一致性、恢复和对象身份完整性；正式冻结代码 SHA 见上文 | `reports/backend/BE-009-FINAL/` |
 | FE-002 | FINAL_PASS / FROZEN | 前端重试、正式/开发隔离和交互验收；冻结时消费 BE-008 基线 | `reports/frontend/FE-002-FINAL/` |
-| BE-010 | F07 设计返工待独立审核 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`；未冻结，R5-B 未授权 | `dev/be-010` 的 R5 报告 |
-| FE-003 | R3 候选待独立审核 | `FE-003_R3_READY_FOR_REVIEW`；未 FINAL_PASS，FE-004 未授权 | `dev/fe-003` 的 R3 报告 |
+| BE-010 | F07 设计返工待独立审核 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`；未冻结，R5-B 未授权 | [原始 TASK-A2](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2.md)、[后续 TASK-A2-REVIEW-REWORK](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md)、F07 报告及设计基线 |
+| FE-003 | R3 候选待独立审核 | `FE-003_R3_READY_FOR_REVIEW`；未 FINAL_PASS，FE-004 未授权 | [原始 R3 TASK.md](https://github.com/Revee1106/idle-fishing/blob/dev/fe-003/reports/frontend/FE-003-R3/TASK.md)、R3 实施报告和问题矩阵 |
 
 > 以上任务行严格区分实现/自审、历史助手独立审核结论、下游任务基线引用和负责人最终授权。历史助手曾给出 REVIEW PASS，不等于负责人已经批准冻结；下游报告把某 SHA 当作冻结基线，也只证明当时的工程依赖关系。没有独立审核原始材料或负责人冻结授权时，不得把任务登记为正式 FROZEN。
 
