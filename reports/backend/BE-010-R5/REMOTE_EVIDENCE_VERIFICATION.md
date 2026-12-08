@@ -43,7 +43,7 @@ git status --porcelain   # 0
 |---|---|---|
 | Gemini 原始 61 项 | `cd original-materials && sha256sum -c <(去 BOM 的 evidence/SHA256SUMS.txt)` | **61/61 OK** |
 | 原探针复跑 8 项 | `cd reproduction && sha256sum -c SHA256SUMS.txt` | **8/8 OK** |
-| A2 红测 6 项 | `cd design-probes-a2 && sha256sum -c SHA256SUMS.txt` | **6/6 OK** |
+| A2 红测 6 项 | `cd design-probes-a2 && sha256sum -c SHA256SUMS.txt` | **6/6 文件哈希 OK**（非测试通过；测试为 `3 tests / 0 pass / 3 fail`，预期 RED） |
 | A1 原始证据 4 项 | `sed -n '2,5p' evidence/design-probes-a1/SHA256SUMS.txt \| tr -d '\r' \| sha256sum -c -` | **4/4 OK** |
 | 远端 evidence 文件总数 | `git ls-tree -r --name-only origin/dev/be-010` | `83` |
 | 其中 `.log` | 同上 | `42`（40 新增 + A1 的 `baseline-check.log`、`design-probes-a1.log`） |
@@ -58,6 +58,7 @@ git status --porcelain   # 0
 
 ## 5. 结论
 
-- **Gemini 原始 61/61、reproduction 8/8、design-probes-a2 6/6、A1 证据 4/4**，全部在远端独立克隆中通过。
+- **Gemini 原始 61/61、reproduction 8/8、design-probes-a2 6/6、A1 证据 4/4**，全部为**远端文件的 SHA-256 校验数量**，不代表任何测试通过。
+- A2 设计探针实际结果：`3 tests / 0 pass / 3 fail`（`DP-A2-AUDIT02/03/04` 预期 RED）；F07 当前只有设计推演与验收方案，**尚无 F07 专项运行时绿测**。
 - 远端文件树包含清单内全部路径；无缺失、无伪造、无重新生成。
 - 最终文档提交后，证据 blob 不再变化；最终分支 SHA 与远端一致性在交付报告中确认。

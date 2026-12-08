@@ -132,7 +132,7 @@
 | `ACC-EXP-01..03` | AHEAD_GAP 下回调时刻为 `expiresAt-1 / expiresAt / expiresAt+1` | `expiresAt-1`、`expiresAt`（含）`REWARDED`；`expiresAt+1` 精确 `AD_EXPIRED`；超时仲裁使用 `L`，不使用超前 `C` |
 | `ACC-UNPROVEN-05` | 冷加载自定义端口（原 R4 测试 358-381） | `BEGIN_AD` 成功；`SHOWING`；回调 `FAILED/AD_TIME_UNVERIFIED`；`completedAt === undefined`；`usedByDay[quotaDay].SPEED === undefined`；后续新广告仍可发起 |
 | `ACC-UNPROVEN-06` | UNPROVEN 下正常超时与看门狗 | 超时按 `C > expiresAt`；看门狗 `expiresAt-createdAt+5000ms` 兜底；不产生奖励/配额 |
-| `ACC-CELL-01..03` | `C<a`、`C=a`、`C>a`（HIDE 出队时） | `C<a`：先 `runAdvance(a)` 再开会话；`C=a`：直接开；`C>a`：不回滚、不重写报告，按报告覆盖/`δ` 解释；解释不了记 `AHEAD_UNEXPLAINED` |
+| `ACC-CELL-01..03` | `C<a`、`C=a`、`C>a`（HIDE 出队时） | `C<a`：先 `runAdvance(a)` 再开会话；`C=a`：直接开（除非 `b<=start`）；`C>a`：不回滚、不重写报告，必须 `explainAhead` 来源链/报告；数值 `δ` 匹配不足 → `AHEAD_UNEXPLAINED` |
 | `ACC-INTERVAL-11..13` | HIDE/SHOW 同时排在长任务后；`HIDE1→SHOW1(中断)→HIDE2→SHOW2` | 区分 bg1/bg2；恢复中断复用旧会话（一份报告）；报告已提交后再 HIDE 建新会话；不得把 SHOW1→HIDE2 无条件算作第二后台 |
 | `ACC-CROSSDAY-01..02` | 跨业务日 + GOLD 报告领取边界 | `quotaDay` 使用业务 `C`；GOLD 资格用 `report.claimExpiresAt` 与 `C`（D-11）；广告窗口用 `L`；三者口径分别断言，不混用 |
 | `ACC-SDK-01` | SDK 延迟启动 / 异步 `persistAdShowing` | `createdAt` 固定在请求创建采样；SDK 延迟与异步提交耗时只消耗窗口，不重开/不顺延 |
@@ -148,8 +148,12 @@
 | `ACC-F07-RECOVERY-02` | 同上但 `adClockNow` 不可用（mono 重置且无 `away`） | SHOW 收尾单次 `AD_ABANDONED`（非 `AD_EXPIRED`），不无限保留；不发奖、无 `completedAt` |
 | `ACC-F07-RECOVERY-03` | 已登记可信/不可信回调 + 恢复窗口 | 先处理固定 `mapping`（D-15），跨恢复不改判；不重复仲裁 |
 | `ACC-F07-RECOVERY-04` | 真实后台使 `adClockNow>expiresAt` | 正常 `AD_EXPIRED`（严格 `>`，含端点合法） |
-| `ACC-F07-OWN-01..03` | `offline.startedAt<a`、`=a`、`>a`（可解释/不可解释） | 仅 `<=a` 或可解释时复用；不可解释 → `AHEAD_UNEXPLAINED`；不得仅凭 `offline!=null` 返回 |
-| `ACC-F07-AHEAD-01` | `C>a` 且无报告、无 `δ/e0` | 不建档、不改 `C`、不改报告；冻结 `SAVE_UNCERTAIN` → `recoverSave`；诊断上报；不静默放行 |
+| `ACC-F07-OWN-01..06` | `offline.startedAt<a/=a/>a`；`a==C` 且 `b>start`；`showTask` 未完成；`a` 不可证明 | 仅 `<=a` 或来源链可解释时复用；`a==C` 且 `b>start` 必须建档；`showTask` 未完成时 `hideTask` 先建档；`a` 不可证明仅 wall 门禁 fallback，否则 `CLOCK_ERROR` |
+| `ACC-F07-AHEAD-01..03` | `C>a`：报告来源 / `advanceLedger` 链（WORLD_ONLY/AD_MAPPING/ADOPT）/ 数值匹配但无来源 | 前两者可继续；**数值匹配但无来源必须冻结**；不建档、不改 `C`、不改报告；诊断上报 |
+| `ACC-F07-AHEAD-04` | `AHEAD_UNEXPLAINED` 后 `recoverSave` 成功 | 物理恢复成功不等于偏移解释；进程内保持冻结/诊断/PENDING，不开放业务；不静默恢复 |
+| `ACC-F07-LINEAGE-01..03` | 非零 `e0` 跨世代：`adBasis` 连续、`project` 连续、不连续（新 L 与请求直线差 > tol） | 连续→`adClockNow` 可继续；不连续→请求 `broken` → `EVIDENCE_LOST` → `AD_ABANDONED`；不得用新 PF 的 L 误保留已过期广告 |
+| `ACC-F07-LINEAGE-04..06` | `expiresAt-1 / expiresAt / expiresAt+1`（跨世代、非零 `e0`） | 前两者 `REWARDED`，`+1` 精确 `AD_EXPIRED`；端点含、严格 `>` |
+| `ACC-F07-BORN-01..02` | 创建时 UNPROVEN→随后 PF；创建时 PF→SDK 启动延迟/生命周期变化 | 前者永远 `bornCursor`、回调 `UNVERIFIED`；后者保持 `bornProven`，不被启动改标记；新 PF 只影响新请求 |
 | `ACC-F07-SAMPLE-01` | HIDE/SHOW 通知采样与出队采样 | ONLINE 推进上限 = HIDE 通知 `a`；出队时刻不得作为目标；`hideTask` 不依赖未来 `b` |
 | `ACC-F07-GATE-01..02` | BE-009 `H-w>tol` 与广告 `\|Δm-Δw\|>tol` 分别注入 | 前者 `CLOCK_ERROR`、阻断业务（原样）；后者仅广告 `UNPROVEN`，普通业务推进成功 |
 | `ACC-F07-WATCHDOG-01` | 基座失效/单调重置 + 看门狗 | 撤销看门狗，不用 `C` 兜底；终态仅由 SHOW 收尾或回调产生；不重复 |

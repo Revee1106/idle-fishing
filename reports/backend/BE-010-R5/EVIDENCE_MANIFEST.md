@@ -17,22 +17,22 @@
 | `TASK-A2.md` | `TASK_ORIGINAL` | 9908 | `46509a38f2aeec1405732259451ede71dc75319e73c2355af7040e9e6a542a77` |
 | `ROOT_CAUSE_ANALYSIS.md` | `DESIGN_DOC` | 19579 | `64942664e96080f5ec791a294b1d2232982e4c615eebbbb3a021e4d386a91408` |
 | `TIME_MODEL_ANALYSIS.md` | `DESIGN_DOC` | 45002 | `2e732b69836dd252bf49d119e9135ce79c2d2a571799ebe97466bacc06c62034` |
-| `LIFECYCLE_TRANSITION_DESIGN.md` | `DESIGN_DOC` | 27753 | `8cbf5e61aef2f05e8388230b712254087865b88e6e6503445bb8cb8a3ea0f6c9` |
+| `LIFECYCLE_TRANSITION_DESIGN.md` | `DESIGN_DOC` | 27986 | `7490529e83ad4846dae556e4494cc1f858942d25f6176d74ce15a3524ca0935d` |
 | `PROPOSED_TIME_MODEL.md` | `DESIGN_DOC` | 17722 | `beb3be20921c3205429d381e36c941e0b78a810318055baa2038e2210ef4149f` |
-| `INVARIANT_VERIFICATION_MATRIX.md` | `DESIGN_DOC` | 7379 | `a253aa8dc788a5a0ba98c64fb2688bd2276fc6bbd7f2bf32fdaf61cf1d9415ec` |
-| `IMPLEMENTATION_ACCEPTANCE_PLAN.md` | `DESIGN_DOC` | 20252 | `dafad7d473f30dc8dbc89353b793d21e1b14bdbd5299dd4f80d3ae8d04800cb7` |
+| `INVARIANT_VERIFICATION_MATRIX.md` | `DESIGN_DOC` | 8397 | `5e9e5b19fbe220df336883ff2ec5ad068d02a9b9fb9a5dbb92e61dcd1fd89acf` |
+| `IMPLEMENTATION_ACCEPTANCE_PLAN.md` | `DESIGN_DOC` | 21379 | `95bae5776ef67d4cc08c39072e658ec000e9d33da0689556f9de08ad9d509a05` |
 | `DESIGN_ISSUE_REPORT.md` | `DESIGN_DOC` | 7504 | `c41cb15c7a61c97e9028931d4d33ee6a271886fa372709340ab30edbba637809` |
 | `R5_A2_PENDING_ITEMS.md` | `DESIGN_DOC` | 3792 | `d765afb5ad679b6cedca6aca69e4d865ab21308c673916f0f3b790c6c619156c` |
-| `PROGRESS.md` | `DESIGN_DOC` | 5897 | `f2e80d7586b00ac0241794fdb7c201ea89906a41df8f4a466e66efb4268642bc` |
-| `DESIGN_REVIEW_RESPONSE.md` | `DESIGN_DOC` | 17872 | `053713d7780cbc97428b27adee80560d3fe10979bf722ec679796fc92c34e4e7` |
+| `PROGRESS.md` | `DESIGN_DOC` | 6834 | `14b8108502a1f8fcff2c7e5f9effcbcbc9a571b371649e81493bb4870e89f623` |
+| `DESIGN_REVIEW_RESPONSE.md` | `DESIGN_DOC` | 17919 | `f06fdd0cc84b9adf8fdf3425f4448c89e4a2b6a2757404a5c7cc7083cd5f868c` |
 | `ORIGINAL_PROBE_REPRODUCTION_REPORT.md` | `DESIGN_DOC` | 5153 | `ed185b3df942706cf196ec10bb66bddf8955e8818f91528cc9cd4fb7183ad28d` |
-| `TIME_COORDINATE_PROOF.md` | `DESIGN_DOC` | 15603 | `9306023a7fb3ae757c658194df993e0b958ec4519a5168a945172bdc2848089b` |
-| `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` | `DESIGN_DOC` | 20728 | `63556f05365ae36ee477545caaedbb1a9f4d7862adcb983cd0f03bd1accd0447` |
+| `TIME_COORDINATE_PROOF.md` | `DESIGN_DOC` | 16099 | `6de77ef507c90dded440fead3f5567b24afb6f2c618830a995d1f2e7378eadbf` |
+| `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` | `DESIGN_DOC` | 25740 | `d11c66f66147d0bc3539e0e7a1f308eaf8c7cdab5683634545f49428471fd582` |
 | `TASK-A2-REVIEW-REWORK.md` | `TASK_REWORK` | 12082 | `c9cbfbf88cbf02c384e5aded944c9069ad4bb2c33bf9f858bfcf70b880e89a0a` |
-| `A2_REVIEW_REWORK_REPORT.md` | `DESIGN_DOC` | 8128 | `0ca8443d7db25c763db8a40a3a336ea37947804b374ec61e2410bb2dc92b7d1b` |
-| `R5_B_DESIGN_BASELINE.md` | `DESIGN_BASELINE` | 19885 | `e0b2407f19b1a49d618c49e9ddc8d42bcfe4ee823c1ea0081fb0b875b17a92c1` |
-| `REMOTE_EVIDENCE_VERIFICATION.md` | `EVIDENCE_DOC` | 2963 | `5de7c7642493d8865fae616c3465604e2167d153dfc0c4dc09ed1f4413e57e40` |
-| `F07_REWORK_REPORT.md` | `DESIGN_DOC` | 9939 | `b247c4aaf69b3c9fc605f556b93134196764b96c24dd4d78370d35c7228b9cb6` |
+| `A2_REVIEW_REWORK_REPORT.md` | `DESIGN_DOC` | 8640 | `d7eb3863c4bb4f40daf3d34380022c76b2997dc8b66d064a55ff39608773011a` |
+| `R5_B_DESIGN_BASELINE.md` | `DESIGN_BASELINE` | 23488 | `ee47702115b0d66c28445b78caddb41699c0a9510b74c66b0c2493957dc2ecc2` |
+| `REMOTE_EVIDENCE_VERIFICATION.md` | `EVIDENCE_DOC` | 3279 | `9f3f2e4f4d1ac23eba7f4421a7652a11b6099f38a414816d321f3d9ae944511d` |
+| `F07_REWORK_REPORT.md` | `DESIGN_DOC` | 15389 | `b228178cfb2d7e000a9e17a170657112f28f65d8cb1a2bf36a5fbd095f603b95` |
 
 > `EVIDENCE_MANIFEST.md` 自身哈希随本文件更新变化，故不在此表内自引用。
 
@@ -61,9 +61,9 @@
 |---|---|---|
 | `evidence/design-probes-a1/` | `NEW_DESIGN_PROBE` | 8 项：`1 pass / 7 fail`（`DP-CTRL-1` PASS；`A1..A4`、`B1` 双入口、`B2` RED） |
 | `evidence/design-probes-a2/` | `NEW_DESIGN_PROBE` | 3 项：`0 pass / 3 fail`（`AUDIT-02/03/04` 全部 RED） |
-| `evidence/design-probes-a2/README.md`、`design-probes-a2.test.ts`、`design-probes-a2.log`、`design-probes-a2.summary.json`、`design-probes-a2.run2.log`、`baseline-check-a2.log`、`SHA256SUMS.txt` | `NEW_DESIGN_PROBE` | 见目录内清单（6/6 远端通过） |
+| `evidence/design-probes-a2/README.md`、`design-probes-a2.test.ts`、`design-probes-a2.log`、`design-probes-a2.summary.json`、`design-probes-a2.run2.log`、`baseline-check-a2.log`、`SHA256SUMS.txt` | `NEW_DESIGN_PROBE` | 见目录内清单（6 个**文件哈希**通过；测试实际为 `3 tests / 0 pass / 3 fail`，预期 RED） |
 
-> **F01 修订**：仓库 `.gitignore` 的 `*.log` 曾导致 40 个真实日志未进入 Git。现已对明确路径 `git add -f`（不改 `.gitignore`/全局配置），字节级一致；远端独立克隆核验：原 61/61、reproduction 8/8、design-probes-a2 6/6、A1 证据 4/4。详见 [REMOTE_EVIDENCE_VERIFICATION.md](REMOTE_EVIDENCE_VERIFICATION.md)。
+> **F01 修订**：仓库 `.gitignore` 的 `*.log` 曾导致 40 个真实日志未进入 Git。现已对明确路径 `git add -f`（不改 `.gitignore`/全局配置），字节级一致；远端独立克隆核验：原 61/61、reproduction 8/8、design-probes-a2 6/6、A1 证据 4/4（**均为文件哈希数量，不代表测试通过**）。A2 设计探针为 `3 tests / 0 pass / 3 fail`（预期 RED）；F07 当前为设计推演，尚无 F07 专项运行时绿测。详见 [REMOTE_EVIDENCE_VERIFICATION.md](REMOTE_EVIDENCE_VERIFICATION.md)。
 | `evidence/design-probes-a1/SHA256SUMS.txt` | `A1_HASH` | A1 交付时的历史哈希清单；其中 4 个 A1 探针/日志条目复核仍为 `OK`（字节未变）。A1 设计文档已在 A2 更新，其当前哈希以本清单 §1 为准，**不修改 A1 清单**。 |
 
 ---

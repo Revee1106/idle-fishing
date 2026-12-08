@@ -19,7 +19,7 @@
 | **INV-T08** | 已登记可信/不可信判定不可变 | `registerAdResult` 同步固定 `mapping`；`completedAt` 物理锁死 | `IND-C2`/`IND-D1` PASS；`save-validation.ts:693` | 恢复后重算/重解释 | `ACC-AD-*` | `PROVEN` |
 | **INV-T09** | 异常时间不靠夹取/重开/未证明基座掩盖 | 无 clamp；不重开 `expiresAt`；PF-1b 失败只降级广告证据；UNPROVEN 不再生成可信 `completedAt`；BE-009 的 `H-w>tol` 仍原样 `CLOCK_ERROR` | 数学路径无容差放大；`e0` 显式而非假定 0；两类门禁分离 | 为消除红测改窗口/游标；借广告门禁弱化 BE-009 | `ACC-TIME-05..07`、`ACC-E0-*`、`ACC-F07-GATE-*` | `CONDITIONAL_PROVEN` |
 | **INV-T10** | BE-009 物理存档与离线冻结规则不变 | 只改 `ad-time.ts`/`application.ts` 与测试；三槽、`offline`、迁移校验零修改 | BE-009 246 项结构不变 | 写新协议/放宽校验 | `verify:be009` 246/246 | `PROVEN` |
-| **INV-T11** | 持续时间坐标一致 | 业务 `T=max(L,C)`、广告严格 `L`；`e0`/`δ` 记录；消费者统一矩阵 | `TIME_COORDINATE_PROOF.md`；`R5_B_DESIGN_BASELINE.md` §6 | 超时用 `C` 误杀 AHEAD_GAP 广告 | `ACC-ADV-01..03`、`ACC-EXP-01..03` | `IMPLEMENTATION_PENDING` |
+| **INV-T11** | 持续时间坐标一致 | 业务 `T=max(L,C)`、广告严格 `L`；`e0`/`δ` 记录；消费者统一矩阵；`adClockNow` 需 `lineageProven`；`C>a` 需来源链 | `TIME_COORDINATE_PROOF.md`；`R5_B_DESIGN_BASELINE.md` §6 | 超时用 `C` 误杀 AHEAD_GAP 广告；跨世代用新 L | `ACC-ADV-01..03`、`ACC-EXP-01..03`、`ACC-F07-LINEAGE-*` | `IMPLEMENTATION_PENDING` |
 | **INV-T12** | 责任证据层级 | 见 T06；通知采样 `a` 与出队采样分离；C<a/=a/>a 分别处理 | 所有权矩阵 §5.1–§5.5 | 把 65s 后台误算前台 | `ACC-INTERVAL-*`、`ACC-CELL-*` | `IMPLEMENTATION_PENDING` |
 | **INV-T13** | 广告事务连续完成（两次独立提交） | 同一 FIFO 任务连续 `COMPLETED→REWARDED`；失败由恢复以 `COMPLETED` 前态确定性重放；不是单一物理原子事务 | D-09/§2.6；`applyAdReward` 前态 | 可见性中断事务/重复发奖 | `ACC-AD-07..08`、`ACC-UNCERTAIN-*` | `CONDITIONAL_PROVEN` |
 | **INV-T14** | 迁移门控 | `offline` 或 `activeAdPending` 时不得开始迁移；报告窗口 HIDE 停 `PENDING_HIDE_COMMIT` | §2.6 顺序；`DP-A2-AUDIT02` 红测 | 活体广告跨配置 → `MIGRATION_FAILED` | `ACC-MIGRATE-01..03`、`r2-version` 5/5 | `CONDITIONAL_PROVEN` |
@@ -40,3 +40,10 @@
 3. **`AHEAD_UNEXPLAINED`**：`C>a` 且无报告/`δ` 解释时，不建档、不改 `C`、不改报告；冻结 `SAVE_UNCERTAIN` 走 `recoverSave`，属失败关闭。
 4. **`offline` 复用**：必须验证 `offline.startedAt <= a`（或 `startedAt>a` 时有报告/`δ` 解释）；`offline != null` 本身不是覆盖证据。
 5. **UNPROVEN**：所有文档统一为"广告仍可创建、回调不可信、无 `completedAt`/配额/奖励"。正文若有冲突，以 `R5_B_DESIGN_BASELINE.md §5` 为准。
+6. **零时间/跳过**：只有已到达 SHOW 的 `b<=start` 或报告/会话覆盖；`a==C` 不是零证据；1ms/3s/65s 必须建档。
+7. **三阶段**：`onHide` 创建 PENDING；`hideTask` 在 `showTask` 未完成时必须先建档；`showTask` 先消费 PENDING 再结算。
+8. **`a` 不可证明**：唯一规则 = BE-009 wall 门禁 fallback，否则 `CLOCK_ERROR`；不伪造 `a`、不做 ONLINE。
+9. **`C>a` 来源**：`advanceLedger` 连续链 / 报告覆盖 / `basisLedger` 合法投影；数值 `δ` 不足；重启后仅报告可用。
+10. **出生标记**：`createAdRequest` 绑定，不可变；`launchAdPlayback` 不改写；新 PF 只影响新请求。
+11. **跨世代**：`adClockNow` 仅在 `lineageProven` 时可用当前 `L`；否则 `away`/原 anchor，最后 `EVIDENCE_LOST`。
+12. **AHEAD 终态**：`recoverSave` 物理成功不清诊断；进程内保持冻结/PENDING，不静默恢复。

@@ -47,7 +47,7 @@
 | 步骤 | 内容 | 状态 | 产物 |
 |---|---|---|---|
 | R1 | 归档复审任务书 | `DONE` | `TASK-A2-REVIEW-REWORK.md` |
-| R2 | F01：补齐 40 个被 `*.log` 忽略的真实证据日志 | `DONE` | 提交 `b2e4c75`；远端克隆 61/61、8/8、6/6、A1 4/4；见 `REMOTE_EVIDENCE_VERIFICATION.md` |
+| R2 | F01：补齐 40 个被 `*.log` 忽略的真实证据日志 | `DONE` | 提交 `b2e4c75`；远端克隆 61/61、8/8、6/6、A1 4/4（**文件哈希**；A2 探针实际 `3 tests / 0 pass / 3 fail`，预期 RED） |
 | R3 | F02：`e0` 数学修订 | `DONE` | `TIME_COORDINATE_PROOF.md`、`PROPOSED_TIME_MODEL.md`、`INVARIANT_VERIFICATION_MATRIX.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN.md` |
 | R4 | F03：UNPROVEN 保留 R4 公开契约 | `DONE` | 同上 + `LIFECYCLE_TRANSITION_DESIGN.md` §6 |
 | R5 | F04：责任算法细化（通知/出队采样、C<a/=a/>a、交错、报告窗口） | `DONE` | `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §5 |
@@ -70,3 +70,19 @@
 | F07-04 | BE-009 门禁与广告证据门禁分离 | `DONE` | `TIME_COORDINATE_PROOF` PF-1a/1b/PF-3 |
 | F07-C | 全目录一致性检查 | `DONE` | `F07_REWORK_REPORT.md` §全目录 |
 | F07-R | 复审报告、验收补充、清单刷新 | `DONE` | `F07_REWORK_REPORT.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN` §7、`EVIDENCE_MANIFEST` |
+
+---
+
+# F07-R2 · 第二轮定点修订
+
+- **起点**：`9ee3ec57215fad7de98aab4c2a202f2a9794d7ce`
+
+| 步骤 | 内容 | 状态 | 产物 |
+|---|---|---|---|
+| P1-01 | 三阶段交接、PENDING 生命周期、零时间仅 `b<=start` | `DONE` | `BACKGROUND` §2/§5；`LIFECYCLE` §3/§5 |
+| P1-02 | `a` 不可证明唯一规则（wall fallback / CLOCK_ERROR） | `DONE` | `BACKGROUND` §2/§5.2 |
+| P1-03 | `advanceLedger`/`basisLedger` 来源证明；数值不足 | `DONE` | `BACKGROUND` §5.2/§5.5 |
+| P1-04 | 出生标记绑定 `createAdRequest` | `DONE` | `R5_B` §6.4.1 |
+| P1-05 | `lineageProven` 跨世代；away 优先；EVIDENCE_LOST | `DONE` | `R5_B` §6.4.2/§6.4.3 |
+| P2-01 | AHEAD 恢复不静默；保持冻结/诊断/PENDING | `DONE` | `BACKGROUND` §5.5；`R5_B` §7 |
+| P2-02 | 证据表述修正（哈希 ≠ 测试） | `DONE` | `EVIDENCE_MANIFEST`/`REMOTE`/`PROGRESS`/`F07` |

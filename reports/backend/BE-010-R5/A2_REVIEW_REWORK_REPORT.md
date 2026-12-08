@@ -1,5 +1,7 @@
 # BE-010-R5-A2 复审定点修订报告（F01～F06）
 
+> **后续修订说明**：本文件记录 A2 复审轮（F01～F06）的历史处置。F07-R2 已进一步收紧：`C>a` 不能仅凭 `δ/e0` 数值解释，必须 `explainAhead` 来源链/报告；后台零时间/复用规则以 [R5_B_DESIGN_BASELINE.md](R5_B_DESIGN_BASELINE.md) 与 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md) 为准。
+
 - **起点**：`85acf5e5d5ac878c070ff813aeb77af6dd16c05c`
 - **最终状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（待设计冻结裁决）
 - **唯一设计入口**：[R5_B_DESIGN_BASELINE.md](R5_B_DESIGN_BASELINE.md)
@@ -24,7 +26,7 @@
 |---|---|
 | Gemini 原始 `evidence/SHA256SUMS.txt` | **61/61 OK** |
 | reproduction `SHA256SUMS.txt` | **8/8 OK** |
-| design-probes-a2 `SHA256SUMS.txt` | **6/6 OK** |
+| design-probes-a2 `SHA256SUMS.txt` | **6/6 文件哈希 OK**（这是证据文件校验，不是测试通过；A2 设计探针实际为 `3 tests / 0 pass / 3 fail`，预期 RED） |
 | A1 原始证据（4 个探针/日志条目） | **4/4 OK**（A1 清单中的设计文档条目为 A1 历史快照，A2 更新后的哈希见 `EVIDENCE_MANIFEST.md`；A1 清单本身未改） |
 | 远端 evidence 文件数 / `.log` 数 | `83 / 42` |
 

@@ -76,8 +76,8 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 | 3 | **后台映射导致已确认游标超前** | `advanceConfirmedTo` 在 `offline≠undefined` 或 `!foreground` 时直接返回（L1022）；后台回调只登记 `pendingAdReceipt`，不改 `C` | 后台不推进 `C`；SHOW 时先按 BE-009 结算离线/世界，再在 `!offline` 分支结论回调 | 后台映射不直接改写业务坐标；恢复后按 §3.1 的 `AHEAD_GAP` 规则 |
 | 4 | **同进程恢复收养（`adoptLoaded`）** | 同身份保留 `adTime`；若 `m < A.mono` 则 PF 失效；否则按 `δ = C - L(m) ≤ 2·tol - e0` 记录（`e0` 随基座携带） | 同身份**不重置**基座（修复 `R5-AUDIT-03`）；PF 不可采纳则降级 `UNPROVEN` | 是；旧 `anchors[]` 世代不回写 |
 | 5 | **`WORLD_ONLY` 推进** | `worldTarget=max(C, worldAtSample)`；仅当 `worldTarget==worldAtSample` 且墙钟一致时建立 `adBasis`（L1480） | `adBasis` 合法 ⇒ 新 PF 于 `(worldAtSample, finishedMono)`；`adBasis=null`（`C>worldAtSample`）⇒ 从 `suspended` 投影，得到 `L_now`，与 `C` 的差按 §3.1 处理 | 是；`WORLD_ONLY` 只推进世界，不夹取广告时间 |
-| 6 | **允许的墙钟偏差** | `|(m-m0)-(w-w0)| ≤ tol`，`H-w ≤ tol` | 仅在该界内维持 PF；越界即 `CLOCK_ERROR`/`UNPROVEN`，不放大容差 | 是 |
-| 7 | **单调时钟异常（`m < A.mono`）** | PF 直接失效（`invalidateForeground`，L265） | 关闭旧世代、清 `suspended`、降级 `UNPROVEN_CURSOR_ONLY`；业务用 `worldFallback` 相对推进；广告诚实 `AD_TIME_UNVERIFIED` | 不再产生 `completedAt`，不产生虚假坐标 |
+| 6 | **允许的墙钟偏差** | `PF-1a`：`H-w≤tol`；`PF-1b`：`|Δm-Δw|≤tol` | 前者越界 → BE-009 `CLOCK_ERROR`（业务阻断）；后者越界 → 仅广告 `UNPROVEN`（业务不阻断）；均不放大容差 | 是 |
+| 7 | **单调时钟异常（`m < A.mono`）** | 广告 PF 直接失效（`invalidateForeground`，L265）；业务按 BE-009 | 关闭旧世代、清 `suspended`、广告降级 `UNPROVEN_CURSOR_ONLY`；业务用 `worldFallback` 相对推进；广告诚实 `AD_TIME_UNVERIFIED` | 不再产生 `completedAt`，不产生虚假坐标 |
 | 8 | **数值边界** | `L/T` 必须安全整数 | 越界返回 `NUMERIC_LIMIT`，不夹取 | 是 |
 
 ### 3.1 `projectedLogical < C`（AHEAD_GAP）的合法转换
@@ -89,7 +89,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
    - `δ ≤ 0`（常规落后）：业务 `T(m)=L(m)`；提交后 `C=L(m)`，`createdAt=L(m_b)=C`。
    - `δ > 0`（AHEAD_GAP）：业务 `T(m)=C`；广告仍取 `L(m)`。**不要求 `δ` 落在固定上界内**；只要求：
      (A1) PF-1b/PF-2 可采纳；
-     (A2) `δ` 由已提交事务解释（`WORLD_ONLY` 终点、已登记回调映射、同身份收养、合法投影）；
+     (A2) `δ` 由**来源证明**解释：`advanceLedger` 连续链（`WORLD_ONLY` 终点/已登记回调映射/同身份收养）、已提交报告覆盖，或 `basisLedger` 记录的一次合法投影；仅数值 `δ≤2tol-e0` 匹配**不足**（见 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §5.2）；
      (A3) 全部广告消费者使用 `L`（`R5_B_DESIGN_BASELINE.md` §6）；
      (A4) `createdAt = L(m_b) ≤ C`（创建前 `dispatch` 已 `runAdvance(max(L,C))`，成立）。
 3. **基座投影不重绑 wall**：`resume`/`project` 只按 `(logical, mono, wall_sample)` 建立新世代；`wall` 始终是建立时的真实采样，不会写成 `logical`，因此 `e0` 的变化可被测量：`e0_new = e0_prev + [(m-m0)-(w-w0)]`，单步 `|Δe0| ≤ tol`，多步可累计。正式恢复每次重锚，不跨世代累计；自定义端口累计到 PF-1b 失败即降级。
@@ -162,6 +162,8 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 | 恢复条件 | 出现证明事件后**只影响新广告**；已登记旧回调不重解释（`INV-T08`） |
 | 下一条广告 | 旧请求终态后即可 `BEGIN_AD`；若仍 UNPROVEN，仍按 R4 语义进入 `SHOWING` 并在回调时不可信失败；若已恢复 PF，则使用 `L` 正常发奖 |
 | 是否永久拒绝 | 否；UNPROVEN 不阻断 `BEGIN_AD`，也不阻断普通业务 |
+
+> PF 期创建的广告跨恢复世代如何继续：必须通过 `R5_B_DESIGN_BASELINE.md` §6.4 的 `lineageProven`；当前 PF 的 `L` 只有与请求原世代连续时才可使用，否则 `EVIDENCE_LOST`。
 
 ---
 

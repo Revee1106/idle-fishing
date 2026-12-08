@@ -1,9 +1,10 @@
 # BE-010-R5-A2-F07 · 定点设计返工报告
 
 - **起点**：`3b006a39942c54fad2c9c9c6954625228fa15fc6`
-- **状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（未冻结、未进入 R5-B）
+- **状态**：`BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`（第二轮定点修订；未冻结、未进入 R5-B）
 - **唯一权威基线**：[R5_B_DESIGN_BASELINE.md](R5_B_DESIGN_BASELINE.md)
 - **范围**：仅 `reports/backend/BE-010-R5/` 设计文档；生产源码/测试/契约/配置零修改
+- **轮次说明**：前半部分为 F07-R1 记录；**F07-R2（文末）已取代**其中"`δ/e0` 数值可解释 `C>a`""`a==C` 可零时间"等表述。当前权威规则以 [R5_B_DESIGN_BASELINE.md](R5_B_DESIGN_BASELINE.md) 与 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md) 为准。
 
 ---
 
@@ -42,9 +43,9 @@
 
 ### 问题 B：AHEAD_UNEXPLAINED 未进入执行算法
 
-- **修订**：新增 `classifyAhead(C,a)` 与 `AHEAD_UNEXPLAINED_BRANCH`：
+- **修订（R1 记录；R2 已改为 `explainAhead` 来源链）**：新增 `classifyAhead(C,a)` 与 `AHEAD_UNEXPLAINED_BRANCH`：
   - `EXPLAINED_BY_REPORT`：`R.startedAt<=a && R.endedAt>=C`；
-  - `EXPLAINED_BY_DELTA`：PF 可采纳且 `C>a` 由 `δ/e0` 解释；
+  - `EXPLAINED_BY_DELTA`（R1；R2 不充分）：PF 可采纳且 `C>a` 由 `δ/e0` 解释；
   - `UNEXPLAINED`：**不建档、不改 `C`、不改报告**；记录诊断 → 复用既有 `SAVE_UNCERTAIN` 冻结 → `recoverSave`（失败关闭，不新增错误码/协议）。
 
 ### 问题 C：HIDE/SHOW 采样责任
@@ -164,3 +165,81 @@ createdAt=1000, expiresAt=61000, C=65000, L(m)=2000
 7. 看门狗撤销/不重复（`ACC-F07-WATCHDOG-01`）。
 
 以上仅为设计证明与验收方案；未在 R5-B 上伪造绿测。
+
+---
+
+# 第二轮（F07-R2）定点修订
+
+起点：`9ee3ec57215fad7de98aab4c2a202f2a9794d7ce`。**F07 当前只有设计推演，无 F07 专项运行时绿测。**
+
+## P1-01 后台责任三阶段交接
+
+**原问题**：`a==C` 被当作零时间；§2 与 §5.5 分支不一致；LIFECYCLE L2 与矩阵冲突；`platformVisible=true` 不代表 `showTask` 已接管。
+
+**修订**（矩阵 §2、§5.5；LIFECYCLE §3/§5）：
+
+- **三阶段**：`onHide` 同步创建 `PENDING_HIDE_COMMIT`；`hideTask` 出队先保证责任（即使可见性已回 true，若 `lastCompletedShowVersion < latestShow.version` 也必须先建档）；`showTask` 先消费遗留 PENDING 再 `restoreForeground`。
+- **零时间唯一条件**：已到达 SHOW 的 `b` 可证明且 `b <= start`，或报告/会话覆盖；`a==C` 不构成零证据；1ms/3s/65s 一律不得跳过。
+- **PENDING 生命周期**：创建/保留/消费/清除/禁止表（矩阵 §2.2）。
+- **14 阶段表**：统一加 `reuseOrClassify` 前置条件。
+
+**反例**：`a=C=1000`，SHOW `b=1001` → 旧规则跳过（丢失 1ms）；新规则必须建档。`a=C`，SHOW 尚未到达 → 旧规则可能跳过；新规则必须建档。
+
+## P1-02 `a` 不可证明的唯一规则
+
+**原问题**：§2 → `UNEXPLAINED`，§5.5 → wall fallback，同一输入两种结果。
+
+**修订**：唯一规则 = 若 BE-009 wall 门禁通过（`H-sampledWall<=tol`）则 `start=max(C,sampledWall)` 并标记 `HIDE_SAMPLE_UNPROVEN`；否则 `CLOCK_ERROR`（claim 保留）。不调用 `explainAhead`，不伪造 `a`，不做 ONLINE 推进。
+
+## P1-03 `C>a` 的来源证明
+
+**原问题**：`C-L(m_hide)` 匹配 `δ/e0` 不是来源证明。
+
+**修订**：新增内存 `advanceLedger`（`OFFLINE_REPORT/WORLD_ONLY/AD_MAPPING/ADOPT/CREATE/ONLINE`）、`basisLedger` 与 `explainAhead`：
+- 只接受连续推进链、已提交报告覆盖，或 `basisLedger` 记录的一次合法投影（把 `L` 从 `≥C` 降至当前 `L` 且其后无 `C` 推进）；
+- **数值匹配但无来源 → `UNEXPLAINED`**；
+- 重启后 ledger 丢失，仅报告覆盖可解释；否则冻结。
+
+**反例**：`C=65000, a=2000, δ` 数值在 `2tol-e0` 内，但 ledger 无 63000ms 推进、无报告 → 必须 `AHEAD_UNEXPLAINED`。
+
+## P1-04 出生标记绑定 `BEGIN_AD`
+
+**原问题**：`launchAdPlayback` 记录出生标记，可能被创建后的生命周期变化污染。
+
+**修订**（基线 §6.4.1）：
+- `createAdRequest` 时确定 `bornProven/bornCursor` 与 `creationAnchor`，并记录 `adCreatedMono`；
+- 出生标记不可变：创建 UNPROVEN 永远 `bornCursor`；创建 PF 即使 SDK 延迟也保持 `bornProven`；
+- 新 PF 只影响之后新创建广告；启动不得改写。
+
+## P1-05 `adClockNow` 跨世代
+
+**原问题**：当前 `mode==PF` 直接使用 `L(m)`，未证明新基座与请求原世代连续。
+
+**修订**（基线 §6.4.2）：请求记录 `creationGeneration`；基座记录 `parent/source`；`lineageProven(req,gen)` 要求每条边满足：
+- `project(suspended)` 同 lineage；
+- 正式 `adBasis`：新基座在 `finishedMono` 的逻辑值与请求直线延伸差 `≤tol`；
+- 精确 `C==w`：`|C-reqL(m)|≤tol`；
+- 同身份 `adoptLoaded` 保留原基座。
+
+`adClockNow` 优先级：`away`（仅当 HIDE 时请求未 broken）→ 请求原 anchor → **lineage 证明后的当前 L** → lineage 的 suspended → `EVIDENCE_LOST`。不连续 → 请求 `broken`，不得用新 L；`away` 清除后仍 broken → `EVIDENCE_LOST → AD_ABANDONED`。
+
+**反例**：请求直线应为 65000，恢复后新 `adBasis` 为 2000；旧规则用 2000 保留并可能发奖；新规则 lineage 不连续 → `AD_ABANDONED`。
+
+## P2-01 `AHEAD_UNEXPLAINED` 恢复终态
+
+**修订**（矩阵 §5.5）：
+- `SAVE_UNCERTAIN` 只是失败关闭入口；`recoverSave` 物理成功**不等于**偏移已解释；
+- 进程内 `responsibility=AHEAD_UNEXPLAINED` 保留，`persistence` 保持 `FROZEN('SAVE_UNCERTAIN')`、`runState=ERROR`，不开放业务、不建档、不宣称覆盖；
+- 只有设计方数据修复/版本升级可解除；进程重启丢失诊断为已知内存态限制，需冻结裁决确认是否接受。
+
+## P2-02 证据表述
+
+- 61/61、8/8、6/6、4/4 均为**远端文件 SHA-256 数量**，不是测试通过。
+- A2 设计探针实际 `3 tests / 0 pass / 3 fail`（预期 RED）。
+- F07 当前无专项运行时绿测；所有 F07 结论为设计推演 + 验收方案。
+
+## 兼容性与未解决
+
+- 未修改生产源码/测试/契约/配置/BE-009；未扩大容差；未改窗口/端点；`COMPLETED/REWARDED` 仍两次独立提交。
+- 未解决/需冻结裁决：`AHEAD_UNEXPLAINED` 诊断在进程重启后丢失（内存态限制）；`advanceLedger` 跨重启丢失后只能依赖报告覆盖；`lineageProven` 的 `tol` 边界需 R5-B 实测。
+- R5-B 必测：`ACC-F07-OWN-01..06`、`ACC-F07-AHEAD-01..04`、`ACC-F07-LINEAGE-01..06`、`ACC-F07-BORN-01..02`、`ACC-F07-MIGRATE`、`ACC-F07-WATCHDOG`、`ACC-F07-GATE`。

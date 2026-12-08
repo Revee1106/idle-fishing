@@ -44,12 +44,14 @@ R4 的 `BE10-R4-QA-02` 及派生缺陷 `R5-AUDIT-01` 暴露了一个根本建模
    - 必须：
      1. 同步读取即时 `(mono, wall)`；
      2. 若当前 `platformVisible === true`，将 `platformVisible` 置为 `false`，递增 `notificationVersion`，更新统一时间基座为 `BACKGROUND_AWAY`（保存 `suspended` 与 `away`，若存在有效前台）；若已为 `false`，`flippedVisibility = false`。**通知阶段不做任何"是否说明"判定，也不替换为空操作**；
-     3. 始终向 FIFO 队列入队携带 `(version, sampledMono, sampledWall)` 的真实 `hideTask(notification)`。
+     3. 始终向 FIFO 队列入队携带 `(version, sampledMono, sampledWall, sampledLogical=a)` 的真实 `hideTask(notification)`，并同步创建 `PENDING_HIDE_COMMIT` 责任。
 2. **准则 L2（FIFO 执行时重检实时物理状态与责任）**：
-   - `hideTask(notification)` 出队执行时，基于**当下最新**的 `this.state`、`this.persistenceValue`、`this.platformVisible` 与**已提交报告覆盖**决定动作：
-     - **不得**以 `notification.version !== this.currentVersion` 作为跳过建档的依据。更新的 `SHOW` 只用于 `showTask` 的"最新 SHOW"仲裁。若已回到前台且区间 `[a,b]` 已被已提交报告/会话覆盖，才可跳过；否则按 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §2–§3 建档。
-     - 若 `state.offline !== undefined`（前序 `restoreForeground` 因收到 `HIDE` 在报告提交前 `break` 退出）：**必须经 `reuseOrClassify` 验证**（`offline.startedAt <= a`，或 `startedAt > a` 时由报告/`δ` 解释）后才复用；不生成新报告、不追加新额度（与 BE-009 `LIFE-T01/T03` 兼容）。仅存在 `offline` 不足以证明覆盖，不可解释时走 `AHEAD_UNEXPLAINED`。
-     - 若 `state.offline === undefined` 且 `persistence === 'READY'`（无论 `runStateValue` 为 `RUNNING`、`BACKGROUND` 过渡态还是刚结束 `MIGRATING`/`OFFLINE_SETTLING` 尾部）：**必须为本段新后台区间打开并提交新 `offline` 会话**。推进规则：仅当可作为前台归属的部分 `[C, a)` 存在且 `a > C` 时，先按**通知固定逻辑时刻 `a`** 做一次普通 `ONLINE` 推进（`runAdvance(a)`），绝不使用出队时刻作为推进目标；随后以 `max(C, a)` 为 `startedAt` 开会话。若 `a > C` 无法成立或 `a` 不可证明，则直接从确认 `C` 开会话并记录恢复诊断。设置 `runStateValue = 'BACKGROUND'`，发布状态，责任转移至 `OWNED_BY_OFFLINE_SESSION(newId)`。
+   - `hideTask(notification)` 出队执行时，基于**当下最新**的 `this.state`、`this.persistenceValue`、**已到达 SHOW 的采样 `b`**、`lastCompletedShowVersion` 与**已提交报告覆盖**决定动作：
+     - **不得**以 `notification.version !== this.currentVersion` 作为跳过建档的依据。更新的 `SHOW` 只用于 `showTask` 的"最新 SHOW"仲裁。
+     - **不得假设排在后面的 `showTask` 已完成责任接管**：若 `lastCompletedShowVersion < latestShow.version`，`hideTask` 必须先保证责任。仅当已到达 SHOW 的 `b` 可证明且 `b <= start`（真实零区间）或报告/会话已覆盖时才可跳过；否则必须建档。
+     - 若 `state.offline !== undefined`：**必须经 `reuseOrClassify` 验证**（`offline.startedAt <= a`，或 `startedAt > a` 时由来源链/报告解释）后才复用；不生成新报告、不追加新额度。仅存在 `offline` 不足以证明覆盖，不可解释时走 `AHEAD_UNEXPLAINED`。
+     - 若 `state.offline === undefined` 且 `persistence === 'READY'`：按 §5.5 `ensureOwnership` 计算 `start`；`a` 可证明且 `a > C` 时先 `runAdvance(a)`（上限为通知 `a`，绝不用出队时刻）；`a` 不可证明时仅用 BE-009 wall 门禁的 `start=max(C,sampledWall)`，不做 ONLINE 推进。若 `showTask` 已完成且无 owner/覆盖 → `AHEAD_UNEXPLAINED`；否则 **必须** `openOffline(start)` 并提交，责任转移至 `OWNED_BY_OFFLINE_SESSION(newId)`。
+     - **`a==C` 不是零时间证据**：只有已到达 SHOW 的 `b<=start` 或报告覆盖才是零/已结算。
 3. **准则 L3（`restoreForeground` 严格尊重子阶段边界与顺序）**：
    - 阶段 `commitCandidate(final)` **之前**（`RECOVERING_TARGET`、`RECOVERING_OFFLINE`、`RECOVERING_WORLD`）检测到 `!this.platformVisible`：立即中止后续阶段（不删除 `offline`、不发报告、不结论广告、不迁移），保持原 `offline` 会话，置 `runStateValue = 'BACKGROUND'`，等待后续 `hideTask` 幂等复用或下一次 `onShow`。
    - 阶段 `commitCandidate(final)` **之后**（`RECOVERING_FINAL_REPORT` 提交返回后、`RECOVERING_AD_CONCLUDE`、`RECOVERING_MIGRATING`）检测到 `!this.platformVisible`（或 `entryVersion !== currentVersion`）：
@@ -65,7 +67,7 @@ R4 的 `BE10-R4-QA-02` 及派生缺陷 `R5-AUDIT-01` 暴露了一个根本建模
 
 下表完整覆盖原任务书 §7 规定的全部 14 个到达阶段，逐一给出通知同步动作、FIFO 重检内容、是否复用/承担新区间/允许跳过、下次 `SHOW` 恢复路径及防重/防漏机制：
 
-> **统一前提**：下表中所有"复用已有 `offline`"均须满足 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §2 的 `reuseOrClassify`：`offline.startedAt <= a`，或 `startedAt > a` 时由已提交报告/`δ/e0` 解释；不可解释 → `AHEAD_UNEXPLAINED`（失败关闭）。
+> **统一前提**：下表中所有"复用已有 `offline`"均须满足 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §2 的 `reuseOrClassify`：`offline.startedAt <= a`，或 `startedAt > a` 时由来源链/报告解释；不可解释 → `AHEAD_UNEXPLAINED`（失败关闭）。所有"跳过"仅限**已到达 SHOW 的 `b<=start`** 或报告/会话覆盖；`a==C` 不构成零时间，1ms/3s/65s 必须建档。
 
 | # | HIDE 到达阶段 | 1. 通知同步阶段动作 | 2. FIFO `hideTask` 执行时重检 | 3. 是否复用已有离线会话 | 4. 是否承担新后台区间 | 5. 是否允许跳过建档 | 6. 跳过必要条件 | 7. 下次 `SHOW` 合法恢复路径 | 8. 如何防重/防漏/防错 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -76,7 +78,7 @@ R4 的 `BE10-R4-QA-02` 及派生缺陷 `R5-AUDIT-01` 暴露了一个根本建模
 | 5 | **OFFLINE 推进中 (`RECOVERING_OFFLINE` 检查点循环中)** | `visible=false`, `version++`, 基座转 `BACKGROUND_AWAY`, 入队 `hideTask(v)` | `advanceOffline('OFFLINE')` 每次提交后检查 `!platformVisible` 并 `break`；置 `BACKGROUND` 保留 `offline`。随后 `hideTask` 见 `state.offline !== undefined` | **是**（强制复用原 `offline`，不结清、不发报告） | 由原会话继续承担（剩余额度内） | **是**（跳过新建，返回 `{ok:true}` 或内部交接） | `state.offline !== undefined` 且已锁定原 `deadline` | 下次 `SHOW` 从 `settledUntil` 续算，原 `target` 规则遵从 BE-009（`LIFE-T01/T03`：`pausedMs` 归并） | 绝不重开 `allowance`，绝不提前发双份报告 |
 | 6 | **WORLD_ONLY 推进中 (`RECOVERING_WORLD` 推进至恢复时刻中)** | 同 #5 | `advanceOffline('WORLD_ONLY')` 提交后因 `!platformVisible` `break`；保持 `offline`（含 `lostMs` 边界）。随后 `hideTask` 见 `state.offline !== undefined` | **是** | 由原会话继续承担（超过 `deadline` 计入 `lostMs`） | **是**（跳过新建） | `state.offline !== undefined` 仍存在 | 下次 `SHOW` 继续 `WORLD_ONLY` 到新 `SHOW` 时刻后再发唯一报告 | 不重算已完成 `OFFLINE` 部分，不漏掉两段 `SHOW` 之间的世界时间 |
 | 7 | **最终报告提交前（`WORLD_ONLY` 已完成，尚未调用 `commitCandidate(final)`）** | `visible=false`, `version++`, 基座转 `BACKGROUND_AWAY`, 入队 `hideTask(v)` | `restoreForeground` 在 L1487 入口前（构造 `final` 前）即因 `!platformVisible` 返回 `BACKGROUND`；`final` 未创建 | **是** | 由原会话继续承担 | **是**（跳过新建） | `state.offline !== undefined` 仍存在 | 下次 `SHOW` 继续推进世界后发唯一报告 | 绝不丢失 `SHOW #1` 到 `SHOW #2` 间的时间差 |
-| 8 | **最终报告提交中（`commitCandidate(final)` 的 IO barrier 内）** | `visible=false`, `version++`, 依据此刻采样建立新 `away`（注意：此时已推进到 `final.cursorMs` 坐标，见下节基座联动）, 入队 `hideTask(v)` | `restoreForeground` 在 `commitCandidate(final)` 返回后检测到 `!platformVisible`：停在 `PENDING_HIDE_COMMIT`，不跑 `concludeAds`/`upgradeConfig`。随后 `hideTask` 出队见 `state.offline === undefined` | **否**（旧 `offline` 已正式结清并生成报告 #1） | **是**（**必须**由 `hideTask` 新建 `offline #2` 承接本段 65s 后台） | **禁止无条件跳过**；仅当已提交报告覆盖 `[a,b]`，或 `b<=a && C>=a` 且无未覆盖区间 | 下次 `SHOW` 发现真实 `offline #2`，完整结算 65s 后台、生成报告 #2；广告收尾与迁移按 §7 顺序 | 报告 #1 与报告 #2 严格分割、零重叠、零遗漏；活跃广告保留 `SHOWING` 至下次 `SHOW` |
+| 8 | **最终报告提交中（`commitCandidate(final)` 的 IO barrier 内）** | `visible=false`, `version++`, 依据此刻采样建立新 `away`（注意：此时已推进到 `final.cursorMs` 坐标，见下节基座联动）, 入队 `hideTask(v)` | `restoreForeground` 在 `commitCandidate(final)` 返回后检测到 `!platformVisible`：停在 `PENDING_HIDE_COMMIT`，不跑 `concludeAds`/`upgradeConfig`。随后 `hideTask` 出队见 `state.offline === undefined` | **否**（旧 `offline` 已正式结清并生成报告 #1） | **是**（**必须**由 `hideTask` 新建 `offline #2` 承接本段 65s 后台） | **禁止无条件跳过**；仅当已提交报告覆盖，或已到达 SHOW 的 `b<=start`（真实零区间） | 下次 `SHOW` 发现真实 `offline #2`，完整结算 65s 后台、生成报告 #2；广告收尾与迁移按 §7 顺序 | 报告 #1 与报告 #2 严格分割、零重叠、零遗漏；活跃广告保留 `SHOWING` 至下次 `SHOW` |
 | 9 | **最终报告已提交（`commitCandidate(final)` 已返回，正准备调 `concludeAdsOnRecovery` 前）** | 同 #8 | 同 #8 | 否 | **是**（必须新建 `offline #2`） | **禁止跳过** | 同 #8 | 同 #8 | 同 #8 |
 | 10 | **广告 `COMPLETED` 提交中（`concludeAdsOnRecovery` 或 `adResultTask` 写 `COMPLETED` 期间）** | `visible=false`, `version++`, 更新 `away`（以接收/当前逻辑基座映射）, 入队 `hideTask(v)` | **先让出等待当前队列中的 `commitCandidate(completed)` 完成**；若在 `restoreForeground` 内，`concludeAdsOnRecovery` 完成后看到 `!platformVisible`，不再跑 `upgradeSaveConfiguration`，停在 `PENDING_HIDE_COMMIT`；紧接着 `hideTask` 出队见 `state.offline === undefined` | 否 | **是**（必须新建 `offline #2`） | **禁止无条件跳过** | 同 #8 | 同一 FIFO 任务连续完成 `COMPLETED→REWARDED`（两次独立物理提交）；持久化失败时由 `recoverSave` 以 `COMPLETED` 前态确定性重放；迁移在收尾后 | **不重复发奖**（`COMPLETED` 已落盘），**不漏掉后台 65s**，遵守“先旧配置收尾后迁移”顺序 |
 | 11 | **广告 `REWARDED` 提交中（`concludeAdsOnRecovery` 或 `adResultTask` 写 `REWARDED` 期间）** | 同 #10 | `REWARDED` 物理提交完成后，若在 `restoreForeground` 内因 `!platformVisible` 暂停后续迁移；随后 `hideTask` 出队见 `state.offline === undefined` 新建 `offline #2` | 否 | **是**（必须新建 `offline #2`） | **禁止跳过** | 同 #8 | 下次 `SHOW` 补算 `offline #2` 并完成后续迁移（无未结广告） | 不重放发奖（`REWARDED` 终态单调），不漏算后台 |
@@ -93,11 +95,12 @@ R4 的 `BE10-R4-QA-02` 及派生缺陷 `R5-AUDIT-01` 暴露了一个根本建模
 A2 的权威规则见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md)：
 
 1. `hideTask` **不得**因 `currentVersion !== hideVersion` 跳过建档；版本只用于 `showTask` 的"最新 SHOW"仲裁。
-2. `hideTask` 的执行顺序（完整算法见所有权矩阵 §5.5；**不依赖未来 SHOW 的 `b`**）：
+2. `hideTask` 的执行顺序（完整算法见所有权矩阵 §5.5；三阶段交接）：
    - `persistence === FROZEN` → `FROZEN_RECOVERY_REQUIRED`；
-   - 已有 `state.offline` → **必须** `reuseOrClassify`（`offline.startedAt <= a` 才复用；`startedAt > a` 需报告/`δ` 解释），不得仅凭存在即返回；
-   - 无 `offline`：`C<a` 先 `runAdvance(a)`；`C>a` 必须 `classifyAhead`（报告覆盖或 `δ/e0` 可解释）；不可解释 → `AHEAD_UNEXPLAINED`（失败关闭：冻结 `SAVE_UNCERTAIN` → `recoverSave`，不建档、不改 `C`、不改报告）；
-   - 已回前台且 `a==C`/报告覆盖 → 0ms 跳过；仍在后台 → **必须** `openOffline(start)` 并提交。
+   - 已有 `state.offline` → **必须** `reuseOrClassify`（`startedAt<=a` 或来源链/报告解释），不得仅凭存在即返回；
+   - 无 `offline`：`a` 可证明且 `a>C` 先 `runAdvance(a)`；`C>a` 必须 `explainAhead`（来源链/报告；数值 δ 不足）；不可解释 → `AHEAD_UNEXPLAINED`（冻结 `SAVE_UNCERTAIN` → `recoverSave`）；
+   - `a` 不可证明：BE-009 wall 门禁通过才 `start=max(C,sampledWall)`，否则 `CLOCK_ERROR`；不做 ONLINE；
+   - 跳过条件仅"已到达 SHOW 的 `b<=start`"或报告/会话覆盖；`a==C` 不跳过；`showTask` 未完成时必须先建档。
 3. `showTask` 若发现 `PENDING` 尚未物理建档，必须在本任务内完成建档后再走 `restoreForeground`；不得依赖"队列曾经有 `hideTask`"。
 4. `HIDE→SHOW→HIDE`：以 SHOW1 是否已提交最终报告并发布 `RUNNING` 区分 bg1/前台/bg2；恢复中断复用旧会话（BE-009 `LIFE-T01/T03`）；报告已提交后再 HIDE 必须新会话；已发布 `RUNNING` 后为真正前台。
 
@@ -163,6 +166,6 @@ R4 原探针 `IND-C1`/`IND-C2`/`IND-D1` 已证明"mono 重置后广告回调不�
 
 **防重复**：`sessionId = epoch:offline:nextObjectSeq`；失败提交不推进 `state`；`SAVE_UNCERTAIN` 由物理裁决；不因写失败重复分配身份。**不得**以"队列中曾有 hideTask"作为已处理证据。
 
-**`AHEAD_UNEXPLAINED` 执行出口**：`hideTask`/`showTask` 遇到 `C>a` 且既无报告覆盖也无 `δ/e0` 解释时，不建档、不改 `C`、不改报告；记录诊断并复用既有 `SAVE_UNCERTAIN` 冻结 → `recoverSave`。这是失败关闭，不是正常调度路径。
+**`AHEAD_UNEXPLAINED` 执行出口**：`hideTask`/`showTask` 遇到 `C>a` 且**来源链/报告**均不能解释时（数值 `δ` 匹配不足），不建档、不改 `C`、不改报告；记录诊断并复用既有 `SAVE_UNCERTAIN` 冻结 → `recoverSave`；恢复物理成功也不清除诊断。这是失败关闭，不是正常调度路径。
 
 **恢复期广告仲裁**：见 `R5_B_DESIGN_BASELINE.md` §6.4；PF 期创建的广告在 PF 尚未重建时**禁止**用 `C > expiresAt` 判定过期，必须用 `adClockNow` 证据链。

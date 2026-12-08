@@ -144,31 +144,52 @@ BE-009 业务时钟门禁: m,w 安全整数 且 H - w ≤ tol        -> 违反: 
 
 #### 6.4.1 请求来源标记（内部，不持久化、不改公开契约）
 
-- `bornProven`：创建时处于 PF（广告三元组在 `L` 上）。
-- `bornCursor`：创建时处于 UNPROVEN（R4 契约，`createdAt=C`）。
-- 标记保存在内存 `adSession`；进程重启后丢失 → 按 R4 冷启动路径（无 session 时 `AD_ABANDONED`）。
+- **绑定时刻 = `createAdRequest`（`BEGIN_AD` 命令执行）**，不是 `launchAdPlayback`：
+  - 创建时 adTime 为 PF 且 `L` 可采纳 → `bornProven`，同时记录 `creationAnchor = {L_b, m_b, wall_b, generation}` 与 `adCreatedMono=m_b`；
+  - 创建时不是 PF → `bornCursor`（R4 契约，`createdAt=C`）。
+- **不可变性**：请求一生保持出生标记。创建时 UNPROVEN 的请求，之后即使恢复 PF，也永远 `bornCursor`，回调固定 `UNVERIFIED`；创建时 PF 的请求，即使 SDK 启动延迟/期间发生生命周期变化，也保持 `bornProven`（启动不得改写标记）。
+- 新 PF 只影响之后**新创建**的广告。
+- 标记/快照保存在内存 `adRequestBasis`（按 `requestId`）；进程重启后丢失 → 按 R4 冷启动路径。
 - **不修改** `AdRequest`/`AdPlaybackResult`/存档结构。
+- `adCreatedMono` 必须在 `createAdRequest` 记录（与 `createdAt` 同刻采样），不得等 SDK 启动。
 
-#### 6.4.2 `adClockNow(request)`：只用广告自身证据链
+#### 6.4.2 `adClockNow(request)`：请求自身证据链 + 跨世代连续性
 
 ```
 adClockNow(req):
-  1. 当前 mode == PROVEN_FOREGROUND            -> L(m)
-  2. req 的 anchor 世代覆盖 m 且墙钟校验通过    -> anchorLogical + (m - anchorMono)
-  3. away 存在且墙钟/ highWater 合法            -> away.startedAt + (w - away.startWall)
-  4. suspended 的 project(m, w) 成功            -> projectedLogical
-  5. 否则                                       -> undefined（EVIDENCE_LOST）
+  1. away 存在、属于该请求的 HIDE 区间、且 HIDE 时请求未 broken、墙钟/highWater 合法
+       -> away.startedAt + (w - away.startWall)        # 后台/恢复期优先
+  2. 请求的原始 anchor 世代仍覆盖 m 且墙钟合法
+       -> anchorLogical + (m - anchorMono)
+  3. 当前 mode == PROVEN_FOREGROUND 且 lineageProven(req, currentGeneration)
+       -> L_current(m)
+  4. suspended 属于请求 lineage 且 project(m,w) 成功
+       -> projectedLogical
+  5. 否则 -> undefined（EVIDENCE_LOST）
 ```
 
 **禁止**用业务 `C` 作为 `adClockNow`。`C` 只在 `bornCursor`（R4 UNPROVEN 契约）中使用。
 
-> 实现要求（内部，不持久化）：`launchAdPlayback` 时记录 `bornProven` 与该请求的 anchor 世代/基座快照 `(L_b,m_b,generation)`，以便仲裁时定位"请求自身证据链"；不得写入存档或公开类型。若快照缺失（进程重启），按冷启动 R4 处理。
+**跨世代连续性地证明（`lineageProven`）**：
+
+- 每个基座世代记录 `{generation, parent, source, L0, m0, wall0}`；请求记录 `creationGeneration`。
+- 只有以下边是"连续"的，否则该请求 `broken`：
+  1. `project(suspended)` 从请求同一 lineage 的基座投影；
+  2. 正式 `adBasis`：新基座在 `finishedMono` 的逻辑值与**请求直线在同刻的延伸值**之差 `≤ tol`；
+  3. 精确 `C==w`：`|C - reqL(m)| ≤ tol`；
+  4. 同身份 `adoptLoaded` 保留原基座（不变则连续）。
+- `createGameRecord`/新世代：旧请求不继承（新 PF 只服务新请求）。
+- 任一边不满足 → 该请求 `broken=true`，不得使用当前 `L`；只能由 `away` 继续；`away` 清除后仍 broken → `EVIDENCE_LOST`。
+- `resume` 清除 `away/suspended` 后，在途 `bornProven` 请求只能沿 `lineageProven` 的当前 `L` 或原 anchor 继续；两者都不可用 → `EVIDENCE_LOST → AD_ABANDONED`。
+- **反例**：恢复后新 `adBasis` 的 `e0` 与请求直线不一致（例如新 L=2000 vs 请求直线应为 65000）→ 不得因 `mode==PF` 就用 2000；请求 `broken` → `EVIDENCE_LOST → AD_ABANDONED`，避免把已过期广告错误保留/发奖。
+
+> 实现要求（内部，不持久化）：`launchAdPlayback` 不改写出生标记；`createAdRequest` 时记录 `born*`、`creationAnchor`、`adCreatedMono`；基座切换时对每个在途 `bornProven` 请求计算并保存 `lineageProven`。不得写入存档或公开类型。若快照缺失（进程重启），按冷启动 R4 处理。
 
 #### 6.4.3 仲裁状态表
 
 | 状态 | 已登记回调 | 无回调，`bornProven` | 无回调，`bornCursor` |
 |---|---|---|---|
-| **PF** | 先按固定 `mapping` 处理（D-15），永不改判 | `adClockNow` 定义：`>expiresAt` → `AD_EXPIRED`；否则保留；`undefined` → `EVIDENCE_LOST` | 不适用（PF 下新建即 `bornProven`） |
+| **PF** | 先按固定 `mapping` 处理（D-15），永不改判 | `adClockNow`（away/anchor/lineage L）：`>expiresAt` → `AD_EXPIRED`；否则保留；`broken`/`undefined` → `EVIDENCE_LOST` | 不适用（PF 下新建即 `bornProven`） |
 | **BACKGROUND_AWAY** | 登记后延后到 SHOW/`conclude`；不重复仲裁 | 不做正常超时；看门狗仅在单调连续时按 R4 兜底；基座失效则撤销 | 同 R4 看门狗 |
 | **恢复中，PF 未重建**（`conclude`） | 先处理回调 | `adClockNow` 同上；`undefined` → `EVIDENCE_LOST`，在本次 SHOW 收尾统一 `AD_ABANDONED` | `C > expiresAt` → `AD_EXPIRED`（R4） |
 | **UNPROVEN**（PF 期广告后基座失效） | 先按登记时固定的 `mapping` 处理（可信则完成，不可信则 `FAILED`），不改判 | 无回调 → `EVIDENCE_LOST` → SHOW 收尾 `AD_ABANDONED` | `C > expiresAt`（R4） |
@@ -216,13 +237,16 @@ onShowRestoreEnd(req):
 ## 7. 后台区间责任算法（F04 摘要）
 权威细节见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md) §2–§5。
 
-- 责任证据：物理 `offline` / 已提交报告覆盖 / 活跃 `PENDING` / `FROZEN_RECOVERY_REQUIRED`；**版本号与队列历史不是证据**。
-- `onHide` 固定 `a = sampledLogical`；`hideTask` 出队另采样仅用于建档与诊断。
-- 普通 ONLINE 推进上限 = `a`：`C<a` 时 `runAdvance(a)` 结算 `[C,a)`；`a` 之后一律后台；不得用出队时刻当推进目标。
-- `C=a` 直接开会话；`C>a` 不回滚、不重写报告，按报告覆盖或 `δ/e0` 解释，解释不了记 `AHEAD_UNEXPLAINED`。
-- `HIDE1→SHOW1→HIDE2`：SHOW1 未提交最终报告 → 仍属 bg1，复用旧会话；报告已提交后再 HIDE → 新会话从 `max(endedAt,a)` 开始；已发布 RUNNING → 真正前台。
-- 最终报告窗口：`[R_end,a]` 前台（可证明时），`[a,b]` 后台，新会话 `startedAt=max(R_end,a)`；`report2.startedAt>=report1.endedAt`；必须同时断言 `offline` 边界、`acc/lostMs`、额度与金额。
-- 0ms 仅 `b<=a && C>=a` 且无未覆盖区间时跳过；1ms/3s/65s 必须建档或复用已有覆盖会话；不新增额度、不强制每次 HIDE 出新报告。
+- 责任证据：物理 `offline` / 已提交报告覆盖 / **已到达 SHOW 的 `b<=start`** / 活跃 `PENDING` / `FROZEN_RECOVERY_REQUIRED`；**版本号与队列历史不是证据**。
+- **三阶段**：`onHide` 同步创建 `PENDING`；`hideTask` 出队先保证责任（即使 `platformVisible` 已为 true，若 `showTask` 未完成也不得假设其接管）；`showTask` 先消费遗留 PENDING 再结算，并记录 `lastCompletedShowVersion`。
+- `onHide` 固定 `a = sampledLogical`；`hideTask` 出队另采样仅用于建档与诊断；`a` 是 ONLINE 推进上限。
+- `a==C` **不是**零时间：只有已到达 SHOW 的 `b<=start` 或报告/会话覆盖才是零/已结算；1ms/3s/65s 一律不得因 `a==C` 跳过。
+- `C<a`：`runAdvance(a)` 结算 `[C,a)`；`C=a`：开会话（除非 `b<=start`）；`C>a`：必须 `explainAhead` 来源链/报告（数值 `δ/e0` 不足），否则 `AHEAD_UNEXPLAINED`。
+- **`a` 不可证明的唯一规则**：BE-009 wall 门禁通过才 `start=max(C,sampledWall)`，否则 `CLOCK_ERROR`；不伪造 `a`、不做 ONLINE。
+- `AHEAD_UNEXPLAINED`：不建档、不改 `C`、不改报告；冻结 `SAVE_UNCERTAIN`。`recoverSave` 物理成功**不代表**偏移已解释：在 `adoptLoaded`/`restoreForeground` 之前拦截，保持 FROZEN/诊断/PENDING，返回 `PENDING_RECOVERY_REQUIRED`，不静默恢复业务（重启丢失为已知内存态限制）。
+- `HIDE1→SHOW1→HIDE2`：SHOW1 未提交最终报告 → 仍属 bg1；报告已提交 → 新会话从 `max(endedAt,a)`；已发布 RUNNING → 真正前台。
+- 最终报告窗口：`[R_end,a]` 前台（可证明时），`[a,b]` 后台，新会话 `startedAt=max(R_end,a)`；必须同时断言 `offline` 边界、`acc/lostMs`、额度与金额。
+- 0ms 仅"已到达 SHOW 的 `b<=start`"或报告覆盖时跳过；不新增额度、不强制每次 HIDE 出新报告。
 
 ---
 
@@ -295,5 +319,10 @@ onShowRestoreEnd(req):
 | A2 `BACKGROUND` §5 | `hideTask` 用出队 `sampleClock()` 作推进目标 | 通知固定 `a` 为上限 |
 | A2 `DESIGN_REVIEW_RESPONSE` §5 | "物理原子事务" | 两次独立提交、同一 FIFO 任务连续完成 |
 | A2 `R5_B` §6.1 (F07 前) | 恢复期无回调 live `SHOWING` 按 `C` 判定 | `adClockNow` 证据链；`C` 仅 `bornCursor`（§6.4） |
-| A2 `BACKGROUND` §5.5 (F07 前) | `if (offline != null) return OK` | `reuseOrClassify`（`startedAt<=a` 或报告/`δ` 可解释） |
+| A2 `BACKGROUND` §5.5 (F07 前) | `if (offline != null) return OK` | `reuseOrClassify`（`startedAt<=a` 或 `explainAhead` 来源链/报告） |
 | A2 `BACKGROUND` §5 (F07 前) | `hideTask` 用未来 `b`/出队采样判定跳过 | 不依赖 `b`；通知 `a` 为 ONLINE 上限；`b` 仅 SHOW 结算 |
+| F07-R1 `BACKGROUND` §2/§5.5 | `platformVisible=true && a==C` → NO_TIME_SKIP | 仅已到达 SHOW 的 `b<=start` 或报告/会话覆盖；`a==C` 不跳过 |
+| F07-R1 `BACKGROUND` §5.5 | `a undefined → classifyAhead` 与 `a undefined → wall fallback` 并存 | 唯一规则：BE-009 wall 门禁的 wall-fallback，否则 `CLOCK_ERROR` |
+| F07-R1 `BACKGROUND` §5.5 | `C-L(m_hide)` 匹配 `δ/e0` 即视为可解释 | 必须 `explainAhead` 来源链/报告；数值匹配不足 |
+| F07-R1 `R5_B` §6.4 | `bornProven` 在 `launchAdPlayback` 记录 | 绑定 `createAdRequest`；启动不得改写 |
+| F07-R1 `R5_B` §6.4 | 当前 `mode==PF` 直接使用 `L(m)` | 必须 `lineageProven(req,currentGeneration)`；否则 `EVIDENCE_LOST` |
