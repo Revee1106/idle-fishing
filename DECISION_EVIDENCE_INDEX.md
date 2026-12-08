@@ -1,0 +1,91 @@
+# Decision Evidence Index — Idle Fishing
+
+> 快照日期：2026-12-08  
+> 本索引区分正式仓库证据与历史对话线索。历史对话检索摘要不等于逐字原文；需要引用用户原话时，应回到对应原始对话核对。
+
+## 1. 证据等级
+
+| 类型 | 含义 | 能证明什么 |
+|---|---|---|
+| A-FROZEN | 正式冻结设计、契约、决策登记或冻结授权 | 对应范围的当前正式规则/冻结状态 |
+| B-OWNER | 用户明确确认/裁决 | 用户意图、授权或决策；若只有检索摘要，逐字原文仍需核对 |
+| C-REPORT | 实施、测试、审核、同步报告 | 报告范围内实际交付、测试和分支状态，不自动证明用户批准产品规则 |
+| D-SUGGESTION | 助手建议或模型建议 | 仅供讨论，不能当成用户决定 |
+| E-UNVERIFIED | 尚未取得足够原始证据 | 暂不入正式决策，需补证 |
+
+## 2. 正式仓库文档
+
+### 产品与技术基线 v0.2（归档 2026-11-25）
+
+| 文档 | 内容 | 证据 |
+|---|---|---|
+| [00 阅读指南与基线索引](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/00-阅读指南与基线索引.md) | 已确认/暂定/待定/后续状态定义；关键修订与阅读优先级 | A-FROZEN |
+| [01 产品定位与核心规则](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/01-产品定位与核心规则.md) | 产品定位、核心循环、硬边界与首版不做内容 | A-FROZEN |
+| [02 角色装备与地区生态](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/02-角色装备与地区生态.md) | 属性、鱼竿/鱼线/鱼饵、地区位置、生态和世界时间 | A-FROZEN（数值/内容候选除外） |
+| [03 挂机与结算规则](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/03-挂机与结算规则.md) | 在线/离线、自动补货、仓库、配置变更 | A-FROZEN |
+| [04 收藏记录与随机事件](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/04-收藏记录与随机事件.md) | 图鉴、纪录、成就、水族馆和事件 | A-FROZEN |
+| [05 核心计算模型](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/05-核心计算模型.md) | 八个核心计算模型 | A-FROZEN（具体正式数值仍受配置/后续裁决约束） |
+| [06 经济成长与商业化](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/06-经济成长与商业化.md) | 金币、经验、重置、补货、广告权益 | A-FROZEN（正式数值按批准配置） |
+| [07 首版范围与内容规划](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/07-首版范围与内容规划.md) | P0/P1/P2 和首版边界 | A-FROZEN |
+| [08 数值模拟与验收](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/08-数值模拟与验收.md) | 模拟策略、指标和验收 | A-FROZEN（目标不等于已通过） |
+| [09 待决事项与开发交接](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/09-待决事项与开发交接.md) | 当时待决事项 | A-HISTORICAL；必须结合后续 15—21 和任务报告 |
+| [10 数据配置结构与模型契约](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/10-数据配置结构与模型契约.md) | 数据配置与模型契约 | A-HISTORICAL；由 v0.3 对应接口文档修订/补充 |
+| [11 技术架构与零成本存储](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/11-技术架构与零成本存储.md) | 共享核心、平台适配和存储架构 | A-HISTORICAL；结合后续冻结 |
+| [12 运行状态机与结算事务](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/12-运行状态机与结算事务.md) | 状态机、同刻事件和原子结算 | A-HISTORICAL；结合 v0.3 15—20 |
+| [13 AI 开发规范与验收门禁](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/13-AI开发规范与验收门禁.md) | Code First、AI交付与测试门禁 | A-HISTORICAL；结合当前 AGENTS 与任务书 |
+| [14 开发路线与技术验证任务](https://github.com/Revee1106/idle-fishing/blob/main/docs/baseline-v0.2/14-开发路线与技术验证任务.md) | S0—S6 路线及 SPIKE-001 | A-HISTORICAL；状态以实际 GATE-01 和后续任务为准 |
+
+### v0.3 正式接口与设计冻结
+
+- [15 接口总则与开发交接](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/15-接口总则与开发交接.md)：E01—E13 决策矩阵、模块职责、数据和错误约定。
+- [16 核心计算与配置接口](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/16-核心计算与配置接口.md)：批准算法及配置验证。
+- [17 应用指令与查询接口](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/17-应用指令与查询接口.md)：应用命令、查询和版本语义。
+- [18 状态机与结算事务接口](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/18-状态机与结算事务接口.md)：状态机、事件顺序和事务边界。
+- [19 平台适配存档广告与版本接口](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/19-平台适配存档广告与版本接口.md)：平台、存档、广告、时钟和版本。
+- [20 验收用例与开发任务拆分](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/20-验收用例与开发任务拆分.md)：验收和 IF 任务拆分。
+- [21 S1 第一批设计补充与技术债务](https://github.com/Revee1106/idle-fishing/blob/main/docs/interfaces/21-S1第一批设计补充与技术债务.md)：2026-12-01 负责人批准的补充，不修改 15—20 及 contracts.ts。
+- [DECISIONS.md](https://github.com/Revee1106/idle-fishing/blob/main/DECISIONS.md)：项目级正式决策和 S1-GATE-01 登记。
+- [ISSUES.md](https://github.com/Revee1106/idle-fishing/blob/main/ISSUES.md)：ISS-005—ISS-020 等技术债务主账。
+
+### 任务冻结与最新状态材料
+
+| 任务 | 关键材料 | 证明范围 |
+|---|---|---|
+| BE-009 | [FINAL_ACCEPTANCE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-009/reports/backend/BE-009-FINAL/FINAL_ACCEPTANCE_REPORT.md)、[FREEZE_AUTHORIZATION](https://github.com/Revee1106/idle-fishing/blob/dev/be-009/reports/backend/BE-009-FINAL/FREEZE_AUTHORIZATION.md)、[FROZEN_BASELINE](https://github.com/Revee1106/idle-fishing/blob/dev/be-009/reports/backend/BE-009-FINAL/FROZEN_BASELINE.md) | BE-009_FINAL_PASS、冻结代码 SHA 和任务范围 |
+| FE-002 | [FINAL_ACCEPTANCE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/fe-002/reports/frontend/FE-002-FINAL/FINAL_ACCEPTANCE_REPORT.md)、[FREEZE_AUTHORIZATION](https://github.com/Revee1106/idle-fishing/blob/dev/fe-002/reports/frontend/FE-002-FINAL/FREEZE_AUTHORIZATION.md)、[FROZEN_BASELINE](https://github.com/Revee1106/idle-fishing/blob/dev/fe-002/reports/frontend/FE-002-FINAL/FROZEN_BASELINE.md) | FE-002_FINAL_PASS、冻结代码 SHA 和任务范围 |
+| BE-010 | [F07_REWORK_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/F07_REWORK_REPORT.md)、[R5_B_DESIGN_BASELINE](https://github.com/Revee1106/idle-fishing/blob/dev/be-010/reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md) | 当前设计返工候审状态，不代表冻结或 R5-B 授权 |
+| FE-003 | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/fe-003/reports/frontend/FE-003-R3/IMPLEMENTATION_REPORT.md)、[ISSUE_CLOSURE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/fe-003/reports/frontend/FE-003-R3/ISSUE_CLOSURE_MATRIX.md) | R3 候选和问题关闭证据，不代表 FINAL_PASS |
+
+## 3. 历史对话线索（按时间）
+
+> 以下是对历史对话的检索索引，不是逐字引文。需要在正式审核报告中引用原话时，应回到原对话查看上下文。
+
+| 日期 | 对话主题/任务 | 可恢复的用户决策或事实 | 当前用途 |
+|---|---|---|---|
+| 2026-11-24 | 挂机钓鱼小游戏设计 | 产品定位、玩法偏好、地区/属性/装备/离线等早期规则讨论 | 与 v0.2 基线交叉核对 |
+| 2026-11-26 | 模型分工讨论 | 阶段性接受 Neon 前端、DeepSeek 初审、Astra 复审；明确不能把临时安排升级为永久固定 | 证明模型角色动态 |
+| 2026-11-28 | 工程与职责讨论 | 事务性冻结、Git、推送、哈希归档、跨电脑恢复可交由公司 LLM；最终决策/验收由用户负责 | 用户最终责任边界 |
+| 2026-12-01 | S1-GATE-01 与阶段冻结 | main 基线 6115f52；S1-GATE-01 只覆盖 BE-001 + FE-001 | 与 DECISIONS.md / 文档21核对 |
+| 2026-12-03 | BE-005 / BE-006 / BE-007 | BE-005 执行模型切换；失败经验、BigInt；状态机和结算任务边界 | 任务决策与实现证据 |
+| 2026-12-04 | BE-008、BE-009、FE-002 | DeepSeek 额度变化导致执行者切换；BE-009 整改与 FE-002 审核/实现的阶段性分工 | 动态模型池证据 |
+| 2026-12-05 | BE-009-D04 | 历史流水兼容与新事务严格分离、资产优先、禁止伪造、原子提交等裁决 | 与 BE-009 R 报告交叉核对 |
+| 2026-12-06 | BE-009-R6 | R6 独立审核与负责人最终冻结裁决 | 与 BE-009-FINAL 文件核对 |
+| 2026-12-07 | 项目开发恢复衔接 | ChatGPT/DeepSeek/Gemini/Claude 的阶段性职责；冻结、审核和授权边界 | 模型角色与门禁 |
+| 2026-12-08 | 工程恢复与本次模型池澄清 | 当前主要模型池五个模型；角色按额度动态分配；项目治理工作获授权 | 当前模型池权威来源 |
+
+## 4. 仍需补取原始对话/报告的证据
+
+- 2026-11-26 模型分工对话的完整原文（目前可检索摘要明确标记为阶段性安排）。
+- 2026-12-03 BE-005 模型切换的完整对话和正式任务交接报告。
+- 2026-12-04 BE-008 额度切换、BE-009/FE-002 分工的完整原文。
+- 2026-12-07 关于 ChatGPT 主控、Claude 独立验收及额度耗尽后的替代安排的完整原文。
+- BE-003、BE-005、BE-006、BE-007 的任务报告和冻结文件完整索引；不能仅靠聊天摘要认定具体规则冻结。
+- 2026-12-08 工程恢复报告原文件及七个分支 SHA 的完整证据路径；本项目上下文记录有摘要，但需归档到仓库可长期访问的位置。
+
+## 5. 使用规则
+
+1. 正式文档和冻结报告优先于历史对话摘要。
+2. 历史对话用于确认“为什么这样决定”和“用户是否明确同意”，不得代替正式代码/任务验收。
+3. 实现报告能证明实现者做了什么，不能单独证明用户批准了新的产品规则。
+4. 助手建议不得升级为用户决策。
+5. 对证据不足的条目写入 `MISSING_DECISIONS.md`，不得猜测补齐。
