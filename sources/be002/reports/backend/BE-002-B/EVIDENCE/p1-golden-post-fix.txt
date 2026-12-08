@@ -1,0 +1,18 @@
+✔ ratio golden vectors match the frozen candidate exactly; fallback matches the reference (2.3702ms)
+✔ ratio keeps validation priority: K, then D, then the Nat, then finiteness (0.4139ms)
+✔ ratio monotonic scans from the frozen evidence stay ordered (0.3237ms)
+✔ ratio stays monotone across the finite-product to overflow-fallback boundary (0.4385ms)
+✔ lerpCurve golden queries match the frozen candidate A/R2 results bit-for-bit (0.9904ms)
+✔ lerpCurve preserves stored negative zero on exact hits and outside the domain (0.1746ms)
+✔ lerpCurve rejects non-finite control points and queries with INVALID_ARGUMENT (0.2575ms)
+✔ lerpCurve monotonic scans stay ordered and never produce NaN (2.6147ms)
+✔ lerpCurve validation keeps the frozen error surface (0.3729ms)
+✔ accepted-limit vectors keep their frozen anchor exactly (R01/R03/R04) (0.8731ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.3194

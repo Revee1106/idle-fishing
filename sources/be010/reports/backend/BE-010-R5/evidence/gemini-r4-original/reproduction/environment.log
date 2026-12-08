@@ -1,0 +1,7 @@
+worktree=E:/idle-fishing-r5a2-r4
+HEAD=1f45ee0294db8131a9160644ef4409f6498b8119
+status_count=0
+node=v24.20.0
+build_contracts=tsc -p packages/contracts/tsconfig.json
+build_game_core=tsc -p packages/game-core/tsconfig.json
+build_game_config=tsc -p packages/game-config/tsconfig.json

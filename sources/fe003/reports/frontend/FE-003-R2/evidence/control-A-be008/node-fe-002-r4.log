@@ -1,0 +1,17 @@
+[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> C:\Users\WANGWE~1\AppData\Local\Temp\fe003-r1-06-be008-YIe7jb\fe002-clone\apps\game-client\build\fe002-runtime-provenance.json
+✔ R4-01-01: Same logical command repeated 20 rounds SAVE_UNCERTAIN -> recoverStandard stays bounded at 1 and settles cleanly (341.8209ms)
+✔ R4-01-02: Same logical command extended to 100 rounds remains strictly bounded at 1 and intermediate handles GC cleanly (361.8982ms)
+✔ R4-01-03: Distinct canonical envelopes on same seq never falsely merge, stay bounded, and revoke superseded handle (144.4219ms)
+✔ R4-01-04: Legal generation switch revokes repeated same-seq pending context with zero dispatch (67.8794ms)
+✔ R4-02-01: Missing config for valid formal target invalidates stale output so standalone audit fails, while invalid target keeps outputs intact (4913.1893ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6560.0224
+

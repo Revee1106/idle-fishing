@@ -1,0 +1,271 @@
+{
+  "repo": "C:\\Users\\catji\\AppData\\Local\\Temp\\fe003-r1-06-be008-gZdZay\\fe002-clone",
+  "rows": [
+    {
+      "id": "scenario-A-H2-commits-then-H1-replays",
+      "setup": {
+        "distinctHandles": true,
+        "distinctEnvelopes": true,
+        "sameCanonicalEnvelope": true,
+        "pendingHandleIsH1": true,
+        "pendingEnvelopeIsE1": true,
+        "pendingSeq": "1",
+        "retained": 1,
+        "afterSetup": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatchAfterSetup": 2
+      },
+      "H2": {
+        "ok": true,
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "pending": null
+      },
+      "H1": {
+        "ok": true,
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "pending": null
+      },
+      "afterReplays": {
+        "E2": {
+          "ok": true
+        },
+        "E1": {
+          "ok": true
+        },
+        "retryPending": {
+          "ok": false,
+          "code": "INVALID_ARGUMENT",
+          "detail": "NO_PENDING_RETRY_COMMAND"
+        },
+        "dispatchDelta": 2,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1
+      },
+      "completed": true
+    },
+    {
+      "id": "scenario-B-H1-commits-then-H2-replays",
+      "setup": {
+        "distinctHandles": true,
+        "distinctEnvelopes": true,
+        "sameCanonicalEnvelope": true,
+        "pendingHandleIsH1": true,
+        "pendingEnvelopeIsE1": true,
+        "pendingSeq": "1",
+        "retained": 1,
+        "afterSetup": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatchAfterSetup": 2
+      },
+      "H1": {
+        "ok": true,
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "pending": null
+      },
+      "H2": {
+        "ok": true,
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "afterReplays": {
+        "E2": {
+          "ok": true
+        },
+        "E1": {
+          "ok": true
+        },
+        "dispatchDelta": 2,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1
+      },
+      "completed": true
+    },
+    {
+      "id": "scenario-C-retryPending-then-H1-H2-replay",
+      "setup": {
+        "distinctHandles": true,
+        "distinctEnvelopes": true,
+        "sameCanonicalEnvelope": true,
+        "pendingHandleIsH1": true,
+        "pendingEnvelopeIsE1": true,
+        "pendingSeq": "1",
+        "retained": 1,
+        "afterSetup": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatchAfterSetup": 2
+      },
+      "retryPending": {
+        "ok": true,
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "pending": null
+      },
+      "replays": {
+        "H1": {
+          "ok": true
+        },
+        "H2": {
+          "ok": true
+        },
+        "E1": {
+          "ok": true
+        },
+        "E2": {
+          "ok": true
+        },
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "completed": true
+    },
+    {
+      "id": "scenario-D-E2-envelope-commits-then-H1",
+      "setup": {
+        "distinctHandles": true,
+        "distinctEnvelopes": true,
+        "sameCanonicalEnvelope": true,
+        "pendingHandleIsH1": true,
+        "pendingEnvelopeIsE1": true,
+        "pendingSeq": "1",
+        "retained": 1,
+        "afterSetup": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatchAfterSetup": 2
+      },
+      "E2": {
+        "ok": true,
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "H1": {
+        "ok": true,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "completed": true
+    },
+    {
+      "id": "scenario-E-generation-switch-invalidates-all-equivalents",
+      "setup": {
+        "distinctHandles": true,
+        "distinctEnvelopes": true,
+        "sameCanonicalEnvelope": true,
+        "pendingHandleIsH1": true,
+        "pendingEnvelopeIsE1": true,
+        "pendingSeq": "1",
+        "retained": 1,
+        "afterSetup": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatchAfterSetup": 2
+      },
+      "res": {
+        "H1": {
+          "ok": false,
+          "code": "STALE_COMMAND",
+          "detail": "RETRY_CONTEXT_REVOKED"
+        },
+        "H2": {
+          "ok": false,
+          "code": "STALE_COMMAND",
+          "detail": "RETRY_CONTEXT_REVOKED"
+        },
+        "E1": {
+          "ok": false,
+          "code": "STALE_COMMAND",
+          "detail": "RETRY_CONTEXT_REVOKED"
+        },
+        "E2": {
+          "ok": false,
+          "code": "STALE_COMMAND",
+          "detail": "RETRY_CONTEXT_REVOKED"
+        },
+        "pending": {
+          "ok": false,
+          "code": "INVALID_ARGUMENT",
+          "detail": "NO_PENDING_RETRY_COMMAND"
+        }
+      },
+      "dispatchDelta": 0,
+      "econ": {
+        "gold": "300",
+        "bait": "0",
+        "revision": "0",
+        "nextSeq": "1"
+      },
+      "retained": 0,
+      "pendingView": null,
+      "completed": true
+    }
+  ]
+}

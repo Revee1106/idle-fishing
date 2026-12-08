@@ -1,0 +1,126 @@
+
+> idle-fishing@0.1.0 verify:be002
+> npm run build:contracts && npm run build && npm run test:be002 && npm run typecheck:be002:consumers && npm run smoke:be002:dist
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 test:be002
+> node --test "tests/backend/be-002/**/*.test.ts"
+
+✔ VirtualClock starts at the configured samples and satisfies ClockProvider (1.081ms)
+✔ advance moves both clocks by the same real duration (normal progress) (0.2046ms)
+✔ device wall clock rollback and forward jump are reproducible (0.1667ms)
+✔ monotonic reset and independent advances are supported (0.98ms)
+✔ illegal Ms inputs are rejected (0.75ms)
+✔ clock reads no real Date.now / performance.now (0.1891ms)
+✔ deterministic: identical operation sequences yield identical samples (1.153ms)
+✔ the production RNG reproduces the 6 frozen RNG vectors bit-for-bit (11.4921ms)
+✔ all 52 sampling vectors keep the v2 structure and diagnostics layer (1.0345ms)
+✔ every alpha === 1 vector uses the exact integer path and matches the independent reference (0.8412ms)
+✔ all 12 independent exact goldens pass the scheme-C acceptance asset (3.7302ms)
+✔ the v2 gate evaluation passes on the current Node runtime (1.3643ms)
+✔ the comparator rejects malformed or tampered reports instead of passing them (4.2558ms)
+✔ the portable core math report covers the D03/D04/D06 goldens (4.4646ms)
+✔ ratio golden vectors match the frozen candidate exactly; fallback matches the reference (2.3481ms)
+✔ ratio keeps validation priority: K, then D, then the Nat, then finiteness (0.6166ms)
+✔ ratio monotonic scans from the frozen evidence stay ordered (0.3768ms)
+✔ ratio stays monotone across the finite-product to overflow-fallback boundary (0.4559ms)
+✔ lerpCurve golden queries match the frozen candidate A/R2 results bit-for-bit (1.3766ms)
+✔ lerpCurve preserves stored negative zero on exact hits and outside the domain (0.2052ms)
+✔ lerpCurve rejects non-finite control points and queries with INVALID_ARGUMENT (0.2875ms)
+✔ lerpCurve monotonic scans stay ordered and never produce NaN (4.5782ms)
+✔ lerpCurve validation keeps the frozen error surface (0.8531ms)
+✔ accepted-limit vectors keep their frozen anchor exactly (R01/R03/R04) (2.6175ms)
+✔ ratio matches M01-02 and stays in [0,1) for finite positive inputs (2.291ms)
+✔ ratio reports NUMERIC_LIMIT for a non-representable numerator and rejects bad K/D (0.878ms)
+✔ A-F01 ratio avoids intermediate multiplication overflow and forged zero (0.6683ms)
+✔ lerpCurve clamps endpoints and interpolates linearly (0.3887ms)
+✔ lerpCurve rejects empty, duplicate-x, descending, non-finite input (0.3075ms)
+✔ A-F03 lerpCurve interpolates correctly when the x-span overflows (0.1905ms)
+✔ clamp bounds and validates but never revives a zero prohibition (0.2403ms)
+✔ roundMicro rounds, promotes sub-micro positives to 1, rejects negatives (0.2617ms)
+✔ ceilDiv computes the exact ceiling with a positive divisor (0.2311ms)
+✔ mulNatByMultiplier quantizes once and supports round/floor/ceil beyond 2^53 (0.2955ms)
+✔ weightDraw: M04-01 strict-greater selection, U=0, U near 1 (0.3456ms)
+✔ weightDraw: U=1 rejected, zero weights excluded, all-zero -> null (0.2617ms)
+✔ weightDraw: exact cumulative boundary lands on the next item (0.1302ms)
+✔ weightDraw: extremely large finite weights do not overflow (0.1622ms)
+✔ A-F02 weightDraw U=0 selects the first positive-weight item despite subnormal underflow (0.1696ms)
+✔ weightDraw: BY_ID sorting is order-independent; GIVEN honors the supplied order (0.1314ms)
+✔ weightDraw: invalid weights and duplicate ids are rejected (0.2637ms)
+✔ probabilityDraw is strict U<p: p=0 never, p=1 always (0.3135ms)
+✔ RNG-01 xoshiro128** from state [1,2,3,4] matches the frozen vector (2.7065ms)
+✔ RNG-02 serialize/restore after 1000 draws equals the continuous 2000-draw tail (5.3324ms)
+✔ RNG-03 advancing the environment stream 100 times leaves the wait stream unchanged (0.7534ms)
+✔ UTF-8 stream-name derivation matches independent Python goldens (0.2517ms)
+✔ RandomApi.next U53 sequence matches independent Python goldens (0.2101ms)
+✔ U53 formula boundaries: 0 and the maximum representable value (1 - 2^-53) (0.136ms)
+✔ rootSeed boundaries 0 and 0xffffffff both produce valid draws (0.2697ms)
+✔ an invalid rootSeed is rejected even when the stream already exists (0.6116ms)
+✔ each logical sample consumes exactly two next32 calls (0.2617ms)
+✔ environment stream names are the JSON combo array and validate each Id (0.3367ms)
+✔ different valid environment combo keys derive different stream state (0.1511ms)
+✔ algorithm id constant is the frozen value (0.0843ms)
+✔ rejects a wrong algorithm id (1.3922ms)
+✔ rejects a null/array streams container (0.1984ms)
+✔ rejects damaged four-word state: wrong length, non-uint32, all-zero, sparse (1.462ms)
+✔ rejects dangerous dictionary keys among stored streams (0.2476ms)
+✔ rejects empty and dangerous stream parameter names (0.2176ms)
+✔ an inherited stream property is not treated as an existing stream (1.0982ms)
+✔ input state is not mutated and can be deep-frozen (pure function) (0.308ms)
+✔ output candidate is independent and never shares mutable arrays with input (0.2658ms)
+✔ lazy initialization consumes no other stream (0.2206ms)
+✔ a failed draw does not pollute the input state (0.2674ms)
+✔ roundMicro reproduces the independent quantization reference (1.645ms)
+✔ actionRateMicro keeps the pre-cap safety gate and error priority (0.4924ms)
+✔ completionTimeMs keeps both null semantics and the safe-integer boundary (0.2393ms)
+✔ zero-length integration at or above the threshold reports the segment start (0.244ms)
+✔ large Nat work (2^53 / 2^63 / 2^200 neighborhoods) integrates exactly (0.3172ms)
+✔ reference completion candidates and integrations match the archived expectations (1.1933ms)
+✔ rate schedules latch the first completion and stay slice-independent (0.3974ms)
+✔ workFromMs stays the roundMicro wrapper (0.1845ms)
+✔ workFromMs converts action ms to micro-work with the positive->1 rule (3.466ms)
+✔ actionRateMicro quantizes once and honors the maxRateMicro cap (1.2685ms)
+✔ integrateWork completes at the exact millisecond and clamps to required (0.4107ms)
+✔ integrateWork partial interval keeps exact BigInt work and no completion (0.1622ms)
+✔ rate switch: old rate integrates only up to the boundary (M03-04, 700ms) (0.232ms)
+✔ zero rate never divides and never fabricates a completion time (0.1304ms)
+✔ dt=0 is a no-op; already-satisfied work reports completion at the start (0.1354ms)
+✔ zero work threshold is satisfied at the interval start (0.1917ms)
+✔ integrateWork: work beyond 2^53 uses BigInt exactly (0.2094ms)
+✔ integrateWork rejects time reversal, negative rate and illegal Nat (0.541ms)
+✔ completionTimeMs returns the first integer ms or null when unreachable/unsafe (0.1881ms)
+✔ safe ms helpers reject non-safe values (0.3004ms)
+✔ continuous and sharded integration agree at the same terminal boundary (0.2742ms)
+ℹ tests 85
+ℹ suites 0
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 568.506
+
+> idle-fishing@0.1.0 typecheck:be002:consumers
+> tsc -p tests/backend/be-002/tsconfig.node-consumer.json && tsc -p tests/backend/be-002/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 smoke:be002:dist
+> node tests/backend/be-002/dist-consumer.mjs
+
+BE-002 dist consumer OK

@@ -1,0 +1,25 @@
+✔ R1-01A a healthy RUNNING/READY initialize returns the live status without reloading (80.8717ms)
+✔ R1-01B published but not-yet-autosaved progress survives a repeated initialize (30.4941ms)
+✔ R1-01C a healthy recoverSave is rejected without touching the repository or state (21.2512ms)
+✔ R1-01D a genuinely frozen persistence still recovers through the repository port (22.1602ms)
+✔ R1-01E an unconfirmed first commit survives repeated initialize and recovers once (24.0119ms)
+✔ R1-01F initialize after DELETED never resurrects an older valid snapshot (24.7531ms)
+✔ R1-02A a hidden region, hidden position and unowned special rod match unknown IDs in write commands (80.9484ms)
+✔ R1-02B a failed hidden probe keeps the attempt, work, bait and RNG untouched (35.3276ms)
+✔ R1-02C discovered regions and owned special rods keep their normal legal behavior (38.3367ms)
+✔ R1-03A without an advertising coordinator nothing is executable (17.0988ms)
+✔ R1-03B an explicitly unavailable coordinator rejects both previews and commands (16.4248ms)
+✔ R1-03C an available test capability keeps the real business eligibility assertions (19.1434ms)
+✔ R1-03D non-runnable states never advertise executable options (55.2632ms)
+✔ R1-03E business gaps still surface their real reasons (17.1956ms)
+✔ R1-03F premium bait ads require legal unlock and normal obtainability (39.7757ms)
+✔ R1-03G stock capacity, quota and active requests block bait ads correctly (14.4951ms)
+✔ R1-03H one hundred ad previews change no asset, quota, RNG or save state (13.6506ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1284.1538

@@ -1,0 +1,17 @@
+✔ TX-T05/06 real settlement sells for 100, replenishes before next cast, and honors exact deadline (276.6046ms)
+ℹ {"online":[{"id":"test.epoch:gold:1","at":1700000002100,"delta":"100","balanceAfter":"100","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","reason":"AUTO_SALE","autoSale":{"origin":"NEW_CATCH","fishId":"test.epoch:fish:1"}},{"id":"test.epoch:gold:2","at":1700000002300,"delta":"-80","balanceAfter":"20","reason":"BAIT_BUY","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:2"}],"deadline":[{"id":"test.epoch:gold:1","at":1700000002100,"delta":"100","balanceAfter":"100","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","sessionId":"fixture.offline","reason":"AUTO_SALE","autoSale":{"origin":"NEW_CATCH","fishId":"test.epoch:fish:1"}}]}
+✔ TX-T13 real offline settlement distinguishes new catch, same-session cleanup and pre-session debit (92.9932ms)
+ℹ {"sales":[{"id":"test.epoch:gold:1","at":1700000002100,"delta":"390","balanceAfter":"490","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","sessionId":"fixture.offline","reason":"AUTO_SALE","autoSale":{"origin":"NEW_CATCH","fishId":"test.epoch:fish:1"}},{"id":"test.epoch:gold:2","at":1700000006700,"delta":"75","balanceAfter":"565","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:3","sessionId":"fixture.offline","reason":"AUTO_SALE","autoSale":{"origin":"WAREHOUSE_CLEANUP","fishId":"test.epoch:fish:2"}}],"acc":{"fishingMs":6699,"pausedMs":0,"lostMs":0,"attempts":"2","completedAttempts":"3","successes":"3","failures":{"STRENGTH":"0","HOOK":"0","LINE_PHYSICAL":"0","ROD_PHYSICAL":"0","LINE_OPERATION":"0","ROD_OPERATION":"0"},"empty":"0","replacement":"0","xp":"709","levels":"3","goldIn":"465","goldOut":"0","newFishAutoSaleGold":"390","consumedBaitReferenceGold":"20","fishValueGold":"581","baitUsed":{"bait.consumable":"2"},"baitBought":{},"baitOverflow":{},"highlightArchiveIds":["test.epoch:archive:1","test.epoch:archive:2","test.epoch:archive:3"],"discoveryIds":[],"achievementIds":[]}}
+✔ TX-T14 actual level-up at hour 6 changes the permanent tier and preserves the 8h session deadline (3778.3465ms)
+ℹ {"level":"3","at":21600000,"allowanceMs":28800000}
+✔ TX-T15 real full-warehouse settlement splits 14h into 3h work, 5h paused, and 6h lost (2817.2011ms)
+ℹ {"fishingMs":10800000,"pausedMs":18000000,"lostMs":21600000}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8800.5684
+ExitCode=0

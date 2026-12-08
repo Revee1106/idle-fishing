@@ -1,0 +1,1028 @@
+{
+  "manifest": {
+    "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.v0.3.0",
+      "engineVersion": "engine.v0.3"
+    },
+    "contentPackId": "pack.be001.fixture",
+    "contentHash": "5891099ae6f7a336e0df542b08f104e69796966a9e8939a0eff300aa1e12023b",
+    "experiment": false,
+    "enabledFeatures": [],
+    "collections": [
+      {
+        "collection": "achievements",
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "collection": "baits",
+        "count": 3,
+        "sha256": "e833795849ff68836be67390c06da71ce0122fbae8aef94a5b5146a1f3212a43"
+      },
+      {
+        "collection": "cosmetics",
+        "count": 1,
+        "sha256": "78aec4a11e25e805e6fc7ec45e160c96e1d5519cf1843286edfb2fed19ce4f0c"
+      },
+      {
+        "collection": "discoveries",
+        "count": 2,
+        "sha256": "f1366f9ef44b55e7b8de764645e6ff26227675f485ade68f8f7221c0fe900839"
+      },
+      {
+        "collection": "environment",
+        "count": 1,
+        "sha256": "a8222899b9a2c611245ee54cfbc853c3121a005a517c9211cb9d92d503141b00"
+      },
+      {
+        "collection": "events",
+        "count": 2,
+        "sha256": "6215452b1416e2c49805baeab769634f77c0f23f1d233223aed6ab002b630b49"
+      },
+      {
+        "collection": "initial",
+        "count": 1,
+        "sha256": "3fd83155dd7dca2a87576882a4bc6700dfd6309d247d2ba6df2a84a0a474cb6d"
+      },
+      {
+        "collection": "lines",
+        "count": 1,
+        "sha256": "8808fe6611f0c5a916e7c72ea3a7ff876d896024bdf3e2fa37f334c2d1cd6587"
+      },
+      {
+        "collection": "offers",
+        "count": 1,
+        "sha256": "6602e0a39fcb5a9b1a5ea087e24dc42cd021747be1bafd2531ca73d5524682b1"
+      },
+      {
+        "collection": "pity",
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "collection": "populations",
+        "count": 1,
+        "sha256": "08deb14dc256d37998cf3e678a7c693c9ad0ce4857795e390b38c4ac12fb3d72"
+      },
+      {
+        "collection": "positions",
+        "count": 1,
+        "sha256": "f3bfd1af6de18d0b11f399c7f77a1f307b6e8fd7be7582fd5ebfb4e8e0e47b61"
+      },
+      {
+        "collection": "regions",
+        "count": 1,
+        "sha256": "8a06a6f225f24dea8ec50a78fd436c901a791e37f9ffb1e0db62923c33a8f1e8"
+      },
+      {
+        "collection": "rewards",
+        "count": 8,
+        "sha256": "4de3775f3991c027900a5b3c5c3579bf72f2fe7d5d98d7a592307826942bd2d6"
+      },
+      {
+        "collection": "rods",
+        "count": 2,
+        "sha256": "a4973e084f78a76627b17e4007220b4c60f3579ea02e5abba0cdda69718e0ce4"
+      },
+      {
+        "collection": "rules",
+        "count": 1,
+        "sha256": "18e633decba3f7a479ea263535eaac9d7ada2dc0db49ed4c7780fe30fd695691"
+      },
+      {
+        "collection": "slots",
+        "count": 2,
+        "sha256": "36fdb2c8a39ed8bf8acc808eacbf3074afb28c940567a2384f4c18ef4296832a"
+      },
+      {
+        "collection": "species",
+        "count": 1,
+        "sha256": "39003211a9369d800651585ae1972a737aceb7c772d30c81165d8ae595d10815"
+      },
+      {
+        "collection": "tanks",
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "collection": "warehouse",
+        "count": 2,
+        "sha256": "7d8d96db91e5b844fe4f834c9f69b2273d2fb6454f5a833cfc0c131d6a77a69d"
+      },
+      {
+        "collection": "weather",
+        "count": 1,
+        "sha256": "c35f44b95c6f39dc1be6b9722d62f1aced70fab54a830f4696f0f6fb9c797309"
+      },
+      {
+        "collection": "world",
+        "count": 1,
+        "sha256": "1674ee85fb73da0e6de5e0bb8e8a42765fbf45fde647bf0fa3e776bc65890f81"
+      }
+    ]
+  },
+  "config": {
+    "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.v0.3.0",
+      "engineVersion": "engine.v0.3"
+    },
+    "cosmetics": {
+      "cosmetic.title": {
+        "id": "cosmetic.title",
+        "kind": "TITLE",
+        "nameKey": "name.cosmetic.title"
+      }
+    },
+    "contentHash": "5891099ae6f7a336e0df542b08f104e69796966a9e8939a0eff300aa1e12023b",
+    "experiment": false,
+    "initial": {
+      "regionId": "region.pond",
+      "positionId": "position.pond.shore",
+      "rodId": "rod.basic",
+      "lineId": "line.basic",
+      "freeBaitId": "bait.free",
+      "warehouseTierId": "warehouse.0",
+      "slotTierId": "slot.0",
+      "gold": "100"
+    },
+    "attributes": {
+      "initial": {
+        "strength": "0",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "10"
+      },
+      "pointsPerLevel": "5",
+      "castAgility": {
+        "k": 100,
+        "maxEffect": 0.4
+      },
+      "reelAgility": {
+        "k": 100,
+        "maxEffect": 0.5
+      },
+      "prepareAgility": {
+        "k": 100,
+        "maxEffect": 0.4
+      },
+      "bitePerception": {
+        "k": 100,
+        "maxEffect": 0
+      },
+      "fightStrength": {
+        "k": 100,
+        "maxEffect": 0.5
+      }
+    },
+    "admission": {
+      "lineReserve": 0
+    },
+    "timing": {
+      "cast": {
+        "minRealMs": 100,
+        "maxActiveMs": 5000,
+        "minWorkMs": 100,
+        "maxWorkMs": 100
+      },
+      "wait": {
+        "minRealMs": 100,
+        "maxActiveMs": 60000,
+        "minWorkMs": 0,
+        "maxWorkMs": 0
+      },
+      "fight": {
+        "minRealMs": 100,
+        "maxActiveMs": 60000,
+        "minWorkMs": 1000,
+        "maxWorkMs": 1000
+      },
+      "prepare": {
+        "minRealMs": 100,
+        "maxActiveMs": 5000,
+        "minWorkMs": 200,
+        "maxWorkMs": 200
+      },
+      "prepareMs": {
+        "SUCCESS": 2500,
+        "FAILURE": 2500,
+        "EMPTY": 2500,
+        "REPLACEMENT": 2500,
+        "CANCELLED": 2500,
+        "STRENGTH": 2500,
+        "HOOK": 2500,
+        "LINE_PHYSICAL": 2500,
+        "ROD_PHYSICAL": 2500,
+        "LINE_OPERATION": 2500,
+        "ROD_OPERATION": 2500
+      },
+      "reelOperationMs": 1000,
+      "reelBaseMps": 1,
+      "signalRodWeight": 0.5,
+      "signalMaxReduction": 0,
+      "triangle": {
+        "a": 1,
+        "mode": 1,
+        "b": 1
+      },
+      "activity": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "emptyTimeoutMs": 5000,
+      "maxRateMicro": "2000000"
+    },
+    "probability": {
+      "stealthMaxLoss": 0.5,
+      "speciesLuck": {
+        "COMMON": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "UNCOMMON": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "RARE": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "EPIC": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "LEGENDARY": {
+          "k": 100,
+          "maxMultiplier": 2
+        }
+      },
+      "gradeLuck": {
+        "TINY": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "SMALL": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "NORMAL": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "LARGE": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "GIANT": {
+          "k": 100,
+          "maxMultiplier": 2
+        },
+        "RECORD": {
+          "k": 100,
+          "maxMultiplier": 2
+        }
+      },
+      "colorLuck": {},
+      "activityBounds": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "speciesBounds": {
+        "min": 0.5,
+        "max": 2
+      },
+      "gradeBounds": {
+        "min": 0.5,
+        "max": 2
+      },
+      "colorBounds": {
+        "min": 0.5,
+        "max": 2
+      },
+      "specialColorCap": 0.1,
+      "replacementCap": 0.2,
+      "extraCap": 0.2
+    },
+    "capture": {
+      "forceReferenceN": 50,
+      "strengthK": 100,
+      "strengthMaxRisk": 0,
+      "strengthGamma": 1,
+      "hookSkill": {
+        "k": 100,
+        "maxEffect": 0.5
+      },
+      "errorSkill": {
+        "k": 100,
+        "maxEffect": 0.5
+      },
+      "hookControlExponent": 0.5,
+      "sustainProgress": 0.5,
+      "burstProgress": 0.8,
+      "strengthNodeRange": [
+        0.2,
+        0.6
+      ],
+      "hookNodeRange": [
+        0.3,
+        0.7
+      ]
+    },
+    "growth": {
+      "nextLevelA": 10,
+      "nextLevelB": 1,
+      "failRatio": 0.2,
+      "failXpCap": "20",
+      "capabilityExponent": 1,
+      "recordRelativeThreshold": 0.01,
+      "recordAbsoluteThresholdG": 1,
+      "recordRewardXp": "19",
+      "maxLevelUpsPerTransaction": 1
+    },
+    "economy": {
+      "minSaleGold": "1",
+      "resetInitialGold": "1000",
+      "resetMultiplier": 2,
+      "resetCapGold": "100000",
+      "freeResetCount": 1,
+      "freeResetMaxLevel": "10"
+    },
+    "offline": {
+      "tiers": [
+        {
+          "minLevel": "1",
+          "allowanceMs": 28800000
+        },
+        {
+          "minLevel": "10",
+          "allowanceMs": 86400000
+        }
+      ],
+      "maxMs": 86400000
+    },
+    "ads": {
+      "speedMultiplier": 2,
+      "speedDurationMs": 1800000,
+      "speedDailyLimit": 6,
+      "extensionMs": 1800000,
+      "extensionDailyLimit": 1,
+      "goldRate": 0.5,
+      "goldCap": "1000",
+      "goldClaimWindowMs": 86400000,
+      "requestTimeoutMs": 60000,
+      "baitSupply": {},
+      "resetDailyLimit": 1,
+      "quotaTimezoneOffsetMinutes": 480
+    },
+    "persistence": {
+      "autoSaveIntervalMs": 30000,
+      "checkpointMaxNodes": 500,
+      "deleteConfirmMs": 60000,
+      "clockToleranceMs": 2000
+    },
+    "inventory": {
+      "baitStockLimit": "99",
+      "maxBatch": 200,
+      "maxPageSize": 50,
+      "maxEventSteps": 100,
+      "maxLedgerEntries": 1000,
+      "maxRecentSettlements": 50,
+      "maxClosedReports": 20
+    },
+    "world": {
+      "anchorRealMs": 1700000000000,
+      "anchorGameMs": 0,
+      "speed": 12,
+      "dayPhases": [
+        {
+          "id": "phase.day",
+          "startMinute": 0,
+          "endMinute": 720
+        },
+        {
+          "id": "phase.night",
+          "startMinute": 720,
+          "endMinute": 1440
+        }
+      ]
+    },
+    "rods": {
+      "rod.basic": {
+        "id": "rod.basic",
+        "nameKey": "name.rod.basic",
+        "type": "basic",
+        "quality": "common",
+        "isSpecial": false,
+        "statBonus": {
+          "strength": "10",
+          "skill": "10",
+          "agility": "10",
+          "perception": "10",
+          "luck": "0"
+        },
+        "maxCastM": 3,
+        "maxDepthM": 4,
+        "capacityN": 100,
+        "control": 1,
+        "sensitivity": 0.5,
+        "reelEfficiency": 1,
+        "castBaseMs": 1000,
+        "castMsPerM": 100,
+        "useCondition": {
+          "type": "ALL",
+          "children": []
+        }
+      },
+      "rod.special": {
+        "id": "rod.special",
+        "nameKey": "name.rod.special",
+        "type": "special",
+        "quality": "special",
+        "isSpecial": true,
+        "statBonus": {
+          "strength": "10",
+          "skill": "10",
+          "agility": "10",
+          "perception": "10",
+          "luck": "1"
+        },
+        "maxCastM": 15,
+        "maxDepthM": 15,
+        "capacityN": 150,
+        "control": 1.2,
+        "sensitivity": 0.6,
+        "reelEfficiency": 1.1,
+        "castBaseMs": 900,
+        "castMsPerM": 90,
+        "useCondition": {
+          "type": "ALL",
+          "children": []
+        }
+      }
+    },
+    "lines": {
+      "line.basic": {
+        "id": "line.basic",
+        "nameKey": "name.line.basic",
+        "material": "nylon",
+        "quality": "common",
+        "lengthM": 5,
+        "capacityN": 100,
+        "stealth": 0.5,
+        "burstBuffer": 0.5,
+        "signal": 0.5,
+        "useCondition": {
+          "type": "ALL",
+          "children": []
+        }
+      }
+    },
+    "baits": {
+      "bait.free": {
+        "id": "bait.free",
+        "nameKey": "name.bait.free",
+        "kind": "FREE",
+        "attraction": 1,
+        "speciesPreference": {
+          "default": 1,
+          "byDiet": {},
+          "bySpecies": {},
+          "byRegionSpecies": {}
+        },
+        "weightPreference": {
+          "defaultByGrade": {
+            "TINY": 1,
+            "SMALL": 1,
+            "NORMAL": 1,
+            "LARGE": 1,
+            "GIANT": 1,
+            "RECORD": 1
+          },
+          "bySpeciesGrade": {}
+        },
+        "useCondition": {
+          "type": "ALL",
+          "children": []
+        },
+        "referenceGold": "0"
+      },
+      "bait.consumable": {
+        "id": "bait.consumable",
+        "nameKey": "name.bait.consumable",
+        "kind": "CONSUMABLE",
+        "attraction": 1,
+        "speciesPreference": {
+          "default": 1,
+          "byDiet": {},
+          "bySpecies": {},
+          "byRegionSpecies": {}
+        },
+        "weightPreference": {
+          "defaultByGrade": {
+            "TINY": 1,
+            "SMALL": 1,
+            "NORMAL": 1,
+            "LARGE": 1,
+            "GIANT": 1,
+            "RECORD": 1
+          },
+          "bySpeciesGrade": {}
+        },
+        "useCondition": {
+          "type": "ALL",
+          "children": []
+        },
+        "referenceGold": "10"
+      },
+      "bait.reusable": {
+        "id": "bait.reusable",
+        "nameKey": "name.bait.reusable",
+        "kind": "REUSABLE",
+        "attraction": 1,
+        "speciesPreference": {
+          "default": 1,
+          "byDiet": {},
+          "bySpecies": {},
+          "byRegionSpecies": {}
+        },
+        "weightPreference": {
+          "defaultByGrade": {
+            "TINY": 1,
+            "SMALL": 1,
+            "NORMAL": 1,
+            "LARGE": 1,
+            "GIANT": 1,
+            "RECORD": 1
+          },
+          "bySpeciesGrade": {}
+        },
+        "useCondition": {
+          "type": "ALL",
+          "children": []
+        },
+        "referenceGold": "0"
+      }
+    },
+    "regions": {
+      "region.pond": {
+        "id": "region.pond",
+        "nameKey": "name.region.pond",
+        "waterType": "FRESH",
+        "hidden": false,
+        "unlockCondition": {
+          "type": "ALL",
+          "children": []
+        },
+        "unlockCostGold": "0",
+        "weatherProfileId": "weather.pond",
+        "eventIds": [
+          "event.env"
+        ]
+      }
+    },
+    "positions": {
+      "position.pond.shore": {
+        "id": "position.pond.shore",
+        "regionId": "region.pond",
+        "distanceBand": "near",
+        "depthBand": "shallow",
+        "distanceM": 3,
+        "depthM": 4,
+        "hidden": false,
+        "enabled": true,
+        "biteBaseMs": 1000
+      }
+    },
+    "populations": {
+      "population.pond.carp": {
+        "id": "population.pond.carp",
+        "positionId": "position.pond.shore",
+        "speciesId": "species.carp",
+        "baseWeight": 1,
+        "activityMultiplier": 1,
+        "gradeMultipliers": {},
+        "colorMultipliers": {},
+        "environmentProfileId": "env.pond",
+        "eligibility": {
+          "type": "ALL",
+          "children": []
+        }
+      }
+    },
+    "species": {
+      "species.carp": {
+        "id": "species.carp",
+        "nameKey": "name.species.carp",
+        "rarity": "COMMON",
+        "diet": "omnivore",
+        "waterType": "FRESH",
+        "visibility": "NORMAL",
+        "minWeightG": 50,
+        "maxWeightG": 199,
+        "referenceG": 100,
+        "wariness": 0.5,
+        "baseActivity": 1,
+        "bands": [
+          {
+            "grade": "TINY",
+            "minG": 50,
+            "maxG": 60,
+            "baseWeight": 1,
+            "shapeAlpha": 1
+          },
+          {
+            "grade": "SMALL",
+            "minG": 61,
+            "maxG": 80,
+            "baseWeight": 1,
+            "shapeAlpha": 1
+          },
+          {
+            "grade": "NORMAL",
+            "minG": 81,
+            "maxG": 100,
+            "baseWeight": 1,
+            "shapeAlpha": 1
+          },
+          {
+            "grade": "LARGE",
+            "minG": 101,
+            "maxG": 130,
+            "baseWeight": 1,
+            "shapeAlpha": 1
+          },
+          {
+            "grade": "GIANT",
+            "minG": 131,
+            "maxG": 160,
+            "baseWeight": 1,
+            "shapeAlpha": 1
+          },
+          {
+            "grade": "RECORD",
+            "minG": 161,
+            "maxG": 199,
+            "baseWeight": 1,
+            "shapeAlpha": 1
+          }
+        ],
+        "colors": [
+          {
+            "id": "normal",
+            "baseWeight": 1,
+            "priceMultiplier": 1,
+            "xpBonusRate": 0,
+            "assetKey": "asset.carp"
+          },
+          {
+            "id": "gold",
+            "baseWeight": 1,
+            "priceMultiplier": 3,
+            "xpBonusRate": 0.1,
+            "assetKey": "asset.carp"
+          }
+        ],
+        "combat": {
+          "sustainN": 20,
+          "burstExtraN": 5,
+          "sustainExponent": 1,
+          "burstExponent": 1,
+          "hookDifficulty": {
+            "points": [
+              {
+                "x": 50,
+                "y": 0.1
+              },
+              {
+                "x": 199,
+                "y": 0.5
+              }
+            ]
+          },
+          "baseHookRisk": 0,
+          "errorDifficulty": {
+            "points": [
+              {
+                "x": 50,
+                "y": 0.1
+              },
+              {
+                "x": 199,
+                "y": 0.5
+              }
+            ]
+          },
+          "baseErrorRisk": 0,
+          "errorExtraForceN": {
+            "points": [
+              {
+                "x": 50,
+                "y": 0
+              },
+              {
+                "x": 199,
+                "y": 20
+              }
+            ]
+          },
+          "fightBaseMs": {
+            "points": [
+              {
+                "x": 50,
+                "y": 5000
+              },
+              {
+                "x": 199,
+                "y": 20000
+              }
+            ]
+          }
+        },
+        "xp": {
+          "baseXp": "100",
+          "weightExponent": 0.5,
+          "weightMultiplier": {
+            "min": 0.3,
+            "max": 5
+          },
+          "firstSpeciesXp": "11",
+          "firstRegionXp": "13",
+          "firstColorXp": {
+            "gold": "17"
+          },
+          "milestoneXp": {},
+          "referenceG": 25
+        },
+        "price": {
+          "baseGold": "50",
+          "referenceG": 25,
+          "weightExponent": 0.5
+        },
+        "aquariumSpace": {
+          "points": [
+            {
+              "x": 50,
+              "y": 1
+            },
+            {
+              "x": 199,
+              "y": 5
+            }
+          ]
+        },
+        "compatibilityTags": [],
+        "habitHintKeys": [],
+        "publicRegionIds": [
+          "region.pond"
+        ]
+      }
+    },
+    "weather": {
+      "weather.pond": {
+        "id": "weather.pond",
+        "initial": {
+          "clear": 1
+        },
+        "transitions": {
+          "clear": {
+            "clear": 1
+          }
+        },
+        "durationGameMs": {
+          "clear": {
+            "min": 720000,
+            "max": 720000
+          }
+        }
+      }
+    },
+    "environment": {
+      "env.pond": {
+        "id": "env.pond",
+        "byDay": {
+          "phase.day": {
+            "activity": 1,
+            "speciesWeight": 1,
+            "grade": {},
+            "color": {},
+            "prohibited": false
+          },
+          "phase.night": {
+            "activity": 1,
+            "speciesWeight": 1,
+            "grade": {},
+            "color": {},
+            "prohibited": false
+          }
+        },
+        "byWeather": {
+          "clear": {
+            "activity": 1,
+            "speciesWeight": 1,
+            "grade": {},
+            "color": {},
+            "prohibited": false
+          }
+        }
+      }
+    },
+    "events": {
+      "event.env": {
+        "id": "event.env",
+        "category": "ENVIRONMENT",
+        "regionId": "region.pond",
+        "eligibility": {
+          "type": "ALL",
+          "children": []
+        },
+        "stackGroup": "env",
+        "checkEveryGameMs": 60000,
+        "durationGameMs": 60000,
+        "chance": 0.5,
+        "modifiers": []
+      },
+      "event.replacement": {
+        "id": "event.replacement",
+        "category": "REPLACEMENT",
+        "trigger": "BEFORE_DRAW",
+        "eligibility": {
+          "type": "ALL",
+          "children": []
+        },
+        "chance": 1,
+        "rewardId": "reward.gold",
+        "claimKey": "claim.replacement",
+        "recoveryMs": 1000
+      }
+    },
+    "pity": {},
+    "discoveries": {
+      "discovery.first": {
+        "id": "discovery.first",
+        "hidden": false,
+        "condition": {
+          "type": "STAT",
+          "key": "successes",
+          "cmp": "GTE",
+          "value": "999"
+        },
+        "unlockRegionIds": [],
+        "unlockPositionIds": [
+          "position.pond.shore"
+        ],
+        "logKey": "log.discovery.first"
+      },
+      "discovery.pity": {
+        "id": "discovery.pity",
+        "hidden": false,
+        "condition": {
+          "type": "STAT",
+          "key": "successes",
+          "cmp": "GTE",
+          "value": "999"
+        },
+        "unlockRegionIds": [],
+        "unlockPositionIds": [],
+        "logKey": "log.discovery.pity"
+      }
+    },
+    "achievements": {},
+    "rewards": {
+      "reward.gold": {
+        "id": "reward.gold",
+        "items": [
+          {
+            "type": "XP",
+            "amount": "10"
+          },
+          {
+            "type": "XP",
+            "amount": "20"
+          }
+        ]
+      },
+      "reward.xp": {
+        "id": "reward.xp",
+        "items": [
+          {
+            "type": "XP",
+            "amount": "40"
+          }
+        ]
+      },
+      "reward.bait": {
+        "id": "reward.bait",
+        "items": [
+          {
+            "type": "BAIT",
+            "baitId": "bait.consumable",
+            "count": "5"
+          }
+        ]
+      },
+      "reward.specialRod": {
+        "id": "reward.specialRod",
+        "items": [
+          {
+            "type": "EQUIPMENT",
+            "equipmentId": "rod.special",
+            "duplicateRewardId": "reward.gold"
+          }
+        ]
+      },
+      "reward.discovery": {
+        "id": "reward.discovery",
+        "items": [
+          {
+            "type": "DISCOVERY",
+            "discoveryId": "discovery.first"
+          }
+        ]
+      },
+      "reward.pityDiscovery": {
+        "id": "reward.pityDiscovery",
+        "items": [
+          {
+            "type": "DISCOVERY",
+            "discoveryId": "discovery.pity"
+          }
+        ]
+      },
+      "reward.cosmetic": {
+        "id": "reward.cosmetic",
+        "items": [
+          {
+            "type": "COSMETIC",
+            "cosmeticId": "cosmetic.title"
+          }
+        ]
+      },
+      "reward.mixed": {
+        "id": "reward.mixed",
+        "items": [
+          {
+            "type": "GOLD",
+            "amount": "7"
+          },
+          {
+            "type": "XP",
+            "amount": "40"
+          },
+          {
+            "type": "BAIT",
+            "baitId": "bait.consumable",
+            "count": "5"
+          },
+          {
+            "type": "COSMETIC",
+            "cosmeticId": "cosmetic.title"
+          }
+        ]
+      }
+    },
+    "offers": {
+      "offer.bait": {
+        "id": "offer.bait",
+        "item": {
+          "kind": "BAIT",
+          "id": "bait.consumable"
+        },
+        "priceGold": "10",
+        "condition": {
+          "type": "ALL",
+          "children": []
+        },
+        "enabled": true
+      }
+    },
+    "warehouse": {
+      "warehouse.0": {
+        "id": "warehouse.0",
+        "capacity": 20,
+        "costGold": "0"
+      },
+      "warehouse.1": {
+        "id": "warehouse.1",
+        "previousId": "warehouse.0",
+        "capacity": 40,
+        "costGold": "100"
+      }
+    },
+    "slots": {
+      "slot.0": {
+        "id": "slot.0",
+        "capacity": 1,
+        "costGold": "0"
+      },
+      "slot.1": {
+        "id": "slot.1",
+        "previousId": "slot.0",
+        "capacity": 2,
+        "costGold": "100"
+      }
+    },
+    "tanks": {}
+  }
+}

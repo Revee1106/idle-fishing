@@ -1,0 +1,72 @@
+✔ TA-09 a rejected command keeps a confirmed same-call catch and publishes its advancement income once (77.8197ms)
+✖ TA-10 uncertain deletion blocks writes and leaves the last confirmed state visible (20.0655ms)
+✖ TA-11 stale delete observations cannot be used to sign a fresh challenge (56.2855ms)
+✖ TA-12 player policy references do not distinguish an undisclosed species from an unknown id (30.5964ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 729.0712
+
+✖ failing tests:
+
+test at tests\backend\be-008\takeover-regressions.test.ts:210:1
+✖ TA-10 uncertain deletion blocks writes and leaves the last confirmed state visible (20.0655ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'READY' !== 'FROZEN'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:215:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'READY',
+    expected: 'FROZEN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:222:1
+✖ TA-11 stale delete observations cannot be used to sign a fresh challenge (56.2855ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"data":{"token":"id.3","expiresAt":1700000060000,"binding":{"domain":"test.domain","identity":{"generation":"1","epoch":"id.2"},"revision":"1","evidenceHash":"0000000000000000000000000000000000000000000000000000000000000000"}}}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:230:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:234:1
+✖ TA-12 player policy references do not distinguish an undisclosed species from an unknown id (30.5964ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"data":{"state":{"cursorMs":1700000000000,"environment":{"[\"cfg.v0.3.0\",\"region.pond\"]":{"regionId":"region.pond","configVersion":"cfg.v0.3.0","weatherId":"clear","nextWeatherAt":1700000060000,"active":[],"nextChecks":{"event.env":1700000005000}},"[\"cfg.v0.3.0\",\"region.river\"]":{"regionId":"region.river","configVersion":"cfg.v0.3.0","weatherId":"clear","nextWeatherAt":1700000060000,"active":[],"nextChecks":{}}},"rng":{"algorithm":"XOSHIRO128SS_V1","streams":{"[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]":[831443566,3233703101,3979494001,3971114477],"[\"environment\",\"cfg.v0.3.0\",\"region.river\"]":[3275141432,4137134824,1142671791,3782923978]}},"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"rootSeed":89,"playerId":"test.player","saveEpoch":"test.epoch","stateRevision":"1","level":"1","xpInLevel":"0","totalXp":"0","unspentPoints":"0","totalPointsGranted":"0","allocated":{"strength":"0","skill":"0","agility":"0","perception":"0","luck":"0"},"paidResets":"0","freeResetsUsed":0,"gold":"100","ownedRods":["rod.basic"],"ownedLines":["line.basic"],"ownedReusableBaits":[],"baitStock":{},"unlockedRegions":["region.pond"],"discoveredPositions":[],"discoveries":[],"discoveryLog":{},"achievements":[],"cosmetics":[],"claims":[],"pity":{},"fishing":{"enabled":false,"phase":"IDLE","selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"},"preferredBaitId":"bait.free","lastSelectionByRegion":{},"nextAttemptSeq":"1","lastTerminalAttemptSeq":"0","policies":{"retain":[{"id":"retain.fish","enabled":true,"predicate":{"type":"SPECIES","ids":["species.hidden"]}}],"sell":[],"overflow":"STOP","replenish":{"enabled":false,"batch":1,"reserveGold":"0","onInsufficient":"STOP"}}},"fish":{},"archives":{},"records":{},"recordHistory":[],"warehouseTierId":"warehouse.0","slotTierId":"slot.0","tanks":{},"stats":{"counts":{"attempts":"0","successes":"0","failures":"0","empty":"0","cancelled":"0","caughtWeightG":"0","goldIn":"0","goldOut":"0","baitUsed":"0","fishingMs":"0","paidResets":"0"},"failureCounts":{"STRENGTH":"0","HOOK":"0","LINE_PHYSICAL":"0","ROD_PHYSICAL":"0","LINE_OPERATION":"0","ROD_OPERATION":"0"},"bySpecies":{},"byRegionSpecies":{},"dimensions":{}},"ledger":[],"recentSettlements":[],"reports":{},"ads":{"speedUntil":0,"speedMultiplier":1,"nextOfflineExtensionMs":0,"quotaDay":"19676","usedByDay":{},"lastTerminalSeq":"0","nextSeq":"1"},"clock":{"lastWallMs":1700000000000,"highWaterMs":1700000000000},"nextObjectSeq":"1","lastClientCommandSeq":"0"},"reply":{"changed":true,"goldDelta":"0","fishIds":[],"objectIds":[],"notices":[]},"mustCommit":true}}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:247:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1

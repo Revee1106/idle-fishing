@@ -1,0 +1,16 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-review-fe002-r5\apps\game-client\build\fe002-runtime-provenance.json
+✔ R4-01-01: Same logical command repeated 20 rounds SAVE_UNCERTAIN -> recoverStandard stays bounded at 1 and settles cleanly (91.4357ms)
+✔ R4-01-02: Same logical command extended to 100 rounds remains strictly bounded at 1 and intermediate handles GC cleanly (114.2776ms)
+✔ R4-01-03: Distinct canonical envelopes on same seq never falsely merge, stay bounded, and revoke superseded handle (40.4169ms)
+✔ R4-01-04: Legal generation switch revokes repeated same-seq pending context with zero dispatch (50.52ms)
+✔ R4-02-01: Missing config for valid formal target invalidates stale output so standalone audit fails, while invalid target keeps outputs intact (1960.2383ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2853.9013

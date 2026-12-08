@@ -1,0 +1,12 @@
+﻿[FE-001 Web E2E] Assertions: 11/11 PASS
+  [PASS] fe001_web_production_entry_unbound_no_mock_fallback: {"bindingMode":"PRODUCTION_UNBOUND","bound":false,"initOk":false,"cmdOk":false}
+  [PASS] fe001_web_portrait_home_and_online_overflow: {"route":"home","layout":{"visibleWidth":390,"visibleHeight":844,"designWidth":720,"designHeight":1280,"orientation":"PORTRAIT","scale":0.542,"safeInsets":{"top
+  [PASS] fe001_web_corrupt_marker_concurrent_drift_repreview: {"driftRes":{"outcome":"FAILED","reason":"CONCURRENT_RECOVERY_STATE_CHANGED","corruptMarkerPreview":{"canConfirmRecovery":true,"domain":"idle_fishing_formal","i
+  [PASS] fe001_web_deleted_start_new_game_and_landscape_reports: {"rec2":"RECOVERED_VALID","deletedRoute":"deleted","deletedNewGameBtn":true,"newGameOk":true,"autoLandscapeOrient":"LANDSCAPE","backFromReports":{"before":{"rou
+  [PASS] fe001_web_destroy_teardown_zero_subscribers: {"viewDestroyed":true,"controllerDestroyed":true,"routerDisposed":true,"remainingAppSubs":0}
+  [PASS] fe001_web_rework02_r2_02_mouse_leave_reenter_and_valid_click: {"afterMouseLeaveReenterCount":0,"afterCanvasLeaveCount":0,"afterMouseHideCount":0,"afterValidMouseClickCount":1,"credentialExactMatch":true}
+  [PASS] fe001_web_rework02_r2_02_touch_leave_reenter_cancel_hide_and_fresh_touch: {"baseTouchCount":1,"afterTouchLeaveReenter":1,"afterTouchCancel":1,"afterTouchHide":1,"afterFreshTouchCount":2,"credentialExactMatch":true}
+  [PASS] fe001_web_rework03_r3_04_cancelled_touch_without_compat_allows_next_two_mouse_clicks: {"r3Base":3,"afterDriftNoCompat":3,"afterIndMouse1Count":4,"afterIndMouse2Count":5,"cred1Match":true,"cred2Match":true,"domTrace":[["touchstart",true],["touchmo
+  [PASS] fe001_web_rework03_r3_04_cancelled_stationary_touch_suppresses_compat_then_allows_mouse_and_touch: {"r3StationaryBase":5,"afterStationaryCompat":5,"afterMousePostCompatCount":6,"afterTouchPostCompatCount":7,"mouseCredMatch":true,"touchCredMatch":true,"domTrac
+  [PASS] fe001_web_rework02_r2_03_stale_standard_blocked_and_valid_standard_dispatched: {"beforeStaleStd":2,"afterStaleStd":2,"stdInteractableBefore":true,"stdInteractableAfterRefresh":false,"afterValidStdCount":3,"validStdMode":"STANDARD"}
+  [PASS] fe001_web_zero_console_and_page_errors: consoleErr=0, pageErr=0

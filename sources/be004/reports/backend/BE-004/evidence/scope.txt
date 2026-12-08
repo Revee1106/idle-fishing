@@ -1,0 +1,30 @@
+Baseline: 143b4ea4494454e4be462fb05b0335f639189a43
+Branch: dev/be-004
+git diff --quiet <baseline> -- packages/contracts packages/game-config packages/game-application packages/game-core/src/math packages/game-core/src/random packages/game-core/src/time packages/game-core/src/environment packages/game-core/src/spike config docs apps package-lock.json tests/backend/be-001 tests/backend/be-002 tests/backend/be-003 reports/backend/BE-002-FINAL reports/backend/BE-003
+ExitCode=0 (protected files match)
+
+Remote heads before push:
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/main
+
+Worktrees before BE-004 commit:
+worktree E:/idle-fishing
+HEAD 6115f52e95866e577ac1424a8be8d8ab74c34253
+branch refs/heads/main
+
+worktree E:/idle-fishing-backend
+HEAD 143b4ea4494454e4be462fb05b0335f639189a43
+branch refs/heads/dev/be-004
+
+worktree E:/idle-fishing-frontend
+HEAD dd0342da5ef850a6d4bcd0ba225b495fe7b03d03
+branch refs/heads/integration/be-002-final
+
+
+Other worktree status:
+## main...origin/main
+## integration/be-002-final...origin/integration/be-002-final

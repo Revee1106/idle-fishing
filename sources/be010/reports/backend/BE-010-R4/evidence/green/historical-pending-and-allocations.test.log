@@ -1,0 +1,18 @@
+D04_PENDING_EXACT {"initialLoad":"FROZEN","initialFloor":"1","outcome":"RECOVERED_VALID","sameFiles":false,"confirmedRevision":"3","recoveredRevision":"3","ledger":[["r5.review:gold:9","5"],["r5.review:gold:11","5"]],"gold":"150"}
+✔ Pending after D04 REORDER recovers the exact adjusted state (1082.9255ms)
+D04_PENDING_EXTRA_DROP {"initialLoad":"FROZEN","initialFloor":"1","outcome":"FAILED","reason":"CONCURRENT_RECOVERY_STATE_CHANGED","sameFiles":true,"confirmedRevision":"1"}
+✔ Pending after D04 REORDER must not drop an additional old record (462.2458ms)
+PENDING_VERSION_LEGAL_SHRINK {"initialLoad":"FROZEN","initialFloor":"1","outcome":"RECOVERED_VALID","sameFiles":false,"confirmedRevision":"3","recoveredRevision":"3","ledger":[["r5.review:gold:2","11"],["r5.review:gold:3","13"]],"gold":"129"}
+✔ Normal pending migration uses capacity of the adopted version and verifies the legal suffix (618.3374ms)
+PENDING_VERSION_OVERTRIM {"initialLoad":"FROZEN","initialFloor":"1","outcome":"FAILED","reason":"IO_UNAVAILABLE","sameFiles":true,"confirmedRevision":"1"}
+✔ Normal pending migration uses capacity of the adopted version and rejects over-pruning (399.9286ms)
+MALFORMED_NEW_TANK {"result":"FAILED","reason":"tanks.identity","sameFiles":true,"revision":"1","nextObjectSeq":"1","tanks":[],"ledger":[]}
+✔ A newly observed tank with an invalid allocation identity is not proof of gold trimming (234.8314ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8342.8601

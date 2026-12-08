@@ -1,0 +1,36 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-review-fe002-r5\apps\game-client\build\fe002-runtime-provenance.json
+✔ R3-01-01: Pending SAVE_UNCERTAIN context survives historical replays, failures & stale retries without external handle ref (56.639ms)
+✔ R3-01-02: Controller-held pendingRetryCommand immutable envelope retries safely & releases after settlement (16.9439ms)
+✔ R3-01-03: Generation transition revokes pending & historical contexts (0 dispatch) and prevents late pollution (16.1289ms)
+✔ R3-01-04: 3000 continuous commands keep retained count=1 and allow GC reclamation of dropped handles (2024.8186ms)
+✖ R3-02-01: Unified fail-closed cleanup across pre-build, build, audit & declaration failure boundaries (0.9836ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2795.6593
+
+✖ failing tests:
+
+test at tests\frontend\fe-002-r3\fe002-r3-tests.mjs:228:1
+✖ R3-02-01: Unified fail-closed cleanup across pre-build, build, audit & declaration failure boundaries (0.9836ms)
+  AssertionError [ERR_ASSERTION]: Missing prerequisite build at E:\idle-fishing-review-fe002-r5\apps\game-client\build\web-mobile
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-fe002-r5/tests/frontend/fe-002-r3/fe002-r3-tests.mjs:232:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

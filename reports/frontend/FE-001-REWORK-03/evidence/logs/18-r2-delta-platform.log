@@ -1,5 +1,0 @@
-W01 default S0 boot PASS ["Camera","CodeFirstRoot","SpikeModalOverlay","StorageRecoveryOverlay"]
-W02 compiled factory injection and unbound entry PASS {"mode":"PRODUCTION_REAL","closed":{"mode":"PRODUCTION_UNBOUND","player":null,"init":false},"buttons":["BtnFormalStartFishing","BtnFormalReports","BtnFormalConfirmCorrupt","BtnFormalStartNewGame","BtnFormalRecoverStandard","BtnFormalBack"],"route":"home"}
-Y01 stale standard button must match latest gate PASS {"buttonBefore":{"a":{"x":14.516666666666683,"y":335.6041666666667},"z":{"x":191.815,"y":362.14583333333337},"center":{"x":103.16583333333334,"y":348.875},"interactable":true,"label":"Recover Save"},"requests":[]}
-Y02 old press cannot authorize on remount PASS []
-Y03 remount forwards each transition once in FIFO invocation order PASS ["onHide","onShow","onHide","onShow"]

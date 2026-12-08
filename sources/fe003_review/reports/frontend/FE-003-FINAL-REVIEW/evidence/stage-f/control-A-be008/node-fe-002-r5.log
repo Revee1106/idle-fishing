@@ -1,0 +1,15 @@
+[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> C:\Users\catji\AppData\Local\Temp\fe003-r1-06-be008-gZdZay\fe002-clone\apps\game-client\build\fe002-runtime-provenance.json
+✔ R5-01: H2 commits first then H1 replays cleanly, and H1 commits first then H2 replays cleanly, with single charge (69.138ms)
+✔ R5-02: All 20/20 and 100/100 equivalent handles & envelopes replay validly with single deduction and GC reclamation (195.628ms)
+✔ R5-03: Forged/cloned handles, distinct-envelope revocation, cross-instance, cross-gen, destroy, historical non-eviction, and 1200/3000 bounds (3190.0827ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3730.8847
+

@@ -1,0 +1,212 @@
+✖ R1-01A a healthy RUNNING/READY initialize returns the live status without reloading (186.5973ms)
+✖ R1-01B published but not-yet-autosaved progress survives a repeated initialize (59.4118ms)
+✖ R1-01C a healthy recoverSave is rejected without touching the repository or state (38.0966ms)
+✔ R1-01D a genuinely frozen persistence still recovers through the repository port (41.7103ms)
+✖ R1-01E an unconfirmed first commit survives repeated initialize and recovers once (35.2196ms)
+✖ R1-01F initialize after DELETED never resurrects an older valid snapshot (33.029ms)
+✖ R1-02A a hidden region, hidden position and unowned special rod match unknown IDs in write commands (30.9697ms)
+✔ R1-02B a failed hidden probe keeps the attempt, work, bait and RNG untouched (48.0981ms)
+✔ R1-02C discovered regions and owned special rods keep their normal legal behavior (77.6462ms)
+✖ R1-03A without an advertising coordinator nothing is executable (41.6743ms)
+✖ R1-03B an explicitly unavailable coordinator rejects both previews and commands (36.8174ms)
+✔ R1-03C an available test capability keeps the real business eligibility assertions (59.3511ms)
+✖ R1-03D non-runnable states never advertise executable options (46.6753ms)
+✔ R1-03E business gaps still surface their real reasons (39.6072ms)
+✖ R1-03F premium bait ads require legal unlock and normal obtainability (85.9372ms)
+✔ R1-03G stock capacity, quota and active requests block bait ads correctly (48.4821ms)
+✔ R1-03H one hundred ad previews change no asset, quota, RNG or save state (54.5434ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 7
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3089.1596
+
+✖ failing tests:
+
+test at tests\backend\be-008\r1-remediation.test.ts:60:1
+✖ R1-01A a healthy RUNNING/READY initialize returns the live status without reloading (186.5973ms)
+  AssertionError [ERR_ASSERTION]: a healthy initialize never reloads the repository
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:76:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:86:1
+✖ R1-01B published but not-yet-autosaved progress survives a repeated initialize (59.4118ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== '2'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:112:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:129:1
+✖ R1-01C a healthy recoverSave is rejected without touching the repository or state (38.0966ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'RECOVERED_VALID'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:142:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RECOVERED_VALID',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:167:1
+✖ R1-01E an unconfirmed first commit survives repeated initialize and recovers once (35.2196ms)
+  AssertionError [ERR_ASSERTION]: the first-commit recovery gate stays visible
+  
+  'RUNNING' !== 'ERROR'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:181:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'RUNNING',
+    expected: 'ERROR',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:209:1
+✖ R1-01F initialize after DELETED never resurrects an older valid snapshot (33.029ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'RUNNING'
+  - 'DELETED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:222:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RUNNING',
+    expected: 'DELETED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:251:1
+✖ R1-02A a hidden region, hidden position and unowned special rod match unknown IDs in write commands (30.9697ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'LOCKED'
+  - 'NOT_FOUND'
+  
+      at assertSameProbe (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:247:41)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:254:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'LOCKED',
+    expected: 'NOT_FOUND',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:360:1
+✖ R1-03A without an advertising coordinator nothing is executable (41.6743ms)
+  AssertionError [ERR_ASSERTION]: {"target":{"kind":"SPEED"},"available":true}
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:363:40)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:370:1
+✖ R1-03B an explicitly unavailable coordinator rejects both previews and commands (36.8174ms)
+  AssertionError [ERR_ASSERTION]: {"target":{"kind":"SPEED"},"available":true}
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:376:40)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:399:1
+✖ R1-03D non-runnable states never advertise executable options (46.6753ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:405:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r1-remediation.test.ts:445:1
+✖ R1-03F premium bait ads require legal unlock and normal obtainability (85.9372ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r1-remediation.test.ts:457:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

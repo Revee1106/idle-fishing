@@ -1,0 +1,19 @@
+
+verify-be010 | 0 | npm run verify:be010
+verify-be009 | 0 | npm run verify:be009
+verify | 0 | npm run verify
+verify-be001 | 0 | npm run verify:be001
+verify-be002 | 0 | npm run verify:be002
+verify-be003 | 0 | npm run verify:be003
+verify-be004 | 0 | npm run verify:be004
+verify-be005 | 0 | npm run verify:be005
+verify-be006 | 0 | npm run verify:be006
+verify-be007 | 0 | npm run verify:be007
+verify-be008 | 0 | npm run verify:be008
+typecheck | 0 | npm run typecheck
+typecheck-cocos | 0 | npm run typecheck:cocos
+r4-time-evidence | 0 | node --test tests/backend/be-010/r4-time-evidence.test.ts
+curve-consistency | 0 | node --test tests/integration/curve-consistency.test.ts
+r5-retention-matrix | 0 | node --test tests/backend/be-009/r5-retention-matrix.test.ts
+d02 | 0 | node --test tests/backend/be-009/special-rod-archive.test.ts
+save-t06 | 0 | node --test tests/backend/be-009/offline-consistency.test.ts

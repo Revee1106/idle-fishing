@@ -1,0 +1,22 @@
+> node --test tests/backend/be-008/takeover-regressions.test.ts
+✔ TA-01 a pending or uncertain player commit cannot publish balances, ownership or command metadata (145.531ms)
+✔ TA-02 a real first-catch checkpoint exposes no fish or XP before commit confirmation (69.2029ms)
+✔ TA-03 a queued command uses its validated input snapshot even if the caller changes the envelope (39.2957ms)
+✔ TA-04 a backwards resume clock cannot commit an offline target below the session start (33.7479ms)
+✔ TA-05 an undisclosed region or special rod matches an unknown id in direct read probes (39.0721ms)
+✔ TA-06 cursors reject additional or nonmatching sort-key fields (39.914ms)
+✔ TA-07 batch sale qualifies a gold achievement at the actual intermediate wallet event (30.8019ms)
+✔ TA-08 changing gear cannot bypass a storage or clock pause on the active attempt (29.8713ms)
+✔ TA-09 a rejected command keeps a confirmed same-call catch and publishes its advancement income once (36.081ms)
+✔ TA-10 uncertain deletion blocks writes and leaves the last confirmed state visible (21.0293ms)
+✔ TA-11 stale delete observations cannot be used to sign a fresh challenge (22.3984ms)
+✔ TA-12 player policy references do not distinguish an undisclosed species from an unknown id (23.4568ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1432.2239
+ExitCode=0

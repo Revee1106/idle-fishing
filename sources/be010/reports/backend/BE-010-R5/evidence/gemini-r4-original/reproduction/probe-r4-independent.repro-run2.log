@@ -1,0 +1,141 @@
+✔ IND-QA03 explicit equivalence: sleep-mono, valid background, boundaries, bad-wall, mono-reset (6221.4557ms)
+✖ IND-A1 cold startup new ad, same-process recovery next ad, legal HIDE->SHOW new ad, custom save port (839.3182ms)
+IND-B1 direct {"nowWall":1700000067600,"adCreatedAt":1700000002000,"adExpiresAt":1700000062000,"status":"FAILED","failureCode":"AD_EXPIRED","cursorMs":1700000002000}
+✖ IND-B1 direct: HIDE during final report commit + 65s background + SHOW + new BEGIN_AD (434.817ms)
+IND-B1 provider {"nowWall":1700000067600,"adCreatedAt":1700000002000,"adExpiresAt":1700000062000,"status":"FAILED","failureCode":"AD_EXPIRED","cursorMs":1700000002000}
+✖ IND-B1 provider: HIDE during final report commit + 65s background + SHOW + new BEGIN_AD (694.9533ms)
+✔ IND-B2 interleaved HIDE->HIDE elapsed, HIDE->SHOW->HIDE during advanceOffline, clock error in recovery (758.4888ms)
+✔ IND-C1 foreground mono reset invalidates anchor, HIDE->SHOW recovers anchor for new ad (1481.1759ms)
+✔ IND-C2 missing/invalid clock samples and untrusted receipt never reinterpreted after recovery (1051.4586ms)
+✔ IND-D1 pre-registered callback keeps original mapping across three-slot fault recovery, subsequent ad uses new anchor (1088.8592ms)
+IND-A2 {"nowWall":1700000067100,"adCreatedAt":1700000002000,"adExpiresAt":1700000062000,"status":"FAILED","failureCode":"AD_EXPIRED"}
+IND-A3 {"nowWall":1700000065100,"adCreatedAt":1700000000000,"adExpiresAt":1700000060000,"status":"FAILED","failureCode":"AD_EXPIRED"}
+✖ IND-A2 normal onShow(): clock advances 65s during final report commit -> subsequent new ad (496.7757ms)
+✖ IND-A3 custom save port: failed HIDE -> clock advances 65s -> SHOW -> new ad (4.606ms)
+IND-A4 {"status":{"id":"e270ee9a-0d4b-4cac-920a-41b6d5b0aa70:ad:1","target":{"kind":"SPEED"},"status":"FAILED","failureCode":"AD_EXPIRED"},"nowWall":1700000065100}
+✖ IND-A4 createGameRecord: clock advances 65s during initial save commit -> first BEGIN_AD (188.2865ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 5
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15334.2441
+
+✖ failing tests:
+
+test at probe-r4-independent.test.mjs:134:1
+✖ IND-A1 cold startup new ad, same-process recovery next ad, legal HIDE->SHOW new ad, custom save port (839.3182ms)
+  AssertionError [ERR_ASSERTION]: recovered anchor must align createdAt with real clock
+  + actual - expected
+  
+  + 1700000021500
+  - 1700000024500
+             ^
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs:198:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000021500,
+    expected: 1700000024500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at probe-r4-independent.test.mjs:232:3
+✖ IND-B1 direct: HIDE during final report commit + 65s background + SHOW + new BEGIN_AD (434.817ms)
+  AssertionError [ERR_ASSERTION]: Brand-new 100ms ad should be REWARDED, got FAILED/AD_EXPIRED (createdAt=1700000002000, now=1700000067600)
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs:313:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at probe-r4-independent.test.mjs:232:3
+✖ IND-B1 provider: HIDE during final report commit + 65s background + SHOW + new BEGIN_AD (694.9533ms)
+  AssertionError [ERR_ASSERTION]: Brand-new 100ms ad should be REWARDED, got FAILED/AD_EXPIRED (createdAt=1700000002000, now=1700000067600)
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs:313:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at probe-r4-independent.test.mjs:568:1
+✖ IND-A2 normal onShow(): clock advances 65s during final report commit -> subsequent new ad (496.7757ms)
+  AssertionError [ERR_ASSERTION]: New 100ms ad after onShow should be REWARDED, got FAILED/AD_EXPIRED
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs:624:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at probe-r4-independent.test.mjs:628:1
+✖ IND-A3 custom save port: failed HIDE -> clock advances 65s -> SHOW -> new ad (4.606ms)
+  AssertionError [ERR_ASSERTION]: got FAILED/AD_EXPIRED
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs:659:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at probe-r4-independent.test.mjs:662:1
+✖ IND-A4 createGameRecord: clock advances 65s during initial save commit -> first BEGIN_AD (188.2865ms)
+  AssertionError [ERR_ASSERTION]: got FAILED/AD_EXPIRED
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs:713:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

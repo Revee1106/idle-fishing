@@ -1,0 +1,27 @@
+✖ VER-T04: real owned tank and equipment prevent incompatible config activation (126.8655ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1516.7701
+
+✖ failing tests:
+
+test at tests\backend\be-009\versions.test.ts:105:1
+✖ VER-T04: real owned tank and equipment prevent incompatible config activation (126.8655ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":{"code":"SAVE_IO","retryable":false,"detail":"tanks"}}
+      at unwrap (file:///E:/idle-fishing-backend/tests/backend/be-007/fixtures.ts:18:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-009/versions.test.ts:117:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+EXIT_CODE=1

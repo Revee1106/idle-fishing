@@ -1,0 +1,30 @@
+﻿[FE-003 Chrome] PASS formal_capable_host_only_iss005
+[FE-003 Chrome] PASS formal_rejects_missing_locks
+[FE-003 Chrome] PASS formal_rejects_missing_indexeddb
+[FE-003 Chrome] PASS formal_rejects_missing_crypto
+[FE-003 Chrome] PASS P01_first_boot_real_idb
+[FE-003 Chrome] PASS P02_reopen_preserves_identity
+[FE-003 Chrome] PASS P03_mouse_buy_and_reload_persisted
+[FE-003 Chrome] PASS P04_fishing_catch_and_reload_persisted
+[FE-003 Chrome] PASS P05_P14_offline_settlement_duplicate_lifecycle_and_reload
+[FE-003 Chrome] PASS P06_commit_write_failure_and_recover
+[FE-003 Chrome] PASS P07_P08_P09_uncertain_recover_retry_idb
+[FE-003 Chrome] PASS P12_same_domain_multi_instance_serialized
+[FE-003 Chrome] PASS P16_clock_error_preserves_preview_and_frozen_delete_enabled
+[FE-003 Chrome] PASS P11_corrupt_recover_frozen_delete_and_start_new_game
+[FE-003 Chrome] PASS P15_destroy_honors_boundary
+[FE-003 Chrome] PASS P17_s0_legacy_save_untouched
+[FE-003 Chrome] PASS P10_idb_unavailable_never_empty
+[FE-003 Chrome] PASS P13_2_dual_tab_empty_domain_init_race
+[FE-003 Chrome] PASS P13_1_dual_tab_concurrent_writes
+[FE-003 Chrome] PASS P13_3_dual_tab_normal_lock_release
+[FE-003 Chrome] PASS P13_4_5_abnormal_close_lock_takeover_and_tx_recovery
+[FE-003 Chrome] PASS P13_6_old_generation_tab_cannot_overwrite_new
+[FE-003 Chrome] PASS P13_7_distinct_domains_non_blocking
+[FE-003 Chrome] PASS P13_8_missing_web_locks_fail_closed
+[FE-003 Chrome] PASS zero_console_or_page_errors
+{
+  "status": "PASS",
+  "totalChecks": 25,
+  "failures": []
+}

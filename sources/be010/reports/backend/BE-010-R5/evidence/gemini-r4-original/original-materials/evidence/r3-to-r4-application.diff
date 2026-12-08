@@ -1,0 +1,411 @@
+﻿diff --git a/packages/game-application/src/application.ts b/packages/game-application/src/application.ts
+index 4639a3b..79d7eca 100644
+--- a/packages/game-application/src/application.ts
++++ b/packages/game-application/src/application.ts
+@@ -21,7 +21,7 @@ import { coreModels } from '@idle-fishing/game-core/models';
+ import { createReadApi } from './views.ts';
+ import { adBusinessQualification, baitAdCapacity, offlineAllowanceMs } from './ad-policy.ts';
+ import { applyAdReward } from './ad-reward.ts';
+-import { mapAdReceipt, type AdAnchorSample, type AdOfflineEvidence, type AdTimeMapping } from './ad-time.ts';
++import { AdTimeEvidence, type AdTimeBasis, type AdTimeMapping } from './ad-time.ts';
+ import { SerialQueue } from './queue.ts';
+ import { deepCopy, fail, storageErrorFor, type AdTimers, type Failure, type GameApplicationOptions } from './ports.ts';
+ import { ThreeSlotSaveRepository, type ThreeSlotSaveOptions } from './save-repository.ts';
+@@ -117,8 +117,7 @@ export class GameApplication implements ApplicationApi {
+   private clockFrozen = false;
+   private structurePending = false;
+ 
+-  private readonly adAnchors: AdAnchorSample[] = [];
+-  private adAnchorGeneration = 0;
++  private readonly adTime = new AdTimeEvidence();
+   private adSession: {
+     requestId: Id; target: AdTarget; createdAt: Ms; expiresAt: Ms;
+     startedMono: Ms; startedWall: Ms; settled: boolean; receipt?: AdPlaybackResult;
+@@ -126,10 +125,6 @@ export class GameApplication implements ApplicationApi {
+   private pendingAdReceipt: { requestId: Id; result: AdPlaybackResult; highWaterMs: Ms; mapping: AdTimeMapping } | null = null;
+   private adWatchdog: unknown = null;
+   private adWatchdogRequestId: Id | null = null;
+-  private adOfflineStart: AdOfflineEvidence | null = null;
+-  private pendingHideSample: {
+-    mono: Ms; wall: Ms; logical: Ms; allowanceMs: Ms; trusted: boolean;
+-  } | null = null;
+   private readonly adCreatedMono = new Map<Id, Ms>();
+   private adProcessing = false;
+   private readonly timers: AdTimers;
+@@ -174,37 +169,8 @@ export class GameApplication implements ApplicationApi {
+     }
+     if (options.lifecycle) {
+       options.lifecycle.subscribe((event) => {
+-        if (event === 'HIDE') {
+-          if (!this.foreground) {
+-            // A repeated HIDE notification never replaces the evidence of the
+-            // first real background transition.
+-            void this.onHide();
+-            return;
+-          }
+-          const mono = this.options.clock.monotonicNowMs();
+-          const wall = this.options.clock.wallNowMs();
+-          const state = this.state;
+-          const config = this.configForState();
+-          const allowance = state && config
+-            ? Math.min(offlineAllowanceMs(state.level, config) + state.ads.nextOfflineExtensionMs, config.offline.maxMs)
+-            : 0;
+-          // The logical time of this notification comes from the same anchor
+-          // generation as the sampled monotonic/wall pair; the published cursor
+-          // may still lag behind a queued advance and is never substituted.
+-          const logical = this.notificationLogical(mono, wall, config);
+-          this.closeCurrentAnchor(Number.isSafeInteger(mono) && mono >= 0 ? mono : 0);
+-          this.pendingHideSample = {
+-            mono: Number.isSafeInteger(mono) && mono >= 0 ? mono : 0,
+-            wall: Number.isSafeInteger(wall) && wall >= 0 ? wall : 0,
+-            logical: logical ?? 0,
+-            allowanceMs: allowance,
+-            trusted: logical !== null,
+-          };
+-          void this.onHide();
+-        } else {
+-          // Keep the HIDE evidence until the offline recovery actually completes.
+-          void this.onShow();
+-        }
++        if (event === 'HIDE') void this.onHide();
++        else void this.onShow();
+       });
+     }
+     this.read = createReadApi({
+@@ -268,49 +234,17 @@ export class GameApplication implements ApplicationApi {
+     return fail('NOT_RUNNING', 'the application is initializing');
+   }
+ 
+-  private closeCurrentAnchor(mono: Ms): void {
+-    const last = this.adAnchors[this.adAnchors.length - 1];
+-    if (last !== undefined && last.endMono === undefined && mono >= last.anchorMono) {
+-      this.adAnchors[this.adAnchors.length - 1] = { ...last, endMono: mono };
+-    }
+-  }
+-
+-  /**
+-   * Logical time of a lifecycle notification on the same base as its sampled
+-   * monotonic/wall pair. Requires exactly one covering anchor generation and a
+-   * consistent wall clock; nothing is clamped or taken from the published
+-   * cursor. Returns null when the instant cannot be proven.
+-   */
+-  private notificationLogical(mono: Ms, wall: Ms, config: ConfigSnapshot | null): Ms | null {
+-    if (config === null || !Number.isSafeInteger(mono) || mono < 0 ||
+-        !Number.isSafeInteger(wall) || wall < 0) return null;
+-    const tolerance = config.persistence.clockToleranceMs;
+-    if (!Number.isSafeInteger(tolerance) || tolerance < 0) return null;
+-    const highWater = this.state?.clock.highWaterMs;
+-    if (highWater !== undefined && highWater - wall > tolerance) return null;
+-    const matches = this.adAnchors.filter(anchor =>
+-      anchor.anchorMono <= mono && (anchor.endMono === undefined || mono < anchor.endMono));
+-    if (matches.length !== 1) return null;
+-    const anchor = matches[0];
+-    if (Math.abs((mono - anchor.anchorMono) - (wall - anchor.wall)) > tolerance) return null;
+-    const logical = anchor.anchorLogical + (mono - anchor.anchorMono);
+-    return Number.isSafeInteger(logical) && logical >= 0 ? logical : null;
++  private resetWorldAnchor(mono = this.options.clock.monotonicNowMs()): void {
++    this.anchorLogicalMs = this.state?.cursorMs ?? 0;
++    this.anchorMonoMs = Number.isSafeInteger(mono) && mono >= 0 ? mono : 0;
+   }
+ 
+-  private resetAnchors(mono?: Ms): void {
+-    const sample = mono ?? this.options.clock.monotonicNowMs();
+-    const monoValue = Number.isSafeInteger(sample) && sample >= 0 ? sample : 0;
+-    this.closeCurrentAnchor(monoValue);
+-    this.anchorLogicalMs = this.state ? this.state.cursorMs : 0;
+-    this.anchorMonoMs = monoValue;
++  private resumeAdTime(version: number, basis?: AdTimeBasis | null): void {
++    const config = this.configForState();
++    if (config === null || this.state === null) return;
++    const mono = this.options.clock.monotonicNowMs();
+     const wall = this.options.clock.wallNowMs();
+-    this.adAnchors.push({
+-      generation: ++this.adAnchorGeneration,
+-      anchorLogical: this.anchorLogicalMs,
+-      anchorMono: this.anchorMonoMs,
+-      wall: Number.isSafeInteger(wall) && wall >= 0 ? wall : this.anchorMonoMs,
+-    });
+-    if (this.adAnchors.length > 64) this.adAnchors.shift();
++    this.adTime.resume(version, mono, wall, config.persistence.clockToleranceMs, this.state.clock.highWaterMs, basis);
+   }
+ 
+   private sampleClock(): { ok: true; target: Ms; wall: Ms; mono: Ms } | Failure {
+@@ -328,8 +262,9 @@ export class GameApplication implements ApplicationApi {
+     if (state.clock.highWaterMs - wall > tolerance) {
+       return fail('CLOCK_ERROR', 'the device wall clock moved before the stored high-water mark');
+     }
++    if (this.anchorMonoMs !== null && mono < this.anchorMonoMs) this.adTime.invalidateForeground(mono);
+     if (this.anchorMonoMs === null || this.anchorLogicalMs === null || mono < this.anchorMonoMs) {
+-      this.resetAnchors(mono);
++      this.resetWorldAnchor(mono);
+     }
+     const target = this.anchorLogicalMs! + (mono - this.anchorMonoMs!);
+     if (!Number.isSafeInteger(target) || target < 0) return fail('NUMERIC_LIMIT', 'the clock target exceeded the safe range');
+@@ -600,24 +535,26 @@ export class GameApplication implements ApplicationApi {
+       this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+       return fail('VERSION_UNSUPPORTED', 'the save version has no registered configuration');
+     }
+-    this.currentEpoch = load.epoch;
+-    this.physicalRevision = load.revision;
+-    if (this.adSession !== null && !this.adSession.requestId.startsWith(`${load.epoch}:`)) {
+-      // A different generation was adopted: no live advertising task may leak
+-      // across the identity boundary.
+-      this.clearAdState();
+-    }
+     const identity = this.formalSave?.identityFor(load);
+     if (this.formalSave && !identity) return fail('SAVE_CORRUPT', 'the load has no authoritative generation');
+     if (!this.formalSave && this.generationBig === 0n) this.generationBig = 1n;
+-    this.identityValue = identity ?? { generation: natFromBigInt(this.generationBig), epoch: load.epoch };
++    const nextIdentity = identity ?? { generation: natFromBigInt(this.generationBig), epoch: load.epoch };
++    if (this.identityValue?.epoch !== nextIdentity.epoch ||
++        this.identityValue?.generation !== nextIdentity.generation) {
++      this.clearAdState();
++    } else if (this.state?.ads.request?.id !== state.ads.request?.id) {
++      this.clearAdRequestTracking();
++    }
++    this.currentEpoch = load.epoch;
++    this.physicalRevision = load.revision;
++    this.identityValue = nextIdentity;
+     this.state = deepCopy(state);
+     this.confirmed = deepCopy(state);
+     this.dirty = false;
+     this.pendingInitial = null;
+     this.runStateValue = state.offline !== undefined ? 'OFFLINE_SETTLING' : 'RUNNING';
+     this.persistenceValue = { status: 'READY', identity: this.currentIdentity()!, revision: load.revision };
+-    this.resetAnchors();
++    this.resetWorldAnchor();
+     return { ok: true, data: undefined };
+   }
+ 
+@@ -635,6 +572,8 @@ export class GameApplication implements ApplicationApi {
+         !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+       return fail('INVALID_ARGUMENT', 'the identity provider returned an invalid identity');
+     }
++    const notification = this.adTime.version;
++    const initialMono = this.options.clock.monotonicNowMs();
+     const at = this.options.clock.wallNowMs();
+     if (!Number.isSafeInteger(at) || at < 0) return fail('CLOCK_ERROR', 'the wall clock is invalid');
+     let begin;
+@@ -688,7 +627,8 @@ export class GameApplication implements ApplicationApi {
+     this.persistenceValue = { status: 'READY', identity: this.currentIdentity()!, revision: commit.revision };
+     this.runStateValue = 'RUNNING';
+     this.lastCommitMonoMs = this.options.clock.monotonicNowMs();
+-    this.resetAnchors();
++    this.resetWorldAnchor();
++    this.resumeAdTime(notification, { logical: at, mono: initialMono, wall: at });
+     this.publish(['RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED', 'STATE_CHANGED']);
+     return { ok: true, data: { identity: this.currentIdentity()!, physicalRevision: commit.revision } };
+   }
+@@ -843,6 +783,7 @@ export class GameApplication implements ApplicationApi {
+ 
+       const clock = this.sampleClock();
+       if (!clock.ok) return clock;
++      const notification = this.adTime.version;
+       const advanced = await this.runAdvance(clock.target, clock.wall, false);
+       if (!advanced.ok) return advanced;
+       let next = advanced.data;
+@@ -882,7 +823,16 @@ export class GameApplication implements ApplicationApi {
+       if (!committed.ok) return committed;
+       const timeout = await this.adTimeoutAfterAdvance();
+       if (!timeout.ok) return timeout;
+-      if (adStart !== null) this.scheduleAdLaunch(adStart);
++      if (adStart !== null) {
++        // A custom repository can open RUNNING without formal world recovery.
++        // A new request can establish its first anchor only at a confirmed
++        // online cursor whose logical time matches the accepted clock sample.
++        if (!this.formalSave && !this.adTime.hasEstablishedAnchor && next.offline === undefined &&
++            next.cursorMs === clock.wall && clock.target === clock.wall) {
++          this.resumeAdTime(notification, { logical: clock.wall, mono: clock.mono, wall: clock.wall });
++        }
++        this.scheduleAdLaunch(adStart);
++      }
+       this.publish(['STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+       return deepCopy(reply);
+     } catch (error) {
+@@ -1048,7 +998,7 @@ export class GameApplication implements ApplicationApi {
+     if (!config) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+     const tolerance = config.persistence.clockToleranceMs;
+     if (!Number.isSafeInteger(tolerance) || tolerance < 0) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+-    return mapAdReceipt(result, [...this.adAnchors], this.offlineEvidence(), tolerance, highWaterMs);
++    return this.adTime.map(result, tolerance, highWaterMs);
+   }
+ 
+   private async persistAdShowing(requestId: Id): Promise<Result<void>> {
+@@ -1065,20 +1015,6 @@ export class GameApplication implements ApplicationApi {
+     return { ok: true, data: undefined };
+   }
+ 
+-  private offlineEvidence(): AdOfflineEvidence | undefined {
+-    if (this.adOfflineStart !== null) return this.adOfflineStart;
+-    if (this.pendingHideSample === null || !this.pendingHideSample.trusted) return undefined;
+-    // Values captured at HIDE notification on one consistent base, never
+-    // inferred from processing-time state.
+-    return {
+-      sessionId: 'pending-hide',
+-      startedAt: this.pendingHideSample.logical,
+-      allowanceMs: this.pendingHideSample.allowanceMs,
+-      startWall: this.pendingHideSample.wall,
+-      startMono: this.pendingHideSample.mono,
+-    };
+-  }
+-
+   private async advanceConfirmedTo(target: Ms): Promise<Result<void>> {
+     const state = this.state;
+     if (!state) return fail('NOT_RUNNING', 'no committed state');
+@@ -1260,6 +1196,9 @@ export class GameApplication implements ApplicationApi {
+       return { ok: true, data: undefined };
+     }
+     if (current.status === 'CREATED' || current.status === 'SHOWING') {
++      // A newer HIDE can arrive while the final offline report is committing.
++      // The pending result and live playback still belong to the next SHOW.
++      if (!this.foreground) return { ok: true, data: undefined };
+       const session = this.adSession;
+       if (session !== null && session.requestId === current.id && !session.settled) {
+         // Same-process playback is still alive: do not close a valid request on SHOW.
+@@ -1274,11 +1213,14 @@ export class GameApplication implements ApplicationApi {
+   }
+ 
+   private clearAdState(): void {
++    this.adTime.clear();
++    this.clearAdRequestTracking();
++  }
++
++  private clearAdRequestTracking(): void {
+     this.clearAdWatchdog();
+     this.adSession = null;
+     this.pendingAdReceipt = null;
+-    this.adOfflineStart = null;
+-    this.pendingHideSample = null;
+     this.adCreatedMono.clear();
+     this.adProcessing = false;
+   }
+@@ -1332,6 +1274,16 @@ export class GameApplication implements ApplicationApi {
+   // -------------------------------------------------------------- lifecycle
+ 
+   onHide(): Promise<Result<void>> {
++    if (this.adTime.visible) {
++      const mono = this.options.clock.monotonicNowMs();
++      const wall = this.options.clock.wallNowMs();
++      const state = this.state;
++      const config = this.configForState();
++      const allowance = state && config
++        ? Math.min(offlineAllowanceMs(state.level, config) + state.ads.nextOfflineExtensionMs, config.offline.maxMs)
++        : 0;
++      this.adTime.hide(mono, wall, config?.persistence.clockToleranceMs, state?.clock.highWaterMs ?? 0, allowance);
++    }
+     if (this.formalSave) {
+       this.foreground = false;
+       if (this.runStateValue === 'OFFLINE_SETTLING') {
+@@ -1402,30 +1354,25 @@ export class GameApplication implements ApplicationApi {
+     };
+     current.ads.nextOfflineExtensionMs = 0;
+     current.stateRevision = natFromBigInt(natToBigInt(current.stateRevision) + 1n);
+-    // Keep the monotonic/wall pair that was sampled together; a later resample
+-    // after storage IO must never mix different instants.
+-    this.adOfflineStart = {
+-      sessionId, startedAt, allowanceMs: allowance, startWall: sample.wall, startMono: sample.mono,
+-    };
+-    this.pendingHideSample = null;
+     return { ok: true, data: current };
+   }
+ 
+   onShow(): Promise<Result<void>> {
++    const notification = this.adTime.show();
+     if (this.formalSave) this.foreground = true;
+-    return this.queue.enqueue('show', () => this.showTask());
++    return this.queue.enqueue('show', () => this.showTask(notification));
+   }
+ 
+-  private async showTask(): Promise<Result<void>> {
++  private async showTask(notification: number): Promise<Result<void>> {
+     try {
+       if (this.formalSave && this.state && this.persistenceValue.status === 'READY') {
+-        const restore = await this.restoreForeground(this.clockFrozen);
++        const restore = await this.restoreForeground(this.clockFrozen, notification);
+         return restore.ok ? { ok: true, data: undefined } : restore;
+       }
+       if (this.runStateValue === 'RUNNING') {
+         if (this.state?.offline === undefined) {
+-          this.resetAnchors();
+-          this.pendingHideSample = null;
++          this.resetWorldAnchor();
++          this.resumeAdTime(notification);
+           return { ok: true, data: undefined };
+         }
+       }
+@@ -1442,7 +1389,8 @@ export class GameApplication implements ApplicationApi {
+       const session = state.offline;
+       if (!session) {
+         this.runStateValue = 'RUNNING';
+-        this.resetAnchors();
++        this.resetWorldAnchor();
++        this.resumeAdTime(notification);
+         this.publish(['RUN_STATE_CHANGED']);
+         return { ok: true, data: undefined };
+       }
+@@ -1467,14 +1415,16 @@ export class GameApplication implements ApplicationApi {
+     }
+   }
+ 
+-  private async restoreForeground(synthesize: boolean): Promise<Result<Id[]>> {
++  private async restoreForeground(synthesize: boolean, notification = this.adTime.version): Promise<Result<Id[]>> {
+     const state = this.state;
+     const config = this.configForState();
+     if (!state || !config) return fail('NOT_RUNNING', 'no committed state');
++    if (!synthesize && !state.offline && this.runStateValue === 'RUNNING') {
++      this.resumeAdTime(notification);
++      return { ok: true, data: [] };
++    }
+     const wall = this.options.clock.wallNowMs();
+     const mono = this.options.clock.monotonicNowMs();
+-    // A duplicate SHOW on a running application must leave its monotonic anchor intact.
+-    if (!synthesize && !state.offline && this.runStateValue === 'RUNNING') return { ok: true, data: [] };
+     if (!Number.isSafeInteger(wall) || wall < state.clock.highWaterMs ||
+         !Number.isSafeInteger(mono) || mono < 0) {
+       this.clockFrozen = true;
+@@ -1495,12 +1445,12 @@ export class GameApplication implements ApplicationApi {
+     if (!this.state!.offline) {
+       const concluded = await this.concludeAdsOnRecovery();
+       if (!concluded.ok) return concluded;
+-      this.adOfflineStart = null;
+-      this.pendingHideSample = null;
+       const upgraded = await this.upgradeSaveConfiguration(active.data);
+       if (!upgraded.ok) return upgraded;
+       this.runStateValue = 'RUNNING';
+-      this.resetAnchors(mono);
++      this.resetWorldAnchor(mono);
++      const basis = state.cursorMs === wall ? { logical: wall, mono, wall } : undefined;
++      this.resumeAdTime(notification, basis);
+       return { ok: true, data: [] };
+     }
+     this.runStateValue = 'OFFLINE_SETTLING';
+@@ -1524,7 +1474,13 @@ export class GameApplication implements ApplicationApi {
+       return { ok: true, data: [] };
+     }
+     const finishedMono = this.options.clock.monotonicNowMs();
+-    const worldTarget = Math.max(this.state!.cursorMs, wall + Math.max(0, finishedMono - mono));
++    const finishedWall = this.options.clock.wallNowMs();
++    const worldAtSample = wall + Math.max(0, finishedMono - mono);
++    const worldTarget = Math.max(this.state!.cursorMs, worldAtSample);
++    const adBasis = Number.isSafeInteger(finishedMono) && finishedMono >= mono &&
++        worldTarget === worldAtSample && Math.abs(finishedWall - worldAtSample) <= config.persistence.clockToleranceMs
++      ? { logical: worldAtSample, mono: finishedMono, wall: finishedWall }
++      : null;
+     if (!Number.isSafeInteger(worldTarget)) return fail('NUMERIC_LIMIT', 'invalid recovery world target');
+     const world = await this.advanceOffline('WORLD_ONLY', worldTarget, config);
+     if (!world.ok) return world;
+@@ -1553,12 +1509,11 @@ export class GameApplication implements ApplicationApi {
+     if (!saved.ok) return saved;
+     const concluded = await this.concludeAdsOnRecovery();
+     if (!concluded.ok) return concluded;
+-    this.adOfflineStart = null;
+-    this.pendingHideSample = null;
+     const upgraded = await this.upgradeSaveConfiguration(active.data);
+     if (!upgraded.ok) return upgraded;
+     this.runStateValue = this.foreground ? 'RUNNING' : 'BACKGROUND';
+-    this.resetAnchors();
++    this.resetWorldAnchor();
++    this.resumeAdTime(notification, adBasis);
+     this.publish(['STATE_CHANGED', 'RUN_STATE_CHANGED', 'PERSISTENCE_CHANGED']);
+     return { ok: true, data: [id] };
+   }

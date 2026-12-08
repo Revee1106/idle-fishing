@@ -1,0 +1,522 @@
+HEAD and development history:
+678dfd956e8682240fd9fa235aeb95436ea30cb5
+dev/be-008
+678dfd9 fix(be-007): enforce the settlement level-up budget
+9a087ad fix(be-007): harden settlement facts and reward ordering
+eb1cecc feat(be-007): implement settlement, records, events and economy
+1571892 feat(core): implement BE-006 fishing state machine
+f92cf6b feat(core): implement BE-005 experience and economy models
+825f277 fix(config): certify zero-activity fight candidates
+7d29b9c fix(be-004): certify normal color and sustain difficulty
+2790820 feat(be-004): implement fishing models and record RELEASE blockers
+143b4ea fix(be-003): certify the RELEASE wait-rate upper bound
+62a5fab feat(be-003): implement core models and record wait-rate gate gap
+
+Status:
+ M package-lock.json
+ M package.json
+ M packages/game-config/package.json
+ M packages/game-core/src/engine/index.ts
+ M packages/game-core/src/engine/rewards.ts
+ M packages/game-core/src/engine/start.ts
+ M packages/game-core/src/engine/state.ts
+ M packages/game-core/src/models/conditions.ts
+ M packages/game-core/src/models/experience.ts
+ M packages/game-core/src/models/index.ts
+?? packages/game-application/package.json
+?? packages/game-application/scripts/
+?? packages/game-application/src/
+?? packages/game-application/tsconfig.json
+?? packages/game-config/scripts/
+?? packages/game-core/src/engine/commands.ts
+?? packages/game-core/src/models/aquarium.ts
+?? reports/backend/BE-008/
+?? tests/backend/be-008/
+
+Staged diff:
+
+Unstaged diff from frozen BE-007:
+diff --git a/package-lock.json b/package-lock.json
+index a64d734..5fd7434 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -11,7 +11,8 @@
+       "workspaces": [
+         "packages/game-core",
+         "packages/contracts",
+-        "packages/game-config"
++        "packages/game-config",
++        "packages/game-application"
+       ],
+       "devDependencies": {
+         "@types/node": "24.19.2",
+@@ -22,6 +23,10 @@
+       "resolved": "packages/contracts",
+       "link": true
+     },
++    "node_modules/@idle-fishing/game-application": {
++      "resolved": "packages/game-application",
++      "link": true
++    },
+     "node_modules/@idle-fishing/game-config": {
+       "resolved": "packages/game-config",
+       "link": true
+@@ -65,6 +70,15 @@
+       "name": "@idle-fishing/contracts",
+       "version": "0.0.0-contract"
+     },
++    "packages/game-application": {
++      "name": "@idle-fishing/game-application",
++      "version": "0.0.0-contract",
++      "dependencies": {
++        "@idle-fishing/contracts": "0.0.0-contract",
++        "@idle-fishing/game-config": "0.0.0-contract",
++        "@idle-fishing/game-core": "0.0.0-spike"
++      }
++    },
+     "packages/game-config": {
+       "name": "@idle-fishing/game-config",
+       "version": "0.0.0-contract",
+diff --git a/package.json b/package.json
+index 5deeaf7..b8b59ad 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,8 @@
+   "workspaces": [
+     "packages/game-core",
+     "packages/contracts",
+-    "packages/game-config"
++    "packages/game-config",
++    "packages/game-application"
+   ],
+   "scripts": {
+     "typecheck": "tsc -p tsconfig.test.json",
+@@ -45,6 +46,12 @@
+     "test:be007": "node --test \"tests/backend/be-007/**/*.test.ts\"",
+     "typecheck:be007:consumers": "tsc -p tests/backend/be-007/tsconfig.node-consumer.json && tsc -p tests/backend/be-007/tsconfig.cocos-consumer.json",
+     "verify:be007": "npm run build:contracts && npm run build:cocos && tsc -p tests/backend/be-007/tsconfig.source.json && npm run test:be007 && npm run typecheck:be007:consumers && node tests/backend/be-007/dist-consumer.mjs",
++    "build:application": "npm run build -w @idle-fishing/game-application",
++    "build:cocos:application": "npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application",
++    "test:be008": "node --test \"tests/backend/be-008/**/*.test.ts\"",
++    "typecheck:be008:consumers": "tsc -p tests/backend/be-008/tsconfig.node-consumer.json && tsc -p tests/backend/be-008/tsconfig.cocos-consumer.json",
++    "smoke:be008:dist": "node tests/backend/be-008/dist-consumer.mjs",
++    "verify:be008": "npm run build:contracts && npm run build:config && npm run build:cocos && npm run build:application && npm run build:cocos:application && tsc -p tests/backend/be-008/tsconfig.source.json && npm run test:be008 && npm run typecheck:be008:consumers && npm run smoke:be008:dist",
+     "verify": "npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test"
+   },
+   "devDependencies": {
+diff --git a/packages/game-config/package.json b/packages/game-config/package.json
+index 224c090..9c30747 100644
+--- a/packages/game-config/package.json
++++ b/packages/game-config/package.json
+@@ -17,6 +17,7 @@
+   ],
+   "scripts": {
+     "build": "tsc -p tsconfig.json",
++    "build:cocos": "node scripts/emit-cocos-mjs.mjs",
+     "typecheck": "tsc -p tsconfig.json --noEmit"
+   },
+   "dependencies": {
+diff --git a/packages/game-core/src/engine/index.ts b/packages/game-core/src/engine/index.ts
+index 817239a..e10245b 100644
+--- a/packages/game-core/src/engine/index.ts
++++ b/packages/game-core/src/engine/index.ts
+@@ -1,12 +1,15 @@
+ import type { EngineApi } from '@idle-fishing/contracts';
+ import { invalidArgument } from '../faults.ts';
+ import { advanceWith } from './advance.ts';
++import { applyCommand } from './commands.ts';
+ import { settleAttempt as productionSettle } from './settle.ts';
+ import { tryStart } from './start.ts';
+ 
+ export { initializeState, pauseFishing, resumeFishing, cancelAttempt } from './state.ts';
+-export { tryStart } from './start.ts';
++export { tryStart, baitReservation } from './start.ts';
+ export { settleAttempt } from './settle.ts';
++export { applyCommand, validateCommand } from './commands.ts';
++export { protectedFish } from './ownership.ts';
+ 
+ /** Bind the required IF-007 port; engine owns only start and temporal progression. */
+ export function createFishingEngine(settleAttempt: EngineApi['settleAttempt']): Pick<EngineApi, 'tryStart' | 'advanceUntil'> {
+@@ -14,7 +17,8 @@ export function createFishingEngine(settleAttempt: EngineApi['settleAttempt']):
+   return { tryStart, advanceUntil: advanceWith(settleAttempt) };
+ }
+ 
+-/** Production wiring: the real IF-007 settlement is the only settlement used here. */
+-export function createProductionFishingEngine(): Pick<EngineApi, 'tryStart' | 'advanceUntil' | 'settleAttempt'> {
+-  return { tryStart, advanceUntil: advanceWith(productionSettle), settleAttempt: productionSettle };
++/** Production wiring: the real IF-007 settlement and IF-008 commands are the only ones used here. */
++export function createProductionFishingEngine():
++  Pick<EngineApi, 'tryStart' | 'advanceUntil' | 'settleAttempt' | 'applyCommand'> {
++  return { tryStart, advanceUntil: advanceWith(productionSettle), settleAttempt: productionSettle, applyCommand };
+ }
+diff --git a/packages/game-core/src/engine/rewards.ts b/packages/game-core/src/engine/rewards.ts
+index 69bd23b..9d2bce6 100644
+--- a/packages/game-core/src/engine/rewards.ts
++++ b/packages/game-core/src/engine/rewards.ts
+@@ -5,7 +5,9 @@ import type {
+ import { CoreFault, numericLimit } from '../faults.ts';
+ import { lerpCurve } from '../math/numeric.ts';
+ import { natFromBigInt, natToBigInt } from '../math/nat.ts';
+-import { evaluateSettlementCondition, conditionNeedsFish, conditionAuthorizesOutcome } from '../models/conditions.ts';
++import {
++  evaluatePersistentOnlyCondition, evaluateSettlementCondition, conditionNeedsFish, conditionAuthorizesOutcome,
++} from '../models/conditions.ts';
+ import { luckMultiplier } from '../models/distribution-math.ts';
+ import { coreModels } from '../models/index.ts';
+ import { configFault, own, positive, proportion, requiredDef } from '../models/invariants.ts';
+@@ -21,13 +23,18 @@ export interface RewardContext {
+   readonly snapshot: Readonly<GameState>;
+   readonly config: ConfigSnapshot;
+   readonly current: ConfigSnapshot;
+-  readonly cast: CastSnapshot;
+-  readonly environment: EnvironmentSnapshot;
+-  readonly outcome: Outcome;
++  /** Settlement facts. A command transaction (persistentOnly) has none of these. */
++  readonly cast?: CastSnapshot;
++  readonly environment?: EnvironmentSnapshot;
++  readonly outcome?: Outcome;
+   readonly caughtFish?: PlannedFish;
+   readonly archiveId?: Id;
+   readonly trace?: DomainEventTrace[];
+-  readonly attemptId: Id;
++  readonly attemptId?: Id;
++  /** Non-capture command operation label, used when no attempt exists. */
++  readonly operationId?: Id;
++  /** Evaluate only persistent (A+B) conditions; context leaves resolve to unknown. */
++  readonly persistentOnly?: boolean;
+   readonly session?: OfflineSession;
+   readonly notices: BaitOverflowNotice[];
+   readonly goldEntries: GoldEntry[];
+@@ -177,8 +184,10 @@ export class RewardProcessor {
+ 
+   publish(kind: DomainEventKind, id: Id, level = this.ctx.state.level): void {
+     this.step();
+-    const { state, attemptId, archiveId } = this.ctx;
+-    const event: DomainEventTrace = { kind, id, operationId: attemptId, at: state.cursorMs,
++    const { state, attemptId, operationId, archiveId } = this.ctx;
++    const operation = attemptId ?? operationId;
++    if (operation === undefined) throw new CoreFault('INVARIANT_VIOLATION', 'reward event has no operation identity');
++    const event: DomainEventTrace = { kind, id, operationId: operation, at: state.cursorMs,
+       ...(archiveId === undefined ? {} : { archiveId }), level, gold: state.gold, goldIn: state.stats.counts.goldIn };
+     this.queue.push({ kind: 'event', event, facts: snapshotFacts(state, level) });
+   }
+@@ -204,7 +213,8 @@ export class RewardProcessor {
+     if (value === 0n) return;
+     const entry = recordGold(ctx.state, {
+       delta: value, reason: source.kind === 'ACHIEVEMENT' ? 'ACHIEVEMENT' : 'EVENT',
+-      config: ctx.config, attemptId: ctx.attemptId, session: ctx.session,
++      config: ctx.config, ...(ctx.attemptId === undefined ? {} : { attemptId: ctx.attemptId }),
++      session: ctx.session,
+     });
+     ctx.goldEntries.push(entry);
+     this.publish('GOLD_CHANGED', entry.id);
+@@ -323,6 +333,10 @@ export class RewardProcessor {
+       unlockedRegions: overlay(facts.unlockedRegions, discovered.flatMap((def) => def.unlockRegionIds)),
+       discoveredPositions: overlay(facts.discoveredPositions, discovered.flatMap((def) => def.unlockPositionIds)),
+     };
++    if (ctx.persistentOnly === true) return evaluatePersistentOnlyCondition(condition, state, ctx.config);
++    if (ctx.cast === undefined || ctx.environment === undefined || ctx.outcome === undefined) {
++      throw new CoreFault('INVARIANT_VIOLATION', 'settlement reward context is incomplete');
++    }
+     return evaluateSettlementCondition(condition, ctx.cast, ctx.environment, state, ctx.config, ctx.outcome, ctx.caughtFish, 'CURRENT');
+   }
+ 
+@@ -406,6 +420,12 @@ export class RewardProcessor {
+   /** Pity counts advance once per valid settled attempt unless the target is owned. */
+   updatePity(validAttempt: boolean): void {
+     const ctx = this.ctx;
++    const cast = ctx.cast;
++    const environment = ctx.environment;
++    const outcome = ctx.outcome;
++    if (cast === undefined || environment === undefined || outcome === undefined) {
++      throw new CoreFault('INVARIANT_VIOLATION', 'pity updates require a settlement context');
++    }
+     for (const def of Object.values(ctx.config.pity).sort((a, b) => compareIds(a.id, b.id))) {
+       if (this.targetOwned(def)) {
+         ctx.state.pity[def.id] = '0';
+@@ -414,10 +434,10 @@ export class RewardProcessor {
+       if (!validAttempt) continue;
+       if (conditionNeedsFish(def.eligible) && ctx.caughtFish === undefined) continue;
+       const evaluate = (condition: typeof def.eligible) => evaluateSettlementCondition(
+-        condition, ctx.cast, ctx.environment, ctx.snapshot, ctx.config, ctx.outcome, ctx.caughtFish,
++        condition, cast, environment, ctx.snapshot, ctx.config, outcome, ctx.caughtFish,
+       );
+-      if (ctx.outcome === 'SUCCESS' ? !evaluate(def.eligible)
+-        : !allowsOutcomePity(ctx.config, def.id) || !conditionAuthorizesOutcome(def.eligible, evaluate, ctx.outcome)) continue;
++      if (outcome === 'SUCCESS' ? !evaluate(def.eligible)
++        : !allowsOutcomePity(ctx.config, def.id) || !conditionAuthorizesOutcome(def.eligible, evaluate, outcome)) continue;
+       ctx.state.pity[def.id] = addNat(ctx.state.pity[def.id] ?? '0');
+     }
+   }
+diff --git a/packages/game-core/src/engine/start.ts b/packages/game-core/src/engine/start.ts
+index ab91b7e..a49d452 100644
+--- a/packages/game-core/src/engine/start.ts
++++ b/packages/game-core/src/engine/start.ts
+@@ -46,7 +46,8 @@ export function baitReservation(state: GameState, baitId: Id): bigint {
+   return reserved;
+ }
+ 
+-function quotePurchase(state: GameState, selection: Selection, referenceGold: Nat, config: ConfigSnapshot) {
++/** Frozen replenishment quote for the selected consumable bait (shared with CMD06). */
++export function quoteBaitPurchase(state: GameState, selection: Selection, referenceGold: Nat, config: ConfigSnapshot) {
+   const { replenish } = state.fishing.policies;
+   if (!Number.isSafeInteger(replenish.batch) || replenish.batch < 1 || replenish.batch > config.inventory.maxBatch) {
+     throw invalidArgument('replenish batch is outside the configured limit');
+@@ -144,7 +145,7 @@ export function startOnCandidate(state: GameState, versions: VersionResolver, pe
+ 
+   let bait = requiredDef(config.baits, selection.baitId, 'selected bait');
+   let stock: Nat = '0';
+-  let purchase: ReturnType<typeof quotePurchase>;
++  let purchase: ReturnType<typeof quoteBaitPurchase>;
+   if (bait.kind === 'CONSUMABLE') {
+     if (!isNat(bait.referenceGold) || bait.referenceGold === '0') {
+       throw configFault('consumable bait reference value must be positive');
+@@ -152,7 +153,7 @@ export function startOnCandidate(state: GameState, versions: VersionResolver, pe
+     stock = own(state.baitStock, selection.baitId) ?? '0';
+     if (natToBigInt(stock) === 0n) {
+       const { replenish } = fishing.policies;
+-      purchase = replenish.enabled ? quotePurchase(state, selection, bait.referenceGold, config) : undefined;
++      purchase = replenish.enabled ? quoteBaitPurchase(state, selection, bait.referenceGold, config) : undefined;
+       if (purchase) {
+         stock = purchase.quantity;
+       } else {
+diff --git a/packages/game-core/src/engine/state.ts b/packages/game-core/src/engine/state.ts
+index fbae59e..8b196df 100644
+--- a/packages/game-core/src/engine/state.ts
++++ b/packages/game-core/src/engine/state.ts
+@@ -133,12 +133,15 @@ export function resumeFishing(state: Readonly<GameState>, reasonCleared: boolean
+   return candidate;
+ }
+ 
+-/** Cancel work while retaining the enable flag for the calling STOP or selection command. */
+-export function cancelAttempt(state: Readonly<GameState>): GameState {
+-  const candidate = copyState(state);
++/**
++ * Cancel-or-clear on a caller-owned candidate without touching the revision.
++ * The calling command transaction owns the single revision increment. Returns
++ * true when anything was cleared.
++ */
++export function cancelCandidate(candidate: GameState): boolean {
+   const fishing = candidate.fishing;
+   const attempt = fishing.attempt;
+-  if (fishing.phase === 'IDLE' && !attempt && !fishing.prepare) return candidate;
++  if (fishing.phase === 'IDLE' && !attempt && !fishing.prepare) return false;
+   if (attempt) {
+     const seq = natToBigInt(attempt.seq);
+     if (attempt.phase === 'SETTLING' || attempt.settled || attempt.outcome || fishing.prepare ||
+@@ -153,6 +156,14 @@ export function cancelAttempt(state: Readonly<GameState>): GameState {
+   delete fishing.prepare;
+   delete fishing.pausedFrom;
+   delete fishing.pauseReason;
+-  candidate.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
++  return true;
++}
++
++/** Cancel work while retaining the enable flag for the calling STOP or selection command. */
++export function cancelAttempt(state: Readonly<GameState>): GameState {
++  const candidate = copyState(state);
++  if (cancelCandidate(candidate)) {
++    candidate.stateRevision = natFromBigInt(natToBigInt(state.stateRevision) + 1n);
++  }
+   return candidate;
+ }
+diff --git a/packages/game-core/src/models/conditions.ts b/packages/game-core/src/models/conditions.ts
+index ca48dc4..70afdd1 100644
+--- a/packages/game-core/src/models/conditions.ts
++++ b/packages/game-core/src/models/conditions.ts
+@@ -154,6 +154,35 @@ export function evaluatePersistentCondition(condition: Node, state: PersistentFa
+   return evaluateTree(condition, (node) => runtimeFact(persistentLeaf(node, config), state)) === true;
+ }
+ 
++/**
++ * Command-transaction evaluation (doc 18 §9.2/§10, BE-008): a non-capture
++ * command only carries persistent facts. Context-dependent leaves (current
++ * selection/environment, outcome, fish, pity attempts) resolve to `unknown`,
++ * which propagates through NOT/ALL/ANY and can never authorize completion.
++ */
++export function evaluatePersistentOnlyCondition(
++  condition: Node, state: PersistentFacts, config: ConfigSnapshot,
++): boolean {
++  return evaluateTree(condition, (node) => {
++    switch (node.type) {
++      case 'CURRENT_REGION':
++      case 'CURRENT_POSITION':
++      case 'CURRENT_BAIT':
++      case 'CURRENT_ROD':
++      case 'DAY_PHASE':
++      case 'WEATHER':
++      case 'OUTCOME':
++      case 'FISH_SPECIES':
++      case 'FISH_COLOR':
++      case 'FISH_WEIGHT':
++      case 'ELIGIBLE_ATTEMPTS':
++        return 'unknown';
++      default:
++        return runtimeFact(persistentLeaf(node, config), state);
++    }
++  }) === true;
++}
++
+ function potentialFact(leaf: PersistentLeaf, config: ConfigSnapshot): Verdict {
+   switch (leaf.kind) {
+     case 'LEVEL':
+diff --git a/packages/game-core/src/models/experience.ts b/packages/game-core/src/models/experience.ts
+index 5b19d8f..039c5d2 100644
+--- a/packages/game-core/src/models/experience.ts
++++ b/packages/game-core/src/models/experience.ts
+@@ -142,6 +142,18 @@ export const xpSettlement: CoreApi['xpSettlement'] = (attempt, flags, recordBefo
+     ...(recordBaselineG === undefined ? {} : { recordBaselineG }) };
+ };
+ 
++/** ceil(A * level^B) >= 1 with the frozen finite-range guards (doc 16 M07). */
++export function nextLevelXp(level: Nat, config: ConfigSnapshot): Nat {
++  const value = natToBigInt(level);
++  if (value < 1n) throw invalidArgument('level must be positive');
++  const formulaLevel = Number(value);
++  if (!Number.isSafeInteger(formulaLevel)) throw numericLimit('level exceeds the safe continuous formula range');
++  const a = positive(config.growth.nextLevelA, 'next-level base');
++  const b = positive(config.growth.nextLevelB, 'next-level exponent');
++  const next = finiteResult(a * Math.pow(formulaLevel, b), 'next-level XP');
++  return natFromBigInt(BigInt(Math.max(1, Math.ceil(next))));
++}
++
+ export const grantXp: CoreApi['grantXp'] = (state, amount, config) => {
+   let level = natToBigInt(state.level);
+   if (level < 1n) throw invalidArgument('level must be positive');
+@@ -151,9 +163,7 @@ export const grantXp: CoreApi['grantXp'] = (state, amount, config) => {
+   const unspent = natToBigInt(state.unspentPoints);
+   const granted = natToBigInt(state.totalPointsGranted);
+   const pointsPerLevel = natToBigInt(config.attributes.pointsPerLevel);
+-  const { nextLevelA, nextLevelB, maxLevelUpsPerTransaction } = config.growth;
+-  const a = positive(nextLevelA, 'next-level base');
+-  const b = positive(nextLevelB, 'next-level exponent');
++  const { maxLevelUpsPerTransaction } = config.growth;
+   if (!Number.isSafeInteger(maxLevelUpsPerTransaction) || maxLevelUpsPerTransaction < 1) {
+     throw new CoreFault('CONFIG_INVALID', 'invalid level-up transaction limit');
+   }
+@@ -161,10 +171,7 @@ export const grantXp: CoreApi['grantXp'] = (state, amount, config) => {
+   let levels = 0n;
+ 
+   for (;;) {
+-    const formulaLevel = Number(level);
+-    if (!Number.isSafeInteger(formulaLevel)) throw numericLimit('level exceeds the safe continuous formula range');
+-    const next = finiteResult(a * Math.pow(formulaLevel, b), 'next-level XP');
+-    const required = BigInt(Math.max(1, Math.ceil(next)));
++    const required = BigInt(nextLevelXp(natFromBigInt(level), config));
+     if (remaining < required) break;
+     if (levels === limit) throw numericLimit('level-up transaction limit exceeded');
+     remaining -= required;
+diff --git a/packages/game-core/src/models/index.ts b/packages/game-core/src/models/index.ts
+index 98b4069..5101eb8 100644
+--- a/packages/game-core/src/models/index.ts
++++ b/packages/game-core/src/models/index.ts
+@@ -9,11 +9,12 @@ import { effectiveStats } from './stats.ts';
+ import { castWork, prepareWork, waitDemand, waitRate } from './time.ts';
+ 
+ export { admission, hasStructuralCandidate } from './admission.ts';
++export { aquariumSpaceFor, tankSpaceForFish } from './aquarium.ts';
+ export { capture, combat } from './capture.ts';
+-export { evaluatePersistentCondition } from './conditions.ts';
++export { evaluatePersistentCondition, evaluatePersistentOnlyCondition } from './conditions.ts';
+ export { distribution } from './distribution.ts';
+ export { offlineGold, replenishQuote, resetCost, salePrice } from './economy.ts';
+-export { grantXp, xpClaimKey, xpNormal, xpSettlement } from './experience.ts';
++export { grantXp, nextLevelXp, xpClaimKey, xpNormal, xpSettlement } from './experience.ts';
+ export { individual, sampleWeightG } from './individual.ts';
+ export { effectiveStats } from './stats.ts';
+ export { castWork, prepareWork, waitDemand, waitRate } from './time.ts';
+
+Untracked paths and initial SHA256:
+E95848F9E9861B116069D649CF4088A7EF6B69DACCCA97EE94FB2C02AAEC1ABD packages/game-application/package.json
+B7559E1E0252837F483F7BFC5028471797A89311BD43FEAD8DDEA29F8DE7A6A3 packages/game-application/scripts/emit-cocos-mjs.mjs
+2940103F3FA5569EB995C64F2D2218F06A691952E38B78C327F1DE2B6D660821 packages/game-application/src/application.ts
+69AD7621503130627EA8D3E3AD27D03A6225D5843CC767B39FC57B313877670E packages/game-application/src/index.ts
+22F8E15A4D625675958609668EF4F6D29B3670339004ABDC5FD2DFEFAF94C99F packages/game-application/src/pagination.ts
+6F3C8B0556A33B773C7ECC0CEA0312971FBD7F5F188F902CFC0F916C6433F365 packages/game-application/src/ports.ts
+3B8A7C8E943B61D611D4CDA1373EFABBDA77AB174D6666B1A1189D4D46A4F3AB packages/game-application/src/queue.ts
+65DE2503F596CBAF5F033A2140D14A0C37F1F547E76EE384C2AD0F7BC2AB9398 packages/game-application/src/views.ts
+50F04C3D1B106EE4B8BC45EC3AFB385F5D900A0CD1C251DC865C8A32C998A8BD packages/game-application/tsconfig.json
+202FFA3483C99A184A1AF6FDFC2F020C116B76266C1DFD83D4C320F26ABF9C56 packages/game-config/scripts/emit-cocos-mjs.mjs
+907F836FB472A1B2DF58CEFE31975FC8600BDA93A8ED8A351FE16904BE1ECE1A packages/game-core/src/engine/commands.ts
+D9393CF9A6BC7F7B79648DE5558B2A8AC9532BE705038849AD94F381E077F158 packages/game-core/src/models/aquarium.ts
+7279434A23887780B6B8A838CB392BA61611FF55FD9EB8C3F3C63B25C444D985 reports/backend/BE-008/ACCEPTANCE_MATRIX.md
+A1D74871F04EF0CE31BC316DBC3C633157FF6F5AD400589839CE05BB6DB2BFAF reports/backend/BE-008/FRONTEND_HANDOFF.md
+735386B4EE31C9748C97F35C8DEE31C4F0D02D89905AF614D54BDCDD2CCC6E26 reports/backend/BE-008/IMPLEMENTATION_REPORT.md
+70F934486DE0B419E410629E389DD8E337502A02121C1BA26F4BF93E4C8DD7BE reports/backend/BE-008/ISSUE_REPORT.md
+AF5CB7D95229EE7F1240560C51C281D864D1619F91997EFE53DD88862E8222E9 reports/backend/BE-008/PERSISTENCE_HANDOFF.md
+0DD32D8D69DC03448EB0560A95091374271C7091E95D5FACEE39FCD0CC3D1DAA reports/backend/BE-008/SELF_REVIEW.md
+A74D2CB55A531E9BC82FBD5AEA7B1959876136C29402382CF03E5FC5EED1F3CE reports/backend/BE-008/evidence/historical-regression-be001-be005.txt
+EF6BF81925C061ED6A0BF6467E15DF8E6CD895C132F98E1AE41E24451D8F39F4 tests/backend/be-008/app-lifecycle.test.ts
+7CFD5AA72FA656FEEE1C7808E2FD6D2F01BA056663F199C931A7F764D69B33A8 tests/backend/be-008/app-protocol.test.ts
+70DA0F0AA746C7678E079AB451AAD978E2B1E1C88DEF9E4EF1DA397D72ABB2D5 tests/backend/be-008/cocos-consumer.mts
+1B9F4D2A4C500C67F24FCFC93F6D3A005D4ACACA58CF83952AB01ED70B216ACC tests/backend/be-008/commands-catches.test.ts
+75B8F6672BC7173D0D35BC58B6369752F123402B4BAB70A796FB65077D1C7E92 tests/backend/be-008/commands-economy.test.ts
+F9F21CD2EAF073C476BE5C7D440EC77D1478642D4C67E5153DCAE8C81DBBAEBC tests/backend/be-008/commands-fishing.test.ts
+EAE5B600C7599BE6762E49AF8431AFD0B83017B35856FA3FC03318B2D2810D4A tests/backend/be-008/dist-consumer.mjs
+B5EAE78B6DCD32DB32224B1C8AD694EEADF1B327907FC17B34751AF12A9AB960 tests/backend/be-008/fixtures.ts
+E30F6B56C3D4743C1C67DD2D8BD15099D12455B31B0496EA3FBD74638226D316 tests/backend/be-008/joint.test.ts
+527377C09F2DD57710ED87718EAD7594F9344070C718D8E0D1A75298485BDD7D tests/backend/be-008/node-consumer.mts
+5141513CCABDD1A7D53863961671736D2C552169A2F3F3308BDF44A6B5F1E242 tests/backend/be-008/queries.test.ts
+A576518854BDF7C65A46628A3A54A2756C6CABAB61CF3772C11F56D37F31C543 tests/backend/be-008/tsconfig.cocos-consumer.json
+E87EF3BC91833CE1BFFF2F7D17F8F7A0DDFA912D58367D901258F5D28CF0A1E1 tests/backend/be-008/tsconfig.node-consumer.json
+1D5589B72639F5E163C0168DADD11AF4263140647A705A4BF42E3E2291A71A25 tests/backend/be-008/tsconfig.source.json
+
+Worktrees:
+worktree E:/idle-fishing
+HEAD 6115f52e95866e577ac1424a8be8d8ab74c34253
+branch refs/heads/main
+
+worktree E:/idle-fishing-backend
+HEAD 678dfd956e8682240fd9fa235aeb95436ea30cb5
+branch refs/heads/dev/be-008
+
+worktree E:/idle-fishing-frontend
+HEAD dd0342da5ef850a6d4bcd0ba225b495fe7b03d03
+branch refs/heads/integration/be-002-final
+
+
+Stashes:
+
+Remote heads:
+03639ab7511c0399439a63d9a50084c9aaf2600e	refs/heads/archive/20261127-project-evidence
+fc22f8fa42597c3563b44955df99340577e0fdcb	refs/heads/archive/20261127-rework06-astra
+bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3	refs/heads/archive/20261128-gate01-final
+e523d67d92dd85499a3ddca0dc8a84dfcb437f3b	refs/heads/archive/20261128-rework07-08-astra
+a039ade9472a9097ba24c3871f85035f5203f65c	refs/heads/archive/20261128-rework08-astra-final
+e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee	refs/heads/archive/be-001-r1-review
+66ffeacc84c1c5073a19697443d3649356723a6f	refs/heads/archive/be-001-r2-review
+f6a24e5b351c197fa0e61d65f5ce7f0cef354747	refs/heads/archive/be-001-r3-review
+932479733419f211063655b18e5c095ad60da502	refs/heads/archive/be-001-r4-review
+bff45e023e8446641eade50379213fca7d99ab7f	refs/heads/archive/fe-001-r1-review
+1be7f55b97bf61f3e51e0163ea3e84a595a86094	refs/heads/archive/fe-001-r2-review
+5fe53f4f809b1031a1bb4d222bf2221c685bad85	refs/heads/archive/fe-001-r3-review
+a4da91c22668987496e74b99decd7a193dd394a7	refs/heads/archive/fe-001-r4-review
+9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3	refs/heads/candidate/be-001
+0e21bdf934c0ac74e6d93934496405bbf4d9970b	refs/heads/candidate/be-001-rework01
+4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc	refs/heads/candidate/be-001-rework02
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/candidate/be-001-rework03
+dda015cbc5ae698f3df406ea8ffbdd7f756332bc	refs/heads/candidate/fe-000-rework06
+8458cb34362cf3a207eed963355cdfcd6ba36ea7	refs/heads/candidate/fe-000-rework07
+ff6941f013fefd385c904920d69c1b12d43742c6	refs/heads/candidate/fe-000-rework08
+b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208	refs/heads/candidate/fe-001
+e59922025a16107b6b5019a43f09d090e81190da	refs/heads/candidate/fe-001-rework01
+5ff399fce381f9e59a09e75b86d15a637c10045c	refs/heads/candidate/fe-001-rework02
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/candidate/fe-001-rework03
+d507968925dd19bea773b8e8bea9d574bec0336c	refs/heads/candidate/s1-gate01
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+b3b1e8d755b4149929449ff717f57409d24d3b72	refs/heads/design/v0.3-contract-freeze
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/dev/be-001
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+825f2772693e431b17988843e8e12f63014ed1a2	refs/heads/dev/be-004
+f92cf6b406b60c4c6fea52f334ae77725e6fc910	refs/heads/dev/be-005
+1571892d37e4845dfbebd576165891b594e7b771	refs/heads/dev/be-006
+678dfd956e8682240fd9fa235aeb95436ea30cb5	refs/heads/dev/be-007
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/dev/fe-001
+be62996fae44df24094331d670f6f0ab3741a4f2	refs/heads/feature/fe-000
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+250f377f9df3ce8d1a4312f097268a51f61965ec	refs/heads/handoff/be-001-contracts
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/integration/s1-gate01
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/main
+5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355	refs/heads/r1/be-000

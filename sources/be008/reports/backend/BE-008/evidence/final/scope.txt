@@ -1,0 +1,39 @@
+Frozen BE-007: 678dfd956e8682240fd9fa235aeb95436ea30cb5
+Protected files match the frozen commit.
+All 33 initial untracked files still present.
+Original historical evidence SHA256: A74D2CB55A531E9BC82FBD5AEA7B1959876136C29402382CF03E5FC5EED1F3CE
+Lockfile: all existing non-root entries unchanged, two new application workspace entries.
+
+Protected comparison paths:
+docs
+ISSUES.md
+config
+apps
+packages/contracts
+packages/game-config/src
+packages/game-core/src/math
+packages/game-core/src/random
+packages/game-core/src/time
+packages/game-core/src/environment
+tests/backend/be-001
+tests/backend/be-002
+tests/backend/be-003
+tests/backend/be-004
+tests/backend/be-005
+tests/backend/be-006
+tests/backend/be-007
+reports/backend/BE-007
+tests/integration
+tsconfig.test.json
+
+Tracked diff:
+M	package-lock.json
+M	package.json
+M	packages/game-config/package.json
+M	packages/game-core/src/engine/index.ts
+M	packages/game-core/src/engine/rewards.ts
+M	packages/game-core/src/engine/start.ts
+M	packages/game-core/src/engine/state.ts
+M	packages/game-core/src/models/conditions.ts
+M	packages/game-core/src/models/experience.ts
+M	packages/game-core/src/models/index.ts

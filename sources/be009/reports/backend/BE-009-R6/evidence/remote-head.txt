@@ -1,0 +1,13 @@
+candidate: 32fcd63630f8dd2f83aa9e1ca1daa255c0b5c916
+branch:    dev/be-009
+local:     32fcd63630f8dd2f83aa9e1ca1daa255c0b5c916
+remote:    32fcd63630f8dd2f83aa9e1ca1daa255c0b5c916
+verified:  2026-12-05 (git rev-parse HEAD vs git ls-remote origin refs/heads/dev/be-009)
+
+The candidate commit contains the implementation, the three R6 test suites, all
+reports and all evidence logs. Only this delivery note and the progress wording
+are appended afterwards; the code, tests and evidence remain exactly those of
+the candidate. Re-verify the current head with:
+
+  git rev-parse HEAD
+  git ls-remote origin refs/heads/dev/be-009

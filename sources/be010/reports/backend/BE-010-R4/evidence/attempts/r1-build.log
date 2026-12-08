@@ -1,0 +1,400 @@
+9497629f815998e553db7dd732c15d9e49029db0
+
+added 7 packages in 8s
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+src/ad-policy.ts(10,74): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/ad-policy.ts(11,33): error TS2307: Cannot find module '@idle-fishing/game-core/engine' or its corresponding type declarations.
+src/ad-policy.ts(12,45): error TS2307: Cannot find module '@idle-fishing/game-core/models' or its corresponding type declarations.
+src/ad-policy.ts(13,51): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/ad-policy.ts(58,5): error TS18046: 'offer' is of type 'unknown'.
+src/ad-policy.ts(58,22): error TS18046: 'offer' is of type 'unknown'.
+src/ad-policy.ts(58,52): error TS18046: 'offer' is of type 'unknown'.
+src/ad-policy.ts(59,6): error TS18046: 'offer' is of type 'unknown'.
+src/ad-policy.ts(59,43): error TS18046: 'offer' is of type 'unknown'.
+src/ad-policy.ts(60,33): error TS18046: 'offer' is of type 'unknown'.
+src/ad-policy.ts(78,29): error TS2322: Type 'number' is not assignable to type 'bigint'.
+src/ad-policy.ts(80,12): error TS2322: Type 'number' is not assignable to type 'bigint'.
+src/application.ts(15,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/application.ts(16,78): error TS2307: Cannot find module '@idle-fishing/game-core/engine' or its corresponding type declarations.
+src/application.ts(17,27): error TS2307: Cannot find module '@idle-fishing/game-core/faults' or its corresponding type declarations.
+src/application.ts(18,51): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/application.ts(19,56): error TS2307: Cannot find module '@idle-fishing/game-config' or its corresponding type declarations.
+src/application.ts(20,28): error TS2307: Cannot find module '@idle-fishing/game-core/models' or its corresponding type declarations.
+src/application.ts(68,40): error TS18046: 'error' is of type 'unknown'.
+src/application.ts(68,74): error TS18046: 'error' is of type 'unknown'.
+src/application.ts(68,118): error TS18046: 'error' is of type 'unknown'.
+src/application.ts(144,36): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/application.ts(288,56): error TS2366: Function lacks ending return statement and return type does not include 'undefined'.
+src/application.ts(653,75): error TS7006: Parameter 'notice' implicitly has an 'any' type.
+src/pagination.ts(12,36): error TS2307: Cannot find module '@idle-fishing/game-config' or its corresponding type declarations.
+src/pagination.ts(13,36): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/pagination.ts(14,33): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/ports.ts(12,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-format.ts(1,114): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-format.ts(2,56): error TS2307: Cannot find module '@idle-fishing/game-config' or its corresponding type declarations.
+src/save-format.ts(3,23): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/save-format.ts(58,12): error TS2353: Object literal may only specify known properties, and 'generation' does not exist in type 'History'.
+src/save-format.ts(69,12): error TS2353: Object literal may only specify known properties, and 'generation' does not exist in type 'Transaction'.
+src/save-migration.ts(1,125): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-migration.ts(2,75): error TS2307: Cannot find module '@idle-fishing/game-config' or its corresponding type declarations.
+src/save-migration.ts(3,39): error TS2307: Cannot find module '@idle-fishing/game-core/environment' or its corresponding type declarations.
+src/save-migration.ts(4,57): error TS2307: Cannot find module '@idle-fishing/game-core/engine' or its corresponding type declarations.
+src/save-migration.ts(5,25): error TS2307: Cannot find module '@idle-fishing/game-core/models' or its corresponding type declarations.
+src/save-migration.ts(36,43): error TS7006: Parameter 'issue' implicitly has an 'any' type.
+src/save-migration.ts(60,13): error TS7006: Parameter 'raw' implicitly has an 'any' type.
+src/save-migration.ts(60,18): error TS7006: Parameter 'from' implicitly has an 'any' type.
+src/save-migration.ts(60,24): error TS7006: Parameter 'to' implicitly has an 'any' type.
+src/save-migration.ts(121,90): error TS18046: 'record' is of type 'unknown'.
+src/save-repository.ts(5,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-repository.ts(6,71): error TS2307: Cannot find module '@idle-fishing/game-config' or its corresponding type declarations.
+src/save-repository.ts(127,49): error TS2339: Property 'epoch' does not exist on type 'History'.
+src/save-repository.ts(131,53): error TS2339: Property 'epoch' does not exist on type 'Transaction'.
+src/save-repository.ts(269,70): error TS2531: Object is possibly 'null'.
+src/save-repository.ts(298,7): error TS2353: Object literal may only specify known properties, and 'generation' does not exist in type 'History'.
+src/save-repository.ts(298,26): error TS2339: Property 'generation' does not exist on type 'Transaction'.
+src/save-repository.ts(298,52): error TS2339: Property 'epoch' does not exist on type 'Transaction'.
+src/save-repository.ts(385,31): error TS2531: Object is possibly 'null'.
+src/save-repository.ts(437,40): error TS2339: Property 'generation' does not exist on type 'History | Transaction'.
+  Property 'generation' does not exist on type 'History'.
+src/save-repository.ts(437,65): error TS2339: Property 'epoch' does not exist on type 'History | Transaction'.
+  Property 'epoch' does not exist on type 'History'.
+src/save-retention.ts(1,65): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-retention.ts(2,45): error TS2307: Cannot find module '@idle-fishing/game-core/engine' or its corresponding type declarations.
+src/save-retention.ts(12,23): error TS18046: 'report' is of type 'unknown'.
+src/save-retention.ts(12,54): error TS18046: 'report' is of type 'unknown'.
+src/save-retention.ts(12,74): error TS18046: 'report' is of type 'unknown'.
+src/save-retention.ts(13,21): error TS18046: 'b' is of type 'unknown'.
+src/save-retention.ts(13,33): error TS18046: 'a' is of type 'unknown'.
+src/save-retention.ts(13,47): error TS18046: 'a' is of type 'unknown'.
+src/save-retention.ts(13,54): error TS18046: 'b' is of type 'unknown'.
+src/save-retention.ts(13,65): error TS18046: 'a' is of type 'unknown'.
+src/save-retention.ts(13,74): error TS18046: 'b' is of type 'unknown'.
+src/save-retention.ts(14,94): error TS18046: 'report' is of type 'unknown'.
+src/save-retention.ts(17,46): error TS18046: 'fish' is of type 'unknown'.
+src/save-retention.ts(18,32): error TS7006: Parameter 'record' implicitly has an 'any' type.
+src/save-retention.ts(19,57): error TS18046: 'log' is of type 'unknown'.
+src/save-retention.ts(19,93): error TS18046: 'log' is of type 'unknown'.
+src/save-retention.ts(20,55): error TS18046: 'report' is of type 'unknown'.
+src/save-retention.ts(24,56): error TS18046: 'record' is of type 'unknown'.
+src/save-retention.ts(24,74): error TS18046: 'record' is of type 'unknown'.
+src/save-retention.ts(25,58): error TS18046: 'stats' is of type 'unknown'.
+src/save-retention.ts(26,64): error TS18046: 'stats' is of type 'unknown'.
+src/save-retention.ts(27,40): error TS7006: Parameter 'settlement' implicitly has an 'any' type.
+src/save-retention.ts(28,29): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/save-retention.ts(32,46): error TS18046: 'archive' is of type 'unknown'.
+src/save-retention.ts(32,81): error TS18046: 'archive' is of type 'unknown'.
+src/save-retention.ts(33,35): error TS18046: 'archive' is of type 'unknown'.
+src/save-retention.ts(36,65): error TS18046: 'event' is of type 'unknown'.
+src/save-schema.ts(1,41): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-schema.ts(2,23): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/save-validation.ts(1,115): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/save-validation.ts(2,36): error TS2307: Cannot find module '@idle-fishing/game-core/environment' or its corresponding type declarations.
+src/save-validation.ts(3,76): error TS2307: Cannot find module '@idle-fishing/game-core/engine' or its corresponding type declarations.
+src/save-validation.ts(4,59): error TS2307: Cannot find module '@idle-fishing/game-core/models' or its corresponding type declarations.
+src/save-validation.ts(5,23): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/save-validation.ts(6,27): error TS2307: Cannot find module '@idle-fishing/game-core/faults' or its corresponding type declarations.
+src/save-validation.ts(7,36): error TS2307: Cannot find module '@idle-fishing/game-config' or its corresponding type declarations.
+src/save-validation.ts(25,41): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(27,32): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(28,34): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(33,45): error TS2339: Property 'regionId' does not exist on type '{}'.
+src/save-validation.ts(40,22): error TS18046: 'last' is of type 'unknown'.
+src/save-validation.ts(42,37): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(43,41): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(44,33): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(45,34): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(46,31): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/save-validation.ts(50,27): error TS2339: Property 'bands' does not exist on type '{}'.
+src/save-validation.ts(50,38): error TS7006: Parameter 'definition' implicitly has an 'any' type.
+src/save-validation.ts(52,16): error TS2339: Property 'colors' does not exist on type '{}'.
+src/save-validation.ts(52,28): error TS7006: Parameter 'color' implicitly has an 'any' type.
+src/save-validation.ts(53,50): error TS2339: Property 'speciesId' does not exist on type '{}'.
+src/save-validation.ts(71,24): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(72,21): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(72,56): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(72,82): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(73,13): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(74,31): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(74,56): error TS2339: Property 'colors' does not exist on type '{}'.
+src/save-validation.ts(74,68): error TS7006: Parameter 'color' implicitly has an 'any' type.
+src/save-validation.ts(74,90): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(76,76): error TS18046: 'entry' is of type 'unknown'.
+src/save-validation.ts(76,91): error TS18046: 'entry' is of type 'unknown'.
+src/save-validation.ts(78,28): error TS18046: 'stats' is of type 'unknown'.
+src/save-validation.ts(78,51): error TS18046: 'stats' is of type 'unknown'.
+src/save-validation.ts(79,14): error TS18046: 'stats' is of type 'unknown'.
+src/save-validation.ts(79,35): error TS18046: 'stats' is of type 'unknown'.
+src/save-validation.ts(79,49): error TS18046: 'stats' is of type 'unknown'.
+src/save-validation.ts(89,18): error TS18046: 'tank' is of type 'unknown'.
+src/save-validation.ts(89,47): error TS18046: 'tank' is of type 'unknown'.
+src/save-validation.ts(89,63): error TS18046: 'tank' is of type 'unknown'.
+src/save-validation.ts(89,82): error TS2339: Property 'capacity' does not exist on type '{}'.
+src/save-validation.ts(89,109): error TS18046: 'tank' is of type 'unknown'.
+src/save-validation.ts(90,19): error TS18046: 'tank' is of type 'unknown'.
+src/save-validation.ts(93,41): error TS18046: 'fish' is of type 'unknown'.
+src/save-validation.ts(94,49): error TS2339: Property 'flags' does not exist on type '{}'.
+src/save-validation.ts(94,79): error TS18046: 'fish' is of type 'unknown'.
+src/save-validation.ts(95,9): error TS18046: 'fish' is of type 'unknown'.
+src/save-validation.ts(96,20): error TS18046: 'fish' is of type 'unknown'.
+src/save-validation.ts(98,49): error TS2339: Property 'typeId' does not exist on type '{}'.
+src/save-validation.ts(99,41): error TS18046: 'fish' is of type 'unknown'.
+src/save-validation.ts(100,38): error TS2339: Property 'waterType' does not exist on type '{}'.
+src/save-validation.ts(100,57): error TS2339: Property 'waterType' does not exist on type '{}'.
+src/save-validation.ts(100,70): error TS18046: 'fish' is of type 'unknown'.
+src/save-validation.ts(100,91): error TS2339: Property 'maxWeightG' does not exist on type '{}'.
+src/save-validation.ts(101,16): error TS2339: Property 'waterType' does not exist on type '{}'.
+src/save-validation.ts(101,51): error TS2339: Property 'compatibilityTags' does not exist on type '{}'.
+src/save-validation.ts(101,74): error TS7006: Parameter 'tag' implicitly has an 'any' type.
+src/save-validation.ts(101,86): error TS2339: Property 'allowedTags' does not exist on type '{}'.
+src/save-validation.ts(103,32): error TS2339: Property 'spaceUnits' does not exist on type '{}'.
+src/save-validation.ts(137,58): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(138,11): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(138,45): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(138,66): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(139,7): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(139,27): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(139,45): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(139,75): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(139,94): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(140,7): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(140,25): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(140,63): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(140,88): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(141,14): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(141,47): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(142,9): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(142,29): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(143,59): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(144,43): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(145,31): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(145,74): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(146,7): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(146,31): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(147,32): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(147,45): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(147,76): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(148,18): error TS18046: 'report' is of type 'unknown'.
+src/save-validation.ts(184,60): error TS18046: 'archive' is of type 'unknown'.
+src/save-validation.ts(197,48): error TS18046: 'error' is of type 'unknown'.
+src/save-validation.ts(214,46): error TS2731: Implicit conversion of a 'symbol' to a 'string' will fail at runtime. Consider wrapping this expression in 'String(...)'.
+src/save-validation.ts(223,31): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/views.ts(14,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+src/views.ts(15,31): error TS2307: Cannot find module '@idle-fishing/game-core/engine' or its corresponding type declarations.
+src/views.ts(16,45): error TS2307: Cannot find module '@idle-fishing/game-core/models' or its corresponding type declarations.
+src/views.ts(17,59): error TS2307: Cannot find module '@idle-fishing/game-core/models' or its corresponding type declarations.
+src/views.ts(18,51): error TS2307: Cannot find module '@idle-fishing/game-core/math' or its corresponding type declarations.
+src/views.ts(61,29): error TS2339: Property 'hidden' does not exist on type '{}'.
+src/views.ts(172,23): error TS18046: 'facts' is of type 'unknown'.
+src/views.ts(173,38): error TS18046: 'facts' is of type 'unknown'.
+src/views.ts(294,13): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(295,18): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(352,30): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(353,40): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(353,87): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(355,44): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(356,41): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(357,40): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(358,42): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(415,54): error TS2339: Property 'archiveId' does not exist on type '{}'.
+src/views.ts(423,21): error TS2339: Property 'id' does not exist on type '{}'.
+src/views.ts(424,25): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(425,28): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(426,26): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(427,24): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(428,26): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(429,25): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(430,26): error TS2339: Property 'catchAt' does not exist on type '{}'.
+src/views.ts(431,33): error TS2339: Property 'cast' does not exist on type '{}'.
+src/views.ts(432,29): error TS2339: Property 'cast' does not exist on type '{}'.
+src/views.ts(433,24): error TS2339: Property 'cast' does not exist on type '{}'.
+src/views.ts(434,39): error TS2339: Property 'fish' does not exist on type '{}'.
+src/views.ts(435,44): error TS2339: Property 'catchEnvironment' does not exist on type '{}'.
+src/views.ts(436,31): error TS2339: Property 'cast' does not exist on type '{}'.
+src/views.ts(437,29): error TS2339: Property 'flags' does not exist on type '{}'.
+src/views.ts(448,84): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(448,90): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(449,57): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(450,13): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(453,15): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(453,37): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(454,15): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(454,70): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(456,23): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(456,46): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(461,17): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(462,24): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(463,21): error TS18046: 'position' is of type 'unknown'.
+src/views.ts(468,25): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/views.ts(468,28): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/views.ts(469,40): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(470,55): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(472,15): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(473,20): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(476,17): error TS18046: 'region' is of type 'unknown'.
+src/views.ts(489,82): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(489,88): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(490,14): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(491,13): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(491,50): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(493,13): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(493,73): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(494,18): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(494,80): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(496,37): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(497,82): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(499,23): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(501,15): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(502,22): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(505,65): error TS18046: 'offer' is of type 'unknown'.
+src/views.ts(536,45): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(538,13): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(540,41): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(543,57): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(544,15): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(552,19): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(552,40): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(552,65): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(556,19): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(556,40): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(556,65): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(557,29): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(559,55): error TS18046: 'species' is of type 'unknown'.
+src/views.ts(618,18): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/views.ts(619,15): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/views.ts(620,18): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/views.ts(620,21): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/views.ts(625,32): error TS18046: 'item' is of type 'unknown'.
+src/views.ts(625,44): error TS18046: 'item' is of type 'unknown'.
+src/views.ts(625,63): error TS18046: 'item' is of type 'unknown'.
+src/views.ts(644,55): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(645,13): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(646,70): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(649,17): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(649,45): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(652,18): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(653,18): error TS18046: 'def' is of type 'unknown'.
+src/views.ts(664,43): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/views.ts(669,18): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/views.ts(669,21): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/views.ts(679,35): error TS18046: 'tank' is of type 'unknown'.
+src/views.ts(683,15): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(683,45): error TS18046: 'fish' is of type 'unknown'.
+src/views.ts(683,67): error TS18046: 'tank' is of type 'unknown'.
+src/views.ts(688,15): error TS18046: 'tank' is of type 'unknown'.
+src/views.ts(688,32): error TS18046: 'tank' is of type 'unknown'.
+src/views.ts(688,51): error TS18046: 'tank' is of type 'unknown'.
+src/views.ts(705,68): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(705,74): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(706,13): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(707,20): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(708,21): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(709,21): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(710,20): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(711,63): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(712,29): error TS18046: 'type' is of type 'unknown'.
+src/views.ts(723,64): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(723,76): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(723,100): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(723,106): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(798,83): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(798,89): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(799,96): error TS18046: 'report' is of type 'unknown'.
+src/views.ts(801,40): error TS18046: 'report' is of type 'unknown'.
+src/views.ts(840,21): error TS2339: Property 'hidden' does not exist on type '{}'.
+src/views.ts(840,76): error TS2339: Property 'id' does not exist on type '{}'.
+src/views.ts(841,16): error TS2339: Property 'isSpecial' does not exist on type '{}'.
+src/views.ts(841,59): error TS2339: Property 'id' does not exist on type '{}'.
+src/views.ts(852,78): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(852,84): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(853,13): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(853,56): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(857,17): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(857,34): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(857,92): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(858,67): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(859,19): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(859,38): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(859,63): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(860,23): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(860,48): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(860,74): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(861,22): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(861,48): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(861,81): error TS18046: 'rod' is of type 'unknown'.
+src/views.ts(865,80): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(865,86): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(869,17): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(869,35): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(869,96): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(870,67): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(871,19): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(871,43): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(871,66): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(872,24): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(872,49): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(872,76): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(872,102): error TS18046: 'line' is of type 'unknown'.
+src/views.ts(876,80): error TS18046: 'a' is of type 'unknown'.
+src/views.ts(876,86): error TS18046: 'b' is of type 'unknown'.
+src/views.ts(877,23): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(877,85): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(881,17): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(881,35): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(882,67): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(883,19): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(883,40): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(883,63): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(884,17): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(884,45): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(885,47): error TS18046: 'bait' is of type 'unknown'.
+src/views.ts(896,76): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-r1-d34a05c3ae074988a3b2ed3cd2a36293\packages\game-application
+npm error workspace @idle-fishing/game-application@0.0.0-contract
+npm error location C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-r1-d34a05c3ae074988a3b2ed3cd2a36293\packages\game-application
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc -p tsconfig.json
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+build:contracts -> 0
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+build:config -> 0
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+build -> 0
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+build:application -> 0

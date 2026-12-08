@@ -1,0 +1,12 @@
+{
+  "schema": "fe003-r3-01-red-baseline-v1",
+  "executedAtUtc": "2026-12-08T02:27:29.709Z",
+  "baselineHeadSha": "b02cf486a28610a5b84b0dc4c2e57604e465a6e5",
+  "artifactProvenanceRecordExistsBeforeFix": false,
+  "rewrittenEmbeddedRuntimeFiles": 1,
+  "auditExitCodeOnTamperedCopy": 0,
+  "auditOverallStatusOnTamperedCopy": "PASS",
+  "auditStdout": "[FE-002-R1 Build Audit] web-mobile: status=PASS files=25 bytes=2646629 digest=79ebf5a8f8f777e5b86d6b5c58cc90c5e763e61c68922d35b08a14fb8a2235a2 launch=db://assets/scenes/MainGame.scene\n[FE-002-R1 Build Audit] OVERALL: PASS\n",
+  "auditStderr": "",
+  "redConfirmed": true
+}

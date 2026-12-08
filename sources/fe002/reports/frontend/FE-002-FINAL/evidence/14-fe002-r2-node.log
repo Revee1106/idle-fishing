@@ -1,0 +1,37 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-review-fe002-r5\apps\game-client\build\fe002-runtime-provenance.json
+✔ NEW-03-01: Bounded O(1) retry retention across 200 / 1200 / 3000 same-gen commands & GC of dropped handles (3183.0813ms)
+✔ NEW-03-02: Caller-held historical handle in same generation delegates to BE-008 STALE_COMMAND; cross-gen revokes in O(1) (16.8126ms)
+✔ NEW-03-03: SAVE_UNCERTAIN record remains retained across recoverStandard, replays cleanly, and prunes afterward (27.6947ms)
+✖ NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbidden markers (0.8455ms)
+✔ NEW-06-02: Archived 1d7e7e8 candidate negative audit still fails isolation checks (469.4412ms)
+✔ NEW-06-03: Pre-build staging failure cleans up .build-staging/<target> and clears stale output (221.5291ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4213.0654
+
+✖ failing tests:
+
+test at tests\frontend\fe-002-r2\fe002-r2-tests.mjs:161:1
+✖ NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbidden markers (0.8455ms)
+  AssertionError [ERR_ASSERTION]: Precondition missing for NEW-06-01: run build-cocos.mjs web-mobile first (E:\idle-fishing-review-fe002-r5\apps\game-client\build\web-mobile)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-fe002-r5/tests/frontend/fe-002-r2/fe002-r2-tests.mjs:163:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

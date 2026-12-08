@@ -1,0 +1,61 @@
+✔ TA-14 release initialization rejects an experimental resolver before invoking storage (88.5554ms)
+✖ TA-15 command reward overflow never publishes, commits or consumes a command sequence (59.4693ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1251.6201
+
+✖ failing tests:
+
+test at tests\backend\be-008\takeover-regressions.test.ts:278:1
+✖ TA-15 command reward overflow never publishes, commits or consumes a command sequence (59.4693ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be reference-equal to "expected":
+  + actual - expected
+  ... Skipped lines
+
+    {
+      epoch: 'id.2',
+  +   revision: '2',
+  -   revision: '1',
+      state: {
+        achievements: [],
+        ads: {
+          lastTerminalSeq: '0',
+          nextOfflineExtensionMs: 0,
+  ...
+        gold: '100',
+  +     lastClientCommandSeq: '1',
+  +     lastCommandReceipt: {
+  +       reply: {
+  +         error: {
+  +           code: 'NUMERIC_LIMIT',
+  +           detail: 'level-up transaction limit exceeded',
+  +           retryable: false
+  +         },
+  +         ok: false
+  +       },
+  +       requestHash: '178aca2a8ba5909806c112c1bba90e2d7d58c79dc07ae9688916ab29bfd44e68',
+  +       seq: '1'
+  +     },
+  -     lastClientCommandSeq: '0',
+        ledger: [],
+        level: '1',
+        nextObjectSeq: '1',
+        ownedLines: [
+          'line.basic'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:296:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { epoch: 'id.2', revision: '2', state: { cursorMs: 1700000000000, environment: [Object], rng: [Object], version: [Object], rootSeed: 89, playerId: 'id.1', saveEpoch: 'id.2', stateRevision: '0', level: '1', xpInLevel: '0', totalXp: '0', unspentPoints: '0', totalPointsGranted: '0', allocated: [Object], paidResets: '0', freeResetsUsed: 0, gold: '100', ownedRods: [Array], ownedLines: [Array], ownedReusableBaits: [], baitStock: {}, unlockedRegions: [Array], discoveredPositions: [], discoveries: [], discoveryLog: {}, achievements: [], cosmetics: [], claims: [], pity: {}, fishing: [Object], fish: {}, archives: {}, records: {}, recordHistory: [], warehouseTierId: 'warehouse.0', slotTierId: 'slot.0', tanks: {}, stats: [Object], ledger: [], recentSettlements: [], reports: {}, ads: [Object], clock: [Object], nextObjectSeq: '1', lastClientCommandSeq: '1', lastCommandReceipt: [Object] } },
+    expected: { epoch: 'id.2', revision: '1', state: { cursorMs: 1700000000000, environment: [Object], rng: [Object], version: [Object], rootSeed: 89, playerId: 'id.1', saveEpoch: 'id.2', stateRevision: '0', level: '1', xpInLevel: '0', totalXp: '0', unspentPoints: '0', totalPointsGranted: '0', allocated: [Object], paidResets: '0', freeResetsUsed: 0, gold: '100', ownedRods: [Array], ownedLines: [Array], ownedReusableBaits: [], baitStock: {}, unlockedRegions: [Array], discoveredPositions: [], discoveries: [], discoveryLog: {}, achievements: [], cosmetics: [], claims: [], pity: {}, fishing: [Object], fish: {}, archives: {}, records: {}, recordHistory: [], warehouseTierId: 'warehouse.0', slotTierId: 'slot.0', tanks: {}, stats: [Object], ledger: [], recentSettlements: [], reports: {}, ads: [Object], clock: [Object], nextObjectSeq: '1', lastClientCommandSeq: '0' } },
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1

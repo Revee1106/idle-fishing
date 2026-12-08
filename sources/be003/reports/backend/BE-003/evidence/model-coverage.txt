@@ -1,0 +1,52 @@
+> node --experimental-test-coverage --test-coverage-include=packages/game-core/src/models/*.ts --test tests/backend/be-003/**/*.test.ts
+✔ M02-01 enabled visible position and exact geometry pass through a real RELEASE snapshot (139.4049ms)
+✔ M02-02 line reserve and M02-03 ordered rod limits ignore allocated attributes (3.3884ms)
+✔ M02-04 permanent tackle, automatically owned free bait, and consumable unlocks are distinct (2.4323ms)
+✔ missing references, disabled and wrong-region positions, and all determinable failures stay ordered (2.8808ms)
+✔ admission exposes geometry overflow and invalid inputs as typed faults (2.366ms)
+✔ structural bait precedence and grade overrides retain explicitly present zero (0.9729ms)
+✔ structural analysis preserves unknown under NOT/ALL/ANY and admits potential temporary fish without any physical test (191.1261ms)
+✔ M01-01 the RELEASE initial stats, allocated values and selected rod add exactly (134.8364ms)
+✔ M01-02 ratio anchors and monotonicity use the existing formal function (1.8232ms)
+✔ stats handle zero, one stat, and Nat beyond MAX_SAFE_INTEGER; faults preserve inputs (2.8343ms)
+✔ A+B conditions read actual ownership, persistent unlocks, and large Nat stats (4.0425ms)
+✔ species counts use successful distinct species and record reads the exact maximum scope (75.5805ms)
+✔ missing context, invalid references and unsupported predicates cannot hide under NOT or short circuit (86.5373ms)
+✔ M03-01 locked cast uses 3m, AGI 100, and verified RELEASE config for 1040000000 micro-work (142.2826ms)
+✔ cast and prepare respect work bounds, positive subunit round-up and version components (5.2031ms)
+✔ non-finite cast intermediates and unsafe action quantization fail before any plausible return (3.3542ms)
+✔ M03-02 triangular inverse CDF uses nano-work and the fixed branch boundary (68.4564ms)
+✔ triangle handles both endpoint modes and the constant distribution, with typed invalid input (5.4637ms)
+✔ M03-03 and M03-04 normal and accelerated wait rates integrate to exact threshold times (80.2828ms)
+✔ M03-05 empty and zero activity preserve completed work, with no simulated FSM (76.5459ms)
+✔ wait rate uses locked perception, rod and line signal; weights, agility and luck are irrelevant (1.2764ms)
+✔ wait rate fails invalid activity, speed and unrepresentable positive work rate (4.6527ms)
+✔ prepare selects locked failure or outcome data and rejects incompatible and missing data (60.5536ms)
+✔ each configured ordinary prepare outcome and failure uses its own value and work bounds (1.0375ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1468.8076
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------------------------
+ℹ file              | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------------------------
+ℹ packages          |        |          |         |
+ℹ  game-core        |        |          |         |
+ℹ   src             |        |          |         |
+ℹ    models         |        |          |         |
+ℹ     admission.ts  |  96.19 |    89.47 |  100.00 | 33-34 82-83
+ℹ     conditions.ts |  91.30 |    81.32 |  100.00 | 162 164 166 168 170 179-180 186-187 192-194 196-198 200-202
+ℹ     index.ts      | 100.00 |   100.00 |  100.00 |
+ℹ     invariants.ts | 100.00 |    87.50 |  100.00 |
+ℹ     stats.ts      | 100.00 |    75.00 |  100.00 |
+ℹ     time.ts       |  97.94 |    89.13 |  100.00 | 26-27
+ℹ --------------------------------------------------------------------------------------------------------------
+ℹ all files         |  95.05 |    85.95 |  100.00 |
+ℹ --------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
+Exit code: 0

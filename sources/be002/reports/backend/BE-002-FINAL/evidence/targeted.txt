@@ -1,0 +1,16 @@
+> node --test tests/backend/be-002/portable-acceptance.test.ts
+✔ fixed fixtures reproduce the real RELEASE packs, manual oracle, and original 24h load (151.1721ms)
+✔ both portable environment cases and the frozen suites pass from raw JSON (94.5532ms)
+✔ malformed reports, duplicate or reordered IDs, and wrong config identity fail (120.4958ms)
+✔ mutating all trajectories identically still fails the manual timeline (26.6603ms)
+✔ malformed slice, mixed runtime labels, and missing target goldens fail (118.4599ms)
+✔ a self-consistent non-linear selection difference still requires review (62.8995ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1257.7511
+Exit code: 0

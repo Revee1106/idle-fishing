@@ -1,0 +1,10 @@
+﻿# copy log 2026-12-02T06:27:58.0097616+08:00
+COPY E:\idle-fishing-temp\be002-b-design\oracle.py -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\03-oracle\oracle.py sha256=A66E2D51A259C0DD3439B5648724726A87FFA204F58CCC9672F75D95CCED8D8E match=True
+COPY E:\idle-fishing-temp\be002-b-design\oracle-out.txt -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\03-oracle\oracle-out.txt sha256=B5D604BB1DE1448A1D8AEF0B5B41C7ED9BCE9C709B3ACCA02983AEF3316AC253 match=True
+COPY E:\idle-fishing-temp\be002-b-design\oracle-points.json -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\03-oracle\oracle-points.json sha256=B8B12A94F901C9F3627DE25454631FB53547B70701196FA267E7A44E61FABAA6 match=True
+COPY E:\idle-fishing-temp\be002-b-design\probe-current.ts -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\04-probe\probe-current.ts sha256=A4593B787B60A40372B6FEF7F3F1CDC7865653A7483EE8706C64BA0E71DCC64E match=True
+COPY E:\idle-fishing-temp\be002-b-design\probe-out.json -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\04-probe\probe-out.json sha256=6145CF34EEA33C0A0F57AD10BACB2C41FC73C67351ADE0D1049018C5C22FB757 match=True
+COPY E:\idle-fishing-temp\be002-b-design\probe-err.txt -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\04-probe\probe-err.txt sha256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855 match=True
+COPY E:\idle-fishing-temp\be002-b-design\shadow\semantics.ts -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\05-shadow\semantics.ts sha256=59D9E53FC65A3490F9F3CEBFF1D9554035041802A5EB43672C625508999C76A4 match=True
+COPY E:\idle-fishing-temp\be002-b-design\shadow\util.ts -> E:\idle-fishing-backend\reports\design\BE-002-B\EVIDENCE\05-shadow\util.ts sha256=54BF5AA8ADC93A1D767B09AB062AB0251E8783E32C4DF09A1BE35372804CC698 match=True
+exit=0

@@ -1,0 +1,117 @@
+P1A offset=-1 {"createdAt":1700000000000,"expiresAt":1700000060000,"receiptAt":1700000059999,"actualStatus":"REWARDED","actualCompletedAt":1700000000999}
+✖ P1A synthetic recovery during openOffline write: expiresAt-1 (731.4729ms)
+P1A offset=0 {"createdAt":1700000000000,"expiresAt":1700000060000,"receiptAt":1700000060000,"actualStatus":"REWARDED","actualCompletedAt":1700000001000}
+✖ P1A synthetic recovery during openOffline write: expiresAt+0 (769.2537ms)
+P1A offset=1 {"createdAt":1700000000000,"expiresAt":1700000060000,"receiptAt":1700000060001,"actualStatus":"REWARDED","actualCompletedAt":1700000001001}
+✖ P1A synthetic recovery during openOffline write: expiresAt+1 (516.6382ms)
+P1B {"expiresAt":1700000060000,"receiptAt":1700000060001,"status":"REWARDED","completedAt":1700000001001}
+✖ P1B synthetic recovery during final report write (after advanceOffline): expiresAt+1 (534.271ms)
+P1C {"expiresAt":1700000060000,"receiptAt":1700000060001,"status":"REWARDED","completedAt":1700000011001}
+✖ P1C real HIDE -> frozen onShow -> recoverSave: adoptLoaded resetAnchors poisons adAnchors for expiresAt+1 (565.254ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4625.114
+
+✖ failing tests:
+
+test at .r4-probes\probe-synthetic-recovery-window.test.mjs:27:3
+✖ P1A synthetic recovery during openOffline write: expiresAt-1 (731.4729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000000999
+  - 1700000059999
+            ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-synthetic-recovery-window.test.mjs:95:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000999,
+    expected: 1700000059999,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .r4-probes\probe-synthetic-recovery-window.test.mjs:27:3
+✖ P1A synthetic recovery during openOffline write: expiresAt+0 (769.2537ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1700000001000
+  - 1700000060000
+            ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-synthetic-recovery-window.test.mjs:95:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1700000001000,
+    expected: 1700000060000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .r4-probes\probe-synthetic-recovery-window.test.mjs:27:3
+✖ P1A synthetic recovery during openOffline write: expiresAt+1 (516.6382ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-synthetic-recovery-window.test.mjs:91:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .r4-probes\probe-synthetic-recovery-window.test.mjs:100:1
+✖ P1B synthetic recovery during final report write (after advanceOffline): expiresAt+1 (534.271ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-synthetic-recovery-window.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .r4-probes\probe-synthetic-recovery-window.test.mjs:160:1
+✖ P1C real HIDE -> frozen onShow -> recoverSave: adoptLoaded resetAnchors poisons adAnchors for expiresAt+1 (565.254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REWARDED'
+  - 'FAILED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-synthetic-recovery-window.test.mjs:224:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REWARDED',
+    expected: 'FAILED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

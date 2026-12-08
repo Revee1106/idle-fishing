@@ -1,0 +1,19 @@
+﻿[review-probe] obs05 -> E:\idle-fishing-frontend\reports\frontend\FE-003-R3\evidence\green\obs05-lifecycle.json
+  PASS s1_destroy_while_waiting_for_lock_is_cancelled
+  PASS s1_zero_writes_and_identical_disk
+  PASS s1_zero_late_notifications
+  PASS s2_destroy_before_first_mutation_cancels_with_zero_writes
+  PASS s2_zero_late_notifications_and_destroyed_projection
+  PASS s2_new_instance_takes_over_after_cancel
+  PASS s3_destroy_after_first_mutation_completes_safely
+  PASS s3_zero_late_notifications_and_clean_tx_state
+  PASS s3_takeover_reads_ready_state
+  PASS s4_uncertain_command_exposes_retry_handle
+  PASS s4_post_destroy_every_entry_point_rejected_without_writes
+  PASS s4_zero_notifications_after_destroy
+  PASS s4_cross_instance_old_handle_rejected_without_backend_write
+  PASS s4_no_pending_retry_on_new_instance
+  PASS s4_uncertain_command_recovers_with_exactly_one_deduction
+  PASS s4_later_normal_buy_applies_exactly_once_and_persists
+  PASS s5_delete_and_new_game_create_new_generation
+  PASS s5_old_handle_rejected_after_new_generation

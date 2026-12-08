@@ -1,0 +1,266 @@
+[
+  {
+    "name": "A-drift-B-local-refusal-and-UI-updates",
+    "status": "PASS",
+    "detail": {
+      "afterB": {
+        "run": "ERROR",
+        "storage": "FROZEN",
+        "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+        "previewToken": "reveal-B",
+        "previewMarker": "2222222222222222222222222222222222222222222222222222222222222222",
+        "previewSlots": "4444444444444444444444444444444444444444444444444444444444444444",
+        "canConfirm": true,
+        "canStandard": false,
+        "reconfirm": {
+          "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+          "previewKey": "[\"CONFIRMABLE\",\"dev.review.p103.1796542779645\",\"1\",\"dev.epoch.prebuilt\",\"2222222222222222222222222222222222222222222222222222222222222222\",\"1\",\"4444444444444444444444444444444444444444444444444444444444444444\",\"reveal-B\",\"dev.review.p103.1796542779645\",\"1\",\"dev.epoch.prebuilt\",\"2222222222222222222222222222222222222222222222222222222222222222\",\"1\",\"4444444444444444444444444444444444444444444444444444444444444444\"]"
+        },
+        "lastRecovery": {
+          "mode": "CONFIRM_CORRUPT_MARKER",
+          "outcome": "FAILED",
+          "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+          "requiresReconfirmation": true
+        },
+        "recoverCalls": 1,
+        "dialogVisible": false,
+        "dialogText": {
+          "visible": false,
+          "title": "损坏事务标记受控恢复确认",
+          "body": "存储域：dev.review.p103.1796542779645\n备份身份：世代 1 / dev.epoch.prebuilt\n已核验物理版本：rev=1\n损坏标记摘要：1111111111111111...\n槽位快照摘要：3333333333333333...\n\n警告：检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+          "confirmVisible": false
+        }
+      },
+      "confirmBtnEnabled": true,
+      "stdEnabled": false,
+      "recoverCalls": 1
+    },
+    "steps": [
+      {
+        "name": "BtnSaveConfirmCorrupt",
+        "x": 287,
+        "y": 351,
+        "enabled": true,
+        "text": "确认损坏标记受控恢复"
+      },
+      {
+        "name": "BtnDialogConfirm",
+        "x": 270,
+        "y": 537,
+        "enabled": true,
+        "text": "确认放弃损坏标记并恢复"
+      }
+    ]
+  },
+  {
+    "name": "B-dialog-shows-B-summary-then-drift-C-on-recover",
+    "status": "PASS",
+    "detail": {
+      "dialogBSummaryHasB": true,
+      "afterC": {
+        "run": "ERROR",
+        "storage": "FROZEN",
+        "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+        "previewToken": "reveal-C",
+        "previewMarker": "5555555555555555555555555555555555555555555555555555555555555555",
+        "previewSlots": "6666666666666666666666666666666666666666666666666666666666666666",
+        "canConfirm": true,
+        "canStandard": false,
+        "reconfirm": {
+          "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+          "previewKey": "[\"CONFIRMABLE\",\"dev.review.p103.1796542779645\",\"1\",\"dev.epoch.prebuilt\",\"5555555555555555555555555555555555555555555555555555555555555555\",\"1\",\"6666666666666666666666666666666666666666666666666666666666666666\",\"reveal-C\",\"dev.review.p103.1796542779645\",\"1\",\"dev.epoch.prebuilt\",\"5555555555555555555555555555555555555555555555555555555555555555\",\"1\",\"6666666666666666666666666666666666666666666666666666666666666666\"]"
+        },
+        "lastRecovery": {
+          "mode": "CONFIRM_CORRUPT_MARKER",
+          "outcome": "FAILED",
+          "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+          "requiresReconfirmation": true
+        },
+        "recoverCalls": 2,
+        "dialogVisible": false,
+        "dialogText": {
+          "visible": false,
+          "title": "状态漂移：请重新核验损坏标记确认",
+          "body": "⚠ 检测到并发恢复状态已变化，旧确认已失效，请核对最新预览信息：\n\n存储域：dev.review.p103.1796542779645\n备份身份：世代 1 / dev.epoch.prebuilt\n已核验物理版本：rev=1\n损坏标记摘要：2222222222222222...\n槽位快照摘要：4444444444444444...\n\n警告：检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+          "confirmVisible": false
+        }
+      },
+      "modes": [
+        "CONFIRM_CORRUPT_MARKER",
+        "CONFIRM_CORRUPT_MARKER"
+      ]
+    },
+    "steps": [
+      {
+        "name": "BtnSaveConfirmCorrupt",
+        "x": 287,
+        "y": 351,
+        "enabled": true,
+        "text": "确认损坏标记受控恢复"
+      },
+      {
+        "name": "BtnDialogConfirm",
+        "x": 270,
+        "y": 537,
+        "enabled": true,
+        "text": "确认放弃损坏标记并恢复"
+      }
+    ]
+  },
+  {
+    "name": "old-A-and-STANDARD-attacks-blocked-without-recover-calls",
+    "status": "PASS",
+    "detail": {
+      "before": 2,
+      "after": 2,
+      "oldA": {
+        "outcome": "FAILED",
+        "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+        "corruptMarkerPreview": {
+          "canConfirmRecovery": true,
+          "domain": "dev.review.p103.1796542779645",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.epoch.prebuilt"
+          },
+          "corruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "verifiedRevision": "1",
+          "slotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+          "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+          "confirmation": {
+            "token": "reveal-C",
+            "binding": {
+              "domain": "dev.review.p103.1796542779645",
+              "identity": {
+                "generation": "1",
+                "epoch": "dev.epoch.prebuilt"
+              },
+              "expectedCorruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "expectedValidRevision": "1",
+              "expectedSlotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666"
+            }
+          }
+        }
+      },
+      "std": {
+        "outcome": "FAILED",
+        "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+        "corruptMarkerPreview": {
+          "canConfirmRecovery": true,
+          "domain": "dev.review.p103.1796542779645",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.epoch.prebuilt"
+          },
+          "corruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "verifiedRevision": "1",
+          "slotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+          "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+          "confirmation": {
+            "token": "reveal-C",
+            "binding": {
+              "domain": "dev.review.p103.1796542779645",
+              "identity": {
+                "generation": "1",
+                "epoch": "dev.epoch.prebuilt"
+              },
+              "expectedCorruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "expectedValidRevision": "1",
+              "expectedSlotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666"
+            }
+          }
+        }
+      },
+      "modes": [
+        "CONFIRM_CORRUPT_MARKER",
+        "CONFIRM_CORRUPT_MARKER"
+      ]
+    },
+    "steps": []
+  },
+  {
+    "name": "manual-C-confirm-recovers-to-running",
+    "status": "PASS",
+    "detail": {
+      "done": {
+        "run": "RUNNING",
+        "storage": "READY",
+        "reason": null,
+        "previewToken": null,
+        "previewMarker": null,
+        "previewSlots": null,
+        "canConfirm": false,
+        "canStandard": false,
+        "reconfirm": null,
+        "lastRecovery": {
+          "mode": "CONFIRM_CORRUPT_MARKER",
+          "outcome": "RECOVERED_VALID",
+          "requiresReconfirmation": false
+        },
+        "recoverCalls": 3,
+        "dialogVisible": false,
+        "dialogText": {
+          "visible": false,
+          "title": "状态漂移：请重新核验损坏标记确认",
+          "body": "⚠ 检测到并发恢复状态已变化，旧确认已失效，请核对最新预览信息：\n\n存储域：dev.review.p103.1796542779645\n备份身份：世代 1 / dev.epoch.prebuilt\n已核验物理版本：rev=1\n损坏标记摘要：5555555555555555...\n槽位快照摘要：6666666666666666...\n\n警告：检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+          "confirmVisible": false
+        }
+      },
+      "modes": [
+        "CONFIRM_CORRUPT_MARKER",
+        "CONFIRM_CORRUPT_MARKER",
+        "CONFIRM_CORRUPT_MARKER"
+      ]
+    },
+    "steps": [
+      {
+        "name": "BtnSaveConfirmCorrupt",
+        "x": 287,
+        "y": 351,
+        "enabled": true,
+        "text": "确认损坏标记受控恢复"
+      },
+      {
+        "name": "BtnDialogConfirm",
+        "x": 270,
+        "y": 537,
+        "enabled": true,
+        "text": "确认放弃损坏标记并恢复"
+      }
+    ]
+  },
+  {
+    "name": "non-corrupt-standard-recovery-still-works",
+    "status": "PASS",
+    "detail": {
+      "s1": {
+        "storage": "FROZEN",
+        "canStd": true,
+        "canConfirm": false
+      },
+      "done": {
+        "run": "RUNNING",
+        "storage": "READY"
+      },
+      "modes": [
+        "STANDARD"
+      ]
+    },
+    "steps": [
+      {
+        "name": "NavBtn_reports",
+        "x": 346,
+        "y": 747,
+        "enabled": true,
+        "text": "存档/报告"
+      },
+      {
+        "name": "BtnSaveRecoverStd",
+        "x": 103,
+        "y": 351,
+        "enabled": true,
+        "text": "执行标准恢复"
+      }
+    ]
+  }
+]

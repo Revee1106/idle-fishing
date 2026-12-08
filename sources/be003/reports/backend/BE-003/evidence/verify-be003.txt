@@ -1,0 +1,83 @@
+> npm run verify:be003
+
+> idle-fishing@0.1.0 verify:be003
+> npm run build:contracts && npm run build:cocos && npm run typecheck && npm run test:be003 && npm run typecheck:be003:consumers && node tests/backend/be-003/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 6 .mjs + 6 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 typecheck
+> tsc -p tsconfig.test.json
+
+
+> idle-fishing@0.1.0 test:be003
+> node --test "tests/backend/be-003/**/*.test.ts"
+
+✔ M02-01 enabled visible position and exact geometry pass through a real RELEASE snapshot (171.0104ms)
+✔ M02-02 line reserve and M02-03 ordered rod limits ignore allocated attributes (11.0517ms)
+✔ M02-04 permanent tackle, automatically owned free bait, and consumable unlocks are distinct (7.6215ms)
+✔ missing references, disabled and wrong-region positions, and all determinable failures stay ordered (4.807ms)
+✔ admission exposes geometry overflow and invalid inputs as typed faults (4.771ms)
+✔ structural bait precedence and grade overrides retain explicitly present zero (5.7406ms)
+✔ structural analysis preserves unknown under NOT/ALL/ANY and admits potential temporary fish without any physical test (85.5035ms)
+✔ M01-01 the RELEASE initial stats, allocated values and selected rod add exactly (145.6527ms)
+✔ M01-02 ratio anchors and monotonicity use the existing formal function (0.6648ms)
+✔ stats handle zero, one stat, and Nat beyond MAX_SAFE_INTEGER; faults preserve inputs (2.5394ms)
+✔ A+B conditions read actual ownership, persistent unlocks, and large Nat stats (3.3256ms)
+✔ species counts use successful distinct species and record reads the exact maximum scope (43.9318ms)
+✔ missing context, invalid references and unsupported predicates cannot hide under NOT or short circuit (41.6883ms)
+✔ M03-01 locked cast uses 3m, AGI 100, and verified RELEASE config for 1040000000 micro-work (173.2338ms)
+✔ cast and prepare respect work bounds, positive subunit round-up and version components (3.7378ms)
+✔ non-finite cast intermediates and unsafe action quantization fail before any plausible return (3.2807ms)
+✔ M03-02 triangular inverse CDF uses nano-work and the fixed branch boundary (27.7273ms)
+✔ triangle handles both endpoint modes and the constant distribution, with typed invalid input (4.353ms)
+✔ M03-03 and M03-04 normal and accelerated wait rates integrate to exact threshold times (27.4589ms)
+✔ M03-05 empty and zero activity preserve completed work, with no simulated FSM (24.6166ms)
+✔ wait rate uses locked perception, rod and line signal; weights, agility and luck are irrelevant (1.8106ms)
+✔ wait rate fails invalid activity, speed and unrepresentable positive work rate (2.4062ms)
+✔ prepare selects locked failure or outcome data and rejects incompatible and missing data (25.532ms)
+✔ each configured ordinary prepare outcome and failure uses its own value and work bounds (1.6906ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1202.6266
+
+> idle-fishing@0.1.0 typecheck:be003:consumers
+> tsc -p tests/backend/be-003/tsconfig.node-consumer.json && tsc -p tests/backend/be-003/tsconfig.cocos-consumer.json
+
+Node package: BE-003 models OK
+Cocos ESM loaded by Node: BE-003 models OK
+Exit code: 0

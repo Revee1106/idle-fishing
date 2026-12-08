@@ -1,0 +1,37 @@
+✔ R5-LEDGER-POS C=3 B=0 N=0 (54.9316ms)
+✔ R5-LEDGER-POS C=3 B=0 N=1 (15.98ms)
+✔ R5-LEDGER-POS C=3 B=0 N=3 (14.362ms)
+✔ R5-LEDGER-POS C=3 B=1 N=2 (14.3759ms)
+✔ R5-LEDGER-POS C=3 B=2 N=0 (13.2563ms)
+✔ R5-LEDGER-POS C=3 B=3 N=0 (14.147ms)
+✔ R5-LEDGER-POS C=3 B=2 N=1 (11.5582ms)
+✔ R5-LEDGER-POS C=3 B=2 N=3 (11.5638ms)
+✔ R5-LEDGER-POS C=1 B=0 N=2 (11.4031ms)
+✔ R5-LEDGER-POS C=1 B=1 N=1 (13.4771ms)
+✔ R5-LEDGER-POS C=1 B=2 N=2 (15.8395ms)
+✔ R5-LEDGER-POS C=2 B=2 N=2 (11.2068ms)
+✔ R5-LEDGER-POS C=2 B=2 N=1 (11.3839ms)
+✔ R5-LEDGER-POS C=10 B=3 N=2 (12.4514ms)
+✔ R5-LEDGER-NEG: dropping a legal old prefix with spare capacity is rejected (17.0142ms)
+✔ R5-LEDGER-NEG: dropping an old prefix while appending with spare capacity is rejected (22.9517ms)
+✔ R5-LEDGER-NEG: omitting a new entry that fits is rejected (23.37ms)
+✔ R5-LEDGER-NEG: keeping a non-suffix of the new append sequence is rejected (20.5176ms)
+✔ R5-LEDGER-NEG: over-trimming at a small capacity is rejected (19.7738ms)
+✔ R5-LEDGER-NEG: retaining an old entry beyond the post-transaction window is rejected (12.3992ms)
+✔ R5-LEDGER-NEG: an unverifiable sequence span is never explained as trimming (11.7319ms)
+✔ R5-LEDGER-POS: a zero-reward checkpoint keeps the same ledger (11.1938ms)
+✔ R5-LEDGER-FILE: the exact window commits at capacities 1, 2 and 3 (262.9731ms)
+✔ R5-LEDGER-FILE: a zero-delta over-retention commits nowhere (70.6958ms)
+✔ R5-LEDGER-FILE: a zero-reward checkpoint commits and reloads (94.7347ms)
+✔ R5-LEDGER-FILE: an indeterminate span fails the commit without touching files (51.6572ms)
+✔ R5-LEDGER-FILE: pending recovery adopts the same retention invariant (107.1511ms)
+✔ R5-LEDGER-APP: a tank allocation and a gold debit in one transaction commit together (99.2854ms)
+✔ R5-LEDGER-APP: a capacity increase keeps the old entry and admits the new batch (413.6454ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2179.781

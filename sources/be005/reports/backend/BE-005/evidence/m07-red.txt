@@ -1,0 +1,329 @@
+TAP version 13
+# Subtest: M07-01 RELEASE XP uses the reference override; color adds 20 separately
+not ok 1 - M07-01 RELEASE XP uses the reference override; color adds 20 separately
+  ---
+  duration_ms: 25.4493
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:28:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpNormal is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:32:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.start (node:internal/test_runner/test:1257:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: M07-01 XP clamps each bound and uses minimum 1 with zero configured base
+not ok 2 - M07-01 XP clamps each bound and uses minimum 1 with zero configured base
+  ---
+  duration_ms: 29.8311
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpNormal is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:47:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: M07-01 large XP is precise and invalid or overflowing inputs throw typed faults
+not ok 3 - M07-01 large XP is precise and invalid or overflowing inputs throw typed faults
+  ---
+  duration_ms: 6.1185
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:53:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpNormal is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:56:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-02 failure XP uses the actual first terminal node, independent of elapsed time and overrun
+not ok 4 - M07-02 failure XP uses the actual first terminal node, independent of elapsed time and overrun
+  ---
+  duration_ms: 5.7759
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:69:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:76:29)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-02 failure XP is floored, supports large base experience and respects the exact cap
+not ok 5 - M07-02 failure XP is floored, supports large base experience and respects the exact cap
+  ---
+  duration_ms: 5.3527
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:83:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:89:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-02 zero-progress and all non-fish outcomes return no fish reward
+not ok 6 - M07-02 zero-progress and all non-fish outcomes return no fish reward
+  ---
+  duration_ms: 6.2296
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:99:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:102:27)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-02 missing terminal facts, mismatched failure and impossible progress are rejected
+not ok 7 - M07-02 missing terminal facts, mismatched failure and impossible progress are rejected
+  ---
+  duration_ms: 7.9692
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+    +   name: 'TypeError'
+    -   code: 'INVALID_ARGUMENT',
+    -   name: 'CoreFault'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'CoreFault'
+    code: 'INVALID_ARGUMENT'
+  actual:
+  error: 'models.xpSettlement is not a function'
+  name: 'TypeError'
+  stack: |-
+    file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:127:32
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:127:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:127:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-03 ordinary record XP follows the carried baseline through consecutive record updates
+not ok 8 - M07-03 ordinary record XP follows the carried baseline through consecutive record updates
+  ---
+  duration_ms: 5.2791
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:133:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:138:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-03 record flags, ties and missing or mismatched history do not produce incorrect rewards
+not ok 9 - M07-03 record flags, ties and missing or mismatched history do not produce incorrect rewards
+  ---
+  duration_ms: 5.8313
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:152:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:157:27)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-04 first rewards use stable keys, deduplicate against claims and ignore normal color
+not ok 10 - M07-04 first rewards use stable keys, deduplicate against claims and ignore normal color
+  ---
+  duration_ms: 5.139
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:170:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:173:25)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-04 RECORD fills configured milestones in ascending order and respects persisted histories
+not ok 11 - M07-04 RECORD fills configured milestones in ascending order and respects persisted histories
+  ---
+  duration_ms: 5.2412
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:187:1'
+  failureType: 'testCodeFailure'
+  error: 'models.xpSettlement is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:190:25)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-05 growth retains overflow XP, awards exact points and leaves allocated stats alone
+not ok 12 - M07-05 growth retains overflow XP, awards exact points and leaves allocated stats alone
+  ---
+  duration_ms: 5.6615
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:208:1'
+  failureType: 'testCodeFailure'
+  error: 'models.grantXp is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:214:27)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-05 exact transaction limit passes, additional level is atomic, and zero grant normalizes
+not ok 13 - M07-05 exact transaction limit passes, additional level is atomic, and zero grant normalizes
+  ---
+  duration_ms: 4.8473
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:221:1'
+  failureType: 'testCodeFailure'
+  error: 'models.grantXp is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:228:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+# Subtest: M07-05 invalid Nat or level and nonfinite continuous work fail without artificial player caps
+not ok 14 - M07-05 invalid Nat or level and nonfinite continuous work fail without artificial player caps
+  ---
+  duration_ms: 5.6239
+  type: 'test'
+  location: 'E:\\idle-fishing-backend\\tests\\backend\\be-005\\experience.test.ts:241:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      Comparison {
+    +   name: 'TypeError'
+    -   code: 'INVALID_ARGUMENT',
+    -   name: 'CoreFault'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'CoreFault'
+    code: 'INVALID_ARGUMENT'
+  actual:
+  error: 'models.grantXp is not a function'
+  name: 'TypeError'
+  stack: |-
+    file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:244:30
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:244:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-005/experience.test.ts:244:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 0
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 372.3848
+ExitCode=1

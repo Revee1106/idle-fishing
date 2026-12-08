@@ -1,0 +1,20 @@
+BE-002-B targeted performance spot-check
+node v24.20.0 / V8 13.6.233.17-node.53 / win32 x64
+
+ratio ordinary (A=100,K=100,D=1)                     median     92.371 ns/op  mean     93.306 ns/op  (200000 ops x 41 batches, warmup 2000)
+ratio tiny product (A=1,K=1e-300,D=1e-300)           median     91.785 ns/op  mean     92.258 ns/op  (200000 ops x 41 batches, warmup 2000)
+ratio overflow fallback (A=1,K=1e308,D=2)            median   2416.135 ns/op  mean   2508.525 ns/op  (20000 ops x 41 batches, warmup 2000)
+lerpCurve interior segment                           median     39.342 ns/op  mean     40.091 ns/op  (200000 ops x 41 batches, warmup 2000)
+lerpCurve rescaled span (R09 branch)                 median     41.676 ns/op  mean     42.178 ns/op  (200000 ops x 41 batches, warmup 2000)
+certifySpan typical (n=11, alpha=1)                  median    1245.17 ns/op  mean   1275.088 ns/op  (50000 ops x 41 batches, warmup 2000)
+certifySpan boundary (n=11, alpha=858477780502744)   median   6137.305 ns/op  mean   6300.143 ns/op  (20000 ops x 41 batches, warmup 2000)
+certifySpan boundary n=2 (alpha=6243314768165359)    median  14456.175 ns/op  mean   14715.09 ns/op  (20000 ops x 41 batches, warmup 2000)
+full config RELEASE validate                         median  1961837.5 ns/op  mean 1997478.854 ns/op  (200 ops x 41 batches, warmup 2000)
+roundMicro                                           median     76.475 ns/op  mean     76.776 ns/op  (200000 ops x 41 batches, warmup 2000)
+actionRateMicro                                      median     15.573 ns/op  mean      16.01 ns/op  (200000 ops x 41 batches, warmup 2000)
+integrateWork continuous 24h                         median    221.555 ns/op  mean    227.472 ns/op  (20000 ops x 41 batches, warmup 2000)
+integrateWork 32 slices (24h)                        median   11239.05 ns/op  mean   11949.57 ns/op  (2000 ops x 41 batches, warmup 2000)
+completionTimeMs                                     median    215.922 ns/op  mean    218.258 ns/op  (200000 ops x 41 batches, warmup 2000)
+
+sink=0
+Full 24h / single-slice business performance: NOT_RUN

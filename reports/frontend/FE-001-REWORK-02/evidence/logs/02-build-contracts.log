@@ -1,8 +1,0 @@
-
-> idle-fishing@0.1.0 build:contracts
-> npm run build -w @idle-fishing/contracts
-
-
-> @idle-fishing/contracts@0.0.0-contract build
-> tsc -p tsconfig.json
-

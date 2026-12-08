@@ -1,0 +1,454 @@
+{
+  "repository_full_name": "Revee1106/idle-fishing",
+  "base": "c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
+  "head": "6bed67c72c7339028f9b0573643baf9e36d41878",
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "too_large": null,
+  "base_commit": {
+    "sha": "c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
+    "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
+    "html_url": "https://github.com/Revee1106/idle-fishing/commit/c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3"
+  },
+  "merge_base_commit": {
+    "sha": "c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
+    "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
+    "html_url": "https://github.com/Revee1106/idle-fishing/commit/c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3"
+  },
+  "files": [
+    {
+      "filename": "reports/frontend/FE-003-R3/ACCEPTANCE_MATRIX.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/ARTIFACT_PROVENANCE_REPORT.md",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 22,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/BUILD_ARTIFACT_TRUST_MODEL.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 11,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/IMPLEMENTATION_REPORT.md",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 30,
+      "changes": 42,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/ISSUE_CLOSURE_MATRIX.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/PROGRESS.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 5,
+      "changes": 9,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/SHA256SUMS.txt",
+      "status": "modified",
+      "additions": 53,
+      "deletions": 53,
+      "changes": 106,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/TEST_REPORT.md",
+      "status": "modified",
+      "additions": 35,
+      "deletions": 35,
+      "changes": 70,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/audit-isolation-4targets-full.json",
+      "status": "modified",
+      "additions": 43,
+      "deletions": 43,
+      "changes": 86,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/audit-isolation-4targets-structural.json",
+      "status": "modified",
+      "additions": 39,
+      "deletions": 39,
+      "changes": 78,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-artifact-provenance-web-mobile-fe001-dev.json",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 11,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-artifact-provenance-web-mobile-fe002-dev.json",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 11,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-artifact-provenance-web-mobile-fe003-dev.json",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-artifact-provenance-web-mobile-s0.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-artifact-provenance-web-mobile.json",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-artifact-provenance-wechatgame.json",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 11,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-runtime-provenance.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/build-records/fe003-trusted-build-cache.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/formal-artifact-gate-control.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/hist-1d7e7e8-audit.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/isolation-audit-structural.json",
+      "status": "modified",
+      "additions": 39,
+      "deletions": 39,
+      "changes": 78,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C00-build-web-mobile.log",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 30,
+      "changes": 59,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C01-build-wechatgame.log",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 45,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C02-build-fe003-dev.log",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 18,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C03-build-fe002-dev.log",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 19,
+      "changes": 38,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C04-build-fe001-dev.log",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 20,
+      "changes": 49,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C05-build-s0.log",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 16,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C08-isolation-audit-4targets.log",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C09-wechat-static-audit.log",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/C12-verify-build-artifacts-all6.log",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/H02-r1-7.log",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N00-fe000.log",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 37,
+      "changes": 74,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N01-fe001.log",
+      "status": "modified",
+      "additions": 42,
+      "deletions": 42,
+      "changes": 84,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N02-fe002.log",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 23,
+      "changes": 46,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N03-fe002-r1.log",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 14,
+      "changes": 28,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N04-fe002-r2.log",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 7,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N05-fe002-r3.log",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N06-fe002-r4.log",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N07-fe002-r5.log",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N08-fe003.log",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N09-fe003-r1.log",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 18,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/logs/N10-r2-02-provenance.log",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/obs05-lifecycle.json",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 8,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/r1-chrome/fe003-r1-chrome-report.json",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 23,
+      "changes": 46,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/r2-01-green.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/r3-01-artifact-provenance.log",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/r3-02-green-chrome.json",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 51,
+      "changes": 102,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/regression-results.jsonl",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 31,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/verify-build-artifacts-all6.json",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 21,
+      "changes": 42,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/green/wechat-build-audit.json",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/redirected-reports/FE-003/evidence/chrome/04-p05-offline-report-persisted.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/redirected-reports/FE-003/evidence/chrome/05-p11-frozen-delete-dialog.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/redirected-reports/FE-003/evidence/chrome/fe003-chrome-persistence-report.json",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 16,
+      "changes": 32,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/frontend/FE-003-R3/evidence/redirected-reports/redirect.log",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    }
+  ]
+}

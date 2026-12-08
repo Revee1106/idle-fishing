@@ -1,0 +1,10 @@
+
+> idle-fishing@0.1.0 typecheck
+> tsc -p tsconfig.test.json
+
+tests/backend/be-007/r1-engine.test.ts(93,45): error TS2339: Property 'origin' does not exist on type '{ origin: AutoSaleOrigin; fishId: string; } | undefined'.
+tests/backend/be-007/r1-engine.test.ts(93,53): error TS2339: Property 'fishId' does not exist on type '{ origin: AutoSaleOrigin; fishId: string; } | undefined'.
+tests/backend/be-007/r1-engine.test.ts(229,54): error TS18048: 'autoSale' is possibly 'undefined'.
+tests/backend/be-007/r1-engine.test.ts(230,53): error TS18048: 'autoSale' is possibly 'undefined'.
+tests/backend/be-007/r1-engine.test.ts(245,47): error TS2345: Argument of type 'Dict<string>' is not assignable to parameter of type 'string | number | bigint | boolean'.
+ExitCode=2

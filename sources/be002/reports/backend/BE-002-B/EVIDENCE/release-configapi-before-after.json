@@ -1,0 +1,246 @@
+{
+ "schema": "be002-r1-release-configapi-before-after-v1",
+ "description": "Complete RELEASE ConfigApi.validate executed on two real production trees (baseline 01c2951 and the fix/be-002-b candidate) with identical resealed inputs; inputIdentityMatches proves the inputs are byte-identical.",
+ "baselineTree": "E:\\idle-fishing-temp\\be002b-baseline-run",
+ "baselineNode": "v24.20.0",
+ "candidateTree": "E:\\idle-fishing-backend",
+ "candidateNode": "v24.20.0",
+ "cases": [
+  {
+   "id": "control",
+   "inputDigestBefore": "a0205828615a1d090cd7103dcbb222e1d1f1cce6a40d51ca7910babfcd814ad5",
+   "inputDigestAfter": "a0205828615a1d090cd7103dcbb222e1d1f1cce6a40d51ca7910babfcd814ad5",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": true,
+    "errors": []
+   }
+  },
+  {
+   "id": "cast-1e12",
+   "inputDigestBefore": "147f781d727aee6cfdc4a9cb8d77e8c297846a76496dd8f25df579f9c5d4c8ce",
+   "inputDigestAfter": "147f781d727aee6cfdc4a9cb8d77e8c297846a76496dd8f25df579f9c5d4c8ce",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/cast",
+      "message": "cast work cannot be quantized to safe micro-units (unquantizable)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prepare-1e12",
+   "inputDigestBefore": "201bfed256e8791d98bf3e8463956b3dca3d653b0914fbb061fd827ccc74fcea",
+   "inputDigestAfter": "201bfed256e8791d98bf3e8463956b3dca3d653b0914fbb061fd827ccc74fcea",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/prepare",
+      "message": "prepare work cannot be quantized to safe micro-units (unquantizable)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fight-1e12",
+   "inputDigestBefore": "1d7c43fd5937fe3af6b62a88ef7a048036504fdeed7ec46aeff94b6ba626c09f",
+   "inputDigestAfter": "1d7c43fd5937fe3af6b62a88ef7a048036504fdeed7ec46aeff94b6ba626c09f",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/fight",
+      "message": "fight work cannot be quantized to safe micro-units (unquantizable)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ad-speed-1e10",
+   "inputDigestBefore": "08f48147515cb15d170900c5ddd330b358216dcda661d55c784bf65baa485594",
+   "inputDigestAfter": "08f48147515cb15d170900c5ddd330b358216dcda661d55c784bf65baa485594",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG08_AD_SPEED",
+      "path": "/config/ads/speedMultiplier",
+      "message": "speedMultiplier exceeds the micro quantization range"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fight-uncertified-basic",
+   "inputDigestBefore": "50c2173f1981d62e854f7705aca270abc0a3cab98a537f5ecdbf18d0977508a9",
+   "inputDigestAfter": "50c2173f1981d62e854f7705aca270abc0a3cab98a537f5ecdbf18d0977508a9",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/fight",
+      "message": "fight work upper bound cannot be certified (uncertified: fight basic work is not finite)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "physical-failure",
+   "inputDigestBefore": "045503e90420c79c7291bcd40a9fa0e309fbbd30f857f310c66620ce5233874e",
+   "inputDigestAfter": "045503e90420c79c7291bcd40a9fa0e309fbbd30f857f310c66620ce5233874e",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/fight",
+      "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "permanently-ineligible",
+   "inputDigestBefore": "83021574a8b3a357217f8cde5b86fe0ca9a9bc50c175d9cd7a67affef8467901",
+   "inputDigestAfter": "83021574a8b3a357217f8cde5b86fe0ca9a9bc50c175d9cd7a67affef8467901",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": true,
+    "errors": []
+   }
+  },
+  {
+   "id": "recovery-1e12",
+   "inputDigestBefore": "bc5952d39e2599bc4188d1fdb0b93fd5e2135cc256f3b6fd802af3c08e217f4f",
+   "inputDigestAfter": "bc5952d39e2599bc4188d1fdb0b93fd5e2135cc256f3b6fd802af3c08e217f4f",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": true,
+    "errors": []
+   }
+  },
+  {
+   "id": "fight-equal-54000",
+   "inputDigestBefore": "f39f5d8f6f29d68a2fc13f990888cadd29d74862f8311c1a885b3265e414300d",
+   "inputDigestAfter": "f39f5d8f6f29d68a2fc13f990888cadd29d74862f8311c1a885b3265e414300d",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": true,
+    "errors": []
+   }
+  },
+  {
+   "id": "fight-over-54001",
+   "inputDigestBefore": "7ef5cd4ece8a5327ee6e4f3830fd44cbfb4e90dbc51d7c81edc4f336b0da301e",
+   "inputDigestAfter": "7ef5cd4ece8a5327ee6e4f3830fd44cbfb4e90dbc51d7c81edc4f336b0da301e",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/fight",
+      "message": "fight work cannot complete within maxActiveMs at normal speed"
+     }
+    ]
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/fight",
+      "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fight-clamp-500000",
+   "inputDigestBefore": "c157b2b9b630f0c4e9791f738652a10b4248ca38c8814a4f9e8e6464ce4a8f94",
+   "inputDigestAfter": "c157b2b9b630f0c4e9791f738652a10b4248ca38c8814a4f9e8e6464ce4a8f94",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": true,
+    "errors": []
+   }
+  },
+  {
+   "id": "temp-population-physical-failure",
+   "inputDigestBefore": "0a3bafa1ae2a706374733d8d1d3d6a1ed6782adc764559cf17d43f2e47c97983",
+   "inputDigestAfter": "0a3bafa1ae2a706374733d8d1d3d6a1ed6782adc764559cf17d43f2e47c97983",
+   "inputIdentityMatches": true,
+   "before": {
+    "ok": true,
+    "errors": []
+   },
+   "after": {
+    "ok": false,
+    "errors": [
+     {
+      "code": "CFG04_STAGE_WORK",
+      "path": "/config/timing/fight",
+      "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+
+> idle-fishing@0.1.0 verify:be007
+> npm run build:contracts && npm run build:cocos && tsc -p tests/backend/be-007/tsconfig.source.json && npm run test:be007 && npm run typecheck:be007:consumers && node tests/backend/be-007/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 13 .mjs + 13 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 15 .mjs + 15 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 test:be007
+> node --test "tests/backend/be-007/**/*.test.ts"
+
+✔ cancelled or missing terminal outcomes are rejected without a candidate (166.3913ms)
+✔ a self-declared success with a physically impossible plan is rejected (49.962ms)
+✔ a mismatched attempt id is NOT_FOUND and an ordinary tie catch does not force a commit (125.8805ms)
+✔ real createFishingEngine(settleAttempt) runs cast, capture, archive, preparation and the next debit once (319.2717ms)
+✔ TX-T13 offline settlement attributes new-catch auto sale, XP and gold to the session only (95.3062ms)
+✔ CONS-T01 production settlement matches one-shot, minute, random and budget-1 partitions for eight hours (227127.5849ms)
+ℹ 432 catches; 535/1317/8913 slices
+✔ CONS-T02 online and offline eight-hour settlement states match after explicit session attribution (25131.9789ms)
+ℹ 432 session successes; 45094 auto-sale gold; 273 slices
+✔ EVENT replacement grants its locked reward once and consumes no capture RNG (242.5972ms)
+✔ EVENT-T01 eligible extra events each draw one U, honor the cap and never repeat claimed rewards (137.5897ms)
+✔ all reward item types apply in FIFO order and consume their event claim (49.8798ms)
+✔ TX-T19 bait rewards respect stock limit and ad reservation, report overflow and still consume the claim (57.1477ms)
+✔ duplicate special equipment converts through duplicateRewardId without duplicating ownership (41.2622ms)
+✔ a DISCOVERY event reward unlocks the discovery, log and positions exactly once (28.7094ms)
+✔ achievements run FIFO after capture facts, do not skip stages and auto-evaluate discoveries (95.0638ms)
+✔ EVENT-T02 pity accumulates only on valid attempts and resets when its target is owned (41.296ms)
+✔ maxEventSteps overrun fails the whole settlement and leaves the input untouched (45.3224ms)
+✔ TX-T03 retain wins over an explicit sell rule and no old fish is sold retroactively (214.0137ms)
+✔ TX-T01 full STOP warehouse creates exactly one pending fish, pauses on preparation and keeps rewards once (98.3525ms)
+✔ TX-T02 SMART protected catch sells the lowest stable id unprotected old fish and stores the new one (50.1726ms)
+✔ TX-T16 SMART compares the new catch with legal old fish for both price orders (83.7635ms)
+✔ TX-T17 equal prices sell the earlier catch, then the smallest UTF-16 id for equal times (146.8045ms)
+✔ TX-T18 protected new fish only replaces an unprotected old candidate and otherwise stays pending (217.3744ms)
+✔ TX-T04 a pending fish moved to a tank can resume the retained preparation without a second reward (40.3124ms)
+✔ actual sale uses the current effective pricing configuration, not the locked cast version (76.1806ms)
+✔ TX-T05/06 real settlement sells for 100, replenishes before next cast, and honors exact deadline (371.464ms)
+ℹ {"online":[{"id":"test.epoch:gold:1","at":1700000002100,"delta":"100","balanceAfter":"100","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","reason":"AUTO_SALE","autoSale":{"origin":"NEW_CATCH","fishId":"test.epoch:fish:1"}},{"id":"test.epoch:gold:2","at":1700000002300,"delta":"-80","balanceAfter":"20","reason":"BAIT_BUY","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:2"}],"deadline":[{"id":"test.epoch:gold:1","at":1700000002100,"delta":"100","balanceAfter":"100","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","sessionId":"fixture.offline","reason":"AUTO_SALE","autoSale":{"origin":"NEW_CATCH","fishId":"test.epoch:fish:1"}}]}
+✔ TX-T13 real offline settlement distinguishes new catch, same-session cleanup and pre-session debit (146.6889ms)
+ℹ {"sales":[{"id":"test.epoch:gold:1","at":1700000002100,"delta":"390","balanceAfter":"490","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","sessionId":"fixture.offline","reason":"AUTO_SALE","autoSale":{"origin":"NEW_CATCH","fishId":"test.epoch:fish:1"}},{"id":"test.epoch:gold:2","at":1700000006700,"delta":"75","balanceAfter":"565","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:3","sessionId":"fixture.offline","reason":"AUTO_SALE","autoSale":{"origin":"WAREHOUSE_CLEANUP","fishId":"test.epoch:fish:2"}}],"acc":{"fishingMs":6699,"pausedMs":0,"lostMs":0,"attempts":"2","completedAttempts":"3","successes":"3","failures":{"STRENGTH":"0","HOOK":"0","LINE_PHYSICAL":"0","ROD_PHYSICAL":"0","LINE_OPERATION":"0","ROD_OPERATION":"0"},"empty":"0","replacement":"0","xp":"709","levels":"3","goldIn":"465","goldOut":"0","newFishAutoSaleGold":"390","consumedBaitReferenceGold":"20","fishValueGold":"581","baitUsed":{"bait.consumable":"2"},"baitBought":{},"baitOverflow":{},"highlightArchiveIds":["test.epoch:archive:1","test.epoch:archive:2","test.epoch:archive:3"],"discoveryIds":[],"achievementIds":[]}}
+✔ TX-T14 actual level-up at hour 6 changes the permanent tier and preserves the 8h session deadline (3258.5952ms)
+ℹ {"level":"3","at":21600000,"allowanceMs":28800000}
+✔ TX-T15 real full-warehouse settlement splits 14h into 3h work, 5h paused, and 6h lost (1733.4964ms)
+ℹ {"fishingMs":10800000,"pausedMs":18000000,"lostMs":21600000}
+✔ R1 CONS real RELEASE events, pity, rewards and SMART sales are invariant over all 8h partition shapes (67607.5389ms)
+ℹ {"catches":"119","specialColors":57,"newSales":111,"cleanupSales":6,"replenishments":30,"baitBought":"120","baitReward":"2","pityCounts":["1","2","0"],"eventClaims":["[\"event\",\"initial\"]","[\"event\",\"pity\"]"],"goldAndXpAchievement":["achievement.start","achievement.after"],"pity":"0","commits":[64,64,64,64,64]}
+✔ R1-03 failure permits early termination but rejects a cursor beyond the first failure (167.6227ms)
+✔ R1-03 rejects mismatched identity, unsupported outcome, bad node position, and unfinished time (114.4748ms)
+✔ R1-03 EMPTY requires actual waiting timeout and REPLACEMENT requires selected work and fresh claim (102.7642ms)
+✔ R1-04 FIFO evaluates sale money before unified XP and uses the common pre-settlement event snapshot (108.3859ms)
+ℹ [{"kind":"FISH_CAUGHT","id":"test.epoch:fish:1","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"color\",\"species.carp\",\"normal\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"global\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"region\",\"region.pond\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"regionSpecies\",\"region.pond\",\"species.carp\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"species\",\"species.carp\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:1","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"25","goldIn":"25"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:2","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"50","goldIn":"50"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:3","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"ACHIEVEMENT_COMPLETED","id":"achievement.after.sale","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"XP_GRANTED","id":"224","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"LEVEL_UP","id":"2","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"2","gold":"150","goldIn":"150"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:4","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"2","gold":"155","goldIn":"155"}]
+✔ R1-04 exact budget can finish an empty reward; excess work and equipment conversion cycles roll back (177.8951ms)
+✔ EVENT-T02 cancellation never advances pity; failure in the cascade rolls back a candidate pity increment (98.1194ms)
+✔ R1-05 invalid stock/reservation, missing history and archive aliases are rejected without mutation (80.6623ms)
+✔ R1-01 failed planned fish cannot meet EXTRA, discovery, achievement or pity capture predicates (418.7331ms)
+✔ R1-01 condition API rejects a smuggled failed fish under NOT/ALL/ANY (41.7185ms)
+✔ R1-02 default pity accumulates only success and needs a qualifying explicit outcome (680.443ms)
+✔ R1-03 stale history has priority over a newer active attempt and does not need recent settlements (28.9264ms)
+✔ R1-03 malformed terminal facts cannot produce any asset or RNG candidate (45.5078ms)
+✔ R1-04 exact intermediate GOLD_CHANGED qualifies before later gold changes and XP chain (58.4889ms)
+ℹ {"achievements":["achievement.at100","achievement.level3"],"level":"4","ledger":[{"id":"test.epoch:gold:1","at":1700000000000,"delta":"100","balanceAfter":"100","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","reason":"EVENT"},{"id":"test.epoch:gold:2","at":1700000000000,"delta":"50","balanceAfter":"150","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","reason":"EVENT"},{"id":"test.epoch:gold:3","at":1700000000000,"delta":"25","balanceAfter":"175","configVersion":"cfg.v0.3.0","attemptId":"test.epoch:attempt:1","reason":"ACHIEVEMENT"}],"trace":[{"kind":"FISH_CAUGHT","id":"test.epoch:fish:1","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"color\",\"species.carp\",\"normal\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"global\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"region\",\"region.pond\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"regionSpecies\",\"region.pond\",\"species.carp\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"RECORD_CHANGED","id":"[\"species\",\"species.carp\"]","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"0","goldIn":"0"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:1","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"100","goldIn":"100"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:2","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"INVENTORY_CHANGED","id":"test.epoch:fish:1","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"ACHIEVEMENT_COMPLETED","id":"achievement.at100","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"XP_GRANTED","id":"1","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"XP_GRANTED","id":"180","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"1","gold":"150","goldIn":"150"},{"kind":"LEVEL_UP","id":"2","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"2","gold":"150","goldIn":"150"},{"kind":"LEVEL_UP","id":"3","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"3","gold":"150","goldIn":"150"},{"kind":"LEVEL_UP","id":"4","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"4","gold":"150","goldIn":"150"},{"kind":"ACHIEVEMENT_COMPLETED","id":"achievement.level3","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"4","gold":"150","goldIn":"150"},{"kind":"GOLD_CHANGED","id":"test.epoch:gold:3","operationId":"test.epoch:attempt:1","at":1700000000000,"archiveId":"test.epoch:archive:1","level":"4","gold":"175","goldIn":"175"}]}
+✔ R1-05 archive links and nested prepare/archive values are independently owned (31.1753ms)
+✔ R1-05 malformed ownership, points and overflow cannot settle (81.4309ms)
+✔ R1-06 TX-T10 intermediate achievement gold funds a real next replenishment (47.7003ms)
+✔ TX-T12 ties only increase tie counters; a strict record writes history without reaching the reward threshold (259.5516ms)
+✔ first RECORD catch claims all lower milestones and updates the species reward baseline once (47.415ms)
+✔ record history links each strict refresh to its actual archive and keeps MIN/MAX scopes (38.7565ms)
+✔ TX-T09 settlement trimming keeps the latest window while the terminal watermark still rejects old attempts (33.7741ms)
+✔ SUCCESS settlement writes archive, five record scopes, statistics and first/milestone XP once (295.8854ms)
+✔ FAILURE settlement uses the real first-failure work and grants only failure XP (70.3723ms)
+✔ EMPTY settlement keeps zero XP and no capture facts (43.2684ms)
+✔ repeat settlement is rejected by the terminal watermark without changes (37.3392ms)
+✔ inconsistent terminal fight facts are rejected as invariant violations (26.8368ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254468.4193
+
+> idle-fishing@0.1.0 typecheck:be007:consumers
+> tsc -p tests/backend/be-007/tsconfig.node-consumer.json && tsc -p tests/backend/be-007/tsconfig.cocos-consumer.json
+
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "productionSettlement": "REAL",
+  "outcome": "SUCCESS",
+  "xp": "224",
+  "gold": "100",
+  "archives": [
+    "test.epoch:archive:1"
+  ],
+  "engineOutcome": "SUCCESS"
+}
+ExitCode=0

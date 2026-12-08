@@ -1,0 +1,580 @@
+{
+  "identicalSealedInputs": 15,
+  "acceptedWithIdenticalProductionEvidence": 10,
+  "changedToFightOverTimeError": 5,
+  "cases": [
+    {
+      "fixture": "R1-01A RELEASE rejects an over-budget species zero-activity population",
+      "contentHash": "82974c244717f5d1bfd2b0863d82ace5b4864e1fa7238d97a833e87140352e56",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": false,
+        "error": {
+          "code": "CONFIG_INVALID",
+          "retryable": false,
+          "issues": [
+            {
+              "path": "/config/timing/fight",
+              "code": "CFG04_STAGE_WORK",
+              "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)",
+              "severity": "ERROR"
+            }
+          ]
+        }
+      },
+      "afterHasSnapshot": false,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "60001000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": false,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01B RELEASE rejects an over-budget ordinary zero-activity population",
+      "contentHash": "56ef37b47ca6b6c5b43149d70cd7e3e1d43b4a1ca8fd7d8cc74bcee6bfa75c58",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": false,
+        "error": {
+          "code": "CONFIG_INVALID",
+          "retryable": false,
+          "issues": [
+            {
+              "path": "/config/timing/fight",
+              "code": "CFG04_STAGE_WORK",
+              "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)",
+              "severity": "ERROR"
+            }
+          ]
+        }
+      },
+      "afterHasSnapshot": false,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "60001000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": false,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01C RELEASE rejects an over-budget temporary zero-activity population",
+      "contentHash": "bad440785971019b8e09cc0ed555487bd7d365ae4bd5056869e523cb76d352bd",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": false,
+        "error": {
+          "code": "CONFIG_INVALID",
+          "retryable": false,
+          "issues": [
+            {
+              "path": "/config/timing/fight",
+              "code": "CFG04_STAGE_WORK",
+              "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)",
+              "severity": "ERROR"
+            }
+          ]
+        }
+      },
+      "afterHasSnapshot": false,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [
+          "event.env"
+        ],
+        "schedulerMetrics": {
+          "dayPhaseBoundaries": 0,
+          "weatherChanges": 0,
+          "eventChecks": 1,
+          "eventStarts": 1,
+          "eventExpirations": 0
+        },
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "60001000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": false,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01D legal zero-activity candidates retain their production sampling and fight plans",
+      "contentHash": "97e790e5121d4d66bb548c59adf051465ecb95e4a3c6aad42137611782c0ca51",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "7000000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01D legal zero-activity candidates retain their production sampling and fight plans",
+      "contentHash": "b76505ec036551ac6b76273a8186b552901caf07a91ddd47d91627e7a1718f70",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "7000000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01D legal zero-activity candidates retain their production sampling and fight plans",
+      "contentHash": "a55adb49229bddeb4ccda9dd0da800a72d172ff74b419a663fe938df2be750a1",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [
+          "event.env"
+        ],
+        "schedulerMetrics": {
+          "dayPhaseBoundaries": 0,
+          "weatherChanges": 0,
+          "eventChecks": 1,
+          "eventStarts": 1,
+          "eventExpirations": 0
+        },
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "7000000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01E zero base weight and permanently false eligibility exclude ordinary and temporary populations",
+      "contentHash": "8e0158fc2b827e795c63c2aafe6c010d71e52c099c335ff94fff23f74f0bc3ee",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 1,
+        "waitRate": "1000000",
+        "activeEvents": [],
+        "chosenSpecies": "species.carp",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "22979865772",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01E zero base weight and permanently false eligibility exclude ordinary and temporary populations",
+      "contentHash": "fd517cd2abd8f12ac7c22c35c4f56286cb81d5190e77df0b4ba5a705d7ac6aa4",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 1,
+        "waitRate": "1000000",
+        "activeEvents": [],
+        "chosenSpecies": "species.carp",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "22979865772",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01E zero base weight and permanently false eligibility exclude ordinary and temporary populations",
+      "contentHash": "f7d1e808ae10ba1af9ec0957a5e84e6f58f0eb1392ed905df9848064061823b9",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 1,
+        "waitRate": "1000000",
+        "activeEvents": [
+          "event.env"
+        ],
+        "schedulerMetrics": {
+          "dayPhaseBoundaries": 0,
+          "weatherChanges": 0,
+          "eventChecks": 1,
+          "eventStarts": 1,
+          "eventExpirations": 0
+        },
+        "chosenSpecies": "species.carp",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "22979865772",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01E zero base weight and permanently false eligibility exclude ordinary and temporary populations",
+      "contentHash": "2799268d8bf7fb2ad8972e8e976f6f0a8623dc8ab4b5e1fb27422dfa53782cb0",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 1,
+        "waitRate": "1000000",
+        "activeEvents": [
+          "event.env"
+        ],
+        "schedulerMetrics": {
+          "dayPhaseBoundaries": 0,
+          "weatherChanges": 0,
+          "eventChecks": 1,
+          "eventStarts": 1,
+          "eventExpirations": 0
+        },
+        "chosenSpecies": "species.carp",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "22979865772",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01F a nonempty zero-activity pool waits without species, individual or capture draws",
+      "contentHash": "d1d4f38ff37e3e4181441afaa8db84b8aa3879243d03267c8229cad96a7fe2a8",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 0,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "0",
+        "activeEvents": [
+          "event.env"
+        ],
+        "schedulerMetrics": {
+          "dayPhaseBoundaries": 0,
+          "weatherChanges": 0,
+          "eventChecks": 1,
+          "eventStarts": 1,
+          "eventExpirations": 0
+        },
+        "drawsByStream": {
+          "wait": 1
+        }
+      }
+    },
+    {
+      "fixture": "R1-01G exact normal-speed budget passes and one additional millisecond is rejected",
+      "contentHash": "5aab79f3d89c44ed36318bc5abca03f25ae33a41bab78c87b7090a123578117b",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "60000000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01G exact normal-speed budget passes and one additional millisecond is rejected",
+      "contentHash": "35aa2c299810ec1348bad60d48814e927e04ce620842f238012febee38435d08",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": false,
+        "error": {
+          "code": "CONFIG_INVALID",
+          "retryable": false,
+          "issues": [
+            {
+              "path": "/config/timing/fight",
+              "code": "CFG04_STAGE_WORK",
+              "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)",
+              "severity": "ERROR"
+            }
+          ]
+        }
+      },
+      "afterHasSnapshot": false,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": true,
+        "totalWork": "60001000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": false,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01H a physically losing fish needs full certification with finite clamping",
+      "contentHash": "5f8a24b6f4af4a6a247ef4acae886ad31207a5c9c2a5dbe26abb6627368e6f5c",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": false,
+        "error": {
+          "code": "CONFIG_INVALID",
+          "retryable": false,
+          "issues": [
+            {
+              "path": "/config/timing/fight",
+              "code": "CFG04_STAGE_WORK",
+              "message": "fight work cannot complete within maxActiveMs at normal speed (over-time)",
+              "severity": "ERROR"
+            }
+          ]
+        }
+      },
+      "afterHasSnapshot": false,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": false,
+        "totalWork": "60001000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": false,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    },
+    {
+      "fixture": "R1-01H a physically losing fish needs full certification with finite clamping",
+      "contentHash": "bb4c9713ece229454c1d5f1e9a7801fd9985293e861b36d5f991ee85c6356544",
+      "before": {
+        "ok": true,
+        "issues": []
+      },
+      "after": {
+        "ok": true,
+        "issues": []
+      },
+      "afterHasSnapshot": true,
+      "fullAcceptedEvidenceIdentical": true,
+      "observedBefore": {
+        "activity": 0.25,
+        "tenchWeight": 3,
+        "tenchProbability": 0.75,
+        "waitRate": "250000",
+        "activeEvents": [],
+        "chosenSpecies": "species.tench",
+        "weightG": 169,
+        "physicalPass": false,
+        "totalWork": "60000000000",
+        "normalSpeedBudget": "60000000000",
+        "reachedRequired": true,
+        "drawsByStream": {
+          "wait": 1,
+          "species": 1,
+          "individual": 3,
+          "capture": 5
+        }
+      }
+    }
+  ]
+}

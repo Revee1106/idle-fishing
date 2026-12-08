@@ -1,0 +1,63 @@
+== dependencies
+packages/game-core/package.json deps= {} peer= {}
+packages/game-config/package.json deps= {"@idle-fishing/contracts":"0.0.0-contract"} peer= {}
+packages/contracts/package.json deps= {} peer= {}
+
+== forbidden platform imports in pure business modules
+(none)
+
+== cycles (config importing core)
+packages/game-config/src/curve.ts:6: * shares no code with game-core. The two packages must agree bit-for-bit on
+packages/game-config/src/semantics.ts:1184: * B-D06 frozen configuration-side quantizer, independent of game-core:
+
+== version facts
+36:export const SUPPORTED_SCHEMA_VERSIONS: readonly number[] = Object.freeze([1]);
+62:  return SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion);
+96:  readonly engineVersion?: string;
+104:      engineVersion: options.engineVersion ?? 'engine.v0.3',
+fixture versions: schema=1 config=cfg.v0.3.0 engine=engine.v0.3 (unchanged)
+
+== formal content pack presence
+config/content:
+total 1
+drwxr-xr-x 1 catji 197609 0 Nov 25 21:56 ./
+drwxr-xr-x 1 catji 197609 0 Nov 25 21:56 ../
+-rw-r--r-- 1 catji 197609 2 Nov 25 21:56 .gitkeep
+
+config/rules:
+total 1
+drwxr-xr-x 1 catji 197609 0 Nov 25 21:56 ./
+drwxr-xr-x 1 catji 197609 0 Nov 25 21:56 ../
+-rw-r--r-- 1 catji 197609 2 Nov 25 21:56 .gitkeep
+
+config/scenarios:
+total 1
+drwxr-xr-x 1 catji 197609 0 Nov 25 21:56 ./
+drwxr-xr-x 1 catji 197609 0 Nov 25 21:56 ../
+-rw-r--r-- 1 catji 197609 2 Nov 25 21:56 .gitkeep
+
+== no multi-engine or versioned legacy validator added
+(end)
+
+== git status (untracked/modified after builds)
+?? reports/backend/BE-002-B/EVIDENCE/p4-build-cocos.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-cross-runtime.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-git-scope.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-joint-curve.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-math-golden.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-scope-versions.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-span-oracle.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-typecheck-cocos.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-typecheck.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-verify-be001.txt
+?? reports/backend/BE-002-B/EVIDENCE/p4-verify-be002.txt
+?? reports/backend/BE-002-B/EVIDENCE/perf-be002b.json
+?? reports/backend/BE-002-B/EVIDENCE/perf-be002b.txt
+?? tests/backend/be-002/tools/perf-be002b.mjs
+
+== refs
+fix/be-002-b
+fc8e608204a78084f95e387eeb21f208bc48ce76
+6115f52e95866e577ac1424a8be8d8ab74c34253
+6115f52e95866e577ac1424a8be8d8ab74c34253
+01c2951f259b54b0ee0fa1e2794adf059932f9a2

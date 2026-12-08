@@ -1,0 +1,413 @@
+{
+  "repo": "E:/idle-fishing-frontend",
+  "rows": [
+    {
+      "id": "same-logical-20-rounds-retryPending",
+      "N": 20,
+      "mode": "retryPending",
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "pendingRecords": 1,
+      "pendingIsRound1": true,
+      "envelopeFrozen": true,
+      "envelopeCanonicalPreserved": true,
+      "allEnvelopesCanonicalEqual": true,
+      "beforeRetry": {
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatch": 20
+      },
+      "first": {
+        "mode": "retryPending",
+        "result": "OK",
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "replayHandles": {
+        "OK": 1,
+        "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED": 19
+      },
+      "replayEnvelopes": {
+        "OK": 20
+      },
+      "rejectedHandleRounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final": {
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1,
+        "pending": null
+      },
+      "completed": true
+    },
+    {
+      "id": "same-logical-20-rounds-last-handle-H20",
+      "N": 20,
+      "mode": "lastHandle",
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "pendingRecords": 1,
+      "pendingIsRound1": true,
+      "envelopeFrozen": true,
+      "envelopeCanonicalPreserved": true,
+      "allEnvelopesCanonicalEqual": true,
+      "beforeRetry": {
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatch": 20
+      },
+      "first": {
+        "mode": "lastHandle",
+        "result": "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED",
+        "dispatchDelta": 0,
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        }
+      },
+      "replayHandles": {
+        "OK": 1,
+        "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED": 19
+      },
+      "replayEnvelopes": {
+        "OK": 20
+      },
+      "rejectedHandleRounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final": {
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1,
+        "pending": null
+      },
+      "completed": false,
+      "error": "AssertionError [ERR_ASSERTION]: legal latest handle H20 must be accepted | + actual - expected"
+    },
+    {
+      "id": "same-logical-20-rounds-last-envelope-E20",
+      "N": 20,
+      "mode": "lastEnvelope",
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "pendingRecords": 1,
+      "pendingIsRound1": true,
+      "envelopeFrozen": true,
+      "envelopeCanonicalPreserved": true,
+      "allEnvelopesCanonicalEqual": true,
+      "beforeRetry": {
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatch": 20
+      },
+      "first": {
+        "mode": "lastEnvelope",
+        "result": "OK",
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "replayHandles": {
+        "OK": 1,
+        "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED": 19
+      },
+      "replayEnvelopes": {
+        "OK": 20
+      },
+      "rejectedHandleRounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final": {
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1,
+        "pending": null
+      },
+      "completed": true
+    },
+    {
+      "id": "same-logical-100-rounds-retryPending",
+      "N": 100,
+      "mode": "retryPending",
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "pendingRecords": 1,
+      "pendingIsRound1": true,
+      "envelopeFrozen": true,
+      "envelopeCanonicalPreserved": true,
+      "allEnvelopesCanonicalEqual": true,
+      "beforeRetry": {
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatch": 100
+      },
+      "first": {
+        "mode": "retryPending",
+        "result": "OK",
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "replayHandles": {
+        "OK": 1,
+        "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED": 99
+      },
+      "replayEnvelopes": {
+        "OK": 100
+      },
+      "rejectedHandleRounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final": {
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1,
+        "pending": null
+      },
+      "completed": true
+    },
+    {
+      "id": "same-logical-100-rounds-last-handle-H100",
+      "N": 100,
+      "mode": "lastHandle",
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "pendingRecords": 1,
+      "pendingIsRound1": true,
+      "envelopeFrozen": true,
+      "envelopeCanonicalPreserved": true,
+      "allEnvelopesCanonicalEqual": true,
+      "beforeRetry": {
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatch": 100
+      },
+      "first": {
+        "mode": "lastHandle",
+        "result": "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED",
+        "dispatchDelta": 0,
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        }
+      },
+      "replayHandles": {
+        "OK": 1,
+        "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED": 99
+      },
+      "replayEnvelopes": {
+        "OK": 100
+      },
+      "rejectedHandleRounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final": {
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1,
+        "pending": null
+      },
+      "completed": false,
+      "error": "AssertionError [ERR_ASSERTION]: legal latest handle H100 must be accepted | + actual - expected"
+    },
+    {
+      "id": "same-logical-100-rounds-last-envelope-E100",
+      "N": 100,
+      "mode": "lastEnvelope",
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "pendingRecords": 1,
+      "pendingIsRound1": true,
+      "envelopeFrozen": true,
+      "envelopeCanonicalPreserved": true,
+      "allEnvelopesCanonicalEqual": true,
+      "beforeRetry": {
+        "econ": {
+          "gold": "300",
+          "bait": "0",
+          "revision": "0",
+          "nextSeq": "1"
+        },
+        "dispatch": 100
+      },
+      "first": {
+        "mode": "lastEnvelope",
+        "result": "OK",
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "replayHandles": {
+        "OK": 1,
+        "INVALID_ARGUMENT/RETRY_ENVELOPE_MODIFIED": 99
+      },
+      "replayEnvelopes": {
+        "OK": 100
+      },
+      "rejectedHandleRounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final": {
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "retained": 1,
+        "pending": null
+      },
+      "completed": true
+    },
+    {
+      "id": "same-seq-25-distinct-envelopes",
+      "seqs": [
+        "1"
+      ],
+      "retainedMax": 1,
+      "retainedFinal": 1,
+      "strongRecords": [
+        {
+          "seq": "1",
+          "pending": true,
+          "revoked": false,
+          "qty": "1"
+        }
+      ],
+      "envelopesMerged": false,
+      "preRecoverPendingSample": [
+        {
+          "round": 2,
+          "pendingSeqBeforeRecover": "1",
+          "pendingIsNew": true
+        },
+        {
+          "round": 3,
+          "pendingSeqBeforeRecover": "1",
+          "pendingIsNew": true
+        },
+        {
+          "round": 4,
+          "pendingSeqBeforeRecover": "1",
+          "pendingIsNew": true
+        }
+      ],
+      "pendingIsLatest": true,
+      "oldContexts": {
+        "H1": "STALE_COMMAND/RETRY_CONTEXT_REVOKED",
+        "E1": "STALE_COMMAND/RETRY_CONTEXT_REVOKED",
+        "H12": "STALE_COMMAND/RETRY_CONTEXT_REVOKED",
+        "dispatchDelta": 0
+      },
+      "retryPending": {
+        "result": "OK",
+        "dispatchDelta": 1,
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        }
+      },
+      "after": {
+        "latestReplay": "OK",
+        "oldReplay": "STALE_COMMAND/RETRY_CONTEXT_REVOKED",
+        "econ": {
+          "gold": "290",
+          "bait": "1",
+          "revision": "1",
+          "nextSeq": "2"
+        },
+        "dispatchTotalDelta": 2,
+        "retained": 1
+      },
+      "completed": true
+    }
+  ]
+}

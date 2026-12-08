@@ -1,0 +1,59 @@
+﻿{"step":"B01-npm-verify","command":"npm run verify","exitCode":0,"seconds":25.9,"at":"2026-12-07T23:09:17.7794067+08:00"}
+{"step":"B02-verify-be001","command":"npm run verify:be001","exitCode":0,"seconds":9.7,"at":"2026-12-07T23:09:27.6616503+08:00"}
+{"step":"B03-verify-be002","command":"npm run verify:be002","exitCode":0,"seconds":8.4,"at":"2026-12-07T23:09:36.1058360+08:00"}
+{"step":"B04-verify-be003","command":"npm run verify:be003","exitCode":0,"seconds":16.2,"at":"2026-12-07T23:09:52.3388739+08:00"}
+{"step":"B05-verify-be004","command":"npm run verify:be004","exitCode":0,"seconds":17.8,"at":"2026-12-07T23:10:10.1074527+08:00"}
+{"step":"B06-verify-be005","command":"npm run verify:be005","exitCode":0,"seconds":10.3,"at":"2026-12-07T23:10:20.4543222+08:00"}
+{"step":"B07-verify-be006","command":"npm run verify:be006","exitCode":0,"seconds":16.6,"at":"2026-12-07T23:10:37.0194419+08:00"}
+{"step":"B08-verify-be007","command":"npm run verify:be007","exitCode":0,"seconds":71.8,"at":"2026-12-07T23:11:48.8551852+08:00"}
+{"step":"B09-verify-be008","command":"npm run verify:be008","exitCode":0,"seconds":20.2,"at":"2026-12-07T23:12:09.0785701+08:00"}
+{"step":"B10-verify-be009","command":"npm run verify:be009","exitCode":0,"seconds":88.8,"at":"2026-12-07T23:13:37.8620232+08:00"}
+{"step":"B11-curve-consistency","command":"node --test tests/integration/curve-consistency.test.ts","exitCode":0,"seconds":0.4,"at":"2026-12-07T23:13:38.2573767+08:00"}
+{"step":"N00-fe000","command":"node tests/frontend/fe-000/run-node-tests.mjs","exitCode":0,"seconds":44.6,"at":"2026-12-07T23:15:42.0253830+08:00"}
+{"step":"N00-fe000","command":"node tests/frontend/fe-000/run-node-tests.mjs","exitCode":0,"seconds":43.2,"at":"2026-12-07T23:16:55.6818965+08:00"}
+{"step":"N01-fe001","command":"node tests/frontend/fe-001/run-fe001-tests.mjs","exitCode":2,"seconds":1.8,"at":"2026-12-07T23:16:57.6412458+08:00"}
+{"step":"N02-fe002","command":"node tests/frontend/fe-002/run-fe002-tests.mjs","exitCode":0,"seconds":15,"at":"2026-12-07T23:17:12.6151268+08:00"}
+{"step":"N03-fe002-r1","command":"node tests/frontend/fe-002-r1/run-fe002-r1-tests.mjs","exitCode":0,"seconds":3.3,"at":"2026-12-07T23:17:15.8731801+08:00"}
+{"step":"N04-fe002-r2","command":"node tests/frontend/fe-002-r2/run-fe002-r2-tests.mjs","exitCode":1,"seconds":7.7,"at":"2026-12-07T23:17:23.5648603+08:00"}
+{"step":"N05-fe002-r3","command":"node tests/frontend/fe-002-r3/run-fe002-r3-tests.mjs","exitCode":1,"seconds":5.4,"at":"2026-12-07T23:17:28.9497656+08:00"}
+{"step":"N06-fe002-r4","command":"node tests/frontend/fe-002-r4/run-fe002-r4-tests.mjs","exitCode":1,"seconds":3.3,"at":"2026-12-07T23:17:32.2285153+08:00"}
+{"step":"N07-fe002-r5","command":"node tests/frontend/fe-002-r5/run-fe002-r5-tests.mjs","exitCode":0,"seconds":6.7,"at":"2026-12-07T23:17:38.9796741+08:00"}
+{"step":"N08-fe003","command":"node tests/frontend/fe-003/run-fe003-tests.mjs","exitCode":0,"seconds":3.5,"at":"2026-12-07T23:17:42.4733118+08:00"}
+{"step":"N09-fe003-r1","command":"node tests/frontend/fe-003-r1/run-fe003-r1-tests.mjs","exitCode":0,"seconds":123,"at":"2026-12-07T23:19:45.5058926+08:00"}
+{"step":"N10-r2-02-provenance","command":"node --test tests/frontend/fe-003-r2/r2-02-provenance.test.mjs","exitCode":0,"seconds":115.3,"at":"2026-12-07T23:21:40.7812394+08:00"}
+{"step":"C00-build-web-mobile","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile","exitCode":1,"seconds":0.5,"at":"2026-12-07T23:22:03.3671617+08:00"}
+{"step":"C01-build-wechatgame","command":"node apps/game-client/scripts/build-cocos.mjs wechatgame","exitCode":1,"seconds":0.1,"at":"2026-12-07T23:22:03.6011360+08:00"}
+{"step":"C02-build-fe003-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev","exitCode":1,"seconds":0.1,"at":"2026-12-07T23:22:03.7025173+08:00"}
+{"step":"C03-build-fe002-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe002-dev","exitCode":1,"seconds":0.1,"at":"2026-12-07T23:22:03.8017491+08:00"}
+{"step":"C04-build-fe001-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe001-dev","exitCode":1,"seconds":0.1,"at":"2026-12-07T23:22:03.9001511+08:00"}
+{"step":"C05-build-s0","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-s0","exitCode":1,"seconds":0.1,"at":"2026-12-07T23:22:03.9991506+08:00"}
+{"step":"C00-build-web-mobile","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile","exitCode":0,"seconds":138.1,"at":"2026-12-07T23:24:55.7706491+08:00"}
+{"step":"C01-build-wechatgame","command":"node apps/game-client/scripts/build-cocos.mjs wechatgame","exitCode":0,"seconds":133.7,"at":"2026-12-07T23:27:09.6702956+08:00"}
+{"step":"C02-build-fe003-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev","exitCode":0,"seconds":81.7,"at":"2026-12-07T23:28:31.3839080+08:00"}
+{"step":"C03-build-fe002-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe002-dev","exitCode":0,"seconds":86.6,"at":"2026-12-07T23:29:58.0279811+08:00"}
+{"step":"C04-build-fe001-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe001-dev","exitCode":0,"seconds":88.3,"at":"2026-12-07T23:31:26.3198332+08:00"}
+{"step":"C05-build-s0","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-s0","exitCode":0,"seconds":59.7,"at":"2026-12-07T23:32:25.9766173+08:00"}
+{"step":"C06-typecheck-cocos","command":"npm run typecheck:cocos","exitCode":0,"seconds":5.7,"at":"2026-12-07T23:32:58.4997961+08:00"}
+{"step":"C07-isolation-audit","command":"node tests/frontend/fe-002-r1/audit-build-isolation.mjs --targets=web-mobile,web-mobile-fe002-dev,wechatgame,web-mobile-fe003-dev --out=\"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\isolation-audit.json\"","exitCode":0,"seconds":2,"at":"2026-12-07T23:33:00.6838056+08:00"}
+{"step":"C08-wechat-static-audit","command":"node tests/frontend/fe-000/verify-wechat-build.mjs apps/game-client/build/wechatgame \"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\wechat-build-audit.json\"","exitCode":0,"seconds":0.1,"at":"2026-12-07T23:33:00.8344918+08:00"}
+{"step":"N00-fe000","command":"node tests/frontend/fe-000/run-node-tests.mjs","exitCode":0,"seconds":43.8,"at":"2026-12-07T23:34:22.2130391+08:00"}
+{"step":"N01-fe001","command":"node tests/frontend/fe-001/run-fe001-tests.mjs","exitCode":0,"seconds":2.6,"at":"2026-12-07T23:34:24.9222323+08:00"}
+{"step":"N02-fe002","command":"node tests/frontend/fe-002/run-fe002-tests.mjs","exitCode":0,"seconds":3.7,"at":"2026-12-07T23:34:28.5841720+08:00"}
+{"step":"N03-fe002-r1","command":"node tests/frontend/fe-002-r1/run-fe002-r1-tests.mjs","exitCode":0,"seconds":3.3,"at":"2026-12-07T23:34:31.9326370+08:00"}
+{"step":"N04-fe002-r2","command":"node tests/frontend/fe-002-r2/run-fe002-r2-tests.mjs","exitCode":0,"seconds":7.9,"at":"2026-12-07T23:34:39.8412324+08:00"}
+{"step":"N05-fe002-r3","command":"node tests/frontend/fe-002-r3/run-fe002-r3-tests.mjs","exitCode":0,"seconds":14.3,"at":"2026-12-07T23:34:54.1470299+08:00"}
+{"step":"N06-fe002-r4","command":"node tests/frontend/fe-002-r4/run-fe002-r4-tests.mjs","exitCode":0,"seconds":4.8,"at":"2026-12-07T23:34:58.9743127+08:00"}
+{"step":"N07-fe002-r5","command":"node tests/frontend/fe-002-r5/run-fe002-r5-tests.mjs","exitCode":0,"seconds":6.7,"at":"2026-12-07T23:35:05.6350454+08:00"}
+{"step":"N08-fe003","command":"node tests/frontend/fe-003/run-fe003-tests.mjs","exitCode":0,"seconds":3.7,"at":"2026-12-07T23:35:09.3712757+08:00"}
+{"step":"N09-fe003-r1","command":"node tests/frontend/fe-003-r1/run-fe003-r1-tests.mjs","exitCode":0,"seconds":117.2,"at":"2026-12-07T23:37:06.5966396+08:00"}
+{"step":"N10-r2-02-provenance","command":"node --test tests/frontend/fe-003-r2/r2-02-provenance.test.mjs","exitCode":0,"seconds":113.9,"at":"2026-12-07T23:39:00.4733481+08:00"}
+{"step":"H00-fe003-persistence-25","command":"node tests/frontend/fe-003/verify-fe003-chrome-persistence.mjs","exitCode":0,"seconds":154,"at":"2026-12-07T23:41:43.6696578+08:00"}
+{"step":"H01-r2-01-10","command":"node tests/frontend/fe-003-r2/verify-fe003-r2-chrome.mjs --out=\"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\r2-01-review-green.json\" --label=fe003-r2-review-green","exitCode":0,"seconds":6.4,"at":"2026-12-07T23:41:50.2445327+08:00"}
+{"step":"H02-r1-7","command":"node tests/frontend/fe-003-r1/verify-fe003-r1-chrome.mjs --out-dir=\"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\r1-chrome\"","exitCode":0,"seconds":57.9,"at":"2026-12-07T23:42:48.1726689+08:00"}
+{"step":"H03-fe002-14","command":"node tests/frontend/fe-002/verify-fe002-web.mjs","exitCode":0,"seconds":16,"at":"2026-12-07T23:43:04.1542346+08:00"}
+{"step":"H04-real-mouse","command":"node tests/frontend/fe-002-r1/probe-real-ui-player-ops.mjs","exitCode":0,"seconds":13.5,"at":"2026-12-07T23:43:17.6721835+08:00"}
+{"step":"H05-corrupt-drift","command":"node tests/frontend/fe-002-r1/probe-p1-03-corrupt-drift.mjs --mode=green --out-dir=\"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\corrupt-drift\"","exitCode":0,"seconds":9.3,"at":"2026-12-07T23:43:26.9384449+08:00"}
+{"step":"H06-fe001-11","command":"node tests/frontend/fe-001/verify-fe001-web.mjs --out-dir=\"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\fe001-web\"","exitCode":0,"seconds":11.3,"at":"2026-12-07T23:43:38.2166925+08:00"}
+{"step":"H07-s0-40","command":"node tests/frontend/fe-000/verify-web-build.mjs --out-dir=\"E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\stage-e\\s0-web\"","exitCode":0,"seconds":239.5,"at":"2026-12-07T23:47:37.7346929+08:00"}
+{"step":"C09-sync-build","command":"node apps/game-client/scripts/sync-be009-runtime.mjs --build","exitCode":0,"seconds":13,"at":"2026-12-08T00:13:23.2262396+08:00"}
+{"step":"C10-sync-strict-cache","command":"node apps/game-client/scripts/sync-be009-runtime.mjs --strict-cache","exitCode":0,"seconds":0.9,"at":"2026-12-08T00:13:24.2934879+08:00"}

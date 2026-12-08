@@ -1,0 +1,1823 @@
+{
+  "schema": "fe003-trusted-build-cache-v1",
+  "builtAtUtc": "2026-12-08T07:25:58.906Z",
+  "backendVerifiedSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+  "frozenFingerprintSchema": "fe003-frozen-be009-fingerprint-v1",
+  "frozenFingerprintVerified": true,
+  "typescriptVersion": "5.9.3",
+  "nodeVersion": "v24.20.0",
+  "toolchain": {
+    "node": "v24.20.0",
+    "v8": "13.6.233.17-node.53",
+    "platform": "win32",
+    "arch": "x64",
+    "typescript": "5.9.3",
+    "typescriptLockResolved": "5.9.3",
+    "typescriptCompilerSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+    "cocosCreator": "3.8.8",
+    "tsconfigHashes": {
+      "tsconfig.base.json": "c956d090499ea12199514a5ac40cbb339daecceeacc07f0f0fa07fbafed53752",
+      "tsconfig.test.json": "3ab8d4ebeffd9ef3fae057ef409558c27b8ea48d7fb3794644c7e5c865f31939",
+      "tsconfig.cocos-consumer.json": "3373edb492cff8d5e6390e7d4f45593a70084e7b976c4421c4b8a22a4263547f"
+    }
+  },
+  "inputFileCount": 111,
+  "inputDigestSha256": "34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67",
+  "contractsDistIndexDtsSha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+  "combinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+  "syncedFileCount": 160,
+  "mjsModuleCount": 80,
+  "allDistManifestSha256": "2e3a6e260c0b0920d7445bbb1b27c20fa140eeb4fb075eabb77640f8a04c7984",
+  "allDistFiles": [
+    {
+      "relativePath": "packages/contracts/dist/index.d.ts",
+      "bytes": 44072,
+      "sha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781"
+    },
+    {
+      "relativePath": "packages/contracts/dist/index.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "relativePath": "packages/game-application/dist/ad-policy.d.ts",
+      "bytes": 2151,
+      "sha256": "7c8a66f47dffa9f59f066ef690792a57ee7fb7e4ba6db03fd1ec3e3a461c7397"
+    },
+    {
+      "relativePath": "packages/game-application/dist/ad-policy.js",
+      "bytes": 6457,
+      "sha256": "2eee82dc583b558a2db1c0bf27df68b1c156d05290ee8541bf6fa8947b68b0de"
+    },
+    {
+      "relativePath": "packages/game-application/dist/application.d.ts",
+      "bytes": 3605,
+      "sha256": "1b8d5f47e1e09b010c288c68ff2787dc2ad9c5e6fe0eb7e6a4945c3ea925b9cf"
+    },
+    {
+      "relativePath": "packages/game-application/dist/application.js",
+      "bytes": 71403,
+      "sha256": "17ac10d4fad81e2445daab6c2496d021e4597b3e6d5b8cda14ffd175f2ab3847"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/ad-policy.d.mts",
+      "bytes": 2152,
+      "sha256": "1d60240ea23fcd98e86c591c587c864e78936b9512952bae41d55264755dfdea"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/ad-policy.mjs",
+      "bytes": 6506,
+      "sha256": "4cd16731f00a76e07ba36f1a520eb3d0e8be886e9c2a19f2546bce8aab8ae89e"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/application.d.mts",
+      "bytes": 3607,
+      "sha256": "54f7837ccca3a8050fe2e27e1a02346445f9cafc22805d9a0fbfe9a24f0724b3"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/application.mjs",
+      "bytes": 71485,
+      "sha256": "fe78806d54a22f7e02c35cbe745e0128d32d31189dd6609f532e32caae0ee2c5"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/index.d.mts",
+      "bytes": 1681,
+      "sha256": "e2b2e9cbea51c46dc8923034617357fa00f240fe53fa87b5e4724bebf141bbc8"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/index.mjs",
+      "bytes": 1251,
+      "sha256": "394cf22b60eae93057a364c7f0d3438f107e5ac98f20f2f7de2cd81096ffa059"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/pagination.d.mts",
+      "bytes": 1001,
+      "sha256": "b0943c5c39bb7eae0ae8c1d2fe0c086b74ad1ce0227f53feb6f316967238735f"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/pagination.mjs",
+      "bytes": 7289,
+      "sha256": "a54e8a1ca2ec33e13445ae07e6faae221262d7f3ea6cc426afb2ee771f1bd1e1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/ports.d.mts",
+      "bytes": 2917,
+      "sha256": "a84603a38520005e92c1d09c960a50c93d00687b3eed653cc8d6fc6ee2b6ee63"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/ports.mjs",
+      "bytes": 803,
+      "sha256": "2b77742c348916bff802b51a750a71e6025831908d67ffc384a785e7148a9ef1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/queue.d.mts",
+      "bytes": 810,
+      "sha256": "ad4ac183a18f485724a395af3cd51d99a1130a92eb924ff42c372f086c6349bb"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/queue.mjs",
+      "bytes": 1130,
+      "sha256": "253ec6118087bf2a275b9c43b12377fe864afd2356b57975708562888cb94ef1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-domain-lock.d.mts",
+      "bytes": 1062,
+      "sha256": "e0ba1210dda2ad8ef4a34414e582a9b3544b9bb633a32f5597d5a242ea846abc"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-domain-lock.mjs",
+      "bytes": 541,
+      "sha256": "59ab1c3c20f9cc36c9e5754357097f47cb775ecc65b9c0ac58187f3b2715260e"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-format.d.mts",
+      "bytes": 2544,
+      "sha256": "05aec835cdb116185c8e87d3d7cd23c787daf2174afa3be8ba8b3408d463b5ca"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-format.mjs",
+      "bytes": 6504,
+      "sha256": "8f14ac2bbe75256364ac2f5309d102e0053d92fd74b0bab7319b9541f9e56666"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-migration.d.mts",
+      "bytes": 996,
+      "sha256": "6e1492811027e0c772dc74f6f7bcfc753bde8918f34ed2702db60134a89f8256"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-migration.mjs",
+      "bytes": 7447,
+      "sha256": "ee4e75732746c47d00652f77642280b45de36976bcae44e8e0a4b03ca33ef5ed"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-repository.d.mts",
+      "bytes": 4750,
+      "sha256": "91f8d64347bc199bdca18aa544efb95d17ee74b5dc6b6724d4fbdc8adb4f32e5"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-repository.mjs",
+      "bytes": 40185,
+      "sha256": "d3c466781cbdfb79ecf416921dce6e0646660372923df4490e66cd8623aac9e6"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-retention.d.mts",
+      "bytes": 972,
+      "sha256": "480394c34bf81ccc0e8304f4785350de88ab465431f7c02b6af81a829ff788ed"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-retention.mjs",
+      "bytes": 2941,
+      "sha256": "a554eb2247dca25bc1a7149771a7a3d568247ebeaf2022ff2b3fdfc0d8eb3d4c"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-schema.d.mts",
+      "bytes": 449,
+      "sha256": "4c59d4d813c9b5910df480bdcebdf3a940e2af4272734ca2111d11473aae6093"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-schema.mjs",
+      "bytes": 13534,
+      "sha256": "f3effd474e41939c11002fa4178c3c84cce9feffe2309ee1812fd272417eb51e"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-validation.d.mts",
+      "bytes": 3689,
+      "sha256": "b4a39bacd797718963a82797217d4ebc1bbec7b59a2f031a886764f79ee72b62"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/save-validation.mjs",
+      "bytes": 38394,
+      "sha256": "aec2347cc50ebcea7ab312b45ed593d4758f1df8a821bc91dba4f67efbb679a5"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/views.d.mts",
+      "bytes": 926,
+      "sha256": "85f48b38fbeb5df90fb7537b362da70657825dc314858888fdcea05a3729adf6"
+    },
+    {
+      "relativePath": "packages/game-application/dist/cocos/views.mjs",
+      "bytes": 41584,
+      "sha256": "ba425064dfb4d04e54ffc5c58642547de81bcb860f0a72dbd02efc523b8d50bf"
+    },
+    {
+      "relativePath": "packages/game-application/dist/index.d.ts",
+      "bytes": 1666,
+      "sha256": "5cec8cfe8512e375ebebc2a3dcd43f4ba97c2855127b5f23f4876d90ee0290ca"
+    },
+    {
+      "relativePath": "packages/game-application/dist/index.js",
+      "bytes": 1242,
+      "sha256": "53f89a151565c770a9ad402e989c2a1d1596c18b6f2813670161a26bb46766d2"
+    },
+    {
+      "relativePath": "packages/game-application/dist/pagination.d.ts",
+      "bytes": 1001,
+      "sha256": "b0943c5c39bb7eae0ae8c1d2fe0c086b74ad1ce0227f53feb6f316967238735f"
+    },
+    {
+      "relativePath": "packages/game-application/dist/pagination.js",
+      "bytes": 7256,
+      "sha256": "ef686a8e65d571132e497b0ce1bd22ec1823e17149f61c81b84c3929d1b8c9b1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/ports.d.ts",
+      "bytes": 2917,
+      "sha256": "a84603a38520005e92c1d09c960a50c93d00687b3eed653cc8d6fc6ee2b6ee63"
+    },
+    {
+      "relativePath": "packages/game-application/dist/ports.js",
+      "bytes": 803,
+      "sha256": "2b77742c348916bff802b51a750a71e6025831908d67ffc384a785e7148a9ef1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/queue.d.ts",
+      "bytes": 810,
+      "sha256": "ad4ac183a18f485724a395af3cd51d99a1130a92eb924ff42c372f086c6349bb"
+    },
+    {
+      "relativePath": "packages/game-application/dist/queue.js",
+      "bytes": 1130,
+      "sha256": "253ec6118087bf2a275b9c43b12377fe864afd2356b57975708562888cb94ef1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-domain-lock.d.ts",
+      "bytes": 1061,
+      "sha256": "9a938eb3c7dd9ed49483239f080bfae22b0032df050307f0c5cd6ad1f89030eb"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-domain-lock.js",
+      "bytes": 541,
+      "sha256": "59ab1c3c20f9cc36c9e5754357097f47cb775ecc65b9c0ac58187f3b2715260e"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-format.d.ts",
+      "bytes": 2543,
+      "sha256": "8e27e66a5dab949df4722d24084569a8eb6f7fe859c1a8449e3c666b7180075d"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-format.js",
+      "bytes": 6470,
+      "sha256": "e86623a8808d954f859c015ddcdcd949e589aef2a14d5a040dee6de029009ef9"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-migration.d.ts",
+      "bytes": 996,
+      "sha256": "6e1492811027e0c772dc74f6f7bcfc753bde8918f34ed2702db60134a89f8256"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-migration.js",
+      "bytes": 7380,
+      "sha256": "fa08411d9c4a131ebdb4e9a9cedcd5d621d8f05bad82fd0a82b2fa2e593f626a"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-repository.d.ts",
+      "bytes": 4750,
+      "sha256": "91f8d64347bc199bdca18aa544efb95d17ee74b5dc6b6724d4fbdc8adb4f32e5"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-repository.js",
+      "bytes": 40166,
+      "sha256": "70a565b0405ecd7fbfca2d7c7aa38c29dc471848cfa8a3062584f4d87add73f1"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-retention.d.ts",
+      "bytes": 972,
+      "sha256": "480394c34bf81ccc0e8304f4785350de88ab465431f7c02b6af81a829ff788ed"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-retention.js",
+      "bytes": 2925,
+      "sha256": "27827b0a48da185aa2a6a268437bff9098a2972f643a90ba4a4dff0f6700c07f"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-schema.d.ts",
+      "bytes": 449,
+      "sha256": "4c59d4d813c9b5910df480bdcebdf3a940e2af4272734ca2111d11473aae6093"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-schema.js",
+      "bytes": 13518,
+      "sha256": "432f8e712cb84e4d18881cbb5e3182669afcf806100b7b1cbb305701dc56f2b4"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-validation.d.ts",
+      "bytes": 3689,
+      "sha256": "b4a39bacd797718963a82797217d4ebc1bbec7b59a2f031a886764f79ee72b62"
+    },
+    {
+      "relativePath": "packages/game-application/dist/save-validation.js",
+      "bytes": 38301,
+      "sha256": "3c3f8c53feb07b32c2fd9acc4ba40be08416ffa00e8de69d9ad1ee5b0be2a205"
+    },
+    {
+      "relativePath": "packages/game-application/dist/views.d.ts",
+      "bytes": 926,
+      "sha256": "85f48b38fbeb5df90fb7537b362da70657825dc314858888fdcea05a3729adf6"
+    },
+    {
+      "relativePath": "packages/game-application/dist/views.js",
+      "bytes": 41517,
+      "sha256": "5e16233cb32df9dadb5c76ef57374a1501a06ec55b49841bcc66bf0ead431de8"
+    },
+    {
+      "relativePath": "packages/game-config/dist/canonical.d.ts",
+      "bytes": 431,
+      "sha256": "13270a6fec502f8920d6879e078cc01ad3153c2875b30e545f14c9a2e01b0613"
+    },
+    {
+      "relativePath": "packages/game-config/dist/canonical.js",
+      "bytes": 4590,
+      "sha256": "02a1965770b4723dbeceb91c3fad711dfacf0e17e525b77ef434b5c86a4cb67a"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/canonical.d.mts",
+      "bytes": 431,
+      "sha256": "13270a6fec502f8920d6879e078cc01ad3153c2875b30e545f14c9a2e01b0613"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/canonical.mjs",
+      "bytes": 4592,
+      "sha256": "b23c26806886b215d53d649a35f4618611414e3cfccc0b119e9d628f4cc5c531"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/config-api.d.mts",
+      "bytes": 1070,
+      "sha256": "c3f90e312448f1f88263d1c46d5d470e0d806a9b3aa82241d622fb43183876af"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/config-api.mjs",
+      "bytes": 7985,
+      "sha256": "1bc645167a17c6aa403643f640eb40366153606ead47f7efd76947309765f337"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/curve.d.mts",
+      "bytes": 1726,
+      "sha256": "5cab935e086b2fa8787862312f3ce3febdfb12809ce1f0590118c6d1c29ef00a"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/curve.mjs",
+      "bytes": 4884,
+      "sha256": "b94db82a718b1fad2a3b3a841d71ce1252fa750365a65084a5fb8a3c08a4ca39"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/index.d.mts",
+      "bytes": 677,
+      "sha256": "1e7b37794df7bd82bfb924c2ed4a20cebfe27ea0c222440ee6c8109123194eb6"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/index.mjs",
+      "bytes": 677,
+      "sha256": "a3f5ca6147b3ae7cf032cff707651fe70983720eaedc39ad582001682ec20679"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/json-schema.d.mts",
+      "bytes": 1631,
+      "sha256": "5a93ec627b170fb5b36d8fd4dbc62f4f03e002de7e43682fcd23805001f4e2a1"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/json-schema.mjs",
+      "bytes": 15302,
+      "sha256": "94ecab35b304c483bddf7abcfca67af5c6c5960e0c59a875bee1898ebe49c3c9"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/manifest.d.mts",
+      "bytes": 2066,
+      "sha256": "f24a72cf442702f68cde29ec8d69aaf326c3df7ec00bf85ff97f22fe1f6ac352"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/manifest.mjs",
+      "bytes": 7866,
+      "sha256": "80a897c6085ee3bb21b30a9ed9b356547613dccee7455583ba20af9961a01bf9"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/schema.d.mts",
+      "bytes": 1199,
+      "sha256": "031a1c62037f5df7798bdc5a912909178ee696b6af8b2f07361893765b771793"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/schema.mjs",
+      "bytes": 19807,
+      "sha256": "f8d939f5137068b12c3d295bee19a3144ad098d5e8a0ec82c4943a5953817002"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/semantics.d.mts",
+      "bytes": 880,
+      "sha256": "6146e3dae8ae2f0a2514ec6491be5198992a008606759c2e1da0cfd1a53d074e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/semantics.mjs",
+      "bytes": 101890,
+      "sha256": "a408bdd9a354920ab89dcd43c39ca5d043f33518acef23b97ff602e9cf51cb76"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/sha256.d.mts",
+      "bytes": 71,
+      "sha256": "e23a4988757e93a3991a821b7d3409ad3783a3c4651a8958cf717323060b8866"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/sha256.mjs",
+      "bytes": 3344,
+      "sha256": "7a6e74f257289e95aa037db3793551be3789a81e0d80da65dd3e5001e0772023"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/span.d.mts",
+      "bytes": 2537,
+      "sha256": "0878c16fec40ec47789870e71424bc6e0b0ed0f24a8487589301b36019482be3"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/span.mjs",
+      "bytes": 8650,
+      "sha256": "30ade65d6bfa365701841e30c3d54d95f18aecef36fa92b1e9486f1a90fd929d"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/strict-json.d.mts",
+      "bytes": 645,
+      "sha256": "2de4176f43c0e4e5666f51ebacccd18b35c69a7237104dd6675e29ede20bd92e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/strict-json.mjs",
+      "bytes": 6343,
+      "sha256": "ffc7bc8641ff97a77921aab3fec6a5aecfbce5d997f589e4464162fb07f217bf"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/sustain-difficulty-certification.d.mts",
+      "bytes": 551,
+      "sha256": "0731b7455c0729399124ae8fa8c621bfda67a35b081cbf5a4b5259898b2144df"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/sustain-difficulty-certification.mjs",
+      "bytes": 2607,
+      "sha256": "6c35c5e1acd372eba23b63e9bb045feb9c358ea6dc8df3b95b3fc6b87e5ff3f8"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/util.d.mts",
+      "bytes": 2832,
+      "sha256": "e76fc3b2d7cbf6786ce12a4062508b7218b7f539f38c3f4ce2bcfecf9b91ae3d"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/util.mjs",
+      "bytes": 6555,
+      "sha256": "27e046e3873f7b7e379f50cafdbc21f444c710f66998a40634f7c94f36d0b84e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/version-resolver.d.mts",
+      "bytes": 1162,
+      "sha256": "34c1c57c99fab34d0beed5dd0efe7d1e9367ba354227172020c6e677b06029e0"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/version-resolver.mjs",
+      "bytes": 3229,
+      "sha256": "8337fd42744042fa86369f9c4599aab002a61632e9b2186fd776fee3b40e1c7c"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/wait-rate-certification.d.mts",
+      "bytes": 238,
+      "sha256": "1adac41fb07e92b763b983f3edb5b85a6dff07f7f20f91bec1df6d381b39294e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/wait-rate-certification.mjs",
+      "bytes": 3909,
+      "sha256": "78de0560d08e23763c01602116303551cbbfef4496d571e5a2dc6eb84a95731a"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/work-quantization.d.mts",
+      "bytes": 1109,
+      "sha256": "794bf8c107d5e00e93240e7f4f0650c5b4cf9c195a78aee79574593bb9d4b88e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/cocos/work-quantization.mjs",
+      "bytes": 1313,
+      "sha256": "2dbb2374d484a1430523e974ec541010db4c8936abcfd6100b69d4a109c143fe"
+    },
+    {
+      "relativePath": "packages/game-config/dist/config-api.d.ts",
+      "bytes": 1070,
+      "sha256": "c3f90e312448f1f88263d1c46d5d470e0d806a9b3aa82241d622fb43183876af"
+    },
+    {
+      "relativePath": "packages/game-config/dist/config-api.js",
+      "bytes": 7980,
+      "sha256": "9b3ea2897a063069426e4c944286c4f451161c232e85c8568dba54b567fd3bec"
+    },
+    {
+      "relativePath": "packages/game-config/dist/curve.d.ts",
+      "bytes": 1726,
+      "sha256": "5cab935e086b2fa8787862312f3ce3febdfb12809ce1f0590118c6d1c29ef00a"
+    },
+    {
+      "relativePath": "packages/game-config/dist/curve.js",
+      "bytes": 4884,
+      "sha256": "b94db82a718b1fad2a3b3a841d71ce1252fa750365a65084a5fb8a3c08a4ca39"
+    },
+    {
+      "relativePath": "packages/game-config/dist/index.d.ts",
+      "bytes": 667,
+      "sha256": "6135278b7d331c040af813a2628e037ad037eab891d3242eef6207eda5499fd7"
+    },
+    {
+      "relativePath": "packages/game-config/dist/index.js",
+      "bytes": 667,
+      "sha256": "6c88a69a6ec7b0730f8d1a2f1b61d9edcb66a61a4b87e3ade30f524d0fe6b245"
+    },
+    {
+      "relativePath": "packages/game-config/dist/json-schema.d.ts",
+      "bytes": 1631,
+      "sha256": "5a93ec627b170fb5b36d8fd4dbc62f4f03e002de7e43682fcd23805001f4e2a1"
+    },
+    {
+      "relativePath": "packages/game-config/dist/json-schema.js",
+      "bytes": 15301,
+      "sha256": "1b2d774bba51d6becdb82882c8955eca42c51c98815f5ebbcfe027947630d7c7"
+    },
+    {
+      "relativePath": "packages/game-config/dist/manifest.d.ts",
+      "bytes": 2066,
+      "sha256": "f24a72cf442702f68cde29ec8d69aaf326c3df7ec00bf85ff97f22fe1f6ac352"
+    },
+    {
+      "relativePath": "packages/game-config/dist/manifest.js",
+      "bytes": 7864,
+      "sha256": "4cd3fbcc74f11f09bfff4ed4a8837f668a985095ddaf9dd89732e33ef3631b8c"
+    },
+    {
+      "relativePath": "packages/game-config/dist/schema.d.ts",
+      "bytes": 1197,
+      "sha256": "a4a581e3964d7a278fbe2996eeea061149712d07b06916bd75b164c27763ea07"
+    },
+    {
+      "relativePath": "packages/game-config/dist/schema.js",
+      "bytes": 19805,
+      "sha256": "04351e8d976b0fd8275d0a8c877f6099626a8e277709f6b26e333ed724b69d21"
+    },
+    {
+      "relativePath": "packages/game-config/dist/semantics.d.ts",
+      "bytes": 880,
+      "sha256": "6146e3dae8ae2f0a2514ec6491be5198992a008606759c2e1da0cfd1a53d074e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/semantics.js",
+      "bytes": 101884,
+      "sha256": "47d7796fb070aca8b8256cfba3d125fa038f18b58e8ce382bf3780b3fc121606"
+    },
+    {
+      "relativePath": "packages/game-config/dist/sha256.d.ts",
+      "bytes": 71,
+      "sha256": "e23a4988757e93a3991a821b7d3409ad3783a3c4651a8958cf717323060b8866"
+    },
+    {
+      "relativePath": "packages/game-config/dist/sha256.js",
+      "bytes": 3344,
+      "sha256": "7a6e74f257289e95aa037db3793551be3789a81e0d80da65dd3e5001e0772023"
+    },
+    {
+      "relativePath": "packages/game-config/dist/span.d.ts",
+      "bytes": 2537,
+      "sha256": "0878c16fec40ec47789870e71424bc6e0b0ed0f24a8487589301b36019482be3"
+    },
+    {
+      "relativePath": "packages/game-config/dist/span.js",
+      "bytes": 8650,
+      "sha256": "30ade65d6bfa365701841e30c3d54d95f18aecef36fa92b1e9486f1a90fd929d"
+    },
+    {
+      "relativePath": "packages/game-config/dist/strict-json.d.ts",
+      "bytes": 645,
+      "sha256": "2de4176f43c0e4e5666f51ebacccd18b35c69a7237104dd6675e29ede20bd92e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/strict-json.js",
+      "bytes": 6342,
+      "sha256": "e0ea53d7a1b9d01e43e3c372125e84dd27bab9b440f153bef9d32521918a6685"
+    },
+    {
+      "relativePath": "packages/game-config/dist/sustain-difficulty-certification.d.ts",
+      "bytes": 551,
+      "sha256": "0731b7455c0729399124ae8fa8c621bfda67a35b081cbf5a4b5259898b2144df"
+    },
+    {
+      "relativePath": "packages/game-config/dist/sustain-difficulty-certification.js",
+      "bytes": 2607,
+      "sha256": "6c35c5e1acd372eba23b63e9bb045feb9c358ea6dc8df3b95b3fc6b87e5ff3f8"
+    },
+    {
+      "relativePath": "packages/game-config/dist/util.d.ts",
+      "bytes": 2832,
+      "sha256": "e76fc3b2d7cbf6786ce12a4062508b7218b7f539f38c3f4ce2bcfecf9b91ae3d"
+    },
+    {
+      "relativePath": "packages/game-config/dist/util.js",
+      "bytes": 6555,
+      "sha256": "27e046e3873f7b7e379f50cafdbc21f444c710f66998a40634f7c94f36d0b84e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/version-resolver.d.ts",
+      "bytes": 1162,
+      "sha256": "34c1c57c99fab34d0beed5dd0efe7d1e9367ba354227172020c6e677b06029e0"
+    },
+    {
+      "relativePath": "packages/game-config/dist/version-resolver.js",
+      "bytes": 3226,
+      "sha256": "a7bda5ffe9bbbb9220635126f975505e0c98bbbd8e80208e657461f25404a772"
+    },
+    {
+      "relativePath": "packages/game-config/dist/wait-rate-certification.d.ts",
+      "bytes": 238,
+      "sha256": "1adac41fb07e92b763b983f3edb5b85a6dff07f7f20f91bec1df6d381b39294e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/wait-rate-certification.js",
+      "bytes": 3908,
+      "sha256": "2523fe60e4ade02a221c1a0503401932324207cdd01c9e6f230a44dbb6f6180f"
+    },
+    {
+      "relativePath": "packages/game-config/dist/work-quantization.d.ts",
+      "bytes": 1109,
+      "sha256": "794bf8c107d5e00e93240e7f4f0650c5b4cf9c195a78aee79574593bb9d4b88e"
+    },
+    {
+      "relativePath": "packages/game-config/dist/work-quantization.js",
+      "bytes": 1313,
+      "sha256": "2dbb2374d484a1430523e974ec541010db4c8936abcfd6100b69d4a109c143fe"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/advance.d.mts",
+      "bytes": 165,
+      "sha256": "2a5df68b91c54c44faf55ec7e8fd87cd2440b1ed1e9d59e3051eb92f759166b9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/advance.mjs",
+      "bytes": 8226,
+      "sha256": "cefce5c5fe0748634660f8a6e53cab5b02b45d5c3b14937fc4bb98d3d57c2425"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/bite.d.mts",
+      "bytes": 329,
+      "sha256": "50dacf6dfbf5d034600743a55d2e80635840cd70ad418a95f8c7799a76677381"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/bite.mjs",
+      "bytes": 5503,
+      "sha256": "61a194d04475654d8e5b03675475c2d49a15685917b7f921efd8249227910974"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/catch-facts.d.mts",
+      "bytes": 1317,
+      "sha256": "f0e5b62686932e93dd2658e110aa9ee80a8862177b427158cec35838a1f85a51"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/catch-facts.mjs",
+      "bytes": 8681,
+      "sha256": "a2953b65fd02891e2da61e88ca5776ddd4e300eab84b9906455f35d5b157ef8f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/commands.d.mts",
+      "bytes": 771,
+      "sha256": "47d0515ff9e54932c650fe029754a5241c77b86083f81eaa0fff333b6db42ad8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/commands.mjs",
+      "bytes": 48251,
+      "sha256": "db60634cec78f08c150137d34ee4acc807e1811a33bf134fb09928ffae805659"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/gold.d.mts",
+      "bytes": 874,
+      "sha256": "fa1906b024ed5a4362be7d64280ac0ec40561a241e2745d873930afc793cc793"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/gold.mjs",
+      "bytes": 2770,
+      "sha256": "90170f1f5fc071375e1ef24013ad61d168c9de7abd4bb7f869e131b384d912ba"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/index.d.mts",
+      "bytes": 1181,
+      "sha256": "8b0b5e1c05b0c7a23889aa1ceb98f5cc3d7f5acc8fd5665dea6f1120b292196e"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/index.mjs",
+      "bytes": 1504,
+      "sha256": "36e7fd5490918091538ac90387af0571f7bd789b77fc40f0c3e78cb68cdfee5a"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/ownership.d.mts",
+      "bytes": 1184,
+      "sha256": "ddc08b14dbe05f82bc3ad9f807f8b872c79ed0bb539f96646d641caaeb3677c4"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/ownership.mjs",
+      "bytes": 5211,
+      "sha256": "2b32ca5779ef000d62f747a2909c38e58f0de5f36b3152c5fe2f48228f23c306"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/rewards.d.mts",
+      "bytes": 4292,
+      "sha256": "ee57e227082962c44140492d43d9466562fded654cd4688e37f253a5ffaec25b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/rewards.mjs",
+      "bytes": 22664,
+      "sha256": "5daa49c97284cd0d28da14fc2a5afa2823efc546083a77e98b136aa2af22e2d2"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/settle.d.mts",
+      "bytes": 706,
+      "sha256": "249d50725628b36fd4bf17b96b4e33bb0d0743108739570eb97038917061c59b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/settle.mjs",
+      "bytes": 13533,
+      "sha256": "7175b04e51649102bb6665f43546509e725e3c9a7bcc41182dc0f6e644aa6782"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/settlement-assets.d.mts",
+      "bytes": 913,
+      "sha256": "df164ac9a29a34de3d687ce992804fb7746e791d2a1b8dd91713f5e7f45ae601"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/settlement-assets.mjs",
+      "bytes": 8770,
+      "sha256": "754dd2702a080118bfd228695919b699dd2ddbafa18694c4e8567c4cb243cb36"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/settlement.d.mts",
+      "bytes": 662,
+      "sha256": "b877c214e99451c82daa2f53198c12fc2110beec0d18382ff2b4fa9bd7e42273"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/settlement.mjs",
+      "bytes": 3274,
+      "sha256": "74367c4b68398418da4d4250d8b1a4a73c2afd78376fe2b509b452e5f90f31ef"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/stages.d.mts",
+      "bytes": 1073,
+      "sha256": "1549979ace9f6428d0c3cfd572a4bb987b3eb80f0e1079d0233e6f927ad4215a"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/stages.mjs",
+      "bytes": 10094,
+      "sha256": "95d688f4eae3fe54d336cf4a277757a6ede3fb8960c00f286feedfa918d722ce"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/start.d.mts",
+      "bytes": 756,
+      "sha256": "442d07f38f366529164b8efec077e82cf61afb628bb2c77a99199e4e06bed271"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/start.mjs",
+      "bytes": 11435,
+      "sha256": "2b50a15f0095f5cf317640c4bf8c59576c37ba008f98f9b1793f44c8788b99f3"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/state.d.mts",
+      "bytes": 42784,
+      "sha256": "b4087b05c97a24f4d099eb4d63a3644bc249d856717ae8c919aa635918be9e32"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/state.mjs",
+      "bytes": 8066,
+      "sha256": "60bed98176e398bbae9def46c3175622e9395dca27d38126611dd209295b9ea8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/terminal.d.mts",
+      "bytes": 441,
+      "sha256": "d1488ced2cf47a346f28de62a7ced8450253eb1ee92a26369a203f0b57b8c689"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/terminal.mjs",
+      "bytes": 9042,
+      "sha256": "0740e3473bf31175684b29ecf99e79ce661dbfcc16b247e22105a1505ffd5973"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/world.d.mts",
+      "bytes": 566,
+      "sha256": "d8a187d3a1596aef75421e117a9688d998117d83d6b233929e4dfc7e8b047bbb"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/engine/world.mjs",
+      "bytes": 3532,
+      "sha256": "16fc06c39da2f384d0ba4db51fa995e4bbd597e1a9de8057c9152d0a8492d7ee"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/condition.d.mts",
+      "bytes": 756,
+      "sha256": "d5812d173afc97aaea86a6ada665fa3d1acfb61630871891c5da9290786e900b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/condition.mjs",
+      "bytes": 3253,
+      "sha256": "b6ada49b98cbfe4b4db56c4a04ef945d919b298ffbd8f45501aa4b1b1ba97832"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/environment-data.d.mts",
+      "bytes": 24545,
+      "sha256": "40c5c69b0c7bd4caef5cbd98c6b5975e13dd34bf933780e49358c7eea767f2fd"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/environment-data.mjs",
+      "bytes": 5062,
+      "sha256": "e9fd4daa81d9745d40e94871f7e619bae0f3dcbeb53e7eca041dc113dbc112bf"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/index.d.mts",
+      "bytes": 453,
+      "sha256": "da77520073a2300f3506b7bb474443d9d16196971786f903a3893f35d6f279ce"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/index.mjs",
+      "bytes": 318,
+      "sha256": "7d28e4d2361a39865dd8f2f51b786605fa59ec21d7a7e386c00ee54177e1e583"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/projection.d.mts",
+      "bytes": 660,
+      "sha256": "825baf45fea89de762fc2773b63e171507782cab882521a7eed957fc71899ff1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/projection.mjs",
+      "bytes": 2317,
+      "sha256": "6af25947c9a4b89a98345958f6a9849a8f033ac4711142ea2ee08d1557f7bddd"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/scheduler.d.mts",
+      "bytes": 1180,
+      "sha256": "89120fe72b02b8c864859c9bdbb43eadf36bfe35add779b004d1ad0507662605"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/scheduler.mjs",
+      "bytes": 10569,
+      "sha256": "fb39592b72612c55835816189b55e4485fe329d952993a4c4cc64d39fdecf5e7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/weather.d.mts",
+      "bytes": 415,
+      "sha256": "4a5729712393cebd5c3be1f0b64c1e43160a7eb7908cc245f74d758b1e6616c3"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/weather.mjs",
+      "bytes": 2881,
+      "sha256": "cb76b6fe1d09a8d7209a07cd490c359ee45b8988c593388cc010a2c4af13b38e"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/world-time.d.mts",
+      "bytes": 1049,
+      "sha256": "0b939ab94a4c75eea5e6918a08dff3e412b290af177850ccdc1a7ebec74fb785"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/environment/world-time.mjs",
+      "bytes": 3168,
+      "sha256": "70df9df8cebbe4fa3458aff6e2c33e0da00761d8efe5618c1d4b20086d37a22d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/faults.d.mts",
+      "bytes": 780,
+      "sha256": "4ec2ee65c0f66365d4d7d7445abd6f080ac644b0ef61fe7240c11e5816dc1575"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/faults.mjs",
+      "bytes": 427,
+      "sha256": "cf04d8e0e6a03e763f89fa1a49f14b72b89671066258cc7c3a41f36e333d09e2"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/draw.d.mts",
+      "bytes": 1373,
+      "sha256": "668c467e6fe684834d05126c5440a20f6994fef64e7fb19b3097d01e090ce53d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/draw.mjs",
+      "bytes": 3328,
+      "sha256": "200965df5cbffc4af5cfbe2fd31d4cb983734428b8d46127ba4752c061c83887"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/index.d.mts",
+      "bytes": 244,
+      "sha256": "bf7e0bc64bbe53bc7cb4a511135e7510c246f30bd9a68982fbe99d8190f16e85"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/index.mjs",
+      "bytes": 244,
+      "sha256": "779f945be8c70c4b640d357b0bd92ad56470f8877735d1ed502dc3b5b1f65871"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/nat.d.mts",
+      "bytes": 1015,
+      "sha256": "546d5b7e985080cf31406d282cdf47c59c951ae9d62c443ae386a0d1266506c7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/nat.mjs",
+      "bytes": 1654,
+      "sha256": "e5832c7c2f62bff8e2253d12a0cf31e1c7d2c69d8224b6033873ba499f3edf6a"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/numeric.d.mts",
+      "bytes": 1978,
+      "sha256": "0c2e788a15bbd09769489f8ff26d0ed031935dfd9382ec6aabbcbacfd4c21048"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/math/numeric.mjs",
+      "bytes": 9193,
+      "sha256": "3394462a8ad06a49e0579368945e41a5a2d1ee624d8780bf8b239d8cc344710c"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/admission.d.mts",
+      "bytes": 307,
+      "sha256": "4adec25b225021ecda6e9424fe8c4c8933fd82e6e09673cef11956155a03a16b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/admission.mjs",
+      "bytes": 6152,
+      "sha256": "cee9dee614564365d172e2ef0c0b8aaf8e7ac10183f04ad4d28ad09df5d541b5"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/aquarium.d.mts",
+      "bytes": 568,
+      "sha256": "4cdb79235069fb524897ca4cfbaa464c49db0ba672070109da9da10a43dcef00"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/aquarium.mjs",
+      "bytes": 840,
+      "sha256": "c9aaf74d9e6949f2fba87e1814529676a1d2fbc8688940d2a7dfb3f0ff425c66"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/capture.d.mts",
+      "bytes": 154,
+      "sha256": "a0218a8d429dea08aad7f7aa83c7611b45c5c2859f06ee2f7cfde1c6ad7d0a58"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/capture.mjs",
+      "bytes": 9883,
+      "sha256": "b09ffd2eb5858f5e1004f9b7bb393ead01e607c6dd17875fcbd733ea008fbc4d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/conditions.d.mts",
+      "bytes": 3112,
+      "sha256": "2fd3800a16117bf6bdf095ce0c77deb15c8b9ef89513ed6028585f58f9cf1ae1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/conditions.mjs",
+      "bytes": 19397,
+      "sha256": "70abf0fd5a5bb75f144cb0d2e1c8d89e1605d3ec380fc64634105e278685a969"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/distribution-math.d.mts",
+      "bytes": 634,
+      "sha256": "0847f84621dc9cf515b764a534a2a19e242d49c784bcf60f3e9f58870fcaef46"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/distribution-math.mjs",
+      "bytes": 1784,
+      "sha256": "75681fee70af1abfe0a6ee767e8caa3966ac60bad9f80d21a41aea22815e0194"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/distribution.d.mts",
+      "bytes": 341,
+      "sha256": "ae3afdd6bb6094a16016516b764053e784855dec2a2ef25ec09b579c859614ce"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/distribution.mjs",
+      "bytes": 8757,
+      "sha256": "cc0bfb0368187ada0c182da1ce7e318a5659e1a6b01805c3eab88693bc05e054"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/economy.d.mts",
+      "bytes": 286,
+      "sha256": "4503b4243e79dbd1916df471bbde260f69f00febcfc2468edeecc36065140fe4"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/economy.mjs",
+      "bytes": 3642,
+      "sha256": "bc0942e2db250c41d67397ac0360799de62568c6b5179e2d4b1d41b1ecb8262e"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/experience.d.mts",
+      "bytes": 860,
+      "sha256": "d5e1e16c2f65625e519aa4512427c8ea206c29db385e8fec584db835a6df7b56"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/experience.mjs",
+      "bytes": 9101,
+      "sha256": "3bdd7e259c3e445953b633f042b1a48de222624cbb1064bec14664254232dee4"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/index.d.mts",
+      "bytes": 791,
+      "sha256": "ea8ddcf6e776758cc5bd862ac3a41d09d5fc6478e96281c815ad1e1ea357ca3c"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/index.mjs",
+      "bytes": 1398,
+      "sha256": "8389be5abb39b029ec5283c30a635af5032fa5d710ad390c96353453ff29d27d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/individual.d.mts",
+      "bytes": 207,
+      "sha256": "b338fe4fa4c4dcbe319315ed09c58f2d7e26030a53d51a1ab30905e6dc8d6d8b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/individual.mjs",
+      "bytes": 4272,
+      "sha256": "9ba4c997c3bfe9b865345ea1a6e1b62099ec3cddbf3434c6c9144fbfa37715d9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/invariants.d.mts",
+      "bytes": 1200,
+      "sha256": "f974468bd1e2c25932661bbf0ba33e533718ae146aaa08ef039354eaccfc3b5b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/invariants.mjs",
+      "bytes": 1816,
+      "sha256": "fc89dc4912fff6424769c434ad1f24d4cc1a918465ed4d62ad20a28ffb86590f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/model-environment.d.mts",
+      "bytes": 757,
+      "sha256": "564c21f48532daa72d38bdaa693344e982f3920fa4a9bb0713e8c3e2305aa892"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/model-environment.mjs",
+      "bytes": 4271,
+      "sha256": "1a4d788f56f1692f760d33aca115d938ef9ef69b8aee6c26b9c6b4c4ca735b45"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/stats.d.mts",
+      "bytes": 120,
+      "sha256": "eb43f62186d091964637a88c811c1b26118ab716d1be1e0b8747c072322d4428"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/stats.mjs",
+      "bytes": 583,
+      "sha256": "25138ac29922ce388f50470c475e16a242b43cfaa976902f46c0807edb515407"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/time.d.mts",
+      "bytes": 274,
+      "sha256": "7851a07cf312663288cc000fb0d50224addac9b005e73c1e94242158055d8249"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/models/time.mjs",
+      "bytes": 5464,
+      "sha256": "28d15f2fafabc82526827803d9c9d5867631e6ca6e226baa24d0885a3eb83e2f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/index.d.mts",
+      "bytes": 268,
+      "sha256": "69cbabc066ce41089637cc3c156f49b6cc21e99bfd71cf8465b7e58c69576787"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/index.mjs",
+      "bytes": 268,
+      "sha256": "bb87a79f4b1bd9eec412ea278e518da354196aec2253ed72e6fa2fed0d51777d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/random-api.d.mts",
+      "bytes": 1340,
+      "sha256": "b58c881ecbc2d672abf65e25ffb25d6061951b327c900322dd901de7a269d5de"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/random-api.mjs",
+      "bytes": 2015,
+      "sha256": "b7a5512bda40e9d61923ec36e441593d0805f25066c2835781a7e2f41da6942b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/streams.d.mts",
+      "bytes": 1039,
+      "sha256": "829e88001a6ce4176e5e7aaee28bbaed791cd8c3b2ba6727ea85a618e75a266f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/streams.mjs",
+      "bytes": 2573,
+      "sha256": "12fd23a36db0d07a624c500379d561259144073586e819f9d897610ae789f589"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/utf8.d.mts",
+      "bytes": 60,
+      "sha256": "05b4c02bef2c8de15fb9bec8508f31866dd3d7cf46d26cc333eb6170034736d1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/utf8.mjs",
+      "bytes": 1399,
+      "sha256": "14988bacfa2333145e4af85b686616954b9965f0de45887d2a9cc8551721b5bb"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/xoshiro.d.mts",
+      "bytes": 1569,
+      "sha256": "c0036136ba831ea175d916ba016baeeeec060841e2939f19b73597104c9b47bf"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/random/xoshiro.mjs",
+      "bytes": 4159,
+      "sha256": "ac57cc4d2da88858589c276fc691831fd4ac638b043a9787f2351ed9fec60a67"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/canonical-json.d.mts",
+      "bytes": 904,
+      "sha256": "a8bbc5bbecfc4f8f3e8c7d0ee5375b80f70d9e18b6351df766badd96194b1759"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/canonical-json.mjs",
+      "bytes": 4631,
+      "sha256": "e71ce36e591b31378bf089367602fd7fe3378e8d58c9a86e2a204d921724544d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/index.d.mts",
+      "bytes": 633,
+      "sha256": "b512391bd8bc7c0d211a5c6daa5575e31f09363791ec51423d9e7d40478092d5"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/index.mjs",
+      "bytes": 633,
+      "sha256": "bef977fad3e0111f4da3dbcca65a425275ba57619fc24291facf88a148c9daab"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/migration.d.mts",
+      "bytes": 238,
+      "sha256": "34adbf084a8c000f078d1f75a59455fc107a0a7a7de21e35c9ae073e6e62acb8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/migration.mjs",
+      "bytes": 6962,
+      "sha256": "b9cc375e9aa7efb13221a6a46315984488b587be19d72e052e8108a0ea0aded7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/offline.d.mts",
+      "bytes": 1896,
+      "sha256": "df6efc16e86a97b438d631bfcdf448b9e435e543b042f4f71a8e887a58adcf78"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/offline.mjs",
+      "bytes": 13333,
+      "sha256": "afcad73403ba1658ad90274b790ebb8d2374f62b886054568cc95f11bad6a0ff"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/prng.d.mts",
+      "bytes": 1140,
+      "sha256": "cdb9ca0c560494117bac5dfdb6c48b61082339720e7f6d00e9a6d8e9d1fcb8e0"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/prng.mjs",
+      "bytes": 4216,
+      "sha256": "bb4e2eaae1f2c7b39ed7543db76dd1d3d376bacaec1b0d9b4dad1fa6d492cdc2"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/save.d.mts",
+      "bytes": 1869,
+      "sha256": "c953147d17043ef96815e583bbd5d6e6b8a101e44c93b3439fbc9380ec730e12"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/save.mjs",
+      "bytes": 24880,
+      "sha256": "8f74d8baa989796aecd0d1613b59d6f95925b4b8b06201ed7bbb758f85118e2c"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/sha256.d.mts",
+      "bytes": 126,
+      "sha256": "07d65ce79bf5083878bd7164483d6f6d993363315e83dc25b2e173aa7e241528"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/sha256.mjs",
+      "bytes": 3786,
+      "sha256": "30051bb75794ac7c11fdb92bcea51b69bb39527eddef293c21f972d1460b6825"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/time.d.mts",
+      "bytes": 1671,
+      "sha256": "d75d24a9b24ad15a7f24f1205735e9e1f64f187cb3aee56b7876a436c8be99f3"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/time.mjs",
+      "bytes": 4610,
+      "sha256": "3dec3e0ea5417559fd899e6e0b379beea0ea70a4c518511996915d6c6ff4b6a7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/types.d.mts",
+      "bytes": 3620,
+      "sha256": "69f696b3ed6688c240d9d1f1780b42fe49b74238f7a67c3d0925286b4d780214"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/spike/types.mjs",
+      "bytes": 350,
+      "sha256": "6877147622d1e4e81523fced0dab38659f3736c0a9ec8ffd4093a0607287c069"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/time/clock.d.mts",
+      "bytes": 1519,
+      "sha256": "ea54dc4b6c7d6b0bf3ae93b19c45ecab5fd4fe3d86cec40dbb3e0e7ae7c2d8bf"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/time/clock.mjs",
+      "bytes": 2287,
+      "sha256": "dcc2ece1023cb83a651509d67069f3cea55c9249d686c8d9a7a1149f092b31ee"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/time/index.d.mts",
+      "bytes": 184,
+      "sha256": "e64c18015994e2abfa6708f2aa0ffb402019ced79b9ef83d80b7094ef711c663"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/time/index.mjs",
+      "bytes": 184,
+      "sha256": "6b5de848686fb5283a3489773e998c202169dbffe91a426c712431a220461cee"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/time/work.d.mts",
+      "bytes": 2839,
+      "sha256": "a2d8ecbef1507d8eb2e51f7184b8bb20c1a5d6b31ba95f3933d7f5f91269ddd8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/cocos/time/work.mjs",
+      "bytes": 4618,
+      "sha256": "312107ea53db1ff732cb6d5a90e8f26823e223396f63afa22c1fb28e59dc14e1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/advance.d.ts",
+      "bytes": 165,
+      "sha256": "2a5df68b91c54c44faf55ec7e8fd87cd2440b1ed1e9d59e3051eb92f759166b9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/advance.js",
+      "bytes": 8217,
+      "sha256": "8a422e231b7b7dd176e2d3ef38596073e103d4841ac09d51b78eb776ef0374e2"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/bite.d.ts",
+      "bytes": 329,
+      "sha256": "50dacf6dfbf5d034600743a55d2e80635840cd70ad418a95f8c7799a76677381"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/bite.js",
+      "bytes": 5493,
+      "sha256": "c85c94bd54b509fc9c1079b31f4a8eec2ced74a3d05d0e5f2364da99536f7d30"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/catch-facts.d.ts",
+      "bytes": 1317,
+      "sha256": "f0e5b62686932e93dd2658e110aa9ee80a8862177b427158cec35838a1f85a51"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/catch-facts.js",
+      "bytes": 8677,
+      "sha256": "f632e0c3f6d0078f0fcfd4260cccca34e89402f42155c96e31c8aa2d3d37301e"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/commands.d.ts",
+      "bytes": 771,
+      "sha256": "47d0515ff9e54932c650fe029754a5241c77b86083f81eaa0fff333b6db42ad8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/commands.js",
+      "bytes": 48238,
+      "sha256": "9680dba16eed84af59b1de59a974b62b8395b41bcded19eb1a716d9f065347a9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/gold.d.ts",
+      "bytes": 874,
+      "sha256": "fa1906b024ed5a4362be7d64280ac0ec40561a241e2745d873930afc793cc793"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/gold.js",
+      "bytes": 2767,
+      "sha256": "c8e6d0c4c47b3a663d450272f1b52d11157eadf47d6f7858173a5114616c12ff"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/index.d.ts",
+      "bytes": 1169,
+      "sha256": "3ebdf83c1d29e3a56ffe226b55f31b0555173bd4aee153f183a40767248e6d86"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/index.js",
+      "bytes": 1487,
+      "sha256": "e94f5f777d79b517535b1ec1aeaf00eca5cb10ad910aaabe15770da4fd6a81eb"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/ownership.d.ts",
+      "bytes": 1184,
+      "sha256": "ddc08b14dbe05f82bc3ad9f807f8b872c79ed0bb539f96646d641caaeb3677c4"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/ownership.js",
+      "bytes": 5205,
+      "sha256": "60032082982cab080761c683f5f674c86735cf564bda448845d702ca488b3051"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/rewards.d.ts",
+      "bytes": 4292,
+      "sha256": "ee57e227082962c44140492d43d9466562fded654cd4688e37f253a5ffaec25b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/rewards.js",
+      "bytes": 22654,
+      "sha256": "8678d69b908f6ef926262034cf5461c5f3a533d2dacae097e7792070a6106a3b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/settle.d.ts",
+      "bytes": 705,
+      "sha256": "fa64d72915937acf0e955a1a3cc543807c3e06e6333f777a363ab1bfa710df02"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/settle.js",
+      "bytes": 13522,
+      "sha256": "53758b82ef05718accedb3fa2557638af3bd3558a09a6a046504a05321769352"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/settlement-assets.d.ts",
+      "bytes": 913,
+      "sha256": "df164ac9a29a34de3d687ce992804fb7746e791d2a1b8dd91713f5e7f45ae601"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/settlement-assets.js",
+      "bytes": 8763,
+      "sha256": "44153989b6940bc16e2dc53154b1a8da735bd90fd9bdeb2fd94e1c28452fd515"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/settlement.d.ts",
+      "bytes": 662,
+      "sha256": "b877c214e99451c82daa2f53198c12fc2110beec0d18382ff2b4fa9bd7e42273"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/settlement.js",
+      "bytes": 3270,
+      "sha256": "b6d32a6961a910d057c37b712a1f946f4ca3ffdc3ebd6575ac95cd52dd1ec0f6"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/stages.d.ts",
+      "bytes": 1073,
+      "sha256": "1549979ace9f6428d0c3cfd572a4bb987b3eb80f0e1079d0233e6f927ad4215a"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/stages.js",
+      "bytes": 10086,
+      "sha256": "f65c0226a133f5a95f4d87169201c651c5bf44730f0f2005de6e399c43a0265f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/start.d.ts",
+      "bytes": 756,
+      "sha256": "442d07f38f366529164b8efec077e82cf61afb628bb2c77a99199e4e06bed271"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/start.js",
+      "bytes": 11428,
+      "sha256": "a140ddb4b514ea65c13a681abd3d685c840cfd5a8b166c73466be2eb0f973172"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/state.d.ts",
+      "bytes": 42784,
+      "sha256": "b4087b05c97a24f4d099eb4d63a3644bc249d856717ae8c919aa635918be9e32"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/state.js",
+      "bytes": 8062,
+      "sha256": "e7a29bbe5af9c1ef08397b4358c2d69d0c6440f1b50369eefbe6505c18e95fae"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/terminal.d.ts",
+      "bytes": 441,
+      "sha256": "d1488ced2cf47a346f28de62a7ced8450253eb1ee92a26369a203f0b57b8c689"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/terminal.js",
+      "bytes": 9036,
+      "sha256": "99e21c49b87165894e17bec990fe9ff430bc0f4ba9c5ac5af404df775d463023"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/world.d.ts",
+      "bytes": 565,
+      "sha256": "ef64efdb22a9b1d0d01e5284a5e195872bcb046a8dbea3e040cc663858702e03"
+    },
+    {
+      "relativePath": "packages/game-core/dist/engine/world.js",
+      "bytes": 3528,
+      "sha256": "f7effefcb236a82df13ff5961ecfb8955e2e05cbe59deeb565aed655e9d1ffc7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/condition.d.ts",
+      "bytes": 756,
+      "sha256": "d5812d173afc97aaea86a6ada665fa3d1acfb61630871891c5da9290786e900b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/condition.js",
+      "bytes": 3251,
+      "sha256": "8caf4bd909fd093d29dc9627c7308d80397aa5bf2d133fffb7f151c0df776d0b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/environment-data.d.ts",
+      "bytes": 24544,
+      "sha256": "0819c4fe99ec0eef683bdb0a0c3926def50938c9e9b65014dee76f3fb935d8d4"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/environment-data.js",
+      "bytes": 5058,
+      "sha256": "8c007005f91ad7eac724610c8eee9c612a1951b25b98cd13298dc45b93f1a3c3"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/index.d.ts",
+      "bytes": 448,
+      "sha256": "d0507b5abf00a45087a21aca10d7f7011109cf404cebf2b5a2b5f6dca44d73d8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/index.js",
+      "bytes": 313,
+      "sha256": "9fe282292fa09ec9aa9876a6319913046bdfccee2275e001f500534d3d9b1cf0"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/projection.d.ts",
+      "bytes": 659,
+      "sha256": "1abd4ada1be308629b9e7a0b1cf413db1f02833b04ebd8e96b612e8df2a5bf9a"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/projection.js",
+      "bytes": 2315,
+      "sha256": "bfd8cda1608ddbf0d41248fd95fd6b1cc177d73ee1cd399e0260283133e67963"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/scheduler.d.ts",
+      "bytes": 1179,
+      "sha256": "d12bebd3d0ec7d9069a5e5bbbe88f92528ea393b5b10f0497fe3a04a0ea8328a"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/scheduler.js",
+      "bytes": 10561,
+      "sha256": "719fb2b09c9984636f8bbf24b203bf035d926fe2b4043448fe567a88021f151b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/weather.d.ts",
+      "bytes": 415,
+      "sha256": "4a5729712393cebd5c3be1f0b64c1e43160a7eb7908cc245f74d758b1e6616c3"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/weather.js",
+      "bytes": 2876,
+      "sha256": "e136081004e6e9b19fc7bee27df97573d9ff20e5d647ce77aeab07a102ff9624"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/world-time.d.ts",
+      "bytes": 1048,
+      "sha256": "1e0526e7a051bb1d15f3f794e37e0b029d4d097eca3dc811745a8796adfdfeca"
+    },
+    {
+      "relativePath": "packages/game-core/dist/environment/world-time.js",
+      "bytes": 3166,
+      "sha256": "409937fe322da1bc9877f09aae643fac1cb0926c032b937ae9f94fec0182c9d1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/faults.d.ts",
+      "bytes": 780,
+      "sha256": "4ec2ee65c0f66365d4d7d7445abd6f080ac644b0ef61fe7240c11e5816dc1575"
+    },
+    {
+      "relativePath": "packages/game-core/dist/faults.js",
+      "bytes": 427,
+      "sha256": "cf04d8e0e6a03e763f89fa1a49f14b72b89671066258cc7c3a41f36e333d09e2"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/draw.d.ts",
+      "bytes": 1373,
+      "sha256": "668c467e6fe684834d05126c5440a20f6994fef64e7fb19b3097d01e090ce53d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/draw.js",
+      "bytes": 3327,
+      "sha256": "60d505feb093520b86892308d6b376a9c19abaad051931e41023aadc794962cf"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/index.d.ts",
+      "bytes": 241,
+      "sha256": "ace152ecde63e5c9403f84e950316e2ebaac2c821e9fd7783ae5a044e1ba1fda"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/index.js",
+      "bytes": 241,
+      "sha256": "9a496c118a60e83f614a07ba2fe44beb0cc5de587da7e39484d38ffac58d39c9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/nat.d.ts",
+      "bytes": 1015,
+      "sha256": "546d5b7e985080cf31406d282cdf47c59c951ae9d62c443ae386a0d1266506c7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/nat.js",
+      "bytes": 1653,
+      "sha256": "38112a519823fcd4947ca39b5463759c2a114961d8afeb1314fe5826bf7913bd"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/numeric.d.ts",
+      "bytes": 1978,
+      "sha256": "0c2e788a15bbd09769489f8ff26d0ed031935dfd9382ec6aabbcbacfd4c21048"
+    },
+    {
+      "relativePath": "packages/game-core/dist/math/numeric.js",
+      "bytes": 9191,
+      "sha256": "ef9bbc42934f952735b06ee9051bfbd675ab284df83835a5908d7d68ddaa8754"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/admission.d.ts",
+      "bytes": 307,
+      "sha256": "4adec25b225021ecda6e9424fe8c4c8933fd82e6e09673cef11956155a03a16b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/admission.js",
+      "bytes": 6150,
+      "sha256": "ac82f88d51e5dbc1bdd0d099ea0ad18411f6fa2f9f61b364e72c197f3d7a0733"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/aquarium.d.ts",
+      "bytes": 568,
+      "sha256": "4cdb79235069fb524897ca4cfbaa464c49db0ba672070109da9da10a43dcef00"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/aquarium.js",
+      "bytes": 838,
+      "sha256": "0482ec8ed8e2d06cde7f459dac56397b36debca26c6617a63699c8775e2f6b28"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/capture.d.ts",
+      "bytes": 154,
+      "sha256": "a0218a8d429dea08aad7f7aa83c7611b45c5c2859f06ee2f7cfde1c6ad7d0a58"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/capture.js",
+      "bytes": 9875,
+      "sha256": "1df19c5bb45f73bf927114366f243d145672d2c290fe2aaa4a9a450458a3c06f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/conditions.d.ts",
+      "bytes": 3112,
+      "sha256": "2fd3800a16117bf6bdf095ce0c77deb15c8b9ef89513ed6028585f58f9cf1ae1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/conditions.js",
+      "bytes": 19395,
+      "sha256": "e9bbc4413da5af69da576e984f46135900f26c2ae66a8bbce6c67ec9364fbdd7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/distribution-math.d.ts",
+      "bytes": 634,
+      "sha256": "0847f84621dc9cf515b764a534a2a19e242d49c784bcf60f3e9f58870fcaef46"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/distribution-math.js",
+      "bytes": 1781,
+      "sha256": "2dad7a70bb54fed1b518e727d2c528fde752348382a6fb0c152922fd6c6d9751"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/distribution.d.ts",
+      "bytes": 341,
+      "sha256": "ae3afdd6bb6094a16016516b764053e784855dec2a2ef25ec09b579c859614ce"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/distribution.js",
+      "bytes": 8752,
+      "sha256": "1de4e1c2d76a30b020165271b10bde2f10d101015c2611107aca6faee0955784"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/economy.d.ts",
+      "bytes": 286,
+      "sha256": "4503b4243e79dbd1916df471bbde260f69f00febcfc2468edeecc36065140fe4"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/economy.js",
+      "bytes": 3639,
+      "sha256": "07a7967afd7b35e32f3fac91097cf12dc514460ded019a1b247c90e46ef0a3b9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/experience.d.ts",
+      "bytes": 860,
+      "sha256": "d5e1e16c2f65625e519aa4512427c8ea206c29db385e8fec584db835a6df7b56"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/experience.js",
+      "bytes": 9097,
+      "sha256": "91ba37f7a3f55e8608e3ef8ebf2c5e9260dea65ead671df06c3164c18e8aa0ed"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/index.d.ts",
+      "bytes": 781,
+      "sha256": "61d6f635ea5272274f3d78ab0b18331b085af302a98edc9fef052d4c9c118f50"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/index.js",
+      "bytes": 1380,
+      "sha256": "97069e463cbded12de53c7efe52d1b1205c0a2080e845bc8a22305b920467b59"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/individual.d.ts",
+      "bytes": 207,
+      "sha256": "b338fe4fa4c4dcbe319315ed09c58f2d7e26030a53d51a1ab30905e6dc8d6d8b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/individual.js",
+      "bytes": 4266,
+      "sha256": "65be20315bce3d96c5e437ed45412cfac4963bcf7b2bac8809bde7ebf93d0543"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/invariants.d.ts",
+      "bytes": 1199,
+      "sha256": "bdd405733c89fbef9ea0edbcdfe29d06994a82c253292042db3fba8676d88f08"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/invariants.js",
+      "bytes": 1815,
+      "sha256": "35460233039ab4be36ea869048361931d437186d3d34c04ae9ac9dc054cff1d9"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/model-environment.d.ts",
+      "bytes": 757,
+      "sha256": "564c21f48532daa72d38bdaa693344e982f3920fa4a9bb0713e8c3e2305aa892"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/model-environment.js",
+      "bytes": 4269,
+      "sha256": "b12457e2fd28e3ac1b9b58aa0172fd9c5cba7a6dc892878a5f6286b111462bca"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/stats.d.ts",
+      "bytes": 120,
+      "sha256": "eb43f62186d091964637a88c811c1b26118ab716d1be1e0b8747c072322d4428"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/stats.js",
+      "bytes": 581,
+      "sha256": "e843a01486ca44a81c78c1bf280bc31dedaffec102003f1a9de5e67232b083ad"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/time.d.ts",
+      "bytes": 274,
+      "sha256": "7851a07cf312663288cc000fb0d50224addac9b005e73c1e94242158055d8249"
+    },
+    {
+      "relativePath": "packages/game-core/dist/models/time.js",
+      "bytes": 5459,
+      "sha256": "13a2b4fd0ee3a335ddca39bad2d3f9c44383f982c9207bd24ad316ee214410a5"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/index.d.ts",
+      "bytes": 264,
+      "sha256": "62befb3b92c4fd7e4428a71e4f1197cd6f29a812972e659cb2195964e380cc92"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/index.js",
+      "bytes": 264,
+      "sha256": "3e09e636fa153c8831f9e9ff15c6633e2798f98a43c3d4243d1428a05e90031b"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/random-api.d.ts",
+      "bytes": 1340,
+      "sha256": "b58c881ecbc2d672abf65e25ffb25d6061951b327c900322dd901de7a269d5de"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/random-api.js",
+      "bytes": 2012,
+      "sha256": "14bb1b3204fc0d560dfd7d33c8a30b0894fd64869783b98e86f37e8c1e448e8e"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/streams.d.ts",
+      "bytes": 1039,
+      "sha256": "829e88001a6ce4176e5e7aaee28bbaed791cd8c3b2ba6727ea85a618e75a266f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/streams.js",
+      "bytes": 2572,
+      "sha256": "cb09092bce31f44a97c395e00032ad058264dbe595d04b1d20906527e13459e2"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/utf8.d.ts",
+      "bytes": 60,
+      "sha256": "05b4c02bef2c8de15fb9bec8508f31866dd3d7cf46d26cc333eb6170034736d1"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/utf8.js",
+      "bytes": 1398,
+      "sha256": "da770309ddafca4f7fa9b32d5d5cacf2417877effc7f8c5c8991465699bc0a41"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/xoshiro.d.ts",
+      "bytes": 1569,
+      "sha256": "c0036136ba831ea175d916ba016baeeeec060841e2939f19b73597104c9b47bf"
+    },
+    {
+      "relativePath": "packages/game-core/dist/random/xoshiro.js",
+      "bytes": 4157,
+      "sha256": "85e0c1b82fcea0cd194bad7d6de7221d43ce9376b2dbc25eff24e086a0e7a511"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/canonical-json.d.ts",
+      "bytes": 904,
+      "sha256": "a8bbc5bbecfc4f8f3e8c7d0ee5375b80f70d9e18b6351df766badd96194b1759"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/canonical-json.js",
+      "bytes": 4631,
+      "sha256": "e71ce36e591b31378bf089367602fd7fe3378e8d58c9a86e2a204d921724544d"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/index.d.ts",
+      "bytes": 625,
+      "sha256": "25287405295b020111f244f6077d91890860995c8c91e28e36e76ed6ace47c14"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/index.js",
+      "bytes": 625,
+      "sha256": "b42c6aa135cd1d56888675b93c4df992bc75f0e8a8a7041e30e990bd82c518ca"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/migration.d.ts",
+      "bytes": 237,
+      "sha256": "1ad8079bb2ea07e5a666db5bfc46928798dec0b3a5fb9d32c5f93fe4065389f3"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/migration.js",
+      "bytes": 6958,
+      "sha256": "da0c609437e2eb7436ac79c8f31bf1235cc27452c84e83ac9068b13dd7d04125"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/offline.d.ts",
+      "bytes": 1895,
+      "sha256": "a3a0e3b69cbbe7cf96200b8a5e9b1600d30bb61b98d9e9f9772ff2a398009f25"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/offline.js",
+      "bytes": 13330,
+      "sha256": "136e96b50e373a1e1f071e9e52a01d9b93bb0562514eaedc5168e464474f5d1e"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/prng.d.ts",
+      "bytes": 1139,
+      "sha256": "fda0fb115caac621d47dca6d8bbf51f287a819b049524a3176baa8e11c2e6700"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/prng.js",
+      "bytes": 4215,
+      "sha256": "9e5097885fa622031eb9859a8608bedcbd17d7e5478d451092d240a6d77a9252"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/save.d.ts",
+      "bytes": 1868,
+      "sha256": "b0c6ef8b65bc4d0d910dea96c4077d1c82ee182706f5c67cffe8d225137e4d68"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/save.js",
+      "bytes": 24876,
+      "sha256": "5ed2466bb903aef1124561dc49effb0b1d25b4200409fca986bdffe814d7adfb"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/sha256.d.ts",
+      "bytes": 126,
+      "sha256": "07d65ce79bf5083878bd7164483d6f6d993363315e83dc25b2e173aa7e241528"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/sha256.js",
+      "bytes": 3785,
+      "sha256": "f7f2ef8d55e8da7c70c7776eee94b77c3b894d11b762b86e6204d0d40ebf8095"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/time.d.ts",
+      "bytes": 1670,
+      "sha256": "9a570c7823f6c8c4b53fd595faf28ae5da95999801be1c6f3f7b184013b2924f"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/time.js",
+      "bytes": 4609,
+      "sha256": "75527aab66f9f592a9ec184e10da24eaec111da40e45d10cbf921c6ac9bfd1e7"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/types.d.ts",
+      "bytes": 3620,
+      "sha256": "69f696b3ed6688c240d9d1f1780b42fe49b74238f7a67c3d0925286b4d780214"
+    },
+    {
+      "relativePath": "packages/game-core/dist/spike/types.js",
+      "bytes": 350,
+      "sha256": "6877147622d1e4e81523fced0dab38659f3736c0a9ec8ffd4093a0607287c069"
+    },
+    {
+      "relativePath": "packages/game-core/dist/time/clock.d.ts",
+      "bytes": 1519,
+      "sha256": "ea54dc4b6c7d6b0bf3ae93b19c45ecab5fd4fe3d86cec40dbb3e0e7ae7c2d8bf"
+    },
+    {
+      "relativePath": "packages/game-core/dist/time/clock.js",
+      "bytes": 2286,
+      "sha256": "4b86b2337bd11685feb052b01efd469519d797a355f16d8830c31348d0d9c148"
+    },
+    {
+      "relativePath": "packages/game-core/dist/time/index.d.ts",
+      "bytes": 182,
+      "sha256": "9221e25d427eb3e1cb954aeb716369a0a20d165f0d1d7f468765dd8cba4bcffa"
+    },
+    {
+      "relativePath": "packages/game-core/dist/time/index.js",
+      "bytes": 182,
+      "sha256": "d0f7da2a11fb6306d8799c5a6b3926d9dd5b78135033930aeadc7470d4409628"
+    },
+    {
+      "relativePath": "packages/game-core/dist/time/work.d.ts",
+      "bytes": 2839,
+      "sha256": "a2d8ecbef1507d8eb2e51f7184b8bb20c1a5d6b31ba95f3933d7f5f91269ddd8"
+    },
+    {
+      "relativePath": "packages/game-core/dist/time/work.js",
+      "bytes": 4615,
+      "sha256": "d2c2a18271ae9da6e84b802f619ced45028c36a18171874f5b8d625648ce7f61"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+branch: dev/be-009
+start: 686c7da15ef7cdec9e02bf98862927c3760999d3
+--- log
+686c7da docs(be-009-r5): align progress delivery references
+60b00c5 docs(be-009-r5): archive referenced evidence logs
+f5f88e2 docs(be-009-r5): archive remediation reports, independent probes and red/green evidence
+44ffc11 fix(be-009-r5): attribute D04 anomalies causally and enforce exact ledger retention

@@ -1,0 +1,45 @@
+{
+  "exitCode": 1,
+  "tests": 3,
+  "pass": 0,
+  "fail": 3,
+  "observed": {
+    "DP-A2-AUDIT02": {
+      "initOk": false,
+      "runState": "ERROR",
+      "persistence": {
+        "status": "FROZEN",
+        "reason": "MIGRATION_FAILED",
+        "confirmedFloor": "7"
+      },
+      "version": "cfg.v0.3.0",
+      "adStatus": "SHOWING",
+      "cursorMs": 1700000001000,
+      "wallMs": 1700000001500
+    },
+    "DP-A2-AUDIT03": {
+      "nowWall": 1700000066100,
+      "adCreatedAt": 1700000000000,
+      "adExpiresAt": 1700000060000,
+      "lagMs": 66100,
+      "status": "FAILED",
+      "failureCode": "AD_EXPIRED"
+    },
+    "DP-A2-AUDIT04": {
+      "nowWall": 1700000068100,
+      "adCreatedAt": 1700000003000,
+      "adExpiresAt": 1700000063000,
+      "lagMs": 65100,
+      "receiptWall": 1700000003000,
+      "status": "FAILED",
+      "failureCode": "AD_EXPIRED",
+      "cursorMs": 1700000003000
+    }
+  },
+  "results": {
+    "DP-A2-AUDIT02 old-config cold start upgrade: HIDE during final report commit (378.2919ms)": "FAIL",
+    "DP-A2-AUDIT03 custom save port: recoverSave after 65s keeps a lagging world anchor (31.2359ms)": "FAIL",
+    "DP-A2-AUDIT04 orphan background: background receipt + SHOW must not split coordinates (727.0376ms)": "FAIL",
+    "failing tests:": "FAIL"
+  }
+}

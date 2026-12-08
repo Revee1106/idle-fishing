@@ -1,0 +1,328 @@
+{
+  "mode": "green",
+  "executedAtUtc": "2026-12-07T15:43:17.840Z",
+  "steps": [
+    {
+      "clicked": "BtnSaveConfirmCorrupt",
+      "x": 286.69875,
+      "y": 350.67875,
+      "enabled": true,
+      "text": "确认损坏标记受控恢复"
+    },
+    {
+      "clicked": "BtnDialogConfirm",
+      "x": 270.075,
+      "y": 536.7574999999999,
+      "enabled": true,
+      "text": "确认放弃损坏标记并恢复"
+    },
+    {
+      "clicked": "BtnSaveConfirmCorrupt",
+      "x": 286.69875,
+      "y": 350.67875,
+      "enabled": true,
+      "text": "确认损坏标记受控恢复"
+    },
+    {
+      "clicked": "BtnDialogConfirm",
+      "x": 270.075,
+      "y": 536.7574999999999,
+      "enabled": true,
+      "text": "确认放弃损坏标记并恢复"
+    },
+    {
+      "clicked": "BtnSaveConfirmCorrupt",
+      "x": 286.69875,
+      "y": 350.67875,
+      "enabled": true,
+      "text": "确认损坏标记受控恢复"
+    },
+    {
+      "clicked": "BtnDialogConfirm",
+      "x": 270.075,
+      "y": 536.7574999999999,
+      "enabled": true,
+      "text": "确认放弃损坏标记并恢复"
+    }
+  ],
+  "afterDriftB": {
+    "persistence": {
+      "status": "FROZEN",
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "confirmedFloor": null,
+      "corruptMarkerPreview": {
+        "canConfirmRecovery": true,
+        "domain": "dev.audit.corrupt-drift",
+        "identity": {
+          "generation": "1",
+          "epoch": "dev.epoch.prebuilt"
+        },
+        "corruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "verifiedRevision": "1",
+        "slotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+        "confirmation": {
+          "token": "audit-v2",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+          }
+        }
+      }
+    },
+    "lastRecovery": {
+      "mode": "CONFIRM_CORRUPT_MARKER",
+      "outcome": "FAILED",
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "requiresReconfirmation": true
+    },
+    "reconfirm": {
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "previewKey": "[\"CONFIRMABLE\",\"dev.audit.corrupt-drift\",\"1\",\"dev.epoch.prebuilt\",\"2222222222222222222222222222222222222222222222222222222222222222\",\"1\",\"4444444444444444444444444444444444444444444444444444444444444444\",\"audit-v2\",\"dev.audit.corrupt-drift\",\"1\",\"dev.epoch.prebuilt\",\"2222222222222222222222222222222222222222222222222222222222222222\",\"1\",\"4444444444444444444444444444444444444444444444444444444444444444\"]"
+    },
+    "canConfirm": true,
+    "canStandard": false,
+    "corruptMarkerPreview": {
+      "canConfirmRecovery": true,
+      "domain": "dev.audit.corrupt-drift",
+      "identity": {
+        "generation": "1",
+        "epoch": "dev.epoch.prebuilt"
+      },
+      "corruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "verifiedRevision": "1",
+      "slotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+      "confirmation": {
+        "token": "audit-v2",
+        "binding": {
+          "domain": "dev.audit.corrupt-drift",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.epoch.prebuilt"
+          },
+          "expectedCorruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "expectedValidRevision": "1",
+          "expectedSlotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+        }
+      }
+    },
+    "received": [
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v1",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        }
+      }
+    ]
+  },
+  "btnConfirmAfterDriftB": {
+    "name": "BtnSaveConfirmCorrupt",
+    "text": "确认损坏标记受控恢复",
+    "enabled": true,
+    "center": [
+      286.69875,
+      350.67875
+    ],
+    "w": 334,
+    "h": 46
+  },
+  "btnStdAfterDriftB": {
+    "name": "BtnSaveRecoverStd",
+    "text": "执行标准恢复",
+    "enabled": false,
+    "center": [
+      103.30125000000001,
+      350.67875
+    ],
+    "w": 334,
+    "h": 46
+  },
+  "persistenceCardTextAfterB": "存档状态、受控恢复与删除（BE-009 正式三槽协议）",
+  "afterDriftC": {
+    "persistence": {
+      "status": "FROZEN",
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "confirmedFloor": null,
+      "corruptMarkerPreview": {
+        "canConfirmRecovery": true,
+        "domain": "dev.audit.corrupt-drift",
+        "identity": {
+          "generation": "1",
+          "epoch": "dev.epoch.prebuilt"
+        },
+        "corruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "verifiedRevision": "1",
+        "slotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+        "confirmation": {
+          "token": "audit-v3",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666"
+          }
+        }
+      }
+    },
+    "lastRecovery": {
+      "mode": "CONFIRM_CORRUPT_MARKER",
+      "outcome": "FAILED",
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "requiresReconfirmation": true
+    },
+    "reconfirm": {
+      "reason": "CONCURRENT_RECOVERY_STATE_CHANGED",
+      "previewKey": "[\"CONFIRMABLE\",\"dev.audit.corrupt-drift\",\"1\",\"dev.epoch.prebuilt\",\"5555555555555555555555555555555555555555555555555555555555555555\",\"1\",\"6666666666666666666666666666666666666666666666666666666666666666\",\"audit-v3\",\"dev.audit.corrupt-drift\",\"1\",\"dev.epoch.prebuilt\",\"5555555555555555555555555555555555555555555555555555555555555555\",\"1\",\"6666666666666666666666666666666666666666666666666666666666666666\"]"
+    },
+    "canConfirm": true,
+    "canStandard": false,
+    "corruptMarkerPreview": {
+      "canConfirmRecovery": true,
+      "domain": "dev.audit.corrupt-drift",
+      "identity": {
+        "generation": "1",
+        "epoch": "dev.epoch.prebuilt"
+      },
+      "corruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "verifiedRevision": "1",
+      "slotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "warning": "检测到损坏事务标记。已核验备份版本 rev=1（世代 1），确认后将放弃损坏标记并恢复该备份。",
+      "confirmation": {
+        "token": "audit-v3",
+        "binding": {
+          "domain": "dev.audit.corrupt-drift",
+          "identity": {
+            "generation": "1",
+            "epoch": "dev.epoch.prebuilt"
+          },
+          "expectedCorruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "expectedValidRevision": "1",
+          "expectedSlotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666"
+        }
+      }
+    },
+    "received": [
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v1",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        }
+      },
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v2",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+          }
+        }
+      }
+    ]
+  },
+  "recovered": {
+    "runState": "RUNNING",
+    "persistence": {
+      "status": "READY",
+      "identity": {
+        "generation": "1",
+        "epoch": "dev.epoch.prebuilt"
+      },
+      "revision": "1"
+    },
+    "lastRecovery": {
+      "mode": "CONFIRM_CORRUPT_MARKER",
+      "outcome": "RECOVERED_VALID",
+      "requiresReconfirmation": false
+    },
+    "received": [
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v1",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        }
+      },
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v2",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+          }
+        }
+      },
+      {
+        "mode": "CONFIRM_CORRUPT_MARKER",
+        "confirmation": {
+          "token": "audit-v3",
+          "binding": {
+            "domain": "dev.audit.corrupt-drift",
+            "identity": {
+              "generation": "1",
+              "epoch": "dev.epoch.prebuilt"
+            },
+            "expectedCorruptMarkerSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "expectedValidRevision": "1",
+            "expectedSlotsSnapshotSha256": "6666666666666666666666666666666666666666666666666666666666666666"
+          }
+        }
+      }
+    ]
+  },
+  "consoleErrors": []
+}

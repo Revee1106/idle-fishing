@@ -1,0 +1,7 @@
+﻿[Formal Artifact Gate Control] PASS positive_verify_all6_targets_pass
+[Formal Artifact Gate Control] PASS positive_audit_full_provenance_pass
+[Formal Artifact Gate Control] PASS positive_audit_structural_only_declares_false
+[Formal Artifact Gate Control] PASS negative_b2_structural_only_passes_with_verified_false
+[Formal Artifact Gate Control] PASS negative_b2_layer3_gate_rejects
+[Formal Artifact Gate Control] PASS negative_b2_full_audit_rejects
+[Formal Artifact Gate Control] PASS negative_missing_record_rejects

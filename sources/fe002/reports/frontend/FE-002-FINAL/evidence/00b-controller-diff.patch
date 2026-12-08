@@ -1,0 +1,105 @@
+﻿diff --git a/apps/game-client/assets/scripts/app/FormalAppController.ts b/apps/game-client/assets/scripts/app/FormalAppController.ts
+index 73f05b9..9aa6b25 100644
+--- a/apps/game-client/assets/scripts/app/FormalAppController.ts
++++ b/apps/game-client/assets/scripts/app/FormalAppController.ts
+@@ -457,6 +457,13 @@ interface RetrySessionToken {
+   revoked: boolean;
+ }
+ 
++type RetryContextKind = 'HANDLE' | 'ENVELOPE';
++
++interface RetryContextBinding {
++  readonly record: InternalRetryRecord;
++  readonly kind: RetryContextKind;
++}
++
+ interface InternalRetryRecord {
+   readonly controller: FormalAppController;
+   readonly app: ApplicationApi;
+@@ -467,6 +474,7 @@ interface InternalRetryRecord {
+   readonly envelopeSnapshot: CommandEnvelope;
+   readonly canonicalSnapshotJson: string;
+   readonly handle: CommandRetryHandle;
++  readonly canonicalHandleJson: string;
+   pendingUncertain: boolean;
+   revoked: boolean;
+ }
+@@ -514,7 +522,7 @@ export class FormalAppController {
+   private readonly boundStorageDomain: Id | null;
+   private readonly onListenerError?: (error: unknown) => void;
+   private readonly viewListeners = new Set<(state: ShellViewState) => void>();
+-  private readonly retryContexts = new WeakMap<object, InternalRetryRecord>();
++  private readonly retryContexts = new WeakMap<object, RetryContextBinding>();
+   private readonly activeRetryRecords = new Set<InternalRetryRecord>();
+   private currentRetrySession: RetrySessionToken = { revoked: false };
+   private appUnsubscribe: UnsubscribeFn | null = null;
+@@ -761,8 +769,8 @@ export class FormalAppController {
+       record.pendingUncertain = false;
+       record.revoked = true;
+       this.activeRetryRecords.delete(record);
+-      this.retryContexts.set(record.handle, canonicalPendingReuse);
+-      this.retryContexts.set(record.envelopeSnapshot, canonicalPendingReuse);
++      this.retryContexts.set(record.handle, { record: canonicalPendingReuse, kind: 'HANDLE' });
++      this.retryContexts.set(record.envelopeSnapshot, { record: canonicalPendingReuse, kind: 'ENVELOPE' });
+       return;
+     }
+ 
+@@ -1052,11 +1060,12 @@ export class FormalAppController {
+       envelopeSnapshot: envelope,
+       canonicalSnapshotJson: canonicalJson(envelope),
+       handle: retryHandle,
++      canonicalHandleJson: canonicalJson(retryHandle),
+       pendingUncertain: false,
+       revoked: false,
+     };
+-    this.retryContexts.set(retryHandle, retryRecord);
+-    this.retryContexts.set(envelope, retryRecord);
++    this.retryContexts.set(retryHandle, { record: retryRecord, kind: 'HANDLE' });
++    this.retryContexts.set(envelope, { record: retryRecord, kind: 'ENVELOPE' });
+ 
+     // Zero synchronous notifications between final live verification above and app.dispatch below.
+     let res: Result<CommandReply>;
+@@ -1198,27 +1207,28 @@ export class FormalAppController {
+       };
+     }
+ 
+-    const record =
++    const binding =
+       typeof target === 'object' && target !== null ? this.retryContexts.get(target as object) : undefined;
++    const record = binding?.record;
+     const isRevoked = Boolean(record && (record.revoked || record.session.revoked));
+-    if (!record || record.controller !== this || record.app !== this.app || isRevoked) {
++    if (!binding || !record || record.controller !== this || record.app !== this.app || isRevoked) {
+       const code: ErrorCode = isRevoked ? 'STALE_COMMAND' : 'INVALID_ARGUMENT';
+       const detail = isRevoked ? 'RETRY_CONTEXT_REVOKED' : 'UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT';
+       return { ok: false, error: { code, detail, retryable: false } };
+     }
+-    if (target !== record.handle) {
+-      let targetCanonical = '';
+-      try {
+-        targetCanonical = canonicalJson(target);
+-      } catch {
+-        targetCanonical = '';
+-      }
+-      if (targetCanonical !== record.canonicalSnapshotJson) {
+-        return {
+-          ok: false,
+-          error: { code: 'INVALID_ARGUMENT', detail: 'RETRY_ENVELOPE_MODIFIED', retryable: false },
+-        };
+-      }
++    let targetCanonical = '';
++    try {
++      targetCanonical = canonicalJson(target);
++    } catch {
++      targetCanonical = '';
++    }
++    const expectedCanonical =
++      binding.kind === 'HANDLE' ? record.canonicalHandleJson : record.canonicalSnapshotJson;
++    if (targetCanonical !== expectedCanonical) {
++      return {
++        ok: false,
++        error: { code: 'INVALID_ARGUMENT', detail: 'RETRY_ENVELOPE_MODIFIED', retryable: false },
++      };
+     }
+ 
+     // Phase 1: Pre-publish live ReadApi + generation/epoch/domain verification.

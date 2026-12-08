@@ -1,0 +1,217 @@
+✖ TA-01 a pending or uncertain player commit cannot publish balances, ownership or command metadata (112.6026ms)
+✖ TA-02 a real first-catch checkpoint exposes no fish or XP before commit confirmation (69.6916ms)
+✖ TA-03 a queued command uses its validated input snapshot even if the caller changes the envelope (30.5284ms)
+✖ TA-04 a backwards resume clock cannot commit an offline target below the session start (33.8109ms)
+✖ TA-05 an undisclosed region or special rod matches an unknown id in direct read probes (30.987ms)
+✖ TA-06 cursors reject additional or nonmatching sort-key fields (30.8062ms)
+✖ TA-07 batch sale qualifies a gold achievement at the actual intermediate wallet event (33.4646ms)
+✖ TA-08 changing gear cannot bypass a storage or clock pause on the active attempt (61.7233ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1338.8829
+
+✖ failing tests:
+
+test at tests\backend\be-008\takeover-regressions.test.ts:41:1
+✖ TA-01 a pending or uncertain player commit cannot publish balances, ownership or command metadata (112.6026ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+
+    {
+      inventory: {
+        baitStock: {},
+        capacity: 20,
+        count: 0,
+  ...
+          'rod.basic',
+  +       'rod.plus'
+        ],
+        warehouseTierId: 'warehouse.0'
+      },
+      metadata: {
+  +     nextSeq: '2',
+  +     revision: '1',
+  -     nextSeq: '1',
+  -     revision: '0',
+        runState: 'RUNNING'
+      },
+      player: {
+        allocated: {
+          agility: '0',
+  ...
+        freeResetAvailable: true,
+  +     gold: '20',
+  -     gold: '100',
+        level: '1',
+        nextOfflineExtensionMs: 0,
+        nextXp: '10',
+        offlineAllowanceMs: 28800000,
+        paidResetCost: '1000',
+  +     revision: '1',
+  -     revision: '0',
+        speedUntil: 0,
+        unspent: '0',
+        xpInLevel: '0'
+      }
+    }
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:58:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { player: { revision: '1', level: '1', xpInLevel: '0', nextXp: '10', unspent: '0', allocated: [Object], effectiveStats: [Object], gold: '20', offlineAllowanceMs: 28800000, nextOfflineExtensionMs: 0, speedUntil: 0, paidResetCost: '1000', freeResetAvailable: true }, metadata: { revision: '1', nextSeq: '2', runState: 'RUNNING' }, inventory: { rods: [Array], lines: [Array], reusableBaits: [], baitStock: {}, warehouseTierId: 'warehouse.0', capacity: 20, count: 0 } },
+    expected: { player: { revision: '0', level: '1', xpInLevel: '0', nextXp: '10', unspent: '0', allocated: [Object], effectiveStats: [Object], gold: '100', offlineAllowanceMs: 28800000, nextOfflineExtensionMs: 0, speedUntil: 0, paidResetCost: '1000', freeResetAvailable: true }, metadata: { revision: '0', nextSeq: '1', runState: 'RUNNING' }, inventory: { rods: [Array], lines: [Array], reusableBaits: [], baitStock: {}, warehouseTierId: 'warehouse.0', capacity: 20, count: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:65:1
+✖ TA-02 a real first-catch checkpoint exposes no fish or XP before commit confirmation (69.6916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:78:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:85:1
+✖ TA-03 a queued command uses its validated input snapshot even if the caller changes the envelope (30.5284ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '-20' !== '-10'
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:98:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '-20',
+    expected: '-10',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:103:1
+✖ TA-04 a backwards resume clock cannot commit an offline target below the session start (33.8109ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:109:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:116:1
+✖ TA-05 an undisclosed region or special rod matches an unknown id in direct read probes (30.987ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"data":{"items":[],"revision":"0","total":0}}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:126:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:134:1
+✖ TA-06 cursors reject additional or nonmatching sort-key fields (30.8062ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"data":{"items":[{"id":"fish.b","speciesId":"species.carp","nameKey":"name.species.carp","weightG":100,"grade":"NORMAL","colorId":"normal","catchAt":1700000000000,"owner":{"kind":"WAREHOUSE"},"manualLocked":false,"protected":false,"saleGold":"10"}],"revision":"0","total":2}}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:147:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:152:1
+✖ TA-07 batch sale qualifies a gold achievement at the actual intermediate wallet event (33.4646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'achievement.intermediate'
+  - ]
+
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:167:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'achievement.intermediate' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\takeover-regressions.test.ts:173:1
+✖ TA-08 changing gear cannot bypass a storage or clock pause on the active attempt (61.7233ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"data":{"state":{"cursorMs":1700000001500,"environment":{"[\"cfg.v0.3.0\",\"region.pond\"]":{"regionId":"region.pond","configVersion":"cfg.v0.3.0","weatherId":"clear","nextWeatherAt":1700000060000,"active":[],"nextChecks":{"event.env":1700000005000}},"[\"cfg.v0.3.0\",\"region.river\"]":{"regionId":"region.river","configVersion":"cfg.v0.3.0","weatherId":"clear","nextWeatherAt":1700000060000,"active":[],"nextChecks":{}}},"rng":{"algorithm":"XOSHIRO128SS_V1","streams":{"[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]":[831443566,3233703101,3979494001,3971114477],"[\"environment\",\"cfg.v0.3.0\",\"region.river\"]":[3275141432,4137134824,1142671791,3782923978],"wait":[4274693434,3537967658,903955578,3801795740],"species":[4183435010,2961065740,3640557868,2204026691],"individual":[1158836339,3711923851,45844340,2543764368],"capture":[211145792,1761879613,4018376101,3420195608]}},"version":{"schemaVersion":1,"configVersion":"cfg.v0.3.0","engineVersion":"engine.v0.3"},"rootSeed":89,"playerId":"test.player","saveEpoch":"test.epoch","stateRevision":"4","level":"1","xpInLevel":"0","totalXp":"0","unspentPoints":"0","totalPointsGranted":"0","allocated":{"strength":"0","skill":"0","agility":"0","perception":"0","luck":"0"},"paidResets":"0","freeResetsUsed":0,"gold":"100","ownedRods":["rod.basic"],"ownedLines":["line.basic"],"ownedReusableBaits":[],"baitStock":{},"unlockedRegions":["region.pond"],"discoveredPositions":[],"discoveries":[],"discoveryLog":{},"achievements":[],"cosmetics":[],"claims":[],"pity":{},"fishing":{"enabled":true,"phase":"PAUSED","selection":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.consumable"},"preferredBaitId":"bait.consumable","lastSelectionByRegion":{"region.pond":{"regionId":"region.pond","positionId":"position.pond.shore","rodId":"rod.basic","lineId":"line.basic","baitId":"bait.free"}},"nextAttemptSeq":"2","lastTerminalAttemptSeq":"1","policies":{"retain":[],"sell":[],"overflow":"STOP","replenish":{"enabled":false,"batch":1,"reserveGold":"0","onInsufficient":"STOP"}},"pausedFrom":"IDLE","pauseReason":"NO_BAIT"},"fish":{},"archives":{},"records":{},"recordHistory":[],"warehouseTierId":"warehouse.0","slotTierId":"slot.0","tanks":{},"stats":{"counts":{"attempts":"1","successes":"0","failures":"0","empty":"0","cancelled":"1","caughtWeightG":"0","goldIn":"0","goldOut":"0","baitUsed":"0","fishingMs":"1500","paidResets":"0"},"failureCounts":{"STRENGTH":"0","HOOK":"0","LINE_PHYSICAL":"0","ROD_PHYSICAL":"0","LINE_OPERATION":"0","ROD_OPERATION":"0"},"bySpecies":{},"byRegionSpecies":{},"dimensions":{}},"ledger":[],"recentSettlements":[],"reports":{},"ads":{"speedUntil":0,"speedMultiplier":1,"nextOfflineExtensionMs":0,"quotaDay":"19676","usedByDay":{},"lastTerminalSeq":"0","nextSeq":"1"},"clock":{"lastWallMs":1700000000000,"highWaterMs":1700000000000},"nextObjectSeq":"1","lastClientCommandSeq":"0"},"reply":{"changed":true,"goldDelta":"0","fishIds":[],"objectIds":[],"notices":["PAUSED:NO_BAIT"]},"mustCommit":true}}
+
+  true !== false
+
+      at code (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:12:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/takeover-regressions.test.ts:180:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1

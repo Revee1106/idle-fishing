@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: M08-01 RELEASE price uses the current reference, color and actual historical grams
+ok 1 - M08-01 RELEASE price uses the current reference, color and actual historical grams
+  ---
+  duration_ms: 65.1624
+  type: 'test'
+  ...
+# {"original":"300","current":"180","historicalWeight":225,"historicalPrice":"450"}
+# Subtest: M08-01 zero price multiplier, minimum price, large Nat and single final quantization
+ok 2 - M08-01 zero price multiplier, minimum price, large Nat and single final quantization
+  ---
+  duration_ms: 25.2327
+  type: 'test'
+  ...
+# Subtest: M08-01 missing definitions, invalid weights and unsafe price factors fail explicitly
+ok 3 - M08-01 missing definitions, invalid weights and unsafe price factors fail explicitly
+  ---
+  duration_ms: 12.2627
+  type: 'test'
+  ...
+# Subtest: M08-02 reset uses completed Nat count and stops at the cap even for enormous counts
+ok 4 - M08-02 reset uses completed Nat count and stops at the cap even for enormous counts
+  ---
+  duration_ms: 24.8129
+  type: 'test'
+  ...
+# {"paidResets":["0","1","7","100","9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"],"costs":["1000","2000","100000","100000","100000"],"exactBigIntOneReset":"81129638414606681695789005144063"}
+# Subtest: M08-02 controlled zero reset fee terminates while the existing RELEASE gate rejects it
+ok 5 - M08-02 controlled zero reset fee terminates while the existing RELEASE gate rejects it
+  ---
+  duration_ms: 11.4219
+  type: 'test'
+  ...
+# {"contentHash":"315f449e4619fb147cbb75c455490cd2e09956b88790ce2719c67007c69b4daa","release":{"ok":false,"error":{"code":"CONFIG_INVALID","retryable":false,"issues":[{"path":"/config/economy/resetInitialGold","code":"CFG09_RESET","message":"reset initial gold must be positive","severity":"ERROR"}]}},"controlledModelQuote":"0"}
+# Subtest: M08-02 invalid reset multiplier, cap and Nat input are rejected
+ok 6 - M08-02 invalid reset multiplier, cap and Nat input are rejected
+  ---
+  duration_ms: 6.6094
+  type: 'test'
+  ...
+# Subtest: M08-03 quote respects reserve, available stock capacity and the caller’s effective ad limit
+ok 7 - M08-03 quote respects reserve, available stock capacity and the caller’s effective ad limit
+  ---
+  duration_ms: 6.2148
+  type: 'test'
+  ...
+# {"normal":{"quantity":"150","cost":"3000"},"reservedStock":{"quantity":"100","cost":"2000"}}
+# Subtest: M08-03 large inventory and balances are exact and invalid quote input faults
+ok 8 - M08-03 large inventory and balances are exact and invalid quote input faults
+  ---
+  duration_ms: 0.5185
+  type: 'test'
+  ...
+# Subtest: M08-04 only new auto-sale and consumed reference value determine the ad quote
+ok 9 - M08-04 only new auto-sale and consumed reference value determine the ad quote
+  ---
+  duration_ms: 8.11
+  type: 'test'
+  ...
+# {"adQuote":{"eligible":"3500","reward":"1000"},"independentLedgerNetGold":"4300"}
+# Subtest: M08-04 no income, reference cost, zero rate, cap boundaries and large Nat are exact
+ok 10 - M08-04 no income, reference cost, zero rate, cap boundaries and large Nat are exact
+  ---
+  duration_ms: 22.0685
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 591.3169
+ExitCode=0

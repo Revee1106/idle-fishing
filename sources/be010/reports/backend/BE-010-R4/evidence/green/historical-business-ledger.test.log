@@ -1,0 +1,14 @@
+BUSINESS {"capacity":100,"checkpointMaxNodes":100000,"checkpointCommits":10,"revisions":["4","14"],"gold":["100","1385"],"goldIn":"1285","sales":"1285","ledger":[["AUTO_SALE","75","175"],["AUTO_SALE","116","291"],["AUTO_SALE","128","419"],["AUTO_SALE","212","631"],["AUTO_SALE","82","713"],["AUTO_SALE","98","811"],["AUTO_SALE","134","945"],["AUTO_SALE","76","1021"],["AUTO_SALE","98","1119"],["AUTO_SALE","91","1210"],["AUTO_SALE","101","1311"],["AUTO_SALE","74","1385"]]}
+BUSINESS {"capacity":1,"checkpointMaxNodes":100000,"checkpointCommits":10,"revisions":["4","14"],"gold":["100","1385"],"goldIn":"1285","sales":"1285","ledger":[["AUTO_SALE","74","1385"]]}
+BUSINESS {"capacity":1,"checkpointMaxNodes":1,"checkpointCommits":85,"revisions":["4","89"],"gold":["100","1385"],"goldIn":"1285","sales":"1285","ledger":[["AUTO_SALE","74","1385"]]}
+✔ Actual offline auto-sales exceed capacity both in a single checkpoint and across checkpoints (36437.41ms)
+BUSINESS {"capacity":1,"checkpointMaxNodes":500,"checkpointCommits":5,"revisions":["3","8"],"gold":["100","124"],"goldIn":"24","sales":"0","ledger":[["EVENT","13","124"]]}
+✔ An actual duplicate-rod reward cascade records two incomes despite capacity 1 (2912.5425ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41694.4948

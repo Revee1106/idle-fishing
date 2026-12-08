@@ -1,0 +1,40 @@
+﻿P2 {"id":"fa676d8d-a39d-4a8c-b58c-8d17d41a0fad:ad:1","target":{"kind":"SPEED"},"status":"FAILED","failureCode":"AD_TIME_UNVERIFIED"}
+✖ P2 failed HIDE on CLOCK_ERROR followed by SHOW leaves adAnchors closed and rejects valid receipt (369.4277ms)
+✖ P3 recovery upgradeSaveConfiguration window: adAnchors closed and adOfflineStart cleared before resetAnchors (454.2239ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2082.1303
+
+✖ failing tests:
+
+test at ..\idle-fishing-review-output\BE-010-FINAL-REVIEW-GEMINI\probes\probe-anchor-gaps.test.mjs:16:1
+✖ P2 failed HIDE on CLOCK_ERROR followed by SHOW leaves adAnchors closed and rejects valid receipt (369.4277ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-010-FINAL-REVIEW-GEMINI/probes/probe-anchor-gaps.test.mjs:54:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\idle-fishing-review-output\BE-010-FINAL-REVIEW-GEMINI\probes\probe-anchor-gaps.test.mjs:57:1
+✖ P3 recovery upgradeSaveConfiguration window: adAnchors closed and adOfflineStart cleared before resetAnchors (454.2239ms)
+  Error: tick resolved before migration write: {"ok":false,"error":{"code":"NOT_RUNNING","retryable":false,"detail":"run state is ERROR"}} persistence={"status":"FROZEN","reason":"MIGRATION_FAILED","confirmedFloor":"7"}
+      at file:///E:/idle-fishing-review-output/BE-010-FINAL-REVIEW-GEMINI/probes/probe-anchor-gaps.test.mjs:115:35
+      at async TestContext.<anonymous> (file:///E:/idle-fishing-review-output/BE-010-FINAL-REVIEW-GEMINI/probes/probe-anchor-gaps.test.mjs:113:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

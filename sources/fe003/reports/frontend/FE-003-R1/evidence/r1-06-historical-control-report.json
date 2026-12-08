@@ -1,0 +1,119 @@
+{
+  "schema": "fe003-r1-historical-control-v1",
+  "executedAtUtc": "2026-12-07T03:03:39.583Z",
+  "controlA_FE002_BE008": {
+    "codeSha": "66b702425a41a7cd64be2f7a09eac131fb845e39",
+    "be008Sha": "90fb179b029bbe3a894118bfe2fd93d53eacec3d",
+    "resolvedContractsPath": "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\fe003-r1-06-be008-oz01lF\\fe002-clone\\packages\\contracts",
+    "containsBe009": false,
+    "runtimeProvenance": {
+      "syncedFileCount": 146,
+      "mjsModuleCount": 73,
+      "combinedManifestSha256": "18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f",
+      "contractsDistIndexDtsSha256": "5eca8b90997a20138ff7691839082e22d5af0f8620ec79817ddf1f2117a59ba5"
+    },
+    "nodeSuites": {
+      "fe-000": {
+        "status": "PASS"
+      },
+      "fe-001": {
+        "status": "PASS"
+      },
+      "fe-002": {
+        "status": "PASS"
+      },
+      "fe-002-r1": {
+        "status": "PASS"
+      },
+      "fe-002-r2": {
+        "status": "PARTIAL_PRECONDITION_MISSING",
+        "passed": 5,
+        "failed": 1,
+        "reason": "External archived 1d7e7e8 build directory E:\\idle-fishing-review-output\\FE-002-R1\\candidate\\apps\\game-client\\build does not exist on host"
+      },
+      "fe-002-r3": {
+        "status": "PASS"
+      },
+      "fe-002-r4": {
+        "status": "PASS"
+      },
+      "fe-002-r5": {
+        "status": "PASS"
+      }
+    },
+    "chromeFe002Web14": "PASS",
+    "chromeRealMouseOps": "PASS",
+    "originalProbes": {
+      "retry-equivalent-handle-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/retry-equivalent-handle-review.json"
+      },
+      "retry-rounds-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/retry-rounds-review.json"
+      },
+      "replay-probe-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/probe-p1-02-review.json"
+      },
+      "r5-extra-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/r5-extra-review.json"
+      },
+      "retry-extra-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/retry-extra.json"
+      },
+      "retry-boundaries-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/retry-boundaries-review.json"
+      },
+      "retry-replace-gate-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-A-be008/probes/retry-replace-gate-review.json"
+      }
+    }
+  },
+  "controlB_FE003_BE009": {
+    "codeSha": "5c82bab6b3bcdc4a255bbf61faee8eab1b39c1ea",
+    "be009Sha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+    "resolvedContractsPath": "E:\\idle-fishing-frontend\\packages\\contracts",
+    "runtimeProvenance": {
+      "provenanceSource": "CLEAN_SOURCE_BUILD",
+      "syncedFileCount": 160,
+      "mjsModuleCount": 80,
+      "combinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "contractsDistIndexDtsSha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781"
+    },
+    "originalProbes": {
+      "retry-equivalent-handle-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/retry-equivalent-handle-review.json"
+      },
+      "retry-rounds-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/retry-rounds-review.json"
+      },
+      "replay-probe-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/probe-p1-02-review.json"
+      },
+      "r5-extra-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/r5-extra-review.json"
+      },
+      "retry-extra-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/retry-extra.json"
+      },
+      "retry-boundaries-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/retry-boundaries-review.json"
+      },
+      "retry-replace-gate-review.mjs": {
+        "exitCode": 0,
+        "jsonFile": "reports/frontend/FE-003-R1/evidence/control-B-be009/probes/retry-replace-gate-review.json"
+      }
+    }
+  }
+}

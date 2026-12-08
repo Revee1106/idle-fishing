@@ -1,0 +1,8 @@
+﻿node.exe : [FE-003 Sync] FAIL: Uncommitted changes in protected BE-009 paths:  M packages/game-application/src/index.ts
+At E:\idle-fishing-review-output\FE-003-FINAL-REVIEW-20261207-2215\probes\obs04-artifact-provenance.ps1:116 char:1
++ & node apps/game-client/scripts/sync-be009-runtime.mjs --build 2>&1 | ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([FE-003 Sync] F...on/src/index.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

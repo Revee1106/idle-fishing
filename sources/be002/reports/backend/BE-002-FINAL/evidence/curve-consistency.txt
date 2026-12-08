@@ -1,0 +1,16 @@
+> node --test tests/integration/curve-consistency.test.ts
+✔ both packages reproduce the frozen query goldens bit-for-bit (8.3108ms)
+✔ signed zero is preserved identically by both packages (0.5487ms)
+✔ failure semantics split correctly: core faults, config returns null, schema rejects non-finite (38.5097ms)
+✔ config static maxima match the frozen goldens and cover runtime samples (13.0365ms)
+✔ monotonic scans agree across packages and stay under the static maximum (9.084ms)
+✔ the configuration entry keeps existing curve field codes for real packs (55.9729ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 639.9852
+Exit code: 0

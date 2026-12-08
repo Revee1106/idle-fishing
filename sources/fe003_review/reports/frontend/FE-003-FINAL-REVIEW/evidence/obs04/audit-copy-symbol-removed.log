@@ -1,0 +1,9 @@
+﻿[FE-002-R1 Build Audit] web-mobile: status=FAIL files=25 bytes=2653613 digest=413bb212aa1b2fc0c07765fd8d5a26473923f119278661705911849b4cbd307d launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] OVERALL: FAIL
+node.exe :   FAIL -> formal_required_production_symbols_present: missing=["ThreeSlotSaveRepository"]
+At E:\idle-fishing-review-output\FE-003-FINAL-REVIEW-20261207-2215\probes\obs04-artifact-provenance.ps1:69 char:1
++ & node $auditScript "--targets=web-mobile" "--build-root=$copyRoot" " ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  FAIL -> forma...aveRepository"]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

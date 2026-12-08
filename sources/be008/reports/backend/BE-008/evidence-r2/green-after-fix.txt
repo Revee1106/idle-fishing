@@ -1,0 +1,20 @@
+✔ R2-01A RESET with no allocated points is rejected by both preview and command (108.8258ms)
+✔ R2-01B SPEED with a full daily quota is AD_LIMIT in both preview and command (18.126ms)
+✔ R2-01C EXTENSION without remaining room is rejected by both preview and command (18.7581ms)
+✔ R2-01D BAIT with a full shared daily quota is AD_LIMIT in both preview and command (16.5779ms)
+✔ R2-01E GOLD with a zero locked reward never reaches beginAd (16.0237ms)
+✔ R2-01F claimed, expired and unknown GOLD reports keep their formal reasons (42.0848ms)
+✔ R2-01G all five legally qualified targets still hand off through the protocol (18.2362ms)
+✔ R2-01H a business rejection keeps the normal receipt protocol and idempotency (13.4126ms)
+✔ R2-01I an active advertising request keeps the AD_IN_PROGRESS boundary (14.3702ms)
+✔ R2-02A/B a stateless FROZEN keeps its diagnostics and never reads an older VALID or EMPTY slot (14.1993ms)
+✔ R2-02C CORRUPT, UNSUPPORTED and a throwing first load stay frozen afterwards (14.8357ms)
+✔ R2-02D/E frozen diagnostics survive, corrupt-marker confirmation is gated and recovery opens writes (18.2353ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 909.5806

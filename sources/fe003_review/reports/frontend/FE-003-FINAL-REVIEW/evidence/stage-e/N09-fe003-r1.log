@@ -1,0 +1,51 @@
+﻿[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=ce1a65786c7e7b35a79811bb3340c72411bafe74baea6c9f3b768a06607f808a
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-review-fe003-final-20261207-2215\apps\game-client\build\fe003-runtime-provenance.json
+▶ FE-003-R1-03 Strict Path & Domain Contract Tests
+  ✔ sanitizeStorageDomain & sanitizeRelativeStoragePath reject whitespace, slashes, dot segments, and aliases without auto-fixing (4.2519ms)
+  ✔ ProductionRuntimeAssembly rejects invalid/whitespace storageDomain fail-closed (35.2457ms)
+  ✔ Simulated WeChatFsFilePort maps ONLY trusted ENOENT/no-such-file to null and preserves broad not-found, permission, IO, and type errors (16.9613ms)
+✔ FE-003-R1-03 Strict Path & Domain Contract Tests (57.6356ms)
+▶ FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification
+  ✔ 1 & 2: Destroy during initialize() before backend call vs after backend call (66.522ms)
+  ✔ 3, 4 & 5: recoverSave destroy while waiting for lock, before first mutation, and after first mutation (with disk snapshots) (91.1896ms)
+  ✔ 6, 7 & 8: Destroy after normal commit enters backend, late notifications/UI renders blocked, and same-domain new instance takes over (29.7607ms)
+✔ FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification (190.7925ms)
+Note: switching to '20f2e3746c14973dadb683ce8ee088670b2f3055'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+(node:24972) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ FE-003-R1-01 Runtime Provenance & Build Integrity
+  ✔ Case 7 & 8: Clean checkout builds exact BE-009 digests, and subsequent trusted cache reuse succeeds without rebuild (13487.2418ms)
+  ✔ Case 1: Clean source with stale/untrusted dist is rejected by --strict-cache and cleanly rebuilt in default mode (13454.8208ms)
+  ✔ Case 2: Modified content in legitimately named dist module is caught and rejected under --strict-cache (13094.5656ms)
+  ✔ Case 3: Missing module and extra residual module in dist are both rejected by --strict-cache and purged on rebuild (26031.4283ms)
+  ✔ Case 4: Declaration mismatch (.d.mts) is caught and prepare-cc-declarations never skips sync (40192.9172ms)
+  ✔ Case 5: Missing, stale, or mismatched provenance manifest fails --strict-cache and fails formal isolation audit (1419.0412ms)
+  ✔ Case 6: Dirty or diverged protected backend source fails sync, build-cocos, and cleans stale outputs (1362.1688ms)
+✔ FE-003-R1-01 Runtime Provenance & Build Integrity (114124.4819ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114350.7665

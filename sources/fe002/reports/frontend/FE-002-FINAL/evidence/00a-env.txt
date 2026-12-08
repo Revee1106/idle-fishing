@@ -1,0 +1,26 @@
+﻿date=2026-12-06T15:34:14.8460944+08:00
+OS=Microsoft Windows NT 10.0.19045.0
+Caption=Microsoft Windows 10 專業版 Build=19045
+node=v24.20.0
+npm=11.4.2
+& : The term 'E:\idle-fishing-review-fe002-r5\node_modules\.bin\tsc.cmd' is not recognized as the name of a cmdlet, fun
+ction, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the pat
+h is correct and try again.
+At line:1 char:427
++ ... "; "tsc=$(& E:\idle-fishing-review-fe002-r5\node_modules\.bin\tsc.cmd ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (E:\idle-fishing...es\.bin\tsc.cmd:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+tsc=
+Get-ChildItem : An item with the same key has already been added.
+At line:1 char:496
++ ... 02-r5\node_modules\.bin\tsc.cmd -v 2>&1)"; Get-ChildItem Env: | ? Nam ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-ChildItem], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+chrome=C:\Program Files\Google\Chrome\Application\chrome.exe 158.0.8127.37
+build-cocos.mjs:2: * Reproducible Cocos Creator 3.8.8 CLI build runner with build-time project staging isolation.
+build-cocos.mjs:378: : 'C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe';
+build-cocos.mjs:380: throw buildExitError(`CocosCreator.exe not found at: ${cocosExe || '<empty>'}`, 3);

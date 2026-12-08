@@ -1,0 +1,19 @@
+BE-002-B checkpoint ledger (branch fix/be-002-b)
+production baseline / parent : 01c2951f259b54b0ee0fa1e2794adf059932f9a2 (dev/be-002)
+design freeze reference      : 94a79fbf80fa9f37c2e3d367033bf06a04996e05 (design/be002-b-company)
+main reference (unchanged)   : 6115f52e95866e577ac1424a8be8d8ab74c34253
+
+P1 c93e3507c840202d054400413b340e933c059ca5 fix(core): stabilize ratio and piecewise interpolation
+P2 22a1faa560579b2e509b94bde83a5056db83f6d6 fix(config): certify numerical spans and stage work bounds
+P3 fc8e608204a78084f95e387eeb21f208bc48ce76 test(core): add numerical and cross-runtime acceptance assets
+P4 92be2d8ccfb34c2e0f00a5f5938c5c5b49a2fe56 test(be-002): complete integrated numerical regression
+
+This evidence-bookkeeping commit records the ledger after P4; the final
+deliverable SHA is the branch HEAD reported with the implementation receipt.
+R1 a74d58e9f81894d457f90a5af1ae2fbd25f49e27 fix(be-002): address review R1 acceptance and defence gaps
+
+R1 remediation scope: target-executed golden evidence in the v3 report,
+complete 12-golden integrity gates, PASS/REVIEW_REQUIRED/FAIL with exit
+codes 0/2/1, portable core-math assets with CLI verification, package-
+private work quantization consistency, span endpoint defence, and real
+RELEASE ConfigApi two-tree before/after evidence.

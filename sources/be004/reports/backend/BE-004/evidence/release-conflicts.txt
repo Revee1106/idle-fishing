@@ -1,0 +1,61 @@
+{
+  "blocker": "normal-day-zero",
+  "change": {
+    "path": "/config/environment/env.pond/byDay/phase.day/color/normal",
+    "value": 0
+  },
+  "release": true,
+  "issues": [],
+  "hash": "c94fce5a0daf549225b9a67e9ceb99b10e611d1a31a7e9057accafff3152a16e",
+  "environment": {
+    "regionId": "region.pond",
+    "gameMs": 0,
+    "dayPhaseId": "phase.day",
+    "weatherId": "clear",
+    "activeEvents": []
+  },
+  "observed": {
+    "code": "CONFIG_INVALID",
+    "message": "normal color must remain positive: population.pond.carp"
+  }
+}
+{
+  "blocker": "sustain-underflow",
+  "change": {
+    "path": "/config/species/species.carp/combat/sustainExponent",
+    "value": 2000
+  },
+  "release": true,
+  "issues": [],
+  "hash": "79303552131d3b58f86816dd57fbef8670f980bbeaa4883ddf6b46f0718e1568",
+  "environment": {
+    "regionId": "region.pond",
+    "gameMs": 0,
+    "dayPhaseId": "phase.day",
+    "weatherId": "clear",
+    "activeEvents": []
+  },
+  "observed": {
+    "fish": {
+      "id": "fixture.fish",
+      "speciesId": "species.carp",
+      "populationId": "population.pond.carp",
+      "weightG": 50,
+      "grade": "TINY",
+      "colorId": "normal",
+      "biteAt": 1700000000000,
+      "environment": {
+        "regionId": "region.pond",
+        "gameMs": 0,
+        "dayPhaseId": "phase.day",
+        "weatherId": "clear",
+        "activeEvents": []
+      }
+    },
+    "sustainN": 0,
+    "Ds": 0,
+    "code": "NUMERIC_LIMIT",
+    "message": "strength difficulty underflows binary64"
+  }
+}
+ExitCode=0

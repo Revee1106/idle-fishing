@@ -1,0 +1,11 @@
+P5A mode=lifecycle {"status":"FAILED","failureCode":"AD_TIME_UNVERIFIED"}
+P5A mode=direct {"status":"REWARDED","completedAt":1700000001200}
+✔ P5A direct onHide() vs lifecycle.emit(HIDE): direct path leaves foreground anchor open in background (1135.8514ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2841.0835

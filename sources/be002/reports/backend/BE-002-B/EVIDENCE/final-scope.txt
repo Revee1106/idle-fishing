@@ -1,0 +1,17 @@
+Baseline: 142f0813b17e276e8eaf87536d43a14bae10ee53
+Comparison: tracked worktree content after final joint regression
+git diff --name-only <baseline> -- . (excluding the three authorized test files and the final evidence directory)
+Output: empty (zero tracked changes outside the allowlist)
+Frozen vectors, golden input, independent Python expectation and Node baseline
+tests/backend/be-002/cross-runtime/cross-runtime-vectors.json
+tests/backend/be-002/cross-runtime/golden-vectors-in.json
+tests/backend/be-002/cross-runtime/golden-exact-out.json
+tests/backend/be-002/cross-runtime/node-baseline-report.json
+git diff --quiet <baseline> -- <frozen paths>: exit 0
+Version evidence
+tests/backend/be-001/config-fixtures.ts:104:      engineVersion: options.engineVersion ?? 'engine.v0.3',
+tests/backend/be-001/config-usage-version.test.ts:101:    'legacy.ruleset.v0.2': 'engine.v0.3',
+tests/backend/be-001/config-usage-version.test.ts:106:    'legacy.ruleset.v0.2': 'engine.v0.3',
+tests/backend/be-001/config-usage-version.test.ts:112:    'legacy.ruleset.v0.2': 'engine.v0.3',
+tests/backend/be-001/config-usage-version.test.ts:140:  assert.equal(resolver.get({ schemaVersion: 2, configVersion: 'cfg.v0.3.0', engineVersion: 'engine.v0.3' }), undefined);
+packages/game-config/src/manifest.ts:36:export const SUPPORTED_SCHEMA_VERSIONS: readonly number[] = Object.freeze([1]);

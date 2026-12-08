@@ -1,0 +1,1548 @@
+{
+  "schema": "be002-environment-performance-v1",
+  "runtimeLabel": "Node v24.20.0 / V8 13.6.233.17-node.53 / win32-x64 / Cocos ESM artifacts",
+  "timer": "node:perf_hooks performance.now",
+  "config": {
+    "version": {
+      "schemaVersion": 1,
+      "configVersion": "cfg.v0.3.0",
+      "engineVersion": "engine.v0.3"
+    },
+    "contentHash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "regionIds": [
+    "region.pond",
+    "region.delta",
+    "region.hidden"
+  ],
+  "rootSeed": 1314159,
+  "initialRng": {
+    "algorithm": "XOSHIRO128SS_V1",
+    "streams": {
+      "species": [
+        10,
+        20,
+        30,
+        40
+      ]
+    }
+  },
+  "initialAt": 1700000000000,
+  "target": 1700086400000,
+  "sliceBudget": 48,
+  "warmups": 2,
+  "samples": [
+    {
+      "continuousMs": 53.407800000000066,
+      "slicedTotalMs": 71.93500000000006,
+      "maxSliceMs": 0.6538000000000466,
+      "slices": 266,
+      "one": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      },
+      "split": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      }
+    },
+    {
+      "continuousMs": 45.530700000000024,
+      "slicedTotalMs": 84.20690000000002,
+      "maxSliceMs": 1.2460999999999558,
+      "slices": 266,
+      "one": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      },
+      "split": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      }
+    },
+    {
+      "continuousMs": 64.6375999999999,
+      "slicedTotalMs": 91.06909999999993,
+      "maxSliceMs": 1.2590000000000146,
+      "slices": 266,
+      "one": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      },
+      "split": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      }
+    },
+    {
+      "continuousMs": 46.83080000000018,
+      "slicedTotalMs": 142.7273,
+      "maxSliceMs": 3.674199999999928,
+      "slices": 266,
+      "one": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      },
+      "split": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      }
+    },
+    {
+      "continuousMs": 51.61610000000019,
+      "slicedTotalMs": 101.2328,
+      "maxSliceMs": 2.6475000000000364,
+      "slices": 266,
+      "one": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      },
+      "split": {
+        "state": {
+          "cursorMs": 1700086400000,
+          "environment": {
+            "[\"cfg.v0.3.0\",\"region.delta\"]": {
+              "regionId": "region.delta",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086465495,
+              "active": [
+                {
+                  "eventId": "event.region.delta.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.delta.0": 1700086450000,
+                "event.region.delta.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.hidden\"]": {
+              "regionId": "region.hidden",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "rain",
+              "nextWeatherAt": 1700086412429,
+              "active": [
+                {
+                  "eventId": "event.region.hidden.0",
+                  "startAt": 1700086350000,
+                  "endAt": 1700086430000
+                }
+              ],
+              "nextChecks": {
+                "event.region.hidden.0": 1700086450000,
+                "event.region.hidden.1": 1700086450000
+              }
+            },
+            "[\"cfg.v0.3.0\",\"region.pond\"]": {
+              "regionId": "region.pond",
+              "configVersion": "cfg.v0.3.0",
+              "weatherId": "clear",
+              "nextWeatherAt": 1700086401059,
+              "active": [],
+              "nextChecks": {
+                "event.region.pond.0": 1700086450000,
+                "event.region.pond.1": 1700086450000
+              }
+            }
+          },
+          "rng": {
+            "algorithm": "XOSHIRO128SS_V1",
+            "streams": {
+              "species": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.hidden\"]": [
+                1407473054,
+                2152609728,
+                3115202527,
+                3347468252
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.delta\"]": [
+                2913003432,
+                2325656306,
+                205778270,
+                1415188470
+              ],
+              "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+                109498926,
+                3060653171,
+                2360887140,
+                560060362
+              ]
+            }
+          }
+        },
+        "projections": [
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.pond",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": []
+            },
+            "modifiers": [],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.delta",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "clear",
+              "activeEvents": [
+                "event.region.delta.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.delta.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.delta",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          },
+          {
+            "configVersion": "cfg.v0.3.0",
+            "snapshot": {
+              "regionId": "region.hidden",
+              "gameMs": 1036800000,
+              "dayPhaseId": "phase.day",
+              "weatherId": "rain",
+              "activeEvents": [
+                "event.region.hidden.0"
+              ]
+            },
+            "modifiers": [
+              {
+                "eventId": "event.region.hidden.0",
+                "modifier": {
+                  "channel": "ACTIVITY",
+                  "regionId": "region.hidden",
+                  "factor": 0.8
+                }
+              }
+            ],
+            "temporaryPopulations": []
+          }
+        ],
+        "metrics": {
+          "dayPhaseBoundaries": 24,
+          "weatherChanges": 2640,
+          "eventChecks": 8886,
+          "eventStarts": 1520,
+          "eventExpirations": 1518
+        }
+      }
+    }
+  ],
+  "matchesContinuous": true,
+  "issues": []
+}

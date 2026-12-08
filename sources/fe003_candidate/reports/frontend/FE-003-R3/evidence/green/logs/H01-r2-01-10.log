@@ -1,0 +1,11 @@
+﻿[FE-003-R2-01 Chrome] (fe003-r3-green) 10/10 assertions passed -> E:\idle-fishing-frontend\reports\frontend\FE-003-R3\evidence\green\r2-01-green.json
+  PASS 1_reject_s0_legacy_db
+  PASS 2_reject_fe003_dev_db_from_other_port
+  PASS 3_reject_formal_prod_db
+  PASS 4_reject_own_port_db
+  PASS 5_reject_preexisting_probe_prefix_db
+  PASS 6_concurrent_probes_isolated_and_cleaned
+  PASS 7_normal_probe_reports_actual_side_effects_and_awaits_delete
+  PASS 8_blocked_and_error_delete_never_fake_success
+  PASS 9_default_no_create_zero_side_effects
+  PASS 10_all_business_dbs_preserved_and_zero_residual_probes

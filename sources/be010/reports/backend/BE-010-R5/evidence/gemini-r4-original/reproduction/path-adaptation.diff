@@ -1,0 +1,35 @@
+--- /e/idle-fishing-review-output/BE-010-R4-FINAL-REVIEW-GEMINI/probes/probe-r4-independent.test.mjs	2026-12-07 16:15:13.880137100 +0800
++++ /e/idle-fishing-r5a2-probe/probe-r4-independent.test.mjs	2026-12-08 10:24:10.715186400 +0800
+@@ -8,10 +8,10 @@
+ import {
+   createGameApplication,
+   createPersistentGameApplication,
+-} from 'file:///E:/idle-fishing-review-be010-gemini-r4/packages/game-application/src/index.ts';
+-import { slots, transactionPath } from 'file:///E:/idle-fishing-review-be010-gemini-r4/packages/game-application/src/save-format.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be010-gemini-r4/packages/game-core/src/engine/index.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be010-gemini-r4/tests/backend/be-009/node-store.ts';
++} from 'file:///E:/idle-fishing-r5a2-r4/packages/game-application/src/index.ts';
++import { slots, transactionPath } from 'file:///E:/idle-fishing-r5a2-r4/packages/game-application/src/save-format.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-r5a2-r4/packages/game-core/src/engine/index.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-r5a2-r4/tests/backend/be-009/node-store.ts';
+ import {
+   appHarness,
+   commandConfig,
+@@ -19,7 +19,7 @@
+   FakeClock,
+   FakeTimers,
+   validStateLoad,
+-} from 'file:///E:/idle-fishing-review-be010-gemini-r4/tests/backend/be-008/fixtures.ts';
++} from 'file:///E:/idle-fishing-r5a2-r4/tests/backend/be-008/fixtures.ts';
+ import {
+   attachReport,
+   FakeLifecycle,
+@@ -28,7 +28,7 @@
+   R2_DOMAIN,
+   R2_USAGE,
+   versionResolver,
+-} from 'file:///E:/idle-fishing-review-be010-gemini-r4/tests/backend/be-010/r2-fixtures.ts';
++} from 'file:///E:/idle-fishing-r5a2-r4/tests/backend/be-010/r2-fixtures.ts';
+ 
+ const cfg = commandConfig(raw => {
+   raw.persistence.autoSaveIntervalMs = 1;

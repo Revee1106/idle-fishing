@@ -1,0 +1,230 @@
+
+> idle-fishing@0.1.0 verify
+> npm run typecheck && npm run build:cocos && npm run typecheck:cocos && npm run test
+
+
+> idle-fishing@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.test.json
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 typecheck:cocos
+> npm run build:cocos && tsc -p tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 test
+> npm run build:cocos && node --test "tests/backend/be-000/**/*.test.ts"
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> C:\Users\WANGWENJIE10\AppData\Local\Temp\idle-fishing-be010-r4-gates-15805a5947e148df8d6426d6ded4a409\EarlyHistory\packages\game-core\dist\cocos\
+✔ CANON-01 sorts object keys by UTF-16 code unit and keeps array order (9.7742ms)
+✔ CANON-02 rejects values that cannot round-trip (4.227ms)
+✔ CANON-03 Nat helpers enforce canonical decimal strings (1.0337ms)
+✔ CANON-04 UTF-8 encoder matches Node Buffer for ASCII, CJK and emoji (2.817ms)
+✔ SHA-01 matches node:crypto for block-boundary messages (9.5153ms)
+✔ SHA-02 byte-level hashing matches for binary input (1.4105ms)
+✔ SHA-03 canonical payload hash is stable across key insertion order (1.5776ms)
+✔ COCOS-01 .mjs artifact imports in Node and reproduces RNG-01 (176.2833ms)
+✔ COCOS-02 emitted modules and .d.mts declarations use .mjs specifiers only (588.7582ms)
+✔ D01-01 envelope hash covers the fixed outer array and matches an independent UTF-8 SHA-256 (6.8092ms)
+✔ D01-02 quotes, backslashes, control escapes and non-ASCII match the independent vector (6.4354ms)
+✔ D01-03 object keys sort by UTF-16 code unit, arrays keep order, no Unicode normalization (1.5096ms)
+✔ D01-04 G01 design golden vector: fixed outer bytes and SHA-256 (0.6694ms)
+✔ D01-05 G02 design golden vector: escapes, UTF-16 key order and non-ASCII bytes (1.2133ms)
+✔ DIST-01 built ESM artifact runs in Node and matches RNG-01 (86.3485ms)
+✔ DIST-02 built artifact reproduces the same offline states as the source (384.0903ms)
+✔ DIST-03 built artifact exposes the documented spike module surface (3.019ms)
+✔ MIG-01 v1 loads, migrates to v2 and is committed as a new revision (83.5363ms)
+✔ MIG-02 invalid v1 is rejected without touching persisted data (11.1969ms)
+✔ MIG-05 in-progress v1 attempt keeps progress, lock and RNG and settles once (25.4872ms)
+✔ MIG-06 invalid in-progress v1 leaves the original slot bytes untouched (4.1461ms)
+✔ MIG-07 v1 PREPARING migrates to a valid settled v2 state and never repays (5.5132ms)
+✔ MIG-03 unsupported migration paths are refused (0.9268ms)
+✔ MIG-04 same-version migration returns an independent deep copy (0.9828ms)
+✔ OFF-01 8h continuous, 60s-sliced and 37s-sliced advancement are identical (463.2678ms)
+✔ OFF-02 checkpoint save/restore in the middle continues identically (206.2631ms)
+✔ OFF-03 node-budget slices produce the same final state (46.6501ms)
+✔ OFF-04 no fishing attempt starts at or after the offline deadline (229.1791ms)
+✔ OFF-05 huge BigInt savings survive canonical JSON round-trip (47.2873ms)
+✔ OFF-06 RNG streams are lazy, named and valid after advancement (5.6357ms)
+✔ OFF-07 activity stays inside the spike band and changes over time (10.4603ms)
+✔ OFF-08 attempt sequence advances monotonically and each terminal attempt is claimed once (46.1274ms)
+✔ OFF-09 checkpoint advances to the deadline and freezes past it (335.0138ms)
+✔ OFF-10 input state is never mutated (15.7203ms)
+✔ OFF-12 custom fixture option is rejected instead of being silently ignored (1.5395ms)
+✔ OFF-13 createInitialState enforces the positive allowance invariant used by state validation (1.3356ms)
+✔ OFF-11 triangle quantile honours bounds and approximates mean 1 (2.6226ms)
+✔ RNG-01 golden vector from docs/interfaces/20 matches (5.609ms)
+✔ RNG-02 stream derivation is stable and independent of other streams (1.2326ms)
+✔ RNG-03 U53 stream regression vector (1.6541ms)
+✔ RNG-04 state export/restore continues the exact same stream (8.353ms)
+✔ RNG-05 drawing other streams does not shift the wait stream (2.2551ms)
+✔ RNG-06 each U53 consumes exactly two uint32 steps (0.5476ms)
+✔ RNG-07 invalid root seed is rejected (1.407ms)
+✔ R1-SAVE-01 an unreadable slot blocks commit even when an older backup is readable (39.0557ms)
+✔ R1-SAVE-02 valid checksum with a null payload is isolated and backup is recovered (2.1606ms)
+✔ R1-SAVE-03 same revision with different content blocks commit without writing (6.0005ms)
+✔ R1-SAVE-04 a hidden higher revision forbids a new first commit (2.1419ms)
+✔ R1-SAVE-05 durable write whose target becomes unreadable stays UNCERTAIN (3.7869ms)
+✔ R1-CHK-01 persistence records cursor, rewards, RNG and checkpoint before, at and past the deadline (83.1122ms)
+✔ R1-TIME-01 completion and slices reject unrepresentable millisecond results (4.3922ms)
+✔ SAVE-T01 three slots rotate and never overwrite the highest revision (57.0346ms)
+✔ SAVE-T02 corrupt newest slot falls back; all corrupt refuses silent overwrite (4.5028ms)
+✔ SAVE-T03 future schema returns UNSUPPORTED without overwriting (3.6032ms)
+✔ SAVE-T04a write failure before bytes is FAILED and old save survives (3.9044ms)
+✔ SAVE-T04b partial write is FAILED and detected as corruption (2.773ms)
+✔ SAVE-T04c full write followed by an exception is recovered as COMMITTED (3.0624ms)
+✔ SAVE-T04d silent short write is not reported as success and does not lose old data (9.7618ms)
+✔ SAVE-T04e unobservable write with a concurrent higher revision is UNCERTAIN (5.2908ms)
+✔ SAVE-T05 real FIGHTING settlement is idempotent across save/load and rejects replay (8.1651ms)
+✔ SAVE-T06 revision and epoch conflicts are rejected without writing (1.9986ms)
+✔ SAVE-T07 all slot reads failing is CORRUPT; commit stays UNCERTAIN and writes nothing (1.9458ms)
+✔ SAVE-T08 mixed epochs across valid slots is CORRUPT (1.5023ms)
+✔ SAVE-T09 initial commit over EMPTY slots only; expectedRevision null with existing save conflicts (1.5754ms)
+✔ SAVE-T10 3-slot rotation works on a real filesystem adapter (191.6839ms)
+✔ SAVE-T11 v1 envelope loads as VALID and reports schema 1 (1.812ms)
+✔ SAVE-T12 rollback after uncertain write keeps the previously committed revision loadable (2.8218ms)
+✔ SAVE-T13 attemptLock fightMs must match stageRequired before commit and load (3.9321ms)
+✔ TIME-01 ms to micro-work uses round(ms*1e6) and keeps tiny positives at 1 (3.9538ms)
+✔ TIME-02 rate quantization is one millionth and never below 1 (0.6371ms)
+✔ TIME-03 ceilDiv is exact at multiples and rounds up otherwise (0.4413ms)
+✔ TIME-04 integration completes at the exact millisecond and discards surplus (0.9411ms)
+✔ TIME-05 split integration equals one continuous integration (6.5635ms)
+✔ TIME-06 completionTimeMs agrees with integrateWork and rejects unsafe spans (0.5532ms)
+✔ TIME-07 nat multiplier follows (v*q+500000)/1e6 with floor/ceil modes (1.1037ms)
+✔ TIME-08 BigInt accumulation exceeds Number.MAX_SAFE_INTEGER and round-trips (0.4865ms)
+✔ TIME-09 invalid millisecond inputs are rejected (0.7077ms)
+✔ VEC-01 Math cross-runtime fixtures match this runtime (14.6927ms)
+✔ VEC-02 Math.imul fixture agrees with an independent BigInt implementation (3.6844ms)
+✔ VEC-03 exact square roots and half-rounding are IEEE-754 stable (3.4262ms)
+✔ VEC-04 RNG fixture matches derivation, U53 sequence and exported state (9.8522ms)
+✔ VEC-05 offline/save fixtures are reproducible from the spike source (142.3986ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3925.8158

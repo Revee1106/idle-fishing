@@ -1,0 +1,98 @@
+
+> idle-fishing@0.1.0 verify:be003
+> npm run build:contracts && npm run build:cocos && npm run typecheck && npm run test:be003 && npm run typecheck:be003:consumers && node tests/backend/be-003/dist-consumer.mjs
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build -w @idle-fishing/game-core
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\time\
+cocos artifacts: 13 .mjs + 13 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\models\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-backend\packages\game-core\dist\cocos\
+
+> idle-fishing@0.1.0 typecheck
+> tsc -p tsconfig.test.json
+
+
+> idle-fishing@0.1.0 test:be003
+> node --test "tests/backend/be-003/**/*.test.ts"
+
+✔ M02-01 enabled visible position and exact geometry pass through a real RELEASE snapshot (61.1805ms)
+✔ M02-02 line reserve and M02-03 ordered rod limits ignore allocated attributes (1.112ms)
+✔ M02-04 permanent tackle, automatically owned free bait, and consumable unlocks are distinct (0.7606ms)
+✔ missing references, disabled and wrong-region positions, and all determinable failures stay ordered (0.9008ms)
+✔ admission exposes geometry overflow and invalid inputs as typed faults (1.1477ms)
+✔ structural bait precedence and grade overrides retain explicitly present zero (0.3917ms)
+✔ structural analysis preserves unknown under NOT/ALL/ANY and admits potential temporary fish without any physical test (39.2631ms)
+✔ M01-01 the RELEASE initial stats, allocated values and selected rod add exactly (26.4334ms)
+✔ M01-02 ratio anchors and monotonicity use the existing formal function (0.2276ms)
+✔ stats handle zero, one stat, and Nat beyond MAX_SAFE_INTEGER; faults preserve inputs (0.6786ms)
+✔ A+B conditions read actual ownership, persistent unlocks, and large Nat stats (1.0383ms)
+✔ species counts use successful distinct species and record reads the exact maximum scope (11.8742ms)
+✔ missing context, invalid references and unsupported predicates cannot hide under NOT or short circuit (10.675ms)
+✔ M03-01 locked cast uses 3m, AGI 100, and verified RELEASE config for 1040000000 micro-work (34.7897ms)
+✔ cast and prepare respect work bounds, positive subunit round-up and version components (1.2088ms)
+✔ non-finite cast intermediates and unsafe action quantization fail before any plausible return (1.0987ms)
+✔ M03-02 triangular inverse CDF uses nano-work and the fixed branch boundary (56.6283ms)
+✔ triangle handles both endpoint modes and the constant distribution, with typed invalid input (0.9726ms)
+✔ M03-03 and M03-04 normal and accelerated wait rates integrate to exact threshold times (7.5665ms)
+✔ M03-05 empty and zero activity preserve completed work, with no simulated FSM (9.841ms)
+✔ wait rate uses locked perception, rod and line signal; weights, agility and luck are irrelevant (0.372ms)
+✔ wait rate fails invalid activity, speed and unrepresentable positive work rate (0.602ms)
+✔ prepare selects locked failure or outcome data and rejects incompatible and missing data (8.3486ms)
+✔ each configured ordinary prepare outcome and failure uses its own value and work bounds (0.6241ms)
+✔ W01 original attraction=1e10 pack is rejected by RELEASE (26.4156ms)
+✔ W02 normal RELEASE supports zero minimum activity, a large Nat cap, and positive rounding to one (10.7287ms)
+✔ W03 individually safe activity and bait exceed the quantization bound in combination (24.1397ms)
+✔ W04 an uncapped advertising multiplier makes a safe normal rate unquantizable (10.6068ms)
+✔ W05 the speed cap keeps the same advertising multiplier safe without capping the final rate (5.706ms)
+✔ W06 full perception reduction has a zero lower factor (4.804ms)
+✔ W07 maximum signal includes a rod the initial player does not own (6.1028ms)
+✔ W08 full signal-reduction coefficient is legal when the combined signal stays below one (5.3692ms)
+✔ W09 the M04 activity bound comes from probability, independently of timing.activity (10.5512ms)
+✔ W10 overflow endpoints are blocked by RELEASE canonicalization and the CFG04 guard (5.1251ms)
+✔ W11 adjacent binary64 attractions straddle the last safe integer rate (10.5714ms)
+✔ W12 injected invalid or unquantizable wait inputs still fail without mutating inputs (6.2457ms)
+✔ W13 all four ConfigApi purposes enforce the same wait-rate hard error (17.9995ms)
+✔ W14 dictionary insertion order preserves the bound and the order of multiple diagnostics (10.3243ms)
+✔ W15 the gate rejects an unrepresentable mean, including zero in the semantic guard (4.696ms)
+✔ W16 a disabled position does not lower the wait bound (5.2228ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 615.1624
+
+> idle-fishing@0.1.0 typecheck:be003:consumers
+> tsc -p tests/backend/be-003/tsconfig.node-consumer.json && tsc -p tests/backend/be-003/tsconfig.cocos-consumer.json
+
+Node package: BE-003 models OK
+Cocos ESM loaded by Node: BE-003 models OK
+ExitCode=0

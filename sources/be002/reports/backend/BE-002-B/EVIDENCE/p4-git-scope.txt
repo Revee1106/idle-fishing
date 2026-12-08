@@ -1,0 +1,87 @@
+== changed files vs baseline 01c2951
+A	packages/game-config/src/curve.ts
+M	packages/game-config/src/semantics.ts
+A	packages/game-config/src/span.ts
+M	packages/game-core/src/math/numeric.ts
+A	reports/backend/BE-002-B/EVIDENCE/configapi-before-after.json
+A	reports/backend/BE-002-B/EVIDENCE/core-math-node-report.json
+A	reports/backend/BE-002-B/EVIDENCE/cross-runtime-gates.json
+A	reports/backend/BE-002-B/EVIDENCE/cross-runtime-node-report.json
+A	reports/backend/BE-002-B/EVIDENCE/p1-be002-full.txt
+A	reports/backend/BE-002-B/EVIDENCE/p1-golden-post-fix.txt
+A	reports/backend/BE-002-B/EVIDENCE/p2-joint-curve.txt
+A	reports/backend/BE-002-B/EVIDENCE/p2-verify-be001.txt
+A	reports/backend/BE-002-B/EVIDENCE/p2-verify-be002.txt
+A	reports/backend/BE-002-B/EVIDENCE/p3-be002-full.txt
+A	reports/backend/BE-002-B/EVIDENCE/p3-cross-runtime-cli.txt
+A	reports/backend/BE-002-B/EVIDENCE/p3-verify-be002.txt
+A	reports/backend/BE-002-B/EVIDENCE/pre-fix-golden-failures.json
+A	tests/backend/be-001/golden/span-oracle-4602.csv
+M	tests/backend/be-001/rework02-invariants.test.ts
+A	tests/backend/be-001/span-certification.test.ts
+A	tests/backend/be-001/stage-work-quantization.test.ts
+A	tests/backend/be-002/cross-runtime.test.ts
+A	tests/backend/be-002/cross-runtime/compare.ts
+A	tests/backend/be-002/cross-runtime/cross-runtime-vectors.json
+A	tests/backend/be-002/cross-runtime/golden-exact-out.json
+A	tests/backend/be-002/cross-runtime/golden-vectors-in.json
+A	tests/backend/be-002/cross-runtime/node-baseline-report.json
+A	tests/backend/be-002/cross-runtime/provenance.json
+A	tests/backend/be-002/cross-runtime/run-node.mjs
+A	tests/backend/be-002/cross-runtime/runner.ts
+A	tests/backend/be-002/golden/d06-reference.json
+A	tests/backend/be-002/golden/ratio-golden.json
+A	tests/backend/be-002/math-golden.test.ts
+A	tests/backend/be-002/time-golden.test.ts
+A	tests/backend/be-002/tools/extract-frozen-golden.mjs
+A	tests/fixtures/curve-golden.json
+A	tests/integration/curve-consistency.test.ts
+
+== diffstat
+ packages/game-config/src/curve.ts                  |  141 +
+ packages/game-config/src/semantics.ts              |  218 +-
+ packages/game-config/src/span.ts                   |  253 ++
+ packages/game-core/src/math/numeric.ts             |  218 +-
+ .../BE-002-B/EVIDENCE/configapi-before-after.json  |  110 +
+ .../BE-002-B/EVIDENCE/core-math-node-report.json   |  941 ++++
+ .../BE-002-B/EVIDENCE/cross-runtime-gates.json     |   29 +
+ .../EVIDENCE/cross-runtime-node-report.json        |  857 ++++
+ .../backend/BE-002-B/EVIDENCE/p1-be002-full.txt    |   82 +
+ .../BE-002-B/EVIDENCE/p1-golden-post-fix.txt       |   18 +
+ .../backend/BE-002-B/EVIDENCE/p2-joint-curve.txt   |   14 +
+ .../backend/BE-002-B/EVIDENCE/p2-verify-be001.txt  |  206 +
+ .../backend/BE-002-B/EVIDENCE/p2-verify-be002.txt  |  111 +
+ .../backend/BE-002-B/EVIDENCE/p3-be002-full.txt    |   97 +
+ .../BE-002-B/EVIDENCE/p3-cross-runtime-cli.txt     |   29 +
+ .../backend/BE-002-B/EVIDENCE/p3-verify-be002.txt  |  126 +
+ .../BE-002-B/EVIDENCE/pre-fix-golden-failures.json |  130 +
+ tests/backend/be-001/golden/span-oracle-4602.csv   | 4603 ++++++++++++++++++++
+ tests/backend/be-001/rework02-invariants.test.ts   |   52 +-
+ tests/backend/be-001/span-certification.test.ts    |  137 +
+ .../backend/be-001/stage-work-quantization.test.ts |  301 ++
+ tests/backend/be-002/cross-runtime.test.ts         |  271 ++
+ tests/backend/be-002/cross-runtime/compare.ts      |  416 ++
+ .../cross-runtime/cross-runtime-vectors.json       |  686 +++
+ .../be-002/cross-runtime/golden-exact-out.json     |  215 +
+ .../be-002/cross-runtime/golden-vectors-in.json    |  128 +
+ .../be-002/cross-runtime/node-baseline-report.json |  857 ++++
+ tests/backend/be-002/cross-runtime/provenance.json |   30 +
+ tests/backend/be-002/cross-runtime/run-node.mjs    |  109 +
+ tests/backend/be-002/cross-runtime/runner.ts       |  379 ++
+ tests/backend/be-002/golden/d06-reference.json     |  722 +++
+ tests/backend/be-002/golden/ratio-golden.json      | 1399 ++++++
+ tests/backend/be-002/math-golden.test.ts           |  287 ++
+ tests/backend/be-002/time-golden.test.ts           |  184 +
+ .../backend/be-002/tools/extract-frozen-golden.mjs |  289 ++
+ tests/fixtures/curve-golden.json                   | 3745 ++++++++++++++++
+ tests/integration/curve-consistency.test.ts        |  239 +
+ 37 files changed, 18477 insertions(+), 152 deletions(-)
+
+== package/lock diff (must be empty)
+(end)
+
+== contracts diff (must be empty)
+(end)
+
+== public index diffs
+(end)

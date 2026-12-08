@@ -1,0 +1,12 @@
+✔ B-D01 required binary64 boundary vectors keep their frozen verdicts (2.0792ms)
+✔ B-D01 stable rejection diagnostics and the fail-closed budget mapping (0.2596ms)
+✔ B-D01 degenerate and safe-integer domains stay accepted (0.1604ms)
+✔ B-D01 certified classifier reproduces the archived 4602-point oracle (19.4352ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.1536

@@ -1,0 +1,317 @@
+{
+  "schema": "fe003-review-obs02-two-tab-concurrency-v1",
+  "executedAtUtc": "2026-12-07T15:49:58.616Z",
+  "runId": "runmxdg4z46kjm5",
+  "sharedProbeName": "__idle_fishing_idb_probe__obs02_shared_runmxdg4z46kjm5",
+  "cleanupProbeName": "__idle_fishing_idb_probe__obs02_cleanup_runmxdg4z46kjm5",
+  "assertions": {
+    "no_page_errors": true,
+    "p1_both_tabs_reached_probe": true,
+    "p1_exactly_one_owner_created_probe_db": true,
+    "p1_owner_real_delete_completed_as_DELETED": true,
+    "p1_loser_rejected_as_existing_target_without_touching": true,
+    "p1_shared_name_removed_after_both_probes": true,
+    "p2_both_default_unique_probes_succeeded": true,
+    "p2_unique_names_differ": true,
+    "p2_no_residual_probe_dbs": true,
+    "p3_owner_probe_succeeded_with_real_delete": true,
+    "p3_peer_call_during_inflight_cleanup_rejected_without_touching": true,
+    "p3_no_residual_cleanup_db": true,
+    "business_data_unchanged_in_both_tabs": true,
+    "business_sentinels_intact": true,
+    "zero_residual_probe_dbs_overall": true
+  },
+  "raw": {
+    "A": {
+      "role": "A",
+      "phases": {
+        "p1": {
+          "report": {
+            "available": true,
+            "apiSupported": true,
+            "accessible": true,
+            "writable": true,
+            "databaseExists": true,
+            "probeDatabaseName": "__idle_fishing_idb_probe__obs02_shared_runmxdg4z46kjm5",
+            "createdDatabase": true,
+            "wroteData": true,
+            "cleanupSucceeded": true,
+            "cleanupStatus": "DELETED",
+            "reason": null
+          },
+          "deleteState": {
+            "invoked": 1,
+            "issued": 1,
+            "resolvedBy": "peer-finished",
+            "announced": 1
+          }
+        },
+        "p1DbsAfterBoth": [
+          "idle_fishing_fe003_dev_v1",
+          "idle_fishing_fs_v1",
+          "idle_fishing_prod_v1"
+        ],
+        "p2": {
+          "report": {
+            "available": true,
+            "apiSupported": true,
+            "accessible": true,
+            "writable": true,
+            "databaseExists": true,
+            "probeDatabaseName": "__idle_fishing_idb_probe__1796658596208_1_5a0a843827d44bf1b7be2236dfcc210f",
+            "createdDatabase": true,
+            "wroteData": true,
+            "cleanupSucceeded": true,
+            "cleanupStatus": "DELETED",
+            "reason": null
+          }
+        },
+        "p2DbsAfterBoth": [
+          "idle_fishing_fe003_dev_v1",
+          "idle_fishing_fs_v1",
+          "idle_fishing_prod_v1"
+        ],
+        "p3": {
+          "role": "A",
+          "report": {
+            "available": true,
+            "apiSupported": true,
+            "accessible": true,
+            "writable": true,
+            "databaseExists": true,
+            "probeDatabaseName": "__idle_fishing_idb_probe__obs02_cleanup_runmxdg4z46kjm5",
+            "createdDatabase": true,
+            "wroteData": true,
+            "cleanupSucceeded": true,
+            "cleanupStatus": "DELETED",
+            "reason": null
+          },
+          "deleteState": {
+            "invoked": 1,
+            "issued": 1,
+            "resolvedBy": "peer-finished",
+            "announced": 1
+          }
+        },
+        "p3FinalDbs": [
+          "idle_fishing_fe003_dev_v1",
+          "idle_fishing_fs_v1",
+          "idle_fishing_prod_v1"
+        ]
+      },
+      "errors": [],
+      "businessBefore": {
+        "idle_fishing_fs_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "save_slot_0.json": "OBS02_S0_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_fe003_dev_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "dev.fe003.web.persistent/save_slot_0.json": "OBS02_DEV_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_prod_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "prod.web.main/save_slot_0.json": "OBS02_PROD_SENTINEL"
+            }
+          }
+        }
+      },
+      "businessAfter": {
+        "idle_fishing_fs_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "save_slot_0.json": "OBS02_S0_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_fe003_dev_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "dev.fe003.web.persistent/save_slot_0.json": "OBS02_DEV_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_prod_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "prod.web.main/save_slot_0.json": "OBS02_PROD_SENTINEL"
+            }
+          }
+        }
+      },
+      "finalDbs": [
+        "idle_fishing_fe003_dev_v1",
+        "idle_fishing_fs_v1",
+        "idle_fishing_prod_v1"
+      ]
+    },
+    "B": {
+      "role": "B",
+      "phases": {
+        "p1": {
+          "report": {
+            "available": false,
+            "apiSupported": true,
+            "accessible": false,
+            "writable": false,
+            "databaseExists": true,
+            "probeDatabaseName": "__idle_fishing_idb_probe__obs02_shared_runmxdg4z46kjm5",
+            "createdDatabase": false,
+            "wroteData": false,
+            "cleanupSucceeded": false,
+            "cleanupStatus": "SKIPPED_NOT_OWNED",
+            "reason": "PROBE_TARGET_ALREADY_EXISTS_NOT_CREATED_BY_PROBE: __idle_fishing_idb_probe__obs02_shared_runmxdg4z46kjm5"
+          },
+          "deleteState": {
+            "invoked": 0,
+            "issued": 0,
+            "resolvedBy": null,
+            "announced": 0
+          }
+        },
+        "p1DbsAfterBoth": [
+          "idle_fishing_fe003_dev_v1",
+          "idle_fishing_fs_v1",
+          "idle_fishing_prod_v1"
+        ],
+        "p2": {
+          "report": {
+            "available": true,
+            "apiSupported": true,
+            "accessible": true,
+            "writable": true,
+            "databaseExists": true,
+            "probeDatabaseName": "__idle_fishing_idb_probe__1796658596207_1_682ed6b07349493db62c9760288602b7",
+            "createdDatabase": true,
+            "wroteData": true,
+            "cleanupSucceeded": true,
+            "cleanupStatus": "DELETED",
+            "reason": null
+          }
+        },
+        "p2DbsAfterBoth": [
+          "idle_fishing_fe003_dev_v1",
+          "idle_fishing_fs_v1",
+          "idle_fishing_prod_v1"
+        ],
+        "p3": {
+          "role": "B",
+          "report": {
+            "available": false,
+            "apiSupported": true,
+            "accessible": false,
+            "writable": false,
+            "databaseExists": true,
+            "probeDatabaseName": "__idle_fishing_idb_probe__obs02_cleanup_runmxdg4z46kjm5",
+            "createdDatabase": false,
+            "wroteData": false,
+            "cleanupSucceeded": false,
+            "cleanupStatus": "SKIPPED_NOT_OWNED",
+            "reason": "PROBE_TARGET_ALREADY_EXISTS: refusing to touch pre-existing database __idle_fishing_idb_probe__obs02_cleanup_runmxdg4z46kjm5"
+          },
+          "sawCleanupAnnounced": true
+        },
+        "p3FinalDbs": [
+          "idle_fishing_fe003_dev_v1",
+          "idle_fishing_fs_v1",
+          "idle_fishing_prod_v1"
+        ]
+      },
+      "errors": [],
+      "businessBefore": {
+        "idle_fishing_fs_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "save_slot_0.json": "OBS02_S0_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_fe003_dev_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "dev.fe003.web.persistent/save_slot_0.json": "OBS02_DEV_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_prod_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "prod.web.main/save_slot_0.json": "OBS02_PROD_SENTINEL"
+            }
+          }
+        }
+      },
+      "businessAfter": {
+        "idle_fishing_fs_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "save_slot_0.json": "OBS02_S0_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_fe003_dev_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "dev.fe003.web.persistent/save_slot_0.json": "OBS02_DEV_SENTINEL"
+            }
+          }
+        },
+        "idle_fishing_prod_v1": {
+          "stores": [
+            "files"
+          ],
+          "data": {
+            "files": {
+              "prod.web.main/save_slot_0.json": "OBS02_PROD_SENTINEL"
+            }
+          }
+        }
+      },
+      "finalDbs": [
+        "idle_fishing_fe003_dev_v1",
+        "idle_fishing_fs_v1",
+        "idle_fishing_prod_v1"
+      ]
+    }
+  }
+}

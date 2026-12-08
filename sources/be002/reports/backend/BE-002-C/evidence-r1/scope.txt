@@ -1,0 +1,50 @@
+R1 parent: fcbe1e8a2166953285e5853c385c090ce6b6a89a
+BE-002-B baseline: a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1
+Tracked diff outside authorized R1 files: empty.
+BE-002-B diff for math/random/time/spike, span.ts/curve.ts/work-quantization.ts, contracts/docs/config, lock file, frozen cross-runtime files and BE-002-B reports: empty.
+R1 diff for world-time.ts, weather.ts and condition.ts: empty.
+Complete zero-context semantics.ts diff against the BE-002-B baseline follows. The hunk headers place every change in CFG01 associations/modifier references or CFG06 duplicate phase IDs.
+diff --git a/packages/game-config/src/semantics.ts b/packages/game-config/src/semantics.ts
+index 5801d9f..bbba1d2 100644
+--- a/packages/game-config/src/semantics.ts
++++ b/packages/game-config/src/semantics.ts
+@@ -576,0 +577 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
++  const mountedEnvironmentEvents = new Set<string>();
+@@ -585,0 +587,2 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
++      } else {
++        mountedEnvironmentEvents.add(eventId);
+@@ -636,0 +640,3 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
++      if (hasOwn(config.regions, event.regionId) && !mountedEnvironmentEvents.has(key)) {
++        issues.push(makeIssue(`${eventPath}/regionId`, 'CFG01_EVENT_SCOPE', 'environment event must be listed in its region eventIds'));
++      }
+@@ -639,3 +644,0 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
+-        if (modifier.channel !== 'TEMP_POPULATION') return;
+-        const population = modifier.population;
+-        const populationPath = `${modifierPath}/population`;
+@@ -644 +647 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
+-          issues.push(makeIssue(pointer(modifierPath, 'regionId'), 'CFG01_EVENT_SCOPE', 'temporary population region must match the event region'));
++          issues.push(makeIssue(pointer(modifierPath, 'regionId'), 'CFG01_EVENT_SCOPE', 'modifier region must match the event region'));
+@@ -645,0 +649,16 @@ function checkCfg01(config: GameConfig, sets: ConditionSets, issues: ConfigIssue
++        if (modifier.channel !== 'TEMP_POPULATION') {
++          if (modifier.positionId !== undefined) {
++            const path = pointer(modifierPath, 'positionId');
++            requireRef(issues, config.positions, modifier.positionId, path, 'position');
++            const position = config.positions[modifier.positionId];
++            if (position !== undefined && position.regionId !== modifier.regionId) {
++              issues.push(makeIssue(path, 'CFG01_EVENT_SCOPE', 'modifier position must belong to the modifier region'));
++            }
++          }
++          if (modifier.speciesId !== undefined) {
++            requireRef(issues, config.species, modifier.speciesId, pointer(modifierPath, 'speciesId'), 'species');
++          }
++          return;
++        }
++        const population = modifier.population;
++        const populationPath = `${modifierPath}/population`;
+@@ -1479,0 +1499 @@ function checkCfg06(config: GameConfig, issues: ConfigIssue[]): void {
++    const phaseIds = new Set<string>();
+@@ -1480,0 +1501,4 @@ function checkCfg06(config: GameConfig, issues: ConfigIssue[]): void {
++      if (phaseIds.has(phase.id)) {
++        issues.push(makeIssue(`/config/world/dayPhases/${index}/id`, 'CFG01_DUPLICATE_ID', `duplicate day phase id ${JSON.stringify(phase.id)}`));
++      }
++      phaseIds.add(phase.id);

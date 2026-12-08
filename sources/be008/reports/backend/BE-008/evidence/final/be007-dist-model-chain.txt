@@ -1,0 +1,14 @@
+> node tests/backend/be-007/dist-consumer.mjs
+{
+  "nodeDist": "PASS",
+  "cocosEsmLoadedByNode": "PASS",
+  "productionSettlement": "REAL",
+  "outcome": "SUCCESS",
+  "xp": "224",
+  "gold": "100",
+  "archives": [
+    "test.epoch:archive:1"
+  ],
+  "engineOutcome": "SUCCESS"
+}
+ExitCode=0

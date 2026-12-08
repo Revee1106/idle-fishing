@@ -1,0 +1,110 @@
+{
+ "environment": {
+  "node": "v24.20.0",
+  "platform": "win32 x64"
+ },
+ "baselineCommit": "01c2951f259b54b0ee0fa1e2794adf059932f9a2",
+ "currentBranch": "fix/be-002-b",
+ "note": "validateSemantics layer on identical resealed fixtures; the baseline module is a verbatim copy of the production baseline file",
+ "cases": [
+  {
+   "id": "control",
+   "acceptedBefore": true,
+   "acceptedAfter": true,
+   "before": [],
+   "after": []
+  },
+  {
+   "id": "cast-1e12",
+   "acceptedBefore": true,
+   "acceptedAfter": false,
+   "before": [],
+   "after": [
+    [
+     "CFG04_STAGE_WORK",
+     "/config/timing/cast",
+     "cast work cannot be quantized to safe micro-units (unquantizable)"
+    ]
+   ]
+  },
+  {
+   "id": "prepare-1e12",
+   "acceptedBefore": true,
+   "acceptedAfter": false,
+   "before": [],
+   "after": [
+    [
+     "CFG04_STAGE_WORK",
+     "/config/timing/prepare",
+     "prepare work cannot be quantized to safe micro-units (unquantizable)"
+    ]
+   ]
+  },
+  {
+   "id": "fight-1e12",
+   "acceptedBefore": true,
+   "acceptedAfter": false,
+   "before": [],
+   "after": [
+    [
+     "CFG04_STAGE_WORK",
+     "/config/timing/fight",
+     "fight work cannot be quantized to safe micro-units (unquantizable)"
+    ]
+   ]
+  },
+  {
+   "id": "ad-speed-1e10",
+   "acceptedBefore": true,
+   "acceptedAfter": false,
+   "before": [],
+   "after": [
+    [
+     "CFG08_AD_SPEED",
+     "/config/ads/speedMultiplier",
+     "speedMultiplier exceeds the micro quantization range"
+    ]
+   ]
+  },
+  {
+   "id": "fight-uncertified-basic",
+   "acceptedBefore": true,
+   "acceptedAfter": false,
+   "before": [],
+   "after": [
+    [
+     "CFG04_STAGE_WORK",
+     "/config/timing/fight",
+     "fight work upper bound cannot be certified (uncertified: fight basic work is not finite)"
+    ]
+   ]
+  },
+  {
+   "id": "physical-failure",
+   "acceptedBefore": true,
+   "acceptedAfter": false,
+   "before": [],
+   "after": [
+    [
+     "CFG04_STAGE_WORK",
+     "/config/timing/fight",
+     "fight work cannot complete within maxActiveMs at normal speed (over-time)"
+    ]
+   ]
+  },
+  {
+   "id": "permanently-ineligible",
+   "acceptedBefore": true,
+   "acceptedAfter": true,
+   "before": [],
+   "after": []
+  },
+  {
+   "id": "recovery-1e12",
+   "acceptedBefore": true,
+   "acceptedAfter": true,
+   "before": [],
+   "after": []
+  }
+ ]
+}

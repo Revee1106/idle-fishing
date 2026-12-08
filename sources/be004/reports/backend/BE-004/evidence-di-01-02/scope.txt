@@ -1,0 +1,31 @@
+Checkpoint: 2790820f1d075136d6075468b754163a9ebd1367
+Branch: dev/be-004
+git diff --quiet <checkpoint> -- packages/contracts packages/game-application packages/game-config/src/wait-rate-certification.ts packages/game-config/src/work-quantization.ts packages/game-config/src/span.ts packages/game-config/src/curve.ts packages/game-core/src/math packages/game-core/src/random packages/game-core/src/time packages/game-core/src/environment packages/game-core/src/spike config docs apps package-lock.json package.json tests/backend/be-002 tests/backend/be-003 reports/backend/BE-003 reports/backend/BE-004/evidence reports/backend/BE-004/ISSUE_REPORT.md
+ExitCode=0 (no protected differences)
+
+Remote heads before delivery:
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+2790820f1d075136d6075468b754163a9ebd1367	refs/heads/dev/be-004
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/main
+
+Worktrees before commit:
+worktree E:/idle-fishing
+HEAD 6115f52e95866e577ac1424a8be8d8ab74c34253
+branch refs/heads/main
+
+worktree E:/idle-fishing-backend
+HEAD 2790820f1d075136d6075468b754163a9ebd1367
+branch refs/heads/dev/be-004
+
+worktree E:/idle-fishing-frontend
+HEAD dd0342da5ef850a6d4bcd0ba225b495fe7b03d03
+branch refs/heads/integration/be-002-final
+
+
+Other worktree status:
+## main...origin/main
+## integration/be-002-final...origin/integration/be-002-final

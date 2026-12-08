@@ -1,0 +1,130 @@
+{
+ "environment": {
+  "node": "v24.20.0",
+  "platform": "win32 x64"
+ },
+ "baselineCommit": "01c2951f259b54b0ee0fa1e2794adf059932f9a2",
+ "ratio": {
+  "total": 44,
+  "pass": 39,
+  "failures": [
+   {
+    "id": "C2",
+    "expect": {
+     "kind": "value",
+     "bits": "14c0701bd527b498"
+    },
+    "actual": "3ff0000000000000",
+    "note": "1/(1+1e-100*1e308) ~ 1e-208; current returns 1"
+   },
+   {
+    "id": "C3",
+    "expect": {
+     "kind": "value",
+     "bits": "3fe0000000000000"
+    },
+    "actual": "3ff0000000000000",
+    "note": "K*D ~ 1 so ratio ~ 0.5; current returns 1"
+   },
+   {
+    "id": "C4",
+    "expect": {
+     "kind": "value",
+     "bits": "3fe0000000000000"
+    },
+    "actual": "3ff0000000000000",
+    "note": "K*D ~ 1 so ratio ~ 0.5; current returns 1"
+   },
+   {
+    "id": "O21",
+    "expect": {
+     "kind": "value",
+     "bits": "3fd7b425ed097b43"
+    },
+    "actual": "3fd7b425ed097b44",
+    "note": "product ~ 1.7, no overflow"
+   },
+   {
+    "id": "O24",
+    "expect": {
+     "kind": "value",
+     "bits": "3fe0000000000000"
+    },
+    "actual": "3ff0000000000000",
+    "note": "min-normal * 2^? "
+   }
+  ]
+ },
+ "curveQueries": {
+  "total": 62,
+  "pass": 51,
+  "failures": [
+   {
+    "id": "P008",
+    "expectBits": "3ff0000000000000",
+    "actual": "0000000000000000",
+    "note": "exact last point, y 1e308 -> 1; current 0"
+   },
+   {
+    "id": "P009",
+    "expectBits": "3ff0000000000000",
+    "actual": "0000000000000000",
+    "note": "exact middle point; current core 0"
+   },
+   {
+    "id": "P012",
+    "expectBits": "3ff0000000000000",
+    "actual": "0000000000000000",
+    "note": "config piecewiseYAt exact middle; current 0"
+   },
+   {
+    "id": "X05",
+    "expectBits": "7c91ccf385ebc8a0",
+    "actual": "7ca0000000000000",
+    "note": "one ulp below the exact hit"
+   },
+   {
+    "id": "X07",
+    "expectBits": "3ff0000000000000",
+    "actual": "0000000000000000",
+    "note": "valley exact hit"
+   },
+   {
+    "id": "L03",
+    "expectBits": "3ff0000000000000",
+    "actual": "0000000000000000",
+    "note": "legal exact last hit; current core 0, current config 1"
+   },
+   {
+    "id": "L04",
+    "expectBits": "3ff0000000000000",
+    "actual": "0000000000000000",
+    "note": "legal exact middle hit; current 0 in both implementations"
+   },
+   {
+    "id": "L05",
+    "expectBits": "7eb2aa4f4a405be1",
+    "actual": "7eb2aa4f4a400000",
+    "note": "runtime integer query one gram before the endpoint"
+   },
+   {
+    "id": "R02",
+    "expectBits": "3ca0000000000000",
+    "actual": "0000000000000000",
+    "note": "review B: 2*0.5 cancels the 2^-52 bit in dy; exact 1.1102230246251565e-16"
+   },
+   {
+    "id": "R05",
+    "expectBits": "bfdfffffffffffff",
+    "actual": "bfe0000000000000",
+    "note": "review B off midpoint"
+   },
+   {
+    "id": "R09b",
+    "expectBits": "bff0000000000000",
+    "actual": "bfefffffffffffff",
+    "note": "neighbouring double with tiny nonzero t; exact -0.9999999999999999"
+   }
+  ]
+ }
+}

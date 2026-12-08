@@ -1,0 +1,17 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-review-fe002-r5\apps\game-client\build\fe002-runtime-provenance.json
+✔ NEW-03-01: Bounded O(1) retry retention across 200 / 1200 / 3000 same-gen commands & GC of dropped handles (3440.6209ms)
+✔ NEW-03-02: Caller-held historical handle in same generation delegates to BE-008 STALE_COMMAND; cross-gen revokes in O(1) (18.4744ms)
+✔ NEW-03-03: SAVE_UNCERTAIN record remains retained across recoverStandard, replays cleanly, and prunes afterward (29.2926ms)
+✔ NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbidden markers (2284.8004ms)
+✔ NEW-06-02: Archived 1d7e7e8 candidate negative audit still fails isolation checks (506.9036ms)
+✔ NEW-06-03: Pre-build staging failure cleans up .build-staging/<target> and clears stale output (1019.093ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8032.9559

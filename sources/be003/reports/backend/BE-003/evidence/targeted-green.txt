@@ -1,0 +1,38 @@
+> npm run test:be003
+
+> idle-fishing@0.1.0 test:be003
+> node --test "tests/backend/be-003/**/*.test.ts"
+
+✔ M02-01 enabled visible position and exact geometry pass through a real RELEASE snapshot (80.2986ms)
+✔ M02-02 line reserve and M02-03 ordered rod limits ignore allocated attributes (2.9016ms)
+✔ M02-04 permanent tackle, automatically owned free bait, and consumable unlocks are distinct (1.9437ms)
+✔ missing references, disabled and wrong-region positions, and all determinable failures stay ordered (2.5286ms)
+✔ admission exposes geometry overflow and invalid inputs as typed faults (2.4457ms)
+✔ structural bait precedence and grade overrides retain explicitly present zero (1.0031ms)
+✔ structural analysis preserves unknown under NOT/ALL/ANY and admits potential temporary fish without any physical test (69.6905ms)
+✔ M01-01 the RELEASE initial stats, allocated values and selected rod add exactly (74.1761ms)
+✔ M01-02 ratio anchors and monotonicity use the existing formal function (0.3888ms)
+✔ stats handle zero, one stat, and Nat beyond MAX_SAFE_INTEGER; faults preserve inputs (1.2991ms)
+✔ A+B conditions read actual ownership, persistent unlocks, and large Nat stats (2.0238ms)
+✔ species counts use successful distinct species and record reads the exact maximum scope (38.4713ms)
+✔ missing context, invalid references and unsupported predicates cannot hide under NOT or short circuit (25.7911ms)
+✔ M03-01 locked cast uses 3m, AGI 100, and verified RELEASE config for 1040000000 micro-work (75.9121ms)
+✔ cast and prepare respect work bounds, positive subunit round-up and version components (3.0939ms)
+✔ non-finite cast intermediates and unsafe action quantization fail before any plausible return (2.6762ms)
+✔ M03-02 triangular inverse CDF uses nano-work and the fixed branch boundary (26.0847ms)
+✔ triangle handles both endpoint modes and the constant distribution, with typed invalid input (2.5924ms)
+✔ M03-03 and M03-04 normal and accelerated wait rates integrate to exact threshold times (27.2818ms)
+✔ M03-05 empty and zero activity preserve completed work, with no simulated FSM (23.2334ms)
+✔ wait rate uses locked perception, rod and line signal; weights, agility and luck are irrelevant (1.0087ms)
+✔ wait rate fails invalid activity, speed and unrepresentable positive work rate (1.6631ms)
+✔ prepare selects locked failure or outcome data and rejects incompatible and missing data (47.6746ms)
+✔ each configured ordinary prepare outcome and failure uses its own value and work bounds (2.0444ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 985.6349
+Exit code: 0

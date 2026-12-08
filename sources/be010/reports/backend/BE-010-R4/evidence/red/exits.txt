@@ -1,0 +1,13 @@
+HEAD e283ad8dbd0ec8e49f6e95af106f46c51b11c751
+npm run build:contracts -> 0
+npm run build:config -> 0
+npm run build:cocos -> 0
+npm run build:application -> 0
+node --test .r4-probes/probe-additional-checks.test.mjs -> 0
+node --test .r4-probes/probe-anchor-gaps.test.mjs -> 1
+node --test .r4-probes/probe-direct-hide-asymmetry.test.mjs -> 0
+node --test .r4-probes/probe-synthetic-recovery-window.test.mjs -> 1
+node --test tests/backend/be-010/r4-time-evidence.test.ts -> 1
+node --test tests/backend/be-010/r4-time-evidence.test.ts (final assertions) -> 1
+node --test --test-name-pattern 'second HIDE at final' tests/backend/be-010/r4-time-evidence.test.ts -> 1
+node --test tests/backend/be-010/r4-time-evidence.test.ts (same final 35-case suite) -> 1

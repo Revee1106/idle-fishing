@@ -1,0 +1,486 @@
+{
+  "schema": "fe003-r1-chrome-v1",
+  "executedAtUtc": "2026-12-08T04:23:08.960Z",
+  "status": "PASS",
+  "checks": {
+    "R1_02_idb_contracts_and_probe": {
+      "status": "PASS",
+      "detail": {
+        "missingVal": null,
+        "emptyVal": "",
+        "nonemptyVal": "{\"v\":1}",
+        "replacedVal": "{\"s\":2}",
+        "invalidTypeResults": {
+          "bad_null.json": {
+            "threw": true,
+            "name": "PlatformFileIoError",
+            "code": "READ_TYPE_ERROR",
+            "message": "[READ_TYPE_ERROR] bad_null.json: Expected string payload from IndexedDB for existing key, got null"
+          },
+          "bad_undef.json": {
+            "threw": true,
+            "name": "PlatformFileIoError",
+            "code": "READ_TYPE_ERROR",
+            "message": "[READ_TYPE_ERROR] bad_undef.json: Expected string payload from IndexedDB for existing key, got undefined"
+          },
+          "bad_num.json": {
+            "threw": true,
+            "name": "PlatformFileIoError",
+            "code": "READ_TYPE_ERROR",
+            "message": "[READ_TYPE_ERROR] bad_num.json: Expected string payload from IndexedDB for existing key, got number"
+          },
+          "bad_obj.json": {
+            "threw": true,
+            "name": "PlatformFileIoError",
+            "code": "READ_TYPE_ERROR",
+            "message": "[READ_TYPE_ERROR] bad_obj.json: Expected string payload from IndexedDB for existing key, got object"
+          },
+          "bad_bool.json": {
+            "threw": true,
+            "name": "PlatformFileIoError",
+            "code": "READ_TYPE_ERROR",
+            "message": "[READ_TYPE_ERROR] bad_bool.json: Expected string payload from IndexedDB for existing key, got boolean"
+          },
+          "bad_bytes.json": {
+            "threw": true,
+            "name": "PlatformFileIoError",
+            "code": "READ_TYPE_ERROR",
+            "message": "[READ_TYPE_ERROR] bad_bytes.json: Expected string payload from IndexedDB for existing key, got object"
+          }
+        },
+        "txAbortResult": {
+          "threw": true,
+          "code": "READ_IO_ERROR"
+        },
+        "openErrorResult": {
+          "threw": true,
+          "code": "STORAGE_UNAVAILABLE"
+        },
+        "blockedResult": {
+          "threw": true,
+          "code": "STORAGE_UNAVAILABLE",
+          "lateDbClosed": true
+        },
+        "beNullGen": {
+          "init": {
+            "ok": true,
+            "data": {
+              "state": "ERROR",
+              "revision": "0",
+              "reportIds": []
+            }
+          },
+          "persistence": {
+            "status": "FROZEN",
+            "reason": "IO_UNAVAILABLE",
+            "confirmedFloor": null
+          },
+          "files": [
+            "save_generation.json"
+          ]
+        },
+        "beObjSlot": {
+          "init": {
+            "ok": true,
+            "data": {
+              "state": "ERROR",
+              "revision": "0",
+              "reportIds": []
+            }
+          },
+          "persistence": {
+            "status": "FROZEN",
+            "reason": "PARTIAL_IO_UNAVAILABLE",
+            "confirmedFloor": null
+          },
+          "files": [
+            "save_slot_0.json"
+          ]
+        },
+        "probeNoCreate": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": false,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "noCreateDidNotCreateDb": true,
+        "probeExisting": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": "NOT_PROBED",
+          "databaseExists": true,
+          "probeDatabaseName": null,
+          "createdDatabase": false,
+          "wroteData": false,
+          "cleanupSucceeded": "NOT_APPLICABLE",
+          "cleanupStatus": "NOT_APPLICABLE",
+          "reason": null
+        },
+        "probeRw": {
+          "available": true,
+          "apiSupported": true,
+          "accessible": true,
+          "writable": true,
+          "databaseExists": false,
+          "probeDatabaseName": "__idle_fishing_idb_probe__1796703790840_1_70dcf1e98ee14672abb6a508720cc3cd",
+          "createdDatabase": true,
+          "wroteData": true,
+          "cleanupSucceeded": true,
+          "cleanupStatus": "DELETED",
+          "reason": null
+        },
+        "rwDidNotCreateFormalDb": true
+      }
+    },
+    "R1_03_chrome_domain_isolation_and_locks": {
+      "status": "PASS",
+      "detail": {
+        "listAlpha": [],
+        "listAlpha1": [
+          "save_slot_0.json"
+        ],
+        "listAlphaSub": [
+          "save_slot_0.json"
+        ],
+        "readAlpha1": "{\"d\":\"alpha1\"}",
+        "invalidDomainsOk": true,
+        "invalidPathsOk": true,
+        "invalidDirsOk": true,
+        "maxOverlapSame": 1,
+        "alpha1FinishedWhileAlphaHeld": true,
+        "multiInstanceOkCount": 1
+      }
+    },
+    "R1_02_formal_maingame_zero_prod_db": {
+      "status": "PASS",
+      "detail": {
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "blockedReasons": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+        ],
+        "hasProdDb": false
+      }
+    },
+    "R1_04_1_inflight_pause_before_slot_write": {
+      "status": "PASS",
+      "detail": {
+        "aBefore": {
+          "runState": "RUNNING",
+          "status": "READY",
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+            },
+            "revision": "1"
+          },
+          "identity": {
+            "generation": "1",
+            "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+          },
+          "gold": "300"
+        },
+        "pausedInfo": {
+          "op": "write",
+          "path": "save_slot_1.json",
+          "mode": "PAUSE_BEFORE"
+        },
+        "lockStateBeforeClose": {
+          "heldBeforeB": [
+            {
+              "clientId": "F114D11F146D1C0A420723AD1BBFB2DC",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.preslot"
+            }
+          ],
+          "heldWithBWaiting": [
+            {
+              "clientId": "F114D11F146D1C0A420723AD1BBFB2DC",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.preslot"
+            }
+          ],
+          "pendingB": [
+            {
+              "clientId": "E4369B2E5AC2A8223266D41884F1DB1F",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.preslot"
+            }
+          ]
+        },
+        "tabBFrozenState": {
+          "persistence": {
+            "status": "FROZEN",
+            "reason": "PENDING_RECOVERY_REQUIRED",
+            "confirmedFloor": "1",
+            "backupRevision": "1"
+          },
+          "fileKeys": [
+            "save_generation.json",
+            "save_history_meta.json",
+            "save_slot_0.json",
+            "save_tx_state.json"
+          ]
+        },
+        "tabBRecOutcome": "RECOVERED_VALID",
+        "tabBAfterRec": {
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+            },
+            "revision": "7"
+          },
+          "gold": "300",
+          "bait": "0",
+          "revision": "5",
+          "nextSeq": "1",
+          "fileKeys": [
+            "save_generation.json",
+            "save_history_meta.json",
+            "save_slot_0.json",
+            "save_slot_1.json",
+            "save_slot_2.json"
+          ]
+        },
+        "buyAfterOk": true,
+        "tabBFinal": {
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+            },
+            "revision": "8"
+          },
+          "gold": "290",
+          "bait": "1",
+          "revision": "7",
+          "nextSeq": "2"
+        }
+      }
+    },
+    "R1_04_2_inflight_pause_after_slot_before_history_confirm": {
+      "status": "PASS",
+      "detail": {
+        "aBefore": {
+          "runState": "RUNNING",
+          "status": "READY",
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+            },
+            "revision": "1"
+          },
+          "identity": {
+            "generation": "1",
+            "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+          },
+          "gold": "300"
+        },
+        "pausedInfo": {
+          "op": "write",
+          "path": "save_history_meta.json",
+          "mode": "PAUSE_BEFORE"
+        },
+        "lockStateBeforeClose": {
+          "heldBeforeB": [
+            {
+              "clientId": "4FAB5F98DCDED2A838C3E89277C1AE69",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.afterslot"
+            }
+          ],
+          "heldWithBWaiting": [
+            {
+              "clientId": "4FAB5F98DCDED2A838C3E89277C1AE69",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.afterslot"
+            }
+          ],
+          "pendingB": [
+            {
+              "clientId": "27DADEA6DC51877B0D309729D932FFBE",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.afterslot"
+            }
+          ]
+        },
+        "tabBFrozenState": {
+          "persistence": {
+            "status": "FROZEN",
+            "reason": "PENDING_RECOVERY_REQUIRED",
+            "confirmedFloor": "1",
+            "backupRevision": "2"
+          },
+          "fileKeys": [
+            "save_generation.json",
+            "save_history_meta.json",
+            "save_slot_0.json",
+            "save_slot_1.json",
+            "save_tx_state.json"
+          ]
+        },
+        "tabBRecOutcome": "RECOVERED_VALID",
+        "tabBAfterRec": {
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+            },
+            "revision": "8"
+          },
+          "gold": "290",
+          "bait": "1",
+          "revision": "7",
+          "nextSeq": "2",
+          "fileKeys": [
+            "save_generation.json",
+            "save_history_meta.json",
+            "save_slot_0.json",
+            "save_slot_1.json",
+            "save_slot_2.json"
+          ]
+        },
+        "buyAfterOk": true,
+        "tabBFinal": {
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+            },
+            "revision": "9"
+          },
+          "gold": "280",
+          "bait": "2",
+          "revision": "9",
+          "nextSeq": "3"
+        }
+      }
+    },
+    "R1_04_3_inflight_pause_after_history_before_tx_clear": {
+      "status": "PASS",
+      "detail": {
+        "aBefore": {
+          "runState": "RUNNING",
+          "status": "READY",
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+            },
+            "revision": "1"
+          },
+          "identity": {
+            "generation": "1",
+            "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+          },
+          "gold": "300"
+        },
+        "pausedInfo": {
+          "op": "remove",
+          "path": "save_tx_state.json",
+          "mode": "PAUSE_BEFORE"
+        },
+        "lockStateBeforeClose": {
+          "heldBeforeB": [
+            {
+              "clientId": "180C8D989295EB80E60C06BC27911FE9",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.beforeclear"
+            }
+          ],
+          "heldWithBWaiting": [
+            {
+              "clientId": "180C8D989295EB80E60C06BC27911FE9",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.beforeclear"
+            }
+          ],
+          "pendingB": [
+            {
+              "clientId": "B5618402B14C933C3C0432973BE2433E",
+              "mode": "exclusive",
+              "name": "idle-fishing:save:dev.fe003.r1.tx.beforeclear"
+            }
+          ]
+        },
+        "tabBFrozenState": {
+          "persistence": {
+            "status": "FROZEN",
+            "reason": "PENDING_RECOVERY_REQUIRED",
+            "confirmedFloor": "2",
+            "backupRevision": "2"
+          },
+          "fileKeys": [
+            "save_generation.json",
+            "save_history_meta.json",
+            "save_slot_0.json",
+            "save_slot_1.json",
+            "save_tx_state.json"
+          ]
+        },
+        "tabBRecOutcome": "RECOVERED_VALID",
+        "tabBAfterRec": {
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+            },
+            "revision": "8"
+          },
+          "gold": "290",
+          "bait": "1",
+          "revision": "7",
+          "nextSeq": "2",
+          "fileKeys": [
+            "save_generation.json",
+            "save_history_meta.json",
+            "save_slot_0.json",
+            "save_slot_1.json",
+            "save_slot_2.json"
+          ]
+        },
+        "buyAfterOk": true,
+        "tabBFinal": {
+          "persistence": {
+            "status": "READY",
+            "identity": {
+              "generation": "1",
+              "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+            },
+            "revision": "9"
+          },
+          "gold": "280",
+          "bait": "2",
+          "revision": "9",
+          "nextSeq": "3"
+        }
+      }
+    },
+    "zero_console_or_page_errors": {
+      "status": "PASS",
+      "detail": {
+        "errorCount": 0,
+        "primaryErrors": []
+      }
+    }
+  },
+  "failures": []
+}

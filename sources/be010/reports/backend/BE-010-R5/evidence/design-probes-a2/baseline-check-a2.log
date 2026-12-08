@@ -1,0 +1,15 @@
+date=2026-12-08T03:08:03Z
+worktree=E:/idle-fishing-backend
+branch=dev/be-010
+head=41f15b365e2b57fdf3118660c5fb2a1193ccf868
+head_parent_expected=67b5e2821b1a6d8425407ef4b905cbf9025bced4
+r4_source=5d380120cdb4b39801c2265f0858feb801f1a508
+r4_candidate=1f45ee0294db8131a9160644ef4409f6498b8119
+worktree_status_count=16
+review_workspace=E:/idle-fishing-review-be010-gemini-r4
+review_workspace_head=1f45ee0294db8131a9160644ef4409f6498b8119
+review_output=E:/idle-fishing-review-output/BE-010-R4-FINAL-REVIEW-GEMINI
+review_sums_ok=61/61
+remote_check_attempt_1=FAILED: Recv failure: Connection was reset
+remote_check_attempt_2=FAILED: Could not connect to github.com port 443
+last_known_origin_dev_be010=67b5e2821b1a6d8425407ef4b905cbf9025bced4

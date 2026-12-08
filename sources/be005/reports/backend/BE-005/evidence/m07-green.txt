@@ -1,0 +1,99 @@
+TAP version 13
+# Subtest: M07-01 RELEASE XP uses the reference override; color adds 20 separately
+ok 1 - M07-01 RELEASE XP uses the reference override; color adds 20 separately
+  ---
+  duration_ms: 33.4208
+  type: 'test'
+  ...
+# Subtest: M07-01 XP clamps each bound and uses minimum 1 with zero configured base
+ok 2 - M07-01 XP clamps each bound and uses minimum 1 with zero configured base
+  ---
+  duration_ms: 40.6751
+  type: 'test'
+  ...
+# Subtest: M07-01 large XP is precise and invalid or overflowing inputs throw typed faults
+ok 3 - M07-01 large XP is precise and invalid or overflowing inputs throw typed faults
+  ---
+  duration_ms: 7.8769
+  type: 'test'
+  ...
+# Subtest: M07-02 failure XP uses the actual first terminal node, independent of elapsed time and overrun
+ok 4 - M07-02 failure XP uses the actual first terminal node, independent of elapsed time and overrun
+  ---
+  duration_ms: 7.883
+  type: 'test'
+  ...
+# Subtest: M07-02 failure XP is floored, supports large base experience and respects the exact cap
+ok 5 - M07-02 failure XP is floored, supports large base experience and respects the exact cap
+  ---
+  duration_ms: 20.6507
+  type: 'test'
+  ...
+# Subtest: M07-02 zero-progress and all non-fish outcomes return no fish reward
+ok 6 - M07-02 zero-progress and all non-fish outcomes return no fish reward
+  ---
+  duration_ms: 17.2109
+  type: 'test'
+  ...
+# Subtest: M07-02 missing terminal facts, mismatched failure and impossible progress are rejected
+ok 7 - M07-02 missing terminal facts, mismatched failure and impossible progress are rejected
+  ---
+  duration_ms: 6.7017
+  type: 'test'
+  ...
+# Subtest: M07-03 ordinary record XP follows the carried baseline through consecutive record updates
+ok 8 - M07-03 ordinary record XP follows the carried baseline through consecutive record updates
+  ---
+  duration_ms: 8.9882
+  type: 'test'
+  ...
+# {"ordinaryRecordChain":[[10000,"0",10000],[10001,"0",10000],[10099,"0",10000],[10100,"19",10100],[10101,"0",10100],[10201,"19",10201]]}
+# Subtest: M07-03 record flags, ties and missing or mismatched history do not produce incorrect rewards
+ok 9 - M07-03 record flags, ties and missing or mismatched history do not produce incorrect rewards
+  ---
+  duration_ms: 11.9989
+  type: 'test'
+  ...
+# Subtest: M07-04 first rewards use stable keys, deduplicate against claims and ignore normal color
+ok 10 - M07-04 first rewards use stable keys, deduplicate against claims and ignore normal color
+  ---
+  duration_ms: 12.9449
+  type: 'test'
+  ...
+# {"firstRewards":{"total":"261","parts":{"normal":"200","color":"20","firstSpecies":"11","firstRegion":"13","firstColor":"17"},"newClaimKeys":["[\\"firstSpecies\\",\\"species.carp\\"]","[\\"firstRegion\\",\\"region.pond\\",\\"species.carp\\"]","[\\"firstColor\\",\\"species.carp\\",\\"gold\\"]"],"recordBaselineG":100}}
+# Subtest: M07-04 RECORD fills configured milestones in ascending order and respects persisted histories
+ok 11 - M07-04 RECORD fills configured milestones in ascending order and respects persisted histories
+  ---
+  duration_ms: 14.0272
+  type: 'test'
+  ...
+# {"milestones":{"total":"1250","parts":{"normal":"500","color":"50","milestoneLARGE":"50","milestoneGIANT":"150","milestoneRECORD":"500"},"newClaimKeys":["[\\"milestone\\",\\"species.carp\\",\\"LARGE\\"]","[\\"milestone\\",\\"species.carp\\",\\"GIANT\\"]","[\\"milestone\\",\\"species.carp\\",\\"RECORD\\"]"],"recordBaselineG":10000},"partial":{"total":"786","parts":{"normal":"260","color":"26","milestoneLARGE":"0","milestoneRECORD":"500"},"newClaimKeys":["[\\"milestone\\",\\"species.carp\\",\\"LARGE\\"]","[\\"milestone\\",\\"species.carp\\",\\"RECORD\\"]"],"recordBaselineG":169}}
+# Subtest: M07-05 growth retains overflow XP, awards exact points and leaves allocated stats alone
+ok 12 - M07-05 growth retains overflow XP, awards exact points and leaves allocated stats alone
+  ---
+  duration_ms: 6.7102
+  type: 'test'
+  ...
+# Subtest: M07-05 exact transaction limit passes, additional level is atomic, and zero grant normalizes
+ok 13 - M07-05 exact transaction limit passes, additional level is atomic, and zero grant normalizes
+  ---
+  duration_ms: 16.6651
+  type: 'test'
+  ...
+# {"exact":{"level":"3","xpInLevel":"299","totalXp":"599","unspent":"18014398509481986","totalPointsGranted":"18014398509481986","levels":"2"},"beyondLimit":"NUMERIC_LIMIT","normalized":{"level":"3","xpInLevel":"40","totalXp":"340","unspent":"18014398509481986","totalPointsGranted":"18014398509481986","levels":"2"}}
+# Subtest: M07-05 invalid Nat or level and nonfinite continuous work fail without artificial player caps
+ok 14 - M07-05 invalid Nat or level and nonfinite continuous work fail without artificial player caps
+  ---
+  duration_ms: 21.4888
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 540.3365
+ExitCode=0

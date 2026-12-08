@@ -1,0 +1,36 @@
+﻿[FE-002 Sync] PASS: synced 146 unmodified BE-008 dist/cocos files (73 .mjs modules, excluded 18 legacy spike files)
+[FE-002 Sync] combinedManifestSha256=18e45170a07527915ed6707895a9c152a44c9e6f8b495bdcfee86e2853e60a0f
+[FE-002 Sync] provenance -> E:\idle-fishing-review-fe002-r5\apps\game-client\build\fe002-runtime-provenance.json
+✔ R4-01-01: Same logical command repeated 20 rounds SAVE_UNCERTAIN -> recoverStandard stays bounded at 1 and settles cleanly (87.6246ms)
+✔ R4-01-02: Same logical command extended to 100 rounds remains strictly bounded at 1 and intermediate handles GC cleanly (141.8278ms)
+✔ R4-01-03: Distinct canonical envelopes on same seq never falsely merge, stay bounded, and revoke superseded handle (38.1004ms)
+✔ R4-01-04: Legal generation switch revokes repeated same-seq pending context with zero dispatch (17.4697ms)
+✖ R4-02-01: Missing config for valid formal target invalidates stale output so standalone audit fails, while invalid target keeps outputs intact (0.822ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 765.478
+
+✖ failing tests:
+
+test at tests\frontend\fe-002-r4\fe002-r4-tests.mjs:255:1
+✖ R4-02-01: Missing config for valid formal target invalidates stale output so standalone audit fails, while invalid target keeps outputs intact (0.822ms)
+  AssertionError [ERR_ASSERTION]: Missing prerequisite build at E:\idle-fishing-review-fe002-r5\apps\game-client\build\web-mobile
+      at TestContext.<anonymous> (file:///E:/idle-fishing-review-fe002-r5/tests/frontend/fe-002-r4/fe002-r4-tests.mjs:258:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,18 @@
+﻿(node:26904) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ FE-003-R2-02 Closed-Loop Runtime Provenance & Frozen Fingerprint
+  ✔ Scenario 5: Clean --build and legitimate trusted cache reuse pass with exact BE-009 fingerprint & toolchain metadata (43771.3075ms)
+  ✔ Scenario 1: Tampered .mjs with recomputed cache entry & allDistManifestSha256 MUST fail closed (37998.2724ms)
+  ✔ Scenario 2: Jointly forged cache + provenance + runtime-dist MUST fail both sync --strict-cache and audit-build-isolation (38688.597ms)
+  ✔ Scenario 3: Tampered declaration (.d.ts / .d.mts) with jointly updated cache & provenance MUST fail closed (41606.4499ms)
+  ✔ Scenario 4: Build input changed while old provenance & cache still self-report valid MUST fail audit-build-isolation & sync (127140.8119ms)
+  ✔ Scenario 6: Corrupt/invalid cache falls back to clean rebuild in default mode and cleans up on build failure (152450.8979ms)
+✔ FE-003-R2-02 Closed-Loop Runtime Provenance & Frozen Fingerprint (460167.4201ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460491.1011

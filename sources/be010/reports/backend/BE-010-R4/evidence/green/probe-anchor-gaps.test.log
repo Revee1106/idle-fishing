@@ -1,0 +1,21 @@
+P2 {"id":"6b370f1a-074a-4265-ae06-54e50846eada:ad:1","target":{"kind":"SPEED"},"status":"REWARDED"}
+✔ P2 failed HIDE on CLOCK_ERROR followed by SHOW leaves adAnchors closed and rejects valid receipt (742.4945ms)
+✖ P3 recovery upgradeSaveConfiguration window: adAnchors closed and adOfflineStart cleared before resetAnchors (665.9573ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3503.6376
+
+✖ failing tests:
+
+test at ..\..\be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd\probe-anchor-gaps.test.mjs:57:1
+✖ P3 recovery upgradeSaveConfiguration window: adAnchors closed and adOfflineStart cleared before resetAnchors (665.9573ms)
+  Error: tick resolved before migration write: {"ok":false,"error":{"code":"NOT_RUNNING","retryable":false,"detail":"run state is ERROR"}} persistence={"status":"FROZEN","reason":"MIGRATION_FAILED","confirmedFloor":"7"}
+      at file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd/probe-anchor-gaps.test.mjs:115:35
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/be010-r4-probes-83165453-e40c-4df1-8193-fd4b083216bd/probe-anchor-gaps.test.mjs:113:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

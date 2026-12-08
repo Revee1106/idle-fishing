@@ -1,0 +1,15 @@
+✔ both packages reproduce the frozen query goldens bit-for-bit (2.6563ms)
+✔ signed zero is preserved identically by both packages (0.4274ms)
+✔ failure semantics split correctly: core faults, config returns null, schema rejects non-finite (16.2293ms)
+✔ config static maxima match the frozen goldens and cover runtime samples (5.9958ms)
+✔ monotonic scans agree across packages and stay under the static maximum (2.756ms)
+✔ the configuration entry keeps existing curve field codes for real packs (27.1811ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.7624
+ExitCode=0

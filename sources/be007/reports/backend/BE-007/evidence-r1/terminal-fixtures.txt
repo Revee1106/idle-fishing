@@ -1,0 +1,31 @@
+✔ EVENT replacement grants its locked reward once and consumes no capture RNG (149.0613ms)
+✔ EVENT-T01 eligible extra events each draw one U, honor the cap and never repeat claimed rewards (85.3896ms)
+✔ all reward item types apply in FIFO order and consume their event claim (73.4152ms)
+✔ TX-T19 bait rewards respect stock limit and ad reservation, report overflow and still consume the claim (42.7875ms)
+✔ duplicate special equipment converts through duplicateRewardId without duplicating ownership (48.3741ms)
+✔ a DISCOVERY event reward unlocks the discovery, log and positions exactly once (38.4604ms)
+✔ achievements run FIFO after capture facts, do not skip stages and auto-evaluate discoveries (116.4756ms)
+✔ EVENT-T02 pity accumulates only on valid attempts and resets when its target is owned (106.5879ms)
+✔ maxEventSteps overrun fails the whole settlement and leaves the input untouched (53.3777ms)
+✔ TX-T03 retain wins over an explicit sell rule and no old fish is sold retroactively (201.9907ms)
+✔ TX-T01 full STOP warehouse creates exactly one pending fish, pauses on preparation and keeps rewards once (51.2775ms)
+✔ TX-T02 SMART protected catch sells the lowest stable id unprotected old fish and stores the new one (60.2247ms)
+✔ TX-T16 SMART compares the new catch with legal old fish for both price orders (60.9435ms)
+✔ TX-T17 equal prices sell the earlier catch, then the smallest UTF-16 id for equal times (89.1136ms)
+✔ TX-T18 protected new fish only replaces an unprotected old candidate and otherwise stays pending (206.8984ms)
+✔ TX-T04 a pending fish moved to a tank can resume the retained preparation without a second reward (26.8682ms)
+✔ actual sale uses the current effective pricing configuration, not the locked cast version (58.4456ms)
+✔ SUCCESS settlement writes archive, five record scopes, statistics and first/milestone XP once (219.0694ms)
+✔ FAILURE settlement uses the real first-failure work and grants only failure XP (49.3594ms)
+✔ EMPTY settlement keeps zero XP and no capture facts (26.7746ms)
+✔ repeat settlement is rejected by the terminal watermark without changes (31.9591ms)
+✔ inconsistent terminal fight facts are rejected as invariant violations (40.9675ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2544.0631
+ExitCode=0

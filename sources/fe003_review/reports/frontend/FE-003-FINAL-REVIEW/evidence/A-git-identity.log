@@ -1,0 +1,41 @@
+﻿origin: https://github.com/Revee1106/idle-fishing.git
+HEAD: 20f2e3746c14973dadb683ce8ee088670b2f3055
+branch: HEAD
+20f2e3746c14973dadb683ce8ee088670b2f3055	refs/heads/dev/fe-003
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/main
+is-ancestor f152de61fd5a4adeba14991e5dc3489d92eb0105 HEAD => YES
+is-ancestor 03c64fc6e1057c9cee8c813450d1b43b447384f4 HEAD => YES
+is-ancestor 66b702425a41a7cd64be2f7a09eac131fb845e39 HEAD => YES
+is-ancestor 3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6 HEAD => YES
+is-ancestor 5c82bab6b3bcdc4a255bbf61faee8eab1b39c1ea HEAD => YES
+is-ancestor 6126fa4e5e46d48151bc882d400a826d678f4a7c HEAD => YES
+is-ancestor bca3026227c7bb674c641c1cf950dbe8d01bd758 HEAD => YES
+is-ancestor 90fb179b029bbe3a894118bfe2fd93d53eacec3d HEAD => YES
+is-ancestor 1f45ee0294db8131a9160644ef4409f6498b8119 HEAD => NO
+--- log first-parent
+20f2e3746c14973dadb683ce8ee088670b2f3055 bca3026227c7bb674c641c1cf950dbe8d01bd758 FE-003-R2: fix R2-01 probe DB isolation, R2-02 closed-loop provenance, R2-03 real controller destroy, and R2-04 1d7e7e8 negative control
+bca3026227c7bb674c641c1cf950dbe8d01bd758 6126fa4e5e46d48151bc882d400a826d678f4a7c docs(fe-003-r2): add FE-003-R2 task specification
+6126fa4e5e46d48151bc882d400a826d678f4a7c 5c82bab6b3bcdc4a255bbf61faee8eab1b39c1ea FE-003-R1: close R1-01..R1-03 defects and complete R1-04..R1-06 acceptance evidence
+5c82bab6b3bcdc4a255bbf61faee8eab1b39c1ea 1089e008012f0fadd776a48fccad1274a01faeaf feat(fe-003): integrate BE-009 persistent runtime, platform ports, Fe003Dev, and verification
+1089e008012f0fadd776a48fccad1274a01faeaf 7e9748052a167fb4dd39a72638a7bae38c7a10b5 f152de61fd5a4adeba14991e5dc3489d92eb0105 chore(fe-003-a): integrate frozen BE-009 baseline (f152de61 / 03c64fc6)
+7e9748052a167fb4dd39a72638a7bae38c7a10b5 87498b57ab7e56f27278502bd674d65a341f5ae8 docs(fe-003): record approved DESIGN_DISPOSITION and TASK
+87498b57ab7e56f27278502bd674d65a341f5ae8 3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6 docs(fe-003-pre): author BE-009 persistence integration pre-implementation design
+3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6 66b702425a41a7cd64be2f7a09eac131fb845e39 docs(fe-002-final): archive freeze authorization and independent review evidence
+--- bca30262 show --stat
+bca3026227c7bb674c641c1cf950dbe8d01bd758 docs(fe-003-r2): add FE-003-R2 task specification
+
+ reports/frontend/FE-003-R2/TASK.md | 266 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 266 insertions(+)
+--- diff f152de61..HEAD protected (packages docs config tests/backend apps/simulator package.json package-lock.json tsconfig*)
+(end; empty = zero diff)
+--- diff 03c64fc6..HEAD source-only (packages docs config tests/backend package.json package-lock.json tsconfig*)
+(end)
+--- BE-010 references in frontend tree
+HEAD:apps/game-client/assets/scripts/app/ErrorMessages.ts:50:  AD_UNAVAILABLE: '当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。',
+HEAD:apps/game-client/assets/scripts/testing/DevRuntimePorts.ts:11: *   the formal engine, and NEVER masquerades as real BE-009 persistence or BE-010 ad payout.
+HEAD:apps/game-client/assets/scripts/ui/panels/AdsPanel.ts:62:    const statusCard = createTextCard('AdStatusCard', 676, 190, '广告权益与请求状态（BE-010 未接入前不发奖）', ctx.assets);
+HEAD:apps/game-client/assets/scripts/ui/panels/AdsPanel.ts:119:      `当前模式：${s.bindingMode === 'EXPLICIT_DEV_REAL_ENGINE' ? '开发隔离装配（测试交接不发奖）' : '正式模式（BE-010 接入前保持不可用）'}`,
+HEAD:apps/game-client/assets/scripts/ui/panels/StatsPanel.ts:216:      `广告重置状态：${adResetOpt ? (adResetOpt.available ? '仅协议交接（真实发奖待 BE-010）' : formatErrorCode(adResetOpt.reason ?? 'AD_UNAVAILABLE')) : 'AD_UNAVAILABLE'}`,
+(end)
+--- worktree status
+(end)

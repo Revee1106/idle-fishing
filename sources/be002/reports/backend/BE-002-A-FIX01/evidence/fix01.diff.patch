@@ -1,0 +1,163 @@
+diff --git a/packages/game-core/src/math/draw.ts b/packages/game-core/src/math/draw.ts
+index 193864f..ada61d3 100644
+--- a/packages/game-core/src/math/draw.ts
++++ b/packages/game-core/src/math/draw.ts
+@@ -54,6 +54,14 @@ export function weightDraw<T>(
+ 
+   if (order === 'BY_ID') positives.sort((a, b) => compareId(a.id, b.id));
+ 
++  // U=0 must pick the first positive-weight candidate in the stable order.
++  // Dividing by the maximum weight can underflow a tiny (but strictly positive)
++  // weight such as Number.MIN_VALUE to 0, making the leading scaled cumulative sum
++  // 0 and wrongly skipping it. Returning positives[0] here matches the normal scan
++  // exactly whenever that weight stays positive, and only corrects the underflow
++  // case. Zero weights are already excluded from `positives`, so they never win.
++  if (u === 0) return positives[0];
++
+   let maxWeight = 0;
+   for (const item of positives) if (item.weight > maxWeight) maxWeight = item.weight;
+   const scaled = positives.map((item) => item.weight / maxWeight);
+diff --git a/packages/game-core/src/math/numeric.ts b/packages/game-core/src/math/numeric.ts
+index 9c614a9..33818b2 100644
+--- a/packages/game-core/src/math/numeric.ts
++++ b/packages/game-core/src/math/numeric.ts
+@@ -11,10 +11,18 @@ import { invalidArgument, numericLimit } from '../faults.ts';
+ import { natFromBigInt, natToBigInt } from './nat.ts';
+ 
+ /**
+- * ratio(A, K, D=1) = A / (A + K*D) computed as 1 / (1 + K*D/A) to avoid an
+- * avoidable intermediate sum overflow. A=0 returns 0. A number that is not
+- * finitely representable is reported as NUMERIC_LIMIT (current numeric gate);
+- * it is never silently coerced to the maximum value.
++ * ratio(A, K, D=1) = A / (A + K*D). A=0 returns 0.
++ *
++ * The frozen form 1/(1 + K*D/A) is preserved algebraically, but K*D can overflow
++ * to Infinity and yield a forged 0. The result is therefore evaluated in the
++ * equivalent form (A/M) / (A/M + (K/M)*D) with M = max(A, K, D), where every
++ * intermediate stays finite: A/M and K/M are in (0,1] and (K/M)*D <= D, so no
++ * multiplication, denominator or division overflows. Intermediate underflow in
++ * (K/M)*D is harmless (it correctly makes the ratio approach 1).
++ *
++ * A numerator that is not finitely representable keeps the existing NUMERIC_LIMIT
++ * gate. A genuinely nonzero ratio that underflows below the representable double
++ * range is reported as NUMERIC_LIMIT instead of a false 0.
+  */
+ export function ratio(a: Nat, k: number, d: number = 1): number {
+   if (!Number.isFinite(k) || k <= 0) throw invalidArgument(`ratio K must be finite positive: ${String(k)}`);
+@@ -23,8 +31,17 @@ export function ratio(a: Nat, k: number, d: number = 1): number {
+   if (numerator === 0n) return 0;
+   const an = Number(a);
+   if (!Number.isFinite(an)) throw numericLimit('ratio numerator is not finitely representable');
+-  const value = 1 / (1 + (k * d) / an);
++
++  const m = Math.max(an, k, d);
++  const aScaled = an / m; // (0, 1]
++  const tScaled = (k / m) * d; // <= d, finite; avoids the K*D overflow
++  const denominator = aScaled + tScaled;
++  if (!Number.isFinite(denominator) || denominator <= 0) {
++    throw numericLimit('ratio intermediate is not finitely representable');
++  }
++  const value = aScaled / denominator; // [0, 1]
+   if (!Number.isFinite(value)) throw numericLimit('ratio result is not finite');
++  if (value === 0) throw numericLimit('ratio result underflows the representable double range');
+   return value;
+ }
+ 
+@@ -54,8 +71,26 @@ export function lerpCurve(curve: Readonly<Piecewise>, x: number): number {
+     const a = points[i];
+     const b = points[i + 1];
+     if (x <= b.x) {
+-      const t = (x - a.x) / (b.x - a.x);
+-      const value = a.y + (b.y - a.y) * t;
++      const den = b.x - a.x;
++      const num = x - a.x;
++      let t: number;
++      if (Number.isFinite(den) && den > 0 && Number.isFinite(num)) {
++        t = num / den;
++      } else {
++        // b.x - a.x (or x - a.x) overflowed; rescale so the span stays finite.
++        const scale = Math.max(Math.abs(a.x), Math.abs(b.x), Math.abs(x));
++        const denScaled = b.x / scale - a.x / scale;
++        if (!(scale > 0) || !Number.isFinite(scale) || !(denScaled > 0) || !Number.isFinite(denScaled)) {
++          throw numericLimit('curve interpolation span is not representable');
++        }
++        t = (x / scale - a.x / scale) / denScaled;
++      }
++      if (!Number.isFinite(t)) throw numericLimit('curve interpolation fraction is not finite');
++      if (t < 0) t = 0;
++      else if (t > 1) t = 1;
++      const dy = b.y - a.y;
++      // Convex combination avoids a (b.y - a.y) overflow; both paths stay finite.
++      const value = Number.isFinite(dy) ? a.y + dy * t : a.y * (1 - t) + b.y * t;
+       if (!Number.isFinite(value)) throw numericLimit('curve interpolation is not finite');
+       return value;
+     }
+diff --git a/tests/backend/be-002/math.test.ts b/tests/backend/be-002/math.test.ts
+index a9fe71e..1dcac1b 100644
+--- a/tests/backend/be-002/math.test.ts
++++ b/tests/backend/be-002/math.test.ts
+@@ -32,6 +32,19 @@ test('ratio reports NUMERIC_LIMIT for a non-representable numerator and rejects
+   expectFault(() => ratio('10', Number.NaN, 1), 'INVALID_ARGUMENT');
+ });
+ 
++test('A-F01 ratio avoids intermediate multiplication overflow and forged zero', () => {
++  // K*D overflows to Infinity in the naive form; the correct value is ~1/3.
++  approx(ratio('1' + '0'.repeat(308), 1e308, 2), 1 / 3);
++  // Intermediate product underflow (K*D -> 0) must give ~1, not an error.
++  const nearOne = ratio('1', 1e-300, 1e-300);
++  assert.ok(nearOne > 0.999999 && nearOne <= 1, `nearOne=${nearOne}`);
++  // A representable extremely small ratio is returned, not collapsed to 0.
++  const tiny = ratio('1', 1e155, 1e155);
++  assert.ok(tiny > 0 && tiny < 1e-300, `tiny=${tiny}`);
++  // A genuinely unrepresentable (underflowed) ratio is NUMERIC_LIMIT, not a false 0.
++  expectFault(() => ratio('1', 1.7e308, 1.7e308), 'NUMERIC_LIMIT');
++});
++
+ test('lerpCurve clamps endpoints and interpolates linearly', () => {
+   const curve: Piecewise = { points: [{ x: 0, y: 10 }, { x: 100, y: 20 }] };
+   assert.equal(lerpCurve(curve, -5), 10);
+@@ -49,6 +62,16 @@ test('lerpCurve rejects empty, duplicate-x, descending, non-finite input', () =>
+   expectFault(() => lerpCurve({ points: [{ x: 0, y: 1 }] }, Number.POSITIVE_INFINITY), 'INVALID_ARGUMENT');
+ });
+ 
++test('A-F03 lerpCurve interpolates correctly when the x-span overflows', () => {
++  const curve: Piecewise = { points: [{ x: -Number.MAX_VALUE, y: 0 }, { x: Number.MAX_VALUE, y: 1 }] };
++  approx(lerpCurve(curve, 0), 0.5);
++  approx(lerpCurve(curve, -Number.MAX_VALUE / 2), 0.25);
++  approx(lerpCurve(curve, Number.MAX_VALUE / 2), 0.75);
++  // Out-of-range endpoints still clamp to the endpoint y values.
++  assert.equal(lerpCurve(curve, -Number.MAX_VALUE), 0);
++  assert.equal(lerpCurve(curve, Number.MAX_VALUE), 1);
++});
++
+ test('clamp bounds and validates but never revives a zero prohibition', () => {
+   assert.equal(clamp(5, 0, 10), 5);
+   assert.equal(clamp(-1, 0, 10), 0);
+@@ -128,6 +151,27 @@ test('weightDraw: extremely large finite weights do not overflow', () => {
+   assert.equal(weightDraw(equal, 0.5)?.id, 'y');
+ });
+ 
++test('A-F02 weightDraw U=0 selects the first positive-weight item despite subnormal underflow', () => {
++  const items = [
++    { id: 'a', weight: Number.MIN_VALUE, value: 'a' },
++    { id: 'b', weight: Number.MAX_VALUE, value: 'b' },
++  ];
++  assert.equal(weightDraw(items, 0)?.id, 'a');
++  assert.equal(weightDraw([...items].reverse(), 0)?.id, 'a'); // BY_ID stable order
++  // GIVEN order is honored for U=0 as well.
++  const given = [
++    { id: 'b', weight: Number.MIN_VALUE, value: 'b' },
++    { id: 'a', weight: Number.MAX_VALUE, value: 'a' },
++  ];
++  assert.equal(weightDraw(given, 0, 'GIVEN')?.id, 'b');
++  // A true zero weight is still never selected.
++  const withZero = [
++    { id: 'a', weight: 0, value: 'a' },
++    { id: 'b', weight: Number.MIN_VALUE, value: 'b' },
++  ];
++  assert.equal(weightDraw(withZero, 0)?.id, 'b');
++});
++
+ test('weightDraw: BY_ID sorting is order-independent; GIVEN honors the supplied order', () => {
+   const forward = [
+     { id: 'a', weight: 1, value: 'a' },

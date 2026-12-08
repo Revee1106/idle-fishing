@@ -1,0 +1,40 @@
+P2 {"id":"7b1dc38a-3ef1-4e96-807c-94693bd02eb7:ad:1","target":{"kind":"SPEED"},"status":"FAILED","failureCode":"AD_TIME_UNVERIFIED"}
+✖ P2 failed HIDE on CLOCK_ERROR followed by SHOW leaves adAnchors closed and rejects valid receipt (513.4321ms)
+✖ P3 recovery upgradeSaveConfiguration window: adAnchors closed and adOfflineStart cleared before resetAnchors (354.0993ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2324.0492
+
+✖ failing tests:
+
+test at .r4-probes\probe-anchor-gaps.test.mjs:16:1
+✖ P2 failed HIDE on CLOCK_ERROR followed by SHOW leaves adAnchors closed and rejects valid receipt (513.4321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FAILED'
+  - 'REWARDED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-anchor-gaps.test.mjs:54:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FAILED',
+    expected: 'REWARDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .r4-probes\probe-anchor-gaps.test.mjs:57:1
+✖ P3 recovery upgradeSaveConfiguration window: adAnchors closed and adOfflineStart cleared before resetAnchors (354.0993ms)
+  Error: tick resolved before migration write: {"ok":false,"error":{"code":"NOT_RUNNING","retryable":false,"detail":"run state is ERROR"}} persistence={"status":"FROZEN","reason":"MIGRATION_FAILED","confirmedFloor":"7"}
+      at file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-anchor-gaps.test.mjs:115:35
+      at async TestContext.<anonymous> (file:///C:/Users/WANGWENJIE10/AppData/Local/Temp/idle-fishing-be010-r4-red-e3d9f3e10af5424982c25d2e908aa5df/.r4-probes/probe-anchor-gaps.test.mjs:113:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

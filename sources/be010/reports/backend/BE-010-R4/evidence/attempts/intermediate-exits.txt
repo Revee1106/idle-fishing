@@ -1,0 +1,33 @@
+Candidate 314ea1fd26d5d790b1f0eb048531cccd132d08b9
+verify-be010-clean | 2 | npm.cmd run verify:be010
+r4-time-evidence | 0 | node --test tests/backend/be-010/r4-time-evidence.test.ts
+probe-additional-checks.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\probe-additional-checks.test.mjs
+probe-anchor-gaps.test | 1 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\probe-anchor-gaps.test.mjs
+probe-direct-hide-asymmetry.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\probe-direct-hide-asymmetry.test.mjs
+probe-synthetic-recovery-window.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\probe-synthetic-recovery-window.test.mjs
+historical-business-ledger.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\business-ledger.test.mjs
+historical-capacity2-independent.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\capacity2-independent.test.mjs
+historical-d04-watermark.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\d04-watermark.test.mjs
+historical-independent-boundaries.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\independent-boundaries.test.mjs
+historical-independent-original-on-r2.test | 1 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\independent-original-on-r2.test.mjs
+historical-independent-r2-boundaries.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\independent-r2-boundaries.test.mjs
+historical-pending-and-allocations.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\pending-and-allocations.test.mjs
+historical-real-r1-save.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\real-r1-save.test.mjs
+historical-retention-and-d04.test | 0 | node --test C:\Users\WANGWENJIE10\AppData\Local\Temp\be010-r4-probes-bc65976f-c568-43c7-a92f-0963b51e54ee\retention-and-d04.test.mjs
+verify-be009 | 0 | npm.cmd run verify:be009
+verify | 0 | npm.cmd run verify
+verify-be001 | 0 | npm.cmd run verify:be001
+verify-be002 | 0 | npm.cmd run verify:be002
+verify-be003 | 0 | npm.cmd run verify:be003
+verify-be004 | 0 | npm.cmd run verify:be004
+verify-be005 | 0 | npm.cmd run verify:be005
+verify-be006 | 0 | npm.cmd run verify:be006
+verify-be007 | 0 | npm.cmd run verify:be007
+verify-be008 | 0 | npm.cmd run verify:be008
+curve-consistency | 0 | node --test tests/integration/curve-consistency.test.ts
+r5-retention-matrix | 0 | node --test tests/backend/be-009/r5-retention-matrix.test.ts
+d02 | 0 | node --test tests/backend/be-009/special-rod-archive.test.ts
+save-t06 | 0 | node --test tests/backend/be-009/offline-consistency.test.ts
+typecheck | 0 | npm.cmd run typecheck
+typecheck-cocos | 0 | npm.cmd run typecheck:cocos
+coverage-be010 | 0 | node --experimental-test-coverage --test tests/backend/be-010/*.test.ts

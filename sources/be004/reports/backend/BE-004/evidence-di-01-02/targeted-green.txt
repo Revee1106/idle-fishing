@@ -1,0 +1,54 @@
+✔ N01 the original day normal=0 pack is rejected by real RELEASE (132.6122ms)
+✔ N02 a zero weather normal modifier is rejected (48.47ms)
+✔ N03 a zero normal multiplier on an otherwise valid ordinary population is rejected (112.6526ms)
+✔ N04 the temporary population normal multiplier is certified without duplicating a species (113.0553ms)
+✔ N05 an event cannot set its normal color factor to zero (97.9495ms)
+✔ N06 an unattached profile and a zero-chance event cannot bypass definition-level certification (108.9412ms)
+✔ N07 absent and explicitly positive normal factors pass RELEASE (102.1248ms)
+✔ N08 special-color zero weights in all four sources stay legal and unselectable (310.7628ms)
+✔ N09 scoped PROHIBIT and speciesWeight=0 still remove whole species and allow a temporary empty pool (207.469ms)
+✔ N10 normal combines actual day, weather and active event factors without a luck multiplier (54.1165ms)
+✔ N11 all four ConfigApi uses enforce the same normal-weight hard error (257.3354ms)
+✔ N12 injected invalid, underflowed, overflowed and unrepresentable normal probabilities fail without mutation (71.716ms)
+✔ F01 original one-field exponent=2000 RELEASE pack is rejected (106.0559ms)
+✔ F02 normal exponent and full weight interval reach both production endpoints (80.5494ms)
+✔ F03 exponent zero gives constant sustain, with legal zero burst (53.6693ms)
+✔ F04 combat.referenceG overrides the species reference at certification and in combat (100.9218ms)
+✔ F05 pow zero rejects even when the exact result could be scaled back into binary64 range (47.4159ms)
+✔ F06 a positive power multiplied by sustainN can underflow (44.2003ms)
+✔ F07 the first difficulty division can underflow while sustain is positive (54.038ms)
+✔ F08 the second difficulty division can underflow while the first is positive (52.7551ms)
+✔ F09 a finite maximum-end pow can still overflow the sustain product (52.9106ms)
+✔ F10 maximum difficulty overflows although sustain and the first division remain finite (45.296ms)
+✔ F11 a physically impossible fish still yields a complete plan and conserved work (52.6295ms)
+✔ F12 high-control unowned rods and unmounted species with zero-weight end bands are included (354.6888ms)
+✔ F13 all four ConfigApi uses enforce the same sustain and difficulty hard errors (308.5078ms)
+✔ F14 dictionary insertion order leaves complete ordering and parameter evidence stable (110.2931ms)
+✔ F15 runtime nominal inputs remain unchanged when a bypassed bad pack fails at pow, sustain, or Ds (62.1212ms)
+✔ F16 the smallest positive binary64 endpoint passes; the next power crossing zero does not (86.7459ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2630.0702
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------------------------
+ℹ file                                    | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------------------------
+ℹ packages                                |        |          |         |
+ℹ  game-config                            |        |          |         |
+ℹ   src                                   |        |          |         |
+ℹ    sustain-difficulty-certification.ts  |  96.49 |    94.44 |  100.00 | 31-32
+ℹ  game-core                              |        |          |         |
+ℹ   src                                   |        |          |         |
+ℹ    models                               |        |          |         |
+ℹ     capture.ts                          |  98.79 |    81.63 |  100.00 | 20-21
+ℹ     distribution.ts                     |  97.42 |    81.71 |   91.30 | 58-61
+ℹ ----------------------------------------------------------------------------------------
+ℹ all files                               |  97.88 |    83.22 |   95.12 |
+ℹ ----------------------------------------------------------------------------------------
+ℹ end of coverage report
+ExitCode=0

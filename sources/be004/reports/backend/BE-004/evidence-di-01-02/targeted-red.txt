@@ -1,0 +1,505 @@
+✖ N01 the original day normal=0 pack is rejected by real RELEASE (127.7461ms)
+✖ N02 a zero weather normal modifier is rejected (39.6039ms)
+✖ N03 a zero normal multiplier on an otherwise valid ordinary population is rejected (64.653ms)
+✖ N04 the temporary population normal multiplier is certified without duplicating a species (61.3471ms)
+✖ N05 an event cannot set its normal color factor to zero (41.568ms)
+✖ N06 an unattached profile and a zero-chance event cannot bypass definition-level certification (45.1306ms)
+✔ N07 absent and explicitly positive normal factors pass RELEASE (36.8287ms)
+✔ N08 special-color zero weights in all four sources stay legal and unselectable (103.4499ms)
+✔ N09 scoped PROHIBIT and speciesWeight=0 still remove whole species and allow a temporary empty pool (41.7985ms)
+✔ N10 normal combines actual day, weather and active event factors without a luck multiplier (19.3469ms)
+✖ N11 all four ConfigApi uses enforce the same normal-weight hard error (15.0551ms)
+✖ N12 injected invalid, underflowed, overflowed and unrepresentable normal probabilities fail without mutation (32.4918ms)
+✖ F01 original one-field exponent=2000 RELEASE pack is rejected (190.1552ms)
+✔ F02 normal exponent and full weight interval reach both production endpoints (57.3811ms)
+✔ F03 exponent zero gives constant sustain, with legal zero burst (31.4584ms)
+✖ F04 combat.referenceG overrides the species reference at certification and in combat (51.7445ms)
+✖ F05 pow zero rejects even when the exact result could be scaled back into binary64 range (21.8485ms)
+✖ F06 a positive power multiplied by sustainN can underflow (15.5588ms)
+✖ F07 the first difficulty division can underflow while sustain is positive (26.4559ms)
+✖ F08 the second difficulty division can underflow while the first is positive (22.7714ms)
+✖ F09 a finite maximum-end pow can still overflow the sustain product (21.4069ms)
+✖ F10 maximum difficulty overflows although sustain and the first division remain finite (17.7267ms)
+✔ F11 a physically impossible fish still yields a complete plan and conserved work (16.4736ms)
+✖ F12 high-control unowned rods and unmounted species with zero-weight end bands are included (33.7893ms)
+✖ F13 all four ConfigApi uses enforce the same sustain and difficulty hard errors (15.8466ms)
+✖ F14 dictionary insertion order leaves complete ordering and parameter evidence stable (20.1619ms)
+✖ F15 runtime nominal inputs remain unchanged when a bypassed bad pack fails at pow, sustain, or Ds (20.5882ms)
+✖ F16 the smallest positive binary64 endpoint passes; the next power crossing zero does not (31.0532ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 7
+ℹ fail 21
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1465.5003
+
+✖ failing tests:
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:42:1
+✖ N01 the original day normal=0 pack is rejected by real RELEASE (127.7461ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at assertedNormalError (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:36:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:45:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:50:1
+✖ N02 a zero weather normal modifier is rejected (39.6039ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at assertedNormalError (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:36:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:53:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:56:1
+✖ N03 a zero normal multiplier on an otherwise valid ordinary population is rejected (64.653ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at assertedNormalError (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:36:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:60:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:64:1
+✖ N04 the temporary population normal multiplier is certified without duplicating a species (61.3471ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at assertedNormalError (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:36:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:71:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:75:1
+✖ N05 an event cannot set its normal color factor to zero (41.568ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at assertedNormalError (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:36:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:80:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:83:1
+✖ N06 an unattached profile and a zero-chance event cannot bypass definition-level certification (45.1306ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:90:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:162:1
+✖ N11 all four ConfigApi uses enforce the same normal-weight hard error (15.0551ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at assertedNormalError (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:36:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:165:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\normal-weight-certification.test.ts:169:1
+✖ N12 injected invalid, underflowed, overflowed and unrepresentable normal probabilities fail without mutation (32.4918ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/normal-weight-certification.test.ts:199:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'NUMERIC_LIMIT' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:45:1
+✖ F01 original one-field exponent=2000 RELEASE pack is rejected (190.1552ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:48:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:74:1
+✖ F04 combat.referenceG overrides the species reference at certification and in combat (51.7445ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:82:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:85:1
+✖ F05 pow zero rejects even when the exact result could be scaled back into binary64 range (21.8485ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:92:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:95:1
+✖ F06 a positive power multiplied by sustainN can underflow (15.5588ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:100:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:103:1
+✖ F07 the first difficulty division can underflow while sustain is positive (26.4559ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:107:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:110:1
+✖ F08 the second difficulty division can underflow while the first is positive (22.7714ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:113:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:116:1
+✖ F09 a finite maximum-end pow can still overflow the sustain product (21.4069ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:123:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:126:1
+✖ F10 maximum difficulty overflows although sustain and the first division remain finite (17.7267ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:131:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:150:1
+✖ F12 high-control unowned rods and unmounted species with zero-weight end bands are included (33.7893ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:154:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:170:1
+✖ F13 all four ConfigApi uses enforce the same sustain and difficulty hard errors (15.8466ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:173:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:177:1
+✖ F14 dictionary insertion order leaves complete ordering and parameter evidence stable (20.1619ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:181:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:188:1
+✖ F15 runtime nominal inputs remain unchanged when a bypassed bad pack fails at pow, sustain, or Ds (20.5882ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (CoreFault).
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:201:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'CoreFault', code: 'NUMERIC_LIMIT' },
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-004\sustain-certification.test.ts:208:1
+✖ F16 the smallest positive binary64 endpoint passes; the next power crossing zero does not (31.0532ms)
+  AssertionError [ERR_ASSERTION]: unsafe RELEASE configuration yielded a usable snapshot
+
+  true !== false
+
+      at invalidPack (file:///E:/idle-fishing-backend/tests/backend/be-004/release-validation.ts:14:10)
+      at difficultyIssue (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:16:18)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-004/sustain-certification.test.ts:217:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+ExitCode=1

@@ -1,0 +1,158 @@
+✖ R2-01A RESET with no allocated points is rejected by both preview and command (81.1028ms)
+✖ R2-01B SPEED with a full daily quota is AD_LIMIT in both preview and command (25.6431ms)
+✖ R2-01C EXTENSION without remaining room is rejected by both preview and command (22.8107ms)
+✖ R2-01D BAIT with a full shared daily quota is AD_LIMIT in both preview and command (20.694ms)
+✖ R2-01E GOLD with a zero locked reward never reaches beginAd (20.9228ms)
+✔ R2-01F claimed, expired and unknown GOLD reports keep their formal reasons (63.9823ms)
+✔ R2-01G all five legally qualified targets still hand off through the protocol (33.9309ms)
+✖ R2-01H a business rejection keeps the normal receipt protocol and idempotency (48.5486ms)
+✔ R2-01I an active advertising request keeps the AD_IN_PROGRESS boundary (35.9095ms)
+✖ R2-02A/B a stateless FROZEN keeps its diagnostics and never reads an older VALID or EMPTY slot (29.7722ms)
+✖ R2-02C CORRUPT, UNSUPPORTED and a throwing first load stay frozen afterwards (26.2662ms)
+✔ R2-02D/E frozen diagnostics survive, corrupt-marker confirmation is gated and recovery opens writes (25.1854ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 4
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1437.3465
+
+✖ failing tests:
+
+test at tests\backend\be-008\r2-remediation.test.ts:65:1
+✖ R2-01A RESET with no allocated points is rejected by both preview and command (81.1028ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:72:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:77:1
+✖ R2-01B SPEED with a full daily quota is AD_LIMIT in both preview and command (25.6431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:85:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:90:1
+✖ R2-01C EXTENSION without remaining room is rejected by both preview and command (22.8107ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:102:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:107:1
+✖ R2-01D BAIT with a full shared daily quota is AD_LIMIT in both preview and command (20.694ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:115:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:120:1
+✖ R2-01E GOLD with a zero locked reward never reaches beginAd (20.9228ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:127:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:185:1
+✖ R2-01H a business rejection keeps the normal receipt protocol and idempotency (48.5486ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:196:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:259:1
+✖ R2-02A/B a stateless FROZEN keeps its diagnostics and never reads an older VALID or EMPTY slot (29.7722ms)
+  AssertionError [ERR_ASSERTION]: the frozen gate stays visible
+  
+  'RUNNING' !== 'ERROR'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:276:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'RUNNING',
+    expected: 'ERROR',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-008\r2-remediation.test.ts:291:1
+✖ R2-02C CORRUPT, UNSUPPORTED and a throwing first load stay frozen afterwards (26.2662ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'RUNNING' !== 'ERROR'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-backend/tests/backend/be-008/r2-remediation.test.ts:300:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RUNNING',
+    expected: 'ERROR',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

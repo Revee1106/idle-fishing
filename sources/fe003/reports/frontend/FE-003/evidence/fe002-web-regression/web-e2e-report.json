@@ -1,0 +1,2458 @@
+{
+  "executedAtUtc": "2026-12-06T15:22:12.490Z",
+  "host": {
+    "chromeExe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "viewport": "390x844@2x"
+  },
+  "consoleErrors": [],
+  "uncaughtExceptions": [],
+  "screenshots": [
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-prod-blocked.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-01-home-idle.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-02-home-caught.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-03-gear.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-04-stats.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-05-shop.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-06-warehouse.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-07-aquarium.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-08-policies.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-09-collection.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-10-ads.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-11-reports.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-12-frozen.png",
+    "reports/frontend/FE-003/evidence/fe002-web-regression/web-dev-13-deleted.png"
+  ],
+  "checks": {
+    "productionEntry": {
+      "entry": "FormalGameBootEntry",
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "blockedReasons": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+      ],
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "bound": false,
+        "route": "boot",
+        "recommendedRoute": "boot",
+        "runState": "INITIALIZING",
+        "revision": "0",
+        "nextSeq": "1",
+        "persistenceStatus": "INITIALIZING",
+        "canDispatchBusinessCommands": false,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": false,
+        "blockedReasons": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+        ],
+        "tickerRunning": false,
+        "tickCount": 0,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {},
+          "gear": {
+            "draft": null,
+            "visibleRegions": [],
+            "equipmentCount": 0
+          },
+          "stats": {},
+          "shop": {
+            "offerCount": 0,
+            "selectedOfferId": null,
+            "gold": null
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 0,
+            "pageItemCount": 0,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": null
+          },
+          "aquarium": {
+            "ownedTankCount": 0,
+            "catalogCount": 0,
+            "selectedTypeId": null
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": null,
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      },
+      "hasDevHarness": false,
+      "hasSpikeHarness": false
+    },
+    "devBoot": {
+      "destroyed": false,
+      "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+      "bound": true,
+      "route": "home",
+      "recommendedRoute": "home",
+      "runState": "RUNNING",
+      "revision": "2",
+      "nextSeq": "1",
+      "persistenceStatus": "READY",
+      "canDispatchBusinessCommands": true,
+      "canStartNewGame": false,
+      "canConfirmCorruptMarker": false,
+      "canRecoverStandard": false,
+      "canRequestDelete": true,
+      "blockedReasons": [],
+      "tickerRunning": true,
+      "tickCount": 2,
+      "dialog": {
+        "visible": false,
+        "title": "",
+        "body": "",
+        "confirmVisible": false
+      },
+      "layout": {
+        "visibleWidth": 390,
+        "visibleHeight": 844,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.542,
+        "safeInsets": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 0,
+          "width": 720,
+          "height": 1557
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "panels": {
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "gear": {
+          "draft": null,
+          "visibleRegions": [],
+          "equipmentCount": 0
+        },
+        "stats": {},
+        "shop": {
+          "offerCount": 0,
+          "selectedOfferId": null,
+          "gold": null
+        },
+        "warehouse": {
+          "pageIndex": 1,
+          "pageTotal": 0,
+          "pageItemCount": 0,
+          "hasNextCursor": false,
+          "staleResetCount": 0,
+          "selectedFishId": null
+        },
+        "aquarium": {
+          "ownedTankCount": 0,
+          "catalogCount": 0,
+          "selectedTypeId": null
+        },
+        "policies": {
+          "livePolicies": null,
+          "draftPolicies": null
+        },
+        "collection": {
+          "activeTab": "ENCYCLOPEDIA",
+          "visibleEncyclopediaIds": [],
+          "visibleAchievementIds": [],
+          "discoveryCount": 0
+        },
+        "ads": {
+          "optionCount": 0,
+          "availableKinds": [],
+          "adStatus": null
+        },
+        "reports": {
+          "persistenceStatus": "INITIALIZING",
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": false,
+          "reportCount": 0
+        }
+      }
+    },
+    "fishingLoop": {
+      "startOk": true,
+      "stopOk": true,
+      "catches": "3",
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "home",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "14",
+        "nextSeq": "3",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 4,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": null,
+            "visibleRegions": [],
+            "equipmentCount": 0
+          },
+          "stats": {},
+          "shop": {
+            "offerCount": 0,
+            "selectedOfferId": null,
+            "gold": null
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 0,
+            "pageItemCount": 0,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": null
+          },
+          "aquarium": {
+            "ownedTankCount": 0,
+            "catalogCount": 0,
+            "selectedTypeId": null
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      },
+      "player": {
+        "revision": "14",
+        "level": "3",
+        "xpInLevel": "120",
+        "nextXp": "150",
+        "unspent": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "effectiveStats": {
+          "strength": "0",
+          "skill": "10",
+          "agility": "10",
+          "perception": "10",
+          "luck": "10"
+        },
+        "gold": "400",
+        "offlineAllowanceMs": 28800000,
+        "nextOfflineExtensionMs": 0,
+        "speedUntil": 0,
+        "paidResetCost": "50",
+        "freeResetAvailable": true
+      }
+    },
+    "gear": {
+      "unlockOk": true,
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "gear",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "22",
+        "nextSeq": "4",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 10,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {},
+          "shop": {
+            "offerCount": 0,
+            "selectedOfferId": null,
+            "gold": null
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 0,
+            "pageItemCount": 0,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": null
+          },
+          "aquarium": {
+            "ownedTankCount": 0,
+            "catalogCount": 0,
+            "selectedTypeId": null
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "stats": {
+      "allocOk": true,
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "stats",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "26",
+        "nextSeq": "5",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 12,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 0,
+            "selectedOfferId": null,
+            "gold": null
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 0,
+            "pageItemCount": 0,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": null
+          },
+          "aquarium": {
+            "ownedTankCount": 0,
+            "catalogCount": 0,
+            "selectedTypeId": null
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "shop": {
+      "buyOk": true,
+      "goldDelta": "-80",
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "shop",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "30",
+        "nextSeq": "6",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 14,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 0,
+            "pageItemCount": 0,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": null
+          },
+          "aquarium": {
+            "ownedTankCount": 0,
+            "catalogCount": 0,
+            "selectedTypeId": null
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "warehouse": {
+      "totalFish": 3,
+      "lockOk": true,
+      "sellBlockedCode": "FISH_PROTECTED",
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "warehouse",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "34",
+        "nextSeq": "8",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 15,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 3,
+            "pageItemCount": 3,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": "dev.epoch.prebuilt:fish:3"
+          },
+          "aquarium": {
+            "ownedTankCount": 0,
+            "catalogCount": 0,
+            "selectedTypeId": null
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "aquarium": {
+      "buyTankOk": true,
+      "moveOk": true,
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "aquarium",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "41",
+        "nextSeq": "10",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 18,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 3,
+            "pageItemCount": 3,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": "dev.epoch.prebuilt:fish:3"
+          },
+          "aquarium": {
+            "ownedTankCount": 1,
+            "catalogCount": 4,
+            "selectedTypeId": "tank.basic"
+          },
+          "policies": {
+            "livePolicies": null,
+            "draftPolicies": null
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "policies": {
+      "setPolOk": true,
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "policies",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "47",
+        "nextSeq": "11",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 22,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 3,
+            "pageItemCount": 3,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": "dev.epoch.prebuilt:fish:3"
+          },
+          "aquarium": {
+            "ownedTankCount": 1,
+            "catalogCount": 4,
+            "selectedTypeId": "tank.basic"
+          },
+          "policies": {
+            "livePolicies": {
+              "retain": [
+                {
+                  "id": "rule.retain.newRecord",
+                  "enabled": true,
+                  "predicate": {
+                    "type": "NEW_RECORD"
+                  }
+                }
+              ],
+              "sell": [],
+              "overflow": "SMART_SELL",
+              "replenish": {
+                "enabled": true,
+                "batch": 5,
+                "reserveGold": "50",
+                "onInsufficient": "FREE"
+              }
+            },
+            "draftPolicies": {
+              "retain": [],
+              "sell": [],
+              "overflow": "STOP",
+              "replenish": {
+                "enabled": false,
+                "batch": 1,
+                "reserveGold": "0",
+                "onInsufficient": "STOP"
+              }
+            }
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [],
+            "visibleAchievementIds": [],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "collection": {
+      "encIds": [
+        "species.carp",
+        "species.perch",
+        "species.abyss"
+      ],
+      "recordCount": 6,
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "collection",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "48",
+        "nextSeq": "11",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 23,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 3,
+            "pageItemCount": 3,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": "dev.epoch.prebuilt:fish:3"
+          },
+          "aquarium": {
+            "ownedTankCount": 1,
+            "catalogCount": 4,
+            "selectedTypeId": "tank.basic"
+          },
+          "policies": {
+            "livePolicies": {
+              "retain": [
+                {
+                  "id": "rule.retain.newRecord",
+                  "enabled": true,
+                  "predicate": {
+                    "type": "NEW_RECORD"
+                  }
+                }
+              ],
+              "sell": [],
+              "overflow": "SMART_SELL",
+              "replenish": {
+                "enabled": true,
+                "batch": 5,
+                "reserveGold": "50",
+                "onInsufficient": "FREE"
+              }
+            },
+            "draftPolicies": {
+              "retain": [],
+              "sell": [],
+              "overflow": "STOP",
+              "replenish": {
+                "enabled": false,
+                "batch": 1,
+                "reserveGold": "0",
+                "onInsufficient": "STOP"
+              }
+            }
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [
+              "species.carp",
+              "species.perch",
+              "species.abyss"
+            ],
+            "visibleAchievementIds": [
+              "achievement.complex",
+              "achievement.catch1",
+              "achievement.catch5"
+            ],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 0,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "ads": {
+      "adErrorCode": "AD_UNAVAILABLE",
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "ads",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "51",
+        "nextSeq": "12",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 25,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 3,
+            "pageItemCount": 3,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": "dev.epoch.prebuilt:fish:3"
+          },
+          "aquarium": {
+            "ownedTankCount": 1,
+            "catalogCount": 4,
+            "selectedTypeId": "tank.basic"
+          },
+          "policies": {
+            "livePolicies": {
+              "retain": [
+                {
+                  "id": "rule.retain.newRecord",
+                  "enabled": true,
+                  "predicate": {
+                    "type": "NEW_RECORD"
+                  }
+                }
+              ],
+              "sell": [],
+              "overflow": "SMART_SELL",
+              "replenish": {
+                "enabled": true,
+                "batch": 5,
+                "reserveGold": "50",
+                "onInsufficient": "FREE"
+              }
+            },
+            "draftPolicies": {
+              "retain": [],
+              "sell": [],
+              "overflow": "STOP",
+              "replenish": {
+                "enabled": false,
+                "batch": 1,
+                "reserveGold": "0",
+                "onInsufficient": "STOP"
+              }
+            }
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [
+              "species.carp",
+              "species.perch",
+              "species.abyss"
+            ],
+            "visibleAchievementIds": [
+              "achievement.complex",
+              "achievement.catch1",
+              "achievement.catch5"
+            ],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 5,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "INITIALIZING",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": false,
+            "reportCount": 0
+          }
+        }
+      }
+    },
+    "reports": {
+      "reportCount": 1,
+      "goldUnchanged": true,
+      "snapshot": {
+        "destroyed": false,
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "bound": true,
+        "route": "reports",
+        "recommendedRoute": "home",
+        "runState": "RUNNING",
+        "revision": "53",
+        "nextSeq": "12",
+        "persistenceStatus": "READY",
+        "canDispatchBusinessCommands": true,
+        "canStartNewGame": false,
+        "canConfirmCorruptMarker": false,
+        "canRecoverStandard": false,
+        "canRequestDelete": true,
+        "blockedReasons": [],
+        "tickerRunning": true,
+        "tickCount": 27,
+        "dialog": {
+          "visible": false,
+          "title": "",
+          "body": "",
+          "confirmVisible": false
+        },
+        "layout": {
+          "visibleWidth": 390,
+          "visibleHeight": 844,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.542,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1557
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        },
+        "panels": {
+          "home": {
+            "level": "3",
+            "gold": "400",
+            "phase": "IDLE",
+            "enabled": false,
+            "progress": 0,
+            "pauseReason": null,
+            "encounterKey": null,
+            "warehouseCount": 3,
+            "warehouseCapacity": 8,
+            "hasPending": false,
+            "canStart": true,
+            "canStop": false,
+            "canResume": false,
+            "canRestoreBait": false,
+            "successes": "3"
+          },
+          "gear": {
+            "draft": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "visibleRegions": [
+              "region.pond",
+              "region.river"
+            ],
+            "equipmentCount": 7
+          },
+          "stats": {
+            "level": "3",
+            "unspent": "7",
+            "allocated": {
+              "strength": "2",
+              "skill": "1",
+              "agility": "0",
+              "perception": "0",
+              "luck": "0"
+            },
+            "effectiveStats": {
+              "strength": "2",
+              "skill": "11",
+              "agility": "10",
+              "perception": "10",
+              "luck": "10"
+            },
+            "freeResetAvailable": true,
+            "paidResetCost": "50",
+            "adResetAvailable": false
+          },
+          "shop": {
+            "offerCount": 4,
+            "selectedOfferId": "offer.bait",
+            "gold": "270"
+          },
+          "warehouse": {
+            "pageIndex": 1,
+            "pageTotal": 3,
+            "pageItemCount": 3,
+            "hasNextCursor": false,
+            "staleResetCount": 0,
+            "selectedFishId": "dev.epoch.prebuilt:fish:3"
+          },
+          "aquarium": {
+            "ownedTankCount": 1,
+            "catalogCount": 4,
+            "selectedTypeId": "tank.basic"
+          },
+          "policies": {
+            "livePolicies": {
+              "retain": [
+                {
+                  "id": "rule.retain.newRecord",
+                  "enabled": true,
+                  "predicate": {
+                    "type": "NEW_RECORD"
+                  }
+                }
+              ],
+              "sell": [],
+              "overflow": "SMART_SELL",
+              "replenish": {
+                "enabled": true,
+                "batch": 5,
+                "reserveGold": "50",
+                "onInsufficient": "FREE"
+              }
+            },
+            "draftPolicies": {
+              "retain": [],
+              "sell": [],
+              "overflow": "STOP",
+              "replenish": {
+                "enabled": false,
+                "batch": 1,
+                "reserveGold": "0",
+                "onInsufficient": "STOP"
+              }
+            }
+          },
+          "collection": {
+            "activeTab": "ENCYCLOPEDIA",
+            "visibleEncyclopediaIds": [
+              "species.carp",
+              "species.perch",
+              "species.abyss"
+            ],
+            "visibleAchievementIds": [
+              "achievement.complex",
+              "achievement.catch1",
+              "achievement.catch5"
+            ],
+            "discoveryCount": 0
+          },
+          "ads": {
+            "optionCount": 5,
+            "availableKinds": [],
+            "adStatus": null
+          },
+          "reports": {
+            "persistenceStatus": "READY",
+            "canRecoverStandard": false,
+            "canConfirmCorruptMarker": false,
+            "canStartNewGame": false,
+            "canRequestDelete": true,
+            "reportCount": 1
+          }
+        }
+      }
+    },
+    "recoveryAndDelete": {
+      "frozenAndRecover": {
+        "uncCode": "SAVE_UNCERTAIN",
+        "frozenSnap": {
+          "destroyed": false,
+          "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+          "bound": true,
+          "route": "recovery",
+          "recommendedRoute": "recovery",
+          "runState": "RUNNING",
+          "revision": "51",
+          "nextSeq": "12",
+          "persistenceStatus": "FROZEN",
+          "canDispatchBusinessCommands": false,
+          "canStartNewGame": false,
+          "canConfirmCorruptMarker": false,
+          "canRecoverStandard": true,
+          "canRequestDelete": true,
+          "blockedReasons": [],
+          "tickerRunning": true,
+          "tickCount": 29,
+          "dialog": {
+            "visible": false,
+            "title": "",
+            "body": "",
+            "confirmVisible": false
+          },
+          "layout": {
+            "visibleWidth": 390,
+            "visibleHeight": 844,
+            "designWidth": 720,
+            "designHeight": 1280,
+            "orientation": "PORTRAIT",
+            "scale": 0.542,
+            "safeInsets": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "contentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 1557
+            },
+            "minActionButtonHeight": 48,
+            "buttonsReachable": true,
+            "bannerVisible": true
+          },
+          "panels": {
+            "home": {
+              "level": "3",
+              "gold": "400",
+              "phase": "IDLE",
+              "enabled": false,
+              "progress": 0,
+              "pauseReason": null,
+              "encounterKey": null,
+              "warehouseCount": 3,
+              "warehouseCapacity": 8,
+              "hasPending": false,
+              "canStart": true,
+              "canStop": false,
+              "canResume": false,
+              "canRestoreBait": false,
+              "successes": "3"
+            },
+            "gear": {
+              "draft": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.free"
+              },
+              "visibleRegions": [
+                "region.pond",
+                "region.river"
+              ],
+              "equipmentCount": 7
+            },
+            "stats": {
+              "level": "3",
+              "unspent": "7",
+              "allocated": {
+                "strength": "2",
+                "skill": "1",
+                "agility": "0",
+                "perception": "0",
+                "luck": "0"
+              },
+              "effectiveStats": {
+                "strength": "2",
+                "skill": "11",
+                "agility": "10",
+                "perception": "10",
+                "luck": "10"
+              },
+              "freeResetAvailable": true,
+              "paidResetCost": "50",
+              "adResetAvailable": false
+            },
+            "shop": {
+              "offerCount": 4,
+              "selectedOfferId": "offer.bait",
+              "gold": "270"
+            },
+            "warehouse": {
+              "pageIndex": 1,
+              "pageTotal": 3,
+              "pageItemCount": 3,
+              "hasNextCursor": false,
+              "staleResetCount": 0,
+              "selectedFishId": "dev.epoch.prebuilt:fish:3"
+            },
+            "aquarium": {
+              "ownedTankCount": 1,
+              "catalogCount": 4,
+              "selectedTypeId": "tank.basic"
+            },
+            "policies": {
+              "livePolicies": {
+                "retain": [
+                  {
+                    "id": "rule.retain.newRecord",
+                    "enabled": true,
+                    "predicate": {
+                      "type": "NEW_RECORD"
+                    }
+                  }
+                ],
+                "sell": [],
+                "overflow": "SMART_SELL",
+                "replenish": {
+                  "enabled": true,
+                  "batch": 5,
+                  "reserveGold": "50",
+                  "onInsufficient": "FREE"
+                }
+              },
+              "draftPolicies": {
+                "retain": [],
+                "sell": [],
+                "overflow": "STOP",
+                "replenish": {
+                  "enabled": false,
+                  "batch": 1,
+                  "reserveGold": "0",
+                  "onInsufficient": "STOP"
+                }
+              }
+            },
+            "collection": {
+              "activeTab": "ENCYCLOPEDIA",
+              "visibleEncyclopediaIds": [
+                "species.carp",
+                "species.perch",
+                "species.abyss"
+              ],
+              "visibleAchievementIds": [
+                "achievement.complex",
+                "achievement.catch1",
+                "achievement.catch5"
+              ],
+              "discoveryCount": 0
+            },
+            "ads": {
+              "optionCount": 5,
+              "availableKinds": [],
+              "adStatus": null
+            },
+            "reports": {
+              "persistenceStatus": "FROZEN",
+              "canRecoverStandard": true,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 1
+            }
+          }
+        }
+      },
+      "recovered": {
+        "recOutcome": "RECOVERED_VALID",
+        "delOk": true,
+        "deletedSnap": {
+          "destroyed": false,
+          "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+          "bound": true,
+          "route": "deleted",
+          "recommendedRoute": "deleted",
+          "runState": "DELETED",
+          "revision": "0",
+          "nextSeq": "1",
+          "persistenceStatus": "DELETED",
+          "canDispatchBusinessCommands": false,
+          "canStartNewGame": true,
+          "canConfirmCorruptMarker": false,
+          "canRecoverStandard": false,
+          "canRequestDelete": false,
+          "blockedReasons": [],
+          "tickerRunning": true,
+          "tickCount": 29,
+          "dialog": {
+            "visible": false,
+            "title": "",
+            "body": "",
+            "confirmVisible": false
+          },
+          "layout": {
+            "visibleWidth": 390,
+            "visibleHeight": 844,
+            "designWidth": 720,
+            "designHeight": 1280,
+            "orientation": "PORTRAIT",
+            "scale": 0.542,
+            "safeInsets": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "contentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 1557
+            },
+            "minActionButtonHeight": 48,
+            "buttonsReachable": true,
+            "bannerVisible": true
+          },
+          "panels": {
+            "home": {
+              "level": "3",
+              "gold": "240",
+              "phase": "IDLE",
+              "enabled": false,
+              "progress": 0,
+              "pauseReason": null,
+              "encounterKey": null,
+              "warehouseCount": 2,
+              "warehouseCapacity": 8,
+              "hasPending": false,
+              "canStart": false,
+              "canStop": false,
+              "canResume": false,
+              "canRestoreBait": false,
+              "successes": "3"
+            },
+            "gear": {
+              "draft": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.free"
+              },
+              "visibleRegions": [
+                "region.pond",
+                "region.river"
+              ],
+              "equipmentCount": 7
+            },
+            "stats": {
+              "level": "3",
+              "unspent": "7",
+              "allocated": {
+                "strength": "2",
+                "skill": "1",
+                "agility": "0",
+                "perception": "0",
+                "luck": "0"
+              },
+              "effectiveStats": {
+                "strength": "2",
+                "skill": "11",
+                "agility": "10",
+                "perception": "10",
+                "luck": "10"
+              },
+              "freeResetAvailable": true,
+              "paidResetCost": "50",
+              "adResetAvailable": false
+            },
+            "shop": {
+              "offerCount": 4,
+              "selectedOfferId": "offer.bait",
+              "gold": "270"
+            },
+            "warehouse": {
+              "pageIndex": 1,
+              "pageTotal": 3,
+              "pageItemCount": 3,
+              "hasNextCursor": false,
+              "staleResetCount": 0,
+              "selectedFishId": "dev.epoch.prebuilt:fish:3"
+            },
+            "aquarium": {
+              "ownedTankCount": 1,
+              "catalogCount": 4,
+              "selectedTypeId": "tank.basic"
+            },
+            "policies": {
+              "livePolicies": {
+                "retain": [
+                  {
+                    "id": "rule.retain.newRecord",
+                    "enabled": true,
+                    "predicate": {
+                      "type": "NEW_RECORD"
+                    }
+                  }
+                ],
+                "sell": [],
+                "overflow": "SMART_SELL",
+                "replenish": {
+                  "enabled": true,
+                  "batch": 5,
+                  "reserveGold": "50",
+                  "onInsufficient": "FREE"
+                }
+              },
+              "draftPolicies": {
+                "retain": [],
+                "sell": [],
+                "overflow": "STOP",
+                "replenish": {
+                  "enabled": false,
+                  "batch": 1,
+                  "reserveGold": "0",
+                  "onInsufficient": "STOP"
+                }
+              }
+            },
+            "collection": {
+              "activeTab": "ENCYCLOPEDIA",
+              "visibleEncyclopediaIds": [
+                "species.carp",
+                "species.perch",
+                "species.abyss"
+              ],
+              "visibleAchievementIds": [
+                "achievement.complex",
+                "achievement.catch1",
+                "achievement.catch5"
+              ],
+              "discoveryCount": 0
+            },
+            "ads": {
+              "optionCount": 5,
+              "availableKinds": [],
+              "adStatus": null
+            },
+            "reports": {
+              "persistenceStatus": "DELETED",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": true,
+              "canRequestDelete": false,
+              "reportCount": 0
+            }
+          }
+        }
+      },
+      "restarted": {
+        "newGameOk": true,
+        "finalSnap": {
+          "destroyed": false,
+          "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+          "bound": true,
+          "route": "home",
+          "recommendedRoute": "home",
+          "runState": "RUNNING",
+          "revision": "0",
+          "nextSeq": "1",
+          "persistenceStatus": "READY",
+          "canDispatchBusinessCommands": true,
+          "canStartNewGame": false,
+          "canConfirmCorruptMarker": false,
+          "canRecoverStandard": false,
+          "canRequestDelete": true,
+          "blockedReasons": [],
+          "tickerRunning": true,
+          "tickCount": 29,
+          "dialog": {
+            "visible": false,
+            "title": "",
+            "body": "",
+            "confirmVisible": false
+          },
+          "layout": {
+            "visibleWidth": 390,
+            "visibleHeight": 844,
+            "designWidth": 720,
+            "designHeight": 1280,
+            "orientation": "PORTRAIT",
+            "scale": 0.542,
+            "safeInsets": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            },
+            "contentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 1557
+            },
+            "minActionButtonHeight": 48,
+            "buttonsReachable": true,
+            "bannerVisible": true
+          },
+          "panels": {
+            "home": {
+              "level": "1",
+              "gold": "300",
+              "phase": "IDLE",
+              "enabled": false,
+              "progress": 0,
+              "pauseReason": null,
+              "encounterKey": null,
+              "warehouseCount": 0,
+              "warehouseCapacity": 8,
+              "hasPending": false,
+              "canStart": true,
+              "canStop": false,
+              "canResume": false,
+              "canRestoreBait": false,
+              "successes": "0"
+            },
+            "gear": {
+              "draft": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.free"
+              },
+              "visibleRegions": [
+                "region.pond",
+                "region.river"
+              ],
+              "equipmentCount": 7
+            },
+            "stats": {
+              "level": "3",
+              "unspent": "7",
+              "allocated": {
+                "strength": "2",
+                "skill": "1",
+                "agility": "0",
+                "perception": "0",
+                "luck": "0"
+              },
+              "effectiveStats": {
+                "strength": "2",
+                "skill": "11",
+                "agility": "10",
+                "perception": "10",
+                "luck": "10"
+              },
+              "freeResetAvailable": true,
+              "paidResetCost": "50",
+              "adResetAvailable": false
+            },
+            "shop": {
+              "offerCount": 4,
+              "selectedOfferId": "offer.bait",
+              "gold": "270"
+            },
+            "warehouse": {
+              "pageIndex": 1,
+              "pageTotal": 3,
+              "pageItemCount": 3,
+              "hasNextCursor": false,
+              "staleResetCount": 0,
+              "selectedFishId": "dev.epoch.prebuilt:fish:3"
+            },
+            "aquarium": {
+              "ownedTankCount": 1,
+              "catalogCount": 4,
+              "selectedTypeId": "tank.basic"
+            },
+            "policies": {
+              "livePolicies": {
+                "retain": [
+                  {
+                    "id": "rule.retain.newRecord",
+                    "enabled": true,
+                    "predicate": {
+                      "type": "NEW_RECORD"
+                    }
+                  }
+                ],
+                "sell": [],
+                "overflow": "SMART_SELL",
+                "replenish": {
+                  "enabled": true,
+                  "batch": 5,
+                  "reserveGold": "50",
+                  "onInsufficient": "FREE"
+                }
+              },
+              "draftPolicies": {
+                "retain": [],
+                "sell": [],
+                "overflow": "STOP",
+                "replenish": {
+                  "enabled": false,
+                  "batch": 1,
+                  "reserveGold": "0",
+                  "onInsufficient": "STOP"
+                }
+              }
+            },
+            "collection": {
+              "activeTab": "ENCYCLOPEDIA",
+              "visibleEncyclopediaIds": [
+                "species.carp",
+                "species.perch",
+                "species.abyss"
+              ],
+              "visibleAchievementIds": [
+                "achievement.complex",
+                "achievement.catch1",
+                "achievement.catch5"
+              ],
+              "discoveryCount": 0
+            },
+            "ads": {
+              "optionCount": 5,
+              "availableKinds": [],
+              "adStatus": null
+            },
+            "reports": {
+              "persistenceStatus": "DELETED",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": false,
+              "reportCount": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "fe002_web_prod_fail_closed_no_dev_fallback",
+      "status": "PASS",
+      "detail": "{\"bindingMode\":\"PRODUCTION_UNBOUND\",\"blockedReasons\":[\"FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)\"]}"
+    },
+    {
+      "name": "fe002_web_dev_boot_real_engine_running",
+      "status": "PASS",
+      "detail": "{\"runState\":\"RUNNING\",\"rev\":\"2\",\"mode\":\"EXPLICIT_DEV_REAL_ENGINE\"}"
+    },
+    {
+      "name": "fe002_web_dev_real_fishing_loop",
+      "status": "PASS",
+      "detail": "{\"catches\":\"3\",\"level\":\"3\",\"unspent\":\"10\"}"
+    },
+    {
+      "name": "fe002_web_dev_gear_unlock_region",
+      "status": "PASS",
+      "detail": "{\"draft\":{\"regionId\":\"region.pond\",\"positionId\":\"position.pond.shore\",\"rodId\":\"rod.basic\",\"lineId\":\"line.basic\",\"baitId\":\"bait.free\"},\"visibleRegions\":[\"region.pond\",\"region.river\"],\"equipmentCount\":7}"
+    },
+    {
+      "name": "fe002_web_dev_stats_allocate",
+      "status": "PASS",
+      "detail": "{\"level\":\"3\",\"unspent\":\"7\",\"allocated\":{\"strength\":\"2\",\"skill\":\"1\",\"agility\":\"0\",\"perception\":\"0\",\"luck\":\"0\"},\"effectiveStats\":{\"strength\":\"2\",\"skill\":\"11\",\"agility\":\"10\",\"perception\":\"10\",\"luck\":\"10\"},\"freeResetAvailable\":true,\"paidResetCost\":\"50\",\"adResetAvailable\":false}"
+    },
+    {
+      "name": "fe002_web_dev_shop_buy",
+      "status": "PASS",
+      "detail": "{\"offerCount\":4,\"selectedOfferId\":\"offer.bait\",\"gold\":\"270\"}"
+    },
+    {
+      "name": "fe002_web_dev_warehouse_lock_and_protect",
+      "status": "PASS",
+      "detail": "{\"totalFish\":3,\"sellBlockedCode\":\"FISH_PROTECTED\"}"
+    },
+    {
+      "name": "fe002_web_dev_aquarium_buy_and_move",
+      "status": "PASS",
+      "detail": "{\"ownedTankCount\":1,\"catalogCount\":4,\"selectedTypeId\":\"tank.basic\"}"
+    },
+    {
+      "name": "fe002_web_dev_policies_submit",
+      "status": "PASS",
+      "detail": "{\"livePolicies\":{\"retain\":[{\"id\":\"rule.retain.newRecord\",\"enabled\":true,\"predicate\":{\"type\":\"NEW_RECORD\"}}],\"sell\":[],\"overflow\":\"SMART_SELL\",\"replenish\":{\"enabled\":true,\"batch\":5,\"reserveGold\":\"50\",\"onInsufficient\":\"FREE\"}},\"draftPolicies\":{\"retain\":[],\"sell\":[],\"overflow\":\"STOP\",\"replenish\":{\"enabled\":false,\"batch\":1,\"reserveGold\":\"0\",\"onInsufficient\":\"STOP\"}}}"
+    },
+    {
+      "name": "fe002_web_dev_collection_hidden_whitelist",
+      "status": "PASS",
+      "detail": "{\"encIds\":[\"species.carp\",\"species.perch\",\"species.abyss\"],\"recordCount\":6}"
+    },
+    {
+      "name": "fe002_web_dev_ads_unavailable",
+      "status": "PASS",
+      "detail": "{\"optionCount\":5,\"availableKinds\":[],\"adStatus\":null}"
+    },
+    {
+      "name": "fe002_web_dev_reports_readonly",
+      "status": "PASS",
+      "detail": "{\"reportCount\":1,\"goldUnchanged\":true,\"snapshot\":{\"destroyed\":false,\"bindingMode\":\"EXPLICIT_DEV_REAL_ENGINE\",\"bound\":true,\"route\":\"reports\",\"recommendedRoute\":\"home\",\"runState\":\"RUNNING\",\"revision\":\"53\",\"nextSeq\":\"12\",\"persistenceStatus\":\"READY\",\"canDispatchBusinessCommands\":true,\"canStartNewGame\":false,\"canConfirmCorruptMarker\":false,\"canRecoverStandard\":false,\"canRequestDelete\":true,\"blockedReasons\":[],\"tickerRunning\":true,\"tickCount\":27,\"dialog\":{\"visible\":false,\"title\":\"\",\"body\":\"\",\"confirmVisible\":false},\"layout\":{\"visibleWidth\":390,\"visibleHeight\":844,\"designWidth\":720,\"designHeight\":1280,\"orientation\":\"PORTRAIT\",\"scale\":0.542,\"safeInsets\":{\"top\":0,\"bottom\":0,\"left\":0,\"right\":0},\"contentRect\":{\"x\":0,\"y\":0,\"width\":720,\"height\":1557},\"minActionButtonHeight\":48,\"buttonsReachable\":true,\"bannerVisible\":true},\"panels\":{\"home\":{\"level\":\"3\",\"gold\":\"400\",\"phase\":\"IDLE\",\"enabled\":false,\"progress\":0,\"pauseReason\":null,\"encounterKey\":null,\"warehouseCount\":3,\"warehouseCapacity\":8,\"hasPending\":false,\"canStart\":true,\"canStop\":false,\"canResume\":false,\"canRestoreBait\":false,\"successes\":\"3\"},\"gear\":{\"draft\":{\"regionId\":\"region.pond\",\"positionId\":\"position.pond.shore\",\"rodId\":\"rod.basic\",\"lineId\":\"line.basic\",\"baitId\":\"bait.free\"},\"visibleRegions\":[\"region.pond\",\"region.river\"],\"equipmentCount\":7},\"stats\":{\"level\":\"3\",\"unspent\":\"7\",\"allocated\":{\"strength\":\"2\",\"skill\":\"1\",\"agility\":\"0\",\"perception\":\"0\",\"luck\":\"0\"},\"effectiveStats\":{\"strength\":\"2\",\"skill\":\"11\",\"agility\":\"10\",\"perception\":\"10\",\"luck\":\"10\"},\"freeResetAvailable\":true,\"paidResetCost\":\"50\",\"adResetAvailable\":false},\"shop\":{\"offerCount\":4,\"selectedOfferId\":\"offer.bait\",\"gold\":\"270\"},\"warehouse\":{\"pageIndex\":1,\"pageTotal\":3,\"pageItemCount\":3,\"hasNextCursor\":false,\"staleResetCount\":0,\"selectedFishId\":\"dev.epoch.prebuilt:fish:3\"},\"aquarium\":{\"ownedTankCount\":1,\"catalogCount\":4,\"selectedTypeId\":\"tank.basic\"},\"policies\":{\"livePolicies\":{\"retain\":[{\"id\":\"rule.retain.newRecord\",\"enabled\":true,\"predicate\":{\"type\":\"NEW_RECORD\"}}],\"sell\":[],\"overflow\":\"SMART_SELL\",\"replenish\":{\"enabled\":true,\"batch\":5,\"reserveGold\":\"50\",\"onInsufficient\":\"FREE\"}},\"draftPolicies\":{\"retain\":[],\"sell\":[],\"overflow\":\"STOP\",\"replenish\":{\"enabled\":false,\"batch\":1,\"reserveGold\":\"0\",\"onInsufficient\":\"STOP\"}}},\"collection\":{\"activeTab\":\"ENCYCLOPEDIA\",\"visibleEncyclopediaIds\":[\"species.carp\",\"species.perch\",\"species.abyss\"],\"visibleAchievementIds\":[\"achievement.complex\",\"achievement.catch1\",\"achievement.catch5\"],\"discoveryCount\":0},\"ads\":{\"optionCount\":5,\"availableKinds\":[],\"adStatus\":null},\"reports\":{\"persistenceStatus\":\"READY\",\"canRecoverStandard\":false,\"canConfirmCorruptMarker\":false,\"canStartNewGame\":false,\"canRequestDelete\":true,\"reportCount\":1}}}}"
+    },
+    {
+      "name": "fe002_web_dev_frozen_recover_delete_newgame",
+      "status": "PASS",
+      "detail": "{\"uncCode\":\"SAVE_UNCERTAIN\",\"recOutcome\":\"RECOVERED_VALID\",\"deletedRoute\":\"deleted\",\"restartedRunState\":\"RUNNING\"}"
+    },
+    {
+      "name": "fe002_web_zero_console_and_uncaught_errors",
+      "status": "PASS",
+      "detail": "{\"consoleErrors\":[],\"uncaughtExceptions\":[]}"
+    }
+  ],
+  "failures": []
+}

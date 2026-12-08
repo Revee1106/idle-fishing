@@ -1,0 +1,17 @@
+✔ D02-T01: an achievement-granted special rod is recorded on an otherwise ordinary sold capture (230.8427ms)
+✔ D02-T02: a random-event special rod records both the event and the acquired rod (18.7429ms)
+✔ D02-T03: a legal reward chain records multiple first special rods in stable order (12.9396ms)
+✔ D02-T04: ordinary rods and non-capture outcomes create no special-rod association (30.2004ms)
+✔ D02-T05: both association fields stay UNKNOWN on old archives and follow conservative retention (16.3385ms)
+✔ D02-T06: the acquisition survives settlement and ledger trimming in a long ordinary run (24.2364ms)
+✔ D02-T07: a config version switch preserves the rod association and catch facts (29.4519ms)
+✔ D02-T08: the public archive projection never exposes the rod association (13.6274ms)
+✔ D02-T09: real command replay and reopen keep exactly one rod association (406.9418ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1787.3517

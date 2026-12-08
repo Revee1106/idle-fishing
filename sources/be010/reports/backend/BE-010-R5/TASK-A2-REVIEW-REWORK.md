@@ -1,0 +1,445 @@
+# BE-010-R5-A2 — 项目负责人设计复审定点修订
+
+## 0. 正式裁决
+
+固定 A2 交付：
+
+`85acf5e5d5ac878c070ff813aeb77af6dd16c05c`
+
+项目负责人已完成实际 GitHub 源码及设计文档审核。
+
+正式裁决：
+
+`BE-010_R5_A_DESIGN_REVIEW_REWORK_REQUIRED`
+
+认可：
+
+- 原始 Gemini 探针复跑结果。
+- R5-AUDIT-01～04 纳入正式整改范围。
+- 方案 B 统一逻辑时间协调器的架构方向。
+- 后台区间结算责任机制。
+- 已开始广告任务连续完成 COMPLETED→REWARDED 的方向。
+- 持久化失败后遵循 BE-009 冻结恢复协议。
+
+本次仅授权定点设计修订与远端证据补齐。
+
+不重新开展完整 A1/A2，不重新比较三种总体方案，不进入 R5-B。
+
+## 1. 任务归档及固定范围
+
+工作区：
+
+`E:\idle-fishing-backend`
+
+分支：
+
+`dev/be-010`
+
+固定起点：
+
+`85acf5e5d5ac878c070ff813aeb77af6dd16c05c`
+
+原生产源码基线：
+
+`1f45ee0294db8131a9160644ef4409f6498b8119`
+
+首先将本任务原文归档至：
+
+`reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`
+
+单独提交并正常推送。
+
+原 TASK-A.md、TASK-A1-HOME.md、TASK-A2.md 保持不变。
+
+## 2. R5-A2-F01：补齐实际远端证据
+
+项目负责人已经比较实际远端 Git 文件树与证据摘要清单。
+
+确认缺失：
+
+- Gemini 原始证据清单 61 项中缺失 33 项。
+- 原探针复跑清单 8 项中缺失 4 项。
+- A2 新增红测清单 6 项中缺失 3 项。
+
+合计缺失 40 项，均为 .log 文件。
+
+对应目录：
+
+- evidence/gemini-r4-original/original-materials/
+- evidence/gemini-r4-original/reproduction/
+- evidence/design-probes-a2/
+
+重点包括：
+
+- probe-r4-independent.test.log
+- probe-r4-independent.repro.log
+- probe-r4-independent.repro-run2.log
+- probe-r4-independent.failed-first-attempt.log
+- environment.log
+- design-probes-a2.log
+- design-probes-a2.run2.log
+- baseline-check-a2.log
+- 原始 verify 系列日志。
+
+检查实际 Git ignore 规则。
+
+优先从现有本地真实原始文件补齐，不重新生成日志冒充原件。
+
+必要时使用精确目录级 .gitattributes、.gitignore 或对明确的证据文件执行 git add -f。
+
+不得改变全局 Git 配置。
+
+提交后实际核对：
+
+1. 原始文件 SHA-256。
+2. Git 提交对象实际字节。
+3. 新远端文件树是否存在全部清单路径。
+4. 从远端独立恢复后的逐文件摘要。
+
+最终必须分别达到：
+
+- Gemini 原始 61/61。
+- reproduction 8/8。
+- design-probes-a2 6/6。
+- A1 原始证据保持不变。
+
+注意原始材料可能包含 BOM、LF 或 CRLF，必须保持原始字节。
+
+若原文件确实缺失，如实报告，不得伪造。
+
+## 3. R5-A2-F02：修正时间偏差数学证明
+
+TIME_COORDINATE_PROOF.md 中 PF-4 推导遗漏初始逻辑时间与墙钟偏差。
+
+定义：
+
+`e0 = L0 - w0`
+
+则：
+
+`L(m) - w = e0 + (m-m0) - (w-w0)`
+
+根据现有 PF-1 只能推出：
+
+`L(m) >= w + e0 - tol`
+
+结合 `C <= H <= w + tol`，得到：
+
+`C - L(m) <= 2*tol - e0`
+
+不能无条件推出 `C-L(m)<=2*tol`。
+
+实际 R4 的 adBasis 允许 logical 与 wall 存在容差内偏移，因此 e0 不一定为 0。
+
+必须修订：
+
+- TIME_COORDINATE_PROOF.md。
+- PROPOSED_TIME_MODEL.md。
+- INVARIANT_VERIFICATION_MATRIX.md。
+- IMPLEMENTATION_ACCEPTANCE_PLAN.md。
+
+重点明确：
+
+1. 初始偏差的来源与允许条件。
+2. 基座投影后是否重新绑定 wall。
+3. 连续多次合法投影是否累计偏差。
+4. 每次 HIDE/SHOW 与跨世代恢复的偏差证明。
+5. AHEAD_GAP 合法性的实际条件。
+6. 不可信证据的降级条件。
+7. 安全整数边界。
+
+不得机械把 2*tol 改为 3*tol 或扩大 clockToleranceMs。
+
+2*tol 属于待证明的内部推导，不是必须保留的冻结产品参数。
+
+如果无法证明固定全局上界，可以采用可验证的实际证据关系与明确的状态转换，但必须符合 BE-009/BE-010 冻结规则。
+
+同时保持业务推进合法性与广告证据可信性之间的职责区别。
+
+不得仅因广告墙钟交叉验证失败，就额外阻断原 BE-009 允许的普通在线推进。
+
+## 4. R5-A2-F03：保持 UNPROVEN 状态的历史业务契约
+
+实际 R4 原测试：
+
+`tests/backend/be-010/r4-time-evidence.test.ts:358-381`
+
+要求：
+
+- 冷加载历史滞后游标。
+- BEGIN_AD 成功。
+- 请求进入 SHOWING。
+- 不可信接收证据最终使请求 FAILED。
+- failureCode=AD_TIME_UNVERIFIED。
+- completedAt 不存在。
+- 不产生配额消耗。
+
+A2 当前文档要求 UNPROVEN 状态下直接拒绝广告创建，这与原必验测试存在明确冲突。
+
+项目负责人裁决：
+
+保留冻结的公开业务行为和原测试断言。
+
+不得新增公共错误码，不得私自改变 BEGIN_AD 的公开语义，不得修改原 R4 测试绕过该问题。
+
+重新设计 UNPROVEN 状态下：
+
+- 广告创建。
+- 请求身份及活动窗口。
+- 接收证据登记。
+- 不可信回调终态。
+- 看门狗。
+- 后续合法证明事件恢复。
+- 下一条新广告可用性。
+
+必须保证不可信广告不发奖，同时维持原有合法业务路径。
+
+恢复后不得重解释此前已登记的不可信回调。
+
+如果发现确实无法满足现有冻结契约，报告 DESIGN_BLOCKED，提交具体冲突，不自行修改规则。
+
+## 5. R5-A2-F04：统一后台区间责任算法
+
+保留 A2 已批准原则：
+
+- 版本号不能独立否定后台区间责任。
+- 物理 offline、已提交报告覆盖、活跃 PENDING 是责任证据。
+- 不因 HIDE 入队就宣称区间已结算。
+- 不扩大离线额度。
+- 不重复发报告。
+
+但必须消除以下实施歧义。
+
+### 5.1 通知采样与实际处理采样
+
+hideTask(notification) 必须明确：
+
+- 通知时固定的 mono、wall、logical。
+- 出队时的新采样。
+- 两者各自用途。
+- 如何把普通 ONLINE 推进限制在应归属前台的时间。
+- 如何避免将真实 65s 后台驻留错误作为前台时间处理。
+
+不得仅调用一个语义不明确的 sampleClock() 就认为推进目标等于 HIDE 通知时刻。
+
+### 5.2 游标已超过通知时刻
+
+覆盖 C<a、C=a、C>a。
+
+对于 C>a：
+
+- 明确已提交区间的实际业务模式。
+- 明确是否已经合法覆盖。
+- 不得简单从 C 新建 offline 后宣称完整覆盖 [a,b]。
+- 不得回滚物理 cursor 或重写历史报告。
+- 如冻结规则无法解释既有超前推进，明确报告设计冲突。
+
+### 5.3 多事件交错
+
+准确区分：
+
+- HIDE1→SHOW1 的真实后台区间。
+- SHOW1→HIDE2 的前台或恢复区间。
+- HIDE2→SHOW2 的第二后台区间。
+
+不得将 SHOW1→HIDE2 无条件归类为第二后台区间。
+
+保留 BE-009 允许恢复中断后复用旧 offline 会话的冻结规则。
+
+明确何时合法复用，何时必须建立新会话。
+
+### 5.4 最终报告提交窗口
+
+明确：
+
+- 原报告真实 endedAt。
+- HIDE 采样时刻。
+- 报告提交完成时刻。
+- 新后台会话起点。
+- 新旧会话之间时间的业务归属。
+
+同时验证世界时间、离线收益、额度与报告语义。
+
+不能仅凭报告首尾无缝相接证明收益正确。
+
+## 6. R5-A2-F05：清除文档之间的实施冲突
+
+当前 A2 文档中仍保留若干 A1 旧规则。
+
+至少核对：
+
+### LIFECYCLE_TRANSITION_DESIGN.md
+
+- §3 L2 仍描述更新 SHOW 可以覆盖 HIDE 并跳过新会话。
+- 第 8、9 场景仍保留新 SHOW 到达即可直接恢复的模糊条件。
+- 第 10 场景仍描述 COMPLETED 后由下次 SHOW 发奖。
+
+必须明确由 A2 最新规则替代，删除实施歧义。
+
+### INVARIANT_VERIFICATION_MATRIX.md
+
+旧表与 A2 修订表存在冲突：
+
+- cursorMs>projectedLogical 时直接降级，或允许 AHEAD_GAP。
+- 版本过期作为 HIDE 跳过依据，或禁止。
+- PENDING 仅由队列任务存在证明，或由活跃结算责任证明。
+
+必须合并成一份一致的最终矩阵。
+
+### PROPOSED_TIME_MODEL.md
+
+- 部分恢复路径仍要求 projectedLogical>=cursorMs。
+- 后续 AHEAD_GAP 又允许 cursorMs 超前。
+
+统一判断顺序和合法条件。
+
+### IMPLEMENTATION_ACCEPTANCE_PLAN.md
+
+不得同时保留与最终方案冲突的验收条件。
+明确报告数量、区间覆盖及物理游标的断言应根据具体冻结场景确定。
+
+并非每个场景都必须无条件生成一份新报告。
+
+异步写盘后的物理 cursor 也不要求通过无限追加提交追平实时钟。
+
+## 7. R5-A2-F06：全部广告时间消费者一致性
+
+补充时间消费者统一矩阵。
+
+至少覆盖：
+
+- BEGIN_AD 采样。
+- createAdRequest。
+- createdAt。
+- expiresAt。
+- adCreatedMono。
+- registerAdResult。
+- mapReceipt。
+- advanceConfirmedTo。
+- 正常超时仲裁。
+- armAdWatchdog。
+- 看门狗兜底。
+- completedAt。
+- rewardAt。
+- quotaDay。
+- GOLD 领取资格判断。
+
+R4 当前正常超时仲裁使用：
+
+`state.cursorMs > request.expiresAt`
+
+如果 AHEAD_GAP 下广告 createdAt 使用 L(m)，而业务 cursor 可能超前，则必须证明超时仲裁不会提前终止合法广告。
+
+不得仅修复创建和接收时刻，遗漏其他时间消费者。
+
+明确：
+
+1. 普通推进的业务游标。
+2. 广告有效期判断坐标。
+3. 回调证据映射坐标。
+4. 不可信时间时的仲裁规则。
+5. 跨锚点世代、后台和恢复时的合法时间关系。
+6. 跨业务日及 GOLD 领取资格口径。
+7. SDK 延迟与异步提交耗时如何计入窗口。
+
+维持 D-02、D-03、D-09、D-11、D-15、D-17、D-18、D-19。
+
+不得修改冻结经济规则或公共契约。
+
+特别注意：
+
+广告事务的 COMPLETED 与 REWARDED 是两个独立物理提交，不应描述为一个物理原子事务。
+
+正确语义是同一 FIFO 业务任务内连续完成；持久化失败后由冻结恢复协议裁决。
+
+## 8. 最终设计权威与验收补充
+
+生成：
+
+`reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md`
+
+该文件为本次待审批的 R5-B 唯一内部设计入口，引用其他专项文档的有效章节。
+
+不得与原 BE-010 FINAL_DESIGN_SPEC.md 或 BE-009 冻结规则冲突。
+
+其中明确：
+
+- 最终时间协调器状态。
+- 时间投影与证据关系。
+- 合法基座来源。
+- AHEAD_GAP 的条件。
+- UNPROVEN 兼容规则。
+- 时间消费者统一矩阵。
+- 后台区间责任算法。
+- 广告事务交接。
+- 迁移门控。
+- 持久化失败出口。
+- INV-T01～T14。
+- R5-B 实施边界。
+- 新增验收场景。
+- 已作废的 A1/A2 历史规则。
+
+特别补充以下必验场景：
+
+- 非零初始偏差 e0。
+- 正负容差边界及重复投影。
+- 合法业务推进但广告时间证据不足。
+- AHEAD_GAP 下 expiresAt-1、expiresAt、expiresAt+1。
+- 原 R4 冷加载自定义端口测试保持不变。
+- HIDE 与 SHOW 在长任务后同时出队。
+- C<a、C=a、C>a。
+- 前后台多个交错区间。
+- 跨业务日与 GOLD 资格边界。
+
+本阶段只需要设计证明、必要的固定 R4 验证及验收方案。
+
+不要求在尚未实施的 R5-B 上伪造绿测。
+
+## 9. 交付
+
+新增：
+
+- TASK-A2-REVIEW-REWORK.md
+- A2_REVIEW_REWORK_REPORT.md
+- R5_B_DESIGN_BASELINE.md
+- REMOTE_EVIDENCE_VERIFICATION.md
+
+更新存在冲突的现有 R5 设计文档。
+
+补齐真实原始日志。
+
+保留原 A1/A2 提交与证据来源身份。
+
+逐条给出 R5-A2-F01～F06 的处置依据。
+
+不需要重复执行已经完成且证据有效的全部 A1/A2 测试。
+
+## 10. 权限与最终状态
+
+禁止：
+
+- 修改生产源码。
+- 修改原有测试断言。
+- 修改公共契约。
+- 修改正式配置。
+- 修改冻结设计原文。
+- 修改 BE-009 三槽协议。
+- 修改前端。
+- 自行实施 R5-B。
+- 合并 main。
+- 创建冻结 tag。
+- 启动 BE-011。
+
+正常提交并推送 dev/be-010。
+
+最终状态：
+
+- BE-010_R5_A_DESIGN_READY_FOR_REVIEW
+- BE-010_R5_A_DESIGN_BLOCKED
+- BE-010_R5_A_EVIDENCE_BLOCKED
+
+必须实际确认远端所有必需证据文件均存在并通过摘要核验。
+
+报告任务书 SHA、最终 SHA、实际远端 SHA、六项修订结果、远端证据完整性与剩余风险。
+
+完成后停止，等待项目负责人设计冻结裁决及 R5-B 正式授权。

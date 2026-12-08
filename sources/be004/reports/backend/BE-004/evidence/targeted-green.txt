@@ -1,0 +1,62 @@
+✔ M06-03 sustain overload is ROD_PHYSICAL and preserves all subsequent nodes (382.9046ms)
+✔ M06-04, M06-06 and M06-07 preserve the tie rule, earlier random failures, and the mandatory burst (276.3192ms)
+✔ load equality passes each physical check; lower rod and equal caps choose the correct operation failure (349.495ms)
+✔ capture keeps five draws and orders every kind when all nodes share zero work (169.3804ms)
+✔ D02/D06 reject unsafe work via RELEASE and preserve allowed clamping before initial quantization (316.2105ms)
+✔ D02 real RELEASE counts the curve of an eligible fish that is physically impossible at the heavy end (223.3657ms)
+✔ D06 quantization at adjacent binary64 work magnitudes and conserved BigInt components (181.6396ms)
+✔ fault-injected nonfinite load and mismatched locked fish are rejected (73.0433ms)
+✔ released exponent=2000 leads to zero strength difficulty for an actually sampled fish (235.427ms)
+✔ node fraction uses the zero and upper endpoints and a BigInt floor on quantized millionths (70.2684ms)
+✔ M04 current predicates read cast and environment; persistent facts read live state (634.5961ms)
+✔ ENV-T01/T02 M04 consumes real mutually exclusive and coexisting events, with temporary expiry (352.1647ms)
+✔ M04-04 stealth changes H, without changing physical caps or activity (431.5683ms)
+✔ M04 scopes separate regions and ignores dictionary insertion order (176.0959ms)
+✔ M04 → M03 reaches the DI-01 activity cap and separately preserves zero activity (318.965ms)
+✔ M04 applies scoped grade/color modifiers together with actual day and weather boundaries (110.6116ms)
+✔ M05 uses the production sampler for 52 frozen vectors and 12 independent Python goldens (78.5084ms)
+✔ production M05 sidecar rejects malformed and invalid golden results and surfaces nonlinear differences (4.2965ms)
+✔ CR_SMP_007/013 are diagnostic math inputs and rejected by real RELEASE span certification (292.0741ms)
+✔ M05-02 selected band and U produce 125 g for two different lucky casts (159.6242ms)
+✔ M05-03 / M05-04 cap specials proportionally and keep combat identical across colors (246.0015ms)
+✔ the RELEASE M01–M06 composition consumes wait, species, individual and capture in fixed order (591.8463ms)
+ℹ {"seed":89,"configHash":"c8136dda782f54779d818face11d7a60a59151953a5c2ac9dbbb2469cb0b5b8c","work":"1213333333","demand":"628820502","rate":"1000000","fish":{"id":"fixture.fish","speciesId":"species.carp","populationId":"population.pond.carp","weightG":169,"grade":"RECORD","colorId":"normal","biteAt":1700000000000,"environment":{"regionId":"region.pond","gameMs":0,"dayPhaseId":"phase.day","weatherId":"clear","activeEvents":[]}},"physiology":{"sustainN":40,"burstExtraN":30,"hookDifficulty":1,"errorDifficulty":1},"plan":{"baseWork":"5500000000","extraWork":"15281879195","totalWork":"20781879195","physicalPass":true,"successProbability":0.736,"nodes":[{"id":"strength","kind":"STRENGTH","work":"5900204104","failure":"STRENGTH"},{"id":"sustain","kind":"SUSTAIN","work":"10390939597","loadN":40},{"id":"burst","kind":"BURST","work":"16625503356","loadN":61},{"id":"complete","kind":"COMPLETE","work":"20781879195"}],"cursor":0},"prepare":"2333333333","trace":[{"stream":"wait","step":"demand","bits":"3fc14cb703c5a0a8","words":[4274693434,3537967658,903955578,3801795740]},{"stream":"species","step":"species","bits":"3fdb9014cece4e86","words":[4183435010,2961065740,3640557868,2204026691]},{"stream":"individual","step":"grade","bits":"3febca90e479c7d8","words":[3330277023,1627925356,2169110168,2541523903]},{"stream":"individual","step":"weight","bits":"3fcbe881076d0eac","words":[3019109012,1096135968,457001035,3316040735]},{"stream":"individual","step":"color","bits":"3fa0d6a24839fb00","words":[1158836339,3711923851,45844340,2543764368]},{"stream":"capture","step":"strength","bits":"3fa78641b1c00360","words":[2295756258,896190675,707152128,3095566778]},{"stream":"capture","step":"hook","bits":"3fec54d17479d94b","words":[3492781269,3854912088,1203231849,2378364584]},{"stream":"capture","step":"error","bits":"3feae117c4b5d42c","words":[4153584001,3615087229,523311257,3561824893]},{"stream":"capture","step":"strengthAt","bits":"3fcad9febb270618","words":[1824275197,3496702460,1533530265,3546014912]},{"stream":"capture","step":"hookAt","bits":"3fdc6129902d66f2","words":[211145792,1761879613,4018376101,3420195608]}],"finalRng":{"algorithm":"XOSHIRO128SS_V1","streams":{"wait":[4274693434,3537967658,903955578,3801795740],"species":[4183435010,2961065740,3640557868,2204026691],"individual":[1158836339,3711923851,45844340,2543764368],"capture":[211145792,1761879613,4018376101,3420195608]}}}
+✔ an empty RELEASE pool skips species, individual, and capture draws (191.9386ms)
+ℹ {"seed":89,"configHash":"8188b59e3e398e6cbaa1cc2c8fac84343bfa75c4da7bcbb963b4f9eba4ae416c","rate":"0","trace":[{"stream":"wait","step":"demand","bits":"3fc14cb703c5a0a8","words":[4274693434,3537967658,903955578,3801795740]}]}
+✔ M04-01 selects B at the cumulative boundary and leaves base-weighted activity unchanged (429.2679ms)
+✔ M04-02 explicit regional bait zero takes precedence; M04-03 zero grades yield an empty pool (344.4942ms)
+✔ released DAY profile that forbids normal is rejected by the runtime guard (116.501ms)
+✔ M05-01 first and last U53 coordinates flow through individual (75.8176ms)
+✔ M06-01/M06-02/M06-05 distinguish physical, operational and theoretical outcomes (153.4728ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4732.9478
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                     | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ packages                 |        |          |         |
+ℹ  game-core               |        |          |         |
+ℹ   src                    |        |          |         |
+ℹ    models                |        |          |         |
+ℹ     admission.ts         |  84.76 |    18.92 |  100.00 | 33-34 82-83 93-104
+ℹ     capture.ts           |  98.77 |    88.89 |  100.00 | 20-21
+ℹ     conditions.ts        |  60.16 |    55.38 |   73.68 | 60-63 65-68 73 75-76 78-79 81-82 84-85 89 91-92 94-95 97-101 103-104 118 120 122 124 126 130-138 140-143 145-149 157-172 177-204 231-232
+ℹ     distribution-math.ts |  80.49 |    75.00 |   77.78 | 8-9 31-34 39-40
+ℹ     distribution.ts      |  97.24 |    91.84 |   90.91 | 57-60
+ℹ     index.ts             | 100.00 |   100.00 |  100.00 |
+ℹ     individual.ts        |  94.94 |    78.26 |  100.00 | 13-14 54-55
+ℹ     invariants.ts        | 100.00 |    76.19 |  100.00 |
+ℹ     model-environment.ts |  93.33 |    87.23 |  100.00 | 12-13 18-19 87-88
+ℹ     stats.ts             | 100.00 |    75.00 |  100.00 |
+ℹ     time.ts              |  93.81 |    46.43 |  100.00 | 26-27 51-52 90-91
+ℹ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                |  86.26 |    72.66 |   91.82 |
+ℹ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
+ExitCode=0

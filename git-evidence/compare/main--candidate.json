@@ -1,0 +1,118 @@
+{
+  "repository_full_name": "Revee1106/idle-fishing",
+  "base": "6115f52e95866e577ac1424a8be8d8ab74c34253",
+  "head": "84229b896555ebf87605a480958f6836df374bbc",
+  "status": "ahead",
+  "ahead_by": 68,
+  "behind_by": 0,
+  "total_commits": 68,
+  "too_large": null,
+  "base_commit": {
+    "sha": "6115f52e95866e577ac1424a8be8d8ab74c34253",
+    "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/6115f52e95866e577ac1424a8be8d8ab74c34253",
+    "html_url": "https://github.com/Revee1106/idle-fishing/commit/6115f52e95866e577ac1424a8be8d8ab74c34253"
+  },
+  "merge_base_commit": {
+    "sha": "6115f52e95866e577ac1424a8be8d8ab74c34253",
+    "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/6115f52e95866e577ac1424a8be8d8ab74c34253",
+    "html_url": "https://github.com/Revee1106/idle-fishing/commit/6115f52e95866e577ac1424a8be8d8ab74c34253"
+  },
+  "files": [
+    {
+      "filename": "AGENTS.md",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 2,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "CONFLICTING_DECISIONS.md",
+      "status": "added",
+      "additions": 52,
+      "deletions": 0,
+      "changes": 52,
+      "previous_filename": null
+    },
+    {
+      "filename": "DECISION_EVIDENCE_INDEX.md",
+      "status": "added",
+      "additions": 180,
+      "deletions": 0,
+      "changes": 180,
+      "previous_filename": null
+    },
+    {
+      "filename": "DECISION_LEDGER.md",
+      "status": "added",
+      "additions": 318,
+      "deletions": 0,
+      "changes": 318,
+      "previous_filename": null
+    },
+    {
+      "filename": "DEVELOPMENT_PLAN.md",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 13,
+      "changes": 58,
+      "previous_filename": null
+    },
+    {
+      "filename": "DEVELOPMENT_STATUS.md",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 24,
+      "changes": 78,
+      "previous_filename": null
+    },
+    {
+      "filename": "MISSING_DECISIONS.md",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "changes": 61,
+      "previous_filename": null
+    },
+    {
+      "filename": "PROJECT_CONTEXT.md",
+      "status": "added",
+      "additions": 248,
+      "deletions": 0,
+      "changes": 248,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/project-governance/PM-001-A/RECOVERY_REPORT.md",
+      "status": "added",
+      "additions": 149,
+      "deletions": 0,
+      "changes": 149,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/project-governance/PM-001-A/evidence/HISTORICAL_REVIEW_RECOVERY_20261208.md",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0,
+      "changes": 28,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/project-governance/PM-001/CHANGE_REPORT.md",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "reports/project-governance/PM-001/PRE_REVIEW_CHECK.md",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0,
+      "changes": 24,
+      "previous_filename": null
+    }
+  ]
+}

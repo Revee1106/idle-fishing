@@ -1,0 +1,153 @@
+{
+  "schema": "fe003-review-obs05-lifecycle-v1",
+  "executedAtUtc": "2026-12-07T15:40:26.461Z",
+  "compiledRoot": "E:\\idle-fishing-review-output\\FE-003-FINAL-REVIEW-20261207-2215\\evidence\\compiled",
+  "assertions": {
+    "s1_destroy_while_waiting_for_lock_is_cancelled": true,
+    "s1_zero_writes_and_identical_disk": true,
+    "s1_zero_late_notifications": true,
+    "s2_destroy_before_first_mutation_cancels_with_zero_writes": true,
+    "s2_zero_late_notifications_and_destroyed_projection": true,
+    "s2_new_instance_takes_over_after_cancel": true,
+    "s3_destroy_after_first_mutation_completes_safely": true,
+    "s3_zero_late_notifications_and_clean_tx_state": true,
+    "s3_takeover_reads_ready_state": true,
+    "s4_uncertain_command_exposes_retry_handle": true,
+    "s4_post_destroy_every_entry_point_rejected_without_writes": true,
+    "s4_zero_notifications_after_destroy": true,
+    "s4_cross_instance_old_handle_rejected_without_backend_write": true,
+    "s4_no_pending_retry_on_new_instance": true,
+    "s4_uncertain_command_recovers_with_exactly_one_deduction": true,
+    "s4_later_normal_buy_applies_exactly_once_and_persists": true,
+    "s5_delete_and_new_game_create_new_generation": true,
+    "s5_old_handle_rejected_after_new_generation": true
+  },
+  "failed": [],
+  "raw": {
+    "scenarios": {
+      "s1": {
+        "initOk": true,
+        "frozenBefore": "FROZEN",
+        "outcome": "CANCELLED_DESTROYED",
+        "mutationStarted": false,
+        "writeCalls": 0,
+        "removeCalls": 0,
+        "diskUnchanged": true,
+        "notificationsAfterDestroy": 0,
+        "destroyed": true,
+        "stateDestroyed": true
+      },
+      "__notifySeen": {},
+      "s2": {
+        "initOk": true,
+        "outcome": "CANCELLED_DESTROYED",
+        "mutationStarted": false,
+        "destroyedAtRead": 6,
+        "writeCalls": 0,
+        "removeCalls": 0,
+        "diskUnchanged": true,
+        "notificationsAfterDestroy": 0,
+        "sawDestroyedState": false,
+        "controllerDestroyed": true,
+        "ownerPredicateTrue": true,
+        "takeover": {
+          "initOk": true,
+          "outcome": "RECOVERED_VALID",
+          "persistence": "READY",
+          "gold": "300"
+        }
+      },
+      "s3": {
+        "initOk": true,
+        "outcome": "COMPLETED_AFTER_DESTROY",
+        "mutationStarted": true,
+        "resultKind": "VALID",
+        "notificationsAfterDestroy": 0,
+        "writeCalls": 3,
+        "txStateCleared": true,
+        "slotFiles": [
+          "save_slot_0.json",
+          "save_slot_1.json"
+        ],
+        "controllerDestroyed": true,
+        "takeover": {
+          "initOk": true,
+          "persistence": "READY",
+          "gold": "300",
+          "identity": {
+            "generation": "1",
+            "epoch": "db9456e4-9506-4bbd-801d-253941cb080b"
+          }
+        }
+      },
+      "s4": {
+        "initAOk": true,
+        "identityA": {
+          "generation": "1",
+          "epoch": "710bd8f6-c4a6-47f9-8b4c-f038c4ee4d3f"
+        },
+        "uncertain": {
+          "ok": false,
+          "code": "SAVE_UNCERTAIN",
+          "detail": "candidate, history or transaction cleanup was not confirmed",
+          "persistence": "FROZEN",
+          "hasHandle": true
+        },
+        "handleA": {
+          "seq": "1",
+          "expectedRevision": "0",
+          "commandType": "BUY"
+        },
+        "postDestroy": {
+          "dispatchDetail": "SHELL_DESTROYED",
+          "recoverOutcome": "CANCELLED_DESTROYED",
+          "recoverMutationStarted": false,
+          "startNewGameOk": false,
+          "requestDeleteOk": false,
+          "retryOldHandle": "NOT_RUNNING:SHELL_DESTROYED",
+          "writeCalls": 0,
+          "removeCalls": 0,
+          "diskUnchanged": true,
+          "notificationsAfterDestroy": 0
+        },
+        "newInstance": {
+          "initOk": true,
+          "identity": {
+            "generation": "1",
+            "epoch": "710bd8f6-c4a6-47f9-8b4c-f038c4ee4d3f"
+          },
+          "recoveryOutcome": "RECOVERED_VALID",
+          "recoveredGold": "290",
+          "recoveredPersistence": "READY",
+          "crossInstanceRetry": "INVALID_ARGUMENT:UNTRUSTED_OR_UNKNOWN_RETRY_CONTEXT",
+          "crossInstanceWrites": 0,
+          "retryPending": "INVALID_ARGUMENT:NO_PENDING_RETRY_COMMAND",
+          "normalBuyOk": true,
+          "goldAfterBuy": "280",
+          "goldOnDiskAfterThirdInstance": "280",
+          "identityAfterThirdInstance": {
+            "generation": "1",
+            "epoch": "710bd8f6-c4a6-47f9-8b4c-f038c4ee4d3f"
+          }
+        },
+        "newGeneration": {
+          "handleB": {
+            "seq": "2",
+            "expectedRevision": "1"
+          },
+          "requestDeleteOk": true,
+          "tokenFound": true,
+          "confirmDeleteOk": true,
+          "startNewGameOk": true,
+          "identityAfterNewGame": {
+            "generation": "3",
+            "epoch": "2ad6ed14-f51d-4c51-a4f9-f550dbb7944a"
+          },
+          "retryAfterNewGeneration": "STALE_COMMAND:RETRY_CONTEXT_REVOKED",
+          "writesAfterNewGenerationRetry": 0
+        }
+      }
+    },
+    "tmpRoot": "C:\\Users\\catji\\AppData\\Local\\Temp\\fe003-review-obs05-mmPAiz"
+  }
+}

@@ -1,0 +1,36 @@
+﻿diff --git "a/E:\\idle-fishing-review-output\\BE-009-R5-REVIEW\\evidence\\original-independent-original-on-r2.test.mjs" "b/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-original-on-r2.test.mjs"
+index ceb635c..03c599e 100644
+--- "a/E:\\idle-fishing-review-output\\BE-009-R5-REVIEW\\evidence\\original-independent-original-on-r2.test.mjs"
++++ "b/E:\\idle-fishing-review-output\\BE-009-R6-OPUS-REVIEW\\evidence\\probes\\independent-original-on-r2.test.mjs"
+@@ -4,14 +4,14 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
+-import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/index.ts';
+-import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/save-format.ts';
+-import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-application/src/save-retention.ts';
+-import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-core/src/engine/index.ts';
+-import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r4/packages/game-config/src/index.ts';
+-import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-007/fixtures.ts';
+-import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-008/fixtures.ts';
+-import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-009/node-store.ts';
++import { createPersistentGameApplication, ThreeSlotSaveRepository, validateSaveState } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/index.ts';
++import { historyPath, generationPath, slots, transactionPath, makeEnvelope } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-format.ts';
++import { trimSaveHistory } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-application/src/save-retention.ts';
++import { createProductionFishingEngine } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-core/src/engine/index.ts';
++import { canonicalStringify } from 'file:///E:/idle-fishing-review-be009-r6-opus/packages/game-config/src/index.ts';
++import { focusedEventConfig, nextTerminal, runSettlement, terminalState, unwrap, versionsFor } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-007/fixtures.ts';
++import { commandConfig, expectCommand } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-008/fixtures.ts';
++import { openNodeStore } from 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/node-store.ts';
+ 
+ async function fixture(t, prefix) {
+   const dir = await mkdtemp(join(tmpdir(), prefix));
+@@ -376,7 +376,7 @@ test('R-A03 confirmed first candidate survives restart when the transaction mark
+ test('R-A08 separate process commits a report, exits before report read, and reopen sees it once', async t => {
+   const { dir } = await fixture(t, 'be009-review-process-report-');
+   const { spawnSync } = await import('node:child_process');
+-  const location = 'file:///E:/idle-fishing-review-be009-r4/tests/backend/be-009/offline-fixture.ts';
++  const location = 'file:///E:/idle-fishing-review-be009-r6-opus/tests/backend/be-009/offline-fixture.ts';
+   const source = `
+     import assert from 'node:assert/strict';
+     import { offlineApp, start, hour } from '${location}';

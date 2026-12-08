@@ -1,0 +1,179 @@
+﻿EVIDENCE_TYPE=NEW_DESIGN_PROBE
+CANDIDATE_SHA=1f45ee0294db8131a9160644ef4409f6498b8119
+TEMP_WORKSPACE=C:\Users\catji\AppData\Local\Temp\idle-fishing-be010-r5a1-probe
+COMMAND=node --test tests/backend/be-010/design-probes-a1.test.ts
+EXIT_CODE=1
+---RAW_OUTPUT---
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-CTRL-1","path":"control-0ms-io-delay","trueLogicalAtBegin":1700000002000,"trueMonoAtBegin":2000,"createdAt":1700000002000,"expiresAt":1700000062000,"lagMs":0,"completeAfterMs":100,"receiptMono":2100,"receiptWall":1700000002100,"finalPhysicalRevision":"10","finalCursorMs":1700000002100,"adRequestId":"a015b303-29dc-4b40-af1e-45d83b353ab2:ad:1","adStatus":"REWARDED","completedAt":1700000002100,"failureCode":null,"adUses":1,"reportsCount":1,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+✔ DP-CTRL-1 [NEW_DESIGN_PROBE] control: normal HIDE -> SHOW with 0ms IO delay -> new ad REWARDED (257.6627ms)
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-A1","path":"recoverSave-final-report-barrier-3000ms","barrierAdvanceMs":3000,"postRecoveryRunState":"RUNNING","trueLogicalAtBegin":1700000006000,"trueMonoAtBegin":6000,"createdAt":1700000003000,"expiresAt":1700000063000,"lagMs":3000,"completeAfterMs":58000,"receiptMono":64000,"receiptWall":1700000064000,"finalPhysicalRevision":"9","finalCursorMs":1700000003000,"adRequestId":"f258a20a-0af4-493d-a6cb-dddfa5a330c4:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0,"reportsCount":1,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+✖ DP-A1 [NEW_DESIGN_PROBE] QA-01: recoverSave final report commit advances 3000ms -> new ad createdAt lags 3000ms and expires prematurely (205.3838ms)
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-A2","path":"onShow-final-report-barrier-65000ms","barrierAdvanceMs":65000,"postShowRunState":"RUNNING","trueLogicalAtBegin":1700000067000,"trueMonoAtBegin":67000,"createdAt":1700000002000,"expiresAt":1700000062000,"lagMs":65000,"completeAfterMs":100,"receiptMono":67100,"receiptWall":1700000067100,"finalPhysicalRevision":"8","finalCursorMs":1700000002000,"adRequestId":"e696d650-ee08-4287-9505-486adcafdf69:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0,"reportsCount":1,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-A3","path":"custom-save-port-failed-HIDE-65000ms-SHOW","trueLogicalAtBegin":1700000065000,"trueMonoAtBegin":65000,"createdAt":1700000000000,"expiresAt":1700000060000,"lagMs":65000,"completeAfterMs":100,"receiptMono":65100,"receiptWall":1700000065100,"finalPhysicalRevision":"4","finalCursorMs":1700000000000,"adRequestId":"id.2:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0}
+✖ DP-A2 [NEW_DESIGN_PROBE] QA-01: normal onShow final report commit advances 65000ms -> new ad 100ms fails AD_EXPIRED (181.1144ms)
+✖ DP-A3 [NEW_DESIGN_PROBE] QA-01: custom save port HIDE fails -> 65000ms elapses -> SHOW -> new ad 100ms fails AD_EXPIRED (2.4128ms)
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-A4","path":"new-game-initial-commit-barrier-65000ms","barrierAdvanceMs":65000,"trueLogicalAtBegin":1700000065000,"trueMonoAtBegin":65000,"createdAt":1700000000000,"expiresAt":1700000060000,"lagMs":65000,"completeAfterMs":100,"receiptMono":65100,"receiptWall":1700000065100,"finalPhysicalRevision":"4","finalCursorMs":1700000000000,"adRequestId":"0452e923-a490-4109-9251-aa0880fe6de7:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0,"reportsCount":0,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+✖ DP-A4 [NEW_DESIGN_PROBE] QA-01: new game initial commit advances 65000ms -> new ad 100ms fails AD_EXPIRED (97.8992ms)
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-B1-direct","path":"direct-hide-during-final-report-commit","hide2DrainResult":{"ok":true},"midBackgroundRunState":"BACKGROUND","midBackgroundOfflineId":null,"midBackgroundCursorMs":1700000002000,"midBackgroundReportsCount":1,"trueLogicalAtBegin":1700000067500,"trueMonoAtBegin":67500,"createdAt":1700000002000,"expiresAt":1700000062000,"lagMs":65500,"completeAfterMs":100,"receiptMono":67600,"receiptWall":1700000067600,"finalPhysicalRevision":"8","finalCursorMs":1700000002000,"adRequestId":"5c6ce329-eada-413b-af1c-d6b1df4ca296:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0,"reportsCount":1,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+✖ DP-B1-direct [NEW_DESIGN_PROBE] QA-02: HIDE during final report commit -> 65000ms background -> SHOW -> new ad 100ms fails AD_EXPIRED (215.7365ms)
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-B1-provider","path":"provider-hide-during-final-report-commit","hide2DrainResult":{"ok":false,"error":{"code":"NOT_RUNNING","retryable":false,"detail":"run state is BACKGROUND"}},"midBackgroundRunState":"BACKGROUND","midBackgroundOfflineId":null,"midBackgroundCursorMs":1700000002000,"midBackgroundReportsCount":1,"trueLogicalAtBegin":1700000067500,"trueMonoAtBegin":67500,"createdAt":1700000002000,"expiresAt":1700000062000,"lagMs":65500,"completeAfterMs":100,"receiptMono":67600,"receiptWall":1700000067600,"finalPhysicalRevision":"8","finalCursorMs":1700000002000,"adRequestId":"6b13cf86-ec07-42b2-af9b-9b662ca8a092:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0,"reportsCount":1,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+✖ DP-B1-provider [NEW_DESIGN_PROBE] QA-02: HIDE during final report commit -> 65000ms background -> SHOW -> new ad 100ms fails AD_EXPIRED (186.5044ms)
+{"evidenceType":"NEW_DESIGN_PROBE","candidateSha":"1f45ee0294db8131a9160644ef4409f6498b8119","probeId":"DP-B2","path":"direct-hide-during-migrating-tail","hide2Ok":false,"hide2Error":{"code":"NO_CHANGE","retryable":false,"detail":"run state is BACKGROUND"},"midBackgroundRunState":"BACKGROUND","midBackgroundOfflineId":null,"midBackgroundCursorMs":1700000002000,"midBackgroundReportsCount":1,"migratedConfigVersion":"cfg.r5a1.next","trueLogicalAtBegin":1700000067500,"trueMonoAtBegin":67500,"createdAt":1700000002000,"expiresAt":1700000062000,"lagMs":65500,"completeAfterMs":100,"receiptMono":67600,"receiptWall":1700000067600,"finalPhysicalRevision":"9","finalCursorMs":1700000002000,"adRequestId":"0b638f38-841e-4a1c-9d17-174cab0d05ec:ad:1","adStatus":"FAILED","completedAt":null,"failureCode":"AD_EXPIRED","adUses":0,"reportsCount":1,"offlinePresentAfterEnd":false,"startFishingAfterOk":true}
+✖ DP-B2 [NEW_DESIGN_PROBE] QA-02 extra: HIDE during MIGRATING tail of restoreForeground -> 65000ms background -> SHOW -> new ad 100ms (183.7272ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1831.9918
+
+✖ failing tests:
+
+test at tests\backend\be-010\design-probes-a1.test.ts:168:1
+✖ DP-A1 [NEW_DESIGN_PROBE] QA-01: recoverSave final report commit advances 3000ms -> new ad createdAt lags 3000ms and expires prematurely (205.3838ms)
+  AssertionError [ERR_ASSERTION]: DP-A1: new ad createdAt (1700000003000) lagged behind true logical time (1700000006000) by 3000ms
+  + actual - expected
+  
+  + 1700000003000
+  - 1700000006000
+             ^
+  
+      at runNewAdAndAssert (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:150:10)
+      at async TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:187:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000003000,
+    expected: 1700000006000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\design-probes-a1.test.ts:194:1
+✖ DP-A2 [NEW_DESIGN_PROBE] QA-01: normal onShow final report commit advances 65000ms -> new ad 100ms fails AD_EXPIRED (181.1144ms)
+  AssertionError [ERR_ASSERTION]: DP-A2: new ad createdAt (1700000002000) lagged behind true logical time (1700000067000) by 65000ms
+  + actual - expected
+  
+  + 1700000002000
+  - 1700000067000
+            ^
+  
+      at runNewAdAndAssert (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:150:10)
+      at async TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:206:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000002000,
+    expected: 1700000067000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\design-probes-a1.test.ts:213:1
+✖ DP-A3 [NEW_DESIGN_PROBE] QA-01: custom save port HIDE fails -> 65000ms elapses -> SHOW -> new ad 100ms fails AD_EXPIRED (2.4128ms)
+  AssertionError [ERR_ASSERTION]: DP-A3: new ad createdAt (1700000000000) lagged behind true logical time (1700000065000) by 65000ms
+  + actual - expected
+  
+  + 1700000000000
+  - 1700000065000
+            ^
+  
+      at TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:274:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000000,
+    expected: 1700000065000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\design-probes-a1.test.ts:280:1
+✖ DP-A4 [NEW_DESIGN_PROBE] QA-01: new game initial commit advances 65000ms -> new ad 100ms fails AD_EXPIRED (97.8992ms)
+  AssertionError [ERR_ASSERTION]: DP-A4: new ad createdAt (1700000000000) lagged behind true logical time (1700000065000) by 65000ms
+  + actual - expected
+  
+  + 1700000000000
+  - 1700000065000
+            ^
+  
+      at runNewAdAndAssert (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:150:10)
+      at async TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:290:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000000000,
+    expected: 1700000065000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\design-probes-a1.test.ts:297:3
+✖ DP-B1-direct [NEW_DESIGN_PROBE] QA-02: HIDE during final report commit -> 65000ms background -> SHOW -> new ad 100ms fails AD_EXPIRED (215.7365ms)
+  AssertionError [ERR_ASSERTION]: DP-B1-direct: new ad createdAt (1700000002000) lagged behind true logical time (1700000067500) by 65500ms
+  + actual - expected
+  
+  + 1700000002000
+  - 1700000067500
+            ^
+  
+      at runNewAdAndAssert (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:150:10)
+      at async TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:324:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000002000,
+    expected: 1700000067500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\design-probes-a1.test.ts:297:3
+✖ DP-B1-provider [NEW_DESIGN_PROBE] QA-02: HIDE during final report commit -> 65000ms background -> SHOW -> new ad 100ms fails AD_EXPIRED (186.5044ms)
+  AssertionError [ERR_ASSERTION]: DP-B1-provider: new ad createdAt (1700000002000) lagged behind true logical time (1700000067500) by 65500ms
+  + actual - expected
+  
+  + 1700000002000
+  - 1700000067500
+            ^
+  
+      at runNewAdAndAssert (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:150:10)
+      at async TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:324:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000002000,
+    expected: 1700000067500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\backend\be-010\design-probes-a1.test.ts:335:1
+✖ DP-B2 [NEW_DESIGN_PROBE] QA-02 extra: HIDE during MIGRATING tail of restoreForeground -> 65000ms background -> SHOW -> new ad 100ms (183.7272ms)
+  AssertionError [ERR_ASSERTION]: DP-B2: new ad createdAt (1700000002000) lagged behind true logical time (1700000067500) by 65500ms
+  + actual - expected
+  
+  + 1700000002000
+  - 1700000067500
+            ^
+  
+      at runNewAdAndAssert (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:150:10)
+      at async TestContext.<anonymous> (file:///C:/Users/catji/AppData/Local/Temp/idle-fishing-be010-r5a1-probe/tests/backend/be-010/design-probes-a1.test.ts:359:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1700000002000,
+    expected: 1700000067500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
