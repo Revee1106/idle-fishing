@@ -1,9 +1,9 @@
-# BE-010-R5-A1 · R5-B 实施验收方案（PROVISIONAL）
+# BE-010-R5-A2 · R5-B 实施验收方案（设计收口）
 
-- **阶段状态**：`BE-010_R5_A1_PROVISIONAL_DESIGN_READY`（初步设计，**非 FROZEN / 非 FINAL**）
-- **整体 R5-A 门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED`（`BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`）
+- **阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（验收方案已收口，**尚未授权 R5-B 实施**）
+- **整体 R5-A 门禁**：原 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE` 已关闭
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
-- **执行边界**：本阶段仅制定方案，**尚未授权 R5-B 生产代码实施**。
+- **A2 增量**：原 Gemini 探针、A1 八项设计验证、`R5-AUDIT-01..04`、DESIGN-01..05 新增边界（见 §4）
 
 ---
 
@@ -27,7 +27,7 @@
 1. 真实 `createdAt`（精确等于发起瞬间逻辑时间基座 `trueLogicalAtBegin`）
 2. 精确 `expiresAt`（`=== createdAt + cfg.ads.requestTimeoutMs`）
 3. 精确 `completedAt`（成功发奖场景严格等于接收逻辑映射值；失败场景为 `undefined`）
-4. 业务逻辑时间坐标与广告证据坐标关系（统一协调器模式下两者误差 `=== 0ms`）
+4. 业务逻辑时间坐标与广告证据坐标关系（常规路径 `createdAt = L(m_b) = cursorMs`，误差 `0ms`；AHEAD_GAP 时允许 `0 < cursorMs - L(m_b) ≤ 2·tol`，且必须由 `INV-T04` 证据解释，禁止通过修改 `createdAt` 归零）
 5. 物理最新槽位 `cursorMs`（推进追平至当前逻辑时刻，且满足 `cursorMs <= clock.highWaterMs`）
 6. 广告物理终态（`REWARDED` / `FAILED` + 精确 `failureCode` / `CANCELLED`）
 7. 奖励及配额次数（`usedByDay[quotaDay][quotaGroup]`、加速 `speedUntil` / 扩展 `nextOfflineExtensionMs` / 预留释放等仅生效 1 次）
@@ -74,3 +74,49 @@
 | **历史 R-A10** | `APPROVED_LEGACY_DIFF` | 按 D02 正式裁决保留原失败，禁止修改旧断言凑 19/19。 |
 | **BE-009 / FE-002** | `FROZEN` | 零改动、零协议漂移、零前端工作区写入。 |
 | **平台及真机门禁** | `NOT_RUN` | 真实微信广告 SDK、真实微信时间采样、微信真机文件系统、Android/iOS 真机、24h 性能、平台数据彻底清除、发行专项、`ISS-005`、微信可靠存储锁、`IF-012` 继续保持 `NOT_RUN` / 原状态，不得因 Node 模拟通过而宣称真机通过。 |
+
+---
+
+## 5. R5-A2 新增验收矩阵
+
+### 5.1 证据门禁（必须全部绿测）
+
+| 门禁 | 内容 | 来源 |
+|---|---|---|
+| `GATE-ORIGINAL` | 原 Gemini `probe-r4-independent.test.mjs` 全部 11 用例在 R5-B 候选上转为绿测（`IND-A1..A4`、`IND-B1` 双入口、`B2/C1/C2/D1/QA03` 保持绿） | `evidence/gemini-r4-original/reproduction/probe-r4-independent.path-adapted.test.mjs` |
+| `GATE-A1` | A1 `design-probes-a1` 8 项：`DP-CTRL-1` 保持 PASS，`DP-A1..A4`、`DP-B1`、`DP-B2` 全部转绿 | `evidence/design-probes-a1/` |
+| `GATE-A2` | A2 审计 3 项：`DP-A2-AUDIT02/03/04` 全部转绿 | `evidence/design-probes-a2/` |
+| `GATE-REG140` | 原 140 项 BE-010 回归零修改、全绿 | `npm run verify:be010` |
+
+### 5.2 新增边界用例
+
+| 用例 ID | 场景 | 必验断言 |
+|---|---|---|
+| `ACC-INTERVAL-01..04` | `HIDE` 与 `SHOW` 同时排在前序长任务之后，两通知间隔 `0ms / 1ms / 3000ms / 65000ms`（direct + provider） | 0ms：无新报告且无时间空洞（`b<=a && C>=a`）；1ms/3s/65s：物理出现 `offline` 会话或报告覆盖；`report.startedAt/endedAt` 精确；`reports` 数量与真实区间一一对应；新广告 `createdAt` 等于 `SHOW` 后逻辑时刻 |
+| `ACC-INTERVAL-05..07` | `HIDE→SHOW→HIDE`；重复 `HIDE`；`SHOW` 在 `advanceOffline` 中被打断 | 第一段/第二段各自责任；无重复额度；无重复报告；第二段 `startedAt >= 第一段 endedAt` |
+| `ACC-INTERVAL-08..10` | 报告提交中短区间（0/1ms）与长区间（65s）；报告已提交后新 `HIDE`；`offline` 已存在时新 `HIDE` | 报告 #1 不回滚；报告 #2（若有）覆盖新区间；复用会话不产生新额度/新报告 |
+| `ACC-MIGRATE-01` | 正式冷启动升级 + 最终报告提交中 `HIDE` + 旧配置活体 `SHOWING`（`DP-A2-AUDIT02` 绿测化） | 不冻结；旧配置保持；活体广告 `SHOWING`；新后台区间由 `hideTask` 建档；下次 `SHOW` 先广告收尾再迁移 |
+| `ACC-MIGRATE-02` | `r2-version` 5/5（ORDER/SHOWING/REWARDED/MISSING/SAME-PROCESS） | 原顺序与冻结守卫不变；`MIGRATION_FAILED` 仅在真正非法前态发生 |
+| `ACC-MIGRATE-03` | `MIGRATING` 提交中 `HIDE`（`DP-B2` 绿测化） | `hideTask` 不再 `NO_CHANGE`；新会话承接；`runStateValue` 不被抢设 |
+| `ACC-AUDIT-04` | 孤立后台 + 后台登记回调 + 65s 后 `SHOW`（`DP-A2-AUDIT04` 绿测化） | 新广告 `createdAt` 等于 `SHOW` 后 `L`；`cursor` 与 `wall` 同刻；`completedAt` 精确；旧回调映射不变 |
+| `ACC-CUSTOM-04` | 自定义端口同进程 `recoverSave` + 65s（`DP-A2-AUDIT03` 绿测化） | 不重置同身份基座；`lagMs === 0`；新广告 `REWARDED`；`completedAt = createdAt + 100ms` |
+| `ACC-ADV-01..03` | AHEAD_GAP：构造 `WORLD_ONLY` 墙钟漂移/已登记回调使 `C > L`；分别在 `δ=0`、`0<δ≤2tol`、`δ>2tol` | `δ=0` 常规恒等；`0<δ≤2tol` 广告仍 `REWARDED`，`createdAt=L`，`createdAt<=C`，`δ` 可解释；`δ>2tol` 降级 `AD_TIME_UNVERIFIED`（不夹取） |
+| `ACC-UNPROVEN-01..04` | mono 重置后广告拒绝；墙钟恢复但无证明事件不升级；HIDE→SHOW 重建后新广告成功；自定义端口/新世代 | 旧回调固定不可信；新广告仅在证明事件后 `REWARDED`；不永久拒绝 |
+| `ACC-UNCERTAIN-01..03` | `COMPLETED` 写失败/`SAVE_UNCERTAIN`/恢复中重放 | `applyAdReward` 前态确定；奖励仅 1 次；`completedAt` 不变；配额/流水仅 1 条 |
+| `ACC-AD-07..08` | `HIDE` 在 `COMPLETED` 写入中、`REWARDED` 写入中 | 事务连续完成；`hideTask` 在其后建档；终态不可撤销；无可见性导致的中断 |
+| `ACC-TIME-08` | `createdAt/expiresAt/completedAt` 精确性 | `expiresAt = createdAt + cfg.ads.requestTimeoutMs`；`completedAt = L(m_r)`；无夹取、无重开 |
+
+### 5.3 每个新增场景的强制断言集
+
+除 §2.1 的 14 项外，A2 新增场景必须同时核验：
+
+1. 广告逻辑坐标 `L` 与业务 `cursor` 的关系（含 `δ` 上界）；
+2. 物理最新槽 `cursorMs`、`clock.highWaterMs`、`clock.lastWallMs`；
+3. `offline.startedAt/deadline/settledUntil` 与报告 `startedAt/endedAt` 的覆盖关系；
+4. 离线额度、`lostMs`、报告 `adEligibleGold/adRewardGold`；
+5. `sessionId` 与 `offline` 序号身份（无重复分配）；
+6. `COMPLETED` 前态的 `reward`、`quotaDay/quotaGroup`、`configVersion` 与迁移后一致性；
+7. `applyAdReward` 前后 `ledger` 仅 1 条 `AD`；
+8. 迁移前后旧配置权益锁定、新配置命令可用；
+9. 下一条广告与普通命令连续性；
+10. 不存在未解释的报告重叠/空洞。

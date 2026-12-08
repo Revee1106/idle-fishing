@@ -1,8 +1,9 @@
-# BE-010-R5-A1 · 完整时间模型梳理与全量锚点重建审查（PROVISIONAL）
+# BE-010-R5-A2 · 完整时间模型梳理与全量锚点重建审查（设计收口）
 
-- **阶段状态**：`BE-010_R5_A1_PROVISIONAL_DESIGN_READY`（初步设计，**非 FROZEN / 非 FINAL**）
-- **整体 R5-A 门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED`（`BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`）
+- **阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（设计收口完成，**非 FROZEN / 非 FINAL**）
+- **整体 R5-A 门禁**：原 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE` 已关闭
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
+- **A2 增量**：见文末 §4，修正 `target` 与广告映射的关系，并补充原始探针/审计红测对 20 项时间量的结论
 
 ---
 
@@ -199,3 +200,37 @@
   - 时钟异常期间**绝对不能**建立或重建可信时间基座；Watchdog 不得在 `clockFrozen` 时写失败终态；已登记的 `AD_TIME_UNVERIFIED` 判定在墙钟恢复后**不得**被改写（INV-T08）。
   - 当墙钟恢复合法后，若之前发生过有效 `HIDE` 或冻结恢复，重新经历 `restoreForeground(true)`（由 `this.clockFrozen` 触发），补齐合成/既有离线区间并重新建立统一的 `PROVEN_FOREGROUND` 基座；若只是短暂运行期 `sampleClock()` 拒收（未曾切换后台或冻结），原 `PROVEN_FOREGROUND` 基座仍保持真实有效。
   - 边界划分：`CLOCK_ERROR` 门槛、`clockToleranceMs` 容差与冻结重入属于 **BE-009 19 §2**；不可信证据不可变性与恢复后统一基座建立属于 **BE-010 R5**。
+
+---
+
+## 4. A2 修正与证据补充
+
+### 4.1 `target` 与广告映射的关系（修正 A1 表述）
+
+| 量 | A2 定义 | 条件 |
+|---|---|---|
+| 业务推进 `target` | `max(L(m), state.cursorMs)` | 始终 |
+| 广告映射 `mappedLogical` | `L(m)` | PF 可采纳且 `m ≥ active.mono` |
+| `createdAt` | `L(m_b)` | 广告仅可在 PF 创建；`L(m_b) ≤ cursorMs` 由 `save-validation.ts:159` 保证 |
+| `completedAt` | `L(m_r)` | 映射在 `[createdAt, expiresAt]` 内 |
+
+- **恒等条件**：`cursorMs ≤ L(m)` 时 `target = mappedLogical = createdAt = cursorMs`（R4 常规路径）。
+- **AHEAD_GAP**：`cursorMs > L(m)` 时业务保留 `target=cursorMs`，广告仍取 `L`；`δ=cursorMs-L(m) ≤ 2·tol`（`PF-4`）。详见 `TIME_COORDINATE_PROOF.md`。
+- 因此 A1 §3.2 的"逐毫秒恒等"应理解为**条件恒等**；无条件恒等既不成立，也不应通过把 `createdAt` 拉到 `cursorMs` 来制造。
+
+### 4.2 对 20 项时间量的补充结论
+
+1. `cursorMs`（第 3 项）：允许在 IO 期间滞后；A2 明确允许在已证明的 `WORLD_ONLY`/回调映射后**短暂超前** `L`，但受 `highWaterMs` 约束（`δ ≤ 2·tol`）。
+2. `clock.highWaterMs`（第 4 项）：不只是上限校验，还是 `AHEAD_GAP` 的证明来源（`C ≤ H ≤ w+tol`）。
+3. `anchorLogicalMs/anchorMonoMs`（第 6/7 项）：由统一协调器取代；**禁止**在异步提交后用滞后 `C` 与新 `mono` 重建（`resetWorldAnchor` 缺陷）。
+4. `resetWorldAnchor`（第 8 项）：A2 结论为**删除该机制**，由 `resume/project` 与正式 `adBasis` 取代；同身份收养不得重置（`DP-A2-AUDIT03`）。
+5. `AdTimeEvidence.active/anchors`（第 10/13 项）：原报告确认自身状态机 PASS；A2 只调整 `GameApplication` 集成点与 `!offline` 分支。
+6. `advanceConfirmedTo`（第 2/4 路径）：后台/无前台时直接返回（`application.ts:1022`），后台回调不改业务游标；前台推进后 `C ≤ L(now)`。
+7. `completedAt`（第 17 项）：固定映射，不夹取、不在迁移/发奖时重算（`save-validation.ts:693` 已物理锁死）。
+8. `rewardAt`（第 18 项）：`rewardAt = before.cursorMs`（`FINAL_DESIGN_SPEC.md` §6）；发奖前先 `advanceConfirmedTo(mapping.logical)`，故 `cursorMs >= completedAt`；`applyAdReward` 只消费 `COMPLETED` 前态与锁定 `reward`，不在处理时刻重算。
+
+### 4.3 证据
+
+- 原始探针复跑：`evidence/gemini-r4-original/reproduction/`（`IND-A1..A4`、`IND-B1` 双入口失败；`B2/C1/C2/D1/QA03` 通过）。
+- A2 审计红测：`evidence/design-probes-a2/`（`AUDIT-02/03/04` 均 RED）。
+- A1 设计红测：`evidence/design-probes-a1/`（`DP-A1..A4`、`DP-B1`、`DP-B2` RED；`DP-CTRL-1` PASS）。

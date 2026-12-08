@@ -1,9 +1,9 @@
-# BE-010-R5-A1 · 根因分析报告（PROVISIONAL）
+# BE-010-R5-A2 · 根因分析报告（设计收口）
 
-- **阶段状态**：`BE-010_R5_A1_PROVISIONAL_DESIGN_READY`（初步设计，**非 FROZEN / 非 FINAL**）
-- **整体 R5-A 门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED`（`§2` 独立复审原始材料读取与 `§4` 原始探针复跑登记为 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`）
+- **阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（设计收口完成，**非 FROZEN / 非 FINAL**）
+- **整体 R5-A 门禁**：原 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE` 已关闭（原 `61/61` 证据摘要 + 原探针复跑一致）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（实际源码提交 `5d380120cdb4b39801c2265f0858feb801f1a508`）
-- **证据口径**：本报告的源码定位直接来自固定 R4 源码；实测复现数据全部来自本阶段在独立临时工作区运行的 `NEW_DESIGN_PROBE`（[design-probes-a1.test.ts](evidence/design-probes-a1/design-probes-a1.test.ts)、[design-probes-a1.log](evidence/design-probes-a1/design-probes-a1.log)），**未冒充 Gemini 原始独立探针（`GEMINI_ORIGINAL_PROBE`）**。凡依赖缺失 Gemini R4 原始报告才能最终闭合的结论，均标为 **PROVISIONAL**。
+- **证据口径**：源码定位来自固定 R4 源码；实测数据来自 `GEMINI_ORIGINAL_PROBE` 复跑（`evidence/gemini-r4-original/reproduction/`）、A1 `NEW_DESIGN_PROBE`（`evidence/design-probes-a1/`）与 A2 审计红测（`evidence/design-probes-a2/`），三者来源身份独立。
 
 ---
 
@@ -33,7 +33,7 @@
 | **IND-A3 / DP-A3**<br>自定义端口 HIDE 失败后经过 65,000ms 再 SHOW | `application.ts:1372-1376`<br>（及同路径 `1390-1395`） | `formalSave === null` 时：`onHide()` 在同步阶段已调用 `adTime.hide()`（L1285），关闭 `active` 并把旧 `active` 保留在 `adTime.suspended`（`ad-time.ts:122`）。随后 `hideTask()` 因 `CLOCK_ERROR`（或存储错误）失败，未创建 `state.offline`，`runStateValue` 仍为 `'RUNNING'`（或未清理的 `'BACKGROUND'`）。经过 65,000ms 后调用 `onShow()`，`showTask()` 进入 L1372–1376（或 L1390–1395）：L1374（L1392）调用 `this.resetWorldAnchor()`，将滞后的 `state.cursorMs`（`1700000000000`）绑到 `mono = 65000`；紧接着 L1375（L1393）调用 `this.resumeAdTime(notification)`，`AdTimeEvidence.resume()` 使用 `this.suspended` 向前投影 65,000ms 至 `1700000065000`。 | **RED (`DP-A3`)**：`trueLogicalAtBegin = 1700000065000`，`createdAt = 1700000000000`（`lagMs = 65000`），`expiresAt = 1700000060000`。100ms 后完成（`receiptWall = 1700000065100`）→ `FAILED (AD_EXPIRED)`。 |
 | **IND-A4 / DP-A4**<br>新开局首次提交推进 65,000ms | `application.ts:575-631` | `createGameRecord` 在 `beginEpoch` 之前采样 `initialMono`（L576）和 `at = wallNowMs()`（L577），并将 `cursorMs = at`、`clock.highWaterMs = at` 写入 `initial`。随后经历 `await beginEpoch()`（L581）和 `await save.commit(initial, null)`（L601，耗时 65,000ms）。提交返回后，L630 调用 `this.resetWorldAnchor()`（以**提交后**的 `mono = 65000` 绑定**提交前**的 `initial.cursorMs = 1700000000000`）；而 L631 调用 `this.resumeAdTime(notification, { logical: at, mono: initialMono, wall: at })`，从 `initialMono = 0` 投影 65,000ms 到 `1700000065000`。 | **RED (`DP-A4`)**：`trueLogicalAtBegin = 1700000065000`，`createdAt = 1700000000000`（`lagMs = 65000`），`expiresAt = 1700000060000`。100ms 后完成（`receiptWall = 1700000065100`）→ `FAILED (AD_EXPIRED)`。 |
 
-### 源码审计补充发现的同类隐患（PROVISIONAL）
+### 源码审计补充发现的同类隐患（A2 已实测确认）
 
 - **`R5-AUDIT-03`（`application.ts:557`）**：`adoptLoaded()` 在同进程同身份恢复路径下（`this.identityValue?.epoch === nextIdentity.epoch && generation === ...`）仅保留 `adTime` 内存证据，但 L557 仍无条件执行 `this.resetWorldAnchor()`。虽然在 `formalSave` 下后续会调用 `restoreForeground(true)`，但在自定义 `SaveRepository`（`formalSave === null`）经 `recoverSave` 恢复时，L1613 `if (this.formalSave)` 不执行，于是 `adoptLoaded()` 的 `resetWorldAnchor()` 会直接破坏自定义端口同进程恢复后的业务单调增量。
 - **`R5-AUDIT-04`（`application.ts:1451-1453`）**：`restoreForeground` 的 `!this.state!.offline` 分支在 L1427 采样了 `mono`/`wall`，之后经历 `await concludeAdsOnRecovery()`（L1446）与 `await upgradeSaveConfiguration()`（L1448），再于 L1451 调用 `this.resetWorldAnchor(mono)`，把**当前（可能已由 `concludeAdsOnRecovery -> adResultTask -> advanceConfirmedTo` 推进过的）`state.cursorMs`** 绑定到了**两段 `await` 之前采样的旧 `mono`**！同时 L1452 的 `state.cursorMs === wall` 判断引用的是函数入口局部变量 `const state = this.state`（旧引用）而非 `this.state!`。
@@ -69,8 +69,38 @@
 
 ---
 
-## 5. R5 收口方向（PROVISIONAL）
+## 5. R5 收口方向（设计收口）
 
 禁止局部补丁（如单独修改 4 处 `resetWorldAnchor()` 参数），必须同时完成两项架构收口：
 1. **统一逻辑时间坐标（见 [PROPOSED_TIME_MODEL.md](PROPOSED_TIME_MODEL.md)）**：消除 `anchorLogicalMs/anchorMonoMs` 与 `AdTimeEvidence.active` 的双轨制，建立单一可信时间基座（区分 `PROVEN_FOREGROUND`、`BACKGROUND_AWAY`、`UNPROVEN_CURSOR_ONLY`），使 `sampleClock()` 与 `mapReceipt()` 共享完全一致的 `(logical, mono)` 原点。
 2. **显式生命周期状态机与结算责任（见 [LIFECYCLE_TRANSITION_DESIGN.md](LIFECYCLE_TRANSITION_DESIGN.md)）**：消除 `onHide()` 通知期 `NOOP` 短路及 `restoreForeground()` 尾部的无条件 `BACKGROUND` 抢占，使每个合法后台区间都通过 FIFO 队列实际执行时重检得到明确的 `offline` 会话结算责任。
+
+---
+
+## 6. R5-A2 证据复核与审计项实测（PROVISIONAL 解除）
+
+### 6.1 原始 Gemini R4 探针复跑
+
+- 独立工作树 `E:/idle-fishing-r5a2-r4`（固定 `1f45ee0`），仅做 6 处导入路径适配（`path-adaptation.diff`），业务断言不变。
+- `11 tests / 5 pass / 6 fail`，失败集合与关键数字与原始 `probe-r4-independent.test.log` **逐项一致**：
+  - `IND-A1`：`1700000021500` vs `1700000024500`（3000ms）；
+  - `IND-A2`：`createdAt=1700000002000`、`expiresAt=1700000062000`、`now=1700000067100` → `AD_EXPIRED`；
+  - `IND-A3`：`createdAt=1700000000000`、`now=1700000065100` → `AD_EXPIRED`；
+  - `IND-A4`：`FAILED/AD_EXPIRED`、`now=1700000065100`；
+  - `IND-B1 direct/provider`：`createdAt=1700000002000`、`cursor=1700000002000`、`now=1700000067600` → `AD_EXPIRED`；
+  - `IND-B2/C1/C2/D1/QA03` 全部 PASS。
+- 原始 61 项证据摘要 `61/61 OK`；原始审核目录/工作区零修改。
+
+### 6.2 A2 审计项独立红测
+
+| 编号 | 探针 | R4 实测 | 结论 |
+|---|---|---|---|
+| `R5-AUDIT-02` | `DP-A2-AUDIT02` | `FROZEN/MIGRATION_FAILED`、旧配置留存、`adStatus=SHOWING`、`cursor=1700000001000` vs `wall=1700000001500` | 正式冷启动升级窗口缺少前台/活体广告门控；迁移在未收尾广告上执行 → 冻结。P2 |
+| `R5-AUDIT-03` | `DP-A2-AUDIT03` | `lag=66100ms`、`AD_EXPIRED` | 自定义端口同进程 `recoverSave` 被 `adoptLoaded` 无条件重置基座。P2 |
+| `R5-AUDIT-04` | `DP-A2-AUDIT04` | `lag=65100ms`、`cursor=1700000003000` vs `wall=1700000068100`、`AD_EXPIRED` | `!offline` 分支先采样后结论，`resetWorldAnchor(mono)` 把已推进游标绑到旧采样，同时 `resumeAdTime` 把广告证据投到当前 wall。P2（与 QA-01 合并计级） |
+
+### 6.3 根因结论（更新）
+
+- `QA-01` 的根因仍是**双轨时间坐标**；A2 进一步指出 `target=max(L,C)` 与 `mapped=L` 的正确关系是"业务允许 `δ`、广告严格同线"，而不是把 `createdAt` 对齐到 `cursorMs`。
+- `QA-02` 的根因仍是**报告窗口的后台责任被版本/可见性短路**；A2 将跳过条件收紧为"物理 `offline` / 报告覆盖 / 0ms 无时间"，并新增迁移门控修复 `AUDIT-02`。
+- `AUDIT-03/04` 为同源但独立入口，已纳入统一协调器修复与 R5-B 验收。

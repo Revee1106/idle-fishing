@@ -1,48 +1,77 @@
-# BE-010-R5-A1 · 证据与交付物清单（PROVISIONAL）
+# BE-010-R5-A2 · 证据与交付物清单（设计收口）
 
-- **阶段状态**：`BE-010_R5_A1_PROVISIONAL_DESIGN_READY`（初步设计，**非 FROZEN / 非 FINAL**）
-- **整体 R5-A 门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED`
+- **阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（**非 FROZEN**）
+- **整体 R5-A 门禁**：原 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE` **已关闭**
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
-- **任务书归档提交 SHA**：`716352a31a8077c55466e4bf80c8cb39b8ad7dd0`
-- **完整校验文件**：[SHA256SUMS.txt](evidence/design-probes-a1/SHA256SUMS.txt)
+- **任务书提交**：`TASK-A.md`/`TASK-A1-HOME.md` 归档于 `716352a`；`TASK-A2.md` 归档于 `41f15b3`
+- **校验方式**：各证据子目录内 `SHA256SUMS.txt`；原始材料自带 `original-materials/evidence/SHA256SUMS.txt`（`61/61 OK`）
 
 ---
 
-## 1. 已归档任务书与初步设计文档清单
+## 1. 设计与报告文档（`reports/backend/BE-010-R5/`）
 
-| 路径 | 证据类型 (`EVIDENCE_TYPE`) | 字节数 | SHA-256 | 说明 |
-|---|---|---:|---|---|
-| `TASK-A.md` | `TASK_ORIGINAL` | 13100 | `095d8c917ec47e932dacfe4bcb9c4bf2836ccfbbc0cacd5fecccdcb656ef1903` | 原始 BE-010-R5-A 任务书原文（Commit `716352a`） |
-| `TASK-A1-HOME.md` | `TASK_SUPPLEMENT` | 7575 | `11fd0e6b9f55687cd40ff878552f0c9ee8d1145ea54e108e61c69e23bb5448ec` | HOME 环境阶段性执行补充授权原文（Commit `716352a`） |
-| `ROOT_CAUSE_ANALYSIS.md` | `PROVISIONAL_DESIGN_DOC` | 17491 | `34781fce070bac5e47e6db5694deded6067a7a4df1b0f95b7d2a0e7952413e03` | BE10-R4-QA-01 / QA-02 及 `R5-AUDIT-01..04` 根因分析（初步） |
-| `TIME_MODEL_ANALYSIS.md` | `PROVISIONAL_DESIGN_DOC` | 41999 | `92f1b1e3b0e615ff91978994903c7fb490fd747a081c6c124b7966397bf702f9` | §5 全量 20 项时间量与 §6 全量 18 条路径审查（初步） |
-| `LIFECYCLE_TRANSITION_DESIGN.md` | `PROVISIONAL_DESIGN_DOC` | 21662 | `fd646b061decd2fbbab5eb827d681eb6e4fcd703a917142e125d985ef5adcea7` | §7 8 维正交模型与 14 阶段 `HIDE` 转换矩阵（初步） |
-| `PROPOSED_TIME_MODEL.md` | `PROVISIONAL_DESIGN_DOC` | 16342 | `1e0701795b8ab5fefecd2f96ed11614a9add996f8d87fff15831977f5414687c` | §8 方案 A/B/C 对比与推荐方案 B 规范（初步） |
-| `INVARIANT_VERIFICATION_MATRIX.md` | `PROVISIONAL_DESIGN_DOC` | 11179 | `62948d8265fde73132fcaa6a705f3148cac78d20629d20957095261bebb7da29` | §9 `INV-T01～T10` 不变量设计证明矩阵（初步） |
-| `IMPLEMENTATION_ACCEPTANCE_PLAN.md` | `PROVISIONAL_DESIGN_DOC` | 10526 | `664dbf57b14b9d1f5fa44f563799bc2487aa227ce3c628fb1db479e4e9bcc740` | §10/§11 R5-B 实施验收边界与回归/保护清单（初步） |
-| `DESIGN_ISSUE_REPORT.md` | `PROVISIONAL_DESIGN_DOC` | 6289 | `740a941441480177fd1cff67a7f793750d814f8aa07fb61437be473679310dc6` | 阻断门禁 `R5-BLK-01`、P1 缺陷及审计衍生缺陷清单 |
-| `R5_A2_PENDING_ITEMS.md` | `PROVISIONAL_DESIGN_DOC` | 9916 | `126333648b044d202d1551d4e9c8f7d3a35e8f261fa6365b65ad4d9ce06ee7b8` | 公司电脑 R5-A2 恢复清单与收口条件（8 项全覆盖） |
-| `PROGRESS.md` | `PROVISIONAL_DESIGN_DOC` | 2227 | `ddcbdac2cc04371b9d912cf59de41a5ded74fca8e351d6753fde65dd2f8abcdc` | R5-A1 推进日志与双层门禁状态 |
+| 路径 | 证据类型 | 字节数 | SHA-256 |
+|---|---|---:|---|
+| `TASK-A.md` | `TASK_ORIGINAL` | 13100 | `095d8c917ec47e932dacfe4bcb9c4bf2836ccfbbc0cacd5fecccdcb656ef1903` |
+| `TASK-A1-HOME.md` | `TASK_SUPPLEMENT` | 7575 | `11fd0e6b9f55687cd40ff878552f0c9ee8d1145ea54e108e61c69e23bb5448ec` |
+| `TASK-A2.md` | `TASK_ORIGINAL` | 9908 | `46509a38f2aeec1405732259451ede71dc75319e73c2355af7040e9e6a542a77` |
+| `ROOT_CAUSE_ANALYSIS.md` | `DESIGN_DOC` | 19579 | `64942664e96080f5ec791a294b1d2232982e4c615eebbbb3a021e4d386a91408` |
+| `TIME_MODEL_ANALYSIS.md` | `DESIGN_DOC` | 44866 | `ec6f035214325fe516630fb1ad71e40bcbecaa87faf446fe57d98be77ebf272e` |
+| `LIFECYCLE_TRANSITION_DESIGN.md` | `DESIGN_DOC` | 25868 | `ed74cf817ec7d567415d44a4a16a0376c10937fe9e2b46ed4d9c284b17f4b235` |
+| `PROPOSED_TIME_MODEL.md` | `DESIGN_DOC` | 16952 | `050a2cf8829872a20916f7052b6777c504f9609c2e1e1e6f4e061ee8475c6232` |
+| `INVARIANT_VERIFICATION_MATRIX.md` | `DESIGN_DOC` | 13887 | `78651c89e23f4df897960f055d5328a7a39825fe7c2800357a49ad24346d6f44` |
+| `IMPLEMENTATION_ACCEPTANCE_PLAN.md` | `DESIGN_DOC` | 15309 | `e9739fb0c4babc8e7c4de7897729c697b92a5c0418b75b42a4786c877f4c7114` |
+| `DESIGN_ISSUE_REPORT.md` | `DESIGN_DOC` | 7504 | `c41cb15c7a61c97e9028931d4d33ee6a271886fa372709340ab30edbba637809` |
+| `R5_A2_PENDING_ITEMS.md` | `DESIGN_DOC` | 3776 | `522deab105b38a47aa9fc20a6c051f0ac92358e43b5a4022884294f048150bde` |
+| `PROGRESS.md` | `DESIGN_DOC` | 3566 | `f90b2acc2fefb9dc43b9d0d67ce36bd79543faeec9a150989e72bf9db95fbfc2` |
+| `DESIGN_REVIEW_RESPONSE.md` | `DESIGN_DOC` | 17130 | `c4239ebbe25880fbdb445fd4fecf5a2e9a3827b808ea1535d2e8910ccdcbe2a3` |
+| `ORIGINAL_PROBE_REPRODUCTION_REPORT.md` | `DESIGN_DOC` | 5153 | `ed185b3df942706cf196ec10bb66bddf8955e8818f91528cc9cd4fb7183ad28d` |
+| `TIME_COORDINATE_PROOF.md` | `DESIGN_DOC` | 11234 | `90d9ab1d8740255ac4248d70b626dc3b3b4647bc4c9c51c76096c1f0907e56cb` |
+| `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` | `DESIGN_DOC` | 11324 | `73953c30438d35dc16e8165f5d7460bd8d26ca05ad42c7a423983ae2820b843d` |
 
----
-
-## 2. 新增设计级红测证据清单（`NEW_DESIGN_PROBE`）
-
-> 声明：下列探针与日志均为本阶段依据固定 R4 源码独立编写并在临时克隆上执行，证据类型严格标注为 `NEW_DESIGN_PROBE`，**绝不冒充 `GEMINI_ORIGINAL_PROBE`**。
-
-| 路径 | 证据类型 (`EVIDENCE_TYPE`) | 字节数 | SHA-256 | 说明 |
-|---|---|---:|---|---|
-| `evidence/design-probes-a1/baseline-check.log` | `BASELINE_CHECK` | 613 | `a61df47dd75b9e7244a383b6b2cd48d46e9ae1b7cd2495b7ef728abcd4ec414a` | 固定基线 SHA、参考提交、干净状态及缺失审核目录核验日志 |
-| `evidence/design-probes-a1/design-probes-a1.test.ts` | `NEW_DESIGN_PROBE` | 14024 | `78a08c2e99b6d83a9c50ee1f8fb36403c3455294a943e2126163312a2305b53d` | 8 项设计级红测脚本（`DP-CTRL-1`, `DP-A1..A4`, `DP-B1-direct/provider`, `DP-B2`） |
-| `evidence/design-probes-a1/design-probes-a1.log` | `NEW_DESIGN_PROBE` | 14560 | `60166b2a5bc0cd137ecced278e859b8ab4afb7b47b34e084ad4098454a456ab6` | 独立临时工作区真实运行原始输出（`EXIT_CODE=1`, `1 pass / 7 fail`） |
-| `evidence/design-probes-a1/design-probes-a1.summary.json` | `NEW_DESIGN_PROBE` | 12400 | `a10280e73485daec43d5f1071f3d8749b6f495c133b665ccb2add825a5921884` | 从真实日志提取的结构化测量结果汇总 |
+> `EVIDENCE_MANIFEST.md` 自身哈希随本文件更新变化，故不在此表内自引用。
 
 ---
 
-## 3. 暂缓及缺失的原始独立审核证据（`BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`）
+## 2. 原始 Gemini R4 证据（`evidence/gemini-r4-original/`）
 
-以下材料位于公司电脑，家庭开发电脑不可访问，对应原任务书 `§2` 与 `§4` 门禁在 R5-A1 保持 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`：
+| 路径 | 证据类型 | 说明 |
+|---|---|---|
+| `original-materials/` | `GEMINI_ORIGINAL_REVIEW` | 原审核输出目录原样副本（含 9 份主体报告、`probes/`、`evidence/`、`SHA256SUMS.txt`） |
+| `original-materials/evidence/SHA256SUMS.txt` | `ORIGINAL_HASH_MANIFEST` | 复核结果 `61/61 OK` |
+| `reproduction/REPRODUCTION_REPORT.md` | `RERUN` | 环境、路径适配、结果对照 |
+| `reproduction/probe-r4-independent.path-adapted.test.mjs` | `RERUN_PROBE` | 仅 6 处导入路径适配，断言不变 |
+| `reproduction/path-adaptation.diff` | `RERUN_DIFF` | 逐行差异（仅路径） |
+| `reproduction/probe-r4-independent.repro.log` | `RERUN_LOG` | `11 tests / 5 pass / 6 fail`，退出码 `1` |
+| `reproduction/probe-r4-independent.failed-first-attempt.log` | `RERUN_ENV_FAILURE` | 缺 `game-config/dist` 的环境失败，不计入业务结果 |
+| `reproduction/environment.log`、`reproduction-summary.json`、`reproduction/SHA256SUMS.txt` | `RERUN_ENV`/`RERUN_SUMMARY`/`HASH` | 固定工作树 SHA、Node 版本、构建命令、结构化结果 |
 
-- 缺失源目录：`E:\idle-fishing-review-output\BE-010-R4-FINAL-REVIEW-GEMINI\` 及 `E:\idle-fishing-review-be010-gemini-r4\`
-- 缺失文件：`REVIEW_REPORT.md`、`ISSUE_LIST.md`、`ISSUE_CLOSURE_MATRIX.md`、`TIME_EVIDENCE_CODE_REVIEW.md`、`INDEPENDENT_PROBE_REPORT.md`、`TEST_VERIFICATION.md`、`P3_MIGRATION_DISPOSITION.md`、`ACCEPTANCE_CHECKLIST.md`、`EVIDENCE_MANIFEST.md`、`SHA256SUMS.txt`、`probes/probe-r4-independent.test.mjs`、`evidence/probe-r4-independent.test.log`
-- 未复跑原探针：`IND-A1`、`IND-A2`、`IND-A3`、`IND-A4`、`IND-B1`（`direct`/`provider`）及原包内全部其他探针。
+原始审核目录与工作区**零修改**；原始材料与复跑结果来源身份独立。
+
+---
+
+## 3. 设计级红测证据
+
+| 路径 | 证据类型 | 结果 |
+|---|---|---|
+| `evidence/design-probes-a1/` | `NEW_DESIGN_PROBE` | 8 项：`1 pass / 7 fail`（`DP-CTRL-1` PASS；`A1..A4`、`B1` 双入口、`B2` RED） |
+| `evidence/design-probes-a2/` | `NEW_DESIGN_PROBE` | 3 项：`0 pass / 3 fail`（`AUDIT-02/03/04` 全部 RED） |
+| `evidence/design-probes-a2/README.md`、`design-probes-a2.test.ts`、`design-probes-a2.log`、`design-probes-a2.summary.json`、`SHA256SUMS.txt` | `NEW_DESIGN_PROBE` | 见目录内清单 |
+| `evidence/design-probes-a1/SHA256SUMS.txt` | `A1_HASH` | A1 交付时的历史哈希清单；其中 4 个 A1 探针/日志条目复核仍为 `OK`（字节未变）。A1 设计文档已在 A2 更新，其当前哈希以本清单 §1 为准，**不修改 A1 清单**。 |
+
+---
+
+## 4. 证据来源身份声明
+
+1. `GEMINI_ORIGINAL_REVIEW`：原审核方材料，未改一字。
+2. `RERUN`：本轮在固定 R4 工作树对原探针的复跑，仅路径适配。
+3. `NEW_DESIGN_PROBE`：本项目在固定 R4 源码上自行新增的设计级红测（A1、A2），**不冒充**原始独立探针。
+4. 本轮未修改任何生产源码、公共契约、正式配置、BE-009 三槽协议、现有测试断言或前端。
+
+---
+
+## 5. 受保护范围核对
+
+- `git status` 仅显示 `reports/backend/BE-010-R5/`（含 `evidence/`）变更。
+- `packages/`、`config/`、`docs/`、`apps/`、`tests/`、`package.json` 无变更。
+- A1 原始证据及日志（`evidence/design-probes-a1/`）字节未变。

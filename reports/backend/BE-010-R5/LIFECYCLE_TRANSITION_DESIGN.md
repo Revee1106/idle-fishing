@@ -1,8 +1,9 @@
-# BE-010-R5-A1 · 生命周期状态转换设计（PROVISIONAL）
+# BE-010-R5-A2 · 生命周期状态转换设计（设计收口，非 FROZEN）
 
-- **阶段状态**：`BE-010_R5_A1_PROVISIONAL_DESIGN_READY`（初步设计，**非 FROZEN / 非 FINAL**）
-- **整体 R5-A 门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED`（`BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`）
+- **阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（设计收口完成，**非 FROZEN / 非 FINAL**）
+- **整体 R5-A 门禁**：原 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE` 已关闭（原 `61/61` 证据摘要 + 原探针复跑一致）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
+- **A2 新增**：§5 规则替换（DESIGN-03）、§6 时间基座恢复矩阵（DESIGN-02）、§7 后台责任失败出口（DESIGN-05）
 
 ---
 
@@ -20,7 +21,7 @@ R4 的 `BE10-R4-QA-02` 及派生缺陷 `R5-AUDIT-01` 暴露了一个根本建模
 | 4 | **当前物理确认的业务状态** (`confirmedState`) | `{ cursorMs, offline?, ads.request?, version, stateRevision }` | 三槽仓库已确认提交的权威状态，唯一决定恢复起点与离线/世界结算对象。 |
 | 5 | **当前离线会话状态** (`offlineSessionState`) | `NONE \| OPEN_UNTARGETED \| TARGET_LOCKED \| FINAL_REPORT_COMMITTED` | 物理 `state.offline` 存在性及阶段：`HIDE` 建档后为 `OPEN_UNTARGETED`；`SHOW` 锁目标后为 `TARGET_LOCKED`；`commitCandidate(final)` 成功删除 `final.offline` 并生成 `reports[id]` 后为 `FINAL_REPORT_COMMITTED`（即 `state.offline === undefined`）。 |
 | 6 | **存档事务与持久化状态** (`persistenceState`) | `{ status: INITIALIZING\|READY\|FROZEN\|DELETED, txInFlight: boolean }` | 标记当前是否正在写盘或因 IO/时钟/冲突冻结。 |
-| 7 | **后台区间结算责任** (`backgroundResponsibility`) | `NONE \| OWNED_BY_OFFLINE_SESSION(sessionId) \| PENDING_HIDE_COMMIT(hideVersion) \| FROZEN_RECOVERY_REQUIRED` | **核心不变量载体（INV-T06）**：只要 `platformVisible === false` 且非 `DELETED`/`INITIALIZING`，则必须属于后三者之一——要么已存在物理 `offline` 会话承担后台区间，要么队尾存在待执行的真实 `hideTask(hideVersion)` 负责创建新会话，要么因冻结在下次恢复时通过 `synthesize` 补建。 |
+| 7 | **后台区间结算责任** (`backgroundResponsibility`) | `NONE \| COVERED_BY_REPORT \| OWNED_BY_OFFLINE_SESSION(sessionId) \| PENDING_HIDE_COMMIT(version) \| FROZEN_RECOVERY_REQUIRED` | **核心不变量载体（INV-T06 / INV-T12）**：`!platformVisible` 时（非 `DELETED`/`INITIALIZING`）必须由物理 `offline`、已提交报告覆盖、活跃 `PENDING` 或 `FROZEN_RECOVERY_REQUIRED` 之一承担。**队列历史与版本号不是责任证据。** |
 | 8 | **统一时间基座状态** (`timeBaseState`) | `PROVEN_FOREGROUND \| BACKGROUND_AWAY \| UNPROVEN_CURSOR_ONLY` | 与 [PROPOSED_TIME_MODEL.md](PROPOSED_TIME_MODEL.md) 联动，精确标识当前逻辑坐标是否有可验证证明及当前前台/后台区间的证明来源。 |
 
 ---
@@ -83,17 +84,78 @@ R4 的 `BE10-R4-QA-02` 及派生缺陷 `R5-AUDIT-01` 暴露了一个根本建模
 
 ---
 
-## 5. `HIDE -> SHOW` 极短交错补充规则
+## 5. `HIDE -> SHOW` 交错补充规则（A2 修正：不得按版本跳过真实区间）
 
-考虑一种高频边界：在 #8（最终报告提交中）收到 `HIDE`（`v1`），然后尚未等报告提交完成、又立刻收到 `SHOW`（`v2`）：
-- 队列顺序：`[restoreForeground(v0), hideTask(v1), showTask(v2)]`。
-- 此时 `platformVisible` 已在 `v2` 回到 `true`。
-- `restoreForeground(v0)` 提交完最终报告后看到 `this.currentVersion (v2) !== v0` **还是**应该在报告提交后让出，交由 `hideTask(v1)` 与 `showTask(v2)`？还是依据 `platformVisible === true`？
-  - **关键区别**：在 `v1`（`HIDE`）和 `v2`（`SHOW`）之间可能已经过去了数十秒，且用户随后再次进入后台或发起了新广告。
-  - 若 `restoreForeground(v0)` **统一**在 `commitCandidate(final)` 后检查 `if (this.adTime.version !== entryVersion || !this.platformVisible)`：
-    - 若在报告后发现 `entryVersion !== currentVersion`（即便 `platformVisible` 已因 `v2` 回到 `true`），暂停本次收尾，保持 `PENDING_HIDE_COMMIT`；
-    - 随后 `hideTask(v1)` 执行时看到 `this.currentVersion (v2) !== v1` 且 `platformVisible === true`（说明 `v1` 已被 `v2` 否定）：可在 `v1` 采样点与 `v2` 采样点之间无需强开无意义 0ms 离线会话，或者直接如果 `v2` 距离 `final.cursorMs` 仍有时间差则由 `showTask(v2)` 走 `WORLD_ONLY` / 恢复直线推进追平！
-    - **更简洁且确定性更高的统一不变量**：
-      - 若 `hideTask(v1)` **无论 `v2` 是否已入队**都仅检查：`if (this.currentVersion !== v1)`（即已有更新的 `SHOW(v2)`）→ 跳过建档，交由排在后面的 `showTask(v2)` 把时间轴从 `final.cursorMs` 用 `WORLD_ONLY` / 前台基座恢复至 `v2` 时刻（保证无空洞且无多余 0ms 报告）；
-      - 若 `this.currentVersion === v1`（即确实停在后台 `!platformVisible`）→ `hideTask(v1)` 必建真实 `offline` 会话！
-  - 验证：`r4-time-evidence.test.ts` 中 `HIDE -> SHOW -> HIDE` 与 `SECOND_HIDE_AT_REPORT` 两条测试均无 `v2` 覆盖 `v1` 的情况，且该设计同时覆盖 `HIDE -> SHOW` 快速抖动不产生多余空报告、也不遗漏时间差。
+> A1 曾提出"`hideTask(v1)` 只要发现 `currentVersion !== v1` 就跳过建档，交给 `showTask(v2)` 用 `WORLD_ONLY` 追平"。该规则在 `v1→v2` 之间经过数十秒时会把**真实后台区间**当作已被 `SHOW` 覆盖，而 `showTask` 的 `synthesize=false` 路径并不会为它建立 `offline` 会话（`application.ts:1422/1439`），因此可能静默遗漏结算责任。**A1 §5 该规则作废。**
+
+A2 的权威规则见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md)：
+
+1. `hideTask` **不得**因 `currentVersion !== hideVersion` 跳过建档；版本只用于 `showTask` 的"最新 SHOW"仲裁。
+2. `hideTask` 的执行顺序为：
+   - `persistence === FROZEN` → `FROZEN_RECOVERY_REQUIRED`；
+   - 已有 `state.offline` 且覆盖该区间 → 复用；
+   - 已提交报告覆盖 `[a,b]` → 合法跳过；
+   - `b <= a` 且 `C >= a` 且无未覆盖 `[C0,a)` → 0ms 合法跳过；
+   - 其余 → **必须** `openOffline`（`startedAt = 当前 C`）并提交。
+3. `showTask` 若发现 `PENDING` 尚未物理建档，必须在本任务内完成建档后再走 `restoreForeground`；不得依赖"队列曾经有 `hideTask`"。
+4. `HIDE→SHOW→HIDE`：每一段真实区间由各自会话承担；若两次 `HIDE` 之间没有回到前台，则按一次连续后台（BE-009），不重复额度/报告。
+
+0ms/1ms/3s/65s 的逐项判定与报告规则见所有权矩阵 §3–§4。该修正同时关闭 `BE10-R4-QA-02` 与 `R5-AUDIT-01` 的"被跳过后台区间"路径。
+
+---
+
+## 6. 时间基座恢复矩阵（R5-DESIGN-02）
+
+### 6.1 模式
+
+- `PROVEN_FOREGROUND`（PF）：`active + anchors[]` 有效，广告可创建/判定。
+- `BACKGROUND_AWAY`（BA）：`suspended + away` 有效；广告回调仅能由 `away` 映射，映射失败即 `AD_TIME_UNVERIFIED`。
+- `UNPROVEN_CURSOR_ONLY`（UN）：`worldFallback` 仅做相对推进；禁止创建广告。
+
+### 6.2 事件 × 模式转换
+
+| 事件 \ 模式 | PF | BA | UN |
+|---|---|---|---|
+| 冷启动（新实例/新世代 `adoptLoaded`） | `clear()` → UN | → UN | 保持 UN |
+| 同进程 `recoverSave`（同身份） | 保留 PF/anchors；`m<A.mono` → UN | 保留 `suspended/away` | 保持；若有 `adBasis` → PF |
+| 单调重置 `m<A.mono` | `invalidateForeground` → UN（旧世代关闭） | `project` 失败 → UN | 保持 UN |
+| 墙钟异常（超容差） | 业务门 `ERROR`，不采样 | 同左 | 同左 |
+| 墙钟恢复但无证明事件 | PF 继续（PF-1） | **不升级** | **不升级**（"时钟看起来正常"不是证据） |
+| failed-HIDE（CLOCK/IO） | → BA；`away` 仅映射成功才建立；责任 PENDING | 保持 BA；责任 PENDING | 保持 UN；责任 PENDING |
+| 正常 HIDE | → BA；`suspended=active` | 重复 HIDE 不覆盖首证据 | 保持 UN（不伪造 away） |
+| 正常 SHOW（`resume`） | 版本匹配 + `project` 成功 → PF（新世代）；失败 → UN | `project(suspended)` 成功 → PF；失败 → UN | 无源 → UN；仅 `adBasis`/精确 `C==w` → PF |
+| 自定义端口 SHOW（无 `restoreForeground`） | `C==wall && target==wall` → PF；否则 UN | `project` 成功 → PF；否则 UN | 保持 UN 直到证明事件 |
+| `WORLD_ONLY` 完成 | `adBasis` 合法 → PF；`adBasis=null` → UN 或 `δ≤2tol` 保留 PF | 由 `resume` 决定 | 保持 |
+| 后台回调登记 | 模式不变，映射固定 | 由 `away` 映射；失败固定不可信 | 无 `away` → 固定不可信 |
+| 新世代/删除 | `clear()` → UN / DELETED | 同左 | 同左 |
+
+### 6.3 `UN → 正常广告` 的必要条件（非永久拒绝）
+
+1. 出现合法证明来源（新建存档、正式 `adBasis`、精确 `C==w`、自定义端口对齐首建、同身份 `suspended` 的 `project` 成功）；
+2. 旧 `anchors` 世代关闭，新世代不重叠；
+3. 已登记回调的 `mapping` 不重算（`INV-T08`）；
+4. 只对证明事件**之后**的新广告生效，不追溯。
+
+R4 原探针 `IND-C1`/`IND-C2`/`IND-D1` 已证明"mono 重置后先拒、HIDE→SHOW 后可恢复"与"不可信回调不重解释"；R5-B 补 `ACC-UNPROVEN-*`。
+
+**为什么不是永久拒绝**：任何一次合法 `HIDE→SHOW` 都会按 `BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` 建立/复用离线会话，并由 `restoreForeground` 的 `adBasis` 或 `C==w` 精确证明重建 `PF`；即使 `Δ=0`，`C==w` 也提供同刻证明。因此 `UNPROVEN` 只持续到下一次可证明的恢复事件，不构成"永久拒绝广告"。
+
+---
+
+## 7. 后台责任状态失败出口（R5-DESIGN-05）
+
+| 事件 | 责任状态 | 物理确认 | 重试/恢复 |
+|---|---|---|---|
+| 正常提交 | `OWNED_BY_OFFLINE_SESSION(id)` | `state.offline` 落盘 | 下次 SHOW 结算 |
+| `CLOCK_ERROR` | 保持 `PENDING_HIDE_COMMIT` | 无写盘 | 时钟恢复后重采；进程重启由 `initialize` 的 `wall>cursor` 合成 |
+| `SAVE_IO` | `FROZEN_RECOVERY_REQUIRED` | 写失败，无新槽 | `recoverSave` → `restoreForeground(true)` 合成 |
+| `SAVE_UNCERTAIN` | `FROZEN_RECOVERY_REQUIRED` | **可能已落盘** | `recoverSave` 先读物理最新槽：已有 `offline` → 复用；否则合成；不重复 id |
+| 持久化 `FROZEN` | `FROZEN_RECOVERY_REQUIRED` | 原槽保留 | 仅合法 `recoverSave`，不绕门禁 |
+| 新 SHOW | `PENDING` → `showTask` 内建档后结算；`OWNED` → 正常结算 | 见 `restoreForeground` | 不依赖队列历史 |
+| 重复 HIDE | 合并到同一 `PENDING`/`OWNED` | 保留最早采样 | 不重复额度/报告 |
+| 删除 | `DELETED` | 清理通知与 `offline` | 不再建档 |
+| 新世代 | `NONE` / `UN` | `clear()` | 旧责任作废（身份隔离） |
+| 进程重启 | 由持久化推导 | 物理槽 | 正式端口：`initialize` 时 `wall>cursor` 合成；自定义端口：保持 `OFFLINE_SETTLING` 既有门禁 |
+| `recoverSave` | `OWNED` 或 `FROZEN` | 三槽扫描 | `adoptLoaded` 不重置同身份基座（修复 `R5-AUDIT-03`） |
+
+**防重复**：`sessionId = epoch:offline:nextObjectSeq`；失败提交不推进 `state`；`SAVE_UNCERTAIN` 由物理裁决；不因写失败重复分配身份。**不得**以"队列中曾有 hideTask"作为已处理证据。

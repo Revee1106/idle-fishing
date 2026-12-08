@@ -1,0 +1,63 @@
+{
+  "exitCode": 1,
+  "tests": 11,
+  "pass": 5,
+  "fail": 6,
+  "observed": {
+    "IND-A2": {
+      "nowWall": 1700000067100,
+      "adCreatedAt": 1700000002000,
+      "adExpiresAt": 1700000062000,
+      "status": "FAILED",
+      "failureCode": "AD_EXPIRED"
+    },
+    "IND-A3": {
+      "nowWall": 1700000065100,
+      "adCreatedAt": 1700000000000,
+      "adExpiresAt": 1700000060000,
+      "status": "FAILED",
+      "failureCode": "AD_EXPIRED"
+    },
+    "IND-A4": {
+      "status": {
+        "id": "490b5484-3b9c-4859-a9d4-a711b7122499:ad:1",
+        "target": {
+          "kind": "SPEED"
+        },
+        "status": "FAILED",
+        "failureCode": "AD_EXPIRED"
+      },
+      "nowWall": 1700000065100
+    },
+    "IND-B1 direct": {
+      "nowWall": 1700000067600,
+      "adCreatedAt": 1700000002000,
+      "adExpiresAt": 1700000062000,
+      "status": "FAILED",
+      "failureCode": "AD_EXPIRED",
+      "cursorMs": 1700000002000
+    },
+    "IND-B1 provider": {
+      "nowWall": 1700000067600,
+      "adCreatedAt": 1700000002000,
+      "adExpiresAt": 1700000062000,
+      "status": "FAILED",
+      "failureCode": "AD_EXPIRED",
+      "cursorMs": 1700000002000
+    }
+  },
+  "results": {
+    "IND-QA03 explicit equivalence: sleep-mono, valid background, boundaries, bad-wall, mono-reset (4569.5008ms)": "PASS",
+    "IND-A1 cold startup new ad, same-process recovery next ad, legal HIDE->SHOW new ad, custom save port (846.9994ms)": "FAIL",
+    "IND-B1 direct: HIDE during final report commit + 65s background + SHOW + new BEGIN_AD (285.4577ms)": "FAIL",
+    "IND-B1 provider: HIDE during final report commit + 65s background + SHOW + new BEGIN_AD (307.5833ms)": "FAIL",
+    "IND-B2 interleaved HIDE->HIDE elapsed, HIDE->SHOW->HIDE during advanceOffline, clock error in recovery (356.0179ms)": "PASS",
+    "IND-C1 foreground mono reset invalidates anchor, HIDE->SHOW recovers anchor for new ad (674.4612ms)": "PASS",
+    "IND-C2 missing/invalid clock samples and untrusted receipt never reinterpreted after recovery (523.285ms)": "PASS",
+    "IND-D1 pre-registered callback keeps original mapping across three-slot fault recovery, subsequent ad uses new anchor (561.2339ms)": "PASS",
+    "IND-A2 normal onShow(): clock advances 65s during final report commit -> subsequent new ad (240.53ms)": "FAIL",
+    "IND-A3 custom save port: failed HIDE -> clock advances 65s -> SHOW -> new ad (4.8598ms)": "FAIL",
+    "IND-A4 createGameRecord: clock advances 65s during initial save commit -> first BEGIN_AD (127.8667ms)": "FAIL",
+    "failing tests:": "FAIL"
+  }
+}

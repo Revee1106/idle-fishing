@@ -1,8 +1,9 @@
-# BE-010-R5-A1 · 统一逻辑时间模型候选方案比较与推荐设计（PROVISIONAL）
+# BE-010-R5-A2 · 统一逻辑时间模型候选方案比较与推荐设计（设计收口，非 FROZEN）
 
-- **阶段状态**：`BE-010_R5_A1_PROVISIONAL_DESIGN_READY`（初步设计，**非 FROZEN / 非 FINAL**）
-- **整体 R5-A 门禁**：`BE-010_R5_A_EVIDENCE_BLOCKED`（`BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE`）
+- **阶段状态**：`BE-010_R5_A_DESIGN_READY_FOR_REVIEW`（设计收口完成，**非 FROZEN / 非 FINAL**）
+- **整体 R5-A 门禁**：原 `BLOCKED_MISSING_ORIGINAL_REVIEW_EVIDENCE` 已关闭
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
+- **A2 修订**：§3.2 恒等式条件化、§3.3 AHEAD_GAP 重定义、新增 §4 恢复矩阵与 §5 广告事务交接
 
 ---
 
@@ -12,7 +13,7 @@
 - **结构**：继续保留 `GameApplication.anchorLogicalMs/anchorMonoMs` 与 `AdTimeEvidence.active`，但要求每次修改任一锚点时强制校验 `anchorLogicalMs - active.logical === anchorMonoMs - active.mono`，并在 `createGameRecord`、`restoreForeground`、`showTask`、`adoptLoaded` 全部改写为成对传参调用（同步同一 `(logical, mono)` 原点）。
 - **核心缺点**：架构上仍维持两份并行、易各自漂移的状态机（双份字段、双套生命周期更新函数）；任何新增代码或异步路径只要少同步一处，就会再次复发 `QA-01` 的双轨失步。
 
-### 方案 B（推荐，PROVISIONAL）：建立统一逻辑时间基座，业务推进与广告证据共用同一坐标投影
+### 方案 B（推荐，A2 收口）：建立统一逻辑时间基座，业务推进与广告证据共用同一坐标投影
 - **结构**：将离散、易失步的 `anchorLogicalMs/anchorMonoMs` 与 `AdTimeEvidence.active` **合并为单一权威内存对象——统一逻辑时间协调器（`LogicalTimeCoordinator` / 演进后的 `AdTimeEvidence`）**，明确区分三种互斥的逻辑时间状态：
   1. `PROVEN_FOREGROUND`：持有唯一共享的 `active: { logical, mono, wall }` 与不可变历史世代 `anchors[]`（最多 64 代）。`sampleClock()` 与 `mapReceipt()` 读取**同一份** `(active.logical, active.mono)`；
   2. `BACKGROUND_AWAY`：持有进入后台前的可信挂起快照 `suspended?: ProvenBasis`（用于失败 `HIDE` 恢复及过渡期续算）和后台证据 `away?: AdOfflineEvidence`（用于后台回调映射）；
@@ -40,11 +41,11 @@
 | **6. 可测试性** | 需在测试中同时断言两套内部锚点一致性 | **极高**：单一状态机状态（`mode`、`active`/`suspended`/`away`/`worldAnchor`）可直观测并受控单测 | 高耦合、写盘次数随测试异步延迟变化 |
 | **7. 实现复杂度** | 中（修改分散在 7+ 调用点且须维护校验断言） | **中低且内聚**：收敛在 `ad-time.ts`（统一协调类）+ `application.ts`（消除 `anchorLogicalMs`/`anchorMonoMs`） | 中高（循环收敛阈值、重入冻结处理复杂） |
 | **8. 风险及失败模式** | 某路径漏传参数导致回归 | 需谨慎处理“后台 wall-drifted 回调使 `state.cursorMs > projectedLogical`”的边界（见 §3.4 防护规则） | 存在无限循环/频繁写盘风险、损坏原报告结构 |
-| **9. 处置结论** | **放弃**：未从数据模型上消除双轨根因 | **推荐（PROVISIONAL）**：满足全部 `INV-T01～T10` 且无禁区依赖 | **放弃**：不满足正确性且引入写盘副作用 |
+| **9. 处置结论** | **放弃**：未从数据模型上消除双轨根因 | **推荐（A2 收口）**：满足全部 `INV-T01～T10` 且无禁区依赖 | **放弃**：不满足正确性且引入写盘副作用 |
 
 ---
 
-## 3. 推荐方案 B 详细内部设计（PROVISIONAL）
+## 3. 推荐方案 B 详细内部设计（A2 收口）
 
 ### 3.1 核心状态模型（替代 `anchorLogicalMs` / `anchorMonoMs` + 孤立 `AdTimeEvidence`）
 
@@ -76,9 +77,10 @@ export type TimeCoordinateMode =
      - 计算 `target = Math.max(worldFallback.logical + (mono - worldFallback.mono), state.cursorMs)`。
    - 若 `mode === 'BACKGROUND_AWAY'`（仅在 `hideTask` 推进至 `HIDE` 瞬间或失败 `HIDE` 期间可能发生）：
      - 若 `hideSample` 存在或 `suspended` 存在且可投影：使用统一 `projectedLogical`（不凭空倒退）；若不可投影且已无 `active`，则仅用 `state.cursorMs`（不伪造前景时间）。
-   - **关键不变量**：在 `PROVEN_FOREGROUND` 下，`sampleClock()` 计算出的 `target` 与 `mapAdReceipt()` 对同一 `(mono, wall)` 算出的 `logical` **逐毫秒恒等**：
-     $$\text{target} = \text{active.logical} + (\text{mono} - \text{active.mono}) = \text{mapAdReceipt}(\text{mono})$$
-     由于 `dispatch`、`tick`、`BEGIN_AD` 在提交前均执行 `runAdvance(clock.target, ...)`，因此新创建广告的 `createdAt = state.cursorMs === target === mapAdReceipt(mono_begin)`。
+   - **关键不变量（A2 条件化）**：业务推进取 `target = max(L(m), state.cursorMs)`；广告坐标严格取 `L(m)`。两者**仅在 `state.cursorMs ≤ L(m)` 时恒等**：
+     $$\text{target}=L(m),\qquad \text{mappedLogical}=L(m),\qquad \text{createdAt}=L(m_b)$$
+     由于 `dispatch`/`tick`/`BEGIN_AD` 提交前执行 `runAdvance(target, ...)`，在 `cursorMs ≤ L(m)` 的常规场景下 `createdAt = cursorMs = target = mappedLogical`。
+     当 `cursorMs > L(m)`（AHEAD_GAP）时，业务 `target = cursorMs`，而广告仍取 `L(m)`；该偏移 `δ = cursorMs - L(m)` 由 `INV-T04` 解释，且 `createdAt = L(m_b) ≤ cursorMs` 满足 `save-validation.ts:159`。**不得**把 `createdAt` 拉到 `cursorMs`，也不得把 `target` 压到 `L`。完整证明见 [TIME_COORDINATE_PROOF.md](TIME_COORDINATE_PROOF.md)。
 
 2. **IO 跨越零丢失原则（解决 `IND-A1/A2/A4` 与 `DP-A1/A2/A4`）**：
    - **`createGameRecord`（新开局 / 删档重开，`DP-A4`）**：
@@ -97,19 +99,32 @@ export type TimeCoordinateMode =
        - 若从 `suspended`（`PROVEN_FOREGROUND` 挂起基座）成功投影出 `projectedLogical >= state.cursorMs`：协调器进入 `PROVEN_FOREGROUND`，唯一的 `(logical, mono)` 原点即 `{ logical: projectedLogical, mono, wall }`。下一次 `dispatch` / `BEGIN_AD` / `tick` 自动沿此坐标推进 `cursorMs` 至 `projectedLogical + Δmono`，绝不发生 65s 滞后！
        - 若无 `suspended` 或投影失败（如冷加载自定义端口、`mono` 回退或时钟漂移）：协调器保持/进入 `UNPROVEN_CURSOR_ONLY`（`worldFallback = { logical: state.cursorMs, mono }`），**`active` 保持 `undefined`**，广告回调诚实判 `AD_TIME_UNVERIFIED`（守住 `r4-time-evidence.test.ts:358-381`）。
 
-### 3.3 防护边界：当已确认 `state.cursorMs > projectedLogical` 时（INV-T09 强制检查）
+### 3.3 防护边界：当已确认 `state.cursorMs > projectedLogical` 时（A2 重定义）
 
-在罕见但合法的场景中（例如后台发生允许的墙钟正偏移且通过 `away` 映射将 `completedAt` 定在 `T_away`，随后 `advanceConfirmedTo(completedAt)` 把 `state.cursorMs` 推进到了 `T_away`，而此时基于旧 `suspended` 的纯单调投影 `projectedLogical < T_away`）：
-- **绝不允许**把 `active.logical` 强行篡改为 `state.cursorMs` 去绑定当前的 `mono`（否则违反 INV-T03 / INV-T09，制造“未证明的假基座”）；
-- **也绝不允许**让业务坐标停留在 `< state.cursorMs`（因为 `cursorMs` 不可倒退）。
-- **处理规则**：
-  - 在 `resume()` 中加入校验：`if (projectedLogical < confirmedCursorMs)` → `project` 不能覆盖已确认游标，且在没有新 `adBasis`（正式 `restoreForeground` 提供的已验证 `(worldAtSample, finishedMono, finishedWall)`）时，**诚实退回 `UNPROVEN_CURSOR_ONLY`**（`worldFallback = { logical: confirmedCursorMs, mono }`，`active = undefined`）。
-  - 而在正式 `restoreForeground` 中，`adBasis` 的 `worldAtSample` 本身就是从最新 `wall + (finishedMono - mono)` 计算并推进 `WORLD_ONLY` 至 `worldTarget = max(cursorMs, worldAtSample)`，其中已明确检查 `worldTarget === worldAtSample`（`application.ts:1481`），因此若此前某推进曾使 `cursorMs > worldAtSample`（`worldTarget !== worldAtSample`），R4 本身已令 `adBasis = null` 使协调器诚实退回 `UNPROVEN_CURSOR_ONLY`！方案 B 在此完全一致。
+`projectedLogical = L(m)`。与 A1 不同，A2 **不无条件降级**，按证据强度分三档：
 
-### 3.4 `adoptLoaded()` 的同身份 vs 换代处理（修复 `R5-AUDIT-03`）
+1. **PF 可采纳且 `δ = cursorMs - L(m) ≤ 2·tol`**（`PF-1/PF-4`）：
+   - 业务推进保持 `target = cursorMs`（不倒退）；
+   - 广告继续在 `L` 上创建/判定：`createdAt = L(m_b)`、`completedAt = L(m_r)`、`expiresAt` 不变；
+   - `δ` 作为 `INV-T04` 的"已确认游标超前偏移"保留，来源必须是已提交事务（`WORLD_ONLY` 终点、已登记回调映射、同身份收养）。
+   - 这是**有证明的坐标分离**，不是强制对齐。
+2. **PF 可采纳但 `δ > 2·tol`**：说明 PF 资料本身不可采纳（单调/墙钟越界），按第 3 档处理，**禁止**用 `max` 掩盖。
+3. **PF 不可采纳**（`m < A.mono`、墙钟越界、`project` 失败）：
+   - 降级 `UNPROVEN_CURSOR_ONLY`，`worldFallback = { logical: cursorMs, mono: m }`，`active = undefined`；
+   - 广告诚实 `AD_TIME_UNVERIFIED`（不产生 `completedAt`）；
+   - 按 `LIFECYCLE_TRANSITION_DESIGN.md` §6 的证明事件恢复，不因"时钟后来正常"自动升级。
 
-- 当 `adoptLoaded()` 收养的 `{ epoch, generation }` 与当前实例一致（同进程恢复）时：**绝对不重置统一时间基座**（保留现有的 `PROVEN_FOREGROUND` / `BACKGROUND_AWAY` / `UNPROVEN_CURSOR_ONLY` 及全部 `anchors[]`、`away`、`suspended`），只清除不匹配的旧 `adSession` 追踪。
-- 当为新实例冷加载或不同 `{ epoch, generation }` 时：`clear()` 全部广告/时间证据，并显式初始化为 `UNPROVEN_CURSOR_ONLY`（`worldFallback = { logical: state.cursorMs, mono }`）。
+**禁止**：把 `active.logical` 篡改为 `cursorMs`、把 `createdAt` 改为 `cursorMs`、把 `completedAt` 夹取到 `expiresAt`、放大 `tol`。`DP-A2-AUDIT04` 的红测（`lag=65100ms`）就是 AHEAD_GAP 被旧 `resetWorldAnchor` 错误处理后的实际后果。
+
+### 3.4 `adoptLoaded()` 的同身份 vs 换代处理（A2 确认，修复 `R5-AUDIT-03`）
+
+- 同身份（`epoch + generation` 一致）：**不得**调用 `resetWorldAnchor()` 重置统一基座；保留 `mode/active/anchors/suspended/away`。若 `m < active.mono` 则按 §3.3 第 3 档降级。`DP-A2-AUDIT03`（自定义端口同进程 `recoverSave`，`lag=66100ms`）证明 R4 的 L557 无条件重置是真实缺陷。
+- 跨身份/冷加载：`clear()` → `UNPROVEN_CURSOR_ONLY`。
+
+### 3.5 新增：恢复矩阵与广告事务交接
+
+- `R5-DESIGN-02` 的完整模式转换见 `LIFECYCLE_TRANSITION_DESIGN.md` §6。
+- `R5-DESIGN-04` 的广告物理事务阶段见 `DESIGN_REVIEW_RESPONSE.md` §5：**事务开始前可暂停；一旦开始（`advanceConfirmedTo`/`COMPLETED`）必须原子完成 `COMPLETED→REWARDED`；不接受 A1 的"延期 COMPLETED"路径**。
 
 ### 3.5 禁止清单核查（§8 必核）
 
