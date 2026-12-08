@@ -1,0 +1,905 @@
+{
+  "schema": "fe003-r3-02-dev-recovery-owner-v1",
+  "mode": "red",
+  "executedAtUtc": "2026-12-08T02:28:32.480Z",
+  "status": "PASS",
+  "scenarios": {
+    "redLock": {
+      "data": {
+        "buyCode": "SAVE_UNCERTAIN",
+        "secInitState": "ERROR",
+        "secDestroyedAfterDestroy": true,
+        "recRes": {
+          "outcome": "RECOVERED_VALID",
+          "save": {
+            "kind": "VALID",
+            "state": {
+              "achievements": [],
+              "ads": {
+                "lastTerminalSeq": "0",
+                "nextOfflineExtensionMs": 0,
+                "nextSeq": "1",
+                "quotaDay": "20795",
+                "speedMultiplier": 1,
+                "speedUntil": 0,
+                "usedByDay": {}
+              },
+              "allocated": {
+                "agility": "0",
+                "luck": "0",
+                "perception": "0",
+                "skill": "0",
+                "strength": "0"
+              },
+              "archives": {},
+              "baitStock": {
+                "bait.consumable": "1"
+              },
+              "claims": [],
+              "clock": {
+                "highWaterMs": 1796696918159,
+                "lastWallMs": 1796696917655
+              },
+              "cosmetics": [],
+              "cursorMs": 1796696918159,
+              "discoveredPositions": [],
+              "discoveries": [],
+              "discoveryLog": {},
+              "environment": {
+                "[\"cfg.fe002.dev.1\",\"region.pond\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {
+                    "event.env": 1796696922655
+                  },
+                  "nextWeatherAt": 1796696977655,
+                  "regionId": "region.pond",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.river\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696977655,
+                  "regionId": "region.river",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.secret\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696977655,
+                  "regionId": "region.secret",
+                  "weatherId": "clear"
+                }
+              },
+              "fish": {},
+              "fishing": {
+                "enabled": false,
+                "lastSelectionByRegion": {},
+                "lastTerminalAttemptSeq": "0",
+                "nextAttemptSeq": "1",
+                "phase": "IDLE",
+                "policies": {
+                  "overflow": "STOP",
+                  "replenish": {
+                    "batch": 1,
+                    "enabled": false,
+                    "onInsufficient": "STOP",
+                    "reserveGold": "0"
+                  },
+                  "retain": [],
+                  "sell": []
+                },
+                "preferredBaitId": "bait.free",
+                "selection": {
+                  "baitId": "bait.free",
+                  "lineId": "line.basic",
+                  "positionId": "position.pond.shore",
+                  "regionId": "region.pond",
+                  "rodId": "rod.basic"
+                }
+              },
+              "freeResetsUsed": 0,
+              "gold": "290",
+              "lastClientCommandSeq": "1",
+              "lastCommandReceipt": {
+                "reply": {
+                  "data": {
+                    "changed": true,
+                    "fishIds": [],
+                    "goldDelta": "-10",
+                    "notices": [],
+                    "objectIds": [
+                      "bait.consumable"
+                    ],
+                    "revision": "2"
+                  },
+                  "ok": true
+                },
+                "requestHash": "acc6ea5daf515089ef14284facede1e5aa20267ad1d40aa8659a3a1be79f7436",
+                "seq": "1"
+              },
+              "ledger": [
+                {
+                  "at": 1796696918159,
+                  "balanceAfter": "290",
+                  "configVersion": "cfg.fe002.dev.1",
+                  "delta": "-10",
+                  "id": "33287530-41f9-4da6-a2c0-e383dce5d315:gold:1",
+                  "reason": "BAIT_BUY"
+                }
+              ],
+              "level": "1",
+              "nextObjectSeq": "2",
+              "ownedLines": [
+                "line.basic"
+              ],
+              "ownedReusableBaits": [],
+              "ownedRods": [
+                "rod.basic"
+              ],
+              "paidResets": "0",
+              "pity": {},
+              "playerId": "5399b9b3-660d-42ea-a64f-1a4134f2a5c1",
+              "recentSettlements": [],
+              "recordHistory": [],
+              "records": {},
+              "reports": {},
+              "rng": {
+                "algorithm": "XOSHIRO128SS_V1",
+                "streams": {
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.pond\"]": [
+                    1631541146,
+                    3376105517,
+                    1272746978,
+                    1805377038
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.river\"]": [
+                    2332820182,
+                    3019519170,
+                    4204784600,
+                    12790802
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.secret\"]": [
+                    2824370934,
+                    2936205272,
+                    2818698161,
+                    1264815171
+                  ]
+                }
+              },
+              "rootSeed": 3811894945,
+              "saveEpoch": "33287530-41f9-4da6-a2c0-e383dce5d315",
+              "slotTierId": "slot.0",
+              "stateRevision": "2",
+              "stats": {
+                "byRegionSpecies": {},
+                "bySpecies": {},
+                "counts": {
+                  "attempts": "0",
+                  "baitUsed": "0",
+                  "cancelled": "0",
+                  "caughtWeightG": "0",
+                  "empty": "0",
+                  "failures": "0",
+                  "fishingMs": "0",
+                  "goldIn": "0",
+                  "goldOut": "10",
+                  "paidResets": "0",
+                  "successes": "0"
+                },
+                "dimensions": {},
+                "failureCounts": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                }
+              },
+              "tanks": {},
+              "totalPointsGranted": "0",
+              "totalXp": "0",
+              "unlockedRegions": [
+                "region.pond"
+              ],
+              "unspentPoints": "0",
+              "version": {
+                "configVersion": "cfg.fe002.dev.1",
+                "engineVersion": "engine.v0.3",
+                "schemaVersion": 1
+              },
+              "warehouseTierId": "warehouse.0",
+              "xpInLevel": "0"
+            },
+            "schemaVersion": 1,
+            "epoch": "33287530-41f9-4da6-a2c0-e383dce5d315",
+            "revision": "3",
+            "recovered": true
+          }
+        },
+        "hadTxBefore": true,
+        "hasTxAfter": false,
+        "diskUnchanged": false
+      },
+      "consoleErrors": 0
+    },
+    "redScan": {
+      "data": {
+        "buyCode": "SAVE_UNCERTAIN",
+        "paused": {
+          "op": "read",
+          "path": "save_slot_2.json",
+          "mode": "PAUSE_AFTER"
+        },
+        "recRes": {
+          "outcome": "RECOVERED_VALID",
+          "save": {
+            "kind": "VALID",
+            "state": {
+              "achievements": [],
+              "ads": {
+                "lastTerminalSeq": "0",
+                "nextOfflineExtensionMs": 0,
+                "nextSeq": "1",
+                "quotaDay": "20795",
+                "speedMultiplier": 1,
+                "speedUntil": 0,
+                "usedByDay": {}
+              },
+              "allocated": {
+                "agility": "0",
+                "luck": "0",
+                "perception": "0",
+                "skill": "0",
+                "strength": "0"
+              },
+              "archives": {},
+              "baitStock": {
+                "bait.consumable": "1"
+              },
+              "claims": [],
+              "clock": {
+                "highWaterMs": 1796696940951,
+                "lastWallMs": 1796696939942
+              },
+              "cosmetics": [],
+              "cursorMs": 1796696940951,
+              "discoveredPositions": [],
+              "discoveries": [],
+              "discoveryLog": {},
+              "environment": {
+                "[\"cfg.fe002.dev.1\",\"region.pond\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {
+                    "event.env": 1796696944942
+                  },
+                  "nextWeatherAt": 1796696999942,
+                  "regionId": "region.pond",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.river\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696999942,
+                  "regionId": "region.river",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.secret\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696999942,
+                  "regionId": "region.secret",
+                  "weatherId": "clear"
+                }
+              },
+              "fish": {},
+              "fishing": {
+                "enabled": false,
+                "lastSelectionByRegion": {},
+                "lastTerminalAttemptSeq": "0",
+                "nextAttemptSeq": "1",
+                "phase": "IDLE",
+                "policies": {
+                  "overflow": "STOP",
+                  "replenish": {
+                    "batch": 1,
+                    "enabled": false,
+                    "onInsufficient": "STOP",
+                    "reserveGold": "0"
+                  },
+                  "retain": [],
+                  "sell": []
+                },
+                "preferredBaitId": "bait.free",
+                "selection": {
+                  "baitId": "bait.free",
+                  "lineId": "line.basic",
+                  "positionId": "position.pond.shore",
+                  "regionId": "region.pond",
+                  "rodId": "rod.basic"
+                }
+              },
+              "freeResetsUsed": 0,
+              "gold": "290",
+              "lastClientCommandSeq": "1",
+              "lastCommandReceipt": {
+                "reply": {
+                  "data": {
+                    "changed": true,
+                    "fishIds": [],
+                    "goldDelta": "-10",
+                    "notices": [],
+                    "objectIds": [
+                      "bait.consumable"
+                    ],
+                    "revision": "2"
+                  },
+                  "ok": true
+                },
+                "requestHash": "acc6ea5daf515089ef14284facede1e5aa20267ad1d40aa8659a3a1be79f7436",
+                "seq": "1"
+              },
+              "ledger": [
+                {
+                  "at": 1796696940951,
+                  "balanceAfter": "290",
+                  "configVersion": "cfg.fe002.dev.1",
+                  "delta": "-10",
+                  "id": "3849439d-0da3-44ea-a75e-0a94d473cc43:gold:1",
+                  "reason": "BAIT_BUY"
+                }
+              ],
+              "level": "1",
+              "nextObjectSeq": "2",
+              "ownedLines": [
+                "line.basic"
+              ],
+              "ownedReusableBaits": [],
+              "ownedRods": [
+                "rod.basic"
+              ],
+              "paidResets": "0",
+              "pity": {},
+              "playerId": "b9fdb4ff-07f4-4f5b-8ef3-7dcd4f04329f",
+              "recentSettlements": [],
+              "recordHistory": [],
+              "records": {},
+              "reports": {},
+              "rng": {
+                "algorithm": "XOSHIRO128SS_V1",
+                "streams": {
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.pond\"]": [
+                    3550028497,
+                    1858768735,
+                    2498427786,
+                    4036721178
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.river\"]": [
+                    3270122911,
+                    3013029342,
+                    3586371617,
+                    3717510292
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.secret\"]": [
+                    4271601109,
+                    1181841592,
+                    2579357624,
+                    2620390385
+                  ]
+                }
+              },
+              "rootSeed": 4140946104,
+              "saveEpoch": "3849439d-0da3-44ea-a75e-0a94d473cc43",
+              "slotTierId": "slot.0",
+              "stateRevision": "2",
+              "stats": {
+                "byRegionSpecies": {},
+                "bySpecies": {},
+                "counts": {
+                  "attempts": "0",
+                  "baitUsed": "0",
+                  "cancelled": "0",
+                  "caughtWeightG": "0",
+                  "empty": "0",
+                  "failures": "0",
+                  "fishingMs": "0",
+                  "goldIn": "0",
+                  "goldOut": "10",
+                  "paidResets": "0",
+                  "successes": "0"
+                },
+                "dimensions": {},
+                "failureCounts": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                }
+              },
+              "tanks": {},
+              "totalPointsGranted": "0",
+              "totalXp": "0",
+              "unlockedRegions": [
+                "region.pond"
+              ],
+              "unspentPoints": "0",
+              "version": {
+                "configVersion": "cfg.fe002.dev.1",
+                "engineVersion": "engine.v0.3",
+                "schemaVersion": 1
+              },
+              "warehouseTierId": "warehouse.0",
+              "xpInLevel": "0"
+            },
+            "schemaVersion": 1,
+            "epoch": "3849439d-0da3-44ea-a75e-0a94d473cc43",
+            "revision": "3",
+            "recovered": true
+          }
+        },
+        "hadTxBefore": true,
+        "hasTxAfter": false,
+        "diskUnchanged": false
+      },
+      "consoleErrors": 0
+    }
+  },
+  "assertions": {
+    "red_lock_destroy_failed_to_cancel_in_pre_fix": {
+      "status": "PASS",
+      "detail": {
+        "buyCode": "SAVE_UNCERTAIN",
+        "secInitState": "ERROR",
+        "secDestroyedAfterDestroy": true,
+        "recRes": {
+          "outcome": "RECOVERED_VALID",
+          "save": {
+            "kind": "VALID",
+            "state": {
+              "achievements": [],
+              "ads": {
+                "lastTerminalSeq": "0",
+                "nextOfflineExtensionMs": 0,
+                "nextSeq": "1",
+                "quotaDay": "20795",
+                "speedMultiplier": 1,
+                "speedUntil": 0,
+                "usedByDay": {}
+              },
+              "allocated": {
+                "agility": "0",
+                "luck": "0",
+                "perception": "0",
+                "skill": "0",
+                "strength": "0"
+              },
+              "archives": {},
+              "baitStock": {
+                "bait.consumable": "1"
+              },
+              "claims": [],
+              "clock": {
+                "highWaterMs": 1796696918159,
+                "lastWallMs": 1796696917655
+              },
+              "cosmetics": [],
+              "cursorMs": 1796696918159,
+              "discoveredPositions": [],
+              "discoveries": [],
+              "discoveryLog": {},
+              "environment": {
+                "[\"cfg.fe002.dev.1\",\"region.pond\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {
+                    "event.env": 1796696922655
+                  },
+                  "nextWeatherAt": 1796696977655,
+                  "regionId": "region.pond",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.river\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696977655,
+                  "regionId": "region.river",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.secret\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696977655,
+                  "regionId": "region.secret",
+                  "weatherId": "clear"
+                }
+              },
+              "fish": {},
+              "fishing": {
+                "enabled": false,
+                "lastSelectionByRegion": {},
+                "lastTerminalAttemptSeq": "0",
+                "nextAttemptSeq": "1",
+                "phase": "IDLE",
+                "policies": {
+                  "overflow": "STOP",
+                  "replenish": {
+                    "batch": 1,
+                    "enabled": false,
+                    "onInsufficient": "STOP",
+                    "reserveGold": "0"
+                  },
+                  "retain": [],
+                  "sell": []
+                },
+                "preferredBaitId": "bait.free",
+                "selection": {
+                  "baitId": "bait.free",
+                  "lineId": "line.basic",
+                  "positionId": "position.pond.shore",
+                  "regionId": "region.pond",
+                  "rodId": "rod.basic"
+                }
+              },
+              "freeResetsUsed": 0,
+              "gold": "290",
+              "lastClientCommandSeq": "1",
+              "lastCommandReceipt": {
+                "reply": {
+                  "data": {
+                    "changed": true,
+                    "fishIds": [],
+                    "goldDelta": "-10",
+                    "notices": [],
+                    "objectIds": [
+                      "bait.consumable"
+                    ],
+                    "revision": "2"
+                  },
+                  "ok": true
+                },
+                "requestHash": "acc6ea5daf515089ef14284facede1e5aa20267ad1d40aa8659a3a1be79f7436",
+                "seq": "1"
+              },
+              "ledger": [
+                {
+                  "at": 1796696918159,
+                  "balanceAfter": "290",
+                  "configVersion": "cfg.fe002.dev.1",
+                  "delta": "-10",
+                  "id": "33287530-41f9-4da6-a2c0-e383dce5d315:gold:1",
+                  "reason": "BAIT_BUY"
+                }
+              ],
+              "level": "1",
+              "nextObjectSeq": "2",
+              "ownedLines": [
+                "line.basic"
+              ],
+              "ownedReusableBaits": [],
+              "ownedRods": [
+                "rod.basic"
+              ],
+              "paidResets": "0",
+              "pity": {},
+              "playerId": "5399b9b3-660d-42ea-a64f-1a4134f2a5c1",
+              "recentSettlements": [],
+              "recordHistory": [],
+              "records": {},
+              "reports": {},
+              "rng": {
+                "algorithm": "XOSHIRO128SS_V1",
+                "streams": {
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.pond\"]": [
+                    1631541146,
+                    3376105517,
+                    1272746978,
+                    1805377038
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.river\"]": [
+                    2332820182,
+                    3019519170,
+                    4204784600,
+                    12790802
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.secret\"]": [
+                    2824370934,
+                    2936205272,
+                    2818698161,
+                    1264815171
+                  ]
+                }
+              },
+              "rootSeed": 3811894945,
+              "saveEpoch": "33287530-41f9-4da6-a2c0-e383dce5d315",
+              "slotTierId": "slot.0",
+              "stateRevision": "2",
+              "stats": {
+                "byRegionSpecies": {},
+                "bySpecies": {},
+                "counts": {
+                  "attempts": "0",
+                  "baitUsed": "0",
+                  "cancelled": "0",
+                  "caughtWeightG": "0",
+                  "empty": "0",
+                  "failures": "0",
+                  "fishingMs": "0",
+                  "goldIn": "0",
+                  "goldOut": "10",
+                  "paidResets": "0",
+                  "successes": "0"
+                },
+                "dimensions": {},
+                "failureCounts": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                }
+              },
+              "tanks": {},
+              "totalPointsGranted": "0",
+              "totalXp": "0",
+              "unlockedRegions": [
+                "region.pond"
+              ],
+              "unspentPoints": "0",
+              "version": {
+                "configVersion": "cfg.fe002.dev.1",
+                "engineVersion": "engine.v0.3",
+                "schemaVersion": 1
+              },
+              "warehouseTierId": "warehouse.0",
+              "xpInLevel": "0"
+            },
+            "schemaVersion": 1,
+            "epoch": "33287530-41f9-4da6-a2c0-e383dce5d315",
+            "revision": "3",
+            "recovered": true
+          }
+        },
+        "hadTxBefore": true,
+        "hasTxAfter": false,
+        "diskUnchanged": false
+      }
+    },
+    "red_scan_destroy_failed_to_cancel_in_pre_fix": {
+      "status": "PASS",
+      "detail": {
+        "buyCode": "SAVE_UNCERTAIN",
+        "paused": {
+          "op": "read",
+          "path": "save_slot_2.json",
+          "mode": "PAUSE_AFTER"
+        },
+        "recRes": {
+          "outcome": "RECOVERED_VALID",
+          "save": {
+            "kind": "VALID",
+            "state": {
+              "achievements": [],
+              "ads": {
+                "lastTerminalSeq": "0",
+                "nextOfflineExtensionMs": 0,
+                "nextSeq": "1",
+                "quotaDay": "20795",
+                "speedMultiplier": 1,
+                "speedUntil": 0,
+                "usedByDay": {}
+              },
+              "allocated": {
+                "agility": "0",
+                "luck": "0",
+                "perception": "0",
+                "skill": "0",
+                "strength": "0"
+              },
+              "archives": {},
+              "baitStock": {
+                "bait.consumable": "1"
+              },
+              "claims": [],
+              "clock": {
+                "highWaterMs": 1796696940951,
+                "lastWallMs": 1796696939942
+              },
+              "cosmetics": [],
+              "cursorMs": 1796696940951,
+              "discoveredPositions": [],
+              "discoveries": [],
+              "discoveryLog": {},
+              "environment": {
+                "[\"cfg.fe002.dev.1\",\"region.pond\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {
+                    "event.env": 1796696944942
+                  },
+                  "nextWeatherAt": 1796696999942,
+                  "regionId": "region.pond",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.river\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696999942,
+                  "regionId": "region.river",
+                  "weatherId": "clear"
+                },
+                "[\"cfg.fe002.dev.1\",\"region.secret\"]": {
+                  "active": [],
+                  "configVersion": "cfg.fe002.dev.1",
+                  "nextChecks": {},
+                  "nextWeatherAt": 1796696999942,
+                  "regionId": "region.secret",
+                  "weatherId": "clear"
+                }
+              },
+              "fish": {},
+              "fishing": {
+                "enabled": false,
+                "lastSelectionByRegion": {},
+                "lastTerminalAttemptSeq": "0",
+                "nextAttemptSeq": "1",
+                "phase": "IDLE",
+                "policies": {
+                  "overflow": "STOP",
+                  "replenish": {
+                    "batch": 1,
+                    "enabled": false,
+                    "onInsufficient": "STOP",
+                    "reserveGold": "0"
+                  },
+                  "retain": [],
+                  "sell": []
+                },
+                "preferredBaitId": "bait.free",
+                "selection": {
+                  "baitId": "bait.free",
+                  "lineId": "line.basic",
+                  "positionId": "position.pond.shore",
+                  "regionId": "region.pond",
+                  "rodId": "rod.basic"
+                }
+              },
+              "freeResetsUsed": 0,
+              "gold": "290",
+              "lastClientCommandSeq": "1",
+              "lastCommandReceipt": {
+                "reply": {
+                  "data": {
+                    "changed": true,
+                    "fishIds": [],
+                    "goldDelta": "-10",
+                    "notices": [],
+                    "objectIds": [
+                      "bait.consumable"
+                    ],
+                    "revision": "2"
+                  },
+                  "ok": true
+                },
+                "requestHash": "acc6ea5daf515089ef14284facede1e5aa20267ad1d40aa8659a3a1be79f7436",
+                "seq": "1"
+              },
+              "ledger": [
+                {
+                  "at": 1796696940951,
+                  "balanceAfter": "290",
+                  "configVersion": "cfg.fe002.dev.1",
+                  "delta": "-10",
+                  "id": "3849439d-0da3-44ea-a75e-0a94d473cc43:gold:1",
+                  "reason": "BAIT_BUY"
+                }
+              ],
+              "level": "1",
+              "nextObjectSeq": "2",
+              "ownedLines": [
+                "line.basic"
+              ],
+              "ownedReusableBaits": [],
+              "ownedRods": [
+                "rod.basic"
+              ],
+              "paidResets": "0",
+              "pity": {},
+              "playerId": "b9fdb4ff-07f4-4f5b-8ef3-7dcd4f04329f",
+              "recentSettlements": [],
+              "recordHistory": [],
+              "records": {},
+              "reports": {},
+              "rng": {
+                "algorithm": "XOSHIRO128SS_V1",
+                "streams": {
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.pond\"]": [
+                    3550028497,
+                    1858768735,
+                    2498427786,
+                    4036721178
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.river\"]": [
+                    3270122911,
+                    3013029342,
+                    3586371617,
+                    3717510292
+                  ],
+                  "[\"environment\",\"cfg.fe002.dev.1\",\"region.secret\"]": [
+                    4271601109,
+                    1181841592,
+                    2579357624,
+                    2620390385
+                  ]
+                }
+              },
+              "rootSeed": 4140946104,
+              "saveEpoch": "3849439d-0da3-44ea-a75e-0a94d473cc43",
+              "slotTierId": "slot.0",
+              "stateRevision": "2",
+              "stats": {
+                "byRegionSpecies": {},
+                "bySpecies": {},
+                "counts": {
+                  "attempts": "0",
+                  "baitUsed": "0",
+                  "cancelled": "0",
+                  "caughtWeightG": "0",
+                  "empty": "0",
+                  "failures": "0",
+                  "fishingMs": "0",
+                  "goldIn": "0",
+                  "goldOut": "10",
+                  "paidResets": "0",
+                  "successes": "0"
+                },
+                "dimensions": {},
+                "failureCounts": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                }
+              },
+              "tanks": {},
+              "totalPointsGranted": "0",
+              "totalXp": "0",
+              "unlockedRegions": [
+                "region.pond"
+              ],
+              "unspentPoints": "0",
+              "version": {
+                "configVersion": "cfg.fe002.dev.1",
+                "engineVersion": "engine.v0.3",
+                "schemaVersion": 1
+              },
+              "warehouseTierId": "warehouse.0",
+              "xpInLevel": "0"
+            },
+            "schemaVersion": 1,
+            "epoch": "3849439d-0da3-44ea-a75e-0a94d473cc43",
+            "revision": "3",
+            "recovered": true
+          }
+        },
+        "hadTxBefore": true,
+        "hasTxAfter": false,
+        "diskUnchanged": false
+      }
+    }
+  },
+  "failures": []
+}

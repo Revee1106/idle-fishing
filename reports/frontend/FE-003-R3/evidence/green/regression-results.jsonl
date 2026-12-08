@@ -1,0 +1,31 @@
+﻿{"step":"C00-build-web-mobile","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile","exitCode":0,"seconds":575.9,"at":"2026-12-08T11:36:46.2802015+08:00"}
+{"step":"C01-build-wechatgame","command":"node apps/game-client/scripts/build-cocos.mjs wechatgame","exitCode":0,"seconds":445.2,"at":"2026-12-08T11:44:12.3627979+08:00"}
+{"step":"C02-build-fe003-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev","exitCode":0,"seconds":277,"at":"2026-12-08T11:48:49.7254261+08:00"}
+{"step":"C03-build-fe002-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe002-dev","exitCode":0,"seconds":285.3,"at":"2026-12-08T11:53:35.4067630+08:00"}
+{"step":"C04-build-fe001-dev","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-fe001-dev","exitCode":0,"seconds":283.2,"at":"2026-12-08T11:58:18.7500884+08:00"}
+{"step":"C05-build-s0","command":"node apps/game-client/scripts/build-cocos.mjs web-mobile-s0","exitCode":0,"seconds":194.5,"at":"2026-12-08T12:01:33.5913149+08:00"}
+{"step":"C06-typecheck-cocos","command":"npm run typecheck:cocos","exitCode":0,"seconds":16.1,"at":"2026-12-08T12:01:50.0070375+08:00"}
+{"step":"C07-typecheck-client","command":"npm --prefix apps/game-client run typecheck","exitCode":0,"seconds":8.1,"at":"2026-12-08T12:01:58.1560947+08:00"}
+{"step":"C08-isolation-audit-4targets","command":"node tests/frontend/fe-002-r1/audit-build-isolation.mjs --targets=web-mobile,web-mobile-fe002-dev,wechatgame,web-mobile-fe003-dev --out=\"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\isolation-audit-structural.json\"","exitCode":0,"seconds":4.2,"at":"2026-12-08T12:02:02.5947913+08:00"}
+{"step":"C09-wechat-static-audit","command":"node tests/frontend/fe-000/verify-wechat-build.mjs apps/game-client/build/wechatgame \"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\wechat-build-audit.json\"","exitCode":0,"seconds":0.3,"at":"2026-12-08T12:02:02.9680175+08:00"}
+{"step":"C10-sync-build","command":"node apps/game-client/scripts/sync-be009-runtime.mjs --build","exitCode":0,"seconds":27.1,"at":"2026-12-08T12:02:30.1920001+08:00"}
+{"step":"C11-sync-strict-cache","command":"node apps/game-client/scripts/sync-be009-runtime.mjs --strict-cache","exitCode":0,"seconds":1.5,"at":"2026-12-08T12:02:31.6915010+08:00"}
+{"step":"C12-verify-build-artifacts-all6","command":"node apps/game-client/scripts/verify-build-artifacts.mjs --out=\"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\verify-build-artifacts-all6.json\"","exitCode":0,"seconds":16.4,"at":"2026-12-08T12:02:48.0803493+08:00"}
+{"step":"C13-formal-artifact-gate-ctrl","command":"node tests/frontend/fe-003-r3/verify-formal-artifact-gate-control.mjs","exitCode":0,"seconds":53.2,"at":"2026-12-08T12:03:41.2817436+08:00"}
+{"step":"N00-fe000","command":"node tests/frontend/fe-000/run-node-tests.mjs","exitCode":0,"seconds":107.6,"at":"2026-12-08T12:05:28.8783290+08:00"}
+{"step":"N01-fe001","command":"node tests/frontend/fe-001/run-fe001-tests.mjs","exitCode":0,"seconds":4.2,"at":"2026-12-08T12:05:33.1142495+08:00"}
+{"step":"N02-fe002","command":"node tests/frontend/fe-002/run-fe002-tests.mjs","exitCode":0,"seconds":7.8,"at":"2026-12-08T12:05:40.9012571+08:00"}
+{"step":"N03-fe002-r1","command":"node tests/frontend/fe-002-r1/run-fe002-r1-tests.mjs","exitCode":0,"seconds":8.1,"at":"2026-12-08T12:05:49.0367849+08:00"}
+{"step":"N04-fe002-r2","command":"node tests/frontend/fe-002-r2/run-fe002-r2-tests.mjs","exitCode":0,"seconds":14.1,"at":"2026-12-08T12:06:03.1738319+08:00"}
+{"step":"N05-fe002-r3","command":"node tests/frontend/fe-002-r3/run-fe002-r3-tests.mjs","exitCode":0,"seconds":35.2,"at":"2026-12-08T12:06:38.4115321+08:00"}
+{"step":"N06-fe002-r4","command":"node tests/frontend/fe-002-r4/run-fe002-r4-tests.mjs","exitCode":0,"seconds":10.6,"at":"2026-12-08T12:06:49.0116486+08:00"}
+{"step":"N07-fe002-r5","command":"node tests/frontend/fe-002-r5/run-fe002-r5-tests.mjs","exitCode":0,"seconds":19.4,"at":"2026-12-08T12:07:08.4605229+08:00"}
+{"step":"N08-fe003","command":"node tests/frontend/fe-003/run-fe003-tests.mjs","exitCode":0,"seconds":9.1,"at":"2026-12-08T12:07:17.5892901+08:00"}
+{"step":"N09-fe003-r1","command":"node tests/frontend/fe-003-r1/run-fe003-r1-tests.mjs","exitCode":0,"seconds":298.5,"at":"2026-12-08T12:12:16.1037876+08:00"}
+{"step":"N10-r2-02-provenance","command":"node --test tests/frontend/fe-003-r2/r2-02-provenance.test.mjs","exitCode":0,"seconds":322.3,"at":"2026-12-08T12:17:38.4191238+08:00"}
+{"step":"H00-fe003-persistence-25","command":"node tests/frontend/fe-003/verify-fe003-chrome-persistence.mjs","exitCode":0,"seconds":326.9,"at":"2026-12-08T12:23:05.3314880+08:00"}
+{"step":"H01-r2-01-10","command":"node tests/frontend/fe-003-r2/verify-fe003-r2-chrome.mjs --out=\"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\r2-01-green.json\" --label=fe003-r3-green","exitCode":0,"seconds":3.2,"at":"2026-12-08T12:23:08.5253385+08:00"}
+{"step":"H02-r1-7","command":"node tests/frontend/fe-003-r1/verify-fe003-r1-chrome.mjs --out-dir=\"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\r1-chrome\"","exitCode":0,"seconds":134.9,"at":"2026-12-08T12:25:23.4467154+08:00"}
+{"step":"H03-r3-02-dev-recovery-owner","command":"node tests/frontend/fe-003-r3/verify-fe003-r3-dev-recovery-owner.mjs --mode=green --out=\"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\r3-02-green-chrome.json\"","exitCode":0,"seconds":87.7,"at":"2026-12-08T12:26:51.1188219+08:00"}
+{"step":"H04-obs05-lifecycle","command":"node tests/frontend/fe-003-r3/run-obs05-probe.mjs","exitCode":0,"seconds":6.5,"at":"2026-12-08T12:26:57.5907282+08:00"}
+{"step":"X01-hist-1d7e7e8-negative","command":"node tests/frontend/fe-002-r1/audit-build-isolation.mjs --targets=web-mobile,wechatgame --build-root=E:\\idle-fishing-review-output\\FE-002-R1\\candidate\\apps\\game-client\\build --out=\"E:\\idle-fishing-frontend\\reports\\frontend\\FE-003-R3\\evidence\\green\\hist-1d7e7e8-audit.json\"","exitCode":1,"seconds":1.6,"at":"2026-12-08T12:26:59.2375248+08:00"}

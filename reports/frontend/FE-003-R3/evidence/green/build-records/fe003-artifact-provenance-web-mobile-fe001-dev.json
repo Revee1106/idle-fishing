@@ -1,0 +1,280 @@
+{
+  "schema": "fe003-build-artifact-provenance-v1",
+  "builtAtUtc": "2026-12-08T03:58:15.407Z",
+  "buildStatus": "PASS",
+  "target": "web-mobile-fe001-dev",
+  "outName": "web-mobile-fe001-dev",
+  "platform": "web-mobile",
+  "isFormalTarget": false,
+  "outputDirectory": "apps/game-client/build/web-mobile-fe001-dev",
+  "frontendCandidateSha": "dbb16514b301482fa5be2f9374ca814b81d67313",
+  "frontendBranch": "dev/fe-003",
+  "frontendBuildInputs": {
+    "cleanBuildInputs": true,
+    "dirtyBuildInputPaths": [],
+    "inputFileCount": 287,
+    "frontendBuildInputDigestSha256": "29b4b36659040a44928dab21cd795fe59e7f07a7ccddd1bda9cb85c76c941556"
+  },
+  "be009Runtime": {
+    "backendBaseline": "BE-009",
+    "backendFrozenSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+    "backendVerifiedSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+    "frozenFingerprintSchema": "fe003-frozen-be009-fingerprint-v1",
+    "frozenFingerprintVerified": true,
+    "be009InputDigestSha256": "34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67",
+    "syncedFileCount": 160,
+    "mjsModuleCount": 80,
+    "dmtsDeclarationCount": 80,
+    "combinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+    "contractsDistIndexDtsSha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781"
+  },
+  "buildConfig": {
+    "relativePath": "apps/game-client/build-configs/buildConfig_web-mobile_fe001_dev.json",
+    "sha256": "e48023e59a01261397aba9681c6291f89fc6a877186086202e53a88409594fff",
+    "platform": "web-mobile",
+    "outputName": "web-mobile-fe001-dev",
+    "buildPath": "project://build",
+    "startScene": "1f0e2d3c-4b5a-4678-9abc-def012345678",
+    "scenes": [
+      {
+        "url": "db://assets/scenes/Boot.scene",
+        "uuid": "1f0e2d3c-4b5a-4678-9abc-def012345678"
+      }
+    ]
+  },
+  "toolchain": {
+    "node": "v24.20.0",
+    "v8": "13.6.233.17-node.53",
+    "platform": "win32",
+    "arch": "x64",
+    "typescript": "5.9.3",
+    "typescriptLockResolved": "5.9.3",
+    "typescriptCompilerSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+    "cocosCreator": "3.8.8",
+    "tsconfigHashes": {
+      "tsconfig.base.json": "c956d090499ea12199514a5ac40cbb339daecceeacc07f0f0fa07fbafed53752",
+      "tsconfig.test.json": "3ab8d4ebeffd9ef3fae057ef409558c27b8ea48d7fb3794644c7e5c865f31939",
+      "tsconfig.cocos-consumer.json": "3373edb492cff8d5e6390e7d4f45593a70084e7b976c4421c4b8a22a4263547f"
+    },
+    "cocosCreatorExePath": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+    "cocosCreatorExeSha256": "801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5"
+  },
+  "stagingRuntimeSource": {
+    "stagingDirRelative": "apps/game-client/.build-staging/web-mobile-fe001-dev",
+    "provenanceSource": "CLEAN_SOURCE_BUILD",
+    "runtimeProvenancePath": "apps/game-client/build/fe003-runtime-provenance.json",
+    "runtimeProvenanceSha256": "6fcd4d79cde973a4165c3ea40b0fcafd36d3d1ceccd7f5a52126e06eea933902",
+    "trustedCacheManifestSha256": "2e3a6e260c0b0920d7445bbb1b27c20fa140eeb4fb075eabb77640f8a04c7984",
+    "stagingAssetsFileCount": 425,
+    "stagingAssetsTotalBytes": 1525448,
+    "stagingAssetsManifestSha256": "5d23b32c10bc4e6ead5797508c3b9a01796199435f4b0996508d250913197365",
+    "stagingRuntimeDistIncluded": true,
+    "stagingRuntimeDistFileCount": 160,
+    "stagingRuntimeDistMjsCount": 80,
+    "stagingRuntimeDistCombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+  },
+  "artifactFileCount": 36,
+  "artifactTotalBytes": 2785906,
+  "bundleDigestSha256": "76573b0ca897878cbe88b784d8894fc56ae14c958492945948d9b162ec9aa3dc",
+  "artifactFiles": [
+    {
+      "relativePath": "application.js",
+      "bytes": 3302,
+      "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+    },
+    {
+      "relativePath": "assets/internal/config.json",
+      "bytes": 1925,
+      "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+    },
+    {
+      "relativePath": "assets/internal/import/0b/0b0f7a282.json",
+      "bytes": 183708,
+      "sha256": "4436abc5b0607e56136f40624532487c1843327950c3ada497ed3986e70218d1"
+    },
+    {
+      "relativePath": "assets/internal/index.js",
+      "bytes": 47689,
+      "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+    },
+    {
+      "relativePath": "assets/main/config.json",
+      "bytes": 580,
+      "sha256": "d411996031f2d9750d052fd7fd47c42f48706757f7e0a0a86419bdf58e2422d9"
+    },
+    {
+      "relativePath": "assets/main/import/1f/1f0e2d3c-4b5a-4678-9abc-def012345678.json",
+      "bytes": 1869,
+      "sha256": "7fc64f28206cedfd143bc19de54a7000783c2d3e807b11160422559920acdaa4"
+    },
+    {
+      "relativePath": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+      "bytes": 192,
+      "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+    },
+    {
+      "relativePath": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+      "bytes": 480,
+      "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+    },
+    {
+      "relativePath": "assets/main/index.js",
+      "bytes": 767856,
+      "sha256": "e795d9bbb6c4af24b0e93fdabe7ba9a26e55bf6dab4c6e53014d5b21f9812c72"
+    },
+    {
+      "relativePath": "assets/resources/config.json",
+      "bytes": 823,
+      "sha256": "0f575fa5b94ae15ec8f8104f4ec9a55155e8618d6876b3dc5eb14f00510f732a"
+    },
+    {
+      "relativePath": "assets/resources/import/04/048311957.json",
+      "bytes": 119,
+      "sha256": "5488da76b80908e60dbbedf0430e75037ed02214781f6f9fa6090e32f1e0e9c2"
+    },
+    {
+      "relativePath": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+      "bytes": 72,
+      "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+    },
+    {
+      "relativePath": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+      "bytes": 523,
+      "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+    },
+    {
+      "relativePath": "assets/resources/import/5f/5fb4e05a-39ab-4e9a-95f2-b038a3580d40.json",
+      "bytes": 823,
+      "sha256": "0079989e12854703fa5ae6189bd1b1c240d6591246344a8ebb9e29ed41760876"
+    },
+    {
+      "relativePath": "assets/resources/import/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0.json",
+      "bytes": 72,
+      "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+    },
+    {
+      "relativePath": "assets/resources/import/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0@f9941.json",
+      "bytes": 591,
+      "sha256": "8dfa623128b6aaffa2a63b94e09aab3ceb7e35e020a8147ca65fd95e2ea04e0e"
+    },
+    {
+      "relativePath": "assets/resources/index.js",
+      "bytes": 605,
+      "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+    },
+    {
+      "relativePath": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+      "bytes": 72,
+      "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+    },
+    {
+      "relativePath": "assets/resources/native/fe/fe0b8f98-3829-4857-89ac-2fd2b27111a0.png",
+      "bytes": 441,
+      "sha256": "54299fcc75e0e12a48c25ed83060efa440f48b5b9aa24b00094876a95eabf973"
+    },
+    {
+      "relativePath": "assets/spike-pack/config.json",
+      "bytes": 563,
+      "sha256": "e543508fbe99a1ffc8043c9b03af5d5208971ae4556c2c34c7baaac3a6049fd5"
+    },
+    {
+      "relativePath": "assets/spike-pack/import/47/47cd4a6d-1822-4566-8f1f-d589e3abc836.json",
+      "bytes": 292,
+      "sha256": "acfdbff46d04c99717489c2bba64567c154a10650cde03a0e45c97713ac6377c"
+    },
+    {
+      "relativePath": "assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90.json",
+      "bytes": 72,
+      "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+    },
+    {
+      "relativePath": "assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json",
+      "bytes": 149,
+      "sha256": "2fb84b20c666e52623924461299e978d8563bb9f8a14b2cdc0eff97dbf29e24e"
+    },
+    {
+      "relativePath": "assets/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@f9941.json",
+      "bytes": 600,
+      "sha256": "189a85e1baf3133cc8a7ee782e0cfe63ef2326370648f9a339064cfd2541fe08"
+    },
+    {
+      "relativePath": "assets/spike-pack/index.js",
+      "bytes": 608,
+      "sha256": "726506eddb11fff465792eaa8b05bedc262759fff4444d8a5b0871ecd450250b"
+    },
+    {
+      "relativePath": "assets/spike-pack/native/99/99611724-5348-4028-858a-4fc3a5c16d90.png",
+      "bytes": 313,
+      "sha256": "a9733687991f1c6596bd3c0279ad94762289cecbeef676e70763f014c5544707"
+    },
+    {
+      "relativePath": "cocos-js/cc.js",
+      "bytes": 1677662,
+      "sha256": "87ce5a0c1e768eb3a4a18772a350beca453f9f75327a718e2cbed72d5055549f"
+    },
+    {
+      "relativePath": "index.html",
+      "bytes": 2164,
+      "sha256": "50cd5f9f7a09c395a7de034da527bbbeab3f42123486c1eca32edcab4b40bd21"
+    },
+    {
+      "relativePath": "index.js",
+      "bytes": 818,
+      "sha256": "4317cb547b4d105f69346b925d961df7f951002fd5a4aaae807a361aa1ad49cd"
+    },
+    {
+      "relativePath": "src/chunks/bundle.js",
+      "bytes": 41868,
+      "sha256": "6a650cdb1b998e5912f929d2a7e7e5df865d830f32447e9cee3f7c933cd93767"
+    },
+    {
+      "relativePath": "src/effect.bin",
+      "bytes": 5755,
+      "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+    },
+    {
+      "relativePath": "src/import-map.json",
+      "bytes": 40,
+      "sha256": "2be73d8f2e7e1d814627714ace691b6e1a9d445c779426a224e7f3685f0fa278"
+    },
+    {
+      "relativePath": "src/polyfills.bundle.js",
+      "bytes": 8394,
+      "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+    },
+    {
+      "relativePath": "src/settings.json",
+      "bytes": 21324,
+      "sha256": "6138e069cdf216e52e27a7be332cd3ae71ad41a588c0fa55057a481299922b30"
+    },
+    {
+      "relativePath": "src/system.bundle.js",
+      "bytes": 12259,
+      "sha256": "90f192f3b04f7fcb5bba9c15745cdd1a798d9b855f752c5ee7e48bb526dd543d"
+    },
+    {
+      "relativePath": "style.css",
+      "bytes": 1283,
+      "sha256": "b9dac5de1b7792243a6432dfe553901f0a235f41edb42c719d482d1c17016a2f"
+    }
+  ],
+  "verification": {
+    "cocosRawExitCode": 36,
+    "missingClassDetected": false,
+    "buildDurationMs": 244786,
+    "structuralIsolationAuditStatus": "N/A",
+    "wechatStaticAuditStatus": "N/A",
+    "runtimeProvenanceVerified": true
+  },
+  "trustBoundary": {
+    "protectsAgainst": [
+      "build_errors",
+      "stale_or_wrong_target_artifacts",
+      "source_or_config_mismatch",
+      "post_build_bundle_tampering_or_file_drift"
+    ],
+    "doesNotProtectAgainst": [
+      "simultaneous_malicious_forgery_of_bundle_and_local_record_or_scripts_without_external_PKI_signature"
+    ]
+  }
+}
