@@ -2,6 +2,8 @@
 
 ## 新对话上下文恢复（强制）
 - 每个新对话开始项目工作前，先阅读根目录 `PROJECT_CONTEXT.md`，再阅读 `DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`ISSUES.md`。
+- 阅读 `DECISION_LEDGER.md`、`DECISION_EVIDENCE_INDEX.md`、`MISSING_DECISIONS.md` 和 `CONFLICTING_DECISIONS.md`，区分有效决策、证据缺口和历史冲突。
+- 每个任务按当时额度动态分配模型角色，不得把历史分工固化为永久职责；记录任务级模型分配和中途切换。
 - 根据任务读取对应分支的最新任务书、专项报告和冻结基线；读取前必须核实 GitHub 远端分支 HEAD。
 - 本文件与 `PROJECT_CONTEXT.md` 只负责规则和导航，不取代正式设计、任务书、独立审核材料和冻结授权。
 - `PREREQUISITES_READY` 不等于 `AUTHORIZED`；没有正式任务书和项目负责人明确授权，不得开始实现。
