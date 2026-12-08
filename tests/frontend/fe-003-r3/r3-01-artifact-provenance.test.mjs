@@ -25,7 +25,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { after, before, describe, it } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
@@ -318,6 +318,66 @@ describe('FE-003-R3-01 Final Build Artifact Provenance & Integrity Gate', () => 
     } finally {
       execFileSync('git', ['-C', caseDir, 'checkout', '--', 'packages/game-application/src/index.ts']);
     }
+
+    // 6d: `.creator/` change (modified tracked file & untracked extra file) MUST be detected
+    const creatorMetaPath = path.join(caseDir, 'apps/game-client/.creator/default-meta.json');
+    const origCreatorMeta = fs.readFileSync(creatorMetaPath, 'utf8');
+    const creatorExtraPath = path.join(caseDir, 'apps/game-client/.creator/extra-r3-test.json');
+    try {
+      fs.writeFileSync(creatorMetaPath, origCreatorMeta.replace('sprite-frame', 'texture'), 'utf8');
+      const res6d1 = runNode(verifyScript, ['--targets=web-mobile'], caseDir);
+      assert.notEqual(res6d1.status, 0, '.creator/default-meta.json modification MUST fail verification');
+      assert.match(res6d1.stderr, /frontend_candidate_sha_and_inputs_match/);
+
+      fs.writeFileSync(creatorMetaPath, origCreatorMeta, 'utf8');
+      fs.writeFileSync(creatorExtraPath, '{"untracked":true}\n', 'utf8');
+      const res6d2 = runNode(verifyScript, ['--targets=web-mobile'], caseDir);
+      assert.notEqual(res6d2.status, 0, 'Untracked file under .creator/ MUST fail clean-inputs check');
+      assert.match(res6d2.stderr, /frontend_candidate_sha_and_inputs_match/);
+    } finally {
+      fs.writeFileSync(creatorMetaPath, origCreatorMeta, 'utf8');
+      fs.rmSync(creatorExtraPath, { force: true });
+    }
+
+    // 6e: Pure frontend-report archive descendant commit (reports/frontend/*) MUST PASS while keeping full input check
+    const headBeforeDocs = execFileSync('git', ['-C', caseDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    const docOnlyFile = path.join(caseDir, 'reports/frontend/FE-003-R3/PRE_REVIEW_DOC_DRIFT_TEST.md');
+    try {
+      fs.mkdirSync(path.dirname(docOnlyFile), { recursive: true });
+      fs.writeFileSync(docOnlyFile, '# pure doc archive commit\n', 'utf8');
+      execFileSync('git', ['-C', caseDir, 'add', docOnlyFile]);
+      execFileSync('git', ['-C', caseDir, 'commit', '--quiet', '-m', 'docs(fe-003-r3): pure frontend report commit']);
+
+      const docAuditOut = path.join(scratch, 's6e-pure-docs.json');
+      const res6e = runNode(verifyScript, ['--targets=web-mobile', `--out=${docAuditOut}`], caseDir);
+      assert.equal(res6e.status, 0, `Pure frontend doc commit should remain verifiable:\n${res6e.stderr}`);
+      const docAudit = JSON.parse(fs.readFileSync(docAuditOut, 'utf8'));
+      const shaCheck = docAudit.targets['web-mobile'].checks.find((c) => c.name === 'frontend_candidate_sha_and_inputs_match');
+      assert.match(shaCheck?.detail ?? '', /PURE_DOCS_DESCENDANT/);
+
+      // 6f: Non-report commit after pure-doc commit MUST FAIL
+      const nonReportFile = path.join(caseDir, 'tests/frontend/fe-003-r3/non-report-drift.txt');
+      fs.mkdirSync(path.dirname(nonReportFile), { recursive: true });
+      fs.writeFileSync(nonReportFile, 'drift\n', 'utf8');
+      execFileSync('git', ['-C', caseDir, 'add', nonReportFile]);
+      execFileSync('git', ['-C', caseDir, 'commit', '--quiet', '-m', 'test: non-report drift after build']);
+      const res6f = runNode(verifyScript, ['--targets=web-mobile'], caseDir);
+      assert.notEqual(res6f.status, 0, 'Non-report commit after build MUST fail verification');
+      assert.match(res6f.stderr, /NON_REPORT_CHANGES/);
+    } finally {
+      execFileSync('git', ['-C', caseDir, 'reset', '--hard', '--quiet', headBeforeDocs]);
+    }
+
+    // 6g: Rewound HEAD (recorded build SHA is NOT an ancestor of current HEAD) MUST FAIL
+    const headAtBuild = execFileSync('git', ['-C', caseDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    try {
+      execFileSync('git', ['-C', caseDir, 'checkout', '--quiet', 'HEAD~1']);
+      const res6g = runNode(verifyScript, ['--targets=web-mobile'], caseDir);
+      assert.notEqual(res6g.status, 0, 'Rewound HEAD where build SHA is not ancestor MUST fail');
+      assert.match(res6g.stderr, /NOT_ANCESTOR|frontend_candidate_sha_and_inputs_match/);
+    } finally {
+      execFileSync('git', ['-C', caseDir, 'checkout', '--quiet', headAtBuild]);
+    }
   });
 
   it('Scenario 7: Missing or corrupted trusted build record fails Layer 3 verification', () => {
@@ -389,5 +449,100 @@ describe('FE-003-R3-01 Final Build Artifact Provenance & Integrity Gate', () => 
       webFailures.some((f) => f.includes('formal_zero_dev_modules_registered') || f.includes('formal_zero_dev_markers_in_artifacts')),
       `Expected forbidden dev leak failure, got: ${JSON.stringify(webFailures)}`
     );
+  });
+
+  it('Scenario 11: No public record-generation API is exported and importing build-cocos cannot forge records', async () => {
+    const provMod = await import(pathToFileURL(path.join(caseDir, 'apps/game-client/scripts/build-artifact-provenance.mjs')).href);
+    const buildMod = await import(pathToFileURL(path.join(caseDir, 'apps/game-client/scripts/build-cocos.mjs')).href);
+
+    assert.equal(typeof provMod.createTrustedBuildArtifactRecord, 'undefined');
+    assert.equal(typeof buildMod.createTrustedBuildArtifactRecord, 'undefined');
+
+    const writerNameRe = /(create|write|emit|forge|save).*record/i;
+    assert.deepEqual(Object.keys(provMod).filter((k) => writerNameRe.test(k)), []);
+    assert.deepEqual(Object.keys(buildMod).filter((k) => writerNameRe.test(k)), []);
+
+    // Even if an existing bundle directory is present, importing modules cannot emit a record
+    const isolatedCopyRoot = path.join(scratch, 's11-no-writer');
+    fs.mkdirSync(isolatedCopyRoot, { recursive: true });
+    fs.cpSync(path.join(caseBuildRoot, 'web-mobile'), path.join(isolatedCopyRoot, 'web-mobile'), { recursive: true });
+    assert.equal(fs.existsSync(path.join(isolatedCopyRoot, 'fe003-artifact-provenance-web-mobile.json')), false);
+  });
+
+  it('Scenario 12: Non-success Cocos status (exit!=0/36, Missing class, audit failure, forged exit code) never emits/passes a PASS record', () => {
+    // Seed a valid baseline bundle & backup so each subcase starts with a pre-existing valid record and bundle
+    const seedBuild = runNode(buildScript, ['web-mobile'], caseDir);
+    assert.equal(seedBuild.status, 0, seedBuild.stderr);
+    const validBundleBackup = path.join(scratch, 's12-valid-web-mobile-backup');
+    fs.cpSync(path.join(caseBuildRoot, 'web-mobile'), validBundleBackup, { recursive: true });
+
+    const preloadPath = path.join(scratch, 's12-cocos-fault-preload.mjs');
+    fs.writeFileSync(
+      preloadPath,
+      `
+import cp from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { syncBuiltinESMExports } from 'node:module';
+const actual = cp.spawnSync;
+cp.spawnSync = (cmd, args, opts) => {
+  if (args?.[0] !== '--project') return actual(cmd, args, opts);
+  const mode = process.env.FE_R3_COCOS_FAULT;
+  const stage = args[1];
+  const out = path.join(stage, 'build', 'web-mobile');
+  fs.cpSync(process.env.FE_R3_SEED_BUILD, out, { recursive: true });
+  if (mode === 'exit-1') {
+    return { status: 1, stdout: 'simulated cocos exit 1', stderr: 'simulated error' };
+  }
+  if (mode === 'missing-class') {
+    return { status: 0, stdout: 'Missing class: FakeBrokenComponent', stderr: '' };
+  }
+  if (mode === 'audit-fail') {
+    fs.appendFileSync(path.join(out, 'assets/main/index.js'), '\\n/* DevRuntimePorts leaked */');
+    return { status: 36, stdout: 'simulated build', stderr: '' };
+  }
+  return actual(cmd, args, opts);
+};
+syncBuiltinESMExports();
+`,
+      'utf8'
+    );
+
+    for (const mode of ['exit-1', 'missing-class', 'audit-fail']) {
+      // Ensure record exists before failed build attempt
+      if (!fs.existsSync(webRecordPath)) {
+        assert.equal(runNode(buildScript, ['web-mobile'], caseDir).status, 0);
+      }
+      assert.equal(fs.existsSync(webRecordPath), true);
+
+      const res = spawnSync(
+        process.execPath,
+        ['--import', pathToFileURL(preloadPath).href, buildScript, 'web-mobile'],
+        {
+          cwd: caseDir,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            FE_R3_COCOS_FAULT: mode,
+            FE_R3_SEED_BUILD: validBundleBackup,
+          },
+        }
+      );
+      assert.notEqual(res.status, 0, `${mode}: build-cocos MUST fail non-zero`);
+      assert.equal(fs.existsSync(path.join(caseBuildRoot, 'web-mobile')), false, `${mode}: output MUST be cleaned`);
+      assert.equal(fs.existsSync(webRecordPath), false, `${mode}: PASS record MUST NOT exist after failed build`);
+    }
+
+    // Restore clean valid build, then verify forged record with non-success cocosRawExitCode is rejected
+    assert.equal(runNode(buildScript, ['web-mobile'], caseDir).status, 0);
+    const copyRoot = path.join(scratch, 's12-forged-exit-code');
+    fs.mkdirSync(copyRoot, { recursive: true });
+    fs.cpSync(path.join(caseBuildRoot, 'web-mobile'), path.join(copyRoot, 'web-mobile'), { recursive: true });
+    const rec = JSON.parse(fs.readFileSync(webRecordPath, 'utf8'));
+    rec.verification.cocosRawExitCode = 1;
+    fs.writeFileSync(path.join(copyRoot, 'fe003-artifact-provenance-web-mobile.json'), JSON.stringify(rec, null, 2) + '\n', 'utf8');
+    const verifyForged = runNode(verifyScript, ['--targets=web-mobile', `--repo-root=${caseDir}`, `--build-root=${copyRoot}`], caseDir);
+    assert.notEqual(verifyForged.status, 0, 'Record with cocosRawExitCode=1 MUST be rejected');
+    assert.match(verifyForged.stderr, /build_verification_flags_passed/);
   });
 });

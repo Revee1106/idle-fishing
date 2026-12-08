@@ -155,6 +155,7 @@ export function getFrontendGitInfo(repoRoot) {
         '--untracked-files=all',
         '--',
         'apps/game-client/assets',
+        'apps/game-client/.creator',
         'apps/game-client/build-configs',
         'apps/game-client/scripts',
         'apps/game-client/settings',
@@ -212,7 +213,11 @@ export function computeFrontendBuildInputs(repoRoot, target, allowlistRelPaths, 
     'apps/game-client/scripts/verify-build-artifacts.mjs',
   ]);
 
-  for (const dirRel of ['apps/game-client/settings', 'apps/game-client/profiles']) {
+  for (const dirRel of [
+    'apps/game-client/.creator',
+    'apps/game-client/settings',
+    'apps/game-client/profiles',
+  ]) {
     const fullDir = path.join(repoRoot, dirRel);
     for (const rel of walkRelativeFiles(fullDir, fullDir)) {
       inputSet.add(`${dirRel}/${rel}`);
@@ -292,180 +297,68 @@ export function auditStagedRuntimeDist(stagingDir) {
   };
 }
 
-export function createTrustedBuildArtifactRecord({
-  repoRoot,
-  clientRoot,
-  buildRoot,
-  target,
-  allowlistRelPaths,
-  stagingDir,
-  outDir,
-  cocosExe,
-  cocosRawExitCode,
-  buildDurationMs,
-  structuralIsolationAuditStatus,
-  wechatStaticAuditStatus,
-}) {
-  const cfgMeta = TARGET_CONFIGS[target];
-  if (!cfgMeta) {
-    throw new Error(`Unsupported target "${target}"`);
+export function verifyFrontendCandidateShaRelation(repoRoot, recordedHeadSha, currentHeadSha) {
+  if (!recordedHeadSha || !/^[0-9a-f]{40}$/i.test(recordedHeadSha)) {
+    return {
+      ok: false,
+      mode: 'INVALID_RECORDED_SHA',
+      detail: `Invalid recorded frontendCandidateSha: ${recordedHeadSha ?? 'missing'}`,
+    };
   }
-  const gitRes = verifyBe009GitProvenance(repoRoot);
-  if (!gitRes.ok) {
-    throw new Error(`Cannot emit artifact provenance: BE-009 git check failed (${gitRes.reason})`);
+  if (recordedHeadSha === currentHeadSha) {
+    return {
+      ok: true,
+      mode: 'EXACT',
+      detail: `exact HEAD match (${currentHeadSha})`,
+    };
   }
-  const frontendGit = getFrontendGitInfo(repoRoot);
-  if (!frontendGit.ok) {
-    throw new Error(`Cannot emit artifact provenance: frontend git check failed (${frontendGit.reason})`);
+  const ancestorCheck = spawnSync('git', ['merge-base', '--is-ancestor', recordedHeadSha, currentHeadSha], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+  if (ancestorCheck.status !== 0) {
+    return {
+      ok: false,
+      mode: 'NOT_ANCESTOR',
+      detail: `recorded build SHA ${recordedHeadSha} is not an ancestor of current HEAD ${currentHeadSha}`,
+    };
   }
-
-  const runtimeProvPath = path.join(buildRoot, 'fe003-runtime-provenance.json');
-  if (!fs.existsSync(runtimeProvPath)) {
-    throw new Error(`Cannot emit artifact provenance: missing runtime provenance (${runtimeProvPath})`);
+  const diffRes = spawnSync('git', ['diff', '--name-only', recordedHeadSha, currentHeadSha], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+  if (diffRes.status !== 0) {
+    return {
+      ok: false,
+      mode: 'GIT_DIFF_FAILED',
+      detail: `git diff failed between ${recordedHeadSha} and ${currentHeadSha}: ${diffRes.stderr}`,
+    };
   }
-  const runtimeProvRaw = fs.readFileSync(runtimeProvPath, 'utf8');
-  const runtimeProvSha256 = sha256Text(runtimeProvRaw);
-  const runtimeProv = JSON.parse(runtimeProvRaw);
-  if (
-    runtimeProv?.schema !== 'fe003-runtime-provenance-v1' ||
-    runtimeProv?.provenanceSource !== 'CLEAN_SOURCE_BUILD' ||
-    runtimeProv?.builtDuringSync !== true ||
-    runtimeProv?.frozenFingerprintVerified !== true
-  ) {
-    throw new Error('Cannot emit artifact provenance: runtime provenance is not a verified CLEAN_SOURCE_BUILD');
+  const changedPaths = diffRes.stdout
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (changedPaths.length === 0) {
+    return {
+      ok: false,
+      mode: 'EMPTY_COMMIT_DRIFT',
+      detail: `HEAD changed (${recordedHeadSha} -> ${currentHeadSha}) with zero file changes`,
+    };
   }
-
-  const toolchain = getActualToolchainMetadata(repoRoot);
-  const cocosExeSha256 = cocosExe && fs.existsSync(cocosExe) ? sha256FileChunked(cocosExe) : null;
-  if (!cocosExeSha256) {
-    throw new Error(`Cannot emit artifact provenance: missing CocosCreator executable (${cocosExe})`);
+  const nonReportPaths = changedPaths.filter((p) => !/^reports\/frontend\//.test(p));
+  if (nonReportPaths.length > 0) {
+    return {
+      ok: false,
+      mode: 'NON_REPORT_CHANGES',
+      detail: `non-report paths changed after build (${recordedHeadSha} -> ${currentHeadSha}): ${JSON.stringify(nonReportPaths.slice(0, 10))}`,
+    };
   }
-
-  const be009Inputs = computeBe009InputDigest(repoRoot, gitRes.verifiedBe009Sha, toolchain);
-  if (!be009Inputs.ok || be009Inputs.inputDigestSha256 !== runtimeProv.inputDigestSha256) {
-    throw new Error('Cannot emit artifact provenance: BE-009 inputDigest mismatch against runtime provenance');
-  }
-
-  const rtParity = verifyRuntimeDistDirectoryParity(repoRoot);
-  const fpErrors = rtParity.ok ? verifyAgainstFrozenBe009Fingerprint(rtParity, toolchain) : rtParity.errors;
-  if (fpErrors.length > 0) {
-    throw new Error(`Cannot emit artifact provenance: runtime-dist fingerprint error: ${fpErrors.join('; ')}`);
-  }
-
-  const frontendInputs = computeFrontendBuildInputs(
-    repoRoot,
-    target,
-    allowlistRelPaths,
-    toolchain,
-    cocosExeSha256
-  );
-  if (!frontendInputs.ok) {
-    throw new Error(`Cannot emit artifact provenance: ${frontendInputs.reason}`);
-  }
-
-  const stagingAssetsInv = collectDirectoryInventory(path.join(stagingDir, 'assets'));
-  let stagingRtAudit = null;
-  if (cfgMeta.includesRuntimeDist) {
-    stagingRtAudit = auditStagedRuntimeDist(stagingDir);
-    if (!stagingRtAudit.ok) {
-      throw new Error(
-        `Cannot emit artifact provenance: staging runtime-dist failed frozen BE-009 verification (${JSON.stringify(stagingRtAudit)})`
-      );
-    }
-  }
-
-  const outputInv = collectDirectoryInventory(outDir);
-  if (outputInv.fileCount === 0) {
-    throw new Error(`Cannot emit artifact provenance: empty build output directory (${outDir})`);
-  }
-
-  const record = {
-    schema: ARTIFACT_PROVENANCE_SCHEMA,
-    builtAtUtc: new Date().toISOString(),
-    buildStatus: 'PASS',
-    target,
-    outName: cfgMeta.outName,
-    platform: String(frontendInputs.parsedConfig.platform || cfgMeta.outName),
-    isFormalTarget: cfgMeta.isFormal,
-    outputDirectory: path.relative(repoRoot, outDir).replace(/\\/g, '/'),
-    frontendCandidateSha: frontendGit.headSha,
-    frontendBranch: frontendGit.branch,
-    frontendBuildInputs: {
-      cleanBuildInputs: frontendGit.cleanBuildInputs,
-      dirtyBuildInputPaths: frontendGit.dirtyBuildInputPaths,
-      inputFileCount: frontendInputs.fileCount,
-      frontendBuildInputDigestSha256: frontendInputs.frontendBuildInputDigestSha256,
-    },
-    be009Runtime: {
-      backendBaseline: 'BE-009',
-      backendFrozenSha: FROZEN_BE009_RUNTIME_FINGERPRINT.backendFrozenSha,
-      backendVerifiedSha: gitRes.verifiedBe009Sha,
-      frozenFingerprintSchema: FROZEN_BE009_RUNTIME_FINGERPRINT.schema,
-      frozenFingerprintVerified: true,
-      be009InputDigestSha256: be009Inputs.inputDigestSha256,
-      syncedFileCount: rtParity.fileCount,
-      mjsModuleCount: rtParity.mjsCount,
-      dmtsDeclarationCount: rtParity.dmtsCount,
-      combinedManifestSha256: rtParity.combinedManifestSha256,
-      contractsDistIndexDtsSha256: rtParity.contractsDistIndexDtsSha256,
-    },
-    buildConfig: {
-      relativePath: frontendInputs.buildConfigRelPath,
-      sha256: frontendInputs.buildConfigSha256,
-      platform: String(frontendInputs.parsedConfig.platform || ''),
-      outputName: String(frontendInputs.parsedConfig.outputName || ''),
-      buildPath: String(frontendInputs.parsedConfig.buildPath || ''),
-      startScene: String(frontendInputs.parsedConfig.startScene || ''),
-      scenes: Array.isArray(frontendInputs.parsedConfig.scenes) ? frontendInputs.parsedConfig.scenes : [],
-    },
-    toolchain: {
-      ...toolchain,
-      cocosCreatorExePath: cocosExe,
-      cocosCreatorExeSha256: cocosExeSha256,
-    },
-    stagingRuntimeSource: {
-      stagingDirRelative: path.relative(repoRoot, stagingDir).replace(/\\/g, '/'),
-      provenanceSource: runtimeProv.provenanceSource,
-      runtimeProvenancePath: path.relative(repoRoot, runtimeProvPath).replace(/\\/g, '/'),
-      runtimeProvenanceSha256: runtimeProvSha256,
-      trustedCacheManifestSha256: runtimeProv.trustedCacheManifestSha256,
-      stagingAssetsFileCount: stagingAssetsInv.fileCount,
-      stagingAssetsTotalBytes: stagingAssetsInv.totalBytes,
-      stagingAssetsManifestSha256: stagingAssetsInv.bundleDigestSha256,
-      stagingRuntimeDistIncluded: cfgMeta.includesRuntimeDist,
-      stagingRuntimeDistFileCount: stagingRtAudit ? stagingRtAudit.fileCount : 0,
-      stagingRuntimeDistMjsCount: stagingRtAudit ? stagingRtAudit.mjsCount : 0,
-      stagingRuntimeDistCombinedManifestSha256: stagingRtAudit ? stagingRtAudit.combinedManifestSha256 : null,
-    },
-    artifactFileCount: outputInv.fileCount,
-    artifactTotalBytes: outputInv.totalBytes,
-    bundleDigestSha256: outputInv.bundleDigestSha256,
-    artifactFiles: outputInv.entries,
-    verification: {
-      cocosRawExitCode,
-      missingClassDetected: false,
-      buildDurationMs,
-      structuralIsolationAuditStatus,
-      wechatStaticAuditStatus,
-      runtimeProvenanceVerified: true,
-    },
-    trustBoundary: {
-      protectsAgainst: [
-        'build_errors',
-        'stale_or_wrong_target_artifacts',
-        'source_or_config_mismatch',
-        'post_build_bundle_tampering_or_file_drift',
-      ],
-      doesNotProtectAgainst: [
-        'simultaneous_malicious_forgery_of_bundle_and_local_record_or_scripts_without_external_PKI_signature',
-      ],
-    },
+  return {
+    ok: true,
+    mode: 'PURE_DOCS_DESCENDANT',
+    changedReportFiles: changedPaths.length,
+    detail: `current HEAD ${currentHeadSha} is a pure frontend-report archive descendant of build SHA ${recordedHeadSha} (${changedPaths.length} reports/frontend/* files)`,
   };
-
-  const recordPath = getArtifactProvenanceRecordPath(buildRoot, target);
-  fs.mkdirSync(path.dirname(recordPath), { recursive: true });
-  fs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + '\n', 'utf8');
-  return { recordPath, record };
 }
 
 export function verifyFinalBuildArtifactProvenance({
@@ -600,8 +493,11 @@ export function verifyFinalBuildArtifactProvenance({
       : `combined=${rtParity.combinedManifestSha256} recordCombined=${record.be009Runtime?.combinedManifestSha256}`
   );
 
-  // Frontend candidate SHA & workspace build inputs
+  // Frontend candidate SHA (exact match OR pure reports/frontend/* archive descendant) & workspace build inputs
   const frontendGit = getFrontendGitInfo(repoRoot);
+  const shaRelation = frontendGit.ok
+    ? verifyFrontendCandidateShaRelation(repoRoot, record.frontendCandidateSha, frontendGit.headSha)
+    : { ok: false, mode: 'GIT_UNAVAILABLE', detail: frontendGit.reason };
   const frontendInputs = computeFrontendBuildInputs(
     repoRoot,
     target,
@@ -609,16 +505,19 @@ export function verifyFinalBuildArtifactProvenance({
     toolchain,
     actualCocosExeSha
   );
-  const frontendSourceMatch =
-    frontendGit.ok &&
+  const inputDigestMatches =
     frontendInputs.ok &&
-    record.frontendCandidateSha === frontendGit.headSha &&
     record.frontendBuildInputs?.frontendBuildInputDigestSha256 === frontendInputs.frontendBuildInputDigestSha256;
+  const inputsAreClean =
+    frontendGit.ok &&
+    frontendGit.cleanBuildInputs === true &&
+    record.frontendBuildInputs?.cleanBuildInputs === true;
+  const frontendSourceMatch = frontendGit.ok && shaRelation.ok && frontendInputs.ok && inputDigestMatches && inputsAreClean;
   addCheck(
     'frontend_candidate_sha_and_inputs_match',
     frontendSourceMatch,
     frontendGit.ok && frontendInputs.ok
-      ? `head=${frontendGit.headSha} recordHead=${record.frontendCandidateSha} inputMatch=${record.frontendBuildInputs?.frontendBuildInputDigestSha256 === frontendInputs.frontendBuildInputDigestSha256}`
+      ? `${shaRelation.mode}: ${shaRelation.detail}; inputMatch=${inputDigestMatches}; cleanInputs=${inputsAreClean}`
       : frontendGit.reason || frontendInputs.reason
   );
 
@@ -640,7 +539,9 @@ export function verifyFinalBuildArtifactProvenance({
   );
 
   // Verification flags recorded at build time
+  const cocosCode = record.verification?.cocosRawExitCode;
   const buildFlagsValid =
+    (cocosCode === 0 || cocosCode === 36) &&
     record.verification?.runtimeProvenanceVerified === true &&
     record.verification?.missingClassDetected === false &&
     (!cfgMeta.runsStructuralAudit || record.verification?.structuralIsolationAuditStatus === 'PASS') &&
