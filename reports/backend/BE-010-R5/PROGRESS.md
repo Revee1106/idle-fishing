@@ -34,4 +34,4 @@
 | 4 | A2 审计最小独立验证（AUDIT-02/03/04） | `DONE` | `evidence/design-probes-a2/`（`3/3 RED`） |
 | 5 | 五项设计收口 `R5-DESIGN-01～05` | `DONE` | `TIME_COORDINATE_PROOF.md`、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md`、`DESIGN_REVIEW_RESPONSE.md`、`LIFECYCLE` §5–§7、`PROPOSED` §3 |
 | 6 | 设计文档终校与验收方案更新 | `DONE` | 10 份原文档 + 4 份新增文档 |
-| 7 | 受保护范围检查、提交并推送 | 见提交记录 | 仅 `reports/backend/BE-010-R5/`；零生产源码改动 |
+| 7 | 受保护范围检查、提交并推送 | `DONE` | 任务书提交 `41f15b3`；A2 交付提交 `46dce77`；已推送 `origin/dev/be-010`（远端 `46dce77`）；仅 `reports/backend/BE-010-R5/`，零生产源码改动 |
