@@ -21,8 +21,9 @@
 - **A — 正式冻结/批准文档**：正式基线、负责人决策登记、冻结授权、最终验收报告。
 - **B — 用户明确确认**：历史对话中用户直接确认；若当前仅能检索到摘要，需在证据索引标明“摘要可见、逐字原文待核”。
 - **C — 任务/实现报告**：可证明交付、测试或分支状态，不能单独证明产品决策由用户批准。
-- **D — 助手建议/推断**：不能作为用户决策。
-- **E — 尚未恢复的原始证据**：待进一步检索。
+- **D — 历史助手审核/对话摘要**：可记录当时助手曾给出的审核结论，但不能替代正式独立审核报告，也不能证明用户最终批准。
+- **E — 助手建议/推断**：不能作为用户决策。
+- **F — 尚未恢复的原始证据**：待进一步检索。
 
 ## 1. 模型池与动态角色分配
 
@@ -49,7 +50,7 @@
 ### DL-MOD-003 — 独立审核不得由本任务实现者自审替代
 
 - 状态：`ACTIVE`
-- 证据：B（2026-11-26 用户接受阶段性审核分工并要求审核独立于实现者；2026-12-07 用户明确不允许由 FE-003 实现者 Gemini Neon High 承担该候选的独立审核）。
+- 证据：B（2026-12-07 用户明确指出 FE-003 的实现者 Gemini Neon High 不能承担该候选的独立审核；2026-11-26 的模型安排作为不同模型阶段分工的历史佐证）。
 - 独立审核模型按任务和当时额度动态选择，不固定为某一家或某个模型。
 - 同一模型/代理如果实际承担了该候选的实现，不得再把它对自身实现的检查标记为独立验收。
 - 实现者自测、实现者自审、项目主控预审、独立审核是不同环节，报告必须分别标注。
@@ -58,7 +59,7 @@
 ### DL-MOD-004 — 用户保留最终产品决策与授权权
 
 - 状态：`ACTIVE`
-- 证据：B（2026-11-28 用户确认事务性冻结、Git、推送、哈希归档、跨电脑恢复等工作可由公司 LLM 承担，最终决策/验收由用户负责；2026-12-07/08 的项目授权边界再次确认）。
+- 证据：C（2026-12-07 项目恢复/审核材料明确写明“等待项目负责人正式裁决”，且未执行冻结、合并或创建 tag）；当前项目授权边界也要求负责人明确裁决。2026-11-28 所谓用户原始表述尚未恢复到逐字原文，不再将其记为已核实的 B 级用户原话。
 - AI 可负责分析、设计草案、任务制定、实现、预审、独立审核和证据整理。
 - 产品规则变更、正式任务启动授权、最终裁决、冻结、合并 main、创建 tag 等高影响动作仍按用户明确授权执行。
 - 任何模型不得因额度充足、前置 READY 或任务报告建议而自行扩大授权。
@@ -66,13 +67,15 @@
 ### DL-MOD-005 — 历史模型安排是任务快照，不是永久配置
 
 - 状态：`ACTIVE`（历史事实）；具体角色安排为历史记录
-- 证据：B（历史对话摘要，逐字原文待按证据索引核对）
-- 2026-11-26：阶段性安排为 Gemini Neon High 前端开发、DeepSeek 4.1 Flash 1017 初审、GPT-6.2 Astra High 复审；用户接受的是阶段性流程，并明确不能将临时分工升级为永久固定。
-- 2026-12-03：BE-005 执行者由 DeepSeek 调整为 Codex 6.2 Sol High。
-- 2026-12-04：因 DeepSeek 额度耗尽，BE-008 执行权切换至 Codex 6.2 Sol High；同日阶段性安排中，DeepSeek 承担 BE-009 整改、Codex 承担 FE-002 审核、Gemini 承担 FE-002 前端实现。
-- 2026-12-07：阶段性采用 ChatGPT 负责总体设计/任务制定/技术裁决/交付预审，DeepSeek 负责后端，Gemini Neon High 负责前端，Claude Opus 5.5 负责独立质量验收。
-- Codex 与 Claude Opus 5.5 是历史阶段实际使用过的模型/工具记录，不因此自动加入 2026-12-08 用户列出的当前主要模型池。
-- 以上记录用于追溯“当时谁做了什么”，不得作为未来任务的固定分工。
+- 证据：B/D（以下用户消息由历史对话检索摘要恢复；部分逐字原文待核。助手补充的角色说明单独标记为 D，不视为用户决定）
+- 2026-11-26：用户阶段性指定 Gemini Neon High 开发前端、DeepSeek 4.1 Flash 1017 初审、ChatGPT GPT-6.2 Astra High 复审；这是当时任务安排，不构成永久职责。
+- 2026-11-27：用户接受 REWORK-05 后跳过 DeepSeek、直接由 Astra 审核；同日因 Codex 五小时额度不足切换到 Gemini 新会话审核，随后又因 Opus 额度不足切回 Codex/Astra。具体逐字上下文仍待补。
+- 2026-12-03 14:00：用户明确将 BE-005 执行人由 DeepSeek 4.1 Flash 1017 改为 Codex 6.2 Sol High。
+- 2026-12-04 04:25：用户明确说明 DeepSeek 额度用完，要求 GPT-6.2 Sol High 接手 BE-008。
+- 2026-12-04：BE-009/FE-002 的并行分工记录为 Codex 处理后端 BE-009、Gemini Neon High 处理前端 FE-002；该项目前恢复到的来源主要是任务/交接材料，不能当作永久角色。
+- 2026-12-07：用户当时列出的阶段安排为 ChatGPT 总体设计/裁决、DeepSeek 后端、Gemini Neon High 前端、Claude Opus 5.5 独立质量验收；同日用户说明 Opus 5.5 额度用完，触发审核模型切换。
+- Codex 6.2 Sol High 与 Claude Opus 5.5 是历史阶段实际使用过的模型/工具记录，不因此自动加入 2026-12-08 用户列出的当前主要模型池。
+- 以上记录用于追溯“当时谁做了什么”，不得作为未来任务的固定分工；Gemini Hydrogen High 当前属于主要模型池，但尚未恢复其历史任务角色分配。
 
 ## 2. 产品定位与玩法边界
 
@@ -211,17 +214,17 @@
 | S1-GATE-01 | PASS / FROZEN | 仅 BE-001 + FE-001 第一批，不代表整个 S1 或发行完成 | `DECISIONS.md`、`docs/interfaces/21` |
 | BE-002 | `BE-002_CONDITIONAL_PASS` | A/B/C 生产实现与独立审核 PASS；完整 IF-002 目标运行时/业务门禁未全部通过；G2-01/02、G3-03/04 等保留 NOT_RUN，ISS-007/008/009 OPEN | [FINAL_DISPOSITION](https://github.com/Revee1106/idle-fishing/blob/dev/be-002/reports/backend/BE-002-FINAL/FINAL_DISPOSITION.md)；冻结运行时源码 SHA `6231b324bb6b2afbe94d3bd4af4dbeb46086f7d9`；dev/be-002 HEAD `492c7f9f6bcaaa34d55e44fe7d6099764a3352ff` |
 | BE-003 | `DI-01 APPROVED`；整体最终状态 `NEEDS_EVIDENCE` | M01-M03 纯模型/配置认证完成其报告范围；BE003-DI-01 将等待速率上界认证从 RELEASE 阻塞收口；FSM、M04-M08、完整结算/存档/离线/广告仍未在该任务报告范围内完成 | [BE003-DI-01](https://github.com/Revee1106/idle-fishing/blob/dev/be-003/reports/backend/BE-003/BE003-DI-01.md)；[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-003/reports/backend/BE-003/ISSUE_REPORT.md)；dev/be-003 HEAD `143b4ea4494454e4be462fb05b0335f639189a43` |
-| BE-004 | `FINAL_PASS / FROZEN`（任务范围） | M04/M05/M06、零活动度种群与对抗工作上界认证；R1 修复原 RELEASE 允许超预算计划的问题；不代表 FSM/结算/真机门禁通过 | [R1_REMEDIATION](https://github.com/Revee1106/idle-fishing/blob/dev/be-004/reports/backend/BE-004/R1_REMEDIATION.md)；[ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-004/reports/backend/BE-004/ACCEPTANCE_MATRIX.md)；冻结候选/dev/be-004 HEAD `825f2772693e431b17988843e8e12f63014ed1a2` |
-| BE-005 | `FINAL_PASS / FROZEN` | M07/M08 经验、纪录、升级、经济计算；失败经验按首个失败节点，物理必败为 0；BigInt 业务整数；执行模型曾按额度切换 | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-005/reports/backend/BE-005/IMPLEMENTATION_REPORT.md)；[ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-005/reports/backend/BE-005/ACCEPTANCE_MATRIX.md)；冻结 SHA/dev/be-005 HEAD `f92cf6b406b60c4c6fea52f334ae77725e6fc910` |
-| BE-006 | `FINAL_PASS / FROZEN` | 正式钓鱼状态机、时间推进、暂停/恢复/取消及阶段节点；完整结算由 BE-007 承接 | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-006/reports/backend/BE-006/IMPLEMENTATION_REPORT.md)；[SETTLEMENT_HANDOFF](https://github.com/Revee1106/idle-fishing/blob/dev/be-006/reports/backend/BE-006/SETTLEMENT_HANDOFF.md)；冻结 SHA/dev/be-006 HEAD `1571892d37e4845dfbebd576165891b594e7b771` |
-| BE-007 | `FINAL_PASS / FROZEN` | 正式结算、鱼获归属、档案/纪录、XP/奖励/成就、流水与离线归因；阻塞问题为 0，非阻塞观察及平台门禁保留 | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/IMPLEMENTATION_REPORT.md)；[ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/ACCEPTANCE_MATRIX.md)；冻结 SHA/dev/be-007 HEAD `678dfd956e8682240fd9fa235aeb95436ea30cb5` |
+| BE-004 | `REVIEW_PASS_REPORTED / OWNER_FREEZE_NOT_VERIFIED` | 2026-12-03 用户提交候选 `825f277...` 并说等待独立审核；历史助手审核随后报告 `BE-004_FINAL_PASS`（64/64）。仓库仅找到实现/自审/问题/验收/R1 整改材料，未找到独立审核报告或负责人冻结授权；BE-005 实施报告后来将该 SHA 作为冻结基线使用。G2、目标端、FSM/结算、SAVE-T06 等仍有 NOT_RUN | [R1_REMEDIATION](https://github.com/Revee1106/idle-fishing/blob/dev/be-004/reports/backend/BE-004/R1_REMEDIATION.md)、[SELF_REVIEW](https://github.com/Revee1106/idle-fishing/blob/dev/be-004/reports/backend/BE-004/SELF_REVIEW.md)、[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-004/reports/backend/BE-004/ISSUE_REPORT.md)、[BE-005 下游基线引用](https://github.com/Revee1106/idle-fishing/blob/dev/be-005/reports/backend/BE-005/IMPLEMENTATION_REPORT.md)；候选 `825f2772693e431b17988843e8e12f63014ed1a2` |
+| BE-005 | `REVIEW_PASS_REPORTED / OWNER_FREEZE_NOT_VERIFIED` | 用户于 2026-12-03 14:21 提交 `f92cf6...` 并等待独立审核；历史助手审核于 14:23 报告 `BE-005_FINAL_PASS`。仓库仅找到实现/自审/问题/验收材料，未找到独立审核报告或负责人冻结授权；BE-006 实施报告后来将该 SHA 作为已独立通过的冻结基线。G2 完整业务/目标端、SAVE-T06、G3 等仍 NOT_RUN | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-005/reports/backend/BE-005/IMPLEMENTATION_REPORT.md)、[SELF_REVIEW](https://github.com/Revee1106/idle-fishing/blob/dev/be-005/reports/backend/BE-005/SELF_REVIEW.md)、[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-005/reports/backend/BE-005/ISSUE_REPORT.md)、[BE-006 下游基线引用](https://github.com/Revee1106/idle-fishing/blob/dev/be-006/reports/backend/BE-006/IMPLEMENTATION_REPORT.md)；候选 `f92cf6b406b60c4c6fea52f334ae77725e6fc910` |
+| BE-006 | `REVIEW_PASS_REPORTED / OWNER_FREEZE_NOT_VERIFIED` | 用户于 2026-12-03 14:47 提交 `1571892...` 并等待独立审核；历史助手审核于 14:49 报告 `BE-006_FINAL_PASS`。仓库仅找到实现/自审/问题/验收/结算交接材料，未找到独立审核报告或负责人冻结授权；BE-007 实施报告后来将该 SHA 作为 BE-006 FINAL_PASS 冻结基线。实际结算、XP/奖励归属、存档恢复、真机和发行门禁仍由后续任务承接/NOT_RUN | [IMPLEMENTATION_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-006/reports/backend/BE-006/IMPLEMENTATION_REPORT.md)、[SELF_REVIEW](https://github.com/Revee1106/idle-fishing/blob/dev/be-006/reports/backend/BE-006/SELF_REVIEW.md)、[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-006/reports/backend/BE-006/ISSUE_REPORT.md)、[BE-007 下游基线引用](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/IMPLEMENTATION_REPORT.md)；候选 `1571892d37e4845dfbebd576165891b594e7b771` |
+| BE-007 | `BE-007_R2_READY_FOR_INDEPENDENT_REVIEW`（非 FINAL_PASS） | R1 候选 `9a087ad...` 的独立审核发现 R2-01 累计升级上限缺口；R2 候选 `678dfd...` 修复并达到 60/60，但用户于 2026-12-04 02:35 明确仍在等待独立审核。远端仅找到实现者 SELF_REVIEW、验收矩阵和 R2 整改报告，未找到独立审核报告或负责人冻结授权；ISS-006 延期、ISS-007/008/009 OPEN，SAVE-T06 与平台门禁未完成 | [R2_REMEDIATION](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/R2_REMEDIATION.md)、[SELF_REVIEW](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/SELF_REVIEW.md)、[ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/ACCEPTANCE_MATRIX.md)、[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-007/reports/backend/BE-007/ISSUE_REPORT.md)；候选 `678dfd956e8682240fd9fa235aeb95436ea30cb5` |
 | BE-008 | `BE-008_R2_READY_FOR_REVIEW`（非 FINAL_PASS） | R2 包含广告资格与命令共用同步纯读取检查、FROZEN 初始化门禁等；远端候选已推送，但不得从验收矩阵中的 PASS 子项推导整体 FINAL_PASS | [ACCEPTANCE_MATRIX](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ACCEPTANCE_MATRIX.md)；[ISSUE_REPORT](https://github.com/Revee1106/idle-fishing/blob/dev/be-008/reports/backend/BE-008/ISSUE_REPORT.md)；候选/dev/be-008 HEAD `90fb179b029bbe3a894118bfe2fd93d53eacec3d` |
 | BE-009 | FINAL_PASS / FROZEN | 存档一致性、恢复和对象身份完整性；正式冻结代码 SHA 见上文 | `reports/backend/BE-009-FINAL/` |
 | FE-002 | FINAL_PASS / FROZEN | 前端重试、正式/开发隔离和交互验收；冻结时消费 BE-008 基线 | `reports/frontend/FE-002-FINAL/` |
 | BE-010 | F07 设计返工待独立审核 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW`；未冻结，R5-B 未授权 | `dev/be-010` 的 R5 报告 |
 | FE-003 | R3 候选待独立审核 | `FE-003_R3_READY_FOR_REVIEW`；未 FINAL_PASS，FE-004 未授权 | `dev/fe-003` 的 R3 报告 |
 
-> 以上任务行是项目状态/裁决索引，不表示每项底层实现细节都已由用户逐字确认。报告只证明其记录范围内的交付和证据；存在“待补专项证据”时不得推断 PASS。
+> 以上任务行严格区分实现/自审、历史助手独立审核结论、下游任务基线引用和负责人最终授权。历史助手曾给出 REVIEW PASS，不等于负责人已经批准冻结；下游报告把某 SHA 当作冻结基线，也只证明当时的工程依赖关系。没有独立审核原始材料或负责人冻结授权时，不得把任务登记为正式 FROZEN。
 
 ## 5. 工程治理原则
 
