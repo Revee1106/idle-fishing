@@ -54,7 +54,7 @@ R3-01（构建产物可信来源闭环）与 R3-02（开发入口 RecoveryOwner�
 ## 6. 项目治理状态
 
 - PM-001 基础上下文文档已提交初稿。
-- PM-001-A 历史决策重建：`PARTIAL_RECOVERY_COMPLETE / EVIDENCE_GAPS_REMAIN`；决策台账、证据索引、缺口清单和冲突清单已提交首轮版本。
+- PM-001-A 历史决策重建：`PARTIAL_RECOVERY_COMPLETE / EVIDENCE_GAPS_REMAIN`；决策台账、证据索引、缺口清单和冲突清单已提交首轮版本。新增纠错：BE-004/005/006 仅保留历史助手 review PASS 及下游冻结基线引用，负责人冻结授权未恢复；BE-007 R2 仍待独立审核。
 - PM-001 整体尚未进入独立审核；须先处理关键证据缺口，再统一审核。
 
 ## 7. 下一步
