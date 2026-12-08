@@ -5,20 +5,20 @@
 [FE-003 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe003-runtime-provenance.json
 [FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
 ▶ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008)
-  ✔ R1-02-01: Same-generation idempotent replay via original envelope and opaque retryHandle never double-charges (95.0567ms)
-  ✔ R1-02-02: Same-generation SAVE_UNCERTAIN -> FROZEN -> recoverStandard -> retryHandle replays safely (34.6806ms)
-  ✔ R1-02-03 & R1-02-04: Rejects old envelope & handle after delete + startNewGame even when seq/rev match and gold/capacity suffice (300 stays 300, 0 app.dispatch calls) (31.963ms)
-  ✔ R1-02-05: Rejects unknown-origin naked envelopes and re-wrapped clones with 0 app.dispatch calls (26.3745ms)
-  ✔ R1-02-06: Saved envelope snapshot is deeply immutable against caller mutation (25.4093ms)
-  ✔ R1-02-07: Cross-controller and cross-application instance retry contexts are rejected with 0 dispatch calls (46.9926ms)
-  ✔ R1-02-08 & R1-02-09: Post-publish synchronous listener drift to ERROR or DELETED cancels retry with 0 app.dispatch calls (26.6985ms)
-  ✔ R1-02-10: Destroy invalidates retry context and late dispatch response after generation change does not pollute new UI (25.7427ms)
-✔ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008) (315.28ms)
+  ✔ R1-02-01: Same-generation idempotent replay via original envelope and opaque retryHandle never double-charges (177.6873ms)
+  ✔ R1-02-02: Same-generation SAVE_UNCERTAIN -> FROZEN -> recoverStandard -> retryHandle replays safely (50.1905ms)
+  ✔ R1-02-03 & R1-02-04: Rejects old envelope & handle after delete + startNewGame even when seq/rev match and gold/capacity suffice (300 stays 300, 0 app.dispatch calls) (34.0359ms)
+  ✔ R1-02-05: Rejects unknown-origin naked envelopes and re-wrapped clones with 0 app.dispatch calls (29.658ms)
+  ✔ R1-02-06: Saved envelope snapshot is deeply immutable against caller mutation (30.2919ms)
+  ✔ R1-02-07: Cross-controller and cross-application instance retry contexts are rejected with 0 dispatch calls (44.6337ms)
+  ✔ R1-02-08 & R1-02-09: Post-publish synchronous listener drift to ERROR or DELETED cancels retry with 0 app.dispatch calls (29.2513ms)
+  ✔ R1-02-10: Destroy invalidates retry context and late dispatch response after generation change does not pollute new UI (24.6035ms)
+✔ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008) (423.8632ms)
 ▶ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008)
-  ✔ R1-03-01..05: Drift A->B->C updates authoritative preview directly, blocks old confirmations & STANDARD, and completes on manual C (43.3869ms)
-  ✔ R1-03-06 & R1-03-07: Unconfirmable preview and non-corrupt FROZEN are safely gated (59.3176ms)
-  ✔ R1-03-08: Mismatched RecoveryResult preview vs authoritative ReadApi persistence never opens reconfirmation, and destroy invalidates (34.1096ms)
-✔ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008) (137.5473ms)
+  ✔ R1-03-01..05: Drift A->B->C updates authoritative preview directly, blocks old confirmations & STANDARD, and completes on manual C (44.5575ms)
+  ✔ R1-03-06 & R1-03-07: Unconfirmable preview and non-corrupt FROZEN are safely gated (78.3403ms)
+  ✔ R1-03-08: Mismatched RecoveryResult preview vs authoritative ReadApi persistence never opens reconfirmation, and destroy invalidates (39.5048ms)
+✔ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008) (163.1506ms)
 ℹ tests 11
 ℹ suites 2
 ℹ pass 11
@@ -26,4 +26,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 952.3634
+ℹ duration_ms 1099.8033

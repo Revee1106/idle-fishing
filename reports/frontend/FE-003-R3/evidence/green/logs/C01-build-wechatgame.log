@@ -89,61 +89,38 @@ cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-frontend\packages\game-a
 [FE-002 Build] Exe: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
 [FE-002 Build] Args: ["--project","E:\\idle-fishing-frontend\\apps\\game-client\\.build-staging\\wechatgame","--build","configPath=E:\\idle-fishing-frontend\\apps\\game-client\\build-configs\\buildConfig_wechatgame.json"]
 [FE-000 Build] Raw Exit Code: 36
-[FE-000 Build] Duration: 402162 ms
+[FE-000 Build] Duration: 232972 ms
 [FE-000 Build] Output Exists: true (E:\idle-fishing-frontend\apps\game-client\build\wechatgame)
-[FE-000 Build] Total Output: 37 files, 2498.59 KB (2558561 bytes)
-[FE-000 Build] Notice: Cocos CLI stderr contained "Workers failed to exit gracefully"
+[FE-000 Build] Total Output: 37 files, 2498.61 KB (2558572 bytes)
 --- STDOUT TAIL ---
-2026-12-8 11:44:03 - debug: // ---- build task cocos-service：onAfterBuild ----
+2026-12-8 15:03:30 - debug: // ---- build task cocos-service：onAfterBuild ----
 
-2026-12-8 11:44:03 - debug: // ---- build task cocos-service：onAfterBuild ---- (9ms)
+2026-12-8 15:03:30 - debug: // ---- build task cocos-service：onAfterBuild ---- (9ms)
 
-2026-12-8 11:44:03 - debug: cocos-service:(onAfterBuild) in 9 ms ✓, progress: 64%
+2026-12-8 15:03:30 - debug: cocos-service:(onAfterBuild) in 9 ms ✓, progress: 64%
 
-2026-12-8 11:44:03 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 64%
+2026-12-8 15:03:30 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 64%
 
-2026-12-8 11:44:03 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+2026-12-8 15:03:30 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
 
-2026-12-8 11:44:03 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (3ms)
+2026-12-8 15:03:30 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (7ms)
 
-2026-12-8 11:44:03 - debug: adsense-h5g-plugin:(onAfterBuild) in 3 ms ✓, progress: 65%
+2026-12-8 15:03:30 - debug: adsense-h5g-plugin:(onAfterBuild) in 7 ms ✓, progress: 65%
 
-2026-12-8 11:44:03 - log: Asset DB is resume!
+2026-12-8 15:03:30 - log: Asset DB is resume!
 
-2026-12-8 11:44:03 - debug: builder:build-project-total (280347ms)
+2026-12-8 15:03:30 - debug: builder:build-project-total (116047ms)
 
-2026-12-8 11:44:03 - debug: build task(wechatgame) in 280347!
+2026-12-8 15:03:30 - debug: build task(wechatgame) in 116047!
 
-2026-12-8 11:44:03 - debug: [Build Memory track]: builder:build-project-total start:248.86MB, end 237.87MB, increase: -11253.31KB
+2026-12-8 15:03:30 - debug: [Build Memory track]: builder:build-project-total start:246.05MB, end 237.74MB, increase: -8501.43KB
 
-2026-12-8 11:44:03 - debug: ================================ build Task (wechatgame) Finished in (4 min 40 s)ms ================================
+2026-12-8 15:03:30 - debug: ================================ build Task (wechatgame) Finished in (1 min 56 s)ms ================================
 
 
 --- STDERR TAIL ---
-[15096:1208/113722.310:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
-Error: [Assets] [buildEngineCommand]Workers failed to exit gracefully
-
-    at console.error (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
-    at NewConsole.error (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\asset-db\dist\worker\console.ccc:1:1536)
-    at NewConsole.error (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\console.ccc:1:2258)
-    at Socket.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\worker-pools\sub-process-manager.ccc:1:2820)
-    at Socket.emit (node:events:519:28)
-    at addChunk (node:internal/streams/readable:559:12)
-    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
-    at Socket.Readable.push (node:internal/streams/readable:390:5)
-    at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
-Error: 2026-12-8 11:44:01 - error: [buildEngineCommand]Workers failed to exit gracefully
-
-    at console.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\sentry\dist\main\main.ccc:41:45)
-    at console.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
-    at console.error (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-logger\lib\browser\index.js:1:1710)
-    at EventEmitter.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\browser\tasks.ccc:1:10717)
-    at EventEmitter.emit (node:events:519:28)
-    at EventEmitter.emit (node:domain:488:12)
-    at EventEmitter.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-worker\lib\browser.ccc:1:2415)
-    at EventEmitter.emit (node:events:519:28)
-    at EventEmitter.emit (node:domain:488:12)
-    at IpcMainImpl.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-base-ipc\dist\browser.ccc:1:3556)
+[27916:1208/145939.719:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[27916:1208/145939.719:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 
 {
   "buildDir": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\wechatgame",
@@ -167,11 +144,11 @@ Error: 2026-12-8 11:44:01 - error: [buildEngineCommand]Workers failed to exit gr
   },
   "sizes": {
     "totalFiles": 37,
-    "totalBytes": 2558561,
-    "totalKB": 2498.59,
+    "totalBytes": 2558572,
+    "totalKB": 2498.61,
     "mainFiles": 30,
-    "mainBytes": 2555964,
-    "mainKB": 2496.06,
+    "mainBytes": 2555975,
+    "mainKB": 2496.07,
     "subpackageRoot": "subpackages/spike-pack",
     "subpackageFiles": 7,
     "subpackageBytes": 2597,
@@ -263,8 +240,8 @@ Error: 2026-12-8 11:44:01 - error: [buildEngineCommand]Workers failed to exit gr
 }
 
 [WeChat Audit] PASS (10/10 checks passed)
-[FE-002-R1 Build Audit] wechatgame: status=PASS files=37 bytes=2558561 digest=cef00537593de25e44c2685270736ee5c4303ac17f0731121e9d0cf6e06ad47d launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] wechatgame: status=PASS files=37 bytes=2558572 digest=9c1230a63d5009c755d6a01a923fa0307c55bdabb93c3a8f767f22ae1b9b257d launch=db://assets/scenes/MainGame.scene
 [FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=STRUCTURAL_ISOLATION_AND_RUNTIME_SYNC_ONLY finalArtifactIntegrityVerified=false (structural audit alone does NOT verify final bundle bytes against a trusted build record; run verify-build-artifacts.mjs or pass --verify-artifact-provenance)
 [FE-002-R1 Build Audit] OVERALL: PASS
-[FE-003 Build] Trusted artifact provenance emitted & verified: E:\idle-fishing-frontend\apps\game-client\build\fe003-artifact-provenance-wechatgame.json (files=37, bundleDigest=cef00537593de25e44c2685270736ee5c4303ac17f0731121e9d0cf6e06ad47d)
+[FE-003 Build] Trusted artifact provenance emitted & verified: E:\idle-fishing-frontend\apps\game-client\build\fe003-artifact-provenance-wechatgame.json (files=37, bundleDigest=9c1230a63d5009c755d6a01a923fa0307c55bdabb93c3a8f767f22ae1b9b257d)
 [FE-000 Build] SUCCESS (Cocos raw status=36, artifact, isolation & provenance checks PASSED)

@@ -89,38 +89,38 @@ cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-frontend\packages\game-a
 [FE-002 Build] Exe: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
 [FE-002 Build] Args: ["--project","E:\\idle-fishing-frontend\\apps\\game-client\\.build-staging\\web-mobile-fe001-dev","--build","configPath=E:\\idle-fishing-frontend\\apps\\game-client\\build-configs\\buildConfig_web-mobile_fe001_dev.json"]
 [FE-000 Build] Raw Exit Code: 36
-[FE-000 Build] Duration: 244786 ms
+[FE-000 Build] Duration: 310820 ms
 [FE-000 Build] Output Exists: true (E:\idle-fishing-frontend\apps\game-client\build\web-mobile-fe001-dev)
-[FE-000 Build] Total Output: 36 files, 2720.61 KB (2785906 bytes)
+[FE-000 Build] Total Output: 36 files, 2720.61 KB (2785902 bytes)
 --- STDOUT TAIL ---
-2026-12-8 11:58:11 - debug: // ---- build task cocos-service：onAfterBuild ----
+2026-12-8 15:20:00 - debug: // ---- build task cocos-service：onAfterBuild ----
 
-2026-12-8 11:58:11 - debug: // ---- build task cocos-service：onAfterBuild ---- (11ms)
+2026-12-8 15:20:00 - debug: // ---- build task cocos-service：onAfterBuild ---- (48ms)
 
-2026-12-8 11:58:11 - debug: cocos-service:(onAfterBuild) in 11 ms ✓, progress: 58%
+2026-12-8 15:20:00 - debug: cocos-service:(onAfterBuild) in 48 ms ✓, progress: 58%
 
-2026-12-8 11:58:11 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 58%
+2026-12-8 15:20:00 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 58%
 
-2026-12-8 11:58:11 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+2026-12-8 15:20:00 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
 
-2026-12-8 11:58:11 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (4ms)
+2026-12-8 15:20:00 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (8ms)
 
-2026-12-8 11:58:11 - debug: adsense-h5g-plugin:(onAfterBuild) in 4 ms ✓, progress: 60%
+2026-12-8 15:20:00 - debug: adsense-h5g-plugin:(onAfterBuild) in 8 ms ✓, progress: 60%
 
-2026-12-8 11:58:11 - log: Asset DB is resume!
+2026-12-8 15:20:00 - log: Asset DB is resume!
 
-2026-12-8 11:58:11 - debug: builder:build-project-total (101858ms)
+2026-12-8 15:20:00 - debug: builder:build-project-total (155830ms)
 
-2026-12-8 11:58:11 - debug: build task(web-mobile-fe001-dev) in 101858!
+2026-12-8 15:20:00 - debug: build task(web-mobile-fe001-dev) in 155830!
 
-2026-12-8 11:58:11 - debug: [Build Memory track]: builder:build-project-total start:245.84MB, end 239.28MB, increase: -6720.30KB
+2026-12-8 15:20:00 - debug: [Build Memory track]: builder:build-project-total start:247.50MB, end 240.33MB, increase: -7346.27KB
 
-2026-12-8 11:58:11 - debug: ================================ build Task (web-mobile-fe001-dev) Finished in (1 min 41 s)ms ================================
+2026-12-8 15:20:00 - debug: ================================ build Task (web-mobile-fe001-dev) Finished in (2 min 35 s)ms ================================
 
 
 --- STDERR TAIL ---
-[7352:1208/115408.103:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
-[7352:1208/115408.103:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[5088:1208/151451.552:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[5088:1208/151451.552:ERROR:node_bindings.cc(380)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
 Warn: [Assets] 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
     at console.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
     at NewConsole.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\asset-db\dist\worker\console.ccc:1:1637)
@@ -132,8 +132,17 @@ Warn: [Assets] 移除插屏配置失败，将使用默认插屏进行构建。�
     at BuildTask.run (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:4767)
     at build (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\index.ccc:1:4763)
     at Ipc.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\msg-util.ccc:1:210)
-2026-12-8 11:58:11 - warn: 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
+2026-12-8 15:20:00 - warn: 移除插屏配置失败，将使用默认插屏进行构建。激活移除插屏功能请前往 项目 -> 构建发布 -> 编辑构建项目配置 完善相关信息。
 
+Recovery window failed.
+SyntaxError: C:\Users\WANGWENJIE10\.CocosCreator\editor\window.json: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at _readFile (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\fs-extra\node_modules\jsonfile\index.js:25:16)
+    at Object.startup (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\creator\dist\windows\protected\browser.ccc:1:3561)
+    at Object.window (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\creator\dist\startup\protected\browser\index.ccc:1:1120)
+    at async Promise.all (index 1)
+    at launch (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\launch\dist\launch.js:1:1276)
+    at C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\launch\dist\index.js:1:1208
 
-[FE-003 Build] Trusted artifact provenance emitted & verified: E:\idle-fishing-frontend\apps\game-client\build\fe003-artifact-provenance-web-mobile-fe001-dev.json (files=36, bundleDigest=76573b0ca897878cbe88b784d8894fc56ae14c958492945948d9b162ec9aa3dc)
+[FE-003 Build] Trusted artifact provenance emitted & verified: E:\idle-fishing-frontend\apps\game-client\build\fe003-artifact-provenance-web-mobile-fe001-dev.json (files=36, bundleDigest=8f41359eb07b718c0a1deffb69cf4e922e582efd2823b53af0d0b42935e0f0e5)
 [FE-000 Build] SUCCESS (Cocos raw status=36, artifact, isolation & provenance checks PASSED)

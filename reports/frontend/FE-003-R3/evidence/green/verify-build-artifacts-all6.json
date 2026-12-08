@@ -2,7 +2,7 @@
   "schema": "fe003-r3-final-artifact-gate-v1",
   "provenanceSchema": "fe003-build-artifact-provenance-v1",
   "verificationScope": "FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE",
-  "verifiedAtUtc": "2026-12-08T04:02:48.713Z",
+  "verifiedAtUtc": "2026-12-08T07:26:21.425Z",
   "repoRoot": "E:\\idle-fishing-frontend",
   "buildRoot": "E:\\idle-fishing-frontend\\apps\\game-client\\build",
   "overallStatus": "PASS",
@@ -12,7 +12,7 @@
       "recordPath": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile.json",
       "actualFileCount": 25,
       "actualTotalBytes": 2646625,
-      "actualBundleDigestSha256": "9d8590422cca0cbc6d4228fde2dfe7b5f0e93c91c5076987630ce43b3f70666f",
+      "actualBundleDigestSha256": "d44497d9da74aee8fdd143ef71c742fb7f053d7bb41f438d290178fbc1c1f047",
       "checks": [
         {
           "name": "target_supported",
@@ -52,7 +52,7 @@
         {
           "name": "frontend_candidate_sha_and_inputs_match",
           "status": "PASS",
-          "detail": "head=dbb16514b301482fa5be2f9374ca814b81d67313 recordHead=dbb16514b301482fa5be2f9374ca814b81d67313 inputMatch=true"
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
         },
         {
           "name": "staging_runtime_source_verified",
@@ -62,7 +62,7 @@
         {
           "name": "build_verification_flags_passed",
           "status": "PASS",
-          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":502610,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":214563,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
         },
         {
           "name": "final_bundle_files_and_digest_match",
@@ -81,8 +81,8 @@
       "status": "PASS",
       "recordPath": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\fe003-artifact-provenance-wechatgame.json",
       "actualFileCount": 37,
-      "actualTotalBytes": 2558561,
-      "actualBundleDigestSha256": "cef00537593de25e44c2685270736ee5c4303ac17f0731121e9d0cf6e06ad47d",
+      "actualTotalBytes": 2558572,
+      "actualBundleDigestSha256": "9c1230a63d5009c755d6a01a923fa0307c55bdabb93c3a8f767f22ae1b9b257d",
       "checks": [
         {
           "name": "target_supported",
@@ -122,7 +122,7 @@
         {
           "name": "frontend_candidate_sha_and_inputs_match",
           "status": "PASS",
-          "detail": "head=dbb16514b301482fa5be2f9374ca814b81d67313 recordHead=dbb16514b301482fa5be2f9374ca814b81d67313 inputMatch=true"
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
         },
         {
           "name": "staging_runtime_source_verified",
@@ -132,7 +132,7 @@
         {
           "name": "build_verification_flags_passed",
           "status": "PASS",
-          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":402162,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"PASS\",\"runtimeProvenanceVerified\":true}"
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":232972,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"PASS\",\"runtimeProvenanceVerified\":true}"
         },
         {
           "name": "final_bundle_files_and_digest_match",
@@ -157,7 +157,7 @@
       "recordPath": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe003-dev.json",
       "actualFileCount": 25,
       "actualTotalBytes": 2668397,
-      "actualBundleDigestSha256": "5ab92bac36543391263103341e8a4fba739bc8866bd3f5501105b9540947d527",
+      "actualBundleDigestSha256": "0c423e048e08b58208fa2a2d69f1c63b439c897cf8a1a5b5ebbce9aadb222bfa",
       "checks": [
         {
           "name": "target_supported",
@@ -197,7 +197,7 @@
         {
           "name": "frontend_candidate_sha_and_inputs_match",
           "status": "PASS",
-          "detail": "head=dbb16514b301482fa5be2f9374ca814b81d67313 recordHead=dbb16514b301482fa5be2f9374ca814b81d67313 inputMatch=true"
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
         },
         {
           "name": "staging_runtime_source_verified",
@@ -207,7 +207,7 @@
         {
           "name": "build_verification_flags_passed",
           "status": "PASS",
-          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":231897,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":240310,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
         },
         {
           "name": "final_bundle_files_and_digest_match",
@@ -226,8 +226,8 @@
       "status": "PASS",
       "recordPath": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe002-dev.json",
       "actualFileCount": 25,
-      "actualTotalBytes": 2655782,
-      "actualBundleDigestSha256": "b1dc66c9861d6b7e4daf3041553e9e1657daa3093f85dacbbbbec2c53d9f9292",
+      "actualTotalBytes": 2655783,
+      "actualBundleDigestSha256": "0198b7e2456caf9876692503aa2c25a04c2b4bff1bfada69c57cc49225faf2a1",
       "checks": [
         {
           "name": "target_supported",
@@ -267,7 +267,7 @@
         {
           "name": "frontend_candidate_sha_and_inputs_match",
           "status": "PASS",
-          "detail": "head=dbb16514b301482fa5be2f9374ca814b81d67313 recordHead=dbb16514b301482fa5be2f9374ca814b81d67313 inputMatch=true"
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
         },
         {
           "name": "staging_runtime_source_verified",
@@ -277,7 +277,7 @@
         {
           "name": "build_verification_flags_passed",
           "status": "PASS",
-          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":241446,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":247704,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
         },
         {
           "name": "final_bundle_files_and_digest_match",
@@ -296,8 +296,8 @@
       "status": "PASS",
       "recordPath": "E:\\idle-fishing-frontend\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe001-dev.json",
       "actualFileCount": 36,
-      "actualTotalBytes": 2785906,
-      "actualBundleDigestSha256": "76573b0ca897878cbe88b784d8894fc56ae14c958492945948d9b162ec9aa3dc",
+      "actualTotalBytes": 2785902,
+      "actualBundleDigestSha256": "8f41359eb07b718c0a1deffb69cf4e922e582efd2823b53af0d0b42935e0f0e5",
       "checks": [
         {
           "name": "target_supported",
@@ -337,7 +337,7 @@
         {
           "name": "frontend_candidate_sha_and_inputs_match",
           "status": "PASS",
-          "detail": "head=dbb16514b301482fa5be2f9374ca814b81d67313 recordHead=dbb16514b301482fa5be2f9374ca814b81d67313 inputMatch=true"
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
         },
         {
           "name": "staging_runtime_source_verified",
@@ -347,7 +347,7 @@
         {
           "name": "build_verification_flags_passed",
           "status": "PASS",
-          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":244786,\"structuralIsolationAuditStatus\":\"N/A\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":310820,\"structuralIsolationAuditStatus\":\"N/A\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
         },
         {
           "name": "final_bundle_files_and_digest_match",
@@ -402,7 +402,7 @@
         {
           "name": "frontend_candidate_sha_and_inputs_match",
           "status": "PASS",
-          "detail": "head=dbb16514b301482fa5be2f9374ca814b81d67313 recordHead=dbb16514b301482fa5be2f9374ca814b81d67313 inputMatch=true"
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
         },
         {
           "name": "staging_runtime_source_verified",
@@ -412,7 +412,7 @@
         {
           "name": "build_verification_flags_passed",
           "status": "PASS",
-          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":157851,\"structuralIsolationAuditStatus\":\"N/A\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":191549,\"structuralIsolationAuditStatus\":\"N/A\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
         },
         {
           "name": "final_bundle_files_and_digest_match",

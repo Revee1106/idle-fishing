@@ -1,19 +1,19 @@
 {
   "schema": "fe003-build-artifact-provenance-v1",
-  "builtAtUtc": "2026-12-08T03:58:15.407Z",
+  "builtAtUtc": "2026-12-08T07:20:05.848Z",
   "buildStatus": "PASS",
   "target": "web-mobile-fe001-dev",
   "outName": "web-mobile-fe001-dev",
   "platform": "web-mobile",
   "isFormalTarget": false,
   "outputDirectory": "apps/game-client/build/web-mobile-fe001-dev",
-  "frontendCandidateSha": "dbb16514b301482fa5be2f9374ca814b81d67313",
+  "frontendCandidateSha": "c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
   "frontendBranch": "dev/fe-003",
   "frontendBuildInputs": {
     "cleanBuildInputs": true,
     "dirtyBuildInputPaths": [],
-    "inputFileCount": 287,
-    "frontendBuildInputDigestSha256": "29b4b36659040a44928dab21cd795fe59e7f07a7ccddd1bda9cb85c76c941556"
+    "inputFileCount": 288,
+    "frontendBuildInputDigestSha256": "e958a408c3486c6d4be94459236fc522cd195b1d115aa9532684736370b97ee8"
   },
   "be009Runtime": {
     "backendBaseline": "BE-009",
@@ -63,19 +63,19 @@
     "stagingDirRelative": "apps/game-client/.build-staging/web-mobile-fe001-dev",
     "provenanceSource": "CLEAN_SOURCE_BUILD",
     "runtimeProvenancePath": "apps/game-client/build/fe003-runtime-provenance.json",
-    "runtimeProvenanceSha256": "6fcd4d79cde973a4165c3ea40b0fcafd36d3d1ceccd7f5a52126e06eea933902",
+    "runtimeProvenanceSha256": "63b90a0f1c81aaf2df97a6a20610c771af9896b340ce522700b7d730f4a1ecb9",
     "trustedCacheManifestSha256": "2e3a6e260c0b0920d7445bbb1b27c20fa140eeb4fb075eabb77640f8a04c7984",
     "stagingAssetsFileCount": 425,
     "stagingAssetsTotalBytes": 1525448,
-    "stagingAssetsManifestSha256": "5d23b32c10bc4e6ead5797508c3b9a01796199435f4b0996508d250913197365",
+    "stagingAssetsManifestSha256": "26c0dda26b936c5d75236b7527359b2fd288e7c984e362f142229636be5b3ad6",
     "stagingRuntimeDistIncluded": true,
     "stagingRuntimeDistFileCount": 160,
     "stagingRuntimeDistMjsCount": 80,
     "stagingRuntimeDistCombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
   },
   "artifactFileCount": 36,
-  "artifactTotalBytes": 2785906,
-  "bundleDigestSha256": "76573b0ca897878cbe88b784d8894fc56ae14c958492945948d9b162ec9aa3dc",
+  "artifactTotalBytes": 2785902,
+  "bundleDigestSha256": "8f41359eb07b718c0a1deffb69cf4e922e582efd2823b53af0d0b42935e0f0e5",
   "artifactFiles": [
     {
       "relativePath": "application.js",
@@ -119,8 +119,8 @@
     },
     {
       "relativePath": "assets/main/index.js",
-      "bytes": 767856,
-      "sha256": "e795d9bbb6c4af24b0e93fdabe7ba9a26e55bf6dab4c6e53014d5b21f9812c72"
+      "bytes": 767852,
+      "sha256": "6ce8da8cbb42a5f982ee46610b0449c9ceeb2f8332ea5e89a4390ff220f90a25"
     },
     {
       "relativePath": "assets/resources/config.json",
@@ -261,7 +261,7 @@
   "verification": {
     "cocosRawExitCode": 36,
     "missingClassDetected": false,
-    "buildDurationMs": 244786,
+    "buildDurationMs": 310820,
     "structuralIsolationAuditStatus": "N/A",
     "wechatStaticAuditStatus": "N/A",
     "runtimeProvenanceVerified": true

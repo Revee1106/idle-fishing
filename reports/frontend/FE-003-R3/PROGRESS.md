@@ -3,8 +3,7 @@
 | 阶段 | 完成事项 | 关键提交 / 产物 | 状态 |
 |---|---|---|---|
 | 1. 基线核实与任务建档 | 核实 `E:\idle-fishing-frontend`、`dev/fe-003`、`20f2e374...` 及远端 `archive/fe-003-final-review-20261207`（`512f0f66...`）；保存 `TASK.md` 单独提交并推送 | `b02cf486a28610a5b84b0dc4c2e57604e465a6e5` | 完成 |
-| 2. 独立审核只读读取 | 只读读取 `512f0f66...` 下 `REVIEW_REPORT.md`、`ISSUE_LIST.md`、`DEFECT_CLOSURE_VERIFICATION.md`、`RUNTIME_PROVENANCE_REVIEW.md`、`BUILD_ISOLATION_REVIEW.md`、`CONTROLLER_LIFECYCLE_REVIEW.md`、`INDEPENDENT_PROBE_REPORT.md`、`ACCEPTANCE_CHECKLIST.md`、`DEFERRED_ITEMS.md`、`MODEL_HANDOFF_RECORD.md`、OBS-04/05 探针与证据 | — | 完成 |
-| 3. RED 基线复现 | 复现 R3-01（OBS-04 B2 改写后结构审计仍 PASS 且无最终产物记录）与 R3-02（Chrome 下组件存活销毁 secondary 控制器未能取消 BE-009 恢复） | `evidence/red/r3-01-red-baseline.json`、`r3-02-red-chrome.json` | 完成 |
-| 4. 定点整改实施 | 实现 R3-01 Layer 3 产物来源闭环（`build-artifact-provenance.mjs`、`verify-build-artifacts.mjs`、更新 `build-cocos.mjs` / `sync-be009-runtime.mjs` / `audit-build-isolation.mjs`）与 R3-02 `Fe003DevBootEntry.ts` 控制器粒度 `RecoveryOwner` 修复 | `dbb16514b301482fa5be2f9374ca814b81d67313` | 完成 |
-| 5. 红/绿验证与全量回归 | R3-01 独立克隆 10 场景 9/9 PASS；R3-02 Chrome 8/8 PASS；6 Cocos 构建、Layer 1/2/3、正负对照、11 Node 套件 142/142、Chrome 25/25 + 10/10 + 7/7、OBS-05 18/18、历史 `1d7e7e8` 负向控制全过 | `evidence/green/` | 完成 |
-| 6. 交付文档与 SHA256SUMS | 生成全部交付报告、原始证据清单与 `SHA256SUMS.txt`；提交并推送 `dev/fe-003`，等待项目负责人预审与定点独立复审 | 本报告集 | 完成 |
+| 2. 独立审核只读读取 & RED 复现 | 只读读取 `512f0f66...`；复现 R3-01（OBS-04 B2 结构审计 PASS 且无记录）与 R3-02（Chrome 下未取消恢复） | `evidence/red/r3-01-red-baseline.json`、`r3-02-red-chrome.json` | 完成 |
+| 3. 第一轮 R3-01/R3-02 实现与回归 | 交付第一轮修复与证据归档，提交项目负责人预审 | `dbb16514...`～`83ab823d...` | 完成（预审指出 R3-01 三项问题，R3-02 通过） |
+| 4. 第二轮 R3-01 预审收口（P1/P1/P2） | 移除公开记录生成 API 并私有化至 `build-cocos.mjs` CLI（双审计 JSON 校验）；`verifyFrontendCandidateShaRelation()` 区分纯 `reports/frontend/*` 后代提交；补齐 `.creator/` 输入摘要与 dirty 检查；扩充 Scenario 6(6d–6g)/11/12 并跑通 11/11 | `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`、`r3-01-artifact-provenance.log` | 完成 |
+| 5. 第二轮全量回归与最终候选 SHA 验证 | 在 `c27b7ae0...` 完成 31 步全量回归（0 fail）；更新交付文档与 `SHA256SUMS.txt` 并提交推送，随后在最终候选 HEAD 上直接复核 `verify-build-artifacts.mjs`（6/6 PASS） | `evidence/green/`、`SHA256SUMS.txt` | 完成 |

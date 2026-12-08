@@ -1,7 +1,7 @@
 {
   "schema": "fe003-review-obs05-lifecycle-v1",
-  "executedAtUtc": "2026-12-08T04:26:57.386Z",
-  "compiledRoot": "C:\\Users\\WANGWENJIE10\\AppData\\Local\\Temp\\fe003-r3-chrome-temp\\fe003-r3-obs05-vakayD\\compiled",
+  "executedAtUtc": "2026-12-08T07:56:40.400Z",
+  "compiledRoot": "C:\\Users\\WANGWENJIE10\\AppData\\Local\\Temp\\fe003-r3-chrome-temp\\fe003-r3-obs05-jAIPR2\\compiled",
   "assertions": {
     "s1_destroy_while_waiting_for_lock_is_cancelled": true,
     "s1_zero_writes_and_identical_disk": true,
@@ -76,7 +76,7 @@
           "gold": "300",
           "identity": {
             "generation": "1",
-            "epoch": "635095d2-e5b5-4e99-b6ff-99cc35168fe0"
+            "epoch": "b860df9e-ac33-4c27-b999-e116d023aef5"
           }
         }
       },
@@ -84,7 +84,7 @@
         "initAOk": true,
         "identityA": {
           "generation": "1",
-          "epoch": "86148912-fc78-4736-81b3-95dd9b80b496"
+          "epoch": "2a412f91-8844-4872-adfb-e2158b1c94fc"
         },
         "uncertain": {
           "ok": false,
@@ -114,7 +114,7 @@
           "initOk": true,
           "identity": {
             "generation": "1",
-            "epoch": "86148912-fc78-4736-81b3-95dd9b80b496"
+            "epoch": "2a412f91-8844-4872-adfb-e2158b1c94fc"
           },
           "recoveryOutcome": "RECOVERED_VALID",
           "recoveredGold": "290",
@@ -127,7 +127,7 @@
           "goldOnDiskAfterThirdInstance": "280",
           "identityAfterThirdInstance": {
             "generation": "1",
-            "epoch": "86148912-fc78-4736-81b3-95dd9b80b496"
+            "epoch": "2a412f91-8844-4872-adfb-e2158b1c94fc"
           }
         },
         "newGeneration": {
@@ -141,13 +141,13 @@
           "startNewGameOk": true,
           "identityAfterNewGame": {
             "generation": "3",
-            "epoch": "50f2b053-4e11-490a-aaee-3ed350627797"
+            "epoch": "46d91112-52ce-4ec0-87fc-82aea51c4544"
           },
           "retryAfterNewGeneration": "STALE_COMMAND:RETRY_CONTEXT_REVOKED",
           "writesAfterNewGenerationRetry": 0
         }
       }
     },
-    "tmpRoot": "C:\\Users\\WANGWENJIE10\\AppData\\Local\\Temp\\fe003-r3-chrome-temp\\fe003-review-obs05-8z9QfR"
+    "tmpRoot": "C:\\Users\\WANGWENJIE10\\AppData\\Local\\Temp\\fe003-r3-chrome-temp\\fe003-review-obs05-YaZQKs"
   }
 }

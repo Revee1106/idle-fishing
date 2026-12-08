@@ -1,7 +1,7 @@
 {
   "schema": "fe003-r3-02-dev-recovery-owner-v1",
   "mode": "green",
-  "executedAtUtc": "2026-12-08T04:25:23.917Z",
+  "executedAtUtc": "2026-12-08T07:54:33.383Z",
   "status": "PASS",
   "scenarios": {
     "greenPrimaryPreMutation": {
@@ -108,11 +108,11 @@
               },
               "claims": [],
               "clock": {
-                "highWaterMs": 1796703994605,
-                "lastWallMs": 1796703994134
+                "highWaterMs": 1796716560058,
+                "lastWallMs": 1796716558724
               },
               "cosmetics": [],
-              "cursorMs": 1796703994605,
+              "cursorMs": 1796716560058,
               "discoveredPositions": [],
               "discoveries": [],
               "discoveryLog": {},
@@ -121,9 +121,9 @@
                   "active": [],
                   "configVersion": "cfg.fe002.dev.1",
                   "nextChecks": {
-                    "event.env": 1796703999134
+                    "event.env": 1796716563724
                   },
-                  "nextWeatherAt": 1796704054134,
+                  "nextWeatherAt": 1796716618724,
                   "regionId": "region.pond",
                   "weatherId": "clear"
                 },
@@ -131,7 +131,7 @@
                   "active": [],
                   "configVersion": "cfg.fe002.dev.1",
                   "nextChecks": {},
-                  "nextWeatherAt": 1796704054134,
+                  "nextWeatherAt": 1796716618724,
                   "regionId": "region.river",
                   "weatherId": "clear"
                 },
@@ -139,7 +139,7 @@
                   "active": [],
                   "configVersion": "cfg.fe002.dev.1",
                   "nextChecks": {},
-                  "nextWeatherAt": 1796704054134,
+                  "nextWeatherAt": 1796716618724,
                   "regionId": "region.secret",
                   "weatherId": "clear"
                 }
@@ -193,11 +193,11 @@
               },
               "ledger": [
                 {
-                  "at": 1796703994605,
+                  "at": 1796716560058,
                   "balanceAfter": "290",
                   "configVersion": "cfg.fe002.dev.1",
                   "delta": "-10",
-                  "id": "97942275-6eaf-4c29-b39f-627017a0b375:gold:1",
+                  "id": "cdfbab43-0c13-4479-8e8b-664d6b06b079:gold:1",
                   "reason": "BAIT_BUY"
                 }
               ],
@@ -212,7 +212,7 @@
               ],
               "paidResets": "0",
               "pity": {},
-              "playerId": "1fb50396-4ab7-4cd4-a823-961e03d9aec3",
+              "playerId": "e76333ac-feb2-4b86-89e9-7e8dc029559d",
               "recentSettlements": [],
               "recordHistory": [],
               "records": {},
@@ -221,27 +221,27 @@
                 "algorithm": "XOSHIRO128SS_V1",
                 "streams": {
                   "[\"environment\",\"cfg.fe002.dev.1\",\"region.pond\"]": [
-                    2560564834,
-                    965264921,
-                    3313639898,
-                    2262386234
+                    634365499,
+                    2153257913,
+                    235378668,
+                    305399022
                   ],
                   "[\"environment\",\"cfg.fe002.dev.1\",\"region.river\"]": [
-                    3543774717,
-                    3519370289,
-                    2450215819,
-                    2241205289
+                    3023405129,
+                    2300553201,
+                    3997033089,
+                    3202392786
                   ],
                   "[\"environment\",\"cfg.fe002.dev.1\",\"region.secret\"]": [
-                    1206151743,
-                    956067684,
-                    3206298387,
-                    2277453037
+                    3480792767,
+                    3257721614,
+                    1543685734,
+                    216966564
                   ]
                 }
               },
-              "rootSeed": 3439370478,
-              "saveEpoch": "97942275-6eaf-4c29-b39f-627017a0b375",
+              "rootSeed": 2055261702,
+              "saveEpoch": "cdfbab43-0c13-4479-8e8b-664d6b06b079",
               "slotTierId": "slot.0",
               "stateRevision": "2",
               "stats": {
@@ -286,7 +286,7 @@
               "xpInLevel": "0"
             },
             "schemaVersion": 1,
-            "epoch": "97942275-6eaf-4c29-b39f-627017a0b375",
+            "epoch": "cdfbab43-0c13-4479-8e8b-664d6b06b079",
             "revision": "3",
             "recovered": true
           }
@@ -475,11 +475,11 @@
               },
               "claims": [],
               "clock": {
-                "highWaterMs": 1796703994605,
-                "lastWallMs": 1796703994134
+                "highWaterMs": 1796716560058,
+                "lastWallMs": 1796716558724
               },
               "cosmetics": [],
-              "cursorMs": 1796703994605,
+              "cursorMs": 1796716560058,
               "discoveredPositions": [],
               "discoveries": [],
               "discoveryLog": {},
@@ -488,9 +488,9 @@
                   "active": [],
                   "configVersion": "cfg.fe002.dev.1",
                   "nextChecks": {
-                    "event.env": 1796703999134
+                    "event.env": 1796716563724
                   },
-                  "nextWeatherAt": 1796704054134,
+                  "nextWeatherAt": 1796716618724,
                   "regionId": "region.pond",
                   "weatherId": "clear"
                 },
@@ -498,7 +498,7 @@
                   "active": [],
                   "configVersion": "cfg.fe002.dev.1",
                   "nextChecks": {},
-                  "nextWeatherAt": 1796704054134,
+                  "nextWeatherAt": 1796716618724,
                   "regionId": "region.river",
                   "weatherId": "clear"
                 },
@@ -506,7 +506,7 @@
                   "active": [],
                   "configVersion": "cfg.fe002.dev.1",
                   "nextChecks": {},
-                  "nextWeatherAt": 1796704054134,
+                  "nextWeatherAt": 1796716618724,
                   "regionId": "region.secret",
                   "weatherId": "clear"
                 }
@@ -560,11 +560,11 @@
               },
               "ledger": [
                 {
-                  "at": 1796703994605,
+                  "at": 1796716560058,
                   "balanceAfter": "290",
                   "configVersion": "cfg.fe002.dev.1",
                   "delta": "-10",
-                  "id": "97942275-6eaf-4c29-b39f-627017a0b375:gold:1",
+                  "id": "cdfbab43-0c13-4479-8e8b-664d6b06b079:gold:1",
                   "reason": "BAIT_BUY"
                 }
               ],
@@ -579,7 +579,7 @@
               ],
               "paidResets": "0",
               "pity": {},
-              "playerId": "1fb50396-4ab7-4cd4-a823-961e03d9aec3",
+              "playerId": "e76333ac-feb2-4b86-89e9-7e8dc029559d",
               "recentSettlements": [],
               "recordHistory": [],
               "records": {},
@@ -588,27 +588,27 @@
                 "algorithm": "XOSHIRO128SS_V1",
                 "streams": {
                   "[\"environment\",\"cfg.fe002.dev.1\",\"region.pond\"]": [
-                    2560564834,
-                    965264921,
-                    3313639898,
-                    2262386234
+                    634365499,
+                    2153257913,
+                    235378668,
+                    305399022
                   ],
                   "[\"environment\",\"cfg.fe002.dev.1\",\"region.river\"]": [
-                    3543774717,
-                    3519370289,
-                    2450215819,
-                    2241205289
+                    3023405129,
+                    2300553201,
+                    3997033089,
+                    3202392786
                   ],
                   "[\"environment\",\"cfg.fe002.dev.1\",\"region.secret\"]": [
-                    1206151743,
-                    956067684,
-                    3206298387,
-                    2277453037
+                    3480792767,
+                    3257721614,
+                    1543685734,
+                    216966564
                   ]
                 }
               },
-              "rootSeed": 3439370478,
-              "saveEpoch": "97942275-6eaf-4c29-b39f-627017a0b375",
+              "rootSeed": 2055261702,
+              "saveEpoch": "cdfbab43-0c13-4479-8e8b-664d6b06b079",
               "slotTierId": "slot.0",
               "stateRevision": "2",
               "stats": {
@@ -653,7 +653,7 @@
               "xpInLevel": "0"
             },
             "schemaVersion": 1,
-            "epoch": "97942275-6eaf-4c29-b39f-627017a0b375",
+            "epoch": "cdfbab43-0c13-4479-8e8b-664d6b06b079",
             "revision": "3",
             "recovered": true
           }

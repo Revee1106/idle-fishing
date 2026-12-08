@@ -4,12 +4,12 @@
 [FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
 [FE-003 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe003-runtime-provenance.json
 [FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
-✔ NEW-03-01: Bounded O(1) retry retention across 200 / 1200 / 3000 same-gen commands & GC of dropped handles (5602.2354ms)
-✔ NEW-03-02: Caller-held historical handle in same generation delegates to BE-008 STALE_COMMAND; cross-gen revokes in O(1) (27.9464ms)
-✔ NEW-03-03: SAVE_UNCERTAIN record remains retained across recoverStandard, replays cleanly, and prunes afterward (51.5501ms)
-✔ NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbidden markers (1694.5955ms)
-✔ NEW-06-02: Archived 1d7e7e8 candidate negative audit still fails isolation checks (578.2235ms)
-✔ NEW-06-03: Pre-build staging failure cleans up .build-staging/<target> and clears stale output (395.5988ms)
+✔ NEW-03-01: Bounded O(1) retry retention across 200 / 1200 / 3000 same-gen commands & GC of dropped handles (6357.5951ms)
+✔ NEW-03-02: Caller-held historical handle in same generation delegates to BE-008 STALE_COMMAND; cross-gen revokes in O(1) (28.092ms)
+✔ NEW-03-03: SAVE_UNCERTAIN record remains retained across recoverStandard, replays cleanly, and prunes afterward (46.5676ms)
+✔ NEW-06-01: audit-build-isolation detects DevRuntimePorts and synced forbidden markers (1437.0842ms)
+✔ NEW-06-02: Archived 1d7e7e8 candidate negative audit still fails isolation checks (570.4516ms)
+✔ NEW-06-03: Pre-build staging failure cleans up .build-staging/<target> and clears stale output (328.0304ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -17,4 +17,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 8782.5792
+ℹ duration_ms 9331.9788

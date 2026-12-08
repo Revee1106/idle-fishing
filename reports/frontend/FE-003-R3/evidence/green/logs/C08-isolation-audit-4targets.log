@@ -1,6 +1,6 @@
-﻿[FE-002-R1 Build Audit] web-mobile: status=PASS files=25 bytes=2646625 digest=9d8590422cca0cbc6d4228fde2dfe7b5f0e93c91c5076987630ce43b3f70666f launch=db://assets/scenes/MainGame.scene
-[FE-002-R1 Build Audit] web-mobile-fe002-dev: status=PASS files=25 bytes=2655782 digest=b1dc66c9861d6b7e4daf3041553e9e1657daa3093f85dacbbbbec2c53d9f9292 launch=db://assets/scenes/Fe002Dev.scene
-[FE-002-R1 Build Audit] wechatgame: status=PASS files=37 bytes=2558561 digest=cef00537593de25e44c2685270736ee5c4303ac17f0731121e9d0cf6e06ad47d launch=db://assets/scenes/MainGame.scene
-[FE-002-R1 Build Audit] web-mobile-fe003-dev: status=PASS files=25 bytes=2668397 digest=5ab92bac36543391263103341e8a4fba739bc8866bd3f5501105b9540947d527 launch=db://assets/scenes/Fe003Dev.scene
+﻿[FE-002-R1 Build Audit] web-mobile: status=PASS files=25 bytes=2646625 digest=d44497d9da74aee8fdd143ef71c742fb7f053d7bb41f438d290178fbc1c1f047 launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] web-mobile-fe002-dev: status=PASS files=25 bytes=2655783 digest=0198b7e2456caf9876692503aa2c25a04c2b4bff1bfada69c57cc49225faf2a1 launch=db://assets/scenes/Fe002Dev.scene
+[FE-002-R1 Build Audit] wechatgame: status=PASS files=37 bytes=2558572 digest=9c1230a63d5009c755d6a01a923fa0307c55bdabb93c3a8f767f22ae1b9b257d launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] web-mobile-fe003-dev: status=PASS files=25 bytes=2668397 digest=0c423e048e08b58208fa2a2d69f1c63b439c897cf8a1a5b5ebbce9aadb222bfa launch=db://assets/scenes/Fe003Dev.scene
 [FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=STRUCTURAL_ISOLATION_AND_RUNTIME_SYNC_ONLY finalArtifactIntegrityVerified=false (structural audit alone does NOT verify final bundle bytes against a trusted build record; run verify-build-artifacts.mjs or pass --verify-artifact-provenance)
 [FE-002-R1 Build Audit] OVERALL: PASS

@@ -5,30 +5,30 @@
 [FE-003 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe003-runtime-provenance.json
 [FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
 ▶ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene
-  ✔ A01: Formal production modules have ZERO imports from testing/ or dev fixtures (23.9693ms)
-  ✔ A02: Formal build configs point strictly to MainGame.scene (S0 Boot.scene and Fe002Dev.scene excluded) (2.3161ms)
-  ✔ A03: assembleProductionApplication stays PRODUCTION_UNBOUND when formal content or real persistence is missing (2.7338ms)
-  ✔ A04: createProductionAppShell(null) preserves FE-001 unbound fail-closed semantics (1.4505ms)
-✔ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene (36.4095ms)
+  ✔ A01: Formal production modules have ZERO imports from testing/ or dev fixtures (14.199ms)
+  ✔ A02: Formal build configs point strictly to MainGame.scene (S0 Boot.scene and Fe002Dev.scene excluded) (1.9829ms)
+  ✔ A03: assembleProductionApplication stays PRODUCTION_UNBOUND when formal content or real persistence is missing (2.5936ms)
+  ✔ A04: createProductionAppShell(null) preserves FE-001 unbound fail-closed semantics (0.3918ms)
+✔ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene (21.0394ms)
 ▶ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker
-  ✔ A05: Every ErrorCode and SaveFailure maps to non-empty user-readable Chinese copy (1.551ms)
-  ✔ A06: ShellRouter navigates across all FE-002 panels without losing mount lifecycle safety (1.6387ms)
-  ✔ A07: GameForegroundTicker ticks ONLY when foreground + RUNNING + READY and stops on HIDE/destroy (8.4552ms)
-✔ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker (12.7673ms)
+  ✔ A05: Every ErrorCode and SaveFailure maps to non-empty user-readable Chinese copy (0.6301ms)
+  ✔ A06: ShellRouter navigates across all FE-002 panels without losing mount lifecycle safety (1.2768ms)
+  ✔ A07: GameForegroundTicker ticks ONLY when foreground + RUNNING + READY and stops on HIDE/destroy (3.965ms)
+✔ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker (6.3176ms)
 ▶ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification
-  ✔ B01: Real engine assembly, shared initialize, idempotent repeat initialize, and destroy late-update guard (139.6187ms)
-  ✔ B02: Complete real fishing loop (START -> tick progression -> real settlement -> STOP -> PAUSED/RESUME) (77.3799ms)
-  ✔ B03: Illegal gear/position/region switch rejected without auto-substitution; legal unlock & region switch succeeds (67.7835ms)
-  ✔ B04: Real attribute ALLOCATE & RESET (FREE & GOLD), and ad reset blocked without AdCoordinator (72.4728ms)
-  ✔ B05: Shop BUY success & failures (ALREADY_OWNED, INSUFFICIENT_GOLD, STOCK_LIMIT) + warehouse/slot expansion (49.1875ms)
-  ✔ B06: Warehouse pagination + opaque cursor + STALE_REVISION reset, lock/protected sell confirm, archive & PENDING flow (192.9064ms)
-  ✔ B07: Aquarium BUY_TANK, UPGRADE_TANK, legal MOVE_FISH & illegal MOVE_FISH (TANK_INCOMPATIBLE / INVALID_ARGUMENT) (70.3458ms)
-  ✔ B08: SET_POLICIES + Hidden-content protection (species, region, special rod, hidden achievement, complex achievement) (33.5317ms)
-  ✔ B09: Rapid double-click BUSY guard, idempotent replay via original envelope, and STALE_REVISION does not consume seq (37.9065ms)
-  ✔ B10: Persistence FROZEN gate (revision unchanged), STANDARD recovery, CORRUPT_MARKER preview/drift, DELETE -> DELETED -> startNewGame (79.4214ms)
-  ✔ B11: Lifecycle onHide -> BACKGROUND -> onShow -> OFFLINE_SETTLING blocks asset commands and stops ticker (31.4265ms)
-  ✔ B12: Ads (AD_UNAVAILABLE without coordinator; isolated FakeAd handoff never forges REWARDED) & OfflineReport read-only display (92.4729ms)
-✔ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification (948.5758ms)
+  ✔ B01: Real engine assembly, shared initialize, idempotent repeat initialize, and destroy late-update guard (85.2527ms)
+  ✔ B02: Complete real fishing loop (START -> tick progression -> real settlement -> STOP -> PAUSED/RESUME) (53.313ms)
+  ✔ B03: Illegal gear/position/region switch rejected without auto-substitution; legal unlock & region switch succeeds (40.049ms)
+  ✔ B04: Real attribute ALLOCATE & RESET (FREE & GOLD), and ad reset blocked without AdCoordinator (51.3034ms)
+  ✔ B05: Shop BUY success & failures (ALREADY_OWNED, INSUFFICIENT_GOLD, STOCK_LIMIT) + warehouse/slot expansion (24.5742ms)
+  ✔ B06: Warehouse pagination + opaque cursor + STALE_REVISION reset, lock/protected sell confirm, archive & PENDING flow (172.4981ms)
+  ✔ B07: Aquarium BUY_TANK, UPGRADE_TANK, legal MOVE_FISH & illegal MOVE_FISH (TANK_INCOMPATIBLE / INVALID_ARGUMENT) (56.9265ms)
+  ✔ B08: SET_POLICIES + Hidden-content protection (species, region, special rod, hidden achievement, complex achievement) (35.7023ms)
+  ✔ B09: Rapid double-click BUSY guard, idempotent replay via original envelope, and STALE_REVISION does not consume seq (44.4379ms)
+  ✔ B10: Persistence FROZEN gate (revision unchanged), STANDARD recovery, CORRUPT_MARKER preview/drift, DELETE -> DELETED -> startNewGame (132.176ms)
+  ✔ B11: Lifecycle onHide -> BACKGROUND -> onShow -> OFFLINE_SETTLING blocks asset commands and stops ticker (32.9887ms)
+  ✔ B12: Ads (AD_UNAVAILABLE without coordinator; isolated FakeAd handoff never forges REWARDED) & OfflineReport read-only display (71.4226ms)
+✔ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification (804.1354ms)
 ℹ tests 19
 ℹ suites 3
 ℹ pass 19
@@ -36,4 +36,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1814.2098
+ℹ duration_ms 1226.4326

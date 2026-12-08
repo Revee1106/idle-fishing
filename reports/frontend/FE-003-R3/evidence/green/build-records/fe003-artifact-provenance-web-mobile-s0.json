@@ -1,19 +1,19 @@
 {
   "schema": "fe003-build-artifact-provenance-v1",
-  "builtAtUtc": "2026-12-08T04:01:31.132Z",
+  "builtAtUtc": "2026-12-08T07:24:10.077Z",
   "buildStatus": "PASS",
   "target": "web-mobile-s0",
   "outName": "web-mobile-s0",
   "platform": "web-mobile",
   "isFormalTarget": false,
   "outputDirectory": "apps/game-client/build/web-mobile-s0",
-  "frontendCandidateSha": "dbb16514b301482fa5be2f9374ca814b81d67313",
+  "frontendCandidateSha": "c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
   "frontendBranch": "dev/fe-003",
   "frontendBuildInputs": {
     "cleanBuildInputs": true,
     "dirtyBuildInputPaths": [],
-    "inputFileCount": 85,
-    "frontendBuildInputDigestSha256": "fb6eda31c52e51eda920bc0d9c4624fd6c97971c6fa7056640edf2e65ba3b168"
+    "inputFileCount": 86,
+    "frontendBuildInputDigestSha256": "2f1926e702a2e0fb47b7cebc547743eac28664453d1346ef9c8b9863109669c4"
   },
   "be009Runtime": {
     "backendBaseline": "BE-009",
@@ -63,7 +63,7 @@
     "stagingDirRelative": "apps/game-client/.build-staging/web-mobile-s0",
     "provenanceSource": "CLEAN_SOURCE_BUILD",
     "runtimeProvenancePath": "apps/game-client/build/fe003-runtime-provenance.json",
-    "runtimeProvenanceSha256": "468d9dce36581dd4197bcf424b4c78a473198bdd281ee62270a4658daebf2fc6",
+    "runtimeProvenanceSha256": "e3c06b994c4048914403929a598d0d59bfa9f2636c12c26eea164c3145312527",
     "trustedCacheManifestSha256": "2e3a6e260c0b0920d7445bbb1b27c20fa140eeb4fb075eabb77640f8a04c7984",
     "stagingAssetsFileCount": 63,
     "stagingAssetsTotalBytes": 387811,
@@ -261,7 +261,7 @@
   "verification": {
     "cocosRawExitCode": 36,
     "missingClassDetected": false,
-    "buildDurationMs": 157851,
+    "buildDurationMs": 191549,
     "structuralIsolationAuditStatus": "N/A",
     "wechatStaticAuditStatus": "N/A",
     "runtimeProvenanceVerified": true

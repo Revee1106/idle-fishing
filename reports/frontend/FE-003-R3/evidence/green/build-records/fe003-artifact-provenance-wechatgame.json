@@ -1,19 +1,19 @@
 {
   "schema": "fe003-build-artifact-provenance-v1",
-  "builtAtUtc": "2026-12-08T03:44:09.078Z",
+  "builtAtUtc": "2026-12-08T07:03:47.592Z",
   "buildStatus": "PASS",
   "target": "wechatgame",
   "outName": "wechatgame",
   "platform": "wechatgame",
   "isFormalTarget": true,
   "outputDirectory": "apps/game-client/build/wechatgame",
-  "frontendCandidateSha": "dbb16514b301482fa5be2f9374ca814b81d67313",
+  "frontendCandidateSha": "c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3",
   "frontendBranch": "dev/fe-003",
   "frontendBuildInputs": {
     "cleanBuildInputs": true,
     "dirtyBuildInputPaths": [],
-    "inputFileCount": 277,
-    "frontendBuildInputDigestSha256": "05ff9b2499aee64be85b7ade5bae5a63b9f2cc29d0670bd2c29591b2d490f09b"
+    "inputFileCount": 278,
+    "frontendBuildInputDigestSha256": "a53b0b8afdf55900651d556ad9d91a8a4f62bfdbd009fb19895998ffe9aabd7a"
   },
   "be009Runtime": {
     "backendBaseline": "BE-009",
@@ -63,19 +63,19 @@
     "stagingDirRelative": "apps/game-client/.build-staging/wechatgame",
     "provenanceSource": "CLEAN_SOURCE_BUILD",
     "runtimeProvenancePath": "apps/game-client/build/fe003-runtime-provenance.json",
-    "runtimeProvenanceSha256": "7b02c5e4bf34384fa9a5476622532966394991e85251fee96cf96185d7849124",
+    "runtimeProvenanceSha256": "562f666cc25a7efe2a9de7ae95bc619ea685df287b3df76575918e6abb381b93",
     "trustedCacheManifestSha256": "2e3a6e260c0b0920d7445bbb1b27c20fa140eeb4fb075eabb77640f8a04c7984",
     "stagingAssetsFileCount": 415,
     "stagingAssetsTotalBytes": 1301006,
-    "stagingAssetsManifestSha256": "ce01343df73f4b3f4bba64790af9039b34c992cf78492f46e5819efbf6c6322c",
+    "stagingAssetsManifestSha256": "9bfcdacd6edf2007a201e67395b8ef89249773c00b88eaac48eb124abb6621ce",
     "stagingRuntimeDistIncluded": true,
     "stagingRuntimeDistFileCount": 160,
     "stagingRuntimeDistMjsCount": 80,
     "stagingRuntimeDistCombinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
   },
   "artifactFileCount": 37,
-  "artifactTotalBytes": 2558561,
-  "bundleDigestSha256": "cef00537593de25e44c2685270736ee5c4303ac17f0731121e9d0cf6e06ad47d",
+  "artifactTotalBytes": 2558572,
+  "bundleDigestSha256": "9c1230a63d5009c755d6a01a923fa0307c55bdabb93c3a8f767f22ae1b9b257d",
   "artifactFiles": [
     {
       "relativePath": "application.js",
@@ -119,8 +119,8 @@
     },
     {
       "relativePath": "assets/main/index.js",
-      "bytes": 667646,
-      "sha256": "323cd170cf3d5fa39e471c8cfa502442812f3c76ba035bd58381fe1e6de2a905"
+      "bytes": 667657,
+      "sha256": "efad29d6191562c66b424f8ca1a8cf45e35337705b9ff44379f52a62824122a6"
     },
     {
       "relativePath": "assets/resources/config.json",
@@ -266,7 +266,7 @@
   "verification": {
     "cocosRawExitCode": 36,
     "missingClassDetected": false,
-    "buildDurationMs": 402162,
+    "buildDurationMs": 232972,
     "structuralIsolationAuditStatus": "PASS",
     "wechatStaticAuditStatus": "PASS",
     "runtimeProvenanceVerified": true

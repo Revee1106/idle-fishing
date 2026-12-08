@@ -5,15 +5,15 @@
 [FE-003 Sync] provenance -> E:\idle-fishing-frontend\apps\game-client\build\fe003-runtime-provenance.json
 [FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
 ▶ FE-003-B Platform Ports & Fail-Closed Capability Gates
-  ✔ L4 WeChatFsFilePort conforms strictly to BE-009 FilePort with zero constructor writes (9.5738ms)
-  ✔ WebIndexedDbFilePort rejects when indexedDB is unavailable without falling back to localStorage (2.1306ms)
-  ✔ ProductionRuntimeAssembly rejects Date.now clock fallback, missing crypto identity, missing lock, and experimental config (91.5763ms)
-✔ FE-003-B Platform Ports & Fail-Closed Capability Gates (106.3243ms)
+  ✔ L4 WeChatFsFilePort conforms strictly to BE-009 FilePort with zero constructor writes (10.1662ms)
+  ✔ WebIndexedDbFilePort rejects when indexedDB is unavailable without falling back to localStorage (2.137ms)
+  ✔ ProductionRuntimeAssembly rejects Date.now clock fallback, missing crypto identity, missing lock, and experimental config (91.9499ms)
+✔ FE-003-B Platform Ports & Fail-Closed Capability Gates (106.8364ms)
 ▶ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics
-  ✔ Real ThreeSlotSaveRepository: SAVE_UNCERTAIN -> recoverStandard -> retryPendingCommand -> single charge (290/1/1/2) & reopen (156.7742ms)
-  ✔ BE-009 D03 first-commit clear failure recovers to physical rev=2 & FROZEN state allows legal delete (closing FE002-H02) (102.3423ms)
-  ✔ BE-009 CLOCK_ERROR preserves corruptMarkerPreview (D01 C02), RecoveryOwner honors destroy boundaries, & OFFLINE_SETTLING blocks in-flight commands (697.8198ms)
-✔ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics (957.5256ms)
+  ✔ Real ThreeSlotSaveRepository: SAVE_UNCERTAIN -> recoverStandard -> retryPendingCommand -> single charge (290/1/1/2) & reopen (176.0018ms)
+  ✔ BE-009 D03 first-commit clear failure recovers to physical rev=2 & FROZEN state allows legal delete (closing FE002-H02) (124.0241ms)
+  ✔ BE-009 CLOCK_ERROR preserves corruptMarkerPreview (D01 C02), RecoveryOwner honors destroy boundaries, & OFFLINE_SETTLING blocks in-flight commands (949.8382ms)
+✔ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics (1250.5725ms)
 ℹ tests 6
 ℹ suites 2
 ℹ pass 6
@@ -21,4 +21,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1684.1069
+ℹ duration_ms 2426.5046

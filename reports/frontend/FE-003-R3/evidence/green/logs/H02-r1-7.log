@@ -3,17 +3,17 @@
 [FE-003-R1 Chrome] PASS R1_02_formal_maingame_zero_prod_db
 [FE-003-R1 Chrome] Starting R1_04_1_inflight_pause_before_slot_write...
 [FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: tabs ready
-[FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"},"revision":"1"},"identity":{"generation":"1","epoch":"5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"},"gold":"300"}
+[FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"a5211475-6847-4be6-8c63-f1db9a96e90a"},"revision":"1"},"identity":{"generation":"1","epoch":"a5211475-6847-4be6-8c63-f1db9a96e90a"},"gold":"300"}
 [FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: pauseRace = {"kind":"PAUSED","info":{"op":"write","path":"save_slot_1.json","mode":"PAUSE_BEFORE"}}
 [FE-003-R1 Chrome] PASS R1_04_1_inflight_pause_before_slot_write
 [FE-003-R1 Chrome] Starting R1_04_2_inflight_pause_after_slot_before_history_confirm...
 [FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: tabs ready
-[FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"2394204d-139a-4f45-8867-80e6ee8bfb93"},"revision":"1"},"identity":{"generation":"1","epoch":"2394204d-139a-4f45-8867-80e6ee8bfb93"},"gold":"300"}
+[FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"f18cc864-0d18-4416-aa7f-eb552354f7da"},"revision":"1"},"identity":{"generation":"1","epoch":"f18cc864-0d18-4416-aa7f-eb552354f7da"},"gold":"300"}
 [FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: pauseRace = {"kind":"PAUSED","info":{"op":"write","path":"save_history_meta.json","mode":"PAUSE_BEFORE"}}
 [FE-003-R1 Chrome] PASS R1_04_2_inflight_pause_after_slot_before_history_confirm
 [FE-003-R1 Chrome] Starting R1_04_3_inflight_pause_after_history_before_tx_clear...
 [FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: tabs ready
-[FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"2ed4998e-e366-47e4-9fa3-e865a83237f7"},"revision":"1"},"identity":{"generation":"1","epoch":"2ed4998e-e366-47e4-9fa3-e865a83237f7"},"gold":"300"}
+[FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"d6e0b2b7-2f68-4cd5-9184-b969f441b84f"},"revision":"1"},"identity":{"generation":"1","epoch":"d6e0b2b7-2f68-4cd5-9184-b969f441b84f"},"gold":"300"}
 [FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: pauseRace = {"kind":"PAUSED","info":{"op":"remove","path":"save_tx_state.json","mode":"PAUSE_BEFORE"}}
 [FE-003-R1 Chrome] PASS R1_04_3_inflight_pause_after_history_before_tx_clear
 [FE-003-R1 Chrome] PASS zero_console_or_page_errors

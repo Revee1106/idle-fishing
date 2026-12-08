@@ -1,6 +1,6 @@
 {
   "schema": "fe003-r1-chrome-v1",
-  "executedAtUtc": "2026-12-08T04:23:08.960Z",
+  "executedAtUtc": "2026-12-08T07:52:23.161Z",
   "status": "PASS",
   "checks": {
     "R1_02_idb_contracts_and_probe": {
@@ -130,7 +130,7 @@
           "accessible": true,
           "writable": true,
           "databaseExists": false,
-          "probeDatabaseName": "__idle_fishing_idb_probe__1796703790840_1_70dcf1e98ee14672abb6a508720cc3cd",
+          "probeDatabaseName": "__idle_fishing_idb_probe__1796716347101_1_b35bc1e865084a5cadc0ee0d526ae844",
           "createdDatabase": true,
           "wroteData": true,
           "cleanupSucceeded": true,
@@ -179,13 +179,13 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+              "epoch": "a5211475-6847-4be6-8c63-f1db9a96e90a"
             },
             "revision": "1"
           },
           "identity": {
             "generation": "1",
-            "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+            "epoch": "a5211475-6847-4be6-8c63-f1db9a96e90a"
           },
           "gold": "300"
         },
@@ -197,21 +197,21 @@
         "lockStateBeforeClose": {
           "heldBeforeB": [
             {
-              "clientId": "F114D11F146D1C0A420723AD1BBFB2DC",
+              "clientId": "62FB41234ECB6A27497B291A30F039D0",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.preslot"
             }
           ],
           "heldWithBWaiting": [
             {
-              "clientId": "F114D11F146D1C0A420723AD1BBFB2DC",
+              "clientId": "62FB41234ECB6A27497B291A30F039D0",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.preslot"
             }
           ],
           "pendingB": [
             {
-              "clientId": "E4369B2E5AC2A8223266D41884F1DB1F",
+              "clientId": "8CDA3A20367130C689C23161869F87BC",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.preslot"
             }
@@ -237,7 +237,7 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+              "epoch": "a5211475-6847-4be6-8c63-f1db9a96e90a"
             },
             "revision": "7"
           },
@@ -259,7 +259,7 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "5eb34a1a-fb53-4c12-a37f-1a62e8e457fc"
+              "epoch": "a5211475-6847-4be6-8c63-f1db9a96e90a"
             },
             "revision": "8"
           },
@@ -280,13 +280,13 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+              "epoch": "f18cc864-0d18-4416-aa7f-eb552354f7da"
             },
             "revision": "1"
           },
           "identity": {
             "generation": "1",
-            "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+            "epoch": "f18cc864-0d18-4416-aa7f-eb552354f7da"
           },
           "gold": "300"
         },
@@ -298,21 +298,21 @@
         "lockStateBeforeClose": {
           "heldBeforeB": [
             {
-              "clientId": "4FAB5F98DCDED2A838C3E89277C1AE69",
+              "clientId": "0774DA86AF7A0AB6B10AC5840D693C1F",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.afterslot"
             }
           ],
           "heldWithBWaiting": [
             {
-              "clientId": "4FAB5F98DCDED2A838C3E89277C1AE69",
+              "clientId": "0774DA86AF7A0AB6B10AC5840D693C1F",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.afterslot"
             }
           ],
           "pendingB": [
             {
-              "clientId": "27DADEA6DC51877B0D309729D932FFBE",
+              "clientId": "50ABF30D0CA2925911EACC85FA4BB09B",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.afterslot"
             }
@@ -339,7 +339,7 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+              "epoch": "f18cc864-0d18-4416-aa7f-eb552354f7da"
             },
             "revision": "8"
           },
@@ -361,7 +361,7 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "2394204d-139a-4f45-8867-80e6ee8bfb93"
+              "epoch": "f18cc864-0d18-4416-aa7f-eb552354f7da"
             },
             "revision": "9"
           },
@@ -382,13 +382,13 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+              "epoch": "d6e0b2b7-2f68-4cd5-9184-b969f441b84f"
             },
             "revision": "1"
           },
           "identity": {
             "generation": "1",
-            "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+            "epoch": "d6e0b2b7-2f68-4cd5-9184-b969f441b84f"
           },
           "gold": "300"
         },
@@ -400,21 +400,21 @@
         "lockStateBeforeClose": {
           "heldBeforeB": [
             {
-              "clientId": "180C8D989295EB80E60C06BC27911FE9",
+              "clientId": "6A9D2ABD0F205DADBDF2D1833B23DA55",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.beforeclear"
             }
           ],
           "heldWithBWaiting": [
             {
-              "clientId": "180C8D989295EB80E60C06BC27911FE9",
+              "clientId": "6A9D2ABD0F205DADBDF2D1833B23DA55",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.beforeclear"
             }
           ],
           "pendingB": [
             {
-              "clientId": "B5618402B14C933C3C0432973BE2433E",
+              "clientId": "A470D303DDFD5B1A9B9468A5A2E50648",
               "mode": "exclusive",
               "name": "idle-fishing:save:dev.fe003.r1.tx.beforeclear"
             }
@@ -441,7 +441,7 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+              "epoch": "d6e0b2b7-2f68-4cd5-9184-b969f441b84f"
             },
             "revision": "8"
           },
@@ -463,7 +463,7 @@
             "status": "READY",
             "identity": {
               "generation": "1",
-              "epoch": "2ed4998e-e366-47e4-9fa3-e865a83237f7"
+              "epoch": "d6e0b2b7-2f68-4cd5-9184-b969f441b84f"
             },
             "revision": "9"
           },
