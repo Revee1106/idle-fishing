@@ -1,0 +1,19 @@
+BE-010-R5-A2-F07-R3 Offline Review Package Integrity Verification Log
+Evidence Identity: ISOLATED_NON_DESTRUCTIVE_STATIC_CHECK
+Verified At: 2026-12-09T22:44:41+08:00 - 2026-12-09T22:45:13+08:00 (UTC+08:00)
+Verifier: Gemini 4 Neon High (Session 38d9a902-0c06-4fdd-b28a-069f44d5688f)
+Method: Read-only stream verification against uploaded ZIP archive (no repository writes)
+
+ZIP_FILE:   BE-010-F07-R3-GEMINI-OFFLINE-REVIEW.zip (2,972,055 bytes)
+ZIP_SHA256: 35098f5c194d257a1189affb6e3316da50c9babcb0cef669b9f339a925ee3213
+EXPECTED:   35098f5c194d257a1189affb6e3316da50c9babcb0cef669b9f339a925ee3213
+MATCH:      True
+ZIP_ENTRIES: 664
+
+04_SHA256SUMS.txt VERIFICATION:    ok=663 fail=0 missing=0 total=663
+03_SOURCE_MANIFEST.tsv VERIFICATION: ok=639 fail=0 missing=0 total=639 totalBytes=7374805
+
+GIT BLOB R5_B_DESIGN_BASELINE.md: 538c587562c7a8165d98e9e1f098dc9a328af597 (expected 538c587562c7a8165d98e9e1f098dc9a328af597 match=True)
+GIT BLOB F07_REWORK_REPORT.md:    7584e740d0379e85e732896eee188d653ba5952a (expected 7584e740d0379e85e732896eee188d653ba5952a match=True)
+
+Note: The checksum counts above certify byte-level integrity of the offline review package only and do NOT represent any runtime test pass.

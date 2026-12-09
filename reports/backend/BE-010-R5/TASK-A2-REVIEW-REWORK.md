@@ -579,3 +579,18 @@ R4 当前正常超时仲裁使用：
 - 收件所载独审建议 `BE-010_F07_R3_INDEPENDENT_REVIEW_REWORK_REQUIRED`，6 P1、6 P2、2 OBS，F07-R3 生产运行时/实时 GitHub 等 NOT_RUN；为审核者建议，尚非负责人裁决。主控初核固定设计原文确认 showTask 在 restore 前传 showDone=true、realCovered 与 explainAhead 分支相冲、无证据 wall fallback 的 start 与 R4 物理存档时间约束冲突、前台 EVIDENCE_LOST 无明确终态出口、出生标记与 R4 首次锚点建立顺序存在设计兼容缺口、恢复门禁与在线门禁表述混用。精确反例可达性及严重级别、全部 P2、引用行号（如 R4 save-validation.ts 实际 offline.timeline 约束在 129–130 附近而报告引用 125）仍需在原件归档后完整复核，不能将全部缺陷自动定案。
 - 同步状态 `GITHUB_SYNC_PENDING`：原唯一获授权代归档人 Codex 额度 EXHAUSTED；负责人尚未批准新的代归档人或 Gemini 自行归档。此事件仅为主控收件及阻塞记录，不代替原始声明/报告/证据归档，未修改或代写审核结论。待负责人明确授权 Gemini 自行在原有路径原样归档并验证远端能力，或指定其他合规代归档者。路径仍为 F07_R3_REVIEW_HANDOFF_DECLARATION.md、F07_R3_INDEPENDENT_REVIEW_REPORT.md、evidence/independent-f07-r3/，及本任务书必要事件引用。原件应保留字节、来源、哈希及 NOT_RUN；若无法核验继续阻断。
 - 当前 `REVIEW_DELIVERED_PENDING_ARCHIVE`（收件状态描述），R5-B 未授权、设计未冻结；不启动 F07-R4 返工，不作最终裁决，不修改候选、源码、冻结契约、main 或 tag。待原始交付实际远端核验及主控复核后提交负责人裁决。
+
+## 2026-12-09 Gemini 自行归档授权及 BE-010 F07-R3 独立审核原始产物归档
+
+- 事件 ID：`BE-010-F07-R3-SELF-ARCHIVE-AUTH-AND-DELIVERY-01`；任务 ID：`BE-010-R5-A2-F07-R3`。类型：授权变更（撤销本轮尚未执行的 Codex 唯一代归档安排，改由 Gemini 4 Neon High 担任唯一归档执行者）及本轮独立审核原始交付物同提交归档（依 PM-002 §4.3、§4.4、§5）。
+- 时间：`2026-12-09T23:38:59+08:00`（UTC+08:00，负责人授权时间）。授权人：项目负责人。原文依据：“授权 Gemini 4 Neon High 自行完成 BE-010 F07-R3 本轮独立审核原始接手声明、审核报告及必要证据的 GitHub 归档。撤销本轮尚未执行的 Codex 唯一代归档安排，改由 Gemini 担任本轮独立审核交付材料的唯一归档执行者。仅允许写入 dev/be-010 原授权审核报告、接手声明、独立审核证据路径及必要任务事件记录。不得修改原始审核结论、候选设计、生产代码、冻结契约或历史证据。未同步事项除本次已披露的审核交付外为 NONE。不授权 F07-R4 整改、R5-B 实施、设计冻结、合并 main 或创建 tag。”
+- 基线与固定父提交核验：归档前实测远端 `dev/be-010` HEAD `8b6f66308024cd92a42c73d39bbfc199bf5bfb78`，`main` HEAD `e91c378c6051a9a2974a8b537e51598c281bdb0d`，固定审核候选 `71fd39334a3b7da2ac527095d08a06cd82634ef2`（未改动），前版 F07-R2 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`，原离线授权归档 `371ee2266b071159afca9901c1f4e7d023327ff2`（其中 Codex 唯一代归档安排由本事件撤销，其余原审核范围、固定候选与独立性要求保持不变）。
+- 角色与会话身份：独立审核者及本轮唯一归档执行者 `Gemini 4 Neon High`（平台选型元数据 `Gemini 4 Neon (High)`，会话 `38d9a902-0c06-4fdd-b28a-069f44d5688f`，额度 `UNKNOWN`，未参与候选设计或修改）；实际设计者 `DeepSeek 4.1 Flash 1017`；项目主控 `GPT-6.2`；原 Codex 代归档安排已撤销。
+- 原样归档产物清单（均为 UTF-8 无 BOM / LF，原始审核结论、行号引用与表述未作事后篡改，前次主控收件初核提及的行号差异等复核细节保留原样待主控及负责人复核）：
+  - `reports/backend/BE-010-R5/F07_R3_REVIEW_HANDOFF_DECLARATION.md`（`5191` 字节，SHA-256 `f8886f02afd5976cec53ff5e37f585da73ea5a25d0e9217f91f6551bee34b7ca`）
+  - `reports/backend/BE-010-R5/F07_R3_INDEPENDENT_REVIEW_REPORT.md`（`56971` 字节，SHA-256 `6970d8504ca586c53ce6ef841f10dc594bc2231450e350ffcc3eb6422df84617`）
+  - `reports/backend/BE-010-R5/evidence/independent-f07-r3/INDEPENDENT_DERIVATION_AND_COUNTEREXAMPLES.md`（`13065` 字节，SHA-256 `c23677126c00406a9c656eee35d8520e0ed47f69afc772ee4fa9de3dbca3982d`）
+  - `reports/backend/BE-010-R5/evidence/independent-f07-r3/PACKAGE_INTEGRITY_VERIFICATION.txt`（`1209` 字节，SHA-256 `82b6a431a27caa07a640aea904dd3e5a925c71921f1f3c1bcfb118c89e788152`）
+  - `reports/backend/BE-010-R5/evidence/independent-f07-r3/SHA256SUMS.txt`（`474` 字节，SHA-256 `8f08f3de2648854cf714929f662647dff9b295d50c2883119118b19f6a8675de`）
+- 审核结论与证据边界：独审报告建议 `BE-010_F07_R3_INDEPENDENT_REVIEW_REWORK_REQUIRED`（6 P1 / 6 P2 / 2 OBS），结论依据静态设计推演与固定 R4/BE-009 源码对照（`STATIC_DERIVATION`）；离线资料包字节核验（ZIP SHA-256 匹配、`04_SHA256SUMS.txt` 663/663、`03_SOURCE_MANIFEST.tsv` 639/639）仅证明文件完整性，不代表任何生产运行时测试通过；F07-R3 生产运行时测试、平台/微信 SDK/真机与 24h 性能均保持 `NOT_RUN`。
+- 门禁与状态：本提交以固定父 SHA `8b6f66308024cd92a42c73d39bbfc199bf5bfb78` 非强制推送至 `dev/be-010` 并经独立远端读回核验后，解除本轮审核交付的 `GITHUB_SYNC_PENDING`，进入项目主控 **GPT-6.2** 完整复核及项目负责人正式裁决门禁（当前状态描述 `REVIEW_ARCHIVED_AWAITING_RULING`）；未授权 F07-R4 整改、R5-B 实施、设计冻结、合并 `main` 或创建 tag。
