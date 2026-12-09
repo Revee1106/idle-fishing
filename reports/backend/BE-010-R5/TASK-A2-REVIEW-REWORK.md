@@ -562,3 +562,11 @@ R4 当前正常超时仲裁使用：
 - 原始本地报告：E:\idle-fishing-sync-20261209-home\review-preparation\REVIEW_PREPARATION_REPORT.md、BE010_OFFLINE_PACKAGE_REPORT.md、BE010_OFFLINE_PACKAGE_INVENTORY.tsv、REMOTE_HEADS_FINAL.txt、SHA256SUMS.txt、logs/；包内入口 00_START_HERE.md、01_REVIEW_TASK.md、02_AUTHORIZATION_AND_HANDOFF.md 及 templates/F07_R3_REVIEW_HANDOFF_DECLARATION.md。主控仅收到摘要，原件未直接归档，不能声称已复核 ZIP 字节或原始日志。
 - 主控工程验收：接受 `BE010_F07_R3_OFFLINE_PACKAGE_READY`，不代表独审通过。当前待项目负责人核实实际选用 Gemini 4 Neon High、当次无未同步撤销/缩权/角色授权变化并转交包；Gemini 须先核对离线授权、固定材料、独立性并形成接手声明，满足 PM-002 §4.4 方可正式审查。当前尚无接手声明/审核产物，正式独审 NOT_STARTED。此次仅追加交付记录，包中授权 HEAD 是固定历史凭证，并未被撤销/改写；后续交接应附本次实际远端核验 SHA，不因纯追加记录重生成原包。
 - 未同步事项：Codex 报告 NONE（本次新事件远端核验后才算同步）；不改变既有独审及代归档授权范围，未启动 R5-B、整改、设计冻结、合并、tag。Gemini 原始声明及报告返回后仅由预授权 Codex 原样代归档，实际远端核验前不得裁决或冻结。
+
+## 2026-12-09 本地项目访问能力确认与代归档资源风险
+
+- 事件 ID：`BE-010-F07-R3-LOCAL-ACCESS-AND-ARCHIVER-RISK-01`；任务 BE-010-R5-A2-F07-R3。类型：负责人确认工程访问方式、现有代归档资源风险；非独审角色/候选变更或新写权限授权。时间 2026-12-09 Asia/Taipei，具体时分 UNKNOWN。负责人原文：“codex额度已用完，需要切换到deepseek 4.1flash 1017接手继续完成剩下的前端审核。另外，不管是codex、gemini还是deepseek，都拥有访问本地项目的权限，后续不需要再打离线包”。
+- 归档前实际 dev/be-010 `3e8c4520627a6dbae77a5efb476a587a2ca87ff7`、main `e91c378c6051a9a2974a8b537e51598c281bdb0d`；固定设计候选 `71fd39334a3b7da2ac527095d08a06cd82634ef2` 不变。Gemini 4 Neon High 审核者、DeepSeek 4.1 Flash 1017 实际设计者不变；实际 BE 审核执行进度及额度 UNKNOWN（未取得本次本机产物）。
+- 后续材料默认直接从本地项目、固定 Git 对象及隔离克隆读取，不重复生成离线 ZIP；既有 ZIP 及原始证据保留。本地读取能力不等于远端访问或写入权限。已有离线只读授权及禁止候选/仓库写入边界不自动改变，已验证离线包可作为历史备用材料；如需改为在线独审自行归档，必须按 PM-002 明确变更既有授权和单一写入者并核验。
+- 原唯一代归档者 Codex 当前额度 EXHAUSTED（负责人告知），可用性暂时受限；原角色不自动移交。负责人指定 DeepSeek 仅接手剩余前端审核，不授予 BE 代归档权限，且 DeepSeek 为本 BE 候选设计者，不得担任其独审者。BE 报告后续归档存在资源阻塞风险；如 Codex 尚不可用，须由负责人另行明确指定合规代归档者或明确允许 Gemini 在验证 GitHub 能力后按既定报告/证据路径自行归档。不得据此扩大 BE 审核范围、启动整改/实施、冻结、合并/tag。
+- 既有授权、工程包 READY 与独立审核标准保持不变。本次未获取 Gemini 实际报告，不宣称 BE 审核已完成或已启动。若已经生成未同步产物须原样保全并报告 GITHUB_SYNC_PENDING；目前本机状态 UNKNOWN。后续交接不重新打包，仍依 PM-002 §2/§4/§5 执行。
