@@ -1,0 +1,222 @@
+{
+  "scope": "Authorization pre-write snapshot; docs/pm-002 subsequently advances by authorized archive",
+  "base": "581f61cc8e04f31a5a987711d4c6c5afc0e7773c",
+  "refs": [
+    {
+      "ref": "refs/heads/archive/20261127-project-evidence",
+      "sha": "03639ab7511c0399439a63d9a50084c9aaf2600e"
+    },
+    {
+      "ref": "refs/heads/archive/20261127-rework06-astra",
+      "sha": "fc22f8fa42597c3563b44955df99340577e0fdcb"
+    },
+    {
+      "ref": "refs/heads/archive/20261128-gate01-final",
+      "sha": "bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3"
+    },
+    {
+      "ref": "refs/heads/archive/20261128-rework07-08-astra",
+      "sha": "e523d67d92dd85499a3ddca0dc8a84dfcb437f3b"
+    },
+    {
+      "ref": "refs/heads/archive/20261128-rework08-astra-final",
+      "sha": "a039ade9472a9097ba24c3871f85035f5203f65c"
+    },
+    {
+      "ref": "refs/heads/archive/be-001-r1-review",
+      "sha": "e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee"
+    },
+    {
+      "ref": "refs/heads/archive/be-001-r2-review",
+      "sha": "66ffeacc84c1c5073a19697443d3649356723a6f"
+    },
+    {
+      "ref": "refs/heads/archive/be-001-r3-review",
+      "sha": "f6a24e5b351c197fa0e61d65f5ce7f0cef354747"
+    },
+    {
+      "ref": "refs/heads/archive/be-001-r4-review",
+      "sha": "932479733419f211063655b18e5c095ad60da502"
+    },
+    {
+      "ref": "refs/heads/archive/fe-001-r1-review",
+      "sha": "bff45e023e8446641eade50379213fca7d99ab7f"
+    },
+    {
+      "ref": "refs/heads/archive/fe-001-r2-review",
+      "sha": "1be7f55b97bf61f3e51e0163ea3e84a595a86094"
+    },
+    {
+      "ref": "refs/heads/archive/fe-001-r3-review",
+      "sha": "5fe53f4f809b1031a1bb4d222bf2221c685bad85"
+    },
+    {
+      "ref": "refs/heads/archive/fe-001-r4-review",
+      "sha": "a4da91c22668987496e74b99decd7a193dd394a7"
+    },
+    {
+      "ref": "refs/heads/archive/fe-003-final-review-20261207",
+      "sha": "512f0f668af44583cada73cdbccfd70b05f81dfb"
+    },
+    {
+      "ref": "refs/heads/archive/pm-001-offline-review-20261208",
+      "sha": "a2d9f643523958139b26d32fb7c8a9f1e4af4b0c"
+    },
+    {
+      "ref": "refs/heads/candidate/be-001",
+      "sha": "9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3"
+    },
+    {
+      "ref": "refs/heads/candidate/be-001-rework01",
+      "sha": "0e21bdf934c0ac74e6d93934496405bbf4d9970b"
+    },
+    {
+      "ref": "refs/heads/candidate/be-001-rework02",
+      "sha": "4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc"
+    },
+    {
+      "ref": "refs/heads/candidate/be-001-rework03",
+      "sha": "14d2f40fba53b5bd1607586a255c42c678a6355a"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-000-rework06",
+      "sha": "dda015cbc5ae698f3df406ea8ffbdd7f756332bc"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-000-rework07",
+      "sha": "8458cb34362cf3a207eed963355cdfcd6ba36ea7"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-000-rework08",
+      "sha": "ff6941f013fefd385c904920d69c1b12d43742c6"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-001",
+      "sha": "b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-001-rework01",
+      "sha": "e59922025a16107b6b5019a43f09d090e81190da"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-001-rework02",
+      "sha": "5ff399fce381f9e59a09e75b86d15a637c10045c"
+    },
+    {
+      "ref": "refs/heads/candidate/fe-001-rework03",
+      "sha": "85964bb6b192854fef3c02a2968bd4905c1f94c9"
+    },
+    {
+      "ref": "refs/heads/candidate/s1-gate01",
+      "sha": "d507968925dd19bea773b8e8bea9d574bec0336c"
+    },
+    {
+      "ref": "refs/heads/design/be002-b-company",
+      "sha": "94a79fbf80fa9f37c2e3d367033bf06a04996e05"
+    },
+    {
+      "ref": "refs/heads/design/v0.3-contract-freeze",
+      "sha": "b3b1e8d755b4149929449ff717f57409d24d3b72"
+    },
+    {
+      "ref": "refs/heads/dev/be-001",
+      "sha": "14d2f40fba53b5bd1607586a255c42c678a6355a"
+    },
+    {
+      "ref": "refs/heads/dev/be-002",
+      "sha": "492c7f9f6bcaaa34d55e44fe7d6099764a3352ff"
+    },
+    {
+      "ref": "refs/heads/dev/be-003",
+      "sha": "143b4ea4494454e4be462fb05b0335f639189a43"
+    },
+    {
+      "ref": "refs/heads/dev/be-004",
+      "sha": "825f2772693e431b17988843e8e12f63014ed1a2"
+    },
+    {
+      "ref": "refs/heads/dev/be-005",
+      "sha": "f92cf6b406b60c4c6fea52f334ae77725e6fc910"
+    },
+    {
+      "ref": "refs/heads/dev/be-006",
+      "sha": "1571892d37e4845dfbebd576165891b594e7b771"
+    },
+    {
+      "ref": "refs/heads/dev/be-007",
+      "sha": "678dfd956e8682240fd9fa235aeb95436ea30cb5"
+    },
+    {
+      "ref": "refs/heads/dev/be-008",
+      "sha": "90fb179b029bbe3a894118bfe2fd93d53eacec3d"
+    },
+    {
+      "ref": "refs/heads/dev/be-009",
+      "sha": "f152de61fd5a4adeba14991e5dc3489d92eb0105"
+    },
+    {
+      "ref": "refs/heads/dev/be-010",
+      "sha": "71fd39334a3b7da2ac527095d08a06cd82634ef2"
+    },
+    {
+      "ref": "refs/heads/dev/fe-001",
+      "sha": "85964bb6b192854fef3c02a2968bd4905c1f94c9"
+    },
+    {
+      "ref": "refs/heads/dev/fe-002",
+      "sha": "3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6"
+    },
+    {
+      "ref": "refs/heads/dev/fe-003",
+      "sha": "6bed67c72c7339028f9b0573643baf9e36d41878"
+    },
+    {
+      "ref": "refs/heads/docs/pm-002",
+      "sha": "581f61cc8e04f31a5a987711d4c6c5afc0e7773c"
+    },
+    {
+      "ref": "refs/heads/docs/project-context-governance",
+      "sha": "1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c"
+    },
+    {
+      "ref": "refs/heads/feature/fe-000",
+      "sha": "be62996fae44df24094331d670f6f0ab3741a4f2"
+    },
+    {
+      "ref": "refs/heads/fix/be-002-b",
+      "sha": "a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1"
+    },
+    {
+      "ref": "refs/heads/handoff/be-001-contracts",
+      "sha": "250f377f9df3ce8d1a4312f097268a51f61965ec"
+    },
+    {
+      "ref": "refs/heads/integration/be-002-final",
+      "sha": "dd0342da5ef850a6d4bcd0ba225b495fe7b03d03"
+    },
+    {
+      "ref": "refs/heads/integration/s1-gate01",
+      "sha": "6115f52e95866e577ac1424a8be8d8ab74c34253"
+    },
+    {
+      "ref": "refs/heads/main",
+      "sha": "1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c"
+    },
+    {
+      "ref": "refs/heads/r1/be-000",
+      "sha": "5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355"
+    },
+    {
+      "ref": "refs/tags/baseline/s0-gate01",
+      "sha": "d2f3b2f0a4a1263f15acdcfb6ee2027daebd68e9"
+    },
+    {
+      "ref": "refs/tags/baseline/s1-gate01",
+      "sha": "a9aa926b1d8e0fb00c4e8a2bc9a4d90881342b45"
+    },
+    {
+      "ref": "refs/tags/baseline/v0.3-contract",
+      "sha": "0cee67a236da2cef0ef40e3307954fb72e0b9695"
+    }
+  ]
+}
