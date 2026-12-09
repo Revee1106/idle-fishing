@@ -190,9 +190,9 @@ Idle Fishing 是面向微信小游戏的轻量挂机钓鱼项目。
 PM-001 / PM-001-A 的治理成果已获项目负责人正式冻结。固定独立审核候选为 `84229b896555ebf87605a480958f6836df374bbc`，裁决及归档路径见[正式冻结记录](reports/project-governance/PM-001/FROZEN_BASELINE.md)。
 
 - PM-001：统一项目上下文、刷新项目状态和任务看板、建立新对话启动规则。
-PM-002 状态展示：CANDIDATE
+PM-002 状态展示：FROZEN
 
-- PM-002：对话生命周期、动态角色、授权变更、关键节点 GitHub 同步与交接协议。已获启动授权，首轮独审 REWORK_REQUIRED，负责人于 2026-12-09 确认实际审核模型 Gemini Neon High 并接受结论、授权 R1。规范任务分支 `docs/pm-002`，入口 [TASK.md](reports/project-governance/PM-002/TASK.md)，[R1 任务书](reports/project-governance/PM-002/R1_TASK.md)，[治理协议](reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md)。状态以实际远端专项记录及正式冻结证据为准；生效依协议 §4.5。
+- PM-002：对话生命周期、动态角色、授权变更、关键节点 GitHub 同步与交接协议。已获启动授权，首轮独审 REWORK_REQUIRED，负责人于 2026-12-09 确认实际审核模型 Gemini Neon High 并接受结论、授权 R1。规范任务分支 `docs/pm-002`，入口 [TASK.md](reports/project-governance/PM-002/TASK.md)，[R1 任务书](reports/project-governance/PM-002/R1_TASK.md)，[治理协议](reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md)。2026-12-09 获负责人批准冻结，Codex 执行升格；见[PM-002 正式冻结记录](reports/project-governance/PM-002/FROZEN_BASELINE.md)。生效依协议 §4.5。
 - PM-003：新对话恢复验收。
 
 PM-001 冻结授权仅覆盖当时治理归档和合并。4 项 P3 观察与 22 项历史证据缺口继续保留。PM-002 已取得单独启动授权；PM-003 及其他后续任务仍需独立授权。
