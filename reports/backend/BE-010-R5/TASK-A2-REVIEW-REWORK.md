@@ -526,3 +526,14 @@ R4 当前正常超时仲裁使用：
 - **已完成**：设计者身份由负责人确认；独立性门禁核验；交接 NONE 确认。
 - **未完成**：Gemini 4 Neon High 实际审核及报告；模型额度快照（UNKNOWN）。
 - **当前状态**：`REVIEW_READY_FOR_INDEPENDENT_REVIEW`；本事件不构成设计冻结或 R5-B 授权。
+
+## 2026-12-09 家庭电脑工程同步收件与审核前置状态
+
+- 事件 ID：`BE-010-F07-R3-HOME-ENGINEERING-HANDOFF-01`；任务：BE-010-R5-A2-F07-R3。类型：工程交接收件、前置阻塞确认；非新增授权。
+- 时间：2026-12-09（Asia/Taipei，具体时分 UNKNOWN）。来源：项目负责人本对话转交 Codex 家庭电脑工程同步报告摘要；主控 GPT-6.2 复核 GitHub 远端。Codex 平台可见模型 GPT-6，精确子型号、档位及额度 UNKNOWN；报告称未切换模型。主控本会话子档位及额度 UNKNOWN。
+- 交接前核验：main `e91c378c6051a9a2974a8b537e51598c281bdb0d`；dev/be-010 `e0a4b3fd51d9cc1288cdcb85d34afbe5064a42ac`；dev/fe-003 `ed676594e55c13761457df3818151fb158e8b6d6`；远端 52 个分支。固定设计候选 `71fd39334a3b7da2ac527095d08a06cd82634ef2` 不变，至交接前 HEAD 的三个提交只追加本任务书治理记录。
+- Codex 报告：三个正式开发工作区已同步至上述 HEAD，均 clean、0 ahead/behind；独立审核克隆 E:\idle-fishing-review-be010-f07-r3 为固定候选 detached HEAD，clean，旧审核目录保留 31 个未跟踪文件；3207 个历史材料及生成文件前后哈希一致。上述本地结果为 Codex 报告，主控未实地复跑。
+- Codex 报告：原 Gemini R4 文件摘要 61/61、复跑材料 8/8、A1 原始证据 4/4、A2 证据 6/6；A1 1 PASS/7 FAIL、A2 0 PASS/3 FAIL 为历史预期 RED；F07-R3 无生产运行时绿测。离线包预检 330 个按快照计数路径、4431727 字节，尚未组包/上传。原报告路径 E:\idle-fishing-sync-20261209-home\HOME_WORKSPACE_SYNC_REPORT.md、EVIDENCE_CHECK_REPORT.md、REVIEW_PREREQUISITES.md、BE010_OFFLINE_PACKAGE_INVENTORY.tsv；本次仅保存用户交付摘要与远端核验结果，未取得本地原始文件。
+- 主控接受工程报告的 `WORKSPACE_SYNC_READY`；保留本任务 `BE010_F07_R3_REVIEW_PREREQUISITES_PARTIAL`。正式独审尚未执行；指定 Gemini 4 Neon High，设计者 DeepSeek 4.1 Flash 1017，均不变。此前已归档的授权、任命和交接确认保留。
+- 阻塞与恢复条件：PM-002 §4.4 要求离线只读方式、禁止仓库写入、固定材料、预授权代归档人及路径、失效条件与当次实际平台/交接确认，须在正式离线审核前完成归档及远端核验。现有在线审核授权不得自动推定上述离线例外已满足。建议由负责人明确授权 Codex 打包及代归档；本事件不构成该授权。
+- Codex 报告已知未同步事项 NONE；主控本次新增记录须远端复核后才视为同步。未启动独审、R5-B、整改、冻结、合并或 tag；不修改候选及原始证据。后续独审产物与接手声明必须实际归档、核验后方可进入裁决。
