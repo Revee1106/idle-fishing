@@ -552,3 +552,13 @@ R4 当前正常超时仲裁使用：
 - Codex 禁止：代写/润色/修改 Gemini 结论、替代独审、修改候选、历史证据、公共契约或业务代码，向其他分支写入，冻结、合并 main、tag；打包阶段不提交/推送业务分支。
 - 验收及停止：包需包括可追溯固定候选/对照/冻结依赖、正式治理与本事件及实际远端核验结果、原始证据及校验清单；缺必需材料、摘要不符、授权/实际模型不符、独立性冲突即阻断正式离线审核。接手声明须在 Gemini 开始前形成（身份/选型来源/额度/参与历史/候选/授权/未同步事项），随报告原样交回。授权限本轮固定候选，候选变化、授权撤销/缩权、角色或依赖变更、冲突、终止本轮即停止并核实；未经负责人另行授权不得启动下一轮或后续实施。未同步产物标 GITHUB_SYNC_PENDING，原始声明、报告与必要证据实际远端核验前不得据其作最终裁决。
 - 已完成：家庭工程同步报告获负责人接受，既有固定候选、证据和审核者归档不变；本事件归档后离线方式与代归档预授权门禁具备。未完成：Codex 本地组包及核验、Gemini 实际接手声明及正式审核、报告代归档。当前工程前置仍 `BE010_F07_R3_REVIEW_PREREQUISITES_PARTIAL`（待组包验证），正式审核 NOT_STARTED；R5-B 未授权，设计未冻结。
+
+## 2026-12-09 离线审核包工程交付收件与主控验收
+
+- 事件 ID：`BE-010-F07-R3-OFFLINE-PACKAGE-RECEIPT-01`；任务 BE-010-R5-A2-F07-R3。类型：工程准备交付、证据与状态记录，非新增授权。来源：负责人本对话转交 Codex 定点准备报告；主控 GPT-6.2 远端复核。时间 2026-12-09 Asia/Taipei，具体时分 UNKNOWN。
+- 关联授权：BE-010-F07-R3-OFFLINE-REVIEW-PROXY-AUTH-01，归档提交 `371ee2266b071159afca9901c1f4e7d023327ff2`。主控实际核验归档前远端 dev/be-010 为该 SHA、main `e91c378c6051a9a2974a8b537e51598c281bdb0d`、dev/fe-003 `64bd885784ceadeaac29d68e321514cd0a106875`，共 52 个分支；固定设计候选 `71fd39334a3b7da2ac527095d08a06cd82634ef2` 不变。
+- Codex 报告执行者平台可见 GPT-6，精确子型号/档位/会话/额度 UNKNOWN；指定审核者 Gemini 4 Neon High、实际设计者 DeepSeek 4.1 Flash 1017、唯一代归档者 Codex 均不变。两处隔离克隆固定 detached HEAD 且受控文件零差异；旧审核目录 67 文件及前端六历史构建目标 185 文件摘要一致。主控未直接访问家庭电脑或重新计算本地 ZIP 摘要，以下本地数据为 Codex 报告而非主控独立复测。
+- ZIP：`E:\idle-fishing-review-packages\BE-010-F07-R3\BE-010-F07-R3-GEMINI-OFFLINE-REVIEW.zip`；2972055 字节、664 文件；报告 SHA-256 `35098f5c194d257a1189affb6e3316da50c9babcb0cef669b9f339a925ee3213`。独立解压复核 639 个固定 Git 来源文件、663 项包内摘要、授权完整性及必需文件可读性通过；首次 Windows 长路径失败后以扩展路径在新目录复核，ZIP 未改变。原 Gemini R4 61/61、复跑 8/8、A1 4/4、A2 6/6 均为文件摘要核验；历史 A1 1 PASS/7 FAIL、A2 0 PASS/3 FAIL，F07-R3 生产运行时绿测 NOT_RUN。
+- 原始本地报告：E:\idle-fishing-sync-20261209-home\review-preparation\REVIEW_PREPARATION_REPORT.md、BE010_OFFLINE_PACKAGE_REPORT.md、BE010_OFFLINE_PACKAGE_INVENTORY.tsv、REMOTE_HEADS_FINAL.txt、SHA256SUMS.txt、logs/；包内入口 00_START_HERE.md、01_REVIEW_TASK.md、02_AUTHORIZATION_AND_HANDOFF.md 及 templates/F07_R3_REVIEW_HANDOFF_DECLARATION.md。主控仅收到摘要，原件未直接归档，不能声称已复核 ZIP 字节或原始日志。
+- 主控工程验收：接受 `BE010_F07_R3_OFFLINE_PACKAGE_READY`，不代表独审通过。当前待项目负责人核实实际选用 Gemini 4 Neon High、当次无未同步撤销/缩权/角色授权变化并转交包；Gemini 须先核对离线授权、固定材料、独立性并形成接手声明，满足 PM-002 §4.4 方可正式审查。当前尚无接手声明/审核产物，正式独审 NOT_STARTED。此次仅追加交付记录，包中授权 HEAD 是固定历史凭证，并未被撤销/改写；后续交接应附本次实际远端核验 SHA，不因纯追加记录重生成原包。
+- 未同步事项：Codex 报告 NONE（本次新事件远端核验后才算同步）；不改变既有独审及代归档授权范围，未启动 R5-B、整改、设计冻结、合并、tag。Gemini 原始声明及报告返回后仅由预授权 Codex 原样代归档，实际远端核验前不得裁决或冻结。
