@@ -446,3 +446,15 @@ contractsDistIndexDtsSha256：
 - **已完成**：负责人确认交接 NONE；审核任命与固定候选关系不变。
 - **未完成**：GPT-6.2 Astra High 实际审核及报告；审核会话身份/路由和额度快照（UNKNOWN）。
 - **当前状态**：`REVIEW_READY_FOR_INDEPENDENT_REVIEW`；本事件不构成 FINAL_PASS、FE-004 授权、冻结或合并授权。
+
+## 2026-12-09 家庭电脑工程同步收件与审核前置状态
+
+- 事件 ID：`FE-003-R3-HOME-ENGINEERING-HANDOFF-01`；任务：FE-003-R3。类型：工程交接收件、前置阻塞确认及证据版本观察；非新增授权。
+- 时间：2026-12-09（Asia/Taipei，具体时分 UNKNOWN）。来源：项目负责人本对话转交 Codex 家庭电脑工程同步报告摘要；主控 GPT-6.2 复核 GitHub 远端。Codex 平台可见模型 GPT-6，精确子型号、档位及额度 UNKNOWN；报告称未切换模型。主控本会话子档位及额度 UNKNOWN。
+- 交接前核验：main `e91c378c6051a9a2974a8b537e51598c281bdb0d`；dev/fe-003 `ed676594e55c13761457df3818151fb158e8b6d6`；dev/be-010 `e0a4b3fd51d9cc1288cdcb85d34afbe5064a42ac`；远端 52 个分支。固定代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；原报告证据 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`。主控实际 Compare：代码候选至原报告 HEAD 仅 FE-003-R3 报告/证据变化；原报告 HEAD 至交接前 HEAD 三个提交只修改本 TASK.md。
+- Codex 报告：三个正式开发工作区同步后 clean、0 ahead/behind；E:\idle-fishing-review-fe003-r3 独立克隆固定代码候选 detached HEAD、clean；历史独审归档 229/229 摘要一致，旧审核材料保留。FE 受保护后端路径与 BE-009 冻结代码零差异。上述本地结果为 Codex 报告，主控未实地复跑。
+- 证据版本观察：主控直接读取远端 evidence/green/r3-01-artifact-provenance.log：代码候选 Blob `b9f6f3b067eccf62480dfe6515da8155eb3c5db7` 为 9/9；原报告 HEAD 与交接前 HEAD 同一 Blob `0a27dcb3331d194299e4235ca657fa4bf8880235` 为 11/11，包含 Scenario 11/12。EVIDENCE_MANIFEST.md 的 9/9 为未随报告更新的旧计数；日志真实性、执行基线及影响仍交独审判断，非主控关闭缺陷。Codex 报告原证据 HEAD 摘要 77/77，当前 76/77，仅 TASK.md 因合法追加治理事件变化；历史清单不得刷新掩盖原证据版本。
+- 主控接受 `WORKSPACE_SYNC_READY`；保留 `FE003_R3_REVIEW_PREREQUISITES_PARTIAL`。正式独审尚未执行；指定审核者 GPT-6.2 Astra High、实现者 Gemini Neon High 不变。阻塞：固定候选隔离克隆缺 npm 依赖、Playwright 客户端未能加载；现存六目标历史构建产物归属尚未证明，不能当作本候选实测。Codex 报告 Node v24.20.0、npm 11.4.2、TS 5.9.3、Cocos 3.8.8，Chrome/缓存 Chromium 可启动，E 盘约 53.6 GiB、C 盘约 7.8 GiB；未实地复核。
+- 本地原报告：E:\idle-fishing-sync-20261209-home\HOME_WORKSPACE_SYNC_REPORT.md、EVIDENCE_CHECK_REPORT.md、TOOLCHAIN_CHECK.txt、REVIEW_PREREQUISITES.md。本次仅保存用户交付摘要及远端核验结果，未取得本地原始文件。
+- 后续：建议负责人授权 Codex 仅在隔离克隆按锁文件准备依赖和 Playwright 客户端、核验环境，不启动正式独审、全量构建或整改；历史构建产物保留，正式独审以固定候选隔离构建/验证为准。实际审核会话须按 PM-002 §2/§5 核验身份及当次交接。此处建议非新增授权。
+- Codex 报告已知未同步事项 NONE；本次新增记录须远端复核后才视为同步。禁止启动 FE-004、接入 BE-010、修改源码、测试、历史证据、冻结、合并或 tag。
