@@ -56,11 +56,11 @@ R3-01（构建产物可信来源闭环）与 R3-02（开发入口 RecoveryOwner�
 - PM-001 / PM-001-A 已通过联合独立审核与最终工程核验，项目负责人已批准冻结。详见[正式冻结记录](reports/project-governance/PM-001/FROZEN_BASELINE.md)。
 - PM-001-A 历史决策重建：`PARTIAL_RECOVERY_COMPLETE / EVIDENCE_GAPS_REMAIN`；决策台账、证据索引、缺口清单和冲突清单已更新。已补 2026-11-24/25 产品决策摘要与 v0.2 顶层批准范围；数值/公式/Schema/平台门禁仍保留暂定或待验证状态。另已从远端原样找回 BE-010-R5-A2 `TASK-A2.md`（提交 `41f15b3...`）与 FE-003-R3 `TASK.md`（提交 `b02cf48...`），不以重生成内容替代；原始工程恢复报告全文仍待找回。新增补证：BE-003 DI-01 获批，整体授权未核实；BE-004/005/006 历史 FINAL_PASS 与下游采用已记录；BE-007 后续 FINAL_PASS 与冻结父基线已恢复；BE-008 FINAL_PASS、冻结采用及用户接受并行任务已恢复。原始审核/授权材料缺口见 MISSING_DECISIONS.md，不自动回退业务状态。
 - 4 项 P3 观察及 22 项历史缺口仍按非阻塞事项保留。PM-001 冻结授权未覆盖 PM-002、PM-003、BE-010 R5-B、BE-011、FE-004。
-- PM-002：2026-12-08 已获单独启动授权，启动归档已核验（`2b63dd63f1bd49dd697a606ae94152b13a0871cd`）；五项协议及验收矩阵已形成固定候选并核验远端，独立审核报告已收件，报告裁决 `PM-002_REWORK_REQUIRED`（2 P1、3 阻塞 P2、4 P3）；负责人已确认实际审核模型为 Gemini Neon High（与原指定 Hydrogen High 不一致，历史保留）并接受结论，授权 R1；启动归档待远端核验。参见[审核原文](reports/project-governance/PM-002/INDEPENDENT_REVIEW_REPORT.md)和[收件记录](reports/project-governance/PM-002/REVIEW_RECEIPT.md)。详见[交付记录](reports/project-governance/PM-002/DELIVERY.md)。规范尚未冻结。参见[正式任务与启动登记](reports/project-governance/PM-002/TASK.md)。PM-003 及其余后续任务仍未获授权。本条仅为 PM-002 分支的增量状态，main 保持冻结快照。
+- PM-002：2026-12-08 已获单独启动授权，启动归档已核验（`2b63dd63f1bd49dd697a606ae94152b13a0871cd`）；五项协议及验收矩阵已形成固定候选并核验远端，独立审核报告已收件，报告裁决 `PM-002_REWORK_REQUIRED`（2 P1、3 阻塞 P2、4 P3）；负责人已确认实际审核模型为 Gemini Neon High（与原指定 Hydrogen High 不一致，历史保留）并接受结论，授权 R1；启动归档已核验（`f22a5c776c2b25b5884aeed7f30587775b0271d8`），R1 协议整改候选已形成，待候选交付核验及独立复审授权。参见[审核原文](reports/project-governance/PM-002/INDEPENDENT_REVIEW_REPORT.md)和[收件记录](reports/project-governance/PM-002/REVIEW_RECEIPT.md)。详见[交付记录](reports/project-governance/PM-002/DELIVERY.md)。规范尚未冻结。参见[正式任务与启动登记](reports/project-governance/PM-002/TASK.md)。PM-003 及其余后续任务仍未获授权。本条仅为 PM-002 分支的增量状态，main 保持冻结快照。
 
 ## 7. 下一步
 
-PM-002 固定候选 `275effd7dfbf742e886e017f7de3335c8ff50cfa`；已收到独立审核报告，报告裁决为 REWORK_REQUIRED；负责人已裁决并授权 R1；见[整改任务书](reports/project-governance/PM-002/R1_TASK.md)，核验启动归档后执行；复审另行授权。
+PM-002 固定候选 `275effd7dfbf742e886e017f7de3335c8ff50cfa`；已收到独立审核报告，报告裁决为 REWORK_REQUIRED；负责人已裁决并授权 R1；见[整改任务书](reports/project-governance/PM-002/R1_TASK.md)，启动归档已核验；R1 候选及静态自查待实际交付核验，复审另行授权。
 
 1. BE-010 最新第三轮定点设计修订独立审核；审核通过不自动授权 R5-B。
 2. FE-003 R3 独立审核；审核通过后仍需负责人最终裁决。

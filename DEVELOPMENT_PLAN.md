@@ -23,13 +23,13 @@
 | BE-010 R5-A2-F07 | `BE-010_R5_A2_F07_DESIGN_REWORK_READY_FOR_REVIEW` | F07-R2 前版设计 `51d53c94cdf589cf3ca5fa58d13f7c3398c75106`；当前第三轮设计候选/远端 HEAD `71fd39334a3b7da2ac527095d08a06cd82634ef2`（9 个设计及报告文件变更，包含权威基线）；R4 基线 `1f45ee0294db8131a9160644ef4409f6498b8119` | 独立审核最新第三轮设计及前版差异；未冻结，R5-B 未授权 |
 | FE-003-R3 | `FE-003_R3_READY_FOR_REVIEW` | 代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；当前远端 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`（候选后 1 个报告/证据提交） | 独立审核；未 FINAL_PASS，FE-004 未授权 |
 
-## 3. 治理启动及尚未授权的后续工作
+## 3. 当前治理工作及尚未授权的后续任务
 
 | Task | Area | Status | 启动条件 |
 |---|---|---|---|
 | BE-010 R5-B | 广告时间模型生产实现 | NOT_STARTED / NOT_AUTHORIZED | F07 独立审核、负责人裁决、正式任务书及授权 |
 | FE-004 | 前端后续集成 | NOT_STARTED / NOT_AUTHORIZED | FE-003 独立审核及最终裁决、正式任务书及授权 |
-| PM-002 | 对话生命周期、角色授权、GitHub 同步与任务交接协议 | PM-002_REWORK_REQUIRED；R1 已授权，启动归档待核验 | [正式任务与启动登记](reports/project-governance/PM-002/TASK.md)；[候选交付](reports/project-governance/PM-002/DELIVERY.md)；[独审任务书](reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md)；[独审收件](reports/project-governance/PM-002/REVIEW_RECEIPT.md)；[R1 任务书](reports/project-governance/PM-002/R1_TASK.md)；复审、冻结及合并需独立授权 |
+| PM-002 | 对话生命周期、角色授权、GitHub 同步与任务交接协议 | PM-002_REWORK_REQUIRED；R1 候选已形成，待交付核验及复审授权 | [正式任务与启动登记](reports/project-governance/PM-002/TASK.md)；[候选交付](reports/project-governance/PM-002/DELIVERY.md)；[独审任务书](reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md)；[独审收件](reports/project-governance/PM-002/REVIEW_RECEIPT.md)；[R1 任务书](reports/project-governance/PM-002/R1_TASK.md)；复审、冻结及合并需独立授权 |
 | PM-003 | 新对话恢复验收 | PLANNED | PM-002 完成 |
 
 ## 4. 基线和授权规则
