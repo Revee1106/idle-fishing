@@ -1,0 +1,294 @@
+{
+  "schema": "fe003-r2-01-chrome-v1",
+  "label": "fe003-r3-deepseek-green",
+  "executedAtUtc": "2026-12-09T15:53:40.571Z",
+  "overallStatus": "PASS",
+  "passCount": 10,
+  "failCount": 0,
+  "assertions": {
+    "1_reject_s0_legacy_db": true,
+    "2_reject_fe003_dev_db_from_other_port": true,
+    "3_reject_formal_prod_db": true,
+    "4_reject_own_port_db": true,
+    "5_reject_preexisting_probe_prefix_db": true,
+    "6_concurrent_probes_isolated_and_cleaned": true,
+    "7_normal_probe_reports_actual_side_effects_and_awaits_delete": true,
+    "8_blocked_and_error_delete_never_fake_success": true,
+    "9_default_no_create_zero_side_effects": true,
+    "10_all_business_dbs_preserved_and_zero_residual_probes": true
+  },
+  "raw": {
+    "c1": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "probeDatabaseName": null,
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": "NOT_APPLICABLE",
+      "cleanupStatus": "NOT_APPLICABLE",
+      "reason": "PROBE_DATABASE_REJECTED_NON_ISOLATED_TARGET: idle_fishing_fs_v1"
+    },
+    "s0AfterC1": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "legacy.s0/save_slot_0.json": "S0_DOMAIN_SENTINEL",
+        "save_slot_0.json": "S0_FLAT_SENTINEL"
+      }
+    },
+    "c2": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "probeDatabaseName": null,
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": "NOT_APPLICABLE",
+      "cleanupStatus": "NOT_APPLICABLE",
+      "reason": "PROBE_DATABASE_REJECTED_NON_ISOLATED_TARGET: idle_fishing_fe003_dev_v1"
+    },
+    "devAfterC2": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "dev.fe003.web.persistent/save_slot_0.json": "FE003_DEV_SENTINEL"
+      }
+    },
+    "c3": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "probeDatabaseName": null,
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": "NOT_APPLICABLE",
+      "cleanupStatus": "NOT_APPLICABLE",
+      "reason": "PROBE_DATABASE_REJECTED_NON_ISOLATED_TARGET: idle_fishing_prod_v1"
+    },
+    "prodAfterC3": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "prod.web.main/save_slot_0.json": "PROD_SENTINEL"
+      }
+    },
+    "c4": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "probeDatabaseName": null,
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": "NOT_APPLICABLE",
+      "cleanupStatus": "NOT_APPLICABLE",
+      "reason": "PROBE_DATABASE_REJECTED_NON_ISOLATED_TARGET: idle_fishing_other_port_db"
+    },
+    "ownAfterC4": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "other.domain/save_slot_0.json": "OTHER_PORT_SENTINEL"
+      }
+    },
+    "c5": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": false,
+      "writable": false,
+      "databaseExists": true,
+      "probeDatabaseName": "__idle_fishing_idb_probe__existing_foreign",
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": false,
+      "cleanupStatus": "SKIPPED_NOT_OWNED",
+      "reason": "PROBE_TARGET_ALREADY_EXISTS: refusing to touch pre-existing database __idle_fishing_idb_probe__existing_foreign"
+    },
+    "foreignAfterC5": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "foreign_key": "FOREIGN_PROBE_SENTINEL"
+      }
+    },
+    "c6a": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": true,
+      "probeDatabaseName": "__idle_fishing_idb_probe__1796831618855_1_552e6b229b9f4a02adb0329bd781c9a3",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": true,
+      "cleanupStatus": "DELETED",
+      "reason": null
+    },
+    "c6b": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "probeDatabaseName": "__idle_fishing_idb_probe__1796831618856_2_ae1da135aedc4330b9f7e4ca4bdb1b28",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": true,
+      "cleanupStatus": "DELETED",
+      "reason": null
+    },
+    "dbsAfterC6": [
+      "__idle_fishing_idb_probe__existing_foreign",
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_other_port_db",
+      "idle_fishing_prod_v1"
+    ],
+    "c7": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "probeDatabaseName": "__idle_fishing_idb_probe__1796831619060_3_6ed5df8b35cc40b4ad7328a539232a89",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": true,
+      "cleanupStatus": "DELETED",
+      "reason": null
+    },
+    "dbsAfterC7Immediate": [
+      "__idle_fishing_idb_probe__existing_foreign",
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_other_port_db",
+      "idle_fishing_prod_v1"
+    ],
+    "c8Blocked": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "probeDatabaseName": "__idle_fishing_idb_probe__1796831619212_4_bc6906deee8b45f695c7adf2b8d49cba",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": false,
+      "cleanupStatus": "BLOCKED",
+      "reason": "PROBE_DELETE_BLOCKED: deleteDatabase blocked by another open connection"
+    },
+    "c8Error": {
+      "available": false,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": true,
+      "databaseExists": false,
+      "probeDatabaseName": "__idle_fishing_idb_probe__1796831620374_5_178737126ebc4c46973f3f9a98d77316",
+      "createdDatabase": true,
+      "wroteData": true,
+      "cleanupSucceeded": false,
+      "cleanupStatus": "ERROR",
+      "reason": "PROBE_DELETE_ERROR: Injected deleteDatabase failure"
+    },
+    "c9Absent": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": "NOT_PROBED",
+      "databaseExists": false,
+      "probeDatabaseName": null,
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": "NOT_APPLICABLE",
+      "cleanupStatus": "NOT_APPLICABLE",
+      "reason": null
+    },
+    "absentSnap": {
+      "exists": false
+    },
+    "c9Existing": {
+      "available": true,
+      "apiSupported": true,
+      "accessible": true,
+      "writable": "NOT_PROBED",
+      "databaseExists": true,
+      "probeDatabaseName": null,
+      "createdDatabase": false,
+      "wroteData": false,
+      "cleanupSucceeded": "NOT_APPLICABLE",
+      "cleanupStatus": "NOT_APPLICABLE",
+      "reason": null
+    },
+    "allFinalDbs": [
+      "__idle_fishing_idb_probe__existing_foreign",
+      "idle_fishing_fe003_dev_v1",
+      "idle_fishing_fs_v1",
+      "idle_fishing_other_port_db",
+      "idle_fishing_prod_v1"
+    ],
+    "s0Final": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "legacy.s0/save_slot_0.json": "S0_DOMAIN_SENTINEL",
+        "save_slot_0.json": "S0_FLAT_SENTINEL"
+      }
+    },
+    "devFinal": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "dev.fe003.web.persistent/save_slot_0.json": "FE003_DEV_SENTINEL"
+      }
+    },
+    "prodFinal": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "prod.web.main/save_slot_0.json": "PROD_SENTINEL"
+      }
+    },
+    "ownFinal": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "other.domain/save_slot_0.json": "OTHER_PORT_SENTINEL"
+      }
+    },
+    "foreignFinal": {
+      "exists": true,
+      "stores": [
+        "files"
+      ],
+      "data": {
+        "foreign_key": "FOREIGN_PROBE_SENTINEL"
+      }
+    }
+  }
+}

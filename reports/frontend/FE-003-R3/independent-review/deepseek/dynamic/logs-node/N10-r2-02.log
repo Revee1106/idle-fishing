@@ -1,0 +1,35 @@
+Note: switching to 'c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+(node:29360) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ FE-003-R2-02 Closed-Loop Runtime Provenance & Frozen Fingerprint
+  ✔ Scenario 5: Clean --build and legitimate trusted cache reuse pass with exact BE-009 fingerprint & toolchain metadata (28712.7797ms)
+  ✔ Scenario 1: Tampered .mjs with recomputed cache entry & allDistManifestSha256 MUST fail closed (20360.0754ms)
+  ✔ Scenario 2: Jointly forged cache + provenance + runtime-dist MUST fail both sync --strict-cache and audit-build-isolation (12859.7545ms)
+  ✔ Scenario 3: Tampered declaration (.d.ts / .d.mts) with jointly updated cache & provenance MUST fail closed (21232.9842ms)
+  ✔ Scenario 4: Build input changed while old provenance & cache still self-report valid MUST fail audit-build-isolation & sync (44315.0041ms)
+  ✔ Scenario 6: Corrupt/invalid cache falls back to clean rebuild in default mode and cleans up on build failure (54212.1604ms)
+✔ FE-003-R2-02 Closed-Loop Runtime Provenance & Frozen Fingerprint (186173.1447ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186576.019

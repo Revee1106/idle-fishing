@@ -1,0 +1,426 @@
+{
+  "schema": "fe003-r3-final-artifact-gate-v1",
+  "provenanceSchema": "fe003-build-artifact-provenance-v1",
+  "verificationScope": "FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE",
+  "verifiedAtUtc": "2026-12-09T15:42:32.685Z",
+  "repoRoot": "E:\\fe003-r3-deepseek-01",
+  "buildRoot": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build",
+  "overallStatus": "PASS",
+  "targets": {
+    "web-mobile": {
+      "status": "PASS",
+      "recordPath": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile.json",
+      "actualFileCount": 25,
+      "actualTotalBytes": 2646620,
+      "actualBundleDigestSha256": "d156fab85642d8a4ab251fa77ab66ac2ea93ba887647bdb30884d1d6bfe6bdb8",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile expected=web-mobile configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":125916,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    },
+    "wechatgame": {
+      "status": "PASS",
+      "recordPath": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-wechatgame.json",
+      "actualFileCount": 37,
+      "actualTotalBytes": 2558561,
+      "actualBundleDigestSha256": "9371d110e78031534f6b2cf99baf2d285e97b46f00ffef010cd6f81132f354e4",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "wechatgame"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\wechatgame"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=wechatgame expected=wechatgame configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":148292,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"PASS\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "name": "wechat_static_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    },
+    "web-mobile-fe003-dev": {
+      "status": "PASS",
+      "recordPath": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe003-dev.json",
+      "actualFileCount": 25,
+      "actualTotalBytes": 2668395,
+      "actualBundleDigestSha256": "03f3fce662cd62a323c53667e11554fbfcc3b9cf948ce2d2039f2926a46439bb",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile-fe003-dev"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile-fe003-dev"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile-fe003-dev expected=web-mobile-fe003-dev configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":106652,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    },
+    "web-mobile-fe002-dev": {
+      "status": "PASS",
+      "recordPath": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe002-dev.json",
+      "actualFileCount": 25,
+      "actualTotalBytes": 2655777,
+      "actualBundleDigestSha256": "abe44b1d89b6e09517d5812d32e8152252b51b4b6a82678924f090eb07d39d47",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile-fe002-dev"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile-fe002-dev"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile-fe002-dev expected=web-mobile-fe002-dev configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":71394,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    },
+    "web-mobile-fe001-dev": {
+      "status": "PASS",
+      "recordPath": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe001-dev.json",
+      "actualFileCount": 36,
+      "actualTotalBytes": 2785908,
+      "actualBundleDigestSha256": "6b62198e3c0cf9b7dad3d7ede36ae56b4f4d1edf6bc2a0515f3cee9894b6a845",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile-fe001-dev"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile-fe001-dev"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile-fe001-dev expected=web-mobile-fe001-dev configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":81286,\"structuralIsolationAuditStatus\":\"N/A\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        }
+      ],
+      "failures": []
+    },
+    "web-mobile-s0": {
+      "status": "PASS",
+      "recordPath": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-s0.json",
+      "actualFileCount": 36,
+      "actualTotalBytes": 2216325,
+      "actualBundleDigestSha256": "4de701e19c91283364fcf3e937de9f12823485f2b06ab8660e76f344aacaef1b",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile-s0"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile-s0"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile-s0 expected=web-mobile-s0 configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=null"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":49508,\"structuralIsolationAuditStatus\":\"N/A\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        }
+      ],
+      "failures": []
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "fe003-r3-formal-artifact-gate-control-v1",
+  "executedAtUtc": "2026-12-09T15:48:32.211Z",
+  "overallStatus": "PASS",
+  "rewrittenFilesInCopy": 1,
+  "exits": {
+    "posGateExit": 0,
+    "posAuditFullExit": 0,
+    "posAuditStructExit": 0,
+    "negB2StructExit": 0,
+    "negB2GateExit": 1,
+    "negB2FullAuditExit": 1,
+    "negMissingRecordExit": 1
+  },
+  "checks": {
+    "positive_verify_all6_targets_pass": true,
+    "positive_audit_full_provenance_pass": true,
+    "positive_audit_structural_only_declares_false": true,
+    "negative_b2_structural_only_passes_with_verified_false": true,
+    "negative_b2_layer3_gate_rejects": true,
+    "negative_b2_full_audit_rejects": true,
+    "negative_missing_record_rejects": true
+  },
+  "failed": []
+}

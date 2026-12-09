@@ -1,0 +1,9 @@
+[R3-02 GREEN] PASS g1_primary_destroy_while_component_alive_cancels_pre_mutation
+[R3-02 GREEN] PASS g1_fresh_instance_takes_over_and_buys_after_primary_cancel
+[R3-02 GREEN] PASS g2_secondary_destroy_waiting_for_lock_cancels_with_zero_io
+[R3-02 GREEN] PASS g2_sibling_and_primary_unaffected_by_secondary_destroy
+[R3-02 GREEN] PASS g3_secondary_destroy_after_scan_before_mutation_cancels_cleanly
+[R3-02 GREEN] PASS g3_secondary_unaffected_by_primary_entry_destroy
+[R3-02 GREEN] PASS g4_destroy_after_first_mutation_completes_safely_with_zero_late_ui_updates
+[R3-02 GREEN] PASS zero_chrome_console_or_page_errors
+[R3-02 GREEN] OVERALL=PASS -> E:\fe003-r3-deepseek-archive\reports\frontend\FE-003-R3\independent-review\deepseek\dynamic\r3-02-green-chrome-deepseek.json

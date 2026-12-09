@@ -1,0 +1,1247 @@
+{
+  "schema": "fe002-r1-build-isolation-audit-v1",
+  "auditedAtUtc": "2026-12-09T15:47:42.072Z",
+  "buildRoot": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build",
+  "verificationScope": "FULL_STRUCTURAL_ISOLATION_AND_FINAL_ARTIFACT_PROVENANCE",
+  "finalArtifactIntegrityVerified": true,
+  "overallStatus": "PASS",
+  "targets": {
+    "web-mobile": {
+      "status": "PASS",
+      "fileCount": 25,
+      "totalBytes": 2646620,
+      "bundleDigestSha256": "d156fab85642d8a4ab251fa77ab66ac2ea93ba887647bdb30884d1d6bfe6bdb8",
+      "launchScene": "db://assets/scenes/MainGame.scene",
+      "mainScenes": {
+        "db://assets/scenes/MainGame.scene": 0
+      },
+      "mainModuleDepsCount": 110,
+      "mainModuleDeps": [
+        "./BusinessRuntimeBridge.ts",
+        "./ErrorMessages.ts",
+        "./FormalAppController.ts",
+        "./FormalAppEntry.ts",
+        "./GameForegroundTicker.ts",
+        "./ProductionRuntimeAssembly.ts",
+        "./ShellNavigation.ts",
+        "./ViewportSafeArea.ts",
+        "./FormalGameBootEntry.ts",
+        "./PlatformTypes.ts",
+        "./RuntimeClockProvider.ts",
+        "./RuntimeIdentityProvider.ts",
+        "./WeChatFsFilePort.ts",
+        "./WeChatLifecycleProvider.ts",
+        "./WebIndexedDbFilePort.ts",
+        "./ad-policy.mjs",
+        "./application.mjs",
+        "./index6.mjs",
+        "./pagination.mjs",
+        "./ports.mjs",
+        "./queue.mjs",
+        "./save-domain-lock.mjs",
+        "./save-format.mjs",
+        "./save-migration.mjs",
+        "./save-repository.mjs",
+        "./save-retention.mjs",
+        "./save-schema.mjs",
+        "./save-validation.mjs",
+        "./views.mjs",
+        "./canonical.mjs",
+        "./config-api.mjs",
+        "./curve.mjs",
+        "./index7.mjs",
+        "./json-schema.mjs",
+        "./manifest.mjs",
+        "./schema.mjs",
+        "./semantics.mjs",
+        "./sha256.mjs",
+        "./span.mjs",
+        "./strict-json.mjs",
+        "./sustain-difficulty-certification.mjs",
+        "./util.mjs",
+        "./version-resolver.mjs",
+        "./wait-rate-certification.mjs",
+        "./work-quantization.mjs",
+        "./advance.mjs",
+        "./bite.mjs",
+        "./catch-facts.mjs",
+        "./commands.mjs",
+        "./gold.mjs",
+        "./index2.mjs",
+        "./ownership.mjs",
+        "./rewards.mjs",
+        "./settle.mjs",
+        "./settlement-assets.mjs",
+        "./settlement.mjs",
+        "./stages.mjs",
+        "./start.mjs",
+        "./state.mjs",
+        "./terminal.mjs",
+        "./world.mjs",
+        "./condition.mjs",
+        "./environment-data.mjs",
+        "./index4.mjs",
+        "./projection.mjs",
+        "./scheduler.mjs",
+        "./weather.mjs",
+        "./world-time.mjs",
+        "./faults.mjs",
+        "./draw.mjs",
+        "./index.mjs",
+        "./nat.mjs",
+        "./numeric.mjs",
+        "./admission.mjs",
+        "./aquarium.mjs",
+        "./capture.mjs",
+        "./conditions.mjs",
+        "./distribution-math.mjs",
+        "./distribution.mjs",
+        "./economy.mjs",
+        "./experience.mjs",
+        "./index5.mjs",
+        "./individual.mjs",
+        "./invariants.mjs",
+        "./model-environment.mjs",
+        "./stats.mjs",
+        "./time.mjs",
+        "./index8.mjs",
+        "./random-api.mjs",
+        "./streams.mjs",
+        "./utf8.mjs",
+        "./xoshiro.mjs",
+        "./clock.mjs",
+        "./index3.mjs",
+        "./work.mjs",
+        "./CodeFirstFactory.ts",
+        "./ConfirmDialog.ts",
+        "./GameTheme.ts",
+        "./MainGameShellView.ts",
+        "./AdsPanel.ts",
+        "./AquariumPanel.ts",
+        "./CollectionPanel.ts",
+        "./FishingMainPanel.ts",
+        "./GearAndRegionPanel.ts",
+        "./PanelTypes.ts",
+        "./PoliciesPanel.ts",
+        "./SaveAndReportsPanel.ts",
+        "./ShopPanel.ts",
+        "./StatsPanel.ts",
+        "./WarehousePanel.ts"
+      ],
+      "registeredModulesCount": 118,
+      "subpackages": [],
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile"
+        },
+        {
+          "name": "formal_launch_scene_main_game",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/MainGame.scene"
+        },
+        {
+          "name": "formal_only_main_game_scene_in_configs",
+          "status": "PASS",
+          "detail": "sceneUrls=[\"db://assets/scenes/MainGame.scene\"]"
+        },
+        {
+          "name": "formal_zero_dev_modules_registered",
+          "status": "PASS",
+          "detail": "0 forbidden modules in System.register/main deps"
+        },
+        {
+          "name": "formal_zero_dev_markers_in_artifacts",
+          "status": "PASS",
+          "detail": "0 forbidden markers across all JS/JSON/HTML artifacts"
+        },
+        {
+          "name": "formal_required_production_symbols_present",
+          "status": "PASS",
+          "detail": "all formal symbols present"
+        },
+        {
+          "name": "formal_zero_node_builtins",
+          "status": "PASS",
+          "detail": "0 node:* imports"
+        },
+        {
+          "name": "formal_web_zero_spike_assets",
+          "status": "PASS",
+          "detail": "0 spike assets in web-mobile"
+        },
+        {
+          "name": "fe003_be009_runtime_provenance_verified",
+          "status": "PASS",
+          "detail": "verified independent frozen BE-009 fingerprint combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 node=v24.20.0 ts=5.9.3"
+        },
+        {
+          "name": "fe003_final_artifact_provenance_verified",
+          "status": "PASS",
+          "detail": "verified final bundle against E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile.json (files=25, digest=d156fab85642d8a4ab251fa77ab66ac2ea93ba887647bdb30884d1d6bfe6bdb8)"
+        }
+      ],
+      "failures": [],
+      "files": [
+        {
+          "file": "application.js",
+          "size": 3302,
+          "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+        },
+        {
+          "file": "assets/internal/config.json",
+          "size": 1925,
+          "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+        },
+        {
+          "file": "assets/internal/import/0b/0b0f7a282.json",
+          "size": 183708,
+          "sha256": "4436abc5b0607e56136f40624532487c1843327950c3ada497ed3986e70218d1"
+        },
+        {
+          "file": "assets/internal/index.js",
+          "size": 47689,
+          "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+        },
+        {
+          "file": "assets/main/config.json",
+          "size": 588,
+          "sha256": "a4f7f73aa50f0f747e24c61e89c2f22884a76f82068dd77a2844e6e2c307f94d"
+        },
+        {
+          "file": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+          "size": 192,
+          "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+        },
+        {
+          "file": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+          "size": 480,
+          "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+        },
+        {
+          "file": "assets/main/import/fe/fe002101-4a1b-4c2d-8e3f-112233445566.json",
+          "size": 1877,
+          "sha256": "7c8f2c4c46d0037a4095476737ce2ae5930a93bf3baba74853a57070b1a4c88c"
+        },
+        {
+          "file": "assets/main/index.js",
+          "size": 667652,
+          "sha256": "4591e43dec7bc6a2d4a18d62526f53e09f8c024958fe3eadbc10366dcadfd3ac"
+        },
+        {
+          "file": "assets/resources/config.json",
+          "size": 517,
+          "sha256": "2e1cf948854b4cfbb6e13df0cac7bca0f68a758ca0500184fb6fb2d42f5a6e46"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@6c48a.json",
+          "size": 149,
+          "sha256": "521683d6dc4be86b9f84880b4c28919b8ae3560261611a3ffa6a927b04e13fda"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+          "size": 523,
+          "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+        },
+        {
+          "file": "assets/resources/index.js",
+          "size": 605,
+          "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+        },
+        {
+          "file": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+          "size": 72,
+          "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+        },
+        {
+          "file": "cocos-js/cc.js",
+          "size": 1677662,
+          "sha256": "87ce5a0c1e768eb3a4a18772a350beca453f9f75327a718e2cbed72d5055549f"
+        },
+        {
+          "file": "index.html",
+          "size": 2158,
+          "sha256": "00aec77e5d4bef339160f88841e3e6d804f2dff3ba4bfd2bde6728e16391e2af"
+        },
+        {
+          "file": "index.js",
+          "size": 818,
+          "sha256": "4317cb547b4d105f69346b925d961df7f951002fd5a4aaae807a361aa1ad49cd"
+        },
+        {
+          "file": "src/chunks/bundle.js",
+          "size": 7585,
+          "sha256": "906e9ddf4def3c6b70bd6c60405d46d4598994cc26d33de4d4eb2ee8e61984af"
+        },
+        {
+          "file": "src/effect.bin",
+          "size": 5755,
+          "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+        },
+        {
+          "file": "src/import-map.json",
+          "size": 40,
+          "sha256": "2be73d8f2e7e1d814627714ace691b6e1a9d445c779426a224e7f3685f0fa278"
+        },
+        {
+          "file": "src/polyfills.bundle.js",
+          "size": 8394,
+          "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+        },
+        {
+          "file": "src/settings.json",
+          "size": 21315,
+          "sha256": "b14fd29d5d05cb3d212b6addda87d525a51c0e873f14614d601b22deef956d91"
+        },
+        {
+          "file": "src/system.bundle.js",
+          "size": 12259,
+          "sha256": "90f192f3b04f7fcb5bba9c15745cdd1a798d9b855f752c5ee7e48bb526dd543d"
+        },
+        {
+          "file": "style.css",
+          "size": 1283,
+          "sha256": "b9dac5de1b7792243a6432dfe553901f0a235f41edb42c719d482d1c17016a2f"
+        }
+      ]
+    },
+    "web-mobile-fe002-dev": {
+      "status": "PASS",
+      "fileCount": 25,
+      "totalBytes": 2655777,
+      "bundleDigestSha256": "abe44b1d89b6e09517d5812d32e8152252b51b4b6a82678924f090eb07d39d47",
+      "launchScene": "db://assets/scenes/Fe002Dev.scene",
+      "mainScenes": {
+        "db://assets/scenes/Fe002Dev.scene": 0
+      },
+      "mainModuleDepsCount": 109,
+      "mainModuleDeps": [
+        "./BusinessRuntimeBridge.ts",
+        "./ErrorMessages.ts",
+        "./FormalAppController.ts",
+        "./FormalAppEntry.ts",
+        "./GameForegroundTicker.ts",
+        "./ProductionRuntimeAssembly.ts",
+        "./ShellNavigation.ts",
+        "./ViewportSafeArea.ts",
+        "./PlatformTypes.ts",
+        "./RuntimeClockProvider.ts",
+        "./WeChatLifecycleProvider.ts",
+        "./ad-policy.mjs",
+        "./application.mjs",
+        "./index4.mjs",
+        "./pagination.mjs",
+        "./ports.mjs",
+        "./queue.mjs",
+        "./save-domain-lock.mjs",
+        "./save-format.mjs",
+        "./save-migration.mjs",
+        "./save-repository.mjs",
+        "./save-retention.mjs",
+        "./save-schema.mjs",
+        "./save-validation.mjs",
+        "./views.mjs",
+        "./canonical.mjs",
+        "./config-api.mjs",
+        "./curve.mjs",
+        "./index2.mjs",
+        "./json-schema.mjs",
+        "./manifest.mjs",
+        "./schema.mjs",
+        "./semantics.mjs",
+        "./sha256.mjs",
+        "./span.mjs",
+        "./strict-json.mjs",
+        "./sustain-difficulty-certification.mjs",
+        "./util.mjs",
+        "./version-resolver.mjs",
+        "./wait-rate-certification.mjs",
+        "./work-quantization.mjs",
+        "./advance.mjs",
+        "./bite.mjs",
+        "./catch-facts.mjs",
+        "./commands.mjs",
+        "./gold.mjs",
+        "./index6.mjs",
+        "./ownership.mjs",
+        "./rewards.mjs",
+        "./settle.mjs",
+        "./settlement-assets.mjs",
+        "./settlement.mjs",
+        "./stages.mjs",
+        "./start.mjs",
+        "./state.mjs",
+        "./terminal.mjs",
+        "./world.mjs",
+        "./condition.mjs",
+        "./environment-data.mjs",
+        "./index3.mjs",
+        "./projection.mjs",
+        "./scheduler.mjs",
+        "./weather.mjs",
+        "./world-time.mjs",
+        "./faults.mjs",
+        "./draw.mjs",
+        "./index.mjs",
+        "./nat.mjs",
+        "./numeric.mjs",
+        "./admission.mjs",
+        "./aquarium.mjs",
+        "./capture.mjs",
+        "./conditions.mjs",
+        "./distribution-math.mjs",
+        "./distribution.mjs",
+        "./economy.mjs",
+        "./experience.mjs",
+        "./index8.mjs",
+        "./individual.mjs",
+        "./invariants.mjs",
+        "./model-environment.mjs",
+        "./stats.mjs",
+        "./time.mjs",
+        "./index5.mjs",
+        "./random-api.mjs",
+        "./streams.mjs",
+        "./utf8.mjs",
+        "./xoshiro.mjs",
+        "./clock.mjs",
+        "./index7.mjs",
+        "./work.mjs",
+        "./DevConfigFixture.ts",
+        "./DevRuntimePorts.ts",
+        "./Fe002DevBootEntry.ts",
+        "./CodeFirstFactory.ts",
+        "./ConfirmDialog.ts",
+        "./GameTheme.ts",
+        "./MainGameShellView.ts",
+        "./AdsPanel.ts",
+        "./AquariumPanel.ts",
+        "./CollectionPanel.ts",
+        "./FishingMainPanel.ts",
+        "./GearAndRegionPanel.ts",
+        "./PanelTypes.ts",
+        "./PoliciesPanel.ts",
+        "./SaveAndReportsPanel.ts",
+        "./ShopPanel.ts",
+        "./StatsPanel.ts",
+        "./WarehousePanel.ts"
+      ],
+      "registeredModulesCount": 117,
+      "subpackages": [],
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile-fe002-dev"
+        },
+        {
+          "name": "dev_launch_scene_fe002_dev",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/Fe002Dev.scene"
+        },
+        {
+          "name": "dev_bundle_has_real_engine_and_harness",
+          "status": "PASS",
+          "detail": "hasDevHarness=true"
+        },
+        {
+          "name": "fe003_final_artifact_provenance_verified",
+          "status": "PASS",
+          "detail": "verified final bundle against E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe002-dev.json (files=25, digest=abe44b1d89b6e09517d5812d32e8152252b51b4b6a82678924f090eb07d39d47)"
+        }
+      ],
+      "failures": [],
+      "files": [
+        {
+          "file": "application.js",
+          "size": 3302,
+          "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+        },
+        {
+          "file": "assets/internal/config.json",
+          "size": 1925,
+          "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+        },
+        {
+          "file": "assets/internal/import/0b/0b0f7a282.json",
+          "size": 183708,
+          "sha256": "4436abc5b0607e56136f40624532487c1843327950c3ada497ed3986e70218d1"
+        },
+        {
+          "file": "assets/internal/index.js",
+          "size": 47689,
+          "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+        },
+        {
+          "file": "assets/main/config.json",
+          "size": 588,
+          "sha256": "a2fd8979e7b57c8f4583a84a6de22d19e5d7700bee14c0e5aee3a12a459210e2"
+        },
+        {
+          "file": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+          "size": 192,
+          "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+        },
+        {
+          "file": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+          "size": 480,
+          "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+        },
+        {
+          "file": "assets/main/import/fe/fe002102-4a1b-4c2d-8e3f-665544332211.json",
+          "size": 1877,
+          "sha256": "1f57bc0265536c0dc79a7bd8f82a9880da0fb6e30dea8b48cd5ae04a830f63ec"
+        },
+        {
+          "file": "assets/main/index.js",
+          "size": 676803,
+          "sha256": "384907d64605885abf2b59d16989bf1188d437d1d0589d2bdfbb65da9b6a553d"
+        },
+        {
+          "file": "assets/resources/config.json",
+          "size": 517,
+          "sha256": "2e1cf948854b4cfbb6e13df0cac7bca0f68a758ca0500184fb6fb2d42f5a6e46"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@6c48a.json",
+          "size": 149,
+          "sha256": "521683d6dc4be86b9f84880b4c28919b8ae3560261611a3ffa6a927b04e13fda"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+          "size": 523,
+          "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+        },
+        {
+          "file": "assets/resources/index.js",
+          "size": 605,
+          "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+        },
+        {
+          "file": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+          "size": 72,
+          "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+        },
+        {
+          "file": "cocos-js/cc.js",
+          "size": 1677662,
+          "sha256": "87ce5a0c1e768eb3a4a18772a350beca453f9f75327a718e2cbed72d5055549f"
+        },
+        {
+          "file": "index.html",
+          "size": 2164,
+          "sha256": "774dda4890abf387d3eed364050bfd7c7c7fd1a456494119f2d9326271731271"
+        },
+        {
+          "file": "index.js",
+          "size": 818,
+          "sha256": "4317cb547b4d105f69346b925d961df7f951002fd5a4aaae807a361aa1ad49cd"
+        },
+        {
+          "file": "src/chunks/bundle.js",
+          "size": 7585,
+          "sha256": "906e9ddf4def3c6b70bd6c60405d46d4598994cc26d33de4d4eb2ee8e61984af"
+        },
+        {
+          "file": "src/effect.bin",
+          "size": 5755,
+          "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+        },
+        {
+          "file": "src/import-map.json",
+          "size": 40,
+          "sha256": "2be73d8f2e7e1d814627714ace691b6e1a9d445c779426a224e7f3685f0fa278"
+        },
+        {
+          "file": "src/polyfills.bundle.js",
+          "size": 8394,
+          "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+        },
+        {
+          "file": "src/settings.json",
+          "size": 21315,
+          "sha256": "432c4b97dbd450f5663fe54e730acb3409ad815b6566acaa9f7f5b7c5f766ebe"
+        },
+        {
+          "file": "src/system.bundle.js",
+          "size": 12259,
+          "sha256": "90f192f3b04f7fcb5bba9c15745cdd1a798d9b855f752c5ee7e48bb526dd543d"
+        },
+        {
+          "file": "style.css",
+          "size": 1283,
+          "sha256": "b9dac5de1b7792243a6432dfe553901f0a235f41edb42c719d482d1c17016a2f"
+        }
+      ]
+    },
+    "wechatgame": {
+      "status": "PASS",
+      "fileCount": 37,
+      "totalBytes": 2558561,
+      "bundleDigestSha256": "9371d110e78031534f6b2cf99baf2d285e97b46f00ffef010cd6f81132f354e4",
+      "launchScene": "db://assets/scenes/MainGame.scene",
+      "mainScenes": {
+        "db://assets/scenes/MainGame.scene": 0
+      },
+      "mainModuleDepsCount": 110,
+      "mainModuleDeps": [
+        "./BusinessRuntimeBridge.ts",
+        "./ErrorMessages.ts",
+        "./FormalAppController.ts",
+        "./FormalAppEntry.ts",
+        "./GameForegroundTicker.ts",
+        "./ProductionRuntimeAssembly.ts",
+        "./ShellNavigation.ts",
+        "./ViewportSafeArea.ts",
+        "./FormalGameBootEntry.ts",
+        "./PlatformTypes.ts",
+        "./RuntimeClockProvider.ts",
+        "./RuntimeIdentityProvider.ts",
+        "./WeChatFsFilePort.ts",
+        "./WeChatLifecycleProvider.ts",
+        "./WebIndexedDbFilePort.ts",
+        "./ad-policy.mjs",
+        "./application.mjs",
+        "./index6.mjs",
+        "./pagination.mjs",
+        "./ports.mjs",
+        "./queue.mjs",
+        "./save-domain-lock.mjs",
+        "./save-format.mjs",
+        "./save-migration.mjs",
+        "./save-repository.mjs",
+        "./save-retention.mjs",
+        "./save-schema.mjs",
+        "./save-validation.mjs",
+        "./views.mjs",
+        "./canonical.mjs",
+        "./config-api.mjs",
+        "./curve.mjs",
+        "./index7.mjs",
+        "./json-schema.mjs",
+        "./manifest.mjs",
+        "./schema.mjs",
+        "./semantics.mjs",
+        "./sha256.mjs",
+        "./span.mjs",
+        "./strict-json.mjs",
+        "./sustain-difficulty-certification.mjs",
+        "./util.mjs",
+        "./version-resolver.mjs",
+        "./wait-rate-certification.mjs",
+        "./work-quantization.mjs",
+        "./advance.mjs",
+        "./bite.mjs",
+        "./catch-facts.mjs",
+        "./commands.mjs",
+        "./gold.mjs",
+        "./index4.mjs",
+        "./ownership.mjs",
+        "./rewards.mjs",
+        "./settle.mjs",
+        "./settlement-assets.mjs",
+        "./settlement.mjs",
+        "./stages.mjs",
+        "./start.mjs",
+        "./state.mjs",
+        "./terminal.mjs",
+        "./world.mjs",
+        "./condition.mjs",
+        "./environment-data.mjs",
+        "./index5.mjs",
+        "./projection.mjs",
+        "./scheduler.mjs",
+        "./weather.mjs",
+        "./world-time.mjs",
+        "./faults.mjs",
+        "./draw.mjs",
+        "./index3.mjs",
+        "./nat.mjs",
+        "./numeric.mjs",
+        "./admission.mjs",
+        "./aquarium.mjs",
+        "./capture.mjs",
+        "./conditions.mjs",
+        "./distribution-math.mjs",
+        "./distribution.mjs",
+        "./economy.mjs",
+        "./experience.mjs",
+        "./index.mjs",
+        "./individual.mjs",
+        "./invariants.mjs",
+        "./model-environment.mjs",
+        "./stats.mjs",
+        "./time.mjs",
+        "./index8.mjs",
+        "./random-api.mjs",
+        "./streams.mjs",
+        "./utf8.mjs",
+        "./xoshiro.mjs",
+        "./clock.mjs",
+        "./index2.mjs",
+        "./work.mjs",
+        "./CodeFirstFactory.ts",
+        "./ConfirmDialog.ts",
+        "./GameTheme.ts",
+        "./MainGameShellView.ts",
+        "./AdsPanel.ts",
+        "./AquariumPanel.ts",
+        "./CollectionPanel.ts",
+        "./FishingMainPanel.ts",
+        "./GearAndRegionPanel.ts",
+        "./PanelTypes.ts",
+        "./PoliciesPanel.ts",
+        "./SaveAndReportsPanel.ts",
+        "./ShopPanel.ts",
+        "./StatsPanel.ts",
+        "./WarehousePanel.ts"
+      ],
+      "registeredModulesCount": 119,
+      "subpackages": [
+        "spike-pack"
+      ],
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\wechatgame"
+        },
+        {
+          "name": "formal_launch_scene_main_game",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/MainGame.scene"
+        },
+        {
+          "name": "formal_only_main_game_scene_in_configs",
+          "status": "PASS",
+          "detail": "sceneUrls=[\"db://assets/scenes/MainGame.scene\"]"
+        },
+        {
+          "name": "formal_zero_dev_modules_registered",
+          "status": "PASS",
+          "detail": "0 forbidden modules in System.register/main deps"
+        },
+        {
+          "name": "formal_zero_dev_markers_in_artifacts",
+          "status": "PASS",
+          "detail": "0 forbidden markers across all JS/JSON/HTML artifacts"
+        },
+        {
+          "name": "formal_required_production_symbols_present",
+          "status": "PASS",
+          "detail": "all formal symbols present"
+        },
+        {
+          "name": "formal_zero_node_builtins",
+          "status": "PASS",
+          "detail": "0 node:* imports"
+        },
+        {
+          "name": "wechat_game_json_exists",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "wechat_zero_dev_subpackages",
+          "status": "PASS",
+          "detail": "[{\"name\":\"spike-pack\",\"root\":\"subpackages/spike-pack/\"}]"
+        },
+        {
+          "name": "fe003_be009_runtime_provenance_verified",
+          "status": "PASS",
+          "detail": "verified independent frozen BE-009 fingerprint combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 node=v24.20.0 ts=5.9.3"
+        },
+        {
+          "name": "fe003_final_artifact_provenance_verified",
+          "status": "PASS",
+          "detail": "verified final bundle against E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-wechatgame.json (files=37, digest=9371d110e78031534f6b2cf99baf2d285e97b46f00ffef010cd6f81132f354e4)"
+        }
+      ],
+      "failures": [],
+      "files": [
+        {
+          "file": "application.js",
+          "size": 3302,
+          "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+        },
+        {
+          "file": "assets/internal/config.json",
+          "size": 1925,
+          "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+        },
+        {
+          "file": "assets/internal/import/0b/0b0f7a282.json",
+          "size": 117126,
+          "sha256": "1c31e605c04ca108616054a2234ffd45f411d09bab5824a8e662780fcacc5169"
+        },
+        {
+          "file": "assets/internal/index.js",
+          "size": 47689,
+          "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+        },
+        {
+          "file": "assets/main/config.json",
+          "size": 588,
+          "sha256": "a4f7f73aa50f0f747e24c61e89c2f22884a76f82068dd77a2844e6e2c307f94d"
+        },
+        {
+          "file": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+          "size": 192,
+          "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+        },
+        {
+          "file": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+          "size": 480,
+          "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+        },
+        {
+          "file": "assets/main/import/fe/fe002101-4a1b-4c2d-8e3f-112233445566.json",
+          "size": 1877,
+          "sha256": "7c8f2c4c46d0037a4095476737ce2ae5930a93bf3baba74853a57070b1a4c88c"
+        },
+        {
+          "file": "assets/main/index.js",
+          "size": 667646,
+          "sha256": "2aea59ad2e792345255d4b99ec4226dd5fe615a638c0990957455adb74694bed"
+        },
+        {
+          "file": "assets/resources/config.json",
+          "size": 517,
+          "sha256": "2e1cf948854b4cfbb6e13df0cac7bca0f68a758ca0500184fb6fb2d42f5a6e46"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@6c48a.json",
+          "size": 149,
+          "sha256": "521683d6dc4be86b9f84880b4c28919b8ae3560261611a3ffa6a927b04e13fda"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+          "size": 523,
+          "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+        },
+        {
+          "file": "assets/resources/index.js",
+          "size": 605,
+          "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+        },
+        {
+          "file": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+          "size": 72,
+          "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+        },
+        {
+          "file": "cocos-js/cc.js",
+          "size": 1522281,
+          "sha256": "df6be329b55938babf53f26e8f79022235bbd1199ac6ad3fa1687d60f92294a2"
+        },
+        {
+          "file": "engine-adapter.js",
+          "size": 20342,
+          "sha256": "5b649b336c4be870e7d40cad6b5231623032a77444644e42af34ad31fd9fd031"
+        },
+        {
+          "file": "first-screen.js",
+          "size": 18878,
+          "sha256": "524c06a6cda6410b8e87ffc9454c7e2c0ad4b21303000bf477dde987a9a051ba"
+        },
+        {
+          "file": "game.js",
+          "size": 2608,
+          "sha256": "ae7c0256508b4f8c2b0a97e67291c43e9c9317cecfc6db7b2495b0818a22aa05"
+        },
+        {
+          "file": "game.json",
+          "size": 314,
+          "sha256": "e39fb16b0091d637d107152ae0bea46bd8f629ef592231fe8e653127a12d0090"
+        },
+        {
+          "file": "logo.png",
+          "size": 14496,
+          "sha256": "9e6a5832c6bc9c5f2da97dc54d916fd257a6ab35e9ffd57dbe88c435bd535940"
+        },
+        {
+          "file": "project.config.json",
+          "size": 460,
+          "sha256": "db0c41edf0f214ce4b53813b8b2521f58a31e2c5785f998aa2d85fa462f23c72"
+        },
+        {
+          "file": "slogan.png",
+          "size": 11482,
+          "sha256": "b3113554f80c03f9ce51d12ea7c17d68bf7914b89d092743cc54cd370d7f65a9"
+        },
+        {
+          "file": "src/chunks/bundle.js",
+          "size": 7585,
+          "sha256": "906e9ddf4def3c6b70bd6c60405d46d4598994cc26d33de4d4eb2ee8e61984af"
+        },
+        {
+          "file": "src/effect.bin",
+          "size": 5755,
+          "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+        },
+        {
+          "file": "src/import-map.js",
+          "size": 210,
+          "sha256": "f3cf39bc861d3a2ffd0bfc7d2e7df4397e54d13f71d3f74fbe213219e728bbdc"
+        },
+        {
+          "file": "src/polyfills.bundle.js",
+          "size": 8394,
+          "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+        },
+        {
+          "file": "src/settings.json",
+          "size": 2022,
+          "sha256": "ac84a5d17d97edeb31d39b175ee8bec2f06fd934e991ebaaef239f102eaf257a"
+        },
+        {
+          "file": "src/system.bundle.js",
+          "size": 8319,
+          "sha256": "9e52437715d2e6a8acacb41f1c64d916e4b455d2a9d448f09cecd551dc084b84"
+        },
+        {
+          "file": "subpackages/spike-pack/config.json",
+          "size": 563,
+          "sha256": "e543508fbe99a1ffc8043c9b03af5d5208971ae4556c2c34c7baaac3a6049fd5"
+        },
+        {
+          "file": "subpackages/spike-pack/game.js",
+          "size": 608,
+          "sha256": "726506eddb11fff465792eaa8b05bedc262759fff4444d8a5b0871ecd450250b"
+        },
+        {
+          "file": "subpackages/spike-pack/import/47/47cd4a6d-1822-4566-8f1f-d589e3abc836.json",
+          "size": 292,
+          "sha256": "acfdbff46d04c99717489c2bba64567c154a10650cde03a0e45c97713ac6377c"
+        },
+        {
+          "file": "subpackages/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "subpackages/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@6c48a.json",
+          "size": 149,
+          "sha256": "2fb84b20c666e52623924461299e978d8563bb9f8a14b2cdc0eff97dbf29e24e"
+        },
+        {
+          "file": "subpackages/spike-pack/import/99/99611724-5348-4028-858a-4fc3a5c16d90@f9941.json",
+          "size": 600,
+          "sha256": "189a85e1baf3133cc8a7ee782e0cfe63ef2326370648f9a339064cfd2541fe08"
+        },
+        {
+          "file": "subpackages/spike-pack/native/99/99611724-5348-4028-858a-4fc3a5c16d90.png",
+          "size": 313,
+          "sha256": "a9733687991f1c6596bd3c0279ad94762289cecbeef676e70763f014c5544707"
+        },
+        {
+          "file": "web-adapter.js",
+          "size": 90055,
+          "sha256": "699ad028d891e2671b6be8c46bd7835d9dadbda23758b072e3db22085edea34f"
+        }
+      ]
+    },
+    "web-mobile-fe003-dev": {
+      "status": "PASS",
+      "fileCount": 25,
+      "totalBytes": 2668395,
+      "bundleDigestSha256": "03f3fce662cd62a323c53667e11554fbfcc3b9cf948ce2d2039f2926a46439bb",
+      "launchScene": "db://assets/scenes/Fe003Dev.scene",
+      "mainScenes": {
+        "db://assets/scenes/Fe003Dev.scene": 0
+      },
+      "mainModuleDepsCount": 111,
+      "mainModuleDeps": [
+        "./BusinessRuntimeBridge.ts",
+        "./ErrorMessages.ts",
+        "./FormalAppController.ts",
+        "./FormalAppEntry.ts",
+        "./GameForegroundTicker.ts",
+        "./ProductionRuntimeAssembly.ts",
+        "./ShellNavigation.ts",
+        "./ViewportSafeArea.ts",
+        "./PlatformTypes.ts",
+        "./RuntimeClockProvider.ts",
+        "./RuntimeIdentityProvider.ts",
+        "./WeChatFsFilePort.ts",
+        "./WeChatLifecycleProvider.ts",
+        "./WebIndexedDbFilePort.ts",
+        "./ad-policy.mjs",
+        "./application.mjs",
+        "./index4.mjs",
+        "./pagination.mjs",
+        "./ports.mjs",
+        "./queue.mjs",
+        "./save-domain-lock.mjs",
+        "./save-format.mjs",
+        "./save-migration.mjs",
+        "./save-repository.mjs",
+        "./save-retention.mjs",
+        "./save-schema.mjs",
+        "./save-validation.mjs",
+        "./views.mjs",
+        "./canonical.mjs",
+        "./config-api.mjs",
+        "./curve.mjs",
+        "./index3.mjs",
+        "./json-schema.mjs",
+        "./manifest.mjs",
+        "./schema.mjs",
+        "./semantics.mjs",
+        "./sha256.mjs",
+        "./span.mjs",
+        "./strict-json.mjs",
+        "./sustain-difficulty-certification.mjs",
+        "./util.mjs",
+        "./version-resolver.mjs",
+        "./wait-rate-certification.mjs",
+        "./work-quantization.mjs",
+        "./advance.mjs",
+        "./bite.mjs",
+        "./catch-facts.mjs",
+        "./commands.mjs",
+        "./gold.mjs",
+        "./index.mjs",
+        "./ownership.mjs",
+        "./rewards.mjs",
+        "./settle.mjs",
+        "./settlement-assets.mjs",
+        "./settlement.mjs",
+        "./stages.mjs",
+        "./start.mjs",
+        "./state.mjs",
+        "./terminal.mjs",
+        "./world.mjs",
+        "./condition.mjs",
+        "./environment-data.mjs",
+        "./index5.mjs",
+        "./projection.mjs",
+        "./scheduler.mjs",
+        "./weather.mjs",
+        "./world-time.mjs",
+        "./faults.mjs",
+        "./draw.mjs",
+        "./index6.mjs",
+        "./nat.mjs",
+        "./numeric.mjs",
+        "./admission.mjs",
+        "./aquarium.mjs",
+        "./capture.mjs",
+        "./conditions.mjs",
+        "./distribution-math.mjs",
+        "./distribution.mjs",
+        "./economy.mjs",
+        "./experience.mjs",
+        "./index2.mjs",
+        "./individual.mjs",
+        "./invariants.mjs",
+        "./model-environment.mjs",
+        "./stats.mjs",
+        "./time.mjs",
+        "./index7.mjs",
+        "./random-api.mjs",
+        "./streams.mjs",
+        "./utf8.mjs",
+        "./xoshiro.mjs",
+        "./clock.mjs",
+        "./index8.mjs",
+        "./work.mjs",
+        "./DevConfigFixture.ts",
+        "./Fe003DevBootEntry.ts",
+        "./CodeFirstFactory.ts",
+        "./ConfirmDialog.ts",
+        "./GameTheme.ts",
+        "./MainGameShellView.ts",
+        "./AdsPanel.ts",
+        "./AquariumPanel.ts",
+        "./CollectionPanel.ts",
+        "./FishingMainPanel.ts",
+        "./GearAndRegionPanel.ts",
+        "./PanelTypes.ts",
+        "./PoliciesPanel.ts",
+        "./SaveAndReportsPanel.ts",
+        "./ShopPanel.ts",
+        "./StatsPanel.ts",
+        "./WarehousePanel.ts"
+      ],
+      "registeredModulesCount": 119,
+      "subpackages": [],
+      "checks": [
+        {
+          "name": "build_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\web-mobile-fe003-dev"
+        },
+        {
+          "name": "dev_launch_scene_fe003_dev",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/Fe003Dev.scene"
+        },
+        {
+          "name": "fe003_dev_bundle_has_real_be009_persistence",
+          "status": "PASS",
+          "detail": "hasPersistentHarness=true"
+        },
+        {
+          "name": "fe003_dev_bundle_zero_ram_save_or_fake_ad",
+          "status": "PASS",
+          "detail": "hasRamMockLeak=false"
+        },
+        {
+          "name": "fe003_be009_runtime_provenance_verified",
+          "status": "PASS",
+          "detail": "verified independent frozen BE-009 fingerprint combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 node=v24.20.0 ts=5.9.3"
+        },
+        {
+          "name": "fe003_final_artifact_provenance_verified",
+          "status": "PASS",
+          "detail": "verified final bundle against E:\\fe003-r3-deepseek-01\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe003-dev.json (files=25, digest=03f3fce662cd62a323c53667e11554fbfcc3b9cf948ce2d2039f2926a46439bb)"
+        }
+      ],
+      "failures": [],
+      "files": [
+        {
+          "file": "application.js",
+          "size": 3302,
+          "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+        },
+        {
+          "file": "assets/internal/config.json",
+          "size": 1925,
+          "sha256": "ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385"
+        },
+        {
+          "file": "assets/internal/import/0b/0b0f7a282.json",
+          "size": 183708,
+          "sha256": "4436abc5b0607e56136f40624532487c1843327950c3ada497ed3986e70218d1"
+        },
+        {
+          "file": "assets/internal/index.js",
+          "size": 47689,
+          "sha256": "8e57d4bbee9e76eef8688d6f435e3c55611105501463696dddbecee37a5ab89d"
+        },
+        {
+          "file": "assets/main/config.json",
+          "size": 588,
+          "sha256": "d7f3dac222fc703142b05d4d26cf6337424e1559a97a00b8cf019d3319f23125"
+        },
+        {
+          "file": "assets/main/import/ba/ba21476f-2866-4f81-9c4d-6e359316e448.json",
+          "size": 192,
+          "sha256": "0a34e9263b215bb661d6334db6a255497c6cdac1f1c40b130f50bf9d91f4dd39"
+        },
+        {
+          "file": "assets/main/import/fd/fd8ec536-a354-4a17-9c74-4f3883c378c8.json",
+          "size": 480,
+          "sha256": "c2eee4552a460ed97591f527e127b95c811d5f796b9448f3f705974af9beba9d"
+        },
+        {
+          "file": "assets/main/import/fe/fe003102-4a1b-4c2d-8e3f-665544332211.json",
+          "size": 1877,
+          "sha256": "1f320b9cf005b07228561e27f80aaa48ea3e9466e037908346fdf15ba0d7db23"
+        },
+        {
+          "file": "assets/main/index.js",
+          "size": 689421,
+          "sha256": "9ad2b41fd4ee41dc3ec4fc6b0ddaec388a87ddcc47046328ec6cf26c4d946607"
+        },
+        {
+          "file": "assets/resources/config.json",
+          "size": 517,
+          "sha256": "2e1cf948854b4cfbb6e13df0cac7bca0f68a758ca0500184fb6fb2d42f5a6e46"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+          "size": 72,
+          "sha256": "60928632edcd22b5694a8c22de01de0d2cbb6f374103242a99a4394cc767f44d"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@6c48a.json",
+          "size": 149,
+          "sha256": "521683d6dc4be86b9f84880b4c28919b8ae3560261611a3ffa6a927b04e13fda"
+        },
+        {
+          "file": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+          "size": 523,
+          "sha256": "b39ef686d64d2e8f08d8540fbcc20a8148079f10c754d0df34de83ff616244f7"
+        },
+        {
+          "file": "assets/resources/index.js",
+          "size": 605,
+          "sha256": "51a07ab61ee49561d29734ff6ee095b0d8a47998bbe30a6f1973bf3c8b7faa25"
+        },
+        {
+          "file": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+          "size": 72,
+          "sha256": "033363320406e259c9dbeeac58907310aca2bd2fb64bcc9510abb302c40dff1f"
+        },
+        {
+          "file": "cocos-js/cc.js",
+          "size": 1677662,
+          "sha256": "87ce5a0c1e768eb3a4a18772a350beca453f9f75327a718e2cbed72d5055549f"
+        },
+        {
+          "file": "index.html",
+          "size": 2164,
+          "sha256": "4fff6eb5e6a94deed75a19d6a639ebea52e8e9b9b1600c3c623283d307fff374"
+        },
+        {
+          "file": "index.js",
+          "size": 818,
+          "sha256": "4317cb547b4d105f69346b925d961df7f951002fd5a4aaae807a361aa1ad49cd"
+        },
+        {
+          "file": "src/chunks/bundle.js",
+          "size": 7585,
+          "sha256": "906e9ddf4def3c6b70bd6c60405d46d4598994cc26d33de4d4eb2ee8e61984af"
+        },
+        {
+          "file": "src/effect.bin",
+          "size": 5755,
+          "sha256": "b0d92f8307e3109abe8af8a863d68feb58cf4f49cf000b1d48fbb3dc3ad45556"
+        },
+        {
+          "file": "src/import-map.json",
+          "size": 40,
+          "sha256": "2be73d8f2e7e1d814627714ace691b6e1a9d445c779426a224e7f3685f0fa278"
+        },
+        {
+          "file": "src/polyfills.bundle.js",
+          "size": 8394,
+          "sha256": "cb588d11797e0ca56123d979812db39c8b38dd01c5a6761b2aa5f79cb1d4c701"
+        },
+        {
+          "file": "src/settings.json",
+          "size": 21315,
+          "sha256": "0d2ca8dea803dceb9fe962d291e7795f1ebfe525e66dd643cdeb2efc7b1fa5e8"
+        },
+        {
+          "file": "src/system.bundle.js",
+          "size": 12259,
+          "sha256": "90f192f3b04f7fcb5bba9c15745cdd1a798d9b855f752c5ee7e48bb526dd543d"
+        },
+        {
+          "file": "style.css",
+          "size": 1283,
+          "sha256": "b9dac5de1b7792243a6432dfe553901f0a235f41edb42c719d482d1c17016a2f"
+        }
+      ]
+    }
+  }
+}

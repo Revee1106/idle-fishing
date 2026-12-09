@@ -1,0 +1,17 @@
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\fe003-r3-deepseek-01\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+✔ R5-01: H2 commits first then H1 replays cleanly, and H1 commits first then H2 replays cleanly, with single charge (70.1829ms)
+✔ R5-02: All 20/20 and 100/100 equivalent handles & envelopes replay validly with single deduction and GC reclamation (182.5535ms)
+✔ R5-03: Forged/cloned handles, distinct-envelope revocation, cross-instance, cross-gen, destroy, historical non-eviction, and 1200/3000 bounds (3008.3837ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3882.2255

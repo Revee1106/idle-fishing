@@ -1,0 +1,24 @@
+[FE-003-R1 Chrome] PASS R1_02_idb_contracts_and_probe
+[FE-003-R1 Chrome] PASS R1_03_chrome_domain_isolation_and_locks
+[FE-003-R1 Chrome] PASS R1_02_formal_maingame_zero_prod_db
+[FE-003-R1 Chrome] Starting R1_04_1_inflight_pause_before_slot_write...
+[FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: tabs ready
+[FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"70356178-a75e-4e01-add3-7fda8b66a93c"},"revision":"1"},"identity":{"generation":"1","epoch":"70356178-a75e-4e01-add3-7fda8b66a93c"},"gold":"300"}
+[FE-003-R1 Chrome] R1_04_1_inflight_pause_before_slot_write: pauseRace = {"kind":"PAUSED","info":{"op":"write","path":"save_slot_1.json","mode":"PAUSE_BEFORE"}}
+[FE-003-R1 Chrome] PASS R1_04_1_inflight_pause_before_slot_write
+[FE-003-R1 Chrome] Starting R1_04_2_inflight_pause_after_slot_before_history_confirm...
+[FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: tabs ready
+[FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"f2b46b19-d666-48ed-a358-871348e894ad"},"revision":"1"},"identity":{"generation":"1","epoch":"f2b46b19-d666-48ed-a358-871348e894ad"},"gold":"300"}
+[FE-003-R1 Chrome] R1_04_2_inflight_pause_after_slot_before_history_confirm: pauseRace = {"kind":"PAUSED","info":{"op":"write","path":"save_history_meta.json","mode":"PAUSE_BEFORE"}}
+[FE-003-R1 Chrome] PASS R1_04_2_inflight_pause_after_slot_before_history_confirm
+[FE-003-R1 Chrome] Starting R1_04_3_inflight_pause_after_history_before_tx_clear...
+[FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: tabs ready
+[FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: aBefore = {"runState":"RUNNING","status":"READY","persistence":{"status":"READY","identity":{"generation":"1","epoch":"cc47d3c8-4800-4ed6-88f0-672f3e633382"},"revision":"1"},"identity":{"generation":"1","epoch":"cc47d3c8-4800-4ed6-88f0-672f3e633382"},"gold":"300"}
+[FE-003-R1 Chrome] R1_04_3_inflight_pause_after_history_before_tx_clear: pauseRace = {"kind":"PAUSED","info":{"op":"remove","path":"save_tx_state.json","mode":"PAUSE_BEFORE"}}
+[FE-003-R1 Chrome] PASS R1_04_3_inflight_pause_after_history_before_tx_clear
+[FE-003-R1 Chrome] PASS zero_console_or_page_errors
+{
+  "status": "PASS",
+  "totalChecks": 7,
+  "failures": []
+}
