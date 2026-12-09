@@ -570,3 +570,12 @@ R4 当前正常超时仲裁使用：
 - 后续材料默认直接从本地项目、固定 Git 对象及隔离克隆读取，不重复生成离线 ZIP；既有 ZIP 及原始证据保留。本地读取能力不等于远端访问或写入权限。已有离线只读授权及禁止候选/仓库写入边界不自动改变，已验证离线包可作为历史备用材料；如需改为在线独审自行归档，必须按 PM-002 明确变更既有授权和单一写入者并核验。
 - 原唯一代归档者 Codex 当前额度 EXHAUSTED（负责人告知），可用性暂时受限；原角色不自动移交。负责人指定 DeepSeek 仅接手剩余前端审核，不授予 BE 代归档权限，且 DeepSeek 为本 BE 候选设计者，不得担任其独审者。BE 报告后续归档存在资源阻塞风险；如 Codex 尚不可用，须由负责人另行明确指定合规代归档者或明确允许 Gemini 在验证 GitHub 能力后按既定报告/证据路径自行归档。不得据此扩大 BE 审核范围、启动整改/实施、冻结、合并/tag。
 - 既有授权、工程包 READY 与独立审核标准保持不变。本次未获取 Gemini 实际报告，不宣称 BE 审核已完成或已启动。若已经生成未同步产物须原样保全并报告 GITHUB_SYNC_PENDING；目前本机状态 UNKNOWN。后续交接不重新打包，仍依 PM-002 §2/§4/§5 执行。
+
+## 2026-12-09 Gemini 离线独审收件及归档阻塞
+
+- 事件 ID：`BE-010-F07-R3-INDEPENDENT-REVIEW-RECEIPT-01`；任务 BE-010-R5-A2-F07-R3。类型：独审交付收件、主控只读初核与同步阻塞，非最终裁决、非授权变更。时间 2026-12-09 Asia/Taipei，具体时分 UNKNOWN。依据：负责人本对话转交 Gemini 原始交付文本（接手声明、独审报告、静态推演及摘要日志）；收到的原始粘贴附件 SHA-256 `4ff33e75c86c397f8720a7796b1fc306a8a4cba0f18682144d1792770c3ad22c`，仅为收到文本字节的摘要，不声称为各原始 Markdown 文件的独立摘要。
+- 实际远端核验：dev/be-010 `bdd2ec7650e3ebd0ad5bdd40f66bc01a24c96b0a`、main `e91c378c6051a9a2974a8b537e51598c281bdb0d`、dev/fe-003 `bf7178b370aa565992febf5a2907a772adc6ff23`，52 heads；固定设计候选 `71fd39334a3b7da2ac527095d08a06cd82634ef2` 不变；既定接手声明及正式独审报告尚未出现在专项目录。原离线授权 `371ee2266b071159afca9901c1f4e7d023327ff2` 保留。
+- 收件所载审核者：Gemini 4 Neon High，会话 38d9a902-0c06-4fdd-b28a-069f44d5688f；额度 UNKNOWN；报告自述实际平台选型、负责人确认 NONE、未参与候选设计/修改；开始时间 2026-12-09T22:44:28+08:00。设计者 DeepSeek 4.1 Flash 1017 不变；主控 GPT-6.2，仅收件及只读初核。实际平台元数据与本地 ZIP 原件未由主控直接复测。
+- 收件所载独审建议 `BE-010_F07_R3_INDEPENDENT_REVIEW_REWORK_REQUIRED`，6 P1、6 P2、2 OBS，F07-R3 生产运行时/实时 GitHub 等 NOT_RUN；为审核者建议，尚非负责人裁决。主控初核固定设计原文确认 showTask 在 restore 前传 showDone=true、realCovered 与 explainAhead 分支相冲、无证据 wall fallback 的 start 与 R4 物理存档时间约束冲突、前台 EVIDENCE_LOST 无明确终态出口、出生标记与 R4 首次锚点建立顺序存在设计兼容缺口、恢复门禁与在线门禁表述混用。精确反例可达性及严重级别、全部 P2、引用行号（如 R4 save-validation.ts 实际 offline.timeline 约束在 129–130 附近而报告引用 125）仍需在原件归档后完整复核，不能将全部缺陷自动定案。
+- 同步状态 `GITHUB_SYNC_PENDING`：原唯一获授权代归档人 Codex 额度 EXHAUSTED；负责人尚未批准新的代归档人或 Gemini 自行归档。此事件仅为主控收件及阻塞记录，不代替原始声明/报告/证据归档，未修改或代写审核结论。待负责人明确授权 Gemini 自行在原有路径原样归档并验证远端能力，或指定其他合规代归档者。路径仍为 F07_R3_REVIEW_HANDOFF_DECLARATION.md、F07_R3_INDEPENDENT_REVIEW_REPORT.md、evidence/independent-f07-r3/，及本任务书必要事件引用。原件应保留字节、来源、哈希及 NOT_RUN；若无法核验继续阻断。
+- 当前 `REVIEW_DELIVERED_PENDING_ARCHIVE`（收件状态描述），R5-B 未授权、设计未冻结；不启动 F07-R4 返工，不作最终裁决，不修改候选、源码、冻结契约、main 或 tag。待原始交付实际远端核验及主控复核后提交负责人裁决。
