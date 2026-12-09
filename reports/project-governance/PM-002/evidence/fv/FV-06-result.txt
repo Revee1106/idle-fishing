@@ -1,0 +1,12 @@
+python -X utf8 -B simulate_freeze.py
+reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md unique independent state line; exact round trip 27372 131c0a5d2d118e4fdebc25d7bd1df71491f19d5b1abcfa06c56c1c4e89ccaef3
+AGENTS.md unique independent state line; exact round trip 5825 deb1fc2a6a7f20e954f7356f01d9bfb453e2144e7d6942539e935e733d27bfea
+PROJECT_CONTEXT.md unique independent state line; exact round trip 21916 20f0714ad7f9c3dc5db9798a1fa53395f6bd94a5efdf4894b6f65e30444e1f28
+REJECTED automatic PM-003 authorization in allowed index: DEVELOPMENT_STATUS.md: expected enum/field absent or duplicated
+REJECTED task ID leading-segment regex: reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md: unauthorized bytes after reversing enum and allowed index fields
+REJECTED snapshot date: PROJECT_CONTEXT.md: unauthorized bytes after reversing enum and allowed index fields
+REJECTED legacy main index link in section 5: PROJECT_CONTEXT.md: unauthorized bytes after reversing enum and allowed index fields
+REJECTED unreviewed PM-002 task scope in plan: DEVELOPMENT_PLAN.md: unauthorized bytes after reversing enum and allowed index fields
+REJECTED existing R1 review archive: Unexpected or missing paths: {'reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_REPORT.md'}
+SIMULATION_ONLY: validated three enums, four scoped index lines, one simulated archive, six negative cases. No Git index or checkout used.
+exit=0

@@ -1,0 +1,8 @@
+python -X utf8 -B inspect_worktrees.py
+E:\idle-fishing refs/heads/main 6115f52e95866e577ac1424a8be8d8ab74c34253 refs/remotes/origin/main {'ahead': 0, 'behind': 0} {'ahead': 0, 'behind': 70} 0 porcelain rows
+E:\idle-fishing-archive-fe003-company-20261208 DETACHED 512f0f668af44583cada73cdbccfd70b05f81dfb None None None 0 porcelain rows
+E:\idle-fishing-backend refs/heads/dev/be-010 71fd39334a3b7da2ac527095d08a06cd82634ef2 refs/remotes/origin/dev/be-010 {'ahead': 0, 'behind': 0} {'ahead': 0, 'behind': 0} 0 porcelain rows
+E:\idle-fishing-frontend refs/heads/dev/fe-003 6bed67c72c7339028f9b0573643baf9e36d41878 refs/remotes/origin/dev/fe-003 {'ahead': 0, 'behind': 0} {'ahead': 0, 'behind': 0} 0 porcelain rows
+E:\idle-fishing-r5a2-r4 DETACHED 1f45ee0294db8131a9160644ef4409f6498b8119 None None None 0 porcelain rows
+shared stash counts: [0]
+exit=0

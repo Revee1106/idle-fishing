@@ -1,0 +1,4 @@
+python -X utf8 -B verify_objects_refs.py
+FV-02 initial query: 51 branches, 3 annotated tags, 3 peeled entries. Only docs/pm-002 advances via the two archives.
+FV-01 GitHub crosscheck: 11 commit objects 45 tree objects and 90 path-bound snapshots, all exact bytes.
+exit=0

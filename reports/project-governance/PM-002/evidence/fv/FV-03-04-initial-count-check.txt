@@ -1,0 +1,7 @@
+python -X utf8 -B verify_chain.py
+Traceback (most recent call last):
+  File "E:\idle-fishing-review-output\PM-002-FV-20261209\verify_chain.py", line 58, in <module>
+    assert len(cumulative)==18,cumulative
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: {'AGENTS.md': 'M', 'DEVELOPMENT_PLAN.md': 'M', 'DEVELOPMENT_STATUS.md': 'M', 'PROJECT_CONTEXT.md': 'M', 'reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md': 'A', 'reports/project-governance/PM-002/DELIVERY.md': 'A', 'reports/project-governance/PM-002/FINAL_VERIFICATION_TASK.md': 'A', 'reports/project-governance/PM-002/FV_AUTHORIZATION_REFS.json': 'A', 'reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md': 'A', 'reports/project-governance/PM-002/INDEPENDENT_REVIEW_REPORT.md': 'A', 'reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md': 'A', 'reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md': 'A', 'reports/project-governance/PM-002/R1_DELIVERY.md': 'A', 'reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_REPORT.md': 'A', 'reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_TASK.md': 'A', 'reports/project-governance/PM-002/R1_REVIEW_RECEIPT.md': 'A', 'reports/project-governance/PM-002/R1_TASK.md': 'A', 'reports/project-governance/PM-002/REVIEW_RECEIPT.md': 'A', 'reports/project-governance/PM-002/TASK.md': 'A'}
+exit=1

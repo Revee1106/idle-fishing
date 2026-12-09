@@ -1,0 +1,211 @@
+{
+  "commits": [
+    {
+      "sha": "2b63dd63f1bd49dd697a606ae94152b13a0871cd",
+      "parent": "1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c",
+      "author_date": "2026-12-08T23:11:40+08:00",
+      "subject": "docs(pm-002): archive startup authorization and task roles",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/TASK.md": "A"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                       |  4 +-\n DEVELOPMENT_STATUS.md                     |  3 +-\n reports/project-governance/PM-002/TASK.md | 68 +++++++++++++++++++++++++++++++\n 3 files changed, 72 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "275effd7dfbf742e886e017f7de3335c8ff50cfa",
+      "parent": "2b63dd63f1bd49dd697a606ae94152b13a0871cd",
+      "author_date": "2026-12-08T23:19:08+08:00",
+      "subject": "docs(pm-002): draft lifecycle, authorization and sync protocol",
+      "files": {
+        "AGENTS.md": "M",
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "PROJECT_CONTEXT.md": "M",
+        "reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md": "A",
+        "reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md": "A",
+        "reports/project-governance/PM-002/TASK.md": "M"
+      },
+      "stat": " AGENTS.md                                          |  6 ++\n DEVELOPMENT_PLAN.md                                |  2 +-\n DEVELOPMENT_STATUS.md                              |  4 +-\n PROJECT_CONTEXT.md                                 |  5 +-\n .../project-governance/PM-002/ACCEPTANCE_MATRIX.md | 27 ++++++\n .../PM-002/GOVERNANCE_PROTOCOL.md                  | 95 ++++++++++++++++++++++\n reports/project-governance/PM-002/TASK.md          |  6 ++\n 7 files changed, 141 insertions(+), 4 deletions(-)\n"
+    },
+    {
+      "sha": "1b4aae2770f64b6c1d28d141190597bbb167f361",
+      "parent": "275effd7dfbf742e886e017f7de3335c8ff50cfa",
+      "author_date": "2026-12-08T23:20:40+08:00",
+      "subject": "docs(pm-002): archive candidate delivery and remote verification",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/DELIVERY.md": "A"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                           |  2 +-\n DEVELOPMENT_STATUS.md                         |  4 +-\n reports/project-governance/PM-002/DELIVERY.md | 54 +++++++++++++++++++++++++++\n 3 files changed, 57 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "883bc032c169f25a75d67ca16db4b8dfe3cda6a4",
+      "parent": "1b4aae2770f64b6c1d28d141190597bbb167f361",
+      "author_date": "2026-12-08T23:28:37+08:00",
+      "subject": "docs(pm-002): archive independent review authorization and assignment",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md": "A",
+        "reports/project-governance/PM-002/TASK.md": "M"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                                |  2 +-\n DEVELOPMENT_STATUS.md                              |  4 +--\n .../PM-002/INDEPENDENT_REVIEW_TASK.md              | 42 ++++++++++++++++++++++\n reports/project-governance/PM-002/TASK.md          | 12 +++++++\n 4 files changed, 57 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "08891690f10448e789c05cfe4c510507b4a8da1c",
+      "parent": "883bc032c169f25a75d67ca16db4b8dfe3cda6a4",
+      "author_date": "2026-12-09T08:56:16+08:00",
+      "subject": "docs(pm-002): archive independent review report and pending decision",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/INDEPENDENT_REVIEW_REPORT.md": "A",
+        "reports/project-governance/PM-002/REVIEW_RECEIPT.md": "A"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                                |   2 +-\n DEVELOPMENT_STATUS.md                              |   4 +-\n .../PM-002/INDEPENDENT_REVIEW_REPORT.md            | 114 +++++++++++++++++++++\n .../project-governance/PM-002/REVIEW_RECEIPT.md    |  27 +++++\n 4 files changed, 144 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "f22a5c776c2b25b5884aeed7f30587775b0271d8",
+      "parent": "08891690f10448e789c05cfe4c510507b4a8da1c",
+      "author_date": "2026-12-09T09:00:06+08:00",
+      "subject": "docs(pm-002): record Neon review identity and authorize R1",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/R1_TASK.md": "A",
+        "reports/project-governance/PM-002/TASK.md": "M"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                          |  2 +-\n DEVELOPMENT_STATUS.md                        |  4 ++--\n reports/project-governance/PM-002/R1_TASK.md | 15 +++++++++++++++\n reports/project-governance/PM-002/TASK.md    | 20 ++++++++++++++++++++\n 4 files changed, 38 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "0a8e4f7e38d148c3ceccc46fb1b3b0b190f7d3bc",
+      "parent": "f22a5c776c2b25b5884aeed7f30587775b0271d8",
+      "author_date": "2026-12-09T09:04:16+08:00",
+      "subject": "docs(pm-002): R1 close review findings in governance candidate",
+      "files": {
+        "AGENTS.md": "M",
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "PROJECT_CONTEXT.md": "M",
+        "reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md": "M",
+        "reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md": "M",
+        "reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md": "A",
+        "reports/project-governance/PM-002/TASK.md": "M"
+      },
+      "stat": " AGENTS.md                                          | 13 ++--\n DEVELOPMENT_PLAN.md                                |  4 +-\n DEVELOPMENT_STATUS.md                              |  4 +-\n PROJECT_CONTEXT.md                                 | 21 +++--\n .../project-governance/PM-002/ACCEPTANCE_MATRIX.md | 39 +++++-----\n .../PM-002/GOVERNANCE_PROTOCOL.md                  | 89 ++++++++++++++--------\n .../project-governance/PM-002/R1_CLOSURE_MATRIX.md | 17 +++++\n reports/project-governance/PM-002/TASK.md          |  5 ++\n 8 files changed, 125 insertions(+), 67 deletions(-)\n"
+    },
+    {
+      "sha": "b7cd476539e398cdfade44850e5b13c5673fc4b5",
+      "parent": "0a8e4f7e38d148c3ceccc46fb1b3b0b190f7d3bc",
+      "author_date": "2026-12-09T09:05:16+08:00",
+      "subject": "docs(pm-002): clarify durable registration precondition and limits",
+      "files": {
+        "reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md": "M",
+        "reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md": "M",
+        "reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md": "M"
+      },
+      "stat": " reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md   | 2 +-\n reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md | 4 ++--\n reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md   | 2 +-\n 3 files changed, 4 insertions(+), 4 deletions(-)\n"
+    },
+    {
+      "sha": "0bb3ffbfb2904cc630ecbe99e911b71f8caff8a7",
+      "parent": "b7cd476539e398cdfade44850e5b13c5673fc4b5",
+      "author_date": "2026-12-09T09:06:21+08:00",
+      "subject": "docs(pm-002): archive R1 delivery and verification",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/R1_DELIVERY.md": "A"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                              |  2 +-\n DEVELOPMENT_STATUS.md                            |  4 +-\n reports/project-governance/PM-002/R1_DELIVERY.md | 60 ++++++++++++++++++++++++\n 3 files changed, 63 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "26b3bb64dc9ca1c5c95db3c0f561871dc5a41ecf",
+      "parent": "0bb3ffbfb2904cc630ecbe99e911b71f8caff8a7",
+      "author_date": "2026-12-09T09:13:32+08:00",
+      "subject": "docs(pm-002): authorize Neon High R1 independent review",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_TASK.md": "A",
+        "reports/project-governance/PM-002/TASK.md": "M"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                                |  2 +-\n DEVELOPMENT_STATUS.md                              |  4 +-\n .../PM-002/R1_INDEPENDENT_REVIEW_TASK.md           | 43 ++++++++++++++++++++++\n reports/project-governance/PM-002/TASK.md          | 12 ++++++\n 4 files changed, 58 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "581f61cc8e04f31a5a987711d4c6c5afc0e7773c",
+      "parent": "26b3bb64dc9ca1c5c95db3c0f561871dc5a41ecf",
+      "author_date": "2026-12-09T09:37:47+08:00",
+      "subject": "docs(pm-002): archive R1 independent review pass and handoff declaration",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_REPORT.md": "A",
+        "reports/project-governance/PM-002/R1_REVIEW_RECEIPT.md": "A"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                                |   2 +-\n DEVELOPMENT_STATUS.md                              |   4 +-\n .../PM-002/R1_INDEPENDENT_REVIEW_REPORT.md         | 170 +++++++++++++++++++++\n .../project-governance/PM-002/R1_REVIEW_RECEIPT.md |  21 +++\n 4 files changed, 194 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "sha": "6888c11385d67b227461f07238dd67a19b024107",
+      "parent": "581f61cc8e04f31a5a987711d4c6c5afc0e7773c",
+      "author_date": "2026-12-09T09:41:31+08:00",
+      "subject": "docs(pm-002): accept R1 review and authorize Codex final verification",
+      "files": {
+        "DEVELOPMENT_PLAN.md": "M",
+        "DEVELOPMENT_STATUS.md": "M",
+        "reports/project-governance/PM-002/FINAL_VERIFICATION_TASK.md": "A",
+        "reports/project-governance/PM-002/FV_AUTHORIZATION_REFS.json": "A",
+        "reports/project-governance/PM-002/TASK.md": "M"
+      },
+      "stat": " DEVELOPMENT_PLAN.md                                |   2 +-\n DEVELOPMENT_STATUS.md                              |   4 +-\n .../PM-002/FINAL_VERIFICATION_TASK.md              |  40 ++++\n .../PM-002/FV_AUTHORIZATION_REFS.json              | 222 +++++++++++++++++++++\n reports/project-governance/PM-002/TASK.md          |  11 +\n 5 files changed, 276 insertions(+), 3 deletions(-)\n"
+    }
+  ],
+  "cumulative": {
+    "AGENTS.md": "M",
+    "DEVELOPMENT_PLAN.md": "M",
+    "DEVELOPMENT_STATUS.md": "M",
+    "PROJECT_CONTEXT.md": "M",
+    "reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md": "A",
+    "reports/project-governance/PM-002/DELIVERY.md": "A",
+    "reports/project-governance/PM-002/FINAL_VERIFICATION_TASK.md": "A",
+    "reports/project-governance/PM-002/FV_AUTHORIZATION_REFS.json": "A",
+    "reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md": "A",
+    "reports/project-governance/PM-002/INDEPENDENT_REVIEW_REPORT.md": "A",
+    "reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md": "A",
+    "reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md": "A",
+    "reports/project-governance/PM-002/R1_DELIVERY.md": "A",
+    "reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_REPORT.md": "A",
+    "reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_TASK.md": "A",
+    "reports/project-governance/PM-002/R1_REVIEW_RECEIPT.md": "A",
+    "reports/project-governance/PM-002/R1_TASK.md": "A",
+    "reports/project-governance/PM-002/REVIEW_RECEIPT.md": "A",
+    "reports/project-governance/PM-002/TASK.md": "A"
+  },
+  "r1_files": {
+    "AGENTS.md": "M",
+    "DEVELOPMENT_PLAN.md": "M",
+    "DEVELOPMENT_STATUS.md": "M",
+    "PROJECT_CONTEXT.md": "M",
+    "reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md": "M",
+    "reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md": "M",
+    "reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md": "A",
+    "reports/project-governance/PM-002/TASK.md": "M"
+  },
+  "blob_checks": {
+    "reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md": "d227727e83e858b1283a16d276237cf52d9dfd48",
+    "reports/project-governance/PM-002/ACCEPTANCE_MATRIX.md": "58efbd0362084de5fd8de2a297651d6209685b16",
+    "reports/project-governance/PM-002/R1_CLOSURE_MATRIX.md": "f89a43d03948d91220288a4a2bc475fad5e533b7",
+    "AGENTS.md": "046fbf28e845a26e5b009a96cf9846ac53db297f",
+    "PROJECT_CONTEXT.md": "1e86d7fc99cf329c074edfa7927c6a5a94d2e528",
+    "reports/project-governance/PM-002/INDEPENDENT_REVIEW_REPORT.md": "b0aa3aa7b46ff7207fdfa6d0bdb9894876805129",
+    "reports/project-governance/PM-002/REVIEW_RECEIPT.md": "5ce0200f084d3958c7841999f94753986daa0ccb",
+    "reports/project-governance/PM-002/INDEPENDENT_REVIEW_TASK.md": "91ae930a296e2a4eb47216d9c870601cd1933c51",
+    "reports/project-governance/PM-002/R1_TASK.md": "3d545bd2dc50828ea818b8bfd1df91447ab9ee6b",
+    "reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_REPORT.md": "b50ad90cdf1008ee37f9f83f9cd456c0c9d033e1",
+    "reports/project-governance/PM-002/R1_REVIEW_RECEIPT.md": "066a8bc161893479fc61fd9cc17a74729c69e95f",
+    "reports/project-governance/PM-002/R1_DELIVERY.md": "bbfccb28f1d434c64b4e5c06efb54b3c7ceb8d31",
+    "reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_TASK.md": "35e467f09ba6d10202de1024ae697c8b440470f4"
+  },
+  "pm001_freeze_commit": "1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c"
+}

@@ -1,0 +1,6 @@
+python -X utf8 -B original-package/verify_package.py
+PASS: package SHA256, selected Git blob/tree/commit bindings and recorded ancestry
+Snapshots: 90 manifest entries: 165
+NOTE: diff files are checked by the exporter against the local Git repository; the offline verifier checks their manifest digests, not a complete repository diff.
+NOTE: offline verification does not establish current GitHub refs, local worktrees or independent-review PASS.
+exit=0

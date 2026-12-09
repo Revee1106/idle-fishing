@@ -1,0 +1,7 @@
+python -X utf8 -B verify_objects_refs.py
+Traceback (most recent call last):
+  File "E:\idle-fishing-review-output\PM-002-FV-20261209\verify_objects_refs.py", line 30, in <module>
+    assert before|{branch:review}==pre_refs and pre_refs|{branch:auth}==live
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

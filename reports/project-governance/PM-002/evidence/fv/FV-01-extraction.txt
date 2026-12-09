@@ -1,0 +1,7 @@
+E:\idle-fishing-review-output\PM-002-FV-20261209\extract_original.py:12: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  assert not any(c in raw for c in ('\\', ':', '\x00')) and not any(pathlib.PureWindowsPath(x).is_reserved() or x.endswith(('.', ' ')) for x in rel.parts), raw
+Source: E:\idle-fishing-review-output\PM-002-R1-OFFLINE-REVIEW-20261209.zip
+Bytes: 690353
+SHA256: fc20fe442c2daff4c1e6ae837eec880756edc0a809c5fdf80cb820da30571e53
+Extracted and CRC-validated 166 entries.
+exit=0
