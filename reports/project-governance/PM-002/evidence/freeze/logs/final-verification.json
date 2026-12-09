@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-09T10:45:59+08:00",
+  "freeze": "7ec50af5b76b42706cc34e19553c7997dc3a4639",
+  "main": "7ec50af5b76b42706cc34e19553c7997dc3a4639",
+  "docs/pm-002": "7ec50af5b76b42706cc34e19553c7997dc3a4639",
+  "auth": "e09869e1e91467383fa616cf0e56b0d198646b9f",
+  "candidate": "b7cd476539e398cdfade44850e5b13c5673fc4b5",
+  "tally": {
+    "other_branches_unchanged": 49,
+    "annotated_tags_unchanged": 3,
+    "peeled_targets_unchanged": 3
+  },
+  "decision": "PM-002_FREEZE_COMPLETE",
+  "result": {
+    "FZ-01": "PASS",
+    "FZ-02": "PASS",
+    "FZ-03": "PASS",
+    "FZ-04": "PASS",
+    "FZ-05": "PASS",
+    "FZ-06": "PASS"
+  }
+}

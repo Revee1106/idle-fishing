@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\idle-fishing-review-output\PM-002-FREEZE-20261209\preflight.py", line 8, in <module>
+    start=refs((out/'refs-before.txt').read_bytes())
+  File "E:\idle-fishing-review-output\PM-002-FREEZE-20261209\freeze_common.py", line 38, in refs
+    assert re.search(r'^ref: refs/heads/main\tHEAD$',raw,re.M)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

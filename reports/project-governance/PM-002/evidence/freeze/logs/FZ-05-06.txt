@@ -1,0 +1,6 @@
+Local freeze commit 7ec50af5b76b42706cc34e19553c7997dc3a4639 direct parent e09869e1e91467383fa616cf0e56b0d198646b9f
+docs/pm-002 frozen and independently fetched by remote ref; protected objects and frozen record verified.
+FZ-05 PASS: separately verified governance push and fast-forward main to same object.
+FZ-06 PASS: remote main project context and 3 FROZEN Git blobs read back. All 49 other branches, 3 tag objects, and 3 peeled targets unchanged. PM-003 remains PLANNED.
+PM-002_FREEZE_COMPLETE 7ec50af5b76b42706cc34e19553c7997dc3a4639
+exit=0

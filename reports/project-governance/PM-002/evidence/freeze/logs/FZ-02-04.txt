@@ -1,0 +1,13 @@
+BYTE-EXACT reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md before bytes=27372 sha256=131c0a5d2d118e4fdebc25d7bd1df71491f19d5b1abcfa06c56c1c4e89ccaef3 after sha256=b1b299095ad7dff5d634ae24786ce601723752b5e076975cb07605545de3f24a
+BYTE-EXACT AGENTS.md before bytes=5825 sha256=deb1fc2a6a7f20e954f7356f01d9bfb453e2144e7d6942539e935e733d27bfea after sha256=f636e67a57c14e0d6eed31e1596b6d9185e580545a07485cae706de3644ea5a3
+BYTE-EXACT PROJECT_CONTEXT.md before bytes=21916 sha256=20f0714ad7f9c3dc5db9798a1fa53395f6bd94a5efdf4894b6f65e30444e1f28 after sha256=76a71b1dbb1dc6587d51c1f7f6c0e93b2e8eb020aab5f71ab54a34769dacb91a
+REJECTED 在 PM-002 状态条目夹带 PM-003 自动授权 | DEVELOPMENT_STATUS.md bytes outside enum or exact scoped index fields
+REJECTED 改任务 ID 首段正则 | reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md bytes outside enum or exact scoped index fields
+REJECTED 改快照日期 | PROJECT_CONTEXT.md bytes outside enum or exact scoped index fields
+REJECTED 改 §5 旧冻结链接 | PROJECT_CONTEXT.md bytes outside enum or exact scoped index fields
+REJECTED 改计划 PM-002 任务范围 | DEVELOPMENT_PLAN.md bytes outside enum or exact scoped index fields
+REJECTED 改已归档的 R1 复审报告 | path outside freeze whitelist: {'reports/project-governance/PM-002/R1_INDEPENDENT_REVIEW_REPORT.md'}
+FZ-02 PASS: 3 states, 4 scoped index rows; date and legacy links outside whitelist preserved.
+FZ-03 PASS: frozen baseline record created; links, authorized scope and outstanding gates recorded.
+FZ-04 PASS: 6 promotion files; 40 cumulative files; 6 rejection cases; protected objects and history preserved.
+exit=0
