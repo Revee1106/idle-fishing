@@ -458,3 +458,15 @@ contractsDistIndexDtsSha256：
 - 本地原报告：E:\idle-fishing-sync-20261209-home\HOME_WORKSPACE_SYNC_REPORT.md、EVIDENCE_CHECK_REPORT.md、TOOLCHAIN_CHECK.txt、REVIEW_PREREQUISITES.md。本次仅保存用户交付摘要及远端核验结果，未取得本地原始文件。
 - 后续：建议负责人授权 Codex 仅在隔离克隆按锁文件准备依赖和 Playwright 客户端、核验环境，不启动正式独审、全量构建或整改；历史构建产物保留，正式独审以固定候选隔离构建/验证为准。实际审核会话须按 PM-002 §2/§5 核验身份及当次交接。此处建议非新增授权。
 - Codex 报告已知未同步事项 NONE；本次新增记录须远端复核后才视为同步。禁止启动 FE-004、接入 BE-010、修改源码、测试、历史证据、冻结、合并或 tag。
+
+## 2026-12-09 独立审核隔离环境定点准备授权
+
+- 事件 ID：`FE-003-R3-ISOLATED-ENV-PREP-AUTH-01`；任务 ID：FE-003-R3。类型：负责人正式授权、工程准备角色分配。关联 REVIEW-AUTH-01、REVIEWER-ASSIGN-01、HANDOFF-CONFIRM-01、HOME-ENGINEERING-HANDOFF-01；原独审任命、范围和候选不变。
+- 时间：2026-12-09（Asia/Taipei，具体时分 UNKNOWN）。授权人：项目负责人。原文依据：“确认接受家庭电脑工程同步报告，未同步事项为 NONE。”“同时授权 Codex 在 FE-003 R3 独立审核隔离克隆中按照锁文件安装依赖、准备 Playwright 客户端并核验审核运行环境。”“本次不授权业务开发、整改、冻结、合并 main 或创建 tag。两项独立审核的指定模型及固定候选保持不变。”
+- PM-002 §5：负责人确认接受工程同步、未同步事项 NONE，适用于本次 Codex 定点环境准备交接；归档前最后核验 dev/fe-003 `638aa9880ee83b1ce42bbe3dc4abfa181f3131e7`、main `e91c378c6051a9a2974a8b537e51598c281bdb0d`。归档后以实际核验新 HEAD 与本事件为凭证；如有新撤销、缩权、角色/授权变化、关键漂移或中断须重新核对。
+- 工程准备角色：原未授权本次依赖安装，新 Codex，职责仅隔离环境准备与如实核验报告；前次平台可见 GPT-6，当前实际模型/具体子档位/会话/额度须执行时记录，不可获取 UNKNOWN。原实现者 Gemini Neon High、指定独审 GPT-6.2 Astra High 不变；主控 GPT-6.2 不代替独审。Codex 不参与候选实现、设计改动或独审裁决。
+- 固定代码候选 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；候选后报告/证据 HEAD `6bed67c72c7339028f9b0573643baf9e36d41878`；原 R3 起点 `20f2e3746c14973dadb683ce8ee088670b2f3055`；BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4`；历史独审归档 `512f0f668af44583cada73cdbccfd70b05f81dfb`；DESIGN-001 冻结 `b3b1e8d755b4149929449ff717f57409d24d3b72`。
+- 允许：只在 `E:\idle-fishing-review-fe003-r3` 固定候选独立克隆中按实际受控 package/lockfile/workspace 配置安装锁定依赖（npm ci 等锁定方式），准备锁定依赖所要求的 Playwright 客户端，核验 Chrome/Chromium 可启动、Cocos CLI、Node/npm/TS、必要环境和磁盘空间；新增依赖缓存及临时文件尽量位于 E 盘、使用进程/命令级设置。允许只读获取必要远端记录及在仓库外形成环境报告、原始日志及哈希；不得把历史构建产物作为本候选验证结果。
+- 禁止：修改任何受控源码、锁文件、构建配置、测试断言、契约、正式配置或历史报告，升级全局工具链、自动删除历史构建或审核材料、在共享开发工作区安装依赖、实施整改、全量业务回归/Cocos 正式构建/正式审核探针、替代 Astra 独审、FE-004、接入 BE-010、创建提交/push、冻结、合并 main、tag。Codex 本次仅本地工程准备，不包含 FE-003 独审代归档授权。
+- 验收：独立克隆仍为固定 detached HEAD，受控文件零差异，依赖按锁文件可重现，Playwright 客户端按候选实际加载方式可用，独立浏览器启动及关闭 smoke、Cocos CLI 非构建检查、Node/npm/TS 版本和磁盘余量可核验，保留命令/退出码/日志；历史证据 9/9 与 11/11 的版本差异、TASK.md 原始摘要变化及旧构建归属限制原样传递，不更新历史清单。不具备锁定客户端或需改变受控文件/全局配置即停止相关准备并报告；任何候选、授权、范围或依赖关键漂移先核对，未经另行授权不扩大权限。
+- 已完成：负责人接受家庭电脑同步报告，隔离克隆已据 Codex 前次报告建立。未完成：本次依赖及 Playwright/Cocos 环境核验；Astra 实际选型和参与历史声明、正式独审及报告。当前 `FE003_R3_REVIEW_PREREQUISITES_PARTIAL`，正式独审 NOT_STARTED；本事件不是正式审核通过、FE-004、最终裁决或冻结授权。
