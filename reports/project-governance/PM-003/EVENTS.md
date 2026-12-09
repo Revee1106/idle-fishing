@@ -38,3 +38,11 @@
 - 已完成：只读发现、冻结与条件授权核验、负责人当次确认。待完成：接手提交远端复核，RE-01～07 正式验收及报告同步。Windows 工作区、实际故障注入 NOT_RUN；已知未同步事项 NONE（负责人确认及本次只读范围），不能感知未告知事件。
 - 权限：只读恢复与 SIMULATION_ONLY，限 docs/pm-003 的 EVENTS.md 追加、RECOVERY_ACCEPTANCE_REPORT.md 和 evidence/recovery/ 必要证据；禁止改 TASK.md、历史、制度、业务、其他分支、main、tag；不启动业务，不作最终负责人裁决。撤销、缩权、漂移冲突、必要证据缺失或同步失败停止受影响动作；验收报告同步后停止待裁决。
 - 状态：接手声明待实际远端核验；本次仅追加接手记录，依据 §4.3/§5 在读回、确认本提交无授权/范围/依赖改变后才推进。归档 SHA 以外部实际查询为准。
+
+
+## PM003-STATUS-03 / PM003-HANDOFF-02 验收交付与结束
+
+- 2026-12-09 UTC+08:00（时分 UNKNOWN）；前序 PM003-HANDOFF-01；角色 GPT-6.2（子档位/额度 UNKNOWN），依据 PM003-AUTH-02/ROLE-03 及当次负责人确认；无角色/授权扩大。
+- 实际接手归档 ee6aa21b422758714d2d63dfc2e5363b92b7a3a7，读回一致，主干 e91c378c6051a9a2974a8b537e51598c281bdb0d；报告提交前实际 52 heads，专项外 refs 未发现漂移。RE-01～07 7 PASS；执行裁决 PM-003_RECOVERY_ACCEPTANCE_PASS / OWNER_DECISION_PENDING。详见 [RECOVERY_ACCEPTANCE_REPORT.md](RECOVERY_ACCEPTANCE_REPORT.md) 及 [全量 heads](evidence/recovery/REMOTE_HEADS.tsv)。
+- 已完成：真实新会话恢复、任务发现、四专项原件及角色证据、门禁实际验证和纸面模拟、最小交接；历史缺口/P3/NOT_RUN 和报告内角色证据缺口保持。未执行 Windows 检查、真实故障/平台或业务测试，未改变任何业务状态。待办仅负责人裁决及另行授权的后续任务；BE-010/FE-003 仍待独审，禁止启动业务。
+- 本次仅追加 EVENTS.md 与新增验收报告/必要证据，规范分支 docs/pm-003，固定父 ee6aa21b422758714d2d63dfc2e5363b92b7a3a7。实际归档 SHA 及远端核验结果在提交后查询；未核验前报告同步待定，核验通过则本次已知 NONE，否则 GITHUB_SYNC_PENDING 并停止。完成即停止，不冻结、不合并、不创建 tag。
