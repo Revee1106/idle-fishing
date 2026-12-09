@@ -46,3 +46,12 @@
 - 实际接手归档 ee6aa21b422758714d2d63dfc2e5363b92b7a3a7，读回一致，主干 e91c378c6051a9a2974a8b537e51598c281bdb0d；报告提交前实际 52 heads，专项外 refs 未发现漂移。RE-01～07 7 PASS；执行裁决 PM-003_RECOVERY_ACCEPTANCE_PASS / OWNER_DECISION_PENDING。详见 [RECOVERY_ACCEPTANCE_REPORT.md](RECOVERY_ACCEPTANCE_REPORT.md) 及 [全量 heads](evidence/recovery/REMOTE_HEADS.tsv)。
 - 已完成：真实新会话恢复、任务发现、四专项原件及角色证据、门禁实际验证和纸面模拟、最小交接；历史缺口/P3/NOT_RUN 和报告内角色证据缺口保持。未执行 Windows 检查、真实故障/平台或业务测试，未改变任何业务状态。待办仅负责人裁决及另行授权的后续任务；BE-010/FE-003 仍待独审，禁止启动业务。
 - 本次仅追加 EVENTS.md 与新增验收报告/必要证据，规范分支 docs/pm-003，固定父 ee6aa21b422758714d2d63dfc2e5363b92b7a3a7。实际归档 SHA 及远端核验结果在提交后查询；未核验前报告同步待定，核验通过则本次已知 NONE，否则 GITHUB_SYNC_PENDING 并停止。完成即停止，不冻结、不合并、不创建 tag。
+
+
+## PM003-DECISION-01 / PM003-AUTH-03 / PM003-STATUS-04 负责人最终裁决与任务结束
+
+- 日期：2026-12-09（UTC+08:00；精确时分 UNKNOWN）。前序 PM003-STATUS-03 / PM003-HANDOFF-02；授权人及裁决人：项目负责人。原文：“接受 PM-003_RECOVERY_ACCEPTANCE_PASS，正式裁决 PM-003_FINAL_PASS，保留全部已披露观察、历史证据缺口及 NOT_RUN 事项。授权在 docs/pm-003 归档本次最终裁决并核验远端，不合并 main、不创建 tag、不启动任何业务任务。”
+- 固定验收报告及裁决前实际远端 HEAD：64d5343f0a7d60129c63074fac5b4f18df3ad195；报告 Git blob a0b5c637d06380b5d35d060eb8103ef8c8df6271；main e91c378c6051a9a2974a8b537e51598c281bdb0d。实际枚举 52 个 heads，专项外 51 个与验收证据清单一致；TASK.md blob 82bf9a302a38a4e9d88c2a0aefa714fa7031e41f 保持。RE-01～07 7 PASS 的执行结论获负责人接受，最终任务状态 **PM-003_FINAL_PASS**。不改写原报告中的验收时点状态。
+- PM003-AUTH-03：同一连续会话 GPT-6.2（负责人此前确认、自述一致；具体档位/额度 UNKNOWN）仅获本次最终裁决归档及远端核验权限；角色为专项归档执行者，不代替负责人裁决，既有独审关系不变。仅追加本 EVENTS.md，单父正常提交，expected_sha 条件非 force 更新 docs/pm-003，核验原历史前缀、报告及任务书不变、实际远端 HEAD；任何冲突、漂移或同步失败即停止并报告 GITHUB_SYNC_PENDING。不授予后续实质执行权，不修改 main、其他分支、tag、治理制度或业务文件，不执行冻结、合并或业务开发。
+- 保留验收报告披露的全部观察、PM-001/A 四项 P3 与 22 项历史证据缺口、PM-002 三项新增 P3、历史模型/授权证据缺口、导航滞后及所有 NOT_RUN/OPEN/BLOCKED 事项；不将静态模拟冒充真实故障测试，不宣称游戏可发行，不关闭既有业务门禁。
+- 已完成：PM-003 七项验收、接手及报告归档、负责人最终裁决。仅待本次裁决归档的实际远端复核；成功后本次已知 GITHUB_SYNC_PENDING=NONE，结束任务，不另行冻结或合并。归档实际提交 SHA 及远端 HEAD 由提交后独立查询证明，不自引用。后续 BE-010 F07-R3、FE-003 R3 独审需负责人另行直接指定、授权及归档；R5-B、BE-011、FE-004 等仍未授权。完成核验即停止，不自动启动任何任务。
