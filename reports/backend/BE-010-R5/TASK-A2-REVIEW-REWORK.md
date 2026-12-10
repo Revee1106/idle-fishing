@@ -743,3 +743,48 @@ R4 当前正常超时仲裁使用：
 - 前次确认的归档时序偏差按收件事件原样保留，不追溯治愈；在 G01 单独评价。当前任务状态 MR_P1P2_REWORK_DELIVERED_AWAITING_MASTER_REVIEW，既有 REWORK_REQUIRED 裁决未被替代。本次接手已获负责人确认 NONE；接手事件远端读回成功后才开展正式主控复核。不得将本记录解释为新的整改授权、独审任命或通过裁决。
 - 余项：逐项审 MR-P1-01 / MR-P2-01..05、原 REV/INV、冻结兼容性、R4-G01..10；必要本地隔离执行另行安排，保护材料，不冒充已复跑。主控仅在已授权范围内追加本权威任务书及必要复核记录；禁止更改候选、生产、测试、公共契约、配置、冻结规则、历史证据、前端、其他分支、main、tag；不启动新整改、独审、R5-B、BE-011、FE-004。发现远端漂移/撤销/缩权/权限不符或同步失败停止相应动作，标 GITHUB_SYNC_PENDING。
 - 本事件唯一归档文件为本动态任务书，固定父 777d145bd022ebfb2d835b391b487b010ce53c2f，单父正常提交、expected_sha 条件非 force 更新 dev/be-010，保留历史前缀。提交后重新读取远端 ref、父链、实际 diff 和文件内容；实际归档 SHA 由外部读回证明，不自引用。
+
+
+## 2026-12-10 F07-R4 MR-P1/P2 主控第二次复核裁决（BE-010-F07-R4-MR-P1P2-MASTER-REVIEW-02）
+
+### 身份、范围和证据
+
+- 任务 BE-010-R5-A2-F07-R4；前序 BE-010-F07-R4-MR-P1P2-MASTER-HANDOFF-01。2026-12-10 Asia/Taipei，精确时分 UNKNOWN；主控 GPT-6.2，具体档位/额度/实例 UNKNOWN；设计整改执行者 DeepSeek 4.1 Flash 1017（原指定，真实路由/额度 UNKNOWN）；独审 UNASSIGNED。负责人当次确认已归档 b54f84fe751d8eb615b0e4446578c543e60b0345，单父非 force、原前缀一致、仅本文件新增11行，52 heads 实际读回，main e91c378c6051a9a2974a8b537e51598c281bdb0d、dev/fe-003 1df727d46759f5e0427a20c6e6f21c13722fa571 均未变。本事件只作原授权内主控裁决及记录，不授权新的整改或独审。
+- 固定审核候选 0ddc4faef9d007a72a7d943acf788b874ed232f4；设计整改提交 614c51e4d97a68e8380852888a01bf37f34ec8b9；前次裁决 a8b9f7e247c1df460677dc495709ac2d7467ac7d；冻结 BE-009 03c64fc6e1057c9cee8c813450d1b43b447384f4；BE-010 R4 源码 5d380120cdb4b39801c2265f0858feb801f1a508。主控已比对原始证据 SHA256 11/11、源码/设计 Git Blob 26/26、36文件候选变更白名单。读取最新报告 §10、静态任务书及 G01..10、原 F07-R3 独审、当前模型相关源码、冻结相关源码和原始场景/枚举/负控制/去重证据。证据分类 REMOTE_BYTE_IDENTITY_CHECK / ARCHIVED_MODEL_EVIDENCE / STATIC_DERIVATION；未在 Node 运行完整候选/冻结测试，未实测家庭工作区，生产、SDK、真机、24h 均 NOT_RUN。不宣称完成原12缺陷/14 INV 的全量独立逐项复验；已存在决定性阻塞，足以作不通过裁决，剩余检验须后续补齐。
+
+### 阻塞发现（本次主控编号 MR2）
+
+1. **MR2-P1-01 / MR-P1-01 未关闭：持久化 target 锁不可变冲突。** 固定候选 F07-R4/model/src/r4-model.ts:389–425 的 LOCK、ADV_OFFLINE 都允许同一会话将已锁定 target 向上改值；R5_B_DESIGN_BASELINE.md §7、STATE_TRANSITION_SPEC.md §4.4 也明确采用该语义。BE-009 冻结 packages/game-application/src/save-validation.ts:518–524，BE-010 R4 同文件:520–526 均要求 (a.target === undefined || a.target === b.target)，并冻结 id、startedAt、allowanceMs、deadline、extensionMs。BE-009 application.ts:1014–1027 仅在 target 未设置时持久化锁；engine/advance.ts:14–32 要求 settledUntil === min(cursorMs,deadline)，不能推进到已锁 target 以外。执行者真实 REW-01 轨迹（scenario-traces.json）与 scenarios.ts:651–696：同一会话 startedAt=2000、deadline=3602000，第一次 LOCK=2700，OFFLINE 至2700，WORLD 至2900，HIDE 使 FINAL 保留原会话，SHOW2 后 LOCK=6200，OFFLINE 至6200。冻结锁比较 2700===6200 为 false，而候选单调比较为 true。不是 deadline 内就合法。即使将目标改称内存视界，也必须证明实际物理 target、settledUntil、acc、世界推进及提交符合冻结约束，不能仅改命名。engine-common.ts:9–19 仅更新 cursor/ledger/highWater，没有模拟真实 settledUntil 或 acc.fishingMs/pausedMs/lostMs；冻结 save-validation.ts:126–134 另要求 accumulator 与已结算时间、超 deadline 损失一致。保持冻结协议、不重复经济、不漏结算与报告所有权的设计尚未证明。不得未经负责人批准改冻结校验、存档格式、原测试或 allowance；不自动选择变更产品语义。若不可兼容，列出约束冲突及可选方案交负责人裁决。反例为执行者原始轨迹+冻结源码静态推导，不冒充运行真实保存。
+2. **MR2-P1-02 / MR-P2-03 未关闭：NEWGEN 错误继承旧档经济资格和报告。** 固定 R4 application.ts:645–671 只允许确认 DELETED 后 startNewGame，createGameRecord:561–601 创建新 epoch 并调用 initializeState；game-core/src/engine/state.ts:43–89 明确新档 reports={}、usedByDay={}、quotaDay=businessDay(at)、nextSeq/nextObjectSeq='1'。同一存档配额高水位与跨新存档隔离不能混同。模型 r4-model.ts:692–719 的 DELETE/NEWGEN 没清 reports、quota 等，且 NEWGEN 不要求删除前置；boundary.ts:241–261 BND-13a 把同日新档仍 AD_LIMIT 写成预期，GEN-01 的 scenarios.ts:606–628 明确要求旧报告在新 epoch 仍 adClaimed=true；已归档 GEN-01 final epoch=2 仍含 seed:gold:gen01。BEGIN_AD:566–574 仅按 reportId 查找，未限制旧 epoch；从 REW-01 未领报告终态经 DELETE→NEWGEN 后再用旧 reportId 的合法新档流程，在模型中旧报告仍可被查到（静态推导，未执行新增轨迹）。这是模型隔离语义与冻结实现冲突，不是生产已发生缺陷；不能以防重复领旧报告为由继承旧档数据。须区分同档恢复/同档换时钟世代与真实删档新开局；正式配额跨删档若要另设规则须负责人单独决定，不在本轮擅改。
+3. **MR2-P1-03 / MR-P2-03 未关闭：报告 ID 与会话 ID 不唯一，GOLD 一次性键失效。** 原始 scenario-traces.json LC-10B final 含两个 report.id=1:report:1，区间分别[1100,1500]、[1500,6000]，nextSeq=1，invariantViolations=[]。模型 engine-common.ts:51–60 使用广告 nextSeq 建 offline.id 未递增，r4-model.ts:451–455 用当前 nextSeq 生成 report.id；两次离线间无广告即可碰撞，且会话期间有广告时报告 ID 也可能偏离会话身份。冻结 BE-009 application.ts:909–919 使用独立 nextObjectSeq 并递增；1044–1055 从 session.id 派生 report.id；save-validation.ts:136–149 要求 ID 与 session 一一对应。候选数组 find(reportId) 只能定位首个重复 ID，不能正确独立领取第二份报告。实际归档数据已显示碰撞，不需要把模型绿测误作冻结语义正确。要求后续使用独立身份序列/会话派生报告键，逐报告独立领取、重复领取、跨世代、同会话中断续算与恢复对照；不改生产协议。
+4. **MR2-P2-01 / INV-T10 覆盖 oracle 不充分。** invariants.ts:60–84 先检查区间平铺，后仅检查存在某个 OFFLINE_REPORT 段 e.to>=min(latestShowWall,deadline)。以 REW-01 [2000,6400]、required=6000 构造平铺 [2000,6000] WORLD_ONLY、[6000,6200] OFFLINE_REPORT、[6200,6400] WORLD_ONLY：其 endpoint 子谓词为 true，但 SHOW2 前的隐藏段完全没有 OFFLINE_REPORT。此次独立计算已核对上述子谓词，非全模型执行。另在 ledger 缺失/截断时 :66 直接跳过报告校验。oracle 必须依据真实 HIDE/SHOW 与已确认锁、各段实际结算/丢失/尾部模式、会话身份推导；端点存在性与总区间平铺不能替代覆盖或冻结锁检查。历史已披露截断继续保留，必要证据不可得时不得判 PASS。
+
+### 原 MR 整改逐项复核
+
+| 原项 | 本次结论 | 依据 |
+| --- | --- | --- |
+| MR-P1-01 | REWORK_REQUIRED | MR2-P1-01；MR2-P2-01，模型目标扩展冲突 |
+| MR-P2-01 | STATIC_CONFIRMED / FULL_RERUN_PENDING | enumerator.ts:88–115 真正将 external/flipSeq/nonFlipExt 入键，isDeepEligible:205–207 及 DP-12..14 原证据可定位；人工构造键对只证明函数差异，不证明所有可达轨迹或整个 G07 |
+| MR-P2-02 | STATIC_CONFIRMED / FULL_RERUN_PENDING | dedup-proof.ts:240–283 调用实际 stateKeyV1/V2、budgetAllows、candidates，DP-09/10 不再手写结论，原始 JSON 对照匹配；未独立运行 |
+| MR-P2-03 | REWORK_REQUIRED | 同日/跨日发起日、GOLD 窗口及不占配额的设计方向和 BND-09..12 证据存在；MR2-P1-02/03，BND-13/GEN-01 错误预期；真实经济/其余组配额仍 MODEL_PARTIAL |
+| MR-P2-04 | PARTIAL | REW-01 待审及 OBS-03/OBS-REW-01 已入清单，但权威文件和 G03 自评仍把冲突候选当成兼容设计，须处理 MR2-P1-01/02/03；未决规则不得自动接受 |
+| MR-P2-05 | STATIC_CONFIRMED / FULL_RERUN_PENDING（限定原负控制） | invariants.ts:140–146、192–205 增加 PROVEN、首次置位与前态 pendingReceipt/mapping 关联，原始 PRB-T01b/c 检出且两个合法终态未误拒；不扩展为全部 oracle 通过。仍需验证消费确实清除及 receipt.result=COMPLETED 等相邻条件 |
+
+### R4-G01～G10 当前主控门禁矩阵
+
+| Gate | 当前裁决 | 证据范围 |
+| --- | --- | --- |
+| G01 | PARTIAL / GOVERNANCE_DEVIATION_RETAINED | 本次接手已按 §5 归档，文件白名单与固定 SHA 成立；上一轮事前确认未及时远端登记，不追溯治愈，待负责人明确处理 |
+| G02 | REWORK_REQUIRED | 4项本次发现；原12项矩阵仅执行者自评，不宣称全部独立关闭 |
+| G03 | DESIGN_BLOCKED | MR2-P1-01/02/03 直接违反冻结源码约束，候选不能作为兼容实施基线 |
+| G04 | REWORK_REQUIRED | 中断续算、真实报告身份和新档隔离未闭环 |
+| G05 | REWORK_REQUIRED | 已归档绿测建立在与冻结冲突的模型语义/预期上；独立全量复跑 NOT_RUN |
+| G06 | REWORK_REQUIRED | INV-T10 缺少冻结锁/充分覆盖，LC-10B 重复报告 ID 未检出；14 INV 全量独立复验尚未完成 |
+| G07 | BLOCKED | G03/G05 前置不成立；§5.4 跨新档/真实资格边界错误；三组原枚举 formal 400001/depth7/steps7、custom 150005/depth6/steps6、DFS 150001/depth8/steps24 均 nodeLimitHit=true，0 invariantFailures 为原 oracle 范围，不能认证全部组合 |
+| G08 | PARTIAL / HISTORICAL_EVIDENCE_RETAINED | 前次证据与生产受保护路径未被本次改动；原历史测试和 BE-009 246/R4 140 回归要求保留，未重新核验全部历史摘要/运行生产套件 |
+| G09 | REWORK_REQUIRED | REW-01 及新档经济语义与冻结冲突；保留所有 OBS/未决事项，不能据同步文档视为已通过 |
+| G10 | PASS（本轮固定候选交付身份与新证据） | 11/11 SHA256 原始字节、26/26 Git Blob、36 文件范围及候选后仅治理追加；本次裁决提交后另作远端读回。G10 不覆盖 G01 历史时序偏差或 G05 语义有效性 |
+
+- **主控裁决 BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED（冻结兼容性）**；MR_P1P2_REWORK_DELIVERED_AWAITING_MASTER_REVIEW 的交付待审阶段得到本次不通过裁决，原 REWORK_REQUIRED 继续有效，不宣称设计 READY、独审 PASS、负责人 FINAL_PASS 或冻结。MR2 新发现为 3 P1、1 P2，属本次设计级审核问题；未宣称完整缺陷穷举。OBS-01/02/03/OBS-REW-01、MODEL_PARTIAL（真实经济、其余配额组、await 竞态、三槽事务）、原12缺陷/14 INV、历史证据限制与全部生产/平台/真机/SDK/24h/数据清除 NOT_RUN 原样保留。
+- **下一门禁/建议（非授权）**：不直接将上述冲突再交实现者盲目补丁。建议负责人先授权单独的冻结兼容性定点设计分析，固定 0ddc4fa 候选及冻结依赖，先论证真实不可变锁、报告身份、累计器及中断结算所有权是否可在现有协议内兼容；若不能，列出最小方案、玩家收益影响、存档兼容/独审影响供负责人裁决，不改规则。另将新档隔离、报告 ID 与 oracle 作为必验设计问题，后续完整复核/独立复跑及独审任命须按门禁。Codex 家庭只读预核可由负责人安排；家庭工作区及隔离复跑仍 NOT_RUN。未授权任何新整改、独审角色、R5-B、BE-011、FE-004、设计/代码冻结、main 合并、tag。当前主控停止依赖后续阶段，待负责人确认下一步，不把建议当执行授权。
+- 归档：本事件完整复核记录及裁决仅追加本动态任务书，目标 dev/be-010，预期父 b54f84fe751d8eb615b0e4446578c543e60b0345，正常单父、条件非 force、保留历史，不改其他文件。已知未同步事项 NONE（当次确认范围；新事件需远端核验后才成立）。提交后实际远端及事件读回失败标 GITHUB_SYNC_PENDING；不自引用本提交 SHA。
