@@ -906,3 +906,15 @@ R4 当前正常超时仲裁使用：
 - 报告任务状态只可为 CODEX_VALIDATION_PASS / CODEX_VALIDATION_REWORK_REQUIRED / CODEX_VALIDATION_BLOCKED，并逐项标注 PASS/FAIL/BLOCKED/NOT_RUN；这些是工程验证子任务状态，不改变 BE-010 主任务状态。
 - 当前正式任务仍 `BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED`；Codex 子任务初始状态 `AUTHORIZED_PENDING_ARCHIVE`，远端核验后为 `AUTHORIZED_PENDING_HANDOFF_CONFIRMATION / NOT_STARTED`。不代表 Codex 已接手或已开始。
 - Codex 完成报告即停止。GPT-6.2 收件后独立核对原始日志、身份、固定 SHA、物理证据及验收结果，再作主控裁决。后续是否授权整改、由谁实施、是否独审均由负责人另行决定。
+
+
+### 8. 归档读回与 Codex 接手基线回执（BE-010-F07-R4-CODEX-VALIDATION-ARCHIVE-RECEIPT-01）
+
+- 授权/角色/任务书归档提交：`6e5a00857cfc62a88951f4ff06ad5995147b871f`，父提交 `35580b2e35131c53396a1e778e8741c844d2d126`，单父正常提交，diff 仅本文件新增 79 行、删除 0 行。
+- 远端 `dev/be-010` 已实际读回为 `6e5a00857cfc62a88951f4ff06ad5995147b871f`；本文件 Blob `ba4d7d310d85b92cab2d3b187c37d480e74dd841`；原文件内容完整前缀保留，授权原文/事件/任务范围读回一致。
+- 同次远端 refs 完整枚举 52 heads；`main` `e91c378c6051a9a2974a8b537e51598c281bdb0d`、`dev/be-009` `f152de61fd5a4adeba14991e5dc3489d92eb0105`、`dev/fe-003` `1df727d46759f5e0427a20c6e6f21c13722fa571` 均未变化。固定设计候选 `0ddc4faef9d007a72a7d943acf788b874ed232f4`、BE-010 R4 源码 `5d380120cdb4b39801c2265f0858feb801f1a508`、BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 未变。
+- 唯一变更路径 `reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`，无生产源码、原测试、冻结协议、公共契约、配置、候选、其他任务、main 或其他分支改动；未创建 issue/PR/tag，未合并。
+- 同步状态：`GITHUB_SYNC_PENDING = NONE`（仅本次授权及任务归档范围）。正式 BE-010 任务仍 `BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED`；Codex 验证子任务为 `AUTHORIZED_PENDING_HANDOFF_CONFIRMATION / NOT_STARTED`。
+- 依据 PM-002 §5 通用确认门禁，负责人尚未明确声明从交接 SHA `6e5a00857cfc62a88951f4ff06ad5995147b871f` 至 Codex 实际接手期间无未同步撤销、缩权、角色/授权变化及影响本任务的关键决定。因此 Codex 尚不得运行正式验证或临时探针；仅可在后续接手确认前只读核对身份、基线和本地工作区。当前没有可直接启动负责人本机 Codex 的 ChatGPT 工具通道；执行材料由主控提供给负责人在本地 Codex 应用/CLI 中使用，不能声称已发送、接手或开始。
+- Codex 实际模型/版本/平台/路由/会话/额度均 UNKNOWN，须由执行者接手声明补齐；独审仍 UNASSIGNED。授权人、任务范围、停止条件和禁止事项按本节前文保持有效；任何新增变更先归档并重新核验。
+- 本回执以外部实际 GitHub 查询记录归档提交 SHA，不自引用；Codex 的唯一接手基线为本次授权归档提交 `6e5a00857cfc62a88951f4ff06ad5995147b871f`。后续若分支前进，必须先检查任务依赖及授权仍有效，未经负责人确认不得自动跟随新 HEAD。
