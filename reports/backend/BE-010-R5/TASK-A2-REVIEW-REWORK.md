@@ -643,3 +643,14 @@ R4 当前正常超时仲裁使用：
 - **独立性影响**：本轮新任命 DeepSeek 为设计执行者，因此其不得担任本候选独立审核者；GPT-6.2 的主控预审不构成独立审核。后续独审资源须由负责人直接任命，保持审核者与本候选设计/模型实现的实质独立。
 - **状态及停止条件**：R3 最终状态仍为 `BE-010_F07_R3_REWORK_REQUIRED`，原 6 项 P1、6 项 P2、2 项 OBS、全部 NOT_RUN、历史证据缺口与延期原样保留。F07-R4 当前状态 `BE-010_F07_R4_EXECUTION_AUTHORIZED_HANDOFF_PENDING`（授权已归档；待实际设计执行者按新远端 HEAD 完成接手门禁）。若发现授权撤销/缩权、远端漂移、任务书或固定基线身份变化、文件所有权冲突、工作区有未解释改动、必要证据缺失或 GitHub 同步失败，停止受影响动作并按 PM-002 记录；同步失败标记 `GITHUB_SYNC_PENDING`。仅在满足 R4-G01～G10 后才可报告 `BE-010_F07_R4_DESIGN_READY_FOR_REVIEW`，不等于独审通过或冻结。
 - **归档边界**：本次只追加本事件至 `TASK-A2-REVIEW-REWORK.md`；不修改 `TASK-F07-R4.md`、PROGRESS、候选设计、生产源码、测试、契约、配置、main 或其他分支。单父正常提交，预期父 SHA 为 `4c71cb57fdcb90f370f792612fdaf424dc852ef7`；提交后独立读回核验事件内容、Blob、提交及远端 HEAD。归档权限不扩大为其他实施/冻结/合并权限。
+
+## 2026-12-10 F07-R4 主控送审前核查阻塞（非完整独审）
+
+- 事件 ID：`BE-010-F07-R4-MAIN-CONTROLLER-PREFLIGHT-BLOCK-01`；任务 BE-010-R5-A2-F07-R4；主控 GPT-6.2；时间 2026-12-10 Asia/Taipei（具体时分 UNKNOWN）。依据负责人要求开始主控复核及逐步明确执行者、任务、提示词、交付和实际进度。后续按可见任务交接推进，不声称后台执行；本事件不修改冻结 PM-002 协议。
+- 固定设计候选及归档前 dev/be-010 实际 HEAD `70aff75ba9e3b9db8bec4b63e8944c9ca7a4f8fe`，main `e91c378c6051a9a2974a8b537e51598c281bdb0d`，dev/fe-003 `1df727d46759f5e0427a20c6e6f21c13722fa571`。设计者 DeepSeek 4.1 Flash 1017（负责人确认选型，宿主 QoderCN，自述/会话/额度 UNKNOWN）；独审 UNASSIGNED。接手声明及候选实际远端存在，设计者自验 READY 作为原始历史保留。
+- 已确认送审证据问题 PC-01（G05/G10 证据不一致）：F07-R4/MODEL_VERIFICATION_REPORT.md 环境记载 Node v24.22.1，实际归档 evidence/environment.json 与 model-verification.log 为 v24.20.0。须核对真实运行环境及证据来源，不能只改数值掩盖差异。
+- PC-02（G07 阻塞覆盖证据）：TASK-F07-R4.md §5.4/L107/L109 要求重复及四次 HIDE/SHOW 交错和关键必验组合；enumerator.ts L182 判定仅 hides+shows>=4，证据两组 deepSample 为 TICK×2+HIDE×4，无 SHOW。maxExternalDepth=6 是外部事件深度，maxSteps=6 本身不是违规，不据此判源码与日志不同版；节点预算耗尽已披露，不必穷尽无意义笛卡尔积，但必验路径必须证明。现有深样本不足以验收四次实际交错。须独立计数真实翻转/配对、保存六外部事件及 IO 障碍可达轨迹、按必验矩阵补足或 BLOCKED。
+- PC-03（G07 待证明的去重/覆盖门禁）：enumerator.ts L67–83 stateKey 省略 restore.snapWall/snapMono/basis/showVersion、offline.settledUntil/deadline、请求锚点、claim 样本等；L157–159 仅比较 external，不记录总微步骤预算、crash/migrate 历史限制。需证明等价或修正并给能区分后续行为的对照；未实测存在可达漏检，不直接宣称生产缺陷。事件域 L45–63 主要同步推进，需提供 §5.4 其他种子、时钟边界、失败/不确定物理提交、冷启动、新世代等必验轨迹的明确映射。
+- PC-04（G06/G04 待补证明）：invariants.ts L103–107 INV-T08 仅同状态比较 receipt/pendingReceipt.mapping，不能单独证明跨转换同时改写的映射保持不变；L137–139 INV-T14 检查 MIGRATED 与 FROZEN/MIGRATION_FAILED 同时出现，不直接检查实际迁移前态活动广告、未消费 claim/offline 等门控；negative-controls.ts L159–165、L198 等负/正探针只覆盖狭义条件。须用独立前后态判定器及有效负控制验证原不变量语义，区分模型抽象限制。现有6个 mutation 的检出日志保留，不推翻全部已有效测试。
+- 主控裁决建议：`BE-010_F07_R4_REWORK_REQUIRED`（送审前门禁 G07 未获充分证明；G05/G06/G10 需补证；非负责人正式最终裁决，非完整缺陷等级裁定）。其他门禁未完成全面主控复核，不能宣称 G01..10 全 PASS，未独立复跑模型或重算全清单，运行验证 NOT_RUN。保留原 12 REV、14 INV、2 OBS、全部历史证据及 NOT_RUN。参考模型结果不是运行时结果。
+- 下一步建议：由原设计者 DeepSeek 完成上述四项定点补证/必要模型修订，严格遵守原 TASK-F07-R4.md 及文件白名单，不扩大到生产代码；由负责人确认恢复执行、固定接手基线及未同步事项，主控另行归档启动/接手后方可写入。当前设计者已停止，未新增执行授权，不任命独审。主控本次只核查并追加本记录；不修改候选、模型、历史材料、main、冻结或 tag。当前状态 `PRE_REVIEW_BLOCKED_AWAITING_OWNER_REWORK_CONFIRMATION`。
