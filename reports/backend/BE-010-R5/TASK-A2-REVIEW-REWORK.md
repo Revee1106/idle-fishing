@@ -707,3 +707,19 @@ R4 当前正常超时仲裁使用：
 - **唯一有效操作要求**：执行者不得依赖任何旧报告中的 behind 数字或旧同步目标。接手时必须重新 fetch，读取当时 `origin/dev/be-010` 的实际完整 HEAD；确认本地 clean、无 stash、无未完成 Git 操作、ahead=0，并用 `git log --oneline --decorate HEAD..origin/dev/be-010` 检查全部待快进提交。只有所有待快进提交均为本任务相关的治理追加记录且无其他变化时，才可使用 `git merge --ff-only origin/dev/be-010`。若存在未知提交、非预期文件、ahead、工作区变更或任何冲突，停止报告，不得同步或覆盖。
 - 快进后要求本地 HEAD 与刚刚实测的 `origin/dev/be-010` 完全相同、工作区 clean、stash=0、无未完成 Git 操作；在 `reports/backend/BE-010-R5/F07-R4/` 新建本轮 PC-01～PC-04 接手声明，记录该**实际最终 SHA**、父链、文件所有权、模型/宿主/额度/会话披露和未同步事项 `NONE`。之后可在已归档授权范围内开始整改。
 - 本事件仅追加动态任务书，不修改其他文件。此后不再为同一同步目标反复追加记录；如远端在执行者 fetch 后再次变化，按上段规则停止并报告。
+
+## 2026-12-10 F07-R4 PC-01～PC-04 主控复核裁决（BE-010-F07-R4-PC01-04-MASTER-REVIEW-REWORK-01）
+
+- **任务/事件/性质**：`BE-010-R5-A2-F07-R4`；事件 `BE-010-F07-R4-PC01-04-MASTER-REVIEW-REWORK-01`。类型：整改候选主控复核、Gate 裁决及状态更新；不是独立审核、负责人 FINAL_PASS、设计冻结或 R5-B 授权。
+- **主控与执行角色**：主控复核者 GPT-6.2；本轮整改执行者仍为负责人此前指定的 DeepSeek 4.1 Flash 1017（QoderCN/Qoder Desktop 宿主；真实路由、会话 ID、额度 UNKNOWN）。独立审核者 `UNASSIGNED`，本事件不任命。
+- **固定候选与远端基线**：交付候选 `f61fcd72823d2a1fc83dc2a9cd5b954a7e74be4e`，直接父 `7198d86a9f303a11deb2e60385100cf7f0f4d5f8`；复核前实际 `dev/be-010` HEAD 与候选一致。固定原始 F07-R4 候选 `70aff75ba9e3b9db8bec4b63e8944c9ca7a4f8fe` 仍为祖先。main `e91c378c6051a9a2974a8b537e51598c281bdb0d` 未变。
+- **主控复核报告**：`reports/backend/BE-010-R5/F07-R4/PC01_04_MASTER_REVIEW_REPORT.md`。报告逐项记录远端身份、证据、PC-01～PC-04、MR-P1-01、MR-P2-01～05、R4-G01～G10、保留事项及下一步。
+- **交付核验**：27 files、+14,142/-164，变更均在 F07-R4 专项目录；原始证据 SHA256 清单 11/11 MATCH；固定候选祖先关系成立；main 未改。该交付核验不等于语义审核 PASS。
+- **主控发现**：MR-P1-01：IL-01/REW-01 最终报告区间大于 OFFLINE_REPORT ledger 覆盖，根因是后续 SHOW 未更新已锁定的 offline.target；这是离线结算语义 P1。MR-P2-01：stateKey 未纳入路径覆盖自动机状态。MR-P2-02：DP-09/10 节点预算键差异为手工记录而非实际 Node key 可执行断言。MR-P2-03：§5.4 跨业务日/GOLD 未建模却将 G07 自评 PASS。MR-P2-04：STATE_TRANSITION_SPEC 未同步 REW-01，OPEN_DECISIONS 未同步 OBS-03/OBS-REW-01。MR-P2-05：缺少 completedAt 首次置位但无前态 pendingReceipt 的专门负控制。
+- **PC 裁决**：PC-01 CLOSED；PC-02 真实交错覆盖子项 CLOSED（但路径语义另有 MR-P1-01）；PC-03 PARTIAL/REWORK_REQUIRED；PC-04 PARTIAL。不得把报告的 9/9 mutation、18/18 probes、14/14 positives 或模型命令 exit 0 扩大解释为上述语义问题已关闭。
+- **Gate 裁决**：G01 PASS；G02 REWORK_REQUIRED；G03 PASS（未发现冻结契约改动，OBS 保留）；G04 REWORK_REQUIRED；G05 REWORK_REQUIRED；G06 PARTIAL；G07 BLOCKED；G08 PASS（生产测试仍 NOT_RUN）；G09 REWORK_REQUIRED；G10 PASS。
+- **当前正式任务状态**：`BE-010_F07_R4_REWORK_REQUIRED`。不报告 `DESIGN_READY_FOR_REVIEW`，不报告独立审核 PASS 或 FINAL_PASS。F07-R3 原裁决及其 6 P1/6 P2/2 OBS、历史证据限制保持。
+- **保留项**：OBS-01/02/03/REW-01；`MODEL_PARTIAL`（GOLD 跨业务日）；R5-B、direct/provider 真实入口、微信 SDK、真机、24h 性能、平台数据清除均 `NOT_RUN`。独立审核者仍 `UNASSIGNED`。
+- **授权边界**：建议 DeepSeek 在原 PC-01～PC-04 定点整改授权及白名单内修复模型、验证器、报告/矩阵/状态规范/未决清单与新证据；不得修改生产代码、冻结契约、原测试断言、前端或历史证据。R5-B、设计冻结、代码冻结、main 合并、tag、BE-011、FE-004 仍未授权。
+- **下一门禁**：本事件使 `dev/be-010` HEAD 前进。下一次 DeepSeek 接手前，负责人须按 PM-002 §5 针对本事件提交后的实际最新 SHA 确认无未同步撤销、缩权、角色/授权变更及影响任务的关键决定（无则 NONE）；执行者重新核验本地工作区和远端基线后方可继续。未完成该确认前只读。
+- **停止声明**：本次仅主控复核与归档；未修改模型/测试/生产/契约/冻结规则/历史证据；未启动独立审核、R5-B、冻结、main 合并或 tag。归档失败/读回不一致须标记 `GITHUB_SYNC_PENDING` 并停止。
