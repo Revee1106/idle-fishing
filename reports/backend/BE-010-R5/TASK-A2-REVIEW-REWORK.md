@@ -1021,3 +1021,38 @@ Codex 实际启动前的唯一分支检查方式：
 - 待办：负责人将 `output/` 原始交付目录打包上传当前对话，至少包括完整 `VALIDATION_REPORT.md`、`SHA256SUMS`、FC-T05 原始 trace、探针源码、全部运行日志、物理三槽存档快照与对应证据；上传前不得编辑/重生成原件。收到后 GPT-6.2 执行主控复核。
 
 本事件只记录报告收件和待复核状态；不代表 Codex 验证结果已由 GPT-6.2 独立确认，不构成整改授权、独立审核 PASS、FINAL_PASS、冻结或发行批准。
+
+
+## 2026-12-10 Codex 原始验证证据包收件与 GitHub 同步门禁（BE-010-F07-R4-CODEX-VALIDATION-EVIDENCE-SYNC-01）
+
+### 1. 收件原件与 GPT-6.2 完整性预检
+
+- 收件方式：负责人将 Codex 原始交付 ZIP 上传当前 GPT-6.2 对话，用于转交复核；该聊天附件不是项目正式归档，不替代 GitHub。
+- 上传文件名：`output.zip`；字节数：`2,968,912`；ZIP 文件 SHA-256：`05705a00f815f821c2b6e72b5140e2218f8504df6a15827f7197f3e3581d25a3`。
+- ZIP 内含 `1,500` 个 ZIP 条目（含目录项），`1,243` 个文件；展开数据共 `30,231,862` 字节。原 `SHA256SUMS` 含 `1,242` 条唯一文件记录，覆盖除清单自身外全部文件；GPT-6.2 已对上传 ZIP 中的 1,242 个被清单覆盖文件逐项 SHA-256 复算，结果 `1242/1242 MATCH`，无重复清单路径、无格式异常、无 ZIP 路径穿越项。清单本身不自含摘要，ZIP 外层 SHA-256 已单独记录。
+- 预检未发现常见私钥标记或 GitHub PAT / 明文 token 形式；这不等于对所有可能敏感信息作完整审查。
+- 此预检只证明当前上传 ZIP 与其内部清单一致，不证明 Codex 所有测试断言充分、物理轨迹正确或执行结果已由主控认可。GPT-6.2 尚未完成实质主控审核。
+- 报告身份：`output/VALIDATION_REPORT.md`；关键反例：`output/economic-impact/traces/uncertain-final-active-fishing.json`；全部 1,242 项原始文件保持原字节，不在聊天/预检中修改。
+
+### 2. 正式 GitHub 归档路径与同步状态
+
+- 规范分支：`dev/be-010`。
+- 当前已核实分支基线（本事件追加前）：`08a8fab425375672884298bb0d3415451cdd464b`。
+- 静态任务书 `TASK-F07-R4.md` §6.5 明确要求原始命令、退出码、环境、基线/候选轨迹、枚举/统计、负控制、复跑原日志、Git 差异和 SHA256SUMS 放在 `reports/backend/BE-010-R5/F07-R4/evidence/`；本专项唯一归档子目录确定为：
+  `reports/backend/BE-010-R5/F07-R4/evidence/frozen-compat-codex-validation/`。
+- 在本次基线树中已确认该目标子目录尚不存在，不覆盖任何已有证据或材料。
+- 上传 ZIP 的完整性预检已完成；但 GPT-6.2 当前执行环境无法从会话附件直接向 GitHub 传输 1,242 个原始文件（本地容器无法连接 github.com，GitHub 连接器没有本地附件二进制上传/目录同步能力）。因此没有谎报文件已上传。
+- 当前状态：`GITHUB_SYNC_PENDING`。聊天附件只作为临时传输副本；在完整 1,242 项原始文件及 `SHA256SUMS` 实际提交到上述 GitHub 路径、推送并从远端读回核验之前，主控不得开始依赖完整原始证据的正式实质审核/最终裁决。
+- 需要在家庭电脑由 Codex 对原始目录 `E:\idle-fishing-f07-validation-1796915908264\output\` 执行一次纯归档事务。Codex 只可在全新、唯一临时克隆中操作；禁止使用/清理/覆盖 `E:\idle-fishing`、`E:\idle-fishing-backend`、`E:\idle-fishing-frontend`、`E:\idle-fishing-review` 或任何既有 61 个工作区；不得改原始输出目录、生产源码、原测试、设计候选、冻结协议、公共契约或任何既有证据。
+- Codex 应先核实 `dev/be-010` 当前 HEAD 精确等于本事件提交完成后 GPT-6.2 另行提供的固定 SHA；若分支漂移、原始目录缺失、源文件数/字节/哈希与本 ZIP 已核实基线不符、目标路径冲突或有任何既有工作区风险，立即停止并报告，不得自动跟随 HEAD、rebase、覆盖或 force push。
+- 归档只复制 ZIP 的 `output/` 内容到目标目录，保留相对路径与每个文件原始字节（含原 `SHA256SUMS`）；不把 ZIP 容器本身放入证据目录。执行前后各复算 1,242 条 SHA-256，核实额外的 `SHA256SUMS` 清单本身存在；提交仅新增目标子目录内文件，零修改/删除既有路径；单父正常提交、fast-forward 推送，完成后提供 commit SHA、远端 HEAD、tree/file 清单、逐项摘要结果和 clean 临时工作区证明。
+- Codex 不得修改本动态任务书；最终归档结果由 GPT-6.2 在远端独立读回后追加本文件，记录归档提交 SHA 与逐文件核验结果。
+
+### 3. 状态与门禁
+
+- Codex 执行者报告状态：`CODEX_VALIDATION_REWORK_REQUIRED`。
+- F07-R4 既有正式主控状态：`BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED`，不变。
+- 本地 ZIP 预检：`1242/1242 SHA256 MATCH`；实质审核：`NOT_STARTED / BLOCKED_ON_GITHUB_SYNC`。
+- 原 FC-T05 重大失败、其余八项执行者报告 PASS、BE-009 246/246、BE-010 R4 140/140 等均仍为 `EXECUTOR_REPORTED`，不得因文件完整性通过而升级为主控核验结论。
+- 继续保留 MR2-P1-01～03、MR2-P2-01、全部历史观察/证据限制、OBS-01/02/03/OBS-REW-01、MODEL_PARTIAL、NOT_RUN 及历史归档时序偏差。
+- 本事件仅登记证据包收件、完整性预检和 GitHub 同步阻塞；不授权新整改、独立审核、R5-B、FE-004、生产源码/原测试/冻结协议/公共契约修改、设计/代码冻结、main 合并或 tag。
