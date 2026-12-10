@@ -1056,3 +1056,94 @@ Codex 实际启动前的唯一分支检查方式：
 - 原 FC-T05 重大失败、其余八项执行者报告 PASS、BE-009 246/246、BE-010 R4 140/140 等均仍为 `EXECUTOR_REPORTED`，不得因文件完整性通过而升级为主控核验结论。
 - 继续保留 MR2-P1-01～03、MR2-P2-01、全部历史观察/证据限制、OBS-01/02/03/OBS-REW-01、MODEL_PARTIAL、NOT_RUN 及历史归档时序偏差。
 - 本事件仅登记证据包收件、完整性预检和 GitHub 同步阻塞；不授权新整改、独立审核、R5-B、FE-004、生产源码/原测试/冻结协议/公共契约修改、设计/代码冻结、main 合并或 tag。
+
+
+## 2026-12-11 GPT-6.2 主控复核 Codex 冻结协议真实行为验证与最终裁决（BE-010-F07-R4-CODEX-VALIDATION-MASTER-REVIEW-01）
+
+### 1. 接手、角色与固定身份
+
+- 任务：BE-010-R5-A2-F07-R4；子任务：BE-010-F07-R4-FROZEN-COMPAT-CODEX-VALIDATION-01。
+- 记录日期：2026-12-11（Asia/Taipei；精确时分 UNKNOWN）。
+- 主控及本次复核者：GPT-6.2；档位、实例及额度 UNKNOWN。主控角色未变。
+- 工程验证执行者：Codex Desktop 0.174.0-alpha.17；模型自述 GPT-6；精确子型号、后端路由、推理档位和额度 UNKNOWN。角色仅为本次只读真实行为验证，不是独立审核者。
+- DeepSeek 4.1 Flash 1017 保持历史设计执行者身份，本次未被重新分配整改任务。
+- 独立审核者仍 UNASSIGNED。Codex 工程验证不构成独立审核，不改变实现/审核关系。
+- 固定设计候选 0ddc4faef9d007a72a7d943acf788b874ed232f4；BE-010 R4 源码 5d380120cdb4b39801c2265f0858feb801f1a508；BE-009 冻结代码 03c64fc6e1057c9cee8c813450d1b43b447384f4。
+
+### 2. Codex 证据归档回执
+
+- Codex 原始验证证据目录：reports/backend/BE-010-R5/F07-R4/evidence/frozen-compat-codex-validation/。
+- Codex 证据归档提交：6aac6a7ec5d6dbf546448965f362a5804d5a81f7；唯一父提交 31e8e83e16302aa355cb3ee5822e8de5cbf55755；归档后 dev/be-010 已实际读回一致。
+- GPT-6.2 独立读取完整 Git Tree，parent/head 两个递归树均未截断：新增 1,243 文件、既有文件修改 0、删除 0。
+- 远端 SHA256SUMS 有 1,242 条唯一路径，无重复项。Codex 报告称本地与远端 1,242/1,242 SHA-256 匹配及 1,243/1,243 文件读回匹配。GPT-6.2 已读取远端报告、清单、关键轨迹、物理槽、原始日志和 source-integrity.tsv；没有在本环境重新下载并逐一重算全部 1,242 个远端文件的 SHA-256，不将 Codex 的全量复算冒充主控复算。
+- 主控复核报告新增路径：reports/backend/BE-010-R5/F07-R4/FROZEN_COMPAT_CODEX_MASTER_REVIEW.md。
+- 主控复核报告提交：990afa7892909308cc326fd1045596284d451a58，父提交 6aac6a7ec5d6dbf546448965f362a5804d5a81f7；报告 Blob SHA 397b5daa6010be500934ca435606d4b5b42b9a65。报告已从远端读回。
+- 本节所在动态任务书提交为本报告提交后的独立后续提交；其 SHA 以本次提交完成后的远端读回为准，不在本节自引用。
+
+### 3. 原始回归及专项矩阵
+
+- BE-009 原始测试日志：246/246 PASS，0 FAIL，exit 0，包含未修改 LIFE-T01/T03。
+- BE-010 R4 原始测试日志：140/140 PASS，0 FAIL，exit 0。
+- source-integrity.tsv 记录两套固定 checkout 的 package.json / package-lock.json 哈希 MATCH，git diff --exit-code HEAD 均 exit 0 / CLEAN。
+- Codex 报告 FC-T01～FC-T04、FC-T06～FC-T09 为 PASS，FC-T05 为 FAIL。GPT-6.2 重点读取 FC-T05 物理证据及其源码路径；未独立重跑全部九组探针或完整候选模型，不将其余执行者 PASS 升级为全量独立审核结论。
+- probe-run-03.log 首轮 14/16，两个 FC-T03 子项因 fixture 不满足生产配置约束而失败；原日志保留。probe-fc03.log 使用合法 fixture 定点复跑 2/2 PASS。probe-economic.log 1/1 PASS 表示探针成功重现缺陷，不表示产品行为通过。
+
+### 4. 主控新发现
+
+**MR3-P1-01 / P1 / OPEN：同进程 UNCERTAIN final 采纳后，在 BACKGROUND 状态错误开启新离线会话。**
+
+- 物理证据：final 候选 revision 14 已写入 slot 1，history 仍为 revision 13，transaction marker 指向 targetRevision 14，写入结果为 UNCERTAIN。
+- recoverSave(STANDARD) 同进程恢复后，revision 18 仍为 BACKGROUND，却持久化 offline:54；startedAt=1700000120000、target=1700000240000、allowanceMs=28,800,000、deadline=1700028920000。
+- 新会话真实引擎累计 fishingMs=120,000、goldIn=525、xp=525；个人金币 649→1174，总 XP 564→1089。
+- 原 report:1 保持完整；后续 SHOW 在 revision 19 持久化 report:54。两份报告区间相邻不重叠，ID 唯一。本缺陷不是同一时间段重复结算或 report ID 碰撞，而是在没有真正恢复在线边界时错误创建第二会话和第二份离线额度。
+- 固定 R4 application.ts 中 recoverTask 在 RECOVERED_VALID 后调用 restoreForeground(true)；restoreForeground 在检查后台状态前先执行合成 offline 的分支，随后才在离线推进后发现 foreground=false 并回到 BACKGROUND。
+- 此行为违反负责人接受的方案 A：未有效 RUNNING 前应由 RECOVERY_TAIL 负责 WORLD_ONLY，不得建新 offline、开新额度或产生钓鱼收益。
+
+**MR3-P2-01 / P2 / OPEN：已确认 final 的正常提交路径遗漏 WORLD_ONLY 恢复尾。**
+
+- final-committed 轨迹中，物理 cursor=1700000006000；后续 SHOW wall=1700000009000 后运行态进入 RUNNING，但 history/三个 slot digest 未变化。
+- FC-T05 记录 3,000 ms WORLD_ONLY catch-up 未持久化。
+- 单独 WORLD_ONLY 探针证明无 offline 对象时可由真实引擎及正式三槽仓库提交；但生产生命周期尚未接入该责任。
+- 不得把遗漏尾部改记为 OFFLINE 钓鱼收益，也不得通过新建 offline 补偿。
+
+### 5. 已接受的跨重启限制
+
+负责人已接受现行冻结冷启动合成规则导致的特殊跨重启不可区分风险。Codex 两个进程历史的 generation、history、三个 slot 原始 digest 相同；独立冷启动结果一致。该项记为 ACCEPTED_LIMITATION，不修改 BE-009 存档协议，不增加持久化恢复标记，不声称严格跨重启保证。
+
+此接受仅覆盖上述特殊跨重启限制，绝不豁免 MR3-P1-01 同进程 BACKGROUND 新开额度。
+
+### 6. 原问题与历史记录保留
+
+- MR2-P1-01：候选设计允许修改已确认 target，与冻结不可变约束冲突，OPEN。
+- MR2-P1-02：候选模型 NEWGEN 旧档报告/经济资格隔离问题，OPEN。
+- MR2-P1-03：候选模型 report/session 身份分配及 GOLD 一次性键碰撞问题，OPEN。
+- MR2-P2-01：独立 oracle 对生命周期、结算责任和 ledger 截断覆盖证明不足，OPEN。
+- Codex FC-T06/07 是固定 R4 运行时证据，不是候选模型全量重新验证，不得用来关闭上述 MR2 项。
+- 原 12 REV、14 INV、OBS-01/02/03/OBS-REW-01、MODEL_PARTIAL、所有历史证据限制、历史归档时序偏差及 NOT_RUN 均继续保留。负责人接受的特殊跨重启限制不等于关闭所有 OBS-02 内容。
+
+### 7. R4-G01～G10 主控复核结论
+
+| Gate | 主控结果 |
+| --- | --- |
+| G01 | PASS（本次接手与固定基线；历史归档时序偏差保留，不追溯治愈） |
+| G02 | REWORK_REQUIRED（原 MR2 项及新增 MR3 缺陷未关闭） |
+| G03 | PASS（本次未改 BE-009 冻结协议、公共契约、生产源码或原测试；原始 246/140 回归通过） |
+| G04 | REWORK_REQUIRED（BACKGROUND 恢复新开 offline；COMMITTED 路径遗漏 WORLD_ONLY 尾） |
+| G05 | NOT_REVERIFIED / MODEL_PARTIAL（候选模型全量重验 NOT_RUN） |
+| G06 | REWORK_REQUIRED（负控制摘要不替代完整 INV 重验；新生命周期反例尚未被充分约束） |
+| G07 | REWORK_REQUIRED（FC-T05 真实组合路径失败；原枚举 nodeLimitHit=true 等限制保留） |
+| G08 | PASS（限固定原始回归及历史证据可追溯；平台/SDK/真机/24h 等仍 NOT_RUN） |
+| G09 | PARTIAL / DESIGN_BLOCKED（新反例已归档，后续获授权设计修订须同步权威设计入口、状态机、矩阵及验收映射） |
+| G10 | PASS（证据归档 1,243 新增、0 修改、0 删除，远端读回） |
+
+### 8. 主控裁决及门禁
+
+正式状态维持：**BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED**。
+
+Codex 子任务：CODEX_VALIDATION_REWORK_REQUIRED，已完成交付并由 GPT-6.2 复核。主控未给出设计 READY、独立审核 PASS、负责人 FINAL_PASS 或冻结裁决。
+
+下一步建议是修订 RECOVERY_TAIL 同进程责任设计及模型，并分别修复 MR2 项和 MR3 项；但本次不启动该工作。DeepSeek 新整改、独立审核、R5-B、FE-004、设计/代码冻结、合并 main、创建 tag 均未授权。当前不任命下一执行模型；等待负责人另行授权后再按额度及独立审核关系动态分配。
+
+本次 GPT-6.2 仅完成只读证据复核、主控裁决报告和动态任务书归档。未修改生产源码、BE-009 冻结协议、公共契约、原测试、候选模型或前端；未启动其他模型整改。
+
+本事件归档后，GITHUB_SYNC_PENDING = NONE（仅本次报告/动态任务书归档范围）。main、dev/be-009、dev/fe-003 均未被本次主控归档修改。
