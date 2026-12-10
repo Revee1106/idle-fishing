@@ -1,0 +1,187 @@
+== BE-010-R5-A2-F07-R4 reference model verification ==
+{"config":{"tol":2000,"timeout":60000,"allowance":3600000,"maxOffline":86400000},"node":"v24.20.0","platform":"win32"}
+
+== directed scenarios (REV closure) ==
+PASS CE-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11000,"reports":1,"diag":["HIDE_CLOCK_ERROR"],"request":null,"invariantViolations":0}
+PASS CE-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":5000,"reports":0,"diag":["HIDE_CLOCK_ERROR","AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-02A [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11100,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-02A [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10500,"reports":0,"diag":["AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-02B [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":10900,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-02B [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10500,"reports":0,"diag":["AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-03 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":75000,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS CE-03 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10000,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+PASS CE-04 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1150,"reports":0,"diag":["AD_ABANDONED"],"request":"FAILED","invariantViolations":0}
+PASS CE-04 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":["EVIDENCE_LOST"],"request":"SHOWING"}
+PASS CE-05 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17300,"reports":0,"diag":["EXACT_ALIGN_BIRTH"],"request":"REWARDED","invariantViolations":0}
+PASS CE-05 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17300,"reports":0,"diag":["AD_TIME_UNVERIFIED"],"request":"FAILED"}
+PASS CE-06 [R4] {"ok":true,"phase":"ERROR","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-06 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":1,"diag":[],"request":null}
+PASS CE-07 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11000,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS CE-07 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["HIDE_CLOCK_ERROR"],"request":null}
+PASS CE-08 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":59000,"reports":1,"diag":["AD_EXPIRED"],"request":"FAILED","invariantViolations":0}
+PASS CE-08 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":59000,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS CE-09 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":"CREATED","invariantViolations":0}
+PASS CE-09 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":"CREATED"}
+PASS CE-10 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":9100,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-10 [R3-baseline] {"ok":true,"phase":"BACKGROUND","persistence":"FROZEN","cursor":1100,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN","AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-11 [R4] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":1100,"reports":0,"diag":[],"request":"SHOWING","invariantViolations":0}
+PASS CE-11 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":["MIGRATION_DEFERRED"],"request":"SHOWING"}
+PASS LC-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1500,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS LC-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1500,"reports":1,"diag":[],"request":null}
+PASS LC-04 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":0,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS LC-04 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":0,"diag":[],"request":"REWARDED"}
+PASS LC-07 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":32500,"reports":1,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS LC-07 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":31500,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS LC-10B [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6000,"reports":2,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS LC-10B [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6000,"reports":2,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+
+== negative controls (mutations must be rejected) ==
+DETECTED MUT-01 REV-01: unexpected frozen persistence
+DETECTED MUT-02 REV-03: Expected values to be strictly equal:
+DETECTED MUT-03 REV-02: unexpected frozen persistence
+DETECTED MUT-04 REV-04: Expected values to be strictly equal:
+DETECTED MUT-05 REV-05: Expected values to be strictly equal:
+DETECTED MUT-06 REV-06: Expected values to be strictly equal:
+
+== invariant violation probes (one per INV-T01..T14) ==
+DETECTED INV-T01
+DETECTED INV-T02
+DETECTED INV-T03
+DETECTED INV-T04
+DETECTED INV-T05
+DETECTED INV-T06
+DETECTED INV-T07
+DETECTED INV-T08
+DETECTED INV-T09
+DETECTED INV-T10
+DETECTED INV-T11
+DETECTED INV-T12
+DETECTED INV-T13
+DETECTED INV-T14
+
+== invariant positive triggers ==
+PASS INV-T01
+PASS INV-T02
+PASS INV-T03
+PASS INV-T04
+PASS INV-T05
+PASS INV-T06
+PASS INV-T07
+PASS INV-T08
+PASS INV-T09
+PASS INV-T10
+PASS INV-T11
+PASS INV-T12
+PASS INV-T13
+PASS INV-T14
+
+== bounded enumeration (formal port) ==
+{
+ "seeds": 4,
+ "generated": 218784,
+ "executed": 150002,
+ "dedup": 44366,
+ "pruned": 0,
+ "rejected": 24416,
+ "invariantFailures": 0,
+ "uniqueStates": 150006,
+ "maxExternalDepth": 6,
+ "maxSteps": 6,
+ "elapsedMs": 17991,
+ "coverage": {
+  "PF": 16448,
+  "BA": 66342,
+  "MIGRATED": 31851,
+  "COLD_START": 63087,
+  "UNPROVEN": 67212,
+  "EXACT_ALIGN_BIRTH": 4441,
+  "MIGRATION_FAILED": 4262,
+  "OWNED": 50372,
+  "OFFLINE_OPEN": 62997,
+  "HIDE_SAMPLE_UNPROVEN": 7589,
+  "AD_EXPIRED": 1949,
+  "AD_ABANDONED": 3764,
+  "ZERO_SKIP": 8806,
+  "MIGRATION_DEFERRED": 4497,
+  "AHEAD_UNEXPLAINED": 168,
+  "REWARDED": 240,
+  "REPORT": 1
+ },
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "HIDE(130000)",
+  "HIDE(130000)",
+  "HIDE(130000)",
+  "HIDE(130000)"
+ ],
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== bounded enumeration (custom port) ==
+{
+ "seeds": 2,
+ "generated": 85126,
+ "executed": 60005,
+ "dedup": 16423,
+ "pruned": 0,
+ "rejected": 8698,
+ "invariantFailures": 0,
+ "uniqueStates": 60007,
+ "maxExternalDepth": 6,
+ "maxSteps": 6,
+ "elapsedMs": 3959,
+ "coverage": {
+  "UNPROVEN": 39553,
+  "EXACT_ALIGN_BIRTH": 20942,
+  "PF": 6055,
+  "MIGRATED": 12356,
+  "COLD_START": 27845,
+  "BA": 14397,
+  "MIGRATION_FAILED": 2701,
+  "HIDE_SAMPLE_UNPROVEN": 12129,
+  "OWNED": 18137,
+  "OFFLINE_OPEN": 18137,
+  "AD_EXPIRED": 1466,
+  "AD_ABANDONED": 1808,
+  "MIGRATION_DEFERRED": 1699,
+  "ZERO_SKIP": 1134,
+  "REWARDED": 102,
+  "AD_TIME_UNVERIFIED": 19
+ },
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "HIDE(130000)",
+  "HIDE(130000)",
+  "HIDE(130000)",
+  "HIDE(130000)"
+ ],
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== summary ==
+{
+ "scenarios": 16,
+ "mutations": "6/6",
+ "probes": "14/14",
+ "positives": "14/14",
+ "enumFormal": {
+  "executed": 150002,
+  "unique": 150006,
+  "invFailures": 0,
+  "depth": 6,
+  "deepSample": true,
+  "nodeLimitHit": true
+ },
+ "enumCustom": {
+  "executed": 60005,
+  "unique": 60007,
+  "invFailures": 0,
+  "depth": 6,
+  "nodeLimitHit": true
+ },
+ "failures": 0
+}

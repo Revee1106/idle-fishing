@@ -1,0 +1,13 @@
+✔ directed defect-closure scenarios: R3 baseline and R4 candidate expectations (33.5543ms)
+✔ negative controls: every injected mutation is rejected by the scenario oracle (5.111ms)
+✔ invariant probes: one violation probe per INV-T01..T14 is detected (2.6297ms)
+✔ invariant positive triggers: every INV has a passing legal scenario (8.346ms)
+✔ bounded enumeration: depth >= 6 external events, no invariant violations (16834.5665ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17300.0441

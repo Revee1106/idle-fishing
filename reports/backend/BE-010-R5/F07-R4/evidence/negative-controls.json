@@ -1,0 +1,156 @@
+{
+ "mutations": [
+  {
+   "id": "MUT-01",
+   "rev": "REV-01",
+   "detected": true,
+   "detail": "unexpected frozen persistence"
+  },
+  {
+   "id": "MUT-02",
+   "rev": "REV-03",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-03",
+   "rev": "REV-02",
+   "detected": true,
+   "detail": "unexpected frozen persistence"
+  },
+  {
+   "id": "MUT-04",
+   "rev": "REV-04",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-05",
+   "rev": "REV-05",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-06",
+   "rev": "REV-06",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  }
+ ],
+ "probes": [
+  {
+   "inv": "INV-T01",
+   "detected": true
+  },
+  {
+   "inv": "INV-T02",
+   "detected": true
+  },
+  {
+   "inv": "INV-T03",
+   "detected": true
+  },
+  {
+   "inv": "INV-T04",
+   "detected": true
+  },
+  {
+   "inv": "INV-T05",
+   "detected": true
+  },
+  {
+   "inv": "INV-T06",
+   "detected": true
+  },
+  {
+   "inv": "INV-T07",
+   "detected": true
+  },
+  {
+   "inv": "INV-T08",
+   "detected": true
+  },
+  {
+   "inv": "INV-T09",
+   "detected": true
+  },
+  {
+   "inv": "INV-T10",
+   "detected": true
+  },
+  {
+   "inv": "INV-T11",
+   "detected": true
+  },
+  {
+   "inv": "INV-T12",
+   "detected": true
+  },
+  {
+   "inv": "INV-T13",
+   "detected": true
+  },
+  {
+   "inv": "INV-T14",
+   "detected": true
+  }
+ ],
+ "positives": [
+  {
+   "inv": "INV-T01",
+   "ok": true
+  },
+  {
+   "inv": "INV-T02",
+   "ok": true
+  },
+  {
+   "inv": "INV-T03",
+   "ok": true
+  },
+  {
+   "inv": "INV-T04",
+   "ok": true
+  },
+  {
+   "inv": "INV-T05",
+   "ok": true
+  },
+  {
+   "inv": "INV-T06",
+   "ok": true
+  },
+  {
+   "inv": "INV-T07",
+   "ok": true
+  },
+  {
+   "inv": "INV-T08",
+   "ok": true
+  },
+  {
+   "inv": "INV-T09",
+   "ok": true
+  },
+  {
+   "inv": "INV-T10",
+   "ok": true
+  },
+  {
+   "inv": "INV-T11",
+   "ok": true
+  },
+  {
+   "inv": "INV-T12",
+   "ok": true
+  },
+  {
+   "inv": "INV-T13",
+   "ok": true
+  },
+  {
+   "inv": "INV-T14",
+   "ok": true
+  }
+ ]
+}

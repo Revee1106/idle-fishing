@@ -1,0 +1,168 @@
+// BE-010-R5-A2-F07-R4 executable design model: coordinate, state and event domains.
+// Pure erasable TypeScript (runs on Node >=22 type stripping); no production imports.
+
+export const SAFE = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
+
+export type TargetKind = 'SPEED' | 'GOLD' | 'BAIT' | 'RESET';
+export type AdStatus = 'CREATED' | 'SHOWING' | 'COMPLETED' | 'REWARDED' | 'FAILED' | 'CANCELLED';
+export type PortKind = 'formal' | 'custom';
+
+export interface Basis { L: number; m: number; w: number }
+export interface Anchor { gen: number; L: number; m: number; w: number; endM?: number }
+export interface Away { startedAt: number; startWall: number; startMono: number; claimVersion: number }
+export interface Notification { version: number; kind: 'HIDE' | 'SHOW'; mono: number; wall: number; logical?: number }
+export interface Claim { version: number; a?: number; wall: number; mono: number; consumed: boolean; outcome?: string }
+export interface OfflineSession { id: string; startedAt: number; allowance: number; deadline: number; settledUntil: number; target?: number }
+export interface ReportRec { id: string; startedAt: number; endedAt: number; deadline: number }
+export interface AdRequestState {
+  id: string; seq: number; status: AdStatus;
+  createdAt: number; expiresAt: number;
+  born: 'PROVEN' | 'CURSOR';
+  anchor?: Basis;
+  createdMono: number;
+  targetKind: TargetKind;
+  completedAt?: number; failureCode?: string;
+  quotaDay: number;
+  mappingSource?: 'FRONT_LINEAR' | 'AWAY_WALL' | 'GEN_LINEAR' | 'NONE';
+  /** Set once a monotonic reset makes the request's creation generation incomparable. */
+  broken?: boolean;
+}
+export type Mapping =
+  | { ok: true; logical: number; source: 'FRONT_LINEAR' | 'AWAY_WALL' | 'GEN_LINEAR' }
+  | { ok: false; reason: 'AD_TIME_UNVERIFIED' };
+export interface ReceiptState {
+  requestId: string; result: 'COMPLETED' | 'FAILED' | 'CANCELLED';
+  mono?: number; wall?: number; mapping: Mapping; highWater: number;
+}
+export interface LedgerEntry { from: number; to: number; mode: 'ONLINE' | 'OFFLINE_REPORT' | 'WORLD_ONLY' | 'AD_MAPPING' | 'ADOPT' | 'CREATE' }
+export interface BasisEntry { gen: number; source: string; oldL?: number; newL: number; atMono: number; C: number }
+export interface TimeState {
+  mode: 'PF' | 'BA' | 'UN';
+  active?: Basis; suspended?: Basis; away?: Away;
+  anchors: Anchor[]; gen: number;
+  fallback?: { C: number; m: number };
+}
+export type Phase = 'RUNNING' | 'BACKGROUND' | 'OFFLINE_SETTLING' | 'MIGRATING' | 'FROZEN' | 'ERROR' | 'INITIALIZING';
+export type RestoreStep = 'NONE' | 'START' | 'SYNTH' | 'LOCK' | 'ADV_OFFLINE' | 'ADV_WORLD' | 'FINAL' | 'RESUME' | 'CONCLUDE' | 'MIGRATE';
+
+export interface ModelState {
+  phase: Phase;
+  visible: boolean;
+  version: number;
+  notifications: Notification[];
+  lastCompletedShowVersion: number;
+  claims: Claim[];
+  hideQueue: number;
+  showTasks: number[];
+  restore?: { step: RestoreStep; synth: boolean; snapWall: number; snapMono: number; basis: Basis | null; showVersion: number };
+  cursor: number;
+  highWater: number;
+  offline?: OfflineSession;
+  reports: ReportRec[];
+  time: TimeState;
+  request?: AdRequestState;
+  session?: { requestId: string; settled: boolean; startedMono: number; startedWall: number };
+  receipt?: ReceiptState;
+  pendingReceipt?: ReceiptState;
+  watchdog?: { requestId: string; dueMono: number };
+  nextSeq: number;
+  lastTerminalSeq: number;
+  persistence: 'READY' | 'FROZEN';
+  storageReason?: string;
+  clockFrozen: boolean;
+  diag: string[];
+  advanceLedger: LedgerEntry[];
+  basisLedger: BasisEntry[];
+  rewards: { gold: number; quota: number; completed: number; rewarded: number };
+  configVersion: number;
+  migrateRequested?: boolean;
+  epoch: number;
+  deleted: boolean;
+}
+
+export type Event =
+  | { k: 'TICK'; m: number; w: number }
+  | { k: 'CMD'; m: number; w: number }
+  | { k: 'BEGIN_AD'; m: number; w: number; target: TargetKind }
+  | { k: 'HIDE'; m: number; w: number }
+  | { k: 'SHOW'; m: number; w: number }
+  | { k: 'LAUNCH'; m: number; w: number }
+  | { k: 'RECEIPT'; result: 'COMPLETED' | 'FAILED' | 'CANCELLED'; m?: number; w?: number }
+  | { k: 'DEQUEUE_HIDE'; m: number; w: number }
+  | { k: 'DEQUEUE_SHOW'; m: number; w: number }
+  | { k: 'RESTORE_STEP'; m: number; w: number }
+  | { k: 'WATCHDOG'; m: number; w: number }
+  | { k: 'RECOVER'; recovered: 'VALID' | 'NONE'; m: number; w: number }
+  | { k: 'CRASH'; m: number; w: number }
+  | { k: 'MIGRATE'; m: number; w: number }
+  | { k: 'DELETE'; m: number; w: number }
+  | { k: 'NEWGEN'; m: number; w: number };
+
+export interface Config {
+  tol: number;      // clockToleranceMs (fixture: 2000)
+  timeout: number;  // ads.requestTimeoutMs (fixture: 60000)
+  allowance: number;
+  maxOffline: number;
+}
+
+export const DEFAULT_CONFIG: Config = { tol: 2000, timeout: 60_000, allowance: 3_600_000, maxOffline: 86_400_000 };
+
+export interface StepResult {
+  s: ModelState;
+  rejected?: string;
+  notes?: string[];
+}
+
+let counter = 0;
+export function nextId(prefix: string): string {
+  counter += 1;
+  return `${prefix}:${counter}`;
+}
+export function resetIds(): void { counter = 0; }
+
+export function clone<T>(v: T): T {
+  return JSON.parse(JSON.stringify(v)) as T;
+}
+
+export function deepFreeze<T>(v: T): T {
+  if (v && typeof v === 'object') {
+    for (const key of Object.keys(v as Record<string, unknown>)) deepFreeze((v as Record<string, unknown>)[key]);
+    Object.freeze(v);
+  }
+  return v;
+}
+
+export function initialState(seed: Partial<ModelState> & { cursor: number; highWater: number; mono: number; wall: number }): ModelState {
+  const base: ModelState = {
+    phase: 'RUNNING',
+    visible: true,
+    version: 0,
+    notifications: [],
+    lastCompletedShowVersion: 0,
+    claims: [],
+    hideQueue: 0,
+    showTasks: [],
+    cursor: seed.cursor,
+    highWater: seed.highWater,
+    reports: [],
+    time: {
+      mode: 'PF',
+      active: { L: seed.cursor, m: seed.mono, w: seed.wall },
+      anchors: [{ gen: 1, L: seed.cursor, m: seed.mono, w: seed.wall }],
+      gen: 1,
+    },
+    nextSeq: 1,
+    lastTerminalSeq: 0,
+    persistence: 'READY',
+    clockFrozen: false,
+    diag: [],
+    advanceLedger: [],
+    basisLedger: [],
+    rewards: { gold: 0, quota: 0, completed: 0, rewarded: 0 },
+    configVersion: 1,
+    epoch: 1,
+    deleted: false,
+  };
+  return { ...base, ...seed };
+}
