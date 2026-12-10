@@ -1,0 +1,48 @@
+BE-010-R5-A2-F07-R4 · PC-01..04 rework — raw run commands and actual results
+================================================================================
+Working directory: reports/backend/BE-010-R5/F07-R4/model
+Shell: Git Bash (win32 x64); node --version = v24.20.0; git 2.50.1.windows.1
+Evidence directory: reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/
+================================================================================
+
+[1] Full verification (raw stdout -> model-verification.log)
+    command:  node src/run-all.ts > ../evidence/rework-pc01-04/model-verification.log 2>&1
+    startUtc=2026-12-10T07:01:27Z  endUtc=2026-12-10T07:05:02Z  exit=0
+    summary:  scenarios 23/23 PASS (R4) + 23/23 (R3 informational/closures);
+              mutations 9/9 DETECTED; probes 18/18 DETECTED; positives 14/14 PASS;
+              boundary 18/18 PASS; dedup pairs 12/12 PASS;
+              formal BFS: executed=400,001 depth=7 invFailures=0 samples=3 nodeLimitHit=true;
+              custom BFS: executed=150,005 depth=6 invFailures=0 samples=3 nodeLimitHit=true;
+              lifecycle DFS: executed=150,004 maxSteps=24 invFailures=0 samples=3 nodeLimitHit=true;
+              formal v1 key comparison: executed=400,005 dedup=133,737;
+              failures=0
+
+[2] Test suite (raw stdout -> model-tests.log)
+    command:  node --test test/model.test.ts > ../evidence/rework-pc01-04/model-tests.log 2>&1
+    startUtc~=2026-12-10T07:05:02Z  endUtc=2026-12-10T07:06:26Z  exit=0
+    summary:  tests 8 / pass 8 / fail 0 (duration ~83.7s)
+
+[3] Structured evidence generation — first attempt (FAILED, kept only in this record)
+    command:  node src/gen-evidence.ts > ../evidence/rework-pc01-04/evidence-generation.log 2>&1
+    endUtc=2026-12-10T07:09:42Z  exit=1
+    error:    ReferenceError: formalV1 is not defined (generator variable-name bug at
+              gen-evidence.ts:59; no evidence JSON was produced/overwritten by this attempt).
+    handling: fixed the variable name; the raw error log was NOT preserved as a file
+              (the failed attempt's log bytes were overwritten by run [4]); this record
+              is the honest source for the failed attempt.
+
+[4] Structured evidence generation — final (raw stdout -> evidence-generation.log)
+    command:  node src/gen-evidence.ts > ../evidence/rework-pc01-04/evidence-generation.log 2>&1
+    startUtc=2026-12-10T07:11:24Z  endUtc=2026-12-10T07:15:54Z  exit=0
+    summary:  scenario-traces.json / enumeration.json / negative-controls.json /
+              boundary-matrix.json / dedup-proof.json / environment.json written.
+
+[5] Evidence identity and checksums
+    source-identity.txt : git HEAD + per-file git blob ids (generated 07:17:25Z)
+    SHA256SUMS.txt      : sha256 of every evidence file in this directory (excluding itself)
+
+Determinism note: runs [1] and [4] execute the same deterministic model; the enumeration
+statistics are reproducible byte-for-byte for the same budgets on the same shell node.
+Boundary note: all enumerations hit the node budget (nodeLimitHit=true); they are
+existential/bounded evidence, NOT completeness proofs. Model PASS is not a production
+runtime PASS; R5-B runtime verification remains NOT_RUN.

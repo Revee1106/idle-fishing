@@ -1,0 +1,857 @@
+== BE-010-R5-A2-F07-R4 reference model verification (PC-01..04 rework) ==
+{"config":{"tol":2000,"timeout":60000,"allowance":3600000,"maxOffline":86400000},"node":"v24.20.0","platform":"win32","arch":"x64","execPath":"C:\\Program Files\\nodejs\\node.exe"}
+
+== directed scenarios (REV closure + PC-02/REW contracts) ==
+PASS CE-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11000,"reports":1,"diag":["HIDE_CLOCK_ERROR"],"request":null,"invariantViolations":0}
+PASS CE-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":5000,"reports":0,"diag":["HIDE_CLOCK_ERROR","AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-02A [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11100,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-02A [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10500,"reports":0,"diag":["AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-02B [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":10900,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-02B [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10500,"reports":0,"diag":["AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-03 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":75000,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS CE-03 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10000,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+PASS CE-04 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1150,"reports":0,"diag":["AD_ABANDONED"],"request":"FAILED","invariantViolations":0}
+PASS CE-04 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":["EVIDENCE_LOST"],"request":"SHOWING"}
+PASS CE-05 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17300,"reports":0,"diag":["EXACT_ALIGN_BIRTH"],"request":"REWARDED","invariantViolations":0}
+PASS CE-05 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17300,"reports":0,"diag":["AD_TIME_UNVERIFIED"],"request":"FAILED"}
+PASS CE-06 [R4] {"ok":true,"phase":"ERROR","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-06 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":1,"diag":[],"request":null}
+PASS CE-07 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11000,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS CE-07 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["HIDE_CLOCK_ERROR"],"request":null}
+PASS CE-08 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":59000,"reports":1,"diag":["AD_EXPIRED"],"request":"FAILED","invariantViolations":0}
+PASS CE-08 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":59000,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS CE-09 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":"CREATED","invariantViolations":0}
+PASS CE-09 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":"CREATED"}
+PASS CE-10 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":9100,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-10 [R3-baseline] {"ok":true,"phase":"BACKGROUND","persistence":"FROZEN","cursor":1100,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN","AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-11 [R4] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":1100,"reports":0,"diag":[],"request":"SHOWING","invariantViolations":0}
+PASS CE-11 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":["MIGRATION_DEFERRED"],"request":"SHOWING"}
+PASS LC-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1500,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS LC-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1500,"reports":1,"diag":[],"request":null}
+PASS LC-04 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":0,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS LC-04 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":0,"diag":[],"request":"REWARDED"}
+PASS LC-07 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":32500,"reports":1,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS LC-07 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":31500,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS LC-10B [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6000,"reports":2,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS LC-10B [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6000,"reports":2,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+PASS IL-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6510,"reports":1,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS IL-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6510,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS IL-02 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":15600,"reports":0,"diag":["EXACT_ALIGN_BIRTH"],"request":"REWARDED","invariantViolations":0}
+PASS IL-02 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10000,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":"SHOWING"}
+PASS COLD-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1350,"reports":1,"diag":["COLD_START","AD_TIME_UNVERIFIED"],"request":"FAILED","invariantViolations":0}
+PASS COLD-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1350,"reports":1,"diag":["COLD_START"],"request":"REWARDED"}
+PASS MRG-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["MIGRATED"],"request":null,"invariantViolations":0}
+PASS MRG-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["MIGRATED"],"request":null}
+PASS GEN-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":60000,"reports":0,"diag":["EXACT_ALIGN_BIRTH"],"request":null,"invariantViolations":0}
+PASS GEN-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":60000,"reports":0,"diag":["AD_TIME_UNVERIFIED"],"request":null}
+PASS DEL-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null,"invariantViolations":0}
+PASS DEL-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null}
+PASS REW-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6400,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS REW-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":2900,"reports":1,"diag":[],"request":null}
+
+== negative controls (mutations must be rejected) ==
+DETECTED MUT-01 REV-01: unexpected frozen persistence
+DETECTED MUT-02 REV-03: Expected values to be strictly equal:
+DETECTED MUT-03 REV-02: unexpected frozen persistence
+DETECTED MUT-04 REV-04: Expected values to be strictly equal:
+DETECTED MUT-05 REV-05: Expected values to be strictly equal:
+DETECTED MUT-06 REV-06: Expected values to be strictly equal:
+DETECTED MUT-07 PC-04/T14: Expected values to be strictly equal:
+DETECTED MUT-08 PC-04/T08: Expected values to be strictly equal:
+DETECTED MUT-09 REW-01/T06: Expected values to be strictly deep-equal:
+
+== invariant violation probes (INV-T01..T14, incl. PC-04 strengthened transitions) ==
+DETECTED INV-T01 (legacy:no) INV-T01:completedAt outside window | INV-T01:completedAt beyond business cursor
+DETECTED INV-T02 (legacy:no) INV-T02:cursor regressed 2000->1000
+DETECTED INV-T03 (legacy:no) INV-T03:active PF line has no matching anchor generation
+DETECTED INV-T03 (legacy:no) INV-T03:active PF line has no matching anchor generation
+DETECTED INV-T04 (legacy:no) INV-T04:AHEAD_UNEXPLAINED without frozen persistence
+DETECTED INV-T05 (legacy:no) INV-T05:duplicate claim version 1
+DETECTED INV-T06 (legacy:no) INV-T06:hidden with no offline / pending claim / queued hide
+DETECTED INV-T07 (legacy:no) INV-T07:SHOWING without session/receipt evidence
+DETECTED INV-T08 (legacy:yes) INV-T08:pending mapping differs from registered mapping
+DETECTED INV-T08 (legacy:no) INV-T08:registered mapping {"ok":true,"logical":7500,"source":"FRONT_LINEAR"} != independently recomputed {"ok":true,"logical":6500,"source":"FRONT_LINEAR"}
+DETECTED INV-T09 (legacy:no) INV-T09:expiresAt-createdAt=99000 != timeout | INV-T07:SHOWING without session/receipt evidence
+DETECTED INV-T10 (legacy:no) INV-T10:offline.startedAt>settledUntil 2000>1500 | INV-T10:offline.settledUntil>cursor 1500>1000
+DETECTED INV-T11 (legacy:no) INV-T09:expiresAt-createdAt=60001 != timeout | INV-T11:createdAt != anchor.L | INV-T07:SHOWING without session/receipt evidence
+DETECTED INV-T12 (legacy:no) INV-T12:claim 1 consumed with outcome FORGOTTEN
+DETECTED INV-T13 (legacy:no) INV-T13:REWARDED without COMPLETED
+DETECTED INV-T13 (legacy:no) INV-T13:terminal request rewarded twice
+DETECTED INV-T14 (legacy:yes) INV-T14:migrated while frozen by MIGRATION_FAILED
+DETECTED INV-T14 (legacy:no) INV-T14:MIGRATED with open responsibility: activeAd
+DETECTED INV-T14 (legacy:no) INV-T14:MIGRATED with open responsibility: hidden,hideQueue,pendingClaim
+
+== invariant positive triggers ==
+PASS INV-T01
+PASS INV-T02
+PASS INV-T03
+PASS INV-T04
+PASS INV-T05
+PASS INV-T06
+PASS INV-T07
+PASS INV-T08
+PASS INV-T09
+PASS INV-T10
+PASS INV-T11
+PASS INV-T12
+PASS INV-T13
+PASS INV-T14
+
+== time/behavior boundary matrix (§5.4 key points) ==
+PASS BND-01a online gate H-w=tol ms accepted: expect=accepted actual=accepted
+PASS BND-01b online gate H-w=tol+1 rejected CLOCK_ERROR: expect=CLOCK_ERROR actual=CLOCK_ERROR
+PASS BND-01c online gate H-w=0 accepted: expect=accepted actual=accepted
+PASS BND-02a recovery gate w=H-1 freezes (strict wall>=highWater): expect=ERROR+clockFrozen actual=ERROR+frozen
+PASS BND-02b recovery gate w=H accepted: expect=not ERROR actual=RUNNING
+PASS BND-02c recovery gate w=H+1 accepted: expect=not ERROR actual=RUNNING
+PASS BND-03a completedAt=expiresAt-1 rewarded: expect=REWARDED@76999 actual=REWARDED@76999
+PASS BND-03b completedAt=expiresAt rewarded (inclusive edge): expect=REWARDED@77000 actual=REWARDED@77000
+PASS BND-03c completedAt=expiresAt+1 rejected AD_EXPIRED: expect=FAILED/AD_EXPIRED actual=FAILED/AD_EXPIRED
+PASS BND-04a front drift = tol accepted (rewarded): expect=REWARDED actual=REWARDED
+PASS BND-04b front drift = tol+1 rejected AD_TIME_UNVERIFIED: expect=FAILED/AD_TIME_UNVERIFIED actual=FAILED/AD_TIME_UNVERIFIED
+PASS BND-05a watchdog at due-1 rejected NOT_DUE: expect=NOT_DUE actual=NOT_DUE
+PASS BND-05b watchdog at due ends AD_ABANDONED: expect=FAILED/AD_ABANDONED actual=FAILED/AD_ABANDONED
+PASS BND-06a e0=-500: birth line keeps createdAt=L(m) below cursor: expect=createdAt=10100 < C=10500 actual=createdAt=10100 C=10500
+PASS BND-06b e0=-2500: business AHEAD stays explained while ad line stays pure: expect=PROVEN, createdAt=10100, C-createdAt=2400>tol actual=born=PROVEN createdAt=10100
+PASS BND-07a away-wall drift = tol accepted and rewarded: expect=REWARDED/AWAY_WALL@35000 actual=REWARDED/AWAY_WALL@35000
+PASS BND-07b away-wall drift = tol+1 rejected AD_TIME_UNVERIFIED: expect=FAILED/AD_TIME_UNVERIFIED actual=FAILED/AD_TIME_UNVERIFIED
+PASS BND-08 SAFE() rejects non-safe integers at the event boundary: expect=TICK(Number.MAX_SAFE_INTEGER+2) rejected CLOCK_ERROR actual=CLOCK_ERROR
+
+== PC-03 dedup equivalence proof (stateKey v1 vs v2) ==
+PASS DP-01 restore.snapWall [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-02 restore.showVersion [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-03a offline.deadline [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-03b offline.settledUntil [assertion] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-04 request.anchor.w (wall cross-check tie) [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-05 request.anchor.m + createdMono [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-06 notification history beyond last-3 [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-07 advanceLedger chain beyond last-6 [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-08 receipt mapping after registration [assertion] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-09 node.steps remaining budget [allowance] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-10 node.crashes / node.migrateUsed [allowance] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-11 session.startedMono/startedWall [conservative] oldKeyEqual=true newKeyDistinct=true differs=false
+{"total":12,"oldKeyCollisions":12,"behaviorOrAssertionDiffs":11,"kindCount":{"transition":7,"assertion":2,"allowance":2,"conservative":1}}
+
+== bounded enumeration (formal port, BFS, stateKey v2) ==
+{
+ "keyVersion": 2,
+ "mode": "bfs",
+ "seeds": 4,
+ "generated": 559445,
+ "executed": 400001,
+ "dedup": 97514,
+ "pruned": 0,
+ "rejected": 61930,
+ "invariantFailures": 0,
+ "uniqueStates": 399970,
+ "maxExternalDepth": 7,
+ "maxSteps": 7,
+ "maxStepsBudget": 24,
+ "elapsedMs": 105288,
+ "coverage": {
+  "PF": 48651,
+  "BA": 166978,
+  "MIGRATED": 76201,
+  "COLD_START": 159075,
+  "UNPROVEN": 184372,
+  "EXACT_ALIGN_BIRTH": 40722,
+  "MIGRATION_FAILED": 17251,
+  "OWNED": 130073,
+  "OFFLINE_OPEN": 163297,
+  "HIDE_SAMPLE_UNPROVEN": 36305,
+  "AD_EXPIRED": 4600,
+  "AD_ABANDONED": 9025,
+  "ZERO_SKIP": 20362,
+  "MIGRATION_DEFERRED": 10784,
+  "AHEAD_UNEXPLAINED": 1497,
+  "REWARDED": 639,
+  "REPORT": 4
+ },
+ "repeatHide": 66334,
+ "repeatShow": 72760,
+ "realFlips": 139094,
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)"
+ ],
+ "deepSampleDetail": {
+  "trace": [
+   "TICK(65000)",
+   "TICK(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)"
+  ],
+  "external": 6,
+  "flipSeq": "HSHS",
+  "realHides": 2,
+  "realShows": 2,
+  "nonFlipExternal": 2,
+  "steps": 6
+ },
+ "deepSamples": [
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(131000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  }
+ ],
+ "keySplitSamples": [
+  {
+   "oldKey": "[66000,66000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"}],[],65000,66000]",
+   "newKeyA": "[66000,66000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"}],[],1,0,false,65000,66000]",
+   "newKeyB": "[66000,66000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"}],[],2,0,false,65000,66000]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],100,1100]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],1,0,false,100,1100]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,100,1100]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],[\"1:ad:1\",\"CREATED\",1100,61100,\"PROVEN\",false],null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],100,1100]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":1100,\"expiresAt\":61100,\"born\":\"PROVEN\",\"anchor\":{\"L\":1100,\"m\":100,\"w\":1100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],1,0,false,100,1100]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":1100,\"expiresAt\":61100,\"born\":\"PROVEN\",\"anchor\":{\"L\":1100,\"m\":100,\"w\":1100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,100,1100]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[66000,66000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"}],[],65000,66000]",
+   "newKeyA": "[66000,66000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"}],[],1,0,false,65000,66000]",
+   "newKeyB": "[66000,66000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"}],[],2,0,false,65000,66000]",
+   "event": "TICK",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],100,1100]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],1,0,false,100,1100]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,100,1100]",
+   "event": "CMD",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],[\"1:ad:1\",\"CREATED\",1100,61100,\"PROVEN\",false],null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],100,1100]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":1100,\"expiresAt\":61100,\"born\":\"PROVEN\",\"anchor\":{\"L\":1100,\"m\":100,\"w\":1100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],1,0,false,100,1100]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":1100,\"expiresAt\":61100,\"born\":\"PROVEN\",\"anchor\":{\"L\":1100,\"m\":100,\"w\":1100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,100,1100]",
+   "event": "BEGIN_AD",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":1000,\"m\":0,\"w\":1000},{\"startedAt\":1000,\"startWall\":1000,\"startMono\":0,\"claimVersion\":1},[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000,\"endM\":0}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":1000,\"logical\":1000}],[[1,1000,false,null]],1,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],0,1000]",
+   "newKeyA": "[1000,1000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000,\"endM\":0}],\"gen\":1,\"suspended\":{\"L\":1000,\"m\":0,\"w\":1000},\"away\":{\"startedAt\":1000,\"startWall\":1000,\"startMono\":0,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":1000,\"logical\":1000}],[{\"version\":1,\"a\":1000,\"wall\":1000,\"mono\":0,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,0,1000]",
+   "newKeyB": "[1000,1000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000,\"endM\":0}],\"gen\":1,\"suspended\":{\"L\":1000,\"m\":0,\"w\":1000},\"away\":{\"startedAt\":1000,\"startWall\":1000,\"startMono\":0,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":1000,\"logical\":1000}],[{\"version\":1,\"a\":1000,\"wall\":1000,\"mono\":0,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,0,1000]",
+   "event": "HIDE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":1000,\"m\":0,\"w\":1000},{\"startedAt\":2000,\"startWall\":2000,\"startMono\":1000,\"claimVersion\":1},[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000,\"endM\":1000}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":2000,\"logical\":2000}],[[1,2000,false,null]],1,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],1000,2000]",
+   "newKeyA": "[1000,1000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000,\"endM\":1000}],\"gen\":1,\"suspended\":{\"L\":1000,\"m\":0,\"w\":1000},\"away\":{\"startedAt\":2000,\"startWall\":2000,\"startMono\":1000,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":2000,\"logical\":2000}],[{\"version\":1,\"a\":2000,\"wall\":2000,\"mono\":1000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,1000,2000]",
+   "newKeyB": "[1000,1000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000,\"endM\":1000}],\"gen\":1,\"suspended\":{\"L\":1000,\"m\":0,\"w\":1000},\"away\":{\"startedAt\":2000,\"startWall\":2000,\"startMono\":1000,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":2000,\"logical\":2000}],[{\"version\":1,\"a\":2000,\"wall\":2000,\"mono\":1000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,1000,2000]",
+   "event": "HIDE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],0,1000]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,0,1000]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,0,1000]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],1000,2000]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,1000,2000]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,1000,2000]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":1000,\"m\":0,\"w\":1000},null,null,[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],null,[],[],0,[],null,null,0,[],null,null,null,null,[\"MIGRATED\"],2,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,1100]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,2,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"MIGRATED\"],[],[],1,0,true,100,1100]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":1000,\"m\":0,\"w\":1000},\"anchors\":[{\"gen\":1,\"L\":1000,\"m\":0,\"w\":1000}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,2,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"MIGRATED\"],[],[],2,0,true,100,1100]",
+   "event": "MIGRATE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1000,\"m\":100},[],[],0,[],[\"START\",true],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,1100]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":100}},[],[],0,[],{\"step\":\"START\",\"synth\":true,\"snapWall\":1100,\"snapMono\":100,\"basis\":null},null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"COLD_START\"],[],[],1,1,false,100,1100]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":100}},[],[],0,[],{\"step\":\"START\",\"synth\":true,\"snapWall\":1100,\"snapMono\":100,\"basis\":null},null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"COLD_START\"],[],[],2,1,false,100,1100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  }
+ ],
+ "keySplitCount": 12,
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== bounded enumeration (custom port, BFS, stateKey v2) ==
+{
+ "keyVersion": 2,
+ "mode": "bfs",
+ "seeds": 2,
+ "generated": 206320,
+ "executed": 150005,
+ "dedup": 35397,
+ "pruned": 0,
+ "rejected": 20918,
+ "invariantFailures": 0,
+ "uniqueStates": 149990,
+ "maxExternalDepth": 6,
+ "maxSteps": 6,
+ "maxStepsBudget": 24,
+ "elapsedMs": 19023,
+ "coverage": {
+  "UNPROVEN": 92042,
+  "EXACT_ALIGN_BIRTH": 40196,
+  "PF": 17597,
+  "MIGRATED": 34474,
+  "COLD_START": 68466,
+  "BA": 40366,
+  "MIGRATION_FAILED": 7970,
+  "HIDE_SAMPLE_UNPROVEN": 27824,
+  "OWNED": 44191,
+  "OFFLINE_OPEN": 44191,
+  "AD_EXPIRED": 3471,
+  "AD_ABANDONED": 3396,
+  "MIGRATION_DEFERRED": 4462,
+  "ZERO_SKIP": 2988,
+  "REWARDED": 184,
+  "AD_TIME_UNVERIFIED": 41
+ },
+ "repeatHide": 23608,
+ "repeatShow": 29086,
+ "realFlips": 52694,
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)"
+ ],
+ "deepSampleDetail": {
+  "trace": [
+   "TICK(65000)",
+   "TICK(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)"
+  ],
+  "external": 6,
+  "flipSeq": "HSHS",
+  "realHides": 2,
+  "realShows": 2,
+  "nonFlipExternal": 2,
+  "steps": 6
+ },
+ "deepSamples": [
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(131000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  }
+ ],
+ "keySplitSamples": [
+  {
+   "oldKey": "[75000,75000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":75000,\"mode\":\"ONLINE\"}],[],65000,75000]",
+   "newKeyA": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":75000,\"mode\":\"ONLINE\"}],[],1,0,false,65000,75000]",
+   "newKeyB": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":75000,\"mode\":\"ONLINE\"}],[],2,0,false,65000,75000]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[],100,10100]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[],1,0,false,100,10100]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[],2,0,false,100,10100]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10100,\"m\":100,\"w\":10100},null,null,[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],[\"1:ad:1\",\"CREATED\",10100,70100,\"PROVEN\",false],null,null,null,[\"EXACT_ALIGN_BIRTH\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[[10100,10100,10100]],100,10100]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],1,0,false,100,10100]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],2,0,false,100,10100]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[75000,75000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":75000,\"mode\":\"ONLINE\"}],[],65000,75000]",
+   "newKeyA": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":75000,\"mode\":\"ONLINE\"}],[],1,0,false,65000,75000]",
+   "newKeyB": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":75000,\"mode\":\"ONLINE\"}],[],2,0,false,65000,75000]",
+   "event": "TICK",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[],100,10100]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[],1,0,false,100,10100]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[],2,0,false,100,10100]",
+   "event": "CMD",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10100,\"m\":100,\"w\":10100},null,null,[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],[\"1:ad:1\",\"CREATED\",10100,70100,\"PROVEN\",false],null,null,null,[\"EXACT_ALIGN_BIRTH\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[[10100,10100,10100]],100,10100]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],1,0,false,100,10100]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},null,null,null,null,2,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],2,0,false,100,10100]",
+   "event": "BEGIN_AD",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,false,1,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":10000}],[[1,null,false,null]],1,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],0,10000]",
+   "newKeyA": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":10000}],[{\"version\":1,\"wall\":10000,\"mono\":0,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,0,10000]",
+   "newKeyB": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":10000}],[{\"version\":1,\"wall\":10000,\"mono\":0,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,0,10000]",
+   "event": "HIDE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,false,1,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":11000}],[[1,null,false,null]],1,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],1000,11000]",
+   "newKeyA": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":11000}],[{\"version\":1,\"wall\":11000,\"mono\":1000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,1000,11000]",
+   "newKeyB": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":11000}],[{\"version\":1,\"wall\":11000,\"mono\":1000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,1000,11000]",
+   "event": "HIDE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],0,10000]",
+   "newKeyA": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,0,10000]",
+   "newKeyB": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,0,10000]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],1000,11000]",
+   "newKeyA": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],1,0,false,1000,11000]",
+   "newKeyB": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],[],2,0,false,1000,11000]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],null,null,null,null,[\"MIGRATED\"],2,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,10100]",
+   "newKeyA": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,2,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"MIGRATED\"],[],[],1,0,true,100,10100]",
+   "newKeyB": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":1,\"fallback\":{\"C\":10000,\"m\":0}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,2,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"MIGRATED\"],[],[],2,0,true,100,10100]",
+   "event": "MIGRATE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":100},[],[],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,10100]",
+   "newKeyA": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"COLD_START\"],[],[],1,1,false,100,10100]",
+   "newKeyB": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[\"COLD_START\"],[],[],2,1,false,100,10100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  }
+ ],
+ "keySplitCount": 12,
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== bounded enumeration (formal lifecycle sub-model, DFS, micro-step depth) ==
+{
+ "keyVersion": 2,
+ "mode": "dfs",
+ "seeds": 4,
+ "generated": 190456,
+ "executed": 150004,
+ "dedup": 11985,
+ "pruned": 0,
+ "rejected": 28467,
+ "invariantFailures": 0,
+ "uniqueStates": 150008,
+ "maxExternalDepth": 8,
+ "maxSteps": 24,
+ "maxStepsBudget": 30,
+ "elapsedMs": 10421,
+ "coverage": {
+  "PF": 30429,
+  "BA": 119575,
+  "OWNED": 143907,
+  "OFFLINE_OPEN": 74205,
+  "ZERO_SKIP": 90205,
+  "REPORT": 78086,
+  "HIDE_SAMPLE_UNPROVEN": 86265
+ },
+ "repeatHide": 17636,
+ "repeatShow": 43814,
+ "realFlips": 61450,
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "TICK(195000)",
+  "TICK(260000)",
+  "HIDE(260000)",
+  "SHOW(260000)",
+  "HIDE(260000)",
+  "SHOW(260000)"
+ ],
+ "deepSampleDetail": {
+  "trace": [
+   "TICK(65000)",
+   "TICK(130000)",
+   "TICK(195000)",
+   "TICK(260000)",
+   "HIDE(260000)",
+   "SHOW(260000)",
+   "HIDE(260000)",
+   "SHOW(260000)"
+  ],
+  "external": 8,
+  "flipSeq": "HSHS",
+  "realHides": 2,
+  "realShows": 2,
+  "nonFlipExternal": 4,
+  "steps": 8
+ },
+ "deepSamples": [
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "TICK(195000)",
+    "TICK(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 8,
+   "nonFlipExternal": 4,
+   "steps": 8
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "TICK(195000)",
+    "TICK(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)",
+    "HIDE(260000)",
+    "SHOW(261000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 8,
+   "nonFlipExternal": 4,
+   "steps": 8
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "TICK(195000)",
+    "TICK(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)",
+    "HIDE(260000)",
+    "DEQ_H",
+    "SHOW(260050)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 8,
+   "nonFlipExternal": 4,
+   "steps": 9
+  }
+ ],
+ "keySplitSamples": [
+  {
+   "oldKey": "[75000,75000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"}],[],65000,75500]",
+   "newKeyA": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"}],[],1,0,false,65000,75500]",
+   "newKeyB": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"}],[],2,0,false,65000,75500]",
+   "event": "SHOW",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[140000,140000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"}],[],130000,140500]",
+   "newKeyA": "[140000,140000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"}],[],2,0,false,130000,140500]",
+   "newKeyB": "[140000,140000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"}],[],3,0,false,130000,140500]",
+   "event": "SHOW",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[205000,205000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"}],[],195000,205500]",
+   "newKeyA": "[205000,205000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"}],[],3,0,false,195000,205500]",
+   "newKeyB": "[205000,205000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"}],[],4,0,false,195000,205500]",
+   "event": "SHOW",
+   "externalA": 4,
+   "stepsA": 4,
+   "stepsB": 4
+  },
+  {
+   "oldKey": "[270000,270000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"}],[],260000,270500]",
+   "newKeyA": "[270000,270000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"}],[],4,0,false,260000,270500]",
+   "newKeyB": "[270000,270000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"}],[],5,0,false,260000,270500]",
+   "event": "SHOW",
+   "externalA": 5,
+   "stepsA": 5,
+   "stepsB": 5
+  },
+  {
+   "oldKey": "[335000,335000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],325000,335500]",
+   "newKeyA": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],5,0,false,325000,335500]",
+   "newKeyB": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],6,0,false,325000,335500]",
+   "event": "SHOW",
+   "externalA": 6,
+   "stepsA": 6,
+   "stepsB": 6
+  },
+  {
+   "oldKey": "[400000,400000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],390000,400500]",
+   "newKeyA": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],6,0,false,390000,400500]",
+   "newKeyB": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],7,0,false,390000,400500]",
+   "event": "SHOW",
+   "externalA": 7,
+   "stepsA": 7,
+   "stepsB": 7
+  },
+  {
+   "oldKey": "[465000,465000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"},{\"from\":400000,\"to\":465000,\"mode\":\"ONLINE\"}],[],455000,465500]",
+   "newKeyA": "[465000,465000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"},{\"from\":400000,\"to\":465000,\"mode\":\"ONLINE\"}],[],7,0,false,455000,465500]",
+   "newKeyB": "[465000,465000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"},{\"from\":400000,\"to\":465000,\"mode\":\"ONLINE\"}],[],8,0,false,455000,465500]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 8,
+   "stepsB": 8
+  },
+  {
+   "oldKey": "[465000,465000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"},{\"from\":400000,\"to\":465000,\"mode\":\"ONLINE\"}],[],455000,465500]",
+   "newKeyA": "[465000,465000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"},{\"from\":400000,\"to\":465000,\"mode\":\"ONLINE\"}],[],7,0,false,455000,465500]",
+   "newKeyB": "[465000,465000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"},{\"from\":400000,\"to\":465000,\"mode\":\"ONLINE\"}],[],8,0,false,455000,465500]",
+   "event": "TICK",
+   "externalA": 8,
+   "stepsA": 8,
+   "stepsB": 8
+  },
+  {
+   "oldKey": "[400000,400000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":400000,\"startWall\":400500,\"startMono\":390000,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":390000}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":390000,\"wall\":400500,\"logical\":400000}],[[1,400000,false,null]],1,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],390000,400500]",
+   "newKeyA": "[400000,400000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":390000}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":400000,\"startWall\":400500,\"startMono\":390000,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":390000,\"wall\":400500,\"logical\":400000}],[{\"version\":1,\"a\":400000,\"wall\":400500,\"mono\":390000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],7,0,false,390000,400500]",
+   "newKeyB": "[400000,400000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":390000}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":400000,\"startWall\":400500,\"startMono\":390000,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":390000,\"wall\":400500,\"logical\":400000}],[{\"version\":1,\"a\":400000,\"wall\":400500,\"mono\":390000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],8,0,false,390000,400500]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 8,
+   "stepsB": 8
+  },
+  {
+   "oldKey": "[400000,400000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":401000,\"startWall\":401500,\"startMono\":391000,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":391000}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":391000,\"wall\":401500,\"logical\":401000}],[[1,401000,false,null]],1,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],391000,401500]",
+   "newKeyA": "[400000,400000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":391000}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":401000,\"startWall\":401500,\"startMono\":391000,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":391000,\"wall\":401500,\"logical\":401000}],[{\"version\":1,\"a\":401000,\"wall\":401500,\"mono\":391000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],7,0,false,391000,401500]",
+   "newKeyB": "[400000,400000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":391000}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":401000,\"startWall\":401500,\"startMono\":391000,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":391000,\"wall\":401500,\"logical\":401000}],[{\"version\":1,\"a\":401000,\"wall\":401500,\"mono\":391000,\"consumed\":false}],1,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],8,0,false,391000,401500]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 8,
+   "stepsB": 8
+  },
+  {
+   "oldKey": "[400000,400000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],390000,400500]",
+   "newKeyA": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],6,0,false,390000,400500]",
+   "newKeyB": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],8,0,false,390000,400500]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 8,
+   "stepsB": 8
+  },
+  {
+   "oldKey": "[400000,400000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],391000,401500]",
+   "newKeyA": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],7,0,false,391000,401500]",
+   "newKeyB": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[],null,null,[],null,null,null,null,null,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],8,0,false,391000,401500]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 8,
+   "stepsB": 8
+  }
+ ],
+ "keySplitCount": 12,
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== dedup before/after statistics (formal BFS, stateKey v1 with the same budget) ==
+{
+ "keyVersion": 1,
+ "executed": 400005,
+ "dedup": 133737,
+ "unique": 399996,
+ "depth": 7,
+ "invFailures": 0,
+ "nodeLimitHit": true,
+ "keySplitObservedInV2": 12
+}
+
+== summary ==
+{
+ "scenarios": 23,
+ "mutations": "9/9",
+ "probes": "19/19",
+ "positives": "14/14",
+ "boundary": "18/18",
+ "dedupPairs": {
+  "total": 12,
+  "oldKeyCollisions": 12,
+  "behaviorOrAssertionDiffs": 11,
+  "kindCount": {
+   "transition": 7,
+   "assertion": 2,
+   "allowance": 2,
+   "conservative": 1
+  }
+ },
+ "enumFormal": {
+  "executed": 400001,
+  "unique": 399970,
+  "invFailures": 0,
+  "depth": 7,
+  "samples": 3,
+  "nodeLimitHit": true
+ },
+ "enumCustom": {
+  "executed": 150005,
+  "unique": 149990,
+  "invFailures": 0,
+  "depth": 6,
+  "samples": 3,
+  "nodeLimitHit": true
+ },
+ "enumLife": {
+  "executed": 150004,
+  "maxSteps": 24,
+  "invFailures": 0,
+  "samples": 3,
+  "nodeLimitHit": true
+ },
+ "enumFormalV1": {
+  "executed": 400005,
+  "dedup": 133737,
+  "unique": 399996
+ },
+ "failures": 0
+}

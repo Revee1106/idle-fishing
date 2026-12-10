@@ -1,0 +1,27 @@
+# BE-010-R5-A2-F07-R4 PC-01..04 rework - source identity
+# generatedUtc=2026-12-10T07:19:40Z
+# baseHead=7198d86a9f303a11deb2e60385100cf7f0f4d5f8
+# branch=dev/be-010
+node=v24.20.0
+git=git version 2.50.1.windows.1
+
+# model/report file git blob ids (git hash-object of the delivered tree):
+e135598f4ffe5ea924848a9cb1138a947e01cceb  reports/backend/BE-010-R5/F07-R4/model/README.md
+3264e37c7f4ab8b0556041f147a95c16b98ad54b  reports/backend/BE-010-R5/F07-R4/model/src/boundary.ts
+9ca8871408ce9ebc37e8e6f15121826e589ea4e5  reports/backend/BE-010-R5/F07-R4/model/src/dedup-proof.ts
+34e059d85fca607d6463088381031740f68e7b7a  reports/backend/BE-010-R5/F07-R4/model/src/engine-common.ts
+7b830062a9bcf9a09520452f2d259d0d42e61aab  reports/backend/BE-010-R5/F07-R4/model/src/enumerator.ts
+dfc72ea7bd9b085b0bee29e211fc0fc1ad41987f  reports/backend/BE-010-R5/F07-R4/model/src/gen-evidence.ts
+befadadc107bb5a86019415f042f53a279db3689  reports/backend/BE-010-R5/F07-R4/model/src/invariants.ts
+320fa39e9be5ef5bf6d4a1005884cf936b9e2e9a  reports/backend/BE-010-R5/F07-R4/model/src/negative-controls.ts
+82f638b42a1701de483031ae330eba25138c06b3  reports/backend/BE-010-R5/F07-R4/model/src/r3-interpreter.ts
+8dab008f8e7aa6d8069291906da3371b0a8429af  reports/backend/BE-010-R5/F07-R4/model/src/r4-model.ts
+04a6209adfc616fc077f10ca62d6bb714a8f38e3  reports/backend/BE-010-R5/F07-R4/model/src/run-all.ts
+3b53beb128593b38f90bc8a5531f37018373e23c  reports/backend/BE-010-R5/F07-R4/model/src/scenarios.ts
+19b4f1ad13a56ca54bf815b50cd9fc2e28ca015a  reports/backend/BE-010-R5/F07-R4/model/src/smoke.ts
+79f6d77211cf85496cb95041edd32755f462cba2  reports/backend/BE-010-R5/F07-R4/model/src/types.ts
+caaa9bfd7365ef09acaf8260e565be2252b0a6c7  reports/backend/BE-010-R5/F07-R4/model/test/model.test.ts
+dd44654568f5c2976334afcbd43f25c04cdae732  reports/backend/BE-010-R5/F07-R4/MODEL_VERIFICATION_REPORT.md
+28a25ff4dc45c9b04a8a7b981e8345fda3b6f45c  reports/backend/BE-010-R5/F07-R4/MODEL_VERIFICATION_MATRIX.md
+7a1237c1742e2579c372e014f02f42feafc1d364  reports/backend/BE-010-R5/F07-R4/PC01_04_REWORK_REPORT.md
+a3e09edea3ca7b7efd3aa576f71ce753757fde02  reports/backend/BE-010-R5/F07-R4/PC01_04_REWORK_HANDOFF_DECLARATION.md

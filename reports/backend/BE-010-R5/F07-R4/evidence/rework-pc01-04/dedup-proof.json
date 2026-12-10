@@ -1,0 +1,159 @@
+{
+ "pairs": [
+  {
+   "id": "DP-01",
+   "field": "restore.snapWall",
+   "kind": "transition",
+   "provenance": "IL-01 replay up to DEQUEUE_SHOW (restore START); ADV_WORLD uses snapWall",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":4270,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\"],\"offline\":[2200,2200,4250],\"reports\":0,\"request\":[\"SHOWING\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}",
+   "outcomeB": "{\"cursor\":5270,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\"],\"offline\":[2200,2200,4250],\"reports\":0,\"request\":[\"SHOWING\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}"
+  },
+  {
+   "id": "DP-02",
+   "field": "restore.showVersion",
+   "kind": "transition",
+   "provenance": "IL-01 replay up to DEQUEUE_SHOW (restore START); RESUME gates on showVersion",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":4270,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"PF\",\"active\":{\"L\":4290,\"m\":3290,\"w\":4290},\"claims\":[\"OWNED\"],\"offline\":null,\"reports\":1,\"request\":[\"SHOWING\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}",
+   "outcomeB": "{\"cursor\":4270,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\"],\"offline\":null,\"reports\":1,\"request\":[\"SHOWING\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}"
+  },
+  {
+   "id": "DP-03a",
+   "field": "offline.deadline",
+   "kind": "transition",
+   "provenance": "IL-01 replay up to DEQUEUE_HIDE (offline open); LOCK target=min(w,deadline)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":3030,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\"],\"offline\":[2200,2200,3030],\"reports\":0,\"request\":[\"SHOWING\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}",
+   "outcomeB": "{\"cursor\":2700,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\"],\"offline\":[2200,2200,2700],\"reports\":0,\"request\":[\"SHOWING\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}"
+  },
+  {
+   "id": "DP-03b",
+   "field": "offline.settledUntil",
+   "kind": "assertion",
+   "provenance": "IL-01 replay up to DEQUEUE_HIDE (offline open)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "invariant verdicts differ",
+   "outcomeA": "invariants:clean",
+   "outcomeB": "invariants:INV-T10,INV-T10"
+  },
+  {
+   "id": "DP-04",
+   "field": "request.anchor.w (wall cross-check tie)",
+   "kind": "transition",
+   "provenance": "IL-01 replay up to LAUNCH; only anchor.w shifted +2500 (INV-T11 still clean)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":6510,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"PF\",\"active\":{\"L\":6470,\"m\":5470,\"w\":6470},\"claims\":[\"OWNED\",\"OWNED\"],\"offline\":null,\"reports\":1,\"request\":[\"REWARDED\",6500,\"FRONT_LINEAR\"],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":1}",
+   "outcomeB": "{\"cursor\":6510,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"PF\",\"active\":{\"L\":6470,\"m\":5470,\"w\":6470},\"claims\":[\"OWNED\",\"OWNED\"],\"offline\":null,\"reports\":1,\"request\":[\"FAILED\",null,null],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[\"AD_TIME_UNVERIFIED\"],\"gold\":0,\"quota\":0}"
+  },
+  {
+   "id": "DP-05",
+   "field": "request.anchor.m + createdMono",
+   "kind": "transition",
+   "provenance": "IL-01 replay up to LAUNCH; anchor.m/createdMono shifted together (front line changes)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":6510,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"PF\",\"active\":{\"L\":6470,\"m\":5470,\"w\":6470},\"claims\":[\"OWNED\",\"OWNED\"],\"offline\":null,\"reports\":1,\"request\":[\"REWARDED\",6500,\"FRONT_LINEAR\"],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":1}",
+   "outcomeB": "{\"cursor\":6510,\"visible\":true,\"phase\":\"RUNNING\",\"mode\":\"PF\",\"active\":{\"L\":6470,\"m\":5470,\"w\":6470},\"claims\":[\"OWNED\",\"OWNED\"],\"offline\":null,\"reports\":1,\"request\":[\"REWARDED\",5500,\"FRONT_LINEAR\"],\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":1}"
+  },
+  {
+   "id": "DP-06",
+   "field": "notification history beyond last-3",
+   "kind": "transition",
+   "provenance": "five legal notifications, claim v1 still paired with the v2 SHOW (array index 1)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":1100,\"visible\":false,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\",null,null],\"offline\":[1100,1100,null],\"reports\":0,\"request\":null,\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}",
+   "outcomeB": "{\"cursor\":1000,\"visible\":false,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"ZERO\",null,null],\"offline\":null,\"reports\":0,\"request\":null,\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}"
+  },
+  {
+   "id": "DP-07",
+   "field": "advanceLedger chain beyond last-6",
+   "kind": "transition",
+   "provenance": "8-entry committed WORLD_ONLY chain seed; HIDE m=50 -> claim a=10050 < C=10800",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "fixed continuation produces different outcomes",
+   "outcomeA": "{\"cursor\":10800,\"visible\":false,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[\"OWNED\"],\"offline\":[10800,10800,null],\"reports\":0,\"request\":null,\"persistence\":\"READY\",\"storageReason\":null,\"diag\":[],\"gold\":0,\"quota\":0}",
+   "outcomeB": "{\"cursor\":10800,\"visible\":false,\"phase\":\"RUNNING\",\"mode\":\"BA\",\"active\":null,\"claims\":[null],\"offline\":null,\"reports\":0,\"request\":null,\"persistence\":\"FROZEN\",\"storageReason\":\"SAVE_UNCERTAIN\",\"diag\":[\"AHEAD_UNEXPLAINED\"],\"gold\":0,\"quota\":0}"
+  },
+  {
+   "id": "DP-08",
+   "field": "receipt mapping after registration",
+   "kind": "assertion",
+   "provenance": "IL-01 replay through RECEIPT; only the receipt copy differs (pendingReceipt untouched)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "invariant verdicts differ",
+   "outcomeA": "invariants:clean",
+   "outcomeB": "invariants:INV-T08"
+  },
+  {
+   "id": "DP-09",
+   "field": "node.steps remaining budget",
+   "kind": "allowance",
+   "provenance": "IL-01 replay up to LAUNCH; identical model state, different consumed step counts (steps included in key v2)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "v1 key has no step budget; v2 distinguishes so a shorter-budget node cannot shadow a fresher one",
+   "outcomeA": "stepsUsed=smaller -> more remaining maxSteps budget",
+   "outcomeB": "stepsUsed=larger -> fewer remaining maxSteps budget"
+  },
+  {
+   "id": "DP-10",
+   "field": "node.crashes / node.migrateUsed",
+   "kind": "allowance",
+   "provenance": "same model state; different crash-used / MIGRATE-used history (candidates() gates allowCrash and MIGRATE)",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": true,
+   "detail": "v1 key ignores the one-shot CRASH allowance and MIGRATE restriction; v2 includes them",
+   "outcomeA": "crashUnused, migrateUnused -> CRASH/MIGRATE offered",
+   "outcomeB": "crashUsed/migrateUsed -> corresponding events no longer offered"
+  },
+  {
+   "id": "DP-11",
+   "field": "session.startedMono/startedWall",
+   "kind": "conservative",
+   "provenance": "IL-01 replay up to LAUNCH; session sample fields shifted",
+   "oldKeyEqual": true,
+   "newKeyDistinct": true,
+   "differs": false,
+   "detail": "no transition reads these fields (code audit); included in v2 conservatively",
+   "outcomeA": "invariants:clean",
+   "outcomeB": "invariants:clean"
+  }
+ ],
+ "summary": {
+  "total": 12,
+  "oldKeyCollisions": 12,
+  "behaviorOrAssertionDiffs": 11,
+  "kindCount": {
+   "transition": 7,
+   "assertion": 2,
+   "allowance": 2,
+   "conservative": 1
+  }
+ }
+}

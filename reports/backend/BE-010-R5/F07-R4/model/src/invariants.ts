@@ -1,7 +1,17 @@
 // Independent invariant checker (oracle). Each check is derived from the frozen
 // BE-009/BE-010 rules and the F07-R4 design text, NOT from the model transition
 // functions: the expected relations are re-implemented here on purpose.
-import { SAFE, type Config, type ModelState } from './types.ts';
+//
+// PC-04 (F07-R4 rework): transition-level checks were added so that
+//  - INV-T08 recomputes the registered receipt mapping from raw receipt samples and
+//    the pre-registration coordinates (an independent re-implementation, not a call
+//    into mapReceipt), catching receipt AND pendingReceipt being rewritten together;
+//  - INV-T14 rejects a MIGRATED transition whose pre-state still holds open
+//    responsibility (active ad / unconsumed claim / offline / queues / restore);
+//  - INV-T01 verifies completion evidence at the transition where completedAt is set;
+//  - INV-T13 checks single-reward-per-transition instead of a global gold cap;
+//  - INV-T03 binds the active PF line to the anchor generation (gen + full basis).
+import { SAFE, type Basis, type Config, type Mapping, type ModelState } from './types.ts';
 
 export interface Violation { inv: string; detail: string }
 
@@ -80,15 +90,20 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     }
     if (req.completedAt !== undefined) {
       if (!(req.createdAt <= req.completedAt && req.completedAt <= req.expiresAt)) flag('INV-T01', 'completedAt outside window');
+      if (req.completedAt > s.cursor) flag('INV-T01', 'completedAt beyond business cursor');
       if (req.status !== 'COMPLETED' && req.status !== 'REWARDED') flag('INV-T01', 'completedAt on non-completed status');
-      const receiptMono = s.receipt?.mono;
-      if (req.mappingSource === 'FRONT_LINEAR' && receiptMono !== undefined && req.born === 'PROVEN' && !req.broken) {
-        const strict = req.createdAt + (receiptMono - req.createdMono);
+      const receiptMono = s.receipt?.mono ?? s.pendingReceipt?.mono;
+      if (req.mappingSource === 'FRONT_LINEAR' && receiptMono !== undefined && req.born === 'PROVEN' && !req.broken && req.anchor) {
+        const strict = req.anchor.L + (receiptMono - req.anchor.m);
         if (req.completedAt !== strict) flag('INV-T01', `front-linear completedAt ${req.completedAt} != ${strict}`);
       }
-      if (req.mappingSource === 'AWAY_WALL' && receiptMono !== undefined && receiptMono >= req.createdMono) {
-        const line = req.createdAt + (receiptMono - req.createdMono);
-        if (Math.abs(req.completedAt - line) > cfg.tol) flag('INV-T01', `away-wall completedAt deviates beyond tol`);
+      if (req.mappingSource === 'AWAY_WALL' && receiptMono !== undefined) {
+        const away = s.time.away;
+        const receiptWall = s.receipt?.wall ?? s.pendingReceipt?.wall;
+        if (away && receiptWall !== undefined) {
+          const expected = away.startedAt + (receiptWall - away.startWall);
+          if (req.completedAt !== expected) flag('INV-T01', `away-wall completedAt ${req.completedAt} != ${expected}`);
+        }
       }
     }
     if ((req.status === 'FAILED' || req.status === 'CANCELLED') && req.completedAt !== undefined) {
@@ -96,7 +111,8 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     }
   }
 
-  // ---- INV-T08 (registered mapping is fixed; bornCursor never maps)
+  // ---- INV-T08 (registered mapping is fixed, evidence-consistent and never
+  // re-judged; CURSOR births never map)
   if (req && req.born === 'CURSOR' && req.completedAt !== undefined) {
     flag('INV-T08', 'bornCursor request completed with evidence');
   }
@@ -105,22 +121,69 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     const b = JSON.stringify(s.pendingReceipt.mapping);
     if (a !== b) flag('INV-T08', 'pending mapping differs from registered mapping');
   }
+  if (prev) {
+    // registration-time recompute: an independent re-implementation of the two
+    // legal evidence axes from the pre-registration state and the raw samples
+    if (!prev.receipt && s.receipt && req && s.receipt.requestId === req.id) {
+      const expected = expectedMapping(prev, req, s.receipt.mono, s.receipt.wall, cfg);
+      if (JSON.stringify(expected) !== JSON.stringify(s.receipt.mapping)) {
+        flag('INV-T08', `registered mapping ${JSON.stringify(s.receipt.mapping)} != independently recomputed ${JSON.stringify(expected)}`);
+      }
+    }
+    // a registered mapping may be cleared but never rewritten in place
+    if (prev.receipt && s.receipt && prev.receipt.requestId === s.receipt.requestId) {
+      if (JSON.stringify(prev.receipt.mapping) !== JSON.stringify(s.receipt.mapping)) flag('INV-T08', 'receipt mapping rewritten after registration');
+    }
+    if (prev.pendingReceipt && s.pendingReceipt && prev.pendingReceipt.requestId === s.pendingReceipt.requestId) {
+      if (JSON.stringify(prev.pendingReceipt.mapping) !== JSON.stringify(s.pendingReceipt.mapping)) flag('INV-T08', 'pendingReceipt mapping rewritten before consumption');
+    }
+    // consumption linkage: completedAt must come from the registered pending mapping
+    if (req && prev.request && prev.request.id === req.id &&
+        prev.request.completedAt === undefined && req.completedAt !== undefined) {
+      const pr = prev.pendingReceipt;
+      if (!pr || pr.requestId !== req.id) flag('INV-T08', 'completedAt set without a registered pending receipt');
+      else if (!pr.mapping.ok) flag('INV-T08', 'completedAt set from an unverified mapping');
+      else {
+        if (req.completedAt !== pr.mapping.logical) flag('INV-T08', `completedAt ${req.completedAt} != registered mapping ${pr.mapping.logical}`);
+        if (req.mappingSource !== pr.mapping.source) flag('INV-T08', `mappingSource ${req.mappingSource} != registered ${pr.mapping.source}`);
+      }
+    }
+  }
 
-  // ---- INV-T13 (two commits, single reward)
+  // ---- INV-T13 (two commits, single reward per transition)
   if (s.rewards.rewarded > s.rewards.completed) flag('INV-T13', 'REWARDED without COMPLETED');
-  if (s.rewards.gold > 1) flag('INV-T13', 'GOLD rewarded more than once');
   if (req && req.status === 'REWARDED' && req.completedAt === undefined) flag('INV-T13', 'REWARDED without completedAt');
   if (s.lastTerminalSeq >= s.nextSeq) flag('INV-T13', 'terminal watermark not below nextSeq');
+  if (prev) {
+    const dr = s.rewards.rewarded - prev.rewards.rewarded;
+    const dc = s.rewards.completed - prev.rewards.completed;
+    const dg = s.rewards.gold - prev.rewards.gold;
+    const dq = s.rewards.quota - prev.rewards.quota;
+    if (dr < 0 || dc < 0 || dg < 0 || dq < 0) flag('INV-T13', 'reward counters regressed');
+    if (dr > 1 || dc > 1) flag('INV-T13', 'more than one reward committed in a single transition');
+    if (dr !== dc) flag('INV-T13', 'REWARDED/COMPLETED commit counts diverged');
+    if (dg + dq > 1) flag('INV-T13', 'multiple target rewards in a single transition');
+    if (dr === 1) {
+      if (!(req && req.status === 'REWARDED')) flag('INV-T13', 'reward increment without REWARDED terminal');
+      if (prev.request && prev.request.id === (req?.id ?? '') && prev.request.status === 'REWARDED') {
+        flag('INV-T13', 'terminal request rewarded twice');
+      }
+      if (dg === 1 && req?.targetKind !== 'GOLD') flag('INV-T13', 'GOLD counter without GOLD request');
+      if (dq === 1 && req?.targetKind === 'GOLD') flag('INV-T13', 'quota counter without non-GOLD request');
+    } else if (dg === 1 || dq === 1) {
+      flag('INV-T13', 'target counter increment outside a reward transition');
+    }
+  }
 
   // ---- INV-T04 (unexplained AHEAD must freeze; explained AHEAD needs a source)
   if (s.time.mode === 'PF' && s.time.active && s.diag.includes('AHEAD_UNEXPLAINED') && s.persistence !== 'FROZEN') {
     flag('INV-T04', 'AHEAD_UNEXPLAINED without frozen persistence');
   }
 
-  // ---- INV-T03 (a PF line is always backed by a recorded anchor generation)
+  // ---- INV-T03 (a PF line is backed by the same-generation anchor record)
   if (s.time.mode === 'PF' && s.time.active) {
     const last = s.time.anchors[s.time.anchors.length - 1];
-    if (!last || last.L !== s.time.active.L || last.m !== s.time.active.m) {
+    if (!last || last.L !== s.time.active.L || last.m !== s.time.active.m || last.w !== s.time.active.w || last.gen !== s.time.gen) {
       flag('INV-T03', 'active PF line has no matching anchor generation');
     }
   }
@@ -133,7 +196,23 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     }
   }
 
-  // ---- INV-T14 (migration only with a clean transaction surface)
+  // ---- INV-T14 (migration only with a clean transaction surface; responsibility
+  // gates are checked on the pre-transition state)
+  if (prev && s.diag.includes('MIGRATED') && !prev.diag.includes('MIGRATED')) {
+    const open: string[] = [];
+    if (!prev.visible) open.push('hidden');
+    if (prev.hideQueue > 0) open.push('hideQueue');
+    // NOTE: a queued SHOW task is deliberately NOT a gate term here: the frozen
+    // migrateGate (visible/hideQueue/claims/offline/ad) does not include it and the
+    // restore-pipeline MIGRATE step can legally run with a queued SHOW task; the
+    // asymmetry against the direct MIGRATE event (fifoBusy rejects) is recorded as
+    // OBS-03 in the rework report instead of being asserted as an invariant.
+    if (prev.restore && prev.restore.step !== 'MIGRATE') open.push('restore');
+    if (prev.offline) open.push('offline');
+    if (prev.claims.some(c => !c.consumed)) open.push('pendingClaim');
+    if (prev.request && ACTIVE.includes(prev.request.status)) open.push('activeAd');
+    if (open.length > 0) flag('INV-T14', `MIGRATED with open responsibility: ${open.join(',')}`);
+  }
   if (prev && s.diag.includes('MIGRATED') && !prev.diag.includes('MIGRATED') &&
       s.persistence === 'FROZEN' && s.storageReason === 'MIGRATION_FAILED') {
     flag('INV-T14', 'migrated while frozen by MIGRATION_FAILED');
@@ -150,3 +229,52 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
 
   return v;
 }
+
+/**
+ * Independent re-implementation of the two legal evidence axes (used by INV-T08
+ * registration recompute). This mirrors the F07-R4 design rules — front request
+ * line first, then the frozen away-wall axis — but is derived from the design
+ * text, not by calling the model's mapReceipt.
+ */
+function expectedMapping(prev: ModelState, req: NonNullable<ModelState['request']>, mIn: number | undefined, wIn: number | undefined, cfg: Config): Mapping {
+  const m = mIn;
+  const w = wIn;
+  if (req.born === 'CURSOR') return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+  // 1) front request line (strict same line on the creation generation)
+  if (prev.visible && prev.time.mode === 'PF' && req.anchor && !req.broken && m !== undefined && SAFE(m) && m >= req.anchor.m) {
+    if (w !== undefined) {
+      if (!SAFE(w)) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+      if (prev.highWater - w > cfg.tol) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+      if (Math.abs((m - req.anchor.m) - (w - req.anchor.w)) > cfg.tol) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    }
+    const L = req.anchor.L + (m - req.anchor.m);
+    if (!SAFE(L)) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    return { ok: true, logical: L, source: 'FRONT_LINEAR' };
+  }
+  // 2) frozen background wall axis
+  const aw = prev.time.away;
+  if (!prev.visible && aw && w !== undefined && SAFE(w)) {
+    if (prev.highWater - w > cfg.tol) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    const offset = w - aw.startWall;
+    if (offset < 0) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    if (m !== undefined && SAFE(m) && m >= aw.startMono && Math.abs(offset - (m - aw.startMono)) > cfg.tol) {
+      return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+    }
+    const L = aw.startedAt + offset;
+    return SAFE(L) ? { ok: true, logical: L, source: 'AWAY_WALL' } : { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+  }
+  return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
+}
+
+// Exported for the PC-03 dedup-equivalence evidence: two states that only differ in
+// behavior-irrelevant execution bookkeeping still share assertions on the frozen
+// fields below (kept here so the proof table can reference the same list).
+export const TRANSITION_READ_FIELDS = [
+  'cursor', 'highWater', 'visible', 'version', 'phase', 'persistence', 'storageReason', 'clockFrozen',
+  'time.mode', 'time.active', 'time.suspended', 'time.away', 'time.anchors', 'time.gen', 'time.fallback',
+  'notifications', 'claims', 'hideQueue', 'showTasks', 'restore', 'offline', 'reports', 'request',
+  'session', 'receipt', 'pendingReceipt', 'watchdog', 'nextSeq', 'lastTerminalSeq', 'migrateRequested',
+  'epoch', 'deleted', 'advanceLedger', 'basisLedger', 'diag', 'rewards', 'configVersion',
+] as const;
+
+export type { Basis };

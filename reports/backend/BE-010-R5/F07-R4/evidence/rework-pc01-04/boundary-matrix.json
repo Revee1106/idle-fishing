@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "id": "BND-01a",
+   "name": "online gate H-w=tol ms accepted",
+   "expect": "accepted",
+   "actual": "accepted",
+   "pass": true,
+   "events": "TICK(2000,3000) H=5000 tol=2000"
+  },
+  {
+   "id": "BND-01b",
+   "name": "online gate H-w=tol+1 rejected CLOCK_ERROR",
+   "expect": "CLOCK_ERROR",
+   "actual": "CLOCK_ERROR",
+   "pass": true,
+   "events": "TICK(2000,2999) H=5000 tol=2000"
+  },
+  {
+   "id": "BND-01c",
+   "name": "online gate H-w=0 accepted",
+   "expect": "accepted",
+   "actual": "accepted",
+   "pass": true,
+   "events": "TICK(2000,5000)"
+  },
+  {
+   "id": "BND-02a",
+   "name": "recovery gate w=H-1 freezes (strict wall>=highWater)",
+   "expect": "ERROR+clockFrozen",
+   "actual": "ERROR+frozen",
+   "pass": true,
+   "events": "RESTORE_STEP(600,1099) H=1100"
+  },
+  {
+   "id": "BND-02b",
+   "name": "recovery gate w=H accepted",
+   "expect": "not ERROR",
+   "actual": "RUNNING",
+   "pass": true,
+   "events": "RESTORE_STEP(600,1100)"
+  },
+  {
+   "id": "BND-02c",
+   "name": "recovery gate w=H+1 accepted",
+   "expect": "not ERROR",
+   "actual": "RUNNING",
+   "pass": true,
+   "events": "RESTORE_STEP(600,1101)"
+  },
+  {
+   "id": "BND-03a",
+   "name": "completedAt=expiresAt-1 rewarded",
+   "expect": "REWARDED@76999",
+   "actual": "REWARDED@76999",
+   "pass": true,
+   "events": "BEGIN_AD(0,17000) LAUNCH RECEIPT(59999,76999) TICK"
+  },
+  {
+   "id": "BND-03b",
+   "name": "completedAt=expiresAt rewarded (inclusive edge)",
+   "expect": "REWARDED@77000",
+   "actual": "REWARDED@77000",
+   "pass": true,
+   "events": "BEGIN_AD(0,17000) LAUNCH RECEIPT(60000,77000) TICK"
+  },
+  {
+   "id": "BND-03c",
+   "name": "completedAt=expiresAt+1 rejected AD_EXPIRED",
+   "expect": "FAILED/AD_EXPIRED",
+   "actual": "FAILED/AD_EXPIRED",
+   "pass": true,
+   "events": "BEGIN_AD(0,17000) LAUNCH RECEIPT(60001,77001) TICK"
+  },
+  {
+   "id": "BND-04a",
+   "name": "front drift = tol accepted (rewarded)",
+   "expect": "REWARDED",
+   "actual": "REWARDED",
+   "pass": true,
+   "events": "RECEIPT(60000,79000) TICK"
+  },
+  {
+   "id": "BND-04b",
+   "name": "front drift = tol+1 rejected AD_TIME_UNVERIFIED",
+   "expect": "FAILED/AD_TIME_UNVERIFIED",
+   "actual": "FAILED/AD_TIME_UNVERIFIED",
+   "pass": true,
+   "events": "RECEIPT(60000,79001) TICK"
+  },
+  {
+   "id": "BND-05a",
+   "name": "watchdog at due-1 rejected NOT_DUE",
+   "expect": "NOT_DUE",
+   "actual": "NOT_DUE",
+   "pass": true,
+   "events": "WATCHDOG(66099) due=66100"
+  },
+  {
+   "id": "BND-05b",
+   "name": "watchdog at due ends AD_ABANDONED",
+   "expect": "FAILED/AD_ABANDONED",
+   "actual": "FAILED/AD_ABANDONED",
+   "pass": true,
+   "events": "WATCHDOG(66100)"
+  },
+  {
+   "id": "BND-06a",
+   "name": "e0=-500: birth line keeps createdAt=L(m) below cursor",
+   "expect": "createdAt=10100 < C=10500",
+   "actual": "createdAt=10100 C=10500",
+   "pass": true,
+   "events": "BEGIN_AD(100,10600) seed C=10500 L0=10000"
+  },
+  {
+   "id": "BND-06b",
+   "name": "e0=-2500: business AHEAD stays explained while ad line stays pure",
+   "expect": "PROVEN, createdAt=10100, C-createdAt=2400>tol",
+   "actual": "born=PROVEN createdAt=10100",
+   "pass": true,
+   "events": "BEGIN_AD(100,12600) seed C=12500 chain 10000->12500"
+  },
+  {
+   "id": "BND-07a",
+   "name": "away-wall drift = tol accepted and rewarded",
+   "expect": "REWARDED/AWAY_WALL@35000",
+   "actual": "REWARDED/AWAY_WALL@35000",
+   "pass": true,
+   "events": "HIDE DEQ RECEIPT(32000,35000) SHOW DEQ RESTORE×8 TICK"
+  },
+  {
+   "id": "BND-07b",
+   "name": "away-wall drift = tol+1 rejected AD_TIME_UNVERIFIED",
+   "expect": "FAILED/AD_TIME_UNVERIFIED",
+   "actual": "FAILED/AD_TIME_UNVERIFIED",
+   "pass": true,
+   "events": "HIDE DEQ RECEIPT(32000,35001) SHOW DEQ RESTORE×8 TICK"
+  },
+  {
+   "id": "BND-08",
+   "name": "SAFE() rejects non-safe integers at the event boundary",
+   "expect": "TICK(Number.MAX_SAFE_INTEGER+2) rejected CLOCK_ERROR",
+   "actual": "CLOCK_ERROR",
+   "pass": true,
+   "events": "TICK(unsafe,unsafe)"
+  }
+ ]
+}

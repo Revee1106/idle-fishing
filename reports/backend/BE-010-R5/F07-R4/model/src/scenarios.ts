@@ -454,7 +454,205 @@ export const LC10B = (): Scenario => ({
   },
 });
 
+// ------------------------------------------------- PC-02 interleaving scenarios
+// Informational on the R3 interpreter: these are not REV closures; only the R4
+// candidate assertions are normative (checkR3 is intentionally a no-op and the
+// R3 run is kept for raw trace evidence only).
+
+export const IL01 = (): Scenario => ({
+  id: 'IL-01', title: 'PC-02: real HIDE1->SHOW1->HIDE2->SHOW2 interleaving with interrupted formal restore, ad receipt and reward',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'BEGIN_AD', m: 1100, w: 2100, target: 'SPEED' },   // ext 1 (other)
+    { k: 'LAUNCH', m: 1150, w: 2150 },                        // ext 2 (other)
+    { k: 'HIDE', m: 1200, w: 2200 },                          // flip H1
+    { k: 'DEQUEUE_HIDE', m: 1210, w: 2210 },                  // open offline (IO/confirm micro step)
+    { k: 'SHOW', m: 3200, w: 4200 },                          // flip S1
+    { k: 'DEQUEUE_SHOW', m: 3210, w: 4210 },                  // restore START (formal port)
+    { k: 'RESTORE_STEP', m: 3220, w: 4220 },                  // START -> LOCK
+    { k: 'RESTORE_STEP', m: 3230, w: 4230 },                  // LOCK -> ADV_OFFLINE
+    { k: 'HIDE', m: 3300, w: 4300 },                          // flip H2 while restore in flight
+    { k: 'RESTORE_STEP', m: 3400, w: 4400 },                  // ADV_OFFLINE -> interrupted (IO obstacle window)
+    { k: 'DEQUEUE_HIDE', m: 3410, w: 4410 },                  // reuse open session (confirm)
+    { k: 'SHOW', m: 5400, w: 6400 },                          // flip S2
+    { k: 'DEQUEUE_SHOW', m: 5410, w: 6410 },                  // new restore START
+    { k: 'RESTORE_STEP', m: 5420, w: 6420 },                  // START -> LOCK
+    { k: 'RESTORE_STEP', m: 5430, w: 6430 },                  // LOCK -> ADV_OFFLINE
+    { k: 'RESTORE_STEP', m: 5440, w: 6440 },                  // ADV_OFFLINE -> ADV_WORLD
+    { k: 'RESTORE_STEP', m: 5450, w: 6450 },                  // ADV_WORLD -> FINAL
+    { k: 'RESTORE_STEP', m: 5460, w: 6460 },                  // FINAL -> RESUME
+    { k: 'RESTORE_STEP', m: 5470, w: 6470 },                  // RESUME -> CONCLUDE
+    { k: 'RESTORE_STEP', m: 5480, w: 6480 },                  // CONCLUDE -> MIGRATE
+    { k: 'RESTORE_STEP', m: 5490, w: 6490 },                  // MIGRATE -> done
+    { k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 },  // ext 3 (other, receipt)
+    { k: 'TICK', m: 5510, w: 6510 },                          // ext 4 (other, confirm -> reward)
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.visible, true);
+    assert.equal(s.reports.length, 1);
+    assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2200, 6450]);
+    assert.equal(s.request?.status, 'REWARDED');
+    assert.equal(s.request?.completedAt, 6500);
+    assert.equal(s.rewards.quota, 1);
+    assert.equal(s.rewards.rewarded, 1);
+    assert.equal(s.claims[0]!.outcome, 'OWNED');
+    assert.equal(s.claims[1]?.outcome, 'OWNED');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const IL02 = (): Scenario => ({
+  id: 'IL-02', title: 'PC-02: real HIDE1->SHOW1->HIDE2->SHOW2 interleaving on the custom port (zero-pair claims, no offline)',
+  port: 'custom', seed: () => seedUnproven(10000, 10000, 0, 10000), requireCleanInvariants: true,
+  events: [
+    { k: 'BEGIN_AD', m: 0, w: 10000, target: 'SPEED' },      // ext 1 (other, exact C==w birth)
+    { k: 'LAUNCH', m: 100, w: 10100 },                        // ext 2 (other)
+    { k: 'HIDE', m: 200, w: 10200 },                          // flip H1
+    { k: 'SHOW', m: 200, w: 10200 },                          // flip S1 (same-instant pair)
+    { k: 'DEQUEUE_HIDE', m: 300, w: 10300 },                  // b<=a -> ZERO (confirm)
+    { k: 'DEQUEUE_SHOW', m: 350, w: 10350 },                  // custom resume (micro step)
+    { k: 'HIDE', m: 5300, w: 15300 },                         // flip H2
+    { k: 'SHOW', m: 5300, w: 15300 },                         // flip S2 (same-instant pair)
+    { k: 'DEQUEUE_HIDE', m: 5400, w: 15400 },                 // ZERO (confirm)
+    { k: 'DEQUEUE_SHOW', m: 5450, w: 15450 },                 // custom resume
+    { k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 15500 }, // ext 3 (other, receipt)
+    { k: 'TICK', m: 5600, w: 15600 },                         // ext 4 (other, confirm -> reward)
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.visible, true);
+    assert.equal(s.offline, undefined);
+    assert.equal(s.request?.status, 'REWARDED');
+    assert.equal(s.request?.completedAt, 15500);
+    assert.equal(s.rewards.quota, 1);
+    assert.equal(s.claims[0]!.outcome, 'ZERO');
+    assert.equal(s.claims[1]!.outcome, 'ZERO');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+// --------------------------------------------------------- preserved contracts
+
+export const COLD01 = (): Scenario => ({
+  id: 'COLD-01', title: 'cold start with historical lag: BEGIN_AD succeeds, untrusted receipt ends FAILED/AD_TIME_UNVERIFIED without reward (r4-time-evidence:358-381 contract)',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'CRASH', m: 0, w: 1000 },
+    ...restoreSteps(100, 1100),
+    { k: 'TICK', m: 150, w: 1300 },                         // wall offset vs the fallback line: no exact C==w alignment
+    { k: 'BEGIN_AD', m: 200, w: 1350, target: 'SPEED' },   // C>wall after cold start -> CURSOR birth
+    { k: 'LAUNCH', m: 250, w: 1400 },
+    { k: 'RECEIPT', result: 'COMPLETED', m: 300, w: 1450 },
+    { k: 'TICK', m: 350, w: 1500 },
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.request?.born, 'CURSOR');
+    assert.equal(s.request?.status, 'FAILED');
+    assert.equal(s.request?.failureCode, 'AD_TIME_UNVERIFIED');
+    assert.equal(s.request?.completedAt, undefined);
+    assert.equal(s.rewards.rewarded, 0);
+    assert.equal(s.rewards.quota, 0);
+    assert.ok(s.diag.includes('AD_TIME_UNVERIFIED'));
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const MRG01 = (): Scenario => ({
+  id: 'MRG-01', title: 'legal migration on a clean surface completes (INV-T14 positive)',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [{ k: 'MIGRATE', m: 100, w: 1100 }],
+  checkR4: s => {
+    noFrozen(s);
+    assert.ok(s.diag.includes('MIGRATED'));
+    assert.equal(s.configVersion, 2);
+    assert.equal(s.persistence, 'READY');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const GEN01 = (): Scenario => ({
+  id: 'GEN-01', title: 'NEWGEN isolation: business day/gen reset keeps prior reward counts but clears the ad request and claims',
+  port: 'custom', seed: () => seedUnproven(17000, 17000, 0, 17000), requireCleanInvariants: true,
+  events: [
+    { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD' },
+    { k: 'LAUNCH', m: 150, w: 17100 },
+    { k: 'RECEIPT', result: 'COMPLETED', m: 250, w: 17200 },
+    { k: 'TICK', m: 300, w: 17250 },
+    { k: 'NEWGEN', m: 400, w: 60000 },
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.epoch, 2);
+    assert.equal(s.request, undefined);
+    assert.equal(s.claims.length, 0);
+    assert.equal(s.rewards.gold, 1);
+    assert.equal(s.rewards.rewarded, 1);
+    assert.equal(s.cursor, 60000);
+    assert.equal(s.time.mode, 'PF');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const DEL01 = (): Scenario => ({
+  id: 'DEL-01', title: 'DELETE isolation: an in-flight ad request and claims are cleared, time drops to UN',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'BEGIN_AD', m: 100, w: 1100, target: 'SPEED' },
+    { k: 'LAUNCH', m: 150, w: 1150 },
+    { k: 'DELETE', m: 200, w: 1200 },
+  ],
+  checkR4: s => {
+    assert.equal(s.deleted, true);
+    assert.equal(s.request, undefined);
+    assert.equal(s.session, undefined);
+    assert.equal(s.claims.length, 0);
+    assert.equal(s.time.mode, 'UN');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const REW01 = (): Scenario => ({
+  id: 'REW-01', title: 'hidden recovery FINAL must keep the session (interval #2 ownership) and merge into one report on the next visible recovery',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'HIDE', m: 1000, w: 2000 },
+    { k: 'DEQUEUE_HIDE', m: 1000, w: 2000 },   // OWNED: offline(2000) opens
+    { k: 'SHOW', m: 1500, w: 2500 },
+    { k: 'DEQUEUE_SHOW', m: 1500, w: 2500 },   // restore START
+    { k: 'RESTORE_STEP', m: 1600, w: 2600 },
+    { k: 'RESTORE_STEP', m: 1700, w: 2700 },
+    { k: 'RESTORE_STEP', m: 1800, w: 2800 },   // ADV_OFFLINE -> ADV_WORLD
+    { k: 'RESTORE_STEP', m: 1900, w: 2900 },   // ADV_WORLD -> FINAL
+    { k: 'HIDE', m: 2000, w: 3000 },           // interval #2 begins while FINAL is pending
+    { k: 'DEQUEUE_HIDE', m: 2100, w: 3100 },   // reuse the open session (BE-009)
+    { k: 'RESTORE_STEP', m: 2200, w: 3200 },   // FINAL while hidden: session must stay open (REW-01 fix)
+    { k: 'SHOW', m: 5000, w: 6000 },
+    { k: 'DEQUEUE_SHOW', m: 5000, w: 6000 },
+    { k: 'RESTORE_STEP', m: 5100, w: 6100 },
+    { k: 'RESTORE_STEP', m: 5200, w: 6200 },
+    { k: 'RESTORE_STEP', m: 5300, w: 6300 },
+    { k: 'RESTORE_STEP', m: 5400, w: 6400 },
+    { k: 'RESTORE_STEP', m: 5500, w: 6500 },   // FINAL (visible): merged report [2000, 6400]
+    { k: 'RESTORE_STEP', m: 5600, w: 6600 },
+    { k: 'RESTORE_STEP', m: 5700, w: 6700 },
+    { k: 'RESTORE_STEP', m: 5800, w: 6800 },
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.visible, true);
+    assert.equal(s.phase, 'RUNNING');
+    assert.equal(s.reports.length, 1);
+    assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2000, 6400]);
+    assert.equal(s.offline, undefined);
+    assert.ok(s.claims.every(c => c.consumed));
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
 export const ALL_SCENARIOS: Scenario[] = [
   CE01(), CE02A(), CE02B(), CE03(), CE04(), CE05(), CE06(), CE07(), CE08(), CE09(), CE10(), CE11(),
   LC01(), LC04(), LC07(), LC10B(),
+  IL01(), IL02(), COLD01(), MRG01(), GEN01(), DEL01(), REW01(),
 ];

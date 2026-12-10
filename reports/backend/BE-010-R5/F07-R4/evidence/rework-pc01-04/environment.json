@@ -1,0 +1,14 @@
+{
+ "shellNode": "v24.20.0",
+ "platform": "win32",
+ "arch": "x64",
+ "execPath": "C:\\Program Files\\nodejs\\node.exe",
+ "note": "process.version of the executing shell node; the QoderCN agent host banner (Node v24.22.1) is NOT the execution environment",
+ "config": {
+  "tol": 2000,
+  "timeout": 60000,
+  "allowance": 3600000,
+  "maxOffline": 86400000
+ },
+ "generatedAtUtc": "2026-12-10T07:15:54.467Z"
+}

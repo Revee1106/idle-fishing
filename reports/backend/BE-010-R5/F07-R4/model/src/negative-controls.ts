@@ -1,11 +1,15 @@
 // Negative controls and invariant probes.
-// 1) Mutation controls: inject one known-wrong rule (the R3-era defect) into the
-//    R4 candidate and require the directed scenario assertions to reject it.
+// 1) Mutation controls: inject one known-wrong rule (the R3-era defect, plus the
+//    PC-04 rework corruptions) into the R4 candidate and require the directed
+//    scenario assertions to reject it.
 // 2) Violation probes: hand-built corrupted states must be detected by the
-//    independent invariant checker (one probe per INV-T01..T14).
-import { initialState, type ModelState } from './types.ts';
+//    independent invariant checker (INV-T01..T14; several INV have extra probes
+//    for the PC-04 strengthened transitions).
+// 3) legacyDetected on each probe: whether the PRE-REWORK checker (kept verbatim
+//    below) would have caught the same corruption — evidence for PC-04.
+import { initialState, clone, type ModelState, type Event } from './types.ts';
 import { checkInvariants } from './invariants.ts';
-import { runR4, CE01, CE02B, CE03, CE04, CE05, CE06, type Scenario } from './scenarios.ts';
+import { runR4, CE01, CE02B, CE03, CE04, CE05, CE06, CE11, IL01, REW01, type Scenario } from './scenarios.ts';
 import type { R4Options } from './r4-model.ts';
 
 export interface MutationCase { id: string; rev: string; opts: R4Options; scenario: () => Scenario }
@@ -18,6 +22,9 @@ export const MUTATIONS: MutationCase[] = [
   { id: 'MUT-04', rev: 'REV-04', opts: { evidenceLostBlocking: true }, scenario: CE04 },
   { id: 'MUT-05', rev: 'REV-05', opts: { birthCursorOnly: true }, scenario: CE05 },
   { id: 'MUT-06', rev: 'REV-06', opts: { recoveryTolGate: true }, scenario: CE06 },
+  { id: 'MUT-07', rev: 'PC-04/T14', opts: { migrateIgnoreGates: true }, scenario: CE11 },
+  { id: 'MUT-08', rev: 'PC-04/T08', opts: { receiptDoubleWrite: true }, scenario: IL01 },
+  { id: 'MUT-09', rev: 'REW-01/T06', opts: { finalClearsSession: true }, scenario: REW01 },
 ];
 
 export function runMutations(): MutationResult[] {
@@ -32,6 +39,10 @@ export function runMutations(): MutationResult[] {
     } catch (error) {
       detected = true;
       detail = (error as Error).message.split('\n')[0] ?? 'rejected';
+    }
+    if (!detected && log.violations.length > 0) {
+      detected = true;
+      detail = `invariants: ${log.violations.map(x => x.inv).join(',')}`;
     }
     out.push({ id: mut.id, rev: mut.rev, detected, detail });
   }
@@ -52,7 +63,39 @@ function withRequest(): ModelState {
   return s;
 }
 
-export interface ProbeCase { inv: string; make: () => { state: ModelState; prev?: ModelState } }
+function replay(seed: ModelState, events: Event[], port: 'formal' | 'custom'): ModelState {
+  let s = seed;
+  for (const ev of events) s = runR4(s, [ev], port).final;
+  return s;
+}
+
+const EV = {
+  hide: (m: number, w: number): Event => ({ k: 'HIDE', m, w }),
+  show: (m: number, w: number): Event => ({ k: 'SHOW', m, w }),
+  deqH: (m: number, w: number): Event => ({ k: 'DEQUEUE_HIDE', m, w }),
+  deqS: (m: number, w: number): Event => ({ k: 'DEQUEUE_SHOW', m, w }),
+  rs: (m: number, w: number): Event => ({ k: 'RESTORE_STEP', m, w }),
+  begin: (m: number, w: number): Event => ({ k: 'BEGIN_AD', m, w, target: 'SPEED' }),
+  launch: (m: number, w: number): Event => ({ k: 'LAUNCH', m, w }),
+};
+
+/** PRE-REWORK invariant checker, kept verbatim for legacyDetected comparison. */
+function legacyCheck(s: ModelState, prev?: ModelState): string[] {
+  const v: string[] = [];
+  if (s.receipt && s.pendingReceipt && s.receipt.requestId === s.pendingReceipt.requestId) {
+    if (JSON.stringify(s.receipt.mapping) !== JSON.stringify(s.pendingReceipt.mapping)) v.push('INV-T08');
+  }
+  if (prev && s.diag.includes('MIGRATED') && !prev.diag.includes('MIGRATED') &&
+      s.persistence === 'FROZEN' && s.storageReason === 'MIGRATION_FAILED') v.push('INV-T14');
+  const req = s.request;
+  if (req && req.born === 'CURSOR' && req.completedAt !== undefined) v.push('INV-T08');
+  return v;
+}
+
+export interface ProbeCase {
+  inv: string;
+  make: () => { state: ModelState; prev?: ModelState };
+}
 
 export const PROBES: ProbeCase[] = [
   {
@@ -76,6 +119,14 @@ export const PROBES: ProbeCase[] = [
     inv: 'INV-T03', make: () => {
       const s = base();
       s.time.active = { L: 999, m: 0, w: 1000 }; // no matching anchor generation
+      return { state: s };
+    },
+  },
+  {
+    inv: 'INV-T03', make: () => {
+      // PC-04: same L/m/w basis as the last anchor but a different generation
+      const s = base();
+      s.time.gen = 2; // last anchor gen stays 1
       return { state: s };
     },
   },
@@ -119,6 +170,26 @@ export const PROBES: ProbeCase[] = [
     },
   },
   {
+    inv: 'INV-T08', make: () => {
+      // PC-04: BOTH copies rewritten consistently — a same-state comparison passes,
+      // the registration-time recompute must reject it.
+      const prev = replay(base(), [
+        EV.begin(1100, 2100), EV.launch(1150, 2150),
+        EV.hide(1200, 2200), EV.deqH(1210, 2210),
+        EV.show(3200, 4200), EV.deqS(3210, 4210),
+        EV.rs(3220, 4220), EV.rs(3230, 4230), EV.rs(3240, 4240), EV.rs(3250, 4250),
+        EV.rs(3260, 4260), EV.rs(3270, 4270), EV.rs(3280, 4280), EV.rs(3290, 4290),
+        EV.rs(3300, 4300),
+      ], 'formal');
+      const legal = runR4(prev, [{ k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 }], 'formal').final;
+      const corrupt = clone(legal);
+      const wrong = { ok: true as const, logical: 7500, source: 'FRONT_LINEAR' as const };
+      corrupt.receipt = { ...corrupt.receipt!, mapping: wrong };
+      corrupt.pendingReceipt = { ...corrupt.pendingReceipt!, mapping: { ...wrong } };
+      return { state: corrupt, prev };
+    },
+  },
+  {
     inv: 'INV-T09', make: () => {
       const s = withRequest();
       s.request!.expiresAt = 100000; // widened window
@@ -156,6 +227,23 @@ export const PROBES: ProbeCase[] = [
     },
   },
   {
+    inv: 'INV-T13', make: () => {
+      // PC-04: terminal request rewarded a second time (per-transition delta check)
+      const prev = base();
+      prev.cursor = 6000;
+      prev.highWater = 6000;
+      prev.request = {
+        id: '1:ad:9', seq: 9, status: 'REWARDED', createdAt: 1000, expiresAt: 61000,
+        born: 'PROVEN', anchor: { L: 1000, m: 0, w: 1000 }, createdMono: 0, targetKind: 'SPEED', quotaDay: 0,
+        completedAt: 5000, mappingSource: 'FRONT_LINEAR',
+      };
+      prev.rewards = { gold: 0, quota: 1, completed: 1, rewarded: 1 };
+      const s = clone(prev);
+      s.rewards = { gold: 0, quota: 2, completed: 2, rewarded: 2 };
+      return { state: s, prev };
+    },
+  },
+  {
     inv: 'INV-T14', make: () => {
       const prev = base();
       const s = base();
@@ -165,15 +253,41 @@ export const PROBES: ProbeCase[] = [
       return { state: s, prev };
     },
   },
+  {
+    inv: 'INV-T14', make: () => {
+      // PC-04: migration while an ad is active (the MUT-07 behavior must be rejected)
+      const prev = replay(base(), [EV.begin(1100, 2100), EV.launch(1150, 2150)], 'formal');
+      const s = clone(prev);
+      s.configVersion += 1;
+      s.diag.push('MIGRATED');
+      return { state: s, prev };
+    },
+  },
+  {
+    inv: 'INV-T14', make: () => {
+      // PC-04: migration with an unconsumed claim / hidden background duty
+      const prevState = replay(base(), [EV.hide(100, 1100)], 'formal');
+      const s = clone(prevState);
+      s.configVersion += 1;
+      s.diag.push('MIGRATED');
+      return { state: s, prev: prevState };
+    },
+  },
 ];
 
-export interface ProbeResult { inv: string; detected: boolean }
+export interface ProbeResult { inv: string; detected: boolean; legacyDetected: boolean; detail: string }
 
 export function runProbes(): ProbeResult[] {
   return PROBES.map(p => {
     const { state, prev } = p.make();
     const violations = checkInvariants(state, { tol: 2000, timeout: 60000, allowance: 3600000, maxOffline: 86400000 }, prev);
-    return { inv: p.inv, detected: violations.some(x => x.inv === p.inv) };
+    const legacy = legacyCheck(state, prev);
+    return {
+      inv: p.inv,
+      detected: violations.some(x => x.inv === p.inv),
+      legacyDetected: legacy.includes(p.inv),
+      detail: violations.map(x => `${x.inv}:${x.detail}`).join(' | ') || 'none',
+    };
   });
 }
 
@@ -193,14 +307,10 @@ export const POSITIVES: PositiveCase[] = [
   { inv: 'INV-T09', predicate: s => s.request !== undefined && s.request.expiresAt - s.request.createdAt === 60000, scenario: () => CE05() },
   { inv: 'INV-T10', predicate: s => s.reports.every(r => r.startedAt <= r.endedAt && r.endedAt <= s.cursor), scenario: () => CE01() },
   { inv: 'INV-T11', predicate: s => s.request?.born === 'PROVEN' && s.request.createdAt === s.request.anchor?.L, scenario: () => CE05() },
-  { inv: 'INV-T12', predicate: s => s.claims.every(c => !c.consumed || ['OWNED', 'ZERO', 'COVERED'].includes(c.outcome ?? '')), scenario: () => CE10() },
-  { inv: 'INV-T13', predicate: s => s.request?.status === 'REWARDED' && s.rewards.rewarded === s.rewards.completed, scenario: () => LC04() },
-  { inv: 'INV-T14', predicate: s => s.storageReason === 'MIGRATION_FAILED', scenario: () => CE11() },
+  { inv: 'INV-T12', predicate: s => s.claims.every(c => !c.consumed || ['OWNED', 'ZERO', 'COVERED'].includes(c.outcome ?? '')), scenario: () => requireScenario('CE-10') },
+  { inv: 'INV-T13', predicate: s => s.request?.status === 'REWARDED' && s.rewards.rewarded === s.rewards.completed && s.rewards.rewarded === 2, scenario: () => requireScenario('LC-04') },
+  { inv: 'INV-T14', predicate: s => s.diag.includes('MIGRATED') && s.persistence === 'READY' && s.configVersion === 2, scenario: () => requireScenario('MRG-01') },
 ];
-
-function CE10() { return requireScenario('CE-10'); }
-function CE11() { return requireScenario('CE-11'); }
-function LC04() { return requireScenario('LC-04'); }
 
 import { ALL_SCENARIOS } from './scenarios.ts';
 function requireScenario(id: string): Scenario {

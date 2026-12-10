@@ -22,6 +22,10 @@ export interface R4Options {
   evidenceLostBlocking?: boolean; // MUT-04: R3 foreground EVIDENCE_LOST without terminal
   birthCursorOnly?: boolean;      // MUT-05: R3 createAdRequest birth binding without exact C==w
   recoveryTolGate?: boolean;      // MUT-06: R3 unified H-w<=tol recovery gate
+  migrateIgnoreGates?: boolean;   // MUT-07: wrong migration despite open responsibility
+  receiptDoubleWrite?: boolean;   // MUT-08: consistent corruption of receipt AND pendingReceipt
+  finalClearsSession?: boolean;   // MUT-09: REW-01 legacy behavior — FINAL while hidden closes
+                                  // the session and leaves the hidden interval unowned (INV-T06)
 }
 const NO_OPTIONS: R4Options = {};
 
@@ -408,9 +412,18 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
     case 'FINAL': {
       const session = s.offline;
       if (!session) { r.step = 'RESUME'; return; }
+      if (!s.visible && !opts.finalClearsSession) {
+        // REW-01 fix: a hidden app must not finalize the interval on the recovery
+        // tail. Keep the open session (same rule as the ADV_OFFLINE interruption),
+        // so the ongoing hidden interval stays owned; a later visible recovery
+        // merges both intervals into one non-overlapping report (CE-10 semantics).
+        s.phase = 'BACKGROUND';
+        s.restore = undefined;
+        return;
+      }
       s.reports.push({ id: `${s.epoch}:report:${s.nextSeq}`, startedAt: session.startedAt, endedAt: s.cursor, deadline: session.deadline });
       s.offline = undefined;
-      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; } // final report stays, interval #2 is pending
+      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; } // MUT-09 legacy: interval #2 left unowned
       r.step = 'RESUME';
       return;
     }
@@ -556,9 +569,15 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         const req = s.request;
         if (!req || !s.session || s.session.requestId !== req.id || s.session.settled) return { s: sIn, rejected: 'NO_SESSION' };
         s.session.settled = true;
-        const mapping = mapReceipt(s, ev, cfg);
+        let mapping = mapReceipt(s, ev, cfg);
+        if (opts.receiptDoubleWrite && mapping.ok) {
+          // MUT-08: corrupt both stored copies identically (a same-state comparison
+          // of receipt vs pendingReceipt cannot detect this; the independent
+          // registration-time recompute in invariants.ts must).
+          mapping = { ok: true, logical: mapping.logical + 1000, source: mapping.source };
+        }
         s.receipt = { requestId: req.id, result: ev.result, ...(ev.m === undefined ? {} : { mono: ev.m }), ...(ev.w === undefined ? {} : { wall: ev.w }), mapping, highWater: s.highWater };
-        s.pendingReceipt = { ...s.receipt };
+        s.pendingReceipt = { ...s.receipt, mapping: { ...mapping } };
         s.watchdog = undefined;
         return { s };
       }
@@ -606,6 +625,13 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         return { s };
       }
       case 'MIGRATE': {
+        if (opts.migrateIgnoreGates) {
+          // MUT-07: migrate while responsibility is still open (wrong behavior)
+          s.configVersion += 1;
+          s.migrateRequested = false;
+          pushDiag(s, 'MIGRATED');
+          return { s };
+        }
         if (fifoBusy(s)) return { s: sIn, rejected: 'BUSY' };
         s.migrateRequested = true;
         runMigrate(s);
