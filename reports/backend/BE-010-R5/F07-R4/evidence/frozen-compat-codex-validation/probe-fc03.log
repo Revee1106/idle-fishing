@@ -1,0 +1,13 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe-fc03.mjs
+✔ FC-T03: deadline minus one, exact deadline, plus one and 24-hour ceiling (21234.9242ms)
+✔ FC-T03: actual offline level-up changes the next allowance only (2296.3702ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23974.4005
+exit=0

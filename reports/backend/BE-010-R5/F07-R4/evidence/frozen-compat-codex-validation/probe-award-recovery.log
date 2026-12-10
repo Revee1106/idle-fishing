@@ -1,0 +1,41 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe-award-recovery.mjs
+✖ FC-T04/T06: final-write uncertainty without a slot cannot pay before recovery; two legitimate reports can then claim GOLD once (4988.5535ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5489.7718
+
+✖ failing tests:
+
+test at output\probe-award-recovery.mjs:232:1
+✖ FC-T04/T06: final-write uncertainty without a slot cannot pay before recovery; two legitimate reports can then claim GOLD once (4988.5535ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'save_generation.json': 'a568cbc7578506a7770e5f85bb2e53bf219455a61988a9dbeda8462a02acbe27',
+  +   'save_history_meta.json': '25fc1549920f178f2fd96e225b5f05c68c0c88618e72e77b0838e2f26da5850c',
+  -   'save_history_meta.json': 'f724e74094023451b14346789a420d4cdfabe2a93cca28cd7eac0f465900b008',
+      'save_slot_0.json': '7407832238445cd72cf0845d27ce9562923dea30e9ed8cefb324a64d6f1dfc21',
+  +   'save_slot_1.json': '8a096b9d230cabfa03a3b9f071a61f614caaec85a6450139994e56811f4b6729',
+  -   'save_slot_1.json': 'dbbb3f9170d7a4c607fc61a139692a01376197b743aa1924ae3ad867de3fe7d3',
+      'save_slot_2.json': '6237aff486b16a82d2434c3dc0d24e969292d75b818fb6ad847758d90f0d0a33',
+      'save_tx_state.json': null
+    }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe-award-recovery.mjs:276:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'save_generation.json': 'a568cbc7578506a7770e5f85bb2e53bf219455a61988a9dbeda8462a02acbe27', 'save_history_meta.json': '25fc1549920f178f2fd96e225b5f05c68c0c88618e72e77b0838e2f26da5850c', 'save_tx_state.json': null, 'save_slot_0.json': '7407832238445cd72cf0845d27ce9562923dea30e9ed8cefb324a64d6f1dfc21', 'save_slot_1.json': '8a096b9d230cabfa03a3b9f071a61f614caaec85a6450139994e56811f4b6729', 'save_slot_2.json': '6237aff486b16a82d2434c3dc0d24e969292d75b818fb6ad847758d90f0d0a33' },
+    expected: { 'save_generation.json': 'a568cbc7578506a7770e5f85bb2e53bf219455a61988a9dbeda8462a02acbe27', 'save_history_meta.json': 'f724e74094023451b14346789a420d4cdfabe2a93cca28cd7eac0f465900b008', 'save_tx_state.json': null, 'save_slot_0.json': '7407832238445cd72cf0845d27ce9562923dea30e9ed8cefb324a64d6f1dfc21', 'save_slot_1.json': 'dbbb3f9170d7a4c607fc61a139692a01376197b743aa1924ae3ad867de3fe7d3', 'save_slot_2.json': '6237aff486b16a82d2434c3dc0d24e969292d75b818fb6ad847758d90f0d0a33' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit=1

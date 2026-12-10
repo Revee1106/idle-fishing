@@ -1,0 +1,28 @@
+{
+  "history": {
+    "generation": "1",
+    "epoch": "a3513d77-61c1-4da8-b3db-fc1b0ee53186",
+    "revision": "13",
+    "candidate": "4f08b47780334de39a2a9d51d681ac4d38d4dd1733ee724a50a1bd4829b81cd8"
+  },
+  "tx": {
+    "generation": "1",
+    "epoch": "a3513d77-61c1-4da8-b3db-fc1b0ee53186",
+    "expectedRevision": "13",
+    "targetRevision": "14",
+    "slot": 1,
+    "candidate": "b0df7db2404af1ae3fad9dc96e5377185eaf2127de99bc2b210d7773e2ae96cd",
+    "requiresWriteVerification": true
+  },
+  "digests": {
+    "save_generation.json": "db7cdeef56f7a76b7d8b869fd35ac1b500c16d6e4101641e3752be38db5b7046",
+    "save_history_meta.json": "fc75d3df8b68db80f3e8596f6e10502cfcbb13b75c53208d05ba590186f5f675",
+    "save_tx_state.json": "922b2e328fbe804b30049e335e872df68edeeda8d035c9b7826542703da799e2",
+    "save_slot_0.json": "3b362c6470f6a265f7bb74e7dbd9893e50df314adc29f8f0d71c5941db3dcdfe",
+    "save_slot_1.json": "89eb60f48f4ff9a9db7da2ef7577c721b454bb67dd4490c5671536d8ec46ac92",
+    "save_slot_2.json": "72588eb9eb254b1ffa1474df0ad3e6085b93930e09be0a55afb9613f1bc1a79f"
+  },
+  "candidateRevision": "14",
+  "confirmedRevision": "13",
+  "runState": "OFFLINE_SETTLING"
+}

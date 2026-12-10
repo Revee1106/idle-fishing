@@ -1,0 +1,67 @@
+Four requested historical paths; ahead/behind is against local tracking refs.
+E:\idle-fishing
+root=E:/idle-fishing
+branch=main
+head=e91c378c6051a9a2974a8b537e51598c281bdb0d
+upstream=origin/main
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-backend
+root=E:/idle-fishing-backend
+branch=dev/be-010
+head=e0a4b3fd51d9cc1288cdcb85d34afbe5064a42ac
+upstream=origin/dev/be-010
+ahead/behind=0	6
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-frontend
+root=E:/idle-fishing-frontend
+branch=dev/fe-003
+head=ed676594e55c13761457df3818151fb158e8b6d6
+upstream=origin/dev/fe-003
+ahead/behind=0	7
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review
+root=E:/idle-fishing-review
+branch=
+head=1d7e7e89145a3798fce03beed9ffad5b39eb9b6c
+upstream=
+status(exit=0,count=31):
+?? reports/review/BE-000/DESIGN_ISSUES.md
+?? reports/review/BE-000/REVIEW_REPORT.md
+?? reports/review/BE-000/REWORK_PROMPT.md
+?? reports/review/BE-000/TEST_VERIFICATION.md
+?? reports/review/DESIGN_VECTOR_SUPPLEMENT.md
+?? reports/review/FE-000/DESIGN_ISSUES.md
+?? reports/review/FE-000/REVIEW_REPORT.md
+?? reports/review/FE-000/REWORK_PROMPT.md
+?? reports/review/FE-000/TEST_VERIFICATION.md
+?? reports/review/R1/BE-000-R1-P2/DESIGN_ISSUES.md
+?? reports/review/R1/BE-000-R1-P2/EVIDENCE_MANIFEST.sha256
+?? reports/review/R1/BE-000-R1-P2/REVIEW_REPORT.md
+?? reports/review/R1/BE-000-R1-P2/TEST_VERIFICATION.md
+?? reports/review/R1/BE-000-R1/DESIGN_ISSUES.md
+?? reports/review/R1/BE-000-R1/EVIDENCE_MANIFEST.sha256
+?? reports/review/R1/BE-000-R1/REVIEW_REPORT.md
+?? reports/review/R1/BE-000-R1/REWORK_PROMPT.md
+?? reports/review/R1/BE-000-R1/TEST_VERIFICATION.md
+?? reports/review/R1/PRE_REVIEW_READINESS.md
+?? reports/review/RESTORE_README.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/DESIGN_VECTOR_SUPPLEMENT.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/RESTORE_README.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/REVIEWER_TEMPLATE.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/backend/DESIGN_ISSUES.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/backend/REVIEW_REPORT.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/backend/REWORK_PROMPT.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/backend/TEST_VERIFICATION.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/frontend/DESIGN_ISSUES.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/frontend/REVIEW_REPORT.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/frontend/REWORK_PROMPT.md
+?? review-recovery/idle-fishing-first-review-recovery/idle-fishing-review-source/frontend/TEST_VERIFICATION.md
+stashCount=0
+Windows=Windows 10 Pro 22H2 build=19045.6466
+architecture=X64
+localTime=2026-12-10T23:14:12.3783285+08:00
+

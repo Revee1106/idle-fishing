@@ -1,0 +1,538 @@
+Additional top-level E:\idle-fishing* Git workspaces discovered before isolated setup. Recursive operating on their files was not used. Values are against local tracking refs.
+E:\idle-fishing-archive-be-001-r1
+root=E:/idle-fishing-archive-be-001-r1
+branch=archive/be-001-r1-review
+head=e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-archive-fe-001-r1
+root=E:/idle-fishing-archive-fe-001-r1
+branch=archive/fe-001-r1-review
+head=bff45e023e8446641eade50379213fca7d99ab7f
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-archive-fe003-20261208
+root=E:/idle-fishing-archive-fe003-20261208
+branch=archive/fe-003-final-review-20261207
+head=512f0f668af44583cada73cdbccfd70b05f81dfb
+upstream=origin/archive/fe-003-final-review-20261207
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-archive-rework06-astra
+root=E:/idle-fishing-archive-rework06-astra
+branch=archive/20261127-rework06-astra
+head=fc22f8fa42597c3563b44955df99340577e0fdcb
+upstream=origin/archive/20261127-rework06-astra
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-astra-r7-test
+root=E:/idle-fishing-astra-r7-test
+branch=
+head=8458cb34362cf3a207eed963355cdfcd6ba36ea7
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-astra-r8-test
+root=E:/idle-fishing-astra-r8-test
+branch=
+head=ff6941f013fefd385c904920d69c1b12d43742c6
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-astra-test-20261127
+root=E:/idle-fishing-astra-test-20261127
+branch=
+head=dda015cbc5ae698f3df406ea8ffbdd7f756332bc
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-be001
+root=E:/idle-fishing-be001
+branch=dev/be-001
+head=0e21bdf934c0ac74e6d93934496405bbf4d9970b
+upstream=origin/dev/be-001
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-be001-review-r1
+root=E:/idle-fishing-be001-review-r1
+branch=
+head=9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3
+upstream=
+status(exit=0,count=12):
+?? reports/review/BE-001-R1/ACCEPTANCE_CHECKLIST.md
+?? reports/review/BE-001-R1/CODE_REVIEW.md
+?? reports/review/BE-001-R1/CONFIG_RULE_COVERAGE.md
+?? reports/review/BE-001-R1/DESIGN_ISSUES.md
+?? reports/review/BE-001-R1/EVIDENCE_MANIFEST.sha256
+?? reports/review/BE-001-R1/REVIEW_REPORT.md
+?? reports/review/BE-001-R1/TEST_VERIFICATION.md
+?? reports/review/BE-001-R1/evidence/00-candidate-identity.txt
+?? reports/review/BE-001-R1/evidence/10-wpa-172-consumer-probe.mjs
+?? reports/review/BE-001-R1/evidence/11-wpb-adversarial-audit.mjs
+?? reports/review/BE-001-R1/evidence/11-wpb-adversarial-results.json
+?? reports/review/BE-001-R1/evidence/12-zero-modification-proof.txt
+stashCount=0
+E:\idle-fishing-design-v03
+root=E:/idle-fishing-design-v03
+branch=design/v0.3-contract-freeze
+head=b3b1e8d755b4149929449ff717f57409d24d3b72
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-evidence-20261127
+root=E:/idle-fishing-evidence-20261127
+branch=
+head=03639ab7511c0399439a63d9a50084c9aaf2600e
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-fe001
+root=E:/idle-fishing-fe001
+branch=dev/fe-001
+head=e59922025a16107b6b5019a43f09d090e81190da
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-fe001-review-r1
+root=E:/idle-fishing-fe001-review-r1
+branch=
+head=b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208
+upstream=
+status(exit=0,count=34):
+?? reports/review/FE-001-R1/ACCEPTANCE_CHECKLIST.md
+?? reports/review/FE-001-R1/CODE_REVIEW.md
+?? reports/review/FE-001-R1/DESIGN_ISSUES.md
+?? reports/review/FE-001-R1/EVIDENCE_MANIFEST.sha256
+?? reports/review/FE-001-R1/REVIEW_REPORT.md
+?? reports/review/FE-001-R1/TEST_VERIFICATION.md
+?? reports/review/FE-001-R1/UI_VERIFICATION.md
+?? reports/review/FE-001-R1/evidence/cdp-transport.mjs
+?? reports/review/FE-001-R1/evidence/chrome-review.json
+?? reports/review/FE-001-R1/evidence/chrome-review.mjs
+?? reports/review/FE-001-R1/evidence/controlled-api.mjs
+?? reports/review/FE-001-R1/evidence/default-s0.png
+?? reports/review/FE-001-R1/evidence/fe-web/fe001-web-e2e-results.json
+?? reports/review/FE-001-R1/evidence/fe-web/fe001-web-landscape-reports-overflow.png
+?? reports/review/FE-001-R1/evidence/fe-web/fe001-web-portrait-corrupt-drift.png
+?? reports/review/FE-001-R1/evidence/fe-web/fe001-web-portrait-home-overflow.png
+?? reports/review/FE-001-R1/evidence/identity.json
+?? reports/review/FE-001-R1/evidence/identity.py
+?? reports/review/FE-001-R1/evidence/independent-exits.json
+?? reports/review/FE-001-R1/evidence/landscape-real-pointer.png
+?? reports/review/FE-001-R1/evidence/narrow-safe-insets.png
+?? reports/review/FE-001-R1/evidence/node-review.mjs
+?? reports/review/FE-001-R1/evidence/portrait-preview-A.png
+?? reports/review/FE-001-R1/evidence/portrait-release-after-drift.png
+?? reports/review/FE-001-R1/evidence/regression.json
+?? reports/review/FE-001-R1/evidence/run-regression.py
+?? reports/review/FE-001-R1/evidence/s0-web/r1-green-modal.png
+?? reports/review/FE-001-R1/evidence/s0-web/r1-green-overview.png
+?? reports/review/FE-001-R1/evidence/s0-web/r1-green-perf24h.png
+?? reports/review/FE-001-R1/evidence/s0-web/r1-green-platform.png
+?? reports/review/FE-001-R1/evidence/s0-web/r1-green-web-results.json
+?? reports/review/FE-001-R1/evidence/s0-web/r5-recovery-overlay.png
+?? reports/review/FE-001-R1/evidence/worktree-proof.json
+?? reports/review/FE-001-R1/evidence/worktree-proof.py
+stashCount=0
+E:\idle-fishing-gate01
+root=E:/idle-fishing-gate01
+branch=archive/20261128-gate01-final
+head=bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-integration-home
+root=E:/idle-fishing-integration-home
+branch=
+head=dda015cbc5ae698f3df406ea8ffbdd7f756332bc
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-main-merge
+root=E:/idle-fishing-main-merge
+branch=merge/s0-gate01-main
+head=59ab7208d650049debf935451416f02d49bb0a7f
+upstream=origin/main
+ahead/behind=0	106
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be
+root=E:/idle-fishing-review-be
+branch=
+head=7d29b9c89d39d8f1c1ca5a7a91f79b1c671dfdc9
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009
+root=E:/idle-fishing-review-be009
+branch=
+head=7dbb21b13ec333242cce7400554e3ebe568b568b
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r2
+root=E:/idle-fishing-review-be009-r2
+branch=
+head=fde3bdb1d2d580ebccd2eb662dfe1c7aa7d6e95c
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r3
+root=E:/idle-fishing-review-be009-r3
+branch=
+head=c7a82de8443d155d1fd18a15691b3aa421fd5809
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r3-local
+root=E:/idle-fishing-review-be009-r3-local
+branch=
+head=c7a82de8443d155d1fd18a15691b3aa421fd5809
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r3-quality
+root=E:/idle-fishing-review-be009-r3-quality
+branch=
+head=c7a82de8443d155d1fd18a15691b3aa421fd5809
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r4
+root=E:/idle-fishing-review-be009-r4
+branch=
+head=22105606cc9fa717fa3cbd1b62b5e7db31d5a21a
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r4-r1
+root=E:/idle-fishing-review-be009-r4-r1
+branch=
+head=7dbb21b13ec333242cce7400554e3ebe568b568b
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r5
+root=E:/idle-fishing-review-be009-r5
+branch=
+head=686c7da15ef7cdec9e02bf98862927c3760999d3
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r6
+root=E:/idle-fishing-review-be009-r6
+branch=
+head=03c64fc6e1057c9cee8c813450d1b43b447384f4
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r6-opus
+root=E:/idle-fishing-review-be009-r6-opus
+branch=
+head=03c64fc6e1057c9cee8c813450d1b43b447384f4
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r6-opus-r1
+root=E:/idle-fishing-review-be009-r6-opus-r1
+branch=
+head=7dbb21b13ec333242cce7400554e3ebe568b568b
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be009-r6-r1
+root=E:/idle-fishing-review-be009-r6-r1
+branch=
+head=7dbb21b13ec333242cce7400554e3ebe568b568b
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-be010-f07-r3
+root=E:/idle-fishing-review-be010-f07-r3
+branch=
+head=71fd39334a3b7da2ac527095d08a06cd82634ef2
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe
+root=E:/idle-fishing-review-fe
+branch=
+head=6115f52e95866e577ac1424a8be8d8ab74c34253
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r1
+root=E:/idle-fishing-review-fe002-r1
+branch=
+head=5ada1ef4b951a55e0129f0b494d29de85141c24e
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r2
+root=E:/idle-fishing-review-fe002-r2
+branch=
+head=f90abf15707bf9de3916d55e282c9459f5e038b8
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r2-independent-web-mobile
+root=E:/idle-fishing-review-fe002-r2-independent-web-mobile
+branch=
+head=f90abf15707bf9de3916d55e282c9459f5e038b8
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r2-independent-wechatgame
+root=E:/idle-fishing-review-fe002-r2-independent-wechatgame
+branch=
+head=f90abf15707bf9de3916d55e282c9459f5e038b8
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r2-missing-tool
+root=E:/idle-fishing-review-fe002-r2-missing-tool
+branch=
+head=f90abf15707bf9de3916d55e282c9459f5e038b8
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r2-types
+root=E:/idle-fishing-review-fe002-r2-types
+branch=
+head=f90abf15707bf9de3916d55e282c9459f5e038b8
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r3
+root=E:/idle-fishing-review-fe002-r3
+branch=
+head=0b473acadb455633d8596033b9b96818a530dd37
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r4
+root=E:/idle-fishing-review-fe002-r4
+branch=
+head=93f2ed5eec4a48a8593a17d032a9c8c7b0b17a32
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe002-r5
+root=E:/idle-fishing-review-fe002-r5
+branch=
+head=66b702425a41a7cd64be2f7a09eac131fb845e39
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe003-final
+root=E:/idle-fishing-review-fe003-final
+branch=
+head=20f2e3746c14973dadb683ce8ee088670b2f3055
+upstream=
+status(exit=0,count=5):
+ M reports/frontend/FE-002-FINAL/evidence/probe-p1-02-review.json
+ M reports/frontend/FE-002-FINAL/evidence/r5-extra-review.json
+ M reports/frontend/FE-002-FINAL/evidence/retry-boundaries-review.json
+ M reports/frontend/FE-002-FINAL/evidence/retry-equivalent-handle-review.json
+ M reports/frontend/FE-002-FINAL/evidence/retry-rounds-review.json
+stashCount=0
+E:\idle-fishing-review-fe003-final-20261207-2215
+root=E:/idle-fishing-review-fe003-final-20261207-2215
+branch=
+head=20f2e3746c14973dadb683ce8ee088670b2f3055
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe003-final-incomplete-transfer
+root=E:/idle-fishing-review-fe003-final-incomplete-transfer
+fatal: No such ref: HEAD
+branch=
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+head=HEAD
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe003-r3
+root=E:/idle-fishing-review-fe003-r3
+branch=
+head=c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe003-r3-archive-01
+root=E:/idle-fishing-review-fe003-r3-archive-01
+branch=
+head=c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-review-fe003-r3-records
+root=E:/idle-fishing-review-fe003-r3-records
+branch=
+head=268e4f67e1208a8af58ff6287bf938af28f418ef
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-rework07
+root=E:/idle-fishing-rework07
+branch=dev/fe-000-rework07
+head=8458cb34362cf3a207eed963355cdfcd6ba36ea7
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-rework08
+root=E:/idle-fishing-rework08
+branch=dev/fe-000-rework08
+head=ff6941f013fefd385c904920d69c1b12d43742c6
+upstream=
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-v03-merge
+root=E:/idle-fishing-v03-merge
+branch=main
+head=94a306f2f1e1a4a8ae4d6b6e881a1c62dba44f26
+upstream=origin/main
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-be001-contracts
+root=E:/idle-fishing-verify-be001-contracts
+branch=handoff/be-001-contracts
+head=250f377f9df3ce8d1a4312f097268a51f61965ec
+upstream=origin/handoff/be-001-contracts
+ahead/behind=0	0
+status(exit=0,count=12):
+ M docs/interfaces/contracts.ts
+ M package-lock.json
+ M package.json
+ M packages/contracts/src/index.ts
+ M tsconfig.test.json
+?? verification/01-npm-ci.txt
+?? verification/02-typecheck-contracts.txt
+?? verification/03-build-contracts.txt
+?? verification/04-typecheck-consumers.txt
+?? verification/05-test-be001.txt
+?? verification/06-verify.txt
+?? verification/07-final-summary.txt
+stashCount=0
+E:\idle-fishing-verify-be001-final
+root=E:/idle-fishing-verify-be001-final
+branch=candidate/be-001
+head=9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3
+upstream=origin/candidate/be-001
+ahead/behind=0	0
+status(exit=0,count=11):
+?? verification-logs/01-install.txt
+?? verification-logs/02-build-contracts.txt
+?? verification-logs/03-typecheck-contracts.txt
+?? verification-logs/04-typecheck-config.txt
+?? verification-logs/05-build-config.txt
+?? verification-logs/06-typecheck-contracts-consumers.txt
+?? verification-logs/07-test-be001.txt
+?? verification-logs/08-verify-be001.txt
+?? verification-logs/09-verify.txt
+?? verification-logs/10-changed-files.txt
+?? verification-logs/11-blobs.txt
+stashCount=0
+E:\idle-fishing-verify-be001-r1-archive
+root=E:/idle-fishing-verify-be001-r1-archive
+branch=archive/be-001-r1-review
+head=e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee
+upstream=origin/archive/be-001-r1-review
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-be001-rework01
+root=E:/idle-fishing-verify-be001-rework01
+branch=candidate/be-001-rework01
+head=0e21bdf934c0ac74e6d93934496405bbf4d9970b
+upstream=origin/candidate/be-001-rework01
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-design-v03
+root=E:/idle-fishing-verify-design-v03
+branch=design/v0.3-contract-freeze
+head=7690bccaa6d5f40adf5ac3b4fc682b76cd7a9822
+upstream=origin/design/v0.3-contract-freeze
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-design-v03-rev2
+root=E:/idle-fishing-verify-design-v03-rev2
+branch=design/v0.3-contract-freeze
+head=b3b1e8d755b4149929449ff717f57409d24d3b72
+upstream=origin/design/v0.3-contract-freeze
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-fe001-final
+root=E:/idle-fishing-verify-fe001-final
+branch=candidate/fe-001
+head=b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208
+upstream=origin/candidate/fe-001
+ahead/behind=0	0
+status(exit=0,count=14):
+?? verification-logs/01-install.txt
+?? verification-logs/02-build-contracts.txt
+?? verification-logs/03-verify-contracts.txt
+?? verification-logs/04-build-cocos.txt
+?? verification-logs/s0-web/r1-green-modal.png
+?? verification-logs/s0-web/r1-green-overview.png
+?? verification-logs/s0-web/r1-green-perf24h.png
+?? verification-logs/s0-web/r1-green-platform.png
+?? verification-logs/s0-web/r1-green-web-results.json
+?? verification-logs/s0-web/r5-recovery-overlay.png
+?? verification-logs/web-e2e/fe001-web-e2e-results.json
+?? verification-logs/web-e2e/fe001-web-landscape-reports-overflow.png
+?? verification-logs/web-e2e/fe001-web-portrait-corrupt-drift.png
+?? verification-logs/web-e2e/fe001-web-portrait-home-overflow.png
+stashCount=0
+E:\idle-fishing-verify-fe001-r1-archive
+root=E:/idle-fishing-verify-fe001-r1-archive
+branch=archive/fe-001-r1-review
+head=bff45e023e8446641eade50379213fca7d99ab7f
+upstream=origin/archive/fe-001-r1-review
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-fe001-rework01
+root=E:/idle-fishing-verify-fe001-rework01
+branch=candidate/fe-001-rework01
+head=e59922025a16107b6b5019a43f09d090e81190da
+upstream=origin/candidate/fe-001-rework01
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-gate01-archive
+root=E:/idle-fishing-verify-gate01-archive
+branch=archive/20261128-gate01-final
+head=bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3
+upstream=origin/archive/20261128-gate01-final
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-rework07
+root=E:/idle-fishing-verify-rework07
+branch=candidate/fe-000-rework07
+head=8458cb34362cf3a207eed963355cdfcd6ba36ea7
+upstream=origin/candidate/fe-000-rework07
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+E:\idle-fishing-verify-rework08
+root=E:/idle-fishing-verify-rework08
+branch=candidate/fe-000-rework08
+head=ff6941f013fefd385c904920d69c1b12d43742c6
+upstream=origin/candidate/fe-000-rework08
+ahead/behind=0	0
+status(exit=0,count=0):
+stashCount=0
+

@@ -1,0 +1,6 @@
+be009	package.json	79ec15f5f10b9e917d78c6e9d55bae91ec6586757f7fb66aaa872a2ac546df01	MATCH
+be009	package-lock.json	9c4d0b682997449bddd6a639b0741fabbe4d3aadc9080e1e0c098d1678bc1ab6	MATCH
+be009	git diff --exit-code HEAD	exit=0	CLEAN
+be010-r4	package.json	bb773b407dc00ba64d2918e13d41bc1d60acd4426ac00a031245e8359244cbe9	MATCH
+be010-r4	package-lock.json	9c4d0b682997449bddd6a639b0741fabbe4d3aadc9080e1e0c098d1678bc1ab6	MATCH
+be010-r4	git diff --exit-code HEAD	exit=0	CLEAN

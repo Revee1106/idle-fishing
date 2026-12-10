@@ -1,0 +1,12 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe-economic.mjs
+✔ FC-T04/T05 counterexample: same-process adoption of uncertain final pays a new offline slice before online (2749.0157ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3204.0846
+exit=0

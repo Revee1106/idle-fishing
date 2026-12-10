@@ -1,0 +1,65 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe-v3.mjs
+✔ FC-T02/T05/T08: first SHOW lock, intermediate checkpoint, WORLD_ONLY interruption and resumed report (2733.1417ms)
+✔ FC-T04 final IO: before (885.4785ms)
+✔ FC-T04 final IO: committed (2436.1521ms)
+✔ FC-T04 final IO: failed (971.254ms)
+✔ FC-T04 final IO: uncertain-written (1845.4202ms)
+✔ FC-T04 final IO: uncertain-unwritten (1480.6034ms)
+✔ FC-T04 final IO: provider (716.5936ms)
+✔ FC-T04 final IO: ad-inflight (1167.005ms)
+✔ FC-T04 final IO: migration-inflight (984.2024ms)
+✖ FC-T03: deadline minus one, exact deadline, plus one and 24-hour ceiling (8954.511ms)
+✔ FC-T03: a real extension receipt is carried into exactly one next session (2719.7275ms)
+✖ FC-T03: actual offline level-up changes the next allowance only (8.218ms)
+✔ FC-T05 feasible primitive: real WORLD_ONLY catch-up can commit after a final report, with no offline object (1843.0279ms)
+✔ FC-T06/T08: two actual reports across reopen, each GOLD once, repository rejects wrong ID and sequence (6210.725ms)
+✔ FC-T07/T08: cross-midnight accounting, restart and delete same day (2326.0679ms)
+✔ FC-T07/T08: cross-midnight accounting, restart and delete next day (3124.3489ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38913.6874
+
+✖ failing tests:
+
+test at output\probe-v3.mjs:473:3
+✖ FC-T03: deadline minus one, exact deadline, plus one and 24-hour ceiling (8954.511ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":{"code":"CONFIG_INVALID","retryable":false,"issues":[{"path":"/config/offline/tiers/0/allowanceMs","code":"CFG08_OFFLINE_START","message":"first tier allowance must be 28800000","severity":"ERROR"}]}}
+      at release (file:///E:/idle-fishing-f07-validation-1796915908264/be010-r4/tests/backend/be-003/fixtures.ts:27:10)
+      at commandConfig (file:///E:/idle-fishing-f07-validation-1796915908264/be010-r4/tests/backend/be-008/fixtures.ts:123:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe-v3.mjs:476:21)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at output\probe-v3.mjs:524:3
+✖ FC-T03: actual offline level-up changes the next allowance only (8.218ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":{"code":"CONFIG_INVALID","retryable":false,"issues":[{"path":"/config/offline/tiers/1/allowanceMs","code":"CFG08_OFFLINE_MAX","message":"last tier must reach maxMs","severity":"ERROR"}]}}
+      at release (file:///E:/idle-fishing-f07-validation-1796915908264/be010-r4/tests/backend/be-003/fixtures.ts:27:10)
+      at commandConfig (file:///E:/idle-fishing-f07-validation-1796915908264/be010-r4/tests/backend/be-008/fixtures.ts:123:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe-v3.mjs:525:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1

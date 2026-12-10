@@ -1,0 +1,99 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe.mjs
+✖ FC-T02/T05/T08: first SHOW lock, intermediate checkpoint, WORLD_ONLY interruption and resumed report (3289.402ms)
+✔ FC-T04 final IO: before (918.5856ms)
+✔ FC-T04 final IO: committed (2620.9358ms)
+✖ FC-T04 final IO: failed (539.766ms)
+✖ FC-T04 final IO: uncertain-written (1373.5936ms)
+✔ FC-T04 final IO: uncertain-unwritten (1568.3939ms)
+✖ FC-T04 final IO: provider (342.1915ms)
+✔ FC-T04 final IO: ad-inflight (1663.7583ms)
+✖ FC-T04 final IO: migration-inflight (0.2818ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12786.0955
+
+✖ failing tests:
+
+test at output\probe.mjs:243:3
+✖ FC-T02/T05/T08: first SHOW lock, intermediate checkpoint, WORLD_ONLY interruption and resumed report (3289.402ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: accumulator
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:312:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at output\probe.mjs:318:5
+✖ FC-T04 final IO: failed (539.766ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SAVE_IO'
+  - 'IO_UNAVAILABLE'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:374:18)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SAVE_IO',
+    expected: 'IO_UNAVAILABLE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at output\probe.mjs:318:5
+✖ FC-T04 final IO: uncertain-written (1373.5936ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:412:14)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at output\probe.mjs:318:5
+✖ FC-T04 final IO: provider (342.1915ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"error":{"code":"NOT_RUNNING","retryable":false,"detail":"run state is BACKGROUND"}}
+      at ok (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:27:10)
+      at notifyAndWait (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:164:5)
+      at async TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:324:7)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at output\probe.mjs:318:5
+✖ FC-T04 final IO: migration-inflight (0.2818ms)
+  ReferenceError: Cannot access 'release' before initialization
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe.mjs:320:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+exit=1

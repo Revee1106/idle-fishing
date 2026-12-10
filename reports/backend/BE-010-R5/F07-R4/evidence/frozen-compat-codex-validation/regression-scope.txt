@@ -1,0 +1,26 @@
+REV 01..12 = 12 named rows
+INV-T01..14 = 14 IDs present
+R4-G01..10 = 10 named rows
+GATE-REG140 and BE-009 246 entries retained in fixed task
+| REV-01 P1 | CE-01 非零未拥有 claim 接管、真实零/已有覆盖、CLOCK_ERROR 后纠正；无 restore 前 showDone 假设 |
+| REV-02 P1 | CE-02A/B，C<a/=a/>a，合法报告/链/投影来源、无来源、0<Δ<δ，真实缺口与纯坐标偏移分开；大偏移原 F07-R2 反例不能误判零或静默放行 |
+| REV-03 P1 | CE-03，未知 a、wall 正常前推/大幅前推/回拨、b 缺证、建档物理合法；无 ONLINE 证据不得伪造推进；证明 b 分支实际可达性 |
+| REV-04 P1 | CE-04，前台单调重置/交叉校验失败、无 SHOW/回调，公平条件下终态且不发无证奖；合法连续广告及已登记可信/不可信回调对照 |
+| REV-05 P1 | CE-05，自定义合法 C==wall 首条 GOLD/BAIT/RESET/重复回调以及未证明滞后端口；原 R4 测试不改，建锚不以未确认提交为事实 |
+| REV-06 P1 | CE-06，在线 tol-1/tol/tol+1 与恢复/删除 H-1/H/H+1，非法样本；分别核对冻结门禁及零写入条件 |
+| REV-07 P2 | CE-07，旧通知采样保留、纠正后重采与反复失败、成功重入；不回填旧通知证据 |
+| REV-08 P2 | CE-08 跨世代慢/快漂移、偏差为零/容差内/外，away 可比及不可比 mono、恢复收尾；expiresAt-1/= /+1 对照，缺证不发奖；不未经授权改广告时钟契约 |
+| REV-09 P2 | CE-09，runAdvance IO 前/中/后、HIDE/SHOW 及提交失败交错；同一 m_b、快照与物理 createdAt 约束，合法下一条广告 |
+| REV-10 P2 | CE-10，HIDE1→SHOW1→HIDE2→SHOW2，0/1ms/3s/65s，重复/过期通知，最终报告 barrier 前/中/后；保留合法旧会话合并，区分前台恢复时间及未确认写盘 |
+| REV-11 P2 | CE-11，前台 activeAdPending 且热切、真实后台/PENDING 延后、已收尾迁移、迁移中 HIDE；保留原 MIGRATION_FAILED/旧配置补算顺序 |
+| REV-12 P2 | 全消费者/冷启动正式与自定义端口、所有 INV 与现有 ACC/GATE 逐项追踪；引用行号纠正、作废条款清单；未覆盖事项不得自评 PROVEN |
+| R4-G01 基线权限 | 任务启动/身份/交接已归档；固定 SHA 与文件所有权核验；受保护路径零 diff | 停止 / BLOCKED |
+| R4-G02 缺陷追踪 | 12/12 原 ID 有实际设计闭环证据、基线反例/设计缺口与修正合法对照，无未解决 P1/P2；不关闭 OBS 或历史缺口 | REWORK_REQUIRED / DESIGN_BLOCKED |
+| R4-G03 契约 | 实际冻结源码约束逐项对照；无新错误码、规则、容差、存档格式、历史测试变更；矛盾有明确处置 | DESIGN_BLOCKED |
+| R4-G04 状态/坐标 | 单一设计入口、类型/证据/通知配对与确认点完备；路径可达性、恢复/终态、迁移明确，无已知设计矛盾 | REWORK_REQUIRED |
+| R4-G05 模型 | 独立可重复执行、实际命令 exit 0；所有必验场景真实执行并通过模型断言，旧缺陷证据/相邻合法对照齐全；禁止虚假绿测 | MODEL_BLOCKED / REWORK_REQUIRED |
+| R4-G06 不变量/负控制 | INV-T01..14 全有映射及适用断言，至少5个负控制真实检出；条件证明/运行时未验证如实列明，无未解决必要模型不变量 | REWORK_REQUIRED |
+| R4-G07 组合覆盖 | §5.4 的可达种子、事件深度与关键微步骤、边界组合、统计/失败轨迹；无未处理合法失败或必验覆盖缺口 | MODEL_BLOCKED / REWORK_REQUIRED |
+| R4-G08 历史/回归计划 | 原 R4/A1/A2/BE-009 证据可追溯、冻结回归与未来 R5-B 验收覆盖保持；历史与运行时 NOT_RUN 区分 | EVIDENCE_BLOCKED |
+| R4-G09 文档与风险 | 权威入口/所有文档/模型/验收矩阵一致，冷启动 OBS 具体影响与待裁决项不隐藏；无未决规则冲突影响候选可判定性 | DESIGN_BLOCKED |
+| R4-G10 远端交付 | 实际候选完整 SHA、白名单 diff、原始证据和逐文件摘要独立读回；无未同步授权/材料 | GITHUB_SYNC_PENDING / EVIDENCE_BLOCKED |

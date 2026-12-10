@@ -1,0 +1,12 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe-award-recovery-v2.mjs
+✔ FC-T04/T06: final-write uncertainty without a slot cannot pay before recovery; two legitimate reports can then claim GOLD once (6806.9979ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7339.321
+exit=0

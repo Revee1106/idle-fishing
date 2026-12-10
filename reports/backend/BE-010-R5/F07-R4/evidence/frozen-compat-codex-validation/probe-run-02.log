@@ -1,0 +1,49 @@
+cwd=E:\idle-fishing-f07-validation-1796915908264
+command=node --test ./output/probe-v2.mjs
+✔ FC-T02/T05/T08: first SHOW lock, intermediate checkpoint, WORLD_ONLY interruption and resumed report (3071.3722ms)
+✔ FC-T04 final IO: before (951.0152ms)
+✔ FC-T04 final IO: committed (2588.6056ms)
+✖ FC-T04 final IO: failed (495.9105ms)
+✔ FC-T04 final IO: uncertain-written (1650.5033ms)
+✔ FC-T04 final IO: uncertain-unwritten (1041.7907ms)
+✔ FC-T04 final IO: provider (740.8771ms)
+✔ FC-T04 final IO: ad-inflight (1093.7325ms)
+✔ FC-T04 final IO: migration-inflight (912.1317ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13126.1561
+
+✖ failing tests:
+
+test at output\probe-v2.mjs:320:5
+✖ FC-T04 final IO: failed (495.9105ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   candidate: '1122e1e100417a65dd2c635d7244acab8270b0c7861cfc7d4fc9db36fb76bb07',
+  +   epoch: 'adaaf329-6e67-43ee-b453-1d7aafdfdafb',
+  +   expectedRevision: '4',
+  +   generation: '1',
+  +   requiresWriteVerification: true,
+  +   slot: 1,
+  +   targetRevision: '5'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-f07-validation-1796915908264/output/probe-v2.mjs:396:16)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { generation: '1', epoch: 'adaaf329-6e67-43ee-b453-1d7aafdfdafb', expectedRevision: '4', targetRevision: '5', slot: 1, candidate: '1122e1e100417a65dd2c635d7244acab8270b0c7861cfc7d4fc9db36fb76bb07', requiresWriteVerification: true },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1

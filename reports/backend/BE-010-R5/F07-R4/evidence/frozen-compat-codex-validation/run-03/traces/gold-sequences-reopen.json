@@ -1,0 +1,1815 @@
+[
+  {
+    "type": "snapshot",
+    "step": "reopened",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "14",
+      "candidate": "f7735a80fcdcb439487241678da226c079c27bc8368cb81572d3b4e8bee24432"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "778081357757686471e1ce5bb92e248960cc25c63f2e2fe927b05cf8e7d5e718",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "40c9c2d405ac422d836905ec2a9a52a52aeacc1a426b9b0593a44e103c2294c5",
+      "save_slot_1.json": "8dd2a6fab0da3e4043ad8e8cc936ee89d43c282258937cc428e8b46233a992af",
+      "save_slot_2.json": "c9539ace58588269c0071c329cd93b263b918773d13447c87a1d4ab804f9f40d"
+    },
+    "confirmedRevision": "14",
+    "runState": "RUNNING"
+  },
+  {
+    "type": "notify",
+    "event": "HIDE",
+    "wall": 1700000120000,
+    "state": "RUNNING"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "15",
+    "cursor": 1700000120000,
+    "offline": {
+      "acc": {
+        "achievementIds": [],
+        "attempts": "0",
+        "baitBought": {},
+        "baitOverflow": {},
+        "baitUsed": {},
+        "completedAttempts": "0",
+        "consumedBaitReferenceGold": "0",
+        "discoveryIds": [],
+        "empty": "0",
+        "failures": {
+          "HOOK": "0",
+          "LINE_OPERATION": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_OPERATION": "0",
+          "ROD_PHYSICAL": "0",
+          "STRENGTH": "0"
+        },
+        "fishValueGold": "0",
+        "fishingMs": 0,
+        "goldIn": "0",
+        "goldOut": "0",
+        "highlightArchiveIds": [],
+        "levels": "0",
+        "lostMs": 0,
+        "newFishAutoSaleGold": "0",
+        "pausedMs": 0,
+        "replacement": "0",
+        "successes": "0",
+        "xp": "0"
+      },
+      "allowanceMs": 28800000,
+      "deadline": 1700028920000,
+      "extensionMs": 0,
+      "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+      "settledUntil": 1700000120000,
+      "startedAt": 1700000120000
+    },
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "15",
+    "cursor": 1700000120000,
+    "offline": {
+      "acc": {
+        "achievementIds": [],
+        "attempts": "0",
+        "baitBought": {},
+        "baitOverflow": {},
+        "baitUsed": {},
+        "completedAttempts": "0",
+        "consumedBaitReferenceGold": "0",
+        "discoveryIds": [],
+        "empty": "0",
+        "failures": {
+          "HOOK": "0",
+          "LINE_OPERATION": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_OPERATION": "0",
+          "ROD_PHYSICAL": "0",
+          "STRENGTH": "0"
+        },
+        "fishValueGold": "0",
+        "fishingMs": 0,
+        "goldIn": "0",
+        "goldOut": "0",
+        "highlightArchiveIds": [],
+        "levels": "0",
+        "lostMs": 0,
+        "newFishAutoSaleGold": "0",
+        "pausedMs": 0,
+        "replacement": "0",
+        "successes": "0",
+        "xp": "0"
+      },
+      "allowanceMs": 28800000,
+      "deadline": 1700028920000,
+      "extensionMs": 0,
+      "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+      "settledUntil": 1700000120000,
+      "startedAt": 1700000120000
+    },
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "clock",
+    "wall": 1700000240000,
+    "mono": 240000
+  },
+  {
+    "type": "notify",
+    "event": "SHOW",
+    "wall": 1700000240000,
+    "state": "BACKGROUND"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "16",
+    "cursor": 1700000120000,
+    "offline": {
+      "acc": {
+        "achievementIds": [],
+        "attempts": "0",
+        "baitBought": {},
+        "baitOverflow": {},
+        "baitUsed": {},
+        "completedAttempts": "0",
+        "consumedBaitReferenceGold": "0",
+        "discoveryIds": [],
+        "empty": "0",
+        "failures": {
+          "HOOK": "0",
+          "LINE_OPERATION": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_OPERATION": "0",
+          "ROD_PHYSICAL": "0",
+          "STRENGTH": "0"
+        },
+        "fishValueGold": "0",
+        "fishingMs": 0,
+        "goldIn": "0",
+        "goldOut": "0",
+        "highlightArchiveIds": [],
+        "levels": "0",
+        "lostMs": 0,
+        "newFishAutoSaleGold": "0",
+        "pausedMs": 0,
+        "replacement": "0",
+        "successes": "0",
+        "xp": "0"
+      },
+      "allowanceMs": 28800000,
+      "deadline": 1700028920000,
+      "extensionMs": 0,
+      "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+      "settledUntil": 1700000120000,
+      "startedAt": 1700000120000,
+      "target": 1700000240000
+    },
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "16",
+    "cursor": 1700000120000,
+    "offline": {
+      "acc": {
+        "achievementIds": [],
+        "attempts": "0",
+        "baitBought": {},
+        "baitOverflow": {},
+        "baitUsed": {},
+        "completedAttempts": "0",
+        "consumedBaitReferenceGold": "0",
+        "discoveryIds": [],
+        "empty": "0",
+        "failures": {
+          "HOOK": "0",
+          "LINE_OPERATION": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_OPERATION": "0",
+          "ROD_PHYSICAL": "0",
+          "STRENGTH": "0"
+        },
+        "fishValueGold": "0",
+        "fishingMs": 0,
+        "goldIn": "0",
+        "goldOut": "0",
+        "highlightArchiveIds": [],
+        "levels": "0",
+        "lostMs": 0,
+        "newFishAutoSaleGold": "0",
+        "pausedMs": 0,
+        "replacement": "0",
+        "successes": "0",
+        "xp": "0"
+      },
+      "allowanceMs": 28800000,
+      "deadline": 1700028920000,
+      "extensionMs": 0,
+      "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+      "settledUntil": 1700000120000,
+      "startedAt": 1700000120000,
+      "target": 1700000240000
+    },
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "advance",
+    "mode": "OFFLINE",
+    "from": 1700000120000,
+    "to": 1700000240000,
+    "target": 1700000240000,
+    "inputs": {
+      "offline": {
+        "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+        "startedAt": 1700000120000,
+        "allowanceMs": 28800000,
+        "deadline": 1700028920000,
+        "settledUntil": 1700000120000,
+        "extensionMs": 0,
+        "acc": {
+          "fishingMs": 0,
+          "pausedMs": 0,
+          "lostMs": 0,
+          "attempts": "0",
+          "completedAttempts": "0",
+          "successes": "0",
+          "failures": {
+            "STRENGTH": "0",
+            "HOOK": "0",
+            "LINE_PHYSICAL": "0",
+            "ROD_PHYSICAL": "0",
+            "LINE_OPERATION": "0",
+            "ROD_OPERATION": "0"
+          },
+          "empty": "0",
+          "replacement": "0",
+          "xp": "0",
+          "levels": "0",
+          "goldIn": "0",
+          "goldOut": "0",
+          "newFishAutoSaleGold": "0",
+          "consumedBaitReferenceGold": "0",
+          "fishValueGold": "0",
+          "baitUsed": {},
+          "baitBought": {},
+          "baitOverflow": {},
+          "highlightArchiveIds": [],
+          "discoveryIds": [],
+          "achievementIds": []
+        },
+        "target": 1700000240000
+      },
+      "personal": {
+        "gold": "649",
+        "totalXp": "564",
+        "xpInLevel": "14",
+        "level": "6",
+        "stats": {
+          "byRegionSpecies": {
+            "[\"regionSpecies\",\"region.pond\",\"species.carp\"]": {
+              "baits": [
+                "bait.free"
+              ],
+              "colors": [
+                "normal"
+              ],
+              "count": "52",
+              "dayPhases": [
+                "phase.day"
+              ],
+              "firstAt": 1700000002100,
+              "firstFishId": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:fish:1",
+              "maxG": 197,
+              "minG": 50,
+              "positions": [
+                "position.pond.shore"
+              ],
+              "regions": [
+                "region.pond"
+              ],
+              "weatherIds": [
+                "clear"
+              ],
+              "weightG": "5482"
+            }
+          },
+          "bySpecies": {
+            "species.carp": {
+              "baits": [
+                "bait.free"
+              ],
+              "colors": [
+                "normal"
+              ],
+              "count": "52",
+              "dayPhases": [
+                "phase.day"
+              ],
+              "firstAt": 1700000002100,
+              "firstFishId": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:fish:1",
+              "maxG": 197,
+              "minG": 50,
+              "positions": [
+                "position.pond.shore"
+              ],
+              "regions": [
+                "region.pond"
+              ],
+              "weatherIds": [
+                "clear"
+              ],
+              "weightG": "5482"
+            }
+          },
+          "counts": {
+            "attempts": "53",
+            "baitUsed": "0",
+            "cancelled": "0",
+            "caughtWeightG": "5482",
+            "empty": "0",
+            "failures": "0",
+            "fishingMs": "120000",
+            "goldIn": "549",
+            "goldOut": "0",
+            "paidResets": "0",
+            "successes": "52"
+          },
+          "dimensions": {
+            "[\"caught\",\"bait\",\"bait.free\"]": "52",
+            "[\"caught\",\"color\",\"normal\"]": "52",
+            "[\"caught\",\"dayPhase\",\"phase.day\"]": "52",
+            "[\"caught\",\"line\",\"line.basic\"]": "52",
+            "[\"caught\",\"position\",\"position.pond.shore\"]": "52",
+            "[\"caught\",\"region\",\"region.pond\"]": "52",
+            "[\"caught\",\"rod\",\"rod.basic\"]": "52",
+            "[\"caught\",\"species\",\"species.carp\"]": "52",
+            "[\"caught\",\"weather\",\"clear\"]": "52"
+          },
+          "failureCounts": {
+            "HOOK": "0",
+            "LINE_OPERATION": "0",
+            "LINE_PHYSICAL": "0",
+            "ROD_OPERATION": "0",
+            "ROD_PHYSICAL": "0",
+            "STRENGTH": "0"
+          }
+        },
+        "fishing": {
+          "attempt": {
+            "activeElapsedMs": 400,
+            "baitDebitKey": "[\"bait\",\"90517a1d-d7ad-4ef4-bb7c-dba2359c6986:attempt:53\"]",
+            "cast": {
+              "baitReferenceGold": "0",
+              "level": "6",
+              "requiredLineM": 5,
+              "selection": {
+                "baitId": "bait.free",
+                "lineId": "line.basic",
+                "positionId": "position.pond.shore",
+                "regionId": "region.pond",
+                "rodId": "rod.basic"
+              },
+              "startedAt": 1700000119600,
+              "stats": {
+                "agility": "20",
+                "luck": "10",
+                "perception": "20",
+                "skill": "20",
+                "strength": "10"
+              },
+              "version": {
+                "configVersion": "cfg.v0.3.0",
+                "engineVersion": "engine.v0.3",
+                "schemaVersion": 1
+              }
+            },
+            "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:attempt:53",
+            "phase": "WAITING",
+            "seq": "53",
+            "settled": false,
+            "work": {
+              "activeMs": 300,
+              "done": "300000000",
+              "emptyMs": 0,
+              "required": "1000000000"
+            }
+          },
+          "enabled": true,
+          "lastSelectionByRegion": {},
+          "lastTerminalAttemptSeq": "52",
+          "nextAttemptSeq": "54",
+          "phase": "WAITING",
+          "policies": {
+            "overflow": "STOP",
+            "replenish": {
+              "batch": 1,
+              "enabled": false,
+              "onInsufficient": "STOP",
+              "reserveGold": "0"
+            },
+            "retain": [],
+            "sell": [
+              {
+                "enabled": true,
+                "id": "sell.all",
+                "predicate": {
+                  "minG": 1,
+                  "type": "WEIGHT"
+                }
+              }
+            ]
+          },
+          "preferredBaitId": "bait.free",
+          "selection": {
+            "baitId": "bait.free",
+            "lineId": "line.basic",
+            "positionId": "position.pond.shore",
+            "regionId": "region.pond",
+            "rodId": "rod.basic"
+          }
+        },
+        "nextObjectSeq": "55",
+        "reports": {
+          "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1": {
+            "acc": {
+              "achievementIds": [],
+              "attempts": "52",
+              "baitBought": {},
+              "baitOverflow": {},
+              "baitUsed": {},
+              "completedAttempts": "52",
+              "consumedBaitReferenceGold": "0",
+              "discoveryIds": [],
+              "empty": "0",
+              "failures": {
+                "HOOK": "0",
+                "LINE_OPERATION": "0",
+                "LINE_PHYSICAL": "0",
+                "ROD_OPERATION": "0",
+                "ROD_PHYSICAL": "0",
+                "STRENGTH": "0"
+              },
+              "fishValueGold": "549",
+              "fishingMs": 120000,
+              "goldIn": "549",
+              "goldOut": "0",
+              "highlightArchiveIds": [
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:1",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:2",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:5",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:8",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:40",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:49",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:50"
+              ],
+              "levels": "5",
+              "lostMs": 0,
+              "newFishAutoSaleGold": "549",
+              "pausedMs": 0,
+              "replacement": "0",
+              "successes": "52",
+              "xp": "564"
+            },
+            "adClaimed": false,
+            "adEligibleGold": "549",
+            "adRewardGold": "55",
+            "claimExpiresAt": 1700086520000,
+            "configVersion": "cfg.v0.3.0",
+            "deadline": 1700028800000,
+            "endedAt": 1700000120000,
+            "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+            "sessionId": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:1",
+            "startedAt": 1700000000000
+          }
+        }
+      },
+      "rng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+            2637216702,
+            1510871010,
+            2966235102,
+            527900652
+          ],
+          "[\"environment\",\"cfg.v0.3.0\",\"region.river\"]": [
+            1780421859,
+            3776560416,
+            2031299200,
+            2309876268
+          ],
+          "capture": [
+            1484934540,
+            2245245486,
+            456578837,
+            1006479912
+          ],
+          "individual": [
+            4233907811,
+            1308137154,
+            3979478298,
+            2720724555
+          ],
+          "species": [
+            425082615,
+            164197733,
+            1087491003,
+            911990648
+          ],
+          "wait": [
+            2574136399,
+            3885456136,
+            635964298,
+            1660687548
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "offline": {
+        "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+        "startedAt": 1700000120000,
+        "allowanceMs": 28800000,
+        "deadline": 1700028920000,
+        "settledUntil": 1700000240000,
+        "extensionMs": 0,
+        "acc": {
+          "fishingMs": 120000,
+          "pausedMs": 0,
+          "lostMs": 0,
+          "attempts": "52",
+          "completedAttempts": "52",
+          "successes": "52",
+          "failures": {
+            "STRENGTH": "0",
+            "HOOK": "0",
+            "LINE_PHYSICAL": "0",
+            "ROD_PHYSICAL": "0",
+            "LINE_OPERATION": "0",
+            "ROD_OPERATION": "0"
+          },
+          "empty": "0",
+          "replacement": "0",
+          "xp": "525",
+          "levels": "1",
+          "goldIn": "525",
+          "goldOut": "0",
+          "newFishAutoSaleGold": "525",
+          "consumedBaitReferenceGold": "0",
+          "fishValueGold": "525",
+          "baitUsed": {},
+          "baitBought": {},
+          "baitOverflow": {},
+          "highlightArchiveIds": [],
+          "discoveryIds": [],
+          "achievementIds": []
+        },
+        "target": 1700000240000
+      },
+      "personal": {
+        "gold": "1174",
+        "totalXp": "1089",
+        "xpInLevel": "179",
+        "level": "7",
+        "stats": {
+          "byRegionSpecies": {
+            "[\"regionSpecies\",\"region.pond\",\"species.carp\"]": {
+              "baits": [
+                "bait.free"
+              ],
+              "colors": [
+                "normal"
+              ],
+              "count": "104",
+              "dayPhases": [
+                "phase.day"
+              ],
+              "firstAt": 1700000002100,
+              "firstFishId": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:fish:1",
+              "maxG": 197,
+              "minG": 50,
+              "positions": [
+                "position.pond.shore"
+              ],
+              "regions": [
+                "region.pond"
+              ],
+              "weatherIds": [
+                "clear"
+              ],
+              "weightG": "10698"
+            }
+          },
+          "bySpecies": {
+            "species.carp": {
+              "baits": [
+                "bait.free"
+              ],
+              "colors": [
+                "normal"
+              ],
+              "count": "104",
+              "dayPhases": [
+                "phase.day"
+              ],
+              "firstAt": 1700000002100,
+              "firstFishId": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:fish:1",
+              "maxG": 197,
+              "minG": 50,
+              "positions": [
+                "position.pond.shore"
+              ],
+              "regions": [
+                "region.pond"
+              ],
+              "weatherIds": [
+                "clear"
+              ],
+              "weightG": "10698"
+            }
+          },
+          "counts": {
+            "attempts": "105",
+            "baitUsed": "0",
+            "cancelled": "0",
+            "caughtWeightG": "10698",
+            "empty": "0",
+            "failures": "0",
+            "fishingMs": "240000",
+            "goldIn": "1074",
+            "goldOut": "0",
+            "paidResets": "0",
+            "successes": "104"
+          },
+          "dimensions": {
+            "[\"caught\",\"bait\",\"bait.free\"]": "104",
+            "[\"caught\",\"color\",\"normal\"]": "104",
+            "[\"caught\",\"dayPhase\",\"phase.day\"]": "104",
+            "[\"caught\",\"line\",\"line.basic\"]": "104",
+            "[\"caught\",\"position\",\"position.pond.shore\"]": "104",
+            "[\"caught\",\"region\",\"region.pond\"]": "104",
+            "[\"caught\",\"rod\",\"rod.basic\"]": "104",
+            "[\"caught\",\"species\",\"species.carp\"]": "104",
+            "[\"caught\",\"weather\",\"clear\"]": "104"
+          },
+          "failureCounts": {
+            "HOOK": "0",
+            "LINE_OPERATION": "0",
+            "LINE_PHYSICAL": "0",
+            "ROD_OPERATION": "0",
+            "ROD_PHYSICAL": "0",
+            "STRENGTH": "0"
+          }
+        },
+        "fishing": {
+          "enabled": true,
+          "lastSelectionByRegion": {},
+          "lastTerminalAttemptSeq": "104",
+          "nextAttemptSeq": "106",
+          "phase": "WAITING",
+          "policies": {
+            "overflow": "STOP",
+            "replenish": {
+              "batch": 1,
+              "enabled": false,
+              "onInsufficient": "STOP",
+              "reserveGold": "0"
+            },
+            "retain": [],
+            "sell": [
+              {
+                "enabled": true,
+                "id": "sell.all",
+                "predicate": {
+                  "minG": 1,
+                  "type": "WEIGHT"
+                }
+              }
+            ]
+          },
+          "preferredBaitId": "bait.free",
+          "selection": {
+            "baitId": "bait.free",
+            "lineId": "line.basic",
+            "positionId": "position.pond.shore",
+            "regionId": "region.pond",
+            "rodId": "rod.basic"
+          },
+          "attempt": {
+            "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:attempt:105",
+            "seq": "105",
+            "cast": {
+              "selection": {
+                "baitId": "bait.free",
+                "lineId": "line.basic",
+                "positionId": "position.pond.shore",
+                "regionId": "region.pond",
+                "rodId": "rod.basic"
+              },
+              "version": {
+                "schemaVersion": 1,
+                "configVersion": "cfg.v0.3.0",
+                "engineVersion": "engine.v0.3"
+              },
+              "stats": {
+                "strength": "10",
+                "skill": "20",
+                "agility": "20",
+                "perception": "20",
+                "luck": "10"
+              },
+              "level": "7",
+              "requiredLineM": 5,
+              "baitReferenceGold": "0",
+              "startedAt": 1700000239200
+            },
+            "phase": "WAITING",
+            "baitDebitKey": "[\"bait\",\"90517a1d-d7ad-4ef4-bb7c-dba2359c6986:attempt:105\"]",
+            "activeElapsedMs": 800,
+            "settled": false,
+            "work": {
+              "done": "700000000",
+              "required": "1000000000",
+              "activeMs": 700,
+              "emptyMs": 0
+            }
+          }
+        },
+        "nextObjectSeq": "107",
+        "reports": {
+          "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1": {
+            "acc": {
+              "achievementIds": [],
+              "attempts": "52",
+              "baitBought": {},
+              "baitOverflow": {},
+              "baitUsed": {},
+              "completedAttempts": "52",
+              "consumedBaitReferenceGold": "0",
+              "discoveryIds": [],
+              "empty": "0",
+              "failures": {
+                "HOOK": "0",
+                "LINE_OPERATION": "0",
+                "LINE_PHYSICAL": "0",
+                "ROD_OPERATION": "0",
+                "ROD_PHYSICAL": "0",
+                "STRENGTH": "0"
+              },
+              "fishValueGold": "549",
+              "fishingMs": 120000,
+              "goldIn": "549",
+              "goldOut": "0",
+              "highlightArchiveIds": [
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:1",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:2",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:5",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:8",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:40",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:49",
+                "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:archive:50"
+              ],
+              "levels": "5",
+              "lostMs": 0,
+              "newFishAutoSaleGold": "549",
+              "pausedMs": 0,
+              "replacement": "0",
+              "successes": "52",
+              "xp": "564"
+            },
+            "adClaimed": false,
+            "adEligibleGold": "549",
+            "adRewardGold": "55",
+            "claimExpiresAt": 1700086520000,
+            "configVersion": "cfg.v0.3.0",
+            "deadline": 1700028800000,
+            "endedAt": 1700000120000,
+            "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+            "sessionId": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:1",
+            "startedAt": 1700000000000
+          }
+        }
+      },
+      "rng": {
+        "algorithm": "XOSHIRO128SS_V1",
+        "streams": {
+          "species": [
+            3770579371,
+            2838634610,
+            3541932750,
+            2750095023
+          ],
+          "individual": [
+            2905248167,
+            1051306147,
+            1678455261,
+            4133525513
+          ],
+          "capture": [
+            2614487027,
+            1516438133,
+            2054887100,
+            1646001263
+          ],
+          "wait": [
+            1088809377,
+            800301291,
+            2016971184,
+            4025991812
+          ],
+          "[\"environment\",\"cfg.v0.3.0\",\"region.river\"]": [
+            981576592,
+            2298670943,
+            4020266528,
+            3757186335
+          ],
+          "[\"environment\",\"cfg.v0.3.0\",\"region.pond\"]": [
+            3897544179,
+            1142056241,
+            1806104401,
+            2413868963
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "17",
+    "cursor": 1700000240000,
+    "offline": {
+      "acc": {
+        "achievementIds": [],
+        "attempts": "52",
+        "baitBought": {},
+        "baitOverflow": {},
+        "baitUsed": {},
+        "completedAttempts": "52",
+        "consumedBaitReferenceGold": "0",
+        "discoveryIds": [],
+        "empty": "0",
+        "failures": {
+          "HOOK": "0",
+          "LINE_OPERATION": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_OPERATION": "0",
+          "ROD_PHYSICAL": "0",
+          "STRENGTH": "0"
+        },
+        "fishValueGold": "525",
+        "fishingMs": 120000,
+        "goldIn": "525",
+        "goldOut": "0",
+        "highlightArchiveIds": [],
+        "levels": "1",
+        "lostMs": 0,
+        "newFishAutoSaleGold": "525",
+        "pausedMs": 0,
+        "replacement": "0",
+        "successes": "52",
+        "xp": "525"
+      },
+      "allowanceMs": 28800000,
+      "deadline": 1700028920000,
+      "extensionMs": 0,
+      "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+      "settledUntil": 1700000240000,
+      "startedAt": 1700000120000,
+      "target": 1700000240000
+    },
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "17",
+    "cursor": 1700000240000,
+    "offline": {
+      "acc": {
+        "achievementIds": [],
+        "attempts": "52",
+        "baitBought": {},
+        "baitOverflow": {},
+        "baitUsed": {},
+        "completedAttempts": "52",
+        "consumedBaitReferenceGold": "0",
+        "discoveryIds": [],
+        "empty": "0",
+        "failures": {
+          "HOOK": "0",
+          "LINE_OPERATION": "0",
+          "LINE_PHYSICAL": "0",
+          "ROD_OPERATION": "0",
+          "ROD_PHYSICAL": "0",
+          "STRENGTH": "0"
+        },
+        "fishValueGold": "525",
+        "fishingMs": 120000,
+        "goldIn": "525",
+        "goldOut": "0",
+        "highlightArchiveIds": [],
+        "levels": "1",
+        "lostMs": 0,
+        "newFishAutoSaleGold": "525",
+        "pausedMs": 0,
+        "replacement": "0",
+        "successes": "52",
+        "xp": "525"
+      },
+      "allowanceMs": 28800000,
+      "deadline": 1700028920000,
+      "extensionMs": 0,
+      "id": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:offline:54",
+      "settledUntil": 1700000240000,
+      "startedAt": 1700000120000,
+      "target": 1700000240000
+    },
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "18",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "18",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "snapshot",
+    "step": "report-at-1700000240000",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "18",
+      "candidate": "713a19c31d8f6048ca11365a326014d03659c8b370184d2b77a19435ff1341d1"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "3e12ed623a1d267811e37093ebc791f8246b6d6e23e4a5cdd9ed0d49b537204d",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "5cc95f3621225c5d669ee0fbdee7a21d6f72bfc0bb59bbe8e46c42bafb8b1c55",
+      "save_slot_1.json": "456f080fd8fca833b6630bbfeed24d947959081414f579e5decfd2a1f7c96432",
+      "save_slot_2.json": "8f4ad87ffab65751b8f4fe38e47b98a76248f99372e371236e74317a7099a60b"
+    },
+    "confirmedRevision": "18",
+    "runState": "RUNNING"
+  },
+  {
+    "type": "snapshot",
+    "step": "two-reports",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "18",
+      "candidate": "713a19c31d8f6048ca11365a326014d03659c8b370184d2b77a19435ff1341d1"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "3e12ed623a1d267811e37093ebc791f8246b6d6e23e4a5cdd9ed0d49b537204d",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "5cc95f3621225c5d669ee0fbdee7a21d6f72bfc0bb59bbe8e46c42bafb8b1c55",
+      "save_slot_1.json": "456f080fd8fca833b6630bbfeed24d947959081414f579e5decfd2a1f7c96432",
+      "save_slot_2.json": "8f4ad87ffab65751b8f4fe38e47b98a76248f99372e371236e74317a7099a60b"
+    },
+    "confirmedRevision": "18",
+    "runState": "RUNNING"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "19",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "CREATED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "19",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "CREATED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "20",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "SHOWING",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "20",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "SHOWING",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "clock",
+    "wall": 1700000240000,
+    "mono": 240000
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "21",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "COMPLETED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "21",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "COMPLETED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "22",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "22",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "snapshot",
+    "step": "gold-paid-0",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "22",
+      "candidate": "d9e979ea2c9348c43db67945bc2fd645846f3e3eca998a5f53dd5a50273590f7"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "2310008e20434d53f2ea3aa2834cc3d8986b18e3740c5f19c8454345fb399d95",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "0547d6f5d8b6331183d8a30f420b067eee48a993ed244ff9e038ef487c46aa9e",
+      "save_slot_1.json": "40f878162d9696623d3a72147ed7590f6b1f148e6ee6c109505f0118f29d0186",
+      "save_slot_2.json": "052d8cb031d73aa4e4d8cf38d0e76879b663f5132000780b98387a2e3f09069a"
+    },
+    "confirmedRevision": "22",
+    "runState": "RUNNING"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "23",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "23",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "duplicate-rejected",
+    "repeat": {
+      "ok": false,
+      "error": {
+        "code": "ALREADY_CLAIMED",
+        "retryable": false,
+        "detail": "advertising prerequisites are not met"
+      }
+    }
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "24",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "CREATED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "24",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "CREATED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "25",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "SHOWING",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "25",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "SHOWING",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "clock",
+    "wall": 1700000240000,
+    "mono": 240000
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "26",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "COMPLETED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_1.json",
+    "revision": "26",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "COMPLETED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "27",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_2.json",
+    "revision": "27",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "snapshot",
+    "step": "gold-paid-1",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "27",
+      "candidate": "1a9d71546a3b528880618b6f87567d8360e35dc920da215363857073e38b341f"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "e3110b40e481e4332606a7b4b465f8f1581c8ca7b5759378031a58f7d4ff941b",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "e84f9a47b0fc1bc2e39310401546e53a17713e97021bb6d27fed4e2aeb8abbd5",
+      "save_slot_1.json": "20107918c1ccd4a00c6fc73a4fa3f165de741310243e643026c930df7a50a0fb",
+      "save_slot_2.json": "298296625d8c6f3cc1140486bcf4802803f895c81c148c2eeffbdb323be1940e"
+    },
+    "confirmedRevision": "27",
+    "runState": "RUNNING"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_tx_state.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "28",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_slot_0.json",
+    "revision": "28",
+    "cursor": 1700000240000,
+    "reportIds": [
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:1",
+      "90517a1d-d7ad-4ef4-bb7c-dba2359c6986:report:54"
+    ],
+    "adStatus": "REWARDED",
+    "config": "cfg.v0.3.0",
+    "at": "written"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "enter"
+  },
+  {
+    "type": "write",
+    "name": "save_history_meta.json",
+    "reportIds": null,
+    "at": "written"
+  },
+  {
+    "type": "remove",
+    "name": "save_tx_state.json"
+  },
+  {
+    "type": "duplicate-rejected",
+    "repeat": {
+      "ok": false,
+      "error": {
+        "code": "ALREADY_CLAIMED",
+        "retryable": false,
+        "detail": "advertising prerequisites are not met"
+      }
+    }
+  },
+  {
+    "type": "snapshot",
+    "step": "before-negative-commit",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "28",
+      "candidate": "f77f6429cf7ba057d843af719f432005a87a8bd5e999e255d00ed53b567ddc18"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "8f5c3fb849bd0eb9fa2a5e33f203e590b1d0cb104c029b7ee970beb948ff6c0e",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "ee4ae9e395ba91ccfe7831af615178a87edbb71377e911bded3ce47d7fc6e25a",
+      "save_slot_1.json": "20107918c1ccd4a00c6fc73a4fa3f165de741310243e643026c930df7a50a0fb",
+      "save_slot_2.json": "298296625d8c6f3cc1140486bcf4802803f895c81c148c2eeffbdb323be1940e"
+    },
+    "confirmedRevision": "28",
+    "runState": "RUNNING"
+  },
+  {
+    "type": "negative-control",
+    "name": "report identity",
+    "rejected": {
+      "kind": "FAILED",
+      "detail": "offline.reportId"
+    }
+  },
+  {
+    "type": "negative-control",
+    "name": "sequence rewind",
+    "rejected": {
+      "kind": "FAILED",
+      "detail": "offline.sessionId"
+    }
+  },
+  {
+    "type": "snapshot",
+    "step": "negative-commits-preserved",
+    "history": {
+      "generation": "1",
+      "epoch": "90517a1d-d7ad-4ef4-bb7c-dba2359c6986",
+      "revision": "28",
+      "candidate": "f77f6429cf7ba057d843af719f432005a87a8bd5e999e255d00ed53b567ddc18"
+    },
+    "tx": null,
+    "digests": {
+      "save_generation.json": "53aeb1252191cc410e77b53f608dc99dcd27cbfea6af409c0bfa15f8a2a98cad",
+      "save_history_meta.json": "8f5c3fb849bd0eb9fa2a5e33f203e590b1d0cb104c029b7ee970beb948ff6c0e",
+      "save_tx_state.json": null,
+      "save_slot_0.json": "ee4ae9e395ba91ccfe7831af615178a87edbb71377e911bded3ce47d7fc6e25a",
+      "save_slot_1.json": "20107918c1ccd4a00c6fc73a4fa3f165de741310243e643026c930df7a50a0fb",
+      "save_slot_2.json": "298296625d8c6f3cc1140486bcf4802803f895c81c148c2eeffbdb323be1940e"
+    },
+    "confirmedRevision": "28",
+    "runState": "RUNNING"
+  }
+]

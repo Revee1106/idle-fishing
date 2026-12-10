@@ -1,0 +1,2710 @@
+[
+  {
+    "repository_full_name": "Revee1106/idle-fishing",
+    "base": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+    "head": "1a4a231f90f1ada470312fb05c1914611f872290",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "base_commit": {
+      "sha": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/7cc31f1a0559e82263cd68d115a782887b4ca3ea"
+    },
+    "merge_base_commit": {
+      "sha": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/7cc31f1a0559e82263cd68d115a782887b4ca3ea"
+    },
+    "files": [
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md",
+        "status": "modified",
+        "additions": 31,
+        "deletions": 0,
+        "changes": 31,
+        "previous_filename": null
+      }
+    ]
+  },
+  {
+    "repository_full_name": "Revee1106/idle-fishing",
+    "base": "0ddc4faef9d007a72a7d943acf788b874ed232f4",
+    "head": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+    "status": "ahead",
+    "ahead_by": 7,
+    "behind_by": 0,
+    "total_commits": 7,
+    "too_large": null,
+    "base_commit": {
+      "sha": "0ddc4faef9d007a72a7d943acf788b874ed232f4",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/0ddc4faef9d007a72a7d943acf788b874ed232f4",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/0ddc4faef9d007a72a7d943acf788b874ed232f4"
+    },
+    "merge_base_commit": {
+      "sha": "0ddc4faef9d007a72a7d943acf788b874ed232f4",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/0ddc4faef9d007a72a7d943acf788b874ed232f4",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/0ddc4faef9d007a72a7d943acf788b874ed232f4"
+    },
+    "files": [
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md",
+        "status": "modified",
+        "additions": 195,
+        "deletions": 0,
+        "changes": 195,
+        "previous_filename": null
+      }
+    ]
+  },
+  {
+    "repository_full_name": "Revee1106/idle-fishing",
+    "base": "5d380120cdb4b39801c2265f0858feb801f1a508",
+    "head": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+    "status": "ahead",
+    "ahead_by": 44,
+    "behind_by": 0,
+    "total_commits": 44,
+    "too_large": null,
+    "base_commit": {
+      "sha": "5d380120cdb4b39801c2265f0858feb801f1a508",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/5d380120cdb4b39801c2265f0858feb801f1a508",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/5d380120cdb4b39801c2265f0858feb801f1a508"
+    },
+    "merge_base_commit": {
+      "sha": "5d380120cdb4b39801c2265f0858feb801f1a508",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/5d380120cdb4b39801c2265f0858feb801f1a508",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/5d380120cdb4b39801c2265f0858feb801f1a508"
+    },
+    "files": [
+      {
+        "filename": "reports/backend/BE-010-R4/ACCEPTANCE_MATRIX.md",
+        "status": "added",
+        "additions": 19,
+        "deletions": 0,
+        "changes": 19,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/EVIDENCE_MANIFEST.md",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/IMPLEMENTATION_REPORT.md",
+        "status": "added",
+        "additions": 10,
+        "deletions": 0,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/INDEPENDENT_PROBE_REGRESSION_REPORT.md",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0,
+        "changes": 15,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/ISSUE_CLOSURE_MATRIX.md",
+        "status": "added",
+        "additions": 10,
+        "deletions": 0,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/ISSUE_REPORT.md",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/LIFECYCLE_COMBINATION_REPORT.md",
+        "status": "added",
+        "additions": 16,
+        "deletions": 0,
+        "changes": 16,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/LIFECYCLE_ENTRY_EQUIVALENCE_REPORT.md",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0,
+        "changes": 15,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/PROGRESS.md",
+        "status": "added",
+        "additions": 6,
+        "deletions": 0,
+        "changes": 6,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/RECOVERY_TIME_EVIDENCE_REPORT.md",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/TEST_REPORT.md",
+        "status": "added",
+        "additions": 61,
+        "deletions": 0,
+        "changes": 61,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 88,
+        "deletions": 0,
+        "changes": 88,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/attempts/compat-and-r4-focused.log",
+        "status": "added",
+        "additions": 246,
+        "deletions": 0,
+        "changes": 246,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/attempts/intermediate-exits.txt",
+        "status": "added",
+        "additions": 33,
+        "deletions": 0,
+        "changes": 33,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/attempts/r1-build.log",
+        "status": "added",
+        "additions": 400,
+        "deletions": 0,
+        "changes": 400,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/attempts/r4-combination-final.log",
+        "status": "added",
+        "additions": 230,
+        "deletions": 0,
+        "changes": 230,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/git-scope.txt",
+        "status": "added",
+        "additions": 6,
+        "deletions": 0,
+        "changes": 6,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/clean-dist.log",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/coverage-be010.log",
+        "status": "added",
+        "additions": 566,
+        "deletions": 0,
+        "changes": 566,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/curve-consistency.log",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/d02.log",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/exits.txt",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-business-ledger.test.log",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-capacity2-independent.test.log",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-d04-watermark.test.log",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-independent-boundaries.test.log",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-independent-original-on-r2.test.log",
+        "status": "added",
+        "additions": 67,
+        "deletions": 0,
+        "changes": 67,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-independent-r2-boundaries.test.log",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0,
+        "changes": 34,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-pending-and-allocations.test.log",
+        "status": "added",
+        "additions": 18,
+        "deletions": 0,
+        "changes": 18,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-real-r1-save.test.log",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/historical-retention-and-d04.test.log",
+        "status": "added",
+        "additions": 25,
+        "deletions": 0,
+        "changes": 25,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/npm-audit.log",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/probe-additional-checks.test.log",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/probe-anchor-gaps.test.log",
+        "status": "added",
+        "additions": 21,
+        "deletions": 0,
+        "changes": 21,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/probe-direct-hide-asymmetry.test.log",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/probe-synthetic-recovery-window.test.log",
+        "status": "added",
+        "additions": 18,
+        "deletions": 0,
+        "changes": 18,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/r4-time-evidence.log",
+        "status": "added",
+        "additions": 231,
+        "deletions": 0,
+        "changes": 231,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/r5-retention-matrix.log",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0,
+        "changes": 37,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/save-t06.log",
+        "status": "added",
+        "additions": 10,
+        "deletions": 0,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/setup-build-application.log",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/setup-build-cocos-application.log",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/setup-build-cocos.log",
+        "status": "added",
+        "additions": 36,
+        "deletions": 0,
+        "changes": 36,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/setup-build-config.log",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/setup-build-contracts.log",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/source-verification.txt",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/typecheck-cocos.log",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/typecheck.log",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0,
+        "changes": 20,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be001.log",
+        "status": "added",
+        "additions": 264,
+        "deletions": 0,
+        "changes": 264,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be002.log",
+        "status": "added",
+        "additions": 208,
+        "deletions": 0,
+        "changes": 208,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be003.log",
+        "status": "added",
+        "additions": 126,
+        "deletions": 0,
+        "changes": 126,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be004.log",
+        "status": "added",
+        "additions": 374,
+        "deletions": 0,
+        "changes": 374,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be005.log",
+        "status": "added",
+        "additions": 1237,
+        "deletions": 0,
+        "changes": 1237,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be006.log",
+        "status": "added",
+        "additions": 1949,
+        "deletions": 0,
+        "changes": 1949,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be007.log",
+        "status": "added",
+        "additions": 151,
+        "deletions": 0,
+        "changes": 151,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be008.log",
+        "status": "added",
+        "additions": 258,
+        "deletions": 0,
+        "changes": 258,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be009.log",
+        "status": "added",
+        "additions": 346,
+        "deletions": 0,
+        "changes": 346,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify-be010-clean.log",
+        "status": "added",
+        "additions": 456,
+        "deletions": 0,
+        "changes": 456,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/green/verify.log",
+        "status": "added",
+        "additions": 230,
+        "deletions": 0,
+        "changes": 230,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/red/exits.txt",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/red/r4-time-evidence-same-final-suite.log",
+        "status": "added",
+        "additions": 537,
+        "deletions": 0,
+        "changes": 537,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/red/source-verification.txt",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/remote-before-delivery.txt",
+        "status": "added",
+        "additions": 50,
+        "deletions": 0,
+        "changes": 50,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/source-materials.txt",
+        "status": "added",
+        "additions": 27,
+        "deletions": 0,
+        "changes": 27,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R4/evidence/worktrees-before-delivery.txt",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/A2_REVIEW_REWORK_REPORT.md",
+        "status": "added",
+        "additions": 126,
+        "deletions": 0,
+        "changes": 126,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md",
+        "status": "added",
+        "additions": 152,
+        "deletions": 0,
+        "changes": 152,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/DESIGN_ISSUE_REPORT.md",
+        "status": "added",
+        "additions": 62,
+        "deletions": 0,
+        "changes": 62,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/DESIGN_REVIEW_RESPONSE.md",
+        "status": "added",
+        "additions": 170,
+        "deletions": 0,
+        "changes": 170,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/EVIDENCE_MANIFEST.md",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0,
+        "changes": 84,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/CONTRACT_TRACEABILITY.md",
+        "status": "added",
+        "additions": 77,
+        "deletions": 0,
+        "changes": 77,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/DEFECT_CLOSURE_MATRIX.md",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/DESIGN_REWORK_REPORT.md",
+        "status": "added",
+        "additions": 64,
+        "deletions": 0,
+        "changes": 64,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/HANDOFF_DECLARATION.md",
+        "status": "added",
+        "additions": 57,
+        "deletions": 0,
+        "changes": 57,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/MODEL_VERIFICATION_MATRIX.md",
+        "status": "added",
+        "additions": 86,
+        "deletions": 0,
+        "changes": 86,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/MODEL_VERIFICATION_REPORT.md",
+        "status": "added",
+        "additions": 82,
+        "deletions": 0,
+        "changes": 82,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/OPEN_DECISIONS_AND_LIMITS.md",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0,
+        "changes": 39,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/PC01_04_MASTER_REVIEW_REPORT.md",
+        "status": "added",
+        "additions": 135,
+        "deletions": 0,
+        "changes": 135,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/PC01_04_MR_REWORK_HANDOFF_DECLARATION.md",
+        "status": "added",
+        "additions": 78,
+        "deletions": 0,
+        "changes": 78,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/PC01_04_REWORK_HANDOFF_DECLARATION.md",
+        "status": "added",
+        "additions": 79,
+        "deletions": 0,
+        "changes": 79,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/PC01_04_REWORK_REPORT.md",
+        "status": "added",
+        "additions": 257,
+        "deletions": 0,
+        "changes": 257,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/STATE_TRANSITION_SPEC.md",
+        "status": "added",
+        "additions": 193,
+        "deletions": 0,
+        "changes": 193,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0,
+        "changes": 34,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/enumeration.json",
+        "status": "added",
+        "additions": 85,
+        "deletions": 0,
+        "changes": 85,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/environment.json",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/evidence-generation.log",
+        "status": "added",
+        "additions": 86,
+        "deletions": 0,
+        "changes": 86,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/model-tests.log",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/model-verification.log",
+        "status": "added",
+        "additions": 187,
+        "deletions": 0,
+        "changes": 187,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/negative-controls.json",
+        "status": "added",
+        "additions": 156,
+        "deletions": 0,
+        "changes": 156,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/boundary-matrix.json",
+        "status": "added",
+        "additions": 236,
+        "deletions": 0,
+        "changes": 236,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/dedup-proof.json",
+        "status": "added",
+        "additions": 196,
+        "deletions": 0,
+        "changes": 196,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/enumeration.json",
+        "status": "added",
+        "additions": 936,
+        "deletions": 0,
+        "changes": 936,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/environment.json",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/evidence-generation.log",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/model-tests.log",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/model-verification.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/negative-controls.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/run-commands.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/scenario-traces.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/source-identity.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/boundary-matrix.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/dedup-proof.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/enumeration.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/environment.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/evidence-generation.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/model-tests.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/model-verification.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/negative-controls.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/run-commands.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/scenario-traces.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/rework-pc01-04/source-identity.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/evidence/scenario-traces.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/README.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/boundary.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/dedup-proof.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/engine-common.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/enumerator.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/gen-evidence.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/invariants.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/negative-controls.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/r3-interpreter.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/r4-model.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/run-all.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/scenarios.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/smoke.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/src/types.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07-R4/model/test/model.test.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07_R3_INDEPENDENT_REVIEW_REPORT.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07_R3_REVIEW_HANDOFF_DECLARATION.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/F07_REWORK_REPORT.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/IMPLEMENTATION_ACCEPTANCE_PLAN.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/INVARIANT_VERIFICATION_MATRIX.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/LIFECYCLE_TRANSITION_DESIGN.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/ORIGINAL_PROBE_REPRODUCTION_REPORT.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/PROGRESS.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/PROPOSED_TIME_MODEL.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/R5_A2_PENDING_ITEMS.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/REMOTE_EVIDENCE_VERIFICATION.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/ROOT_CAUSE_ANALYSIS.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A1-HOME.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A2.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-F07-R4.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TIME_COORDINATE_PROOF.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/TIME_MODEL_ANALYSIS.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a1/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a1/baseline-check.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a1/design-probes-a1.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a1/design-probes-a1.summary.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a1/design-probes-a1.test.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/README.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/baseline-check-a2.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/design-probes-a2.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/design-probes-a2.run2.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/design-probes-a2.summary.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/design-probes-a2/design-probes-a2.test.ts",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/ACCEPTANCE_CHECKLIST.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/DEFERRED_ITEMS.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/EVIDENCE_MANIFEST.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/INDEPENDENT_PROBE_REPORT.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/ISSUE_CLOSURE_MATRIX.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/ISSUE_LIST.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/P3_MIGRATION_DISPOSITION.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/REVIEW_REPORT.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/TEST_VERIFICATION.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/TIME_EVIDENCE_CODE_REVIEW.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/curve-consistency.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/d02.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/environment.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/gate-exits.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-business-ledger.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-capacity2-independent.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-d04-watermark.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-exits.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-independent-boundaries.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-independent-original-on-r2.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-independent-r2-boundaries.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-pending-and-allocations.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-real-r1-save.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/historical-retention-and-d04.test.mjs.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/probe-additional-checks.test.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/probe-anchor-gaps.test.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/probe-direct-hide-asymmetry.test.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/probe-r4-independent.test.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/probe-synthetic-recovery-window.test.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/r3-to-r4-application.diff",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/r4-time-evidence.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/r5-retention-matrix.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/save-t06.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/typecheck-cocos.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/typecheck.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be001.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be002.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be003.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be004.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be005.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be006.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be007.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be008.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be009.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify-be010.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/evidence/verify.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/business-ledger.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/capacity2-independent.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/d04-watermark.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/independent-boundaries.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/independent-original-on-r2.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/independent-r2-boundaries.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/pending-and-allocations.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/r1-trim.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/real-r1-save.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-historical/retention-and-d04.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-original/probe-additional-checks.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-original/probe-anchor-gaps.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-original/probe-direct-hide-asymmetry.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/adapted-original/probe-synthetic-recovery-window.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/original-materials/probes/probe-r4-independent.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/REPRODUCTION_REPORT.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/environment.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/path-adaptation.diff",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/probe-r4-independent.failed-first-attempt.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/probe-r4-independent.path-adapted.test.mjs",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/probe-r4-independent.repro-run2.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/probe-r4-independent.repro.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/gemini-r4-original/reproduction/reproduction-summary.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/independent-f07-r3/INDEPENDENT_DERIVATION_AND_COUNTEREXAMPLES.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/independent-f07-r3/PACKAGE_INTEGRITY_VERIFICATION.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-010-R5/evidence/independent-f07-r3/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      }
+    ]
+  },
+  {
+    "repository_full_name": "Revee1106/idle-fishing",
+    "base": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+    "head": "f152de61fd5a4adeba14991e5dc3489d92eb0105",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/03c64fc6e1057c9cee8c813450d1b43b447384f4"
+    },
+    "merge_base_commit": {
+      "sha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/03c64fc6e1057c9cee8c813450d1b43b447384f4",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/03c64fc6e1057c9cee8c813450d1b43b447384f4"
+    },
+    "files": [
+      {
+        "filename": "reports/backend/BE-009-FINAL/BE-010_HANDOFF.md",
+        "status": "added",
+        "additions": 138,
+        "deletions": 0,
+        "changes": 138,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/DEFERRED_ITEMS.md",
+        "status": "added",
+        "additions": 50,
+        "deletions": 0,
+        "changes": 50,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/EVIDENCE_MANIFEST.md",
+        "status": "added",
+        "additions": 115,
+        "deletions": 0,
+        "changes": 115,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/FINAL_ACCEPTANCE_REPORT.md",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0,
+        "changes": 84,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/FINAL_ISSUE_CLOSURE_MATRIX.md",
+        "status": "added",
+        "additions": 38,
+        "deletions": 0,
+        "changes": 38,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/FREEZE_AUTHORIZATION.md",
+        "status": "added",
+        "additions": 107,
+        "deletions": 0,
+        "changes": 107,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/FROZEN_BASELINE.md",
+        "status": "added",
+        "additions": 85,
+        "deletions": 0,
+        "changes": 85,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/SHA256SUMS.txt",
+        "status": "added",
+        "additions": 77,
+        "deletions": 0,
+        "changes": 77,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/README.md",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0,
+        "changes": 34,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/curve-consistency.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/d02.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/environment.txt",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/esm-consumer.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/exits.txt",
+        "status": "added",
+        "additions": 33,
+        "deletions": 0,
+        "changes": 33,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/git-after.txt",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/git-before.txt",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/git-scope.txt",
+        "status": "added",
+        "additions": 218,
+        "deletions": 0,
+        "changes": 218,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/npm-ci.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-business-ledger.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-capacity2-independent.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-d04-watermark.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-independent-boundaries.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-independent-original-on-r2.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-independent-r2-boundaries.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-pending-and-allocations.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-real-r1-save.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probe-retention-and-d04.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/business-ledger.test.mjs",
+        "status": "added",
+        "additions": 117,
+        "deletions": 0,
+        "changes": 117,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/business-ledger.test.mjs.path.diff",
+        "status": "added",
+        "additions": 19,
+        "deletions": 0,
+        "changes": 19,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/capacity2-independent.test.mjs",
+        "status": "added",
+        "additions": 130,
+        "deletions": 0,
+        "changes": 130,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/capacity2-independent.test.mjs.path.diff",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/d04-watermark.test.mjs",
+        "status": "added",
+        "additions": 103,
+        "deletions": 0,
+        "changes": 103,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/d04-watermark.test.mjs.path.diff",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/gen-r1-fixed-identities.mjs",
+        "status": "added",
+        "additions": 43,
+        "deletions": 0,
+        "changes": 43,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/gen-r1-fixed-identities.mjs.path.diff",
+        "status": "added",
+        "additions": 22,
+        "deletions": 0,
+        "changes": 22,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/independent-boundaries.test.mjs",
+        "status": "added",
+        "additions": 127,
+        "deletions": 0,
+        "changes": 127,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/independent-boundaries.test.mjs.path.diff",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/independent-original-on-r2.test.mjs",
+        "status": "added",
+        "additions": 436,
+        "deletions": 0,
+        "changes": 436,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/independent-original-on-r2.test.mjs.path.diff",
+        "status": "added",
+        "additions": 36,
+        "deletions": 0,
+        "changes": 36,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/independent-r2-boundaries.test.mjs",
+        "status": "added",
+        "additions": 474,
+        "deletions": 0,
+        "changes": 474,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/independent-r2-boundaries.test.mjs.path.diff",
+        "status": "added",
+        "additions": 58,
+        "deletions": 0,
+        "changes": 58,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/pending-and-allocations.test.mjs",
+        "status": "added",
+        "additions": 177,
+        "deletions": 0,
+        "changes": 177,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/pending-and-allocations.test.mjs.path.diff",
+        "status": "added",
+        "additions": 31,
+        "deletions": 0,
+        "changes": 31,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/r6-vs-r5-probe-comparison.txt",
+        "status": "added",
+        "additions": 18,
+        "deletions": 0,
+        "changes": 18,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/r6-vs-r5-probe-diff.txt",
+        "status": "added",
+        "additions": 305,
+        "deletions": 0,
+        "changes": 305,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/real-r1-save.test.mjs",
+        "status": "added",
+        "additions": 155,
+        "deletions": 0,
+        "changes": 155,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/real-r1-save.test.mjs.path.diff",
+        "status": "added",
+        "additions": 36,
+        "deletions": 0,
+        "changes": 36,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/retention-and-d04.test.mjs",
+        "status": "added",
+        "additions": 207,
+        "deletions": 0,
+        "changes": 207,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/probes/retention-and-d04.test.mjs.path.diff",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-build.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-hashes.json",
+        "status": "added",
+        "additions": 32,
+        "deletions": 0,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-npm-ci.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-regenerate.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-regenerated/save_generation.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-regenerated/save_history_meta.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-regenerated/save_slot_0.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-regenerated/save_slot_1.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r1-regenerated/save_slot_2.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r5-retention-matrix.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r6-allocation-attribution.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r6-compat-authorization.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/r6-object-identity.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/remote-head.txt",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/review-clone-status.txt",
+        "status": "added",
+        "additions": 6,
+        "deletions": 0,
+        "changes": 6,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/save-t06.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/typecheck-cocos.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/typecheck.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be001.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be002.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be003.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be004.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be005.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be006.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be007.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be008.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify-be009.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/evidence/verify.log",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/COMPATIBILITY_AUTHORIZATION_REVIEW.md",
+        "status": "added",
+        "additions": 55,
+        "deletions": 0,
+        "changes": 55,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/ISSUE_CLOSURE_MATRIX.md",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0,
+        "changes": 20,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/ISSUE_LIST.md",
+        "status": "added",
+        "additions": 45,
+        "deletions": 0,
+        "changes": 45,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/OBJECT_IDENTITY_AND_ALLOCATION_REVIEW.md",
+        "status": "added",
+        "additions": 74,
+        "deletions": 0,
+        "changes": 74,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/REVIEW_REPORT.md",
+        "status": "added",
+        "additions": 117,
+        "deletions": 0,
+        "changes": 117,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/REVIEW_SUMMARY.md",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0,
+        "changes": 34,
+        "previous_filename": null
+      },
+      {
+        "filename": "reports/backend/BE-009-FINAL/independent-review/TEST_VERIFICATION.md",
+        "status": "added",
+        "additions": 65,
+        "deletions": 0,
+        "changes": 65,
+        "previous_filename": null
+      }
+    ]
+  },
+  {
+    "repository_full_name": "Revee1106/idle-fishing",
+    "base": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+    "head": "974d98686ff8d3de39dafe466eb6d5a267a59350",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/7cc31f1a0559e82263cd68d115a782887b4ca3ea"
+    },
+    "merge_base_commit": {
+      "sha": "7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/7cc31f1a0559e82263cd68d115a782887b4ca3ea",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/7cc31f1a0559e82263cd68d115a782887b4ca3ea"
+    },
+    "files": [
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md",
+        "status": "modified",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      }
+    ]
+  },
+  {
+    "repository_full_name": "Revee1106/idle-fishing",
+    "base": "974d98686ff8d3de39dafe466eb6d5a267a59350",
+    "head": "1a4a231f90f1ada470312fb05c1914611f872290",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "974d98686ff8d3de39dafe466eb6d5a267a59350",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/974d98686ff8d3de39dafe466eb6d5a267a59350",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/974d98686ff8d3de39dafe466eb6d5a267a59350"
+    },
+    "merge_base_commit": {
+      "sha": "974d98686ff8d3de39dafe466eb6d5a267a59350",
+      "url": "https://api.github.com/repos/Revee1106/idle-fishing/commits/974d98686ff8d3de39dafe466eb6d5a267a59350",
+      "html_url": "https://github.com/Revee1106/idle-fishing/commit/974d98686ff8d3de39dafe466eb6d5a267a59350"
+    },
+    "files": [
+      {
+        "filename": "reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md",
+        "status": "modified",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      }
+    ]
+  }
+]
