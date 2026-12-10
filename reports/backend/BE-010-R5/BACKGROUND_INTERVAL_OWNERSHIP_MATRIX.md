@@ -108,6 +108,11 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 - `showTask(vShow)` 只接管 `version < vShow` 的 claim，并以该 SHOW 的 `b`（若其为配对 SHOW）或配对 SHOW 的 `b` 判定。
 - `SHOW1→HIDE2` 归属：SHOW1 未提交 `final`（含 restore 子步骤中中断）→ 仍属 bg1（复用/合并）；已提交 `final` 但未 RUNNING → 新会话自 `max(R_end,a2)`；已发布 RUNNING → 真正前台（先 `runAdvance(a2)`）。
 - restore 子步骤间收到 `HIDE`：`ADV_OFFLINE/ADV_WORLD/FINAL` 后检测 `!visible` → `BACKGROUND`（保留 offline 或已落盘报告），不开放 RUNNING；新区间由随后 `hideTask` 承担。
+- **未完成 restore 被 HIDE 中断后的结算延续（MR-P1-01）**：
+  - `LOCK` 是**单调结算视界**而非一次性锁定：`target = max(target_prev, min(w, deadline))`。同一会话被 `HIDE2` 中断后，`SHOW2` 的 restore `LOCK` 必须把视界扩展到 `SHOW2` 的采样（不超 `deadline`、不回退）；`ADV_OFFLINE` 只前进，不重复结算同一区间。
+  - restore 管线**中途**到达的 `SHOW`（通知可插入任何子步骤）：`ADV_OFFLINE` 在推进前把视界扩展到 `startedAt < wall ≤ 当前采样` 的最新 `SHOW` 墙钟采样（`min(wall, deadline)`）——“OFFLINE 至 deadline，其后 WORLD_ONLY 至 b”。
+  - 覆盖证据：报告区间必须被 `advanceLedger` 精确平铺，且隐藏段（截止最新 SHOW 采样、受 deadline 限制）必须由 `OFFLINE_REPORT` 覆盖；`WORLD_ONLY` 只允许是 SHOW 后的恢复尾。仅报告首尾时间不构成覆盖证明。
+  - **R2 期发现的反例保持不变**：锁定一次后不再更新会使第二段隐藏区间整段落入 `WORLD_ONLY`（旧行为负控制 MUT-10），违反上述覆盖证据。
 
 ### 5.4 最终报告提交窗口
 
@@ -116,7 +121,7 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 1. `[R_end, a]`（`a>R_end` 且可证明）归前台，先 `runAdvance(a)`；`[a,b]` 归第二后台；`a<=R_end` 时后台从 `R_end` 起。
 2. 新会话起点 `max(R_end, a)`（可证明）；否则 `R_end` + 诊断。
 3. `report2.startedAt >= report1.endedAt`；报告不可追加/重叠。
-4. 世界/收益：OFFLINE 至 deadline，其后 WORLD_ONLY 至 b；超 deadline 记 lostMs；额度与金额按 BE-009。**不能仅凭首尾相接证明正确**；R5-B 必须同时断言 `offline.startedAt/deadline/settledUntil`、`acc.fishingMs/lostMs`、报告金额与配额。
+4. 世界/收益：OFFLINE 至 deadline，其后 WORLD_ONLY 至 b；超 deadline 记 lostMs；额度与金额按 BE-009。**不能仅凭首尾相接证明正确**；R5-B 必须同时断言 `offline.startedAt/deadline/settledUntil`、`acc.fishingMs/lostMs`、报告金额与配额。合并报告的 `[startedAt, endedAt]` 必须被推进账本精确平铺，隐藏段由 OFFLINE 结算覆盖（MR-P1-01 覆盖断言）。
 5. `a` 不可证明：从 `R_end` 起按恢复语义处理，记录诊断；不得跳过。
 
 ### 5.5 冷启动裁决（P2-01 保留）

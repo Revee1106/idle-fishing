@@ -23,7 +23,7 @@ import { checkInvariants } from './invariants.ts';
 const CFG: Config = { ...DEFAULT_CONFIG };
 const EXTERNAL = new Set(['TICK', 'CMD', 'BEGIN_AD', 'HIDE', 'SHOW', 'RECEIPT', 'LAUNCH', 'MIGRATE', 'RECOVER', 'CRASH', 'NEWGEN', 'DELETE']);
 
-interface Node {
+export interface Node {
   s: ModelState; m: number; w: number; external: number; steps: number;
   trace: Event[]; hides: number; shows: number; crashes: number;
   realHides: number; realShows: number; flipSeq: string; nonFlipExt: number; migrateUsed: boolean;
@@ -51,7 +51,7 @@ function adActive(s: ModelState): boolean {
   return !!s.request && ['CREATED', 'SHOWING', 'COMPLETED'].includes(s.request.status);
 }
 
-function candidates(n: Node, allowCrash: boolean): Event[] {
+export function candidates(n: Node, allowCrash: boolean): Event[] {
   const { s, m, w } = n;
   const out: Event[] = [];
   const push = (e: Event) => out.push(e);
@@ -80,7 +80,11 @@ function candidates(n: Node, allowCrash: boolean): Event[] {
 
 /** PC-03: full-fidelity state key (v2). Every field a transition or invariant can
  *  read is included; only bookkeeping that no read site observes is omitted, and
- *  the omission is justified in DEDUP_PROOF (evidence/rework-pc01-04/dedup-proof.json). */
+ *  the omission is justified in DEDUP_PROOF (evidence/rework-mr-p1p2/dedup-proof.json).
+ *  MR-P2-01: the deep-sample coverage automaton state (external depth, the real
+ *  visibility-flip sequence and the non-flip external count) is part of the key,
+ *  so two paths with the same business state but different coverage eligibility
+ *  are never merged. */
 export function stateKeyV2(n: Node): string {
   const s = n.s;
   return JSON.stringify([
@@ -99,14 +103,22 @@ export function stateKeyV2(n: Node): string {
     s.pendingReceipt ?? null,
     s.watchdog ?? null,
     s.nextSeq, s.lastTerminalSeq,
-    s.epoch, s.deleted, s.migrateRequested ?? false, s.configVersion, s.rewards,
+    s.epoch, s.deleted, s.migrateRequested ?? false, s.configVersion, s.rewards, s.quota,
     s.diag,
     s.advanceLedger, // explainAhead walks the full chain (bounded 32 at push site)
     s.basisLedger,   // explanation projection reads the last entry; full for safety
     // node-level continuation budgets and one-shot event allowances
     n.steps, n.crashes, n.migrateUsed,
+    // MR-P2-01 coverage automaton (deep-sample eligibility)
+    n.external, n.flipSeq, n.nonFlipExt,
     n.m, n.w,
   ]);
+}
+
+/** Exported for the executable dedup proof: the exact continuation-budget rule the
+ *  enumerator applies to a child node (MR-P2-02). */
+export function budgetAllows(n: { external: number; steps: number }, maxExternal: number, maxSteps: number): boolean {
+  return !(n.external > maxExternal || n.steps > maxSteps);
 }
 
 /** Verbatim copy of the pre-rework key (v1) for before/after comparison evidence. */
@@ -177,7 +189,7 @@ export interface EnumStats {
   nodeLimitHit: boolean;
 }
 
-function containsFlipPattern(flipSeq: string): boolean {
+export function containsFlipPattern(flipSeq: string): boolean {
   // subsequence HIDE, SHOW, HIDE, SHOW over real visibility flips
   let need = 0;
   const pattern = 'HSHS';
@@ -186,6 +198,12 @@ function containsFlipPattern(flipSeq: string): boolean {
     if (need === pattern.length) return true;
   }
   return false;
+}
+
+/** Deep-sample eligibility predicate; the dedup proof (DP-12..14) calls the same
+ *  function the enumerator uses, so key-distinct nodes provably differ in coverage. */
+export function isDeepEligible(n: { external: number; flipSeq: string; nonFlipExt: number }): boolean {
+  return n.external >= 6 && containsFlipPattern(n.flipSeq) && n.nonFlipExt >= 2;
 }
 
 export interface EnumOptions {
@@ -240,7 +258,7 @@ export function enumerate(port: 'formal' | 'custom', maxExternal = 7, maxSteps =
       if (r.rejected) { stats.rejected += 1; continue; }
       const external = EXTERNAL.has(ev.k) ? n.external + 1 : n.external;
       const steps = n.steps + 1;
-      if (external > maxExternal || steps > maxSteps) { stats.pruned += 1; continue; }
+      if (!budgetAllows({ external, steps }, maxExternal, maxSteps)) { stats.pruned += 1; continue; }
       const violations = checkInvariants(r.s, CFG, n.s);
       if (violations.length > 0) {
         stats.invariantFailures += 1;
@@ -317,7 +335,7 @@ export function enumerate(port: 'formal' | 'custom', maxExternal = 7, maxSteps =
       if (r.s.time.mode === 'PF') cover('PF');
       if (r.s.time.mode === 'BA') cover('BA');
       // PC-02 deep sample: real interleaving only (repeats do not qualify)
-      if (external >= 6 && containsFlipPattern(child.flipSeq) && child.nonFlipExt >= 2 && stats.deepSamples.length < 3) {
+      if (isDeepEligible(child) && stats.deepSamples.length < 3) {
         const detail: DeepSample = {
           trace: child.trace.map(e => formatEvent(e)),
           external, flipSeq: child.flipSeq,

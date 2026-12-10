@@ -14,7 +14,15 @@ export interface Away { startedAt: number; startWall: number; startMono: number;
 export interface Notification { version: number; kind: 'HIDE' | 'SHOW'; mono: number; wall: number; logical?: number }
 export interface Claim { version: number; a?: number; wall: number; mono: number; consumed: boolean; outcome?: string }
 export interface OfflineSession { id: string; startedAt: number; allowance: number; deadline: number; settledUntil: number; target?: number }
-export interface ReportRec { id: string; startedAt: number; endedAt: number; deadline: number }
+export interface ReportRec {
+  id: string; startedAt: number; endedAt: number; deadline: number;
+  /** Model placeholder for the frozen report lock value (not the formal economy). */
+  adRewardGold: number;
+  /** Frozen relation: claimExpiresAt === endedAt + cfg.ads.goldClaimWindowMs. */
+  claimExpiresAt: number;
+  /** Single-claim latch for GOLD (reportId one-time key, no daily quota). */
+  adClaimed: boolean;
+}
 export interface AdRequestState {
   id: string; seq: number; status: AdStatus;
   createdAt: number; expiresAt: number;
@@ -24,6 +32,9 @@ export interface AdRequestState {
   targetKind: TargetKind;
   completedAt?: number; failureCode?: string;
   quotaDay: number;
+  /** GOLD only: locked reportId (reportId one-time key) and locked gold value (D-11). */
+  reportRef?: string;
+  goldReward?: number;
   mappingSource?: 'FRONT_LINEAR' | 'AWAY_WALL' | 'GEN_LINEAR' | 'NONE';
   /** Set once a monotonic reset makes the request's creation generation incomparable. */
   broken?: boolean;
@@ -75,6 +86,13 @@ export interface ModelState {
   advanceLedger: LedgerEntry[];
   basisLedger: BasisEntry[];
   rewards: { gold: number; quota: number; completed: number; rewarded: number };
+  /**
+   * Minimal design-level eligibility state (frozen economy, docs/interfaces/19 §8):
+   * - day: business-day high-water (quotaDay never regresses);
+   * - usedByDay: SPEED counting by the request's initiation day (UTC+8);
+   * - GOLD uses a per-report one-time key (ReportRec.adClaimed), never a daily count.
+   */
+  quota: { day: number; usedByDay: Record<string, { SPEED?: number }> };
   configVersion: number;
   migrateRequested?: boolean;
   epoch: number;
@@ -84,7 +102,7 @@ export interface ModelState {
 export type Event =
   | { k: 'TICK'; m: number; w: number }
   | { k: 'CMD'; m: number; w: number }
-  | { k: 'BEGIN_AD'; m: number; w: number; target: TargetKind }
+  | { k: 'BEGIN_AD'; m: number; w: number; target: TargetKind; reportId?: string }
   | { k: 'HIDE'; m: number; w: number }
   | { k: 'SHOW'; m: number; w: number }
   | { k: 'LAUNCH'; m: number; w: number }
@@ -104,9 +122,20 @@ export interface Config {
   timeout: number;  // ads.requestTimeoutMs (fixture: 60000)
   allowance: number;
   maxOffline: number;
+  goldClaimWindowMs: number;        // fixture: 86400000 (24h claim window after report end)
+  speedDailyLimit: number;          // fixture: 6 SPEED rewards per initiation business day
+  quotaTimezoneOffsetMinutes: number; // frozen E10: 480 (UTC+8), never device-local
 }
 
-export const DEFAULT_CONFIG: Config = { tol: 2000, timeout: 60_000, allowance: 3_600_000, maxOffline: 86_400_000 };
+export const DEFAULT_CONFIG: Config = {
+  tol: 2000, timeout: 60_000, allowance: 3_600_000, maxOffline: 86_400_000,
+  goldClaimWindowMs: 86_400_000, speedDailyLimit: 6, quotaTimezoneOffsetMinutes: 480,
+};
+
+/** Frozen business-day formula (docs/interfaces/19 §"广告接口事务"): UTC+8, day only advances. */
+export function businessDay(c: number, quotaTimezoneOffsetMinutes: number): number {
+  return Math.floor((c + quotaTimezoneOffsetMinutes * 60_000) / 86_400_000);
+}
 
 export interface StepResult {
   s: ModelState;
@@ -160,6 +189,7 @@ export function initialState(seed: Partial<ModelState> & { cursor: number; highW
     advanceLedger: [],
     basisLedger: [],
     rewards: { gold: 0, quota: 0, completed: 0, rewarded: 0 },
+    quota: { day: businessDay(seed.cursor, DEFAULT_CONFIG.quotaTimezoneOffsetMinutes), usedByDay: {} },
     configVersion: 1,
     epoch: 1,
     deleted: false,

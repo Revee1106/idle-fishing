@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ALL_SCENARIOS, runR3, runR4 } from '../src/scenarios.ts';
-import { runMutations, runProbes, runPositives, MUTATIONS, PROBES } from '../src/negative-controls.ts';
+import { runMutations, runProbes, runPositives, runLegalControls, MUTATIONS, PROBES } from '../src/negative-controls.ts';
 import { enumerate } from '../src/enumerator.ts';
 import { runBoundary } from '../src/boundary.ts';
 import { runDedupProof } from '../src/dedup-proof.ts';
@@ -35,6 +35,21 @@ test('invariant probes: every INV-T01..T14 is detected, PC-04 strengthened probe
   const t14 = results.filter(r => r.inv === 'INV-T14');
   assert.ok(t08.some(r => !r.legacyDetected), 'T08 double-write probe must exceed the legacy same-state comparison');
   assert.ok(t14.some(r => !r.legacyDetected), 'T14 migration-gate probes must exceed the legacy MIGRATION_FAILED check');
+  // MR-P2-05: the completedAt-without-pendingReceipt controls are T01 probes the
+  // legacy checker cannot see (legacy only compared receipt copies).
+  const t01 = results.filter(r => r.inv === 'INV-T01');
+  assert.ok(t01.length >= 2, 'T01 must include the completion-evidence negative controls');
+  assert.ok(t01.some(r => !r.legacyDetected && /pending receipt/.test(r.detail)), 'T01 completedAt-without-pendingReceipt probe must be a new capability');
+  // MR-P2-03: quota attribution probes extend T13.
+  const t13 = results.filter(r => r.inv === 'INV-T13');
+  assert.ok(t13.some(r => /report-claim transition/.test(r.detail)), 'T13 GOLD claim-linkage probe required');
+  assert.ok(t13.some(r => /initiation-day quota/.test(r.detail)), 'T13 SPEED attribution probe required');
+});
+
+test('legal controls: the oracle does not falsely reject legal consumed-receipt terminals', () => {
+  const results = runLegalControls();
+  assert.equal(results.length, 2);
+  for (const r of results) assert.ok(r.ok, `${r.id} must be accepted; violations=${r.violations.join(' | ')}`);
 });
 
 test('invariant positive triggers: every INV has a passing legal scenario', () => {
@@ -43,21 +58,31 @@ test('invariant positive triggers: every INV has a passing legal scenario', () =
   for (const r of results) assert.ok(r.ok, `${r.inv} positive trigger must pass`);
 });
 
-test('time/behavior boundary matrix (§5.4) passes', () => {
+test('time/behavior boundary matrix (§5.4) passes, including cross-day/GOLD eligibility', () => {
   const results = runBoundary();
   assert.ok(results.length >= 15);
   for (const r of results) assert.ok(r.pass, `${r.id} ${r.name}: expect=${r.expect} actual=${r.actual}`);
+  const ids = new Set(results.map(r => r.id));
+  for (const id of ['BND-09b', 'BND-09c', 'BND-09d', 'BND-10', 'BND-11a', 'BND-11b', 'BND-11c', 'BND-12', 'BND-13a', 'BND-13b']) {
+    assert.ok(ids.has(id), `${id} (cross-day/GOLD) must be covered`);
+  }
 });
 
-test('PC-03 dedup proof: every audited field separates old-key collisions and changes behavior or verdicts', () => {
+test('PC-03/MR-P2 dedup proof: real enumerator keys separate v1 collisions; budget and coverage proofs are executable', () => {
   const { pairs, summary } = runDedupProof();
-  assert.ok(pairs.length >= 11);
+  assert.ok(pairs.length >= 15);
   for (const p of pairs) {
     assert.ok(p.oldKeyEqual, `${p.id} must reproduce the v1 collision`);
     assert.ok(p.newKeyDistinct, `${p.id} must be distinguished by the v2 key`);
-    if (p.kind !== 'allowance' && p.kind !== 'conservative') assert.ok(p.differs, `${p.id} must show a behavior/verdict difference`);
+    if (p.kind !== 'allowance' && p.kind !== 'conservative') assert.ok(p.differs, `${p.id} must show a behavior/verdict/coverage difference`);
   }
-  assert.ok(summary.oldKeyCollisions >= 11);
+  assert.ok(summary.oldKeyCollisions >= 15);
+  const ids = new Set(pairs.map(p => p.id));
+  for (const id of ['DP-09', 'DP-10', 'DP-12', 'DP-13', 'DP-14']) assert.ok(ids.has(id), `${id} must exist`);
+  const dp09 = pairs.find(p => p.id === 'DP-09')!;
+  const dp10 = pairs.find(p => p.id === 'DP-10')!;
+  assert.match(dp09.detail, /budget/, 'DP-09 must derive remaining-budget evidence from budgetAllows');
+  assert.match(dp10.detail, /CRASH|MIGRATE/, 'DP-10 must derive offered-event evidence from candidates()');
 });
 
 test('bounded enumeration: real HIDE1->SHOW1->HIDE2->SHOW2 interleaving samples on both ports', { timeout: 300000 }, () => {

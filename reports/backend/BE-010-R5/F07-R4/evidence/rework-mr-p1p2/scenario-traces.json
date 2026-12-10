@@ -1,0 +1,10328 @@
+{
+ "config": {
+  "tol": 2000,
+  "timeout": 60000,
+  "allowance": 3600000,
+  "maxOffline": 86400000,
+  "goldClaimWindowMs": 86400000,
+  "speedDailyLimit": 6,
+  "quotaTimezoneOffsetMinutes": 480
+ },
+ "traces": {
+  "CE-01": {
+   "title": "REV-01: CLOCK_ERROR PENDING taken over by SHOW must not self-freeze",
+   "port": "formal",
+   "events": [
+    {
+     "k": "TICK",
+     "m": 3000,
+     "w": 4000
+    },
+    {
+     "k": "HIDE",
+     "m": 4000,
+     "w": 5000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 4100,
+     "w": 1000
+    },
+    {
+     "k": "SHOW",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 10000,
+     "w": 11000
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "TICK",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 4000,
+       "wall": 5000,
+       "logical": 5000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 10000,
+       "wall": 11000,
+       "logical": 11000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 5000,
+       "wall": 5000,
+       "mono": 4000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 11000,
+     "highWater": 11000,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 5000,
+       "endedAt": 11000,
+       "deadline": 3605000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86411000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 4000
+       },
+       {
+        "gen": 2,
+        "L": 11000,
+        "m": 10000,
+        "w": 11000
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 11000,
+       "m": 10000,
+       "w": 11000
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_CLOCK_ERROR"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 4000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 4000,
+       "to": 5000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 5000,
+       "to": 11000,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 11000,
+       "newL": 11000,
+       "atMono": 10000,
+       "C": 11000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "TICK",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 4000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 5000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 4000,
+       "wall": 5000,
+       "logical": 5000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 10000,
+       "wall": 11000,
+       "logical": 11000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 5000,
+       "wall": 5000,
+       "mono": 4000,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 5000,
+     "highWater": 5000,
+     "reports": [],
+     "time": {
+      "mode": "BA",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 4000
+       }
+      ],
+      "gen": 1,
+      "suspended": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "away": {
+       "startedAt": 5000,
+       "startWall": 5000,
+       "startMono": 4000,
+       "claimVersion": 1
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_CLOCK_ERROR",
+      "AHEAD_UNEXPLAINED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 4000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 4000,
+       "to": 5000,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "storageReason": "SAVE_UNCERTAIN"
+    }
+   }
+  },
+  "CE-02A": {
+   "title": "REV-02: explained AHEAD_GAP with chain source must not demand realCovered(a,start)",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 10600
+    },
+    {
+     "k": "SHOW",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 11100
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 10600,
+       "logical": 10100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 600,
+       "wall": 11100,
+       "logical": 10600
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 10100,
+       "wall": 10600,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 11100,
+     "highWater": 11100,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 10500,
+       "endedAt": 11100,
+       "deadline": 3610500,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86411100,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 10000,
+        "m": 0,
+        "w": 10500,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 11100,
+        "m": 600,
+        "w": 11100
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 11100,
+       "m": 600,
+       "w": 11100
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 10000,
+       "to": 10500,
+       "mode": "WORLD_ONLY"
+      },
+      {
+       "from": 10500,
+       "to": 11100,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 11100,
+       "newL": 11100,
+       "atMono": 600,
+       "C": 11100
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10500
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 10600,
+       "logical": 10100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 600,
+       "wall": 11100,
+       "logical": 10600
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 10100,
+       "wall": 10600,
+       "mono": 100,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 10500,
+     "highWater": 10500,
+     "reports": [],
+     "time": {
+      "mode": "BA",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 10000,
+        "m": 0,
+        "w": 10500,
+        "endM": 100
+       }
+      ],
+      "gen": 1,
+      "suspended": {
+       "L": 10000,
+       "m": 0,
+       "w": 10500
+      },
+      "away": {
+       "startedAt": 10100,
+       "startWall": 10600,
+       "startMono": 100,
+       "claimVersion": 1
+      },
+      "fallback": {
+       "C": 10500,
+       "m": 600
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [
+      "AHEAD_UNEXPLAINED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 10000,
+       "to": 10500,
+       "mode": "WORLD_ONLY"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10500,
+     "storageReason": "SAVE_UNCERTAIN"
+    }
+   }
+  },
+  "CE-02B": {
+   "title": "REV-02: short background (0<delta<C-L) must not be frozen by cross-axis start>b",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 10600
+    },
+    {
+     "k": "SHOW",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 400,
+     "w": 10900
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 10600,
+       "logical": 10100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 400,
+       "wall": 10900,
+       "logical": 10400
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 10100,
+       "wall": 10600,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 10900,
+     "highWater": 10900,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 10500,
+       "endedAt": 10900,
+       "deadline": 3610500,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86410900,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 10000,
+        "m": 0,
+        "w": 10500,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 10900,
+        "m": 400,
+        "w": 10900
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 10900,
+       "m": 400,
+       "w": 10900
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 10000,
+       "to": 10500,
+       "mode": "WORLD_ONLY"
+      },
+      {
+       "from": 10500,
+       "to": 10900,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 10900,
+       "newL": 10900,
+       "atMono": 400,
+       "C": 10900
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10500
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 10600,
+       "logical": 10100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 400,
+       "wall": 10900,
+       "logical": 10400
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 10100,
+       "wall": 10600,
+       "mono": 100,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 10500,
+     "highWater": 10500,
+     "reports": [],
+     "time": {
+      "mode": "BA",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 10000,
+        "m": 0,
+        "w": 10500,
+        "endM": 100
+       }
+      ],
+      "gen": 1,
+      "suspended": {
+       "L": 10000,
+       "m": 0,
+       "w": 10500
+      },
+      "away": {
+       "startedAt": 10100,
+       "startWall": 10600,
+       "startMono": 100,
+       "claimVersion": 1
+      },
+      "fallback": {
+       "C": 10500,
+       "m": 400
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [
+      "AHEAD_UNEXPLAINED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 10000,
+       "to": 10500,
+       "mode": "WORLD_ONLY"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10500,
+     "storageReason": "SAVE_UNCERTAIN"
+    }
+   }
+  },
+  "CE-03": {
+   "title": "REV-03: a==undefined must open the session at the business cursor, not max(C,wall)",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 14000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 200,
+     "w": 15000
+    },
+    {
+     "k": "SHOW",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 65000,
+     "w": 75000
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 75000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 75000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 75000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 75000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 75000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 75000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 14000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 65000,
+       "wall": 75000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "wall": 14000,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 75000,
+     "highWater": 75000,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 10000,
+       "endedAt": 75000,
+       "deadline": 3610000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86475000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 2,
+        "L": 75000,
+        "m": 65000,
+        "w": 75000
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 10000,
+       "m": 0
+      },
+      "active": {
+       "L": 75000,
+       "m": 65000,
+       "w": 75000
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN"
+     ],
+     "advanceLedger": [
+      {
+       "from": 10000,
+       "to": 75000,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 75000,
+       "newL": 75000,
+       "atMono": 65000,
+       "C": 75000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 14000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 65000,
+       "wall": 75000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "wall": 14000,
+       "mono": 100,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 10000,
+     "highWater": 10000,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 1,
+      "fallback": {
+       "C": 10000,
+       "m": 0
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN"
+     ],
+     "advanceLedger": [],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10000,
+     "storageReason": "SAVE_CORRUPT"
+    }
+   }
+  },
+  "CE-04": {
+   "title": "REV-04: foreground EVIDENCE_LOST must end in a bounded terminal",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 1100,
+     "w": 1100,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 1150,
+     "w": 1150
+    },
+    {
+     "k": "TICK",
+     "m": 50,
+     "w": 1100
+    },
+    {
+     "k": "CMD",
+     "m": 100,
+     "w": 1150
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "CMD",
+      "cursor": 1150,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1150,
+     "highWater": 1150,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 1,
+      "fallback": {
+       "C": 1100,
+       "m": 50
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "AD_ABANDONED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1150,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 1000,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "FAILED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 1100,
+       "w": 1100
+      },
+      "createdMono": 1100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "broken": true,
+      "failureCode": "AD_ABANDONED"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "CMD",
+      "rejected": "AD_IN_PROGRESS",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 1,
+      "fallback": {
+       "C": 1100,
+       "m": 50
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EVIDENCE_LOST"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 1000,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "SHOWING",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 1100,
+       "w": 1100
+      },
+      "createdMono": 1100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "broken": true
+     },
+     "session": {
+      "requestId": "1:ad:1",
+      "settled": false,
+      "startedMono": 1150,
+      "startedWall": 1150
+     },
+     "watchdog": {
+      "requestId": "1:ad:1",
+      "dueMono": 66100
+     }
+    }
+   }
+  },
+  "CE-05": {
+   "title": "REV-05: exact C==w first alignment must produce a proven birth (custom port)",
+   "port": "custom",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 0,
+     "w": 17000,
+     "target": "GOLD",
+     "reportId": "seed:gold:ce05"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 17100
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 250,
+     "w": 17200
+    },
+    {
+     "k": "TICK",
+     "m": 300,
+     "w": 17250
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 17300,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 17300,
+     "highWater": 17300,
+     "reports": [
+      {
+       "id": "seed:gold:ce05",
+       "startedAt": 0,
+       "endedAt": 17000,
+       "deadline": 3617000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86417000,
+       "adClaimed": true
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 2,
+        "L": 17000,
+        "m": 0,
+        "w": 17000
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 17000,
+       "m": 0
+      },
+      "active": {
+       "L": 17000,
+       "m": 0,
+       "w": 17000
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EXACT_ALIGN_BIRTH"
+     ],
+     "advanceLedger": [
+      {
+       "from": 17000,
+       "to": 17300,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "first-align",
+       "oldL": 17000,
+       "newL": 17000,
+       "atMono": 0,
+       "C": 17000
+      }
+     ],
+     "rewards": {
+      "gold": 1,
+      "quota": 0,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 17000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 17000,
+      "expiresAt": 77000,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 17000,
+       "m": 0,
+       "w": 17000
+      },
+      "createdMono": 0,
+      "targetKind": "GOLD",
+      "quotaDay": 0,
+      "reportRef": "seed:gold:ce05",
+      "goldReward": 100,
+      "completedAt": 17250,
+      "mappingSource": "FRONT_LINEAR"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 17300,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 17300,
+     "highWater": 17300,
+     "reports": [
+      {
+       "id": "seed:gold:ce05",
+       "startedAt": 0,
+       "endedAt": 17000,
+       "deadline": 3617000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86417000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 1,
+      "fallback": {
+       "C": 17000,
+       "m": 0
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "AD_TIME_UNVERIFIED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 17000,
+       "to": 17300,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 17000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "FAILED",
+      "createdAt": 17000,
+      "expiresAt": 77000,
+      "born": "CURSOR",
+      "createdMono": 0,
+      "targetKind": "GOLD",
+      "quotaDay": 0,
+      "failureCode": "AD_TIME_UNVERIFIED"
+     }
+    }
+   }
+  },
+  "CE-06": {
+   "title": "REV-06: formal recovery gate is strict wall>=highWater, not H-w<=tol",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "SHOW",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 600,
+     "w": 999
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "ERROR",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "ERROR",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 500,
+       "wall": 1500,
+       "logical": 1500
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "BA",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       }
+      ],
+      "gen": 1,
+      "suspended": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "away": {
+       "startedAt": 1100,
+       "startWall": 1100,
+       "startMono": 100,
+       "claimVersion": 1
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": true,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "offline": {
+      "id": "1:offline:1",
+      "startedAt": 1100,
+      "allowance": 3600000,
+      "deadline": 3601100,
+      "settledUntil": 1100
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 500,
+       "wall": 1500,
+       "logical": 1500
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1600,
+     "highWater": 1600,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1100,
+       "endedAt": 1600,
+       "deadline": 3601100
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 1600,
+        "m": 600,
+        "w": 999
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 1000,
+       "m": 100
+      },
+      "active": {
+       "L": 1600,
+       "m": 600,
+       "w": 999
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1600,
+       "mode": "WORLD_ONLY"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 1600,
+       "newL": 1600,
+       "atMono": 600,
+       "C": 1600
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    }
+   }
+  },
+  "CE-07": {
+   "title": "REV-07: CLOCK_ERROR retry must resample, not reuse the immutable claim wall",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 0,
+     "w": 7000
+    },
+    {
+     "k": "SHOW",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 100,
+     "w": 7500
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 300,
+     "w": 11500
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 11000
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "rejected": "NO_TASK",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 11000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 0,
+       "wall": 7000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 200,
+       "wall": 11000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "wall": 7000,
+       "mono": 0,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 11000,
+     "highWater": 11000,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1000,
+       "endedAt": 11000,
+       "deadline": 3601000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86411000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 2,
+        "L": 11000,
+        "m": 200,
+        "w": 11000
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 1000,
+       "m": 0
+      },
+      "active": {
+       "L": 11000,
+       "m": 200,
+       "w": 11000
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 11000,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 11000,
+       "newL": 11000,
+       "atMono": 200,
+       "C": 11000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "rejected": "NO_TASK",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 0,
+       "wall": 7000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 200,
+       "wall": 11000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "wall": 7000,
+       "mono": 0,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1000,
+     "highWater": 10000,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 1,
+      "fallback": {
+       "C": 1000,
+       "m": 200
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_CLOCK_ERROR"
+     ],
+     "advanceLedger": [],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10000
+    }
+   }
+  },
+  "CE-08": {
+   "title": "REV-08: slow wall drift must not widen the ad window via the new generation line",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 100,
+     "w": 1000,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 1050
+    },
+    {
+     "k": "HIDE",
+     "m": 1000,
+     "w": 2000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 1000,
+     "w": 2000
+    },
+    {
+     "k": "SHOW",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 63000,
+     "w": 58500
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 63500,
+     "w": 59000
+    },
+    {
+     "k": "TICK",
+     "m": 63500,
+     "w": 59000
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "rejected": "NO_SESSION",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 59000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1000,
+       "wall": 2000,
+       "logical": 2000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 63000,
+       "wall": 58500
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2000,
+       "wall": 2000,
+       "mono": 1000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 59000,
+     "highWater": 59000,
+     "reports": [
+      {
+       "id": "1:report:2",
+       "startedAt": 2000,
+       "endedAt": 58500,
+       "deadline": 3602000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86458500,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1000
+       },
+       {
+        "gen": 2,
+        "L": 58500,
+        "m": 63000,
+        "w": 58500
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 58500,
+       "m": 63000,
+       "w": 58500
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "AD_EXPIRED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 2000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2000,
+       "to": 58500,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 58500,
+       "to": 59000,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 58500,
+       "newL": 58500,
+       "atMono": 63000,
+       "C": 58500
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "FAILED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1000
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "failureCode": "AD_EXPIRED"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 58500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 59000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1000,
+       "wall": 2000,
+       "logical": 2000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 63000,
+       "wall": 58500
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2000,
+       "wall": 2000,
+       "mono": 1000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 59000,
+     "highWater": 59000,
+     "reports": [
+      {
+       "id": "1:report:2",
+       "startedAt": 2000,
+       "endedAt": 58500,
+       "deadline": 3602000
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1000
+       },
+       {
+        "gen": 2,
+        "L": 58500,
+        "m": 63000,
+        "w": 58500
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 1100,
+       "m": 1000
+      },
+      "active": {
+       "L": 58500,
+       "m": 63000,
+       "w": 58500
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EVIDENCE_LOST"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 2000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2000,
+       "to": 58500,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 58500,
+       "to": 59000,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 58500,
+       "newL": 58500,
+       "atMono": 63000,
+       "C": 58500
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1000
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 59000,
+      "mappingSource": "GEN_LINEAR"
+     }
+    }
+   }
+  },
+  "CE-09": {
+   "title": "REV-09: createdAt must bind the pre-advance entry sample",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 100,
+     "w": 1500,
+     "target": "SPEED"
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "CREATED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1500
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "CREATED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1500
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0
+     }
+    }
+   }
+  },
+  "CE-10": {
+   "title": "REV-10: claim-to-SHOW pairing and interrupted restore keep interval ownership",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "SHOW",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 1200
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 200,
+     "w": 1200
+    },
+    {
+     "k": "HIDE",
+     "m": 6000,
+     "w": 6100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6100
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 6000,
+     "w": 6100
+    },
+    {
+     "k": "SHOW",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 9000,
+     "w": 9100
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 7000,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 7000,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 7000,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 7000,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 7000,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 9100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 9100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 9100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 9100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 9100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 9100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 6000,
+       "wall": 6100,
+       "logical": 7000
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 9000,
+       "wall": 9100,
+       "logical": 10000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "ZERO"
+      },
+      {
+       "version": 3,
+       "a": 7000,
+       "wall": 6100,
+       "mono": 6000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 9100,
+     "highWater": 9100,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 7000,
+       "endedAt": 9100,
+       "deadline": 3607000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86409100,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 1200,
+        "m": 200,
+        "w": 1200,
+        "endM": 6000
+       },
+       {
+        "gen": 3,
+        "L": 9100,
+        "m": 9000,
+        "w": 9100
+       }
+      ],
+      "gen": 3,
+      "active": {
+       "L": 9100,
+       "m": 9000,
+       "w": 9100
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 7000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 7000,
+       "to": 9100,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume",
+       "oldL": 1000,
+       "newL": 1200,
+       "atMono": 200,
+       "C": 1000
+      },
+      {
+       "gen": 3,
+       "source": "resume-basis",
+       "oldL": 9100,
+       "newL": 9100,
+       "atMono": 9000,
+       "C": 9100
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 1100,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "BACKGROUND",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 6000,
+       "wall": 6100
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 9000,
+       "wall": 9100,
+       "logical": 10000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "ZERO"
+      },
+      {
+       "version": 3,
+       "wall": 6100,
+       "mono": 6000,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "BA",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       }
+      ],
+      "gen": 1,
+      "suspended": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "away": {
+       "startedAt": 1100,
+       "startWall": 1100,
+       "startMono": 100,
+       "claimVersion": 1
+      },
+      "fallback": {
+       "C": 1000,
+       "m": 100
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN",
+      "AHEAD_UNEXPLAINED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "storageReason": "SAVE_UNCERTAIN"
+    }
+   }
+  },
+  "CE-11": {
+   "title": "REV-11: live ad during visible migration keeps the MIGRATION_FAILED guard",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 100,
+     "w": 1000,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 1050
+    },
+    {
+     "k": "MIGRATE",
+     "m": 200,
+     "w": 1100
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "MIGRATE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "SHOWING",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1000
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0
+     },
+     "session": {
+      "requestId": "1:ad:1",
+      "settled": false,
+      "startedMono": 150,
+      "startedWall": 1050
+     },
+     "watchdog": {
+      "requestId": "1:ad:1",
+      "dueMono": 65100
+     },
+     "migrateRequested": true,
+     "storageReason": "MIGRATION_FAILED"
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "MIGRATE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "MIGRATION_DEFERRED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "SHOWING",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1000
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0
+     },
+     "session": {
+      "requestId": "1:ad:1",
+      "settled": false,
+      "startedMono": 150,
+      "startedWall": 1050
+     },
+     "watchdog": {
+      "requestId": "1:ad:1",
+      "dueMono": 65100
+     },
+     "migrateRequested": true
+    }
+   }
+  },
+  "LC-01": {
+   "title": "legal HIDE/SHOW interval settles once",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "SHOW",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 500,
+       "wall": 1500,
+       "logical": 1500
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1500,
+     "highWater": 1500,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1100,
+       "endedAt": 1500,
+       "deadline": 3601100,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86401500,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 1500,
+        "m": 500,
+        "w": 1500
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 1500,
+       "m": 500,
+       "w": 1500
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1500,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 1500,
+       "newL": 1500,
+       "atMono": 500,
+       "C": 1500
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 500,
+       "wall": 1500,
+       "logical": 1500
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1500,
+     "highWater": 1500,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1100,
+       "endedAt": 1500,
+       "deadline": 3601100
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 1500,
+        "m": 500,
+        "w": 1500
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 1000,
+       "m": 100
+      },
+      "active": {
+       "L": 1500,
+       "m": 500,
+       "w": 1500
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1500,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 1500,
+       "newL": 1500,
+       "atMono": 500,
+       "C": 1500
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    }
+   }
+  },
+  "LC-04": {
+   "title": "two consecutive legal ads both reward exactly once",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 100,
+     "w": 1000,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 1050
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 250,
+     "w": 1150
+    },
+    {
+     "k": "TICK",
+     "m": 300,
+     "w": 1200
+    },
+    {
+     "k": "BEGIN_AD",
+     "m": 400,
+     "w": 1350,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 450,
+     "w": 1400
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 550,
+     "w": 1500
+    },
+    {
+     "k": "TICK",
+     "m": 600,
+     "w": 1550
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1300,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 1400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1600,
+     "highWater": 1600,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 3,
+     "lastTerminalSeq": 2,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1300,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1300,
+       "to": 1400,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1400,
+       "to": 1600,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 2,
+      "completed": 2,
+      "rewarded": 2
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 2
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:2",
+      "seq": 2,
+      "status": "REWARDED",
+      "createdAt": 1400,
+      "expiresAt": 61400,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1400,
+       "m": 400,
+       "w": 1350
+      },
+      "createdMono": 400,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 1550,
+      "mappingSource": "FRONT_LINEAR"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1300,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 1400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1600,
+     "highWater": 1600,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 3,
+     "lastTerminalSeq": 2,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1300,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1300,
+       "to": 1400,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1400,
+       "to": 1600,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 2,
+      "completed": 2,
+      "rewarded": 2
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 2
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:2",
+      "seq": 2,
+      "status": "REWARDED",
+      "createdAt": 1400,
+      "expiresAt": 61400,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1400,
+       "m": 400,
+       "w": 1350
+      },
+      "createdMono": 400,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 1550,
+      "mappingSource": "GEN_LINEAR"
+     }
+    }
+   }
+  },
+  "LC-07": {
+   "title": "legal 31s background ad completed on return is rewarded",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 100,
+     "w": 1000,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 1050
+    },
+    {
+     "k": "HIDE",
+     "m": 1000,
+     "w": 2000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 1000,
+     "w": 2000
+    },
+    {
+     "k": "SHOW",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 31000,
+     "w": 31000
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 31500,
+     "w": 31500
+    },
+    {
+     "k": "TICK",
+     "m": 31500,
+     "w": 31500
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 32500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1000,
+       "wall": 2000,
+       "logical": 2000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 31000,
+       "wall": 31000,
+       "logical": 32000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2000,
+       "wall": 2000,
+       "mono": 1000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 32500,
+     "highWater": 32500,
+     "reports": [
+      {
+       "id": "1:report:2",
+       "startedAt": 2000,
+       "endedAt": 31000,
+       "deadline": 3602000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86431000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1000
+       },
+       {
+        "gen": 2,
+        "L": 31000,
+        "m": 31000,
+        "w": 31000
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 31000,
+       "m": 31000,
+       "w": 31000
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 2000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2000,
+       "to": 31000,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 31000,
+       "to": 31500,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 31500,
+       "to": 32500,
+       "mode": "AD_MAPPING"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 31000,
+       "newL": 31000,
+       "atMono": 31000,
+       "C": 31000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1000
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 32500,
+      "mappingSource": "FRONT_LINEAR"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 31000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 31500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 2,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1000,
+       "wall": 2000,
+       "logical": 2000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 31000,
+       "wall": 31000,
+       "logical": 32000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2000,
+       "wall": 2000,
+       "mono": 1000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 31500,
+     "highWater": 31500,
+     "reports": [
+      {
+       "id": "1:report:2",
+       "startedAt": 2000,
+       "endedAt": 31000,
+       "deadline": 3602000
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1000
+       },
+       {
+        "gen": 2,
+        "L": 31000,
+        "m": 31000,
+        "w": 31000
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 1100,
+       "m": 1000
+      },
+      "active": {
+       "L": 31000,
+       "m": 31000,
+       "w": 31000
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EVIDENCE_LOST"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 2000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2000,
+       "to": 31000,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 31000,
+       "to": 31500,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 31000,
+       "newL": 31000,
+       "atMono": 31000,
+       "C": 31000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 1100,
+      "expiresAt": 61100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1100,
+       "m": 100,
+       "w": 1000
+      },
+      "createdMono": 100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 31500,
+      "mappingSource": "GEN_LINEAR"
+     }
+    }
+   }
+  },
+  "LC-10B": {
+   "title": "completed SHOW then new HIDE creates a second non-overlapping report",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "SHOW",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 500,
+     "w": 1500
+    },
+    {
+     "k": "HIDE",
+     "m": 3000,
+     "w": 1500
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 3000,
+     "w": 1500
+    },
+    {
+     "k": "SHOW",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 6000,
+     "w": 6000
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 500,
+       "wall": 1500,
+       "logical": 1500
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 3000,
+       "wall": 1500
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 6000,
+       "wall": 6000,
+       "logical": 7000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      },
+      {
+       "version": 3,
+       "wall": 1500,
+       "mono": 3000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 6000,
+     "highWater": 6000,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1100,
+       "endedAt": 1500,
+       "deadline": 3601100,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86401500,
+       "adClaimed": false
+      },
+      {
+       "id": "1:report:1",
+       "startedAt": 1500,
+       "endedAt": 6000,
+       "deadline": 3601500,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86406000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 1500,
+        "m": 500,
+        "w": 1500,
+        "endM": 3000
+       },
+       {
+        "gen": 3,
+        "L": 6000,
+        "m": 6000,
+        "w": 6000
+       }
+      ],
+      "gen": 3,
+      "active": {
+       "L": 6000,
+       "m": 6000,
+       "w": 6000
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1500,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 1500,
+       "to": 6000,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 1500,
+       "newL": 1500,
+       "atMono": 500,
+       "C": 1500
+      },
+      {
+       "gen": 3,
+       "source": "resume-basis",
+       "oldL": 6000,
+       "newL": 6000,
+       "atMono": 6000,
+       "C": 6000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1500,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 100,
+       "wall": 1100,
+       "logical": 1100
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 500,
+       "wall": 1500,
+       "logical": 1500
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 3000,
+       "wall": 1500
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 6000,
+       "wall": 6000,
+       "logical": 7000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 1100,
+       "wall": 1100,
+       "mono": 100,
+       "consumed": true,
+       "outcome": "OWNED"
+      },
+      {
+       "version": 3,
+       "wall": 1500,
+       "mono": 3000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 6000,
+     "highWater": 6000,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1100,
+       "endedAt": 1500,
+       "deadline": 3601100
+      },
+      {
+       "id": "1:report:1",
+       "startedAt": 1500,
+       "endedAt": 6000,
+       "deadline": 3601500
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 100
+       },
+       {
+        "gen": 2,
+        "L": 1500,
+        "m": 500,
+        "w": 1500,
+        "endM": 3000
+       },
+       {
+        "gen": 3,
+        "L": 6000,
+        "m": 6000,
+        "w": 6000
+       }
+      ],
+      "gen": 3,
+      "fallback": {
+       "C": 1000,
+       "m": 100
+      },
+      "active": {
+       "L": 6000,
+       "m": 6000,
+       "w": 6000
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1100,
+       "to": 1500,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 1500,
+       "to": 6000,
+       "mode": "OFFLINE_REPORT"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 1500,
+       "newL": 1500,
+       "atMono": 500,
+       "C": 1500
+      },
+      {
+       "gen": 3,
+       "source": "resume-basis",
+       "oldL": 6000,
+       "newL": 6000,
+       "atMono": 6000,
+       "C": 6000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    }
+   }
+  },
+  "IL-01": {
+   "title": "PC-02: real HIDE1->SHOW1->HIDE2->SHOW2 interleaving with interrupted formal restore, ad receipt and reward",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 1100,
+     "w": 2100,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 1150,
+     "w": 2150
+    },
+    {
+     "k": "HIDE",
+     "m": 1200,
+     "w": 2200
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 1210,
+     "w": 2210
+    },
+    {
+     "k": "SHOW",
+     "m": 3200,
+     "w": 4200
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 3210,
+     "w": 4210
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 3220,
+     "w": 4220
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 3230,
+     "w": 4230
+    },
+    {
+     "k": "HIDE",
+     "m": 3300,
+     "w": 4300
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 3400,
+     "w": 4400
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 3410,
+     "w": 4410
+    },
+    {
+     "k": "SHOW",
+     "m": 5400,
+     "w": 6400
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 5410,
+     "w": 6410
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5420,
+     "w": 6420
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5430,
+     "w": 6430
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5440,
+     "w": 6440
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5450,
+     "w": 6450
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5460,
+     "w": 6460
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5470,
+     "w": 6470
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5480,
+     "w": 6480
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5490,
+     "w": 6490
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 5500,
+     "w": 6500
+    },
+    {
+     "k": "TICK",
+     "m": 5510,
+     "w": 6510
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 2100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 2100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 2100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6430,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 6450,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 6510,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1200,
+       "wall": 2200,
+       "logical": 2200
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 3200,
+       "wall": 4200,
+       "logical": 4200
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 3300,
+       "wall": 4300
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 5400,
+       "wall": 6400,
+       "logical": 6400
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2200,
+       "wall": 2200,
+       "mono": 1200,
+       "consumed": true,
+       "outcome": "OWNED"
+      },
+      {
+       "version": 3,
+       "wall": 4300,
+       "mono": 3300,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 6510,
+     "highWater": 6510,
+     "reports": [
+      {
+       "id": "1:report:2",
+       "startedAt": 2200,
+       "endedAt": 6450,
+       "deadline": 3602200,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86406450,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1200
+       },
+       {
+        "gen": 2,
+        "L": 6470,
+        "m": 5470,
+        "w": 6470
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 6470,
+       "m": 5470,
+       "w": 6470
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 2100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2100,
+       "to": 2200,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2200,
+       "to": 4230,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 4230,
+       "to": 6430,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 6430,
+       "to": 6450,
+       "mode": "WORLD_ONLY"
+      },
+      {
+       "from": 6450,
+       "to": 6510,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 6450,
+       "newL": 6470,
+       "atMono": 5470,
+       "C": 6450
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 2100,
+      "expiresAt": 62100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 2100,
+       "m": 1100,
+       "w": 2100
+      },
+      "createdMono": 1100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 6500,
+      "mappingSource": "FRONT_LINEAR"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 2100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 2100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 2100,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 2200,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 4230,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6450,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 6450,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 6510,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1200,
+       "wall": 2200,
+       "logical": 2200
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 3200,
+       "wall": 4200,
+       "logical": 4200
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 3300,
+       "wall": 4300
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 5400,
+       "wall": 6400,
+       "logical": 6400
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2200,
+       "wall": 2200,
+       "mono": 1200,
+       "consumed": true,
+       "outcome": "OWNED"
+      },
+      {
+       "version": 3,
+       "wall": 4300,
+       "mono": 3300,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 6510,
+     "highWater": 6510,
+     "reports": [
+      {
+       "id": "1:report:2",
+       "startedAt": 2200,
+       "endedAt": 6450,
+       "deadline": 3602200
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1200
+       },
+       {
+        "gen": 2,
+        "L": 6480,
+        "m": 5480,
+        "w": 6480
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 2100,
+       "m": 1210
+      },
+      "active": {
+       "L": 6480,
+       "m": 5480,
+       "w": 6480
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EVIDENCE_LOST"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 2100,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2100,
+       "to": 2200,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2200,
+       "to": 4230,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 4230,
+       "to": 6450,
+       "mode": "WORLD_ONLY"
+      },
+      {
+       "from": 6450,
+       "to": 6510,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 6450,
+       "newL": 6480,
+       "atMono": 5480,
+       "C": 6450
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 2100,
+      "expiresAt": 62100,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 2100,
+       "m": 1100,
+       "w": 2100
+      },
+      "createdMono": 1100,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 6500,
+      "mappingSource": "GEN_LINEAR"
+     }
+    }
+   }
+  },
+  "IL-02": {
+   "title": "PC-02: real HIDE1->SHOW1->HIDE2->SHOW2 interleaving on the custom port (zero-pair claims, no offline)",
+   "port": "custom",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 0,
+     "w": 10000,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 100,
+     "w": 10100
+    },
+    {
+     "k": "HIDE",
+     "m": 200,
+     "w": 10200
+    },
+    {
+     "k": "SHOW",
+     "m": 200,
+     "w": 10200
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 300,
+     "w": 10300
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 350,
+     "w": 10350
+    },
+    {
+     "k": "HIDE",
+     "m": 5300,
+     "w": 15300
+    },
+    {
+     "k": "SHOW",
+     "m": 5300,
+     "w": 15300
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 5400,
+     "w": 15400
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 5450,
+     "w": 15450
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 5500,
+     "w": 15500
+    },
+    {
+     "k": "TICK",
+     "m": 5600,
+     "w": 15600
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 15600,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 200,
+       "wall": 10200,
+       "logical": 10200
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 200,
+       "wall": 10200,
+       "logical": 10200
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 5300,
+       "wall": 15300,
+       "logical": 15300
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 5300,
+       "wall": 15300,
+       "logical": 15300
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 10200,
+       "wall": 10200,
+       "mono": 200,
+       "consumed": true,
+       "outcome": "ZERO"
+      },
+      {
+       "version": 3,
+       "a": 15300,
+       "wall": 15300,
+       "mono": 5300,
+       "consumed": true,
+       "outcome": "ZERO"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 15600,
+     "highWater": 15600,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 2,
+        "L": 10000,
+        "m": 0,
+        "w": 10000,
+        "endM": 200
+       },
+       {
+        "gen": 3,
+        "L": 10200,
+        "m": 200,
+        "w": 10200,
+        "endM": 5300
+       },
+       {
+        "gen": 4,
+        "L": 15300,
+        "m": 5300,
+        "w": 15300
+       }
+      ],
+      "gen": 4,
+      "fallback": {
+       "C": 10000,
+       "m": 0
+      },
+      "active": {
+       "L": 15300,
+       "m": 5300,
+       "w": 15300
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EXACT_ALIGN_BIRTH"
+     ],
+     "advanceLedger": [
+      {
+       "from": 10000,
+       "to": 15600,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "first-align",
+       "oldL": 10000,
+       "newL": 10000,
+       "atMono": 0,
+       "C": 10000
+      },
+      {
+       "gen": 3,
+       "source": "resume",
+       "oldL": 10000,
+       "newL": 10200,
+       "atMono": 200,
+       "C": 10000
+      },
+      {
+       "gen": 4,
+       "source": "resume",
+       "oldL": 10200,
+       "newL": 15300,
+       "atMono": 5300,
+       "C": 10000
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 10000,
+      "expiresAt": 70000,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 10000,
+       "m": 0,
+       "w": 10000
+      },
+      "createdMono": 0,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 15500,
+      "mappingSource": "FRONT_LINEAR"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "rejected": "FROZEN",
+      "cursor": 10000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 200,
+       "wall": 10200
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 200,
+       "wall": 10200
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 5300,
+       "wall": 15300
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 5300,
+       "wall": 15300
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "wall": 10200,
+       "mono": 200,
+       "consumed": false
+      },
+      {
+       "version": 3,
+       "wall": 15300,
+       "mono": 5300,
+       "consumed": false
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 10000,
+     "highWater": 10000,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 1,
+      "fallback": {
+       "C": 10000,
+       "m": 0
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "FROZEN",
+     "clockFrozen": false,
+     "diag": [
+      "HIDE_SAMPLE_UNPROVEN"
+     ],
+     "advanceLedger": [],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 10000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "SHOWING",
+      "createdAt": 10000,
+      "expiresAt": 70000,
+      "born": "CURSOR",
+      "createdMono": 0,
+      "targetKind": "SPEED",
+      "quotaDay": 0
+     },
+     "session": {
+      "requestId": "1:ad:1",
+      "settled": true,
+      "startedMono": 100,
+      "startedWall": 10100
+     },
+     "storageReason": "SAVE_CORRUPT",
+     "receipt": {
+      "requestId": "1:ad:1",
+      "result": "COMPLETED",
+      "mono": 5500,
+      "wall": 15500,
+      "mapping": {
+       "ok": false,
+       "reason": "AD_TIME_UNVERIFIED"
+      },
+      "highWater": 10000
+     },
+     "pendingReceipt": {
+      "requestId": "1:ad:1",
+      "result": "COMPLETED",
+      "mono": 5500,
+      "wall": 15500,
+      "mapping": {
+       "ok": false,
+       "reason": "AD_TIME_UNVERIFIED"
+      },
+      "highWater": 10000
+     }
+    }
+   }
+  },
+  "COLD-01": {
+   "title": "cold start with historical lag: BEGIN_AD succeeds, untrusted receipt ends FAILED/AD_TIME_UNVERIFIED without reward (r4-time-evidence:358-381 contract)",
+   "port": "formal",
+   "events": [
+    {
+     "k": "CRASH",
+     "m": 0,
+     "w": 1000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 100,
+     "w": 1100
+    },
+    {
+     "k": "TICK",
+     "m": 150,
+     "w": 1300
+    },
+    {
+     "k": "BEGIN_AD",
+     "m": 200,
+     "w": 1350,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 250,
+     "w": 1400
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 300,
+     "w": 1450
+    },
+    {
+     "k": "TICK",
+     "m": 350,
+     "w": 1500
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "CRASH",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1150,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 1200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1350,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1350,
+     "highWater": 1350,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1000,
+       "endedAt": 1100,
+       "deadline": 3601000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86401100,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 2,
+      "fallback": {
+       "C": 1000,
+       "m": 0
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "COLD_START",
+      "AD_TIME_UNVERIFIED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 1100,
+       "to": 1150,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1150,
+       "to": 1200,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1200,
+       "to": 1350,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "FAILED",
+      "createdAt": 1200,
+      "expiresAt": 61200,
+      "born": "CURSOR",
+      "createdMono": 200,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "failureCode": "AD_TIME_UNVERIFIED"
+     }
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "CRASH",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1150,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 1200,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 1350,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1350,
+     "highWater": 1350,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 1000,
+       "endedAt": 1100,
+       "deadline": 3601000
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 3,
+        "L": 1100,
+        "m": 100,
+        "w": 1100
+       }
+      ],
+      "gen": 3,
+      "fallback": {
+       "C": 1000,
+       "m": 0
+      },
+      "active": {
+       "L": 1100,
+       "m": 100,
+       "w": 1100
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "COLD_START"
+     ],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 1100,
+       "to": 1150,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1150,
+       "to": 1200,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 1200,
+       "to": 1350,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 3,
+       "source": "resume-basis",
+       "oldL": 1100,
+       "newL": 1100,
+       "atMono": 100,
+       "C": 1100
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 1,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {
+       "0": {
+        "SPEED": 1
+       }
+      }
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "request": {
+      "id": "1:ad:1",
+      "seq": 1,
+      "status": "REWARDED",
+      "createdAt": 1200,
+      "expiresAt": 61200,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 1200,
+       "m": 200,
+       "w": 1350
+      },
+      "createdMono": 200,
+      "targetKind": "SPEED",
+      "quotaDay": 0,
+      "completedAt": 1300,
+      "mappingSource": "GEN_LINEAR"
+     }
+    }
+   }
+  },
+  "MRG-01": {
+   "title": "legal migration on a clean surface completes (INV-T14 positive)",
+   "port": "formal",
+   "events": [
+    {
+     "k": "MIGRATE",
+     "m": 100,
+     "w": 1100
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "MIGRATE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1000,
+     "highWater": 1000,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "MIGRATED"
+     ],
+     "advanceLedger": [],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 2,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "migrateRequested": false
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "MIGRATE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1000,
+     "highWater": 1000,
+     "reports": [],
+     "time": {
+      "mode": "PF",
+      "active": {
+       "L": 1000,
+       "m": 0,
+       "w": 1000
+      },
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000
+       }
+      ],
+      "gen": 1
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "MIGRATED"
+     ],
+     "advanceLedger": [],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 2,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000,
+     "migrateRequested": false
+    }
+   }
+  },
+  "GEN-01": {
+   "title": "NEWGEN isolation: business day/gen reset keeps prior reward counts but clears the ad request and claims",
+   "port": "custom",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 0,
+     "w": 17000,
+     "target": "GOLD",
+     "reportId": "seed:gold:gen01"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 17100
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 250,
+     "w": 17200
+    },
+    {
+     "k": "TICK",
+     "m": 300,
+     "w": 17250
+    },
+    {
+     "k": "NEWGEN",
+     "m": 400,
+     "w": 60000
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 17300,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "NEWGEN",
+      "cursor": 60000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 60000,
+     "highWater": 60000,
+     "reports": [
+      {
+       "id": "seed:gold:gen01",
+       "startedAt": 0,
+       "endedAt": 17000,
+       "deadline": 3617000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86417000,
+       "adClaimed": true
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 3,
+        "L": 60000,
+        "m": 400,
+        "w": 60000
+       }
+      ],
+      "gen": 3,
+      "active": {
+       "L": 60000,
+       "m": 400,
+       "w": 60000
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "EXACT_ALIGN_BIRTH"
+     ],
+     "advanceLedger": [
+      {
+       "from": 17000,
+       "to": 17300,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "first-align",
+       "oldL": 17000,
+       "newL": 17000,
+       "atMono": 0,
+       "C": 17000
+      }
+     ],
+     "rewards": {
+      "gold": 1,
+      "quota": 0,
+      "completed": 1,
+      "rewarded": 1
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 2,
+     "deleted": false,
+     "mono": 0,
+     "wall": 17000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "cursor": 17000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "TICK",
+      "cursor": 17300,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "NEWGEN",
+      "cursor": 60000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 60000,
+     "highWater": 60000,
+     "reports": [
+      {
+       "id": "seed:gold:gen01",
+       "startedAt": 0,
+       "endedAt": 17000,
+       "deadline": 3617000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86417000,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 2,
+        "L": 60000,
+        "m": 400,
+        "w": 60000
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 60000,
+       "m": 400,
+       "w": 60000
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 1,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [
+      "AD_TIME_UNVERIFIED"
+     ],
+     "advanceLedger": [
+      {
+       "from": 17000,
+       "to": 17300,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 2,
+     "deleted": false,
+     "mono": 0,
+     "wall": 17000
+    }
+   }
+  },
+  "DEL-01": {
+   "title": "DELETE isolation: an in-flight ad request and claims are cleared, time drops to UN",
+   "port": "formal",
+   "events": [
+    {
+     "k": "BEGIN_AD",
+     "m": 100,
+     "w": 1100,
+     "target": "SPEED"
+    },
+    {
+     "k": "LAUNCH",
+     "m": 150,
+     "w": 1150
+    },
+    {
+     "k": "DELETE",
+     "m": 200,
+     "w": 1200
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DELETE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 2,
+      "fallback": {
+       "C": 1100,
+       "m": 200
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": true,
+     "mono": 0,
+     "wall": 1000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "BEGIN_AD",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "LAUNCH",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "DELETE",
+      "cursor": 1100,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 0,
+     "notifications": [],
+     "lastCompletedShowVersion": 0,
+     "claims": [],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 1100,
+     "highWater": 1100,
+     "reports": [],
+     "time": {
+      "mode": "UN",
+      "anchors": [],
+      "gen": 2,
+      "fallback": {
+       "C": 1100,
+       "m": 200
+      }
+     },
+     "nextSeq": 2,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 1100,
+       "mode": "ONLINE"
+      }
+     ],
+     "basisLedger": [],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": true,
+     "mono": 0,
+     "wall": 1000
+    }
+   }
+  },
+  "REW-01": {
+   "title": "hidden recovery FINAL must keep the session (interval #2 ownership) and merge into one report on the next visible recovery",
+   "port": "formal",
+   "events": [
+    {
+     "k": "HIDE",
+     "m": 1000,
+     "w": 2000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 1000,
+     "w": 2000
+    },
+    {
+     "k": "SHOW",
+     "m": 1500,
+     "w": 2500
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 1500,
+     "w": 2500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 1600,
+     "w": 2600
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 1700,
+     "w": 2700
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 1800,
+     "w": 2800
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 1900,
+     "w": 2900
+    },
+    {
+     "k": "HIDE",
+     "m": 2000,
+     "w": 3000
+    },
+    {
+     "k": "DEQUEUE_HIDE",
+     "m": 2100,
+     "w": 3100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 2200,
+     "w": 3200
+    },
+    {
+     "k": "SHOW",
+     "m": 5000,
+     "w": 6000
+    },
+    {
+     "k": "DEQUEUE_SHOW",
+     "m": 5000,
+     "w": 6000
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5100,
+     "w": 6100
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5200,
+     "w": 6200
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5300,
+     "w": 6300
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5400,
+     "w": 6400
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5500,
+     "w": 6500
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5600,
+     "w": 6600
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5700,
+     "w": 6700
+    },
+    {
+     "k": "RESTORE_STEP",
+     "m": 5800,
+     "w": 6800
+    }
+   ],
+   "r4": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2700,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6200,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6400,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6400,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6400,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6400,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 6400,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1000,
+       "wall": 2000,
+       "logical": 2000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 1500,
+       "wall": 2500,
+       "logical": 2500
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 2000,
+       "wall": 3000
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 5000,
+       "wall": 6000,
+       "logical": 6000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2000,
+       "wall": 2000,
+       "mono": 1000,
+       "consumed": true,
+       "outcome": "OWNED"
+      },
+      {
+       "version": 3,
+       "wall": 3000,
+       "mono": 2000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 6400,
+     "highWater": 6400,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 2000,
+       "endedAt": 6400,
+       "deadline": 3602000,
+       "adRewardGold": 100,
+       "claimExpiresAt": 86406400,
+       "adClaimed": false
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1000
+       },
+       {
+        "gen": 2,
+        "L": 6600,
+        "m": 5600,
+        "w": 6600
+       }
+      ],
+      "gen": 2,
+      "active": {
+       "L": 6600,
+       "m": 5600,
+       "w": 6600
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 2000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2000,
+       "to": 2700,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 2700,
+       "to": 2900,
+       "mode": "WORLD_ONLY"
+      },
+      {
+       "from": 2900,
+       "to": 6200,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 6200,
+       "to": 6400,
+       "mode": "WORLD_ONLY"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume-basis",
+       "oldL": 6400,
+       "newL": 6600,
+       "atMono": 5600,
+       "C": 6400
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    },
+    "invariantViolations": []
+   },
+   "r3": {
+    "steps": [
+     {
+      "event": "HIDE",
+      "cursor": 1000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2700,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "HIDE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_HIDE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": false,
+      "flip": false
+     },
+     {
+      "event": "SHOW",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": true
+     },
+     {
+      "event": "DEQUEUE_SHOW",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "BACKGROUND",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RESTORE_STEP",
+      "rejected": "NO_RESTORE",
+      "cursor": 2900,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     }
+    ],
+    "final": {
+     "phase": "RUNNING",
+     "visible": true,
+     "version": 4,
+     "notifications": [
+      {
+       "version": 1,
+       "kind": "HIDE",
+       "mono": 1000,
+       "wall": 2000,
+       "logical": 2000
+      },
+      {
+       "version": 2,
+       "kind": "SHOW",
+       "mono": 1500,
+       "wall": 2500,
+       "logical": 2500
+      },
+      {
+       "version": 3,
+       "kind": "HIDE",
+       "mono": 2000,
+       "wall": 3000
+      },
+      {
+       "version": 4,
+       "kind": "SHOW",
+       "mono": 5000,
+       "wall": 6000,
+       "logical": 6000
+      }
+     ],
+     "lastCompletedShowVersion": 0,
+     "claims": [
+      {
+       "version": 1,
+       "a": 2000,
+       "wall": 2000,
+       "mono": 1000,
+       "consumed": true,
+       "outcome": "OWNED"
+      },
+      {
+       "version": 3,
+       "wall": 3000,
+       "mono": 2000,
+       "consumed": true,
+       "outcome": "OWNED"
+      }
+     ],
+     "hideQueue": 0,
+     "showTasks": [],
+     "cursor": 2900,
+     "highWater": 2900,
+     "reports": [
+      {
+       "id": "1:report:1",
+       "startedAt": 2000,
+       "endedAt": 2900,
+       "deadline": 3602000
+      }
+     ],
+     "time": {
+      "mode": "PF",
+      "anchors": [
+       {
+        "gen": 1,
+        "L": 1000,
+        "m": 0,
+        "w": 1000,
+        "endM": 1000
+       },
+       {
+        "gen": 2,
+        "L": 6300,
+        "m": 5300,
+        "w": 6300
+       }
+      ],
+      "gen": 2,
+      "fallback": {
+       "C": 1000,
+       "m": 1000
+      },
+      "active": {
+       "L": 6300,
+       "m": 5300,
+       "w": 6300
+      }
+     },
+     "nextSeq": 1,
+     "lastTerminalSeq": 0,
+     "persistence": "READY",
+     "clockFrozen": false,
+     "diag": [],
+     "advanceLedger": [
+      {
+       "from": 1000,
+       "to": 2000,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 2000,
+       "to": 2700,
+       "mode": "OFFLINE_REPORT"
+      },
+      {
+       "from": 2700,
+       "to": 2900,
+       "mode": "WORLD_ONLY"
+      }
+     ],
+     "basisLedger": [
+      {
+       "gen": 2,
+       "source": "resume",
+       "oldL": 1000,
+       "newL": 6300,
+       "atMono": 5300,
+       "C": 2900
+      }
+     ],
+     "rewards": {
+      "gold": 0,
+      "quota": 0,
+      "completed": 0,
+      "rewarded": 0
+     },
+     "quota": {
+      "day": 0,
+      "usedByDay": {}
+     },
+     "configVersion": 1,
+     "epoch": 1,
+     "deleted": false,
+     "mono": 0,
+     "wall": 1000
+    }
+   }
+  }
+ }
+}

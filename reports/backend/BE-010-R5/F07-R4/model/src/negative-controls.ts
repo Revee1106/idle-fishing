@@ -9,7 +9,7 @@
 //    below) would have caught the same corruption — evidence for PC-04.
 import { initialState, clone, type ModelState, type Event } from './types.ts';
 import { checkInvariants } from './invariants.ts';
-import { runR4, CE01, CE02B, CE03, CE04, CE05, CE06, CE11, IL01, REW01, type Scenario } from './scenarios.ts';
+import { runR4, CE01, CE02B, CE03, CE04, CE05, CE06, CE11, IL01, REW01, CFG, type Scenario } from './scenarios.ts';
 import type { R4Options } from './r4-model.ts';
 
 export interface MutationCase { id: string; rev: string; opts: R4Options; scenario: () => Scenario }
@@ -25,6 +25,7 @@ export const MUTATIONS: MutationCase[] = [
   { id: 'MUT-07', rev: 'PC-04/T14', opts: { migrateIgnoreGates: true }, scenario: CE11 },
   { id: 'MUT-08', rev: 'PC-04/T08', opts: { receiptDoubleWrite: true }, scenario: IL01 },
   { id: 'MUT-09', rev: 'REW-01/T06', opts: { finalClearsSession: true }, scenario: REW01 },
+  { id: 'MUT-10', rev: 'MR-P1-01/T10', opts: { lockNoTargetUpdate: true }, scenario: REW01 },
 ];
 
 export function runMutations(): MutationResult[] {
@@ -97,12 +98,46 @@ export interface ProbeCase {
   make: () => { state: ModelState; prev?: ModelState };
 }
 
+/** Move a hand-built state's business clock forward so the sample line stays consistent. */
+function atCursor(s: ModelState, c: number): ModelState {
+  s.cursor = c;
+  s.highWater = c;
+  s.time.active = { L: c, m: 0, w: c };
+  s.time.anchors = [{ gen: 1, L: c, m: 0, w: c }];
+  return s;
+}
+
 export const PROBES: ProbeCase[] = [
   {
     inv: 'INV-T01', make: () => {
       const s = withRequest();
       s.request!.status = 'REWARDED';
       s.request!.completedAt = 70000; // outside [createdAt, expiresAt]
+      return { state: s };
+    },
+  },
+  {
+    // MR-P2-05: the first transition that sets completedAt must consume a
+    // registered pending receipt; here the pre-state has none.
+    inv: 'INV-T01', make: () => {
+      const prev = atCursor(withRequest(), 5000); // SHOWING, pendingReceipt undefined
+      const s = clone(prev);
+      s.request!.status = 'REWARDED';
+      s.request!.completedAt = 5000;
+      s.request!.mappingSource = 'FRONT_LINEAR';
+      s.rewards = { gold: 0, quota: 1, completed: 1, rewarded: 1 };
+      return { state: s, prev };
+    },
+  },
+  {
+    // MR-P2-05: a birth outside {PROVEN, CURSOR} can never complete with evidence.
+    inv: 'INV-T01', make: () => {
+      const s = atCursor(withRequest(), 5000);
+      (s.request as unknown as { born: string }).born = 'LEGACY';
+      s.request!.status = 'REWARDED';
+      s.request!.completedAt = 5000;
+      s.request!.mappingSource = 'FRONT_LINEAR';
+      s.rewards = { gold: 0, quota: 1, completed: 1, rewarded: 1 };
       return { state: s };
     },
   },
@@ -204,6 +239,24 @@ export const PROBES: ProbeCase[] = [
     },
   },
   {
+    // MR-P1-01: the settlement horizon may never exceed the allowance deadline.
+    inv: 'INV-T10', make: () => {
+      const s = base();
+      s.offline = { id: '1:offline:9', startedAt: 500, allowance: 1000, deadline: 1500, settledUntil: 500, target: 2000 };
+      return { state: s };
+    },
+  },
+  {
+    // MR-P1-01: an interrupted-then-resumed settlement may never move the horizon back.
+    inv: 'INV-T10', make: () => {
+      const prev = base();
+      prev.offline = { id: '1:offline:9', startedAt: 500, allowance: 1000, deadline: 1500, settledUntil: 500, target: 1200 };
+      const s = clone(prev);
+      s.offline = { ...prev.offline, target: 900 };
+      return { state: s, prev };
+    },
+  },
+  {
     inv: 'INV-T11', make: () => {
       const s = withRequest();
       const req = s.request!;
@@ -244,6 +297,50 @@ export const PROBES: ProbeCase[] = [
     },
   },
   {
+    // MR-P2-03: a GOLD reward must flip exactly one report claim (one-time key);
+    // paying while the locked report stays unclaimed is rejected.
+    inv: 'INV-T13', make: () => {
+      const prev = atCursor(withRequest(), 4000);
+      prev.request!.targetKind = 'GOLD';
+      prev.request!.reportRef = 'r1';
+      prev.request!.goldReward = 100;
+      prev.request!.status = 'COMPLETED';
+      prev.request!.completedAt = 4000;
+      prev.request!.mappingSource = 'FRONT_LINEAR';
+      prev.reports = [{ id: 'r1', startedAt: 0, endedAt: 900, deadline: 900 + CFG.allowance, adRewardGold: 100, claimExpiresAt: 900 + CFG.goldClaimWindowMs, adClaimed: false }];
+      prev.rewards = { gold: 0, quota: 0, completed: 1, rewarded: 0 };
+      const s = clone(prev);
+      s.request!.status = 'REWARDED';
+      s.rewards = { gold: 1, quota: 0, completed: 1, rewarded: 1 };
+      return { state: s, prev };
+    },
+  },
+  {
+    // MR-P2-03: a SPEED reward must count into usedByDay[initiation day]; a
+    // reward commit that skips the quota attribution is rejected.
+    inv: 'INV-T13', make: () => {
+      const prev = atCursor(withRequest(), 4000);
+      prev.request!.status = 'COMPLETED';
+      prev.request!.completedAt = 4000;
+      prev.request!.mappingSource = 'FRONT_LINEAR';
+      prev.rewards = { gold: 0, quota: 0, completed: 1, rewarded: 0 };
+      const s = clone(prev);
+      s.request!.status = 'REWARDED';
+      s.rewards = { gold: 0, quota: 1, completed: 1, rewarded: 1 };
+      return { state: s, prev };
+    },
+  },
+  {
+    // MR-P2-03: the business-day high-water must never regress.
+    inv: 'INV-T13', make: () => {
+      const prev = base();
+      prev.quota.day = 5;
+      const s = clone(prev);
+      s.quota.day = 4;
+      return { state: s, prev };
+    },
+  },
+  {
     inv: 'INV-T14', make: () => {
       const prev = base();
       const s = base();
@@ -280,7 +377,7 @@ export interface ProbeResult { inv: string; detected: boolean; legacyDetected: b
 export function runProbes(): ProbeResult[] {
   return PROBES.map(p => {
     const { state, prev } = p.make();
-    const violations = checkInvariants(state, { tol: 2000, timeout: 60000, allowance: 3600000, maxOffline: 86400000 }, prev);
+    const violations = checkInvariants(state, CFG, prev);
     const legacy = legacyCheck(state, prev);
     return {
       inv: p.inv,
@@ -289,6 +386,39 @@ export function runProbes(): ProbeResult[] {
       detail: violations.map(x => `${x.inv}:${x.detail}`).join(' | ') || 'none',
     };
   });
+}
+
+// ------------------------------------ legal controls (no false rejection)
+// MR-P2-05: the independent oracle must ACCEPT legal states right next to the
+// negative controls — above all the legal terminal state where a consumed receipt
+// has been cleared after the reward commit.
+export interface LegalControlResult { id: string; ok: boolean; violations: string[] }
+
+export function runLegalControls(): LegalControlResult[] {
+  const out: LegalControlResult[] = [];
+  // 1) IL-01 final: receipt/pendingReceipt cleared after the second commit.
+  {
+    const sc = IL01();
+    const log = runR4(sc.seed(), sc.events, sc.port);
+    const bad = log.violations.filter(v => v.inv === 'INV-T01' || v.inv === 'INV-T08');
+    out.push({ id: 'LC-T01-il01-consumed-terminal', ok: bad.length === 0, violations: log.violations.map(v => `${v.inv}:${v.detail}`) });
+  }
+  // 2) constructed legal post-consumption state: REWARDED, evidence cleared, but
+  //    completedAt remains and is fully backed by the historical completion.
+  {
+    const s = atCursor(withRequest(), 5000);
+    s.request!.status = 'REWARDED';
+    s.request!.completedAt = 5000;
+    s.request!.mappingSource = 'FRONT_LINEAR';
+    s.rewards = { gold: 0, quota: 1, completed: 1, rewarded: 1 };
+    s.quota.usedByDay[String(s.request!.quotaDay)] = { SPEED: 1 };
+    s.lastTerminalSeq = s.request!.seq;
+    s.nextSeq = s.request!.seq + 1;
+    const v = checkInvariants(s, CFG);
+    const bad = v.filter(x => x.inv === 'INV-T01' || x.inv === 'INV-T08');
+    out.push({ id: 'LC-T01-constructed-consumed-terminal', ok: bad.length === 0, violations: v.map(x => `${x.inv}:${x.detail}`) });
+  }
+  return out;
 }
 
 // ------------------------------------------- positive triggers (INV coverage)

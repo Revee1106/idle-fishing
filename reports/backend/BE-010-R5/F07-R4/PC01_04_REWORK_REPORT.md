@@ -6,7 +6,8 @@
 - 固定原始候选：`70aff75ba9e3b9db8bec4b63e8944c9ca7a4f8fe`（未改写；本报告全部产物为其上的再整改）。
 - 整改工作区基线：`dev/be-010 @ 7198d86a9f303a11deb2e60385100cf7f0f4d5f8`（ff-only 同步后）。
 - 执行模型/宿主：DeepSeek 4.1 Flash 1017（负责人任命）/ QoderCN（Qoder Desktop，Windows 10，Git Bash）；会话 ID、额度、真实路由自述 `UNKNOWN`。
-- 状态：`BE-010_F07_R4_PC01_04_REWORK_DELIVERED_FOR_MASTER_REVIEW`；模型证据 PASS ≠ 生产运行时（`NOT_RUN`）；独立审核 `UNASSIGNED`。
+- 状态（PC-01～04 轮）：`BE-010_F07_R4_PC01_04_REWORK_DELIVERED_FOR_MASTER_REVIEW`；模型证据 PASS ≠ 生产运行时（`NOT_RUN`）；独立审核 `UNASSIGNED`。
+- **后续轮次**：主控复核裁决 `BE-010_F07_R4_REWORK_REQUIRED` 后的整改见 **§10（MR-P1-01/MR-P2 轮次）**；其状态 `BE-010_F07_R4_MR_P1P2_REWORK_DELIVERED_FOR_MASTER_REVIEW`。REW-01（含 LOCK 结算视界延续）仍为**待主控/设计负责人复核的候选语义**，不是冻结规则。
 
 ---
 
@@ -152,3 +153,105 @@
 - **OBS-REW-01**（新增）：REW-01 的 FINAL-隐藏分支修订（§5）待主控/设计负责人确认。
 - **NOT_RUN**：R5-B 生产运行时、双入口 direct/provider 真实测试、微信 SDK、真机、24h 性能、平台数据清除。
 - **MODEL_PARTIAL**：GOLD 跨业务日/配额日资格（未建模）。
+
+---
+
+## 10. 主控复核整改轮次（MR-P1-01 / MR-P2-01～05）
+
+- 授权与基线：主控复核报告 `PC01_04_MASTER_REVIEW_REPORT.md`（归档 `a8b9f7e`），状态 `BE-010_F07_R4_REWORK_REQUIRED`；本轮接手声明见 [PC01_04_MR_REWORK_HANDOFF_DECLARATION.md](PC01_04_MR_REWORK_HANDOFF_DECLARATION.md)。执行基线 `dev/be-010 @ a8b9f7e247c1df460677dc495709ac2d7467ac7d`（ff-only）。
+- 本轮状态：`BE-010_F07_R4_MR_P1P2_REWORK_DELIVERED_FOR_MASTER_REVIEW`；模型证据 PASS ≠ 生产运行时（`NOT_RUN`）；独立审核 `UNASSIGNED`；REW-01 仍为**待复核候选语义**。
+
+### 10.1 MR-P1-01：REW-01 结算覆盖修复
+
+1. **根因（主控已定位，本轮确认）**：restore `LOCK` 仅在 `offline.target === undefined` 时设置目标；`SHOW1` 已锁定后 `HIDE2→SHOW2` 复用会话，第二次恢复不更新 `target`。最终报告 `startedAt/endedAt` 包含第二后台区间，但 `OFFLINE_REPORT` 账本只覆盖第一段（IL-01 账本 `[2200,4230]`；REW-01 `[2000,2700]`）。
+2. **修复（`model/src/r4-model.ts`）**：
+   - `LOCK`：`target = max(target_prev, min(w, deadline))`——单调、不超 deadline、不回退；
+   - `ADV_OFFLINE`：把 LOCK 之后、推进之前到达的 `SHOW` 墙钟采样并入视界（`startedAt < wall ≤ w`，`min(wall, deadline)`）——枚举额外发现“通知插入 restore 管线”时同样需要延续；
+   - 结算只前进（`advanceTo`），同一会话只在可见 `FINAL` 生成一份报告；隐藏 `FINAL` 保留会话（REW-01 第一层修复不变）。
+3. **断言（`model/src/invariants.ts` INV-T10 扩展）**：留存账本连续、无重叠（无重复结算）；每个报告区间被账本**精确平铺**；报告内最新 `SHOW` 墙钟采样之前（≤deadline）的后台段必须由 `OFFLINE_REPORT` 覆盖，`WORLD_ONLY` 仅允许 SHOW 后恢复尾。仅断言报告首尾不再构成覆盖证明。
+4. **定向证据（`scenario-traces.json`）**：
+   - IL-01：报告 `[2200,6450]`；ledger `OFFLINE[2200,4230] + OFFLINE[4230,6430] + WORLD[6430,6450]`；REWARDED@6500、quota=1。
+   - REW-01：报告 `[2000,6400]`；ledger `OFFLINE[2000,2700] + WORLD[2700,2900] + OFFLINE[2900,6200] + WORLD[6200,6400]`；OFFLINE 覆盖达到 SHOW2 采样 6000；claim 全部消费；无重复报告。
+   - CE-10：单一合并区间 `OFFLINE[7000,9100]`。
+5. **负控制**：MUT-10（一次性 LOCK 旧行为）被 REW-01 ledger 断言 + INV-T10 拒绝；MUT-09（隐藏 FINAL 清会话）被 REW-01 断言 + INV-T06 拒绝。旧行为下报告首尾仍为 `[2000,6400]`，但账本暴露第二段为 `WORLD_ONLY`——证明“仅断言报告区间”不足以验收。
+
+### 10.2 MR-P2-01：路径覆盖自动机入键
+
+- `stateKeyV2` 增加 `external`、`flipSeq`（真实可见性翻转序列）、`nonFlipExt`（其他外部事件数）；深层业务状态相同但覆盖资格不同的节点不再合并。
+- 可执行对照 DP-12/13/14：同业务状态、同 `m/w`，仅覆盖字段不同 → `stateKeyV1` 碰撞、`stateKeyV2` 区分，且枚举器自身的 `isDeepEligible()` 判定资格不同（非深样本 vs 深样本）。
+- 枚举影响：同模型同预算的隔离对照（临时工作副本，未提交）显示唯一状态数上升（399,970 → 400,005，覆盖资格不同的路径不再合并）；去重计数在 40 万节点预算截断下持平（97,514）。三组枚举仍 `nodeLimitHit=true`（有界存在性证据）。
+
+### 10.3 MR-P2-02：节点预算可执行证明
+
+- `enumerator.ts` 导出真实 `stateKeyV1/V2`、`candidates()`、`budgetAllows()`、`isDeepEligible()`（枚举循环实际调用同一函数）。
+- DP-09：相同模型状态、相同 `m/w`，仅 `steps` 5 vs 23 → v1 键相等、v2 键不同；剩余预算 19 vs 1；2 步延续 A 允许、B 被 `budgetAllows` 剪枝。
+- DP-10：相同状态，仅 `crashes/migrateUsed` 不同 → v1 键相等、v2 键不同；`candidates()` 对 A 提供 `CRASH`+`MIGRATE`，对 B 均不提供。
+- 两项均为运行时计算并写入 `dedup-proof.json`，不再有手工 `newKeyDistinct=true`。
+
+### 10.4 MR-P2-03：跨业务日/GOLD 最小资格模型
+
+- 依据冻结经济规则（`docs/interfaces/19` §8、E10、D-11）：`day = floor((C + 480*60000)/86400000)`；SPEED 按发起日计数并受 `speedDailyLimit`（fixture 6）；GOLD 以 `reportId` 一次性键（`adClaimed`）、不占日配额、资格以发起时业务 `C` 为准；`quota.day` 只前进。
+- 模型新增 `quota {day, usedByDay}`、报告锁字段 `adRewardGold/claimExpiresAt/adClaimed`、`BEGIN_AD` 资格门控（`AD_LIMIT`/`AD_EXPIRED`/`ALREADY_CLAIMED`/`AD_UNAVAILABLE` 均为既有公共码）、奖励提交的发起日归属；`claimExpiresAt - endedAt = goldClaimWindowMs` 进入 INV-T09。
+- 边界证据（BND-09..13）：同日 SPEED 资格与耗尽（09b/c）、跨日重开（09d）、跨午夜完成归属发起日 + 水位前进（10）、GOLD 单次/重复/过期（11a..c）、播放期领取窗口失效仍按锁值发放（12，复现冻结 R2-05 语义）、NEWGEN 不重置配额且回退业务日不能重开（13a/b）。UTC+8 午夜公式边界（09a）。
+- 状态：设计级 `MODEL_PASS`；真实经济公式与 BAIT/RESET/EXTENSION 组配额仍 `MODEL_PARTIAL`（R5-B `ACC-CROSSDAY-*`），不将设计级覆盖扩大为生产通过。
+
+### 10.5 MR-P2-04/05：文档与 oracle
+
+- 文档同步：`STATE_TRANSITION_SPEC.md`（§4.4 LOCK/ADV_OFFLINE/FINAL 与覆盖断言、§2 状态域、§4.6 资格门控）、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md`（§5.3/§5.4 结算延续与覆盖）、`R5_B_DESIGN_BASELINE.md`（状态头标注 REW-01 待复审核、§6.2/§7）、`OPEN_DECISIONS_AND_LIMITS.md`（OBS-03、OBS-REW-01、跨日模型状态、实现禁令/必做）、本报告。未改动冻结迁移门控。
+- T01 负控制（MR-P2-05）：`completedAt` 首次置位但前态无 `pendingReceipt`（PRB-T01b，legacy 不可检出）；非 PROVEN 出生完成（PRB-T01c）；合法 receipt 消费后清理终态正向对照 2/2（IL-01 终态 + 手工构造终态）不被误拒。连同 26/26 探针与 14/14 正向触发，证明独立 oracle 可区分合法/非法状态。
+
+### 10.6 完整回归（原始证据 `evidence/rework-mr-p1p2/`）
+
+| 套件 | 结果 |
+|---|---|
+| 定向场景（23，含 R3 对照） | 23/23 PASS（R4）与 23/23 PASS（R3 baseline/informational） |
+| Mutation | 10/10 DETECTED（MUT-01～10） |
+| INV 违例探针 | 26/26 DETECTED（含 legacy 对照） |
+| INV 正向触发 | 14/14 PASS |
+| 合法对照（不误拒） | 2/2 PASS |
+| §5.4 边界矩阵 | 29/29 PASS（含跨日/GOLD BND-09..13） |
+| 去重对照 | 15/15 PASS（15 v1 碰撞、14 行为/判定/覆盖差异、1 保守入键） |
+| formal BFS（v2） | 400,001 执行；depth 7；invFailures 0；深样本 3；nodeLimitHit=true |
+| custom BFS（v2） | 150,005 执行；depth 6；invFailures 0；深样本 3；nodeLimitHit=true |
+| lifecycle DFS（v2） | 150,001 执行；maxSteps 24；invFailures 0；深样本 3；nodeLimitHit=true |
+| v1 对照（formal） | 400,005 执行；dedup 133,737 |
+| Node 测试 | 9 tests / 9 pass / exit 0 |
+
+- 命令与退出码：`evidence/rework-mr-p1p2/run-commands.txt`；环境 shell `node v24.20.0`；证据摘要 `SHA256SUMS.txt`；源码身份 `source-identity.txt`。
+- 诚实披露：全部枚举有界（nodeLimitHit=true，非完备证明）；`MODEL_PARTIAL`（真实经济公式、其余配额组）；R5-B/双入口/SDK/真机/24h/数据清除 `NOT_RUN`。
+
+### 10.7 PC-01～PC-04 关闭矩阵更新（本轮复核后）
+
+| 项 | 主控原裁决 | 本轮结果 | 建议状态 |
+|---|---|---|---|
+| PC-01 环境与证据身份 | CLOSED | 以 shell `v24.20.0` 复跑并再生全部证据与环境记录；11 项历史摘要未改写 | CLOSED（维持） |
+| PC-02 生命周期交错覆盖 | 覆盖子项 CLOSED | IL-01/IL-02 保持；枚举深样本仍成立 | CLOSED（维持） |
+| PC-03 去重可靠性 | PARTIAL / REWORK_REQUIRED | MR-P2-01 路径覆盖入键；MR-P2-02 真实键可执行证明（DP-09/10、12..14） | CLOSED（建议，待主控） |
+| PC-04 独立 oracle | PARTIAL | MR-P2-05 T01 负控制与合法对照；MR-P1-01 覆盖断言；MR-P2-03 配额断言；OBS-03/OBS-REW-01 入册 | CLOSED（建议，待主控；OBS 保留） |
+| MR-P1-01（REW-01） | REWORK_REQUIRED | LOCK 视界延续 + ADV_OFFLINE 中途 SHOW 采样 + ledger 覆盖断言 + MUT-10 | 修复完成，待主控复核 |
+| MR-P2-03 跨业务日/GOLD | 必验边界缺失 | 最小设计级资格模型 + BND-09..13 | 设计级覆盖，`MODEL_PARTIAL` 保留（真实经济） |
+| MR-P2-04 文档 | REWORK_REQUIRED | 四份文档同步 + REW-01 待审标注 + OBS 入册 | 完成，待主控复核 |
+
+### 10.8 提交与远端核验
+
+- 父提交：`a8b9f7e247c1df460677dc495709ac2d7467ac7d`（dev/be-010）。
+- 交付提交：本报告随交付提交归档于 `dev/be-010`；实际提交 SHA 以远端历史为准（执行者不复查自己的提交后追加核验见结束报告）。
+- 变更范围：`F07-R4/`（模型、报告、矩阵、证据）与七份设计文档中的 `R5_B_DESIGN_BASELINE.md`、`STATE_TRANSITION_SPEC.md`、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md`、`OPEN_DECISIONS_AND_LIMITS.md`、`INVARIANT_VERIFICATION_MATRIX.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN.md`（以实际 diff 为准）。
+- 受保护路径（生产源码、契约、docs、config、原测试断言、前端、历史证据、动态/静态任务书）：零改动。
+
+### 10.9 R4-G01～G10 主控复核整改自评（送审前）
+
+| Gate | 自评 | 依据/说明 |
+|---|---|---|
+| G01 基线权限 | **PASS** | 接手声明归档；ff-only 同步至 `a8b9f7e`；变更全部在白名单（F07-R4/ 与七份设计文档中的 4 份）；受保护路径零 diff |
+| G02 缺陷追踪 | **PASS（REW-01 待主控复核）** | 12/12 REV 有闭环证据；MR-P1-01 以 ledger 覆盖证据关闭（IL-01/REW-01/CE-10 + MUT-10）；OBS 不关闭 |
+| G03 契约 | **PASS（OBS 保留）** | 无新错误码（资格拒绝复用既有 `AD_LIMIT/AD_EXPIRED/ALREADY_CLAIMED/AD_UNAVAILABLE`）、无容差/存档格式/原测试变更；冻结迁移门控未改（OBS-03 保留） |
+| G04 状态/坐标 | **PASS（REW-01 候选语义待复核）** | STATE_TRANSITION_SPEC 与所有权矩阵同步 LOCK 视界延续/覆盖断言；单一设计入口一致 |
+| G05 模型 | **PASS** | 独立可重复；`run-all`/`node --test`/`gen-evidence` exit 0；全部必验场景真实执行；旧缺陷证据与相邻合法对照齐全 |
+| G06 不变量/负控制 | **PASS** | INV-T01..14 全映射；26/26 探针、10/10 mutation 真实检出；T01 完成证据负控制 + 合法终态 2/2 不误拒 |
+| G07 组合覆盖 | **PASS（有界披露）** | §5.4 映射覆盖；跨业务日/GOLD 已由最小设计级资格模型覆盖（BND-09..13）；三组枚举 `nodeLimitHit=true`、真实经济仍 `MODEL_PARTIAL` 如实列明 |
+| G08 历史/回归 | **PASS** | 历史证据/报告未改写；REV/INV/MUT/边界/枚举/Node 测试全量复跑；生产运行时 `NOT_RUN` 保持 |
+| G09 文档与风险 | **PASS** | 四份指定文档 + 支撑文档同步；REW-01 标注待审核；OBS-03/OBS-REW-01 入册；无隐藏冻结规则冲突 |
+| G10 远端交付 | **PASS（提交后核验）** | 交付提交、白名单 diff、原始证据与 SHA256SUMS 由主控读回；实际 SHA 见执行者结束报告与远端历史 |
+
+- 结论口径：以上为执行者自评，**不是独立审核结论**；REW-01（含 LOCK 视界延续）仍待主控/设计负责人复核；独立审核者 `UNASSIGNED`。

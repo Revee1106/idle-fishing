@@ -28,11 +28,60 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     if (!(o.settledUntil <= s.cursor)) flag('INV-T10', `offline.settledUntil>cursor ${o.settledUntil}>${s.cursor}`);
     if (!(o.deadline - o.startedAt === o.allowance)) flag('INV-T10', 'offline.deadline-startedAt!=allowance');
     if (o.settledUntil > o.deadline) flag('INV-T10', 'offline.settledUntil>deadline');
+    // MR-P1-01: the settlement horizon never exceeds the deadline and never regresses.
+    if (o.target !== undefined && !(o.target <= o.deadline)) flag('INV-T10', `offline.target>deadline ${o.target}>${o.deadline}`);
+    if (prev && prev.offline && prev.offline.id === o.id &&
+        prev.offline.target !== undefined && o.target !== undefined && o.target < prev.offline.target) {
+      flag('INV-T10', `offline.target regressed ${prev.offline.target}->${o.target}`);
+    }
   }
   if (!(s.cursor <= s.highWater)) flag('INV-T10', `cursor>highWater ${s.cursor}>${s.highWater}`);
   for (const r of s.reports) {
     if (!(r.startedAt <= r.endedAt)) flag('INV-T10', `report.startedAt>endedAt ${r.id}`);
     if (!(r.endedAt <= s.cursor)) flag('INV-T10', `report.endedAt>cursor ${r.id}`);
+    // frozen claim-window relation (docs/interfaces/19 §8; goldClaimWindowMs)
+    if (!(r.claimExpiresAt - r.endedAt === cfg.goldClaimWindowMs)) flag('INV-T09', `report claim window != goldClaimWindowMs ${r.id}`);
+  }
+  // reports never overlap: no interval can be settled by two reports
+  const byStart = [...s.reports].sort((x, y) => x.startedAt - y.startedAt);
+  for (let i = 1; i < byStart.length; i += 1) {
+    if (!(byStart[i].startedAt >= byStart[i - 1].endedAt)) flag('INV-T10', `reports overlap ${byStart[i - 1].id} / ${byStart[i].id}`);
+  }
+  // ---- INV-T10 extension (MR-P1-01): settlement ledger coverage.
+  // a) retained advances form one contiguous, non-overlapping chain — no instant
+  //    is settled twice and none silently disappears;
+  // b) each report interval is exactly tiled by the advances inside it (the report
+  //    may not claim a background interval the ledger never settled);
+  // c) the OFFLINE_REPORT part of a report must reach the settlement sample of the
+  //    latest SHOW whose wall falls inside the report (min(wall, deadline): LOCK
+  //    derives the business settlement endpoint from the same wall sample, §4.4).
+  //    A WORLD_ONLY jump standing in for a hidden interval is therefore rejected
+  //    (the pre-fix REW-01 defect) while the short post-SHOW recovery tail stays legal.
+  const sorted = [...s.advanceLedger].sort((x, y) => x.from - y.from);
+  for (let i = 0; i < sorted.length; i += 1) {
+    if (sorted[i].to < sorted[i].from) { flag('INV-T10', 'advanceLedger entry with to<from'); break; }
+    if (i > 0 && sorted[i].from !== sorted[i - 1].to) { flag('INV-T10', 'advanceLedger discontinuous or overlapping'); break; }
+  }
+  for (const r of s.reports) {
+    if (sorted.length === 0 || sorted[0].from > r.startedAt) continue; // evidence window truncated (bounded ledger)
+    const inside = sorted.filter(e => e.from >= r.startedAt && e.to <= r.endedAt);
+    let cur = r.startedAt;
+    let tileOk = true;
+    for (const e of inside) {
+      if (e.from !== cur) { tileOk = false; break; }
+      cur = e.to;
+    }
+    if (!tileOk || cur !== r.endedAt) flag('INV-T10', `report ${r.id} not tiled by ledger [${r.startedAt},${r.endedAt}]`);
+    let maxShowWall = -1;
+    for (const n of s.notifications) {
+      if (n.kind === 'SHOW' && n.wall > r.startedAt && n.wall <= r.endedAt) maxShowWall = Math.max(maxShowWall, n.wall);
+    }
+    if (maxShowWall >= 0) {
+      const required = Math.min(maxShowWall, r.deadline);
+      if (!inside.some(e => e.mode === 'OFFLINE_REPORT' && e.to >= required)) {
+        flag('INV-T10', `report ${r.id} OFFLINE coverage incomplete below settlement sample ${required}`);
+      }
+    }
   }
 
   // ---- INV-T02 (monotonic business coordinates between adjacent states)
@@ -89,6 +138,9 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
       flag('INV-T11', 'CURSOR createdAt beyond cursor');
     }
     if (req.completedAt !== undefined) {
+      // MR-P2-05: completion evidence requires a PROVEN birth (a CURSOR or any
+      // invalid birth can never complete with evidence).
+      if (req.born !== 'PROVEN') flag('INV-T01', `completedAt on non-PROVEN birth ${String(req.born)}`);
       if (!(req.createdAt <= req.completedAt && req.completedAt <= req.expiresAt)) flag('INV-T01', 'completedAt outside window');
       if (req.completedAt > s.cursor) flag('INV-T01', 'completedAt beyond business cursor');
       if (req.status !== 'COMPLETED' && req.status !== 'REWARDED') flag('INV-T01', 'completedAt on non-completed status');
@@ -137,15 +189,18 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     if (prev.pendingReceipt && s.pendingReceipt && prev.pendingReceipt.requestId === s.pendingReceipt.requestId) {
       if (JSON.stringify(prev.pendingReceipt.mapping) !== JSON.stringify(s.pendingReceipt.mapping)) flag('INV-T08', 'pendingReceipt mapping rewritten before consumption');
     }
-    // consumption linkage: completedAt must come from the registered pending mapping
+    // consumption linkage (MR-P2-05, INV-T01): the very transition that first sets
+    // completedAt must consume a registered pending receipt with a verified mapping
+    // taken from the same request.
     if (req && prev.request && prev.request.id === req.id &&
         prev.request.completedAt === undefined && req.completedAt !== undefined) {
+      if (req.born !== 'PROVEN') flag('INV-T01', `completedAt first set on non-PROVEN birth ${String(req.born)}`);
       const pr = prev.pendingReceipt;
-      if (!pr || pr.requestId !== req.id) flag('INV-T08', 'completedAt set without a registered pending receipt');
-      else if (!pr.mapping.ok) flag('INV-T08', 'completedAt set from an unverified mapping');
+      if (!pr || pr.requestId !== req.id) flag('INV-T01', 'completedAt first set without a registered pending receipt');
+      else if (!pr.mapping.ok) flag('INV-T01', 'completedAt first set from an unverified mapping');
       else {
-        if (req.completedAt !== pr.mapping.logical) flag('INV-T08', `completedAt ${req.completedAt} != registered mapping ${pr.mapping.logical}`);
-        if (req.mappingSource !== pr.mapping.source) flag('INV-T08', `mappingSource ${req.mappingSource} != registered ${pr.mapping.source}`);
+        if (req.completedAt !== pr.mapping.logical) flag('INV-T01', `completedAt ${req.completedAt} != registered mapping ${pr.mapping.logical}`);
+        if (req.mappingSource !== pr.mapping.source) flag('INV-T01', `mappingSource ${req.mappingSource} != registered ${pr.mapping.source}`);
       }
     }
   }
@@ -170,9 +225,28 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
       }
       if (dg === 1 && req?.targetKind !== 'GOLD') flag('INV-T13', 'GOLD counter without GOLD request');
       if (dq === 1 && req?.targetKind === 'GOLD') flag('INV-T13', 'quota counter without non-GOLD request');
+      // MR-P2-03: eligibility is consumed only by the actual reward commit and is
+      // attributed to the request's initiation day; GOLD claims exactly one report
+      // (reportId one-time key) and never touches the ordinary daily quota.
+      if (req && req.targetKind === 'GOLD') {
+        const before = prev.reports.find(x => x.id === req.reportRef);
+        const after = s.reports.find(x => x.id === req.reportRef);
+        if (!req.reportRef || !before || before.adClaimed || !after || !after.adClaimed) {
+          flag('INV-T13', 'GOLD reward without a single report-claim transition');
+        }
+      } else if (req && req.targetKind === 'SPEED') {
+        const key = String(req.quotaDay);
+        const before = prev.quota.usedByDay[key]?.SPEED ?? 0;
+        const after = s.quota.usedByDay[key]?.SPEED ?? 0;
+        if (after !== before + 1) flag('INV-T13', 'SPEED reward not attributed to the initiation-day quota');
+      }
     } else if (dg === 1 || dq === 1) {
       flag('INV-T13', 'target counter increment outside a reward transition');
     }
+    if (s.quota.day < prev.quota.day) flag('INV-T13', 'quota day watermark regressed');
+  }
+  for (const [key, slot] of Object.entries(s.quota.usedByDay)) {
+    if ((slot.SPEED ?? 0) > cfg.speedDailyLimit) flag('INV-T13', `SPEED daily quota exceeded on day ${key}`);
   }
 
   // ---- INV-T04 (unexplained AHEAD must freeze; explained AHEAD needs a source)

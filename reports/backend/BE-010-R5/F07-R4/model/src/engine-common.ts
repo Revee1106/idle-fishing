@@ -2,7 +2,7 @@
 // These are neutral mechanics (BE-009 offline session, ledger, projection);
 // policy differences (R3 baseline vs R4 candidate) live in their own modules.
 import {
-  SAFE, clone,
+  SAFE, clone, businessDay, DEFAULT_CONFIG,
   type Basis, type Config, type ModelState, type Notification, type OfflineSession, type ReceiptState,
 } from './types.ts';
 
@@ -126,14 +126,33 @@ export function explainAhead(s: ModelState, a: number | undefined, target: numbe
   return 'UNEXPLAINED';
 }
 
-/** Two independent physical commits are summarized in the model as ordered counts. */
-export function commitCompletedReward(s: ModelState): void {
+/**
+ * Two independent physical commits are summarized in the model as ordered counts.
+ * Eligibility bookkeeping follows the frozen economy (docs/interfaces/19 §8):
+ * - SPEED counts into usedByDay[request.quotaDay] (the initiation day, never the
+ *   completion day); GOLD marks the locked report adClaimed once and never touches
+ *   the ordinary daily quota;
+ * - the business-day high-water (quota.day) only advances with the completion C.
+ */
+export function commitCompletedReward(s: ModelState, cfg: Config = DEFAULT_CONFIG): void {
   const req = s.request;
   if (!req) return;
   s.rewards.completed += 1;
   s.rewards.rewarded += 1;
-  if (req.targetKind === 'GOLD') s.rewards.gold += 1;
-  else s.rewards.quota += 1;
+  if (req.targetKind === 'GOLD') {
+    s.rewards.gold += 1;
+    if (req.reportRef) {
+      const rep = s.reports.find(r => r.id === req.reportRef);
+      if (rep) rep.adClaimed = true;
+    }
+  } else {
+    s.rewards.quota += 1;
+    const key = String(req.quotaDay);
+    const slot = s.quota.usedByDay[key] ?? {};
+    slot.SPEED = (slot.SPEED ?? 0) + 1;
+    s.quota.usedByDay[key] = slot;
+  }
+  s.quota.day = Math.max(s.quota.day, businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes));
   s.lastTerminalSeq = req.seq;
 }
 

@@ -14,13 +14,14 @@
 
 4. **`await` 内竞态**：REV-09 的"`dispatchTask` 在 `runAdvance` 的 `await` 期间收到 `onHide`"以"通知到达序 + 入口样本绑定"等价建模；真实 Node 事件循环中的微任务顺序、`scheduleAdLaunch` 的 `setTimeout(0)` 时序须 R5-B 实测。
 5. **经济与三槽**：模型以 `advanceTo` 摘要离线结算、以计数表达两次提交；真实 `applyAdReward`、三槽故障注入、`SAVE_UNCERTAIN` 物理裁决不在模型内。
-6. **枚举有界**：两组枚举均在节点预算处停止（formal 150k / custom 60k，`nodeLimitHit=true`）；深度 6 达成但非完备证明；ledger 截断（32/16）使极早来源链不可解释（冻结方向安全）。
-7. **restore 微步骤**：关键反例显式展开 8 子步骤；未对每条深度 6 轨迹展开全部内部子步骤。
+6. **枚举有界**：三组枚举均在节点预算处停止（formal 40 万 / custom 15 万 / lifecycle DFS 15 万，`nodeLimitHit=true`）；深度 7/6/8 与微步骤 24 达成但非完备证明；ledger 截断（32/16）使极早来源链不可解释（冻结方向安全）；报告/ledger 平铺断言在留存窗口不覆盖报告起点时跳过（截断披露）。
+7. **restore 微步骤**：关键反例显式展开 8 子步骤；未对每条深度轨迹展开全部内部子步骤。
+8. **跨业务日/GOLD（MR-P2-03 后的状态）**：模型已实现冻结口径的**最小设计级资格**（UTC+8 业务日、SPEED 发起日日限、GOLD `reportId` 一次性键与发起时资格、`quota.day` 高水位、NEWGEN 隔离），并覆盖同日/跨日/边界时刻/单次与重复奖励；**真实经济公式与其余配额组（BAIT/RESET/EXTENSION）仍未建模** → 该边界保持 `MODEL_PARTIAL`（设计级），生产运行时 `NOT_RUN`。模型报告金 `adRewardGold=100` 为占位值，不是正式数值。
 
 ## 3. 设计残留审计要求（R5-B 必查）
 
-8. 实现中**不得**出现：`showDone` 语义、`start>b` 跨轴比较、`realCovered(a,start)` 建档条件、`start=max(C,wall)`、复用不可变 `claim.wall`、`conclude` 先于 `resume`、新世代 `L` 服务旧请求。
-9. 实现中**必须**：入口样本绑定 `createdAt/adCreatedMono`；精确 `C==w` 首建对齐同任务同样本；前台 EVIDENCE_LOST 有界 `AD_ABANDONED`；claim 与首条后续 SHOW 配对；迁移门控三分支；两档时钟门禁。
+8. 实现中**不得**出现：`showDone` 语义、`start>b` 跨轴比较、`realCovered(a,start)` 建档条件、`start=max(C,wall)`、复用不可变 `claim.wall`、`conclude` 先于 `resume`、新世代 `L` 服务旧请求、**L 中断续算的一次性结算锁定（不更新 target）**。
+9. 实现中**必须**：入口样本绑定 `createdAt/adCreatedMono`；精确 `C==w` 首建对齐同任务同样本；前台 EVIDENCE_LOST 有界 `AD_ABANDONED`；claim 与首条后续 SHOW 配对；迁移门控三分支；两档时钟门禁；**合并报告区间被 OFFLINE 结算账本覆盖（不得仅断言报告首尾）；GOLD 以 reportId 一次性键且不占日配额；SPEED 配额按发起日归属**。
 10. `INV-T10` 的实现保持依赖 `verify:be009` 246/246；`GATE-REG140` 依赖原 140 项零修改全绿。
 
 ## 4. 历史与运行时缺口（保持原状态）
@@ -29,6 +30,8 @@
 12. 真实微信广告 SDK、微信时间采样、真机文件系统、Android/iOS 真机、24h 性能、平台数据彻底清除、发行专项、`ISS-005`、可靠存储锁、`IF-012`：全部 `NOT_RUN`，不得由 Node 模型推导通过。
 13. `OBS-01`（冗余 COMPLETED 写盘）、`OBS-02`（跨重启/编号）保留；编号问题已修复，协议风险见 §1。
 14. 原 R3 独审报告行号个别偏差（如 `save-validation.ts:125`→实际 `:130`）以 `CONTRACT_TRACEABILITY` 为准；不修改原报告。
+15. **`OBS-03`（迁移队列非对称，保留待裁决）**：直接 `MIGRATE` 事件在 `fifoBusy`（含排队 SHOW 任务）时拒绝；restore 管线尾部的 `MIGRATE` 子步骤按冻结 `migrateGate`（可见/hideQueue/claims/offline/活动广告）允许带排队 SHOW 任务完成迁移。模型未把该非对称断言为不变量，冻结迁移门控未改动；是否收紧须设计负责人裁决。
+16. **`OBS-REW-01`（REW-01 候选语义，保留待复核）**：隐藏态 `FINAL` 保留会话、下次可见恢复合并一份非重叠报告，且 `LOCK` 结算视界在中断后续 SHOW 单调扩展（MR-P1-01 修复）。该语义与冻结 BE-009 恢复中断/CE-10 合并报告方向一致，但仍是**候选修订**，须主控/设计负责人复核确认后才能进入 R5-B；旧行为保留为 MUT-09/MUT-10 负控制，回退路径明确。
 
 ## 5. 后续独立授权项
 

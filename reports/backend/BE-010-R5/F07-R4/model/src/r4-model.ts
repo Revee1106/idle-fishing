@@ -3,7 +3,7 @@
 // responsibility handover, request-line ad evidence, bounded EVIDENCE_LOST exit,
 // exact first-alignment birth, split clock gates, and split migration gates.
 import {
-  SAFE, clone,
+  SAFE, clone, businessDay,
   type Config, type Event, type ModelState, type PortKind, type StepResult, type Mapping,
 } from './types.ts';
 import {
@@ -26,6 +26,8 @@ export interface R4Options {
   receiptDoubleWrite?: boolean;   // MUT-08: consistent corruption of receipt AND pendingReceipt
   finalClearsSession?: boolean;   // MUT-09: REW-01 legacy behavior — FINAL while hidden closes
                                   // the session and leaves the hidden interval unowned (INV-T06)
+  lockNoTargetUpdate?: boolean;   // MUT-10: pre-fix LOCK — target locked once and never extended
+                                  // when a later SHOW resumes the interrupted settlement
 }
 const NO_OPTIONS: R4Options = {};
 
@@ -275,7 +277,7 @@ function finishRequest(s: ModelState, code: string): void {
   if (code === 'AD_TIME_UNVERIFIED' || code === 'AD_ABANDONED' || code === 'AD_EXPIRED') pushDiag(s, code);
 }
 
-function processReceipt(s: ModelState): void {
+function processReceipt(s: ModelState, cfg: Config): void {
   const pr = s.pendingReceipt;
   if (!pr) return;
   if (!s.visible || s.offline) return; // BE-010: background receipts wait for SHOW catch-up
@@ -294,7 +296,7 @@ function processReceipt(s: ModelState): void {
   req.completedAt = mp.logical;
   req.mappingSource = mp.source;
   req.status = 'REWARDED'; // second physical commit, same FIFO task
-  commitCompletedReward(s);
+  commitCompletedReward(s, cfg);
   s.pendingReceipt = undefined;
   s.receipt = undefined;
   s.session = undefined;
@@ -303,12 +305,12 @@ function processReceipt(s: ModelState): void {
 
 /** Foreground arbitration; includes the bounded EVIDENCE_LOST exit (REV-04). */
 function arbitrate(s: ModelState, m: number, w: number, cfg: Config, port: PortKind, opts: R4Options = NO_OPTIONS): void {
-  if (s.pendingReceipt) processReceipt(s);
+  if (s.pendingReceipt) processReceipt(s, cfg);
   const req = s.request;
   if (!req || s.offline || !s.visible) return;
   if (req.status === 'COMPLETED') {
     req.status = 'REWARDED';
-    commitCompletedReward(s);
+    commitCompletedReward(s, cfg);
     s.pendingReceipt = undefined;
     s.session = undefined;
     s.watchdog = undefined;
@@ -385,11 +387,36 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       return;
     }
     case 'LOCK': {
-      if (s.offline && s.offline.target === undefined) s.offline.target = Math.min(w, s.offline.deadline);
+      // MR-P1-01: the target is a monotone settlement horizon, not a one-shot lock.
+      // A restore interrupted by HIDE keeps the session; the next SHOW resumes it and
+      // must extend the horizon to its own sample so the second background interval
+      // is settled via OFFLINE_REPORT (bounded by deadline, never regressing).
+      // MUT-10 keeps the pre-fix one-shot behavior for the negative control.
+      if (s.offline) {
+        const limit = Math.min(w, s.offline.deadline);
+        if (opts.lockNoTargetUpdate) {
+          if (s.offline.target === undefined) s.offline.target = limit;
+        } else {
+          s.offline.target = s.offline.target === undefined ? limit : Math.max(s.offline.target, limit);
+        }
+      }
       r.step = 'ADV_OFFLINE';
       return;
     }
     case 'ADV_OFFLINE': {
+      // MR-P1-01: a SHOW may arrive between LOCK and ADV_OFFLINE (notifications are
+      // legal between restore sub-steps). Its wall sample is the true settlement
+      // horizon of the background interval ("OFFLINE 至 deadline,其后 WORLD_ONLY 至
+      // b", ownership matrix §5.4), so extend the target to the latest such SHOW
+      // before advancing — still monotone and bounded by the deadline.
+      // MUT-10 keeps the pre-fix one-shot horizon for the negative control.
+      if (s.offline && !opts.lockNoTargetUpdate) {
+        for (const n of s.notifications) {
+          if (n.kind !== 'SHOW' || !(n.wall > s.offline.startedAt) || n.wall > w) continue;
+          const lim = Math.min(n.wall, s.offline.deadline);
+          s.offline.target = s.offline.target === undefined ? lim : Math.max(s.offline.target, lim);
+        }
+      }
       if (s.offline && s.offline.target !== undefined && s.cursor < s.offline.target) {
         advanceTo(s, s.offline.target, 'OFFLINE_REPORT');
       }
@@ -421,7 +448,11 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
         s.restore = undefined;
         return;
       }
-      s.reports.push({ id: `${s.epoch}:report:${s.nextSeq}`, startedAt: session.startedAt, endedAt: s.cursor, deadline: session.deadline });
+      s.reports.push({
+        id: `${s.epoch}:report:${s.nextSeq}`, startedAt: session.startedAt, endedAt: s.cursor, deadline: session.deadline,
+        // Model placeholder for the locked reward value; the formal economy computes it in R5-B.
+        adRewardGold: 100, claimExpiresAt: s.cursor + cfg.goldClaimWindowMs, adClaimed: false,
+      });
       s.offline = undefined;
       if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; } // MUT-09 legacy: interval #2 left unowned
       r.step = 'RESUME';
@@ -526,6 +557,24 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         advanceTo(s, clock.target, 'ONLINE');
         if (ev.k === 'BEGIN_AD') {
           if (adActive(s)) return { s: sIn, rejected: 'AD_IN_PROGRESS' };
+          // Minimal design-level eligibility (frozen economy, docs/interfaces/19 §8.1):
+          // business day of the accepted sample, UTC+8; day watermark never regresses.
+          const day = businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes);
+          if (day < s.quota.day) return { s: sIn, rejected: 'CLOCK_ERROR' };
+          let reportRef: string | undefined;
+          let goldReward: number | undefined;
+          if (ev.target === 'GOLD') {
+            const rep = ev.reportId ? s.reports.find(x => x.id === ev.reportId) : undefined;
+            if (!rep || !(rep.adRewardGold > 0)) return { s: sIn, rejected: 'AD_UNAVAILABLE' };
+            if (rep.adClaimed) return { s: sIn, rejected: 'ALREADY_CLAIMED' };
+            // D-11: eligibility is fixed at initiation on the business C; a claim
+            // window that lapses during playback does not void the locked reward.
+            if (!(rep.claimExpiresAt > s.cursor)) return { s: sIn, rejected: 'AD_EXPIRED' };
+            reportRef = rep.id;
+            goldReward = rep.adRewardGold;
+          } else if (ev.target === 'SPEED') {
+            if ((s.quota.usedByDay[String(day)]?.SPEED ?? 0) >= cfg.speedDailyLimit) return { s: sIn, rejected: 'AD_LIMIT' };
+          }
           let born: 'PROVEN' | 'CURSOR' = 'CURSOR';
           let anchor: { L: number; m: number; w: number } | undefined;
           const t = s.time;
@@ -546,9 +595,12 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
           const seq = s.nextSeq;
           s.request = {
             id: `${s.epoch}:ad:${seq}`, seq, status: 'CREATED', createdAt, expiresAt,
-            born, ...(anchor ? { anchor } : {}), createdMono: entryM, targetKind: ev.target, quotaDay: 0,
+            born, ...(anchor ? { anchor } : {}), createdMono: entryM, targetKind: ev.target, quotaDay: day,
+            ...(reportRef === undefined ? {} : { reportRef }),
+            ...(goldReward === undefined ? {} : { goldReward }),
           };
           s.nextSeq += 1;
+          s.quota.day = Math.max(s.quota.day, day);
           if (born === 'PROVEN' && s.time.mode !== 'PF' && anchor) {
             // first alignment shares the same frozen sample; commit already established the cursor
             establishPF(s, 'first-align', anchor, entryM, entryW, cfg);

@@ -3,7 +3,7 @@
 // PC-01 note: the printed environment identity is process.version of the actual
 // executing shell node — not the IDE/agent host banner.
 import { ALL_SCENARIOS, runR3, runR4, CFG, type Scenario } from './scenarios.ts';
-import { runMutations, runProbes, runPositives } from './negative-controls.ts';
+import { runMutations, runProbes, runPositives, runLegalControls } from './negative-controls.ts';
 import { enumerate } from './enumerator.ts';
 import { runBoundary } from './boundary.ts';
 import { runDedupProof } from './dedup-proof.ts';
@@ -66,6 +66,14 @@ for (const p of positives) {
 }
 out.positives = positives;
 
+console.log('\n== legal controls (no false rejection of legal terminals) ==');
+const legal = runLegalControls();
+for (const l of legal) {
+  if (!l.ok) failures += 1;
+  console.log(`${l.ok ? 'PASS' : 'FAIL'} ${l.id}${l.ok ? '' : ` violations=${l.violations.join(' | ')}`}`);
+}
+out.legalControls = legal;
+
 console.log('\n== time/behavior boundary matrix (§5.4 key points) ==');
 const boundary = runBoundary();
 for (const b of boundary) {
@@ -116,6 +124,7 @@ console.log(JSON.stringify({
   mutations: mutations.filter(m => m.detected).length + '/' + mutations.length,
   probes: probes.filter(p => p.detected).length + '/' + probes.length,
   positives: positives.filter(p => p.ok).length + '/' + positives.length,
+  legalControls: legal.filter(l => l.ok).length + '/' + legal.length,
   boundary: boundary.filter(b => b.pass).length + '/' + boundary.length,
   dedupPairs: dedup.summary,
   enumFormal: { executed: enumFormal.executed, unique: enumFormal.uniqueStates, invFailures: enumFormal.invariantFailures, depth: enumFormal.maxExternalDepth, samples: enumFormal.deepSamples.length, nodeLimitHit: enumFormal.nodeLimitHit },

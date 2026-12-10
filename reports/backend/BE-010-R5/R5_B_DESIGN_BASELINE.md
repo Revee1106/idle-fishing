@@ -1,6 +1,7 @@
 # BE-010-R5-B · 待审批内部设计基线（唯一入口）
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（R4 系统性收口候选；**待独立审核，未冻结，未授权 R5-B 实施**）
+- **REW-01 语义状态**：**待主控/设计负责人复核的候选语义**（隐藏态 FINAL 保留会话 + 合并报告 + LOCK 结算视界延续），不是已冻结规则；不得在 R5-B 中当作冻结依据实施前跳过负责人裁决。
 - **轮次**：F07-R4（取代 F07-R3 候选 `71fd3933…` 及更早 A1/A2 冲突条款；本文件为唯一设计入口）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
 - **上位依据**：`reports/backend/BE-010/FINAL_DESIGN_SPEC.md`（D-01..D-19）、BE-009 冻结三槽/离线/时钟规则；冲突时以上位文件为准并报告。
@@ -131,6 +132,9 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 `quotaDay`、`usedByDay`、GOLD `claimExpiresAt` 均以业务 `C`；广告窗口以 `L`；分别断言，不混用。
 
+- **冻结经济口径（docs/interfaces/19 §8.1–8.3，E10）**：`day = floor((C + quotaTimezoneOffsetMinutes*60000)/86400000)`（UTC+8 固定 480）；SPEED/EXTENSION/RESET 组独立日限；BAIT 按 `quotaGroup`（高级共享日上限 1）；GOLD 以 `reportId` 一次性键、**不占**日配额；配额只在奖励成功提交后计入**发起日**；`quotaDay` 只前进不回退；GOLD 资格以发起时为准（D-11），播放期间领取窗口到期不影响合法完成。
+- **F07-R4 最小设计级资格模型（已可执行）**：模型实现 SPEED 日限 + GOLD 报告资格（存在/未领/未过期/锁值>0）、发起日计数、`quota.day` 高水位、NEWGEN 隔离；覆盖同日/跨日/边界时刻/单次与重复奖励（`BND-09..13`）。真实经济公式（鱼获/离线金额/`applyAdReward`、BAIT/RESET/EXTENSION 组配额）仍为 `MODEL_PARTIAL` → R5-B 运行时验收（`ACC-CROSSDAY-*`）。
+
 ### 6.3 SDK 延迟与异步提交
 
 `createdAt` 在请求创建采样时固定；SDK 启动延迟、`persistAdShowing` 异步提交耗时只消耗窗口（D-02），不顺延/不重开。
@@ -146,6 +150,8 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 - 真实零：`a`、`b` 均可证明且 **`b<=a`（L 轴）**；永不用 `start` 与 `b` 跨轴比较。
 - `C>a`：`explainAhead` 来源链/报告/投影；数值 `δ` 不足；否则 `AHEAD_UNEXPLAINED`。
 - 多事件交错：claim 与**其配对的第一条** `SHOW`（version 递增序）配对；`showTask` 用自身版本；`SHOW1→HIDE2` 归属按 SHOW1 完成度（未完成 → bg1 复用合并；已 final → 新会话；已 RUNNING → 真前台）。
+- **未完成 restore 的结算延续（REW-01 候选语义，MR-P1-01）**：`LOCK` 为单调结算视界 `max(target, min(w, deadline))`——被 `HIDE` 中断后保留会话，下一次 `SHOW` 必须把视界向前扩展；restore 管线中途到达的 `SHOW` 采样在 `ADV_OFFLINE` 并入视界；`ADV_OFFLINE` 只前进、不重复结算。该语义**待主控/设计负责人复核**，不是冻结规则。
+- 合并报告的结算覆盖：报告 `[startedAt, endedAt]` 必须被推进账本精确平铺；隐藏段（至最新 SHOW 采样、受 deadline 限制）必须由 `OFFLINE_REPORT` 覆盖，`WORLD_ONLY` 仅限 SHOW 后恢复尾；旧的一次性 LOCK 行为保留为 MUT-10 负控制。
 - 最终报告窗口：`[R_end,a]` 前台（可证明时先 `runAdvance(a)`），`[a,b]` 后台；新会话 `startedAt=max(R_end, a)`；必须同时断言 `offline` 边界、`acc/lostMs`、额度与金额。
 - 0ms 仅真实零或 `realCovered(a,b)`（报告/已结会话，业务轴）时跳过；1ms/3s/65s 一律建档或复用；不新增额度。
 

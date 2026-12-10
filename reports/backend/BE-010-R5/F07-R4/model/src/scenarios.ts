@@ -68,6 +68,25 @@ export function restoreSteps(m: number, w: number, n = 8): Event[] {
   return Array.from({ length: n }, () => ({ k: 'RESTORE_STEP' as const, m, w }));
 }
 
+/** Seed a gold-eligible offline report (model placeholder value, not the formal economy). */
+export function seedGoldReport(s: ModelState, endedAt: number, id = 'seed:report:1', cfg: Config = CFG): ModelState {
+  s.reports.push({
+    id, startedAt: Math.max(0, endedAt - 60_000), endedAt, deadline: endedAt + cfg.allowance,
+    adRewardGold: 100, claimExpiresAt: endedAt + cfg.goldClaimWindowMs, adClaimed: false,
+  });
+  return s;
+}
+
+/** Advance-ledger slice that lies inside a report interval (settlement coverage evidence). */
+export function reportLedger(final: ModelState, index = 0): { from: number; to: number; mode: string }[] {
+  const r = final.reports[index];
+  if (!r) return [];
+  return final.advanceLedger
+    .filter(e => e.from >= r.startedAt && e.to <= r.endedAt)
+    .map(e => ({ from: e.from, to: e.to, mode: e.mode }))
+    .sort((a, b) => a.from - b.from);
+}
+
 // ------------------------------------------------------------------ scenarios
 
 export interface Scenario {
@@ -199,9 +218,9 @@ export const CE04 = (): Scenario => ({
 
 export const CE05 = (): Scenario => ({
   id: 'CE-05', title: 'REV-05: exact C==w first alignment must produce a proven birth (custom port)',
-  port: 'custom', seed: () => seedUnproven(17000, 17000, 0, 17000), requireCleanInvariants: true,
+  port: 'custom', seed: () => seedGoldReport(seedUnproven(17000, 17000, 0, 17000), 17000, 'seed:gold:ce05'), requireCleanInvariants: true,
   events: [
-    { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD' }, // same-instant load sample (C == wall)
+    { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD', reportId: 'seed:gold:ce05' }, // same-instant load sample (C == wall)
     { k: 'LAUNCH', m: 150, w: 17100 },
     { k: 'RECEIPT', result: 'COMPLETED', m: 250, w: 17200 },
     { k: 'TICK', m: 300, w: 17250 },
@@ -211,6 +230,8 @@ export const CE05 = (): Scenario => ({
     assert.equal(s.request?.completedAt, 17250);
     assert.equal(s.rewards.gold, 1);
     assert.equal(s.request?.born, 'PROVEN');
+    assert.equal(s.reports.find(r => r.id === 'seed:gold:ce05')?.adClaimed, true); // reportId one-time key
+    assert.equal(s.rewards.quota, 0, 'GOLD never consumes the ordinary daily quota');
   },
   checkR3: s => {
     assert.equal(s.request?.status, 'FAILED');
@@ -333,6 +354,8 @@ export const CE10 = (): Scenario => ({
     assert.equal(s.claims[1]?.outcome, 'OWNED');
     assert.equal(s.reports.length, 1);
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [7000, 9100]);
+    assert.deepEqual(reportLedger(s), [{ from: 7000, to: 9100, mode: 'OFFLINE_REPORT' }],
+      'single merged interval settled exactly once via OFFLINE_REPORT');
   },
   checkR3: s => {
     assert.equal(s.persistence, 'FROZEN', 'R3 wall fallback breaks the interleaving');
@@ -492,6 +515,14 @@ export const IL01 = (): Scenario => ({
     assert.equal(s.visible, true);
     assert.equal(s.reports.length, 1);
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2200, 6450]);
+    // MR-P1-01 settlement coverage: both background intervals settle via
+    // OFFLINE_REPORT up to the SHOW2 processing sample (6430); only the genuine
+    // post-SHOW recovery tail is WORLD_ONLY, and nothing is settled twice.
+    assert.deepEqual(reportLedger(s), [
+      { from: 2200, to: 4230, mode: 'OFFLINE_REPORT' },
+      { from: 4230, to: 6430, mode: 'OFFLINE_REPORT' },
+      { from: 6430, to: 6450, mode: 'WORLD_ONLY' },
+    ], 'merged report fully settled; second background interval is OFFLINE_REPORT');
     assert.equal(s.request?.status, 'REWARDED');
     assert.equal(s.request?.completedAt, 6500);
     assert.equal(s.rewards.quota, 1);
@@ -574,9 +605,9 @@ export const MRG01 = (): Scenario => ({
 
 export const GEN01 = (): Scenario => ({
   id: 'GEN-01', title: 'NEWGEN isolation: business day/gen reset keeps prior reward counts but clears the ad request and claims',
-  port: 'custom', seed: () => seedUnproven(17000, 17000, 0, 17000), requireCleanInvariants: true,
+  port: 'custom', seed: () => seedGoldReport(seedUnproven(17000, 17000, 0, 17000), 17000, 'seed:gold:gen01'), requireCleanInvariants: true,
   events: [
-    { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD' },
+    { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD', reportId: 'seed:gold:gen01' },
     { k: 'LAUNCH', m: 150, w: 17100 },
     { k: 'RECEIPT', result: 'COMPLETED', m: 250, w: 17200 },
     { k: 'TICK', m: 300, w: 17250 },
@@ -591,6 +622,9 @@ export const GEN01 = (): Scenario => ({
     assert.equal(s.rewards.rewarded, 1);
     assert.equal(s.cursor, 60000);
     assert.equal(s.time.mode, 'PF');
+    // new-generation isolation: the claimed report stays claimed (one-time key
+    // survives the generation reset), so the same report can never pay twice.
+    assert.equal(s.reports.find(r => r.id === 'seed:gold:gen01')?.adClaimed, true);
   },
   checkR3: () => { /* informational R3 baseline run only */ },
 });
@@ -645,6 +679,18 @@ export const REW01 = (): Scenario => ({
     assert.equal(s.phase, 'RUNNING');
     assert.equal(s.reports.length, 1);
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2000, 6400]);
+    // MR-P1-01 settlement coverage: the second background interval [2900,6200] must
+    // be settled via OFFLINE_REPORT (target extended by the second SHOW), not
+    // absorbed into a single WORLD_ONLY jump; the two WORLD entries are the genuine
+    // post-SHOW recovery tails (SHOW1 -> pipeline, SHOW2 -> pipeline).
+    assert.deepEqual(reportLedger(s), [
+      { from: 2000, to: 2700, mode: 'OFFLINE_REPORT' },
+      { from: 2700, to: 2900, mode: 'WORLD_ONLY' },
+      { from: 2900, to: 6200, mode: 'OFFLINE_REPORT' },
+      { from: 6200, to: 6400, mode: 'WORLD_ONLY' },
+    ], 'second hidden interval settled by OFFLINE_REPORT; no interval settled twice');
+    const offlineMax = Math.max(...reportLedger(s).filter(e => e.mode === 'OFFLINE_REPORT').map(e => e.to));
+    assert.ok(offlineMax >= 6000, 'OFFLINE coverage reaches the SHOW2 settlement sample');
     assert.equal(s.offline, undefined);
     assert.ok(s.claims.every(c => c.consumed));
   },

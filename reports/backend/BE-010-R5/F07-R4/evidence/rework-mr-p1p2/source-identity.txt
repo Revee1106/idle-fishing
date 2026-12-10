@@ -1,0 +1,34 @@
+# BE-010-R5-A2-F07-R4 MR-P1-01/MR-P2 rework - source identity
+# generatedUtc=2026-12-10T09:33:45Z
+# baseHead=a8b9f7e247c1df460677dc495709ac2d7467ac7d
+# branch=dev/be-010
+node=v24.20.0
+git=git version 2.50.1.windows.1
+
+# git blob ids (git hash-object) of the delivered tree:
+7fec86ebb20d46990c5a47826a3b7888e794db6e  reports/backend/BE-010-R5/F07-R4/model/README.md
+564d194d5f501587ac6c62b524beb643d3364b04  reports/backend/BE-010-R5/F07-R4/model/src/types.ts
+2f031b1478fd310ca289ade185510034154f5022  reports/backend/BE-010-R5/F07-R4/model/src/engine-common.ts
+f3adcb0a1d9ff51f7e0574a3b24758cd3fc15084  reports/backend/BE-010-R5/F07-R4/model/src/r4-model.ts
+82f638b42a1701de483031ae330eba25138c06b3  reports/backend/BE-010-R5/F07-R4/model/src/r3-interpreter.ts
+c56fced069727d5842c2d658d5f895f0059079d0  reports/backend/BE-010-R5/F07-R4/model/src/invariants.ts
+35aabab9f896ca9ea2de2c297ec5c9e23e814d6a  reports/backend/BE-010-R5/F07-R4/model/src/scenarios.ts
+e9a91430c0c1be9534e542bfb309a7bd46615d1a  reports/backend/BE-010-R5/F07-R4/model/src/negative-controls.ts
+decfce21668e786d5782b6043bb501a8c514c8f3  reports/backend/BE-010-R5/F07-R4/model/src/enumerator.ts
+60f5c896d886a55d491f0d89a6ee6f78ab4bcdc4  reports/backend/BE-010-R5/F07-R4/model/src/boundary.ts
+0ad5b179633c54f0ce48947d7b4f6956b57dd180  reports/backend/BE-010-R5/F07-R4/model/src/dedup-proof.ts
+d4f1bf291ef92657c4ef90093fda5b3534e58088  reports/backend/BE-010-R5/F07-R4/model/src/run-all.ts
+81e4f183d7bbf33296cb96b73e8e9202f415fd5d  reports/backend/BE-010-R5/F07-R4/model/src/gen-evidence.ts
+19b4f1ad13a56ca54bf815b50cd9fc2e28ca015a  reports/backend/BE-010-R5/F07-R4/model/src/smoke.ts
+b8c88a59fd8f46a77fcf084a98f46ffd4ef46b86  reports/backend/BE-010-R5/F07-R4/model/test/model.test.ts
+f19f9323c1d0203e5f58949c2b536e8ef9c24d00  reports/backend/BE-010-R5/F07-R4/MODEL_VERIFICATION_REPORT.md
+3dc84d8735e589c94523d70491bcf0b64bc504ea  reports/backend/BE-010-R5/F07-R4/MODEL_VERIFICATION_MATRIX.md
+b0d56bc4f3874403b1c5e0b1fbee81f9f0863d09  reports/backend/BE-010-R5/F07-R4/PC01_04_REWORK_REPORT.md
+fb549959796ed78136bbe77ecafafc5e4ea63deb  reports/backend/BE-010-R5/F07-R4/PC01_04_MR_REWORK_HANDOFF_DECLARATION.md
+ea0a0350191dcd6e3f02819c8efa61401a359b9c  reports/backend/BE-010-R5/F07-R4/DEFECT_CLOSURE_MATRIX.md
+8ece4324370df800176b23b1acd739dd9b374259  reports/backend/BE-010-R5/F07-R4/STATE_TRANSITION_SPEC.md
+0bf8d3de1b571f9823da9c9758c51615cd7e6f53  reports/backend/BE-010-R5/F07-R4/OPEN_DECISIONS_AND_LIMITS.md
+7b2ce55eed6f13fc8c15f2b5ff96063d2223c488  reports/backend/BE-010-R5/R5_B_DESIGN_BASELINE.md
+2d952e603ccd64f90d038776b783bd8f1fe2c7e6  reports/backend/BE-010-R5/BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md
+b72646db5e69393b160d34bdd38b9f263c31decf  reports/backend/BE-010-R5/INVARIANT_VERIFICATION_MATRIX.md
+5727f89a734763d10eaa1996173483f289c040ea  reports/backend/BE-010-R5/IMPLEMENTATION_ACCEPTANCE_PLAN.md

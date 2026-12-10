@@ -1,17 +1,17 @@
-// Structured evidence generator for the PC-01..04 rework round. Writes raw JSON
-// artifacts under F07-R4/evidence/rework-pc01-04/ — the pre-rework evidence
-// directory (evidence/) is historical material and MUST NOT be overwritten.
+// Structured evidence generator for the MR-P1-01/MR-P2 rework round. Writes raw
+// JSON artifacts under F07-R4/evidence/rework-mr-p1p2/ — the historical evidence
+// directories (evidence/ and evidence/rework-pc01-04/) MUST NOT be overwritten.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ALL_SCENARIOS, runR3, runR4, CFG } from '../src/scenarios.ts';
-import { runMutations, runProbes, runPositives } from '../src/negative-controls.ts';
+import { runMutations, runProbes, runPositives, runLegalControls } from '../src/negative-controls.ts';
 import { enumerate } from '../src/enumerator.ts';
 import { runBoundary } from '../src/boundary.ts';
 import { runDedupProof } from '../src/dedup-proof.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const evidence = join(here, '..', '..', 'evidence', 'rework-pc01-04');
+const evidence = join(here, '..', '..', 'evidence', 'rework-mr-p1p2');
 mkdirSync(evidence, { recursive: true });
 
 // recompute visibility transitions from the step log (visible = post-step value)
@@ -64,7 +64,7 @@ writeFileSync(join(evidence, 'enumeration.json'), JSON.stringify({
 }, null, 1));
 
 writeFileSync(join(evidence, 'negative-controls.json'), JSON.stringify({
-  mutations: runMutations(), probes: runProbes(), positives: runPositives(),
+  mutations: runMutations(), probes: runProbes(), positives: runPositives(), legalControls: runLegalControls(),
 }, null, 1));
 
 writeFileSync(join(evidence, 'boundary-matrix.json'), JSON.stringify({ cases: runBoundary() }, null, 1));

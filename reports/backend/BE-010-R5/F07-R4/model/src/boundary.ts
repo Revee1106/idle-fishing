@@ -2,11 +2,11 @@
 // deterministic event script with an expected outcome derived from the design
 // constants (tol/timeout/allowance), not from the transition internals.
 import {
-  DEFAULT_CONFIG, initialState,
-  type Event, type ModelState,
+  DEFAULT_CONFIG, initialState, businessDay,
+  type Config, type Event, type ModelState,
 } from './types.ts';
 import { step } from './r4-model.ts';
-import { seedPF, seedUnproven, restoreSteps } from './scenarios.ts';
+import { seedPF, seedUnproven, seedGoldReport, restoreSteps } from './scenarios.ts';
 
 const CFG = { ...DEFAULT_CONFIG };
 
@@ -19,17 +19,17 @@ export interface BoundaryCaseResult {
   events: string;
 }
 
-function run(seed: ModelState, events: Event[], port: 'formal' | 'custom'): ModelState {
+function run(seed: ModelState, events: Event[], port: 'formal' | 'custom', cfg: Config = CFG): ModelState {
   let s = seed;
-  for (const ev of events) s = step(s, ev, CFG, port).s;
+  for (const ev of events) s = step(s, ev, cfg, port).s;
   return s;
 }
 
-function runTrace(seed: ModelState, events: Event[], port: 'formal' | 'custom'): { final: ModelState; rejected: (string | undefined)[] } {
+function runTrace(seed: ModelState, events: Event[], port: 'formal' | 'custom', cfg: Config = CFG): { final: ModelState; rejected: (string | undefined)[] } {
   let s = seed;
   const rejected: (string | undefined)[] = [];
   for (const ev of events) {
-    const r = step(s, ev, CFG, port);
+    const r = step(s, ev, cfg, port);
     rejected.push(r.rejected);
     s = r.s;
   }
@@ -140,6 +140,125 @@ export function runBoundary(): BoundaryCaseResult[] {
   // BND-08: legal toolchain guard (SAFE integer boundary sample)
   {
     push({ id: 'BND-08', name: 'SAFE() rejects non-safe integers at the event boundary', expect: 'TICK(Number.MAX_SAFE_INTEGER+2) rejected CLOCK_ERROR', actual: (() => { const t = runTrace(seedPF(), [ev.tick(Number.MAX_SAFE_INTEGER + 2, 99999999999999999)], 'formal'); return t.rejected[0] ?? 'accepted'; })(), pass: (() => { const t = runTrace(seedPF(), [ev.tick(Number.MAX_SAFE_INTEGER + 2, 99999999999999999)], 'formal'); return t.rejected[0] === 'CLOCK_ERROR'; })(), events: 'TICK(unsafe,unsafe)' });
+  }
+
+  // ---------------------------------------- MR-P2-03 quotaDay / GOLD (frozen economy)
+  // Business day: day = floor((C + 480*60000)/86400000) (UTC+8, docs/interfaces/19).
+  // Day 20000 starts at B0; quota belongs to the initiation day, GOLD claims one
+  // reportId exactly once and never consumes the daily quota, quotaDay never regresses.
+  const B0 = 86_400_000 * 20_000 - 28_800_000;
+
+  // BND-09: day formula boundaries + same-day SPEED limit + cross-day reopening
+  {
+    const dPrev = businessDay(B0 - 1, CFG.quotaTimezoneOffsetMinutes);
+    const dStart = businessDay(B0, CFG.quotaTimezoneOffsetMinutes);
+    const dEnd = businessDay(B0 + 86_399_999, CFG.quotaTimezoneOffsetMinutes);
+    push({ id: 'BND-09a', name: 'business-day formula at UTC+8 midnight edges', expect: '19999/20000/20000', actual: `${dPrev}/${dStart}/${dEnd}`, pass: dPrev === 19_999 && dStart === 20_000 && dEnd === 20_000, events: 'businessDay(B0-1), businessDay(B0), businessDay(B0+86399999)' });
+
+    const cfg = { ...CFG, speedDailyLimit: 1 };
+    const seed = () => initialState({ cursor: B0 + 1000, highWater: B0 + 1000, mono: 0, wall: B0 + 1000 });
+    const first = run(seed(), [
+      ev.begin(100, B0 + 1100), ev.launch(150, B0 + 1150), ev.receipt(250, B0 + 1250), ev.tick(300, B0 + 1300),
+    ], 'formal', cfg);
+    push({
+      id: 'BND-09b', name: 'SPEED reward counts into the initiation day', expect: 'REWARDED, usedByDay[20000].SPEED=1',
+      actual: `${first.request?.status},${JSON.stringify(first.quota.usedByDay)}`,
+      pass: first.request?.status === 'REWARDED' && first.quota.usedByDay['20000']?.SPEED === 1,
+      events: 'BEGIN_AD/LAUNCH/RECEIPT/TICK at day 20000',
+    });
+    const t2 = runTrace(first, [ev.begin(400, B0 + 1400)], 'formal', cfg);
+    push({ id: 'BND-09c', name: 'second same-day SPEED request rejected AD_LIMIT', expect: 'AD_LIMIT', actual: t2.rejected[0] ?? 'accepted', pass: t2.rejected[0] === 'AD_LIMIT', events: 'BEGIN_AD same day, limit=1' });
+    const later = run(first, [ev.tick(300 + 86_400_000, B0 + 1300 + 86_400_000), ev.begin(300 + 86_400_100, B0 + 1300 + 86_400_100)], 'formal', cfg);
+    push({
+      id: 'BND-09d', name: 'next business day reopens the SPEED quota', expect: 'CREATED@quotaDay=20001',
+      actual: `${later.request?.status}@${later.request?.quotaDay} used=${JSON.stringify(later.quota.usedByDay)}`,
+      pass: later.request?.status === 'CREATED' && later.request?.quotaDay === 20_001 && later.quota.usedByDay['20000']?.SPEED === 1,
+      events: 'TICK across midnight then BEGIN_AD',
+    });
+  }
+
+  // BND-10: a request started before midnight and rewarded after midnight keeps the
+  // initiation-day quota; the day watermark advances with the completion.
+  {
+    const seed = initialState({ cursor: B0 + 86_399_000, highWater: B0 + 86_399_000, mono: 0, wall: B0 + 86_399_000 });
+    const s = run(seed, [
+      ev.begin(100, B0 + 86_399_100), ev.launch(150, B0 + 86_399_150),
+      ev.receipt(1_100, B0 + 86_400_100), ev.tick(1_150, B0 + 86_400_150),
+    ], 'formal');
+    push({
+      id: 'BND-10', name: 'cross-midnight completion keeps the initiation-day quota', expect: 'usedByDay[20000]=1, quota.day=20001',
+      actual: `${s.request?.status} used=${JSON.stringify(s.quota.usedByDay)} day=${s.quota.day}`,
+      pass: s.request?.status === 'REWARDED' && s.quota.usedByDay['20000']?.SPEED === 1
+        && s.quota.usedByDay['20001'] === undefined && s.quota.day === 20_001,
+      events: 'BEGIN_AD 23:59:59+ / REWARD after midnight',
+    });
+  }
+
+  // BND-11: GOLD one-time key — single reward, repeated claim rejected, expired report rejected
+  {
+    const seed = () => seedGoldReport(initialState({ cursor: B0 + 20_000, highWater: B0 + 20_000, mono: 0, wall: B0 + 20_000 }), B0 + 19_000, 'r-gold');
+    const mk = (m: number, w: number): Event[] => [
+      { k: 'BEGIN_AD', m, w, target: 'GOLD', reportId: 'r-gold' },
+      { k: 'LAUNCH', m: m + 50, w: w + 50 },
+      ev.receipt(m + 150, w + 150), ev.tick(m + 200, w + 200),
+    ];
+    const done = run(seed(), mk(100, B0 + 20_100), 'formal');
+    push({
+      id: 'BND-11a', name: 'GOLD pays the locked report once and consumes no daily quota', expect: 'REWARDED, gold=1, adClaimed, usedByDay empty',
+      actual: `${done.request?.status} gold=${done.rewards.gold} claimed=${done.reports.find(r => r.id === 'r-gold')?.adClaimed} used=${JSON.stringify(done.quota.usedByDay)}`,
+      pass: done.request?.status === 'REWARDED' && done.rewards.gold === 1
+        && done.reports.find(r => r.id === 'r-gold')?.adClaimed === true && Object.keys(done.quota.usedByDay).length === 0,
+      events: 'GOLD BEGIN_AD/LAUNCH/RECEIPT/TICK',
+    });
+    const again = runTrace(done, [{ k: 'BEGIN_AD', m: 10_000, w: B0 + 30_000, target: 'GOLD', reportId: 'r-gold' }], 'formal');
+    push({ id: 'BND-11b', name: 'repeated GOLD claim on the same report rejected', expect: 'ALREADY_CLAIMED', actual: again.rejected[0] ?? 'accepted', pass: again.rejected[0] === 'ALREADY_CLAIMED', events: 'second BEGIN_AD reportId=r-gold' });
+
+    const cfgExp = { ...CFG, goldClaimWindowMs: 1_000 };
+    const seedExp = seedGoldReport(initialState({ cursor: B0 + 20_000, highWater: B0 + 20_000, mono: 0, wall: B0 + 20_000 }), B0 + 14_000, 'r-old', cfgExp);
+    const expired = runTrace(seedExp, [{ k: 'BEGIN_AD', m: 50, w: B0 + 20_050, target: 'GOLD', reportId: 'r-old' }], 'formal', cfgExp);
+    push({ id: 'BND-11c', name: 'GOLD on a report whose claim window already lapsed rejected', expect: 'AD_EXPIRED', actual: expired.rejected[0] ?? 'accepted', pass: expired.rejected[0] === 'AD_EXPIRED', events: 'claimExpiresAt < C at initiation' });
+  }
+
+  // BND-12: D-11 — a claim window that lapses during playback does not void the
+  // locked value; only the request window (L axis) governs completion.
+  {
+    const cfg = { ...CFG, goldClaimWindowMs: 1_000 };
+    const seed = seedGoldReport(initialState({ cursor: B0 + 20_000, highWater: B0 + 20_000, mono: 0, wall: B0 + 20_000 }), B0 + 19_500, 'r-lapse', cfg);
+    const s = run(seed, [
+      { k: 'BEGIN_AD', m: 100, w: B0 + 20_100, target: 'GOLD', reportId: 'r-lapse' },
+      ev.launch(150, B0 + 20_150),
+      ev.receipt(2_000, B0 + 22_000),
+      ev.tick(2_100, B0 + 22_100),
+    ], 'formal', cfg);
+    push({
+      id: 'BND-12', name: 'claim window lapses during playback: locked GOLD still paid once', expect: 'REWARDED, gold=1, adClaimed',
+      actual: `${s.request?.status} gold=${s.rewards.gold} claimed=${s.reports.find(r => r.id === 'r-lapse')?.adClaimed}`,
+      pass: s.request?.status === 'REWARDED' && s.rewards.gold === 1 && s.reports.find(r => r.id === 'r-lapse')?.adClaimed === true,
+      events: 'BEGIN_AD eligible at initiation; receipt at +2000 > claimExpiresAt (endedAt+1000)',
+    });
+  }
+
+  // BND-13: NEWGEN isolation — quota day/used counters and claimed reports survive
+  // the generation reset (no quota resurrection for a regressed business day).
+  {
+    const cfg = { ...CFG, speedDailyLimit: 1 };
+    const seed = () => initialState({ cursor: B0 + 1000, highWater: B0 + 1000, mono: 0, wall: B0 + 1000 });
+    const done = run(seed(), [ev.begin(100, B0 + 1100), ev.launch(150, B0 + 1150), ev.receipt(250, B0 + 1250), ev.tick(300, B0 + 1300)], 'formal', cfg);
+    const afterGen = run(done, [{ k: 'NEWGEN', m: 400, w: B0 + 30_000 }], 'formal', cfg);
+    const t = runTrace(afterGen, [ev.begin(500, B0 + 30_100)], 'formal', cfg);
+    push({
+      id: 'BND-13a', name: 'NEWGEN on the same business day does not reset the SPEED quota', expect: 'AD_LIMIT',
+      actual: `${t.rejected[0] ?? 'accepted'} used=${JSON.stringify(t.final.quota.usedByDay)}`,
+      pass: t.rejected[0] === 'AD_LIMIT' && t.final.quota.usedByDay['20000']?.SPEED === 1,
+      events: 'SPEED reward then NEWGEN(same day) then BEGIN_AD',
+    });
+    const regressed = runTrace(afterGen, [{ k: 'NEWGEN', m: 600, w: B0 - 1_000 }, ev.begin(700, B0 - 500)], 'formal', cfg);
+    push({
+      id: 'BND-13b', name: 'NEWGEN to a regressed business day cannot reopen quota', expect: 'CLOCK_ERROR',
+      actual: regressed.rejected[1] ?? 'accepted',
+      pass: regressed.rejected[1] === 'CLOCK_ERROR',
+      events: 'NEWGEN(w day 19999) then BEGIN_AD',
+    });
   }
 
   return out;

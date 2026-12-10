@@ -32,6 +32,8 @@
 6. `persistence ∈ {READY, FROZEN(reason)}`；`clockFrozen`。
 7. `claims[]`：HIDE 责任记录 `{version, a?, wall, mono, consumed, outcome}`；`hideQueue` / `showTasks`：FIFO 任务；`lastCompletedShowVersion`。
 8. `time: {mode ∈ PF|BA|UN, active?, suspended?, away?, anchors[], gen, fallback?}` 与 `basisLedger`。
+9. `reports[]`：`{id, startedAt, endedAt, deadline, adRewardGold(锁值), claimExpiresAt, adClaimed}`；`claimExpiresAt - endedAt = ads.goldClaimWindowMs`。
+10. **最小资格状态（MR-P2-03）**：`quota {day(业务日高水位，只前进), usedByDay{day → {SPEED:n}}}`；`quotaDay = businessDay(C) = floor((C + quotaTimezoneOffsetMinutes*60000)/86400000)`（E10 固定 UTC+8）。SPEED 按**发起日**计数并受 `speedDailyLimit`；GOLD 以 `reportId` 一次性键（`adClaimed`）且**不占**日配额；GOLD 资格以发起时业务 `C` 为准（D-11：`claimExpiresAt > C`）。
 
 ### 2.2 广告请求
 
@@ -99,13 +101,16 @@ ensureOwnership(claim, bShow, showDone=false):
 2. 正式端口进入 `restore` 子步骤机；自定义端口仅执行 `resume`（`C==w` 精确证明在此前 `BEGIN_AD` 内完成，见 §4.6）。
 3. `restore` 子步骤（正式端口）：
    - `START`：**零回拨门禁** `w >= highWater`（否则 `CLOCK_ERROR`、`phase=ERROR`、`clockFrozen=true`、offline 保留）；冷启动合成 `openOffline(C)`。
-   - `LOCK`：`target = min(w, deadline)`（持久化锁定）。
-   - `ADV_OFFLINE`：结算 `[C, target)`；`!visible` → `BACKGROUND`（保留 offline，责任在会话内）。
+   - `LOCK`：**结算视界单调锁定（MR-P1-01）** `target = max(target_prev, min(w, deadline))`：首次为 `min(w, deadline)`；同一未完成 restore 被 `HIDE` 中断后会话保留，下一次 `SHOW` 恢复时必须把视界**向前扩展**到本次采样（不超 `deadline`、不回退）。旧行为（锁定一次后不再更新）仅保留为负控制 MUT-10。
+   - `ADV_OFFLINE`：结算 `[C, target)`；**管线中途到达的 `SHOW` 采样参与视界（MR-P1-01）**：对 `startedAt < wall ≤ 本次采样 w` 的后台期 `SHOW` 通知，`target = max(target, min(wall, deadline))` 后再推进——保证第二段后台区间由 `OFFLINE_REPORT` 覆盖（所有权矩阵 §5.4“OFFLINE 至 deadline，其后 WORLD_ONLY 至 b”），合法恢复尾仍为 `WORLD_ONLY`。`!visible` → `BACKGROUND`（保留 offline，责任在会话内，下一次 SHOW 继续）。
    - `ADV_WORLD`：`worldAtSample = snapWall + (m - snapMono)`；`worldTarget = max(C, worldAtSample)`；`adBasis` 仅当 `worldTarget==worldAtSample ∧ |w-worldAtSample|≤tol`；`!visible` → `BACKGROUND`。
-   - `FINAL`：生成报告 `{startedAt, endedAt=C, deadline}`，删除 `offline`；`!visible` → `BACKGROUND`（报告已落盘；新后台区间由随后 `hideTask` 建档）。
+   - `FINAL`：
+     - **可见**：生成报告 `{startedAt=session.startedAt, endedAt=C, deadline, adRewardGold 锁值, claimExpiresAt=C+goldClaimWindowMs, adClaimed=false}`，删除 `offline`；报告不可变、不可重叠、不可回写。
+     - **隐藏（REW-01 候选修订，待主控/设计负责人复核）**：**不得**终结区间——保留会话与 `offline` 责任 → `BACKGROUND`；其后 `HIDE` 复用同一会话，下一次可见恢复时把两段后台合并为**一份**非重叠报告（与 CE-10 冻结语义一致）。旧行为（隐藏态清会话并出报告）保留为负控制 MUT-09。
+   - **结算覆盖断言（MR-P1-01，独立 oracle INV-T10）**：报告的 `[startedAt, endedAt]` 必须被留存 `advanceLedger` 精确平铺（无空洞、无重叠）；报告中最新 `SHOW` 墙钟采样之前（且 ≤ `deadline`）的后台段必须由 `OFFLINE_REPORT` 覆盖；`WORLD_ONLY` 只允许作为 SHOW 之后的恢复尾。仅断言报告 `startedAt/endedAt` 不构成结算覆盖证明。
    - `RESUME`（**先于 CONCLUDE**——REV-08 修复）：`resumeAdTime(vShow, m, w, adBasis)`。
    - `CONCLUDE`：广告仲裁（§4.8）。
-   - `MIGRATE`：仅当 `migrateRequested`；门控见 §4.11；`phase = visible ? RUNNING : BACKGROUND`。
+   - `MIGRATE`：仅当 `migrateRequested`；门控见 §4.11（不因 REW-01 修订改变冻结迁移门控）；`phase = visible ? RUNNING : BACKGROUND`。
 
 ### 4.5 `resumeAdTime`（基座恢复）
 
@@ -116,6 +121,7 @@ ensureOwnership(claim, bShow, showDone=false):
 
 ### 4.6 `BEGIN_AD`（请求创建、出生证据、首建对齐）
 
+0. **资格门控（MR-P2-03，冻结经济；拒绝时零写入）**：业务日 `day = businessDay(C)`（UTC+8）；`day < quota.day` → 拒绝（日期高水位不可回退）；SPEED：`usedByDay[day].SPEED < speedDailyLimit` 否则 `AD_LIMIT`，接受时 `quota.day = max(quota.day, day)`；GOLD：必须携带 `reportId`，报告存在且 `adRewardGold>0`（否则 `AD_UNAVAILABLE`）、`!adClaimed`（否则 `ALREADY_CLAIMED`）、`claimExpiresAt > C`（否则 `AD_EXPIRED`），锁定 `reportRef/goldReward`；模型仅建模 SPEED/GOLD 两类资格，BAIT/RESET/EXTENSION 组配额标 `MODEL_PARTIAL`（R5-B 验收）。
 1. 入口样本 `(m_b,w_b)` 在 `runAdvance` **之前**采样（`createdAt` 与 `adCreatedMono` 同刻——REV-09）。
 2. 出生判定（`createAdRequest` 绑定、不可变）：
    - PF 且入口样本可采纳 → `born=PROVEN, anchor={L:L(m_b),m:m_b,w:w_b}`；

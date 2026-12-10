@@ -1,0 +1,53 @@
+BE-010-R5-A2-F07-R4 · MR-P1-01/MR-P2 rework — raw run commands and actual results
+================================================================================
+Working directory: reports/backend/BE-010-R5/F07-R4/model
+Shell: Git Bash (win32 x64); node --version = v24.20.0; git 2.50.1.windows.1
+Evidence directory: reports/backend/BE-010-R5/F07-R4/evidence/rework-mr-p1p2/
+Parent base: dev/be-010 @ a8b9f7e247c1df460677dc495709ac2d7467ac7d (ff-only handoff)
+These are the FINAL committed-run logs (draft runs before the last invariant probe additions
+were not preserved; the committed logs below are the authoritative raw evidence).
+================================================================================
+
+[1] Full verification (raw stdout -> model-verification.log)
+    command:  node src/run-all.ts > ../evidence/rework-mr-p1p2/model-verification.log 2>&1
+    startUtc=2026-12-10T09:27:30Z  endUtc=2026-12-10T09:29:58Z  exit=0
+    summary:  scenarios 23/23 PASS (R4) + 23/23 (R3 baseline/informational);
+              mutations 10/10 DETECTED (incl. MUT-10 one-shot LOCK);
+              probes 26/26 DETECTED (incl. T01 completion-evidence and T10 target-bound probes);
+              positives 14/14 PASS; legal controls 2/2 PASS;
+              boundary 29/29 PASS (incl. BND-09..13 cross-day/GOLD);
+              dedup pairs 15/15 PASS (DP-09/10 executable keys; DP-12..14 coverage);
+              formal BFS (v2): executed=400,001 depth=7 invFailures=0 samples=3 nodeLimitHit=true;
+              custom BFS (v2): executed=150,005 depth=6 invFailures=0 samples=3 nodeLimitHit=true;
+              lifecycle DFS (v2): executed=150,001 maxSteps=24 invFailures=0 samples=3 nodeLimitHit=true;
+              formal v1 key comparison: executed=400,005 dedup=133,737;
+              failures=0
+
+[2] Test suite (raw stdout -> model-tests.log)
+    command:  node --test test/model.test.ts > ../evidence/rework-mr-p1p2/model-tests.log 2>&1
+    startUtc=2026-12-10T09:30:04Z  endUtc=2026-12-10T09:30:51Z  exit=0
+    summary:  tests 9 / pass 9 / fail 0 (duration ~41.1s)
+
+[3] Structured evidence generation (raw stdout -> evidence-generation.log)
+    command:  node src/gen-evidence.ts > ../evidence/rework-mr-p1p2/evidence-generation.log 2>&1
+    startUtc=2026-12-10T09:30:55Z  endUtc=2026-12-10T09:33:27Z  exit=0
+    summary:  scenario-traces.json / enumeration.json / negative-controls.json /
+              boundary-matrix.json / dedup-proof.json / environment.json written.
+
+[4] Evidence identity and checksums
+    source-identity.txt : branch head a8b9f7e + per-file git blob ids (generated after run [3],
+                          before the commit; blob ids match the committed tree exactly)
+    SHA256SUMS.txt      : sha256 of every evidence file in this directory (excluding itself),
+                          generated last
+
+Determinism note: runs [1] and [3] execute the same deterministic model; the enumeration
+statistics are reproducible for the same budgets on the same shell node. The deterministic
+traces and JSON artifacts do not embed wall-clock timestamps.
+
+Boundary note: all enumerations hit the node budget (nodeLimitHit=true); they are
+existential/bounded evidence, NOT completeness proofs. Model PASS is not a production
+runtime PASS; R5-B runtime verification remains NOT_RUN. Cross-day/GOLD eligibility is
+modeled at design level only (real economy and the other quota groups remain MODEL_PARTIAL).
+
+Historical evidence note: evidence/ (70aff75 round) and evidence/rework-pc01-04/
+(PC-01..04 round) are untouched; this directory is the only new evidence artifact set.

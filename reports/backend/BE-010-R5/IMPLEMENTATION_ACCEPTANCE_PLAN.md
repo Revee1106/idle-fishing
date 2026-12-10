@@ -83,11 +83,12 @@
 | `ACC-UNPROVEN-01..06` | UNPROVEN 创建/超时/看门狗/恢复/冷加载 | 保留 R4 公开契约；恢复只影响新广告 |
 | `ACC-CELL-01..03` | `C<a/=a/>a` | `C<a` 先推进到 a；`C=a` 非零；`C>a` 需来源 |
 | `ACC-INTERVAL-11..13` | 长任务排队、`HIDE1→SHOW1(中断)→HIDE2→SHOW2` | 配对/完成度归属；恢复中断合并；报告不重叠 |
-| `ACC-CROSSDAY-01..02` | 跨业务日 + GOLD 边界 | `quotaDay/C` 与窗口 `L` 分别断言 |
+| `ACC-INTERVAL-14` | 合并报告结算覆盖（MR-P1-01） | 报告 `[startedAt,endedAt]` 被推进账本精确平铺；隐藏段由 OFFLINE 结算覆盖；仅报告首尾不算通过 |
+| `ACC-CROSSDAY-01..03` | 跨业务日 + GOLD 边界 | `quotaDay/C` 与窗口 `L` 分别断言；发起日归属、跨午夜完成、GOLD 一次性键（模型层已由 BND-09..13 覆盖设计级资格；运行时仍须以真实经济/配额断言） |
 | `ACC-SDK-01` | SDK 延迟/异步提交 | 只消耗窗口，不重开 |
 | `ACC-AD-PHYS-01..02` | `COMPLETED/REWARDED` 分别故障 | 两次独立提交；重放恰一次 |
 | `ACC-F07-RECOVERY-01..04` | 恢复窗口仲裁 | `adClockNow` 不误杀；EVIDENCE_LOST 有界；回调优先 |
-| `ACC-F07-OWN-01..06` | offline 复用/`a` 不可证明 | 业务轴复用；`start=C`；CLOCK_ERROR 保留 |
+| `ACC-F07-OWN-01..07` | offline 复用/`a` 不可证明/中断续算 | 业务轴复用；`start=C`；CLOCK_ERROR 保留；未完成 restore 被 HIDE 中断后下一次 SHOW 的 LOCK 单调扩展结算视界（不超 deadline、不回退、不重复结算；旧一次性 LOCK 行为必须被拒） |
 | `ACC-F07-ZERO-01..04` | 真实零/覆盖 | 仅 `b<=a` 或 `realCovered`；反例冻结 |
 | `ACC-F07-COVER-01..02` | `explainAhead` 成功但无覆盖 | 不得替代 `realCovered`（业务轴） |
 | `ACC-F07-COLD-01..03` | AHEAD 冻结后冷启动 | 按持久化证据；不追溯；诊断/限制显式 |
