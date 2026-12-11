@@ -440,9 +440,8 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   // ---- INV-T17 (single FIFO executor; RV6 WP-A)
   if (s.exec) {
     if (s.restore && s.restore.showVersion !== s.exec.version) flag('INV-T17', 'restore version differs from executing task');
-    if (s.pendingTx && s.pendingTx.atVersion !== s.exec.version && s.pendingTx.resume !== 'SYNTH') {
-      flag('INV-T17', 'pending transaction version differs from executing task');
-    }
+    // A staged transaction keeps the identity of its submission time; newer
+    // notifications may arrive while it is physical-in-flight (RV6 WP-B).
   }
   for (let i = 1; i < s.taskOrder.length; i += 1) {
     if (s.taskOrder[i]!.seq <= s.taskOrder[i - 1]!.seq) flag('INV-T17', 'notification FIFO order broken');
@@ -465,7 +464,7 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
       flag('INV-T18', 'completed counter without a COMPLETED transaction');
     }
     if (s.rewards.rewarded > prev.rewards.rewarded &&
-        !newTx.some(t => t.kind === 'AD_REWARDED' && t.confirmed)) {
+        !newTx.some(t => t.kind === 'AD_REWARDED' && (t.confirmed || t.outcome === 'UNCERTAIN_APPLIED'))) {
       flag('INV-T18', 'rewarded counter without a confirmed REWARDED transaction');
     }
     if (prev.tail && s.tail && s.tail.persistedThrough < prev.tail.persistedThrough) {

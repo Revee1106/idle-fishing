@@ -1,0 +1,121 @@
+{
+  "env": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "generatedAtUtc": "2026-12-11T16:00:24.637Z"
+  },
+  "results": [
+    {
+      "name": "NEG-T17-EXEC-VERSION",
+      "status": "PASS",
+      "detail": {
+        "detected": [
+          {
+            "inv": "INV-T17",
+            "detail": "restore version differs from executing task"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NEG-T17-QUEUE-ORDER",
+      "status": "PASS",
+      "detail": {
+        "detected": [
+          {
+            "inv": "INV-T17",
+            "detail": "notification FIFO order broken"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NEG-T17-TAIL-RELEASE",
+      "status": "PASS",
+      "detail": {
+        "detected": [
+          {
+            "inv": "INV-T16",
+            "detail": "tail cleared outside a legal RUNNING boundary"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NEG-T18-REWARDED-WITHOUT-COMPLETED",
+      "status": "PASS",
+      "detail": {
+        "detected": [
+          {
+            "inv": "INV-T18",
+            "detail": "REWARDED staged without a confirmed COMPLETED request"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NEG-T18-REWARD-WITHOUT-TX",
+      "status": "PASS",
+      "detail": {
+        "detected": [
+          {
+            "inv": "INV-T18",
+            "detail": "completed counter without a COMPLETED transaction"
+          },
+          {
+            "inv": "INV-T18",
+            "detail": "rewarded counter without a confirmed REWARDED transaction"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NEG-T13-COLLAPSED-COMMITS",
+      "status": "PASS",
+      "detail": {
+        "detected": [
+          {
+            "inv": "INV-T13",
+            "detail": "REWARDED without completedAt"
+          },
+          {
+            "inv": "INV-T13",
+            "detail": "collapsed reward without two separate physical commits"
+          },
+          {
+            "inv": "INV-T13",
+            "detail": "SPEED reward not attributed to the initiation-day quota"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POS-RETRY-CLOCK-01",
+      "status": "PASS",
+      "detail": {
+        "recovered": true,
+        "report": {
+          "id": "1:report:1",
+          "sessionId": "1:offline:1",
+          "startedAt": 1100,
+          "endedAt": 2400,
+          "deadline": 3601100,
+          "settledUntil": 2000,
+          "target": 2000,
+          "fromSession": true,
+          "adRewardGold": 100,
+          "claimExpiresAt": 86402400,
+          "adClaimed": false
+        }
+      }
+    },
+    {
+      "name": "POS-T17-T18-CLEAN",
+      "status": "PASS",
+      "detail": {
+        "clean": true
+      }
+    }
+  ]
+}

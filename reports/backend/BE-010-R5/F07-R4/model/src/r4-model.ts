@@ -657,6 +657,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
         s.exec = undefined;
         return;
       }
+      s.clockFrozen = false; // a corrected, verified entry sample clears the clock gate
       if (!s.offline && r.synth === 'COLD' && entryW > s.cursor) {
         // Accepted cold-start synthesis (owner-accepted cross-restart limitation).
         if (opts.stagedTx) {
@@ -1130,6 +1131,8 @@ function stepImpl(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, opts:
           // RV6 / RV5-P1-01: a surviving confirmed-final tail keeps WORLD_ONLY
           // responsibility; otherwise the frozen same-process synthesis path applies
           // (claim takeover for an un-built HIDE, ordinary recovery otherwise).
+          s.taskSeq += 1;
+          s.exec = { kind: 'SHOW', version: s.version, seq: s.taskSeq };
           s.restore = { step: 'START', synth: 'RECOVER', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: s.version };
         } else if (s.offline) {
           s.phase = 'OFFLINE_SETTLING';
@@ -1171,6 +1174,8 @@ function stepImpl(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, opts:
         pushDiag(s, 'COLD_START');
         if (port === 'formal') {
           // Accepted cold-start synthesis remains the sole frozen synthesize path.
+          s.taskSeq += 1;
+          s.exec = { kind: 'SHOW', version: s.version, seq: s.taskSeq };
           s.restore = { step: 'START', synth: 'COLD', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: s.version };
         } else {
           s.phase = s.offline ? 'OFFLINE_SETTLING' : 'RUNNING';

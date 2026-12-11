@@ -13,6 +13,11 @@
 | `node src/run-all.ts` | 28 定向场景 + 15 负控制 + 34 不变量探针 + 16 正向触发 + 2 合法对照 + 30 边界矩阵 + 去重证明 + 枚举全量 | 0 |
 | `node --test test/model.test.ts` | node:test 断言套件（9 tests / 9 pass） | 0 |
 | `node src/gen-evidence.ts` | 生成 `../evidence/rework-mr2-mr3/*.json` 结构化证据 | 0 |
+| `node src/rv6-verify.ts` | RV6 CP1 场景（10） | 0 |
+| `node src/rv6-cp2-verify.ts` | RV6 CP2 场景（11） | 0 |
+| `node src/rv6-cp3-verify.ts` | RV6 CP3 场景（4） | 0 |
+| `node src/rv6-cp4-verify.ts` | RV6 CP4 探针（8） | 0 |
+| `node src/rv6-enumerate.ts` | RV6 CP4 扩展枚举与深度样本 | 0 |
 
 - 本轮原始日志：`../evidence/rework-mr2-mr3/model-verification.log`、`model-tests.log`、`evidence-generation.log`。
 - 结构化产物：`../evidence/rework-mr2-mr3/` 下 `enumeration.json`、`scenario-traces.json`、`negative-controls.json`、`boundary-matrix.json`、`dedup-proof.json`、`environment.json`、`source-identity.txt`、`run-commands.txt`、`SHA256SUMS.txt`。

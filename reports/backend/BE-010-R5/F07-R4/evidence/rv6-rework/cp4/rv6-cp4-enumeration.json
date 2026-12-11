@@ -1,0 +1,540 @@
+{
+  "env": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "generatedAtUtc": "2026-12-11T16:01:02.503Z"
+  },
+  "parameters": {
+    "maxExternal": 6,
+    "maxSteps": 24,
+    "perSeedBudget": 50000,
+    "model": "AUTO + STAGED seeds"
+  },
+  "totals": {
+    "seeds": 10,
+    "executed": 500000,
+    "invariantFailures": 0,
+    "nodeLimitHit": "all-seeds",
+    "maxExternal": 4,
+    "maxSteps": 4,
+    "deepSamples": 0,
+    "coverage": {
+      "finalFourOutcomes": true,
+      "recoverValidNone": true,
+      "deleteNewgen": true,
+      "crash": true,
+      "deepInterleaving": false
+    },
+    "dfsDeep": {
+      "executed": 120000,
+      "samples": []
+    },
+    "deepInterleaving": {
+      "formal": {
+        "maxExternalDepth": 6,
+        "invariantFailures": 0,
+        "deepSamples": [
+          {
+            "flipSeq": "HSHS",
+            "external": 6,
+            "steps": 6,
+            "nonFlipExternal": 2
+          },
+          {
+            "flipSeq": "HSHS",
+            "external": 6,
+            "steps": 6,
+            "nonFlipExternal": 2
+          },
+          {
+            "flipSeq": "HSHS",
+            "external": 6,
+            "steps": 6,
+            "nonFlipExternal": 2
+          }
+        ]
+      },
+      "custom": {
+        "maxExternalDepth": 6,
+        "invariantFailures": 0,
+        "deepSamples": [
+          {
+            "flipSeq": "HSHS",
+            "external": 6,
+            "steps": 6,
+            "nonFlipExternal": 2
+          },
+          {
+            "flipSeq": "HSHS",
+            "external": 6,
+            "steps": 6,
+            "nonFlipExternal": 2
+          },
+          {
+            "flipSeq": "HSHS",
+            "external": 6,
+            "steps": 6,
+            "nonFlipExternal": 2
+          }
+        ]
+      }
+    }
+  },
+  "seeds": [
+    {
+      "seed": "PF",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 14929,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 17571,
+      "eventCounts": {
+        "TICK": 18665,
+        "CMD": 434,
+        "BEGIN_AD": 288,
+        "HIDE": 11667,
+        "SHOW": 11667,
+        "MIGRATE": 375,
+        "DELETE": 362,
+        "CRASH": 2333,
+        "LAUNCH": 469,
+        "RECEIPT": 1160,
+        "WATCHDOG": 559,
+        "DEQUEUE_HIDE": 967,
+        "DEQUEUE_SHOW": 576,
+        "NEWGEN": 116,
+        "RESTORE_STEP": 302,
+        "RECOVER": 60
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {},
+      "recover": {
+        "VALID": 30,
+        "NONE": 30
+      },
+      "coverage": {
+        "clockRollback": true,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": false,
+        "recoverValidNone": true,
+        "deleteNewgen": true,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "UNPROVEN",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 14927,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 17543,
+      "eventCounts": {
+        "TICK": 18672,
+        "CMD": 435,
+        "BEGIN_AD": 314,
+        "HIDE": 11670,
+        "SHOW": 11669,
+        "MIGRATE": 375,
+        "DELETE": 363,
+        "CRASH": 2334,
+        "LAUNCH": 433,
+        "RECEIPT": 1157,
+        "WATCHDOG": 558,
+        "DEQUEUE_HIDE": 967,
+        "DEQUEUE_SHOW": 577,
+        "NEWGEN": 116,
+        "RESTORE_STEP": 302,
+        "RECOVER": 58
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {},
+      "recover": {
+        "VALID": 29,
+        "NONE": 29
+      },
+      "coverage": {
+        "clockRollback": true,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": false,
+        "recoverValidNone": true,
+        "deleteNewgen": true,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "AHEAD",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 15687,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 17775,
+      "eventCounts": {
+        "TICK": 18752,
+        "CMD": 404,
+        "BEGIN_AD": 267,
+        "HIDE": 11719,
+        "SHOW": 11718,
+        "MIGRATE": 357,
+        "DELETE": 333,
+        "CRASH": 2344,
+        "LAUNCH": 436,
+        "RECEIPT": 1089,
+        "WATCHDOG": 524,
+        "DEQUEUE_HIDE": 964,
+        "DEQUEUE_SHOW": 606,
+        "NEWGEN": 115,
+        "RESTORE_STEP": 320,
+        "RECOVER": 52
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {},
+      "recover": {
+        "VALID": 26,
+        "NONE": 26
+      },
+      "coverage": {
+        "clockRollback": true,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": false,
+        "recoverValidNone": true,
+        "deleteNewgen": true,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "AD-SHOWING",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 14202,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 17446,
+      "eventCounts": {
+        "TICK": 15841,
+        "CMD": 501,
+        "HIDE": 9900,
+        "SHOW": 9900,
+        "RECEIPT": 6284,
+        "WATCHDOG": 2721,
+        "MIGRATE": 474,
+        "DELETE": 442,
+        "CRASH": 1980,
+        "BEGIN_AD": 297,
+        "DEQUEUE_HIDE": 797,
+        "DEQUEUE_SHOW": 425,
+        "RECOVER": 132,
+        "NEWGEN": 92,
+        "RESTORE_STEP": 179,
+        "LAUNCH": 35
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {},
+      "recover": {
+        "VALID": 66,
+        "NONE": 66
+      },
+      "coverage": {
+        "clockRollback": true,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": false,
+        "recoverValidNone": true,
+        "deleteNewgen": true,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "OFFLINE-LOCKED",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 18284,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 20000,
+      "eventCounts": {
+        "TICK": 20000,
+        "HIDE": 12500,
+        "SHOW": 12499,
+        "RESTORE_STEP": 2421,
+        "CRASH": 2500,
+        "DEQUEUE_HIDE": 67,
+        "DEQUEUE_SHOW": 9,
+        "FINAL_IO": 4
+      },
+      "ioOutcomes": {
+        "FINAL:OK": 1,
+        "FINAL:UNCERTAIN_APPLIED": 1,
+        "FINAL:IO_FAIL": 1,
+        "FINAL:UNCERTAIN_NOT_APPLIED": 1
+      },
+      "txOutcomes": {},
+      "recover": {},
+      "coverage": {
+        "clockRollback": false,
+        "finalFourOutcomes": true,
+        "txFourOutcomes": false,
+        "recoverValidNone": false,
+        "deleteNewgen": false,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "OFFLINE-MIDRESTORE",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 17776,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 19973,
+      "eventCounts": {
+        "TICK": 19973,
+        "HIDE": 12482,
+        "SHOW": 12482,
+        "RESTORE_STEP": 2398,
+        "CRASH": 2497,
+        "DEQUEUE_HIDE": 61,
+        "FINAL_IO": 92,
+        "DEQUEUE_SHOW": 9,
+        "RECOVER": 6
+      },
+      "ioOutcomes": {
+        "FINAL:OK": 23,
+        "FINAL:UNCERTAIN_APPLIED": 23,
+        "FINAL:IO_FAIL": 23,
+        "FINAL:UNCERTAIN_NOT_APPLIED": 23
+      },
+      "txOutcomes": {},
+      "recover": {
+        "VALID": 3,
+        "NONE": 3
+      },
+      "coverage": {
+        "clockRollback": false,
+        "finalFourOutcomes": true,
+        "txFourOutcomes": false,
+        "recoverValidNone": true,
+        "deleteNewgen": false,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "FINAL-PENDING",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 18198,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 18280,
+      "eventCounts": {
+        "TICK": 18280,
+        "HIDE": 11423,
+        "SHOW": 11423,
+        "FINAL_IO": 4480,
+        "CRASH": 2285,
+        "RESTORE_STEP": 591,
+        "RECOVER": 1038,
+        "DEQUEUE_HIDE": 304,
+        "DEQUEUE_SHOW": 176
+      },
+      "ioOutcomes": {
+        "FINAL:OK": 1120,
+        "FINAL:UNCERTAIN_APPLIED": 1120,
+        "FINAL:IO_FAIL": 1120,
+        "FINAL:UNCERTAIN_NOT_APPLIED": 1120
+      },
+      "txOutcomes": {},
+      "recover": {
+        "VALID": 519,
+        "NONE": 519
+      },
+      "coverage": {
+        "clockRollback": false,
+        "finalFourOutcomes": true,
+        "txFourOutcomes": false,
+        "recoverValidNone": true,
+        "deleteNewgen": false,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "TAIL-PENDING",
+      "mode": "AUTO",
+      "executed": 50000,
+      "dedup": 18025,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 19992,
+      "eventCounts": {
+        "TICK": 20000,
+        "HIDE": 12499,
+        "SHOW": 12499,
+        "RESTORE_STEP": 2498,
+        "CRASH": 2500,
+        "CMD": 1,
+        "BEGIN_AD": 1,
+        "MIGRATE": 1,
+        "DELETE": 1
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {},
+      "recover": {},
+      "coverage": {
+        "clockRollback": false,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": false,
+        "recoverValidNone": false,
+        "deleteNewgen": false,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "AD-COMPLETED-PENDING-REWARD",
+      "mode": "STAGED",
+      "executed": 50000,
+      "dedup": 19652,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 21023,
+      "eventCounts": {
+        "TICK": 15505,
+        "HIDE": 9692,
+        "SHOW": 9692,
+        "TX_IO": 4861,
+        "CRASH": 1938,
+        "RECEIPT": 3872,
+        "WATCHDOG": 1936,
+        "DEQUEUE_HIDE": 1021,
+        "DEQUEUE_SHOW": 377,
+        "CMD": 39,
+        "BEGIN_AD": 37,
+        "MIGRATE": 39,
+        "DELETE": 37,
+        "RECOVER": 732,
+        "RESTORE_STEP": 218,
+        "LAUNCH": 2,
+        "NEWGEN": 2
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {
+        "AD_REWARDED:OK": 1141,
+        "AD_REWARDED:UNCERTAIN_APPLIED": 1140,
+        "AD_REWARDED:IO_FAIL": 1140,
+        "AD_REWARDED:UNCERTAIN_NOT_APPLIED": 1140,
+        "OFFLINE_CREATE:OK": 73,
+        "OFFLINE_CREATE:UNCERTAIN_APPLIED": 73,
+        "OFFLINE_CREATE:IO_FAIL": 73,
+        "OFFLINE_CREATE:UNCERTAIN_NOT_APPLIED": 73,
+        "MIGRATE:OK": 2,
+        "MIGRATE:UNCERTAIN_APPLIED": 2,
+        "MIGRATE:IO_FAIL": 2,
+        "MIGRATE:UNCERTAIN_NOT_APPLIED": 2
+      },
+      "recover": {
+        "VALID": 366,
+        "NONE": 366
+      },
+      "coverage": {
+        "clockRollback": true,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": true,
+        "recoverValidNone": true,
+        "deleteNewgen": true,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    },
+    {
+      "seed": "MIGRATE-IN-FLIGHT",
+      "mode": "STAGED",
+      "executed": 50000,
+      "dedup": 17493,
+      "pruned": 0,
+      "maxExternal": 4,
+      "maxSteps": 4,
+      "invariantFailures": 0,
+      "rejected": 17213,
+      "eventCounts": {
+        "TICK": 17616,
+        "HIDE": 11008,
+        "SHOW": 11007,
+        "TX_IO": 5112,
+        "CRASH": 2202,
+        "DEQUEUE_HIDE": 928,
+        "DEQUEUE_SHOW": 662,
+        "CMD": 68,
+        "BEGIN_AD": 54,
+        "MIGRATE": 67,
+        "DELETE": 63,
+        "RECOVER": 848,
+        "RESTORE_STEP": 253,
+        "LAUNCH": 25,
+        "RECEIPT": 55,
+        "WATCHDOG": 27,
+        "NEWGEN": 5
+      },
+      "ioOutcomes": {},
+      "txOutcomes": {
+        "MIGRATE:OK": 1206,
+        "MIGRATE:UNCERTAIN_APPLIED": 1206,
+        "MIGRATE:IO_FAIL": 1206,
+        "MIGRATE:UNCERTAIN_NOT_APPLIED": 1206,
+        "OFFLINE_CREATE:OK": 72,
+        "OFFLINE_CREATE:UNCERTAIN_APPLIED": 72,
+        "OFFLINE_CREATE:IO_FAIL": 72,
+        "OFFLINE_CREATE:UNCERTAIN_NOT_APPLIED": 72
+      },
+      "recover": {
+        "VALID": 424,
+        "NONE": 424
+      },
+      "coverage": {
+        "clockRollback": true,
+        "finalFourOutcomes": false,
+        "txFourOutcomes": true,
+        "recoverValidNone": true,
+        "deleteNewgen": true,
+        "crash": true,
+        "deepInterleaving": false
+      },
+      "deepSamples": []
+    }
+  ]
+}

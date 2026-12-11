@@ -1,0 +1,26 @@
+# RV6 CP4 command log
+# date: 2026-12-11T16:01:02Z (UTC)
+# node: v24.20.0
+# npm: 11.4.2
+# git: git version 2.50.1.windows.1
+
+$ node --test reports/backend/BE-010-R5/F07-R4/model/test/model.test.ts
+exit: 0 (9 tests / 9 pass)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/run-all.ts
+exit: 0
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-verify.ts
+exit: 0 (CP1 10/10)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-cp2-verify.ts
+exit: 0 (CP2 11/11)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-cp3-verify.ts
+exit: 0 (CP3 4/4)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-cp4-verify.ts
+exit: 0 (CP4 probes 8/8)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-enumerate.ts
+exit: 0 (500000 extended executions, 0 invariant failures)

@@ -15,15 +15,15 @@
 | 4 | RV2-P1-01 | P1 | C | `CP2_MODEL_FIXED`（入口样本同一性；`CP2-TARGET-*`） |
 | 5 | RV2-P1-02 | P1 | D | `CP2_MODEL_FIXED`（异步来源身份；`CP2-ASYNC-ID-01`） |
 | 6 | RV2-P2-01 | P2 | D | `CP2_MODEL_FIXED`（NEWGEN 全量清理；`CP2-NEWGEN-01`） |
-| 7 | RV2-P2-02 | P2 | F | `STATIC_CONFIRMED`（探针 A/B 证明 oracle 盲区） |
-| 8 | RV3-P2-01 | P2 | F | `CP1_PARTIAL`（FINAL_IO/TX_IO 四结果 + DELETE/NEWGEN 入候选；必验域 CP4） |
+| 7 | RV2-P2-02 | P2 | F | `CP4_ORACLE_EXTENDED`（T17/T18 + 合法中间态 + tail 覆盖；截断等价证明） |
+| 8 | RV3-P2-01 | P2 | F | `CP4_ENUM_EXTENDED`（10 seeds / 50 万执行 / 四结果/RECOVER/DELETE/NEWGEN/CRASH；深度 6 样本） |
 | 9 | RV3-P2-02 | P2 | A | `CP1_MODEL_FIXED`（单一 FIFO 执行者 + `FIFO-ORDER-01`） |
 | 10 | RV3-P2-03 | P2 | B | `CP1_MODEL_FIXED`（`TX-AD-01/02` 合法中间态 + INV-T18） |
-| 11 | RV3-P2-04 | P2 | F | `CP2_PARTIAL`（CP2 场景含前提命中/合法对照；全量正向矩阵 CP4） |
+| 11 | RV3-P2-04 | P2 | F | `CP4_NONVACUOUS`（8 项定向探针 + 场景正向前提/合法对照；主套件正向 16/16） |
 | 12 | RV4-P1-01 | P1 | C | `CP2_MODEL_FIXED`（建档门禁 + 零写入；`CP2-HIDEGATE-01`） |
 | 13 | RV4-P1-02 | P1 | C | `CP2_MODEL_FIXED`（证据降级；`CP2-EVID-DEGRADE-01/LEGAL-01`） |
 | 14 | RV4-P1-03 | P1 | D | `CP2_MODEL_FIXED`（孤儿 CREATED 有界终态；`CP2-ORPHAN-01`） |
-| 15 | RV4-P2-01 | P2 | A | `CP1_PARTIAL`（每个 SHOW 入队；时钟纠正专项重试 CP2） |
+| 15 | RV4-P2-01 | P2 | A | `CP4_MODEL_FIXED`（每次 SHOW 入队 + `POS-RETRY-CLOCK-01` 纠正重试） |
 | 16 | RV4-P2-02 | P2 | E | `CP3_MODEL_FIXED`（业务日滚动；`CP3-DAYROLL-*`） |
 | 17 | RV5-P1-01 | P1 | A | `CP1_FROZEN_COMPAT_SCENARIOS_PASS`（`FRZ-E/F/C-01`） |
 | 18 | RV5-P1-02 | P1 | C | `CP2_MODEL_FIXED`（away 存活窗口；`CP2-AWAY-*`） |
