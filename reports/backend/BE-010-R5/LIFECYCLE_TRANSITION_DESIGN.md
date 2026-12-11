@@ -16,8 +16,10 @@
 | 4 | `confirmedState` | `{cursorMs, offline?, ads.request?, stateRevision}` | 三槽已确认权威状态 |
 | 5 | `offlineSessionState` | NONE / OPEN_UNTARGETED / TARGET_LOCKED / FINAL_COMMITTED | 物理 `offline` 阶段 |
 | 6 | `persistenceState` | READY / FROZEN(reason) / DELETED；`clockFrozen` | 写盘与时钟门禁 |
-| 7 | `backgroundResponsibility` | NONE / OWNED(session) / PENDING_HIDE_COMMIT(claim) / COVERED_BY_REPORT / FROZEN_RECOVERY_REQUIRED | INV-T06/T12 载体 |
+| 7 | `backgroundResponsibility` | NONE / OWNED(session) / PENDING_HIDE_COMMIT(claim) / COVERED_BY_REPORT / **RECOVERY_TAIL** / FROZEN_RECOVERY_REQUIRED | INV-T06/T12/T16 载体；`RECOVERY_TAIL` 只推进世界，不建 offline/不发收益 |
 | 8 | `timeBaseState` | PF / BA / UN + ledgers | 与 TIME_COORDINATE_PROOF 联动 |
+| 9 | `commitOutcome` | OK / IO_FAIL / UNCERTAIN_APPLIED / UNCERTAIN_NOT_APPLIED | 物理提交与结果分离（MR3）；HIDE 可插入任一提交窗口 |
+| 10 | `identity` | `nextSeq`（广告）/ `nextObjectSeq`（会话/报告）/ `epoch` | session/report 唯一与世代隔离（MR2-P1-02/03） |
 
 ## 2. 合法中间态 vs 非法孤立终态
 
@@ -36,8 +38,11 @@
 - `a` 可证明且 `a>C` 先 `runAdvance(a)`（当次采样过在线门禁）；`a` 不可证明 `start=C` 不推进；`C>a` 必须 `explainAhead` 来源；
 - 零时间仅同轴 `b<=a` 或 `realCovered(a,b)`。
 **L3（restore 子步骤严格顺序与可见性边界）**：
-- `commit(final)` 之前检测 `!visible`：中止后续（不删 `offline`、不发报告、不结论广告、不迁移），`BACKGROUND`；
-- `commit(final)` 之后检测 `!visible`：保留已落盘报告；**暂停** `conclude`/`migrate`；`BACKGROUND`；新区间由 `hideTask` 建档；
+- `commit(final)` 之前检测 `!visible`：中止后续（不删 `offline`、不发报告、不结论广告、不迁移），`BACKGROUND`；会话保留（冻结 R4 行为）；
+- `commit(final)` 返回 `OK` 后检测 `!visible`（HIDE 在写盘窗口到达）：保留已落盘报告；**暂停** `conclude`/`migrate`；`BACKGROUND`；建立 `recoveryTail(POST_FINAL_COMMITTED)`，**不得**由 `hideTask` 新开 offline；
+- `commit(final)` 返回 `UNCERTAIN_APPLIED`：`FROZEN`；同进程 `RECOVER` 采纳后建立 `recoveryTail(UNCERTAIN_ADOPTED)`，不建 offline/额度/收益/第二报告；
+- `commit(final)` 返回 `IO_FAIL/UNCERTAIN_NOT_APPLIED`：会话保留、`FROZEN`，恢复后重试/结算；
+- 同进程 `RECOVER` **永不**合成 offline（`synth='RECOVER'`）；只有冷启动 `CRASH` 保留已接受的冻结合成（`synth='COLD'`）；
 - `RESUME` 先于 `CONCLUDE`（REV-08）；
 - 迁移在 `CONCLUDE` 之后、且仅在显式请求时。
 
@@ -54,13 +59,13 @@
 | 5 | OFFLINE 推进中 | 翻转/claim | `advanceOffline` 检测 `!visible` 停止；offline 保留 | 是 | 由原会话 | 真实零/覆盖 | 从 settledUntil 续算 | 不重开额度 |
 | 6 | WORLD_ONLY 推进中 | 同上 | 同上（保留 offline） | 是 | 由原会话 | 真实零/覆盖 | 继续 WORLD_ONLY | 不重算 OFFLINE |
 | 7 | FINAL 提交前 | 翻转/claim | restore 入口检测 `!visible` 返回 BACKGROUND；final 未创建 | 是 | 由原会话 | 真实零/覆盖 | 续算后发唯一报告 | 不丢时间差 |
-| 8 | FINAL 提交中（IO 窗口） | 翻转/claim；**不**同步重建 away（R3 缺陷删除） | commit 返回后 `!visible` → 停 PENDING；hideTask 见 `offline===undefined` | 否 | 是（新会话） | 仅零/覆盖 | 从 max(R_end,a) 建会话 | 报告 #1 不回滚 |
-| 9 | FINAL 已提交、conclude 前 | 同上 | 同上 | 否 | 是 | 仅零/覆盖 | 同上 | 同上 |
-| 10 | 广告 COMPLETED 提交中 | 同上 | 先让 `advanceConfirmedTo/COMPLETED/REWARDED` 串行完成；再建档 | 否 | 是 | 仅零/覆盖 | 同一任务连续完成 | 不重复发奖 |
-| 11 | 广告 REWARDED 提交中 | 同上 | REWARDED 完成后建档 | 否 | 是 | 仅零/覆盖 | 下次 SHOW 补算 | 终态单调 |
+| 8 | FINAL 提交中（IO 窗口） | 翻转/claim；**不**同步重建 away | 提交返回 `OK`/`UNCERTAIN_APPLIED` 且 `!visible` → 报告保留、建立 `recoveryTail`；`hideTask` **不得**新建 offline | 否 | **否（tail）** | 仅零/覆盖 | 下次 SHOW 先 WORLD_ONLY 尾，再 RUNNING | 报告 #1 不回滚；不新开额度/收益 |
+| 9 | FINAL 已提交、conclude 前 | 同上 | 同上（tail 承担隐藏时间） | 否 | 否（tail） | 仅零/覆盖 | 同上 | 同上 |
+| 10 | 广告 COMPLETED 提交中 | 同上 | 先让 `advanceConfirmedTo/COMPLETED/REWARDED` 串行完成；再判定 tail/建档 | 否 | 视 tail | 仅零/覆盖 | 同一任务连续完成 | 不重复发奖 |
+| 11 | 广告 REWARDED 提交中 | 同上 | REWARDED 完成后判定 tail/建档 | 否 | 视 tail | 仅零/覆盖 | 下次 SHOW 补算 | 终态单调 |
 | 12 | 配置迁移中 | 同上（绝不因 MIGRATING 短路） | 迁移完成后停在 PENDING；hideTask 允许在 PENDING 建档 | 否 | 是 | 仅零/覆盖 | 新配置结算 | 修复 DP-B2/AUDIT-01 |
-| 13 | 存档冻结 FROZEN | 翻转/采样/claim/入队（不写盘） | `FROZEN_RECOVERY_REQUIRED` | 冻结不改槽 | 责任登记 | 物理禁止 | recoverSave 后合成/结算 | 不绕门禁 |
-| 14 | recoverSave 进行中 | 同上 | 按所属子阶段（#5–#12） | 按子阶段 | 按子阶段 | 按子阶段 | 正常恢复 | 不丢 recover 期间区间 |
+| 13 | 存档冻结 FROZEN | 翻转/采样/claim/入队（不写盘） | `FROZEN_RECOVERY_REQUIRED` | 冻结不改槽 | 责任登记 | 物理禁止 | 同进程 RECOVER：tail（不合成）；冷启动：冻结合成（已接受限制） | 不绕门禁 |
+| 14 | recoverSave 进行中 | 同上 | 按所属子阶段（#5–#12） | 按子阶段 | 按子阶段（final 采纳且隐藏 → tail） | 按子阶段 | 正常恢复；tail 在下次 SHOW 完成 WORLD_ONLY 尾 | 不丢 recover 期间区间 |
 
 ## 5. HIDE/SHOW 交错补充规则
 
@@ -120,6 +125,9 @@
 | 删除/新世代 | DELETED/NONE | 清内存态 | 身份隔离 |
 | 进程重启 | 持久化推导 | 物理槽 | 正式端口 `synthesize`；自定义端口既有门禁 |
 | `recoverSave` | OWNED/FROZEN | 三槽扫描 | 同身份不重置基座（R5-AUDIT-03） |
+| `recoverSave` | OWNED / RECOVERY_TAIL / FROZEN | 三槽扫描 | 同身份不重置基座（R5-AUDIT-03）；同进程采纳 final 且隐藏 → tail（不合成） |
+| 正常 COMMITTED 后 SHOW（无 offline） | RECOVERY_TAIL | `WORLD_ONLY` 尾提交 | 下一次 SHOW 先推进并持久化；不建 offline/不发收益（MR3-P2-01） |
+| 同进程 UNCERTAIN 采纳（隐藏） | RECOVERY_TAIL | 无新 offline/额度 | 采纳后不合成；tail 在下次 SHOW 完成 WORLD_ONLY 尾（MR3-P1-01） |
 | `AHEAD_UNEXPLAINED` | 冻结+诊断保留 | 不建档/不改 C | 进程内 `PENDING_RECOVERY_REQUIRED`；重启限制显式 |
 | 前台 `EVIDENCE_LOST`（PROVEN 无证据） | `AD_ABANDONED` 有界终态 | 一次终态提交 | REV-04；不无限 `SHOWING` |
 | 看门狗 | 仅平台未决兜底 | 冻结不写 | 基座失效撤销，不用 `C` 兜底 |

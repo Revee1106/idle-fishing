@@ -45,6 +45,11 @@
 24. **配对**：claim 与首条后续 SHOW 配对；`SHOW1→HIDE2` 按完成度归属（CE-10/LC-10B）。
 25. **迁移拆分支**：活动广告 + 可见迁移 → `MIGRATION_FAILED`；后台/未消费 → DEFER（CE-11）。
 26. **事务**：`COMPLETED`/`REWARDED` 两次独立提交；故障重放奖励恰 1 次。
+27. **target 冻结**：首次 SHOW 后 target 不可变；HIDE 中断后 SHOW 续算不越过 target；target 之后仅 WORLD_ONLY；一份报告（LIFE-T01/T03 原样；旧单调扩展必须被拒）。
+28. **RECOVERY_TAIL**：同进程 UNCERTAIN 采纳且仍 BACKGROUND → 不建 offline、不分配额度、不发钓鱼/金币/XP、不出第二报告；下一次 SHOW 先 WORLD_ONLY 尾并持久化；HIDE 插入写盘窗口不重复推进/不丢责任；正常 COMMITTED 尾同样持久化。
+29. **身份**：两次相邻离线会话（中间无广告）session/report id 唯一；session↔report 一一对应；GOLD 各报告独立领取一次。
+30. **新世代**：仅确认 DELETED 后 `startNewGame`；新档清空 reports/usedByDay/nextObjectSeq/ads.nextSeq；旧 reportId/回调/watchdog 无效；同档时钟世代变化不清配额/报告。
+31. **提交结果**：final 的 OK/IO_FAIL/UNCERTAIN_APPLIED/UNCERTAIN_NOT_APPLIED 四态与 HIDE/SHOW 交错；未确认写盘不得先开放 RUNNING/新额度。
 
 ## 3. 关键边界组合（保留原表并扩充）
 
@@ -100,6 +105,11 @@
 | `ACC-F07-GATE-01..02` | 两类门禁分别注入 | 在线阻断 / 广告降级 |
 | `ACC-F07-WATCHDOG-01` | 基座失效 + 看门狗 | 撤销；终态由仲裁/回调产生；不重复 |
 | `ACC-F07-UNPROVEN-01` | 全目录 UNPROVEN | 冻结契约保持 |
+| `ACC-TARGET-LOCK-01..03` | 首次 SHOW 锁 target；结算中 HIDE；第二次 SHOW `+15000` | target 不可变；OFFLINE 只到 target；一份报告、`pausedMs=6000`、`endedAt=+15000`（LIFE-T01/T03）；旧单调扩展被拒 |
+| `ACC-RECOVERY-TAIL-01..04` | UNCERTAIN final 采纳（BACKGROUND）/ 正常 COMMITTED 后 SHOW / HIDE 插入写盘窗口 / 重复 SHOW | 无新 offline/额度/收益/第二报告；WORLD_ONLY 尾持久化；仅合法 RUNNING 后新 HIDE 建会话；重复 SHOW 不重复推进 |
+| `ACC-IDENTITY-01..03` | 相邻会话无广告 / 同会话中断恢复 / GOLD 重复领取 | id 唯一、session↔report 1:1、每报告 GOLD 恰一次 |
+| `ACC-NEWGEN-01..03` | 删除→新开局 / 同档时钟世代变化 / 旧回调 | 新档隔离清空；同档不清配额；旧 reportId/回调无效 |
+| `ACC-COMMIT-01..02` | final OK/IO_FAIL/UNCERTAIN 落盘与未落盘 × HIDE/SHOW | 未确认不开放 RUNNING/新额度；已确认不回滚；确定性重放 |
 
 ## 7. 模型 → 未来运行时映射
 

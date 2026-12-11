@@ -30,6 +30,10 @@
 | `request.createdAt<=cursorMs`；`completedAt∈[createdAt,expiresAt]` | `:159-161` | 入口样本；严格窗口 |
 | `ads.completedAt` 不可变；终态字段规则 | `:693-699` | 登记固定、单向终态 |
 | 恢复零回拨 `wall>=highWater` | `save-repository.ts:516`、`application.ts:1428`、`recovery-clock.test.ts` CLOCK-R01 | 两档门禁（REV-06） |
+| `offline.target` 一经写入不可变；OFFLINE 不越 target | `save-validation.ts:518-526`、`engine/advance.ts:25-30` | 一次性锁定；第二段 WORLD_ONLY（MR2-P1-01） |
+| `session.id=epoch:offline:nextObjectSeq`；报告 id 由会话派生 | `application.ts:1349/1492-1508`、`save-validation.ts:136-149` | 独立身份序列；一份会话一份报告（MR2-P1-03） |
+| 新档仅由已确认 `DELETED` 初始化；清空 reports/usedByDay/序列 | `application.ts:645-671`、`engine/state.ts:43-90` | NEWGEN 隔离（MR2-P1-02） |
+| 同进程恢复不得合成新 offline；已接受冷启动合成为例外 | `application.ts:1439-1454`（根因） | `RECOVERY_TAIL` + `synth='COLD'`（MR3-P1-01/P2-01） |
 | 迁移前 `!offline && !activeAdPending` | `save-migration.ts:111` | 门控拆分支（REV-11） |
 
 ## 3. 广告时间消费者（21 处，REV-12 补全）
@@ -75,3 +79,5 @@
 | T12 | §7、§5.1 | CE-01/10 | ACC-INTERVAL/SAMPLE |
 | T13 | §8 | LC-04 | ACC-AD-PHYS/UNCERTAIN |
 | T14 | §9 | CE-11 | ACC-MIGRATE |
+| T15 | 身份/世代（MR2-P1-02/03） | CE-10B、MR-ID、GEN/DEL | ACC-IDENTITY/NEWGEN |
+| T16 | RECOVERY_TAIL（MR3） | MR3-P1-01/P2-01、FC-T05 对照 | ACC-RECOVERY-TAIL/COMMIT |

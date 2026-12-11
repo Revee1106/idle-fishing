@@ -28,9 +28,11 @@
 2. `Notification = {version(仅翻转递增), kind, mono, wall, logical?}`；通知队列保序。
 3. `restore.step ∈ {START, SYNTH, LOCK, ADV_OFFLINE, ADV_WORLD, FINAL, RESUME, CONCLUDE, MIGRATE}`：restore 不是原子操作，每个子步骤可被新通知插入。
 4. `cursor/highWater`：已确认物理状态。
-5. `offline {id, startedAt, allowance, deadline, settledUntil, target?}`。
-6. `persistence ∈ {READY, FROZEN(reason)}`；`clockFrozen`。
-7. `claims[]`：HIDE 责任记录 `{version, a?, wall, mono, consumed, outcome}`；`hideQueue` / `showTasks`：FIFO 任务；`lastCompletedShowVersion`。
+5. `offline {id, startedAt, allowance, deadline, settledUntil, target?, acc:{fishingMs,pausedMs,lostMs}}`。**target 一次性锁定、不可变**（冻结 `save-validation.ts:518-526`）；`settledUntil <= min(target,deadline)`；`acc.fishingMs+acc.pausedMs = settledUntil-startedAt`；`acc.lostMs = max(0, cursor-deadline)`（存在 offline 时）。
+6. `persistence ∈ {READY, FROZEN(reason)}`；`clockFrozen`；`commit {kind, outcome ∈ OK|IO_FAIL|UNCERTAIN_APPLIED|UNCERTAIN_NOT_APPLIED}`（物理提交与结果分离，见 §4.12）。
+7. `claims[]`：HIDE 责任记录 `{version, a?, wall, mono, consumed, outcome ∈ OWNED|ZERO|COVERED|TAIL}`；`hideQueue` / `showTasks`：FIFO 任务；`lastCompletedShowVersion`。
+7a. **`recoveryTail`（同进程内存态，不持久化）**：`{reason ∈ POST_FINAL_COMMITTED|UNCERTAIN_ADOPTED, reportId?, originCursor, claimVersion?, persistedThrough}`。表示“final 已物理确认但尚未建立合法 RUNNING 边界”的剩余责任；只允许 `WORLD_ONLY` 推进，不建 offline、不发额度、不发钓鱼收益、不出第二份报告（MR3-P1-01/P2-01）。
+7b. **身份序列**：`nextSeq`（广告）与 `nextObjectSeq`（离线会话/报告）完全独立；`session.id=epoch:offline:n`，`n=nextObjectSeq` 原子递增；`report.id=epoch:report:n` 由会话 id 派生（MR2-P1-03）。
 8. `time: {mode ∈ PF|BA|UN, active?, suspended?, away?, anchors[], gen, fallback?}` 与 `basisLedger`。
 9. `reports[]`：`{id, startedAt, endedAt, deadline, adRewardGold(锁值), claimExpiresAt, adClaimed}`；`claimExpiresAt - endedAt = ads.goldClaimWindowMs`。
 10. **最小资格状态（MR-P2-03）**：`quota {day(业务日高水位，只前进), usedByDay{day → {SPEED:n}}}`；`quotaDay = businessDay(C) = floor((C + quotaTimezoneOffsetMinutes*60000)/86400000)`（E10 固定 UTC+8）。SPEED 按**发起日**计数并受 `speedDailyLimit`；GOLD 以 `reportId` 一次性键（`adClaimed`）且**不占**日配额；GOLD 资格以发起时业务 `C` 为准（D-11：`claimExpiresAt > C`）。
@@ -50,8 +52,8 @@
 | 通知（同步） | `HIDE(m,w)` / `SHOW(m,w)` | 翻转 `visible`/`version`；HIDE 建 `claim` 与（PF 时）`away`；SHOW 记录 `b` 并压入 `showTasks` |
 | 外部命令 | `TICK` / `CMD` / `BEGIN_AD(target)` | 仅 `RUNNING + READY + 队列空` 时执行；活动广告期间 `CMD` 返回 `AD_IN_PROGRESS`（D-05） |
 | 广告平台 | `LAUNCH` / `RECEIPT(result,m?,w?)` / `WATCHDOG(due)` | `RECEIPT` 登记时**同步固定** `mapping`（INV-T08） |
-| 队列微步骤 | `DEQUEUE_HIDE` / `DEQUEUE_SHOW` / `RESTORE_STEP` | restore 子步骤显式可达 |
-| 恢复 | `RECOVER(recovered)` / `CRASH` | 同进程恢复 / 冷启动；冷启动不继承任何内存证据 |
+| 队列微步骤 | `DEQUEUE_HIDE` / `DEQUEUE_SHOW` / `RESTORE_STEP` / `COMMIT_RESULT` | restore 子步骤与物理提交结果显式可达（最终报告、离线建档/锁定、世界推进的关键写盘窗口） |
+| 恢复 | `RECOVER(recovered)` / `CRASH` | `RECOVER` 为同进程恢复：**永不合成 offline**（无 offline 时只建立 `recoveryTail`）；`CRASH` 为冷启动：保留已接受的冻结合成路径，不继承任何内存证据 |
 | 治理 | `MIGRATE` / `DELETE` / `NEWGEN` | 迁移为显式请求；删除/新世代隔离 |
 
 FIFO：命令在队列非空时拒绝 `BUSY`（等价于真实 FIFO 中排在任务之后）；通知可在 restore 子步骤之间到达（模型以事件序表达，审核反例 `commit(final)` 期间 HIDE 对应 `FINAL` 后 `!visible` 分支）。
@@ -97,20 +99,47 @@ ensureOwnership(claim, bShow, showDone=false):
 
 ### 4.4 `showTask`（`DEQUEUE_SHOW`）——接管与恢复
 
-1. 对每个 `claim.version < vShow` 且未消费的 claim，以**同一** `ensureOwnership` 接管（`showDone` 语义被**删除**——REV-01 修复）；`AHEAD` → 冻结；`CLOCK_ERROR` → 保留给下一次 SHOW（重试重新采样——REV-07）。
+1. 对每个 `claim.version < vShow` 且未消费的 claim，以**同一** `ensureOwnership` 接管（`showDone` 语义被**删除**——REV-01 修复）；`AHEAD` → 冻结；`CLOCK_ERROR` → 保留给下一次 SHOW（重试重新采样——REV-07）。若 `recoveryTail` 存在，claim 以 `TAIL` 消费（不建 offline）。
 2. 正式端口进入 `restore` 子步骤机；自定义端口仅执行 `resume`（`C==w` 精确证明在此前 `BEGIN_AD` 内完成，见 §4.6）。
 3. `restore` 子步骤（正式端口）：
-   - `START`：**零回拨门禁** `w >= highWater`（否则 `CLOCK_ERROR`、`phase=ERROR`、`clockFrozen=true`、offline 保留）；冷启动合成 `openOffline(C)`。
-   - `LOCK`：**结算视界单调锁定（MR-P1-01）** `target = max(target_prev, min(w, deadline))`：首次为 `min(w, deadline)`；同一未完成 restore 被 `HIDE` 中断后会话保留，下一次 `SHOW` 恢复时必须把视界**向前扩展**到本次采样（不超 `deadline`、不回退）。旧行为（锁定一次后不再更新）仅保留为负控制 MUT-10。
-   - `ADV_OFFLINE`：结算 `[C, target)`；**管线中途到达的 `SHOW` 采样参与视界（MR-P1-01）**：对 `startedAt < wall ≤ 本次采样 w` 的后台期 `SHOW` 通知，`target = max(target, min(wall, deadline))` 后再推进——保证第二段后台区间由 `OFFLINE_REPORT` 覆盖（所有权矩阵 §5.4“OFFLINE 至 deadline，其后 WORLD_ONLY 至 b”），合法恢复尾仍为 `WORLD_ONLY`。`!visible` → `BACKGROUND`（保留 offline，责任在会话内，下一次 SHOW 继续）。
-   - `ADV_WORLD`：`worldAtSample = snapWall + (m - snapMono)`；`worldTarget = max(C, worldAtSample)`；`adBasis` 仅当 `worldTarget==worldAtSample ∧ |w-worldAtSample|≤tol`；`!visible` → `BACKGROUND`。
-   - `FINAL`：
-     - **可见**：生成报告 `{startedAt=session.startedAt, endedAt=C, deadline, adRewardGold 锁值, claimExpiresAt=C+goldClaimWindowMs, adClaimed=false}`，删除 `offline`；报告不可变、不可重叠、不可回写。
-     - **隐藏（REW-01 候选修订，待主控/设计负责人复核）**：**不得**终结区间——保留会话与 `offline` 责任 → `BACKGROUND`；其后 `HIDE` 复用同一会话，下一次可见恢复时把两段后台合并为**一份**非重叠报告（与 CE-10 冻结语义一致）。旧行为（隐藏态清会话并出报告）保留为负控制 MUT-09。
-   - **结算覆盖断言（MR-P1-01，独立 oracle INV-T10）**：报告的 `[startedAt, endedAt]` 必须被留存 `advanceLedger` 精确平铺（无空洞、无重叠）；报告中最新 `SHOW` 墙钟采样之前（且 ≤ `deadline`）的后台段必须由 `OFFLINE_REPORT` 覆盖；`WORLD_ONLY` 只允许作为 SHOW 之后的恢复尾。仅断言报告 `startedAt/endedAt` 不构成结算覆盖证明。
+   - `START`：**零回拨门禁** `w >= highWater`（否则 `CLOCK_ERROR`、`phase=ERROR`、`clockFrozen=true`、offline 保留）。
+     - `synth='COLD'`（仅冷启动 `CRASH`）：保留冻结 `synthesize` 路径（无 offline 且 `wall>cursor` 时 `openOffline(C)`；跨重启限制已由负责人接受）。
+     - `synth='RECOVER'`（同进程 `RECOVER`）：**禁止合成 offline**。无 offline 且 `wall>cursor` 时：
+       - 可见：`WORLD_ONLY` 推进到本次采样并提交，建立/更新 `recoveryTail`（`UNCERTAIN_ADOPTED` 场景绑定 `reportId`）；
+       - 隐藏：只建立 `recoveryTail`（不写盘、不推进、不建 offline），`BACKGROUND`。
+     - 正常 SHOW（`synth=false`）：无 offline 且 `wall>cursor` 时同样先 `WORLD_ONLY` 推进并**持久化**恢复尾（MR3-P2-01），不得跳过；不得把恢复尾计为 `OFFLINE` 收益。
+   - `LOCK`：**冻结一次性锁定**——`target===undefined` 时 `target=min(w,deadline)`；已存在 `target` 时**不再修改**（撤回 R4 候选的单调扩展；冻结 `save-validation.ts:518-526`）。旧候选行为仅保留为负控制 MUT-10。
+   - `ADV_OFFLINE`：结算 `[C, target]`（不越过 `target`=冻结 `advance.ts:25-30`）；到达 target 后结算停止；**不得**把后续 SHOW 的 wall 并入 OFFLINE 视界。`!visible` → `BACKGROUND`（保留 offline 与会话责任，下一次 SHOW 继续）。
+   - `ADV_WORLD`：`worldAtSample = snapWall + (m - snapMono)`；`worldTarget = max(C, worldAtSample)`；`adBasis` 仅当 `worldTarget==worldAtSample ∧ |w-worldAtSample|≤tol`；`WORLD_ONLY` 不改变 `acc.fishingMs/pausedMs`；`cursor>deadline` 时 `acc.lostMs=max(0,cursor-deadline)`；`!visible` → `BACKGROUND`。
+   - `FINAL`：生成报告候选并做**两次裁决**：
+     - `COMMIT_RESULT=OK`：报告落盘；可见 → `RESUME`；`!visible`（HIDE 在写盘窗口到达）→ 报告保留、`BACKGROUND`，并建立 `recoveryTail(POST_FINAL_COMMITTED)`（绑定该报告），**不得**新开 offline。
+     - `COMMIT_RESULT=UNCERTAIN_APPLIED`：物理候选已落盘、history 未确认 → `FROZEN`；同进程 `RECOVER(VALID)` 采纳后按 `UNCERTAIN_ADOPTED` 建立 `recoveryTail`；**禁止**合成新 offline/额度/收益/第二报告。
+     - `COMMIT_RESULT=IO_FAIL / UNCERTAIN_NOT_APPLIED`：保持 `offline` 与会话，`FROZEN`；恢复后重试或按冻结语义结算；报告未生成。
+     - 隐藏且报告未提交（`!visible` 在 FINAL 前）：保留会话（REW-01 候选语义，与冻结 R4 的 `!foreground` 分支一致），下一次可见恢复继续结算。
+   - **结算覆盖断言（冻结口径，INV-T10/T16）**：报告 `[startedAt, endedAt]` = `OFFLINE_REPORT[startedAt, settledUntil]` + `WORLD_ONLY[settledUntil, endedAt]`；`settledUntil<=min(target,deadline)`；`WORLD_ONLY` 不产生个人收益；target 不可变；仅断言报告首尾不构成覆盖证明；ledger 截断导致无法核验时 → `EVIDENCE_BLOCKED`（不得静默 PASS）。
    - `RESUME`（**先于 CONCLUDE**——REV-08 修复）：`resumeAdTime(vShow, m, w, adBasis)`。
    - `CONCLUDE`：广告仲裁（§4.8）。
-   - `MIGRATE`：仅当 `migrateRequested`；门控见 §4.11（不因 REW-01 修订改变冻结迁移门控）；`phase = visible ? RUNNING : BACKGROUND`。
+   - `MIGRATE`：仅当 `migrateRequested`；门控见 §4.11；`phase = visible ? RUNNING : BACKGROUND`。
+
+### 4.4.1 `recoveryTail`（MR3-P1-01 / MR3-P2-01）
+
+```
+tail = { reason, reportId?, originCursor, claimVersion?, persistedThrough }
+```
+
+| 事件 \ 状态 | 建立 | 推进/持久化 | 终止 |
+|---|---|---|---|
+| final `OK` + `!visible`（写盘窗口 HIDE） | `POST_FINAL_COMMITTED`，绑定 reportId/endedAt/cursor | 下一次 SHOW 先 `WORLD_ONLY` 至采样并提交 | 可见 SHOW 完成 `RUNNING` 边界后清除 |
+| `RECOVER(VALID)` 采纳 final 候选 + `!visible` | `UNCERTAIN_ADOPTED`，绑定 reportId/originCursor | 同上；恢复时**不**建 offline、不结算 OFFLINE | 同上 |
+| `RECOVER(VALID)` + 可见 | 同进程恢复仍**不**合成 offline；`WORLD_ONLY` 到采样后 `RUNNING` | 提交后再 `conclude/upgrade/resume` | `RUNNING` 建立后清除 |
+| SHOW（tail 存在） | 不变 | `WORLD_ONLY` 到 `max(C, worldTarget)`；提交成功且仍 `!visible` → 保留 tail；提交失败 → `FROZEN` | 可见且 `RUNNING` 建立 |
+| HIDE（tail 存在，未 RUNNING） | 不新建 offline；claim 以 `TAIL` 消费 | 不写盘 | tail 保留 |
+| 合法 `RUNNING` 后新的 HIDE | tail 已清除 | — | 按 §4.3/§4.4 正常 `openOffline(C)` 建立新会话 |
+| CRASH | 内存 tail 丢失 | 冷启动按已接受的冻结合成规则（`synth='COLD'`） | 明确不作为严格跨重启保证 |
+
+- 幂等：`WORLD_ONLY` 目标取 `max(cursor, sample)`；重复 SHOW 不重复推进；不产生报告/奖励/额度。
+- 终止条件：只有“可见 + 世界尾已持久化 + `RUNNING` 已建立”才清除 tail；其后新 HIDE 才可建立下一份合法 offline。
+- 旧行为负控制：`MUT-11 recoverSynthesizesOffline`、`MUT-12 skipWorldTail`。
 
 ### 4.5 `resumeAdTime`（基座恢复）
 
@@ -155,7 +184,10 @@ ensureOwnership(claim, bShow, showDone=false):
 
 ### 4.10 持久化失败出口
 
-`SAVE_IO/SAVE_UNCERTAIN/CONFLICT` → `freeze`；`recoverSave`：仅从 `FROZEN` 接纳；物理裁决（`recovered: VALID|NONE`）；`AHEAD_UNEXPLAINED` 存在 → `PENDING_RECOVERY_REQUIRED`（保持冻结与诊断）；`RECOVERED_VALID` → 同身份 `adoptLoaded`（**不重置**基座；`m<active.m` 降级 UN）→ 正式端口 restore（`synth=true`）。
+`SAVE_IO/SAVE_UNCERTAIN/CONFLICT` → `freeze`；`recoverSave`：仅从 `FROZEN` 接纳；物理裁决（`recovered: VALID|NONE`）；`AHEAD_UNEXPLAINED` 存在 → `PENDING_RECOVERY_REQUIRED`（保持冻结与诊断）；`RECOVERED_VALID` → 同身份 `adoptLoaded`（**不重置**基座；`m<active.m` 降级 UN）。
+- **同进程 `RECOVER`**：正式端口 restore 使用 `synth='RECOVER'`——**永不合成 offline**；采纳的是 final 候选且仍 `!visible` → 建立 `recoveryTail(UNCERTAIN_ADOPTED)`，不建 offline、不发额度/收益、不出第二份报告；可见 → `WORLD_ONLY` 到采样并持久化后进入 `RUNNING`。
+- **冷启动 `CRASH`**：正式端口 restore 使用 `synth='COLD'`，保留冻结 `synthesize` 路径（负责人已接受的跨重启限制；不新增持久化字段、不宣称严格保证）。
+- 恢复后的 `tail`/责任绑定与 §4.4.1 一致；`SAVE_UNCERTAIN` 不双开会话、不重复报告。
 
 ### 4.11 迁移门控（REV-11 拆分）
 
@@ -166,7 +198,27 @@ migrateGate:
   activeAdPending                         → FAILED（BE10-OBS-A 守卫原样保留）
   否则                                     → OK（提交新配置）
 ```
-`MIGRATE` 仅在显式配置变更请求时执行；restore 尾部仅在请求存在时尝试。`DELETE/NEWGEN`：清空广告/时间内存态并隔离 epoch；新世代首提交耗时由创建锚点直线保留（不重绑）。
+`MIGRATE` 仅在显式配置变更请求时执行；restore 尾部仅在请求存在时尝试。
+
+**`DELETE/NEWGEN`（MR2-P1-02 修订）**：
+- `DELETE` 仅在 `RUNNING + READY` 受理；进入已确认 `DELETED` 状态前保留原存档语义；删档授权门禁不改。
+- `NEWGEN` **必须**以已确认 `DELETED` 为前置（`FROZEN`/未删档不得绕过）；新 epoch 初始化：清空 `reports`、`quota(usedByDay/day)`、`rewards`、`nextSeq`、`nextObjectSeq`、`lastTerminalSeq`、广告/时间内存态、`claims`、`recoveryTail`；旧 `reportId`、旧回调、旧 watchdog、旧离线会话一律无效。
+- **同档时钟世代变化**（mono 重置/崩溃恢复）只重置广告时间基座，不清配额/报告；同档 `quota.day` 只前进、跨午夜奖励归发起日。
+- 新档同日按新档配额规则重新开始；跨删档反刷限制如需新增，属产品规则变更，本轮不做。
+
+### 4.12 物理提交结果（MR3）
+
+关键写盘（离线建档、target 锁定、OFFLINE 推进、WORLD_ONLY 推进、FINAL 报告、广告 COMPLETED/REWARDED）区分为：
+
+| 结果 | 语义 | 状态处置 |
+|---|---|---|
+| `OK` | 写盘并已被 history 确认 | 采纳候选，继续后续子步骤 |
+| `IO_FAIL` | 确定未写盘 | `freeze`；保留前态；恢复后重试 |
+| `UNCERTAIN_APPLIED` | 候选已写入物理槽但 history 未确认 | `freeze`；同进程 `RECOVER(VALID)` 采纳；final 场景建立 `recoveryTail` |
+| `UNCERTAIN_NOT_APPLIED` | 未写盘 | `freeze`；恢复后重试，不产生报告/收益 |
+
+- HIDE/SHOW 可插入任一提交窗口：提交返回后必须重新检查 `visible` 并更新 `phase`；写盘成功但 `!visible` 不得进入 `RUNNING`（MR3-P1-01/P2-01 修复点）。
+- 重复提交幂等：同一 `id`/`revision` 不重复分配；已确认报告不回滚、不覆盖；`WORLD_ONLY` 推进取 `max(cursor, sample)`。
 
 ## 5. 与 R3 基线的差异（12 项缺陷修复锚点）
 
@@ -181,13 +233,15 @@ migrateGate:
 | REV-07 | 重试复用不可变 `claim.wall` | 每次重试重新采样 | CE-07 |
 | REV-08 | CONCLUDE 先于 RESUME 且用新 L | RESUME 先行；前台用请求直线 | CE-08 |
 | REV-09 | `m_b` 采样时机未锁 | 入口样本绑定 createdAt | CE-09 |
-| REV-10 | 最新 SHOW 标量错配 | claim 配对 + restore 中断保留责任 | CE-10 |
+| REV-10 | 最新 SHOW 标量错配 | claim 配对 + restore 中断保留责任；target 冻结一次性锁定；第二段隐藏区间 WORLD_ONLY | CE-10 / MR2-P1-01 / MR3 |
 | REV-11 | 门控合并绕过守卫 | §4.11 拆分支 | CE-11 |
 | REV-12 | 消费者/冷启动/自评缺口 | 见 CONTRACT_TRACEABILITY / INV 矩阵 | 全文档 |
 
 ## 6. 模型抽象与限制（不得冒充生产）
 
-- 模型不实现真实引擎/经济/存储：offline 结算以 `advanceTo(OFFLINE_REPORT)` 摘要，奖励以 `rewards` 计数；`COMPLETED/REWARDED` 以顺序提交计数表达。
+- 模型不实现真实引擎/经济/存储：offline 结算以 `advanceTo(OFFLINE_REPORT)` 摘要并维护最小 `acc{fishingMs,pausedMs,lostMs}`；奖励以 `rewards` 计数；`COMPLETED/REWARDED` 以顺序提交计数表达；`WORLD_ONLY` 只推进 `cursor`，仅在超过 `deadline` 时累计 `lostMs`。
+- 关键物理提交以 `commit` 结果维度建模（OK/IO_FAIL/UNCERTAIN_APPLIED/UNCERTAIN_NOT_APPLIED）；真实三槽裁决与文件锁仍属 R5-B。
+- `recoveryTail`、ledger/claim 均为内存态；跨重启丢失按已接受限制处理。
 - 时间参数化为离散事件；异步 `await` 内的竞态以"通知到达序 + restore 子步骤"等价建模；真实 Node 单线程事件循环时序仍须 R5-B 实测（OPEN_DECISIONS）。
 - `advanceLedger/basisLedger` 有界截断（32/16），仅影响极早来源链；超界保守地视为不可解释（冻结方向安全）。
 - 未建模：真实微信 SDK、文件系统锁、24h 性能、Cocos 适配、平台数据清除——全部 `NOT_RUN`。

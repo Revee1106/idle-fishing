@@ -1,7 +1,7 @@
 # BE-010-R5-B · 待审批内部设计基线（唯一入口）
 
-- **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（R4 系统性收口候选；**待独立审核，未冻结，未授权 R5-B 实施**）
-- **REW-01 语义状态**：**待主控/设计负责人复核的候选语义**（隐藏态 FINAL 保留会话 + 合并报告 + LOCK 结算视界延续），不是已冻结规则；不得在 R5-B 中当作冻结依据实施前跳过负责人裁决。
+- **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（R4 系统性收口候选 + 2026-12-11 MR2/MR3 修订；**待独立审核，未冻结，未授权 R5-B 实施**）
+- **MR2/MR3 修订状态**：冻结 target 一次性锁定、`RECOVERY_TAIL`、身份/世代隔离为本轮候选设计（待主控/负责人复核）；旧 R4 候选的 monotonic LOCK 已撤回，仅作负控制。
 - **轮次**：F07-R4（取代 F07-R3 候选 `71fd3933…` 及更早 A1/A2 冲突条款；本文件为唯一设计入口）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
 - **上位依据**：`reports/backend/BE-010/FINAL_DESIGN_SPEC.md`（D-01..D-19）、BE-009 冻结三槽/离线/时钟规则；冲突时以上位文件为准并报告。
@@ -150,8 +150,9 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 - 真实零：`a`、`b` 均可证明且 **`b<=a`（L 轴）**；永不用 `start` 与 `b` 跨轴比较。
 - `C>a`：`explainAhead` 来源链/报告/投影；数值 `δ` 不足；否则 `AHEAD_UNEXPLAINED`。
 - 多事件交错：claim 与**其配对的第一条** `SHOW`（version 递增序）配对；`showTask` 用自身版本；`SHOW1→HIDE2` 归属按 SHOW1 完成度（未完成 → bg1 复用合并；已 final → 新会话；已 RUNNING → 真前台）。
-- **未完成 restore 的结算延续（REW-01 候选语义，MR-P1-01）**：`LOCK` 为单调结算视界 `max(target, min(w, deadline))`——被 `HIDE` 中断后保留会话，下一次 `SHOW` 必须把视界向前扩展；restore 管线中途到达的 `SHOW` 采样在 `ADV_OFFLINE` 并入视界；`ADV_OFFLINE` 只前进、不重复结算。该语义**待主控/设计负责人复核**，不是冻结规则。
-- 合并报告的结算覆盖：报告 `[startedAt, endedAt]` 必须被推进账本精确平铺；隐藏段（至最新 SHOW 采样、受 deadline 限制）必须由 `OFFLINE_REPORT` 覆盖，`WORLD_ONLY` 仅限 SHOW 后恢复尾；旧的一次性 LOCK 行为保留为 MUT-10 负控制。
+- **未完成 restore 的结算延续（MR2-P1-01 冻结口径）**：首次 `SHOW` 一次性锁定 `target=min(w,deadline)` 后**不可变**（冻结 `save-validation.ts:518-526`、`advance.ts:25-30`）；被 `HIDE` 中断后保留原会话，下一次 `SHOW` 只继续 `OFFLINE` 至同一 `target`（不越过、不重开额度、不新增会话），其后以 `WORLD_ONLY` 推进到本次采样。R4 候选的“LOCK 单调扩展、隐藏段必须 OFFLINE 覆盖”已**撤回**，旧行为仅保留为 MUT-10 负控制。
+- **合并报告的结算覆盖（冻结口径）**：报告 `[startedAt, endedAt]` = `OFFLINE_REPORT[startedAt, settledUntil]` + `WORLD_ONLY[settledUntil, endedAt]`；`settledUntil<=min(target,deadline)`；`WORLD_ONLY` 不产生个人收益；target 不可变；仅报告首尾/端点存在不构成覆盖证明；ledger 截断无法核验 → `EVIDENCE_BLOCKED`。
+- **RECOVERY_TAIL（MR3-P1-01/P2-01，同进程内存态）**：final 已物理确认但尚未建立合法 `RUNNING` 边界时（`UNCERTAIN_ADOPTED` 或 `POST_FINAL_COMMITTED`），由 `tail{reportId,originCursor,claimVersion,persistedThrough}` 承担责任：不建 offline、不分配额度、不发钓鱼收益、不出第二份报告；下一次 `SHOW` 先 `WORLD_ONLY` 推进并持久化恢复尾，再 `conclude/upgrade/RUNNING`；仅合法 `RUNNING` 后新的 `HIDE` 才允许 `openOffline(C)`。同进程 `RECOVER` **永不**合成 offline；冷启动保留已接受的冻结合成路径（不改三槽协议、不宣称严格跨重启保证）。
 - 最终报告窗口：`[R_end,a]` 前台（可证明时先 `runAdvance(a)`），`[a,b]` 后台；新会话 `startedAt=max(R_end, a)`；必须同时断言 `offline` 边界、`acc/lostMs`、额度与金额。
 - 0ms 仅真实零或 `realCovered(a,b)`（报告/已结会话，业务轴）时跳过；1ms/3s/65s 一律建档或复用；不新增额度。
 
@@ -175,7 +176,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 ## 10. 持久化失败出口
 
-见 [LIFECYCLE_TRANSITION_DESIGN.md](LIFECYCLE_TRANSITION_DESIGN.md) §7 与 [STATE_TRANSITION_SPEC.md](F07-R4/STATE_TRANSITION_SPEC.md) §4.10：`CLOCK_ERROR` 保持 `PENDING`；`SAVE_IO/SAVE_UNCERTAIN/FROZEN` → `FROZEN_RECOVERY_REQUIRED`；`recoverSave` 先物理裁决再合成；同一 `id` 不重复分配；`SAVE_UNCERTAIN` 不双开会话；`AHEAD_UNEXPLAINED` 不因物理恢复成功而解除（进程内）。
+见 [LIFECYCLE_TRANSITION_DESIGN.md](LIFECYCLE_TRANSITION_DESIGN.md) §7 与 [STATE_TRANSITION_SPEC.md](F07-R4/STATE_TRANSITION_SPEC.md) §4.10/§4.12：`CLOCK_ERROR` 保持 `PENDING`；`SAVE_IO/SAVE_UNCERTAIN/FROZEN` → `FROZEN_RECOVERY_REQUIRED`；`recoverSave` 先物理裁决；**同进程 `RECOVER` 永不合成 offline**（final 采纳且隐藏 → `recoveryTail`，不建 offline/额度/收益/第二报告）；冷启动保留冻结合成（已接受限制）；同一 `id` 不重复分配；`SAVE_UNCERTAIN` 不双开会话；`AHEAD_UNEXPLAINED` 不因物理恢复成功而解除（进程内）。
 
 ## 11. INV-T01～T14
 
@@ -195,6 +196,9 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 | 来源 | 作废规则 | 替代 |
 |---|---|---|
+| R4 候选 `R5_B` §7 / `STATE` §4.4 / 所有权矩阵 §5.3 | `LOCK` 单调结算视界、隐藏段必须 OFFLINE 覆盖 | 冻结 target 一次性锁定；OFFLINE 只到 target，其后 WORLD_ONLY（MR2-P1-01，2026-12-11） |
+| R4 候选模型 `r4-model.ts` LOCK/ADV_OFFLINE | restore 中途 SHOW 采样并入 OFFLINE 视界 | 撤回；旧行为仅作 MUT-10 负控制 |
+| R4 候选同进程恢复（`RECOVER`） | 无 offline 时 `synthesize` 建档 | 同进程永不合成；`recoveryTail` 只推进 WORLD_ONLY（MR3-P1-01） |
 | A1 `LIFECYCLE` §3 L2 | 更新 `SHOW` 可覆盖 `HIDE` 并跳过新会话 | 责任证据判定（§7） |
 | A1 `LIFECYCLE` §5 | `currentVersion !== hideVersion` 即跳过建档 | 禁止；仅报告/会话覆盖或真实零 |
 | A1 `LIFECYCLE` #8/#9/#10 | 新 SHOW 直接恢复；下次 SHOW 发奖 | 覆盖检查 + 连续事务 |

@@ -93,9 +93,18 @@
 - **模型差距**（待 CP3 修复）：monotonic LOCK（`r4-model.ts:389-425`）、共享 `nextSeq` 身份（`engine-common.ts:51-61`、`r4-model.ts:451-455`）、NEWGEN 未隔离（`:704-719`）、oracle 端点式覆盖与截断静默跳过（`invariants.ts:60-85`）、无提交结果维度（无法建模 UNCERTAIN 落盘/未落盘）。
 - **状态**：CP1 完成；下一步 CP2 统一设计（七份文档与 F07-R4 矩阵修订）。
 
-## CP2 · 统一设计
+## CP2 · 统一设计（2026-12-11）
 
-（待 CP2 完成时追加）
+- **状态**：CP2 设计规则修订完成；模型与证据待 CP3 重跑回填；全部运行时 `NOT_RUN`。
+- **核心决定**（与 `MR2_MR3_ROOT_CAUSE_ANALYSIS.md` D-CP2-01..07 一致）：
+  1. 撤回 R4 候选 `LOCK` 单调扩展；冻结 `target` 一次性锁定不可变，`OFFLINE` 只到 target，其后 `WORLD_ONLY`（LIFE-T01/T03）。
+  2. 新增同进程 `RECOVERY_TAIL`（`UNCERTAIN_ADOPTED` / `POST_FINAL_COMMITTED`）：不建 offline/额度/收益/第二报告；下一次 SHOW 先 `WORLD_ONLY` 持久化恢复尾再 `RUNNING`；仅合法 RUNNING 后新 HIDE 可建会话；同进程 `RECOVER` 永不合成；冷启动保留已接受限制。
+  3. 独立 `nextObjectSeq`；session/report 身份派生与 1:1；GOLD per report；`NEWGEN` 前置删除并全量隔离。
+  4. 物理提交结果维度（OK/IO_FAIL/UNCERTAIN_APPLIED/UNCERTAIN_NOT_APPLIED）与 HIDE/SHOW 写盘窗口交错。
+  5. oracle 分段覆盖（OFFLINE 至 settledUntil + WORLD_ONLY 至 endedAt）、累计器等式、target 不可变、截断 → `EVIDENCE_BLOCKED`。
+- **已更新文档**：`R5_B_DESIGN_BASELINE.md`（状态/§7/§10/§14）、`STATE_TRANSITION_SPEC.md`（§2/§3/§4.4/§4.4.1/§4.10-4.12/§5/§6）、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md`（§3/§5.3/§5.4/§5.5/§6/§7）、`LIFECYCLE_TRANSITION_DESIGN.md`（§1/§3/§4/§7）、`INVARIANT_VERIFICATION_MATRIX.md`（T06/T10/T12 + 新增 T15/T16）、`IMPLEMENTATION_ACCEPTANCE_PLAN.md`（§2/§6）、`CONTRACT_TRACEABILITY.md`（§2/§6）、`DEFECT_CLOSURE_MATRIX.md`（REV-10 + MR 行）、`OPEN_DECISIONS_AND_LIMITS.md`（限制/OBS-REW-01/审计要求）、`DESIGN_REWORK_REPORT.md`（§8）。
+- **未完成**：模型修订（target 冻结、tail、提交结果、身份/世代、oracle 分段覆盖）、场景/负控制/枚举重跑、证据与验证矩阵回填（CP3）；最终收口（CP4）。
+- **下一步**：CP3 修改 `model/src` 并真实运行 `run-all`/`node --test`/`gen-evidence`，生成原始证据后提交。
 
 ## CP3 · 可执行模型及验证
 

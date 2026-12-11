@@ -31,6 +31,7 @@ Claim = { version, a?, wall, mono, consumed, outcome?: 'OWNED'|'ZERO'|'COVERED' 
 ```
 ensureOwnership(claim, bShow):
   persistence == FROZEN                     → FROZEN（claim 保留）
+  recoveryTail 存在（未建立合法 RUNNING）    → TAIL（消费 claim；不建 offline、不开额度、不发收益）
   offline 存在:
       offline.startedAt <= C                → OWNED（业务轴复用）
       offline.startedAt >  C                → explainAhead(C, offline.startedAt)
@@ -106,13 +107,14 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 
 - 每个 claim 与**其后第一条** `SHOW` 通知（version 递增序）配对决定 `b`；`hideTask` 不得使用"最新 SHOW"标量。
 - `showTask(vShow)` 只接管 `version < vShow` 的 claim，并以该 SHOW 的 `b`（若其为配对 SHOW）或配对 SHOW 的 `b` 判定。
-- `SHOW1→HIDE2` 归属：SHOW1 未提交 `final`（含 restore 子步骤中中断）→ 仍属 bg1（复用/合并）；已提交 `final` 但未 RUNNING → 新会话自 `max(R_end,a2)`；已发布 RUNNING → 真正前台（先 `runAdvance(a2)`）。
-- restore 子步骤间收到 `HIDE`：`ADV_OFFLINE/ADV_WORLD/FINAL` 后检测 `!visible` → `BACKGROUND`（保留 offline 或已落盘报告），不开放 RUNNING；新区间由随后 `hideTask` 承担。
-- **未完成 restore 被 HIDE 中断后的结算延续（MR-P1-01）**：
-  - `LOCK` 是**单调结算视界**而非一次性锁定：`target = max(target_prev, min(w, deadline))`。同一会话被 `HIDE2` 中断后，`SHOW2` 的 restore `LOCK` 必须把视界扩展到 `SHOW2` 的采样（不超 `deadline`、不回退）；`ADV_OFFLINE` 只前进，不重复结算同一区间。
-  - restore 管线**中途**到达的 `SHOW`（通知可插入任何子步骤）：`ADV_OFFLINE` 在推进前把视界扩展到 `startedAt < wall ≤ 当前采样` 的最新 `SHOW` 墙钟采样（`min(wall, deadline)`）——“OFFLINE 至 deadline，其后 WORLD_ONLY 至 b”。
-  - 覆盖证据：报告区间必须被 `advanceLedger` 精确平铺，且隐藏段（截止最新 SHOW 采样、受 deadline 限制）必须由 `OFFLINE_REPORT` 覆盖；`WORLD_ONLY` 只允许是 SHOW 后的恢复尾。仅报告首尾时间不构成覆盖证明。
-  - **R2 期发现的反例保持不变**：锁定一次后不再更新会使第二段隐藏区间整段落入 `WORLD_ONLY`（旧行为负控制 MUT-10），违反上述覆盖证据。
+- `SHOW1→HIDE2` 归属：SHOW1 未提交 `final`（含 restore 子步骤中中断）→ 仍属 bg1（复用/合并）；已提交 `final` 但未 RUNNING → 由 `recoveryTail` 承担（不建新会话）；已发布 RUNNING → 真正前台（先 `runAdvance(a2)`）。
+- restore 子步骤间收到 `HIDE`：`ADV_OFFLINE/ADV_WORLD/FINAL` 后检测 `!visible` → `BACKGROUND`（保留 offline 或已落盘报告），不开放 RUNNING；新区间由随后 `hideTask`/`recoveryTail` 承担。
+- **冻结 target 锁定（MR2-P1-01 重构）**：
+  - 首次 SHOW 写入 `target=min(w1,deadline)` 后**不可变**（`save-validation.ts:518-526`、`advance.ts:25-30`）。
+  - `OFFLINE_REPORT` 只结算到 `target`；被 `HIDE` 中断后会话保留，下一次 `SHOW` 继续 `OFFLINE` 至同一 `target`（不越过、不重开额度、不新增会话）。
+  - `target` 之后的隐藏/恢复时间由 `WORLD_ONLY` 推进到本次 SHOW 采样：**只推进世界，不产生个人钓鱼收益**（LIFE-T01/T03：target=+6000、第二次 SHOW=+15000、一份报告、`pausedMs=6000`、`endedAt=+15000`）。
+  - 报告区间 = `OFFLINE[startedAt,settledUntil]` + `WORLD_ONLY[settledUntil,endedAt]`；`settledUntil<=min(target,deadline)`；`WORLD_ONLY` 不得被改写为 OFFLINE 收益。
+  - 旧 R4 候选的“LOCK 单调扩展、隐藏段必须 OFFLINE 覆盖”**撤回**，仅保留为负控制 `MUT-10 lockExtendsTarget`。
 
 ### 5.4 最终报告提交窗口
 
@@ -121,13 +123,17 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 1. `[R_end, a]`（`a>R_end` 且可证明）归前台，先 `runAdvance(a)`；`[a,b]` 归第二后台；`a<=R_end` 时后台从 `R_end` 起。
 2. 新会话起点 `max(R_end, a)`（可证明）；否则 `R_end` + 诊断。
 3. `report2.startedAt >= report1.endedAt`；报告不可追加/重叠。
-4. 世界/收益：OFFLINE 至 deadline，其后 WORLD_ONLY 至 b；超 deadline 记 lostMs；额度与金额按 BE-009。**不能仅凭首尾相接证明正确**；R5-B 必须同时断言 `offline.startedAt/deadline/settledUntil`、`acc.fishingMs/lostMs`、报告金额与配额。合并报告的 `[startedAt, endedAt]` 必须被推进账本精确平铺，隐藏段由 OFFLINE 结算覆盖（MR-P1-01 覆盖断言）。
+4. 世界/收益：OFFLINE 至 `target`（不越 target），其后 WORLD_ONLY 至 `b`；超 deadline 记 `lostMs`；额度与金额按 BE-009。**不能仅凭首尾相接证明正确**；R5-B 必须同时断言 `offline.startedAt/deadline/settledUntil/target`、`acc.fishingMs/pausedMs/lostMs`、报告金额与配额。报告覆盖 = OFFLINE 段 + WORLD_ONLY 段；仅报告首尾或端点存在不构成覆盖证明；ledger 截断导致不可核验 → `EVIDENCE_BLOCKED`。
 5. `a` 不可证明：从 `R_end` 起按恢复语义处理，记录诊断；不得跳过。
+6. 正常 COMMITTED final 后的下一次 SHOW：必须先以 `WORLD_ONLY` 推进并持久化 `[R_end, b]` 恢复尾，再建立 RUNNING 边界；不得把恢复尾计为 OFFLINE 收益、不得新开 offline 补偿（MR3-P2-01）。
 
 ### 5.5 冷启动裁决（P2-01 保留）
 
 1. 冷启动不假设旧 AHEAD 已解释；`AHEAD_UNEXPLAINED`、ledger、PENDING 均为内存态。
-2. 只按持久化证据恢复：`state.offline` → BE-009 结算；无 `offline` 且 `wall>cursor` → 正式端口 `synthesize`；活动广告按端口区分：
+2. 只按持久化证据恢复：`state.offline` → BE-009 结算；无 `offline` 且 `wall>cursor` 时：
+   - **冷启动（`CRASH`）**：正式端口 `synthesize`（负责人已接受的跨重启限制；不改三槽协议）；
+   - **同进程 `RECOVER`**：**禁止** `synthesize`（MR3-P1-01 修复）；建立 `recoveryTail`（绑定已确认报告/cursor/claim），不建 offline、不发额度/收益/第二报告；下一次 SHOW 先 `WORLD_ONLY` 推进并持久化恢复尾（MR3-P2-01）。
+   活动广告按端口区分：
    - 正式端口：无内存 session 的 `SHOWING` → `AD_ABANDONED`；已持久化 `COMPLETED` → `concludeAdsOnRecovery` 按前态重放一次；
    - 自定义端口：`initialize` 不调用 `restoreForeground(true)`，请求保持持久态 `SHOWING`；前台超时按 `C>expiresAt`、回调 `UNVERIFIED`（R4 公开行为）。
 3. 记录 `COLD_START_DIAGNOSTIC`（revision/cursor/highWater/activeAd/offline）。
@@ -138,15 +144,15 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 
 | 风险 | 防护 |
 |---|---|
-| 重复额度 | 同一 `offline` 存在时只复用；`openOffline` 仅在 `offline===undefined` |
+| 重复额度 | 同一 `offline` 存在时只复用；`openOffline` 仅在 `offline===undefined` 且无 `recoveryTail`；同进程恢复不得合成新离线 |
 | 重复报告 | 报告只在 FINAL 删除 `offline` 时生成一次；不可变 |
 | 重复身份 | `sessionId=epoch:offline:nextObjectSeq`；失败提交不推进 `state`；`SAVE_UNCERTAIN` 物理裁决 |
 | 时间空洞 | 会话 `startedAt` 恒等于当前确认 `C`；`[C,a)` 由 ONLINE 推进覆盖 |
 | 时间重叠 | SHOW 只结自己版本之前的连续会话；报告覆盖检查 |
-| 收益遗漏 | WORLD_ONLY 完整推进到 b；超额度只记 lostMs |
+| 收益遗漏 | `WORLD_ONLY` 完整推进到 b；超 target 只记 lostMs（不产生钓鱼收益） |
 | 收益追溯 | 已结报告不补算；只新建会话 |
 | 队列历史冒充证据 | 版本/队列仅用于仲裁，责任由物理证据/活跃 PENDING 判定 |
 
 ## 7. 结论
 
-`R5-DESIGN-03` 设计闭环：责任由物理 `offline` / 已提交报告覆盖（业务轴）/ 活跃 `PENDING` 判定；`start=C` 永保冻结校验；真实零仅同轴 `b<=a`；`C>a` 只按来源链解释；1ms/3s/65s 一律建档或复用；不新增额度、不强制每次 HIDE 出报告。模型 CE-01/02/03/07/10 正向通过，R3 基线对应反例全部复现（`F07-R4/DEFECT_CLOSURE_MATRIX.md`）。
+`R5-DESIGN-03` 设计闭环（MR2/MR3 修订后）：责任由物理 `offline` / 已提交报告覆盖（业务轴）/ 活跃 `PENDING` / `recoveryTail` 判定；`start=C` 永保冻结校验；真实零仅同轴 `b<=a`；`C>a` 只按来源链解释；1ms/3s/65s 一律建档或复用；不新增额度、不强制每次 HIDE 出报告。冻结 `target` 一次性锁定不可变：OFFLINE 只结算到 target，其后 WORLD_ONLY 只推进世界（LIFE-T01/T03）；同进程 UNCERTAIN 采纳与正常 COMMITTED 尾均由 `recoveryTail` 承担，不建 offline、不发收益，只有合法 RUNNING 后的新 HIDE 才建立下一会话。模型证据见 `F07-R4/DEFECT_CLOSURE_MATRIX.md` 与 CP3/CP4 更新；旧 R4 候选的 monotonic LOCK 行为仅作为 MUT-10 负控制。

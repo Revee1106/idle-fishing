@@ -6,7 +6,7 @@
 
 ## 1. 协议限制（需负责人裁决）
 
-1. **冷启动/跨重启诊断丢失**（R3-P2-01 保留）：`AHEAD_UNEXPLAINED`、`advanceLedger/basisLedger`、`PENDING` 均为内存态；不修改三槽协议无法跨重启保留。失败关闭仅在进程生命周期内成立；重启后冻结区间可能被 BE-009 `synthesize` 重新计入（`wall>cursor`）或被跳过（`wall<=cursor`），不追溯广告奖励、不重复报告。若要求跨重启失败关闭，必须正式修改存档协议（本轮禁止）。
+1. **冷启动/跨重启诊断丢失**（R3-P2-01 保留）：`AHEAD_UNEXPLAINED`、`advanceLedger/basisLedger`、`PENDING` 均为内存态；不修改三槽协议无法跨重启保留。失败关闭仅在进程生命周期内成立；重启后冻结区间可能被 BE-009 `synthesize` 重新计入（`wall>cursor`）或被跳过（`wall<=cursor`），不追溯广告奖励、不重复报告。若要求跨重启失败关闭，必须正式修改存档协议（本轮禁止）。**同进程 MR3-P1-01/P2-01 已由 `RECOVERY_TAIL` 设计处理（不建 offline/不发收益；恢复尾 WORLD_ONLY 持久化）；跨重启仍按已接受限制，不宣称严格保证。**
 2. **后台墙钟容差**（冻结语义锁定）：`mono` 不可比时（`sleep-mono`/`reset`），后台回调仅能由 `away` 墙钟证据映射，精度受 `clockToleranceMs` 约束（`r4-time-evidence` reset 用例锁定）。R5 设计不扩大该容差，但无法在保持冻结测试的前提下收紧为零；跨世代慢漂的**新世代 L** 路径已被请求直线消除（CE-08），剩余容差属 BE-010 冻结语义。是否在 R5-B 之后收紧，需设计方正式改规则。
 3. **`AHEAD_UNEXPLAINED` 进程内不可自愈**：物理 `recoverSave` 成功不等于偏移已解释；解除需设计方数据修复/版本升级或进程重启（与 1 相关）。
 
@@ -20,8 +20,8 @@
 
 ## 3. 设计残留审计要求（R5-B 必查）
 
-8. 实现中**不得**出现：`showDone` 语义、`start>b` 跨轴比较、`realCovered(a,start)` 建档条件、`start=max(C,wall)`、复用不可变 `claim.wall`、`conclude` 先于 `resume`、新世代 `L` 服务旧请求、**L 中断续算的一次性结算锁定（不更新 target）**。
-9. 实现中**必须**：入口样本绑定 `createdAt/adCreatedMono`；精确 `C==w` 首建对齐同任务同样本；前台 EVIDENCE_LOST 有界 `AD_ABANDONED`；claim 与首条后续 SHOW 配对；迁移门控三分支；两档时钟门禁；**合并报告区间被 OFFLINE 结算账本覆盖（不得仅断言报告首尾）；GOLD 以 reportId 一次性键且不占日配额；SPEED 配额按发起日归属**。
+8. 实现中**不得**出现：`showDone` 语义、`start>b` 跨轴比较、`realCovered(a,start)` 建档条件、`start=max(C,wall)`、复用不可变 `claim.wall`、`conclude` 先于 `resume`、新世代 `L` 服务旧请求、**target 单调扩展/改写已确认 target**、**同进程恢复合成新 offline**、**跳过 WORLD_ONLY 恢复尾**、**会话/报告共用广告序列**、**NEWGEN 继承旧档报告/配额**。
+9. 实现中**必须**：入口样本绑定 `createdAt/adCreatedMono`；精确 `C==w` 首建对齐同任务同样本；前台 EVIDENCE_LOST 有界 `AD_ABANDONED`；claim 与首条后续 SHOW 配对；迁移门控三分支；两档时钟门禁；**target 一次性锁定且 OFFLINE 不越过**；**RECOVERY_TAIL 只推进 WORLD_ONLY 并持久化，终止于合法 RUNNING**；**独立 `nextObjectSeq` 与报告 id 派生**；**NEWGEN 前置删除并全量隔离**；**GOLD 以 reportId 一次性键且不占日配额；SPEED 配额按发起日归属**；**覆盖按 OFFLINE+WORLD_ONLY 分段核验，截断即 EVIDENCE_BLOCKED**。
 10. `INV-T10` 的实现保持依赖 `verify:be009` 246/246；`GATE-REG140` 依赖原 140 项零修改全绿。
 
 ## 4. 历史与运行时缺口（保持原状态）
@@ -31,7 +31,7 @@
 13. `OBS-01`（冗余 COMPLETED 写盘）、`OBS-02`（跨重启/编号）保留；编号问题已修复，协议风险见 §1。
 14. 原 R3 独审报告行号个别偏差（如 `save-validation.ts:125`→实际 `:130`）以 `CONTRACT_TRACEABILITY` 为准；不修改原报告。
 15. **`OBS-03`（迁移队列非对称，保留待裁决）**：直接 `MIGRATE` 事件在 `fifoBusy`（含排队 SHOW 任务）时拒绝；restore 管线尾部的 `MIGRATE` 子步骤按冻结 `migrateGate`（可见/hideQueue/claims/offline/活动广告）允许带排队 SHOW 任务完成迁移。模型未把该非对称断言为不变量，冻结迁移门控未改动；是否收紧须设计负责人裁决。
-16. **`OBS-REW-01`（REW-01 候选语义，保留待复核）**：隐藏态 `FINAL` 保留会话、下次可见恢复合并一份非重叠报告，且 `LOCK` 结算视界在中断后续 SHOW 单调扩展（MR-P1-01 修复）。该语义与冻结 BE-009 恢复中断/CE-10 合并报告方向一致，但仍是**候选修订**，须主控/设计负责人复核确认后才能进入 R5-B；旧行为保留为 MUT-09/MUT-10 负控制，回退路径明确。
+16. **`OBS-REW-01`（2026-12-11 更新）**：隐藏态 `FINAL` 保留会话与冻结 R4 `!foreground` 分支一致，不再作为新规则；R4 候选的 `LOCK` 单调扩展已**撤回**（与冻结 target 不可变冲突）。可见恢复时报告合并两段后台区间，但 OFFLINE 只到冻结 `target`，其后为 `WORLD_ONLY`（不产生收益；LIFE-T01/T03）。旧单调扩展行为仅作为 MUT-10 负控制。
 
 ## 5. 后续独立授权项
 

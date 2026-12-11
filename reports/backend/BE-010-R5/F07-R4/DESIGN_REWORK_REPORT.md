@@ -62,3 +62,17 @@ REV-01..12 全部有"R3 复现 → R4 修正 → 相邻合法对照 → 模型�
 
 - `OPEN_DECISIONS_AND_LIMITS.md`：冷启动/跨重启诊断丢失（协议限制，交负责人裁决）、后台墙钟容差（冻结测试锁定）、`await` 内竞态 `MODEL_PARTIAL`、ledger 截断、无 `start>b`/`realCovered(a,start)` 残留的 R5-B 实现审计要求。
 - 全部 R5-B 运行时 `ACC-*`、`GATE-*`、平台/真机/SDK/24h：`NOT_RUN`。
+
+---
+
+## 8. 2026-12-11 MR2/MR3 修订轮次（DeepSeek 接手，CP2）
+
+- **依据**：GPTO-6.2 主控 `FROZEN_COMPAT_CODEX_MASTER_REVIEW.md`（`990afa7`）与负责人确认（`BE-010-F07-R4-DEEPSEEK-HANDOFF-NONE-CONFIRMATION-01`，`7eca5c0`）；授权范围见 `MR2_MR3_ROOT_CAUSE_ANALYSIS.md`。
+- **修订决定**：
+  1. **MR2-P1-01**：撤回候选 `LOCK` 单调扩展，恢复冻结 target 一次性锁定且不可变；OFFLINE 只到 target，其后 `WORLD_ONLY`（LIFE-T01/T03）；旧行为改为 `MUT-10` 负控制。
+  2. **MR2-P1-02**：`NEWGEN` 前置已确认 `DELETED`，新 epoch 清空 reports/quota/序列/广告内存态；同档时钟世代变化不清配额。
+  3. **MR2-P1-03**：独立 `nextObjectSeq`；`epoch:offline:n` / `epoch:report:n` 派生；session↔report 1:1；GOLD per report。
+  4. **MR2-P2-01**：oracle 分段覆盖（OFFLINE 至 settledUntil + WORLD_ONLY 至 endedAt）、累计器等式、target 不可变；ledger 截断 → `EVIDENCE_BLOCKED`。
+  5. **MR3-P1-01 / P2-01**：新增同进程 `RECOVERY_TAIL`（`UNCERTAIN_ADOPTED` / `POST_FINAL_COMMITTED`）：不建 offline/额度/收益/第二报告；下一次 SHOW 先 `WORLD_ONLY` 持久化恢复尾再 `RUNNING`；仅合法 `RUNNING` 后新 HIDE 可建会话；同进程 `RECOVER` 永不合成 offline；冷启动保留已接受限制。
+- **文档同步**：`R5_B_DESIGN_BASELINE.md` §7/§10/§14、`STATE_TRANSITION_SPEC.md` §2/§3/§4.4/§4.4.1/§4.10-4.12、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §3/§5.3/§5.4/§5.5、`LIFECYCLE_TRANSITION_DESIGN.md` §1/§3/§4/§7、`INVARIANT_VERIFICATION_MATRIX.md`（T06/T10/T12、新增 T15/T16）、`IMPLEMENTATION_ACCEPTANCE_PLAN.md` §2/§6、`CONTRACT_TRACEABILITY.md` §2/§6。
+- **状态**：设计规则修订完成（CP2）；模型与证据在 CP3 重跑并回填；全部 R5-B 运行时仍 `NOT_RUN`。

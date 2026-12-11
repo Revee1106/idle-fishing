@@ -15,9 +15,20 @@
 | REV-07 | P2 | 重试复用不可变 `claim.wall` | CE-07（墙钟恢复后重试） | 永不建档、claim 未消费 | 每次重试重新采样 | 首次即建档、报告 `[1000,11000]` | LC-01 | T05/T06；§5.1 | `DESIGN_CLOSED / RUNTIME_NOT_RUN` |
 | REV-08 | P2 | `conclude` 先于 `resume`；新世代 `L` 服务旧请求；慢漂放宽窗口 | CE-08（后台 63.4s、墙钟慢漂 2500ms） | `REWARDED`、`completedAt=59000`（实际 63.4s） | `RESUME` 先行；前台用请求创建直线；不连续 → `AD_ABANDONED` | `FAILED/AD_EXPIRED`、无奖励 | LC-07（31s 合法广告成功） | T01/T04/T11；§6.4 | `DESIGN_CLOSED / RUNTIME_NOT_RUN` |
 | REV-09 | P2 | `m_b` 采样时机未锁（`await` 后重采/竞态） | CE-09（入口样本） | 入口样本一致（R3 该点亦正） | 入口样本绑定 `createdAt/createdAdMono`；出生于任务入口判定 | `createdAt===anchor.L`、`createdMono=100`、`createdAt<=cursor` | LC-04 | T11；§4.6 | `DESIGN_CLOSED / RUNTIME_NOT_RUN`；`await` 内竞态标 MODEL_PARTIAL |
-| REV-10 | P2 | 单一 `latestShow` 错配 + restore 期 away 重建不可实现；中断续算不更新结算视界 | CE-10（长任务交错 + 中断）；IL-01/REW-01（第二后台区间覆盖） | 冻结（wall fallback 崩溃）；旧 LOCK 一次性锁定 → 第二段落入 `WORLD_ONLY`（MUT-10 复现） | claim 配对首条后续 SHOW；restore 子步骤 `!visible` 停 BACKGROUND；`away` 不重建；LOCK 视界单调延续 + 管线中途 SHOW 采样并入；ledger 覆盖断言 | 报告 `[7000,9100]`、claim1 `ZERO`、claim2 `OWNED`；IL-01 `OFFLINE[2200,6430]`；REW-01 `OFFLINE[2000,2700]+OFFLINE[2900,6200]` | LC-10B（完成 SHOW 后新 HIDE 二报告）；LC-01 | T05/T06/T10/T12；§5.3/§5.4 | `DESIGN_CLOSED / RUNTIME_NOT_RUN`（REW-01 候选语义待复核） |
+| REV-10 | P2 | 单一 `latestShow` 错配 + restore 期 away 重建不可实现；中断续算误用结算视界 | CE-10（长任务交错 + 中断）；IL-01/REW-01（第二后台区间） | 冻结（wall fallback 崩溃）；旧 LOCK 一次性锁定后被 R4 候选改为单调扩展（与冻结 target 冲突） | claim 配对首条后续 SHOW；restore 子步骤 `!visible` 停 BACKGROUND；`away` 不重建；**target 一次性冻结**；第二段隐藏区间 `WORLD_ONLY`（不产生收益） | CP2 规则修订；模型证据待 CP3 重跑（LIFE-T01/T03 对照） | LC-10B（完成 SHOW 后新 HIDE 二报告）；LC-01 | T05/T06/T10/T12；§5.3/§5.4 | `DESIGN_CLOSED / MODEL_RERUN_PENDING` |
 | REV-11 | P2 | 迁移门控合并 else 分支绕过守卫 | CE-11（可见 + 活动广告迁移） | `MIGRATION_DEFERRED`（未按守卫失败） | 拆分支：后台/未消费 → DEFER；活动广告 → `MIGRATION_FAILED` | `FROZEN/MIGRATION_FAILED` | —（OBS-A 行为保持） | T14；§9 | `DESIGN_CLOSED / RUNTIME_NOT_RUN` |
 | REV-12 | P2 | 消费者漏列/冷启动边界/自评失实/文档状态 | 静态串查清单 | — | 21 消费者矩阵、正式/自定义冷启动分列、INV 条件化自评、状态头统一、`### 3.5` 重号修复 | CONTRACT_TRACEABILITY / INVARIANT 矩阵 | — | 全部 INV | `DESIGN_CLOSED / DOC_RUNTIME_NOT_RUN` |
+
+## MR2/MR3 缺陷闭环（2026-12-11 CP2 修订；模型证据待 CP3 重跑）
+
+| ID | 级别 | 原问题 | 反例/证据 | 冻结约束 | CP2 设计规则 | 负控制 | INV | 状态 |
+|---|---|---|---|---|---|---|---|---|
+| MR2-P1-01 | P1 | 候选允许同会话修改已确认 target，与冻结不可变冲突 | `r4-model.ts:389-425`；REW-01 轨迹；`save-validation.ts:518-526`；`advance.ts:25-30` | target 一次性锁定；OFFLINE 不越 target | 撤回单调扩展；首 SHOW 锁定；第二段 WORLD_ONLY（LIFE-T01/T03） | MUT-10 lockExtendsTarget | T10/T16 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
+| MR2-P1-02 | P1 | NEWGEN 旧档报告/经济资格未隔离 | `r4-model.ts:704-719`；GEN-01 错误期望；`engine/state.ts:43-90` | 新档清空 reports/usedByDay/序列；仅 DELETED 后可开局 | NEWGEN 前置删除 + 全量隔离；同档世代变化不清配额 | MUT-13 newgenInheritsOld / MUT-15 genChangeClearsQuota | T15 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
+| MR2-P1-03 | P1 | reportId/sessionId 不唯一，GOLD 一次性键失效 | `engine-common.ts:51-61`；`r4-model.ts:451-455`；LC-10B 重复 `report:1` | 独立 nextObjectSeq；报告由会话派生 | 独立身份序列；session↔report 1:1；GOLD per report | MUT-14 reuseObjectSeq | T15 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
+| MR2-P2-01 | P2 | 独立 oracle 对真实生命周期/锁/覆盖/累计器/截断判定不足 | `invariants.ts:60-85`（端点存在性、截断跳过） | 逐段覆盖；截断不可核验 → EVIDENCE_BLOCKED | 分段推导（OFFLINE 至 settledUntil + WORLD_ONLY 尾）；累计器等式；截断显式阻塞 | MUT-16 endpointOnlyCoverage / MUT-17 silentTruncationPass | T10/T12 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
+| MR3-P1-01 | P1 | UNCERTAIN final 采纳后 BACKGROUND 错误新开 offline/额度/收益 | FC-T05 物理证据（120,000ms/525G/525XP）；`application.ts:1439-1454` | 不得合成新离线；不建额度/收益/第二报告 | `RECOVERY_TAIL(UNCERTAIN_ADOPTED)`；同进程 RECOVER 永不合成；下次 SHOW 先 WORLD_ONLY | MUT-11 recoverSynthesizesOffline | T06/T16 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
+| MR3-P2-01 | P1/P2（主控定级 P2） | 正常 COMMITTED final 后 SHOW 未持久化 WORLD_ONLY 尾 | FC-T05 正常路径（revision 5、6000→9000 未落盘）；`application.ts:1445-1454` | 真实世界时间不丢失；恢复尾不计 OFFLINE 收益 | `RECOVERY_TAIL(POST_FINAL_COMMITTED)`；SHOW 先 WORLD_ONLY 持久化再 RUNNING | MUT-12 skipWorldTail | T06/T16 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
 
 ## OBS / 历史缺口（不关闭、不降级）
 
