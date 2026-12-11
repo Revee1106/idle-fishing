@@ -1,0 +1,17 @@
+✔ directed defect-closure scenarios: R3 baseline and R4 candidate expectations (31.196ms)
+✔ negative controls: every injected mutation is rejected by the scenario oracle (8.5929ms)
+✔ invariant probes: every INV-T01..T16 is detected, PC-04/MR strengthened probes beat the legacy checker (2.8232ms)
+✔ legal controls: the oracle does not falsely reject legal consumed-receipt terminals (0.9877ms)
+✔ invariant positive triggers: every INV has a passing legal scenario (4.4042ms)
+✔ time/behavior boundary matrix (§5.4) passes, including cross-day/GOLD eligibility (4.2996ms)
+✔ PC-03/MR-P2 dedup proof: real enumerator keys separate v1 collisions; budget and coverage proofs are executable (6.8864ms)
+✔ bounded enumeration: real HIDE1->SHOW1->HIDE2->SHOW2 interleaving samples on both ports (20713.8452ms)
+✔ bounded enumeration: lifecycle sub-model reaches micro-step depth without violations (5240.0206ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26383.409

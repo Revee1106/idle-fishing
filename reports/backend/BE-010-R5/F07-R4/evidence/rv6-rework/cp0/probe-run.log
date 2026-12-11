@@ -1,0 +1,4 @@
+{"probe":"RV1-P1-01","reproduced":true,"oracle":{"illegalRunPublication":true,"illegalNewOffline":true,"staleRestore":true,"pendingClaimVersions":[5],"queuedShowTasks":[6],"migratePreVersion":6,"migratePreRestoreShowVersion":4,"newOfflineId":"1:offline:2","newOfflineStartedAt":4900,"newOfflineCursor":4900},"candidateInvariantViolationCount":0}
+{"probe":"RV3-P2-03","reproduced":true,"oracle":{"completedDelta":1,"rewardedDelta":1,"transitionEvent":"TICK after RECEIPT"},"candidateInvariantViolationCount":0}
+{"probe":"RV4-P1-01","reproduced":true,"oracle":{"hideHighWaterMinusWall":3000,"tol":2000,"firstDequeueClaim":{"version":1,"wall":7000,"mono":0,"consumed":true,"outcome":"OWNED"},"offline":{"id":"1:offline:1","startedAt":1000,"allowance":3600000,"deadline":3601000,"settledUntil":1000,"acc":{"fishingMs":0,"pausedMs":0,"lostMs":0}},"diag":["HIDE_SAMPLE_UNPROVEN"]},"candidateInvariantViolationCount":0}
+{"written":"evidence/rv6-rework/cp0/rv6-cp0-probes.json"}
