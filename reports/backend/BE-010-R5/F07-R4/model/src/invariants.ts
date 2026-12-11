@@ -386,7 +386,9 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     if (s.tail.reportId !== undefined && !s.reports.some(r => r.id === s.tail!.reportId)) flag('INV-T16', `tail report ${s.tail.reportId} missing`);
     if (prev && s.cursor > prev.cursor) {
       const last = s.advanceLedger[s.advanceLedger.length - 1];
-      if (!last || last.from !== prev.cursor || last.to !== s.cursor || last.mode !== 'WORLD_ONLY') {
+      const adMapping = last !== undefined && last.mode === 'AD_MAPPING' &&
+        s.request?.completedAt === last.to && prev.request?.completedAt === undefined;
+      if (!last || last.from !== prev.cursor || last.to !== s.cursor || (last.mode !== 'WORLD_ONLY' && !adMapping)) {
         flag('INV-T16', 'tail advanced by a non-WORLD_ONLY mode');
       }
     }
@@ -407,10 +409,26 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     const lastLedger = s.advanceLedger[s.advanceLedger.length - 1];
     const sameTxWorldTail = s.cursor > prev.cursor && lastLedger !== undefined &&
       lastLedger.from === prev.cursor && lastLedger.to === s.cursor && lastLedger.mode === 'WORLD_ONLY';
+    // Confirmed ad-mapping advances beyond the persisted world tail are not world
+    // responsibility (RV5-P1-02); walk the ledger back to the tail coverage.
+    let beyondCovered = prev.tail.persistedThrough >= s.cursor;
+    if (!beyondCovered) {
+      let cur = s.cursor;
+      const local = [...s.advanceLedger];
+      for (let used = 0; used < 64 && !beyondCovered; used += 1) {
+        const idx = local.findLastIndex(e => e.to === cur);
+        if (idx < 0) break;
+        const e = local[idx];
+        local.splice(idx, 1);
+        if (e.mode !== 'AD_MAPPING') break;
+        cur = e.from;
+        if (cur <= prev.tail.persistedThrough) beyondCovered = true;
+      }
+    }
     const legalBoundary = s.visible && s.phase === 'RUNNING' && !s.offline &&
       s.taskOrder.length === 0 && s.exec === undefined &&
       s.claims.every(c => c.consumed) &&
-      (prev.tail.persistedThrough >= s.cursor || sameTxWorldTail);
+      (beyondCovered || sameTxWorldTail);
     if (!legalBoundary && !coldStart && !epochChange && !s.deleted) {
       flag('INV-T16', 'tail cleared outside a legal RUNNING boundary');
     }
@@ -485,9 +503,10 @@ function expectedMapping(prev: ModelState, req: NonNullable<ModelState['request'
     if (!SAFE(L)) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
     return { ok: true, logical: L, source: 'FRONT_LINEAR' };
   }
-  // 2) frozen background wall axis
+  // 2) frozen wall axis from the surviving away interval (RV5-P1-02: a SHOW
+  // notification alone does not end it; the matching resume does)
   const aw = prev.time.away;
-  if (!prev.visible && aw && w !== undefined && SAFE(w)) {
+  if (aw && !req.broken && w !== undefined && SAFE(w)) {
     if (prev.highWater - w > cfg.tol) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
     const offset = w - aw.startWall;
     if (offset < 0) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };

@@ -99,7 +99,7 @@ scenario('RV1-FIFO-01', () => {
   assert.equal(fin.offline, undefined);
   assert.equal(fin.reports.length, 1, 'no second report');
   assert.equal(fin.nextObjectSeq, 2, 'exactly one offline identity was ever allocated');
-  assert.equal(fin.cursor, 5500);
+  assert.equal(fin.cursor, 5400);
   assert.ok(r.recs.every(x => x.violations.length === 0), 'oracle must stay clean');
   return { cursor: fin.cursor, reports: fin.reports.length, nextObjectSeq: fin.nextObjectSeq };
 });
@@ -315,9 +315,9 @@ scenario('TX-TAIL-01', () => {
   assert.equal(fin.phase, 'RUNNING');
   assert.equal(fin.tail, undefined);
   assert.equal(fin.offline, undefined);
-  assert.equal(fin.cursor, 3500);
+  assert.equal(fin.cursor, 3400);
   const world = fin.advanceLedger.filter(e => e.mode === 'WORLD_ONLY' && e.from >= 1600);
-  assert.deepEqual(world, [{ from: 1600, to: 3500, mode: 'WORLD_ONLY' }], 'tail persisted exactly once');
+  assert.deepEqual(world, [{ from: 1600, to: 3400, mode: 'WORLD_ONLY' }], 'tail persisted exactly once');
   assert.ok(r.recs.every(x => x.violations.length === 0));
   return { cursor: fin.cursor, world };
 });

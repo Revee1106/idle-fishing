@@ -256,9 +256,9 @@ export const CE06 = (): Scenario => ({
     { k: 'HIDE', m: 100, w: 1100 },
     { k: 'DEQUEUE_HIDE', m: 100, w: 1100 },
     { k: 'SHOW', m: 500, w: 1500 },
-    { k: 'DEQUEUE_SHOW', m: 500, w: 1500 },
-    { k: 'RESTORE_STEP', m: 600, w: 999 }, // 101ms below highWater=1100
-    ...restoreSteps(600, 999, 7),
+    // The frozen restore samples the clock when showTask executes (dequeue time).
+    { k: 'DEQUEUE_SHOW', m: 600, w: 999 }, // 101ms below highWater=1100
+    ...restoreSteps(600, 999, 8),
   ],
   checkR4: s => {
     assert.equal(s.phase, 'ERROR');
@@ -369,7 +369,7 @@ export const CE10 = (): Scenario => ({
     assert.equal(s.claims[1]?.outcome, 'TAIL');
     assert.equal(s.cursor, 9100);
     const last = s.advanceLedger[s.advanceLedger.length - 1];
-    assert.deepEqual([last?.from, last?.to, last?.mode], [1200, 9100, 'WORLD_ONLY']);
+    assert.deepEqual([last?.from, last?.to, last?.mode], [1100, 9100, 'WORLD_ONLY']);
   },
   checkR3: s => {
     assert.equal(s.persistence, 'FROZEN', 'R3 wall fallback breaks the interleaving');
@@ -507,14 +507,14 @@ export const IL01 = (): Scenario => ({
     { k: 'SHOW', m: 3200, w: 4200 },                          // flip S1
     { k: 'DEQUEUE_SHOW', m: 3210, w: 4210 },                  // restore START (formal port)
     { k: 'RESTORE_STEP', m: 3220, w: 4220 },                  // START
-    { k: 'RESTORE_STEP', m: 3230, w: 4230 },                  // LOCK target=4230 (immutable)
+    { k: 'RESTORE_STEP', m: 3230, w: 4230 },                  // LOCK target=min(entry sample 4210, deadline) (immutable)
     { k: 'HIDE', m: 3300, w: 4300 },                          // flip H2 while restore in flight
     { k: 'RESTORE_STEP', m: 3400, w: 4400 },                  // ADV_OFFLINE -> settled to target, interruption
     { k: 'DEQUEUE_HIDE', m: 3410, w: 4410 },                  // reuse open session (confirm)
     { k: 'SHOW', m: 5400, w: 6400 },                          // flip S2
     { k: 'DEQUEUE_SHOW', m: 5410, w: 6410 },                  // new restore START
     { k: 'RESTORE_STEP', m: 5420, w: 6420 },                  // START
-    { k: 'RESTORE_STEP', m: 5430, w: 6430 },                  // LOCK (target stays 4230)
+    { k: 'RESTORE_STEP', m: 5430, w: 6430 },                  // LOCK (target stays 4210)
     { k: 'RESTORE_STEP', m: 5440, w: 6440 },                  // ADV_OFFLINE (already at target)
     { k: 'RESTORE_STEP', m: 5450, w: 6450 },                  // ADV_WORLD -> 6450 (WORLD_ONLY)
     { k: 'RESTORE_STEP', m: 5460, w: 6460 },                  // FINAL candidate
@@ -530,14 +530,14 @@ export const IL01 = (): Scenario => ({
     assert.equal(s.visible, true);
     assert.equal(s.reports.length, 1);
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2200, 6450]);
-    // Frozen target lock: OFFLINE only up to the first locked target (4230); the
-    // second hidden interval and the post-SHOW tail are WORLD_ONLY (no gains).
+    // Frozen target lock: OFFLINE only up to the first locked target. RV2-P1-01:
+    // the lock uses the same restore-entry sample as the recovery gate (4210).
     assert.deepEqual(reportLedger(s), [
-      { from: 2200, to: 4230, mode: 'OFFLINE_REPORT' },
-      { from: 4230, to: 6450, mode: 'WORLD_ONLY' },
+      { from: 2200, to: 4210, mode: 'OFFLINE_REPORT' },
+      { from: 4210, to: 6450, mode: 'WORLD_ONLY' },
     ], 'OFFLINE to the immutable target; WORLD_ONLY covers the rest');
-    assert.equal(s.reports[0]!.settledUntil, 4230);
-    assert.equal(s.reports[0]!.target, 4230);
+    assert.equal(s.reports[0]!.settledUntil, 4210);
+    assert.equal(s.reports[0]!.target, 4210);
     assert.equal(s.request?.status, 'REWARDED');
     assert.equal(s.request?.completedAt, 6510);
     assert.equal(s.rewards.quota, 1);
@@ -675,11 +675,11 @@ export const REW01 = (): Scenario => ({
     { k: 'HIDE', m: 1000, w: 2000 },
     { k: 'DEQUEUE_HIDE', m: 1000, w: 2000 },   // OWNED: offline(2000) opens
     { k: 'SHOW', m: 1500, w: 2500 },
-    { k: 'DEQUEUE_SHOW', m: 1500, w: 2500 },   // restore START
+    { k: 'DEQUEUE_SHOW', m: 1500, w: 2700 },   // restore entry sample (lock base)
     { k: 'RESTORE_STEP', m: 1600, w: 2600 },   // START
     { k: 'RESTORE_STEP', m: 1700, w: 2700 },   // LOCK target=2700 (immutable)
     { k: 'RESTORE_STEP', m: 1800, w: 2800 },   // ADV_OFFLINE -> settled to target
-    { k: 'RESTORE_STEP', m: 1900, w: 2900 },   // ADV_WORLD -> 2900
+    { k: 'RESTORE_STEP', m: 1900, w: 2900 },   // ADV_WORLD -> 3100 (entry sample + elapsed mono)
     { k: 'HIDE', m: 2000, w: 3000 },           // interval #2 begins while FINAL is pending
     { k: 'RESTORE_STEP', m: 2200, w: 3200 },   // FINAL while hidden: session stays, task exits
     { k: 'DEQUEUE_HIDE', m: 2300, w: 3300 },   // FIFO: the hide task then reuses the session (BE-009)
@@ -705,8 +705,8 @@ export const REW01 = (): Scenario => ({
     // target (including the hidden interval #2) is WORLD_ONLY, not fishing income.
     assert.deepEqual(reportLedger(s), [
       { from: 2000, to: 2700, mode: 'OFFLINE_REPORT' },
-      { from: 2700, to: 2900, mode: 'WORLD_ONLY' },
-      { from: 2900, to: 6400, mode: 'WORLD_ONLY' },
+      { from: 2700, to: 3100, mode: 'WORLD_ONLY' },
+      { from: 3100, to: 6400, mode: 'WORLD_ONLY' },
     ], 'OFFLINE only up to the immutable target; WORLD_ONLY covers the rest');
     assert.equal(s.reports[0]!.settledUntil, 2700);
     assert.equal(s.reports[0]!.target, 2700);
@@ -780,7 +780,7 @@ export const MR3_UNCERTAIN = (): Scenario => ({
     { k: 'TICK', m: 2100, w: 26000 },           // rejected (not RUNNING)
     { k: 'SHOW', m: 2200, w: 27000 },
     { k: 'DEQUEUE_SHOW', m: 2300, w: 27100 },
-    { k: 'RESTORE_STEP', m: 2400, w: 27200 },   // START: WORLD_ONLY tail to 27200
+    { k: 'RESTORE_STEP', m: 2400, w: 27200 },   // START: WORLD_ONLY tail to the entry sample 27100
     { k: 'RESTORE_STEP', m: 2500, w: 27300 },   // RESUME
     { k: 'RESTORE_STEP', m: 2600, w: 27400 },   // CONCLUDE
     { k: 'RESTORE_STEP', m: 2700, w: 27500 },   // MIGRATE -> RUNNING
@@ -797,7 +797,7 @@ export const MR3_UNCERTAIN = (): Scenario => ({
     assert.equal(s.rewards.rewarded, 0);
     assert.equal(s.nextObjectSeq, 2, 'exactly one offline session identity was allocated');
     const last = s.advanceLedger[s.advanceLedger.length - 1];
-    assert.deepEqual([last?.from, last?.to, last?.mode], [13500, 27200, 'WORLD_ONLY']);
+    assert.deepEqual([last?.from, last?.to, last?.mode], [13500, 27100, 'WORLD_ONLY']);
     assert.equal(s.claims[0]!.outcome, 'OWNED');
     assert.equal(s.claims[1]?.outcome, 'TAIL');
   },
@@ -822,7 +822,7 @@ export const MR3_COMMITTED = (): Scenario => ({
     { k: 'SHOW', m: 1000, w: 4700 },
     { k: 'DEQUEUE_HIDE', m: 1050, w: 4750 },    // FIFO: the queued HIDE claim is owned by the tail
     { k: 'DEQUEUE_SHOW', m: 1100, w: 4800 },
-    { k: 'RESTORE_STEP', m: 1200, w: 4900 },    // START: WORLD_ONLY tail 1600->4900
+    { k: 'RESTORE_STEP', m: 1200, w: 4900 },    // START: WORLD_ONLY tail 1600->4800 (entry sample)
     { k: 'RESTORE_STEP', m: 1300, w: 5000 },    // RESUME
     { k: 'RESTORE_STEP', m: 1400, w: 5100 },    // CONCLUDE
     { k: 'RESTORE_STEP', m: 1500, w: 5200 },    // MIGRATE -> RUNNING
@@ -833,9 +833,9 @@ export const MR3_COMMITTED = (): Scenario => ({
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [1100, 1600]);
     assert.equal(s.offline, undefined);
     assert.equal(s.tail, undefined);
-    assert.equal(s.cursor, 4900, 'the 3.3s recovery tail must be persisted');
+    assert.equal(s.cursor, 4800, 'the recovery tail must be persisted to the restore entry sample');
     const worldEntries = s.advanceLedger.filter(e => e.mode === 'WORLD_ONLY' && e.from >= 1600);
-    assert.deepEqual(worldEntries, [{ from: 1600, to: 4900, mode: 'WORLD_ONLY' }],
+    assert.deepEqual(worldEntries, [{ from: 1600, to: 4800, mode: 'WORLD_ONLY' }],
       'world tail persisted exactly once');
     assert.equal(s.rewards.rewarded, 0);
     assert.equal(s.claims[1]?.outcome, 'TAIL');

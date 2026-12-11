@@ -1,0 +1,136 @@
+{
+  "env": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "generatedAtUtc": "2026-12-11T15:42:51.524Z",
+    "candidate": "b1531e9 + RV6 CP1/CP2 model changes"
+  },
+  "results": [
+    {
+      "name": "CP2-TARGET-ROLLBACK-01",
+      "status": "PASS",
+      "detail": {
+        "target": 3000,
+        "settledUntil": 3000,
+        "endedAt": 3400
+      }
+    },
+    {
+      "name": "CP2-TARGET-JUMP-01",
+      "status": "PASS",
+      "detail": {
+        "target": 3000,
+        "settledUntil": 3000,
+        "endedAt": 3400
+      }
+    },
+    {
+      "name": "CP2-HIDEGATE-01",
+      "status": "PASS",
+      "detail": {
+        "firstAttempt": {
+          "cursor": 1000,
+          "offline": null
+        },
+        "report": {
+          "id": "1:report:1",
+          "sessionId": "1:offline:1",
+          "startedAt": 1000,
+          "endedAt": 11400,
+          "deadline": 3601000,
+          "settledUntil": 11000,
+          "target": 11000,
+          "fromSession": true,
+          "adRewardGold": 100,
+          "claimExpiresAt": 86411400,
+          "adClaimed": false
+        }
+      }
+    },
+    {
+      "name": "CP2-EVID-DEGRADE-01",
+      "status": "PASS",
+      "detail": {
+        "status": "FAILED",
+        "failureCode": "AD_ABANDONED",
+        "diag": [
+          "CLOCK_CROSS_DEGRADED",
+          "AD_ABANDONED"
+        ]
+      }
+    },
+    {
+      "name": "CP2-EVID-LEGAL-01",
+      "status": "PASS",
+      "detail": {
+        "status": "REWARDED",
+        "completedAt": 2100
+      }
+    },
+    {
+      "name": "CP2-AWAY--1",
+      "status": "PASS",
+      "detail": {
+        "logical": 61099,
+        "status": "REWARDED",
+        "source": "AWAY_WALL"
+      }
+    },
+    {
+      "name": "CP2-AWAY-0",
+      "status": "PASS",
+      "detail": {
+        "logical": 61100,
+        "status": "REWARDED",
+        "source": "AWAY_WALL"
+      }
+    },
+    {
+      "name": "CP2-AWAY-+1",
+      "status": "PASS",
+      "detail": {
+        "logical": 61101,
+        "status": "FAILED",
+        "failureCode": "AD_EXPIRED",
+        "source": "AWAY_WALL"
+      }
+    },
+    {
+      "name": "CP2-ASYNC-ID-01",
+      "status": "PASS",
+      "detail": {
+        "rejected": [
+          "STALE_ASYNC_EVENT",
+          "STALE_ASYNC_EVENT"
+        ],
+        "final": "REWARDED"
+      }
+    },
+    {
+      "name": "CP2-NEWGEN-01",
+      "status": "PASS",
+      "detail": {
+        "epoch": 2,
+        "ledger": [
+          {
+            "from": 3000,
+            "to": 3100,
+            "mode": "ONLINE"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CP2-ORPHAN-01",
+      "status": "PASS",
+      "detail": {
+        "diag": [
+          "COLD_START",
+          "ORPHAN_CREATED_CLOSED"
+        ],
+        "newStatus": "CREATED"
+      }
+    }
+  ]
+}

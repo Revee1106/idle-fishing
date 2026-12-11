@@ -1,4 +1,4 @@
-# BE-010-R5-A2-F07-R4 · 统一逻辑时间模型候选（设计收口，非 FROZEN）
+# BE-010-R5-A2-F07-R4 · 统一逻辑时间模型候选（设计收口；RV6 CP2 修订，非 FROZEN）
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（待独审；替代 R3 冲突条款）
 - **固定 R4 基线**：`1f45ee02…`（源码 `5d380120…`）
@@ -25,12 +25,12 @@ ledgers: advanceLedger（来源链）/ basisLedger（投影来源）仅内存、
 
 ### 2.1 合法基座来源（穷举）
 
-新建存档同刻；正式恢复 `adBasis`；`!offline` 精确 `C==w`；自定义精确首建对齐（同任务同样本）；同身份 `suspended` 投影。其余 UNPROVEN。"时钟看起来正常"不是证明。
+新建存档同刻；正式恢复 `adBasis`；`!offline` 精确 `C==w`；自定义精确首建对齐（同任务同样本）；同身份 `suspended` 投影。其余 UNPROVEN。"时钟看起来正常"不是证明。**RV2-P1-01：恢复入口门禁与首次 `target` 锁定必须使用同一次入口采样 `(snapMono, snapWall)`；后续 sub-step 的 m/w 不得重新决定 target。**
 
 ### 2.2 三个判断顺序（统一，非按 δ 数值分档）
 
 1. **BE-009 在线门禁** `H-w>tol` → `CLOCK_ERROR`（业务阻断）；**恢复门禁** `w<H` → 恢复 `CLOCK_ERROR/ERROR`。
-2. **广告证据门禁** `|Δm-Δw|>tol` 或 `m<m0` → 仅广告降级（`broken/UNPROVEN`），普通业务继续。
+2. **广告证据门禁** `|Δm-Δw|>tol` 或 `m<m0` → 仅广告降级（`broken/UNPROVEN`），普通业务继续。**RV4-P1-02：观察到交叉偏差超容差时，在途 PROVEN 请求立即 `broken`，后续回调/看门狗不得无依据恢复证据；普通业务采样仍按 PF-1a 推进。**
 3. **业务偏移** `δ=C-L(m)`：记录 `e0`；`δ>0` 只要求来源（ledger/报告/投影），**不因数值大而降级**；广告始终取 `L`；`createdAt=L(m_b)≤C`。
 
 ### 2.3 `resume/project`
@@ -42,6 +42,7 @@ ledgers: advanceLedger（来源链）/ basisLedger（投影来源）仅内存、
 - 恢复子步骤顺序：`FINAL → RESUME → CONCLUDE → MIGRATE`（RESUME 先行，`adClockNow` 可用请求直线/新基座）；
 - 前台在途 PROVEN 请求：`adClockNow` 无证据 → **`AD_ABANDONED` 有界终态**（不再无限 `SHOWING`）；`>expiresAt` → `AD_EXPIRED`；
 - 回调登记固定优先（D-15）；跨世代使用请求创建直线；单调重置后回调经 `away`（墙钟）或 `UNVERIFIED`。
+- **RV5-P1-02：SHOW 通知只翻转可见性/版本，不结束 `away`；在匹配的 `resume` 之前到达的可信回调仍按 `away` 墙钟轴映射（前台 restore 未完成也成立）。**
 
 ### 2.5 `adoptLoaded` 同身份 vs 换代
 

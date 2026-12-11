@@ -1,4 +1,4 @@
-# BE-010-R5-A2-F07-R4 · 持续时间坐标一致性证明（R5-DESIGN-01 终版）
+# BE-010-R5-A2-F07-R4 · 持续时间坐标一致性证明（R5-DESIGN-01；RV6 CP2 修订）
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（待独审；非 FROZEN）
 - **基线**：R4 `1f45ee02…`（源码 `5d380120…`）；BE-009 冻结 `03c64fc6…`
@@ -40,6 +40,16 @@
 ### PF-2（游标不倒退）
 
 任何提交 `C_after ≥ C_before`（`save-validation.ts` 冻结校验）。
+
+### PF-2b（恢复入口采样与首次 target 同一性，RV2-P1-01）
+
+正式恢复在 `restore` 入口固定一次 `(m_e, w_e)`：门禁 `w_e >= H`、建档/合成判定、首次 `target=min(w_e, deadline)` 全部使用该样本；`LOCK` 子步骤携带的 m/w 只是微步骤时间标注，不得用于重新决定 target。若恢复期间观察到 `w_e < H`，进入既有 `ERROR/clockFrozen`；若 `LOCK` 子步骤样本回拨或前跳，target 保持不变且必须满足 `target >= settledUntil`、`target <= deadline`。模型证据：`evidence/rv6-rework/cp2/` 的 `CP2-TARGET-ROLLBACK-01/JUMP-01`。
+
+### PF-2c（在途广告证据降级与 away 存活，RV4-P1-02 / RV5-P1-02）
+
+1. 业务采样观察到 `|Δm-Δw| > tol`（PF 基座存在）时，普通业务继续；在途 PROVEN 请求标记 `broken`，后续前台直线与 away 墙钟均不得再服务该请求（有界终态由仲裁/看门狗完成）。
+2. `away` 责任由匹配的 `resume` 结束，而不是 SHOW 通知本身；在可见但 restore 未完成的窗口内，已登记回调仍可按 `away` 墙钟轴映射（带 `H-w<=tol`、`offset>=0` 与可比的 mono 交叉校验）。
+3. 严格窗口端点：映射 `logical <= expiresAt` 含等号；`expiresAt+1` 过期。模型证据：`CP2-EVID-DEGRADE-01/LEGAL-01`、`CP2-AWAY--1/0/+1`。
 
 ### PF-3（门禁执行顺序）
 

@@ -65,16 +65,17 @@ export function runBoundary(): BoundaryCaseResult[] {
 
   // BND-02: formal recovery gate is strict w >= highWater (zero rollback)
   {
-    const mk = () => {
+    const mk = (wGate: number) => {
       const s = seedPF();
-      return run(s, [ev.hide(100, 1100), ev.deqH(100, 1100), ev.show(500, 1500), ev.deqS(500, 1500)], 'formal'); // highWater=1100, restore START
+      // The frozen restore samples at showTask execution (the DEQUEUE_SHOW sample).
+      return run(s, [ev.hide(100, 1100), ev.deqH(100, 1100), ev.show(500, 1500), ev.deqS(600, wGate)], 'formal'); // highWater=1100
     };
-    const a = run(mk(), [{ k: 'RESTORE_STEP', m: 600, w: 1099 }], 'formal'); // H-1
-    push({ id: 'BND-02a', name: 'recovery gate w=H-1 freezes (strict wall>=highWater)', expect: 'ERROR+clockFrozen', actual: `${a.phase}${a.clockFrozen ? '+frozen' : ''}`, pass: a.phase === 'ERROR' && a.clockFrozen, events: 'RESTORE_STEP(600,1099) H=1100' });
-    const b = run(mk(), [{ k: 'RESTORE_STEP', m: 600, w: 1100 }], 'formal'); // H
-    push({ id: 'BND-02b', name: 'recovery gate w=H accepted', expect: 'not ERROR', actual: b.phase, pass: b.phase !== 'ERROR' && !b.clockFrozen, events: 'RESTORE_STEP(600,1100)' });
-    const c = run(mk(), [{ k: 'RESTORE_STEP', m: 600, w: 1101 }], 'formal'); // H+1
-    push({ id: 'BND-02c', name: 'recovery gate w=H+1 accepted', expect: 'not ERROR', actual: c.phase, pass: c.phase !== 'ERROR' && !c.clockFrozen, events: 'RESTORE_STEP(600,1101)' });
+    const a = run(mk(1099), [{ k: 'RESTORE_STEP', m: 600, w: 1099 }], 'formal'); // H-1
+    push({ id: 'BND-02a', name: 'recovery gate w=H-1 freezes (strict wall>=highWater)', expect: 'ERROR+clockFrozen', actual: `${a.phase}${a.clockFrozen ? '+frozen' : ''}`, pass: a.phase === 'ERROR' && a.clockFrozen, events: 'DEQUEUE_SHOW(600,1099) H=1100' });
+    const b = run(mk(1100), [{ k: 'RESTORE_STEP', m: 600, w: 1100 }], 'formal'); // H
+    push({ id: 'BND-02b', name: 'recovery gate w=H accepted', expect: 'not ERROR', actual: b.phase, pass: b.phase !== 'ERROR' && !b.clockFrozen, events: 'DEQUEUE_SHOW(600,1100)' });
+    const c = run(mk(1101), [{ k: 'RESTORE_STEP', m: 600, w: 1101 }], 'formal'); // H+1
+    push({ id: 'BND-02c', name: 'recovery gate w=H+1 accepted', expect: 'not ERROR', actual: c.phase, pass: c.phase !== 'ERROR' && !c.clockFrozen, events: 'DEQUEUE_SHOW(600,1101)' });
   }
 
   // BND-03: ad window edges expiresAt-1 / expiresAt / expiresAt+1 (custom exact alignment)

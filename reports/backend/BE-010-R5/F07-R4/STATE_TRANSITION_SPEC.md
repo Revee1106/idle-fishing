@@ -62,7 +62,7 @@ FIFO（RV6 WP-A）：每条通知进入 `taskOrder`；`DEQUEUE_*` 只能取队�
 
 ### 4.1 采样与推进 `sampleClock(m,w)`
 
-1. 安全整数校验；BE-009 在线门禁：`H - w > tol → CLOCK_ERROR`（业务阻断，原样）。
+1. 安全整数校验；BE-009 在线门禁：`H - w > tol → CLOCK_ERROR`（业务阻断，原样）。RV4-P1-02：PF 下观察到 `|Δm-Δw|>tol` 时，将在途 PROVEN 请求标记 `broken` 并记录 `CLOCK_CROSS_DEGRADED`，但不阻断业务推进。
 2. PF：`m < active.m` 时 `invalidateForeground(m)`（关闭 active 世代、清 `suspended`、在途 PROVEN 请求 `broken=true`、`mode=UN`、`fallback={C,m}`）。
 3. PF：`target = max(L(m), C)`；UN/BA：`target = max(fallback.C + (m - fallback.m), C)`。
 4. 命令/`TICK` 在任务入口固定 `(m,w)`；推进到 `target` 后创建广告**使用入口样本**（REV-09）。
@@ -173,7 +173,7 @@ tail = { reason, reportId?, originCursor, claimVersion?, persistedThrough }
 - `born=CURSOR` → `UNVERIFIED`。
 - `born=PROVEN`：
   1. **前台**（`visible ∧ PF ∧ !broken ∧ m_r ≥ anchor.m`）：`L_req(m_r)=anchor.L+(m_r-anchor.m)`；若带墙钟，校验 `H-w_r≤tol ∧ |(m_r-anchor.m)-(w_r-anchor.w)|≤tol`；失败 → `UNVERIFIED`。
-  2. **后台**（`!visible ∧ away`）：`startedAt + (w_r - startWall)`；要求 `H-w_r≤tol`、`offset≥0`、可比时 `|offset-(m_r-startMono)|≤tol`（与冻结 `mapAdReceipt` 一致；`mono` 重置后仅墙钟门禁——`r4-time-evidence` reset 语义）。
+  2. **`away` 存活**（SHOW 通知不结束 away，匹配 `resume` 才结束——RV5-P1-02）：`startedAt + (w_r - startWall)`；要求 `H-w_r≤tol`、`offset≥0`、可比时 `|offset-(m_r-startMono)|≤tol`（与冻结 `mapAdReceipt` 一致；`mono` 重置后仅墙钟门禁——`r4-time-evidence` reset 语义）；`broken` 请求固定不可信。
   3. 其余 → `UNVERIFIED`。
 - `mapping.logical ∈ [createdAt, expiresAt]` 由处理阶段强制（严格端点：`expiresAt` 含、`expiresAt+1` 过期）。
 

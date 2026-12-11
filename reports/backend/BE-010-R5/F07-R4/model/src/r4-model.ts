@@ -102,6 +102,13 @@ function enqueueShow(s: ModelState, m: number, w: number, cfg: Config): void {
   s.taskOrder.push({ kind: 'SHOW', version: s.version, seq: s.taskSeq });
 }
 
+/** RV4-P1-02: an observed cross-axis deviation beyond tolerance degrades the ad
+ *  evidence lineage only; the ordinary business clock keeps advancing. */
+function degradeAdEvidence(s: ModelState, tag: string): void {
+  if (s.request && s.request.born === 'PROVEN' && ACTIVE.has(s.request.status)) s.request.broken = true;
+  pushDiag(s, tag);
+}
+
 function sampleClock(s: ModelState, m: number, w: number, cfg: Config): { target: number } | { err: string } {
   if (!SAFE(m) || !SAFE(w)) return { err: 'CLOCK_ERROR' };
   if (s.highWater - w > cfg.tol) return { err: 'CLOCK_ERROR' }; // BE-009 online gate (tolerance on rollback)
@@ -110,6 +117,7 @@ function sampleClock(s: ModelState, m: number, w: number, cfg: Config): { target
     if (m < t.active.m) invalidateForeground(s, m);
   }
   if (t.mode === 'PF' && t.active) {
+    if (Math.abs((m - t.active.m) - (w - t.active.w)) > cfg.tol) degradeAdEvidence(s, 'CLOCK_CROSS_DEGRADED');
     const L = t.active.L + (m - t.active.m);
     if (!SAFE(L)) return { err: 'NUMERIC_LIMIT' };
     return { target: Math.max(L, s.cursor) };
@@ -211,6 +219,9 @@ function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | unde
     }
   } else {
     pushDiag(s, 'HIDE_SAMPLE_UNPROVEN');
+    // RV4-P1-01: even without a provable HIDE logical time, the frozen business
+    // sample gate still applies to the current dequeue sample (zero illegal writes).
+    if (s.highWater - wX > cfg.tol) return 'CLOCK_ERROR';
     if (opts.wallFallbackStart) {
       start = Math.max(s.cursor, claim.wall); // MUT-02: R3 wall fallback start
       if (start > s.cursor) return 'CLOCK_ERROR';
@@ -349,7 +360,7 @@ function resumeAfterTx(s: ModelState, tx: PendingTx, cfg: Config, port: PortKind
     }
     case 'MIGRATE': {
       if (s.restore && s.restore.step === 'MIGRATE' && s.visible && !s.offline && s.tail) {
-        if (s.tail.persistedThrough < s.cursor) {
+        if (!tailCovered(s)) {
           pushDiag(s, 'TAIL_UNCONFIRMED');
           s.phase = 'BACKGROUND';
           s.restore = undefined;
@@ -443,9 +454,11 @@ function mapReceipt(s: ModelState, ev: Extract<Event, { k: 'RECEIPT' }>, cfg: Co
     if (!SAFE(L)) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
     return { ok: true, logical: L, source: 'FRONT_LINEAR' };
   }
-  // 2) background wall-axis evidence (BE-010 frozen away semantics)
+  // 2) wall-axis evidence from the surviving away interval (BE-010 frozen semantics).
+  // RV5-P1-02: a SHOW notification alone does not end the away responsibility; the
+  // matching resume does. A callback during a visible restore is still mappable.
   const aw = s.time.away;
-  if (!s.visible && aw && SAFE(w)) {
+  if (aw && !req.broken && SAFE(w)) {
     if (s.highWater - w > cfg.tol) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
     const offset = w - aw.startWall;
     if (offset < 0) return { ok: false, reason: 'AD_TIME_UNVERIFIED' };
@@ -465,7 +478,7 @@ function adClockNow(s: ModelState, m: number, w: number, cfg: Config): number | 
     return req.anchor.L + (m - req.anchor.m);
   }
   const aw = s.time.away;
-  if (!s.visible && aw && SAFE(w)) {
+  if (aw && !req.broken && SAFE(w)) {
     if (s.highWater - w > cfg.tol) return undefined;
     const offset = w - aw.startWall;
     if (offset < 0) return undefined;
@@ -532,6 +545,12 @@ function arbitrate(s: ModelState, m: number, w: number, cfg: Config, port: PortK
     // request must not be abandoned while its commit chain is unresolved.
     return;
   }
+  if (req.orphaned && port === 'formal' && !s.session) {
+    // RV4-P1-03: the cold start lost the launch owner; bounded terminal.
+    finishRequest(s, 'AD_ABANDONED');
+    pushDiag(s, 'ORPHAN_CREATED_CLOSED');
+    return;
+  }
   if (req.status === 'COMPLETED') {
     // Commit #2 (REWARDED) is separate from the confirmed COMPLETED commit; a
     // recovery re-observing COMPLETED completes this commit exactly once.
@@ -569,6 +588,28 @@ function arbitrate(s: ModelState, m: number, w: number, cfg: Config, port: PortK
   if (port === 'formal' && req.status === 'SHOWING') finishRequest(s, 'AD_ABANDONED');
 }
 
+/** RV5-P1-02: a confirmed ad-mapping advance may extend the cursor beyond the
+ *  persisted world tail; it is not world-tail responsibility. */
+function beyondTailCoveredByAdMapping(s: ModelState): boolean {
+  if (!s.tail) return false;
+  let cur = s.cursor;
+  const local = [...s.advanceLedger];
+  for (let used = 0; used < 64; used += 1) {
+    const idx = local.findLastIndex(e => e.to === cur);
+    if (idx < 0) return false;
+    const e = local[idx];
+    local.splice(idx, 1);
+    if (e.mode !== 'AD_MAPPING') return false;
+    cur = e.from;
+    if (cur <= s.tail.persistedThrough) return true;
+  }
+  return false;
+}
+
+function tailCovered(s: ModelState): boolean {
+  return s.tail !== undefined && (s.tail.persistedThrough >= s.cursor || beyondTailCoveredByAdMapping(s));
+}
+
 function migrateGate(s: ModelState): 'OK' | 'DEFER' | 'FAILED' {
   if (!s.visible || s.hideQueue > 0 || s.taskOrder.length > 0 || s.exec !== undefined ||
       s.pendingTx !== undefined || s.claims.some(c => !c.consumed)) return 'DEFER';
@@ -601,10 +642,14 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
   const w = ev.w;
   switch (r.step) {
     case 'START': {
-      // BE-009 formal recovery gate: strict wall >= highWater (zero rollback tolerance)
+      // BE-009 formal recovery gate: strict wall >= highWater (zero rollback tolerance).
+      // RV2-P1-01: the gate, synthesis and the first target lock all use the SAME
+      // restore-entry sample (production restoreForeground samples once at entry).
+      const entryW = r.snapWall;
+      const entryM = r.snapMono;
       const gateFailed = opts.recoveryTolGate
-        ? (!SAFE(w) || !Number.isSafeInteger(m) || m < 0 || s.highWater - w > cfg.tol) // MUT-06
-        : (!SAFE(w) || !Number.isSafeInteger(m) || m < 0 || w < s.highWater);
+        ? (!SAFE(entryW) || !Number.isSafeInteger(entryM) || entryM < 0 || s.highWater - entryW > cfg.tol) // MUT-06
+        : (!SAFE(entryW) || !Number.isSafeInteger(entryM) || entryM < 0 || entryW < s.highWater);
       if (gateFailed) {
         s.clockFrozen = true;
         s.phase = 'ERROR';
@@ -612,7 +657,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
         s.exec = undefined;
         return;
       }
-      if (!s.offline && r.synth === 'COLD' && w > s.cursor) {
+      if (!s.offline && r.synth === 'COLD' && entryW > s.cursor) {
         // Accepted cold-start synthesis (owner-accepted cross-restart limitation).
         if (opts.stagedTx) {
           stagePendingTx(s, 'OFFLINE_CREATE', 'SYNTH', { start: s.cursor });
@@ -632,7 +677,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
           return;
         }
         if (s.visible) {
-          const worldTarget = Math.max(s.cursor, w);
+          const worldTarget = Math.max(s.cursor, entryW);
           if (opts.stagedTx) {
             stagePendingTx(s, 'WORLD_TAIL', 'SYNTH', { target: worldTarget });
             return;
@@ -657,7 +702,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
           // offline creation (claim responsibility, no extra allowance). Ordinary
           // synthesis (no claim) only applies when time actually passed.
           const claimIdx = s.claims.findIndex(c => !c.consumed);
-          const ordinary = claimIdx < 0 && w > s.cursor;
+          const ordinary = claimIdx < 0 && entryW > s.cursor;
           if (claimIdx >= 0 || ordinary) {
             if (opts.stagedTx) {
               stagePendingTx(s, 'OFFLINE_CREATE', claimIdx >= 0 ? 'CLAIM_TAKEOVER' : 'SYNTH', { start: s.cursor, claimIndex: claimIdx });
@@ -668,12 +713,12 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
             s.txLog.push({ kind: 'OFFLINE_CREATE', outcome: 'OK', confirmed: true });
           }
         }
-      } else if (!s.offline && !s.tail && r.synth === 'NONE' && w > s.cursor) {
+      } else if (!s.offline && !s.tail && r.synth === 'NONE' && entryW > s.cursor) {
         // Ordinary visible restore with no offline and no confirmed-final tail:
         // a WORLD_ONLY catch-up tail owns the visible interval until RUNNING.
         s.tail = { reason: 'RECOVERY_ONLY', originCursor: s.cursor, persistedThrough: s.cursor };
         if (s.visible) {
-          const worldTarget = Math.max(s.cursor, w);
+          const worldTarget = Math.max(s.cursor, entryW);
           if (opts.stagedTx) {
             stagePendingTx(s, 'WORLD_TAIL', 'SYNTH', { target: worldTarget });
             return;
@@ -696,7 +741,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       // SHOWs never change it (save-validation.ts:518-526, advance.ts:25-30).
       // MUT-10 keeps the withdrawn R4 candidate monotone extension for the control.
       if (s.offline) {
-        const limit = Math.min(w, s.offline.deadline);
+        const limit = Math.min(r.snapWall, s.offline.deadline);
         if (s.offline.target === undefined) {
           if (opts.stagedTx) { stagePendingTx(s, 'LOCK', 'RESTORE_LOCK', { target: limit }); return; }
           s.offline.target = limit;
@@ -800,7 +845,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       runMigrate(s, opts);
       if (s.pendingTx) return; // staged migration waits; the tail is kept until confirmed
       if (s.visible && !s.offline) {
-        if (s.tail && s.tail.persistedThrough < s.cursor) {
+        if (s.tail && !tailCovered(s)) {
           pushDiag(s, 'TAIL_UNCONFIRMED');
           s.phase = 'BACKGROUND';
           s.restore = undefined;
@@ -1032,6 +1077,7 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
       }
       case 'LAUNCH': {
         const req = s.request;
+        if (ev.requestId !== undefined && (!req || ev.requestId !== req.id)) return { s: sIn, rejected: 'STALE_ASYNC_EVENT' };
         if (!req || req.status !== 'CREATED') return { s: sIn, rejected: 'NO_REQUEST' };
         s.session = { requestId: req.id, settled: false, startedMono: ev.m, startedWall: ev.w };
         req.status = 'SHOWING';
@@ -1040,6 +1086,7 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
       }
       case 'RECEIPT': {
         const req = s.request;
+        if (ev.requestId !== undefined && (!req || ev.requestId !== req.id)) return { s: sIn, rejected: 'STALE_ASYNC_EVENT' };
         if (!req || !s.session || s.session.requestId !== req.id || s.session.settled) return { s: sIn, rejected: 'NO_SESSION' };
         s.session.settled = true;
         let mapping = mapReceipt(s, ev, cfg);
@@ -1055,6 +1102,7 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         return { s };
       }
       case 'WATCHDOG': {
+        if (ev.requestId !== undefined && (!s.watchdog || ev.requestId !== s.watchdog.requestId)) return { s: sIn, rejected: 'STALE_ASYNC_EVENT' };
         if (!s.watchdog || !s.request || s.watchdog.requestId !== s.request.id) return { s: sIn, rejected: 'NO_WATCHDOG' };
         if (ev.m < s.watchdog.dueMono) return { s: sIn, rejected: 'NOT_DUE' };
         s.watchdog = undefined;
@@ -1115,6 +1163,10 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.showTasks = [];
         s.persistence = 'READY';
         s.clockFrozen = false;
+        if (s.request && (s.request.status === 'CREATED' || s.request.status === 'SHOWING')) {
+          // RV4-P1-03: the original launch/session owner did not survive the process.
+          s.request.orphaned = true;
+        }
         if (opts.genChangeClearsQuota) { s.quota = { day: businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes), usedByDay: {} }; s.reports = []; } // MUT-15
         pushDiag(s, 'COLD_START');
         if (port === 'formal') {
@@ -1191,7 +1243,11 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
           s.notifications = [];
           s.diag = [];
           s.txLog = [];
+          s.lastCompletedShowVersion = 0;
+          s.migrateRequested = false;
         }
+        s.storageReason = undefined;
+        s.clockFrozen = false;
         s.visible = true;
         s.hideQueue = 0;
         s.showTasks = [];

@@ -54,6 +54,7 @@
 - 本轮（MR2/MR3）证据：`F07-R4/evidence/rework-mr2-mr3/negative-controls.json` —— 34/34 违例探针检出、16/16 正向触发、2/2 合法终态不被误拒、15/15 mutation 检出（MUT-01..15）。
 - RV6 CP0 证据：`F07-R4/evidence/rv6-rework/cp0/rv6-cp0-probes.json`（RV1-P1-01 / RV3-P2-03 / RV4-P1-01 三项 RED 复现，候选 oracle 0 检出）。
 - RV6 CP1 证据：`F07-R4/evidence/rv6-rework/cp1/rv6-cp1-verify.json` —— `RV1-FIFO-01`（修复）、`RV1-FIFO-MUT-STALE`（负控制检出）、`FRZ-C/E/F-01`（冻结兼容分类）、`TX-AD-01/02`（两次广告提交四结果）、`TX-TAIL-01`（tail 失败安全）、`TX-MIG-01`（迁移在飞行中 HIDE）、`FIFO-ORDER-01`；主套件 9/9 保持通过。
+- RV6 CP2 证据：`F07-R4/evidence/rv6-rework/cp2/rv6-cp2-verify.json` —— `CP2-TARGET-ROLLBACK/JUMP-01`（入口样本绑定）、`CP2-HIDEGATE-01`（建档门禁零写入+纠正重试）、`CP2-EVID-DEGRADE/LEGAL-01`（失证降级+合法对照）、`CP2-AWAY--1/0/+1`（可见 restore 期间 away 窗口端点）、`CP2-ASYNC-ID-01`（旧档回调拒绝）、`CP2-NEWGEN-01`（历史隔离）、`CP2-ORPHAN-01`（孤儿 CREATED 有界终态）；11/11 通过。
 - 有界枚举：formal BFS 400,002 执行 / 0 违例；custom BFS 150,005 / 0；lifecycle DFS 150,003 / 0（maxSteps 22）；均 `nodeLimitHit=true`（有界非完备，CP4 将按 §5.4 扩展必验域）。
 - INV-T01..T14 为原口径（保留）；INV-T15（身份/世代）、INV-T16（RECOVERY_TAIL）为 MR2/MR3 新增；**INV-T17（FIFO/合法 RUNNING）与 INV-T18（事务确认分离）为 RV6 CP1 新增**，不替代原 16 项。
 - 模型 PASS 不等于生产运行时 PASS，全部 `ACC-*` 保持 `NOT_RUN`。

@@ -101,6 +101,8 @@ export interface AdRequestState {
   mappingSource?: 'FRONT_LINEAR' | 'AWAY_WALL' | 'GEN_LINEAR' | 'NONE';
   /** Set once a monotonic reset makes the request's creation generation incomparable. */
   broken?: boolean;
+  /** RV4-P1-03: the request survived a cold start without its launch owner. */
+  orphaned?: boolean;
 }
 export type Mapping =
   | { ok: true; logical: number; source: 'FRONT_LINEAR' | 'AWAY_WALL' | 'GEN_LINEAR' }
@@ -181,14 +183,14 @@ export type Event =
   | { k: 'BEGIN_AD'; m: number; w: number; target: TargetKind; reportId?: string }
   | { k: 'HIDE'; m: number; w: number }
   | { k: 'SHOW'; m: number; w: number }
-  | { k: 'LAUNCH'; m: number; w: number }
-  | { k: 'RECEIPT'; result: 'COMPLETED' | 'FAILED' | 'CANCELLED'; m?: number; w?: number }
+  | { k: 'LAUNCH'; m: number; w: number; requestId?: string }
+  | { k: 'RECEIPT'; result: 'COMPLETED' | 'FAILED' | 'CANCELLED'; m?: number; w?: number; requestId?: string }
   | { k: 'DEQUEUE_HIDE'; m: number; w: number }
   | { k: 'DEQUEUE_SHOW'; m: number; w: number }
   | { k: 'RESTORE_STEP'; m: number; w: number }
   | { k: 'FINAL_IO'; outcome: 'OK' | 'IO_FAIL' | 'UNCERTAIN_APPLIED' | 'UNCERTAIN_NOT_APPLIED'; m: number; w: number }
   | { k: 'TX_IO'; tx: TxKind; outcome: TxOutcome; m: number; w: number }
-  | { k: 'WATCHDOG'; m: number; w: number }
+  | { k: 'WATCHDOG'; m: number; w: number; requestId?: string }
   | { k: 'RECOVER'; recovered: 'VALID' | 'NONE'; m: number; w: number }
   | { k: 'CRASH'; m: number; w: number }
   | { k: 'MIGRATE'; m: number; w: number }
