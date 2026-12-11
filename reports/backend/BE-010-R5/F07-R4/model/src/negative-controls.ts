@@ -9,7 +9,7 @@
 //    below) would have caught the same corruption — evidence for PC-04.
 import { initialState, clone, type ModelState, type Event } from './types.ts';
 import { checkInvariants } from './invariants.ts';
-import { runR4, CE01, CE02B, CE03, CE04, CE05, CE06, CE11, IL01, REW01, CFG, type Scenario } from './scenarios.ts';
+import { runR4, CE01, CE02B, CE03, CE04, CE05, CE06, CE11, IL01, REW01, GEN01, MR2_TARGET, MR3_UNCERTAIN, MR3_COMMITTED, MR2_IDENTITY, MR2_SAMEGEN, CFG, type Scenario } from './scenarios.ts';
 import type { R4Options } from './r4-model.ts';
 
 export interface MutationCase { id: string; rev: string; opts: R4Options; scenario: () => Scenario }
@@ -25,7 +25,12 @@ export const MUTATIONS: MutationCase[] = [
   { id: 'MUT-07', rev: 'PC-04/T14', opts: { migrateIgnoreGates: true }, scenario: CE11 },
   { id: 'MUT-08', rev: 'PC-04/T08', opts: { receiptDoubleWrite: true }, scenario: IL01 },
   { id: 'MUT-09', rev: 'REW-01/T06', opts: { finalClearsSession: true }, scenario: REW01 },
-  { id: 'MUT-10', rev: 'MR-P1-01/T10', opts: { lockNoTargetUpdate: true }, scenario: REW01 },
+  { id: 'MUT-10', rev: 'MR2-P1-01/T10', opts: { lockExtendsTarget: true }, scenario: MR2_TARGET },
+  { id: 'MUT-11', rev: 'MR3-P1-01/T16', opts: { recoverSynthesizesOffline: true }, scenario: MR3_UNCERTAIN },
+  { id: 'MUT-12', rev: 'MR3-P2-01/T16', opts: { skipWorldTail: true }, scenario: MR3_COMMITTED },
+  { id: 'MUT-13', rev: 'MR2-P1-02/T15', opts: { newgenInheritsOld: true }, scenario: GEN01 },
+  { id: 'MUT-14', rev: 'MR2-P1-03/T15', opts: { reuseObjectSeq: true }, scenario: MR2_IDENTITY },
+  { id: 'MUT-15', rev: 'MR2-P1-02/T15', opts: { genChangeClearsQuota: true }, scenario: MR2_SAMEGEN },
 ];
 
 export function runMutations(): MutationResult[] {
@@ -234,26 +239,54 @@ export const PROBES: ProbeCase[] = [
   {
     inv: 'INV-T10', make: () => {
       const s = base();
-      s.offline = { id: '1:offline:1', startedAt: 2000, allowance: 1000, deadline: 3000, settledUntil: 1500 };
+      s.offline = { id: '1:offline:1', startedAt: 2000, allowance: 1000, deadline: 3000, settledUntil: 1500, acc: { fishingMs: 0, pausedMs: 0, lostMs: 0 } };
       return { state: s };
     },
   },
   {
-    // MR-P1-01: the settlement horizon may never exceed the allowance deadline.
+    // MR-P1-01/MR2: the locked target may never exceed the allowance deadline.
     inv: 'INV-T10', make: () => {
       const s = base();
-      s.offline = { id: '1:offline:9', startedAt: 500, allowance: 1000, deadline: 1500, settledUntil: 500, target: 2000 };
+      s.offline = { id: '1:offline:9', startedAt: 500, allowance: 1000, deadline: 1500, settledUntil: 500, target: 2000, acc: { fishingMs: 0, pausedMs: 0, lostMs: 0 } };
       return { state: s };
     },
   },
   {
-    // MR-P1-01: an interrupted-then-resumed settlement may never move the horizon back.
+    // MR2-P1-01: a confirmed target is immutable for the whole session.
     inv: 'INV-T10', make: () => {
       const prev = base();
-      prev.offline = { id: '1:offline:9', startedAt: 500, allowance: 1000, deadline: 1500, settledUntil: 500, target: 1200 };
+      prev.offline = { id: '1:offline:9', startedAt: 500, allowance: 1000, deadline: 1500, settledUntil: 500, target: 1200, acc: { fishingMs: 0, pausedMs: 0, lostMs: 0 } };
       const s = clone(prev);
-      s.offline = { ...prev.offline, target: 900 };
+      s.offline = { ...prev.offline, target: 1300, acc: { fishingMs: 0, pausedMs: 0, lostMs: 0 } };
       return { state: s, prev };
+    },
+  },
+  {
+    // MR2-P2-01: the accumulator must equal the settled interval.
+    inv: 'INV-T10', make: () => {
+      const s = base();
+      s.cursor = 1500;
+      s.highWater = 1500;
+      s.offline = { id: '1:offline:9', startedAt: 500, allowance: 2000, deadline: 2500, settledUntil: 1500, target: 1500, acc: { fishingMs: 0, pausedMs: 100, lostMs: 0 } };
+      return { state: s };
+    },
+  },
+  {
+    // MR2-P2-01: a report cannot claim a settledUntil the OFFLINE ledger never reached.
+    inv: 'INV-T10', make: () => {
+      const s = base();
+      s.cursor = 6400;
+      s.highWater = 6400;
+      s.reports = [{
+        id: '1:report:1', sessionId: '1:offline:1', startedAt: 2000, endedAt: 6400, deadline: 9000,
+        settledUntil: 6000, target: 6000, fromSession: true, adRewardGold: 100,
+        claimExpiresAt: 6400 + CFG.goldClaimWindowMs, adClaimed: false,
+      }];
+      s.advanceLedger = [
+        { from: 2000, to: 2700, mode: 'OFFLINE_REPORT' },
+        { from: 2700, to: 6400, mode: 'WORLD_ONLY' },
+      ];
+      return { state: s };
     },
   },
   {
@@ -307,7 +340,7 @@ export const PROBES: ProbeCase[] = [
       prev.request!.status = 'COMPLETED';
       prev.request!.completedAt = 4000;
       prev.request!.mappingSource = 'FRONT_LINEAR';
-      prev.reports = [{ id: 'r1', startedAt: 0, endedAt: 900, deadline: 900 + CFG.allowance, adRewardGold: 100, claimExpiresAt: 900 + CFG.goldClaimWindowMs, adClaimed: false }];
+      prev.reports = [{ id: 'r1', sessionId: 'seed:offline:r1', startedAt: 0, endedAt: 900, deadline: 900 + CFG.allowance, settledUntil: 900, fromSession: false, adRewardGold: 100, claimExpiresAt: 900 + CFG.goldClaimWindowMs, adClaimed: false }];
       prev.rewards = { gold: 0, quota: 0, completed: 1, rewarded: 0 };
       const s = clone(prev);
       s.request!.status = 'REWARDED';
@@ -368,6 +401,80 @@ export const PROBES: ProbeCase[] = [
       s.configVersion += 1;
       s.diag.push('MIGRATED');
       return { state: s, prev: prevState };
+    },
+  },
+  {
+    // MR2-P1-03: duplicate report/session identities collide in the same epoch.
+    inv: 'INV-T15', make: () => {
+      const s = atCursor(base(), 2000);
+      const r = {
+        id: '1:report:1', sessionId: '1:offline:1', startedAt: 0, endedAt: 1000, deadline: 9000,
+        settledUntil: 1000, target: 1000, fromSession: true, adRewardGold: 100,
+        claimExpiresAt: 1000 + CFG.goldClaimWindowMs, adClaimed: false,
+      };
+      s.reports = [r, { ...r, endedAt: 2000, claimExpiresAt: 2000 + CFG.goldClaimWindowMs }];
+      s.nextObjectSeq = 2;
+      return { state: s };
+    },
+  },
+  {
+    // MR2-P1-02: a new epoch may not inherit old-save reports.
+    inv: 'INV-T15', make: () => {
+      const prev = atCursor(base(), 2000);
+      prev.reports = [{
+        id: '1:report:1', sessionId: '1:offline:1', startedAt: 0, endedAt: 1000, deadline: 9000,
+        settledUntil: 1000, target: 1000, fromSession: true, adRewardGold: 100,
+        claimExpiresAt: 1000 + CFG.goldClaimWindowMs, adClaimed: false,
+      }];
+      prev.nextObjectSeq = 2;
+      const s = clone(prev);
+      s.epoch = 2;
+      return { state: s, prev };
+    },
+  },
+  {
+    // MR2-P1-02: a same-save generation change may not clear quota usage.
+    inv: 'INV-T15', make: () => {
+      const prev = atCursor(base(), 2000);
+      prev.quota.usedByDay = { '1': { SPEED: 1 } };
+      const s = clone(prev);
+      s.quota.usedByDay = {};
+      return { state: s, prev };
+    },
+  },
+  {
+    // MR3: the recovery tail owns the interval; it must never coexist with offline.
+    inv: 'INV-T16', make: () => {
+      const s = base();
+      s.visible = false;
+      s.phase = 'BACKGROUND';
+      s.tail = { reason: 'POST_FINAL_COMMITTED', originCursor: 1000, persistedThrough: 1000 };
+      s.offline = { id: '1:offline:1', startedAt: 1000, allowance: 1000, deadline: 2000, settledUntil: 1000, acc: { fishingMs: 0, pausedMs: 0, lostMs: 0 } };
+      return { state: s };
+    },
+  },
+  {
+    // MR3: a tail may only be cleared at a legal visible RUNNING boundary.
+    inv: 'INV-T16', make: () => {
+      const prev = base();
+      prev.visible = false;
+      prev.phase = 'BACKGROUND';
+      prev.tail = { reason: 'POST_FINAL_COMMITTED', originCursor: 1000, persistedThrough: 1000 };
+      const s = clone(prev);
+      s.tail = undefined;
+      return { state: s, prev };
+    },
+  },
+  {
+    // MR3: the tail only advances world time (WORLD_ONLY), never OFFLINE income.
+    inv: 'INV-T16', make: () => {
+      const prev = base();
+      prev.tail = { reason: 'POST_FINAL_COMMITTED', originCursor: 1000, persistedThrough: 1000 };
+      const s = clone(prev);
+      s.cursor = 2000;
+      s.highWater = 2000;
+      s.advanceLedger = [{ from: 1000, to: 2000, mode: 'OFFLINE_REPORT' }];
+      return { state: s, prev };
     },
   },
 ];
@@ -437,9 +544,11 @@ export const POSITIVES: PositiveCase[] = [
   { inv: 'INV-T09', predicate: s => s.request !== undefined && s.request.expiresAt - s.request.createdAt === 60000, scenario: () => CE05() },
   { inv: 'INV-T10', predicate: s => s.reports.every(r => r.startedAt <= r.endedAt && r.endedAt <= s.cursor), scenario: () => CE01() },
   { inv: 'INV-T11', predicate: s => s.request?.born === 'PROVEN' && s.request.createdAt === s.request.anchor?.L, scenario: () => CE05() },
-  { inv: 'INV-T12', predicate: s => s.claims.every(c => !c.consumed || ['OWNED', 'ZERO', 'COVERED'].includes(c.outcome ?? '')), scenario: () => requireScenario('CE-10') },
+  { inv: 'INV-T12', predicate: s => s.claims.every(c => !c.consumed || ['OWNED', 'ZERO', 'COVERED', 'TAIL'].includes(c.outcome ?? '')), scenario: () => requireScenario('CE-10') },
   { inv: 'INV-T13', predicate: s => s.request?.status === 'REWARDED' && s.rewards.rewarded === s.rewards.completed && s.rewards.rewarded === 2, scenario: () => requireScenario('LC-04') },
   { inv: 'INV-T14', predicate: s => s.diag.includes('MIGRATED') && s.persistence === 'READY' && s.configVersion === 2, scenario: () => requireScenario('MRG-01') },
+  { inv: 'INV-T15', predicate: s => s.epoch === 2 && s.reports.length === 0 && s.nextObjectSeq === 1 && Object.keys(s.quota.usedByDay).length === 0, scenario: () => requireScenario('GEN-01') },
+  { inv: 'INV-T16', predicate: s => s.tail === undefined && s.offline === undefined && s.reports.length === 1, scenario: () => requireScenario('MR3-UNCERTAIN') },
 ];
 
 import { ALL_SCENARIOS } from './scenarios.ts';

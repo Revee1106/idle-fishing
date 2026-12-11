@@ -2,7 +2,7 @@
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`；全部 R5-B 运行时项 `NOT_RUN`
 - **证据口径**：`R3` = 基线解释器在模型环境复现的缺陷结果；`R4` = 候选参考模型结果；二者均为**设计级**（非生产运行时）
-- **证据路径**：最新一轮为 `F07-R4/evidence/rework-mr-p1p2/`（`scenario-traces.json` 逐事件轨迹、`negative-controls.json` mutation/探针/正向/合法对照、`dedup-proof.json`、`boundary-matrix.json`、`model-verification.log`）；`model/evidence/*` 为早期轮次引用，历史未改写
+- **证据路径**：本轮为 `F07-R4/evidence/rework-mr2-mr3/`（`scenario-traces.json`、`negative-controls.json`、`enumeration.json`、`dedup-proof.json`、`boundary-matrix.json`、`model-verification.log`）；历史轮次 `rework-mr-p1p2/`、`rework-pc01-04/`、`evidence/` 保留未改写。
 
 | ID | 级别 | 原缺陷（R3 审核） | 原/最小反例 | R3 复现结果（模型） | R4 修正规则 | R4 结果（模型） | 相邻合法对照 | INV/条款 | 状态 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,12 +23,12 @@
 
 | ID | 级别 | 原问题 | 反例/证据 | 冻结约束 | CP2 设计规则 | 负控制 | INV | 状态 |
 |---|---|---|---|---|---|---|---|---|
-| MR2-P1-01 | P1 | 候选允许同会话修改已确认 target，与冻结不可变冲突 | `r4-model.ts:389-425`；REW-01 轨迹；`save-validation.ts:518-526`；`advance.ts:25-30` | target 一次性锁定；OFFLINE 不越 target | 撤回单调扩展；首 SHOW 锁定；第二段 WORLD_ONLY（LIFE-T01/T03） | MUT-10 lockExtendsTarget | T10/T16 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
-| MR2-P1-02 | P1 | NEWGEN 旧档报告/经济资格未隔离 | `r4-model.ts:704-719`；GEN-01 错误期望；`engine/state.ts:43-90` | 新档清空 reports/usedByDay/序列；仅 DELETED 后可开局 | NEWGEN 前置删除 + 全量隔离；同档世代变化不清配额 | MUT-13 newgenInheritsOld / MUT-15 genChangeClearsQuota | T15 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
-| MR2-P1-03 | P1 | reportId/sessionId 不唯一，GOLD 一次性键失效 | `engine-common.ts:51-61`；`r4-model.ts:451-455`；LC-10B 重复 `report:1` | 独立 nextObjectSeq；报告由会话派生 | 独立身份序列；session↔report 1:1；GOLD per report | MUT-14 reuseObjectSeq | T15 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
-| MR2-P2-01 | P2 | 独立 oracle 对真实生命周期/锁/覆盖/累计器/截断判定不足 | `invariants.ts:60-85`（端点存在性、截断跳过） | 逐段覆盖；截断不可核验 → EVIDENCE_BLOCKED | 分段推导（OFFLINE 至 settledUntil + WORLD_ONLY 尾）；累计器等式；截断显式阻塞 | MUT-16 endpointOnlyCoverage / MUT-17 silentTruncationPass | T10/T12 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
-| MR3-P1-01 | P1 | UNCERTAIN final 采纳后 BACKGROUND 错误新开 offline/额度/收益 | FC-T05 物理证据（120,000ms/525G/525XP）；`application.ts:1439-1454` | 不得合成新离线；不建额度/收益/第二报告 | `RECOVERY_TAIL(UNCERTAIN_ADOPTED)`；同进程 RECOVER 永不合成；下次 SHOW 先 WORLD_ONLY | MUT-11 recoverSynthesizesOffline | T06/T16 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
-| MR3-P2-01 | P1/P2（主控定级 P2） | 正常 COMMITTED final 后 SHOW 未持久化 WORLD_ONLY 尾 | FC-T05 正常路径（revision 5、6000→9000 未落盘）；`application.ts:1445-1454` | 真实世界时间不丢失；恢复尾不计 OFFLINE 收益 | `RECOVERY_TAIL(POST_FINAL_COMMITTED)`；SHOW 先 WORLD_ONLY 持久化再 RUNNING | MUT-12 skipWorldTail | T06/T16 | `DESIGN_RULE_FIXED / MODEL_RERUN_PENDING` |
+| MR2-P1-01 | P1 | 候选允许同会话修改已确认 target，与冻结不可变冲突 | `r4-model.ts:389-425`；REW-01 轨迹；`save-validation.ts:518-526`；`advance.ts:25-30` | target 一次性锁定；OFFLINE 不越 target | 撤回单调扩展；首 SHOW 锁定；第二段 WORLD_ONLY（LIFE-T01/T03） | `MR2-TARGET`：target=8100 不变、OFFLINE[2000,8100]、WORLD[8100,17500]、一份报告 | LC-01 / REW-01 | T10/T16 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
+| MR2-P1-02 | P1 | NEWGEN 旧档报告/经济资格未隔离 | `r4-model.ts:704-719`；GEN-01 错误期望；`engine/state.ts:43-90` | 新档清空 reports/usedByDay/序列；仅 DELETED 后可开局 | NEWGEN 前置删除 + 全量隔离；同档世代变化不清配额 | `GEN-01` 新 epoch 全清；`MR2-SAMEGEN` 同档 CRASH 保留配额；`BND-13a/b/c` | DEL-01 | T15 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
+| MR2-P1-03 | P1 | reportId/sessionId 不唯一，GOLD 一次性键失效 | `engine-common.ts:51-61`；`r4-model.ts:451-455`；LC-10B 重复 `report:1` | 独立 nextObjectSeq；报告由会话派生 | 独立身份序列；session↔report 1:1；GOLD per report | `MR2-IDENTITY`：两会话 id 唯一、派生一致、nextObjectSeq=3；`LC-10B` 两报告 | LC-04 / BND-11 | T15 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
+| MR2-P2-01 | P2 | 独立 oracle 对真实生命周期/锁/覆盖/累计器/截断判定不足 | `invariants.ts:60-85`（端点存在性、截断跳过） | 逐段覆盖；创建时源会话校验 | 分段推导（OFFLINE 至 settledUntil + WORLD_ONLY 尾）；累计器等式；target 不可变；tail | 34/34 探针；PRB-T10（target 变更/累计器不符/报告前缀不足）、PRB-T15、PRB-T16；16/16 正向 | 2/2 合法对照 | T10/T15/T16 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
+| MR3-P1-01 | P1 | UNCERTAIN final 采纳后 BACKGROUND 错误新开 offline/额度/收益 | FC-T05 物理证据（120,000ms/525G/525XP）；`application.ts:1439-1454` | 不得合成新离线；不建额度/收益/第二报告 | `RECOVERY_TAIL(UNCERTAIN_ADOPTED)`；同进程 RECOVER 永不合成；下次 SHOW 先 WORLD_ONLY | `MR3-UNCERTAIN`：1 报告、无 offline、奖励全 0、nextObjectSeq=2、WORLD[13500,27200] | MR3-COMMITTED | T06/T16 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
+| MR3-P2-01 | P1/P2（主控定级 P2） | 正常 COMMITTED final 后 SHOW 未持久化 WORLD_ONLY 尾 | FC-T05 正常路径（revision 5、6000→9000 未落盘）；`application.ts:1445-1454` | 真实世界时间不丢失；恢复尾不计 OFFLINE 收益 | `RECOVERY_TAIL(POST_FINAL_COMMITTED)`；SHOW 先 WORLD_ONLY 持久化再 RUNNING | `MR3-COMMITTED`：WORLD[1600,4900]、无第二报告/会话 | LC-01 | T06/T16 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
 
 ## OBS / 历史缺口（不关闭、不降级）
 
@@ -43,4 +43,4 @@
 
 ## 结论
 
-12/12 原 ID 均有设计闭环证据与相邻合法对照；R3 解释器对 11 个可复现反例给出预期缺陷结果（CE-09 为正向一致性检查）；R4 参考模型全部通过并附独立不变量证据。**该闭环不构成 R5-B 运行时通过、独审 PASS 或设计冻结**。
+12/12 原 ID 均有设计闭环证据与相邻合法对照；R3 解释器对 11 个可复现反例给出预期缺陷结果（CE-09 为正向一致性检查）；R4 参考模型全部通过并附独立不变量证据。MR2-P1-01～03、MR2-P2-01、MR3-P1-01、MR3-P2-01 均已有设计规则、反例/合法对照、负控制与模型证据（`MR2-TARGET`、`MR2-IDENTITY`、`MR2-SAMEGEN`、`MR3-UNCERTAIN`、`MR3-COMMITTED`、`GEN-01`、MUT-10..15、INV-T10/T15/T16）。**该闭环不构成 R5-B 运行时通过、独审 PASS 或设计冻结**。

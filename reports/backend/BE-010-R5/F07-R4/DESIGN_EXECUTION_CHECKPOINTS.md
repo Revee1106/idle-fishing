@@ -106,9 +106,18 @@
 - **未完成**：模型修订（target 冻结、tail、提交结果、身份/世代、oracle 分段覆盖）、场景/负控制/枚举重跑、证据与验证矩阵回填（CP3）；最终收口（CP4）。
 - **下一步**：CP3 修改 `model/src` 并真实运行 `run-all`/`node --test`/`gen-evidence`，生成原始证据后提交。
 
-## CP3 · 可执行模型及验证
+## CP3 · 可执行模型及验证（2026-12-11）
 
-（待 CP3 完成时追加）
+- **状态**：模型/证据/验证矩阵完成；全部运行时 `NOT_RUN`。
+- **模型改造**：`types.ts`（offline `acc`、`RecoveryTail`、`PendingFinal`、独立 `nextObjectSeq`、`FINAL_IO`）；`engine-common.ts`（`openOffline` 身份序列、`settleOffline` 冻结 target、`advanceWorldOnly` lostMs）；`r4-model.ts`（一次性 LOCK、OFFLINE 不越 target、`RECOVERY_TAIL`、提交结果分离、NEWGEN 隔离、同进程 RECOVER 不合成）；`invariants.ts`（INV-T10 重写、T15/T16 新增、T06/T12/T13 修订）；`scenarios.ts`（CE-10/IL-01/REW-01/COLD-01/GEN-01 更新 + 5 个 MR 场景）；`negative-controls.ts`（15 mutation、34 探针、16 正向）；`enumerator.ts`（`FINAL_IO` 微步骤、stateKey v2 扩展）；`boundary.ts`（BND-13 重写）；`dedup-proof.ts`（IL-01 前缀含 FINAL_IO、DP-02 强化）。
+- **实测结果**（`evidence/rework-mr2-mr3/`）：
+  - `node src/run-all.ts` exit 0：28 场景 ×2、mutation 15/15、探针 34/34、正向 16/16、合法对照 2/2、边界 30/30、去重 15/15。
+  - `node --test test/model.test.ts` exit 0：9 tests / 9 pass。
+  - 枚举：formal 400,002 执行 / 0 违例 / `nodeLimitHit=true`；custom 150,005 / 0；lifecycle 150,003 / maxSteps 22 / 0；v1 对照 dedup=133,286。
+  - 证据：`model-verification.log`、`model-tests.log`、`evidence-generation.log`、`scenario-traces.json`、`negative-controls.json`、`enumeration.json`、`boundary-matrix.json`、`dedup-proof.json`、`environment.json`、`source-identity.txt`、`run-commands.txt`、`SHA256SUMS.txt`。
+- **文档回填**：`MODEL_VERIFICATION_REPORT.md`、`MODEL_VERIFICATION_MATRIX.md`、`DEFECT_CLOSURE_MATRIX.md`（MR 行 → `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN`）、`model/README.md`。
+- **限制**：有界枚举非完备（`nodeLimitHit=true`）；真实经济公式/BAIT/RESET/EXTENSION 配额 `MODEL_PARTIAL`；R5-B/SDK/真机/24h `NOT_RUN`。
+- **下一步**：CP4 最终收口（12 REV、16 INV、MR 矩阵、G01–G10、远端读回与交接报告）。
 
 ## CP4 · 最终收口
 

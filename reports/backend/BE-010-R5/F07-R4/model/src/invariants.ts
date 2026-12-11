@@ -11,7 +11,7 @@
 //  - INV-T01 verifies completion evidence at the transition where completedAt is set;
 //  - INV-T13 checks single-reward-per-transition instead of a global gold cap;
 //  - INV-T03 binds the active PF line to the anchor generation (gen + full basis).
-import { SAFE, type Basis, type Config, type Mapping, type ModelState } from './types.ts';
+import { SAFE, businessDay, type Basis, type Config, type Mapping, type ModelState } from './types.ts';
 
 export interface Violation { inv: string; detail: string }
 
@@ -21,24 +21,44 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   const v: Violation[] = [];
   const flag = (inv: string, detail: string) => { if (!v.some(x => x.inv === inv && x.detail === detail)) v.push({ inv, detail }); };
 
-  // ---- INV-T10 (checked first: physical timeline of the frozen save)
+  // ---- INV-T10 (checked first: frozen offline timeline, immutable target and
+  // per-transition settlement coverage)
   if (s.offline) {
     const o = s.offline;
     if (!(o.startedAt <= o.settledUntil)) flag('INV-T10', `offline.startedAt>settledUntil ${o.startedAt}>${o.settledUntil}`);
     if (!(o.settledUntil <= s.cursor)) flag('INV-T10', `offline.settledUntil>cursor ${o.settledUntil}>${s.cursor}`);
     if (!(o.deadline - o.startedAt === o.allowance)) flag('INV-T10', 'offline.deadline-startedAt!=allowance');
     if (o.settledUntil > o.deadline) flag('INV-T10', 'offline.settledUntil>deadline');
-    // MR-P1-01: the settlement horizon never exceeds the deadline and never regresses.
-    if (o.target !== undefined && !(o.target <= o.deadline)) flag('INV-T10', `offline.target>deadline ${o.target}>${o.deadline}`);
-    if (prev && prev.offline && prev.offline.id === o.id &&
-        prev.offline.target !== undefined && o.target !== undefined && o.target < prev.offline.target) {
-      flag('INV-T10', `offline.target regressed ${prev.offline.target}->${o.target}`);
+    // Frozen save-validation: target===undefined => settledUntil===startedAt;
+    // target is write-once and settledUntil never exceeds it.
+    if (o.target === undefined) {
+      if (o.settledUntil !== o.startedAt) flag('INV-T10', 'untargeted session already settled');
+    } else {
+      if (!(o.target <= o.deadline)) flag('INV-T10', `offline.target>deadline ${o.target}>${o.deadline}`);
+      if (!(o.settledUntil <= o.target)) flag('INV-T10', 'offline settlement beyond the locked target');
+    }
+    // Frozen accumulator equations (save-validation offline.timeline). R3 legacy
+    // session objects carry no accumulator; the R4 candidate always does.
+    if (o.acc) {
+      if (!(o.acc.fishingMs + o.acc.pausedMs === o.settledUntil - o.startedAt)) flag('INV-T10', 'offline acc does not match settled time');
+      if (!(o.acc.lostMs === Math.max(0, s.cursor - o.deadline))) flag('INV-T10', `offline lostMs ${o.acc.lostMs} != max(0,cursor-deadline)`);
+    }
+    if (prev && prev.offline && prev.offline.id === o.id) {
+      if (prev.offline.target !== undefined && o.target !== prev.offline.target) {
+        flag('INV-T10', `offline.target mutated ${prev.offline.target}->${o.target}`);
+      }
+      if (o.settledUntil < prev.offline.settledUntil) flag('INV-T10', `offline.settledUntil regressed ${prev.offline.settledUntil}->${o.settledUntil}`);
+      if (o.acc && prev.offline.acc && o.acc.pausedMs < prev.offline.acc.pausedMs) flag('INV-T10', 'offline acc regressed');
     }
   }
   if (!(s.cursor <= s.highWater)) flag('INV-T10', `cursor>highWater ${s.cursor}>${s.highWater}`);
   for (const r of s.reports) {
     if (!(r.startedAt <= r.endedAt)) flag('INV-T10', `report.startedAt>endedAt ${r.id}`);
     if (!(r.endedAt <= s.cursor)) flag('INV-T10', `report.endedAt>cursor ${r.id}`);
+    if (!(r.startedAt <= r.settledUntil && r.settledUntil <= r.endedAt)) flag('INV-T10', `report.settledUntil outside [startedAt,endedAt] ${r.id}`);
+    if (!(r.settledUntil <= r.deadline)) flag('INV-T10', `report.settledUntil>deadline ${r.id}`);
+    if (r.target !== undefined && !(r.settledUntil <= r.target)) flag('INV-T10', `report settled beyond target ${r.id}`);
+    if (r.fromSession && r.target === undefined) flag('INV-T10', `session report without a locked target ${r.id}`);
     // frozen claim-window relation (docs/interfaces/19 §8; goldClaimWindowMs)
     if (!(r.claimExpiresAt - r.endedAt === cfg.goldClaimWindowMs)) flag('INV-T09', `report claim window != goldClaimWindowMs ${r.id}`);
   }
@@ -47,47 +67,62 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   for (let i = 1; i < byStart.length; i += 1) {
     if (!(byStart[i].startedAt >= byStart[i - 1].endedAt)) flag('INV-T10', `reports overlap ${byStart[i - 1].id} / ${byStart[i].id}`);
   }
-  // ---- INV-T10 extension (MR-P1-01): settlement ledger coverage.
-  // a) retained advances form one contiguous, non-overlapping chain — no instant
-  //    is settled twice and none silently disappears;
-  // b) each report interval is exactly tiled by the advances inside it (the report
-  //    may not claim a background interval the ledger never settled);
-  // c) the OFFLINE_REPORT part of a report must reach the settlement sample of the
-  //    latest SHOW whose wall falls inside the report (min(wall, deadline): LOCK
-  //    derives the business settlement endpoint from the same wall sample, §4.4).
-  //    A WORLD_ONLY jump standing in for a hidden interval is therefore rejected
-  //    (the pre-fix REW-01 defect) while the short post-SHOW recovery tail stays legal.
+  // Creation-time coverage proof: the report must exactly carry the source
+  // session's frozen fields (startedAt/deadline/settledUntil/target) and the
+  // frozen accumulator equations. This does not depend on the (bounded) ledger,
+  // so a later truncation cannot silently hide a wrong report.
+  if (prev && prev.offline && s.reports.length > prev.reports.length) {
+    const rep = s.reports[s.reports.length - 1]!;
+    const o = prev.offline;
+    if (rep.fromSession) {
+      if (rep.sessionId !== o.id) flag('INV-T10', `report sessionId ${rep.sessionId} != session ${o.id}`);
+      if (rep.startedAt !== o.startedAt) flag('INV-T10', 'report startedAt != session startedAt');
+      if (rep.endedAt !== prev.cursor) flag('INV-T10', 'report endedAt != confirmed cursor');
+      if (rep.deadline !== o.deadline) flag('INV-T10', 'report deadline != session deadline');
+      if (rep.settledUntil !== o.settledUntil) flag('INV-T10', 'report settledUntil != session settledUntil');
+      if (o.target !== undefined && rep.target !== o.target) flag('INV-T10', 'report target != locked target');
+      if (!(o.acc.fishingMs + o.acc.pausedMs === o.settledUntil - o.startedAt)) flag('INV-T10', 'report source acc mismatch');
+      if (!(o.acc.lostMs === Math.max(0, prev.cursor - o.deadline))) flag('INV-T10', 'report source lostMs mismatch');
+    }
+  }
+  // Retained-ledger tiling (additional evidence inside the retention window):
+  // OFFLINE entries must be the prefix ending at settledUntil; WORLD_ONLY the
+  // suffix from settledUntil to endedAt; nothing may be settled twice.
   const sorted = [...s.advanceLedger].sort((x, y) => x.from - y.from);
   for (let i = 0; i < sorted.length; i += 1) {
     if (sorted[i].to < sorted[i].from) { flag('INV-T10', 'advanceLedger entry with to<from'); break; }
     if (i > 0 && sorted[i].from !== sorted[i - 1].to) { flag('INV-T10', 'advanceLedger discontinuous or overlapping'); break; }
   }
   for (const r of s.reports) {
-    if (sorted.length === 0 || sorted[0].from > r.startedAt) continue; // evidence window truncated (bounded ledger)
+    if (!r.fromSession) continue; // fixture report: creation check does not apply
+    if (sorted.length === 0 || sorted[0].from > r.startedAt) continue; // window truncated: creation check already verified this report
     const inside = sorted.filter(e => e.from >= r.startedAt && e.to <= r.endedAt);
     let cur = r.startedAt;
+    let sawWorld = false;
+    let offlineEnd = r.startedAt;
     let tileOk = true;
     for (const e of inside) {
       if (e.from !== cur) { tileOk = false; break; }
+      if (e.mode === 'OFFLINE_REPORT') {
+        if (sawWorld) { flag('INV-T10', `report ${r.id}: OFFLINE after WORLD_ONLY`); tileOk = false; break; }
+        if (e.to > r.settledUntil) { flag('INV-T10', `report ${r.id}: OFFLINE beyond settledUntil`); tileOk = false; break; }
+        offlineEnd = e.to;
+      } else if (e.mode === 'WORLD_ONLY') {
+        if (e.from < r.settledUntil) { flag('INV-T10', `report ${r.id}: WORLD_ONLY before settledUntil`); tileOk = false; break; }
+        sawWorld = true;
+      }
       cur = e.to;
     }
-    if (!tileOk || cur !== r.endedAt) flag('INV-T10', `report ${r.id} not tiled by ledger [${r.startedAt},${r.endedAt}]`);
-    let maxShowWall = -1;
-    for (const n of s.notifications) {
-      if (n.kind === 'SHOW' && n.wall > r.startedAt && n.wall <= r.endedAt) maxShowWall = Math.max(maxShowWall, n.wall);
-    }
-    if (maxShowWall >= 0) {
-      const required = Math.min(maxShowWall, r.deadline);
-      if (!inside.some(e => e.mode === 'OFFLINE_REPORT' && e.to >= required)) {
-        flag('INV-T10', `report ${r.id} OFFLINE coverage incomplete below settlement sample ${required}`);
-      }
-    }
+    if (!tileOk) continue;
+    if (cur !== r.endedAt) flag('INV-T10', `report ${r.id} not tiled by ledger [${r.startedAt},${r.endedAt}]`);
+    if (r.settledUntil > r.startedAt && offlineEnd !== r.settledUntil) flag('INV-T10', `report ${r.id} OFFLINE prefix does not reach settledUntil`);
+    if (r.endedAt > r.settledUntil && !sawWorld) flag('INV-T10', `report ${r.id} WORLD_ONLY tail missing`);
   }
 
   // ---- INV-T02 (monotonic business coordinates between adjacent states)
   if (prev) {
-    if (s.cursor < prev.cursor) flag('INV-T02', `cursor regressed ${prev.cursor}->${s.cursor}`);
-    if (s.highWater < prev.highWater) flag('INV-T02', `highWater regressed ${prev.highWater}->${s.highWater}`);
+    if (s.epoch === prev.epoch && s.cursor < prev.cursor) flag('INV-T02', `cursor regressed ${prev.cursor}->${s.cursor}`);
+    if (s.epoch === prev.epoch && s.highWater < prev.highWater) flag('INV-T02', `highWater regressed ${prev.highWater}->${s.highWater}`);
     const before = prev.request;
     const after = s.request;
     if (before && after && before.id === after.id) {
@@ -118,8 +153,8 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   const phaseCounts = ['RUNNING', 'BACKGROUND', 'OFFLINE_SETTLING', 'MIGRATING'];
   if (!s.visible && phaseCounts.includes(s.phase) && s.persistence === 'READY' && !s.deleted) {
     const pendingClaim = s.claims.some(c => !c.consumed);
-    if (!s.offline && !pendingClaim && s.hideQueue === 0 && s.restore === undefined) {
-      flag('INV-T06', 'hidden with no offline / pending claim / queued hide');
+    if (!s.offline && !s.tail && !pendingClaim && s.hideQueue === 0 && s.restore === undefined) {
+      flag('INV-T06', 'hidden with no offline / tail / pending claim / queued hide');
     }
   }
 
@@ -214,7 +249,8 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     const dc = s.rewards.completed - prev.rewards.completed;
     const dg = s.rewards.gold - prev.rewards.gold;
     const dq = s.rewards.quota - prev.rewards.quota;
-    if (dr < 0 || dc < 0 || dg < 0 || dq < 0) flag('INV-T13', 'reward counters regressed');
+    const sameEpoch = s.epoch === prev.epoch;
+    if (sameEpoch && (dr < 0 || dc < 0 || dg < 0 || dq < 0)) flag('INV-T13', 'reward counters regressed');
     if (dr > 1 || dc > 1) flag('INV-T13', 'more than one reward committed in a single transition');
     if (dr !== dc) flag('INV-T13', 'REWARDED/COMPLETED commit counts diverged');
     if (dg + dq > 1) flag('INV-T13', 'multiple target rewards in a single transition');
@@ -243,7 +279,7 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     } else if (dg === 1 || dq === 1) {
       flag('INV-T13', 'target counter increment outside a reward transition');
     }
-    if (s.quota.day < prev.quota.day) flag('INV-T13', 'quota day watermark regressed');
+    if (s.epoch === prev.epoch && s.quota.day < prev.quota.day) flag('INV-T13', 'quota day watermark regressed');
   }
   for (const [key, slot] of Object.entries(s.quota.usedByDay)) {
     if ((slot.SPEED ?? 0) > cfg.speedDailyLimit) flag('INV-T13', `SPEED daily quota exceeded on day ${key}`);
@@ -263,7 +299,7 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   }
 
   // ---- INV-T12 (claim outcomes are an explicit responsibility vocabulary)
-  const OUTCOMES = ['OWNED', 'ZERO', 'COVERED'];
+  const OUTCOMES = ['OWNED', 'ZERO', 'COVERED', 'TAIL'];
   for (const c of s.claims) {
     if (c.consumed && (!c.outcome || !OUTCOMES.includes(c.outcome))) {
       flag('INV-T12', `claim ${c.version} consumed with outcome ${c.outcome ?? 'NONE'}`);
@@ -290,6 +326,62 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   if (prev && s.diag.includes('MIGRATED') && !prev.diag.includes('MIGRATED') &&
       s.persistence === 'FROZEN' && s.storageReason === 'MIGRATION_FAILED') {
     flag('INV-T14', 'migrated while frozen by MIGRATION_FAILED');
+  }
+
+  // ---- INV-T15 (identity uniqueness and generation isolation)
+  const reportIds = new Set<string>();
+  const sessionIds = new Set<string>();
+  let maxObjectSeq = 0;
+  for (const r of s.reports) {
+    if (reportIds.has(r.id)) flag('INV-T15', `duplicate report id ${r.id}`);
+    reportIds.add(r.id);
+    if (sessionIds.has(r.sessionId)) flag('INV-T15', `duplicate session id ${r.sessionId}`);
+    sessionIds.add(r.sessionId);
+    if (r.fromSession) {
+      if (r.id !== r.sessionId.replace(':offline:', ':report:')) flag('INV-T15', `report id not derived from session ${r.id}`);
+      const mseq = /:report:(\d+)$/.exec(r.id);
+      const mses = /:offline:(\d+)$/.exec(r.sessionId);
+      if (!mseq || !mses || Number(mseq[1]) !== Number(mses[1])) flag('INV-T15', `report/session sequence mismatch ${r.id}`);
+      else maxObjectSeq = Math.max(maxObjectSeq, Number(mseq[1]));
+    }
+  }
+  const curOff = s.offline?.id.match(/:offline:(\d+)$/);
+  if (curOff) maxObjectSeq = Math.max(maxObjectSeq, Number(curOff[1]));
+  if (maxObjectSeq >= s.nextObjectSeq) flag('INV-T15', `nextObjectSeq ${s.nextObjectSeq} not ahead of used sequence ${maxObjectSeq}`);
+  if (prev && s.epoch === prev.epoch && s.nextObjectSeq < prev.nextObjectSeq) flag('INV-T15', 'nextObjectSeq regressed in the same epoch');
+  if (prev && s.epoch === prev.epoch && prev.reports.length > 0 && s.reports.length === 0) flag('INV-T15', 'reports cleared within the same epoch');
+  if (prev && s.epoch === prev.epoch && Object.keys(prev.quota.usedByDay).length > 0 && Object.keys(s.quota.usedByDay).length === 0) flag('INV-T15', 'quota usage cleared within the same epoch');
+  if (prev && s.epoch !== prev.epoch) {
+    if (s.reports.length !== 0) flag('INV-T15', 'new epoch inherited old save reports');
+    if (Object.keys(s.quota.usedByDay).length !== 0) flag('INV-T15', 'new epoch inherited old quota usage');
+    if (s.quota.day !== businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes)) flag('INV-T15', 'new epoch quota day not initialized from the new save');
+    if (s.claims.length !== 0 || s.request !== undefined || s.tail !== undefined) flag('INV-T15', 'new epoch inherited in-memory ad/claim/tail state');
+    if (s.rewards.gold !== 0 || s.rewards.quota !== 0 || s.rewards.completed !== 0 || s.rewards.rewarded !== 0) flag('INV-T15', 'new epoch inherited reward counters');
+  }
+
+  // ---- INV-T16 (recovery tail: WORLD_ONLY only, no new session, legal termination)
+  if (s.tail) {
+    if (s.offline) flag('INV-T16', 'recovery tail coexists with an offline session');
+    if (!s.visible && s.phase === 'RUNNING' && s.restore === undefined && s.hideQueue === 0) flag('INV-T16', 'RUNNING while hidden with an active tail');
+    if (s.tail.reportId !== undefined && !s.reports.some(r => r.id === s.tail!.reportId)) flag('INV-T16', `tail report ${s.tail.reportId} missing`);
+    if (prev && s.cursor > prev.cursor) {
+      const last = s.advanceLedger[s.advanceLedger.length - 1];
+      if (!last || last.from !== prev.cursor || last.to !== s.cursor || last.mode !== 'WORLD_ONLY') {
+        flag('INV-T16', 'tail advanced by a non-WORLD_ONLY mode');
+      }
+    }
+    if (prev && prev.offline === undefined && prev.tail === undefined && prev.pendingFinal === undefined &&
+        !prev.visible && s.tail.reason === 'POST_FINAL_COMMITTED') {
+      const finalJustCommitted = s.reports.length > prev.reports.length;
+      if (!finalJustCommitted) flag('INV-T16', 'POST_FINAL tail created while hidden without a confirmed final');
+    }
+  }
+  if (prev && prev.tail && !s.tail) {
+    const coldStart = s.diag.includes('COLD_START') && !prev.diag.includes('COLD_START');
+    const epochChange = s.epoch !== prev.epoch;
+    if (!(s.visible && s.phase === 'RUNNING' && !s.offline) && !coldStart && !epochChange && !s.deleted) {
+      flag('INV-T16', 'tail cleared outside a legal RUNNING boundary');
+    }
   }
 
   // ---- INV-T07 (structural: an active request must have a live owner or a bounded
@@ -346,8 +438,8 @@ function expectedMapping(prev: ModelState, req: NonNullable<ModelState['request'
 export const TRANSITION_READ_FIELDS = [
   'cursor', 'highWater', 'visible', 'version', 'phase', 'persistence', 'storageReason', 'clockFrozen',
   'time.mode', 'time.active', 'time.suspended', 'time.away', 'time.anchors', 'time.gen', 'time.fallback',
-  'notifications', 'claims', 'hideQueue', 'showTasks', 'restore', 'offline', 'reports', 'request',
-  'session', 'receipt', 'pendingReceipt', 'watchdog', 'nextSeq', 'lastTerminalSeq', 'migrateRequested',
+  'notifications', 'claims', 'hideQueue', 'showTasks', 'restore', 'offline', 'tail', 'pendingFinal', 'reports', 'request',
+  'session', 'receipt', 'pendingReceipt', 'watchdog', 'nextSeq', 'nextObjectSeq', 'lastTerminalSeq', 'migrateRequested',
   'epoch', 'deleted', 'advanceLedger', 'basisLedger', 'diag', 'rewards', 'configVersion',
 ] as const;
 

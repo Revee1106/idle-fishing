@@ -13,15 +13,43 @@ export interface Anchor { gen: number; L: number; m: number; w: number; endM?: n
 export interface Away { startedAt: number; startWall: number; startMono: number; claimVersion: number }
 export interface Notification { version: number; kind: 'HIDE' | 'SHOW'; mono: number; wall: number; logical?: number }
 export interface Claim { version: number; a?: number; wall: number; mono: number; consumed: boolean; outcome?: string }
-export interface OfflineSession { id: string; startedAt: number; allowance: number; deadline: number; settledUntil: number; target?: number }
+export interface OfflineSession {
+  id: string; startedAt: number; allowance: number; deadline: number; settledUntil: number;
+  target?: number;
+  /** Model-minimal accumulator mirroring the frozen offline timeline invariants.
+   *  The reference model does not simulate fishing attempts, so settled OFFLINE time
+   *  accrues to pausedMs (fishingMs stays 0); the frozen equality
+   *  fishingMs+pausedMs === settledUntil-startedAt is what the oracle checks. */
+  acc: { fishingMs: number; pausedMs: number; lostMs: number };
+}
 export interface ReportRec {
-  id: string; startedAt: number; endedAt: number; deadline: number;
+  id: string; sessionId: string; startedAt: number; endedAt: number; deadline: number;
+  /** Frozen settlement boundary carried into the report: OFFLINE covers
+   *  [startedAt, settledUntil]; WORLD_ONLY covers [settledUntil, endedAt]. */
+  settledUntil: number;
+  /** The immutable locked target of the source session (evidence for INV-T10). */
+  target?: number;
+  /** True when created by the model FINAL/FINAL_IO path (not a fixture seed). */
+  fromSession: boolean;
   /** Model placeholder for the frozen report lock value (not the formal economy). */
   adRewardGold: number;
   /** Frozen relation: claimExpiresAt === endedAt + cfg.ads.goldClaimWindowMs. */
   claimExpiresAt: number;
   /** Single-claim latch for GOLD (reportId one-time key, no daily quota). */
   adClaimed: boolean;
+}
+/** Same-process recovery-tail responsibility (MR3-P1-01 / MR3-P2-01). In-memory only. */
+export interface RecoveryTail {
+  reason: 'POST_FINAL_COMMITTED' | 'UNCERTAIN_ADOPTED' | 'RECOVERY_ONLY';
+  reportId?: string;
+  originCursor: number;
+  claimVersion?: number;
+  persistedThrough: number;
+}
+/** Final report candidate submitted to the physical store (commit/result separation). */
+export interface PendingFinal {
+  report: ReportRec;
+  reportId: string;
 }
 export interface AdRequestState {
   id: string; seq: number; status: AdStatus;
@@ -55,7 +83,7 @@ export interface TimeState {
   fallback?: { C: number; m: number };
 }
 export type Phase = 'RUNNING' | 'BACKGROUND' | 'OFFLINE_SETTLING' | 'MIGRATING' | 'FROZEN' | 'ERROR' | 'INITIALIZING';
-export type RestoreStep = 'NONE' | 'START' | 'SYNTH' | 'LOCK' | 'ADV_OFFLINE' | 'ADV_WORLD' | 'FINAL' | 'RESUME' | 'CONCLUDE' | 'MIGRATE';
+export type RestoreStep = 'NONE' | 'START' | 'LOCK' | 'ADV_OFFLINE' | 'ADV_WORLD' | 'FINAL' | 'FINAL_WAIT' | 'RESUME' | 'CONCLUDE' | 'MIGRATE';
 
 export interface ModelState {
   phase: Phase;
@@ -66,10 +94,14 @@ export interface ModelState {
   claims: Claim[];
   hideQueue: number;
   showTasks: number[];
-  restore?: { step: RestoreStep; synth: boolean; snapWall: number; snapMono: number; basis: Basis | null; showVersion: number };
+  restore?: { step: RestoreStep; synth: 'NONE' | 'RECOVER' | 'COLD'; snapWall: number; snapMono: number; basis: Basis | null; showVersion: number };
   cursor: number;
   highWater: number;
   offline?: OfflineSession;
+  /** Same-process post-final recovery responsibility (never persisted). */
+  tail?: RecoveryTail;
+  /** Submitted final report candidate waiting for its commit result (MR3). */
+  pendingFinal?: PendingFinal;
   reports: ReportRec[];
   time: TimeState;
   request?: AdRequestState;
@@ -78,6 +110,8 @@ export interface ModelState {
   pendingReceipt?: ReceiptState;
   watchdog?: { requestId: string; dueMono: number };
   nextSeq: number;
+  /** Independent offline-session/report identity sequence (MR2-P1-03). */
+  nextObjectSeq: number;
   lastTerminalSeq: number;
   persistence: 'READY' | 'FROZEN';
   storageReason?: string;
@@ -110,6 +144,7 @@ export type Event =
   | { k: 'DEQUEUE_HIDE'; m: number; w: number }
   | { k: 'DEQUEUE_SHOW'; m: number; w: number }
   | { k: 'RESTORE_STEP'; m: number; w: number }
+  | { k: 'FINAL_IO'; outcome: 'OK' | 'IO_FAIL' | 'UNCERTAIN_APPLIED' | 'UNCERTAIN_NOT_APPLIED'; m: number; w: number }
   | { k: 'WATCHDOG'; m: number; w: number }
   | { k: 'RECOVER'; recovered: 'VALID' | 'NONE'; m: number; w: number }
   | { k: 'CRASH'; m: number; w: number }
@@ -182,6 +217,7 @@ export function initialState(seed: Partial<ModelState> & { cursor: number; highW
       gen: 1,
     },
     nextSeq: 1,
+    nextObjectSeq: 1,
     lastTerminalSeq: 0,
     persistence: 'READY',
     clockFrozen: false,

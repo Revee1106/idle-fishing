@@ -1,6 +1,7 @@
-// Structured evidence generator for the MR-P1-01/MR-P2 rework round. Writes raw
-// JSON artifacts under F07-R4/evidence/rework-mr-p1p2/ — the historical evidence
-// directories (evidence/ and evidence/rework-pc01-04/) MUST NOT be overwritten.
+// Structured evidence generator for the MR2/MR3 rework round (2026-12-11). Writes
+// raw JSON artifacts under F07-R4/evidence/rework-mr2-mr3/ — the historical
+// evidence directories (evidence/, rework-pc01-04/, rework-mr-p1p2/,
+// frozen-compat-codex-validation/) MUST NOT be overwritten.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ import { runBoundary } from '../src/boundary.ts';
 import { runDedupProof } from '../src/dedup-proof.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const evidence = join(here, '..', '..', 'evidence', 'rework-mr-p1p2');
+const evidence = join(here, '..', '..', 'evidence', 'rework-mr2-mr3');
 mkdirSync(evidence, { recursive: true });
 
 // recompute visibility transitions from the step log (visible = post-step value)

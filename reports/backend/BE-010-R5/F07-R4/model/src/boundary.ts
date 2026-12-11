@@ -6,7 +6,7 @@ import {
   type Config, type Event, type ModelState,
 } from './types.ts';
 import { step } from './r4-model.ts';
-import { seedPF, seedUnproven, seedGoldReport, restoreSteps } from './scenarios.ts';
+import { seedPF, seedUnproven, seedGoldReport, restoreFull } from './scenarios.ts';
 
 const CFG = { ...DEFAULT_CONFIG };
 
@@ -130,7 +130,7 @@ export function runBoundary(): BoundaryCaseResult[] {
       ev.begin(100, 1000), ev.launch(150, 1050),
       ev.hide(1000, 2000), ev.deqH(1000, 2000), // away {startedAt 2000, startWall 2000, startMono 1000}
     ], 'formal');
-    const show = (w: number) => [ev.show(32000, w), ev.deqS(32000, w), ...restoreSteps(32100, w + 100), ev.tick(32200, w + 200)];
+    const show = (w: number) => [ev.show(32000, w), ev.deqS(32000, w), ...restoreFull(32100, w + 100), ev.tick(32200, w + 200)];
     const a = run(mk(), [ev.receipt(32000, 35000), ...show(35000)], 'formal'); // offset drift = 2000 = tol
     push({ id: 'BND-07a', name: 'away-wall drift = tol accepted and rewarded', expect: 'REWARDED/AWAY_WALL@35000', actual: `${a.request?.status}/${a.request?.mappingSource}@${a.request?.completedAt}`, pass: a.request?.status === 'REWARDED' && a.request?.mappingSource === 'AWAY_WALL' && a.request?.completedAt === 35000, events: 'HIDE DEQ RECEIPT(32000,35000) SHOW DEQ RESTORE×8 TICK' });
     const b = run(mk(), [ev.receipt(32000, 35001), ...show(35001)], 'formal'); // drift = tol+1
@@ -238,26 +238,34 @@ export function runBoundary(): BoundaryCaseResult[] {
     });
   }
 
-  // BND-13: NEWGEN isolation — quota day/used counters and claimed reports survive
-  // the generation reset (no quota resurrection for a regressed business day).
+  // BND-13: NEWGEN isolation — only a confirmed DELETE may start a new epoch; the
+  // new save starts with a fresh quota/report/identity surface, while a same-save
+  // clock generation change (CRASH) must keep quota usage.
   {
     const cfg = { ...CFG, speedDailyLimit: 1 };
     const seed = () => initialState({ cursor: B0 + 1000, highWater: B0 + 1000, mono: 0, wall: B0 + 1000 });
     const done = run(seed(), [ev.begin(100, B0 + 1100), ev.launch(150, B0 + 1150), ev.receipt(250, B0 + 1250), ev.tick(300, B0 + 1300)], 'formal', cfg);
-    const afterGen = run(done, [{ k: 'NEWGEN', m: 400, w: B0 + 30_000 }], 'formal', cfg);
+    const deleted = run(done, [{ k: 'DELETE', m: 350, w: B0 + 1350 }], 'formal', cfg);
+    const afterGen = run(deleted, [{ k: 'NEWGEN', m: 400, w: B0 + 30_000 }], 'formal', cfg);
     const t = runTrace(afterGen, [ev.begin(500, B0 + 30_100)], 'formal', cfg);
     push({
-      id: 'BND-13a', name: 'NEWGEN on the same business day does not reset the SPEED quota', expect: 'AD_LIMIT',
-      actual: `${t.rejected[0] ?? 'accepted'} used=${JSON.stringify(t.final.quota.usedByDay)}`,
-      pass: t.rejected[0] === 'AD_LIMIT' && t.final.quota.usedByDay['20000']?.SPEED === 1,
-      events: 'SPEED reward then NEWGEN(same day) then BEGIN_AD',
+      id: 'BND-13a', name: 'confirmed DELETE + NEWGEN starts a fresh SPEED quota', expect: 'CREATED, usedByDay empty',
+      actual: `${t.rejected[0] ?? t.final.request?.status} used=${JSON.stringify(t.final.quota.usedByDay)}`,
+      pass: t.rejected[0] === undefined && t.final.request?.status === 'CREATED' && Object.keys(t.final.quota.usedByDay).length === 0,
+      events: 'SPEED reward, DELETE, NEWGEN(same day), BEGIN_AD',
     });
-    const regressed = runTrace(afterGen, [{ k: 'NEWGEN', m: 600, w: B0 - 1_000 }, ev.begin(700, B0 - 500)], 'formal', cfg);
+    const illegal = runTrace(done, [{ k: 'NEWGEN', m: 400, w: B0 + 30_000 }], 'formal', cfg);
     push({
-      id: 'BND-13b', name: 'NEWGEN to a regressed business day cannot reopen quota', expect: 'CLOCK_ERROR',
-      actual: regressed.rejected[1] ?? 'accepted',
-      pass: regressed.rejected[1] === 'CLOCK_ERROR',
-      events: 'NEWGEN(w day 19999) then BEGIN_AD',
+      id: 'BND-13b', name: 'NEWGEN without a confirmed DELETE is rejected', expect: 'NOT_DELETED',
+      actual: illegal.rejected[0] ?? 'accepted', pass: illegal.rejected[0] === 'NOT_DELETED',
+      events: 'NEWGEN without DELETE',
+    });
+    const crashed = run(done, [{ k: 'CRASH', m: 400, w: B0 + 1400 }], 'formal', cfg);
+    push({
+      id: 'BND-13c', name: 'same-save clock generation change keeps quota usage', expect: 'usedByDay[20000].SPEED=1',
+      actual: JSON.stringify(crashed.quota.usedByDay),
+      pass: crashed.quota.usedByDay['20000']?.SPEED === 1 && crashed.epoch === 1,
+      events: 'SPEED reward then CRASH (same save)',
     });
   }
 

@@ -48,16 +48,54 @@ export function projectBasis(basis: Basis | undefined, m: number, w: number, cfg
   return SAFE(L) ? L : undefined;
 }
 
-export function openOffline(s: ModelState, start: number, cfg: Config, validators: 'be009' | 'r3'): boolean {
+export function openOffline(s: ModelState, start: number, cfg: Config, validators: 'be009' | 'r3', reuseSeq = false): boolean {
   if (validators === 'be009' && start > s.cursor) return false; // frozen save-validation: startedAt <= cursorMs
   const allowance = cfg.allowance;
   const deadline = start + allowance;
   if (!SAFE(deadline)) return false;
+  const seq = reuseSeq ? s.nextSeq : s.nextObjectSeq;
   const session: OfflineSession = {
-    id: `${s.epoch}:offline:${s.nextSeq}`, startedAt: start, allowance, deadline, settledUntil: start,
+    id: `${s.epoch}:offline:${seq}`, startedAt: start, allowance, deadline, settledUntil: start,
+    acc: { fishingMs: 0, pausedMs: 0, lostMs: 0 },
   };
   s.offline = session;
+  if (!reuseSeq) s.nextObjectSeq = seq + 1; // independent identity sequence (MR2-P1-03)
   return true;
+}
+
+/** Report identity derives from the session identity (frozen application.ts:1492-1508). */
+export function reportIdFor(sessionId: string): string {
+  return sessionId.replace(':offline:', ':report:');
+}
+
+/**
+ * Frozen OFFLINE settlement: advance only up to the locked target (never beyond),
+ * accrue the settled time into the model accumulator and move settledUntil.
+ * `advance.ts:25-30` forbids advancing past a target below the deadline.
+ */
+export function settleOffline(s: ModelState, target: number): void {
+  const o = s.offline;
+  if (!o) return;
+  const horizon = Math.min(target, o.deadline, o.target ?? o.deadline);
+  if (!SAFE(horizon) || horizon <= s.cursor) return;
+  const elapsed = horizon - s.cursor;
+  o.acc.pausedMs += elapsed;
+  o.settledUntil = horizon;
+  advanceTo(s, horizon, 'OFFLINE_REPORT');
+}
+
+/**
+ * Frozen WORLD_ONLY advance: world time only, no fishing gains. Time beyond the
+ * deadline is recorded as lostMs (save-validation offline.timeline).
+ */
+export function advanceWorldOnly(s: ModelState, target: number): void {
+  const o = s.offline;
+  if (!SAFE(target) || target <= s.cursor) return;
+  if (o) {
+    const lost = target - Math.max(s.cursor, o.deadline);
+    if (lost > 0) o.acc.lostMs += lost;
+  }
+  advanceTo(s, target, 'WORLD_ONLY');
 }
 
 export function freeze(s: ModelState, reason: string): void {

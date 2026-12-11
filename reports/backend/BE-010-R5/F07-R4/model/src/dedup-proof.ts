@@ -107,35 +107,37 @@ function pair(id: string, field: string, kind: PairResult['kind'], provenance: s
   return { id, field, kind, provenance, oldKeyEqual: okEq, newKeyDistinct: nkDiff, differs, detail, outcomeA, outcomeB };
 }
 
-// helper: IL-01 formal replay prefix
+// helper: IL-01 formal replay prefix (matches the directed scenario, incl. FINAL_IO)
+const IL01_FULL: Event[] = [
+  { k: 'BEGIN_AD', m: 1100, w: 2100, target: 'SPEED' },
+  { k: 'LAUNCH', m: 1150, w: 2150 },
+  EV.hide(1200, 2200),
+  EV.deqH(1210, 2210),
+  EV.show(3200, 4200),
+  EV.deqS(3210, 4210),
+  EV.rs(3220, 4220),
+  EV.rs(3230, 4230),
+  EV.hide(3300, 4300),
+  EV.rs(3400, 4400),
+  EV.deqH(3410, 4410),
+  EV.show(5400, 6400),
+  EV.deqS(5410, 6410),
+  EV.rs(5420, 6420),
+  EV.rs(5430, 6430),
+  EV.rs(5440, 6440),
+  EV.rs(5450, 6450),
+  EV.rs(5460, 6460),
+  { k: 'FINAL_IO', outcome: 'OK', m: 5470, w: 6470 },
+  EV.rs(5480, 6480),
+  EV.rs(5490, 6490),
+  EV.rs(5500, 6500),
+  { k: 'RECEIPT', result: 'COMPLETED', m: 5510, w: 6510 },
+  EV.tick(5520, 6520),
+];
+
 function il01Prefix(upto: number): { s: ModelState; m: number; w: number } {
   const seed = seedPF();
-  const full: Event[] = [
-    { k: 'BEGIN_AD', m: 1100, w: 2100, target: 'SPEED' },
-    { k: 'LAUNCH', m: 1150, w: 2150 },
-    EV.hide(1200, 2200),
-    EV.deqH(1210, 2210),
-    EV.show(3200, 4200),
-    EV.deqS(3210, 4210),
-    EV.rs(3220, 4220),
-    EV.rs(3230, 4230),
-    EV.hide(3300, 4300),
-    EV.rs(3400, 4400),
-    EV.deqH(3410, 4410),
-    EV.show(5400, 6400),
-    EV.deqS(5410, 6410),
-    EV.rs(5420, 6420),
-    EV.rs(5430, 6430),
-    EV.rs(5440, 6440),
-    EV.rs(5450, 6450),
-    EV.rs(5460, 6460),
-    EV.rs(5470, 6470),
-    EV.rs(5480, 6480),
-    EV.rs(5490, 6490),
-    { k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 },
-    EV.tick(5510, 6510),
-  ];
-  const slice = full.slice(0, upto);
+  const slice = IL01_FULL.slice(0, upto);
   const s = replay(seed, slice, 'formal');
   const last = slice[slice.length - 1];
   return { s, m: last ? last.m : 0, w: last ? last.w : 1000 };
@@ -155,11 +157,11 @@ export function runDedupProof(): { pairs: PairResult[]; summary: { total: number
   }
   // 2) restore.showVersion
   {
-    const a = il01Prefix(6);
+    const a = il01Prefix(13); // through the second DEQUEUE_SHOW (restore START)
     const bState = clone(a.s);
     bState.restore!.showVersion = a.s.restore!.showVersion + 2;
-    const cont = [EV.rs(3240, 4240), EV.rs(3250, 4250), EV.rs(3260, 4260), EV.rs(3270, 4270), EV.rs(3280, 4280), EV.rs(3290, 4290)];
-    pairs.push(pair('DP-02', 'restore.showVersion', 'transition', 'IL-01 replay up to DEQUEUE_SHOW (restore START); RESUME gates on showVersion', node(a), mkNode(bState, a.m, a.w), cont, 'formal'));
+    const cont = IL01_FULL.slice(13);
+    pairs.push(pair('DP-02', 'restore.showVersion', 'transition', 'IL-01 replay through the second DEQUEUE_SHOW; RESUME gates on showVersion', node(a), mkNode(bState, a.m, a.w), cont, 'formal'));
   }
   // 3) offline.deadline (behavior) — counterfactual but structurally legal fields
   {
@@ -181,14 +183,7 @@ export function runDedupProof(): { pairs: PairResult[]; summary: { total: number
     const a = il01Prefix(2); // after LAUNCH
     const bState = clone(a.s);
     bState.request!.anchor!.w += 2500; // still INV-T11 legal (createdAt/createdMono unchanged)
-    const cont = [
-      EV.hide(1200, 2200), EV.deqH(1210, 2210), EV.show(3200, 4200), EV.deqS(3210, 4210),
-      EV.rs(3220, 4220), EV.rs(3230, 4230), EV.hide(3300, 4300), EV.rs(3400, 4400),
-      EV.deqH(3410, 4410), EV.show(5400, 6400), EV.deqS(5410, 6410),
-      EV.rs(5420, 6420), EV.rs(5430, 6430), EV.rs(5440, 6440), EV.rs(5450, 6450),
-      EV.rs(5460, 6460), EV.rs(5470, 6470), EV.rs(5480, 6480), EV.rs(5490, 6490),
-      { k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 }, EV.tick(5510, 6510),
-    ];
+    const cont = IL01_FULL.slice(2);
     pairs.push(pair('DP-04', 'request.anchor.w (wall cross-check tie)', 'transition', 'IL-01 replay up to LAUNCH; only anchor.w shifted +2500 (INV-T11 still clean)', node(a), mkNode(bState, a.m, a.w), cont, 'formal'));
   }
   // 5) request.anchor.m + createdMono (watchdog due untouched)
@@ -197,14 +192,7 @@ export function runDedupProof(): { pairs: PairResult[]; summary: { total: number
     const bState = clone(a.s);
     bState.request!.anchor!.m += 1000;
     bState.request!.createdMono += 1000; // INV-T11 stays clean; watchdog.dueMono deliberately untouched
-    const cont = [
-      EV.hide(1200, 2200), EV.deqH(1210, 2210), EV.show(3200, 4200), EV.deqS(3210, 4210),
-      EV.rs(3220, 4220), EV.rs(3230, 4230), EV.hide(3300, 4300), EV.rs(3400, 4400),
-      EV.deqH(3410, 4410), EV.show(5400, 6400), EV.deqS(5410, 6410),
-      EV.rs(5420, 6420), EV.rs(5430, 6430), EV.rs(5440, 6440), EV.rs(5450, 6450),
-      EV.rs(5460, 6460), EV.rs(5470, 6470), EV.rs(5480, 6480), EV.rs(5490, 6490),
-      { k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 }, EV.tick(5510, 6510),
-    ];
+    const cont = IL01_FULL.slice(2);
     pairs.push(pair('DP-05', 'request.anchor.m + createdMono', 'transition', 'IL-01 replay up to LAUNCH; anchor.m/createdMono shifted together (front line changes)', node(a), mkNode(bState, a.m, a.w), cont, 'formal'));
   }
   // 6) older notification (outside the last-3 window of the v1 key)
@@ -231,11 +219,11 @@ export function runDedupProof(): { pairs: PairResult[]; summary: { total: number
   // 8) receipt mapping only (assertion-level: same-state comparison catches this
   //    pair, but a dedup merge would silently drop the corrupted variant)
   {
-    const prev = il01Prefix(21); // state before RECEIPT
-    const legal = replay(prev.s, [{ k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 }], 'formal');
+    const prev = il01Prefix(22); // state before RECEIPT
+    const legal = replay(prev.s, [{ k: 'RECEIPT', result: 'COMPLETED', m: 5510, w: 6510 }], 'formal');
     const bState = clone(legal);
     if (bState.receipt && bState.receipt.mapping.ok) bState.receipt = { ...bState.receipt, mapping: { ok: true, logical: (bState.receipt.mapping.logical as number) + 1000, source: bState.receipt.mapping.source } };
-    pairs.push(pair('DP-08', 'receipt mapping after registration', 'assertion', 'IL-01 replay through RECEIPT; only the receipt copy differs (pendingReceipt untouched)', mkNode(legal, 5500, 6500), mkNode(bState, 5500, 6500), null, 'formal'));
+    pairs.push(pair('DP-08', 'receipt mapping after registration', 'assertion', 'IL-01 replay through MIGRATE; only the receipt copy differs (pendingReceipt untouched)', mkNode(legal, 5510, 6510), mkNode(bState, 5510, 6510), null, 'formal'));
   }
   // 9) MR-P2-02: node step budget — executable against the enumerator's own keys
   //    and its continuation-budget rule (budgetAllows is called by enumerate()).

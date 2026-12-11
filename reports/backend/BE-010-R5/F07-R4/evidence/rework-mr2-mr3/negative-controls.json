@@ -1,0 +1,378 @@
+{
+ "mutations": [
+  {
+   "id": "MUT-01",
+   "rev": "REV-01",
+   "detected": true,
+   "detail": "unexpected frozen persistence"
+  },
+  {
+   "id": "MUT-02",
+   "rev": "REV-03",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-03",
+   "rev": "REV-02",
+   "detected": true,
+   "detail": "unexpected frozen persistence"
+  },
+  {
+   "id": "MUT-04",
+   "rev": "REV-04",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-05",
+   "rev": "REV-05",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-06",
+   "rev": "REV-06",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-07",
+   "rev": "PC-04/T14",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-08",
+   "rev": "PC-04/T08",
+   "detected": true,
+   "detail": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "MUT-09",
+   "rev": "REW-01/T06",
+   "detected": true,
+   "detail": "Expected values to be strictly deep-equal:"
+  },
+  {
+   "id": "MUT-10",
+   "rev": "MR2-P1-01/T10",
+   "detected": true,
+   "detail": "target must stay immutable across HIDE/SHOW"
+  },
+  {
+   "id": "MUT-11",
+   "rev": "MR3-P1-01/T16",
+   "detected": true,
+   "detail": "recovery must not open a new offline session"
+  },
+  {
+   "id": "MUT-12",
+   "rev": "MR3-P2-01/T16",
+   "detected": true,
+   "detail": "the 3.3s recovery tail must be persisted"
+  },
+  {
+   "id": "MUT-13",
+   "rev": "MR2-P1-02/T15",
+   "detected": true,
+   "detail": "new epoch never inherits old reports"
+  },
+  {
+   "id": "MUT-14",
+   "rev": "MR2-P1-03/T15",
+   "detected": true,
+   "detail": "report ids must be unique"
+  },
+  {
+   "id": "MUT-15",
+   "rev": "MR2-P1-02/T15",
+   "detected": true,
+   "detail": "same-generation crash must not clear quota"
+  }
+ ],
+ "probes": [
+  {
+   "inv": "INV-T01",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T01:completedAt outside window | INV-T01:completedAt beyond business cursor"
+  },
+  {
+   "inv": "INV-T01",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T01:completedAt first set without a registered pending receipt | INV-T13:SPEED reward not attributed to the initiation-day quota"
+  },
+  {
+   "inv": "INV-T01",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T01:completedAt on non-PROVEN birth LEGACY"
+  },
+  {
+   "inv": "INV-T02",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T02:cursor regressed 2000->1000"
+  },
+  {
+   "inv": "INV-T03",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T03:active PF line has no matching anchor generation"
+  },
+  {
+   "inv": "INV-T03",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T03:active PF line has no matching anchor generation"
+  },
+  {
+   "inv": "INV-T04",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T04:AHEAD_UNEXPLAINED without frozen persistence"
+  },
+  {
+   "inv": "INV-T05",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T05:duplicate claim version 1"
+  },
+  {
+   "inv": "INV-T06",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T06:hidden with no offline / tail / pending claim / queued hide"
+  },
+  {
+   "inv": "INV-T07",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T07:SHOWING without session/receipt evidence"
+  },
+  {
+   "inv": "INV-T08",
+   "detected": true,
+   "legacyDetected": true,
+   "detail": "INV-T08:pending mapping differs from registered mapping"
+  },
+  {
+   "inv": "INV-T08",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T08:registered mapping {\"ok\":true,\"logical\":7500,\"source\":\"FRONT_LINEAR\"} != independently recomputed {\"ok\":false,\"reason\":\"AD_TIME_UNVERIFIED\"}"
+  },
+  {
+   "inv": "INV-T09",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T09:expiresAt-createdAt=99000 != timeout | INV-T07:SHOWING without session/receipt evidence"
+  },
+  {
+   "inv": "INV-T10",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T10:offline.startedAt>settledUntil 2000>1500 | INV-T10:offline.settledUntil>cursor 1500>1000 | INV-T10:untargeted session already settled | INV-T10:offline acc does not match settled time | INV-T15:nextObjectSeq 1 not ahead of used sequence 1"
+  },
+  {
+   "inv": "INV-T10",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T10:offline.target>deadline 2000>1500 | INV-T15:nextObjectSeq 1 not ahead of used sequence 9"
+  },
+  {
+   "inv": "INV-T10",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T10:offline.target mutated 1200->1300 | INV-T15:nextObjectSeq 1 not ahead of used sequence 9"
+  },
+  {
+   "inv": "INV-T10",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T10:offline acc does not match settled time | INV-T15:nextObjectSeq 1 not ahead of used sequence 9"
+  },
+  {
+   "inv": "INV-T10",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T10:report 1:report:1: WORLD_ONLY before settledUntil | INV-T15:nextObjectSeq 1 not ahead of used sequence 1"
+  },
+  {
+   "inv": "INV-T11",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T09:expiresAt-createdAt=60001 != timeout | INV-T11:createdAt != anchor.L | INV-T07:SHOWING without session/receipt evidence"
+  },
+  {
+   "inv": "INV-T12",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T12:claim 1 consumed with outcome FORGOTTEN"
+  },
+  {
+   "inv": "INV-T13",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T13:REWARDED without COMPLETED"
+  },
+  {
+   "inv": "INV-T13",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T13:terminal request rewarded twice | INV-T13:SPEED reward not attributed to the initiation-day quota"
+  },
+  {
+   "inv": "INV-T13",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T13:REWARDED/COMPLETED commit counts diverged | INV-T13:GOLD reward without a single report-claim transition"
+  },
+  {
+   "inv": "INV-T13",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T13:REWARDED/COMPLETED commit counts diverged | INV-T13:SPEED reward not attributed to the initiation-day quota"
+  },
+  {
+   "inv": "INV-T13",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T13:quota day watermark regressed"
+  },
+  {
+   "inv": "INV-T14",
+   "detected": true,
+   "legacyDetected": true,
+   "detail": "INV-T14:migrated while frozen by MIGRATION_FAILED"
+  },
+  {
+   "inv": "INV-T14",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T14:MIGRATED with open responsibility: activeAd"
+  },
+  {
+   "inv": "INV-T14",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T14:MIGRATED with open responsibility: hidden,hideQueue,pendingClaim"
+  },
+  {
+   "inv": "INV-T15",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T10:reports overlap 1:report:1 / 1:report:1 | INV-T15:duplicate report id 1:report:1 | INV-T15:duplicate session id 1:offline:1"
+  },
+  {
+   "inv": "INV-T15",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T15:new epoch inherited old save reports"
+  },
+  {
+   "inv": "INV-T15",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T15:quota usage cleared within the same epoch"
+  },
+  {
+   "inv": "INV-T16",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T15:nextObjectSeq 1 not ahead of used sequence 1 | INV-T16:recovery tail coexists with an offline session"
+  },
+  {
+   "inv": "INV-T16",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T06:hidden with no offline / tail / pending claim / queued hide | INV-T16:tail cleared outside a legal RUNNING boundary"
+  },
+  {
+   "inv": "INV-T16",
+   "detected": true,
+   "legacyDetected": false,
+   "detail": "INV-T16:tail advanced by a non-WORLD_ONLY mode"
+  }
+ ],
+ "positives": [
+  {
+   "inv": "INV-T01",
+   "ok": true
+  },
+  {
+   "inv": "INV-T02",
+   "ok": true
+  },
+  {
+   "inv": "INV-T03",
+   "ok": true
+  },
+  {
+   "inv": "INV-T04",
+   "ok": true
+  },
+  {
+   "inv": "INV-T05",
+   "ok": true
+  },
+  {
+   "inv": "INV-T06",
+   "ok": true
+  },
+  {
+   "inv": "INV-T07",
+   "ok": true
+  },
+  {
+   "inv": "INV-T08",
+   "ok": true
+  },
+  {
+   "inv": "INV-T09",
+   "ok": true
+  },
+  {
+   "inv": "INV-T10",
+   "ok": true
+  },
+  {
+   "inv": "INV-T11",
+   "ok": true
+  },
+  {
+   "inv": "INV-T12",
+   "ok": true
+  },
+  {
+   "inv": "INV-T13",
+   "ok": true
+  },
+  {
+   "inv": "INV-T14",
+   "ok": true
+  },
+  {
+   "inv": "INV-T15",
+   "ok": true
+  },
+  {
+   "inv": "INV-T16",
+   "ok": true
+  }
+ ],
+ "legalControls": [
+  {
+   "id": "LC-T01-il01-consumed-terminal",
+   "ok": true,
+   "violations": []
+  },
+  {
+   "id": "LC-T01-constructed-consumed-terminal",
+   "ok": true,
+   "violations": []
+  }
+ ]
+}

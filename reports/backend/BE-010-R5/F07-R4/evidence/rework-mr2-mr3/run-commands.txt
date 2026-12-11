@@ -1,0 +1,9 @@
+Round: BE-010-R5-A2-F07-R4 MR2/MR3 rework (2026-12-11, Asia/Taipei)
+Working dir: reports/backend/BE-010-R5/F07-R4/model
+Shell: Git Bash on Windows 10; execution node (process.version): v24.20.0 win32 x64
+Note: the QoderCN agent host banner is not the execution environment.
+Commands and exit codes:
+1) node src/run-all.ts            -> exit 0 (stdout: model-verification.log)
+2) node --test test/model.test.ts -> exit 0 (9 tests / 9 pass / 0 fail; stdout: model-tests.log)
+3) node src/gen-evidence.ts       -> exit 0 (stdout: evidence-generation.log)
+Generated at (UTC): 2026-12-11T05:42:39Z

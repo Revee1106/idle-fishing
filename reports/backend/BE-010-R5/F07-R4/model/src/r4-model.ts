@@ -9,6 +9,7 @@ import {
 import {
   advanceTo, closeActive, projectBasis, openOffline, freeze, markAhead, pushDiag,
   findNotifications, showNotification, showLogicalAt, explainAhead, commitCompletedReward,
+  settleOffline, advanceWorldOnly, reportIdFor,
 } from './engine-common.ts';
 
 const ACTIVE = new Set(['CREATED', 'SHOWING', 'COMPLETED']);
@@ -26,8 +27,15 @@ export interface R4Options {
   receiptDoubleWrite?: boolean;   // MUT-08: consistent corruption of receipt AND pendingReceipt
   finalClearsSession?: boolean;   // MUT-09: REW-01 legacy behavior — FINAL while hidden closes
                                   // the session and leaves the hidden interval unowned (INV-T06)
-  lockNoTargetUpdate?: boolean;   // MUT-10: pre-fix LOCK — target locked once and never extended
-                                  // when a later SHOW resumes the interrupted settlement
+  lockExtendsTarget?: boolean;    // MUT-10: withdrawn R4 candidate — the locked target is
+                                  // extended by a later SHOW (frozen target must stay immutable)
+  recoverSynthesizesOffline?: boolean; // MUT-11: MR3-P1-01 legacy — same-process RECOVER
+                                  // synthesizes a new offline in the background (forbidden)
+  skipWorldTail?: boolean;        // MUT-12: MR3-P2-01 legacy — post-final SHOW skips the
+                                  // WORLD_ONLY tail persistence (forbidden)
+  newgenInheritsOld?: boolean;    // MUT-13: MR2-P1-02 legacy — NEWGEN keeps old reports/quota
+  reuseObjectSeq?: boolean;       // MUT-14: MR2-P1-03 legacy — offline/report reuse ad nextSeq
+  genChangeClearsQuota?: boolean; // MUT-15: same-save clock generation change wipes quota
 }
 const NO_OPTIONS: R4Options = {};
 
@@ -165,10 +173,13 @@ function realCoveredReports(s: ModelState, x: number, y: number): boolean {
   return s.reports.some(r => r.startedAt <= x && r.endedAt >= y);
 }
 
-function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | undefined, cfg: Config, opts: R4Options = NO_OPTIONS, showDone = false, mX = 0, wX = 0): 'OWNED' | 'ZERO' | 'AHEAD' | 'CLOCK_ERROR' | 'FROZEN' | 'NOOP' {
+function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | undefined, cfg: Config, opts: R4Options = NO_OPTIONS, showDone = false, mX = 0, wX = 0): 'OWNED' | 'ZERO' | 'AHEAD' | 'CLOCK_ERROR' | 'FROZEN' | 'NOOP' | 'TAIL' {
   if (s.persistence === 'FROZEN') return 'FROZEN';
   const claim = s.claims[claimIndex];
   if (!claim || claim.consumed) return 'NOOP';
+  // MR3: a same-process recovery tail already owns the hidden interval; it must not
+  // be converted into a new offline session or a new allowance.
+  if (s.tail && !s.offline) return 'TAIL';
   if (s.offline) {
     if (s.offline.startedAt <= s.cursor) return 'OWNED';
     return explainAhead(s, s.cursor, s.offline.startedAt) === 'UNEXPLAINED' ? 'AHEAD' : 'OWNED';
@@ -203,7 +214,7 @@ function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | unde
     }
     if (claim.a !== undefined && start > claim.a && !realCoveredReports(s, claim.a, start)) return 'AHEAD';
   }
-  if (!openOffline(s, start, cfg, 'be009')) return 'CLOCK_ERROR';
+  if (!openOffline(s, start, cfg, 'be009', opts.reuseObjectSeq === true)) return 'CLOCK_ERROR';
   return 'OWNED';
 }
 
@@ -344,6 +355,7 @@ function arbitrate(s: ModelState, m: number, w: number, cfg: Config, port: PortK
 
 function migrateGate(s: ModelState): 'OK' | 'DEFER' | 'FAILED' {
   if (!s.visible || s.hideQueue > 0 || s.claims.some(c => !c.consumed)) return 'DEFER';
+  if (s.tail) return 'DEFER'; // a recovery tail owns an open interval (MR3)
   if (adActive(s)) return 'FAILED'; // BE10-OBS-A guard, kept as-is
   if (s.offline) return 'DEFER';
   return 'OK';
@@ -380,45 +392,54 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
         s.restore = undefined;
         return;
       }
-      if (!s.offline && r.synth && w > s.cursor) {
-        if (!openOffline(s, s.cursor, cfg, 'be009')) { freeze(s, 'SAVE_CORRUPT'); s.restore = undefined; return; }
+      if (!s.offline && r.synth === 'COLD' && w > s.cursor) {
+        // Accepted cold-start synthesis (owner-accepted cross-restart limitation).
+        if (!openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true)) { freeze(s, 'SAVE_CORRUPT'); s.restore = undefined; return; }
+      }
+      if (!s.offline && r.synth !== 'COLD' && (w > s.cursor || r.synth === 'RECOVER')) {
+        // MR3: post-final / uncertain-adoption responsibility is a WORLD_ONLY tail.
+        // A same-process RECOVER never synthesizes a new offline session.
+        if (!s.tail) {
+          const lastClaim = [...s.claims].reverse().find(c => !c.consumed || c.outcome === 'TAIL');
+          s.tail = {
+            reason: r.synth === 'RECOVER' ? 'UNCERTAIN_ADOPTED' : 'RECOVERY_ONLY',
+            originCursor: s.cursor,
+            ...(lastClaim ? { claimVersion: lastClaim.version } : {}),
+            persistedThrough: s.cursor,
+          };
+        }
+        if (s.visible) {
+          const worldTarget = Math.max(s.cursor, w);
+          if (!opts.skipWorldTail && worldTarget > s.cursor) advanceWorldOnly(s, worldTarget);
+          s.tail.persistedThrough = Math.max(s.tail.persistedThrough, s.cursor);
+        } else if (opts.recoverSynthesizesOffline && r.synth === 'RECOVER') {
+          // MUT-11: legacy bug — synthesize an offline session while still hidden.
+          if (!openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true)) { freeze(s, 'SAVE_CORRUPT'); s.restore = undefined; return; }
+        } else {
+          s.phase = 'BACKGROUND';
+          s.restore = undefined;
+          return;
+        }
       }
       r.step = s.offline ? 'LOCK' : 'RESUME';
       return;
     }
     case 'LOCK': {
-      // MR-P1-01: the target is a monotone settlement horizon, not a one-shot lock.
-      // A restore interrupted by HIDE keeps the session; the next SHOW resumes it and
-      // must extend the horizon to its own sample so the second background interval
-      // is settled via OFFLINE_REPORT (bounded by deadline, never regressing).
-      // MUT-10 keeps the pre-fix one-shot behavior for the negative control.
+      // Frozen one-shot lock: the first SHOW fixes target=min(w,deadline); later
+      // SHOWs never change it (save-validation.ts:518-526, advance.ts:25-30).
+      // MUT-10 keeps the withdrawn R4 candidate monotone extension for the control.
       if (s.offline) {
         const limit = Math.min(w, s.offline.deadline);
-        if (opts.lockNoTargetUpdate) {
-          if (s.offline.target === undefined) s.offline.target = limit;
-        } else {
-          s.offline.target = s.offline.target === undefined ? limit : Math.max(s.offline.target, limit);
-        }
+        if (s.offline.target === undefined) s.offline.target = limit;
+        else if (opts.lockExtendsTarget) s.offline.target = Math.max(s.offline.target, limit);
       }
       r.step = 'ADV_OFFLINE';
       return;
     }
     case 'ADV_OFFLINE': {
-      // MR-P1-01: a SHOW may arrive between LOCK and ADV_OFFLINE (notifications are
-      // legal between restore sub-steps). Its wall sample is the true settlement
-      // horizon of the background interval ("OFFLINE 至 deadline,其后 WORLD_ONLY 至
-      // b", ownership matrix §5.4), so extend the target to the latest such SHOW
-      // before advancing — still monotone and bounded by the deadline.
-      // MUT-10 keeps the pre-fix one-shot horizon for the negative control.
-      if (s.offline && !opts.lockNoTargetUpdate) {
-        for (const n of s.notifications) {
-          if (n.kind !== 'SHOW' || !(n.wall > s.offline.startedAt) || n.wall > w) continue;
-          const lim = Math.min(n.wall, s.offline.deadline);
-          s.offline.target = s.offline.target === undefined ? lim : Math.max(s.offline.target, lim);
-        }
-      }
-      if (s.offline && s.offline.target !== undefined && s.cursor < s.offline.target) {
-        advanceTo(s, s.offline.target, 'OFFLINE_REPORT');
+      // Frozen settlement: OFFLINE only up to the immutable locked target.
+      if (s.offline && s.offline.target !== undefined) {
+        settleOffline(s, s.offline.target);
       }
       if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; } // interruption keeps the session
       r.step = 'ADV_WORLD';
@@ -431,7 +452,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
           Math.abs(w - worldAtSample) <= cfg.tol) {
         r.basis = { L: worldAtSample, m, w };
       } else r.basis = null;
-      if (worldTarget > s.cursor) advanceTo(s, worldTarget, 'WORLD_ONLY');
+      advanceWorldOnly(s, worldTarget); // no fishing gains; lostMs only beyond deadline
       if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; }
       r.step = 'FINAL';
       return;
@@ -440,22 +461,36 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       const session = s.offline;
       if (!session) { r.step = 'RESUME'; return; }
       if (!s.visible && !opts.finalClearsSession) {
-        // REW-01 fix: a hidden app must not finalize the interval on the recovery
-        // tail. Keep the open session (same rule as the ADV_OFFLINE interruption),
-        // so the ongoing hidden interval stays owned; a later visible recovery
-        // merges both intervals into one non-overlapping report (CE-10 semantics).
+        // A hidden app must not finalize the interval; the open session (with its
+        // immutable target) stays owned and a later visible recovery continues it.
         s.phase = 'BACKGROUND';
         s.restore = undefined;
         return;
       }
-      s.reports.push({
-        id: `${s.epoch}:report:${s.nextSeq}`, startedAt: session.startedAt, endedAt: s.cursor, deadline: session.deadline,
-        // Model placeholder for the locked reward value; the formal economy computes it in R5-B.
-        adRewardGold: 100, claimExpiresAt: s.cursor + cfg.goldClaimWindowMs, adClaimed: false,
-      });
-      s.offline = undefined;
-      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; } // MUT-09 legacy: interval #2 left unowned
-      r.step = 'RESUME';
+      const reportId = reportIdFor(session.id);
+      const report = {
+        id: reportId, sessionId: session.id, startedAt: session.startedAt, endedAt: s.cursor,
+        deadline: session.deadline, settledUntil: session.settledUntil,
+        ...(session.target === undefined ? {} : { target: session.target }),
+        fromSession: true, adRewardGold: 100,
+        claimExpiresAt: s.cursor + cfg.goldClaimWindowMs, adClaimed: false,
+      };
+      if (!s.visible) {
+        // MUT-09 legacy: hidden final closes the session and leaves interval #2 unowned.
+        s.reports.push(report);
+        s.offline = undefined;
+        s.phase = 'BACKGROUND';
+        s.restore = undefined;
+        return;
+      }
+      // Physical commit/result separation (MR3): the candidate is submitted first;
+      // FINAL_IO decides OK / IO_FAIL / UNCERTAIN_APPLIED / UNCERTAIN_NOT_APPLIED.
+      s.pendingFinal = { report, reportId };
+      r.step = 'FINAL_WAIT';
+      return;
+    }
+    case 'FINAL_WAIT': {
+      // The physical commit result has not arrived yet; stay in the wait state.
       return;
     }
     case 'RESUME': {
@@ -469,6 +504,9 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       return;
     }
     case 'MIGRATE': {
+      // A visible restore tail has just persisted the WORLD_ONLY remainder; it no
+      // longer blocks the (already gated) migration step.
+      if (s.visible && !s.offline) s.tail = undefined;
       runMigrate(s);
       s.phase = s.visible ? 'RUNNING' : 'BACKGROUND';
       s.restore = undefined;
@@ -524,12 +562,16 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         }
         if (port === 'formal') {
           if (s.persistence !== 'READY') return { s };
-          s.restore = { step: 'START', synth: false, snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: vShow };
+          s.restore = { step: 'START', synth: 'NONE', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: vShow };
           return { s };
         }
         const notif = showNotification(s, vShow);
         const m = notif ? notif.mono : ev.m;
         const w = notif ? notif.wall : ev.w;
+        if (s.tail && s.visible) {
+          advanceWorldOnly(s, Math.max(s.cursor, w));
+          s.tail = undefined;
+        }
         if (s.phase === 'RUNNING' && !s.offline) {
           resumeAdTime(s, vShow, m, w, null, cfg);
           return { s };
@@ -540,6 +582,36 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
       case 'RESTORE_STEP': {
         if (!s.restore) return { s: sIn, rejected: 'NO_RESTORE' };
         applyRestoreStep(s, ev, cfg, port, opts);
+        return { s };
+      }
+      case 'FINAL_IO': {
+        const pf = s.pendingFinal;
+        if (!pf) return { s: sIn, rejected: 'NO_PENDING_FINAL' };
+        if (ev.outcome === 'OK' || ev.outcome === 'UNCERTAIN_APPLIED') {
+          // The physical candidate is on disk (history may still be unconfirmed).
+          s.reports.push(pf.report);
+          s.offline = undefined;
+          s.pendingFinal = undefined;
+          if (ev.outcome === 'UNCERTAIN_APPLIED') freeze(s, 'SAVE_UNCERTAIN');
+          // The report is confirmed but no legal RUNNING boundary exists yet: the
+          // remaining interval is a WORLD_ONLY tail (no offline/allowance/gains).
+          s.tail = {
+            reason: 'POST_FINAL_COMMITTED', reportId: pf.reportId,
+            originCursor: pf.report.endedAt, persistedThrough: s.cursor,
+          };
+          if (ev.outcome === 'UNCERTAIN_APPLIED' || !s.visible) {
+            s.phase = 'BACKGROUND';
+            s.restore = undefined;
+            return { s };
+          }
+          if (s.restore?.step === 'FINAL_WAIT') s.restore.step = 'RESUME';
+          return { s };
+        }
+        // IO_FAIL / UNCERTAIN_NOT_APPLIED: the report is not durable; keep the session.
+        freeze(s, ev.outcome === 'IO_FAIL' ? 'SAVE_IO' : 'SAVE_UNCERTAIN');
+        s.pendingFinal = undefined;
+        s.restore = undefined;
+        s.phase = 'BACKGROUND';
         return { s };
       }
       case 'TICK':
@@ -650,9 +722,18 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.storageReason = undefined;
         s.clockFrozen = false;
         if (port === 'formal') {
-          s.restore = { step: 'START', synth: true, snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: s.version };
+          // Same-process recovery NEVER synthesizes an offline session (MR3-P1-01).
+          s.restore = { step: 'START', synth: 'RECOVER', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: s.version };
+        } else if (s.offline) {
+          s.phase = 'OFFLINE_SETTLING';
+        } else if (s.tail) {
+          if (s.visible) {
+            advanceWorldOnly(s, Math.max(s.cursor, ev.w));
+            s.tail = undefined;
+            s.phase = 'RUNNING';
+          } else s.phase = 'BACKGROUND';
         } else {
-          s.phase = s.offline ? 'OFFLINE_SETTLING' : 'RUNNING';
+          s.phase = 'RUNNING';
         }
         return { s };
       }
@@ -666,11 +747,15 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.advanceLedger = [];
         s.basisLedger = [];
         s.restore = undefined;
+        s.tail = undefined;
+        s.pendingFinal = undefined;
         s.persistence = 'READY';
         s.clockFrozen = false;
+        if (opts.genChangeClearsQuota) { s.quota = { day: businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes), usedByDay: {} }; s.reports = []; } // MUT-15
         pushDiag(s, 'COLD_START');
         if (port === 'formal') {
-          s.restore = { step: 'START', synth: true, snapWall: ev.w, snapMono: ev.m, basis: null };
+          // Accepted cold-start synthesis remains the sole frozen synthesize path.
+          s.restore = { step: 'START', synth: 'COLD', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: s.version };
         } else {
           s.phase = s.offline ? 'OFFLINE_SETTLING' : 'RUNNING';
         }
@@ -698,10 +783,16 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.pendingReceipt = undefined;
         s.watchdog = undefined;
         s.claims = [];
+        s.tail = undefined;
+        s.pendingFinal = undefined;
         s.time = { mode: 'UN', anchors: [], gen: s.time.gen + 1, fallback: { C: s.cursor, m: ev.m } };
         return { s };
       }
       case 'NEWGEN': {
+        // MR2-P1-02: only a confirmed DELETED save may start a new generation; the
+        // new epoch clears reports, quota, identity sequences and every in-memory ad
+        // artifact. Same-save clock generation changes (CRASH) do NOT clear them.
+        if (!s.deleted && !opts.newgenInheritsOld) return { s: sIn, rejected: 'NOT_DELETED' };
         s.deleted = false;
         s.epoch += 1;
         s.cursor = ev.w;
@@ -713,6 +804,16 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.receipt = undefined;
         s.pendingReceipt = undefined;
         s.watchdog = undefined;
+        s.tail = undefined;
+        s.pendingFinal = undefined;
+        if (!opts.newgenInheritsOld) {
+          s.reports = [];
+          s.quota = { day: businessDay(ev.w, cfg.quotaTimezoneOffsetMinutes), usedByDay: {} };
+          s.rewards = { gold: 0, quota: 0, completed: 0, rewarded: 0 };
+          s.nextSeq = 1;
+          s.nextObjectSeq = 1;
+          s.lastTerminalSeq = 0;
+        }
         s.time = { mode: 'PF', anchors: [{ gen: ++s.time.gen, L: ev.w, m: ev.m, w: ev.w }], gen: s.time.gen, active: { L: ev.w, m: ev.m, w: ev.w } };
         s.phase = 'RUNNING';
         s.persistence = 'READY';

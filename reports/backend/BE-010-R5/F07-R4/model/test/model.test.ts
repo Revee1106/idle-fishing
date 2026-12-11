@@ -24,12 +24,12 @@ test('negative controls: every injected mutation is rejected by the scenario ora
   for (const r of results) assert.ok(r.detected, `${r.id} ${r.rev} must be detected`);
 });
 
-test('invariant probes: every INV-T01..T14 is detected, PC-04 strengthened probes beat the legacy checker', () => {
+test('invariant probes: every INV-T01..T16 is detected, PC-04/MR strengthened probes beat the legacy checker', () => {
   const results = runProbes();
   assert.equal(results.length, PROBES.length);
   for (const r of results) assert.ok(r.detected, `${r.inv} probe must be detected`);
   const covered = new Set(results.map(r => r.inv));
-  for (let i = 1; i <= 14; i += 1) assert.ok(covered.has(`INV-T${String(i).padStart(2, '0')}`), `INV-T${i} must have a probe`);
+  for (let i = 1; i <= 16; i += 1) assert.ok(covered.has(`INV-T${String(i).padStart(2, '0')}`), `INV-T${i} must have a probe`);
   // the PC-04 double-write and migration-gate probes are NOT caught by the legacy checks
   const t08 = results.filter(r => r.inv === 'INV-T08');
   const t14 = results.filter(r => r.inv === 'INV-T14');
@@ -54,7 +54,7 @@ test('legal controls: the oracle does not falsely reject legal consumed-receipt 
 
 test('invariant positive triggers: every INV has a passing legal scenario', () => {
   const results = runPositives();
-  assert.equal(results.length, 14);
+  assert.equal(results.length, 16);
   for (const r of results) assert.ok(r.ok, `${r.inv} positive trigger must pass`);
 });
 
@@ -63,7 +63,7 @@ test('time/behavior boundary matrix (§5.4) passes, including cross-day/GOLD eli
   assert.ok(results.length >= 15);
   for (const r of results) assert.ok(r.pass, `${r.id} ${r.name}: expect=${r.expect} actual=${r.actual}`);
   const ids = new Set(results.map(r => r.id));
-  for (const id of ['BND-09b', 'BND-09c', 'BND-09d', 'BND-10', 'BND-11a', 'BND-11b', 'BND-11c', 'BND-12', 'BND-13a', 'BND-13b']) {
+  for (const id of ['BND-09b', 'BND-09c', 'BND-09d', 'BND-10', 'BND-11a', 'BND-11b', 'BND-11c', 'BND-12', 'BND-13a', 'BND-13b', 'BND-13c']) {
     assert.ok(ids.has(id), `${id} (cross-day/GOLD) must be covered`);
   }
 });

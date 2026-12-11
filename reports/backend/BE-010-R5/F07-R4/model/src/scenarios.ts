@@ -68,11 +68,19 @@ export function restoreSteps(m: number, w: number, n = 8): Event[] {
   return Array.from({ length: n }, () => ({ k: 'RESTORE_STEP' as const, m, w }));
 }
 
+/** Full formal restore with a physical final commit result: START, LOCK,
+ *  ADV_OFFLINE, ADV_WORLD, FINAL, FINAL_IO(OK), RESUME, CONCLUDE, MIGRATE. */
+export function restoreFull(m: number, w: number, outcome: 'OK' | 'UNCERTAIN_APPLIED' | 'IO_FAIL' | 'UNCERTAIN_NOT_APPLIED' = 'OK'): Event[] {
+  const steps = Array.from({ length: 5 }, () => ({ k: 'RESTORE_STEP' as const, m, w }));
+  const tailSteps = Array.from({ length: 3 }, () => ({ k: 'RESTORE_STEP' as const, m, w }));
+  return [...steps, { k: 'FINAL_IO', outcome, m, w }, ...tailSteps];
+}
+
 /** Seed a gold-eligible offline report (model placeholder value, not the formal economy). */
 export function seedGoldReport(s: ModelState, endedAt: number, id = 'seed:report:1', cfg: Config = CFG): ModelState {
   s.reports.push({
-    id, startedAt: Math.max(0, endedAt - 60_000), endedAt, deadline: endedAt + cfg.allowance,
-    adRewardGold: 100, claimExpiresAt: endedAt + cfg.goldClaimWindowMs, adClaimed: false,
+    id, sessionId: `seed:offline:${id}`, startedAt: Math.max(0, endedAt - 60_000), endedAt, deadline: endedAt + cfg.allowance,
+    settledUntil: endedAt, fromSession: false, adRewardGold: 100, claimExpiresAt: endedAt + cfg.goldClaimWindowMs, adClaimed: false,
   });
   return s;
 }
@@ -113,7 +121,7 @@ export const CE01 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 4100, w: 1000 }, // online gate rejects a 3000ms wall rollback
     { k: 'SHOW', m: 10000, w: 11000 },
     { k: 'DEQUEUE_SHOW', m: 10000, w: 11000 },
-    ...restoreSteps(10000, 11000),
+    ...restoreFull(10000, 11000),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -138,7 +146,7 @@ export const CE02A = (): Scenario => ({
     { k: 'SHOW', m: 600, w: 11100 },
     { k: 'DEQUEUE_HIDE', m: 600, w: 11100 },
     { k: 'DEQUEUE_SHOW', m: 600, w: 11100 },
-    ...restoreSteps(600, 11100),
+    ...restoreFull(600, 11100),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -160,7 +168,7 @@ export const CE02B = (): Scenario => ({
     { k: 'SHOW', m: 400, w: 10900 },
     { k: 'DEQUEUE_HIDE', m: 400, w: 10900 },
     { k: 'DEQUEUE_SHOW', m: 400, w: 10900 },
-    ...restoreSteps(400, 10900),
+    ...restoreFull(400, 10900),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -181,7 +189,7 @@ export const CE03 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 200, w: 15000 },
     { k: 'SHOW', m: 65000, w: 75000 },
     { k: 'DEQUEUE_SHOW', m: 65000, w: 75000 },
-    ...restoreSteps(65000, 75000),
+    ...restoreFull(65000, 75000),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -273,7 +281,7 @@ export const CE07 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 100, w: 7500 },  // still inside the rollback window
     { k: 'DEQUEUE_HIDE', m: 300, w: 11500 }, // wall recovered; R3 still uses claim.wall=7000
     { k: 'DEQUEUE_SHOW', m: 200, w: 11000 },
-    ...restoreSteps(200, 11000),
+    ...restoreFull(200, 11000),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -298,7 +306,7 @@ export const CE08 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 1000, w: 2000 },
     { k: 'SHOW', m: 63000, w: 58500 },  // real 62s, wall 2500ms slow
     { k: 'DEQUEUE_SHOW', m: 63000, w: 58500 },
-    ...restoreSteps(63000, 58500),
+    ...restoreFull(63000, 58500),
     { k: 'RECEIPT', result: 'COMPLETED', m: 63500, w: 59000 },
     { k: 'TICK', m: 63500, w: 59000 },
   ],
@@ -331,31 +339,37 @@ export const CE09 = (): Scenario => ({
 });
 
 export const CE10 = (): Scenario => ({
-  id: 'CE-10', title: 'REV-10: claim-to-SHOW pairing and interrupted restore keep interval ownership',
+  id: 'CE-10', title: 'REV-10: claim-to-SHOW pairing; a HIDE during restore is a TAIL (no legal RUNNING yet)',
   port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
   events: [
     { k: 'HIDE', m: 100, w: 1100 },
     { k: 'SHOW', m: 100, w: 1100 },
     { k: 'DEQUEUE_HIDE', m: 100, w: 1100 }, // paired b = 1100 -> true zero
     { k: 'DEQUEUE_SHOW', m: 100, w: 1100 },
-    { k: 'RESTORE_STEP', m: 200, w: 1200 },
-    { k: 'RESTORE_STEP', m: 200, w: 1200 },
+    { k: 'RESTORE_STEP', m: 200, w: 1200 }, // START: WORLD_ONLY tail to 1200, then RESUME
+    { k: 'RESTORE_STEP', m: 200, w: 1200 }, // RESUME -> CONCLUDE
     { k: 'HIDE', m: 6000, w: 6100 },        // second HIDE while SHOW1 is still finishing
-    { k: 'RESTORE_STEP', m: 6000, w: 6100 },
-    { k: 'RESTORE_STEP', m: 6000, w: 6100 },
-    { k: 'DEQUEUE_HIDE', m: 6000, w: 6100 },
+    { k: 'RESTORE_STEP', m: 6000, w: 6100 }, // CONCLUDE -> MIGRATE
+    { k: 'RESTORE_STEP', m: 6000, w: 6100 }, // MIGRATE: hidden -> BACKGROUND, tail retained
+    { k: 'DEQUEUE_HIDE', m: 6000, w: 6100 }, // tail owns the interval -> TAIL, no new offline
     { k: 'SHOW', m: 9000, w: 9100 },
     { k: 'DEQUEUE_SHOW', m: 9000, w: 9100 },
-    ...restoreSteps(9000, 9100),
+    { k: 'RESTORE_STEP', m: 9000, w: 9100 }, // START: WORLD_ONLY tail to 9100
+    { k: 'RESTORE_STEP', m: 9000, w: 9100 }, // RESUME
+    { k: 'RESTORE_STEP', m: 9000, w: 9100 }, // CONCLUDE
+    { k: 'RESTORE_STEP', m: 9000, w: 9100 }, // MIGRATE -> RUNNING, tail cleared
   ],
   checkR4: s => {
     noFrozen(s);
+    assert.equal(s.phase, 'RUNNING');
+    assert.equal(s.offline, undefined);
+    assert.equal(s.tail, undefined);
+    assert.equal(s.reports.length, 0, 'no legal RUNNING boundary existed when HIDE2 arrived');
     assert.equal(s.claims[0]!.outcome, 'ZERO');
-    assert.equal(s.claims[1]?.outcome, 'OWNED');
-    assert.equal(s.reports.length, 1);
-    assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [7000, 9100]);
-    assert.deepEqual(reportLedger(s), [{ from: 7000, to: 9100, mode: 'OFFLINE_REPORT' }],
-      'single merged interval settled exactly once via OFFLINE_REPORT');
+    assert.equal(s.claims[1]?.outcome, 'TAIL');
+    assert.equal(s.cursor, 9100);
+    const last = s.advanceLedger[s.advanceLedger.length - 1];
+    assert.deepEqual([last?.from, last?.to, last?.mode], [1200, 9100, 'WORLD_ONLY']);
   },
   checkR3: s => {
     assert.equal(s.persistence, 'FROZEN', 'R3 wall fallback breaks the interleaving');
@@ -390,7 +404,7 @@ export const LC01 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 100, w: 1100 },
     { k: 'SHOW', m: 500, w: 1500 },
     { k: 'DEQUEUE_SHOW', m: 500, w: 1500 },
-    ...restoreSteps(500, 1500),
+    ...restoreFull(500, 1500),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -437,7 +451,7 @@ export const LC07 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 1000, w: 2000 },
     { k: 'SHOW', m: 31000, w: 31000 },
     { k: 'DEQUEUE_SHOW', m: 31000, w: 31000 },
-    ...restoreSteps(31000, 31000),
+    ...restoreFull(31000, 31000),
     { k: 'RECEIPT', result: 'COMPLETED', m: 31500, w: 31500 },
     { k: 'TICK', m: 31500, w: 31500 },
   ],
@@ -459,12 +473,12 @@ export const LC10B = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 100, w: 1100 },
     { k: 'SHOW', m: 500, w: 1500 },
     { k: 'DEQUEUE_SHOW', m: 500, w: 1500 },
-    ...restoreSteps(500, 1500),
+    ...restoreFull(500, 1500),
     { k: 'HIDE', m: 3000, w: 1500 },
     { k: 'DEQUEUE_HIDE', m: 3000, w: 1500 },
     { k: 'SHOW', m: 6000, w: 6000 },
     { k: 'DEQUEUE_SHOW', m: 6000, w: 6000 },
-    ...restoreSteps(6000, 6000),
+    ...restoreFull(6000, 6000),
   ],
   checkR4: s => {
     noFrozen(s);
@@ -492,39 +506,40 @@ export const IL01 = (): Scenario => ({
     { k: 'DEQUEUE_HIDE', m: 1210, w: 2210 },                  // open offline (IO/confirm micro step)
     { k: 'SHOW', m: 3200, w: 4200 },                          // flip S1
     { k: 'DEQUEUE_SHOW', m: 3210, w: 4210 },                  // restore START (formal port)
-    { k: 'RESTORE_STEP', m: 3220, w: 4220 },                  // START -> LOCK
-    { k: 'RESTORE_STEP', m: 3230, w: 4230 },                  // LOCK -> ADV_OFFLINE
+    { k: 'RESTORE_STEP', m: 3220, w: 4220 },                  // START
+    { k: 'RESTORE_STEP', m: 3230, w: 4230 },                  // LOCK target=4230 (immutable)
     { k: 'HIDE', m: 3300, w: 4300 },                          // flip H2 while restore in flight
-    { k: 'RESTORE_STEP', m: 3400, w: 4400 },                  // ADV_OFFLINE -> interrupted (IO obstacle window)
+    { k: 'RESTORE_STEP', m: 3400, w: 4400 },                  // ADV_OFFLINE -> settled to target, interruption
     { k: 'DEQUEUE_HIDE', m: 3410, w: 4410 },                  // reuse open session (confirm)
     { k: 'SHOW', m: 5400, w: 6400 },                          // flip S2
     { k: 'DEQUEUE_SHOW', m: 5410, w: 6410 },                  // new restore START
-    { k: 'RESTORE_STEP', m: 5420, w: 6420 },                  // START -> LOCK
-    { k: 'RESTORE_STEP', m: 5430, w: 6430 },                  // LOCK -> ADV_OFFLINE
-    { k: 'RESTORE_STEP', m: 5440, w: 6440 },                  // ADV_OFFLINE -> ADV_WORLD
-    { k: 'RESTORE_STEP', m: 5450, w: 6450 },                  // ADV_WORLD -> FINAL
-    { k: 'RESTORE_STEP', m: 5460, w: 6460 },                  // FINAL -> RESUME
-    { k: 'RESTORE_STEP', m: 5470, w: 6470 },                  // RESUME -> CONCLUDE
-    { k: 'RESTORE_STEP', m: 5480, w: 6480 },                  // CONCLUDE -> MIGRATE
-    { k: 'RESTORE_STEP', m: 5490, w: 6490 },                  // MIGRATE -> done
-    { k: 'RECEIPT', result: 'COMPLETED', m: 5500, w: 6500 },  // ext 3 (other, receipt)
-    { k: 'TICK', m: 5510, w: 6510 },                          // ext 4 (other, confirm -> reward)
+    { k: 'RESTORE_STEP', m: 5420, w: 6420 },                  // START
+    { k: 'RESTORE_STEP', m: 5430, w: 6430 },                  // LOCK (target stays 4230)
+    { k: 'RESTORE_STEP', m: 5440, w: 6440 },                  // ADV_OFFLINE (already at target)
+    { k: 'RESTORE_STEP', m: 5450, w: 6450 },                  // ADV_WORLD -> 6450 (WORLD_ONLY)
+    { k: 'RESTORE_STEP', m: 5460, w: 6460 },                  // FINAL candidate
+    { k: 'FINAL_IO', outcome: 'OK', m: 5470, w: 6470 },       // physical commit result
+    { k: 'RESTORE_STEP', m: 5480, w: 6480 },                  // RESUME
+    { k: 'RESTORE_STEP', m: 5490, w: 6490 },                  // CONCLUDE
+    { k: 'RESTORE_STEP', m: 5500, w: 6500 },                  // MIGRATE -> RUNNING
+    { k: 'RECEIPT', result: 'COMPLETED', m: 5510, w: 6510 },  // ext 3 (other, receipt)
+    { k: 'TICK', m: 5520, w: 6520 },                          // ext 4 (other, confirm -> reward)
   ],
   checkR4: s => {
     noFrozen(s);
     assert.equal(s.visible, true);
     assert.equal(s.reports.length, 1);
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2200, 6450]);
-    // MR-P1-01 settlement coverage: both background intervals settle via
-    // OFFLINE_REPORT up to the SHOW2 processing sample (6430); only the genuine
-    // post-SHOW recovery tail is WORLD_ONLY, and nothing is settled twice.
+    // Frozen target lock: OFFLINE only up to the first locked target (4230); the
+    // second hidden interval and the post-SHOW tail are WORLD_ONLY (no gains).
     assert.deepEqual(reportLedger(s), [
       { from: 2200, to: 4230, mode: 'OFFLINE_REPORT' },
-      { from: 4230, to: 6430, mode: 'OFFLINE_REPORT' },
-      { from: 6430, to: 6450, mode: 'WORLD_ONLY' },
-    ], 'merged report fully settled; second background interval is OFFLINE_REPORT');
+      { from: 4230, to: 6450, mode: 'WORLD_ONLY' },
+    ], 'OFFLINE to the immutable target; WORLD_ONLY covers the rest');
+    assert.equal(s.reports[0]!.settledUntil, 4230);
+    assert.equal(s.reports[0]!.target, 4230);
     assert.equal(s.request?.status, 'REWARDED');
-    assert.equal(s.request?.completedAt, 6500);
+    assert.equal(s.request?.completedAt, 6510);
     assert.equal(s.rewards.quota, 1);
     assert.equal(s.rewards.rewarded, 1);
     assert.equal(s.claims[0]!.outcome, 'OWNED');
@@ -566,11 +581,10 @@ export const IL02 = (): Scenario => ({
 // --------------------------------------------------------- preserved contracts
 
 export const COLD01 = (): Scenario => ({
-  id: 'COLD-01', title: 'cold start with historical lag: BEGIN_AD succeeds, untrusted receipt ends FAILED/AD_TIME_UNVERIFIED without reward (r4-time-evidence:358-381 contract)',
-  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  id: 'COLD-01', title: 'cold start with historical lag on the custom port: BEGIN_AD succeeds, untrusted receipt ends FAILED/AD_TIME_UNVERIFIED without reward (r4-time-evidence:358-381 contract)',
+  port: 'custom', seed: () => seedPF(), requireCleanInvariants: true,
   events: [
-    { k: 'CRASH', m: 0, w: 1000 },
-    ...restoreSteps(100, 1100),
+    { k: 'CRASH', m: 0, w: 1000 },                         // custom port: no restoreForeground, adTime stays UN
     { k: 'TICK', m: 150, w: 1300 },                         // wall offset vs the fallback line: no exact C==w alignment
     { k: 'BEGIN_AD', m: 200, w: 1350, target: 'SPEED' },   // C>wall after cold start -> CURSOR birth
     { k: 'LAUNCH', m: 250, w: 1400 },
@@ -604,27 +618,32 @@ export const MRG01 = (): Scenario => ({
 });
 
 export const GEN01 = (): Scenario => ({
-  id: 'GEN-01', title: 'NEWGEN isolation: business day/gen reset keeps prior reward counts but clears the ad request and claims',
+  id: 'GEN-01', title: 'NEWGEN isolation: confirmed DELETE then a new epoch clears reports, quotas, sequences and ad state',
   port: 'custom', seed: () => seedGoldReport(seedUnproven(17000, 17000, 0, 17000), 17000, 'seed:gold:gen01'), requireCleanInvariants: true,
   events: [
     { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD', reportId: 'seed:gold:gen01' },
     { k: 'LAUNCH', m: 150, w: 17100 },
     { k: 'RECEIPT', result: 'COMPLETED', m: 250, w: 17200 },
     { k: 'TICK', m: 300, w: 17250 },
+    { k: 'DELETE', m: 350, w: 17260 },
     { k: 'NEWGEN', m: 400, w: 60000 },
   ],
   checkR4: s => {
     noFrozen(s);
     assert.equal(s.epoch, 2);
     assert.equal(s.request, undefined);
+    assert.equal(s.session, undefined);
     assert.equal(s.claims.length, 0);
-    assert.equal(s.rewards.gold, 1);
-    assert.equal(s.rewards.rewarded, 1);
+    assert.equal(s.reports.length, 0, 'new epoch never inherits old reports');
+    assert.equal(s.rewards.gold, 0);
+    assert.equal(s.rewards.rewarded, 0);
+    assert.deepEqual(s.quota.usedByDay, {});
+    assert.equal(s.quota.day, Math.floor((60000 + 480 * 60000) / 86400000));
+    assert.equal(s.nextSeq, 1);
+    assert.equal(s.nextObjectSeq, 1);
+    assert.equal(s.lastTerminalSeq, 0);
     assert.equal(s.cursor, 60000);
     assert.equal(s.time.mode, 'PF');
-    // new-generation isolation: the claimed report stays claimed (one-time key
-    // survives the generation reset), so the same report can never pay twice.
-    assert.equal(s.reports.find(r => r.id === 'seed:gold:gen01')?.adClaimed, true);
   },
   checkR3: () => { /* informational R3 baseline run only */ },
 });
@@ -648,30 +667,31 @@ export const DEL01 = (): Scenario => ({
 });
 
 export const REW01 = (): Scenario => ({
-  id: 'REW-01', title: 'hidden recovery FINAL must keep the session (interval #2 ownership) and merge into one report on the next visible recovery',
+  id: 'REW-01', title: 'hidden recovery FINAL keeps the session and its immutable target; the rest is WORLD_ONLY',
   port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
   events: [
     { k: 'HIDE', m: 1000, w: 2000 },
     { k: 'DEQUEUE_HIDE', m: 1000, w: 2000 },   // OWNED: offline(2000) opens
     { k: 'SHOW', m: 1500, w: 2500 },
     { k: 'DEQUEUE_SHOW', m: 1500, w: 2500 },   // restore START
-    { k: 'RESTORE_STEP', m: 1600, w: 2600 },
-    { k: 'RESTORE_STEP', m: 1700, w: 2700 },
-    { k: 'RESTORE_STEP', m: 1800, w: 2800 },   // ADV_OFFLINE -> ADV_WORLD
-    { k: 'RESTORE_STEP', m: 1900, w: 2900 },   // ADV_WORLD -> FINAL
+    { k: 'RESTORE_STEP', m: 1600, w: 2600 },   // START
+    { k: 'RESTORE_STEP', m: 1700, w: 2700 },   // LOCK target=2700 (immutable)
+    { k: 'RESTORE_STEP', m: 1800, w: 2800 },   // ADV_OFFLINE -> settled to target
+    { k: 'RESTORE_STEP', m: 1900, w: 2900 },   // ADV_WORLD -> 2900
     { k: 'HIDE', m: 2000, w: 3000 },           // interval #2 begins while FINAL is pending
     { k: 'DEQUEUE_HIDE', m: 2100, w: 3100 },   // reuse the open session (BE-009)
-    { k: 'RESTORE_STEP', m: 2200, w: 3200 },   // FINAL while hidden: session must stay open (REW-01 fix)
+    { k: 'RESTORE_STEP', m: 2200, w: 3200 },   // FINAL while hidden: session must stay open
     { k: 'SHOW', m: 5000, w: 6000 },
     { k: 'DEQUEUE_SHOW', m: 5000, w: 6000 },
-    { k: 'RESTORE_STEP', m: 5100, w: 6100 },
-    { k: 'RESTORE_STEP', m: 5200, w: 6200 },
-    { k: 'RESTORE_STEP', m: 5300, w: 6300 },
-    { k: 'RESTORE_STEP', m: 5400, w: 6400 },
-    { k: 'RESTORE_STEP', m: 5500, w: 6500 },   // FINAL (visible): merged report [2000, 6400]
-    { k: 'RESTORE_STEP', m: 5600, w: 6600 },
-    { k: 'RESTORE_STEP', m: 5700, w: 6700 },
-    { k: 'RESTORE_STEP', m: 5800, w: 6800 },
+    { k: 'RESTORE_STEP', m: 5100, w: 6100 },   // START
+    { k: 'RESTORE_STEP', m: 5200, w: 6200 },   // LOCK keeps target=2700
+    { k: 'RESTORE_STEP', m: 5300, w: 6300 },   // ADV_OFFLINE (already at target)
+    { k: 'RESTORE_STEP', m: 5400, w: 6400 },   // ADV_WORLD -> 6400
+    { k: 'RESTORE_STEP', m: 5500, w: 6500 },   // FINAL candidate
+    { k: 'FINAL_IO', outcome: 'OK', m: 5600, w: 6600 },
+    { k: 'RESTORE_STEP', m: 5700, w: 6700 },   // RESUME
+    { k: 'RESTORE_STEP', m: 5800, w: 6800 },   // CONCLUDE
+    { k: 'RESTORE_STEP', m: 5900, w: 6900 },   // MIGRATE
   ],
   checkR4: s => {
     noFrozen(s);
@@ -679,20 +699,194 @@ export const REW01 = (): Scenario => ({
     assert.equal(s.phase, 'RUNNING');
     assert.equal(s.reports.length, 1);
     assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2000, 6400]);
-    // MR-P1-01 settlement coverage: the second background interval [2900,6200] must
-    // be settled via OFFLINE_REPORT (target extended by the second SHOW), not
-    // absorbed into a single WORLD_ONLY jump; the two WORLD entries are the genuine
-    // post-SHOW recovery tails (SHOW1 -> pipeline, SHOW2 -> pipeline).
+    // Frozen target lock: only [2000,2700] is OFFLINE; everything after the locked
+    // target (including the hidden interval #2) is WORLD_ONLY, not fishing income.
     assert.deepEqual(reportLedger(s), [
       { from: 2000, to: 2700, mode: 'OFFLINE_REPORT' },
       { from: 2700, to: 2900, mode: 'WORLD_ONLY' },
-      { from: 2900, to: 6200, mode: 'OFFLINE_REPORT' },
-      { from: 6200, to: 6400, mode: 'WORLD_ONLY' },
-    ], 'second hidden interval settled by OFFLINE_REPORT; no interval settled twice');
-    const offlineMax = Math.max(...reportLedger(s).filter(e => e.mode === 'OFFLINE_REPORT').map(e => e.to));
-    assert.ok(offlineMax >= 6000, 'OFFLINE coverage reaches the SHOW2 settlement sample');
+      { from: 2900, to: 6400, mode: 'WORLD_ONLY' },
+    ], 'OFFLINE only up to the immutable target; WORLD_ONLY covers the rest');
+    assert.equal(s.reports[0]!.settledUntil, 2700);
+    assert.equal(s.reports[0]!.target, 2700);
     assert.equal(s.offline, undefined);
     assert.ok(s.claims.every(c => c.consumed));
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+// -------------------------------------------------- MR2/MR3 (2026-12-11)
+
+export const MR2_TARGET = (): Scenario => ({
+  id: 'MR2-TARGET', title: 'MR2-P1-01: immutable target — HIDE during settlement, SHOW2 only extends the WORLD_ONLY tail',
+  port: 'formal', seed: () => seedPF({ cursor: 2000, highWater: 2000, mono: 0, wall: 2000 }), requireCleanInvariants: true,
+  events: [
+    { k: 'HIDE', m: 0, w: 2000 },
+    { k: 'DEQUEUE_HIDE', m: 100, w: 2100 },     // offline opens at C=2000
+    { k: 'SHOW', m: 6000, w: 8000 },
+    { k: 'DEQUEUE_SHOW', m: 6100, w: 8100 },
+    { k: 'RESTORE_STEP', m: 6200, w: 8200 },    // START
+    { k: 'RESTORE_STEP', m: 6300, w: 8100 },    // LOCK target=8100 (immutable)
+    { k: 'HIDE', m: 6400, w: 8200 },            // HIDE during settlement
+    { k: 'RESTORE_STEP', m: 6500, w: 8300 },    // ADV_OFFLINE settles to 8100, BACKGROUND
+    { k: 'DEQUEUE_HIDE', m: 6600, w: 8400 },    // reuse the open session
+    { k: 'SHOW', m: 11000, w: 17000 },
+    { k: 'DEQUEUE_SHOW', m: 11100, w: 17100 },
+    { k: 'RESTORE_STEP', m: 11200, w: 17200 },  // START
+    { k: 'RESTORE_STEP', m: 11300, w: 17300 },  // LOCK: target stays 8100
+    { k: 'RESTORE_STEP', m: 11400, w: 17400 },  // ADV_OFFLINE: already at target
+    { k: 'RESTORE_STEP', m: 11500, w: 17500 },  // ADV_WORLD -> 17500
+    { k: 'RESTORE_STEP', m: 11600, w: 17600 },  // FINAL candidate
+    { k: 'FINAL_IO', outcome: 'OK', m: 11700, w: 17700 },
+    { k: 'RESTORE_STEP', m: 11800, w: 17800 },  // RESUME
+    { k: 'RESTORE_STEP', m: 11900, w: 17900 },  // CONCLUDE
+    { k: 'RESTORE_STEP', m: 12000, w: 18000 },  // MIGRATE
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.reports.length, 1);
+    assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [2000, 17500]);
+    assert.equal(s.reports[0]!.target, 8100, 'target must stay immutable across HIDE/SHOW');
+    assert.equal(s.reports[0]!.settledUntil, 8100);
+    assert.deepEqual(reportLedger(s), [
+      { from: 2000, to: 8100, mode: 'OFFLINE_REPORT' },
+      { from: 8100, to: 17500, mode: 'WORLD_ONLY' },
+    ], 'second interval beyond the target is WORLD_ONLY (LIFE-T01/T03)');
+    assert.equal(s.offline, undefined);
+    assert.equal(s.claims[0]!.outcome, 'OWNED');
+    assert.equal(s.claims[1]?.outcome, 'OWNED');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const MR3_UNCERTAIN = (): Scenario => ({
+  id: 'MR3-UNCERTAIN', title: 'MR3-P1-01: UNCERTAIN final adopted in BACKGROUND must not synthesize a new offline',
+  port: 'formal', seed: () => seedPF({ cursor: 12000, highWater: 12000, mono: 0, wall: 12000 }), requireCleanInvariants: true,
+  events: [
+    { k: 'HIDE', m: 0, w: 12000 },
+    { k: 'DEQUEUE_HIDE', m: 100, w: 12100 },    // offline opens at 12000
+    { k: 'SHOW', m: 1000, w: 13000 },
+    { k: 'DEQUEUE_SHOW', m: 1100, w: 13100 },
+    { k: 'RESTORE_STEP', m: 1200, w: 13200 },   // START
+    { k: 'RESTORE_STEP', m: 1300, w: 13300 },   // LOCK target=13300
+    { k: 'RESTORE_STEP', m: 1400, w: 13400 },   // ADV_OFFLINE settles to 13300
+    { k: 'RESTORE_STEP', m: 1500, w: 13500 },   // ADV_WORLD -> 13500
+    { k: 'RESTORE_STEP', m: 1600, w: 13600 },   // FINAL candidate
+    { k: 'HIDE', m: 1700, w: 13700 },           // HIDE inside the commit window
+    { k: 'FINAL_IO', outcome: 'UNCERTAIN_APPLIED', m: 1800, w: 13800 },
+    { k: 'RECOVER', recovered: 'VALID', m: 1900, w: 24000 },
+    { k: 'RESTORE_STEP', m: 2000, w: 25000 },   // START (RECOVER): hidden -> tail, no offline
+    { k: 'TICK', m: 2100, w: 26000 },           // rejected (not RUNNING)
+    { k: 'SHOW', m: 2200, w: 27000 },
+    { k: 'DEQUEUE_SHOW', m: 2300, w: 27100 },
+    { k: 'RESTORE_STEP', m: 2400, w: 27200 },   // START: WORLD_ONLY tail to 27200
+    { k: 'RESTORE_STEP', m: 2500, w: 27300 },   // RESUME
+    { k: 'RESTORE_STEP', m: 2600, w: 27400 },   // CONCLUDE
+    { k: 'RESTORE_STEP', m: 2700, w: 27500 },   // MIGRATE -> RUNNING
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.reports.length, 1, 'no second report may be produced');
+    assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [12000, 13500]);
+    assert.equal(s.offline, undefined, 'recovery must not open a new offline session');
+    assert.equal(s.tail, undefined, 'tail clears only at the legal RUNNING boundary');
+    assert.equal(s.rewards.gold, 0);
+    assert.equal(s.rewards.quota, 0);
+    assert.equal(s.rewards.completed, 0);
+    assert.equal(s.rewards.rewarded, 0);
+    assert.equal(s.nextObjectSeq, 2, 'exactly one offline session identity was allocated');
+    const last = s.advanceLedger[s.advanceLedger.length - 1];
+    assert.deepEqual([last?.from, last?.to, last?.mode], [13500, 27200, 'WORLD_ONLY']);
+    assert.equal(s.claims[0]!.outcome, 'OWNED');
+    assert.equal(s.claims[1]?.outcome, 'TAIL');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const MR3_COMMITTED = (): Scenario => ({
+  id: 'MR3-COMMITTED', title: 'MR3-P2-01: a normal COMMITTED final must persist the WORLD_ONLY tail on the next SHOW',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'HIDE', m: 100, w: 1100 },
+    { k: 'DEQUEUE_HIDE', m: 100, w: 1100 },     // offline opens at 1100
+    { k: 'SHOW', m: 200, w: 1200 },
+    { k: 'DEQUEUE_SHOW', m: 200, w: 1200 },
+    { k: 'RESTORE_STEP', m: 300, w: 1300 },     // START
+    { k: 'RESTORE_STEP', m: 400, w: 1400 },     // LOCK target=1400
+    { k: 'RESTORE_STEP', m: 500, w: 1500 },     // ADV_OFFLINE settles to 1400
+    { k: 'RESTORE_STEP', m: 600, w: 1500 },     // ADV_WORLD -> 1600
+    { k: 'RESTORE_STEP', m: 700, w: 1600 },     // FINAL candidate
+    { k: 'HIDE', m: 800, w: 1700 },             // HIDE inside the commit window
+    { k: 'FINAL_IO', outcome: 'OK', m: 900, w: 1800 }, // report committed, BACKGROUND + tail
+    { k: 'SHOW', m: 1000, w: 4700 },
+    { k: 'DEQUEUE_SHOW', m: 1100, w: 4800 },
+    { k: 'RESTORE_STEP', m: 1200, w: 4900 },    // START: WORLD_ONLY tail 1600->4900
+    { k: 'RESTORE_STEP', m: 1300, w: 5000 },    // RESUME
+    { k: 'RESTORE_STEP', m: 1400, w: 5100 },    // CONCLUDE
+    { k: 'RESTORE_STEP', m: 1500, w: 5200 },    // MIGRATE -> RUNNING
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.reports.length, 1, 'no compensating second report');
+    assert.deepEqual([s.reports[0]!.startedAt, s.reports[0]!.endedAt], [1100, 1600]);
+    assert.equal(s.offline, undefined);
+    assert.equal(s.tail, undefined);
+    assert.equal(s.cursor, 4900, 'the 3.3s recovery tail must be persisted');
+    const worldEntries = s.advanceLedger.filter(e => e.mode === 'WORLD_ONLY' && e.from >= 1600);
+    assert.deepEqual(worldEntries, [{ from: 1600, to: 4900, mode: 'WORLD_ONLY' }],
+      'world tail persisted exactly once');
+    assert.equal(s.rewards.rewarded, 0);
+    assert.equal(s.claims[1]?.outcome, 'TAIL');
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const MR2_IDENTITY = (): Scenario => ({
+  id: 'MR2-IDENTITY', title: 'MR2-P1-03: adjacent sessions without ads get unique, session-derived report identities',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'HIDE', m: 0, w: 1100 },
+    { k: 'DEQUEUE_HIDE', m: 100, w: 1200 },     // offline 1 at 1100
+    { k: 'SHOW', m: 200, w: 1300 },
+    { k: 'DEQUEUE_SHOW', m: 300, w: 1400 },
+    ...restoreFull(400, 1500),
+    { k: 'HIDE', m: 1300, w: 2300 },
+    { k: 'DEQUEUE_HIDE', m: 1400, w: 2400 },     // offline 2 at 2300 (no ad in between)
+    { k: 'SHOW', m: 1500, w: 4000 },
+    { k: 'DEQUEUE_SHOW', m: 1600, w: 4100 },
+    ...restoreFull(1700, 4200),
+  ],
+  checkR4: s => {
+    noFrozen(s);
+    assert.equal(s.reports.length, 2);
+    const [r1, r2] = s.reports;
+    assert.notEqual(r1!.id, r2!.id, 'report ids must be unique');
+    assert.notEqual(r1!.sessionId, r2!.sessionId, 'session ids must be unique');
+    assert.equal(r1!.id, r1!.sessionId.replace(':offline:', ':report:'));
+    assert.equal(r2!.id, r2!.sessionId.replace(':offline:', ':report:'));
+    assert.ok(s.nextObjectSeq >= 3, 'independent object sequence advanced');
+    assert.equal(s.offline, undefined);
+    assert.equal(s.tail, undefined);
+  },
+  checkR3: () => { /* informational R3 baseline run only */ },
+});
+
+export const MR2_SAMEGEN = (): Scenario => ({
+  id: 'MR2-SAMEGEN', title: 'MR2-P1-02: a same-save clock generation change (crash) keeps quota and reports',
+  port: 'formal', seed: () => seedPF(), requireCleanInvariants: true,
+  events: [
+    { k: 'BEGIN_AD', m: 100, w: 1100, target: 'SPEED' },
+    { k: 'LAUNCH', m: 150, w: 1150 },
+    { k: 'RECEIPT', result: 'COMPLETED', m: 250, w: 1250 },
+    { k: 'TICK', m: 300, w: 1300 },
+    { k: 'CRASH', m: 400, w: 1400 },
+  ],
+  checkR4: s => {
+    const day = String(Math.floor((1300 + 480 * 60000) / 86400000));
+    assert.equal(s.epoch, 1, 'same save keeps its epoch');
+    assert.equal(s.rewards.quota, 1);
+    assert.equal(s.quota.usedByDay[day]?.SPEED, 1, 'same-generation crash must not clear quota');
+    assert.equal(s.quota.day, Number(day));
+    assert.ok(s.diag.includes('COLD_START'));
   },
   checkR3: () => { /* informational R3 baseline run only */ },
 });
@@ -701,4 +895,5 @@ export const ALL_SCENARIOS: Scenario[] = [
   CE01(), CE02A(), CE02B(), CE03(), CE04(), CE05(), CE06(), CE07(), CE08(), CE09(), CE10(), CE11(),
   LC01(), LC04(), LC07(), LC10B(),
   IL01(), IL02(), COLD01(), MRG01(), GEN01(), DEL01(), REW01(),
+  MR2_TARGET(), MR3_UNCERTAIN(), MR3_COMMITTED(), MR2_IDENTITY(), MR2_SAMEGEN(),
 ];

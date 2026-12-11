@@ -70,7 +70,11 @@ export function candidates(n: Node, allowCrash: boolean): Event[] {
   }
   if (s.hideQueue > 0) push({ k: 'DEQUEUE_HIDE', m: m + 50, w: w + 50 });
   if (s.showTasks.length > 0) push({ k: 'DEQUEUE_SHOW', m: m + 50, w: w + 50 });
-  if (s.restore) push({ k: 'RESTORE_STEP', m: m + 100, w: w + 100 });
+  if (s.restore && s.restore.step !== 'FINAL_WAIT') push({ k: 'RESTORE_STEP', m: m + 100, w: w + 100 });
+  if (s.pendingFinal) {
+    push({ k: 'FINAL_IO', outcome: 'OK', m: m + 100, w: w + 100 });
+    push({ k: 'FINAL_IO', outcome: 'UNCERTAIN_APPLIED', m: m + 100, w: w + 100 });
+  }
   if (s.watchdog) push({ k: 'WATCHDOG', m: s.watchdog.dueMono, w: w + Math.max(0, s.watchdog.dueMono - m) });
   if (s.persistence === 'FROZEN') push({ k: 'RECOVER', recovered: 'VALID', m: m + 100, w: w + 100 });
   if (s.phase === 'RUNNING' && !fifoBusy(s) && !n.migrateUsed) push({ k: 'MIGRATE', m: m + 100, w: w + 100 });
@@ -96,13 +100,15 @@ export function stateKeyV2(n: Node): string {
     s.hideQueue, s.showTasks,
     s.restore ?? null,
     s.offline ?? null,
+    s.tail ?? null,
+    s.pendingFinal ?? null,
     s.reports,
     s.request ?? null,
     s.session ?? null,
     s.receipt ?? null,
     s.pendingReceipt ?? null,
     s.watchdog ?? null,
-    s.nextSeq, s.lastTerminalSeq,
+    s.nextSeq, s.nextObjectSeq, s.lastTerminalSeq,
     s.epoch, s.deleted, s.migrateRequested ?? false, s.configVersion, s.rewards, s.quota,
     s.diag,
     s.advanceLedger, // explainAhead walks the full chain (bounded 32 at push site)
@@ -328,6 +334,9 @@ export function enumerate(port: 'formal' | 'custom', maxExternal = 7, maxSteps =
       if (r.s.request?.status === 'REWARDED') cover('REWARDED');
       if (r.s.reports.length > 0) cover('REPORT');
       if (r.s.offline) cover('OFFLINE_OPEN');
+      if (r.s.tail) cover('RECOVERY_TAIL');
+      if (r.s.pendingFinal) cover('FINAL_PENDING');
+      if (r.s.claims.some(c => c.outcome === 'TAIL')) cover('TAIL_CLAIM');
       if (r.s.phase === 'ERROR' && r.s.clockFrozen) cover('CLOCK_ERROR');
       if (r.s.diag.includes('AHEAD_UNEXPLAINED')) cover('AHEAD_UNEXPLAINED');
       if (r.s.deleted) cover('DELETED');
@@ -364,6 +373,7 @@ function formatEvent(e: Event): string {
     case 'RECEIPT': return `RECEIPT(${e.result})`;
     case 'LAUNCH': return 'LAUNCH';
     case 'RESTORE_STEP': return 'RESTORE_STEP';
+    case 'FINAL_IO': return `FINAL_IO(${e.outcome})`;
     case 'DEQUEUE_HIDE': return 'DEQ_H';
     case 'DEQUEUE_SHOW': return 'DEQ_S';
     case 'WATCHDOG': return 'WATCHDOG';
