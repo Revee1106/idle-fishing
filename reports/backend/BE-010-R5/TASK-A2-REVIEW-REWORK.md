@@ -1154,7 +1154,7 @@ Codex 子任务：CODEX_VALIDATION_REWORK_REQUIRED，已完成交付并由 GPT-6
 ### 1. 负责人授权与任务身份
 
 - 负责人原始授权依据（2026-12-11 当前对话）：“我opus5.5还有少量额度，你可以先拆一部分量少的比较困难的，我先让opus5.5设计”；随后明确要求提供可执行提示词。
-- 任务 ID：\`BE-010-F07-R4-MR3-P1-01-DESIGN\`；归属主任务：\`BE-010-R5-A2-F07-R4\`。
+- 任务 ID：`BE-010-F07-R4-MR3-P1-01-DESIGN`；归属主任务：`BE-010-R5-A2-F07-R4`。
 - 分配时间：2026-12-11 09:18（Asia/Taipei；具体执行启动时间待 Opus 回报）。
 - 分配者/项目主控：GPT-6.2；模型额度 UNKNOWN。
 - 新执行者：Opus 5.5（按负责人指定模型名称；实际平台选型、供应商路由、精确实例/子型号待执行时核验，未核实前不得声称已验证）。额度状态：负责人报告“少量”；精确剩余额度 UNKNOWN。
@@ -1164,22 +1164,22 @@ Codex 子任务：CODEX_VALIDATION_REWORK_REQUIRED，已完成交付并由 GPT-6
 
 ### 2. 固定交接基线
 
-- 本次分配前规范分支：\`dev/be-010\`。
-- 本次分配前完整远端 HEAD：\`d655481180d3b67cd9bf956ae51097e231af9ace\`。
-- 固定设计候选：\`0ddc4faef9d007a72a7d943acf788b874ed232f4\`。
-- BE-010 R4 固定生产源码：\`5d380120cdb4b39801c2265f0858feb801f1a508\`。
-- BE-009 冻结代码：\`03c64fc6e1057c9cee8c813450d1b43b447384f4\`。
-- Codex 原始专项验证证据归档：\`6aac6a7ec5d6dbf546448965f362a5804d5a81f7\`。
-- GPT-6.2 主控复核报告：\`990afa7892909308cc326fd1045596284d451a58\`。
-- 当前动态任务书：\`reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md\`。
-- 当前状态：\`BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED\`；\`MR3-P1-01\` 与 \`MR3-P2-01\` OPEN；原 \`MR2-P1-01～03\`、\`MR2-P2-01\` 均保留。
+- 本次分配前规范分支：`dev/be-010`。
+- 本次分配前完整远端 HEAD：`d655481180d3b67cd9bf956ae51097e231af9ace`。
+- 固定设计候选：`0ddc4faef9d007a72a7d943acf788b874ed232f4`。
+- BE-010 R4 固定生产源码：`5d380120cdb4b39801c2265f0858feb801f1a508`。
+- BE-009 冻结代码：`03c64fc6e1057c9cee8c813450d1b43b447384f4`。
+- Codex 原始专项验证证据归档：`6aac6a7ec5d6dbf546448965f362a5804d5a81f7`。
+- GPT-6.2 主控复核报告：`990afa7892909308cc326fd1045596284d451a58`。
+- 当前动态任务书：`reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`。
+- 当前状态：`BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED`；`MR3-P1-01` 与 `MR3-P2-01` OPEN；原 `MR2-P1-01～03`、`MR2-P2-01` 均保留。
 
 ### 3. 授权范围（仅设计分析）
 
 Opus 仅获准对 **MR3-P1-01：同进程 UNCERTAIN final 采纳后，在仍为 BACKGROUND 时错误开启新 offline/新额度并产生钓鱼收益** 进行小范围、高难度设计分析，并形成一份明确标注为非权威、待 GPT-6.2 主控复核的设计提案。
 
 唯一允许新增的交付文件：
-\`reports/backend/BE-010-R5/F07-R4/OPUS_MR3_P1_01_RECOVERY_TAIL_DESIGN_PROPOSAL.md\`
+`reports/backend/BE-010-R5/F07-R4/OPUS_MR3_P1_01_RECOVERY_TAIL_DESIGN_PROPOSAL.md`
 
 允许：
 - 只读检查已固定源码、模型、任务书、状态转换规范、验证轨迹和物理存档证据。
@@ -1191,7 +1191,7 @@ Opus 仅获准对 **MR3-P1-01：同进程 UNCERTAIN final 采纳后，在仍为 
 ### 4. 明确禁止
 
 - 不得修改生产源码、原测试、参考模型源码、公共契约、配置、BE-009 冻结协议、冻结代码或任何已批准基线。
-- 不得修改 \`STATE_TRANSITION_SPEC.md\`、\`R5_B_DESIGN_BASELINE.md\`、原任务书、主控报告、问题矩阵或其他权威文件；不得关闭/改写 MR2/MR3 缺陷。
+- 不得修改 `STATE_TRANSITION_SPEC.md`、`R5_B_DESIGN_BASELINE.md`、原任务书、主控报告、问题矩阵或其他权威文件；不得关闭/改写 MR2/MR3 缺陷。
 - 不得处理 MR3-P2-01 的完整修复设计；不得重新打开或扩大负责人已接受的特殊跨重启限制，不得宣称严格跨重启保证。
 - 不得更改一次性 target 锁定、allowance/deadline/extension 规则、现有离线收益规则、报告合并规则或广告资格规则。
 - 不得执行生产实现、DeepSeek 新整改、Codex 工程验证、独立审核、R5-B、FE-004、设计冻结、代码冻结、合并 main、创建 tag。
@@ -1200,12 +1200,12 @@ Opus 仅获准对 **MR3-P1-01：同进程 UNCERTAIN final 采纳后，在仍为 
 
 ### 5. 交付与 Git 要求
 
-- 唯一规范分支：\`dev/be-010\`。
+- 唯一规范分支：`dev/be-010`。
 - Opus 开始前必须确认实际远端 HEAD 精确等于本事件归档提交完成后由 GPT-6.2 提供的完整 SHA；若分支漂移必须停止，不得自动跟随或重基。
 - 仅新增上述唯一提案文件；不得修改或删除任何已有文件。
-- 工作完成后必须正常提交 Git 并推送 \`dev/be-010\`；不得 amend、rebase、force push 或创建其他分支/tag。
+- 工作完成后必须正常提交 Git 并推送 `dev/be-010`；不得 amend、rebase、force push 或创建其他分支/tag。
 - 推送后必须重新读取远端 SHA，确认远端 HEAD 与本地提交一致；检查 clean 工作区，并报告完整提交 SHA、唯一父提交 SHA、文件变更清单、测试/检查结果（本任务不应修改或运行生产测试）、模型身份及额度（未知填写 UNKNOWN）。
-- 若 Opus 环境不能访问 GitHub、权限不足、基线漂移或无法安全提交推送，必须标记 \`GITHUB_SYNC_PENDING\`，提供完整提案和待归档说明；不得声称已同步。
+- 若 Opus 环境不能访问 GitHub、权限不足、基线漂移或无法安全提交推送，必须标记 `GITHUB_SYNC_PENDING`，提供完整提案和待归档说明；不得声称已同步。
 
 ### 6. 完成状态与后续门禁
 
