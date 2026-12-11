@@ -66,7 +66,7 @@
 - **设计处置**：
   1. oracle 从初始已确认状态、独立读取冻结约束、原始通知/IO 确认、会话锁与实际进度**独立推导**每段期望（不调用转换函数）：无空洞/重叠、正确 epoch/session/mode、锁内 OFFLINE 累积、锁后 WORLD_ONLY、deadline 后 lostMs、报告 id/acc/金额关系。
   2. ledger 截断或必要来源缺失 → `EVIDENCE_BLOCKED`，不得静默跳过或自评 PASS；截断披露保留。
-  3. 新增负控制：端点存在但隐藏段未结算（`MUT-16 endpointOnlyCoverage`）；截断静默通过（`MUT-17 silentTruncationPass`）。
+  3. 新增违例探针：target 被改写、累计器与 settledUntil 不符、报告 settledUntil 未被 OFFLINE 前缀覆盖、重复 report/session id、tail+offline/非法清除/非世界推进（PRB-T10/T15/T16）；对应旧行为 mutation `MUT-10..15`。
   4. T01 缺失 `pendingReceipt` 负控制保留（PRB-T01b）；新增非 PROVEN 出生/合法终态对照。
 
 ### 2.5 MR3-P1-01 · UNCERTAIN final 采纳后 BACKGROUND 新开离线会话

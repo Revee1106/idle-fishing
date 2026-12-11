@@ -12,7 +12,7 @@
 
 ## 2. 模型边界（MODEL_PARTIAL / 未覆盖）
 
-4. **`await` 内竞态**：REV-09 的"`dispatchTask` 在 `runAdvance` 的 `await` 期间收到 `onHide`"以"通知到达序 + 入口样本绑定"等价建模；真实 Node 事件循环中的微任务顺序、`scheduleAdLaunch` 的 `setTimeout(0)` 时序须 R5-B 实测。
+4. **`await` 内竞态 / tail 写盘窗口**：REV-09 的"`dispatchTask` 在 `runAdvance` 的 `await` 期间收到 `onHide`"以"通知到达序 + 入口样本绑定"等价建模；`RECOVERY_TAIL` 的 `WORLD_ONLY` 尾提交在模型内为原子步骤，HIDE 插入该写盘窗口的交错由设计规则（提交后仍 `!visible` 保留 tail、失败冻结、重复 SHOW 幂等）覆盖，但真实 Node 事件循环时序、三槽提交窗口须 R5-B 实测（`ACC-RECOVERY-TAIL-WINDOW-01..02`）。
 5. **经济与三槽**：模型以 `advanceTo` 摘要离线结算、以计数表达两次提交；真实 `applyAdReward`、三槽故障注入、`SAVE_UNCERTAIN` 物理裁决不在模型内。
 6. **枚举有界**：三组枚举均在节点预算处停止（formal 40 万 / custom 15 万 / lifecycle DFS 15 万，`nodeLimitHit=true`）；深度 7/6/8 与微步骤 24 达成但非完备证明；ledger 截断（32/16）使极早来源链不可解释（冻结方向安全）；报告/ledger 平铺断言在留存窗口不覆盖报告起点时跳过（截断披露）。
 7. **restore 微步骤**：关键反例显式展开 8 子步骤；未对每条深度轨迹展开全部内部子步骤。

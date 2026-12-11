@@ -93,7 +93,7 @@
 | `ACC-SDK-01` | SDK 延迟/异步提交 | 只消耗窗口，不重开 |
 | `ACC-AD-PHYS-01..02` | `COMPLETED/REWARDED` 分别故障 | 两次独立提交；重放恰一次 |
 | `ACC-F07-RECOVERY-01..04` | 恢复窗口仲裁 | `adClockNow` 不误杀；EVIDENCE_LOST 有界；回调优先 |
-| `ACC-F07-OWN-01..07` | offline 复用/`a` 不可证明/中断续算 | 业务轴复用；`start=C`；CLOCK_ERROR 保留；未完成 restore 被 HIDE 中断后下一次 SHOW 的 LOCK 单调扩展结算视界（不超 deadline、不回退、不重复结算；旧一次性 LOCK 行为必须被拒） |
+| `ACC-F07-OWN-01..07` | offline 复用/`a` 不可证明/中断续算 | 业务轴复用；`start=C`；CLOCK_ERROR 保留；未完成 restore 被 HIDE 中断后下一次 SHOW **不修改已锁 target**，OFFLINE 至 target、其后 WORLD_ONLY（不重复结算；旧单调扩展必须被拒） |
 | `ACC-F07-ZERO-01..04` | 真实零/覆盖 | 仅 `b<=a` 或 `realCovered`；反例冻结 |
 | `ACC-F07-COVER-01..02` | `explainAhead` 成功但无覆盖 | 不得替代 `realCovered`（业务轴） |
 | `ACC-F07-COLD-01..03` | AHEAD 冻结后冷启动 | 按持久化证据；不追溯；诊断/限制显式 |
@@ -107,6 +107,8 @@
 | `ACC-F07-UNPROVEN-01` | 全目录 UNPROVEN | 冻结契约保持 |
 | `ACC-TARGET-LOCK-01..03` | 首次 SHOW 锁 target；结算中 HIDE；第二次 SHOW `+15000` | target 不可变；OFFLINE 只到 target；一份报告、`pausedMs=6000`、`endedAt=+15000`（LIFE-T01/T03）；旧单调扩展被拒 |
 | `ACC-RECOVERY-TAIL-01..04` | UNCERTAIN final 采纳（BACKGROUND）/ 正常 COMMITTED 后 SHOW / HIDE 插入写盘窗口 / 重复 SHOW | 无新 offline/额度/收益/第二报告；WORLD_ONLY 尾持久化；仅合法 RUNNING 后新 HIDE 建会话；重复 SHOW 不重复推进 |
+| `ACC-RECOVERY-TAIL-WINDOW-01..02` | tail WORLD_ONLY 提交窗口内的 HIDE/SHOW 交错与提交失败 | 提交成功但 `!visible` 保留 tail、不重复推进；提交失败冻结并由 `recoverSave` 重新裁决；不新开额度/收益 |
+| `ACC-NEWGEN-DELETE-01` | 冻结两阶段删除确认（token）与新开局 | 仅确认 DELETED 后新 epoch；旧回调/watchdog/报告键无效；实现不得绕过冻结删除协议 |
 | `ACC-IDENTITY-01..03` | 相邻会话无广告 / 同会话中断恢复 / GOLD 重复领取 | id 唯一、session↔report 1:1、每报告 GOLD 恰一次 |
 | `ACC-NEWGEN-01..03` | 删除→新开局 / 同档时钟世代变化 / 旧回调 | 新档隔离清空；同档不清配额；旧 reportId/回调无效 |
 | `ACC-COMMIT-01..02` | final OK/IO_FAIL/UNCERTAIN 落盘与未落盘 × HIDE/SHOW | 未确认不开放 RUNNING/新额度；已确认不回滚；确定性重放 |

@@ -119,6 +119,16 @@
 - **限制**：有界枚举非完备（`nodeLimitHit=true`）；真实经济公式/BAIT/RESET/EXTENSION 配额 `MODEL_PARTIAL`；R5-B/SDK/真机/24h `NOT_RUN`。
 - **下一步**：CP4 最终收口（12 REV、16 INV、MR 矩阵、G01–G10、远端读回与交接报告）。
 
-## CP4 · 最终收口
+## CP4 · 最终收口（2026-12-11）
 
-（待 CP4 完成时追加）
+- **最终候选状态**：`BE-010_F07_R4_DESIGN_READY_FOR_REVIEW`（设计自验达到送审门禁；不是独立审核 PASS、不是 FINAL_PASS、不是冻结）。
+- **最终交接报告**：[FINAL_HANDOFF_REPORT.md](FINAL_HANDOFF_REPORT.md)（17 项必含内容与 G01–G10 证据）。
+- **闭环结果**：
+  - 12 REV：全部有反例/修订/合法对照/模型证据，历史身份保留；REV-10 按冻结 target 修订。
+  - 14 INV：T01..T14 保留；新增 T15（身份/世代）与 T16（RECOVERY_TAIL）。
+  - MR2-P1-01/02/03、MR2-P2-01、MR3-P1-01、MR3-P2-01：设计/模型层闭环，状态 `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN`。
+  - 模型：28 场景、15/15 mutation、34/34 探针、16/16 正向、2/2 合法对照、30/30 边界、15/15 去重、三组枚举 0 违例（`nodeLimitHit=true`）、Node 9/9；命令 exit 0。
+- **冻结兼容**：BE-009 三槽/恢复/删除、公共契约、产品规则/数值、原测试、前端、根构建零修改；受保护路径 diff 为空。
+- **显式限制**：跨重启（已接受）、tail 写盘窗口异步时序（MODEL_PARTIAL）、真实经济/其余配额组（MODEL_PARTIAL）、删除 token 协议（R5-B）、全部运行时 NOT_RUN。
+- **提交**：CP4 为本文件所在提交；推送后由外部 `git ls-remote` 读回，SHA 不在文件内自引用。
+- **停止**：等待 GPT-6.2 主控复核与负责人下一步授权；不启动独立审核、R5-B、FE-004、冻结、合并或 tag。

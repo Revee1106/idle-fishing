@@ -15,7 +15,7 @@
 | **INV-T07** | 恢复后命令与新广告可继续 | 证明事件重建 PF；UNPROVEN 仍可 `BEGIN_AD`（回调不可信）；前台 EVIDENCE_LOST 有界终态 | `r4-time-evidence:358-381` 保持；CE-04 | 永久拒绝/永久 SHOWING | CE-04/CE-05/LC-04 / PRB-T07 | `CONDITIONAL_PROVEN` |
 | **INV-T08** | 已登记可信/不可信判定不可变 | 登记瞬间固定 `mapping`；终态单向 | `save-validation:693-699` | 恢复重算/改判 | LC-04/CE-08（R3 验证缺陷） / PRB-T08 | `PROVEN` |
 | **INV-T09** | 异常时间不靠夹取/重开/未证明基座掩盖 | 无 clamp；窗口恒等；两档门禁分离 | 数学路径无容差放大 | 为消红测改窗口 | LC-04 / PRB-T09 | `CONDITIONAL_PROVEN` |
-| **INV-T10** | BE-009 物理存档与离线冻结规则不变；结算覆盖可证（MR2-P1-01 重写） | 只改 `ad-time/application`；`save-*` 零修改；`start=C`；**target 一次性锁定不可变**；OFFLINE 只到 `target`，其后 WORLD_ONLY；`settledUntil<=min(target,deadline)`；`acc.fishing+paused=settledUntil-startedAt`；`lostMs=max(0,cursor-deadline)`；报告覆盖 = OFFLINE 段 + WORLD_ONLY 段；截断 → `EVIDENCE_BLOCKED` | 冻结 246 项结构不变；`save-validation:130`；LIFE-T01/T03 | `start>cursor` 建档；target 被扩展（MUT-10）；OFFLINE 越过 target；端点式覆盖（MUT-16）；截断静默通过（MUT-17） | CE-03/10 / IL-01/REW-01 / MR2-P1-01 / PRB-T10 | `CONDITIONAL_PROVEN`（实现不变，R5-B 需 `verify:be009`） |
+| **INV-T10** | BE-009 物理存档与离线冻结规则不变；结算覆盖可证（MR2-P1-01 重写） | 只改 `ad-time/application`；`save-*` 零修改；`start=C`；**target 一次性锁定不可变**；OFFLINE 只到 `target`，其后 WORLD_ONLY；`settledUntil<=min(target,deadline)`；`acc.fishing+paused=settledUntil-startedAt`；`lostMs=max(0,cursor-deadline)`；报告覆盖 = OFFLINE 段 + WORLD_ONLY 段；截断 → `EVIDENCE_BLOCKED` | 冻结 246 项结构不变；`save-validation:130`；LIFE-T01/T03 | `start>cursor` 建档；target 被扩展（MUT-10）；OFFLINE 越过 target；累计器不符/报告前缀不足（PRB-T10）；端点式覆盖 | CE-03/10 / IL-01/REW-01 / MR2-P1-01 / PRB-T10 | `CONDITIONAL_PROVEN`（实现不变，R5-B 需 `verify:be009`） |
 | **INV-T11** | 持续时间坐标一致 | 业务 `T=max(L,C)`、广告 `L`；两轴禁比；请求直线 | 消费者矩阵 21 处 | `start>b`；新 L 服务旧请求 | CE-02B/CE-08/CE-09 / PRB-T11 | `IMPLEMENTATION_PENDING` |
 | **INV-T12** | 责任证据层级 | claim outcome 白名单 `OWNED/ZERO/COVERED/TAIL`；通知/出队采样分离；tail 只消费 claim 不建 offline | 所有权矩阵 §3/§5 | 65s 误算前台；TAIL 被误记为 OWNED/建档 | CE-01/10 / PRB-T12 | `IMPLEMENTATION_PENDING` |
 | **INV-T13** | 广告事务连续完成（两次独立提交）；资格消费归属（MR-P2-03） | 同一 FIFO 任务 `COMPLETED→REWARDED`；失败确定性重放；SPEED 计入发起日 `usedByDay`、GOLD 恰好翻转一个报告 `adClaimed`、日高水位不回退、不发双奖 | D-09/§2.6；docs/interfaces/19 §8；模型计数 | 可见性中断/双发；GOLD 未领报告先发奖；SPEED 漏记发起日配额；水位回退 | LC-04/CE-05 / PRB-T13a-e | `CONDITIONAL_PROVEN` |
@@ -49,5 +49,7 @@
 ## 模型证据说明
 
 - `model/src/invariants.ts` 为独立判定器；每个状态转换后检查全部适用项。
-- 每项 INV 至少一条正向触发（`F07-R4/model/evidence/negative-controls.json` 的 `positives`）与一条违例探针（同文件 `probes`，14/14 检出）。
-- 枚举 15 万+ 可达状态零违例（`enumeration.json`）；模型 PASS 不等于生产运行时 PASS，全部 `ACC-*` 保持 `NOT_RUN`。
+- 本轮（MR2/MR3）证据：`F07-R4/evidence/rework-mr2-mr3/negative-controls.json` —— 34/34 违例探针检出、16/16 正向触发、2/2 合法终态不被误拒、15/15 mutation 检出（MUT-01..15）。
+- 有界枚举：formal BFS 400,002 执行 / 0 违例；custom BFS 150,005 / 0；lifecycle DFS 150,003 / 0（maxSteps 22）；均 `nodeLimitHit=true`（有界非完备）。
+- INV-T01..T14 为原口径（保留）；**INV-T15（身份/世代）与 INV-T16（RECOVERY_TAIL）为本轮新增**，不替代原 14 项。
+- 模型 PASS 不等于生产运行时 PASS，全部 `ACC-*` 保持 `NOT_RUN`。

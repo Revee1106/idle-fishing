@@ -75,4 +75,4 @@ REV-01..12 全部有"R3 复现 → R4 修正 → 相邻合法对照 → 模型�
   4. **MR2-P2-01**：oracle 分段覆盖（OFFLINE 至 settledUntil + WORLD_ONLY 至 endedAt）、累计器等式、target 不可变；ledger 截断 → `EVIDENCE_BLOCKED`。
   5. **MR3-P1-01 / P2-01**：新增同进程 `RECOVERY_TAIL`（`UNCERTAIN_ADOPTED` / `POST_FINAL_COMMITTED`）：不建 offline/额度/收益/第二报告；下一次 SHOW 先 `WORLD_ONLY` 持久化恢复尾再 `RUNNING`；仅合法 `RUNNING` 后新 HIDE 可建会话；同进程 `RECOVER` 永不合成 offline；冷启动保留已接受限制。
 - **文档同步**：`R5_B_DESIGN_BASELINE.md` §7/§10/§14、`STATE_TRANSITION_SPEC.md` §2/§3/§4.4/§4.4.1/§4.10-4.12、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md` §3/§5.3/§5.4/§5.5、`LIFECYCLE_TRANSITION_DESIGN.md` §1/§3/§4/§7、`INVARIANT_VERIFICATION_MATRIX.md`（T06/T10/T12、新增 T15/T16）、`IMPLEMENTATION_ACCEPTANCE_PLAN.md` §2/§6、`CONTRACT_TRACEABILITY.md` §2/§6。
-- **状态**：设计规则修订完成（CP2）；模型与证据在 CP3 重跑并回填；全部 R5-B 运行时仍 `NOT_RUN`。
+- **状态**：设计规则修订完成（CP2）；模型/证据已重跑并回填（CP3）：28 场景 ×2、15/15 mutation、34/34 探针、16/16 正向、30/30 边界、15/15 去重、三组枚举 0 违例（`nodeLimitHit=true`）、Node 9/9；全部 R5-B 运行时仍 `NOT_RUN`。最终收口与 G01–G10 见 `FINAL_HANDOFF_REPORT.md`。

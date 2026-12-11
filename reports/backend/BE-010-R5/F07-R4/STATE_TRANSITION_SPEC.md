@@ -115,7 +115,7 @@ ensureOwnership(claim, bShow, showDone=false):
      - `COMMIT_RESULT=OK`：报告落盘；可见 → `RESUME`；`!visible`（HIDE 在写盘窗口到达）→ 报告保留、`BACKGROUND`，并建立 `recoveryTail(POST_FINAL_COMMITTED)`（绑定该报告），**不得**新开 offline。
      - `COMMIT_RESULT=UNCERTAIN_APPLIED`：物理候选已落盘、history 未确认 → `FROZEN`；同进程 `RECOVER(VALID)` 采纳后按 `UNCERTAIN_ADOPTED` 建立 `recoveryTail`；**禁止**合成新 offline/额度/收益/第二报告。
      - `COMMIT_RESULT=IO_FAIL / UNCERTAIN_NOT_APPLIED`：保持 `offline` 与会话，`FROZEN`；恢复后重试或按冻结语义结算；报告未生成。
-     - 隐藏且报告未提交（`!visible` 在 FINAL 前）：保留会话（REW-01 候选语义，与冻结 R4 的 `!foreground` 分支一致），下一次可见恢复继续结算。
+     - 隐藏且报告未提交（`!visible` 在 FINAL 前）：保留会话（与冻结 R4 `!foreground` 分支一致），下一次可见恢复继续结算至冻结 target，其后 WORLD_ONLY。
    - **结算覆盖断言（冻结口径，INV-T10/T16）**：报告 `[startedAt, endedAt]` = `OFFLINE_REPORT[startedAt, settledUntil]` + `WORLD_ONLY[settledUntil, endedAt]`；`settledUntil<=min(target,deadline)`；`WORLD_ONLY` 不产生个人收益；target 不可变；仅断言报告首尾不构成覆盖证明；ledger 截断导致无法核验时 → `EVIDENCE_BLOCKED`（不得静默 PASS）。
    - `RESUME`（**先于 CONCLUDE**——REV-08 修复）：`resumeAdTime(vShow, m, w, adBasis)`。
    - `CONCLUDE`：广告仲裁（§4.8）。

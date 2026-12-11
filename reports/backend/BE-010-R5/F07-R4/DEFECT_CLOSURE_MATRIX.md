@@ -15,11 +15,11 @@
 | REV-07 | P2 | 重试复用不可变 `claim.wall` | CE-07（墙钟恢复后重试） | 永不建档、claim 未消费 | 每次重试重新采样 | 首次即建档、报告 `[1000,11000]` | LC-01 | T05/T06；§5.1 | `DESIGN_CLOSED / RUNTIME_NOT_RUN` |
 | REV-08 | P2 | `conclude` 先于 `resume`；新世代 `L` 服务旧请求；慢漂放宽窗口 | CE-08（后台 63.4s、墙钟慢漂 2500ms） | `REWARDED`、`completedAt=59000`（实际 63.4s） | `RESUME` 先行；前台用请求创建直线；不连续 → `AD_ABANDONED` | `FAILED/AD_EXPIRED`、无奖励 | LC-07（31s 合法广告成功） | T01/T04/T11；§6.4 | `DESIGN_CLOSED / RUNTIME_NOT_RUN` |
 | REV-09 | P2 | `m_b` 采样时机未锁（`await` 后重采/竞态） | CE-09（入口样本） | 入口样本一致（R3 该点亦正） | 入口样本绑定 `createdAt/createdAdMono`；出生于任务入口判定 | `createdAt===anchor.L`、`createdMono=100`、`createdAt<=cursor` | LC-04 | T11；§4.6 | `DESIGN_CLOSED / RUNTIME_NOT_RUN`；`await` 内竞态标 MODEL_PARTIAL |
-| REV-10 | P2 | 单一 `latestShow` 错配 + restore 期 away 重建不可实现；中断续算误用结算视界 | CE-10（长任务交错 + 中断）；IL-01/REW-01（第二后台区间） | 冻结（wall fallback 崩溃）；旧 LOCK 一次性锁定后被 R4 候选改为单调扩展（与冻结 target 冲突） | claim 配对首条后续 SHOW；restore 子步骤 `!visible` 停 BACKGROUND；`away` 不重建；**target 一次性冻结**；第二段隐藏区间 `WORLD_ONLY`（不产生收益） | CP2 规则修订；模型证据待 CP3 重跑（LIFE-T01/T03 对照） | LC-10B（完成 SHOW 后新 HIDE 二报告）；LC-01 | T05/T06/T10/T12；§5.3/§5.4 | `DESIGN_CLOSED / MODEL_RERUN_PENDING` |
+| REV-10 | P2 | 单一 `latestShow` 错配 + restore 期 away 重建不可实现；中断续算误用结算视界 | CE-10（长任务交错 + 中断）；IL-01/REW-01（第二后台区间） | 冻结（wall fallback 崩溃）；旧 LOCK 一次性锁定后被 R4 候选改为单调扩展（与冻结 target 冲突） | claim 配对首条后续 SHOW；restore 子步骤 `!visible` 停 BACKGROUND；`away` 不重建；**target 一次性冻结**；第二段隐藏区间 `WORLD_ONLY`（不产生收益） | `CE-10`（TAIL 接管 + WORLD 尾）、`REW-01`（target=2700、OFFLINE→2700、WORLD 至 6400）、`IL-01`（target=4230） | LC-10B（完成 SHOW 后新 HIDE 二报告）；LC-01 | T05/T06/T10/T12；§5.3/§5.4 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
 | REV-11 | P2 | 迁移门控合并 else 分支绕过守卫 | CE-11（可见 + 活动广告迁移） | `MIGRATION_DEFERRED`（未按守卫失败） | 拆分支：后台/未消费 → DEFER；活动广告 → `MIGRATION_FAILED` | `FROZEN/MIGRATION_FAILED` | —（OBS-A 行为保持） | T14；§9 | `DESIGN_CLOSED / RUNTIME_NOT_RUN` |
 | REV-12 | P2 | 消费者漏列/冷启动边界/自评失实/文档状态 | 静态串查清单 | — | 21 消费者矩阵、正式/自定义冷启动分列、INV 条件化自评、状态头统一、`### 3.5` 重号修复 | CONTRACT_TRACEABILITY / INVARIANT 矩阵 | — | 全部 INV | `DESIGN_CLOSED / DOC_RUNTIME_NOT_RUN` |
 
-## MR2/MR3 缺陷闭环（2026-12-11 CP2 修订；模型证据待 CP3 重跑）
+## MR2/MR3 缺陷闭环（2026-12-11 修订；模型证据见 `evidence/rework-mr2-mr3/`）
 
 | ID | 级别 | 原问题 | 反例/证据 | 冻结约束 | CP2 设计规则 | 负控制 | INV | 状态 |
 |---|---|---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@
 | OBS-01（冗余 `COMPLETED→COMPLETED` 写盘） | 保留为非阻塞观察；R5-B 实施建议直接由 `COMPLETED` 进入 `applyAdReward`；本轮不修改冻结事务 |
 | OBS-02（跨重启诊断/ledger 丢失、文档编号） | 协议限制显式保留（`OPEN_DECISIONS_AND_LIMITS.md`），交负责人冻结裁决；编号问题已修复 |
 | OBS-03（迁移队列非对称） | 直接 `MIGRATE` 拒绝排队 SHOW（`fifoBusy`），restore 管线 `MIGRATE` 子步骤按冻结 `migrateGate` 允许；不擅改冻结门控，交设计负责人裁决 |
-| OBS-REW-01（REW-01 候选语义） | 隐藏 FINAL 保留会话 + 合并报告 + LOCK 视界延续为候选修订，待主控/负责人复核；旧行为保留为 MUT-09/MUT-10 |
+| OBS-REW-01（REW-01 语义） | 2026-12-11 更新：隐藏 FINAL 保留会话与冻结 R4 行为一致；LOCK 单调扩展已撤回，旧行为保留为 MUT-10；可见恢复只结算到冻结 target，其后 WORLD_ONLY |
 | 历史 R4 11/5/6、A1 1/7、A2 0/3 | 原缺陷证据身份保留；未重制原始日志 |
 | 平台/真机/SDK/24h/ISS-005/IF-012 | `NOT_RUN` 保持 |
 

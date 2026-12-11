@@ -180,7 +180,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 ## 11. INV-T01～T14
 
-以 [INVARIANT_VERIFICATION_MATRIX.md](INVARIANT_VERIFICATION_MATRIX.md) 为唯一口径；模型层实现见 `model/src/invariants.ts`（独立 oracle），逐项正向/违例证据见 `model/evidence/negative-controls.json`。
+以 [INVARIANT_VERIFICATION_MATRIX.md](INVARIANT_VERIFICATION_MATRIX.md) 为唯一口径；模型层实现见 `model/src/invariants.ts`（独立 oracle），逐项正向/违例证据见 `F07-R4/evidence/rework-mr2-mr3/negative-controls.json`（34 探针 / 16 正向 / 2 合法对照）。
 
 ## 12. R5-B 实施边界（待另行授权）
 
