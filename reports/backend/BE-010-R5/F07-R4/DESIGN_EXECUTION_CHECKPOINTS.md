@@ -80,9 +80,18 @@
 
 ---
 
-## CP1 · 问题及冻结约束
+## CP1 · 问题及冻结约束（2026-12-11）
 
-（待 CP1 完成时追加）
+- **交付**：[MR2_MR3_ROOT_CAUSE_ANALYSIS.md](MR2_MR3_ROOT_CAUSE_ANALYSIS.md)。
+- **已确认冻结语义**：
+  - offline `target` 一次性锁定、不可变（`save-validation.ts:518-526`、`advance.ts:25-30`）；OFFLINE 结算不得越过 target；其后 `WORLD_ONLY` 只推进世界；
+  - LIFE-T01/T03：首次 SHOW `target=+6000`，第二次 SHOW `+15000` → 一份报告、`pausedMs=6000`、`endedAt=+15000`（第二段不是 OFFLINE 收益）；
+  - 新档初始化清空 `reports/usedByDay/nextObjectSeq/ads.nextSeq`（`engine/state.ts:43-90`）；
+  - 同进程 `recoverSave` 的冻结合成路径（`application.ts:1439-1444`）是 MR3-P1-01 根因；正常 SHOW 无 offline 分支（`:1445-1454`）不推进/不落盘是 MR3-P2-01 根因。
+- **六项问题根因与处置方向**：见分析报告 §2；关键决定 D-CP2-01..07 已列。
+- **12 REV / 14 INV 对照**：12 项全部保留历史身份；REV-10 语义随冻结 target 修订；INV-T10 重写、T06/T12 扩展、新增 T15（身份/世代）与 T16（RECOVERY_TAIL）。
+- **模型差距**（待 CP3 修复）：monotonic LOCK（`r4-model.ts:389-425`）、共享 `nextSeq` 身份（`engine-common.ts:51-61`、`r4-model.ts:451-455`）、NEWGEN 未隔离（`:704-719`）、oracle 端点式覆盖与截断静默跳过（`invariants.ts:60-85`）、无提交结果维度（无法建模 UNCERTAIN 落盘/未落盘）。
+- **状态**：CP1 完成；下一步 CP2 统一设计（七份文档与 F07-R4 矩阵修订）。
 
 ## CP2 · 统一设计
 
