@@ -1,0 +1,187 @@
+{
+  "env": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "generatedAtUtc": "2026-12-11T15:25:40.348Z",
+    "candidate": "b1531e9117e9c9fbc6562c6eb09fb63b1f0fdd7f + RV6 WP-A/WP-B model changes",
+    "mode": "AUTO for RV1/FIFO/C scenarios; STAGED (stagedTx) for FRZ/TX transaction scenarios"
+  },
+  "results": [
+    {
+      "name": "RV1-FIFO-01",
+      "status": "PASS",
+      "detail": {
+        "cursor": 5500,
+        "reports": 1,
+        "nextObjectSeq": 2
+      }
+    },
+    {
+      "name": "RV1-FIFO-MUT-STALE",
+      "status": "PASS",
+      "detail": {
+        "mutationOffline": "1:offline:2",
+        "detected": true
+      }
+    },
+    {
+      "name": "FRZ-E-01",
+      "status": "PASS",
+      "detail": {
+        "report": {
+          "id": "1:report:1",
+          "sessionId": "1:offline:1",
+          "startedAt": 2000,
+          "endedAt": 3700,
+          "deadline": 3602000,
+          "settledUntil": 3300,
+          "target": 3300,
+          "fromSession": true,
+          "adRewardGold": 100,
+          "claimExpiresAt": 86403700,
+          "adClaimed": false
+        },
+        "tx": [
+          {
+            "kind": "OFFLINE_CREATE",
+            "outcome": "IO_FAIL",
+            "confirmed": false
+          },
+          {
+            "kind": "OFFLINE_CREATE",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "LOCK",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "OFFLINE_ADVANCE",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "WORLD_TAIL",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "FINAL",
+            "outcome": "OK",
+            "confirmed": true,
+            "logical": 3700
+          }
+        ]
+      }
+    },
+    {
+      "name": "FRZ-F-01",
+      "status": "PASS",
+      "detail": {
+        "report": {
+          "id": "1:report:1",
+          "sessionId": "1:offline:1",
+          "startedAt": 1000,
+          "endedAt": 2700,
+          "deadline": 3601000,
+          "settledUntil": 2300,
+          "target": 2300,
+          "fromSession": true,
+          "adRewardGold": 100,
+          "claimExpiresAt": 86402700,
+          "adClaimed": false
+        },
+        "tx": [
+          {
+            "kind": "MIGRATE",
+            "outcome": "IO_FAIL",
+            "confirmed": false
+          },
+          {
+            "kind": "OFFLINE_CREATE",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "LOCK",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "OFFLINE_ADVANCE",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "WORLD_TAIL",
+            "outcome": "OK",
+            "confirmed": true
+          },
+          {
+            "kind": "FINAL",
+            "outcome": "OK",
+            "confirmed": true,
+            "logical": 2700
+          }
+        ]
+      }
+    },
+    {
+      "name": "FRZ-C-01",
+      "status": "PASS",
+      "detail": {
+        "cursor": 27200,
+        "reports": 1
+      }
+    },
+    {
+      "name": "TX-AD-01",
+      "status": "PASS",
+      "detail": {
+        "status": "REWARDED",
+        "completed": 1,
+        "rewarded": 1
+      }
+    },
+    {
+      "name": "TX-AD-02",
+      "status": "PASS",
+      "detail": {
+        "status": "REWARDED",
+        "rewarded": 1
+      }
+    },
+    {
+      "name": "TX-TAIL-01",
+      "status": "PASS",
+      "detail": {
+        "cursor": 3500,
+        "world": [
+          {
+            "from": 1600,
+            "to": 3500,
+            "mode": "WORLD_ONLY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TX-MIG-01",
+      "status": "PASS",
+      "detail": {
+        "configVersion": 2,
+        "offline": "1:offline:1"
+      }
+    },
+    {
+      "name": "FIFO-ORDER-01",
+      "status": "PASS",
+      "detail": {
+        "rejected": "FIFO_ORDER"
+      }
+    }
+  ]
+}

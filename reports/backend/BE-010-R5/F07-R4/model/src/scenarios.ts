@@ -681,8 +681,8 @@ export const REW01 = (): Scenario => ({
     { k: 'RESTORE_STEP', m: 1800, w: 2800 },   // ADV_OFFLINE -> settled to target
     { k: 'RESTORE_STEP', m: 1900, w: 2900 },   // ADV_WORLD -> 2900
     { k: 'HIDE', m: 2000, w: 3000 },           // interval #2 begins while FINAL is pending
-    { k: 'DEQUEUE_HIDE', m: 2100, w: 3100 },   // reuse the open session (BE-009)
-    { k: 'RESTORE_STEP', m: 2200, w: 3200 },   // FINAL while hidden: session must stay open
+    { k: 'RESTORE_STEP', m: 2200, w: 3200 },   // FINAL while hidden: session stays, task exits
+    { k: 'DEQUEUE_HIDE', m: 2300, w: 3300 },   // FIFO: the hide task then reuses the session (BE-009)
     { k: 'SHOW', m: 5000, w: 6000 },
     { k: 'DEQUEUE_SHOW', m: 5000, w: 6000 },
     { k: 'RESTORE_STEP', m: 5100, w: 6100 },   // START
@@ -820,6 +820,7 @@ export const MR3_COMMITTED = (): Scenario => ({
     { k: 'HIDE', m: 800, w: 1700 },             // HIDE inside the commit window
     { k: 'FINAL_IO', outcome: 'OK', m: 900, w: 1800 }, // report committed, BACKGROUND + tail
     { k: 'SHOW', m: 1000, w: 4700 },
+    { k: 'DEQUEUE_HIDE', m: 1050, w: 4750 },    // FIFO: the queued HIDE claim is owned by the tail
     { k: 'DEQUEUE_SHOW', m: 1100, w: 4800 },
     { k: 'RESTORE_STEP', m: 1200, w: 4900 },    // START: WORLD_ONLY tail 1600->4900
     { k: 'RESTORE_STEP', m: 1300, w: 5000 },    // RESUME

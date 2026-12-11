@@ -9,27 +9,27 @@
 
 | # | ID | 等级 | WP | CP0 状态 |
 |---|---|---|---|---|
-| 1 | RV1-P1-01 | P1 | A | `RED_REPRODUCED_DYNAMIC` |
-| 2 | RV1-P2-01 | P2 | B | `STATIC_CONFIRMED` |
-| 3 | RV1-P2-02 | P2 | A | `STATIC_CONFIRMED`（探针 A 证明候选 oracle 不可检出） |
+| 1 | RV1-P1-01 | P1 | A | `CP1_MODEL_FIXED`（`RV1-FIFO-01` + `RV1-FIFO-MUT-STALE`） |
+| 2 | RV1-P2-01 | P2 | B | `CP1_MODEL_FIXED`（统一事务 + `TX-TAIL-01`） |
+| 3 | RV1-P2-02 | P2 | A | `CP1_MODEL_FIXED`（MIGRATE 门禁 + INV-T16 强化；陈旧 restore 负控制检出） |
 | 4 | RV2-P1-01 | P1 | C | `STATIC_CONFIRMED` |
 | 5 | RV2-P1-02 | P1 | D | `STATIC_CONFIRMED` |
 | 6 | RV2-P2-01 | P2 | D | `STATIC_CONFIRMED` |
 | 7 | RV2-P2-02 | P2 | F | `STATIC_CONFIRMED`（探针 A/B 证明 oracle 盲区） |
-| 8 | RV3-P2-01 | P2 | F | `STATIC_CONFIRMED` |
-| 9 | RV3-P2-02 | P2 | A | `STATIC_CONFIRMED` |
-| 10 | RV3-P2-03 | P2 | B | `RED_REPRODUCED_DYNAMIC` |
+| 8 | RV3-P2-01 | P2 | F | `CP1_PARTIAL`（FINAL_IO/TX_IO 四结果 + DELETE/NEWGEN 入候选；必验域 CP4） |
+| 9 | RV3-P2-02 | P2 | A | `CP1_MODEL_FIXED`（单一 FIFO 执行者 + `FIFO-ORDER-01`） |
+| 10 | RV3-P2-03 | P2 | B | `CP1_MODEL_FIXED`（`TX-AD-01/02` 合法中间态 + INV-T18） |
 | 11 | RV3-P2-04 | P2 | F | `STATIC_CONFIRMED`（探针 A/B/C 证明非空正向缺失） |
 | 12 | RV4-P1-01 | P1 | C | `RED_REPRODUCED_DYNAMIC` |
 | 13 | RV4-P1-02 | P1 | C | `STATIC_CONFIRMED` |
 | 14 | RV4-P1-03 | P1 | D | `STATIC_CONFIRMED` |
-| 15 | RV4-P2-01 | P2 | A | `STATIC_CONFIRMED` |
+| 15 | RV4-P2-01 | P2 | A | `CP1_PARTIAL`（每个 SHOW 入队；时钟纠正专项重试 CP2） |
 | 16 | RV4-P2-02 | P2 | E | `STATIC_CONFIRMED` |
-| 17 | RV5-P1-01 | P1 | A | `COMPATIBILITY_PATH_IDENTIFIED`（见 `RV6_CP0_FROZEN_COMPAT_ANALYSIS.md`） |
+| 17 | RV5-P1-01 | P1 | A | `CP1_FROZEN_COMPAT_SCENARIOS_PASS`（`FRZ-E/F/C-01`） |
 | 18 | RV5-P1-02 | P1 | C | `STATIC_CONFIRMED` |
 | 19 | RV5-P2-01 | P2 | E | `STATIC_CONFIRMED` |
 
-动态 RED 证据：`evidence/rv6-rework/cp0/rv6-cp0-probes.json`、`probe-run.log`、`model-tests.log`。
+动态 RED 证据：`evidence/rv6-rework/cp0/rv6-cp0-probes.json`、`probe-run.log`、`model-tests.log`。CP1 模型修复与冻结兼容证据：`evidence/rv6-rework/cp1/rv6-cp1-verify.json`（10/10 场景通过；主套件 9/9）。
 
 ## 2. WP-A 生命周期、FIFO 与恢复责任
 

@@ -1,4 +1,4 @@
-# BE-010-R5-A2-F07-R4 · 后台区间结算责任矩阵（R5-DESIGN-03 终版）
+# BE-010-R5-A2-F07-R4 · 后台区间结算责任矩阵（R5-DESIGN-03；RV6 CP1 修订）
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（待独审；非 FROZEN）
 - **权威语义**：BE-009 冻结离线/世界规则；本文件只定义"谁负责哪段后台时间"，不新增额度/经济/报告规则
@@ -47,7 +47,10 @@ ensureOwnership(claim, bShow):
   claim.a 不可证明:
       diag HIDE_SAMPLE_UNPROVEN；start=C；不做 ONLINE 推进
   openOffline(start)  # 冻结校验：startedAt<=settledUntil<=cursor<=highWater
+  # RV6 WP-B：建档为物理事务；STAGED 模式返回 TX_PENDING，claim 仅在 TX_IO(OK) 时消费
 ```
+
+出队由**单一 FIFO 执行者**约束：`taskOrder` 队首类型必须匹配当前 `DEQUEUE_*`（否则 `FIFO_ORDER`），`exec` 存在时拒绝出队（`BUSY`）；restore 的 `MIGRATE` 在版本落后/队列非空/claim 未处置时不得清 tail 或发布 `RUNNING`（LIFECYCLE §3 L4）。
 
 **关键否定规则（R4 修正）**：
 
@@ -132,7 +135,12 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 1. 冷启动不假设旧 AHEAD 已解释；`AHEAD_UNEXPLAINED`、ledger、PENDING 均为内存态。
 2. 只按持久化证据恢复：`state.offline` → BE-009 结算；无 `offline` 且 `wall>cursor` 时：
    - **冷启动（`CRASH`）**：正式端口 `synthesize`（负责人已接受的跨重启限制；不改三槽协议）；
-   - **同进程 `RECOVER`**：**禁止** `synthesize`（MR3-P1-01 修复）；建立 `recoveryTail`（绑定已确认报告/cursor/claim），不建 offline、不发额度/收益/第二报告；下一次 SHOW 先 `WORLD_ONLY` 推进并持久化恢复尾（MR3-P2-01）。
+   - **同进程 `RECOVER`（RV5-P1-01 分类）**：
+     - A/B：已确认快照有 `offline` → 继续原会话，不 tail、不第二会话；
+     - C/D：final 已确认（内存 `recoveryTail` 存活）→ 只建立/保留 `recoveryTail`（绑定已确认报告/cursor/claim），不建 offline、不发额度/收益/第二报告；下一次 SHOW 先 `WORLD_ONLY` 推进并持久化恢复尾（MR3-P1-01/P2-01）；
+     - E：真实 HIDE 的建档未落盘且存在未消费 claim → **claim 接管**：按原 `openOffline(start=C)` 公式重建同一会话（同一 `nextObjectSeq` 意图），不新增额度；对应冻结测试 `:213–232`；
+     - F：无 claim 且无 final 尾的普通在线写盘失败 → 保留冻结同进程合成（`wall>cursor` 时建 offline）；对应冻结测试 `:298–329 realHide=false`；
+     - 禁止把 A–F 一律处理成“合成”或“tail”；判别依靠已确认快照 + 同进程 claim/tail/pendingFinal 证据。
    活动广告按端口区分：
    - 正式端口：无内存 session 的 `SHOWING` → `AD_ABANDONED`；已持久化 `COMPLETED` → `concludeAdsOnRecovery` 按前态重放一次；
    - 自定义端口：`initialize` 不调用 `restoreForeground(true)`，请求保持持久态 `SHOWING`；前台超时按 `C>expiresAt`、回调 `UNVERIFIED`（R4 公开行为）。
@@ -144,7 +152,7 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 
 | 风险 | 防护 |
 |---|---|
-| 重复额度 | 同一 `offline` 存在时只复用；`openOffline` 仅在 `offline===undefined` 且无 `recoveryTail`；同进程恢复不得合成新离线 |
+| 重复额度 | 同一 `offline` 存在时只复用；`openOffline` 仅在 `offline===undefined` 且无 `recoveryTail`；同进程 E/F 只重建/合成一次并复用同一 `nextObjectSeq` 意图，C/D 不建离线 |
 | 重复报告 | 报告只在 FINAL 删除 `offline` 时生成一次；不可变 |
 | 重复身份 | `sessionId=epoch:offline:nextObjectSeq`；失败提交不推进 `state`；`SAVE_UNCERTAIN` 物理裁决 |
 | 时间空洞 | 会话 `startedAt` 恒等于当前确认 `C`；`[C,a)` 由 ONLINE 推进覆盖 |
@@ -155,4 +163,4 @@ else: UNEXPLAINED   # 数值 δ/e0 匹配本身不是来源
 
 ## 7. 结论
 
-`R5-DESIGN-03` 设计闭环（MR2/MR3 修订后）：责任由物理 `offline` / 已提交报告覆盖（业务轴）/ 活跃 `PENDING` / `recoveryTail` 判定；`start=C` 永保冻结校验；真实零仅同轴 `b<=a`；`C>a` 只按来源链解释；1ms/3s/65s 一律建档或复用；不新增额度、不强制每次 HIDE 出报告。冻结 `target` 一次性锁定不可变：OFFLINE 只结算到 target，其后 WORLD_ONLY 只推进世界（LIFE-T01/T03）；同进程 UNCERTAIN 采纳与正常 COMMITTED 尾均由 `recoveryTail` 承担，不建 offline、不发收益，只有合法 RUNNING 后的新 HIDE 才建立下一会话。模型证据见 `F07-R4/DEFECT_CLOSURE_MATRIX.md` 与 CP3/CP4 更新；旧 R4 候选的 monotonic LOCK 行为仅作为 MUT-10 负控制。
+`R5-DESIGN-03` 设计闭环（MR2/MR3/RV6 CP1 修订后）：责任由物理 `offline` / 已提交报告覆盖（业务轴）/ 活跃 `PENDING` / `recoveryTail` / **claim 接管**判定；`start=C` 永保冻结校验；真实零仅同轴 `b<=a`；`C>a` 只按来源链解释；1ms/3s/65s 一律建档或复用；不新增额度、不强制每次 HIDE 出报告。冻结 `target` 一次性锁定不可变：OFFLINE 只结算到 target，其后 WORLD_ONLY 只推进世界（LIFE-T01/T03）；final 已确认的 C/D 由 `recoveryTail` 承担，E 由 claim 接管、F 保留冻结同进程合成，只有合法 RUNNING 后的新 HIDE 才建立下一会话；tail 释放须通过当前版本、空 FIFO、claim 处置与 `persistedThrough` 确认（LIFECYCLE §3 L4）。模型证据：`F07-R4/RV6_CP0_FROZEN_COMPAT_ANALYSIS.md`、`evidence/rv6-rework/cp0/`、`evidence/rv6-rework/cp1/`；旧 R4 候选的 monotonic LOCK 与“一律合成/一律 tail”行为仅作为负控制。

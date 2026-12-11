@@ -45,7 +45,8 @@ function seedAhead(): Node {
 }
 
 function fifoBusy(s: ModelState): boolean {
-  return s.hideQueue > 0 || s.showTasks.length > 0 || s.restore !== undefined;
+  return s.hideQueue > 0 || s.showTasks.length > 0 || s.taskOrder.length > 0 ||
+    s.exec !== undefined || s.restore !== undefined || s.pendingTx !== undefined;
 }
 function adActive(s: ModelState): boolean {
   return !!s.request && ['CREATED', 'SHOWING', 'COMPLETED'].includes(s.request.status);
@@ -68,16 +69,29 @@ export function candidates(n: Node, allowCrash: boolean): Event[] {
     push({ k: 'RECEIPT', result: 'FAILED', m: m + 100, w: w + 100 });
     push({ k: 'RECEIPT', result: 'CANCELLED', m: m + 100, w: w + 100 });
   }
-  if (s.hideQueue > 0) push({ k: 'DEQUEUE_HIDE', m: m + 50, w: w + 50 });
-  if (s.showTasks.length > 0) push({ k: 'DEQUEUE_SHOW', m: m + 50, w: w + 50 });
-  if (s.restore && s.restore.step !== 'FINAL_WAIT') push({ k: 'RESTORE_STEP', m: m + 100, w: w + 100 });
+  if (!s.exec && s.taskOrder[0]?.kind === 'HIDE') push({ k: 'DEQUEUE_HIDE', m: m + 50, w: w + 50 });
+  if (!s.exec && s.taskOrder[0]?.kind === 'SHOW') push({ k: 'DEQUEUE_SHOW', m: m + 50, w: w + 50 });
+  if (s.restore && s.restore.step !== 'FINAL_WAIT' && !s.pendingTx) push({ k: 'RESTORE_STEP', m: m + 100, w: w + 100 });
   if (s.pendingFinal) {
-    push({ k: 'FINAL_IO', outcome: 'OK', m: m + 100, w: w + 100 });
-    push({ k: 'FINAL_IO', outcome: 'UNCERTAIN_APPLIED', m: m + 100, w: w + 100 });
+    for (const outcome of ['OK', 'UNCERTAIN_APPLIED', 'IO_FAIL', 'UNCERTAIN_NOT_APPLIED'] as const) {
+      push({ k: 'FINAL_IO', outcome, m: m + 100, w: w + 100 });
+    }
+  }
+  if (s.pendingTx) {
+    for (const outcome of ['OK', 'UNCERTAIN_APPLIED', 'IO_FAIL', 'UNCERTAIN_NOT_APPLIED'] as const) {
+      push({ k: 'TX_IO', tx: s.pendingTx.kind, outcome, m: m + 100, w: w + 100 });
+    }
   }
   if (s.watchdog) push({ k: 'WATCHDOG', m: s.watchdog.dueMono, w: w + Math.max(0, s.watchdog.dueMono - m) });
-  if (s.persistence === 'FROZEN') push({ k: 'RECOVER', recovered: 'VALID', m: m + 100, w: w + 100 });
+  if (s.persistence === 'FROZEN') {
+    push({ k: 'RECOVER', recovered: 'VALID', m: m + 100, w: w + 100 });
+    push({ k: 'RECOVER', recovered: 'NONE', m: m + 100, w: w + 100 });
+  }
   if (s.phase === 'RUNNING' && !fifoBusy(s) && !n.migrateUsed) push({ k: 'MIGRATE', m: m + 100, w: w + 100 });
+  if (s.phase === 'RUNNING' && s.persistence === 'READY' && !s.deleted && !fifoBusy(s)) {
+    push({ k: 'DELETE', m: m + 100, w: w + 100 });
+  }
+  if (s.deleted) push({ k: 'NEWGEN', m: m + 1000, w: w + 1000 });
   if (allowCrash) push({ k: 'CRASH', m: m + 100, w: w + 100 });
   return out;
 }
@@ -98,6 +112,7 @@ export function stateKeyV2(n: Node): string {
     s.notifications, // full history: findNotifications/showNotification scan the whole array
     s.claims,
     s.hideQueue, s.showTasks,
+    s.taskOrder, s.exec ?? null, s.pendingTx ?? null, s.txLog,
     s.restore ?? null,
     s.offline ?? null,
     s.tail ?? null,

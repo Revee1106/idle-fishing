@@ -5,6 +5,7 @@
 import {
   SAFE, clone, businessDay,
   type Config, type Event, type ModelState, type PortKind, type StepResult, type Mapping,
+  type PendingTx, type TxKind, type TxOutcome, type TxResume,
 } from './types.ts';
 import {
   advanceTo, closeActive, projectBasis, openOffline, freeze, markAhead, pushDiag,
@@ -36,6 +37,12 @@ export interface R4Options {
   newgenInheritsOld?: boolean;    // MUT-13: MR2-P1-02 legacy — NEWGEN keeps old reports/quota
   reuseObjectSeq?: boolean;       // MUT-14: MR2-P1-03 legacy — offline/report reuse ad nextSeq
   genChangeClearsQuota?: boolean; // MUT-15: same-save clock generation change wipes quota
+  /** RV6 WP-B: stage every key physical commit and wait for TX_IO. Default false
+   *  keeps the prior atomic-equivalent behavior, whose two ad commits are still
+   *  recorded as two separate txLog entries (never a single atomic reward bump). */
+  stagedTx?: boolean;
+  /** RV6 WP-A negative control: legacy stale restore completes despite newer tasks. */
+  staleRestoreCompletes?: boolean;
 }
 const NO_OPTIONS: R4Options = {};
 
@@ -44,7 +51,8 @@ function adActive(s: ModelState): boolean {
 }
 
 function fifoBusy(s: ModelState): boolean {
-  return s.hideQueue > 0 || s.showTasks.length > 0 || s.restore !== undefined;
+  return s.hideQueue > 0 || s.showTasks.length > 0 || s.taskOrder.length > 0 ||
+    s.exec !== undefined || s.restore !== undefined || s.pendingTx !== undefined;
 }
 
 function enqueueHide(s: ModelState, m: number, w: number, cfg: Config): void {
@@ -74,6 +82,8 @@ function enqueueHide(s: ModelState, m: number, w: number, cfg: Config): void {
     s.claims.push({ version: nv, ...(a === undefined ? {} : { a }), wall: w, mono: m, consumed: false });
   }
   s.hideQueue += 1;
+  s.taskSeq += 1;
+  s.taskOrder.push({ kind: 'HIDE', version: s.version, seq: s.taskSeq });
 }
 
 function enqueueShow(s: ModelState, m: number, w: number, cfg: Config): void {
@@ -84,8 +94,12 @@ function enqueueShow(s: ModelState, m: number, w: number, cfg: Config): void {
     const nv = s.version;
     const b = showLogicalAt(s, m, w, cfg);
     s.notifications.push({ version: nv, kind: 'SHOW', mono: m, wall: w, ...(b === undefined ? {} : { logical: b }) });
-    s.showTasks.push(nv);
   }
+  // RV4-P2-01 / RV6 WP-A: every SHOW notification enqueues an attempt, including a
+  // duplicate SHOW after a clock-corrected failure (notification dedupe != task dedupe).
+  s.showTasks.push(s.version);
+  s.taskSeq += 1;
+  s.taskOrder.push({ kind: 'SHOW', version: s.version, seq: s.taskSeq });
 }
 
 function sampleClock(s: ModelState, m: number, w: number, cfg: Config): { target: number } | { err: string } {
@@ -173,7 +187,7 @@ function realCoveredReports(s: ModelState, x: number, y: number): boolean {
   return s.reports.some(r => r.startedAt <= x && r.endedAt >= y);
 }
 
-function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | undefined, cfg: Config, opts: R4Options = NO_OPTIONS, showDone = false, mX = 0, wX = 0): 'OWNED' | 'ZERO' | 'AHEAD' | 'CLOCK_ERROR' | 'FROZEN' | 'NOOP' | 'TAIL' {
+function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | undefined, cfg: Config, opts: R4Options = NO_OPTIONS, showDone = false, mX = 0, wX = 0): 'OWNED' | 'ZERO' | 'AHEAD' | 'CLOCK_ERROR' | 'FROZEN' | 'NOOP' | 'TAIL' | 'TX_PENDING' {
   if (s.persistence === 'FROZEN') return 'FROZEN';
   const claim = s.claims[claimIndex];
   if (!claim || claim.consumed) return 'NOOP';
@@ -214,6 +228,18 @@ function ensureOwnership(s: ModelState, claimIndex: number, bShow: number | unde
     }
     if (claim.a !== undefined && start > claim.a && !realCoveredReports(s, claim.a, start)) return 'AHEAD';
   }
+  if (opts.stagedTx) {
+    // RV6 WP-B: the offline create is a physical transaction; the claim is consumed
+    // only when the store confirms the candidate (TX_IO).
+    s.pendingTx = {
+      kind: 'OFFLINE_CREATE',
+      resume: showDone ? 'SHOW_TAKEOVER' : 'HIDE_TASK',
+      payload: { start, claimIndex },
+      atVersion: s.version,
+      seq: s.taskSeq,
+    };
+    return 'TX_PENDING';
+  }
   if (!openOffline(s, start, cfg, 'be009', opts.reuseObjectSeq === true)) return 'CLOCK_ERROR';
   return 'OWNED';
 }
@@ -223,6 +249,181 @@ function consumeClaim(s: ModelState, i: number, outcome: string): void {
   if (!claim) return;
   claim.consumed = true;
   claim.outcome = outcome;
+}
+
+// ------------------------------------------------- RV6 WP-B transaction helpers
+
+function stagePendingTx(s: ModelState, kind: TxKind, resume: TxResume, payload: PendingTx['payload']): void {
+  s.pendingTx = { kind, resume, payload, atVersion: s.version, seq: s.taskSeq };
+}
+
+/** Apply a confirmed (or adopted) transaction candidate to the working state. */
+function applyTxPayload(s: ModelState, tx: PendingTx, cfg: Config): void {
+  switch (tx.kind) {
+    case 'OFFLINE_CREATE': {
+      const start = Number(tx.payload.start);
+      openOffline(s, start, cfg, 'be009');
+      const ci = Number(tx.payload.claimIndex ?? -1);
+      if (ci >= 0) consumeClaim(s, ci, 'OWNED');
+      return;
+    }
+    case 'LOCK': {
+      if (s.offline) s.offline.target = Number(tx.payload.target);
+      return;
+    }
+    case 'OFFLINE_ADVANCE': {
+      settleOffline(s, Number(tx.payload.target));
+      return;
+    }
+    case 'WORLD_TAIL': {
+      advanceWorldOnly(s, Number(tx.payload.target));
+      if (s.tail) s.tail.persistedThrough = Math.max(s.tail.persistedThrough, s.cursor);
+      return;
+    }
+    case 'AD_COMPLETED': {
+      commitAdCompleted(s, Number(tx.payload.logical), String(tx.payload.source ?? 'FRONT_LINEAR'));
+      return;
+    }
+    case 'AD_REWARDED': {
+      commitAdRewarded(s, cfg);
+      return;
+    }
+    case 'MIGRATE': {
+      s.configVersion += 1;
+      s.migrateRequested = false;
+      pushDiag(s, 'MIGRATED');
+      return;
+    }
+    default:
+      return;
+  }
+}
+
+/** Continue the owning task/pipeline after an OK transaction. */
+function resumeAfterTx(s: ModelState, tx: PendingTx, cfg: Config, port: PortKind, opts: R4Options): void {
+  switch (tx.resume) {
+    case 'HIDE_TASK': {
+      s.exec = undefined;
+      s.phase = 'BACKGROUND';
+      return;
+    }
+    case 'SYNTH':
+    case 'CLAIM_TAKEOVER': {
+      if (s.restore) s.restore.step = s.offline ? 'LOCK' : 'RESUME';
+      return;
+    }
+    case 'SHOW_TAKEOVER': {
+      const vShow = Number(tx.payload.takeoverVShow ?? s.version);
+      const next = Number(tx.payload.takeoverNext ?? 0);
+      const pending = showTakeoverLoop(s, vShow, cfg, opts, next);
+      if (pending === 'PENDING') return;
+      s.restore = { step: 'START', synth: 'NONE', snapWall: Number(tx.payload.snapWall ?? 0), snapMono: Number(tx.payload.snapMono ?? 0), basis: null, showVersion: vShow };
+      return;
+    }
+    case 'RESTORE_LOCK': {
+      if (s.restore) s.restore.step = 'ADV_OFFLINE';
+      return;
+    }
+    case 'RESTORE_ADV_OFFLINE': {
+      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; s.exec = undefined; return; }
+      if (s.restore) s.restore.step = 'ADV_WORLD';
+      return;
+    }
+    case 'RESTORE_ADV_WORLD': {
+      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; s.exec = undefined; return; }
+      if (s.restore) s.restore.step = 'FINAL';
+      return;
+    }
+    case 'AD_COMPLETED': {
+      // stage the second physical commit; only its confirmation rewards the player
+      stagePendingTx(s, 'AD_REWARDED', 'AD_REWARDED', {});
+      return;
+    }
+    case 'AD_REWARDED': {
+      if (s.restore && s.restore.step === 'MIGRATE') {
+        s.phase = s.visible ? 'RUNNING' : 'BACKGROUND';
+        s.restore = undefined;
+        s.exec = undefined;
+      }
+      return;
+    }
+    case 'MIGRATE': {
+      if (s.restore && s.restore.step === 'MIGRATE' && s.visible && !s.offline && s.tail) {
+        if (s.tail.persistedThrough < s.cursor) {
+          pushDiag(s, 'TAIL_UNCONFIRMED');
+          s.phase = 'BACKGROUND';
+          s.restore = undefined;
+          s.exec = undefined;
+          return;
+        }
+        s.tail = undefined;
+      }
+      s.phase = s.visible ? 'RUNNING' : 'BACKGROUND';
+      s.restore = undefined;
+      s.exec = undefined;
+      return;
+    }
+    default:
+      return;
+  }
+}
+
+/** Process claims older than a SHOW in FIFO claim order (also used after a staged
+ *  OFFLINE_CREATE confirmation). Returns 'PENDING' while a transaction is in flight. */
+function showTakeoverLoop(s: ModelState, vShow: number, cfg: Config, opts: R4Options, startIdx = 0): 'PENDING' | 'DONE' {
+  const notif = showNotification(s, vShow);
+  const bShow = notif ? notif.logical : undefined;
+  for (let i = startIdx; i < s.claims.length; i += 1) {
+    const claim = s.claims[i]!;
+    if (claim.consumed || claim.version >= vShow) continue;
+    const r = ensureOwnership(s, i, bShow, cfg, opts, true, notif ? notif.mono : 0, notif ? notif.wall : 0);
+    if (r === 'AHEAD') { markAhead(s); return 'DONE'; }
+    if (r === 'CLOCK_ERROR') continue;
+    if (r === 'FROZEN') return 'DONE';
+    if (r === 'TX_PENDING') {
+      s.pendingTx!.payload.takeoverNext = i + 1;
+      s.pendingTx!.payload.takeoverVShow = vShow;
+      return 'PENDING';
+    }
+    consumeClaim(s, i, r);
+  }
+  return 'DONE';
+}
+
+function commitAdCompleted(s: ModelState, logical: number, source: string): void {
+  const req = s.request;
+  if (!req) return;
+  if (s.cursor < logical) advanceTo(s, logical, 'AD_MAPPING');
+  req.status = 'COMPLETED';
+  req.completedAt = logical;
+  if (source === 'FRONT_LINEAR' || source === 'AWAY_WALL' || source === 'GEN_LINEAR') req.mappingSource = source;
+  s.rewards.completed += 1;
+}
+
+function commitAdRewarded(s: ModelState, cfg: Config): void {
+  const req = s.request;
+  if (!req || req.status !== 'COMPLETED') return;
+  req.status = 'REWARDED';
+  s.rewards.rewarded += 1;
+  if (req.targetKind === 'GOLD') {
+    s.rewards.gold += 1;
+    if (req.reportRef) {
+      const rep = s.reports.find(r => r.id === req.reportRef);
+      if (rep) rep.adClaimed = true;
+    }
+  } else {
+    s.rewards.quota += 1;
+    const key = String(req.quotaDay);
+    const slot = s.quota.usedByDay[key] ?? {};
+    slot.SPEED = (slot.SPEED ?? 0) + 1;
+    s.quota.usedByDay[key] = slot;
+  }
+  s.quota.day = Math.max(s.quota.day, businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes));
+  s.lastTerminalSeq = req.seq;
+  s.pendingReceipt = undefined;
+  s.receipt = undefined;
+  s.session = undefined;
+  s.watchdog = undefined;
 }
 
 function mapReceipt(s: ModelState, ev: Extract<Event, { k: 'RECEIPT' }>, cfg: Config): Mapping {
@@ -288,13 +489,19 @@ function finishRequest(s: ModelState, code: string): void {
   if (code === 'AD_TIME_UNVERIFIED' || code === 'AD_ABANDONED' || code === 'AD_EXPIRED') pushDiag(s, code);
 }
 
-function processReceipt(s: ModelState, cfg: Config): void {
+function processReceipt(s: ModelState, cfg: Config, opts: R4Options = NO_OPTIONS): void {
   const pr = s.pendingReceipt;
   if (!pr) return;
   if (!s.visible || s.offline) return; // BE-010: background receipts wait for SHOW catch-up
   const req = s.request;
   if (!req || req.id !== pr.requestId) { s.pendingReceipt = undefined; return; }
   if (TERMINAL.has(req.status)) { s.pendingReceipt = undefined; s.receipt = undefined; return; }
+  if (req.status === 'COMPLETED') {
+    // Commit #1 is already confirmed; the receipt must not re-run it. The REWARDED
+    // commit is staged by foreground arbitration instead.
+    s.pendingReceipt = undefined;
+    return;
+  }
   if (pr.result !== 'COMPLETED') {
     finishRequest(s, pr.result === 'CANCELLED' ? 'AD_CANCELLED' : 'AD_UNAVAILABLE');
     return;
@@ -302,29 +509,38 @@ function processReceipt(s: ModelState, cfg: Config): void {
   const mp = pr.mapping;
   if (!mp.ok) { finishRequest(s, mp.reason); return; }
   if (mp.logical < req.createdAt || mp.logical > req.expiresAt) { finishRequest(s, 'AD_EXPIRED'); return; }
-  if (s.cursor < mp.logical) advanceTo(s, mp.logical, 'AD_MAPPING'); // advanceConfirmedTo
-  req.status = 'COMPLETED';
-  req.completedAt = mp.logical;
-  req.mappingSource = mp.source;
-  req.status = 'REWARDED'; // second physical commit, same FIFO task
-  commitCompletedReward(s, cfg);
-  s.pendingReceipt = undefined;
-  s.receipt = undefined;
-  s.session = undefined;
-  s.watchdog = undefined;
+  if (opts.stagedTx) {
+    // RV6 WP-B: commit #1 (COMPLETED) is staged; the REWARDED commit can only be
+    // staged after COMPLETED is physically confirmed (legal intermediate state).
+    if (!s.pendingTx) stagePendingTx(s, 'AD_COMPLETED', 'AD_COMPLETED', { logical: mp.logical, source: mp.source });
+    return;
+  }
+  // Atomic-equivalent AUTO mode: still two separate physical commits in the log.
+  commitAdCompleted(s, mp.logical, mp.source);
+  s.txLog.push({ kind: 'AD_COMPLETED', outcome: 'OK', confirmed: true, logical: mp.logical });
+  commitAdRewarded(s, cfg);
+  s.txLog.push({ kind: 'AD_REWARDED', outcome: 'OK', confirmed: true, logical: mp.logical });
 }
 
 /** Foreground arbitration; includes the bounded EVIDENCE_LOST exit (REV-04). */
 function arbitrate(s: ModelState, m: number, w: number, cfg: Config, port: PortKind, opts: R4Options = NO_OPTIONS): void {
-  if (s.pendingReceipt) processReceipt(s, cfg);
+  if (s.pendingReceipt) processReceipt(s, cfg, opts);
   const req = s.request;
   if (!req || s.offline || !s.visible) return;
+  if (s.pendingReceipt || (s.pendingTx && (s.pendingTx.kind === 'AD_COMPLETED' || s.pendingTx.kind === 'AD_REWARDED'))) {
+    // A registered receipt / in-flight physical commit is the evidence owner; the
+    // request must not be abandoned while its commit chain is unresolved.
+    return;
+  }
   if (req.status === 'COMPLETED') {
-    req.status = 'REWARDED';
-    commitCompletedReward(s, cfg);
-    s.pendingReceipt = undefined;
-    s.session = undefined;
-    s.watchdog = undefined;
+    // Commit #2 (REWARDED) is separate from the confirmed COMPLETED commit; a
+    // recovery re-observing COMPLETED completes this commit exactly once.
+    if (opts.stagedTx) {
+      if (!s.pendingTx) stagePendingTx(s, 'AD_REWARDED', 'AD_REWARDED', {});
+      return;
+    }
+    commitAdRewarded(s, cfg);
+    s.txLog.push({ kind: 'AD_REWARDED', outcome: 'OK', confirmed: true, ...(req.completedAt === undefined ? {} : { logical: req.completedAt }) });
     return;
   }
   if (req.status !== 'CREATED' && req.status !== 'SHOWING') return;
@@ -354,20 +570,23 @@ function arbitrate(s: ModelState, m: number, w: number, cfg: Config, port: PortK
 }
 
 function migrateGate(s: ModelState): 'OK' | 'DEFER' | 'FAILED' {
-  if (!s.visible || s.hideQueue > 0 || s.claims.some(c => !c.consumed)) return 'DEFER';
+  if (!s.visible || s.hideQueue > 0 || s.taskOrder.length > 0 || s.exec !== undefined ||
+      s.pendingTx !== undefined || s.claims.some(c => !c.consumed)) return 'DEFER';
   if (s.tail) return 'DEFER'; // a recovery tail owns an open interval (MR3)
   if (adActive(s)) return 'FAILED'; // BE10-OBS-A guard, kept as-is
   if (s.offline) return 'DEFER';
   return 'OK';
 }
 
-function runMigrate(s: ModelState): void {
+function runMigrate(s: ModelState, opts: R4Options = NO_OPTIONS): void {
   if (!s.migrateRequested) return; // no configuration change pending
   const gate = migrateGate(s);
   if (gate === 'OK') {
+    if (opts.stagedTx) { stagePendingTx(s, 'MIGRATE', 'MIGRATE', { cleanAtSubmit: 1 }); return; }
     s.configVersion += 1;
     s.migrateRequested = false;
     pushDiag(s, 'MIGRATED');
+    s.txLog.push({ kind: 'MIGRATE', outcome: 'OK', confirmed: true });
   } else if (gate === 'FAILED') {
     freeze(s, 'MIGRATION_FAILED');
   } else {
@@ -390,34 +609,82 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
         s.clockFrozen = true;
         s.phase = 'ERROR';
         s.restore = undefined;
+        s.exec = undefined;
         return;
       }
       if (!s.offline && r.synth === 'COLD' && w > s.cursor) {
         // Accepted cold-start synthesis (owner-accepted cross-restart limitation).
+        if (opts.stagedTx) {
+          stagePendingTx(s, 'OFFLINE_CREATE', 'SYNTH', { start: s.cursor });
+          return; // resume sets LOCK after confirmation
+        }
         if (!openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true)) { freeze(s, 'SAVE_CORRUPT'); s.restore = undefined; return; }
+        s.txLog.push({ kind: 'OFFLINE_CREATE', outcome: 'OK', confirmed: true });
       }
-      if (!s.offline && r.synth !== 'COLD' && (w > s.cursor || r.synth === 'RECOVER')) {
-        // MR3: post-final / uncertain-adoption responsibility is a WORLD_ONLY tail.
-        // A same-process RECOVER never synthesizes a new offline session.
-        if (!s.tail) {
-          const lastClaim = [...s.claims].reverse().find(c => !c.consumed || c.outcome === 'TAIL');
-          s.tail = {
-            reason: r.synth === 'RECOVER' ? 'UNCERTAIN_ADOPTED' : 'RECOVERY_ONLY',
-            originCursor: s.cursor,
-            ...(lastClaim ? { claimVersion: lastClaim.version } : {}),
-            persistedThrough: s.cursor,
-          };
+      if (!s.offline && s.tail) {
+        // C/D + RECOVERY_ONLY: the surviving WORLD_ONLY tail owns the interval.
+        if (opts.recoverSynthesizesOffline && r.synth === 'RECOVER') {
+          // MUT-11 (negative control only): legacy bug — synthesize a new offline
+          // instead of keeping the post-final WORLD_ONLY responsibility.
+          if (opts.stagedTx) { stagePendingTx(s, 'OFFLINE_CREATE', 'CLAIM_TAKEOVER', { start: s.cursor }); return; }
+          openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true);
+          r.step = 'LOCK';
+          return;
         }
         if (s.visible) {
           const worldTarget = Math.max(s.cursor, w);
+          if (opts.stagedTx) {
+            stagePendingTx(s, 'WORLD_TAIL', 'SYNTH', { target: worldTarget });
+            return;
+          }
           if (!opts.skipWorldTail && worldTarget > s.cursor) advanceWorldOnly(s, worldTarget);
           s.tail.persistedThrough = Math.max(s.tail.persistedThrough, s.cursor);
-        } else if (opts.recoverSynthesizesOffline && r.synth === 'RECOVER') {
-          // MUT-11: legacy bug — synthesize an offline session while still hidden.
-          if (!openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true)) { freeze(s, 'SAVE_CORRUPT'); s.restore = undefined; return; }
+          s.txLog.push({ kind: 'WORLD_TAIL', outcome: 'OK', confirmed: true, logical: worldTarget });
         } else {
           s.phase = 'BACKGROUND';
           s.restore = undefined;
+          s.exec = undefined;
+          return;
+        }
+      } else if (!s.offline && r.synth === 'RECOVER') {
+        if (opts.recoverSynthesizesOffline) {
+          // MUT-11 (negative control only): synthesizes while hidden.
+          if (opts.stagedTx) { stagePendingTx(s, 'OFFLINE_CREATE', 'CLAIM_TAKEOVER', { start: s.cursor }); return; }
+          openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true);
+        } else {
+          // E/F (RV5-P1-01): no confirmed final tail -> the frozen same-process
+          // synthesis is preserved; a surviving HIDE claim takes over the failed
+          // offline creation (claim responsibility, no extra allowance). Ordinary
+          // synthesis (no claim) only applies when time actually passed.
+          const claimIdx = s.claims.findIndex(c => !c.consumed);
+          const ordinary = claimIdx < 0 && w > s.cursor;
+          if (claimIdx >= 0 || ordinary) {
+            if (opts.stagedTx) {
+              stagePendingTx(s, 'OFFLINE_CREATE', claimIdx >= 0 ? 'CLAIM_TAKEOVER' : 'SYNTH', { start: s.cursor, claimIndex: claimIdx });
+              return;
+            }
+            if (!openOffline(s, s.cursor, cfg, 'be009', opts.reuseObjectSeq === true)) { freeze(s, 'SAVE_CORRUPT'); s.restore = undefined; return; }
+            if (claimIdx >= 0) consumeClaim(s, claimIdx, 'OWNED');
+            s.txLog.push({ kind: 'OFFLINE_CREATE', outcome: 'OK', confirmed: true });
+          }
+        }
+      } else if (!s.offline && !s.tail && r.synth === 'NONE' && w > s.cursor) {
+        // Ordinary visible restore with no offline and no confirmed-final tail:
+        // a WORLD_ONLY catch-up tail owns the visible interval until RUNNING.
+        s.tail = { reason: 'RECOVERY_ONLY', originCursor: s.cursor, persistedThrough: s.cursor };
+        if (s.visible) {
+          const worldTarget = Math.max(s.cursor, w);
+          if (opts.stagedTx) {
+            stagePendingTx(s, 'WORLD_TAIL', 'SYNTH', { target: worldTarget });
+            return;
+          }
+          if (!opts.skipWorldTail && worldTarget > s.cursor) advanceWorldOnly(s, worldTarget);
+          s.tail.persistedThrough = Math.max(s.tail.persistedThrough, s.cursor);
+          s.txLog.push({ kind: 'WORLD_TAIL', outcome: 'OK', confirmed: true, logical: worldTarget });
+        } else {
+          s.phase = 'BACKGROUND';
+          s.restore = undefined;
+          s.exec = undefined;
           return;
         }
       }
@@ -430,8 +697,11 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       // MUT-10 keeps the withdrawn R4 candidate monotone extension for the control.
       if (s.offline) {
         const limit = Math.min(w, s.offline.deadline);
-        if (s.offline.target === undefined) s.offline.target = limit;
-        else if (opts.lockExtendsTarget) s.offline.target = Math.max(s.offline.target, limit);
+        if (s.offline.target === undefined) {
+          if (opts.stagedTx) { stagePendingTx(s, 'LOCK', 'RESTORE_LOCK', { target: limit }); return; }
+          s.offline.target = limit;
+          s.txLog.push({ kind: 'LOCK', outcome: 'OK', confirmed: true });
+        } else if (opts.lockExtendsTarget) s.offline.target = Math.max(s.offline.target, limit);
       }
       r.step = 'ADV_OFFLINE';
       return;
@@ -439,21 +709,26 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
     case 'ADV_OFFLINE': {
       // Frozen settlement: OFFLINE only up to the immutable locked target.
       if (s.offline && s.offline.target !== undefined) {
+        if (opts.stagedTx) { stagePendingTx(s, 'OFFLINE_ADVANCE', 'RESTORE_ADV_OFFLINE', { target: s.offline.target }); return; }
         settleOffline(s, s.offline.target);
+        s.txLog.push({ kind: 'OFFLINE_ADVANCE', outcome: 'OK', confirmed: true });
       }
-      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; } // interruption keeps the session
+      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; s.exec = undefined; return; } // interruption keeps the session
       r.step = 'ADV_WORLD';
       return;
     }
     case 'ADV_WORLD': {
+      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; s.exec = undefined; return; }
       const worldAtSample = r.snapWall + Math.max(0, m - r.snapMono);
       const worldTarget = Math.max(s.cursor, worldAtSample);
       if (Number.isSafeInteger(worldAtSample) && worldTarget === worldAtSample &&
           Math.abs(w - worldAtSample) <= cfg.tol) {
         r.basis = { L: worldAtSample, m, w };
       } else r.basis = null;
+      if (opts.stagedTx) { stagePendingTx(s, 'WORLD_TAIL', 'RESTORE_ADV_WORLD', { target: worldTarget }); return; }
       advanceWorldOnly(s, worldTarget); // no fishing gains; lostMs only beyond deadline
-      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; return; }
+      s.txLog.push({ kind: 'WORLD_TAIL', outcome: 'OK', confirmed: true, logical: worldTarget });
+      if (!s.visible) { s.phase = 'BACKGROUND'; s.restore = undefined; s.exec = undefined; return; }
       r.step = 'FINAL';
       return;
     }
@@ -465,6 +740,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
         // immutable target) stays owned and a later visible recovery continues it.
         s.phase = 'BACKGROUND';
         s.restore = undefined;
+        s.exec = undefined;
         return;
       }
       const reportId = reportIdFor(session.id);
@@ -504,12 +780,38 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
       return;
     }
     case 'MIGRATE': {
-      // A visible restore tail has just persisted the WORLD_ONLY remainder; it no
-      // longer blocks the (already gated) migration step.
-      if (s.visible && !s.offline) s.tail = undefined;
-      runMigrate(s);
+      // RV6 WP-A: RUNNING/tail release require the current visibility version, an
+      // empty FIFO with no in-flight task, all claims handled, and a physically
+      // confirmed world tail. A stale restore stops in BACKGROUND and keeps the tail.
+      if (s.pendingTx && (s.pendingTx.kind === 'AD_COMPLETED' || s.pendingTx.kind === 'AD_REWARDED')) {
+        // An ad physical commit inside the restore arbitration is still in flight;
+        // the pipeline resumes at MIGRATE after its TX_IO result (RV6 WP-B).
+        return;
+      }
+      const stale = r.showVersion !== s.version || s.taskOrder.length > 0;
+      const pendingClaims = s.claims.some(c => !c.consumed);
+      if (!opts.staleRestoreCompletes && (stale || pendingClaims || s.pendingTx !== undefined)) {
+        pushDiag(s, 'TAIL_RELEASE_DEFERRED');
+        s.phase = 'BACKGROUND';
+        s.restore = undefined;
+        s.exec = undefined;
+        return;
+      }
+      runMigrate(s, opts);
+      if (s.pendingTx) return; // staged migration waits; the tail is kept until confirmed
+      if (s.visible && !s.offline) {
+        if (s.tail && s.tail.persistedThrough < s.cursor) {
+          pushDiag(s, 'TAIL_UNCONFIRMED');
+          s.phase = 'BACKGROUND';
+          s.restore = undefined;
+          s.exec = undefined;
+          return;
+        }
+        s.tail = undefined;
+      }
       s.phase = s.visible ? 'RUNNING' : 'BACKGROUND';
       s.restore = undefined;
+      s.exec = undefined;
       return;
     }
     default:
@@ -530,38 +832,48 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         return { s };
       }
       case 'DEQUEUE_HIDE': {
+        if (s.exec) return { s: sIn, rejected: 'BUSY' };
         if (s.hideQueue <= 0) return { s: sIn, rejected: 'NO_TASK' };
+        const frontH = s.taskOrder[0];
+        if (!frontH || frontH.kind !== 'HIDE') return { s: sIn, rejected: 'FIFO_ORDER' };
+        s.taskOrder.shift();
         s.hideQueue -= 1;
-        const idx = s.claims.findIndex(c => !c.consumed);
-        if (idx < 0) return { s };
+        s.exec = { ...frontH };
+        const idx = s.claims.findIndex(c => !c.consumed && c.version === frontH.version);
+        if (idx < 0) { s.exec = undefined; return { s }; } // duplicate HIDE: no claim to own
         const claim = s.claims[idx]!;
         const paired = findNotifications(s, 'SHOW', claim.version);
         const b = paired ? paired.logical : undefined;
         const r = ensureOwnership(s, idx, b, cfg, opts, false, ev.m, ev.w);
-        if (r === 'AHEAD') { markAhead(s); return { s }; }
-        if (r === 'CLOCK_ERROR') { pushDiag(s, 'HIDE_CLOCK_ERROR'); return { s }; }
-        if (r === 'FROZEN') return { s };
+        if (r === 'AHEAD') { markAhead(s); s.exec = undefined; return { s }; }
+        if (r === 'CLOCK_ERROR') { pushDiag(s, 'HIDE_CLOCK_ERROR'); s.exec = undefined; return { s }; }
+        if (r === 'FROZEN') { s.exec = undefined; return { s }; }
+        if (r === 'TX_PENDING') return { s }; // exec retained until TX_IO
         consumeClaim(s, idx, r);
+        // The HIDE task completed: the app is (or has already come back as) hidden;
+        // no foreground command may run until a SHOW restore reaches RUNNING.
+        s.phase = 'BACKGROUND';
+        s.exec = undefined;
         return { s };
       }
       case 'DEQUEUE_SHOW': {
+        if (s.exec) return { s: sIn, rejected: 'BUSY' };
         if (s.showTasks.length === 0) return { s: sIn, rejected: 'NO_TASK' };
+        const frontS = s.taskOrder[0];
+        if (!frontS || frontS.kind !== 'SHOW') return { s: sIn, rejected: 'FIFO_ORDER' };
+        s.taskOrder.shift();
         const vShow = s.showTasks.shift()!;
+        s.exec = { ...frontS };
         // take over every pending claim strictly older than this SHOW (REV-01 fix:
         // same ownership semantics as hideTask; no showDone shortcut)
-        for (let i = 0; i < s.claims.length; i += 1) {
-          const claim = s.claims[i]!;
-          if (claim.consumed || claim.version >= vShow) continue;
-          const notif = showNotification(s, vShow);
-          const b = notif ? notif.logical : undefined;
-          const r = ensureOwnership(s, i, b, cfg, opts, true, ev.m, ev.w);
-          if (r === 'AHEAD') { markAhead(s); return { s }; }
-          if (r === 'CLOCK_ERROR') continue; // keep for the next SHOW; retry resamples
-          if (r === 'FROZEN') return { s };
-          consumeClaim(s, i, r);
+        const takeover = showTakeoverLoop(s, vShow, cfg, opts);
+        if (takeover === 'PENDING') {
+          s.pendingTx!.payload.snapWall = ev.w;
+          s.pendingTx!.payload.snapMono = ev.m;
+          return { s };
         }
         if (port === 'formal') {
-          if (s.persistence !== 'READY') return { s };
+          if (s.persistence !== 'READY') { s.exec = undefined; return { s }; }
           s.restore = { step: 'START', synth: 'NONE', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: vShow };
           return { s };
         }
@@ -569,14 +881,23 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         const m = notif ? notif.mono : ev.m;
         const w = notif ? notif.wall : ev.w;
         if (s.tail && s.visible) {
+          // Custom-port release is gated exactly like the formal MIGRATE step.
+          const legal = s.taskOrder.length === 0 && s.claims.every(c => c.consumed) && vShow === s.version;
+          if (!legal) { s.phase = 'BACKGROUND'; s.exec = undefined; return { s }; }
           advanceWorldOnly(s, Math.max(s.cursor, w));
+          s.tail.persistedThrough = Math.max(s.tail.persistedThrough, s.cursor);
           s.tail = undefined;
         }
-        if (s.phase === 'RUNNING' && !s.offline) {
+        if (!s.offline && s.persistence === 'READY') {
+          // custom-port resume is synchronous (no restore pipeline): returning to a
+          // visible, offline-free surface re-establishes RUNNING and the time line.
+          s.phase = 'RUNNING';
           resumeAdTime(s, vShow, m, w, null, cfg);
+          s.exec = undefined;
           return { s };
         }
-        if (s.offline) { s.phase = 'OFFLINE_SETTLING'; return { s }; } // custom-port settlement stays gated (IF-009)
+        if (s.offline) { s.phase = 'OFFLINE_SETTLING'; s.exec = undefined; return { s }; } // custom-port settlement stays gated (IF-009)
+        s.exec = undefined;
         return { s };
       }
       case 'RESTORE_STEP': {
@@ -592,6 +913,7 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
           s.reports.push(pf.report);
           s.offline = undefined;
           s.pendingFinal = undefined;
+          s.txLog.push({ kind: 'FINAL', outcome: ev.outcome, confirmed: ev.outcome === 'OK', logical: pf.report.endedAt });
           if (ev.outcome === 'UNCERTAIN_APPLIED') freeze(s, 'SAVE_UNCERTAIN');
           // The report is confirmed but no legal RUNNING boundary exists yet: the
           // remaining interval is a WORLD_ONLY tail (no offline/allowance/gains).
@@ -602,6 +924,7 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
           if (ev.outcome === 'UNCERTAIN_APPLIED' || !s.visible) {
             s.phase = 'BACKGROUND';
             s.restore = undefined;
+            s.exec = undefined;
             return { s };
           }
           if (s.restore?.step === 'FINAL_WAIT') s.restore.step = 'RESUME';
@@ -609,9 +932,35 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         }
         // IO_FAIL / UNCERTAIN_NOT_APPLIED: the report is not durable; keep the session.
         freeze(s, ev.outcome === 'IO_FAIL' ? 'SAVE_IO' : 'SAVE_UNCERTAIN');
+        s.txLog.push({ kind: 'FINAL', outcome: ev.outcome, confirmed: false, logical: pf.report.endedAt });
         s.pendingFinal = undefined;
         s.restore = undefined;
+        s.exec = undefined;
         s.phase = 'BACKGROUND';
+        return { s };
+      }
+      case 'TX_IO': {
+        const tx = s.pendingTx;
+        if (!tx || tx.kind !== ev.tx) return { s: sIn, rejected: 'NO_PENDING_TX' };
+        const applied = ev.outcome === 'OK' || ev.outcome === 'UNCERTAIN_APPLIED';
+        if (applied) applyTxPayload(s, tx, cfg);
+        s.txLog.push({ kind: tx.kind, outcome: ev.outcome, confirmed: ev.outcome === 'OK' });
+        s.pendingTx = undefined;
+        if (ev.outcome === 'UNCERTAIN_APPLIED') {
+          freeze(s, 'SAVE_UNCERTAIN');
+          s.restore = undefined;
+          s.exec = undefined;
+          s.phase = 'BACKGROUND';
+          return { s };
+        }
+        if (ev.outcome !== 'OK') {
+          freeze(s, ev.outcome === 'IO_FAIL' ? 'SAVE_IO' : 'SAVE_UNCERTAIN');
+          s.restore = undefined;
+          s.exec = undefined;
+          s.phase = 'BACKGROUND';
+          return { s };
+        }
+        resumeAfterTx(s, tx, cfg, port, opts);
         return { s };
       }
       case 'TICK':
@@ -721,8 +1070,18 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.persistence = 'READY';
         s.storageReason = undefined;
         s.clockFrozen = false;
+        // Recovery adopts the confirmed state and supersedes the notification tasks
+        // that were queued around the frozen window; new notifications enqueue after.
+        // A surviving claim (un-built HIDE) stays in the claim table for takeover.
+        s.taskOrder = [];
+        s.exec = undefined;
+        s.pendingTx = undefined;
+        s.hideQueue = 0;
+        s.showTasks = [];
         if (port === 'formal') {
-          // Same-process recovery NEVER synthesizes an offline session (MR3-P1-01).
+          // RV6 / RV5-P1-01: a surviving confirmed-final tail keeps WORLD_ONLY
+          // responsibility; otherwise the frozen same-process synthesis path applies
+          // (claim takeover for an un-built HIDE, ordinary recovery otherwise).
           s.restore = { step: 'START', synth: 'RECOVER', snapWall: ev.w, snapMono: ev.m, basis: null, showVersion: s.version };
         } else if (s.offline) {
           s.phase = 'OFFLINE_SETTLING';
@@ -749,6 +1108,11 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.restore = undefined;
         s.tail = undefined;
         s.pendingFinal = undefined;
+        s.taskOrder = [];
+        s.exec = undefined;
+        s.pendingTx = undefined;
+        s.hideQueue = 0;
+        s.showTasks = [];
         s.persistence = 'READY';
         s.clockFrozen = false;
         if (opts.genChangeClearsQuota) { s.quota = { day: businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes), usedByDay: {} }; s.reports = []; } // MUT-15
@@ -771,7 +1135,7 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         }
         if (fifoBusy(s)) return { s: sIn, rejected: 'BUSY' };
         s.migrateRequested = true;
-        runMigrate(s);
+        runMigrate(s, opts);
         return { s };
       }
       case 'DELETE': {
@@ -785,6 +1149,11 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.claims = [];
         s.tail = undefined;
         s.pendingFinal = undefined;
+        s.taskOrder = [];
+        s.exec = undefined;
+        s.pendingTx = undefined;
+        s.hideQueue = 0;
+        s.showTasks = [];
         s.time = { mode: 'UN', anchors: [], gen: s.time.gen + 1, fallback: { C: s.cursor, m: ev.m } };
         return { s };
       }
@@ -806,6 +1175,9 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
         s.watchdog = undefined;
         s.tail = undefined;
         s.pendingFinal = undefined;
+        s.taskOrder = [];
+        s.exec = undefined;
+        s.pendingTx = undefined;
         if (!opts.newgenInheritsOld) {
           s.reports = [];
           s.quota = { day: businessDay(ev.w, cfg.quotaTimezoneOffsetMinutes), usedByDay: {} };
@@ -813,7 +1185,16 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
           s.nextSeq = 1;
           s.nextObjectSeq = 1;
           s.lastTerminalSeq = 0;
+          // RV2-P2-01: no old-epoch run history may leak into the new save.
+          s.advanceLedger = [];
+          s.basisLedger = [];
+          s.notifications = [];
+          s.diag = [];
+          s.txLog = [];
         }
+        s.visible = true;
+        s.hideQueue = 0;
+        s.showTasks = [];
         s.time = { mode: 'PF', anchors: [{ gen: ++s.time.gen, L: ev.w, m: ev.m, w: ev.w }], gen: s.time.gen, active: { L: ev.w, m: ev.m, w: ev.w } };
         s.phase = 'RUNNING';
         s.persistence = 'READY';

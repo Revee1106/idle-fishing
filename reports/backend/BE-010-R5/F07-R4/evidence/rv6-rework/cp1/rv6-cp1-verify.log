@@ -1,0 +1,11 @@
+PASS RV1-FIFO-01
+PASS RV1-FIFO-MUT-STALE
+PASS FRZ-E-01
+PASS FRZ-F-01
+PASS FRZ-C-01
+PASS TX-AD-01
+PASS TX-AD-02
+PASS TX-TAIL-01
+PASS TX-MIG-01
+PASS FIFO-ORDER-01
+{"total":10,"failed":0,"evidence":"evidence/rv6-rework/cp1/rv6-cp1-verify.json"}

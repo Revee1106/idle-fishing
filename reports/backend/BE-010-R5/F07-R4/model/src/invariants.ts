@@ -153,8 +153,9 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   const phaseCounts = ['RUNNING', 'BACKGROUND', 'OFFLINE_SETTLING', 'MIGRATING'];
   if (!s.visible && phaseCounts.includes(s.phase) && s.persistence === 'READY' && !s.deleted) {
     const pendingClaim = s.claims.some(c => !c.consumed);
-    if (!s.offline && !s.tail && !pendingClaim && s.hideQueue === 0 && s.restore === undefined) {
-      flag('INV-T06', 'hidden with no offline / tail / pending claim / queued hide');
+    const pendingTask = s.hideQueue > 0 || s.taskOrder.length > 0 || s.exec !== undefined || s.pendingTx !== undefined;
+    if (!s.offline && !s.tail && !pendingClaim && !pendingTask && s.restore === undefined) {
+      flag('INV-T06', 'hidden with no offline / tail / pending claim / queued task');
     }
   }
 
@@ -252,7 +253,21 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
     const sameEpoch = s.epoch === prev.epoch;
     if (sameEpoch && (dr < 0 || dc < 0 || dg < 0 || dq < 0)) flag('INV-T13', 'reward counters regressed');
     if (dr > 1 || dc > 1) flag('INV-T13', 'more than one reward committed in a single transition');
-    if (dr !== dc) flag('INV-T13', 'REWARDED/COMPLETED commit counts diverged');
+    // RV6 WP-B: dc=1,dr=0 and dc=0,dr=1 are legal intermediate states of the two
+    // independent physical commits. A same-transition dc=1,dr=1 is only legal when
+    // the transaction log records both commits (never one atomic reward bump).
+    if (dc === 0 && dr === 0 && (dg > 0 || dq > 0)) flag('INV-T13', 'target reward without a reward commit');
+    if (dc === 1 && dr === 1) {
+      const newTx = s.txLog.slice(prev.txLog.length);
+      const completed = newTx.some(t => t.kind === 'AD_COMPLETED' && t.confirmed);
+      const rewarded = newTx.some(t => t.kind === 'AD_REWARDED' && t.confirmed);
+      if (!completed || !rewarded) flag('INV-T13', 'collapsed reward without two separate physical commits');
+    }
+    if (dr === 1 && dc === 0) {
+      if (!(prev.request && req && prev.request.id === req.id && prev.request.status === 'COMPLETED')) {
+        flag('INV-T13', 'REWARDED commit without a confirmed COMPLETED predecessor');
+      }
+    }
     if (dg + dq > 1) flag('INV-T13', 'multiple target rewards in a single transition');
     if (dr === 1) {
       if (!(req && req.status === 'REWARDED')) flag('INV-T13', 'reward increment without REWARDED terminal');
@@ -309,19 +324,24 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
   // ---- INV-T14 (migration only with a clean transaction surface; responsibility
   // gates are checked on the pre-transition state)
   if (prev && s.diag.includes('MIGRATED') && !prev.diag.includes('MIGRATED')) {
-    const open: string[] = [];
-    if (!prev.visible) open.push('hidden');
-    if (prev.hideQueue > 0) open.push('hideQueue');
-    // NOTE: a queued SHOW task is deliberately NOT a gate term here: the frozen
-    // migrateGate (visible/hideQueue/claims/offline/ad) does not include it and the
-    // restore-pipeline MIGRATE step can legally run with a queued SHOW task; the
-    // asymmetry against the direct MIGRATE event (fifoBusy rejects) is recorded as
-    // OBS-03 in the rework report instead of being asserted as an invariant.
-    if (prev.restore && prev.restore.step !== 'MIGRATE') open.push('restore');
-    if (prev.offline) open.push('offline');
-    if (prev.claims.some(c => !c.consumed)) open.push('pendingClaim');
-    if (prev.request && ACTIVE.includes(prev.request.status)) open.push('activeAd');
-    if (open.length > 0) flag('INV-T14', `MIGRATED with open responsibility: ${open.join(',')}`);
+    // A staged MIGRATE commit was gated when it was submitted; a HIDE/SHOW that
+    // arrives while the physical commit is in flight does not retroactively void it.
+    const inFlight = prev.pendingTx?.kind === 'MIGRATE' && prev.pendingTx.payload.cleanAtSubmit === 1;
+    if (!inFlight) {
+      const open: string[] = [];
+      if (!prev.visible) open.push('hidden');
+      if (prev.hideQueue > 0) open.push('hideQueue');
+      // NOTE: a queued SHOW task is deliberately NOT a gate term here: the frozen
+      // migrateGate (visible/hideQueue/claims/offline/ad) does not include it and the
+      // restore-pipeline MIGRATE step can legally run with a queued SHOW task; the
+      // asymmetry against the direct MIGRATE event (fifoBusy rejects) is recorded as
+      // OBS-03 in the rework report instead of being asserted as an invariant.
+      if (prev.restore && prev.restore.step !== 'MIGRATE') open.push('restore');
+      if (prev.offline) open.push('offline');
+      if (prev.claims.some(c => !c.consumed)) open.push('pendingClaim');
+      if (prev.request && ACTIVE.includes(prev.request.status)) open.push('activeAd');
+      if (open.length > 0) flag('INV-T14', `MIGRATED with open responsibility: ${open.join(',')}`);
+    }
   }
   if (prev && s.diag.includes('MIGRATED') && !prev.diag.includes('MIGRATED') &&
       s.persistence === 'FROZEN' && s.storageReason === 'MIGRATION_FAILED') {
@@ -376,11 +396,59 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
       if (!finalJustCommitted) flag('INV-T16', 'POST_FINAL tail created while hidden without a confirmed final');
     }
   }
+  if (s.tail && s.tail.persistedThrough > s.cursor) flag('INV-T16', 'tail persistedThrough beyond cursor');
   if (prev && prev.tail && !s.tail) {
-    const coldStart = s.diag.includes('COLD_START') && !prev.diag.includes('COLD_START');
+    const coldStart = s.diag.includes('COLD_START') && s.time.gen !== prev.time.gen;
     const epochChange = s.epoch !== prev.epoch;
-    if (!(s.visible && s.phase === 'RUNNING' && !s.offline) && !coldStart && !epochChange && !s.deleted) {
+    // RV6 WP-A: a tail may only be released at a RUNNING boundary that covers the
+    // current notification version, has an empty FIFO, all claims handled and a
+    // physically confirmed world tail (persistedThrough covers the released cursor,
+    // or the release transition itself persisted the extension as WORLD_ONLY).
+    const lastLedger = s.advanceLedger[s.advanceLedger.length - 1];
+    const sameTxWorldTail = s.cursor > prev.cursor && lastLedger !== undefined &&
+      lastLedger.from === prev.cursor && lastLedger.to === s.cursor && lastLedger.mode === 'WORLD_ONLY';
+    const legalBoundary = s.visible && s.phase === 'RUNNING' && !s.offline &&
+      s.taskOrder.length === 0 && s.exec === undefined &&
+      s.claims.every(c => c.consumed) &&
+      (prev.tail.persistedThrough >= s.cursor || sameTxWorldTail);
+    if (!legalBoundary && !coldStart && !epochChange && !s.deleted) {
       flag('INV-T16', 'tail cleared outside a legal RUNNING boundary');
+    }
+  }
+
+  // ---- INV-T17 (single FIFO executor; RV6 WP-A)
+  if (s.exec) {
+    if (s.restore && s.restore.showVersion !== s.exec.version) flag('INV-T17', 'restore version differs from executing task');
+    if (s.pendingTx && s.pendingTx.atVersion !== s.exec.version && s.pendingTx.resume !== 'SYNTH') {
+      flag('INV-T17', 'pending transaction version differs from executing task');
+    }
+  }
+  for (let i = 1; i < s.taskOrder.length; i += 1) {
+    if (s.taskOrder[i]!.seq <= s.taskOrder[i - 1]!.seq) flag('INV-T17', 'notification FIFO order broken');
+  }
+  if (s.exec && s.taskOrder.some(t => t.seq < s.exec!.seq)) flag('INV-T17', 'queued task older than the executing task');
+
+  // ---- INV-T18 (transaction confirmation separation; RV6 WP-B)
+  if (s.pendingTx) {
+    if (s.pendingTx.kind === 'AD_REWARDED' && (!s.request || s.request.status !== 'COMPLETED')) {
+      flag('INV-T18', 'REWARDED staged without a confirmed COMPLETED request');
+    }
+    if (s.pendingTx.kind === 'OFFLINE_CREATE' && s.offline) {
+      flag('INV-T18', 'staged offline create over an existing session');
+    }
+  }
+  if (prev && s.epoch === prev.epoch) {
+    const newTx = s.txLog.slice(prev.txLog.length);
+    if (s.rewards.completed > prev.rewards.completed &&
+        !newTx.some(t => t.kind === 'AD_COMPLETED')) {
+      flag('INV-T18', 'completed counter without a COMPLETED transaction');
+    }
+    if (s.rewards.rewarded > prev.rewards.rewarded &&
+        !newTx.some(t => t.kind === 'AD_REWARDED' && t.confirmed)) {
+      flag('INV-T18', 'rewarded counter without a confirmed REWARDED transaction');
+    }
+    if (prev.tail && s.tail && s.tail.persistedThrough < prev.tail.persistedThrough) {
+      flag('INV-T18', 'tail persistedThrough regressed');
     }
   }
 
@@ -439,6 +507,7 @@ export const TRANSITION_READ_FIELDS = [
   'cursor', 'highWater', 'visible', 'version', 'phase', 'persistence', 'storageReason', 'clockFrozen',
   'time.mode', 'time.active', 'time.suspended', 'time.away', 'time.anchors', 'time.gen', 'time.fallback',
   'notifications', 'claims', 'hideQueue', 'showTasks', 'restore', 'offline', 'tail', 'pendingFinal', 'reports', 'request',
+  'taskOrder', 'exec', 'pendingTx', 'txLog',
   'session', 'receipt', 'pendingReceipt', 'watchdog', 'nextSeq', 'nextObjectSeq', 'lastTerminalSeq', 'migrateRequested',
   'epoch', 'deleted', 'advanceLedger', 'basisLedger', 'diag', 'rewards', 'configVersion',
 ] as const;

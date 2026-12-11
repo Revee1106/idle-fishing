@@ -51,6 +51,41 @@ export interface PendingFinal {
   report: ReportRec;
   reportId: string;
 }
+
+/** Single FIFO execution task (RV6 WP-A): every platform notification enqueues one
+ *  task; only the oldest task may start, and only one task may execute at a time. */
+export interface TaskRec {
+  kind: 'HIDE' | 'SHOW';
+  version: number;
+  seq: number;
+}
+
+/** Unified design-level physical transaction vocabulary (RV6 WP-B). FINAL remains
+ *  carried by PendingFinal/FINAL_IO as the named instance of this abstraction. */
+export type TxKind =
+  | 'OFFLINE_CREATE' | 'LOCK' | 'OFFLINE_ADVANCE' | 'WORLD_TAIL' | 'FINAL'
+  | 'AD_COMPLETED' | 'AD_REWARDED' | 'MIGRATE';
+export type TxOutcome = 'OK' | 'IO_FAIL' | 'UNCERTAIN_APPLIED' | 'UNCERTAIN_NOT_APPLIED';
+export type TxResume =
+  | 'HIDE_TASK' | 'CLAIM_TAKEOVER' | 'SYNTH' | 'RESTORE_LOCK'
+  | 'RESTORE_ADV_OFFLINE' | 'RESTORE_ADV_WORLD' | 'AD_COMPLETED' | 'AD_REWARDED' | 'MIGRATE';
+
+/** Candidate submitted to the physical store; only the TX_IO result makes it a fact. */
+export interface PendingTx {
+  kind: TxKind;
+  resume: TxResume;
+  /** Design-level staged payload (session/lock/target/mapping/etc.). */
+  payload: Record<string, number | string | undefined>;
+  atVersion: number;
+  seq: number;
+}
+export interface TxLogEntry {
+  kind: TxKind;
+  outcome: TxOutcome;
+  confirmed: boolean;
+  /** Logical commit time carried into the ledger (design-level). */
+  logical?: number;
+}
 export interface AdRequestState {
   id: string; seq: number; status: AdStatus;
   createdAt: number; expiresAt: number;
@@ -95,6 +130,13 @@ export interface ModelState {
   hideQueue: number;
   showTasks: number[];
   restore?: { step: RestoreStep; synth: 'NONE' | 'RECOVER' | 'COLD'; snapWall: number; snapMono: number; basis: Basis | null; showVersion: number };
+  /** RV6 WP-A: single FIFO execution. Notifications are queued; one task executes. */
+  taskSeq: number;
+  taskOrder: TaskRec[];
+  exec?: TaskRec;
+  /** RV6 WP-B: staged physical transaction awaiting its TX_IO result. */
+  pendingTx?: PendingTx;
+  txLog: TxLogEntry[];
   cursor: number;
   highWater: number;
   offline?: OfflineSession;
@@ -145,6 +187,7 @@ export type Event =
   | { k: 'DEQUEUE_SHOW'; m: number; w: number }
   | { k: 'RESTORE_STEP'; m: number; w: number }
   | { k: 'FINAL_IO'; outcome: 'OK' | 'IO_FAIL' | 'UNCERTAIN_APPLIED' | 'UNCERTAIN_NOT_APPLIED'; m: number; w: number }
+  | { k: 'TX_IO'; tx: TxKind; outcome: TxOutcome; m: number; w: number }
   | { k: 'WATCHDOG'; m: number; w: number }
   | { k: 'RECOVER'; recovered: 'VALID' | 'NONE'; m: number; w: number }
   | { k: 'CRASH'; m: number; w: number }
@@ -210,6 +253,9 @@ export function initialState(seed: Partial<ModelState> & { cursor: number; highW
     cursor: seed.cursor,
     highWater: seed.highWater,
     reports: [],
+    taskSeq: 0,
+    taskOrder: [],
+    txLog: [],
     time: {
       mode: 'PF',
       active: { L: seed.cursor, m: seed.mono, w: seed.wall },

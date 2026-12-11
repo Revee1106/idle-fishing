@@ -1,6 +1,6 @@
-# BE-010-R5-B · 待审批内部设计基线（唯一入口）
+# BE-010-R5-B · 待审批内部设计基线（唯一入口；RV6 CP1 修订）
 
-- **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（R4 系统性收口候选 + 2026-12-11 MR2/MR3 修订；**待独立审核，未冻结，未授权 R5-B 实施**）
+- **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（R4 系统性收口候选 + 2026-12-11 MR2/MR3 修订 + RV6 CP0/CP1 系统性整改；**待独立审核，未冻结，未授权 R5-B 实施**）
 - **MR2/MR3 修订状态**：冻结 target 一次性锁定、`RECOVERY_TAIL`、身份/世代隔离为本轮候选设计（待主控/负责人复核）；旧 R4 候选的 monotonic LOCK 已撤回，仅作负控制。
 - **轮次**：F07-R4（取代 F07-R3 候选 `71fd3933…` 及更早 A1/A2 冲突条款；本文件为唯一设计入口）
 - **固定 R4 基线**：`1f45ee0294db8131a9160644ef4409f6498b8119`（源码 `5d380120cdb4b39801c2265f0858feb801f1a508`）
@@ -144,7 +144,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 权威细节见 [BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md](BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md)。
 
 - 责任证据：物理 `offline` / 已提交报告覆盖（业务轴）/ 活跃 `PENDING`（未消费 claim）/ `FROZEN_RECOVERY_REQUIRED`；**版本号与队列历史不是证据**。
-- 三阶段：`onHide` 同步建 `PENDING`（含通知样本 `a`）；`hideTask` 出队先保证责任；`showTask` 先消费遗留 PENDING 再做 restore。
+- 三阶段：`onHide` 同步建 `PENDING`（含通知样本 `a`）；`hideTask` 出队先保证责任；`showTask` 先消费遗留 PENDING 再做 restore。**单一 FIFO 执行者（RV6 WP-A）**：每条通知进入全局 `taskOrder`，只有最旧任务可出队，任一时刻至多一个任务执行；`DEQUEUE` 乱序返回 `FIFO_ORDER`，执行中再出队返回 `BUSY`。restore 的新通知可到达，但旧 restore 在 `MIGRATE` 处若 `showVersion` 落后于当前 `version`、队列非空或 claim 未处置，必须停在 `BACKGROUND` 并保留 tail/会话，不得清除 tail 或发布 `RUNNING`。
 - `onHide` 固定 `a = sampledLogical`；出队采样仅用于建档参数/诊断；**ONLINE 推进上限 = a**（不用出队时刻）。
 - **业务轴起点恒为 `start=C`**（BE-009 `openOffline`：`startedAt=cursorMs`）；`a>C` 时先 `runAdvance(a)`；`a` 不可证明时**不推进、`start=C`**（`HIDE_SAMPLE_UNPROVEN` 诊断）。
 - 真实零：`a`、`b` 均可证明且 **`b<=a`（L 轴）**；永不用 `start` 与 `b` 跨轴比较。
@@ -152,13 +152,13 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 - 多事件交错：claim 与**其配对的第一条** `SHOW`（version 递增序）配对；`showTask` 用自身版本；`SHOW1→HIDE2` 归属按 SHOW1 完成度（未完成 → bg1 复用合并；已 final → 新会话；已 RUNNING → 真前台）。
 - **未完成 restore 的结算延续（MR2-P1-01 冻结口径）**：首次 `SHOW` 一次性锁定 `target=min(w,deadline)` 后**不可变**（冻结 `save-validation.ts:518-526`、`advance.ts:25-30`）；被 `HIDE` 中断后保留原会话，下一次 `SHOW` 只继续 `OFFLINE` 至同一 `target`（不越过、不重开额度、不新增会话），其后以 `WORLD_ONLY` 推进到本次采样。R4 候选的“LOCK 单调扩展、隐藏段必须 OFFLINE 覆盖”已**撤回**，旧行为仅保留为 MUT-10 负控制。
 - **合并报告的结算覆盖（冻结口径）**：报告 `[startedAt, endedAt]` = `OFFLINE_REPORT[startedAt, settledUntil]` + `WORLD_ONLY[settledUntil, endedAt]`；`settledUntil<=min(target,deadline)`；`WORLD_ONLY` 不产生个人收益；target 不可变；仅报告首尾/端点存在不构成覆盖证明；ledger 截断无法核验 → `EVIDENCE_BLOCKED`。
-- **RECOVERY_TAIL（MR3-P1-01/P2-01，同进程内存态）**：final 已物理确认但尚未建立合法 `RUNNING` 边界时（`UNCERTAIN_ADOPTED` 或 `POST_FINAL_COMMITTED`），由 `tail{reportId,originCursor,claimVersion,persistedThrough}` 承担责任：不建 offline、不分配额度、不发钓鱼收益、不出第二份报告；下一次 `SHOW` 先 `WORLD_ONLY` 推进并持久化恢复尾，再 `conclude/upgrade/RUNNING`；仅合法 `RUNNING` 后新的 `HIDE` 才允许 `openOffline(C)`。同进程 `RECOVER` **永不**合成 offline；冷启动保留已接受的冻结合成路径（不改三槽协议、不宣称严格跨重启保证）。
+- **RECOVERY_TAIL（MR3-P1-01/P2-01 / RV5-P1-01，同进程内存态）**：final 已物理确认但尚未建立合法 `RUNNING` 边界时（`UNCERTAIN_ADOPTED` 或 `POST_FINAL_COMMITTED`），由 `tail{reportId,originCursor,claimVersion,persistedThrough}` 承担责任：不建 offline、不分配额度、不发钓鱼收益、不出第二份报告；下一次 `SHOW` 先 `WORLD_ONLY` 推进并持久化恢复尾，再 `conclude/upgrade/RUNNING`；仅合法 `RUNNING` 后新的 `HIDE` 才允许 `openOffline(C)`。**同进程恢复按 RV6 恢复责任分类选择**（详见 `F07-R4/RV6_CP0_FROZEN_COMPAT_ANALYSIS.md`）：A/B 继续原 offline；C/D（内存 tail 存活）只推进 WORLD_ONLY；**E**（真实 HIDE 的建档未落盘、claim 未消费）由 claim 接管按原冻结公式重建同一会话；**F**（无 claim 的普通在线写盘失败）保留冻结的同进程合成；H（冷启动）保留已接受的冻结合成路径。禁止把“无 offline 的同进程恢复”一律归入 tail。恢复尾的物理提交同样适用 §8 事务四结果；`persistedThrough` 未确认时不得发布 `RUNNING`。
 - 最终报告窗口：`[R_end,a]` 前台（可证明时先 `runAdvance(a)`），`[a,b]` 后台；新会话 `startedAt=max(R_end, a)`；必须同时断言 `offline` 边界、`acc/lostMs`、额度与金额。
 - 0ms 仅真实零或 `realCovered(a,b)`（报告/已结会话，业务轴）时跳过；1ms/3s/65s 一律建档或复用；不新增额度。
 
 ## 8. 广告事务交接
 
-- `COMPLETED`、`REWARDED` 为**两次独立物理提交**，同一 FIFO 业务任务内连续完成（不是单一原子事务）。
+- `COMPLETED`、`REWARDED` 为**两次独立物理提交**，同一 FIFO 业务任务内连续完成（不是单一原子事务）。设计级事务抽象（RV6 WP-B）统一区分：已确认快照 / 待提交候选 / 写盘请求 / 写盘结果（`OK`、`IO_FAIL`、`UNCERTAIN_APPLIED`、`UNCERTAIN_NOT_APPLIED`）/ 未确认落盘 / 恢复裁决；覆盖 offline 建档、首次 target 锁定、OFFLINE 推进、WORLD_ONLY/tail 推进、FINAL 报告、广告 COMPLETED、广告 REWARDED、配置迁移。合法的 `COMPLETED-only`（`completed=+1, rewarded=0`）中间态必须可表达，只允许 `AD_REWARDED` 确认后再发奖；未确认结果不得当作事实。
 - 允许在事务开始前暂停（结果已登记但任务未开始 → 后台/`offline` 时早退，保留映射，下一次 SHOW 继续）；事务一旦开始必须连续完成。
 - `UNCERTAIN/SAVE_IO`：`freezePersistence`；`recoverSave` 先物理裁决，再以 `COMPLETED` 前态 `applyAdReward` 确定性重放一次。
 - 不重复发奖、不追溯、`completedAt` 固定、`rewardAt=前态 C`、`request.reward` 锁定（D-09/D-15/D-18）。
@@ -176,7 +176,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 ## 10. 持久化失败出口
 
-见 [LIFECYCLE_TRANSITION_DESIGN.md](LIFECYCLE_TRANSITION_DESIGN.md) §7 与 [STATE_TRANSITION_SPEC.md](F07-R4/STATE_TRANSITION_SPEC.md) §4.10/§4.12：`CLOCK_ERROR` 保持 `PENDING`；`SAVE_IO/SAVE_UNCERTAIN/FROZEN` → `FROZEN_RECOVERY_REQUIRED`；`recoverSave` 先物理裁决；**同进程 `RECOVER` 永不合成 offline**（final 采纳且隐藏 → `recoveryTail`，不建 offline/额度/收益/第二报告）；冷启动保留冻结合成（已接受限制）；同一 `id` 不重复分配；`SAVE_UNCERTAIN` 不双开会话；`AHEAD_UNEXPLAINED` 不因物理恢复成功而解除（进程内）。
+见 [LIFECYCLE_TRANSITION_DESIGN.md](LIFECYCLE_TRANSITION_DESIGN.md) §7 与 [STATE_TRANSITION_SPEC.md](F07-R4/STATE_TRANSITION_SPEC.md) §4.10/§4.12：`CLOCK_ERROR` 保持 `PENDING`；`SAVE_IO/SAVE_UNCERTAIN/FROZEN` → `FROZEN_RECOVERY_REQUIRED`；`recoverSave` 先物理裁决；**同进程恢复按 RV6 A–H 分类**（tail 存活 → 仅 WORLD_ONLY；E/F 保留冻结的 claim 接管/合成路径；不建第二额度）；冷启动保留冻结合成（已接受限制）；同一 `id` 不重复分配；`SAVE_UNCERTAIN` 不双开会话；`AHEAD_UNEXPLAINED` 不因物理恢复成功而解除（进程内）。
 
 ## 11. INV-T01～T14
 
@@ -198,7 +198,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 |---|---|---|
 | R4 候选 `R5_B` §7 / `STATE` §4.4 / 所有权矩阵 §5.3 | `LOCK` 单调结算视界、隐藏段必须 OFFLINE 覆盖 | 冻结 target 一次性锁定；OFFLINE 只到 target，其后 WORLD_ONLY（MR2-P1-01，2026-12-11） |
 | R4 候选模型 `r4-model.ts` LOCK/ADV_OFFLINE | restore 中途 SHOW 采样并入 OFFLINE 视界 | 撤回；旧行为仅作 MUT-10 负控制 |
-| R4 候选同进程恢复（`RECOVER`） | 无 offline 时 `synthesize` 建档 | 同进程永不合成；`recoveryTail` 只推进 WORLD_ONLY（MR3-P1-01） |
+| R4 候选同进程恢复（`RECOVER`） | 无 offline 时无条件 `synthesize` 建档（含 final 已确认、BACKGROUND） | 按 RV6 分类：C/D（tail 存活）只推进 WORLD_ONLY；E claim 接管、F 普通失败保留冻结合成；不得一律合成或一律 tail（RV5-P1-01 / RV6 CP0） |
 | A1 `LIFECYCLE` §3 L2 | 更新 `SHOW` 可覆盖 `HIDE` 并跳过新会话 | 责任证据判定（§7） |
 | A1 `LIFECYCLE` §5 | `currentVersion !== hideVersion` 即跳过建档 | 禁止；仅报告/会话覆盖或真实零 |
 | A1 `LIFECYCLE` #8/#9/#10 | 新 SHOW 直接恢复；下次 SHOW 发奖 | 覆盖检查 + 连续事务 |

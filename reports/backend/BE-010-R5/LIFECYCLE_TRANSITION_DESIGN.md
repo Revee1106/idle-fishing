@@ -1,4 +1,4 @@
-# BE-010-R5-A2-F07-R4 · 生命周期状态转换设计（R5-DESIGN-02/05 终版）
+# BE-010-R5-A2-F07-R4 · 生命周期状态转换设计（R5-DESIGN-02/05；RV6 CP1 修订）
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（待独审；非 FROZEN）
 - **基线**：R4 `1f45ee02…`；详细算法见 [STATE_TRANSITION_SPEC.md](F07-R4/STATE_TRANSITION_SPEC.md)
@@ -16,7 +16,9 @@
 | 4 | `confirmedState` | `{cursorMs, offline?, ads.request?, stateRevision}` | 三槽已确认权威状态 |
 | 5 | `offlineSessionState` | NONE / OPEN_UNTARGETED / TARGET_LOCKED / FINAL_COMMITTED | 物理 `offline` 阶段 |
 | 6 | `persistenceState` | READY / FROZEN(reason) / DELETED；`clockFrozen` | 写盘与时钟门禁 |
-| 7 | `backgroundResponsibility` | NONE / OWNED(session) / PENDING_HIDE_COMMIT(claim) / COVERED_BY_REPORT / **RECOVERY_TAIL** / FROZEN_RECOVERY_REQUIRED | INV-T06/T12/T16 载体；`RECOVERY_TAIL` 只推进世界，不建 offline/不发收益 |
+| 7 | `backgroundResponsibility` | NONE / OWNED(session) / PENDING_HIDE_COMMIT(claim) / COVERED_BY_REPORT / **CLAIM_TAKEOVER**（RV6 E：未落盘 HIDE 建档，按原公式重建同一会话） / **RECOVERY_TAIL** / FROZEN_RECOVERY_REQUIRED | INV-T06/T12/T16 载体；`RECOVERY_TAIL` 只推进世界，不建 offline/不发收益；`CLAIM_TAKEOVER` 复用原建档意图、不新增额度 |
+| 11 | `fifoTask` | `taskOrder[]` / `exec?` | 单一 FIFO 执行者（RV6 WP-A）：最旧任务先出队，至多一个执行中；乱序 `FIFO_ORDER`、执行中 `BUSY` |
+| 12 | `pendingTx/txLog` | 候选/写盘结果/确认日志 | 统一物理事务（RV6 WP-B）：`OK / IO_FAIL / UNCERTAIN_APPLIED / UNCERTAIN_NOT_APPLIED`；确认前不得推进账本或发布终态 |
 | 8 | `timeBaseState` | PF / BA / UN + ledgers | 与 TIME_COORDINATE_PROOF 联动 |
 | 9 | `commitOutcome` | OK / IO_FAIL / UNCERTAIN_APPLIED / UNCERTAIN_NOT_APPLIED | 物理提交与结果分离（MR3）；HIDE 可插入任一提交窗口 |
 | 10 | `identity` | `nextSeq`（广告）/ `nextObjectSeq`（会话/报告）/ `epoch` | session/report 唯一与世代隔离（MR2-P1-02/03） |
@@ -42,9 +44,14 @@
 - `commit(final)` 返回 `OK` 后检测 `!visible`（HIDE 在写盘窗口到达）：保留已落盘报告；**暂停** `conclude`/`migrate`；`BACKGROUND`；建立 `recoveryTail(POST_FINAL_COMMITTED)`，**不得**由 `hideTask` 新开 offline；
 - `commit(final)` 返回 `UNCERTAIN_APPLIED`：`FROZEN`；同进程 `RECOVER` 采纳后建立 `recoveryTail(UNCERTAIN_ADOPTED)`，不建 offline/额度/收益/第二报告；
 - `commit(final)` 返回 `IO_FAIL/UNCERTAIN_NOT_APPLIED`：会话保留、`FROZEN`，恢复后重试/结算；
-- 同进程 `RECOVER` **永不**合成 offline（`synth='RECOVER'`）；只有冷启动 `CRASH` 保留已接受的冻结合成（`synth='COLD'`）；
+- 同进程 `RECOVER` 按**恢复责任分类**选择（RV5-P1-01 / RV6 CP0，见 `F07-R4/RV6_CP0_FROZEN_COMPAT_ANALYSIS.md`）：已确认 final 且内存 `recoveryTail` 存活 → 只推进 `WORLD_ONLY`（C/D）；真实 HIDE 的建档未落盘且 claim 未消费 → **claim 接管**按原冻结公式重建该会话（E）；无 claim 的普通在线写盘失败 → 保留冻结同进程合成（F）；已有 offline → 继续原会话（A/B）；冷启动 `CRASH` 保留已接受的冻结合成（H）。**禁止**把“无 offline 的同进程恢复”一律归入 tail，也禁止在 C/D 场景合成 offline；
 - `RESUME` 先于 `CONCLUDE`（REV-08）；
 - 迁移在 `CONCLUDE` 之后、且仅在显式请求时。
+
+**L4（单一 FIFO 执行者与合法 RUNNING 边界，RV6 WP-A）**
+- 每条 HIDE/SHOW 通知进入全局 `taskOrder`（`taskSeq` 递增）；`DEQUEUE_HIDE/DEQUEUE_SHOW` 只能取最旧任务；`exec` 存在时返回 `BUSY`，队首类型不匹配返回 `FIFO_ORDER`。通知仍可在 restore 的物理事务窗口到达，不以禁止通知规避竞态。
+- restore 的 `MIGRATE` 只有在以下全部成立时才可释放 tail 并发布 `RUNNING`：`restore.showVersion === version`、`taskOrder` 为空、`exec === undefined`、全部 claim 已处置、`tail.persistedThrough >= cursor`（或该转换自身以 `WORLD_ONLY` 持久化了整段）、迁移/广告顺序满足 §L3。否则停在 `BACKGROUND`，保留 tail/会话，由后续 FIFO 任务继续。
+- 迁移提交在飞行中收到 HIDE/SHOW：迁移在校验通过时已提交，物理确认后生效；`RUNNING` 发布仍须满足上一条；HIDE 任务随后按 FIFO 执行。
 
 ## 4. HIDE 在 14 个阶段的转换矩阵
 
@@ -64,8 +71,8 @@
 | 10 | 广告 COMPLETED 提交中 | 同上 | 先让 `advanceConfirmedTo/COMPLETED/REWARDED` 串行完成；再判定 tail/建档 | 否 | 视 tail | 仅零/覆盖 | 同一任务连续完成 | 不重复发奖 |
 | 11 | 广告 REWARDED 提交中 | 同上 | REWARDED 完成后判定 tail/建档 | 否 | 视 tail | 仅零/覆盖 | 下次 SHOW 补算 | 终态单调 |
 | 12 | 配置迁移中 | 同上（绝不因 MIGRATING 短路） | 迁移完成后停在 PENDING；hideTask 允许在 PENDING 建档 | 否 | 是 | 仅零/覆盖 | 新配置结算 | 修复 DP-B2/AUDIT-01 |
-| 13 | 存档冻结 FROZEN | 翻转/采样/claim/入队（不写盘） | `FROZEN_RECOVERY_REQUIRED` | 冻结不改槽 | 责任登记 | 物理禁止 | 同进程 RECOVER：tail（不合成）；冷启动：冻结合成（已接受限制） | 不绕门禁 |
-| 14 | recoverSave 进行中 | 同上 | 按所属子阶段（#5–#12） | 按子阶段 | 按子阶段（final 采纳且隐藏 → tail） | 按子阶段 | 正常恢复；tail 在下次 SHOW 完成 WORLD_ONLY 尾 | 不丢 recover 期间区间 |
+| 13 | 存档冻结 FROZEN | 翻转/采样/claim/入队（不写盘） | `FROZEN_RECOVERY_REQUIRED` | 冻结不改槽 | 责任登记 | 物理禁止 | 同进程 RECOVER：按 A–H 分类（tail / claim 接管 / 冻结同进程合成）；冷启动：冻结合成（已接受限制） | 不绕门禁 |
+| 14 | recoverSave 进行中 | 同上 | 按所属子阶段（#5–#12） | 按子阶段 | 按子阶段（final 采纳 → tail；E/F → 接管/合成） | 按子阶段 | 正常恢复；tail 在下次 SHOW 完成 WORLD_ONLY 尾 | 不丢 recover 期间区间 |
 
 ## 5. HIDE/SHOW 交错补充规则
 
@@ -125,7 +132,10 @@
 | 删除/新世代 | DELETED/NONE | 清内存态 | 身份隔离 |
 | 进程重启 | 持久化推导 | 物理槽 | 正式端口 `synthesize`；自定义端口既有门禁 |
 | `recoverSave` | OWNED/FROZEN | 三槽扫描 | 同身份不重置基座（R5-AUDIT-03） |
-| `recoverSave` | OWNED / RECOVERY_TAIL / FROZEN | 三槽扫描 | 同身份不重置基座（R5-AUDIT-03）；同进程采纳 final 且隐藏 → tail（不合成） |
+| `recoverSave` | OWNED / CLAIM_TAKEOVER / RECOVERY_TAIL / FROZEN | 三槽扫描 | 同身份不重置基座（R5-AUDIT-03）；final 已确认（tail 存活）→ tail；未落盘 HIDE claim → 接管；普通失败 → 冻结同进程合成（RV5-P1-01） |
+| 同进程恢复：真实 HIDE 建档失败（E） | `CLAIM_TAKEOVER` | 原失败会话按冻结公式重建（同一 `nextObjectSeq` 意图） | 恢复成功后 `LOCK/ADV/FINAL` 正常完成；不得产生第二额度（冻结测试 `:213–232`） |
+| 同进程恢复：普通在线写盘失败（F） | OWNED（合成） | 无 offline 且 `wall>cursor` 时按冻结合成建档 | 与冻结 `:298–329 realHide=false` 一致；不误用于 C/D |
+| 同进程恢复：重复 SHOW（时钟纠正） | 重新采样重试 | 无写盘（首败） | 通知去重 ≠ 任务去重：每个 SHOW 入队一次尝试；建档/报告/收益/额度不重复（RV4-P2-01） |
 | 正常 COMMITTED 后 SHOW（无 offline） | RECOVERY_TAIL | `WORLD_ONLY` 尾提交 | 下一次 SHOW 先推进并持久化；不建 offline/不发收益（MR3-P2-01） |
 | 同进程 UNCERTAIN 采纳（隐藏） | RECOVERY_TAIL | 无新 offline/额度 | 采纳后不合成；tail 在下次 SHOW 完成 WORLD_ONLY 尾（MR3-P1-01） |
 | `AHEAD_UNEXPLAINED` | 冻结+诊断保留 | 不建档/不改 C | 进程内 `PENDING_RECOVERY_REQUIRED`；重启限制显式 |
