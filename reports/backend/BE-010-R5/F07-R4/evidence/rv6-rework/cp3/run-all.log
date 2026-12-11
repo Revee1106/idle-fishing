@@ -1,0 +1,916 @@
+== BE-010-R5-A2-F07-R4 reference model verification (PC-01..04 rework) ==
+{"config":{"tol":2000,"timeout":60000,"allowance":3600000,"maxOffline":86400000,"goldClaimWindowMs":86400000,"speedDailyLimit":6,"quotaTimezoneOffsetMinutes":480},"node":"v24.20.0","platform":"win32","arch":"x64","execPath":"C:\\nvm4w\\nodejs\\node.exe"}
+
+== directed scenarios (REV closure + PC-02/REW contracts) ==
+PASS CE-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11000,"reports":1,"diag":["HIDE_CLOCK_ERROR"],"request":null,"invariantViolations":0}
+PASS CE-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":5000,"reports":0,"diag":["HIDE_CLOCK_ERROR","AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-02A [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11100,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-02A [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10500,"reports":0,"diag":["AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-02B [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":10900,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-02B [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10500,"reports":0,"diag":["AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-03 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":75000,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS CE-03 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10000,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+PASS CE-04 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1150,"reports":0,"diag":["AD_ABANDONED"],"request":"FAILED","invariantViolations":0}
+PASS CE-04 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":["EVIDENCE_LOST"],"request":"SHOWING"}
+PASS CE-05 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17300,"reports":1,"diag":["EXACT_ALIGN_BIRTH"],"request":"REWARDED","invariantViolations":0}
+PASS CE-05 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17300,"reports":1,"diag":["AD_TIME_UNVERIFIED"],"request":"FAILED"}
+PASS CE-06 [R4] {"ok":true,"phase":"ERROR","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null,"invariantViolations":0}
+PASS CE-06 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":1,"diag":[],"request":null}
+PASS CE-07 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":11000,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN","HIDE_CLOCK_ERROR"],"request":null,"invariantViolations":0}
+PASS CE-07 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["HIDE_CLOCK_ERROR"],"request":null}
+PASS CE-08 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":59000,"reports":1,"diag":["AD_EXPIRED"],"request":"FAILED","invariantViolations":0}
+PASS CE-08 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":59000,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS CE-09 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":"CREATED","invariantViolations":0}
+PASS CE-09 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":"CREATED"}
+PASS CE-10 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":9100,"reports":0,"diag":["TAIL_RELEASE_DEFERRED"],"request":null,"invariantViolations":0}
+PASS CE-10 [R3-baseline] {"ok":true,"phase":"BACKGROUND","persistence":"FROZEN","cursor":1100,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN","AHEAD_UNEXPLAINED"],"request":null}
+PASS CE-11 [R4] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":1100,"reports":0,"diag":[],"request":"SHOWING","invariantViolations":0}
+PASS CE-11 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":["MIGRATION_DEFERRED"],"request":"SHOWING"}
+PASS LC-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1500,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS LC-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1500,"reports":1,"diag":[],"request":null}
+PASS LC-04 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":0,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS LC-04 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1600,"reports":0,"diag":[],"request":"REWARDED"}
+PASS LC-07 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":32500,"reports":1,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS LC-07 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":31500,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS LC-10B [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6000,"reports":2,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null,"invariantViolations":0}
+PASS LC-10B [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6000,"reports":2,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+PASS IL-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6520,"reports":1,"diag":[],"request":"REWARDED","invariantViolations":0}
+PASS IL-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6520,"reports":1,"diag":["EVIDENCE_LOST"],"request":"REWARDED"}
+PASS IL-02 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":15600,"reports":0,"diag":["EXACT_ALIGN_BIRTH"],"request":"REWARDED","invariantViolations":0}
+PASS IL-02 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":10000,"reports":0,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":"SHOWING"}
+PASS COLD-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1350,"reports":0,"diag":["COLD_START","AD_TIME_UNVERIFIED"],"request":"FAILED","invariantViolations":0}
+PASS COLD-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1350,"reports":0,"diag":["COLD_START","AD_TIME_UNVERIFIED"],"request":"FAILED"}
+PASS MRG-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["MIGRATED"],"request":null,"invariantViolations":0}
+PASS MRG-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1000,"reports":0,"diag":["MIGRATED"],"request":null}
+PASS GEN-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":60000,"reports":0,"diag":[],"request":null,"invariantViolations":0}
+PASS GEN-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":60010,"reports":1,"diag":["AD_TIME_UNVERIFIED"],"request":"CREATED"}
+PASS DEL-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null,"invariantViolations":0}
+PASS DEL-01 [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1100,"reports":0,"diag":[],"request":null}
+PASS REW-01 [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":6400,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS REW-01 [R3-baseline] {"ok":true,"phase":"BACKGROUND","persistence":"FROZEN","cursor":3100,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN","AHEAD_UNEXPLAINED"],"request":null}
+PASS MR2-TARGET [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17500,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS MR2-TARGET [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":17500,"reports":1,"diag":[],"request":null}
+PASS MR3-UNCERTAIN [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":27100,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS MR3-UNCERTAIN [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":13500,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN","AHEAD_UNEXPLAINED"],"request":null}
+PASS MR3-COMMITTED [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":4800,"reports":1,"diag":[],"request":null,"invariantViolations":0}
+PASS MR3-COMMITTED [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"FROZEN","cursor":1600,"reports":1,"diag":["HIDE_SAMPLE_UNPROVEN"],"request":null}
+PASS MR2-IDENTITY [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":4200,"reports":2,"diag":[],"request":null,"invariantViolations":0}
+PASS MR2-IDENTITY [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":2400,"reports":1,"diag":[],"request":null}
+PASS MR2-SAMEGEN [R4] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1300,"reports":0,"diag":["COLD_START"],"request":"REWARDED","invariantViolations":0}
+PASS MR2-SAMEGEN [R3-baseline] {"ok":true,"phase":"RUNNING","persistence":"READY","cursor":1300,"reports":0,"diag":["COLD_START"],"request":"REWARDED"}
+
+== negative controls (mutations must be rejected) ==
+DETECTED MUT-01 REV-01: unexpected frozen persistence
+DETECTED MUT-02 REV-03: Expected values to be strictly equal:
+DETECTED MUT-03 REV-02: unexpected frozen persistence
+DETECTED MUT-04 REV-04: Expected values to be strictly equal:
+DETECTED MUT-05 REV-05: Expected values to be strictly equal:
+DETECTED MUT-06 REV-06: Expected values to be strictly equal:
+DETECTED MUT-07 PC-04/T14: Expected values to be strictly equal:
+DETECTED MUT-08 PC-04/T08: Expected values to be strictly equal:
+DETECTED MUT-09 REW-01/T06: Expected values to be strictly equal:
+DETECTED MUT-10 MR2-P1-01/T10: target must stay immutable across HIDE/SHOW
+DETECTED MUT-11 MR3-P1-01/T16: recovery must not open a new offline session
+DETECTED MUT-12 MR3-P2-01/T16: the recovery tail must be persisted to the restore entry sample
+DETECTED MUT-13 MR2-P1-02/T15: new epoch never inherits old reports
+DETECTED MUT-14 MR2-P1-03/T15: report ids must be unique
+DETECTED MUT-15 MR2-P1-02/T15: same-generation crash must not clear quota
+
+== invariant violation probes (INV-T01..T14, incl. PC-04 strengthened transitions) ==
+DETECTED INV-T01 (legacy:no) INV-T01:completedAt outside window | INV-T01:completedAt beyond business cursor
+DETECTED INV-T01 (legacy:no) INV-T01:completedAt first set without a registered pending receipt | INV-T13:collapsed reward without two separate physical commits | INV-T13:SPEED reward not attributed to the initiation-day quota | INV-T18:completed counter without a COMPLETED transaction | INV-T18:rewarded counter without a confirmed REWARDED transaction
+DETECTED INV-T01 (legacy:no) INV-T01:completedAt on non-PROVEN birth LEGACY
+DETECTED INV-T02 (legacy:no) INV-T02:cursor regressed 2000->1000
+DETECTED INV-T03 (legacy:no) INV-T03:active PF line has no matching anchor generation
+DETECTED INV-T03 (legacy:no) INV-T03:active PF line has no matching anchor generation
+DETECTED INV-T04 (legacy:no) INV-T04:AHEAD_UNEXPLAINED without frozen persistence
+DETECTED INV-T05 (legacy:no) INV-T05:duplicate claim version 1
+DETECTED INV-T06 (legacy:no) INV-T06:hidden with no offline / tail / pending claim / queued task
+DETECTED INV-T07 (legacy:no) INV-T07:SHOWING without session/receipt evidence
+DETECTED INV-T08 (legacy:yes) INV-T08:pending mapping differs from registered mapping
+DETECTED INV-T08 (legacy:no) INV-T08:registered mapping {"ok":true,"logical":7500,"source":"FRONT_LINEAR"} != independently recomputed {"ok":true,"logical":6500,"source":"AWAY_WALL"}
+DETECTED INV-T09 (legacy:no) INV-T09:expiresAt-createdAt=99000 != timeout | INV-T07:SHOWING without session/receipt evidence
+DETECTED INV-T10 (legacy:no) INV-T10:offline.startedAt>settledUntil 2000>1500 | INV-T10:offline.settledUntil>cursor 1500>1000 | INV-T10:untargeted session already settled | INV-T10:offline acc does not match settled time | INV-T15:nextObjectSeq 1 not ahead of used sequence 1
+DETECTED INV-T10 (legacy:no) INV-T10:offline.target>deadline 2000>1500 | INV-T15:nextObjectSeq 1 not ahead of used sequence 9
+DETECTED INV-T10 (legacy:no) INV-T10:offline.target mutated 1200->1300 | INV-T15:nextObjectSeq 1 not ahead of used sequence 9
+DETECTED INV-T10 (legacy:no) INV-T10:offline acc does not match settled time | INV-T15:nextObjectSeq 1 not ahead of used sequence 9
+DETECTED INV-T10 (legacy:no) INV-T10:report 1:report:1: WORLD_ONLY before settledUntil | INV-T15:nextObjectSeq 1 not ahead of used sequence 1
+DETECTED INV-T11 (legacy:no) INV-T09:expiresAt-createdAt=60001 != timeout | INV-T11:createdAt != anchor.L | INV-T07:SHOWING without session/receipt evidence
+DETECTED INV-T12 (legacy:no) INV-T12:claim 1 consumed with outcome FORGOTTEN
+DETECTED INV-T13 (legacy:no) INV-T13:REWARDED without COMPLETED
+DETECTED INV-T13 (legacy:no) INV-T13:collapsed reward without two separate physical commits | INV-T13:terminal request rewarded twice | INV-T13:SPEED reward not attributed to the initiation-day quota | INV-T18:completed counter without a COMPLETED transaction | INV-T18:rewarded counter without a confirmed REWARDED transaction
+DETECTED INV-T13 (legacy:no) INV-T13:GOLD reward without a single report-claim transition | INV-T18:rewarded counter without a confirmed REWARDED transaction
+DETECTED INV-T13 (legacy:no) INV-T13:SPEED reward not attributed to the initiation-day quota | INV-T18:rewarded counter without a confirmed REWARDED transaction
+DETECTED INV-T13 (legacy:no) INV-T13:quota day watermark regressed
+DETECTED INV-T14 (legacy:yes) INV-T14:migrated while frozen by MIGRATION_FAILED
+DETECTED INV-T14 (legacy:no) INV-T14:MIGRATED with open responsibility: activeAd
+DETECTED INV-T14 (legacy:no) INV-T14:MIGRATED with open responsibility: hidden,hideQueue,pendingClaim
+DETECTED INV-T15 (legacy:no) INV-T10:reports overlap 1:report:1 / 1:report:1 | INV-T15:duplicate report id 1:report:1 | INV-T15:duplicate session id 1:offline:1
+DETECTED INV-T15 (legacy:no) INV-T15:new epoch inherited old save reports
+DETECTED INV-T15 (legacy:no) INV-T15:quota usage cleared within the same epoch
+DETECTED INV-T16 (legacy:no) INV-T15:nextObjectSeq 1 not ahead of used sequence 1 | INV-T16:recovery tail coexists with an offline session
+DETECTED INV-T16 (legacy:no) INV-T06:hidden with no offline / tail / pending claim / queued task | INV-T16:tail cleared outside a legal RUNNING boundary
+DETECTED INV-T16 (legacy:no) INV-T16:tail advanced by a non-WORLD_ONLY mode
+
+== invariant positive triggers ==
+PASS INV-T01
+PASS INV-T02
+PASS INV-T03
+PASS INV-T04
+PASS INV-T05
+PASS INV-T06
+PASS INV-T07
+PASS INV-T08
+PASS INV-T09
+PASS INV-T10
+PASS INV-T11
+PASS INV-T12
+PASS INV-T13
+PASS INV-T14
+PASS INV-T15
+PASS INV-T16
+
+== legal controls (no false rejection of legal terminals) ==
+PASS LC-T01-il01-consumed-terminal
+PASS LC-T01-constructed-consumed-terminal
+
+== time/behavior boundary matrix (§5.4 key points) ==
+PASS BND-01a online gate H-w=tol ms accepted: expect=accepted actual=accepted
+PASS BND-01b online gate H-w=tol+1 rejected CLOCK_ERROR: expect=CLOCK_ERROR actual=CLOCK_ERROR
+PASS BND-01c online gate H-w=0 accepted: expect=accepted actual=accepted
+PASS BND-02a recovery gate w=H-1 freezes (strict wall>=highWater): expect=ERROR+clockFrozen actual=ERROR+frozen
+PASS BND-02b recovery gate w=H accepted: expect=not ERROR actual=BACKGROUND
+PASS BND-02c recovery gate w=H+1 accepted: expect=not ERROR actual=BACKGROUND
+PASS BND-03a completedAt=expiresAt-1 rewarded: expect=REWARDED@76999 actual=REWARDED@76999
+PASS BND-03b completedAt=expiresAt rewarded (inclusive edge): expect=REWARDED@77000 actual=REWARDED@77000
+PASS BND-03c completedAt=expiresAt+1 rejected AD_EXPIRED: expect=FAILED/AD_EXPIRED actual=FAILED/AD_EXPIRED
+PASS BND-04a front drift = tol accepted (rewarded): expect=REWARDED actual=REWARDED
+PASS BND-04b front drift = tol+1 rejected AD_TIME_UNVERIFIED: expect=FAILED/AD_TIME_UNVERIFIED actual=FAILED/AD_TIME_UNVERIFIED
+PASS BND-05a watchdog at due-1 rejected NOT_DUE: expect=NOT_DUE actual=NOT_DUE
+PASS BND-05b watchdog at due ends AD_ABANDONED: expect=FAILED/AD_ABANDONED actual=FAILED/AD_ABANDONED
+PASS BND-06a e0=-500: birth line keeps createdAt=L(m) below cursor: expect=createdAt=10100 < C=10500 actual=createdAt=10100 C=10500
+PASS BND-06b e0=-2500: business AHEAD stays explained while ad line stays pure: expect=PROVEN, createdAt=10100, C-createdAt=2400>tol actual=born=PROVEN createdAt=10100
+PASS BND-07a away-wall drift = tol accepted and rewarded: expect=REWARDED/AWAY_WALL@35000 actual=REWARDED/AWAY_WALL@35000
+PASS BND-07b away-wall drift = tol+1 rejected AD_TIME_UNVERIFIED: expect=FAILED/AD_TIME_UNVERIFIED actual=FAILED/AD_TIME_UNVERIFIED
+PASS BND-08 SAFE() rejects non-safe integers at the event boundary: expect=TICK(Number.MAX_SAFE_INTEGER+2) rejected CLOCK_ERROR actual=CLOCK_ERROR
+PASS BND-09a business-day formula at UTC+8 midnight edges: expect=19999/20000/20000 actual=19999/20000/20000
+PASS BND-09b SPEED reward counts into the initiation day: expect=REWARDED, usedByDay[20000].SPEED=1 actual=REWARDED,{"20000":{"SPEED":1}}
+PASS BND-09c second same-day SPEED request rejected AD_LIMIT: expect=AD_LIMIT actual=AD_LIMIT
+PASS BND-09d next business day reopens the SPEED quota: expect=CREATED@quotaDay=20001 actual=CREATED@20001 used={"20000":{"SPEED":1}}
+PASS BND-10 cross-midnight completion keeps the initiation-day quota: expect=usedByDay[20000]=1, quota.day=20001 actual=REWARDED used={"20000":{"SPEED":1}} day=20001
+PASS BND-11a GOLD pays the locked report once and consumes no daily quota: expect=REWARDED, gold=1, adClaimed, usedByDay empty actual=REWARDED gold=1 claimed=true used={}
+PASS BND-11b repeated GOLD claim on the same report rejected: expect=ALREADY_CLAIMED actual=ALREADY_CLAIMED
+PASS BND-11c GOLD on a report whose claim window already lapsed rejected: expect=AD_EXPIRED actual=AD_EXPIRED
+PASS BND-12 claim window lapses during playback: locked GOLD still paid once: expect=REWARDED, gold=1, adClaimed actual=REWARDED gold=1 claimed=true
+PASS BND-13a confirmed DELETE + NEWGEN starts a fresh SPEED quota: expect=CREATED, usedByDay empty actual=CREATED used={}
+PASS BND-13b NEWGEN without a confirmed DELETE is rejected: expect=NOT_DELETED actual=NOT_DELETED
+PASS BND-13c same-save clock generation change keeps quota usage: expect=usedByDay[20000].SPEED=1 actual={"20000":{"SPEED":1}}
+
+== PC-03 dedup equivalence proof (stateKey v1 vs v2) ==
+PASS DP-01 restore.snapWall [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-02 restore.showVersion [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-03a offline.deadline [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-03b offline.settledUntil [assertion] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-04 request.anchor.w (wall cross-check tie) [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-05 request.anchor.m + createdMono [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-06 notification history beyond last-3 [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-07 advanceLedger chain beyond last-6 [transition] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-08 receipt mapping after registration [assertion] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-09 node.steps remaining budget [allowance] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-10 node.crashes / node.migrateUsed [allowance] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-11 session.startedMono/startedWall [conservative] oldKeyEqual=true newKeyDistinct=true differs=false
+PASS DP-12 node.flipSeq (real visibility flips) [coverage] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-13 node.nonFlipExt (other external events) [coverage] oldKeyEqual=true newKeyDistinct=true differs=true
+PASS DP-14 node.external (external depth) [coverage] oldKeyEqual=true newKeyDistinct=true differs=true
+{"total":15,"oldKeyCollisions":15,"behaviorOrAssertionDiffs":14,"kindCount":{"transition":7,"assertion":2,"allowance":2,"conservative":1,"coverage":3}}
+
+== bounded enumeration (formal port, BFS, stateKey v2) ==
+{
+ "keyVersion": 2,
+ "mode": "bfs",
+ "seeds": 4,
+ "generated": 552312,
+ "executed": 400003,
+ "dedup": 79890,
+ "pruned": 0,
+ "rejected": 72419,
+ "invariantFailures": 0,
+ "uniqueStates": 400007,
+ "maxExternalDepth": 7,
+ "maxSteps": 7,
+ "maxStepsBudget": 24,
+ "elapsedMs": 33953,
+ "coverage": {
+  "PF": 47880,
+  "BA": 131161,
+  "MIGRATED": 80430,
+  "DELETED": 56150,
+  "UNPROVEN": 220962,
+  "COLD_START": 167264,
+  "EXACT_ALIGN_BIRTH": 35846,
+  "MIGRATION_FAILED": 17342,
+  "OWNED": 58511,
+  "OFFLINE_OPEN": 98411,
+  "HIDE_SAMPLE_UNPROVEN": 23829,
+  "AD_EXPIRED": 2909,
+  "AD_ABANDONED": 6833,
+  "ZERO_SKIP": 6241,
+  "RECOVERY_TAIL": 9438,
+  "REWARDED": 385,
+  "CLOCK_ERROR": 606,
+  "AHEAD_UNEXPLAINED": 475,
+  "TAIL_CLAIM": 336,
+  "FINAL_PENDING": 4
+ },
+ "repeatHide": 64342,
+ "repeatShow": 80756,
+ "realFlips": 145098,
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)"
+ ],
+ "deepSampleDetail": {
+  "trace": [
+   "TICK(65000)",
+   "TICK(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)"
+  ],
+  "external": 6,
+  "flipSeq": "HSHS",
+  "realHides": 2,
+  "realShows": 2,
+  "nonFlipExternal": 2,
+  "steps": 6
+ },
+ "deepSamples": [
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(131000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  }
+ ],
+ "keySplitSamples": [
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1100,\"m\":200},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],200,1200]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,2,\"\",2,200,1200]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,2,\"\",2,200,1200]",
+   "event": "DELETE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1000,\"m\":100},[],[],0,[],[\"START\",\"COLD\"],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,1100]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":1100,\"snapMono\":100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],1,1,false,1,\"\",1,100,1100]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":1100,\"snapMono\":100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",1,100,1100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1100,\"m\":1200},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],1200,1200]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":1200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,2,\"\",2,1200,1200]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":1200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,2,\"\",2,1200,1200]",
+   "event": "DELETE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1000,\"m\":1100},[],[],0,[],[\"START\",\"COLD\"],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],1100,1100]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":1100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":1100,\"snapMono\":1100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],1,1,false,1,\"\",1,1100,1100]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":1100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":1100,\"snapMono\":1100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",1,1100,1100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10000,10000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":100},[],[],0,[],[\"START\",\"COLD\"],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,10100]",
+   "newKeyA": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":10100,\"snapMono\":100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],1,1,false,1,\"\",1,100,10100]",
+   "newKeyB": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":10100,\"snapMono\":100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",1,100,10100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10500,10500,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10500,\"m\":200},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"}],[],200,10700]",
+   "newKeyA": "[10500,10500,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10500,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"}],[],2,0,false,2,\"\",2,200,10700]",
+   "newKeyB": "[10500,10500,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10500,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"}],[],2,0,false,2,\"\",2,200,10700]",
+   "event": "DELETE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[10500,10500,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10500,\"m\":100},[],[],0,[],[\"START\",\"COLD\"],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,10600]",
+   "newKeyA": "[10500,10500,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10500,\"m\":100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":10600,\"snapMono\":100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],1,1,false,1,\"\",1,100,10600]",
+   "newKeyB": "[10500,10500,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10500,\"m\":100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":10600,\"snapMono\":100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",1,100,10600]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[66100,66100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":66100,\"m\":65200},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"},{\"from\":66000,\"to\":66100,\"mode\":\"ONLINE\"}],[],65200,66200]",
+   "newKeyA": "[66100,66100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":66100,\"m\":65200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"},{\"from\":66000,\"to\":66100,\"mode\":\"ONLINE\"}],[],3,0,false,3,\"\",3,65200,66200]",
+   "newKeyB": "[66100,66100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":66100,\"m\":65200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":66000,\"mode\":\"ONLINE\"},{\"from\":66000,\"to\":66100,\"mode\":\"ONLINE\"}],[],3,0,false,3,\"\",3,65200,66200]",
+   "event": "DELETE",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[66000,66000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":66000,\"m\":65100},[],[],0,[],[\"START\",\"COLD\"],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],65100,66100]",
+   "newKeyA": "[66000,66000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":66000,\"m\":65100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":66100,\"snapMono\":65100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",2,65100,66100]",
+   "newKeyB": "[66000,66000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":66000,\"m\":65100}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":66100,\"snapMono\":65100,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],3,1,false,3,\"\",2,65100,66100]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[1200,1200,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1200,\"m\":300},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"},{\"from\":1100,\"to\":1200,\"mode\":\"ONLINE\"}],[],300,1300]",
+   "newKeyA": "[1200,1200,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1200,\"m\":300}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"},{\"from\":1100,\"to\":1200,\"mode\":\"ONLINE\"}],[],3,0,false,3,\"\",3,300,1300]",
+   "newKeyB": "[1200,1200,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1200,\"m\":300}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"},{\"from\":1100,\"to\":1200,\"mode\":\"ONLINE\"}],[],3,0,false,3,\"\",3,300,1300]",
+   "event": "DELETE",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1100,\"m\":200},[],[],0,[],[\"START\",\"COLD\"],null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],200,1200]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":200}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":1200,\"snapMono\":200,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",2,200,1200]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":200}},[],[],0,[],[],null,null,[],{\"step\":\"START\",\"synth\":\"COLD\",\"snapWall\":1200,\"snapMono\":200,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],3,1,false,3,\"\",2,200,1200]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[66100,66100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":66100,\"m\":65200},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"},{\"from\":1100,\"to\":66100,\"mode\":\"ONLINE\"}],[],65200,66200]",
+   "newKeyA": "[66100,66100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":66100,\"m\":65200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"},{\"from\":1100,\"to\":66100,\"mode\":\"ONLINE\"}],[],3,0,false,3,\"\",3,65200,66200]",
+   "newKeyB": "[66100,66100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":66100,\"m\":65200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"},{\"from\":1100,\"to\":66100,\"mode\":\"ONLINE\"}],[],3,0,false,3,\"\",3,65200,66200]",
+   "event": "DELETE",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  }
+ ],
+ "keySplitCount": 12,
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== bounded enumeration (custom port, BFS, stateKey v2) ==
+{
+ "keyVersion": 2,
+ "mode": "bfs",
+ "seeds": 2,
+ "generated": 202432,
+ "executed": 150000,
+ "dedup": 27069,
+ "pruned": 0,
+ "rejected": 25363,
+ "invariantFailures": 0,
+ "uniqueStates": 150002,
+ "maxExternalDepth": 6,
+ "maxSteps": 6,
+ "maxStepsBudget": 24,
+ "elapsedMs": 6896,
+ "coverage": {
+  "UNPROVEN": 110089,
+  "EXACT_ALIGN_BIRTH": 36778,
+  "PF": 14002,
+  "MIGRATED": 36230,
+  "DELETED": 23342,
+  "COLD_START": 76924,
+  "BA": 25909,
+  "MIGRATION_FAILED": 7689,
+  "HIDE_SAMPLE_UNPROVEN": 13878,
+  "OWNED": 18458,
+  "OFFLINE_OPEN": 18458,
+  "AD_EXPIRED": 2781,
+  "AD_ABANDONED": 2399,
+  "MIGRATION_DEFERRED": 4528,
+  "ZERO_SKIP": 718,
+  "REWARDED": 116,
+  "AD_TIME_UNVERIFIED": 36
+ },
+ "repeatHide": 22200,
+ "repeatShow": 30164,
+ "realFlips": 52364,
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)",
+  "HIDE(130000)",
+  "SHOW(130000)"
+ ],
+ "deepSampleDetail": {
+  "trace": [
+   "TICK(65000)",
+   "TICK(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)",
+   "HIDE(130000)",
+   "SHOW(130000)"
+  ],
+  "external": 6,
+  "flipSeq": "HSHS",
+  "realHides": 2,
+  "realShows": 2,
+  "nonFlipExternal": 2,
+  "steps": 6
+ },
+ "deepSamples": [
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(130000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "HIDE(130000)",
+    "SHOW(130000)",
+    "HIDE(131000)",
+    "SHOW(131000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 6,
+   "nonFlipExternal": 2,
+   "steps": 6
+  }
+ ],
+ "keySplitSamples": [
+  {
+   "oldKey": "[10000,10000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":100},[],[],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,10100]",
+   "newKeyA": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],1,1,false,1,\"\",1,100,10100]",
+   "newKeyB": "[10000,10000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",1,100,10100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1100,1100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1100,\"m\":200},[],[],0,[],null,null,0,[],null,null,null,null,[],1,false,1,true,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],200,1200]",
+   "newKeyA": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,2,\"\",2,200,1200]",
+   "newKeyB": "[1100,1100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,2,1,0,1,true,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":1000,\"to\":1100,\"mode\":\"ONLINE\"}],[],2,0,false,2,\"\",2,200,1200]",
+   "event": "DELETE",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[1000,1000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":1000,\"m\":100},[],[],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,1100]",
+   "newKeyA": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":100}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],1,1,false,1,\"\",1,100,1100]",
+   "newKeyB": "[1000,1000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":1000,\"m\":100}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",1,100,1100]",
+   "event": "CRASH",
+   "externalA": 2,
+   "stepsA": 2,
+   "stepsB": 2
+  },
+  {
+   "oldKey": "[75000,75000,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":75000,\"m\":65100},[],[],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],65100,75100]",
+   "newKeyA": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":75000,\"m\":65100}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",2,65100,75100]",
+   "newKeyB": "[75000,75000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":75000,\"m\":65100}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],3,1,false,3,\"\",2,65100,75100]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10100,\"m\":200},[],[],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],200,10200]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"\",2,200,10200]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],3,1,false,3,\"\",2,200,10200]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10100,\"m\":200},[],[],0,[],null,null,0,[],[\"1:ad:1\",\"CREATED\",10100,70100,\"PROVEN\",false],null,null,null,[\"EXACT_ALIGN_BIRTH\",\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],200,10200]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":3,\"fallback\":{\"C\":10100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0,\"orphaned\":true},null,null,null,null,2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\",\"COLD_START\"],[],[],2,1,false,2,\"\",2,200,10200]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":3,\"fallback\":{\"C\":10100,\"m\":200}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"CREATED\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0,\"orphaned\":true},null,null,null,null,2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\",\"COLD_START\"],[],[],3,1,false,3,\"\",2,200,10200]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10100,\"m\":100,\"w\":10100},null,null,[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],{\"C\":10000,\"m\":0},[],[],0,[0],null,null,0,[],[\"1:ad:1\",\"SHOWING\",10100,70100,\"PROVEN\",false],[\"1:ad:1\",false],null,{\"requestId\":\"1:ad:1\",\"dueMono\":65100},[\"EXACT_ALIGN_BIRTH\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[[10100,10100,10100]],1200,11200]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":1}],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":false,\"startedMono\":1200,\"startedWall\":11200},null,null,{\"requestId\":\"1:ad:1\",\"dueMono\":65100},2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,false,3,\"\",2,1200,11200]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":1}],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":false,\"startedMono\":200,\"startedWall\":10200},null,null,{\"requestId\":\"1:ad:1\",\"dueMono\":65100},2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,false,3,\"\",2,1200,11200]",
+   "event": "SHOW",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10100,\"m\":100,\"w\":10100},null,null,[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],[\"1:ad:1\",\"SHOWING\",10100,70100,\"PROVEN\",false],[\"1:ad:1\",true],\"{\\\"ok\\\":true,\\\"logical\\\":10300,\\\"source\\\":\\\"FRONT_LINEAR\\\"}\",null,[\"EXACT_ALIGN_BIRTH\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[[10100,10100,10100]],300,10300]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":true,\"startedMono\":200,\"startedWall\":10200},{\"requestId\":\"1:ad:1\",\"result\":\"COMPLETED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},{\"requestId\":\"1:ad:1\",\"result\":\"COMPLETED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},null,2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,false,3,\"\",3,300,10300]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":true,\"startedMono\":200,\"startedWall\":10200},{\"requestId\":\"1:ad:1\",\"result\":\"FAILED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},{\"requestId\":\"1:ad:1\",\"result\":\"FAILED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},null,2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,false,3,\"\",3,300,10300]",
+   "event": "RECEIPT",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10100,\"m\":100,\"w\":10100},null,null,[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],[\"1:ad:1\",\"SHOWING\",10100,70100,\"PROVEN\",false],[\"1:ad:1\",true],\"{\\\"ok\\\":true,\\\"logical\\\":10300,\\\"source\\\":\\\"FRONT_LINEAR\\\"}\",null,[\"EXACT_ALIGN_BIRTH\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[[10100,10100,10100]],300,10300]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":true,\"startedMono\":200,\"startedWall\":10200},{\"requestId\":\"1:ad:1\",\"result\":\"COMPLETED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},{\"requestId\":\"1:ad:1\",\"result\":\"COMPLETED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},null,2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,false,3,\"\",3,300,10300]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":true,\"startedMono\":200,\"startedWall\":10200},{\"requestId\":\"1:ad:1\",\"result\":\"CANCELLED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},{\"requestId\":\"1:ad:1\",\"result\":\"CANCELLED\",\"mono\":300,\"wall\":10300,\"mapping\":{\"ok\":true,\"logical\":10300,\"source\":\"FRONT_LINEAR\"},\"highWater\":10100},null,2,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,false,3,\"\",3,300,10300]",
+   "event": "RECEIPT",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10100,10100,true,0,\"RUNNING\",\"FROZEN\",\"MIGRATION_FAILED\",\"PF\",{\"L\":10100,\"m\":100,\"w\":10100},null,null,[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],{\"C\":10000,\"m\":0},[],[],0,[],null,null,0,[],[\"1:ad:1\",\"SHOWING\",10100,70100,\"PROVEN\",false],[\"1:ad:1\",false],null,{\"requestId\":\"1:ad:1\",\"dueMono\":65100},[\"EXACT_ALIGN_BIRTH\"],1,true,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[[10100,10100,10100]],300,10300]",
+   "newKeyA": "[10100,10100,true,0,0,\"RUNNING\",\"FROZEN\",\"MIGRATION_FAILED\",false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":false,\"startedMono\":200,\"startedWall\":10200},null,null,{\"requestId\":\"1:ad:1\",\"dueMono\":65100},2,1,0,1,false,true,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,true,3,\"\",3,300,10300]",
+   "newKeyB": "[10100,10100,true,0,0,\"RUNNING\",\"FROZEN\",\"MIGRATION_FAILED\",false,{\"mode\":\"PF\",\"anchors\":[{\"gen\":2,\"L\":10100,\"m\":100,\"w\":10100}],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":0},\"active\":{\"L\":10100,\"m\":100,\"w\":10100}},[],[],0,[],[],null,null,[],null,null,null,null,[],{\"id\":\"1:ad:1\",\"seq\":1,\"status\":\"SHOWING\",\"createdAt\":10100,\"expiresAt\":70100,\"born\":\"PROVEN\",\"anchor\":{\"L\":10100,\"m\":100,\"w\":10100},\"createdMono\":100,\"targetKind\":\"SPEED\",\"quotaDay\":0},{\"requestId\":\"1:ad:1\",\"settled\":false,\"startedMono\":300,\"startedWall\":10300},null,null,{\"requestId\":\"1:ad:1\",\"dueMono\":65100},2,1,0,1,false,true,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"EXACT_ALIGN_BIRTH\"],[{\"from\":10000,\"to\":10100,\"mode\":\"ONLINE\"}],[{\"gen\":2,\"source\":\"first-align\",\"oldL\":10100,\"newL\":10100,\"atMono\":100,\"C\":10100}],3,0,true,3,\"\",3,300,10300]",
+   "event": "LAUNCH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10000,10000,false,1,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":100},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":10000}],[[1,null,false,null]],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],100,10100]",
+   "newKeyA": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":10000}],[{\"version\":1,\"wall\":10000,\"mono\":0,\"consumed\":false}],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"H\",1,100,10100]",
+   "newKeyB": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":100}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":0,\"wall\":10000}],[{\"version\":1,\"wall\":10000,\"mono\":0,\"consumed\":false}],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],3,1,false,3,\"H\",1,100,10100]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  },
+  {
+   "oldKey": "[10000,10000,false,1,\"RUNNING\",\"READY\",null,\"UN\",null,null,null,[],{\"C\":10000,\"m\":1100},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":11000}],[[1,null,false,null]],0,[],null,null,0,[],null,null,null,null,[\"COLD_START\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[],[],1100,11100]",
+   "newKeyA": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":1100}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":11000}],[{\"version\":1,\"wall\":11000,\"mono\":1000,\"consumed\":false}],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],2,1,false,2,\"H\",1,1100,11100]",
+   "newKeyB": "[10000,10000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"UN\",\"anchors\":[],\"gen\":2,\"fallback\":{\"C\":10000,\"m\":1100}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":1000,\"wall\":11000}],[{\"version\":1,\"wall\":11000,\"mono\":1000,\"consumed\":false}],0,[],[],null,null,[],null,null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"COLD_START\"],[],[],3,1,false,3,\"H\",1,1100,11100]",
+   "event": "CRASH",
+   "externalA": 3,
+   "stepsA": 3,
+   "stepsB": 3
+  }
+ ],
+ "keySplitCount": 12,
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== bounded enumeration (formal lifecycle sub-model, DFS, micro-step depth) ==
+{
+ "keyVersion": 2,
+ "mode": "dfs",
+ "seeds": 4,
+ "generated": 188875,
+ "executed": 150002,
+ "dedup": 8029,
+ "pruned": 0,
+ "rejected": 30844,
+ "invariantFailures": 0,
+ "uniqueStates": 150006,
+ "maxExternalDepth": 8,
+ "maxSteps": 28,
+ "maxStepsBudget": 30,
+ "elapsedMs": 7275,
+ "coverage": {
+  "PF": 22461,
+  "BA": 127541,
+  "OWNED": 46038,
+  "OFFLINE_OPEN": 46038,
+  "RECOVERY_TAIL": 88395,
+  "ZERO_SKIP": 19746,
+  "FINAL_PENDING": 4988,
+  "TAIL_CLAIM": 61925
+ },
+ "repeatHide": 25002,
+ "repeatShow": 39692,
+ "realFlips": 64694,
+ "deepSample": [
+  "TICK(65000)",
+  "TICK(130000)",
+  "TICK(195000)",
+  "TICK(260000)",
+  "HIDE(260000)",
+  "SHOW(260000)",
+  "HIDE(260000)",
+  "SHOW(260000)"
+ ],
+ "deepSampleDetail": {
+  "trace": [
+   "TICK(65000)",
+   "TICK(130000)",
+   "TICK(195000)",
+   "TICK(260000)",
+   "HIDE(260000)",
+   "SHOW(260000)",
+   "HIDE(260000)",
+   "SHOW(260000)"
+  ],
+  "external": 8,
+  "flipSeq": "HSHS",
+  "realHides": 2,
+  "realShows": 2,
+  "nonFlipExternal": 4,
+  "steps": 8
+ },
+ "deepSamples": [
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "TICK(195000)",
+    "TICK(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 8,
+   "nonFlipExternal": 4,
+   "steps": 8
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "TICK(195000)",
+    "TICK(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)",
+    "HIDE(260000)",
+    "SHOW(261000)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 8,
+   "nonFlipExternal": 4,
+   "steps": 8
+  },
+  {
+   "trace": [
+    "TICK(65000)",
+    "TICK(130000)",
+    "TICK(195000)",
+    "TICK(260000)",
+    "HIDE(260000)",
+    "SHOW(260000)",
+    "HIDE(260000)",
+    "DEQ_H",
+    "SHOW(260050)"
+   ],
+   "flipSeq": "HSHS",
+   "external": 8,
+   "nonFlipExternal": 4,
+   "steps": 9
+  }
+ ],
+ "keySplitSamples": [
+  {
+   "oldKey": "[400000,400000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":401050,\"startWall\":401550,\"startMono\":391050,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":391050}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":391050,\"wall\":401550,\"logical\":401050}],[[1,401050,false,null]],1,[],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],391050,401550]",
+   "newKeyA": "[400000,400000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":391050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":401050,\"startWall\":401550,\"startMono\":391050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":391050,\"wall\":401550,\"logical\":401050}],[{\"version\":1,\"a\":401050,\"wall\":401550,\"mono\":391050,\"consumed\":false}],1,[],[{\"kind\":\"HIDE\",\"version\":1,\"seq\":2}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":400550,\"snapMono\":390050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",6,391050,401550]",
+   "newKeyB": "[400000,400000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":391050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":401050,\"startWall\":401550,\"startMono\":391050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":391050,\"wall\":401550,\"logical\":401050}],[{\"version\":1,\"a\":401050,\"wall\":401550,\"mono\":391050,\"consumed\":false}],1,[],[{\"kind\":\"HIDE\",\"version\":1,\"seq\":2}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":401550,\"snapMono\":391050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",6,391050,401550]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  },
+  {
+   "oldKey": "[400000,400000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],391050,401550]",
+   "newKeyA": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":400550,\"snapMono\":390050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"\",6,391050,401550]",
+   "newKeyB": "[400000,400000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":401550,\"snapMono\":391050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":400000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"\",6,391050,401550]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  },
+  {
+   "oldKey": "[335000,335000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":336050,\"startWall\":336550,\"startMono\":326050,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326050}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326050,\"wall\":336550,\"logical\":336050}],[[1,336050,false,null]],1,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],326050,336550]",
+   "newKeyA": "[335000,335000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":336050,\"startWall\":336550,\"startMono\":326050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326050,\"wall\":336550,\"logical\":336050}],[{\"version\":1,\"a\":336050,\"wall\":336550,\"mono\":326050,\"consumed\":false}],1,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":335550,\"snapMono\":325050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",5,326050,336550]",
+   "newKeyB": "[335000,335000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":336050,\"startWall\":336550,\"startMono\":326050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326050,\"wall\":336550,\"logical\":336050}],[{\"version\":1,\"a\":336050,\"wall\":336550,\"mono\":326050,\"consumed\":false}],1,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336550,\"snapMono\":326050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",5,326050,336550]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  },
+  {
+   "oldKey": "[335000,335000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[0,0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],326050,336550]",
+   "newKeyA": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0,0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":335550,\"snapMono\":325050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"\",5,326050,336550]",
+   "newKeyB": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0,0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336550,\"snapMono\":326050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"\",5,326050,336550]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  },
+  {
+   "oldKey": "[335000,335000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],326050,336550]",
+   "newKeyA": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336550,\"snapMono\":326050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],8,0,false,7,\"\",5,326050,336550]",
+   "newKeyB": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":335550,\"snapMono\":325050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],8,0,false,7,\"\",5,326050,336550]",
+   "event": "SHOW",
+   "externalA": 7,
+   "stepsA": 8,
+   "stepsB": 8
+  },
+  {
+   "oldKey": "[335000,335000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":337050,\"startWall\":337550,\"startMono\":327050,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":327050}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":327050,\"wall\":337550,\"logical\":337050}],[[1,337050,false,null]],1,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],327050,337550]",
+   "newKeyA": "[335000,335000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":327050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":337050,\"startWall\":337550,\"startMono\":327050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":327050,\"wall\":337550,\"logical\":337050}],[{\"version\":1,\"a\":337050,\"wall\":337550,\"mono\":327050,\"consumed\":false}],1,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336550,\"snapMono\":326050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",5,327050,337550]",
+   "newKeyB": "[335000,335000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":327050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":337050,\"startWall\":337550,\"startMono\":327050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":327050,\"wall\":337550,\"logical\":337050}],[{\"version\":1,\"a\":337050,\"wall\":337550,\"mono\":327050,\"consumed\":false}],1,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":335550,\"snapMono\":325050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",5,327050,337550]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  },
+  {
+   "oldKey": "[335000,335000,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[0,0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],327050,337550]",
+   "newKeyA": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0,0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336550,\"snapMono\":326050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"\",5,327050,337550]",
+   "newKeyB": "[335000,335000,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0,0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":335550,\"snapMono\":325050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"\",5,327050,337550]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  },
+  {
+   "oldKey": "[335550,335550,false,1,\"BACKGROUND\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":336500,\"startWall\":337000,\"startMono\":326500,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326500}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326500,\"wall\":337000,\"logical\":336500}],[[1,336500,false,null]],1,[],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[\"TAIL_RELEASE_DEFERRED\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],326500,337000]",
+   "newKeyA": "[335550,335550,false,1,0,\"BACKGROUND\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326500}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":336500,\"startWall\":337000,\"startMono\":326500,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326500,\"wall\":337000,\"logical\":336500}],[{\"version\":1,\"a\":336500,\"wall\":337000,\"mono\":326500,\"consumed\":false}],1,[],[{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336000,\"snapMono\":325500,\"basis\":null,\"showVersion\":0},null,{\"reason\":\"RECOVERY_ONLY\",\"originCursor\":335000,\"persistedThrough\":335550},null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"TAIL_RELEASE_DEFERRED\"],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"H\",5,326500,337000]",
+   "newKeyB": "[335550,335550,false,1,0,\"BACKGROUND\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326500}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":336500,\"startWall\":337000,\"startMono\":326500,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326500,\"wall\":337000,\"logical\":336500}],[{\"version\":1,\"a\":336500,\"wall\":337000,\"mono\":326500,\"consumed\":false}],1,[],[{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":337000,\"snapMono\":326500,\"basis\":null,\"showVersion\":0},null,{\"reason\":\"RECOVERY_ONLY\",\"originCursor\":335000,\"persistedThrough\":335550},null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"TAIL_RELEASE_DEFERRED\"],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"H\",5,326500,337000]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 14,
+   "stepsB": 14
+  },
+  {
+   "oldKey": "[335550,335550,true,0,\"BACKGROUND\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[\"TAIL_RELEASE_DEFERRED\"],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],326500,337000]",
+   "newKeyA": "[335550,335550,true,0,0,\"BACKGROUND\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336000,\"snapMono\":325500,\"basis\":null,\"showVersion\":0},null,{\"reason\":\"RECOVERY_ONLY\",\"originCursor\":335000,\"persistedThrough\":335550},null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"TAIL_RELEASE_DEFERRED\"],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"\",5,326500,337000]",
+   "newKeyB": "[335550,335550,true,0,0,\"BACKGROUND\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":337000,\"snapMono\":326500,\"basis\":null,\"showVersion\":0},null,{\"reason\":\"RECOVERY_ONLY\",\"originCursor\":335000,\"persistedThrough\":335550},null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[\"TAIL_RELEASE_DEFERRED\"],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"\",5,326500,337000]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 14,
+   "stepsB": 14
+  },
+  {
+   "oldKey": "[335550,335550,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":336500,\"startWall\":337000,\"startMono\":326500,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326500}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326500,\"wall\":337000,\"logical\":336500}],[[1,336500,false,null]],1,[],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],326500,337000]",
+   "newKeyA": "[335550,335550,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326500}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":336500,\"startWall\":337000,\"startMono\":326500,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326500,\"wall\":337000,\"logical\":336500}],[{\"version\":1,\"a\":336500,\"wall\":337000,\"mono\":326500,\"consumed\":false}],1,[],[{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336000,\"snapMono\":325500,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"H\",5,326500,337000]",
+   "newKeyB": "[335550,335550,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":326500}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":336500,\"startWall\":337000,\"startMono\":326500,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":326500,\"wall\":337000,\"logical\":336500}],[{\"version\":1,\"a\":336500,\"wall\":337000,\"mono\":326500,\"consumed\":false}],1,[],[{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":337000,\"snapMono\":326500,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"H\",5,326500,337000]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 14,
+   "stepsB": 14
+  },
+  {
+   "oldKey": "[335550,335550,true,0,\"RUNNING\",\"READY\",null,\"PF\",{\"L\":10000,\"m\":0,\"w\":10500},null,null,[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],null,[],[],0,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],326500,337000]",
+   "newKeyA": "[335550,335550,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336000,\"snapMono\":325500,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"\",5,326500,337000]",
+   "newKeyB": "[335550,335550,true,0,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"PF\",\"active\":{\"L\":10000,\"m\":0,\"w\":10500},\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500}],\"gen\":1},[],[],0,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},null,[{\"kind\":\"WORLD_TAIL\",\"outcome\":\"OK\",\"confirmed\":true,\"logical\":335550}],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":337000,\"snapMono\":326500,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"},{\"from\":335000,\"to\":335550,\"mode\":\"WORLD_ONLY\"}],[],14,0,false,8,\"\",5,326500,337000]",
+   "event": "SHOW",
+   "externalA": 8,
+   "stepsA": 14,
+   "stepsB": 14
+  },
+  {
+   "oldKey": "[335000,335000,false,1,\"RUNNING\",\"READY\",null,\"BA\",null,{\"L\":10000,\"m\":0,\"w\":10500},{\"startedAt\":337050,\"startWall\":337550,\"startMono\":327050,\"claimVersion\":1},[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":327050}],null,[{\"version\":1,\"kind\":\"HIDE\",\"mono\":327050,\"wall\":337550,\"logical\":337050}],[[1,337050,false,null]],1,[0],[\"START\",\"NONE\"],null,0,[],null,null,null,null,[],1,false,1,false,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],327050,337550]",
+   "newKeyA": "[335000,335000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":327050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":337050,\"startWall\":337550,\"startMono\":327050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":327050,\"wall\":337550,\"logical\":337050}],[{\"version\":1,\"a\":337050,\"wall\":337550,\"mono\":327050,\"consumed\":false}],1,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":336550,\"snapMono\":326050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",5,327050,337550]",
+   "newKeyB": "[335000,335000,false,1,0,\"RUNNING\",\"READY\",null,false,{\"mode\":\"BA\",\"anchors\":[{\"gen\":1,\"L\":10000,\"m\":0,\"w\":10500,\"endM\":327050}],\"gen\":1,\"suspended\":{\"L\":10000,\"m\":0,\"w\":10500},\"away\":{\"startedAt\":337050,\"startWall\":337550,\"startMono\":327050,\"claimVersion\":1}},[{\"version\":1,\"kind\":\"HIDE\",\"mono\":327050,\"wall\":337550,\"logical\":337050}],[{\"version\":1,\"a\":337050,\"wall\":337550,\"mono\":327050,\"consumed\":false}],1,[0],[{\"kind\":\"SHOW\",\"version\":0,\"seq\":2},{\"kind\":\"HIDE\",\"version\":1,\"seq\":3}],{\"kind\":\"SHOW\",\"version\":0,\"seq\":1},null,[],{\"step\":\"START\",\"synth\":\"NONE\",\"snapWall\":337550,\"snapMono\":327050,\"basis\":null,\"showVersion\":0},null,null,null,[],null,null,null,null,null,1,1,0,1,false,false,1,{\"gold\":0,\"quota\":0,\"completed\":0,\"rewarded\":0},{\"day\":0,\"usedByDay\":{}},[],[{\"from\":10000,\"to\":10500,\"mode\":\"WORLD_ONLY\"},{\"from\":10500,\"to\":75000,\"mode\":\"ONLINE\"},{\"from\":75000,\"to\":140000,\"mode\":\"ONLINE\"},{\"from\":140000,\"to\":205000,\"mode\":\"ONLINE\"},{\"from\":205000,\"to\":270000,\"mode\":\"ONLINE\"},{\"from\":270000,\"to\":335000,\"mode\":\"ONLINE\"}],[],9,0,false,8,\"H\",5,327050,337550]",
+   "event": "HIDE",
+   "externalA": 8,
+   "stepsA": 9,
+   "stepsB": 9
+  }
+ ],
+ "keySplitCount": 12,
+ "invariantFailureSample": null,
+ "nodeLimitHit": true
+}
+
+== dedup before/after statistics (formal BFS, stateKey v1 with the same budget) ==
+{
+ "keyVersion": 1,
+ "executed": 400002,
+ "dedup": 123139,
+ "unique": 399955,
+ "depth": 7,
+ "invFailures": 0,
+ "nodeLimitHit": true,
+ "keySplitObservedInV2": 12
+}
+
+== summary ==
+{
+ "scenarios": 28,
+ "mutations": "15/15",
+ "probes": "34/34",
+ "positives": "16/16",
+ "legalControls": "2/2",
+ "boundary": "30/30",
+ "dedupPairs": {
+  "total": 15,
+  "oldKeyCollisions": 15,
+  "behaviorOrAssertionDiffs": 14,
+  "kindCount": {
+   "transition": 7,
+   "assertion": 2,
+   "allowance": 2,
+   "conservative": 1,
+   "coverage": 3
+  }
+ },
+ "enumFormal": {
+  "executed": 400003,
+  "unique": 400007,
+  "invFailures": 0,
+  "depth": 7,
+  "samples": 3,
+  "nodeLimitHit": true
+ },
+ "enumCustom": {
+  "executed": 150000,
+  "unique": 150002,
+  "invFailures": 0,
+  "depth": 6,
+  "samples": 3,
+  "nodeLimitHit": true
+ },
+ "enumLife": {
+  "executed": 150002,
+  "maxSteps": 28,
+  "invFailures": 0,
+  "samples": 3,
+  "nodeLimitHit": true
+ },
+ "enumFormalV1": {
+  "executed": 400002,
+  "dedup": 123139,
+  "unique": 399955
+ },
+ "failures": 0
+}

@@ -1,0 +1,73 @@
+{
+  "env": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "generatedAtUtc": "2026-12-11T15:48:15.008Z",
+    "candidate": "b1531e9 + RV6 CP1/CP2/CP3 model changes"
+  },
+  "results": [
+    {
+      "name": "CP3-DAYROLL-TICK",
+      "status": "PASS",
+      "detail": {
+        "cursor": 1728057601000,
+        "quotaDay": 20001
+      }
+    },
+    {
+      "name": "CP3-DAYROLL-OFFLINE",
+      "status": "PASS",
+      "detail": {
+        "afterOfflineCursor": 1728057601000,
+        "quotaDay": 20001,
+        "report": {
+          "id": "1:report:1",
+          "sessionId": "1:offline:1",
+          "startedAt": 1728057599000,
+          "endedAt": 1728057601400,
+          "deadline": 1728061199000,
+          "settledUntil": 1728057601000,
+          "target": 1728057601000,
+          "fromSession": true,
+          "adRewardGold": 100,
+          "claimExpiresAt": 1728144001400,
+          "adClaimed": false
+        }
+      }
+    },
+    {
+      "name": "CP3-DAYROLL-AD",
+      "status": "PASS",
+      "detail": {
+        "quotaDay": 20001,
+        "usedByDay": {
+          "20000": {
+            "SPEED": 1
+          }
+        },
+        "completedAt": 1728057610000
+      }
+    },
+    {
+      "name": "CP3-FROZEN-INEQ",
+      "status": "PASS",
+      "detail": {
+        "report": {
+          "id": "1:report:1",
+          "sessionId": "1:offline:1",
+          "startedAt": 1000,
+          "endedAt": 3400,
+          "deadline": 2000,
+          "settledUntil": 2000,
+          "target": 2000,
+          "fromSession": true,
+          "adRewardGold": 100,
+          "claimExpiresAt": 86403400,
+          "adClaimed": false
+        },
+        "lostMs": 1400
+      }
+    }
+  ]
+}

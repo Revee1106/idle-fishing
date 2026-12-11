@@ -1,6 +1,6 @@
 # BE-010-R5-A2-F07-R4 · 契约与消费者追踪矩阵
 
-- **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`；R5-B 运行时全部 `NOT_RUN`
+- **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`（RV6 CP3 修订）；R5-B 运行时全部 `NOT_RUN`
 - **固定源码**：R4 `5d380120cdb4b39801c2265f0858feb801f1a508`；BE-009 冻结 `03c64fc6e1057c9cee8c813450d1b43b447384f4`
 - **行号口径**：本文件行号为上述 R4 源码实际定位（对原独审报告中偏差行号的修正以本表为准）
 
@@ -26,14 +26,14 @@
 | 冻结约束 | 位置 | 设计响应 |
 |---|---|---|
 | `cursorMs <= highWaterMs`；`quotaDay===businessDay(cursorMs)` | `save-validation.ts:111-112` | 业务 `C` 轴；恢复 `w>=H` |
-| `offline.startedAt<=settledUntil<=cursorMs<=deadline` | `:130` | `start=C` 恒成立（REV-03 修复） |
+| `offline.startedAt<=settledUntil<=min(target,deadline)`；`settledUntil<=cursorMs`；**`cursorMs` 可合法超过 `deadline`**；`lostMs=max(0,cursor-deadline)` | `:123-134` | `start=C` 恒成立（REV-03）；target 一次性锁定（MR2-P1-01）；RV5-P2-01 已修正原表误写的 `cursorMs<=deadline` |
 | `request.createdAt<=cursorMs`；`completedAt∈[createdAt,expiresAt]` | `:159-161` | 入口样本；严格窗口 |
 | `ads.completedAt` 不可变；终态字段规则 | `:693-699` | 登记固定、单向终态 |
 | 恢复零回拨 `wall>=highWater` | `save-repository.ts:516`、`application.ts:1428`、`recovery-clock.test.ts` CLOCK-R01 | 两档门禁（REV-06） |
 | `offline.target` 一经写入不可变；OFFLINE 不越 target | `save-validation.ts:518-526`、`engine/advance.ts:25-30` | 一次性锁定；第二段 WORLD_ONLY（MR2-P1-01） |
 | `session.id=epoch:offline:nextObjectSeq`；报告 id 由会话派生 | `application.ts:1349/1492-1508`、`save-validation.ts:136-149` | 独立身份序列；一份会话一份报告（MR2-P1-03） |
 | 新档仅由已确认 `DELETED` 初始化；清空 reports/usedByDay/序列 | `application.ts:645-671`、`engine/state.ts:43-90` | NEWGEN 隔离（MR2-P1-02） |
-| 同进程恢复不得合成新 offline；已接受冷启动合成为例外 | `application.ts:1439-1454`（根因） | `RECOVERY_TAIL` + `synth='COLD'`（MR3-P1-01/P2-01） |
+| final 已确认的同进程恢复不得合成新 offline；已接受冷启动合成为例外 | `application.ts:1439-1454`（根因） | C/D→`RECOVERY_TAIL`；E/F 保留冻结接管/合成；H=`synth='COLD'`（MR3-P1-01/P2-01 / RV5-P1-01） |
 | 迁移前 `!offline && !activeAdPending` | `save-migration.ts:111` | 门控拆分支（REV-11） |
 
 ## 3. 广告时间消费者（21 处，REV-12 补全）

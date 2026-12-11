@@ -24,12 +24,12 @@
 | 13 | RV4-P1-02 | P1 | C | `CP2_MODEL_FIXED`（证据降级；`CP2-EVID-DEGRADE-01/LEGAL-01`） |
 | 14 | RV4-P1-03 | P1 | D | `CP2_MODEL_FIXED`（孤儿 CREATED 有界终态；`CP2-ORPHAN-01`） |
 | 15 | RV4-P2-01 | P2 | A | `CP1_PARTIAL`（每个 SHOW 入队；时钟纠正专项重试 CP2） |
-| 16 | RV4-P2-02 | P2 | E | `STATIC_CONFIRMED` |
+| 16 | RV4-P2-02 | P2 | E | `CP3_MODEL_FIXED`（业务日滚动；`CP3-DAYROLL-*`） |
 | 17 | RV5-P1-01 | P1 | A | `CP1_FROZEN_COMPAT_SCENARIOS_PASS`（`FRZ-E/F/C-01`） |
 | 18 | RV5-P1-02 | P1 | C | `CP2_MODEL_FIXED`（away 存活窗口；`CP2-AWAY-*`） |
-| 19 | RV5-P2-01 | P2 | E | `STATIC_CONFIRMED` |
+| 19 | RV5-P2-01 | P2 | E | `CP3_DOCS_UNIFIED`（契约追踪修正 + 唯一入口/优先序） |
 
-动态 RED 证据：`evidence/rv6-rework/cp0/rv6-cp0-probes.json`、`probe-run.log`、`model-tests.log`。CP1 模型修复与冻结兼容证据：`evidence/rv6-rework/cp1/rv6-cp1-verify.json`（10/10 场景通过；主套件 9/9）。CP2 时间/证据/异步证据：`evidence/rv6-rework/cp2/rv6-cp2-verify.json`（11/11 场景通过）。
+动态 RED 证据：`evidence/rv6-rework/cp0/rv6-cp0-probes.json`、`probe-run.log`、`model-tests.log`。CP1 模型修复与冻结兼容证据：`evidence/rv6-rework/cp1/rv6-cp1-verify.json`（10/10 场景通过；主套件 9/9）。CP2 时间/证据/异步证据：`evidence/rv6-rework/cp2/rv6-cp2-verify.json`（11/11 场景通过）。CP3 业务日/冻结关系证据：`evidence/rv6-rework/cp3/rv6-cp3-verify.json`（4/4 场景通过）。
 
 ## 2. WP-A 生命周期、FIFO 与恢复责任
 

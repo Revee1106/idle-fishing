@@ -1,8 +1,8 @@
-# BE-010-R5-A2-F07-R4 · R5-B 实施验收方案（设计收口终版）
+# BE-010-R5-A2-F07-R4 · R5-B 实施验收方案（设计收口；RV6 CP3 修订）
 
 - **状态**：`BE-010_F07_R4_DESIGN_CANDIDATE`；**R5-B 未授权，全部运行时项 `NOT_RUN`**
 - **基线**：R4 `1f45ee02…`（源码 `5d380120…`）；BE-009 冻结 `03c64fc6…`
-- **模型证据**：`F07-R4/model/evidence/`（参考模型 PASS ≠ 生产运行时 PASS）
+- **模型证据**：`F07-R4/model/evidence/` 与 RV6 `evidence/rv6-rework/cp0..cp3/`（参考模型 PASS ≠ 生产运行时 PASS）
 
 ---
 
@@ -116,3 +116,12 @@
 ## 7. 模型 → 未来运行时映射
 
 参考模型的 `CE-01..11`、`LC-01/04/07/10B`、`MUT-01..06`、`INV` 探针与两组枚举统计（`model/evidence/`）仅证明**设计级可执行一致性**；R5-B 实现后须以本节 `ACC-*` 在真实 `GameApplication` 上复跑并附原始日志。模型通过**不得**用于宣称生产运行时通过、冻结或合并。
+
+## 8. RV6 系统性整改新增验收映射（设计级；运行时仍 NOT_RUN）
+
+1. **生命周期/FIFO（WP-A）**：`CP2`/`CP1` 证据中的 `RV1-FIFO-01`、`FIFO-ORDER-01`、`RV1-FIFO-MUT-STALE`；对应 R5-B 运行时测试必须验证单一 FIFO 执行者、陈旧 restore 不释放 tail、乱序出队拒绝、`TAIL_RELEASE_DEFERRED`。
+2. **物理事务（WP-B）**：`TX-AD-01/02`（两次广告提交四结果与合法中间态）、`TX-TAIL-01`（tail 未确认不发布 RUNNING）、`TX-MIG-01`（迁移在飞行中 HIDE）、`FRZ-E/F`（离线建档失败/普通失败恢复）；R5-B 需在真实三槽上验证 `OK/IO_FAIL/UNCERTAIN_APPLIED/UNCERTAIN_NOT_APPLIED` 与恢复裁决，不得以模型结果冒充。
+3. **时间/证据（WP-C）**：`CP2-TARGET-*`（入口样本绑定）、`CP2-HIDEGATE-01`（建档门禁零写入+纠正重试）、`CP2-EVID-DEGRADE/LEGAL-01`、`CP2-AWAY-*`（可见 restore 期间 away 窗口与 `expiresAt±1`）；R5-B 双入口 direct/provider 均须覆盖。
+4. **异步/世代（WP-D）**：`CP2-ASYNC-ID-01`（旧档回调拒绝）、`CP2-NEWGEN-01`（跨 epoch 全量隔离）、`CP2-ORPHAN-01`（冷启动孤儿 CREATED 有界终态）；真实平台回调与看门狗须实测。
+5. **业务日/文档（WP-E）**：`CP3-DAYROLL-TICK/OFFLINE/AD`（确认推进滚动业务日、发起日配额）、`CP3-FROZEN-INEQ`（`settledUntil<=min(target,deadline)`、`cursor` 可超 `deadline`、`lostMs` 精确）；`INV-T17/T18` 已纳入不变量矩阵。
+6. 原 `GATE-ORIGINAL 11 / GATE-A1 8 / GATE-A2 3 / GATE-REG140 / verify:be009 246` 与全部历史 NOT_RUN/延期不降低；RV6 新增场景不替代原断言。

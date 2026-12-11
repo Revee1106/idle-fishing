@@ -178,9 +178,9 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 见 [LIFECYCLE_TRANSITION_DESIGN.md](LIFECYCLE_TRANSITION_DESIGN.md) §7 与 [STATE_TRANSITION_SPEC.md](F07-R4/STATE_TRANSITION_SPEC.md) §4.10/§4.12：`CLOCK_ERROR` 保持 `PENDING`；`SAVE_IO/SAVE_UNCERTAIN/FROZEN` → `FROZEN_RECOVERY_REQUIRED`；`recoverSave` 先物理裁决；**同进程恢复按 RV6 A–H 分类**（tail 存活 → 仅 WORLD_ONLY；E/F 保留冻结的 claim 接管/合成路径；不建第二额度）；冷启动保留冻结合成（已接受限制）；同一 `id` 不重复分配；`SAVE_UNCERTAIN` 不双开会话；`AHEAD_UNEXPLAINED` 不因物理恢复成功而解除（进程内）。
 
-## 11. INV-T01～T14
+## 11. INV-T01～T18
 
-以 [INVARIANT_VERIFICATION_MATRIX.md](INVARIANT_VERIFICATION_MATRIX.md) 为唯一口径；模型层实现见 `model/src/invariants.ts`（独立 oracle），逐项正向/违例证据见 `F07-R4/evidence/rework-mr2-mr3/negative-controls.json`（34 探针 / 16 正向 / 2 合法对照）。
+以 [INVARIANT_VERIFICATION_MATRIX.md](INVARIANT_VERIFICATION_MATRIX.md) 为唯一口径；模型层实现见 `model/src/invariants.ts`（独立 oracle）。INV-T01..T14 的 MR2/MR3 证据见 `F07-R4/evidence/rework-mr2-mr3/negative-controls.json`；INV-T15/T16 为 MR2/MR3 新增；**INV-T17（FIFO/合法 RUNNING）与 INV-T18（事务确认分离）为 RV6 CP1 新增**，证据见 `evidence/rv6-rework/cp1..cp3/`。
 
 ## 12. R5-B 实施边界（待另行授权）
 
@@ -192,7 +192,7 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 
 `ACC-E0-*`、`ACC-EXP-*`、`ACC-UNPROVEN-*`、`ACC-CELL-*`、`ACC-INTERVAL-*`、`ACC-CROSSDAY-*`、`ACC-SDK-*`、`ACC-F07-*`（见 [IMPLEMENTATION_ACCEPTANCE_PLAN.md](IMPLEMENTATION_ACCEPTANCE_PLAN.md) §5–§7）；原 `GATE-ORIGINAL`、`GATE-A1`、`GATE-A2`、`GATE-REG140` 全部保留。
 
-## 14. 已作废的历史规则（R4 追加）
+## 14. 已作废的历史规则与历史材料优先序（R4 + RV6 追加）
 
 | 来源 | 作废规则 | 替代 |
 |---|---|---|
@@ -217,3 +217,5 @@ L(m) - w = e0 + (m - m0) - (w - w0)  ∈ [e0 - tol, e0 + tol]
 | R3 `BACKGROUND` §5.5 | 单一 `latestShow` 标量 | claim 配对（REV-10） |
 | R3 `R5_B` §9 | 迁移门控合并 else 分支 | 拆分支（REV-11） |
 | R3 `INVARIANT` | `INV-T10` 自评 PROVEN；消费者 15 行 | 21 消费者 + 条件化自评（REV-12） |
+
+**RV6 历史材料优先序（RV5-P2-01 收口）**：`F07-R4/DESIGN_REWORK_REPORT.md`、`DESIGN_EXECUTION_CHECKPOINTS.md`、`FINAL_HANDOFF_REPORT.md`、`MODEL_VERIFICATION_REPORT.md`、`DEFECT_CLOSURE_MATRIX.md` 等在本轮之前形成的描述保留为历史记录，不追溯改写；其中与本基线和 §7–§13 当前修订冲突的表述（尤其“同进程 RECOVER 一律不合成/一律 tail”）不再具有权威效力，以本文件及 `LIFECYCLE_TRANSITION_DESIGN.md`、`BACKGROUND_INTERVAL_OWNERSHIP_MATRIX.md`、`STATE_TRANSITION_SPEC.md`、`INVARIANT_VERIFICATION_MATRIX.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN.md`、`CONTRACT_TRACEABILITY.md` 的 RV6 CP1–CP3 修订为准。新增报告不得成为第二权威入口。

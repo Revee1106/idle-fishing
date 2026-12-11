@@ -864,7 +864,7 @@ function applyRestoreStep(s: ModelState, ev: Extract<Event, { k: 'RESTORE_STEP' 
   }
 }
 
-export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, opts: R4Options = NO_OPTIONS): StepResult {
+function stepImpl(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, opts: R4Options = NO_OPTIONS): StepResult {
   const s = clone(sIn);
   try {
     switch (ev.k) {
@@ -1262,4 +1262,18 @@ export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, op
   } catch (error) {
     return { s: sIn, rejected: `FAULT:${(error as Error).message}` };
   }
+}
+
+/**
+ * RV4-P2-02 / RV6 WP-E: every confirmed cursor advance rolls the business-day
+ * watermark (quotaDay = businessDay(cursor)); the frozen economy must never see a
+ * day watermark behind the confirmed cursor. Rejected events are not normalized.
+ */
+export function step(sIn: ModelState, ev: Event, cfg: Config, port: PortKind, opts: R4Options = NO_OPTIONS): StepResult {
+  const r = stepImpl(sIn, ev, cfg, port, opts);
+  if (r.s !== sIn && SAFE(r.s.cursor)) {
+    const day = businessDay(r.s.cursor, cfg.quotaTimezoneOffsetMinutes);
+    if (day > r.s.quota.day) r.s.quota.day = day;
+  }
+  return r;
 }

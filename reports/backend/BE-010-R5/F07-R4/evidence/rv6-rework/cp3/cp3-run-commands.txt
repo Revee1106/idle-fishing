@@ -1,0 +1,14 @@
+# RV6 CP3 command log
+# date: 2026-12-11T15:49:35Z (UTC)
+# node: v24.20.0
+# npm: 11.4.2
+# git: git version 2.50.1.windows.1
+
+$ node --test reports/backend/BE-010-R5/F07-R4/model/test/model.test.ts
+exit: 0 (9 tests / 9 pass)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-cp3-verify.ts
+exit: 0 (4/4 CP3 scenarios pass)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/run-all.ts
+exit: 0

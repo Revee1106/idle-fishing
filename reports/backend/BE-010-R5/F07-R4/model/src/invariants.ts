@@ -295,6 +295,9 @@ export function checkInvariants(s: ModelState, cfg: Config, prev?: ModelState): 
       flag('INV-T13', 'target counter increment outside a reward transition');
     }
     if (s.epoch === prev.epoch && s.quota.day < prev.quota.day) flag('INV-T13', 'quota day watermark regressed');
+    if (s.quota.day < businessDay(s.cursor, cfg.quotaTimezoneOffsetMinutes)) {
+      flag('INV-T13', 'quota day watermark behind the confirmed cursor');
+    }
   }
   for (const [key, slot] of Object.entries(s.quota.usedByDay)) {
     if ((slot.SPEED ?? 0) > cfg.speedDailyLimit) flag('INV-T13', `SPEED daily quota exceeded on day ${key}`);

@@ -15,7 +15,7 @@
 4. **`await` 内竞态 / tail 写盘窗口**：REV-09 的"`dispatchTask` 在 `runAdvance` 的 `await` 期间收到 `onHide`"以"通知到达序 + 入口样本绑定 + 单一 FIFO 执行者"等价建模；RV6 CP1 起 `RECOVERY_TAIL` 的 `WORLD_ONLY` 尾是可暂存事务（`stagedTx`）：`UNCERTAIN_NOT_APPLIED` 不推进 `persistedThrough`、不发布 `RUNNING`，恢复后重试一次（`TX-TAIL-01`）；真实 Node 事件循环时序、三槽提交窗口仍须 R5-B 实测（`ACC-RECOVERY-TAIL-WINDOW-01..02`）。
 5. **经济与三槽**：模型以 `advanceTo` 摘要离线结算；RV6 CP1 起两次广告提交以 `AD_COMPLETED/AD_REWARDED` 两个事务表达（`STAGED` 模式显式暴露 `COMPLETED-only` 中间态，`AUTO` 模式仍记录两条事务）；真实 `applyAdReward`、三槽故障注入、`SAVE_UNCERTAIN` 物理裁决不在模型内。
 5a. **事务模式分解（§5.4 允许的可证明分域）**：主枚举在 `AUTO`（原子等价）模式运行以保持既有证据；关键事务的四结果与并发交错由 `STAGED` 定向场景覆盖（`FRZ-*`、`TX-AD-*`、`TX-TAIL-01`、`TX-MIG-01`）。该分解不声称 STAGED 覆盖全部笛卡尔组合；CP4 将补充联合交错与覆盖统计。
-6. **枚举有界**：三组枚举均在节点预算处停止（formal 40 万 / custom 15 万 / lifecycle DFS 15 万，`nodeLimitHit=true`）；深度 7/6/8 与微步骤 24 达成但非完备证明；ledger 截断（32/16）使极早来源链不可解释（冻结方向安全）；报告/ledger 平铺断言在留存窗口不覆盖报告起点时跳过（截断披露）。
+6. **枚举有界**：三组枚举均在节点预算处停止（formal 40 万 / custom 15 万 / lifecycle DFS 15 万，`nodeLimitHit=true`）；深度 7/6/8 达成，lifecycle DFS 实测 `maxSteps=22`（原文档“24”为误记，RV5-P2-01 已更正；CP4 将按扩展事件域重新报告）；均 `nodeLimitHit=true`，非完备证明；ledger 截断（32/16）使极早来源链不可解释（冻结方向安全）；报告/ledger 平铺断言在留存窗口不覆盖报告起点时跳过（截断披露）。
 7. **restore 微步骤**：关键反例显式展开 8 子步骤；未对每条深度轨迹展开全部内部子步骤。
 8. **跨业务日/GOLD（MR-P2-03 后的状态）**：模型已实现冻结口径的**最小设计级资格**（UTC+8 业务日、SPEED 发起日日限、GOLD `reportId` 一次性键与发起时资格、`quota.day` 高水位、NEWGEN 隔离），并覆盖同日/跨日/边界时刻/单次与重复奖励；**真实经济公式与其余配额组（BAIT/RESET/EXTENSION）仍未建模** → 该边界保持 `MODEL_PARTIAL`（设计级），生产运行时 `NOT_RUN`。模型报告金 `adRewardGold=100` 为占位值，不是正式数值。
 

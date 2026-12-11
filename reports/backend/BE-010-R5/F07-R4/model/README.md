@@ -73,4 +73,5 @@
 - **MR2-P1-02**：`NEWGEN` 必须已确认 `DELETED`；新 epoch 清空 reports/quota/rewards/`nextSeq`/`nextObjectSeq`/广告内存态；同档 `CRASH` 不清配额/报告（MUT-13/MUT-15）。
 - **MR2-P1-03**：`nextObjectSeq` 独立原子递增；`session.id=epoch:offline:n`，`report.id=epoch:report:n` 派生；一份会话一份报告、GOLD per report（MUT-14）。
 - **MR2-P2-01**：INV-T10 重写为冻结 target/累计器/分段覆盖；报告创建时独立校验源会话字段；新增 INV-T15（身份/世代）与 INV-T16（tail）；34 探针/16 正向/2 合法对照。
-- **MR3-P1-01 / MR3-P2-01**：`FINAL` 物理候选与 `FINAL_IO` 结果分离；同进程 `RECOVER` 永不合成 offline；final 已确认但未建立合法 RUNNING → `RECOVERY_TAIL`（不建 offline/额度/收益/第二报告），下一次 SHOW 先 `WORLD_ONLY` 持久化恢复尾；仅合法 RUNNING 后新 HIDE 可建会话；冷启动保留已接受限制（MUT-11/MUT-12）。
+- **MR3-P1-01 / MR3-P2-01 / RV5-P1-01**：`FINAL` 物理候选与 `FINAL_IO` 结果分离；final 已确认且内存 tail 存活 → `RECOVERY_TAIL`（不建 offline/额度/收益/第二报告）；未落盘 HIDE claim → claim 接管；无 claim 的普通在线失败 → 保留冻结同进程合成；冷启动保留已接受限制（MUT-11/MUT-12）。
+- **RV6 CP1–CP3**：单一 FIFO 执行者（`taskOrder/exec`）；`MIGRATE` tail 释放门禁；统一物理事务（`pendingTx/txLog` + `TX_IO` 四结果，广告两次提交分离）；恢复入口样本绑定 target；建档路径冻结门禁；PF 交叉偏差降级广告证据；`away` 存活至匹配 resume；异步事件 `requestId` 身份；NEWGEN 全量清理；孤儿 CREATED 有界终态；确认推进滚动业务日。验证：`node src/rv6-verify.ts`、`rv6-cp2-verify.ts`、`rv6-cp3-verify.ts`（证据 `../evidence/rv6-rework/cp1..cp3/`）。
