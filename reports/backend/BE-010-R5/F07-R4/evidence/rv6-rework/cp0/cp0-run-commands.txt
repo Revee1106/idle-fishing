@@ -1,0 +1,15 @@
+# RV6 CP0 command log
+# date: 2026-12-11T14:57:17Z (UTC)
+# host: Msys / x86_64
+# node: v24.20.0
+# npm: 11.4.2
+# git: git version 2.50.1.windows.1
+
+$ git rev-parse HEAD
+7f260cd0d7170b0d8acead0169deadd7f82c654f
+
+$ node --test reports/backend/BE-010-R5/F07-R4/model/test/model.test.ts
+exit: 0 (9 tests / 9 pass)
+
+$ node reports/backend/BE-010-R5/F07-R4/model/src/rv6-cp0-probes.ts
+exit: 0 (3/3 probes reproduced, candidate invariants 0 violations)

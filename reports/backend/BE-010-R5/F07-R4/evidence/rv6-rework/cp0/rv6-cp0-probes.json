@@ -1,0 +1,1141 @@
+{
+  "env": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "generatedAtUtc": "2026-12-11T14:57:58.545Z",
+    "sourceIdentity": "reports/backend/BE-010-R5/F07-R4/model/src/{rv6-cp0-probes,r4-model,scenarios,engine-common,invariants,types}.ts",
+    "candidateModelTree": "b1531e9117e9c9fbc6562c6eb09fb63b1f0fdd7f + governance-only appends (7f260cd at handover)",
+    "method": "deterministic step-by-step replay; independent oracle reads only recorded snapshots"
+  },
+  "probes": [
+    {
+      "id": "RV1-P1-01",
+      "title": "stale restore releases tail, publishes RUNNING and a pending claim opens a new offline",
+      "reproduced": true,
+      "oracle": {
+        "illegalRunPublication": true,
+        "illegalNewOffline": true,
+        "staleRestore": true,
+        "pendingClaimVersions": [
+          5
+        ],
+        "queuedShowTasks": [
+          6
+        ],
+        "migratePreVersion": 6,
+        "migratePreRestoreShowVersion": 4,
+        "newOfflineId": "1:offline:2",
+        "newOfflineStartedAt": 4900,
+        "newOfflineCursor": 4900
+      },
+      "candidateInvariantViolations": [],
+      "steps": [
+        {
+          "index": 0,
+          "event": "HIDE",
+          "cursor": 1000,
+          "highWater": 1000,
+          "visible": false,
+          "version": 1,
+          "phase": "RUNNING",
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 1,
+          "event": "DEQUEUE_HIDE",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": false,
+          "version": 1,
+          "phase": "RUNNING",
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 2,
+          "event": "SHOW",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [
+            2
+          ],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 3,
+          "event": "DEQUEUE_SHOW",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "START",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 4,
+          "event": "RESTORE_STEP",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "LOCK",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 5,
+          "event": "RESTORE_STEP",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "ADV_OFFLINE",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100,
+            "target": 1400
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 6,
+          "event": "RESTORE_STEP",
+          "cursor": 1400,
+          "highWater": 1400,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "ADV_WORLD",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100,
+            "target": 1400
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 7,
+          "event": "RESTORE_STEP",
+          "cursor": 1600,
+          "highWater": 1600,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "FINAL",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100,
+            "target": 1400
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 8,
+          "event": "RESTORE_STEP",
+          "cursor": 1600,
+          "highWater": 1600,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "FINAL_WAIT",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100,
+            "target": 1400
+          },
+          "pendingFinal": "1:report:1",
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 9,
+          "event": "HIDE",
+          "cursor": 1600,
+          "highWater": 1600,
+          "visible": false,
+          "version": 3,
+          "phase": "RUNNING",
+          "restore": {
+            "step": "FINAL_WAIT",
+            "showVersion": 2,
+            "synth": "NONE"
+          },
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1100,
+            "target": 1400
+          },
+          "pendingFinal": "1:report:1",
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 10,
+          "event": "FINAL_IO",
+          "cursor": 1600,
+          "highWater": 1600,
+          "visible": false,
+          "version": 3,
+          "phase": "BACKGROUND",
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 1600
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 11,
+          "event": "SHOW",
+          "cursor": 1600,
+          "highWater": 1600,
+          "visible": true,
+          "version": 4,
+          "phase": "BACKGROUND",
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 1600
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [
+            4
+          ],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 12,
+          "event": "DEQUEUE_SHOW",
+          "cursor": 1600,
+          "highWater": 1600,
+          "visible": true,
+          "version": 4,
+          "phase": "BACKGROUND",
+          "restore": {
+            "step": "START",
+            "showVersion": 4,
+            "synth": "NONE"
+          },
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 1600
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 13,
+          "event": "RESTORE_STEP",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": true,
+          "version": 4,
+          "phase": "BACKGROUND",
+          "restore": {
+            "step": "RESUME",
+            "showVersion": 4,
+            "synth": "NONE"
+          },
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 4900
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 14,
+          "event": "HIDE",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": false,
+          "version": 5,
+          "phase": "BACKGROUND",
+          "restore": {
+            "step": "RESUME",
+            "showVersion": 4,
+            "synth": "NONE"
+          },
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 4900
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            },
+            {
+              "version": 5,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 2,
+          "showTasks": [],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 15,
+          "event": "SHOW",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": true,
+          "version": 6,
+          "phase": "BACKGROUND",
+          "restore": {
+            "step": "RESUME",
+            "showVersion": 4,
+            "synth": "NONE"
+          },
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 4900
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            },
+            {
+              "version": 5,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 2,
+          "showTasks": [
+            6
+          ],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 16,
+          "event": "RESTORE_STEP",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": true,
+          "version": 6,
+          "phase": "BACKGROUND",
+          "restore": {
+            "step": "CONCLUDE",
+            "showVersion": 4,
+            "synth": "NONE"
+          },
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 4900
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            },
+            {
+              "version": 5,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 2,
+          "showTasks": [
+            6
+          ],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 17,
+          "event": "RESTORE_STEP",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": true,
+          "version": 6,
+          "phase": "BACKGROUND",
+          "restore": {
+            "step": "MIGRATE",
+            "showVersion": 4,
+            "synth": "NONE"
+          },
+          "tail": {
+            "reason": "POST_FINAL_COMMITTED",
+            "originCursor": 1600,
+            "persistedThrough": 4900
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            },
+            {
+              "version": 5,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 2,
+          "showTasks": [
+            6
+          ],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 18,
+          "event": "RESTORE_STEP",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": true,
+          "version": 6,
+          "phase": "RUNNING",
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            },
+            {
+              "version": 5,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 2,
+          "showTasks": [
+            6
+          ],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 19,
+          "event": "DEQUEUE_HIDE",
+          "cursor": 4900,
+          "highWater": 4900,
+          "visible": true,
+          "version": 6,
+          "phase": "RUNNING",
+          "offline": {
+            "id": "1:offline:2",
+            "startedAt": 4900
+          },
+          "claims": [
+            {
+              "version": 1,
+              "a": 1100,
+              "consumed": true,
+              "outcome": "OWNED"
+            },
+            {
+              "version": 3,
+              "consumed": true,
+              "outcome": "TAIL"
+            },
+            {
+              "version": 5,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [
+            6
+          ],
+          "reports": [
+            {
+              "id": "1:report:1",
+              "startedAt": 1100,
+              "endedAt": 1600,
+              "settledUntil": 1400,
+              "target": 1400
+            }
+          ],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [
+            "HIDE_SAMPLE_UNPROVEN"
+          ],
+          "invariantViolations": []
+        }
+      ]
+    },
+    {
+      "id": "RV3-P2-03",
+      "title": "COMPLETED and REWARDED increments occur in one transition; no legal intermediate state",
+      "reproduced": true,
+      "oracle": {
+        "completedDelta": 1,
+        "rewardedDelta": 1,
+        "transitionEvent": "TICK after RECEIPT"
+      },
+      "candidateInvariantViolations": [],
+      "steps": [
+        {
+          "index": 0,
+          "event": "BEGIN_AD",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 0,
+          "phase": "RUNNING",
+          "claims": [],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 1,
+          "event": "LAUNCH",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 0,
+          "phase": "RUNNING",
+          "claims": [],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 2,
+          "event": "RECEIPT",
+          "cursor": 1100,
+          "highWater": 1100,
+          "visible": true,
+          "version": 0,
+          "phase": "RUNNING",
+          "claims": [],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 3,
+          "event": "TICK",
+          "cursor": 1300,
+          "highWater": 1300,
+          "visible": true,
+          "version": 0,
+          "phase": "RUNNING",
+          "claims": [],
+          "hideQueue": 0,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 1,
+            "completed": 1,
+            "rewarded": 1
+          },
+          "diag": [],
+          "invariantViolations": []
+        }
+      ]
+    },
+    {
+      "id": "RV4-P1-01",
+      "title": "HIDE sample outside the frozen business gate still creates the offline session",
+      "reproduced": true,
+      "oracle": {
+        "hideHighWaterMinusWall": 3000,
+        "tol": 2000,
+        "firstDequeueClaim": {
+          "version": 1,
+          "wall": 7000,
+          "mono": 0,
+          "consumed": true,
+          "outcome": "OWNED"
+        },
+        "offline": {
+          "id": "1:offline:1",
+          "startedAt": 1000,
+          "allowance": 3600000,
+          "deadline": 3601000,
+          "settledUntil": 1000,
+          "acc": {
+            "fishingMs": 0,
+            "pausedMs": 0,
+            "lostMs": 0
+          }
+        },
+        "diag": [
+          "HIDE_SAMPLE_UNPROVEN"
+        ]
+      },
+      "candidateInvariantViolations": [],
+      "steps": [
+        {
+          "index": 0,
+          "event": "HIDE",
+          "cursor": 1000,
+          "highWater": 10000,
+          "visible": false,
+          "version": 1,
+          "phase": "RUNNING",
+          "claims": [
+            {
+              "version": 1,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 1,
+          "event": "SHOW",
+          "cursor": 1000,
+          "highWater": 10000,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "claims": [
+            {
+              "version": 1,
+              "consumed": false
+            }
+          ],
+          "hideQueue": 1,
+          "showTasks": [
+            2
+          ],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [],
+          "invariantViolations": []
+        },
+        {
+          "index": 2,
+          "event": "DEQUEUE_HIDE",
+          "cursor": 1000,
+          "highWater": 10000,
+          "visible": true,
+          "version": 2,
+          "phase": "RUNNING",
+          "offline": {
+            "id": "1:offline:1",
+            "startedAt": 1000
+          },
+          "claims": [
+            {
+              "version": 1,
+              "consumed": true,
+              "outcome": "OWNED"
+            }
+          ],
+          "hideQueue": 0,
+          "showTasks": [
+            2
+          ],
+          "reports": [],
+          "rewards": {
+            "gold": 0,
+            "quota": 0,
+            "completed": 0,
+            "rewarded": 0
+          },
+          "diag": [
+            "HIDE_SAMPLE_UNPROVEN"
+          ],
+          "invariantViolations": []
+        }
+      ]
+    }
+  ]
+}
