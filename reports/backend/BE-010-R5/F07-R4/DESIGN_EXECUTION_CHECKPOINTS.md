@@ -131,4 +131,5 @@
 - **冻结兼容**：BE-009 三槽/恢复/删除、公共契约、产品规则/数值、原测试、前端、根构建零修改；受保护路径 diff 为空。
 - **显式限制**：跨重启（已接受）、tail 写盘窗口异步时序（MODEL_PARTIAL）、真实经济/其余配额组（MODEL_PARTIAL）、删除 token 协议（R5-B）、全部运行时 NOT_RUN。
 - **提交**：CP4 为本文件所在提交；推送后由外部 `git ls-remote` 读回，SHA 不在文件内自引用。
+- **CP4 后候选内硬化（2026-12-11）**：`GEN-01` 增补“旧 reportId GOLD 领取 → `AD_UNAVAILABLE`、旧回调 → `NO_SESSION`”定向断言（任务书 §3.4）；`STATE_TRANSITION_SPEC §4.4.1` 增补 tail 不绑定/不消费广告 claim、迁移在 tail 存在时 DEFER；全量模型/测试/证据重跑后另笔推送；最终候选 SHA 以远端 `dev/be-010` 读回为准。
 - **停止**：等待 GPT-6.2 主控复核与负责人下一步授权；不启动独立审核、R5-B、FE-004、冻结、合并或 tag。

@@ -9207,7 +9207,7 @@
    }
   },
   "GEN-01": {
-   "title": "NEWGEN isolation: confirmed DELETE then a new epoch clears reports, quotas, sequences and ad state",
+   "title": "NEWGEN isolation: confirmed DELETE + new epoch clears reports/quotas/sequences; old report claims and old callbacks cannot pay the new save",
    "port": "custom",
    "events": [
     {
@@ -9242,6 +9242,19 @@
      "k": "NEWGEN",
      "m": 400,
      "w": 60000
+    },
+    {
+     "k": "BEGIN_AD",
+     "m": 410,
+     "w": 60000,
+     "target": "GOLD",
+     "reportId": "seed:gold:gen01"
+    },
+    {
+     "k": "RECEIPT",
+     "result": "COMPLETED",
+     "m": 420,
+     "w": 60010
     }
    ],
    "r4": {
@@ -9283,6 +9296,22 @@
      },
      {
       "event": "NEWGEN",
+      "cursor": 60000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "BEGIN_AD",
+      "rejected": "AD_UNAVAILABLE",
+      "cursor": 60000,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "rejected": "NO_SESSION",
       "cursor": 60000,
       "phase": "RUNNING",
       "visible": true,
@@ -9404,6 +9433,21 @@
       "phase": "RUNNING",
       "visible": true,
       "flip": false
+     },
+     {
+      "event": "BEGIN_AD",
+      "cursor": 60010,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
+     },
+     {
+      "event": "RECEIPT",
+      "rejected": "NO_SESSION",
+      "cursor": 60010,
+      "phase": "RUNNING",
+      "visible": true,
+      "flip": false
      }
     ],
     "final": {
@@ -9415,8 +9459,8 @@
      "claims": [],
      "hideQueue": 0,
      "showTasks": [],
-     "cursor": 60000,
-     "highWater": 60000,
+     "cursor": 60010,
+     "highWater": 60010,
      "reports": [
       {
        "id": "seed:gold:gen01",
@@ -9448,7 +9492,7 @@
        "w": 60000
       }
      },
-     "nextSeq": 2,
+     "nextSeq": 3,
      "nextObjectSeq": 1,
      "lastTerminalSeq": 1,
      "persistence": "READY",
@@ -9460,6 +9504,11 @@
       {
        "from": 17000,
        "to": 17300,
+       "mode": "ONLINE"
+      },
+      {
+       "from": 60000,
+       "to": 60010,
        "mode": "ONLINE"
       }
      ],
@@ -9478,7 +9527,23 @@
      "epoch": 2,
      "deleted": false,
      "mono": 0,
-     "wall": 17000
+     "wall": 17000,
+     "request": {
+      "id": "2:ad:2",
+      "seq": 2,
+      "status": "CREATED",
+      "createdAt": 60010,
+      "expiresAt": 120010,
+      "born": "PROVEN",
+      "anchor": {
+       "L": 60010,
+       "m": 410,
+       "w": 60000
+      },
+      "createdMono": 410,
+      "targetKind": "GOLD",
+      "quotaDay": 0
+     }
     }
    }
   },

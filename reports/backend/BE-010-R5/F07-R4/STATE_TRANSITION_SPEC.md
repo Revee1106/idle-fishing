@@ -138,6 +138,7 @@ tail = { reason, reportId?, originCursor, claimVersion?, persistedThrough }
 | CRASH | 内存 tail 丢失 | 冷启动按已接受的冻结合成规则（`synth='COLD'`） | 明确不作为严格跨重启保证 |
 
 - 幂等：`WORLD_ONLY` 目标取 `max(cursor, sample)`；重复 SHOW 不重复推进；不产生报告/奖励/额度。
+- 广告与迁移：`tail` 不绑定、不消费、不改写广告 claim/已登记回调；活动广告仍由 `RESUME→CONCLUDE`（§4.8）按冻结语义仲裁。`MIGRATE` 门控在 `tail` 存在时 **DEFER**（§4.11），`tail` 不因迁移被隐式清除。
 - 终止条件：只有“可见 + 世界尾已持久化 + `RUNNING` 已建立”才清除 tail；其后新 HIDE 才可建立下一份合法 offline。
 - 旧行为负控制：`MUT-11 recoverSynthesizesOffline`、`MUT-12 skipWorldTail`。
 

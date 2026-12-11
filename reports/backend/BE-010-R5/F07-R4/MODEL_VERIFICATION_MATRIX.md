@@ -71,7 +71,7 @@
 | 项 | 模型证据 | 负控制 | 状态 |
 |---|---|---|---|
 | MR2-P1-01 target 不可变 | MR2-TARGET（target=8100 不变；OFFLINE 至 8100；WORLD 至 17500）；REW-01（target=2700）；IL-01（target=4230） | MUT-10 | `MODEL_PASS`（冻结语义） |
-| MR2-P1-02 NEWGEN 隔离 | GEN-01（新 epoch 清空 reports/quota/rewards/序列）；MR2-SAMEGEN（CRASH 不清）；BND-13a/b/c | MUT-13/MUT-15 | `MODEL_PASS` |
+| MR2-P1-02 NEWGEN 隔离 | GEN-01（新 epoch 清空 reports/quota/rewards/序列；旧 `reportId` GOLD 领取与旧回调均被拒）；MR2-SAMEGEN（CRASH 不清）；BND-13a/b/c | MUT-13/MUT-15 | `MODEL_PASS` |
 | MR2-P1-03 身份唯一 | MR2-IDENTITY（`1:offline:1→1:report:1`、`1:offline:2→1:report:2`、nextObjectSeq=3）；LC-10B | MUT-14 | `MODEL_PASS` |
 | MR2-P2-01 oracle 覆盖 | INV-T10/T15/T16 重写/新增；34 探针；报告创建时源会话校验 | PRB-T10/T15/T16 | `MODEL_PASS` |
 | MR3-P1-01 UNCERTAIN 后台恢复 | MR3-UNCERTAIN（1 报告、无 offline/奖励、nextObjectSeq=2、WORLD[13500,27200]） | MUT-11 | `MODEL_PASS` |

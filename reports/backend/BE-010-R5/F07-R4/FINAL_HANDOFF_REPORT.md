@@ -44,7 +44,7 @@
 | ID | 冻结约束/根因 | 本轮设计 | 模型证据 | 负控制 | 状态 |
 |---|---|---|---|---|---|
 | MR2-P1-01 | `save-validation.ts:518-526` target 不可变；`advance.ts:25-30` 不越 target | 撤回单调 LOCK；首 SHOW 锁定；第二段 WORLD_ONLY | `MR2-TARGET`（target=8100；OFFLINE→8100；WORLD→17500）；`REW-01`、`IL-01` | MUT-10 | `DESIGN_CLOSED / MODEL_PASS / RUNTIME_NOT_RUN` |
-| MR2-P1-02 | 新档仅由确认 DELETED 初始化；`engine/state.ts:43-90` | NEWGEN 前置删除；新 epoch 全清；同档世代变化不清 | `GEN-01`、`MR2-SAMEGEN`、`BND-13a/b/c` | MUT-13/15 | 同上 |
+| MR2-P1-02 | 新档仅由确认 DELETED 初始化；`engine/state.ts:43-90` | NEWGEN 前置删除；新 epoch 全清；同档世代变化不清；旧报告/旧回调不得对新档发奖 | `GEN-01`（旧 reportId GOLD → `AD_UNAVAILABLE`；旧回调 → `NO_SESSION`）、`MR2-SAMEGEN`、`BND-13a/b/c` | MUT-13/15 | 同上 |
 | MR2-P1-03 | `application.ts:1349/1492-1508` 独立 `nextObjectSeq` | 身份序列分离；session/report 派生与 1:1；GOLD per report | `MR2-IDENTITY`、`LC-10B` | MUT-14 | 同上 |
 | MR2-P2-01 | oracle 端点/截断不足 | T10 重写 + T15/T16；创建时源会话校验；分段覆盖 | 34 探针、16 正向、2 合法对照 | PRB-T10/T15/T16 | 同上 |
 | MR3-P1-01 | `application.ts:1439-1454` BG 合成新 offline | `RECOVERY_TAIL(UNCERTAIN_ADOPTED)`；同进程 RECOVER 永不合成 | `MR3-UNCERTAIN`（1 报告/无 offline/奖励 0） | MUT-11 | 同上 |
@@ -173,6 +173,7 @@
 
 - CP0 `ccc680e`（父 `7eca5c0`）、CP1 `0bd84c6`（父 `ccc680e`）、CP2 `9147b74`（父 `0bd84c6`）、CP3 `ccf42de`（父 `9147b74`）：均为单父正常提交，已推送 `dev/be-010` 并经 `git ls-remote` 读回一致。
 - CP4 提交 SHA 由推送后的外部读回记录；文件不自引用。远端 `main`、`dev/be-009`、`dev/fe-003` 未变。
+- CP4 后候选内硬化提交（`GEN-01` 旧回调/旧报告隔离 + `STATE §4.4.1` tail/广告/迁移措辞）：SHA 由推送后外部读回记录；全量模型/测试/证据已重跑，不影响 G01–G10 结论。最终候选以远端 `dev/be-010` 最新读回为准。
 - 未 amend、未 rebase、未 force push、未创建 tag、未合并 main。
 
 ## 17. 尚未解决的设计问题

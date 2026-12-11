@@ -618,7 +618,7 @@ export const MRG01 = (): Scenario => ({
 });
 
 export const GEN01 = (): Scenario => ({
-  id: 'GEN-01', title: 'NEWGEN isolation: confirmed DELETE then a new epoch clears reports, quotas, sequences and ad state',
+  id: 'GEN-01', title: 'NEWGEN isolation: confirmed DELETE + new epoch clears reports/quotas/sequences; old report claims and old callbacks cannot pay the new save',
   port: 'custom', seed: () => seedGoldReport(seedUnproven(17000, 17000, 0, 17000), 17000, 'seed:gold:gen01'), requireCleanInvariants: true,
   events: [
     { k: 'BEGIN_AD', m: 0, w: 17000, target: 'GOLD', reportId: 'seed:gold:gen01' },
@@ -627,11 +627,13 @@ export const GEN01 = (): Scenario => ({
     { k: 'TICK', m: 300, w: 17250 },
     { k: 'DELETE', m: 350, w: 17260 },
     { k: 'NEWGEN', m: 400, w: 60000 },
+    { k: 'BEGIN_AD', m: 410, w: 60000, target: 'GOLD', reportId: 'seed:gold:gen01' }, // old report must be gone
+    { k: 'RECEIPT', result: 'COMPLETED', m: 420, w: 60010 },                          // old callback must be rejected
   ],
   checkR4: s => {
     noFrozen(s);
     assert.equal(s.epoch, 2);
-    assert.equal(s.request, undefined);
+    assert.equal(s.request, undefined, 'old report claim / old callback must not create a request');
     assert.equal(s.session, undefined);
     assert.equal(s.claims.length, 0);
     assert.equal(s.reports.length, 0, 'new epoch never inherits old reports');

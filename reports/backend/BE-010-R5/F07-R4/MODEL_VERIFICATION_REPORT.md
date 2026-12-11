@@ -24,7 +24,7 @@
   - `IL-01`（formal）：HIDE1→SHOW1→HIDE2→SHOW2（8 外部事件、4 真实翻转、restore 子步骤逐事件、FINAL_IO 提交窗口、receipt 消费）；报告 `[2200,6450]`，`OFFLINE[2200,4230]+WORLD[4230,6450]`，`REWARDED@6510`，quota=1。
   - `IL-02`（custom）：同型交错（ZERO 配对），`REWARDED@15500`。
   - `COLD-01`（custom）：冷启动滞后 → `BEGIN_AD` 成功（CURSOR 出生）→ `FAILED/AD_TIME_UNVERIFIED`、无 `completedAt`、无配额（冻结契约）。
-  - `MRG-01` 合法迁移；`GEN-01` 已确认 `DELETE` 后新 epoch 全量隔离；`DEL-01` DELETE 隔离。
+  - `MRG-01` 合法迁移；`GEN-01` 已确认 `DELETE` 后新 epoch 全量隔离，且旧 `reportId` GOLD 领取（`AD_UNAVAILABLE`）与旧回调（`NO_SESSION`）均被拒；`DEL-01` DELETE 隔离。
   - `REW-01`：隐藏态 FINAL 保留会话；可见恢复只结算到冻结 `target=2700`，其后 `WORLD_ONLY` 至 6400；一份报告。
   - `MR2-TARGET`：结算中 HIDE，第二次 SHOW 不修改 `target=8100`；`WORLD_ONLY` 尾至 17500；一份报告。
   - `MR3-UNCERTAIN`：FINAL 候选 `UNCERTAIN_APPLIED` + 后台 `RECOVER` → **无新 offline/额度/收益/第二报告**；下一次 SHOW 先 `WORLD_ONLY` 持久化恢复尾 `[13500,27200]`，再 RUNNING。
