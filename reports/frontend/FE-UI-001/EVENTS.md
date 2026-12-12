@@ -41,3 +41,10 @@
 - Gemini 声明在 `E:\idle-fishing-fe-ui-001\apps\game-client` 对真实源码执行读写句柄探针，只读取 64 字节，且在外部证据目录完成临时文件写入、读回与删除。Codex 独立在同一工程重查读写句柄和 `MainGameShellView.ts` 前后 SHA-256 `5164000970e4cdcb85cf7b0c638333de590af6ebca98b931c1858b84dfd6ac3c`，临时探针已不存在。Cocos 工程元数据 3.8.8，依赖存在。归档前两份工作树干净，受控源码较 FE-003 R3 固定代码 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3` 零差异，BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 为祖先。BE-010 `3337c9303d2f4107d13264f8287f83fd6443ceda` 保持暂停。
 - 接手前材料 102/102 SHA-256 复验匹配，完整清单摘要 `e4ce185fc3b31ac9612892bc15884949846c96830d177dae9c5af363fbeda96b`；101 个固定文件按原始清单行序 UTF-8/LF 的摘要 `034e8b3d25c6958040731f6cf9de6dc4716064a9ca6694c25841f4ccaffa2f78`。接手声明所列 FE-003、UI-001、P0、BE-009、PM-004 固定提交与 R0 归档一致。同步本事件后，动态记录和原始声明进入本地材料清单，101 个固定文件保持原样。
 - 授权沿用 TASK.md 的白名单、UI-R01～04、GAP-01～05 延期、现有构建与存档门禁。在线工程协作中 Gemini 实现，Codex 原样归档，工作区串行移交。此提交仅保存原始声明并追加事件。完成远端读回和最新 HEAD 同步后，状态为 `FE_UI_001_IMPLEMENTATION_AUTHORIZED / CHECKPOINT_A_READY`，即可以开始 A 基础视觉工程。A 的实现及测试在此次接手中均未开始。
+
+## FE-UI-001-CODEX-CHECKPOINT-A-RECEIPT-01 · 2026-12-13 00:11:27 Asia/Taipei
+
+- 状态 `FE_UI_001_CHECKPOINT_A_REWORK_REQUIRED`，待 Gemini 按工程报告整改。依据 TASK.md 所载授权及 `FE-UI-001-GEMINI-IMPLEMENTATION-HANDOFF-01`。固定起点 `00007275fb372b291bbe41355627fa2c6fcedf5f`，实际代码候选 `dbfc09410da54ffc7464ee390cd08d816b9d42ea`，正常单父提交 106 个授权范围内文件，保护路径零差异。
+- 类型检查及 A 专项 4/4 通过。现有 `web-mobile-fe003-dev` 构建与最终来源门禁 PASS，BE-009 冻结 160 文件指纹匹配。归档复验包摘要 `14ce32986cac2eafee7b45c05717d1326a0da4ddcd5c1e9f9768d75b5537e483`，独立 Chrome 对此包执行三尺寸真实操作与截图。初始 Lv.1、300 金，实际捕获 70g 池塘鲤鱼后 Lv.2、350 金及鱼护 1/8。
+- 复现整改项：目标构建未纳入 39 张新增插画，实际画面走 Cocos 占位水景；未选中的底栏项目和场地名称不可见；5 个 `.meta` UUID 含非十六进制字符、资源清单 `.meta` 缺失。保留构建安全门禁，资源接入由主控确定权限后交 Gemini 处理。
+- [Gemini 原始交付](CHECKPOINT_A_REPORT.md) · [Codex 工程验证与整改清单](CHECKPOINT_A_VERIFICATION.md) · [证据清单](evidence/checkpoint-a/SHA256SUMS.txt)。检查点 A 未通过，B～D 及最终验收待办。实际归档提交、远端 HEAD 与文件读回结果在交付消息提供。

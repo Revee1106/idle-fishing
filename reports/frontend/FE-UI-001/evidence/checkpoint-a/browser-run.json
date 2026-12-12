@@ -1,0 +1,875 @@
+{
+  "candidate": "dbfc09410da54ffc7464ee390cd08d816b9d42ea",
+  "bundle": "14ce32986cac2eafee7b45c05717d1326a0da4ddcd5c1e9f9768d75b5537e483",
+  "checkedAt": "2026-12-12T16:10:04.462Z",
+  "url": "http://127.0.0.1:8767/",
+  "profile": "chrome-a",
+  "method": "Real Chrome mouse input, default clock and auto ticks",
+  "viewports": [
+    {
+      "width": 430,
+      "height": 900,
+      "checks": [
+        "start",
+        "catch",
+        "stop",
+        "shop and home navigation"
+      ],
+      "initial": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 23,
+          "write": 4,
+          "remove": 1,
+          "list": 0
+        }
+      },
+      "rendered": {
+        "buttons": [
+          {
+            "name": "HeaderPlayerPill",
+            "label": "Lv.1",
+            "enabled": true,
+            "x": 101,
+            "y": 111
+          },
+          {
+            "name": "NavBtn_reports",
+            "label": "简报",
+            "enabled": true,
+            "x": 289,
+            "y": 157
+          },
+          {
+            "name": "NavBtn_policies",
+            "label": "策略",
+            "enabled": true,
+            "x": 341,
+            "y": 157
+          },
+          {
+            "name": "NavBtn_ads",
+            "label": "权益",
+            "enabled": true,
+            "x": 393,
+            "y": 157
+          },
+          {
+            "name": "NavBtn_home",
+            "label": "垂钓",
+            "enabled": true,
+            "x": 49,
+            "y": 795
+          },
+          {
+            "name": "NavBtn_warehouse",
+            "label": "鱼护",
+            "enabled": true,
+            "x": 132,
+            "y": 795
+          },
+          {
+            "name": "NavBtn_gear",
+            "label": "钓具",
+            "enabled": true,
+            "x": 215,
+            "y": 795
+          },
+          {
+            "name": "NavBtn_shop",
+            "label": "商店",
+            "enabled": true,
+            "x": 299,
+            "y": 795
+          },
+          {
+            "name": "NavBtn_collection",
+            "label": "收藏",
+            "enabled": true,
+            "x": 382,
+            "y": 795
+          },
+          {
+            "name": "BtnLocationSignpost",
+            "label": "region.pond · 鱼塘岸边（近/浅） ▾",
+            "enabled": true,
+            "x": 107,
+            "y": 172
+          },
+          {
+            "name": "BtnStartFishing",
+            "label": "开始垂钓",
+            "enabled": true,
+            "x": 80,
+            "y": 666
+          },
+          {
+            "name": "BtnStopFishing",
+            "label": "停止垂钓",
+            "enabled": false,
+            "x": 212,
+            "y": 666
+          },
+          {
+            "name": "BtnResumeFishing",
+            "label": "继续垂钓",
+            "enabled": false,
+            "x": 344,
+            "y": 666
+          },
+          {
+            "name": "BtnRestorePreferredBait",
+            "label": "恢复首选鱼饵",
+            "enabled": false,
+            "x": 114,
+            "y": 705
+          },
+          {
+            "name": "BtnGoWarehouseAlert",
+            "label": "鱼护 (0/8)",
+            "enabled": true,
+            "x": 315,
+            "y": 705
+          }
+        ],
+        "labels": [
+          "300 金",
+          "Lv.1",
+          "简报",
+          "策略",
+          "权益",
+          "垂钓",
+          "鱼护",
+          "钓具",
+          "商店",
+          "收藏",
+          "region.pond · 鱼塘岸边（近/浅） ▾",
+          "微风正好，准备抛竿吧",
+          "rod.basic | line.basic | bait.free(无限/拟饵)",
+          "开始垂钓",
+          "停止垂钓",
+          "继续垂钓",
+          "恢复首选鱼饵",
+          "鱼护 (0/8)"
+        ],
+        "fallback": 1,
+        "viewport": [
+          430,
+          900
+        ]
+      },
+      "main": {
+        "file": "home-430x900.png",
+        "width": 430,
+        "height": 900
+      },
+      "started": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.064,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 33,
+          "write": 7,
+          "remove": 2,
+          "list": 0
+        }
+      },
+      "catch": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "PREPARING",
+          "enabled": true,
+          "progress": 0.32,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 43,
+          "write": 10,
+          "remove": 3,
+          "list": 0
+        }
+      },
+      "catchImage": {
+        "file": "catch-430x900.png",
+        "width": 430,
+        "height": 900
+      },
+      "stopButton": {
+        "name": "BtnStopFishing",
+        "label": "停止垂钓",
+        "enabled": true,
+        "x": 212,
+        "y": 666
+      },
+      "stopped": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 53,
+          "write": 13,
+          "remove": 4,
+          "list": 0
+        }
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "checks": [
+        "start",
+        "stop",
+        "shop and home navigation"
+      ],
+      "initial": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 56,
+          "write": 15,
+          "remove": 5,
+          "list": 0
+        }
+      },
+      "rendered": {
+        "buttons": [
+          {
+            "name": "HeaderPlayerPill",
+            "label": "Lv.2",
+            "enabled": true,
+            "x": 85,
+            "y": 36
+          },
+          {
+            "name": "NavBtn_reports",
+            "label": "简报",
+            "enabled": true,
+            "x": 242,
+            "y": 71
+          },
+          {
+            "name": "NavBtn_policies",
+            "label": "策略",
+            "enabled": true,
+            "x": 285,
+            "y": 71
+          },
+          {
+            "name": "NavBtn_ads",
+            "label": "权益",
+            "enabled": true,
+            "x": 329,
+            "y": 71
+          },
+          {
+            "name": "NavBtn_home",
+            "label": "垂钓",
+            "enabled": true,
+            "x": 41,
+            "y": 609
+          },
+          {
+            "name": "NavBtn_warehouse",
+            "label": "鱼护",
+            "enabled": true,
+            "x": 110,
+            "y": 609
+          },
+          {
+            "name": "NavBtn_gear",
+            "label": "钓具",
+            "enabled": true,
+            "x": 180,
+            "y": 609
+          },
+          {
+            "name": "NavBtn_shop",
+            "label": "商店",
+            "enabled": true,
+            "x": 250,
+            "y": 609
+          },
+          {
+            "name": "NavBtn_collection",
+            "label": "收藏",
+            "enabled": true,
+            "x": 320,
+            "y": 609
+          },
+          {
+            "name": "BtnLocationSignpost",
+            "label": "region.pond · 鱼塘岸边（近/浅） ▾",
+            "enabled": true,
+            "x": 90,
+            "y": 87
+          },
+          {
+            "name": "BtnStartFishing",
+            "label": "开始垂钓",
+            "enabled": true,
+            "x": 67,
+            "y": 501
+          },
+          {
+            "name": "BtnStopFishing",
+            "label": "停止垂钓",
+            "enabled": false,
+            "x": 178,
+            "y": 501
+          },
+          {
+            "name": "BtnResumeFishing",
+            "label": "继续垂钓",
+            "enabled": false,
+            "x": 288,
+            "y": 501
+          },
+          {
+            "name": "BtnRestorePreferredBait",
+            "label": "恢复首选鱼饵",
+            "enabled": false,
+            "x": 95,
+            "y": 534
+          },
+          {
+            "name": "BtnGoWarehouseAlert",
+            "label": "鱼护 (1/8)",
+            "enabled": true,
+            "x": 264,
+            "y": 534
+          }
+        ],
+        "labels": [
+          "350 金",
+          "Lv.2",
+          "简报",
+          "策略",
+          "权益",
+          "垂钓",
+          "鱼护",
+          "钓具",
+          "商店",
+          "收藏",
+          "region.pond · 鱼塘岸边（近/浅） ▾",
+          "微风正好，准备抛竿吧",
+          "rod.basic | line.basic | bait.free(无限/拟饵)",
+          "开始垂钓",
+          "停止垂钓",
+          "继续垂钓",
+          "恢复首选鱼饵",
+          "鱼护 (1/8)"
+        ],
+        "fallback": 1,
+        "viewport": [
+          360,
+          640
+        ]
+      },
+      "main": {
+        "file": "home-360x640.png",
+        "width": 360,
+        "height": 640
+      },
+      "started": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.119,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 66,
+          "write": 18,
+          "remove": 6,
+          "list": 0
+        }
+      },
+      "stopButton": {
+        "name": "BtnStopFishing",
+        "label": "停止垂钓",
+        "enabled": true,
+        "x": 178,
+        "y": 501
+      },
+      "stopped": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 76,
+          "write": 21,
+          "remove": 7,
+          "list": 0
+        }
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "checks": [
+        "start",
+        "stop",
+        "shop and home navigation"
+      ],
+      "initial": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 56,
+          "write": 15,
+          "remove": 5,
+          "list": 0
+        }
+      },
+      "rendered": {
+        "buttons": [
+          {
+            "name": "HeaderPlayerPill",
+            "label": "Lv.2",
+            "enabled": true,
+            "x": 76,
+            "y": 32
+          },
+          {
+            "name": "NavBtn_reports",
+            "label": "简报",
+            "enabled": true,
+            "x": 215,
+            "y": 63
+          },
+          {
+            "name": "NavBtn_policies",
+            "label": "策略",
+            "enabled": true,
+            "x": 254,
+            "y": 63
+          },
+          {
+            "name": "NavBtn_ads",
+            "label": "权益",
+            "enabled": true,
+            "x": 292,
+            "y": 63
+          },
+          {
+            "name": "NavBtn_home",
+            "label": "垂钓",
+            "enabled": true,
+            "x": 36,
+            "y": 541
+          },
+          {
+            "name": "NavBtn_warehouse",
+            "label": "鱼护",
+            "enabled": true,
+            "x": 98,
+            "y": 541
+          },
+          {
+            "name": "NavBtn_gear",
+            "label": "钓具",
+            "enabled": true,
+            "x": 160,
+            "y": 541
+          },
+          {
+            "name": "NavBtn_shop",
+            "label": "商店",
+            "enabled": true,
+            "x": 222,
+            "y": 541
+          },
+          {
+            "name": "NavBtn_collection",
+            "label": "收藏",
+            "enabled": true,
+            "x": 284,
+            "y": 541
+          },
+          {
+            "name": "BtnLocationSignpost",
+            "label": "region.pond · 鱼塘岸边（近/浅） ▾",
+            "enabled": true,
+            "x": 80,
+            "y": 78
+          },
+          {
+            "name": "BtnStartFishing",
+            "label": "开始垂钓",
+            "enabled": true,
+            "x": 59,
+            "y": 445
+          },
+          {
+            "name": "BtnStopFishing",
+            "label": "停止垂钓",
+            "enabled": false,
+            "x": 158,
+            "y": 445
+          },
+          {
+            "name": "BtnResumeFishing",
+            "label": "继续垂钓",
+            "enabled": false,
+            "x": 256,
+            "y": 445
+          },
+          {
+            "name": "BtnRestorePreferredBait",
+            "label": "恢复首选鱼饵",
+            "enabled": false,
+            "x": 85,
+            "y": 474
+          },
+          {
+            "name": "BtnGoWarehouseAlert",
+            "label": "鱼护 (1/8)",
+            "enabled": true,
+            "x": 234,
+            "y": 474
+          }
+        ],
+        "labels": [
+          "350 金",
+          "Lv.2",
+          "简报",
+          "策略",
+          "权益",
+          "垂钓",
+          "鱼护",
+          "钓具",
+          "商店",
+          "收藏",
+          "region.pond · 鱼塘岸边（近/浅） ▾",
+          "微风正好，准备抛竿吧",
+          "rod.basic | line.basic | bait.free(无限/拟饵)",
+          "开始垂钓",
+          "停止垂钓",
+          "继续垂钓",
+          "恢复首选鱼饵",
+          "鱼护 (1/8)"
+        ],
+        "fallback": 1,
+        "viewport": [
+          320,
+          568
+        ]
+      },
+      "main": {
+        "file": "home-320x568.png",
+        "width": 320,
+        "height": 568
+      },
+      "started": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.149,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 66,
+          "write": 18,
+          "remove": 6,
+          "list": 0
+        }
+      },
+      "stopButton": {
+        "name": "BtnStopFishing",
+        "label": "停止垂钓",
+        "enabled": true,
+        "x": 158,
+        "y": 445
+      },
+      "stopped": {
+        "route": "home",
+        "bound": true,
+        "binding": "EXPLICIT_DEV_REAL_ENGINE",
+        "run": "RUNNING",
+        "persist": "READY",
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "ticker": true,
+        "init": true,
+        "entry": "Fe003DevBootEntry",
+        "baseline": "BE-009",
+        "url": "http://127.0.0.1:8767/",
+        "locks": true,
+        "dbs": [
+          "idle_fishing_fe003_dev_v1"
+        ],
+        "io": {
+          "read": 76,
+          "write": 21,
+          "remove": 7,
+          "list": 0
+        }
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "networkErrors": [
+    "404 http://127.0.0.1:8767/favicon.ico"
+  ]
+}
