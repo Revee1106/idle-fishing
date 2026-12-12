@@ -1724,3 +1724,632 @@ Ran verify workspace status, commit chain, and required files
 - 执行方式：直接读取本地 E:/idle-fishing 及 E:/idle-fishing-backend 关联Git对象，默认无需打包。此前执行者已报告原8固定对象及必备材料存在、工作区clean，但当前新增停止与授权对象仍须实际核验；主控未直接检查本地环境，NOT_RUN。不得以陈旧工作区HEAD/本地origin跟踪ref冒充实时远端或固定候选；Gemini不得fetch、切换、修改工作区或进行任何Git写操作。若缺最新治理对象，报告确切SHA，由具备授权的工程同步者仅补齐必要对象，随后按固定SHA只读读取。无需强制快进业务工作区。主控负责远端实际读回。
 - 权限、验收和停止：沿用AUTH-01全文及TASK-F07-R4 §3–9。允许对RR4 M1–M4/S1–S4、19项映射、原冻结源码/契约/测试及模型证据作只读静态验收标准充分性、过度约束及可判定性复核；可建议可观察的前置/事件/断言/合法对照/目标负控制/覆盖与停止条件，不选择具体实现算法，不写设计、模型、测试或生产代码，不改变正式规则、不降原硬门禁、不关闭缺陷、不正式独审。输出接手声明及原始报告，由主控原样代归档、实际读回后方可依赖。报告结论限定 ACCEPTANCE_CRITERIA_SUFFICIENT / ACCEPTANCE_CRITERIA_REWORK_REQUIRED / ACCEPTANCE_CRITERIA_EVIDENCE_BLOCKED；治理门禁阻断时仅停止报告，不签发实质结论。实际身份不符、关键材料缺失、授权撤销/缩权或冻结冲突影响判定时停止受影响范围。禁止GitHub写入、启动DeepSeek整改、R5-B/FE-004、冻结、合并、tag。未归档声明/报告按实际标GITHUB_SYNC_PENDING；归档本授权不是实质复核完成。
 - 当前恢复状态：MODEL_MISMATCH_BLOCKED的原指定模型不符授权阻断由本次负责人明确改派及远端归档核验解除，转为 ACCEPTANCE_CRITERIA_REVIEW_AUTHORIZED_HANDOFF_PENDING；新Neon接手及实质复核尚未开始，需核验新归档对象及实际身份后执行。原停止事件和历史未执行事实保留。后续整改验收标准批准、设计者执行授权、正式独审、冻结及合并分别另行裁决。本次仅追加此动态任务书，不改变技术候选及其他分支。
+
+
+## 2026-12-12 Neon 专项复核原始报告收件（BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-NEON-RECEIPT-01）
+
+- 依据 AUTH-02（5625bf475119fab79b67b060a15233d30cb56bcc），负责人转交本次专项复核完整原始报告及接手声明。指定 Gemini Neon High，报告实际自述 Gemini 4 Neon (High)，负责人事前确认选型，报告另述 Antigravity 平台通知，额度 UNKNOWN；本主控未直接观察本地宿主/会话。报告会话与停止记录同一 ID，已在 AUTH-02 生效后完成本次实质工作（按报告），不追溯授权前次只读门禁核验。主控 GPT-6.2、正式独审 UNASSIGNED、DeepSeek 停止不变。负责人本次未新增执行授权。日期 2026-12-12 Asia/Taipei，约09:12收件，具体完成时刻 UNKNOWN。
+- 实际重新核验52 heads，归档前 dev/be-010=5625bf475119fab79b67b060a15233d30cb56bcc，main=e91c378c6051a9a2974a8b537e51598c281bdb0d，dev/be-009=f152de61fd5a4adeba14991e5dc3489d92eb0105，dev/fe-003=1df727d46759f5e0427a20c6e6f21c13722fa571；固定候选737c4eb8635ba94441b8dacd7d777298f0a5453f不变。报告10固定对象及本地材料可读、工作区clean为执行者证据；主控本地NOT_RUN。报告实质结论 ACCEPTANCE_CRITERIA_REWORK_REQUIRED，主控收件，不等于接受全部建议；原19项/18 OPEN、父任务 BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED 不变。报告自述10P1/6P2，但16条逐项标题实际12P1/4P2，保留原文，待主控裁决等级/边界，不能增加原缺陷计数。未动态复跑、未运行生产测试。下一门禁为主控复核ACR逐项建议、冻结冲突及最终验收标准，之后负责人另行批准及授权；不启动DeepSeek、独审、R5-B/FE-004、冻结/合并/tag。
+- 原始附件为负责人提交的文本，107989字节、617行、CRLF、SHA256 58f651e20c7735f311e1bc88ef7eb6caf843db1efa60a759b19732d0f55d0225（直接读取原附件计算并与重构CRLF全文独立复算一致）。以下原文边界内完整保留原始字符、换行和内容，不更正原报告。归档读回后本报告同步阻塞解除，主控技术裁决尚待完成。
+
+### 原始报告开始
+
+Ran verify new stop and AUTH-02 commits locally
+Ran read RR0 and RR1 full text
+Ran read RR2, RR3, and RR4 full text
+Ran read TASK-F07-R4.md from fixed candidate
+Analyzed output.txt:L1-45
+Analyzed output.txt:L1-50
+Analyzed output.txt:L1-163
+Ran read RV6 ruling and systematic rework authorization
+Ran read RV6 defect matrix, CP0 analysis, and open decisions
+Ran read STATE_TRANSITION_SPEC and CONTRACT_TRACEABILITY
+Ran read R5_B_DESIGN_BASELINE, INV matrix, and acceptance plan
+Ran count model file lines and read types.ts
+Ran read invariants.ts with line numbers
+Ran read rv6-enumerate.ts and enumerator.ts with line numbers
+Analyzed output.txt:L60-470
+Analyzed output.txt:L75-400
+Ran read negative-controls.ts with line numbers
+Ran read r4-model.ts lines 1-630
+Ran read r4-model.ts lines 631-end
+Ran read rv6 verify scripts and dedup-proof.ts
+Ran read frozen ad-time.ts, world.ts, save-retention.ts
+Ran read frozen application.ts critical lifecycle and persistence blocks
+Ran read frozen save-validation.ts and r4-time-evidence.test.ts
+Ran read application.ts ad conclusion and hideTask
+Ran read application.ts restoreForeground in full
+Ran read ad-time.ts second half and save-validation transition checks
+Ran read frozen deleteSave and BEGIN_AD/launch code
+Ran read frozen receipt registration and checkAdAdjacentTransition
+Ran read onHide, registerAdResult, and direct/provider test harness
+Ran read deleteSave, lifecycle provider wiring, and r4-time-evidence tests
+
+# BE-010-R5-A2-F07-R4 · RR4 整改验收标准只读专项复核报告
+
+> **最终专项结论**：**`ACCEPTANCE_CRITERIA_REWORK_REQUIRED`**  
+> （仅评价 RR4 拟定 M1～M4 / S1～S4 整改验收标准自身的充分性、可判定性与边界准确性；**不等于**固定技术候选 `737c4eb8` 已通过审核，不改变父任务 `BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED`，不构成新执行授权或正式独立审核。）
+
+---
+
+## 1. 接手声明及最新授权核验
+
+- **任务 ID**：`BE-010-R5-A2-F07-R4`（规范分支 `dev/be-010`）
+- **角色定位**：RR4 整改验收标准只读专项复核者（非设计者、非模型/生产实现者、非正式独立审核者；正式独立审核者仍为 `UNASSIGNED`；项目主控仍为 `GPT-6.2`；DeepSeek 4.1 Flash 1017 已停止且未获新整改授权）
+- **指定模型与实际运行身份**：
+  - 原 `AUTH-01`（`72bd3af4`）指定模型：`Gemini Hydrogen High`（已被 `AUTH-02` 正式替代，原停止记录 `54a82629` 作为历史保留）
+  - 最新 `AUTH-02`（`5625bf47`）指定模型：**`Gemini Neon High`**
+  - 实际模型自述：**Gemini 4 Neon (High)**（人类可读名称，与 `AUTH-02` 指定模型及平台确认一致，未触发模型不匹配停止）
+  - 平台选型确认来源：(1) 项目负责人在 `AUTH-02` 原文及本次会话中明确确认实际平台选择 `Gemini 4 Neon (High)`；(2) 本地 Antigravity 宿主平台设置变更通知同步指示本会话运行模型为 Gemini 4 Neon (High)
+- **宿主与会话标识**：Windows 本地工作区 [E:/idle-fishing](file:///E:/idle-fishing)，Antigravity 会话 ID `ed1392ed-6b38-46a8-88f6-a9304658345d`
+- **模型额度**：`UNKNOWN`（模型侧无法读取实际额度余额）
+- **权威授权核验**：已直接通过 `git show` 读回 `5625bf475119fab79b67b060a15233d30cb56bcc:reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`，核实：
+  - 停止归档：`54a82629393809eb80266be8167ec7c1c93ea654`（父 `72bd3af4...`，事件 `BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-MODEL-MISMATCH-STOP-01`）
+  - 新授权归档：`5625bf475119fab79b67b060a15233d30cb56bcc`（父 `54a82629...`，事件 `BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-02`）
+  - 固定技术候选：`737c4eb8635ba94441b8dacd7d777298f0a5453f`（未移动）
+  - 负责人未同步变更确认：`NONE`（接手基线 `54a82629393809eb80266be8167ec7c1c93ea654`，截至主控核验 `GITHUB_SYNC_PENDING: NONE`）
+- **历史参与披露**：本会话严格只读，未参与 `737c4eb8` 候选的设计、模型或代码修改；项目历史记录显示 `Gemini 4 Neon High` 曾于 2026-12-09 担任 `F07-R3` 独立设计审核者（`TASK-A2-REVIEW-REWORK.md` §12）及早期前端阶段角色（`DECISION_LEDGER.md`）。本轮不预先宣称具备后续正式独审资格。
+- **权限与禁止声明**：严格只读；未修改任何设计/模型/测试/生产/配置文件，未执行 `fetch`/`pull`/`checkout`/`commit`/`push`/任何 Git 写入，未降低硬门禁，未关闭任何缺陷，未启动 DeepSeek/R5-B/FE-004。本报告交付后，在主控 `GPT-6.2` 完成远端归档核验前属于 `GITHUB_SYNC_PENDING`。
+
+---
+
+## 2. 实际本地对象、工作区及材料核验
+
+### 2.1 工作区只读状态（[E:/idle-fishing](file:///E:/idle-fishing) & [E:/idle-fishing-backend](file:///E:/idle-fishing-backend)）
+
+- [E:/idle-fishing](file:///E:/idle-fishing)：`main` @ `e91c378c6051a9a2974a8b537e51598c281bdb0d`，工作区 clean，0 stash。
+- [E:/idle-fishing-backend](file:///E:/idle-fishing-backend)：linked worktree，`dev/be-010` @ `e0a4b3fd51d9cc1288cdcb85d34afbe5064a42ac`，工作区 clean，0 stash（落后本地 `origin/dev/be-010` 55 commits；未动工作区）。
+- 本地远端跟踪引用 `refs/remotes/origin/dev/be-010` 位于 `f3225d2f1134a9dd1d264624638d322c48d6e94e`；全部 10 个固定 Git 对象均已存在于本地 `.git` 对象库，全程以 `git show <SHA>:<path>` / `git diff` / `git ls-tree` 只读读取，未联网查询实时 GitHub 远端（实时远端核验标记 `NOT_RUN`）。
+
+### 2.2 全部 10 个固定 Git 对象核验
+
+| 对象 | 完整 SHA | 本地状态 | 验证结果 |
+|---|---|---|---|
+| main 治理基线 | `e91c378c6051a9a2974a8b537e51598c281bdb0d` | `OK [commit]` | 8/8 必读治理文档存在并已核验 |
+| 固定技术候选 | `737c4eb8635ba94441b8dacd7d777298f0a5453f` | `OK [commit]` | 设计文档、F07-R4 报告、21 个 `model/` 文件、34 个 `evidence/rv6-rework/` 文件完整 |
+| RR4 主控裁决 | `2fd91d3fb707afaf57d122658332ef172d6228a5` | `OK [commit]` | 单父链连续，RR0–RR4 全部读取 |
+| 原 Hydrogen 授权归档 | `72bd3af47926002f00153c4098e9ac6b7270ec80` | `OK [commit]` | 父 `2fd91d3f...`，仅追加 `TASK-A2-REVIEW-REWORK.md` |
+| 模型不匹配停止归档 | `54a82629393809eb80266be8167ec7c1c93ea654` | `OK [commit]` | 父 `72bd3af4...`，仅追加 `TASK-A2-REVIEW-REWORK.md` |
+| 最新 Neon 授权归档 | `5625bf475119fab79b67b060a15233d30cb56bcc` | `OK [commit]` | 父 `54a82629...`，仅追加 `TASK-A2-REVIEW-REWORK.md` |
+| 原反例候选 | `b1531e9117e9c9fbc6562c6eb09fb63b1f0fdd7f` | `OK [commit]` | 存在，RV1–RV6 对应基线已核对 |
+| R4 固定生产源码 | `5d380120cdb4b39801c2265f0858feb801f1a508` | `OK [commit]` | 382 个 `packages/`+`tests/` 文件；重点源码与测试已直接读回 |
+| R4 原审核基线 | `1f45ee0294db8131a9160644ef4409f6498b8119` | `OK [commit]` | 存在 |
+| BE-009 冻结基线 | `03c64fc6e1057c9cee8c813450d1b43b447384f4` | `OK [commit]` | 363 个 `packages/`+`tests/` 文件存在 |
+
+---
+
+## 3. 专项复核范围与证据分类
+
+本报告严格区分以下六类信息来源：
+
+1. **实际读取的冻结源码事实（`5d380120`）**：`packages/game-application/src/application.ts`（`:313-367`, `:545-675`, `:815-1735`）、`ad-time.ts`（全文 `:1-195`）、`save-validation.ts`（`:109-175`, `:505-660`）、`save-retention.ts`（全文 `:1-63`）、`packages/game-core/src/engine/world.ts`（`:29-71`）、`tests/backend/be-010/r4-time-evidence.test.ts`（`:1-115`, `:200-381`）。
+2. **实际读取的候选设计与模型源码事实（`737c4eb8`）**：`TASK-F07-R4.md`、`R5_B_DESIGN_BASELINE.md`、`INVARIANT_VERIFICATION_MATRIX.md`、`IMPLEMENTATION_ACCEPTANCE_PLAN.md`、`F07-R4/STATE_TRANSITION_SPEC.md`、`CONTRACT_TRACEABILITY.md`、`OPEN_DECISIONS_AND_LIMITS.md`、`RV6_DEFECT_TRACKING_MATRIX.md`、`model/src/{types.ts, invariants.ts, r4-model.ts, enumerator.ts, rv6-enumerate.ts, negative-controls.ts, dedup-proof.ts, rv6-verify.ts}`。
+3. **实际读取的治理与主控裁决事实（`e91c378c` / `5625bf47`）**：`PROJECT_CONTEXT.md`、`AGENTS.md`、`DECISION_LEDGER.md`、`ISSUES.md`、`PM-002/GOVERNANCE_PROTOCOL.md`、`TASK-A2-REVIEW-REWORK.md`（方案 A 决策、RV6、RR0–RR4、AUTH-01/STOP-01/AUTH-02）。
+4. **本轮静态推导**：基于上述源码与规范逐行交叉比对推导出的 Oracle 自证漏洞、边界遗漏、过度约束与阶段门禁缺口。
+5. **原执行者历史运行证据**：DeepSeek CP0–CP4 报告及 JSON 摘要（按历史自验材料对待，不视为本轮独立复跑）。
+6. **本轮未执行项（`NOT_RUN`）**：模型动态复跑、生产测试运行、真实三槽存储故障注入、真实微信 SDK/真机/24h 性能、实时 GitHub 网络查询。
+
+---
+
+## 4. M1～M4 验收充分性矩阵
+
+| 机制包 | RR4 当前拟定标准核心方向 | 充分性裁决 | 已覆盖的有效方向 | 关键缺口 / 歧义 / 假绿风险（对应 ACR） |
+|---|---|---|---|---|
+| **M1：物理事务与确认快照** | 分离 `confirmed`/候选/物理未确认；`UNCERTAIN_APPLIED` 不提前发布；`RECOVER VALID/NONE` 与 `CRASH` 按持久身份裁决；`LOCK` 保 `highWater/lastWall` 与一次性 `target`；`AD_COMPLETED`/`REWARDED` 双提交；`AUTO` 需细化证明 | **PARTIAL / 需修订** | 抓住了 `r4-model` 单态混写、`UNCERTAIN_APPLIED` 提前改状态、`T18` 宽容未确认及日志冒充双提交的核心根因 | 1. 未定义 **`confirmed` / `persisted` / `pendingTx` 三层可观察断言**，且未断言 `RECOVER(NONE)` 后 `persistence` 必须维持 `FROZEN`（冻结 `application.ts:1607-1666`）；<br>2. 缺少 **`ONLINE_ADVANCE`（`TICK` 物理提交）** 明确纳入事务集合，导致 `FRZ-F` 被迫用 `MIGRATE` 替身；<br>3. 未给出 `AUTO` 等价证明的可判定标准（双模拟投影 + 禁止计入故障/交错覆盖）；<br>4. 未明确 `LOCK`/`FINAL` 的 `lastWallMs <= highWaterMs` 与 `lastWallMs = max(lastWallMs, entryWall)` 断言。（`ACR-001`, `ACR-002`） |
+| **M2：统一任务所有权与异步身份** | 所有事务/恢复/广告启动/回调/看门狗具唯一所有权；缺省来源不可默认绑定；通知可到达但不覆盖在途；IO 按实例绑定；统一 `publishRunning` 与迁移/tail 释放；孤儿不可重启；保留 `RV4-P2-01` 回归 | **PARTIAL / 需修订** | 准确识别 `RR1-02`/`RR1-03`/`RR2-04`（`pendingTx` 被覆盖、`AD_REWARDED` 出口绕开 `MIGRATE` 门禁、缺省 `requestId`、孤儿被旧 `LAUNCH` 复活） | 1. 未明确区分**同步平台通知/回调登记允许在 `pendingTx` 在途到达入队** vs **FIFO 任务执行互斥**，易引发过度拒绝假绿或阻断冻结合法事件；<br>2. 缺少针对 `CREATED` 无 `session` 三态的精确区分凭证（`pendingLaunch` 合法待启动 vs `CRASH` 孤儿 vs 同进程恢复后在途 timer）；<br>3. 未明确 `DELETE` 于在途 `pendingTx` / 冻结态 `requestDelete`（`application.ts:1684`）的合法/拒绝边界；<br>4. 恢复内嵌 `MIGRATE` vs 外部直接 `MIGRATE`（`OBS-03`）及 `!foreground` 时 `application.ts:1512` 行为缺少可判定边界。（`ACR-003`, `ACR-004`, `ACR-005`, `ACR-016`） |
+| **M3：统一时间证据生命周期** | 全建档路径统一门禁（`a<C/=/>C`/不可证明、`tol` 边界、非法值）；业务推进与广告证据分离；全失证入口封口且旧 lineage 不可复活；匹配恢复任务结束 `away`；区别 `null`/省略 `basis`；联合 E/F 路径、双入口与 `expiresAt±1` | **PARTIAL / 需修订** | 准确指出 `ensureOwnership` 漏检 `a<=C`、`degradeAdEvidence` 保留 `PF`、`RESUME` 早于 `CONCLUDE/MIGRATE` 及 `basis??` 混用 `null`/`undefined` | 1. **两档建档门禁易混淆**：未分开规定 `hideTask` 在线门禁（`H - w <= tol`，`application.ts:1304`）与 `restoreForeground` 恢复零回拨门禁（`w >= H`，`application.ts:1428`）；<br>2. 未将冻结 `r4-time-evidence.test.ts:213-232, 235-260, 296-331, 332-356` 的真实屏障轨迹固化为必验联动基线；<br>3. 冻结 `ad-time.ts:150` 在 `basis===undefined` 且投影失败时实际保留 `this.suspended = source`，新设计要求清 `suspended` 需显式验证与冻结测试兼容（否则标 `OWNER_DECISION_REQUIRED`）；<br>4. 缺“已合法 `RUNNING` 持历史报告 + 普通写盘失败”归 F 类而非 C/D 类 tail 的判别对照。（`ACR-006`, `ACR-007`, `ACR-008`） |
+| **M4：独立 Oracle、经济摘要与联合覆盖（最高优先级）** | 先在 `737c4eb` 复现残留 RED；独立前后态/覆盖/截断 `EVIDENCE_BLOCKED`/身份互斥；严格 `quota.day` 等式与合法裁剪；每条 INV 非空前提+目标负控制+合法对照；§5.4 分域+联合交错、分开统计拒绝/无变化/有效转换、DFS 逐步 Oracle、去重/剪枝与文档口径一致 | **REWORK_REQUIRED（存在多处严重 Oracle 漏检与过度约束）** | 方向完全正确，已经点出 `rv6-enumerate` 伪覆盖、`POSITIVES` 空洞和 `invariants.ts` `ONLINE` 混入问题 | **实查源码新发现 5 处高危 Oracle 假绿漏洞 + 1 处过度约束 + 覆盖口径缺陷**：<br>1. `INV-T14` 信任模型自写 `cleanAtSubmit===1`（`invariants.ts:337`）；<br>2. `INV-T04` 仅查模型自写 `diag.includes('AHEAD_UNEXPLAINED')`（`:312`）；<br>3. `INV-T16`（`:411`）与 `INV-T07`（`:479`）用永不清空的 `diag.includes('COLD_START')` 豁免，导致一次冷启后同档永久绕过检查；<br>4. `INV-T01` 漏检 `PROVEN` 的 `createdAt<=cursor`（`:172-180`）且 wall-only 回调跳过 `AWAY_WALL` 核验（`:193`）；<br>5. `INV-T15`（`:380-381`）把合法日边界配额裁剪/报告保留裁剪判违例（过度约束，冲突 `world.ts:60-67` / `save-validation.ts:554-599`）；<br>6. `rv6-enumerate` 硬编码 `'formal'` 漏跑 `'custom'`，未定义二维 `(txKind, outcome)` 必达矩阵与非拒绝有效转换口径，且 `checkInvariants` 缺少事件/拒绝参数。（`ACR-009`～`ACR-014`） |
+
+---
+
+## 5. 原 19 项缺陷验收覆盖矩阵
+
+| # | 原缺陷 ID（等级） | RR4 裁决 | 归属包 | 阶段 | 当前 RR4 验收标准 | 充分性 | 缺失前置/观察点与必补对照/负控制 | 过度约束风险 | 冻结依据（`5d380120`） | R5-B 运行时验证 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `RV1-P1-01` (P1) | `PARTIAL` | M2 | S1→S2→S4 | 统一可重入 `publishRunning` 覆盖所有完成出口 | **不足** | 缺 `FINAL→CONCLUDE→AD_COMPLETED→AD_REWARDED` 窗口插入新 `HIDE`/`SHOW` 后重验版本/claim/队列的明确前置与负控制；缺修复 `INV-T16` 冷启绕过 | 不可为防止陈旧恢复而拒绝在途合法 `HIDE`/`SHOW` 通知 | `application.ts:1508-1518` | 真实异步队列 + 写盘屏障插入 `onHide`/`onShow` |
+| 2 | `RV1-P2-01` (P2) | `REWORK_REQUIRED` | M1 | S1→S2 | `confirmed`/候选分离；`UNCERTAIN_APPLIED` 不提前发布；`RECOVER` 按真实持久身份裁决 | **不足** | 缺三层状态（`confirmed`/`persisted`/`pendingTx`）可观察谓词；缺断言 `RECOVER(NONE)` 维持 `FROZEN` 不得切 `READY` | 模型只需抽象三态，不要求真实三槽文件/原子重命名 | `application.ts:315-366, 1607-1666` | 真实三槽 `SAVE_UNCERTAIN` 落盘/未落盘 + `recoverSave` |
+| 3 | `RV1-P2-02` (P2) | `REWORK_REQUIRED` | M2 | S1→S2 | 统一迁移门禁与 `tail` 释放顺序；`exec` 自身不死锁迁移 | **不足** | 缺 `INV-T14` 禁用自报 `cleanAtSubmit` 标志的硬规定；缺 `OBS-03`（排队 `SHOW` 时直接 vs 恢复内嵌迁移）显式归口 | 勿无依据收紧冻结 `migrateGate` 破坏 `r2-version.test.ts` | `application.ts:1512-1535`、`save-migration.ts:111` | `r2-version.test.ts` 5/5 + 迁移写盘中 `HIDE`/`SHOW` |
+| 4 | `RV2-P1-01` (P1) | `PARTIAL` | M1+M3 | S1→S2→S3 | 保留入口样本绑定与一次性 `target`；补 `LOCK` 物理确认与高水位联动 | **不足** | 缺 `LOCK` 确认同步更新 `highWater=max(H,entryW)` **与** `lastWall=max(lastWall,entryW)` 且 `lastWall<=highWater` 断言；缺 `entryW > deadline` 裁剪 target 但 `highWater` 仍推至 `entryW` 后拦截低墙钟恢复的负控制 | 无（全为冻结源码强制字段） | `application.ts:1459-1465`、`save-validation.ts:111, 520-526` | `LIFE-T01/T03` + 锁后回拨拦截实测 |
+| 5 | `RV2-P1-02` (P1) | `REWORK_REQUIRED` | M2 | S1→S2 | 所有异步事件带不可伪造 `epoch/requestId`/实例身份；缺源状态机必拒 | **不足** | 缺明确区分“状态机强制来源字段”与“测试适配层绑定”；缺验证缺源/旧源事件在 `enumerator` 不再生成默认绑定且零写入 | 适配器可提供便捷构造，不得限制测试可读性 | `application.ts:928-993, 1069-1084` | 真实 `AdProvider` 延迟旧回调与旧 timer |
+| 6 | `RV2-P2-01` (P2) | `EVIDENCE_PENDING` | M2+M4 | S1→S2→S4 | 不预设重写清理逻辑；补合法可达历史 + 确认删除/新档 + 同档世代对照 | **不足（缺精准补证标准）** | 须禁止手工拼接非法历史夹具（如 `endedAt>cursor`）；须覆盖 `READY` 与 `FROZEN` 态删除边界、旧档延迟回调/IO 拒绝、同档 `CRASH` 保留 `reports`/`usedByDay`/序列 | **严禁预设重写 NEWGEN 清理实现**；不要求模型实现加密 token 哈希 | `application.ts:645-675, 1675-1735`、`r4-time-evidence.test.ts:270-294` | 两阶段 `requestDelete`/`confirmDelete`/`startNewGame` |
+| 7 | `RV2-P2-02` (P2) | `REWORK_REQUIRED` | M4 | S1→S4 | 完整分段覆盖禁止 `ONLINE`/`AD_MAPPING` 混入；截断 `EVIDENCE_BLOCKED` 或创建证明；活动 `offline` 与 `report` 互斥 | **不足** | 缺 `tileOk=false` 立即报错（禁 `continue`）；缺多报告同步差集校验、`fromSession=false` 运行期逃逸防线、`epoch:` 前缀全量校验 | 创建时已独立验证的报告，后续远期滚动截断不判运行时错误 | `save-validation.ts:114-150` | 真实报告与 `advanceUntil` 分段核验 |
+| 8 | `RV3-P2-01` (P2) | `REWORK_REQUIRED` | M4 | S1→S4 | §5.4 深度与微步骤联合、四结果/时钟边界、分域+联合交错、DFS 逐步 Oracle、区分拒绝/有效转换 | **不足** | 缺强制 `formal` + `custom` 双端口枚举；缺二维 `(txKind, outcome)` 有效命中表；缺种子构建零拒绝核验；缺 `stateKey` 随新字段同步更新证明 | 不要求全笛卡尔积穷举；允许有界可证明分域+联合域 | `TASK-F07-R4.md §5.4` | N/A（设计模型探索门禁；R5-B 跑定向 `ACC-*`） |
+| 9 | `RV3-P2-02` (P2) | `REWORK_REQUIRED` | M2 | S1→S2 | 单一 FIFO 执行者覆盖全部事务；IO 结果按 `txId` 绑定；在途不可被覆盖 | **不足** | 缺明确“同步通知/回调登记允许在途入队，仅任务出队互斥”；缺 `RESTORE_STEP` 重复提交与 `DELETE` 撞在途 `pendingTx` 的定向负控制 | 不可用全局 `BUSY` 拒绝冻结允许的 `onHide`/`onShow`/`registerAdResult` | `application.ts:975-993, 1276-1294, 1360-1364` | 真实 `SerialQueue` 全命令排队并发测试 |
+| 10 | `RV3-P2-03` (P2) | `REWORK_REQUIRED` | M1 | S1→S2 | `AD_COMPLETED` 与 `AD_REWARDED` 两次真实物理提交与独立故障恢复；`AUTO` 需细化证明 | **不足** | 缺 `AD_COMPLETED` 确认后、未确认 `AD_REWARDED` 前插入 `HIDE`/`SHOW`/`CRASH`/`IO_FAIL`/`UNCERTAIN_*` 全矩阵；缺禁止 `AUTO` 计入四结果覆盖指标 | 允许保留带双模拟投影证明的 `AUTO` 快捷探索器 | `application.ts:1128-1157, 1181-1197`、`save-validation.ts:602-660` | 真实三槽双写盘 + 故障注入恢复 |
+| 11 | `RV3-P2-04` (P2) | `REWORK_REQUIRED` | M4 | S1→S4 | 每条 INV 非空正向前提+合法对照+目标负控制+拒绝码/零写入/活性 | **不足** | 缺量化 `applicableHits >= 1` 门禁；缺拆分 `ORACLE_TARGET_DETECTED` vs `SCENARIO_ONLY`；缺封堵 `INV-T04`/`T07`/`T14`/`T16`/`T01` 5 处 Oracle 漏检 | 负控制按目标机制精确对应，无需重复构造冗余探针 | `TASK-F07-R4.md §5.3` | R5-B 对应 `ACC-*` 断言与负例 |
+| 12 | `RV4-P1-01` (P1) | `REWORK_REQUIRED` | M3 | S1→S3 | 所有真实建档路径受时钟门禁约束（`a<C/=/>C`/不可证明、`tol` 边界、非法值），不影响无建档路径 | **不足** | 缺区分 **`hideTask` 在线门禁 (`H-w<=tol`)** 与 **`restoreForeground` 恢复门禁 (`w>=H`)** 两档阈值；缺区分通知样本 vs 出队执行样本 | 不得给 `ZERO`/`TAIL`/已有 `offline` 复用路径新增无关门禁 | `application.ts:1304-1315, 1326-1358, 1426-1444` | `CLOCK-R01` + `hideTask` 边界实测 |
+| 13 | `RV4-P1-02` (P1) | `PARTIAL` | M3 | S1→S3 | 业务推进与广告证据分离；全失证入口封口且旧 lineage 不可复活；新基座合法重建；已登记回调不可变 | **不足** | 缺枚举全部 7 个证据观察入口；缺显式核验 `ad-time.ts:150` `suspended` 清理对既有测试的兼容性（冲突时 `OWNER_DECISION_REQUIRED`）；缺验证失证不产生 `CLOCK_ERROR` | 失证不得阻断冻结允许的普通 `TICK`/`CMD` | `ad-time.ts:91-175`、`application.ts:986-1002` | `r4-time-evidence.test.ts` + 前台单调重置/墙跳测试 |
+| 14 | `RV4-P1-03` (P1) | `PARTIAL` | M2 | S1→S2 | 孤儿不可被旧 `LAUNCH` 重启；合法待启动 `CREATED` 不误拒；有界终态 | **不足** | 缺三态区分凭证（活跃 `pendingLaunch` vs `CRASH` 孤儿 vs 同进程恢复）；缺旧进程 `LAUNCH` 到达于 `CRASH` 后恢复仲裁前的目标负控制 | 不要求在 `FROZEN`/离线未恢复态强行提前终止，须明示公平前提 | `application.ts:928-958, 1198-1211`、`r4-time-evidence.test.ts:262-268` | 冷启动 `reopen()` + 延迟 `timers` 测试 |
+| 15 | `RV4-P2-01` (P2) | **`CLOSED_SCOPED_MODEL`** | M2（回归保护） | S2→S4 | 保留原 `POS-RETRY-CLOCK-01` 回归；不重开 | **需补回归护栏** | 补 `STAGED` 下时钟失败零物理写入、纠正后重试恰一份报告、成功后多余重复 `SHOW` 幂等零新增报告的回归断言 | **严禁擅自重开本已关闭项** | `application.ts:1360-1370, 1428-1435`、`r4-time-evidence.test.ts:207-210` | 真实重复 `onShow()` + 时钟恢复测试 |
+| 16 | `RV4-P2-02` (P2) | `PARTIAL` | M3+M4 | S1→S3→S4 | 严格 `quota.day === businessDay(cursor)`；未确认不消费；旧日合法裁剪/活跃发起日保留；跨午夜恢复 | **不足（含过度约束）** | 补 `STAGED` `COMPLETED`-only 跨午夜至 D+1/D+2 保留发起日 D；补 `save-validation.ts:554-660` 邻接不变量；**同步移除 `invariants.ts:381` 误拒合法裁剪的过度约束** | 完整经济公式、BAIT/RESET/EXTENSION 真实数值仍属 `MODEL_PARTIAL` / R5-B | `save-validation.ts:112, 151-167, 554-660`、`engine/world.ts:59-69` | `verify:be009` + 跨午夜真实配额/奖励结算 |
+| 17 | `RV5-P1-01` (P1) | `PARTIAL / BLOCKED` | M1+M3 | S1→S2→S3 | 保留 A–H 分类与已接受特殊跨重启范围；补 E/F 与冻结恢复屏障及活动广告/回调联动 | **不足** | 须以真实 `ONLINE_ADVANCE` 失败取代 `MIGRATE` 替身复刻 `r4-time-evidence.test.ts:296-331`（`realHide=false/true × offset∈{-1,0,+1}`）；补“已 `RUNNING` 持历史报告 + 普通写盘失败 → F 类非 tail”对照 | **不得扩大负责人已接受的特殊跨重启风险**；不改 `SaveEnvelope` | `application.ts:1439-1455`、`r4-time-evidence.test.ts:213-232, 296-331` | 真实三槽 `r4-time-evidence.test.ts` 全绿 |
+| 18 | `RV5-P1-02` (P1) | `PARTIAL / BLOCKED` | M3 | S1→S3 | 匹配恢复任务按冻结顺序结束 `away`；区别 `null`/省略 `basis`；覆盖 `FINAL`/广告/迁移窗口及双入口 | **不足** | 须把冻结顺序 `FINAL → CONCLUDE → MIGRATE → RUNNING → RESUME` 固化为可观察窗口验收；补 wall-only 回调在 `INV-T01` 的独立公式核验；覆盖 `direct`/`provider` 入口等价规范 | 模型层双入口可共享内核转换，但须独立校验入口规范（如 `provider` 经 `lifecycle.emit`+`tick`） | `application.ts:1508-1518`、`ad-time.ts:140-175`、`r4-time-evidence.test.ts:332-356` | 真实 `direct` + `provider` 写盘屏障测试 |
+| 19 | `RV5-P2-01` (P2) | `PARTIAL` | M4 | S4 | 统一唯一入口/规范/模型/矩阵/验收/风险口径；修正证据统计与路径/hash 口径；不覆写历史 | **不足** | 缺机械双向一致性检查表（尤其消除 `OPEN_DECISIONS` 截断跳过 vs `EVIDENCE_BLOCKED`、恢复顺序、`basis=null`、`AUTO` 定位四处自相矛盾）；明确文件计数精确端点 | 保留历史提交与原报告原样，不得追溯改写历史 | `TASK-F07-R4.md §4D, §8` | 文档与 R5-B 验收计划最终对齐 |
+
+---
+
+## 6. S1～S4 阶段门禁矩阵评估
+
+主控建议的 **S1 → S2 → S3 → S4** 执行顺序**总体合理且依赖方向正确**（先锚定独立验收与原候选 RED，再联合收口 M1/M2 的状态与所有权骨架，再做 M3 时间证据与最小业务摘要，最后做 M4 联合覆盖与文档闭环）。但需补充以下可执行的进入/退出/停止门禁以防止阶段滑坡：
+
+| 阶段 | 进入条件 | 必需输入 | 可执行任务边界 | 可观察交付结果 | 退出条件（硬门禁） | 停止条件（阻断下一阶段） | 易遗漏的阶段间联合验证 |
+|---|---|---|---|---|---|---|---|
+| **S1：固定独立验收、原候选 RED 与合法对照** | 负责人正式授权下一轮整改并完成远端归档核验；执行者接手声明已同步；修订后验收标准经主控批准 | 固定候选 `737c4eb8`、冻结源码 `5d380120`、`03c64fc6`、批准的 ACR 修订条款 | **仅**建立独立验收规范/探针/独立 Oracle 谓词清单，在固定 `737c4eb8` 上复现 RR1–RR3 残留 RED 及合法对照；**不改** `737c4eb8` 模型转换代码 | 1. 残留 RED 复现清单（逐条映射 RR1-01..03、RR2-01..04、RR3-01..05 及 5 处新 Oracle 漏洞）；<br>2. 不可达/证据缺口诚实声明；<br>3. 冻结的 S1 验收契约（后续阶段禁止单方面降标） | 全部已知可复现残留均在 `737c4eb8` 真实 RED（输出精确失败断言/目标 INV），相邻合法对照均明确预期；独立 Oracle 不再信任模型自报标志 | 1. 无法在 `737c4eb8` 复现某主控反例且未给出精确静态不可达证明；<br>2. 验收谓词仍依赖被测模型内部标志或调用模型转换求期望 | **防自改测试漂移**：S1 产出必须锁定为 S2–S4 的回归基线；若 S2/S3 发现 S1 某条款本身有误，必须显式提交变更说明由主控确认，禁止静默修改断言 |
+| **S2：联合整改 M1 + M2（物理确认与任务所有权）** | S1 退出门禁全满足；`confirmed`/`persisted`/`pendingTx` 与任务/异步凭证模型契约确定 | S1 冻结验收契约、`application.ts` 提交/恢复/队列/删除源码 | 统一物理提交三态、`ONLINE_ADVANCE` 与全部核心事务、`STAGED` 权威语义（及 `AUTO` 投影证明）、单一 FIFO 执行者、异步实例凭证、统一 `publishRunning` 与迁移/tail 出口、`DELETE`/`NEWGEN` 确认隔离 | 1. S2 转换模型与更新后独立 Oracle（含 `ev`/`rejected` 签名）；<br>2. M1+M2 定向正/负/合法对照全绿原始逐事件轨迹（含 `RV4-P2-01` 回归与 `RV2-P2-01` 补证轨迹）；<br>3. S1 对应 M1/M2 RED 全部转 GREEN | M1/M2 全部目标负控制由目标 INV 检出；`RECOVER(NONE)` 维持 `FROZEN`；`AD_COMPLETED`/`REWARDED` 双提交及 4 种 IO 结果全通过；`LOCK` 含 `highWater`/`lastWall`；`ONLINE_ADVANCE` 可用；`RV4-P2-01` 回归绿 | 1. 仍保留未确认提前应用或 `RECOVER(NONE)` 解除冻结；<br>2. 同期破坏同步 `HIDE`/`SHOW`/`RECEIPT` 合法到达；<br>3. `restore` 步骤顺序仍未对齐冻结 `FINAL→CONCLUDE→MIGRATE→RUNNING→RESUME` 骨架 | **S2→S3 关键接口**：S2 必须暴露 `ONLINE_ADVANCE` 物理事务与正确的 `restore` 阶段顺序，否则 S3 的 `RV5-P1-01`（E/F 路径）与 `RV5-P1-02`（`away` 存活窗口）将再次被迫使用替身事件或返工 S2 |
+| **S3：整改 M3 + 最小冻结业务摘要** | S2 退出门禁全满足且 S2 回归全绿 | S2 模型与 Oracle、冻结 `ad-time.ts`/`save-validation.ts`/`world.ts`/`r4-time-evidence.test.ts` | 统一 `hideTask` 在线门禁与 `restoreForeground` 零回拨门禁；7 观察入口广告证据降级与隔离重建；`basis===null` vs `undefined`；冻结 E/F 与 `away` 窗口联动；严格 `quota.day`、合法日裁剪与 `COMPLETED`-only 跨午夜 | 1. S3 修订模型与独立 Oracle（已移除 `invariants.ts:380-381` 假红）；<br>2. M3 与最小业务摘要全场景逐事件轨迹（含 `realHide∈{false,true} × offset∈{-1,0,+1}` 与 `direct`/`provider` 入口校验）；<br>3. S2 回归零退化 | S1 对应 M3 与业务摘要 RED 全转 GREEN；`ad-time.ts:150` 与 `OBS-03` 均已对齐冻结或显式触发裁决；无新增 `CLOCK_ERROR` 误阻断普通业务 | 1. 发现与冻结测试（`r4-time-evidence.test.ts`/`r2-version.test.ts`/`GATE-REG140`）不可消解冲突 → 立即停并标 `OWNER_DECISION_REQUIRED`；<br>2. 扩大已接受特殊跨重启范围或引入真实经济/三槽实现 | **S2+S3 联合交错**：必须交叉验证“失证/回拨 + `STAGED` 物理提交失败 + 同步 `HIDE`/`SHOW` + 已登记回调”的组合，避免 M1/M2 与 M3 各自单测绿但联合交错失败 |
+| **S4：M4 联合覆盖、全量回归、文档与证据闭环** | S2/S3 退出门禁全满足；全部 18 OPEN 项与已关闭 `RV4-P2-01` 定向验证通过 | S1–S3 模型/Oracle/证据、原 12 REV/16+2 INV/MR2/MR3/15 MUT/34 probe/16 pos 资产 | §5.4 双端口（`formal`+`custom`）分域+联合交错枚举；更新 `stateKey` 与 `dedup-proof`；全量原资产回归；唯一入口/规范/模型/矩阵/风险双向对齐；修正证据清单/文件计数/blob 路径口径 | 1. 完整覆盖报告（拆 `attempted`/`rejected`/`noop`/`effective`、二维 `(txKind, outcome)` 矩阵、含微步骤的深度 6+ 样本、DFS 逐步 Oracle 0 违例）；<br>2. 19 项 + 12 REV + 18 INV + G01–G10 追踪表；<br>3. 完整 `SHA256SUMS` 与带路径的 `source-identity.txt` | 任一必验覆盖桶 > 0 且无违例；全部 `INV-T01..T18` `applicableHits >= 1`；全部负控制目标检出；文档-模型-Oracle 零矛盾；白名单外零 diff；受保护路径零 diff | 1. 任一必验覆盖桶为 0 或节点预算耗尽导致必验组合未达 → 强制报 `MODEL_BLOCKED`，严禁报 `READY`；<br>2. 存在未修正的文档与模型/冻结源码矛盾；<br>3. 试图用扩大预算或删除旧断言换绿 | **全链路端到端一致性**：S4 必须把 S1 冻结的原始验收脚本、原历史回归资产（15 MUT/34 probe/16 pos/boundary/dedup）与新增 M1–M4 联合测试在**同一最终源码快照**上一次全量跑通并留存单一源身份 |
+
+---
+
+## 7. 新增 ACR 发现及可判定修订建议
+
+本轮专项复核共识别 **16 项** 验收标准问题（**10 项 P1、6 项 P2**），均按固定 SHA 与代码行号给出可判定修订条款：
+
+### ACR-001（P1 · 验收不足 · M1）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-001` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 假绿风险 |
+| 对应原缺陷 | `RV1-P2-01`, `RV3-P2-03`, `RV2-P1-01` |
+| 对应机制 | M1 |
+| 依据 | `5d380120:packages/game-application/src/application.ts:315-366, 1459-1465, 1507, 1607-1666`；`5d380120:save-validation.ts:111`；`737c4eb8:model/src/r4-model.ts:954-1007, 1115-1141` |
+| 当前标准问题 | RR4 要求分离 `confirmed` 与候选、`RECOVER NONE` 保留确认事实，但未定义 **`confirmed` / `persisted` / `pendingTx` 三层可观察谓词**，未断言 `RECOVER(NONE)` 后 `persistence` 仍必须为 `FROZEN`（不得切回 `READY`），且未明确 `LOCK`/`FINAL` 确认后 `clock.lastWallMs = max(lastWallMs, entryWall)` 与 `lastWallMs <= highWaterMs` 的可判定断言。 |
+| 风险 | 模型可在 `UNCERTAIN_APPLIED` 时提前改公开状态，或让 `RECOVER(NONE)` 解除冻结却保留旧/脏状态（如 `r4-model.ts:1115-1141`），或漏更新 `lastWallMs` 违反 `save-validation.ts:111`，仍以“终态一致”通过验收。 |
+| 修订建议 | 验收必须显式检查三层抽象状态：(1) 提交发出但未收 `TX_IO`、`TX_IO(IO_FAIL)`、`TX_IO(UNCERTAIN_*)` 后，`confirmed` 视图（cursor/highWater/lastWall/offline/reports/request/quota/rewards/configVersion）**逐字段严格等于提交前快照**；(2) `UNCERTAIN_APPLIED` 仅更新抽象 `persisted` 槽位并置 `persistence='FROZEN'`；`IO_FAIL`/`UNCERTAIN_NOT_APPLIED` 保持 `persisted === confirmed` 并置 `FROZEN`；(3) `RECOVER(VALID)` 将 `confirmed` 采纳为 `persisted`（即 `UNCERTAIN_APPLIED` 采纳新快照、`IO_FAIL`/`UNCERTAIN_NOT_APPLIED` 恢复旧快照）并解除 `FROZEN`；(4) `RECOVER(NONE)` 后 `persistence` **必须维持 `FROZEN`**，`confirmed` 不变；(5) `LOCK` 确认同步断言 `highWater === max(pre.highWater, entryWall)`、`lastWall === max(pre.lastWall, entryWall)`、`lastWall <= highWater`、`target === min(entryWall, deadline)`。 |
+| 合法前置 | `STAGED` 模式，任意活跃已确认状态 `S0`（含 `offline` 待锁、`FINAL` 待提交、或 `AD_COMPLETED` 已确认待 `AD_REWARDED`）。 |
+| 输入及事件序列 | (A) 触发事务入栈 → `TX_IO(txId, UNCERTAIN_APPLIED)` → 检查中间态 → `RECOVER(NONE)` → 检查仍冻结 → `RECOVER(VALID)`；(B) 同样前缀 → `TX_IO(txId, UNCERTAIN_NOT_APPLIED)` → `RECOVER(VALID)`；(C) `offline.target===undefined`, `entryW > deadline` → `LOCK` `OK` → 后续以 `w < entryW` 触发恢复。 |
+| 预期观察 | (A) `UNCERTAIN_APPLIED` 后 `confirmed===S0`、`persisted===candidate`、`FROZEN`；`RECOVER(NONE)` 后仍 `FROZEN`、`confirmed===S0`；`RECOVER(VALID)` 后 `confirmed===candidate`、`READY`；(B) `RECOVER(VALID)` 后 `confirmed===S0`（未采用候选）；(C) `LOCK` 后 `target===deadline`、`highWater===entryW`、`lastWall===entryW`，后续 `w < entryW` 恢复报 `CLOCK_ERROR`。 |
+| 目标负控制 | 注入 `UNCERTAIN_APPLIED` 直接写 `confirmed` / `RECOVER(NONE)` 切 `READY` / `LOCK` 不更新 `highWater` 或 `lastWall` → 独立 Oracle 分别报 `INV-T18` / `INV-T10`。 |
+| 相邻合法对照 | `TX_IO(txId, OK)` 立即使 `confirmed===persisted===candidate` 且保持 `READY`；`w === entryW` 的后续恢复成功通过。 |
+| 适用阶段 | S1（定义并复现 RED）→ S2（修复验证）→ S4（联合覆盖） |
+| 边界 | 模型必验（抽象三态与状态机语义）；真实三槽物理写盘与崩溃盘恢复归 R5-B 生产运行时必验。 |
+
+---
+
+### ACR-002（P1 · 验收不足/歧义 · M1）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-002` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 歧义 |
+| 对应原缺陷 | `RV3-P2-03`, `RV1-P2-01`, `RV5-P1-01` |
+| 对应机制 | M1 |
+| 依据 | `5d380120:application.ts:1004-1033, 1128-1157, 1234-1268`；`5d380120:r4-time-evidence.test.ts:296-331`；`737c4eb8:model/src/r4-model.ts:532-536` |
+| 当前标准问题 | RR4 未将 `ONLINE_ADVANCE`（普通 `TICK`/命令写盘）显式列入必须具备物理确认边界的事务类型（导致现有模型 `FRZ-F` 用 `MIGRATE IO_FAIL` 冒充 `TICK` 失败），也未对 `AUTO` 模式的“明确细化证明”给出可判定数学/可执行条件。 |
+| 风险 | 设计者可能再次跳过普通在线写盘失败建模（使 `realHide=false` 冻结测试无法在模型中建立真实等价），或用 `AUTO` 的日志数量与批量枚举充当物理双提交/故障覆盖。 |
+| 修订建议 | 1. 明确核心事务清单至少包含：`ONLINE_ADVANCE`、`OFFLINE_CREATE`、`LOCK`、`OFFLINE_ADVANCE`、`WORLD_TAIL`、`FINAL`、`AD_SHOWING`（或明确标注 `BEGIN_AD/SHOWING` 确认点）、`AD_COMPLETED`、`AD_REWARDED`、`AD_TERMINAL_FAIL`、`MIGRATE`、`DELETE_CONFIRM`、`NEWGEN_INIT`（对可合并为无状态风险的非核心提交须显式说明抽象边界，但 `ONLINE_ADVANCE` 不可省略）；<br>2. 若保留 `AUTO` 执行器，必须满足两条硬门禁：(a) **投影等价核验**：抽样+全部定向场景下，`AUTO` 轨迹与对应 `STAGED` 全 `OK` 展开轨迹的 `confirmed` 终态及关键中间状态全等；(b) **覆盖隔离**：`AUTO` 执行不得计入“四结果”“提交中交错”“两次广告提交独立恢复”等 M1/§5.4 覆盖指标。 |
+| 合法前置 | `STAGED` 模式，前台 `RUNNING`/`READY`，带活跃 `SHOWING` 广告请求。 |
+| 输入及事件序列 | (A) `TICK` 触发 `ONLINE_ADVANCE` → `TX_IO(txId, IO_FAIL)` → 冻结 → `RECOVER(VALID)`（模拟 `r4-time-evidence.test.ts:306-328` `realHide=false`）；(B) `RECEIPT(COMPLETED)` → `AD_COMPLETED` `OK` → 立即检查 `COMPLETED`-only 中间态 → 注入 `HIDE` 或 `CRASH` 或 `AD_REWARDED` `IO_FAIL`/`UNCERTAIN_APPLIED`/`UNCERTAIN_NOT_APPLIED` → `RECOVER(VALID)` 完成第二次提交恰一次。 |
+| 预期观察 | (A) `ONLINE_ADVANCE` 失败后 `confirmed` 游标未推、`persistence==='FROZEN'`，恢复按冻结规则合成建档并处理屏障回调；(B) `AD_COMPLETED` `OK` 后 `status==='COMPLETED'`, `completedAt` 已锁定、`rewards.rewarded===0`、`quota` 未增；第二次提交 `OK` 或 `UNCERTAIN_APPLIED+RECOVER(VALID)` 后 `status==='REWARDED'`、`rewards.rewarded===1`、`quota` 恰增 1。 |
+| 目标负控制 | 在单一步骤内跳过 `AD_COMPLETED` 确认态直接 `SHOWING→REWARDED`，或 `AD_COMPLETED` 未确认即允许发起 `AD_REWARDED`，或 `AD_REWARDED` 失败重试双发奖励 → 独立 Oracle 报 `INV-T13`/`INV-T18`。 |
+| 相邻合法对照 | `STAGED` 全 `OK` 展开的 `AD_COMPLETED` → `AD_REWARDED` 最终 `confirmed` 与 `AUTO` 快捷展开完全一致且 0 违例。 |
+| 适用阶段 | S1 → S2 → S4 |
+| 边界 | 模型必验（设计级事务边界与 `AUTO` 投影等价）；真实存储写盘次数与 `OBS-01` 冗余写入观察留待 R5-B。 |
+
+---
+
+### ACR-003（P1 · 验收不足 · M2）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-003` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 误拒风险 |
+| 对应原缺陷 | `RV3-P2-02`, `RV1-P1-01`, `RV1-P2-02` |
+| 对应机制 | M2 |
+| 依据 | `5d380120:application.ts:975-993, 1276-1294, 1360-1364, 1675-1710`；`737c4eb8:model/src/r4-model.ts:246-268, 880, 905, 985-987, 1199-1215` |
+| 当前标准问题 | RR4 要求“通知可到达但不可覆盖在途事务、IO 结果按实例而非 kind”，但未明确区分**同步平台事件（`HIDE`/`SHOW`/`RECEIPT` 登记）在 `pendingTx` 在途时必须允许到达**与**FIFO 队列任务出队/覆盖在途必须被拒**的精确边界；同时缺少针对 `DELETE` 在 `pendingTx` 在途或 `FROZEN` 态到达的明确判定规则。 |
+| 风险 | 要么设计者为了防覆盖把在途期 `HIDE`/`SHOW`/`RECEIPT` 全部拒收（违背冻结契约，造成假绿），要么遗漏 `DELETE` 或 `RESTORE_STEP` 覆盖/绕过在途 `pendingTx` 的路径。 |
+| 修订建议 | 验收必须明确四条可判定规则：(1) `pendingTx` 在途时，`HIDE`/`SHOW` 同步通知与合法 `RECEIPT` 登记**必须被接受**（更新 `visible`/`version`/`notifications`/`claims`/`pendingReceipt` 并入队），**严禁**拒绝为 `BUSY`，且**不得**改动或清除 `pendingTx`；(2) `pendingTx` 在途时，任何新的 FIFO 任务出队（`DEQUEUE_HIDE`/`DEQUEUE_SHOW`）、重复 `RESTORE_STEP`、普通 `TICK`/`CMD`/`BEGIN_AD`/`MIGRATE`/`DELETE` 执行**必须拒绝（返回明确拒绝码）且零状态写入**；(3) `TX_IO` 必须校验 `ev.txId === state.pendingTx.txId`（不匹配时拒绝且零写入，即使 `kind` 相同）；(4) 明确模型对冻结 `application.ts:1684`（`FROZEN` 态允许 `requestDelete` 经 FIFO 排队）的建模边界：若支持冻结态删档，须经过独立 FIFO/确认步骤且不得跳过未完成在途 IO。 |
+| 合法前置 | `STAGED` 模式，任意在途 `pendingTx(txId=T1)`（包括 `AD_COMPLETED`、`AD_REWARDED`、`FINAL`、`OFFLINE_CREATE`、`MIGRATE`）。 |
+| 输入及事件序列 | (A) `TICK` 挂起 `AD_COMPLETED(T1)` → 同步 `HIDE`（合法入队）→ 尝试 `DEQUEUE_HIDE`（必须拒）→ 尝试 `DELETE`（必须拒）→ 尝试 `TX_IO(txId=T_WRONG, kind=AD_COMPLETED, OK)`（必须拒）→ `TX_IO(txId=T1, OK)` → 正常继续；(B) `FINAL` 在途 → 同步 `HIDE` + 同步 `RECEIPT` → `FINAL_IO(T_FINAL, OK)` → 后续任务按 FIFO 顺序消费。 |
+| 预期观察 | 同步通知与回调登记成功入队/登记，不覆盖 `pendingTx`；所有非法出队/错 `txId` IO/抢占 `DELETE` 均返回明确拒绝码、前后快照零非法变化；随后 `T1` 正常完成且排队任务可被后续合法出队推进（活性成立）。 |
+| 目标负控制 | 注入 `DEQUEUE_HIDE` 只查 `exec` 不查 `pendingTx` / `TX_IO` 只比 `kind` 不比 `txId` / `DELETE` 覆盖在途 `pendingTx` → 独立 Oracle 报 `INV-T17`/`INV-T18`。 |
+| 相邻合法对照 | `T1` 完成后，`DEQUEUE_HIDE` 与 `DELETE` 按 FIFO 队列顺序成功执行。 |
+| 适用阶段 | S1 → S2 → S4 |
+| 边界 | 模型必验；真实 `SerialQueue` 异步调度与两阶段 `deleteEvidence` 校验归 R5-B。 |
+
+---
+
+### ACR-004（P1 · 验收不足 · M2）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-004` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 |
+| 对应原缺陷 | `RV2-P1-02`, `RV4-P1-03` |
+| 对应机制 | M2 |
+| 依据 | `5d380120:application.ts:928-958, 975-993, 1069-1084, 1198-1211`；`737c4eb8:model/src/types.ts:186-193`；`r4-model.ts:548-589, 1079-1113, 1151-1182` |
+| 当前标准问题 | RR4 指出 `requestId` 缺省与 `CRASH` 后孤儿可被旧 `LAUNCH` 重启，但未定义 **`CREATED` 无 `session` 三态的精确所有权凭证** 与 **状态机强制来源 vs 测试适配层** 的明确红线。 |
+| 风险 | 若仅靠 `orphaned: boolean` 阻挡 `LAUNCH`，仍可能漏掉“同档跨 `CRASH`/旧进程延迟 `LAUNCH`/`WATCHDOG`/`RECEIPT` 撞新请求”或“枚举器仍生成缺省来源事件”的假绿。 |
+| 修订建议 | 1. 状态机事件契约中，`LAUNCH`、`RECEIPT`、`WATCHDOG` **必须强制携带** `(epoch, processInstance, requestId)`（对 `LAUNCH` 另含 `launchToken` 或等价启动任务身份）；缺失任意必要来源字段时，状态机**一律拒绝（零写入）**，绝不允许默认绑定当前 `s.request`；<br>2. 若定向可读性测试需要简写，仅允许位于状态机外部的测试 helper 从当前已知句柄显式填充，且枚举器不得使用无源事件；<br>3. 显式建模 `pendingLaunch?: { epoch, processInstance, requestId }`：`BEGIN_AD` 确认时登记、`LAUNCH` 消费、`CRASH`/`DELETE`/`NEWGEN`/请求终态清除；<br>4. 仲裁时区分：(a) `CREATED` 且存在匹配 `pendingLaunch` → 合法待启动，**不得误杀**；(b) `CREATED` 且无匹配 `pendingLaunch`（冷启动/孤儿）→ 在正式端口可见且无在途确认/回调时有界终结为 `AD_ABANDONED`；(c) `CRASH` 递增 `processInstance`，旧进程的延迟 `LAUNCH`/`RECEIPT`/`WATCHDOG` 全部因 `processInstance` 不匹配被拒绝零写入。 |
+| 合法前置 | (A) `BEGIN_AD` 已确认、`CREATED`、`pendingLaunch` 存在；(B) 随后发生 `CRASH`（`processInstance` 递增，`pendingLaunch` 清除）；(C) `DELETE` → `NEWGEN` 开启 `epoch+1` 新广告 `B`。 |
+| 输入及事件序列 | (1) 前置 (A) + 正常 `TICK`（不得误杀）→ 匹配 `LAUNCH` → 正常 `SHOWING`；(2) 前置 (B) + 旧进程 `LAUNCH(oldProc, reqA)`（必拒）→ 恢复仲裁 → `reqA` 终结 `AD_ABANDONED`；(3) 前置 (C) + 缺省 `requestId` 的 `RECEIPT`（必拒）+ 旧 `epoch` 的 `RECEIPT`/`WATCHDOG`/`LAUNCH`（全必拒）→ 新档 `B` 正常完成。 |
+| 预期观察 | (1) `reqA` 存活并正常进入 `SHOWING`；(2) 旧 `LAUNCH` 返回 `STALE_ASYNC_EVENT`、零写入，随后 `reqA` 有界终结 `AD_ABANDONED`；(3) 缺源与跨档事件全被拒且零写入，`B` 独立 `REWARDED`。 |
+| 目标负控制 | 注入 `LAUNCH` 忽略 `processInstance`/`pendingLaunch`、或 `RECEIPT` 缺省 `requestId` 自动绑定当前 `s.request` → 负控制目标断言与独立 Oracle 必检出。 |
+| 相邻合法对照 | 合法同进程 `BEGIN_AD → TICK(未超时) → LAUNCH(matched) → RECEIPT(matched) → REWARDED` 全程通过。 |
+| 适用阶段 | S1 → S2 → S4 |
+| 边界 | 模型必验（异步来源与进程实例隔离语义）；真实 JS 定时器与微信 SDK 回调对象回收归 R5-B。 |
+
+---
+
+### ACR-005（P2 · 验收不足/歧义 · M2）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-005` |
+| 级别建议 | P2 |
+| 类型 | 验收不足 / 歧义 |
+| 对应原缺陷 | `RV1-P1-01`, `RV1-P2-02`（关联 `OBS-03`） |
+| 对应机制 | M2 |
+| 依据 | `5d380120:application.ts:1201, 1508-1535`；`737c4eb8:model/src/r4-model.ts:347-376, 613-636, 830-861`；`737c4eb8:OPEN_DECISIONS_AND_LIMITS.md` §4 #15 (`OBS-03`) |
+| 当前标准问题 | RR4 要求“当前任务自身不是其迁移的无条件阻塞；处理新 H/S 到达于 `AD_REWARDED`/迁移确认窗口”，但未给出**恢复管线内嵌 `MIGRATE` 与外部直接 `MIGRATE` 的精确门禁定义**，也未明确当 `FINAL` 后到达新 `HIDE`（`!visible`）时 `upgradeSaveConfiguration` 是否应 `DEFER`（注意原冻结 `application.ts:1512` 在 `!foreground` 时未跳 `upgradeSaveConfiguration`，而设计基线要求 `!visible` 延后迁移）。 |
+| 风险 | 整改后要么出现恢复内嵌迁移永远被自身 `exec`/`tail` 阻挡（假 `DEFER`），要么在 `FINAL`→`CONCLUDE`→`MIGRATE` 窗口收到新 `HIDE`/`SHOW` 后绕过统一 `publishRunning` 提前发布 `RUNNING` 或释放 `tail`。 |
+| 修订建议 | 验收明确 3 条可判定规则：(1) **恢复内嵌 `MIGRATE`**：当且仅当 `visible && 匹配当前 version && 无未消费 claim && 无更晚排队任务 && 无活跃广告 && tail 已覆盖待释放` 时允许提交迁移，**不得因当前恢复任务自身的 `exec` 或待本步释放的 `tail` 而死锁**；(2) **确认窗口新通知**：若在 `FINAL` 确认、`AD_COMPLETED`/`AD_REWARDED` 确认或 `MIGRATE` 提交在途期间到达新 `HIDE`/`SHOW`（`version` 变更或 `!visible` 或新增未消费 claim/排队任务），任何完成出口均**不得释放 `tail` 或发布 `RUNNING`**，必须退回 `BACKGROUND`/`OFFLINE_SETTLING` 并交由 FIFO 下一任务接管；(3) **`OBS-03` 显式归口**：在文档与验收矩阵中明确直接 `MIGRATE` 遇排队 `SHOW` 拒绝 vs 恢复内嵌 `MIGRATE` 门禁的精确关系（若需改变冻结直接迁移行为须标 `OWNER_DECISION_REQUIRED`）。 |
+| 合法前置 | 恢复管线已确认 `FINAL`、`migrateRequested=true`、且存在已登记合法广告回调（或无广告）。 |
+| 输入及事件序列 | (A) 正常可见恢复（无新通知）→ `FINAL OK` → `CONCLUDE(AD_COMPLETED OK → AD_REWARDED OK)` → 内嵌 `MIGRATE OK` → 合法 `RUNNING` + `tail` 清除；(B) 在 `AD_COMPLETED OK` 后、`AD_REWARDED OK` 前插入 `HIDE` → `SHOW`（新版本 + 新 claim）→ `AD_REWARDED OK`；(C) 在 `MIGRATE` 提交在途期间插入 `HIDE` → `MIGRATE OK`。 |
+| 预期观察 | (A) 迁移成功、`configVersion` 递增、`tail` 释放、`RUNNING`；(B) `AD_REWARDED OK` 确认奖励，但**不**释放 `tail`、**不**发布 `RUNNING`、**不**绕过新 `HIDE`/`SHOW` 排队任务；(C) 迁移提交按提交时合法门禁确认（或冻结失败），确认后因 `!visible` 切 `BACKGROUND`、保留 `tail` 不发布 `RUNNING`。 |
+| 目标负控制 | 注入 `AD_REWARDED` 确认分支或 `MIGRATE` 确认分支直接 `phase='RUNNING'; tail=undefined` 而不重验 `version/claims/taskOrder` → 独立 Oracle 报 `INV-T16`/`INV-T17`。 |
+| 相邻合法对照 | 窗口 (B) 后继续执行排队 `DEQUEUE_HIDE → DEQUEUE_SHOW → RESTORE` 完成合法 `WORLD_TAIL` 确认、迁移与 `RUNNING` 发布。 |
+| 适用阶段 | S1 → S2 → S4 |
+| 边界 | 模型必验；真实 `migrateConfiguration` 数据结构迁移与 `r2-version.test.ts` 归 R5-B。 |
+
+---
+
+### ACR-006（P1 · 验收不足 · M3）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-006` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 歧义 |
+| 对应原缺陷 | `RV4-P1-01`, `RV2-P1-01` |
+| 对应机制 | M3 |
+| 依据 | `5d380120:application.ts:1296-1358, 1418-1466`；`5d380120:save-repository.ts:516`；`737c4eb8:model/src/r4-model.ts:195-255, 389-400` |
+| 当前标准问题 | RR4 概括为“所有真实建档统一合法执行样本门禁（`a<C/=/>C`/不可证明、`tol` 边界及非法样本）”，但未显式区分冻结源码中**两类真实建档入口的不同时钟门禁阈值**：`hideTask` 建档前调用 `sampleClock()`（在线门禁 `H - w <= tol`，`application.ts:1304`），而 `restoreForeground` 接管/合成建档执行恢复零回拨门禁（`w >= H`，`application.ts:1428`）。 |
+| 风险 | 若验收未把两档阈值分开规定，实现者可能把 `hideTask` 收紧成 `w >= H`（过度拒绝合法 `0 < H - w <= tol` 在线建档），或把 `restoreForeground` 放松成 `H - w <= tol`（直接违反 `CLOCK-R01` / `REV-06`）。 |
+| 修订建议 | 验收必须分开校验两条建档门禁矩阵：<br>1. **`DEQUEUE_HIDE`（`hideTask`）实际建档路径**：对 `a < C`、`a === C`、`a > C`、`a === undefined` 四类分支，执行样本 `(m_exec, w_exec)` **一律**受在线门禁约束：`SAFE(m_exec) && SAFE(w_exec) && (H - w_exec <= tol)`；校验 `H - w_exec ∈ {tol-1, tol, tol+1}` 及 `m_exec < 0` / 非安全整数；超限或非法时必须 `CLOCK_ERROR`、**零写入**（不消费 claim、不建 `offline`、不递增 `nextObjectSeq`、不推进 `cursor`/`highWater`）；合法时 `a <= C` 仍以确认 `C` 为 `startedAt`（不强推 `cursor`），`a > C` 至多以通知上限 `a` 推进 `ONLINE` 后建档；<br>2. **`SHOW` 接管 / `SYNTH`（`restoreForeground`）实际建档路径**：入口单一执行样本 `(m_entry, w_entry)` **一律**受恢复零回拨门禁约束：`SAFE(m_entry) && SAFE(w_entry) && w_entry >= H`；校验 `w_entry ∈ {H-1, H, H+1}` 及非法样本；失败时 `clockFrozen=true`、`phase='ERROR'`、零写入；<br>3. **无建档对照路径**：`ZERO`（真实零区间）、`TAIL`（`recoveryTail` 存活）、已有 `offline` 复用不得因新增建档门禁而被错误阻断或重复建档。 |
+| 合法前置 | 分别构造 `a < C`、`a === C`、`a > C`、`a === undefined`（均为可达前缀，含 `seedPF` 正常 `TICK` 后 `HIDE`）。 |
+| 输入及事件序列 | (A) `TICK(m9000,w10000)` → `HIDE(m9000,w10000)`（`a===C===10000`）→ `DEQUEUE_HIDE(m9100, w=10000-tol-1)`（拒）→ 时钟纠正 `DEQUEUE_HIDE(m9200, w=10000-tol)`（合法建档）；(B) `HIDE` 建档失败留未消费 claim → `SHOW` → `DEQUEUE_SHOW` 入口 `w = H - 1`（拒）→ 纠正 `w = H` / `H + 100`（合法接管并锁定同一 `entryW`）。 |
+| 预期观察 | (A) `tol+1` 回拨与负/非安全整数均拒且零写入，`tol` 边界成功建档 `startedAt===10000`；(B) `H-1` 拒且 `clockFrozen=true`、零写入，`w>=H` 接管成功且 `target` 绑定同一入口样本。 |
+| 目标负控制 | 注入 `ensureOwnership` 仅在 `a > C` 或 `a === undefined` 时验门禁（放过 `a === C` 回拨或负 wall），或 `restore` 用 `tol` 替代 `w >= H` → 目标探针必检出。 |
+| 相邻合法对照 | `H - w_exec === tol` 的 `hideTask` 建档成功；`w_entry === H` 的 `restore` 接管成功；`TAIL` 存活时的 `DEQUEUE_HIDE` 消费为 `TAIL` 不新建档。 |
+| 适用阶段 | S1 → S3 → S4 |
+| 边界 | 模型必验；真实平台时钟采样异常处理与 `CLOCK-R01` 回归归 R5-B。 |
+
+---
+
+### ACR-007（P1 · 验收不足/潜在冻结冲突 · M3）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-007` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 潜在冻结契约差异 |
+| 对应原缺陷 | `RV4-P1-02`, `RV5-P1-02` |
+| 对应机制 | M3 |
+| 依据 | `5d380120:packages/game-application/src/ad-time.ts:91-175`；`737c4eb8:TIME_COORDINATE_PROOF.md` §PF-1b；`737c4eb8:model/src/r4-model.ts:61-81, 105-128, 157-176, 475-489` |
+| 当前标准问题 | RR4 要求“所有失证入口统一封口/lineage 不可复活、合法新证据建立及已登记回调不可变”，但未列出全部 7 个证据观察入口的逐项断言，且未揭示冻结 `ad-time.ts:150` 的实际行为差异：当 `basis === undefined` 且 `project` 失败时，原 `ad-time.ts:150` 写 `this.suspended = source ?? undefined`（保留了旧 `suspended`），而新设计（`PF-1b`）要求清 `suspended` 防止后续复活。 |
+| 风险 | 1. 仅修 `TICK` 失证会再次漏掉 `HIDE`/`SHOW(resumeAdTime)`/`adClockNow`/`CMD`/`BEGIN_AD`/`RECEIPT` 的失证入口；<br>2. 若 S3 在未核实原测试兼容性的情况下修改 `ad-time.ts:150` 语义（或反向迁就旧代码允许失证复活），会在设计基线或 R5-B 引发契约冲突。 |
+| 修订建议 | 1. **全入口失证矩阵**：验收必须分别在 `TICK`、`CMD`、`BEGIN_AD`、`HIDE`、`resumeAdTime`、`RECEIPT` 登记、`adClockNow` 7 个观察入口触发广告证据失效（`|Δm-Δw| > tol`、`m < anchor.m`、`H - w > tol` 或投影失败），并统一断言：(a) `active` 封口并清空、`mode` 离开 `PF`、`suspended` 清空（避免旧失证基座复活）；(b) 依赖旧基座且**尚未登记可信回调**的在途 `PROVEN` 请求进入失证状态（有界终结 `AD_ABANDONED`）；(c) **已登记的可信回调**（`pendingReceipt.mapping.ok===true`）不受后续失证影响、保持不可变并可继续完成提交；(d) 普通业务（`TICK`/`CMD`）**不**因此产生 `CLOCK_ERROR` 或阻断；<br>2. **合法重建与 lineage 隔离**：经合法来源（`createGameRecord` / 有效 `adBasis` / `!offline && C===w` / 自定义同任务 `C===w && target===w`）建立的新基座只服务新请求，**严禁复活**已标记失证的旧请求；<br>3. **`basis === null` vs `undefined` 精确对照**：显式 `basis === null`（如恢复 `adBasis` 校验失败）必须遵循冻结 `ad-time.ts:147` 绝不回退 `active/suspended`；对于 `basis === undefined` 且投影失败清 `suspended` 是否影响冻结测试（`r4-time-evidence.test.ts` / `GATE-REG140`），须在 S3 明确论证兼容性，若存在任何原测试冲突立即标 **`OWNER_DECISION_REQUIRED`**。 |
+| 合法前置 | 活跃 `PF` 基座 + 在途 `PROVEN` 广告请求（分别构造“无已登记回调”与“已有已登记可信回调”两组前置）。 |
+| 输入及事件序列 | (A) `TICK` 注入 `|Δm-Δw| = tol + 1`（合法墙前跳、非回拨）→ 验证失证后新 `BEGIN_AD` 落入 `UNPROVEN` 且普通 `TICK` 成功；(B) 同上失证后，经合法 `SHOW` 重建新基座 → 尝试用旧请求完成回调（必须不可复活）→ 新请求正常 `REWARDED`；(C) `HIDE` 样本投影失败 → `SHOW(resumeAdTime, basis=null)` → 验证 `suspended` 不复活且不退回旧基座；(D) 先登记可信 `RECEIPT` → 再触发单调重置失证 → 仲裁仍按已登记回调 `REWARDED`。 |
+| 预期观察 | (A) 普通业务不报错、旧请求有界 `AD_ABANDONED`、后续新请求 `born==='CURSOR'`；(B) 旧请求不复活、新请求正常完成；(C) `mode==='UN'`、无旧基座复活；(D) 已登记回调不可变、正常 `REWARDED`。 |
+| 目标负控制 | 注入 `degradeAdEvidence` 保留 `PF/active`、或 `resumeAdTime` 用 `basis ?? active ?? suspended` 把显式 `null` 回退到旧基座、或失证顺带阻断普通 `TICK` → 目标负控制必检出。 |
+| 相邻合法对照 | `|Δm-Δw| === tol`（合法容差边界内）的 `TICK`/`HIDE`/`SHOW` 保持 `PF` 基座有效，请求正常 `REWARDED`。 |
+| 适用阶段 | S1 → S3 → S4 |
+| 边界 | 模型必验；`ad-time.ts` 生产代码修改与全量 `GATE-REG140` 回归归 R5-B。 |
+
+---
+
+### ACR-008（P1 · 验收不足 · M3）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-008` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 |
+| 对应原缺陷 | `RV5-P1-01`, `RV5-P1-02` |
+| 对应机制 | M3（联动 M1/M2） |
+| 依据 | `5d380120:application.ts:1439-1519`；`5d380120:tests/backend/be-010/r4-time-evidence.test.ts:213-232, 235-260, 296-356`；`737c4eb8:model/src/r4-model.ts:811-826` |
+| 当前标准问题 | 现有候选把恢复顺序颠倒为 `FINAL → RESUME → CONCLUDE → MIGRATE`，且 CP1/CP2 测试未在 `FINAL` 确认后与 `CONCLUDE`/`MIGRATE` 之间投递回调，也未用真实 `ONLINE_ADVANCE` 失败复刻冻结 `r4-time-evidence.test.ts:296-331`（`realHide=false/true × offset∈{-1,0,+1}`），同时缺少“已合法 `RUNNING` 持历史报告 + 普通写盘失败”归 F 类而非 C/D 类 tail 的对照。 |
+| 风险 | 合法 wall-only 回调在 `FINAL` 提交后、`CONCLUDE`/`MIGRATE` 完成前到达时可能因 `away` 被提前清除而误判 `AD_TIME_UNVERIFIED`；或者 E/F 恢复分类与历史报告混淆导致误建 tail 或误禁冻结恢复。 |
+| 修订建议 | 将以下 **4 组冻结源码直接对应的联动场景** 设为 M3 强制验收条款：<br>1. **冻结恢复步骤顺序与 `away` 存活窗口**：验证 `FINAL` 提交前/中/后 → `CONCLUDE`（含 `AD_COMPLETED` / `AD_REWARDED` 提交窗）→ `MIGRATE` 提交窗 全程 `away` 保持存活；仅在匹配当前 `version` 的恢复任务完成全部提交并发布 `RUNNING` 时执行 `resumeAdTime` 结束 `away`；分别测试 `both`/`mono`/`wall-only` 三类回调在 `FINAL` 前、中、后及 `CONCLUDE`→`MIGRATE` 窗口到达，配 `expiresAt + {-1, 0, +1}` 端点对照；<br>2. **真实 `E`/`F` 冻结联动（`r4-time-evidence.test.ts:213-232, 296-331`）**：(a) `realHide=true` 建档写盘失败（`OFFLINE_CREATE IO_FAIL`）→ `SHOW` → `RECOVER(VALID)` 合成建档屏障中投递回调 × `expiresAt±1`/等号；(b) `realHide=false` 普通在线写盘失败（**真实 `ONLINE_ADVANCE IO_FAIL`**，禁止用 `MIGRATE` 替身！）→ `RECOVER(VALID)` 报告提交屏障中投递回调 × `expiresAt±1`/等号；<br>3. **`direct` vs `provider` 双入口规范对照（`r4-time-evidence.test.ts:332-356`）**：在 `FINAL` 提交中第二次 `HIDE` 后投递回调，分别经 `direct`（直接入队 `HIDE`/`SHOW`）与 `provider`（生命周期事件 + 驱动 `TICK` 调度）双入口验证回调保留与后续 `SHOW` 精确 `completedAt`；<br>4. **历史报告 vs 恢复尾判别对照**：存档已完成合法恢复并进入 `RUNNING`（存在历史报告 `R1`、`tail===undefined`），之后发生普通 `ONLINE_ADVANCE IO_FAIL` → `RECOVER(VALID)` 必须归入 F 类允许冻结恢复，绝不可因 `reports.length > 0` 误归 C/D 类 `RECOVERY_TAIL`。 |
+| 合法前置 | 正式端口 `STAGED` 模式，带活跃 `SHOWING` 广告（及场景 4 的已完结历史报告 `R1`）。 |
+| 输入及事件序列 | 见上述 4 组冻结对照序列（含 `offset ∈ {-1, 0, +1}`、`receiptKind ∈ {both, wall-only}`、`entry ∈ {direct, provider}`）。 |
+| 预期观察 | 1. `offset ∈ {-1, 0}` 在 `FINAL` 前/中/后及 `CONCLUDE` 前均映射为 `AWAY_WALL` 精确值并 `REWARDED`，`offset === +1` 准确 `AD_EXPIRED`；2. E/F 均合法生成一份报告且回调正确归属；3. 第二次 `HIDE` 在 `FINAL` 期保留已登记回调；4. 历史报告+普通写盘失败走 F 类而非误判 `RECOVERY_TAIL`。 |
+| 目标负控制 | 注入 `RESUME` 先于 `CONCLUDE/MIGRATE` 清除 `away` 后投递 wall-only 回调 → 回调误落 `AD_TIME_UNVERIFIED`（目标探针检出）；注入以 `reports.length > 0` 替代 `tail !== undefined` 判别 C/D → 场景 4 检出。 |
+| 相邻合法对照 | 匹配 `version` 的恢复完整发布 `RUNNING` 后，`away` 已清除，后续前台回调走 `FRONT_LINEAR`（新 `PF` 基座）。 |
+| 适用阶段 | S1 → S3 → S4 |
+| 边界 | 模型必验（设计级窗口顺序、A–H 分类与双入口语义规范）；真实 `FakeLifecycle` 与文件 `FilePort` hold 屏障测试归 R5-B。 |
+
+---
+
+### ACR-009（P1 · Oracle 独立性严重漏洞 · M4 最高优先级）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-009` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 假绿风险（Oracle 独立性破损） |
+| 对应原缺陷 | `RV2-P2-02`, `RV3-P2-04`, `RV1-P2-02` |
+| 对应机制 | M4（贯穿 M1–M3） |
+| 依据 | `737c4eb8:model/src/invariants.ts:172-200, 311-314, 334-352, 410-443, 460-482`；`5d380120:save-validation.ts:159` |
+| 当前标准问题 | 实查固定候选 `invariants.ts` 发现 **5 处 RR4 尚未完全列明的高危 Oracle 自证/绕过漏洞**：<br>1. `INV-T14`（`:337`）信任模型自写标志 `prev.pendingTx.payload.cleanAtSubmit === 1`，直接跳过所有开放责任检查；<br>2. `INV-T04`（`:312`）仅在模型自写 `s.diag.includes('AHEAD_UNEXPLAINED')` 时检查 `FROZEN`，不独立计算 `cursor - L(m)` 与来源解释；<br>3. `INV-T16`（`:411`）的 `coldStart = s.diag.includes('COLD_START') && s.time.gen !== prev.time.gen` 与 `INV-T07`（`:479`）的 `s.diag.includes('COLD_START')` 因 `diag` 同档永不清空，一次冷启动后即**永久豁免**同档后续任意 `time.gen` 变化时的非法 `tail` 释放和 `SHOWING` 无会话违例；<br>4. `INV-T01` 漏检 `born==='PROVEN'` 的 `createdAt <= cursor`（`:172-180`，违反冻结 `save-validation.ts:159`），且 `AWAY_WALL` 核验错加 `&& receiptMono !== undefined`（`:193`），导致 wall-only 回调完全逃逸 `completedAt` 公式核验；<br>5. `checkInvariants(s, cfg, prev)` 缺少事件 `ev` 与拒绝结果 `rejected` 参数，无法独立校验“拒绝事件零非法写入”及准确识别当次事件是否为 `CRASH`。 |
+| 风险 | 即使下一轮修复了 `r4-model.ts`，只要这 5 处 Oracle 漏洞留在 `invariants.ts`，后续模型或回归引入的严重缺陷（带开放责任迁移、无来源超前不冻结、冷启后非法清 tail、wall-only 错算 `completedAt`、拒绝事件偷偷改状态）仍将全部“0 违例假绿”。 |
+| 修订建议 | 将独立 Oracle 签名升级为 `checkTransition(pre, ev, stepResult, cfg)` 并强制以下 5 条硬规则：<br>1. **禁止信任模型自报诊断/通过标志**：删除 `cleanAtSubmit` 信任，改为在 `MIGRATE` 入栈步独立校验 `pre` 无开放责任，并在确认步核验 `txId` 匹配；<br>2. **独立 `INV-T04` 重算**：当 `confirmed.time.mode === 'PF'` 且独立计算的 `confirmed.cursor > L(m)` 时，由 Oracle 独立验证来源链/投影账本可解释，不可解释而未 `FROZEN` 直接判 `INV-T04` 违例；<br>3. **事件级冷启动豁免**：仅当当次事件 `ev.k === 'CRASH'` 时才允许冷启动内存态清零豁免，严禁读取历史累积 `s.diag.includes('COLD_START')`；<br>4. **补全 `INV-T01`**：对 `PROVEN` 与 `CURSOR` 统一校验 `req.createdAt <= confirmed.cursor`；`AWAY_WALL` 公式核验移除 `receiptMono !== undefined` 条件，只要 `receiptWall !== undefined` 即强制核验 `completedAt === away.startedAt + (receiptWall - away.startWall)`（并将 `away` 快照保留至消费核验点）；<br>5. **统一拒绝零写入检查**：当 `stepResult.rejected !== undefined` 时，Oracle 必须断言 `deepEqual(pre, stepResult.s)`（禁止任何字段静默变更）。 |
+| 合法前置 | 分别构造上述 5 类前置（含一次已完成的 `CRASH` 后的合法恢复带 `tail` 场景、wall-only 后台回调场景、开放责任待迁移场景）。 |
+| 输入及事件序列 | 针对每条漏洞各建 1 个故意损坏的 `NEGATIVE_CONTROL` 探针直接送入独立 Oracle。 |
+| 预期观察 | 5 个损坏探针分别被目标 `INV-T14`、`INV-T04`、`INV-T16`/`INV-T07`、`INV-T01`、拒绝零写入检查 100% 检出；不依赖任何模型 `diag` 字符串。 |
+| 目标负控制 | (1) 开放责任下强设 `cleanAtSubmit=1` 入栈迁移；(2) 无解释 `cursor > L` 但不写 `AHEAD_UNEXPLAINED`；(3) `CRASH` 后同档新 `tail` 在非法边界被释放且 `time.gen` 递增；(4) `AWAY_WALL` wall-only (`m=undefined`) 篡改 `completedAt`；(5) `PROVEN` `createdAt > cursor`；(6) 返回 `rejected` 但悄悄递增 `nextSeq`。 |
+| 相邻合法对照 | `CRASH` 当步清除内存 `tail` 合法；合法 wall-only `AWAY_WALL` 回调通过 `INV-T01`；合法无开放责任 `MIGRATE` 通过 `INV-T14`；有完整来源解释的 `AHEAD` 通过 `INV-T04`。 |
+| 适用阶段 | **S1（必须先修 Oracle 并在固定 `737c4eb8` 上验证检出！）** → S2/S3/S4 全程生效 |
+| 边界 | 本轮设计级模型 Oracle 必验（M4 最高优先级核心门禁）。 |
+
+---
+
+### ACR-010（P1 · 验收不足 · M4）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-010` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 |
+| 对应原缺陷 | `RV2-P2-02` |
+| 对应机制 | M4 |
+| 依据 | `737c4eb8:model/src/invariants.ts:74-125, 354-384`；`5d380120:save-validation.ts:114-150` |
+| 当前标准问题 | RR4 要求拒绝 `ONLINE`/`AD_MAPPING` 混入报告覆盖、截断标 `EVIDENCE_BLOCKED` 或保存创建证明、活动 `offline` 与报告互斥，但对照 `invariants.ts:74-125` 仍缺 4 条具体可判定约束：`tileOk=false` 静默 `continue`、单步多报告只查最后一条、运行期 `fromSession=false` 伪造报告逃逸、以及 `${epoch}:` 前缀校验。 |
+| 风险 | 任何不连续覆盖、混入非法模式、或多份报告/假 `fromSession=false` 逃逸都能继续绕过 `INV-T10`/`INV-T15`。 |
+| 修订建议 | 1. 报告覆盖遍历中，只要 `e.from !== cur` 或 `e.mode ∉ {'OFFLINE_REPORT', 'WORLD_ONLY'}`（明确拒绝 `ONLINE`、`AD_MAPPING` 等），**必须立即 `flag('INV-T10', ...)`，禁止 `continue` 静默跳过**；<br>2. **截断双态语义**：在报告**创建当步**若 `advanceLedger` 起点 `> r.startedAt`（创建前即截断、无法验证分段覆盖），必须显式输出 **`EVIDENCE_BLOCKED`**（不得静默 `continue` 报绿）；仅当报告在创建当步已通过独立完整分段核验并附带不可篡改的创建期覆盖证明后，后续远期 ledger 滚动截断才允许作为合法历史裁剪不判运行时错误；<br>3. 对比 `s.reports` 与 `prev.reports` 的**全部新增差集**（而非只查末尾元素）；运行期新增报告必须满足 `fromSession === true`（`fromSession === false` 仅允许存在于初始种子）；<br>4. 显式执行冻结 `save-validation.ts:114-149` 断言：`∀r ∈ confirmed.reports`，`r.sessionId !== confirmed.offline?.id`，且 `r.id` 以 `${confirmed.epoch}:report:` 开头、`r.sessionId` 以 `${confirmed.epoch}:offline:` 开头。 |
+| 合法前置 | (A) 正常 `FINAL` 确认生成新报告；(B) 报告创建后经过足够多后续 `TICK` 使 `advanceLedger` 发生合法历史滚动截断。 |
+| 输入及事件序列 | 正常 `HIDE → SHOW → LOCK → OFFLINE → WORLD_ONLY → FINAL OK` → 校验创建期分段覆盖 → 再执行超过 ledger 容量（>32 条）的合法 `TICK` 触发远期滚动截断。 |
+| 预期观察 | 创建当步完整覆盖核验 PASS 并记录创建期证明；远期合法滚动截断后不报运行时错、不丢创建证明；任何混入 `ONLINE`/`AD_MAPPING`、缺口/重叠、活动 `offline` 同 `sessionId`、运行期 `fromSession=false`、跨 `epoch` 前缀或创建前已截断均被准确检出/阻断。 |
+| 目标负控制 | 6 个定向负探针：(1) `[100,200] OFFLINE + [200,250] ONLINE + [250,300] WORLD_ONLY`；(2) `AD_MAPPING` 替 `ONLINE`；(3) 缺口 `[100,180] + [200,300]`；(4) `offline.id === report.sessionId`；(5) 运行期新增 `fromSession=false` 报告；(6) 创建当步 `advanceLedger` 起点 `> r.startedAt` → 必报 `EVIDENCE_BLOCKED`。 |
+| 相邻合法对照 | `OFFLINE_REPORT[startedAt, settledUntil] + WORLD_ONLY[settledUntil, endedAt]` 连续无重叠报告（含 `settledUntil===startedAt` 零离线或 `settledUntil===endedAt` 零尾边界）及创建后远期截断均 PASS。 |
+| 适用阶段 | S1（修复 Oracle 并验证 6 负探针）→ S4（全量回归） |
+| 边界 | 模型必验（设计级覆盖证明）；生产级 `validateAccumulator`/`trimLedger` 校验归 R5-B。 |
+
+---
+
+### ACR-011（P1 · 验收不足 + 过度约束纠正 · M4）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-011` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 + 过度约束（与冻结源码冲突） |
+| 对应原缺陷 | `RV4-P2-02`（关联 `RV2-P2-01`） |
+| 对应机制 | M4（联动 M3） |
+| 依据 | `5d380120:packages/game-application/src/save-validation.ts:112, 151-167, 554-660`；`5d380120:packages/game-core/src/engine/world.ts:59-69`；`5d380120:save-retention.ts:51-58`；`737c4eb8:model/src/invariants.ts:297-309, 380-381` |
+| 当前标准问题 | 1. **验收不足**：当前模型和 Oracle 未校验冻结 `save-validation.ts:112` 严格等式 `confirmed.quota.day === businessDay(confirmed.cursor)`、`save-validation.ts:151-167` 的 `nextSeq/lastTerminalSeq` 精确关系及 `request` 锁定字段不可变，且缺少 `STAGED` `COMPLETED`-only 跨午夜（D → D+1/D+2）恢复验证；<br>2. **过度约束**：原 `invariants.ts:381`（“同档 `usedByDay` 从非空变空即违例”）直接与冻结 `engine/world.ts:60-67`（跨 2 日且无活跃请求时合法裁剪全部旧日）冲突；`:380` 亦未考虑 `save-retention.ts:51-58` 已关闭报告保留策略。 |
+| 风险 | 不修过度约束会导致引入冻结合法日裁剪后出现**假红**；不补严格等式与 `COMPLETED`-only 跨午夜会放过配额提前消费或未确认改写 `quotaDay` 的缺陷。 |
+| 修订建议 | 1. 严格断言：`confirmed.quota.day === businessDay(confirmed.cursor, 480)`，且未确认推进不得提前改写 `confirmed.quota.day`；<br>2. 直接采用冻结 `save-validation.ts:554-599` 的精确邻接配额裁剪规则：`retainedQuotaDays(after) = {day, day-1} ∪ (activeRequest ∈ {CREATED,SHOWING,COMPLETED} ? {activeRequest.quotaDay} : ∅)`；仅当 `retained` 内的日期键消失、或留存日期内已存在配额组消失、或非 `COMPLETED→REWARDED` 确认步发生额度增量时判违例；**移除 `invariants.ts:381` “不得变空”的一刀切规则**；<br>3. 同步纳入 `save-validation.ts:151-167, 626-660` 广告序列与请求锁不变量（活跃时 `req.seq === lastTerminalSeq+1 && nextSeq === req.seq+1`；终态/无请求时 `nextSeq === lastTerminalSeq+1`；同 `id` 请求 `createdAt/expiresAt/target/quotaDay` 不可变）；<br>4. 明确标注完整经济计算与 BAIT/RESET/EXTENSION 真实数值仍属 `MODEL_PARTIAL` / R5-B，不扩大本轮范围。 |
+| 合法前置 | `STAGED` 模式，UTC+8 业务日 D 临近午夜（如 `23:59:50`），`SPEED` 当日已用 1 次。 |
+| 输入及事件序列 | (A) 业务日 D 发起 `SPEED` → `AD_COMPLETED OK`（仍在日 D）→ `HIDE`/`SHOW` 或推进跨至 D+2（无新发起）→ 恢复执行 `AD_REWARDED OK`；(B) 业务日 D 无活跃请求、推进至 D+2 → 校验日 D 配额被合法整日裁剪使 `usedByDay` 变空；(C) 业务日 D `AD_REWARDED` `IO_FAIL` → 校验 `usedByDay[D]` 不增。 |
+| 预期观察 | (A) 跨至 D+2 时因存在活跃 `COMPLETED` 请求，日 D 键**保留不被裁剪**，`AD_REWARDED OK` 后 `usedByDay[D].SPEED` 恰增至 2、`quota.day === D+2`；(B) 日 D 合法裁剪后 `usedByDay` 为 `{}` 且 Oracle **0 违例**；(C) `IO_FAIL` 后配额零消费。 |
+| 目标负控制 | (1) `quota.day` 滞后于 `businessDay(confirmed.cursor)`；(2) 跨至 D+1 时错误裁剪前日 D 或活跃发起日；(3) `AD_COMPLETED` 步提前消费配额；(4) 同档非日滚步骤清空当日 `usedByDay` → 独立 Oracle 必检出。 |
+| 相邻合法对照 | 日 D 推至 D+1 保留 `{D, D+1}`；推至 D+2（无活跃 D 请求）合法裁剪 D；GOLD 领取只翻 `report.adClaimed` 不触碰 `usedByDay`。 |
+| 适用阶段 | S1（修订 Oracle 规则）→ S3（实现与验证）→ S4（联合回归） |
+| 边界 | 最小冻结资格与邻接裁剪为本轮模型必验；完整经济与其余配额组为 R5-B 运行时必验。 |
+
+---
+
+### ACR-012（P1 · 验收不足 · M4）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-012` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 假绿风险 |
+| 对应原缺陷 | `RV3-P2-04` |
+| 对应机制 | M4 |
+| 依据 | `737c4eb8:model/src/negative-controls.ts:36-56, 533-572`；`737c4eb8:model/src/rv6-cp4-verify.ts` (`POS-T17-T18-CLEAN`) |
+| 当前标准问题 | 现有正向测试存在多处适用前提未命中（空洞通过，如 `POS-T17-T18-CLEAN` 仅测空初态、`T04` 测无 `AHEAD` 场景、`T05`/`T12` `every` 允许空数组），且 `runMutations`（`negative-controls.ts:43-52`）把“任意场景断言报错或任意 INV 失败”统统算作负控制成功。 |
+| 风险 | 既无法证明不变量代码被真正触发，也无法证明是独立 Oracle（而非脆弱的场景终态断言）检出了目标缺陷；更可能通过扩大拒绝使不变量永远不被命中而“全绿”。 |
+| 修订建议 | 建立三条可机审的非空与目标检出硬门禁：<br>1. **正向非空门禁（全 18 条 `INV-T01..T18`）**：每条 INV 必须绑定至少 1 条可达轨迹，并输出统计 **`applicableHits >= 1`**（明确记录该 INV 的前提谓词在轨迹中真实命中的步骤号与次数，例如 T04 必命中 `PF && cursor > L(m)`、T05/T12 必命中 `claims.length >= 1`、T17 必命中 `exec !== undefined && taskOrder.length >= 1`、T18 必命中 `pendingTx !== undefined` 及确认跃迁），同时全轨迹逐步 Oracle 0 违例；<br>2. **目标负控制精确归因**：每个 Mutation 与 Violation Probe 必须显式声明 `expectedInv`（及 `expectedDetailPattern`）；结果必须分栏报告 **`oracleTargetDetected`**（目标 INV 命中）与 **`scenarioDetected`**；**仅当 `oracleTargetDetected === true` 才算 Oracle 负控制通过**（若仅因其他无关 INV 或仅场景断言失败，不得记为目标检出）；<br>3. **拒绝三元组门禁**：每条拒绝用例必须同时断言 `(rejected === expectedCode, deepEqual(pre, post), subsequentLegalEventSucceeds)`，防止靠过度拒绝换取零违例。 |
+| 合法前置 | 全部 18 条 `INV-T01..T18` 各自真实可达的前置状态。 |
+| 输入及事件序列 | 运行全套正向触发套件 + 原 15 Mutation + 新增 M1–M4 目标 Mutation/Probe + 相邻合法对照套件。 |
+| 预期观察 | 18/18 INV `applicableHits >= 1` 且 0 违例；100% 负控制 `oracleTargetDetected === true` 且命中声明的 `expectedInv`；100% 拒绝用例满足三元组。 |
+| 目标负控制 | 构造“禁用目标 INV 检查函数但保留场景断言”或“用空初态替代活跃状态跑正向”的元校验 → 门禁脚本必须明确判定 FAIL。 |
+| 相邻合法对照 | 同一前置下不注入 mutation 的合法序列全步 0 违例且正向完成目标业务结果。 |
+| 适用阶段 | S1（定义门禁与 18 条适用谓词）→ S4（全量验收） |
+| 边界 | 本轮设计级模型验证器必验。 |
+
+---
+
+### ACR-013（P1 · 验收不足 · M4 最高优先级 §5.4 联合覆盖）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-013` |
+| 级别建议 | P1 |
+| 类型 | 验收不足 / 假绿风险 |
+| 对应原缺陷 | `RV3-P2-01`（关联 `R4-G07`） |
+| 对应机制 | M4 |
+| 依据 | `737c4eb8:TASK-F07-R4.md §5.4`；`737c4eb8:model/src/rv6-enumerate.ts:25-34, 91-268`；`737c4eb8:model/src/enumerator.ts:55-120`；`dedup-proof.ts` |
+| 当前标准问题 | 实查 `rv6-enumerate.ts` 暴露 7 处覆盖统计失真，RR4 已点出其中大部分，但仍需固化为**不可绕过的结构化覆盖验收协议**：<br>1. `rv6-enumerate.ts:139` 硬编码 `'formal'` 端口，扩展枚举完全未跑 `'custom'` 端口；<br>2. `eventCounts`/`ioOutcomes`/`txOutcomes`/`recover` 混计被拒绝尝试与无变化尝试；<br>3. `txFourOutcomes` 仅判 `some(x > 0)`，漏检绝大多数事务的四结果；<br>4. `clockRollback` 仅查 `TICK` 和 `RECEIPT` 事件键存在，未测实际数值边界；<br>5. 深度 6 样本来自无微步骤旧域（`external===steps===6`），而扩展域 `maxExternal=4, deepSamples=0`；<br>6. `dfsDeep`（`:209-236`）未调用 `checkInvariants`；<br>7. `build()`（`:25-34`）不校验种子构建过程零拒绝与目标种子谓词；且 M1–M3 新增状态字段后 `stateKey` 与 `dedup-proof` 必须重证。 |
+| 风险 | 下一轮可能通过微调预算或构造孤立浅层种子继续输出“50 万次 / 0 违例 / flags 全 true”的虚假覆盖报告，再次掩盖跨模块联合交错缺陷。 |
+| 修订建议 | 制定 **§5.4 可证明分域 + 联合交错硬性覆盖合同（不要求盲目全笛卡尔积）**：<br>1. **四栏精确计数**：所有事件、IO、恢复、深度统计强制分列 `attempted` / `rejected` / `noop` / `effectiveTransition`，**仅 `effectiveTransition` 计入达标**；<br>2. **二维事务结果覆盖矩阵**：对核心事务族（`ONLINE_ADVANCE`, `OFFLINE_CREATE`, `LOCK`, `OFFLINE_ADVANCE`, `WORLD_TAIL`, `FINAL`, `AD_COMPLETED`, `AD_REWARDED`, `MIGRATE`）均在真实 `STAGED` 在途前置下要求 4 种结果（`OK`, `IO_FAIL`, `UNCERTAIN_APPLIED`, `UNCERTAIN_NOT_APPLIED`）的 `effectiveTransition >= 1`，且 `RECOVER(VALID)`、`RECOVER(NONE)` 在真实 `FROZEN` 前置下均 `>= 1`；<br>3. **数值边界真实命中计数**：分别统计 `H-w ∈ {tol-1, tol, tol+1}`、`w ∈ {H-1, H, H+1}`、单调重置 `m < anchor.m`、`expiresAt + {-1, 0, +1}`、跨业务日、非法/非安全整数的真实有效命中；<br>4. **含微步骤的深度联合样本（双端口）**：`formal` 与 `custom` 双端口**均**须产出满足 `external >= 6`、`flipSeq` 含真实 `H→S→H→S` 4 次可见性翻转、`nonFlipExternal >= 2`、且**同轨迹真实包含内部微步骤**（`steps > external`，至少覆盖 `DEQUEUE_*` + `RESTORE_STEP` + `TX_IO`/`FINAL_IO` + `RECEIPT`）的样本轨迹，并额外设置**受控联合交错域**覆盖 `STAGED` 提交窗 × `HIDE/SHOW` × `RECEIPT` × `RECOVER`/`CRASH` × `DELETE`/`NEWGEN`；<br>5. **全路径逐步 Oracle**：包括 BFS、定向 DFS、种子构建 `build()`（附加种子零拒绝与前置谓词断言）在内的**每一步**均必须执行独立 Oracle，发现违例立即记录最小反例；<br>6. **去重/剪枝同步重证**：将 M1–M3 新增全部状态读点纳入 `stateKey` 并更新 `dedup-proof`；若任何必验桶计数为 0 或预算耗尽导致必验组合未达，脚本退出码与报告状态必须强制标 **`MODEL_BLOCKED`**，严禁宣称 `READY`。 |
+| 合法前置 | 经零拒绝+前置谓词校验的可达种子集合（覆盖 `formal`/`custom` 对齐、合法偏移、未证明自定义、`AD-SHOWING`、`AD-COMPLETED`、`OFFLINE-LOCKED`、`FINAL-PENDING`、`TAIL-PENDING`、`MIGRATE-IN-FLIGHT`、`FROZEN`）。 |
+| 输入及事件序列 | 运行分域枚举 + 联合交错枚举 + 双端口定向深度探索。 |
+| 预期观察 | 全部必验覆盖桶 `effectiveTransition >= 1`；双端口均有含真实微步骤的深度 ≥6（4 翻转 + ≥2 其他外部）样本；DFS 与 BFS 均 0 Oracle 违例；`nodeLimitHit` 如实披露为“有界探索、非全空间完备证明”。 |
+| 目标负控制 | 注入一个只在“第 2 次 HIDE/SHOW 交错 + `STAGED` 提交窗”才触发的缺陷（如陈旧 `AD_REWARDED` 发布 `RUNNING`）→ 联合交错域必须在逐步 Oracle 中真实检出并输出最小反例轨迹。 |
+| 相邻合法对照 | 修复后同一联合交错域 0 违例且全覆盖桶达标。 |
+| 适用阶段 | S1（冻结覆盖矩阵与检验脚本规范）→ S4（最终执行与证据归档） |
+| 边界 | 设计级模型覆盖门禁（原 `TASK-F07-R4.md §5.4` 硬要求）；允许可证明分域，不要求全空间笛卡尔积。 |
+
+---
+
+### ACR-014（P2 · 过度约束清理 · M1/M3/M4）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-014` |
+| 级别建议 | P2 |
+| 类型 | 过度约束 |
+| 对应原缺陷 | `RV4-P2-02`, `RV3-P2-01`, `RV3-P2-02`, `RV5-P1-01` |
+| 对应机制 | M1 / M3 / M4 |
+| 依据 | `5d380120:engine/world.ts:59-69`、`save-retention.ts:51-58`、`application.ts:975-993, 1276-1294, 1360-1364`；`5625bf47:TASK-A2-REVIEW-REWORK.md`（方案 A 负责人决策）；`737c4eb8:TASK-F07-R4.md §2, §5.4` |
+| 当前标准问题 | 若不显式划清过度约束红线，下一轮极易在 6 处出现过度要求：同档 `usedByDay`/`reports` 不可变空；在途 `pendingTx` 期间拒收合法同步通知/回调登记；要求无分域全笛卡尔积或禁用等价 `AUTO` 探索；将完整经济/真实三槽/SDK/真机塞入设计模型；扩大已接受的特殊跨重启限制；把不可追溯治愈的历史缺口（G01/G08 历史）设为新模型永久死锁。 |
+| 风险 | 造成合法冻结行为误红、过度拒绝型假绿、或无依据扩大本轮设计级模型范围导致无限返工。 |
+| 修订建议 | 在下一轮验收标准中明文写入 **6 条非目标/不阻断边界**（完整 A–F 分类见第 8 节）。 |
+| 合法前置 | 见第 8 节各项对应合法冻结场景。 |
+| 输入及事件序列 | (1) 跨 2 业务日合法裁剪旧日 `usedByDay`；(2) `pendingTx` 在途到达同步 `HIDE`/`SHOW`/`RECEIPT`；(3) 冷启动 `CRASH` 触发已接受的特殊跨重启路径。 |
+| 预期观察 | 上述 3 类合法/已接受行为均不被错误拒收或误报违例。 |
+| 目标负控制 | 仅对非法裁剪保留日、非法覆盖在途 `pendingTx`、同进程误用冷启动合成报违例。 |
+| 相邻合法对照 | 严格区分同进程 `RECOVERY_TAIL`（必保）与已接受的跨重启冷启动合成（明确标注 `ACCEPTED_LIMITATION`）。 |
+| 适用阶段 | S1（写入验收契约边界条款）→ S2–S4 全程遵守 |
+| 边界 | 明确区分 B 类模型必验 vs C 类等价抽象 vs D/E 类未来运行时/超范围。 |
+
+---
+
+### ACR-015（P2 · 阶段门禁与证据口径 · S1～S4 / M4）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-015` |
+| 级别建议 | P2 |
+| 类型 | 不可判定 / 证据缺口 |
+| 对应原缺陷 | `RV5-P2-01`（关联 `R4-G09`, `R4-G10`） |
+| 对应机制 | M4 / S1～S4 |
+| 依据 | `5625bf47:TASK-A2-REVIEW-REWORK.md`（RR0 补证 `6e704a1`、RR3-02、RR4）；`737c4eb8:OPEN_DECISIONS_AND_LIMITS.md:18, 25` |
+| 当前标准问题 | 1. S1 缺少防 S2–S4 悄悄放宽断言的锁机制；<br>2. S2→S3 缺少 `ONLINE_ADVANCE` 与 `restore` 顺序骨架接口检查点；<br>3. S4 缺少文档-模型-Oracle 双向机械核对与统一文件计数/源码身份口径（消除 `53 vs 66/67` 与无路径裸 hash/CRLF 歧义）。 |
+| 风险 | 再次出现文档宣称 `EVIDENCE_BLOCKED` 而代码直接 `continue`、证据摘要路径/行数对不上、或检查点后移导致前期轨迹失效。 |
+| 修订建议 | 1. S1 交付冻结版验收规格清单与 `737c4eb8` RED 基线日志，后续改动须显式列变更表由主控审查；<br>2. S4 证据清单强制包含：(a) `diff` 文件计数明确标明精确双端点（如 `f3225d2..CANDIDATE` 与 `737c4eb..CANDIDATE` 分别计数）；(b) `source-identity.txt` 每行含 `完整仓库路径 + 原始字节 Git blob SHA1 + 换行口径(CRLF/LF) + 可选 LF 规范化摘要`；(c) 文档一致性逐条核对表（核查 `R5_B_DESIGN_BASELINE`、`STATE_TRANSITION_SPEC`、`LIFECYCLE_TRANSITION_DESIGN`、`TIME_COORDINATE_PROOF`、`OPEN_DECISIONS_AND_LIMITS`、`INVARIANT_VERIFICATION_MATRIX` 与 `invariants.ts`/`r4-model.ts` 零自相矛盾）；(d) 逐事件 `recs` 轨迹真实写入所有场景 JSON 证据（修复 `rv6-verify.ts:55-62` 定义了 `recs` 字段但未填充的问题）。 |
+| 合法前置 | S4 最终候选冻结快照。 |
+| 输入及事件序列 | 运行最终一键复现脚本生成全量日志、逐事件轨迹 JSON、覆盖报告、`source-identity.txt` 与 `SHA256SUMS.txt`（不含自身摘要）。 |
+| 预期观察 | 全部文本证据 SHA256 与原始字节 Git blob 一一可独立复算；所有场景 JSON 含完整逐事件 `recs`；文档条款与模型代码零冲突。 |
+| 目标负控制 | 任意删去一个 `recs` 数组、漏列路径、或保留一条与代码相悖的文档条款 → S4 核对门禁直接阻断送审。 |
+| 相邻合法对照 | 历史旧证据目录与历史报告保持原字节零修改。 |
+| 适用阶段 | S1（锁定规则）→ S4（最终门禁校验） |
+| 边界 | 本轮设计交付与证据归档门禁（`R4-G09`/`R4-G10`）。 |
+
+---
+
+### ACR-016（P2 · 补证与回归护栏 · M2/M4）
+| 字段 | 内容 |
+|---|---|
+| ID | `ACR-016` |
+| 级别建议 | P2 |
+| 类型 | 验收不足 |
+| 对应原缺陷 | `RV2-P2-01`（`EVIDENCE_PENDING`）、`RV4-P2-01`（`CLOSED_SCOPED_MODEL`） |
+| 对应机制 | M2 / M4 |
+| 依据 | `5d380120:application.ts:645-675, 1360-1370, 1675-1735`、`r4-time-evidence.test.ts:207-210, 270-294`；`737c4eb8:model/src/r4-model.ts:1198-1263` |
+| 当前标准问题 | 1. 对待补证项 `RV2-P2-01`，RR4 提出需“合法可达历史+确认删除/新档与同档世代对照”，但未明确禁止手工拼接非法夹具及需要验证的全部旧档残留字段集合；<br>2. 对已关闭项 `RV4-P2-01`，缺少在 M1/M2 统一队列与 `STAGED` 事务整改后防止退化的最小回归护栏。 |
+| 风险 | `RV2-P2-01` 可能继续以手工夹具补证无法闭环；`RV4-P2-01` 可能在重构 `DEQUEUE_SHOW` 与 `STAGED` 确认时意外退化。 |
+| 修订建议 | 1. **`RV2-P2-01` 补证闭环（不预设重写 NEWGEN 清理实现）**：从 `seedPF` 合法可达事件流完整积累 `reports`、`usedByDay`、`advanceLedger`、`basisLedger`、`notifications`、`claims`、`diag`、`txLog`、已终态广告、`lastCompletedShowVersion`、`migrateRequested` → 执行受控确认删除（含 `READY` 态删档及 `DELETE` 撞在途 `pendingTx` 拒绝对照）→ `NEWGEN` 确认 → 验证全部 12 项历史/内存状态清零、新 `epoch` 独立、旧档延迟 `RECEIPT`/`LAUNCH`/`WATCHDOG`/`TX_IO` 全拒零写入 → 再配相邻对照：同档 `CRASH`（时钟世代变化）保留 `reports`/`usedByDay`/`nextObjectSeq`/`nextSeq`/`lastTerminalSeq`；<br>2. **`RV4-P2-01` 回归保护（维持已关闭，不重开）**：保留原 `POS-RETRY-CLOCK-01`，并在 `STAGED` 模式下加验：(a) 时钟失败零物理写入；(b) 纠正后重复 `SHOW` 恢复恰一份合法报告；(c) 恢复完成后多余重复 `SHOW` 幂等、零额外报告、零额外推进。 |
+| 合法前置 | (A) `seedPF` 经真实事件积累完整历史状态；(B) `STAGED` 模式 `HIDE` 建档后 `SHOW` 遇时钟回拨。 |
+| 输入及事件序列 | (A) 完整历史积累 → `DELETE` 确认 → `NEWGEN` 确认 → 投递旧档延迟异步事件 → 新档正常开展业务；对照同档 `CRASH` 后恢复；(B) `HIDE` → `DEQUEUE_HIDE OK` → `SHOW1(回拨)` → `DEQUEUE_SHOW1`（`CLOCK_ERROR`）→ `SHOW2(纠正)` → `DEQUEUE_SHOW2` 完成恢复 → `SHOW3(重复)` → `DEQUEUE_SHOW3`。 |
+| 预期观察 | (A) 新档全量隔离零污染，同档 `CRASH` 不丢 `reports`/`usedByDay`/序列；(B) 仅产生 1 份合法报告，时钟失败零写入，`SHOW3` 幂等。 |
+| 目标负控制 | 注入 `NEWGEN` 保留任意一项旧账本/报告/配额（`MUT-13` 扩展），或 `CRASH` 清空 `usedByDay`（`MUT-15`），或重复 `SHOW` 合并吞掉纠正后重试 → 目标负控制必检出。 |
+| 相邻合法对照 | 未 `DELETE` 时直接 `NEWGEN` 返回 `NOT_DELETED` 且零写入；合法 `DELETE → NEWGEN` 新建首条广告 `REWARDED`。 |
+| 适用阶段 | S2（护栏回归）→ S4（完整补证交付） |
+| 边界 | 模型必验（设计级隔离与重试语义）；真实两阶段 `deleteEvidence`/token 哈希校验归 R5-B。 |
+
+---
+
+## 8. 过度约束专项分析（A–F 六分类）
+
+按要求将本轮涉及的所有关键要求归类为 **A–F** 六类，明确划出“禁止放宽的硬门禁”与“禁止误扩大的过度约束”：
+
+| 类别 | 定义 | 具体条目清单 |
+|---|---|---|
+| **A. 冻结契约强制要求** | 来自 `5d380120` / `03c64fc6` 源码、公共契约与 `FINAL_DESIGN_SPEC`，不可更改 | 1. 公共接口/错误码/`AdProvider`/`SaveEnvelope`/三槽协议/原测试断言零修改；<br>2. 两档时钟门禁：`hideTask`/在线 `H-w<=tol`，`restoreForeground`/删档/恢复 `w>=H`（`CLOCK-R01`）；<br>3. `offline.target` 一次性锁定、`settledUntil<=min(target,deadline)`、`cursor` 可越 `deadline`、`lostMs=max(0,cursor-deadline)`、`LOCK` 更新 `highWater`/`lastWall` 且 `lastWall<=highWater`；<br>4. `ads.quotaDay === businessDay(cursorMs)`（UTC+8）、`retainedQuotaDays` 合法日边界裁剪（`world.ts:60-67`、`save-validation.ts:554-599`）、`AD_COMPLETED`→`AD_REWARDED` 双物理提交、序列 `nextSeq`/`lastTerminalSeq` 邻接不变量；<br>5. 同步 `onHide`/`onShow`/`registerAdResult` 允许在写盘期间到达；已登记回调不可事后重判；`report.sessionId !== offline?.id`；<br>6. 合法 `A–H` 恢复分类与负责人已接受的特殊跨重启限制精确范围（不扩大、不改 `SaveEnvelope`）。 |
+| **B. 本轮设计级模型必验** | F07-R4 参考模型与独立 Oracle 必须可执行证明的内容 | 1. `confirmed`/`persisted`/`pendingTx` 三层物理事务分离（含 `ONLINE_ADVANCE`）与 4 种 IO 结果、`RECOVER(VALID/NONE)` 语义；<br>2. 单一 FIFO 执行者互斥、实例级 `txId`、强制来源凭证（`epoch/processInstance/requestId/pendingLaunch`）、统一 `publishRunning`；<br>3. 全建档两档门禁、7 观察入口广告失证与隔离重建、冻结恢复顺序与 `away` 存活窗口、`direct`/`provider` 入口规范、`expiresAt±1`/等号；<br>4. 无自证漏洞的独立逐步 Oracle（`INV-T01..T18` 非空前提 `applicableHits>=1` + 目标负控制 + 拒绝三元组 + 截断 `EVIDENCE_BLOCKED`）；<br>5. §5.4 双端口可证明分域+联合交错（含微步骤的深度 6+ 样本、二维 `(txKind, outcome)` 矩阵、有效/拒绝分列统计、更新后 `dedup-proof`）；<br>6. 原 19 项（18 OPEN + 1 已关闭回归）、12 REV、MR2/MR3 及全部既有有效验证资产回归。 |
+| **C. 可证明的等价抽象** | 允许在设计级模型中采用的抽象，不得过度要求实现细节 | 1. **物理存储抽象**：用 `confirmed`/`persisted`/`pendingTx` 三状态 + 4 种 IO 结果等价抽象三槽原子提交，无需在模型中模拟三槽文件 JSON/哈希/rename；<br>2. **经济摘要抽象**：用 UTC+8 `quotaDay`、`SPEED` 发起日计数、`GOLD` 报告 `adClaimed` 一次性键、`adRewardGold` 占位值抽象经济规则；<br>3. **`AUTO` 快捷执行器**：若保留，经双模拟投影证明与 `STAGED` 全 `OK` 等价即可作辅助探索（但严禁计入故障/交错覆盖）；<br>4. **§5.4 分域探索**：允许按可达窗口做可证明的子域分解 + 受控联合交错域，**不要求**无意义全空间笛卡尔积穷举；<br>5. **双入口模型抽象**：`direct`/`provider` 可共用核心状态转换，仅需在入口适配层显式区分并验证两者的调度/事件时序差异；<br>6. **删档挑战抽象**：模型只需表达“确认删除后才允许 `NEWGEN`”及 `READY`/`FROZEN` 边界，无需实现真实 `evidenceHash`/加密 token。 |
+| **D. R5-B 生产运行时必验** | 必须留到未来获授权的 R5-B 真实代码与测试阶段验证，本轮保持 `NOT_RUN` | 1. 真实三槽 `SaveRepository` 原子写盘、崩溃盘恢复、`SAVE_UNCERTAIN`/`CONFLICT`/`CORRUPT_MARKER` 物理故障注入；<br>2. 真实 `GameApplication` + `SerialQueue` + `FakeLifecycle` + `FakeAdProvider` 的 `GATE-ORIGINAL 11`、`GATE-A1 8`、`GATE-A2 3`、`GATE-REG140`、`verify:be009 246/246` 与 `r4-time-evidence.test.ts` 全绿；<br>3. 真实完整经济公式、BAIT/RESET/EXTENSION 配额组与真实 `offlineGold` 数值核算；<br>4. 真实 `trimSaveHistory`/`trimLedger`/`archiveProtected` 与 `migrateConfiguration` 数据迁移。 |
+| **E. 超出当前授权范围** | 本轮与 R5-B 初期均严禁纳入或扩大 | 1. 生产源码（含 `application.ts`/`ad-time.ts`）、公共契约、配置、原测试的任何修改；<br>2. 真实微信小游戏 SDK、真机文件系统、Android/iOS 真机、24h 性能/内存压测、`ISS-005`、可靠存储锁、`IF-012`、FE-004、正式发行隔离；<br>3. 试图通过修改 `SaveEnvelope` 持久化 `tail`/`diag`/`advanceLedger` 来消除已接受的特殊跨重启风险；<br>4. 试图在下一轮整改中伪造/补齐历史已定案的治理缺口（G01 历史授权时序、G08 历史 ZIP/1242 撤回）。 |
+| **F. 需要负责人裁决（`OWNER_DECISION_REQUIRED`）** | 发现的潜在冻结冲突或未决设计口径，不得由模型/设计者自行拍板 | 1. **`ad-time.ts:150` `suspended` 保留 vs 清理**：冻结源码在 `basis === undefined` 且 `project` 失败时保留 `this.suspended = source`，而新设计 `PF-1b` 为杜绝失证复活要求清空 `suspended`。若 S3 核验发现两者在任何冻结测试中冲突，需负责人裁决；<br>2. **`OBS-03` 迁移队列非对称**：直接 `MIGRATE` 遇排队 `SHOW` 拒绝 vs 恢复内嵌 `MIGRATE` 允许带排队 `SHOW` 迁移，是否维持现状或收紧需负责人确认；<br>3. **`application.ts:1512` `!foreground` 时 `upgradeSaveConfiguration` 行为**：冻结源码在 `FINAL` 后若已 `!foreground`，`concludeAdsOnRecovery` 早退但 `upgradeSaveConfiguration` 未检查 `!foreground`，设计模型将其改为 `DEFER` 是否视为允许的 R5-B 行为修正，需主控/负责人确认；<br>4. **历史 `G01`/`G08` 缺口在最终送审时的放行口径**：明确以“本轮新增交付 100% 满足 + 历史缺口显式留档不追溯治愈”作为 `G01`/`G08` 复审条件（避免死锁）。 |
+
+---
+
+## 9. G01～G10 门禁覆盖评估
+
+| Gate | RR4 当前状态 | 结合 ACR-001～016 后的充分性评估与必补条款 |
+|---|---|---|
+| **R4-G01 基线权限** | `PARTIAL`（历史缺口保留） | 充分性满足，须明确下一轮仅验收本轮授权/身份/接手/白名单/受保护路径零 diff，历史缺口留档不构成无解死锁（`ACR-014`）。 |
+| **R4-G02 缺陷追踪** | `REWORK_REQUIRED` | 需补充全部 19 项（18 OPEN + `RV4-P2-01` 回归保护 + `RV2-P2-01` 可达历史补证）与原 12 REV、MR2/MR3 的一一映射，禁止手工非法夹具（`ACR-016`）。 |
+| **R4-G03 契约** | `DESIGN_BLOCKED` | 必须补齐 4 处与冻结源码直接挂钩的验收点：`hideTask` vs `restoreForeground` 两档阈值（`ACR-006`）、`LOCK`/`FINAL` 的 `lastWall`（`ACR-001`）、`FINAL→CONCLUDE→MIGRATE→RUNNING→RESUME` 顺序（`ACR-008`）、`retainedQuotaDays` 合法日裁剪（`ACR-011`），以及 `F` 类 3 处待确认点。 |
+| **R4-G04 状态/坐标** | `REWORK_REQUIRED` | 需通过 `ACR-001`～`ACR-008` 补齐三层事务状态、异步实例凭证、7 入口失证封口与统一 `publishRunning` 规格。 |
+| **R4-G05 模型** | `REWORK_REQUIRED` | 必须要求 `STAGED` 为权威事务语义、补 `ONLINE_ADVANCE`、验证 `AUTO` 投影等价且与覆盖统计隔离，并在所有场景 JSON 中保存真实逐事件 `recs`（`ACR-002`, `ACR-015`）。 |
+| **R4-G06 不变量/负控制** | `REWORK_REQUIRED` | **当前最大缺口所在**：必须先修 `invariants.ts` 的 5 处 Oracle 漏洞（`ACR-009`）、补报告覆盖与截断 `EVIDENCE_BLOCKED`（`ACR-010`）、去 `usedByDay` 过度约束（`ACR-011`），并实行 `applicableHits >= 1` + `oracleTargetDetected` + 拒绝三元组（`ACR-012`）。 |
+| **R4-G07 组合覆盖** | `MODEL_BLOCKED` | 必须按 `ACR-013` 补齐双端口（`formal`+`custom`）、四栏计数、二维 `(txKind, outcome)` 矩阵、含微步骤深度 6+ 样本、DFS 逐步 Oracle、种子零拒绝及同步更新 `dedup-proof`。 |
+| **R4-G08 历史/回归计划** | `PARTIAL`（历史缺口保留） | 充分性基本满足；须显式确保原 15 MUT / 34 probe / 16 pos / boundary / dedup / CP0–CP4 有效断言零削减，且严格区分历史、模型与未来 R5-B（`NOT_RUN`）。 |
+| **R4-G09 文档与风险** | `DESIGN_BLOCKED` | 需在 S4 增加文档-模型-Oracle 双向机械核对表，彻底消除 `OPEN_DECISIONS` 截断口径、恢复顺序、`basis=null`、`AUTO` 定位四处自相矛盾（`ACR-015`）。 |
+| **R4-G10 远端交付** | `PARTIAL` | 须在 S4 强制双端点文件计数、带完整仓库路径与 CRLF/LF 口径的 `source-identity.txt`、完整逐文件 `SHA256SUMS.txt`（`ACR-015`）。 |
+
+---
+
+## 10. 原任务书 §5.4 组合覆盖要求评估
+
+对照 `737c4eb8:reports/backend/BE-010-R5/TASK-F07-R4.md §5.4` 的硬性验收下限，逐项核验当前 RR4 拟定标准与缺口：
+
+| §5.4 硬性要求 | RR4 标准覆盖情况 | 评估与可判定修订要求（`ACR-013`） |
+|---|---|---|
+| 可达种子（对齐/偏移/未证明自定义/在途 offline/活动广告/恢复/迁移窗口） | 方向已提，但未规范种子合法性核验与 `custom` 端口 | 强制 `build()` 逐步零拒绝+零违例+目标前置谓词断言；必须包含 `formal` 与 `custom` 两类端口种子。 |
+| 深度 ≥6 外部事件（含 ≥4 次真实 `HIDE`/`SHOW` 翻转 + ≥2 其他外部事件）且含关键内部微步骤 | 已指出当前样本缺微步骤、扩展域 `maxExternal=4` | **严禁**“深度样本来自旧无微步骤域、故障样本来自浅层域”的拼凑；必须产出**同轨迹内** `external >= 6`、`H→S→H→S` 4 翻转、`nonFlipExternal >= 2` 且 `steps > external`（真实含 `DEQUEUE_*` + `RESTORE_STEP` + `TX_IO`/`FINAL_IO` + `RECEIPT`）的双端口样本。 |
+| 关键时间边界（`0/1/100/300/3000/59999/60000/60001/65000ms`、`tol±1`/等号、`H±1`/等号、非法值、单调重置、跨业务日/GOLD） | 已提时钟边界，但缺少与事件名脱钩的数值命中指标 | 禁止用“发过 `TICK` 和 `RECEIPT`”判 `clockRollback=true`；必须记录每个数值边界的真实有效命中次数 `>= 1`。 |
+| 四种事务结果、`RECOVER(VALID/NONE)`、`CRASH`、`DELETE`/`NEWGEN` | 已指出仅覆盖 3 种 `txKind` | 必须展开为 **9 核心事务 × 4 结果 = 36 格二维覆盖矩阵**，每格在真实 `STAGED` 在途前置下 `effectiveTransition >= 1`；`RECOVER(VALID/NONE)` 在真实 `FROZEN` 前置下均 `>= 1`。 |
+| `direct`/`provider` 双入口语义等价 | 仅在 M3 提及，未纳入 M4 覆盖检查 | 模型层可共享转换，但必须分别验证 `direct` 与 `provider` 入口适配规范（尤其 `FINAL` 屏障第二次 `HIDE` 与 `provider` 经 `tick` 推进时序）。 |
+| 去重/剪枝依据、统计拆解与有界披露 | 已要求分开统计拒绝/无变化/有效、检验去重 | 必须拆四栏计数；M1–M3 新增全部读点同步更新 `stateKey` 与 `dedup-proof`；DFS 全步调用 Oracle；任何必验桶为 0 强制 `MODEL_BLOCKED`。 |
+| 不要求无意义全笛卡尔积 | 已明确允许分域+联合交错 | **确认保持**：以“可证明子域 + 受控联合交错域”满足 §5.4，不通过盲目扩大节点预算冒充覆盖。 |
+
+---
+
+## 11. 必须保留的已有修复及验证资产
+
+下一轮整改与验收**不得删减、不得降低断言、不得回退**以下已有效资产：
+
+1. **已验证有效的设计机制方向**：
+   - `offline.target` 一次性锁定与不可变（`MR2-P1-01`、`CP2-TARGET-*` 同入口样本绑定方向）；
+   - 独立对象身份序列 `nextObjectSeq` 与 `sessionId → reportId` 派生（`MR2-P1-03`）；
+   - `A–H` 恢复责任分类框架与负责人已接受的特殊跨重启限制边界（`BE-010-F07-R4-OWNER-DECISION-02`）；
+   - 重复 `SHOW` 入队与时钟纠正后重试出口（**已关闭项 `RV4-P2-01` / `POS-RETRY-CLOCK-01`**，仅增补回归护栏）；
+   - `away` 存活不再要求 `!visible` 导致的 `FINAL` 前回调端点修复（`CP2-AWAY--1/0/+1`）；
+   - `NEWGEN` 既有清理清单方向（`RV2-P2-01` 待补证，不预设重写）；
+   - 业务日 UTC+8 滚动、SPEED 发起日归属与 GOLD `reportId` 一次性键方向（`CP3-DAYROLL-*`、`CP3-FROZEN-INEQ`）；
+   - `CONTRACT_TRACEABILITY` 已纠正的 `settledUntil<=min(target,deadline)` 不等式与 `R5_B_DESIGN_BASELINE` 唯一入口/历史优先序。
+2. **必须保留的验证与历史资产**：
+   - 原 `12 REV`（`REV-01..12`）、`16 INV`（`INV-T01..T16`）+ 新增 `INV-T17`/`T18`、原 `MR2/MR3` 全部发现；
+   - 原 `15 mutations`（`MUT-01..15`）、`34 violation probes`、`16 positive cases`、`2 legal controls`、`boundary.ts`（30+ 边界）、`dedup-proof.ts`（14 对）及 CP0–CP4 已有效的定向场景；
+   - 原历史证据与未来 R5-B 回归基线：`GATE-ORIGINAL 11`、`GATE-A1 8`、`GATE-A2 3`、`GATE-REG140`、`verify:be009 246/246`、原 Gemini R4 61/61、复跑 8/8、A1 4/4、A2 6/6；
+   - 全部已登记历史保留项：`OBS-01`/`OBS-02`/`OBS-03`/`OBS-REW-01`、`MODEL_PARTIAL`、`NOT_RUN`、`G01`/`G08` 历史缺口。
+
+---
+
+## 12. 下一轮最小必要验收标准修订建议（可直接供主控吸收）
+
+在向负责人申请下一轮整改执行授权前，建议 GPT-6.2 主控将以下 **8 条最小必要修订** 合并入最终验收标准（不新增多余开发范围）：
+
+1. **先补独立 Oracle 5 处防假绿补丁（`ACR-009`）**：升级 `checkTransition(pre, ev, stepResult, cfg)`；删除 `INV-T14` 对 `cleanAtSubmit` 的信任；独立重算 `INV-T04`；将 `INV-T16`/`INV-T07` 冷启豁免限定为当次 `ev.k === 'CRASH'`；补 `INV-T01` 对 `PROVEN` 的 `createdAt<=cursor` 与 wall-only `AWAY_WALL` 核验；强制拒绝事件零写入检查。
+2. **明确 M1 三层事务状态与全事务集合（`ACR-001`, `ACR-002`）**：要求可观察区分 `confirmed`/`persisted`/`pendingTx`；明文规定 `RECOVER(NONE)` 保持 `FROZEN`；纳入 `ONLINE_ADVANCE`（不再用 `MIGRATE` 冒充 `TICK` 失败）；补 `LOCK`/`FINAL` 的 `lastWall` 断言；为 `AUTO` 加上投影等价证明与覆盖隔离规则。
+3. **划清 M2 同步到达 vs FIFO 互斥与异步三态凭证（`ACR-003`, `ACR-004`, `ACR-005`）**：允许同步 `HIDE`/`SHOW`/`RECEIPT` 在 `pendingTx` 在途到达入队，禁止 FIFO 出队/错 `txId` IO/`DELETE` 覆盖在途；强制 `(epoch, processInstance, requestId, pendingLaunch)` 来源凭证；统一 `publishRunning` 与恢复内嵌迁移门禁。
+4. **拆分 M3 两档建档门禁并固化冻结屏障顺序（`ACR-006`, `ACR-007`, `ACR-008`）**：明文分开 `hideTask`（`H-w<=tol`）与 `restoreForeground`（`w>=H`）；枚举 7 观察入口失证；固化冻结 `FINAL→CONCLUDE→MIGRATE→RUNNING→RESUME` 顺序、`r4-time-evidence.test.ts` 真实 `E`/`F` 及 `direct`/`provider` 联动用例、以及“历史报告+普通失败 → F 类”对照。
+5. **收口报告覆盖与合法配额裁剪（`ACR-010`, `ACR-011`）**：`tileOk=false` 与 `ONLINE`/`AD_MAPPING` 立即判违例；报告创建当步截断必报 `EVIDENCE_BLOCKED`（创建期验证后远期截断合法）；执行严格 `quota.day === businessDay(cursor)`、`retainedQuotaDays` 合法裁剪与 `save-validation.ts:151-167` 广告序列邻接不变量；**删除 `invariants.ts:381` 过度约束**。
+6. **实行非空与目标检出机审合同（`ACR-012`）**：18 条 INV 全部 `applicableHits >= 1`；负控制以 `oracleTargetDetected === true` 判定；拒绝事件全验三元组。
+7. **实行 §5.4 双端口结构化覆盖协议（`ACR-013`）**：`formal`+`custom` 双端口、四栏计数、9×4 二维 `(txKind, outcome)` 有效命中、含真实微步骤深度 6+ 样本、受控联合交错域、DFS 逐步 Oracle、同步 `dedup-proof`、必验桶为 0 强制 `MODEL_BLOCKED`。
+8. **锁紧 S1–S4 阶段切换与交付口径（`ACR-014`, `ACR-015`, `ACR-016`）**：S1 先锁独立验收与 `737c4eb8` RED 基线；S2→S3 核验 `ONLINE_ADVANCE` 与 `restore` 顺序骨架；补 `RV2-P2-01` 可达历史补证与 `RV4-P2-01` 回归护栏；S4 强制逐事件 `recs`、双端点文件计数、带路径 `source-identity.txt` 与文档-模型双向核对表；同时明文排除 6 类过度约束。
+
+---
+
+## 13. 材料缺失、未执行事项及待负责人裁决事项
+
+### 13.1 材料缺失
+- **无关键材料缺失**。本轮所需的 10 个固定 Git 对象、`main` 治理材料、`5625bf47` 动态任务书、`737c4eb8` 候选文档/模型/证据、`5d380120` 冻结生产源码与测试、`03c64fc6` BE-009 冻结基线全部在本地验证可读。
+
+### 13.2 本轮未执行事项（`NOT_RUN`）
+- 实时 GitHub 远端网络查询（`NOT_RUN`，本地严格只读未执行 `fetch`）；
+- 候选模型动态复跑、S1 探针动态执行、生产测试/隔离复跑（`NOT_RUN`，本轮严格只读静态专项复核）；
+- 真实三槽存储故障注入、真实微信广告 SDK/时间采样、Android/iOS 真机、24h 性能与内存压测、平台数据清除、正式发行隔离、`ISS-005`、`IF-012`（均维持 `NOT_RUN`）；
+- CP0–CP3 全部历史证据逐文件独立 SHA256 复算及历史 ZIP/1242 复算（维持既有历史状态，本轮 `NOT_RUN`）。
+
+### 13.3 待负责人裁决事项（`OWNER_DECISION_REQUIRED`）
+1. **批准修订后的验收标准并决定是否启动下一轮执行授权**：审定本报告 `ACR-001`～`ACR-016` 修订条款后，由主控 `GPT-6.2` 形成最终整改验收标准，再由负责人另行明确授权执行模型与写入范围。
+2. **三项潜在冻结边界确认（见第 8 节 F 类）**：
+   - `ad-time.ts:150` 在 `basis === undefined` 且 `project` 失败时清理 `suspended`（防旧失证基座复活）与原冻结源码保留 `suspended` 的边界（若 S3 核验与任何冻结测试冲突则必须由负责人裁决）；
+   - `OBS-03`（直接 `MIGRATE` vs 恢复内嵌 `MIGRATE` 遇排队 `SHOW` 的非对称）是否维持现状或收紧；
+   - `application.ts:1512` 在 `FINAL` 后已 `!foreground` 时执行 `upgradeSaveConfiguration` vs 设计改为 `DEFER` 的 R5-B 行为边界确认。
+3. **历史 `G01`/`G08` 缺口放行口径**：确认下一轮交付在满足“本轮新增交付零缺口 + 历史缺口显式留档”前提下，不被历史不可追溯项永久阻断送审。
+
+---
+
+## 14. 最终专项结论
+
+**`ACCEPTANCE_CRITERIA_REWORK_REQUIRED`**
+
+- **裁决理由**：RR4 提出的 M1～M4 / S1～S4 总体整改方向与工作包划分准确，抓住了 `737c4eb8` 候选的主要残余缺陷，但当前拟定验收标准在 **M4 独立 Oracle 防假绿（发现 `invariants.ts` 5 处未封堵的自证/绕过漏洞）**、**M1 三层确认语义与 `RECOVER(NONE)`/`ONLINE_ADVANCE`/`lastWall` 边界**、**M2 同步通知到达 vs FIFO 互斥与异步实例凭证**、**M3 两档建档阈值区分与冻结屏障联动**、**§5.4 双端口二维覆盖合同**、以及 **过度约束清理（尤其 `invariants.ts:381` 与冻结日裁剪冲突）** 上仍存在 10 项 P1 与 6 项 P2 级缺口/歧义（`ACR-001`～`ACR-016`）。若不先按第 12 节修订验收标准即启动下一轮整改，仍有较高概率产生新一轮假绿或阶段返工。
+- **状态与交付声明**：
+  - 本结论**仅针对 RR4 整改验收标准本身**，不代表 `737c4eb8` 候选通过审核，不关闭任何既有缺陷，不构成正式独立审核或新执行授权；
+  - 本会话严格只读，未修改本地任何文件或 Git 引用；
+  - 完整接手声明与本原始报告现交由项目负责人转交 `GPT-6.2` 主控进行原样代归档与远端核验（归档完成前本报告为 `GITHUB_SYNC_PENDING`）。
+
+### 原始报告结束
