@@ -21,3 +21,14 @@
 - 固定依赖：FE-003 R3 代码 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；UI-001 设计 `027fe25b21d6c136c1bcf1c93102bc01a612556f`、裁决 `2bba76e54153f9e323b21601e7cb6180f277c23a`；P0 实测 `dd48d8b1027c1976c47296565cc72c04a43b7b09`、裁决 `96adda3a60da6feb273e79066079f537c35488d5`；BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4`、归档 `f152de61fd5a4adeba14991e5dc3489d92eb0105`；BE-010 `3337c9303d2f4107d13264f8287f83fd6443ceda` 暂停。实际任务基线继承 BE-009 冻结代码，相对 FE-003 R3 实际代码的差异全在前端报告路径，冻结保护路径差异为空。
 - 本地仅只读盘点既有工作区，旧审核目录原有 31 个未跟踪文件。此次提交用独立归档副本 `E:\idle-fishing-fe-ui-001-r0-archive`。接手推送及独立读回前，开发副本、材料、R0 构建与运行均待办。
 - 后续仅在独立工作区按锁文件及现有脚本准备和验证。由 Codex 独占 Git 提交与推送，Gemini 进入同一在线工程协作流程。Gemini 实际型号、会话与该工作区的读写核验待本人接手声明及远端读回。当前实现未启动。
+
+## FE-UI-001-CODEX-R0-READY-01 · 2026-12-12 22:56:15 Asia/Taipei
+
+- 状态 `FE_UI_001_ENGINEERING_READY / GEMINI_HANDOFF_PENDING`。依据负责人启动授权及 `FE-UI-001-CODEX-R0-HANDOFF-01`。Codex 接手 `2f8f17fbdef235db4dd0e05e930b2ddfc2bf1c6c` 已独立读回；本事件归档前的工作区与构建检出均使用该 HEAD。实现未开始，独审 UNASSIGNED。
+- Gemini 开发工作区 `E:\idle-fishing-fe-ui-001`，分支 `dev/fe-ui-001`，Cocos 工程子目录 `apps\game-client`。已验证本机可读取该工程，能以读写权限打开 `MainGameShellView.ts`，受控文件字节未改变。开发副本 `npm ci` 和既有 `sync-be009-runtime.mjs --build` 退出码均为 0。Gemini 本次实际平台、会话及独立工程读写须本人接手时确认，历史 UI-001 静态设计授权不适用于本轮代码。
+- 材料 `E:\idle-fishing-fe-ui-001-materials`，入口 README.md。清单 102 个来源文件逐文件 SHA-256 校验通过，8 张概念稿和 12 张 P0 实测截图齐全。概念稿、DESIGN.md 与 ASSET_LIST.md 共 10 个设计原件还与本机 Gemini 原始交付比对一致。UI-R01～04 已核对 TASK.md §3，原证据限制保留。排除动态任务 EVENTS.md 后的固定 SHA-256 清单摘要 `034e8b3d25c6958040731f6cf9de6dc4716064a9ca6694c25841f4ccaffa2f78`；本事件读回后同步更新本地动态记录和清单。
+- 独立构建 `E:\idle-fishing-fe-ui-001-r0-build`，detached HEAD `2f8f17fbdef235db4dd0e05e930b2ddfc2bf1c6c`，非报告内容等同 FE-003 R3 代码 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`。Git 2.50.1.windows.1、Node v24.20.0、npm 11.4.2、TypeScript 5.9.3、Cocos Creator 3.8.8、Chrome 158.0.8127.108。锁文件安装、唯一目标 `web-mobile-fe003-dev` 构建、最终产物校验及客户端 `tsc --noEmit` 均退出 0。Cocos 原始退出码 36 由现有脚本判定成功。最终包 25 文件、2668397 字节，包体 SHA-256 `030b13e8f34888eeb361397a97e781c2b0667bf43cb3aa4b38e41487565fd7e5`。
+- 浏览器冒烟：独立 Chrome profile，430×900，普通 URL `http://127.0.0.1:8766/`、默认时间和自动 tick。实际进入现有主页，`Fe003DevBootEntry`、`EXPLICIT_DEV_REAL_ENGINE`、BE-009、存储 READY，真实 IndexedDB 读写和 Web Locks 可用。无脚本异常，现有 favicon 404。专用进程验证完毕后关闭，保留新档及证据于外部目录。
+- BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 为任务基线祖先，冻结保护路径零差异；运行时 160 文件指纹核验通过，摘要 `3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9`。独立开发与构建副本非忽略工作树干净。BE-010 保持暂停。
+- 外部证据 `E:\idle-fishing-fe-ui-001-evidence`。R0_SHA256SUMS.txt 核对 13 个实际日志、校验 JSON 及截图，清单 SHA-256 `3fe33e3777380002aaa61487f4bd10fa0f94a7b64f453ffe6e6c2fedef8b1bf5`。R0 仅验证现有基线，A–D、V01～10 实现候选验收、历史全套回归、真机、微信包与正式发行仍待对应阶段。
+- 下一道门禁：Gemini 在共享的在线本地工程会话提交实际身份、工作区读写与接手声明，由 Codex 原样归档并读回后方可修改工程。Codex 为唯一 Git 提交/推送者。当前其他缺失或待同步事项 NONE（限 R0，本事件同步结果以实际读回为准）。
