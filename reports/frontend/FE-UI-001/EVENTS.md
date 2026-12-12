@@ -32,3 +32,12 @@
 - BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 为任务基线祖先，冻结保护路径零差异；运行时 160 文件指纹核验通过，摘要 `3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9`。独立开发与构建副本非忽略工作树干净。BE-010 保持暂停。
 - 外部证据 `E:\idle-fishing-fe-ui-001-evidence`。R0_SHA256SUMS.txt 核对 13 个实际日志、校验 JSON 及截图，清单 SHA-256 `3fe33e3777380002aaa61487f4bd10fa0f94a7b64f453ffe6e6c2fedef8b1bf5`。R0 仅验证现有基线，A–D、V01～10 实现候选验收、历史全套回归、真机、微信包与正式发行仍待对应阶段。
 - 下一道门禁：Gemini 在共享的在线本地工程会话提交实际身份、工作区读写与接手声明，由 Codex 原样归档并读回后方可修改工程。Codex 为唯一 Git 提交/推送者。当前其他缺失或待同步事项 NONE（限 R0，本事件同步结果以实际读回为准）。
+
+## FE-UI-001-GEMINI-IMPLEMENTATION-HANDOFF-01 · 2026-12-12 23:21:32 Asia/Taipei
+
+- 依据 `FE-UI-001-OWNER-STARTUP-01`、`FE-UI-001-POINTER-READY-01`、`FE-UI-001-CODEX-R0-READY-01`、TASK.md §4 及 PM-002 §2–5。交接前事实：远端 `dev/fe-ui-001`、本地归档及开发工作区 HEAD 均为 `dc9cca0f7ee8ffef2ea4578e65d8cbc46a096f81`，单父 `2f8f17fbdef235db4dd0e05e930b2ddfc2bf1c6c`。实际 main `cffdf148d2693914326aba8696452d2f55058572` 已登记唯一任务指针。负责人本次未同步授权、角色及关键决定为 NONE，仅限 FE-UI-001。
+- Gemini 由待实际接手转为本任务唯一前端及视觉资源实现者。本人于 2026-12-12 23:09 Asia/Taipei 接手，声明当前宿主 Model Selection 为 `Gemini 4 Neon (High)`，与负责人指定的 Gemini Neon High 一致；会话 `169ea1b6-a633-4257-986d-ce402b8b66d4`，账号共享额度、任务专属额度及服务档位均为 UNKNOWN。身份依据为负责人授权与本人实际宿主自述。原始声明 [GEMINI_HANDOFF.md](GEMINI_HANDOFF.md)，来源 `E:\idle-fishing-fe-ui-001-evidence\GEMINI_HANDOFF.md`，10563 字节，原始 SHA-256 `601ee9d6ef2f3496b8978829cc323a8c9d8b793b931056cb033f7fb9145b20fb`。
+- Codex 继续担任唯一 Git 提交及推送者，宿主 turn_context 为 `gpt-6.2-sol` / `high`，会话 `01a26a09-5166-7b72-b57f-2214b0d341ea`，服务档位与任务专属额度 UNKNOWN。账号共享额度快照 5 小时已用 55%，7 天已用 9%。GPT-6.2 主控，正式独审 UNASSIGNED。
+- Gemini 声明在 `E:\idle-fishing-fe-ui-001\apps\game-client` 对真实源码执行读写句柄探针，只读取 64 字节，且在外部证据目录完成临时文件写入、读回与删除。Codex 独立在同一工程重查读写句柄和 `MainGameShellView.ts` 前后 SHA-256 `5164000970e4cdcb85cf7b0c638333de590af6ebca98b931c1858b84dfd6ac3c`，临时探针已不存在。Cocos 工程元数据 3.8.8，依赖存在。归档前两份工作树干净，受控源码较 FE-003 R3 固定代码 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3` 零差异，BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 为祖先。BE-010 `3337c9303d2f4107d13264f8287f83fd6443ceda` 保持暂停。
+- 接手前材料 102/102 SHA-256 复验匹配，完整清单摘要 `e4ce185fc3b31ac9612892bc15884949846c96830d177dae9c5af363fbeda96b`；101 个固定文件按原始清单行序 UTF-8/LF 的摘要 `034e8b3d25c6958040731f6cf9de6dc4716064a9ca6694c25841f4ccaffa2f78`。接手声明所列 FE-003、UI-001、P0、BE-009、PM-004 固定提交与 R0 归档一致。同步本事件后，动态记录和原始声明进入本地材料清单，101 个固定文件保持原样。
+- 授权沿用 TASK.md 的白名单、UI-R01～04、GAP-01～05 延期、现有构建与存档门禁。在线工程协作中 Gemini 实现，Codex 原样归档，工作区串行移交。此提交仅保存原始声明并追加事件。完成远端读回和最新 HEAD 同步后，状态为 `FE_UI_001_IMPLEMENTATION_AUTHORIZED / CHECKPOINT_A_READY`，即可以开始 A 基础视觉工程。A 的实现及测试在此次接手中均未开始。
