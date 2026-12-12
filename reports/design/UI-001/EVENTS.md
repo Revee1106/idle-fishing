@@ -45,3 +45,31 @@
 - 来源：main `15eef1ab92487331132f66011b4ae4ebcd8fa8d1`（治理、v0.2 产品基线）；P0 裁决 `96adda3a60da6feb273e79066079f537c35488d5`、报告与脱敏证据 `dd48d8b1027c1976c47296565cc72c04a43b7b09`；FE-003 R3 源码 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`、实施报告与裁决 `1df727d46759f5e0427a20c6e6f21c13722fa571`；BE-009 正式接口及工程契约 `03c64fc6e1057c9cee8c813450d1b43b447384f4`（含有效补充 22/23）、冻结归档 `f152de61fd5a4adeba14991e5dc3489d92eb0105`；DESIGN-001 原冻结 `b3b1e8d755b4149929449ff717f57409d24d3b72`；PM-004 路线 `f3a8e4fa6cbace154a45115ba35cf90a2358ab33`。BE-010 `3337c9303d2f4107d13264f8287f83fd6443ceda` 的 RR4 S1 保持暂停。
 - `E:\idle-fishing-playable-p0` 复核为固定 FE-003 R3 代码 SHA、detached HEAD、干净，可供 Gemini 只读查阅完整前端。已分清冻结规则、历史待决事项及隔离开发夹具数值。现有工作区、业务源码、正式配置、契约、构建脚本和测试保留。
 - 状态 `UI_001_MATERIALS_READY / GEMINI_DESIGN_HANDOFF_PENDING`。本轮固定材料缺失 NONE，已知其他未同步事项 NONE（限 UI-001）。待 Gemini Neon High 按任务书和授权提交实际接手声明、设计候选及静态稿，正式独审 UNASSIGNED。当前提交的实际远端 SHA 与读回结果在本地 README 和交付消息登记。
+
+## UI-001-GEMINI-OFFLINE-HANDOFF-01 · 2026-12-12 22:04 Asia/Taipei（作者所述）
+
+- 原始接手声明见 [concept/HANDOFF.md](concept/HANDOFF.md)。Gemini Neon High 为负责人指定的离线视觉及交互设计作者。作者声明宿主平台为 `Gemini 4 Neon (High)`，依据本次平台选型记录，会话 `169ea1b6-a633-4257-986d-ce402b8b66d4`。账号共享额度、任务专属额度与服务档位均为 UNKNOWN。归档者核对声明与指定选型一致，身份事实来源为负责人授权和作者自述。
+- 依据 `UI-001-OWNER-OFFLINE-ARCHIVE-01`（归档 `269d9d55a2ce007dee5ef5de94dad12bd20f4251`）及 PM-002 §4.4、§5。作者确认本次未同步权限或关键决定为 NONE（仅限 UI-001）。材料接手 `f275c629b02bd18248c8b330ed7b5895f428ed23`，材料就绪及离线交接 `4173faeb7b6539aee114359df5987d4356e437c1`，导航 main `15eef1ab92487331132f66011b4ae4ebcd8fa8d1`。作者声明其设计阶段只读固定材料，未接入 GitHub、运行游戏或构建，概念视觉稿由其执行流程调用的图像生成能力制作。正式独审 UNASSIGNED。
+
+## UI-001-CODEX-DESIGN-RECEIPT-01 · 2026-12-12 22:19:50 Asia/Taipei
+
+- 依据负责人本次代归档指示与原离线代归档授权，Codex 在同一会话 `01a26a09-5166-7b72-b57f-2214b0d341ea` 继续承担唯一代归档角色。当前 turn_context 为 `gpt-6.2-sol`、reasoning effort `high`，服务档位 UNKNOWN。账号共享额度快照 5 小时已用 31%，7 天已用 5%，任务专属额度 UNKNOWN。归档前实际 `design/ui-001` HEAD `4173faeb7b6539aee114359df5987d4356e437c1`，与作者交接基线相符。
+- 来源 `E:\idle-fishing-ui001-design`，逐项核对作者清单。112/112 个原交接材料文件重算一致，固定文件清单摘要 `136e2190bee7529ef5a91bd19b93985229356ecc9180b8baf6176e00d5941c2d`，完整清单摘要 `69ca33672345952c78df8d169f78bd77898e3e35d01ac55eff10a5d678b8669b`。P0、FE-003、BE-009、PM-004 基线见作者声明与材料就绪事件，BE-010 RR4 S1 维持暂停。
+- 原样归档 11 个文件。主说明 1 份、作者接手声明 1 份、美术资源需求清单 1 份、PNG 8 张（7 张 756×1344 界面稿，1 张 1344×756 视觉规范）。8 张实际解码及尺寸核验通过，`DESIGN.md` 的 9 个附件链接均有对应原件。作者声明存放路径从交付根 `HANDOFF.md` 映射至白名单 `concept/HANDOFF.md`，字节保持一致。
+- 交付清单与原始文件 SHA-256 如下。设计候选内容及待负责人裁决事项沿用原稿，当前状态为设计候选代归档、待主控预审，暂无缺失事项。原声明中的 `GITHUB_SYNC_PENDING` 是作者交付时状态，实际同步以本次推送后读回为准。
+
+| 归档路径（相对 UI-001） | 字节 | 原始 SHA-256 |
+| --- | ---: | --- |
+| [concept/01-fishing-home.png](concept/01-fishing-home.png) | 2080497 | `4a5fe0dd1f07021b5a917ffb0aa02b5971c2f57f18fbb87d15896b91c7d25ea9` |
+| [concept/02-fish-keep-full-recovery.png](concept/02-fish-keep-full-recovery.png) | 1592336 | `db43c5b237b9b17998344cdd992ef318ae56b47e8719fe749298d2dbd3a5b6cd` |
+| [concept/03-shop-bait-gear.png](concept/03-shop-bait-gear.png) | 1430152 | `508e218e40ea49e77fbc55ad574f8d7875002636a7581cc073f1a3e000c5df69` |
+| [concept/04-aquarium.png](concept/04-aquarium.png) | 1599100 | `71b8469346e7b3fa87dd1af651b9e3859c029c43fc4579a15cf2c83b773b47dc` |
+| [concept/05-encyclopedia-records.png](concept/05-encyclopedia-records.png) | 1337875 | `c4b0566a1943ead61c6c007fade4ec1655da75cdbec3d36c173e6cf88c47d021` |
+| [concept/06-offline-report.png](concept/06-offline-report.png) | 1877138 | `ab78fc3829d7ab625ca9bc944881b148b425aa2cdcf47ffc1a130702c17ead72` |
+| [concept/07-gear-spot-prep.png](concept/07-gear-spot-prep.png) | 1407285 | `8a1a11536e919599cbaea6ac5b7e224a9a1a967175402cc967308857db1c384b` |
+| [concept/08-style-guide-sheet.png](concept/08-style-guide-sheet.png) | 1464238 | `b94fe804dd1d85b4c7c49f645958f29c5d01fa8198a3a6b3f7ec8d17a681d955` |
+| [concept/ASSET_LIST.md](concept/ASSET_LIST.md) | 11236 | `a1cfd860ec7b0daca27a448e65679e178aa30d421a86e8608d647ddbc5f6912d` |
+| [DESIGN.md](DESIGN.md) | 35823 | `771fda153f23cad5ffa502eaffe994a0cea83c20293f573bb7b0a8902ed5cb8d` |
+| [concept/HANDOFF.md](concept/HANDOFF.md) | 5991 | `1f55a6610fe63bf4b30b6594625c2de6703c717823698f0200dd1f1b9b99cdc4` |
+
+- 本提交写入范围仅 `DESIGN.md`、`concept/` 及本追加事件。实际提交 SHA、远端 HEAD 与读回结果由交付核验提供。
