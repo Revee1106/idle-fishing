@@ -56,3 +56,22 @@
 - 依据 TASK.md §4、FE-UI-001-OWNER-STARTUP-01、FE-UI-001-GEMINI-IMPLEMENTATION-HANDOFF-01 及 PM-002 §2–5：既有实际角色不更换，Gemini Neon High（宿主 Gemini 4 Neon (High)，原接手会话 169ea1b6-a633-4257-986d-ce402b8b66d4，当前额度 UNKNOWN）独占 UI/UX 方案、所有美术图像及资源、视觉风格、排版布局、交互、动画、表现层代码及 UI 整改；Codex GPT-6.2 Sol High（原接手会话 01a26a09-5166-7b72-b57f-2214b0d341ea，当前额度 UNKNOWN）只做原授权工程恢复、原样提交/推送、构建运行、客观测试/截图/缺陷记录及证据归档。Codex 不得设计、生成或改绘 UI 图像、提出替代审美方案、改写任何表现层源码/样式/场景/资源/交互或代修视觉缺陷，即使是微调或 Gemini 额度不足亦不得接管；缺 Gemini 执行资源则暂停相关 UI 工作并报负责人。工程缺陷证据与客观构建建议不等于视觉设计权，所有 UI 变更由 Gemini 完成。主控 GPT-6.2（当前子档位/额度 UNKNOWN）仍负责授权、产品边界及预审；不由此获得 UI 实现权限。正式独审 UNASSIGNED，独立性标准不变。
 - 事件固定基线：dev/fe-ui-001 091d1fdad98dfef111a8bd8cc4feed3ccf1383b9；A 原代码候选 dbfc09410da54ffc7464ee390cd08d816b9d42ea；main cffdf148d2693914326aba8696452d2f55058572；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。已完成 A 首轮实现和工程收件，A-R01～03 未关闭，B～D 未开始。当前保持 FE_UI_001_CHECKPOINT_A_REWORK_REQUIRED；本条不是 A-R1 新增构建白名单权限、整改启动、独审、冻结、合并或 tag 授权。原任务书、原候选及历史事件不改；后续构建白名单扩大仍需负责人明确授权、归档并核验。
 - 本次由主控按 PM-002 §3 必要的负责人权限限制归档例外，串行只追加本事件；不接管 Codex 正常候选提交/推送责任，不改 main 或治理冻结文件。实际本地工作区及最新额度未核验（NOT_RUN/UNKNOWN），后续由 Codex 同步本事件，核验最新 HEAD 后再交 Gemini；本次负责人原文不构成新的 NONE 确认或额外执行授权。远端读回结果以实际提交及 HEAD 为准；本事件之外无新任务启动。
+
+
+## FE-UI-001-OWNER-A-R1-AUTH-01 · 2026-12-13 Asia/Taipei（具体时分 UNKNOWN）
+
+- 负责人原文：“授权 Gemini Neon High 执行 FE-UI-001 CHECKPOINT-A-R1 定点整改，允许在 build-cocos.mjs 的 FORMAL_CORE_ASSETS 和 web-mobile-fe003-dev 白名单中增加 resources/ui.meta 及 resources/ui，仅用于合法视觉资源接入。
+
+保留原构建隔离、产物可信来源及全部业务安全门禁。
+
+Codex GPT-6.2 Sol High 继续负责工程同步、构建运行及证据归档。
+
+固定整改基线为 091d1fdad98dfef111a8bd8cc4feed3ccf1383b9，原代码候选为 dbfc09410da54ffc7464ee390cd08d816b9d42ea。
+
+未同步变更 NONE。BE-010 继续暂停，不授权修改后端、公共契约及正式配置。
+
+授权主控制定定点整改任务书及归档本次授权。”（换行按原文保存。）
+- 依据 [CHECKPOINT_A_R1_TASK.md](CHECKPOINT_A_R1_TASK.md)、原 TASK.md、FE-UI-001-CODEX-CHECKPOINT-A-RECEIPT-01、FE-UI-001-OWNER-UI-EXCLUSIVITY-01、PM-002 §2–5。唯一新增权限为 Gemini 在 apps/game-client/scripts/build-cocos.mjs 两个明确数组各追加 resources/ui.meta 与 resources/ui；正式 Web 与微信共享 FORMAL_CORE_ASSETS，继承为预期；其他白名单、构建隔离、来源校验、冻结运行时及全部保护不变。仅关闭 A-R01～03 并执行 A-R04～05 实际视觉/业务及受影响构建回归，验收与停止条件见新任务书；不扩展到其他阶段。原任务书及记录保持原样。
+- 原/新角色无更换：Gemini Neon High（上次核验宿主 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，本次实际执行/额度待核验 UNKNOWN）独占 UI 设计、图像、美术、交互及代码整改，负责本次新增白名单改动；Codex GPT-6.2 Sol High（上次会话 01a26a09-5166-7b72-b57f-2214b0d341ea，本次额度 UNKNOWN）仅原样同步、实际构建运行与客观证据，严格禁止 UI 设计/代码/图像/交互编辑或代修；额度不足不接管；GPT-6.2 主控为负责人指定本轮任务书与授权唯一归档者，当前子档位/额度 UNKNOWN。独审 UNASSIGNED，独立性不变。原因：A 实测插画未打包、导航/名称不可见、元数据缺陷；前次实际业务冒烟与工程来源门禁通过，不重做引擎。
+- 固定负责人指定报告基线 091d1fdad98dfef111a8bd8cc4feed3ccf1383b9、代码 dbfc09410da54ffc7464ee390cd08d816b9d42ea。实际远端归档前 HEAD b5998253366d1caa7b69ef6cf2c3c693e93a96dc，已经核验其单父为指定报告基线、唯一差异是上次追加 UI 独占限制事件，无业务/构建代码差异；保留该限制不回退。本轮接手以实际新授权归档 SHA 为准；main cffdf148d2693914326aba8696452d2f55058572、BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 保持暂停。负责人本次未同步变更 NONE 凭证关联上述固定基线、限制记录及本次授权归档，限本轮接手，出现新变化按 §5 核对。
+- 状态 FE_UI_001_CHECKPOINT_A_R1_AUTHORIZED / HANDOFF_PENDING。已完成 A 首轮代码/报告、三项缺陷确认及本次任务制定；尚未完成本轮接手、实现、测试、实际视觉预审。主控本地工作区、构建/运行 NOT_RUN。归档仅新增 CHECKPOINT_A_R1_TASK.md 与追加本事件。Codex 先同步并核验本次接手，Gemini 接手记录归档后实施。B～D、最终独审、冻结、合并 main、tag、BE-010 等均不由本授权启动；新权限不能用于其他任务。远端核验以实际提交与 ref 读回为准。
