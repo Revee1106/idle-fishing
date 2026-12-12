@@ -1575,3 +1575,142 @@ DeepSeek 接手并完成 F07-R4 仍未解决的全部设计与设计级参考模
 - 允许：对RR4建议M1–M4/S1–S4及其19项映射、原冻结源码/测试/契约、任务书及现有模型/报告/证据进行只读静态标准复核，提出可判定的验收条款、预期前置/事件/确认观察/合法对照/负控制/覆盖与停止条件建议，指出不充分、过严、冲突、不可证明或不必要的标准；不要求正式候选通过、不新增产品规则、不选择实现算法、不写模型或生产代码、不替代后续真实运行时验证。可对固定材料做非破坏性阅读、散列/静态比对；不能据未执行检查宣称动态复跑。禁止GitHub写入、候选修改、设计/模型/测试实现、正式独审或独审PASS、代主控关闭缺陷、R5-B/FE-004、冻结/合并/tag、权限扩大或降低既有硬门禁。没有授权DeepSeek启动M1–M4整改。
 - 离线材料按固定SHA准备，含main治理导航、授权/RR0–RR4台账、原任务书、固定候选设计模型/证据、R4冻结源与测试、BE009冻结约束及相关原反例材料；材料必须标明实际来源、完整SHA/路径、字节身份与可用性；若直接下载/打包受限可交付只读本地打包步骤及固定来源，不能冒称已取得离线原件。Gemini开始前形成接手声明随报告返回，不要求本人推送；负责人平台选择及本次NONE确认仍适用，若发生后续未知事件则停止并核对。报告须给出M1–M4逐项充分性/缺口矩阵、19项追踪（已关闭项回归、待补证不预设改动）、G01–G10和原§5.4硬门禁覆盖、每个新增建议的明确依据/必要性/可观察标准/相邻合法对照、冻结冲突和待负责人裁决、材料缺失及NOT_RUN；不得以全绿摘要或扩大枚举预算代替真实覆盖。建议结论 ACCEPTANCE_CRITERIA_SUFFICIENT / ACCEPTANCE_CRITERIA_REWORK_REQUIRED / ACCEPTANCE_CRITERIA_EVIDENCE_BLOCKED（仅专项报告标签）。任何建议需主控复核及必要负责人批准，不自行成为正式规则或新执行授权。
 - 当前状态：父任务 BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED；本次 ACCEPTANCE_CRITERIA_REVIEW_AUTHORIZED_HANDOFF_PENDING；实际Gemini接手/复核/报告NOT_STARTED，待返回原始声明及报告，由主控归档核验后才能据此制定最终整改验收和申请新执行授权。停止：远端关键漂移、实际角色不符、材料不完整影响判定、冻结契约冲突、授权撤销/缩权、归档失败；GITHUB_SYNC_PENDING按实际披露。仅追加本动态任务书；不改候选、生产代码、其他分支或tag。
+
+
+## 2026-12-12 验收标准专项复核模型不匹配停止及本地材料核验收件（BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-MODEL-MISMATCH-STOP-01）
+
+- 负责人在本会话转交下列只读门禁停止报告，未授权变更执行模型。依据已归档授权 BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01（72bd3af47926002f00153c4098e9ac6b7270ec80）及 PM-002 §2/4.4/5，GPT-6.2 主控（额度/档位UNKNOWN）仅进行收件、停止记录及代归档。指定专项复核者仍为 Gemini Hydrogen High（尚未实际接手）；实际门禁核验会话报告为 Gemini 4 Neon (High)，Antigravity 平台选择通知为其报告的证据来源，额度UNKNOWN，实际选型由执行者报告，主控未直接观察宿主。原/新角色分配无变化，未发生Neon授权；正式独审UNASSIGNED，DeepSeek停止，均不变。日期2026-12-12 Asia/Taipei，具体时分UNKNOWN。停止理由为实际运行模型与事前授权不符；不将事后确认回填为事前授权。
+- 主控实际重新枚举52 heads，归档前 dev/be-010=72bd3af47926002f00153c4098e9ac6b7270ec80，main=e91c378c6051a9a2974a8b537e51598c281bdb0d，dev/be-009=f152de61fd5a4adeba14991e5dc3489d92eb0105，dev/fe-003=1df727d46759f5e0427a20c6e6f21c13722fa571。读回授权任务书blob=f97bdcbc1f73b7d701bd5f87519ff0bf03d7fc30，与执行者报告一致。固定技术候选737c4eb8635ba94441b8dacd7d777298f0a5453f不变。报告称收到提示词为Neon，而主控上一条交付提示词称Hydrogen；两者差异来源未核实，不推定负责人已改派或故意变更。实际型号不符本身足以停止。主控未检查用户本地工作区；本地状态、命令及材料存在性均为下列执行者报告，不冒称本主控实际执行。报告首次核验命令exit1，后续报告全部8个固定对象存在，不将初次命令失败掩盖或擅自断定原因。
+- 本地材料读取方式修正：负责人已明确Gemini可以直接读取本地目录，无需默认离线打包。授权允许读取固定材料的范围不变；经报告全部固定Git对象存在，旧工作区/跟踪ref不阻断固定对象只读复核，不要求Gemini fetch、切换、修改工作区。需要的新增授权/停止归档对象可由具备权限的工程同步者只读补齐；不得用陈旧工作区HEAD代替固定候选。直接读取本地固定对象不等于实时远端核验；本轮主控另行核验远端。此为已知交接方式纠正，不扩张写权限。
+- 裁决：STOPPED_BEFORE_SUBSTANTIVE_REVIEW / MODEL_MISMATCH_BLOCKED，专项技术复核 NOT_STARTED / NOT_ISSUED；父任务 BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED，原19项裁决、18 OPEN、G01–G10、OBS/MODEL_PARTIAL/NOT_RUN均不改变。仅收件归档原报告，未启动复核、整改、独审、冻结、合并或tag。归档读回完成后本停止报告及接手声明GITHUB_SYNC_PENDING解除（原报告自身历史待同步表述保留）。下一门禁：负责人明确确认切回Hydrogen或改派Neon。切回Hydrogen不必重新授权同一范围，但须核实实际平台选型、当次接手确认与最新归档基线；改派Neon须明确新授权，记录旧/新执行者及变更原因，正式归档读回后才能启动。不擅自代负责人选择。新会话使用当前实际远端基线（本停止归档提交由外部读回报告提供），固定技术候选仍737c4eb；若本地缺新增对象，由具备权限者同步，不擅自用旧授权材料隐去本次停止。下列为负责人转交的报告正文原样保存，附运行摘要；主控不将其作为技术复核结论。
+
+### 执行者转交运行摘要（原文）
+
+Ran verify Git worktrees and SHAs · Exited with code 1
+Ran inspect refs, worktree status, and R5 file tree
+Ran read main governance docs from fixed main SHA
+Ran check TASK-A2 line count, model/evidence trees, and ref ancestry
+Ran read DECISION_LEDGER relevant entries and PM-002 protocol
+Ran read tail of TASK-A2-REVIEW-REWORK.md (RV6, RR0-RR4, auth)
+Ran read RR0-RR4 and Owner Auth in TASK-A2-REVIEW-REWORK.md
+Ran read exact commit 72bd3af (Owner Auth)
+Ran read full RR0-RR4 diff in TASK-A2-REVIEW-REWORK.md
+Ran search Hydrogen vs Neon model references in repo
+Ran check latest commits across all refs and read full PM-002 protocol
+Ran read PM-002 sections 2, 3, and 4
+Ran read exact text of PM-002 section 2
+Ran inspect local refs containing 72bd3af and worktree HEADs
+Ran check FETCH_HEAD entry for dev/be-010
+Ran verify workspace status, commit chain, and required files
+
+### 执行者报告正文（原文）
+
+# BE-010-R5-A2-F07-R4 验收标准专项复核——治理门禁阻断与停止报告（只读核验）
+
+> **执行状态**：`STOPPED_BEFORE_SUBSTANTIVE_REVIEW / MODEL_MISMATCH_BLOCKED`  
+> **专项复核实质结论**：`NOT_ISSUED`（未启动实质复核，不签发 `ACCEPTANCE_CRITERIA_SUFFICIENT` / `ACCEPTANCE_CRITERIA_REWORK_REQUIRED` / `ACCEPTANCE_CRITERIA_EVIDENCE_BLOCKED` 实质结论）  
+> **父任务状态**：维持 `BE-010_F07_R4_REWORK_REQUIRED / DESIGN_BLOCKED`（不变）
+
+---
+
+## 1. 触发强制停止的核心事实：实际模型与远端已归档授权指定模型不符
+
+在执行只读上下文恢复与授权归档核对时，核实到**硬停止条件已触发**（同时命中 PM-002 §2、§5、授权归档 `72bd3af4` 停止条款及本次提示词 §12）：
+
+| 核验维度 | 实际核实内容 | 权威来源 |
+|---|---|---|
+| 远端授权归档指定模型 | **`Gemini Hydrogen High`**（负责人原文：“授权 Gemini Hydrogen High 对 RR4 的 M1～M4 整改验收标准进行只读专项复核……”；角色分配：`NONE → 负责人指定 Gemini Hydrogen High`） | `git show 72bd3af47926002f00153c4098e9ac6b7270ec80:reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`（事件 `BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01`） |
+| 项目模型池定义 | `Gemini：Neon High、Hydrogen High` —— 明确为**两个不同模型**，并非同一模型的别名或缩写 | `git show e91c378c6051a9a2974a8b537e51598c281bdb0d:DECISION_LEDGER.md` |
+| 本次提示词指定模型 | **`Gemini Neon High`**，且同时引用 `72bd3af47926002f00153c4098e9ac6b7270ec80`、`BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01` 及 `负责人未同步变更确认：NONE` | 本次用户提示词 §1 |
+| 本会话实际运行模型 | **Gemini 4 Neon (High)**（对应项目口径 `Gemini Neon High`） | 宿主平台模型选择变更通知（见下文接手声明） |
+
+### 触发的强制规则原文
+
+1. **PM-002 治理协议 §2（`e91c378c6051a9a2974a8b537e51598c281bdb0d:reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md`）**：
+   > “已知实际模型与指定模型不符时**立即停止受影响执行**，须负责人重新明确分配并远端归档后才可开展新执行；不得把事后确认回填为事前授权。”
+2. **PM-002 治理协议 §5**：
+   > 通用确认门禁要求确认“从最后核验远端 SHA 到本次接手不存在尚未归档的撤销、缩权、**角色/授权变更**及影响本任务的关键决定”。若负责人意图已由 `Gemini Hydrogen High` 变更为 `Gemini Neon High`，则存在尚未归档的角色/授权变更，与 `未同步变更：NONE` 矛盾；若无变更意图，则是本会话实际选型与已授权指定模型不符。
+3. **授权归档 `72bd3af47926002f00153c4098e9ac6b7270ec80`（`BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01`）**：
+   > “已知型号不符/未能确认实际选型、未同步关键事件或材料不足，按 PM-002 §2/4.4/5 **只读核对材料、停止实质复核**。”
+   > “停止：远端关键漂移、**实际角色不符**、材料不完整影响判定、冻结契约冲突、授权撤销/缩权、归档失败；”
+4. **本次提示词 §12**：
+   > “如果实际模型与指定模型不符、材料缺失、授权发生变化或冻结规则冲突影响判定，**停止受影响范围并如实报告**。”
+
+据此，本会话仅完成**只读治理核验与本地材料完整性检查**，**立即停止实质专项复核**，不执行 M1–M4 / 19 项缺陷 / S1–S4 / G01–G10 实质评估，不产生未经合规事前授权的技术复核结论。
+
+---
+
+## 2. 接手与身份自述声明（仅限本次只读门禁核验）
+
+- **任务 ID**：`BE-010-R5-A2-F07-R4`（RR4 整改验收标准只读专项复核）
+- **原归档指定模型（`72bd3af4`）**：`Gemini Hydrogen High`
+- **本次提示词称谓**：`Gemini Neon High`
+- **实际运行模型自述**：Gemini 4 Neon (High)（人类可读名称；与 `Gemini Hydrogen High` 不符）
+- **平台选型确认来源**：本地 Antigravity 宿主环境发送的平台设置变更通知，指示本会话模型选择为 Gemini 4 Neon (High)
+- **宿主与工作环境**：Windows 本地工作区 [E:/idle-fishing](file:///E:/idle-fishing)（会话 ID `ed1392ed-6b38-46a8-88f6-a9304658345d`）
+- **额度状态**：`UNKNOWN`（模型侧不可查询实际额度余额）
+- **历史参与披露**：当前会话为全新只读会话，未对 `737c4eb8635ba94441b8dacd7d777298f0a5453f` 候选或任何生产/设计/模型文件进行过设计、修改或写入；项目历史台账显示 `Gemini 4 Neon High` 曾于 2026-12-09 被任命为 `F07-R3` 独立设计审核者（见 `TASK-A2-REVIEW-REWORK.md` §12），具体后续正式独审资格仍按 PM-002 §2 另行核验。
+- **权限与写操作声明**：严格只读；本会话**未修改任何文件**、**未执行任何 Git 写操作/切换分支/fetch/push**、**未运行模型/生产测试**、**未启动 DeepSeek 整改**、**未关闭任何缺陷**。
+
+---
+
+## 3. 本地工作区、Git 对象与材料完整性只读核验结果
+
+依据 `72bd3af4` 中“只读核对材料、停止实质复核”的要求，已完成本地仓库、关联 worktree 及全部固定 Git 对象的只读存在性核验（全部通过 `git cat-file` / `git rev-parse` / `git show` / `git ls-tree` 直接读取固定对象，未假定工作区 HEAD 即为候选）：
+
+### 3.1 本地工作区状态（只读）
+
+| 工作区路径 | 当前分支与 HEAD | 洁净度与 Stash | 备注 |
+|---|---|---|---|
+| [E:/idle-fishing](file:///E:/idle-fishing) | `main` @ `e91c378c6051a9a2974a8b537e51598c281bdb0d` | clean，0 stash | 与固定 main 治理基线一致 |
+| [E:/idle-fishing-backend](file:///E:/idle-fishing-backend) | `dev/be-010` @ `e0a4b3fd51d9cc1288cdcb85d34afbe5064a42ac` | clean，0 stash | 落后本地 `origin/dev/be-010` 55 commits（未切换、未修改） |
+| 本地远端跟踪引用 `refs/remotes/origin/dev/be-010` | `f3225d2f1134a9dd1d264624638d322c48d6e94e` | 只读检查 | 落后于授权归档 `72bd3af4` 14 个提交；`72bd3af4` 等对象已存在于本地 `.git` 对象库中，但当前无本地命名引用指向 `72bd3af4`。本会话严格只读，**未联网核实实时 GitHub 远端 HEAD（`NOT_RUN`）** |
+
+### 3.2 全部 8 个固定 Git 对象存在性与单父链核验
+
+| 对象角色 | 固定 SHA | 本地对象库状态 | 提交摘要（`git show -s`） |
+|---|---|---|---|
+| main 治理基线 | `e91c378c6051a9a2974a8b537e51598c281bdb0d` | **OK (`commit`)** | `docs: register PM-003 persistent task pointer` (2026-12-09 11:06:15 +0800) |
+| 当前审核候选 | `737c4eb8635ba94441b8dacd7d777298f0a5453f` | **OK (`commit`)** | `feat(be-010): RV6 CP4 full regression and final design delivery` (2026-12-12 00:02:06 +0800) |
+| 负责人确认的接手基线 | `2fd91d3fb707afaf57d122658332ef172d6228a5` | **OK (`commit`)** | `docs(be-010): archive RR4 ruling and targeted remediation proposal` (2026-12-12 08:08:17 +0800) |
+| 授权归档 | `72bd3af47926002f00153c4098e9ac6b7270ec80` | **OK (`commit`)** | `docs(be-010): authorize Gemini read-only acceptance criteria review` (2026-12-12 08:12:28 +0800) |
+| 原反例候选 | `b1531e9117e9c9fbc6562c6eb09fb63b1f0fdd7f` | **OK (`commit`)** | `test(be-010): harden F07-R4 NEWGEN isolation and archive raw evidence logs` (2026-12-11 14:13:33 +0800) |
+| R4 冻结生产源码 | `5d380120cdb4b39801c2265f0858feb801f1a508` | **OK (`commit`)** | `fix(backend): prove the first new ad clock on custom save ports` (2026-12-07 15:17:30 +0800) |
+| R4 原审核基线 | `1f45ee0294db8131a9160644ef4409f6498b8119` | **OK (`commit`)** | `docs(backend): archive BE-010-R4 verification and delivery evidence` (2026-12-07 15:37:08 +0800) |
+| BE-009 冻结代码 | `03c64fc6e1057c9cee8c813450d1b43b447384f4` | **OK (`commit`)** | `docs(be-009-r6): record delivery candidate and final review status` (2026-12-06 00:25:38 +0800) |
+
+- **祖先链核验**：`f3225d2f...` →（7段 RV6 CP0–CP4 单父提交）→ `737c4eb8...` →（6段 RR0–RR4 治理追加单父提交）→ `2fd91d3f...` →（单父授权归档）→ `72bd3af4...`，共 14 段单父链完整连续；`737c4eb8..72bd3af4` 仅变更 `reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`（+79 行），未移动技术候选。
+
+### 3.3 必备材料本地存在性核验（未缺失）
+
+- **固定 main (`e91c378c`)**：`PROJECT_CONTEXT.md`、`AGENTS.md`、`DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`DECISION_LEDGER.md`、`ISSUES.md`、`reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md` —— **8/8 存在**（已读取治理规则与授权判定相关条款）。
+- **授权归档 (`72bd3af4`)**：`reports/backend/BE-010-R5/TASK-A2-REVIEW-REWORK.md`（blob `f97bdcbc1f73b7d701bd5f87519ff0bf03d7fc30`）—— **存在**（已逐字核对 `BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01` 及 RR4 摘要）。
+- **固定审核候选 (`737c4eb8`)**：
+  - `reports/backend/BE-010-R5/` 下 8 份核心设计/任务书文档 —— **8/8 存在**；
+  - `reports/backend/BE-010-R5/F07-R4/` 下 12 份 RV6/CP0–CP3/契约/缺陷/MR2–MR3 文档 —— **12/12 存在**；
+  - `F07-R4/model/` 共 **21 个文件**存在；`F07-R4/evidence/rv6-rework/` 共 **34 个文件**存在。
+- **固定冻结源码基线**：R4 生产基线 `5d380120` 下 `packages/` 与 `tests/` 共 **382 个文件**存在；BE-009 冻结基线 `03c64fc6` 下 `packages/` 与 `tests/` 共 **363 个文件**存在。
+
+> **结论**：本地材料**无缺失**；本轮唯一阻断项为**指定模型与实际运行模型不符及对应授权归档不一致**。
+
+---
+
+## 4. 未执行事项（`NOT_RUN` / `NOT_STARTED`）
+
+因触发 PM-002 §2 强制停止，以下全部实质复核工作**未开始**：
+- 固定候选 `737c4eb8`、原反例 `b1531e91`、R4 生产 `5d380120` 与 BE-009 `03c64fc6` 的技术内容精读与契约追踪；
+- M1～M4 验收标准充分性矩阵、19 项缺陷验收覆盖矩阵、S1～S4 阶段门禁评估、过度约束分析、G01～G10 与 §5.4 覆盖评估及验收标准修订建议；
+- 任何动态运行/测试复跑与实时 GitHub 远端 HEAD 网络查询。
+
+---
+
+## 5. 待同步事项与恢复路径（提交项目负责人与主控 GPT-6.2）
+
+- **待同步事项**：本次只读停止报告与接手声明尚未写入仓库（本角色无仓库写入权限，交由主控 `GPT-6.2` 按需归档，`GITHUB_SYNC_PENDING`）。本地工作区无任何改动。
+- **负责人待裁决事项（二选一恢复）**：
+  1. **路径 A（维持原授权 `Gemini Hydrogen High`）**：
+     - 负责人在实际平台切换至 **`Gemini Hydrogen High`** 启动新会话，将提示词中的模型称谓更正为 `Gemini Hydrogen High`，继续沿用已归档授权 `72bd3af47926002f00153c4098e9ac6b7270ec80`（`BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01`）执行本次只读专项复核。
+  2. **路径 B（负责人改派 **`Gemini 4 Neon (High)` / `Gemini Neon High`** 执行）**：
+     - 负责人明确发出角色/授权变更指令（引用并更新 `BE-010-F07-R4-RR4-ACCEPTANCE-CRITERIA-REVIEW-OWNER-AUTH-01` 的指定模型为 `Gemini 4 Neon (High)` / `Gemini Neon High`）；
+     - 由主控 `GPT-6.2` 将该变更事件追加归档至 `dev/be-010` 并完成远端核验（不得以事后确认回填为事前授权）；
+     - 归档核验完成后，携新的授权归档远端 HEAD、新授权事件 ID 与当次未同步变更 `NONE` 确认重新发起本轮只读专项复核（本地全部 8 个固定 Git 对象及材料已核验就绪）。
