@@ -48,3 +48,11 @@
 - 类型检查及 A 专项 4/4 通过。现有 `web-mobile-fe003-dev` 构建与最终来源门禁 PASS，BE-009 冻结 160 文件指纹匹配。归档复验包摘要 `14ce32986cac2eafee7b45c05717d1326a0da4ddcd5c1e9f9768d75b5537e483`，独立 Chrome 对此包执行三尺寸真实操作与截图。初始 Lv.1、300 金，实际捕获 70g 池塘鲤鱼后 Lv.2、350 金及鱼护 1/8。
 - 复现整改项：目标构建未纳入 39 张新增插画，实际画面走 Cocos 占位水景；未选中的底栏项目和场地名称不可见；5 个 `.meta` UUID 含非十六进制字符、资源清单 `.meta` 缺失。保留构建安全门禁，资源接入由主控确定权限后交 Gemini 处理。
 - [Gemini 原始交付](CHECKPOINT_A_REPORT.md) · [Codex 工程验证与整改清单](CHECKPOINT_A_VERIFICATION.md) · [证据清单](evidence/checkpoint-a/SHA256SUMS.txt)。检查点 A 未通过，B～D 及最终验收待办。实际归档提交、远端 HEAD 与文件读回结果在交付消息提供。
+
+
+## FE-UI-001-OWNER-UI-EXCLUSIVITY-01 · 2026-12-13 Asia/Taipei（具体时分 UNKNOWN）
+
+- 负责人原文：“我有一个绝对的底线，不要让codex碰任何UI设计，我不喜欢codex的审美。所有UI设计、图和交互都由gemini完成。”此为持续项目级限制，在本任务立即明确执行边界；后续 UI 专项任务也须继承该限制，除非负责人亲自明确变更。模型具体档位及其他非 UI 职责仍按 PM-002 动态分配；本事件不自动任命未来任务或授予未来执行权限。
+- 依据 TASK.md §4、FE-UI-001-OWNER-STARTUP-01、FE-UI-001-GEMINI-IMPLEMENTATION-HANDOFF-01 及 PM-002 §2–5：既有实际角色不更换，Gemini Neon High（宿主 Gemini 4 Neon (High)，原接手会话 169ea1b6-a633-4257-986d-ce402b8b66d4，当前额度 UNKNOWN）独占 UI/UX 方案、所有美术图像及资源、视觉风格、排版布局、交互、动画、表现层代码及 UI 整改；Codex GPT-6.2 Sol High（原接手会话 01a26a09-5166-7b72-b57f-2214b0d341ea，当前额度 UNKNOWN）只做原授权工程恢复、原样提交/推送、构建运行、客观测试/截图/缺陷记录及证据归档。Codex 不得设计、生成或改绘 UI 图像、提出替代审美方案、改写任何表现层源码/样式/场景/资源/交互或代修视觉缺陷，即使是微调或 Gemini 额度不足亦不得接管；缺 Gemini 执行资源则暂停相关 UI 工作并报负责人。工程缺陷证据与客观构建建议不等于视觉设计权，所有 UI 变更由 Gemini 完成。主控 GPT-6.2（当前子档位/额度 UNKNOWN）仍负责授权、产品边界及预审；不由此获得 UI 实现权限。正式独审 UNASSIGNED，独立性标准不变。
+- 事件固定基线：dev/fe-ui-001 091d1fdad98dfef111a8bd8cc4feed3ccf1383b9；A 原代码候选 dbfc09410da54ffc7464ee390cd08d816b9d42ea；main cffdf148d2693914326aba8696452d2f55058572；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。已完成 A 首轮实现和工程收件，A-R01～03 未关闭，B～D 未开始。当前保持 FE_UI_001_CHECKPOINT_A_REWORK_REQUIRED；本条不是 A-R1 新增构建白名单权限、整改启动、独审、冻结、合并或 tag 授权。原任务书、原候选及历史事件不改；后续构建白名单扩大仍需负责人明确授权、归档并核验。
+- 本次由主控按 PM-002 §3 必要的负责人权限限制归档例外，串行只追加本事件；不接管 Codex 正常候选提交/推送责任，不改 main 或治理冻结文件。实际本地工作区及最新额度未核验（NOT_RUN/UNKNOWN），后续由 Codex 同步本事件，核验最新 HEAD 后再交 Gemini；本次负责人原文不构成新的 NONE 确认或额外执行授权。远端读回结果以实际提交及 HEAD 为准；本事件之外无新任务启动。
