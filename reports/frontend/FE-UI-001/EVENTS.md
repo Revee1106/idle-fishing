@@ -75,3 +75,21 @@ Codex GPT-6.2 Sol High 继续负责工程同步、构建运行及证据归档。
 - 原/新角色无更换：Gemini Neon High（上次核验宿主 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，本次实际执行/额度待核验 UNKNOWN）独占 UI 设计、图像、美术、交互及代码整改，负责本次新增白名单改动；Codex GPT-6.2 Sol High（上次会话 01a26a09-5166-7b72-b57f-2214b0d341ea，本次额度 UNKNOWN）仅原样同步、实际构建运行与客观证据，严格禁止 UI 设计/代码/图像/交互编辑或代修；额度不足不接管；GPT-6.2 主控为负责人指定本轮任务书与授权唯一归档者，当前子档位/额度 UNKNOWN。独审 UNASSIGNED，独立性不变。原因：A 实测插画未打包、导航/名称不可见、元数据缺陷；前次实际业务冒烟与工程来源门禁通过，不重做引擎。
 - 固定负责人指定报告基线 091d1fdad98dfef111a8bd8cc4feed3ccf1383b9、代码 dbfc09410da54ffc7464ee390cd08d816b9d42ea。实际远端归档前 HEAD b5998253366d1caa7b69ef6cf2c3c693e93a96dc，已经核验其单父为指定报告基线、唯一差异是上次追加 UI 独占限制事件，无业务/构建代码差异；保留该限制不回退。本轮接手以实际新授权归档 SHA 为准；main cffdf148d2693914326aba8696452d2f55058572、BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 保持暂停。负责人本次未同步变更 NONE 凭证关联上述固定基线、限制记录及本次授权归档，限本轮接手，出现新变化按 §5 核对。
 - 状态 FE_UI_001_CHECKPOINT_A_R1_AUTHORIZED / HANDOFF_PENDING。已完成 A 首轮代码/报告、三项缺陷确认及本次任务制定；尚未完成本轮接手、实现、测试、实际视觉预审。主控本地工作区、构建/运行 NOT_RUN。归档仅新增 CHECKPOINT_A_R1_TASK.md 与追加本事件。Codex 先同步并核验本次接手，Gemini 接手记录归档后实施。B～D、最终独审、冻结、合并 main、tag、BE-010 等均不由本授权启动；新权限不能用于其他任务。远端核验以实际提交与 ref 读回为准。
+
+
+## FE-UI-001-OWNER-A-R1-SYNC-ROLE-01 · 2026-12-13 Asia/Taipei（具体时分 UNKNOWN）
+
+- 负责人原文：“授权 DeepSeek 4.1 Flash 1017 接替 Codex 执行 FE-UI-001 CHECKPOINT-A-R1 的授权同步、工作区同步、材料校验及接手归档工作。
+
+Codex GPT-6.2 Sol High 保留后续固定候选工程验证职责。
+
+Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
+
+接手基线为 2db6e0aa87d1b7d9244aee0f32bc68829d6201a5，未同步变更 NONE。
+
+禁止 DeepSeek 修改业务代码或 UI，BE-010 继续暂停。授权主控归档本次角色调整并提供执行提示词。”
+- 依据 PM-002 §2–5、FE-UI-001-OWNER-A-R1-AUTH-01、FE-UI-001-OWNER-UI-EXCLUSIVITY-01、CHECKPOINT_A_R1_TASK.md §1/6。变更原因：将确定性同步、校验和接手归档交给 DeepSeek，节省 Codex 复杂工程验证额度。仅在 A-R1 前置同步阶段，原执行者 Codex GPT-6.2 Sol High（历史实际宿主 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea，本次额度 UNKNOWN）退出此阶段写入责任，新执行者 DeepSeek 4.1 Flash 1017（负责人指定型号；实际宿主路由、自述、会话及额度均待本人核验 UNKNOWN）。DeepSeek 不接管 Codex 后续候选收件、原样提交、构建、测试或验收职责；Codex 保留该阶段职责且前置同步阶段不得并行写入。Gemini Neon High（原核验 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，本次实际执行及额度待核验 UNKNOWN）仍独占 UI/UX、图像、美术、布局、动画、交互及表现层实现、整改和获准白名单代码修改。GPT-6.2 主控仅负责本次角色授权归档和后续预审（子档位/额度 UNKNOWN）。正式独审 UNASSIGNED，本次同步及工程协助不构成独审，独立性标准保持。
+- 本事件为最新动态授权，仅替换 CHECKPOINT_A_R1_TASK.md §1 中“Codex 先同步/归档 Gemini 接手”的前置责任人，以及此前接手阶段唯一 Git 提交者限制的本阶段例外；原静态任务书及历史保持。DeepSeek 是本阶段唯一工程同步/归档写入者，允许核对实际远端 main 与全部 heads、固定基线及工作区；正常快进同步现有 FE-UI-001 开发/归档工作区；更新外部动态材料、来源/哈希清单并保留 101 固定文件不变；在本任务 EVENTS.md 追加实际接手、Gemini 接手核验及同步完成事件，必要时原样归档本轮 Gemini 接手声明（仅本专项报告路径）；正常非 force 提交、推送、独立读回及同步最终 HEAD，向 Gemini 交付材料。只允许上述报告/接手声明的远端写入，不允许修改任意业务源码、UI、图像、交互、构建脚本、测试断言、依赖、正式配置、契约、后端或其他任务材料；不执行本轮构建验收，不改派角色，不启动 BE-010，不合并 main、不创建 tag。Codex 不参与 UI 设计或修改的项目级限制不变。DeepSeek 不因以往后端职责而获得当前任务其他权限。
+- 接手基线 2db6e0aa87d1b7d9244aee0f32bc68829d6201a5，A 原报告 091d1fdad98dfef111a8bd8cc4feed3ccf1383b9、原代码候选 dbfc09410da54ffc7464ee390cd08d816b9d42ea；main cffdf148d2693914326aba8696452d2f55058572、BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4、BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。负责人本次未同步变更 NONE 关联上述基线、本事件及正常后续接手归档，限本次 A-R1 接手；未知变化或再次中断按 §5 核验。已有工作区本地状态及其他任务本地未同步成果未核验（NOT_RUN/UNKNOWN），禁止覆盖、清理或读取无关材料。
+- 执行门禁：DeepSeek 先核验自身实际模型、Git 权限、工作区可达性和实际 HEAD，登记本阶段接手并远端读回后开展同步；核对 Gemini 实际会话/身份及工作区基线，沿用有效既有接手声明并补充本轮衔接记录，若实际身份或会话变化依 §5 完成必要新声明、归档及读回。Gemini 实施前必须取得 DeepSeek 的同步及接手归档结果；不能在未同步状态下开始。DeepSeek 完成后停止写入并串行移交 Gemini；Gemini 完成本地整改后由 Codex 接手候选收件及后续全部工程验证，接手前核对实际模型、基线及有效确认，登记必要事件；DeepSeek 不与 Codex 并行写入，不代为提交 Gemini 代码。若无法获得实际 Git/本地权限、保护路径有差异、固定材料不符、模型不符、并发或未同步变更，停止受影响事项并报告 BLOCKED/GITHUB_SYNC_PENDING（适用）及补档清单；不自行转派。
+- 当前状态 FE_UI_001_CHECKPOINT_A_R1_AUTHORIZED / DEEPSEEK_SYNC_HANDOFF_PENDING。已完成原 A-R1 任务书、授权及本次角色调整归档；尚未完成 DeepSeek 实际接手、工作区和材料同步、Gemini 本轮接手、A-R1 实施与验收。完成前置同步目标 FE_UI_001_CHECKPOINT_A_R1_HANDOFF_READY；后续验收标准、范围及停止条件全部沿用原任务书。主控未实际操作本地工作区/构建（NOT_RUN）。本次仅追加本事件，不改 TASK.md、CHECKPOINT_A_R1_TASK.md、main 或任何代码；归档 SHA 以实际远端读回为准。
