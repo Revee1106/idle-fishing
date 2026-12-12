@@ -1,0 +1,1896 @@
+{
+  "browser": "Chrome 158.0.8127.108, portrait 430×900, isolated profile, headless; CDP sends mouse clicks to visible game buttons",
+  "startup": {
+    "url": "http://127.0.0.1:8765/",
+    "secure": true,
+    "dbs": [
+      {
+        "name": "idle_fishing_fe003_dev_v1",
+        "version": 1
+      }
+    ],
+    "locksApi": true,
+    "lockBound": true,
+    "lockQueryWorked": true,
+    "crypto": true,
+    "inputOutput": {
+      "read": 33,
+      "write": 7,
+      "remove": 2,
+      "list": 0
+    },
+    "entry": "Fe003DevBootEntry",
+    "backend": "BE-009",
+    "initKeys": [
+      "ok",
+      "data"
+    ],
+    "initStatus": null
+  },
+  "defaults": "ordinary URL; real wall time; auto tick enabled by existing default",
+  "networkFailures": [
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:8765/favicon.ico"
+    }
+  ],
+  "runtimeErrorsExcludingBrowserFavicon": [],
+  "fishFirstObservedAfterMs": 5661,
+  "firstBoot": {
+    "at": "2026-12-12T11:46:49.106Z",
+    "route": "home",
+    "revision": "117",
+    "visibility": "visible",
+    "storage": "READY",
+    "tickerRunning": true,
+    "panels": {
+      "home": {
+        "level": "1",
+        "gold": "300",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 0,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "0"
+      }
+    }
+  },
+  "fishing": [
+    {
+      "at": "2026-12-12T11:47:00.962Z",
+      "route": "gear",
+      "revision": "164",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:47:09.286Z",
+      "route": "gear",
+      "revision": "197",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.deep",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:47:11.021Z",
+      "route": "home",
+      "revision": "206",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.155,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:47:16.729Z",
+      "route": "home",
+      "revision": "233",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "3",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 2,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "2"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:48:18.514Z",
+      "route": "gear",
+      "revision": "495",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "3",
+          "gold": "371",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "2"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 126金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=495 | 下一序号:13 | 路由:gear | 订阅更新:487",
+        "装备与钓位选择（实时后端准入检查）",
+        "生效配置：region.river / 河湾浅滩（近/浅） | rod.plus + line.plus + bait.reusable\n当前草稿：region.river / 河湾浅滩（近/浅） | rod.plus + line.plus + bait.reusable\n准入结果：✅ 允许 | 需线长 2.8m / 有效线长 15.0m\n准入说明：准入通过（无阻断）",
+        "已拥有装备与公开地区目录",
+        "【公开地区与钓位】\n• 静水鱼塘 [已解锁]：鱼塘岸边（近/浅）(3m/4m 可钓)；鱼塘深区（远/深）(6m/6m 可钓)\n• 清溪河湾 [已解锁]：河湾浅滩（近/浅）(2m/2m 可钓)\n\n【公开装备目录（隐藏未获特殊竿不展示）】\n• [ROD] 基础竹竿 (已拥有) 抛投3m/水深4m/承重100N\n• [ROD] 进阶碳素竿 (已拥有) 抛投8m/水深8m/承重140N\n• [LINE] 基础尼龙线 (已拥有) 线长5m/承重100N\n• [LINE] 高强编织线 (已拥有) 线长15m/承重140N\n• [BAIT] 精制红虫饵 (库存 1) 诱鱼1.2\n• [BAIT] 免费通用饵 (免费) 诱鱼1\n• [BAIT] 金属亮片拟饵 (已拥有) 诱鱼1.15",
+        "切换钓竿",
+        "切换鱼线",
+        "切换鱼饵",
+        "切换候选地区",
+        "切换候选钓位",
+        "应用配置",
+        "地区已解锁",
+        "恢复首选鱼饵"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:48:19.992Z",
+      "route": "home",
+      "revision": "503",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "3",
+          "gold": "126",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.14145,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "2"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:48:26.436Z",
+      "route": "home",
+      "revision": "532",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "4",
+          "gold": "176",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.1311,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 4,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "5"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.4 | 176金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=532 | 下一序号:14 | 路由:home | 订阅更新:523",
+        "角色状态与权益",
+        "等级：Lv.4  |  经验：105 / 200  |  未分配点：14\n金币：176  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：4/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：等鱼咬钩（WAITING） | 自动挂机：已开启",
+        "公开阶段进度：13%（仅视觉展示，结算由后端驱动）",
+        "状态正常，可随时切换页面而不中断挂机。",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 7 | 成功 5 | 失败 0 | 空竿 0 | 取消 1 | 总重 646g\n最近指令：START_FISHING (seq=13) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (4/8)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:49:05.089Z",
+      "route": "home",
+      "revision": "663",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "5",
+          "gold": "271",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 4,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": true,
+          "canRestoreBait": false,
+          "successes": "9"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:49:05.509Z",
+      "route": "home",
+      "revision": "666",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "5",
+          "gold": "271",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.1265,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 4,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "9"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.5 | 271金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=666 | 下一序号:19 | 路由:home | 订阅更新:649",
+        "角色状态与权益",
+        "等级：Lv.5  |  经验：135 / 250  |  未分配点：19\n金币：271  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：4/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：等鱼咬钩（WAITING） | 自动挂机：已开启",
+        "公开阶段进度：13%（仅视觉展示，结算由后端驱动）",
+        "状态正常，可随时切换页面而不中断挂机。",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 11 | 成功 9 | 失败 0 | 空竿 0 | 取消 1 | 总重 1025g\n最近指令：RESUME_FISHING (seq=18) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (4/8)"
+      ]
+    }
+  ],
+  "selling": [
+    {
+      "at": "2026-12-12T11:47:25.477Z",
+      "route": "warehouse",
+      "revision": "268",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "3",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 2,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "2"
+        },
+        "warehouse": {
+          "pageIndex": 1,
+          "pageTotal": 2,
+          "pageItemCount": 2,
+          "hasNextCursor": false,
+          "staleResetCount": 0,
+          "selectedFishId": "[redacted-test-save-id]:fish:2"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 350金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=268 | 下一序号:4 | 路由:warehouse | 订阅更新:268",
+        "待处理鱼获（PENDING）与仓库容量",
+        "仓库：2/8（初始鱼护（8格））| 当前无待处理鱼获。",
+        "持有鱼获分页列表（不透明游标原样传递）",
+        "筛选总数：2 条 | 当前第 1 页（本页 2 条） | 游标过期回首页次数：0\n\n▶ 池塘鲤鱼 82g [标准/普通体色] | 21金 | 仓库 | 可售\n  池塘鲤鱼 162g [纪录级/普通体色] | 41金 | 仓库 | 可售",
+        "待处理鱼 -> 移入仓库",
+        "出售待处理鱼",
+        "归属:ALL",
+        "稀有:全部",
+        "排序:时间",
+        "首页(第1页)",
+        "末页",
+        "上一条",
+        "下一条",
+        "详情档案",
+        "手动锁定",
+        "出售选中",
+        "移入鱼缸"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:47:32.125Z",
+      "route": "home",
+      "revision": "295",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "3",
+          "gold": "350",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 2,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "2"
+        },
+        "warehouse": {
+          "pageIndex": 1,
+          "pageTotal": 2,
+          "pageItemCount": 2,
+          "hasNextCursor": false,
+          "staleResetCount": 0,
+          "selectedFishId": "[redacted-test-save-id]:fish:2"
+        }
+      },
+      "growth": "等级：Lv.3  |  经验：20 / 150  |  未分配点：10\n金币：350  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）"
+    },
+    {
+      "at": "2026-12-12T11:47:43.454Z",
+      "route": "home",
+      "revision": "341",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "3",
+          "gold": "371",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "2"
+        },
+        "warehouse": {
+          "pageIndex": 1,
+          "pageTotal": 1,
+          "pageItemCount": 1,
+          "hasNextCursor": false,
+          "staleResetCount": 0,
+          "selectedFishId": "[redacted-test-save-id]:fish:1"
+        }
+      },
+      "growth": "等级：Lv.3  |  经验：20 / 150  |  未分配点：10\n金币：371  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）"
+    }
+  ],
+  "growth": [
+    {
+      "at": "2026-12-12T11:47:43.976Z",
+      "route": "stats",
+      "revision": "343",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 0,
+          "selectedOfferId": null,
+          "gold": null
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 371金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=343 | 下一序号:5 | 路由:stats | 订阅更新:342",
+        "角色成长与属性面板",
+        "等级：Lv.3  |  当前经验：20 / 150\n未分配属性点：10  |  已分配总点：0\n力量：已分配 0 -> 有效 0\n技巧：已分配 0 -> 有效 10\n敏捷：已分配 0 -> 有效 10\n感知：已分配 0 -> 有效 10\n幸运：已分配 0 -> 有效 10\n提示：有效属性包含当前钓竿加成，属性变更将在下次抛竿时生效。",
+        "重置规则与反馈（由后端计算报价与条件）",
+        "新手免费重置：可用（提示：如有免费次数仍可主动选金币重置）\n当前金币重置报价：50 金币（当前持有 371 金币）\n广告重置状态：当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。",
+        "力量 +1",
+        "技巧 +1",
+        "敏捷 +1",
+        "感知 +1",
+        "幸运 +1",
+        "免费重置",
+        "金币重置 (50金)",
+        "广告重置(AD_UNAVAILABLE)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:47:44.393Z",
+      "route": "stats",
+      "revision": "347",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 0,
+          "selectedOfferId": null,
+          "gold": null
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 371金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=347 | 下一序号:6 | 路由:stats | 订阅更新:345",
+        "角色成长与属性面板",
+        "等级：Lv.3  |  当前经验：20 / 150\n未分配属性点：9  |  已分配总点：1\n力量：已分配 1 -> 有效 1\n技巧：已分配 0 -> 有效 10\n敏捷：已分配 0 -> 有效 10\n感知：已分配 0 -> 有效 10\n幸运：已分配 0 -> 有效 10\n提示：有效属性包含当前钓竿加成，属性变更将在下次抛竿时生效。",
+        "重置规则与反馈（由后端计算报价与条件）",
+        "新手免费重置：可用（提示：如有免费次数仍可主动选金币重置）\n当前金币重置报价：50 金币（当前持有 371 金币）\n广告重置状态：当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。\n最近属性操作：ALLOCATE 成功（金币变动 0）",
+        "力量 +1",
+        "技巧 +1",
+        "敏捷 +1",
+        "感知 +1",
+        "幸运 +1",
+        "免费重置",
+        "金币重置 (50金)",
+        "广告重置(AD_UNAVAILABLE)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:47:45.333Z",
+      "route": "shop",
+      "revision": "353",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 4,
+          "selectedOfferId": "offer.bait",
+          "gold": "361"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 361金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=353 | 下一序号:7 | 路由:shop | 订阅更新:350",
+        "商店精选商品（价格/资格/可负担均来自 ReadApi.offers）",
+        "当前金币：361  |  仓库：1/8（初始鱼护（8格））\n选中商品：offer.bait -> [BAIT] bait.consumable\n单价：10 金币 | 所有权：未拥有 | 资格：满足 | 余额：充足\n说明：购买不会自动装备，也不做前端部分成交，成交结果完全以后端回执为准。",
+        "全部可购商品列表与交易回执",
+        "▶ offer.bait | [BAIT] bait.consumable | 10金 | 未拥有 | 可购 | 可负担\n  offer.line.plus | [LINE] line.plus | 60金 | 未拥有 | 可购 | 可负担\n  offer.reusable | [BAIT] bait.reusable | 45金 | 未拥有 | 可购 | 可负担\n  offer.rod.plus | [ROD] rod.plus | 80金 | 未拥有 | 可购 | 可负担\n\n最近交易成功：BUY | 金币净变 -10",
+        "上一商品",
+        "下一商品",
+        "购买 x1 (10金)",
+        "购买 x5",
+        "扩容仓库 -> 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:47:59.037Z",
+      "route": "shop",
+      "revision": "409",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 4,
+          "selectedOfferId": "offer.line.plus",
+          "gold": "301"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 301金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=409 | 下一序号:8 | 路由:shop | 订阅更新:405",
+        "商店精选商品（价格/资格/可负担均来自 ReadApi.offers）",
+        "当前金币：301  |  仓库：1/8（初始鱼护（8格））\n选中商品：offer.line.plus -> [LINE] line.plus\n单价：60 金币 | 所有权：已拥有 | 资格：满足 | 余额：充足\n说明：购买不会自动装备，也不做前端部分成交，成交结果完全以后端回执为准。",
+        "全部可购商品列表与交易回执",
+        "  offer.bait | [BAIT] bait.consumable | 10金 | 未拥有 | 可购 | 可负担\n▶ offer.line.plus | [LINE] line.plus | 60金 | 已拥有 | 可购 | 可负担\n  offer.reusable | [BAIT] bait.reusable | 45金 | 未拥有 | 可购 | 可负担\n  offer.rod.plus | [ROD] rod.plus | 80金 | 未拥有 | 可购 | 可负担\n\n最近交易成功：BUY | 金币净变 -60",
+        "上一商品",
+        "下一商品",
+        "购买 x1 (60金)",
+        "购买 x5",
+        "扩容仓库 -> 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:48:00.283Z",
+      "route": "shop",
+      "revision": "416",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 4,
+          "selectedOfferId": "offer.rod.plus",
+          "gold": "221"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 221金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=416 | 下一序号:9 | 路由:shop | 订阅更新:411",
+        "商店精选商品（价格/资格/可负担均来自 ReadApi.offers）",
+        "当前金币：221  |  仓库：1/8（初始鱼护（8格））\n选中商品：offer.rod.plus -> [ROD] rod.plus\n单价：80 金币 | 所有权：已拥有 | 资格：满足 | 余额：充足\n说明：购买不会自动装备，也不做前端部分成交，成交结果完全以后端回执为准。",
+        "全部可购商品列表与交易回执",
+        "  offer.bait | [BAIT] bait.consumable | 10金 | 未拥有 | 可购 | 可负担\n  offer.line.plus | [LINE] line.plus | 60金 | 已拥有 | 可购 | 可负担\n  offer.reusable | [BAIT] bait.reusable | 45金 | 未拥有 | 可购 | 可负担\n▶ offer.rod.plus | [ROD] rod.plus | 80金 | 已拥有 | 可购 | 可负担\n\n最近交易成功：BUY | 金币净变 -80",
+        "上一商品",
+        "下一商品",
+        "购买 x1 (80金)",
+        "购买 x5",
+        "扩容仓库 -> 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:48:02.939Z",
+      "route": "gear",
+      "revision": "428",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 4,
+          "selectedOfferId": "offer.rod.plus",
+          "gold": "221"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 171金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=428 | 下一序号:10 | 路由:gear | 订阅更新:422",
+        "装备与钓位选择（实时后端准入检查）",
+        "生效配置：region.pond / 鱼塘岸边（近/浅） | rod.basic + line.basic + bait.free\n当前草稿：region.river / 河湾浅滩（近/浅） | rod.plus + line.plus + bait.reusable\n准入结果：❌ 拒绝 | 需线长 2.8m / 有效线长 15.0m\n准入说明：NOT_OWNED（尚未拥有该装备或物品。）",
+        "已拥有装备与公开地区目录",
+        "【公开地区与钓位】\n• 静水鱼塘 [已解锁]：鱼塘岸边（近/浅）(3m/4m 可钓)；鱼塘深区（远/深）(6m/6m CAST_TOO_FAR,DEPTH_TOO_DEEP,LINE_TOO_SHORT)\n• 清溪河湾 [已解锁]：河湾浅滩（近/浅）(2m/2m 可钓)\n\n【公开装备目录（隐藏未获特殊竿不展示）】\n• [ROD] 基础竹竿 (已拥有) 抛投3m/水深4m/承重100N\n• [ROD] 进阶碳素竿 (已拥有) 抛投8m/水深8m/承重140N\n• [LINE] 基础尼龙线 (已拥有) 线长5m/承重100N\n• [LINE] 高强编织线 (已拥有) 线长15m/承重140N\n• [BAIT] 精制红虫饵 (库存 1) 诱鱼1.2\n• [BAIT] 免费通用饵 (免费) 诱鱼1\n• [BAIT] 金属亮片拟饵 (未拥有) 诱鱼1.15",
+        "切换钓竿",
+        "切换鱼线",
+        "切换鱼饵",
+        "切换候选地区",
+        "切换候选钓位",
+        "提交配置（校验拒绝）",
+        "地区已解锁",
+        "恢复首选鱼饵"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:48:17.686Z",
+      "route": "shop",
+      "revision": "490",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 4,
+          "selectedOfferId": "offer.reusable",
+          "gold": "126"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 126金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=490 | 下一序号:12 | 路由:shop | 订阅更新:483",
+        "商店精选商品（价格/资格/可负担均来自 ReadApi.offers）",
+        "当前金币：126  |  仓库：1/8（初始鱼护（8格））\n选中商品：offer.reusable -> [BAIT] bait.reusable\n单价：45 金币 | 所有权：已拥有 | 资格：满足 | 余额：充足\n说明：购买不会自动装备，也不做前端部分成交，成交结果完全以后端回执为准。",
+        "全部可购商品列表与交易回执",
+        "  offer.bait | [BAIT] bait.consumable | 10金 | 未拥有 | 可购 | 可负担\n  offer.line.plus | [LINE] line.plus | 60金 | 已拥有 | 可购 | 可负担\n▶ offer.reusable | [BAIT] bait.reusable | 45金 | 已拥有 | 可购 | 可负担\n  offer.rod.plus | [ROD] rod.plus | 80金 | 已拥有 | 可购 | 可负担\n\n最近交易成功：BUY | 金币净变 -45",
+        "上一商品",
+        "下一商品",
+        "购买 x1 (45金)",
+        "购买 x5",
+        "扩容仓库 -> 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:48:18.514Z",
+      "route": "gear",
+      "revision": "495",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "shop": {
+          "offerCount": 4,
+          "selectedOfferId": "offer.reusable",
+          "gold": "126"
+        },
+        "gear": {
+          "draft": {
+            "regionId": "region.river",
+            "positionId": "position.river.bank",
+            "rodId": "rod.plus",
+            "lineId": "line.plus",
+            "baitId": "bait.reusable"
+          },
+          "visibleRegions": [
+            "region.pond",
+            "region.river"
+          ],
+          "equipmentCount": 7
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.3 | 126金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=495 | 下一序号:13 | 路由:gear | 订阅更新:487",
+        "装备与钓位选择（实时后端准入检查）",
+        "生效配置：region.river / 河湾浅滩（近/浅） | rod.plus + line.plus + bait.reusable\n当前草稿：region.river / 河湾浅滩（近/浅） | rod.plus + line.plus + bait.reusable\n准入结果：✅ 允许 | 需线长 2.8m / 有效线长 15.0m\n准入说明：准入通过（无阻断）",
+        "已拥有装备与公开地区目录",
+        "【公开地区与钓位】\n• 静水鱼塘 [已解锁]：鱼塘岸边（近/浅）(3m/4m 可钓)；鱼塘深区（远/深）(6m/6m 可钓)\n• 清溪河湾 [已解锁]：河湾浅滩（近/浅）(2m/2m 可钓)\n\n【公开装备目录（隐藏未获特殊竿不展示）】\n• [ROD] 基础竹竿 (已拥有) 抛投3m/水深4m/承重100N\n• [ROD] 进阶碳素竿 (已拥有) 抛投8m/水深8m/承重140N\n• [LINE] 基础尼龙线 (已拥有) 线长5m/承重100N\n• [LINE] 高强编织线 (已拥有) 线长15m/承重140N\n• [BAIT] 精制红虫饵 (库存 1) 诱鱼1.2\n• [BAIT] 免费通用饵 (免费) 诱鱼1\n• [BAIT] 金属亮片拟饵 (已拥有) 诱鱼1.15",
+        "切换钓竿",
+        "切换鱼线",
+        "切换鱼饵",
+        "切换候选地区",
+        "切换候选钓位",
+        "应用配置",
+        "地区已解锁",
+        "恢复首选鱼饵"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "at": "2026-12-12T11:49:27.131Z",
+      "route": "aquarium",
+      "revision": "721",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "aquarium": {
+          "ownedTankCount": 0,
+          "catalogCount": 4,
+          "selectedTypeId": "tank.basic"
+        },
+        "collection": {
+          "activeTab": "ENCYCLOPEDIA",
+          "visibleEncyclopediaIds": [],
+          "visibleAchievementIds": [],
+          "discoveryCount": 0
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 271金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=721 | 下一序号:19 | 路由:aquarium | 订阅更新:701",
+        "已拥有鱼缸（空间占用来自 ReadApi.tanks）",
+        "尚未拥有鱼缸。请从下方目录购买鱼缸。\n\n说明：鱼缸空间、水域与承重校验完全由后端裁决，鱼缸不自动产出或繁殖。",
+        "鱼缸目录与兼容说明（ReadApi.tankCatalog）",
+        "▶ 基础淡水缸 | 淡水 | 空间 5 | 上限 250g | 30金 | 可购 | 基础型\n  深渊特殊缸 | 特殊水域 | 空间 10 | 上限 300g | 50金 | 可购 | 基础型\n  豪华淡水缸 | 淡水 | 空间 20 | 上限 250g | 100金 | 可购 | 可由[tank.basic]升级\n  海水观赏缸 | 海水 | 空间 10 | 上限 250g | 40金 | 可购 | 基础型",
+        "上一型号",
+        "下一型号",
+        "购买(30金)",
+        "升级1号缸",
+        "将仓库首条鱼移入 1 号鱼缸"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:49:42.081Z",
+      "route": "aquarium",
+      "revision": "784",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "aquarium": {
+          "ownedTankCount": 1,
+          "catalogCount": 4,
+          "selectedTypeId": "tank.basic"
+        },
+        "collection": {
+          "activeTab": "ENCYCLOPEDIA",
+          "visibleEncyclopediaIds": [
+            "species.carp",
+            "species.perch",
+            "species.abyss"
+          ],
+          "visibleAchievementIds": [
+            "achievement.complex",
+            "achievement.catch1",
+            "achievement.catch5"
+          ],
+          "discoveryCount": 0
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 241金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=784 | 下一序号:21 | 路由:aquarium | 订阅更新:762",
+        "已拥有鱼缸（空间占用来自 ReadApi.tanks）",
+        "• 槽位#1 | 基础淡水缸 ([redacted-test-save-id]:tank:16) | 空间 2/5 | 鱼数 1\n\n说明：鱼缸空间、水域与承重校验完全由后端裁决，鱼缸不自动产出或繁殖。",
+        "鱼缸目录与兼容说明（ReadApi.tankCatalog）",
+        "▶ 基础淡水缸 | 淡水 | 空间 5 | 上限 250g | 30金 | 可购 | 基础型\n  深渊特殊缸 | 特殊水域 | 空间 10 | 上限 300g | 50金 | 可购 | 基础型\n  豪华淡水缸 | 淡水 | 空间 20 | 上限 250g | 100金 | 可购 | 可由[tank.basic]升级\n  海水观赏缸 | 海水 | 空间 10 | 上限 250g | 40金 | 可购 | 基础型\n\n最近水族馆操作：MOVE_FISH 成功（金币变动 0）",
+        "上一型号",
+        "下一型号",
+        "购买(30金)",
+        "升级1号缸",
+        "将仓库首条鱼移入 1 号鱼缸"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:49:27.677Z",
+      "route": "collection",
+      "revision": "723",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "aquarium": {
+          "ownedTankCount": 0,
+          "catalogCount": 4,
+          "selectedTypeId": "tank.basic"
+        },
+        "collection": {
+          "activeTab": "ENCYCLOPEDIA",
+          "visibleEncyclopediaIds": [
+            "species.carp",
+            "species.perch",
+            "species.abyss"
+          ],
+          "visibleAchievementIds": [
+            "achievement.complex",
+            "achievement.catch1",
+            "achievement.catch5"
+          ],
+          "discoveryCount": 0
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 271金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=723 | 下一序号:19 | 路由:collection | 订阅更新:703",
+        "收藏与公开纪录（严格遵守隐藏信息白名单）",
+        "图鉴公开鱼种总数：3（隐藏未发现鱼不展示）\n\n• [已发现/普通] 池塘鲤鱼 | 捕获 13条 | 范围 55g~187g | 体色 normal\n• [未发现/优良] 深水鲈鱼（剪影）| 习性：栖息于较深水域，需要更长鱼线与深水竿\n• [未发现/稀有] 渊影奇鱼（剪影）| 习性：传闻栖息于未知特殊水域",
+        "图鉴",
+        "纪录",
+        "成就/发现",
+        "生涯统计",
+        "刷新首页",
+        "下一页",
+        "查看首条纪录历史"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:49:28.198Z",
+      "route": "policies",
+      "revision": "725",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "aquarium": {
+          "ownedTankCount": 0,
+          "catalogCount": 4,
+          "selectedTypeId": "tank.basic"
+        },
+        "collection": {
+          "activeTab": "ENCYCLOPEDIA",
+          "visibleEncyclopediaIds": [
+            "species.carp",
+            "species.perch",
+            "species.abyss"
+          ],
+          "visibleAchievementIds": [
+            "achievement.complex",
+            "achievement.catch1",
+            "achievement.catch5"
+          ],
+          "discoveryCount": 0
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 271金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=725 | 下一序号:19 | 路由:policies | 订阅更新:705",
+        "挂机处置与自动补货策略（严格对应 SET_POLICIES 契约）",
+        "【已生效策略（后端权威）】\n满仓处置：STOP | 保留规则：0 条 | 自动出售规则：0 条\n自动补货：关 | 批次=1 | 保留金币=0 | 不足策略=STOP\n\n【当前编辑草稿】\n满仓处置：STOP | 保留新纪录鱼：关 | 自动出售微小鱼：关\n自动补货：关 | 批次=1 | 保留金币=0 | 不足策略=STOP\n\n说明：前端仅提交策略配置，不运行任何自动出售或自动补货定时器。",
+        "满仓:STOP",
+        "自动补货:关",
+        "批次:1",
+        "保留金:0",
+        "不足:STOP",
+        "保留新纪录:关",
+        "自动售微小:关",
+        "保存策略（发送 SET_POLICIES）"
+      ]
+    }
+  ],
+  "ads": {
+    "at": "2026-12-12T11:48:19.048Z",
+    "route": "ads",
+    "revision": "497",
+    "visibility": "visible",
+    "storage": "READY",
+    "tickerRunning": true,
+    "panels": {
+      "ads": {
+        "optionCount": 4,
+        "availableKinds": [],
+        "adStatus": null
+      }
+    },
+    "text": [
+      "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+      "Lv.3 | 126金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=497 | 下一序号:13 | 路由:ads | 订阅更新:489",
+      "广告权益与请求状态（BE-010 未接入前不发奖）",
+      "当前广告请求状态（adStatus）：无进行中请求\n当前模式：开发隔离装配（测试交接不发奖）\n门禁说明：当前 BE-008 的 BEGIN_AD 仅完成协议交接，不伪造 REWARDED，不增加金币/鱼饵/属性/额度。",
+      "五类广告公开资格明细（ReadApi.adOptions）",
+      "• 垂钓加速（SPEED）\n   ❌ AD_UNAVAILABLE（当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。） | 无预览（可选字段缺省）\n• 离线延时（EXTENSION）\n   ❌ AD_UNAVAILABLE（当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。） | 奖励预览=1800000\n• 广告重置属性（RESET）\n   ❌ AD_UNAVAILABLE（当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。） | 无预览（可选字段缺省）\n• 广告补给鱼饵（BAIT: bait.consumable）\n   ❌ AD_UNAVAILABLE（当前广告能力暂不可用（真实广告发奖待 BE-010 接入）。） | 奖励预览=5\n• 离线报告金币加成（GOLD）：当前无未领且未过期的正奖励离线报告。",
+      "加速 [AD_UNAVAILABLE]",
+      "延时 [AD_UNAVAILABLE]",
+      "重置 [AD_UNAVAILABLE]",
+      "金币加成 [暂无可领报告]",
+      "鱼饵补给 [AD_UNAVAILABLE]"
+    ],
+    "buttons": [
+      {
+        "name": "BtnAdSpeed",
+        "label": "加速 [AD_UNAVAILABLE]",
+        "enabled": false,
+        "x": 80,
+        "y": 312
+      },
+      {
+        "name": "BtnAdExt",
+        "label": "延时 [AD_UNAVAILABLE]",
+        "enabled": false,
+        "x": 215,
+        "y": 312
+      },
+      {
+        "name": "BtnAdReset",
+        "label": "重置 [AD_UNAVAILABLE]",
+        "enabled": false,
+        "x": 350,
+        "y": 312
+      },
+      {
+        "name": "BtnAdGold",
+        "label": "金币加成 [暂无可领报告]",
+        "enabled": false,
+        "x": 114,
+        "y": 348
+      },
+      {
+        "name": "BtnAdBait",
+        "label": "鱼饵补给 [AD_UNAVAILABLE]",
+        "enabled": false,
+        "x": 316,
+        "y": 348
+      }
+    ]
+  },
+  "lifecycle": [
+    {
+      "at": "2026-12-12T11:48:36.655Z",
+      "route": "home",
+      "revision": "573",
+      "visibility": "hidden",
+      "storage": "READY",
+      "tickerRunning": false,
+      "panels": {
+        "home": {
+          "level": "5",
+          "gold": "176",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "9"
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:48:46.427Z",
+      "route": "home",
+      "revision": "581",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "5",
+          "gold": "176",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": true,
+          "canRestoreBait": false,
+          "successes": "9"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.5 | 176金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=581 | 下一序号:14 | 路由:home | 订阅更新:569",
+        "角色状态与权益",
+        "等级：Lv.5  |  经验：135 / 250  |  未分配点：19\n金币：176  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：8/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：已暂停（PAUSED） | 自动挂机：已开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "暂停原因：仓库已满（策略：停止作钓）（来自 空闲待命）",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 10 | 成功 9 | 失败 0 | 空竿 0 | 取消 1 | 总重 1025g\n最近指令：START_FISHING (seq=13) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (8/8)"
+      ],
+      "elapsedMs": 10822
+    },
+    {
+      "at": "2026-12-12T11:48:46.839Z",
+      "route": "reports",
+      "revision": "583",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "reports": {
+          "persistenceStatus": "READY",
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": true,
+          "reportCount": 1
+        },
+        "home": {
+          "level": "5",
+          "gold": "176",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": true,
+          "canRestoreBait": false,
+          "successes": "9"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.5 | 176金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=583 | 下一序号:14 | 路由:reports | 订阅更新:571",
+        "存档状态、受控恢复与删除（BE-009 正式三槽协议）",
+        "运行态：正常运行（RUNNING） | 逻辑版本：rev=583 | 绑定模式：EXPLICIT_DEV_REAL_ENGINE\n存档状态：正常（READY） | 世代=1 | epoch=[redacted-test-save-id] | 物理版本=27\n开发隔离提示：当前为显式开发隔离环境，不代表微信真机运行态或正式发行内容已验收。",
+        "离线结算报告（只读展示，不二次发奖）",
+        "已完成离线报告总数：1（查看/关闭不修改基础资产）\n\n• 报告 [redacted-test-save-id]:report:9（有效垂钓 0秒，暂停 9秒，超出 0秒）\n  尝试 0 | 成功 0 | 空竿 0 | XP +0（升级 +0）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 0金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）",
+        "报告首页",
+        "报告下一页"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:49:06.321Z",
+      "route": "home",
+      "revision": "668",
+      "visibility": "hidden",
+      "storage": "READY",
+      "tickerRunning": false,
+      "panels": {
+        "home": {
+          "level": "5",
+          "gold": "271",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.3749,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 4,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "9"
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:49:15.746Z",
+      "route": "home",
+      "revision": "675",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "6",
+          "gold": "271",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": true,
+          "canRestoreBait": false,
+          "successes": "13"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 271金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=675 | 下一序号:19 | 路由:home | 订阅更新:655",
+        "角色状态与权益",
+        "等级：Lv.6  |  经验：119 / 300  |  未分配点：24\n金币：271  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：8/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：已暂停（PAUSED） | 自动挂机：已开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "暂停原因：仓库已满（策略：停止作钓）（来自 空闲待命）",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 14 | 成功 13 | 失败 0 | 空竿 0 | 取消 1 | 总重 1412g\n最近指令：RESUME_FISHING (seq=18) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (8/8)"
+      ],
+      "elapsedMs": 10233
+    },
+    {
+      "at": "2026-12-12T11:49:16.167Z",
+      "route": "reports",
+      "revision": "677",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "reports": {
+          "persistenceStatus": "READY",
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": true,
+          "reportCount": 2
+        },
+        "home": {
+          "level": "6",
+          "gold": "271",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": true,
+          "canRestoreBait": false,
+          "successes": "13"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 271金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=677 | 下一序号:19 | 路由:reports | 订阅更新:657",
+        "存档状态、受控恢复与删除（BE-009 正式三槽协议）",
+        "运行态：正常运行（RUNNING） | 逻辑版本：rev=677 | 绑定模式：EXPLICIT_DEV_REAL_ENGINE\n存档状态：正常（READY） | 世代=1 | epoch=[redacted-test-save-id] | 物理版本=37\n开发隔离提示：当前为显式开发隔离环境，不代表微信真机运行态或正式发行内容已验收。",
+        "离线结算报告（只读展示，不二次发奖）",
+        "已完成离线报告总数：2（查看/关闭不修改基础资产）\n\n• 报告 [redacted-test-save-id]:report:14（有效垂钓 8秒，暂停 1秒，超出 0秒）\n  尝试 3 | 成功 4 | 空竿 0 | XP +234（升级 +1）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 97金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无\n• 报告 [redacted-test-save-id]:report:9（有效垂钓 0秒，暂停 9秒，超出 0秒）\n  尝试 0 | 成功 0 | 空竿 0 | XP +0（升级 +0）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 0金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）",
+        "报告首页",
+        "报告下一页"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:49:45.213Z",
+      "route": "home",
+      "revision": "805",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "6",
+          "gold": "338",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.1794,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 4,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "13"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.6 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=805 | 下一序号:26 | 路由:home | 订阅更新:778",
+        "角色状态与权益",
+        "等级：Lv.6  |  经验：119 / 300  |  未分配点：24\n金币：338  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：4/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：等鱼咬钩（WAITING） | 自动挂机：已开启",
+        "公开阶段进度：18%（仅视觉展示，结算由后端驱动）",
+        "状态正常，可随时切换页面而不中断挂机。",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 15 | 成功 13 | 失败 0 | 空竿 0 | 取消 1 | 总重 1412g\n最近指令：RESUME_FISHING (seq=25) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (4/8)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:50:12.377Z",
+      "route": "home",
+      "revision": "809",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "PAUSED",
+          "enabled": true,
+          "progress": 0,
+          "pauseReason": "WAREHOUSE_FULL",
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": true,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=809 | 下一序号:26 | 路由:home | 订阅更新:4",
+        "角色状态与权益",
+        "等级：Lv.7  |  经验：67 / 350  |  未分配点：29\n金币：338  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：8/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：已暂停（PAUSED） | 自动挂机：已开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "暂停原因：仓库已满（策略：停止作钓）（来自 空闲待命）",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 18 | 成功 17 | 失败 0 | 空竿 0 | 取消 1 | 总重 1840g\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (8/8)"
+      ],
+      "elapsedMs": 24364
+    },
+    {
+      "at": "2026-12-12T11:50:13.386Z",
+      "route": "reports",
+      "revision": "815",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "reports": {
+          "persistenceStatus": "READY",
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": true,
+          "reportCount": 3
+        },
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=815 | 下一序号:27 | 路由:reports | 订阅更新:9",
+        "存档状态、受控恢复与删除（BE-009 正式三槽协议）",
+        "运行态：正常运行（RUNNING） | 逻辑版本：rev=815 | 绑定模式：EXPLICIT_DEV_REAL_ENGINE\n存档状态：正常（READY） | 世代=1 | epoch=[redacted-test-save-id] | 物理版本=50\n开发隔离提示：当前为显式开发隔离环境，不代表微信真机运行态或正式发行内容已验收。",
+        "离线结算报告（只读展示，不二次发奖）",
+        "已完成离线报告总数：3（查看/关闭不修改基础资产）\n\n• 报告 [redacted-test-save-id]:report:21（有效垂钓 8秒，暂停 18秒，超出 0秒）\n  尝试 3 | 成功 4 | 空竿 0 | XP +248（升级 +1）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 108金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无\n• 报告 [redacted-test-save-id]:report:14（有效垂钓 8秒，暂停 1秒，超出 0秒）\n  尝试 3 | 成功 4 | 空竿 0 | XP +234（升级 +1）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 97金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无\n• 报告 [redacted-test-save-id]:report:9（有效垂钓 0秒，暂停 9秒，超出 0秒）\n  尝试 0 | 成功 0 | 空竿 0 | XP +0（升级 +0）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 0金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）",
+        "报告首页",
+        "报告下一页"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:50:14.353Z",
+      "route": "reports",
+      "revision": "819",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "reports": {
+          "persistenceStatus": "READY",
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": true,
+          "reportCount": 3
+        },
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=819 | 下一序号:27 | 路由:reports | 订阅更新:13",
+        "存档状态、受控恢复与删除（BE-009 正式三槽协议）",
+        "运行态：正常运行（RUNNING） | 逻辑版本：rev=819 | 绑定模式：EXPLICIT_DEV_REAL_ENGINE\n存档状态：正常（READY） | 世代=1 | epoch=[redacted-test-save-id] | 物理版本=50\n开发隔离提示：当前为显式开发隔离环境，不代表微信真机运行态或正式发行内容已验收。",
+        "离线结算报告（只读展示，不二次发奖）",
+        "已完成离线报告总数：3（查看/关闭不修改基础资产）\n\n• 报告 [redacted-test-save-id]:report:21（有效垂钓 8秒，暂停 18秒，超出 0秒）\n  尝试 3 | 成功 4 | 空竿 0 | XP +248（升级 +1）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 108金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无\n• 报告 [redacted-test-save-id]:report:14（有效垂钓 8秒，暂停 1秒，超出 0秒）\n  尝试 3 | 成功 4 | 空竿 0 | XP +234（升级 +1）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 97金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无\n• 报告 [redacted-test-save-id]:report:9（有效垂钓 0秒，暂停 9秒，超出 0秒）\n  尝试 0 | 成功 0 | 空竿 0 | XP +0（升级 +0）\n  收入 0金 | 支出 0金 | 新鱼自动售 0金 | 鱼获估值 0金\n  广告奖励锁值 0金（基数 0金，已领=false）\n  鱼饵溢出汇总：无",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）",
+        "报告首页",
+        "报告下一页"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:50:12.961Z",
+      "route": "home",
+      "revision": "813",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=813 | 下一序号:27 | 路由:home | 订阅更新:7",
+        "角色状态与权益",
+        "等级：Lv.7  |  经验：67 / 350  |  未分配点：29\n金币：338  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：8/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：空闲待命（IDLE） | 自动挂机：未开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "⚠ 仓库已满，请注意清理或调整挂机策略",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 18 | 成功 17 | 失败 0 | 空竿 0 | 取消 1 | 总重 1840g\n最近指令：STOP_FISHING (seq=26) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (8/8)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:50:14.772Z",
+      "route": "home",
+      "revision": "821",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "reports": {
+          "persistenceStatus": "READY",
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": true,
+          "reportCount": 3
+        },
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 8,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=821 | 下一序号:27 | 路由:home | 订阅更新:15",
+        "角色状态与权益",
+        "等级：Lv.7  |  经验：67 / 350  |  未分配点：29\n金币：338  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：8/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：空闲待命（IDLE） | 自动挂机：未开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "⚠ 仓库已满，请注意清理或调整挂机策略",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 18 | 成功 17 | 失败 0 | 空竿 0 | 取消 1 | 总重 1840g\n最近指令：STOP_FISHING (seq=26) 成功 | 金币变动 0 | 鱼获ID 0条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (8/8)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:50:35.482Z",
+      "route": "aquarium",
+      "revision": "905",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "aquarium": {
+          "ownedTankCount": 1,
+          "catalogCount": 4,
+          "selectedTypeId": "tank.basic"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=905 | 下一序号:28 | 路由:aquarium | 订阅更新:98",
+        "已拥有鱼缸（空间占用来自 ReadApi.tanks）",
+        "• 槽位#1 | 基础淡水缸 ([redacted-test-save-id]:tank:16) | 空间 3/5 | 鱼数 1\n\n说明：鱼缸空间、水域与承重校验完全由后端裁决，鱼缸不自动产出或繁殖。",
+        "鱼缸目录与兼容说明（ReadApi.tankCatalog）",
+        "▶ 基础淡水缸 | 淡水 | 空间 5 | 上限 250g | 30金 | 可购 | 基础型\n  深渊特殊缸 | 特殊水域 | 空间 10 | 上限 300g | 50金 | 可购 | 基础型\n  豪华淡水缸 | 淡水 | 空间 20 | 上限 250g | 100金 | 可购 | 可由[tank.basic]升级\n  海水观赏缸 | 海水 | 空间 10 | 上限 250g | 40金 | 可购 | 基础型\n\n最近水族馆操作：MOVE_FISH 成功（金币变动 0）",
+        "上一型号",
+        "下一型号",
+        "购买(30金)",
+        "升级1号缸",
+        "将仓库首条鱼移入 1 号鱼缸"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:50:35.895Z",
+      "route": "home",
+      "revision": "907",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 7,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=907 | 下一序号:28 | 路由:home | 订阅更新:100",
+        "角色状态与权益",
+        "等级：Lv.7  |  经验：67 / 350  |  未分配点：29\n金币：338  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：7/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：空闲待命（IDLE） | 自动挂机：未开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "状态正常，可随时切换页面而不中断挂机。",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 18 | 成功 17 | 失败 0 | 空竿 0 | 取消 1 | 总重 1840g\n最近指令：MOVE_FISH (seq=27) 成功 | 金币变动 0 | 鱼获ID 1条\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (7/8)"
+      ]
+    },
+    {
+      "at": "2026-12-12T11:51:06.152Z",
+      "route": "home",
+      "revision": "909",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "home": {
+          "level": "7",
+          "gold": "338",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 7,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "17"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=909 | 下一序号:28 | 路由:home | 订阅更新:4",
+        "角色状态与权益",
+        "等级：Lv.7  |  经验：67 / 350  |  未分配点：29\n金币：338  |  离线额度：8小时0分 \n加速：当前无加速权益  |  广告可用项：0/4（无进行中请求）",
+        "当前钓场与装备配置",
+        "地区 / 钓位：region.river / 河湾浅滩（近/浅）\n装备：竿=rod.plus | 线=line.plus | 饵=bait.reusable（免费/拟饵）\n仓库：7/8（初始鱼护（8格））  |  自动补货：关",
+        "垂钓状态机（后端权威）",
+        "阶段：空闲待命（IDLE） | 自动挂机：未开启",
+        "公开阶段进度：0%（仅视觉展示，结算由后端驱动）",
+        "状态正常，可随时切换页面而不中断挂机。",
+        "最近结果与公开通知",
+        "生涯累计：抛竿 18 | 成功 17 | 失败 0 | 空竿 0 | 取消 1 | 总重 1840g\n暂无新增业务通知。",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "查看仓库 (7/8)"
+      ],
+      "elapsedMs": 27405
+    },
+    {
+      "at": "2026-12-12T11:51:06.590Z",
+      "route": "aquarium",
+      "revision": "911",
+      "visibility": "visible",
+      "storage": "READY",
+      "tickerRunning": true,
+      "panels": {
+        "aquarium": {
+          "ownedTankCount": 1,
+          "catalogCount": 4,
+          "selectedTypeId": "tank.basic"
+        }
+      },
+      "text": [
+        "休闲挂机钓鱼  [DEV 隔离装配 · 真引擎]",
+        "Lv.7 | 338金 | 运行态:正常运行 | 存储:READY\n逻辑版本:rev=911 | 下一序号:28 | 路由:aquarium | 订阅更新:6",
+        "已拥有鱼缸（空间占用来自 ReadApi.tanks）",
+        "• 槽位#1 | 基础淡水缸 ([redacted-test-save-id]:tank:16) | 空间 3/5 | 鱼数 1\n\n说明：鱼缸空间、水域与承重校验完全由后端裁决，鱼缸不自动产出或繁殖。",
+        "鱼缸目录与兼容说明（ReadApi.tankCatalog）",
+        "▶ 基础淡水缸 | 淡水 | 空间 5 | 上限 250g | 30金 | 可购 | 基础型\n  深渊特殊缸 | 特殊水域 | 空间 10 | 上限 300g | 50金 | 可购 | 基础型\n  豪华淡水缸 | 淡水 | 空间 20 | 上限 250g | 100金 | 可购 | 可由[tank.basic]升级\n  海水观赏缸 | 海水 | 空间 10 | 上限 250g | 40金 | 可购 | 基础型",
+        "上一型号",
+        "下一型号",
+        "购买(30金)",
+        "升级1号缸",
+        "将仓库首条鱼移入 1 号鱼缸"
+      ]
+    }
+  ],
+  "secondReopenChecks": {
+    "sameTankDisplay": true,
+    "matchingAssets": true,
+    "growthUnchanged": true
+  }
+}

@@ -27,3 +27,10 @@
 - 固定依赖：实际构建 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3`；FE-003 R3 裁决/远端 `1df727d46759f5e0427a20c6e6f21c13722fa571`；BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4`、冻结归档/远端 `f152de61fd5a4adeba14991e5dc3489d92eb0105`；BE-010 远端 `3337c9303d2f4107d13264f8287f83fd6443ceda`、RR4 S1 暂停；PM-004 远端 `f3a8e4fa6cbace154a45115ba35cf90a2358ab33`。只读预核验确认 BE-009 冻结代码为构建候选祖先，FE-003 列明的冻结保护路径差异为空。
 - 工作区只读核验：`E:\idle-fishing`、前端与后端工作区均无工作树改动，后两者与其已有本地远程跟踪引用分别落后 9、71 个提交；`E:\idle-fishing-review` detached，已有未跟踪材料保留。归档使用独立的 `E:\idle-fishing-playable-p0-report-02`，规范任务分支；运行目录尚未创建。正式独审 UNASSIGNED。
 - 仅执行隔离 Web 开发场景现有构建、实际运行、正常 UI 体验及任务白名单归档。业务源码、配置、构建脚本、其他分支和任务保持原权限。接手提交正常推送并完成远端读回前，构建、服务、浏览器与 P0-01～08 均为 NOT_RUN。
+
+## IF-PLAYABLE-P0-CODEX-RUN-RESULT-01 · 2026-12-12 19:54:31 Asia/Taipei
+
+- 关联 `IF-PLAYABLE-P0-CODEX-HANDOFF-01` 及负责人 `IF-PLAYABLE-P0-OWNER-POINTER-HANDOFF-01`。接手归档 `39da29195cc708e4e10248e2e1e56683d3598981` 已用实际远端 ref、单父、变更路径和权威文件独立读回验证。工程角色和本次授权沿用，独审 UNASSIGNED。
+- 结果 `IF_PLAYABLE_P0_RUN_READY`。运行工作区固定 `c27b7ae0f41a05e489c2cb3e11e893fcc99d32e3` detached HEAD；BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 祖先与保护路径零差异复核通过。锁文件安装、唯一目标 `web-mobile-fe003-dev` 构建及完整产物校验退出码均为 0；前后受控源码零差异。
+- `http://127.0.0.1:8765/` 实际 Chrome 正常启动，P0-01～08 本轮工程体验均 PASS。切后台和实际关闭重开均获得离线结算；独立复查保留确认金币、等级、经验、仓库和缸内鱼。广告禁用。未复现已确认丢档、卡死、重复收益。结果、归属建议、NOT_RUN 与启动命令见 `RUN_REPORT.md`；实际构建记录与脱敏证据见 `evidence/`。
+- 交付时服务仅监听 `127.0.0.1:8765`（PID `18988`）。验证 Chrome 已关闭，隔离 profile 本地保留。正式内容、MainGame 发行、微信、真实广告、BE-010、FE-004 及冻结/合并/tag 均未执行。本任务已知其他待同步事项 NONE；本报告提交及读回结果以本次交付的实际远端 SHA 为准。
