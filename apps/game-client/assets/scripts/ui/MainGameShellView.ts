@@ -1,22 +1,23 @@
 /**
- * FE-002 Portrait Main Game Shell View (Cocos Creator 3.8.8 Code First).
+ * FE-UI-001 Portrait Healing Storybook Main Game Shell View (Cocos Creator 3.8.8).
  *
- * Clean thin coordinator over modular panels + FormalAppController + ShellRouter +
- * ViewportSafeArea + RuntimeLifecycleProvider + GameForegroundTicker:
- * - Portrait 720x1280 design canvas with automatic safe-area scaling
- * - Mandatory status preemption (FROZEN/ERROR/RECOVERING -> recovery, DELETED -> deleted,
- *   INITIALIZING/MIGRATING/OFFLINE_SETTLING -> boot)
- * - 10 functional tabs without interrupting or resetting active fishing on tab switches
- * - Stops foreground ticking on HIDE / non-RUNNING; detaches all subscriptions on dispose/destroy
+ * Refactored from the 10-button dark debug shell to the approved UI-001
+ * "清新治愈插画风" 5-tab single-row bottom navigation + capsule-safe top HUD +
+ * top-right utility shortcuts, while preserving 100% of FE-003 controller,
+ * ShellRouter, ViewportSafeArea, lifecycle, ticker, mandatory preemption, and
+ * test snapshot invariants.
  */
 import {
   _decorator,
+  Button,
+  Color,
   Component,
+  HorizontalTextAlignment,
   isValid,
   Label,
   Node,
+  Sprite,
   sys,
-  UITransform,
   Vec3,
   view,
 } from 'cc';
@@ -26,33 +27,43 @@ import { GameForegroundTicker } from '../app/GameForegroundTicker';
 import type { ShellPageId, ShellRouter, UnsubscribeFn } from '../app/ShellNavigation';
 import {
   computeCanvasSafeTransform,
+  computeShellResponsiveMetrics,
   computeViewportSafeAreaLayout,
+  readPlatformCapsuleRect,
+  type MenuButtonCapsuleRect,
   type SafeAreaInsets,
+  type ShellResponsiveMetrics,
   type ViewportSafeAreaLayout,
 } from '../app/ViewportSafeArea';
 import { RuntimeLifecycleProvider } from '../platform/WeChatLifecycleProvider';
 import {
-  createButton,
   createLabel,
   createLayoutContainer,
   createPanel,
   createUiNode,
-  type ButtonHandle,
   type UiAssets,
 } from './CodeFirstFactory';
 import { ConfirmDialog } from './ConfirmDialog';
-import { GAME_THEME } from './GameTheme';
+import { GAME_THEME, HEALING_COLORS } from './GameTheme';
 import { AdsPanel } from './panels/AdsPanel';
 import { AquariumPanel } from './panels/AquariumPanel';
 import { CollectionPanel } from './panels/CollectionPanel';
 import { FishingMainPanel } from './panels/FishingMainPanel';
 import { GearAndRegionPanel } from './panels/GearAndRegionPanel';
-import { PANEL_HEIGHT, PANEL_WIDTH, setButtonVisualState, type GamePanel, type PanelHostContext } from './panels/PanelTypes';
+import { PANEL_HEIGHT, PANEL_WIDTH, type GamePanel, type PanelHostContext } from './panels/PanelTypes';
 import { PoliciesPanel } from './panels/PoliciesPanel';
 import { SaveAndReportsPanel } from './panels/SaveAndReportsPanel';
 import { ShopPanel } from './panels/ShopPanel';
 import { StatsPanel } from './panels/StatsPanel';
 import { WarehousePanel } from './panels/WarehousePanel';
+import { HealingArtLoader, type HealingArtKey } from './panels/ui-kit/HealingArtLoader';
+import {
+  createHealingButton,
+  createHealingCard,
+  createNavTabButton,
+  type HealingButtonHandle,
+  type NavTabButtonHandle,
+} from './panels/ui-kit/HealingComponents';
 
 const { ccclass } = _decorator;
 
@@ -70,25 +81,30 @@ class MainGameShellLifecycle extends Component {
   }
 }
 
-interface NavTabSpec {
+interface PrimaryNavSpec {
   readonly id: ShellPageId;
   readonly label: string;
+  readonly iconKey: HealingArtKey;
 }
 
-const NAV_ROW_1: readonly NavTabSpec[] = [
-  { id: 'home', label: '垂钓' },
-  { id: 'gear', label: '装备/地区' },
-  { id: 'stats', label: '属性' },
-  { id: 'shop', label: '商店' },
-  { id: 'warehouse', label: '仓库' },
+const PRIMARY_NAV: readonly PrimaryNavSpec[] = [
+  { id: 'home', label: '垂钓', iconKey: 'icon_nav_home' },
+  { id: 'warehouse', label: '鱼护', iconKey: 'icon_nav_keep' },
+  { id: 'gear', label: '钓具', iconKey: 'icon_nav_gear' },
+  { id: 'shop', label: '商店', iconKey: 'icon_nav_shop' },
+  { id: 'collection', label: '收藏', iconKey: 'icon_nav_collection' },
 ];
 
-const NAV_ROW_2: readonly NavTabSpec[] = [
-  { id: 'aquarium', label: '水族馆' },
-  { id: 'policies', label: '策略' },
-  { id: 'collection', label: '图鉴/纪录' },
-  { id: 'ads', label: '广告' },
-  { id: 'reports', label: '存档/报告' },
+interface UtilityBtnSpec {
+  readonly id: ShellPageId;
+  readonly label: string;
+  readonly iconKey: HealingArtKey;
+}
+
+const TOP_UTILITIES: readonly UtilityBtnSpec[] = [
+  { id: 'reports', label: '简报', iconKey: 'icon_report' },
+  { id: 'policies', label: '策略', iconKey: 'icon_policy' },
+  { id: 'ads', label: '权益', iconKey: 'icon_settings' },
 ];
 
 function readLiveViewport(): { visibleWidth: number; visibleHeight: number } {
@@ -143,6 +159,7 @@ export interface MainGameShellViewOptions {
   readonly enableAutoTicker?: boolean;
   readonly initialViewport?: { readonly visibleWidth: number; readonly visibleHeight: number };
   readonly initialSafeArea?: Partial<SafeAreaInsets>;
+  readonly initialCapsuleRect?: Partial<MenuButtonCapsuleRect> | null;
 }
 
 export class MainGameShellView {
@@ -151,21 +168,39 @@ export class MainGameShellView {
   readonly ticker: GameForegroundTicker;
   readonly platformLifecycle: RuntimeLifecycleProvider;
 
+  private readonly assets: UiAssets;
+  private readonly artLoader: HealingArtLoader;
+  private readonly ownsArtLoader: boolean;
   private readonly controller: FormalAppController;
   private readonly router: ShellRouter;
   private readonly blockedReasons: readonly string[];
 
-  private readonly headerTitleLabel: Label;
-  private readonly headerMetaLabel: Label;
+  private readonly headerBackdrop: Node;
+  private readonly headerBackdropSprite: Sprite;
+  private readonly playerPillNode: Node;
+  private readonly headerLevelLabel: Label;
+  private readonly headerGoldLabel: Label;
+  private readonly headerCoinSprite: Sprite;
+  private readonly headerUnspentDot: Node;
+  private readonly headerStatusLabel: Label;
+
+  private readonly utilityCol: Node;
+  private readonly utilityButtons = new Map<ShellPageId, { node: Node; btn: Button; icon: Sprite; label: Label }>();
+  private readonly subTabStrip: Node;
+  private readonly subBtnLeft: HealingButtonHandle;
+  private readonly subBtnRight: HealingButtonHandle;
+
   private readonly blockedBannerCard: Node;
   private readonly blockedBannerLabel: Label;
   private readonly panelHost: Node;
   private readonly panels = new Map<ShellPageId, GamePanel>();
-  private readonly navButtons = new Map<ShellPageId, ButtonHandle>();
+  private readonly navButtons = new Map<ShellPageId, NavTabButtonHandle>();
   private readonly unsubscribers: UnsubscribeFn[] = [];
   private readonly boundOnResize: () => void;
 
   private layout: ViewportSafeAreaLayout;
+  private responsiveMetrics: ShellResponsiveMetrics;
+  private capsuleOverride: Partial<MenuButtonCapsuleRect> | null;
   private destroyed = false;
 
   constructor(
@@ -177,64 +212,65 @@ export class MainGameShellView {
     this.controller = controller;
     this.router = router;
     this.blockedReasons = options.blockedReasons ?? [];
+    this.capsuleOverride = options.initialCapsuleRect ?? null;
+
+    if (assets.artLoader) {
+      this.artLoader = assets.artLoader;
+      this.ownsArtLoader = false;
+    } else {
+      this.artLoader = new HealingArtLoader();
+      this.ownsArtLoader = true;
+    }
+    this.assets = { ...assets, artLoader: this.artLoader };
+    this.artLoader.startLoadAll();
+
     const initVp = options.initialViewport ?? readLiveViewport();
+    const capsule = readPlatformCapsuleRect(this.capsuleOverride);
     this.layout = computeViewportSafeAreaLayout(initVp, options.initialSafeArea, SHELL_WIDTH, SHELL_HEIGHT);
+    this.responsiveMetrics = computeShellResponsiveMetrics(
+      initVp,
+      options.initialSafeArea,
+      capsule,
+      SHELL_WIDTH,
+      SHELL_HEIGHT
+    );
 
     this.node = createUiNode('MainGameShellRoot', SHELL_WIDTH, SHELL_HEIGHT);
     const lc = this.node.addComponent(MainGameShellLifecycle);
     lc.onDestroyedCallback = () => this.dispose();
 
-    const bg = createPanel('MainGameBg', SHELL_WIDTH, SHELL_HEIGHT, GAME_THEME.bg, assets.whiteFrame);
+    const bg = createPanel('MainGameBg', SHELL_WIDTH, SHELL_HEIGHT, GAME_THEME.bg, this.assets.whiteFrame);
     this.node.addChild(bg);
 
-    // 1. Top Status Header (height 118)
-    const header = createPanel('MainHeader', SHELL_WIDTH, 118, GAME_THEME.headerBg, assets.whiteFrame);
-    header.setPosition(0, SHELL_HEIGHT / 2 - 59, 0);
-    const { node: hTitleNode, label: hTitle } = createLabel('MainHeaderTitle', '休闲挂机钓鱼', {
-      fontSize: 22,
-      width: 684,
-      height: 32,
-      color: GAME_THEME.accentText,
-      overflow: Label.Overflow.SHRINK,
-      isBold: true,
-    });
-    hTitleNode.setPosition(0, 22, 0);
-    const { node: hMetaNode, label: hMeta } = createLabel('MainHeaderMeta', '初始化中...', {
-      fontSize: 15,
-      lineHeight: 22,
-      width: 684,
-      height: 48,
-      color: GAME_THEME.primaryText,
-      overflow: Label.Overflow.SHRINK,
-    });
-    hMetaNode.setPosition(0, -22, 0);
-    this.headerTitleLabel = hTitle;
-    this.headerMetaLabel = hMeta;
-    header.addChild(hTitleNode);
-    header.addChild(hMetaNode);
-    this.node.addChild(header);
-
-    // 2. Center Panel Host (height 920)
+    // 1. Center Panel Host (mounted first so floating Top HUD & Bottom Nav layer cleanly above home scenery)
     this.panelHost = createUiNode('MainPanelHost', PANEL_WIDTH, PANEL_HEIGHT);
-    this.panelHost.setPosition(0, 14, 0);
+    this.panelHost.setPosition(0, -4, 0);
     this.node.addChild(this.panelHost);
 
     // Blocked Production Overlay Card inside panelHost (only active when PRODUCTION_UNBOUND)
-    this.blockedBannerCard = createPanel('ProductionBlockedCard', 676, 460, GAME_THEME.cardBg, assets.whiteFrame);
-    const { node: bTitle } = createLabel('BlockedTitle', '正式发行模式 — 业务装配已安全阻断', {
-      fontSize: 23,
-      width: 640,
-      height: 36,
+    const blockedCardHandle = createHealingCard(
+      'ProductionBlockedCard',
+      676,
+      480,
+      this.assets,
+      this.artLoader,
+      'CREAM'
+    );
+    this.blockedBannerCard = blockedCardHandle.node;
+    const { node: bTitle } = createLabel('BlockedTitle', '正式版本暂未就绪 — 已安全保护', {
+      fontSize: 25,
+      width: 636,
+      height: 38,
       color: GAME_THEME.warnText,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    bTitle.setPosition(0, 180, 0);
+    bTitle.setPosition(0, 192, 0);
     const { node: bBodyNode, label: bBody } = createLabel('BlockedBody', '', {
-      fontSize: 16,
-      lineHeight: 25,
-      width: 640,
-      height: 340,
+      fontSize: 18,
+      lineHeight: 27,
+      width: 636,
+      height: 350,
       color: GAME_THEME.primaryText,
       overflow: Label.Overflow.SHRINK,
     });
@@ -245,46 +281,217 @@ export class MainGameShellView {
     this.blockedBannerCard.addChild(bBodyNode);
     this.blockedBannerCard.active = false;
 
-    // 3. Bottom Navigation Bar (height 126, 2 compact rows)
-    const navBar = createPanel('MainBottomNav', SHELL_WIDTH, 126, GAME_THEME.navBg, assets.whiteFrame);
-    navBar.setPosition(0, -SHELL_HEIGHT / 2 + 63, 0);
-    const { node: navCol, layout: navColLayout } = createLayoutContainer('NavCol', 704, 114, 'VERTICAL', 8, 6, false);
-    const buildNavRow = (name: string, specs: readonly NavTabSpec[]) => {
-      const { node: row, layout: rowLayout } = createLayoutContainer(name, 700, 48, 'HORIZONTAL', 6, 0, false);
-      for (const spec of specs) {
-        const btn = createButton(
-          `NavBtn_${spec.id}`,
-          spec.label,
-          135,
-          46,
-          GAME_THEME.navBtn,
-          assets.whiteFrame,
-          () => {
-            if (this.destroyed) return;
-            const s = this.controller.getState();
-            if (this.isMandatoryStatusRoute(s.recommendedRoute) && spec.id !== 'reports') return;
-            this.router.navigate(spec.id);
-          },
-          16
-        );
-        this.navButtons.set(spec.id, btn);
-        row.addChild(btn.node);
-      }
-      rowLayout.updateLayout();
-      return row;
-    };
-    navCol.addChild(buildNavRow('NavRow1', NAV_ROW_1));
-    navCol.addChild(buildNavRow('NavRow2', NAV_ROW_2));
-    navColLayout.updateLayout();
-    navBar.addChild(navCol);
+    // 2. Top Header Backdrop (opaque warm cream on secondary panels, transparent on home)
+    this.headerBackdrop = createPanel('MainHeader', SHELL_WIDTH, 110, GAME_THEME.headerBg, this.assets.whiteFrame);
+    this.headerBackdrop.setPosition(0, SHELL_HEIGHT / 2 - 55, 0);
+    this.headerBackdropSprite = this.headerBackdrop.getComponent(Sprite)!;
+    this.node.addChild(this.headerBackdrop);
+
+    // 2a. Top-Left Frosted Player Pill (Lv + Gold + Unspent Point Dot) -> navigates to Stats
+    const playerPill = createHealingCard('HeaderPlayerPill', 308, 66, this.assets, this.artLoader, 'PILL');
+    this.playerPillNode = playerPill.node;
+    this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 168, SHELL_HEIGHT / 2 - 66, 0);
+    const pillBtn = this.playerPillNode.addComponent(Button);
+    pillBtn.transition = Button.Transition.SCALE;
+    pillBtn.zoomScale = 0.97;
+    pillBtn.target = this.playerPillNode;
+    this.playerPillNode.on(Button.EventType.CLICK, () => {
+      if (this.destroyed) return;
+      const s = this.controller.getState();
+      if (this.isMandatoryStatusRoute(s.recommendedRoute)) return;
+      this.router.navigate('stats');
+    });
+    this.node.addChild(this.playerPillNode);
+
+    const lvBadge = createPanel('HeaderLvCircle', 68, 44, HEALING_COLORS.mintDeep, this.assets.whiteFrame);
+    lvBadge.setPosition(-106, 0, 0);
+    const { node: lvNode, label: lvLabel } = createLabel('MainHeaderLv', 'Lv.-', {
+      fontSize: 20,
+      width: 64,
+      height: 32,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.buttonTextLight,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    this.headerLevelLabel = lvLabel;
+    lvBadge.addChild(lvNode);
+    this.playerPillNode.addChild(lvBadge);
+
+    this.headerUnspentDot = createPanel('HeaderUnspentDot', 14, 14, HEALING_COLORS.apricotCoral, this.assets.whiteFrame);
+    this.headerUnspentDot.setPosition(-76, 18, 0);
+    this.headerUnspentDot.active = false;
+    this.playerPillNode.addChild(this.headerUnspentDot);
+
+    const coinNode = createUiNode('HeaderCoinIcon', 32, 32);
+    coinNode.setPosition(-42, 0, 0);
+    this.headerCoinSprite = coinNode.addComponent(Sprite);
+    this.headerCoinSprite.type = Sprite.Type.SIMPLE;
+    this.headerCoinSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    this.headerCoinSprite.spriteFrame = this.assets.whiteFrame;
+    this.headerCoinSprite.color = HEALING_COLORS.honeyGold.clone();
+    this.playerPillNode.addChild(coinNode);
+
+    const { node: goldNode, label: goldLabel } = createLabel('MainHeaderTitle', '- 金', {
+      fontSize: 24,
+      width: 120,
+      height: 34,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    goldNode.setPosition(42, 0, 0);
+    this.headerGoldLabel = goldLabel;
+    this.playerPillNode.addChild(goldNode);
+
+    const { node: statusNode, label: statusLabel } = createLabel('MainHeaderMeta', '', {
+      fontSize: 16,
+      width: 308,
+      height: 24,
+      color: GAME_THEME.warnText,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    statusNode.setPosition(-SHELL_WIDTH / 2 + 168, SHELL_HEIGHT / 2 - 110, 0);
+    this.headerStatusLabel = statusLabel;
+    this.node.addChild(statusNode);
+
+    // 2b. Top-Right Utility Shortcuts (strictly placed BELOW WeChat menu capsule rect)
+    this.utilityCol = createUiNode('TopUtilityCol', 260, 56);
+    this.utilityCol.setPosition(SHELL_WIDTH / 2 - 146, this.responsiveMetrics.utilityButtonsTopY - 22, 0);
+    this.node.addChild(this.utilityCol);
+
+    const { node: utilRow, layout: utilRowLayout } = createLayoutContainer(
+      'TopUtilityRow',
+      258,
+      54,
+      'HORIZONTAL',
+      8,
+      0,
+      false
+    );
+    this.utilityCol.addChild(utilRow);
+
+    for (const spec of TOP_UTILITIES) {
+      const card = createHealingCard(`NavBtn_${spec.id}`, 80, 52, this.assets, this.artLoader, 'PILL');
+      const btn = card.node.addComponent(Button);
+      btn.transition = Button.Transition.SCALE;
+      btn.zoomScale = 0.95;
+      btn.target = card.node;
+
+      const icNode = createUiNode(`NavBtn_${spec.id}_Icon`, 24, 24);
+      icNode.setPosition(-20, 0, 0);
+      const icSprite = icNode.addComponent(Sprite);
+      icSprite.type = Sprite.Type.SIMPLE;
+      icSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+      icSprite.spriteFrame = this.assets.whiteFrame;
+      icSprite.color = HEALING_COLORS.mintDeep.clone();
+      card.node.addChild(icNode);
+
+      const { node: lblNode, label: lbl } = createLabel(`NavBtn_${spec.id}_Label`, spec.label, {
+        fontSize: 18,
+        width: 46,
+        height: 28,
+        hAlign: HorizontalTextAlignment.CENTER,
+        color: HEALING_COLORS.espressoInk,
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      });
+      lblNode.setPosition(14, 0, 0);
+      card.node.addChild(lblNode);
+
+      card.node.on(Button.EventType.CLICK, () => {
+        if (this.destroyed) return;
+        const s = this.controller.getState();
+        if (this.isMandatoryStatusRoute(s.recommendedRoute) && spec.id !== 'reports') return;
+        this.router.navigate(spec.id);
+      });
+
+      this.utilityButtons.set(spec.id, { node: card.node, btn, icon: icSprite, label: lbl });
+      utilRow.addChild(card.node);
+    }
+    utilRowLayout.updateLayout();
+
+    // 2c. Contextual Sub-Tab Strip (shown on gear/stats and collection/aquarium)
+    this.subTabStrip = createUiNode('SubTabStrip', 676, 50);
+    this.subTabStrip.setPosition(0, SHELL_HEIGHT / 2 - 134, 0);
+    this.subTabStrip.active = false;
+    this.node.addChild(this.subTabStrip);
+
+    const { node: subRow, layout: subLayout } = createLayoutContainer('SubTabRow', 676, 48, 'HORIZONTAL', 12, 0, false);
+    this.subBtnLeft = createHealingButton(
+      'SubTabLeftBtn',
+      '装备与钓场',
+      332,
+      44,
+      'MINT',
+      this.assets,
+      () => {
+        const cur = this.router.getCurrentId();
+        if (cur === 'gear' || cur === 'stats') this.router.navigate('gear');
+        else if (cur === 'collection' || cur === 'aquarium') this.router.navigate('collection');
+      },
+      19,
+      this.artLoader
+    );
+    this.subBtnRight = createHealingButton(
+      'SubTabRightBtn',
+      '角色成长',
+      332,
+      44,
+      'NEUTRAL',
+      this.assets,
+      () => {
+        const cur = this.router.getCurrentId();
+        if (cur === 'gear' || cur === 'stats') this.router.navigate('stats');
+        else if (cur === 'collection' || cur === 'aquarium') this.router.navigate('aquarium');
+      },
+      19,
+      this.artLoader
+    );
+    subRow.addChild(this.subBtnLeft.node);
+    subRow.addChild(this.subBtnRight.node);
+    subLayout.updateLayout();
+    this.subTabStrip.addChild(subRow);
+
+    // 3. Single-Row 5-Tab Bottom Navigation Bar (height 112)
+    const navBar = createPanel('MainBottomNav', SHELL_WIDTH, 112, GAME_THEME.navBg, this.assets.whiteFrame);
+    navBar.setPosition(0, -SHELL_HEIGHT / 2 + 56, 0);
+    const navBorder = createPanel('MainBottomNavTopBorder', SHELL_WIDTH, 2, new Color(74, 59, 50, 50), this.assets.whiteFrame);
+    navBorder.setPosition(0, 55, 0);
+    navBar.addChild(navBorder);
+
+    const { node: navRow, layout: navRowLayout } = createLayoutContainer('NavRow', 704, 102, 'HORIZONTAL', 8, 4, false);
+    for (const spec of PRIMARY_NAV) {
+      const navHandle = createNavTabButton(
+        `NavBtn_${spec.id}`,
+        spec.label,
+        spec.iconKey,
+        133,
+        96,
+        this.assets,
+        () => {
+          if (this.destroyed) return;
+          const s = this.controller.getState();
+          if (this.isMandatoryStatusRoute(s.recommendedRoute)) return;
+          this.router.navigate(spec.id);
+        },
+        this.artLoader
+      );
+      this.navButtons.set(spec.id, navHandle);
+      navRow.addChild(navHandle.node);
+    }
+    navRowLayout.updateLayout();
+    navBar.addChild(navRow);
     this.node.addChild(navBar);
 
     // 4. Shared Confirm & Detail Dialog
-    this.dialog = new ConfirmDialog(this.node, SHELL_WIDTH, SHELL_HEIGHT, assets);
+    this.dialog = new ConfirmDialog(this.node, SHELL_WIDTH, SHELL_HEIGHT, this.assets);
 
     // 5. Instantiate Modular Panels
     const panelCtx: PanelHostContext = {
-      assets,
+      assets: this.assets,
+      artLoader: this.artLoader,
       controller: this.controller,
       router: this.router,
       dialog: this.dialog,
@@ -339,7 +546,7 @@ export class MainGameShellView {
       this.platformLifecycle.dispose();
     });
 
-    // 8. Controller & Router subscriptions
+    // 8. Controller, Router & Art Loader subscriptions
     this.unsubscribers.push(
       this.controller.subscribe((s) => {
         if (this.destroyed || !isValid(this.node, true)) return;
@@ -349,6 +556,12 @@ export class MainGameShellView {
     );
     this.unsubscribers.push(
       this.router.subscribe(() => {
+        if (this.destroyed || !isValid(this.node, true)) return;
+        this.render(this.controller.getState());
+      })
+    );
+    this.unsubscribers.push(
+      this.artLoader.subscribe(() => {
         if (this.destroyed || !isValid(this.node, true)) return;
         this.render(this.controller.getState());
       })
@@ -409,7 +622,16 @@ export class MainGameShellView {
     safeArea?: Partial<SafeAreaInsets>
   ): ViewportSafeAreaLayout {
     if (this.destroyed || !isValid(this.node, true)) return this.layout;
+    const capsule = readPlatformCapsuleRect(this.capsuleOverride);
     this.layout = computeViewportSafeAreaLayout(metrics, safeArea, SHELL_WIDTH, SHELL_HEIGHT);
+    this.responsiveMetrics = computeShellResponsiveMetrics(
+      metrics,
+      safeArea,
+      capsule,
+      SHELL_WIDTH,
+      SHELL_HEIGHT
+    );
+
     const vis = view.getVisibleSize();
     const domRect = readDomCanvasRect();
     const tr = computeCanvasSafeTransform({
@@ -428,6 +650,12 @@ export class MainGameShellView {
     });
     this.node.setScale(new Vec3(tr.scale, tr.scale, 1));
     this.node.setPosition(tr.offsetX, tr.offsetY, 0);
+
+    this.utilityCol.setPosition(
+      SHELL_WIDTH / 2 - 146,
+      this.responsiveMetrics.utilityButtonsTopY - 22,
+      0
+    );
     return this.layout;
   }
 
@@ -440,37 +668,70 @@ export class MainGameShellView {
     if (this.destroyed || !isValid(this.node, true)) return;
     const route = this.router.getCurrentId() ?? s.recommendedRoute;
 
-    const modeBadge =
-      s.bindingMode === 'EXPLICIT_DEV_REAL_ENGINE'
-        ? '[DEV 隔离装配 · 真引擎]'
-        : s.bindingMode === 'PRODUCTION_REAL'
-          ? '[正式模式]'
-          : '[正式模式 · 已阻断]';
-    this.headerTitleLabel.string = `休闲挂机钓鱼  ${modeBadge}`;
+    // Update top coin icon from art loader if ready
+    const coinFrame = this.artLoader.getFrame('icon_coin');
+    if (coinFrame) {
+      this.headerCoinSprite.spriteFrame = coinFrame;
+      this.headerCoinSprite.color = Color.WHITE.clone();
+    }
 
     const lv = s.player ? `Lv.${s.player.level}` : 'Lv.-';
-    const gold = s.player ? `${s.player.gold}金` : '-金';
-    this.headerMetaLabel.string = [
-      `${lv} | ${gold} | 运行态:${RUN_STATE_TEXT[s.runState]} | 存储:${s.persistence.status}`,
-      `逻辑版本:rev=${s.revision} | 下一序号:${s.nextSeq} | 路由:${route} | 订阅更新:${s.updateCount}`,
-    ].join('\n');
+    const gold = s.player ? `${s.player.gold} 金` : '- 金';
+    this.headerLevelLabel.string = lv;
+    this.headerGoldLabel.string = gold;
+    this.headerUnspentDot.active = Boolean(s.player && BigInt(s.player.unspent) > 0n);
+
+    // Show status badge ONLY when state requires attention (no debug telemetry on normal RUNNING)
+    if (s.runState !== 'RUNNING' || s.persistence.status !== 'READY') {
+      this.headerStatusLabel.string = `${RUN_STATE_TEXT[s.runState]} · ${s.persistence.status}`;
+    } else {
+      this.headerStatusLabel.string = '';
+    }
+
+    // Transparent header backdrop on home so sky shows through; solid cream on secondary pages
+    const isHomeView = route === 'home' && s.bindingMode !== 'PRODUCTION_UNBOUND';
+    this.headerBackdropSprite.color = (
+      isHomeView ? new Color(255, 251, 242, 0) : GAME_THEME.headerBg
+    ).clone();
+
+    // Update top-right utility shortcuts
+    for (const spec of TOP_UTILITIES) {
+      const entry = this.utilityButtons.get(spec.id);
+      if (!entry) continue;
+      const frame = this.artLoader.getFrame(spec.iconKey);
+      if (frame) {
+        entry.icon.spriteFrame = frame;
+        entry.icon.color = Color.WHITE.clone();
+      }
+      const mandatory = this.isMandatoryStatusRoute(s.recommendedRoute);
+      const enabled = s.bindingMode !== 'PRODUCTION_UNBOUND' && (!mandatory || spec.id === 'reports');
+      entry.btn.interactable = enabled;
+      const isSelected = route === spec.id || (mandatory && spec.id === 'reports');
+      entry.label.color = (
+        !enabled
+          ? HEALING_COLORS.mutedInk
+          : isSelected
+            ? HEALING_COLORS.mintDeep
+            : HEALING_COLORS.espressoInk
+      ).clone();
+    }
 
     // Handle PRODUCTION_UNBOUND fail-closed overlay explicitly
     if (s.bindingMode === 'PRODUCTION_UNBOUND') {
       for (const panel of Array.from(this.panels.values())) {
         panel.node.active = false;
       }
+      this.subTabStrip.active = false;
       this.blockedBannerCard.active = true;
       this.blockedBannerLabel.string = [
-        '当前构建为正式游戏入口，未检测到经批准的正式内容配置与真实持久化实现，已按安全基线阻断运行：',
+        '当前构建为正式版本入口，未检测到正式内容配置与真实持久化实现，已按安全基线保护：',
         '',
         ...this.blockedReasons.map((r) => `• ${r}`),
         '',
-        '安全约束：正式发行入口绝不自动回退到 MemorySave、FakeAdCoordinator 或开发测试夹具。',
-        '如需执行内部功能联调，请使用独立隔离的开发验证入口（Fe002Dev）。',
+        '安全约束：正式发行入口绝不自动回退到测试存档或假数据夹具。',
       ].join('\n');
       for (const btn of Array.from(this.navButtons.values())) {
-        setButtonVisualState(btn, false, GAME_THEME.navBtn);
+        btn.setActiveVisual(false, false, false, this.artLoader);
       }
       return;
     }
@@ -485,15 +746,39 @@ export class MainGameShellView {
       }
     }
 
+    // Contextual sub-tab strip for grouped primary tabs
+    if (route === 'gear' || route === 'stats') {
+      this.subTabStrip.active = true;
+      this.subBtnLeft.setVariant(true, route === 'gear' ? 'MINT' : 'NEUTRAL', '装备与钓场');
+      this.subBtnRight.setVariant(true, route === 'stats' ? 'MINT' : 'NEUTRAL', '角色成长');
+      this.panelHost.setPosition(0, -34, 0);
+    } else if (route === 'collection' || route === 'aquarium') {
+      this.subTabStrip.active = true;
+      this.subBtnLeft.setVariant(true, route === 'collection' ? 'MINT' : 'NEUTRAL', '图鉴与纪录');
+      this.subBtnRight.setVariant(true, route === 'aquarium' ? 'MINT' : 'NEUTRAL', '水族馆');
+      this.panelHost.setPosition(0, -34, 0);
+    } else {
+      this.subTabStrip.active = false;
+      this.panelHost.setPosition(0, -4, 0);
+    }
+
     const mandatory = this.isMandatoryStatusRoute(s.recommendedRoute);
+    const activePrimary: ShellPageId =
+      route === 'stats'
+        ? 'gear'
+        : route === 'aquarium'
+          ? 'collection'
+          : route;
+
+    const inv = s.inventory;
+    const keepBadge = Boolean(inv && (inv.pending || inv.count >= inv.capacity));
+    const gearBadge = Boolean(s.player && BigInt(s.player.unspent) > 0n);
+
     for (const [id, btn] of Array.from(this.navButtons.entries())) {
-      const isSelected = id === route || (mandatory && id === 'reports');
-      const enabled = !mandatory || id === 'reports';
-      setButtonVisualState(
-        btn,
-        enabled,
-        isSelected ? GAME_THEME.navBtnActive : GAME_THEME.navBtn
-      );
+      const isSelected = !mandatory && id === activePrimary;
+      const enabled = !mandatory;
+      const showBadge = (id === 'warehouse' && keepBadge) || (id === 'gear' && gearBadge);
+      btn.setActiveVisual(isSelected, enabled, showBadge, this.artLoader);
     }
   }
 
@@ -526,6 +811,8 @@ export class MainGameShellView {
       tickCount: this.ticker.getTickCount(),
       dialog: this.dialog.getSnapshot(),
       layout: this.layout,
+      responsiveMetrics: this.responsiveMetrics,
+      artLoadedCount: this.artLoader.getLoadedCount(),
       panels: panelSnapshots,
     };
   }
@@ -535,6 +822,9 @@ export class MainGameShellView {
     this.destroyed = true;
     this.ticker.dispose();
     this.dialog.hide();
+    if (this.ownsArtLoader) {
+      this.artLoader.dispose();
+    }
     const list = this.unsubscribers.splice(0, this.unsubscribers.length);
     for (const fn of list) {
       try {

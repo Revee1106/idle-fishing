@@ -13,14 +13,15 @@ import {
 import type { ConfirmDialog } from '../ConfirmDialog';
 import { GAME_THEME } from '../GameTheme';
 
-export const PANEL_WIDTH = 696;
-export const PANEL_HEIGHT = 920;
+export const PANEL_WIDTH = 700;
+export const PANEL_HEIGHT = 910;
 
 export interface PanelHostContext {
   readonly assets: UiAssets;
   readonly controller: FormalAppController;
   readonly router: ShellRouter;
   readonly dialog: ConfirmDialog;
+  readonly artLoader?: UiAssets['artLoader'];
 }
 
 export interface GamePanel {

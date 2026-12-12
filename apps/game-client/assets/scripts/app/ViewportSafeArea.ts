@@ -172,3 +172,170 @@ export function computeCanvasSafeTransform(input: CanvasSafeTransformInput): Can
     usableCanvasHeight: Number(usableCanvasHeight.toFixed(2)),
   };
 }
+
+export interface MenuButtonCapsuleRect {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface ShellResponsiveMetrics {
+  readonly designWidth: number;
+  readonly designHeight: number;
+  readonly visibleWidth: number;
+  readonly visibleHeight: number;
+  readonly compactMode: boolean;
+  readonly ultraCompactMode: boolean;
+  readonly topInsetDesignPx: number;
+  readonly bottomInsetDesignPx: number;
+  readonly capsulePresent: boolean;
+  readonly capsuleSafeBottomDesignY: number;
+  readonly capsuleSafeRightDesignPx: number;
+  readonly headerHeight: number;
+  readonly utilityButtonsTopY: number;
+  readonly bottomNavHeight: number;
+  readonly panelHostY: number;
+  readonly panelHostHeight: number;
+  readonly minReadableFontSize: number;
+  readonly overlapFree: boolean;
+}
+
+/**
+ * Reads WeChat Mini-Game top-right menu button capsule rect in CSS/logical screen coordinates
+ * when running under a real `wx` runtime. Returns `null` on plain Web browsers without faking.
+ */
+export function readPlatformCapsuleRect(
+  override?: Partial<MenuButtonCapsuleRect> | null
+): MenuButtonCapsuleRect | null {
+  if (
+    override &&
+    Number.isFinite(override.left) &&
+    Number.isFinite(override.top) &&
+    Number.isFinite(override.width) &&
+    Number.isFinite(override.height) &&
+    override.width! > 0 &&
+    override.height! > 0
+  ) {
+    const left = Math.max(0, Math.round(override.left!));
+    const top = Math.max(0, Math.round(override.top!));
+    const width = Math.round(override.width!);
+    const height = Math.round(override.height!);
+    return {
+      left,
+      top,
+      width,
+      height,
+      right: Math.round(override.right ?? left + width),
+      bottom: Math.round(override.bottom ?? top + height),
+    };
+  }
+  try {
+    const g = globalThis as unknown as {
+      wx?: { getMenuButtonBoundingClientRect?: () => Partial<MenuButtonCapsuleRect> };
+    };
+    const rect = g.wx?.getMenuButtonBoundingClientRect?.();
+    if (
+      rect &&
+      Number.isFinite(rect.left) &&
+      Number.isFinite(rect.top) &&
+      Number.isFinite(rect.width) &&
+      Number.isFinite(rect.height) &&
+      rect.width! > 0 &&
+      rect.height! > 0
+    ) {
+      const left = Math.max(0, Math.round(rect.left!));
+      const top = Math.max(0, Math.round(rect.top!));
+      const width = Math.round(rect.width!);
+      const height = Math.round(rect.height!);
+      return {
+        left,
+        top,
+        width,
+        height,
+        right: Math.round(rect.right ?? left + width),
+        bottom: Math.round(rect.bottom ?? top + height),
+      };
+    }
+  } catch {
+    // Ignore host access errors and fall back to null.
+  }
+  return null;
+}
+
+/**
+ * UI-R04: Computes capsule-aware & narrow-screen-aware layout geometry inside the 720x1280 shell.
+ * Ensures top-right utility buttons never collide with the WeChat menu capsule and bottom nav
+ * never overlaps the panel host across 430x900, 360x640, and 320x568 viewports.
+ */
+export function computeShellResponsiveMetrics(
+  metrics: RawViewportMetrics,
+  rawInsets?: Partial<SafeAreaInsets> | null,
+  capsuleRect?: MenuButtonCapsuleRect | null,
+  designWidth = 720,
+  designHeight = 1280
+): ShellResponsiveMetrics {
+  const layout = computeViewportSafeAreaLayout(metrics, rawInsets, designWidth, designHeight);
+  const compactMode = layout.visibleWidth <= 360 || layout.visibleHeight <= 660;
+  const ultraCompactMode = layout.visibleWidth <= 320 || layout.visibleHeight <= 580;
+
+  const invScale = layout.scale > 0 ? 1 / layout.scale : 1;
+  const topInsetDesignPx = Math.round(layout.safeInsets.top * invScale);
+  const bottomInsetDesignPx = Math.round(layout.safeInsets.bottom * invScale);
+
+  let capsuleSafeBottomDesignY = designHeight / 2 - Math.max(18, topInsetDesignPx);
+  let capsuleSafeRightDesignPx = 18;
+  if (capsuleRect) {
+    const capBottomPx = Math.max(0, capsuleRect.bottom - layout.safeInsets.top);
+    const capBottomDesign = Math.round(capBottomPx * invScale);
+    const capWidthDesign = Math.round(Math.max(0, layout.visibleWidth - capsuleRect.left) * invScale);
+    capsuleSafeBottomDesignY = designHeight / 2 - Math.max(24, capBottomDesign + 12);
+    capsuleSafeRightDesignPx = Math.max(18, Math.min(260, capWidthDesign + 14));
+  } else {
+    // Reserve default safe clearance when running in WeChat-sized portrait preview without wx API
+    capsuleSafeRightDesignPx = 22;
+  }
+
+  const headerHeight = compactMode ? 104 : 112;
+  const bottomNavHeight = compactMode ? 104 : 112;
+  const topBarBottomY = capsuleRect
+    ? Math.min(designHeight / 2 - headerHeight, capsuleSafeBottomDesignY)
+    : designHeight / 2 - headerHeight;
+  const utilityButtonsTopY = capsuleRect
+    ? Math.min(designHeight / 2 - 118, capsuleSafeBottomDesignY - 6)
+    : designHeight / 2 - (compactMode ? 114 : 122);
+
+  const bottomNavTopY = -designHeight / 2 + bottomNavHeight;
+  const panelTopLimit = designHeight / 2 - 4;
+  const panelHostHeight = Math.max(640, panelTopLimit - bottomNavTopY);
+  const panelHostY = (panelTopLimit + bottomNavTopY) / 2;
+
+  const minReadableFontSize = ultraCompactMode ? 22 : compactMode ? 21 : 20;
+  const overlapFree =
+    panelHostHeight >= 640 &&
+    topBarBottomY > bottomNavTopY + 120 &&
+    utilityButtonsTopY > bottomNavTopY + 120;
+
+  return {
+    designWidth,
+    designHeight,
+    visibleWidth: layout.visibleWidth,
+    visibleHeight: layout.visibleHeight,
+    compactMode,
+    ultraCompactMode,
+    topInsetDesignPx,
+    bottomInsetDesignPx,
+    capsulePresent: Boolean(capsuleRect),
+    capsuleSafeBottomDesignY,
+    capsuleSafeRightDesignPx,
+    headerHeight,
+    utilityButtonsTopY,
+    bottomNavHeight,
+    panelHostY,
+    panelHostHeight,
+    minReadableFontSize,
+    overlapFree,
+  };
+}

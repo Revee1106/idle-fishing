@@ -53,9 +53,12 @@ export const SPIKE_PALETTE: ThemePalette = {
   border: new Color(51, 80, 110, 255),
 };
 
+import type { HealingArtLoader } from './panels/ui-kit/HealingArtLoader';
+
 export interface UiAssets {
   whiteFrame: SpriteFrame;
   badgeFrame: SpriteFrame | null;
+  artLoader?: HealingArtLoader | null;
 }
 
 export function createUiNode(name: string, width: number, height: number): Node {

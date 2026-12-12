@@ -1,345 +1,517 @@
 /**
- * FE-002-E Portrait Main Fishing Panel.
+ * FE-UI-001 Illustrated Main Fishing Panel (Checkpoint A Prototype).
  *
- * Renders strictly from ReadApi projections (player, fishing, inventory, policies, adOptions, notices):
- * - Player level, XP/nextXp, gold, offline allowance & temporary extension, speed boost status
- * - Current region/position, rod/line/bait, bait stock & auto-replenish summary
- * - Current phase, public progress ratio bar (visual only, decoupled from business truth), public encounterKey
- * - Legal pauseReason banner & warehouse/pending fish alert
- * - Real START_FISHING / STOP_FISHING / RESUME_FISHING / RESTORE_PREFERRED_BAIT commands
- * - Zero leakage of PlannedFish, FightPlan, hidden weight/color, probability, or hidden pity.
+ * Replaces the dark FE-002 debug card view with the approved "清新治愈插画风"
+ * waterside stage, straw-hat angler, decorative sleepy cat, confirmed catch toast,
+ * friendly phase progress dock, and context-aware primary controls.
+ *
+ * Strict constraints:
+ * - UI-R01: Stop button strictly labeled "停止垂钓" (dispatches STOP_FISHING), never "点击暂停".
+ * - UI-R02: Catch toast renders strictly confirmed `PublicFish` + `PublicCatchArchive` data;
+ *           never fabricates XP/gold or unprojected auto-sold/failed settlement details.
+ * - UI-R03: Strictly distinguishes weight grade from rarity and never leaks `PlannedFish`/`FightPlan`.
+ * - GAP-01 deferred: static daytime scenery per region; no fake weather/day-night.
  */
-import { Label, Node, UITransform } from 'cc';
-import {
-  formatDurationMs,
-  formatErrorCode,
-  PAUSE_REASON_TEXT,
-  PHASE_TEXT,
-  RUN_STATE_TEXT,
-} from '../../app/ErrorMessages';
+import { Color, HorizontalTextAlignment, Label, Node, Sprite, UIOpacity, Vec3, tween } from 'cc';
+import type { PublicCatchArchive, PublicFish } from '@idle-fishing/contracts';
+import { formatErrorCode, PAUSE_REASON_TEXT, RUN_STATE_TEXT } from '../../app/ErrorMessages';
 import type { ShellViewState } from '../../app/FormalAppController';
 import {
-  createButton,
   createLabel,
   createLayoutContainer,
-  createPanel,
   createUiNode,
   type ButtonHandle,
 } from '../CodeFirstFactory';
-import { GAME_THEME, localizeKey } from '../GameTheme';
+import { GRADE_TOKENS, HEALING_COLORS, localizeKey } from '../GameTheme';
+import { PANEL_HEIGHT, PANEL_WIDTH, type GamePanel, type PanelHostContext } from './PanelTypes';
+import { FishingSceneStage } from './scene/FishingSceneStage';
+import { resolveSpeciesArtKey, type HealingArtLoader } from './ui-kit/HealingArtLoader';
 import {
-  createTextCard,
-  PANEL_HEIGHT,
-  PANEL_WIDTH,
-  setButtonVisualState,
-  type GamePanel,
-  type PanelHostContext,
-} from './PanelTypes';
+  applyHealingSprite,
+  createHealingButton,
+  createHealingCard,
+  createHealingProgressBar,
+  playToastPopIn,
+  type HealingButtonHandle,
+  type HealingProgressHandle,
+} from './ui-kit/HealingComponents';
 
-const PROGRESS_BAR_WIDTH = 640;
+const STAGE_HEIGHT = 1168;
+const TOAST_TTL_MS = 3200;
 
 export class FishingMainPanel implements GamePanel {
   readonly id = 'home' as const;
   readonly node: Node;
   private readonly ctx: PanelHostContext;
+  private readonly artLoader: HealingArtLoader | null;
 
-  private readonly playerBody: Label;
-  private readonly gearBody: Label;
+  private readonly stage: FishingSceneStage;
+  private readonly signpostBtn: ButtonHandle;
+  private readonly toastNode: Node;
+  private readonly toastIcon: Sprite;
+  private readonly toastTitle: Label;
+  private readonly toastMeta: Label;
+  private readonly toastBadge: Label;
+
   private readonly phaseLabel: Label;
-  private readonly progressFill: Node;
-  private readonly progressText: Label;
-  private readonly pauseBanner: Label;
-  private readonly noticeBody: Label;
+  private readonly progressBar: HealingProgressHandle;
+  private readonly loadoutLabel: Label;
+  private readonly pauseAlertNode: Node;
+  private readonly pauseAlertLabel: Label;
 
-  private readonly btnStart: ButtonHandle;
-  private readonly btnStop: ButtonHandle;
-  private readonly btnResume: ButtonHandle;
-  private readonly btnRestoreBait: ButtonHandle;
-  private readonly btnGoWarehouse: ButtonHandle;
+  private readonly btnStart: HealingButtonHandle;
+  private readonly btnStop: HealingButtonHandle;
+  private readonly btnResume: HealingButtonHandle;
+  private readonly btnRestoreBait: HealingButtonHandle;
+  private readonly btnGoWarehouse: HealingButtonHandle;
+  private readonly noticeHintLabel: Label;
 
   private lastSummary: Record<string, unknown> = {};
+  private baselineFishInitialized = false;
+  private lastSeenLatestFishId: string | null = null;
+  private toastHideTimer: ReturnType<typeof setTimeout> | null = null;
+  private unsubArt: (() => void) | null = null;
+  private disposed = false;
 
   constructor(ctx: PanelHostContext) {
     this.ctx = ctx;
+    this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.node = createUiNode('FishingMainPanel', PANEL_WIDTH, PANEL_HEIGHT);
 
-    const { node: col, layout: colLayout } = createLayoutContainer(
-      'FishingMainCol',
-      PANEL_WIDTH - 16,
-      PANEL_HEIGHT - 16,
-      'VERTICAL',
-      10,
-      8,
-      false
+    // 1. Full-bleed illustrated waterside scene stage (extends cleanly behind top HUD)
+    this.stage = new FishingSceneStage(720, STAGE_HEIGHT, ctx.assets, this.artLoader);
+    this.stage.node.setPosition(0, 60, 0);
+    this.node.addChild(this.stage.node);
+
+    // 2. Top-Left Wooden Location Signpost (placed cleanly below top-left Lv/Gold pill)
+    const signpostCard = createHealingCard(
+      'LocationSignpostCard',
+      308,
+      54,
+      ctx.assets,
+      this.artLoader,
+      'WOOD'
     );
-    this.node.addChild(col);
+    signpostCard.node.setPosition(-PANEL_WIDTH / 2 + 168, 474, 0);
+    this.node.addChild(signpostCard.node);
 
-    // 1. Player & Economy Card
-    const playerCard = createTextCard('PlayerSummaryCard', 676, 134, '角色状态与权益', ctx.assets);
-    this.playerBody = playerCard.bodyLabel;
-    col.addChild(playerCard.card);
+    this.signpostBtn = createHealingButton(
+      'BtnLocationSignpost',
+      '乡间池塘 · 鱼塘岸边 ▾',
+      294,
+      48,
+      'NEUTRAL',
+      ctx.assets,
+      () => this.ctx.router.navigate('gear'),
+      19,
+      this.artLoader
+    );
+    // Keep wood signpost background visible under button label
+    const spSprite = this.signpostBtn.node.getComponent(Sprite);
+    if (spSprite) {
+      spSprite.spriteFrame = ctx.assets.whiteFrame;
+      spSprite.color = new Color(255, 255, 255, 0);
+    }
+    this.signpostBtn.label.color = HEALING_COLORS.espressoInk.clone();
+    signpostCard.node.addChild(this.signpostBtn.node);
 
-    // 2. Current Region & Gear Card
-    const gearCard = createTextCard('GearSummaryCard', 676, 140, '当前钓场与装备配置', ctx.assets);
-    this.gearBody = gearCard.bodyLabel;
-    col.addChild(gearCard.card);
+    // 3. Confirmed Catch Toast (UI-R02 / UI-R03: hidden until real new catch arrives)
+    const toastCard = createHealingCard('ConfirmedCatchToast', 470, 108, ctx.assets, this.artLoader, 'CREAM');
+    this.toastNode = toastCard.node;
+    this.toastNode.setPosition(0, 246, 0);
+    this.toastNode.active = false;
+    this.node.addChild(this.toastNode);
 
-    // 3. Fishing Stage & Public Progress Card
-    const stageCard = createPanel('FishingStageCard', 676, 186, GAME_THEME.cardBg, ctx.assets.whiteFrame);
-    const { node: sTitle } = createLabel('StageTitle', '垂钓状态机（后端权威）', {
-      fontSize: 19,
-      width: 648,
-      height: 28,
-      color: GAME_THEME.accentText,
-      isBold: true,
-    });
-    sTitle.setPosition(0, 68, 0);
-    stageCard.addChild(sTitle);
+    const tIconNode = createUiNode('ToastFishIcon', 82, 82);
+    tIconNode.setPosition(-174, 0, 0);
+    this.toastIcon = tIconNode.addComponent(Sprite);
+    this.toastIcon.type = Sprite.Type.SIMPLE;
+    this.toastIcon.sizeMode = Sprite.SizeMode.CUSTOM;
+    this.toastIcon.spriteFrame = ctx.assets.whiteFrame;
+    this.toastNode.addChild(tIconNode);
 
-    const { node: phNode, label: phLabel } = createLabel('PhaseText', '阶段：空闲待命', {
-      fontSize: 20,
-      width: 648,
-      height: 30,
-      color: GAME_THEME.primaryText,
-      isBold: true,
-    });
-    phNode.setPosition(0, 34, 0);
-    this.phaseLabel = phLabel;
-    stageCard.addChild(phNode);
-
-    const track = createPanel('ProgressTrack', PROGRESS_BAR_WIDTH, 22, GAME_THEME.progressTrack, ctx.assets.whiteFrame);
-    track.setPosition(0, -2, 0);
-    this.progressFill = createPanel('ProgressFill', 2, 22, GAME_THEME.progressFill, ctx.assets.whiteFrame);
-    const fillTf = this.progressFill.getComponent(UITransform)!;
-    fillTf.setAnchorPoint(0, 0.5);
-    this.progressFill.setPosition(-PROGRESS_BAR_WIDTH / 2, 0, 0);
-    track.addChild(this.progressFill);
-    stageCard.addChild(track);
-
-    const { node: pTextNode, label: pText } = createLabel('ProgressText', '进度：0%', {
-      fontSize: 15,
-      width: 648,
-      height: 24,
-      color: GAME_THEME.mutedText,
-    });
-    pTextNode.setPosition(0, -30, 0);
-    this.progressText = pText;
-    stageCard.addChild(pTextNode);
-
-    const { node: pauseNode, label: pauseLbl } = createLabel('PauseBanner', '', {
-      fontSize: 15,
-      width: 648,
+    const { node: tTitleNode, label: tTitle } = createLabel('ToastTitle', '', {
+      fontSize: 23,
+      width: 240,
       height: 32,
-      color: GAME_THEME.warnText,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    tTitleNode.setPosition(-2, 18, 0);
+    this.toastTitle = tTitle;
+    this.toastNode.addChild(tTitleNode);
+
+    const { node: tMetaNode, label: tMeta } = createLabel('ToastMeta', '', {
+      fontSize: 18,
+      width: 240,
+      height: 26,
+      color: HEALING_COLORS.mutedInk,
       overflow: Label.Overflow.SHRINK,
     });
-    pauseNode.setPosition(0, -64, 0);
-    this.pauseBanner = pauseLbl;
-    stageCard.addChild(pauseNode);
-    col.addChild(stageCard);
+    tMetaNode.setPosition(-2, -18, 0);
+    this.toastMeta = tMeta;
+    this.toastNode.addChild(tMetaNode);
 
-    // 4. Primary Action Buttons Row 1
-    const { node: row1, layout: row1Layout } = createLayoutContainer('FishingRow1', 676, 54, 'HORIZONTAL', 10, 0, false);
-    this.btnStart = createButton(
+    const { node: tBadgeNode, label: tBadge } = createLabel('ToastBadge', '', {
+      fontSize: 18,
+      width: 108,
+      height: 30,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.honeyGold,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    tBadgeNode.setPosition(168, 0, 0);
+    this.toastBadge = tBadge;
+    this.toastNode.addChild(tBadgeNode);
+
+    // 4. Lower Floating Action Dock (anchored right above bottom nav)
+    const dock = createUiNode('FishingActionDock', PANEL_WIDTH - 20, 316);
+    dock.setPosition(0, -356, 0);
+    this.node.addChild(dock);
+
+    const { node: dockCol, layout: dockLayout } = createLayoutContainer(
+      'FishingDockCol',
+      PANEL_WIDTH - 24,
+      316,
+      'VERTICAL',
+      8,
+      0,
+      false
+    );
+    dock.addChild(dockCol);
+
+    // 4a. Pause / Full Alert Banner (active only when paused or pending/full)
+    const alertCard = createHealingCard('PauseAlertBanner', 672, 46, ctx.assets, this.artLoader, 'PILL');
+    this.pauseAlertNode = alertCard.node;
+    alertCard.bgSprite.color = HEALING_COLORS.coralTint.clone();
+    const { node: pAlertNode, label: pAlertLbl } = createLabel('PauseAlertLabel', '', {
+      fontSize: 18,
+      width: 644,
+      height: 34,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: new Color(172, 56, 46, 255),
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    this.pauseAlertLabel = pAlertLbl;
+    this.pauseAlertNode.addChild(pAlertNode);
+    this.pauseAlertNode.active = false;
+    dockCol.addChild(this.pauseAlertNode);
+
+    // 4b. Phase Status & Visual Progress Pill
+    const statusCard = createHealingCard('PhaseStatusPill', 672, 68, ctx.assets, this.artLoader, 'PILL');
+    const { node: phNode, label: phLbl } = createLabel('PhaseText', '微风正好，准备抛竿吧', {
+      fontSize: 21,
+      width: 636,
+      height: 28,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    phNode.setPosition(0, 14, 0);
+    this.phaseLabel = phLbl;
+    statusCard.node.addChild(phNode);
+
+    this.progressBar = createHealingProgressBar('FishingProgressBar', 580, 16, ctx.assets, this.artLoader);
+    this.progressBar.root.setPosition(0, -14, 0);
+    statusCard.node.addChild(this.progressBar.root);
+    dockCol.addChild(statusCard.node);
+
+    // 4c. Loadout Strip + Restore Preferred Bait
+    const loadoutCard = createHealingCard('LoadoutStripCard', 672, 48, ctx.assets, this.artLoader, 'PILL');
+    const { node: loNode, label: loLbl } = createLabel('LoadoutLabel', '装备加载中…', {
+      fontSize: 18,
+      width: 640,
+      height: 32,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    this.loadoutLabel = loLbl;
+    loadoutCard.node.addChild(loNode);
+    dockCol.addChild(loadoutCard.node);
+
+    // 4d. Primary Actions Row (UI-R01: BtnStopFishing strictly labeled "停止垂钓")
+    const { node: row1, layout: r1Layout } = createLayoutContainer('FishingRow1', 672, 64, 'HORIZONTAL', 10, 0, false);
+    this.btnStart = createHealingButton(
       'BtnStartFishing',
       '开始垂钓',
-      218,
-      50,
-      GAME_THEME.successBtn,
-      ctx.assets.whiteFrame,
+      214,
+      60,
+      'MINT',
+      ctx.assets,
       () => {
         if (!this.btnStart.button.interactable) return;
         void this.ctx.controller.dispatchCommand({ type: 'START_FISHING' });
       },
-      19
+      22,
+      this.artLoader
     );
-    this.btnStop = createButton(
+    this.btnStop = createHealingButton(
       'BtnStopFishing',
       '停止垂钓',
-      218,
-      50,
-      GAME_THEME.dangerBtn,
-      ctx.assets.whiteFrame,
+      214,
+      60,
+      'CORAL',
+      ctx.assets,
       () => {
         if (!this.btnStop.button.interactable) return;
         void this.ctx.controller.dispatchCommand({ type: 'STOP_FISHING' });
       },
-      19
+      22,
+      this.artLoader
     );
-    this.btnResume = createButton(
+    this.btnResume = createHealingButton(
       'BtnResumeFishing',
       '继续垂钓',
-      218,
-      50,
-      GAME_THEME.primaryBtn,
-      ctx.assets.whiteFrame,
+      214,
+      60,
+      'GOLD',
+      ctx.assets,
       () => {
         if (!this.btnResume.button.interactable) return;
         void this.ctx.controller.dispatchCommand({ type: 'RESUME_FISHING' });
       },
-      19
+      22,
+      this.artLoader
     );
     row1.addChild(this.btnStart.node);
     row1.addChild(this.btnStop.node);
     row1.addChild(this.btnResume.node);
-    col.addChild(row1);
+    dockCol.addChild(row1);
 
-    // 5. Secondary Action Buttons Row 2
-    const { node: row2, layout: row2Layout } = createLayoutContainer('FishingRow2', 676, 50, 'HORIZONTAL', 10, 0, false);
-    this.btnRestoreBait = createButton(
+    // 4e. Secondary Quick Row (Restore Bait + Fish Keep)
+    const { node: row2, layout: r2Layout } = createLayoutContainer('FishingRow2', 672, 52, 'HORIZONTAL', 10, 0, false);
+    this.btnRestoreBait = createHealingButton(
       'BtnRestorePreferredBait',
       '恢复首选鱼饵',
-      332,
-      46,
-      GAME_THEME.warnBtn,
-      ctx.assets.whiteFrame,
+      330,
+      48,
+      'GOLD',
+      ctx.assets,
       () => {
         if (!this.btnRestoreBait.button.interactable) return;
         void this.ctx.controller.dispatchCommand({ type: 'RESTORE_PREFERRED_BAIT' });
       },
-      17
+      19,
+      this.artLoader
     );
-    this.btnGoWarehouse = createButton(
+    this.btnGoWarehouse = createHealingButton(
       'BtnGoWarehouseAlert',
-      '查看仓库 / 待处理鱼获',
-      332,
-      46,
-      GAME_THEME.neutralBtn,
-      ctx.assets.whiteFrame,
-      () => {
-        this.ctx.router.navigate('warehouse');
-      },
-      17
+      '鱼护 (0/8)',
+      330,
+      48,
+      'NEUTRAL',
+      ctx.assets,
+      () => this.ctx.router.navigate('warehouse'),
+      19,
+      this.artLoader
     );
     row2.addChild(this.btnRestoreBait.node);
     row2.addChild(this.btnGoWarehouse.node);
-    col.addChild(row2);
+    dockCol.addChild(row2);
 
-    // 6. Recent Notices & Command Result Card
-    const noticeCard = createTextCard('FishingNoticeCard', 676, 280, '最近结果与公开通知', ctx.assets);
-    this.noticeBody = noticeCard.bodyLabel;
-    col.addChild(noticeCard.card);
+    // 4f. Gentle Status/Error Hint Line (no raw rev/seq/debug dumps)
+    const { node: hintNode, label: hintLbl } = createLabel('NoticeHintLabel', '', {
+      fontSize: 17,
+      width: 660,
+      height: 24,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    this.noticeHintLabel = hintLbl;
+    dockCol.addChild(hintNode);
 
-    row1Layout.updateLayout();
-    row2Layout.updateLayout();
-    colLayout.updateLayout();
+    r1Layout.updateLayout();
+    r2Layout.updateLayout();
+    dockLayout.updateLayout();
+
+    if (this.artLoader) {
+      this.unsubArt = this.artLoader.subscribe(() => {
+        if (this.disposed) return;
+        this.stage.refreshArt();
+        this.progressBar.refreshArt(this.artLoader, ctx.assets.whiteFrame);
+      });
+    }
+  }
+
+  private formatPhaseSentence(phase: string, encounterKey?: string): string {
+    const encounterSuffix = encounterKey ? ' · 水面有大动静！' : '';
+    switch (phase) {
+      case 'IDLE':
+        return '微风正好，准备抛竿吧';
+      case 'CASTING':
+        return '扬竿抛线入水中…';
+      case 'WAITING':
+        return `静候鱼儿咬钩…${encounterSuffix}`;
+      case 'FIGHTING':
+        return `鱼儿上钩啦！稳住收线中…${encounterSuffix}`;
+      case 'SETTLING':
+        return '正在收拢渔获…';
+      case 'PREPARING':
+        return '整理钓组，准备下一竿…';
+      case 'PAUSED':
+        return '垂钓已暂停';
+      default:
+        return '准备中…';
+    }
+  }
+
+  private pollConfirmedCatchToast(): void {
+    const res = this.ctx.controller.queryFish({ limit: 1, sort: 'TIME_DESC' });
+    if (res.ok === false) return;
+    const latest: PublicFish | undefined = res.data.items[0];
+    if (!this.baselineFishInitialized) {
+      this.baselineFishInitialized = true;
+      this.lastSeenLatestFishId = latest?.id ?? null;
+      return;
+    }
+    if (!latest || latest.id === this.lastSeenLatestFishId) return;
+    this.lastSeenLatestFishId = latest.id;
+
+    // UI-R02: Only render verified real PublicFish + PublicCatchArchive info
+    const archiveRes = this.ctx.controller.queryFishArchive(latest.id);
+    const archive: PublicCatchArchive | null = archiveRes.ok ? archiveRes.data : null;
+    this.showConfirmedCatchToast(latest, archive);
+  }
+
+  private showConfirmedCatchToast(fish: PublicFish, archive: PublicCatchArchive | null): void {
+    const artKey = resolveSpeciesArtKey(fish.speciesId);
+    const fishFrame = this.artLoader?.getFrame(artKey) ?? null;
+    applyHealingSprite(
+      this.toastIcon,
+      fishFrame,
+      this.ctx.assets.whiteFrame,
+      fishFrame ? Color.WHITE : HEALING_COLORS.mintPrimary,
+      false
+    );
+
+    const speciesName = localizeKey(fish.nameKey);
+    const gradeLabel = GRADE_TOKENS[fish.grade].label;
+    const colorSuffix = fish.colorId && fish.colorId !== 'normal' ? ` · ${localizeKey(fish.colorId)}` : '';
+    this.toastTitle.string = `${speciesName}  ${fish.weightG}g`;
+    this.toastMeta.string = `${gradeLabel}${colorSuffix} · 已入鱼护`;
+
+    const flags = archive?.flags;
+    if (flags?.newRecord) {
+      this.toastBadge.string = '★ 新纪录';
+      this.toastBadge.color = HEALING_COLORS.honeyGold.clone();
+    } else if (flags?.firstSpecies) {
+      this.toastBadge.string = '✦ 首次发现';
+      this.toastBadge.color = HEALING_COLORS.mintDeep.clone();
+    } else if (flags?.firstColor) {
+      this.toastBadge.string = '✦ 新体色';
+      this.toastBadge.color = HEALING_COLORS.apricotCoral.clone();
+    } else {
+      this.toastBadge.string = '+1 入护';
+      this.toastBadge.color = HEALING_COLORS.mintDeep.clone();
+    }
+
+    this.toastNode.active = true;
+    playToastPopIn(this.toastNode);
+
+    if (this.toastHideTimer) clearTimeout(this.toastHideTimer);
+    this.toastHideTimer = setTimeout(() => {
+      this.toastHideTimer = null;
+      if (this.disposed) return;
+      const op = this.toastNode.getComponent(UIOpacity);
+      if (op) {
+        tween(op)
+          .stop()
+          .to(0.25, { opacity: 0 })
+          .call(() => {
+            if (!this.disposed) this.toastNode.active = false;
+          })
+          .start();
+      } else {
+        this.toastNode.active = false;
+      }
+    }, TOAST_TTL_MS);
   }
 
   render(s: ShellViewState): void {
     const p = s.player;
     const f = s.fishing;
     const inv = s.inventory;
-    const pol = s.policies;
 
     if (!p || !f || !inv) {
-      this.playerBody.string = `运行态：${RUN_STATE_TEXT[s.runState]} | 存储：${s.persistence.status}`;
-      this.gearBody.string = '等待正式业务投影加载...';
-      this.phaseLabel.string = '阶段：未就绪';
-      this.progressText.string = '进度：0%';
-      this.pauseBanner.string = s.lastError ? formatErrorCode(s.lastError.code) : '';
-      this.noticeBody.string = '暂无通知。';
-      setButtonVisualState(this.btnStart, false, GAME_THEME.successBtn);
-      setButtonVisualState(this.btnStop, false, GAME_THEME.dangerBtn);
-      setButtonVisualState(this.btnResume, false, GAME_THEME.primaryBtn);
-      setButtonVisualState(this.btnRestoreBait, false, GAME_THEME.warnBtn);
+      this.signpostBtn.label.string = `${RUN_STATE_TEXT[s.runState]}`;
+      this.phaseLabel.string = '正在准备您的水岸钓位…';
+      this.progressBar.setProgress(0);
+      this.loadoutLabel.string = '等待游戏数据同步…';
+      this.pauseAlertNode.active = Boolean(s.lastError);
+      this.pauseAlertLabel.string = s.lastError ? formatErrorCode(s.lastError.code) : '';
+      this.noticeHintLabel.string = '';
+      this.btnStart.setVariant(false, 'MINT', '开始垂钓');
+      this.btnStop.setVariant(false, 'CORAL', '停止垂钓');
+      this.btnResume.setVariant(false, 'GOLD', '继续垂钓');
+      this.btnRestoreBait.setVariant(false, 'GOLD', '恢复首选鱼饵');
       return;
     }
 
-    const availableAds = s.adOptions.filter((o) => o.available).length;
-    const speedLine = p.speedUntil > 0 ? `加速有效期截止 ${p.speedUntil}` : '当前无加速权益';
-    const extLine = p.nextOfflineExtensionMs > 0 ? `+临时延时 ${formatDurationMs(p.nextOfflineExtensionMs)}` : '';
-    this.playerBody.string = [
-      `等级：Lv.${p.level}  |  经验：${p.xpInLevel} / ${p.nextXp}  |  未分配点：${p.unspent}`,
-      `金币：${p.gold}  |  离线额度：${formatDurationMs(p.offlineAllowanceMs)} ${extLine}`,
-      `加速：${speedLine}  |  广告可用项：${availableAds}/${s.adOptions.length}（${s.adStatus ? `请求=${s.adStatus.status}` : '无进行中请求'}）`,
-    ].join('\n');
+    // 1. Update real illustrated scene stage (region + phase)
+    this.stage.updateState(f.selection.regionId, f.phase);
+    this.pollConfirmedCatchToast();
+
+    // 2. Signpost & Loadout
+    this.signpostBtn.label.string = `${localizeKey(f.selection.regionId)} · ${localizeKey(f.selection.positionId)} ▾`;
 
     const baitStockVal = inv.baitStock[f.selection.baitId];
-    const baitStockText = baitStockVal !== undefined ? `库存 ${baitStockVal}` : '免费/拟饵';
+    const baitStockText = baitStockVal !== undefined ? `余${baitStockVal}` : '无限/拟饵';
     const fallbackNote =
-      f.selection.baitId !== f.preferredBaitId
-        ? `（已回退，首选：${localizeKey(f.preferredBaitId)}）`
-        : '';
-    const replenishText = pol?.replenish.enabled
-      ? `自动补货：开（每批 ${pol.replenish.batch}，保留金币 ${pol.replenish.reserveGold}，不足时 ${pol.replenish.onInsufficient}）`
-      : '自动补货：关';
-    this.gearBody.string = [
-      `地区 / 钓位：${localizeKey(f.selection.regionId)} / ${localizeKey(f.selection.positionId)}`,
-      `装备：竿=${localizeKey(f.selection.rodId)} | 线=${localizeKey(f.selection.lineId)} | 饵=${localizeKey(f.selection.baitId)}（${baitStockText}）${fallbackNote}`,
-      `仓库：${inv.count}/${inv.capacity}（${localizeKey(inv.warehouseTierId)}）${inv.pending ? '  ⚠ 存在待处理鱼获！' : ''}  |  ${replenishText}`,
-    ].join('\n');
+      f.selection.baitId !== f.preferredBaitId ? `（已切换，原首选:${localizeKey(f.preferredBaitId)}）` : '';
+    this.loadoutLabel.string = `${localizeKey(f.selection.rodId)} | ${localizeKey(f.selection.lineId)} | ${localizeKey(f.selection.baitId)}(${baitStockText})${fallbackNote}`;
 
-    const encounterLine = f.encounterKey ? `  |  遭遇提示：${f.encounterKey}` : '';
-    this.phaseLabel.string = `阶段：${PHASE_TEXT[f.phase]}（${f.phase}） | 自动挂机：${f.enabled ? '已开启' : '未开启'}${encounterLine}`;
-
+    // 3. Phase & Progress
+    this.phaseLabel.string = this.formatPhaseSentence(f.phase, f.encounterKey);
     const clampedProgress = Math.max(0, Math.min(1, Number.isFinite(f.progress) ? f.progress : 0));
-    const fillTf = this.progressFill.getComponent(UITransform);
-    if (fillTf) {
-      fillTf.setContentSize(Math.max(2, Math.round(PROGRESS_BAR_WIDTH * clampedProgress)), 22);
-    }
-    this.progressText.string = `公开阶段进度：${Math.round(clampedProgress * 100)}%（仅视觉展示，结算由后端驱动）`;
+    this.progressBar.setProgress(clampedProgress);
 
-    const pauseText = f.pauseReason
-      ? `暂停原因：${PAUSE_REASON_TEXT[f.pauseReason]}（来自 ${f.pausedFrom ? PHASE_TEXT[f.pausedFrom] : '-'}）`
+    // 4. Pause & Full-Warehouse Alert Banner
+    const alertText = f.pauseReason
+      ? `${PAUSE_REASON_TEXT[f.pauseReason]} — 请前往「鱼护」整理后恢复`
       : inv.pending
-        ? `⚠ 待处理鱼获：${localizeKey(inv.pending.nameKey)} ${inv.pending.weightG}g（请前往仓库处置）`
+        ? `有待处理鱼获：${localizeKey(inv.pending.nameKey)} ${inv.pending.weightG}g，请前往鱼护`
         : inv.count >= inv.capacity
-          ? '⚠ 仓库已满，请注意清理或调整挂机策略'
-          : '状态正常，可随时切换页面而不中断挂机。';
-    this.pauseBanner.string = pauseText;
+          ? '鱼护已满，可前往鱼护出售或放入水族馆'
+          : '';
+    this.pauseAlertNode.active = alertText.length > 0;
+    this.pauseAlertLabel.string = alertText;
 
+    // 5. Primary Actions (UI-R01 strictly enforces "停止垂钓")
     const canCmd = s.canDispatchBusinessCommands;
     const canStart = canCmd && f.phase === 'IDLE' && !f.enabled;
     const canStop = canCmd && (f.enabled || f.phase !== 'IDLE');
     const canResume = canCmd && f.phase === 'PAUSED';
     const canRestoreBait = canCmd && f.selection.baitId !== f.preferredBaitId;
 
-    setButtonVisualState(this.btnStart, canStart, GAME_THEME.successBtn, canStart ? '开始垂钓' : '开始垂钓');
-    setButtonVisualState(this.btnStop, canStop, GAME_THEME.dangerBtn, '停止垂钓');
-    setButtonVisualState(this.btnResume, canResume, GAME_THEME.primaryBtn, '继续垂钓');
-    setButtonVisualState(this.btnRestoreBait, canRestoreBait, GAME_THEME.warnBtn, '恢复首选鱼饵');
-    setButtonVisualState(
-      this.btnGoWarehouse,
+    this.btnStart.setVariant(canStart, 'MINT', '开始垂钓');
+    this.btnStop.setVariant(canStop, 'CORAL', '停止垂钓');
+    this.btnResume.setVariant(canResume, 'GOLD', '继续垂钓');
+    this.btnRestoreBait.setVariant(canRestoreBait, 'GOLD', '恢复首选鱼饵');
+    this.btnGoWarehouse.setVariant(
       true,
-      inv.pending ? GAME_THEME.warnBtn : GAME_THEME.neutralBtn,
-      inv.pending ? '⚠ 立即处理待处理鱼获' : `查看仓库 (${inv.count}/${inv.capacity})`
+      inv.pending || inv.count >= inv.capacity ? 'CORAL' : 'NEUTRAL',
+      inv.pending ? `⚠ 待处理鱼 (${inv.count}/${inv.capacity})` : `鱼护 (${inv.count}/${inv.capacity})`
     );
 
-    const lines: string[] = [];
-    if (s.statistics) {
-      const c = s.statistics.counts;
-      lines.push(
-        `生涯累计：抛竿 ${c.attempts} | 成功 ${c.successes} | 失败 ${c.failures} | 空竿 ${c.empty} | 取消 ${c.cancelled} | 总重 ${c.caughtWeightG}g`
-      );
-    }
-    if (s.lastCommand) {
-      const lc = s.lastCommand;
-      if (lc.ok && lc.reply) {
-        lines.push(
-          `最近指令：${lc.commandType} (seq=${lc.seq}) 成功 | 金币变动 ${lc.reply.goldDelta} | 鱼获ID ${lc.reply.fishIds.length}条`
-        );
-      } else {
-        lines.push(
-          `最近指令：${lc.commandType} (seq=${lc.seq}) 拒绝 -> ${lc.errorCode ? formatErrorCode(lc.errorCode) : '失败'}`
-        );
-      }
-    }
+    // 6. Clean Player-Readable Feedback Line (zero raw command seq/rev)
+    let hint = '';
     if (s.lastError) {
-      lines.push(`当前提示：${formatErrorCode(s.lastError.code)}`);
-    }
-    if (s.notices.length > 0) {
-      lines.push('公开通知：');
-      for (const n of s.notices.slice(-5)) {
-        if (n.kind === 'BAIT_OVERFLOW') {
-          lines.push(`• [${n.source}] 鱼饵溢出 ${localizeKey(n.baitId ?? '')}：实发 ${n.granted}，溢出 ${n.overflow}`);
-        } else {
-          lines.push(`• [${n.source}] ${n.code}${n.detail ? ` (${n.detail})` : ''}`);
-        }
+      hint = formatErrorCode(s.lastError.code);
+    } else if (s.lastCommand && !s.lastCommand.ok && s.lastCommand.errorCode) {
+      hint = formatErrorCode(s.lastCommand.errorCode);
+    } else if (s.notices.length > 0) {
+      const latestNotice = s.notices[s.notices.length - 1];
+      if (latestNotice.kind === 'BAIT_OVERFLOW') {
+        hint = `鱼饵 ${localizeKey(latestNotice.baitId ?? '')} 实发 ${latestNotice.granted}，溢出 ${latestNotice.overflow}`;
       }
-    } else {
-      lines.push('暂无新增业务通知。');
     }
-    this.noticeBody.string = lines.join('\n');
+    this.noticeHintLabel.string = hint;
 
     this.lastSummary = {
       level: p.level,
@@ -362,5 +534,18 @@ export class FishingMainPanel implements GamePanel {
 
   getSummarySnapshot(): Record<string, unknown> {
     return { ...this.lastSummary };
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    if (this.toastHideTimer) {
+      clearTimeout(this.toastHideTimer);
+      this.toastHideTimer = null;
+    }
+    this.unsubArt?.();
+    this.unsubArt = null;
+    tween(this.toastNode).stop();
+    this.stage.dispose();
   }
 }
