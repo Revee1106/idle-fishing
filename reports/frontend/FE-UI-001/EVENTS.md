@@ -122,3 +122,19 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 原样收件固定 3d5d6738f0c4cb71f4ec7190b43dc3361241f981，本地原实现变更和报告共 13 路径。批准的四行构建白名单以外保护范围零差异，历史测试断言保持，固定 101 份材料未变。冻结 BE-009 的 160 文件指纹 3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9。
 - 结果 FE_UI_001_CHECKPOINT_A_R1_READY_FOR_PREVIEW。类型检查、专项 7/7、三目标来源和隔离、微信静态 10/10、范围内来源对照、真实三尺寸操作均见 [工程验证报告](CHECKPOINT_A_R1_VERIFICATION.md) 与 [SHA256SUMS.txt](evidence/checkpoint-a-r1/SHA256SUMS.txt)。历史六目标辅助总控未通过，旧 FE-001 比对结果按实记载。
 - 真实 Web 已运行并进入预审交接。真机微信、性能和后续阶段仍待验证。BE-010 暂停。同步和实际报告归档 SHA 以独立远端读回为准。
+
+
+## FE-UI-001-OWNER-CHECKPOINT-B-AUTH-01 · 2026-12-13 14:47 Asia/Taipei
+
+- FE-UI-001 / Checkpoint B 负责人裁决与阶段授权。裁决原文如下。前一事件为 FE-UI-001-CODEX-A-R1-VERIFICATION-01，已读回归档 HEAD e52df3b1b36cb7c5b538c89373d65f42454d4982。
+
+> “我接受当前视觉基础，直接推进 B 阶段。UI上的瑕疵我后续直接跟gemini沟通”
+
+- 负责人接受 A-R1 的当前视觉基础，直接进入既有 Checkpoint B，本轮不安排 A-R2。后续视觉瑕疵由负责人与 Gemini 沟通。B 沿用 [TASK.md](TASK.md) §5（核心体验），§3 UI-R01～04 与 §6 V01～10 验收标准、已批准规则及延期项继续有效。视觉裁决仅针对 A-R1 视觉基础，正式独审与最终验收仍待后续门禁。
+- 固定基线已核验。main cffdf148d2693914326aba8696452d2f55058572，规范分支 dev/fe-ui-001、归档前远端及本地 HEAD e52df3b1b36cb7c5b538c89373d65f42454d4982，A-R1 固定代码 3d5d6738f0c4cb71f4ec7190b43dc3361241f981。BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。FE-003 R3、UI-001 与 P0 依赖沿用 TASK.md 和 A-R1 记录。
+- PM-002 §5 当次确认（2026-12-13 15:06 Asia/Taipei，负责人在本轮交接问答明确确认，覆盖上述规范分支已核验 HEAD 至本次 B 接手）。负责人答「确认，未同步事项为 NONE」，并答「确认沿用原会话、实际选型及本地工程读写能力」。原 [Gemini 工程接手声明](GEMINI_HANDOFF.md) 已归档于 00007275fb372b291bbe41355627fa2c6fcedf5f，原件已核对，SHA-256 601ee9d6ef2f3496b8978829cc323a8c9d8b793b931056cb033f7fb9145b20fb。以该原声明、已实测本地能力和负责人本次确认衔接现有会话；本记录不代拟新的 Gemini 自述。
+- Gemini Neon High 继续作为唯一 UI、图像、美术、布局、交互及表现层实现者，实际选型 Gemini 4 Neon (High)，原会话 169ea1b6-a633-4257-986d-ce402b8b66d4，额度 UNKNOWN；沿用 E:\idle-fishing-fe-ui-001\apps\game-client 真实 Cocos 工程的读写能力。Codex GPT-6.2 Sol High 继续承担串行工程接收、原样 Git 提交/推送、构建运行和证据归档，实际宿主 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea，额度 UNKNOWN。GPT-6.2 为主控，正式独审 UNASSIGNED。DeepSeek 的 A-R1 临时前置同步授权已结束，B 阶段无该授权。
+- 既有 B 范围为钓鱼主场景、地区与钓位、装备整备、商店、鱼护和满仓恢复；使用真实读写接口，准确区分已拥有和消耗饵库存，保证玩家文案及窄屏折行、购买、选择、开始/停止、出售/批量确认和恢复垂钓可达。GAP-01～05 继续延期；现有权限及门禁不扩大。本次 Codex 仅归档该事件及外部工程资料同步，不修改 UI、图片、布局、交互或表现层代码。
+- 继续保留 [A-R1 工程验证](CHECKPOINT_A_R1_VERIFICATION.md) 的未关闭项。历史六目标总控未通过（额外的 web-mobile-fe001-dev 在原 A 与 A-R1 均退出 34，web-mobile-s0 未构建），favicon.ico 404 仍在，微信真机、完整性能、V01～10 与 D 阶段全量历史回归为 NOT_RUN。正式入口安全门禁及所有受保护路径继续生效。
+- 停止条件沿用 TASK.md §6–7 及 PM-002。远端漂移、未知未同步变更、身份或权限不符、工作区并发或异常、材料或依赖漂移、同步失败、受保护范围变更、硬门禁失败或核心业务阻塞时暂停受影响工作并上报。后端、公共契约、正式配置及冻结基线保持保护，BE-010 不启动，本裁决不授权 C/D、最终验收、冻结、合并 main 或创建 tag。
+- 归档前 E:\idle-fishing-fe-ui-001 工作树干净、无 stash，与规范分支一致。经核验的 101 份固定材料及 A-R1 候选保留。等本事件推送、独立读回及开发工作区和动态材料同步核验通过后，将固定工程串行移交原 Gemini 会话，状态 FE_UI_001_CHECKPOINT_B_HANDOFF_READY。同步结果及实际新 HEAD 由外部读回记录给出。
