@@ -63,6 +63,7 @@ const compiledTests = [
   path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-b.test.js'),
   path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-b-r1.test.js'),
   path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-c.test.js'),
+  path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-c-r1.test.js'),
 ];
 for (const testFile of compiledTests) {
   if (!fs.existsSync(testFile)) {

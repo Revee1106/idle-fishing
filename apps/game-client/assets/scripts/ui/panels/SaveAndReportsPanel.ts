@@ -38,6 +38,18 @@ import {
 } from './PanelTypes';
 import type { HealingArtLoader } from './ui-kit/HealingArtLoader';
 import {
+  collectAllOfflineReports,
+  DEFAULT_REPORT_DISPLAY_PAGE_SIZE,
+  DEFAULT_REPORT_MAX_STALE_RETRIES,
+  DEFAULT_REPORT_QUERY_PAGE_LIMIT,
+  fingerprintReportList,
+  formatReportScanFailure,
+  resolveReadableSaveIdentity,
+  resolveReportReadingView,
+  type ReportReadability,
+  type ReportScanFailure,
+} from './OfflineReportPaginationHelper';
+import {
   applyHealingSprite,
   createHealingButton,
   createHealingCard,
@@ -92,11 +104,31 @@ export class SaveAndReportsPanel implements GamePanel {
   private readonly btnDeleteSave: HealingButtonHandle;
   private readonly btnStartNewGame: HealingButtonHandle;
 
-  private reportCursor: Id | undefined = undefined;
-  private reportNextCursor: Id | undefined = undefined;
-  private reportStaleResetCount = 0;
-  private reportItemIdx = 0;
+  private activeIdentityKey: string | null = null;
+  private reportSnapshot: {
+    readonly identityKey: string;
+    readonly revision: string;
+    readonly total: number;
+    readonly items: readonly OfflineReport[];
+    readonly firstPageFingerprint: string;
+    readonly shellReportsFingerprint: string;
+    readonly stateRevisionSynced: string;
+  } | null = null;
+  private reportSnapshotStale = false;
+  private lastReportScanFailure: ReportScanFailure | null = null;
+  private selectedReportId: Id | null = null;
+  private lastSelectedReportIndex = 0;
   private currentPageReports: readonly OfflineReport[] = [];
+  private currentPageIndex = 0;
+  private totalReportPages = 1;
+  private reportItemIdx = 0;
+  private reportStaleResetCount = 0;
+  private reportStaleRetryCount = 0;
+  private reportScanCount = 0;
+  private reportSnapshotStatus: 'UNREADABLE' | 'ERROR' | 'READY' | 'STALE_FALLBACK' = 'UNREADABLE';
+  private activeReportDetailDialogId: Id | null = null;
+  private activeReportDetailDialogTitle: string | null = null;
+  private activeReportDetailReportFp: string | null = null;
   private lastState: ShellViewState | null = null;
   private activeCorruptDialogPreviewKey: string | null = null;
   private unsubArt: (() => void) | null = null;
@@ -156,11 +188,7 @@ export class SaveAndReportsPanel implements GamePanel {
       34,
       'NEUTRAL',
       ctx.assets,
-      () => {
-        this.reportCursor = undefined;
-        this.reportItemIdx = 0;
-        if (this.lastState) this.render(this.lastState);
-      },
+      () => this.handleFirstOrRetryClick(),
       14,
       this.artLoader
     );
@@ -174,13 +202,7 @@ export class SaveAndReportsPanel implements GamePanel {
       34,
       'MINT',
       ctx.assets,
-      () => {
-        if (this.reportNextCursor) {
-          this.reportCursor = this.reportNextCursor;
-          this.reportItemIdx = 0;
-          if (this.lastState) this.render(this.lastState);
-        }
-      },
+      () => this.handleNextPageClick(),
       14,
       this.artLoader
     );
@@ -514,22 +536,218 @@ export class SaveAndReportsPanel implements GamePanel {
 
     if (this.artLoader) {
       this.unsubArt = this.artLoader.subscribe(() => {
-        if (this.disposed || !this.lastState) return;
-        this.render(this.lastState);
+        if (this.disposed) return;
+        this.refreshArtVisuals();
       });
     }
   }
 
-  private stepReportItem(delta: number): void {
-    if (this.currentPageReports.length <= 1) return;
-    this.reportItemIdx =
-      (this.reportItemIdx + delta + this.currentPageReports.length) % this.currentPageReports.length;
-    if (this.lastState) this.render(this.lastState);
+  private refreshArtVisuals(): void {
+    this.reportCard.refreshArt(this.artLoader);
+    this.persistenceCard.refreshArt(this.artLoader);
+    this.persistStatusBadge.refreshArt(this.artLoader);
+    this.persistDetailWell.refreshArt(this.artLoader);
+
+    applyHealingSprite(
+      this.reportIconSprite,
+      this.artLoader?.getFrame('icon_report') ?? null,
+      this.ctx.assets.whiteFrame,
+      HEALING_COLORS.mintDeep,
+      false
+    );
+    applyHealingSprite(
+      this.settingsIconSprite,
+      this.artLoader?.getFrame('icon_settings') ?? null,
+      this.ctx.assets.whiteFrame,
+      HEALING_COLORS.espressoInk,
+      false
+    );
+    applyHealingSprite(
+      this.emptyBobberSprite,
+      this.artLoader?.getFrame('prop_bobber') ?? null,
+      this.ctx.assets.whiteFrame,
+      HEALING_COLORS.mintPrimary,
+      false
+    );
+
+    const yieldArtKeys = ['fish_carp', 'prop_bobber', 'icon_coin', 'icon_bait'] as const;
+    const yieldFallback = [
+      HEALING_COLORS.mintPrimary,
+      HEALING_COLORS.honeyGold,
+      HEALING_COLORS.honeyGold,
+      HEALING_COLORS.apricotCoral,
+    ];
+    for (let i = 0; i < 4; i += 1) {
+      this.yieldWells[i].refreshArt(this.artLoader);
+      applyHealingSprite(
+        this.yieldSprites[i],
+        this.artLoader?.getFrame(yieldArtKeys[i]) ?? null,
+        this.ctx.assets.whiteFrame,
+        yieldFallback[i],
+        false
+      );
+    }
+    for (const w of this.durWells) w.refreshArt(this.artLoader);
   }
 
-  private inspectActiveReport(): void {
-    const r = this.currentPageReports[this.reportItemIdx];
-    if (!r) return;
+  private closeActiveReportDetailDialog(): void {
+    if (this.activeReportDetailDialogTitle !== null && this.ctx.dialog.isVisible()) {
+      const snap = this.ctx.dialog.getSnapshot();
+      if (!snap.hasCancel && snap.title === this.activeReportDetailDialogTitle) {
+        this.ctx.dialog.hide();
+      }
+    }
+    this.activeReportDetailDialogId = null;
+    this.activeReportDetailDialogTitle = null;
+    this.activeReportDetailReportFp = null;
+  }
+
+  private resetReportState(newIdentityKey: string | null): void {
+    this.activeIdentityKey = newIdentityKey;
+    this.reportSnapshot = null;
+    this.reportSnapshotStale = false;
+    this.lastReportScanFailure = null;
+    this.selectedReportId = null;
+    this.lastSelectedReportIndex = 0;
+    this.currentPageReports = [];
+    this.currentPageIndex = 0;
+    this.totalReportPages = 1;
+    this.reportItemIdx = 0;
+    this.closeActiveReportDetailDialog();
+  }
+
+  private performFullReportScan(
+    s: ShellViewState,
+    identityKey: string,
+    shellReportsFp: string
+  ): boolean {
+    this.reportScanCount += 1;
+    const scan = collectAllOfflineReports((req) => this.ctx.controller.queryReports(req), {
+      pageLimit: DEFAULT_REPORT_QUERY_PAGE_LIMIT,
+      maxStaleRetries: DEFAULT_REPORT_MAX_STALE_RETRIES,
+    });
+    this.reportStaleRetryCount += scan.staleRetries;
+
+    if (scan.ok === false) {
+      this.lastReportScanFailure = scan;
+      if (this.reportSnapshot && this.reportSnapshot.identityKey === identityKey) {
+        this.reportSnapshotStale = true;
+      } else {
+        this.reportSnapshot = null;
+        this.reportSnapshotStale = false;
+        this.selectedReportId = null;
+        this.lastSelectedReportIndex = 0;
+        this.currentPageReports = [];
+        this.currentPageIndex = 0;
+        this.totalReportPages = 1;
+        this.reportItemIdx = 0;
+        this.closeActiveReportDetailDialog();
+      }
+      return false;
+    }
+
+    this.reportSnapshot = {
+      identityKey,
+      revision: scan.revision,
+      total: scan.total,
+      items: scan.items,
+      firstPageFingerprint: fingerprintReportList(scan.items.slice(0, DEFAULT_REPORT_QUERY_PAGE_LIMIT)),
+      shellReportsFingerprint: shellReportsFp,
+      stateRevisionSynced: s.revision,
+    };
+    this.reportSnapshotStale = false;
+    this.lastReportScanFailure = null;
+    return true;
+  }
+
+  private syncReportSnapshotForState(
+    s: ShellViewState,
+    readability: Extract<ReportReadability, { readonly readable: true }>
+  ): void {
+    if (this.activeIdentityKey !== readability.identityKey) {
+      this.resetReportState(readability.identityKey);
+    }
+
+    const shellReportsFp = fingerprintReportList(s.reports);
+
+    if (this.reportSnapshot === null) {
+      this.performFullReportScan(s, readability.identityKey, shellReportsFp);
+      return;
+    }
+
+    const needsSync =
+      s.revision !== this.reportSnapshot.stateRevisionSynced ||
+      shellReportsFp !== this.reportSnapshot.shellReportsFingerprint ||
+      this.reportSnapshotStale;
+
+    if (!needsSync) {
+      return;
+    }
+
+    this.performFullReportScan(s, readability.identityKey, shellReportsFp);
+  }
+
+  private handleFirstOrRetryClick(): void {
+    if (!this.lastState) return;
+    const readability = resolveReadableSaveIdentity(this.lastState);
+    if (!readability.readable) {
+      this.render(this.lastState);
+      return;
+    }
+    if (this.activeIdentityKey !== readability.identityKey) {
+      this.resetReportState(readability.identityKey);
+    }
+    const shellReportsFp = fingerprintReportList(this.lastState.reports);
+    const ok = this.performFullReportScan(this.lastState, readability.identityKey, shellReportsFp);
+    if (ok && this.reportSnapshot && this.reportSnapshot.items.length > 0) {
+      this.selectedReportId = this.reportSnapshot.items[0].id;
+      this.lastSelectedReportIndex = 0;
+    }
+    this.renderReportSection(this.lastState, readability);
+  }
+
+  private handleNextPageClick(): void {
+    if (!this.lastState || !this.reportSnapshot) return;
+    const readability = resolveReadableSaveIdentity(this.lastState);
+    if (!readability.readable || readability.identityKey !== this.reportSnapshot.identityKey) {
+      this.render(this.lastState);
+      return;
+    }
+    const view = resolveReportReadingView(
+      this.reportSnapshot.items,
+      this.selectedReportId,
+      this.lastSelectedReportIndex,
+      DEFAULT_REPORT_DISPLAY_PAGE_SIZE
+    );
+    if (view.pageIndex >= view.totalPages - 1) return;
+    const nextStart = (view.pageIndex + 1) * DEFAULT_REPORT_DISPLAY_PAGE_SIZE;
+    const nextTarget = this.reportSnapshot.items[nextStart];
+    if (!nextTarget) return;
+    this.selectedReportId = nextTarget.id;
+    this.lastSelectedReportIndex = nextStart;
+    this.renderReportSection(this.lastState, readability);
+  }
+
+  private stepReportItem(delta: number): void {
+    if (!this.lastState || !this.reportSnapshot || this.currentPageReports.length <= 1) return;
+    const readability = resolveReadableSaveIdentity(this.lastState);
+    if (!readability.readable || readability.identityKey !== this.reportSnapshot.identityKey) {
+      this.render(this.lastState);
+      return;
+    }
+    const nextInPage = (this.reportItemIdx + delta + this.currentPageReports.length) % this.currentPageReports.length;
+    const nextReport = this.currentPageReports[nextInPage];
+    if (!nextReport) return;
+    this.selectedReportId = nextReport.id;
+    this.lastSelectedReportIndex = this.currentPageIndex * DEFAULT_REPORT_DISPLAY_PAGE_SIZE + nextInPage;
+    this.renderReportSection(this.lastState, readability);
+  }
+
+  private formatReportDetailTitle(r: OfflineReport): string {
+    return `离线垂钓简报明细 · ${r.id}`;
+  }
+
+  private formatReportDetailBody(r: OfflineReport, s: ShellViewState | null): string {
     const ovEntries = Object.entries(r.acc.baitOverflow)
       .map(([bid, val]) => `${localizeKey(bid)}：实发 ${val.granted} 个 / 溢出 ${val.overflow} 个`)
       .join('\n  ');
@@ -537,19 +755,57 @@ export class SaveAndReportsPanel implements GamePanel {
       .map(([bid, cnt]) => `${localizeKey(bid)} ×${cnt}`)
       .join('、');
 
-    this.ctx.dialog.showInfo(
-      `离线垂钓简报明细 · ${r.id}`,
-      [
-        `有效垂钓：${formatDurationMs(r.acc.fishingMs)} | 暂停：${formatDurationMs(r.acc.pausedMs)} | 超上限：${formatDurationMs(r.acc.lostMs)}`,
-        `抛竿尝试：${r.acc.attempts} 次 | 成功上钩：${r.acc.successes} 条 | 空竿：${r.acc.empty} 次`,
-        `获得经验：+${r.acc.xp} XP（升级 +${r.acc.levels}）`,
-        `报告金币收入：+${r.acc.goldIn} 金 | 支出：-${r.acc.goldOut} 金（其中自动售鱼 ${r.acc.newFishAutoSaleGold} 金）`,
-        `报告期鱼获估值：${r.acc.fishValueGold} 金 | 当前实时余额：${this.lastState?.player?.gold ?? '-'} 金`,
-        `消耗鱼饵：${usedEntries || '仅免费饵或无消耗'}`,
-        `鱼饵溢出记录：${ovEntries || '无溢出'}`,
-        `广告奖励锁值：${r.adRewardGold} 金（基数 ${r.adEligibleGold} 金，已领=${String(r.adClaimed)}；BE-010 暂停暂不开放领取）`,
-      ].join('\n')
-    );
+    return [
+      `有效垂钓：${formatDurationMs(r.acc.fishingMs)} | 暂停：${formatDurationMs(r.acc.pausedMs)} | 超上限：${formatDurationMs(r.acc.lostMs)}`,
+      `抛竿尝试：${r.acc.attempts} 次 | 成功上钩：${r.acc.successes} 条 | 空竿：${r.acc.empty} 次`,
+      `获得经验：+${r.acc.xp} XP（升级 +${r.acc.levels}）`,
+      `报告金币收入：+${r.acc.goldIn} 金 | 支出：-${r.acc.goldOut} 金（其中自动售鱼 ${r.acc.newFishAutoSaleGold} 金）`,
+      `报告期鱼获估值：${r.acc.fishValueGold} 金 | 当前实时余额：${s?.player?.gold ?? '-'} 金`,
+      `消耗鱼饵：${usedEntries || '仅免费饵或无消耗'}`,
+      `鱼饵溢出记录：${ovEntries || '无溢出'}`,
+      `广告奖励锁值：${r.adRewardGold} 金（基数 ${r.adEligibleGold} 金，已领=${String(r.adClaimed)}；BE-010 暂停暂不开放领取）`,
+    ].join('\n');
+  }
+
+  private inspectActiveReport(): void {
+    const r = this.currentPageReports[this.reportItemIdx];
+    if (!r) return;
+    const title = this.formatReportDetailTitle(r);
+    const body = this.formatReportDetailBody(r, this.lastState);
+    this.activeReportDetailDialogId = r.id;
+    this.activeReportDetailDialogTitle = title;
+    this.activeReportDetailReportFp = fingerprintReportList([r]);
+    this.ctx.dialog.showInfo(title, body);
+  }
+
+  private syncActiveReportDetailDialog(s: ShellViewState): void {
+    if (this.activeReportDetailDialogId === null || this.activeReportDetailDialogTitle === null) {
+      return;
+    }
+    if (!this.ctx.dialog.isVisible()) {
+      this.activeReportDetailDialogId = null;
+      this.activeReportDetailDialogTitle = null;
+      this.activeReportDetailReportFp = null;
+      return;
+    }
+    const snap = this.ctx.dialog.getSnapshot();
+    if (snap.hasCancel || snap.title !== this.activeReportDetailDialogTitle) {
+      // Another modal (e.g. delete / corrupt recovery) is currently displayed; never touch it.
+      this.activeReportDetailDialogId = null;
+      this.activeReportDetailDialogTitle = null;
+      this.activeReportDetailReportFp = null;
+      return;
+    }
+    const live = this.reportSnapshot?.items.find((r) => r.id === this.activeReportDetailDialogId) ?? null;
+    if (!live) {
+      this.closeActiveReportDetailDialog();
+      return;
+    }
+    const nextFp = fingerprintReportList([live]);
+    if (nextFp !== this.activeReportDetailReportFp) {
+      this.activeReportDetailReportFp = nextFp;
+      this.ctx.dialog.showInfo(this.activeReportDetailDialogTitle, this.formatReportDetailBody(live, s));
+    }
   }
 
   private promptCorruptMarkerRecovery(): void {
@@ -619,123 +875,133 @@ export class SaveAndReportsPanel implements GamePanel {
     });
   }
 
-  render(s: ShellViewState): void {
-    this.lastState = s;
-
-    this.reportCard.refreshArt(this.artLoader);
-    this.persistenceCard.refreshArt(this.artLoader);
-    this.persistStatusBadge.refreshArt(this.artLoader);
-    this.persistDetailWell.refreshArt(this.artLoader);
-
-    applyHealingSprite(
-      this.reportIconSprite,
-      this.artLoader?.getFrame('icon_report') ?? null,
-      this.ctx.assets.whiteFrame,
-      HEALING_COLORS.mintDeep,
-      false
-    );
-    applyHealingSprite(
-      this.settingsIconSprite,
-      this.artLoader?.getFrame('icon_settings') ?? null,
-      this.ctx.assets.whiteFrame,
-      HEALING_COLORS.espressoInk,
-      false
-    );
-    applyHealingSprite(
-      this.emptyBobberSprite,
-      this.artLoader?.getFrame('prop_bobber') ?? null,
-      this.ctx.assets.whiteFrame,
-      HEALING_COLORS.mintPrimary,
-      false
-    );
-
-    const yieldArtKeys = ['fish_carp', 'prop_bobber', 'icon_coin', 'icon_bait'] as const;
-    const yieldFallback = [
-      HEALING_COLORS.mintPrimary,
-      HEALING_COLORS.honeyGold,
-      HEALING_COLORS.honeyGold,
-      HEALING_COLORS.apricotCoral,
-    ];
-    for (let i = 0; i < 4; i += 1) {
-      this.yieldWells[i].refreshArt(this.artLoader);
-      applyHealingSprite(
-        this.yieldSprites[i],
-        this.artLoader?.getFrame(yieldArtKeys[i]) ?? null,
-        this.ctx.assets.whiteFrame,
-        yieldFallback[i],
-        false
-      );
-    }
-    for (const w of this.durWells) w.refreshArt(this.artLoader);
-
-    // -------------------------------------------------------------------------
-    // Top: Paginated Offline Reports via ReadApi.reports
-    // -------------------------------------------------------------------------
-    let repRes = this.ctx.controller.queryReports({
-      limit: 3,
-      ...(this.reportCursor ? { cursor: this.reportCursor } : {}),
-    });
-    if (repRes.ok === false && repRes.error.code === 'STALE_REVISION' && this.reportCursor) {
-      this.reportCursor = undefined;
-      this.reportStaleResetCount += 1;
-      repRes = this.ctx.controller.queryReports({ limit: 3 });
-    }
-
-    if (repRes.ok === false) {
-      this.reportNextCursor = undefined;
+  private renderReportSection(s: ShellViewState, readability: ReportReadability): void {
+    if (readability.readable === false) {
+      this.reportSnapshotStatus = 'UNREADABLE';
       this.currentPageReports = [];
+      this.currentPageIndex = 0;
+      this.totalReportPages = 1;
+      this.reportItemIdx = 0;
       this.reportContentNode.active = false;
       this.reportEmptyNode.active = true;
-      this.reportTitleLabel.string = '离线垂钓简报（暂不可用）';
-      this.reportSubLabel.string = formatErrorCode(repRes.error.code);
-      this.reportEmptyLabel.string = `离线报告暂不可用：${formatErrorCode(repRes.error.code)}`;
-    } else {
-      this.reportNextCursor = repRes.data.nextCursor;
-      this.currentPageReports = repRes.data.items;
-      if (this.reportItemIdx >= this.currentPageReports.length) {
-        this.reportItemIdx = 0;
-      }
-
-      if (this.currentPageReports.length === 0) {
-        this.reportContentNode.active = false;
-        this.reportEmptyNode.active = true;
-        this.reportTitleLabel.string = '离线垂钓简报（共 0 份）';
-        this.reportSubLabel.string = '暂无已完成离线结算记录';
-        this.reportEmptyLabel.string =
-          '当前暂无已完成离线报告。\n说明：离开游戏切入后台或关闭重开后，满足离线条件时由后端只读结算并记录，绝不二次发奖。';
-      } else {
-        const r = this.currentPageReports[this.reportItemIdx];
-        this.reportContentNode.active = true;
-        this.reportEmptyNode.active = false;
-        this.reportTitleLabel.string = `离线垂钓简报（共 ${repRes.data.total} 份）`;
-        this.reportSubLabel.string = `当前第 ${this.reportItemIdx + 1}/${this.currentPageReports.length} 份 · ${r.id}`;
-
-        this.durLabels[0].string = `有效垂钓时长\n${formatDurationMs(r.acc.fishingMs)}`;
-        this.durLabels[1].string = `满仓/缺饵暂停\n${formatDurationMs(r.acc.pausedMs)}`;
-        this.durLabels[2].string = `超出上限弃置\n${formatDurationMs(r.acc.lostMs)}`;
-
-        this.yieldLabels[0].string = `成功渔获：${r.acc.successes} 条\n抛竿 ${r.acc.attempts} 次 · 空竿 ${r.acc.empty}`;
-        this.yieldLabels[1].string = `获得经验：+${r.acc.xp}\n离线提升：+${r.acc.levels} 级`;
-        this.yieldLabels[2].string = `报告入账：+${r.acc.goldIn} / 支出 -${r.acc.goldOut} 金\n当前实时余额：${s.player?.gold ?? '-'} 金`;
-        const baitUsedCount = Object.values(r.acc.baitUsed).reduce((acc, v) => acc + BigInt(v), 0n);
-        this.yieldLabels[3].string = `鱼获估值：${r.acc.fishValueGold} 金（自动售 ${r.acc.newFishAutoSaleGold} 金）\n累计耗饵：${baitUsedCount.toString()} 个`;
-
-        const ovEntries = Object.entries(r.acc.baitOverflow)
-          .map(([bid, val]) => `${localizeKey(bid)}:实发${val.granted}/溢出${val.overflow}`)
-          .join('，');
-        this.reportOverflowLabel.string = [
-          `• 鱼饵溢出明细：${ovEntries || '无'}`,
-          `• 激励视频加成（BE-010 未开放）：报告锁值 ${r.adRewardGold} 金（基数 ${r.adEligibleGold} 金，已领=${String(r.adClaimed)}）`,
-        ].join('\n');
-        this.reportFooterLabel.string = '只读历史简报 · 查看与翻页不修改资产，不重新计算离线规则';
-      }
+      this.reportTitleLabel.string = '离线垂钓简报（已安全停显）';
+      this.reportSubLabel.string = '当前存档不可读取';
+      this.reportEmptyLabel.string = 'message' in readability ? readability.message : '当前存档不可读取。';
+      this.btnReportsFirst.setVariant(false, 'NEUTRAL', '最新首页');
+      this.btnReportsNext.setVariant(false, 'MINT', '更早一页');
+      this.btnPrevItem.setVariant(false, 'NEUTRAL', '上一份');
+      this.btnNextItem.setVariant(false, 'NEUTRAL', '下一份');
+      this.btnInspectDetail.setVariant(false, 'GOLD', '完整明细');
+      return;
     }
 
-    this.btnReportsFirst.setVariant(Boolean(this.reportCursor), 'NEUTRAL', '最新首页');
-    this.btnReportsNext.setVariant(Boolean(this.reportNextCursor), 'MINT', this.reportNextCursor ? '更早一页' : '已到末页');
-    this.btnPrevItem.setVariant(this.currentPageReports.length > 1, 'NEUTRAL', '上一份');
-    this.btnNextItem.setVariant(this.currentPageReports.length > 1, 'NEUTRAL', '下一份');
-    this.btnInspectDetail.setVariant(this.currentPageReports.length > 0, 'GOLD', '完整明细');
+    if (this.reportSnapshot === null) {
+      this.reportSnapshotStatus = 'ERROR';
+      this.currentPageReports = [];
+      this.currentPageIndex = 0;
+      this.totalReportPages = 1;
+      this.reportItemIdx = 0;
+      this.reportContentNode.active = false;
+      this.reportEmptyNode.active = true;
+      const failMsg = this.lastReportScanFailure
+        ? formatReportScanFailure(this.lastReportScanFailure)
+        : '暂无法读取完整离线报告。';
+      this.reportTitleLabel.string = '离线垂钓简报（暂不可用）';
+      this.reportSubLabel.string = this.lastReportScanFailure?.errorCode
+        ? formatErrorCode(this.lastReportScanFailure.errorCode)
+        : '读取失败，未显示部分结果';
+      this.reportEmptyLabel.string = `${failMsg}\n（已拒绝残缺分页结果；请点击「重试读取」重新获取完整记录）`;
+      this.btnReportsFirst.setVariant(true, 'NEUTRAL', '重试读取');
+      this.btnReportsNext.setVariant(false, 'MINT', '更早一页');
+      this.btnPrevItem.setVariant(false, 'NEUTRAL', '上一份');
+      this.btnNextItem.setVariant(false, 'NEUTRAL', '下一份');
+      this.btnInspectDetail.setVariant(false, 'GOLD', '完整明细');
+      return;
+    }
+
+    this.reportSnapshotStatus = this.reportSnapshotStale ? 'STALE_FALLBACK' : 'READY';
+    const view = resolveReportReadingView(
+      this.reportSnapshot.items,
+      this.selectedReportId,
+      this.lastSelectedReportIndex,
+      DEFAULT_REPORT_DISPLAY_PAGE_SIZE
+    );
+    this.selectedReportId = view.selectedReportId;
+    this.lastSelectedReportIndex = view.globalIndex >= 0 ? view.globalIndex : 0;
+    this.currentPageReports = view.pageItems;
+    this.currentPageIndex = view.pageIndex;
+    this.totalReportPages = view.totalPages;
+    this.reportItemIdx = view.itemInPageIndex;
+
+    if (view.selectedReport === null) {
+      this.reportContentNode.active = false;
+      this.reportEmptyNode.active = true;
+      this.reportTitleLabel.string = this.reportSnapshotStale
+        ? '离线垂钓简报（共 0 份 · 非最新）'
+        : '离线垂钓简报（共 0 份）';
+      this.reportSubLabel.string = this.reportSnapshotStale ? '刷新失败 · 展示上次记录' : '暂无已完成离线结算记录';
+      this.reportEmptyLabel.string =
+        this.reportSnapshotStale && this.lastReportScanFailure
+          ? `当前展示上次完整只读快照（非最新）：${formatReportScanFailure(this.lastReportScanFailure)}`
+          : '当前暂无已完成离线报告。\n说明：离开游戏切入后台或关闭重开后，满足离线条件时由后端只读结算并记录，绝不二次发奖。';
+    } else {
+      const r = view.selectedReport;
+      this.reportContentNode.active = true;
+      this.reportEmptyNode.active = false;
+      this.reportTitleLabel.string = this.reportSnapshotStale
+        ? `离线垂钓简报（共 ${this.reportSnapshot.total} 份 · 非最新）`
+        : `离线垂钓简报（共 ${this.reportSnapshot.total} 份）`;
+      this.reportSubLabel.string = `第 ${view.pageIndex + 1}/${view.totalPages} 页 · 本页 ${view.itemInPageIndex + 1}/${view.pageItems.length} · ${r.id}`;
+
+      this.durLabels[0].string = `有效垂钓时长\n${formatDurationMs(r.acc.fishingMs)}`;
+      this.durLabels[1].string = `满仓/缺饵暂停\n${formatDurationMs(r.acc.pausedMs)}`;
+      this.durLabels[2].string = `超出上限弃置\n${formatDurationMs(r.acc.lostMs)}`;
+
+      this.yieldLabels[0].string = `成功渔获：${r.acc.successes} 条\n抛竿 ${r.acc.attempts} 次 · 空竿 ${r.acc.empty}`;
+      this.yieldLabels[1].string = `获得经验：+${r.acc.xp}\n离线提升：+${r.acc.levels} 级`;
+      this.yieldLabels[2].string = `报告入账：+${r.acc.goldIn} / 支出 -${r.acc.goldOut} 金\n当前实时余额：${s.player?.gold ?? '-'} 金`;
+      const baitUsedCount = Object.values(r.acc.baitUsed).reduce((acc, v) => acc + BigInt(v), 0n);
+      this.yieldLabels[3].string = `鱼获估值：${r.acc.fishValueGold} 金（自动售 ${r.acc.newFishAutoSaleGold} 金）\n累计耗饵：${baitUsedCount.toString()} 个`;
+
+      const ovEntries = Object.entries(r.acc.baitOverflow)
+        .map(([bid, val]) => `${localizeKey(bid)}:实发${val.granted}/溢出${val.overflow}`)
+        .join('，');
+      this.reportOverflowLabel.string = [
+        `• 鱼饵溢出明细：${ovEntries || '无'}`,
+        `• 激励视频加成（BE-010 未开放）：报告锁值 ${r.adRewardGold} 金（基数 ${r.adEligibleGold} 金，已领=${String(r.adClaimed)}）`,
+      ].join('\n');
+      this.reportFooterLabel.string =
+        this.reportSnapshotStale && this.lastReportScanFailure
+          ? `⚠ 非最新（刷新失败）：${formatReportScanFailure(this.lastReportScanFailure)}`
+          : '只读历史简报 · 查看与翻页不修改资产，不重新计算离线规则';
+    }
+
+    const canFirstOrRetry = this.reportSnapshotStale || view.pageIndex > 0;
+    const firstLabel = this.reportSnapshotStale ? '刷新最新' : '最新首页';
+    const hasOlderPage = view.pageIndex < view.totalPages - 1;
+    this.btnReportsFirst.setVariant(canFirstOrRetry, 'NEUTRAL', firstLabel);
+    this.btnReportsNext.setVariant(hasOlderPage, 'MINT', hasOlderPage ? '更早一页' : '已到末页');
+    this.btnPrevItem.setVariant(view.pageItems.length > 1, 'NEUTRAL', '上一份');
+    this.btnNextItem.setVariant(view.pageItems.length > 1, 'NEUTRAL', '下一份');
+    this.btnInspectDetail.setVariant(view.selectedReport !== null, 'GOLD', '完整明细');
+  }
+
+  render(s: ShellViewState): void {
+    this.lastState = s;
+    this.refreshArtVisuals();
+
+    // -------------------------------------------------------------------------
+    // Top: Identity-Bound Consistent Read-Only Offline Reports Snapshot (CR1-01..08)
+    // -------------------------------------------------------------------------
+    const readability = resolveReadableSaveIdentity(s);
+    if (!readability.readable) {
+      this.resetReportState(null);
+      this.renderReportSection(s, readability);
+    } else {
+      this.syncReportSnapshotForState(s, readability);
+      this.renderReportSection(s, readability);
+      this.syncActiveReportDetailDialog(s);
+    }
 
     // -------------------------------------------------------------------------
     // Bottom: Save State, Recovery & Deletion (Preserve Drift & Confirmation Guards)
@@ -830,9 +1096,19 @@ export class SaveAndReportsPanel implements GamePanel {
       canConfirmCorruptMarker: this.lastState?.canConfirmCorruptMarker ?? false,
       canStartNewGame: this.lastState?.canStartNewGame ?? false,
       canRequestDelete: this.lastState?.canRequestDelete ?? false,
-      reportCount: this.lastState?.reports.length ?? 0,
+      reportCount: this.reportSnapshot?.total ?? 0,
       reportStaleResetCount: this.reportStaleResetCount,
-      selectedReportId: this.currentPageReports[this.reportItemIdx]?.id ?? null,
+      selectedReportId: this.selectedReportId,
+      reportPageIndex: this.currentPageIndex,
+      reportTotalPages: this.totalReportPages,
+      reportSnapshotRevision: this.reportSnapshot?.revision ?? null,
+      reportSnapshotIdentityKey: this.reportSnapshot?.identityKey ?? null,
+      reportSnapshotStatus: this.reportSnapshotStatus,
+      reportSnapshotIsStale: this.reportSnapshotStale,
+      reportStaleRetryCount: this.reportStaleRetryCount,
+      reportScanCount: this.reportScanCount,
+      lastReportScanFailureReason: this.lastReportScanFailure?.reason ?? null,
+      lastReportScanErrorCode: this.lastReportScanFailure?.errorCode ?? null,
     };
   }
 
@@ -841,5 +1117,6 @@ export class SaveAndReportsPanel implements GamePanel {
     this.disposed = true;
     this.unsubArt?.();
     this.unsubArt = null;
+    this.resetReportState(null);
   }
 }

@@ -538,7 +538,7 @@ describe('FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (
     bundle.router.destroy();
   });
 
-  it('C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and multi-page STALE_REVISION reset', async () => {
+  it('C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and revision-stable historical reading under STALE_REVISION retry', async () => {
     // 1. Real engine WITHOUT reports -> calm empty state
     {
       const emptyBundle = createIsolatedDevGameApplication({
@@ -588,7 +588,7 @@ describe('FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (
       repBundle.router.destroy();
     }
 
-    // 3. Controlled report pagination + STALE_REVISION reset
+    // 3. Controlled report pagination + revision-stable anchor under STALE_REVISION bounded retry
     {
       let staleTrigger = false;
       let rev = 1;
@@ -636,38 +636,47 @@ describe('FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (
         configVersion: 'cfg.test',
       });
       const reports = Array.from({ length: 5 }, (_, i) => makeRep(i));
-      const stubState = {
-        bindingMode: 'EXPLICIT_DEV_MOCK',
-        bound: true,
-        destroyed: false,
-        initialized: true,
-        runState: 'RUNNING',
-        revision: '1',
-        nextSeq: '1',
-        persistence: { status: 'READY', identity: { generation: '1', epoch: 'ep' }, revision: '1' },
-        recommendedRoute: 'reports',
-        canDispatchBusinessCommands: true,
-        canStartNewGame: false,
-        canConfirmCorruptMarker: false,
-        canRecoverStandard: false,
-        canRequestDelete: true,
-        corruptMarkerPreview: null,
-        activeReconfirmationPrompt: null,
-        activeDeleteChallenge: null,
-        player: { gold: '500' },
-        reports,
-        lastError: null,
-        lastRecovery: null,
-        lastNewGame: null,
-      } as unknown as ShellViewState;
+      const makeStubState = (currentRev: number) =>
+        ({
+          bindingMode: 'EXPLICIT_DEV_MOCK',
+          bound: true,
+          destroyed: false,
+          initialized: true,
+          runState: 'RUNNING',
+          revision: String(currentRev),
+          nextSeq: '1',
+          persistence: { status: 'READY', identity: { generation: '1', epoch: 'ep' }, revision: String(currentRev) },
+          recommendedRoute: 'reports',
+          canDispatchBusinessCommands: true,
+          canStartNewGame: false,
+          canConfirmCorruptMarker: false,
+          canRecoverStandard: false,
+          canRequestDelete: true,
+          corruptMarkerPreview: null,
+          activeReconfirmationPrompt: null,
+          activeDeleteChallenge: null,
+          player: { gold: '500' },
+          reports,
+          lastError: null,
+          lastRecovery: null,
+          lastNewGame: null,
+        }) as unknown as ShellViewState;
 
       const stubCtrl = {
-        getState: () => stubState,
+        getState: () => makeStubState(rev),
         queryReports: (req: PageRequest): Result<Page<OfflineReport>> => {
-          if (req.cursor === 'rep_cur_1' && staleTrigger) {
+          const curPrefix = `rep_cur_r${rev}_`;
+          if (req.cursor !== undefined) {
+            if (!req.cursor.startsWith(curPrefix)) {
+              return { ok: false, error: { code: 'STALE_REVISION', retryable: true } };
+            }
+          }
+          if (req.cursor === `${curPrefix}3` && staleTrigger) {
+            staleTrigger = false;
+            rev += 1;
             return { ok: false, error: { code: 'STALE_REVISION', retryable: true } };
           }
-          const start = req.cursor === 'rep_cur_1' ? 3 : 0;
+          const start = req.cursor ? Number(req.cursor.slice(curPrefix.length)) : 0;
           const end = Math.min(reports.length, start + req.limit);
           return {
             ok: true,
@@ -675,29 +684,48 @@ describe('FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (
               items: reports.slice(start, end),
               revision: String(rev),
               total: reports.length,
-              ...(end < reports.length ? { nextCursor: 'rep_cur_1' } : {}),
+              ...(end < reports.length ? { nextCursor: `${curPrefix}${end}` } : {}),
             },
           };
         },
       };
 
       const sRoot = new Node('ReportStubRoot');
+      const sDialog = new ConfirmDialog(sRoot, 720, 1280, createMockUiAssets());
       const sPanel = new SaveAndReportsPanel({
         assets: createMockUiAssets(),
         controller: stubCtrl as unknown as FormalAppController,
         router: { navigate: () => true } as never,
-        dialog: new ConfirmDialog(sRoot, 720, 1280, createMockUiAssets()),
+        dialog: sDialog,
         artLoader: null,
       });
-      sPanel.render(stubState);
+      sPanel.render(makeStubState(rev));
+      assert.equal(sPanel.getSummarySnapshot().reportCount, 5);
       assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.1');
       clickPanelButton(sPanel.node, 'BtnRepNext');
       assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.4');
+      clickPanelButton(sPanel.node, 'BtnRepNextItem');
+      assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.5');
+      clickPanelButton(sPanel.node, 'BtnRepPrevItem');
+      assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.4');
 
+      // Advance global revision AND trigger mid-scan STALE_REVISION -> bounded retry keeps reading position on rep.4!
       staleTrigger = true;
       rev += 1;
-      sPanel.render(stubState);
-      assert.equal(sPanel.getSummarySnapshot().reportStaleResetCount, 1);
+      sPanel.render(makeStubState(rev));
+      assert.equal(sPanel.getSummarySnapshot().reportStaleResetCount, 0);
+      assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.4');
+      assert.equal(sPanel.getSummarySnapshot().reportSnapshotStatus, 'READY');
+      assert.equal(sPanel.getSummarySnapshot().reportCount, 5);
+
+      clickPanelButton(sPanel.node, 'BtnRepInspectDetail');
+      assert.equal(sDialog.isVisible(), true);
+      assert.ok(sDialog.getSnapshot().title.includes('rep.4'));
+      sDialog.triggerConfirmForTest();
+      assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.4');
+
+      // Only an explicit user click on BtnRepFirst returns to page 1 (rep.1)
+      clickPanelButton(sPanel.node, 'BtnRepFirst');
       assert.equal(sPanel.getSummarySnapshot().selectedReportId, 'rep.1');
       sPanel.dispose();
     }
