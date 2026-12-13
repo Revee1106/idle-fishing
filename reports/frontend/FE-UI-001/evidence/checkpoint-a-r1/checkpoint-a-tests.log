@@ -1,0 +1,17 @@
+▶ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints
+  ✔ UI-R04: Responsive layout and WeChat capsule clearance hold across 430x900, 360x640, and 320x568 (1.3819ms)
+  ✔ UI-R01: Stop fishing button strictly uses "停止垂钓" and avoids misleading "点击暂停" (1.4634ms)
+  ✔ UI-R02 / UI-R03 / Isolation: UI scripts keep rarity vs grade distinct, zero PlannedFish/FightPlan leakage, and zero forbidden markers (3.3453ms)
+  ✔ A01: Split UI art assets match ASSET_MANIFEST.json, have valid PNGs and Cocos .meta files, and total < 2MB (15.4383ms)
+  ✔ A-R01: build-cocos.mjs includes resources/ui only in FORMAL_CORE_ASSETS and web-mobile-fe003-dev (7.4463ms)
+  ✔ A-R02: NavTabButton and BtnLocationSignpost separate background rendering so child labels remain opaque (0.6605ms)
+  ✔ A-R03: Repaired panels .meta files and ASSET_MANIFEST.json.meta have valid unique hex UUIDs (15.6388ms)
+✔ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints (46.764ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.5793
