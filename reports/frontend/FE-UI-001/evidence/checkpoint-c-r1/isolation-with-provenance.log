@@ -1,0 +1,5 @@
+[FE-002-R1 Build Audit] web-mobile-fe003-dev: status=PASS files=143 bytes=4103933 digest=77d5bbb2e7a762400ad4f597eb00f698d30aa8b4584028655277bea32cb9aa6d launch=db://assets/scenes/Fe003Dev.scene
+[FE-002-R1 Build Audit] web-mobile: status=PASS files=143 bytes=4082156 digest=2fcc5788aca46276a3fe1da7c728f619d62abbcd1fc91eab2a529d5370dc96a3 launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] wechatgame: status=PASS files=155 bytes=3994102 digest=ae516ae932bbf25ab18a45753bf3104e1657767ade362e1fd90f7492b59e1666 launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=FULL_STRUCTURAL_ISOLATION_AND_FINAL_ARTIFACT_PROVENANCE finalArtifactIntegrityVerified=true
+[FE-002-R1 Build Audit] OVERALL: PASS

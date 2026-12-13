@@ -1,0 +1,50 @@
+{
+  "candidate": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+  "targets": {
+    "web-mobile-fe003-dev": {
+      "fileCount": 143,
+      "forbiddenHits": [],
+      "helperNameInOutput": [
+        "assets/main/index.js"
+      ],
+      "deltaBytes": 14596,
+      "source": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+      "frozen": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "runtimeFileCount": 160
+    },
+    "web-mobile": {
+      "fileCount": 143,
+      "forbiddenHits": [],
+      "helperNameInOutput": [
+        "assets/main/index.js"
+      ],
+      "deltaBytes": 14597,
+      "source": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+      "frozen": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "runtimeFileCount": 160
+    },
+    "wechatgame": {
+      "fileCount": 155,
+      "forbiddenHits": [],
+      "helperNameInOutput": [
+        "assets/main/index.js"
+      ],
+      "deltaBytes": 14596,
+      "source": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+      "frozen": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "runtimeFileCount": 160
+    }
+  },
+  "formal": {
+    "entry": "FormalGameBootEntry",
+    "bindingMode": "PRODUCTION_UNBOUND",
+    "reason": [
+      "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+    ],
+    "commands": false,
+    "ticker": false,
+    "route": "boot",
+    "devHarness": "undefined",
+    "databases": []
+  }
+}

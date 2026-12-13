@@ -1,0 +1,15 @@
+{
+  "head": "c2afc3e22d295c93a5833c1ea1f2664987b770a5",
+  "parent": "4bb5ca9c82fea734c4fee30c165dc7abd3ae5d3d",
+  "events": [
+    "FE-UI-001-CODEX-CHECKPOINT-C-R1-SESSION-BLOCK-01",
+    "FE-UI-001-OWNER-C-R1-SESSION-CONFIRM-01",
+    "FE-UI-001-CODEX-CHECKPOINT-C-R1-INTAKE-01"
+  ],
+  "eventsSha256": "689f631e7cc47640f6f500449182e9dbdce892e54a1e0ffe7100c5382d7d3920",
+  "eventsBlob": "9c93af233f5d3f681b016c6de09ac0e6cc3372db",
+  "paths": [
+    "reports/frontend/FE-UI-001/EVENTS.md"
+  ],
+  "sessionBlock": "CLEARED"
+}

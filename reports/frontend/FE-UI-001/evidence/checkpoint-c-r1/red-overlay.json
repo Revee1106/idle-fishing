@@ -1,0 +1,20 @@
+{
+  "base": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+  "runnerCandidate": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+  "paths": [
+    {
+      "path": "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.ts",
+      "sha256": "3a7240ce36ae35240e76e06e2bbcbddb2273b25aa93db0f30e98f771531b8248"
+    },
+    {
+      "path": "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs",
+      "sha256": "d5b60f52f12e3030098804bd897a636f4a403f4d8ea4f5846500eed6531e4658"
+    },
+    {
+      "path": "tests/frontend/fe-ui-001/tsconfig.json",
+      "sha256": "306b8027aafa11a1de338bda2c1dcd7e91e4a4f01658d9f7e50fb7cc59eec5bf"
+    }
+  ],
+  "productDiff": "zero",
+  "originalCTest": "unchanged"
+}

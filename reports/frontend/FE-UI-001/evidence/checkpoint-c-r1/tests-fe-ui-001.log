@@ -1,0 +1,59 @@
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-build\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints
+  ✔ UI-R04: Responsive layout and WeChat capsule clearance hold across 430x900, 360x640, and 320x568 (2.3999ms)
+  ✔ UI-R01: Stop fishing button strictly uses "停止垂钓" and avoids misleading "点击暂停" (0.6945ms)
+  ✔ UI-R02 / UI-R03 / Isolation: UI scripts keep rarity vs grade distinct, zero PlannedFish/FightPlan leakage, and zero forbidden markers (3.8428ms)
+  ✔ A01: Split UI art assets match ASSET_MANIFEST.json, have valid PNGs and Cocos .meta files, and total < 2MB (19.205ms)
+  ✔ A-R01: build-cocos.mjs includes resources/ui only in FORMAL_CORE_ASSETS and web-mobile-fe003-dev (5.8961ms)
+  ✔ A-R02: NavTabButton and BtnLocationSignpost separate background rendering so child labels remain opaque (0.4569ms)
+  ✔ A-R03: Repaired panels .meta files and ASSET_MANIFEST.json.meta have valid unique hex UUIDs (20.8863ms)
+✔ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints (54.8076ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07)
+  ✔ BR1-T01: Count boundaries 0/1/20/21/25/50/51/60/65 with strict limit <= 20 enforcement (13.6924ms)
+  ✔ BR1-T02: Public single-page upper limit boundary (maxPageSize=50) & real BE-009 ReadApi limit boundary (43.5029ms)
+  ✔ BR1-T03: Selects & sells eligible fish appearing ONLY on page 2+ (after 20 ineligible page-1 fish) (1.4311ms)
+  ✔ BR1-T04: Excludes cross-page locked/protected/gold/non-common/tank fish regardless of display filters & UI-R03 weight grade (1.2799ms)
+  ✔ BR1-T05: STALE_REVISION discards temporary pages, prevents revision mixing, and retries cleanly from page 1 (1.146ms)
+  ✔ BR1-T06: Fail-closed on query error, persistent STALE_REVISION, cyclic cursor, empty page w/ cursor, duplicate ID, & incomplete total (4.3346ms)
+  ✔ BR1-T07: Confirmation window isolation (new catches excluded, unrelated rev succeeds, status/price changes re-confirm, cancel safe) (4.0398ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07) (70.9485ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot)
+  ✔ BR1-T08: Real BE-009 engine + WarehousePanel across 25-slot & 60-slot tiers, tank/locked exclusions, live catch during confirm, and exact SELL_FISH receipt (521.8972ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot) (522.2828ms)
+▶ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance
+  ✔ B01 Shop: distinguishes consumable bait stock from permanent gear, preserves BtnBuyOne/BtnBuyFive and free basic bait (1.177ms)
+  ✔ B02 Gear & Region: uses live queryAdmission(), localized nameKey, and forbids rule bypasses (1.0545ms)
+  ✔ B03 Warehouse & Recovery: keeps UI-R03 rarity/grade distinct, manual-confirms batch common sell, and supports recovery (1.7787ms)
+  ✔ B04 Shell Clearance & Isolation: SubTabStrip sits strictly below TopUtilityCol and UI files stay clean of dev/hidden tokens (3.8999ms)
+✔ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance (9.3894ms)
+▶ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08)
+  ✔ CR1-T01 (CR1-01): complete pagination across 0/1/3/4/7/10/25/53 reports without ShellViewState truncation or exceeding page limit (66.2038ms)
+  ✔ CR1-T02 (CR1-02): multi-page navigation, in-page prev/next, detail modal fidelity, and voluntary return to first page (1.5127ms)
+  ✔ CR1-T03 (CR1-03): reading position stays locked on older report across continuous global revision, ticker ticks, art refreshes, and 4 real BE-009 reports (448.3626ms)
+  ✔ CR1-T04 (CR1-04): bounded STALE_REVISION retry, mixed-revision rejection, anomalous/failed page fail-closed, and explicit stale-fallback labeling (9.1361ms)
+  ✔ CR1-T05 (CR1-05): handles report insertion, retention eviction with detail auto-close, and same-ID field updates (1.348ms)
+  ✔ CR1-T06 (CR1-06): save identity isolation across real delete-cancel, FROZEN recovery, delete -> new generation, and unreadable states (464.9736ms)
+  ✔ CR1-T07 (CR1-07): strict read-only guarantee — zero business commands and unchanged assets on 4 real reports (289.989ms)
+✔ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08) (1283.1786ms)
+▶ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08)
+  ✔ C-T01 (C-V01 AquariumPanel): tank buy confirm/cancel, move fish in/out, upgrade confirm, and illegal rejections (228.5697ms)
+  ✔ C-T02 (C-V02 CollectionPanel): hidden species/achievement exclusion, complex progress honesty, record history, and STALE_REVISION pagination reset (31.3988ms)
+  ✔ C-T03 (C-V03 StatsPanel): real ALLOCATE, FREE/GOLD RESET with ConfirmDialog cancel/confirm & unavailable ad reset (135.0963ms)
+  ✔ C-T04 (C-V04 PoliciesPanel): draft vs live separation, discard, preserving untouched custom rules, and SET_POLICIES persistence (50.702ms)
+  ✔ C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and revision-stable historical reading under STALE_REVISION retry (33.2382ms)
+  ✔ C-T06 (C-V06 SaveAndReportsPanel Save Security): FROZEN standard recovery, TX_STATE_CORRUPT verbatim confirm & drift hide, two-step delete & startNewGame (189.998ms)
+  ✔ C-T07 (C-V07 AdsPanel & C-V08 Isolation): BE-010 disabled states, non-blocking beginner tips, FakeAd protocol handoff without reward, & zero forbidden tokens (93.6426ms)
+✔ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08) (764.4051ms)
+ℹ tests 33
+ℹ suites 6
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1581.9809

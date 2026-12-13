@@ -1,0 +1,857 @@
+{
+  "executedAtUtc": "2026-12-13T15:49:54.818Z",
+  "devUrl": "http://127.0.0.1:3242/",
+  "bundleDigestSha256": "77d5bbb2e7a762400ad4f597eb00f698d30aa8b4584028655277bea32cb9aa6d",
+  "realReportsGenerated": [
+    {
+      "cycle": 1,
+      "total": 1,
+      "newestId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+      "allIds": [
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      ]
+    },
+    {
+      "cycle": 2,
+      "total": 2,
+      "newestId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+      "allIds": [
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      ]
+    },
+    {
+      "cycle": 3,
+      "total": 3,
+      "newestId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+      "allIds": [
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      ]
+    },
+    {
+      "cycle": 4,
+      "total": 4,
+      "newestId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:8",
+      "allIds": [
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:8",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      ]
+    }
+  ],
+  "fourthReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+  "fourthReportPublic": {
+    "acc": {
+      "achievementIds": [
+        "achievement.catch1",
+        "achievement.complex"
+      ],
+      "attempts": "3",
+      "baitBought": {},
+      "baitOverflow": {},
+      "baitUsed": {},
+      "completedAttempts": "3",
+      "consumedBaitReferenceGold": "0",
+      "discoveryIds": [],
+      "empty": "0",
+      "failures": {
+        "HOOK": "0",
+        "LINE_OPERATION": "0",
+        "LINE_PHYSICAL": "0",
+        "ROD_OPERATION": "0",
+        "ROD_PHYSICAL": "0",
+        "STRENGTH": "0"
+      },
+      "fishValueGold": "159",
+      "fishingMs": 8551,
+      "goldIn": "100",
+      "goldOut": "0",
+      "highlightArchiveIds": [
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:1",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:2",
+        "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:3"
+      ],
+      "levels": "2",
+      "lostMs": 0,
+      "newFishAutoSaleGold": "0",
+      "pausedMs": 0,
+      "replacement": "0",
+      "successes": "3",
+      "xp": "259"
+    },
+    "adClaimed": false,
+    "adEligibleGold": "0",
+    "adRewardGold": "0",
+    "claimExpiresAt": 1797263408824,
+    "configVersion": "cfg.fe002.dev.1",
+    "deadline": 1797205799992,
+    "endedAt": 1797177008824,
+    "id": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+    "sessionId": "3de8db86-c723-4200-a0ab-98977af6a9ac:offline:1",
+    "startedAt": 1797176999992
+  },
+  "preStopIdleBaseline": {
+    "revision": "38",
+    "nextSeq": "4",
+    "fishingPhase": "IDLE",
+    "player": {
+      "level": "6",
+      "xpInLevel": "176",
+      "gold": "564",
+      "allocated": {
+        "agility": "0",
+        "luck": "0",
+        "perception": "0",
+        "skill": "0",
+        "strength": "0"
+      }
+    },
+    "inventoryCount": 8,
+    "statistics": {
+      "byRegionSpecies": {
+        "[\"regionSpecies\",\"region.pond\",\"species.carp\"]": {
+          "baits": [
+            "bait.free"
+          ],
+          "colors": [
+            "gold",
+            "normal"
+          ],
+          "count": "14",
+          "dayPhases": [
+            "phase.night"
+          ],
+          "firstAt": 1797177002092,
+          "firstFishId": "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:1",
+          "maxG": 159,
+          "minG": 52,
+          "positions": [
+            "position.pond.shore"
+          ],
+          "regions": [
+            "region.pond"
+          ],
+          "weatherIds": [
+            "clear"
+          ],
+          "weightG": "1481"
+        }
+      },
+      "bySpecies": {
+        "species.carp": {
+          "baits": [
+            "bait.free"
+          ],
+          "colors": [
+            "gold",
+            "normal"
+          ],
+          "count": "14",
+          "dayPhases": [
+            "phase.night"
+          ],
+          "firstAt": 1797177002092,
+          "firstFishId": "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:1",
+          "maxG": 159,
+          "minG": 52,
+          "positions": [
+            "position.pond.shore"
+          ],
+          "regions": [
+            "region.pond"
+          ],
+          "weatherIds": [
+            "clear"
+          ],
+          "weightG": "1481"
+        }
+      },
+      "counts": {
+        "attempts": "15",
+        "baitUsed": "0",
+        "cancelled": "1",
+        "caughtWeightG": "1481",
+        "empty": "0",
+        "failures": "0",
+        "fishingMs": "33242",
+        "goldIn": "264",
+        "goldOut": "0",
+        "paidResets": "0",
+        "successes": "14"
+      },
+      "dimensions": {
+        "[\"caught\",\"bait\",\"bait.free\"]": "14",
+        "[\"caught\",\"color\",\"gold\"]": "1",
+        "[\"caught\",\"color\",\"normal\"]": "13",
+        "[\"caught\",\"dayPhase\",\"phase.night\"]": "14",
+        "[\"caught\",\"line\",\"line.basic\"]": "14",
+        "[\"caught\",\"position\",\"position.pond.shore\"]": "14",
+        "[\"caught\",\"region\",\"region.pond\"]": "14",
+        "[\"caught\",\"rod\",\"rod.basic\"]": "14",
+        "[\"caught\",\"species\",\"species.carp\"]": "14",
+        "[\"caught\",\"weather\",\"clear\"]": "14"
+      },
+      "failureCounts": {
+        "HOOK": "0",
+        "LINE_OPERATION": "0",
+        "LINE_PHYSICAL": "0",
+        "ROD_OPERATION": "0",
+        "ROD_PHYSICAL": "0",
+        "STRENGTH": "0"
+      }
+    },
+    "identity": {
+      "generation": "1",
+      "epoch": "3de8db86-c723-4200-a0ab-98977af6a9ac"
+    }
+  },
+  "postReadingBaseline": {
+    "revision": "96",
+    "nextSeq": "4",
+    "fishingPhase": "IDLE",
+    "player": {
+      "level": "6",
+      "xpInLevel": "176",
+      "gold": "564",
+      "allocated": {
+        "agility": "0",
+        "luck": "0",
+        "perception": "0",
+        "skill": "0",
+        "strength": "0"
+      }
+    },
+    "inventoryCount": 8,
+    "statistics": {
+      "byRegionSpecies": {
+        "[\"regionSpecies\",\"region.pond\",\"species.carp\"]": {
+          "baits": [
+            "bait.free"
+          ],
+          "colors": [
+            "gold",
+            "normal"
+          ],
+          "count": "14",
+          "dayPhases": [
+            "phase.night"
+          ],
+          "firstAt": 1797177002092,
+          "firstFishId": "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:1",
+          "maxG": 159,
+          "minG": 52,
+          "positions": [
+            "position.pond.shore"
+          ],
+          "regions": [
+            "region.pond"
+          ],
+          "weatherIds": [
+            "clear"
+          ],
+          "weightG": "1481"
+        }
+      },
+      "bySpecies": {
+        "species.carp": {
+          "baits": [
+            "bait.free"
+          ],
+          "colors": [
+            "gold",
+            "normal"
+          ],
+          "count": "14",
+          "dayPhases": [
+            "phase.night"
+          ],
+          "firstAt": 1797177002092,
+          "firstFishId": "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:1",
+          "maxG": 159,
+          "minG": 52,
+          "positions": [
+            "position.pond.shore"
+          ],
+          "regions": [
+            "region.pond"
+          ],
+          "weatherIds": [
+            "clear"
+          ],
+          "weightG": "1481"
+        }
+      },
+      "counts": {
+        "attempts": "15",
+        "baitUsed": "0",
+        "cancelled": "1",
+        "caughtWeightG": "1481",
+        "empty": "0",
+        "failures": "0",
+        "fishingMs": "33242",
+        "goldIn": "264",
+        "goldOut": "0",
+        "paidResets": "0",
+        "successes": "14"
+      },
+      "dimensions": {
+        "[\"caught\",\"bait\",\"bait.free\"]": "14",
+        "[\"caught\",\"color\",\"gold\"]": "1",
+        "[\"caught\",\"color\",\"normal\"]": "13",
+        "[\"caught\",\"dayPhase\",\"phase.night\"]": "14",
+        "[\"caught\",\"line\",\"line.basic\"]": "14",
+        "[\"caught\",\"position\",\"position.pond.shore\"]": "14",
+        "[\"caught\",\"region\",\"region.pond\"]": "14",
+        "[\"caught\",\"rod\",\"rod.basic\"]": "14",
+        "[\"caught\",\"species\",\"species.carp\"]": "14",
+        "[\"caught\",\"weather\",\"clear\"]": "14"
+      },
+      "failureCounts": {
+        "HOOK": "0",
+        "LINE_OPERATION": "0",
+        "LINE_PHYSICAL": "0",
+        "ROD_OPERATION": "0",
+        "ROD_PHYSICAL": "0",
+        "STRENGTH": "0"
+      }
+    },
+    "identity": {
+      "generation": "1",
+      "epoch": "3de8db86-c723-4200-a0ab-98977af6a9ac"
+    }
+  },
+  "continuousReadingWindow": {
+    "durationMs": 11865,
+    "samples": [
+      {
+        "elapsedMs": 1060,
+        "revision": "47",
+        "tickCount": 9,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 2126,
+        "revision": "52",
+        "tickCount": 14,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 3193,
+        "revision": "56",
+        "tickCount": 18,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 4282,
+        "revision": "60",
+        "tickCount": 22,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 5342,
+        "revision": "64",
+        "tickCount": 26,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 6417,
+        "revision": "69",
+        "tickCount": 31,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 7525,
+        "revision": "73",
+        "tickCount": 35,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 8588,
+        "revision": "77",
+        "tickCount": 39,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 9745,
+        "revision": "82",
+        "tickCount": 44,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 10799,
+        "revision": "86",
+        "tickCount": 48,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      },
+      {
+        "elapsedMs": 11865,
+        "revision": "90",
+        "tickCount": 52,
+        "tickerRunning": true,
+        "selectedReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "reportStaleResetCount": 0,
+        "repSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1"
+      }
+    ],
+    "revStart": "47",
+    "revEnd": "90",
+    "tickStart": 9,
+    "tickEnd": 52,
+    "stayedOnFourthReport": true
+  },
+  "activeFishingRevisionWindow": {
+    "revStart": "101",
+    "revEnd": "103",
+    "tickStart": 61,
+    "tickEnd": 63,
+    "phaseStart": "WAITING",
+    "phaseEnd": "WAITING",
+    "selectedReportIdStart": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+    "selectedReportIdEnd": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+    "reportStaleResetCount": 0
+  },
+  "viewports": {
+    "430x900": {
+      "olderLabels": {
+        "OfflineReportsCard_Title": "离线垂钓简报（共 4 份）",
+        "RepSubSummary": "第 2/2 页 · 本页 1/1 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+        "RepYieldLbl_0": "成功渔获：3 条\n抛竿 3 次 · 空竿 0",
+        "RepYieldLbl_1": "获得经验：+259\n离线提升：+2 级",
+        "RepYieldLbl_2": "报告入账：+100 / 支出 -0 金\n当前实时余额：564 金",
+        "RepYieldLbl_3": "鱼获估值：159 金（自动售 0 金）\n累计耗饵：0 个",
+        "OfflineReportsCard_Body": "• 鱼饵溢出明细：无\n• 激励视频加成（BE-010 未开放）：报告锁值 0 金（基数 0 金，已领=false）"
+      },
+      "detailTitle": "离线垂钓简报明细 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+      "captures": [
+        {
+          "file": "offline-4th-report-430x900.png",
+          "width": 430,
+          "height": 900,
+          "sha256": "ce320367032b85aa45eb13f291f906bff3f5c7ec86da3d1e2e285b1be4542501"
+        },
+        {
+          "file": "offline-4th-detail-430x900.png",
+          "width": 430,
+          "height": 900,
+          "sha256": "b4d2ca873949531c3e6bffabd7080908e907e1f59fc326c28238ffbf2a0c874d"
+        },
+        {
+          "file": "offline-first-page-430x900.png",
+          "width": 430,
+          "height": 900,
+          "sha256": "fda58f3a339fdbc566b763760383c7515e4f40ddda86729e2215d069efb1694e"
+        }
+      ],
+      "result": "PASS"
+    },
+    "360x640": {
+      "totalReports": 5,
+      "selectedOlderId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+      "olderTickStart": 2,
+      "olderTickEnd": 11,
+      "detailTitle": "离线垂钓简报明细 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+      "captures": [
+        {
+          "file": "offline-4th-report-360x640.png",
+          "width": 360,
+          "height": 640,
+          "sha256": "bc674379e29085293de8c3ff51f3624a5d4f71b239d6e0d50b813e1cda8ec90a"
+        },
+        {
+          "file": "offline-4th-detail-360x640.png",
+          "width": 360,
+          "height": 640,
+          "sha256": "f3682b9cc2f4cdf779ace53567321b5c1d1142e2b7ab7250d933f55e453db351"
+        }
+      ],
+      "result": "PASS"
+    },
+    "320x568": {
+      "totalReports": 6,
+      "selectedOlderId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+      "olderTickStart": 2,
+      "olderTickEnd": 11,
+      "detailTitle": "离线垂钓简报明细 · 3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+      "captures": [
+        {
+          "file": "offline-4th-report-320x568.png",
+          "width": 320,
+          "height": 568,
+          "sha256": "8ba4ad684b1730a416a2850a226317d7a7d57d95f488d9dbcf325201c5c8fd7f"
+        },
+        {
+          "file": "offline-4th-detail-320x568.png",
+          "width": 320,
+          "height": 568,
+          "sha256": "877fd3bb12b556dbfdafab3617fac71d289e4007e3cdbc2dcc5a32d3b25caa9b"
+        }
+      ],
+      "result": "PASS"
+    }
+  },
+  "saveIdentityIsolation": {
+    "deleteCancelKeptCount": 6,
+    "deletedReportCount": 0,
+    "oldIdentity": {
+      "generation": "1",
+      "epoch": "3de8db86-c723-4200-a0ab-98977af6a9ac"
+    },
+    "newIdentity": {
+      "generation": "3",
+      "epoch": "4d402d2b-b332-4829-8bb2-56c0d392be5b"
+    },
+    "newGenReportCount": 0,
+    "deletedCapture": {
+      "file": "save-deleted-isolation-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "d1481710ca13c26e57590df4eb4a7969cd510d9ead2741cbe4d1f3527f737de0"
+    },
+    "result": "PASS"
+  },
+  "formalUnboundCheck": null,
+  "consoleErrors": [],
+  "http404s": [
+    {
+      "path": "favicon.ico",
+      "status": 404
+    }
+  ],
+  "candidate": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+  "publicPageProjection": [
+    {
+      "items": [
+        {
+          "id": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:8",
+          "sessionId": "3de8db86-c723-4200-a0ab-98977af6a9ac:offline:8",
+          "startedAt": 1797177025623,
+          "endedAt": 1797177033959,
+          "deadline": 1797205825623,
+          "acc": {
+            "fishingMs": 8171,
+            "pausedMs": 0,
+            "lostMs": 0,
+            "attempts": "4",
+            "completedAttempts": "4",
+            "successes": "4",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "252",
+            "levels": "1",
+            "goldIn": "115",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "115",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "115",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [
+              "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:13"
+            ],
+            "discoveryIds": [],
+            "achievementIds": []
+          },
+          "adEligibleGold": "115",
+          "adRewardGold": "58",
+          "claimExpiresAt": 1797263433959,
+          "adClaimed": false,
+          "configVersion": "cfg.fe002.dev.1"
+        },
+        {
+          "acc": {
+            "achievementIds": [],
+            "attempts": "3",
+            "baitBought": {},
+            "baitOverflow": {},
+            "baitUsed": {},
+            "completedAttempts": "3",
+            "consumedBaitReferenceGold": "0",
+            "discoveryIds": [],
+            "empty": "0",
+            "failures": {
+              "HOOK": "0",
+              "LINE_OPERATION": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_OPERATION": "0",
+              "ROD_PHYSICAL": "0",
+              "STRENGTH": "0"
+            },
+            "fishValueGold": "65",
+            "fishingMs": 8206,
+            "goldIn": "49",
+            "goldOut": "0",
+            "highlightArchiveIds": [],
+            "levels": "0",
+            "lostMs": 0,
+            "newFishAutoSaleGold": "49",
+            "pausedMs": 0,
+            "replacement": "0",
+            "successes": "3",
+            "xp": "166"
+          },
+          "adClaimed": false,
+          "adEligibleGold": "49",
+          "adRewardGold": "25",
+          "claimExpiresAt": 1797263425623,
+          "configVersion": "cfg.fe002.dev.1",
+          "deadline": 1797205817242,
+          "endedAt": 1797177025623,
+          "id": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+          "sessionId": "3de8db86-c723-4200-a0ab-98977af6a9ac:offline:5",
+          "startedAt": 1797177017242
+        },
+        {
+          "acc": {
+            "achievementIds": [
+              "achievement.catch5"
+            ],
+            "attempts": "4",
+            "baitBought": {},
+            "baitOverflow": {},
+            "baitUsed": {},
+            "completedAttempts": "3",
+            "consumedBaitReferenceGold": "0",
+            "discoveryIds": [],
+            "empty": "0",
+            "failures": {
+              "HOOK": "0",
+              "LINE_OPERATION": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_OPERATION": "0",
+              "ROD_PHYSICAL": "0",
+              "STRENGTH": "0"
+            },
+            "fishValueGold": "72",
+            "fishingMs": 7747,
+            "goldIn": "0",
+            "goldOut": "0",
+            "highlightArchiveIds": [],
+            "levels": "1",
+            "lostMs": 0,
+            "newFishAutoSaleGold": "0",
+            "pausedMs": 0,
+            "replacement": "0",
+            "successes": "3",
+            "xp": "174"
+          },
+          "adClaimed": false,
+          "adEligibleGold": "0",
+          "adRewardGold": "0",
+          "claimExpiresAt": 1797263417242,
+          "configVersion": "cfg.fe002.dev.1",
+          "deadline": 1797205809273,
+          "endedAt": 1797177017242,
+          "id": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:4",
+          "sessionId": "3de8db86-c723-4200-a0ab-98977af6a9ac:offline:4",
+          "startedAt": 1797177009273
+        }
+      ],
+      "revision": "38",
+      "total": 4,
+      "nextCursor": "eyJ2IjoxLCJxIjoicmVwb3J0cyIsImYiOiI1NWJlMjQ4Mzc3ZTg5Y2ZjNTY2OTgwNTlkODJiZWNmZWRiMmY0ZmNiZmQ1Y2VkYmU3MTEwYmIzYTI4YzgzYzhmIiwiciI6IjM4IiwiayI6eyJlIjoxNzk3MTc3MDE3MjQyLCJpZCI6IjNkZThkYjg2LWM3MjMtNDIwMC1hMGFiLTk4OTc3YWY2YTlhYzpyZXBvcnQ6NCJ9fQ"
+    },
+    {
+      "items": [
+        {
+          "acc": {
+            "achievementIds": [
+              "achievement.catch1",
+              "achievement.complex"
+            ],
+            "attempts": "3",
+            "baitBought": {},
+            "baitOverflow": {},
+            "baitUsed": {},
+            "completedAttempts": "3",
+            "consumedBaitReferenceGold": "0",
+            "discoveryIds": [],
+            "empty": "0",
+            "failures": {
+              "HOOK": "0",
+              "LINE_OPERATION": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_OPERATION": "0",
+              "ROD_PHYSICAL": "0",
+              "STRENGTH": "0"
+            },
+            "fishValueGold": "159",
+            "fishingMs": 8551,
+            "goldIn": "100",
+            "goldOut": "0",
+            "highlightArchiveIds": [
+              "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:1",
+              "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:2",
+              "3de8db86-c723-4200-a0ab-98977af6a9ac:archive:3"
+            ],
+            "levels": "2",
+            "lostMs": 0,
+            "newFishAutoSaleGold": "0",
+            "pausedMs": 0,
+            "replacement": "0",
+            "successes": "3",
+            "xp": "259"
+          },
+          "adClaimed": false,
+          "adEligibleGold": "0",
+          "adRewardGold": "0",
+          "claimExpiresAt": 1797263408824,
+          "configVersion": "cfg.fe002.dev.1",
+          "deadline": 1797205799992,
+          "endedAt": 1797177008824,
+          "id": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+          "sessionId": "3de8db86-c723-4200-a0ab-98977af6a9ac:offline:1",
+          "startedAt": 1797176999992
+        }
+      ],
+      "revision": "38",
+      "total": 4
+    }
+  ],
+  "readableGame": {
+    "engine": "BE-009",
+    "locks": true,
+    "dbs": [
+      {
+        "name": "idle_fishing_fe003_dev_v1",
+        "version": 1
+      }
+    ]
+  },
+  "inPageMovement": {
+    "first": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:8",
+    "second": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:5",
+    "returned": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:8"
+  },
+  "readingStartedUtc": "2026-12-13T15:50:35.541Z",
+  "readingEndedUtc": "2026-12-13T15:50:47.406Z",
+  "detailBody": "有效垂钓：8秒 | 暂停：0秒 | 超上限：0秒\n抛竿尝试：3 次 | 成功上钩：3 条 | 空竿：0 次\n获得经验：+259 XP（升级 +2）\n报告金币收入：+100 金 | 支出：-0 金（其中自动售鱼 0 金）\n报告期鱼获估值：159 金 | 当前实时余额：564 金\n消耗鱼饵：仅免费饵或无消耗\n鱼饵溢出记录：无溢出\n广告奖励锁值：0 金（基数 0 金，已领=false；BE-010 暂停暂不开放领取）",
+  "assetProof": {
+    "before": {
+      "inventory": {
+        "rods": [
+          "rod.basic"
+        ],
+        "lines": [
+          "line.basic"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "5"
+        },
+        "warehouseTierId": "warehouse.0",
+        "capacity": 8,
+        "count": 8
+      },
+      "effective": {
+        "strength": "0",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "10"
+      },
+      "unspent": "25",
+      "allocation": {
+        "agility": "0",
+        "luck": "0",
+        "perception": "0",
+        "skill": "0",
+        "strength": "0"
+      }
+    },
+    "after": {
+      "inventory": {
+        "rods": [
+          "rod.basic"
+        ],
+        "lines": [
+          "line.basic"
+        ],
+        "reusableBaits": [],
+        "baitStock": {
+          "bait.consumable": "5"
+        },
+        "warehouseTierId": "warehouse.0",
+        "capacity": 8,
+        "count": 8
+      },
+      "effective": {
+        "strength": "0",
+        "skill": "10",
+        "agility": "10",
+        "perception": "10",
+        "luck": "10"
+      },
+      "unspent": "25",
+      "allocation": {
+        "agility": "0",
+        "luck": "0",
+        "perception": "0",
+        "skill": "0",
+        "strength": "0"
+      }
+    },
+    "fishIdsBefore": [
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:8",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:7",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:6",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:5",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:4",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:3",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:2",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:1"
+    ],
+    "fishIdsAfter": [
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:8",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:7",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:6",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:5",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:4",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:3",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:2",
+      "3de8db86-c723-4200-a0ab-98977af6a9ac:fish:1"
+    ]
+  },
+  "result": "PASS"
+}

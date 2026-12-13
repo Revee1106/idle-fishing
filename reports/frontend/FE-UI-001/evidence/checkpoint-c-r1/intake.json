@@ -1,0 +1,215 @@
+{
+  "base": "4bb5ca9c82fea734c4fee30c165dc7abd3ae5d3d",
+  "auth": "ce6730d7bf17f4f93c86d493a5abf0eed1fb30ce",
+  "originalArchive": "54b57db4182987e7eb0f04d8795f2c49cb5474ec",
+  "originalCode": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+  "main": "cffdf148d2693914326aba8696452d2f55058572",
+  "paused": "3337c9303d2f4107d13264f8287f83fd6443ceda",
+  "frozen": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+  "paths": [
+    "apps/game-client/assets/scripts/ui/panels/OfflineReportPaginationHelper.ts",
+    "apps/game-client/assets/scripts/ui/panels/OfflineReportPaginationHelper.ts.meta",
+    "apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts",
+    "reports/frontend/FE-UI-001/CHECKPOINT_C_R1_REPORT.md",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.ts",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c.test.ts",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs",
+    "tests/frontend/fe-ui-001/tsconfig.json"
+  ],
+  "fileHashes": {
+    "apps/game-client/assets/scripts/ui/panels/OfflineReportPaginationHelper.ts": {
+      "size": 13963,
+      "rawSha256": "ca2a4f8cdbd3cbed9bc63ddd7f007a4540b00ab1fd8124250d7f2c923a433c58",
+      "rawBlob": "8b567347ca510e778c8475fa2b6485f5eb9e3305",
+      "gitBlob": "8b567347ca510e778c8475fa2b6485f5eb9e3305"
+    },
+    "apps/game-client/assets/scripts/ui/panels/OfflineReportPaginationHelper.ts.meta": {
+      "size": 171,
+      "rawSha256": "d0d276fe71ca3f45cabad8d751c173b494c0a1a2fdb1d0912ababad154b5cb2c",
+      "rawBlob": "74f8b0fe06505b2d1a18c3723ab91ea7aa6dd81e",
+      "gitBlob": "74f8b0fe06505b2d1a18c3723ab91ea7aa6dd81e"
+    },
+    "apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts": {
+      "size": 45354,
+      "rawSha256": "caf7f8604bec7eced18e946c1321f439634d82524f0fd53211c95fd6edf743eb",
+      "rawBlob": "21bff0a37eb587d6fd73728b80813e6298b3c9b4",
+      "gitBlob": "21bff0a37eb587d6fd73728b80813e6298b3c9b4"
+    },
+    "reports/frontend/FE-UI-001/CHECKPOINT_C_R1_REPORT.md": {
+      "size": 25911,
+      "rawSha256": "becb76995cfac23e4f15850e94ed5b6a20b5a46317fe5d3736f67110466cfe0c",
+      "rawBlob": "0588268466e0b147a90ccb619ae3be5a7d42fbd3",
+      "gitBlob": "0588268466e0b147a90ccb619ae3be5a7d42fbd3"
+    },
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.ts": {
+      "size": 46350,
+      "rawSha256": "3a7240ce36ae35240e76e06e2bbcbddb2273b25aa93db0f30e98f771531b8248",
+      "rawBlob": "dd0bc42100bd22742416eeeb1105cc3450a6e6c0",
+      "gitBlob": "dd0bc42100bd22742416eeeb1105cc3450a6e6c0"
+    },
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c.test.ts": {
+      "size": 41474,
+      "rawSha256": "3ed502f802fef578fed61a24dfad9add8f252ccda6497cd0c6d383d93e2732e2",
+      "rawBlob": "71c82617652a1009a5e295b1643214a9704629fe",
+      "gitBlob": "71c82617652a1009a5e295b1643214a9704629fe"
+    },
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs": {
+      "size": 3207,
+      "rawSha256": "d5b60f52f12e3030098804bd897a636f4a403f4d8ea4f5846500eed6531e4658",
+      "rawBlob": "f339de88780932ae6b8e4118c0d727d35ee98074",
+      "gitBlob": "f339de88780932ae6b8e4118c0d727d35ee98074"
+    },
+    "tests/frontend/fe-ui-001/tsconfig.json": {
+      "size": 701,
+      "rawSha256": "306b8027aafa11a1de338bda2c1dcd7e91e4a4f01658d9f7e50fb7cc59eec5bf",
+      "rawBlob": "d0302629f7b49fd1a18ee7925fe6a14a9c400f46",
+      "gitBlob": "d0302629f7b49fd1a18ee7925fe6a14a9c400f46"
+    }
+  },
+  "original": {
+    "checkpoint-c-r1/build-audits.log": {
+      "bytes": 8246,
+      "sha256": "53f75e67e9a5920b84aec8fcdaea725a9fae712e8800af0e3e2790c182951a73"
+    },
+    "checkpoint-c-r1/build-web-mobile-fe003-dev.log": {
+      "bytes": 123002,
+      "sha256": "5df3cb5ec4e1161db07d5590233ab99515b12d52009e7a7cd701a4c898c2d3f3"
+    },
+    "checkpoint-c-r1/build-web-mobile.log": {
+      "bytes": 120599,
+      "sha256": "31635b5e126b2a3597d11bc0ce453626c44f9c171cab1e4061792eead0f0f185"
+    },
+    "checkpoint-c-r1/build-wechatgame.log": {
+      "bytes": 120558,
+      "sha256": "c88a262b7debcb6c09aeab599ea9358725ea9acb3cbf55b585b73cf4339f9810"
+    },
+    "checkpoint-c-r1/c-t05-diff.patch": {
+      "bytes": 14224,
+      "sha256": "03c92c895d2b1ce710d044b688023da91068b873eed3b97471084d1adaf57b3a"
+    },
+    "checkpoint-c-r1/chrome-c-r1-report.json": {
+      "bytes": 17013,
+      "sha256": "ced0e7821e104323653f564b450b04d86d0a6fda61c614591499dbe41d1525b3"
+    },
+    "checkpoint-c-r1/chrome-c-r1.log": {
+      "bytes": 1152,
+      "sha256": "8737940b5f96b15ec1bfab18f40dd08bdf3f625e28521628deec187a7761300e"
+    },
+    "checkpoint-c-r1/green-run.log": {
+      "bytes": 12838,
+      "sha256": "6cf0058322571fceac45eab1f5077b4827501374a3d8fce26190038a0ffd6c10"
+    },
+    "checkpoint-c-r1/isolation-audit.json": {
+      "bytes": 110679,
+      "sha256": "8b794dc8407e4e57da5d9ff0d2df5122405812263315d199814116adb76967e0"
+    },
+    "checkpoint-c-r1/local-build-summary.json": {
+      "bytes": 572,
+      "sha256": "11e9840042a661d6dfda4bbddeab1d5247f2c5f3b822ef0d0d3e5bc2c747fbcd"
+    },
+    "checkpoint-c-r1/local-build.log": {
+      "bytes": 1490,
+      "sha256": "99a2e84c7ec0a4320e74b6f0c6e391286a4dd41b20802d36634a016af6c29199"
+    },
+    "checkpoint-c-r1/offline-4th-detail-320x568.png": {
+      "bytes": 62755,
+      "sha256": "c933cff2019468b569c3c214a9a4ef677cdcf9c4e6a0315b836efd93517d9eb0"
+    },
+    "checkpoint-c-r1/offline-4th-detail-360x640.png": {
+      "bytes": 77317,
+      "sha256": "fa29d9d5256de431eb6d3b7c3df70d70cd567502be58e4378650cbe33193a353"
+    },
+    "checkpoint-c-r1/offline-4th-detail-430x900.png": {
+      "bytes": 104514,
+      "sha256": "686067a1d26f6143f9f505d1f5fa4961edfc2d28510ee8b22b089746c96336ae"
+    },
+    "checkpoint-c-r1/offline-4th-report-320x568.png": {
+      "bytes": 72081,
+      "sha256": "c703b02c29f6b42a1450b9935fb21a3bdd0ec11c47c12965e231749e669f5b10"
+    },
+    "checkpoint-c-r1/offline-4th-report-360x640.png": {
+      "bytes": 88820,
+      "sha256": "cfd94b66b672e9cdcc6c0496d513375fbe9417ddc4fef7412e134e91f4729fe2"
+    },
+    "checkpoint-c-r1/offline-4th-report-430x900.png": {
+      "bytes": 120256,
+      "sha256": "67f0c727ffa98b32177295f2eee264bed0297c25d3ec62ebaa4e6b743b5c3db6"
+    },
+    "checkpoint-c-r1/offline-first-page-430x900.png": {
+      "bytes": 120511,
+      "sha256": "c8e0168b7f791238502c2d14aa23145b6fd5925b159d1eb73ff3a2d4252cf059"
+    },
+    "checkpoint-c-r1/red-run.log": {
+      "bytes": 23366,
+      "sha256": "4c2fb125edd3313279eebe06ea22d902a3bd5db48f10925df34552fc484c7326"
+    },
+    "checkpoint-c-r1/regressions.log": {
+      "bytes": 49068,
+      "sha256": "5d67107466a01e55366edf6c9e861c573c3efbff765003854c2bfa2816f454cd"
+    },
+    "checkpoint-c-r1/save-deleted-isolation-430x900.png": {
+      "bytes": 98336,
+      "sha256": "9f9127f87a0c5726bc96f3e050a66add9ec4d6593b6a833ca1920b426836091d"
+    },
+    "checkpoint-c-r1/typecheck-client.log": {
+      "bytes": 2126,
+      "sha256": "859c060780fa0b0679b1012c67d720037ac529cf93a612c811df9e45def28229"
+    },
+    "checkpoint-c-r1/typecheck-cocos.log": {
+      "bytes": 3060,
+      "sha256": "914bec1d53014c2ff2e3ab49fd0c362a8d4f40ccfa39928e29fe458560e739e3"
+    },
+    "checkpoint-c-r1/wechat-audit.json": {
+      "bytes": 3083,
+      "sha256": "0edf2f85e9de1c91f14a296e73ae1dc1714989a4821c29a92b13f92d446d2dd4"
+    },
+    "c-r1-local-build/run-local-build.mjs": {
+      "bytes": 5074,
+      "sha256": "f97622fb0dc40d008dc3f8111f24f9ba64c8f9ee53ee5c1a98d030bd71cedb37"
+    },
+    "c-r1-local-build/verify-chrome-c-r1.mjs": {
+      "bytes": 31882,
+      "sha256": "6da79eab758d90e70a385ebabab237ea571a493d5a2dfb63788731da23df64b2"
+    }
+  },
+  "structure": {
+    "C_T05": "title and cursor/anchor scenario only; original engine empty and read-only cases byte-equivalent, other C tests including C-T06 identical",
+    "saveControls": "corrupt-marker recovery and deletion methods and settings state rendering exactly match",
+    "uuid": "8f4e2a9c-6d1b-4c37-9a52-3b7e81d04f6a",
+    "uuidOccurrences": 1
+  },
+  "scope": [
+    "packages",
+    "config",
+    "docs",
+    "apps/simulator",
+    "apps/game-client/scripts",
+    "apps/game-client/assets/resources",
+    "apps/game-client/assets/scripts/app",
+    "apps/game-client/assets/scripts/bootstrap",
+    "apps/game-client/assets/scripts/runtime-dist",
+    "apps/game-client/assets/scripts/testing",
+    "tests/backend",
+    "tests/integration",
+    "tests/fixtures",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.base.json",
+    "tsconfig.test.json",
+    "tsconfig.cocos-consumer.json"
+  ],
+  "codex": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "session": "01a26a09-5166-7b72-b57f-2214b0d341ea",
+    "quota": "UNKNOWN"
+  },
+  "gemini": {
+    "model": "Gemini 4 Neon (High)",
+    "previousSession": "169ea1b6-a633-4257-986d-ce402b8b66d4",
+    "session": "6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5",
+    "changeReason": "UNKNOWN",
+    "quota": "UNKNOWN"
+  },
+  "otherUnsynced": "NONE"
+}

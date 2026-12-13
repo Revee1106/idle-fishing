@@ -1,0 +1,246 @@
+[FE-003 Sync] Cache check failed (trusted build cache missing); rebuilding cleanly from frozen BE-009...
+[FE-003 Sync] Cleaning packages/*/dist and building BE-009 packages from verified frozen source...
+[FE-003 Sync] > npm run build:contracts
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:config
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:cocos
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-core\dist\cocos\
+[FE-003 Sync] > npm run build:application
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:cocos:application
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\packages\game-application\dist\cocos\
+[FE-003 Sync] PASS (CLEAN_SOURCE_BUILD): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001-checkpoint-c-r1-red\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints
+  ✔ UI-R04: Responsive layout and WeChat capsule clearance hold across 430x900, 360x640, and 320x568 (1.5106ms)
+  ✔ UI-R01: Stop fishing button strictly uses "停止垂钓" and avoids misleading "点击暂停" (0.8068ms)
+  ✔ UI-R02 / UI-R03 / Isolation: UI scripts keep rarity vs grade distinct, zero PlannedFish/FightPlan leakage, and zero forbidden markers (5.6789ms)
+  ✔ A01: Split UI art assets match ASSET_MANIFEST.json, have valid PNGs and Cocos .meta files, and total < 2MB (16.5428ms)
+  ✔ A-R01: build-cocos.mjs includes resources/ui only in FORMAL_CORE_ASSETS and web-mobile-fe003-dev (4.7486ms)
+  ✔ A-R02: NavTabButton and BtnLocationSignpost separate background rendering so child labels remain opaque (0.4408ms)
+  ✔ A-R03: Repaired panels .meta files and ASSET_MANIFEST.json.meta have valid unique hex UUIDs (16.1997ms)
+✔ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints (48.1109ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07)
+  ✔ BR1-T01: Count boundaries 0/1/20/21/25/50/51/60/65 with strict limit <= 20 enforcement (13.5639ms)
+  ✔ BR1-T02: Public single-page upper limit boundary (maxPageSize=50) & real BE-009 ReadApi limit boundary (46.8411ms)
+  ✔ BR1-T03: Selects & sells eligible fish appearing ONLY on page 2+ (after 20 ineligible page-1 fish) (0.9318ms)
+  ✔ BR1-T04: Excludes cross-page locked/protected/gold/non-common/tank fish regardless of display filters & UI-R03 weight grade (1.2389ms)
+  ✔ BR1-T05: STALE_REVISION discards temporary pages, prevents revision mixing, and retries cleanly from page 1 (1.2049ms)
+  ✔ BR1-T06: Fail-closed on query error, persistent STALE_REVISION, cyclic cursor, empty page w/ cursor, duplicate ID, & incomplete total (4.9567ms)
+  ✔ BR1-T07: Confirmation window isolation (new catches excluded, unrelated rev succeeds, status/price changes re-confirm, cancel safe) (2.0404ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07) (72.2755ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot)
+  ✔ BR1-T08: Real BE-009 engine + WarehousePanel across 25-slot & 60-slot tiers, tank/locked exclusions, live catch during confirm, and exact SELL_FISH receipt (530.7ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot) (531.0893ms)
+▶ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance
+  ✔ B01 Shop: distinguishes consumable bait stock from permanent gear, preserves BtnBuyOne/BtnBuyFive and free basic bait (1.9666ms)
+  ✔ B02 Gear & Region: uses live queryAdmission(), localized nameKey, and forbids rule bypasses (0.4358ms)
+  ✔ B03 Warehouse & Recovery: keeps UI-R03 rarity/grade distinct, manual-confirms batch common sell, and supports recovery (0.5238ms)
+  ✔ B04 Shell Clearance & Isolation: SubTabStrip sits strictly below TopUtilityCol and UI files stay clean of dev/hidden tokens (4.2626ms)
+✔ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance (8.4707ms)
+▶ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08)
+  ✖ CR1-T01 (CR1-01): complete pagination across 0/1/3/4/7/10/25/53 reports without ShellViewState truncation or exceeding page limit (8.5183ms)
+  ✔ CR1-T02 (CR1-02): multi-page navigation, in-page prev/next, detail modal fidelity, and voluntary return to first page (1.2369ms)
+  ✖ CR1-T03 (CR1-03): reading position stays locked on older report across continuous global revision, ticker ticks, art refreshes, and 4 real BE-009 reports (0.9607ms)
+  ✖ CR1-T04 (CR1-04): bounded STALE_REVISION retry, mixed-revision rejection, anomalous/failed page fail-closed, and explicit stale-fallback labeling (1.0686ms)
+  ✖ CR1-T05 (CR1-05): handles report insertion, retention eviction with detail auto-close, and same-ID field updates (0.7331ms)
+  ✖ CR1-T06 (CR1-06): save identity isolation across real delete-cancel, FROZEN recovery, delete -> new generation, and unreadable states (465.4046ms)
+  ✔ CR1-T07 (CR1-07): strict read-only guarantee — zero business commands and unchanged assets on 4 real reports (320.7131ms)
+✖ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08) (800.5235ms)
+▶ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08)
+  ✔ C-T01 (C-V01 AquariumPanel): tank buy confirm/cancel, move fish in/out, upgrade confirm, and illegal rejections (276.2146ms)
+  ✔ C-T02 (C-V02 CollectionPanel): hidden species/achievement exclusion, complex progress honesty, record history, and STALE_REVISION pagination reset (33.6688ms)
+  ✔ C-T03 (C-V03 StatsPanel): real ALLOCATE, FREE/GOLD RESET with ConfirmDialog cancel/confirm & unavailable ad reset (130.9988ms)
+  ✔ C-T04 (C-V04 PoliciesPanel): draft vs live separation, discard, preserving untouched custom rules, and SET_POLICIES persistence (68.2311ms)
+  ✔ C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and multi-page STALE_REVISION reset (29.5962ms)
+  ✔ C-T06 (C-V06 SaveAndReportsPanel Save Security): FROZEN standard recovery, TX_STATE_CORRUPT verbatim confirm & drift hide, two-step delete & startNewGame (216.6364ms)
+  ✔ C-T07 (C-V07 AdsPanel & C-V08 Isolation): BE-010 disabled states, non-blocking beginner tips, FakeAd protocol handoff without reward, & zero forbidden tokens (53.28ms)
+✔ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08) (810.3389ms)
+ℹ tests 33
+ℹ suites 6
+ℹ pass 28
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1583.6331
+
+✖ failing tests:
+
+test at tests\frontend\fe-ui-001\.compiled\tests\frontend\fe-ui-001\fe-ui-001-checkpoint-c-r1.test.js:373:5
+✖ CR1-T01 (CR1-01): complete pagination across 0/1/3/4/7/10/25/53 reports without ShellViewState truncation or exceeding page limit (8.5183ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'rep.4' !== 'rep.7'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe-ui-001-checkpoint-c-r1-red/tests/frontend/fe-ui-001/.compiled/tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.js:398:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at node:internal/test_runner/test:1887:71
+      at node:internal/per_context/primordials:504:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:478:3)
+      at node:internal/per_context/primordials:504:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rep.4',
+    expected: 'rep.7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend\fe-ui-001\.compiled\tests\frontend\fe-ui-001\fe-ui-001-checkpoint-c-r1.test.js:499:5
+✖ CR1-T03 (CR1-03): reading position stays locked on older report across continuous global revision, ticker ticks, art refreshes, and 4 real BE-009 reports (0.9607ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe-ui-001-checkpoint-c-r1-red/tests/frontend/fe-ui-001/.compiled/tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.js:512:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend\fe-ui-001\.compiled\tests\frontend\fe-ui-001\fe-ui-001-checkpoint-c-r1.test.js:590:5
+✖ CR1-T04 (CR1-04): bounded STALE_REVISION retry, mixed-revision rejection, anomalous/failed page fail-closed, and explicit stale-fallback labeling (1.0686ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'rep.1' !== 'rep.4'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe-ui-001-checkpoint-c-r1-red/tests/frontend/fe-ui-001/.compiled/tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.js:610:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rep.1',
+    expected: 'rep.4',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend\fe-ui-001\.compiled\tests\frontend\fe-ui-001\fe-ui-001-checkpoint-c-r1.test.js:742:5
+✖ CR1-T05 (CR1-05): handles report insertion, retention eviction with detail auto-close, and same-ID field updates (0.7331ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 5
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe-ui-001-checkpoint-c-r1-red/tests/frontend/fe-ui-001/.compiled/tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.js:753:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend\fe-ui-001\.compiled\tests\frontend\fe-ui-001\fe-ui-001-checkpoint-c-r1.test.js:784:5
+✖ CR1-T06 (CR1-06): save identity isolation across real delete-cancel, FROZEN recovery, delete -> new generation, and unreadable states (465.4046ms)
+  AssertionError [ERR_ASSERTION]: Old report detail must close when save becomes FROZEN
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-fe-ui-001-checkpoint-c-r1-red/tests/frontend/fe-ui-001/.compiled/tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.js:822:20)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

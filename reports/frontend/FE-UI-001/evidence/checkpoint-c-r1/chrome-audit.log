@@ -1,0 +1,19 @@
+[chrome-c-r1] PASS  E:\idle-fishing-fe-ui-001-evidence\checkpoint-c-r1-codex\chrome-audit\chrome-c-r1-report.json
+{
+  "fourthReportId": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+  "continuousDurationMs": 11865,
+  "stayedOnFourthReport": true,
+  "activeFishingRevisionWindow": {
+    "revStart": "101",
+    "revEnd": "103",
+    "tickStart": 61,
+    "tickEnd": 63,
+    "phaseStart": "WAITING",
+    "phaseEnd": "WAITING",
+    "selectedReportIdStart": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+    "selectedReportIdEnd": "3de8db86-c723-4200-a0ab-98977af6a9ac:report:1",
+    "reportStaleResetCount": 0
+  },
+  "saveIdentityIsolation": "PASS",
+  "consoleErrors": 0
+}

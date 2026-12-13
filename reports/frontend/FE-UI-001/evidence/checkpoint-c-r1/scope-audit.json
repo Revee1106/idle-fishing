@@ -1,0 +1,56 @@
+{
+  "candidate": "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+  "parent": "c2afc3e22d295c93a5833c1ea1f2664987b770a5",
+  "actualPaths": [
+    "apps/game-client/assets/scripts/ui/panels/OfflineReportPaginationHelper.ts",
+    "apps/game-client/assets/scripts/ui/panels/OfflineReportPaginationHelper.ts.meta",
+    "apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts",
+    "reports/frontend/FE-UI-001/CHECKPOINT_C_R1_REPORT.md",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c-r1.test.ts",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c.test.ts",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs",
+    "tests/frontend/fe-ui-001/tsconfig.json"
+  ],
+  "protectedPaths": [
+    "packages",
+    "config",
+    "docs",
+    "apps/simulator",
+    "apps/game-client/scripts",
+    "apps/game-client/assets/resources",
+    "apps/game-client/assets/scripts/app",
+    "apps/game-client/assets/scripts/bootstrap",
+    "apps/game-client/assets/scripts/runtime-dist",
+    "apps/game-client/assets/scripts/testing",
+    "tests/backend",
+    "tests/integration",
+    "tests/fixtures",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.base.json",
+    "tsconfig.test.json",
+    "tsconfig.cocos-consumer.json"
+  ],
+  "protectedDiff": "zero",
+  "priorEvidenceUnchanged": [
+    "checkpoint-a",
+    "checkpoint-a-r1",
+    "checkpoint-b",
+    "checkpoint-b-r1",
+    "checkpoint-c"
+  ],
+  "untouchedTests": [
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-a.test.ts",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b.test.ts",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b-r1.test.ts"
+  ],
+  "controlAudit": {
+    "C_T05": "title and cursor/anchor scenario only; original engine empty and read-only cases byte-equivalent, other C tests including C-T06 identical",
+    "saveControls": "corrupt-marker recovery and deletion methods and settings state rendering exactly match",
+    "uuid": "8f4e2a9c-6d1b-4c37-9a52-3b7e81d04f6a",
+    "uuidOccurrences": 1
+  },
+  "assetDiff": "zero",
+  "reportOnlyBeyondCandidate": true,
+  "oldAssertionChange": "previously asserted fallback to rep.1; new test asserts bounded retry leaves rep.4, zero resets, 5 total, details and state stay on rep.4; explicit first selects rep.1"
+}

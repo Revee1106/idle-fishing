@@ -326,3 +326,17 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 枚举 56 个远端 heads。接手 4bb5ca9c82fea734c4fee30c165dc7abd3ae5d3d，单父 C-R1 授权 ce6730d7bf17f4f93c86d493a5abf0eed1fb30ce，其单父原 C 工程归档 54b57db4182987e7eb0f04d8795f2c49cb5474ec，原 C 固定代码 a00d220ad676cadf7b50606e4e7be1ff0675cee2。main cffdf148d2693914326aba8696452d2f55058572，BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4 为祖先，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。
 - 开发工作区 E:\idle-fishing-fe-ui-001 无 stash 和预暂存变更，8 个文件与交付清单一致。C-T05 原真实空态、只读子场景及其他 C 断言保留；损坏恢复、删除及设置/存档界面安全段保持，保护路径零差异。外部原始证据已逐文件记录哈希。
 - 本次归档独立远端读回后固定候选，再执行 RED/GREEN、CR1-01～08、三目标可信构建和历史回归。保留全部历史缺口与 NOT_RUN。不启动 D、正式独审、冻结、合并 main 或 tag。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-C-R1-CANDIDATE-01 · 2026-12-13 23:56:37 Asia/Taipei
+
+- 会话变更确认、原阻塞及接手事件已归档独立读回，接手 c2afc3e22d295c93a5833c1ea1f2664987b770a5。原样固定 8 文件 7a634657e3d404ecef0137f70910b3de1aa7eea5，唯一父为接手归档。Gemini 实际会话 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5 为唯一实现者，Codex 只做工程验证。
+
+## FE-UI-001-CODEX-CHECKPOINT-C-R1-VERIFICATION-01 · 2026-12-13 23:56:37 Asia/Taipei
+
+- FE_UI_001_CHECKPOINT_C_R1_READY_FOR_PREVIEW。工程执行 Codex GPT-6.2 Sol High、原会话 01a26a09-5166-7b72-b57f-2214b0d341ea，额度 UNKNOWN。CR1-01～08 PASS。独立 RED 28/33、5 项实际断言失败，GREEN 33/33，十组历史 136/136。三目标可信来源、静态隔离、正式 PRODUCTION_UNBOUND 与 BE-009 160 文件指纹通过。
+- 真实 Chrome 4 份报告首次翻页、稳定阅读 11865 ms、真实 revision 与 tick 推进、正常垂钓对照、三尺寸详情、只读资产及销毁/恢复/世代边界核验。受保护路径零差异。
+
+## FE-UI-001-CODEX-CHECKPOINT-C-R1-DELIVERY-01 · 2026-12-13 23:56:37 Asia/Taipei
+
+- [工程验证报告](CHECKPOINT_C_R1_VERIFICATION.md) · [证据校验清单](evidence/checkpoint-c-r1/SHA256SUMS.txt)。最终报告 SHA 和同步以独立读回为准。历史未完成项保留，BE-010 继续暂停。交付后停止，等待主控与负责人，不启动 D 或正式独审。
