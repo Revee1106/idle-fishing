@@ -1,5 +1,5 @@
 /**
- * FE-UI-001 Strict TypeScript & Node Test Runner (Checkpoints A, B & B-R1).
+ * FE-UI-001 Strict TypeScript & Node Test Runner (Checkpoints A, B, B-R1 & C).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,6 +62,7 @@ const compiledTests = [
   path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-a.test.js'),
   path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-b.test.js'),
   path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-b-r1.test.js'),
+  path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-c.test.js'),
 ];
 for (const testFile of compiledTests) {
   if (!fs.existsSync(testFile)) {

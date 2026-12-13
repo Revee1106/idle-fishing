@@ -1,51 +1,124 @@
 /**
- * FE-002-J Advertising Presentation Panel (5 Categories: SPEED / EXTENSION / RESET / GOLD / BAIT).
+ * FE-UI-001 Fresh Healing Illustration Ad Unavailability, Key States & Beginner Tips Panel
+ * (Checkpoint C / C-V07).
  *
  * Strictly bound to `adOptions()` and `adStatus()`:
- * - Never recalculates ad qualification on the frontend.
- * - Handles optional `rewardPreview` safely when absent (e.g. EXTENSION quota full).
- * - Triggers `BEGIN_AD` solely via formal `controller.dispatchCommand(...)`.
- * - Never calls ad SDK directly, never forges REWARDED status, never grants rewards locally.
+ * - BE-010 remains PAUSED: all currently unavailable entries stay explicitly disabled with
+ *   authentic `ErrorCode` explanations (`AD_UNAVAILABLE`, `AD_LIMIT`, `NOT_RUNNING`, etc.).
+ * - Never fabricates ad success, gold, bait, speed boost, offline extension, or free reset.
+ * - Handles optional `rewardPreview` safely when omitted.
+ * - Provides read-only non-blocking beginner tips (`BtnGuideTips`) without inventing rules.
+ * - Preserves all FE-002/FE-003 button names and `getSummarySnapshot()` keys.
  */
-import { Label } from 'cc';
+import { Label, Node, Sprite } from 'cc';
 import type { AdTarget } from '@idle-fishing/contracts';
-import { formatAdTargetLabel, formatErrorCode } from '../../app/ErrorMessages';
+import { formatAdTargetLabel, formatErrorCode, RUN_STATE_TEXT } from '../../app/ErrorMessages';
 import type { ShellAdOptionItem, ShellViewState } from '../../app/FormalAppController';
 import {
-  createButton,
+  createLabel,
   createLayoutContainer,
   createUiNode,
-  type ButtonHandle,
 } from '../CodeFirstFactory';
-import { GAME_THEME } from '../GameTheme';
+import { HEALING_COLORS } from '../GameTheme';
 import {
-  createTextCard,
   PANEL_HEIGHT,
   PANEL_WIDTH,
-  setButtonVisualState,
   type GamePanel,
   type PanelHostContext,
 } from './PanelTypes';
+import type { HealingArtKey, HealingArtLoader } from './ui-kit/HealingArtLoader';
+import {
+  applyHealingSprite,
+  createHealingButton,
+  createHealingCard,
+  type HealingButtonHandle,
+  type HealingCardHandle,
+} from './ui-kit/HealingComponents';
+
+interface AdCardSpec {
+  readonly kind: AdTarget['kind'];
+  readonly btnName: string;
+  readonly iconKey: HealingArtKey;
+  readonly title: string;
+  readonly unavailableText: string;
+  readonly availablePrefix: string;
+}
+
+const AD_CARDS: readonly AdCardSpec[] = [
+  {
+    kind: 'SPEED',
+    btnName: 'BtnAdSpeed',
+    iconKey: 'icon_nav_home',
+    title: '垂钓节奏加速（SPEED）',
+    unavailableText: '暂未开放（BE-010 暂停）',
+    availablePrefix: '协议交接',
+  },
+  {
+    kind: 'EXTENSION',
+    btnName: 'BtnAdExt',
+    iconKey: 'icon_report',
+    title: '离线挂机延长时间（EXTENSION）',
+    unavailableText: '暂未开放（BE-010 暂停）',
+    availablePrefix: '协议交接',
+  },
+  {
+    kind: 'RESET',
+    btnName: 'BtnAdReset',
+    iconKey: 'icon_settings',
+    title: '广告洗点重置属性（RESET）',
+    unavailableText: '暂未开放（可去成长页用免费/金币重置）',
+    availablePrefix: '协议交接',
+  },
+  {
+    kind: 'GOLD',
+    btnName: 'BtnAdGold',
+    iconKey: 'icon_coin',
+    title: '离线报告金币加成（GOLD）',
+    unavailableText: '暂无可领 / 未开放',
+    availablePrefix: '金币加成交接',
+  },
+  {
+    kind: 'BAIT',
+    btnName: 'BtnAdBait',
+    iconKey: 'icon_bait',
+    title: '激励鱼饵补给（BAIT）',
+    unavailableText: '暂未开放（免费基础饵永久可用）',
+    availablePrefix: '鱼饵补给交接',
+  },
+];
+
+interface AdRowWidgets {
+  readonly card: HealingCardHandle;
+  readonly iconSprite: Sprite;
+  readonly titleLabel: Label;
+  readonly detailLabel: Label;
+  readonly btn: HealingButtonHandle;
+}
 
 export class AdsPanel implements GamePanel {
   readonly id = 'ads' as const;
-  readonly node;
+  readonly node: Node;
   private readonly ctx: PanelHostContext;
+  private readonly artLoader: HealingArtLoader | null;
 
-  private readonly statusBody: Label;
-  private readonly listBody: Label;
-  private readonly btnSpeed: ButtonHandle;
-  private readonly btnExtension: ButtonHandle;
-  private readonly btnReset: ButtonHandle;
-  private readonly btnGold: ButtonHandle;
-  private readonly btnBait: ButtonHandle;
+  private readonly heroCard: HealingCardHandle;
+  private readonly catSprite: Sprite;
+  private readonly statusBodyLabel: Label;
+  private readonly btnGuideTips: HealingButtonHandle;
+
+  private readonly adRows = new Map<AdTarget['kind'], AdRowWidgets>();
+  private readonly feedbackCard: HealingCardHandle;
+  private readonly listBodyLabel: Label;
 
   private lastState: ShellViewState | null = null;
   private goldTarget: AdTarget | null = null;
   private baitTarget: AdTarget | null = null;
+  private unsubArt: (() => void) | null = null;
+  private disposed = false;
 
   constructor(ctx: PanelHostContext) {
     this.ctx = ctx;
+    this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.node = createUiNode('AdsPanel', PANEL_WIDTH, PANEL_HEIGHT);
 
     const { node: col, layout: colLayout } = createLayoutContainer(
@@ -53,47 +126,170 @@ export class AdsPanel implements GamePanel {
       PANEL_WIDTH - 16,
       PANEL_HEIGHT - 16,
       'VERTICAL',
-      10,
       8,
+      4,
       false
     );
     this.node.addChild(col);
 
-    const statusCard = createTextCard('AdStatusCard', 676, 190, '广告权益与请求状态（BE-010 未接入前不发奖）', ctx.assets);
-    this.statusBody = statusCard.bodyLabel;
-    col.addChild(statusCard.card);
+    // 1. Calm Hero Notice Card (170 px)
+    this.heroCard = createHealingCard('AdStatusCard', 676, 170, ctx.assets, this.artLoader, 'CREAM');
+    const catNode = createUiNode('AdsHeroCat', 102, 78);
+    catNode.setPosition(-262, 16, 0);
+    this.catSprite = catNode.addComponent(Sprite);
+    this.catSprite.type = Sprite.Type.SIMPLE;
+    this.catSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    applyHealingSprite(
+      this.catSprite,
+      this.artLoader?.getFrame('char_cat_sleep') ?? null,
+      ctx.assets.whiteFrame,
+      HEALING_COLORS.honeyGold,
+      false
+    );
+    this.heroCard.node.addChild(catNode);
 
-    const { node: row1, layout: r1 } = createLayoutContainer('AdRow1', 676, 50, 'HORIZONTAL', 8, 0, false);
-    this.btnSpeed = createButton('BtnAdSpeed', '垂钓加速 (SPEED)', 220, 46, GAME_THEME.primaryBtn, ctx.assets.whiteFrame, () => this.triggerAd({ kind: 'SPEED' }), 16);
-    this.btnExtension = createButton('BtnAdExt', '离线延时 (EXT)', 220, 46, GAME_THEME.primaryBtn, ctx.assets.whiteFrame, () => this.triggerAd({ kind: 'EXTENSION' }), 16);
-    this.btnReset = createButton('BtnAdReset', '属性重置 (RESET)', 220, 46, GAME_THEME.primaryBtn, ctx.assets.whiteFrame, () => this.triggerAd({ kind: 'RESET' }), 16);
-    row1.addChild(this.btnSpeed.node);
-    row1.addChild(this.btnExtension.node);
-    row1.addChild(this.btnReset.node);
-    col.addChild(row1);
+    const { node: heroTitleNode } = createLabel('AdStatusCard_Title', '休闲权益与游戏状态说明（无强制广告）', {
+      fontSize: 19,
+      width: 492,
+      height: 28,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    heroTitleNode.setPosition(56, 52, 0);
+    this.heroCard.node.addChild(heroTitleNode);
 
-    const { node: row2, layout: r2 } = createLayoutContainer('AdRow2', 676, 50, 'HORIZONTAL', 8, 0, false);
-    this.btnGold = createButton('BtnAdGold', '离线金币加成 (GOLD)', 334, 46, GAME_THEME.warnBtn, ctx.assets.whiteFrame, () => {
-      if (this.goldTarget) this.triggerAd(this.goldTarget);
-    }, 16);
-    this.btnBait = createButton('BtnAdBait', '鱼饵补给 (BAIT)', 334, 46, GAME_THEME.successBtn, ctx.assets.whiteFrame, () => {
-      if (this.baitTarget) this.triggerAd(this.baitTarget);
-    }, 16);
-    row2.addChild(this.btnGold.node);
-    row2.addChild(this.btnBait.node);
-    col.addChild(row2);
+    const { node: stBodyNode, label: stBodyLbl } = createLabel('AdStatusCard_Body', '同步运行态与权益状态中…', {
+      fontSize: 14,
+      lineHeight: 20,
+      width: 492,
+      height: 70,
+      color: HEALING_COLORS.mutedInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    stBodyLbl.verticalAlign = Label.VerticalAlign.TOP;
+    stBodyNode.setPosition(56, 2, 0);
+    this.statusBodyLabel = stBodyLbl;
+    this.heroCard.node.addChild(stBodyNode);
 
-    const listCard = createTextCard('AdOptionsCard', 676, 540, '五类广告公开资格明细（ReadApi.adOptions）', ctx.assets);
-    this.listBody = listCard.bodyLabel;
-    col.addChild(listCard.card);
+    this.btnGuideTips = createHealingButton(
+      'BtnGuideTips',
+      '查看新手垂钓小贴士（只读帮助）',
+      640,
+      36,
+      'MINT',
+      ctx.assets,
+      () => this.showBeginnerTips(),
+      15,
+      this.artLoader
+    );
+    this.btnGuideTips.node.setPosition(0, -56, 0);
+    this.heroCard.node.addChild(this.btnGuideTips.node);
+    col.addChild(this.heroCard.node);
 
-    r1.updateLayout();
-    r2.updateLayout();
+    // 2. Five Authentic Ad Option Cards (5 x 114 = 570 px + 4*8 = 602 px)
+    for (const spec of AD_CARDS) {
+      const card = createHealingCard(`AdCard_${spec.kind}`, 676, 114, ctx.assets, this.artLoader, 'CREAM');
+      const iconBox = createUiNode(`AdIcon_${spec.kind}`, 44, 44);
+      iconBox.setPosition(-294, 14, 0);
+      const sp = iconBox.addComponent(Sprite);
+      sp.type = Sprite.Type.SIMPLE;
+      sp.sizeMode = Sprite.SizeMode.CUSTOM;
+      applyHealingSprite(
+        sp,
+        this.artLoader?.getFrame(spec.iconKey) ?? null,
+        ctx.assets.whiteFrame,
+        HEALING_COLORS.mintDeep,
+        false
+      );
+      card.node.addChild(iconBox);
+
+      const { node: tNode, label: tLbl } = createLabel(`AdTitle_${spec.kind}`, spec.title, {
+        fontSize: 17,
+        width: 344,
+        height: 26,
+        color: HEALING_COLORS.espressoInk,
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      });
+      tNode.setPosition(-86, 26, 0);
+      card.node.addChild(tNode);
+
+      const { node: dNode, label: dLbl } = createLabel(`AdDetail_${spec.kind}`, '', {
+        fontSize: 14,
+        lineHeight: 20,
+        width: 344,
+        height: 44,
+        color: HEALING_COLORS.mutedInk,
+        overflow: Label.Overflow.SHRINK,
+      });
+      dNode.setPosition(-86, -16, 0);
+      card.node.addChild(dNode);
+
+      const btn = createHealingButton(
+        spec.btnName,
+        spec.unavailableText,
+        214,
+        46,
+        'NEUTRAL',
+        ctx.assets,
+        () => {
+          if (spec.kind === 'GOLD') {
+            if (this.goldTarget) this.triggerAd(this.goldTarget);
+          } else if (spec.kind === 'BAIT') {
+            if (this.baitTarget) this.triggerAd(this.baitTarget);
+          } else {
+            this.triggerAd({ kind: spec.kind });
+          }
+        },
+        14,
+        this.artLoader
+      );
+      btn.node.setPosition(216, 0, 0);
+      card.node.addChild(btn.node);
+
+      this.adRows.set(spec.kind, { card, iconSprite: sp, titleLabel: tLbl, detailLabel: dLbl, btn });
+      col.addChild(card.node);
+    }
+
+    // 3. Footer Key Status & Protocol Note Pill (76 px)
+    this.feedbackCard = createHealingCard('AdOptionsCard', 676, 76, ctx.assets, this.artLoader, 'PILL');
+    const { node: listBNode, label: listBLbl } = createLabel('AdOptionsCard_Body', '', {
+      fontSize: 14,
+      lineHeight: 20,
+      width: 640,
+      height: 56,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    this.listBodyLabel = listBLbl;
+    this.feedbackCard.node.addChild(listBNode);
+    col.addChild(this.feedbackCard.node);
+
     colLayout.updateLayout();
+
+    if (this.artLoader) {
+      this.unsubArt = this.artLoader.subscribe(() => {
+        if (this.disposed || !this.lastState) return;
+        this.render(this.lastState);
+      });
+    }
+  }
+
+  private showBeginnerTips(): void {
+    this.ctx.dialog.showInfo(
+      '垂钓小贴士（只读引导）',
+      [
+        '1. 免费基础饵永久可用，即使耗尽付费鱼饵也不会卡死垂钓流程。',
+        '2. 鱼护满仓时，可点击主页横幅进入「鱼护」，单条/全选普通未锁鱼获出售、移入鱼缸，或去「商店」扩充容量，清理出空位后点击「继续垂钓」即可恢复挂机。',
+        '3. 前往更深水域前，请先在「钓具与钓场」查看实时线长与钓竿准入提示；升级可逐步解锁更多点位。',
+        '4. 若有重要鱼获，建议在「鱼护」手动锁定或到「策略」开启保护，避免误售。',
+      ].join('\n')
+    );
   }
 
   private triggerAd(target: AdTarget): void {
-    const s = this.lastState;
+    const s = this.ctx.controller.getState?.() ?? this.lastState;
     if (!s || !s.canDispatchBusinessCommands) return;
     void this.ctx.controller.dispatchCommand({ type: 'BEGIN_AD', target });
   }
@@ -104,80 +300,73 @@ export class AdsPanel implements GamePanel {
 
   render(s: ShellViewState): void {
     this.lastState = s;
+    this.heroCard.refreshArt(this.artLoader);
+    this.feedbackCard.refreshArt(this.artLoader);
+    applyHealingSprite(
+      this.catSprite,
+      this.artLoader?.getFrame('char_cat_sleep') ?? null,
+      this.ctx.assets.whiteFrame,
+      HEALING_COLORS.honeyGold,
+      false
+    );
+
     const opts = s.adOptions;
-    const speedOpt = this.findOption(opts, 'SPEED');
-    const extOpt = this.findOption(opts, 'EXTENSION');
-    const resetOpt = this.findOption(opts, 'RESET');
-    const goldOpt = this.findOption(opts, 'GOLD');
-    const baitOpt = this.findOption(opts, 'BAIT');
+    this.goldTarget = this.findOption(opts, 'GOLD')?.target ?? null;
+    this.baitTarget = this.findOption(opts, 'BAIT')?.target ?? null;
 
-    this.goldTarget = goldOpt ? goldOpt.target : null;
-    this.baitTarget = baitOpt ? baitOpt.target : null;
+    const runnableText = s.canDispatchBusinessCommands
+      ? '当前可正常作钓，但激励广告能力（BE-010）尚未接入'
+      : `当前处于 ${RUN_STATE_TEXT[s.runState]}（${s.persistence.status}），业务指令暂不可调度`;
 
-    const statusLines = [
-      `当前广告请求状态（adStatus）：${s.adStatus ? `${s.adStatus.id} | ${formatAdTargetLabel(s.adStatus.target)} | 状态=${s.adStatus.status}` : '无进行中请求'}`,
-      `当前模式：${s.bindingMode === 'EXPLICIT_DEV_REAL_ENGINE' ? '开发隔离装配（测试交接不发奖）' : '正式模式（BE-010 接入前保持不可用）'}`,
-      `门禁说明：当前 BE-008 的 BEGIN_AD 仅完成协议交接，不伪造 REWARDED，不增加金币/鱼饵/属性/额度。`,
-    ];
-    if (s.lastCommand && s.lastCommand.commandType === 'BEGIN_AD') {
-      statusLines.push(
-        s.lastCommand.ok
-          ? `最近交接回执：adRequestId=${s.lastCommand.reply?.adRequestId ?? 'none'}（仅交接，未发奖）`
-          : `最近广告拒绝：${s.lastCommand.errorCode ? formatErrorCode(s.lastCommand.errorCode) : ''}`
-      );
-    }
-    this.statusBody.string = statusLines.join('\n');
+    this.statusBodyLabel.string = [
+      `• 广告模块：${s.bindingMode === 'EXPLICIT_DEV_REAL_ENGINE' ? '开发隔离态（仅测协议交接，绝不发奖）' : 'BE-010 暂停 · 本版本所有激励广告保持不可用'}`,
+      `• 进行中请求：${s.adStatus ? `${s.adStatus.id} · ${formatAdTargetLabel(s.adStatus.target)} (${s.adStatus.status})` : '无进行中请求'}`,
+      `• 运行态说明：${runnableText}`,
+    ].join('\n');
 
     const canCmd = s.canDispatchBusinessCommands;
-    setButtonVisualState(
-      this.btnSpeed,
-      Boolean(canCmd && speedOpt?.available),
-      GAME_THEME.primaryBtn,
-      speedOpt?.available ? '加速交接 (SPEED)' : `加速 [${speedOpt?.reason ?? 'AD_UNAVAILABLE'}]`
-    );
-    setButtonVisualState(
-      this.btnExtension,
-      Boolean(canCmd && extOpt?.available),
-      GAME_THEME.primaryBtn,
-      extOpt?.available ? '延时交接 (EXT)' : `延时 [${extOpt?.reason ?? 'AD_UNAVAILABLE'}]`
-    );
-    setButtonVisualState(
-      this.btnReset,
-      Boolean(canCmd && resetOpt?.available),
-      GAME_THEME.primaryBtn,
-      resetOpt?.available ? '重置交接 (RESET)' : `重置 [${resetOpt?.reason ?? 'AD_UNAVAILABLE'}]`
-    );
-    setButtonVisualState(
-      this.btnGold,
-      Boolean(canCmd && goldOpt?.available),
-      GAME_THEME.warnBtn,
-      goldOpt?.available
-        ? `金币加成交接 (${goldOpt.rewardPreview ?? '-'}金)`
-        : `金币加成 [${goldOpt?.reason ?? '暂无可领报告'}]`
-    );
-    setButtonVisualState(
-      this.btnBait,
-      Boolean(canCmd && baitOpt?.available),
-      GAME_THEME.successBtn,
-      baitOpt?.available
-        ? `鱼饵补给交接 (${baitOpt.rewardPreview ?? '-'}份)`
-        : `鱼饵补给 [${baitOpt?.reason ?? 'AD_UNAVAILABLE'}]`
-    );
+    for (const spec of AD_CARDS) {
+      const row = this.adRows.get(spec.kind)!;
+      const opt = this.findOption(opts, spec.kind);
+      row.card.refreshArt(this.artLoader, opt?.available ? null : HEALING_COLORS.linenWell);
+      applyHealingSprite(
+        row.iconSprite,
+        this.artLoader?.getFrame(spec.iconKey) ?? null,
+        this.ctx.assets.whiteFrame,
+        HEALING_COLORS.mintDeep,
+        false
+      );
 
-    const lines: string[] = [];
-    if (opts.length === 0) {
-      lines.push('当前无可展示广告选项。');
-    } else {
-      for (const o of opts) {
-        const previewStr = o.rewardPreview !== undefined ? `奖励预览=${o.rewardPreview}` : '无预览（可选字段缺省）';
-        const reasonStr = o.available ? '✅ 可交接' : `❌ ${o.reason ?? 'AD_UNAVAILABLE'}（${formatErrorCode(o.reason ?? 'AD_UNAVAILABLE')}）`;
-        lines.push(`• ${formatAdTargetLabel(o.target)}\n   ${reasonStr} | ${previewStr}`);
+      const previewStr =
+        opt?.rewardPreview !== undefined ? `预览收益：${opt.rewardPreview}` : '无奖励预览';
+      if (opt?.available) {
+        row.detailLabel.string = `✓ 协议通道可测试交接（仅交接，不会在前端伪造发奖） | ${previewStr}`;
+        row.detailLabel.color = HEALING_COLORS.mintDeep.clone();
+        row.btn.setVariant(canCmd, 'MINT', `${spec.availablePrefix}${opt.rewardPreview !== undefined ? ` (${opt.rewardPreview})` : ''}`);
+      } else {
+        const reasonCode = opt?.reason ?? (spec.kind === 'GOLD' ? 'NOT_FOUND' : 'AD_UNAVAILABLE');
+        const reasonDesc =
+          opt === undefined && spec.kind === 'GOLD'
+            ? '当前暂无未领取且未过期的正收益离线报告'
+            : formatErrorCode(reasonCode);
+        row.detailLabel.string = `• 不可用原因：${reasonDesc}`;
+        row.detailLabel.color = HEALING_COLORS.mutedInk.clone();
+        row.btn.setVariant(false, 'DISABLED', spec.unavailableText);
       }
     }
-    if (!goldOpt) {
-      lines.push('• 离线报告金币加成（GOLD）：当前无未领且未过期的正奖励离线报告。');
+
+    if (s.lastCommand && s.lastCommand.commandType === 'BEGIN_AD') {
+      this.listBodyLabel.string = s.lastCommand.ok
+        ? `✓ 最近交接回执：adRequestId=${s.lastCommand.reply?.adRequestId ?? 'none'}（仅协议交接，金币/鱼饵均未变更）`
+        : `⚠ 最近广告请求拒绝：${s.lastCommand.errorCode ? formatErrorCode(s.lastCommand.errorCode) : '不可用'}`;
+      this.listBodyLabel.color = (s.lastCommand.ok ? HEALING_COLORS.mintDeep : HEALING_COLORS.apricotCoral).clone();
+    } else if (opts.length === 0) {
+      this.listBodyLabel.string = '当前无可展示广告选项（无强制广告，游戏核心垂钓与收集完全可正常体验）。';
+      this.listBodyLabel.color = HEALING_COLORS.mutedInk.clone();
+    } else {
+      this.listBodyLabel.string = '安全承诺：未接入 BE-010 广告发奖服务前，所有未开放通道绝不伪造成功、金币、加速、延时或洗点。';
+      this.listBodyLabel.color = HEALING_COLORS.mutedInk.clone();
     }
-    this.listBody.string = lines.join('\n');
   }
 
   getSummarySnapshot(): Record<string, unknown> {
@@ -186,5 +375,12 @@ export class AdsPanel implements GamePanel {
       availableKinds: (this.lastState?.adOptions ?? []).filter((o) => o.available).map((o) => o.target.kind),
       adStatus: this.lastState?.adStatus ?? null,
     };
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.unsubArt?.();
+    this.unsubArt = null;
   }
 }
