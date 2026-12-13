@@ -1,0 +1,35 @@
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001-checkpoint-b-r1-build\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-003-R1-03 Strict Path & Domain Contract Tests
+  ✔ sanitizeStorageDomain & sanitizeRelativeStoragePath reject whitespace, slashes, dot segments, and aliases without auto-fixing (1.8749ms)
+  ✔ ProductionRuntimeAssembly rejects invalid/whitespace storageDomain fail-closed (43.2969ms)
+  ✔ Simulated WeChatFsFilePort maps ONLY trusted ENOENT/no-such-file to null and preserves broad not-found, permission, IO, and type errors (17.9511ms)
+✔ FE-003-R1-03 Strict Path & Domain Contract Tests (64.4499ms)
+▶ FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification
+  ✔ 1 & 2: Destroy during initialize() before backend call vs after backend call (80.2909ms)
+  ✔ 3, 4 & 5: recoverSave destroy while waiting for lock, before first mutation, and after first mutation (with disk snapshots) (117.5735ms)
+  ✔ 6, 7 & 8: Destroy after normal commit enters backend, late notifications/UI renders blocked, and same-domain new instance takes over (31.7121ms)
+✔ FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification (230.7555ms)
+(node:32500) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ FE-003-R1-01 Runtime Provenance & Build Integrity
+  ✔ Case 7 & 8: Clean checkout builds exact BE-009 digests, and subsequent trusted cache reuse succeeds without rebuild (28501.9528ms)
+  ✔ Case 1: Clean source with stale/untrusted dist is rejected by --strict-cache and cleanly rebuilt in default mode (18584.7041ms)
+  ✔ Case 2: Modified content in legitimately named dist module is caught and rejected under --strict-cache (14216.9915ms)
+  ✔ Case 3: Missing module and extra residual module in dist are both rejected by --strict-cache and purged on rebuild (31604.566ms)
+  ✔ Case 4: Declaration mismatch (.d.mts) is caught and prepare-cc-declarations never skips sync (48127.7894ms)
+  ✔ Case 5: Missing, stale, or mismatched provenance manifest fails --strict-cache and fails formal isolation audit (1370.5448ms)
+  ✔ Case 6: Dirty or diverged protected backend source fails sync, build-cocos, and cleans stale outputs (1212.1036ms)
+✔ FE-003-R1-01 Runtime Provenance & Build Integrity (157508.2484ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157659.952

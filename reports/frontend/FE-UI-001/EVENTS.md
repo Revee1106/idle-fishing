@@ -192,3 +192,11 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 实际 Codex GPT-6.2 Sol High，宿主 gpt-6.2-sol/high、会话 01a26a09-5166-7b72-b57f-2214b0d341ea、额度 UNKNOWN。交出者 Gemini 4 Neon (High)，原会话 169ea1b6-a633-4257-986d-ce402b8b66d4、额度 UNKNOWN，继续为唯一 UI、交互、表现层及本轮测试实现者。独审 UNASSIGNED。
 - 固定授权 9e8e5f2faaa2350f93479b630c15c060eb1a0491，原 B 工程归档 673f85efcd299761f878b1b03889771af51c9d2d，原 B 代码 39e3219a7b188890a1d4965131ef8475d553675c，main cffdf148d2693914326aba8696452d2f55058572，BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。工作区 E:\idle-fishing-fe-ui-001 对照白名单正好 10 个交付文件，无 stash 与预存暂存；原 11 项断言文件及受保护路径保持，新增元数据 UUID cca112e9-721e-4e2e-8a1b-8eeadbd15b3e 合法且唯一。
 - 先归档并独立读回本次接手，再原样提交并在干净副本完成 RED/GREEN、三目标、BR1-01～08、真实分页与成交验证。Codex 不写 UI 或测试，不代修，不进入 C/D、正式独审、冻结、main 合并或 tag。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-B-R1-VERIFICATION-01 · 2026-12-13 19:27 Asia/Taipei
+
+- FE-UI-001 CHECKPOINT-B-R1 固定候选工程验证及交付。承接 FE-UI-001-CODEX-CHECKPOINT-B-R1-INTAKE-01 f899fd0ede92144dd6a8db14c4a0bf18caf4520c，负责人确认 NONE。Codex GPT-6.2 Sol High，实测 gpt-6.2-sol/high、原会话 01a26a09-5166-7b72-b57f-2214b0d341ea、额度 UNKNOWN。Gemini 唯一实现者，独审 UNASSIGNED。
+- 原样 10 文件固定代码 9eded8c2c387cdd62ff7a6d2bee498bb1259ca28，单父 f899fd0ede92144dd6a8db14c4a0bf18caf4520c。原 B 独立 RED 11 通过、8 失败，新候选 GREEN 19/19，十组历史回归 136/136。三目标构建、来源、隔离、微信静态、正式 Web PRODUCTION_UNBOUND、BE-009 冻结 160 文件指纹与受保护范围均核验。
+- BR1-01～08 均通过。独立 Chrome 真实 25／60 格原样选择及单笔成交 23／52 条，金币分别增加 604／1339。已复验三尺寸、确认与取消、新捕获排除、负向保护及满仓恢复。[工程验证报告](CHECKPOINT_B_R1_VERIFICATION.md) · [证据 SHA-256](evidence/checkpoint-b-r1/SHA256SUMS.txt)。
+- 状态 FE_UI_001_CHECKPOINT_B_R1_READY_FOR_PREVIEW。原历史六目标、favicon、微信工具／真机、完整性能与 D 阶段门禁依旧保留。BE-010 暂停，等待主控与负责人裁决。报告归档 SHA 与同步状态以远端独立读回为准。

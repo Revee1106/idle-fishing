@@ -1,0 +1,54 @@
+{
+  "candidate": "9eded8c2c387cdd62ff7a6d2bee498bb1259ca28",
+  "mode": "formal",
+  "start": "2026-12-13T11:16:30.658Z",
+  "runs": {
+    "formal": {
+      "before": {
+        "entry": "FormalGameBootEntry",
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "reason": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+        ],
+        "commands": false,
+        "ticker": false,
+        "route": "boot",
+        "devHarness": "undefined",
+        "databases": []
+      },
+      "after": {
+        "entry": "FormalGameBootEntry",
+        "bindingMode": "PRODUCTION_UNBOUND",
+        "reason": [
+          "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+        ],
+        "commands": false,
+        "ticker": false,
+        "route": "boot",
+        "devHarness": "undefined",
+        "databases": []
+      },
+      "result": "PASS"
+    }
+  },
+  "captures": {
+    "formal-unbound": {
+      "file": "formal-unbound-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "4768056be850d56a1ac04bdc402e73aade59740291067f39f7d44baca853373d"
+    }
+  },
+  "issues": [],
+  "bundleDigestSha256": "26e90308dba78cfecead9d24cf9fe366eaf18f5b3428d75be196d40874196876",
+  "url": "http://127.0.0.1:13138/",
+  "chrome": "Chrome/158.0.8127.108",
+  "runtimeErrors": [],
+  "httpFailures": [
+    {
+      "path": "favicon.ico",
+      "status": 404
+    }
+  ],
+  "end": "2026-12-13T11:16:36.957Z"
+}

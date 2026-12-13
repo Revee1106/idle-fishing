@@ -1,0 +1,41 @@
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001-checkpoint-b-r1-build\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints
+  ✔ UI-R04: Responsive layout and WeChat capsule clearance hold across 430x900, 360x640, and 320x568 (1.4008ms)
+  ✔ UI-R01: Stop fishing button strictly uses "停止垂钓" and avoids misleading "点击暂停" (0.7182ms)
+  ✔ UI-R02 / UI-R03 / Isolation: UI scripts keep rarity vs grade distinct, zero PlannedFish/FightPlan leakage, and zero forbidden markers (6.7338ms)
+  ✔ A01: Split UI art assets match ASSET_MANIFEST.json, have valid PNGs and Cocos .meta files, and total < 2MB (19.751ms)
+  ✔ A-R01: build-cocos.mjs includes resources/ui only in FORMAL_CORE_ASSETS and web-mobile-fe003-dev (4.9407ms)
+  ✔ A-R02: NavTabButton and BtnLocationSignpost separate background rendering so child labels remain opaque (0.4614ms)
+  ✔ A-R03: Repaired panels .meta files and ASSET_MANIFEST.json.meta have valid unique hex UUIDs (16.7776ms)
+✔ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints (53.1379ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07)
+  ✔ BR1-T01: Count boundaries 0/1/20/21/25/50/51/60/65 with strict limit <= 20 enforcement (14.3434ms)
+  ✔ BR1-T02: Public single-page upper limit boundary (maxPageSize=50) & real BE-009 ReadApi limit boundary (47.0595ms)
+  ✔ BR1-T03: Selects & sells eligible fish appearing ONLY on page 2+ (after 20 ineligible page-1 fish) (1.2256ms)
+  ✔ BR1-T04: Excludes cross-page locked/protected/gold/non-common/tank fish regardless of display filters & UI-R03 weight grade (1.217ms)
+  ✔ BR1-T05: STALE_REVISION discards temporary pages, prevents revision mixing, and retries cleanly from page 1 (1.067ms)
+  ✔ BR1-T06: Fail-closed on query error, persistent STALE_REVISION, cyclic cursor, empty page w/ cursor, duplicate ID, & incomplete total (4.9162ms)
+  ✔ BR1-T07: Confirmation window isolation (new catches excluded, unrelated rev succeeds, status/price changes re-confirm, cancel safe) (3.2487ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07) (74.7131ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot)
+  ✔ BR1-T08: Real BE-009 engine + WarehousePanel across 25-slot & 60-slot tiers, tank/locked exclusions, live catch during confirm, and exact SELL_FISH receipt (531.7735ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot) (532.2942ms)
+▶ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance
+  ✔ B01 Shop: distinguishes consumable bait stock from permanent gear, preserves BtnBuyOne/BtnBuyFive and free basic bait (1.4033ms)
+  ✔ B02 Gear & Region: uses live queryAdmission(), localized nameKey, and forbids rule bypasses (0.5288ms)
+  ✔ B03 Warehouse & Recovery: keeps UI-R03 rarity/grade distinct, manual-confirms batch common sell, and supports recovery (0.5869ms)
+  ✔ B04 Shell Clearance & Isolation: SubTabStrip sits strictly below TopUtilityCol and UI files stay clean of dev/hidden tokens (3.5115ms)
+✔ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance (7.3661ms)
+ℹ tests 19
+ℹ suites 4
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 884.8314

@@ -1,0 +1,40 @@
+{
+  "candidate": "9eded8c2c387cdd62ff7a6d2bee498bb1259ca28",
+  "markers": [
+    "cc-test-shim",
+    "cc-test-loader",
+    "fe-ui-001-checkpoint-b-r1.test",
+    "createMockUiAssets",
+    "BR1-T08",
+    "FE-UI-001 Checkpoint B-R1 — Group 1"
+  ],
+  "targets": {
+    "web-mobile-fe003-dev": {
+      "artifactFiles": 143,
+      "packageDigest": "80b252ce715e6242482c5c7177ea1dd182db7a0b9a15c0506b7fa5347640a613",
+      "be009Fingerprint": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "stageFingerprint": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "stagedRuntimeFiles": 160,
+      "markerHits": [],
+      "result": "PASS"
+    },
+    "web-mobile": {
+      "artifactFiles": 143,
+      "packageDigest": "26e90308dba78cfecead9d24cf9fe366eaf18f5b3428d75be196d40874196876",
+      "be009Fingerprint": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "stageFingerprint": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "stagedRuntimeFiles": 160,
+      "markerHits": [],
+      "result": "PASS"
+    },
+    "wechatgame": {
+      "artifactFiles": 155,
+      "packageDigest": "9b15c20986018026ae59b126e30aaa66a9b55cd6c20a0988e44b64854f1b57df",
+      "be009Fingerprint": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "stageFingerprint": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+      "stagedRuntimeFiles": 160,
+      "markerHits": [],
+      "result": "PASS"
+    }
+  }
+}

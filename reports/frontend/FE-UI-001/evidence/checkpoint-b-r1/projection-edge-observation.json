@@ -1,0 +1,77 @@
+{
+  "scope": "One-off Node observation of the compiled helper with fake public ReadApi responses. No browser state or production assets altered.",
+  "observed": [
+    {
+      "name": "totalChangesAtSameRevision",
+      "requests": [
+        {
+          "owner": {
+            "kind": "WAREHOUSE"
+          },
+          "rarity": "COMMON",
+          "limit": 20,
+          "sort": "TIME_DESC"
+        },
+        {
+          "owner": {
+            "kind": "WAREHOUSE"
+          },
+          "rarity": "COMMON",
+          "limit": 20,
+          "sort": "TIME_DESC",
+          "cursor": "opaque-page-2"
+        }
+      ],
+      "final": {
+        "ok": false,
+        "reason": "INCONSISTENT_PAGE_TOTAL",
+        "staleRetries": 0
+      }
+    },
+    {
+      "name": "emptyOpaqueCursor",
+      "requests": [
+        {
+          "owner": {
+            "kind": "WAREHOUSE"
+          },
+          "rarity": "COMMON",
+          "limit": 20,
+          "sort": "TIME_DESC"
+        }
+      ],
+      "final": {
+        "ok": false,
+        "reason": "INVALID_CURSOR",
+        "staleRetries": 0
+      }
+    },
+    {
+      "name": "dataEndsBeforeReportedTotal",
+      "requests": [
+        {
+          "owner": {
+            "kind": "WAREHOUSE"
+          },
+          "rarity": "COMMON",
+          "limit": 20,
+          "sort": "TIME_DESC"
+        },
+        {
+          "owner": {
+            "kind": "WAREHOUSE"
+          },
+          "rarity": "COMMON",
+          "limit": 20,
+          "sort": "TIME_DESC",
+          "cursor": "opaque-page-2"
+        }
+      ],
+      "final": {
+        "ok": false,
+        "reason": "INCOMPLETE_PAGE_DATA",
+        "staleRetries": 0
+      }
+    }
+  ]
+}

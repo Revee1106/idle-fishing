@@ -1,0 +1,2160 @@
+{
+  "candidate": "9eded8c2c387cdd62ff7a6d2bee498bb1259ca28",
+  "mode": "320",
+  "start": "2026-12-13T11:13:53.437Z",
+  "runs": {
+    "shopGear": {
+      "buys": [
+        {
+          "input": {
+            "button": "BtnBuyOne",
+            "x": 173.17999999999998,
+            "y": 353.4146666666667
+          },
+          "before": {
+            "revision": "5",
+            "nextSeq": "1",
+            "route": "shop",
+            "phase": "IDLE",
+            "gold": "300",
+            "count": 0,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "0",
+            "tick": 5,
+            "cmd": null
+          },
+          "after": {
+            "revision": "8",
+            "nextSeq": "2",
+            "route": "shop",
+            "phase": "IDLE",
+            "gold": "290",
+            "count": 0,
+            "capacity": 8,
+            "stock": {
+              "bait.consumable": "1"
+            },
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "0",
+            "tick": 6,
+            "cmd": {
+              "type": "BUY",
+              "seq": "1",
+              "expectedRevision": "5",
+              "request": {
+                "type": "BUY",
+                "offerId": "offer.bait",
+                "quantity": "1"
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "-10",
+                "fishIds": [],
+                "objectIds": [
+                  "bait.consumable"
+                ],
+                "notices": [],
+                "revision": "7"
+              }
+            }
+          }
+        },
+        {
+          "input": {
+            "button": "BtnBuyFive",
+            "x": 266.3186666666667,
+            "y": 353.4146666666667
+          },
+          "before": {
+            "revision": "8",
+            "nextSeq": "2",
+            "route": "shop",
+            "phase": "IDLE",
+            "gold": "290",
+            "count": 0,
+            "capacity": 8,
+            "stock": {
+              "bait.consumable": "1"
+            },
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "0",
+            "tick": 6,
+            "cmd": {
+              "type": "BUY",
+              "seq": "1",
+              "expectedRevision": "5",
+              "request": {
+                "type": "BUY",
+                "offerId": "offer.bait",
+                "quantity": "1"
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "-10",
+                "fishIds": [],
+                "objectIds": [
+                  "bait.consumable"
+                ],
+                "notices": [],
+                "revision": "7"
+              }
+            }
+          },
+          "after": {
+            "revision": "11",
+            "nextSeq": "3",
+            "route": "shop",
+            "phase": "IDLE",
+            "gold": "240",
+            "count": 0,
+            "capacity": 8,
+            "stock": {
+              "bait.consumable": "6"
+            },
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "0",
+            "tick": 7,
+            "cmd": {
+              "type": "BUY",
+              "seq": "2",
+              "expectedRevision": "8",
+              "request": {
+                "type": "BUY",
+                "offerId": "offer.bait",
+                "quantity": "5"
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "-50",
+                "fishIds": [],
+                "objectIds": [
+                  "bait.consumable"
+                ],
+                "notices": [],
+                "revision": "10"
+              }
+            }
+          }
+        }
+      ],
+      "equip": {
+        "input": {
+          "button": "BtnApplySelection",
+          "x": 105.08333333333333,
+          "y": 405.69533333333334
+        },
+        "before": {
+          "revision": "14",
+          "nextSeq": "3",
+          "route": "gear",
+          "phase": "IDLE",
+          "gold": "240",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "6"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "0",
+          "tick": 10,
+          "cmd": {
+            "type": "BUY",
+            "seq": "2",
+            "expectedRevision": "8",
+            "request": {
+              "type": "BUY",
+              "offerId": "offer.bait",
+              "quantity": "5"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-50",
+              "fishIds": [],
+              "objectIds": [
+                "bait.consumable"
+              ],
+              "notices": [],
+              "revision": "10"
+            }
+          }
+        },
+        "after": {
+          "revision": "17",
+          "nextSeq": "4",
+          "route": "gear",
+          "phase": "IDLE",
+          "gold": "240",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "6"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.consumable"
+          },
+          "successes": "0",
+          "tick": 11,
+          "cmd": {
+            "type": "CHANGE_SELECTION",
+            "seq": "3",
+            "expectedRevision": "14",
+            "request": {
+              "type": "CHANGE_SELECTION",
+              "selection": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.consumable"
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "16"
+            }
+          }
+        }
+      },
+      "free": {
+        "input": {
+          "button": "BtnApplySelection",
+          "x": 105.08333333333333,
+          "y": 405.69533333333334
+        },
+        "before": {
+          "revision": "21",
+          "nextSeq": "4",
+          "route": "gear",
+          "phase": "IDLE",
+          "gold": "240",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "6"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.consumable"
+          },
+          "successes": "0",
+          "tick": 15,
+          "cmd": {
+            "type": "CHANGE_SELECTION",
+            "seq": "3",
+            "expectedRevision": "14",
+            "request": {
+              "type": "CHANGE_SELECTION",
+              "selection": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.consumable"
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "16"
+            }
+          }
+        },
+        "after": {
+          "revision": "26",
+          "nextSeq": "5",
+          "route": "gear",
+          "phase": "IDLE",
+          "gold": "240",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "6"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "0",
+          "tick": 18,
+          "cmd": {
+            "type": "CHANGE_SELECTION",
+            "seq": "4",
+            "expectedRevision": "23",
+            "request": {
+              "type": "CHANGE_SELECTION",
+              "selection": {
+                "regionId": "region.pond",
+                "positionId": "position.pond.shore",
+                "rodId": "rod.basic",
+                "lineId": "line.basic",
+                "baitId": "bait.free"
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "25"
+            }
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    "full": {
+      "after": {
+        "revision": "108",
+        "nextSeq": "6",
+        "route": "home",
+        "phase": "PAUSED",
+        "reason": "WAREHOUSE_FULL",
+        "gold": "340",
+        "count": 8,
+        "capacity": 8,
+        "stock": {
+          "bait.consumable": "11"
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "successes": "8",
+        "tick": 93,
+        "cmd": {
+          "type": "START_FISHING",
+          "seq": "5",
+          "expectedRevision": "27",
+          "request": {
+            "type": "START_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:attempt:1"
+            ],
+            "notices": [],
+            "revision": "29"
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    "batch": {
+      "initial": {
+        "warehouse": {
+          "revision": "117",
+          "total": 8,
+          "fish": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ],
+          "pages": [
+            {
+              "count": 8,
+              "first": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "last": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "rev": "117"
+            }
+          ],
+          "eligible": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ]
+        },
+        "common": {
+          "revision": "117",
+          "total": 8,
+          "fish": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ],
+          "pages": [
+            {
+              "count": 8,
+              "first": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "last": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "rev": "117"
+            }
+          ],
+          "eligible": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ]
+        },
+        "tank": {
+          "fish": []
+        },
+        "snapshot": {
+          "pageIndex": 1,
+          "pageTotal": 8,
+          "pageItemCount": 4,
+          "hasNextCursor": true,
+          "staleResetCount": 0,
+          "selectedFishId": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+          "batchSelectedCount": 0,
+          "batchSelectedIds": []
+        }
+      },
+      "before": {
+        "warehouse": {
+          "revision": "118",
+          "total": 8,
+          "fish": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ],
+          "pages": [
+            {
+              "count": 8,
+              "first": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "last": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "rev": "118"
+            }
+          ],
+          "eligible": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ]
+        },
+        "common": {
+          "revision": "118",
+          "total": 8,
+          "fish": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ],
+          "pages": [
+            {
+              "count": 8,
+              "first": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "last": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "rev": "118"
+            }
+          ],
+          "eligible": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ]
+        },
+        "tank": {
+          "fish": []
+        },
+        "snapshot": {
+          "pageIndex": 1,
+          "pageTotal": 8,
+          "pageItemCount": 4,
+          "hasNextCursor": true,
+          "staleResetCount": 0,
+          "selectedFishId": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+          "batchSelectedCount": 0,
+          "batchSelectedIds": []
+        }
+      },
+      "selectInput": {
+        "button": "BtnWhBatchSelectCommon",
+        "x": 84.65433333333334,
+        "y": 421.5113333333333
+      },
+      "selected": [
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+        "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1"
+      ],
+      "firstConfirmation": {
+        "visible": true,
+        "title": "批量出售普通鱼确认",
+        "body": "即将出售 8 条普通未锁定鱼获\n当前后端单鱼报价合计：205 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+        "hasCancel": true
+      },
+      "cancelled": {
+        "revision": "124",
+        "nextSeq": "6",
+        "route": "warehouse",
+        "phase": "PAUSED",
+        "reason": "WAREHOUSE_FULL",
+        "gold": "340",
+        "count": 8,
+        "capacity": 8,
+        "stock": {
+          "bait.consumable": "11"
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "successes": "8",
+        "tick": 109,
+        "cmd": {
+          "type": "START_FISHING",
+          "seq": "5",
+          "expectedRevision": "27",
+          "request": {
+            "type": "START_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:attempt:1"
+            ],
+            "notices": [],
+            "revision": "29"
+          }
+        }
+      },
+      "cancelProjection": {
+        "warehouse": {
+          "revision": "124",
+          "total": 8,
+          "fish": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ],
+          "pages": [
+            {
+              "count": 8,
+              "first": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "last": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "rev": "124"
+            }
+          ],
+          "eligible": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ]
+        },
+        "common": {
+          "revision": "124",
+          "total": 8,
+          "fish": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ],
+          "pages": [
+            {
+              "count": 8,
+              "first": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "last": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "rev": "124"
+            }
+          ],
+          "eligible": [
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "22",
+              "weightG": 86,
+              "grade": "NORMAL"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 57,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "40",
+              "weightG": 159,
+              "grade": "GIANT"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "13",
+              "weightG": 51,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "49",
+              "weightG": 196,
+              "grade": "RECORD"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "32",
+              "weightG": 126,
+              "grade": "LARGE"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "14",
+              "weightG": 54,
+              "grade": "TINY"
+            },
+            {
+              "id": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "owner": "WAREHOUSE",
+              "speciesId": "species.carp",
+              "colorId": "normal",
+              "manualLocked": false,
+              "protected": false,
+              "saleGold": "21",
+              "weightG": 83,
+              "grade": "NORMAL"
+            }
+          ]
+        },
+        "tank": {
+          "fish": []
+        },
+        "snapshot": {
+          "pageIndex": 1,
+          "pageTotal": 8,
+          "pageItemCount": 4,
+          "hasNextCursor": true,
+          "staleResetCount": 0,
+          "selectedFishId": "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+          "batchSelectedCount": 8,
+          "batchSelectedIds": [
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+            "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1"
+          ]
+        }
+      },
+      "secondConfirmation": {
+        "visible": true,
+        "title": "批量出售普通鱼确认",
+        "body": "即将出售 8 条普通未锁定鱼获\n当前后端单鱼报价合计：205 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+        "hasCancel": true
+      },
+      "trade": {
+        "input": {
+          "button": "BtnDialogConfirm",
+          "x": 219.74933333333337,
+          "y": 380.6533333333333
+        },
+        "before": {
+          "revision": "125",
+          "nextSeq": "6",
+          "route": "warehouse",
+          "phase": "PAUSED",
+          "reason": "WAREHOUSE_FULL",
+          "gold": "340",
+          "count": 8,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "11"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "8",
+          "tick": 110,
+          "cmd": {
+            "type": "START_FISHING",
+            "seq": "5",
+            "expectedRevision": "27",
+            "request": {
+              "type": "START_FISHING"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:attempt:1"
+              ],
+              "notices": [],
+              "revision": "29"
+            }
+          }
+        },
+        "after": {
+          "revision": "129",
+          "nextSeq": "7",
+          "route": "warehouse",
+          "phase": "PAUSED",
+          "reason": "WAREHOUSE_FULL",
+          "gold": "545",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "11"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "8",
+          "tick": 112,
+          "cmd": {
+            "type": "SELL_FISH",
+            "seq": "6",
+            "expectedRevision": "126",
+            "request": {
+              "type": "SELL_FISH",
+              "fishIds": [
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1"
+              ],
+              "confirmProtected": false
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "205",
+              "fishIds": [
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8"
+              ],
+              "objectIds": [],
+              "notices": [],
+              "revision": "128"
+            }
+          }
+        }
+      },
+      "after": {
+        "warehouse": {
+          "revision": "129",
+          "total": 0,
+          "fish": [],
+          "pages": [
+            {
+              "count": 0,
+              "first": null,
+              "last": null,
+              "rev": "129"
+            }
+          ],
+          "eligible": []
+        },
+        "common": {
+          "revision": "129",
+          "total": 0,
+          "fish": [],
+          "pages": [
+            {
+              "count": 0,
+              "first": null,
+              "last": null,
+              "rev": "129"
+            }
+          ],
+          "eligible": []
+        },
+        "tank": {
+          "fish": []
+        },
+        "snapshot": {
+          "pageIndex": 1,
+          "pageTotal": 0,
+          "pageItemCount": 0,
+          "hasNextCursor": false,
+          "staleResetCount": 0,
+          "selectedFishId": null,
+          "batchSelectedCount": 0,
+          "batchSelectedIds": []
+        }
+      },
+      "settled": {
+        "revision": "129",
+        "nextSeq": "7",
+        "route": "warehouse",
+        "phase": "PAUSED",
+        "reason": "WAREHOUSE_FULL",
+        "gold": "545",
+        "count": 0,
+        "capacity": 8,
+        "stock": {
+          "bait.consumable": "11"
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "successes": "8",
+        "tick": 112,
+        "cmd": {
+          "type": "SELL_FISH",
+          "seq": "6",
+          "expectedRevision": "126",
+          "request": {
+            "type": "SELL_FISH",
+            "fishIds": [
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1"
+            ],
+            "confirmProtected": false
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "205",
+            "fishIds": [
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8"
+            ],
+            "objectIds": [],
+            "notices": [],
+            "revision": "128"
+          }
+        }
+      },
+      "explicitExclusions": [],
+      "eligibleAfterTwentieth": [],
+      "result": "PASS"
+    },
+    "resume": {
+      "flow": {
+        "input": {
+          "button": "BtnWhResumeFishing",
+          "x": 259.2893333333334,
+          "y": 165.38
+        },
+        "before": {
+          "revision": "129",
+          "nextSeq": "7",
+          "route": "warehouse",
+          "phase": "PAUSED",
+          "reason": "WAREHOUSE_FULL",
+          "gold": "545",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "11"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "8",
+          "tick": 112,
+          "cmd": {
+            "type": "SELL_FISH",
+            "seq": "6",
+            "expectedRevision": "126",
+            "request": {
+              "type": "SELL_FISH",
+              "fishIds": [
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1"
+              ],
+              "confirmProtected": false
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "205",
+              "fishIds": [
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:1",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:2",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:3",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:4",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:5",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:6",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:7",
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:fish:8"
+              ],
+              "objectIds": [],
+              "notices": [],
+              "revision": "128"
+            }
+          }
+        },
+        "after": {
+          "revision": "132",
+          "nextSeq": "8",
+          "route": "home",
+          "phase": "CASTING",
+          "gold": "545",
+          "count": 0,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "11"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "8",
+          "tick": 113,
+          "cmd": {
+            "type": "RESUME_FISHING",
+            "seq": "7",
+            "expectedRevision": "129",
+            "request": {
+              "type": "RESUME_FISHING"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [
+                "b0d3daea-c148-4f6e-ac14-4ded3347b291:attempt:9"
+              ],
+              "notices": [],
+              "revision": "131"
+            }
+          }
+        }
+      },
+      "after": {
+        "revision": "141",
+        "nextSeq": "8",
+        "route": "home",
+        "phase": "CASTING",
+        "gold": "545",
+        "count": 1,
+        "capacity": 8,
+        "stock": {
+          "bait.consumable": "11"
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "successes": "9",
+        "tick": 122,
+        "cmd": {
+          "type": "RESUME_FISHING",
+          "seq": "7",
+          "expectedRevision": "129",
+          "request": {
+            "type": "RESUME_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "b0d3daea-c148-4f6e-ac14-4ded3347b291:attempt:9"
+            ],
+            "notices": [],
+            "revision": "131"
+          }
+        }
+      },
+      "result": "PASS"
+    }
+  },
+  "captures": {
+    "home": {
+      "file": "home-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "b4dc953c12d2a461ad165dca8865b844ee5f353f4f8e15cb2e083bf9983fa632"
+    },
+    "shop": {
+      "file": "shop-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "129dd6e99f63466111ddb9b1dd03277fa586d59957f8ea03c43d8155bff29456"
+    },
+    "gear": {
+      "file": "gear-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "4b967f57180a5d57b3b64877a75fdf0d4b81afdff8d42691e945fcce29939926"
+    },
+    "home-full": {
+      "file": "home-full-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "e43236e23ff328fe566706179c7d792487fdcee0c55288efbf0619e5d81b3948"
+    },
+    "batch-selected": {
+      "file": "batch-selected-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "9ab647412938f41a96ed62399975daaddc0d4a64f2afccb0c5bea8b5b073b526"
+    },
+    "batch-confirm": {
+      "file": "batch-confirm-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "18adac2e84d001bb2a6d05ba84bc277a30e57591fb8a6c8b5fe42a595c3b1ba7"
+    },
+    "batch-sold": {
+      "file": "batch-sold-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "dc85131cda1621ae198683a381c017ee67b024afa82eb9a1774ed059a7045613"
+    },
+    "after-resume": {
+      "file": "after-resume-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "c0b202b803238709fd3659745d29c35020f02e798f14c82826e43625512f18ed"
+    }
+  },
+  "issues": [],
+  "bundleDigestSha256": "80b252ce715e6242482c5c7177ea1dd182db7a0b9a15c0506b7fa5347640a613",
+  "url": "http://127.0.0.1:11746/",
+  "chrome": "Chrome/158.0.8127.108",
+  "engine": {
+    "engine": "BE-009",
+    "init": true,
+    "locks": true,
+    "databases": [
+      {
+        "name": "idle_fishing_fe003_dev_v1",
+        "version": 1
+      }
+    ]
+  },
+  "publicProjectionProbe": {
+    "warehouse": {
+      "revision": "1",
+      "total": 0,
+      "fish": [],
+      "pages": [
+        {
+          "count": 0,
+          "first": null,
+          "last": null,
+          "rev": "1"
+        }
+      ],
+      "eligible": []
+    },
+    "common": {
+      "revision": "1",
+      "total": 0,
+      "fish": [],
+      "pages": [
+        {
+          "count": 0,
+          "first": null,
+          "last": null,
+          "rev": "1"
+        }
+      ],
+      "eligible": []
+    },
+    "tank": {
+      "fish": []
+    },
+    "snapshot": {
+      "pageIndex": 1,
+      "pageTotal": 0,
+      "pageItemCount": 0,
+      "hasNextCursor": false,
+      "staleResetCount": 0,
+      "selectedFishId": null,
+      "batchSelectedCount": 0,
+      "batchSelectedIds": []
+    }
+  },
+  "runtimeErrors": [],
+  "httpFailures": [
+    {
+      "path": "favicon.ico",
+      "status": 404
+    }
+  ],
+  "end": "2026-12-13T11:14:35.781Z"
+}

@@ -1,0 +1,622 @@
+{
+  "mode": "pending-recheck",
+  "candidate": "9eded8c2c387cdd62ff7a6d2bee498bb1259ca28",
+  "start": "2026-12-13T11:13:53.600Z",
+  "trials": {
+    "430x900": {
+      "url": "http://127.0.0.1:11795/",
+      "policy": {
+        "before": {
+          "revision": "3",
+          "nextSeq": "1",
+          "gold": "300",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {},
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 0
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "phase": "IDLE",
+          "reason": null,
+          "successes": "0",
+          "tick": 3,
+          "cmd": null
+        },
+        "pressed": {
+          "button": "BtnPolSubmit",
+          "x": 215,
+          "y": 550.5124999999999
+        },
+        "after": {
+          "revision": "6",
+          "nextSeq": "2",
+          "gold": "300",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {},
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 0
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "phase": "IDLE",
+          "reason": null,
+          "successes": "0",
+          "tick": 4,
+          "cmd": {
+            "type": "SET_POLICIES",
+            "seq": "1",
+            "expectedRevision": "4",
+            "request": {
+              "type": "SET_POLICIES",
+              "policies": {
+                "retain": [
+                  {
+                    "id": "rule.retain.newRecord",
+                    "enabled": true,
+                    "predicate": {
+                      "type": "NEW_RECORD"
+                    }
+                  }
+                ],
+                "sell": [],
+                "overflow": "SELL_NEW",
+                "replenish": {
+                  "enabled": false,
+                  "batch": 1,
+                  "reserveGold": "0",
+                  "onInsufficient": "STOP"
+                }
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "6"
+            }
+          }
+        }
+      },
+      "paused": {
+        "revision": "161",
+        "nextSeq": "3",
+        "gold": "582",
+        "inventory": {
+          "rods": [
+            "rod.basic"
+          ],
+          "lines": [
+            "line.basic"
+          ],
+          "reusableBaits": [],
+          "baitStock": {
+            "bait.consumable": "5"
+          },
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8,
+          "count": 8,
+          "pending": {
+            "id": "instance-1",
+            "speciesId": "species.carp",
+            "nameKey": "name.species.carp",
+            "weightG": 55,
+            "grade": "TINY",
+            "colorId": "gold",
+            "catchAt": 1797160483574,
+            "owner": {
+              "kind": "PENDING"
+            },
+            "manualLocked": false,
+            "protected": true,
+            "saleGold": "41"
+          }
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "phase": "PAUSED",
+        "reason": "PENDING_FISH",
+        "successes": "16",
+        "tick": 150,
+        "cmd": {
+          "type": "START_FISHING",
+          "seq": "2",
+          "expectedRevision": "7",
+          "request": {
+            "type": "START_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "instance-2:attempt:1"
+            ],
+            "notices": [],
+            "revision": "9"
+          }
+        }
+      },
+      "initialPending": "instance-1",
+      "home": {
+        "file": "home-pending-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "6e0a829b7fc1458e8118618920cdc7aa4c0e3435c765ad16be61c49d302c6b6d"
+      },
+      "warehouse": {
+        "file": "warehouse-pending-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "7c8b751997309432321a487b0ebb54ae65c475a368a04172713ae8daac558fd6"
+      },
+      "makeSpace": {
+        "before": {
+          "revision": "166",
+          "nextSeq": "3",
+          "gold": "582",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8,
+            "pending": {
+              "id": "instance-1",
+              "speciesId": "species.carp",
+              "nameKey": "name.species.carp",
+              "weightG": 55,
+              "grade": "TINY",
+              "colorId": "gold",
+              "catchAt": 1797160483574,
+              "owner": {
+                "kind": "PENDING"
+              },
+              "manualLocked": false,
+              "protected": true,
+              "saleGold": "41"
+            }
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "phase": "PAUSED",
+          "reason": "PENDING_FISH",
+          "successes": "16",
+          "tick": 155,
+          "cmd": {
+            "type": "START_FISHING",
+            "seq": "2",
+            "expectedRevision": "7",
+            "request": {
+              "type": "START_FISHING"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [
+                "instance-2:attempt:1"
+              ],
+              "notices": [],
+              "revision": "9"
+            }
+          }
+        },
+        "pressed": {
+          "button": "BtnDialogConfirm",
+          "x": 295.41,
+          "y": 580.075
+        },
+        "after": {
+          "revision": "169",
+          "nextSeq": "4",
+          "gold": "623",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 6,
+            "pending": {
+              "id": "instance-1",
+              "speciesId": "species.carp",
+              "nameKey": "name.species.carp",
+              "weightG": 55,
+              "grade": "TINY",
+              "colorId": "gold",
+              "catchAt": 1797160483574,
+              "owner": {
+                "kind": "PENDING"
+              },
+              "manualLocked": false,
+              "protected": true,
+              "saleGold": "41"
+            }
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "phase": "PAUSED",
+          "reason": "PENDING_FISH",
+          "successes": "16",
+          "tick": 156,
+          "cmd": {
+            "type": "SELL_FISH",
+            "seq": "3",
+            "expectedRevision": "166",
+            "request": {
+              "type": "SELL_FISH",
+              "fishIds": [
+                "instance-3",
+                "instance-4"
+              ],
+              "confirmProtected": false
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "41",
+              "fishIds": [
+                "instance-4",
+                "instance-3"
+              ],
+              "objectIds": [],
+              "notices": [],
+              "revision": "168"
+            }
+          }
+        }
+      },
+      "moved": {
+        "before": {
+          "revision": "169",
+          "nextSeq": "4",
+          "gold": "623",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 6,
+            "pending": {
+              "id": "instance-1",
+              "speciesId": "species.carp",
+              "nameKey": "name.species.carp",
+              "weightG": 55,
+              "grade": "TINY",
+              "colorId": "gold",
+              "catchAt": 1797160483574,
+              "owner": {
+                "kind": "PENDING"
+              },
+              "manualLocked": false,
+              "protected": true,
+              "saleGold": "41"
+            }
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "phase": "PAUSED",
+          "reason": "PENDING_FISH",
+          "successes": "16",
+          "tick": 156,
+          "cmd": {
+            "type": "SELL_FISH",
+            "seq": "3",
+            "expectedRevision": "166",
+            "request": {
+              "type": "SELL_FISH",
+              "fishIds": [
+                "instance-3",
+                "instance-4"
+              ],
+              "confirmProtected": false
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "41",
+              "fishIds": [
+                "instance-4",
+                "instance-3"
+              ],
+              "objectIds": [],
+              "notices": [],
+              "revision": "168"
+            }
+          }
+        },
+        "pressed": {
+          "button": "BtnPendingToWh",
+          "x": 79.60374999999999,
+          "y": 290.36249999999995
+        },
+        "after": {
+          "revision": "172",
+          "nextSeq": "5",
+          "gold": "623",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 7
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "phase": "PAUSED",
+          "reason": "PENDING_FISH",
+          "successes": "16",
+          "tick": 157,
+          "cmd": {
+            "type": "MOVE_FISH",
+            "seq": "4",
+            "expectedRevision": "169",
+            "request": {
+              "type": "MOVE_FISH",
+              "fishId": "instance-1",
+              "destination": {
+                "kind": "WAREHOUSE"
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [
+                "instance-1"
+              ],
+              "objectIds": [],
+              "notices": [],
+              "revision": "171"
+            }
+          }
+        }
+      },
+      "resume": {
+        "revision": "175",
+        "nextSeq": "6",
+        "gold": "623",
+        "inventory": {
+          "rods": [
+            "rod.basic"
+          ],
+          "lines": [
+            "line.basic"
+          ],
+          "reusableBaits": [],
+          "baitStock": {
+            "bait.consumable": "5"
+          },
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8,
+          "count": 7
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "phase": "PREPARING",
+        "reason": null,
+        "successes": "16",
+        "tick": 158,
+        "cmd": {
+          "type": "RESUME_FISHING",
+          "seq": "5",
+          "expectedRevision": "173",
+          "request": {
+            "type": "RESUME_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [],
+            "notices": [],
+            "revision": "175"
+          }
+        }
+      },
+      "afterCatch": {
+        "revision": "185",
+        "nextSeq": "6",
+        "gold": "623",
+        "inventory": {
+          "rods": [
+            "rod.basic"
+          ],
+          "lines": [
+            "line.basic"
+          ],
+          "reusableBaits": [],
+          "baitStock": {
+            "bait.consumable": "5"
+          },
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8,
+          "count": 8
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "phase": "CASTING",
+        "reason": null,
+        "successes": "17",
+        "tick": 168,
+        "cmd": {
+          "type": "RESUME_FISHING",
+          "seq": "5",
+          "expectedRevision": "173",
+          "request": {
+            "type": "RESUME_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [],
+            "notices": [],
+            "revision": "175"
+          }
+        }
+      },
+      "manualRestart": {
+        "revision": "201",
+        "nextSeq": "8",
+        "gold": "703",
+        "inventory": {
+          "rods": [
+            "rod.basic"
+          ],
+          "lines": [
+            "line.basic"
+          ],
+          "reusableBaits": [],
+          "baitStock": {
+            "bait.consumable": "5"
+          },
+          "warehouseTierId": "warehouse.0",
+          "capacity": 8,
+          "count": 8
+        },
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "phase": "PREPARING",
+        "reason": null,
+        "successes": "18",
+        "tick": 179,
+        "cmd": {
+          "type": "START_FISHING",
+          "seq": "7",
+          "expectedRevision": "189",
+          "request": {
+            "type": "START_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "instance-2:attempt:19"
+            ],
+            "notices": [],
+            "revision": "191"
+          }
+        }
+      },
+      "restartScreenshot": {
+        "file": "home-manual-restart-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "409b543de67f0f05be7ef95377efd68548a5a69d1de5de149f92a0d92d33b5ea"
+      },
+      "result": "PASS"
+    }
+  },
+  "issues": [],
+  "bundleSha256": "80b252ce715e6242482c5c7177ea1dd182db7a0b9a15c0506b7fa5347640a613",
+  "runtimeErrors": [],
+  "end": "2026-12-13T11:14:51.596Z"
+}

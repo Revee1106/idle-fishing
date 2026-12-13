@@ -1,0 +1,47 @@
+{
+  "base": "d9c5fb6c9d5673c6fe0f59827fcae9af616ae7c2",
+  "auth": "9e8e5f2faaa2350f93479b630c15c060eb1a0491",
+  "old": "673f85efcd299761f878b1b03889771af51c9d2d",
+  "b": "39e3219a7b188890a1d4965131ef8475d553675c",
+  "main": "cffdf148d2693914326aba8696452d2f55058572",
+  "be": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+  "paths": [
+    "apps/game-client/assets/scripts/ui/panels/WarehouseBatchSellHelper.ts",
+    "apps/game-client/assets/scripts/ui/panels/WarehouseBatchSellHelper.ts.meta",
+    "apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts",
+    "reports/frontend/FE-UI-001/CHECKPOINT_B_R1_REPORT.md",
+    "tests/frontend/fe-ui-001/cc-test-loader.mjs",
+    "tests/frontend/fe-ui-001/cc-test-shim.d.ts",
+    "tests/frontend/fe-ui-001/cc-test-shim.mjs",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b-r1.test.ts",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs",
+    "tests/frontend/fe-ui-001/tsconfig.json"
+  ],
+  "blobs": {
+    "apps/game-client/assets/scripts/ui/panels/WarehouseBatchSellHelper.ts": "3a1ee1e576803fc3a0c7e0069752c26bf7d5771a",
+    "apps/game-client/assets/scripts/ui/panels/WarehouseBatchSellHelper.ts.meta": "7360a1c13cc552e83cc243ec8faabf4e0f380944",
+    "apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts": "a1641cb5db55a9a596902d1b9e8c78ff4a4a0de8",
+    "reports/frontend/FE-UI-001/CHECKPOINT_B_R1_REPORT.md": "3be85330cede3c7316db61fc619cdeb0196226f5",
+    "tests/frontend/fe-ui-001/cc-test-loader.mjs": "219c58e6eb5ed7d5ae1c8bdcca73c516e54bb80c",
+    "tests/frontend/fe-ui-001/cc-test-shim.d.ts": "cebcf2c109dcb081f13ad7367ee7196141da346b",
+    "tests/frontend/fe-ui-001/cc-test-shim.mjs": "dac027496d9e197a05e44c626c336a99f9147c2b",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b-r1.test.ts": "1b92ea902b224cdbb6ac43bd9d9f7e673220cbf8",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs": "d2468fd97ca46f12253b0fade2266bd11d6e65b9",
+    "tests/frontend/fe-ui-001/tsconfig.json": "392e40a0651af154af46357e1fd23d068c7dc268"
+  },
+  "originalHashes": {
+    "red-run.log": "bfaa9d6874e6b6d3da31b9cb07f51809d3885d0f1c6a94e8cd9291ac6f4d8469",
+    "green-run.log": "4c0242a5b3e122ae7026b0af85b12f8c84edc93797406a905906af95a4678e25",
+    "regressions.log": "0385196e61ef6b2ee3f6cf0be5f09c426056df204d01bd5d7a8424e90ce3b4b3",
+    "local-build-summary.json": "ac965eac2f4e0212ab6cf6614afc0d3abeb6c6c1036d92d20fba7decf3e2f6ef",
+    "isolation-audit.json": "bf7ebbeb5c3060da2def314f1a63acc1825fe93a06f2aee8a9c314472eed75bb",
+    "wechat-audit.json": "4e117397c1bada7a55ebbe24465a3cd6e9232ffc25fb0b2f211e816cde8e4208"
+  },
+  "oldTestBlobs": {
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-a.test.ts": "50c2f82c52d11df1ad5c03da6beae5b76679d500",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b.test.ts": "4b02aefa355c9fbd755846dc6bbbac219605cdda"
+  },
+  "uuid": "cca112e9-721e-4e2e-8a1b-8eeadbd15b3e",
+  "metaCount": 125,
+  "materials": 111
+}

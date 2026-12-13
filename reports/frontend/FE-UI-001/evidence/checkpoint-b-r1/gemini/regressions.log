@@ -1,0 +1,262 @@
+=== RUN tests/frontend/fe-000/run-node-tests.mjs ===
+✔ [NODE/T02/T03] Shared @idle-fishing/game-core golden PRNG, BigInt & BE-000 epoch.be000 hashes (86.0584ms)
+✔ [MOCK-WX/T04] WeChatFilePort CRUD, ENOENT->null, IO/quota errors, path guard & 3-slot save (26.1651ms)
+✔ [NODE-MEMORY/T04/T05/T07] MemoryFilePort 3-slot rotation, fault injection & v1->v2 migration (2.2801ms)
+✔ [MOCK-WX/I01/I05/T08] Local unsubscribe keeps siblings alive; suites dispose wx hooks on normal & fault exits (8.9698ms)
+✔ [MOCK-DOM/I05/T08] Suites dispose DOM visibilitychange listeners on normal & post-subscribe fault exits (8.3629ms)
+✔ [NODE/I03/T08] Unsupported monotonic source freezes +48h jump; rollback/recovery & deadline clamp (0.2806ms)
+✔ [MOCK-WX/I04/T09] Ad SDK single-instance guard, load/show reject cleanup, duplicate callback & 5-case stub (1.0103ms)
+✔ [NODE/COMPAT-SAVE] 5bcc9ac save protocol: UNCERTAIN, unknown slot, post-write unreadable, conflict, mixed epoch, UNSUPPORTED & lock mismatch (19.5665ms)
+✔ [NODE/COMPAT-OFFLINE-MIGRATION] 5bcc9ac offline checkpoints, overflow/allowance guards & in-progress FIGHTING/PREPARING migration (3.112ms)
+✔ [NODE/COMPAT-LEGACY-358B111] Real pre-R1 (358b111) v2 Spike saves load & advance cleanly on 5bcc9ac (21.3117ms)
+✔ [NODE/P1-01/COMPAT-SAVE-BOOT-UNAVAILABLE] Storage probe failure returns STORAGE_UNAVAILABLE (never EMPTY or false COMMITTED) and recovers original save (2.3458ms)
+✔ [NODE/P2-04/COMPAT-SAVE-CONCURRENT-COMMIT] SingleWriterSaveCoordinator prevents double COMMITTED across same & shared-namespace callers (32.3447ms)
+✔ [NODE/P1-03/COMPAT-RUNNER-ZERO-AND-SKIP-GUARD] Supervised Node 24 runner accurately counts nested leaves and blocks early exit / unsafe out-dir (45328.5959ms)
+✔ [NODE/P1-01/TEST-01-A-B-C-D-E] Runtime storage freeze/recovery & WeChat missing-FS fail-closed (N1+N2) (5.9471ms)
+✔ [NODE/P2-05/COMPAT-SAFE-PATH-GUARD] Output dir deletion guard enforces exact allowlist and blocks traversal, roots, UNC & Windows junctions (22.7258ms)
+✔ [NODE/P1-01/A02-UNCERTAIN-CROSS-COORDINATOR-FREEZE] UNCERTAIN freezes the entire shared namespace across ALL coordinator instances until explicit verified loadSafe() (4.2091ms)
+✔ [NODE/P1-02/A03-PARTIAL-IO-NO-PREMATURE-UNFREEZE] Partial slot IO unavailability stays frozen and distinguishes missing vs corrupt vs IO error (5.9353ms)
+✔ [NODE/A05/CROSS-TAB-LOCK-VS-TASK-ERROR-CLASSIFICATION] Task exception inside Web Lock is not misclassified as CROSS_TAB_LOCK_REJECTED (1.6394ms)
+✔ [NODE/REWORK-04/A02-SHARED-TX-MARKER-PROTOCOL] Persistent tx marker enforces write-ahead gate, fault isolation, crash/reload survival, recovery & domain isolation (5.7935ms)
+✔ [NODE/REWORK-04/P2-IDB-UNAVAILABLE-AND-LEGACY-LOCALSTORAGE] Missing IndexedDB fails closed, never misclassifies browser as Node, and preserves/reports legacy localStorage saves (0.5514ms)
+✔ [NODE/REWORK-05/REV4-01-RECOVERY-SAFETY-MATRIX] Prior-valid EMPTY, partial-IO FROZEN EMPTY, unknown EMPTY, initial-create EMPTY & revision regression (3.0084ms)
+✔ [NODE/REWORK-05/REV4-03-CONTROLLED-CORRUPT-MARKER-RECOVERY] Distinguishes IO vs corrupt vs valid marker and enforces controlled re-verified recovery (5.0463ms)
+✔ [MOCK-WX/REV4-08/1-MARKER-ROUNDTRIP-AND-TRUNCATION] WeChat tx marker roundtrip, list filter & truncated write detection (1.6011ms)
+✔ [MOCK-WX/REV4-08/2-MARKER-WRITE-FAIL] WeChat marker write failure -> STORAGE_UNAVAILABLE, zero slot writes, recovers rev 1 (2.0633ms)
+✔ [MOCK-WX/REV4-08/3-MARKER-READ-FAIL] WeChat marker read failure -> TX_STATE_UNREADABLE, zero slot writes (0.8479ms)
+✔ [MOCK-WX/REV4-08/4-MARKER-CORRUPT-CONTROLLED-RECOVERY] WeChat truncated marker -> TX_STATE_CORRUPT -> controlled recovery preserves slots (1.2845ms)
+✔ [MOCK-WX/REV4-08/5-MARKER-CLEAR-FAIL] WeChat committed-but-unlink-failed -> UNCERTAIN, marker retained, recovers rev 2 (2.1271ms)
+✔ [MOCK-WX/REV4-08/6-PREWRITE-VS-QUOTA-RECOVERY] WeChat deterministic PRE_WRITE_ERROR vs conservative QUOTA freeze + explicit recovery (5.3165ms)
+✔ [MOCK-WX/REV4-08/7-CROSS-COORDINATOR-AND-EMPTY-GUARD] WeChat cross-coordinator UNCERTAIN freeze, lost-slots EMPTY guard & stale CONFLICT (4.2578ms)
+✔ [NODE/REWORK-06/R5-01-CONFIRMED-REVISION-MONOTONIC-GUARD] Confirmed revision floor never regresses across partial IO, slot loss, new coordinator, history-write failure, or corrupt metadata (7.781ms)
+✔ [NODE/REWORK-06/R5-02-WRITE-CAPABILITY-CHECKPOINT-RECOVERY] Persistent slot write failure keeps frozen until real write capability recovers via zero-gain checkpoint commit (7.0405ms)
+✔ [NODE/REWORK-06/R5-03-RECOVERY-OWNER-CANCELLATION] Queued STANDARD & CONFIRM_CORRUPT_MARKER cancel with zero disk mutation when owner destroyed before mutation (1.5683ms)
+✔ [MOCK-WX/REWORK-06/R5-01-02-03-WECHAT-INVARIANTS] WeChat FilePort enforces monotonic history, truncated history detection, write-verified recovery & owner cancel (2.6605ms)
+✔ [NODE/REWORK-07/R5-02-EMPTY-CAPACITY-COUNTEREXAMPLE] Astra 2304/2552 constant-quota initial-create stays frozen until actual initial state persists cleanly (5.4791ms)
+✔ [NODE/REWORK-07/R5-03-PRE-PROBE-CANCELLATION-BOUNDARY] Pre-probe cancellation executes 0 probe writes, post-start probe records mutation truthfully, and probe failure cleans up (1.3804ms)
+✔ [NODE/REWORK-08/R5-02-CROSS-REFRESH-INITIAL-STATE-UNAVAILABLE] Lost pending initial state across reload/new coordinator stays frozen (INITIAL_COMMIT_STATE_UNAVAILABLE) without substituting default state (3.6019ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45687.2983
+
+[FE-000 Test Summary] total=36 pass=36 fail=0 skip=0 todo=0 containerFail=0 procErr=0
+=== EXIT tests/frontend/fe-000/run-node-tests.mjs : 0 ===
+=== RUN tests/frontend/fe-001/run-fe001-tests.mjs ===
+▶ FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea
+  ✔ FE001-NAV-01: register, navigate, back, replace, idempotent re-entry, paired cleanups & destroy (2.8182ms)
+  ✔ FE001-VP-01: narrow portrait, notched mobile portrait, and landscape safe-area layouts stay reachable (0.6068ms)
+✔ FE-001 Work Package A — Shell Navigation & Responsive Viewport/SafeArea (4.8141ms)
+▶ FE-001 Contract Hygiene & Production vs Mock Isolation
+  ✔ FE001-CONTRACT-01: FE-001 scripts consume @idle-fishing/contracts strictly via import type with zero mock leaks in production entry (2.1375ms)
+  ✔ FE001-ISOLATION-01: production entry stays PRODUCTION_UNBOUND without silent mock fallback (1.1138ms)
+✔ FE-001 Contract Hygiene & Production vs Mock Isolation (3.464ms)
+▶ FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20)
+  ✔ CMD-T20: blocks business commands before initial save confirmation, then dispatches with seq & expectedRevision (2.7886ms)
+  ✔ FE001-CMD-FEEDBACK-01: handles CommandReply baitOverflow, BUSY, STALE_REVISION refresh, and SAVE_UNCERTAIN without optimistic assets (1.2483ms)
+✔ FE-001 Pre-Initial-Commit Gate & Formal Command Receipts (CMD-T20) (4.2721ms)
+▶ FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04)
+  ✔ APP-T01: refreshes runState & persistence when business revision stays strictly unchanged (never forged) (0.7226ms)
+  ✔ APP-T02: delivers online BAIT_REWARD_OVERFLOW only after commit succeeds; UI consumption never re-grants rewards (0.806ms)
+  ✔ APP-T03: projects OfflineReport.acc.baitOverflow summary without double-counting across checkpoint recovery refreshes (0.5497ms)
+  ✔ APP-T04: enforces idempotent unsubscribe, listener exception isolation, destroy cleanup & late async callback protection (0.5321ms)
+✔ FE-001 ApplicationUpdate Notifications & Offline Overflow (APP-T01..T04) (2.8716ms)
+▶ FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14)
+  ✔ SAVE-T13: preview -> bound ControlledCorruptMarkerRecoveryConfirmation -> RECOVERED_VALID; token replay rejected (0.7383ms)
+  ✔ SAVE-T14: concurrent state drift returns CONCURRENT_RECOVERY_STATE_CHANGED, refreshes preview & refuses old confirmation (0.5222ms)
+✔ FE-001 Controlled Corrupt-Marker Recovery Confirmation (SAVE-T13, SAVE-T14) (1.3764ms)
+▶ FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15)
+  ✔ CMD-T22: initialize() on DELETED stays DELETED; startNewGame() creates one new epoch and enters RUNNING (1.254ms)
+  ✔ CMD-T23: concurrent duplicate startNewGame and calling startNewGame after RUNNING never create multiple epochs (0.7105ms)
+  ✔ CMD-T24: forbids startNewGame from bypassing FROZEN, revision regression, INITIAL_COMMIT_STATE_UNAVAILABLE, or INITIALIZING (0.6712ms)
+  ✔ SAVE-T15: startNewGame interrupted mid-creation transitions to FROZEN and refuses creating a third epoch (0.61ms)
+✔ FE-001 Explicit startNewGame Gate & Recovery Boundaries (CMD-T22..T24, SAVE-T15) (3.6568ms)
+▶ FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13)
+  ✔ R1-01 & Exception Safety: single in-flight command serialization, sync throw & async rejection release locks for retry (1.9771ms)
+  ✔ R1-03: late successful CommandReply preserves fresher ReadApi revision AND legal new-epoch reset to revision 0 works (0.4138ms)
+  ✔ R1-08 & R1-05: retryable startNewGame failure restores canStartNewGame=true; standard recovery gated to non-TX_STATE_CORRUPT freeze (0.3336ms)
+  ✔ R1-02 & R1-13: incompatible freeze reason & stale confirmation blocked locally; activeReconfirmationPrompt clears on recovery/DELETED (0.4116ms)
+  ✔ R1-06: platform hide/show forwarding reaches ApplicationApi and stops cleanly after destroy (0.3397ms)
+  ✔ R1-12: ShellRouter mount context stays permanently disposed after returning to same pageId (0.2183ms)
+  ✔ R1-10: computeCanvasSafeTransform places root strictly inside asymmetric narrow & landscape safe rectangles (0.3073ms)
+✔ FE-001-REWORK-01 Targeted Defect Regression Suite (R1-01..R1-13) (4.2711ms)
+▶ FE-001-REWORK-02 Targeted Invariants & Boundary Regression Suite (R2-01..R2-04)
+  ✔ R2-01 / X01: sync subscriber re-entry on command success & failure preserves new operation owner lock (1.0411ms)
+  ✔ R2-01 Adjacent: sync throw, async rejection, init/recovery/newGame sync re-entry & destroy safety (1.0209ms)
+  ✔ R2-01 Adjacent: initialize promise ownership & subscriber sync retry after init failure (0.347ms)
+  ✔ R2-03 / X02: recoverStandard re-reads live persistence and blocks TX_STATE_CORRUPT, READY, DELETED without sending (0.468ms)
+  ✔ R2-04 / X04 & C1-C3: live ReadApi is sole recovery target authority across drift, non-drift, READY, DELETED & generation change (0.6505ms)
+✔ FE-001-REWORK-02 Targeted Invariants & Boundary Regression Suite (R2-01..R2-04) (3.7145ms)
+▶ FE-001-REWORK-03 Unified Operation Lifecycle Regression Suite (R3-01..R3-03)
+  ✔ R3-01 / Z01, Z02, Z07, Z08: post-publish live re-verification cancels stale intents across all 4 entries and preserves valid single calls (1.5048ms)
+  ✔ R3-02 / Z03 & Z09: single transient ReadApi throw recovers projection immediately while preserving real receipt (0.5086ms)
+  ✔ R3-02 Persistent ReadApi Fault: releases lock, fails write gates closed, preserves real receipt, and recovers once reads heal (0.2855ms)
+  ✔ R3-03 / Z06 & C02: synchronous reentrant initialize shares pending result across success, failure, throw, and destroy (0.5006ms)
+✔ FE-001-REWORK-03 Unified Operation Lifecycle Regression Suite (R3-01..R3-03) (2.9648ms)
+ℹ tests 32
+ℹ suites 9
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.274
+=== EXIT tests/frontend/fe-001/run-fe001-tests.mjs : 0 ===
+=== RUN tests/frontend/fe-002/run-fe002-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene
+  ✔ A01: Formal production modules have ZERO imports from testing/ or dev fixtures (9.6197ms)
+  ✔ A02: Formal build configs point strictly to MainGame.scene (S0 Boot.scene and Fe002Dev.scene excluded) (11.5658ms)
+  ✔ A03: assembleProductionApplication stays PRODUCTION_UNBOUND when formal content or real persistence is missing (1.4867ms)
+  ✔ A04: createProductionAppShell(null) preserves FE-001 unbound fail-closed semantics (0.2468ms)
+✔ FE-002 Category A — Production vs Dev Isolation & Static Dependency Hygiene (24.2144ms)
+▶ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker
+  ✔ A05: Every ErrorCode and SaveFailure maps to non-empty user-readable Chinese copy (0.4055ms)
+  ✔ A06: ShellRouter navigates across all FE-002 panels without losing mount lifecycle safety (0.4276ms)
+  ✔ A07: GameForegroundTicker ticks ONLY when foreground + RUNNING + READY and stops on HIDE/destroy (2.5821ms)
+✔ FE-002 Category A — Error Mapping, Navigation & Foreground Ticker (3.6828ms)
+▶ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification
+  ✔ B01: Real engine assembly, shared initialize, idempotent repeat initialize, and destroy late-update guard (51.9784ms)
+  ✔ B02: Complete real fishing loop (START -> tick progression -> real settlement -> STOP -> PAUSED/RESUME) (35.4355ms)
+  ✔ B03: Illegal gear/position/region switch rejected without auto-substitution; legal unlock & region switch succeeds (26.5909ms)
+  ✔ B04: Real attribute ALLOCATE & RESET (FREE & GOLD), and ad reset blocked without AdCoordinator (32.2138ms)
+  ✔ B05: Shop BUY success & failures (ALREADY_OWNED, INSUFFICIENT_GOLD, STOCK_LIMIT) + warehouse/slot expansion (16.7901ms)
+  ✔ B06: Warehouse pagination + opaque cursor + STALE_REVISION reset, lock/protected sell confirm, archive & PENDING flow (68.6404ms)
+  ✔ B07: Aquarium BUY_TANK, UPGRADE_TANK, legal MOVE_FISH & illegal MOVE_FISH (TANK_INCOMPATIBLE / INVALID_ARGUMENT) (30.5424ms)
+  ✔ B08: SET_POLICIES + Hidden-content protection (species, region, special rod, hidden achievement, complex achievement) (13.9717ms)
+  ✔ B09: Rapid double-click BUSY guard, idempotent replay via original envelope, and STALE_REVISION does not consume seq (14.0523ms)
+  ✔ B10: Persistence FROZEN gate (revision unchanged), STANDARD recovery, CORRUPT_MARKER preview/drift, DELETE -> DELETED -> startNewGame (36.8777ms)
+  ✔ B11: Lifecycle onHide -> BACKGROUND -> onShow -> OFFLINE_SETTLING blocks asset commands and stops ticker (12.8175ms)
+  ✔ B12: Ads (AD_UNAVAILABLE without coordinator; isolated FakeAd handoff never forges REWARDED) & OfflineReport read-only display (40.2021ms)
+✔ FE-002 Category B — Real BE-008 Engine & ApplicationApi End-to-End Verification (382.085ms)
+ℹ tests 19
+ℹ suites 3
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 619.9068
+=== EXIT tests/frontend/fe-002/run-fe002-tests.mjs : 0 ===
+=== RUN tests/frontend/fe-002-r1/run-fe002-r1-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008)
+  ✔ R1-02-01: Same-generation idempotent replay via original envelope and opaque retryHandle never double-charges (53.2326ms)
+  ✔ R1-02-02: Same-generation SAVE_UNCERTAIN -> FROZEN -> recoverStandard -> retryHandle replays safely (19.6628ms)
+  ✔ R1-02-03 & R1-02-04: Rejects old envelope & handle after delete + startNewGame even when seq/rev match and gold/capacity suffice (300 stays 300, 0 app.dispatch calls) (16.3331ms)
+  ✔ R1-02-05: Rejects unknown-origin naked envelopes and re-wrapped clones with 0 app.dispatch calls (15.2368ms)
+  ✔ R1-02-06: Saved envelope snapshot is deeply immutable against caller mutation (13.8135ms)
+  ✔ R1-02-07: Cross-controller and cross-application instance retry contexts are rejected with 0 dispatch calls (28.864ms)
+  ✔ R1-02-08 & R1-02-09: Post-publish synchronous listener drift to ERROR or DELETED cancels retry with 0 app.dispatch calls (19.4398ms)
+  ✔ R1-02-10: Destroy invalidates retry context and late dispatch response after generation change does not pollute new UI (13.5687ms)
+✔ FE-002-R1 P1-02 — Cross-Generation Command Replay Safety (Real BE-008) (182.4497ms)
+▶ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008)
+  ✔ R1-03-01..05: Drift A->B->C updates authoritative preview directly, blocks old confirmations & STANDARD, and completes on manual C (21.1285ms)
+  ✔ R1-03-06 & R1-03-07: Unconfirmable preview and non-corrupt FROZEN are safely gated (30.7786ms)
+  ✔ R1-03-08: Mismatched RecoveryResult preview vs authoritative ReadApi persistence never opens reconfirmation, and destroy invalidates (18.3237ms)
+✔ FE-002-R1 P1-03 — Corrupt Marker Drift Direct Reconfirmation (Real BE-008) (70.5725ms)
+ℹ tests 11
+ℹ suites 2
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 468.3442
+=== EXIT tests/frontend/fe-002-r1/run-fe002-r1-tests.mjs : 0 ===
+=== RUN tests/frontend/fe-002-r5/run-fe002-r5-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+✔ R5-01: H2 commits first then H1 replays cleanly, and H1 commits first then H2 replays cleanly, with single charge (82.7656ms)
+✔ R5-02: All 20/20 and 100/100 equivalent handles & envelopes replay validly with single deduction and GC reclamation (223.2915ms)
+✔ R5-03: Forged/cloned handles, distinct-envelope revocation, cross-instance, cross-gen, destroy, historical non-eviction, and 1200/3000 bounds (3395.8766ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4025.0022
+=== EXIT tests/frontend/fe-002-r5/run-fe002-r5-tests.mjs : 0 ===
+=== RUN tests/frontend/fe-003/run-fe003-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-003-B Platform Ports & Fail-Closed Capability Gates
+  ✔ L4 WeChatFsFilePort conforms strictly to BE-009 FilePort with zero constructor writes (4.4287ms)
+  ✔ WebIndexedDbFilePort rejects when indexedDB is unavailable without falling back to localStorage (0.7865ms)
+  ✔ ProductionRuntimeAssembly rejects Date.now clock fallback, missing crypto identity, missing lock, and experimental config (40.482ms)
+✔ FE-003-B Platform Ports & Fail-Closed Capability Gates (46.867ms)
+▶ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics
+  ✔ Real ThreeSlotSaveRepository: SAVE_UNCERTAIN -> recoverStandard -> retryPendingCommand -> single charge (290/1/1/2) & reopen (72.8065ms)
+  ✔ BE-009 D03 first-commit clear failure recovers to physical rev=2 & FROZEN state allows legal delete (closing FE002-H02) (53.9916ms)
+  ✔ BE-009 CLOCK_ERROR preserves corruptMarkerPreview (D01 C02), RecoveryOwner honors destroy boundaries, & OFFLINE_SETTLING blocks in-flight commands (299.1806ms)
+✔ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics (426.3001ms)
+ℹ tests 6
+ℹ suites 2
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 696.2542
+=== EXIT tests/frontend/fe-003/run-fe003-tests.mjs : 0 ===
+=== RUN tests/frontend/fe-003-r1/run-fe003-r1-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-003-R1-03 Strict Path & Domain Contract Tests
+  ✔ sanitizeStorageDomain & sanitizeRelativeStoragePath reject whitespace, slashes, dot segments, and aliases without auto-fixing (1.7206ms)
+  ✔ ProductionRuntimeAssembly rejects invalid/whitespace storageDomain fail-closed (44.032ms)
+  ✔ Simulated WeChatFsFilePort maps ONLY trusted ENOENT/no-such-file to null and preserves broad not-found, permission, IO, and type errors (18.7002ms)
+✔ FE-003-R1-03 Strict Path & Domain Contract Tests (66.8221ms)
+▶ FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification
+  ✔ 1 & 2: Destroy during initialize() before backend call vs after backend call (79.8537ms)
+  ✔ 3, 4 & 5: recoverSave destroy while waiting for lock, before first mutation, and after first mutation (with disk snapshots) (117.4681ms)
+  ✔ 6, 7 & 8: Destroy after normal commit enters backend, late notifications/UI renders blocked, and same-domain new instance takes over (34.6649ms)
+✔ FE-003-R1-05 Destroy Lifecycle Timing & Snapshot Verification (233.2018ms)
+(node:30612) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ FE-003-R1-01 Runtime Provenance & Build Integrity
+  ✔ Case 7 & 8: Clean checkout builds exact BE-009 digests, and subsequent trusted cache reuse succeeds without rebuild (18900.4389ms)
+  ✔ Case 1: Clean source with stale/untrusted dist is rejected by --strict-cache and cleanly rebuilt in default mode (14033.073ms)
+  ✔ Case 2: Modified content in legitimately named dist module is caught and rejected under --strict-cache (14730.8603ms)
+  ✔ Case 3: Missing module and extra residual module in dist are both rejected by --strict-cache and purged on rebuild (32544.432ms)
+  ✔ Case 4: Declaration mismatch (.d.mts) is caught and prepare-cc-declarations never skips sync (46772.7304ms)
+  ✔ Case 5: Missing, stale, or mismatched provenance manifest fails --strict-cache and fails formal isolation audit (1558.009ms)
+  ✔ Case 6: Dirty or diverged protected backend source fails sync, build-cocos, and cleans stale outputs (1492.2784ms)
+✔ FE-003-R1-01 Runtime Provenance & Build Integrity (144793.3005ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145119.2856
+=== EXIT tests/frontend/fe-003-r1/run-fe003-r1-tests.mjs : 0 ===

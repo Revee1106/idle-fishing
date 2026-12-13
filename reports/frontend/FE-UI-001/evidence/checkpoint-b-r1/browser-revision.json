@@ -1,0 +1,324 @@
+{
+  "candidate": "9eded8c2c387cdd62ff7a6d2bee498bb1259ca28",
+  "mode": "revision",
+  "start": "2026-12-13T11:14:25.714Z",
+  "runs": {
+    "confirm": {
+      "opening": {
+        "revision": "36",
+        "nextSeq": "2",
+        "route": "warehouse",
+        "phase": "WAITING",
+        "gold": "400",
+        "count": 3,
+        "capacity": 8,
+        "stock": {},
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "successes": "3",
+        "tick": 32,
+        "cmd": {
+          "type": "START_FISHING",
+          "seq": "1",
+          "expectedRevision": "1",
+          "request": {
+            "type": "START_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "eb5dea49-caa7-4cf9-964e-12acfbbacf14:attempt:1"
+            ],
+            "notices": [],
+            "revision": "3"
+          }
+        }
+      },
+      "ids": [
+        "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:3",
+        "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:2",
+        "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:1"
+      ],
+      "openingInventory": {
+        "revision": "37",
+        "total": 3,
+        "fish": [
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:3",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "14",
+            "weightG": 54,
+            "grade": "TINY"
+          },
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:2",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "24",
+            "weightG": 95,
+            "grade": "NORMAL"
+          },
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:1",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "24",
+            "weightG": 95,
+            "grade": "NORMAL"
+          }
+        ],
+        "pages": [
+          {
+            "count": 3,
+            "first": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:3",
+            "last": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:1",
+            "rev": "37"
+          }
+        ],
+        "eligible": [
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:3",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "14",
+            "weightG": 54,
+            "grade": "TINY"
+          },
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:2",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "24",
+            "weightG": 95,
+            "grade": "NORMAL"
+          },
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:1",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "24",
+            "weightG": 95,
+            "grade": "NORMAL"
+          }
+        ]
+      },
+      "dialog": {
+        "visible": true,
+        "title": "批量出售普通鱼确认",
+        "body": "即将出售 3 条普通未锁定鱼获\n当前后端单鱼报价合计：62 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+        "hasCancel": true
+      },
+      "later": {
+        "revision": "43",
+        "nextSeq": "2",
+        "route": "warehouse",
+        "phase": "PREPARING",
+        "gold": "400",
+        "count": 4,
+        "capacity": 8,
+        "stock": {},
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "successes": "3",
+        "tick": 38,
+        "cmd": {
+          "type": "START_FISHING",
+          "seq": "1",
+          "expectedRevision": "1",
+          "request": {
+            "type": "START_FISHING"
+          },
+          "ok": true,
+          "reply": {
+            "changed": true,
+            "goldDelta": "0",
+            "fishIds": [],
+            "objectIds": [
+              "eb5dea49-caa7-4cf9-964e-12acfbbacf14:attempt:1"
+            ],
+            "notices": [],
+            "revision": "3"
+          }
+        }
+      },
+      "addedIds": [
+        "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:4"
+      ],
+      "trade": {
+        "input": {
+          "button": "BtnDialogConfirm",
+          "x": 295.41,
+          "y": 580.075
+        },
+        "before": {
+          "revision": "43",
+          "nextSeq": "2",
+          "route": "warehouse",
+          "phase": "PREPARING",
+          "gold": "400",
+          "count": 4,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "3",
+          "tick": 38,
+          "cmd": {
+            "type": "START_FISHING",
+            "seq": "1",
+            "expectedRevision": "1",
+            "request": {
+              "type": "START_FISHING"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:attempt:1"
+              ],
+              "notices": [],
+              "revision": "3"
+            }
+          }
+        },
+        "after": {
+          "revision": "45",
+          "nextSeq": "3",
+          "route": "warehouse",
+          "phase": "WAITING",
+          "gold": "462",
+          "count": 1,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "3",
+          "tick": 38,
+          "cmd": {
+            "type": "SELL_FISH",
+            "seq": "2",
+            "expectedRevision": "43",
+            "request": {
+              "type": "SELL_FISH",
+              "fishIds": [
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:3",
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:2",
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:1"
+              ],
+              "confirmProtected": false
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "62",
+              "fishIds": [
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:1",
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:2",
+                "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:3"
+              ],
+              "objectIds": [],
+              "notices": [],
+              "revision": "45"
+            }
+          }
+        }
+      },
+      "after": {
+        "revision": "46",
+        "total": 1,
+        "fish": [
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:4",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "35",
+            "weightG": 141,
+            "grade": "GIANT"
+          }
+        ],
+        "pages": [
+          {
+            "count": 1,
+            "first": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:4",
+            "last": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:4",
+            "rev": "46"
+          }
+        ],
+        "eligible": [
+          {
+            "id": "eb5dea49-caa7-4cf9-964e-12acfbbacf14:fish:4",
+            "owner": "WAREHOUSE",
+            "speciesId": "species.carp",
+            "colorId": "normal",
+            "manualLocked": false,
+            "protected": false,
+            "saleGold": "35",
+            "weightG": 141,
+            "grade": "GIANT"
+          }
+        ]
+      },
+      "result": "PASS"
+    }
+  },
+  "captures": {
+    "confirm-new-catch": {
+      "file": "confirm-new-catch-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "de29d80fb5a17bb9c7c4d86978b139b5188511b22cce47326dfe9651dba6e327"
+    }
+  },
+  "issues": [],
+  "bundleDigestSha256": "80b252ce715e6242482c5c7177ea1dd182db7a0b9a15c0506b7fa5347640a613",
+  "url": "http://127.0.0.1:12172/",
+  "runtimeErrors": [],
+  "end": "2026-12-13T11:14:48.051Z"
+}
