@@ -1,0 +1,3646 @@
+{
+  "executedAtUtc": "2026-12-13T00:26:35.833Z",
+  "viewports": {
+    "430x900": {
+      "actions": [
+        {
+          "button": "NavBtn_warehouse",
+          "x": 131.929375,
+          "y": 795.29,
+          "route": "warehouse"
+        },
+        {
+          "button": "NavBtn_gear",
+          "x": 215.29562500000003,
+          "y": 795.29,
+          "route": "gear"
+        },
+        {
+          "button": "NavBtn_shop",
+          "x": 298.661875,
+          "y": 795.29,
+          "route": "shop"
+        },
+        {
+          "button": "NavBtn_collection",
+          "x": 382.028125,
+          "y": 795.29,
+          "route": "collection"
+        },
+        {
+          "button": "NavBtn_home",
+          "x": 48.563125000000014,
+          "y": 795.29,
+          "route": "home"
+        },
+        {
+          "button": "BtnStartFishing",
+          "x": 79.60374999999999,
+          "y": 666.3975
+        },
+        {
+          "button": "BtnStopFishing",
+          "x": 212.04375000000002,
+          "y": 666.3975
+        },
+        {
+          "button": "NavBtn_shop",
+          "x": 298.661875,
+          "y": 795.29,
+          "route": "shop"
+        },
+        {
+          "button": "NavBtn_home",
+          "x": 48.563125000000014,
+          "y": 795.29,
+          "route": "home"
+        },
+        {
+          "button": "NavBtn_warehouse",
+          "x": 131.929375,
+          "y": 795.29,
+          "route": "warehouse"
+        },
+        {
+          "button": "NavBtn_home",
+          "x": 48.563125000000014,
+          "y": 795.29,
+          "route": "home"
+        },
+        {
+          "button": "BtnLocationSignpost",
+          "x": 110.94,
+          "y": 172.11250000000007
+        },
+        {
+          "button": "BtnCycleRegion",
+          "x": 113.89625000000001,
+          "y": 396.7874999999999
+        },
+        {
+          "button": "BtnUnlockRegion",
+          "x": 215,
+          "y": 432.85375
+        },
+        {
+          "button": "BtnApplySelection",
+          "x": 80.195,
+          "y": 432.85375
+        },
+        {
+          "button": "NavBtn_home",
+          "x": 48.563125000000014,
+          "y": 795.29,
+          "route": "home"
+        }
+      ],
+      "ui": {
+        "nav": [
+          {
+            "id": "home",
+            "position": {
+              "x": 48.563125000000014,
+              "y": 795.29
+            },
+            "label": {
+              "active": true,
+              "text": "垂钓",
+              "opacity": 255,
+              "position": {
+                "x": 48.563125000000014,
+                "y": 808.88875
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_home",
+              "uuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 48.563125000000014,
+                "y": 786.42125
+              },
+              "width": 81,
+              "height": 84
+            }
+          },
+          {
+            "id": "warehouse",
+            "position": {
+              "x": 131.929375,
+              "y": 795.29
+            },
+            "label": {
+              "active": true,
+              "text": "鱼护",
+              "opacity": 255,
+              "position": {
+                "x": 131.929375,
+                "y": 808.88875
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_keep",
+              "uuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 131.929375,
+                "y": 786.42125
+              },
+              "width": 84,
+              "height": 67
+            }
+          },
+          {
+            "id": "gear",
+            "position": {
+              "x": 215.29562500000003,
+              "y": 795.29
+            },
+            "label": {
+              "active": true,
+              "text": "钓具",
+              "opacity": 255,
+              "position": {
+                "x": 215.29562500000003,
+                "y": 808.88875
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_gear",
+              "uuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 215.29562500000003,
+                "y": 786.42125
+              },
+              "width": 84,
+              "height": 79
+            }
+          },
+          {
+            "id": "shop",
+            "position": {
+              "x": 298.661875,
+              "y": 795.29
+            },
+            "label": {
+              "active": true,
+              "text": "商店",
+              "opacity": 255,
+              "position": {
+                "x": 298.661875,
+                "y": 808.88875
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_shop",
+              "uuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 298.661875,
+                "y": 786.42125
+              },
+              "width": 84,
+              "height": 60
+            }
+          },
+          {
+            "id": "collection",
+            "position": {
+              "x": 382.028125,
+              "y": 795.29
+            },
+            "label": {
+              "active": true,
+              "text": "收藏",
+              "opacity": 255,
+              "position": {
+                "x": 382.028125,
+                "y": 808.88875
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_collection",
+              "uuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 382.028125,
+                "y": 786.42125
+              },
+              "width": 84,
+              "height": 64
+            }
+          }
+        ],
+        "stage": [
+          {
+            "node": "SceneBgArt",
+            "active": true,
+            "name": "bg_pond_scene",
+            "uuid": "54929c6b-dc12-5d98-b40c-efe41b390611@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 204.35750000000002,
+              "y": 407.43
+            },
+            "width": 540,
+            "height": 720
+          },
+          {
+            "node": "CharAngler",
+            "active": true,
+            "name": "char_angler_idle",
+            "uuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 267.03,
+              "y": 479.5625
+            },
+            "width": 236,
+            "height": 207
+          },
+          {
+            "node": "DecorCatSleep",
+            "active": true,
+            "name": "char_cat_sleep",
+            "uuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 358.0824999999999,
+              "y": 524.4975000000001
+            },
+            "width": 176,
+            "height": 121
+          },
+          {
+            "node": "PropBasket",
+            "active": true,
+            "name": "prop_basket",
+            "uuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 365.1775,
+              "y": 490.205
+            },
+            "width": 144,
+            "height": 105
+          },
+          {
+            "node": "PropBobber",
+            "active": false,
+            "name": "prop_bobber",
+            "uuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941",
+            "opacity": 255,
+            "position": null,
+            "width": 61,
+            "height": 80
+          },
+          {
+            "node": "FgReedsLeft",
+            "active": true,
+            "name": "fg_reeds",
+            "uuid": "c1564df2-963a-54f1-b639-e8942192ef69@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 36.17950659953473,
+              "y": 510.3081646739427
+            },
+            "width": 174,
+            "height": 212
+          }
+        ],
+        "signpost": {
+          "active": true,
+          "text": "静水鱼塘 · 鱼塘岸边（近/浅） ▾",
+          "opacity": 255,
+          "position": {
+            "x": 110.94,
+            "y": 172.11250000000007
+          }
+        },
+        "fallback": false
+      },
+      "before": {
+        "route": "home",
+        "artLoadedCount": 38,
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        },
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "persistenceStatus": "READY",
+        "tickerRunning": true,
+        "tickCount": 2,
+        "layout": {
+          "visibleWidth": 430,
+          "visibleHeight": 900,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.597,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1508
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        }
+      },
+      "platform": {
+        "initOk": true,
+        "backend": "BE-009",
+        "lockAvailable": true,
+        "databases": [
+          {
+            "name": "idle_fishing_fe003_dev_v1",
+            "version": 1
+          }
+        ],
+        "webLocks": true,
+        "heldLockCount": 0
+      },
+      "screenshot": {
+        "file": "home-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "83299fa9e56091458f4c5a92a9a9b2ecca780032703dda6336cd57adb1c5b93d"
+      },
+      "started": {
+        "tickCount": 8,
+        "home": {
+          "level": "1",
+          "gold": "300",
+          "phase": "CASTING",
+          "enabled": true,
+          "progress": 0.67,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 0,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "0"
+        }
+      },
+      "catch": {
+        "home": {
+          "level": "2",
+          "gold": "350",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.165,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "tickCount": 18,
+        "revision": "21"
+      },
+      "catchScreenshot": {
+        "file": "catch-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "7fae124dd5070bb8ace0765ef4ee65c728317a2d7fed4b79f29ada1fe2d49bea"
+      },
+      "stopped": {
+        "level": "2",
+        "gold": "350",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 1,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "1"
+      },
+      "warehouse": {
+        "pageItemCount": 1,
+        "pageTotal": 1,
+        "selectedFishPresent": true
+      },
+      "warehouseScreenshot": {
+        "file": "warehouse-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "fa0cf36ffdf5b631222d6a6f2a749cb3302917624b62ae60d49af97798842e52"
+      },
+      "gearBefore": {
+        "draft": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7
+      },
+      "gearAfterCycle": {
+        "draft": {
+          "regionId": "region.river",
+          "positionId": "position.river.bank",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "visibleRegions": [
+          "region.pond",
+          "region.river"
+        ],
+        "equipmentCount": 7
+      },
+      "riverBefore": {
+        "unlocked": false,
+        "eligible": true,
+        "cost": "50"
+      },
+      "regionSwitch": {
+        "signpost": {
+          "active": true,
+          "text": "清溪河湾 · 河湾浅滩（近/浅） ▾",
+          "opacity": 255,
+          "position": {
+            "x": 110.94,
+            "y": 172.11250000000007
+          }
+        },
+        "background": {
+          "node": "SceneBgArt",
+          "active": true,
+          "name": "bg_river_scene",
+          "uuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+          "opacity": 255,
+          "position": {
+            "x": 204.35750000000002,
+            "y": 407.43
+          },
+          "width": 540,
+          "height": 720
+        },
+        "fallback": false
+      },
+      "riverScreenshot": {
+        "file": "river-430x900.png",
+        "width": 430,
+        "height": 900,
+        "sha256": "05cb1ac17868b3096c14e8c7bc14575c08eb20047a0d249c49fdce6a294d4ebf"
+      },
+      "result": "PASS"
+    },
+    "360x640": {
+      "actions": [
+        {
+          "button": "BtnStartFishing",
+          "x": 66.645,
+          "y": 501.17
+        },
+        {
+          "button": "BtnStopFishing",
+          "x": 177.525,
+          "y": 501.17
+        },
+        {
+          "button": "NavBtn_shop",
+          "x": 250.04250000000002,
+          "y": 609.0799999999999,
+          "route": "shop"
+        },
+        {
+          "button": "NavBtn_home",
+          "x": 40.657500000000006,
+          "y": 609.0799999999999,
+          "route": "home"
+        }
+      ],
+      "ui": {
+        "nav": [
+          {
+            "id": "home",
+            "position": {
+              "x": 40.657500000000006,
+              "y": 609.0799999999999
+            },
+            "label": {
+              "active": true,
+              "text": "垂钓",
+              "opacity": 255,
+              "position": {
+                "x": 40.657500000000006,
+                "y": 620.465
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_home",
+              "uuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 40.657500000000006,
+                "y": 601.655
+              },
+              "width": 81,
+              "height": 84
+            }
+          },
+          {
+            "id": "warehouse",
+            "position": {
+              "x": 110.4525,
+              "y": 609.0799999999999
+            },
+            "label": {
+              "active": true,
+              "text": "鱼护",
+              "opacity": 255,
+              "position": {
+                "x": 110.4525,
+                "y": 620.465
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_keep",
+              "uuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 110.4525,
+                "y": 601.655
+              },
+              "width": 84,
+              "height": 67
+            }
+          },
+          {
+            "id": "gear",
+            "position": {
+              "x": 180.24750000000003,
+              "y": 609.0799999999999
+            },
+            "label": {
+              "active": true,
+              "text": "钓具",
+              "opacity": 255,
+              "position": {
+                "x": 180.24750000000003,
+                "y": 620.465
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_gear",
+              "uuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 180.24750000000003,
+                "y": 601.655
+              },
+              "width": 84,
+              "height": 79
+            }
+          },
+          {
+            "id": "shop",
+            "position": {
+              "x": 250.04250000000002,
+              "y": 609.0799999999999
+            },
+            "label": {
+              "active": true,
+              "text": "商店",
+              "opacity": 255,
+              "position": {
+                "x": 250.04250000000002,
+                "y": 620.465
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_shop",
+              "uuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 250.04250000000002,
+                "y": 601.655
+              },
+              "width": 84,
+              "height": 60
+            }
+          },
+          {
+            "id": "collection",
+            "position": {
+              "x": 319.8375,
+              "y": 609.0799999999999
+            },
+            "label": {
+              "active": true,
+              "text": "收藏",
+              "opacity": 255,
+              "position": {
+                "x": 319.8375,
+                "y": 620.465
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_collection",
+              "uuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 319.8375,
+                "y": 601.655
+              },
+              "width": 84,
+              "height": 64
+            }
+          }
+        ],
+        "stage": [
+          {
+            "node": "SceneBgArt",
+            "active": true,
+            "name": "bg_river_scene",
+            "uuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 171.09,
+              "y": 284.36
+            },
+            "width": 540,
+            "height": 720
+          },
+          {
+            "node": "CharAngler",
+            "active": true,
+            "name": "char_angler_idle",
+            "uuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 223.56,
+              "y": 344.75
+            },
+            "width": 236,
+            "height": 207
+          },
+          {
+            "node": "DecorCatSleep",
+            "active": true,
+            "name": "char_cat_sleep",
+            "uuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 299.78999999999996,
+              "y": 382.37
+            },
+            "width": 176,
+            "height": 121
+          },
+          {
+            "node": "PropBasket",
+            "active": true,
+            "name": "prop_basket",
+            "uuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 305.73,
+              "y": 353.65999999999997
+            },
+            "width": 144,
+            "height": 105
+          },
+          {
+            "node": "PropBobber",
+            "active": false,
+            "name": "prop_bobber",
+            "uuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941",
+            "opacity": 255,
+            "position": null,
+            "width": 61,
+            "height": 80
+          },
+          {
+            "node": "FgReedsLeft",
+            "active": true,
+            "name": "fg_reeds",
+            "uuid": "c1564df2-963a-54f1-b639-e8942192ef69@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 30.152432438093083,
+              "y": 370.4914675931492
+            },
+            "width": 174,
+            "height": 212
+          }
+        ],
+        "signpost": {
+          "active": true,
+          "text": "清溪河湾 · 河湾浅滩（近/浅） ▾",
+          "opacity": 255,
+          "position": {
+            "x": 92.88,
+            "y": 87.35000000000002
+          }
+        },
+        "fallback": false
+      },
+      "before": {
+        "route": "home",
+        "artLoadedCount": 38,
+        "home": {
+          "level": "2",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "persistenceStatus": "READY",
+        "tickerRunning": true,
+        "tickCount": 3,
+        "layout": {
+          "visibleWidth": 360,
+          "visibleHeight": 640,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.5,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1280
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        }
+      },
+      "platform": {
+        "initOk": true,
+        "backend": "BE-009",
+        "lockAvailable": true,
+        "databases": [
+          {
+            "name": "idle_fishing_fe003_dev_v1",
+            "version": 1
+          }
+        ],
+        "webLocks": true,
+        "heldLockCount": 0
+      },
+      "screenshot": {
+        "file": "home-360x640.png",
+        "width": 360,
+        "height": 640,
+        "sha256": "927b34dc85208a6d526baa9bf44aa229b7be11114191d391619ac4c914de07f5"
+      },
+      "started": {
+        "tickCount": 5,
+        "home": {
+          "level": "2",
+          "gold": "300",
+          "phase": "WAITING",
+          "enabled": true,
+          "progress": 0.069,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        }
+      },
+      "stopped": {
+        "level": "2",
+        "gold": "300",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 1,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "1"
+      },
+      "result": "PASS"
+    },
+    "320x568": {
+      "actions": [
+        {
+          "button": "BtnStartFishing",
+          "x": 59.39266666666667,
+          "y": 444.796
+        },
+        {
+          "button": "BtnStopFishing",
+          "x": 157.80333333333334,
+          "y": 444.796
+        },
+        {
+          "button": "NavBtn_shop",
+          "x": 222.16566666666668,
+          "y": 540.5706666666666,
+          "route": "shop"
+        },
+        {
+          "button": "NavBtn_home",
+          "x": 36.32766666666665,
+          "y": 540.5706666666666,
+          "route": "home"
+        }
+      ],
+      "ui": {
+        "nav": [
+          {
+            "id": "home",
+            "position": {
+              "x": 36.32766666666665,
+              "y": 540.5706666666666
+            },
+            "label": {
+              "active": true,
+              "text": "垂钓",
+              "opacity": 255,
+              "position": {
+                "x": 36.32766666666665,
+                "y": 550.6753333333334
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_home",
+              "uuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 36.32766666666665,
+                "y": 533.9806666666667
+              },
+              "width": 81,
+              "height": 84
+            }
+          },
+          {
+            "id": "warehouse",
+            "position": {
+              "x": 98.27366666666666,
+              "y": 540.5706666666666
+            },
+            "label": {
+              "active": true,
+              "text": "鱼护",
+              "opacity": 255,
+              "position": {
+                "x": 98.27366666666666,
+                "y": 550.6753333333334
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_keep",
+              "uuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 98.27366666666666,
+                "y": 533.9806666666667
+              },
+              "width": 84,
+              "height": 67
+            }
+          },
+          {
+            "id": "gear",
+            "position": {
+              "x": 160.21966666666668,
+              "y": 540.5706666666666
+            },
+            "label": {
+              "active": true,
+              "text": "钓具",
+              "opacity": 255,
+              "position": {
+                "x": 160.21966666666668,
+                "y": 550.6753333333334
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_gear",
+              "uuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 160.21966666666668,
+                "y": 533.9806666666667
+              },
+              "width": 84,
+              "height": 79
+            }
+          },
+          {
+            "id": "shop",
+            "position": {
+              "x": 222.16566666666668,
+              "y": 540.5706666666666
+            },
+            "label": {
+              "active": true,
+              "text": "商店",
+              "opacity": 255,
+              "position": {
+                "x": 222.16566666666668,
+                "y": 550.6753333333334
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_shop",
+              "uuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 222.16566666666668,
+                "y": 533.9806666666667
+              },
+              "width": 84,
+              "height": 60
+            }
+          },
+          {
+            "id": "collection",
+            "position": {
+              "x": 284.1116666666667,
+              "y": 540.5706666666666
+            },
+            "label": {
+              "active": true,
+              "text": "收藏",
+              "opacity": 255,
+              "position": {
+                "x": 284.1116666666667,
+                "y": 550.6753333333334
+              }
+            },
+            "icon": {
+              "active": true,
+              "name": "icon_nav_collection",
+              "uuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+              "opacity": 255,
+              "position": {
+                "x": 284.1116666666667,
+                "y": 533.9806666666667
+              },
+              "width": 84,
+              "height": 64
+            }
+          }
+        ],
+        "stage": [
+          {
+            "node": "SceneBgArt",
+            "active": true,
+            "name": "bg_river_scene",
+            "uuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 152.092,
+              "y": 252.368
+            },
+            "width": 540,
+            "height": 720
+          },
+          {
+            "node": "CharAngler",
+            "active": true,
+            "name": "char_angler_idle",
+            "uuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 198.66133333333335,
+              "y": 305.96666666666664
+            },
+            "width": 236,
+            "height": 207
+          },
+          {
+            "node": "DecorCatSleep",
+            "active": true,
+            "name": "char_cat_sleep",
+            "uuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 266.3186666666667,
+              "y": 339.356
+            },
+            "width": 176,
+            "height": 121
+          },
+          {
+            "node": "PropBasket",
+            "active": true,
+            "name": "prop_basket",
+            "uuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 271.59066666666666,
+              "y": 313.8746666666667
+            },
+            "width": 144,
+            "height": 105
+          },
+          {
+            "node": "PropBobber",
+            "active": false,
+            "name": "prop_bobber",
+            "uuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941",
+            "opacity": 255,
+            "position": null,
+            "width": 61,
+            "height": 80
+          },
+          {
+            "node": "FgReedsLeft",
+            "active": true,
+            "name": "fg_reeds",
+            "uuid": "c1564df2-963a-54f1-b639-e8942192ef69@f9941",
+            "opacity": 255,
+            "position": {
+              "x": 27.017335166281313,
+              "y": 328.8131952033998
+            },
+            "width": 174,
+            "height": 212
+          }
+        ],
+        "signpost": {
+          "active": true,
+          "text": "清溪河湾 · 河湾浅滩（近/浅） ▾",
+          "opacity": 255,
+          "position": {
+            "x": 82.67733333333334,
+            "y": 77.51333333333326
+          }
+        },
+        "fallback": false
+      },
+      "before": {
+        "route": "home",
+        "artLoadedCount": 38,
+        "home": {
+          "level": "2",
+          "gold": "300",
+          "phase": "IDLE",
+          "enabled": false,
+          "progress": 0,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": true,
+          "canStop": false,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        },
+        "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+        "persistenceStatus": "READY",
+        "tickerRunning": true,
+        "tickCount": 3,
+        "layout": {
+          "visibleWidth": 320,
+          "visibleHeight": 568,
+          "designWidth": 720,
+          "designHeight": 1280,
+          "orientation": "PORTRAIT",
+          "scale": 0.444,
+          "safeInsets": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "contentRect": {
+            "x": 0,
+            "y": 0,
+            "width": 721,
+            "height": 1279
+          },
+          "minActionButtonHeight": 48,
+          "buttonsReachable": true,
+          "bannerVisible": true
+        }
+      },
+      "platform": {
+        "initOk": true,
+        "backend": "BE-009",
+        "lockAvailable": true,
+        "databases": [
+          {
+            "name": "idle_fishing_fe003_dev_v1",
+            "version": 1
+          }
+        ],
+        "webLocks": true,
+        "heldLockCount": 0
+      },
+      "screenshot": {
+        "file": "home-320x568.png",
+        "width": 320,
+        "height": 568,
+        "sha256": "a8cffefd88b22968802ef17f40593f154af3e419478d1ca7ee8d1d20cfbf030c"
+      },
+      "started": {
+        "tickCount": 4,
+        "home": {
+          "level": "2",
+          "gold": "300",
+          "phase": "CASTING",
+          "enabled": true,
+          "progress": 0.46,
+          "pauseReason": null,
+          "encounterKey": null,
+          "warehouseCount": 1,
+          "warehouseCapacity": 8,
+          "hasPending": false,
+          "canStart": false,
+          "canStop": true,
+          "canResume": false,
+          "canRestoreBait": false,
+          "successes": "1"
+        }
+      },
+      "stopped": {
+        "level": "2",
+        "gold": "300",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 1,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "1"
+      },
+      "result": "PASS"
+    }
+  },
+  "candidate": "3d5d6738f0c4cb71f4ec7190b43dc3361241f981",
+  "viewportPixelRatio": 1,
+  "urlQuery": "",
+  "time": "default UTC wall clock and normal ticker",
+  "input": "Chrome mouse presses/releases on real canvas buttons",
+  "issues": [],
+  "bundles": {
+    "dev": "c53cd258ec39972b9527ccdffdc4b1f13863ab75e358c19cc724abc656bb347a",
+    "formal": "1fde6843f1cd9571978332ae53edc17e424eb048cdebb7af18bd24a4ab61d212"
+  },
+  "actualUrls": {
+    "dev": "http://127.0.0.1:14857/",
+    "formal": "http://127.0.0.1:14858/",
+    "bind": "127.0.0.1"
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "formal": {
+    "blocked": true,
+    "entry": "FormalGameBootEntry",
+    "bindingMode": "PRODUCTION_UNBOUND",
+    "reasons": [
+      "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+    ],
+    "snapshot": {
+      "destroyed": false,
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "bound": false,
+      "route": "boot",
+      "recommendedRoute": "boot",
+      "runState": "INITIALIZING",
+      "revision": "0",
+      "nextSeq": "1",
+      "persistenceStatus": "INITIALIZING",
+      "canDispatchBusinessCommands": false,
+      "canStartNewGame": false,
+      "canConfirmCorruptMarker": false,
+      "canRecoverStandard": false,
+      "canRequestDelete": false,
+      "blockedReasons": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+      ],
+      "tickerRunning": false,
+      "tickCount": 0,
+      "dialog": {
+        "visible": false,
+        "title": "",
+        "body": "",
+        "hasCancel": true
+      },
+      "layout": {
+        "visibleWidth": 430,
+        "visibleHeight": 900,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.597,
+        "safeInsets": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 0,
+          "width": 720,
+          "height": 1508
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "responsiveMetrics": {
+        "designWidth": 720,
+        "designHeight": 1280,
+        "visibleWidth": 430,
+        "visibleHeight": 900,
+        "compactMode": false,
+        "ultraCompactMode": false,
+        "topInsetDesignPx": 0,
+        "bottomInsetDesignPx": 0,
+        "capsulePresent": false,
+        "capsuleSafeBottomDesignY": 622,
+        "capsuleSafeRightDesignPx": 22,
+        "headerHeight": 112,
+        "utilityButtonsTopY": 518,
+        "bottomNavHeight": 112,
+        "panelHostY": 54,
+        "panelHostHeight": 1164,
+        "minReadableFontSize": 20,
+        "overlapFree": true
+      },
+      "artLoadedCount": 0,
+      "panels": {
+        "home": {},
+        "gear": {
+          "draft": null,
+          "visibleRegions": [],
+          "equipmentCount": 0
+        },
+        "stats": {},
+        "shop": {
+          "offerCount": 0,
+          "selectedOfferId": null,
+          "gold": null
+        },
+        "warehouse": {
+          "pageIndex": 1,
+          "pageTotal": 0,
+          "pageItemCount": 0,
+          "hasNextCursor": false,
+          "staleResetCount": 0,
+          "selectedFishId": null
+        },
+        "aquarium": {
+          "ownedTankCount": 0,
+          "catalogCount": 0,
+          "selectedTypeId": null
+        },
+        "policies": {
+          "livePolicies": null,
+          "draftPolicies": null
+        },
+        "collection": {
+          "activeTab": "ENCYCLOPEDIA",
+          "visibleEncyclopediaIds": [],
+          "visibleAchievementIds": [],
+          "discoveryCount": 0
+        },
+        "ads": {
+          "optionCount": 0,
+          "availableKinds": [],
+          "adStatus": null
+        },
+        "reports": {
+          "persistenceStatus": null,
+          "canRecoverStandard": false,
+          "canConfirmCorruptMarker": false,
+          "canStartNewGame": false,
+          "canRequestDelete": false,
+          "reportCount": 0
+        }
+      }
+    },
+    "apiKeys": [
+      "ready",
+      "entry",
+      "bindingMode",
+      "blockedReasons",
+      "runtimeHost",
+      "storageDomain",
+      "getSnapshot"
+    ],
+    "title": "正式版本暂未就绪 — 已安全保护",
+    "text": "当前构建为正式版本入口，未检测到正式内容配置与真实持久化实现，已按安全基线保护：\n\n• FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)\n\n安全约束：正式发行入口绝不自动回退到测试存档或假数据夹具。",
+    "devGlobal": "undefined",
+    "fe002Global": "undefined",
+    "gameButtons": [
+      "HeaderPlayerPill"
+    ],
+    "databases": [],
+    "input": {
+      "button": "HeaderPlayerPill",
+      "x": 101.48000000000002,
+      "y": 110.62249999999995
+    },
+    "afterHeaderClick": {
+      "blocked": true,
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "route": "boot",
+      "canDispatchBusinessCommands": false
+    },
+    "screenshot": {
+      "file": "formal-unbound-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "52d6124c5ff8b11a7a7ca2f6753abcba05c64bedfda454868f33c8a66cbbe858"
+    },
+    "result": "PASS"
+  },
+  "runtimeErrors": [],
+  "devRequests": [
+    {
+      "path": "index.html",
+      "status": 200
+    },
+    {
+      "path": "style.css",
+      "status": 200
+    },
+    {
+      "path": "src/polyfills.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/system.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/import-map.json",
+      "status": 200
+    },
+    {
+      "path": "index.js",
+      "status": 200
+    },
+    {
+      "path": "application.js",
+      "status": 200
+    },
+    {
+      "path": "cocos-js/cc.js",
+      "status": 200
+    },
+    {
+      "path": "favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "src/settings.json",
+      "status": 200
+    },
+    {
+      "path": "src/effect.bin",
+      "status": 200
+    },
+    {
+      "path": "src/chunks/bundle.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/import/0b/0b0f7a282.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/main/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/import/fe/fe003102-4a1b-4c2d-8e3f-665544332211.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/02/021e1c6a7.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+      "status": 200
+    },
+    {
+      "path": "index.html",
+      "status": 200
+    },
+    {
+      "path": "style.css",
+      "status": 200
+    },
+    {
+      "path": "src/polyfills.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/system.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/import-map.json",
+      "status": 200
+    },
+    {
+      "path": "index.js",
+      "status": 200
+    },
+    {
+      "path": "application.js",
+      "status": 200
+    },
+    {
+      "path": "cocos-js/cc.js",
+      "status": 200
+    },
+    {
+      "path": "src/settings.json",
+      "status": 200
+    },
+    {
+      "path": "src/effect.bin",
+      "status": 200
+    },
+    {
+      "path": "src/chunks/bundle.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/import/0b/0b0f7a282.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/main/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/import/fe/fe003102-4a1b-4c2d-8e3f-665544332211.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/02/021e1c6a7.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+      "status": 200
+    },
+    {
+      "path": "index.html",
+      "status": 200
+    },
+    {
+      "path": "style.css",
+      "status": 200
+    },
+    {
+      "path": "src/polyfills.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/system.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/import-map.json",
+      "status": 200
+    },
+    {
+      "path": "index.js",
+      "status": 200
+    },
+    {
+      "path": "application.js",
+      "status": 200
+    },
+    {
+      "path": "cocos-js/cc.js",
+      "status": 200
+    },
+    {
+      "path": "src/settings.json",
+      "status": 200
+    },
+    {
+      "path": "src/effect.bin",
+      "status": 200
+    },
+    {
+      "path": "src/chunks/bundle.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/import/0b/0b0f7a282.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/main/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/import/fe/fe003102-4a1b-4c2d-8e3f-665544332211.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/02/021e1c6a7.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+      "status": 200
+    }
+  ],
+  "formalRequests": [
+    {
+      "path": "index.html",
+      "status": 200
+    },
+    {
+      "path": "style.css",
+      "status": 200
+    },
+    {
+      "path": "src/polyfills.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/system.bundle.js",
+      "status": 200
+    },
+    {
+      "path": "src/import-map.json",
+      "status": 200
+    },
+    {
+      "path": "favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "index.js",
+      "status": 200
+    },
+    {
+      "path": "application.js",
+      "status": 200
+    },
+    {
+      "path": "cocos-js/cc.js",
+      "status": 200
+    },
+    {
+      "path": "src/settings.json",
+      "status": 200
+    },
+    {
+      "path": "src/effect.bin",
+      "status": 200
+    },
+    {
+      "path": "src/chunks/bundle.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/internal/import/0b/0b0f7a282.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/config.json",
+      "status": 200
+    },
+    {
+      "path": "assets/main/index.js",
+      "status": 200
+    },
+    {
+      "path": "assets/main/import/fe/fe002101-4a1b-4c2d-8e3f-112233445566.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/02/021e1c6a7.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/24/24dc2624-8d16-4599-8a21-f0bd4be94c0e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/54/54929c6b-dc12-5d98-b40c-efe41b390611.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/c1/c1564df2-963a-54f1-b639-e8942192ef69.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/01/01961ac7-ac54-5315-b170-3bff9a876596.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4fce79dd-317a-5677-95f2-e3d80575654d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/45/45a73066-baab-5648-9210-06170435aceb.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/fb/fbbeb043-52d4-516a-bc8f-520797077010.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/e8/e8c76214-b198-512e-929d-04b045745bf2.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/47/47478113-55e5-5a3c-95fb-0770a417162c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/33/33865fca-2812-58d6-82a6-921d99fc9b5c.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/44/448ece41-a076-55d1-9a04-c918f841890b.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/import/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.json",
+      "status": 200
+    },
+    {
+      "path": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+      "status": 200
+    }
+  ]
+}

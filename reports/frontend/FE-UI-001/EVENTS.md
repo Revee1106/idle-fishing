@@ -113,3 +113,12 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - Gemini 接手核验：负责人于 2026-12-13 本轮对话明确确认（选择“是，沿用原会话”）本轮仍使用原已核验会话 `169ea1b6-a633-4257-986d-ce402b8b66d4`，实际平台 `Gemini 4 Neon (High)`；据此按 CHECKPOINT_A_R1_TASK.md §1 沿用已归档原始接手声明 [GEMINI_HANDOFF.md](GEMINI_HANDOFF.md)（10563 字节，SHA-256 `601ee9d6ef2f3496b8978829cc323a8c9d8b793b931056cb033f7fb9145b20fb`，来源 `00007275fb372b291bbe41355627fa2c6fcedf5f`），补充本轮授权衔接（FE-UI-001-OWNER-A-R1-AUTH-01、FE-UI-001-OWNER-A-R1-SYNC-ROLE-01 及本次同步基线）与实际基线（`ddfadcf` → 本事件提交）。本轮未产生新的 Gemini 自述声明，不冒充 Gemini 陈述；Gemini 的实际实施开始由其本人在该会话中执行。Gemini 本轮任务专属额度 UNKNOWN（负责人未提供）。
 - 交接边界：Gemini 可在 `E:\idle-fishing-fe-ui-001\apps\game-client` 按 CHECKPOINT_A_R1_TASK.md 实施 A-R1 整改，仅限 UI/图像/交互/表现层及唯一新增白名单（build-cocos.mjs 的 FORMAL_CORE_ASSETS 与 web-mobile-fe003-dev 白名单各追加 `resources/ui.meta` 与 `resources/ui`），不得修改其他；Codex 在本阶段不并行写入，Gemini 完成后由 Codex 接手固定候选收件、构建、测试与工程验证。DeepSeek 自本事件读回及最终材料同步后停止写入并退出。负责人本次未同步撤销/缩权/角色/关键决定为 NONE（限 A-R1 接手范围）；未知变化按 PM-002 §5 重新确认。
 - 未同步事项：NONE（截至本事件归档前，限已知范围）。本事件推送、独立读回并将最终 HEAD 同步至开发工作区及材料后，状态为 FE_UI_001_CHECKPOINT_A_R1_HANDOFF_READY；此前不宣称接手完成。
+
+
+## FE-UI-001-CODEX-A-R1-VERIFICATION-01 · 2026-12-13 08:35 Asia/Taipei
+
+- 任务 FE-UI-001 / CHECKPOINT-A-R1。依据负责人本轮指令、CHECKPOINT_A_R1_TASK.md、FE-UI-001-OWNER-A-R1-AUTH-01、FE-UI-001-OWNER-A-R1-SYNC-ROLE-01；承接前一事件 FE-UI-001-DEEPSEEK-A-R1-SYNC-READY-01，接手基线 c9ecd01a62228f8787ffbdd836d8582dc3e60c35。本轮未同步变更 NONE（限负责人本次确认范围）。
+- Codex 工程协助实际宿主 gpt-6.2-sol/high、会话 01a26a09-5166-7b72-b57f-2214b0d341ea、额度 UNKNOWN。Gemini 4 Neon (High) 为唯一实现者，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，额度 UNKNOWN。主控 GPT-6.2，正式独审 UNASSIGNED。
+- 原样收件固定 3d5d6738f0c4cb71f4ec7190b43dc3361241f981，本地原实现变更和报告共 13 路径。批准的四行构建白名单以外保护范围零差异，历史测试断言保持，固定 101 份材料未变。冻结 BE-009 的 160 文件指纹 3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9。
+- 结果 FE_UI_001_CHECKPOINT_A_R1_READY_FOR_PREVIEW。类型检查、专项 7/7、三目标来源和隔离、微信静态 10/10、范围内来源对照、真实三尺寸操作均见 [工程验证报告](CHECKPOINT_A_R1_VERIFICATION.md) 与 [SHA256SUMS.txt](evidence/checkpoint-a-r1/SHA256SUMS.txt)。历史六目标辅助总控未通过，旧 FE-001 比对结果按实记载。
+- 真实 Web 已运行并进入预审交接。真机微信、性能和后续阶段仍待验证。BE-010 暂停。同步和实际报告归档 SHA 以独立远端读回为准。

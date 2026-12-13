@@ -1,0 +1,1535 @@
+{
+  "candidate": "3d5d6738f0c4cb71f4ec7190b43dc3361241f981",
+  "targets": {
+    "web-mobile-fe003-dev": {
+      "bundleDigestSha256": "c53cd258ec39972b9527ccdffdc4b1f13863ab75e358c19cc724abc656bb347a",
+      "sourceInputsSha256": "1f7c6b648eaf7ce2020261a97b0581651e2cc8ec1f260e6278b6bdcd94030e12",
+      "stagingAssetsDigestSha256": "b9656bff328bf5a10173af323353a19ab5206fa7d14240b4ff76bea0ff16004d",
+      "stagingAssetsCount": 505,
+      "stagingEvidence": "Original provenance inventory digest and byte-identical source-to-final output. Normal build removes staging on exit.",
+      "uiPaths": 118,
+      "mappings": [
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/bg_pond_scene.png",
+          "imagePath": "ui/bg/bg_pond_scene",
+          "texturePath": "ui/bg/bg_pond_scene/texture",
+          "framePath": "ui/bg/bg_pond_scene/spriteFrame",
+          "imageUuid": "54929c6b-dc12-5d98-b40c-efe41b390611",
+          "textureUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@6c48a",
+          "frameUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@f9941",
+          "native": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+          "sha256": "3e4e3c3ae205040080ed09d93528e04676637964760664069e8997b090a91ed4"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/bg_river_scene.png",
+          "imagePath": "ui/bg/bg_river_scene",
+          "texturePath": "ui/bg/bg_river_scene/texture",
+          "framePath": "ui/bg/bg_river_scene/spriteFrame",
+          "imageUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc",
+          "textureUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@6c48a",
+          "frameUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+          "native": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+          "sha256": "db623ace3c0b52032d0d763933ebdcb9b6265d7328b2bbf34b2461a1584686a4"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_idle.png",
+          "imagePath": "ui/chars/char_angler_idle",
+          "texturePath": "ui/chars/char_angler_idle/texture",
+          "framePath": "ui/chars/char_angler_idle/spriteFrame",
+          "imageUuid": "01961ac7-ac54-5315-b170-3bff9a876596",
+          "textureUuid": "01961ac7-ac54-5315-b170-3bff9a876596@6c48a",
+          "frameUuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+          "native": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+          "sha256": "90ff5480a3870f3d2d768dcd585e7144a0583d170d4becad9167a33160d6609e"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_cast.png",
+          "imagePath": "ui/chars/char_angler_cast",
+          "texturePath": "ui/chars/char_angler_cast/texture",
+          "framePath": "ui/chars/char_angler_cast/spriteFrame",
+          "imageUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456",
+          "textureUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456@6c48a",
+          "frameUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941",
+          "native": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+          "sha256": "d3ebaba7cd1eac92b07fe084cc12068aded4bdd37713793eadfe5474f0208b09"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_fight.png",
+          "imagePath": "ui/chars/char_angler_fight",
+          "texturePath": "ui/chars/char_angler_fight/texture",
+          "framePath": "ui/chars/char_angler_fight/spriteFrame",
+          "imageUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87",
+          "textureUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87@6c48a",
+          "frameUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941",
+          "native": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+          "sha256": "5810d9ecff180bdc551ee73bbdf3b1419cb56c3c45af6b2a7a1875b34b16ade1"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_rest.png",
+          "imagePath": "ui/chars/char_angler_rest",
+          "texturePath": "ui/chars/char_angler_rest/texture",
+          "framePath": "ui/chars/char_angler_rest/spriteFrame",
+          "imageUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222",
+          "textureUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222@6c48a",
+          "frameUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941",
+          "native": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+          "sha256": "9f4b7913c33dacc21f82e9a2aa992970c342051de49e9eebcfc2fb9b2b8ec83a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_cat_sleep.png",
+          "imagePath": "ui/chars/char_cat_sleep",
+          "texturePath": "ui/chars/char_cat_sleep/texture",
+          "framePath": "ui/chars/char_cat_sleep/spriteFrame",
+          "imageUuid": "4fce79dd-317a-5677-95f2-e3d80575654d",
+          "textureUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@6c48a",
+          "frameUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+          "native": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+          "sha256": "7c197930b4ac4fe1591b2135e81d3f81b48c6111311881638f5c2e14110d3b69"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/prop_basket.png",
+          "imagePath": "ui/chars/prop_basket",
+          "texturePath": "ui/chars/prop_basket/texture",
+          "framePath": "ui/chars/prop_basket/spriteFrame",
+          "imageUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6",
+          "textureUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@6c48a",
+          "frameUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941",
+          "native": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+          "sha256": "894a97e7fbcc1eee912e133f3765233b05068932d41ae2aa9219f1309cd1aede"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/prop_bobber.png",
+          "imagePath": "ui/chars/prop_bobber",
+          "texturePath": "ui/chars/prop_bobber/texture",
+          "framePath": "ui/chars/prop_bobber/spriteFrame",
+          "imageUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9",
+          "textureUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@6c48a",
+          "frameUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941",
+          "native": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+          "sha256": "acea3851e152450c76f14227810104ccf0b5da38d86030c32847f233ccef13c5"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/fg_reeds.png",
+          "imagePath": "ui/bg/fg_reeds",
+          "texturePath": "ui/bg/fg_reeds/texture",
+          "framePath": "ui/bg/fg_reeds/spriteFrame",
+          "imageUuid": "c1564df2-963a-54f1-b639-e8942192ef69",
+          "textureUuid": "c1564df2-963a-54f1-b639-e8942192ef69@6c48a",
+          "frameUuid": "c1564df2-963a-54f1-b639-e8942192ef69@f9941",
+          "native": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+          "sha256": "7222c39f1858390e526ef4bd418b23700cea37ecc38d553dc58aa106afad0707"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_home.png",
+          "imagePath": "ui/icons/icon_nav_home",
+          "texturePath": "ui/icons/icon_nav_home/texture",
+          "framePath": "ui/icons/icon_nav_home/spriteFrame",
+          "imageUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025",
+          "textureUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@6c48a",
+          "frameUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+          "native": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+          "sha256": "285382ff5ec7e51e4b507b758fc5a0396000ec91cd543c38e8f3a871fdc7b005"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_keep.png",
+          "imagePath": "ui/icons/icon_nav_keep",
+          "texturePath": "ui/icons/icon_nav_keep/texture",
+          "framePath": "ui/icons/icon_nav_keep/spriteFrame",
+          "imageUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c",
+          "textureUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@6c48a",
+          "frameUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+          "native": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+          "sha256": "59e0472c9d07a5365c70680f3ba4ef55f80aca626abd392ca0108521467d903a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_gear.png",
+          "imagePath": "ui/icons/icon_nav_gear",
+          "texturePath": "ui/icons/icon_nav_gear/texture",
+          "framePath": "ui/icons/icon_nav_gear/spriteFrame",
+          "imageUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51",
+          "textureUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@6c48a",
+          "frameUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+          "native": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+          "sha256": "b8309366aef13af8ea8d2b5d418fcbb4202306b4bd94eafb29d1df5acaaf94e0"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_shop.png",
+          "imagePath": "ui/icons/icon_nav_shop",
+          "texturePath": "ui/icons/icon_nav_shop/texture",
+          "framePath": "ui/icons/icon_nav_shop/spriteFrame",
+          "imageUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6",
+          "textureUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@6c48a",
+          "frameUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+          "native": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+          "sha256": "9487c35ec5c60edc65276a6458bf4f20d963c6c78c6fde4909adab3a0e758fd5"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_collection.png",
+          "imagePath": "ui/icons/icon_nav_collection",
+          "texturePath": "ui/icons/icon_nav_collection/texture",
+          "framePath": "ui/icons/icon_nav_collection/spriteFrame",
+          "imageUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8",
+          "textureUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@6c48a",
+          "frameUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+          "native": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+          "sha256": "8c476a620f5cd58165adbb2a09ef2907e46bec3800a759ee187940ae531ba55d"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_coin.png",
+          "imagePath": "ui/icons/icon_coin",
+          "texturePath": "ui/icons/icon_coin/texture",
+          "framePath": "ui/icons/icon_coin/spriteFrame",
+          "imageUuid": "47478113-55e5-5a3c-95fb-0770a417162c",
+          "textureUuid": "47478113-55e5-5a3c-95fb-0770a417162c@6c48a",
+          "frameUuid": "47478113-55e5-5a3c-95fb-0770a417162c@f9941",
+          "native": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+          "sha256": "1a75f4ada4ff6fa87d907c6e0615e7fbefd957f130dedc6534428bd680909f00"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_report.png",
+          "imagePath": "ui/icons/icon_report",
+          "texturePath": "ui/icons/icon_report/texture",
+          "framePath": "ui/icons/icon_report/spriteFrame",
+          "imageUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d",
+          "textureUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d@6c48a",
+          "frameUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941",
+          "native": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+          "sha256": "b02bb37a5a828cecb3362ffab53e7628c08c34c15fa85daf84a18e8864a4ec16"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_policy.png",
+          "imagePath": "ui/icons/icon_policy",
+          "texturePath": "ui/icons/icon_policy/texture",
+          "framePath": "ui/icons/icon_policy/spriteFrame",
+          "imageUuid": "e8c76214-b198-512e-929d-04b045745bf2",
+          "textureUuid": "e8c76214-b198-512e-929d-04b045745bf2@6c48a",
+          "frameUuid": "e8c76214-b198-512e-929d-04b045745bf2@f9941",
+          "native": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+          "sha256": "053bcc133f3ac92f02c1995a999af2248c666624b7eb42e8133ce617c95513fd"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_settings.png",
+          "imagePath": "ui/icons/icon_settings",
+          "texturePath": "ui/icons/icon_settings/texture",
+          "framePath": "ui/icons/icon_settings/spriteFrame",
+          "imageUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05",
+          "textureUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05@6c48a",
+          "frameUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941",
+          "native": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+          "sha256": "5201b1bce1bc72a010264b21dd8ae9b960525cf99cf172eb8d2a00ea5f82ac51"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_bait.png",
+          "imagePath": "ui/icons/icon_bait",
+          "texturePath": "ui/icons/icon_bait/texture",
+          "framePath": "ui/icons/icon_bait/spriteFrame",
+          "imageUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36",
+          "textureUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36@6c48a",
+          "frameUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941",
+          "native": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+          "sha256": "42a0dd396ab59860e60d3ff0d85546fd9e55952e0182a17f7b5350f240c75d2b"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_minnow.png",
+          "imagePath": "ui/fish/fish_minnow",
+          "texturePath": "ui/fish/fish_minnow/texture",
+          "framePath": "ui/fish/fish_minnow/spriteFrame",
+          "imageUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f",
+          "textureUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f@6c48a",
+          "frameUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941",
+          "native": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+          "sha256": "5c14d82524b06e5f45a9d8a47dfb233ace6fa9b6a21a11abf35f76dd9c760fd6"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_crucian.png",
+          "imagePath": "ui/fish/fish_crucian",
+          "texturePath": "ui/fish/fish_crucian/texture",
+          "framePath": "ui/fish/fish_crucian/spriteFrame",
+          "imageUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da",
+          "textureUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da@6c48a",
+          "frameUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941",
+          "native": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+          "sha256": "8200fc24c1b90bccee3dfeb7b98e3043a71886f9dcb4ee3f4fe847bc4a0ab669"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_carp.png",
+          "imagePath": "ui/fish/fish_carp",
+          "texturePath": "ui/fish/fish_carp/texture",
+          "framePath": "ui/fish/fish_carp/spriteFrame",
+          "imageUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e",
+          "textureUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e@6c48a",
+          "frameUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941",
+          "native": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+          "sha256": "5517415098a2ebbf1fcf1e0478856b8c0827d59d77c6ac60de00a5b30b125156"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_bitterling.png",
+          "imagePath": "ui/fish/fish_bitterling",
+          "texturePath": "ui/fish/fish_bitterling/texture",
+          "framePath": "ui/fish/fish_bitterling/spriteFrame",
+          "imageUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3",
+          "textureUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3@6c48a",
+          "frameUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941",
+          "native": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+          "sha256": "b50eb0925e8b52d75aa0154aac19f0997048b308ad3011b5518adf494fb3ad2f"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_bass.png",
+          "imagePath": "ui/fish/fish_bass",
+          "texturePath": "ui/fish/fish_bass/texture",
+          "framePath": "ui/fish/fish_bass/spriteFrame",
+          "imageUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3",
+          "textureUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3@6c48a",
+          "frameUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3@f9941",
+          "native": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+          "sha256": "b630751f3c39f461a347546b9897c9d1cd04e741c6f85a5fff5c044e1ac80153"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_koi.png",
+          "imagePath": "ui/fish/fish_koi",
+          "texturePath": "ui/fish/fish_koi/texture",
+          "framePath": "ui/fish/fish_koi/spriteFrame",
+          "imageUuid": "448ece41-a076-55d1-9a04-c918f841890b",
+          "textureUuid": "448ece41-a076-55d1-9a04-c918f841890b@6c48a",
+          "frameUuid": "448ece41-a076-55d1-9a04-c918f841890b@f9941",
+          "native": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+          "sha256": "3779a2992061ec978bb21c1078fcb748fc8de7f8480511ac3ab56f3672320594"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_catfish.png",
+          "imagePath": "ui/fish/fish_catfish",
+          "texturePath": "ui/fish/fish_catfish/texture",
+          "framePath": "ui/fish/fish_catfish/spriteFrame",
+          "imageUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c",
+          "textureUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c@6c48a",
+          "frameUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941",
+          "native": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+          "sha256": "7f75c53a3bf25d79425dcc07bf73d8f46e21d4476931d6e4b6ef7e0112744fc7"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_card_cream.png",
+          "imagePath": "ui/kit/ui_card_cream",
+          "texturePath": "ui/kit/ui_card_cream/texture",
+          "framePath": "ui/kit/ui_card_cream/spriteFrame",
+          "imageUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143",
+          "textureUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143@6c48a",
+          "frameUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941",
+          "native": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+          "sha256": "1509699d3da47cdd2782fe889b6afcbc29f71c6bce880b2b6f0cd1c90c502e0a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_well_linen.png",
+          "imagePath": "ui/kit/ui_well_linen",
+          "texturePath": "ui/kit/ui_well_linen/texture",
+          "framePath": "ui/kit/ui_well_linen/spriteFrame",
+          "imageUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d",
+          "textureUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d@6c48a",
+          "frameUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941",
+          "native": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+          "sha256": "bdab925ab65fdf4f49f37af8060d60ac7c24b20a651994e0f153a37e7be52b61"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_pill_frosted.png",
+          "imagePath": "ui/kit/ui_pill_frosted",
+          "texturePath": "ui/kit/ui_pill_frosted/texture",
+          "framePath": "ui/kit/ui_pill_frosted/spriteFrame",
+          "imageUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260",
+          "textureUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260@6c48a",
+          "frameUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941",
+          "native": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+          "sha256": "f820438845ac3fc32c991a0bfe77915c57f04aa58f97241fea446254aafe4bea"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_mint.png",
+          "imagePath": "ui/kit/ui_btn_mint",
+          "texturePath": "ui/kit/ui_btn_mint/texture",
+          "framePath": "ui/kit/ui_btn_mint/spriteFrame",
+          "imageUuid": "fbbeb043-52d4-516a-bc8f-520797077010",
+          "textureUuid": "fbbeb043-52d4-516a-bc8f-520797077010@6c48a",
+          "frameUuid": "fbbeb043-52d4-516a-bc8f-520797077010@f9941",
+          "native": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+          "sha256": "5f58c58373c4e9fe2671418e9ac8387213251934c21b181a8a125f2ff8cef059"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_gold.png",
+          "imagePath": "ui/kit/ui_btn_gold",
+          "texturePath": "ui/kit/ui_btn_gold/texture",
+          "framePath": "ui/kit/ui_btn_gold/spriteFrame",
+          "imageUuid": "45a73066-baab-5648-9210-06170435aceb",
+          "textureUuid": "45a73066-baab-5648-9210-06170435aceb@6c48a",
+          "frameUuid": "45a73066-baab-5648-9210-06170435aceb@f9941",
+          "native": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+          "sha256": "3c6b3af6e44dafb05b4e67729cf098665a6738b3f0eabb10b356a93467ecff27"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_coral.png",
+          "imagePath": "ui/kit/ui_btn_coral",
+          "texturePath": "ui/kit/ui_btn_coral/texture",
+          "framePath": "ui/kit/ui_btn_coral/spriteFrame",
+          "imageUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58",
+          "textureUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58@6c48a",
+          "frameUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941",
+          "native": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+          "sha256": "57efec91f1e132cdb46d7fb1766b495455ccd2989a821a46ac347606c66e5be1"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_neutral.png",
+          "imagePath": "ui/kit/ui_btn_neutral",
+          "texturePath": "ui/kit/ui_btn_neutral/texture",
+          "framePath": "ui/kit/ui_btn_neutral/spriteFrame",
+          "imageUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827",
+          "textureUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827@6c48a",
+          "frameUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941",
+          "native": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+          "sha256": "d96d5d8237de78fad1ece631255b8133df04d4f3363af603d6a2bc7b7c57883c"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_disabled.png",
+          "imagePath": "ui/kit/ui_btn_disabled",
+          "texturePath": "ui/kit/ui_btn_disabled/texture",
+          "framePath": "ui/kit/ui_btn_disabled/spriteFrame",
+          "imageUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed",
+          "textureUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed@6c48a",
+          "frameUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941",
+          "native": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+          "sha256": "6136da2b845adb803719358cbed657a3e85a8f76f4229459f207c703a0a8e3cf"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_signpost_wood.png",
+          "imagePath": "ui/kit/ui_signpost_wood",
+          "texturePath": "ui/kit/ui_signpost_wood/texture",
+          "framePath": "ui/kit/ui_signpost_wood/spriteFrame",
+          "imageUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14",
+          "textureUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14@6c48a",
+          "frameUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941",
+          "native": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+          "sha256": "99e01c4cf3a836df4f7d65004b702ab77fb43743543551048b1c2ed37326a3d9"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_progress_track.png",
+          "imagePath": "ui/kit/ui_progress_track",
+          "texturePath": "ui/kit/ui_progress_track/texture",
+          "framePath": "ui/kit/ui_progress_track/spriteFrame",
+          "imageUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06",
+          "textureUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06@6c48a",
+          "frameUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941",
+          "native": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+          "sha256": "c64f9a3e69267522b58f83aac3cd18b9421eb12fc13b5f27423030be691a0629"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_progress_fill.png",
+          "imagePath": "ui/kit/ui_progress_fill",
+          "texturePath": "ui/kit/ui_progress_fill/texture",
+          "framePath": "ui/kit/ui_progress_fill/spriteFrame",
+          "imageUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe",
+          "textureUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@6c48a",
+          "frameUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941",
+          "native": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+          "sha256": "eeaa9528533ca9dc1231e833c6679df75b070ecb86733954e42ed07606538f7b"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/favicon_source.png",
+          "imagePath": "ui/kit/favicon_source",
+          "texturePath": "ui/kit/favicon_source/texture",
+          "framePath": "ui/kit/favicon_source/spriteFrame",
+          "imageUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb",
+          "textureUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb@6c48a",
+          "frameUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb@f9941",
+          "native": "assets/resources/native/18/1811bc55-2a98-5682-adac-bc40c0f5afbb.png",
+          "sha256": "077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+        }
+      ]
+    },
+    "web-mobile": {
+      "bundleDigestSha256": "1fde6843f1cd9571978332ae53edc17e424eb048cdebb7af18bd24a4ab61d212",
+      "sourceInputsSha256": "47eb6d7071a700a7b22d3298e9ca92a6e6a12913bf8d2502996e1035fde3dd31",
+      "stagingAssetsDigestSha256": "07f415b19130d67f4076aac2d32674340d1481de4975b33af81332f84a4ca0da",
+      "stagingAssetsCount": 503,
+      "stagingEvidence": "Original provenance inventory digest and byte-identical source-to-final output. Normal build removes staging on exit.",
+      "uiPaths": 118,
+      "mappings": [
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/bg_pond_scene.png",
+          "imagePath": "ui/bg/bg_pond_scene",
+          "texturePath": "ui/bg/bg_pond_scene/texture",
+          "framePath": "ui/bg/bg_pond_scene/spriteFrame",
+          "imageUuid": "54929c6b-dc12-5d98-b40c-efe41b390611",
+          "textureUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@6c48a",
+          "frameUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@f9941",
+          "native": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+          "sha256": "3e4e3c3ae205040080ed09d93528e04676637964760664069e8997b090a91ed4"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/bg_river_scene.png",
+          "imagePath": "ui/bg/bg_river_scene",
+          "texturePath": "ui/bg/bg_river_scene/texture",
+          "framePath": "ui/bg/bg_river_scene/spriteFrame",
+          "imageUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc",
+          "textureUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@6c48a",
+          "frameUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+          "native": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+          "sha256": "db623ace3c0b52032d0d763933ebdcb9b6265d7328b2bbf34b2461a1584686a4"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_idle.png",
+          "imagePath": "ui/chars/char_angler_idle",
+          "texturePath": "ui/chars/char_angler_idle/texture",
+          "framePath": "ui/chars/char_angler_idle/spriteFrame",
+          "imageUuid": "01961ac7-ac54-5315-b170-3bff9a876596",
+          "textureUuid": "01961ac7-ac54-5315-b170-3bff9a876596@6c48a",
+          "frameUuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+          "native": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+          "sha256": "90ff5480a3870f3d2d768dcd585e7144a0583d170d4becad9167a33160d6609e"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_cast.png",
+          "imagePath": "ui/chars/char_angler_cast",
+          "texturePath": "ui/chars/char_angler_cast/texture",
+          "framePath": "ui/chars/char_angler_cast/spriteFrame",
+          "imageUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456",
+          "textureUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456@6c48a",
+          "frameUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941",
+          "native": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+          "sha256": "d3ebaba7cd1eac92b07fe084cc12068aded4bdd37713793eadfe5474f0208b09"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_fight.png",
+          "imagePath": "ui/chars/char_angler_fight",
+          "texturePath": "ui/chars/char_angler_fight/texture",
+          "framePath": "ui/chars/char_angler_fight/spriteFrame",
+          "imageUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87",
+          "textureUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87@6c48a",
+          "frameUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941",
+          "native": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+          "sha256": "5810d9ecff180bdc551ee73bbdf3b1419cb56c3c45af6b2a7a1875b34b16ade1"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_rest.png",
+          "imagePath": "ui/chars/char_angler_rest",
+          "texturePath": "ui/chars/char_angler_rest/texture",
+          "framePath": "ui/chars/char_angler_rest/spriteFrame",
+          "imageUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222",
+          "textureUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222@6c48a",
+          "frameUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941",
+          "native": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+          "sha256": "9f4b7913c33dacc21f82e9a2aa992970c342051de49e9eebcfc2fb9b2b8ec83a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_cat_sleep.png",
+          "imagePath": "ui/chars/char_cat_sleep",
+          "texturePath": "ui/chars/char_cat_sleep/texture",
+          "framePath": "ui/chars/char_cat_sleep/spriteFrame",
+          "imageUuid": "4fce79dd-317a-5677-95f2-e3d80575654d",
+          "textureUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@6c48a",
+          "frameUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+          "native": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+          "sha256": "7c197930b4ac4fe1591b2135e81d3f81b48c6111311881638f5c2e14110d3b69"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/prop_basket.png",
+          "imagePath": "ui/chars/prop_basket",
+          "texturePath": "ui/chars/prop_basket/texture",
+          "framePath": "ui/chars/prop_basket/spriteFrame",
+          "imageUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6",
+          "textureUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@6c48a",
+          "frameUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941",
+          "native": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+          "sha256": "894a97e7fbcc1eee912e133f3765233b05068932d41ae2aa9219f1309cd1aede"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/prop_bobber.png",
+          "imagePath": "ui/chars/prop_bobber",
+          "texturePath": "ui/chars/prop_bobber/texture",
+          "framePath": "ui/chars/prop_bobber/spriteFrame",
+          "imageUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9",
+          "textureUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@6c48a",
+          "frameUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941",
+          "native": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+          "sha256": "acea3851e152450c76f14227810104ccf0b5da38d86030c32847f233ccef13c5"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/fg_reeds.png",
+          "imagePath": "ui/bg/fg_reeds",
+          "texturePath": "ui/bg/fg_reeds/texture",
+          "framePath": "ui/bg/fg_reeds/spriteFrame",
+          "imageUuid": "c1564df2-963a-54f1-b639-e8942192ef69",
+          "textureUuid": "c1564df2-963a-54f1-b639-e8942192ef69@6c48a",
+          "frameUuid": "c1564df2-963a-54f1-b639-e8942192ef69@f9941",
+          "native": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+          "sha256": "7222c39f1858390e526ef4bd418b23700cea37ecc38d553dc58aa106afad0707"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_home.png",
+          "imagePath": "ui/icons/icon_nav_home",
+          "texturePath": "ui/icons/icon_nav_home/texture",
+          "framePath": "ui/icons/icon_nav_home/spriteFrame",
+          "imageUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025",
+          "textureUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@6c48a",
+          "frameUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+          "native": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+          "sha256": "285382ff5ec7e51e4b507b758fc5a0396000ec91cd543c38e8f3a871fdc7b005"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_keep.png",
+          "imagePath": "ui/icons/icon_nav_keep",
+          "texturePath": "ui/icons/icon_nav_keep/texture",
+          "framePath": "ui/icons/icon_nav_keep/spriteFrame",
+          "imageUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c",
+          "textureUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@6c48a",
+          "frameUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+          "native": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+          "sha256": "59e0472c9d07a5365c70680f3ba4ef55f80aca626abd392ca0108521467d903a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_gear.png",
+          "imagePath": "ui/icons/icon_nav_gear",
+          "texturePath": "ui/icons/icon_nav_gear/texture",
+          "framePath": "ui/icons/icon_nav_gear/spriteFrame",
+          "imageUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51",
+          "textureUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@6c48a",
+          "frameUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+          "native": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+          "sha256": "b8309366aef13af8ea8d2b5d418fcbb4202306b4bd94eafb29d1df5acaaf94e0"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_shop.png",
+          "imagePath": "ui/icons/icon_nav_shop",
+          "texturePath": "ui/icons/icon_nav_shop/texture",
+          "framePath": "ui/icons/icon_nav_shop/spriteFrame",
+          "imageUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6",
+          "textureUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@6c48a",
+          "frameUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+          "native": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+          "sha256": "9487c35ec5c60edc65276a6458bf4f20d963c6c78c6fde4909adab3a0e758fd5"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_collection.png",
+          "imagePath": "ui/icons/icon_nav_collection",
+          "texturePath": "ui/icons/icon_nav_collection/texture",
+          "framePath": "ui/icons/icon_nav_collection/spriteFrame",
+          "imageUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8",
+          "textureUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@6c48a",
+          "frameUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+          "native": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+          "sha256": "8c476a620f5cd58165adbb2a09ef2907e46bec3800a759ee187940ae531ba55d"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_coin.png",
+          "imagePath": "ui/icons/icon_coin",
+          "texturePath": "ui/icons/icon_coin/texture",
+          "framePath": "ui/icons/icon_coin/spriteFrame",
+          "imageUuid": "47478113-55e5-5a3c-95fb-0770a417162c",
+          "textureUuid": "47478113-55e5-5a3c-95fb-0770a417162c@6c48a",
+          "frameUuid": "47478113-55e5-5a3c-95fb-0770a417162c@f9941",
+          "native": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+          "sha256": "1a75f4ada4ff6fa87d907c6e0615e7fbefd957f130dedc6534428bd680909f00"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_report.png",
+          "imagePath": "ui/icons/icon_report",
+          "texturePath": "ui/icons/icon_report/texture",
+          "framePath": "ui/icons/icon_report/spriteFrame",
+          "imageUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d",
+          "textureUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d@6c48a",
+          "frameUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941",
+          "native": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+          "sha256": "b02bb37a5a828cecb3362ffab53e7628c08c34c15fa85daf84a18e8864a4ec16"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_policy.png",
+          "imagePath": "ui/icons/icon_policy",
+          "texturePath": "ui/icons/icon_policy/texture",
+          "framePath": "ui/icons/icon_policy/spriteFrame",
+          "imageUuid": "e8c76214-b198-512e-929d-04b045745bf2",
+          "textureUuid": "e8c76214-b198-512e-929d-04b045745bf2@6c48a",
+          "frameUuid": "e8c76214-b198-512e-929d-04b045745bf2@f9941",
+          "native": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+          "sha256": "053bcc133f3ac92f02c1995a999af2248c666624b7eb42e8133ce617c95513fd"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_settings.png",
+          "imagePath": "ui/icons/icon_settings",
+          "texturePath": "ui/icons/icon_settings/texture",
+          "framePath": "ui/icons/icon_settings/spriteFrame",
+          "imageUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05",
+          "textureUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05@6c48a",
+          "frameUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941",
+          "native": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+          "sha256": "5201b1bce1bc72a010264b21dd8ae9b960525cf99cf172eb8d2a00ea5f82ac51"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_bait.png",
+          "imagePath": "ui/icons/icon_bait",
+          "texturePath": "ui/icons/icon_bait/texture",
+          "framePath": "ui/icons/icon_bait/spriteFrame",
+          "imageUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36",
+          "textureUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36@6c48a",
+          "frameUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941",
+          "native": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+          "sha256": "42a0dd396ab59860e60d3ff0d85546fd9e55952e0182a17f7b5350f240c75d2b"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_minnow.png",
+          "imagePath": "ui/fish/fish_minnow",
+          "texturePath": "ui/fish/fish_minnow/texture",
+          "framePath": "ui/fish/fish_minnow/spriteFrame",
+          "imageUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f",
+          "textureUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f@6c48a",
+          "frameUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941",
+          "native": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+          "sha256": "5c14d82524b06e5f45a9d8a47dfb233ace6fa9b6a21a11abf35f76dd9c760fd6"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_crucian.png",
+          "imagePath": "ui/fish/fish_crucian",
+          "texturePath": "ui/fish/fish_crucian/texture",
+          "framePath": "ui/fish/fish_crucian/spriteFrame",
+          "imageUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da",
+          "textureUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da@6c48a",
+          "frameUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941",
+          "native": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+          "sha256": "8200fc24c1b90bccee3dfeb7b98e3043a71886f9dcb4ee3f4fe847bc4a0ab669"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_carp.png",
+          "imagePath": "ui/fish/fish_carp",
+          "texturePath": "ui/fish/fish_carp/texture",
+          "framePath": "ui/fish/fish_carp/spriteFrame",
+          "imageUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e",
+          "textureUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e@6c48a",
+          "frameUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941",
+          "native": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+          "sha256": "5517415098a2ebbf1fcf1e0478856b8c0827d59d77c6ac60de00a5b30b125156"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_bitterling.png",
+          "imagePath": "ui/fish/fish_bitterling",
+          "texturePath": "ui/fish/fish_bitterling/texture",
+          "framePath": "ui/fish/fish_bitterling/spriteFrame",
+          "imageUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3",
+          "textureUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3@6c48a",
+          "frameUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941",
+          "native": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+          "sha256": "b50eb0925e8b52d75aa0154aac19f0997048b308ad3011b5518adf494fb3ad2f"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_bass.png",
+          "imagePath": "ui/fish/fish_bass",
+          "texturePath": "ui/fish/fish_bass/texture",
+          "framePath": "ui/fish/fish_bass/spriteFrame",
+          "imageUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3",
+          "textureUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3@6c48a",
+          "frameUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3@f9941",
+          "native": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+          "sha256": "b630751f3c39f461a347546b9897c9d1cd04e741c6f85a5fff5c044e1ac80153"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_koi.png",
+          "imagePath": "ui/fish/fish_koi",
+          "texturePath": "ui/fish/fish_koi/texture",
+          "framePath": "ui/fish/fish_koi/spriteFrame",
+          "imageUuid": "448ece41-a076-55d1-9a04-c918f841890b",
+          "textureUuid": "448ece41-a076-55d1-9a04-c918f841890b@6c48a",
+          "frameUuid": "448ece41-a076-55d1-9a04-c918f841890b@f9941",
+          "native": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+          "sha256": "3779a2992061ec978bb21c1078fcb748fc8de7f8480511ac3ab56f3672320594"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_catfish.png",
+          "imagePath": "ui/fish/fish_catfish",
+          "texturePath": "ui/fish/fish_catfish/texture",
+          "framePath": "ui/fish/fish_catfish/spriteFrame",
+          "imageUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c",
+          "textureUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c@6c48a",
+          "frameUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941",
+          "native": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+          "sha256": "7f75c53a3bf25d79425dcc07bf73d8f46e21d4476931d6e4b6ef7e0112744fc7"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_card_cream.png",
+          "imagePath": "ui/kit/ui_card_cream",
+          "texturePath": "ui/kit/ui_card_cream/texture",
+          "framePath": "ui/kit/ui_card_cream/spriteFrame",
+          "imageUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143",
+          "textureUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143@6c48a",
+          "frameUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941",
+          "native": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+          "sha256": "1509699d3da47cdd2782fe889b6afcbc29f71c6bce880b2b6f0cd1c90c502e0a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_well_linen.png",
+          "imagePath": "ui/kit/ui_well_linen",
+          "texturePath": "ui/kit/ui_well_linen/texture",
+          "framePath": "ui/kit/ui_well_linen/spriteFrame",
+          "imageUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d",
+          "textureUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d@6c48a",
+          "frameUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941",
+          "native": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+          "sha256": "bdab925ab65fdf4f49f37af8060d60ac7c24b20a651994e0f153a37e7be52b61"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_pill_frosted.png",
+          "imagePath": "ui/kit/ui_pill_frosted",
+          "texturePath": "ui/kit/ui_pill_frosted/texture",
+          "framePath": "ui/kit/ui_pill_frosted/spriteFrame",
+          "imageUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260",
+          "textureUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260@6c48a",
+          "frameUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941",
+          "native": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+          "sha256": "f820438845ac3fc32c991a0bfe77915c57f04aa58f97241fea446254aafe4bea"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_mint.png",
+          "imagePath": "ui/kit/ui_btn_mint",
+          "texturePath": "ui/kit/ui_btn_mint/texture",
+          "framePath": "ui/kit/ui_btn_mint/spriteFrame",
+          "imageUuid": "fbbeb043-52d4-516a-bc8f-520797077010",
+          "textureUuid": "fbbeb043-52d4-516a-bc8f-520797077010@6c48a",
+          "frameUuid": "fbbeb043-52d4-516a-bc8f-520797077010@f9941",
+          "native": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+          "sha256": "5f58c58373c4e9fe2671418e9ac8387213251934c21b181a8a125f2ff8cef059"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_gold.png",
+          "imagePath": "ui/kit/ui_btn_gold",
+          "texturePath": "ui/kit/ui_btn_gold/texture",
+          "framePath": "ui/kit/ui_btn_gold/spriteFrame",
+          "imageUuid": "45a73066-baab-5648-9210-06170435aceb",
+          "textureUuid": "45a73066-baab-5648-9210-06170435aceb@6c48a",
+          "frameUuid": "45a73066-baab-5648-9210-06170435aceb@f9941",
+          "native": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+          "sha256": "3c6b3af6e44dafb05b4e67729cf098665a6738b3f0eabb10b356a93467ecff27"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_coral.png",
+          "imagePath": "ui/kit/ui_btn_coral",
+          "texturePath": "ui/kit/ui_btn_coral/texture",
+          "framePath": "ui/kit/ui_btn_coral/spriteFrame",
+          "imageUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58",
+          "textureUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58@6c48a",
+          "frameUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941",
+          "native": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+          "sha256": "57efec91f1e132cdb46d7fb1766b495455ccd2989a821a46ac347606c66e5be1"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_neutral.png",
+          "imagePath": "ui/kit/ui_btn_neutral",
+          "texturePath": "ui/kit/ui_btn_neutral/texture",
+          "framePath": "ui/kit/ui_btn_neutral/spriteFrame",
+          "imageUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827",
+          "textureUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827@6c48a",
+          "frameUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941",
+          "native": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+          "sha256": "d96d5d8237de78fad1ece631255b8133df04d4f3363af603d6a2bc7b7c57883c"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_disabled.png",
+          "imagePath": "ui/kit/ui_btn_disabled",
+          "texturePath": "ui/kit/ui_btn_disabled/texture",
+          "framePath": "ui/kit/ui_btn_disabled/spriteFrame",
+          "imageUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed",
+          "textureUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed@6c48a",
+          "frameUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941",
+          "native": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+          "sha256": "6136da2b845adb803719358cbed657a3e85a8f76f4229459f207c703a0a8e3cf"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_signpost_wood.png",
+          "imagePath": "ui/kit/ui_signpost_wood",
+          "texturePath": "ui/kit/ui_signpost_wood/texture",
+          "framePath": "ui/kit/ui_signpost_wood/spriteFrame",
+          "imageUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14",
+          "textureUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14@6c48a",
+          "frameUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941",
+          "native": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+          "sha256": "99e01c4cf3a836df4f7d65004b702ab77fb43743543551048b1c2ed37326a3d9"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_progress_track.png",
+          "imagePath": "ui/kit/ui_progress_track",
+          "texturePath": "ui/kit/ui_progress_track/texture",
+          "framePath": "ui/kit/ui_progress_track/spriteFrame",
+          "imageUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06",
+          "textureUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06@6c48a",
+          "frameUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941",
+          "native": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+          "sha256": "c64f9a3e69267522b58f83aac3cd18b9421eb12fc13b5f27423030be691a0629"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_progress_fill.png",
+          "imagePath": "ui/kit/ui_progress_fill",
+          "texturePath": "ui/kit/ui_progress_fill/texture",
+          "framePath": "ui/kit/ui_progress_fill/spriteFrame",
+          "imageUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe",
+          "textureUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@6c48a",
+          "frameUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941",
+          "native": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+          "sha256": "eeaa9528533ca9dc1231e833c6679df75b070ecb86733954e42ed07606538f7b"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/favicon_source.png",
+          "imagePath": "ui/kit/favicon_source",
+          "texturePath": "ui/kit/favicon_source/texture",
+          "framePath": "ui/kit/favicon_source/spriteFrame",
+          "imageUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb",
+          "textureUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb@6c48a",
+          "frameUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb@f9941",
+          "native": "assets/resources/native/18/1811bc55-2a98-5682-adac-bc40c0f5afbb.png",
+          "sha256": "077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+        }
+      ]
+    },
+    "wechatgame": {
+      "bundleDigestSha256": "7a40bd388cad4d60a0aaa529d3457150143cf487fb305b9bbc8835e83b1d60d8",
+      "sourceInputsSha256": "eb25fb756467fa0507d6b4ff6ad9c71cbc2f64447023f4cfc42aab114131127a",
+      "stagingAssetsDigestSha256": "704980bfcad81c1be8342046e416cf0f7bab7830a98df3bdb6ebe04d2b251b04",
+      "stagingAssetsCount": 509,
+      "stagingEvidence": "Original provenance inventory digest and byte-identical source-to-final output. Normal build removes staging on exit.",
+      "uiPaths": 118,
+      "mappings": [
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/bg_pond_scene.png",
+          "imagePath": "ui/bg/bg_pond_scene",
+          "texturePath": "ui/bg/bg_pond_scene/texture",
+          "framePath": "ui/bg/bg_pond_scene/spriteFrame",
+          "imageUuid": "54929c6b-dc12-5d98-b40c-efe41b390611",
+          "textureUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@6c48a",
+          "frameUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@f9941",
+          "native": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+          "sha256": "3e4e3c3ae205040080ed09d93528e04676637964760664069e8997b090a91ed4"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/bg_river_scene.png",
+          "imagePath": "ui/bg/bg_river_scene",
+          "texturePath": "ui/bg/bg_river_scene/texture",
+          "framePath": "ui/bg/bg_river_scene/spriteFrame",
+          "imageUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc",
+          "textureUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@6c48a",
+          "frameUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+          "native": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+          "sha256": "db623ace3c0b52032d0d763933ebdcb9b6265d7328b2bbf34b2461a1584686a4"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_idle.png",
+          "imagePath": "ui/chars/char_angler_idle",
+          "texturePath": "ui/chars/char_angler_idle/texture",
+          "framePath": "ui/chars/char_angler_idle/spriteFrame",
+          "imageUuid": "01961ac7-ac54-5315-b170-3bff9a876596",
+          "textureUuid": "01961ac7-ac54-5315-b170-3bff9a876596@6c48a",
+          "frameUuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+          "native": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+          "sha256": "90ff5480a3870f3d2d768dcd585e7144a0583d170d4becad9167a33160d6609e"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_cast.png",
+          "imagePath": "ui/chars/char_angler_cast",
+          "texturePath": "ui/chars/char_angler_cast/texture",
+          "framePath": "ui/chars/char_angler_cast/spriteFrame",
+          "imageUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456",
+          "textureUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456@6c48a",
+          "frameUuid": "2c9784a6-dd65-5c8d-baf1-5b39fdddf456@f9941",
+          "native": "assets/resources/native/2c/2c9784a6-dd65-5c8d-baf1-5b39fdddf456.png",
+          "sha256": "d3ebaba7cd1eac92b07fe084cc12068aded4bdd37713793eadfe5474f0208b09"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_fight.png",
+          "imagePath": "ui/chars/char_angler_fight",
+          "texturePath": "ui/chars/char_angler_fight/texture",
+          "framePath": "ui/chars/char_angler_fight/spriteFrame",
+          "imageUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87",
+          "textureUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87@6c48a",
+          "frameUuid": "f757cd03-5b31-5d9d-b75e-c732584b2d87@f9941",
+          "native": "assets/resources/native/f7/f757cd03-5b31-5d9d-b75e-c732584b2d87.png",
+          "sha256": "5810d9ecff180bdc551ee73bbdf3b1419cb56c3c45af6b2a7a1875b34b16ade1"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_angler_rest.png",
+          "imagePath": "ui/chars/char_angler_rest",
+          "texturePath": "ui/chars/char_angler_rest/texture",
+          "framePath": "ui/chars/char_angler_rest/spriteFrame",
+          "imageUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222",
+          "textureUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222@6c48a",
+          "frameUuid": "cf3a887c-60f4-5716-aeca-9f1d4ea60222@f9941",
+          "native": "assets/resources/native/cf/cf3a887c-60f4-5716-aeca-9f1d4ea60222.png",
+          "sha256": "9f4b7913c33dacc21f82e9a2aa992970c342051de49e9eebcfc2fb9b2b8ec83a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/char_cat_sleep.png",
+          "imagePath": "ui/chars/char_cat_sleep",
+          "texturePath": "ui/chars/char_cat_sleep/texture",
+          "framePath": "ui/chars/char_cat_sleep/spriteFrame",
+          "imageUuid": "4fce79dd-317a-5677-95f2-e3d80575654d",
+          "textureUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@6c48a",
+          "frameUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+          "native": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+          "sha256": "7c197930b4ac4fe1591b2135e81d3f81b48c6111311881638f5c2e14110d3b69"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/prop_basket.png",
+          "imagePath": "ui/chars/prop_basket",
+          "texturePath": "ui/chars/prop_basket/texture",
+          "framePath": "ui/chars/prop_basket/spriteFrame",
+          "imageUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6",
+          "textureUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@6c48a",
+          "frameUuid": "4f9aae26-1968-5ce5-b827-1fbd81d441d6@f9941",
+          "native": "assets/resources/native/4f/4f9aae26-1968-5ce5-b827-1fbd81d441d6.png",
+          "sha256": "894a97e7fbcc1eee912e133f3765233b05068932d41ae2aa9219f1309cd1aede"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/chars/prop_bobber.png",
+          "imagePath": "ui/chars/prop_bobber",
+          "texturePath": "ui/chars/prop_bobber/texture",
+          "framePath": "ui/chars/prop_bobber/spriteFrame",
+          "imageUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9",
+          "textureUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@6c48a",
+          "frameUuid": "9a10e831-bd4d-5de9-9ec1-c44bda63fbb9@f9941",
+          "native": "assets/resources/native/9a/9a10e831-bd4d-5de9-9ec1-c44bda63fbb9.png",
+          "sha256": "acea3851e152450c76f14227810104ccf0b5da38d86030c32847f233ccef13c5"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/bg/fg_reeds.png",
+          "imagePath": "ui/bg/fg_reeds",
+          "texturePath": "ui/bg/fg_reeds/texture",
+          "framePath": "ui/bg/fg_reeds/spriteFrame",
+          "imageUuid": "c1564df2-963a-54f1-b639-e8942192ef69",
+          "textureUuid": "c1564df2-963a-54f1-b639-e8942192ef69@6c48a",
+          "frameUuid": "c1564df2-963a-54f1-b639-e8942192ef69@f9941",
+          "native": "assets/resources/native/c1/c1564df2-963a-54f1-b639-e8942192ef69.png",
+          "sha256": "7222c39f1858390e526ef4bd418b23700cea37ecc38d553dc58aa106afad0707"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_home.png",
+          "imagePath": "ui/icons/icon_nav_home",
+          "texturePath": "ui/icons/icon_nav_home/texture",
+          "framePath": "ui/icons/icon_nav_home/spriteFrame",
+          "imageUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025",
+          "textureUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@6c48a",
+          "frameUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+          "native": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+          "sha256": "285382ff5ec7e51e4b507b758fc5a0396000ec91cd543c38e8f3a871fdc7b005"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_keep.png",
+          "imagePath": "ui/icons/icon_nav_keep",
+          "texturePath": "ui/icons/icon_nav_keep/texture",
+          "framePath": "ui/icons/icon_nav_keep/spriteFrame",
+          "imageUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c",
+          "textureUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@6c48a",
+          "frameUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+          "native": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+          "sha256": "59e0472c9d07a5365c70680f3ba4ef55f80aca626abd392ca0108521467d903a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_gear.png",
+          "imagePath": "ui/icons/icon_nav_gear",
+          "texturePath": "ui/icons/icon_nav_gear/texture",
+          "framePath": "ui/icons/icon_nav_gear/spriteFrame",
+          "imageUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51",
+          "textureUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@6c48a",
+          "frameUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+          "native": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+          "sha256": "b8309366aef13af8ea8d2b5d418fcbb4202306b4bd94eafb29d1df5acaaf94e0"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_shop.png",
+          "imagePath": "ui/icons/icon_nav_shop",
+          "texturePath": "ui/icons/icon_nav_shop/texture",
+          "framePath": "ui/icons/icon_nav_shop/spriteFrame",
+          "imageUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6",
+          "textureUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@6c48a",
+          "frameUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+          "native": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+          "sha256": "9487c35ec5c60edc65276a6458bf4f20d963c6c78c6fde4909adab3a0e758fd5"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_nav_collection.png",
+          "imagePath": "ui/icons/icon_nav_collection",
+          "texturePath": "ui/icons/icon_nav_collection/texture",
+          "framePath": "ui/icons/icon_nav_collection/spriteFrame",
+          "imageUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8",
+          "textureUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@6c48a",
+          "frameUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+          "native": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+          "sha256": "8c476a620f5cd58165adbb2a09ef2907e46bec3800a759ee187940ae531ba55d"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_coin.png",
+          "imagePath": "ui/icons/icon_coin",
+          "texturePath": "ui/icons/icon_coin/texture",
+          "framePath": "ui/icons/icon_coin/spriteFrame",
+          "imageUuid": "47478113-55e5-5a3c-95fb-0770a417162c",
+          "textureUuid": "47478113-55e5-5a3c-95fb-0770a417162c@6c48a",
+          "frameUuid": "47478113-55e5-5a3c-95fb-0770a417162c@f9941",
+          "native": "assets/resources/native/47/47478113-55e5-5a3c-95fb-0770a417162c.png",
+          "sha256": "1a75f4ada4ff6fa87d907c6e0615e7fbefd957f130dedc6534428bd680909f00"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_report.png",
+          "imagePath": "ui/icons/icon_report",
+          "texturePath": "ui/icons/icon_report/texture",
+          "framePath": "ui/icons/icon_report/spriteFrame",
+          "imageUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d",
+          "textureUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d@6c48a",
+          "frameUuid": "92a76cc1-5f65-53e5-8f11-b57f1410e81d@f9941",
+          "native": "assets/resources/native/92/92a76cc1-5f65-53e5-8f11-b57f1410e81d.png",
+          "sha256": "b02bb37a5a828cecb3362ffab53e7628c08c34c15fa85daf84a18e8864a4ec16"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_policy.png",
+          "imagePath": "ui/icons/icon_policy",
+          "texturePath": "ui/icons/icon_policy/texture",
+          "framePath": "ui/icons/icon_policy/spriteFrame",
+          "imageUuid": "e8c76214-b198-512e-929d-04b045745bf2",
+          "textureUuid": "e8c76214-b198-512e-929d-04b045745bf2@6c48a",
+          "frameUuid": "e8c76214-b198-512e-929d-04b045745bf2@f9941",
+          "native": "assets/resources/native/e8/e8c76214-b198-512e-929d-04b045745bf2.png",
+          "sha256": "053bcc133f3ac92f02c1995a999af2248c666624b7eb42e8133ce617c95513fd"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_settings.png",
+          "imagePath": "ui/icons/icon_settings",
+          "texturePath": "ui/icons/icon_settings/texture",
+          "framePath": "ui/icons/icon_settings/spriteFrame",
+          "imageUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05",
+          "textureUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05@6c48a",
+          "frameUuid": "872c32ca-f82e-5838-bc32-1b34dd6d5f05@f9941",
+          "native": "assets/resources/native/87/872c32ca-f82e-5838-bc32-1b34dd6d5f05.png",
+          "sha256": "5201b1bce1bc72a010264b21dd8ae9b960525cf99cf172eb8d2a00ea5f82ac51"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/icons/icon_bait.png",
+          "imagePath": "ui/icons/icon_bait",
+          "texturePath": "ui/icons/icon_bait/texture",
+          "framePath": "ui/icons/icon_bait/spriteFrame",
+          "imageUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36",
+          "textureUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36@6c48a",
+          "frameUuid": "ab42f771-c1b8-5575-84e3-71a5f4b12e36@f9941",
+          "native": "assets/resources/native/ab/ab42f771-c1b8-5575-84e3-71a5f4b12e36.png",
+          "sha256": "42a0dd396ab59860e60d3ff0d85546fd9e55952e0182a17f7b5350f240c75d2b"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_minnow.png",
+          "imagePath": "ui/fish/fish_minnow",
+          "texturePath": "ui/fish/fish_minnow/texture",
+          "framePath": "ui/fish/fish_minnow/spriteFrame",
+          "imageUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f",
+          "textureUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f@6c48a",
+          "frameUuid": "79e1ba2d-3cd3-5407-bee6-39cf40ac606f@f9941",
+          "native": "assets/resources/native/79/79e1ba2d-3cd3-5407-bee6-39cf40ac606f.png",
+          "sha256": "5c14d82524b06e5f45a9d8a47dfb233ace6fa9b6a21a11abf35f76dd9c760fd6"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_crucian.png",
+          "imagePath": "ui/fish/fish_crucian",
+          "texturePath": "ui/fish/fish_crucian/texture",
+          "framePath": "ui/fish/fish_crucian/spriteFrame",
+          "imageUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da",
+          "textureUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da@6c48a",
+          "frameUuid": "0535bc05-0024-5ed6-93d2-37d5f1ce08da@f9941",
+          "native": "assets/resources/native/05/0535bc05-0024-5ed6-93d2-37d5f1ce08da.png",
+          "sha256": "8200fc24c1b90bccee3dfeb7b98e3043a71886f9dcb4ee3f4fe847bc4a0ab669"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_carp.png",
+          "imagePath": "ui/fish/fish_carp",
+          "texturePath": "ui/fish/fish_carp/texture",
+          "framePath": "ui/fish/fish_carp/spriteFrame",
+          "imageUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e",
+          "textureUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e@6c48a",
+          "frameUuid": "e1e12057-6e4e-5e2b-b95d-1fc58843af4e@f9941",
+          "native": "assets/resources/native/e1/e1e12057-6e4e-5e2b-b95d-1fc58843af4e.png",
+          "sha256": "5517415098a2ebbf1fcf1e0478856b8c0827d59d77c6ac60de00a5b30b125156"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_bitterling.png",
+          "imagePath": "ui/fish/fish_bitterling",
+          "texturePath": "ui/fish/fish_bitterling/texture",
+          "framePath": "ui/fish/fish_bitterling/spriteFrame",
+          "imageUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3",
+          "textureUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3@6c48a",
+          "frameUuid": "cf166c10-79a5-560d-aa80-6ce62fed22d3@f9941",
+          "native": "assets/resources/native/cf/cf166c10-79a5-560d-aa80-6ce62fed22d3.png",
+          "sha256": "b50eb0925e8b52d75aa0154aac19f0997048b308ad3011b5518adf494fb3ad2f"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_bass.png",
+          "imagePath": "ui/fish/fish_bass",
+          "texturePath": "ui/fish/fish_bass/texture",
+          "framePath": "ui/fish/fish_bass/spriteFrame",
+          "imageUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3",
+          "textureUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3@6c48a",
+          "frameUuid": "6fb5be62-60e1-5180-9822-585090ed1ae3@f9941",
+          "native": "assets/resources/native/6f/6fb5be62-60e1-5180-9822-585090ed1ae3.png",
+          "sha256": "b630751f3c39f461a347546b9897c9d1cd04e741c6f85a5fff5c044e1ac80153"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_koi.png",
+          "imagePath": "ui/fish/fish_koi",
+          "texturePath": "ui/fish/fish_koi/texture",
+          "framePath": "ui/fish/fish_koi/spriteFrame",
+          "imageUuid": "448ece41-a076-55d1-9a04-c918f841890b",
+          "textureUuid": "448ece41-a076-55d1-9a04-c918f841890b@6c48a",
+          "frameUuid": "448ece41-a076-55d1-9a04-c918f841890b@f9941",
+          "native": "assets/resources/native/44/448ece41-a076-55d1-9a04-c918f841890b.png",
+          "sha256": "3779a2992061ec978bb21c1078fcb748fc8de7f8480511ac3ab56f3672320594"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/fish/fish_catfish.png",
+          "imagePath": "ui/fish/fish_catfish",
+          "texturePath": "ui/fish/fish_catfish/texture",
+          "framePath": "ui/fish/fish_catfish/spriteFrame",
+          "imageUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c",
+          "textureUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c@6c48a",
+          "frameUuid": "08f29ede-ea17-59fb-8af3-96bd39ee948c@f9941",
+          "native": "assets/resources/native/08/08f29ede-ea17-59fb-8af3-96bd39ee948c.png",
+          "sha256": "7f75c53a3bf25d79425dcc07bf73d8f46e21d4476931d6e4b6ef7e0112744fc7"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_card_cream.png",
+          "imagePath": "ui/kit/ui_card_cream",
+          "texturePath": "ui/kit/ui_card_cream/texture",
+          "framePath": "ui/kit/ui_card_cream/spriteFrame",
+          "imageUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143",
+          "textureUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143@6c48a",
+          "frameUuid": "fac65fdd-5404-56c6-a3d0-23bfa3246143@f9941",
+          "native": "assets/resources/native/fa/fac65fdd-5404-56c6-a3d0-23bfa3246143.png",
+          "sha256": "1509699d3da47cdd2782fe889b6afcbc29f71c6bce880b2b6f0cd1c90c502e0a"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_well_linen.png",
+          "imagePath": "ui/kit/ui_well_linen",
+          "texturePath": "ui/kit/ui_well_linen/texture",
+          "framePath": "ui/kit/ui_well_linen/spriteFrame",
+          "imageUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d",
+          "textureUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d@6c48a",
+          "frameUuid": "b10a2f20-7aa2-5003-a0d3-d1688052c48d@f9941",
+          "native": "assets/resources/native/b1/b10a2f20-7aa2-5003-a0d3-d1688052c48d.png",
+          "sha256": "bdab925ab65fdf4f49f37af8060d60ac7c24b20a651994e0f153a37e7be52b61"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_pill_frosted.png",
+          "imagePath": "ui/kit/ui_pill_frosted",
+          "texturePath": "ui/kit/ui_pill_frosted/texture",
+          "framePath": "ui/kit/ui_pill_frosted/spriteFrame",
+          "imageUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260",
+          "textureUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260@6c48a",
+          "frameUuid": "4cd0beed-7a56-51fa-9146-1c21dba6a260@f9941",
+          "native": "assets/resources/native/4c/4cd0beed-7a56-51fa-9146-1c21dba6a260.png",
+          "sha256": "f820438845ac3fc32c991a0bfe77915c57f04aa58f97241fea446254aafe4bea"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_mint.png",
+          "imagePath": "ui/kit/ui_btn_mint",
+          "texturePath": "ui/kit/ui_btn_mint/texture",
+          "framePath": "ui/kit/ui_btn_mint/spriteFrame",
+          "imageUuid": "fbbeb043-52d4-516a-bc8f-520797077010",
+          "textureUuid": "fbbeb043-52d4-516a-bc8f-520797077010@6c48a",
+          "frameUuid": "fbbeb043-52d4-516a-bc8f-520797077010@f9941",
+          "native": "assets/resources/native/fb/fbbeb043-52d4-516a-bc8f-520797077010.png",
+          "sha256": "5f58c58373c4e9fe2671418e9ac8387213251934c21b181a8a125f2ff8cef059"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_gold.png",
+          "imagePath": "ui/kit/ui_btn_gold",
+          "texturePath": "ui/kit/ui_btn_gold/texture",
+          "framePath": "ui/kit/ui_btn_gold/spriteFrame",
+          "imageUuid": "45a73066-baab-5648-9210-06170435aceb",
+          "textureUuid": "45a73066-baab-5648-9210-06170435aceb@6c48a",
+          "frameUuid": "45a73066-baab-5648-9210-06170435aceb@f9941",
+          "native": "assets/resources/native/45/45a73066-baab-5648-9210-06170435aceb.png",
+          "sha256": "3c6b3af6e44dafb05b4e67729cf098665a6738b3f0eabb10b356a93467ecff27"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_coral.png",
+          "imagePath": "ui/kit/ui_btn_coral",
+          "texturePath": "ui/kit/ui_btn_coral/texture",
+          "framePath": "ui/kit/ui_btn_coral/spriteFrame",
+          "imageUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58",
+          "textureUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58@6c48a",
+          "frameUuid": "33dbb46f-8e44-5715-9b1d-2c366dadab58@f9941",
+          "native": "assets/resources/native/33/33dbb46f-8e44-5715-9b1d-2c366dadab58.png",
+          "sha256": "57efec91f1e132cdb46d7fb1766b495455ccd2989a821a46ac347606c66e5be1"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_neutral.png",
+          "imagePath": "ui/kit/ui_btn_neutral",
+          "texturePath": "ui/kit/ui_btn_neutral/texture",
+          "framePath": "ui/kit/ui_btn_neutral/spriteFrame",
+          "imageUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827",
+          "textureUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827@6c48a",
+          "frameUuid": "1eccd3d4-cead-5bd4-a4ae-ef50add39827@f9941",
+          "native": "assets/resources/native/1e/1eccd3d4-cead-5bd4-a4ae-ef50add39827.png",
+          "sha256": "d96d5d8237de78fad1ece631255b8133df04d4f3363af603d6a2bc7b7c57883c"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_btn_disabled.png",
+          "imagePath": "ui/kit/ui_btn_disabled",
+          "texturePath": "ui/kit/ui_btn_disabled/texture",
+          "framePath": "ui/kit/ui_btn_disabled/spriteFrame",
+          "imageUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed",
+          "textureUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed@6c48a",
+          "frameUuid": "833c2e01-e1c5-59d2-9dc5-bb803c929aed@f9941",
+          "native": "assets/resources/native/83/833c2e01-e1c5-59d2-9dc5-bb803c929aed.png",
+          "sha256": "6136da2b845adb803719358cbed657a3e85a8f76f4229459f207c703a0a8e3cf"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_signpost_wood.png",
+          "imagePath": "ui/kit/ui_signpost_wood",
+          "texturePath": "ui/kit/ui_signpost_wood/texture",
+          "framePath": "ui/kit/ui_signpost_wood/spriteFrame",
+          "imageUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14",
+          "textureUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14@6c48a",
+          "frameUuid": "993380e5-7b8f-58eb-9434-ea8793ed7c14@f9941",
+          "native": "assets/resources/native/99/993380e5-7b8f-58eb-9434-ea8793ed7c14.png",
+          "sha256": "99e01c4cf3a836df4f7d65004b702ab77fb43743543551048b1c2ed37326a3d9"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_progress_track.png",
+          "imagePath": "ui/kit/ui_progress_track",
+          "texturePath": "ui/kit/ui_progress_track/texture",
+          "framePath": "ui/kit/ui_progress_track/spriteFrame",
+          "imageUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06",
+          "textureUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06@6c48a",
+          "frameUuid": "3e1c0232-00d5-53b0-a555-8e45e02aec06@f9941",
+          "native": "assets/resources/native/3e/3e1c0232-00d5-53b0-a555-8e45e02aec06.png",
+          "sha256": "c64f9a3e69267522b58f83aac3cd18b9421eb12fc13b5f27423030be691a0629"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/ui_progress_fill.png",
+          "imagePath": "ui/kit/ui_progress_fill",
+          "texturePath": "ui/kit/ui_progress_fill/texture",
+          "framePath": "ui/kit/ui_progress_fill/spriteFrame",
+          "imageUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe",
+          "textureUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@6c48a",
+          "frameUuid": "1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe@f9941",
+          "native": "assets/resources/native/1f/1f50b5f9-ffd7-57e6-82a5-b72e5d80c6fe.png",
+          "sha256": "eeaa9528533ca9dc1231e833c6679df75b070ecb86733954e42ed07606538f7b"
+        },
+        {
+          "sourcePath": "apps/game-client/assets/resources/ui/kit/favicon_source.png",
+          "imagePath": "ui/kit/favicon_source",
+          "texturePath": "ui/kit/favicon_source/texture",
+          "framePath": "ui/kit/favicon_source/spriteFrame",
+          "imageUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb",
+          "textureUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb@6c48a",
+          "frameUuid": "1811bc55-2a98-5682-adac-bc40c0f5afbb@f9941",
+          "native": "assets/resources/native/18/1811bc55-2a98-5682-adac-bc40c0f5afbb.png",
+          "sha256": "077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+        }
+      ]
+    }
+  },
+  "originalA": {
+    "readOnlyLocalBundleConfig": "E:/idle-fishing-fe-ui-001-a-build/apps/game-client/build/web-mobile-fe003-dev/assets/resources/config.json",
+    "configSha256": "2e1cf948854b4cfbb6e13df0cac7bca0f68a758ca0500184fb6fb2d42f5a6e46",
+    "uiPaths": 0
+  },
+  "browserVisibleResources": {
+    "430x900": [
+      {
+        "node": "SceneBgArt",
+        "frameUuid": "54929c6b-dc12-5d98-b40c-efe41b390611@f9941",
+        "assetKey": "ui/bg/bg_pond_scene/spriteFrame",
+        "native": "assets/resources/native/54/54929c6b-dc12-5d98-b40c-efe41b390611.png",
+        "sha256": "3e4e3c3ae205040080ed09d93528e04676637964760664069e8997b090a91ed4",
+        "httpStatus": 200
+      },
+      {
+        "node": "CharAngler",
+        "frameUuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+        "assetKey": "ui/chars/char_angler_idle/spriteFrame",
+        "native": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+        "sha256": "90ff5480a3870f3d2d768dcd585e7144a0583d170d4becad9167a33160d6609e",
+        "httpStatus": 200
+      },
+      {
+        "node": "DecorCatSleep",
+        "frameUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+        "assetKey": "ui/chars/char_cat_sleep/spriteFrame",
+        "native": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+        "sha256": "7c197930b4ac4fe1591b2135e81d3f81b48c6111311881638f5c2e14110d3b69",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_home",
+        "frameUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+        "assetKey": "ui/icons/icon_nav_home/spriteFrame",
+        "native": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+        "sha256": "285382ff5ec7e51e4b507b758fc5a0396000ec91cd543c38e8f3a871fdc7b005",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_keep",
+        "frameUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+        "assetKey": "ui/icons/icon_nav_keep/spriteFrame",
+        "native": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+        "sha256": "59e0472c9d07a5365c70680f3ba4ef55f80aca626abd392ca0108521467d903a",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_gear",
+        "frameUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+        "assetKey": "ui/icons/icon_nav_gear/spriteFrame",
+        "native": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+        "sha256": "b8309366aef13af8ea8d2b5d418fcbb4202306b4bd94eafb29d1df5acaaf94e0",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_shop",
+        "frameUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+        "assetKey": "ui/icons/icon_nav_shop/spriteFrame",
+        "native": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+        "sha256": "9487c35ec5c60edc65276a6458bf4f20d963c6c78c6fde4909adab3a0e758fd5",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_collection",
+        "frameUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+        "assetKey": "ui/icons/icon_nav_collection/spriteFrame",
+        "native": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+        "sha256": "8c476a620f5cd58165adbb2a09ef2907e46bec3800a759ee187940ae531ba55d",
+        "httpStatus": 200
+      }
+    ],
+    "360x640": [
+      {
+        "node": "SceneBgArt",
+        "frameUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+        "assetKey": "ui/bg/bg_river_scene/spriteFrame",
+        "native": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+        "sha256": "db623ace3c0b52032d0d763933ebdcb9b6265d7328b2bbf34b2461a1584686a4",
+        "httpStatus": 200
+      },
+      {
+        "node": "CharAngler",
+        "frameUuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+        "assetKey": "ui/chars/char_angler_idle/spriteFrame",
+        "native": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+        "sha256": "90ff5480a3870f3d2d768dcd585e7144a0583d170d4becad9167a33160d6609e",
+        "httpStatus": 200
+      },
+      {
+        "node": "DecorCatSleep",
+        "frameUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+        "assetKey": "ui/chars/char_cat_sleep/spriteFrame",
+        "native": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+        "sha256": "7c197930b4ac4fe1591b2135e81d3f81b48c6111311881638f5c2e14110d3b69",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_home",
+        "frameUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+        "assetKey": "ui/icons/icon_nav_home/spriteFrame",
+        "native": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+        "sha256": "285382ff5ec7e51e4b507b758fc5a0396000ec91cd543c38e8f3a871fdc7b005",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_keep",
+        "frameUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+        "assetKey": "ui/icons/icon_nav_keep/spriteFrame",
+        "native": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+        "sha256": "59e0472c9d07a5365c70680f3ba4ef55f80aca626abd392ca0108521467d903a",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_gear",
+        "frameUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+        "assetKey": "ui/icons/icon_nav_gear/spriteFrame",
+        "native": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+        "sha256": "b8309366aef13af8ea8d2b5d418fcbb4202306b4bd94eafb29d1df5acaaf94e0",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_shop",
+        "frameUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+        "assetKey": "ui/icons/icon_nav_shop/spriteFrame",
+        "native": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+        "sha256": "9487c35ec5c60edc65276a6458bf4f20d963c6c78c6fde4909adab3a0e758fd5",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_collection",
+        "frameUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+        "assetKey": "ui/icons/icon_nav_collection/spriteFrame",
+        "native": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+        "sha256": "8c476a620f5cd58165adbb2a09ef2907e46bec3800a759ee187940ae531ba55d",
+        "httpStatus": 200
+      }
+    ],
+    "320x568": [
+      {
+        "node": "SceneBgArt",
+        "frameUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+        "assetKey": "ui/bg/bg_river_scene/spriteFrame",
+        "native": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+        "sha256": "db623ace3c0b52032d0d763933ebdcb9b6265d7328b2bbf34b2461a1584686a4",
+        "httpStatus": 200
+      },
+      {
+        "node": "CharAngler",
+        "frameUuid": "01961ac7-ac54-5315-b170-3bff9a876596@f9941",
+        "assetKey": "ui/chars/char_angler_idle/spriteFrame",
+        "native": "assets/resources/native/01/01961ac7-ac54-5315-b170-3bff9a876596.png",
+        "sha256": "90ff5480a3870f3d2d768dcd585e7144a0583d170d4becad9167a33160d6609e",
+        "httpStatus": 200
+      },
+      {
+        "node": "DecorCatSleep",
+        "frameUuid": "4fce79dd-317a-5677-95f2-e3d80575654d@f9941",
+        "assetKey": "ui/chars/char_cat_sleep/spriteFrame",
+        "native": "assets/resources/native/4f/4fce79dd-317a-5677-95f2-e3d80575654d.png",
+        "sha256": "7c197930b4ac4fe1591b2135e81d3f81b48c6111311881638f5c2e14110d3b69",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_home",
+        "frameUuid": "b9e118c3-52c0-59cc-90d7-b6e69fcad025@f9941",
+        "assetKey": "ui/icons/icon_nav_home/spriteFrame",
+        "native": "assets/resources/native/b9/b9e118c3-52c0-59cc-90d7-b6e69fcad025.png",
+        "sha256": "285382ff5ec7e51e4b507b758fc5a0396000ec91cd543c38e8f3a871fdc7b005",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_keep",
+        "frameUuid": "33865fca-2812-58d6-82a6-921d99fc9b5c@f9941",
+        "assetKey": "ui/icons/icon_nav_keep/spriteFrame",
+        "native": "assets/resources/native/33/33865fca-2812-58d6-82a6-921d99fc9b5c.png",
+        "sha256": "59e0472c9d07a5365c70680f3ba4ef55f80aca626abd392ca0108521467d903a",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_gear",
+        "frameUuid": "59aaaf47-e5c5-5cd8-abea-6fe468694f51@f9941",
+        "assetKey": "ui/icons/icon_nav_gear/spriteFrame",
+        "native": "assets/resources/native/59/59aaaf47-e5c5-5cd8-abea-6fe468694f51.png",
+        "sha256": "b8309366aef13af8ea8d2b5d418fcbb4202306b4bd94eafb29d1df5acaaf94e0",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_shop",
+        "frameUuid": "11b5188b-e72a-5e09-a0b6-9bdbb1168cd6@f9941",
+        "assetKey": "ui/icons/icon_nav_shop/spriteFrame",
+        "native": "assets/resources/native/11/11b5188b-e72a-5e09-a0b6-9bdbb1168cd6.png",
+        "sha256": "9487c35ec5c60edc65276a6458bf4f20d963c6c78c6fde4909adab3a0e758fd5",
+        "httpStatus": 200
+      },
+      {
+        "node": "icon_nav_collection",
+        "frameUuid": "a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8@f9941",
+        "assetKey": "ui/icons/icon_nav_collection/spriteFrame",
+        "native": "assets/resources/native/a5/a5e31f19-5a9e-5b57-ba9a-2771b0a40bf8.png",
+        "sha256": "8c476a620f5cd58165adbb2a09ef2907e46bec3800a759ee187940ae531ba55d",
+        "httpStatus": 200
+      }
+    ],
+    "river": {
+      "node": "SceneBgArt",
+      "frameUuid": "d3fc2f9e-f385-52e1-89a5-cc387cc66efc@f9941",
+      "assetKey": "ui/bg/bg_river_scene/spriteFrame",
+      "native": "assets/resources/native/d3/d3fc2f9e-f385-52e1-89a5-cc387cc66efc.png",
+      "sha256": "db623ace3c0b52032d0d763933ebdcb9b6265d7328b2bbf34b2461a1584686a4",
+      "httpStatus": 200
+    }
+  }
+}
