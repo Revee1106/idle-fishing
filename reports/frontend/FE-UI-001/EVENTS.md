@@ -226,3 +226,24 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 角色不变：Gemini Neon High（原核验 Gemini 4 Neon (High)，原会话 169ea1b6-a633-4257-986d-ce402b8b66d4）唯一 UI、图像、美术、交互、表现层及本专项测试作者。Codex GPT-6.2 Sol High（原宿主 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea）继续唯一串行工程同步、接手归档、原样提交、实际构建验证和证据，不设计或修改 UI/测试、不代修。GPT-6.2 主控自述，实际子档位/会话 UNKNOWN；本次只归档裁决及授权，完成即停止写入。额度均 UNKNOWN，正式独审 UNASSIGNED，独立性不降低，DeepSeek 无本轮授权。
 - PM-002 §5：负责人本次明确确认原执行模型及会话，未同步关键治理变更 NONE，覆盖上述已核验报告基线及本次 C 接手授权；实际本地状态/能力和宿主须由 Codex 核验，主控本地 NOT_RUN。后续中断、未知变更、再次接手按 §5 确认，不把本次确认永久沿用。
 - 当前 B 已接受，C 状态 FE_UI_001_CHECKPOINT_C_AUTHORIZED / HANDOFF_PENDING。待本事件推送读回、Codex 正常快进同步、动态材料与实际 Gemini 接手记录推送读回后方可实施，未同步不越门禁。历史六目标总控、web-mobile-s0、favicon、微信开发者工具/真机、完整性能及原 NOT_RUN 不变；不启动 D、正式独审、冻结、合并 main、tag、BE-010 或其他任务。实际归档 SHA 及远端同步以独立读回为准。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-C-HANDOFF-01 · 2026-12-13 20:03:16 Asia/Taipei
+
+- FE-UI-001 Checkpoint C 工程接手。依据 FE-UI-001-OWNER-CHECKPOINT-C-AUTH-01、[C 正式任务书](CHECKPOINT_C_TASK.md)、[原任务书](TASK.md) §3–7 与 PM-002 §2–5。负责人本次已确认原执行模型与会话及未同步关键治理变更 NONE。负责人接受 B/B-R1、关闭 FE-UI-001-B-R1-01，B-R2 未安排。历史 B 问题及原验证证据保留。
+
+- Codex GPT-6.2 Sol High 接收主控已归档授权，实际宿主 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea，服务档位与额度 UNKNOWN。Codex 仅执行串行工程同步、归档、Gemini 成果原样提交和固定候选构建验证。GPT-6.2 主控继续负责授权与预审，正式独审 UNASSIGNED，DeepSeek 无本轮执行授权。
+
+- 独立读回规范分支 dev/fe-ui-001 授权 501c8794976b91af3c30edf0d9dd52cb37bdecd8，单父 B-R1 工程报告 03a058cd2051c3736701dd03e8aa25bc592288fb，其单父为固定代码 9eded8c2c387cdd62ff7a6d2bee498bb1259ca28。授权差异只有 CHECKPOINT_C_TASK.md 与 EVENTS.md。枚举 56 个 heads，main cffdf148d2693914326aba8696452d2f55058572 持久指针已核对。BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4 为祖先，归档 f152de61fd5a4adeba14991e5dc3489d92eb0105，保护范围零差异。BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 保持暂停。FE-003、UI-001、P0、PM-004 固定材料按任务书与清单原样保留。
+
+- 开发工作区 E:\idle-fishing-fe-ui-001 从 03a058cd2051c3736701dd03e8aa25bc592288fb 快进至 501c8794976b91af3c30edf0d9dd52cb37bdecd8，干净无 stash。外部材料 E:\idle-fishing-fe-ui-001-materials 已核验至授权基线，共 114 份（101 固定、13 动态），固定清单 SHA-256 034e8b3d25c6958040731f6cf9de6dc4716064a9ca6694c25841f4ccaffa2f78，授权阶段完整清单 SHA-256 733f7d1e8814ec737bc14bb0c363d965a7c6910dab6808e58e0216b79638e281。A、A-R1、B、B-R1 原有证据分别复算 17、44、80、83 项。
+
+## FE-UI-001-GEMINI-CHECKPOINT-C-CONTINUITY-01 · 2026-12-13 20:03:16 Asia/Taipei
+
+- Checkpoint C 延续既有原会话的串行接手。Gemini Neon High 原平台 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，额度与单独服务档位 UNKNOWN。依据负责人本次确认、已归档 [Gemini 原始接手声明](GEMINI_HANDOFF.md)（SHA-256 601ee9d6ef2f3496b8978829cc323a8c9d8b793b931056cb033f7fb9145b20fb）与同会话 B-R1 的实际本地交付衔接。此事件为 Codex 接手衔接记录，Gemini 原始自述照原件保存。
+
+- 当前宿主已确认 E:\idle-fishing-fe-ui-001\apps\game-client 为可读的 Cocos Creator 3.8.8 工程，真实 MainGameShellView.ts 读写句柄及 64 字节读取通过，写入 0 字节且前后哈希一致。原 Gemini 工程读写实测和同会话交付记录继续有效。
+
+- Gemini 是唯一 UI、图像、美术、交互、表现层及本专项测试实现者，按 C-V01～08 和任务书白名单开展实现。Codex 为唯一 Git 提交与推送者，最终接手提交独立读回并同步本地工作区及材料后结束本阶段写入，再由 Gemini 串行修改真实工程。两条事件的归档 SHA 与最终 HEAD 以独立远端读回记录为准。
+
+- 保留历史六目标总控未通过、web-mobile-s0 未构建、favicon 404、微信开发者工具、微信真机、完整性能及 D 阶段未执行项。本阶段仅工程交接，C 构建、实测和候选验证待 Gemini 首次交付与 PM-002 §5 当次确认。保护后端、公共契约、正式配置、冻结运行时、构建门禁和历史证据。BE-010 暂停，Checkpoint D、正式独审、冻结、合并 main 与 tag 均需另行授权。
