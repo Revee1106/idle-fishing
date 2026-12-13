@@ -154,3 +154,23 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - Gemini 原始 10 文件及报告原样固定候选 39e3219a7b188890a1d4965131ef8475d553675c，单父 ddf99949093da852dcd49545249652141f03d5fa，受保护路径零差异。三目标从冻结 BE-009 重建，160 文件指纹 3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9。两项类型检查、专项 11/11、历史回归 136/136、三目标构建、来源及隔离、微信静态均通过。
 - B-V01 逐笔经济和 B-V02 满仓与待处理恢复 PASS，B-V04 三尺寸操作 PASS，B-V05 工程与回归 PASS。B-V03 批售保护操作实测符合，整体 FAIL，原因是「全选」及确认复核只查首 20 条普通鱼，不能覆盖更大鱼护的全部合格鱼。工程状态 FE_UI_001_CHECKPOINT_B_REWORK_REQUIRED。详见 [工程验证报告](CHECKPOINT_B_VERIFICATION.md) 及 [证据 SHA-256](evidence/checkpoint-b/SHA256SUMS.txt)。
 - 保留历史六目标总控、web-mobile-s0、favicon、微信开发者工具、微信真机与性能等未关闭或未执行事项。BE-010 继续暂停，Checkpoint C/D 未启动。等待主控和负责人裁决。归档提交与实际 GitHub 同步结果以独立远端读回为准。
+
+
+## FE-UI-001-OWNER-B-R1-AUTH-01 · 2026-12-13 Asia/Taipei（本次主控核验时间 18:15，授权原消息具体秒 UNKNOWN）
+
+- 负责人原文：
+
+> 接受 Checkpoint B 工程验证结论，授权 Gemini Neon High 执行 FE-UI-001 CHECKPOINT-B-R1 定点整改，仅修复跨分页批量出售完整性及相关测试。
+> 
+> Codex GPT-6.2 Sol High 继续负责工程同步、接手归档、固定候选验证及 GitHub 同步，禁止修改 UI 或代为整改。
+> 
+> 固定接手基线为 673f85efcd299761f878b1b03889771af51c9d2d，固定原代码候选为 39e3219a7b188890a1d4965131ef8475d553675c。
+> 
+> 未同步关键治理变更 NONE。沿用原执行模型及会话。
+> 
+> 授权主控制定正式定点整改任务书并归档本次授权。BE-010 继续暂停，不修改后端、公共契约及正式配置，不启动 C/D，不冻结、不合并、不创建 tag。
+
+- 负责人接受 FE-UI-001-CODEX-CHECKPOINT-B-VERIFICATION-01，维持原 B REWORK_REQUIRED，授权同一任务 B-R1 仅关闭 FE-UI-001-B-R1-01（原报告 B-01）；不是 B 整体通过或其他任务授权。依据 [CHECKPOINT_B_R1_TASK.md](CHECKPOINT_B_R1_TASK.md)、TASK.md §3–7、PM-002 §2–5、FE-UI-001-OWNER-UI-EXCLUSIVITY-01。B-V01/02/04/05 PASS、B-V03 FAIL 原报告/证据保持。主控已核对原固定源码两处 limit:20 与公开分页 revision/limit 契约，25 格原真实观察未取得逐条资格清点，不虚报实际漏选数。验收 BR1-01～08、白名单、停止条件详见本轮任务书；不扩大原任务或后端权限。
+- 无角色变更。Gemini Neon High（原核验 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4）继续独占 UI、图像、美术、交互、表现层及本轮整改测试；Codex GPT-6.2 Sol High（原宿主 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea）继续串行工作区同步、接手归档、原样固定提交、构建、客观验证及远端核验，不修改 UI/测试、不代修。GPT-6.2 主控自述，本次子档位/会话 UNKNOWN，仅获本轮任务书与授权归档权，归档后停止写入。额度均 UNKNOWN；负责人本次确认沿用原实际执行模型及会话，实际接手核验仍须完成。DeepSeek 本轮无授权，正式独审 UNASSIGNED，独立性不降低。
+- 固定远端接手基线 673f85efcd299761f878b1b03889771af51c9d2d（单父原代码 39e3219a7b188890a1d4965131ef8475d553675c）；main cffdf148d2693914326aba8696452d2f55058572；BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停；其余固定输入见任务书。主控已枚举 56 heads，核对实际 main 指针和任务 HEAD，旧任务书/事件不改写。负责人本次明确确认未同步关键治理变更 NONE，关联上述基线、本次授权及原模型会话，限本轮接手；后续中断、漂移、未知变更或再次交接按 §5 确认。主控本地工作区、实际构建/测试 NOT_RUN。
+- 状态 FE_UI_001_CHECKPOINT_B_R1_AUTHORIZED / HANDOFF_PENDING。已完成原 B 交付及主控只读复核、本轮任务和授权制定；待本次远端归档读回、Codex 实际同步/接手核验及 Gemini 衔接归档、实现、定向验证。只允许本次主控新增 CHECKPOINT_B_R1_TASK.md 与追加 EVENTS.md；不改任何代码、原任务书、历史证据或 main。完成归档读回后由 Codex 串行接手，未核验不得修改实现。禁止启动 C/D、BE-010、正式独审、冻结、合并 main 或 tag；未完成历史门禁照旧保留。实际归档 SHA/远端 HEAD 以外部独立读回为准。
