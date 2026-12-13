@@ -309,3 +309,20 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 当前宿主核验真实 Cocos Creator 3.8.8 工程 E:\idle-fishing-fe-ui-001\apps\game-client，对实际 SaveAndReportsPanel.ts 打开读写句柄并读取 64 字节，写入 0 字节，前后 SHA-256 一致。原 C-T05 从固定代码逐字节复制到外部材料，只读参考位于 tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c.test.ts 第 541 行，原复位断言第 692–702 行；[四份真实离线报告复验](evidence/checkpoint-c/browser-c-supp-430-offline-observation/browser-c-supp-430.json) 与原始日志、截图同时纳入材料。
 - Gemini 为唯一 UI、图像、美术、交互、表现层及专项测试实现者，按 C-R1 正式任务书白名单执行报告分页和阅读稳定性整改，允许的 C-T05 定点修订仅限任务书授权，保留其他断言及历史证据。接手提交推送、独立读回并同步最终本地 HEAD 和动态材料后，Codex 停止写入，再由 Gemini 串行改动真实工程。
 - 原 C-V01～04/06～08 结论和全部历史未关闭事项保留。原 C 首次失败原件缺口、历史六目标总控、web-mobile-s0、favicon、微信工具/真机、性能及 D 项继续保留。本轮 C-R1 实现、构建、运行和复验均未开始，待 Gemini 交付后按 PM-002 §5 再交接。BE-010 暂停，不启动 D、正式独审、冻结、合并 main 或 tag。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-C-R1-SESSION-BLOCK-01 · 2026-12-13 23:45:12 Asia/Taipei
+
+- 前次只读收件在基线 4bb5ca9c82fea734c4fee30c165dc7abd3ae5d3d 发现 Gemini 报告披露实际会话 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5，与既有授权和接手登记 169ea1b6-a633-4257-986d-ce402b8b66d4 不符，当时按 PM-002 §5 标记 FE_UI_001_CHECKPOINT_C_R1_BLOCKED。8 个本地交付文件和外部证据原样保留，未暂存候选、构建或推送。此条补记前次阻塞，解除以负责人确认及独立远端读回为准。
+
+## FE-UI-001-OWNER-C-R1-SESSION-CONFIRM-01 · 2026-12-13 23:45:12 Asia/Taipei
+
+- 负责人本次明确接受 Gemini Neon High 新会话已完成的 C-R1 本地交付，原登记 169ea1b6-a633-4257-986d-ce402b8b66d4，实际 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5，固定接手基线 4bb5ca9c82fea734c4fee30c165dc7abd3ae5d3d。除已披露会话变更外，未同步关键治理事项 NONE。模型、角色、任务范围、验收标准及既有授权保持。会话更换原因及额度 UNKNOWN。
+- 负责人授权在 EVENTS.md 追加会话确认、原阻塞及接手，并保持原授权历史。该归档推送和独立远端读回后解除会话身份阻塞，按原任务原样收件、工程复验及归档。Gemini 仍为唯一实现者，Codex 不修改 UI 或测试。
+
+## FE-UI-001-CODEX-CHECKPOINT-C-R1-INTAKE-01 · 2026-12-13 23:45:12 Asia/Taipei
+
+- 依据 FE-UI-001-OWNER-C-R1-SESSION-CONFIRM-01、FE-UI-001-OWNER-C-R1-AUTH-01 与 [C-R1 正式任务书](CHECKPOINT_C_R1_TASK.md)。Codex GPT-6.2 Sol High 实际 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea，额度 UNKNOWN。交出者 Gemini 4 Neon (High) 实际会话 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5，额度 UNKNOWN。正式独审 UNASSIGNED。
+- 枚举 56 个远端 heads。接手 4bb5ca9c82fea734c4fee30c165dc7abd3ae5d3d，单父 C-R1 授权 ce6730d7bf17f4f93c86d493a5abf0eed1fb30ce，其单父原 C 工程归档 54b57db4182987e7eb0f04d8795f2c49cb5474ec，原 C 固定代码 a00d220ad676cadf7b50606e4e7be1ff0675cee2。main cffdf148d2693914326aba8696452d2f55058572，BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4 为祖先，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。
+- 开发工作区 E:\idle-fishing-fe-ui-001 无 stash 和预暂存变更，8 个文件与交付清单一致。C-T05 原真实空态、只读子场景及其他 C 断言保留；损坏恢复、删除及设置/存档界面安全段保持，保护路径零差异。外部原始证据已逐文件记录哈希。
+- 本次归档独立远端读回后固定候选，再执行 RED/GREEN、CR1-01～08、三目标可信构建和历史回归。保留全部历史缺口与 NOT_RUN。不启动 D、正式独审、冻结、合并 main 或 tag。
