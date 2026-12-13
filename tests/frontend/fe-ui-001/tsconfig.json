@@ -12,6 +12,7 @@
   },
   "include": [
     "./fe-ui-001-checkpoint-a.test.ts",
+    "./fe-ui-001-checkpoint-b.test.ts",
     "../../../apps/game-client/assets/scripts/app/ViewportSafeArea.ts"
   ]
 }

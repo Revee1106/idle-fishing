@@ -1,65 +1,112 @@
 /**
- * FE-002-G Warehouse & Pending Fish Panel.
+ * FE-UI-001 Fresh Healing Illustration Warehouse & Full-Keep Recovery Panel (Checkpoint B).
  *
- * Uses official `read.fish(req)`, `read.fishArchive(id)`, `inventory().pending`,
- * `SET_FISH_LOCK`, `SELL_FISH`, and `MOVE_FISH`:
- * - Preserves opaque pagination `nextCursor` verbatim; discards cursor & restarts page 1 on `STALE_REVISION`
- * - Supports owner filter, rarity filter, and TIME_DESC / WEIGHT_DESC / PRICE_DESC sort
- * - Requires explicit ConfirmDialog secondary confirmation before sending `SELL_FISH { confirmProtected: true }`
- * - Handles PENDING fish move to WAREHOUSE/TANK or sell cleanly; never locally deletes items before receipt
+ * Uses strictly official `read.fish(req)`, `read.fishArchive(id)`, `read.encyclopedia(req)`,
+ * `inventory()`, `SET_FISH_LOCK`, `SELL_FISH`, `MOVE_FISH`, and `RESUME_FISHING`:
+ * - 2x2 illustrated fish keep grid with strict UI-R03 Rarity (from public encyclopedia) vs
+ *   Weight Grade dual-encoded visual separation.
+ * - Preserves opaque pagination `nextCursor` verbatim; discards cursor & restarts page 1 on `STALE_REVISION`.
+ * - Intuitive full-keep / pending-fish recovery banner + one-tap `BtnWhResumeFishing` back to home.
+ * - Protected-fish secondary confirmation (`confirmProtected: true`) & safe manual-confirmed batch sell
+ *   for unlocked, unprotected, normal-color common warehouse fish (`confirmProtected: false`).
+ * - Preserves all FE-002/FE-003 button names and `getSummarySnapshot()` keys.
  */
-import { Label } from 'cc';
+import { Button, Color, HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
 import type { Id, Owner, PublicFish, Rarity } from '@idle-fishing/contracts';
-import { formatErrorCode, GRADE_TEXT, RARITY_TEXT } from '../../app/ErrorMessages';
+import { formatErrorCode, GRADE_TEXT, PAUSE_REASON_TEXT, RARITY_TEXT } from '../../app/ErrorMessages';
 import type { ShellViewState } from '../../app/FormalAppController';
 import {
-  createButton,
+  createLabel,
   createLayoutContainer,
   createUiNode,
-  type ButtonHandle,
 } from '../CodeFirstFactory';
-import { GAME_THEME, localizeKey } from '../GameTheme';
+import { GRADE_TOKENS, HEALING_COLORS, RARITY_TOKENS, localizeKey } from '../GameTheme';
 import {
-  createTextCard,
   PANEL_HEIGHT,
   PANEL_WIDTH,
-  setButtonVisualState,
   type GamePanel,
   type PanelHostContext,
 } from './PanelTypes';
+import { resolveSpeciesArtKey, type HealingArtLoader } from './ui-kit/HealingArtLoader';
+import {
+  applyHealingSprite,
+  createHealingButton,
+  createHealingCard,
+  createHealingProgressBar,
+  type HealingButtonHandle,
+  type HealingCardHandle,
+  type HealingProgressHandle,
+} from './ui-kit/HealingComponents';
 
 type SortMode = 'TIME_DESC' | 'WEIGHT_DESC' | 'PRICE_DESC';
 type OwnerFilter = 'ALL' | 'WAREHOUSE' | 'TANK';
 
 const SORTS: readonly SortMode[] = ['TIME_DESC', 'WEIGHT_DESC', 'PRICE_DESC'];
 const OWNER_FILTERS: readonly OwnerFilter[] = ['ALL', 'WAREHOUSE', 'TANK'];
+const OWNER_LABELS: Readonly<Record<OwnerFilter, string>> = {
+  ALL: '全部',
+  WAREHOUSE: '鱼护中',
+  TANK: '鱼缸中',
+};
 const RARITY_FILTERS: readonly (Rarity | null)[] = [null, 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
+const CARDS_PER_PAGE = 4;
+
+interface FishCardWidgets {
+  readonly root: Node;
+  readonly bgCard: HealingCardHandle;
+  readonly fishSprite: Sprite;
+  readonly rarityLabel: Label;
+  readonly statusLabel: Label;
+  readonly nameLabel: Label;
+  readonly gradeLabel: Label;
+  readonly goldLabel: Label;
+  boundPageIdx: number;
+}
 
 export class WarehousePanel implements GamePanel {
   readonly id = 'warehouse' as const;
-  readonly node;
+  readonly node: Node;
   private readonly ctx: PanelHostContext;
+  private readonly artLoader: HealingArtLoader | null;
 
+  private readonly pendingCard: HealingCardHandle;
+  private readonly capacityTitleLabel: Label;
+  private readonly capacityBar: HealingProgressHandle;
+  private readonly btnGoExpand: HealingButtonHandle;
   private readonly pendingBody: Label;
+
+  private readonly btnPendingToWh: HealingButtonHandle;
+  private readonly btnPendingSell: HealingButtonHandle;
+  private readonly btnResumeFishing: HealingButtonHandle;
+
+  private readonly btnFilterOwner: HealingButtonHandle;
+  private readonly btnFilterRarity: HealingButtonHandle;
+  private readonly btnSort: HealingButtonHandle;
+
+  private readonly fishCards: FishCardWidgets[] = [];
+  private readonly emptyLabel: Label;
+
+  private readonly btnFirstPage: HealingButtonHandle;
+  private readonly btnNextPage: HealingButtonHandle;
+  private readonly btnPrevFish: HealingButtonHandle;
+  private readonly btnNextFish: HealingButtonHandle;
+
+  private readonly btnInspect: HealingButtonHandle;
+  private readonly btnToggleLock: HealingButtonHandle;
+  private readonly btnSellFish: HealingButtonHandle;
+  private readonly btnMoveFish: HealingButtonHandle;
+
+  private readonly btnBatchSelectCommon: HealingButtonHandle;
+  private readonly btnBatchSell: HealingButtonHandle;
+
+  private readonly feedbackCard: HealingCardHandle;
+  private readonly pageSummaryLabel: Label;
   private readonly listBody: Label;
-  private readonly btnFilterOwner: ButtonHandle;
-  private readonly btnFilterRarity: ButtonHandle;
-  private readonly btnSort: ButtonHandle;
-  private readonly btnFirstPage: ButtonHandle;
-  private readonly btnNextPage: ButtonHandle;
-  private readonly btnPrevFish: ButtonHandle;
-  private readonly btnNextFish: ButtonHandle;
-  private readonly btnInspect: ButtonHandle;
-  private readonly btnToggleLock: ButtonHandle;
-  private readonly btnSellFish: ButtonHandle;
-  private readonly btnMoveFish: ButtonHandle;
-  private readonly btnPendingToWh: ButtonHandle;
-  private readonly btnPendingSell: ButtonHandle;
 
   private ownerFilterIdx = 0;
   private rarityFilterIdx = 0;
   private sortIdx = 0;
-  private pageLimit = 5;
+  private pageLimit = CARDS_PER_PAGE;
   private currentCursor: Id | undefined = undefined;
   private nextCursor: Id | undefined = undefined;
   private pageItems: readonly PublicFish[] = [];
@@ -67,10 +114,14 @@ export class WarehousePanel implements GamePanel {
   private pageIndex = 1;
   private selectedIdx = 0;
   private staleResetCount = 0;
+  private readonly batchSelectedFish = new Map<Id, PublicFish>();
   private lastState: ShellViewState | null = null;
+  private unsubArt: (() => void) | null = null;
+  private disposed = false;
 
   constructor(ctx: PanelHostContext) {
     this.ctx = ctx;
+    this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.node = createUiNode('WarehousePanel', PANEL_WIDTH, PANEL_HEIGHT);
 
     const { node: col, layout: colLayout } = createLayoutContainer(
@@ -78,102 +129,378 @@ export class WarehousePanel implements GamePanel {
       PANEL_WIDTH - 16,
       PANEL_HEIGHT - 16,
       'VERTICAL',
-      8,
-      6,
+      7,
+      4,
       false
     );
     this.node.addChild(col);
 
-    // 1. Pending fish card
-    const pendingCard = createTextCard('PendingCard', 676, 118, '待处理鱼获（PENDING）与仓库容量', ctx.assets);
-    this.pendingBody = pendingCard.bodyLabel;
-    col.addChild(pendingCard.card);
+    // 1. Capacity & Full-Keep / Pending Status Card
+    this.pendingCard = createHealingCard('PendingCard', 676, 112, ctx.assets, this.artLoader, 'CREAM');
+    const { node: capNode, label: capLbl } = createLabel('WhCapacityLabel', '鱼护 0 / 8', {
+      fontSize: 19,
+      width: 266,
+      height: 28,
+      color: HEALING_COLORS.espressoInk,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    capNode.setPosition(-190, 28, 0);
+    this.capacityTitleLabel = capLbl;
+    this.pendingCard.node.addChild(capNode);
 
-    // Pending quick actions
-    const { node: pendRow, layout: pr } = createLayoutContainer('PendingRow', 676, 44, 'HORIZONTAL', 8, 0, false);
-    this.btnPendingToWh = createButton(
-      'BtnPendingToWh',
-      '待处理鱼 -> 移入仓库',
-      334,
-      42,
-      GAME_THEME.primaryBtn,
-      ctx.assets.whiteFrame,
-      () => this.movePendingToWarehouse(),
-      16
+    this.capacityBar = createHealingProgressBar('WhCapacityBar', 256, 16, ctx.assets, this.artLoader);
+    this.capacityBar.root.setPosition(82, 28, 0);
+    this.pendingCard.node.addChild(this.capacityBar.root);
+
+    this.btnGoExpand = createHealingButton(
+      'BtnWhGoExpand',
+      '+ 扩容',
+      104,
+      36,
+      'GOLD',
+      ctx.assets,
+      () => this.ctx.router.navigate('shop'),
+      16,
+      this.artLoader
     );
-    this.btnPendingSell = createButton(
+    this.btnGoExpand.node.setPosition(272, 28, 0);
+    this.pendingCard.node.addChild(this.btnGoExpand.node);
+
+    const { node: pBodyNode, label: pBodyLbl } = createLabel('PendingCard_Body', '等待鱼护数据…', {
+      fontSize: 16,
+      width: 644,
+      height: 44,
+      color: HEALING_COLORS.mutedInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    pBodyNode.setPosition(0, -20, 0);
+    this.pendingBody = pBodyLbl;
+    this.pendingCard.node.addChild(pBodyNode);
+    col.addChild(this.pendingCard.node);
+
+    // 2. Pending & Full-Recovery Quick Actions Row
+    const { node: pendRow, layout: pr } = createLayoutContainer('PendingRow', 676, 44, 'HORIZONTAL', 8, 0, false);
+    this.btnPendingToWh = createHealingButton('BtnPendingToWh', '待处理入护', 218, 42, 'MINT', ctx.assets, () => this.movePendingToWarehouse(), 17, this.artLoader);
+    this.btnPendingSell = createHealingButton(
       'BtnPendingSell',
-      '出售待处理鱼',
-      334,
+      '出售待处理',
+      218,
       42,
-      GAME_THEME.warnBtn,
-      ctx.assets.whiteFrame,
+      'GOLD',
+      ctx.assets,
       () => {
         const pending = this.lastState?.inventory?.pending;
         if (pending) this.requestSellFish(pending);
       },
-      16
+      17,
+      this.artLoader
+    );
+    this.btnResumeFishing = createHealingButton(
+      'BtnWhResumeFishing',
+      '返回垂钓',
+      224,
+      42,
+      'NEUTRAL',
+      ctx.assets,
+      () => this.resumeOrReturnFishing(),
+      17,
+      this.artLoader
     );
     pendRow.addChild(this.btnPendingToWh.node);
     pendRow.addChild(this.btnPendingSell.node);
+    pendRow.addChild(this.btnResumeFishing.node);
     col.addChild(pendRow);
 
-    // Filter & sort row
-    const { node: filterRow, layout: fr } = createLayoutContainer('WhFilterRow', 676, 44, 'HORIZONTAL', 8, 0, false);
-    this.btnFilterOwner = createButton('BtnWhOwner', '归属:全部', 220, 42, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => {
-      this.ownerFilterIdx = (this.ownerFilterIdx + 1) % OWNER_FILTERS.length;
-      this.resetToFirstPage();
-    }, 16);
-    this.btnFilterRarity = createButton('BtnWhRarity', '稀有:全部', 220, 42, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => {
-      this.rarityFilterIdx = (this.rarityFilterIdx + 1) % RARITY_FILTERS.length;
-      this.resetToFirstPage();
-    }, 16);
-    this.btnSort = createButton('BtnWhSort', '排序:时间', 220, 42, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => {
-      this.sortIdx = (this.sortIdx + 1) % SORTS.length;
-      this.resetToFirstPage();
-    }, 16);
+    // 3. Filter & Sort Row
+    const { node: filterRow, layout: fr } = createLayoutContainer('WhFilterRow', 676, 42, 'HORIZONTAL', 8, 0, false);
+    this.btnFilterOwner = createHealingButton(
+      'BtnWhOwner',
+      '归属:全部',
+      220,
+      40,
+      'NEUTRAL',
+      ctx.assets,
+      () => {
+        this.ownerFilterIdx = (this.ownerFilterIdx + 1) % OWNER_FILTERS.length;
+        this.resetToFirstPage();
+      },
+      16,
+      this.artLoader
+    );
+    this.btnFilterRarity = createHealingButton(
+      'BtnWhRarity',
+      '稀有:全部',
+      220,
+      40,
+      'NEUTRAL',
+      ctx.assets,
+      () => {
+        this.rarityFilterIdx = (this.rarityFilterIdx + 1) % RARITY_FILTERS.length;
+        this.resetToFirstPage();
+      },
+      16,
+      this.artLoader
+    );
+    this.btnSort = createHealingButton(
+      'BtnWhSort',
+      '排序:时间',
+      220,
+      40,
+      'NEUTRAL',
+      ctx.assets,
+      () => {
+        this.sortIdx = (this.sortIdx + 1) % SORTS.length;
+        this.resetToFirstPage();
+      },
+      16,
+      this.artLoader
+    );
     filterRow.addChild(this.btnFilterOwner.node);
     filterRow.addChild(this.btnFilterRarity.node);
     filterRow.addChild(this.btnSort.node);
     col.addChild(filterRow);
 
-    // Pagination & selection row
-    const { node: pageRow, layout: pgr } = createLayoutContainer('WhPageRow', 676, 44, 'HORIZONTAL', 8, 0, false);
-    this.btnFirstPage = createButton('BtnWhFirst', '首页', 162, 42, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => this.resetToFirstPage(), 16);
-    this.btnNextPage = createButton('BtnWhNext', '下一页', 162, 42, GAME_THEME.primaryBtn, ctx.assets.whiteFrame, () => this.goNextPage(), 16);
-    this.btnPrevFish = createButton('BtnWhPrevFish', '上一条', 162, 42, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => this.stepSelected(-1), 16);
-    this.btnNextFish = createButton('BtnWhNextFish', '下一条', 162, 42, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => this.stepSelected(1), 16);
+    // 4. 2x2 Illustrated Fish Cards Grid
+    const gridContainer = createUiNode('WhFishGrid', 676, 372);
+    const cardOffsets: readonly [number, number][] = [
+      [-172, 95],
+      [172, 95],
+      [-172, -95],
+      [172, -95],
+    ];
+    for (let i = 0; i < CARDS_PER_PAGE; i += 1) {
+      const [cx, cy] = cardOffsets[i];
+      const root = createUiNode(`WhFishCard_${i}`, 332, 180);
+      root.setPosition(cx, cy, 0);
+      const btn = root.addComponent(Button);
+      btn.transition = Button.Transition.SCALE;
+      btn.zoomScale = 0.98;
+      btn.target = root;
+
+      const bgCard = createHealingCard(`WhFishCardBg_${i}`, 332, 180, ctx.assets, this.artLoader, 'CREAM');
+      root.addChild(bgCard.node);
+
+      const { node: rNode, label: rarityLabel } = createLabel(`WhFishRarity_${i}`, '', {
+        fontSize: 15,
+        width: 120,
+        height: 24,
+        color: HEALING_COLORS.mintDeep,
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      });
+      rNode.setPosition(-92, 68, 0);
+      root.addChild(rNode);
+
+      const { node: stNode, label: statusLabel } = createLabel(`WhFishStatus_${i}`, '', {
+        fontSize: 15,
+        width: 146,
+        height: 24,
+        hAlign: HorizontalTextAlignment.RIGHT,
+        color: HEALING_COLORS.mutedInk,
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      });
+      stNode.setPosition(78, 68, 0);
+      root.addChild(stNode);
+
+      const spNode = createUiNode(`WhFishArt_${i}`, 114, 74);
+      spNode.setPosition(0, 14, 0);
+      const fishSprite = spNode.addComponent(Sprite);
+      fishSprite.type = Sprite.Type.SIMPLE;
+      fishSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+      fishSprite.spriteFrame = ctx.assets.whiteFrame;
+      fishSprite.color = HEALING_COLORS.mintPrimary.clone();
+      root.addChild(spNode);
+
+      const { node: nNode, label: nameLabel } = createLabel(`WhFishName_${i}`, '', {
+        fontSize: 19,
+        width: 196,
+        height: 26,
+        color: HEALING_COLORS.espressoInk,
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      });
+      nNode.setPosition(-54, -40, 0);
+      root.addChild(nNode);
+
+      const { node: gNode, label: gradeLabel } = createLabel(`WhFishGrade_${i}`, '', {
+        fontSize: 15,
+        width: 204,
+        height: 24,
+        color: HEALING_COLORS.mutedInk,
+        overflow: Label.Overflow.SHRINK,
+      });
+      gNode.setPosition(-50, -66, 0);
+      root.addChild(gNode);
+
+      const { node: goNode, label: goldLabel } = createLabel(`WhFishGold_${i}`, '', {
+        fontSize: 18,
+        width: 108,
+        height: 26,
+        hAlign: HorizontalTextAlignment.RIGHT,
+        color: HEALING_COLORS.honeyGold,
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      });
+      goNode.setPosition(98, -56, 0);
+      root.addChild(goNode);
+
+      const widget: FishCardWidgets = {
+        root,
+        bgCard,
+        fishSprite,
+        rarityLabel,
+        statusLabel,
+        nameLabel,
+        gradeLabel,
+        goldLabel,
+        boundPageIdx: -1,
+      };
+      root.on(Button.EventType.CLICK, () => {
+        if (widget.boundPageIdx >= 0 && widget.boundPageIdx < this.pageItems.length) {
+          this.selectedIdx = widget.boundPageIdx;
+          if (this.lastState) this.render(this.lastState);
+        }
+      });
+      this.fishCards.push(widget);
+      gridContainer.addChild(root);
+    }
+
+    const { node: emptyNode, label: emptyLbl } = createLabel('WhEmptyLabel', '当前筛选条件下暂无鱼获', {
+      fontSize: 20,
+      width: 580,
+      height: 40,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.mutedInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    emptyNode.active = false;
+    this.emptyLabel = emptyLbl;
+    gridContainer.addChild(emptyNode);
+    col.addChild(gridContainer);
+
+    // 5. Pagination & Selection Row
+    const { node: pageRow, layout: pgr } = createLayoutContainer('WhPageRow', 676, 42, 'HORIZONTAL', 8, 0, false);
+    this.btnFirstPage = createHealingButton('BtnWhFirst', '首页', 163, 40, 'NEUTRAL', ctx.assets, () => this.resetToFirstPage(), 16, this.artLoader);
+    this.btnNextPage = createHealingButton('BtnWhNext', '下一页', 163, 40, 'MINT', ctx.assets, () => this.goNextPage(), 16, this.artLoader);
+    this.btnPrevFish = createHealingButton('BtnWhPrevFish', '上一条', 163, 40, 'NEUTRAL', ctx.assets, () => this.stepSelected(-1), 16, this.artLoader);
+    this.btnNextFish = createHealingButton('BtnWhNextFish', '下一条', 163, 40, 'NEUTRAL', ctx.assets, () => this.stepSelected(1), 16, this.artLoader);
     pageRow.addChild(this.btnFirstPage.node);
     pageRow.addChild(this.btnNextPage.node);
     pageRow.addChild(this.btnPrevFish.node);
     pageRow.addChild(this.btnNextFish.node);
     col.addChild(pageRow);
 
-    // Fish item actions row
+    // 6. Single-Fish Actions Row
     const { node: actRow, layout: ar } = createLayoutContainer('WhActRow', 676, 46, 'HORIZONTAL', 8, 0, false);
-    this.btnInspect = createButton('BtnWhInspect', '详情档案', 162, 44, GAME_THEME.neutralBtn, ctx.assets.whiteFrame, () => this.inspectSelected(), 16);
-    this.btnToggleLock = createButton('BtnWhLock', '锁定/解锁', 162, 44, GAME_THEME.primaryBtn, ctx.assets.whiteFrame, () => this.toggleLockSelected(), 16);
-    this.btnSellFish = createButton('BtnWhSell', '出售选中', 162, 44, GAME_THEME.dangerBtn, ctx.assets.whiteFrame, () => {
-      const fish = this.pageItems[this.selectedIdx];
-      if (fish) this.requestSellFish(fish);
-    }, 16);
-    this.btnMoveFish = createButton('BtnWhMove', '移至鱼缸/回仓', 162, 44, GAME_THEME.successBtn, ctx.assets.whiteFrame, () => this.moveSelectedFish(), 16);
+    this.btnInspect = createHealingButton('BtnWhInspect', '详情档案', 163, 44, 'NEUTRAL', ctx.assets, () => this.inspectSelected(), 16, this.artLoader);
+    this.btnToggleLock = createHealingButton('BtnWhLock', '手动锁定', 163, 44, 'MINT', ctx.assets, () => this.toggleLockSelected(), 16, this.artLoader);
+    this.btnSellFish = createHealingButton(
+      'BtnWhSell',
+      '出售选中',
+      163,
+      44,
+      'CORAL',
+      ctx.assets,
+      () => {
+        const fish = this.pageItems[this.selectedIdx];
+        if (fish) this.requestSellFish(fish);
+      },
+      16,
+      this.artLoader
+    );
+    this.btnMoveFish = createHealingButton('BtnWhMove', '放入鱼缸', 163, 44, 'GOLD', ctx.assets, () => this.moveSelectedFish(), 16, this.artLoader);
     actRow.addChild(this.btnInspect.node);
     actRow.addChild(this.btnToggleLock.node);
     actRow.addChild(this.btnSellFish.node);
     actRow.addChild(this.btnMoveFish.node);
     col.addChild(actRow);
 
-    // Fish list card
-    const listCard = createTextCard('WhListCard', 676, 550, '持有鱼获分页列表（不透明游标原样传递）', ctx.assets);
-    this.listBody = listCard.bodyLabel;
-    col.addChild(listCard.card);
+    // 7. Safe Batch Sell Row (strictly unlocked, unprotected, normal-color common warehouse fish + ConfirmDialog)
+    const { node: batchRow, layout: br } = createLayoutContainer('WhBatchRow', 676, 48, 'HORIZONTAL', 10, 0, false);
+    this.btnBatchSelectCommon = createHealingButton(
+      'BtnWhBatchSelectCommon',
+      '全选普通未锁鱼',
+      333,
+      46,
+      'GOLD',
+      ctx.assets,
+      () => this.toggleBatchSelectCommon(),
+      17,
+      this.artLoader
+    );
+    this.btnBatchSell = createHealingButton(
+      'BtnWhBatchSell',
+      '批量出售 (0条)',
+      333,
+      46,
+      'CORAL',
+      ctx.assets,
+      () => this.requestBatchSell(),
+      17,
+      this.artLoader
+    );
+    batchRow.addChild(this.btnBatchSelectCommon.node);
+    batchRow.addChild(this.btnBatchSell.node);
+    col.addChild(batchRow);
+
+    // 8. Page Summary & Clean Player Feedback Pill
+    this.feedbackCard = createHealingCard('WhListCard', 676, 56, ctx.assets, this.artLoader, 'PILL');
+    const { node: pgSumNode, label: pgSumLbl } = createLabel('WhPageSummary', '', {
+      fontSize: 15,
+      width: 644,
+      height: 22,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.mutedInk,
+      overflow: Label.Overflow.SHRINK,
+    });
+    pgSumNode.setPosition(0, 12, 0);
+    this.pageSummaryLabel = pgSumLbl;
+    this.feedbackCard.node.addChild(pgSumNode);
+
+    const { node: fbNode, label: fbLbl } = createLabel('WhFeedbackBody', '', {
+      fontSize: 16,
+      width: 644,
+      height: 24,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.mintDeep,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    fbNode.setPosition(0, -11, 0);
+    this.listBody = fbLbl;
+    this.feedbackCard.node.addChild(fbNode);
+    col.addChild(this.feedbackCard.node);
 
     pr.updateLayout();
     fr.updateLayout();
     pgr.updateLayout();
     ar.updateLayout();
+    br.updateLayout();
     colLayout.updateLayout();
+
+    if (this.artLoader) {
+      this.unsubArt = this.artLoader.subscribe(() => {
+        if (this.disposed || !this.lastState) return;
+        this.render(this.lastState);
+      });
+    }
+  }
+
+  private resolvePublicRarityMap(): Map<Id, Rarity> {
+    const map = new Map<Id, Rarity>();
+    let cursor: Id | undefined = undefined;
+    for (let guard = 0; guard < 10; guard += 1) {
+      const res = this.ctx.controller.queryEncyclopedia({ limit: 50, ...(cursor ? { cursor } : {}) });
+      if (!res.ok) break;
+      for (const sp of res.data.items) {
+        map.set(sp.id, sp.rarity);
+      }
+      if (!res.data.nextCursor) break;
+      cursor = res.data.nextCursor;
+    }
+    return map;
   }
 
   private resetToFirstPage(): void {
@@ -209,6 +536,18 @@ export class WarehousePanel implements GamePanel {
     });
   }
 
+  private resumeOrReturnFishing(): void {
+    const s = this.lastState;
+    if (!s) {
+      this.ctx.router.navigate('home');
+      return;
+    }
+    if (s.fishing?.phase === 'PAUSED' && !s.inventory?.pending && s.canDispatchBusinessCommands) {
+      void this.ctx.controller.dispatchCommand({ type: 'RESUME_FISHING' });
+    }
+    this.ctx.router.navigate('home');
+  }
+
   private inspectSelected(): void {
     const fish = this.pageItems[this.selectedIdx];
     if (!fish) return;
@@ -218,17 +557,25 @@ export class WarehousePanel implements GamePanel {
       return;
     }
     const a = res.data;
+    const regionEntry = this.lastState?.regions.find((r) => r.id === a.selection.regionId);
+    const rodEntry = this.lastState?.equipmentCatalog.find((e) => e.id === a.selection.rodId && e.kind === 'ROD');
+    const lineEntry = this.lastState?.equipmentCatalog.find((e) => e.id === a.selection.lineId && e.kind === 'LINE');
+    const baitEntry = this.lastState?.equipmentCatalog.find((e) => e.id === a.selection.baitId && e.kind === 'BAIT');
+    const flags: string[] = [];
+    if (a.flags.newRecord) flags.push('★ 新纪录');
+    if (a.flags.firstSpecies) flags.push('✦ 首次发现鱼种');
+    if (a.flags.firstRegion) flags.push('✦ 首次在该区捕获');
+    if (a.flags.firstColor) flags.push('✦ 首次解锁体色');
+
     this.ctx.dialog.showInfo(
-      `鱼获档案：${localizeKey(fish.nameKey)}`,
+      `鱼获档案 · ${localizeKey(fish.nameKey)}`,
       [
-        `档案 ID：${a.id}`,
-        `鱼获 ID：${a.fishId}`,
-        `鱼种：${localizeKey(`name.${a.speciesId}`)} | 体色：${localizeKey(a.colorId)}`,
-        `重量：${a.weightG}g（${GRADE_TEXT[a.grade]}） | 捕获等级：Lv.${a.level}`,
-        `钓场：${localizeKey(a.selection.regionId)} / ${localizeKey(a.selection.positionId)}`,
-        `装备：${localizeKey(a.selection.rodId)} + ${localizeKey(a.selection.lineId)} + ${localizeKey(a.selection.baitId)}`,
-        `捕获环境：昼夜=${a.catchEnvironment.dayPhaseId} 天气=${a.catchEnvironment.weatherId}`,
-        `首次标志：新鱼种=${String(a.flags.firstSpecies)} 新地区=${String(a.flags.firstRegion)} 新体色=${String(a.flags.firstColor)} 新纪录=${String(a.flags.newRecord)}`,
+        `鱼种：${localizeKey(`name.${a.speciesId}`)} · 体色：${localizeKey(a.colorId)}`,
+        `重量与体型：${a.weightG}g（${GRADE_TEXT[a.grade]}） · 捕获等级 Lv.${a.level}`,
+        `当前估值：${fish.saleGold} 金币 · 状态：${fish.manualLocked ? '已手动锁定' : fish.protected ? '受保留策略保护' : '可自由出售'}`,
+        `捕获钓点：${localizeKey(regionEntry?.nameKey ?? a.selection.regionId)} · ${localizeKey(a.selection.positionId)}`,
+        `当时钓组：${localizeKey(rodEntry?.nameKey ?? a.selection.rodId)} · ${localizeKey(lineEntry?.nameKey ?? a.selection.lineId)} · ${localizeKey(baitEntry?.nameKey ?? a.selection.baitId)}`,
+        `纪念徽记：${flags.length > 0 ? flags.join(' / ') : '常规捕获'}`,
       ].join('\n')
     );
   }
@@ -253,13 +600,14 @@ export class WarehousePanel implements GamePanel {
         body: [
           `鱼获：${localizeKey(fish.nameKey)} (${fish.weightG}g / ${GRADE_TEXT[fish.grade]})`,
           `当前后端报价：${fish.saleGold} 金币`,
-          `状态：${fish.manualLocked ? '已手动锁定' : '命中保留策略'}`,
+          `保护状态：${fish.manualLocked ? '已手动锁定' : '命中保留策略'}`,
           '',
-          '该鱼获受保护，确认后将发送 confirmProtected=true 执行正式出售。',
+          '该鱼获受保护，确认后将执行正式出售（confirmProtected=true）。',
         ].join('\n'),
         confirmLabel: '确认出售受保护鱼',
         danger: true,
         onConfirm: () => {
+          this.batchSelectedFish.delete(fish.id);
           void this.ctx.controller.dispatchCommand({
             type: 'SELL_FISH',
             fishIds: [fish.id],
@@ -269,10 +617,109 @@ export class WarehousePanel implements GamePanel {
       });
       return;
     }
+    this.batchSelectedFish.delete(fish.id);
     void this.ctx.controller.dispatchCommand({
       type: 'SELL_FISH',
       fishIds: [fish.id],
       confirmProtected: false,
+    });
+  }
+
+  private toggleBatchSelectCommon(): void {
+    const s = this.lastState;
+    if (!s) return;
+    if (this.batchSelectedFish.size > 0) {
+      this.batchSelectedFish.clear();
+      this.render(s);
+      return;
+    }
+
+    const res = this.ctx.controller.queryFish({
+      owner: { kind: 'WAREHOUSE' },
+      rarity: 'COMMON',
+      limit: 20,
+      sort: 'TIME_DESC',
+    });
+    if (res.ok === false) {
+      this.ctx.dialog.showInfo('暂无法筛选普通鱼', formatErrorCode(res.error.code));
+      return;
+    }
+
+    // Strict public-field filter: warehouse only, unlocked, unprotected, normal color only
+    const eligible = res.data.items.filter(
+      (f) => f.owner.kind === 'WAREHOUSE' && !f.manualLocked && !f.protected && f.colorId === 'normal'
+    );
+    if (eligible.length === 0) {
+      this.ctx.dialog.showInfo(
+        '暂无可批售普通鱼',
+        '当前鱼护中没有同时满足「普通稀有度、普通体色、未锁定且未受保留策略保护」的鱼获。'
+      );
+      return;
+    }
+
+    this.batchSelectedFish.clear();
+    for (const f of eligible) {
+      this.batchSelectedFish.set(f.id, f);
+    }
+    this.render(s);
+  }
+
+  private requestBatchSell(): void {
+    const s = this.lastState;
+    if (!s || !s.canDispatchBusinessCommands || this.batchSelectedFish.size === 0) return;
+
+    // Re-verify live projection against warehouse so locked/protected/moved fish are never included
+    const liveRes = this.ctx.controller.queryFish({
+      owner: { kind: 'WAREHOUSE' },
+      rarity: 'COMMON',
+      limit: 20,
+      sort: 'TIME_DESC',
+    });
+    if (liveRes.ok === false) {
+      this.ctx.dialog.showInfo('批量出售校验失败', formatErrorCode(liveRes.error.code));
+      return;
+    }
+
+    const liveMap = new Map(liveRes.data.items.map((f) => [f.id, f]));
+    const verified: PublicFish[] = [];
+    for (const id of Array.from(this.batchSelectedFish.keys())) {
+      const f = liveMap.get(id);
+      if (f && f.owner.kind === 'WAREHOUSE' && !f.manualLocked && !f.protected && f.colorId === 'normal') {
+        verified.push(f);
+      }
+    }
+
+    if (verified.length === 0) {
+      this.batchSelectedFish.clear();
+      this.render(s);
+      this.ctx.dialog.showInfo('没有可出售的已选鱼获', '所选鱼获状态已变化或受保护，已安全清空批选。');
+      return;
+    }
+
+    let totalGold = 0n;
+    for (const f of verified) {
+      totalGold += BigInt(f.saleGold);
+    }
+    const ids = verified.map((f) => f.id);
+
+    this.ctx.dialog.showConfirm({
+      title: '批量出售普通鱼确认',
+      body: [
+        `即将出售 ${verified.length} 条普通未锁定鱼获`,
+        `当前后端单鱼报价合计：${totalGold.toString()} 金币`,
+        '',
+        '安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获。实际成交以后端回执为准。',
+      ].join('\n'),
+      confirmLabel: `确认出售 (${verified.length}条)`,
+      danger: true,
+      onConfirm: () => {
+        this.batchSelectedFish.clear();
+        void this.ctx.controller.dispatchCommand({
+          type: 'SELL_FISH',
+          fishIds: ids,
+          confirmProtected: false,
+        });
+      },
     });
   }
 
@@ -290,7 +737,7 @@ export class WarehousePanel implements GamePanel {
     }
     const firstTank = s.tanks[0];
     if (!firstTank) {
-      this.ctx.dialog.showInfo('暂无鱼缸', '请先在水族馆页面购买鱼缸后再移入鱼获。');
+      this.ctx.dialog.showInfo('暂无可用鱼缸', '请先在「收藏 → 水族馆」页面购买鱼缸后再放入鱼获。');
       return;
     }
     void this.ctx.controller.dispatchCommand({
@@ -302,17 +749,45 @@ export class WarehousePanel implements GamePanel {
 
   render(s: ShellViewState): void {
     this.lastState = s;
+
+    this.pendingCard.refreshArt(this.artLoader);
+    this.capacityBar.refreshArt(this.artLoader, this.ctx.assets.whiteFrame);
+    this.feedbackCard.refreshArt(this.artLoader);
+
     const inv = s.inventory;
     if (!inv) {
-      this.pendingBody.string = '等待仓库投影...';
+      this.capacityTitleLabel.string = '同步鱼护中…';
+      this.pendingBody.string = '等待公开数据';
       this.listBody.string = '';
+      for (const w of this.fishCards) w.root.active = false;
       return;
     }
 
     const pending = inv.pending;
-    this.pendingBody.string = pending
-      ? `仓库：${inv.count}/${inv.capacity} | ⚠ 待处理鱼：${localizeKey(pending.nameKey)} ${pending.weightG}g（${GRADE_TEXT[pending.grade]}，报价 ${pending.saleGold}金，保护=${String(pending.protected)}）`
-      : `仓库：${inv.count}/${inv.capacity}（${localizeKey(inv.warehouseTierId)}）| 当前无待处理鱼获。`;
+    const ratio = inv.capacity > 0 ? inv.count / inv.capacity : 0;
+    this.capacityTitleLabel.string = `鱼护 ${inv.count}/${inv.capacity} · ${localizeKey(inv.warehouseTierId)}`;
+    this.capacityBar.setProgress(ratio);
+
+    const isPaused = s.fishing?.phase === 'PAUSED';
+    if (pending) {
+      this.pendingBody.string = `⚠ 待处理鱼获：${localizeKey(pending.nameKey)} ${pending.weightG}g（${GRADE_TOKENS[pending.grade].label} · 报价 ${pending.saleGold}金）`;
+      this.pendingBody.color = new Color(172, 56, 46, 255);
+    } else if (isPaused) {
+      if (inv.count < inv.capacity && (s.fishing?.pauseReason === 'WAREHOUSE_FULL' || s.fishing?.pauseReason === 'PENDING_FISH')) {
+        this.pendingBody.string = '✓ 鱼护已腾出空位！点击右侧「继续垂钓」即可恢复挂机';
+        this.pendingBody.color = HEALING_COLORS.mintDeep.clone();
+      } else {
+        const reasonText = s.fishing?.pauseReason ? PAUSE_REASON_TEXT[s.fishing.pauseReason] : '垂钓已暂停';
+        this.pendingBody.string = `${reasonText} · 整理后可点击恢复`;
+        this.pendingBody.color = HEALING_COLORS.apricotCoral.clone();
+      }
+    } else if (inv.count >= inv.capacity) {
+      this.pendingBody.string = '鱼护已满，可批量出售普通未锁鱼、放入鱼缸或点击「+ 扩容」';
+      this.pendingBody.color = HEALING_COLORS.honeyGold.clone();
+    } else {
+      this.pendingBody.string = '点击鱼卡选中查看档案、手动锁定保护或单条/批量出售';
+      this.pendingBody.color = HEALING_COLORS.mutedInk.clone();
+    }
 
     const ownerFilter = OWNER_FILTERS[this.ownerFilterIdx];
     const rarityFilter = RARITY_FILTERS[this.rarityFilterIdx];
@@ -351,53 +826,158 @@ export class WarehousePanel implements GamePanel {
       this.pageTotal = 0;
     }
 
-    const canCmd = s.canDispatchBusinessCommands;
-    setButtonVisualState(this.btnPendingToWh, Boolean(canCmd && pending), GAME_THEME.primaryBtn);
-    setButtonVisualState(this.btnPendingSell, Boolean(canCmd && pending), GAME_THEME.warnBtn);
-    setButtonVisualState(this.btnFilterOwner, true, GAME_THEME.neutralBtn, `归属:${ownerFilter}`);
-    setButtonVisualState(this.btnFilterRarity, true, GAME_THEME.neutralBtn, `稀有:${rarityFilter ? RARITY_TEXT[rarityFilter] : '全部'}`);
-    setButtonVisualState(this.btnSort, true, GAME_THEME.neutralBtn, `排序:${sortMode === 'TIME_DESC' ? '时间' : sortMode === 'WEIGHT_DESC' ? '重量' : '售价'}`);
-    setButtonVisualState(this.btnFirstPage, this.pageIndex > 1, GAME_THEME.neutralBtn, `首页(第${this.pageIndex}页)`);
-    setButtonVisualState(this.btnNextPage, Boolean(this.nextCursor), GAME_THEME.primaryBtn, this.nextCursor ? '下一页' : '末页');
-    setButtonVisualState(this.btnPrevFish, this.pageItems.length > 1, GAME_THEME.neutralBtn);
-    setButtonVisualState(this.btnNextFish, this.pageItems.length > 1, GAME_THEME.neutralBtn);
-
-    const sel = this.pageItems[this.selectedIdx];
-    setButtonVisualState(this.btnInspect, Boolean(sel), GAME_THEME.neutralBtn);
-    setButtonVisualState(this.btnToggleLock, Boolean(canCmd && sel), GAME_THEME.primaryBtn, sel?.manualLocked ? '解除锁定' : '手动锁定');
-    setButtonVisualState(this.btnSellFish, Boolean(canCmd && sel), GAME_THEME.dangerBtn, sel?.protected ? '出售(需确认)' : '出售选中');
-    setButtonVisualState(
-      this.btnMoveFish,
-      Boolean(canCmd && sel),
-      GAME_THEME.successBtn,
-      sel?.owner.kind === 'TANK' ? '移回仓库' : '移入鱼缸'
-    );
-
-    const lines: string[] = [
-      `筛选总数：${this.pageTotal} 条 | 当前第 ${this.pageIndex} 页（本页 ${this.pageItems.length} 条） | 游标过期回首页次数：${this.staleResetCount}`,
-      '',
-    ];
-    if (this.pageItems.length === 0) {
-      lines.push('当前筛选条件下暂无鱼获。');
-    } else {
-      for (let i = 0; i < this.pageItems.length; i += 1) {
-        const f = this.pageItems[i];
-        const mark = i === this.selectedIdx ? '▶ ' : '  ';
-        const ownerTag = f.owner.kind === 'WAREHOUSE' ? '仓库' : f.owner.kind === 'PENDING' ? '待处理' : `鱼缸:${f.owner.tankId}`;
-        lines.push(
-          `${mark}${localizeKey(f.nameKey)} ${f.weightG}g [${GRADE_TEXT[f.grade]}/${localizeKey(f.colorId)}] | ${f.saleGold}金 | ${ownerTag} | ${f.manualLocked ? '🔒手锁' : f.protected ? '🛡策略保护' : '可售'}`
-        );
+    // Keep batch selection synced against current visible/protected state
+    for (const f of this.pageItems) {
+      if (this.batchSelectedFish.has(f.id)) {
+        if (f.owner.kind !== 'WAREHOUSE' || f.manualLocked || f.protected || f.colorId !== 'normal') {
+          this.batchSelectedFish.delete(f.id);
+        } else {
+          this.batchSelectedFish.set(f.id, f);
+        }
       }
     }
-    if (s.lastCommand && (s.lastCommand.commandType === 'SELL_FISH' || s.lastCommand.commandType === 'SET_FISH_LOCK' || s.lastCommand.commandType === 'MOVE_FISH')) {
-      lines.push('');
-      lines.push(
-        s.lastCommand.ok
-          ? `最近仓库操作：${s.lastCommand.commandType} 成功 | 金币变动 ${s.lastCommand.reply?.goldDelta ?? '0'}`
-          : `最近仓库操作拒绝：${s.lastCommand.errorCode ? formatErrorCode(s.lastCommand.errorCode) : ''}`
+
+    const canCmd = s.canDispatchBusinessCommands;
+    this.btnGoExpand.setVariant(true, 'GOLD', '+ 扩容');
+    this.btnPendingToWh.setVariant(Boolean(canCmd && pending), 'MINT', '待处理入护');
+    this.btnPendingSell.setVariant(Boolean(canCmd && pending), 'GOLD', '出售待处理');
+    const canResumePaused = Boolean(isPaused && !pending && canCmd);
+    this.btnResumeFishing.setVariant(
+      isPaused ? canResumePaused : true,
+      canResumePaused ? 'MINT' : 'NEUTRAL',
+      isPaused ? '继续垂钓' : '返回垂钓'
+    );
+
+    this.btnFilterOwner.setVariant(true, 'NEUTRAL', `归属:${OWNER_LABELS[ownerFilter]}`);
+    this.btnFilterRarity.setVariant(true, 'NEUTRAL', `稀有:${rarityFilter ? RARITY_TEXT[rarityFilter] : '全部'}`);
+    this.btnSort.setVariant(true, 'NEUTRAL', `排序:${sortMode === 'TIME_DESC' ? '时间' : sortMode === 'WEIGHT_DESC' ? '重量' : '售价'}`);
+
+    const rarityMap = this.resolvePublicRarityMap();
+    this.emptyLabel.node.active = this.pageItems.length === 0;
+
+    for (let i = 0; i < CARDS_PER_PAGE; i += 1) {
+      const widget = this.fishCards[i];
+      const f = this.pageItems[i];
+      if (!f) {
+        widget.boundPageIdx = -1;
+        widget.root.active = false;
+        continue;
+      }
+      widget.boundPageIdx = i;
+      widget.root.active = true;
+
+      const isSelected = i === this.selectedIdx;
+      const isBatch = this.batchSelectedFish.has(f.id);
+      widget.bgCard.refreshArt(
+        this.artLoader,
+        isSelected ? HEALING_COLORS.mintTint : isBatch ? HEALING_COLORS.goldTint : null
       );
+
+      const speciesRarity = rarityMap.get(f.speciesId);
+      if (speciesRarity) {
+        const tok = RARITY_TOKENS[speciesRarity];
+        widget.rarityLabel.string = `${tok.symbol} ${tok.label}`;
+        widget.rarityLabel.color = tok.color.clone();
+      } else {
+        widget.rarityLabel.string = '● 鱼获';
+        widget.rarityLabel.color = HEALING_COLORS.mutedInk.clone();
+      }
+
+      if (isBatch) {
+        widget.statusLabel.string = '☑ 待批售';
+        widget.statusLabel.color = HEALING_COLORS.honeyGold.clone();
+      } else if (f.manualLocked) {
+        widget.statusLabel.string = '🔒 已锁定';
+        widget.statusLabel.color = HEALING_COLORS.apricotCoral.clone();
+      } else if (f.protected) {
+        widget.statusLabel.string = '🛡 策略保护';
+        widget.statusLabel.color = HEALING_COLORS.mutedInk.clone();
+      } else if (f.owner.kind === 'TANK') {
+        widget.statusLabel.string = '🐟 鱼缸中';
+        widget.statusLabel.color = HEALING_COLORS.mintDeep.clone();
+      } else {
+        widget.statusLabel.string = '可出售';
+        widget.statusLabel.color = HEALING_COLORS.mutedInk.clone();
+      }
+
+      const artKey = resolveSpeciesArtKey(f.speciesId);
+      applyHealingSprite(
+        widget.fishSprite,
+        this.artLoader?.getFrame(artKey) ?? null,
+        this.ctx.assets.whiteFrame,
+        HEALING_COLORS.mintPrimary,
+        false
+      );
+
+      widget.nameLabel.string = `${isSelected ? '▶ ' : ''}${localizeKey(f.nameKey)}`;
+      const gradeTok = GRADE_TOKENS[f.grade];
+      const colorTag = f.colorId !== 'normal' ? ` · ${localizeKey(f.colorId)}` : '';
+      widget.gradeLabel.string = `${f.weightG}g · ${gradeTok.label}${colorTag}`;
+      widget.gradeLabel.color = gradeTok.color.clone();
+      widget.goldLabel.string = `${f.saleGold} 金`;
     }
-    this.listBody.string = lines.join('\n');
+
+    this.btnFirstPage.setVariant(this.pageIndex > 1, 'NEUTRAL', `首页(第${this.pageIndex}页)`);
+    this.btnNextPage.setVariant(Boolean(this.nextCursor), 'MINT', this.nextCursor ? '下一页' : '末页');
+    this.btnPrevFish.setVariant(this.pageItems.length > 1, 'NEUTRAL', '上一条');
+    this.btnNextFish.setVariant(this.pageItems.length > 1, 'NEUTRAL', '下一条');
+
+    const sel = this.pageItems[this.selectedIdx];
+    this.btnInspect.setVariant(Boolean(sel), 'NEUTRAL', '详情档案');
+    this.btnToggleLock.setVariant(Boolean(canCmd && sel), 'MINT', sel?.manualLocked ? '解除锁定' : '手动锁定');
+    this.btnSellFish.setVariant(Boolean(canCmd && sel), 'CORAL', sel?.protected ? '出售(需确认)' : '出售选中');
+    this.btnMoveFish.setVariant(
+      Boolean(canCmd && sel),
+      'GOLD',
+      sel?.owner.kind === 'TANK' ? '移回鱼护' : '放入鱼缸'
+    );
+
+    const batchCount = this.batchSelectedFish.size;
+    this.btnBatchSelectCommon.setVariant(
+      true,
+      'GOLD',
+      batchCount > 0 ? `取消批选 (${batchCount}条)` : '全选普通未锁鱼'
+    );
+    this.btnBatchSell.setVariant(
+      Boolean(canCmd && batchCount > 0),
+      'CORAL',
+      `批量出售 (${batchCount}条)`
+    );
+
+    this.pageSummaryLabel.string = `筛选共 ${this.pageTotal} 条 · 第 ${this.pageIndex} 页（本页 ${this.pageItems.length} 条）`;
+
+    if (
+      s.lastCommand &&
+      (s.lastCommand.commandType === 'SELL_FISH' ||
+        s.lastCommand.commandType === 'SET_FISH_LOCK' ||
+        s.lastCommand.commandType === 'MOVE_FISH' ||
+        s.lastCommand.commandType === 'RESUME_FISHING')
+    ) {
+      if (s.lastCommand.ok) {
+        if (s.lastCommand.commandType === 'SELL_FISH') {
+          this.listBody.string = `✓ 出售成功（获得 ${s.lastCommand.reply?.goldDelta ?? '0'} 金）`;
+        } else if (s.lastCommand.commandType === 'SET_FISH_LOCK') {
+          this.listBody.string = '✓ 鱼获锁定状态已更新';
+        } else if (s.lastCommand.commandType === 'MOVE_FISH') {
+          this.listBody.string = '✓ 鱼获位置已更新';
+        } else {
+          this.listBody.string = '✓ 已恢复自动垂钓';
+        }
+        this.listBody.color = HEALING_COLORS.mintDeep.clone();
+      } else {
+        this.listBody.string = s.lastCommand.errorCode
+          ? formatErrorCode(s.lastCommand.errorCode)
+          : '操作未成功';
+        this.listBody.color = HEALING_COLORS.apricotCoral.clone();
+      }
+    } else if (batchCount > 0) {
+      let sum = 0n;
+      for (const f of Array.from(this.batchSelectedFish.values())) sum += BigInt(f.saleGold);
+      this.listBody.string = `已选 ${batchCount} 条普通未锁鱼 · 当前报价合计 ${sum.toString()} 金`;
+      this.listBody.color = HEALING_COLORS.honeyGold.clone();
+    } else {
+      this.listBody.string = '';
+    }
   }
 
   getSummarySnapshot(): Record<string, unknown> {
@@ -408,6 +988,14 @@ export class WarehousePanel implements GamePanel {
       hasNextCursor: Boolean(this.nextCursor),
       staleResetCount: this.staleResetCount,
       selectedFishId: this.pageItems[this.selectedIdx]?.id ?? null,
+      batchSelectedCount: this.batchSelectedFish.size,
     };
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.unsubArt?.();
+    this.unsubArt = null;
   }
 }

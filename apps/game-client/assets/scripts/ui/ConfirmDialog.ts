@@ -6,11 +6,12 @@
  * node names (`Fe002ConfirmOverlay`, `BtnDialogConfirm`, `BtnDialogCancel`)
  * and test harness APIs.
  */
-import { Label, Node, Vec3, tween } from 'cc';
+import { BlockInputEvents, Label, Node, Tween, Vec3, tween } from 'cc';
 import {
   addFullStretchWidget,
   createLabel,
   createPanel,
+  createUiNode,
   type UiAssets,
 } from './CodeFirstFactory';
 import { GAME_THEME, HEALING_COLORS } from './GameTheme';
@@ -18,6 +19,7 @@ import {
   createHealingButton,
   createHealingCard,
   type HealingButtonHandle,
+  type HealingCardHandle,
 } from './panels/ui-kit/HealingComponents';
 
 export interface ConfirmDialogOptions {
@@ -32,6 +34,8 @@ export interface ConfirmDialogOptions {
 
 export class ConfirmDialog {
   readonly overlay: Node;
+  private readonly assets: UiAssets;
+  private readonly cardHandle: HealingCardHandle;
   private readonly card: Node;
   private readonly titleLabel: Label;
   private readonly bodyLabel: Label;
@@ -43,19 +47,26 @@ export class ConfirmDialog {
   private currentBody = '';
 
   constructor(parent: Node, width: number, height: number, assets: UiAssets) {
-    this.overlay = createPanel(
-      'Fe002ConfirmOverlay',
+    this.assets = assets;
+    // Root overlay carries UITransform + BlockInputEvents ONLY (never a translucent Sprite whose alpha multiplies card opacity).
+    this.overlay = createUiNode('Fe002ConfirmOverlay', width, height);
+    this.overlay.addComponent(BlockInputEvents);
+    addFullStretchWidget(this.overlay, 0);
+    this.overlay.active = false;
+
+    const scrim = createPanel(
+      'Fe002ConfirmScrim',
       width,
       height,
       HEALING_COLORS.scrimOverlay,
       assets.whiteFrame
     );
-    addFullStretchWidget(this.overlay, 0);
-    this.overlay.active = false;
+    addFullStretchWidget(scrim, 0);
+    this.overlay.addChild(scrim);
 
     const dialogW = Math.min(640, width - 40);
     const dialogH = 540;
-    const cardHandle = createHealingCard(
+    this.cardHandle = createHealingCard(
       'Fe002ConfirmCard',
       dialogW,
       dialogH,
@@ -63,7 +74,7 @@ export class ConfirmDialog {
       assets.artLoader ?? null,
       'CREAM'
     );
-    this.card = cardHandle.node;
+    this.card = this.cardHandle.node;
     this.overlay.addChild(this.card);
 
     const { node: titleNode, label: titleLabel } = createLabel('ConfirmTitle', '提示', {
@@ -133,11 +144,12 @@ export class ConfirmDialog {
   showConfirm(opts: ConfirmDialogOptions): void {
     this.currentTitle = opts.title;
     this.currentBody = opts.body;
+    this.cardHandle.refreshArt(this.assets.artLoader);
     this.titleLabel.string = opts.title;
     this.titleLabel.color = (opts.danger ? GAME_THEME.dangerText : GAME_THEME.accentText).clone();
     this.bodyLabel.string = opts.body;
-    this.cancelBtn.label.string = opts.cancelLabel ?? '取消';
     this.cancelBtn.node.active = true;
+    this.cancelBtn.setVariant(true, 'NEUTRAL', opts.cancelLabel ?? '取消');
     this.confirmBtn.node.setPosition(136, -220, 0);
     this.confirmBtn.setVariant(true, opts.danger ? 'CORAL' : 'MINT', opts.confirmLabel ?? '确认');
     this.onConfirmCb = opts.onConfirm ?? null;
@@ -148,6 +160,7 @@ export class ConfirmDialog {
   showInfo(title: string, body: string, closeLabel = '知道了'): void {
     this.currentTitle = title;
     this.currentBody = body;
+    this.cardHandle.refreshArt(this.assets.artLoader);
     this.titleLabel.string = title;
     this.titleLabel.color = GAME_THEME.accentText.clone();
     this.bodyLabel.string = body;
@@ -161,14 +174,15 @@ export class ConfirmDialog {
 
   private present(): void {
     this.overlay.active = true;
+    Tween.stopAllByTarget(this.card);
     this.card.setScale(new Vec3(0.88, 0.88, 1));
     tween(this.card)
-      .stop()
       .to(0.18, { scale: new Vec3(1, 1, 1) }, { easing: 'backOut' })
       .start();
   }
 
   hide(): void {
+    Tween.stopAllByTarget(this.card);
     this.overlay.active = false;
     this.onConfirmCb = null;
     this.onCancelCb = null;

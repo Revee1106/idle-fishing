@@ -289,9 +289,9 @@ export class MainGameShellView {
     this.blockedBannerCard.addChild(bBodyNode);
     this.blockedBannerCard.active = false;
 
-    // 2. Top Header Backdrop (opaque warm cream on secondary panels, transparent on home)
-    this.headerBackdrop = createPanel('MainHeader', SHELL_WIDTH, 110, GAME_THEME.headerBg, this.assets.whiteFrame);
-    this.headerBackdrop.setPosition(0, SHELL_HEIGHT / 2 - 55, 0);
+    // 2. Top Header Backdrop (opaque warm cream on secondary panels, hidden on home)
+    this.headerBackdrop = createPanel('MainHeader', SHELL_WIDTH, 184, GAME_THEME.headerBg, this.assets.whiteFrame);
+    this.headerBackdrop.setPosition(0, SHELL_HEIGHT / 2 - 92, 0);
     this.headerBackdropSprite = this.headerBackdrop.getComponent(Sprite)!;
     this.node.addChild(this.headerBackdrop);
 
@@ -428,9 +428,13 @@ export class MainGameShellView {
     }
     utilRowLayout.updateLayout();
 
-    // 2c. Contextual Sub-Tab Strip (shown on gear/stats and collection/aquarium)
-    this.subTabStrip = createUiNode('SubTabStrip', 676, 50);
-    this.subTabStrip.setPosition(0, SHELL_HEIGHT / 2 - 134, 0);
+    // 2c. Contextual Sub-Tab Strip (strictly placed BELOW TopUtilityCol with zero vertical overlap)
+    this.subTabStrip = createUiNode('SubTabStrip', 676, 48);
+    this.subTabStrip.setPosition(
+      0,
+      Math.min(SHELL_HEIGHT / 2 - 208, this.responsiveMetrics.utilityButtonsTopY - 82),
+      0
+    );
     this.subTabStrip.active = false;
     this.node.addChild(this.subTabStrip);
 
@@ -672,6 +676,11 @@ export class MainGameShellView {
       this.responsiveMetrics.utilityButtonsTopY - 22,
       0
     );
+    this.subTabStrip.setPosition(
+      0,
+      Math.min(SHELL_HEIGHT / 2 - 208, this.responsiveMetrics.utilityButtonsTopY - 82),
+      0
+    );
     return this.layout;
   }
 
@@ -774,20 +783,23 @@ export class MainGameShellView {
       }
     }
 
-    // Contextual sub-tab strip for grouped primary tabs
+    // Contextual sub-tab strip & panelHost Y offset (guarantees clearance below TopUtilityCol & SubTabStrip)
     if (route === 'gear' || route === 'stats') {
       this.subTabStrip.active = true;
       this.subBtnLeft.setVariant(true, route === 'gear' ? 'MINT' : 'NEUTRAL', '装备与钓场');
       this.subBtnRight.setVariant(true, route === 'stats' ? 'MINT' : 'NEUTRAL', '角色成长');
-      this.panelHost.setPosition(0, -34, 0);
+      this.panelHost.setPosition(0, -62, 0);
     } else if (route === 'collection' || route === 'aquarium') {
       this.subTabStrip.active = true;
       this.subBtnLeft.setVariant(true, route === 'collection' ? 'MINT' : 'NEUTRAL', '图鉴与纪录');
       this.subBtnRight.setVariant(true, route === 'aquarium' ? 'MINT' : 'NEUTRAL', '水族馆');
-      this.panelHost.setPosition(0, -34, 0);
-    } else {
+      this.panelHost.setPosition(0, -62, 0);
+    } else if (route === 'home') {
       this.subTabStrip.active = false;
       this.panelHost.setPosition(0, -4, 0);
+    } else {
+      this.subTabStrip.active = false;
+      this.panelHost.setPosition(0, -32, 0);
     }
 
     const mandatory = this.isMandatoryStatusRoute(s.recommendedRoute);

@@ -45,13 +45,18 @@ function patchRelativeJs(dir) {
 }
 patchRelativeJs(compiledDir);
 
-const compiledTest = path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-a.test.js');
-if (!fs.existsSync(compiledTest)) {
-  console.error('[FE-UI-001 Tests] FAIL: Compiled test missing:', compiledTest);
-  process.exit(1);
+const compiledTests = [
+  path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-a.test.js'),
+  path.join(compiledDir, 'tests', 'frontend', 'fe-ui-001', 'fe-ui-001-checkpoint-b.test.js'),
+];
+for (const testFile of compiledTests) {
+  if (!fs.existsSync(testFile)) {
+    console.error('[FE-UI-001 Tests] FAIL: Compiled test missing:', testFile);
+    process.exit(1);
+  }
 }
 
-const run = spawnSync(process.execPath, ['--test', compiledTest], {
+const run = spawnSync(process.execPath, ['--test', ...compiledTests], {
   cwd: repoRoot,
   stdio: 'inherit',
 });

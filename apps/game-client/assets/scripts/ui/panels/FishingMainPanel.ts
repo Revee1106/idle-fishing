@@ -22,7 +22,7 @@ import {
   createUiNode,
   type ButtonHandle,
 } from '../CodeFirstFactory';
-import { GRADE_TOKENS, HEALING_COLORS, localizeKey } from '../GameTheme';
+import { GRADE_TOKENS, HEALING_COLORS, RARITY_TOKENS, localizeKey } from '../GameTheme';
 import { PANEL_HEIGHT, PANEL_WIDTH, type GamePanel, type PanelHostContext } from './PanelTypes';
 import { FishingSceneStage } from './scene/FishingSceneStage';
 import { resolveSpeciesArtKey, type HealingArtLoader } from './ui-kit/HealingArtLoader';
@@ -189,10 +189,15 @@ export class FishingMainPanel implements GamePanel {
     );
     dock.addChild(dockCol);
 
-    // 4a. Pause / Full Alert Banner (active only when paused or pending/full)
+    // 4a. Pause / Full Alert Banner (tappable shortcut directly into Fish Keep recovery)
     this.alertCardHandle = createHealingCard('PauseAlertBanner', 672, 46, ctx.assets, this.artLoader, 'PILL');
     this.pauseAlertNode = this.alertCardHandle.node;
     this.alertCardHandle.bgSprite.color = HEALING_COLORS.coralTint.clone();
+    const alertBtn = this.pauseAlertNode.addComponent(Button);
+    alertBtn.transition = Button.Transition.SCALE;
+    alertBtn.zoomScale = 0.98;
+    alertBtn.target = this.pauseAlertNode;
+    this.pauseAlertNode.on(Button.EventType.CLICK, () => this.ctx.router.navigate('warehouse'));
     const { node: pAlertNode, label: pAlertLbl } = createLabel('PauseAlertLabel', '', {
       fontSize: 18,
       width: 644,
@@ -405,8 +410,17 @@ export class FishingMainPanel implements GamePanel {
     const speciesName = localizeKey(fish.nameKey);
     const gradeLabel = GRADE_TOKENS[fish.grade].label;
     const colorSuffix = fish.colorId && fish.colorId !== 'normal' ? ` · ${localizeKey(fish.colorId)}` : '';
+    let rarityPrefix = '';
+    const encRes = this.ctx.controller.queryEncyclopedia({ limit: 50 });
+    if (encRes.ok) {
+      const sp = encRes.data.items.find((entry) => entry.id === fish.speciesId);
+      if (sp) {
+        const tok = RARITY_TOKENS[sp.rarity];
+        rarityPrefix = `${tok.symbol} ${tok.label} · `;
+      }
+    }
     this.toastTitle.string = `${speciesName}  ${fish.weightG}g`;
-    this.toastMeta.string = `${gradeLabel}${colorSuffix} · 已入鱼护`;
+    this.toastMeta.string = `${rarityPrefix}${gradeLabel}${colorSuffix} · 已入鱼护`;
 
     const flags = archive?.flags;
     if (flags?.newRecord) {
@@ -516,10 +530,16 @@ export class FishingMainPanel implements GamePanel {
     this.btnStop.setVariant(canStop, 'CORAL', '停止垂钓');
     this.btnResume.setVariant(canResume, 'GOLD', '继续垂钓');
     this.btnRestoreBait.setVariant(canRestoreBait, 'GOLD', '恢复首选鱼饵');
+    const needsKeepAction = Boolean(
+      inv.pending ||
+        inv.count >= inv.capacity ||
+        f.pauseReason === 'WAREHOUSE_FULL' ||
+        f.pauseReason === 'PENDING_FISH'
+    );
     this.btnGoWarehouse.setVariant(
       true,
-      inv.pending || inv.count >= inv.capacity ? 'CORAL' : 'NEUTRAL',
-      inv.pending ? `⚠ 待处理鱼 (${inv.count}/${inv.capacity})` : `鱼护 (${inv.count}/${inv.capacity})`
+      needsKeepAction ? 'CORAL' : 'NEUTRAL',
+      needsKeepAction ? `⚠ 前往鱼护 (${inv.count}/${inv.capacity})` : `鱼护 (${inv.count}/${inv.capacity})`
     );
 
     // 6. Clean Player-Readable Feedback Line (zero raw command seq/rev)
