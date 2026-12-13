@@ -6,13 +6,19 @@
     "strict": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
+    "baseUrl": "../../..",
+    "paths": {
+      "cc": ["./tests/frontend/fe-ui-001/cc-test-shim.d.ts"]
+    },
     "outDir": "./.compiled",
     "rootDir": "../../..",
     "types": ["node"]
   },
   "include": [
+    "./cc-test-shim.d.ts",
     "./fe-ui-001-checkpoint-a.test.ts",
     "./fe-ui-001-checkpoint-b.test.ts",
+    "./fe-ui-001-checkpoint-b-r1.test.ts",
     "../../../apps/game-client/assets/scripts/app/ViewportSafeArea.ts"
   ]
 }

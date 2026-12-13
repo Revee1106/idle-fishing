@@ -37,6 +37,14 @@ import {
   type HealingCardHandle,
   type HealingProgressHandle,
 } from './ui-kit/HealingComponents';
+import {
+  collectAllCommonWarehouseFish,
+  createConfirmedBatchSnapshot,
+  formatBatchScanFailure,
+  sumFishSaleGold,
+  verifyBatchSelectionAgainstScan,
+  verifyConfirmedBatchSnapshot,
+} from './WarehouseBatchSellHelper';
 
 type SortMode = 'TIME_DESC' | 'WEIGHT_DESC' | 'PRICE_DESC';
 type OwnerFilter = 'ALL' | 'WAREHOUSE' | 'TANK';
@@ -625,6 +633,10 @@ export class WarehousePanel implements GamePanel {
     });
   }
 
+  private isBatchEligibleFish(f: PublicFish): boolean {
+    return f.owner.kind === 'WAREHOUSE' && !f.manualLocked && !f.protected && f.colorId === 'normal';
+  }
+
   private toggleBatchSelectCommon(): void {
     const s = this.lastState;
     if (!s) return;
@@ -634,22 +646,17 @@ export class WarehousePanel implements GamePanel {
       return;
     }
 
-    const res = this.ctx.controller.queryFish({
-      owner: { kind: 'WAREHOUSE' },
-      rarity: 'COMMON',
-      limit: 20,
-      sort: 'TIME_DESC',
-    });
-    if (res.ok === false) {
-      this.ctx.dialog.showInfo('暂无法筛选普通鱼', formatErrorCode(res.error.code));
+    const scan = collectAllCommonWarehouseFish((req) => this.ctx.controller.queryFish(req));
+    if (scan.ok === false) {
+      this.ctx.dialog.showInfo('暂无法筛选普通鱼', formatBatchScanFailure(scan));
       return;
     }
 
     // Strict public-field filter: warehouse only, unlocked, unprotected, normal color only
-    const eligible = res.data.items.filter(
-      (f) => f.owner.kind === 'WAREHOUSE' && !f.manualLocked && !f.protected && f.colorId === 'normal'
-    );
+    const eligible = scan.eligibleList.filter((f) => this.isBatchEligibleFish(f));
     if (eligible.length === 0) {
+      this.batchSelectedFish.clear();
+      this.render(s);
       this.ctx.dialog.showInfo(
         '暂无可批售普通鱼',
         '当前鱼护中没有同时满足「普通稀有度、普通体色、未锁定且未受保留策略保护」的鱼获。'
@@ -665,60 +672,120 @@ export class WarehousePanel implements GamePanel {
   }
 
   private requestBatchSell(): void {
-    const s = this.lastState;
+    const s = this.ctx.controller.getState?.() ?? this.lastState;
     if (!s || !s.canDispatchBusinessCommands || this.batchSelectedFish.size === 0) return;
 
-    // Re-verify live projection against warehouse so locked/protected/moved fish are never included
-    const liveRes = this.ctx.controller.queryFish({
-      owner: { kind: 'WAREHOUSE' },
-      rarity: 'COMMON',
-      limit: 20,
-      sort: 'TIME_DESC',
-    });
-    if (liveRes.ok === false) {
-      this.ctx.dialog.showInfo('批量出售校验失败', formatErrorCode(liveRes.error.code));
+    // Re-verify live projection across ALL warehouse pages so locked/protected/moved fish are never included
+    // and later-page IDs are never truncated; never auto-adds newly caught fish.
+    const preScan = collectAllCommonWarehouseFish((req) => this.ctx.controller.queryFish(req));
+    if (preScan.ok === false) {
+      this.ctx.dialog.showInfo('批量出售校验失败', formatBatchScanFailure(preScan));
       return;
     }
 
-    const liveMap = new Map(liveRes.data.items.map((f) => [f.id, f]));
-    const verified: PublicFish[] = [];
-    for (const id of Array.from(this.batchSelectedFish.keys())) {
-      const f = liveMap.get(id);
-      if (f && f.owner.kind === 'WAREHOUSE' && !f.manualLocked && !f.protected && f.colorId === 'normal') {
-        verified.push(f);
-      }
-    }
-
-    if (verified.length === 0) {
+    const preCheck = verifyBatchSelectionAgainstScan(Array.from(this.batchSelectedFish.keys()), preScan);
+    if (preCheck.verified.length === 0) {
       this.batchSelectedFish.clear();
       this.render(s);
       this.ctx.dialog.showInfo('没有可出售的已选鱼获', '所选鱼获状态已变化或受保护，已安全清空批选。');
       return;
     }
 
-    let totalGold = 0n;
-    for (const f of verified) {
-      totalGold += BigInt(f.saleGold);
+    this.batchSelectedFish.clear();
+    for (const f of preCheck.verified) {
+      this.batchSelectedFish.set(f.id, f);
     }
-    const ids = verified.map((f) => f.id);
+    if (preCheck.removedCount > 0) {
+      this.render(s);
+    }
+
+    const changeNote =
+      preCheck.removedCount > 0
+        ? `提示：已有 ${preCheck.removedCount} 条已选鱼获因锁定、保护或移出而自动剔除（不会纳入新增鱼获）。`
+        : undefined;
+    this.openBatchSellConfirmDialog(preCheck.verified, false, changeNote);
+  }
+
+  private openBatchSellConfirmDialog(
+    verified: readonly PublicFish[],
+    isReconfirm: boolean,
+    changeNote?: string
+  ): void {
+    const snapshot = createConfirmedBatchSnapshot(verified);
+    const totalGoldText = sumFishSaleGold(verified);
+    const bodyLines = [
+      `即将出售 ${verified.length} 条普通未锁定鱼获`,
+      `当前后端单鱼报价合计：${totalGoldText} 金币`,
+      ...(changeNote ? ['', changeNote] : []),
+      '',
+      '安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。',
+    ];
 
     this.ctx.dialog.showConfirm({
-      title: '批量出售普通鱼确认',
-      body: [
-        `即将出售 ${verified.length} 条普通未锁定鱼获`,
-        `当前后端单鱼报价合计：${totalGold.toString()} 金币`,
-        '',
-        '安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获。实际成交以后端回执为准。',
-      ].join('\n'),
+      title: isReconfirm ? '批售内容已变化，请重新确认' : '批量出售普通鱼确认',
+      body: bodyLines.join('\n'),
       confirmLabel: `确认出售 (${verified.length}条)`,
       danger: true,
       onConfirm: () => {
-        this.batchSelectedFish.clear();
-        void this.ctx.controller.dispatchCommand({
-          type: 'SELL_FISH',
-          fishIds: ids,
-          confirmProtected: false,
-        });
+        const liveState = this.ctx.controller.getState?.() ?? this.lastState;
+        if (!liveState || liveState.destroyed || !liveState.canDispatchBusinessCommands) {
+          this.ctx.dialog.showInfo('暂不可执行批量出售', '当前状态暂不可派发出售指令，请稍后再试。');
+          return;
+        }
+
+        const finalScan = collectAllCommonWarehouseFish((req) => this.ctx.controller.queryFish(req));
+        if (finalScan.ok === false) {
+          this.ctx.dialog.showInfo('确认前复核失败', formatBatchScanFailure(finalScan));
+          return;
+        }
+
+        const check = verifyConfirmedBatchSnapshot(snapshot, finalScan);
+        if (check.status === 'CHANGED') {
+          this.batchSelectedFish.clear();
+          for (const f of check.remainingEligible) {
+            this.batchSelectedFish.set(f.id, f);
+          }
+          this.render(liveState);
+
+          if (check.remainingEligible.length === 0) {
+            this.ctx.dialog.showInfo(
+              '批量出售已取消',
+              '确认期间所选鱼获已全部锁定、受保护或移出鱼护，已安全阻止本次出售。'
+            );
+            return;
+          }
+
+          const notes: string[] = [];
+          if (check.removedCount > 0) {
+            notes.push(`已有 ${check.removedCount} 条鱼获因锁定、保护、移出或已出售而不再符合条件`);
+          }
+          if (check.priceChangedCount > 0) {
+            notes.push(`有 ${check.priceChangedCount} 条鱼获报价发生变动`);
+          }
+          this.openBatchSellConfirmDialog(
+            check.remainingEligible,
+            true,
+            `${notes.join('，')}，请核对最新数量与报价后重新确认。`
+          );
+          return;
+        }
+
+        void this.ctx.controller
+          .dispatchCommand({
+            type: 'SELL_FISH',
+            fishIds: [...check.fishIds],
+            confirmProtected: false,
+          })
+          .then((res) => {
+            if (this.disposed) return;
+            if (res.ok === true) {
+              for (const soldId of res.data.fishIds) {
+                this.batchSelectedFish.delete(soldId);
+              }
+            }
+            const latest = this.ctx.controller.getState?.() ?? this.lastState;
+            if (latest) this.render(latest);
+          });
       },
     });
   }
@@ -826,10 +893,16 @@ export class WarehousePanel implements GamePanel {
       this.pageTotal = 0;
     }
 
+    if (s.lastCommand?.ok && s.lastCommand.commandType === 'SELL_FISH' && s.lastCommand.reply) {
+      for (const soldId of s.lastCommand.reply.fishIds) {
+        this.batchSelectedFish.delete(soldId);
+      }
+    }
+
     // Keep batch selection synced against current visible/protected state
     for (const f of this.pageItems) {
       if (this.batchSelectedFish.has(f.id)) {
-        if (f.owner.kind !== 'WAREHOUSE' || f.manualLocked || f.protected || f.colorId !== 'normal') {
+        if (!this.isBatchEligibleFish(f)) {
           this.batchSelectedFish.delete(f.id);
         } else {
           this.batchSelectedFish.set(f.id, f);
@@ -989,6 +1062,7 @@ export class WarehousePanel implements GamePanel {
       staleResetCount: this.staleResetCount,
       selectedFishId: this.pageItems[this.selectedIdx]?.id ?? null,
       batchSelectedCount: this.batchSelectedFish.size,
+      batchSelectedIds: Array.from(this.batchSelectedFish.keys()),
     };
   }
 
