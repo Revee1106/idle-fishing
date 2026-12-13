@@ -1,0 +1,226 @@
+{
+  "schema": "fe003-r3-final-artifact-gate-v1",
+  "provenanceSchema": "fe003-build-artifact-provenance-v1",
+  "verificationScope": "FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE",
+  "verifiedAtUtc": "2026-12-13T10:09:46.104Z",
+  "repoRoot": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build",
+  "buildRoot": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build",
+  "overallStatus": "PASS",
+  "targets": {
+    "web-mobile-fe003-dev": {
+      "status": "PASS",
+      "recordPath": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe003-dev.json",
+      "actualFileCount": 143,
+      "actualTotalBytes": 4023727,
+      "actualBundleDigestSha256": "319ec49e4a85eaf73a70cc9bcff1e0950bc1aa4836ddc4635ae0d845f98088c2",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile-fe003-dev"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build\\web-mobile-fe003-dev"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile-fe003-dev expected=web-mobile-fe003-dev configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (39e3219a7b188890a1d4965131ef8475d553675c); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":81354,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    },
+    "web-mobile": {
+      "status": "PASS",
+      "recordPath": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile.json",
+      "actualFileCount": 143,
+      "actualTotalBytes": 4001958,
+      "actualBundleDigestSha256": "a21d49fba4c6ba6abba0d30833a224d399d0e3c2ab476f36f612a050a3ceb960",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "web-mobile"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build\\web-mobile"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=web-mobile expected=web-mobile configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (39e3219a7b188890a1d4965131ef8475d553675c); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":99331,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"N/A\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    },
+    "wechatgame": {
+      "status": "PASS",
+      "recordPath": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build\\fe003-artifact-provenance-wechatgame.json",
+      "actualFileCount": 155,
+      "actualTotalBytes": 3913904,
+      "actualBundleDigestSha256": "fb4da4f3d45d0013a0c165d716883f53b6c9816b7b297a7569dd12fca4f90cb0",
+      "checks": [
+        {
+          "name": "target_supported",
+          "status": "PASS",
+          "detail": "wechatgame"
+        },
+        {
+          "name": "build_output_dir_exists",
+          "status": "PASS",
+          "detail": "E:\\idle-fishing-fe-ui-001-checkpoint-b-build\\apps\\game-client\\build\\wechatgame"
+        },
+        {
+          "name": "trusted_artifact_record_valid_schema",
+          "status": "PASS",
+          "detail": "schema=fe003-build-artifact-provenance-v1 buildStatus=PASS"
+        },
+        {
+          "name": "target_platform_and_config_match",
+          "status": "PASS",
+          "detail": "record.target=wechatgame expected=wechatgame configShaMatch=true"
+        },
+        {
+          "name": "be009_git_provenance",
+          "status": "PASS",
+          "detail": "03c64fc6e1057c9cee8c813450d1b43b447384f4"
+        },
+        {
+          "name": "toolchain_metadata_match",
+          "status": "PASS",
+          "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 cocosExeShaMatch=true"
+        },
+        {
+          "name": "be009_frozen_runtime_and_input_match",
+          "status": "PASS",
+          "detail": "combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9 recordCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "frontend_candidate_sha_and_inputs_match",
+          "status": "PASS",
+          "detail": "EXACT: exact HEAD match (39e3219a7b188890a1d4965131ef8475d553675c); inputMatch=true; cleanInputs=true"
+        },
+        {
+          "name": "staging_runtime_source_verified",
+          "status": "PASS",
+          "detail": "provenanceSource=CLEAN_SOURCE_BUILD stagingRtCombined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+        },
+        {
+          "name": "build_verification_flags_passed",
+          "status": "PASS",
+          "detail": "{\"cocosRawExitCode\":36,\"missingClassDetected\":false,\"buildDurationMs\":81070,\"structuralIsolationAuditStatus\":\"PASS\",\"wechatStaticAuditStatus\":\"PASS\",\"runtimeProvenanceVerified\":true}"
+        },
+        {
+          "name": "final_bundle_files_and_digest_match",
+          "status": "PASS",
+          "detail": "exact 1:1 file path, size, and SHA-256 match"
+        },
+        {
+          "name": "structural_isolation_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        },
+        {
+          "name": "wechat_static_audit",
+          "status": "PASS",
+          "detail": "PASS"
+        }
+      ],
+      "failures": []
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "candidate": "39e3219a7b188890a1d4965131ef8475d553675c",
+  "startedAt": "2026-12-13T10:00:07.430Z",
+  "size": "430x900",
+  "issues": [
+    "Timed out: read warehouse page 2"
+  ],
+  "bundleSha256": "319ec49e4a85eaf73a70cc9bcff1e0950bc1aa4836ddc4635ae0d845f98088c2",
+  "url": "http://127.0.0.1:11410/",
+  "upgrade": {
+    "before": {
+      "revision": "2",
+      "nextSeq": "1",
+      "gold": "300",
+      "inventory": {
+        "rods": [
+          "rod.basic"
+        ],
+        "lines": [
+          "line.basic"
+        ],
+        "reusableBaits": [],
+        "baitStock": {},
+        "warehouseTierId": "warehouse.0",
+        "capacity": 8,
+        "count": 0
+      },
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "phase": "IDLE",
+      "reason": null,
+      "successes": "0",
+      "tick": 2,
+      "cmd": null
+    },
+    "pressed": {
+      "button": "BtnExpandWh",
+      "x": 117.148125,
+      "y": 603.7249999999999
+    },
+    "after": {
+      "revision": "5",
+      "nextSeq": "2",
+      "gold": "200",
+      "inventory": {
+        "rods": [
+          "rod.basic"
+        ],
+        "lines": [
+          "line.basic"
+        ],
+        "reusableBaits": [],
+        "baitStock": {},
+        "warehouseTierId": "warehouse.1",
+        "capacity": 25,
+        "count": 0
+      },
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "phase": "IDLE",
+      "reason": null,
+      "successes": "0",
+      "tick": 3,
+      "cmd": {
+        "type": "EXPAND_WAREHOUSE",
+        "seq": "1",
+        "expectedRevision": "2",
+        "request": {
+          "type": "EXPAND_WAREHOUSE",
+          "tierId": "warehouse.1"
+        },
+        "ok": true,
+        "reply": {
+          "changed": true,
+          "goldDelta": "-100",
+          "fishIds": [],
+          "objectIds": [
+            "warehouse.1"
+          ],
+          "notices": [],
+          "revision": "4"
+        }
+      }
+    }
+  },
+  "full": {
+    "revision": "246",
+    "nextSeq": "3",
+    "gold": "300",
+    "inventory": {
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "warehouseTierId": "warehouse.1",
+      "capacity": 25,
+      "count": 25
+    },
+    "selection": {
+      "regionId": "region.pond",
+      "positionId": "position.pond.shore",
+      "rodId": "rod.basic",
+      "lineId": "line.basic",
+      "baitId": "bait.free"
+    },
+    "phase": "PAUSED",
+    "reason": "WAREHOUSE_FULL",
+    "successes": "25",
+    "tick": 235,
+    "cmd": {
+      "type": "START_FISHING",
+      "seq": "2",
+      "expectedRevision": "6",
+      "request": {
+        "type": "START_FISHING"
+      },
+      "ok": true,
+      "reply": {
+        "changed": true,
+        "goldDelta": "0",
+        "fishIds": [],
+        "objectIds": [
+          "instance-1:attempt:1"
+        ],
+        "notices": [],
+        "revision": "8"
+      }
+    }
+  },
+  "result": "NOT_COMPLETED",
+  "end": "2026-12-13T10:01:27.097Z"
+}

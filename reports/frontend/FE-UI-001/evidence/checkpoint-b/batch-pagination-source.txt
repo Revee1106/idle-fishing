@@ -1,0 +1,14 @@
+39e3219a7b188890a1d4965131ef8475d553675c:reports/frontend/FE-UI-001/TASK.md:19:- 接受整体设计，不重绘方案；小猫纯装饰无数值、奖励或新玩法；批量选中全部未锁定普通鱼仅用公开字段、手动确认后走现有 SELL_FISH，不能卖锁定/不符合条件的鱼，不能偷换自动出售策略；不具备公开判断条件时安全降级、明确告知；favicon 补充。第三方字体及资源须有来源和许可，未核验不使用；示意数值不是正式配置。
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:424:      '全选普通未锁鱼',
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:639:      rarity: 'COMMON',
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:640:      limit: 20,
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:649:    const eligible = res.data.items.filter(
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:674:      rarity: 'COMMON',
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:675:      limit: 20,
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:683:    const liveMap = new Map(liveRes.data.items.map((f) => [f.id, f]));
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts:939:      batchCount > 0 ? `取消批选 (${batchCount}条)` : '全选普通未锁鱼'
+39e3219a7b188890a1d4965131ef8475d553675c:packages/game-application/src/views.ts:117:function paginate<T>(spec: PageSpec<T>): Result<Page<T>> {
+39e3219a7b188890a1d4965131ef8475d553675c:packages/game-application/src/views.ts:136:  const end = Math.min(spec.items.length, start + spec.limit);
+39e3219a7b188890a1d4965131ef8475d553675c:packages/game-application/src/views.ts:144:    (page as { nextCursor?: Id }).nextCursor = encodeCursor({
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/testing/DevConfigFixture.ts:677:      'warehouse.1': { id: 'warehouse.1', previousId: 'warehouse.0', capacity: 25, costGold: '100' },
+39e3219a7b188890a1d4965131ef8475d553675c:apps/game-client/assets/scripts/testing/DevConfigFixture.ts:678:      'warehouse.2': { id: 'warehouse.2', previousId: 'warehouse.1', capacity: 60, costGold: '250' },

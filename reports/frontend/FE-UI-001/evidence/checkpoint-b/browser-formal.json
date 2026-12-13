@@ -1,0 +1,74 @@
+{
+  "mode": "formal",
+  "candidate": "39e3219a7b188890a1d4965131ef8475d553675c",
+  "start": "2026-12-13T10:02:17.331Z",
+  "viewports": {},
+  "issues": [],
+  "bundleSha256": "a21d49fba4c6ba6abba0d30833a224d399d0e3c2ab476f36f612a050a3ceb960",
+  "chrome": "Chrome/158.0.8127.108",
+  "formal": {
+    "before": {
+      "entry": "FormalGameBootEntry",
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "reason": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+      ],
+      "commands": false,
+      "ticker": false,
+      "route": "boot",
+      "devHarness": "undefined",
+      "databases": [],
+      "keys": [
+        "ready",
+        "entry",
+        "bindingMode",
+        "blockedReasons",
+        "runtimeHost",
+        "storageDomain",
+        "getSnapshot"
+      ]
+    },
+    "after": {
+      "entry": "FormalGameBootEntry",
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "reason": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+      ],
+      "commands": false,
+      "ticker": false,
+      "route": "boot",
+      "devHarness": "undefined",
+      "databases": [],
+      "keys": [
+        "ready",
+        "entry",
+        "bindingMode",
+        "blockedReasons",
+        "runtimeHost",
+        "storageDomain",
+        "getSnapshot"
+      ]
+    },
+    "visibleTitle": "正式版本暂未就绪 — 已安全保护",
+    "url": "http://127.0.0.1:12439/",
+    "shot": {
+      "file": "formal-unbound.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "c417431bf26421801e715203c041a0db530f42b50665cb8fbcf2fafbfa4a7d6c"
+    }
+  },
+  "runtimeErrors": [],
+  "http": [
+    {
+      "url": "http://127.0.0.1:12439/",
+      "failed": [
+        {
+          "path": "favicon.ico",
+          "status": 404
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-13T10:02:24.178Z"
+}

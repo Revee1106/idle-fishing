@@ -146,3 +146,11 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 交出者 Gemini Neon High（实际 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，额度 UNKNOWN）保留唯一 UI、图像、交互及表现层实现角色。工程接手者 Codex GPT-6.2 Sol High，实际 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea，额度 UNKNOWN。主控 GPT-6.2，正式独审 UNASSIGNED。
 - main cffdf148d2693914326aba8696452d2f55058572；A-R1 固定代码 3d5d6738f0c4cb71f4ec7190b43dc3361241f981；BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。E:\idle-fishing-fe-ui-001 收件前 8 个已跟踪变更、2 个未跟踪文件，无暂存与 stash。A 阶段断言及受保护路径零差异。
 - Codex 仅原样收件并提交、隔离构建三个目标、执行 B-V01～05、归档与独立读回。Gemini 本地实现与外部证据尚待固定归档，不以本事件代替候选或验证。源代码、图像、交互、测试断言及冻结边界由既有权责保护；本轮不进入 C/D、独审、冻结、合并 main 或 tag。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-B-VERIFICATION-01 · 2026-12-13 18:10 Asia/Taipei
+
+- FE-UI-001 / Checkpoint B 固定候选工程验证，承接 FE-UI-001-OWNER-CHECKPOINT-B-AUTH-01 与 FE-UI-001-CODEX-CHECKPOINT-B-INTAKE-01 ddf99949093da852dcd49545249652141f03d5fa。本次交接的负责人确认与未同步关键治理事项 NONE 见接手事件。Codex GPT-6.2 Sol High，实测 gpt-6.2-sol/high、原会话 01a26a09-5166-7b72-b57f-2214b0d341ea、额度 UNKNOWN，承担工程收件验证。Gemini 仍为唯一表现层实现者，独审 UNASSIGNED。
+- Gemini 原始 10 文件及报告原样固定候选 39e3219a7b188890a1d4965131ef8475d553675c，单父 ddf99949093da852dcd49545249652141f03d5fa，受保护路径零差异。三目标从冻结 BE-009 重建，160 文件指纹 3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9。两项类型检查、专项 11/11、历史回归 136/136、三目标构建、来源及隔离、微信静态均通过。
+- B-V01 逐笔经济和 B-V02 满仓与待处理恢复 PASS，B-V04 三尺寸操作 PASS，B-V05 工程与回归 PASS。B-V03 批售保护操作实测符合，整体 FAIL，原因是「全选」及确认复核只查首 20 条普通鱼，不能覆盖更大鱼护的全部合格鱼。工程状态 FE_UI_001_CHECKPOINT_B_REWORK_REQUIRED。详见 [工程验证报告](CHECKPOINT_B_VERIFICATION.md) 及 [证据 SHA-256](evidence/checkpoint-b/SHA256SUMS.txt)。
+- 保留历史六目标总控、web-mobile-s0、favicon、微信开发者工具、微信真机与性能等未关闭或未执行事项。BE-010 继续暂停，Checkpoint C/D 未启动。等待主控和负责人裁决。归档提交与实际 GitHub 同步结果以独立远端读回为准。

@@ -1,0 +1,88 @@
+{
+  "executedAtUtc": "2026-12-13T07:34:02.117Z",
+  "viewports": {
+    "430x900": {
+      "shopLabelsBefore": {
+        "ShopOfferTitle_0": "▶ 精制红虫饵",
+        "ShopOfferStock_0": "当前持有：0 个",
+        "ShopOfferPrice_0": "10 金/个",
+        "ShopBannerMeta": "350 金 · 鱼护 2/8"
+      },
+      "shopLabelsAfter": {
+        "ShopOfferStock_0": "当前持有：6 个",
+        "ShopReceiptLabel": "✓ 交易完成（金币变动 -50）",
+        "ShopBannerMeta": "290 金 · 鱼护 2/8"
+      },
+      "gearRiverLabels": {
+        "GearRegionTitle": "清溪河湾",
+        "GearAdmissionTitle": "✓ 准入通过 · 需线 2.8m / 有效线长 5.0m",
+        "GearSummaryLive": "生效中：清溪河湾 · 河湾浅滩（近/浅） | 基础竹竿 · 免费通用饵\n已解锁地区 2/2 · 持有钓竿 1 · 鱼线 1（切换配置将重新抛竿）"
+      },
+      "whCardLabels": {
+        "WhCapacityLabel": "鱼护 2/8 · 初始鱼护（8格）",
+        "WhFishRarity_0": "● 普通",
+        "WhFishName_0": "▶ 池塘鲤鱼",
+        "WhFishGrade_0": "110g · 大型",
+        "WhFishStatus_0": "可出售"
+      },
+      "finalHome": {
+        "level": "3",
+        "gold": "292",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 0,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "2"
+      }
+    },
+    "360x640": {
+      "routeRoundTrip": "PASS",
+      "finalHome": {
+        "level": "3",
+        "gold": "292",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 0,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "2"
+      }
+    },
+    "320x568": {
+      "routeRoundTrip": "PASS",
+      "finalHome": {
+        "level": "3",
+        "gold": "292",
+        "phase": "IDLE",
+        "enabled": false,
+        "progress": 0,
+        "pauseReason": null,
+        "encounterKey": null,
+        "warehouseCount": 0,
+        "warehouseCapacity": 8,
+        "hasPending": false,
+        "canStart": true,
+        "canStop": false,
+        "canResume": false,
+        "canRestoreBait": false,
+        "successes": "2"
+      }
+    }
+  },
+  "consoleErrors": []
+}

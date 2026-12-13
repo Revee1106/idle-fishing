@@ -1,0 +1,45 @@
+{
+  "head": "b439c981d6273366089d534bb04577ab252f96e9",
+  "main": "cffdf148d2693914326aba8696452d2f55058572",
+  "a": "3d5d6738f0c4cb71f4ec7190b43dc3361241f981",
+  "be": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+  "paths": [
+    "apps/game-client/assets/scripts/ui/ConfirmDialog.ts",
+    "apps/game-client/assets/scripts/ui/MainGameShellView.ts",
+    "apps/game-client/assets/scripts/ui/panels/FishingMainPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/GearAndRegionPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/ShopPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts",
+    "reports/frontend/FE-UI-001/CHECKPOINT_B_REPORT.md",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b.test.ts",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs",
+    "tests/frontend/fe-ui-001/tsconfig.json"
+  ],
+  "stash": "empty",
+  "oldACheckpointTestBlob": "50c2f82c52d11df1ad5c03da6beae5b76679d500",
+  "blobs": {
+    "apps/game-client/assets/scripts/ui/ConfirmDialog.ts": "c1b77fcf7dcce0dfb76200481b82afd1b9519012",
+    "apps/game-client/assets/scripts/ui/MainGameShellView.ts": "9ceed47655d52e0f1c6730d95b05347994d6cc9c",
+    "apps/game-client/assets/scripts/ui/panels/FishingMainPanel.ts": "da3a0e5c0814f5b190a9c08963b14642b6842733",
+    "apps/game-client/assets/scripts/ui/panels/GearAndRegionPanel.ts": "27505b02c1852d0f8e5463fd90283caee4c02ea0",
+    "apps/game-client/assets/scripts/ui/panels/ShopPanel.ts": "90e23b0fa11d1d4d9fd7279e798d47fdca0bad5e",
+    "apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts": "95cb69ec5260d846fbcf27229c59402d69b7c908",
+    "reports/frontend/FE-UI-001/CHECKPOINT_B_REPORT.md": "f723d9cd223ed7110c8e4defa38f6777c3d58c7b",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b.test.ts": "4b02aefa355c9fbd755846dc6bbbac219605cdda",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs": "634644f250ba1f6fe4aaf1942f92ced44e92302f",
+    "tests/frontend/fe-ui-001/tsconfig.json": "ee8dcf9954ce25abbdfb193f95d32758f43eb614"
+  },
+  "rawEvidenceHashes": {
+    "checkpoint-b/chrome-b-report.json": "dbf3acc88049ee00bc277cc652f67799b4723d55ea68bffdd26d44c674963413",
+    "checkpoint-b/fe-ui-001.log": "2dab4b0c0da59140fbd601ae2efc9e28556d3ff1cedf389036cc60a96e541dc6",
+    "checkpoint-b/local-build-summary.json": "86a6f62989cfa44beadf7336a4b4717307e1179a4e0f08cfaea0282925db7670",
+    "checkpoint-b/isolation-audit.json": "bdf55c5a877a1a7e802f621b457622816f1c851d9ea660ff2527b3d5a8682264",
+    "checkpoint-b/wechat-audit.json": "1b620840d1e2d2f90e38fd33dfa973cd07a84706f3bca5f85c33e47c7c737018",
+    "checkpoint-b/batch2-tests.log": "876b8fe1d96615a7a74cb2b2a3a4868daf790449ec1606819d713c67c5bf101c",
+    "checkpoint-b/warehouse-batch-confirm-430x900.png": "e1e387efe217f42c33a82509c66fbc34d2fc0070cc696bf78aedd29dbf063095",
+    "checkpoint-b/shop-430x900.png": "bc95a9cb911916c177155a39e04e455677d09346fab5e1f3cf75896af1ea50f0",
+    "checkpoint-b/shop-after-buy-430x900.png": "ccdf0b442b2d4182d51cbc27a41b0b7dc8644323069cd9dcecac7b79ea27ccb2",
+    "b-local-build/run-local-build.mjs": "081c8010767aa455fe87688cec630d15ea8cbeacd63feea74811c3c0f162c955",
+    "b-local-build/verify-chrome-b.mjs": "c6d0c368bc85db93a59388be321cdbc02ace1ac1ae7ac56712ffa7f7dbb24770"
+  }
+}
