@@ -1,0 +1,18 @@
+[FE-001 Tests] FAIL: TypeScript strict compile failed:
+ apps/game-client/assets/scripts/app/BusinessRuntimeBridge.ts(32,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/BusinessRuntimeBridge.ts(49,8): error TS2307: Cannot find module '../runtime-dist/game-application/dist/cocos/index.mjs' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/BusinessRuntimeBridge.ts(53,8): error TS2307: Cannot find module '../runtime-dist/game-core/dist/cocos/engine/index.mjs' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/BusinessRuntimeBridge.ts(58,8): error TS2307: Cannot find module '../runtime-dist/game-config/dist/cocos/index.mjs' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/ErrorMessages.ts(21,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/ErrorMessages.ts(160,56): error TS2366: Function lacks ending return statement and return type does not include 'undefined'.
+apps/game-client/assets/scripts/app/FormalAppController.ts(62,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/FormalAppEntry.ts(10,41): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/app/ProductionRuntimeAssembly.ts(26,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/testing/DevConfigFixture.ts(17,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/testing/DevConfigFixture.ts(768,11): error TS7006: Parameter 'requested' implicitly has an 'any' type.
+apps/game-client/assets/scripts/testing/DevRuntimePorts.ts(34,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/testing/MockApplicationApi.ts(41,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+apps/game-client/assets/scripts/testing/MockApplicationApi.ts(271,72): error TS2698: Spread types may only be created from object types.
+tests/frontend/fe-001/fe001-shell.test.ts(37,8): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.
+tests/frontend/fe-001/fe001-shell.test.ts(1137,17): error TS7006: Parameter 'fn' implicitly has an 'any' type.
+ 

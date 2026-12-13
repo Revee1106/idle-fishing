@@ -1,0 +1,12 @@
+TypeScript compilation failed:
+ apps/game-client/assets/scripts/platform/BrowserFilePort.ts(24,28): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+apps/game-client/assets/scripts/platform/PlatformVerificationSuite.ts(14,8): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+apps/game-client/assets/scripts/platform/SingleWriterSaveCoordinator.ts(63,8): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+apps/game-client/assets/scripts/platform/SingleWriterSaveCoordinator.ts(818,42): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/frontend/fe-000/platform-and-core.test.ts(35,8): error TS2307: Cannot find module '@idle-fishing/game-core' or its corresponding type declarations.
+tests/frontend/fe-000/platform-and-core.test.ts(728,48): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/frontend/fe-000/platform-and-core.test.ts(822,44): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/frontend/fe-000/platform-and-core.test.ts(869,41): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/frontend/fe-000/platform-and-core.test.ts(1270,44): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/frontend/fe-000/platform-and-core.test.ts(1286,23): error TS7006: Parameter 'p' implicitly has an 'any' type.
+ 

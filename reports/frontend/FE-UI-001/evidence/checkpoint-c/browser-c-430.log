@@ -1,0 +1,11 @@
+C-V03 PASS
+C-V01 PASS
+C-V02 PASS
+C-V04 PASS
+C-V07 Expected values to be strictly equal:
+
+4 !== 5
+
+C-V05 PASS
+C-V06 PASS
+{"mode":"430","issues":["C-V07: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n4 !== 5\n\n    at file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c.mjs:357:11\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c.mjs:353:2"],"result":{"C-V03":"PASS","C-V01":"PASS","C-V02":"PASS","C-V04":"PASS","C-V07":"OBSERVED_FAILURE","C-V05":"PASS","C-V06":"PASS"},"runtimeErrors":[]}

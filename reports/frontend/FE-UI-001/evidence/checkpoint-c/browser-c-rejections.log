@@ -1,0 +1,5 @@
+legalRejections The expression evaluated to a falsy value:
+
+  assert(BigInt(pre.player.gold)<BigInt(pre.player.paidResetCost))
+
+{"mode":"430","issues":["legalRejections: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(BigInt(pre.player.gold)<BigInt(pre.player.paidResetCost))\n\n    at file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-rejections.mjs:256:4\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-rejections.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-rejections.mjs:236:2"],"result":{"legalRejections":"OBSERVED_FAILURE"},"runtimeErrors":[]}

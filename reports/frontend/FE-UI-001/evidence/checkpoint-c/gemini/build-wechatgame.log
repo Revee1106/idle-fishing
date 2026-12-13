@@ -1,0 +1,1534 @@
+
+init **** success
+Arguments:
+  C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe: true
+  project: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame
+  build: configPath=E:\idle-fishing-fe-ui-001\apps\game-client\build-configs\buildConfig_wechatgame.json
+  dev: false
+  home: C:\Users\catji\.CocosCreator
+ 
+[Package] metrics@1.0.0 enable
+[Package] menu@1.0.0 enable
+[Package] profile@1.0.0 enable
+[Package] project@1.0.6 enable
+[Package] messages@1.0.0 enable
+[Package] utils@1.0.0 enable
+[Package] program@1.0.4 enable
+[Package] tester@1.0.0 enable
+[Package] information@1.0.1 enable
+[Package] preferences@1.0.0 enable
+[EditorQuickCompiler]Version information looks good.
+Note, quick compiler does not get launched.
+engine:compile-builtin-engine-success (155ms)
+Load engine in C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine
+Register native engine in C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine\native
+[Package] engine@1.0.12 enable
+[Package] programming@1.0.0 enable
+[Package] window@1.0.0 enable
+Request namespace: device-list
+[Package] Profile migrateLocal: device(0.0.0)...
+[Package] device@1.0.1 enable
+[Package] ui-kit@1.0.1 enable
+[Package] asset-db@1.0.0 enable
+[Package] scene@1.0.3 enable
+[Package] server@1.0.0 enable
+[Package] preview@1.0.1 enable
+Preview import map: {
+  "imports": {
+    "cc": "cce:/internal/x/cc",
+    "cc/env": "cc/editor/populate-internal-constants",
+    "cce.env": "cc/editor/populate-internal-constants",
+    "cc/userland/macro": "./userland/macro"
+  }
+}
+[Package] animator@1.0.0 enable
+[Build] internalRegister pkg(scene) in android platform success!
+[Package] builder@1.3.9 enable
+[Build] internalRegister pkg(scene) in google-play platform success!
+[Build] internalRegister pkg(scene) in ohos platform success!
+[Build] internalRegister pkg(scene) in harmonyos-next platform success!
+[Build] internalRegister pkg(scene) in huawei-agc platform success!
+[Build] internalRegister pkg(scene) in ios platform success!
+[Build] internalRegister pkg(scene) in windows platform success!
+[Build] internalRegister pkg(scene) in mac platform success!
+[Build] internalRegister pkg(scene) in linux platform success!
+[Build] internalRegister pkg(scene) in alipay-mini-game platform success!
+[Build] internalRegister pkg(scene) in taobao-creative-app platform success!
+[Build] internalRegister pkg(scene) in taobao-mini-game platform success!
+[Build] internalRegister pkg(scene) in bytedance-mini-game platform success!
+[Build] internalRegister pkg(scene) in oppo-mini-game platform success!
+[Build] internalRegister pkg(scene) in huawei-quick-game platform success!
+[Build] internalRegister pkg(scene) in migu-mini-game platform success!
+[Build] internalRegister pkg(scene) in honor-mini-game platform success!
+[Build] internalRegister pkg(scene) in vivo-mini-game platform success!
+[Build] internalRegister pkg(scene) in xiaomi-quick-game platform success!
+[Build] internalRegister pkg(scene) in baidu-mini-game platform success!
+[Build] internalRegister pkg(scene) in wechatgame platform success!
+[Build] internalRegister pkg(scene) in wechatprogram platform success!
+[Build] internalRegister pkg(scene) in link-sure platform success!
+[Build] internalRegister pkg(scene) in qtt platform success!
+[Build] internalRegister pkg(scene) in fb-instant-games platform success!
+[Build] internalRegister pkg(scene) in web-desktop platform success!
+[Build] internalRegister pkg(scene) in web-mobile platform success!
+[Build] internalRegister pkg(scene) in cocos-runtime platform success!
+[Build] internalRegister pkg(scene) in platform-example platform success!
+[Build] internalRegister pkg(scene) in online platform success!
+[Build] internalRegister pkg(scene) in xr-meta platform success!
+[Build] internalRegister pkg(scene) in xr-huaweivr platform success!
+[Build] internalRegister pkg(scene) in xr-pico platform success!
+[Build] internalRegister pkg(scene) in xr-rokid platform success!
+[Build] internalRegister pkg(scene) in xr-monado platform success!
+[Build] internalRegister pkg(scene) in xr-spaces platform success!
+[Build] internalRegister pkg(scene) in xr-seed platform success!
+[Build] internalRegister pkg(scene) in ar-android platform success!
+[Build] internalRegister pkg(scene) in ar-ios platform success!
+[Build] internalRegister pkg(scene) in xr-gsxr platform success!
+[Build] internalRegister pkg(scene) in xr-yvr platform success!
+[Build] internalRegister pkg(scene) in xr-htc platform success!
+[Build] internalRegister pkg(scene) in xr-iqiyi platform success!
+[Build] internalRegister pkg(scene) in xr-skyworth platform success!
+[Build] internalRegister pkg(scene) in xr-ffalcon platform success!
+[Build] internalRegister pkg(scene) in xr-nreal platform success!
+[Build] internalRegister pkg(scene) in xr-inmo platform success!
+[Build] internalRegister pkg(scene) in xr-lenovo platform success!
+[Build] internalRegister pkg(scene) in android-hmi platform success!
+[Build-plugin] register pkg scene: 28ms
+Builder PluginManager init: 28ms
+[Package] shortcuts@1.0.1 enable
+[Package] animation-graph@1.0.0 enable
+[Package] about@1.0.0 enable
+[Package] assets@1.0.0 enable
+[Package] console@1.0.0 enable
+[Package] crash-reporter@1.0.0 enable
+[Package] extension@3.1.4 enable
+[Package] feedback@1.0.0 enable
+[Package] hierarchy@1.0.0 enable
+[Package] inspector@1.0.0 enable
+[Package] light-probe@1.0.4 enable
+[Package] lightmap@1.0.4 enable
+[Package] node-library@1.0.1 enable
+[Package] package-asset@1.0.3 enable
+[Package] process@1.0.0 enable
+[Package] reference-image@1.0.0 enable
+[Package] reflection-probe@1.0.4 enable
+[Package] engine-extends@1.0.0 enable
+[Package] adsense-h5g-plugin@1.0.1 enable
+[Build] internalRegister pkg(adsense-h5g-plugin) in android platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in google-play platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ohos platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in harmonyos-next platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in huawei-agc platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ios platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in windows platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in mac platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in linux platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in alipay-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in taobao-creative-app platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in taobao-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in bytedance-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in oppo-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in huawei-quick-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in migu-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in honor-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in vivo-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xiaomi-quick-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in baidu-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in wechatgame platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in wechatprogram platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in link-sure platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in qtt platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in fb-instant-games platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-desktop platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-mobile platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in cocos-runtime platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in platform-example platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in online platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-meta platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-huaweivr platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-pico platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-rokid platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-monado platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-spaces platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-seed platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ar-android platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ar-ios platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-gsxr platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-yvr platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-htc platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-iqiyi platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-skyworth platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-ffalcon platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-nreal platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-inmo platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-lenovo platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in android-hmi platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-desktop platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-mobile platform success!
+[Build-plugin] register pkg adsense-h5g-plugin: 4ms
+[Package] alipay-mini-game@1.0.2 enable
+[Build] internalRegister pkg(alipay-mini-game) in alipay-mini-game platform success!
+[Build-plugin] register pkg alipay-mini-game: 5ms
+[Package] android@1.0.1 enable
+[Build] internalRegister pkg(android) in android platform success!
+[Build] internalRegister pkg(android) in huawei-agc platform success!
+[Build-plugin] register pkg android: 6ms
+[Package] bytedance-mini-game@1.0.3 enable
+[Build] internalRegister pkg(bytedance-mini-game) in bytedance-mini-game platform success!
+[Build-plugin] register pkg bytedance-mini-game: 4ms
+[Package] certificate@1.0.0 enable
+[Package] channel-upload-tools@1.0.0 enable
+[Package] fb-instant-games@1.0.0 enable
+[Build] internalRegister pkg(fb-instant-games) in fb-instant-games platform success!
+[Build-plugin] register pkg fb-instant-games: 3ms
+[Package] google-play@1.0.1 enable
+[Build] internalRegister pkg(google-play) in google-play platform success!
+[Build-plugin] register pkg google-play: 4ms
+[Package] harmonyos-next@1.0.0 enable
+[Build] internalRegister pkg(harmonyos-next) in harmonyos-next platform success!
+[Build-plugin] register pkg harmonyos-next: 4ms
+[Package] honor-mini-game@1.0.0 enable
+[Build] internalRegister pkg(honor-mini-game) in honor-mini-game platform success!
+[Build-plugin] register pkg honor-mini-game: 4ms
+[Package] huawei-agc@1.0.0 enable
+[Build] internalRegister pkg(huawei-agc) in huawei-agc platform success!
+[Build-plugin] register pkg huawei-agc: 2ms
+[Package] huawei-quick-game@1.0.3 enable
+[Build] internalRegister pkg(huawei-quick-game) in huawei-quick-game platform success!
+[Build-plugin] register pkg huawei-quick-game: 3ms
+[Package] ios@1.0.1 enable
+[Build-plugin] register pkg ios: 2ms
+[Package] linux@1.0.0 enable
+平台 linux 不存在，无法添加该平台
+[Package] mac@1.0.0 enable
+[Build-plugin] register pkg mac: 4ms
+[Package] migu-mini-game@1.0.0 enable
+[Build] internalRegister pkg(migu-mini-game) in migu-mini-game platform success!
+[Build-plugin] register pkg migu-mini-game: 2ms
+[Package] native@1.0.2 enable
+[Build] internalRegister pkg(native) in ios platform success!
+[Build] internalRegister pkg(native) in android platform success!
+[Build] internalRegister pkg(native) in huawei-agc platform success!
+[Build] internalRegister pkg(native) in windows platform success!
+[Build] internalRegister pkg(native) in mac platform success!
+[Build] internalRegister pkg(native) in google-play platform success!
+[Build] internalRegister pkg(native) in ohos platform success!
+[Build] internalRegister pkg(native) in harmonyos-next platform success!
+平台 linux 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(native) in xr-huaweivr platform success!
+[Build] internalRegister pkg(native) in xr-meta platform success!
+[Build] internalRegister pkg(native) in xr-pico platform success!
+[Build] internalRegister pkg(native) in xr-rokid platform success!
+[Build] internalRegister pkg(native) in xr-monado platform success!
+[Build] internalRegister pkg(native) in ar-android platform success!
+[Build] internalRegister pkg(native) in ar-ios platform success!
+[Build] internalRegister pkg(native) in xr-spaces platform success!
+[Build] internalRegister pkg(native) in xr-seed platform success!
+[Build] internalRegister pkg(native) in xr-gsxr platform success!
+[Build] internalRegister pkg(native) in xr-yvr platform success!
+[Build] internalRegister pkg(native) in xr-htc platform success!
+[Build] internalRegister pkg(native) in xr-iqiyi platform success!
+[Build] internalRegister pkg(native) in xr-skyworth platform success!
+[Build] internalRegister pkg(native) in xr-ffalcon platform success!
+[Build] internalRegister pkg(native) in xr-nreal platform success!
+[Build] internalRegister pkg(native) in xr-inmo platform success!
+[Build] internalRegister pkg(native) in xr-lenovo platform success!
+[Build-plugin] register pkg native: 7ms
+[Package] ohos@1.0.0 enable
+[Build] internalRegister pkg(ohos) in ohos platform success!
+[Build-plugin] register pkg ohos: 2ms
+[Package] oppo-mini-game@1.0.3 enable
+[Build] internalRegister pkg(oppo-mini-game) in oppo-mini-game platform success!
+[Build-plugin] register pkg oppo-mini-game: 3ms
+[Package] runtime-dev-tools@1.0.0 enable
+[Package] taobao-mini-game@1.0.1 enable
+[Build] internalRegister pkg(taobao-mini-game) in taobao-mini-game platform success!
+[Build-plugin] register pkg taobao-mini-game: 2ms
+[Package] vivo-mini-game@1.0.3 enable
+[Build] internalRegister pkg(vivo-mini-game) in vivo-mini-game platform success!
+[Build-plugin] register pkg vivo-mini-game: 3ms
+[Package] web-desktop@1.0.1 enable
+[Build] internalRegister pkg(web-desktop) in web-desktop platform success!
+[Build-plugin] register pkg web-desktop: 5ms
+[Package] web-mobile@1.0.1 enable
+[Build] internalRegister pkg(web-mobile) in web-mobile platform success!
+[Build-plugin] register pkg web-mobile: 2ms
+[Package] wechatgame@1.0.4 enable
+[Build] internalRegister pkg(wechatgame) in wechatgame platform success!
+[Build-plugin] register pkg wechatgame: 3ms
+[Package] wechatprogram@1.0.2 enable
+平台 wechatprogram 不存在，无法添加该平台
+[Package] windows@1.0.1 enable
+[Build] internalRegister pkg(windows) in windows platform success!
+[Build-plugin] register pkg windows: 3ms
+[Package] xiaomi-quick-game@1.0.2 enable
+[Build] internalRegister pkg(xiaomi-quick-game) in xiaomi-quick-game platform success!
+[Build-plugin] register pkg xiaomi-quick-game: 3ms
+[Package] cocos-service@3.0.9 enable
+[Build] internalRegister pkg(cocos-service) in android platform success!
+[Build] internalRegister pkg(cocos-service) in google-play platform success!
+[Build] internalRegister pkg(cocos-service) in ohos platform success!
+[Build] internalRegister pkg(cocos-service) in harmonyos-next platform success!
+[Build] internalRegister pkg(cocos-service) in huawei-agc platform success!
+[Build] internalRegister pkg(cocos-service) in ios platform success!
+[Build] internalRegister pkg(cocos-service) in windows platform success!
+[Build] internalRegister pkg(cocos-service) in mac platform success!
+[Build] internalRegister pkg(cocos-service) in linux platform success!
+[Build] internalRegister pkg(cocos-service) in alipay-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in taobao-creative-app platform success!
+[Build] internalRegister pkg(cocos-service) in taobao-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in bytedance-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in oppo-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in huawei-quick-game platform success!
+[Build] internalRegister pkg(cocos-service) in migu-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in honor-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in vivo-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in xiaomi-quick-game platform success!
+[Build] internalRegister pkg(cocos-service) in baidu-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in wechatgame platform success!
+[Build] internalRegister pkg(cocos-service) in wechatprogram platform success!
+[Build] internalRegister pkg(cocos-service) in link-sure platform success!
+[Build] internalRegister pkg(cocos-service) in qtt platform success!
+[Build] internalRegister pkg(cocos-service) in fb-instant-games platform success!
+[Build] internalRegister pkg(cocos-service) in web-desktop platform success!
+[Build] internalRegister pkg(cocos-service) in web-mobile platform success!
+[Build] internalRegister pkg(cocos-service) in cocos-runtime platform success!
+[Build] internalRegister pkg(cocos-service) in platform-example platform success!
+[Build] internalRegister pkg(cocos-service) in online platform success!
+[Build] internalRegister pkg(cocos-service) in xr-meta platform success!
+[Build] internalRegister pkg(cocos-service) in xr-huaweivr platform success!
+[Build] internalRegister pkg(cocos-service) in xr-pico platform success!
+[Build] internalRegister pkg(cocos-service) in xr-rokid platform success!
+[Build] internalRegister pkg(cocos-service) in xr-monado platform success!
+[Build] internalRegister pkg(cocos-service) in xr-spaces platform success!
+[Build] internalRegister pkg(cocos-service) in xr-seed platform success!
+[Build] internalRegister pkg(cocos-service) in ar-android platform success!
+[Build] internalRegister pkg(cocos-service) in ar-ios platform success!
+[Build] internalRegister pkg(cocos-service) in xr-gsxr platform success!
+[Build] internalRegister pkg(cocos-service) in xr-yvr platform success!
+[Build] internalRegister pkg(cocos-service) in xr-htc platform success!
+[Build] internalRegister pkg(cocos-service) in xr-iqiyi platform success!
+[Build] internalRegister pkg(cocos-service) in xr-skyworth platform success!
+[Build] internalRegister pkg(cocos-service) in xr-ffalcon platform success!
+[Build] internalRegister pkg(cocos-service) in xr-nreal platform success!
+[Build] internalRegister pkg(cocos-service) in xr-inmo platform success!
+[Build] internalRegister pkg(cocos-service) in xr-lenovo platform success!
+[Build] internalRegister pkg(cocos-service) in android-hmi platform success!
+[Build-plugin] register pkg cocos-service: 7ms
+[Package] im-plugin@3.0.14 enable
+[Package] placeholder@1.0.0 enable
+Start enter command build with options {"configPath":"E:\\idle-fishing-fe-ui-001\\apps\\game-client\\build-configs\\buildConfig_wechatgame.json"}
+Read config from path E:\idle-fishing-fe-ui-001\apps\game-client\build-configs\buildConfig_wechatgame.json...
+init builder manager success
+[[Facet.reload]], before lock, count: 1
+[[Facet.reload]], after lock, count: 1
+[[Facet.reload]], before unlock, count: 1
+[[Facet.reload]], after unlock, count: 1
+auto refresh because script compiled or scene changed
+trackTimeEnd failed! Can not find the track time asset-db:worker-startup-database[internal] start
+trackTimeEnd failed! Can not find the track time asset-db:worker-startup-database[assets] start
+asset-db is ready!
+Check and complete build options {
+  name: 'idle-fishing-wechat',
+  server: '',
+  platform: 'wechatgame',
+  buildPath: 'project://build',
+  debug: false,
+  md5Cache: false,
+  skipCompressTexture: true,
+  sourceMaps: false,
+  polyfills: { asyncFunctions: false },
+  experimentalEraseModules: false,
+  startSceneAssetBundle: false,
+  useBuiltinServer: false,
+  mainBundleIsRemote: false,
+  mainBundleCompressionType: 'merge_dep',
+  useSplashScreen: false,
+  bundleCommonChunk: false,
+  packAutoAtlas: false,
+  startScene: 'fe002101-4a1b-4c2d-8e3f-112233445566',
+  outputName: 'wechatgame',
+  taskName: 'wechatgame',
+  scenes: [
+    {
+      url: 'db://assets/scenes/MainGame.scene',
+      uuid: 'fe002101-4a1b-4c2d-8e3f-112233445566'
+    }
+  ],
+  packages: {
+    wechatgame: {
+      startSceneAssetBundle: false,
+      orientation: 'portrait',
+      appid: 'touristappid',
+      buildOpenDataContextTemplate: '',
+      separateEngine: false,
+      highPerformanceMode: false,
+      __version__: '1.0.4'
+    },
+    'cocos-service': { configID: 'default', services: [], __version__: '3.0.9' }
+  },
+  __version__: '1.3.9',
+  buildMode: 'normal'
+}
+start preview settings manager
+2026-12-13 21:58:26 - debug: =================================== build Task (wechatgame) Start ================================
+
+2026-12-13 21:58:26 - debug: Start build task, options:{"name":"idle-fishing-wechat","server":"","platform":"wechatgame","buildPath":"project://build","debug":false,"md5Cache":false,"skipCompressTexture":true,"sourceMaps":false,"polyfills":{"asyncFunctions":false},"experimentalEraseModules":false,"startSceneAssetBundle":false,"useBuiltinServer":false,"mainBundleIsRemote":false,"mainBundleCompressionType":"merge_dep","useSplashScreen":false,"bundleCommonChunk":false,"packAutoAtlas":false,"startScene":"fe002101-4a1b-4c2d-8e3f-112233445566","outputName":"wechatgame","taskName":"wechatgame","scenes":[{"url":"db://assets/scenes/MainGame.scene","uuid":"fe002101-4a1b-4c2d-8e3f-112233445566"}],"packages":{"wechatgame":{"startSceneAssetBundle":false,"orientation":"portrait","appid":"touristappid","buildOpenDataContextTemplate":"","separateEngine":false,"highPerformanceMode":false,"__version__":"1.0.4"},"cocos-service":{"configID":"default","services":[],"__version__":"3.0.9"}},"__version__":"1.3.9","buildMode":"normal","engineModulesConfigKey":"defaultConfig","mangleProperties":false,"overwriteProjectSettings":{"macroConfig":{"cleanupImageCache":"on"},"includeModules":{"physics":"inherit-project-setting","physics-2d":"inherit-project-setting","gfx-webgl2":"off"}},"nativeCodeBundleMode":"wasm","bundleConfigs":[],"inlineEnum":true,"md5CacheOptions":{"excludes":[],"includes":[],"replaceOnly":[],"handleTemplateMd5Link":true},"wasmCompressionMode":false,"binGroupConfig":{"threshold":16,"enable":false},"logDest":"project://temp/builder/log/wechatgame2026-12-13 21-57.log"}
+
+2026-12-13 21:58:26 - debug: Build with Cocos Creator 3.8.8
+
+2026-12-13 21:58:26 - debug: wechatgame:(onBeforeBuild) start..., progress: 0%
+
+2026-12-13 21:58:26 - debug: // ---- build task wechatgame：onBeforeBuild ----
+
+2026-12-13 21:58:26 - debug: // ---- build task wechatgame：onBeforeBuild ---- (1ms)
+
+2026-12-13 21:58:26 - debug: wechatgame:(onBeforeBuild) in 1 ms ✓, progress: 2%
+
+2026-12-13 21:58:26 - debug: cocos-service:(onBeforeBuild) start..., progress: 2%
+
+2026-12-13 21:58:26 - debug: // ---- build task cocos-service：onBeforeBuild ----
+
+2026-12-13 21:58:26 - debug: // ---- build task cocos-service：onBeforeBuild ---- (2ms)
+
+2026-12-13 21:58:27 - debug: cocos-service:(onBeforeBuild) in 2 ms ✓, progress: 4%
+
+2026-12-13 21:58:27 - debug: scene:(onBeforeBuild) start..., progress: 4%
+
+2026-12-13 21:58:27 - debug: // ---- build task scene：onBeforeBuild ----
+
+2026-12-13 21:58:27 - debug: // ---- build task scene：onBeforeBuild ---- (1ms)
+
+2026-12-13 21:58:27 - debug: scene:(onBeforeBuild) in 1 ms ✓, progress: 5%
+
+2026-12-13 21:58:27 - debug: Start lock asset db..., progress: 5%
+
+2026-12-13 21:58:27 - log: Asset DB is paused with build!
+
+2026-12-13 21:58:27 - debug: Query all assets info in project
+
+2026-12-13 21:58:27 - debug: init custom config: keepNodeUuid: false, useCache: true
+
+2026-12-13 21:58:27 - debug: wechatgame:(onAfterInit) start..., progress: 5%
+
+2026-12-13 21:58:27 - debug: // ---- build task wechatgame：onAfterInit ----
+
+2026-12-13 21:58:27 - debug: // ---- build task wechatgame：onAfterInit ---- (1ms)
+
+2026-12-13 21:58:27 - debug: wechatgame:(onAfterInit) in 1 ms ✓, progress: 7%
+
+2026-12-13 21:58:27 - debug: cocos-service:(onAfterInit) start..., progress: 7%
+
+2026-12-13 21:58:27 - debug: // ---- build task cocos-service：onAfterInit ----
+
+2026-12-13 21:58:27 - debug: // ---- build task cocos-service：onAfterInit ---- (2ms)
+
+2026-12-13 21:58:27 - debug: cocos-service:(onAfterInit) in 2 ms ✓, progress: 9%
+
+2026-12-13 21:58:27 - debug: wechatgame:(onBeforeBundleInit) start..., progress: 9%
+
+2026-12-13 21:58:27 - debug: wechatgame:(onBeforeBundleInit) start..., progress: 0%
+
+2026-12-13 21:58:27 - debug: // ---- build task wechatgame：onBeforeBundleInit ----
+
+2026-12-13 21:58:27 - debug: // ---- build task wechatgame：onBeforeBundleInit ---- (2ms)
+
+2026-12-13 21:58:27 - debug: wechatgame:(onBeforeBundleInit) in 2 ms ✓, progress: 9%
+
+2026-12-13 21:58:27 - debug: wechatgame:(onBeforeBundleInit) in 2 ms ✓, progress: 7%
+
+2026-12-13 21:58:27 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 9%
+
+2026-12-13 21:58:27 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 7%
+
+2026-12-13 21:58:27 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ----
+
+2026-12-13 21:58:27 - debug: [adsense-h5g-plugin] remove script success
+
+2026-12-13 21:58:27 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ---- (3ms)
+
+2026-12-13 21:58:27 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 3 ms ✓, progress: 9%
+
+2026-12-13 21:58:27 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 3 ms ✓, progress: 13%
+
+2026-12-13 21:58:27 - debug: Init all bundles start..., progress: 9%
+
+2026-12-13 21:58:27 - debug: Init all bundles start..., progress: 13%
+
+2026-12-13 21:58:27 - debug: Num of bundles: 4..., progress: 9%
+
+2026-12-13 21:58:27 - debug: Num of bundles: 4..., progress: 13%
+
+2026-12-13 21:58:27 - debug: 查询 Asset Bundle start, progress: 9%
+
+2026-12-13 21:58:27 - debug: // ---- build task 查询 Asset Bundle ----
+
+2026-12-13 21:58:27 - debug: Init bundle root assets start..., progress: 9%
+
+2026-12-13 21:58:27 - debug: Init bundle root assets start..., progress: 13%
+
+2026-12-13 21:58:27 - debug: Query preload assets/scripts from cc.config.json: 60f7195c-ec2a-45eb-ba94-8955f60e81d0,1c02ae6f-4492-4915-b8f8-7492a3b1e4cd,810e96e4-e456-4468-9b59-f4e8f39732c0,efe8e2a3-eace-427b-b4f1-cb8a937ec77d,e9aa9a3e-5b2b-4ac7-a2c7-073de2b2b24f,8bbdbcdd-5cd4-4100-b6d5-b7c9625b6107,50f4348b-c883-4e2f-8f11-ce233b859fa1,fda095cb-831d-4601-ad94-846013963de8,f92806d7-1768-443f-afe8-12bcde84d0f0,dd3a144d-ab7f-41f0-82b8-2e43a090d496,f0416e68-0200-4b77-a926-4f9d16e494da,970b0598-bcb0-4714-91fb-2e81440dccd8,bcd64cc6-2dd9-43f6-abbe-66318d332032,d930590d-bb92-4cc8-8bd1-23cd027f9edf,a3cd009f-0ab0-420d-9278-b9fdab939bbc,6a2d0734-bd9e-4ddf-946e-caa52498cb75,871c3b6c-7379-419d-bda3-794b239ab90d,ff9b0199-ce04-4cfe-86cc-6c719f08d6e4,de1c2107-70c8-4021-8459-6399f24d01c6,cbf30902-517f-40dc-af90-a550bac27cf1,5c601d96-e4c7-4698-991b-7ee674b11079
+
+2026-12-13 21:58:27 - debug:   Number of all scenes: 1
+
+2026-12-13 21:58:27 - debug:   Number of all scripts: 120
+
+2026-12-13 21:58:27 - debug:   Number of other assets: 516
+
+2026-12-13 21:58:27 - debug: Init bundle root assets success..., progress: 9%
+
+2026-12-13 21:58:27 - debug: Init bundle root assets success..., progress: 13%
+
+2026-12-13 21:58:27 - debug: reload all scripts.
+
+2026-12-13 21:58:27 - log: creating executor ...
+
+2026-12-13 21:58:33 - debug: [[Executor]] reload before lock
+
+2026-12-13 21:58:33 - debug: Set detail map pack:///resolution-detail-map.json: {}
+
+2026-12-13 21:58:33 - groupCollapsed: Invalidate all modules
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
+
+2026-12-13 21:58:33 - debug: Invalidating 'pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js'
+
+2026-12-13 21:58:33 - groupEnd: Invalidate all modules
+
+2026-12-13 21:58:33 - groupCollapsed: Imports all modules
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\50\50ec684ab28702df18cf262b25c26ec6d899c3a5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\50\50ec684ab28702df18cf262b25c26ec6d899c3a5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\b1\b18130d786bcadd1d0cb653401afdf2ede79b799.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\b1\b18130d786bcadd1d0cb653401afdf2ede79b799.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\e2\e2831fde95d58c09916d0f882742b7597544b8d1.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\e2\e2831fde95d58c09916d0f882742b7597544b8d1.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\fd\fd74c742a972dbbcd3691d204a338b19a4515b62.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\fd\fd74c742a972dbbcd3691d204a338b19a4515b62.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7d\7dd5f1b51da4ae6cb44c6f9d41d8fc719b109223.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7d\7dd5f1b51da4ae6cb44c6f9d41d8fc719b109223.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/7d/7dd5f1b51da4ae6cb44c6f9d41d8fc719b109223.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Register BuiltinPipelineSettings
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/e2/e2831fde95d58c09916d0f882742b7597544b8d1.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/fd/fd74c742a972dbbcd3691d204a338b19a4515b62.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Register BuiltinPipelinePassBuilder
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/b1/b18130d786bcadd1d0cb653401afdf2ede79b799.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Register BuiltinDepthOfFieldPass
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/50/50ec684ab28702df18cf262b25c26ec6d899c3a5.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\62\621a159ce4a7bac550092546e00c97e12458f12b.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\62\621a159ce4a7bac550092546e00c97e12458f12b.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Register DebugViewRuntimeControl
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/62/621a159ce4a7bac550092546e00c97e12458f12b.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\52\52aecb592f31c9d4fa6b059dfd431d59ce508e93.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\52\52aecb592f31c9d4fa6b059dfd431d59ce508e93.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\d8\d890c2fb8e09c8d1c50d161dd00137122c768ff9.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\d8\d890c2fb8e09c8d1c50d161dd00137122c768ff9.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\24\24872da9d9a7ee7617053ae26d386b13a1386432.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\24\24872da9d9a7ee7617053ae26d386b13a1386432.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\72\72f96812aa92106a61686205eae5855164e85cc3.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\72\72f96812aa92106a61686205eae5855164e85cc3.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\53\53f7f578cdda1f606438f8409c880a9d28a33aa8.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\53\53f7f578cdda1f606438f8409c880a9d28a33aa8.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2f\2f734997c71a042466a21da0cafce1b646452cc5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2f\2f734997c71a042466a21da0cafce1b646452cc5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4a\4adfc040b2ef0e86efc1bf7d7e56c15e1748469b.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4a\4adfc040b2ef0e86efc1bf7d7e56c15e1748469b.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\43ce832d28d68335f15a22f4c19590c559ea9c03.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\43ce832d28d68335f15a22f4c19590c559ea9c03.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\37\371a049c4881b9a08a400c0b2ba5b6af6c9ebfd3.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\37\371a049c4881b9a08a400c0b2ba5b6af6c9ebfd3.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\29\29d66cc446b34241c8b0e4dfd0eac1aef17207cf.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\29\29d66cc446b34241c8b0e4dfd0eac1aef17207cf.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\13\131046bcd410f662b833e15244b4b6352be50e4c.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\13\131046bcd410f662b833e15244b4b6352be50e4c.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4c\4ca46f343fab4f9086c36ca88cb4a6156188fcb5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4c\4ca46f343fab4f9086c36ca88cb4a6156188fcb5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\31\3191ca59742480aaaec91f83e22f694612e645d1.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\31\3191ca59742480aaaec91f83e22f694612e645d1.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\cf\cf20d8a3019e9ed5fb0461b2da71cfe8d106fe5f.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\cf\cf20d8a3019e9ed5fb0461b2da71cfe8d106fe5f.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c3\c3ee989d9e8123795702ec441b9736c95de925a3.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c3\c3ee989d9e8123795702ec441b9736c95de925a3.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c7\c7a8d0bd2183884eefe4f4001e4c80ace28aacb5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c7\c7a8d0bd2183884eefe4f4001e4c80ace28aacb5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f0\f0a0bf08abef3d64f8443b2d98e10c5ecc410e87.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f0\f0a0bf08abef3d64f8443b2d98e10c5ecc410e87.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\e9\e9d663254cf810abee11be30023f1f3dd64f50b4.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\e9\e9d663254cf810abee11be30023f1f3dd64f50b4.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\54\54c3935f0894722c8d81dd29ea6598212492d5bb.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\54\54c3935f0894722c8d81dd29ea6598212492d5bb.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\fd\fd20751014990fdde2ed33fe5d84d27d3d3ae4d7.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\fd\fd20751014990fdde2ed33fe5d84d27d3d3ae4d7.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\38\383c08dfd5c8d3ccf27df7d857d812c1dc53d1a6.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\38\383c08dfd5c8d3ccf27df7d857d812c1dc53d1a6.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f1\f14c58e7f4b319a04d229b10ee63d0e75b562ab6.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f1\f14c58e7f4b319a04d229b10ee63d0e75b562ab6.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\41\4129c64d9fad54822cadd5b8fca5ccd71da9a6cf.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\41\4129c64d9fad54822cadd5b8fca5ccd71da9a6cf.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\86\86b185983f5d17c7077c1a5ad6be803ba0a80584.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\86\86b185983f5d17c7077c1a5ad6be803ba0a80584.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f4\f485f072e53f909b886ca4324910a50e0db4d88d.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f4\f485f072e53f909b886ca4324910a50e0db4d88d.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\435d3030d7c0e4f7ff31367ab9a1a76df7689f60.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\435d3030d7c0e4f7ff31367ab9a1a76df7689f60.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\434877cc80f9dcf68a470e3fac7dc4af07a5a9ca.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\434877cc80f9dcf68a470e3fac7dc4af07a5a9ca.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\17\174a15be331a5b2262c94455dd48b120068b24e6.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\17\174a15be331a5b2262c94455dd48b120068b24e6.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0e\0e608b40356bd44c1f4ad2ee7aa3ace02bb8e12d.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0e\0e608b40356bd44c1f4ad2ee7aa3ace02bb8e12d.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\3f\3f52ad8b9a66a25c627b24b3554b097111e4c4fa.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\3f\3f52ad8b9a66a25c627b24b3554b097111e4c4fa.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\e9\e9680633fe5dea7e345ef17e7ce9bc55b2076a75.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\e9\e9680633fe5dea7e345ef17e7ce9bc55b2076a75.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7e\7e0a9d349f45d64625270661b05e66b93b08b008.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7e\7e0a9d349f45d64625270661b05e66b93b08b008.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c8\c816d356b4a761320200311e0fa528d44e914a04.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c8\c816d356b4a761320200311e0fa528d44e914a04.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4e\4e656d960ee26681052472791e9a0c73178b43dd.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4e\4e656d960ee26681052472791e9a0c73178b43dd.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\be\be56684a44c3e250a98248b5455e1b900105ed5c.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\be\be56684a44c3e250a98248b5455e1b900105ed5c.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\94\94ee36bd76c6ae42c2c00dda80dcc1cc64a921f8.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\94\94ee36bd76c6ae42c2c00dda80dcc1cc64a921f8.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\9d\9d124b1f9928693844bc43e10b31bc2086f34ab3.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\9d\9d124b1f9928693844bc43e10b31bc2086f34ab3.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0e\0ea6e00b46d2a0a42cc76e403f788b0a98cfa51a.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0e\0ea6e00b46d2a0a42cc76e403f788b0a98cfa51a.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2a\2a57284e483ddcd7e08be398b321f725f13480f2.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2a\2a57284e483ddcd7e08be398b321f725f13480f2.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\23\2353697099476d6cbd1781d0145fad95bcf7af38.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\23\2353697099476d6cbd1781d0145fad95bcf7af38.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4a\4afb98b0570bcf2fd9900582a6e61e990ee51851.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\4a\4afb98b0570bcf2fd9900582a6e61e990ee51851.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\19\19cc6cd8fc8c8c5a4cee97a39d970f0723530e86.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\19\19cc6cd8fc8c8c5a4cee97a39d970f0723530e86.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\57\57e6a6c86317d5893d89459524d81a5e1e34ec46.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\57\57e6a6c86317d5893d89459524d81a5e1e34ec46.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\80\80e330d8398758b071e0faca2dd2e5502200189a.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\80\80e330d8398758b071e0faca2dd2e5502200189a.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\3b\3bf785f6d6531c09d5bf9a1a33f2141c9e31bff9.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\3b\3bf785f6d6531c09d5bf9a1a33f2141c9e31bff9.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7a\7a32e22c30e4bedad316b06adb002597cadad525.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7a\7a32e22c30e4bedad316b06adb002597cadad525.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c0\c010a369a0431403d8a48c442daa7dd7a80670cf.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c0\c010a369a0431403d8a48c442daa7dd7a80670cf.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6e\6e6be08bbe1aeefcf62ba7372d56e39ea0045301.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6e\6e6be08bbe1aeefcf62ba7372d56e39ea0045301.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c0\c00ab4821613a1149051bb9d00339f77b3227f24.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c0\c00ab4821613a1149051bb9d00339f77b3227f24.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0f\0f259189e5e32ee1522f7971583fc8811929bfa2.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0f\0f259189e5e32ee1522f7971583fc8811929bfa2.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f0\f0379a4fc7ba792d6331991ee2ebddbd135e6ea5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f0\f0379a4fc7ba792d6331991ee2ebddbd135e6ea5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0f\0f997041a1cccc6eda1953ba11b3082a0ce64ae9.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0f\0f997041a1cccc6eda1953ba11b3082a0ce64ae9.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2a\2a1059b7b0a351bae7361c25a6ff5e6f03e84ff1.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2a\2a1059b7b0a351bae7361c25a6ff5e6f03e84ff1.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\26\261a2f847bb13a18ef19177c1123d22f4c27c488.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\26\261a2f847bb13a18ef19177c1123d22f4c27c488.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\b6\b6c0049eca27564f0118d0b3546e191814e33eca.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\b6\b6c0049eca27564f0118d0b3546e191814e33eca.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\1e\1ebb38199fb6f97675d00696f6ff75b7a05fa544.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\1e\1ebb38199fb6f97675d00696f6ff75b7a05fa544.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\df\df92fbaec5f5a7958710688c1df9ac3860c0bdfe.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\df\df92fbaec5f5a7958710688c1df9ac3860c0bdfe.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\65\65bca5bb7093a79881f9455377a5022fc421ac85.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\65\65bca5bb7093a79881f9455377a5022fc421ac85.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\62\62d908a5bc50c674759fb1a0fe6fd383f3865296.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\62\62d908a5bc50c674759fb1a0fe6fd383f3865296.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\3f\3f7a48dbed57aa8edd6b4a570bd68bc129dd9a62.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\3f\3f7a48dbed57aa8edd6b4a570bd68bc129dd9a62.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c2\c24dd0464a1f42e5887e62a59498f11f44cbec5a.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\c2\c24dd0464a1f42e5887e62a59498f11f44cbec5a.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\85\85d9f8c74b564fe753ab07cea2f35ad392a97930.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\85\85d9f8c74b564fe753ab07cea2f35ad392a97930.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\99\991cee82316c1a04254c0ece0156b9942a713dbd.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\99\991cee82316c1a04254c0ece0156b9942a713dbd.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ee\ee22fbd188902b13d1e893f5b04384ad4d998f6c.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ee\ee22fbd188902b13d1e893f5b04384ad4d998f6c.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\76\76c8c1ec93c33e543a65e7ccd5965796260ec689.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\76\76c8c1ec93c33e543a65e7ccd5965796260ec689.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\8d\8d7ebaf8a9ae773a5b3e67ac00182c4bfac4a4a3.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\8d\8d7ebaf8a9ae773a5b3e67ac00182c4bfac4a4a3.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\44\4438fc534827b5bfaa01a1808484f879a1f0d5d4.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\44\4438fc534827b5bfaa01a1808484f879a1f0d5d4.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f7\f7987700d4487c44da099201ba5a3e2951cf08f5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f7\f7987700d4487c44da099201ba5a3e2951cf08f5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\80\80002f78ac715a47c5c65e140e03edf8bd8907cd.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\80\80002f78ac715a47c5c65e140e03edf8bd8907cd.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f5\f5f3ac6471e77b5b5e5e3cd6868848770a1a980f.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f5\f5f3ac6471e77b5b5e5e3cd6868848770a1a980f.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ce\ce3a18a404aad23d01e2ee48e6f4c0ee7d6201bb.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ce\ce3a18a404aad23d01e2ee48e6f4c0ee7d6201bb.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\db\db3066542cb6fef0c687acfae5e2335c4ff39c81.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\db\db3066542cb6fef0c687acfae5e2335c4ff39c81.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\db\db21aea2c99cb4036fb0aa5c732d67bae0e8a78b.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\db\db21aea2c99cb4036fb0aa5c732d67bae0e8a78b.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2d\2d3db27678e4f6b80fbb7e689f79e6d0d4fba5c8.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2d\2d3db27678e4f6b80fbb7e689f79e6d0d4fba5c8.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\5d\5d24f23b262d5444267be3f9c427dabf6eeeef75.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\5d\5d24f23b262d5444267be3f9c427dabf6eeeef75.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\16\16352dcffc557101c444b42cbf8b44b56c349917.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\16\16352dcffc557101c444b42cbf8b44b56c349917.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\57\572c61b4ad2202b9ceceaa0f9dc41b735574d273.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\57\572c61b4ad2202b9ceceaa0f9dc41b735574d273.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ba\baadab025ff9af2190bd5b64f3f24bf07e8f5daa.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ba\baadab025ff9af2190bd5b64f3f24bf07e8f5daa.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f5\f5607e248b7e3254dc2334ef55fb47624858faf3.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f5\f5607e248b7e3254dc2334ef55fb47624858faf3.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\12\12cdcf9f069e48885aa6974d540c31c1d85a6b06.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\12\12cdcf9f069e48885aa6974d540c31c1d85a6b06.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\00\00f356078d9c29b9270b67f603eace1b5fed55d7.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\00\00f356078d9c29b9270b67f603eace1b5fed55d7.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/38/383c08dfd5c8d3ccf27df7d857d812c1dc53d1a6.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/57/572c61b4ad2202b9ceceaa0f9dc41b735574d273.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/12/12cdcf9f069e48885aa6974d540c31c1d85a6b06.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f5/f5f3ac6471e77b5b5e5e3cd6868848770a1a980f.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/16/16352dcffc557101c444b42cbf8b44b56c349917.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f5/f5607e248b7e3254dc2334ef55fb47624858faf3.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/80/80002f78ac715a47c5c65e140e03edf8bd8907cd.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/ce/ce3a18a404aad23d01e2ee48e6f4c0ee7d6201bb.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/62/62d908a5bc50c674759fb1a0fe6fd383f3865296.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/ba/baadab025ff9af2190bd5b64f3f24bf07e8f5daa.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/00/00f356078d9c29b9270b67f603eace1b5fed55d7.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/db/db3066542cb6fef0c687acfae5e2335c4ff39c81.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/23/2353697099476d6cbd1781d0145fad95bcf7af38.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/57/57e6a6c86317d5893d89459524d81a5e1e34ec46.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/65/65bca5bb7093a79881f9455377a5022fc421ac85.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/2d/2d3db27678e4f6b80fbb7e689f79e6d0d4fba5c8.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/5d/5d24f23b262d5444267be3f9c427dabf6eeeef75.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/c0/c010a369a0431403d8a48c442daa7dd7a80670cf.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/80/80e330d8398758b071e0faca2dd2e5502200189a.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/3b/3bf785f6d6531c09d5bf9a1a33f2141c9e31bff9.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/c2/c24dd0464a1f42e5887e62a59498f11f44cbec5a.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/db/db21aea2c99cb4036fb0aa5c732d67bae0e8a78b.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/df/df92fbaec5f5a7958710688c1df9ac3860c0bdfe.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/3f/3f7a48dbed57aa8edd6b4a570bd68bc129dd9a62.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/85/85d9f8c74b564fe753ab07cea2f35ad392a97930.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/99/991cee82316c1a04254c0ece0156b9942a713dbd.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/8d/8d7ebaf8a9ae773a5b3e67ac00182c4bfac4a4a3.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/ee/ee22fbd188902b13d1e893f5b04384ad4d998f6c.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/76/76c8c1ec93c33e543a65e7ccd5965796260ec689.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f7/f7987700d4487c44da099201ba5a3e2951cf08f5.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/44/4438fc534827b5bfaa01a1808484f879a1f0d5d4.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/0e/0ea6e00b46d2a0a42cc76e403f788b0a98cfa51a.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/e9/e9680633fe5dea7e345ef17e7ce9bc55b2076a75.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/4e/4e656d960ee26681052472791e9a0c73178b43dd.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/6e/6e6be08bbe1aeefcf62ba7372d56e39ea0045301.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/b6/b6c0049eca27564f0118d0b3546e191814e33eca.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/1e/1ebb38199fb6f97675d00696f6ff75b7a05fa544.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/3f/3f52ad8b9a66a25c627b24b3554b097111e4c4fa.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/7e/7e0a9d349f45d64625270661b05e66b93b08b008.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/43/434877cc80f9dcf68a470e3fac7dc4af07a5a9ca.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/43/435d3030d7c0e4f7ff31367ab9a1a76df7689f60.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/c0/c00ab4821613a1149051bb9d00339f77b3227f24.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/7a/7a32e22c30e4bedad316b06adb002597cadad525.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/c8/c816d356b4a761320200311e0fa528d44e914a04.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/17/174a15be331a5b2262c94455dd48b120068b24e6.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/be/be56684a44c3e250a98248b5455e1b900105ed5c.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/86/86b185983f5d17c7077c1a5ad6be803ba0a80584.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f4/f485f072e53f909b886ca4324910a50e0db4d88d.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/72/72f96812aa92106a61686205eae5855164e85cc3.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/94/94ee36bd76c6ae42c2c00dda80dcc1cc64a921f8.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/cf/cf20d8a3019e9ed5fb0461b2da71cfe8d106fe5f.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/c3/c3ee989d9e8123795702ec441b9736c95de925a3.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/4c/4ca46f343fab4f9086c36ca88cb4a6156188fcb5.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f0/f0a0bf08abef3d64f8443b2d98e10c5ecc410e87.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/e9/e9d663254cf810abee11be30023f1f3dd64f50b4.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/fd/fd20751014990fdde2ed33fe5d84d27d3d3ae4d7.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/54/54c3935f0894722c8d81dd29ea6598212492d5bb.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f0/f0379a4fc7ba792d6331991ee2ebddbd135e6ea5.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/0f/0f259189e5e32ee1522f7971583fc8811929bfa2.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/26/261a2f847bb13a18ef19177c1123d22f4c27c488.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/0f/0f997041a1cccc6eda1953ba11b3082a0ce64ae9.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/2a/2a1059b7b0a351bae7361c25a6ff5e6f03e84ff1.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/0e/0e608b40356bd44c1f4ad2ee7aa3ace02bb8e12d.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/41/4129c64d9fad54822cadd5b8fca5ccd71da9a6cf.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f1/f14c58e7f4b319a04d229b10ee63d0e75b562ab6.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/24/24872da9d9a7ee7617053ae26d386b13a1386432.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/2f/2f734997c71a042466a21da0cafce1b646452cc5.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/13/131046bcd410f662b833e15244b4b6352be50e4c.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/9d/9d124b1f9928693844bc43e10b31bc2086f34ab3.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/29/29d66cc446b34241c8b0e4dfd0eac1aef17207cf.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/53/53f7f578cdda1f606438f8409c880a9d28a33aa8.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/4a/4afb98b0570bcf2fd9900582a6e61e990ee51851.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/2a/2a57284e483ddcd7e08be398b321f725f13480f2.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/c7/c7a8d0bd2183884eefe4f4001e4c80ace28aacb5.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/19/19cc6cd8fc8c8c5a4cee97a39d970f0723530e86.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/31/3191ca59742480aaaec91f83e22f694612e645d1.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/37/371a049c4881b9a08a400c0b2ba5b6af6c9ebfd3.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/4a/4adfc040b2ef0e86efc1bf7d7e56c15e1748469b.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/43/43ce832d28d68335f15a22f4c19590c559ea9c03.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/d8/d890c2fb8e09c8d1c50d161dd00137122c768ff9.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/52/52aecb592f31c9d4fa6b059dfd431d59ce508e93.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\439b8e1b67c5636743ba54e0b8f67536bc310357.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\43\439b8e1b67c5636743ba54e0b8f67536bc310357.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/43/439b8e1b67c5636743ba54e0b8f67536bc310357.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2c\2cd4bd93e040f368c7e431dfa4d04da4fc82bd21.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\2c\2cd4bd93e040f368c7e431dfa4d04da4fc82bd21.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/2c/2cd4bd93e040f368c7e431dfa4d04da4fc82bd21.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ed\ed2884b6d0e488e27df559c0886a03ada3e747ec.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\ed\ed2884b6d0e488e27df559c0886a03ada3e747ec.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\a5\a5e0f9917c437b05ef11ce1964187edece1cc860.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\a5\a5e0f9917c437b05ef11ce1964187edece1cc860.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/a5/a5e0f9917c437b05ef11ce1964187edece1cc860.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/ed/ed2884b6d0e488e27df559c0886a03ada3e747ec.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\00\00f44c03a24d23c8c13f7a58c007c01c51e3f5f8.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\00\00f44c03a24d23c8c13f7a58c007c01c51e3f5f8.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/00/00f44c03a24d23c8c13f7a58c007c01c51e3f5f8.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f8\f8f47d90e2a60918993a9879758cd6bc2cb3e79c.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f8\f8f47d90e2a60918993a9879758cd6bc2cb3e79c.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\61\617cfc0cb7dadb6583b0f518ffe1acb024f86d33.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\61\617cfc0cb7dadb6583b0f518ffe1acb024f86d33.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/61/617cfc0cb7dadb6583b0f518ffe1acb024f86d33.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f8/f8f47d90e2a60918993a9879758cd6bc2cb3e79c.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7a\7ada109147fb7156be295735c5d03668fa329550.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\7a\7ada109147fb7156be295735c5d03668fa329550.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/7a/7ada109147fb7156be295735c5d03668fa329550.js" loaded.
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6c\6c8ead993ea644f2dba6f296078201726d662063.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6c\6c8ead993ea644f2dba6f296078201726d662063.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\94\942ea7723e51d786ea4ad4a95230e5f43b5f2292.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\94\942ea7723e51d786ea4ad4a95230e5f43b5f2292.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\5a\5a8e987782d1a335d2bf21fe2b9a0badd5d331cf.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\5a\5a8e987782d1a335d2bf21fe2b9a0badd5d331cf.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\56\567326cad7ac73fb7a513f9cbe2e582f041f8868.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\56\567326cad7ac73fb7a513f9cbe2e582f041f8868.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\84\8447acd67687aab16ff6c10a72e7b369cfa7f615.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\84\8447acd67687aab16ff6c10a72e7b369cfa7f615.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0a\0aaa8a18ee922b3e34c91bc09df37d67189d4901.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0a\0aaa8a18ee922b3e34c91bc09df37d67189d4901.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\41\41d932a437e458f5c4b3a18237222df3f13d29e5.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\41\41d932a437e458f5c4b3a18237222df3f13d29e5.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\95\95f1faf88c9ac6ce3c899c04ec322f684a1de7d6.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\95\95f1faf88c9ac6ce3c899c04ec322f684a1de7d6.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0d\0d1c707af0ef5a04eda5bdda27a9ba7f399ce464.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\0d\0d1c707af0ef5a04eda5bdda27a9ba7f399ce464.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\86\86ab5a60438a844577d0452a0b93a1687b6d8f47.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\86\86ab5a60438a844577d0452a0b93a1687b6d8f47.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\45\45387fbd28fd82354be630911ff36bb7c7ee636f.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\45\45387fbd28fd82354be630911ff36bb7c7ee636f.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6f\6fd306352bf1909b48ca05d6687c955039c67e07.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\6f\6fd306352bf1909b48ca05d6687c955039c67e07.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\31\3124d50a12f41b632123c73df7b333d0a6bf79a1.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\31\3124d50a12f41b632123c73df7b333d0a6bf79a1.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\70\70fddbf02e691ee9dc58aa96ca0ddd82257dd552.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\70\70fddbf02e691ee9dc58aa96ca0ddd82257dd552.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\d0\d0776238d52be6069d302f7f1514c4c3a44aa9d0.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\d0\d0776238d52be6069d302f7f1514c4c3a44aa9d0.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\1d\1dc45a02038b0d8f61a58ade2ad7566c711216de.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\1d\1dc45a02038b0d8f61a58ade2ad7566c711216de.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\25\253f21662f998e1158647f8084500286816f8287.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\25\253f21662f998e1158647f8084500286816f8287.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\39\39f615730116dbc322bd490eb61096846dacf489.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\39\39f615730116dbc322bd490eb61096846dacf489.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\63\630bb9c252e588ca8b8ee7f2a54edccda3260b06.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\63\630bb9c252e588ca8b8ee7f2a54edccda3260b06.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\93\93d450d5a9e7a5179e63af40302a40943d1f8c63.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\93\93d450d5a9e7a5179e63af40302a40943d1f8c63.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f3\f3d3294446be760733cdc0b9c80adb790cbc40b1.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\f3\f3d3294446be760733cdc0b9c80adb790cbc40b1.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\1e\1e26c358ea347dafdce16f4ffccb9f4adc137fe7.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\1e\1e26c358ea347dafdce16f4ffccb9f4adc137fe7.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\05\056cc18e338a47ca620a06b4f4dd9647ba98a6c4.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\05\056cc18e338a47ca620a06b4f4dd9647ba98a6c4.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\22\22f2f73759f199d4f60b696ade8ac0716ffb1883.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\22\22f2f73759f199d4f60b696ade8ac0716ffb1883.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\d8\d890479d70b2e273dc81014287613abd0269f267.js resolved to E:\idle-fishing-fe-ui-001-evidence\c-local-build\staging-wechatgame\temp\programming\packer-driver\targets\editor\chunks\d8\d890479d70b2e273dc81014287613abd0269f267.js is not in module cache!
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/94/942ea7723e51d786ea4ad4a95230e5f43b5f2292.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/56/567326cad7ac73fb7a513f9cbe2e582f041f8868.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/84/8447acd67687aab16ff6c10a72e7b369cfa7f615.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/5a/5a8e987782d1a335d2bf21fe2b9a0badd5d331cf.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/41/41d932a437e458f5c4b3a18237222df3f13d29e5.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/95/95f1faf88c9ac6ce3c899c04ec322f684a1de7d6.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/86/86ab5a60438a844577d0452a0b93a1687b6d8f47.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/f3/f3d3294446be760733cdc0b9c80adb790cbc40b1.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/0d/0d1c707af0ef5a04eda5bdda27a9ba7f399ce464.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/70/70fddbf02e691ee9dc58aa96ca0ddd82257dd552.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/1d/1dc45a02038b0d8f61a58ade2ad7566c711216de.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/93/93d450d5a9e7a5179e63af40302a40943d1f8c63.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/45/45387fbd28fd82354be630911ff36bb7c7ee636f.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/31/3124d50a12f41b632123c73df7b333d0a6bf79a1.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/22/22f2f73759f199d4f60b696ade8ac0716ffb1883.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/6f/6fd306352bf1909b48ca05d6687c955039c67e07.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/25/253f21662f998e1158647f8084500286816f8287.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/d0/d0776238d52be6069d302f7f1514c4c3a44aa9d0.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/39/39f615730116dbc322bd490eb61096846dacf489.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/1e/1e26c358ea347dafdce16f4ffccb9f4adc137fe7.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/63/630bb9c252e588ca8b8ee7f2a54edccda3260b06.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/d8/d890479d70b2e273dc81014287613abd0269f267.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/05/056cc18e338a47ca620a06b4f4dd9647ba98a6c4.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Register MainGameShellLifecycle
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/0a/0aaa8a18ee922b3e34c91bc09df37d67189d4901.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Register FormalGameBootEntry
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/6c/6c8ead993ea644f2dba6f296078201726d662063.js" loaded.
+
+2026-12-13 21:58:33 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
+
+2026-12-13 21:58:33 - groupEnd: Imports all modules
+
+2026-12-13 21:58:33 - debug: [[Executor]] after unlock
+
+2026-12-13 21:58:33 - debug: Incremental keys: regeneratorRuntime,b2jsb
+
+2026-12-13 21:58:33 - debug: Init bundle share assets start..., progress: 9%
+
+2026-12-13 21:58:33 - debug: Init bundle share assets start..., progress: 13%
+
+2026-12-13 21:58:33 - debug: Init bundle share assets success..., progress: 9%
+
+2026-12-13 21:58:33 - debug: Init bundle share assets success..., progress: 13%
+
+2026-12-13 21:58:33 - debug: handle json group in bundle internal
+
+2026-12-13 21:58:33 - debug: handle json group in bundle internal success
+
+2026-12-13 21:58:33 - debug: handle json group in bundle resources
+
+2026-12-13 21:58:33 - debug: handle json group in bundle main
+
+2026-12-13 21:58:33 - debug: handle json group in bundle spike-pack
+
+2026-12-13 21:58:33 - debug: handle json group in bundle main success
+
+2026-12-13 21:58:33 - debug: handle json group in bundle spike-pack success
+
+2026-12-13 21:58:33 - debug: handle json group in bundle resources success
+
+2026-12-13 21:58:33 - debug: // ---- build task 查询 Asset Bundle ---- (6458ms)
+
+2026-12-13 21:58:33 - log: run build task 查询 Asset Bundle success in 6 s√, progress: 14%
+
+2026-12-13 21:58:33 - debug: [Build Memory track]: 查询 Asset Bundle start:238.35MB, end 245.82MB, increase: 7.47MB
+
+2026-12-13 21:58:33 - debug: 查询 Asset Bundle start, progress: 14%
+
+2026-12-13 21:58:33 - debug: // ---- build task 查询 Asset Bundle ----
+
+2026-12-13 21:58:33 - debug: // ---- build task 查询 Asset Bundle ---- (4ms)
+
+2026-12-13 21:58:33 - log: run build task 查询 Asset Bundle success in 4 ms√, progress: 19%
+
+2026-12-13 21:58:33 - debug: [Build Memory track]: 查询 Asset Bundle start:245.86MB, end 246.02MB, increase: 169.68KB
+
+2026-12-13 21:58:33 - debug: 打包脚本 start, progress: 19%
+
+2026-12-13 21:58:33 - debug: // ---- build task 打包脚本 ----
+
+2026-12-13 21:58:34 - log: [buildPolyfillsCommand]enter sub process 34076, 9229, see: chrome://inspect/#devices
+
+2026-12-13 21:58:37 - debug: execute-script-end with buildPolyfillsCommand 3895ms
+
+2026-12-13 21:58:37 - debug: Generate systemJs..., progress: 19%
+
+2026-12-13 21:58:39 - debug: execute-script-end with buildSystemJsCommand 2556ms
+
+2026-12-13 21:58:39 - debug: 构建项目脚本 start..., progress: 19%
+
+2026-12-13 21:58:39 - debug: 构建项目脚本 start..., progress: 13%
+
+[[Facet.reload]], before lock, count: 2
+[[Facet.reload]], after lock, count: 2
+[[Facet.reload]], before unlock, count: 2
+[[Facet.reload]], after unlock, count: 2
+auto refresh because script compiled or scene changed
+2026-12-13 21:58:52 - log: [buildScriptCommand]Number of non-entry chunks: 4
+
+2026-12-13 21:58:52 - debug: execute-script-end with buildScriptCommand 12074ms
+
+2026-12-13 21:58:52 - debug: Copy externalScripts success!
+
+2026-12-13 21:58:52 - debug: 构建项目脚本 in (12117 ms) √, progress: 19%
+
+2026-12-13 21:58:52 - debug: 构建项目脚本 in (12117 ms) √, progress: 13%
+
+2026-12-13 21:58:52 - debug: 构建引擎脚本 start..., progress: 19%
+
+2026-12-13 21:58:52 - debug: mangleProperties is enabled, found engine-mangle-config.json, use it
+
+2026-12-13 21:58:52 - debug: Error: Exit process with code:null, signal:SIGTERM in task build-script    at ChildProcess.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\worker-pools\sub-process-manager.ccc:1:2409)    at ChildProcess.emit (node:events:519:28)    at Process.ChildProcess._handle.onexit (node:internal/child_process:294:12)
+
+2026-12-13 21:58:52 - debug: Use cache engine: {link(C:\Users\catji\AppData\Local\Temp\CocosCreator\3.8.8\builder\engine\1c70bf10aa355d855bcf3ba9067b7ec6)}
+
+2026-12-13 21:58:52 - debug: Use cache, md5String: debug=false,sourceMaps=false,includeModules=["2d","affine-transform","animation","audio","base","custom-pipeline","gfx-webgl","graphics","intersection-2d","mask","profiler","rich-text","tween","ui","custom-pipeline-builtin-scripts"],engineVersion="3.8.8",platformType="WECHAT",split=undefined,nativeCodeBundleMode="wasm",targets=undefined,entry="C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\resources\\resources\\3d\\engine",noDeprecatedFeatures=undefined,loose=false,assetURLFormat="relative-from-out",flags={"DEBUG":false,"LOAD_BULLET_MANUALLY":false,"LOAD_SPINE_MANUALLY":false},preserveType=undefined,wasmCompressionMode=false,enableNamedRegisterForSystemJSModuleFormat=undefined,mangleProperties=false,inlineEnum=true,
+
+2026-12-13 21:58:52 - debug: Use cache, options: {  "entry": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\resources\\resources\\3d\\engine",  "debug": false,  "mangleProperties": false,  "inlineEnum": true,  "sourceMaps": false,  "includeModules": [    "2d",    "affine-transform",    "animation",    "audio",    "base",    "custom-pipeline",    "gfx-webgl",    "graphics",    "intersection-2d",    "mask",    "profiler",    "rich-text",    "tween",    "ui",    "custom-pipeline-builtin-scripts"  ],  "engineVersion": "3.8.8",  "md5Map": [],  "engineName": "cocos-js",  "output": "E:\\idle-fishing-fe-ui-001-evidence\\c-local-build\\staging-wechatgame\\build\\wechatgame\\cocos-js",  "platformType": "WECHAT",  "useCache": true,  "nativeCodeBundleMode": "wasm",  "wasmCompressionMode": false,  "assetURLFormat": "relative-from-out",  "flags": {    "DEBUG": false,    "LOAD_BULLET_MANUALLY": false,    "LOAD_SPINE_MANUALLY": false  }}
+
+2026-12-13 21:58:52 - debug: 构建引擎脚本 in (96 ms) √, progress: 19%
+
+2026-12-13 21:58:52 - debug: Copy plugin script ..., progress: 19%
+
+2026-12-13 21:58:52 - debug: Generate import-map..., progress: 19%
+
+2026-12-13 21:58:52 - debug: // ---- build task 打包脚本 ---- (18754ms)
+
+2026-12-13 21:58:52 - log: run build task 打包脚本 success in 18 s√, progress: 24%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: 打包脚本 start:246.14MB, end 249.25MB, increase: 3.11MB
+
+2026-12-13 21:58:52 - debug: Build Assets start, progress: 24%
+
+2026-12-13 21:58:52 - debug: // ---- build task Build Assets ----
+
+2026-12-13 21:58:52 - debug: Build bundles..., progress: 24%
+
+2026-12-13 21:58:52 - debug: Pack Images start, progress: 24%
+
+2026-12-13 21:58:52 - debug: Pack Images start, progress: 13%
+
+2026-12-13 21:58:52 - debug: Number of pac assets: 1
+
+2026-12-13 21:58:52 - debug: No pack results
+
+2026-12-13 21:58:52 - debug: Output asset in bundles start, progress: 24%
+
+2026-12-13 21:58:52 - debug: Output asset in bundles start, progress: 13%
+
+2026-12-13 21:58:52 - debug: Handle all json groups in bundle internal
+
+2026-12-13 21:58:52 - debug: handle json group
+
+2026-12-13 21:58:52 - debug: Handle all json groups in bundle resources
+
+2026-12-13 21:58:52 - debug: handle json group
+
+2026-12-13 21:58:52 - debug: Handle all json groups in bundle main
+
+2026-12-13 21:58:52 - debug: handle json group
+
+2026-12-13 21:58:52 - debug: handle single json
+
+2026-12-13 21:58:52 - debug: Handle all json groups in bundle spike-pack
+
+2026-12-13 21:58:52 - debug: handle json group
+
+2026-12-13 21:58:52 - debug(2): handle single json
+
+2026-12-13 21:58:52 - debug: Json group(0b0f7a282) compile success，json number: 6
+
+2026-12-13 21:58:52 - debug: handle single json
+
+2026-12-13 21:58:52 - debug: Output asset in bundles success, progress: 24%
+
+2026-12-13 21:58:52 - debug: Output asset in bundles success, progress: 13%
+
+2026-12-13 21:58:52 - debug: Output asset in bundles start, progress: 24%
+
+2026-12-13 21:58:52 - debug: Output asset in bundles start, progress: 13%
+
+2026-12-13 21:58:52 - debug: compress config of bundle internal...
+
+2026-12-13 21:58:52 - debug: compress config of bundle internal success
+
+2026-12-13 21:58:52 - debug: compress config of bundle resources...
+
+2026-12-13 21:58:52 - debug: compress config of bundle resources success
+
+2026-12-13 21:58:52 - debug: compress config of bundle main...
+
+2026-12-13 21:58:52 - debug: compress config of bundle main success
+
+2026-12-13 21:58:52 - debug: compress config of bundle spike-pack...
+
+2026-12-13 21:58:52 - debug: compress config of bundle spike-pack success
+
+2026-12-13 21:58:52 - debug: output config of bundle internal
+
+2026-12-13 21:58:52 - debug: output config of bundle internal success
+
+2026-12-13 21:58:52 - debug: output config of bundle resources
+
+2026-12-13 21:58:52 - debug: output config of bundle resources success
+
+2026-12-13 21:58:52 - debug: output config of bundle main
+
+2026-12-13 21:58:52 - debug: output config of bundle main success
+
+2026-12-13 21:58:52 - debug: output config of bundle spike-pack
+
+2026-12-13 21:58:52 - debug: output config of bundle spike-pack success
+
+2026-12-13 21:58:52 - debug: Output asset in bundles success, progress: 24%
+
+2026-12-13 21:58:52 - debug: Output asset in bundles success, progress: 13%
+
+2026-12-13 21:58:52 - debug: // ---- build task Build Assets ---- (298ms)
+
+2026-12-13 21:58:52 - log: run build task Build Assets success in 298 ms√, progress: 29%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: Build Assets start:249.29MB, end 250.00MB, increase: 726.46KB
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBundleBuildTask) start..., progress: 29%
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBundleBuildTask) start..., progress: 13%
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterBundleBuildTask ----
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterBundleBuildTask ---- (2ms)
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBundleBuildTask) in 2 ms ✓, progress: 29%
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBundleBuildTask) in 2 ms ✓, progress: 20%
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBuildAssets) start..., progress: 29%
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterBuildAssets ----
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterBuildAssets ---- (1ms)
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBuildAssets) in 1 ms ✓, progress: 31%
+
+2026-12-13 21:58:52 - debug: 整理部分构建选项内数据到 settings.json start, progress: 31%
+
+2026-12-13 21:58:52 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
+
+2026-12-13 21:58:52 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (1ms)
+
+2026-12-13 21:58:52 - log: run build task 整理部分构建选项内数据到 settings.json success in 1 ms√, progress: 33%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:250.27MB, end 250.30MB, increase: 35.83KB
+
+2026-12-13 21:58:52 - debug: 填充脚本数据到 settings.json start, progress: 33%
+
+2026-12-13 21:58:52 - debug: // ---- build task 填充脚本数据到 settings.json ----
+
+2026-12-13 21:58:52 - debug: // ---- build task 填充脚本数据到 settings.json ---- (1ms)
+
+2026-12-13 21:58:52 - log: run build task 填充脚本数据到 settings.json success in 1 ms√, progress: 34%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: 填充脚本数据到 settings.json start:250.35MB, end 250.38MB, increase: 37.45KB
+
+2026-12-13 21:58:52 - debug: 整理部分构建选项内数据到 settings.json start, progress: 34%
+
+2026-12-13 21:58:52 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
+
+2026-12-13 21:58:52 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (5ms)
+
+2026-12-13 21:58:52 - log: run build task 整理部分构建选项内数据到 settings.json success in 5 ms√, progress: 36%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:250.42MB, end 250.57MB, increase: 150.62KB
+
+2026-12-13 21:58:52 - debug: wechatgame:(onBeforeCompressSettings) start..., progress: 36%
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onBeforeCompressSettings ----
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onBeforeCompressSettings ---- (1ms)
+
+2026-12-13 21:58:52 - debug: wechatgame:(onBeforeCompressSettings) in 1 ms ✓, progress: 38%
+
+2026-12-13 21:58:52 - debug: cocos-service:(onBeforeCompressSettings) start..., progress: 38%
+
+2026-12-13 21:58:52 - debug: // ---- build task cocos-service：onBeforeCompressSettings ----
+
+2026-12-13 21:58:52 - debug: // ---- build task cocos-service：onBeforeCompressSettings ---- (30ms)
+
+2026-12-13 21:58:52 - debug: cocos-service:(onBeforeCompressSettings) in 30 ms ✓, progress: 40%
+
+2026-12-13 21:58:52 - debug: 整理静态模板文件 start, progress: 40%
+
+2026-12-13 21:58:52 - debug: // ---- build task 整理静态模板文件 ----
+
+2026-12-13 21:58:52 - debug: // ---- build task 整理静态模板文件 ---- (40ms)
+
+2026-12-13 21:58:52 - log: run build task 整理静态模板文件 success in 40 ms√, progress: 45%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: 整理静态模板文件 start:250.88MB, end 252.36MB, increase: 1.49MB
+
+2026-12-13 21:58:52 - debug: cocos-service:(onAfterCompressSettings) start..., progress: 45%
+
+2026-12-13 21:58:52 - debug: // ---- build task cocos-service：onAfterCompressSettings ----
+
+2026-12-13 21:58:52 - debug: // ---- build task cocos-service：onAfterCompressSettings ---- (2ms)
+
+2026-12-13 21:58:52 - debug: cocos-service:(onAfterCompressSettings) in 2 ms ✓, progress: 46%
+
+2026-12-13 21:58:52 - debug: wechatgame:(onBeforeCopyBuildTemplate) start..., progress: 46%
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onBeforeCopyBuildTemplate ----
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onBeforeCopyBuildTemplate ---- (7ms)
+
+2026-12-13 21:58:52 - debug: wechatgame:(onBeforeCopyBuildTemplate) in 7 ms ✓, progress: 48%
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterCopyBuildTemplate) start..., progress: 48%
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterCopyBuildTemplate ----
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterCopyBuildTemplate ---- (2ms)
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterCopyBuildTemplate) in 2 ms ✓, progress: 50%
+
+2026-12-13 21:58:52 - debug: 给所有的资源加上 MD5 后缀 start, progress: 50%
+
+2026-12-13 21:58:52 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ----
+
+2026-12-13 21:58:52 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ---- (1ms)
+
+2026-12-13 21:58:52 - log: run build task 给所有的资源加上 MD5 后缀 success in 1 ms√, progress: 60%
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: 给所有的资源加上 MD5 后缀 start:252.90MB, end 252.93MB, increase: 35.36KB
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBuild) start..., progress: 60%
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterBuild ----
+
+2026-12-13 21:58:52 - debug: // ---- build task wechatgame：onAfterBuild ---- (273ms)
+
+2026-12-13 21:58:52 - debug: wechatgame:(onAfterBuild) in 273 ms ✓, progress: 62%
+
+2026-12-13 21:58:52 - debug: cocos-service:(onAfterBuild) start..., progress: 62%
+
+2026-12-13 21:58:52 - debug: // ---- build task cocos-service：onAfterBuild ----
+
+2026-12-13 21:58:52 - debug: // ---- build task cocos-service：onAfterBuild ---- (2ms)
+
+2026-12-13 21:58:52 - debug: cocos-service:(onAfterBuild) in 2 ms ✓, progress: 64%
+
+2026-12-13 21:58:52 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 64%
+
+2026-12-13 21:58:52 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+
+2026-12-13 21:58:52 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (1ms)
+
+2026-12-13 21:58:52 - debug: adsense-h5g-plugin:(onAfterBuild) in 1 ms ✓, progress: 65%
+
+2026-12-13 21:58:52 - log: Asset DB is resume!
+
+2026-12-13 21:58:52 - debug: builder:build-project-total (25955ms)
+
+2026-12-13 21:58:52 - debug: build task(wechatgame) in 25955!
+
+2026-12-13 21:58:52 - debug: [Build Memory track]: builder:build-project-total start:241.06MB, end 254.77MB, increase: 13.71MB
+
+2026-12-13 21:58:52 - debug: ================================ build Task (wechatgame) Finished in (25 s)ms ================================
+
+

@@ -1,0 +1,298 @@
+{
+  "base": "7a4dc5e15f9543fd135d651c754dbf7a45912dfc",
+  "auth": "501c8794976b91af3c30edf0d9dd52cb37bdecd8",
+  "main": "cffdf148d2693914326aba8696452d2f55058572",
+  "bcode": "9eded8c2c387cdd62ff7a6d2bee498bb1259ca28",
+  "breport": "03a058cd2051c3736701dd03e8aa25bc592288fb",
+  "frozen": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+  "paused": "3337c9303d2f4107d13264f8287f83fd6443ceda",
+  "files": {
+    "apps/game-client/assets/scripts/ui/panels/AdsPanel.ts": {
+      "sha256": "e6fc029de8e713d71cf959f844857814047b0c1f85fcc695468aa0b267ac7fc3",
+      "rawGitBlob": "f739ea5064ecd124babcaf5f16522ce0c1d19625",
+      "canonicalGitBlob": "f739ea5064ecd124babcaf5f16522ce0c1d19625",
+      "bytes": 14310
+    },
+    "apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts": {
+      "sha256": "e60d78783af26c4a5839f2b094afdc506bb20045333a109f90df63bfe3b77432",
+      "rawGitBlob": "386decfd941c57ea9bcfc09ea9fa4a52aa96a680",
+      "canonicalGitBlob": "386decfd941c57ea9bcfc09ea9fa4a52aa96a680",
+      "bytes": 31088
+    },
+    "apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts": {
+      "sha256": "3b5af00c8bbcf46fa2a026418c95d6c458881225368302e24e74d40ca7bff0fd",
+      "rawGitBlob": "731cd2a484e1ab6d376b0c6984dc500d42f14fae",
+      "canonicalGitBlob": "731cd2a484e1ab6d376b0c6984dc500d42f14fae",
+      "bytes": 33619
+    },
+    "apps/game-client/assets/scripts/ui/panels/PoliciesPanel.ts": {
+      "sha256": "64544dd456cd13b9c085b1303870c12c010890c640ead6a6fd92d00ccd3886cc",
+      "rawGitBlob": "1bac8756776945e192fd8fb1a4f6c9a9cd22cf4a",
+      "canonicalGitBlob": "1bac8756776945e192fd8fb1a4f6c9a9cd22cf4a",
+      "bytes": 21427
+    },
+    "apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts": {
+      "sha256": "f9108262f10b363640a99066f553e738b7f2bc0746a27d3db7c8625df7696da9",
+      "rawGitBlob": "7198c413844f9116392b61d1a2a3f34537ae5b6f",
+      "canonicalGitBlob": "7198c413844f9116392b61d1a2a3f34537ae5b6f",
+      "bytes": 33926
+    },
+    "apps/game-client/assets/scripts/ui/panels/StatsPanel.ts": {
+      "sha256": "95b3aa8e74145ef561bdec31e31b084c42bb3d53a930bfbb8e71553521bb608c",
+      "rawGitBlob": "91aa81f9ec3f8e649eafca396e768dddf78ac64a",
+      "canonicalGitBlob": "91aa81f9ec3f8e649eafca396e768dddf78ac64a",
+      "bytes": 16982
+    },
+    "reports/frontend/FE-UI-001/CHECKPOINT_C_REPORT.md": {
+      "sha256": "dcd3ab19869b3d9a4f723e04b2f6f832bfa14ef3cb38b6ef3d62b670f1f68828",
+      "rawGitBlob": "213a9995604851c8275b8b29c8ec58a2b73f1910",
+      "canonicalGitBlob": "213a9995604851c8275b8b29c8ec58a2b73f1910",
+      "bytes": 25719
+    },
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c.test.ts": {
+      "sha256": "7185ff57a88cbfcac8124bb606ab6b29ae2eaaeaeaf67b75fe0ffcbe2b818329",
+      "rawGitBlob": "5f38d3cd937d9d938c2de62c00c7a50cf9d15f63",
+      "canonicalGitBlob": "5f38d3cd937d9d938c2de62c00c7a50cf9d15f63",
+      "bytes": 39806
+    },
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs": {
+      "sha256": "71dfd2362a527c60c5a22041f3c36b5ae5dad420990eed7de2352e9dbd5b237a",
+      "rawGitBlob": "2b9e5e66a707b259bf2e6274c0f5ee2f4e04a844",
+      "canonicalGitBlob": "2b9e5e66a707b259bf2e6274c0f5ee2f4e04a844",
+      "bytes": 3110
+    },
+    "tests/frontend/fe-ui-001/tsconfig.json": {
+      "sha256": "f707eafd1758879cfe4280ab5630b1f703cab13072344671e0c7329ffef1e2b2",
+      "rawGitBlob": "faf82957fe7a4fcb908c2d988b6509f38daaf289",
+      "canonicalGitBlob": "faf82957fe7a4fcb908c2d988b6509f38daaf289",
+      "bytes": 658
+    }
+  },
+  "original": {
+    "checkpoint-c/ads-320x568.png": {
+      "sha256": "fa326594661df69e599e10c557371fd833b163ea470cfec3dfe68bcf07ceea92",
+      "bytes": 235027
+    },
+    "checkpoint-c/ads-360x640.png": {
+      "sha256": "213110453b1ac1dd3baf71c9c4c2a7bd233a988f3316fedc5d1cd62931e245f3",
+      "bytes": 282724
+    },
+    "checkpoint-c/ads-430x900.png": {
+      "sha256": "c3fc20280f82573b797aec452d06e6348a5bea6bfbd6400bf6ebca3787892311",
+      "bytes": 355134
+    },
+    "checkpoint-c/ads-tips-430x900.png": {
+      "sha256": "d6cfe19ad45e33474010c9836b3b53e6a03c559b4060c4968e8769fcdb5b058c",
+      "bytes": 326819
+    },
+    "checkpoint-c/aquarium-320x568.png": {
+      "sha256": "eaf61d238e525ce4f238b513d2eecb08a739cb1d25dd17ded96956e08ddacc02",
+      "bytes": 242604
+    },
+    "checkpoint-c/aquarium-360x640.png": {
+      "sha256": "5143aaff114efb9bb10bb6a6b5f8ea4bd4a2eeaf1b4801a2590dfb0d1e033559",
+      "bytes": 292434
+    },
+    "checkpoint-c/aquarium-buy-confirm-430x900.png": {
+      "sha256": "9ce535978fb26d4e5927992f1db19493366e78ec98f033a87ecff63efa739e1f",
+      "bytes": 269149
+    },
+    "checkpoint-c/aquarium-stocked-430x900.png": {
+      "sha256": "6a84832754d1cc22cbc5aef17b9135981fbf8eadd37c52f21a16e70fb0f8dc95",
+      "bytes": 371409
+    },
+    "checkpoint-c/build-audits.log": {
+      "sha256": "c2c6b2670cd1cacb3e3767f1ffc2327c8ff6fb0b73eeac089245edd4074b50c4",
+      "bytes": 4118
+    },
+    "checkpoint-c/build-web-mobile-fe003-dev.log": {
+      "sha256": "c0c3b6e341f1fab005f26de890f641636e250153be77e6fb10bfc519b8df0bd1",
+      "bytes": 121485
+    },
+    "checkpoint-c/build-web-mobile.log": {
+      "sha256": "b387fd68f04a84334537a87c5b74de1ee220701c68f7c873d190f29304eeeb0f",
+      "bytes": 118600
+    },
+    "checkpoint-c/build-wechatgame.log": {
+      "sha256": "842a29bad506a1b37d1916e23b82d0e3cace7071e5b70473d01df03bbe414713",
+      "bytes": 119277
+    },
+    "checkpoint-c/chrome-c-report.json": {
+      "sha256": "728c91065bee54d80b5fee774c7b4b99f23272b12dce7151188fd604b18e00bc",
+      "bytes": 3686
+    },
+    "checkpoint-c/collection-320x568.png": {
+      "sha256": "62274d2b920beb46292e3fb5a59e3a8a806f0a2bb3ca1aa33a1bd1da5eccbbc0",
+      "bytes": 169961
+    },
+    "checkpoint-c/collection-360x640.png": {
+      "sha256": "d12bd02d714a4ab552bf425eaaa9217f363a7a16cc8f8e597230078221388d08",
+      "bytes": 205923
+    },
+    "checkpoint-c/collection-ach-430x900.png": {
+      "sha256": "76f077ab7ef5e6eb2a6c5ba32d2809a7ea6297f2235da3f09bacec6a0a24f2cd",
+      "bytes": 204816
+    },
+    "checkpoint-c/collection-enc-430x900.png": {
+      "sha256": "3e6ec91a518a54cb24a5293b062a0857d4fa00157169cde673dfd79517f23c78",
+      "bytes": 264940
+    },
+    "checkpoint-c/collection-rec-430x900.png": {
+      "sha256": "46b11d99e8c9c3319513eb91d780f84aa23a7f97a18794c10afeab28e6d0073b",
+      "bytes": 264289
+    },
+    "checkpoint-c/collection-stats-430x900.png": {
+      "sha256": "9e132d428b8395ad1d2eaa312c3df8b65b031636db97f3ad3e4c8be356b86e1b",
+      "bytes": 238571
+    },
+    "checkpoint-c/fe-ui-001-tests.log": {
+      "sha256": "eb495f00ee360ed5f2b357350574272c6d747b7013026186fb090d70cf973e96",
+      "bytes": 10332
+    },
+    "checkpoint-c/fe003-r1.log": {
+      "sha256": "ac121ab5e04d663ba8bcfb33c8352c3a6d7a47b4af23894840a9ca178f087097",
+      "bytes": 3187
+    },
+    "checkpoint-c/isolation-audit.json": {
+      "sha256": "e67910ccc2547c29b332c6a19b73fe91b95013e389fd3e10ee6822eb541f4c7c",
+      "bytes": 110529
+    },
+    "checkpoint-c/local-build-summary.json": {
+      "sha256": "db1dea3605fc28c0b056884a2e3bab3c09b9fc1dc72d0c714944d94515ff432c",
+      "bytes": 563
+    },
+    "checkpoint-c/local-build.log": {
+      "sha256": "e7a506d457041f7e6b929b8bb8588075cf516aa5c4b6d603e25d70d856515d82",
+      "bytes": 726
+    },
+    "checkpoint-c/policies-320x568.png": {
+      "sha256": "0fe22c51d894a8c64c37dbac9573ed092b50c6cbcf2fd7ec18a840da2db25794",
+      "bytes": 193158
+    },
+    "checkpoint-c/policies-360x640.png": {
+      "sha256": "a13bf155538b7a06b03f03e2b2384146f5074c56f19318d1e9213e242dba184d",
+      "bytes": 231739
+    },
+    "checkpoint-c/policies-draft-430x900.png": {
+      "sha256": "c85a491fac27abfec69108eec913bd229628ef1784f2d1410537b85ab3797430",
+      "bytes": 294983
+    },
+    "checkpoint-c/policies-saved-430x900.png": {
+      "sha256": "81793a67b16cf96a19f8096708c18d3acfbea490e1af07aeb91fdc1cf5e5814b",
+      "bytes": 288206
+    },
+    "checkpoint-c/regressions.log": {
+      "sha256": "b4cde10c8fe66c83cb378ac0f84462a4b0e86c9745ffdf4051253e33e3fc2ca8",
+      "bytes": 44877
+    },
+    "checkpoint-c/reports-320x568.png": {
+      "sha256": "ea89677b2c63336e6d057c06f2404590b6eee50fc8c506f16e77b1ee89e5ded7",
+      "bytes": 230877
+    },
+    "checkpoint-c/reports-360x640.png": {
+      "sha256": "8506b6e3db92bfd358fb809edf3b613b74b633cb763e60e4da9b39ba7316ca3a",
+      "bytes": 277759
+    },
+    "checkpoint-c/reports-save-430x900.png": {
+      "sha256": "302bd7eeece5f9ea802d41b56a1dfcb72f21b8cfa7764c8536c5f8c2e8add2e6",
+      "bytes": 347447
+    },
+    "checkpoint-c/save-delete-confirm-430x900.png": {
+      "sha256": "18649d1cdd4ec8b6cb337b3d08e1013774e7313849b84b825652222d85128d61",
+      "bytes": 265795
+    },
+    "checkpoint-c/save-deleted-430x900.png": {
+      "sha256": "8913e1886146bf530d8006dc0c21148678004ea7844a130a455b01cfdc9a7826",
+      "bytes": 273849
+    },
+    "checkpoint-c/stats-320x568.png": {
+      "sha256": "1c9680a9f6e58e5a62c950b56a04395d4d65730036aae4665a13906895a3080d",
+      "bytes": 215482
+    },
+    "checkpoint-c/stats-360x640.png": {
+      "sha256": "798366cce1bd2b171f328a24c62050cd4432add5c78d95a371f66b6329488d8f",
+      "bytes": 258412
+    },
+    "checkpoint-c/stats-430x900.png": {
+      "sha256": "bed19868e3d1b8cb92cb24f688b4ed7ba2732111c2f4f72f339feaf1b0b192f8",
+      "bytes": 330370
+    },
+    "checkpoint-c/stats-after-reset-430x900.png": {
+      "sha256": "6c015709bbedd2dacfa4a03171de08cfea3ac64d7ae0107ef7f77674a30b715d",
+      "bytes": 340829
+    },
+    "checkpoint-c/wechat-audit.json": {
+      "sha256": "40576779dc2abd2c7eb9b8da864c72cdb8c7d2ba5acea77909941820e1f63478",
+      "bytes": 3075
+    },
+    "c-local-build/run-local-build.mjs": {
+      "sha256": "c56855f456f835331e564b21a0ac7f5ab0113fa99fb44ab6218dd09a7abc007b",
+      "bytes": 5059
+    },
+    "c-local-build/verify-chrome-c.mjs": {
+      "sha256": "ec43b57ebbe55c0fbea8c90da657af99a5bbfd0e9b92e08a8b9c36fed5c94f3c",
+      "bytes": 20713
+    }
+  },
+  "protectedPaths": [
+    "packages",
+    "config",
+    "docs",
+    "apps/simulator",
+    "apps/game-client/scripts",
+    "apps/game-client/assets/resources",
+    "apps/game-client/assets/scripts/app",
+    "apps/game-client/assets/scripts/bootstrap",
+    "apps/game-client/assets/scripts/runtime-dist",
+    "apps/game-client/assets/scripts/testing",
+    "tests/backend",
+    "tests/integration",
+    "tests/fixtures",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.base.json",
+    "tsconfig.test.json",
+    "tsconfig.cocos-consumer.json"
+  ],
+  "paths": [
+    "apps/game-client/assets/scripts/ui/panels/AdsPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/PoliciesPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts",
+    "apps/game-client/assets/scripts/ui/panels/StatsPanel.ts",
+    "reports/frontend/FE-UI-001/CHECKPOINT_C_REPORT.md",
+    "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-c.test.ts",
+    "tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs",
+    "tests/frontend/fe-ui-001/tsconfig.json"
+  ],
+  "assetsCount": 39,
+  "oldSpecialTests": [
+    {
+      "path": "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-a.test.ts",
+      "oid": "50c2f82c52d11df1ad5c03da6beae5b76679d500"
+    },
+    {
+      "path": "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b.test.ts",
+      "oid": "4b02aefa355c9fbd755846dc6bbbac219605cdda"
+    },
+    {
+      "path": "tests/frontend/fe-ui-001/fe-ui-001-checkpoint-b-r1.test.ts",
+      "oid": "1b92ea902b224cdbb6ac43bd9d9f7e673220cbf8"
+    }
+  ],
+  "codex": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "session": "01a26a09-5166-7b72-b57f-2214b0d341ea",
+    "quota": "UNKNOWN"
+  },
+  "gemini": {
+    "model": "Gemini 4 Neon (High)",
+    "session": "169ea1b6-a633-4257-986d-ce402b8b66d4",
+    "quota": "UNKNOWN"
+  },
+  "ownerConfirmedUnsynced": "NONE",
+  "stash": "NONE",
+  "blocked": "NONE"
+}

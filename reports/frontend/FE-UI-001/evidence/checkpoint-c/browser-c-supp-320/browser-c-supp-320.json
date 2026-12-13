@@ -1,0 +1,129 @@
+{
+  "candidate": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+  "mode": "320",
+  "start": "2026-12-13T14:25:09.912Z",
+  "runs": {
+    "adNoReport": {
+      "options": [
+        {
+          "target": {
+            "kind": "SPEED"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE"
+        },
+        {
+          "target": {
+            "kind": "EXTENSION"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE",
+          "rewardPreview": "1800000"
+        },
+        {
+          "target": {
+            "kind": "RESET"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE"
+        },
+        {
+          "target": {
+            "kind": "BAIT",
+            "baitId": "bait.consumable"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE",
+          "rewardPreview": "5"
+        }
+      ],
+      "buttons": {
+        "BtnAdSpeed": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 254.89600000000002,
+            "y": 206.67733333333325
+          }
+        },
+        "BtnAdExt": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 254.89600000000002,
+            "y": 260.27599999999995
+          }
+        },
+        "BtnAdReset": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 254.89600000000002,
+            "y": 313.87466666666666
+          }
+        },
+        "BtnAdGold": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 254.89600000000002,
+            "y": 367.4733333333333
+          }
+        },
+        "BtnAdBait": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 254.89600000000002,
+            "y": 421.072
+          }
+        }
+      },
+      "tips": {
+        "visible": true,
+        "title": "垂钓小贴士（只读引导）",
+        "body": "1. 免费基础饵永久可用，即使耗尽付费鱼饵也不会卡死垂钓流程。\n2. 鱼护满仓时，可点击主页横幅进入「鱼护」，单条/全选普通未锁鱼获出售、移入鱼缸，或去「商店」扩充容量，清理出空位后点击「继续垂钓」即可恢复挂机。\n3. 前往更深水域前，请先在「钓具与钓场」查看实时线长与钓竿准入提示；升级可逐步解锁更多点位。\n4. 若有重要鱼获，建议在「鱼护」手动锁定或到「策略」开启保护，避免误售。",
+        "hasCancel": false
+      },
+      "result": "PASS"
+    }
+  },
+  "captures": {
+    "ads-tips": {
+      "file": "ads-tips-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "91351f9cd4ff46db040a097eec5c573123416e22e7072da0f01e4babcf2da96a"
+    },
+    "ads-disabled": {
+      "file": "ads-disabled-320x568.png",
+      "width": 320,
+      "height": 568,
+      "sha256": "ced166b74dcf75e6a52c189c67b2b59e486ad1f5138e7ac46b4512354a01ebcf"
+    }
+  },
+  "issues": [],
+  "bundleDigestSha256": "28e2bfecaba8f835b5df6ba9408cd6a574fe47f34758bc4689a88b46e4379844",
+  "url": "http://127.0.0.1:4005/",
+  "chrome": "Chrome/158.0.8127.108",
+  "runtime": {
+    "engine": "BE-009",
+    "locks": true,
+    "databases": [
+      {
+        "name": "idle_fishing_fe003_dev_v1",
+        "version": 1
+      }
+    ],
+    "width": 320,
+    "height": 568
+  },
+  "runtimeErrors": [],
+  "httpFailures": [
+    {
+      "path": "favicon.ico",
+      "status": 404
+    }
+  ],
+  "end": "2026-12-13T14:25:28.606Z"
+}

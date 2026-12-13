@@ -1,0 +1,4 @@
+adNoReport PASS
+tankLimits PASS
+policyAndOfflinePagination BtnRepFirst {"active":true,"enabled":false,"pos":{"x":295.41,"y":222.96000000000004}}
+{"mode":"430","issues":["policyAndOfflinePagination: AssertionError [ERR_ASSERTION]: BtnRepFirst {\"active\":true,\"enabled\":false,\"pos\":{\"x\":295.41,\"y\":222.96000000000004}}\n    at clickable (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:179:56)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:349:14\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:299:2"],"result":{"adNoReport":"PASS","tankLimits":"PASS","policyAndOfflinePagination":"OBSERVED_FAILURE"},"runtimeErrors":[]}

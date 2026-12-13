@@ -1,0 +1,4 @@
+adNoReport PASS
+tankLimits PASS
+policyAndOfflinePagination Normally stopped fishing: the fourth real report was unavailable or auto-reset to page one before it could be read
+{"mode":"430","issues":["policyAndOfflinePagination: AssertionError [ERR_ASSERTION]: Normally stopped fishing: the fourth real report was unavailable or auto-reset to page one before it could be read\n    at file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-observation.mjs:369:4\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-observation.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-observation.mjs:299:2"],"result":{"adNoReport":"PASS","tankLimits":"PASS","policyAndOfflinePagination":"OBSERVED_FAILURE"},"runtimeErrors":[]}

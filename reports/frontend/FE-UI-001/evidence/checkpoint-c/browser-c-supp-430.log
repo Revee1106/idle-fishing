@@ -1,0 +1,4 @@
+adNoReport PASS
+tankLimits PASS
+policyAndOfflinePagination 当前第 1/3 份 · 27003d31-efbd-40d2-9a30-07d0fdb50725:report:21
+{"mode":"430","issues":["policyAndOfflinePagination: AssertionError [ERR_ASSERTION]: 当前第 1/3 份 · 27003d31-efbd-40d2-9a30-07d0fdb50725:report:21\n    at file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-supp.mjs:338:4\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-supp.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-supp.mjs:299:2"],"result":{"adNoReport":"PASS","tankLimits":"PASS","policyAndOfflinePagination":"OBSERVED_FAILURE"},"runtimeErrors":[]}

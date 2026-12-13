@@ -1,0 +1,632 @@
+{
+  "candidate": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+  "mode": "430",
+  "start": "2026-12-13T14:27:56.772Z",
+  "runs": {
+    "legalRejections": {
+      "policyNoChange": {
+        "input": {
+          "button": "BtnPolSubmit",
+          "x": 288.90625,
+          "y": 612.59375
+        },
+        "pre": {
+          "revision": "2",
+          "nextSeq": "1",
+          "route": "policies",
+          "phase": "IDLE",
+          "gold": "300",
+          "count": 0,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "0",
+          "tick": 2,
+          "cmd": null
+        },
+        "post": {
+          "revision": "3",
+          "nextSeq": "2",
+          "route": "policies",
+          "phase": "IDLE",
+          "gold": "300",
+          "count": 0,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "0",
+          "tick": 2,
+          "cmd": {
+            "type": "SET_POLICIES",
+            "seq": "1",
+            "expectedRevision": "2",
+            "request": {
+              "type": "SET_POLICIES",
+              "policies": {
+                "retain": [],
+                "sell": [],
+                "overflow": "STOP",
+                "replenish": {
+                  "enabled": false,
+                  "batch": 1,
+                  "reserveGold": "0",
+                  "onInsufficient": "STOP"
+                }
+              }
+            },
+            "ok": false,
+            "errorCode": "NO_CHANGE"
+          }
+        }
+      },
+      "expand": {
+        "input": {
+          "button": "BtnExpandSlot",
+          "x": 312.85187500000006,
+          "y": 603.7249999999999
+        },
+        "pre": {
+          "revision": "32",
+          "nextSeq": "4",
+          "route": "shop",
+          "phase": "IDLE",
+          "gold": "350",
+          "count": 2,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 25,
+          "cmd": {
+            "type": "STOP_FISHING",
+            "seq": "3",
+            "expectedRevision": "28",
+            "request": {
+              "type": "STOP_FISHING"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "30"
+            }
+          }
+        },
+        "post": {
+          "revision": "34",
+          "nextSeq": "5",
+          "route": "shop",
+          "phase": "IDLE",
+          "gold": "250",
+          "count": 2,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 25,
+          "cmd": {
+            "type": "EXPAND_TANK_SLOTS",
+            "seq": "4",
+            "expectedRevision": "32",
+            "request": {
+              "type": "EXPAND_TANK_SLOTS",
+              "tierId": "slot.1"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-100",
+              "fishIds": [],
+              "objectIds": [
+                "slot.1"
+              ],
+              "notices": [],
+              "revision": "34"
+            }
+          }
+        }
+      },
+      "successfulGoldResets": [
+        {
+          "input": {
+            "button": "BtnDialogConfirm",
+            "x": 295.41,
+            "y": 580.075
+          },
+          "pre": {
+            "revision": "40",
+            "nextSeq": "6",
+            "route": "stats",
+            "phase": "IDLE",
+            "gold": "250",
+            "count": 2,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "2",
+            "tick": 29,
+            "cmd": {
+              "type": "ALLOCATE",
+              "seq": "5",
+              "expectedRevision": "36",
+              "request": {
+                "type": "ALLOCATE",
+                "points": {
+                  "strength": "1",
+                  "skill": "0",
+                  "agility": "0",
+                  "perception": "0",
+                  "luck": "0"
+                }
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "0",
+                "fishIds": [],
+                "objectIds": [],
+                "notices": [],
+                "revision": "38"
+              }
+            }
+          },
+          "post": {
+            "revision": "43",
+            "nextSeq": "7",
+            "route": "stats",
+            "phase": "IDLE",
+            "gold": "200",
+            "count": 2,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "2",
+            "tick": 30,
+            "cmd": {
+              "type": "RESET",
+              "seq": "6",
+              "expectedRevision": "40",
+              "request": {
+                "type": "RESET",
+                "method": "GOLD"
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "-50",
+                "fishIds": [],
+                "objectIds": [],
+                "notices": [],
+                "revision": "42"
+              }
+            }
+          }
+        },
+        {
+          "input": {
+            "button": "BtnDialogConfirm",
+            "x": 295.41,
+            "y": 580.075
+          },
+          "pre": {
+            "revision": "47",
+            "nextSeq": "8",
+            "route": "stats",
+            "phase": "IDLE",
+            "gold": "200",
+            "count": 2,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "2",
+            "tick": 32,
+            "cmd": {
+              "type": "ALLOCATE",
+              "seq": "7",
+              "expectedRevision": "43",
+              "request": {
+                "type": "ALLOCATE",
+                "points": {
+                  "strength": "1",
+                  "skill": "0",
+                  "agility": "0",
+                  "perception": "0",
+                  "luck": "0"
+                }
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "0",
+                "fishIds": [],
+                "objectIds": [],
+                "notices": [],
+                "revision": "45"
+              }
+            }
+          },
+          "post": {
+            "revision": "50",
+            "nextSeq": "9",
+            "route": "stats",
+            "phase": "IDLE",
+            "gold": "100",
+            "count": 2,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "2",
+            "tick": 33,
+            "cmd": {
+              "type": "RESET",
+              "seq": "8",
+              "expectedRevision": "47",
+              "request": {
+                "type": "RESET",
+                "method": "GOLD"
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "-100",
+                "fishIds": [],
+                "objectIds": [],
+                "notices": [],
+                "revision": "49"
+              }
+            }
+          }
+        }
+      ],
+      "resetQuote": {
+        "visible": true,
+        "title": "金币洗点重置确认",
+        "body": "本次洗点费用（后端报价）：200 金币\n当前持有金币：100 金币\n\n确认后将返还全部已分配属性点供重新分配。实际扣费以后端回执为准。",
+        "hasCancel": true
+      },
+      "resetRefused": {
+        "input": {
+          "button": "BtnDialogConfirm",
+          "x": 295.41,
+          "y": 580.075
+        },
+        "pre": {
+          "revision": "53",
+          "nextSeq": "10",
+          "route": "stats",
+          "phase": "IDLE",
+          "gold": "100",
+          "count": 2,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 34,
+          "cmd": {
+            "type": "ALLOCATE",
+            "seq": "9",
+            "expectedRevision": "50",
+            "request": {
+              "type": "ALLOCATE",
+              "points": {
+                "strength": "1",
+                "skill": "0",
+                "agility": "0",
+                "perception": "0",
+                "luck": "0"
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "52"
+            }
+          }
+        },
+        "post": {
+          "revision": "55",
+          "nextSeq": "11",
+          "route": "stats",
+          "phase": "IDLE",
+          "gold": "100",
+          "count": 2,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 35,
+          "cmd": {
+            "type": "RESET",
+            "seq": "10",
+            "expectedRevision": "53",
+            "request": {
+              "type": "RESET",
+              "method": "GOLD"
+            },
+            "ok": false,
+            "errorCode": "INSUFFICIENT_GOLD"
+          }
+        }
+      },
+      "baitPurchase": {
+        "input": {
+          "button": "BtnBuyOne",
+          "x": 232.7375,
+          "y": 543.4175
+        },
+        "pre": {
+          "revision": "57",
+          "nextSeq": "11",
+          "route": "shop",
+          "phase": "IDLE",
+          "gold": "100",
+          "count": 2,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 37,
+          "cmd": {
+            "type": "RESET",
+            "seq": "10",
+            "expectedRevision": "53",
+            "request": {
+              "type": "RESET",
+              "method": "GOLD"
+            },
+            "ok": false,
+            "errorCode": "INSUFFICIENT_GOLD"
+          }
+        },
+        "post": {
+          "revision": "59",
+          "nextSeq": "12",
+          "route": "shop",
+          "phase": "IDLE",
+          "gold": "90",
+          "count": 2,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "1"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 37,
+          "cmd": {
+            "type": "BUY",
+            "seq": "11",
+            "expectedRevision": "57",
+            "request": {
+              "type": "BUY",
+              "offerId": "offer.bait",
+              "quantity": "1"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-10",
+              "fishIds": [],
+              "objectIds": [
+                "bait.consumable"
+              ],
+              "notices": [],
+              "revision": "59"
+            }
+          }
+        }
+      },
+      "tankQuote": {
+        "visible": true,
+        "title": "购买观赏鱼缸确认",
+        "body": "型号：豪华淡水缸（将置于 #1 缸位）\n水域与容量：淡水 · 20 空间 · 单鱼承重上限 250g\n价格：100 金币（当前持有 90 金币）\n当前解锁资格：满足条件\n\n说明：鱼缸用于展示捕获的鱼获，不产生挂机金币或经验加成。",
+        "hasCancel": true
+      },
+      "tankRefused": {
+        "input": {
+          "button": "BtnDialogConfirm",
+          "x": 295.41,
+          "y": 580.075
+        },
+        "pre": {
+          "revision": "64",
+          "nextSeq": "12",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "90",
+          "count": 2,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "1"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 42,
+          "cmd": {
+            "type": "BUY",
+            "seq": "11",
+            "expectedRevision": "57",
+            "request": {
+              "type": "BUY",
+              "offerId": "offer.bait",
+              "quantity": "1"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-10",
+              "fishIds": [],
+              "objectIds": [
+                "bait.consumable"
+              ],
+              "notices": [],
+              "revision": "59"
+            }
+          }
+        },
+        "post": {
+          "revision": "66",
+          "nextSeq": "13",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "90",
+          "count": 2,
+          "capacity": 8,
+          "stock": {
+            "bait.consumable": "1"
+          },
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "2",
+          "tick": 43,
+          "cmd": {
+            "type": "BUY_TANK",
+            "seq": "12",
+            "expectedRevision": "64",
+            "request": {
+              "type": "BUY_TANK",
+              "typeId": "tank.premium",
+              "slot": 1
+            },
+            "ok": false,
+            "errorCode": "INSUFFICIENT_GOLD"
+          }
+        }
+      },
+      "result": "PASS"
+    }
+  },
+  "captures": {
+    "policies-rejected-no-change": {
+      "file": "policies-rejected-no-change-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "8d68e6788c232fcb50f38145624f9bb4ea23316a383fd1b0ab37ba867c7c77c7"
+    },
+    "stats-insufficient-gold": {
+      "file": "stats-insufficient-gold-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "f22c241d7635215059d4d161f581ce3d2534d12f47c1db7f4bdf137aa3b1baf1"
+    },
+    "aquarium-insufficient-gold": {
+      "file": "aquarium-insufficient-gold-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "9be517c9e267e13314ccdc636dabcbb5d331e8d622a203097a66c0036f21ab66"
+    }
+  },
+  "issues": [],
+  "bundleDigestSha256": "28e2bfecaba8f835b5df6ba9408cd6a574fe47f34758bc4689a88b46e4379844",
+  "url": "http://127.0.0.1:4858/",
+  "chrome": "Chrome/158.0.8127.108",
+  "runtime": {
+    "engine": "BE-009",
+    "locks": true,
+    "databases": [
+      {
+        "name": "idle_fishing_fe003_dev_v1",
+        "version": 1
+      }
+    ],
+    "width": 430,
+    "height": 900
+  },
+  "runtimeErrors": [],
+  "httpFailures": [
+    {
+      "path": "favicon.ico",
+      "status": 404
+    }
+  ],
+  "end": "2026-12-13T14:28:15.637Z"
+}

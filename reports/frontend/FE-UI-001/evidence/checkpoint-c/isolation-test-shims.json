@@ -1,0 +1,56 @@
+{
+  "candidate": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+  "targets": {
+    "web-mobile-fe003-dev": {
+      "count": 143,
+      "hits": [],
+      "result": "PASS",
+      "sourceSha": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+      "bundleDigest": "28e2bfecaba8f835b5df6ba9408cd6a574fe47f34758bc4689a88b46e4379844",
+      "delta": null
+    },
+    "web-mobile": {
+      "count": 143,
+      "hits": [],
+      "result": "PASS",
+      "sourceSha": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+      "bundleDigest": "4a0e88dc0469392c3472da5eb812a0f75471f642ed52863238d42c467a11d305",
+      "delta": null
+    },
+    "wechatgame": {
+      "count": 155,
+      "hits": [],
+      "result": "PASS",
+      "sourceSha": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+      "bundleDigest": "f6ba888c458b31df6b6ab4b0841a209274c8f33c438a9ad001d3a5d815406fef",
+      "delta": null
+    }
+  },
+  "formalBrowser": {
+    "before": {
+      "entry": "FormalGameBootEntry",
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "reason": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+      ],
+      "commands": false,
+      "ticker": false,
+      "route": "boot",
+      "devHarness": "undefined",
+      "databases": []
+    },
+    "after": {
+      "entry": "FormalGameBootEntry",
+      "bindingMode": "PRODUCTION_UNBOUND",
+      "reason": [
+        "FORMAL_CONTENT_CONFIG_MISSING (ISS-005: config/rules & config/content not yet delivered)"
+      ],
+      "commands": false,
+      "ticker": false,
+      "route": "boot",
+      "devHarness": "undefined",
+      "databases": []
+    },
+    "result": "PASS"
+  }
+}

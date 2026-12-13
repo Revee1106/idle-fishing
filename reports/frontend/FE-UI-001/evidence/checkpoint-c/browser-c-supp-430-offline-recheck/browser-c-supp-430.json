@@ -1,0 +1,1631 @@
+{
+  "candidate": "a00d220ad676cadf7b50606e4e7be1ff0675cee2",
+  "mode": "430",
+  "start": "2026-12-13T14:27:56.750Z",
+  "runs": {
+    "adNoReport": {
+      "options": [
+        {
+          "target": {
+            "kind": "SPEED"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE"
+        },
+        {
+          "target": {
+            "kind": "EXTENSION"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE",
+          "rewardPreview": "1800000"
+        },
+        {
+          "target": {
+            "kind": "RESET"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE"
+        },
+        {
+          "target": {
+            "kind": "BAIT",
+            "baitId": "bait.consumable"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE",
+          "rewardPreview": "5"
+        }
+      ],
+      "buttons": {
+        "BtnAdSpeed": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 342.71000000000004,
+            "y": 345.93999999999994
+          }
+        },
+        "BtnAdExt": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 342.71000000000004,
+            "y": 418.0725
+          }
+        },
+        "BtnAdReset": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 342.71000000000004,
+            "y": 490.2049999999999
+          }
+        },
+        "BtnAdGold": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 342.71000000000004,
+            "y": 562.3374999999999
+          }
+        },
+        "BtnAdBait": {
+          "active": true,
+          "enabled": false,
+          "pos": {
+            "x": 342.71000000000004,
+            "y": 634.47
+          }
+        }
+      },
+      "tips": {
+        "visible": true,
+        "title": "垂钓小贴士（只读引导）",
+        "body": "1. 免费基础饵永久可用，即使耗尽付费鱼饵也不会卡死垂钓流程。\n2. 鱼护满仓时，可点击主页横幅进入「鱼护」，单条/全选普通未锁鱼获出售、移入鱼缸，或去「商店」扩充容量，清理出空位后点击「继续垂钓」即可恢复挂机。\n3. 前往更深水域前，请先在「钓具与钓场」查看实时线长与钓竿准入提示；升级可逐步解锁更多点位。\n4. 若有重要鱼获，建议在「鱼护」手动锁定或到「策略」开启保护，避免误售。",
+        "hasCancel": false
+      },
+      "result": "PASS"
+    },
+    "tankLimits": {
+      "buy": {
+        "input": {
+          "button": "BtnDialogConfirm",
+          "x": 295.41,
+          "y": 580.075
+        },
+        "pre": {
+          "revision": "58",
+          "nextSeq": "3",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "400",
+          "count": 4,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 51,
+          "cmd": {
+            "type": "STOP_FISHING",
+            "seq": "2",
+            "expectedRevision": "53",
+            "request": {
+              "type": "STOP_FISHING"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "55"
+            }
+          }
+        },
+        "post": {
+          "revision": "61",
+          "nextSeq": "4",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "370",
+          "count": 4,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 52,
+          "cmd": {
+            "type": "BUY_TANK",
+            "seq": "3",
+            "expectedRevision": "58",
+            "request": {
+              "type": "BUY_TANK",
+              "typeId": "tank.basic",
+              "slot": 1
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-30",
+              "fishIds": [],
+              "objectIds": [
+                "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4"
+              ],
+              "notices": [],
+              "revision": "60"
+            }
+          }
+        }
+      },
+      "capacity": [
+        {
+          "before": {
+            "revision": "61",
+            "nextSeq": "4",
+            "route": "aquarium",
+            "phase": "IDLE",
+            "gold": "370",
+            "count": 4,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "4",
+            "tick": 52,
+            "cmd": {
+              "type": "BUY_TANK",
+              "seq": "3",
+              "expectedRevision": "58",
+              "request": {
+                "type": "BUY_TANK",
+                "typeId": "tank.basic",
+                "slot": 1
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "-30",
+                "fishIds": [],
+                "objectIds": [
+                  "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4"
+                ],
+                "notices": [],
+                "revision": "60"
+              }
+            }
+          },
+          "after": {
+            "revision": "64",
+            "nextSeq": "5",
+            "route": "aquarium",
+            "phase": "IDLE",
+            "gold": "370",
+            "count": 3,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "4",
+            "tick": 53,
+            "cmd": {
+              "type": "MOVE_FISH",
+              "seq": "4",
+              "expectedRevision": "61",
+              "request": {
+                "type": "MOVE_FISH",
+                "fishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:4",
+                "destination": {
+                  "kind": "TANK",
+                  "tankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4"
+                }
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "0",
+                "fishIds": [
+                  "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:4"
+                ],
+                "objectIds": [],
+                "notices": [],
+                "revision": "63"
+              }
+            }
+          }
+        },
+        {
+          "before": {
+            "revision": "64",
+            "nextSeq": "5",
+            "route": "aquarium",
+            "phase": "IDLE",
+            "gold": "370",
+            "count": 3,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "4",
+            "tick": 53,
+            "cmd": {
+              "type": "MOVE_FISH",
+              "seq": "4",
+              "expectedRevision": "61",
+              "request": {
+                "type": "MOVE_FISH",
+                "fishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:4",
+                "destination": {
+                  "kind": "TANK",
+                  "tankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4"
+                }
+              },
+              "ok": true,
+              "reply": {
+                "changed": true,
+                "goldDelta": "0",
+                "fishIds": [
+                  "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:4"
+                ],
+                "objectIds": [],
+                "notices": [],
+                "revision": "63"
+              }
+            }
+          },
+          "after": {
+            "revision": "66",
+            "nextSeq": "6",
+            "route": "aquarium",
+            "phase": "IDLE",
+            "gold": "370",
+            "count": 3,
+            "capacity": 8,
+            "stock": {},
+            "selection": {
+              "regionId": "region.pond",
+              "positionId": "position.pond.shore",
+              "rodId": "rod.basic",
+              "lineId": "line.basic",
+              "baitId": "bait.free"
+            },
+            "successes": "4",
+            "tick": 54,
+            "cmd": {
+              "type": "MOVE_FISH",
+              "seq": "5",
+              "expectedRevision": "64",
+              "request": {
+                "type": "MOVE_FISH",
+                "fishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:3",
+                "destination": {
+                  "kind": "TANK",
+                  "tankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4"
+                }
+              },
+              "ok": false,
+              "errorCode": "TANK_FULL"
+            }
+          }
+        }
+      ],
+      "expand": {
+        "input": {
+          "button": "BtnExpandSlot",
+          "x": 312.85187500000006,
+          "y": 603.7249999999999
+        },
+        "pre": {
+          "revision": "67",
+          "nextSeq": "6",
+          "route": "shop",
+          "phase": "IDLE",
+          "gold": "370",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 55,
+          "cmd": {
+            "type": "MOVE_FISH",
+            "seq": "5",
+            "expectedRevision": "64",
+            "request": {
+              "type": "MOVE_FISH",
+              "fishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:3",
+              "destination": {
+                "kind": "TANK",
+                "tankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4"
+              }
+            },
+            "ok": false,
+            "errorCode": "TANK_FULL"
+          }
+        },
+        "post": {
+          "revision": "70",
+          "nextSeq": "7",
+          "route": "shop",
+          "phase": "IDLE",
+          "gold": "270",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 56,
+          "cmd": {
+            "type": "EXPAND_TANK_SLOTS",
+            "seq": "6",
+            "expectedRevision": "67",
+            "request": {
+              "type": "EXPAND_TANK_SLOTS",
+              "tierId": "slot.1"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-100",
+              "fishIds": [],
+              "objectIds": [
+                "slot.1"
+              ],
+              "notices": [],
+              "revision": "69"
+            }
+          }
+        }
+      },
+      "catalogLabels": [],
+      "buySalt": {
+        "input": {
+          "button": "BtnDialogConfirm",
+          "x": 295.41,
+          "y": 580.075
+        },
+        "pre": {
+          "revision": "75",
+          "nextSeq": "7",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "270",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 61,
+          "cmd": {
+            "type": "EXPAND_TANK_SLOTS",
+            "seq": "6",
+            "expectedRevision": "67",
+            "request": {
+              "type": "EXPAND_TANK_SLOTS",
+              "tierId": "slot.1"
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-100",
+              "fishIds": [],
+              "objectIds": [
+                "slot.1"
+              ],
+              "notices": [],
+              "revision": "69"
+            }
+          }
+        },
+        "post": {
+          "revision": "78",
+          "nextSeq": "8",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "230",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 62,
+          "cmd": {
+            "type": "BUY_TANK",
+            "seq": "7",
+            "expectedRevision": "75",
+            "request": {
+              "type": "BUY_TANK",
+              "typeId": "tank.salt",
+              "slot": 2
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-40",
+              "fishIds": [],
+              "objectIds": [
+                "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7"
+              ],
+              "notices": [],
+              "revision": "77"
+            }
+          }
+        }
+      },
+      "salt": {
+        "ownedTankCount": 2,
+        "catalogCount": 4,
+        "selectedTypeId": "tank.salt",
+        "activeTankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7",
+        "activeTankFishCount": 0,
+        "selectedTankFishId": null
+      },
+      "incompatible": {
+        "input": {
+          "button": "BtnMoveWarehouseFishToTank",
+          "x": 89.06375,
+          "y": 493.16125
+        },
+        "pre": {
+          "revision": "79",
+          "nextSeq": "8",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "230",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 63,
+          "cmd": {
+            "type": "BUY_TANK",
+            "seq": "7",
+            "expectedRevision": "75",
+            "request": {
+              "type": "BUY_TANK",
+              "typeId": "tank.salt",
+              "slot": 2
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "-40",
+              "fishIds": [],
+              "objectIds": [
+                "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7"
+              ],
+              "notices": [],
+              "revision": "77"
+            }
+          }
+        },
+        "post": {
+          "revision": "81",
+          "nextSeq": "9",
+          "route": "aquarium",
+          "phase": "IDLE",
+          "gold": "230",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 64,
+          "cmd": {
+            "type": "MOVE_FISH",
+            "seq": "8",
+            "expectedRevision": "79",
+            "request": {
+              "type": "MOVE_FISH",
+              "fishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:3",
+              "destination": {
+                "kind": "TANK",
+                "tankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7"
+              }
+            },
+            "ok": false,
+            "errorCode": "TANK_INCOMPATIBLE"
+          }
+        }
+      },
+      "back": {
+        "ownedTankCount": 2,
+        "catalogCount": 4,
+        "selectedTypeId": "tank.salt",
+        "activeTankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4",
+        "activeTankFishCount": 1,
+        "selectedTankFishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:4"
+      },
+      "result": "PASS"
+    },
+    "policyAndOfflinePagination": {
+      "set": {
+        "input": {
+          "button": "BtnPolSubmit",
+          "x": 288.90625,
+          "y": 612.59375
+        },
+        "pre": {
+          "revision": "84",
+          "nextSeq": "9",
+          "route": "policies",
+          "phase": "IDLE",
+          "gold": "230",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 67,
+          "cmd": {
+            "type": "MOVE_FISH",
+            "seq": "8",
+            "expectedRevision": "79",
+            "request": {
+              "type": "MOVE_FISH",
+              "fishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:3",
+              "destination": {
+                "kind": "TANK",
+                "tankId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7"
+              }
+            },
+            "ok": false,
+            "errorCode": "TANK_INCOMPATIBLE"
+          }
+        },
+        "post": {
+          "revision": "87",
+          "nextSeq": "10",
+          "route": "policies",
+          "phase": "IDLE",
+          "gold": "230",
+          "count": 3,
+          "capacity": 8,
+          "stock": {},
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "successes": "4",
+          "tick": 68,
+          "cmd": {
+            "type": "SET_POLICIES",
+            "seq": "9",
+            "expectedRevision": "84",
+            "request": {
+              "type": "SET_POLICIES",
+              "policies": {
+                "retain": [],
+                "sell": [],
+                "overflow": "SELL_NEW",
+                "replenish": {
+                  "enabled": false,
+                  "batch": 1,
+                  "reserveGold": "0",
+                  "onInsufficient": "STOP"
+                }
+              }
+            },
+            "ok": true,
+            "reply": {
+              "changed": true,
+              "goldDelta": "0",
+              "fishIds": [],
+              "objectIds": [],
+              "notices": [],
+              "revision": "86"
+            }
+          }
+        }
+      },
+      "policy": {
+        "retain": [],
+        "sell": [],
+        "overflow": "SELL_NEW",
+        "replenish": {
+          "enabled": false,
+          "batch": 1,
+          "reserveGold": "0",
+          "onInsufficient": "STOP"
+        }
+      },
+      "realStrategy": {
+        "before": {
+          "identity": {
+            "generation": "1",
+            "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+          },
+          "gold": "230",
+          "stats": {
+            "strength": "0",
+            "skill": "0",
+            "agility": "0",
+            "perception": "0",
+            "luck": "0"
+          },
+          "unspent": "20",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8
+          },
+          "statistics": {
+            "counts": {
+              "attempts": "11",
+              "successes": "9",
+              "failures": "0",
+              "empty": "0",
+              "cancelled": "1",
+              "caughtWeightG": "1068",
+              "goldIn": "100",
+              "goldOut": "170",
+              "baitUsed": "0",
+              "fishingMs": "20776",
+              "paidResets": "0"
+            },
+            "failureCounts": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "bySpecies": {
+              "species.carp": {
+                "count": "9",
+                "weightG": "1068",
+                "firstFishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:1",
+                "firstAt": 1797172088629,
+                "minG": 54,
+                "maxG": 196,
+                "colors": [
+                  "normal"
+                ],
+                "regions": [
+                  "region.pond"
+                ],
+                "positions": [
+                  "position.pond.shore"
+                ],
+                "baits": [
+                  "bait.free"
+                ],
+                "dayPhases": [
+                  "phase.day"
+                ],
+                "weatherIds": [
+                  "clear"
+                ]
+              }
+            },
+            "byRegionSpecies": {
+              "[\"regionSpecies\",\"region.pond\",\"species.carp\"]": {
+                "count": "9",
+                "weightG": "1068",
+                "firstFishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:1",
+                "firstAt": 1797172088629,
+                "minG": 54,
+                "maxG": 196,
+                "colors": [
+                  "normal"
+                ],
+                "regions": [
+                  "region.pond"
+                ],
+                "positions": [
+                  "position.pond.shore"
+                ],
+                "baits": [
+                  "bait.free"
+                ],
+                "dayPhases": [
+                  "phase.day"
+                ],
+                "weatherIds": [
+                  "clear"
+                ]
+              }
+            },
+            "dimensions": {
+              "[\"caught\",\"species\",\"species.carp\"]": "9",
+              "[\"caught\",\"region\",\"region.pond\"]": "9",
+              "[\"caught\",\"position\",\"position.pond.shore\"]": "9",
+              "[\"caught\",\"rod\",\"rod.basic\"]": "9",
+              "[\"caught\",\"line\",\"line.basic\"]": "9",
+              "[\"caught\",\"bait\",\"bait.free\"]": "9",
+              "[\"caught\",\"color\",\"normal\"]": "9",
+              "[\"caught\",\"weather\",\"clear\"]": "9",
+              "[\"caught\",\"dayPhase\",\"phase.day\"]": "9"
+            }
+          },
+          "policies": {
+            "retain": [],
+            "sell": [],
+            "overflow": "SELL_NEW",
+            "replenish": {
+              "enabled": false,
+              "batch": 1,
+              "reserveGold": "0",
+              "onInsufficient": "STOP"
+            }
+          },
+          "nextSeq": "11",
+          "tanks": [
+            {
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4",
+              "typeId": "tank.basic",
+              "slot": 1,
+              "usedSpace": "4",
+              "totalSpace": "5",
+              "fishCount": 1
+            },
+            {
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7",
+              "typeId": "tank.salt",
+              "slot": 2,
+              "usedSpace": "0",
+              "totalSpace": "10",
+              "fishCount": 0
+            }
+          ]
+        },
+        "after": {
+          "identity": {
+            "generation": "1",
+            "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+          },
+          "gold": "271",
+          "stats": {
+            "strength": "0",
+            "skill": "0",
+            "agility": "0",
+            "perception": "0",
+            "luck": "0"
+          },
+          "unspent": "20",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8
+          },
+          "statistics": {
+            "counts": {
+              "attempts": "11",
+              "successes": "10",
+              "failures": "0",
+              "empty": "0",
+              "cancelled": "1",
+              "caughtWeightG": "1233",
+              "goldIn": "141",
+              "goldOut": "170",
+              "baitUsed": "0",
+              "fishingMs": "23018",
+              "paidResets": "0"
+            },
+            "failureCounts": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "bySpecies": {
+              "species.carp": {
+                "count": "10",
+                "weightG": "1233",
+                "firstFishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:1",
+                "firstAt": 1797172088629,
+                "minG": 54,
+                "maxG": 196,
+                "colors": [
+                  "normal"
+                ],
+                "regions": [
+                  "region.pond"
+                ],
+                "positions": [
+                  "position.pond.shore"
+                ],
+                "baits": [
+                  "bait.free"
+                ],
+                "dayPhases": [
+                  "phase.day"
+                ],
+                "weatherIds": [
+                  "clear"
+                ]
+              }
+            },
+            "byRegionSpecies": {
+              "[\"regionSpecies\",\"region.pond\",\"species.carp\"]": {
+                "count": "10",
+                "weightG": "1233",
+                "firstFishId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:fish:1",
+                "firstAt": 1797172088629,
+                "minG": 54,
+                "maxG": 196,
+                "colors": [
+                  "normal"
+                ],
+                "regions": [
+                  "region.pond"
+                ],
+                "positions": [
+                  "position.pond.shore"
+                ],
+                "baits": [
+                  "bait.free"
+                ],
+                "dayPhases": [
+                  "phase.day"
+                ],
+                "weatherIds": [
+                  "clear"
+                ]
+              }
+            },
+            "dimensions": {
+              "[\"caught\",\"species\",\"species.carp\"]": "10",
+              "[\"caught\",\"region\",\"region.pond\"]": "10",
+              "[\"caught\",\"position\",\"position.pond.shore\"]": "10",
+              "[\"caught\",\"rod\",\"rod.basic\"]": "10",
+              "[\"caught\",\"line\",\"line.basic\"]": "10",
+              "[\"caught\",\"bait\",\"bait.free\"]": "10",
+              "[\"caught\",\"color\",\"normal\"]": "10",
+              "[\"caught\",\"weather\",\"clear\"]": "10",
+              "[\"caught\",\"dayPhase\",\"phase.day\"]": "10"
+            }
+          },
+          "policies": {
+            "retain": [],
+            "sell": [],
+            "overflow": "SELL_NEW",
+            "replenish": {
+              "enabled": false,
+              "batch": 1,
+              "reserveGold": "0",
+              "onInsufficient": "STOP"
+            }
+          },
+          "nextSeq": "11",
+          "tanks": [
+            {
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:4",
+              "typeId": "tank.basic",
+              "slot": 1,
+              "usedSpace": "4",
+              "totalSpace": "5",
+              "fishCount": 1
+            },
+            {
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:tank:7",
+              "typeId": "tank.salt",
+              "slot": 2,
+              "usedSpace": "0",
+              "totalSpace": "10",
+              "fishCount": 0
+            }
+          ]
+        }
+      },
+      "generated": [
+        {
+          "total": 1,
+          "newest": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:8",
+          "firstAcc": {
+            "fishingMs": 19167,
+            "pausedMs": 0,
+            "lostMs": 0,
+            "attempts": "9",
+            "completedAttempts": "8",
+            "successes": "8",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "504",
+            "levels": "2",
+            "goldIn": "139",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "139",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "234",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [],
+            "discoveryIds": [],
+            "achievementIds": []
+          }
+        },
+        {
+          "total": 2,
+          "newest": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:13",
+          "firstAcc": {
+            "fishingMs": 7539,
+            "pausedMs": 0,
+            "lostMs": 0,
+            "attempts": "3",
+            "completedAttempts": "3",
+            "successes": "3",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "167",
+            "levels": "1",
+            "goldIn": "68",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "68",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "68",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [],
+            "discoveryIds": [],
+            "achievementIds": []
+          }
+        },
+        {
+          "total": 3,
+          "newest": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:17",
+          "firstAcc": {
+            "fishingMs": 7452,
+            "pausedMs": 0,
+            "lostMs": 0,
+            "attempts": "3",
+            "completedAttempts": "3",
+            "successes": "3",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "204",
+            "levels": "0",
+            "goldIn": "103",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "103",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "103",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [
+              "1cd2cd74-b932-4068-900a-26c8e2167bb7:archive:20"
+            ],
+            "discoveryIds": [],
+            "achievementIds": []
+          }
+        },
+        {
+          "total": 4,
+          "newest": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21",
+          "firstAcc": {
+            "fishingMs": 7509,
+            "pausedMs": 0,
+            "lostMs": 0,
+            "attempts": "4",
+            "completedAttempts": "4",
+            "successes": "4",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "256",
+            "levels": "1",
+            "goldIn": "122",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "122",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "122",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [],
+            "discoveryIds": [],
+            "achievementIds": []
+          }
+        }
+      ],
+      "pages": {
+        "current": {
+          "items": [
+            {
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21",
+              "sessionId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:offline:21",
+              "startedAt": 1797172137628,
+              "endedAt": 1797172145260,
+              "deadline": 1797200937628,
+              "acc": {
+                "fishingMs": 7509,
+                "pausedMs": 0,
+                "lostMs": 0,
+                "attempts": "4",
+                "completedAttempts": "4",
+                "successes": "4",
+                "failures": {
+                  "STRENGTH": "0",
+                  "HOOK": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_PHYSICAL": "0",
+                  "LINE_OPERATION": "0",
+                  "ROD_OPERATION": "0"
+                },
+                "empty": "0",
+                "replacement": "0",
+                "xp": "256",
+                "levels": "1",
+                "goldIn": "122",
+                "goldOut": "0",
+                "newFishAutoSaleGold": "122",
+                "consumedBaitReferenceGold": "0",
+                "fishValueGold": "122",
+                "baitUsed": {},
+                "baitBought": {},
+                "baitOverflow": {},
+                "highlightArchiveIds": [],
+                "discoveryIds": [],
+                "achievementIds": []
+              },
+              "adEligibleGold": "122",
+              "adRewardGold": "61",
+              "claimExpiresAt": 1797258545260,
+              "adClaimed": false,
+              "configVersion": "cfg.fe002.dev.1"
+            },
+            {
+              "acc": {
+                "achievementIds": [],
+                "attempts": "3",
+                "baitBought": {},
+                "baitOverflow": {},
+                "baitUsed": {},
+                "completedAttempts": "3",
+                "consumedBaitReferenceGold": "0",
+                "discoveryIds": [],
+                "empty": "0",
+                "failures": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                },
+                "fishValueGold": "103",
+                "fishingMs": 7452,
+                "goldIn": "103",
+                "goldOut": "0",
+                "highlightArchiveIds": [
+                  "1cd2cd74-b932-4068-900a-26c8e2167bb7:archive:20"
+                ],
+                "levels": "0",
+                "lostMs": 0,
+                "newFishAutoSaleGold": "103",
+                "pausedMs": 0,
+                "replacement": "0",
+                "successes": "3",
+                "xp": "204"
+              },
+              "adClaimed": false,
+              "adEligibleGold": "103",
+              "adRewardGold": "52",
+              "claimExpiresAt": 1797258537628,
+              "configVersion": "cfg.fe002.dev.1",
+              "deadline": 1797200930020,
+              "endedAt": 1797172137628,
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:17",
+              "sessionId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:offline:17",
+              "startedAt": 1797172130020
+            },
+            {
+              "acc": {
+                "achievementIds": [],
+                "attempts": "3",
+                "baitBought": {},
+                "baitOverflow": {},
+                "baitUsed": {},
+                "completedAttempts": "3",
+                "consumedBaitReferenceGold": "0",
+                "discoveryIds": [],
+                "empty": "0",
+                "failures": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                },
+                "fishValueGold": "68",
+                "fishingMs": 7539,
+                "goldIn": "68",
+                "goldOut": "0",
+                "highlightArchiveIds": [],
+                "levels": "1",
+                "lostMs": 0,
+                "newFishAutoSaleGold": "68",
+                "pausedMs": 0,
+                "replacement": "0",
+                "successes": "3",
+                "xp": "167"
+              },
+              "adClaimed": false,
+              "adEligibleGold": "68",
+              "adRewardGold": "34",
+              "claimExpiresAt": 1797258530020,
+              "configVersion": "cfg.fe002.dev.1",
+              "deadline": 1797200922339,
+              "endedAt": 1797172130020,
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:13",
+              "sessionId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:offline:13",
+              "startedAt": 1797172122339
+            }
+          ],
+          "revision": "123",
+          "total": 4,
+          "nextCursor": "eyJ2IjoxLCJxIjoicmVwb3J0cyIsImYiOiI1NWJlMjQ4Mzc3ZTg5Y2ZjNTY2OTgwNTlkODJiZWNmZWRiMmY0ZmNiZmQ1Y2VkYmU3MTEwYmIzYTI4YzgzYzhmIiwiciI6IjEyMyIsImsiOnsiZSI6MTc5NzE3MjEzMDAyMCwiaWQiOiIxY2QyY2Q3NC1iOTMyLTQwNjgtOTAwYS0yNmM4ZTIxNjdiYjc6cmVwb3J0OjEzIn19"
+        },
+        "older": {
+          "items": [
+            {
+              "acc": {
+                "achievementIds": [],
+                "attempts": "9",
+                "baitBought": {},
+                "baitOverflow": {},
+                "baitUsed": {},
+                "completedAttempts": "8",
+                "consumedBaitReferenceGold": "0",
+                "discoveryIds": [],
+                "empty": "0",
+                "failures": {
+                  "HOOK": "0",
+                  "LINE_OPERATION": "0",
+                  "LINE_PHYSICAL": "0",
+                  "ROD_OPERATION": "0",
+                  "ROD_PHYSICAL": "0",
+                  "STRENGTH": "0"
+                },
+                "fishValueGold": "234",
+                "fishingMs": 19167,
+                "goldIn": "139",
+                "goldOut": "0",
+                "highlightArchiveIds": [],
+                "levels": "2",
+                "lostMs": 0,
+                "newFishAutoSaleGold": "139",
+                "pausedMs": 0,
+                "replacement": "0",
+                "successes": "8",
+                "xp": "504"
+              },
+              "adClaimed": false,
+              "adEligibleGold": "139",
+              "adRewardGold": "70",
+              "claimExpiresAt": 1797258522339,
+              "configVersion": "cfg.fe002.dev.1",
+              "deadline": 1797200903057,
+              "endedAt": 1797172122339,
+              "id": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:8",
+              "sessionId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:offline:8",
+              "startedAt": 1797172103057
+            }
+          ],
+          "revision": "123",
+          "total": 4
+        }
+      },
+      "attempts": [
+        {
+          "before": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 0,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "after": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 1,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "visible": "当前第 1/3 份 · 1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+        },
+        {
+          "before": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 1,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "after": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 2,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "visible": "当前第 1/3 份 · 1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+        },
+        {
+          "before": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 2,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "after": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 3,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "visible": "当前第 1/3 份 · 1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+        },
+        {
+          "before": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 3,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "after": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 4,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "visible": "当前第 1/3 份 · 1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+        },
+        {
+          "before": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 4,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:21"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "after": {
+            "page": {
+              "persistenceStatus": "READY",
+              "canRecoverStandard": false,
+              "canConfirmCorruptMarker": false,
+              "canStartNewGame": false,
+              "canRequestDelete": true,
+              "reportCount": 4,
+              "reportStaleResetCount": 4,
+              "selectedReportId": "1cd2cd74-b932-4068-900a-26c8e2167bb7:report:8"
+            },
+            "run": "IDLE",
+            "persist": {
+              "status": "READY",
+              "identity": {
+                "generation": "1",
+                "epoch": "1cd2cd74-b932-4068-900a-26c8e2167bb7"
+              },
+              "revision": "37"
+            }
+          },
+          "visible": "当前第 1/1 份 · 1cd2cd74-b932-4068-900a-26c8e2167bb7:report:8"
+        }
+      ],
+      "olderReached": true,
+      "issue": "AssertionError [ERR_ASSERTION]: BtnRepFirst {\"active\":true,\"enabled\":false,\"pos\":{\"x\":295.41,\"y\":222.96000000000004}}\n    at clickable (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:179:56)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:349:14\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:299:2",
+      "result": "OBSERVED_FAILURE"
+    }
+  },
+  "captures": {
+    "ads-tips": {
+      "file": "ads-tips-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "418ce695c2cf2015d579b220a77c4e331812fe4e49dc2f77089697f7a8f62888"
+    },
+    "ads-disabled": {
+      "file": "ads-disabled-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "77db74c17b450bc5f487bdce286869535987e949cd018710ef7aa01db7e66863"
+    },
+    "aquarium-full-reject": {
+      "file": "aquarium-full-reject-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "18356e686783865bb95a96f5be7da998d02dcc88c9180f9da3188cc69c7cab66"
+    },
+    "aquarium-incompatible-reject": {
+      "file": "aquarium-incompatible-reject-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "382bace36278c0b42d3c6035dfd95410ea4b2fad9eaac7fdfda93850fb6aca08"
+    },
+    "offline-page-older": {
+      "file": "offline-page-older-430x900.png",
+      "width": 430,
+      "height": 900,
+      "sha256": "2b625904c668390a9db96fa713d321cbcc5d40e9d747604773b88898eda67230"
+    }
+  },
+  "issues": [
+    "policyAndOfflinePagination: AssertionError [ERR_ASSERTION]: BtnRepFirst {\"active\":true,\"enabled\":false,\"pos\":{\"x\":295.41,\"y\":222.96000000000004}}\n    at clickable (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:179:56)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:349:14\n    at async flow (file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:214:6)\n    at async file:///E:/idle-fishing-fe-ui-001-evidence/checkpoint-c-codex/browser-c-offline-recheck.mjs:299:2"
+  ],
+  "bundleDigestSha256": "28e2bfecaba8f835b5df6ba9408cd6a574fe47f34758bc4689a88b46e4379844",
+  "url": "http://127.0.0.1:4857/",
+  "chrome": "Chrome/158.0.8127.108",
+  "runtime": {
+    "engine": "BE-009",
+    "locks": true,
+    "databases": [
+      {
+        "name": "idle_fishing_fe003_dev_v1",
+        "version": 1
+      }
+    ],
+    "width": 430,
+    "height": 900
+  },
+  "runtimeErrors": [],
+  "httpFailures": [
+    {
+      "path": "favicon.ico",
+      "status": 404
+    }
+  ],
+  "end": "2026-12-13T14:29:07.008Z"
+}

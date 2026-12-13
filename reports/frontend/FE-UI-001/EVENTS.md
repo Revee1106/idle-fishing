@@ -255,3 +255,14 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 实际接手 Codex GPT-6.2 Sol High，宿主 gpt-6.2-sol/high，原会话 01a26a09-5166-7b72-b57f-2214b0d341ea，服务档位及额度 UNKNOWN。原实现者 Gemini 4 Neon (High)，会话 169ea1b6-a633-4257-986d-ce402b8b66d4，额度 UNKNOWN，为唯一 UI、图像、交互、表现层及专项测试实现者。正式独审 UNASSIGNED。
 - 实际枚举 56 个远端 heads。dev/fe-ui-001 固定接手 7a4dc5e15f9543fd135d651c754dbf7a45912dfc；main cffdf148d2693914326aba8696452d2f55058572；B-R1 固定代码 9eded8c2c387cdd62ff7a6d2bee498bb1259ca28、工程报告 03a058cd2051c3736701dd03e8aa25bc592288fb；BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4 为祖先，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。开发工作区 E:\idle-fishing-fe-ui-001 无 stash、无既有暂存。六个面板、三份专项测试和原报告共十个预期文件，其他受保护范围零差异，39 张原 UI 图片和三份旧专项断言文件均未改。原始证据在外部 checkpoint-c 和 c-local-build 目录。
 - 本次仅原样收件、固定候选验证与 GitHub 归档。远端独立读回接手事件后，将在独立干净候选运行 C-V01～08、专项和历史测试、三目标来源与安全验证。如发现缺陷或缺证，记录实际结果并交还 Gemini。历史六目标总控、web-mobile-s0、favicon、微信工具/真机、完整性能及 D 阶段事项继续保留。不得启动 D、独审、冻结、合并 main 或 tag。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-C-CANDIDATE-01 · 2026-12-13 22:34:55 Asia/Taipei
+
+- 依据已独立读回的接手事件 FE-UI-001-CODEX-CHECKPOINT-C-INTAKE-01 0666cf2b8340459a7f3028e8914571ec5cb73bd6 和当次确认 NONE，原样固定 Gemini 十文件候选 a00d220ad676cadf7b50606e4e7be1ff0675cee2。父提交 0666cf2b8340459a7f3028e8914571ec5cb73bd6。Gemini 唯一实现，Codex 串行 Git 与工程验证。原 19 项断言、39 张资源和所有保护路径不变。
+
+## FE-UI-001-CODEX-CHECKPOINT-C-VERIFICATION-01 · 2026-12-13 22:34:55 Asia/Taipei
+
+- FE_UI_001_CHECKPOINT_C_REWORK_REQUIRED。工程执行 Codex GPT-6.2 Sol High（gpt-6.2-sol/high，原会话 01a26a09-5166-7b72-b57f-2214b0d341ea，额度 UNKNOWN）。专项 26/26、历史 136/136，三目标可信构建与隔离、微信静态、正式 PRODUCTION_UNBOUND 和 BE-009 160 文件指纹核验通过。
+- C-V01～04、C-V06～08 PASS，C-V05 FAIL。正常停钓后离线报告旧页反复回首页，无法稳定阅读公开接口已存在的第 4 份报告。三尺寸、正常恢复持久化、隔离删档及显式建档验证已记录，未观察到重复发奖。保留 Gemini 初次失败原始日志与修复前快照缺口。
+- [工程报告](CHECKPOINT_C_VERIFICATION.md) · [SHA-256 证据索引](evidence/checkpoint-c/SHA256SUMS.txt)。历史未完成项保留，BE-010 暂停。到此停下，等待主控与负责人裁决。报告提交及同步状态以实际独立读回为准。
