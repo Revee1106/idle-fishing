@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import {
   computeShellResponsiveMetrics,
   computeViewportSafeAreaLayout,
@@ -167,5 +168,84 @@ describe('FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints',
       assert.equal(meta.subMetas?.f9941?.userData?.width, entry.width);
       assert.equal(meta.subMetas?.f9941?.userData?.height, entry.height);
     }
+  });
+
+  it('A-R01: build-cocos.mjs includes resources/ui only in FORMAL_CORE_ASSETS and web-mobile-fe003-dev', async () => {
+    const buildMod = (await import(
+      pathToFileURL(path.join(REPO_ROOT, 'apps/game-client/scripts/build-cocos.mjs')).href
+    )) as { TARGET_ASSET_ALLOWLISTS: Record<string, string[]> };
+    const allowlists = buildMod.TARGET_ASSET_ALLOWLISTS;
+    for (const target of ['web-mobile', 'wechatgame', 'web-mobile-fe003-dev']) {
+      assert.equal(allowlists[target].includes('resources/ui.meta'), true, `${target} must allowlist resources/ui.meta`);
+      assert.equal(allowlists[target].includes('resources/ui'), true, `${target} must allowlist resources/ui`);
+    }
+    assert.equal(allowlists['web-mobile-fe002-dev'].includes('resources/ui'), false);
+
+    const uiRoot = path.join(REPO_ROOT, 'apps/game-client/assets/resources/ui');
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((ent) => {
+        const full = path.join(dir, ent.name);
+        return ent.isDirectory() ? walk(full) : [path.relative(uiRoot, full).replace(/\\/g, '/')];
+      });
+    for (const rel of walk(uiRoot)) {
+      const allowed =
+        rel === 'ASSET_MANIFEST.json' ||
+        rel === 'ASSET_MANIFEST.json.meta' ||
+        rel.endsWith('.png') ||
+        rel.endsWith('.png.meta') ||
+        rel.endsWith('.meta');
+      assert.equal(allowed, true, `Unexpected file inside resources/ui: ${rel}`);
+    }
+  });
+
+  it('A-R02: NavTabButton and BtnLocationSignpost separate background rendering so child labels remain opaque', () => {
+    const compSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'apps/game-client/assets/scripts/ui/panels/ui-kit/HealingComponents.ts'),
+      'utf8'
+    );
+    const panelSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'apps/game-client/assets/scripts/ui/panels/FishingMainPanel.ts'),
+      'utf8'
+    );
+    assert.ok(compSrc.includes('`${nodeName}_Bg`'), 'NavTabButton must render active/disabled background on child _Bg node');
+    assert.equal(compSrc.includes('new Color(255, 251, 242, 0)'), false, 'NavTabButton must not set parent alpha=0');
+    assert.equal(panelSrc.includes('new Color(255, 255, 255, 0)'), false, 'BtnLocationSignpost must not set parent alpha=0');
+    assert.ok(panelSrc.includes('activeRegion?.nameKey'), 'Signpost must resolve region display name via ReadApi nameKey');
+  });
+
+  it('A-R03: Repaired panels .meta files and ASSET_MANIFEST.json.meta have valid unique hex UUIDs', () => {
+    const hexUuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    const targets = [
+      'apps/game-client/assets/scripts/ui/panels/scene.meta',
+      'apps/game-client/assets/scripts/ui/panels/scene/FishingSceneStage.ts.meta',
+      'apps/game-client/assets/scripts/ui/panels/ui-kit.meta',
+      'apps/game-client/assets/scripts/ui/panels/ui-kit/HealingArtLoader.ts.meta',
+      'apps/game-client/assets/scripts/ui/panels/ui-kit/HealingComponents.ts.meta',
+      'apps/game-client/assets/resources/ui/ASSET_MANIFEST.json.meta',
+    ];
+    for (const rel of targets) {
+      const full = path.join(REPO_ROOT, rel);
+      assert.equal(fs.existsSync(full), true, `Missing metadata file: ${rel}`);
+      const meta = JSON.parse(fs.readFileSync(full, 'utf8')) as { uuid: string; importer: string };
+      assert.match(meta.uuid, hexUuidRe, `Invalid UUID format in ${rel}: ${meta.uuid}`);
+      if (rel.endsWith('ASSET_MANIFEST.json.meta')) {
+        assert.equal(meta.importer, 'json');
+      }
+    }
+
+    const assetsRoot = path.join(REPO_ROOT, 'apps/game-client/assets');
+    const seen = new Map<string, string>();
+    const scan = (dir: string) => {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) scan(full);
+        else if (ent.name.endsWith('.meta')) {
+          const parsed = JSON.parse(fs.readFileSync(full, 'utf8')) as { uuid: string };
+          assert.equal(seen.has(parsed.uuid), false, `Duplicate UUID ${parsed.uuid} in ${full} and ${seen.get(parsed.uuid)}`);
+          seen.set(parsed.uuid, full);
+        }
+      }
+    };
+    scan(assetsRoot);
   });
 });

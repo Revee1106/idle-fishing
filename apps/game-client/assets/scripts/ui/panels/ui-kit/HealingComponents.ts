@@ -51,6 +51,7 @@ export interface HealingCardHandle {
   readonly node: Node;
   readonly bgSprite: Sprite;
   readonly borderNode: Node | null;
+  refreshArt(artLoader?: HealingArtLoader | null, tintOverride?: Color | null): void;
 }
 
 export function createHealingCard(
@@ -80,10 +81,16 @@ export function createHealingCard(
 
   const node = createPanel(name, width, height, fallbackColor, assets.whiteFrame);
   const bgSprite = node.getComponent(Sprite)!;
-  const frame = artLoader?.getFrame(artKey) ?? null;
-  applyHealingSprite(bgSprite, frame, assets.whiteFrame, fallbackColor, true);
+  const refreshArt = (loader?: HealingArtLoader | null, tintOverride?: Color | null) => {
+    const frame = loader?.getFrame(artKey) ?? null;
+    applyHealingSprite(bgSprite, frame, assets.whiteFrame, tintOverride ?? fallbackColor, true);
+    if (frame && tintOverride) {
+      bgSprite.color = tintOverride.clone();
+    }
+  };
+  refreshArt(artLoader);
 
-  return { node, bgSprite, borderNode: null };
+  return { node, bgSprite, borderNode: null, refreshArt };
 }
 
 export type HealingBtnVariant = 'MINT' | 'GOLD' | 'CORAL' | 'NEUTRAL' | 'DISABLED';
@@ -248,6 +255,7 @@ export function createHealingProgressBar(
 }
 
 export interface NavTabButtonHandle extends ButtonHandle {
+  readonly bgNode: Node;
   readonly bgSprite: Sprite;
   readonly iconSprite: Sprite;
   readonly badgeNode: Node;
@@ -264,12 +272,17 @@ export function createNavTabButton(
   onClick: () => void,
   artLoader?: HealingArtLoader | null
 ): NavTabButtonHandle {
-  const node = createPanel(nodeName, width, height, GAME_THEME.navBtn, assets.whiteFrame);
-  const bgSprite = node.getComponent(Sprite)!;
+  // Root node carries UITransform + Button ONLY (no UIRenderer/Sprite whose alpha=0 would multiply child opacity to 0 in Cocos).
+  const node = createUiNode(nodeName, width, height);
   const btn = node.addComponent(Button);
   btn.transition = Button.Transition.SCALE;
   btn.zoomScale = 0.95;
   btn.target = node;
+
+  const bgNode = createPanel(`${nodeName}_Bg`, Math.max(24, width - 8), Math.max(24, height - 8), HEALING_COLORS.mintTint, assets.whiteFrame);
+  const bgSprite = bgNode.getComponent(Sprite)!;
+  bgNode.active = false;
+  node.addChild(bgNode);
 
   const iconSize = Math.min(44, Math.round(height * 0.42));
   const iconNode = createUiNode(`${nodeName}_Icon`, iconSize, iconSize);
@@ -278,7 +291,7 @@ export function createNavTabButton(
   iconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
   const initIcon = artLoader?.getFrame(iconKey) ?? null;
   iconSprite.spriteFrame = initIcon ?? assets.whiteFrame;
-  iconSprite.color = initIcon ? Color.WHITE.clone() : GAME_THEME.accentText.clone();
+  iconSprite.color = initIcon ? Color.WHITE.clone() : HEALING_COLORS.espressoInk.clone();
   iconNode.setPosition(0, Math.round(height * 0.16), 0);
   node.addChild(iconNode);
 
@@ -312,13 +325,19 @@ export function createNavTabButton(
     const iconFrame = loader?.getFrame(iconKey) ?? null;
     if (iconFrame) {
       iconSprite.spriteFrame = iconFrame;
-      iconSprite.color = (enabled ? Color.WHITE : new Color(180, 175, 168, 190)).clone();
+      iconSprite.color = (enabled ? Color.WHITE : new Color(175, 168, 160, 195)).clone();
     } else {
       iconSprite.spriteFrame = assets.whiteFrame;
-      iconSprite.color = (active ? HEALING_COLORS.mintDeep : HEALING_COLORS.mutedInk).clone();
+      iconSprite.color = (!enabled
+        ? HEALING_COLORS.mutedInk
+        : active
+          ? HEALING_COLORS.mintDeep
+          : HEALING_COLORS.espressoInk
+      ).clone();
     }
 
     if (!enabled) {
+      bgNode.active = true;
       applyHealingSprite(
         bgSprite,
         loader?.getFrame('ui_btn_disabled') ?? null,
@@ -331,26 +350,26 @@ export function createNavTabButton(
     }
 
     if (active) {
+      bgNode.active = true;
+      const pillFrame = loader?.getFrame('ui_pill_frosted') ?? null;
       applyHealingSprite(
         bgSprite,
-        loader?.getFrame('ui_pill_frosted') ?? null,
+        pillFrame,
         assets.whiteFrame,
         HEALING_COLORS.mintTint,
         true
       );
-      if (loader?.getFrame('ui_pill_frosted')) {
+      if (pillFrame) {
         bgSprite.color = new Color(216, 245, 234, 255);
       }
       label.color = HEALING_COLORS.mintDeep.clone();
     } else {
-      bgSprite.spriteFrame = assets.whiteFrame;
-      bgSprite.type = Sprite.Type.SIMPLE;
-      bgSprite.color = new Color(255, 251, 242, 0);
+      bgNode.active = false;
       label.color = HEALING_COLORS.espressoInk.clone();
     }
   };
 
-  return { node, label, button: btn, trigger: onClick, bgSprite, iconSprite, badgeNode, setActiveVisual };
+  return { node, label, button: btn, trigger: onClick, bgNode, bgSprite, iconSprite, badgeNode, setActiveVisual };
 }
 
 export function playToastPopIn(node: Node): void {

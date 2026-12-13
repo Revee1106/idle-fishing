@@ -58,10 +58,12 @@ import { StatsPanel } from './panels/StatsPanel';
 import { WarehousePanel } from './panels/WarehousePanel';
 import { HealingArtLoader, type HealingArtKey } from './panels/ui-kit/HealingArtLoader';
 import {
+  applyHealingSprite,
   createHealingButton,
   createHealingCard,
   createNavTabButton,
   type HealingButtonHandle,
+  type HealingCardHandle,
   type NavTabButtonHandle,
 } from './panels/ui-kit/HealingComponents';
 
@@ -177,7 +179,9 @@ export class MainGameShellView {
 
   private readonly headerBackdrop: Node;
   private readonly headerBackdropSprite: Sprite;
+  private readonly playerPillCard: HealingCardHandle;
   private readonly playerPillNode: Node;
+  private readonly lvBadgeSprite: Sprite;
   private readonly headerLevelLabel: Label;
   private readonly headerGoldLabel: Label;
   private readonly headerCoinSprite: Sprite;
@@ -185,11 +189,15 @@ export class MainGameShellView {
   private readonly headerStatusLabel: Label;
 
   private readonly utilityCol: Node;
-  private readonly utilityButtons = new Map<ShellPageId, { node: Node; btn: Button; icon: Sprite; label: Label }>();
+  private readonly utilityButtons = new Map<
+    ShellPageId,
+    { node: Node; card: HealingCardHandle; btn: Button; icon: Sprite; label: Label }
+  >();
   private readonly subTabStrip: Node;
   private readonly subBtnLeft: HealingButtonHandle;
   private readonly subBtnRight: HealingButtonHandle;
 
+  private readonly blockedCardHandle: HealingCardHandle;
   private readonly blockedBannerCard: Node;
   private readonly blockedBannerLabel: Label;
   private readonly panelHost: Node;
@@ -248,7 +256,7 @@ export class MainGameShellView {
     this.node.addChild(this.panelHost);
 
     // Blocked Production Overlay Card inside panelHost (only active when PRODUCTION_UNBOUND)
-    const blockedCardHandle = createHealingCard(
+    this.blockedCardHandle = createHealingCard(
       'ProductionBlockedCard',
       676,
       480,
@@ -256,7 +264,7 @@ export class MainGameShellView {
       this.artLoader,
       'CREAM'
     );
-    this.blockedBannerCard = blockedCardHandle.node;
+    this.blockedBannerCard = this.blockedCardHandle.node;
     const { node: bTitle } = createLabel('BlockedTitle', '正式版本暂未就绪 — 已安全保护', {
       fontSize: 25,
       width: 636,
@@ -288,8 +296,8 @@ export class MainGameShellView {
     this.node.addChild(this.headerBackdrop);
 
     // 2a. Top-Left Frosted Player Pill (Lv + Gold + Unspent Point Dot) -> navigates to Stats
-    const playerPill = createHealingCard('HeaderPlayerPill', 308, 66, this.assets, this.artLoader, 'PILL');
-    this.playerPillNode = playerPill.node;
+    this.playerPillCard = createHealingCard('HeaderPlayerPill', 308, 66, this.assets, this.artLoader, 'PILL');
+    this.playerPillNode = this.playerPillCard.node;
     this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 168, SHELL_HEIGHT / 2 - 66, 0);
     const pillBtn = this.playerPillNode.addComponent(Button);
     pillBtn.transition = Button.Transition.SCALE;
@@ -304,6 +312,14 @@ export class MainGameShellView {
     this.node.addChild(this.playerPillNode);
 
     const lvBadge = createPanel('HeaderLvCircle', 68, 44, HEALING_COLORS.mintDeep, this.assets.whiteFrame);
+    this.lvBadgeSprite = lvBadge.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.lvBadgeSprite,
+      this.artLoader.getFrame('ui_btn_mint'),
+      this.assets.whiteFrame,
+      HEALING_COLORS.mintDeep,
+      true
+    );
     lvBadge.setPosition(-106, 0, 0);
     const { node: lvNode, label: lvLabel } = createLabel('MainHeaderLv', 'Lv.-', {
       fontSize: 20,
@@ -357,13 +373,13 @@ export class MainGameShellView {
     this.node.addChild(statusNode);
 
     // 2b. Top-Right Utility Shortcuts (strictly placed BELOW WeChat menu capsule rect)
-    this.utilityCol = createUiNode('TopUtilityCol', 260, 56);
-    this.utilityCol.setPosition(SHELL_WIDTH / 2 - 146, this.responsiveMetrics.utilityButtonsTopY - 22, 0);
+    this.utilityCol = createUiNode('TopUtilityCol', 274, 56);
+    this.utilityCol.setPosition(SHELL_WIDTH / 2 - 152, this.responsiveMetrics.utilityButtonsTopY - 22, 0);
     this.node.addChild(this.utilityCol);
 
     const { node: utilRow, layout: utilRowLayout } = createLayoutContainer(
       'TopUtilityRow',
-      258,
+      274,
       54,
       'HORIZONTAL',
       8,
@@ -373,14 +389,14 @@ export class MainGameShellView {
     this.utilityCol.addChild(utilRow);
 
     for (const spec of TOP_UTILITIES) {
-      const card = createHealingCard(`NavBtn_${spec.id}`, 80, 52, this.assets, this.artLoader, 'PILL');
+      const card = createHealingCard(`NavBtn_${spec.id}`, 86, 52, this.assets, this.artLoader, 'PILL');
       const btn = card.node.addComponent(Button);
       btn.transition = Button.Transition.SCALE;
       btn.zoomScale = 0.95;
       btn.target = card.node;
 
-      const icNode = createUiNode(`NavBtn_${spec.id}_Icon`, 24, 24);
-      icNode.setPosition(-20, 0, 0);
+      const icNode = createUiNode(`NavBtn_${spec.id}_Icon`, 22, 22);
+      icNode.setPosition(-23, 0, 0);
       const icSprite = icNode.addComponent(Sprite);
       icSprite.type = Sprite.Type.SIMPLE;
       icSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -397,7 +413,7 @@ export class MainGameShellView {
         overflow: Label.Overflow.SHRINK,
         isBold: true,
       });
-      lblNode.setPosition(14, 0, 0);
+      lblNode.setPosition(15, 0, 0);
       card.node.addChild(lblNode);
 
       card.node.on(Button.EventType.CLICK, () => {
@@ -407,7 +423,7 @@ export class MainGameShellView {
         this.router.navigate(spec.id);
       });
 
-      this.utilityButtons.set(spec.id, { node: card.node, btn, icon: icSprite, label: lbl });
+      this.utilityButtons.set(spec.id, { node: card.node, card, btn, icon: icSprite, label: lbl });
       utilRow.addChild(card.node);
     }
     utilRowLayout.updateLayout();
@@ -652,7 +668,7 @@ export class MainGameShellView {
     this.node.setPosition(tr.offsetX, tr.offsetY, 0);
 
     this.utilityCol.setPosition(
-      SHELL_WIDTH / 2 - 146,
+      SHELL_WIDTH / 2 - 152,
       this.responsiveMetrics.utilityButtonsTopY - 22,
       0
     );
@@ -668,7 +684,16 @@ export class MainGameShellView {
     if (this.destroyed || !isValid(this.node, true)) return;
     const route = this.router.getCurrentId() ?? s.recommendedRoute;
 
-    // Update top coin icon from art loader if ready
+    // Update top coin icon & frosted cards from art loader when ready
+    this.playerPillCard.refreshArt(this.artLoader);
+    this.blockedCardHandle.refreshArt(this.artLoader);
+    applyHealingSprite(
+      this.lvBadgeSprite,
+      this.artLoader.getFrame('ui_btn_mint'),
+      this.assets.whiteFrame,
+      HEALING_COLORS.mintDeep,
+      true
+    );
     const coinFrame = this.artLoader.getFrame('icon_coin');
     if (coinFrame) {
       this.headerCoinSprite.spriteFrame = coinFrame;
@@ -688,11 +713,10 @@ export class MainGameShellView {
       this.headerStatusLabel.string = '';
     }
 
-    // Transparent header backdrop on home so sky shows through; solid cream on secondary pages
+    // Hide header backdrop on home so sky shows through cleanly; solid cream on secondary pages
     const isHomeView = route === 'home' && s.bindingMode !== 'PRODUCTION_UNBOUND';
-    this.headerBackdropSprite.color = (
-      isHomeView ? new Color(255, 251, 242, 0) : GAME_THEME.headerBg
-    ).clone();
+    this.headerBackdrop.active = !isHomeView;
+    this.headerBackdropSprite.color = GAME_THEME.headerBg.clone();
 
     // Update top-right utility shortcuts
     for (const spec of TOP_UTILITIES) {
@@ -707,6 +731,10 @@ export class MainGameShellView {
       const enabled = s.bindingMode !== 'PRODUCTION_UNBOUND' && (!mandatory || spec.id === 'reports');
       entry.btn.interactable = enabled;
       const isSelected = route === spec.id || (mandatory && spec.id === 'reports');
+      entry.card.refreshArt(
+        this.artLoader,
+        !enabled ? GAME_THEME.disabledBtn : isSelected ? new Color(216, 245, 234, 255) : null
+      );
       entry.label.color = (
         !enabled
           ? HEALING_COLORS.mutedInk

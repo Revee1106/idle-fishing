@@ -15,6 +15,7 @@ import {
   Graphics,
   Node,
   Sprite,
+  Tween,
   UIOpacity,
   UITransform,
   Vec3,
@@ -32,6 +33,7 @@ export class FishingSceneStage {
 
   private readonly fallbackNode: Node;
   private readonly fallbackGraphics: Graphics;
+  private readonly bgNode: Node;
   private readonly bgSprite: Sprite;
   private readonly lineGraphics: Graphics;
   private readonly rippleNodes: { node: Node; gfx: Graphics; op: UIOpacity }[] = [];
@@ -68,17 +70,19 @@ export class FishingSceneStage {
     this.drawFallbackScenery(width, height);
     this.node.addChild(fallbackNode);
 
-    // 2. Real illustrated region background layer
-    const bgNode = createUiNode('SceneBgArt', width, height);
-    this.bgSprite = bgNode.addComponent(Sprite);
+    // 2. Real illustrated region background layer (3:4 exact aspect 900x1200 to prevent stretch distortion)
+    this.bgNode = createUiNode('SceneBgArt', 900, 1200);
+    this.bgNode.setPosition(-18, 16, 0);
+    this.bgSprite = this.bgNode.addComponent(Sprite);
     this.bgSprite.type = Sprite.Type.SIMPLE;
     this.bgSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     this.bgSprite.spriteFrame = assets.whiteFrame;
-    this.bgSprite.color = new Color(255, 255, 255, 0);
-    this.node.addChild(bgNode);
+    this.bgSprite.color = Color.WHITE.clone();
+    this.bgNode.active = false;
+    this.node.addChild(this.bgNode);
 
     // 3. Expanding water ripple pool (anchored around bobber landing spot, above lower dock)
-    const bobberPos = new Vec3(-156, -158, 0);
+    const bobberPos = new Vec3(-158, -172, 0);
     for (let i = 0; i < 3; i += 1) {
       const rn = createUiNode(`WaterRipple_${i}`, 120, 48);
       rn.setPosition(bobberPos.x, bobberPos.y - 8, 0);
@@ -99,7 +103,7 @@ export class FishingSceneStage {
     this.node.addChild(lineNode);
 
     // 5. Bobber sprite
-    this.bobberNode = createUiNode('PropBobber', 42, 42);
+    this.bobberNode = createUiNode('PropBobber', 40, 40);
     this.bobberNode.setPosition(bobberPos);
     this.bobberSprite = this.bobberNode.addComponent(Sprite);
     this.bobberSprite.type = Sprite.Type.SIMPLE;
@@ -110,45 +114,49 @@ export class FishingSceneStage {
 
     // 6. Decorative wicker basket on wooden dock
     this.basketNode = createUiNode('PropBasket', 78, 78);
-    this.basketNode.setPosition(236, -112, 0);
+    this.basketNode.setPosition(254, -124, 0);
     this.basketSprite = this.basketNode.addComponent(Sprite);
     this.basketSprite.type = Sprite.Type.SIMPLE;
     this.basketSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     this.basketSprite.spriteFrame = assets.whiteFrame;
-    this.basketSprite.color = new Color(196, 154, 102, 0);
+    this.basketSprite.color = Color.WHITE.clone();
+    this.basketNode.active = false;
     this.node.addChild(this.basketNode);
 
     // 7. Purely decorative sleepy calico cat (zero gameplay stats or rewards)
-    this.catNode = createUiNode('DecorCatSleep', 84, 64);
-    this.catNode.setPosition(210, -162, 0);
+    this.catNode = createUiNode('DecorCatSleep', 90, 68);
+    this.catNode.setPosition(242, -182, 0);
     this.catSprite = this.catNode.addComponent(Sprite);
     this.catSprite.type = Sprite.Type.SIMPLE;
     this.catSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     this.catSprite.spriteFrame = assets.whiteFrame;
-    this.catSprite.color = new Color(255, 255, 255, 0);
+    this.catSprite.color = Color.WHITE.clone();
+    this.catNode.active = false;
     this.node.addChild(this.catNode);
 
-    // 8. Straw-hat angler character
-    this.anglerNode = createUiNode('CharAngler', 196, 196);
-    this.anglerNode.setPosition(112, -104, 0);
+    // 8. Straw-hat angler character (horizontally mirrored so rod points left toward open water)
+    this.anglerNode = createUiNode('CharAngler', 232, 232);
+    this.anglerNode.setPosition(88, -106, 0);
+    this.anglerNode.setScale(new Vec3(-1, 1, 1));
     this.anglerSprite = this.anglerNode.addComponent(Sprite);
     this.anglerSprite.type = Sprite.Type.SIMPLE;
     this.anglerSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     this.anglerSprite.spriteFrame = assets.whiteFrame;
-    this.anglerSprite.color = new Color(255, 255, 255, 0);
+    this.anglerSprite.color = Color.WHITE.clone();
+    this.anglerNode.active = false;
     this.node.addChild(this.anglerNode);
 
-    // 9. Foreground reeds cluster (gentle ambient sway)
-    this.reedsLeftNode = createUiNode('FgReedsLeft', 148, 176);
-    this.reedsLeftNode.setPosition(-width / 2 + 56, -height / 2 + 124, 0);
+    // 9. Foreground reeds cluster (gentle ambient sway along left shoreline)
+    this.reedsLeftNode = createUiNode('FgReedsLeft', 150, 176);
     const reedsTf = this.reedsLeftNode.getComponent(UITransform);
     reedsTf?.setAnchorPoint(0.5, 0);
-    this.reedsLeftNode.setPosition(-width / 2 + 56, -height / 2 + 34, 0);
+    this.reedsLeftNode.setPosition(-width / 2 + 58, -246, 0);
     this.reedsLeftSprite = this.reedsLeftNode.addComponent(Sprite);
     this.reedsLeftSprite.type = Sprite.Type.SIMPLE;
     this.reedsLeftSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     this.reedsLeftSprite.spriteFrame = assets.whiteFrame;
-    this.reedsLeftSprite.color = new Color(255, 255, 255, 0);
+    this.reedsLeftSprite.color = Color.WHITE.clone();
+    this.reedsLeftNode.active = false;
     this.node.addChild(this.reedsLeftNode);
 
     this.startAmbientAnimations();
@@ -238,8 +246,8 @@ export class FishingSceneStage {
     tween(this.bobberNode)
       .repeatForever(
         tween()
-          .to(1.2, { position: new Vec3(-156, -152, 0) }, { easing: 'sineInOut' })
-          .to(1.2, { position: new Vec3(-156, -160, 0) }, { easing: 'sineInOut' })
+          .to(1.2, { position: new Vec3(-158, -166, 0) }, { easing: 'sineInOut' })
+          .to(1.2, { position: new Vec3(-158, -174, 0) }, { easing: 'sineInOut' })
       )
       .start();
   }
@@ -247,12 +255,12 @@ export class FishingSceneStage {
   private ensureRippleLoop(active: boolean, fast: boolean): void {
     if (this.disposed) return;
     if (!active) {
-      if (!this.rippleLoopActive) return;
       this.rippleLoopActive = false;
       for (const r of this.rippleNodes) {
-        tween(r.node).stop();
-        tween(r.op).stop();
+        Tween.stopAllByTarget(r.node);
+        Tween.stopAllByTarget(r.op);
         r.op.opacity = 0;
+        r.node.active = false;
       }
       return;
     }
@@ -260,8 +268,9 @@ export class FishingSceneStage {
     const cycleSec = fast ? 0.9 : 1.8;
     for (let i = 0; i < this.rippleNodes.length; i += 1) {
       const r = this.rippleNodes[i];
-      tween(r.node).stop();
-      tween(r.op).stop();
+      Tween.stopAllByTarget(r.node);
+      Tween.stopAllByTarget(r.op);
+      r.node.active = true;
       r.node.setScale(new Vec3(0.35, 0.35, 1));
       r.op.opacity = 0;
       const delay = (cycleSec / this.rippleNodes.length) * i;
@@ -299,10 +308,10 @@ export class FishingSceneStage {
 
     const rodTip =
       this.currentPhase === 'FIGHTING'
-        ? new Vec3(44, -22, 0)
+        ? new Vec3(-2, -16, 0)
         : this.currentPhase === 'CASTING'
-          ? new Vec3(26, -12, 0)
-          : new Vec3(22, -46, 0);
+          ? new Vec3(-12, -34, 0)
+          : new Vec3(-18, -56, 0);
     const bobberPos = this.bobberNode.position;
     const midX = (rodTip.x + bobberPos.x) * 0.5;
     const sagY = this.currentPhase === 'FIGHTING' ? (rodTip.y + bobberPos.y) * 0.5 + 14 : Math.min(rodTip.y, bobberPos.y) - 24;
@@ -337,8 +346,11 @@ export class FishingSceneStage {
       : 'bg_pond_scene';
     const bgFrame = this.artLoader.getFrame(bgKey);
     if (bgFrame) {
+      this.bgNode.active = true;
       this.bgSprite.spriteFrame = bgFrame;
       this.bgSprite.color = Color.WHITE.clone();
+    } else {
+      this.bgNode.active = false;
     }
 
     const poseKey: HealingArtKey =
@@ -351,21 +363,30 @@ export class FishingSceneStage {
             : 'char_angler_idle';
     const anglerFrame = this.artLoader.getFrame(poseKey);
     if (anglerFrame) {
+      this.anglerNode.active = true;
       this.anglerSprite.spriteFrame = anglerFrame;
       this.anglerSprite.color = Color.WHITE.clone();
+    } else {
+      this.anglerNode.active = false;
     }
     this.fallbackNode.active = !(bgFrame && anglerFrame);
 
     const catFrame = this.artLoader.getFrame('char_cat_sleep');
     if (catFrame) {
+      this.catNode.active = true;
       this.catSprite.spriteFrame = catFrame;
       this.catSprite.color = Color.WHITE.clone();
+    } else {
+      this.catNode.active = false;
     }
 
     const basketFrame = this.artLoader.getFrame('prop_basket');
     if (basketFrame) {
+      this.basketNode.active = true;
       this.basketSprite.spriteFrame = basketFrame;
       this.basketSprite.color = Color.WHITE.clone();
+    } else {
+      this.basketNode.active = false;
     }
 
     const bobberFrame = this.artLoader.getFrame('prop_bobber');
@@ -376,19 +397,22 @@ export class FishingSceneStage {
 
     const reedsFrame = this.artLoader.getFrame('fg_reeds');
     if (reedsFrame) {
+      this.reedsLeftNode.active = true;
       this.reedsLeftSprite.spriteFrame = reedsFrame;
       this.reedsLeftSprite.color = Color.WHITE.clone();
+    } else {
+      this.reedsLeftNode.active = false;
     }
   }
 
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    tween(this.reedsLeftNode).stop();
-    tween(this.bobberNode).stop();
+    Tween.stopAllByTarget(this.reedsLeftNode);
+    Tween.stopAllByTarget(this.bobberNode);
     for (const r of this.rippleNodes) {
-      tween(r.node).stop();
-      tween(r.op).stop();
+      Tween.stopAllByTarget(r.node);
+      Tween.stopAllByTarget(r.op);
     }
   }
 }
