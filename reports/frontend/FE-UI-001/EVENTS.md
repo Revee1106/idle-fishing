@@ -184,3 +184,11 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 动态材料同步至 E:\idle-fishing-fe-ui-001-materials（111 份，固定 101 份，动态 10 份）。固定材料清单 SHA-256 034e8b3d25c6958040731f6cf9de6dc4716064a9ca6694c25841f4ccaffa2f78 保持，原 A-R1 44 份与 B 80 份归档证据均复核哈希，历史构建副本保留。原 B 的 B-V03 FAIL 以及其他验收、六目标总控／web-mobile-s0、favicon 404、微信真机、性能等历史结果继续保留。
 - Gemini 仅实施 FE-UI-001-B-R1-01 的跨分页批选与确认完整性及专项测试，沿用 BR1-01～08、白名单及停止条件。Codex 只负责串行同步及归档，本轮不改 UI、测试、后端、契约或配置，也不执行新候选构建。Gemini 本地交付后，按 PM-002 §5 再串行移交 Codex。C/D、独审、冻结、合并 main、tag 均未授权。
 - 本事件正常推送和独立读回、最终工作区及外部材料同步通过后，工程交接状态 FE_UI_001_CHECKPOINT_B_R1_HANDOFF_READY，Codex 停止本阶段写入，Gemini 才进入实现。实际接手归档 SHA 与同步待项以外部读回记录为准。
+
+
+## FE-UI-001-CODEX-CHECKPOINT-B-R1-INTAKE-01 · 2026-12-13 19:09 Asia/Taipei
+
+- 负责人本轮在 FE-UI-001 CHECKPOINT-B-R1 工程交接指令确认 Gemini → Codex 串行交接，范围为原样收件、固定候选验证及 GitHub 归档；从固定接手基线 d9c5fb6c9d5673c6fe0f59827fcae9af616ae7c2 至本次接手，未同步关键治理变更 NONE。已披露本地实现及证据待收件。本事件承接 FE-UI-001-OWNER-B-R1-AUTH-01 和 FE-UI-001-CODEX-CHECKPOINT-B-R1-HANDOFF-01，适用 PM-002 §5。
+- 实际 Codex GPT-6.2 Sol High，宿主 gpt-6.2-sol/high、会话 01a26a09-5166-7b72-b57f-2214b0d341ea、额度 UNKNOWN。交出者 Gemini 4 Neon (High)，原会话 169ea1b6-a633-4257-986d-ce402b8b66d4、额度 UNKNOWN，继续为唯一 UI、交互、表现层及本轮测试实现者。独审 UNASSIGNED。
+- 固定授权 9e8e5f2faaa2350f93479b630c15c060eb1a0491，原 B 工程归档 673f85efcd299761f878b1b03889771af51c9d2d，原 B 代码 39e3219a7b188890a1d4965131ef8475d553675c，main cffdf148d2693914326aba8696452d2f55058572，BE-009 冻结 03c64fc6e1057c9cee8c813450d1b43b447384f4，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。工作区 E:\idle-fishing-fe-ui-001 对照白名单正好 10 个交付文件，无 stash 与预存暂存；原 11 项断言文件及受保护路径保持，新增元数据 UUID cca112e9-721e-4e2e-8a1b-8eeadbd15b3e 合法且唯一。
+- 先归档并独立读回本次接手，再原样提交并在干净副本完成 RED/GREEN、三目标、BR1-01～08、真实分页与成交验证。Codex 不写 UI 或测试，不代修，不进入 C/D、正式独审、冻结、main 合并或 tag。
