@@ -195,3 +195,29 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - 固定审核候选之后到拟冻结提交全量 diff 只允许经授权的上述记录与单一状态行变化。不得修改此前报告或以新状态掩盖未完成审核；无白名单外变化且实际远端 main 经授权合并并核验后方可声明全仓生效。冻结提交与候选、报告归档 HEAD 分别记录。
 
 交付状态：PM-004-R1_READY_FOR_REVIEW（仅 R1 设计者自查完成、待负责人另行授权正式定点复审，不表示原 IR-01 已独立关闭）。建议复审范围限 IR-01、OBS-01～03、SHA 勘误、白名单、C08 与 C05 相关反向分支及完整差异零退化；原通过项保留，若发现新实质退化如实报告，不扩展全仓。实际候选 SHA 与远端读回以独立 Git 查询为准。本地检查、构建、业务回归、真机、正式复审均 NOT_RUN；BE-010 继续暂停；不冻结、不合并 main、不创建 tag、不启动新业务。完成本次两文档归档及远端核验后停止。
+
+
+## 14. 2026-12-14 Asia/Taipei · R1 定点复审授权（PM-004-OWNER-R1-REVIEW-AUTH-01 / PM-004-R1-ROLE-REVIEW-01）
+
+负责人原文（具体时分秒 UNKNOWN）：
+
+> 授权 Gemini Neon High 继续担任 PM-004-R1 独立定点复审者，沿用原独审会话 27431165-8131-464d-9c31-8b8a2762ef26。
+>
+> 固定 R1 审核候选及接手基线为 8490c0fc482d15e302a58ea4a11422e6e6d05ebc。
+>
+> 复审范围仅限 PM-004-IR-01、OBS-01～03、接手 SHA 勘误、冻结升格白名单、C08、C05 相关反向分支及候选差异零退化核验。
+>
+> 保留原独审已通过的其他结论，不重新进行全量审核，不执行构建、业务回归或新增验证器。
+>
+> 保持本人当前 UI 开发授权底线及现行动态模型分配规则。
+>
+> 授权主控归档复审授权、制定简洁复审任务书并提供完整执行提示词。
+>
+> 未同步关键治理变更 NONE。
+>
+> 不授权修改候选、冻结、合并 main、创建 tag、启动新业务或恢复 BE-010。
+
+- R1 独审 UNASSIGNED → 负责人指定 Gemini Neon High，沿用原独审会话 27431165-8131-464d-9c31-8b8a2762ef26；历史实际 Gemini 4 Neon (High)、Antigravity (Windows)，本次实际模型/会话/宿主/额度待接手核验，未知 UNKNOWN；须核实未参与 R1 实质设计/修改及独立性。原审核已完成，IR-01/OBS 待复审，原独审 REWORK_REQUIRED 与其他通过项保留。GPT-6.2 设计者仅本次任务书与授权归档唯一写入者（实际子档/会话/额度 UNKNOWN），归档后停止，不代替独审。文本规则与风险/权限逻辑复审需要判断，不分配 DeepSeek；附带短事务由主控按授权执行以免交接成本。正式复审 NOT_RUN。
+- 固定接手及实际远端 HEAD 8490c0fc482d15e302a58ea4a11422e6e6d05ebc；POLICY blob d6efad33c2a79241e9a4820d9ecfc0c1e2275fad、TASK blob a2c6e0af8ff86ceef9de1fdfae7f1030138c4958。原独审交付 422b71e9885c61482d732fe87de32fe4f62a986b，原报告 blob ae6170eaee5414efa568a646096ac8ffa33a7b82；至 R1 实际两提交仅 POLICY 3行替换、TASK 51行追加零删除。正式 main cffdf148d2693914326aba8696452d2f55058572，实际56 heads，PM-004 持久指针有效；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。负责人本次确认未同步关键治理变更 NONE；主控本地 NOT_RUN。
+- 范围/验收/停止：[R1_INDEPENDENT_REVIEW_TASK.md](R1_INDEPENDENT_REVIEW_TASK.md)；仅指定 R1 定点复审及差异核验，不能改候选或扩展历史回归。在线接手核验后审核者为唯一复审归档写入者，允许本专项 TASK.md 追加接手/交付及新增 R1_INDEPENDENT_REVIEW_REPORT.md，正常提交、非强推、独立读回，接手归档完成方开展正式复审。未预授权离线代归档人，在线失败按 PM-002 §4.4/5 停止受影响工作并报告，不自动继承其他任务代归档授权。后续负责人裁决、必要工程核验、冻结、main 合并、tag、新业务、恢复 BE-010 另行授权。
+- 当前 PM-004-R1_INDEPENDENT_REVIEW_AUTHORIZED / HANDOFF_PENDING，规范仍 CANDIDATE/NOT_EFFECTIVE。只新增 R1_INDEPENDENT_REVIEW_TASK.md 与本 TASK.md 追加，实际归档 SHA/读回以 Git 核验为准，失败 GITHUB_SYNC_PENDING。
