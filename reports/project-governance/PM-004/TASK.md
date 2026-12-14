@@ -288,3 +288,14 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - 静态工程核验：①逆转换（`FROZEN`→`CANDIDATE`）后 `POLICY.md` 与固定候选 blob `d6efad33c2a79241e9a4820d9ecfc0c1e2275fad` 逐字节一致（sha256 `adaebafeae50f11aabb60a67d00b718e2a767b7c638565327a0e9a03f06e8757`）；②原首轮报告 blob `ae6170ea...` 与 R1 复审报告 blob `e5b018b16785cb0f7580b1c7288e99a17a20b9be` 零修改；③固定候选至冻结提交全量 diff 仅含上述白名单项；④`docs/pm-004` 对 `main` 合并基 `e91c378c...` 的全部差异仅在 `reports/project-governance/PM-004/**`，未触及 `main` 较新根导航与其他任务指针，预期合并无冲突、无覆盖。未执行构建/业务回归/真机（`NOT_RUN`）。
 - 保留事项：原首轮 `REWORK_REQUIRED` 历史、SHA 勘误、全部 `NOT_RUN` 与非阻断观察保留（详见 [FROZEN_BASELINE.md §5](FROZEN_BASELINE.md)）。`BE-010` 继续暂停。
 - 当前状态：`PM-004_FROZEN / MAIN_MERGE_PENDING`；规范在分支内展示 `FROZEN`，全仓生效待 `main` 合并及远端核验（`PM-004-MERGE-VERIFIED-01`）。冻结提交以正常单父提交、非强推推送并独立读回；失败标记 `GITHUB_SYNC_PENDING` 并停止受影响操作。
+
+
+## 19. 2026-12-14 Asia/Taipei · PM-004 合并与制度生效核验（PM-004-MERGE-VERIFIED-01）
+
+- 事件 ID：`PM-004-MERGE-VERIFIED-01`；任务 ID：`PM-004`；类型：合规冻结成果合并与制度生效核验；前序事件：`PM-004-FROZEN-01`（冻结提交 `cd174928024bb7f5373afc8a7f88e4fd475a526e`，已独立远端读回）。
+- 执行者与身份：`DeepSeek 4.1 Flash 1017`（实际宿主登记 `DeepSeek-Flash`，Qoder CN Desktop 0.6.8，会话 `bbe44eec-f9fe-4e30-a7a2-6d73c2e25241`；「4.1/1017」子版本 `UNKNOWN`；额度 `UNKNOWN`）。负责人同次裁决授权执行合并与生效核验。
+- 合并前核验（实际执行）：①固定合并前 main 经 ff-only 同步至 `cffdf148d2693914326aba8696452d2f55058572`（与裁决一致）；②`main` 与 `docs/pm-004` 合并基 `e91c378c6051a9a2974a8b537e51598c281bdb0d`，分支侧三点差异仅 7 个 `reports/project-governance/PM-004/**` 文件（全部新增），对 main 既有文件零删除、零修改；`git merge-tree` 试运行无冲突（写入树 `68c939f2...`）；③main 较新根导航、状态/计划/决策台账、其他任务指针均不在分支差异内。
+- 正常合并（非强制、保留双方历史）：合并提交 `1c2c1f9d21506a87638a355d122db61968a22d85`，父提交为 `cffdf148d2693914326aba8696452d2f55058572`（main）与 `cd174928024bb7f5373afc8a7f88e4fd475a526e`（冻结）。`git push origin main` 非强推成功（`cffdf14..1c2c1f9`）。
+- 独立远端读回与生效核验：远端 main 读回 `1c2c1f9d21506a87638a355d122db61968a22d85`，父链一致；冻结提交 `cd17492...` 为 main 祖先；main 上 `POLICY.md` blob `8e92deffc3ede6a5133571909fc407c645c6be75` 与分支冻结一致，逆转换（`FROZEN`→`CANDIDATE`）后与固定候选 blob `d6efad33...` 逐字节一致；main 对 `cffdf148` 的全部差异仅上述 7 个 PM-004 文件；`AGENTS.md`、`PROJECT_CONTEXT.md`（含 §5.0 PM-004 持久指针）、`DECISIONS.md`、`ISSUES.md`、`DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、根构建/锁文件、PM-002 协议与冻结记录 blob 全部与 `cffdf148` 一致；业务/测试/docs 差异 0；未创建任何 tag（远端 tag 列表无 PM-004 相关项）；`BE-010` `3337c930...` 未变。据此 **PM-004 制度正式生效**（`PM-004_FROZEN / EFFECTIVE`），满足 PM-002 §4.5 与 `POLICY.md` 文首生效条件。
+- 本事件提交（追加本 §19）随后以同一规范分支正常单父提交、非强推推送并再次合并至 main（第二次正常合并，保留双方历史）；最终 main HEAD 与本事件提交 SHA 以独立远端读回及交付记录为准。失败则标记 `GITHUB_SYNC_PENDING` 并停止受影响操作。
+- 保留事项：原首轮 `REWORK_REQUIRED` 历史、SHA 勘误、全部 `NOT_RUN`、非阻断观察及 [FROZEN_BASELINE.md §5](FROZEN_BASELINE.md) 所列项不变；未执行构建/业务回归/真机；未启动新业务；`BE-010` 继续暂停。
