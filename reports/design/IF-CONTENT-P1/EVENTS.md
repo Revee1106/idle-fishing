@@ -129,3 +129,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-B2-COMBAT-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“认可”。接受B2.3对抗/属性/等待/装备效率/鱼饵矩阵及R5青鱼禁纪录档作为设计及初始模拟参数，不推定正式数值已冻结。见 PRODUCT_DESIGN.md v0.17 B2.4；保留原资料缺口、真实引擎模拟及RELEASE门禁。固定接手 878b6dba0fb19659366874e3b118dabe3ae8480b、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色及授权不变，继续B3收藏设计，BE-010暂停。仅设计稿及追加事件，未改代码/正式配置/冻结契约，本地、构建、模拟、测试、RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B2_COMBAT_DIRECTION_CONFIRMED。
+
+
+## IF-CONTENT-P1-DESIGN-B3-COLLECTION-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人B2确认已先归档并读回 8c552a2ab4422b4c57140fe1c310b07941eec926。依据原04/07与冻结16/17、实际Schema，在既有设计授权内提出B3.1：4组特殊体色（鲫金、黄颡浅、乌鳢白/金）、图鉴与额外XP初值、4淡水缸/4缸位及空间曲线、价格、收藏边界；参考现实资料主要为养殖/体色现象研究，不等于野外概率，鲫野生体色补证。全部新数值与内容均为待裁决提案，不推定批准或已模拟。Gemini唯一UI/美术/交互角色不变且未启动；主控角色不变，固定main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads、BE-010暂停。仅设计稿及追加事件，未改正式配置、代码、UI或冻结规则；成就/事件/特殊竿/环境及C尚未完成，本地/模拟/构建/RELEASE/测试 NOT_RUN。状态 DESIGN_IN_PROGRESS / B3_COLLECTION_PROPOSAL_PENDING_OWNER。
