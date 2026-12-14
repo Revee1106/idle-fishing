@@ -139,3 +139,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-B3-COLLECTION-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“认可”。接受B3.1特殊体色、图鉴纪录、一次性经验、四淡水缸/四缸位及空间与价格设计方向；数值仍待模拟，不撤销真实资料补证、捕获与收藏可行性、经济、RELEASE等门禁。见 PRODUCT_DESIGN.md v0.19 B3.2。固定接手 507e3eea49fc2cee741e4bb62bcfe60c201cbbff、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控原角色及授权不变，继续B3剩余内容设计，BE-010暂停。Gemini唯一UI角色不变，未启动。仅设计稿及追加事件，无代码/正式配置/冻结/合并修改，本地、模拟、构建、测试、RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B3_COLLECTION_DIRECTION_CONFIRMED。
+
+
+## IF-CONTENT-P1-DESIGN-B3-EVENT-WORLD-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人收藏确认已先归档读回 31e973d8b00dbb43448e57a70d88ccf4c1903b77。B3.3提出10成就、3事件定义（鱼群聚集/钱袋替代/水库特殊竿）、2特殊竿、现实2h游戏1日的5日相及3天气、初始参数和事件/保底边界。引用原04/07/冻结16/18与可玩候选Schema；具体数值及特殊竿纳入本包均待负责人裁决，非正式配置、实测或已冻结。保留真实生态/体色资料补证、配置/模拟/资产/版本/C待办，Gemini UI/美术角色不变未启动；主控角色不变，main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads、BE-010暂停。仅设计稿及追加事件，未改正式配置/代码/冻结规则，本地/构建/模拟/测试/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B3_EVENT_WORLD_PROPOSAL_PENDING_OWNER。
