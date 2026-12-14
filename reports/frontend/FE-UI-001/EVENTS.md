@@ -458,3 +458,8 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 预览：http://127.0.0.1:8783/（仅 127.0.0.1，dev 包，HTTP 200），独立进程 PID 5576；停止 `taskkill /PID 5576 /F`；复现 `node E:\idle-fishing-fe-ui-001-materials\checkpoint-d-logs\harness\serve-dir.mjs "E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\build\web-mobile-fe003-dev" 8783`。正式包预览可指向 `build/web-mobile` 同法。
 
 - 本事件以正常单父、非强制推送归档并独立读回；实际提交 SHA 与远端 HEAD 以独立读回为准（后续事件或交付报告引用）。完成后停止：不启动 Gemini 整改、不启动正式独审、不冻结、不合并 main、不创建 tag、不恢复 BE-010。等待主控视觉复核、缺陷裁决与交付预审。
+
+
+## FE-UI-001-DEEPSEEK-CHECKPOINT-D-DELIVERY-CORRECTION-01 · 2026-12-14 14:14 Asia/Taipei
+
+- 更正上一条交付事件中的笔误：文中「58 heads 复核（授权后新增 dev/fe-ui-001 自身推进）」应为「56 heads 复核」。实际 2026-12-14 复核 `git ls-remote --heads origin` 为 56 heads，与主控授权核验时一致；本轮仅规范分支 dev/fe-ui-001 由 7996d82（主控授权归档）→ 513b82a（DeepSeek 接手归档）→ e2ae084、3529baa（D 交付）推进，无新增分支。main `cffdf148…`、dev/be-010 `3337c93…` 未变。其余交付内容与证据不变。
