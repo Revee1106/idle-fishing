@@ -1,4 +1,4 @@
-# IF-CONTENT-P1 · 产品设计讨论稿 v0.23
+# IF-CONTENT-P1 · 产品设计讨论稿 v0.24
 
 状态：DRAFT / PARTIALLY_CONFIRMED。A阶段双地区及位置数量、生态与等级边界已获负责人确认（见 EVENTS.md IF-CONTENT-P1-OWNER-A-REGION-01），其余具体位置米数、鱼种分布与数值仍为提案；非正式配置、非冻结数值、非已完成全部设计。依据 TASK.md 与 EVENTS.md 已授权设计。后续 B（数值）与 C（配置落地）待逐步补齐。
 
@@ -497,3 +497,23 @@ B3后续：原10成就、3事件模板、特殊竿取舍、昼夜天气及剩余
 ### C1.6 负责人确认实施路线
 
 负责人回复“认可”，接受C1配置→真实引擎模拟→客户端装配的分阶段路线及建议验收范围；主控继续完成C0缺口审查、必要配置决策提案及第一阶段任务书草案。DeepSeek/Codex/Gemini分工为待正式授权的建议，未任命执行者或独审者，未授权创建新分支、登记main指针、写入配置、运行测试/模拟、冻结、合并、tag或恢复BE-010。仍保留C1全部未解决事项与门禁。新任务不得因本次路线确认自动开工。
+
+
+## C2 第一阶段配置任务书草案（v0.24，待负责人授权）
+
+本节是P1设计任务内的后续任务书提案，不是新任务成立或执行授权。C1.6路线确认已归档于 4bfb5e6511a053e64f091b571909673f2380a928。建议任务ID IF-CONTENT-P1-CONFIG，执行者 DeepSeek 4.1 Flash 1017（实际宿主/会话/额度待登记 UNKNOWN），L1配置专项；主控 GPT-6.2，独审者未分配，SIM/P2不启动。负责人授权后先依PM-002建立规范TASK/EVENTS、分支及main持久指针，核验远端并归档接手声明。拟分支dev/if-content-p1，技术父基线7a634657e3d404ecef0137f70910b3de1aa7eea5；main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e；设计输入固定获批提交，禁止用漂移HEAD替代；FE-UI-001归档82b483af38bfb80ff3e914a01440ab9105491c32、BE-010暂停3337c9303d2f4107d13264f8287f83fd6443ceda。保留历史裁决。不合并设计树到代码分支。
+
+### C2.1 待批准的技术参数和映射
+实际复核schema.ts、semantics.ts CFG07–10、manifest.ts、config-api.ts及DevConfigFixture.ts。22集合，schemaVersion=1、enabledFeatures=[]、无正式旧ruleset映射，新包不填legacyRulesetVersion；engineVersion候选engine.v0.3须核对正式支持，不沿用开发包身份。新configVersion/contentPackId及世界锚点由CP0精确提案，实验/非实验各有独立版本。CFG10要求stageOrder从0连续：B3.3成就1/2/3及1/2映射为0/1/2及0/1，顺序奖励不变。CFG07要求每商品唯一启用offer、消费饵参考价等于售价、免费饵无offer、扩容单链。CFG08固定UTC+8、8h起始/24h封顶、广告时长正值而每日次数可为0。以下均是未验证的初值提案：
+- persistence: autoSaveIntervalMs=30000（冻结19暂定），checkpointMaxNodes=500、deleteConfirmMs=60000、clockToleranceMs=2000（历史fixture参考）；inventory: baitStockLimit='1000'（40秒周期8h约720次尝试，留余量，非保证收益），maxBatch=20,maxPageSize=50,maxEventSteps=1000,maxLedgerEntries=1000,maxRecentSettlements=50,maxClosedReports=20（历史fixture参考）。严格保留冻结19重要档案/报告/引用及裁剪例外；不证明平台存储容量。默认STOP、不自动补货/出售，沿冻结18。
+- ads休眠候选：speedMultiplier=1,speedDurationMs=1800000,speedDailyLimit=0,extensionMs=1800000,extensionDailyLimit=0,goldRate=0,goldCap='0',goldClaimWindowMs=86400000,requestTimeoutMs=60000,baitSupply={},resetDailyLimit=0,quotaTimezoneOffsetMinutes=480；不设adSupplyTier。不提供SDK/AdCoordinator、不伪造回调或收益。必须验证真实不可用与拒绝，若配置或行为不兼容则停止报告，不通过隐藏UI或修改validator绕过。商业化数值P3另案。
+- 初始P1、竹竿、基础尼龙、基础饵、30格鱼护、1缸位、0金币；普通使用条件ALL空（仍校验所有权及地图/位置/几何）。蚯蚓/玉米建议1级购买，鱼虾/螺肉/雾化2级，亮片6级，基础饵及永久拟饵referenceGold='0'。特殊竿无offer；水库8级/600金币。9普通位置enabled=true/hidden=false、不设discoveryId；鱼种NORMAL、淡水实际枚举、publicRegionIds按A2.7，种群ALL空，compatibilityTags/allowedTags空，cosmetics/discoveries空集合待实校。稳定ID、diet、习性标签、nameKey/assetKey及世界锚点在CP0确定建议；不制作素材。B2.3 R5青鱼RECORD=0覆盖旧表。
+- CP0必须复核全部22集合、引用、字段、单位、枚举、时间/曲线/重量/颜色作用域/成就/软保底、最新裁决优先级。保留三种暂定重量上界、真实生态/保护名录/钓法/体色原始证据缺口，不能编造或代替主控作实质决策。未解决必填字段或重大生态问题不能进入CP1。技术提案不是实测通过。
+
+### C2.2 范围和检查点
+拟后续写入白名单 config/rules/**、config/content/**、config/scenarios/**、tools/if-content-p1/pack/**、tests/content/if-content-p1/config/**、reports/content/IF-CONTENT-P1-CONFIG/**（正式授权时核定归档位置）。建议独立工作区 E:\idle-fishing-content；不得碰其他工作区。禁止 packages/**、apps/**、docs/**、旧tests/**、根package/lock/tsconfig/CI、旧fixture、其他任务、main及冻结契约；不得重写验证器、核心公式或自制近似引擎。新工具复用@idle-fishing/game-config现有canonical/hash及验证API。命令候选 npm run verify:be001（配置相关既有回归）、npm run build:config、npm run typecheck:config，新增专项入口在正式任务书固定，先核对Node/TS/npm与锁文件，禁止改锁或自行改根脚本。未授权不运行。
+- CP0：仅只读盘点及专项报告/事件写入。核对远端、授权、角色、clean工作区、固定设计与代码SHA；提交 MAPPING.md（22集合逐字段来源、实际值域、值、状态）、GAP_REGISTER.md（原始证据缺口、冲突、建议、风险、归属）、测试入口与版本/资源ID清单。Git提交推送及独立读回，C0_REVIEW_READY或C0_BLOCKED。停在CP0等待主控裁决和负责人CP1授权。不得写配置、工具、测试或执行业务测试/模拟。
+- CP1：另行授权后生成配置源、规范JSON/manifest、22摘要与contentHash，使用真实API，先实验包SIMULATOR，非实验候选须字段均获批及另行授权、新版本、真实RELEASE验证，不等同正式绑定。记录版本及所有输入哈希。
+- CP2：另行批准专项验收，真实ConfigApi strict JSON、CFG01–10、现有相关回归、规范哈希重现。正反对照实验包RELEASE拒绝、摘要篡改、错误引用/成就阶段/容量链、免费饵路径与初始几何、禁档/鱼缸上限/事件奖励/广告边界、同版本异内容及缺版本不回退，按真实入口与适用契约；运行时概率、捕获、经济、事件、存档不冒称静态验证，转SIM/后续任务，不能删必验。失败保留原diagnostics，需核心变更/风险升级则停止。
+- CP3：授权范围内交付 IMPLEMENTATION_REPORT、TEST_REPORT、ISSUE_REPORT、版本/候选SHA、原始命令/结果/哈希/未完成项；仅已批准本阶段必验通过才建议CONFIG_CANDIDATE_READY_FOR_REVIEW。每CP提交、非force推送、独立ls-remote及远端文件读回，记录实际模型、权限、额度、接手基线及可恢复进度。异常/基线漂移/冲突/冻结/资产风险/需自主业务决定/额度不足停止，不能同步则GITHUB_SYNC_PENDING，不越门禁。实际PASS/FAIL/BLOCKED/NOT_RUN/EVIDENCE_GAP/REUSED_EVIDENCE分别保留。
+**建议负责人首轮仅授权CP0，CP1–3后续单独授权**。当前未创建任务/分支/指针、未任命角色，不启动配置/模拟/测试/构建/独审/冻结/合并/tag/P2/BE010。Gemini唯一UI/美术/交互不变，不启动。后续正式提示词以正式TASK和远端授权为准。

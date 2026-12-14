@@ -159,3 +159,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-C1-PLAN-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“认可”。接受C1分阶段实施路线和验收规划，继续原授权内的C0审查/配置决策提案/第一阶段任务书草案；不扩大为任务启动、模型任命、分支/指针写入或实施授权。见PRODUCT_DESIGN.md v0.23 C1.6。固定接手 a849f52334c91b90e78927f7b0841bf488333468、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色不变、BE-010暂停、Gemini独占UI不变且未启动。保留资料补证、配置字段、模拟与RELEASE缺口。本地/构建/测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / C_ROUTE_CONFIRMED / CONFIG_TASK_PREPARATION。
+
+
+## IF-CONTENT-P1-DESIGN-C2-CONFIG-TASK-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+路线确认已先归档读回 4bfb5e6511a053e64f091b571909673f2380a928。v0.24 C2为IF-CONTENT-P1-CONFIG任务书草案；实际核对Schema/CFG07–10/manifest/config-api，提出阶段编号从0映射、技术参数/休眠广告/饵购买条件、CP0只读盘点及CP1–3后续配置验收；建议DeepSeek、独立分支/目录与白名单均待授权，首轮只授权CP0。保留资料补证、ID/版本/字段及验证缺口。不创建任务/分支/指针、不任命实施者或独审者、不修改代码/正式配置、不启用广告或恢复BE-010。主控原角色及授权不变，main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e；仅设计稿及追加事件，本地/构建/测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / C_CONFIG_TASK_PROPOSAL_PENDING_OWNER。
