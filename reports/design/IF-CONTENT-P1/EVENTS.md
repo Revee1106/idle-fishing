@@ -89,3 +89,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-DESIGN-A-POPULATION-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人回复“可以”，同意主控继续提出12种鱼全局重量、六档及两图种群方案，不推定批准新具体名单/分布/权重。PRODUCT_DESIGN.md v0.9 A2.7 初步核实9种FishBase发表重量、2种小鱼调查样本、翘嘴鄱阳湖调查样本（PDF文字表检索可见，截图工具不可用；3种暂定上限及全部现实来源/保护名录仍需补证），提出12种连续整数克六档、池塘新增青鱼/水库新增乌鳢（8/11/7/19，尚待批准）、九位置基础权重和当地重量档乘数，青鱼池塘示例上限10000g。全部数值属设计输入，不是实际分布/验收结果；未做模拟、RELEASE、构建或业务测试。固定接手 3b71c2ebed0b5f33f4538dd2fe977dcf27742c0d、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色不变，BE-010暂停。仅设计稿与追加事件，无代码/正式配置/冻结/其他分支修改，本地 NOT_RUN。状态 DESIGN_IN_PROGRESS / A_POPULATION_PROPOSAL_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-OWNER-A-POPULATION-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“可以，认可”。对应上一轮 v0.9 A2.7 整体设计方案及建议裁决：12独立鱼、池塘8/水库11/共享7、全局六档及当地完整档限制、九位置生态权重、鱼护按条数、暂不改引擎；具体概率允许后续模拟调整。确认作为产品设计方向及初始设计输入，不将未核实重量/概率视为正式数值或冻结，不撤销三种鱼重量上限补证、论文截图不可用、现实生态/保护名录核查及捕获/配置/模拟门禁。见 PRODUCT_DESIGN.md v0.10 A2.8。固定接手 50f9247481558ba8995a2ffca5125aebff2c74c3、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e，57 heads；主控角色及授权不变，继续竿线饵和对抗设计，实施、正式配置、独审、冻结、合并及BE-010恢复未授权；本地/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / A_POPULATION_DIRECTION_CONFIRMED。仅设计稿及追加事件，未改业务代码/配置。
