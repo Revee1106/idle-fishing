@@ -109,3 +109,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-DESIGN-B1-ECONOMY-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 装备确认已在 94a08c9ad8ddf8f3c5246fbb3a40d0d15fa9d811 先行归档并读回。依据06/08/冻结16及实际Schema，在既有授权内提出B1成长目标、等级公式、鱼价/XP初值、装备/鱼饵/鱼护价格、水库与离线等级、重置建议及条件手算；全部为主控待负责人确认的模拟输入，非实测或冻结，不扩大A3.2裁决。B2对抗、时间、饵矩阵、奖励、水族馆、真实资料及C方案仍未完成；正式配置、实施和模拟未授权。固定 main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads，BE-010暂停、角色不变。仅设计稿及追加事件，未改业务代码/正式配置，本地/构建/测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B1_ECONOMY_PROPOSAL_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-OWNER-B1-ECONOMY-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“可以，不过之前试玩的时候，基本5秒不到就完成了一次钓鱼，我觉得这个太不真实了，不知道完整版是不是还是这个效率”。接受B1经济成长作为第一轮模拟输入，保留具体数值调整与验证；提出正式钓鱼节奏问题。主控核查真实dev fixture、Fe003DevBootEntry、ProductionRuntimeAssembly与D阶段裁决和d3-long2记录，确认旧可玩版本为短时测试数据、正式包尚未绑定；B2.1常规30–60s及分阶段建议为主控待裁决提案，非既定规则/正式参数。PRODUCT_DESIGN.md v0.14 B1.1/B2.1 记录实际依据、限制及待验证目标。固定接手 745ed6b1127c3a73b6629363cddaad5fd195f7a2、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色不变、BE-010暂停；仅设计稿及追加事件，无代码/正式配置/冻结改变，未执行本地、模拟、RELEASE或构建。状态 DESIGN_IN_PROGRESS / B1_DIRECTION_CONFIRMED / B2_TIMING_PROPOSAL_PENDING_OWNER。
