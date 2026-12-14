@@ -119,3 +119,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-B2-TIMING-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“可以，初期可以先按这个节奏，后续可以根据地图不同，时长不同”。接受B2.1初期正常作钓节奏与上一轮约40秒平均目标，确认地图可差异化时长，仍非固定周期、硬阈值或正式数值。PRODUCT_DESIGN.md v0.15 B2.2记录现有位置biteBaseMs/种群活动及几何与对抗规则可表达差异，具体九位置和鱼种时长仍待主控设计与模拟。保留B1已确认方向及全部待验证事项。固定接手 251299fabda36f4931f4d398c927faed562018e6、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控原授权/角色不变，BE-010暂停；仅设计稿及追加事件，未修改代码/正式配置/冻结规则，本地、模拟、构建、RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B2_TIMING_DIRECTION_CONFIRMED。
+
+
+## IF-CONTENT-P1-DESIGN-B2-COMBAT-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人回复“可以”，继续已有设计授权，不推定批准新数值。依据冻结16与可玩候选Schema，B2.3提出九位置基础等待、非退化三角分布、阶段边界、五属性递减及幸运权重、6竿剩余性能、12鱼对抗曲线初值、7饵偏好矩阵；并提出R5青鱼禁纪录档以保留合法负载路径，R4仍允许纪录档。算术对照仅为公式代入，非运行/模拟/RELEASE通过；真实资料、精确参数、整体成功率、经济及B3/C尚未完成。主控角色不变，固定接手 dfc23903f271cd284f5291fb2f0f579dafeba250、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads，BE-010暂停。仅设计稿与追加事件，未修改代码/正式配置/冻结契约，本地/构建/业务测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B2_COMBAT_PROPOSAL_PENDING_OWNER。
