@@ -154,3 +154,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-DESIGN-C1-IMPLEMENTATION-PLAN-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人B3确认已先归档读回 dd806f04e99577d00947f3a10ea9d39b38faff35。P1-C依据TASK/PM004/冻结16–19/08及固定可玩代码7a634657e3d404ecef0137f70910b3de1aa7eea5实际只读盘点：config与tools占位、真实engine/config接口存在、正式绑定缺内容及端口。v0.22 C1提出CONFIG/SIM/P2分阶段建议、机械DeepSeek/复杂Codex建议（非分配授权）、所有22集合与C0缺项/补证、L1/L2模拟及硬规则、隔离与相关L3升级、交接归档门禁。未创建任务/分支/指针、未任命角色、未执行模拟/构建/正式配置/代码/美术、未宣称RELEASE或设计冻结；保留原失败及缺口、BE010暂停、Gemini独占UI不变。固定main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控现有设计授权不变，仅设计稿及追加事件。本地/模拟/构建/测试/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / C_IMPLEMENTATION_PLAN_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-OWNER-C1-PLAN-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“认可”。接受C1分阶段实施路线和验收规划，继续原授权内的C0审查/配置决策提案/第一阶段任务书草案；不扩大为任务启动、模型任命、分支/指针写入或实施授权。见PRODUCT_DESIGN.md v0.23 C1.6。固定接手 a849f52334c91b90e78927f7b0841bf488333468、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色不变、BE-010暂停、Gemini独占UI不变且未启动。保留资料补证、配置字段、模拟与RELEASE缺口。本地/构建/测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / C_ROUTE_CONFIRMED / CONFIG_TASK_PREPARATION。
