@@ -1,0 +1,46 @@
+IF-CONTENT-P1-CONFIG · CP0 基线核验原始证据（只读）
+采集时间：2026-12-14（Asia/Taipei，具体时分秒 UNKNOWN）
+采集者：DeepSeek 4.1 Flash 1017（CP0 事务执行者）
+
+[1] 远端 heads 完整枚举（git ls-remote --heads origin）
+- 总数：58（见 00-remote-heads.txt 全量快照）
+- main = 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（与任务书一致）
+- dev/if-content-p1 = 02d0a9f544436420010c4de318b5d371f80f8fd8（本次接手声明提交后）
+- dev/if-content-p1 固定接手基线 = 79d9fa7c81f4111292b29d64aabd82f41798f0af（与任务书一致）
+- design/if-content-p1 = 4b4d9f8947dadf9c13f5b2d283aeaac1f7391456（v0.25 仅任务导航；本任务固定设计输入为 7e081c66）
+- docs/pm-004 = 87e9d80cea5afb18489f2175b4a85d0019a1acca（与任务书一致）
+
+[2] 固定基线对象可用性（git cat-file -t）
+- 79d9fa7c81f4111292b29d64aabd82f41798f0af = commit
+- 7a634657e3d404ecef0137f70910b3de1aa7eea5 = commit（技术父基线）
+- 7e081c66757fc69a4359785bce5cf7a5f3f8c63e = commit（固定产品设计输入）
+
+[3] 代码树一致性（git diff 7a634657 HEAD --stat）
+- 仅新增 reports/content/IF-CONTENT-P1-CONFIG/TASK.md 与 EVENTS.md；业务代码、配置、契约、测试均与固定技术基线逐字节一致。
+
+[4] 工作区状态
+- 路径 E:\idle-fishing-content，分支 dev/if-content-p1，upstream origin/dev/if-content-p1。
+- 接手时工作树 clean、无 stash；origin 为 https://github.com/Revee1106/idle-fishing.git。
+- 本地 HEAD 02d0a9f544436420010c4de318b5d371f80f8fd8 = 远端 dev/if-content-p1 HEAD（独立 ls-remote 复核一致）。
+
+[5] 环境版本（非破坏性查询）
+- node v24.20.0 / npm 11.4.2（与 DECISIONS.md 固化工具链一致）；package-lock.json 存在。
+- Windows 10.0.19045 x64；Git Bash。
+
+[6] 实际配置/校验结构定位（只读）
+- packages/game-config/src/{schema.ts(637行),semantics.ts(1863行),manifest.ts(236行),config-api.ts(219行),version-resolver.ts(118行),json-schema.ts(376行),canonical.ts,sha256.ts,span.ts,curve.ts,util.ts,strict-json.ts,work-quantization.ts,wait-rate-certification.ts,sustain-difficulty-certification.ts}
+- packages/contracts/src/index.ts（305行，唯一工程契约）
+- 22 集合键 CONFIG_COLLECTION_KEYS（manifest.ts:19-24）：rules, rods, lines, baits, regions, positions, populations, species, weather, environment, events, pity, discoveries, achievements, rewards, offers, warehouse, slots, tanks, cosmetics, world, initial
+- rules 切片 = attributes, admission, timing, probability, capture, growth, economy, offline, ads, persistence, inventory（manifest.ts RULES_SLICE_KEYS）
+- 语义校验 CFG01–CFG10（semantics.ts validateSemantics:1849-1863），另有 span 认证、wait-rate 认证、sustain 难度认证、工作量化门禁。
+
+[7] 现有命令入口（root package.json，未运行，NOT_RUN）
+- verify:be001 / build:config / typecheck:config / verify:be008 / verify:be009 / test:be001 等（实际存在）。
+- 配置相关测试入口：tests/backend/be-001/{config-api,config-manifest,config-schema,config-semantics,config-tools,config-usage-version,span-certification,stage-work-quantization,work-quantization}.test.ts 等。
+
+[8] 旧开发测试夹具身份（不进入正式配置）
+- apps/game-client/assets/scripts/testing/DevConfigFixture.ts：schemaVersion=1，configVersion='cfg.fe002.dev.1'，engineVersion='engine.v0.3'，contentPackId='pack.fe002.dev.isolated'，experiment=false；initial.gold='300'、inventory.baitStockLimit='50'、ads 为启用态（speedMultiplier 2 / 日限 6 等）。仅存于 testing/，不被生产装配导入。
+- apps/game-client .../ProductionRuntimeAssembly.ts：缺正式配置或版本时失败关闭（PRODUCTION_UNBOUND / FORMAL_CONTENT_CONFIG_MISSING / EXPERIMENTAL_CONFIG_FORBIDDEN_IN_RELEASE），不导入 testing/。
+
+[9] 未执行事项（NOT_RUN，本任务禁止）
+- 构建、业务测试、配置校验执行、模拟、RELEASE 校验、真机、广告——全部 NOT_RUN；本轮仅静态只读盘点与报告写入。

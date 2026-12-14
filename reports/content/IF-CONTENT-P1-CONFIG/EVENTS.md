@@ -39,3 +39,21 @@
 - 未完成：CP0 全部逐字段盘点、三份登记/映射/缺口报告及 CP0_REPORT；CP1～CP3、SIM、P2、独审、冻结、合并、tag 均未授权。
 - 待同步项：NONE（本事件同步并读回核验后）。本地构建、业务测试、模拟、RELEASE 校验：NOT_RUN（本任务禁止）。
 - 状态：CP0_IN_PROGRESS。后续每个关键检查点正常提交并推送，独立 ls-remote 与远端文件读回核验。
+
+
+## IF-CONTENT-P1-CONFIG-CP0-DELIVERY-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+类型：CP0 交付与状态变更。上级事件 IF-CONTENT-P1-CONFIG-HANDOVER-01。依据 TASK.md §3/§5 与 PM-002 §4.3。
+
+**交付内容（唯一写入白名单内）**：
+- MAPPING.md：22 集合逐字段映射（含 manifest 跨集合项），767 行；覆盖 rules/rods/lines/baits/regions/positions/populations/species/weather/environment/events/pity/discoveries/achievements/rewards/offers/warehouse/slots/tanks/cosmetics/world/initial；逐字段记录 Schema 路径、类型/单位、枚举/值域、实际语义约束（CFG01–10 及 span/wait-rate/sustain 认证）、设计来源、拟值或确定性生成规则、引用、状态（CONFIRMED/PROPOSED/MISSING/CONFLICT/BLOCKED）与裁决需求；含任务书 §6.1–6.5 专项覆盖核对。
+- GAP_REGISTER.md：GAP-01～GAP-18，逐项证据/来源、缺口或冲突、风险、建议、责任、是否阻断 CP1、裁决事项。前置裁决项为 GAP-01（ID 命名基线）、GAP-02（版本身份与 engineVersion 口径）、GAP-03（世界锚点）；GAP-04/05/06 证据缺口保留不关闭。
+- ID_AND_RESOURCE_REGISTER.md：稳定 ID（12 物种/2 地区/9 位置/65 种群生成规则/8 竿/4 线/7 饵/5 颜色/天气与环境档案/3 事件/1 保底/10 成就/13 奖励/14 商店/容量链）、nameKey/assetKey 提案、版本与包身份建议、引用关系图、与开发夹具隔离对照、资源资产缺口。
+- CP0_REPORT.md：身份、基线、门禁、盘点执行与结果、未完成事项、真实命令入口（全部 NOT_RUN）、下一阶段建议、交付清单。
+- evidence/00-remote-heads.txt（58 heads 原始快照）、evidence/01-baseline-verification.txt（基线/工作区/环境/夹具身份原始证据）。
+
+**盘点结论摘要**：全部设计数值与 C2.1 技术初值在现有 schema/semantics 下可表达；未发现需要修改验证器、冻结公式或核心引擎的参数；人工静态推演 CFG01–10 与三项认证全部通过，待 CP2 用真实 ConfigApi 复核。未用旧测试夹具数值填充任何缺口；构建、校验、业务测试、模拟、RELEASE 全部 NOT_RUN（本任务禁止）。
+
+**同步记录**：写入前远端 dev/if-content-p1 HEAD = 02d0a9f544436420010c4de318b5d371f80f8fd8（本地=远端）。本次交付提交 SHA 以外部 `git ls-remote --heads origin` 实际查询及远端文件读回为准（提交不能自包含自身 SHA）；读回结果由后续同步回执事件/报告记录。变更文件：上述 6 路径（4 报告 + EVENTS 追加 + 2 evidence），不触碰 config/tools/tests/packages/apps/docs/根配置/其他专项/main。
+
+**状态**：C0_REVIEW_READY（字段盘点与缺口材料达到主控审查条件；不代表缺口关闭、正式配置通过或 CP1 已授权）。剩余门禁：主控预审 → 负责人另行授权 CP1；CP2–3、SIM、P2、独审、冻结、main 合并、tag、BE-010 恢复均未授权，BE-010 保持暂停。待同步项：NONE（本事件与报告经本次推送并读回后）。
