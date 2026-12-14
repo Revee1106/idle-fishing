@@ -299,3 +299,18 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - 独立远端读回与生效核验：远端 main 读回 `1c2c1f9d21506a87638a355d122db61968a22d85`，父链一致；冻结提交 `cd17492...` 为 main 祖先；main 上 `POLICY.md` blob `8e92deffc3ede6a5133571909fc407c645c6be75` 与分支冻结一致，逆转换（`FROZEN`→`CANDIDATE`）后与固定候选 blob `d6efad33...` 逐字节一致；main 对 `cffdf148` 的全部差异仅上述 7 个 PM-004 文件；`AGENTS.md`、`PROJECT_CONTEXT.md`（含 §5.0 PM-004 持久指针）、`DECISIONS.md`、`ISSUES.md`、`DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、根构建/锁文件、PM-002 协议与冻结记录 blob 全部与 `cffdf148` 一致；业务/测试/docs 差异 0；未创建任何 tag（远端 tag 列表无 PM-004 相关项）；`BE-010` `3337c930...` 未变。据此 **PM-004 制度正式生效**（`PM-004_FROZEN / EFFECTIVE`），满足 PM-002 §4.5 与 `POLICY.md` 文首生效条件。
 - 本事件提交（追加本 §19）随后以同一规范分支正常单父提交、非强推推送并再次合并至 main（第二次正常合并，保留双方历史）；最终 main HEAD 与本事件提交 SHA 以独立远端读回及交付记录为准。失败则标记 `GITHUB_SYNC_PENDING` 并停止受影响操作。
 - 保留事项：原首轮 `REWORK_REQUIRED` 历史、SHA 勘误、全部 `NOT_RUN`、非阻断观察及 [FROZEN_BASELINE.md §5](FROZEN_BASELINE.md) 所列项不变；未执行构建/业务回归/真机；未启动新业务；`BE-010` 继续暂停。
+
+
+## 20. 2026-12-14 Asia/Taipei · 负责人确认生效及收尾（PM-004-OWNER-CLOSEOUT-01）
+
+负责人本次直接确认原文（具体时分秒 UNKNOWN）：
+
+> 确认 PM-004 负责人授权真实有效，接受正式冻结及制度生效结果，保留已披露的流程偏差。
+>
+> 授权 GPT-6.2 主控完成收尾归档，并启动 P1 最小真实内容与成长体系设计，暂不授权代码实施。
+>
+> BE-010 继续暂停。
+
+- 主控 GPT-6.2 独立复核实际 main 0035a9855e0830bfbe553b2bf7391dbdd7f38a0d、规范分支 ee8d0bf552ae0b12073c31bfcefc55dacfc17230、冻结 cd174928024bb7f5373afc8a7f88e4fd475a526e、固定审核候选 8490c0fc482d15e302a58ea4a11422e6e6d05ebc 及双父合并历史；冻结 POLICY blob 8e92deffc3ede6a5133571909fc407c645c6be75 唯一状态行逆转换与候选内容完全一致，原独审 ae6170eaee5414efa568a646096ac8ffa33a7b82 和 R1 复审 e5b018b16785cb0f7580b1c7288e99a17a20b9be 原件不变；合并前 main 至实际 main 仅新增7个本专项文档，既有 PROJECT_CONTEXT 指针不变。负责人明确确认 §17 授权原文真实有效并接受生效结果。保留 §18 已披露的执行前未形成独立主控冻结/合并任务书、归档与交接顺序偏差；不追溯补造、不重新审核/冻结/合并，不将本次接受视为未来跳过任务书或接手门禁的先例。DeepSeek 宿主实际 DeepSeek-Flash，子版本及额度 UNKNOWN，已报告停止，主控未检查其本机。Gemini 复审结束。PM-004_FINAL_PASS / FROZEN / EFFECTIVE / CLOSEOUT；所有历史裁决、NOT_RUN、观察、延期及未关闭事项保留。
+- 本次仅追加本 TASK.md 作为规范分支唯一权威收尾事件，主控明确获授权直接执行短事务以避免额外交接；不修改 POLICY、冻结原件或 main（已生效 main 仍可经现有持久指针恢复本最新事件），不创建 tag。本次独立读回以 Git 历史为准；无已知未同步关键治理变更之外推，不将未核查本地状态冒称已核查。
+- P1 仅授权主控产品规则/最小真实内容与成长体系设计，非代码实施、非正式配置改动、非冻结/独审/合并授权。拟独立设计任务入口及固定依赖按 PM-002 与当前 PM-004 制定，具体内容待负责人确认；不得将本事件当作新业务实现任务书。BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停。
