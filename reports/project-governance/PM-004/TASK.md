@@ -241,3 +241,40 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
   - R01～R06 全部 `STATIC_PASS`；原阻断缺陷 `PM-004-IR-01` 已独立关闭（`C08` 闭合）；`PM-004-IR-OBS-01`～`03` 已关闭；原独审接手 SHA 勘误与真实父链一致且原报告零修改；`422b71e9..8490c0fc` 两正常单父提交仅 `POLICY.md` 3 行替换与 `TASK.md` 51 行追加零删除，其余条款零退化。
   - 保留原首轮 `PM-004_POLICY_INDEPENDENT_REVIEW_REWORK_REQUIRED` 历史记录；无新阻断缺陷。
 - 归档边界与停止：本次提交仅新增 `reports/project-governance/PM-004/R1_INDEPENDENT_REVIEW_REPORT.md` 与追加本 `TASK.md` 交付事件；不修改 R1 `POLICY.md`、不修改原独审报告、不修改冻结协议/业务/测试/配置；无构建/业务回归/真机运行（`NOT_RUN`）；不宣布 `FINAL_PASS`/`FROZEN`/生效，不合并 `main`、不创建 tag、不启动新业务或恢复 `BE-010`。实际提交 SHA 与远端 HEAD 以独立远端读回为准，同步失败则标记 `GITHUB_SYNC_PENDING`。交付、读回核验并清理隔离临时 worktree 后立即停止，等待主控预审与项目负责人裁决。
+
+
+## 17. 2026-12-14 Asia/Taipei · 负责人最终裁决与冻结/合并授权（PM-004-OWNER-FINAL-PASS-01）（具体时分 UNKNOWN）
+
+负责人原文：
+
+> 接受 PM-004-R1_INDEPENDENT_REVIEW_PASS 及主控预审结论。
+>
+> 正式裁决 PM-004_FINAL_PASS，关闭 IR-01 及 OBS-01～03，保留原审核历史、SHA 勘误、全部 NOT_RUN 和已披露非阻断观察。不安排 R2。
+>
+> 固定审核候选：8490c0fc482d15e302a58ea4a11422e6e6d05ebc
+>
+> 固定复审交付及接手基线：32a7da6f529f58c3fcda6dcd1d7844b13d8ab67e
+>
+> 固定合并前 main：cffdf148d2693914326aba8696452d2f55058572
+>
+> 授权 GPT-6.2 主控完成最终裁决归档、冻结及合并任务书制定。
+>
+> 指定 DeepSeek 4.1 Flash 1017 为本次事务执行者，并分别授权：
+>
+> 1. 按已通过独审的机械升格白名单，完成 PM-004 正式冻结及必要工程核验。
+> 2. 冻结核验通过后，将 PM-004 合规冻结成果正常合并至 main，保留 main 已有新增任务指针及双方提交历史。
+> 3. 完成 GitHub 同步、独立远端读回及制度生效核验。
+>
+> 如发现基线漂移、合并冲突、白名单外差异或无法证明规范正文零漂移，停止受影响操作并报告主控。
+>
+> 未同步关键治理变更 NONE。
+>
+> 不修改规范实质正文、PM-002、AGENTS.md、业务代码、测试或历史审核原件。不执行游戏构建或历史业务回归。
+>
+> 不创建 tag，不启动新业务，不恢复 BE-010。
+
+- 裁决与范围：接受 R1 独立复审 `PM-004-R1_INDEPENDENT_REVIEW_PASS`（复审报告 [R1_INDEPENDENT_REVIEW_REPORT.md](R1_INDEPENDENT_REVIEW_REPORT.md)，复审者 Gemini 4 Neon (High)，会话 27431165-8131-464d-9c31-8b8a2762ef26，额度 UNKNOWN）及主控预审结论；正式裁决 `PM-004_FINAL_PASS`；`PM-004-IR-01` 与 `PM-004-IR-OBS-01`～`03` 关闭；原首轮历史裁决 `PM-004_POLICY_INDEPENDENT_REVIEW_REWORK_REQUIRED`、原报告原件、接手 SHA 勘误、全部 `NOT_RUN` 与非阻断观察保留。不安排 R2。
+- 固定对象：唯一 R1 审核候选 `8490c0fc482d15e302a58ea4a11422e6e6d05ebc`（`POLICY.md` blob `d6efad33c2a79241e9a4820d9ecfc0c1e2275fad`）；固定复审交付及接手基线 `32a7da6f529f58c3fcda6dcd1d7844b13d8ab67e`（分支写前 HEAD）；固定合并前 main `cffdf148d2693914326aba8696452d2f55058572`（56 heads，PM-004 持久指针已登记）；`BE-010` `3337c9303d2f4107d13264f8287f83fd6443ceda` 继续暂停。
+- 角色：冻结/合并事务执行者 `DeepSeek 4.1 Flash 1017`（实际宿主登记 `DeepSeek-Flash`/内部键 dfmodel，Qoder CN Desktop 0.6.8，会话 `bbe44eec-f9fe-4e30-a7a2-6d73c2e25241`；「4.1/1017」子版本宿主未暴露 `UNKNOWN`；额度 `UNKNOWN`）。原设计者/修订者 GPT-6.2 主控获授权完成最终裁决归档、冻结及合并任务书制定；本事件为先归档的负责人裁决与职责边界（PM-002 §3：授权事件先远端归档后推进）。独立复审已完成，冻结与合并不改变审核独立性。负责人本次确认未同步关键治理变更 `NONE`。
+- 授权边界：仅按 [§13 机械冻结升格白名单](#13-2026-12-14-asiatipei--r1-定点修订交付pm-004-r1-delivery-01) 执行冻结（`POLICY.md` 唯一状态行 `状态展示：CANDIDATE` → `状态展示：FROZEN`；`TASK.md` 仅追加合法事件；新增获授权 `FROZEN_BASELINE.md` 及必要核验记录），冻结核验通过后正常合并 `main` 并保留双方历史；不修改规范实质正文、`PM-002`、`AGENTS.md`、业务代码、测试或历史审核原件；不执行游戏构建或历史业务回归；不创建 tag、不启动新业务、不恢复 `BE-010`；基线漂移、合并冲突、白名单外差异或无法证明规范正文零漂移时停止受影响操作并报告主控。
+- 当前状态：`PM-004_FINAL_PASS / FREEZE_AUTHORIZED`；规范仍 `CANDIDATE/NOT_EFFECTIVE`，直到冻结核验、`main` 合并及远端核验通过。`main` 合并前须复核当时分支祖先关系与拟合并全差异，不覆盖较新 `main` 导航或其他任务材料；失败标记 `GITHUB_SYNC_PENDING`。
