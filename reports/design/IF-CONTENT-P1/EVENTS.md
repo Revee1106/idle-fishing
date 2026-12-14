@@ -104,3 +104,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-A-GEAR-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“可以，装备方面按你说的来。” 确认上一轮A3.1装备方向（6普通竿、4线，7类饵及12鱼对抗定位作为后续整体设计输入），性能数值仍可经模拟调整，非正式配置/代码/冻结/独审授权。不强行推定特殊竿首发或具体饵矩阵已定。见 PRODUCT_DESIGN.md v0.12 A3.2；保留全部生态重量资料缺口及捕获可行性、模拟和RELEASE门禁。固定接手 8318c50b8588b29473995f32a65c60a25d0deab0、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads，主控角色不变，进入B数值成长设计。BE-010暂停。本地、构建、测试、模拟、RELEASE NOT_RUN；仅设计稿及追加事件，未改正式代码/配置。状态 DESIGN_IN_PROGRESS / A_GEAR_DIRECTION_CONFIRMED。
+
+
+## IF-CONTENT-P1-DESIGN-B1-ECONOMY-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+装备确认已在 94a08c9ad8ddf8f3c5246fbb3a40d0d15fa9d811 先行归档并读回。依据06/08/冻结16及实际Schema，在既有授权内提出B1成长目标、等级公式、鱼价/XP初值、装备/鱼饵/鱼护价格、水库与离线等级、重置建议及条件手算；全部为主控待负责人确认的模拟输入，非实测或冻结，不扩大A3.2裁决。B2对抗、时间、饵矩阵、奖励、水族馆、真实资料及C方案仍未完成；正式配置、实施和模拟未授权。固定 main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads，BE-010暂停、角色不变。仅设计稿及追加事件，未改业务代码/正式配置，本地/构建/测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B1_ECONOMY_PROPOSAL_PENDING_OWNER。
