@@ -278,3 +278,13 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - 角色：冻结/合并事务执行者 `DeepSeek 4.1 Flash 1017`（实际宿主登记 `DeepSeek-Flash`/内部键 dfmodel，Qoder CN Desktop 0.6.8，会话 `bbe44eec-f9fe-4e30-a7a2-6d73c2e25241`；「4.1/1017」子版本宿主未暴露 `UNKNOWN`；额度 `UNKNOWN`）。原设计者/修订者 GPT-6.2 主控获授权完成最终裁决归档、冻结及合并任务书制定；本事件为先归档的负责人裁决与职责边界（PM-002 §3：授权事件先远端归档后推进）。独立复审已完成，冻结与合并不改变审核独立性。负责人本次确认未同步关键治理变更 `NONE`。
 - 授权边界：仅按 [§13 机械冻结升格白名单](#13-2026-12-14-asiatipei--r1-定点修订交付pm-004-r1-delivery-01) 执行冻结（`POLICY.md` 唯一状态行 `状态展示：CANDIDATE` → `状态展示：FROZEN`；`TASK.md` 仅追加合法事件；新增获授权 `FROZEN_BASELINE.md` 及必要核验记录），冻结核验通过后正常合并 `main` 并保留双方历史；不修改规范实质正文、`PM-002`、`AGENTS.md`、业务代码、测试或历史审核原件；不执行游戏构建或历史业务回归；不创建 tag、不启动新业务、不恢复 `BE-010`；基线漂移、合并冲突、白名单外差异或无法证明规范正文零漂移时停止受影响操作并报告主控。
 - 当前状态：`PM-004_FINAL_PASS / FREEZE_AUTHORIZED`；规范仍 `CANDIDATE/NOT_EFFECTIVE`，直到冻结核验、`main` 合并及远端核验通过。`main` 合并前须复核当时分支祖先关系与拟合并全差异，不覆盖较新 `main` 导航或其他任务材料；失败标记 `GITHUB_SYNC_PENDING`。
+
+
+## 18. 2026-12-14 Asia/Taipei · PM-004 正式冻结执行（PM-004-FROZEN-01）
+
+- 事件 ID：`PM-004-FROZEN-01`；任务 ID：`PM-004`；类型：机械冻结升格（status-only promotion）；前序事件：`PM-004-OWNER-FINAL-PASS-01`（裁决与授权归档 `af59cf7f12af35984d4c4ba53f288b29c46d6c9c`，已独立远端读回）。
+- 执行者与身份：负责人指定事务执行者 `DeepSeek 4.1 Flash 1017`（实际宿主登记 `DeepSeek-Flash`／内部键 dfmodel，Qoder CN Desktop 0.6.8，会话 `bbe44eec-f9fe-4e30-a7a2-6d73c2e25241`；「4.1/1017」子版本宿主未暴露 `UNKNOWN`；额度 `UNKNOWN`）。执行时远端 `docs/pm-004` HEAD `32a7da6f529f58c3fcda6dcd1d7844b13d8ab67e`；负责人同次裁决已授权 GPT-6.2 主控完成冻结及合并任务书制定，但执行时未存在独立任务书文件；执行者依据负责人明确授权（PM-002 §3 权限来源）与 §13 已批准白名单执行，并在此如实记录。独立复审关系不因冻结/合并不变。
+- 授权与白名单核验：仅执行 §13 白名单差异——`POLICY.md` 唯一状态行 `状态展示：CANDIDATE` → `状态展示：FROZEN`（全文件唯一，1 处）；`TASK.md` 追加 §17/§18（既有前缀零修改）；新增 [FROZEN_BASELINE.md](FROZEN_BASELINE.md)。未修改 `main` 根导航、`AGENTS.md`、PM-002 协议、业务、测试、历史审核原件或其他任务材料。
+- 静态工程核验：①逆转换（`FROZEN`→`CANDIDATE`）后 `POLICY.md` 与固定候选 blob `d6efad33c2a79241e9a4820d9ecfc0c1e2275fad` 逐字节一致（sha256 `adaebafeae50f11aabb60a67d00b718e2a767b7c638565327a0e9a03f06e8757`）；②原首轮报告 blob `ae6170ea...` 与 R1 复审报告 blob `e5b018b16785cb0f7580b1c7288e99a17a20b9be` 零修改；③固定候选至冻结提交全量 diff 仅含上述白名单项；④`docs/pm-004` 对 `main` 合并基 `e91c378c...` 的全部差异仅在 `reports/project-governance/PM-004/**`，未触及 `main` 较新根导航与其他任务指针，预期合并无冲突、无覆盖。未执行构建/业务回归/真机（`NOT_RUN`）。
+- 保留事项：原首轮 `REWORK_REQUIRED` 历史、SHA 勘误、全部 `NOT_RUN` 与非阻断观察保留（详见 [FROZEN_BASELINE.md §5](FROZEN_BASELINE.md)）。`BE-010` 继续暂停。
+- 当前状态：`PM-004_FROZEN / MAIN_MERGE_PENDING`；规范在分支内展示 `FROZEN`，全仓生效待 `main` 合并及远端核验（`PM-004-MERGE-VERIFIED-01`）。冻结提交以正常单父提交、非强推推送并独立读回；失败标记 `GITHUB_SYNC_PENDING` 并停止受影响操作。

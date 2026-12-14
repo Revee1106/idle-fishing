@@ -1,6 +1,6 @@
 # PM-004 · 可玩版本优先、风险分级与分级验收规范
 
-状态展示：CANDIDATE
+状态展示：FROZEN
 
 本文件是 PM-004 唯一规范候选正文，依据 [TASK.md §7](TASK.md) 的 PM-004-OWNER-POLICY-AUTH-01。输入：TASK.md 原 G1–G5 与产品路线；[FE-UI-001 分级验收草案 v0.1](https://github.com/Revee1106/idle-fishing/blob/82b483af38bfb80ff3e914a01440ab9105491c32/reports/frontend/FE-UI-001/TIERED_ACCEPTANCE_DRAFT.md)。是否正式生效由独立审核、负责人裁决、正式冻结记录及实际 main 合并核验共同决定；未满足条件前尚未生效。现行 PM-001/PM-002、AGENTS、冻结契约、既有正式门禁与已授权任务书继续有效。本规范只补充开发风险判断与新任务验收范围制定方法；冲突时不得用本规范扩大授权或弱化上位约束。正式生效需独立审核、负责人裁决、冻结及另行 main 合并和远端核验。
 
