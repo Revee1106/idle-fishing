@@ -1,0 +1,85 @@
+{
+  "steps": [
+    {
+      "name": "caught",
+      "at": "2026-12-14T04:52:07.954Z",
+      "count": 2
+    },
+    {
+      "name": "buy-entry",
+      "at": "2026-12-14T04:52:11.025Z",
+      "text": "购买(30金)",
+      "gold": "350",
+      "tanks": []
+    },
+    {
+      "name": "buy-dialog",
+      "at": "2026-12-14T04:52:12.514Z",
+      "dialog": {
+        "visible": true,
+        "title": "购买观赏鱼缸确认",
+        "body": "型号：基础淡水缸（将置于 #1 缸位）\n水域与容量：淡水 · 5 空间 · 单鱼承重上限 250g\n价格：30 金币（当前持有 350 金币）\n当前解锁资格：满足条件\n\n说明：鱼缸用于展示捕获的鱼获，不产生挂机金币或经验加成。",
+        "hasCancel": true
+      }
+    },
+    {
+      "name": "tank-bought",
+      "at": "2026-12-14T04:52:15.210Z",
+      "gold": "320",
+      "tanks": [
+        {
+          "id": "6e3f13fc-a556-4899-809e-97fba4124d6e:tank:3",
+          "typeId": "tank.basic",
+          "slot": 1,
+          "usedSpace": "0",
+          "totalSpace": "5",
+          "fishCount": 0
+        }
+      ],
+      "cmd": "BUY_TANK",
+      "ok": true
+    },
+    {
+      "name": "move-entry",
+      "at": "2026-12-14T04:52:15.963Z",
+      "found": true,
+      "whCount": 2,
+      "tanks": [
+        {
+          "id": "6e3f13fc-a556-4899-809e-97fba4124d6e:tank:3",
+          "typeId": "tank.basic",
+          "slot": 1,
+          "usedSpace": "0",
+          "totalSpace": "5",
+          "fishCount": 0
+        }
+      ]
+    },
+    {
+      "name": "moved",
+      "at": "2026-12-14T04:52:18.215Z",
+      "settled": true,
+      "tanks": [
+        {
+          "id": "6e3f13fc-a556-4899-809e-97fba4124d6e:tank:3",
+          "typeId": "tank.basic",
+          "slot": 1,
+          "usedSpace": "3",
+          "totalSpace": "5",
+          "fishCount": 1
+        }
+      ],
+      "whCount": 1,
+      "cmd": "MOVE_FISH",
+      "ok": true,
+      "err": null
+    }
+  ],
+  "shots": [
+    "01-aquarium-before.png",
+    "02-tank-buy-dialog.png",
+    "03-tank-bought.png",
+    "04-fish-in-tank.png"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,632 @@
+{
+  "scenario": "d3-core-v2",
+  "startedAtUtc": "2026-12-14T03:53:49.571Z",
+  "build": "E:/idle-fishing-fe-ui-001-checkpoint-d-build/apps/game-client/build/web-mobile-fe003-dev",
+  "steps": [
+    {
+      "name": "init",
+      "at": "2026-12-14T03:53:56.875Z",
+      "initResult": {
+        "ok": true,
+        "data": {
+          "state": "RUNNING",
+          "revision": "0",
+          "reportIds": []
+        }
+      },
+      "player": {
+        "revision": "3",
+        "level": "1",
+        "xpInLevel": "0",
+        "nextXp": "50",
+        "unspent": "0",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "effectiveStats": {
+          "strength": "0",
+          "skill": "10",
+          "agility": "10",
+          "perception": "10",
+          "luck": "10"
+        },
+        "gold": "300",
+        "offlineAllowanceMs": 28800000,
+        "nextOfflineExtensionMs": 0,
+        "speedUntil": 0,
+        "paidResetCost": "50",
+        "freeResetAvailable": true
+      },
+      "fishing": {
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "preferredBaitId": "bait.free",
+        "progress": 0,
+        "enabled": false
+      },
+      "inventory": {
+        "rods": [
+          "rod.basic"
+        ],
+        "lines": [
+          "line.basic"
+        ],
+        "reusableBaits": [],
+        "baitStock": {},
+        "warehouseTierId": "warehouse.0",
+        "capacity": 8,
+        "count": 0
+      },
+      "reports": [],
+      "ticker": true,
+      "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+      "persistenceStatus": "READY"
+    },
+    {
+      "name": "fishing-cycles",
+      "at": "2026-12-14T03:55:16.678Z",
+      "cycles": [
+        {
+          "cycle": 1,
+          "catches": "2",
+          "phaseAtStop": "IDLE",
+          "phaseAfterStop": "IDLE",
+          "reportsBeforeReopen": [],
+          "newestId": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "totalReports": 1,
+          "fishingMs": null,
+          "successesInReport": null,
+          "goldIn": null,
+          "goldOut": null,
+          "xp": null,
+          "goldAfter": "350",
+          "level": "3",
+          "baitStock": {}
+        },
+        {
+          "cycle": 2,
+          "catches": "2",
+          "phaseAtStop": "IDLE",
+          "phaseAfterStop": "IDLE",
+          "reportsBeforeReopen": [
+            "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+          ],
+          "newestId": "c46ed26c-dc84-4955-8422-ca68107a285d:report:4",
+          "totalReports": 2,
+          "fishingMs": null,
+          "successesInReport": null,
+          "goldIn": null,
+          "goldOut": null,
+          "xp": null,
+          "goldAfter": "400",
+          "level": "4",
+          "baitStock": {}
+        },
+        {
+          "cycle": 3,
+          "catches": "2",
+          "phaseAtStop": "IDLE",
+          "phaseAfterStop": "IDLE",
+          "reportsBeforeReopen": [
+            "c46ed26c-dc84-4955-8422-ca68107a285d:report:4",
+            "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+          ],
+          "newestId": "c46ed26c-dc84-4955-8422-ca68107a285d:report:5",
+          "totalReports": 3,
+          "fishingMs": null,
+          "successesInReport": null,
+          "goldIn": null,
+          "goldOut": null,
+          "xp": null,
+          "goldAfter": "400",
+          "level": "4",
+          "baitStock": {
+            "bait.consumable": "5"
+          }
+        },
+        {
+          "cycle": 4,
+          "catches": "1",
+          "phaseAtStop": "IDLE",
+          "phaseAfterStop": "IDLE",
+          "reportsBeforeReopen": [
+            "c46ed26c-dc84-4955-8422-ca68107a285d:report:5",
+            "c46ed26c-dc84-4955-8422-ca68107a285d:report:4",
+            "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+          ],
+          "newestId": "c46ed26c-dc84-4955-8422-ca68107a285d:report:6",
+          "totalReports": 4,
+          "fishingMs": null,
+          "successesInReport": null,
+          "goldIn": null,
+          "goldOut": null,
+          "xp": null,
+          "goldAfter": "400",
+          "level": "4",
+          "baitStock": {
+            "bait.consumable": "5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "reports-page-initial",
+      "at": "2026-12-14T03:55:19.431Z",
+      "buttons": [
+        {
+          "name": "HeaderPlayerPill",
+          "text": "Lv.4",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_reports",
+          "text": "简报",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_policies",
+          "text": "策略",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_ads",
+          "text": "权益",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_home",
+          "text": "垂钓",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_warehouse",
+          "text": "鱼护",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_gear",
+          "text": "钓具",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_shop",
+          "text": "商店",
+          "enabled": true
+        },
+        {
+          "name": "NavBtn_collection",
+          "text": "收藏",
+          "enabled": true
+        },
+        {
+          "name": "BtnRepFirst",
+          "text": "最新首页",
+          "enabled": false
+        },
+        {
+          "name": "BtnRepNext",
+          "text": "更早一页",
+          "enabled": true
+        },
+        {
+          "name": "BtnRepPrevItem",
+          "text": "上一份",
+          "enabled": true
+        },
+        {
+          "name": "BtnRepNextItem",
+          "text": "下一份",
+          "enabled": true
+        },
+        {
+          "name": "BtnRepInspectDetail",
+          "text": "完整明细",
+          "enabled": true
+        },
+        {
+          "name": "BtnSaveRecoverStd",
+          "text": "执行标准恢复",
+          "enabled": false
+        },
+        {
+          "name": "BtnSaveConfirmCorrupt",
+          "text": "确认损坏标记受控恢复",
+          "enabled": false
+        },
+        {
+          "name": "BtnSaveRequestDelete",
+          "text": "删除当前存档（需二次确认）",
+          "enabled": true
+        },
+        {
+          "name": "BtnSaveStartNewGame",
+          "text": "开始新游戏（仅 DELETED）",
+          "enabled": false
+        }
+      ],
+      "panels": {
+        "persistenceStatus": "READY",
+        "canRecoverStandard": false,
+        "canConfirmCorruptMarker": false,
+        "canStartNewGame": false,
+        "canRequestDelete": true,
+        "reportCount": 4,
+        "reportStaleResetCount": 0,
+        "selectedReportId": "c46ed26c-dc84-4955-8422-ca68107a285d:report:6",
+        "reportPageIndex": 0,
+        "reportTotalPages": 2,
+        "reportSnapshotRevision": "108",
+        "reportSnapshotIdentityKey": "[\"EXPLICIT_DEV_REAL_ENGINE\",\"1\",\"c46ed26c-dc84-4955-8422-ca68107a285d\"]",
+        "reportSnapshotStatus": "READY",
+        "reportSnapshotIsStale": false,
+        "reportStaleRetryCount": 0,
+        "reportScanCount": 5,
+        "lastReportScanFailureReason": null,
+        "lastReportScanErrorCode": null
+      }
+    },
+    {
+      "name": "paginate-first",
+      "at": "2026-12-14T03:55:21.127Z",
+      "trail": [
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:6",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+      ],
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "page": 1,
+      "totalPages": 2
+    },
+    {
+      "name": "fourth-report-selected",
+      "at": "2026-12-14T03:55:21.572Z",
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "publicReports": [
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:6",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:5",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:4",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+      ],
+      "isOldest": true
+    },
+    {
+      "name": "stable-reading-10s",
+      "at": "2026-12-14T03:55:33.400Z",
+      "selStable": true,
+      "tickAdvanced": true,
+      "revAdvanced": true,
+      "samples": [
+        {
+          "t": 0,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "117",
+          "tickCount": 25,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 1,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "121",
+          "tickCount": 29,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 2,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "125",
+          "tickCount": 33,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 3,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "130",
+          "tickCount": 38,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 4,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "134",
+          "tickCount": 42,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 5,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "138",
+          "tickCount": 46,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 6,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "143",
+          "tickCount": 51,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 7,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "147",
+          "tickCount": 55,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 8,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "151",
+          "tickCount": 59,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 9,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "155",
+          "tickCount": 63,
+          "ticker": true,
+          "reset": 0
+        },
+        {
+          "t": 10,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "revision": "160",
+          "tickCount": 68,
+          "ticker": true,
+          "reset": 0
+        }
+      ],
+      "assetsUnchanged": false
+    },
+    {
+      "name": "detail-open",
+      "at": "2026-12-14T03:55:34.794Z",
+      "dialog": {
+        "visible": true,
+        "title": "离线垂钓简报明细 · c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+        "body": "有效垂钓：0秒 | 暂停：7秒 | 超上限：0秒\n抛竿尝试：0 次 | 成功上钩：0 条 | 空竿：0 次\n获得经验：+0 XP（升级 +0）\n报告金币收入：+0 金 | 支出：-0 金（其中自动售鱼 0 金）\n报告期鱼获估值：0 金 | 当前实时余额：400 金\n消耗鱼饵：仅免费饵或无消耗\n鱼饵溢出记录：无溢出\n广告奖励锁值：0 金（基数 0 金，已领=false；BE-010 暂停暂不开放领取）",
+        "hasCancel": false
+      },
+      "buttons": [
+        "Lv.4",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "知道了",
+        "最新首页",
+        "已到末页",
+        "上一份",
+        "下一份",
+        "完整明细",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）"
+      ]
+    },
+    {
+      "name": "detail-close",
+      "at": "2026-12-14T03:55:36.229Z",
+      "closedButton": "知道了",
+      "dialog": {
+        "visible": false,
+        "title": "离线垂钓简报明细 · c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+        "body": "有效垂钓：0秒 | 暂停：7秒 | 超上限：0秒\n抛竿尝试：0 次 | 成功上钩：0 条 | 空竿：0 次\n获得经验：+0 XP（升级 +0）\n报告金币收入：+0 金 | 支出：-0 金（其中自动售鱼 0 金）\n报告期鱼获估值：0 金 | 当前实时余额：400 金\n消耗鱼饵：仅免费饵或无消耗\n鱼饵溢出记录：无溢出\n广告奖励锁值：0 金（基数 0 金，已领=false；BE-010 暂停暂不开放领取）",
+        "hasCancel": false
+      },
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+    },
+    {
+      "name": "paginate-second",
+      "at": "2026-12-14T03:55:37.457Z",
+      "trail": [
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+      ],
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "page": 1,
+      "totalPages": 2
+    },
+    {
+      "name": "return-and-repaginate",
+      "at": "2026-12-14T03:55:37.457Z",
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "sameAsBefore": true
+    },
+    {
+      "name": "paginate-during-fishing",
+      "at": "2026-12-14T03:55:40.172Z",
+      "trail": [
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+      ],
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "page": 1,
+      "totalPages": 2
+    },
+    {
+      "name": "reading-while-fishing",
+      "at": "2026-12-14T03:55:49.453Z",
+      "prePhase": "IDLE",
+      "samples": [
+        {
+          "t": 0,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "tick": 91,
+          "phase": "FIGHTING"
+        },
+        {
+          "t": 1,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "tick": 91,
+          "phase": "FIGHTING"
+        },
+        {
+          "t": 2,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "tick": 94,
+          "phase": "PAUSED"
+        },
+        {
+          "t": 3,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "tick": 98,
+          "phase": "PAUSED"
+        },
+        {
+          "t": 4,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "tick": 103,
+          "phase": "PAUSED"
+        },
+        {
+          "t": 5,
+          "sel": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+          "tick": 107,
+          "phase": "PAUSED"
+        }
+      ],
+      "stopPhase": "IDLE",
+      "successes": "8",
+      "reports": [
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:6",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:5",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:4",
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+      ]
+    },
+    {
+      "name": "paginate-resize",
+      "at": "2026-12-14T03:55:51.377Z",
+      "trail": [
+        "c46ed26c-dc84-4955-8422-ca68107a285d:report:2"
+      ],
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "page": 1,
+      "totalPages": 2
+    },
+    {
+      "name": "viewport-430x900",
+      "at": "2026-12-14T03:55:52.473Z",
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "hasDetail": true
+    },
+    {
+      "name": "viewport-360x640",
+      "at": "2026-12-14T03:55:54.109Z",
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "hasDetail": true
+    },
+    {
+      "name": "viewport-320x568",
+      "at": "2026-12-14T03:55:55.484Z",
+      "selected": "c46ed26c-dc84-4955-8422-ca68107a285d:report:2",
+      "hasDetail": true
+    },
+    {
+      "name": "delete-entry",
+      "at": "2026-12-14T03:56:11.509Z",
+      "found": true,
+      "text": "删除当前存档（需二次确认）"
+    },
+    {
+      "name": "delete-dialog",
+      "at": "2026-12-14T03:56:12.792Z",
+      "dialog": {
+        "visible": true,
+        "title": "⚠ 危险操作：确认永久删除存档",
+        "body": "删除存档后当前所有金币、鱼获、装备、图鉴与纪录将不可逆清空！\n存储域：dev.fe003.web.persistent\n世代 / 版本：1/c46ed26c-dc84-4955-8422-ca68107a285d | rev=36\n证据指纹：d60c343bf076cdb1...\n确认截止时间戳：1797220632005\n\n删除完成后将进入 DELETED 态，不会自动建档，需手动点击“开始新游戏”。",
+        "hasCancel": true
+      },
+      "buttons": [
+        "Lv.5",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "取消删除",
+        "确认永久删除",
+        "最新首页",
+        "已到末页",
+        "上一份",
+        "下一份",
+        "完整明细",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）"
+      ]
+    },
+    {
+      "name": "delete-cancel",
+      "at": "2026-12-14T03:56:14.530Z",
+      "dialogVisible": false,
+      "reportsKept": 4,
+      "gold": "400"
+    },
+    {
+      "name": "delete-confirm-dialog",
+      "at": "2026-12-14T03:56:15.765Z",
+      "dialog": {
+        "visible": true,
+        "title": "⚠ 危险操作：确认永久删除存档",
+        "body": "删除存档后当前所有金币、鱼获、装备、图鉴与纪录将不可逆清空！\n存储域：dev.fe003.web.persistent\n世代 / 版本：1/c46ed26c-dc84-4955-8422-ca68107a285d | rev=36\n证据指纹：d60c343bf076cdb1...\n确认截止时间戳：1797220635032\n\n删除完成后将进入 DELETED 态，不会自动建档，需手动点击“开始新游戏”。",
+        "hasCancel": true
+      },
+      "confirmText": "确认永久删除"
+    }
+  ],
+  "screenshots": [
+    "01-home-initial-430x900.png",
+    "02-home-after-4-cycles-430x900.png",
+    "03-reports-page-initial-430x900.png",
+    "04-reports-4th-430x900.png",
+    "05-reports-reading-430x900.png",
+    "06-report-detail-430x900.png",
+    "07-home-after-reading-while-fishing-430x900.png",
+    "08-reports-430x900.png",
+    "08-reports-360x640.png",
+    "08-reports-320x568.png",
+    "10-page-垂钓-430x900.png",
+    "10-page-钓具-430x900.png",
+    "10-page-商店-430x900.png",
+    "10-page-鱼护-430x900.png",
+    "10-page-收藏-430x900.png",
+    "10-page-权益-430x900.png",
+    "10-page-策略-430x900.png",
+    "10-page-简报-430x900.png",
+    "11-delete-dialog-430x900.png"
+  ],
+  "fatals": [],
+  "url": "http://127.0.0.1:60704/",
+  "status": "ERROR",
+  "error": "Cannot read properties of null (reading 'gold')",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

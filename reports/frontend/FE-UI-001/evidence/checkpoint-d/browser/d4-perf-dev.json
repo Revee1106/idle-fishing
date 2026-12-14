@@ -1,0 +1,57 @@
+{
+  "scenario": "d4-perf-dev",
+  "build": "E:/idle-fishing-fe-ui-001-checkpoint-d-build/apps/game-client/build/web-mobile-fe003-dev",
+  "load": {
+    "coldReadyMs": 11094,
+    "warmReadyMs": 18822
+  },
+  "fps": {
+    "frames": 166,
+    "windowMs": 10000,
+    "avgFrameMs": 60.35,
+    "p95FrameMs": 83.2,
+    "approxFps": 16.6
+  },
+  "memory": {
+    "usedJSHeapMB": 20.4
+  },
+  "interaction": [
+    {
+      "target": "shop",
+      "ms": 1135,
+      "ok": true
+    },
+    {
+      "target": "warehouse",
+      "ms": 556,
+      "ok": true
+    },
+    {
+      "target": "reports",
+      "ms": 881,
+      "ok": true
+    },
+    {
+      "target": "home",
+      "ms": 586,
+      "ok": true
+    },
+    {
+      "target": "start-fishing",
+      "ms": 3915,
+      "ok": true
+    },
+    {
+      "target": "stop-fishing-settle",
+      "ms": 21523,
+      "ok": false
+    }
+  ],
+  "background": {
+    "awayMs": 8000,
+    "resumeMs": 23161,
+    "tickerResumed": true,
+    "reportsAfter": 2
+  },
+  "status": "OK"
+}

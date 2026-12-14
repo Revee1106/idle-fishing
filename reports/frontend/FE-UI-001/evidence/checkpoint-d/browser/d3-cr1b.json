@@ -1,0 +1,479 @@
+{
+  "scenario": "d3-cr1b-v3",
+  "startedAtUtc": "2026-12-14T04:07:49.863Z",
+  "build": "E:/idle-fishing-fe-ui-001-checkpoint-d-build/apps/game-client/build/web-mobile-fe003-dev",
+  "steps": [
+    {
+      "name": "boot",
+      "at": "2026-12-14T04:07:57.722Z",
+      "tickerRunning": true,
+      "tickCount": 7,
+      "route": "home",
+      "bindingMode": "EXPLICIT_DEV_REAL_ENGINE",
+      "persistenceStatus": "READY",
+      "gold": "300"
+    },
+    {
+      "name": "expand-entry",
+      "at": "2026-12-14T04:07:58.613Z",
+      "found": true,
+      "text": "+ 扩容",
+      "gold": "300"
+    },
+    {
+      "name": "expand-dialog",
+      "at": "2026-12-14T04:07:59.891Z",
+      "dialog": {
+        "visible": false,
+        "title": "",
+        "body": "",
+        "hasCancel": true
+      },
+      "buttons": [
+        "购买 ×1 (10金)",
+        "购买 ×5",
+        "扩容鱼护 → 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "name": "expanded",
+      "at": "2026-12-14T04:07:59.975Z",
+      "capacity": 8,
+      "tier": "warehouse.0",
+      "gold": "300"
+    },
+    {
+      "name": "leave-while-fishing-cycles",
+      "at": "2026-12-14T04:10:03.281Z",
+      "cycles": [
+        {
+          "cycle": 1,
+          "awayMs": 25064,
+          "phaseDuringRun": "FIGHTING",
+          "succeededBeforeLeave": "2",
+          "newestId": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+          "reportKeys": [
+            "id",
+            "sessionId",
+            "startedAt",
+            "endedAt",
+            "deadline",
+            "acc",
+            "adEligibleGold",
+            "adRewardGold",
+            "claimExpiresAt",
+            "adClaimed",
+            "configVersion"
+          ],
+          "acc": {
+            "fishingMs": 9835,
+            "pausedMs": 1960,
+            "lostMs": 0,
+            "attempts": "4",
+            "completedAttempts": "5",
+            "successes": "5",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "384",
+            "levels": "2",
+            "goldIn": "0",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "0",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "226",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [
+              "525ed3a7-a960-4299-aba6-0fa79ffbc31b:archive:4",
+              "525ed3a7-a960-4299-aba6-0fa79ffbc31b:archive:5",
+              "525ed3a7-a960-4299-aba6-0fa79ffbc31b:archive:6",
+              "525ed3a7-a960-4299-aba6-0fa79ffbc31b:archive:8"
+            ],
+            "discoveryIds": [],
+            "achievementIds": [
+              "achievement.catch5"
+            ]
+          },
+          "total": 1,
+          "gold": "400",
+          "level": "5",
+          "xp": "120",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8
+          }
+        },
+        {
+          "cycle": 2,
+          "awayMs": 16818,
+          "phaseDuringRun": "PAUSED",
+          "succeededBeforeLeave": "8",
+          "newestId": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:4",
+          "reportKeys": [
+            "id",
+            "sessionId",
+            "startedAt",
+            "endedAt",
+            "deadline",
+            "acc",
+            "adEligibleGold",
+            "adRewardGold",
+            "claimExpiresAt",
+            "adClaimed",
+            "configVersion"
+          ],
+          "acc": {
+            "fishingMs": 0,
+            "pausedMs": 13428,
+            "lostMs": 0,
+            "attempts": "0",
+            "completedAttempts": "0",
+            "successes": "0",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "0",
+            "levels": "0",
+            "goldIn": "0",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "0",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "0",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [],
+            "discoveryIds": [],
+            "achievementIds": []
+          },
+          "total": 2,
+          "gold": "400",
+          "level": "5",
+          "xp": "120",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8
+          }
+        },
+        {
+          "cycle": 3,
+          "awayMs": 18026,
+          "phaseDuringRun": "PAUSED",
+          "succeededBeforeLeave": "8",
+          "newestId": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:5",
+          "reportKeys": [
+            "id",
+            "sessionId",
+            "startedAt",
+            "endedAt",
+            "deadline",
+            "acc",
+            "adEligibleGold",
+            "adRewardGold",
+            "claimExpiresAt",
+            "adClaimed",
+            "configVersion"
+          ],
+          "acc": {
+            "fishingMs": 0,
+            "pausedMs": 13464,
+            "lostMs": 0,
+            "attempts": "0",
+            "completedAttempts": "0",
+            "successes": "0",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "0",
+            "levels": "0",
+            "goldIn": "0",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "0",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "0",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [],
+            "discoveryIds": [],
+            "achievementIds": []
+          },
+          "total": 3,
+          "gold": "400",
+          "level": "5",
+          "xp": "120",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8
+          }
+        },
+        {
+          "cycle": 4,
+          "awayMs": 17308,
+          "phaseDuringRun": "PAUSED",
+          "succeededBeforeLeave": "8",
+          "newestId": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:6",
+          "reportKeys": [
+            "id",
+            "sessionId",
+            "startedAt",
+            "endedAt",
+            "deadline",
+            "acc",
+            "adEligibleGold",
+            "adRewardGold",
+            "claimExpiresAt",
+            "adClaimed",
+            "configVersion"
+          ],
+          "acc": {
+            "fishingMs": 0,
+            "pausedMs": 13748,
+            "lostMs": 0,
+            "attempts": "0",
+            "completedAttempts": "0",
+            "successes": "0",
+            "failures": {
+              "STRENGTH": "0",
+              "HOOK": "0",
+              "LINE_PHYSICAL": "0",
+              "ROD_PHYSICAL": "0",
+              "LINE_OPERATION": "0",
+              "ROD_OPERATION": "0"
+            },
+            "empty": "0",
+            "replacement": "0",
+            "xp": "0",
+            "levels": "0",
+            "goldIn": "0",
+            "goldOut": "0",
+            "newFishAutoSaleGold": "0",
+            "consumedBaitReferenceGold": "0",
+            "fishValueGold": "0",
+            "baitUsed": {},
+            "baitBought": {},
+            "baitOverflow": {},
+            "highlightArchiveIds": [],
+            "discoveryIds": [],
+            "achievementIds": []
+          },
+          "total": 4,
+          "gold": "400",
+          "level": "5",
+          "xp": "120",
+          "inventory": {
+            "rods": [
+              "rod.basic"
+            ],
+            "lines": [
+              "line.basic"
+            ],
+            "reusableBaits": [],
+            "baitStock": {
+              "bait.consumable": "5"
+            },
+            "warehouseTierId": "warehouse.0",
+            "capacity": 8,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "name": "first-click-oldest",
+      "at": "2026-12-14T04:10:06.928Z",
+      "trail": [
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:6",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3"
+      ],
+      "selected": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+      "isOldest": true,
+      "publicIds": [
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:6",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:5",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:4",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3"
+      ],
+      "pageIndex": 1,
+      "totalPages": 2
+    },
+    {
+      "name": "stable-reading",
+      "at": "2026-12-14T04:10:19.664Z",
+      "durationMs": 11000,
+      "selStable": true,
+      "tickAdvance": true,
+      "revAdvance": true,
+      "assetsUnchanged": true,
+      "sample0": {
+        "t": 0,
+        "sel": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+        "revision": "190",
+        "tickCount": 143,
+        "ticker": true,
+        "phase": "IDLE"
+      },
+      "sample10": {
+        "t": 10,
+        "sel": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+        "revision": "234",
+        "tickCount": 187,
+        "ticker": true,
+        "phase": "IDLE"
+      }
+    },
+    {
+      "name": "detail",
+      "at": "2026-12-14T04:10:21.375Z",
+      "title": "离线垂钓简报明细 · 525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+      "body": "有效垂钓：9秒 | 暂停：1秒 | 超上限：0秒\n抛竿尝试：4 次 | 成功上钩：5 条 | 空竿：0 次\n获得经验：+384 XP（升级 +2）\n报告金币收入：+0 金 | 支出：-0 金（其中自动售鱼 0 金）\n报告期鱼获估值：226 金 | 当前实时余额：400 金\n消耗鱼饵：仅免费饵或无消耗\n鱼饵溢出记录：无溢出\n广告奖励锁值：0 金（基数 0 金，已领=false；BE-010 暂停暂不开放领取）"
+    },
+    {
+      "name": "detail-closed",
+      "at": "2026-12-14T04:10:22.715Z",
+      "dialogVisible": false,
+      "selected": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3"
+    },
+    {
+      "name": "return-repaginate",
+      "at": "2026-12-14T04:10:24.324Z",
+      "selected": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+      "sameAsBefore": true
+    },
+    {
+      "name": "delete-cancel",
+      "at": "2026-12-14T04:10:26.879Z",
+      "identityOld": "1/525ed3a7-a960-4299-aba6-0fa79ffbc31b | rev=36",
+      "reportsKept": 4,
+      "selectedAfterCancel": "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3",
+      "dialogVisible": false,
+      "gold": "400"
+    },
+    {
+      "name": "delete-confirmed",
+      "at": "2026-12-14T04:10:31.402Z",
+      "identityOld": "1/525ed3a7-a960-4299-aba6-0fa79ffbc31b | rev=36",
+      "reports": 0,
+      "playerNull": true,
+      "persistenceStatus": "DELETED",
+      "canStartNewGame": true,
+      "buttons": [
+        "Lv.-",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "最新首页",
+        "更早一页",
+        "上一份",
+        "下一份",
+        "完整明细",
+        "执行标准恢复",
+        "确认损坏标记受控恢复",
+        "删除当前存档（需二次确认）",
+        "开始新游戏（仅 DELETED）"
+      ]
+    },
+    {
+      "name": "new-generation",
+      "at": "2026-12-14T04:10:36.406Z",
+      "gold": "300",
+      "level": "1",
+      "reports": 0,
+      "persistenceStatus": "READY",
+      "identity": {
+        "generation": "3",
+        "epoch": "358fac84-1fe5-4ea0-9d3f-ceb75e202d21"
+      },
+      "oldIdentity": "1/525ed3a7-a960-4299-aba6-0fa79ffbc31b | rev=36"
+    },
+    {
+      "name": "generation-isolation",
+      "at": "2026-12-14T04:11:07.079Z",
+      "newReportId": "358fac84-1fe5-4ea0-9d3f-ceb75e202d21:report:3",
+      "oldReportIds": [
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:6",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:5",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:4",
+        "525ed3a7-a960-4299-aba6-0fa79ffbc31b:report:3"
+      ],
+      "oldIdNotReused": true,
+      "prefix": "358fac84-1fe5-4ea0-9d3f-ceb75e202d21"
+    }
+  ],
+  "screenshots": [
+    "01-home-430x900.png",
+    "02-report-4th-430x900.png",
+    "03-reading-10s-430x900.png",
+    "04-detail-430x900.png",
+    "05-deleted-430x900.png",
+    "06-new-generation-report-430x900.png"
+  ],
+  "fatals": [],
+  "url": "http://127.0.0.1:65160/",
+  "status": "PASS",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

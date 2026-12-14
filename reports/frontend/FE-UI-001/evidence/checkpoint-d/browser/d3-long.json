@@ -1,0 +1,325 @@
+{
+  "scenario": "d3-long",
+  "startedAtUtc": "2026-12-14T04:29:36.980Z",
+  "steps": [
+    {
+      "name": "boot",
+      "at": "2026-12-14T04:29:51.774Z",
+      "player": {
+        "revision": "7",
+        "level": "1",
+        "xpInLevel": "0",
+        "nextXp": "50",
+        "unspent": "0",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "effectiveStats": {
+          "strength": "0",
+          "skill": "10",
+          "agility": "10",
+          "perception": "10",
+          "luck": "10"
+        },
+        "gold": "300",
+        "offlineAllowanceMs": 28800000,
+        "nextOfflineExtensionMs": 0,
+        "speedUntil": 0,
+        "paidResetCost": "50",
+        "freeResetAvailable": true
+      },
+      "inventory": {
+        "rods": [
+          "rod.basic"
+        ],
+        "lines": [
+          "line.basic"
+        ],
+        "reusableBaits": [],
+        "baitStock": {},
+        "warehouseTierId": "warehouse.0",
+        "capacity": 8,
+        "count": 0
+      }
+    },
+    {
+      "name": "buy-x1",
+      "at": "2026-12-14T04:29:55.667Z",
+      "gold": [
+        "300",
+        "290"
+      ],
+      "bait": [
+        {},
+        {
+          "bait.consumable": "1"
+        }
+      ],
+      "cmd": "BUY",
+      "ok": true
+    },
+    {
+      "name": "buy-x5",
+      "at": "2026-12-14T04:29:57.834Z",
+      "gold": [
+        "290",
+        "240"
+      ],
+      "bait": [
+        {
+          "bait.consumable": "1"
+        },
+        {
+          "bait.consumable": "6"
+        }
+      ],
+      "cmd": "BUY",
+      "ok": true
+    },
+    {
+      "name": "gear-buttons",
+      "at": "2026-12-14T04:29:59.495Z",
+      "buttons": [
+        "Lv.1",
+        "简报",
+        "策略",
+        "权益",
+        "装备与钓场",
+        "角色成长",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "切换地区 ▸",
+        "已解锁(off)",
+        "更换钓竿 ▸(off)",
+        "更换鱼线 ▸(off)",
+        "更换鱼饵 ▸",
+        "应用当前配置",
+        "恢复首选鱼饵(off)",
+        "切换钓位 ▸"
+      ]
+    },
+    {
+      "name": "gear-apply",
+      "at": "2026-12-14T04:30:07.461Z",
+      "trail": [
+        {
+          "attempt": 0,
+          "applyText": "提交配置（校验提示）",
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "cmd": "CHANGE_SELECTION",
+          "ok": false,
+          "err": {
+            "code": "NOT_OWNED",
+            "detail": "selection is not admitted",
+            "retryable": false
+          }
+        },
+        {
+          "attempt": 1,
+          "applyText": "应用当前配置",
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.consumable"
+          },
+          "cmd": "CHANGE_SELECTION",
+          "ok": true,
+          "err": null
+        }
+      ],
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.consumable"
+      }
+    },
+    {
+      "name": "consumable-consumption",
+      "at": "2026-12-14T04:30:40.827Z",
+      "baitBefore": {
+        "bait.consumable": "5"
+      },
+      "baitAfter": {
+        "bait.consumable": "3"
+      },
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.consumable"
+      },
+      "successes": "8"
+    },
+    {
+      "name": "policies-save",
+      "at": "2026-12-14T04:30:47.596Z",
+      "toggle": "保护新纪录鱼",
+      "before": {
+        "retain": [],
+        "sell": [],
+        "overflow": "STOP",
+        "replenish": {
+          "enabled": false,
+          "batch": 1,
+          "reserveGold": "0",
+          "onInsufficient": "STOP"
+        }
+      },
+      "after": {
+        "retain": [
+          {
+            "id": "rule.retain.newRecord",
+            "enabled": true,
+            "predicate": {
+              "type": "NEW_RECORD"
+            }
+          }
+        ],
+        "sell": [],
+        "overflow": "STOP",
+        "replenish": {
+          "enabled": false,
+          "batch": 1,
+          "reserveGold": "0",
+          "onInsufficient": "STOP"
+        }
+      },
+      "changed": true,
+      "saveText": "保存并应用策略（SET_POLICIES）",
+      "cmd": "SET_POLICIES",
+      "ok": true,
+      "err": null
+    },
+    {
+      "name": "allocate",
+      "at": "2026-12-14T04:30:52.971Z",
+      "route": "stats",
+      "unspent": [
+        "20",
+        "19"
+      ],
+      "strength": [
+        "0",
+        "1"
+      ],
+      "cmd": "ALLOCATE",
+      "ok": true
+    },
+    {
+      "name": "warehouse-cards",
+      "at": "2026-12-14T04:30:55.256Z",
+      "cards": [
+        "● 普通@WhFishCard_0",
+        "● 普通@WhFishCard_1",
+        "● 普通@WhFishCard_2",
+        "● 普通@WhFishCard_3"
+      ],
+      "count": 8
+    },
+    {
+      "name": "locked",
+      "at": "2026-12-14T04:30:58.476Z",
+      "hasUnlock": true,
+      "buttons": [
+        "Lv.5",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "+ 扩容",
+        "待处理入护",
+        "出售待处理",
+        "继续垂钓",
+        "归属:全部",
+        "稀有:全部",
+        "排序:时间",
+        "● 普通",
+        "● 普通",
+        "● 普通",
+        "● 普通",
+        "首页(第1页)",
+        "下一页",
+        "上一条",
+        "下一条",
+        "详情档案",
+        "解除锁定",
+        "出售(需确认)",
+        "放入鱼缸",
+        "全选普通未锁鱼",
+        "批量出售 (0条)"
+      ]
+    },
+    {
+      "name": "batch-select",
+      "at": "2026-12-14T04:31:00.133Z",
+      "batchText": "批量出售 (3条)",
+      "count": 8
+    },
+    {
+      "name": "batch-cancel",
+      "at": "2026-12-14T04:31:05.888Z",
+      "quote": "即将出售 3 条普通未锁定鱼获\n当前后端单鱼报价合计：54 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+      "goldUnchanged": true,
+      "countUnchanged": true
+    },
+    {
+      "name": "batch-confirm",
+      "at": "2026-12-14T04:31:09.084Z",
+      "quote": "即将出售 3 条普通未锁定鱼获\n当前后端单鱼报价合计：54 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+      "goldBefore": "340",
+      "goldAfter": "340",
+      "countBefore": 8,
+      "countAfter": 8
+    },
+    {
+      "name": "expand-25",
+      "at": "2026-12-14T04:31:14.778Z",
+      "capacity": 25,
+      "tier": "warehouse.1",
+      "gold": "294",
+      "lastCommand": "EXPAND_WAREHOUSE",
+      "ok": true,
+      "err": null
+    }
+  ],
+  "shots": [
+    "01-shop-bought-430.png",
+    "02-gear-applied-430.png",
+    "03-policies-saved-430.png",
+    "04-stats-alloc-430.png",
+    "05-batch-confirm-dialog-430.png",
+    "06-batch-sold-430.png",
+    "07-expanded-25-430.png"
+  ],
+  "fatals": [
+    "stop settle",
+    "alloc button: BtnAlloc_strength missing"
+  ],
+  "status": "ERROR",
+  "error": "Timed out waiting for fill 25 full",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

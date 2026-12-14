@@ -1,0 +1,499 @@
+{
+  "scenario": "d3-flows",
+  "startedAtUtc": "2026-12-14T04:14:18.059Z",
+  "steps": [
+    {
+      "name": "boot",
+      "at": "2026-12-14T04:14:28.218Z",
+      "platinum": null,
+      "gold": "300"
+    },
+    {
+      "name": "shop-buttons",
+      "at": "2026-12-14T04:14:29.288Z",
+      "buttons": [
+        "Lv.1",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "全部商品",
+        "消耗鱼饵",
+        "钓具与拟饵",
+        "◀ 上项",
+        "下项 ▶",
+        "购买 ×1 (10金)",
+        "购买 ×5",
+        "▶ 精制红虫饵",
+        "高强编织线",
+        "金属亮片拟饵",
+        "进阶碳素竿",
+        "扩容鱼护 → 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "name": "shop-bait-category",
+      "at": "2026-12-14T04:14:30.997Z",
+      "buttons": [
+        "Lv.1",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "全部商品",
+        "消耗鱼饵",
+        "钓具与拟饵",
+        "◀ 上项(off)",
+        "下项 ▶(off)",
+        "购买 ×1 (10金)",
+        "购买 ×5",
+        "▶ 精制红虫饵",
+        "扩容鱼护 → 扩充鱼箱（25格）",
+        "扩容鱼缸槽位"
+      ]
+    },
+    {
+      "name": "buy-button",
+      "at": "2026-12-14T04:14:31.100Z",
+      "found": true,
+      "text": "购买 ×5",
+      "goldBefore": "300",
+      "baitBefore": {}
+    },
+    {
+      "name": "buy-x5-result",
+      "at": "2026-12-14T04:14:32.726Z",
+      "goldBefore": "300",
+      "goldAfter": "300",
+      "baitBefore": {},
+      "baitAfter": {},
+      "dialog": {
+        "visible": false,
+        "title": "",
+        "body": "",
+        "hasCancel": true
+      }
+    },
+    {
+      "name": "gear-buttons",
+      "at": "2026-12-14T04:14:34.438Z",
+      "buttons": [
+        "Lv.1",
+        "简报",
+        "策略",
+        "权益",
+        "装备与钓场",
+        "角色成长",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "切换地区 ▸",
+        "已解锁(off)",
+        "更换钓竿 ▸(off)",
+        "更换鱼线 ▸(off)",
+        "更换鱼饵 ▸",
+        "应用当前配置",
+        "恢复首选鱼饵(off)",
+        "切换钓位 ▸"
+      ]
+    },
+    {
+      "name": "gear-selection",
+      "at": "2026-12-14T04:14:37.858Z",
+      "regionButton": true,
+      "baitCycle": true,
+      "apply": null,
+      "before": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "afterCycle": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "afterApply": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "notices": []
+    },
+    {
+      "name": "bait-consumption",
+      "at": "2026-12-14T04:14:45.454Z",
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "baitBefore": {
+        "bait.consumable": "5"
+      },
+      "baitAfter": {
+        "bait.consumable": "5"
+      },
+      "successes": "1",
+      "whCount": 1
+    },
+    {
+      "name": "warehouse-buttons",
+      "at": "2026-12-14T04:14:46.967Z",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "+ 扩容",
+        "待处理入护(off)",
+        "出售待处理(off)",
+        "返回垂钓",
+        "归属:全部",
+        "稀有:全部",
+        "排序:时间",
+        "● 普通",
+        "首页(第1页)(off)",
+        "末页(off)",
+        "上一条(off)",
+        "下一条(off)",
+        "详情档案",
+        "手动锁定",
+        "出售选中",
+        "放入鱼缸",
+        "全选普通未锁鱼",
+        "批量出售 (0条)(off)"
+      ]
+    },
+    {
+      "name": "fish-lock",
+      "at": "2026-12-14T04:14:48.389Z",
+      "lockToggleVisible": true,
+      "toggleText": "手动锁定",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "+ 扩容",
+        "待处理入护(off)",
+        "出售待处理(off)",
+        "返回垂钓",
+        "归属:全部",
+        "稀有:全部",
+        "排序:时间",
+        "● 普通",
+        "首页(第1页)(off)",
+        "末页(off)",
+        "上一条(off)",
+        "下一条(off)",
+        "详情档案",
+        "手动锁定(off)",
+        "出售选中(off)",
+        "放入鱼缸(off)",
+        "全选普通未锁鱼",
+        "批量出售 (0条)(off)"
+      ]
+    },
+    {
+      "name": "batch-sell-entry",
+      "at": "2026-12-14T04:14:48.434Z",
+      "found": false,
+      "goldBefore": "300",
+      "whCount": 1
+    },
+    {
+      "name": "collection-buttons",
+      "at": "2026-12-14T04:14:49.770Z",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "图鉴与纪录",
+        "水族馆",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "自然图鉴",
+        "钓鱼纪录",
+        "成就探索",
+        "生涯统计",
+        "图鉴首页(off)",
+        "末页(off)",
+        "仅纪录页可查历史(off)",
+        "● 普通",
+        "◆ 优良",
+        "✦ 稀有",
+        "稀有:全部"
+      ]
+    },
+    {
+      "name": "collection-state",
+      "at": "2026-12-14T04:14:49.812Z",
+      "discoveries": [],
+      "achievements": [
+        "achievement.complex",
+        "achievement.catch1",
+        "achievement.catch5"
+      ],
+      "tanks": []
+    },
+    {
+      "name": "stats-page",
+      "at": "2026-12-14T04:14:51.528Z",
+      "unspent": "5",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "图鉴与纪录",
+        "水族馆",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "自然图鉴",
+        "钓鱼纪录",
+        "成就探索",
+        "生涯统计",
+        "已实时汇总(off)",
+        "无分页(off)",
+        "仅纪录页可查历史(off)"
+      ]
+    },
+    {
+      "name": "aquarium",
+      "at": "2026-12-14T04:14:53.390Z",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "图鉴与纪录",
+        "水族馆",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "#1 未购置(off)",
+        "#2 未购置(off)",
+        "#3 未购置(off)",
+        "需先购缸",
+        "展示空位",
+        "展示空位",
+        "从鱼护移入当前缸(off)",
+        "移回鱼护(off)",
+        "+ 扩充缸位",
+        "‹ 上一型号",
+        "下一型号 ›",
+        "购买(30金)",
+        "升级当前缸(off)"
+      ],
+      "tanks": []
+    },
+    {
+      "name": "policies-buttons",
+      "at": "2026-12-14T04:14:55.023Z",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "满仓时：满仓即暂停垂钓",
+        "保护新纪录鱼：关闭",
+        "自动售微小鱼：关闭",
+        "自动补饵：关闭",
+        "每次补货：1 个",
+        "保留底金：0 金",
+        "不足时：暂停垂钓",
+        "草稿无修改(off)",
+        "保存当前策略"
+      ]
+    },
+    {
+      "name": "policies-toggle",
+      "at": "2026-12-14T04:14:57.695Z",
+      "before": {
+        "retain": [],
+        "sell": [],
+        "overflow": "STOP",
+        "replenish": {
+          "enabled": false,
+          "batch": 1,
+          "reserveGold": "0",
+          "onInsufficient": "STOP"
+        }
+      },
+      "after": {
+        "retain": [],
+        "sell": [],
+        "overflow": "STOP",
+        "replenish": {
+          "enabled": false,
+          "batch": 1,
+          "reserveGold": "0",
+          "onInsufficient": "STOP"
+        }
+      },
+      "changed": false
+    },
+    {
+      "name": "ads-state",
+      "at": "2026-12-14T04:14:59.531Z",
+      "adOptions": [
+        {
+          "target": {
+            "kind": "SPEED"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE"
+        },
+        {
+          "target": {
+            "kind": "EXTENSION"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE",
+          "rewardPreview": "1800000"
+        },
+        {
+          "target": {
+            "kind": "RESET"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE"
+        },
+        {
+          "target": {
+            "kind": "BAIT",
+            "baitId": "bait.consumable"
+          },
+          "available": false,
+          "reason": "AD_UNAVAILABLE",
+          "rewardPreview": "5"
+        }
+      ]
+    },
+    {
+      "name": "ads-buttons",
+      "at": "2026-12-14T04:15:00.291Z",
+      "buttons": [
+        "Lv.2",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "查看新手垂钓小贴士（只读帮助）",
+        "暂未开放（BE-010 暂停）(off)",
+        "暂未开放（BE-010 暂停）(off)",
+        "暂未开放（可去成长页用免费/金币重置）(off)",
+        "暂无可领 / 未开放(off)",
+        "暂未开放（免费基础饵永久可用）(off)"
+      ],
+      "claimable": false
+    },
+    {
+      "name": "ads-tips",
+      "at": "2026-12-14T04:15:01.486Z",
+      "dialog": {
+        "visible": true,
+        "title": "垂钓小贴士（只读引导）",
+        "body": "1. 免费基础饵永久可用，即使耗尽付费鱼饵也不会卡死垂钓流程。\n2. 鱼护满仓时，可点击主页横幅进入「鱼护」，单条/全选普通未锁鱼获出售、移入鱼缸，或去「商店」扩充容量，清理出空位后点击「继续垂钓」即可恢复挂机。\n3. 前往更深水域前，请先在「钓具与钓场」查看实时线长与钓竿准入提示；升级可逐步解锁更多点位。\n4. 若有重要鱼获，建议在「鱼护」手动锁定或到「策略」开启保护，避免误售。",
+        "hasCancel": false
+      },
+      "routeAfter": "ads",
+      "gold": "300"
+    },
+    {
+      "name": "background-offline",
+      "at": "2026-12-14T04:15:32.803Z",
+      "phase": "PAUSED",
+      "reports": [
+        {
+          "id": "dec1a811-617a-4ef5-8749-076d04b404f6:report:4",
+          "ms": 9554,
+          "suc": "5"
+        }
+      ],
+      "gold": "350",
+      "level": "5",
+      "count": 8
+    },
+    {
+      "name": "reopen-persistence",
+      "at": "2026-12-14T04:15:45.571Z",
+      "gold": "350",
+      "level": "5",
+      "reports": 2,
+      "count": 8,
+      "identity": {
+        "generation": "1",
+        "epoch": "dec1a811-617a-4ef5-8749-076d04b404f6"
+      },
+      "phase": "PAUSED"
+    }
+  ],
+  "shots": [
+    "01-shop-430.png",
+    "02-shop-after-buy-430.png",
+    "03-gear-430.png",
+    "04-gear-after-apply-430.png",
+    "05-warehouse-430.png",
+    "08-collection-430.png",
+    "09-stats-430.png",
+    "11-aquarium-430.png",
+    "14-policies-430.png",
+    "15-policies-after-430.png",
+    "16-ads-430.png",
+    "17-after-reopen-430.png"
+  ],
+  "fatals": [],
+  "status": "PASS",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

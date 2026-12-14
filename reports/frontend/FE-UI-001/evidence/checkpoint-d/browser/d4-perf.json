@@ -1,0 +1,65 @@
+{
+  "scenario": "d4-perf",
+  "build": "E:/idle-fishing-fe-ui-001-checkpoint-d-build/apps/game-client/build/web-mobile",
+  "env": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "cores": 8,
+    "deviceMemory": null,
+    "dpr": 2
+  },
+  "load": {
+    "coldReadyMs": 7687,
+    "navigation": {
+      "domContentLoadedMs": 1421.199999999255,
+      "loadEventMs": 1421.5,
+      "transferSize": 2458,
+      "resourceCount": 59,
+      "resourceTransferBytes": 3539543,
+      "firstPaintMs": [
+        {
+          "name": "first-paint",
+          "startMs": 1388
+        }
+      ]
+    },
+    "warmReadyMs": 6606
+  },
+  "fps": {
+    "frames": 215,
+    "windowMs": 10000,
+    "avgFrameMs": 46.7,
+    "p95FrameMs": 66.7,
+    "maxFrameMs": 83.4,
+    "approxFps": 21.4
+  },
+  "memory": {
+    "usedJSHeapMB": 33,
+    "totalJSHeapMB": 41.1,
+    "jsHeapLimitMB": 4192
+  },
+  "interaction": {
+    "navLatency": [
+      {
+        "target": "shop",
+        "ms": 5377,
+        "ok": false
+      },
+      {
+        "target": "warehouse",
+        "ms": 5341,
+        "ok": false
+      },
+      {
+        "target": "reports",
+        "ms": 6404,
+        "ok": false
+      }
+    ]
+  },
+  "background": {
+    "simulatedViaViewportMinimize": true,
+    "resumeMs": 182,
+    "uiReady": true
+  },
+  "status": "OK"
+}

@@ -433,3 +433,28 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 同步与门禁：本事件以正常单父、非强制推送归档并独立读回；若推送或读回失败即标记 GITHUB_SYNC_PENDING 并停止 D1。除此之外无已知未同步事项。D 阶段全部实测 NOT_RUN。
 
 - 角色：Gemini 4 Neon (High)（实际会话 `6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5`，额度 UNKNOWN）仍为唯一 UI/图像/交互/表现层及专项测试实现者，本轮不启动；GPT-6.2 主控负责视觉复核、缺陷裁决与交付预审；正式独审 UNASSIGNED；DeepSeek 不承担设计、实现或独审。状态 `FE_UI_001_CHECKPOINT_D_AUTHORIZED / DEEPSEEK_HANDOVER`；保留全部历史未关闭事项、证据缺口与 NOT_RUN；BE-010 暂停，不启动独审、冻结、main 合并、tag 或发行。
+
+
+## FE-UI-001-DEEPSEEK-CHECKPOINT-D-DELIVERY-01 · 2026-12-14 14:04 Asia/Taipei
+
+- FE-UI-001 Checkpoint D 工程终验交付。执行者 DeepSeek-Flash（Qoder CN Desktop 0.6.8，宿主登记 `model: DeepSeek-Flash`／内部键 dfmodel，会话 `bbe44eec-f9fe-4e30-a7a2-6d73c2e25241`；指定模型 DeepSeek 4.1 Flash 1017，「4.1/1017」子版本宿主未暴露 → UNKNOWN；额度 UNKNOWN）。依据 [D 补充任务书](CHECKPOINT_D_DEEPSEEK_TASK.md)、[D 正式任务书](CHECKPOINT_D_TASK.md)、[TASK.md](TASK.md) 与 PM-002 §2–5；接手事件 `513b82aff267a05beea21326f829b2b5ba1aba66` 已独立读回。Gemini 4 Neon (High)（实际会话 `6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5`）仍为唯一实现者，本轮未启动整改；正式独审 UNASSIGNED；主控负责视觉复核与缺陷裁决。
+
+- **状态：`FE_UI_001_REWORK_REQUIRED`**。唯一实证缺陷：`web-mobile-fe001-dev` 构建在 Cocos「打包脚本」阶段确定性失败（wrapper exit 34 / Cocos raw 34，产物被清理；2/2 复现，与 C 阶段历史记录同源），六目标总控因此 OVERALL FAIL（其余五目标全部 PASS）。是否/如何整改待主控裁决；其余 D 必验项本轮实际通过。
+
+- 固定输入与工作区：候选 `7a634657e3d404ecef0137f70910b3de1aa7eea5` 在独立 detached 目录 `E:\idle-fishing-fe-ui-001-checkpoint-d-build`（tree `ef0815b3…`）真实构建，前后跟踪源码/测试零差异（dirty=0）。58 heads 复核（授权后新增 dev/fe-ui-001 自身推进），main `cffdf148…`、BE-010 `3337c93…` 暂停、BE-009/FE-003/UI-001/P0/PM-004 固定依赖均未变。E:\idle-fishing main@6115f52 仍为 origin/main 祖先未动；backend/frontend 未动；无 stash；Chrome 个人进程未触碰。
+
+- 构建与门禁：npm ci 0（4s）；typecheck:cocos 0（26s）；client typecheck 0（223s）。六目标：web-mobile 143 文件/4,082,150B/`5359731…`、wechatgame 155/3,994,108/`69e6738…`、fe003-dev 143/4,103,933/`20e5a49b…`、fe002-dev 25/2,802,076/`f51e4dfb…`、s0 154/3,505,600/`97953d57…`（历史未构建项本轮首次实际构建），fe001-dev FAIL。五份 provenance 的 frontendCandidateSha=7a634657、BE-009 指纹 verified。六目标总控 FAIL（仅 fe001-dev）；四目标隔离 structural PASS + full provenance PASS（finalArtifactIntegrityVerified=true）；微信静态 10/10；sync 160 文件（80+80）`3353d7f4…`、strict-cache VERIFIED；favicon.ico 404（历史保留）；历史测试后复验 digest 不变、dirty=0。
+
+- 测试：Node 11 组 142/142（36+32+19+11+6+5+5+3+6+13+6）；FE-UI-001 专项 33/33；Chrome 持久化 25/25、R2 10/10、R1 7/7、R3 RecoveryOwner GREEN 8/8；OBS-05 18/18（隔离副本，原件未覆盖）；R3 产物来源 11/11（5998s，含 Scenario 10 历史 1d7e7e8 反例真实执行）；正式产物 gate 对照 6/7（唯一 FAIL=fe001-dev）；X01 历史负向隔离实测 PASS（预期非零：exit 1，命中 DevConfigFixture 等泄漏）；`npm run verify:be009` 246/246 + Node/Cocos 消费者 + dist smoke，exit 0。历史报告写入均经既有 redirect hook 重定向（14 条，见 tests/redirected 记录）。
+
+- 真实浏览器（web-mobile-fe003-dev，默认 ticker、真实时钟、独立新档、loopback）：P0-01～08／UI-R01～04 全流程实测（购买 ×1/-10、×5/-50、装备提交与 NOT_OWNED 合法拒绝、付费饵消耗、加点 20→19、锁定+批售排除、策略保存、广告不可用零收益、后台/重开/离线）。满仓长流程：25 格 56.9s 自然满仓、批售 24 条 644 金（余 1）、恢复后再捕获；60 格 130.8s 满仓、批售 53 条 1473 金（余 7）；扩容 -100/-250 合法；鱼缸 -30 金、入缸 1 条。CR1-01～08 本轮新证据全 PASS：4 份真实报告、首次点击更早一页直达最旧（report:6→report:3，page 0→1）、停钓 11s 选中稳定且 revision 117→160/tick 25→68、资产签名不变、钓鱼中阅读 tick 91→107、三尺寸实点（360×640/320×568 翻页/明细/购买 -10 金）、删档取消保留 4 报告、确认删除 DELETED、显式新档世代 1→3（金 300、新报告前缀隔离）。正式包 `PRODUCTION_UNBOUND`、零 dev harness、禁用入口零效果。历史 11865ms/33/33/RED 28/33 等旧证据原样保留，本轮结果独立单列。
+
+- 性能初测（无头 Chrome 159 159.0.8154.58，软件渲染，非真机）：正式包冷/热 ready 7687/6606ms、资源 59 项/3,539,543B、rAF 21.4fps（avg 46.7ms，p95 66.7ms）、JSHeap 33MB；开发包 cold 11094ms、FPS 16.6、导航 556–1135ms、开始垂钓回执≈3.9s、后台 8s→ticker 恢复并出 2 报告（停止 settle 该探针 21.5s 超时为点击时机问题，既有场景实测正常）。不设新阈值；不等同微信真机/多机型。资源 39 图/1,234,969B，来源 Project Original；无自定义字体（系统回退）。
+
+- 材料与证据：外置材料按固定 Git 对象重建 64 固定+1 动态（逐文件 blob/SHA-256 一致；8 张设计稿字节数与历史登记一致）；原 README/MATERIALS.tsv/SHA256SUMS 及 101 清单摘要 `034e8b3d…` 本机不可得 → EVIDENCE_GAP（未重造）。本事件证据：`CHECKPOINT_D_VERIFICATION.md`、`IMPLEMENTATION_REPORT.md`、`TEST_REPORT.md`、`ACCEPTANCE_MATRIX.md` 与 `evidence/checkpoint-d/**`（129 文件，SHA256SUMS.txt SHA-256=`c60b3c5220b7fdac28b86b487d0303047bd37f19daa58a0b8c2e75bbe625072a`，逐文件校验通过）。
+
+- 历史未关闭项保留：favicon 404、微信开发者工具/真机/文件系统锁、真实广告 SDK、完整多机型性能、六目标总控旧失败（fe001-dev 本轮复现）、C 首次失败日志与修复前快照缺口、O-2～O-9、ISS-005 等。待主控复核：V01 七页视觉终判、fe001-dev 缺陷归属、留库鱼（保护/异色）细目、小屏可读性。
+
+- 预览：http://127.0.0.1:8783/（仅 127.0.0.1，dev 包，HTTP 200），独立进程 PID 5576；停止 `taskkill /PID 5576 /F`；复现 `node E:\idle-fishing-fe-ui-001-materials\checkpoint-d-logs\harness\serve-dir.mjs "E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\build\web-mobile-fe003-dev" 8783`。正式包预览可指向 `build/web-mobile` 同法。
+
+- 本事件以正常单父、非强制推送归档并独立读回；实际提交 SHA 与远端 HEAD 以独立读回为准（后续事件或交付报告引用）。完成后停止：不启动 Gemini 整改、不启动正式独审、不冻结、不合并 main、不创建 tag、不恢复 BE-010。等待主控视觉复核、缺陷裁决与交付预审。

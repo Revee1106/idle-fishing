@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "name": "reports-ready",
+      "at": "2026-12-14T05:06:58.191Z",
+      "reports": 2
+    },
+    {
+      "name": "size-360x640",
+      "at": "2026-12-14T05:07:44.553Z",
+      "trail": [
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:3",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:3",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:4"
+      ],
+      "selected": "9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+      "detailTitle": "离线垂钓简报明细 · 9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+      "buy": {
+        "goldBefore": "400",
+        "goldAfter": "390",
+        "bought": true
+      }
+    },
+    {
+      "name": "size-320x568",
+      "at": "2026-12-14T05:07:57.243Z",
+      "trail": [
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:3",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:3",
+        "9908941e-bef4-4fcd-9372-db9c929d785a:report:4"
+      ],
+      "selected": "9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+      "detailTitle": "离线垂钓简报明细 · 9908941e-bef4-4fcd-9372-db9c929d785a:report:4",
+      "buy": {
+        "goldBefore": "390",
+        "goldAfter": "380",
+        "bought": true
+      }
+    }
+  ],
+  "shots": [
+    "01-reports-360x640.png",
+    "02-detail-360x640.png",
+    "03-shop-360x640.png",
+    "01-reports-320x568.png",
+    "02-detail-320x568.png",
+    "03-shop-320x568.png"
+  ],
+  "status": "PASS"
+}

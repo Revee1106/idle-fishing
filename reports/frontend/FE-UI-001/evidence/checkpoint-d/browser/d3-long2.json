@@ -1,0 +1,190 @@
+{
+  "scenario": "d3-long2",
+  "startedAtUtc": "2026-12-14T04:42:44.065Z",
+  "steps": [
+    {
+      "name": "boot",
+      "at": "2026-12-14T04:42:58.962Z",
+      "gold": "300",
+      "count": 0
+    },
+    {
+      "name": "expand-25",
+      "at": "2026-12-14T04:43:02.993Z",
+      "capacity": 25,
+      "tier": "warehouse.1",
+      "gold": "200",
+      "cmd": "EXPAND_WAREHOUSE",
+      "ok": true,
+      "err": null
+    },
+    {
+      "name": "restore-free-bait",
+      "at": "2026-12-14T04:43:05.976Z",
+      "restore": false,
+      "resume": false,
+      "start": true,
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "position.pond.shore",
+        "rodId": "rod.basic",
+        "lineId": "line.basic",
+        "baitId": "bait.free"
+      },
+      "phase": "IDLE"
+    },
+    {
+      "name": "fill-25",
+      "at": "2026-12-14T04:44:02.858Z",
+      "durationMs": 56882,
+      "count": 25,
+      "cap": 25,
+      "phase": "PAUSED",
+      "reason": "WAREHOUSE_FULL",
+      "bait": {
+        "bait.consumable": "5"
+      },
+      "gold": "300",
+      "level": "8"
+    },
+    {
+      "name": "full-banner-25",
+      "at": "2026-12-14T04:44:03.849Z",
+      "banner": "⚠ 前往鱼护 (25/25)",
+      "buttons": [
+        "Lv.8",
+        "静水鱼塘 · 鱼塘岸边（近/浅） ▾",
+        "简报",
+        "策略",
+        "权益",
+        "垂钓",
+        "鱼护",
+        "钓具",
+        "商店",
+        "收藏",
+        "仓库已满（策略：停止作钓） — 请前往「鱼护」整理后恢复",
+        "开始垂钓",
+        "停止垂钓",
+        "继续垂钓",
+        "恢复首选鱼饵",
+        "⚠ 前往鱼护 (25/25)"
+      ]
+    },
+    {
+      "name": "sell-25",
+      "at": "2026-12-14T04:44:11.541Z",
+      "batchText": "批量出售 (24条)",
+      "quote": "即将出售 24 条普通未锁定鱼获\n当前后端单鱼报价合计：644 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+      "goldBefore": "300",
+      "goldAfter": "944",
+      "countBefore": 25,
+      "countAfter": 1,
+      "settled": true
+    },
+    {
+      "name": "resume-after-recovery",
+      "at": "2026-12-14T04:44:17.086Z",
+      "restore": {
+        "restore": false,
+        "resume": true,
+        "start": false,
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "phase": "PAUSED"
+      },
+      "caught": true,
+      "successes": "26",
+      "phase": "FIGHTING"
+    },
+    {
+      "name": "expand-60",
+      "at": "2026-12-14T04:44:23.894Z",
+      "capacity": 60,
+      "tier": "warehouse.2",
+      "gold": "694",
+      "cmd": "EXPAND_WAREHOUSE",
+      "ok": true,
+      "err": null
+    },
+    {
+      "name": "fill-60",
+      "at": "2026-12-14T04:46:37.860Z",
+      "durationMs": 130766,
+      "count": 60,
+      "cap": 60,
+      "phase": "PAUSED",
+      "reason": "WAREHOUSE_FULL",
+      "bait": {
+        "bait.consumable": "5"
+      },
+      "gold": "694",
+      "level": "15"
+    },
+    {
+      "name": "full-banner-60",
+      "at": "2026-12-14T04:46:38.955Z",
+      "banner": "⚠ 前往鱼护 (60/60)"
+    },
+    {
+      "name": "sell-60",
+      "at": "2026-12-14T04:46:46.567Z",
+      "batchText": "批量出售 (53条)",
+      "quote": "即将出售 53 条普通未锁定鱼获\n当前后端单鱼报价合计：1473 金币\n\n安全保证：已自动排除所有手动锁定、保留策略保护、异色及鱼缸中鱼获；确认期间新增鱼获不会并入本次批售。实际成交以后端回执为准。",
+      "goldBefore": "694",
+      "goldAfter": "2167",
+      "countBefore": 60,
+      "countAfter": 7,
+      "settled": true
+    },
+    {
+      "name": "aquarium-entry",
+      "at": "2026-12-14T04:46:49.185Z",
+      "buyTank": "购买(30金)",
+      "gold": "2167",
+      "tanks": []
+    },
+    {
+      "name": "tank-bought",
+      "at": "2026-12-14T04:46:51.842Z",
+      "gold": "2167",
+      "tanks": []
+    },
+    {
+      "name": "tank-move-entry",
+      "at": "2026-12-14T04:46:51.943Z",
+      "found": false,
+      "text": null,
+      "whCount": 7
+    }
+  ],
+  "shots": [
+    "01-expanded-25-430.png",
+    "02-full-25-banner-430.png",
+    "03-sold-25-430.png",
+    "04-resumed-catch-430.png",
+    "05-expanded-60-430.png",
+    "06-full-60-banner-430.png",
+    "07-sold-60-430.png",
+    "08-aquarium-430.png",
+    "09-home-360x640.png",
+    "09-warehouse-360x640.png",
+    "09-shop-360x640.png",
+    "09-collection-360x640.png",
+    "09-reports-360x640.png",
+    "09-home-320x568.png",
+    "09-warehouse-320x568.png",
+    "09-shop-320x568.png",
+    "09-collection-320x568.png",
+    "09-reports-320x568.png"
+  ],
+  "fatals": [],
+  "status": "PASS",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
