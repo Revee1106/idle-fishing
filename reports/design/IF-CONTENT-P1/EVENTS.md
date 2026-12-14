@@ -70,3 +70,10 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-DESIGN-A-FISH-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人请求主控搜集信息并直接提出名单供其拍板，非已批准名单/配置。按既有授权完成初步资料检索和A2.4推荐方案：12鱼、7/10地区组合、共享5，建议乌鳢替泥鳅、鳡替鲶鱼，明确高体鳑鲏/翘嘴鲌；五档数量及鱼种定位、重量范围、位置修订均待裁决。来源和证据限度见 PRODUCT_DESIGN.md v0.6；现实资料与游戏参数分离，未完成全部物种原始资料及保护名录核对、当地生态实证或数值校验。主控角色不变，接手 4534f656dec244e767721d2bf48376ba10e13adf、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；仅设计稿及追加事件，未修改代码、正式配置、测试、UI，无构建/模拟/RELEASE、本地 NOT_RUN，BE-010 继续暂停。状态 DESIGN_IN_PROGRESS / A_FISH_PROPOSAL_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-OWNER-A-FISH-ROSTER-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“我认可这份名单，但是重量我觉得可以直接按真实重量来，或者你有什么建议吗？还有就是鱼护需要考虑重量负荷吗？”
+
+确认A2.4鱼种名单及地图归属（12独立、7/10、共享5）；重量倾向及鱼护问题记录为待讨论，未扩大解释为具体重量、稀有度参数或改变容量契约的授权。对照原03/04/05/06/10和接口17，A2.5记录主控建议：真实重量为设计基准，区分文献记录及实际种群分布；鱼护继续按条数、水族馆按既有单体/总空间规则，新增重量硬限制须独立设计和授权。名单确认不代表全部设计通过，现实原始资料/保护名录、六档重量、概率、配置及模拟尚未完成。固定接手 a2d614cc20aa8228f629f0d9eaa8264de3228d67、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；BE-010 暂停。主控角色不变，仅设计稿及追加事件，无代码/配置/冻结变更、本地及模拟 NOT_RUN。状态 DESIGN_IN_PROGRESS / A_FISH_ROSTER_CONFIRMED / WEIGHT_AND_CAPACITY_DISCUSSION。
