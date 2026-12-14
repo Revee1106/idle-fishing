@@ -1,0 +1,147 @@
+[FE-003 Sync] Cleaning packages/*/dist and building BE-009 packages from verified frozen source...
+[FE-003 Sync] > npm run build:contracts
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:config
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:cocos
+
+> idle-fishing@0.1.0 build:cocos
+> npm run build:workspaces
+
+
+> idle-fishing@0.1.0 build:workspaces
+> npm run build && npm run build:cocos -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build
+> npm run build:contracts && npm run build -w @idle-fishing/game-core
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+
+> @idle-fishing/game-core@0.0.0-spike build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 9 .mjs + 9 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\spike\
+cocos artifacts: 7 .mjs + 7 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\environment\
+cocos artifacts: 5 .mjs + 5 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\random\
+cocos artifacts: 4 .mjs + 4 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\math\
+cocos artifacts: 3 .mjs + 3 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\time\
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\models\
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\engine\
+cocos artifacts: 1 .mjs + 1 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-core\dist\cocos\
+[FE-003 Sync] > npm run build:application
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+[FE-003 Sync] > npm run build:cocos:application
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 14 .mjs + 14 .d.mts -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\packages\game-application\dist\cocos\
+[FE-003 Sync] PASS (CLEAN_SOURCE_BUILD): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+[FE-002 Build] Target: web-mobile-fe001-dev
+[FE-002 Build] Isolated Staging Project: E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\.build-staging\web-mobile-fe001-dev (351 asset files)
+[FE-002 Build] Exe: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
+[FE-002 Build] Args: ["--project","E:\\idle-fishing-fe-ui-001-checkpoint-d-build\\apps\\game-client\\.build-staging\\web-mobile-fe001-dev","--build","configPath=E:\\idle-fishing-fe-ui-001-checkpoint-d-build\\apps\\game-client\\build-configs\\buildConfig_web-mobile_fe001_dev.json"]
+[FE-000 Build] Raw Exit Code: 34
+[FE-000 Build] Duration: 310126 ms
+[FE-000 Build] Output Exists: true (E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\build\web-mobile-fe001-dev)
+[FE-000 Build] Total Output: 2 files, 20.17 KB (20653 bytes)
+--- STDOUT TAIL ---
+2026-12-14 11:21:37 - debug: Generate systemJs..., progress: 17%
+
+2026-12-14 11:21:53 - debug: execute-script-end with buildSystemJsCommand 15695ms
+
+2026-12-14 11:21:53 - debug: 构建项目脚本 start..., progress: 17%
+
+2026-12-14 11:21:53 - debug: 构建项目脚本 start..., progress: 13%
+
+2026-12-14 11:22:15 - debug: [Build Memory track]: 打包脚本 start:255.81MB, end 258.02MB, increase: 2.22MB
+
+2026-12-14 11:22:15 - debug: [Build Memory track]: builder:build-project-total start:248.95MB, end 258.12MB, increase: 9.18MB
+
+2026-12-14 11:22:15 - log: Asset DB is resume!
+
+2026-12-14 11:22:15 - debug: builder:build-project-total (77965ms)
+
+2026-12-14 11:22:15 - debug: build task(web-mobile-fe001-dev) in 77965!
+
+2026-12-14 11:22:15 - debug: TypeError: Cannot read properties of undefined (reading 'forEach')    at sendBuildMetric (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\metric.ccc:1:675)    at build (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\index.ccc:1:5413)    at Ipc.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\msg-util.ccc:1:210)
+
+2026-12-14 11:22:15 - debug: send metric failed!
+
+2026-12-14 11:22:15 - debug: ================================ build Task (web-mobile-fe001-dev) Finished in (1 min 17 s)ms ================================
+
+
+--- STDERR TAIL ---
+Error: 2026-12-14 11:22:15 - error: run build task 打包脚本 failed!, progress: 22%
+
+    at console.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\sentry\dist\main\main.ccc:41:45)
+    at console.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
+    at console.error (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-logger\lib\browser\index.js:1:1710)
+    at EventEmitter.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\browser\tasks.ccc:1:10717)
+    at EventEmitter.emit (node:events:519:28)
+    at EventEmitter.emit (node:domain:488:12)
+    at EventEmitter.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-worker\lib\browser.ccc:1:2415)
+    at EventEmitter.emit (node:events:519:28)
+    at EventEmitter.emit (node:domain:488:12)
+    at IpcMainImpl.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-base-ipc\dist\browser.ccc:1:3556)
+Error: 2026-12-14 11:22:15 - error: Error: execute-task buildScriptCommand failed with code -1!    at ChildProcess.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\worker-pools\sub-process-manager.ccc:1:2253)    at ChildProcess.emit (node:events:519:28)    at emit (node:internal/child_process:951:14)    at processTicksAndRejections (node:internal/process/task_queues:83:21)
+
+    at console.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\sentry\dist\main\main.ccc:41:45)
+    at console.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
+    at console.error (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-logger\lib\browser\index.js:1:1710)
+    at EventEmitter.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\browser\tasks.ccc:1:10717)
+    at EventEmitter.emit (node:events:519:28)
+    at EventEmitter.emit (node:domain:488:12)
+    at EventEmitter.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-worker\lib\browser.ccc:1:2415)
+    at EventEmitter.emit (node:events:519:28)
+    at EventEmitter.emit (node:domain:488:12)
+    at IpcMainImpl.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@base\electron-base-ipc\dist\browser.ccc:1:3556)
+
+[FE-000 Build] FAILED (status=34, outputExists=true, missingClass=false)

@@ -1,0 +1,9 @@
+[FE-003 Artifact Gate] web-mobile: status=PASS files=143 bytes=4082150 digest=535973169d40e2acf1c3925051ad6a8719878a7242a51ed149acfe9ae2263fa5
+[FE-003 Artifact Gate] wechatgame: status=PASS files=155 bytes=3994108 digest=69e6738dc9f634e620dbcf900ec1458360427d8cebcfd22fe7eef3a78d076290
+[FE-003 Artifact Gate] web-mobile-fe003-dev: status=PASS files=143 bytes=4103933 digest=20e5a49bc8358922a6e826d708662def33a046ff49e3c1e9dc9a220e04ec7617
+[FE-003 Artifact Gate] web-mobile-fe002-dev: status=PASS files=25 bytes=2802076 digest=f51e4dfb3b884f4806c6a2687da04cd8f971011ea746ee7090d944f35f7688f9
+[FE-003 Artifact Gate] web-mobile-fe001-dev: status=FAIL files=0 bytes=0 digest=-
+  FAIL -> build_output_dir_exists: E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\build\web-mobile-fe001-dev
+  FAIL -> trusted_artifact_record_exists: Missing trusted artifact record: E:\idle-fishing-fe-ui-001-checkpoint-d-build\apps\game-client\build\fe003-artifact-provenance-web-mobile-fe001-dev.json
+[FE-003 Artifact Gate] web-mobile-s0: status=PASS files=154 bytes=3505600 digest=97953d571a1153d31f166d7f341bf011ead6af7021f6fcc054cf394500d45f14
+[FE-003 Artifact Gate] OVERALL: FAIL (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)

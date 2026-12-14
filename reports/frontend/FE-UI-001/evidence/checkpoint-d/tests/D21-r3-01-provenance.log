@@ -1,0 +1,40 @@
+Note: switching to '7a634657e3d404ecef0137f70910b3de1aa7eea5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+(node:23924) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▶ FE-003-R3-01 Final Build Artifact Provenance & Integrity Gate
+  ✔ Scenario 1: Clean builds (web-mobile & wechatgame) emit trusted artifact records and pass full Layer 3 verification (779425.9951ms)
+  ✔ Scenario 2 (OBS-04 B2): Embedded runtime rewrite preserving all formal symbols fails Layer 3 while structural audit shows non-authoritative scope (65778.5524ms)
+  ✔ Scenario 3: Missing, added, or replaced file in final bundle fails Layer 3 verification (22405.8521ms)
+  ✔ Scenario 4: Old build artifacts paired with a newer trusted build record fail Layer 3 verification (1240090.9295ms)
+  ✔ Scenario 5: Record from a different build target (wechatgame record used for web-mobile) fails Layer 3 verification (5692.147ms)
+  ✔ Scenario 6: Current build source (frontend input, git HEAD, or BE-009 protected file) diverging from record fails Layer 3 (1357654.4575ms)
+  ✔ Scenario 7: Missing or corrupted trusted build record fails Layer 3 verification (2370.3279ms)
+  ✔ Scenario 8 & 9: Build failure leaves no reusable record, and clean rebuild restores PASS (564780.4487ms)
+  ✔ Scenario 10: Historical 1d7e7e8 candidate still fails structural audit specifically due to forbidden content leaks (1360.7567ms)
+  ✔ Scenario 11: No public record-generation API is exported and importing build-cocos cannot forge records (516.0649ms)
+  ✔ Scenario 12: Non-success Cocos status (exit!=0/36, Missing class, audit failure, forged exit code) never emits/passes a PASS record (1917302.8515ms)
+✔ FE-003-R3-01 Final Build Artifact Provenance & Integrity Gate (5997368.8629ms)
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5997766.2623
