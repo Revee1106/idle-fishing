@@ -463,3 +463,26 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 ## FE-UI-001-DEEPSEEK-CHECKPOINT-D-DELIVERY-CORRECTION-01 · 2026-12-14 14:14 Asia/Taipei
 
 - 更正上一条交付事件中的笔误：文中「58 heads 复核（授权后新增 dev/fe-ui-001 自身推进）」应为「56 heads 复核」。实际 2026-12-14 复核 `git ls-remote --heads origin` 为 56 heads，与主控授权核验时一致；本轮仅规范分支 dev/fe-ui-001 由 7996d82（主控授权归档）→ 513b82a（DeepSeek 接手归档）→ e2ae084、3529baa（D 交付）推进，无新增分支。main `cffdf148…`、dev/be-010 `3337c93…` 未变。其余交付内容与证据不变。
+
+
+## FE-UI-001-OWNER-CHECKPOINT-D-ACCEPT-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：
+> 接受 FE-UI-001 Checkpoint D 工程交付及当前可玩版本。
+>
+> 本人已实际试玩，未发现功能性问题，仅存在少量展示瑕疵，接受当前阶段玩家体验。
+>
+> 同意将 web-mobile-fe001-dev 历史开发包构建失败、favicon 404 及非阻断性的展示瑕疵延期处理，不安排 Checkpoint D-R1。
+>
+> 保留全部实际 FAIL、NOT_RUN、历史证据缺口及性能观察，不将六目标构建总控失败改写为通过。
+>
+> 授权主控制定阶段性接受裁决及遗留事项清单，并完成 GitHub 归档与独立远端核验。
+>
+> 同时授权主控制定后续分级验收规范草案，降低不必要的重复验证成本。
+>
+> BE-010 继续暂停。本次不授权正式独审、代码冻结、合并 main、创建 tag 或启动新业务开发。
+
+- 依据 FE-UI-001-DEEPSEEK-CHECKPOINT-D-DELIVERY-01 及 DELIVERY-CORRECTION-01、负责人本次试玩与授权。规范分支 dev/fe-ui-001，归档前实际 HEAD ead3434a6d4f7c7fe725ba0720883723d145ea07，唯一代码候选 7a634657e3d404ecef0137f70910b3de1aa7eea5；本次实核56 heads，main cffdf148d2693914326aba8696452d2f55058572、BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停、固定依赖 refs 一致。DeepSeek 本次交付后已停止，实际宿主 DeepSeek-Flash / Qoder CN Desktop 0.6.8，会话 bbe44eec-f9fe-4e30-a7a2-6d73c2e25241，具体子版本与额度 UNKNOWN；Gemini 4 Neon (High) 会话 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5 仍唯一 UI 实现者但不启动，Codex D 撤权仍有效；正式独审 UNASSIGNED。主控 GPT-6.2（子档/会话/额度 UNKNOWN）为本次唯一归档/草案写入者，负责人明确授权；仅短事务直接写远端，避免另行机械交接成本。
+- 阶段处置 [CHECKPOINT_D_STAGE_ACCEPTANCE.md](CHECKPOINT_D_STAGE_ACCEPTANCE.md)：FE_UI_001_CHECKPOINT_D_STAGE_ACCEPTED_WITH_DEFERRED_ITEMS（本次负责人阶段标签，非新治理状态枚举）；原工程 FE_UI_001_REWORK_REQUIRED、六目标 OVERALL FAIL、正式 gate 6/7、所有 FAIL/NOT_RUN/缺口和性能观察保留，不宣称 READY_FOR_REVIEW 或 FINAL_PASS；D-R1 不安排。未确认根因，未独立逐张检查59截图或复算129份证据/重跑本机，限制如实披露；负责人试玩接受不是独审或真机验收。
+- [DEFERRED_ITEMS.md](DEFERRED_ITEMS.md) 汇总已批准延期与其余未关闭项，原件不变；[TIERED_ACCEPTANCE_DRAFT.md](TIERED_ACCEPTANCE_DRAFT.md) v0.1 仅 DRAFT/NOT_EFFECTIVE，附本专项以便恢复，不设新制度权威、不启动新治理或业务任务。依据 PM-002 §4.5，正式制度变更仍须独立授权、候选、审核、负责人裁决及生效程序。归档后停止，下一门禁为负责人决定后续治理/业务任务及授权；本次无正式独审、冻结、合并、tag、发行、BE-010 恢复。
+- 仅新增上述三份文件、追加本 EVENTS.md；原任务书、测试/报告/证据与产品代码不变。实际归档 SHA 与远端读回以独立查询为准。主控未访问本机；截至 DeepSeek 交付无已知未同步事项，本次负责人仅授权该裁决与草案归档，不推断未知本地状态。
