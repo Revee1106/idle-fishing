@@ -370,3 +370,38 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - 正式任务书 [CHECKPOINT_D_TASK.md](CHECKPOINT_D_TASK.md)，原 TASK §6 V01～10 全部有效。前序 C-R1 授权完成且不扩大为新实现授权；D 仅综合工程验收。主控 GPT-6.2（子档/会话/额度 UNKNOWN）为本次授权唯一写入者，归档后停止写入。Codex GPT-6.2 Sol High（既有实际 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea）原角色延续，D 工程验证和报告归档；Gemini 4 Neon (High) 实际 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5 继续唯一实现者但本轮不启动；无模型变更，额度/单独服务档位 UNKNOWN。正式独审 UNASSIGNED，独立性不降低，DeepSeek 无授权。
 - 归档前实核56 heads；main cffdf148d2693914326aba8696452d2f55058572，规范分支 b67adadb96615f3a56a21e2beda6963513cd3316，唯一代码 7a634657e3d404ecef0137f70910b3de1aa7eea5，两者比较125文件均为本专项报告。BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停，BE-009 冻结及 FE-003、UI-001、P0、PM-004 固定依赖按任务书。负责人确认未同步关键治理变更 NONE；公司电脑本地同步明确尚未完成，主控连接器无法实测本机，D0 工作区检查/恢复、模型实核、接手归档与独立读回为开工门禁。
 - 状态 FE_UI_001_CHECKPOINT_D_AUTHORIZED / HANDOFF_PENDING（公司电脑同步待验证）；D 所有实测 NOT_RUN。保留全部历史未关闭事项、证据缺口及 NOT_RUN，不启动其他任务。仅新增 CHECKPOINT_D_TASK.md、追加 EVENTS.md，原任务书及历史保持。实际归档 SHA、远端同步以独立读回为准。后续正式独审、裁决、冻结、main 合并、tag、发行、Gemini 整改及 BE-010 均需另行授权。
+
+
+## FE-UI-001-OWNER-CHECKPOINT-D-ROLE-02 · 2026-12-14 Asia/Taipei（授权具体时分秒 UNKNOWN）
+- 任务 FE-UI-001 Checkpoint D；前序 FE-UI-001-OWNER-CHECKPOINT-D-AUTH-01。负责人依据最新事务性任务模型优先调度规则明确将唯一工程执行/报告归档角色由 Codex GPT-6.2 Sol High（原实际 gpt-6.2-sol/high、会话 01a26a09-5166-7b72-b57f-2214b0d341ea、额度 UNKNOWN）变更为 DeepSeek 4.1 Flash 1017（指定模型；实际宿主/标识/档位/会话/额度 UNKNOWN，D0 实核）。原因：既定工程操作、测试执行及证据归档以事务性工作为主，完整证据链由一个执行者保持，复杂判断升级主控。负责人确认 Codex 尚未开始 D 且无本地未同步交付；远端本次核验无其 D 接手提交；本机未由主控实核。D0～D5 全部待执行，原 C 已接受，固定交接 f6b01f26e4ebf86f9ea56e5ef8b75b02c05c8924，固定候选 7a634657e3d404ecef0137f70910b3de1aa7eea5。不改变其他任务角色。
+- Gemini 4 Neon (High) 实际会话 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5 仍唯一 UI/图像/交互/表现层及专项测试实现者，本轮不启动。主控 GPT-6.2（实际子档/会话/额度 UNKNOWN）继续任务制定、视觉复核、缺陷裁决、预审及本轮授权归档。正式独审 UNASSIGNED；本轮工程验证非独审，独立审核关系不降低。DeepSeek 不接管实现或设计权限。
+
+## FE-UI-001-OWNER-CHECKPOINT-D-AUTH-02 · 2026-12-14 Asia/Taipei（授权具体时分秒 UNKNOWN）
+负责人原文：
+> 依据项目最新事务性任务模型优先调度规则，授权将 FE-UI-001 Checkpoint D 工程终验执行者由 Codex GPT-6.2 Sol High 变更为 DeepSeek 4.1 Flash 1017。
+>
+> DeepSeek 负责 D0～D5 全部工程恢复、构建、既有测试执行、真实浏览器验证、性能初测、证据归档及 GitHub 同步。
+>
+> Codex 本轮执行授权撤销。原 Codex 尚未开始本轮执行，不存在本地未同步交付。
+>
+> 固定接手基线为 f6b01f26e4ebf86f9ea56e5ef8b75b02c05c8924。
+>
+> 固定代码候选为 7a634657e3d404ecef0137f70910b3de1aa7eea5。
+>
+> 除本次执行者及授权变更外，未同步关键治理变更 NONE。
+>
+> 原 Checkpoint D 正式验收标准、任务范围、保护边界及停止条件全部保持不变。
+>
+> DeepSeek 不得修改任何产品代码、UI、测试或构建门禁，不得代为整改。遇到超出既定权限的异常，停止受影响工作并报告主控。
+>
+> Gemini Neon High 仍为唯一 UI 实现者，本轮不启动整改。ChatGPT 继续承担主控、视觉复核、缺陷裁决及交付预审职责。
+>
+> BE-010 继续暂停，不启动正式独审、冻结、合并 main、创建 tag 或正式发行。
+>
+> 授权主控归档本次角色及授权变更，制定执行补充任务书，并提供完整 DeepSeek 执行提示词。
+>
+> 当前为公司电脑，本机尚未与远端同步。
+
+- Codex 本轮执行/报告写入授权即时撤销，不等待同步；前序 AUTH-01 仅执行者/接手/归档身份与对应权限被本次取代，原范围和验收全部保持。DeepSeek 新授权须本次归档独立读回、D0 工程能力和实际身份核验、实际接手事件归档读回后方可进入 D1。正式补充 [CHECKPOINT_D_DEEPSEEK_TASK.md](CHECKPOINT_D_DEEPSEEK_TASK.md)，与原 [CHECKPOINT_D_TASK.md](CHECKPOINT_D_TASK.md) 及 TASK.md 同读；未修改原件。唯一动态权威台账仍为 EVENTS.md。主控仅此次归档写入，完成后停止。
+- 实核56 heads；main cffdf148d2693914326aba8696452d2f55058572；规范分支 f6b01f26e4ebf86f9ea56e5ef8b75b02c05c8924；固定代码 7a634657e3d404ecef0137f70910b3de1aa7eea5；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停；其他依赖按原 D 任务书且本次核对相关 refs 不变。负责人确认除本次变更外未同步关键治理事项 NONE；公司电脑未同步，本地状态 NOT_RUN，DeepSeek 实际能力待核。保留原授权记录及全部历史未关闭事项、证据缺口和 NOT_RUN。
+- 当前 FE_UI_001_CHECKPOINT_D_AUTHORIZED / HANDOFF_PENDING（DeepSeek；D0 待恢复及接手）；D 所有实测 NOT_RUN。只新增 CHECKPOINT_D_DEEPSEEK_TASK.md 并追加 EVENTS.md；实际归档 SHA、远端同步以独立读回为准。发现超权限异常停止受影响工作并报告主控；完成即停，Gemini 整改、Codex 再授权、BE-010 恢复、正式独审、冻结、main 合并、tag、发行须另行授权。
