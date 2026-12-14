@@ -114,3 +114,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-B1-ECONOMY-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“可以，不过之前试玩的时候，基本5秒不到就完成了一次钓鱼，我觉得这个太不真实了，不知道完整版是不是还是这个效率”。接受B1经济成长作为第一轮模拟输入，保留具体数值调整与验证；提出正式钓鱼节奏问题。主控核查真实dev fixture、Fe003DevBootEntry、ProductionRuntimeAssembly与D阶段裁决和d3-long2记录，确认旧可玩版本为短时测试数据、正式包尚未绑定；B2.1常规30–60s及分阶段建议为主控待裁决提案，非既定规则/正式参数。PRODUCT_DESIGN.md v0.14 B1.1/B2.1 记录实际依据、限制及待验证目标。固定接手 745ed6b1127c3a73b6629363cddaad5fd195f7a2、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色不变、BE-010暂停；仅设计稿及追加事件，无代码/正式配置/冻结改变，未执行本地、模拟、RELEASE或构建。状态 DESIGN_IN_PROGRESS / B1_DIRECTION_CONFIRMED / B2_TIMING_PROPOSAL_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-OWNER-B2-TIMING-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“可以，初期可以先按这个节奏，后续可以根据地图不同，时长不同”。接受B2.1初期正常作钓节奏与上一轮约40秒平均目标，确认地图可差异化时长，仍非固定周期、硬阈值或正式数值。PRODUCT_DESIGN.md v0.15 B2.2记录现有位置biteBaseMs/种群活动及几何与对抗规则可表达差异，具体九位置和鱼种时长仍待主控设计与模拟。保留B1已确认方向及全部待验证事项。固定接手 251299fabda36f4931f4d398c927faed562018e6、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控原授权/角色不变，BE-010暂停；仅设计稿及追加事件，未修改代码/正式配置/冻结规则，本地、模拟、构建、RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / B2_TIMING_DIRECTION_CONFIRMED。
