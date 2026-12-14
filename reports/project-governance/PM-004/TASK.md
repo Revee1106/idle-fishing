@@ -144,3 +144,29 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
   - 唯一阻断缺陷：`PM-004-IR-01`（G5 第 2 段将 Gemini 与 UI/表现层永久硬绑定为“不由其他模型代写；其余模型按实际任务动态分配”，与冻结 `PM-002 §2`、`AGENTS.md`、`DECISION_LEDGER.md DL-MOD-002` 实质冲突；同步影响 C08 角色边界），建议 1 句最小修订为“当前阶段优先分配 Gemini、未获负责人明确授权不得代写，受额度/可用性/独立性冲突或负责人调整时按 PM-002 §2 与 AGENTS.md 动态分配”。
   - 非阻断观察 3 项：`PM-004-IR-OBS-01`（`PM-002 §4.5` 冻结升格机械白名单与文首现时态表述）、`PM-004-IR-OBS-02`（G6.2 昂贵套件重跑决定主语清晰度）、`PM-004-IR-OBS-03`（G6.2 示例文件数/套件数时效）。
 - 归档边界与停止：本次提交仅新增 `reports/project-governance/PM-004/INDEPENDENT_REVIEW_REPORT.md` 与追加本 `TASK.md` 交付事件；不修改 `POLICY.md`、不修改冻结协议/业务代码/测试/配置/历史报告；无构建/业务回归/真机运行（`NOT_RUN`）；不宣布 `FINAL_PASS`/`FROZEN`/生效，不合并 `main`、不创建 tag、不启动其他业务或恢复 `BE-010`。实际提交 SHA 与远端 HEAD 以独立远端读回为准，同步失败则标记 `GITHUB_SYNC_PENDING`。交付并读回验证完成后立即停止，等待主控预审与项目负责人裁决。
+
+
+## 12. 2026-12-14 Asia/Taipei · 负责人接受独审与 R1 授权（PM-004-OWNER-R1-AUTH-01 / PM-004-R1-ROLE-01）
+
+负责人原文（具体时分秒 UNKNOWN）：
+
+> 接受 PM-004 独立审核结论 PM-004_POLICY_INDEPENDENT_REVIEW_REWORK_REQUIRED。
+>
+> 授权 GPT-6.2 主控执行 PM-004-R1 最小定点修订，关闭 PM-004-IR-01，并一并处理 OBS-01～03 及接手 SHA 文字勘误。
+>
+> 固定接手基线为 422b71e9885c61482d732fe87de32fe4f62a986b。
+>
+> 保留现行动态模型分配规则，同时保持本人此前明确的 UI 开发授权底线。Gemini 不可用或额度不足时，暂停相关 UI 工作，不允许 Codex、DeepSeek 或其他未经明确授权的模型代为设计、实现及整改。
+>
+> 授权主控在 docs/pm-004 完成 R1 修订、必要记录、GitHub 同步及独立远端核验。
+>
+> 未同步关键治理变更 NONE。
+>
+> 不扩大整改范围，不修改 PM-002 冻结协议、AGENTS.md、历史审核原件、业务代码或测试。
+>
+> 本次不授权正式复审、冻结、合并 main、创建 tag、启动新业务或恢复 BE-010。
+
+- 负责人接受原独审裁决（非 FINAL_PASS），固定原候选 0154778cddcf0d875509d2b2367b2a90e606dcaa，原报告 INDEPENDENT_REVIEW_REPORT.md blob ae6170eaee5414efa568a646096ac8ffa33a7b82 保持原样。原审核者 Gemini 4 Neon (High)，Antigravity (Windows)，会话 27431165-8131-464d-9c31-8b8a2762ef26，额度 UNKNOWN，已交付停止；独审授权仅针对原候选，不延伸至 R1。R1 规范修订角色 UNASSIGNED → GPT-6.2 主控（实际模型自述 GPT-6.2，子档/宿主/会话/额度 UNKNOWN），延续原规范设计者及本次唯一写入者；语义修订与权限判断需要分析，附带短事务直接归档以免另行 DeepSeek 交接。正式复审者 UNASSIGNED，设计者不得担任本候选独审；无其他模型启动。
+- 固定接手与实际远端 HEAD 422b71e9885c61482d732fe87de32fe4f62a986b，main cffdf148d2693914326aba8696452d2f55058572，56 heads，PM-004 指针已登记；原独审接手 d16a0ee72cec4411405792c83bb0e4b60f8c94b5 与交付 422b71e9885c61482d732fe87de32fe4f62a986b 为正常单父链；候选 POLICY blob 86a831e0ee9e4f8c382b4d06ce1073b819f1b69c。原报告 §1、§2 对接手 SHA 的误写 d16a0ee72cec4411405792c8fec67fd6a3f23ddca 在本事件勘误：实际完整 SHA 为 d16a0ee72cec4411405792c83bb0e4b60f8c94b5（Git 真实父链及 TASK §11 核验一致），不改独审原件。FE-UI-001 82b483af38bfb80ff3e914a01440ab9105491c32；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停。
+- R1 仅允许先追加本 TASK.md 授权并提交、读回，再定点修改 POLICY.md 文首生效条件、G5 第2段、G6.2 末段及在 TASK.md 追加未来机械冻结白名单和交付证据。验收：IR-01 解除永久绑定歧义且负责人当前 UI 授权边界、暂停及另行授权归档门禁不削弱；OBS-01 条件式生效与可审核的最小升格白名单；OBS-02 主控提出且负责人批准重跑；OBS-03 数量为当前例子；SHA 勘误原报告不变。其他 G1–G4、G6.1/G6.3、复用四条件和既有历史逐字保留。只作设计者文本/差异自检，不宣称独审关闭或 PASS。候选完成即停止，正式复审、最终裁决、冻结、main 合并、tag、新业务、BE-010 恢复分别授权；不修改冻结协议、AGENTS、业务或测试。远端/授权/历史冲突或超范围立即停止，归档失败 GITHUB_SYNC_PENDING。主控直接远端操作，本地检查 NOT_RUN；负责人当次确认未同步关键治理变更 NONE。
+- 当前 PM-004-R1_AUTHORIZED，原独审 REWORK_REQUIRED 历史保留，规范仍 CANDIDATE/NOT_EFFECTIVE。实际归档与远端读回 SHA 以 Git 查询为准。
