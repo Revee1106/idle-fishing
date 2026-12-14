@@ -97,3 +97,29 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 
 - 项目事实引用（不复制原权威）：main cffdf148d2693914326aba8696452d2f55058572 的 PM-004 指针已登记；FE-UI-001 82b483af38bfb80ff3e914a01440ab9105491c32 仅阶段性接受、原工程 REWORK_REQUIRED/FAIL 保留；IF-PLAYABLE-P0 原专项通过；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停。后续 P1 最小真实内容与成长、P2 正式内容/运行时装配顺序沿用原路线，只作规划，未启动。未授权新业务/测试/真机/正式独审/冻结/main 合并/tag/发行。
 - 交付目标状态 PM-004_POLICY_READY_FOR_REVIEW（候选待负责人另行指定独审者及范围；不表示独审 PASS 或制度生效）。本次归档仅 TASK.md 追加与 POLICY.md 新增，实际远端 SHA/差异/同步结果由独立读回核验；若失败 GITHUB_SYNC_PENDING，停止后续依赖动作。主控本地工作区 NOT_RUN，负责人当次确认未同步关键治理变更 NONE；完成归档后停止。
+
+
+## 9. 2026-12-14 Asia/Taipei · 独立审核授权（PM-004-OWNER-INDEPENDENT-REVIEW-AUTH-01 / PM-004-ROLE-INDEPENDENT-REVIEW-01）
+
+负责人原文（具体时分秒 UNKNOWN）：
+
+> 授权 Gemini Neon High 担任 PM-004 正式规范候选独立审核者。
+>
+> 固定审核候选为 0154778cddcf0d875509d2b2367b2a90e606dcaa。
+>
+> 审核范围仅限 POLICY.md 的 G1～G6、与现行 PM-002 及 AGENTS 的相容性、TASK.md 中 C01～C08 代表案例、授权与状态边界及实际候选差异。
+>
+> 不进行全仓历史重审，不执行游戏构建或历史业务回归，不新增验证器，不修改候选。
+>
+> 实际模型及会话接手时核验，独立性必须符合现行治理要求。
+>
+> 授权主控制定简洁独立审核任务书、完成授权归档及提供完整审核提示词。
+>
+> 未同步关键治理变更 NONE。
+>
+> 不授权冻结、合并 main、创建 tag、启动业务开发或恢复 BE-010。
+
+- 原独审 UNASSIGNED → 负责人指定 Gemini Neon High，实际宿主/模型选型/会话/档位/额度 UNKNOWN，接手核验；既往 UI 实现经历不等于参与本规范，需核实本候选实际参与历史，不能默认独立。设计者 GPT-6.2（具体子档、会话、额度 UNKNOWN）不担任独审，本轮仅任务书及授权归档，完成后停止写入。审核性质为文本规则、风险/权限逻辑与反例审查，需要分析，非纯事务，故不分配 DeepSeek。附带短事务由主控按明确授权完成以免交接成本。正式审核 NOT_RUN。
+- 规范分支 docs/pm-004，固定候选/归档前实际 HEAD 0154778cddcf0d875509d2b2367b2a90e606dcaa；候选 POLICY.md blob 86a831e0ee9e4f8c382b4d06ce1073b819f1b69c、TASK.md blob df4c0b7ce7ec230dd5ea64b0d6645459bd9f8589。前基线 f3a8e4fa6cbace154a45115ba35cf90a2358ab33 至固定候选实核两路径（POLICY 新增/TASK 追加，零删除）。main cffdf148d2693914326aba8696452d2f55058572，56 heads，持久指针在 main；PM-002/AGENTS 固定对象见 [INDEPENDENT_REVIEW_TASK.md](INDEPENDENT_REVIEW_TASK.md)；FE-UI-001 82b483af38bfb80ff3e914a01440ab9105491c32，BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 暂停。负责人当次确认未同步关键治理变更 NONE。主控本机 NOT_RUN。
+- 允许范围/验收/停止详见 [INDEPENDENT_REVIEW_TASK.md](INDEPENDENT_REVIEW_TASK.md)。授权仅覆盖固定候选独审；本事件替代 §8 独审待授权状态，不改变候选与其他禁止。若实际具在线 GitHub 能力，经接手核验后审核者仅写本专项 TASK.md 追加接手/交付及新 INDEPENDENT_REVIEW_REPORT.md，正常提交、推送、读回，接手归档通过方正式审核。主控只负责本次授权归档，不推定后续代归档权限。离线只读例外须负责人另行明确预授权代归档人/路径、确认实际选型及交接并远端读回后才正式开始；既有他项授权不可挪用。本轮未选择/预授权离线代归档者；不要求离线包。身份/独立性/权限不符、基线漂移、材料或归档门禁不满足，停受影响操作，按 PM-002 报告。
+- 当前 PM-004_POLICY_INDEPENDENT_REVIEW_AUTHORIZED / HANDOFF_PENDING。审核候选已完成、实际审核与接手未执行，制度 CANDIDATE/NOT_EFFECTIVE。仅新增 INDEPENDENT_REVIEW_TASK.md 与本 TASK.md 追加；同步以实际独立读回为准，失败 GITHUB_SYNC_PENDING；正式独审交付后主控预审及负责人裁决、冻结、main 合并、tag、新业务及恢复 BE-010 均须另行授权。
