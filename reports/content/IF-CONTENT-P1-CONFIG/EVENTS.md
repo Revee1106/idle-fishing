@@ -57,3 +57,14 @@
 **同步记录**：写入前远端 dev/if-content-p1 HEAD = 02d0a9f544436420010c4de318b5d371f80f8fd8（本地=远端）。本次交付提交 SHA 以外部 `git ls-remote --heads origin` 实际查询及远端文件读回为准（提交不能自包含自身 SHA）；读回结果由后续同步回执事件/报告记录。变更文件：上述 6 路径（4 报告 + EVENTS 追加 + 2 evidence），不触碰 config/tools/tests/packages/apps/docs/根配置/其他专项/main。
 
 **状态**：C0_REVIEW_READY（字段盘点与缺口材料达到主控审查条件；不代表缺口关闭、正式配置通过或 CP1 已授权）。剩余门禁：主控预审 → 负责人另行授权 CP1；CP2–3、SIM、P2、独审、冻结、main 合并、tag、BE-010 恢复均未授权，BE-010 保持暂停。待同步项：NONE（本事件与报告经本次推送并读回后）。
+
+
+## IF-CONTENT-P1-CONFIG-CP0-SYNC-RECEIPT-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+类型：交付同步回执（引用前一提交，不自我引用）。依据 PM-002 §4.3.4。
+
+- 交付提交：`8e37c48e39bffde3d6ead9fff5b0c09d722d4878`（单父：02d0a9f544436420010c4de318b5d371f80f8fd8；正常推送，非 force）。
+- 独立核验：`git ls-remote --heads origin dev/if-content-p1` 返回 `8e37c48e39bffde3d6ead9fff5b0c09d722d4878`，与本地 HEAD 一致；`git fetch` 后从 origin/dev/if-content-p1 读回 CP0_REPORT.md 与 EVENTS.md（含 CP0-DELIVERY-01 与 CP0-SYNC-RECEIPT-01 内容），内容与本地一致。
+- 变更范围：仅 reports/content/IF-CONTENT-P1-CONFIG/ 下四份报告、EVENTS.md 追加与 evidence/ 两份原始证据；未触碰其他路径、其他专项、main 或业务分支。
+- 状态维持 C0_REVIEW_READY；待同步项：NONE。本回执提交自身的实际 SHA 以外部 ls-remote 最终查询为准。
+- 停止：CP0 完成，停止执行，等待项目主控审核及项目负责人下一阶段明确授权。
