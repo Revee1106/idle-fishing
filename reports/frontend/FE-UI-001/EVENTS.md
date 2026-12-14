@@ -340,3 +340,33 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 ## FE-UI-001-CODEX-CHECKPOINT-C-R1-DELIVERY-01 · 2026-12-13 23:56:37 Asia/Taipei
 
 - [工程验证报告](CHECKPOINT_C_R1_VERIFICATION.md) · [证据校验清单](evidence/checkpoint-c-r1/SHA256SUMS.txt)。最终报告 SHA 和同步以独立读回为准。历史未完成项保留，BE-010 继续暂停。交付后停止，等待主控与负责人，不启动 D 或正式独审。
+
+
+## FE-UI-001-OWNER-C-R1-ACCEPT-01 · 2026-12-14 08:54 Asia/Taipei（消息分钟，秒 UNKNOWN）
+- 负责人接受 [C-R1 工程验证](CHECKPOINT_C_R1_VERIFICATION.md) 及主控预审，正式关闭 FE-UI-001-C-R1-01，接受 Checkpoint C 整体交付，不安排 C-R2。历史 C 失败、C-R1 RED/GREEN、CR1-01～08 PASS、四报告真实阅读11865ms、历史136/136及专项33/33证据保留。工程报告 HEAD b67adadb96615f3a56a21e2beda6963513cd3316，唯一父代码 7a634657e3d404ecef0137f70910b3de1aa7eea5；不等于 FE-UI-001 整体 FINAL_PASS 或冻结。依据本次负责人原文及前序 FE-UI-001-CODEX-CHECKPOINT-C-R1-DELIVERY-01；主控本轮本地执行 NOT_RUN。
+
+## FE-UI-001-OWNER-CHECKPOINT-D-AUTH-01 · 2026-12-14 08:54 Asia/Taipei（秒 UNKNOWN）
+负责人原文：
+> 接受 FE-UI-001 CHECKPOINT-C-R1 工程验证及主控预审结论，正式关闭 FE-UI-001-C-R1-01，接受 Checkpoint C 整体交付，不安排 C-R2。
+>
+> 授权启动 Checkpoint D 完整功能与工程终验，由 Codex GPT-6.2 Sol High 执行固定候选构建、V01～10 综合验证、历史回归、真实浏览器运行、性能初测、证据归档及 GitHub 同步。
+>
+> Gemini Neon High 仍为唯一 UI、图像、交互及表现层实现者，实际登记会话为 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5。本次暂不启动 Gemini 整改，发现缺陷后由主控裁决并另行安排。
+>
+> 固定接手基线为 b67adadb96615f3a56a21e2beda6963513cd3316，固定代码候选为 7a634657e3d404ecef0137f70910b3de1aa7eea5。
+>
+> 未同步关键治理变更 NONE，沿用原 Codex 执行模型及会话。
+>
+> 授权主控制定 D 阶段正式验收任务书、归档本次阶段裁决及授权，并提供完整执行提示词。
+>
+> 保留所有历史未关闭事项、证据缺口及 NOT_RUN，不降低原验收标准。
+>
+> 禁止 Codex 修改 UI、测试或代为整改。本轮不主动修改任何产品代码，不修改后端、公共契约、正式配置、存档机制、ticker 或构建门禁。
+>
+> BE-010 继续暂停，不启动正式独审、冻结、合并 main、创建 tag 或正式发行。
+>
+> 另外当前是公司电脑，本机代码未与远端同步。
+
+- 正式任务书 [CHECKPOINT_D_TASK.md](CHECKPOINT_D_TASK.md)，原 TASK §6 V01～10 全部有效。前序 C-R1 授权完成且不扩大为新实现授权；D 仅综合工程验收。主控 GPT-6.2（子档/会话/额度 UNKNOWN）为本次授权唯一写入者，归档后停止写入。Codex GPT-6.2 Sol High（既有实际 gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea）原角色延续，D 工程验证和报告归档；Gemini 4 Neon (High) 实际 6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5 继续唯一实现者但本轮不启动；无模型变更，额度/单独服务档位 UNKNOWN。正式独审 UNASSIGNED，独立性不降低，DeepSeek 无授权。
+- 归档前实核56 heads；main cffdf148d2693914326aba8696452d2f55058572，规范分支 b67adadb96615f3a56a21e2beda6963513cd3316，唯一代码 7a634657e3d404ecef0137f70910b3de1aa7eea5，两者比较125文件均为本专项报告。BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停，BE-009 冻结及 FE-003、UI-001、P0、PM-004 固定依赖按任务书。负责人确认未同步关键治理变更 NONE；公司电脑本地同步明确尚未完成，主控连接器无法实测本机，D0 工作区检查/恢复、模型实核、接手归档与独立读回为开工门禁。
+- 状态 FE_UI_001_CHECKPOINT_D_AUTHORIZED / HANDOFF_PENDING（公司电脑同步待验证）；D 所有实测 NOT_RUN。保留全部历史未关闭事项、证据缺口及 NOT_RUN，不启动其他任务。仅新增 CHECKPOINT_D_TASK.md、追加 EVENTS.md，原任务书及历史保持。实际归档 SHA、远端同步以独立读回为准。后续正式独审、裁决、冻结、main 合并、tag、发行、Gemini 整改及 BE-010 均需另行授权。
