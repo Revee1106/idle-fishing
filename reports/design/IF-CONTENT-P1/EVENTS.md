@@ -25,3 +25,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 > 不授权代码实施、正式配置修改、冻结或恢复 BE-010。
 
 实际 GPT-6.2 主控（子档/会话/额度 UNKNOWN）为本次唯一导航写入者及既有产品设计者；短事务与设计连续执行，避免额外交接。固定 main 0035a9855e0830bfbe553b2bf7391dbdd7f38a0d、规范分支 935504ef83a7687e66f9661274a37986bbd2dd05（启动归档及指针登记基线）；实际57 heads。允许先追加本授权并独立读回，再仅在 main PROJECT_CONTEXT.md §5.0 增加本任务一行指针，正常单父提交、预期 SHA 非强推及独立读回；不得改其他导航、规范、代码、正式配置或测试，不合并任务分支、不创建 tag。验收为指针唯一、实际路径及启动 SHA 可达、原导航逐字保留、其他分支不变；漂移、写入失败、差异超范围则停止，GITHUB_SYNC_PENDING（适用）。指针核验后追加实际登记证据于本 EVENTS.md，继续 TASK.md 范围内设计，正式内容审批/实施/独审/冻结仍需另行授权。负责人确认未同步关键治理变更 NONE；BE-010 继续暂停；本地 NOT_RUN。当前 POINTER_AUTHORIZED / REGISTRATION_PENDING。
+
+
+## IF-CONTENT-P1-POINTER-REGISTERED-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+依据 IF-CONTENT-P1-OWNER-POINTER-AUTH-01，授权先行归档 9f943a3f68078a8615a250d75b4ddd121fbd526a 并独立读回。main 从 0035a9855e0830bfbe553b2bf7391dbdd7f38a0d 正常单父提交至 d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e，PROJECT_CONTEXT.md blob cd33801257e75d30431fc48a6280ff7f5fe94b37；实际 diff 唯一文件唯一新增指针行、零删除，逆删除该行恢复原内容。远端独立读回 main、57 heads、任务入口 935504ef83a7687e66f9661274a37986bbd2dd05 TASK.md blob 44f795d06e7afba65556269035cf4dbf11b8c7fe 均一致；固定业务/冻结分支未修改。规范任务分支仍 design/if-content-p1，EVENTS.md 为动态权威。主控 GPT-6.2 直接远端操作，本地 NOT_RUN，负责人当次未同步关键治理变更 NONE。状态 IF-CONTENT-P1_DESIGN_IN_PROGRESS；本事件覆盖启动时 POINTER_PENDING，仅解除设计启动指针门禁，正式代码、配置、独审、冻结、合并任务候选及 BE-010 恢复仍未授权。
