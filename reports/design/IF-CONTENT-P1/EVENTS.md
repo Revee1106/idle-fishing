@@ -77,3 +77,10 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 负责人原文：“我认可这份名单，但是重量我觉得可以直接按真实重量来，或者你有什么建议吗？还有就是鱼护需要考虑重量负荷吗？”
 
 确认A2.4鱼种名单及地图归属（12独立、7/10、共享5）；重量倾向及鱼护问题记录为待讨论，未扩大解释为具体重量、稀有度参数或改变容量契约的授权。对照原03/04/05/06/10和接口17，A2.5记录主控建议：真实重量为设计基准，区分文献记录及实际种群分布；鱼护继续按条数、水族馆按既有单体/总空间规则，新增重量硬限制须独立设计和授权。名单确认不代表全部设计通过，现实原始资料/保护名录、六档重量、概率、配置及模拟尚未完成。固定接手 a2d614cc20aa8228f629f0d9eaa8264de3228d67、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；BE-010 暂停。主控角色不变，仅设计稿及追加事件，无代码/配置/冻结变更、本地及模拟 NOT_RUN。状态 DESIGN_IN_PROGRESS / A_FISH_ROSTER_CONFIRMED / WEIGHT_AND_CAPACITY_DISCUSSION。
+
+
+## IF-CONTENT-P1-OWNER-A-WEIGHT-POPULATION-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“可以，不过考虑到重量的话，每种鱼可以不用固定在某一张地图，比如乡间池塘就不会存在60kg的青鱼，这样说你能理解吗”
+
+接受上一轮真实重量基准、鱼护按条数且总重量仅统计、水族馆既有空间限制及现有参数平衡建议；新增跨地图生态分布及当地不可行重量禁止原则。详见 PRODUCT_DESIGN.md v0.8 A2.6；A2.5历史讨论保留。主控实际只读核对接口16与可玩候选Schema：种群按positionId/speciesId及gradeMultipliers定义，现有能力为全档权重/禁止而非独立克重截断。具体鱼种跨地图组合、六档边界、重量与权重待后续提案，青鱼池塘仅例子，不推定修改已认可名单。固定接手 591b2843254beecca214a3c452e71e3b4d474150、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads；主控角色及设计授权不变，BE-010暂停。仅设计文档与追加事件，代码/正式配置/冻结契约不变，本地、模拟、RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / A_WEIGHT_POPULATION_PRINCIPLE_CONFIRMED。
