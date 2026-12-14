@@ -91,6 +91,7 @@ Idle Fishing 是面向微信小游戏的轻量挂机钓鱼项目。
 | IF-PLAYABLE-P0 | `integration/if-playable-p0` | `reports/integration/IF-PLAYABLE-P0/TASK.md` | `9cedd70c7c93832b86fcae9508ea0a23eabafce1` | N/A |
 | UI-001 | `design/ui-001` | `reports/design/UI-001/TASK.md` | `7fdc135905ea4de778eff128a8a13e6373310335` | N/A |
 | FE-UI-001 | `dev/fe-ui-001` | `reports/frontend/FE-UI-001/TASK.md` | `f6b538673a948f73f428a00ce2bd44df4eebfc49` | N/A |
+| IF-CONTENT-P1 | `design/if-content-p1` | `reports/design/IF-CONTENT-P1/TASK.md` | `935504ef83a7687e66f9661274a37986bbd2dd05` | N/A |
 
 ### 5.1 BE-009：已正式通过并冻结
 
