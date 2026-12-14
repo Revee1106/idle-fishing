@@ -94,3 +94,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-OWNER-A-POPULATION-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人原文：“可以，认可”。对应上一轮 v0.9 A2.7 整体设计方案及建议裁决：12独立鱼、池塘8/水库11/共享7、全局六档及当地完整档限制、九位置生态权重、鱼护按条数、暂不改引擎；具体概率允许后续模拟调整。确认作为产品设计方向及初始设计输入，不将未核实重量/概率视为正式数值或冻结，不撤销三种鱼重量上限补证、论文截图不可用、现实生态/保护名录核查及捕获/配置/模拟门禁。见 PRODUCT_DESIGN.md v0.10 A2.8。固定接手 50f9247481558ba8995a2ffca5125aebff2c74c3、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e，57 heads；主控角色及授权不变，继续竿线饵和对抗设计，实施、正式配置、独审、冻结、合并及BE-010恢复未授权；本地/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / A_POPULATION_DIRECTION_CONFIRMED。仅设计稿及追加事件，未改业务代码/配置。
+
+
+## IF-CONTENT-P1-DESIGN-A-GEAR-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人对A2.7的确认已先归档并实际读回 a1f2c3d3d413fb465e0d03207b08101287d5362d；在既有设计授权内提出A3.1：6普通竿、4线、7饵（原6饵预算调整建议）、12鱼对抗定位；初始竿线及免费饵、三通道、几何与负载不变量沿用冻结规则。参数为主控初始提案，未获批准、非现实器材额定实测或正式配置。特殊竿暂不作为核心循环依赖，后续是否纳入本内容包待确认；B/C与真实重量补证、具体负载曲线、回本/成长、捕获可行性和RELEASE校验均未完成。固定 main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads、BE-010暂停。仅设计稿及追加事件，未修改其他路径/业务代码/正式配置、未启动其他模型，构建/测试/模拟/本地 NOT_RUN。状态 DESIGN_IN_PROGRESS / A_GEAR_PROPOSAL_PENDING_OWNER。
