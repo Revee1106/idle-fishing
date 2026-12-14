@@ -1,4 +1,4 @@
-# IF-CONTENT-P1 · 产品设计讨论稿 v0.24
+# IF-CONTENT-P1 · 产品设计讨论稿 v0.25
 
 状态：DRAFT / PARTIALLY_CONFIRMED。A阶段双地区及位置数量、生态与等级边界已获负责人确认（见 EVENTS.md IF-CONTENT-P1-OWNER-A-REGION-01），其余具体位置米数、鱼种分布与数值仍为提案；非正式配置、非冻结数值、非已完成全部设计。依据 TASK.md 与 EVENTS.md 已授权设计。后续 B（数值）与 C（配置落地）待逐步补齐。
 
@@ -517,3 +517,7 @@ B3后续：原10成就、3事件模板、特殊竿取舍、昼夜天气及剩余
 - CP2：另行批准专项验收，真实ConfigApi strict JSON、CFG01–10、现有相关回归、规范哈希重现。正反对照实验包RELEASE拒绝、摘要篡改、错误引用/成就阶段/容量链、免费饵路径与初始几何、禁档/鱼缸上限/事件奖励/广告边界、同版本异内容及缺版本不回退，按真实入口与适用契约；运行时概率、捕获、经济、事件、存档不冒称静态验证，转SIM/后续任务，不能删必验。失败保留原diagnostics，需核心变更/风险升级则停止。
 - CP3：授权范围内交付 IMPLEMENTATION_REPORT、TEST_REPORT、ISSUE_REPORT、版本/候选SHA、原始命令/结果/哈希/未完成项；仅已批准本阶段必验通过才建议CONFIG_CANDIDATE_READY_FOR_REVIEW。每CP提交、非force推送、独立ls-remote及远端文件读回，记录实际模型、权限、额度、接手基线及可恢复进度。异常/基线漂移/冲突/冻结/资产风险/需自主业务决定/额度不足停止，不能同步则GITHUB_SYNC_PENDING，不越门禁。实际PASS/FAIL/BLOCKED/NOT_RUN/EVIDENCE_GAP/REUSED_EVIDENCE分别保留。
 **建议负责人首轮仅授权CP0，CP1–3后续单独授权**。当前未创建任务/分支/指针、未任命角色，不启动配置/模拟/测试/构建/独审/冻结/合并/tag/P2/BE010。Gemini唯一UI/美术/交互不变，不启动。后续正式提示词以正式TASK和远端授权为准。
+
+### C2.3 后续任务登记引用（不另立授权账本）
+
+C2 已获负责人批准；实际权威授权为 IF-CONTENT-P1-CONFIG-OWNER-CP0-AUTH-01，见 [新任务 EVENTS.md](https://github.com/Revee1106/idle-fishing/blob/79d9fa7c81f4111292b29d64aabd82f41798f0af/reports/content/IF-CONTENT-P1-CONFIG/EVENTS.md)。唯一后续任务入口 [TASK.md](https://github.com/Revee1106/idle-fishing/blob/271e01a499fe095507ed1255058e55b6572ec067/reports/content/IF-CONTENT-P1-CONFIG/TASK.md)，规范分支 dev/if-content-p1；main 指针已登记 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836。固定设计输入仍为 v0.24 @7e081c66757fc69a4359785bce5cf7a5f3f8c63e，本节仅为导航引用，不改变配置值或授权范围。CP0 已获授权、待接手确认及声明；CP1～3/SIM/P2 未授权。本设计任务当前 DESIGN_DELIVERY_ACCEPTED_FOR_CP0 / DOWNSTREAM_HANDOFF_PENDING（非正式设计冻结或整体验收）。所有资料/字段/实际验证缺口保留。

@@ -164,3 +164,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-DESIGN-C2-CONFIG-TASK-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 路线确认已先归档读回 4bfb5e6511a053e64f091b571909673f2380a928。v0.24 C2为IF-CONTENT-P1-CONFIG任务书草案；实际核对Schema/CFG07–10/manifest/config-api，提出阶段编号从0映射、技术参数/休眠广告/饵购买条件、CP0只读盘点及CP1–3后续配置验收；建议DeepSeek、独立分支/目录与白名单均待授权，首轮只授权CP0。保留资料补证、ID/版本/字段及验证缺口。不创建任务/分支/指针、不任命实施者或独审者、不修改代码/正式配置、不启用广告或恢复BE-010。主控原角色及授权不变，main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e；仅设计稿及追加事件，本地/构建/测试/模拟/RELEASE NOT_RUN。状态 DESIGN_IN_PROGRESS / C_CONFIG_TASK_PROPOSAL_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-DOWNSTREAM-CONFIG-REFERENCE-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+仅记录本设计交付去向：IF-CONTENT-P1-CONFIG 的权威授权 IF-CONTENT-P1-CONFIG-OWNER-CP0-AUTH-01 与指针登记 IF-CONTENT-P1-CONFIG-POINTER-REGISTERED-01 已在 dev/if-content-p1 @79d9fa7c81f4111292b29d64aabd82f41798f0af 的 reports/content/IF-CONTENT-P1-CONFIG/EVENTS.md 实际读回，main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 已登记，固定设计 v0.24 @7e081c66757fc69a4359785bce5cf7a5f3f8c63e 不变。PRODUCT_DESIGN.md v0.25 C2.3 仅导航引用，不重复建立授权记录。设计交付供 CP0 盘点，非正式冻结/整体验收；CP0待负责人当次接手确认，后续实施未授权。主控直接归档，本地/构建/测试/模拟/RELEASE NOT_RUN；BE-010暂停。仅设计稿与追加事件，未改业务代码或配置。
