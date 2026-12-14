@@ -99,3 +99,8 @@ PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，�
 ## IF-CONTENT-P1-DESIGN-A-GEAR-PROPOSAL-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
 
 负责人对A2.7的确认已先归档并实际读回 a1f2c3d3d413fb465e0d03207b08101287d5362d；在既有设计授权内提出A3.1：6普通竿、4线、7饵（原6饵预算调整建议）、12鱼对抗定位；初始竿线及免费饵、三通道、几何与负载不变量沿用冻结规则。参数为主控初始提案，未获批准、非现实器材额定实测或正式配置。特殊竿暂不作为核心循环依赖，后续是否纳入本内容包待确认；B/C与真实重量补证、具体负载曲线、回本/成长、捕获可行性和RELEASE校验均未完成。固定 main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads、BE-010暂停。仅设计稿及追加事件，未修改其他路径/业务代码/正式配置、未启动其他模型，构建/测试/模拟/本地 NOT_RUN。状态 DESIGN_IN_PROGRESS / A_GEAR_PROPOSAL_PENDING_OWNER。
+
+
+## IF-CONTENT-P1-OWNER-A-GEAR-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：“可以，装备方面按你说的来。” 确认上一轮A3.1装备方向（6普通竿、4线，7类饵及12鱼对抗定位作为后续整体设计输入），性能数值仍可经模拟调整，非正式配置/代码/冻结/独审授权。不强行推定特殊竿首发或具体饵矩阵已定。见 PRODUCT_DESIGN.md v0.12 A3.2；保留全部生态重量资料缺口及捕获可行性、模拟和RELEASE门禁。固定接手 8318c50b8588b29473995f32a65c60a25d0deab0、main d7d0cb8c80dd6bd7a89192f5cfaddd4b86a7bf5e、57 heads，主控角色不变，进入B数值成长设计。BE-010暂停。本地、构建、测试、模拟、RELEASE NOT_RUN；仅设计稿及追加事件，未改正式代码/配置。状态 DESIGN_IN_PROGRESS / A_GEAR_DIRECTION_CONFIRMED。
