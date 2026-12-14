@@ -405,3 +405,31 @@ Gemini Neon High 仍为唯一 UI、图像、交互及前端表现层实现者。
 - Codex 本轮执行/报告写入授权即时撤销，不等待同步；前序 AUTH-01 仅执行者/接手/归档身份与对应权限被本次取代，原范围和验收全部保持。DeepSeek 新授权须本次归档独立读回、D0 工程能力和实际身份核验、实际接手事件归档读回后方可进入 D1。正式补充 [CHECKPOINT_D_DEEPSEEK_TASK.md](CHECKPOINT_D_DEEPSEEK_TASK.md)，与原 [CHECKPOINT_D_TASK.md](CHECKPOINT_D_TASK.md) 及 TASK.md 同读；未修改原件。唯一动态权威台账仍为 EVENTS.md。主控仅此次归档写入，完成后停止。
 - 实核56 heads；main cffdf148d2693914326aba8696452d2f55058572；规范分支 f6b01f26e4ebf86f9ea56e5ef8b75b02c05c8924；固定代码 7a634657e3d404ecef0137f70910b3de1aa7eea5；BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停；其他依赖按原 D 任务书且本次核对相关 refs 不变。负责人确认除本次变更外未同步关键治理事项 NONE；公司电脑未同步，本地状态 NOT_RUN，DeepSeek 实际能力待核。保留原授权记录及全部历史未关闭事项、证据缺口和 NOT_RUN。
 - 当前 FE_UI_001_CHECKPOINT_D_AUTHORIZED / HANDOFF_PENDING（DeepSeek；D0 待恢复及接手）；D 所有实测 NOT_RUN。只新增 CHECKPOINT_D_DEEPSEEK_TASK.md 并追加 EVENTS.md；实际归档 SHA、远端同步以独立读回为准。发现超权限异常停止受影响工作并报告主控；完成即停，Gemini 整改、Codex 再授权、BE-010 恢复、正式独审、冻结、main 合并、tag、发行须另行授权。
+
+
+## FE-UI-001-DEEPSEEK-CHECKPOINT-D-HANDOFF-01 · 2026-12-14 10:37 Asia/Taipei
+
+- FE-UI-001 Checkpoint D 工程接手。依据 FE-UI-001-OWNER-CHECKPOINT-D-ROLE-02、FE-UI-001-OWNER-CHECKPOINT-D-AUTH-02、[D 补充任务书](CHECKPOINT_D_DEEPSEEK_TASK.md)、[D 正式任务书](CHECKPOINT_D_TASK.md)、[TASK.md](TASK.md) 与 PM-002 §2–5。原执行者 Codex GPT-6.2 Sol High（gpt-6.2-sol/high，会话 01a26a09-5166-7b72-b57f-2214b0d341ea）D 阶段执行/接手/报告归档授权已由 ROLE-02/AUTH-02 即时撤销；负责人确认其未开始 D、无本地未同步交付。负责人当次确认：除本次执行者及授权变更外未同步关键治理变更 NONE；公司电脑此前未同步。
+
+- 实际执行身份（宿主证据）：Qoder CN Desktop v0.6.8（win32 x64，SDK worker cli 1.1.107-hotfix.5）；宿主 SessionStart/UserPromptSubmit 钩子登记 `model: DeepSeek-Flash`（内部键 dfmodel），本次任务提示词与宿主日志逐字一致，会话 `bbe44eec-f9fe-4e30-a7a2-6d73c2e25241`（来源：`C:\Users\WANGWENJIE10\.qoder-cn\logs\runs\2026-12-14T09-20-51-962+08-00-fzktox-p23484\qodercli.log`）。负责人指定模型 DeepSeek 4.1 Flash 1017；宿主未单独暴露“4.1/1017”子版本，该粒度记 UNKNOWN；额度 UNKNOWN；宿主可见档位为模型选择 auto → DeepSeek-Flash。未发现与指定模型不符的证据，未更换模型。宿主 permission_mode=yolo 属平台设置，不改变本任务授权边界。
+
+- 远端核验（2026-12-14 10:37 +08:00，实际 `git ls-remote --heads origin`）：共 56 heads；`dev/fe-ui-001` = `7996d826616e0d2c14f75ef79f654a912b4bb155`；`main` = `cffdf148d2693914326aba8696452d2f55058572`；`dev/be-010` = `3337c9303d2f4107d13264f8287f83fd6443ceda`（继续暂停）；`dev/be-009` = `f152de61…`、`dev/fe-003` = `1df727d…`、`design/ui-001` = `2bba76e…`、`integration/if-playable-p0` = `96adda3a…`、`docs/pm-004` = `f3a8e4fa…`，与固定依赖一致。固定对象 `03c64fc6`（BE-009 冻结代码）、`c27b7ae0`（FE-003 R3 代码）、`027fe25`（UI-001 设计）、`dd48d8b`（P0 证据）均从对应远端分支可达。
+
+- 固定候选链实测（单父）：`7996d82`（父 `f6b01f2`，仅 +CHECKPOINT_D_DEEPSEEK_TASK.md/EVENTS.md）→ `f6b01f2`（父 `b67adad`，仅 +CHECKPOINT_D_TASK.md/EVENTS.md）→ `b67adad`（父 `7a63465`，125 文件均属本专项报告路径）→ `7a634657e3d404ecef0137f70910b3de1aa7eea5`（唯一代码/测试候选，父 `c2afc3e`）。实际构建将 detached 于 7a634657，不在任何报告归档 HEAD 构建。
+
+- 本机工作区实况（只读盘点，未做任何同步/切换/清理）：
+  - `E:\idle-fishing`：main @ `6115f52e95866e577ac1424a8be8d8ab74c34253`，干净；为 origin/main（`cffdf148`）祖先、落后 10 个治理提交、可快进；非本专项工作区，保持原状。
+  - `C:\Users\WANGWENJIE10\orca\workspaces\idle-fishing\挂机钓鱼`：`cffdf148`（分支 挂机钓鱼）— Orca 外部工作区，未触碰。
+  - `E:\idle-fishing-backend`：dev/be-010 @ `0ddc4fae`，干净，落后 origin 55；BE-010 暂停，未同步未切换。
+  - `E:\idle-fishing-frontend`：dev/fe-003 @ `6bed67c7`，干净，落后 origin 12；未触碰。
+  - `E:\idle-fishing-archive-fe003-company-20261208` @ `512f0f66`（detached，干净）；`E:\idle-fishing-f07r4-ds` @ `b1531e91`（detached，干净）；`E:\idle-fishing-r5a2-r4` @ `1f45ee02`（detached，干净）。
+  - 缺失：`E:\idle-fishing-review`（不存在）；`E:\idle-fishing-fe-ui-001`（本次新建 worktree，分支 dev/fe-ui-001 跟踪 origin/dev/fe-ui-001 @ `7996d82`，干净）；`E:\idle-fishing-fe-ui-001-materials`（本次重建，见下）。
+  - stash：以上仓库均无；相关进程：无 node/Cocos 进程；Chrome 为本人日常进程，未使用、未清理。
+
+- 工程材料恢复：外置材料目录原缺失（家庭电脑原件不可得）。已按固定 Git 对象逐文件重建 64 份固定材料 + 1 份动态快照（EVENTS.md）：全部经 `git hash-object` 与源 blob 一致 + SHA-256 记录，生成 SOURCES.tsv、SHA256SUMS.fixed.txt、SHA256SUMS.txt、README.md；`sha256sum -c` 全通过。8 张设计原稿字节数与 GEMINI_HANDOFF §4 历史登记完全一致。原外置 README/MATERIALS.tsv/SHA256SUMS.txt 及 101 文件清单摘要 `034e8b3d…` 本机不可得，未重造、未伪算，登记 EVIDENCE_GAP；本次重建清单身份：固定 64 份 `SHA256SUMS.fixed.txt` = `0d47a0d9…`，全量 65 份 `SHA256SUMS.txt` = `3f644dde…`（完整值见外置 README）。
+
+- 工具能力核验（仅环境能力，不冒充 D1–D4 结果）：Git 2.50.1.windows.1 与 GitHub HTTPS 读取/枚举正常；Node v24.20.0、npm 11.4.2（与历史固定工具链一致）；TypeScript 5.9.3（package-lock 固定，npm ci 后生效）；Cocos Creator 3.8.8（`C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe`）；Chrome 159.0.8154.58；Windows PowerShell 5.1；sha256sum（coreutils 8.32）；既有 Chrome CDP 自动化脚本与 loopback 服务（`apps/game-client/scripts/serve-web.mjs`）均在库内；E: 盘可用 73 GB；无未批准安装、依赖或工具链变更。push 能力由本接手提交的实际推送验证。
+
+- 同步与门禁：本事件以正常单父、非强制推送归档并独立读回；若推送或读回失败即标记 GITHUB_SYNC_PENDING 并停止 D1。除此之外无已知未同步事项。D 阶段全部实测 NOT_RUN。
+
+- 角色：Gemini 4 Neon (High)（实际会话 `6f0c98f9-9f34-4c88-8206-0b0fa65cd5d5`，额度 UNKNOWN）仍为唯一 UI/图像/交互/表现层及专项测试实现者，本轮不启动；GPT-6.2 主控负责视觉复核、缺陷裁决与交付预审；正式独审 UNASSIGNED；DeepSeek 不承担设计、实现或独审。状态 `FE_UI_001_CHECKPOINT_D_AUTHORIZED / DEEPSEEK_HANDOVER`；保留全部历史未关闭事项、证据缺口与 NOT_RUN；BE-010 暂停，不启动独审、冻结、main 合并、tag 或发行。
