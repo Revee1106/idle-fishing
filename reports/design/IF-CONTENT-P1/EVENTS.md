@@ -10,3 +10,18 @@
 > BE-010 继续暂停。
 
 PM-004 收尾已先在 docs/pm-004 TASK.md §20 归档、独立读回通过，实际 SHA 87e9d80cea5afb18489f2175b4a85d0019a1acca。以 [TASK.md](TASK.md) 实例化 P1 设计任务，ID/分支按 PM-002 §4.2 选定，完整枚举56 heads 未发现同名任务分支，main 0035a9855e0830bfbe553b2bf7391dbdd7f38a0d 中尚无本指针。原角色 UNASSIGNED → GPT-6.2 主控兼产品设计与唯一启动归档者（子档/会话/额度 UNKNOWN），新任务未有实施/独审/配置执行者；选择原因复杂设计及短事务合并执行。授权、固定依赖、验收、禁止与停止见 TASK.md。当前本次确认覆盖新 P1 设计授权，未知本机状态不推定无变更；后续接手按 PM-002 §5 重新确认未同步治理事项。只新增本任务书和事件，不改正式代码/配置/契约/冻结规则、main 或 tag。启动状态 IF-CONTENT-P1_DESIGN_AUTHORIZED / POINTER_PENDING；实际启动归档及读回以 Git 历史为准。先等待负责人单独授权 main 指针登记，未完成前仅只读恢复和获授权启动准备，不进行实质设计交付。BE-010 继续暂停。
+
+
+## IF-CONTENT-P1-OWNER-POINTER-AUTH-01 · 2026-12-14 Asia/Taipei（具体时分秒 UNKNOWN）
+
+负责人原文：
+
+> 授权 GPT-6.2 主控在 main 的 PROJECT_CONTEXT.md §5.0 登记 IF-CONTENT-P1 持久任务指针，启动归档 SHA 为 935504ef83a7687e66f9661274a37986bbd2dd05。
+>
+> 完成远端核验后，继续既有 P1 产品设计授权。
+>
+> 未同步关键治理变更 NONE。
+>
+> 不授权代码实施、正式配置修改、冻结或恢复 BE-010。
+
+实际 GPT-6.2 主控（子档/会话/额度 UNKNOWN）为本次唯一导航写入者及既有产品设计者；短事务与设计连续执行，避免额外交接。固定 main 0035a9855e0830bfbe553b2bf7391dbdd7f38a0d、规范分支 935504ef83a7687e66f9661274a37986bbd2dd05（启动归档及指针登记基线）；实际57 heads。允许先追加本授权并独立读回，再仅在 main PROJECT_CONTEXT.md §5.0 增加本任务一行指针，正常单父提交、预期 SHA 非强推及独立读回；不得改其他导航、规范、代码、正式配置或测试，不合并任务分支、不创建 tag。验收为指针唯一、实际路径及启动 SHA 可达、原导航逐字保留、其他分支不变；漂移、写入失败、差异超范围则停止，GITHUB_SYNC_PENDING（适用）。指针核验后追加实际登记证据于本 EVENTS.md，继续 TASK.md 范围内设计，正式内容审批/实施/独审/冻结仍需另行授权。负责人确认未同步关键治理变更 NONE；BE-010 继续暂停；本地 NOT_RUN。当前 POINTER_AUTHORIZED / REGISTRATION_PENDING。
