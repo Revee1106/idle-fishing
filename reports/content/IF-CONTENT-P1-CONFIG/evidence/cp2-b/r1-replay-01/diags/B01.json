@@ -1,0 +1,22 @@
+{
+  "id": "B01",
+  "mode": "E2E",
+  "expected": "SIMULATOR ok, hashes pinned, resolver activated, RELEASE refused (REUSED_EVIDENCE CP2-A)",
+  "contentHash": "c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab",
+  "issues": [
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ],
+  "releaseRefusal": {
+    "ok": false,
+    "codes": [
+      "CFG_RELEASE_EXPERIMENT"
+    ]
+  },
+  "reusedEvidence": "evidence/cp2-a/diags/A02.json (CP2-A real RELEASE run)",
+  "run": "r1-replay-01"
+}

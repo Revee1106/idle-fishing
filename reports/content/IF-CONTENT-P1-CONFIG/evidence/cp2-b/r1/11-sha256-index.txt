@@ -1,0 +1,84 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · 交付物与证据 SHA-256 清单
+生成时间：2026-12-15 13:32 Asia/Taipei（UTC 2026-12-15T05:32Z）
+说明：不收录本清单自身与 EVENTS.md（追加型）；报告正文哈希在下方。
+
+[1] R1 测试入口与辅助
+73288326694445e6dbdfd43873a585d281dc0da4a0c2daec486a30258054fe4a *tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts
+e494de07a16fdfe3b8f2dee0ada80ed4dec5244e3d946ee48ef90838c13d6e03 *tests/content/if-content-p1/runtime/cp2-b/r1/helpers-r1.ts
+
+[2] 报告
+9a77aadc45ce0a5469b1224263b442e66f3157ebf1986fdcdfc02dad34bfb1d7 *reports/content/IF-CONTENT-P1-CONFIG/CP2B_R1_REPORT.md
+36c4f5a38551a458e51d85c4972b6a29ba783ee251bc1be52d64a6845fcd6e27 *reports/content/IF-CONTENT-P1-CONFIG/CP2B_R1_MATRIX.md
+
+[3] 证据（original-recovered / run01–run05 / scope）
+f7e8fd724850a960c6fa1a0f6db1f9ece47f7998995ec2417d524de75d506777 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/00-recovered-manifest.txt
+fe0f4808df59b065e4fa22e5bd5d248d66b1da56dd138820be8200b768f93970 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/cp2b-run02-b03-first-fail.tail.txt
+d1f9ead63fefbd6f45e8376b39a47c510a37d48a90f7146df5b587d976eb6df0 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/cp2b-run02-b04-first-fail.tail.txt
+84704d8f5ab47fac1af248c9b9592749d7a843b4cd2e09e5ed5c61508965afb0 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/cp2b-run02-b05b06-fail.tail.txt
+7d39c9fc7794033bf99ba56ee406cbcf76a625cb225b1bf5ae9c2248a10b0f8f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/cp2b-run02b-b05b06-fail.tail.txt
+b3139a5cf23e7e94d20996daee1ab1531d9d0966e876b5b886885cb623bad4d2 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/cp2b-run02b-env-fail.tail.txt
+9fb847af34347942abd2c5e37af9782bdf66ef4a15faf80544ce7f9123fe5f26 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/cp2b-run03-b07b08-first-fail.tail.txt
+275500d0ee841571c627873cb3d8b522602e68f389cec1161666d70d57df716d *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/r1-run01-load-error.tail.txt
+b4bca6ddc1119c38636193c4ab71c85fae89f67c9e11a98cdf2d1b1bdfc73248 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/original-recovered/r1-run02-r04r07-first-fail.tail.txt
+daa9d237e0e2715c0bbf133febbdee85e449c84c2cc8c0697b4a32b9ba70aaa4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/01-r0-workspace-verification.txt
+37712160de64fb71ee8489eab9a8428cc5cb1ed02695287b2eb99432c7eddc03 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/r1c1-node-test.txt
+0e1f9004b418c9dfe7cdbc79509cc82800c6c5a299dbfda812dbaa9660fb7756 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R01-albino-snakehead.json
+92216fce095e385450e0b0b7a73e13057e4b782d52f32d97b1cf620d3328eb51 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R01-free-bait-exclusion.json
+7b29e261170b43c5e0153722a4fc3ef940244a1957e92ad029f358cededd0079 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R01-gold-crucian.json
+b33e85d64baaa68f9c4a82e20650ee1502555174f480c4407f92a3a36c444585 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R01-gold-snakehead.json
+f5ac0881556df355a9db034857b7509be2f21811706c51a3f319f6c60a463668 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R01-negatives.json
+0f42cb46519c3de7860408a34fd6881791b97f707ec0a506aa3e8efc5f619c88 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R01-pale-catfish.json
+02e4770b74b5a3add0bba5f422216a0f8ceb3ed3c40c1ad590b11c2fadb4c068 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R02-stream.json
+2bc9aad8639b056ada4566760cb4dad1804bfc2c2cf71bf2252dbc8685520628 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R03-cancel.json
+2d717796a54acba11b35c78a856d985e621e348e2761af05e951beed2142901f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run01/diags/R03-history-negative.json
+9c9172bd2c5211234856dce10df2f5f68098e310620b6fe08f9510a326920541 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run02/diags/R04-app-failed.json
+9c9172bd2c5211234856dce10df2f5f68098e310620b6fe08f9510a326920541 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run03/diags/R04-app-failed.json
+d060452595d3cd85330d2e059b56afb5af36f225f15ff58be6be6d7015d5b7a0 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run03/diags/R05-ads.json
+f735a0cad90fd25355e23bf4f6a905ff6e3e136213aeac680874dba23b53b706 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run03/diags/R06-save.json
+77ee5467ca019f9088197f794f3d342f45502293b4ac968561d2b5b34e58cc4f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run03/diags/R07-firstcatch-and-bag.json
+f7a08cf01ed102487745082bb13e489ab0cf4ace5b7f77a7516386febde521e0 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run04/r1c2-node-test.txt
+9c9172bd2c5211234856dce10df2f5f68098e310620b6fe08f9510a326920541 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run04/diags/R04-app-failed.json
+d060452595d3cd85330d2e059b56afb5af36f225f15ff58be6be6d7015d5b7a0 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run04/diags/R05-ads.json
+201647d45d1bdbf2289c5bee73b4193b783da933851207b1b0b33842fcf9602c *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run04/diags/R06-save.json
+77ee5467ca019f9088197f794f3d342f45502293b4ac968561d2b5b34e58cc4f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run04/diags/R07-firstcatch-and-bag.json
+1236e345486383d54f5e65d28e4422cd592fb865fc87359c840d7858ec143f5f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/final-node-test.txt
+0e1f9004b418c9dfe7cdbc79509cc82800c6c5a299dbfda812dbaa9660fb7756 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R01-albino-snakehead.json
+92216fce095e385450e0b0b7a73e13057e4b782d52f32d97b1cf620d3328eb51 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R01-free-bait-exclusion.json
+7b29e261170b43c5e0153722a4fc3ef940244a1957e92ad029f358cededd0079 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R01-gold-crucian.json
+b33e85d64baaa68f9c4a82e20650ee1502555174f480c4407f92a3a36c444585 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R01-gold-snakehead.json
+f5ac0881556df355a9db034857b7509be2f21811706c51a3f319f6c60a463668 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R01-negatives.json
+0f42cb46519c3de7860408a34fd6881791b97f707ec0a506aa3e8efc5f619c88 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R01-pale-catfish.json
+02e4770b74b5a3add0bba5f422216a0f8ceb3ed3c40c1ad590b11c2fadb4c068 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R02-stream.json
+2bc9aad8639b056ada4566760cb4dad1804bfc2c2cf71bf2252dbc8685520628 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R03-cancel.json
+2d717796a54acba11b35c78a856d985e621e348e2761af05e951beed2142901f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R03-history-negative.json
+9c9172bd2c5211234856dce10df2f5f68098e310620b6fe08f9510a326920541 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R04-app-failed.json
+d060452595d3cd85330d2e059b56afb5af36f225f15ff58be6be6d7015d5b7a0 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R05-ads.json
+efabe2f2a096126f485234a06d3afa9446b708053c08ce99bdd520378a69112f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R06-save.json
+77ee5467ca019f9088197f794f3d342f45502293b4ac968561d2b5b34e58cc4f *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/run05/diags/R07-firstcatch-and-bag.json
+ef540328c35dd9a6c963c7008a7d06acecf4d6766537aec7d571a807f6bb2e77 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/09-r1c3-scope-and-protected-paths.txt
+
+[4] 原 13 复跑（r1-replay-01）
+3871c6a5813164d5c8a82a2ebd68a310bcec20fcfcb288de4e2c4e73647e1273 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/node-test.txt
+b7349d23cfefce106ebe03f91622ca91780c27c6ea475fd80bad8e0910cf62be *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B01.json
+9b3bcf49f64cf03a6ea2e7a2d4fbe6d995e1bbaaad96917072efddffe5c6aea8 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B02.json
+7c24579a6dcbcb42dbe7e2ed99eafcb943b001603497a5190292dff70176cd8b *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B03-boundary.json
+16a063f5cf3dacfcdb8e1d1f9c7bc9c77b373fa19ee2f94061261c76db1ad6f4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B03-eligibility.json
+f6d8bf131c18d4e44468476af86795b614292fe6a87ed69013adbb9091fb322d *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B04-bamboo.json
+c4eb9ff939d570d6794ee319556640303b2d39c0e42a222a1caca944e8be2d15 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B04-colors.json
+8191555be4444fbc025d6d47aa45537fc3a082e406d14f2b4baf96f4223455cb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B05-bag.json
+17919a943e52a110f25d35dfdd49ebb6baf2a80889f16cd8104a7a9a3184eefc *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B05-environment.json
+7fbb57f319f5f326ab8ca56617047c7eb0bc727d1c42e449e6342fdd2ceb5858 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B06-app-failed.json
+a61c4c38ba315fff424714c20409c1f7d6dfeaa1726dc3d5dad8cbbf7d45c76a *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B06-settlement-buckets.json
+32d98d21f58789416b542269147c0e92c246eae9fcea4364131585a68bc6d672 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B07-ads.json
+0525fd96d1bebfcdc6bcdee7b4d3da3feb01d9f7ef001f8f5e6e0e01f94248cd *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B07-gold-report.json
+be2215892a556fe5bb9581aa00fcd9c6a6183914a04c6d1d2abe4e0eda7fcfac *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B08-save.json
+68214077b8535dd40f4b4756e4ef092445e0bc4eda4c9a255d4a9daaf9c58de4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1-replay-01/diags/B09.json
+
+[5] 固定 CP1 指纹（只读引用）
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs

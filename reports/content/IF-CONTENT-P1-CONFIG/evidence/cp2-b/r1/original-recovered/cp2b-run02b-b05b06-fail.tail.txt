@@ -1,0 +1,32 @@
+✔ B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability (261.1013ms)
+✖ B05 environment: real world advancement keeps per-region weather and event-scope structure (103.0129ms)
+✔ B06 settlement atomicity: full output buckets, untouched input, stale replay rejected (98.03ms)
+✔ B06 application FAILED persistence: the failed candidate is never confirmed; COMMITTED control succeeds (362.2596ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1458.8209
+
+✖ failing tests:
+
+test at tests\content\if-content-p1\runtime\cp2-b\cp2-b.test.ts:455:1
+✖ B05 environment: real world advancement keeps per-region weather and event-scope structure (103.0129ms)
+  AssertionError [ERR_ASSERTION]: the initial region must establish its own environment state during real advancement
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts:461:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

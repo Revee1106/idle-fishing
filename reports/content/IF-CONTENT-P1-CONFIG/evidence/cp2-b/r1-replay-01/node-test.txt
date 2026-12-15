@@ -1,0 +1,26 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · R08 原 13 测试完整复跑（独立新目录 r1-replay-01，源码未改）
+运行时点：2026-12-15 13:21 Asia/Taipei
+命令：CP2B_RUN=r1-replay-01 node --test --test-reporter=spec tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts
+说明：原测试已知 B04 乌鳢饵前置缺陷（F01）不因复跑 PASS 关闭；R01 新合法证据已取代该项验收依据。
+============================================================
+✔ B01 fixed experiment pack assembles with the real SIMULATOR pipeline (480.8277ms)
+✔ B09 tank.medium maxWeightG downgrade alone is rejected (CFG10_TANK_DOWNGRADE) (146.4932ms)
+✔ B02 initial playable path reaches a real SUCCESS with zero free-bait cost (172.3837ms)
+✔ B03 boundary 300/301: identical legal cast and U, decide-then-increment (122.5373ms)
+✔ B03 eligibility gates: pond/failure/empty/owned do not accumulate or consume the EXTRA stream (96.025ms)
+✔ B04 bamboo challenge: locked cast rod/species/weight/success are enforced on the capture scene (83.1302ms)
+✔ B04 special colours: first special colour awards once, later colours and normal/failure do not (149.0697ms)
+✔ B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability (124.9126ms)
+✔ B05 environment: real world advancement keeps per-region weather and event-scope structure (318.1876ms)
+✔ B06 settlement atomicity: full output buckets, untouched input, stale replay rejected (83.1305ms)
+✔ B06 application FAILED persistence: the failed candidate is never confirmed; COMMITTED control succeeds (369.311ms)
+✔ B07 dormant ads: capability gate, business gate, zero side effects and real offline gold row (1382.106ms)
+✔ B08 isolated save and recovery: pity, special-rod award and heritage states persist legally (621.4537ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4972.3388

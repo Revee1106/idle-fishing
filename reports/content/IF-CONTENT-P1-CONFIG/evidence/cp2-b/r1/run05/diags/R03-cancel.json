@@ -1,0 +1,19 @@
+{
+  "id": "R03-cancel",
+  "mode": "E2E",
+  "target": "F02",
+  "oldAttempt": {
+    "id": "cp2b.r1.epoch:attempt:1",
+    "seq": "1",
+    "rodId": "rod.bamboo"
+  },
+  "afterSwitch": {
+    "cancelled": "1",
+    "watermark": "1",
+    "newRod": "rod.stream"
+  },
+  "oldSettleRejected": "STALE_COMMAND",
+  "sourceCommand": "packages/game-core/src/engine/commands.ts:588-602 applySelectionChange: requireSelectable -> cancelCandidate(state) -> selection mutation -> tryStartNow",
+  "sourceCancel": "packages/game-core/src/engine/state.ts:141-160 cancelCandidate: SETTLING/settled/outcome/prepare states throw; otherwise watermark advances and attempt is deleted",
+  "unreachableNote": "a success terminal whose locked cast rod differs from the current selection cannot be produced through legal commands (the switch cancels the attempt first)"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "R05-ads",
+  "mode": "E2E+WHITEBOX",
+  "target": "F02",
+  "capabilityRows": [
+    {
+      "kind": "SPEED",
+      "reason": "AD_UNAVAILABLE"
+    },
+    {
+      "kind": "EXTENSION",
+      "reason": "AD_UNAVAILABLE"
+    },
+    {
+      "kind": "RESET",
+      "reason": "AD_UNAVAILABLE"
+    }
+  ],
+  "businessRows": [
+    {
+      "kind": "SPEED",
+      "reason": "AD_UNAVAILABLE"
+    },
+    {
+      "kind": "EXTENSION",
+      "reason": "AD_LIMIT"
+    },
+    {
+      "kind": "RESET",
+      "reason": "AD_UNAVAILABLE"
+    }
+  ],
+  "beginAdCalls": 0,
+  "allocatedReset": "AD_LIMIT",
+  "goldReport": {
+    "id": "cp2b.id.2:report:1",
+    "adEligibleGold": "0",
+    "adClaimed": false,
+    "claimExpiresAt": 88260000,
+    "wall": 1860000
+  },
+  "goldReadback": {
+    "persistedClaimed": false,
+    "persistedEligible": "0"
+  },
+  "sideEffectScope": "business slices compared per command; legal receipts/revisions are allowed and not counted as ad rewards"
+}

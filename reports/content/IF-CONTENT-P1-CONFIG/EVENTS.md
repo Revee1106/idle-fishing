@@ -440,3 +440,16 @@
 - 变更范围：仅 R1 测试与证据、EVENTS 追加；历史与生产路径零修改。
 - 同步：本事件随 R1C2 提交推送并独立核验；完成前不得进入 R1C3。
 - 状态：CP2B_R1C2_LOCAL_DONE。剩余：R1C3（R08 历史日志恢复、原 13 测试与 R1 全套复跑、报告矩阵）。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-R1C3-DELIVERY-01 · 2026-12-15 15:40 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B-R1 检查点 R1C3 交付（R08 历史证据与完整复跑、R1 报告与矩阵）。上级事件 CP2B-R1C2-DELIVERY-01。
+
+- R08 历史证据（OBS-01）：/tmp 存活的 run02/run02b/run03 及 R1 迭代原始终端 tail 片段共 8 份，原样复制至 evidence/cp2-b/r1/original-recovered/（manifest 记录原路径 mtime 字节 SHA-256，标明 tail 捕获与时间元数据限制）；完整原始终端转录从未持久化 → EVIDENCE_GAP，不重造、不冒充。
+- R08 原 13 复跑：`CP2B_RUN=r1-replay-01 node --test ... cp2-b.test.ts`（源码未改，全新目录）→ tests=13 pass=13 fail=0 skipped=0 EXIT=0；旧 B04 乌鳢饵前置缺陷（F01）不因旧套件 PASS 关闭，R01 新合法证据为对应验收的有效替代。
+- R08 R1 全套：`R1_RUN=run05 node --test ... r1/cp2-b-r1.test.ts` → tests=12 pass=12 fail=0 skipped=0 EXIT=0（约 8.4s）；diags 13 份（R01×6、R02、R03×2、R04–R07）。
+- 交付：CP2B_R1_REPORT.md（18 项）、CP2B_R1_MATRIX.md（含 R01–R08 ↔ F01/F02/OBS 映射）、evidence/cp2-b/r1/**（run01–run05、original-recovered、scope、SHA-256 清单 11）；受保护路径相对 911498f 零差异；CP1 指纹不变；CP2-A/CP2-B 历史零差异（09 证据）。
+- 保留：CP1-OBS-01~03、CP2A-OBS-01~03、CP2B-F01/F02 历史原文、CP2B-OBS-01（部分恢复+完整转录 EVIDENCE_GAP）、CP2B-OBS-02（新报告更正，旧报告未改）、GAP/ISS/PRODUCTION_UNBOUND/BE-010 暂停；NOT_RUN（真实广告平台、50 金币正常路径、长期概率/经济、全 9 钓位、迁移/崩溃、真机）。
+- 同步：本事件随 R1C3 提交推送并独立 ls-remote + fetch 读回；完成前不得宣称 CP2B_R1_REVIEW_READY。
+- 状态：CP2B_R1C3_LOCAL_DONE。CP2-B-R1 结束即停，等待主控复审与负责人裁决；CP2 整体未关闭，CP3/SIM/P2/BE-010/独审/冻结/合并/tag 未授权。

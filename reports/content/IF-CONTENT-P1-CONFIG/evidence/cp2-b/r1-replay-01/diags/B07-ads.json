@@ -1,0 +1,69 @@
+{
+  "id": "B07-ads",
+  "mode": "E2E+WHITEBOX",
+  "capability": {
+    "rows": [
+      {
+        "kind": "SPEED",
+        "available": false,
+        "reason": "AD_UNAVAILABLE"
+      },
+      {
+        "kind": "EXTENSION",
+        "available": false,
+        "reason": "AD_UNAVAILABLE"
+      },
+      {
+        "kind": "RESET",
+        "available": false,
+        "reason": "AD_UNAVAILABLE"
+      }
+    ]
+  },
+  "business": {
+    "rows": [
+      {
+        "kind": "SPEED",
+        "available": false,
+        "reason": "AD_UNAVAILABLE"
+      },
+      {
+        "kind": "EXTENSION",
+        "available": false,
+        "reason": "AD_LIMIT"
+      },
+      {
+        "kind": "RESET",
+        "available": false,
+        "reason": "AD_UNAVAILABLE"
+      }
+    ],
+    "cases": [
+      {
+        "label": "SPEED",
+        "code": "AD_UNAVAILABLE"
+      },
+      {
+        "label": "EXTENSION",
+        "code": "AD_LIMIT"
+      },
+      {
+        "label": "RESET",
+        "code": "AD_UNAVAILABLE"
+      },
+      {
+        "label": "BAIT",
+        "code": "AD_UNAVAILABLE"
+      }
+    ],
+    "beginAdCalls": 0
+  },
+  "resetAllocated": "AD_LIMIT",
+  "goldReport": {
+    "id": "cp2b.id.2:report:1",
+    "adEligibleGold": "0",
+    "adClaimed": false,
+    "reason": "AD_UNAVAILABLE"
+  },
+  "sideEffects": "none (gold/level/points/baitStock/ads/claims/report claimed flags unchanged; receipts may advance per contract)"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "R07-firstcatch-and-bag",
+  "mode": "E2E_WITH_CONTROLLED_RNG",
+  "target": "F02",
+  "firstCatch": {
+    "fiveGoldEntries": 1,
+    "entry": {
+      "delta": "5",
+      "reason": "ACHIEVEMENT",
+      "balanceAfter": "5"
+    }
+  },
+  "bag": {
+    "craftedU": 0.3945587981962496,
+    "bagChance": 0.005555555555555556,
+    "locked": {
+      "attemptId": "cp2b.r1.epoch:attempt:1",
+      "seq": "1",
+      "phase": "FIGHTING",
+      "replacementEventId": "event.loot.bag",
+      "required": "4000000000",
+      "done": "44000000",
+      "stageActiveMs": 44,
+      "attemptElapsedMs": 25000,
+      "cursorMs": 85000
+    },
+    "settlement": {
+      "outcome": "REPLACEMENT",
+      "activeElapsedMs": 28956,
+      "eventIds": [
+        "event.loot.bag"
+      ]
+    },
+    "correction": "the former report figure 8000ms was not the recovery work; run04 28956ms is the whole-attempt elapsed. The locked replacement work.required is 4000000000 micro-ms and stage work.activeMs progressed independently; observed via the real FIGHTING window then confirmed by terminal validation."
+  }
+}

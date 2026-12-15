@@ -1,0 +1,18 @@
+{
+  "id": "R01-negatives",
+  "mode": "E2E+WHITEBOX",
+  "target": "F01",
+  "normal": {
+    "achieved": false,
+    "sixty": 0
+  },
+  "failure": {
+    "outcome": "FAILURE",
+    "achieved": false
+  },
+  "crossColour": {
+    "achievementCount": 1,
+    "sixtyTotal": 1,
+    "newColourClaim": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "R01-free-bait-exclusion",
+  "mode": "WHITEBOX",
+  "target": "F01",
+  "cast": {
+    "selection": {
+      "regionId": "region.pond",
+      "positionId": "pos.p1",
+      "rodId": "rod.bamboo",
+      "lineId": "line.nylon",
+      "baitId": "bait.free"
+    }
+  },
+  "candidateCount": 6,
+  "hasWulie": false,
+  "control": {
+    "populationId": "pop.p1.jiyu",
+    "probability": 0.48201168664264704
+  }
+}

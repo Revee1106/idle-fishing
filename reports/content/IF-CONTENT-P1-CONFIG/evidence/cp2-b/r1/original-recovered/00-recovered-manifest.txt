@@ -1,0 +1,17 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · R08 历史原始终端片段恢复清单
+采集时间：2026-12-15 13:19 Asia/Taipei
+
+性质与限制：
+- 原件位于本机 Git Bash 会话临时目录 /tmp（非仓库路径），为当时迭代命令的 tail 捕获片段（字节数与下列一致）；完整原始终端转录从未持久化，未提交过，不能补造。
+- 本次按 OBS-01 要求原样复制到 R1 新证据目录，记录原路径、mtime、实际字节数与 SHA-256；时间元数据仅为本机文件系统 mtime（Asia/Taipei），非权威时间源。
+- 这些片段对应的运行目录为 CP2-B evidence/cp2-b/run02、run02b、run03（其逐例 diag 已在历史提交中）；片段本身此前未入库，属于本次恢复。
+
+文件 | 原路径 | mtime | bytes | sha256
+cp2b-run02-b03-first-fail.tail.txt | /tmp/cp2b_k2_b03.txt | 2026-12-15 11:34:03 | 312 | fe0f4808df59b065e4fa22e5bd5d248d66b1da56dd138820be8200b768f93970
+cp2b-run02-b04-first-fail.tail.txt | /tmp/cp2b_k2_b04.txt | 2026-12-15 11:40:30 | 338 | d1f9ead63fefbd6f45e8376b39a47c510a37d48a90f7146df5b587d976eb6df0
+cp2b-run02-b05b06-fail.tail.txt | /tmp/cp2b_k2_b56.txt | 2026-12-15 11:43:20 | 3300 | 84704d8f5ab47fac1af248c9b9592749d7a843b4cd2e09e5ed5c61508965afb0
+cp2b-run02b-b05b06-fail.tail.txt | /tmp/cp2b_k2_b56b.txt | 2026-12-15 11:43:55 | 1542 | 7d39c9fc7794033bf99ba56ee406cbcf76a625cb225b1bf5ae9c2248a10b0f8f
+cp2b-run02b-env-fail.tail.txt | /tmp/cp2b_k2_env.txt | 2026-12-15 11:49:05 | 220 | b3139a5cf23e7e94d20996daee1ab1531d9d0966e876b5b886885cb623bad4d2
+cp2b-run03-b07b08-first-fail.tail.txt | /tmp/cp2b_k3_b78.txt | 2026-12-15 11:57:17 | 333 | 9fb847af34347942abd2c5e37af9782bdf66ef4a15faf80544ce7f9123fe5f26
+r1-run01-load-error.tail.txt | /tmp/r1_r01.txt | 2026-12-15 12:53:54 | 760 | 275500d0ee841571c627873cb3d8b522602e68f389cec1161666d70d57df716d
+r1-run02-r04r07-first-fail.tail.txt | /tmp/r1_r0407.txt | 2026-12-15 12:59:55 | 3419 | b4bca6ddc1119c38636193c4ab71c85fae89f67c9e11a98cdf2d1b1bdfc73248

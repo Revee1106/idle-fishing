@@ -1,0 +1,25 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · R1C3 变更范围与受保护路径零差异证明
+基线：dev/if-content-p1 @ 911498fd99dde37f53be9a47bedc9f80f6cd8e9a（R1 接手 HEAD）
+
+[1] 本轮提交链
+1dd93c5 test(if-content-p1-config): add CP2-B-R1 app failure, ads, storage and work-accounting checks
+1a5d28c test(if-content-p1-config): add CP2-B-R1 legal colour admission, exact RNG and scene checks
+f1a2b14 docs(if-content-p1-config): register CP2-B-R1 handover and R0 workspace verification
+
+[2] 受保护路径 diff（git diff --stat 911498f..HEAD -- config tools packages apps docs tests/backend package.json package-lock.json tsconfig.json .github）
+（无输出 = 零差异）
+
+[3] CP2-B 历史交付零差异（diff 911498f..HEAD 于原测试源码/报告/矩阵/run01-04/关键证据）
+（无输出 = 历史零差异）
+
+[4] CP1 三源/三产物/工具 SHA-256（只读复核）
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs
+
+[5] CP2-A 历史零差异
+（无输出 = 零差异）

@@ -1,0 +1,54 @@
+✖ B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability (172.9576ms)
+✖ B05 environment: real world advancement keeps per-region weather and event-scope structure (80.1351ms)
+✖ B06 settlement atomicity: full output buckets, untouched input, stale replay rejected (73.0509ms)
+✔ B06 application FAILED persistence: the failed candidate is never confirmed; COMMITTED control succeeds (232.0055ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1058.9433
+
+✖ failing tests:
+
+test at tests\content\if-content-p1\runtime\cp2-b\cp2-b.test.ts:408:1
+✖ B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability (172.9576ms)
+  Error: refusing to overwrite diagnosis E:\idle-fishing-content\reports\content\IF-CONTENT-P1-CONFIG\evidence\cp2-b\run02\diags\B05-bag.json
+      at writeDiag (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/helpers.ts:62:31)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts:446:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests\content\if-content-p1\runtime\cp2-b\cp2-b.test.ts:455:1
+✖ B05 environment: real world advancement keeps per-region weather and event-scope structure (80.1351ms)
+  AssertionError [ERR_ASSERTION]: the initial region must start its own environment state
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts:460:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\runtime\cp2-b\cp2-b.test.ts:498:1
+✖ B06 settlement atomicity: full output buckets, untouched input, stale replay rejected (73.0509ms)
+  Error: refusing to overwrite diagnosis E:\idle-fishing-content\reports\content\IF-CONTENT-P1-CONFIG\evidence\cp2-b\run02\diags\B06-settlement-buckets.json
+      at writeDiag (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/helpers.ts:62:31)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts:526:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)

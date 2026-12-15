@@ -1,0 +1,44 @@
+{
+  "id": "B08-save",
+  "mode": "WHITEBOX+E2E",
+  "usage": "SIMULATOR",
+  "storage": "ThreeSlotSaveRepository on isolated OS temp dirs",
+  "dirs": [
+    "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\cp2b-save-TZlR84",
+    "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\cp2b-save-kTcQ20",
+    "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\cp2b-save-kd1kzH"
+  ],
+  "miss": {
+    "commit1": "COMMITTED",
+    "loadPity": "301",
+    "commit2": "COMMITTED",
+    "loadPity2": "302"
+  },
+  "hit": {
+    "commit": "COMMITTED",
+    "pity": "0",
+    "claimed": true,
+    "archive": {
+      "important": [
+        "event.loot.rod"
+      ],
+      "acquired": [
+        "rod.heritage",
+        "rod.sunk"
+      ]
+    },
+    "followCommit": "COMMITTED",
+    "noRepeat": true
+  },
+  "heritage": {
+    "commit": "COMMITTED",
+    "achievements": [
+      "ach.bamboo.challenge",
+      "ach.first.catch"
+    ],
+    "ownedRods": [
+      "rod.bamboo",
+      "rod.heritage"
+    ]
+  }
+}

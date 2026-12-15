@@ -1,0 +1,73 @@
+✔ R04 application FAILED: public projection never confirms the failed candidate; confirmed floor per contract (602.0003ms)
+✖ R05 dormant ads: full business slices per command, allocated RESET, real zero-gold GOLD report with storage readback (90.8739ms)
+✖ R06 isolated storage: fresh-instance loads for all states, heritage repeat scene stays unique (124.3431ms)
+✖ R07 first-catch exact +5 entry; replacement locked work separated from attempt elapsed time (143.8013ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1690.4522
+
+✖ failing tests:
+
+test at tests\content\if-content-p1\runtime\cp2-b\r1\cp2-b-r1.test.ts:413:1
+✖ R05 dormant ads: full business slices per command, allocated RESET, real zero-gold GOLD report with storage readback (90.8739ms)
+  AssertionError [ERR_ASSERTION]: STOP_FISHING failed: {"code":"NO_CHANGE","detail":"fishing is already stopped","retryable":false}
+  
+  false !== true
+  
+      at unwrap (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/r1/helpers-r1.ts:79:10)
+      at plainHarness (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts:441:5)
+      at async TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts:449:25)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\runtime\cp2-b\r1\cp2-b-r1.test.ts:551:1
+✖ R06 isolated storage: fresh-instance loads for all states, heritage repeat scene stays unique (124.3431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FROZEN'
+  - 'COMMITTED'
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts:586:12)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FROZEN',
+    expected: 'COMMITTED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\runtime\cp2-b\r1\cp2-b-r1.test.ts:661:1
+✖ R07 first-catch exact +5 entry; replacement locked work separated from attempt elapsed time (143.8013ms)
+  AssertionError [ERR_ASSERTION]: settlement activeElapsedMs equals the whole-attempt elapsed, not the recovery work
+  
+  28956 !== 25000
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts:698:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 28956,
+    expected: 25000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
