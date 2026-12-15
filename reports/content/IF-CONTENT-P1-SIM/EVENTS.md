@@ -244,3 +244,8 @@ A2 完成后须独立 ls-remote、fetch 读回计划/预算/策略及此追加�
 普通累计 1,125,180,000ms，属性 3,600,000ms，专项 87,051,000ms，所有已执行模拟本体墙钟累计 1,054.522s，原始轨迹 143,131,242 字节，峰值 728,719,360 字节，均在授权预算内。24 份运行的 JSONL 摘要与独立现金、XP、点数、确认和唯一性核账见 evidence/s2-a/a3/trajectory-audit.stdout。A2 npm audit 为 0 漏洞，A3 两次重复查询出现 registry TLS 中断，原始记录保留，依赖未变。命令、退出码、资源、只读统计及报告随本次归档。
 
 报告见 S2A_IMPLEMENTATION_REPORT.md、S2A_TEST_REPORT.md、S2A_ISSUE_REPORT.md、S2A_MATRIX.md、S2A_RUN_INDEX.md、S2B_EXECUTION_PROPOSAL.md。完整验收及 S2B 获批后的执行入口仍有缺口，S2B 只生成与校验了 1/10/100 种子计划。等待主控预审和负责人裁决。正式独审、扩大预算、调参、核心修改、S2B、S3、P2、生产绑定、冻结、main 合并和 tag 未启动。所有旧 OBS、GAP、ISS、NOT_RUN、EVIDENCE_GAP 保留。
+
+
+## IF-CONTENT-P1-SIM-S2A-SYNC-RECEIPT-01 · 2026-12-15T22:32:56+08:00 Asia/Taipei
+
+A3 报告归档 5926e782be77ef6147b27b60b935dedf9245c7a6 已正常推送。独立 git ls-remote --heads origin 实测 59 项，fetch 后读回 EVENTS、报告、C06 原始摘要及 SHA256 索引一致。实际代码候选 7559ca1df2c577699af3ae05d47dfefefb863d4c，main 0aa69bb6def04c666a94092d2dec12091864bca7。索引逐项核验 575/575，索引哈希 f26ddacc776985a86fc985a62eaedb88ad7b51be6951360e080d1f30734ab928。A3 同步 stdout/stderr、退出码和独立文件读回见 evidence/s2-a/a3-readback/，其索引另存。保持 S2A_REWORK_REQUIRED，六份 A3 报告和本同步回执列出已完成、缺口及剩余裁决。回执的最终远端 SHA 由独立远端查询提供，待查验后结束本会话执行。S2B 未运行，正式独审未启动。

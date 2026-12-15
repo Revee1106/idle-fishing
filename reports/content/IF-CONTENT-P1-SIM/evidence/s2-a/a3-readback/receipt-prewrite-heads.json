@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "http.version=HTTP/1.1",
+    "ls-remote",
+    "--heads",
+    "origin"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:32:52.055572+00:00",
+  "exit": 0,
+  "wall_seconds": 4.05388959999982
+}
