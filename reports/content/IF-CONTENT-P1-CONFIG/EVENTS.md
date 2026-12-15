@@ -228,3 +228,15 @@
 - 必验失败：无。观察与保留：CP1-OBS-01~03 原样保留（OBS-02 仍 EVIDENCE_GAP，本轮 tanks Nat 实测为新独立证据非历史补造）；GAP 与 ISS 保留；运行层项目（真实捕获/概率/经济/保活/事件原子性/成就触发/广告不可用/存档离线/9 钓位）NOT_RUN，移交 CP2-B/SIM。
 - 同步状态：本事件随 K2 提交推送；独立 ls-remote + fetch 读回结果见同步回执事件；完成前不宣称 CP2A_REVIEW_READY。
 - 状态：CP2A_K2_LOCAL_DONE / 待同步回执。CP2-A 结束即停，等待主控预审与负责人裁决；CP2-B 及 CP3/SIM/P2/BE-010/独审/冻结/合并/tag 未授权。
+
+
+## IF-CONTENT-P1-CONFIG-CP2A-SYNC-RECEIPT-01 · 2026-12-15 11:20 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-A 交付同步回执（引用前一提交，不自我引用）。依据 PM-002 §4.3.4。
+
+- 推送结果：K2 提交推送成功，范围 `75dbcd1..6e1d66a`（首次尝试遇本机网络中断 Connection reset/timeout，按 GITHUB_SYNC_PENDING 仅重试同步后成功；未 force/amend/rebase/merge/tag）。
+- 检查点提交链（本轮，全部单父）：K0 `b880bf03662f6fddf111cc925caca71de1a11071` → K1 `75dbcd14fa6294b69d8efc0edba4e7e0051b7823` → K2 `6e1d66a6a38fae06eff796235a47403f10f9ad80`。
+- 独立核验：`git ls-remote origin main dev/if-content-p1` 返回 dev/if-content-p1=`6e1d66a6a38fae06eff796235a47403f10f9ad80`（= 本地 HEAD）、main=`3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836`（未变）；fetch 后从 origin/dev/if-content-p1 读回 CP2A_REPORT.md、CP2A_MATRIX.md（86 条矩阵行）、evidence/cp2-a/repro/manifest.json（SHA-256=327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d，与固定候选一致），内容与本地一致。
+- 结果引用（本轮实测）：A11 verify:be001 EXIT=0、tests=199 pass=199 fail=0（wall 59.45s）；A12 复现三产物逐字节一致；K1 专项 23 测试全过 EXIT=0；RELEASE 拒绝对照与 resolver 拒绝真实执行；保护路径零差异。
+- 状态：CP2-A 全部必验通过且 K0/K1/K2 同步闭环 → **CP2A_REVIEW_READY**（仅 CP2-A 候选送主控；CP2 整体未关闭，非独审/冻结/发行）。待同步项：NONE（本回执提交经本次推送并读回后）；本回执提交自身 SHA 以外部 ls-remote 最终查询为准。
+- 停止：CP2-A 完成，停止执行。CP2-B、CP3、SIM、P2、BE-010、正式独审、冻结、合并、tag 均未授权，等待主控预审与负责人裁决。
