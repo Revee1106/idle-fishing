@@ -1,0 +1,24 @@
+IF-CONTENT-P1-CONFIG · CP1 · H1/H2 远端同步与读回核验原始记录
+采集时间：2026-12-15 10:2x Asia/Taipei（UTC 约 2026-12-15T02:2xZ；秒 UNKNOWN）
+执行者：DeepSeek 4.1 Flash 1017
+
+[1] 推送（含重试；前 3 次因本机网络中断 Connection reset/timeout，第 4 次成功）
+$ git -c http.proxy= -c https.proxy= push origin dev/if-content-p1
+To https://github.com/Revee1106/idle-fishing.git
+   6d67ccf..6998461  dev/if-content-p1 -> dev/if-content-p1
+
+[2] 独立 ls-remote（不依赖 push 返回）
+$ git -c http.proxy= ls-remote origin main dev/if-content-p1
+699846174aff8d575a96938cb094cefbbf226137	refs/heads/dev/if-content-p1
+3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836	refs/heads/main
+本地 HEAD = 699846174aff8d575a96938cb094cefbbf226137（与远端一致）
+
+[3] fetch 后从 origin/dev/if-content-p1 实际远端读回
+- EVENTS.md 尾部包含 CP1-H1-DELIVERY-01 与 CP1-DELIVERY-01 全文（内容与本地一致）。
+- config/scenarios/if-content-p1/manifest.json 读回头部：collections 起始 achievements count=10 sha256=0e782dcc…（与本地一致）。
+- CP1_REPORT.md 读回头部与本地一致。
+
+[4] 提交链（单父、非 force、非 amend）
+13680d4 (接手基线) -> 6d67ccf (H0 接手声明) -> 6592720048c60ac9b929fec87dcd83e3a3d00817 (H1 配置源+工具) -> 699846174aff8d575a96938cb094cefbbf226137 (H2 产物+校验+报告+证据)
+
+[5] main 未变：3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（未合并、未 tag、未 force）

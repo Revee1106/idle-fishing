@@ -133,3 +133,16 @@
 **同步状态**：GitHub 连接中断（直连间歇不可达，本机代理不可用），本事件与 H1 提交未能即时推送；标记 **GITHUB_SYNC_PENDING**，恢复后统一推送、独立 ls-remote 与实际远端文件读回，并以“同步回执事件”记录实际提交 SHA 与核验结果；完成前不宣称 C1_REVIEW_READY。
 
 **状态**：CP1_H2_LOCAL_DONE / GITHUB_SYNC_PENDING。剩余：推送 + 远端读回（C1-06 远端部分）；之后 CP1 停止，等待主控预审与负责人 CP2 授权。
+
+
+## IF-CONTENT-P1-CONFIG-CP1-SYNC-RECEIPT-01 · 2026-12-15 10:25 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP1 交付同步回执（引用前一提交，不自我引用）。依据 PM-002 §4.3.4。
+
+- 推送结果：`git -c http.proxy= push origin dev/if-content-p1` 成功，范围 `6d67ccf..6998461`（前 3 次尝试因本机网络中断失败，第 4 次成功；未 force、未 amend、未 rebase）。
+- 交付提交链：6d67ccf（H0 接手声明）→ `6592720048c60ac9b929fec87dcd83e3a3d00817`（H1 配置源+工具）→ `699846174aff8d575a96938cb094cefbbf226137`（H2 产物+真实校验+报告+证据）。
+- 独立核验：`git ls-remote origin main dev/if-content-p1` 返回 dev/if-content-p1=`699846174aff8d575a96938cb094cefbbf226137`（与本地 HEAD 一致）、main=`3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836`（未变）；`git fetch` 后从 origin/dev/if-content-p1 读回 EVENTS.md（含本回执前全部事件）、CP1_REPORT.md、manifest.json，内容与本地一致。
+- 变更范围：config/rules/if-content-p1/**、config/content/if-content-p1/**、config/scenarios/if-content-p1/**、tools/if-content-p1/pack/**、reports/content/IF-CONTENT-P1-CONFIG/**（报告/证据/EVENTS 追加）；其他路径零差异。
+- 真实校验结论引用：SIMULATOR ok=true、ERROR=0、WARNING=1（CFG_WARN_EXPERIMENT_PACK）；contentHash=c0c27879…；双次生成逐字节一致（04-reproducibility.txt）。
+- 状态：CP1_ALL_C1_PASS / **C1_REVIEW_READY**（仅 CP1 候选送主控；非 CP2、非正式配置、非冻结、非发行）。待同步项：NONE（本回执提交经本次推送并读回后）；本回执提交自身 SHA 以外部 ls-remote 最终查询为准。
+- 停止：CP1 完成，停止执行，等待主控预审及负责人下一阶段（CP2）明确授权。CP2–CP3、SIM、P2、BE-010、独审、冻结、合并、tag 均未授权。
