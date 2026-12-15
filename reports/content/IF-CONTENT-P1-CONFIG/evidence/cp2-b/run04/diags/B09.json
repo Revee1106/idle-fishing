@@ -1,0 +1,25 @@
+{
+  "id": "B09",
+  "mode": "WHITEBOX",
+  "expected": "CFG10_TANK_DOWNGRADE at /config/tanks/tank.medium/upgradeFromIds, no hash noise",
+  "mutation": {
+    "tank.medium.maxWeightG": 499,
+    "spaceUnits": "60",
+    "experiment": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/tanks/tank.medium/upgradeFromIds",
+      "code": "CFG10_TANK_DOWNGRADE",
+      "message": "upgraded tank must not reduce max weight",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

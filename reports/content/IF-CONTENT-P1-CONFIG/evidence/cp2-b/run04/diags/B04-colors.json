@@ -1,0 +1,22 @@
+{
+  "id": "B04-colors",
+  "mode": "WHITEBOX",
+  "provenance": "population colour weights validated by CP2-A A07; real capture() plans",
+  "goldCrucian": {
+    "achievements": [
+      "ach.special.color",
+      "ach.first.catch"
+    ],
+    "colorClaims": [
+      "[\"firstColor\",\"sp.jiyu\",\"gold.crucian\"]"
+    ]
+  },
+  "paleClaim": false,
+  "albinoGold": true,
+  "normal": false,
+  "failed": false,
+  "onceOnly": {
+    "achievementCount": 1,
+    "award60Count": 1
+  }
+}

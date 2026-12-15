@@ -611,3 +611,263 @@ test('B06 application FAILED persistence: the failed candidate is never confirme
     failing: { tick: failedTick.ok ? 'ok' : failedTick.error.code, persistence: persistence.status, durableGold: failing.save.committed.state.gold, candidatesReceived: failing.save.candidates.length, confirmedRevision: revisionBefore },
   });
 });
+
+// ---------------------------------------------------------------------------
+// K3 · B07 广告休眠（真实 application.read.adOptions 与 BEGIN_AD）
+// ---------------------------------------------------------------------------
+async function adHarness(env, { ad, load } = {}) {
+  const { createGameApplication } = await import('../../../../../packages/game-application/src/application.ts');
+  const { MemorySave, FakeClock, FakeIdentity, ProbeAdCoordinator } = await import('./appports.ts');
+  const save = new MemorySave();
+  if (load) save.loadResult = load;
+  const clock = new FakeClock(60000);
+  const coordinator = ad === 'probe' ? new ProbeAdCoordinator() : undefined;
+  const app = createGameApplication({
+    versions: env.resolver, engine: env.engine, save, clock, identity: new FakeIdentity(89),
+    storageDomain: 'cp2b.test.domain', usage: 'SIMULATOR', ...(coordinator ? { ad: coordinator } : {}),
+  });
+  unwrap(await app.initialize(), 'application.initialize');
+  return { app, save, clock, coordinator };
+}
+
+function adBusinessSlices(state) {
+  return {
+    gold: state.gold, level: state.level, unspentPoints: state.unspentPoints, baitStock: plain(state.baitStock),
+    ads: plain(state.ads), claims: plain(state.claims),
+    reportsClaimed: Object.fromEntries(Object.values(state.reports).map((report) => [report.id, report.adClaimed])),
+  };
+}
+
+function expectAdReject(result, code, label) {
+  assert.equal(result.ok, false, `${label} must be rejected`);
+  assert.equal(result.error.code, code, `${label} expected ${code}, got ${result.error.code}`);
+}
+
+test('B07 dormant ads: capability gate, business gate, zero side effects and real offline gold row', async () => {
+  const env = createSimEnvironment();
+
+  // A) No coordinator: every target fails on the capability gate.
+  const noCoordinator = await adHarness(env);
+  assert.equal(noCoordinator.app.read.commandMetadata().runState, 'RUNNING');
+  assert.equal(noCoordinator.app.read.persistence().status, 'READY');
+  const rowsA = noCoordinator.app.read.adOptions();
+  assert.ok(rowsA.length >= 3);
+  for (const row of rowsA.slice(0, 3)) {
+    assert.equal(row.available, false);
+    assert.equal(row.reason, 'AD_UNAVAILABLE');
+  }
+  const beforeA = adBusinessSlices(noCoordinator.save.committed.state);
+  for (const [label, target] of [['SPEED', { kind: 'SPEED' }], ['EXTENSION', { kind: 'EXTENSION' }], ['RESET', { kind: 'RESET' }], ['BAIT', { kind: 'BAIT', baitId: 'bait.worm' }], ['GOLD', { kind: 'GOLD', reportId: 'cp2b.report.none' }]]) {
+    const meta = noCoordinator.app.read.commandMetadata();
+    expectAdReject(await noCoordinator.app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'BEGIN_AD', target } }), 'AD_UNAVAILABLE', label);
+  }
+  assert.deepEqual(adBusinessSlices(noCoordinator.save.committed.state), beforeA, 'no ad business side effects without a coordinator');
+
+  // B) Probe coordinator (capability true, beginAd must never be called).
+  const probe = await adHarness(env, { ad: 'probe' });
+  const rowsB = probe.app.read.adOptions();
+  const rowOf = (kind) => rowsB.find((row) => row.target.kind === kind);
+  assert.equal(rowOf('SPEED').available, false);
+  assert.equal(rowOf('SPEED').reason, 'AD_UNAVAILABLE', 'dormant speed multiplier <= 1');
+  assert.equal(rowOf('EXTENSION').reason, 'AD_LIMIT', 'zero extension quota with remaining allowance');
+  assert.equal(rowOf('RESET').reason, 'AD_UNAVAILABLE', 'nothing allocated yet');
+  const beforeB = adBusinessSlices(probe.save.committed.state);
+  const businessCases = [['SPEED', { kind: 'SPEED' }, 'AD_UNAVAILABLE'], ['EXTENSION', { kind: 'EXTENSION' }, 'AD_LIMIT'], ['RESET', { kind: 'RESET' }, 'AD_UNAVAILABLE'], ['BAIT', { kind: 'BAIT', baitId: 'bait.worm' }, 'AD_UNAVAILABLE']];
+  for (const [label, target, code] of businessCases) {
+    const meta = probe.app.read.commandMetadata();
+    expectAdReject(await probe.app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'BEGIN_AD', target } }), code, label);
+  }
+  assert.equal(probe.coordinator.calls, 0, 'beginAd must never be called for a rejected qualification');
+  assert.deepEqual(adBusinessSlices(probe.save.committed.state), beforeB, 'no ad business side effects with a probe coordinator');
+
+  // C) Allocated-points RESET returns AD_LIMIT (loaded whitebox state, level 2).
+  const loadedState = whiteboxLevel(initState(env.config, { at: 60000 }), '2');
+  const allocated = await adHarness(env, {
+    ad: 'probe',
+    load: { kind: 'VALID', state: loadedState, schemaVersion: 1, epoch: loadedState.saveEpoch, revision: '0', recovered: false },
+  });
+  const givePoints = allocated.app.read.commandMetadata();
+  unwrap(await allocated.app.dispatch({ seq: givePoints.nextSeq, expectedRevision: givePoints.revision, command: { type: 'ALLOCATE', points: { strength: '1', skill: '0', agility: '0', perception: '0', luck: '0' } } }), 'ALLOCATE');
+  const metaReset = allocated.app.read.commandMetadata();
+  expectAdReject(await allocated.app.dispatch({ seq: metaReset.nextSeq, expectedRevision: metaReset.revision, command: { type: 'BEGIN_AD', target: { kind: 'RESET' } } }), 'AD_LIMIT', 'RESET allocated');
+  assert.equal(allocated.coordinator.calls, 0);
+
+  // D) Real offline report with zero ad gold rejects GOLD with AD_UNAVAILABLE.
+  let goldReport = null;
+  {
+    const { mkdtemp, rm } = await import('node:fs/promises');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { openNodeStore } = await import('./saveport.ts');
+    const { createPersistentGameApplication } = await import('../../../../../packages/game-application/src/application.ts');
+    const { MemorySave, FakeClock, FakeIdentity, ProbeAdCoordinator } = await import('./appports.ts');
+    const dir = await mkdtemp(join(tmpdir(), 'cp2b-ad-'));
+    try {
+      const store = await openNodeStore(dir);
+      const clock = new FakeClock(60000);
+      const coordinator = new ProbeAdCoordinator();
+      const app = createPersistentGameApplication({
+        versions: env.resolver, engine: env.engine, storage: { files: store.files, lock: store.lock },
+        storageDomain: 'cp2b.test.domain', clock, identity: new FakeIdentity(89), usage: 'SIMULATOR', ad: coordinator,
+      });
+      unwrap(await app.initialize(), 'persistent initialize');
+      const meta0 = app.read.commandMetadata();
+      unwrap(await app.dispatch({ seq: meta0.nextSeq, expectedRevision: meta0.revision, command: { type: 'START_FISHING' } }), 'START_FISHING');
+      unwrap(await app.onHide(), 'onHide');
+      clock.advance(30 * 60 * 1000);
+      unwrap(await app.onShow(), 'onShow');
+      const page = unwrap(app.read.reports({ limit: 10 }), 'reports page');
+      assert.ok(page.items.length >= 1, 'the real offline session must produce a report');
+      const report = page.items[0];
+      assert.equal(report.adEligibleGold, '0', 'zero ad rate must yield a zero-gold report');
+      assert.equal(report.adClaimed, false);
+      const metaGold = app.read.commandMetadata();
+      expectAdReject(await app.dispatch({ seq: metaGold.nextSeq, expectedRevision: metaGold.revision, command: { type: 'BEGIN_AD', target: { kind: 'GOLD', reportId: report.id } } }), 'AD_UNAVAILABLE', 'GOLD zero-gold report');
+      assert.equal(coordinator.calls, 0);
+      assert.equal(app.read.persistence().status, 'READY');
+      goldReport = { id: report.id, adEligibleGold: report.adEligibleGold, adClaimed: report.adClaimed };
+      writeDiag('B07-gold-report', {
+        id: 'B07-gold-report', mode: 'E2E', report: { id: report.id, adEligibleGold: report.adEligibleGold, adClaimed: report.adClaimed },
+        reason: 'AD_UNAVAILABLE', beginAdCalls: coordinator.calls, dir,
+      });
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }
+
+  writeDiag('B07-ads', {
+    id: 'B07-ads', mode: 'E2E+WHITEBOX',
+    capability: { rows: rowsA.map((row) => ({ kind: row.target.kind, available: row.available, reason: row.reason })) },
+    business: {
+      rows: rowsB.map((row) => ({ kind: row.target.kind, available: row.available, reason: row.reason })),
+      cases: businessCases.map(([label, , code]) => ({ label, code })),
+      beginAdCalls: probe.coordinator.calls,
+    },
+    resetAllocated: 'AD_LIMIT', goldReport: { ...goldReport, reason: 'AD_UNAVAILABLE' },
+    sideEffects: 'none (gold/level/points/baitStock/ads/claims/report claimed flags unchanged; receipts may advance per contract)',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// K3 · B08 有限隔离保存恢复（ThreeSlotSaveRepository，usage SIMULATOR）
+// ---------------------------------------------------------------------------
+test('B08 isolated save and recovery: pity, special-rod award and heritage states persist legally', async () => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { randomUUID } = await import('node:crypto');
+  const { openNodeStore } = await import('./saveport.ts');
+  const { ThreeSlotSaveRepository } = await import('../../../../../packages/game-application/src/save-repository.ts');
+  const env = createSimEnvironment();
+  const dirs = [];
+  const makeRepo = async (domain) => {
+    const dir = await mkdtemp(join(tmpdir(), 'cp2b-save-'));
+    dirs.push(dir);
+    const store = await openNodeStore(dir);
+    return { dir, store, repo: new ThreeSlotSaveRepository({ domain, files: store.files, lock: store.lock, versions: env.resolver, newId: () => randomUUID(), usage: 'SIMULATOR' }) };
+  };
+  const cleanup = async () => { for (const dir of dirs) await rm(dir, { recursive: true, force: true }); };
+
+  try {
+    // 1) Sunk-pity miss state: pity 301 persists and further progression re-saves.
+    const missBase = whiteboxLevel(initState(env.config, { at: 60000 }), '8');
+    missBase.unlockedRegions.push('region.reservoir');
+    missBase.fishing.selection = { ...reservoirSelection() };
+    missBase.pity['pity.sunk.rod'] = '300';
+    const cast = makeCast(missBase, env.config);
+    const p300 = sunkRodChance(env.config, cast, 300);
+    const p301 = sunkRodChance(env.config, cast, 301);
+    const missWords = wordForFirstDrawU((p300 + p301) / 2);
+    const missTerminal = attachWhiteboxTerminal(withStream(missBase, 'personal-event', missWords), env.config, {
+      outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.r1.liyu', weightG: 1000, colorId: 'normal',
+    });
+    const missSettled = settleState(env, missTerminal);
+    assert.equal(missSettled.state.pity['pity.sunk.rod'], '301');
+    const missEnv = await makeRepo('cp2b.test.miss');
+    assert.equal((await missEnv.repo.beginEpoch(missSettled.state.saveEpoch)).ok, true);
+    const commit1 = await missEnv.repo.commit(missSettled.state, null);
+    assert.equal(commit1.kind, 'COMMITTED', `miss-state commit must pass the real save validator: ${JSON.stringify(commit1)}`);
+    const load1 = await missEnv.repo.load();
+    assert.equal(load1.kind, 'VALID');
+    assert.equal(load1.state.pity['pity.sunk.rod'], '301');
+    assert.equal(load1.state.version.configVersion, FIXED.configVersion);
+    assert.equal(load1.state.version.engineVersion, FIXED.engineVersion);
+    assert.equal(load1.state.claims.includes(SUNK_CLAIM), false);
+    assert.equal(load1.state.ownedRods.includes('rod.sunk'), false);
+    assert.equal(load1.state.fishing.lastTerminalAttemptSeq, missTerminal.fishing.attempt.seq);
+    assert.deepEqual(plain(load1.state.ledger), plain(missSettled.state.ledger));
+    const repo2 = new ThreeSlotSaveRepository({ domain: 'cp2b.test.miss', files: missEnv.store.files, lock: missEnv.store.lock, versions: env.resolver, newId: () => randomUUID(), usage: 'SIMULATOR' });
+    const nextTerminal = attachWhiteboxTerminal(load1.state, env.config, {
+      outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.r1.liyu', weightG: 1000, colorId: 'normal',
+    });
+    const nextSettled = settleState(env, nextTerminal);
+    assert.equal(nextSettled.state.pity['pity.sunk.rod'], '302', 'progression continues after reload');
+    const commit2 = await repo2.commit(nextSettled.state, load1.revision);
+    assert.equal(commit2.kind, 'COMMITTED');
+    const load2 = await repo2.load();
+    assert.equal(load2.kind, 'VALID');
+    assert.equal(load2.state.pity['pity.sunk.rod'], '302');
+
+    // 2) Sunk-rod hit state: ownership/claim/archive/pity persist; no repeat rewards.
+    let hitBase = whiteboxLevel(initState(env.config, { at: 60000 }), '8');
+    hitBase.unlockedRegions.push('region.reservoir');
+    hitBase.fishing.selection = { ...reservoirSelection() };
+    hitBase.pity['pity.sunk.rod'] = '301';
+    const hitTerminal = attachWhiteboxTerminal(withStream(hitBase, 'personal-event', missWords), env.config, {
+      outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.r1.liyu', weightG: 1000, colorId: 'normal',
+    });
+    const hitSettled = settleState(env, hitTerminal);
+    assert.equal(hitSettled.state.pity['pity.sunk.rod'], '0');
+    assert.equal(hitSettled.state.ownedRods.includes('rod.sunk'), true);
+    const hitArchive = Object.values(hitSettled.state.archives).find((entry) => entry.fish.id === hitSettled.settlement.fishId);
+    const hitEnv = await makeRepo('cp2b.test.hit');
+    assert.equal((await hitEnv.repo.beginEpoch(hitSettled.state.saveEpoch)).ok, true);
+    const hitCommit = await hitEnv.repo.commit(hitSettled.state, null);
+    assert.equal(hitCommit.kind, 'COMMITTED', `hit-state commit must pass the real save validator: ${JSON.stringify(hitCommit)}`);
+    const hitRepo2 = new ThreeSlotSaveRepository({ domain: 'cp2b.test.hit', files: hitEnv.store.files, lock: hitEnv.store.lock, versions: env.resolver, newId: () => randomUUID(), usage: 'SIMULATOR' });
+    const hitLoad = await hitRepo2.load();
+    assert.equal(hitLoad.kind, 'VALID');
+    assert.equal(hitLoad.state.pity['pity.sunk.rod'], '0');
+    assert.equal(hitLoad.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1);
+    assert.equal(hitLoad.state.claims.filter((id) => id === SUNK_CLAIM).length, 1);
+    const restoredArchive = Object.values(hitLoad.state.archives).find((entry) => entry.fish.id === hitSettled.settlement.fishId);
+    assert.ok(restoredArchive.importantEventIds.includes('event.loot.rod'));
+    assert.ok(restoredArchive.acquiredSpecialRodIds.includes('rod.sunk'));
+    assert.equal(hitLoad.state.gold, hitSettled.state.gold);
+    assert.equal(hitLoad.state.fishing.lastTerminalAttemptSeq, hitTerminal.fishing.attempt.seq);
+    const followTerminal = attachWhiteboxTerminal(hitLoad.state, env.config, {
+      outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.r1.liyu', weightG: 1000, colorId: 'normal',
+    });
+    const followSettled = settleState(env, followTerminal);
+    assert.equal(followSettled.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1, 'no duplicate rod after restore');
+    assert.equal(followSettled.state.claims.filter((id) => id === SUNK_CLAIM).length, 1);
+    assert.equal(followSettled.state.ledger.some((entry) => entry.reason === 'EVENT' && entry.delta === '50'), false);
+    const followCommit = await hitRepo2.commit(followSettled.state, hitLoad.revision);
+    assert.equal(followCommit.kind, 'COMMITTED');
+
+    // 3) Heritage achievement state persists independently.
+    const heritageTerminal = attachWhiteboxTerminal(initState(env.config, { at: 60000 }), env.config, {
+      outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.p1.liyu', weightG: 1000, colorId: 'normal',
+    });
+    const heritageSettled = settleState(env, heritageTerminal);
+    assert.equal(heritageSettled.state.ownedRods.includes('rod.heritage'), true);
+    const heritageEnv = await makeRepo('cp2b.test.heritage');
+    assert.equal((await heritageEnv.repo.beginEpoch(heritageSettled.state.saveEpoch)).ok, true);
+    const heritageCommit = await heritageEnv.repo.commit(heritageSettled.state, null);
+    assert.equal(heritageCommit.kind, 'COMMITTED', `heritage-state commit must pass the real save validator: ${JSON.stringify(heritageCommit)}`);
+    const heritageLoad = await heritageEnv.repo.load();
+    assert.equal(heritageLoad.kind, 'VALID');
+    assert.equal(heritageLoad.state.achievements.includes('ach.bamboo.challenge'), true);
+    assert.equal(heritageLoad.state.ownedRods.filter((id) => id === 'rod.heritage').length, 1);
+    assert.equal(heritageLoad.state.claims.includes(achievementClaim('ach.bamboo.challenge')), true);
+
+    writeDiag('B08-save', {
+      id: 'B08-save', mode: 'WHITEBOX+E2E', usage: 'SIMULATOR', storage: 'ThreeSlotSaveRepository on isolated OS temp dirs',
+      dirs, miss: { commit1: commit1.kind, loadPity: load1.state.pity['pity.sunk.rod'], commit2: commit2.kind, loadPity2: load2.state.pity['pity.sunk.rod'] },
+      hit: { commit: hitCommit.kind, pity: hitLoad.state.pity['pity.sunk.rod'], claimed: hitLoad.state.claims.includes(SUNK_CLAIM), archive: { important: restoredArchive.importantEventIds, acquired: restoredArchive.acquiredSpecialRodIds }, followCommit: followCommit.kind, noRepeat: true },
+      heritage: { commit: heritageCommit.kind, achievements: heritageLoad.state.achievements, ownedRods: heritageLoad.state.ownedRods },
+    });
+  } finally {
+    await cleanup();
+  }
+});

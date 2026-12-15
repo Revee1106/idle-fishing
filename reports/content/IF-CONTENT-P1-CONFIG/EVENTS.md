@@ -329,3 +329,16 @@
 - 变更范围：仅 tests/content/if-content-p1/runtime/cp2-b/**、evidence/cp2-b/**、EVENTS 追加；受保护路径零差异。
 - 同步：本事件随 K2 提交推送并独立 ls-remote + fetch 读回；完成前不得进入 K3。
 - 状态：CP2B_K2_LOCAL_DONE。剩余：K3（B07 广告休眠、B08 有限隔离保存恢复、B10 最终交付：完整复跑/报告/矩阵）。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-K3-DELIVERY-01 · 2026-12-15 13:10 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B 检查点 K3 交付（B07 广告休眠 / B08 有限隔离存档 / B10 最终交付）。上级事件 CP2B-K2-DELIVERY-01。
+
+- 新增：tests/content/if-content-p1/runtime/cp2-b/{saveport.ts,cp2-b.test.ts 扩展}；报告 CP2B_REPORT.md、CP2B_MATRIX.md；证据 evidence/cp2-b/run03、run04、09-b10-scope…、10-sha256-index。
+- B07（E2E+WHITEBOX）实测：无 coordinator 五类目标 AD_UNAVAILABLE；探针 coordinator 下 SPEED→AD_UNAVAILABLE、EXTENSION→AD_LIMIT、RESET(无点)→AD_UNAVAILABLE、真实 ALLOCATE 后 RESET→AD_LIMIT、BAIT→AD_UNAVAILABLE、真实持久化离线 30min 零广告收益报告 GOLD→AD_UNAVAILABLE；beginAd 调用 0；金币/等级/点数/饵库存/ads/claims/领取标记无广告副作用（拒绝命令回执/revision 按契约允许）。
+- B08（WHITEBOX+E2E）实测：沉湖未命中 pity=301、命中态（竿/claim/档案/pity=0）、传承成就态，三份状态经真实 ThreeSlotSaveRepository(SIMULATOR) beginEpoch→commit→新实例 load 全部 COMMITTED/VALID，字段还原；恢复后合法结算不复重、无 50 金币；二次 commit/load 持久化正确；仅使用自建 OS 临时目录并清理。
+- B10 最终完整复跑（run04，新目录）：tests=13 pass=13 fail=0 skipped=0 EXIT=0（测试阶段约 3.1s）；受保护路径相对 c999ea17 零差异；CP1 三源/三产物/工具指纹不变；CP2-A 历史路径零差异；SHA-256 清单 10-sha256-index.txt；矩阵与报告已归档。
+- 保留：CP1-OBS-01~03、CP2A-OBS-01~03、GAP/ISS 全部原文保留；NOT_RUN（真实广告回调/正向收益、正常路径 50 金币重复转换不可达、全 9 钓位可捕获性、长期概率/经济、完整离线一致性、迁移/崩溃矩阵、真机/平台存储）；CP1-OBS-02 历史日志缺口仍 EVIDENCE_GAP（B09/CP2-A 已补独立对照）。
+- 同步：本事件随 K3 提交推送并独立 ls-remote + fetch 读回；网络中断即 GITHUB_SYNC_PENDING；完成前不得宣称 CP2B_REVIEW_READY。
+- 状态：CP2B_K3_LOCAL_DONE。CP2-B 结束即停，等待主控预审与负责人裁决；CP2 整体未关闭，CP3/SIM/P2/BE-010/独审/冻结/合并/tag 未授权。

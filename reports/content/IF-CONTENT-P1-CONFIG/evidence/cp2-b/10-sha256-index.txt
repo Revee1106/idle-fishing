@@ -1,0 +1,80 @@
+IF-CONTENT-P1-CONFIG · CP2-B · 交付物与证据 SHA-256 清单
+生成时间：2026-12-15 11:59 Asia/Taipei（UTC 2026-12-15T03:59Z）
+说明：不收录本清单自身与 EVENTS.md（追加型）；测试入口与报告正文哈希如下。
+
+[1] 测试入口与测试工具
+fde417d002ac940071761d1cfafbfe45919e39259df7d4d15bff8a28c305aed3 *tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts
+e60381b1d028880d3cb8dfc0b5fa92fac3f764f58ac9fe157b04a8a86ece9b76 *tests/content/if-content-p1/runtime/cp2-b/helpers.ts
+b8286743fa8c1e20f302f515efc0e36d293455b9e90c7a67d323fa08a0dbe23c *tests/content/if-content-p1/runtime/cp2-b/whitebox.ts
+e58ce5ef9f66965abf62360a133b49d00017b597bcc346966fa5cf53d3331a58 *tests/content/if-content-p1/runtime/cp2-b/appports.ts
+f2d4385c05b90c1855683f5a38961d3cd5c20c85a6b63daf1752be01c972a520 *tests/content/if-content-p1/runtime/cp2-b/saveport.ts
+
+[2] 报告
+5061079ac1c676f9f56b30739f361185f182185c3f0d7b0bda4a30f62c7aac89 *reports/content/IF-CONTENT-P1-CONFIG/CP2B_REPORT.md
+9e8e4d69aec226aa8d275cbda71441986822600f25aedd4261c8a879afa42cdc *reports/content/IF-CONTENT-P1-CONFIG/CP2B_MATRIX.md
+
+[3] K0 证据
+c2f9f0b04fa99471832c39e0167158e52becc52a7fd6ac185c0560bf07df7205 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/00-remote-heads.txt
+5dab552d43ad3d8230a18ddd69694d075ad330aee62fa823c1a9e241908ddba3 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/01-k0-workspace-verification.txt
+
+[4] 运行证据（run01–run04）
+a03d38b3d7294517264d5c7c4fe983754a83400c681cae894bfc22e2968fdf85 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run01/k1-node-test.txt
+30dd0fa7ab41e22c9b580e11827cc4f739a7e641d450cb1a5fa378cf5a164157 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run01/diags/B01.json
+9b3bcf49f64cf03a6ea2e7a2d4fbe6d995e1bbaaad96917072efddffe5c6aea8 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run01/diags/B02.json
+68214077b8535dd40f4b4756e4ef092445e0bc4eda4c9a255d4a9daaf9c58de4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run01/diags/B09.json
+7c24579a6dcbcb42dbe7e2ed99eafcb943b001603497a5190292dff70176cd8b *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B03-boundary.json
+16a063f5cf3dacfcdb8e1d1f9c7bc9c77b373fa19ee2f94061261c76db1ad6f4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B03-eligibility.json
+f6d8bf131c18d4e44468476af86795b614292fe6a87ed69013adbb9091fb322d *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B04-bamboo.json
+c4eb9ff939d570d6794ee319556640303b2d39c0e42a222a1caca944e8be2d15 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B04-colors.json
+8191555be4444fbc025d6d47aa45537fc3a082e406d14f2b4baf96f4223455cb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B05-bag.json
+7fbb57f319f5f326ab8ca56617047c7eb0bc727d1c42e449e6342fdd2ceb5858 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B06-app-failed.json
+a61c4c38ba315fff424714c20409c1f7d6dfeaa1726dc3d5dad8cbbf7d45c76a *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02/diags/B06-settlement-buckets.json
+8191555be4444fbc025d6d47aa45537fc3a082e406d14f2b4baf96f4223455cb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02b/diags/B05-bag.json
+17919a943e52a110f25d35dfdd49ebb6baf2a80889f16cd8104a7a9a3184eefc *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02b/diags/B05-environment.json
+7fbb57f319f5f326ab8ca56617047c7eb0bc727d1c42e449e6342fdd2ceb5858 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02b/diags/B06-app-failed.json
+a61c4c38ba315fff424714c20409c1f7d6dfeaa1726dc3d5dad8cbbf7d45c76a *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02b/diags/B06-settlement-buckets.json
+1ea881f567191e83a2070e7245113348ebc75098891e9e5cef6b4166e8f468a3 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/k2-node-test.txt
+7c24579a6dcbcb42dbe7e2ed99eafcb943b001603497a5190292dff70176cd8b *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B03-boundary.json
+16a063f5cf3dacfcdb8e1d1f9c7bc9c77b373fa19ee2f94061261c76db1ad6f4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B03-eligibility.json
+f6d8bf131c18d4e44468476af86795b614292fe6a87ed69013adbb9091fb322d *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B04-bamboo.json
+c4eb9ff939d570d6794ee319556640303b2d39c0e42a222a1caca944e8be2d15 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B04-colors.json
+8191555be4444fbc025d6d47aa45537fc3a082e406d14f2b4baf96f4223455cb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B05-bag.json
+17919a943e52a110f25d35dfdd49ebb6baf2a80889f16cd8104a7a9a3184eefc *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B05-environment.json
+7fbb57f319f5f326ab8ca56617047c7eb0bc727d1c42e449e6342fdd2ceb5858 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B06-app-failed.json
+a61c4c38ba315fff424714c20409c1f7d6dfeaa1726dc3d5dad8cbbf7d45c76a *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run02c/diags/B06-settlement-buckets.json
+32d98d21f58789416b542269147c0e92c246eae9fcea4364131585a68bc6d672 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run03/diags/B07-ads.json
+d096e1da19063ae8f8540f7b38ae72244c8dc83f32571c75fb5db483f02074ab *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run03/diags/B07-gold-report.json
+e15e785c4e38016812f73d20bab1ac421e9e4607e1e57ea07de58d824c378ab9 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run03/diags/B08-save.json
+b312fc6e84e2acb6186f6bc62207933fd698cbddd024058179efed37c29e92e8 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/final-node-test.txt
+39b5f5250c54568e39bbaf06092aecf87ca68bdceb04173ee3b979fea0330808 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B01.json
+9b3bcf49f64cf03a6ea2e7a2d4fbe6d995e1bbaaad96917072efddffe5c6aea8 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B02.json
+7c24579a6dcbcb42dbe7e2ed99eafcb943b001603497a5190292dff70176cd8b *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B03-boundary.json
+16a063f5cf3dacfcdb8e1d1f9c7bc9c77b373fa19ee2f94061261c76db1ad6f4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B03-eligibility.json
+f6d8bf131c18d4e44468476af86795b614292fe6a87ed69013adbb9091fb322d *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B04-bamboo.json
+c4eb9ff939d570d6794ee319556640303b2d39c0e42a222a1caca944e8be2d15 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B04-colors.json
+8191555be4444fbc025d6d47aa45537fc3a082e406d14f2b4baf96f4223455cb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B05-bag.json
+17919a943e52a110f25d35dfdd49ebb6baf2a80889f16cd8104a7a9a3184eefc *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B05-environment.json
+7fbb57f319f5f326ab8ca56617047c7eb0bc727d1c42e449e6342fdd2ceb5858 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B06-app-failed.json
+a61c4c38ba315fff424714c20409c1f7d6dfeaa1726dc3d5dad8cbbf7d45c76a *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B06-settlement-buckets.json
+32d98d21f58789416b542269147c0e92c246eae9fcea4364131585a68bc6d672 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B07-ads.json
+0b55b3588c3501458f5decba39de971aef714257ebb366e67f27b56d0594c7ab *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B07-gold-report.json
+bf6bb6c2d93fd40a45e5216e05fc7a7692a93451b7230d935f982cd59d8e4f07 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B08-save.json
+68214077b8535dd40f4b4756e4ef092445e0bc4eda4c9a255d4a9daaf9c58de4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/run04/diags/B09.json
+
+[5] B10 范围证据
+da47df0f37cef0dc5a36c2f74ade6c6ce6afb0792d1df027333d5d55b05282fb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/09-b10-scope-and-protected-paths.txt
+
+[6] 固定 CP1 指纹（只读引用）
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs

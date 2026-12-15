@@ -1,0 +1,21 @@
+✔ B01 fixed experiment pack assembles with the real SIMULATOR pipeline (166.0596ms)
+✔ B09 tank.medium maxWeightG downgrade alone is rejected (CFG10_TANK_DOWNGRADE) (73.8129ms)
+✔ B02 initial playable path reaches a real SUCCESS with zero free-bait cost (110.6553ms)
+✔ B03 boundary 300/301: identical legal cast and U, decide-then-increment (78.6226ms)
+✔ B03 eligibility gates: pond/failure/empty/owned do not accumulate or consume the EXTRA stream (83.5995ms)
+✔ B04 bamboo challenge: locked cast rod/species/weight/success are enforced on the capture scene (68.1566ms)
+✔ B04 special colours: first special colour awards once, later colours and normal/failure do not (68.5633ms)
+✔ B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability (64.2639ms)
+✔ B05 environment: real world advancement keeps per-region weather and event-scope structure (220.0653ms)
+✔ B06 settlement atomicity: full output buckets, untouched input, stale replay rejected (91.8661ms)
+✔ B06 application FAILED persistence: the failed candidate is never confirmed; COMMITTED control succeeds (350.8685ms)
+✔ B07 dormant ads: capability gate, business gate, zero side effects and real offline gold row (897.0388ms)
+✔ B08 isolated save and recovery: pity, special-rod award and heritage states persist legally (283.7702ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3106.7261
