@@ -168,3 +168,39 @@ K3 候选 16c0cbd5c81315f1b728391f847481db994a18a4 已普通推送。独立全�
 
 实际远端59 heads；SIM=dd6ecad0073c8fd33e483de16eaecc8ba34cfc48，main=0aa69bb6def04c666a94092d2dec12091864bca7、CONFIG=025718fb204b07dab2bcfeeaeb6399b07c9edc16、design=9b63bef93b4f98ebf52b9bb509753ec1779ec2c4、BE010=3337c9303d2f4107d13264f8287f83fd6443ceda。固定S1候选16c0cbd5c81315f1b728391f847481db994a18a4，交付dfb654e467316c0ddd5db9ee9bc9eb2bd07be64a，预审dd6ecad0073c8fd33e483de16eaecc8ba34cfc48一致。正式裁决 IF_CONTENT_P1_SIM_S1_CLOSED_WITH_OBSERVATIONS；S1实现者Codex 6.2 Sol High本阶段职责结束（原宿主Codex Desktop，具体剩余额度UNKNOWN），GPT-6.2主控负责本次关闭及方案；S2A/B角色均UNASSIGNED，独审UNASSIGNED，无永久绑定。仅S1关闭而非整个SIM通过、非冻结、非独审。S1-OBS-01~03和所有历史缺口/门禁保留，S1源码/证据及实验配置不修改。
 主控依本授权提交同目录 S2_PLAN.md v0.1（提案，非执行授权）：S2A A01~A06及A0~A3，S2B B0~B2与B-H/B-G/B-F/B-C分批优先矩阵，建议12个挂机cell及原9策略/物种端点、统计删失、日志完整性和性能预算；具体日历/升级策略、样本/资源预算/命令/覆盖细化均主控提案待负责人审议，不改变原设计/配置/硬规则。后续实际任务书、工具候选接受、模型分配、接手确认及S2B批次均单独授权；建议同规范分支、现有指针无需修改。状态 IF_CONTENT_P1_SIM_S1_CLOSED_WITH_OBSERVATIONS / S2_PLAN_PROPOSED / OWNER_DECISION_PENDING。主控直接短归档减少交接，不检查本地/构建/测试/运行模拟，未代填后续接手NONE。仅追加EVENTS及新增方案文件；保护范围不变，归档以实际远端读回为准。
+
+
+## IF-CONTENT-P1-SIM-OWNER-S2A-STARTUP-AUTH-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+类型：负责人认可S2方案、授权S2A正式任务书/启动归档并任命实现者。负责人原文：
+
+> 认可 IF-CONTENT-P1-SIM S2A/S2B 分阶段方案 v0.1。
+>
+> 固定方案及S1关闭归档基线：
+>
+> 2ff4c7d01829e19052c6ebe2309234e4dfad11c3
+>
+> 接受 S2 优先验证实际挂机体验、登录频率、鱼护升级、自动出售与收藏保护的实施方向。
+>
+> 接受12种核心挂机组合、九类玩家策略、分阶段采样及有限资源预算原则。
+>
+> 授权 GPT-6.2 主控制定 S2A 正式任务书、精确验收标准、有限测试预算及工程边界，并归档启动授权。
+>
+> 授权 Codex 6.2 Sol High 担任 S2A 非UI模拟器唯一实现者，实际额度另行确认。
+>
+> 优先采用独立 S2 模拟器入口，不修改已经接受的 S1 历史实现和证据。
+>
+> S2A 仅执行工具建设及必要的有限自测，不启动 S2B 批量运行。
+>
+> S2B 待 S2A 验收通过后另行授权，事务性批量执行优先 DeepSeek 4.1 Flash 1017。
+>
+> 不修改固定实验配置、核心引擎、公共契约及历史交付。
+>
+> 保持 Gemini 独占 UI、美术、图片及交互设计与实现。
+>
+> BE-010 继续暂停。
+>
+> 不启动 S3、P2、正式非实验候选、生产绑定、正式独审、冻结、main 合并或 tag。
+>
+> 实际接手按 PM-002 既有门禁确认。
+
+实际59 heads，SIM父基线2ff4c7d01829e19052c6ebe2309234e4dfad11c3、main=0aa69bb6def04c666a94092d2dec12091864bca7（原持久指针唯一有效）、CONFIG=025718fb204b07dab2bcfeeaeb6399b07c9edc16、design=9b63bef93b4f98ebf52b9bb509753ec1779ec2c4、BE010=3337c9303d2f4107d13264f8287f83fd6443ceda。S2_PLAN blob f33b938818c9bf41e81e4ae2f108783e21cf7eac、S1 TASK blob 5af99dfef3c66634a066a36f62697c94096d6aa7不变。固定S1实现16c0cbd5c81315f1b728391f847481db994a18a4/交付dfb654e467316c0ddd5db9ee9bc9eb2bd07be64a/预审dd6ecad0073c8fd33e483de16eaecc8ba34cfc48不重开；配置候选699846174aff8d575a96938cb094cefbbf226137、技术7a634657e3d404ecef0137f70910b3de1aa7eea5、设计7e081c66757fc69a4359785bce5cf7a5f3f8c63e。角色原S2A UNASSIGNED→指定Codex 6.2 Sol High（S1任命已结束），实际额度PENDING_OWNER_CONFIRMATION、具体额度/宿主/实际路由UNKNOWN；主控GPT-6.2不变，独审UNASSIGNED，S2B未任命，Gemini独占边界不变。因真实时序/确认/统计/工程策略复杂选择Codex；候选内必要自测和同步不拆碎，后续机械批跑优先DeepSeek。授权仅新TASK-S2A.md A01~A06、A0~A3及§5精确有限预算，允许白名单内新S2工具/测试/报告，禁止S1历史、配置、核心、契约/UI等非白名单和全部未授权后续阶段；验收/停止条件详TASK-S2A.md。主控在批准原则内固定10普通运行、6短属性、8专项组≤16实际域、≤2h模拟累计、≤1GiB证据及≤2GiB RSS、预注册策略/日历/确认统计，所有数值为工具测试约束或模拟代理策略，非产品规则变更；STOP/SELL为策略包对照，另保留仅overflow变量的固定对照。S2B清单仅拟制/校验，不执行。已完成S1关闭、方案审批/阶段任务书与模型指定，剩余实际额度确认及PM002 §5当次NONE/清单与A0接手；未代填NONE，未检查本地/构建/测试/运行，主控直接短归档降低交接。状态 S2A_AUTHORIZED / IMPLEMENTER_ASSIGNED / QUOTA_AND_HANDOFF_PENDING；本事件经实际远端核验后仍须上述门禁，才可实施。S2B/S3/P2/BE010/正式非实验包/生产绑定/正式独审/冻结/合并/tag未授权。历史OBS/GAP/ISS保留。
