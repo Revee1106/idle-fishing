@@ -1,0 +1,270 @@
+IF-CONTENT-P1-CONFIG · CP2-A · K2 A11 历史回归原始输出（npm run verify:be001）
+运行时点：2026-12-15 10:34 Asia/Taipei（UTC 2026-12-15T02:34Z）
+命令：npm run verify:be001（typecheck:contracts -> build:contracts -> typecheck:config -> build:config -> typecheck:contracts:consumers -> test:be001）
+node=v24.20.0 npm=11.4.2；EXIT=0；wall=59.45s；test:be001 汇总：tests=199 pass=199 fail=0 cancelled=0 skipped=0 todo=0 duration_ms=7747
+说明：既有历史夹具原样执行（含其自带 RELEASE 正反用例与 MANIFEST_EXPERIMENT_MISMATCH 覆盖，tests/backend/be-001/config-manifest.test.ts:80），未修改任何旧测试/fixture；不构成新的非实验正式包。
+============================================================
+
+> idle-fishing@0.1.0 verify:be001
+> npm run typecheck:contracts && npm run build:contracts && npm run typecheck:config && npm run build:config && npm run typecheck:contracts:consumers && npm run test:be001
+
+
+> idle-fishing@0.1.0 typecheck:contracts
+> npm run typecheck -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:config
+> npm run typecheck -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+
+> idle-fishing@0.1.0 typecheck:contracts:consumers
+> tsc -p tests/backend/be-001/tsconfig.node-consumer.json && tsc -p tests/backend/be-001/tsconfig.cocos-consumer.json
+
+
+> idle-fishing@0.1.0 test:be001
+> node --test "tests/backend/be-001/**/*.test.ts"
+
+✔ CFG-T11k inspect and validate share one pipeline and return identical issues (315.8387ms)
+✔ CFG-T11l warning-only packs return an immutable snapshot independent of the raw input (52.4626ms)
+✔ CFG-T11m multiple errors are reported deterministically in path/code order (83.7032ms)
+✔ CFG-T11n failed validation never exposes a partial snapshot (23.5456ms)
+✔ CFG-T13a a complete pack covers the 22 sorted collections with matching hashes (100.4568ms)
+✔ CFG-T13b tampered collection content fails digest and content hash checks (88.5249ms)
+✔ CFG-T13c collection count and completeness are enforced (78.8804ms)
+✔ CFG-T13d manifest/config version, experiment and contentHash consistency are enforced (127.0854ms)
+✔ CFG-T13e unsupported feature flags are rejected (31.5885ms)
+✔ CFG-T14c object key order does not change the content hash; array order does (191.5156ms)
+✔ CFG-T14d JSON_TEXT and PARSED_PACK agree on the same pack (43.881ms)
+✔ CFG-T11a unknown fields are rejected with JSON Pointer paths (55.7683ms)
+✔ CFG-T11b missing required fields are rejected without defaulting (16.9833ms)
+✔ CFG-T11c discriminated unions reject mixed variants and unknown tags (35.4338ms)
+✔ CFG-T11d non-canonical Nat, negative durations and unsafe numbers are rejected (50.4066ms)
+✔ CFG-T11e forbidden dictionary keys are rejected (53.3845ms)
+✔ CFG-T11f malformed raw input, JSON errors and invalid usage are reported (8.019ms)
+✔ CFG-T14a duplicate keys in JSON_TEXT are rejected before object construction (14.456ms)
+✔ CFG-T14b PARSED_PACK cannot detect keys lost before parsing (documented boundary) (161.141ms)
+✔ CFG-T11g a complete valid experimental pack passes development usage (111.9489ms)
+✔ CFG-01 baseline fixture is a valid experimental configuration (106.4695ms)
+✔ CFG-T01a dictionary key must equal the object id (28.1726ms)
+✔ CFG-T01b missing references are reported with JSON Pointer paths (86.1766ms)
+✔ CFG-T01c normal rods cannot have luck; special rods cannot be sold in offers (35.2507ms)
+✔ CFG-T01d condition references are validated (19.9709ms)
+✔ CFG-T05a region unlock cycles are rejected (18.5915ms)
+✔ CFG-T05b reward conversion cycles are rejected (72.308ms)
+✔ CFG-T05c condition depth and node budgets are enforced (43.2837ms)
+✔ CFG-T02 initial pond, free bait and catchability rules (114.3133ms)
+✔ CFG-T03 weight bands, references and normal color rules (212.2507ms)
+✔ CFG-T04 timing, triangle, curves and node ordering (187.7773ms)
+✔ CFG-T06 day phases, weather and environment events (163.0954ms)
+✔ CFG-T07 offers and warehouse/slot chains (101.1561ms)
+✔ CFG-T08 offline tiers, ad extension and bait supply limits (79.989ms)
+✔ CFG-T09 reset economics and safe integer ranges (55.0003ms)
+✔ CFG-T10 aquarium space, tank upgrades, achievements and pity targets (130.3738ms)
+✔ CFG-T12c Nat levels compare numerically, not lexicographically (27.5875ms)
+✔ TOOL-01 SHA-256 matches published vectors and node:crypto (13.7512ms)
+✔ TOOL-02 canonical JSON sorts keys by UTF-16 and keeps array order (7.256ms)
+✔ TOOL-03 UTF-8 byte lengths for ASCII, CJK and emoji (0.6209ms)
+✔ TOOL-04 strict JSON parser rejects duplicate keys before building objects (4.0015ms)
+✔ TOOL-05 ID, Nat and Signed guards reject non-canonical forms (0.963ms)
+✔ TOOL-06 issue sorting is stable by path then code; deepFreeze is recursive (2.5593ms)
+✔ CFG-T11h experiment packs are allowed for non-release usages and rejected for RELEASE (262.3599ms)
+✔ CFG-T11i formal packs pass every usage without an experiment warning (76.5568ms)
+✔ CFG-T12a VersionResolver matches the exact triple and never falls back (75.1696ms)
+✔ CFG-T12b the same version triple cannot map to different content (226.2379ms)
+✔ CFG-T15a a RELEASE resolver refuses experimental packs including history (106.8105ms)
+✔ CFG-T15b formal legacy mapping is empty; fixture mappings are isolated to non-release tests (84.2553ms)
+✔ CFG-T15c business day timezone is fixed to UTC+8 (480) (59.2117ms)
+✔ CFG-T11j unknown schema versions are rejected and never resolved (76.3873ms)
+✔ CONTRACT-A1 package source is a byte-for-byte mapping of the frozen contract (103.8287ms)
+✔ CONTRACT-A2 contract package has no runtime or platform dependency (14.443ms)
+✔ CONTRACT-A3 package metadata exposes one sealed type entry (5.504ms)
+✔ C-R1-01 RELEASE rejects repeated day phase IDs at the duplicate id field (323.6757ms)
+ℹ duplicate phases: RELEASE=REJECTED; initialization=CONFIG_INVALID
+▶ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (69.1791ms)
+  ℹ ACTIVITY: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (23.0366ms)
+  ✔ missing positionId (48.3571ms)
+  ✔ missing speciesId (19.7157ms)
+  ✔ position in another region (62.2868ms)
+✔ C-R1-02 ACTIVITY accepts legal scope and rejects region mismatch and every missing reference (299.0878ms)
+▶ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (28.117ms)
+  ℹ SPECIES_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (46.7281ms)
+  ✔ missing positionId (23.4131ms)
+  ✔ missing speciesId (27.1061ms)
+  ✔ position in another region (17.5703ms)
+✔ C-R1-02 SPECIES_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (171.7499ms)
+▶ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (19.6201ms)
+  ℹ GRADE_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (22.014ms)
+  ✔ missing positionId (21.9342ms)
+  ✔ missing speciesId (45.8706ms)
+  ✔ position in another region (14.797ms)
+✔ C-R1-02 GRADE_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (190.8628ms)
+▶ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (22.0109ms)
+  ℹ COLOR_WEIGHT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (19.7447ms)
+  ✔ missing positionId (16.0902ms)
+  ✔ missing speciesId (22.7582ms)
+  ✔ position in another region (16.3421ms)
+✔ C-R1-02 COLOR_WEIGHT accepts legal scope and rejects region mismatch and every missing reference (146.4791ms)
+▶ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference
+  ✔ mismatched region (17.8516ms)
+  ℹ PROHIBIT: RELEASE=REJECTED; projection=CONFIG_INVALID
+  ✔ missing regionId (40.259ms)
+  ✔ missing positionId (16.0722ms)
+  ✔ missing speciesId (24.5511ms)
+  ✔ position in another region (18.2887ms)
+✔ C-R1-02 PROHIBIT accepts legal scope and rejects region mismatch and every missing reference (148.1037ms)
+▶ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations
+  ✔ unmounted environment event (67.4747ms)
+  ℹ unmounted event: RELEASE=REJECTED
+  ✔ wrong region (19.0576ms)
+  ✔ duplicate ID (26.2304ms)
+  ✔ personal event in environment list (26.601ms)
+✔ C-R1-03 RELEASE accepts correct association and rejects unmounted, cross-region, duplicate and personal associations (160.2071ms)
+✔ R01-STRICT negative zero yields a structured issue instead of an exception (151.199ms)
+✔ R01-STRICT sparse arrays are rejected and never serialized as invalid JSON (13.0545ms)
+✔ R01-STRICT non-plain objects, undefined elements, bigint and cycles are rejected (84.3319ms)
+✔ R01-STRICT raw/pack/top-level extra fields and dangerous keys are rejected (83.1302ms)
+✔ R01-SCHEMA exported schemas are standard JSON Schema and drive validation (49.0111ms)
+✔ R01-VER registration and activation are separated and failures have no side effects (83.0727ms)
+✔ R01-VER RELEASE resolver rejects manifest/config experiment mismatch and forged packs (22.0009ms)
+✔ R01-VER version keys are structured and cannot collide (2.7913ms)
+✔ R01-LEG formal mapping is empty; fixture mappings stay in the non-release test entry (43.1484ms)
+✔ R01-SNAP issues and snapshots are deeply frozen (45.8434ms)
+✔ R01-COND deep condition input is rejected by the depth guard without crashing (59.8352ms)
+✔ R01-COND condition scope matrix: population allows CURRENT_*, region unlock rejects FISH_* (52.6738ms)
+✔ R01-COND encounter allows FISH_* but not OUTCOME; discovery rejects ELIGIBLE_ATTEMPTS (58.8066ms)
+✔ R01-COND TEMP_POPULATION is validated like a normal population (14.9051ms)
+✔ R01-RES discrete resolution: moderate alpha passes, extreme alpha is rejected, single-gram passes (53.708ms)
+✔ R01-ECO zero weights and zero activity remain legal when not the only population (41.8186ms)
+✔ R01-ECO legal zero values (initial gold, fail XP cap) are accepted (91.1798ms)
+✔ R01-ECO physical limit equality is accepted (27.9862ms)
+✔ R01-SHOP disabled historical offers may coexist with one enabled offer (30.4925ms)
+✔ R01-AD all premium baits may share one daily group with limit 1 (19.1256ms)
+✔ R01-EQUIP equipment rewards cover rods/lines/reusable baits; pity targets only special rods (98.6156ms)
+✔ R01-SPEED speedMultiplier = 1 is legal (62.1466ms)
+✔ R01-PATH byWeather negative activity reports the exact byWeather pointer (17.059ms)
+✔ R01-INI initial geometry equality at the physical limit is legal (17.1845ms)
+✔ R2-N01 first and idempotent registration wrappers are deeply frozen and cannot change current() (138.6758ms)
+✔ R2-N01 caller input, failed registration and explicit activation stay isolated (102.1369ms)
+✔ R2-N01 validateConfig returns a frozen complete wrapper (25.7316ms)
+✔ R2-N02 inherited property names are unknown fields on fixed objects (115.2863ms)
+✔ R2-N02 dangerous fixed-object keys are rejected (59.1894ms)
+✔ R2-N02 required fields are checked on input own properties only (20.4857ms)
+✔ R2-N02 dictionary keys keep their own-property semantics, including safe inherited names (39.2099ms)
+✔ R2-N02 null-prototype configuration keeps the same schema semantics (21.047ms)
+✔ R2-N03 initial selection is not a discovery (156.525ms)
+✔ R2-N03 every initial fact leaf matches the documented initialization (19.2334ms)
+✔ R2-N03 zero-start counters satisfy closed bounds but never open lower bounds (43.8459ms)
+✔ R2-N04 structurally false eligibility cannot satisfy initial catchability (64.5452ms)
+✔ R2-N04 initial facts exclude impossible state conditions but keep dynamic weather/day (244.3841ms)
+✔ R2-N04 a false population does not hide another legal fish; other positions are checked too (141.7038ms)
+✔ R2-N05 certified threshold distinguishes both sides of 2^-53 (512.3989ms)
+✔ R2-N05 X01/X02: exact binary64 counterexamples are rejected at the real config entry (156.4196ms)
+✔ R2-N05 single-gram and safe-integer ranges remain legal (40.167ms)
+✔ R2-N05 U=0 and U=1-2^-53 reach the configured endpoints (11.5217ms)
+✔ R2-N06 negative and zero activity bounds are rejected, legal zero lower bounds remain (120.1296ms)
+✔ R2-N07 cast work equality passes and one millisecond over the cap fails (46.3834ms)
+✔ R2-N07 actual base work above the cap fails even when maxWorkMs is larger; clamped work passes (88.7868ms)
+✔ R2-N07 prepare and fight upper bounds and replacement recovery are checked (66.5655ms)
+✔ R2-N07 permanently ineligible populations contribute no fight work (79.0139ms)
+✔ R2-N08 temporary population outer region, inner position and water must resolve (50.1553ms)
+✔ R2-N08 legal temporary population and overlap/id uniqueness rules (89.1248ms)
+✔ R2-N09 raw shell, pack and dynamic dictionary keys are escaped (64.3205ms)
+✔ R2-N10 low-level injected executor is not a public package export (0.8589ms)
+✔ R2-N10 RELEASE always uses the formal empty mapping and the test entry refuses RELEASE (45.5845ms)
+✔ R2-N10 normal RELEASE validation and registration stay consistent (63.3638ms)
+✔ R3-N01 NOT(STAT attempts LTE 5) gated legal non-initial position keeps a non-empty pool (101.4268ms)
+✔ R3-N01 NOT(STAT attempts LTE 0) gated legal non-initial position keeps a non-empty pool (20.3736ms)
+✔ R3-N01 reachable NOT(STAT attempts LTE 0) heavy species is included in the fight work bound (44.7532ms)
+✔ R3-N01 adjacent STAT atoms and bool combinators keep conservative potential reachability (569.9733ms)
+✔ R3-N01 weather, day phase and equipment growth conditions stay conservative on the fight bound (50.3975ms)
+✔ R3-N01 truly unsatisfiable populations are still excluded from the fight work bound (33.5872ms)
+✔ R3-N01 real initial state evaluation is unchanged for STAT atoms (49.7493ms)
+✔ R3-N01 unknown is never treated as proven true for mandatory initial facts (29.1681ms)
+✔ R3-N02 single-point curve entirely left of the species domain is clamped and rejected (19.9339ms)
+✔ R3-N02 single-point curve entirely right of the species domain is clamped and rejected (20.3514ms)
+✔ R3-N02 single-point constant curve below the domain stays legal within the hard limit (21.2963ms)
+✔ R3-N02 clamped endpoint equal to the hard limit is legal and one millisecond over is rejected (31.4195ms)
+✔ R3-N02 partially overlapping curve uses its interior peak (47.7898ms)
+✔ R3-N02 interval fully covering the curve scans every control point (27.3693ms)
+✔ R3-N02 interior peak below the hard limit is legal (15.0601ms)
+✔ R3-N02 smallest legal six-gram species interval evaluates interior peaks (58.1888ms)
+✔ R3-N02 single-gram weight interval uses the clamped point value only (81.056ms)
+✔ R3-N02 legal zero extra fight work stays legal (30.6934ms)
+✔ R3-N02 normal work bounds and hard-limit rules are not loosened (25.4819ms)
+✔ R3-N03 valid EXTRA and DISCOVERY events sharing AFTER_SETTLEMENT are both accepted (42.9656ms)
+✔ R3-N03 each EventDef branch has a legal passing sample (43.5173ms)
+✔ R3-N03 wrong category is an unknown union tag (6.7817ms)
+✔ R3-N03 correct category with a wrong trigger falls back to full oneOf matching (8.1076ms)
+✔ R3-N03 missing discriminator fields are rejected without a false tag report (32.0464ms)
+✔ R3-N03 cross-variant fields stay rejected without reordering branches (34.7723ms)
+✔ R3-N03 other discriminated unions keep standard oneOf semantics (74.3721ms)
+✔ R3-N03 condition depth and node budgets keep their exact boundaries (313.0151ms)
+✔ R3-N04 speciesBounds, gradeBounds and colorBounds reject a zero maximum (42.1183ms)
+✔ R3-N04 zero lower bound with positive upper bound and positive equal bounds stay legal (26.1916ms)
+✔ R3-N04 negative and inverted channel bounds stay rejected with field paths (67.8475ms)
+✔ R3-N04 activity bounds stay closed and no other multiplier becomes strictly positive (35.0017ms)
+✔ B-D01 required binary64 boundary vectors keep their frozen verdicts (68.1141ms)
+✔ B-D01 stable rejection diagnostics and the fail-closed budget mapping (6.2281ms)
+✔ B-D01 degenerate and safe-integer domains stay accepted (0.9087ms)
+✔ B-D01 rejects illegal weight endpoints with OUT_OF_DOMAIN (defence in depth) (0.7707ms)
+✔ B-D01 certified classifier reproduces the archived 4602-point oracle (186.8243ms)
+✔ control configuration still validates (144.8652ms)
+✔ three stages with 1e12 ms raw work are rejected as unquantizable (was falsely accepted) (107.1025ms)
+✔ derived sub-micro work stays legal and matches the core roundMicro channel (137.4814ms)
+✔ a legitimate huge finite bound is still clampable and passes (36.3342ms)
+✔ four duration-order errors keep their own field paths without stage-work duplication (115.1903ms)
+✔ budget equality is legal and one micro over the budget is over-time (55.9122ms)
+✔ large active budgets and schema-invalid bounds keep their rules (35.439ms)
+✔ the ad speed multiplier is rejected when it exceeds the micro range (36.3559ms)
+✔ replacement recovery keeps the exact integer conversion rule (44.4102ms)
+✔ physically overloaded but reachable fish count toward the complete fight bound (70.5066ms)
+✔ a reachable physically-losing TEMP_POPULATION counts toward the complete fight bound (20.1721ms)
+✔ the frozen fight curve boundaries: 54000 equal, 54001 over, 500000 legally clamped (82.2624ms)
+✔ a non-finite CAST upper bound is unreachable in the canonical JSON domain (documented) (0.3835ms)
+✔ an uncertified fight bound is not masked by a tiny maxWorkMs clamp (21.9984ms)
+✔ multi-path certification is order-independent in both species insertion orders (57.0817ms)
+✔ legal reference bit patterns quantize identically in config and core (4.8954ms)
+✔ unquantizable reference inputs keep their own frozen error semantics (2.2647ms)
+✔ the positive minimum 1 micro promotion is a direct, deletion-sensitive contract (0.4935ms)
+✔ the two-step binary64 multiply + Math.round path is preserved (0.4295ms)
+✔ legal clamping and unquantizable overflow stay aligned with the frozen gate (0.5991ms)
+ℹ tests 199
+ℹ suites 0
+ℹ pass 199
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7747.0665

@@ -1,0 +1,154 @@
+IF-CONTENT-P1-CONFIG · CP2-A · K2 变更范围与受保护路径零差异证明
+基线：dev/if-content-p1 @ 9c2442492f4a5b94ce6335ea578571e5a3ada1f1（CP2-A 接手 HEAD）
+
+[1] 本轮提交链（单父、非 force、非 amend）
+75dbcd1 test(if-content-p1-config): add CP2-A A01-A10 config trust suite with real ConfigApi diagnostics
+b880bf0 docs(if-content-p1-config): register CP2-A handover declaration and K0 workspace verification
+
+[2] 本轮变更路径（相对 9c24424，合并 K0/K1/K2 全部提交）
+  reports/content/IF-CONTENT-P1-CONFIG/EVENTS.md
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/00-remote-heads.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/01-k0-workspace-verification.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/02-k1-node-test-run1-pre-fix.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/02-k1-node-test-run2-pre-fix.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/03-k1-node-test-final.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A01.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A02-control-simulator.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A02.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-canonical.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-collection-count.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-collection-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-collection-sha.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-content-tamper.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-duplicate-key.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-feature-unsupported.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-json-parse.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-legacy-unmapped.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-missing-collection.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-schema-unsupported.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-total-hash.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A03-version-mismatch.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A04-id-key-mismatch.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A04-ref-missing-species.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A04-required-field.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A04-spaceunits-number.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A04-spaceunits-string-control.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A04-unknown-field.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A05-chain-fork.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A05-chain-root.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A05-positive-baseline.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-duplicate-offer.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-free-bait-offer.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-free-count.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-free-price.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-line-length.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-position-disabled.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A06-rod-distance.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-band-gap.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-band-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-design-assertions.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-normal-color-price.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-normal-color-weight.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-normal-color-xp.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-pop-normal-color-zero.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-shape-alpha.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A07-zero-restore-counterexample.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-condition-scope.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-day-phase-gap.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-event-duration.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-event-mount-scope.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-modifier-region.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-pity-decreasing.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-pity-normal-rod.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-reward-cycle.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A08-weather-weight.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A09-curve-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A09-duration-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A09-stage-work.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A09-triangle-mean.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A10-multi-version.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags-run1-pre-fix/A10-resolver.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A01.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A02-control-simulator.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A02.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-canonical.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-collection-count.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-collection-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-collection-sha.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-content-tamper.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-duplicate-key.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-feature-unsupported.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-json-parse.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-legacy-unmapped.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-missing-collection.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-schema-unsupported.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-total-hash.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A03-version-mismatch.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A04-id-key-mismatch.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A04-ref-missing-species.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A04-required-field.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A04-spaceunits-number.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A04-spaceunits-string-control.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A04-unknown-field.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-chain-capacity.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-chain-fork.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-chain-root.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-positive-baseline.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-slot-fork.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-stage-duplicate.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-stage-gap.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-tank-downgrade.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-tank-upgrade-cycle.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A05-tank-zero-space.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-consumable-price.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-duplicate-offer.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-free-bait-offer.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-free-count.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-free-price.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-line-length.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-position-disabled.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-positive-baseline.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A06-rod-distance.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-band-gap.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-band-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-design-assertions.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-normal-color-price.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-normal-color-weight.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-normal-color-xp.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-pop-normal-color-zero.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-shape-alpha.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A07-zero-restore-counterexample.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-condition-scope.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-day-phase-gap.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-design-assertions.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-event-duration.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-event-mount-scope.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-modifier-region.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-pity-decreasing.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-pity-normal-rod.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-reward-cycle.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A08-weather-weight.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-ad-duration.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-ad-extension-cap.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-autosave-zero.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-curve-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-duration-order.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-offline-max.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-offline-start.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-stage-work.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-stock-zero.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-sustain-certification.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-timezone.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-triangle-mean.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A09-wait-rate.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A10-multi-version.json
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/diags/A10-resolver.json
+  tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs
+
+[3] 受保护路径 diff（git diff --stat 9c24424..HEAD -- config tools packages apps docs tests/backend package.json package-lock.json tsconfig.json .github）
+（无输出 = 零差异）
+
+[4] 结论
+- 新增仅 tests/content/if-content-p1/config/cp2-a/** 与 reports/content/IF-CONTENT-P1-CONFIG/**（报告/证据/EVENTS 追加）；
+- config/**（CP1 固定源与产物）、tools/**（CP1 打包器）、packages/**、apps/**、docs/**、其他 tests/**、根构建/锁/CI 零修改；
+- 未触碰旧 fixture、历史报告、其他任务/工作区/main；未 force/amend/rebase/merge/tag。

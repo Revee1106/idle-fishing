@@ -214,3 +214,17 @@
 - 变更范围：新增测试 1 文件 + evidence/cp2-a/** + EVENTS 追加；config/tools/packages/apps/docs/其他 tests/根配置零差异。
 - 同步状态：本事件随 K1 提交推送并按门禁独立 ls-remote + 读回核验后进入 K2；网络中断即 GITHUB_SYNC_PENDING 并停止 K2。
 - 状态：CP2A_K1_LOCAL_DONE。剩余：K2（A11 verify:be001 全量历史回归、A12 固定产物复现）、CP2A 报告与矩阵。
+
+
+## IF-CONTENT-P1-CONFIG-CP2A-DELIVERY-01 · 2026-12-15 11:05 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-A 检查点 K2 交付（A11/A12 与最终报告）。上级事件 CP2A-K1-DELIVERY-01。
+
+**实际执行（本机真实复跑，非引用旧证据）**：
+- A11 历史回归：`npm run verify:be001`（typecheck:contracts→build:contracts→typecheck:config→build:config→typecheck:contracts:consumers→test:be001）EXIT=0；tests=199 pass=199 fail=0 cancelled=0 skipped=0 todo=0；test 阶段 duration_ms=7747，wall 59.45s；未改旧测试/fixture（既有 RELEASE 正反夹具与 MANIFEST_EXPERIMENT_MISMATCH 覆盖原样执行）。原始日志 evidence/cp2-a/04-k2-a11-verify-be001.txt。
+- A12 固定复现：`node tools/if-content-p1/pack/build-pack.mjs --out reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/repro`（新隔离目录，未用默认输出）EXIT=0（0.383s）；config.json/manifest.json/validation-report.json 与 CP1 固定候选逐字节一致（cmp IDENTICAL）；contentHash=c0c27879…；三源与工具 SHA-256 与 CP1_MANIFEST 相同。记录 evidence/cp2-a/05-k2-a12-repro.txt、repro/。
+- 交付：CP2A_REPORT.md、CP2A_MATRIX.md（55 判别子用例 + 3 NOT_RUN + 1 REUSED_EVIDENCE；CFG01–10 正负覆盖表）、evidence/cp2-a/00–07 与 diags/、diags-run1-pre-fix/、repro/；SHA-256 清单 07-sha256-index.txt。
+- 保护路径：相对 9c24424，config/tools/packages/apps/docs/tests/backend/根构建/锁/CI 零差异；新增仅白名单路径（06 证据）。
+- 必验失败：无。观察与保留：CP1-OBS-01~03 原样保留（OBS-02 仍 EVIDENCE_GAP，本轮 tanks Nat 实测为新独立证据非历史补造）；GAP 与 ISS 保留；运行层项目（真实捕获/概率/经济/保活/事件原子性/成就触发/广告不可用/存档离线/9 钓位）NOT_RUN，移交 CP2-B/SIM。
+- 同步状态：本事件随 K2 提交推送；独立 ls-remote + fetch 读回结果见同步回执事件；完成前不宣称 CP2A_REVIEW_READY。
+- 状态：CP2A_K2_LOCAL_DONE / 待同步回执。CP2-A 结束即停，等待主控预审与负责人裁决；CP2-B 及 CP3/SIM/P2/BE-010/独审/冻结/合并/tag 未授权。
