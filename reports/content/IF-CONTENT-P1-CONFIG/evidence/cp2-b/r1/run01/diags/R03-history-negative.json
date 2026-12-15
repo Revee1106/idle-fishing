@@ -1,0 +1,13 @@
+{
+  "id": "R03-history-negative",
+  "mode": "WHITEBOX",
+  "target": "F02",
+  "record": {
+    "scope": "[\"species\",\"sp.liyu\"]",
+    "maxG": 1000
+  },
+  "bambooAchievedAfterRecord": false,
+  "below999Rejected": true,
+  "otherSpeciesRejected": true,
+  "claimsIntact": "no achievement/claim was removed; the negatives are genuine capture scenes"
+}

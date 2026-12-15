@@ -1,0 +1,32 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · R1C1 原始输出（R01–R03，run01）
+运行时点：2026-12-15 12:55 Asia/Taipei（UTC 2026-12-15T04:55Z）
+命令：R1_RUN=run01 node --test --test-reporter=spec --test-name-pattern 'R01|R02|R03' tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts
+说明：R01 首轮加载深度修正（同一 run01 未写 diag 前），最终 EXIT=0 tests=8 pass=8。
+首跑失败原始记录：/tmp/r1_r01.txt（加载错误）未写盘 diag，已在本次迭代中保留于命令历史；正式证据以下方最终输出为准。
+============================================================
+✔ R01 free-bait exclusion is proven through the real distribution (307.1986ms)
+✔ R01 gold.crucian: legal worm cast context, real distribution admission, one 60-gold award (289.0855ms)
+✔ R01 pale.catfish: legal worm cast context, real distribution admission, one 60-gold award (164.8336ms)
+✔ R01 albino.snakehead: legal worm cast context, real distribution admission, one 60-gold award (237.2467ms)
+✔ R01 gold.snakehead: legal worm cast context, real distribution admission, one 60-gold award (173.281ms)
+✔ R01 negatives: normal colour and physical failure do not award; a later special colour does not repeat the 60 gold (297.9823ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2122.9945
+
+===== R02/R03 run =====
+✔ R02 exact personal-event stream: one real advance, full RngState equality, no side streams (354.6976ms)
+✔ R03 active selection change cancels the old attempt; history records cannot substitute the live scene (199.7569ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1921.8375

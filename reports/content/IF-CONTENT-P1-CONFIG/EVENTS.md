@@ -412,3 +412,17 @@
 - 未完成：R1C1（R01–R03）、R1C2（R04–R07）、R1C3（R08 交付）。
 - 待同步项：NONE（本事件同步并读回后）。R1 补验：NOT_RUN（截至本事件）。
 - 状态：CP2B_R1_R0_IN_PROGRESS。执行 R0→R1C1→R1C2→R1C3 门禁；网络中断即 GITHUB_SYNC_PENDING。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-R1C1-DELIVERY-01 · 2026-12-15 14:20 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B-R1 检查点 R1C1 交付（R01 四色合法准入 / R02 保底精确随机流 / R03 竹竿现场与切竿取消）。上级事件 HANDOVER-05。
+
+- 测试入口：tests/content/if-content-p1/runtime/cp2-b/r1/{cp2-b-r1.test.ts,helpers-r1.ts}（R1 独立 helper，不导入旧 helpers，不产生默认 run01 副作用；R1_RUN=runNN 独占目录、diag wx 写入）。
+- R01（E2E+WHITEBOX）：真实 distribution 证明 P1 免费饵排除 pop.p1.wulie（bySpecies=0，阳性对照 pop.p1.jiyu 正概率）；四色各经真实首捕资金→真实 BUY offer.bait.worm（-2 金币，库存 1）→CHANGE_SELECTION→START_FISHING 单次真实 CASTING→真实推进至 WAITING（12s，无咬钩）→真实 distribution 命中目标 population/species/grade/color（权重/概率>0）→同一 attempt（id/seq/cast/baitDebitKey 不变）白盒终态→真实 settleAttempt：四色均获 ach.special.color 与正确 firstColor claim，60 金币分录恰一；normal 与非成功不授；跨色不重复 60；两乌鳢色分别归档（albino/gold 独立 diag）；扣饵仅一次（库存 1→0、baitUsed=1、BAIT_BUY 1 条）。
+- R02（WHITEBOX）：真实 randomApi.next 在输入 RNG 副本预读 personal-event，断言 p300=0.001111111≤U<p301=0.001115556；结算后整份 rng.streams 等于「仅 personal-event 推进一次」的预期（其余流逐词不变）；n=300→301、n=301 命中/归 0；资格外（pond/failure/empty/owned）与命中后后续捕获流完全不变；无 50 金币。
+- R03（E2E+WHITEBOX）：真实 BUY rod.stream→START_FISHING→WAITING 后 CHANGE_SELECTION 触发冻结语义（commands.ts cancelCandidate→改选→tryStartNow）：旧 attempt 取消（cancelled+1、watermark 前进）、旧 id 结算 STALE_COMMAND、新 attempt 锁定 rod.stream；冻结源码条款已记录；旧锁定竿≠当前竿的成功终态经合法命令不可达（记录不可达）；历史纪录负向：合法非竹竿 1000g 鲤鱼纪录在案后，999g 同鱼与 1500g 草鱼真实现场均不授竹竿挑战，未删除任何成就/claim。
+- 执行：R1_RUN=run01 `node --test --test-reporter=spec --test-name-pattern 'R01|R02|R03' ...` → tests=8 pass=8 fail=0 EXIT=0；逐例 diag 见 evidence/cp2-b/r1/run01/diags（R01-*、R02-stream、R03-cancel、R03-history-negative）。
+- 变更范围：仅 tests/.../r1/**、evidence/cp2-b/r1/**、EVENTS 追加；历史 CP2-B 文件与全部生产路径零修改。
+- 同步：本事件随 R1C1 提交推送并独立 ls-remote + fetch 读回；完成前不得进入 R1C2。
+- 状态：CP2B_R1C1_LOCAL_DONE。剩余：R1C2（R04–R07）、R1C3（R08 复跑与报告）。

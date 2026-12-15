@@ -1,0 +1,55 @@
+{
+  "id": "R02-stream",
+  "mode": "WHITEBOX",
+  "target": "F02",
+  "p300": 0.0011111111111111111,
+  "p301": 0.0011155555555555556,
+  "craftedWords": [
+    2654435769,
+    216240503,
+    2246822507,
+    3266489909
+  ],
+  "u": 0.0011133331731241203,
+  "miss": {
+    "pityAfter": "301",
+    "expectedWords": [
+      3466818092,
+      2611427724,
+      4074590505,
+      698793206
+    ],
+    "actualWords": [
+      3466818092,
+      2611427724,
+      4074590505,
+      698793206
+    ],
+    "otherStreamsUnchanged": true
+  },
+  "hit": {
+    "pityAfter": "0",
+    "expectedWords": [
+      3466818092,
+      2611427724,
+      4074590505,
+      698793206
+    ],
+    "actualWords": [
+      3466818092,
+      2611427724,
+      4074590505,
+      698793206
+    ]
+  },
+  "ineligible": {
+    "pond": "unchanged",
+    "failure": "unchanged",
+    "owned": "unchanged"
+  },
+  "followUp": {
+    "noRepeat": true,
+    "streamUnchanged": true,
+    "conversion50": "NOT_RUN (claim guard makes the normal-path duplicate unreachable)"
+  }
+}
