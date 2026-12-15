@@ -37,6 +37,9 @@ export async function calendar(environment: Domain, player: Player, rate: LoginR
   const intervals = loginIntervals(rate, end);
   let frontMs = 0;
   let backMs = 0;
+  let offlineActiveMs = 0;
+  let offlinePauseMs = 0;
+  let offlineLimitMs = 0;
   for (const [index, current] of intervals.entries()) {
     guard();
     if (index > 0) {
@@ -49,6 +52,14 @@ export async function calendar(environment: Domain, player: Player, rate: LoginR
       backMs += current.login - previous.hide;
       environment.clock.advanceTo(current.login);
       unwrap(await app.onShow(), 'login');
+      const report = unwrap(app.read.reports({ limit: 10 }), 'offline reports').items
+        .find(item => item.startedAt === previous.hide && item.endedAt === current.login);
+      assert(report, 'expected genuine report for the latest login interval');
+      assert.equal(report.acc.fishingMs + report.acc.pausedMs + report.acc.lostMs, current.login - previous.hide);
+      offlineActiveMs += report.acc.fishingMs;
+      offlinePauseMs += report.acc.pausedMs;
+      offlineLimitMs += report.acc.lostMs;
+      write({ kind: 'offline-confirmed', naturalAt: current.login, confirmedAt: environment.observer.confirmed?.at, report });
     }
     write({ kind: 'login', at: current.login, final: current.terminal, confirmed: environment.observer.confirmed });
     if (current.terminal) break;
@@ -58,6 +69,7 @@ export async function calendar(environment: Domain, player: Player, rate: LoginR
     if (current.hide === current.login + FOREGROUND) {
       // onHide advances to the boundary with allowStartAtTarget=false. The real
       // online advance supplies the boundary before the offline session opens.
+      environment.observer.beforeHide(current.hide);
       unwrap(await app.onHide(), 'leave foreground');
       write({ kind: 'hide', at: current.hide, confirmed: environment.observer.confirmed,
         lastEngineState: environment.observer.latest ? assets(environment.observer.latest) : undefined });
@@ -77,5 +89,8 @@ export async function calendar(environment: Domain, player: Player, rate: LoginR
     backMs += end - final.hide;
   }
   assert.equal(frontMs + backMs, end, 'calendar time conservation');
-  return { naturalMs: end, frontMs, backMs, logins: intervals.length };
+  const unconfirmedBackMs = backMs - offlineActiveMs - offlinePauseMs - offlineLimitMs;
+  assert(unconfirmedBackMs >= 0);
+  return { naturalMs: end, frontMs, backMs, logins: intervals.length, offlineActiveMs, offlinePauseMs,
+    offlineLimitMs, unconfirmedBackMs };
 }

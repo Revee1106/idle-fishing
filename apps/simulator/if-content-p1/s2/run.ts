@@ -6,12 +6,18 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { root, unwrap } from '../fixed.ts';
 import { domain, diskFiles, loadPack, verifyNewGame } from './domain.ts';
+import { contentInventory } from './content.ts';
+import { diagnosticCases } from './boundary-diagnostics.ts';
+import type { BoundaryCase } from './boundary-diagnostics.ts';
+import { candidatePlan, manifestPath, readManifest, registeredManifest } from './manifest.ts';
+import { json, summarize } from './statistics.ts';
+import { sample } from './sample.ts';
 import type { Evidence } from './observation.ts';
 
 const here = fileURLToPath(new URL('./', import.meta.url));
 const diagnostics = readFileSync(join(here, 'diagnostics.json'));
 const evidenceRoot = join(root, 'reports/content/IF-CONTENT-P1-SIM/evidence/s2-a');
-const ceiling = { wallMs: 300_000, virtualMs: 1_800_000, terminals: 20, bytes: 1_073_741_824, rss: 2_147_483_648 };
+type DiagnosticCase = 'C01' | 'C02' | BoundaryCase;
 
 export function seed32(input: string): number {
   assert(/^[1-9][0-9]*$/.test(input), 'invalid seed');
@@ -27,7 +33,7 @@ export function runId(input: string) {
 
 export function parseArguments(args: string[]) {
   const [verb, ...options] = args;
-  assert(['diagnose', 'plan', 'validate', 'run', 'summarize', 'verify'].includes(verb), 'unknown subcommand');
+  assert(['diagnose', 'plan', 'validate', 'run', 'summarize', 'verify', 'content-plan', 'registration'].includes(verb), 'unknown subcommand');
   assert.equal(options.length % 2, 0, 'expected option and value pairs');
   const parsed = new Map<string, string>();
   for (let index = 0; index < options.length; index += 2) {
@@ -43,18 +49,48 @@ export function parseArguments(args: string[]) {
     only(['--case', '--seed', '--run-id']);
     const name = parsed.get('--case');
     const seed = seed32(parsed.get('--seed')!);
-    assert((name === 'C01' || name === 'C02') && seed === 89, 'unauthorized diagnostic');
-    return { verb, name, seed, id: runId(parsed.get('--run-id')!) } as const;
+    assert(name && /^C0[1-8]$/.test(name) && seed === 89, 'unauthorized diagnostic');
+    const id = runId(parsed.get('--run-id')!);
+    assert.equal(id, (name === 'C01' || name === 'C02' ? 'a1-' : 'a3-') + name.toLowerCase() + '-89');
+    return { verb, name: name as DiagnosticCase, seed, id } as const;
   }
-  assert.fail('ordinary and batch entry points are locked until their manifest is registered');
+  if (verb === 'registration' || verb === 'content-plan') {
+    only([]);
+    return { verb } as const;
+  }
+  if (verb === 'plan') {
+    only(['--seeds']);
+    return { verb, count: seed32(parsed.get('--seeds')!) } as const;
+  }
+  if (verb === 'summarize' || verb === 'verify') {
+    only(['--run-id']);
+    return { verb, id: runId(parsed.get('--run-id')!) } as const;
+  }
+  if (verb === 'validate') {
+    only(['--manifest']);
+    return { verb, path: parsed.get('--manifest')! } as const;
+  }
+  only(['--manifest', '--cell', '--seed', '--run-id']);
+  return { verb: 'run', path: parsed.get('--manifest')!, cell: parsed.get('--cell')!,
+    seed: seed32(parsed.get('--seed')!), id: runId(parsed.get('--run-id')!) } as const;
 }
 
 type Guard = (virtualMs: number, terminals: number) => void;
 
-function createDiagnosticRun(name: 'C01' | 'C02', seed: number, id: string) {
+function safeEvidenceRoot() {
+  const stat = lstatSync(evidenceRoot);
+  assert(stat.isDirectory() && !stat.isSymbolicLink(), 'unsafe evidence root');
+  const path = realpathSync(evidenceRoot);
+  assert.equal(path.toLowerCase(), resolve(evidenceRoot).toLowerCase(), 'evidence root was redirected');
+  return path;
+}
+
+function createDiagnosticRun(name: DiagnosticCase, seed: number, id: string) {
+  const long = name === 'C03' || name === 'C04';
+  const ceiling = { wallMs: long ? 900_000 : 300_000, virtualMs: long ? 28_800_000 : 1_800_000,
+    terminals: long ? 2_000 : 20, bytes: 1_073_741_824, rss: 2_147_483_648 };
   runId(id);
-  assert(!lstatSync(evidenceRoot).isSymbolicLink(), 'unsafe evidence root');
-  const parent = realpathSync(evidenceRoot);
+  const parent = safeEvidenceRoot();
   const path = join(parent, id);
   assert.equal(dirname(path), parent);
   // A fixed per-case reservation prevents a second run ID from bypassing the approved domain count.
@@ -66,7 +102,7 @@ function createDiagnosticRun(name: 'C01' | 'C02', seed: number, id: string) {
   const started = performance.now();
   const hash = createHash('sha256');
   let bytes = 0;
-  let peakRss = process.memoryUsage.rss();
+  let peakRss = process.resourceUsage().maxRSS * 1024;
   let virtualMs = 0;
   let terminals = 0;
   let domains = 0;
@@ -80,13 +116,13 @@ function createDiagnosticRun(name: 'C01' | 'C02', seed: number, id: string) {
   const guard: Guard = (time, count) => {
     virtualMs = Math.max(virtualMs, time);
     terminals = Math.max(terminals, count);
-    peakRss = Math.max(peakRss, process.memoryUsage.rss());
+    peakRss = Math.max(peakRss, process.resourceUsage().maxRSS * 1024);
     assert(time <= ceiling.virtualMs && count <= ceiling.terminals && performance.now() - started <= ceiling.wallMs &&
       peakRss <= ceiling.rss, 'BUDGET_EXCEEDED');
   };
   return {
     write, guard,
-    domain() { domains++; assert(domains <= (name === 'C01' ? 1 : 2)); },
+    domain() { domains++; assert(domains <= (name === 'C01' || name === 'C08' ? 1 : 2)); },
     close(status: string, error?: unknown) {
       closeSync(fd);
       const report = {
@@ -169,11 +205,41 @@ async function recovery(pack: ReturnType<typeof loadPack>, run: ReturnType<typeo
 
 export async function main(args: string[]) {
   const cli = parseArguments(args);
+  if (cli.verb === 'registration') { process.stdout.write(json(registeredManifest()) + '\n'); return; }
+  if (cli.verb === 'content-plan') {
+    const rows = contentInventory(loadPack().config);
+    assert.equal(rows.length, 65 * 6);
+    process.stdout.write(json(rows) + '\n');
+    return;
+  }
+  if (cli.verb === 'plan') { process.stdout.write(json(candidatePlan(cli.count)) + '\n'); return; }
+  if (cli.verb === 'summarize' || cli.verb === 'verify') {
+    const parent = safeEvidenceRoot();
+    const dir = join(parent, cli.id);
+    assert.equal(realpathSync(dir).toLowerCase(), resolve(dir).toLowerCase(), 'unsafe evidence directory');
+    process.stdout.write(json(await summarize(dir)) + '\n');
+    return;
+  }
+  if (cli.verb === 'validate' || cli.verb === 'run') {
+    assert.equal(realpathSync(cli.path).toLowerCase(), realpathSync(manifestPath).toLowerCase(), 'unregistered manifest path');
+    const manifest = readManifest(cli.path);
+    if (cli.verb === 'validate') {
+      process.stdout.write(json({ stage: manifest.stage, registrants: manifest.scenarios.length, codeFingerprint: manifest.codeFingerprint }) + '\n');
+      return;
+    }
+    const row = manifest.scenarios.find(run => run.id === cli.cell && run.seed === cli.seed);
+    assert(row && cli.id === 'a3-' + row.id.toLowerCase(), 'unregistered sample');
+    const manifestHash = createHash('sha256').update(readFileSync(cli.path)).digest('hex');
+    await sample(loadPack(), row, cli.id, safeEvidenceRoot(), manifestHash);
+    return;
+  }
+  assert(cli.verb === 'diagnose');
   const run = createDiagnosticRun(cli.name, cli.seed, cli.id);
   try {
     const pack = loadPack();
     if (cli.name === 'C01') await consumers(pack, run);
-    else await recovery(pack, run);
+    else if (cli.name === 'C02') await recovery(pack, run);
+    else await diagnosticCases[cli.name](pack, run);
     run.close('COMPLETE');
   } catch (error) {
     run.close(error instanceof Error && error.message.includes('BUDGET_EXCEEDED') ? 'BUDGET_EXCEEDED' : 'FAIL', error);

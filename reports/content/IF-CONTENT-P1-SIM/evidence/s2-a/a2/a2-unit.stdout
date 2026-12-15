@@ -1,0 +1,13 @@
+✔ daily calendars retain the terminal login without a new session (2.8998ms)
+✔ clock requires a safe nondecreasing target (1.147ms)
+✔ runner rejects malformed or unauthorized diagnostic input (1.8422ms)
+✔ exact nine strategy names and twelve daily cells (14.6547ms)
+✔ nearest rank and survival quantiles retain right censoring (0.3508ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.8109

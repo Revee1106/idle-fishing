@@ -68,6 +68,7 @@ export function monitor(write: Evidence) {
   let terminals = 0;
   let totalAdvanced = 0;
   let maxEngineSliceTerminals = 0;
+  let frontBoundary: number | undefined;
   let active: { boundary: Boundary; mode: string; settlements: number } | undefined;
 
   function observe(from: Boundary, state: Readonly<GameState>, origin: string, settlement?: AttemptSettlement) {
@@ -75,8 +76,8 @@ export function monitor(write: Evidence) {
     const to = assets(state);
     const delta = nat(to.terminal) - nat(from.terminal);
     const xp = nat(to.xp) - nat(from.xp);
-    assert.equal(delta, settlement || origin === 'STOP_FISHING' && delta === 1n ||
-      (origin === 'CHANGE_SELECTION' || origin === 'CHANGE_REGION') && delta === 1n ? 1n : 0n, 'terminal sequence');
+    const commandCancellation = ['STOP_FISHING', 'CHANGE_SELECTION', 'CHANGE_REGION'].includes(origin);
+    assert.equal(delta, settlement || (commandCancellation && delta === 1n) ? 1n : 0n, 'terminal sequence');
     assert.equal(xp, nat(settlement?.xp ?? '0'), 'settlement XP');
     if (settlement) {
       assert.equal(BigInt(settlement.goldDelta), nat(to.gold) - nat(from.gold), 'settlement cash');
@@ -90,7 +91,7 @@ export function monitor(write: Evidence) {
     const fish = settlement?.fishId ? state.fish[settlement.fishId] : undefined;
     terminals += Number(delta);
     if (entries.length || delta > 0n || to.phase !== from.phase || to.pause !== from.pause ||
-        to.attempts !== from.attempts || !['ONLINE', 'OFFLINE', 'WORLD_ONLY'].includes(origin)) {
+        to.attempts !== from.attempts || to.activeMs !== from.activeMs || !['ONLINE', 'OFFLINE', 'WORLD_ONLY'].includes(origin)) {
       write({ kind: 'candidate', event: ++event, origin, before: from, after: to, entries,
         settlement, archive, fish, attempt: state.fishing.attempt, sessionId: state.offline?.id });
     }
@@ -140,12 +141,20 @@ export function monitor(write: Evidence) {
           const { state, processedNodes, reachedTarget, mustCommit } = result.data;
           observe(slice.boundary, state, context.mode);
           latest = state;
+          if (frontBoundary === target && reachedTarget && context.mode === 'ONLINE' && !context.allowStartAtTarget) {
+            write({ kind: 'foreground-boundary', naturalAt: target, confirmedAt: confirmed?.at,
+              latest: assets(state), lastConfirmed: confirmed });
+            frontBoundary = undefined;
+          }
           totalAdvanced++;
           maxEngineSliceTerminals = Math.max(maxEngineSliceTerminals, slice.settlements);
           if (context.mode !== 'ONLINE' || slice.settlements || mustCommit || !reachedTarget) {
+            const priorTerminals = new Set(input.recentSettlements.map(item => item.attemptId));
+            const priorLedger = new Set(input.ledger.map(item => item.id));
             write({ kind: 'advance', mode: context.mode, from: input.cursorMs, to: state.cursorMs, target,
               maxNodes: context.maxNodes, processedNodes, reachedTarget, mustCommit, settlements: slice.settlements,
-              session: state.offline });
+              retainedNewTerminals: state.recentSettlements.filter(item => !priorTerminals.has(item.attemptId)).length,
+              retainedNewCash: state.ledger.filter(item => !priorLedger.has(item.id)).length, session: state.offline });
           }
         } else {
           write({ kind: 'advance-error', mode: context.mode, from: input.cursorMs, target, error: result.error });
@@ -159,6 +168,7 @@ export function monitor(write: Evidence) {
 
   return {
     engine,
+    beforeHide(at: number) { frontBoundary = at; },
     get latest() { return latest; },
     get confirmed() { return confirmed; },
     get revision() { return confirmedRevision; },

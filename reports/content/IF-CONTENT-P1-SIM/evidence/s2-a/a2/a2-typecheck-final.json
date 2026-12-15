@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "npm.cmd",
+    "exec",
+    "--no",
+    "--",
+    "tsc",
+    "-p",
+    "apps/simulator/if-content-p1/s2/tsconfig.json",
+    "--noEmit"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:06:18.333465+00:00",
+  "exit": 0,
+  "wall_seconds": 2.2866557000015746
+}
