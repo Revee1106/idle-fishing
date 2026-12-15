@@ -1,0 +1,378 @@
+
+2026-12-15T08:46:23.456Z
+
+> git rev-parse HEAD
+0fff396e684135fa692f40ec3f53c757d4ec4b4f
+exit=0 elapsedMs=271
+
+> git ls-remote --heads origin
+03639ab7511c0399439a63d9a50084c9aaf2600e	refs/heads/archive/20261127-project-evidence
+fc22f8fa42597c3563b44955df99340577e0fdcb	refs/heads/archive/20261127-rework06-astra
+bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3	refs/heads/archive/20261128-gate01-final
+e523d67d92dd85499a3ddca0dc8a84dfcb437f3b	refs/heads/archive/20261128-rework07-08-astra
+a039ade9472a9097ba24c3871f85035f5203f65c	refs/heads/archive/20261128-rework08-astra-final
+e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee	refs/heads/archive/be-001-r1-review
+66ffeacc84c1c5073a19697443d3649356723a6f	refs/heads/archive/be-001-r2-review
+f6a24e5b351c197fa0e61d65f5ce7f0cef354747	refs/heads/archive/be-001-r3-review
+932479733419f211063655b18e5c095ad60da502	refs/heads/archive/be-001-r4-review
+bff45e023e8446641eade50379213fca7d99ab7f	refs/heads/archive/fe-001-r1-review
+1be7f55b97bf61f3e51e0163ea3e84a595a86094	refs/heads/archive/fe-001-r2-review
+5fe53f4f809b1031a1bb4d222bf2221c685bad85	refs/heads/archive/fe-001-r3-review
+a4da91c22668987496e74b99decd7a193dd394a7	refs/heads/archive/fe-001-r4-review
+512f0f668af44583cada73cdbccfd70b05f81dfb	refs/heads/archive/fe-003-final-review-20261207
+a2d9f643523958139b26d32fb7c8a9f1e4af4b0c	refs/heads/archive/pm-001-offline-review-20261208
+9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3	refs/heads/candidate/be-001
+0e21bdf934c0ac74e6d93934496405bbf4d9970b	refs/heads/candidate/be-001-rework01
+4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc	refs/heads/candidate/be-001-rework02
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/candidate/be-001-rework03
+dda015cbc5ae698f3df406ea8ffbdd7f756332bc	refs/heads/candidate/fe-000-rework06
+8458cb34362cf3a207eed963355cdfcd6ba36ea7	refs/heads/candidate/fe-000-rework07
+ff6941f013fefd385c904920d69c1b12d43742c6	refs/heads/candidate/fe-000-rework08
+b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208	refs/heads/candidate/fe-001
+e59922025a16107b6b5019a43f09d090e81190da	refs/heads/candidate/fe-001-rework01
+5ff399fce381f9e59a09e75b86d15a637c10045c	refs/heads/candidate/fe-001-rework02
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/candidate/fe-001-rework03
+d507968925dd19bea773b8e8bea9d574bec0336c	refs/heads/candidate/s1-gate01
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+9b63bef93b4f98ebf52b9bb509753ec1779ec2c4	refs/heads/design/if-content-p1
+2bba76e54153f9e323b21601e7cb6180f277c23a	refs/heads/design/ui-001
+b3b1e8d755b4149929449ff717f57409d24d3b72	refs/heads/design/v0.3-contract-freeze
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/dev/be-001
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+825f2772693e431b17988843e8e12f63014ed1a2	refs/heads/dev/be-004
+f92cf6b406b60c4c6fea52f334ae77725e6fc910	refs/heads/dev/be-005
+1571892d37e4845dfbebd576165891b594e7b771	refs/heads/dev/be-006
+678dfd956e8682240fd9fa235aeb95436ea30cb5	refs/heads/dev/be-007
+90fb179b029bbe3a894118bfe2fd93d53eacec3d	refs/heads/dev/be-008
+f152de61fd5a4adeba14991e5dc3489d92eb0105	refs/heads/dev/be-009
+3337c9303d2f4107d13264f8287f83fd6443ceda	refs/heads/dev/be-010
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/dev/fe-001
+3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6	refs/heads/dev/fe-002
+1df727d46759f5e0427a20c6e6f21c13722fa571	refs/heads/dev/fe-003
+82b483af38bfb80ff3e914a01440ab9105491c32	refs/heads/dev/fe-ui-001
+025718fb204b07dab2bcfeeaeb6399b07c9edc16	refs/heads/dev/if-content-p1
+0fff396e684135fa692f40ec3f53c757d4ec4b4f	refs/heads/dev/if-content-p1-sim
+60874b585a9324f0ac11bd87fb6224c41fc8b261	refs/heads/docs/pm-002
+8b60237efc4043feb224d09b599a90641d1ae54d	refs/heads/docs/pm-003
+87e9d80cea5afb18489f2175b4a85d0019a1acca	refs/heads/docs/pm-004
+1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c	refs/heads/docs/project-context-governance
+be62996fae44df24094331d670f6f0ab3741a4f2	refs/heads/feature/fe-000
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+250f377f9df3ce8d1a4312f097268a51f61965ec	refs/heads/handoff/be-001-contracts
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+96adda3a60da6feb273e79066079f537c35488d5	refs/heads/integration/if-playable-p0
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/integration/s1-gate01
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355	refs/heads/r1/be-000
+exit=0 elapsedMs=2263
+
+> git -c core.whitespace=cr-at-eol,-blank-at-eof diff --cached --check
+exit=0 elapsedMs=204
+
+> git diff --cached --name-status
+M	apps/simulator/if-content-p1/README.md
+A	apps/simulator/if-content-p1/invariants.ts
+A	apps/simulator/if-content-p1/persistent.ts
+M	apps/simulator/if-content-p1/positions.ts
+M	apps/simulator/if-content-p1/run.ts
+M	apps/simulator/if-content-p1/runtime.ts
+A	apps/simulator/if-content-p1/save-scenarios.ts
+M	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+A	reports/content/IF-CONTENT-P1-SIM/IMPLEMENTATION_REPORT.md
+A	reports/content/IF-CONTENT-P1-SIM/ISSUE_REPORT.md
+A	reports/content/IF-CONTENT-P1-SIM/RUN_INDEX.md
+A	reports/content/IF-CONTENT-P1-SIM/S1_MATRIX.md
+A	reports/content/IF-CONTENT-P1-SIM/TEST_REPORT.md
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k2/sync.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/SHA256SUMS.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/acceptance-summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/invariants.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/save-scenarios.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/scope.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.mjs
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/failure.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/failure.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/trace.jsonl
+exit=0 elapsedMs=166
+
+> git show 0fff396e684135fa692f40ec3f53c757d4ec4b4f:reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+stdout bytes=16113 sha256=8cc9f7d00b859828b283242e1e9f7f6a814474c6698666182d11883a0a1d11b3
+exit=0 elapsedMs=150
+
+> git show :reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+stdout bytes=17821 sha256=bf769f8ac119686f0260defb4ca343eddddcbf35e4952867e809ca13bf0359c0
+exit=0 elapsedMs=152
+
+> git commit -m feat(if-content-p1-sim): deliver S1 persistence, safeguards and acceptance
+[dev/if-content-p1-sim 16c0cbd] feat(if-content-p1-sim): deliver S1 persistence, safeguards and acceptance
+ 42 files changed, 5571 insertions(+), 10 deletions(-)
+ create mode 100644 apps/simulator/if-content-p1/invariants.ts
+ create mode 100644 apps/simulator/if-content-p1/persistent.ts
+ create mode 100644 apps/simulator/if-content-p1/save-scenarios.ts
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/IMPLEMENTATION_REPORT.md
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/ISSUE_REPORT.md
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/RUN_INDEX.md
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/S1_MATRIX.md
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/TEST_REPORT.md
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k2/sync.txt
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/SHA256SUMS.txt
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/acceptance-summary.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/invariants.txt
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/save-scenarios.txt
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/scope.txt
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.mjs
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.txt
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/summary.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/trace.jsonl
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/summary.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/trace.jsonl
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/summary.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/trace.jsonl
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/summary.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/trace.jsonl
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/failure.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/trace.jsonl
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/summary.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/trace.jsonl
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/command.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/failure.json
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/trace.jsonl
+exit=0 elapsedMs=581
+
+> git rev-parse HEAD
+16c0cbd5c81315f1b728391f847481db994a18a4
+exit=0 elapsedMs=178
+
+> git rev-parse HEAD^
+0fff396e684135fa692f40ec3f53c757d4ec4b4f
+exit=0 elapsedMs=166
+
+> git status --porcelain=v2 --untracked-files=all
+exit=0 elapsedMs=183
+
+> git push origin HEAD:refs/heads/dev/if-content-p1-sim
+To https://github.com/Revee1106/idle-fishing.git
+   0fff396..16c0cbd  HEAD -> dev/if-content-p1-sim
+exit=0 elapsedMs=8204
+
+> git ls-remote --heads origin
+03639ab7511c0399439a63d9a50084c9aaf2600e	refs/heads/archive/20261127-project-evidence
+fc22f8fa42597c3563b44955df99340577e0fdcb	refs/heads/archive/20261127-rework06-astra
+bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3	refs/heads/archive/20261128-gate01-final
+e523d67d92dd85499a3ddca0dc8a84dfcb437f3b	refs/heads/archive/20261128-rework07-08-astra
+a039ade9472a9097ba24c3871f85035f5203f65c	refs/heads/archive/20261128-rework08-astra-final
+e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee	refs/heads/archive/be-001-r1-review
+66ffeacc84c1c5073a19697443d3649356723a6f	refs/heads/archive/be-001-r2-review
+f6a24e5b351c197fa0e61d65f5ce7f0cef354747	refs/heads/archive/be-001-r3-review
+932479733419f211063655b18e5c095ad60da502	refs/heads/archive/be-001-r4-review
+bff45e023e8446641eade50379213fca7d99ab7f	refs/heads/archive/fe-001-r1-review
+1be7f55b97bf61f3e51e0163ea3e84a595a86094	refs/heads/archive/fe-001-r2-review
+5fe53f4f809b1031a1bb4d222bf2221c685bad85	refs/heads/archive/fe-001-r3-review
+a4da91c22668987496e74b99decd7a193dd394a7	refs/heads/archive/fe-001-r4-review
+512f0f668af44583cada73cdbccfd70b05f81dfb	refs/heads/archive/fe-003-final-review-20261207
+a2d9f643523958139b26d32fb7c8a9f1e4af4b0c	refs/heads/archive/pm-001-offline-review-20261208
+9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3	refs/heads/candidate/be-001
+0e21bdf934c0ac74e6d93934496405bbf4d9970b	refs/heads/candidate/be-001-rework01
+4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc	refs/heads/candidate/be-001-rework02
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/candidate/be-001-rework03
+dda015cbc5ae698f3df406ea8ffbdd7f756332bc	refs/heads/candidate/fe-000-rework06
+8458cb34362cf3a207eed963355cdfcd6ba36ea7	refs/heads/candidate/fe-000-rework07
+ff6941f013fefd385c904920d69c1b12d43742c6	refs/heads/candidate/fe-000-rework08
+b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208	refs/heads/candidate/fe-001
+e59922025a16107b6b5019a43f09d090e81190da	refs/heads/candidate/fe-001-rework01
+5ff399fce381f9e59a09e75b86d15a637c10045c	refs/heads/candidate/fe-001-rework02
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/candidate/fe-001-rework03
+d507968925dd19bea773b8e8bea9d574bec0336c	refs/heads/candidate/s1-gate01
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+9b63bef93b4f98ebf52b9bb509753ec1779ec2c4	refs/heads/design/if-content-p1
+2bba76e54153f9e323b21601e7cb6180f277c23a	refs/heads/design/ui-001
+b3b1e8d755b4149929449ff717f57409d24d3b72	refs/heads/design/v0.3-contract-freeze
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/dev/be-001
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+825f2772693e431b17988843e8e12f63014ed1a2	refs/heads/dev/be-004
+f92cf6b406b60c4c6fea52f334ae77725e6fc910	refs/heads/dev/be-005
+1571892d37e4845dfbebd576165891b594e7b771	refs/heads/dev/be-006
+678dfd956e8682240fd9fa235aeb95436ea30cb5	refs/heads/dev/be-007
+90fb179b029bbe3a894118bfe2fd93d53eacec3d	refs/heads/dev/be-008
+f152de61fd5a4adeba14991e5dc3489d92eb0105	refs/heads/dev/be-009
+3337c9303d2f4107d13264f8287f83fd6443ceda	refs/heads/dev/be-010
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/dev/fe-001
+3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6	refs/heads/dev/fe-002
+1df727d46759f5e0427a20c6e6f21c13722fa571	refs/heads/dev/fe-003
+82b483af38bfb80ff3e914a01440ab9105491c32	refs/heads/dev/fe-ui-001
+025718fb204b07dab2bcfeeaeb6399b07c9edc16	refs/heads/dev/if-content-p1
+16c0cbd5c81315f1b728391f847481db994a18a4	refs/heads/dev/if-content-p1-sim
+60874b585a9324f0ac11bd87fb6224c41fc8b261	refs/heads/docs/pm-002
+8b60237efc4043feb224d09b599a90641d1ae54d	refs/heads/docs/pm-003
+87e9d80cea5afb18489f2175b4a85d0019a1acca	refs/heads/docs/pm-004
+1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c	refs/heads/docs/project-context-governance
+be62996fae44df24094331d670f6f0ab3741a4f2	refs/heads/feature/fe-000
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+250f377f9df3ce8d1a4312f097268a51f61965ec	refs/heads/handoff/be-001-contracts
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+96adda3a60da6feb273e79066079f537c35488d5	refs/heads/integration/if-playable-p0
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/integration/s1-gate01
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355	refs/heads/r1/be-000
+exit=0 elapsedMs=3910
+
+> git fetch --no-tags origin dev/if-content-p1-sim
+From https://github.com/Revee1106/idle-fishing
+ * branch            dev/if-content-p1-sim -> FETCH_HEAD
+exit=0 elapsedMs=4371
+
+> git rev-parse FETCH_HEAD
+16c0cbd5c81315f1b728391f847481db994a18a4
+exit=0 elapsedMs=1982
+
+> git rev-parse origin/dev/if-content-p1-sim
+16c0cbd5c81315f1b728391f847481db994a18a4
+exit=0 elapsedMs=1772
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+stdout bytes=17821 sha256=bf769f8ac119686f0260defb4ca343eddddcbf35e4952867e809ca13bf0359c0
+exit=0 elapsedMs=2303
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+stdout bytes=17821 sha256=bf769f8ac119686f0260defb4ca343eddddcbf35e4952867e809ca13bf0359c0
+exit=0 elapsedMs=614
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/TASK.md
+stdout bytes=15543 sha256=ee3b0825d7eb6f35858a352b29d2d75085143dbe70880f861c2205df8ca13bd6
+exit=0 elapsedMs=346
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/TASK.md
+stdout bytes=15543 sha256=ee3b0825d7eb6f35858a352b29d2d75085143dbe70880f861c2205df8ca13bd6
+exit=0 elapsedMs=545
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/IMPLEMENTATION_REPORT.md
+stdout bytes=4285 sha256=5fddd3e12b0503fc3cf9cd0d25271b714f92cbbf69bde6c05b1595cfd6b1b08e
+exit=0 elapsedMs=704
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/IMPLEMENTATION_REPORT.md
+stdout bytes=4285 sha256=5fddd3e12b0503fc3cf9cd0d25271b714f92cbbf69bde6c05b1595cfd6b1b08e
+exit=0 elapsedMs=810
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/TEST_REPORT.md
+stdout bytes=5439 sha256=f743944ddaa66d143128892e1b284c62d4e08aa36cd090fa05eff12416be3336
+exit=0 elapsedMs=533
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/TEST_REPORT.md
+stdout bytes=5439 sha256=f743944ddaa66d143128892e1b284c62d4e08aa36cd090fa05eff12416be3336
+exit=0 elapsedMs=550
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/ISSUE_REPORT.md
+stdout bytes=4106 sha256=842c5d41fcbf490776e4884ca8076c1167e644a92a6cc9fc3560f3030b2af636
+exit=0 elapsedMs=430
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/ISSUE_REPORT.md
+stdout bytes=4106 sha256=842c5d41fcbf490776e4884ca8076c1167e644a92a6cc9fc3560f3030b2af636
+exit=0 elapsedMs=1329
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/S1_MATRIX.md
+stdout bytes=7748 sha256=98dd7a1f204f021a0263f7efd14f35721f1d0ffddeff55aecaa28d713c9d1fe6
+exit=0 elapsedMs=823
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/S1_MATRIX.md
+stdout bytes=7748 sha256=98dd7a1f204f021a0263f7efd14f35721f1d0ffddeff55aecaa28d713c9d1fe6
+exit=0 elapsedMs=265
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/RUN_INDEX.md
+stdout bytes=3380 sha256=23c6c9e87ece9abb201c868172b9c702606e520adf1795f786752b898f075582
+exit=0 elapsedMs=212
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/RUN_INDEX.md
+stdout bytes=3380 sha256=23c6c9e87ece9abb201c868172b9c702606e520adf1795f786752b898f075582
+exit=0 elapsedMs=311
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/acceptance-summary.json
+stdout bytes=19904 sha256=b061ab6347fdad9159f6af947b38beadbb9d84e3fa78d2c0ad4563e16460f44d
+exit=0 elapsedMs=226
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/acceptance-summary.json
+stdout bytes=19904 sha256=b061ab6347fdad9159f6af947b38beadbb9d84e3fa78d2c0ad4563e16460f44d
+exit=0 elapsedMs=266
+
+> git show FETCH_HEAD:reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/SHA256SUMS.txt
+stdout bytes=10337 sha256=055a2fa0702252a5031e0778633f9f4be934ee5c406890d17ff7465b3f911755
+exit=0 elapsedMs=214
+
+> git show HEAD:reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/SHA256SUMS.txt
+stdout bytes=10337 sha256=055a2fa0702252a5031e0778633f9f4be934ee5c406890d17ff7465b3f911755
+exit=0 elapsedMs=172
+
+> git diff --name-status 0fff396e684135fa692f40ec3f53c757d4ec4b4f FETCH_HEAD
+M	apps/simulator/if-content-p1/README.md
+A	apps/simulator/if-content-p1/invariants.ts
+A	apps/simulator/if-content-p1/persistent.ts
+M	apps/simulator/if-content-p1/positions.ts
+M	apps/simulator/if-content-p1/run.ts
+M	apps/simulator/if-content-p1/runtime.ts
+A	apps/simulator/if-content-p1/save-scenarios.ts
+M	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+A	reports/content/IF-CONTENT-P1-SIM/IMPLEMENTATION_REPORT.md
+A	reports/content/IF-CONTENT-P1-SIM/ISSUE_REPORT.md
+A	reports/content/IF-CONTENT-P1-SIM/RUN_INDEX.md
+A	reports/content/IF-CONTENT-P1-SIM/S1_MATRIX.md
+A	reports/content/IF-CONTENT-P1-SIM/TEST_REPORT.md
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k2/sync.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/SHA256SUMS.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/acceptance-summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/invariants.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/save-scenarios.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/scope.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.mjs
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89-r1/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m05-89/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89-r1/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m06-89/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/failure.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r1/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/summary.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89-r2/trace.jsonl
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/command.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/failure.json
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s1/runs/k3-m07-89/trace.jsonl
+exit=0 elapsedMs=235
+
+> git rev-list --left-right --count HEAD...@{upstream}
+0	0
+exit=0 elapsedMs=195
