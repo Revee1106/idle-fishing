@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "node",
+    "apps/simulator/if-content-p1/s2/run.ts",
+    "diagnose",
+    "--case",
+    "C01",
+    "--seed",
+    "89",
+    "--run-id",
+    "a1-c01-89"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T13:53:41.933857+00:00",
+  "exit": 0,
+  "wall_seconds": 0.4631370999995852
+}

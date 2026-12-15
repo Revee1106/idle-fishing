@@ -215,3 +215,12 @@ K3 候选 16c0cbd5c81315f1b728391f847481db994a18a4 已普通推送。独立全�
 独立检出 E:\idle-fishing-sim。首次克隆接收 Git 对象停滞，终止本次 Git HTTPS helper 后得到早期 EOF，保留退出 128 和原始输出；使用 HTTP/1.1 与同仓库对象缓存并解除缓存依赖重试成功。检出 branch/upstream 为 dev/if-content-p1-sim / origin/dev/if-content-p1-sim，ahead/behind 0/0，stash 空。系统 Git 初始自动转 CRLF 导致工作树字节校验受影响。仅在全新检出中核对差别全为行尾，按固定 Git blob 恢复七项及 EVENTS 的原始字节并刷新索引。工作树无差异，七项 CP1 指纹均与固定候选、当前 blob 及工作树实际字节一致。contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab。核心、应用、配置解析器及公共契约目录与固定技术基线无差异。Node 24.20.0、npm 11.4.2，锁文件声明 TypeScript 5.9.3；实际安装、构建、类型检查、模拟预算及专项测试 NOT_RUN。R01～R22、S1-OBS-01～03 及历史 GAP/ISS 等继续保留。
 
 原始命令、stdout、stderr、退出码、耗时及配置指纹见 evidence/s2-a/a0/。A0 写入范围为本追加事件及 A0 原始证据。模拟预算消耗普通 0 次、短属性 0 次、专项 0 域、模拟实机 0 秒。A0 后用独立 ls-remote 和 fetch 读回当前事件及证据；在实际核验通过后进入 A1。A1 完成必要接口诊断及预算账本，A2 预注册策略与场景清单，A3 按 TASK-S2A.md §5 有限运行。S2B 批量、UI、共享代码及所有未授权阶段未启动。
+
+
+## IF-CONTENT-P1-SIM-S2A-A1-01 · 2026-12-15T21:54:51+08:00 Asia/Taipei
+
+A0 候选/已核验实际远端 4cbe646997226f695808dbe0c16992ec4bbc6fc1。独立 ls-remote、fetch 及远端 EVENTS、TASK-S2A、七指纹与索引读回见 evidence/s2-a/a0-readback/。提交前再次实际枚举 59 个 heads；main 0aa69bb6def04c666a94092d2dec12091864bca7。本会话模型及额度口径引用 A0 事件。
+
+本检查点新增 S2 专用入口、参考日历、真实保存端口与逐结算分段观察。普通内存文件端口委托真实 ThreeSlotSaveRepository，原因是正式 onShow 离线结算受实际仓库类型门控。真实生产推进和提交上下文保持原样，逐结算间隔额外截取自动补货和现金账本，候选事件仅在物理 COMMITTED 后确认。保留 FAILED 区间及同域重开对照。当前前台 1 秒参考，尚无启用加速。A03 跨窗与等价见证留 C03–C05，当前不能将 OBS03 或 A01–A03 整体判为通过。
+
+固定锁安装、三个构建、专用 tsc 及 3 项静态单测通过，初版类型和 Node strip-only 失败均留存。首个真实诊断前固定 C01–C08 域数及输入见 evidence/s2-a/a1/before-first-diagnostic.json。C01 seed89 一域、1,000ms 虚拟、0 终态；C02 seed89 两独立域，磁盘 210,000ms/5 终态，内存失败与同域重开 60,000ms/1 终态。C02 磁盘同刻重复 onShow 与重开读回 revision10 金币5 XP45；受控 SAVE_IO 未改变已确认余额，重开后合法出售一次到账6、期末11。C01/C02 程序墙钟 215+416ms，最高采样 RSS 85,340,160 字节，轨迹合计 72,707 字节。原始 C02 摘要的时长和终态是单域最大值，跨域预算按上述实际累计。普通 0 次、属性 0 次、专项 3 个真实域、累计虚拟 271,000ms、6 终态、模拟实机 631ms。A1 未运行 C03–C08、普通 smoke、短属性、S2B 批量。原始命令及输出见 evidence/s2-a/a1/ 与两个运行目录。接下来需远端读回 A1，再实现 A2，普通 smoke 前必须固定并提交策略、manifest、预算和真实命令。

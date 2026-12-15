@@ -1,0 +1,79 @@
+{
+  "seed": 89,
+  "ordinaryAllowed": false,
+  "totalDomainCeiling": 16,
+  "groups": [
+    {
+      "id": "C01",
+      "domains": 1,
+      "stage": "A1",
+      "cases": [
+        "fixed loader and new game",
+        "START, duplicate/nonfront command gates",
+        "CLI validation rejects unauthorized, duplicate and path traversal inputs"
+      ]
+    },
+    {
+      "id": "C02",
+      "domains": 2,
+      "stage": "A1",
+      "cases": [
+        "disk: startup, one short offline return, duplicate show, reopen",
+        "memory: one real paid command rejected by controlled FAILED commit, same-domain reopen and one replay"
+      ]
+    },
+    {
+      "id": "C03",
+      "domains": 2,
+      "stage": "A3",
+      "cases": [
+        "long offline >50 with original observer comparison",
+        "adjacent STOP or bounded positive cutoff"
+      ]
+    },
+    {
+      "id": "C04",
+      "domains": 2,
+      "stage": "A3",
+      "cases": [
+        "bounded ledger window RED using fixed replay/tail input",
+        "cross-window production settlement with conservation"
+      ]
+    },
+    {
+      "id": "C05",
+      "domains": 2,
+      "stage": "A3",
+      "cases": [
+        "paid bait purchase and automatic replenishment or clean rejection",
+        "manual sale and auto sale cash association with committed assets"
+      ]
+    },
+    {
+      "id": "C06",
+      "domains": 2,
+      "stage": "A3",
+      "cases": [
+        "P1 NORMAL legal endpoints and same-weight gold/normal comparison",
+        "legal load and overloaded physical neighbor"
+      ]
+    },
+    {
+      "id": "C07",
+      "domains": 2,
+      "stage": "A3",
+      "cases": [
+        "R5 green carp ZERO RECORD and neighboring positive weight",
+        "free and shrimp mandarin-fish weights in identical legal conditions"
+      ]
+    },
+    {
+      "id": "C08",
+      "domains": 1,
+      "stage": "A3",
+      "cases": [
+        "controlled genuine bag replacement +20 and duplicate rejection"
+      ]
+    }
+  ]
+}
