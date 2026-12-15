@@ -68,3 +68,15 @@
 - 变更范围：仅 reports/content/IF-CONTENT-P1-CONFIG/ 下四份报告、EVENTS.md 追加与 evidence/ 两份原始证据；未触碰其他路径、其他专项、main 或业务分支。
 - 状态维持 C0_REVIEW_READY；待同步项：NONE。本回执提交自身的实际 SHA 以外部 ls-remote 最终查询为准。
 - 停止：CP0 完成，停止执行，等待项目主控审核及项目负责人下一阶段明确授权。
+
+
+## IF-CONTENT-P1-CONFIG-OWNER-CP0-CLOSE-CP1-AUTH-01 · 2026-12-15 08:29 Asia/Taipei（秒 UNKNOWN）
+类型：负责人阶段裁决、设计缺口裁决、CP1范围授权；前序 CP0-SYNC-RECEIPT-01。
+负责人原文：
+> 接受 IF-CONTENT-P1-CONFIG CP0 交付及主控预审结论，正式关闭 CP0，不安排整轮返工。
+> 批准 GAP-01～03 裁决方案、普通鱼独立体色资源键及 GAP-15 沉湖之竿保底地区限制修正，接受其余缺口处理安排，保留真实资料及运行验证缺口。
+> 授权 DeepSeek 4.1 Flash 1017 继续担任事务执行者，仅执行 CP1 实验配置生成、必要打包工具、真实 SIMULATOR 配置校验及 GitHub 同步。
+> 固定接手基线为 d1b8bd677e4a90d546a807b747a9d432f87617b9。
+> 不授权生成非实验正式发布包，不授权修改核心引擎、公共契约、配置验证器或 UI，不启动 CP2～CP3、长期模拟、BE-010、正式独审、冻结、合并或 tag。
+> 授权主控归档本次裁决、制定 CP1 正式任务书并核验远端后提供完整执行提示词。
+负责人已在公司电脑，原对话不可用。实际远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836、dev/if-content-p1 d1b8bd677e4a90d546a807b747a9d432f87617b9；固定 CP0 报告及 TASK/EVENTS 已读。原主控预审完整逐字稿未恢复，批准事项按本次负责人原文及固定 CP0 GAP/ID/MAPPING 重建执行细则，普通色独立键具体字面为本次主控在 TASK-CP1.md 确定的工程规则（非伪造历史）。CP0_CLOSED（阶段接受，保留全部证据与运行缺口）；CP1_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING。TASK-CP1.md 是唯一CP1续篇，既有TASK.md仍为持久入口；本事件明确仅替代CP0执行权限，其他禁止项不变。GAP处理、允许路径、验收、停止条件、另行授权事项见 TASK-CP1.md。DeepSeek 4.1 Flash 1017 → 同模型延续（实际新会话、平台、额度 UNKNOWN）；主控 GPT-6.2（子档/额度 UNKNOWN）；独审 UNASSIGNED 不变。主控执行本次短归档以降低交接成本，后续唯一事务写入权移交 DeepSeek，禁止并行写入。公司工作区及构建/测试 NOT_RUN。负责人未明确本次跨会话未同步清单和实际新会话选型确认，不代填 NONE；按 PM-002 §5 核实后提交接手声明并远端读回方开工。同步结果以实际外部核验为准。CP2/3、SIM长期、P2、BE-010、独审、冻结、合并、tag 均未授权。
