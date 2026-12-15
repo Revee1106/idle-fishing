@@ -478,3 +478,33 @@
 - CP2B-R1-OBS-01（非阻断，断言/证据精度）：R01共用helper真实断言所有四色候选/grade/color正权重及capture正成功概率，但pale/两乌鳢case只断言achieved与firstColor claim，未分别assert sixtyCount/target claim；三份diag实际goldDelta均60、eventIds=[]，固定成就奖励60且gold.crucian与跨色用例明确检查单条60。不能声称四色各有独立精确分录断言或完整数值diag。R02新增用例未独立重验EMPTY（原13保留并复跑）；R04公开切片读取多字段但实际只明确比较gold、confirmedFloor、durable全等，非所有公开字段逐项断言；R05 GOLD未显式assert expiry比较或真实报告过滤行，diag已提供未过期值，真实持久化切片与拒绝核心成立；R06 hit第二次COMMITTED后没有再load，报告“均二次新实例读回”过度表述，精确状态hit二次读回 NOT_RUN；部分存档字段比较依原CP2-B既有用例，新R1非所有字段全等断言。按可玩优先及有限L2建议接受上述明确剩余证据限制，不把未验当PASS，不新增R2；未来实际P2/后续保存与广告验证时按需要补齐，不自动授权。
 - CP2B-R1-OBS-02（非阻断，记录精度/工具防护）：R07 diag craftedU=0.3945587981962496是在结算后预读后续值，不能作为命中前随机值；原CP2-B真实命中U=0.00277777798464085、R1受控词构造及实际锁定事件/工作量仍有效；报告“4×10^6微毫秒”笔误，应为4000×10^6=4×10^9。R1 helper严格runNN且diag wx拒覆盖，但目录仅在已有特定日志时拒绝并使用recursive mkdir，不是真正独占目录创建，实际67路径无历史覆盖；今后执行前强制外部确认全新目录/独占创建，不修改本轮历史。8份tail含6份CP2-B、2份R1迭代；完整历史终端转录仍缺口；R0/R1C2网络中断历史证据与逐次原始push/ls-remote stdout未全部独立找到，保持历史时间/同步证据限制；不重造、不推定越门禁。OBS-01部分恢复、OBS-02口径主要更正，不抹除原记录。
 - 建议负责人接受 CP2B_R1_ACCEPT_WITH_OBSERVATIONS，正式关闭CP2-B及CP2整体（有限实验配置验收，不是正式独审/发行/绑定），保留全部历史OBS/GAP/ISS与上述剩余NOT_RUN/EVIDENCE_GAP。实际仍CP2B_R1_REVIEW_READY，待负责人最终裁决。CP3建议按固定设计v0.24 C2.2，仅机械汇总固定实验包 IMPLEMENTATION_REPORT、TEST_REPORT、ISSUE_REPORT、版本/候选SHA、命令/原始结果/哈希/证据指针/未完成项，给出 EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW（明确实验性质，映射设计CONFIG_CANDIDATE_READY_FOR_REVIEW，不生成正式包）；DeepSeek优先执行，主控制定范围。GAP08/09/13仅本次实验有限覆盖；GAP04/05/06正式候选前处理、GAP07/ISS006全钓位/SIM、GAP10迁移、GAP11资产及P2阻断、GAP12/17/18保留，ISS005/PRODUCTION_UNBOUND、BE010暂停不解除。CP3任务书与执行、SIM/P2/正式候选、UI/美术（Gemini独占）、正式独审、冻结、合并/tag均仍需负责人明确授权；未启动。归档实际结果以外部读回为准。
+
+
+## IF-CONTENT-P1-CONFIG-OWNER-CP2-CLOSE-CP3-AUTH-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+类型：负责人最终关闭CP2并授权CP3实验配置候选交付；前序 CP2B-R1-REVIEW-01。负责人原文：
+
+> 接受 IF-CONTENT-P1-CONFIG CP2-B-R1 交付及主控 CP2B_R1_ACCEPT_WITH_OBSERVATIONS 复审结论。
+>
+> 接受 CP2B-F01 关闭及 CP2B-F02 带观察接受的处理建议，正式关闭 CP2-B、CP2-B-R1 及 CP2 整体，不安排 R2，不启动核心引擎整改。
+>
+> 接受 CP2B-R1-OBS-01～02 非阻断处理建议，保留全部历史观察、证据缺口、实际未验证事项及 GAP/ISS，不将未验证事项视为通过。
+>
+> 批准启动 CP3 实验配置候选交付任务。
+>
+> 授权 DeepSeek 4.1 Flash 1017 继续担任事务执行者，仅执行正式交付报告整理、固定候选及证据核验、未完成事项归属整理、GitHub 归档及远端同步。
+>
+> 固定接手基线为 d23dd84656e7c5d3480716da4130ad5ecbf36fd6。
+>
+> 固定实验配置候选为 699846174aff8d575a96938cb094cefbbf226137。
+>
+> CP3 仅交付现有实验配置候选，不修改配置、测试源码、核心引擎、公共契约、配置验证器、UI 或历史报告证据。
+>
+> 不生成非实验正式发布包，不开展新的业务开发、全量历史回归或长期模拟。
+>
+> 不启动 P2、BE-010、正式独审、冻结、合并或 tag。
+>
+> 授权主控归档本次最终裁决及 CP3 授权，制定正式任务书并核验远端后提供完整执行提示词。
+>
+> CP3 完成后立即停止，等待主控预审及负责人裁决。
+
+实际远端dev/if-content-p1=d23dd84656e7c5d3480716da4130ad5ecbf36fd6、main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836一致。正式裁决 CP2B_F01_CLOSED、CP2B_F02_ACCEPT_WITH_OBSERVATIONS、CP2B_R1_CLOSED_WITH_OBSERVATIONS、CP2B_CLOSED_WITH_OBSERVATIONS、CP2_CLOSED_WITH_OBSERVATIONS；CP3_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING。固定实验配置候选699846174aff8d575a96938cb094cefbbf226137/contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab/experiment=true不动。TASK-CP3.md为唯一CP3续篇，TASK.md持久入口不变。DeepSeek 4.1 Flash 1017延续唯一事务执行者（宿主/子档/额度待接手实报），GPT-6.2主控，独审UNASSIGNED；主控短归档减少交接成本后移交唯一报告写入权。D01~D06及C3-0/C3-1两检查点是主控在批准范围内细化的机械整理和核验，不新增测试、构建、模拟或业务实施。全部历史OBS、NOT_RUN、EVIDENCE_GAP、GAP/ISS保留，F01关闭基于R1新合法证据而非旧B04复跑。CP3只交付现有实验候选，状态名EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW明确实验限定，不等于正式发行、绑定或冻结。GAP11资产/P2阻断、ISS005/006、PRODUCTION_UNBOUND及BE010暂停保留。主控未运行CP3、未检查公司工作区、未代填§5 NONE；实际接手确认仍待完成。归档以实际远端读回为准，未授权后续任务。
