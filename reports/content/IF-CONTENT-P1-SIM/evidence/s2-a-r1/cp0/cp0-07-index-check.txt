@@ -1,0 +1,18 @@
+# CP0-07 independent verification of A3 575-item SHA256 index and readback indexes @ 2026-12-15T15:18:18Z
+# base=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a
+
+$ sha256sum SHA256SUMS   # index file hash
+f26ddacc776985a86fc985a62eaedb88ad7b51be6951360e080d1f30734ab928 *SHA256SUMS
+
+$ sha256sum -c SHA256SUMS   # 575 entries
+exit=0 elapsed_ms=1419
+OK_COUNT=575
+FAILED_COUNT=0
+
+$ sha256sum -c a3-readback/SHA256SUMS   # readback index
+exit=0 elapsed_ms=124
+OK_COUNT=52
+FAILED_COUNT=0
+
+# index line count: 575
+# unique paths: 575

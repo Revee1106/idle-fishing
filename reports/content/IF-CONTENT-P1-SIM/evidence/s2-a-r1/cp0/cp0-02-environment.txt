@@ -1,0 +1,69 @@
+# CP0-02 environment capability survey (read-only, no install/build/run)
+# utc=2026-12-15T15:14:33Z
+
+$ node --version
+v24.20.0
+exit=0 elapsed_ms=1538
+
+$ npm --version
+11.4.2
+exit=0 elapsed_ms=4100
+
+$ node node_modules/typescript/bin/tsc --version
+Version 5.9.3
+exit=0 elapsed_ms=817
+
+$ git --version
+git version 2.50.1.windows.1
+exit=0 elapsed_ms=129
+
+$ powershell -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+5.1.19041.6456
+exit=0 elapsed_ms=1705
+
+$ powershell -NoProfile -Command '(Get-CimInstance Win32_OperatingSystem).Caption; [System.Environment]::OSVersion.VersionString; (Get-CimInstance Win32_Processor).Name; [System.Environment]::ProcessorCount; (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory'
+Microsoft Windows 10 ×¨Òµ°æ
+Microsoft Windows NT 10.0.19045.0
+Intel(R) Core(TM) i5-8600K CPU @ 3.60GHz
+6
+17132781568
+exit=0 elapsed_ms=4234
+
+$ df -h /c /e
+Filesystem      Size  Used Avail Use% Mounted on
+C:              232G  227G  5.4G  98% /c
+E:              196G  152G   44G  78% /e
+exit=0 elapsed_ms=198
+
+$ test -w . && echo WORKDIR_WRITABLE
+WORKDIR_WRITABLE
+exit=0 elapsed_ms=41
+
+$ ls node_modules/.bin 2>/dev/null | head -20
+tsc*
+tsc.cmd
+tsc.ps1*
+tsserver*
+tsserver.cmd
+tsserver.ps1*
+exit=0 elapsed_ms=169
+
+$ node -e "console.log('node',process.version); console.log('maxRSS',typeof process.resourceUsage().maxRSS); console.log('memoryUsage',typeof process.memoryUsage); console.log('killSignalSupport', process.platform)"
+node v24.20.0
+maxRSS number
+memoryUsage function
+killSignalSupport win32
+exit=0 elapsed_ms=143
+
+$ powershell -NoProfile -Command 'Get-Command taskkill,wevtutil -ErrorAction SilentlyContinue | Select-Object Name,Source | Format-Table -HideTableHeaders'
+
+taskkill.exe C:\WINDOWS\System32\taskkill.exe
+wevtutil.exe C:\WINDOWS\System32\wevtutil.exe
+
+
+exit=0 elapsed_ms=2070
+
+$ powershell -NoProfile -Command '[type]::GetType("System.Diagnostics.Process"); (Get-Command Add-Type).Name'
+Add-Type
+exit=0 elapsed_ms=2177
+

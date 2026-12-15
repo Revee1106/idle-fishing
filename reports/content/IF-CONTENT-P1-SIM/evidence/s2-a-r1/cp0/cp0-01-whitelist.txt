@@ -1,0 +1,11 @@
+# CP0-01 whitelist classification per segment (awk, single pass, sep=';')
+# utc=2026-12-15T15:14:08Z
+
+== seg1: ccf657a106b87fd48b3fb4dce43e7dfb0cd3a2d8..7559ca1df2c577699af3ae05d47dfefefb863d4c
+total=291 allowed=291 outside=0
+
+== seg2: 7559ca1df2c577699af3ae05d47dfefefb863d4c..65fc2e4fe901739bf8ef17c0a24c842d57aaef05
+total=362 allowed=362 outside=0
+
+== seg3: 65fc2e4fe901739bf8ef17c0a24c842d57aaef05..5ad812465e51a282e0e10407b2eede48ea23fe5c
+total=6 allowed=6 outside=0

@@ -1,0 +1,58 @@
+# CP0-01/07 fixed objects, topology, key report hashes
+# utc=2026-12-15T15:19:25Z
+
+== fixed SHA objects and reachable refs
+7559ca1df2c5 type=commit refs=origin/dev/if-content-p1-sim,
+65fc2e4fe901 type=commit refs=origin/dev/if-content-p1-sim,
+4cfa8825692d type=commit refs=origin/dev/if-content-p1-sim,
+8765cee55426 type=commit refs=origin/dev/if-content-p1-sim,
+0aa69bb6def0 type=commit refs=origin/main,
+7a634657e3d4 type=commit refs=origin/dev/if-content-p1-sim,
+7e081c66757f type=commit refs=origin/design/if-content-p1,
+9b63bef93b4f type=commit refs=origin/design/if-content-p1,
+025718fb204b type=commit refs=origin/dev/if-content-p1-sim,
+699846174aff type=commit refs=origin/dev/if-content-p1-sim,
+3337c9303d2f type=commit refs=origin/dev/be-010,
+16c0cbd5c813 type=commit refs=origin/dev/if-content-p1-sim,
+dfb654e46731 type=commit refs=origin/dev/if-content-p1-sim,
+dd6ecad0073c type=commit refs=origin/dev/if-content-p1-sim,
+2ff4c7d01829 type=commit refs=origin/dev/if-content-p1-sim,
+
+== parent chain (linearity)
+ccf657a106b87fd48b3fb4dce43e7dfb0cd3a2d8 2ff4c7d01829e19052c6ebe2309234e4dfad11c3
+7559ca1df2c577699af3ae05d47dfefefb863d4c d760ca87dfe69ddaffc663cbfdf3552d9e252e9d
+65fc2e4fe901739bf8ef17c0a24c842d57aaef05 5926e782be77ef6147b27b60b935dedf9245c7a6
+4cfa8825692d0a9445d36b92692497a8e08b2fc4 65fc2e4fe901739bf8ef17c0a24c842d57aaef05
+65f0e2eee4895b3960ca59bbbaf05e831080ecf2 4cfa8825692d0a9445d36b92692497a8e08b2fc4
+8765cee55426a9a7033200afed4b92d4e557ac93 65f0e2eee4895b3960ca59bbbaf05e831080ecf2
+8dfafc02a53351efd0fc01af374e3193ee7b9ffd 8765cee55426a9a7033200afed4b92d4e557ac93
+
+== key report SHA256 (worktree bytes)
+a3719635c033fff4eda51b6778fea634778d0520758252a872a60f7742736b48 *reports/content/IF-CONTENT-P1-SIM/S2A_IMPLEMENTATION_REPORT.md
+8d0f2378874dca7a023aedb127a01741ab137fc68599d7104ae1e40c581570bd *reports/content/IF-CONTENT-P1-SIM/S2A_TEST_REPORT.md
+d718fb2109e63e8fcb04caf17ed28888f7f5d31be9c6e5199efb88afc4485748 *reports/content/IF-CONTENT-P1-SIM/S2A_ISSUE_REPORT.md
+9ac1cd70275cd6f5eeee6acb855c39fdc03cf484b366a8dd5c20c082c335d84a *reports/content/IF-CONTENT-P1-SIM/S2A_MATRIX.md
+b6f1d206869507fd23925a196b3db72cfdd8e5ac2863ac88c61213b59f2b660a *reports/content/IF-CONTENT-P1-SIM/S2A_RUN_INDEX.md
+d06a00cbd16399d3f187ff4e8b7c975342af9bc36aba00a62fa743e48ce9f264 *reports/content/IF-CONTENT-P1-SIM/S2B_EXECUTION_PROPOSAL.md
+2dab1325d747789e737d4b5433f7518263fe88d105ffcfe5b831b1bbd17e94bc *reports/content/IF-CONTENT-P1-SIM/S2A_SYNC_RECEIPT.md
+85726a21a1b24dc1cd9d8cf596093ae48b4ed1f40ea88db452335b0d6f9cec84 *reports/content/IF-CONTENT-P1-SIM/TASK-S2A.md
+1d713118ab4bd08e6feb1fdbbd3be8516e33ef74e82a076ae8d50316590ae324 *reports/content/IF-CONTENT-P1-SIM/TASK-S2A-R1.md
+c1525f9bb489191524dcfe78d7425061342405dd63016d53d018c592f7549b79 *reports/content/IF-CONTENT-P1-SIM/TASK-S2A-R1-CP0.md
+
+== a3-readback sample (S2A_TEST_REPORT)
+head: cannot open 'evidence/s2-a/a3-readback/a3-readback-S2A_TEST_REPORT.md.json' for reading: No such file or directory
+
+
+== a3-readback sample (S2A_TEST_REPORT)
+{
+  "argv": [
+    "git",
+    "show",
+    "refs/remotes/origin/dev/if-content-p1-sim:reports/content/IF-CONTENT-P1-SIM/S2A_TEST_REPORT.md"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:31:53.379474+00:00",
+  "exit": 0,
+  "wall_seconds": 0.10628799999904004
+}
+

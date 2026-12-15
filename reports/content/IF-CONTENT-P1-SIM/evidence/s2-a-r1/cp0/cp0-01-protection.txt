@@ -1,0 +1,33 @@
+# CP0-01 protected-path and fixed-baseline comparisons
+# utc=2026-12-15T15:14:21Z HEAD=5ad812465e51a282e0e10407b2eede48ea23fe5c
+
+== Protected roots diff ccf657a..HEAD (expect empty)
+exit=0
+
+== Technical baseline 7a63465 vs HEAD (expect empty)
+exit=0
+
+== Config/tools baseline 69984617 vs HEAD (expect empty)
+exit=0
+
+== S1 sources & simulator AGENTS/README diff 2ff4c7d..HEAD excluding s2 (expect empty)
+exit=0
+
+== Fixed docs blob identity
+-- TASK.md 2ff4c7d: 5af99dfef3c66634a066a36f62697c94096d6aa7
+-- TASK.md HEAD:    5af99dfef3c66634a066a36f62697c94096d6aa7  (expected 5af99dfef3c66634a066a36f62697c94096d6aa7)
+-- S2_PLAN.md 2ff4c7d: f33b938818c9bf41e81e4ae2f108783e21cf7eac
+-- S2_PLAN.md HEAD:    f33b938818c9bf41e81e4ae2f108783e21cf7eac
+-- TASK-S2A.md ccf657a: 7977e5a8e5c725af6a3a24c9ea58602ca0a86285
+-- TASK-S2A.md HEAD:     7977e5a8e5c725af6a3a24c9ea58602ca0a86285
+
+== EVENTS.md append-only check (deletions must be 0)
+numstat ccf657a106b87fd48b3fb4dce43e7dfb0cd3a2d8..7559ca1df2c577699af3ae05d47dfefefb863d4c:
+29	0	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+numstat 7559ca1df2c577699af3ae05d47dfefefb863d4c..65fc2e4fe901739bf8ef17c0a24c842d57aaef05:
+16	0	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+numstat 65fc2e4fe901739bf8ef17c0a24c842d57aaef05..5ad812465e51a282e0e10407b2eede48ea23fe5c:
+52	0	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+
+== HEAD parent chain
+5ad812465e51a282e0e10407b2eede48ea23fe5c 8dfafc02a53351efd0fc01af374e3193ee7b9ffd

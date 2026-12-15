@@ -100,3 +100,8 @@ $ git rev-parse origin/main
 0aa69bb6def04c666a94092d2dec12091864bca7
 exit=0
 # utc=2026-12-15T15:07:26Z
+# fetch design and be-010 refs for fixed-SHA object verification @ 2026-12-15T15:10:22Z
+From https://github.com/Revee1106/idle-fishing
+ * [new branch]      design/if-content-p1 -> origin/design/if-content-p1
+ * [new branch]      dev/be-010           -> origin/dev/be-010
+exit=0 elapsed_ms=16331

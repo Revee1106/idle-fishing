@@ -1,0 +1,8 @@
+# CP0-06/07 tool and manifest fingerprints @ 2026-12-15T15:18:06Z
+$ sha256sum apps/simulator/if-content-p1/s2/s2a-manifest.json
+4ae16f854bb8ea2173dea030806ffadb33a98774c3db4629a1364e188f1f36ef *apps/simulator/if-content-p1/s2/s2a-manifest.json
+$ sha256sum apps/simulator/if-content-p1/s2/diagnostics.json
+2310d1032beb606b90647aa8b4046775206c8f57988fe3423d5666d90d9881e5 *apps/simulator/if-content-p1/s2/diagnostics.json
+$ node codeFingerprint replica (files hashing only)
+codeFingerprint=4dc6455003b0d6e6878ad53714b26b0c3c0777ce90152a4a4d43e6eea5127737
+files=boundary-diagnostics.ts,calendar.ts,content.ts,diagnostics.json,domain.ts,manifest.ts,observation.ts,run.ts,sample.ts,statistics.ts,strategy.ts

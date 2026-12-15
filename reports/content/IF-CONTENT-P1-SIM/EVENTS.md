@@ -301,3 +301,24 @@ A3 报告归档 5926e782be77ef6147b27b60b935dedf9245c7a6 已正常推送。独�
 基线核验：git ls-remote --heads origin 实测 59 heads 无重复；main=0aa69bb6…、SIM=8dfafc02…、CONFIG=025718fb…、DESIGN=9b63bef9…、BE010=3337c930… 与固定表一致；工具 7559ca1、交付 65fc2e4、预审 4cfa882、调度基线 8765cee 对象经 fetch 后实际存在，拓扑 65fc2e4→4cfa882→65f0e2e→8765cee→8dfafc0 单亲线性。工作区 E:\idle-fishing-sim 接手前 HEAD 65fc2e4、status 空、stash 空、upstream origin/dev/if-content-p1-sim、无本地独有提交；git fetch origin（65fc2e4..8dfafc0，24,616ms）后 git merge --ff-only 8dfafc02 成功（203ms），同步后 HEAD=8dfafc02，工作树仅新增本证据目录；原单分支克隆无 origin/main，补充 fetch origin main 成功且与远端一致。原始命令、stdout/退出码/耗时见 evidence/s2-a-r1/cp0/handoff-sync.txt 与 handoff-ff.txt。
 
 已完成：§5 当次确认、只读身份/基线/工作区核验、fetch+ff-only、main 正式恢复文档（PROJECT_CONTEXT、AGENTS、DEVELOPMENT_STATUS、PM-002 blob f21c65ab…与本地一致、PM-004）及 TASK-S2A-R1、TASK-S2A-R1-CP0、EVENTS 全量读取。未完成：CP0-01~08 调查、报告、证据矩阵、同步回执及最终读回。新增游戏预算普通 0 / 短属性 0 / 专项 0 域 / 虚拟推进 0ms / 游戏测试 0；本事件未修改模拟器/业务/测试源码、固定配置、公共契约或历史证据。下一门禁：CP0-01~08 只读调查（补齐主控此前 API 300 文件上限未完成的全量差异核验）→ 报告与回执提交推送、独立 ls-remote 与 fetch 读回 → 报 S2A_R1_CP0_REVIEW_READY 待主控预审；CP0 完成不等于 A01~06 通过。S2B/S3/P2/BE010/生产绑定/正式独审/冻结/main 合并/tag 均未启动；归档以实际远端读回为准。
+
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP0-REPORT-01 · 2026-12-15T23:21:58+08:00 Asia/Taipei
+
+类型：CP0-01~08 事实调查报告候选（待推送与独立读回；本事件不含自身提交 SHA）。执行者为负责人确认的指定执行者（事前指定 DeepSeek 4.1 Flash 1017；宿主 Qoder Desktop，底层路由/子档/剩余额度 UNKNOWN，负责人确认额度足够）；主控 GPT-6.2；正式独审 UNASSIGNED。接手基线 8dfafc0，本候选父提交为 5ad8124。新增游戏预算普通 0 / 短属性 0 / 专项 0 域 / 虚拟推进 0ms / 游戏测试 0；未运行任何工具入口、未构建安装、未修改源码/配置/契约/UI/历史证据；新增证据 187 KiB（evidence/s2-a-r1/cp0/，SHA256SUMS 15 项）。
+
+CP0-01：实际 ls-remote 59 heads；TASK-S2A-R1 §1 全部固定 SHA（含 main、工具、交付、预审、调度、技术、设计、CONFIG、实验候选、BE010、S1 四值）对象存在且与远端 ref 一致；三段完整本地 Git 差异 ccf657a→7559ca1=291（白名单外 0）、7559ca1→65fc2e4=362（白名单外 0，即主控此前 API 300 文件上限未核验段，本轮全量补齐）、65fc2e4→HEAD=6（白名单外 0）；EVENTS 三段纯追加；七项固定配置 blob 与工作树 SHA256、CRLF 分列且全一致；packages/config/docs/客户端/根构建/锁/工具、技术基线、实验配置基线、S1 源码与 TASK 文档零差异。
+
+CP0-02：Windows 10 19045 / i5-8600K / 16GiB；Node 24.20.0、npm 11.4.2、TS 5.9.3、Git 2.50.1、PowerShell 5.1；C: 余 5.4G、E: 余 44G；现有监督仅为进程内采样（maxRSS/wall/terminals/bytes），无外部硬限；Win32 Job Object 经 PowerShell Add-Type P/Invoke 可用但需新组件（未编写未执行）；taskkill /T /F 可用。
+
+CP0-03：观察器经 createFishingEngine 自定义 settle 钩子委托未包装 createProductionFishingEngine 完成真实结算；未包装引擎与观察器同为 EngineApi，可在相同 Readonly<GameState>/target/context 上独立并排调用对照（本轮未执行）；50 终态/1000 流水窗口来自 rules.inventory.maxRecentSettlements/maxLedgerEntries；candidate/confirmed 按物理 COMMITTED 分离，FAILED/UNCERTAIN/CONFLICT 不计确认；ID 均带 epoch 前缀、跨域原始字符串可重复、以域/run-id 隔离；advance 边界（maxNodes=checkpointMaxNodes=500、mustCommit、reachedTarget、OFFLINE deadline）与 application onHide/onShow/tick/applyCommand/advanceUntil/settleAttempt 调用方向、文件:行号与字段见报告。
+
+CP0-04：C06 原失败链复核保留（exit 1，assert(heavy)@boundary-diagnostics.ts:152；免费饵 sp.wulie 物种偏好 0 → distribution.ts:97-98 跳过 → 候选缺失，物理判据未执行）；草鱼 LARGE 3,001–6,000g、免费偏好 0.3、乘数 0.4，静态名义负载 7×(6000/1500)^0.7≈18.47N>18N（静态算术，运行时正权/物理终态 NOT_RUN）；鲫鱼 NORMAL 81–200g、gold.crucian baseWeight 5 对 normal 1000；物理判据与失败 XP 0 代码位置（capture.ts/terminal.ts/experience.ts）列明；未调用随机模型、未换鱼、未改配置。
+
+CP0-05：GoldEntry 字段与 reasons 列明；手动 SALE 无 fishId、AUTO_SALE 带 fishId+origin、装备/解锁条目无物品 id；跨钓位组合归属仅能经 fishArchive（存档归档可被 save-retention 裁剪）或已归档轨迹的结算 archive 联结获得；statistics.account 将区间全部现金（除 ACHIEVEMENT/EVENT）计入当前组合、summarize 忽略 login 行而实时路径用 acc.login（在线/只读不一致）、reservoir 仅为首个 REGION_UNLOCK 不等于首售、首捕/首购时间可观测而鱼/物品归属缺失；补货/付费饵按真实 BAIT_BUY 与 referenceBaitGold 单列；九策略与 12 B-H、B-G/B-F/B-C 计划与实现差异按事实记录。
+
+CP0-06：CLI 8 verbs 与默认拒绝（注册清单 realpath+deepEqual、固定 run-id、诊断固定 case/seed）、manifest codeFingerprint 动态计算（当前 4dc64550…=A2 冻结）、诊断/样本预占（`-reserved.json` wx）、预算检查位置、无 resume/索引重建、B0/B1/B2 仍 NOT_RUN、进程内检查与外部硬闸区别均列明。
+
+CP0-07：A3 575 项索引实际 `sha256sum -c` 575/575 OK、0 FAILED，索引 SHA256 f26ddacc… 与回执一致；a3-readback 独立索引 52/52 OK；s2a-manifest 4ae16f85…、codeFingerprint 4dc64550…、diagnostics 2310d103… 三项与 A2 冻结一致；A01~A06 与 R1-01~06 适用性矩阵、建议主控考虑复用组（C03/C04 RED、C07/C08、C02、H/F 等，非批准）、历史消耗 1054.522s/143,131,242B/728,719,360B 来源及原 08 R01~22 保留状态见 S2A_R1_CP0_EVIDENCE_MATRIX.md。
+
+CP0-08：报告 S2A_R1_CP0_FACTS.md、矩阵 S2A_R1_CP0_EVIDENCE_MATRIX.md、同步回执 S2A_R1_CP0_SYNC_RECEIPT.md（回执在本候选读回后另行提交）。当前状态：CP0 候选待推送与独立读回；读回通过后报 S2A_R1_CP0_REVIEW_READY，等待主控预审；CP0 完成不等于 A01~06 通过，不关闭任何 FAIL/BLOCKED/NOT_RUN/证据缺口。CP1~CP4 未授权未启动；S2B/S3/P2/BE010/生产绑定/正式独审/冻结/main 合并/tag 均未启动。归档以实际远端读回为准。
