@@ -1,0 +1,36 @@
+# Fast-forward sync to take-over baseline
+# captured_local=2026-12-15T23:07:12+0800 utc=2026-12-15T15:07:12Z
+
+$ git merge-base --is-ancestor 65fc2e4fe901739bf8ef17c0a24c842d57aaef05 8dfafc02a53351efd0fc01af374e3193ee7b9ffd
+exit=0
+
+$ git rev-list --count 8dfafc02a53351efd0fc01af374e3193ee7b9ffd..HEAD   # local-only commits
+0
+exit=0
+
+$ git log --oneline --reverse 65fc2e4fe901739bf8ef17c0a24c842d57aaef05..8dfafc02a53351efd0fc01af374e3193ee7b9ffd
+4cfa882 docs(if-content-p1-sim): record S2A pre-review blockers and proposed R1 scope
+65f0e2e docs(if-content-p1-sim): record Codex quota blocker for S2A R1
+8765cee docs(if-content-p1-sim): propose DeepSeek staged S2A R1 dispatch
+8dfafc0 docs(if-content-p1-sim): authorize S2A R1 framework and CP0 handoff
+
+$ git merge --ff-only 8dfafc02a53351efd0fc01af374e3193ee7b9ffd
+Updating 65fc2e4..8dfafc0
+Fast-forward
+ reports/content/IF-CONTENT-P1-SIM/EVENTS.md        | 41 ++++++++++++++++++
+ .../content/IF-CONTENT-P1-SIM/TASK-S2A-R1-CP0.md   | 37 +++++++++++++++++
+ reports/content/IF-CONTENT-P1-SIM/TASK-S2A-R1.md   | 48 ++++++++++++++++++++++
+ 3 files changed, 126 insertions(+)
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/TASK-S2A-R1-CP0.md
+ create mode 100644 reports/content/IF-CONTENT-P1-SIM/TASK-S2A-R1.md
+exit=0 elapsed_ms=203
+
+$ git rev-parse HEAD
+8dfafc02a53351efd0fc01af374e3193ee7b9ffd
+$ git status --porcelain=v1 -b
+## dev/if-content-p1-sim...origin/dev/if-content-p1-sim
+?? reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/
+$ git rev-list --left-right --count HEAD...origin/dev/if-content-p1-sim
+0	0
+$ git stash list
+# post_ff_utc=2026-12-15T15:07:12Z
