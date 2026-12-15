@@ -526,3 +526,19 @@
 - 未完成：C3-1（D01–D06 四份正式材料与证据核验）。
 - 待同步项：NONE（本事件同步并读回后）。CP3 D01–D06：NOT_RUN（截至本事件）。
 - 状态：CP3_C30_IN_PROGRESS。执行 C3-0→C3-1 门禁；网络中断即 GITHUB_SYNC_PENDING。
+
+
+## IF-CONTENT-P1-CONFIG-CP3-DELIVERY-01 · 2026-12-15 16:55 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP3 检查点 C3-1 交付（D01–D06 四份正式材料与证据索引）。上级事件 IF-CONTENT-P1-CONFIG-HANDOVER-06。
+
+**D01 固定候选身份与七项指纹（实测，evidence/cp3/02）**：
+- 七文件工作树字节 SHA-256 = 固定候选 699846174 的 blob 字节 SHA-256 = CP1_MANIFEST 登记值；HEAD blob OID 与候选完全一致（零漂移）；无换行转换差异。
+- 身份：1 / ifp1.config.0.1.0 / engine.v0.3 / pack.ifp1.core / experiment=true / enabledFeatures=[] / 无 legacyRulesetVersion；contentHash=c0c27879…（config=manifest）；22 集合摘要按固定 manifest 实读打印。
+- `git diff --stat 699846174..HEAD -- config tools` 空（CP1 后配置与工具零差异）；`7a634657..HEAD` 于 packages/apps/docs/tests/backend/根构建/锁/CI 空。
+**D02/D03/D04/D05**：IMPLEMENTATION_REPORT.md、TEST_REPORT.md（含主控复审 10 项口径修正）、ISSUE_REPORT.md（GAP-01～18 + 全部 OBS/F 记录，F01 CLOSED、F02 ACCEPT_WITH_OBSERVATIONS 原文保留）、CP3_DELIVERY_INDEX.md（固定/阶段 SHA、路径、三层哈希口径、288/288 索引复核）已归档。
+**D05 索引复核（实测，evidence/cp3/03）**：CP1_MANIFEST 8 条（repro-run2 按 evidence/cp1 基解析）、CP2-A 150 条、CP2-B 59 条、R1 71 条 → **合计 288/288 匹配，缺失 0，失败 0**；既有 EVIDENCE_GAP 保留。
+**D06 范围保护（evidence/cp3/04）**：相对接手 3db4cf87 的变更仅白名单（四份材料、evidence/cp3/**、EVENTS 追加）；config/tools/packages/apps/docs/tests/根构建/锁/CI 零差异；CP0～R1 历史报告/矩阵/证据/测试源码零差异；EVENTS 历史前缀保留；未推送 main、未 force/amend/rebase/merge/tag。
+**新材料哈希**：四份材料与 evidence/cp3/00–04 的 SHA-256 见 evidence/cp3/05-cp3-delivery-sha256.txt（清单不自引用自身与 EVENTS；本提交 SHA 由外部回执给出）。
+**同步**：本事件随 C3-1 提交推送并独立 ls-remote + fetch 读回；网络中断期间仅保留现场并重试同步（GITHUB_SYNC_PENDING），完成前不得宣称 EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW。
+**状态**：CP3_C31_LOCAL_DONE。CP3 完成即停，等待主控预审与负责人裁决；不是正式发布候选、不是正式独审、不是生产绑定、不是冻结；SIM/P2/BE-010/正式候选/冻结/合并/tag 均未授权。

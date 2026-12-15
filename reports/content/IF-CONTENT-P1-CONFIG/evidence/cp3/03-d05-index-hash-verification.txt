@@ -1,0 +1,17 @@
+IF-CONTENT-P1-CONFIG · CP3 · D05 既有索引逐项文件字节 SHA-256 复核（校正解析基准）
+运行时点：2026-12-15T06:17:42.352Z
+说明：文件字节 SHA-256 ≠ Git 对象身份 ≠ 工程 canonical contentHash；仅复核索引已列路径，不含索引自身与 EVENTS；CP1_MANIFEST 中 repro-run2/* 为该索引内相对 evidence/cp1/ 的简写，按该基准解析并记录。
+
+== reports/content/IF-CONTENT-P1-CONFIG/CP1_MANIFEST.md
+entries=8 matched=8 missing=0 failed=0 viaFallbackBase=3
+
+== reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-a/07-sha256-index.txt
+entries=150 matched=150 missing=0 failed=0 viaFallbackBase=0
+
+== reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/10-sha256-index.txt
+entries=59 matched=59 missing=0 failed=0 viaFallbackBase=0
+
+== reports/content/IF-CONTENT-P1-CONFIG/evidence/cp2-b/r1/11-sha256-index.txt
+entries=71 matched=71 missing=0 failed=0 viaFallbackBase=0
+
+TOTAL entries=288 matched=288 missing=0 failed=0

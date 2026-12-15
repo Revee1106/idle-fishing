@@ -1,0 +1,29 @@
+IF-CONTENT-P1-CONFIG · CP3 · D06 范围保护与受保护路径零差异证明
+接手 HEAD：3db4cf8740aabbe97ca4acc859f302dbe353e0b1；C3-0：3c087de5f3afc585551f9c217f249e493d39d352
+
+[1] 相对接手 SHA 的全部变更路径（git diff --name-only 3db4cf87..工作树+待提交）
+  reports/content/IF-CONTENT-P1-CONFIG/CP3_DELIVERY_INDEX.md
+  reports/content/IF-CONTENT-P1-CONFIG/EVENTS.md
+  reports/content/IF-CONTENT-P1-CONFIG/IMPLEMENTATION_REPORT.md
+  reports/content/IF-CONTENT-P1-CONFIG/ISSUE_REPORT.md
+  reports/content/IF-CONTENT-P1-CONFIG/TEST_REPORT.md
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/00-remote-heads.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/01-c3-0-workspace-verification.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/02-d01-identity-and-fingerprints.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/03-d05-index-hash-verification.txt
+  reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/04-d06-scope-protection.txt
+
+[2] 白名单核对：仅允许 IMPLEMENTATION_REPORT.md/TEST_REPORT.md/ISSUE_REPORT.md/CP3_DELIVERY_INDEX.md、evidence/cp3/**、EVENTS.md 追加
+
+[3] 受保护路径零差异
+$ git diff --stat 3db4cf87..HEAD -- config tools packages apps docs tests package.json package-lock.json tsconfig.json .github
+（无输出=零差异；tests/ 下 CP3 无任何变更）
+
+[4] 历史报告与证据零差异（CP0~R1 报告/矩阵/索引/证据/测试源码）
+（无输出=零差异）
+
+[5] EVENTS 历史前缀完整性（追加前 3db4cf87 版本是本文件的严格前缀）
+说明：本事件仅在文件尾部追加，历史内容未被修改；提交后以 diff 覆盖行数=0 复核。
+
+[6] main 与受保护分支
+main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（本轮未推送 main，ls-remote 复核见同步回执）

@@ -1,0 +1,65 @@
+IF-CONTENT-P1-CONFIG · CP3 · D01 固定候选身份与七项指纹核验原始输出
+运行时点：2026-12-15 14:12 Asia/Taipei
+固定候选 commit：699846174aff8d575a96938cb094cefbbf226137
+
+[1] 逐文件：工作树 SHA-256 | 固定 blob OID | blob 字节 SHA-256 | HEAD blob OID | 字节数
+config/rules/if-content-p1/identity.json | wt=6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 | blob=dcd1801c132489b6fb747fb00ebb9634f07232eb | blobSha=6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 | headBlob=dcd1801c132489b6fb747fb00ebb9634f07232eb | bytes=183
+config/rules/if-content-p1/rules.json | wt=ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a | blob=b957ce371ed849114353d02f992b260317b28605 | blobSha=ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a | headBlob=b957ce371ed849114353d02f992b260317b28605 | bytes=4545
+config/content/if-content-p1/content.json | wt=426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 | blob=c9a4d90d9b94e54d0dbc7ae57628bd4d8cdd7f43 | blobSha=426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 | headBlob=c9a4d90d9b94e54d0dbc7ae57628bd4d8cdd7f43 | bytes=92540
+tools/if-content-p1/pack/build-pack.mjs | wt=1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 | blob=f484044a24da5df630a16d9dfc033e511c65e5c5 | blobSha=1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 | headBlob=f484044a24da5df630a16d9dfc033e511c65e5c5 | bytes=5509
+config/scenarios/if-content-p1/config.json | wt=7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 | blob=ed94ec9ca80fb080841d824e75491ac667c7eab1 | blobSha=7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 | headBlob=ed94ec9ca80fb080841d824e75491ac667c7eab1 | bytes=71648
+config/scenarios/if-content-p1/manifest.json | wt=327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d | blob=9e6245eed57d26ecb4d0f841320bdc51cd3998e8 | blobSha=327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d | headBlob=9e6245eed57d26ecb4d0f841320bdc51cd3998e8 | bytes=2716
+config/scenarios/if-content-p1/validation-report.json | wt=d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 | blob=106b8c46fd1c59b46edd66eccd229d8aa0ffee79 | blobSha=d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 | headBlob=106b8c46fd1c59b46edd66eccd229d8aa0ffee79 | bytes=3728
+
+[2] 与 CP1_MANIFEST 登记哈希比对
+| config/rules/if-content-p1/identity.json | 6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 |
+| config/rules/if-content-p1/rules.json | ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a |
+| config/content/if-content-p1/content.json | 426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 |
+| tools/if-content-p1/pack/build-pack.mjs | 1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 |
+工具行为：strict JSON 读取三份源（真实 parseStrictJson）→ 组装 GameConfig/ConfigManifest → 真实 computeCollectionDigests（22 项 UTF-16 排序）与 computeContentHash → 真实 canonicalStringify 写出 → `validateConfig(JSON_TEXT, 'SIMULATOR')` 校验并落盘 validation-report.json；ERROR>0 时退出码 1。
+| config/scenarios/if-content-p1/config.json | 71648 | 7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 |
+| config/scenarios/if-content-p1/manifest.json | 2716 | 327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d |
+| config/scenarios/if-content-p1/validation-report.json | 3728 | d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 |
+| repro-run2/config.json | 7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 | 第二次生成产物（与 run1 逐字节一致） |
+| repro-run2/manifest.json | 327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d | 同上 |
+| repro-run2/validation-report.json | d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 | 同上 |
+
+[3] JSON 身份与 22 摘要（实际读取 worktree 固定产物）
+config.version={"configVersion":"ifp1.config.0.1.0","engineVersion":"engine.v0.3","schemaVersion":1}
+manifest.version={"configVersion":"ifp1.config.0.1.0","engineVersion":"engine.v0.3","schemaVersion":1}
+config.contentHash=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab
+manifest.contentHash=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab
+equal=true
+experiment config/manifest=true/true
+enabledFeatures=[]
+contentPackId=pack.ifp1.core
+legacyRulesetVersion present=false
+collections=22
+  achievements count=10 sha256=0e782dcc6363c5c9033a2336853587537af3f47bcdd62455b443f39d0043a1e6
+  baits count=7 sha256=f9274d20e38df560f81597eafae9c6c5343c2184025f97279f7fc2eb3acae10a
+  cosmetics count=0 sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+  discoveries count=0 sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+  environment count=4 sha256=506bf3f8b696f74992d8002c7cf39af25f9ff1f79c29fcbf4abd291d354947eb
+  events count=3 sha256=d966fd17ba9f13e52a2b02c20208a2be41377a705733428af9468b1acba5d0c7
+  initial count=1 sha256=71c529eac75da34a3ad03b43690fc511a563f2fc52d603c771bfd43e7ea1e50e
+  lines count=4 sha256=f9e22c67c9efda6aa2477acf0a0b274b4b1732e3cbb995eb2ce131a8faa405c5
+  offers count=14 sha256=5a79ffd2186c53356e3df194bc0cfbbd520021ec703a9f393250798401c4a450
+  pity count=1 sha256=6ab143992387b3d20923b3aec413c3b118dce418ea33dc5a754c210f239e899c
+  populations count=65 sha256=a22e2b8853cf4034fb937200cfeaea7cd4b888558e5aa0e503b581c35543a9a8
+  positions count=9 sha256=cc945ec47d527d22e8c4dabd675a0ad558bd13268685ce38b583a76a9389af73
+  regions count=2 sha256=c411c0c4223c09bfc81208452b7b9e0551b70be50066527bfb08d68647f1ed29
+  rewards count=13 sha256=918ba239ed65861b1284595c56406769059b21c6cff9d0ef92b4568a24a0f283
+  rods count=8 sha256=82b79c9acfa0196a7aa8551881ebb2918b915bc7a2ac05954a43ceff094f0040
+  rules count=1 sha256=72446087b035b4e1404175cbd1e3833f47a71e71e85d6aa8ab8d83a3c2bded86
+  slots count=4 sha256=d645b6be285e401cfe528502b4288cbbd54b35260091181bee7a516a7f336743
+  species count=12 sha256=d11e5bd89231a6a9df6a721ce2ccf21cfaba5dd624e44a98d6dc05bc30b35fcd
+  tanks count=4 sha256=776cc0a4993071a54ff4b2710d3a02805cd7f616f2b50bf35676309c14ff81c9
+  warehouse count=4 sha256=93b019ebb47eec1a4f7d1d6d6d7644b99104ea3c853206323fd6afefe7514e61
+  weather count=1 sha256=cb5e79e9d5282cd445af6f1207d2ae6b15579c307d08854f98a992dccb001bfc
+  world count=1 sha256=bde4aa078675649f5d620cd5a556f3896ad21fb0761fb458d918c2645d04ad88
+
+[4] 受保护路径与固定配置零差异
+$ git diff --stat 699846174..HEAD -- config tools
+exit=0（无输出=零差异）
+$ git diff --stat 7a634657..HEAD -- packages apps docs tests/backend package.json package-lock.json tsconfig.json .github
+exit=0（无输出=零差异）

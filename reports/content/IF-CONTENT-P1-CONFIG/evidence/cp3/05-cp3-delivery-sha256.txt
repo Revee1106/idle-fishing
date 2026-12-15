@@ -1,0 +1,25 @@
+IF-CONTENT-P1-CONFIG · CP3 · 新交付材料与关键证据 SHA-256 清单
+生成时间：2026-12-15 14:39 Asia/Taipei（UTC 2026-12-15T06:39Z）
+说明：不收录本清单自身与 EVENTS.md（追加型）；本清单自身哈希与 C3-1 提交 SHA 由外部回执/后续核验给出；不引用自身。
+
+[1] 四份正式交付材料
+cf663125f228f1ff84068d1ee3bc0fc8296cbe9f85ed5888671d96cd7f638242 *reports/content/IF-CONTENT-P1-CONFIG/IMPLEMENTATION_REPORT.md
+6543f0431adccd04bee04beb920f4ab864c825b2e8e65438304727f6445f8a5b *reports/content/IF-CONTENT-P1-CONFIG/TEST_REPORT.md
+63c728a9bade54d6c151a867605994545eea42af49c872f60035ca7be0d3504c *reports/content/IF-CONTENT-P1-CONFIG/ISSUE_REPORT.md
+c4101c553335b76794f81639b11ef4987530afaafc20496087739bc1c645569c *reports/content/IF-CONTENT-P1-CONFIG/CP3_DELIVERY_INDEX.md
+
+[2] 本轮证据（evidence/cp3）
+41d2b097ed1239c175b9fec384512354eba64a4ad575b05d751ac6b1b5c3c3fb *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/00-remote-heads.txt
+cf7f816f6106966c83614f07563cdca40be0fb86371429ace66315776e095c77 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/01-c3-0-workspace-verification.txt
+2b4abb47f2a5a28c1bf1f9f55b9db979af141a25f43443a94452c091eb662e0c *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/02-d01-identity-and-fingerprints.txt
+788cf75aa3ba34db14ccad83b18ee74f5efa0f5c8798001476cadcaaf12621f4 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/03-d05-index-hash-verification.txt
+81a8da598dff4896ac2b009ffa6e6090e598b36cd574fff906b38d937aef46ec *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp3/04-d06-scope-protection.txt
+
+[3] 固定 CP1 七项指纹（只读引用）
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
