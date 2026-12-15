@@ -366,3 +366,29 @@
 - CP2B-OBS-01（历史证据）：报告声称run02/run02b/run03原始失败输出全部保留，但实际远端54路径及SHA索引仅见这些目录的逐例diag，没有对应首轮失败终端日志；run01、run02c、run04测试日志存在。若原件仍在本地仅补原始文件并说明来源/哈希，不存在记EVIDENCE_GAP，不重造。逐例diag多为摘要、未全面保存输入/RNG词/状态差异，R1对补验场景保存真实关键前后及原始输出；不追造历史。历史检查点推送瞬时记录/时间元数据保留限制。
 - CP2B-OBS-02（报告与防护）：B05矩阵/报告8000ms口径与最终diag first.settlement.activeElapsedMs=28956 不一致；配置recoveryMs=4000为工作量而非总耗时，禁止混用。B04-colors diag paleClaim=false使用错误['color',...]键而测试实际断言['firstColor',...]，albinoGold摘要只引用golden结果；补准确新证据。helpers.ts writeDiag拒绝覆盖单文件但RUN_ID默认run01、路径未严格限定；本次提交无越界，R1仅使用全新受控run目录及限制目录名，不触旧记录。B05钱袋使用注入合法RNG词应标E2E_WITH_CONTROLLED_RNG（真实推进+白盒随机输入），非自然命中；B08通过save校验不等于已生成300次历史捕获。保留历史报告原貌，以追加报告纠正。
 - 主控预审建议 CP2B_TARGETED_REWORK_REQUIRED（实际仍 CP2B_REVIEW_READY 待负责人裁决；不建议整轮返工/核心整改）。建议 CP2-B-R1 单次定点补验，由 DeepSeek 4.1 Flash 1017 优先事务执行，主控固定验收、失败即停；仅 CP2-B 新增独立补验入口/必要测试辅助/新报告矩阵及新证据、EVENTS追加，既有13测试及证据只读（若需要受控复跑新目录，明确授权）；固定实验包与生产代码不改。补F01/F02与OBS原始可得证据，有限运行预算沿TASK-CP2B，目标通过后专项完整复跑新目录并正常Git提交、独立远端读回，等待主控复审及负责人裁决。不授权CP3/SIM/P2/BE-010/正式独审/冻结/合并/tag。CP2B-R1任务书及执行授权均待负责人确认；现阶段不启动。继续可玩优先，下一阶段CP3按v0.24 C2.2仅实验配置候选交付报告，不自动发布或正式绑定，正式候选前GAP-04/05/06等需处理。归档实际结果以外部核验为准。
+
+
+## IF-CONTENT-P1-CONFIG-OWNER-CP2B-R1-AUTH-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+类型：负责人接受预审与定点补验授权；前序 CP2B-PRE-REVIEW-01。负责人原文：
+
+> 接受 IF-CONTENT-P1-CONFIG CP2-B 主控预审结论 CP2B_TARGETED_REWORK_REQUIRED。
+>
+> 保留本轮已经有效通过的运行语义验证成果，不安排整轮返工，不启动核心引擎整改。
+>
+> 批准 CP2B-F01、CP2B-F02 定点补验方案，接受 CP2B-OBS-01～02 处理建议，保留历史证据缺口。
+>
+> 授权 DeepSeek 4.1 Flash 1017 继续担任事务执行者，仅执行 CP2-B-R1 定点补验、必要专项测试辅助、隔离完整复跑、证据归档及 GitHub 同步。
+>
+> 固定接手基线为 a401a155586a81bfae3369cdd7557f36f06a7bd5。
+>
+> 允许使用合法鱼饵、真实分布入口及捕获模型修正特殊体色测试前置；不允许修改实际游戏概率、奖励、产品规则、固定配置、核心引擎、公共契约、配置验证器或 UI。
+>
+> 不修改 CP2-B 历史报告及证据，不补造历史日志，不操作真实存档。
+>
+> 不启动全量历史回归、CP3、长期模拟、P2、BE-010、正式独审、冻结、合并或 tag。
+>
+> 授权主控归档本次裁决、制定 CP2-B-R1 正式任务书并核验远端后提供完整执行提示词。
+>
+> CP2-B-R1 完成后立即停止，等待主控复审及负责人裁决。
+
+实际远端 dev/if-content-p1=a401a155586a81bfae3369cdd7557f36f06a7bd5、main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 核对一致。CP2B_TARGETED_REWORK_REQUIRED 正式接受，CP2B_R1_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING；CP2整体未关闭。固定CP2-B交付b15a55673aad0af5b1864822b56dc1af4bd8afbe、CP1包699846174aff8d575a96938cb094cefbbf226137不动。TASK-CP2B-R1.md唯一R1续篇，TASK.md持久入口不变。DeepSeek 4.1 Flash 1017继续事务执行（当次宿主/子档/额度UNKNOWN，接手实报），GPT-6.2主控，独审UNASSIGNED；主控直接短归档避免额外交接，随后移交专项写入权。R01~R08、R0/R1C1~C3及隔离写入/复跑方式为主控在授权内细化的工程验收，不改变业务规则。真实源码复核确认applySelectionChange先cancelCandidate再改选竿，startOnCandidate真实扣饵和序号，R1需保留同次已扣饵attempt，不能二次构造开竿。主控未运行R1/未查公司工作区，§5接手确认待取得，不代填NONE；同步后方可执行。历史观察/证据缺口全部保留，原始日志不存在不得重造。所有禁止事项及停止门禁见正式任务书。归档结果以实际远端读回为准。
