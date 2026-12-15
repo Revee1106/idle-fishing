@@ -1,0 +1,2355 @@
+{
+  "world": {
+    "anchorRealMs": 0,
+    "anchorGameMs": 0,
+    "speed": 12,
+    "dayPhases": [
+      { "id": "night.late", "startMinute": 0, "endMinute": 300 },
+      { "id": "dawn", "startMinute": 300, "endMinute": 480 },
+      { "id": "day", "startMinute": 480, "endMinute": 1020 },
+      { "id": "dusk", "startMinute": 1020, "endMinute": 1200 },
+      { "id": "night.early", "startMinute": 1200, "endMinute": 1440 }
+    ]
+  },
+  "initial": {
+    "regionId": "region.pond",
+    "positionId": "pos.p1",
+    "rodId": "rod.bamboo",
+    "lineId": "line.nylon",
+    "freeBaitId": "bait.free",
+    "warehouseTierId": "wh.30",
+    "slotTierId": "slot.1",
+    "gold": "0"
+  },
+  "rods": {
+    "rod.bamboo": {
+      "id": "rod.bamboo",
+      "nameKey": "name.rod.bamboo",
+      "type": "type.basic",
+      "quality": "quality.normal",
+      "isSpecial": false,
+      "statBonus": { "strength": "0", "skill": "0", "agility": "0", "perception": "0", "luck": "0" },
+      "maxCastM": 8,
+      "maxDepthM": 2.5,
+      "capacityN": 18,
+      "control": 1,
+      "sensitivity": 0.35,
+      "reelEfficiency": 1,
+      "castBaseMs": 2500,
+      "castMsPerM": 90,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.stream": {
+      "id": "rod.stream",
+      "nameKey": "name.rod.stream",
+      "type": "type.stream",
+      "quality": "quality.normal",
+      "isSpecial": false,
+      "statBonus": { "strength": "0", "skill": "2", "agility": "5", "perception": "3", "luck": "0" },
+      "maxCastM": 15,
+      "maxDepthM": 3,
+      "capacityN": 25,
+      "control": 0.95,
+      "sensitivity": 0.75,
+      "reelEfficiency": 1.35,
+      "castBaseMs": 1700,
+      "castMsPerM": 75,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.leisure": {
+      "id": "rod.leisure",
+      "nameKey": "name.rod.leisure",
+      "type": "type.multi",
+      "quality": "quality.normal",
+      "isSpecial": false,
+      "statBonus": { "strength": "3", "skill": "3", "agility": "2", "perception": "2", "luck": "0" },
+      "maxCastM": 28,
+      "maxDepthM": 8,
+      "capacityN": 80,
+      "control": 1.2,
+      "sensitivity": 0.55,
+      "reelEfficiency": 1.15,
+      "castBaseMs": 2200,
+      "castMsPerM": 85,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.heavy": {
+      "id": "rod.heavy",
+      "nameKey": "name.rod.heavy",
+      "type": "type.heavy",
+      "quality": "quality.normal",
+      "isSpecial": false,
+      "statBonus": { "strength": "8", "skill": "3", "agility": "0", "perception": "0", "luck": "0" },
+      "maxCastM": 30,
+      "maxDepthM": 13,
+      "capacityN": 300,
+      "control": 1.55,
+      "sensitivity": 0.35,
+      "reelEfficiency": 0.85,
+      "castBaseMs": 3300,
+      "castMsPerM": 100,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.surf": {
+      "id": "rod.surf",
+      "nameKey": "name.rod.surf",
+      "type": "type.surf",
+      "quality": "quality.normal",
+      "isSpecial": false,
+      "statBonus": { "strength": "2", "skill": "2", "agility": "4", "perception": "2", "luck": "0" },
+      "maxCastM": 50,
+      "maxDepthM": 18,
+      "capacityN": 150,
+      "control": 1.15,
+      "sensitivity": 0.5,
+      "reelEfficiency": 1.15,
+      "castBaseMs": 2500,
+      "castMsPerM": 70,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.deep": {
+      "id": "rod.deep",
+      "nameKey": "name.rod.deep",
+      "type": "type.deep",
+      "quality": "quality.normal",
+      "isSpecial": false,
+      "statBonus": { "strength": "4", "skill": "4", "agility": "0", "perception": "4", "luck": "0" },
+      "maxCastM": 30,
+      "maxDepthM": 20,
+      "capacityN": 200,
+      "control": 1.4,
+      "sensitivity": 0.8,
+      "reelEfficiency": 1.05,
+      "castBaseMs": 2800,
+      "castMsPerM": 90,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.heritage": {
+      "id": "rod.heritage",
+      "nameKey": "name.rod.heritage",
+      "type": "type.special",
+      "quality": "quality.special",
+      "isSpecial": true,
+      "statBonus": { "strength": "0", "skill": "2", "agility": "0", "perception": "0", "luck": "5" },
+      "maxCastM": 15,
+      "maxDepthM": 3,
+      "capacityN": 24,
+      "control": 1.08,
+      "sensitivity": 0.5,
+      "reelEfficiency": 1.1,
+      "castBaseMs": 2600,
+      "castMsPerM": 90,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "rod.sunk": {
+      "id": "rod.sunk",
+      "nameKey": "name.rod.sunk",
+      "type": "type.special",
+      "quality": "quality.special",
+      "isSpecial": true,
+      "statBonus": { "strength": "3", "skill": "2", "agility": "0", "perception": "0", "luck": "8" },
+      "maxCastM": 28,
+      "maxDepthM": 12,
+      "capacityN": 100,
+      "control": 1.2,
+      "sensitivity": 0.55,
+      "reelEfficiency": 0.95,
+      "castBaseMs": 3000,
+      "castMsPerM": 90,
+      "useCondition": { "type": "ALL", "children": [] }
+    }
+  },
+  "lines": {
+    "line.nylon": {
+      "id": "line.nylon",
+      "nameKey": "name.line.nylon",
+      "material": "material.nylon",
+      "quality": "quality.normal",
+      "lengthM": 15,
+      "capacityN": 18,
+      "stealth": 0.55,
+      "burstBuffer": 0.35,
+      "signal": 0.45,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "line.stretch": {
+      "id": "line.stretch",
+      "nameKey": "name.line.stretch",
+      "material": "material.nylon",
+      "quality": "quality.normal",
+      "lengthM": 40,
+      "capacityN": 90,
+      "stealth": 0.6,
+      "burstBuffer": 0.65,
+      "signal": 0.4,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "line.braid": {
+      "id": "line.braid",
+      "nameKey": "name.line.braid",
+      "material": "material.braid",
+      "quality": "quality.normal",
+      "lengthM": 70,
+      "capacityN": 330,
+      "stealth": 0.35,
+      "burstBuffer": 0.1,
+      "signal": 0.85,
+      "useCondition": { "type": "ALL", "children": [] }
+    },
+    "line.carbon": {
+      "id": "line.carbon",
+      "nameKey": "name.line.carbon",
+      "material": "material.carbon",
+      "quality": "quality.normal",
+      "lengthM": 70,
+      "capacityN": 160,
+      "stealth": 0.9,
+      "burstBuffer": 0.2,
+      "signal": 0.65,
+      "useCondition": { "type": "ALL", "children": [] }
+    }
+  },
+  "baits": {
+    "bait.free": {
+      "id": "bait.free",
+      "nameKey": "name.bait.free",
+      "kind": "FREE",
+      "attraction": 1,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 1,
+          "sp.jiyu": 1,
+          "sp.liyu": 0.7,
+          "sp.caoyu": 0.3,
+          "sp.huangsang": 0.25,
+          "sp.pangpi": 0.1,
+          "sp.wulie": 0,
+          "sp.lianyu": 0,
+          "sp.qiaozui": 0,
+          "sp.qingyu": 0.1,
+          "sp.guiyu": 0,
+          "sp.ganyu": 0
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "0"
+    },
+    "bait.worm": {
+      "id": "bait.worm",
+      "nameKey": "name.bait.worm",
+      "kind": "CONSUMABLE",
+      "attraction": 1.15,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 0.65,
+          "sp.jiyu": 1.5,
+          "sp.liyu": 0.8,
+          "sp.caoyu": 0.05,
+          "sp.huangsang": 2.2,
+          "sp.pangpi": 2,
+          "sp.wulie": 0.1,
+          "sp.lianyu": 0,
+          "sp.qiaozui": 0.15,
+          "sp.qingyu": 0.2,
+          "sp.guiyu": 0.05,
+          "sp.ganyu": 0
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "2"
+    },
+    "bait.corn": {
+      "id": "bait.corn",
+      "nameKey": "name.bait.corn",
+      "kind": "CONSUMABLE",
+      "attraction": 1.15,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 0.1,
+          "sp.jiyu": 0.3,
+          "sp.liyu": 1.8,
+          "sp.caoyu": 2.2,
+          "sp.huangsang": 0,
+          "sp.pangpi": 0.05,
+          "sp.wulie": 0,
+          "sp.lianyu": 0,
+          "sp.qiaozui": 0,
+          "sp.qingyu": 0.3,
+          "sp.guiyu": 0,
+          "sp.ganyu": 0
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "4"
+    },
+    "bait.shrimp": {
+      "id": "bait.shrimp",
+      "nameKey": "name.bait.shrimp",
+      "kind": "CONSUMABLE",
+      "attraction": 1.1,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 0,
+          "sp.jiyu": 0.1,
+          "sp.liyu": 0.15,
+          "sp.caoyu": 0,
+          "sp.huangsang": 0.8,
+          "sp.pangpi": 0,
+          "sp.wulie": 2.4,
+          "sp.lianyu": 0,
+          "sp.qiaozui": 1.8,
+          "sp.qingyu": 0.1,
+          "sp.guiyu": 2.5,
+          "sp.ganyu": 2.2
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "8"
+    },
+    "bait.snail": {
+      "id": "bait.snail",
+      "nameKey": "name.bait.snail",
+      "kind": "CONSUMABLE",
+      "attraction": 1.05,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 0.05,
+          "sp.jiyu": 0.1,
+          "sp.liyu": 0.6,
+          "sp.caoyu": 0,
+          "sp.huangsang": 0.7,
+          "sp.pangpi": 0,
+          "sp.wulie": 0,
+          "sp.lianyu": 0,
+          "sp.qiaozui": 0,
+          "sp.qingyu": 3,
+          "sp.guiyu": 0,
+          "sp.ganyu": 0
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "6"
+    },
+    "bait.cloud": {
+      "id": "bait.cloud",
+      "nameKey": "name.bait.cloud",
+      "kind": "CONSUMABLE",
+      "attraction": 1.2,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 0.5,
+          "sp.jiyu": 0.3,
+          "sp.liyu": 0.3,
+          "sp.caoyu": 0.2,
+          "sp.huangsang": 0,
+          "sp.pangpi": 0.1,
+          "sp.wulie": 0,
+          "sp.lianyu": 3,
+          "sp.qiaozui": 0,
+          "sp.qingyu": 0,
+          "sp.guiyu": 0,
+          "sp.ganyu": 0
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "5"
+    },
+    "bait.spinner": {
+      "id": "bait.spinner",
+      "nameKey": "name.bait.spinner",
+      "kind": "REUSABLE",
+      "attraction": 1.05,
+      "speciesPreference": {
+        "default": 0,
+        "byDiet": {},
+        "bySpecies": {
+          "sp.maisui": 0,
+          "sp.jiyu": 0,
+          "sp.liyu": 0,
+          "sp.caoyu": 0,
+          "sp.huangsang": 0.05,
+          "sp.pangpi": 0,
+          "sp.wulie": 1.8,
+          "sp.lianyu": 0,
+          "sp.qiaozui": 2.4,
+          "sp.qingyu": 0,
+          "sp.guiyu": 1,
+          "sp.ganyu": 2.5
+        },
+        "byRegionSpecies": {}
+      },
+      "weightPreference": {
+        "defaultByGrade": { "TINY": 1, "SMALL": 1, "NORMAL": 1, "LARGE": 1, "GIANT": 1, "RECORD": 1 },
+        "bySpeciesGrade": {}
+      },
+      "useCondition": { "type": "ALL", "children": [] },
+      "referenceGold": "0"
+    }
+  },
+  "regions": {
+    "region.pond": {
+      "id": "region.pond",
+      "nameKey": "name.region.pond",
+      "waterType": "FRESH",
+      "hidden": false,
+      "unlockCondition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "1" } ] },
+      "unlockCostGold": "0",
+      "weatherProfileId": "weather.main",
+      "eventIds": [ "event.pond.school" ]
+    },
+    "region.reservoir": {
+      "id": "region.reservoir",
+      "nameKey": "name.region.reservoir",
+      "waterType": "FRESH",
+      "hidden": false,
+      "unlockCondition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "8" } ] },
+      "unlockCostGold": "600",
+      "weatherProfileId": "weather.main",
+      "eventIds": []
+    }
+  },
+  "positions": {
+    "pos.p1": {
+      "id": "pos.p1",
+      "regionId": "region.pond",
+      "distanceBand": "near",
+      "depthBand": "shallow",
+      "distanceM": 5,
+      "depthM": 1,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 33000
+    },
+    "pos.p2": {
+      "id": "pos.p2",
+      "regionId": "region.pond",
+      "distanceBand": "near",
+      "depthBand": "middle",
+      "distanceM": 5,
+      "depthM": 2.5,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 35000
+    },
+    "pos.p3": {
+      "id": "pos.p3",
+      "regionId": "region.pond",
+      "distanceBand": "mid",
+      "depthBand": "shallow",
+      "distanceM": 15,
+      "depthM": 1.5,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 30000
+    },
+    "pos.p4": {
+      "id": "pos.p4",
+      "regionId": "region.pond",
+      "distanceBand": "mid",
+      "depthBand": "middle",
+      "distanceM": 15,
+      "depthM": 3,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 38000
+    },
+    "pos.r1": {
+      "id": "pos.r1",
+      "regionId": "region.reservoir",
+      "distanceBand": "near",
+      "depthBand": "shallow",
+      "distanceM": 8,
+      "depthM": 2,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 36000
+    },
+    "pos.r2": {
+      "id": "pos.r2",
+      "regionId": "region.reservoir",
+      "distanceBand": "near",
+      "depthBand": "middle",
+      "distanceM": 8,
+      "depthM": 5,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 40000
+    },
+    "pos.r3": {
+      "id": "pos.r3",
+      "regionId": "region.reservoir",
+      "distanceBand": "mid",
+      "depthBand": "middle",
+      "distanceM": 25,
+      "depthM": 6,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 43000
+    },
+    "pos.r4": {
+      "id": "pos.r4",
+      "regionId": "region.reservoir",
+      "distanceBand": "mid",
+      "depthBand": "deep",
+      "distanceM": 25,
+      "depthM": 12,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 50000
+    },
+    "pos.r5": {
+      "id": "pos.r5",
+      "regionId": "region.reservoir",
+      "distanceBand": "far",
+      "depthBand": "deep",
+      "distanceM": 45,
+      "depthM": 18,
+      "hidden": false,
+      "enabled": true,
+      "biteBaseMs": 58000
+    }
+  },
+  "populations": {
+    "pop.p1.maisui": {
+      "id": "pop.p1.maisui",
+      "positionId": "pos.p1",
+      "speciesId": "sp.maisui",
+      "baseWeight": 60,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p1.jiyu": {
+      "id": "pop.p1.jiyu",
+      "positionId": "pos.p1",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 70,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p1.liyu": {
+      "id": "pop.p1.liyu",
+      "positionId": "pos.p1",
+      "speciesId": "sp.liyu",
+      "baseWeight": 15,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p1.caoyu": {
+      "id": "pop.p1.caoyu",
+      "positionId": "pos.p1",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p1.huangsang": {
+      "id": "pop.p1.huangsang",
+      "positionId": "pos.p1",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p1.pangpi": {
+      "id": "pop.p1.pangpi",
+      "positionId": "pos.p1",
+      "speciesId": "sp.pangpi",
+      "baseWeight": 3,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p1.wulie": {
+      "id": "pop.p1.wulie",
+      "positionId": "pos.p1",
+      "speciesId": "sp.wulie",
+      "baseWeight": 1,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "albino.snakehead": 1, "gold.snakehead": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.maisui": {
+      "id": "pop.p2.maisui",
+      "positionId": "pos.p2",
+      "speciesId": "sp.maisui",
+      "baseWeight": 15,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.jiyu": {
+      "id": "pop.p2.jiyu",
+      "positionId": "pos.p2",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 70,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.liyu": {
+      "id": "pop.p2.liyu",
+      "positionId": "pos.p2",
+      "speciesId": "sp.liyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.caoyu": {
+      "id": "pop.p2.caoyu",
+      "positionId": "pos.p2",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.huangsang": {
+      "id": "pop.p2.huangsang",
+      "positionId": "pos.p2",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 18,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.pangpi": {
+      "id": "pop.p2.pangpi",
+      "positionId": "pos.p2",
+      "speciesId": "sp.pangpi",
+      "baseWeight": 1,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.wulie": {
+      "id": "pop.p2.wulie",
+      "positionId": "pos.p2",
+      "speciesId": "sp.wulie",
+      "baseWeight": 0.5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "albino.snakehead": 1, "gold.snakehead": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p2.qingyu": {
+      "id": "pop.p2.qingyu",
+      "positionId": "pos.p2",
+      "speciesId": "sp.qingyu",
+      "baseWeight": 2,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p3.maisui": {
+      "id": "pop.p3.maisui",
+      "positionId": "pos.p3",
+      "speciesId": "sp.maisui",
+      "baseWeight": 35,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p3.jiyu": {
+      "id": "pop.p3.jiyu",
+      "positionId": "pos.p3",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p3.liyu": {
+      "id": "pop.p3.liyu",
+      "positionId": "pos.p3",
+      "speciesId": "sp.liyu",
+      "baseWeight": 25,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p3.caoyu": {
+      "id": "pop.p3.caoyu",
+      "positionId": "pos.p3",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 35,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p3.pangpi": {
+      "id": "pop.p3.pangpi",
+      "positionId": "pos.p3",
+      "speciesId": "sp.pangpi",
+      "baseWeight": 2,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p3.wulie": {
+      "id": "pop.p3.wulie",
+      "positionId": "pos.p3",
+      "speciesId": "sp.wulie",
+      "baseWeight": 0.5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "albino.snakehead": 1, "gold.snakehead": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p4.maisui": {
+      "id": "pop.p4.maisui",
+      "positionId": "pos.p4",
+      "speciesId": "sp.maisui",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0.05 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p4.jiyu": {
+      "id": "pop.p4.jiyu",
+      "positionId": "pos.p4",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 30,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p4.liyu": {
+      "id": "pop.p4.liyu",
+      "positionId": "pos.p4",
+      "speciesId": "sp.liyu",
+      "baseWeight": 60,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p4.caoyu": {
+      "id": "pop.p4.caoyu",
+      "positionId": "pos.p4",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 35,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p4.huangsang": {
+      "id": "pop.p4.huangsang",
+      "positionId": "pos.p4",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 20,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0.15, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.p4.qingyu": {
+      "id": "pop.p4.qingyu",
+      "positionId": "pos.p4",
+      "speciesId": "sp.qingyu",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 1.5, "SMALL": 1.2, "NORMAL": 0.7, "LARGE": 0.4, "GIANT": 0, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.maisui": {
+      "id": "pop.r1.maisui",
+      "positionId": "pos.r1",
+      "speciesId": "sp.maisui",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.jiyu": {
+      "id": "pop.r1.jiyu",
+      "positionId": "pos.r1",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 65,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.liyu": {
+      "id": "pop.r1.liyu",
+      "positionId": "pos.r1",
+      "speciesId": "sp.liyu",
+      "baseWeight": 20,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.caoyu": {
+      "id": "pop.r1.caoyu",
+      "positionId": "pos.r1",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 15,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.huangsang": {
+      "id": "pop.r1.huangsang",
+      "positionId": "pos.r1",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.wulie": {
+      "id": "pop.r1.wulie",
+      "positionId": "pos.r1",
+      "speciesId": "sp.wulie",
+      "baseWeight": 0.5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "albino.snakehead": 1, "gold.snakehead": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.lianyu": {
+      "id": "pop.r1.lianyu",
+      "positionId": "pos.r1",
+      "speciesId": "sp.lianyu",
+      "baseWeight": 35,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.qiaozui": {
+      "id": "pop.r1.qiaozui",
+      "positionId": "pos.r1",
+      "speciesId": "sp.qiaozui",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r1.guiyu": {
+      "id": "pop.r1.guiyu",
+      "positionId": "pos.r1",
+      "speciesId": "sp.guiyu",
+      "baseWeight": 2,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.maisui": {
+      "id": "pop.r2.maisui",
+      "positionId": "pos.r2",
+      "speciesId": "sp.maisui",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.jiyu": {
+      "id": "pop.r2.jiyu",
+      "positionId": "pos.r2",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.liyu": {
+      "id": "pop.r2.liyu",
+      "positionId": "pos.r2",
+      "speciesId": "sp.liyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.caoyu": {
+      "id": "pop.r2.caoyu",
+      "positionId": "pos.r2",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.huangsang": {
+      "id": "pop.r2.huangsang",
+      "positionId": "pos.r2",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 18,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.wulie": {
+      "id": "pop.r2.wulie",
+      "positionId": "pos.r2",
+      "speciesId": "sp.wulie",
+      "baseWeight": 0.2,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "albino.snakehead": 1, "gold.snakehead": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.lianyu": {
+      "id": "pop.r2.lianyu",
+      "positionId": "pos.r2",
+      "speciesId": "sp.lianyu",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.qiaozui": {
+      "id": "pop.r2.qiaozui",
+      "positionId": "pos.r2",
+      "speciesId": "sp.qiaozui",
+      "baseWeight": 8,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.qingyu": {
+      "id": "pop.r2.qingyu",
+      "positionId": "pos.r2",
+      "speciesId": "sp.qingyu",
+      "baseWeight": 3,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r2.guiyu": {
+      "id": "pop.r2.guiyu",
+      "positionId": "pos.r2",
+      "speciesId": "sp.guiyu",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.maisui": {
+      "id": "pop.r3.maisui",
+      "positionId": "pos.r3",
+      "speciesId": "sp.maisui",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.jiyu": {
+      "id": "pop.r3.jiyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 20,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.liyu": {
+      "id": "pop.r3.liyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.liyu",
+      "baseWeight": 55,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.caoyu": {
+      "id": "pop.r3.caoyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 35,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.lianyu": {
+      "id": "pop.r3.lianyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.lianyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.qiaozui": {
+      "id": "pop.r3.qiaozui",
+      "positionId": "pos.r3",
+      "speciesId": "sp.qiaozui",
+      "baseWeight": 30,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.qingyu": {
+      "id": "pop.r3.qingyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.qingyu",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.guiyu": {
+      "id": "pop.r3.guiyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.guiyu",
+      "baseWeight": 1,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r3.ganyu": {
+      "id": "pop.r3.ganyu",
+      "positionId": "pos.r3",
+      "speciesId": "sp.ganyu",
+      "baseWeight": 1,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r4.jiyu": {
+      "id": "pop.r4.jiyu",
+      "positionId": "pos.r4",
+      "speciesId": "sp.jiyu",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "gold.crucian": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r4.liyu": {
+      "id": "pop.r4.liyu",
+      "positionId": "pos.r4",
+      "speciesId": "sp.liyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r4.caoyu": {
+      "id": "pop.r4.caoyu",
+      "positionId": "pos.r4",
+      "speciesId": "sp.caoyu",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r4.huangsang": {
+      "id": "pop.r4.huangsang",
+      "positionId": "pos.r4",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 20,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r4.qingyu": {
+      "id": "pop.r4.qingyu",
+      "positionId": "pos.r4",
+      "speciesId": "sp.qingyu",
+      "baseWeight": 30,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r4.guiyu": {
+      "id": "pop.r4.guiyu",
+      "positionId": "pos.r4",
+      "speciesId": "sp.guiyu",
+      "baseWeight": 8,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r5.liyu": {
+      "id": "pop.r5.liyu",
+      "positionId": "pos.r5",
+      "speciesId": "sp.liyu",
+      "baseWeight": 45,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupA",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r5.huangsang": {
+      "id": "pop.r5.huangsang",
+      "positionId": "pos.r5",
+      "speciesId": "sp.huangsang",
+      "baseWeight": 10,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1, "pale.catfish": 1 },
+      "environmentProfileId": "env.groupB",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r5.qingyu": {
+      "id": "pop.r5.qingyu",
+      "positionId": "pos.r5",
+      "speciesId": "sp.qingyu",
+      "baseWeight": 40,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupD",
+      "eligibility": { "type": "ALL", "children": [] }
+    },
+    "pop.r5.guiyu": {
+      "id": "pop.r5.guiyu",
+      "positionId": "pos.r5",
+      "speciesId": "sp.guiyu",
+      "baseWeight": 5,
+      "activityMultiplier": 1,
+      "gradeMultipliers": { "TINY": 0.8, "SMALL": 1, "NORMAL": 1.1, "LARGE": 0.8, "GIANT": 0.35, "RECORD": 0.1 },
+      "colorMultipliers": { "normal": 1 },
+      "environmentProfileId": "env.groupC",
+      "eligibility": { "type": "ALL", "children": [] }
+    }
+  },
+  "species": {
+    "sp.maisui": {
+      "id": "sp.maisui",
+      "nameKey": "name.species.maisui",
+      "rarity": "COMMON",
+      "diet": "OMNIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 1,
+      "maxWeightG": 14,
+      "referenceG": 4,
+      "wariness": 0.2,
+      "baseActivity": 1.2,
+      "bands": [
+        { "grade": "TINY", "minG": 1, "maxG": 1, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 2, "maxG": 3, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 4, "maxG": 5, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 6, "maxG": 8, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 9, "maxG": 11, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 12, "maxG": 14, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.maisui.normal" }
+      ],
+      "combat": {
+        "referenceG": 4,
+        "sustainN": 0.3,
+        "burstExtraN": 0.2,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 1, "y": 0.35 }, { "x": 4, "y": 0.5 }, { "x": 14, "y": 1 } ] },
+        "baseHookRisk": 0.025,
+        "errorDifficulty": { "points": [ { "x": 1, "y": 0.35 }, { "x": 4, "y": 0.5 }, { "x": 14, "y": 1 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 1, "y": 0.048245758370214914 }, { "x": 4, "y": 0.13 }, { "x": 14, "y": 0.3186722079807228 } ] },
+        "fightBaseMs": { "points": [ { "x": 1, "y": 1000 }, { "x": 4, "y": 1000 }, { "x": 14, "y": 4000 } ] }
+      },
+      "xp": {
+        "baseXp": "3",
+        "referenceG": 4,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "3",
+        "firstRegionXp": "2",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "2", "GIANT": "3", "RECORD": "6" }
+      },
+      "price": { "baseGold": "2", "referenceG": 4, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 1, "y": 1 }, { "x": 10, "y": 1 }, { "x": 14, "y": 1.0444444444444445 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.small.nearshore", "hint.omnivore" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.jiyu": {
+      "id": "sp.jiyu",
+      "nameKey": "name.species.jiyu",
+      "rarity": "COMMON",
+      "diet": "OMNIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 10,
+      "maxWeightG": 1600,
+      "referenceG": 120,
+      "wariness": 0.25,
+      "baseActivity": 1,
+      "bands": [
+        { "grade": "TINY", "minG": 10, "maxG": 30, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 31, "maxG": 80, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 81, "maxG": 200, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 201, "maxG": 450, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 451, "maxG": 900, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 901, "maxG": 1600, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.jiyu.normal" },
+        { "id": "gold.crucian", "baseWeight": 5, "priceMultiplier": 1.5, "xpBonusRate": 0.1, "assetKey": "asset.color.crucian.gold" }
+      ],
+      "combat": {
+        "referenceG": 120,
+        "sustainN": 1.4,
+        "burstExtraN": 1,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 10, "y": 0.5599999999999999 }, { "x": 120, "y": 0.8 }, { "x": 1600, "y": 1.6 } ] },
+        "baseHookRisk": 0.035,
+        "errorDifficulty": { "points": [ { "x": 10, "y": 0.5599999999999999 }, { "x": 120, "y": 0.8 }, { "x": 1600, "y": 1.6 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 10, "y": 0.10478041844712647 }, { "x": 120, "y": 0.62 }, { "x": 1600, "y": 3.970093606959823 } ] },
+        "fightBaseMs": { "points": [ { "x": 10, "y": 1000 }, { "x": 120, "y": 2000 }, { "x": 1600, "y": 15000 } ] }
+      },
+      "xp": {
+        "baseXp": "6",
+        "referenceG": 120,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "6",
+        "firstRegionXp": "3",
+        "firstColorXp": { "gold.crucian": "12" },
+        "milestoneXp": { "LARGE": "3", "GIANT": "6", "RECORD": "12" }
+      },
+      "price": { "baseGold": "7", "referenceG": 120, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 10, "y": 1 }, { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 1600, "y": 10.1 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.slowwater", "hint.omnivore", "hint.beginner" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.liyu": {
+      "id": "sp.liyu",
+      "nameKey": "name.species.liyu",
+      "rarity": "COMMON",
+      "diet": "OMNIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 50,
+      "maxWeightG": 40100,
+      "referenceG": 1000,
+      "wariness": 0.5,
+      "baseActivity": 0.9,
+      "bands": [
+        { "grade": "TINY", "minG": 50, "maxG": 200, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 201, "maxG": 500, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 501, "maxG": 2000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 2001, "maxG": 5000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 5001, "maxG": 15000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 15001, "maxG": 40100, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.liyu.normal" }
+      ],
+      "combat": {
+        "referenceG": 1000,
+        "sustainN": 5,
+        "burstExtraN": 4,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 50, "y": 0.7 }, { "x": 1000, "y": 1 }, { "x": 40100, "y": 2 } ] },
+        "baseHookRisk": 0.045,
+        "errorDifficulty": { "points": [ { "x": 50, "y": 0.7 }, { "x": 1000, "y": 1 }, { "x": 40100, "y": 2 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 50, "y": 0.2688239049926137 }, { "x": 1000, "y": 2.3 }, { "x": 40100, "y": 32.62250424232832 } ] },
+        "fightBaseMs": { "points": [ { "x": 50, "y": 1000 }, { "x": 1000, "y": 5000 }, { "x": 40100, "y": 90000 } ] }
+      },
+      "xp": {
+        "baseXp": "12",
+        "referenceG": 1000,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "12",
+        "firstRegionXp": "6",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "6", "GIANT": "12", "RECORD": "24" }
+      },
+      "price": { "baseGold": "22", "referenceG": 1000, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 50, "y": 1.4444444444444444 }, { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 10000, "y": 35 }, { "x": 15000, "y": 50 }, { "x": 30000, "y": 80 }, { "x": 40100, "y": 100.2 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.mudbottom", "hint.persistent" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.caoyu": {
+      "id": "sp.caoyu",
+      "nameKey": "name.species.caoyu",
+      "rarity": "UNCOMMON",
+      "diet": "HERBIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 100,
+      "maxWeightG": 45000,
+      "referenceG": 1500,
+      "wariness": 0.45,
+      "baseActivity": 0.9,
+      "bands": [
+        { "grade": "TINY", "minG": 100, "maxG": 300, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 301, "maxG": 1000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 1001, "maxG": 3000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 3001, "maxG": 6000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 6001, "maxG": 18000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 18001, "maxG": 45000, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.caoyu.normal" }
+      ],
+      "combat": {
+        "referenceG": 1500,
+        "sustainN": 7,
+        "burstExtraN": 5,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 100, "y": 0.7 }, { "x": 1500, "y": 1 }, { "x": 45000, "y": 2 } ] },
+        "baseHookRisk": 0.045,
+        "errorDifficulty": { "points": [ { "x": 100, "y": 0.7 }, { "x": 1500, "y": 1 }, { "x": 45000, "y": 2 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 100, "y": 0.44666738473566714 }, { "x": 1500, "y": 3.1 }, { "x": 45000, "y": 35.527932439660326 } ] },
+        "fightBaseMs": { "points": [ { "x": 100, "y": 1000 }, { "x": 1500, "y": 7000 }, { "x": 45000, "y": 110000 } ] }
+      },
+      "xp": {
+        "baseXp": "14",
+        "referenceG": 1500,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "14",
+        "firstRegionXp": "7",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "7", "GIANT": "14", "RECORD": "28" }
+      },
+      "price": { "baseGold": "28", "referenceG": 1500, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 10000, "y": 35 }, { "x": 15000, "y": 50 }, { "x": 30000, "y": 80 }, { "x": 45000, "y": 110 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.midwater", "hint.plant" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.huangsang": {
+      "id": "sp.huangsang",
+      "nameKey": "name.species.huangsang",
+      "rarity": "RARE",
+      "diet": "CARNIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 5,
+      "maxWeightG": 300,
+      "referenceG": 50,
+      "wariness": 0.35,
+      "baseActivity": 0.85,
+      "bands": [
+        { "grade": "TINY", "minG": 5, "maxG": 10, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 11, "maxG": 30, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 31, "maxG": 80, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 81, "maxG": 150, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 151, "maxG": 220, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 221, "maxG": 300, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.huangsang.normal" },
+        { "id": "pale.catfish", "baseWeight": 4, "priceMultiplier": 1.5, "xpBonusRate": 0.1, "assetKey": "asset.color.catfish.pale" }
+      ],
+      "combat": {
+        "referenceG": 50,
+        "sustainN": 1.2,
+        "burstExtraN": 1.5,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 5, "y": 0.84 }, { "x": 50, "y": 1.2 }, { "x": 300, "y": 2.4 } ] },
+        "baseHookRisk": 0.065,
+        "errorDifficulty": { "points": [ { "x": 5, "y": 0.84 }, { "x": 50, "y": 1.2 }, { "x": 300, "y": 2.4 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 5, "y": 0.12517782564004737 }, { "x": 50, "y": 0.66 }, { "x": 300, "y": 2.4119494587498798 } ] },
+        "fightBaseMs": { "points": [ { "x": 5, "y": 1000 }, { "x": 50, "y": 2000 }, { "x": 300, "y": 12000 } ] }
+      },
+      "xp": {
+        "baseXp": "9",
+        "referenceG": 50,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "9",
+        "firstRegionXp": "5",
+        "firstColorXp": { "pale.catfish": "18" },
+        "milestoneXp": { "LARGE": "5", "GIANT": "9", "RECORD": "18" }
+      },
+      "price": { "baseGold": "12", "referenceG": 50, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 5, "y": 1 }, { "x": 10, "y": 1 }, { "x": 100, "y": 2 }, { "x": 300, "y": 3.5 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.bottom", "hint.shortburst" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.pangpi": {
+      "id": "sp.pangpi",
+      "nameKey": "name.species.pangpi",
+      "rarity": "EPIC",
+      "diet": "OMNIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 1,
+      "maxWeightG": 8,
+      "referenceG": 3,
+      "wariness": 0.7,
+      "baseActivity": 0.8,
+      "bands": [
+        { "grade": "TINY", "minG": 1, "maxG": 1, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 2, "maxG": 2, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 3, "maxG": 3, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 4, "maxG": 4, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 5, "maxG": 6, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 7, "maxG": 8, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.pangpi.normal" }
+      ],
+      "combat": {
+        "referenceG": 3,
+        "sustainN": 0.25,
+        "burstExtraN": 0.25,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 1, "y": 0.9799999999999999 }, { "x": 3, "y": 1.4 }, { "x": 8, "y": 2.8 } ] },
+        "baseHookRisk": 0.07,
+        "errorDifficulty": { "points": [ { "x": 1, "y": 0.9799999999999999 }, { "x": 3, "y": 1.4 }, { "x": 8, "y": 2.8 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 1, "y": 0.056694296140439276 }, { "x": 3, "y": 0.125 }, { "x": 8, "y": 0.25335719353913044 } ] },
+        "fightBaseMs": { "points": [ { "x": 1, "y": 1000 }, { "x": 3, "y": 1000 }, { "x": 8, "y": 3000 } ] }
+      },
+      "xp": {
+        "baseXp": "12",
+        "referenceG": 3,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "12",
+        "firstRegionXp": "6",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "6", "GIANT": "12", "RECORD": "24" }
+      },
+      "price": { "baseGold": "18", "referenceG": 3, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 1, "y": 1 }, { "x": 8, "y": 1 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.shallow", "hint.smallhook" ],
+      "publicRegionIds": [ "region.pond" ]
+    },
+    "sp.wulie": {
+      "id": "sp.wulie",
+      "nameKey": "name.species.wulie",
+      "rarity": "LEGENDARY",
+      "diet": "PISCIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 50,
+      "maxWeightG": 9500,
+      "referenceG": 1000,
+      "wariness": 0.6,
+      "baseActivity": 0.8,
+      "bands": [
+        { "grade": "TINY", "minG": 50, "maxG": 150, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 151, "maxG": 500, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 501, "maxG": 1500, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 1501, "maxG": 3000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 3001, "maxG": 6000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 6001, "maxG": 9500, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.wulie.normal" },
+        { "id": "albino.snakehead", "baseWeight": 3, "priceMultiplier": 1.8, "xpBonusRate": 0.1, "assetKey": "asset.color.snakehead.albino" },
+        { "id": "gold.snakehead", "baseWeight": 2, "priceMultiplier": 2, "xpBonusRate": 0.1, "assetKey": "asset.color.snakehead.gold" }
+      ],
+      "combat": {
+        "referenceG": 1000,
+        "sustainN": 6,
+        "burstExtraN": 10,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 50, "y": 0.9099999999999999 }, { "x": 1000, "y": 1.3 }, { "x": 9500, "y": 2.6 } ] },
+        "baseHookRisk": 0.065,
+        "errorDifficulty": { "points": [ { "x": 50, "y": 0.9099999999999999 }, { "x": 1000, "y": 1.3 }, { "x": 9500, "y": 2.6 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 50, "y": 0.43255529738895515 }, { "x": 1000, "y": 3.8 }, { "x": 9500, "y": 19.525579326003054 } ] },
+        "fightBaseMs": { "points": [ { "x": 50, "y": 1000 }, { "x": 1000, "y": 6000 }, { "x": 9500, "y": 65000 } ] }
+      },
+      "xp": {
+        "baseXp": "35",
+        "referenceG": 1000,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "35",
+        "firstRegionXp": "18",
+        "firstColorXp": { "albino.snakehead": "35", "gold.snakehead": "35" },
+        "milestoneXp": { "LARGE": "18", "GIANT": "35", "RECORD": "70" }
+      },
+      "price": { "baseGold": "70", "referenceG": 1000, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 50, "y": 1.4444444444444444 }, { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 9500, "y": 33.57142857142857 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.grasscover", "hint.ambush" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.lianyu": {
+      "id": "sp.lianyu",
+      "nameKey": "name.species.lianyu",
+      "rarity": "COMMON",
+      "diet": "PLANKTIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 100,
+      "maxWeightG": 50000,
+      "referenceG": 2000,
+      "wariness": 0.35,
+      "baseActivity": 1,
+      "bands": [
+        { "grade": "TINY", "minG": 100, "maxG": 300, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 301, "maxG": 1000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 1001, "maxG": 3000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 3001, "maxG": 6000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 6001, "maxG": 20000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 20001, "maxG": 50000, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.lianyu.normal" }
+      ],
+      "combat": {
+        "referenceG": 2000,
+        "sustainN": 9,
+        "burstExtraN": 8,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 100, "y": 0.7 }, { "x": 2000, "y": 1 }, { "x": 50000, "y": 2 } ] },
+        "baseHookRisk": 0.05,
+        "errorDifficulty": { "points": [ { "x": 100, "y": 0.7 }, { "x": 2000, "y": 1 }, { "x": 50000, "y": 2 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 100, "y": 0.5008009692017538 }, { "x": 2000, "y": 4.3 }, { "x": 50000, "y": 43.58787199266267 } ] },
+        "fightBaseMs": { "points": [ { "x": 100, "y": 1000 }, { "x": 2000, "y": 8000 }, { "x": 50000, "y": 110000 } ] }
+      },
+      "xp": {
+        "baseXp": "15",
+        "referenceG": 2000,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "15",
+        "firstRegionXp": "8",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "8", "GIANT": "15", "RECORD": "30" }
+      },
+      "price": { "baseGold": "30", "referenceG": 2000, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 10000, "y": 35 }, { "x": 15000, "y": 50 }, { "x": 30000, "y": 80 }, { "x": 50000, "y": 120 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.surface", "hint.filter" ],
+      "publicRegionIds": [ "region.reservoir" ]
+    },
+    "sp.qiaozui": {
+      "id": "sp.qiaozui",
+      "nameKey": "name.species.qiaozui",
+      "rarity": "UNCOMMON",
+      "diet": "PISCIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 20,
+      "maxWeightG": 3800,
+      "referenceG": 350,
+      "wariness": 0.55,
+      "baseActivity": 1.1,
+      "bands": [
+        { "grade": "TINY", "minG": 20, "maxG": 50, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 51, "maxG": 150, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 151, "maxG": 500, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 501, "maxG": 1200, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 1201, "maxG": 2500, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 2501, "maxG": 3800, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.qiaozui.normal" }
+      ],
+      "combat": {
+        "referenceG": 350,
+        "sustainN": 2.5,
+        "burstExtraN": 4,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 20, "y": 0.9799999999999999 }, { "x": 350, "y": 1.4 }, { "x": 3800, "y": 2.8 } ] },
+        "baseHookRisk": 0.075,
+        "errorDifficulty": { "points": [ { "x": 20, "y": 0.9799999999999999 }, { "x": 350, "y": 1.4 }, { "x": 3800, "y": 2.8 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 20, "y": 0.19464268558701614 }, { "x": 350, "y": 1.55 }, { "x": 3800, "y": 8.76658316568724 } ] },
+        "fightBaseMs": { "points": [ { "x": 20, "y": 1000 }, { "x": 350, "y": 3000 }, { "x": 3800, "y": 30000 } ] }
+      },
+      "xp": {
+        "baseXp": "15",
+        "referenceG": 350,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "15",
+        "firstRegionXp": "8",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "8", "GIANT": "15", "RECORD": "30" }
+      },
+      "price": { "baseGold": "25", "referenceG": 350, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 20, "y": 1.1111111111111112 }, { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 3800, "y": 17.285714285714285 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.midupper", "hint.fastburst" ],
+      "publicRegionIds": [ "region.reservoir" ]
+    },
+    "sp.qingyu": {
+      "id": "sp.qingyu",
+      "nameKey": "name.species.qingyu",
+      "rarity": "RARE",
+      "diet": "MOLLUSCIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 100,
+      "maxWeightG": 73500,
+      "referenceG": 3000,
+      "wariness": 0.5,
+      "baseActivity": 0.8,
+      "bands": [
+        { "grade": "TINY", "minG": 100, "maxG": 500, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 501, "maxG": 1500, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 1501, "maxG": 4000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 4001, "maxG": 10000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 10001, "maxG": 30000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 30001, "maxG": 73500, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.qingyu.normal" }
+      ],
+      "combat": {
+        "referenceG": 3000,
+        "sustainN": 12,
+        "burstExtraN": 10,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 100, "y": 0.7 }, { "x": 3000, "y": 1 }, { "x": 73500, "y": 2 } ] },
+        "baseHookRisk": 0.05,
+        "errorDifficulty": { "points": [ { "x": 100, "y": 0.7 }, { "x": 3000, "y": 1 }, { "x": 73500, "y": 2 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 100, "y": 0.4889260883820428 }, { "x": 3000, "y": 5.6 }, { "x": 73500, "y": 55.809022309374214 } ] },
+        "fightBaseMs": { "points": [ { "x": 100, "y": 1000 }, { "x": 3000, "y": 10000 }, { "x": 73500, "y": 150000 } ] }
+      },
+      "xp": {
+        "baseXp": "25",
+        "referenceG": 3000,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "25",
+        "firstRegionXp": "13",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "13", "GIANT": "25", "RECORD": "50" }
+      },
+      "price": { "baseGold": "55", "referenceG": 3000, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 10000, "y": 35 }, { "x": 15000, "y": 50 }, { "x": 30000, "y": 80 }, { "x": 50000, "y": 120 }, { "x": 73500, "y": 157.6 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.midbottom", "hint.highload" ],
+      "publicRegionIds": [ "region.pond", "region.reservoir" ]
+    },
+    "sp.guiyu": {
+      "id": "sp.guiyu",
+      "nameKey": "name.species.guiyu",
+      "rarity": "EPIC",
+      "diet": "PISCIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 30,
+      "maxWeightG": 8000,
+      "referenceG": 500,
+      "wariness": 0.65,
+      "baseActivity": 0.85,
+      "bands": [
+        { "grade": "TINY", "minG": 30, "maxG": 80, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 81, "maxG": 250, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 251, "maxG": 800, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 801, "maxG": 2000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 2001, "maxG": 4000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 4001, "maxG": 8000, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.guiyu.normal" }
+      ],
+      "combat": {
+        "referenceG": 500,
+        "sustainN": 4,
+        "burstExtraN": 6,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 30, "y": 0.9099999999999999 }, { "x": 500, "y": 1.3 }, { "x": 8000, "y": 2.6 } ] },
+        "baseHookRisk": 0.07,
+        "errorDifficulty": { "points": [ { "x": 30, "y": 0.9099999999999999 }, { "x": 500, "y": 1.3 }, { "x": 8000, "y": 2.6 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 30, "y": 0.3129278756913438 }, { "x": 500, "y": 2.4000000000000004 }, { "x": 8000, "y": 17.957285407642793 } ] },
+        "fightBaseMs": { "points": [ { "x": 30, "y": 1000 }, { "x": 500, "y": 4000 }, { "x": 8000, "y": 55000 } ] }
+      },
+      "xp": {
+        "baseXp": "25",
+        "referenceG": 500,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "25",
+        "firstRegionXp": "13",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "13", "GIANT": "25", "RECORD": "50" }
+      },
+      "price": { "baseGold": "55", "referenceG": 500, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 30, "y": 1.2222222222222223 }, { "x": 100, "y": 2 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 8000, "y": 29.285714285714285 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.cover", "hint.ambush" ],
+      "publicRegionIds": [ "region.reservoir" ]
+    },
+    "sp.ganyu": {
+      "id": "sp.ganyu",
+      "nameKey": "name.species.ganyu",
+      "rarity": "LEGENDARY",
+      "diet": "PISCIVORE",
+      "waterType": "FRESH",
+      "visibility": "NORMAL",
+      "minWeightG": 200,
+      "maxWeightG": 40000,
+      "referenceG": 3000,
+      "wariness": 0.65,
+      "baseActivity": 0.9,
+      "bands": [
+        { "grade": "TINY", "minG": 200, "maxG": 500, "baseWeight": 200, "shapeAlpha": 1 },
+        { "grade": "SMALL", "minG": 501, "maxG": 1500, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "NORMAL", "minG": 1501, "maxG": 5000, "baseWeight": 350, "shapeAlpha": 1 },
+        { "grade": "LARGE", "minG": 5001, "maxG": 12000, "baseWeight": 80, "shapeAlpha": 1 },
+        { "grade": "GIANT", "minG": 12001, "maxG": 25000, "baseWeight": 18, "shapeAlpha": 1 },
+        { "grade": "RECORD", "minG": 25001, "maxG": 40000, "baseWeight": 2, "shapeAlpha": 1 }
+      ],
+      "colors": [
+        { "id": "normal", "baseWeight": 1000, "priceMultiplier": 1, "xpBonusRate": 0, "assetKey": "asset.color.ganyu.normal" }
+      ],
+      "combat": {
+        "referenceG": 3000,
+        "sustainN": 15,
+        "burstExtraN": 16,
+        "sustainExponent": 0.7,
+        "burstExponent": 0.75,
+        "hookDifficulty": { "points": [ { "x": 200, "y": 0.9799999999999999 }, { "x": 3000, "y": 1.4 }, { "x": 40000, "y": 2.8 } ] },
+        "baseHookRisk": 0.07,
+        "errorDifficulty": { "points": [ { "x": 200, "y": 0.9799999999999999 }, { "x": 3000, "y": 1.4 }, { "x": 40000, "y": 2.8 } ] },
+        "baseErrorRisk": 0.08,
+        "errorExtraForceN": { "points": [ { "x": 200, "y": 1.0958408107894217 }, { "x": 3000, "y": 7.7 }, { "x": 40000, "y": 49.9130029617139 } ] },
+        "fightBaseMs": { "points": [ { "x": 200, "y": 1000 }, { "x": 3000, "y": 12000 }, { "x": 40000, "y": 150000 } ] }
+      },
+      "xp": {
+        "baseXp": "55",
+        "referenceG": 3000,
+        "weightExponent": 0.35,
+        "weightMultiplier": { "min": 0.5, "max": 3 },
+        "firstSpeciesXp": "55",
+        "firstRegionXp": "28",
+        "firstColorXp": {},
+        "milestoneXp": { "LARGE": "28", "GIANT": "55", "RECORD": "110" }
+      },
+      "price": { "baseGold": "130", "referenceG": 3000, "weightExponent": 0.7 },
+      "aquariumSpace": { "points": [ { "x": 200, "y": 2.75 }, { "x": 500, "y": 5 }, { "x": 1000, "y": 8 }, { "x": 3000, "y": 15 }, { "x": 10000, "y": 35 }, { "x": 15000, "y": 50 }, { "x": 30000, "y": 80 }, { "x": 40000, "y": 100 } ] },
+      "compatibilityTags": [],
+      "habitHintKeys": [ "hint.midupper", "hint.predator" ],
+      "publicRegionIds": [ "region.reservoir" ]
+    }
+  },
+  "weather": {
+    "weather.main": {
+      "id": "weather.main",
+      "initial": { "sunny": 65, "overcast": 25, "lightrain": 10 },
+      "transitions": {
+        "sunny": { "sunny": 70, "overcast": 25, "lightrain": 5 },
+        "overcast": { "sunny": 35, "overcast": 45, "lightrain": 20 },
+        "lightrain": { "sunny": 25, "overcast": 50, "lightrain": 25 }
+      },
+      "durationGameMs": {
+        "sunny": { "min": 3600000, "max": 10800000 },
+        "overcast": { "min": 3600000, "max": 9000000 },
+        "lightrain": { "min": 1800000, "max": 5400000 }
+      }
+    }
+  },
+  "environment": {
+    "env.groupA": {
+      "id": "env.groupA",
+      "byDay": {
+        "night.late": { "activity": 0.8, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "night.early": { "activity": 0.8, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dawn": { "activity": 1.15, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "day": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dusk": { "activity": 1.1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      },
+      "byWeather": {
+        "sunny": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "overcast": { "activity": 1.05, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "lightrain": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      }
+    },
+    "env.groupB": {
+      "id": "env.groupB",
+      "byDay": {
+        "night.late": { "activity": 1.2, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "night.early": { "activity": 1.2, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dawn": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "day": { "activity": 0.85, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dusk": { "activity": 1.15, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      },
+      "byWeather": {
+        "sunny": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "overcast": { "activity": 1.05, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "lightrain": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      }
+    },
+    "env.groupC": {
+      "id": "env.groupC",
+      "byDay": {
+        "night.late": { "activity": 1.05, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "night.early": { "activity": 1.05, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dawn": { "activity": 1.1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "day": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dusk": { "activity": 1.1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      },
+      "byWeather": {
+        "sunny": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "overcast": { "activity": 1.05, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "lightrain": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      }
+    },
+    "env.groupD": {
+      "id": "env.groupD",
+      "byDay": {
+        "night.late": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "night.early": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dawn": { "activity": 1.1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "day": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "dusk": { "activity": 1.1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      },
+      "byWeather": {
+        "sunny": { "activity": 1, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "overcast": { "activity": 1.05, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false },
+        "lightrain": { "activity": 0.9, "speciesWeight": 1, "grade": {}, "color": {}, "prohibited": false }
+      }
+    }
+  },
+  "events": {
+    "event.pond.school": {
+      "category": "ENVIRONMENT",
+      "id": "event.pond.school",
+      "regionId": "region.pond",
+      "eligibility": { "type": "ALL", "children": [ { "type": "CURRENT_REGION", "id": "region.pond" } ] },
+      "stackGroup": "pond.school",
+      "checkEveryGameMs": 1800000,
+      "durationGameMs": 2700000,
+      "chance": 0.12,
+      "modifiers": [
+        { "channel": "ACTIVITY", "factor": 1.2, "regionId": "region.pond", "positionId": "pos.p1", "speciesId": "sp.maisui" },
+        { "channel": "ACTIVITY", "factor": 1.2, "regionId": "region.pond", "positionId": "pos.p1", "speciesId": "sp.jiyu" },
+        { "channel": "SPECIES_WEIGHT", "factor": 1.4, "regionId": "region.pond", "positionId": "pos.p1", "speciesId": "sp.maisui" },
+        { "channel": "SPECIES_WEIGHT", "factor": 1.4, "regionId": "region.pond", "positionId": "pos.p1", "speciesId": "sp.jiyu" }
+      ]
+    },
+    "event.loot.bag": {
+      "category": "REPLACEMENT",
+      "id": "event.loot.bag",
+      "trigger": "BEFORE_DRAW",
+      "eligibility": { "type": "ALL", "children": [] },
+      "chance": 0.005,
+      "luck": { "k": 80, "maxMultiplier": 2 },
+      "rewardId": "reward.event.moneybag",
+      "recoveryMs": 4000
+    },
+    "event.loot.rod": {
+      "category": "EXTRA",
+      "id": "event.loot.rod",
+      "trigger": "AFTER_SETTLEMENT",
+      "eligibility": {
+        "type": "ALL",
+        "children": [
+          { "type": "CURRENT_REGION", "id": "region.reservoir" },
+          { "type": "OUTCOME", "value": "SUCCESS" },
+          { "type": "NOT", "child": { "type": "EQUIPMENT_OWNED", "id": "rod.sunk" } }
+        ]
+      },
+      "chance": 0.001,
+      "luck": { "k": 80, "maxMultiplier": 2 },
+      "pityId": "pity.sunk.rod",
+      "claimKey": "loot.sunkrod.v1",
+      "rewardId": "reward.event.sunkrod"
+    }
+  },
+  "pity": {
+    "pity.sunk.rod": {
+      "id": "pity.sunk.rod",
+      "eligible": {
+        "type": "ALL",
+        "children": [
+          { "type": "CURRENT_REGION", "id": "region.reservoir" },
+          { "type": "OUTCOME", "value": "SUCCESS" },
+          { "type": "NOT", "child": { "type": "EQUIPMENT_OWNED", "id": "rod.sunk" } }
+        ]
+      },
+      "targetEquipmentId": "rod.sunk",
+      "curve": { "points": [ { "x": 0, "y": 1 }, { "x": 300, "y": 1 }, { "x": 800, "y": 3 }, { "x": 1600, "y": 8 } ] },
+      "maxMultiplier": 8
+    }
+  },
+  "discoveries": {},
+  "achievements": {
+    "ach.first.catch": {
+      "id": "ach.first.catch",
+      "nameKey": "name.ach.first.catch",
+      "visibility": "NORMAL",
+      "condition": { "type": "STAT", "key": "successes", "cmp": "GTE", "value": "1" },
+      "rewardId": "reward.ach.gold5",
+      "stageGroup": "ach.stage.successes",
+      "stageOrder": 0
+    },
+    "ach.catches.100": {
+      "id": "ach.catches.100",
+      "nameKey": "name.ach.catches.100",
+      "visibility": "NORMAL",
+      "condition": { "type": "STAT", "key": "successes", "cmp": "GTE", "value": "100" },
+      "rewardId": "reward.ach.gold60",
+      "stageGroup": "ach.stage.successes",
+      "stageOrder": 1
+    },
+    "ach.catches.1000": {
+      "id": "ach.catches.1000",
+      "nameKey": "name.ach.catches.1000",
+      "visibility": "NORMAL",
+      "condition": { "type": "STAT", "key": "successes", "cmp": "GTE", "value": "1000" },
+      "rewardId": "reward.ach.gold300",
+      "stageGroup": "ach.stage.successes",
+      "stageOrder": 2
+    },
+    "ach.species.6": {
+      "id": "ach.species.6",
+      "nameKey": "name.ach.species.6",
+      "visibility": "NORMAL",
+      "condition": { "type": "SPECIES_COUNT", "min": 6 },
+      "rewardId": "reward.ach.gold60b",
+      "stageGroup": "ach.stage.species",
+      "stageOrder": 0
+    },
+    "ach.species.12": {
+      "id": "ach.species.12",
+      "nameKey": "name.ach.species.12",
+      "visibility": "NORMAL",
+      "condition": { "type": "SPECIES_COUNT", "min": 12 },
+      "rewardId": "reward.ach.gold200",
+      "stageGroup": "ach.stage.species",
+      "stageOrder": 1
+    },
+    "ach.pond.8": {
+      "id": "ach.pond.8",
+      "nameKey": "name.ach.pond.8",
+      "visibility": "NORMAL",
+      "condition": { "type": "SPECIES_COUNT", "min": 8, "regionId": "region.pond" },
+      "rewardId": "reward.ach.gold100"
+    },
+    "ach.reservoir.11": {
+      "id": "ach.reservoir.11",
+      "nameKey": "name.ach.reservoir.11",
+      "visibility": "NORMAL",
+      "condition": { "type": "SPECIES_COUNT", "min": 11, "regionId": "region.reservoir" },
+      "rewardId": "reward.ach.gold150"
+    },
+    "ach.qing.10kg": {
+      "id": "ach.qing.10kg",
+      "nameKey": "name.ach.qing.10kg",
+      "visibility": "NORMAL",
+      "condition": { "type": "RECORD", "speciesId": "sp.qingyu", "minG": 10000 },
+      "rewardId": "reward.ach.gold150b"
+    },
+    "ach.special.color": {
+      "id": "ach.special.color",
+      "nameKey": "name.ach.special.color",
+      "visibility": "NORMAL",
+      "condition": {
+        "type": "ALL",
+        "children": [
+          { "type": "OUTCOME", "value": "SUCCESS" },
+          {
+            "type": "ANY",
+            "children": [
+              { "type": "FISH_COLOR", "id": "gold.crucian" },
+              { "type": "FISH_COLOR", "id": "pale.catfish" },
+              { "type": "FISH_COLOR", "id": "albino.snakehead" },
+              { "type": "FISH_COLOR", "id": "gold.snakehead" }
+            ]
+          }
+        ]
+      },
+      "rewardId": "reward.ach.gold60c"
+    },
+    "ach.bamboo.challenge": {
+      "id": "ach.bamboo.challenge",
+      "nameKey": "name.ach.bamboo.challenge",
+      "visibility": "NORMAL",
+      "condition": {
+        "type": "ALL",
+        "children": [
+          { "type": "OUTCOME", "value": "SUCCESS" },
+          { "type": "CURRENT_ROD", "id": "rod.bamboo" },
+          { "type": "FISH_SPECIES", "id": "sp.liyu" },
+          { "type": "FISH_WEIGHT", "cmp": "GTE", "weightG": 1000 }
+        ]
+      },
+      "rewardId": "reward.ach.heritage"
+    }
+  },
+  "rewards": {
+    "reward.ach.gold5": {
+      "id": "reward.ach.gold5",
+      "items": [ { "type": "GOLD", "amount": "5" } ]
+    },
+    "reward.ach.gold60": {
+      "id": "reward.ach.gold60",
+      "items": [ { "type": "GOLD", "amount": "60" } ]
+    },
+    "reward.ach.gold60b": {
+      "id": "reward.ach.gold60b",
+      "items": [ { "type": "GOLD", "amount": "60" } ]
+    },
+    "reward.ach.gold60c": {
+      "id": "reward.ach.gold60c",
+      "items": [ { "type": "GOLD", "amount": "60" } ]
+    },
+    "reward.ach.gold300": {
+      "id": "reward.ach.gold300",
+      "items": [ { "type": "GOLD", "amount": "300" } ]
+    },
+    "reward.ach.gold200": {
+      "id": "reward.ach.gold200",
+      "items": [ { "type": "GOLD", "amount": "200" } ]
+    },
+    "reward.ach.gold100": {
+      "id": "reward.ach.gold100",
+      "items": [ { "type": "GOLD", "amount": "100" } ]
+    },
+    "reward.ach.gold150": {
+      "id": "reward.ach.gold150",
+      "items": [ { "type": "GOLD", "amount": "150" } ]
+    },
+    "reward.ach.gold150b": {
+      "id": "reward.ach.gold150b",
+      "items": [ { "type": "GOLD", "amount": "150" } ]
+    },
+    "reward.ach.heritage": {
+      "id": "reward.ach.heritage",
+      "items": [ { "type": "EQUIPMENT", "equipmentId": "rod.heritage" } ]
+    },
+    "reward.event.moneybag": {
+      "id": "reward.event.moneybag",
+      "items": [ { "type": "GOLD", "amount": "20" } ]
+    },
+    "reward.event.sunkrod": {
+      "id": "reward.event.sunkrod",
+      "items": [ { "type": "EQUIPMENT", "equipmentId": "rod.sunk", "duplicateRewardId": "reward.dup.sunkrod" } ]
+    },
+    "reward.dup.sunkrod": {
+      "id": "reward.dup.sunkrod",
+      "items": [ { "type": "GOLD", "amount": "50" } ]
+    }
+  },
+  "offers": {
+    "offer.rod.stream": {
+      "id": "offer.rod.stream",
+      "item": { "kind": "ROD", "id": "rod.stream" },
+      "priceGold": "160",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "2" } ] },
+      "enabled": true
+    },
+    "offer.rod.leisure": {
+      "id": "offer.rod.leisure",
+      "item": { "kind": "ROD", "id": "rod.leisure" },
+      "priceGold": "650",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "5" } ] },
+      "enabled": true
+    },
+    "offer.rod.heavy": {
+      "id": "offer.rod.heavy",
+      "item": { "kind": "ROD", "id": "rod.heavy" },
+      "priceGold": "3200",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "10" } ] },
+      "enabled": true
+    },
+    "offer.rod.surf": {
+      "id": "offer.rod.surf",
+      "item": { "kind": "ROD", "id": "rod.surf" },
+      "priceGold": "2600",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "8" } ] },
+      "enabled": true
+    },
+    "offer.rod.deep": {
+      "id": "offer.rod.deep",
+      "item": { "kind": "ROD", "id": "rod.deep" },
+      "priceGold": "2200",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "8" } ] },
+      "enabled": true
+    },
+    "offer.line.stretch": {
+      "id": "offer.line.stretch",
+      "item": { "kind": "LINE", "id": "line.stretch" },
+      "priceGold": "180",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "2" } ] },
+      "enabled": true
+    },
+    "offer.line.braid": {
+      "id": "offer.line.braid",
+      "item": { "kind": "LINE", "id": "line.braid" },
+      "priceGold": "1800",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "8" } ] },
+      "enabled": true
+    },
+    "offer.line.carbon": {
+      "id": "offer.line.carbon",
+      "item": { "kind": "LINE", "id": "line.carbon" },
+      "priceGold": "1400",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "6" } ] },
+      "enabled": true
+    },
+    "offer.bait.worm": {
+      "id": "offer.bait.worm",
+      "item": { "kind": "BAIT", "id": "bait.worm" },
+      "priceGold": "2",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "1" } ] },
+      "enabled": true
+    },
+    "offer.bait.corn": {
+      "id": "offer.bait.corn",
+      "item": { "kind": "BAIT", "id": "bait.corn" },
+      "priceGold": "4",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "1" } ] },
+      "enabled": true
+    },
+    "offer.bait.shrimp": {
+      "id": "offer.bait.shrimp",
+      "item": { "kind": "BAIT", "id": "bait.shrimp" },
+      "priceGold": "8",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "2" } ] },
+      "enabled": true
+    },
+    "offer.bait.snail": {
+      "id": "offer.bait.snail",
+      "item": { "kind": "BAIT", "id": "bait.snail" },
+      "priceGold": "6",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "2" } ] },
+      "enabled": true
+    },
+    "offer.bait.cloud": {
+      "id": "offer.bait.cloud",
+      "item": { "kind": "BAIT", "id": "bait.cloud" },
+      "priceGold": "5",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "2" } ] },
+      "enabled": true
+    },
+    "offer.bait.spinner": {
+      "id": "offer.bait.spinner",
+      "item": { "kind": "BAIT", "id": "bait.spinner" },
+      "priceGold": "900",
+      "condition": { "type": "ALL", "children": [ { "type": "LEVEL", "min": "6" } ] },
+      "enabled": true
+    }
+  },
+  "warehouse": {
+    "wh.30": { "id": "wh.30", "capacity": 30, "costGold": "0" },
+    "wh.60": { "id": "wh.60", "previousId": "wh.30", "capacity": 60, "costGold": "250" },
+    "wh.120": { "id": "wh.120", "previousId": "wh.60", "capacity": 120, "costGold": "1000" },
+    "wh.240": { "id": "wh.240", "previousId": "wh.120", "capacity": 240, "costGold": "4000" }
+  },
+  "slots": {
+    "slot.1": { "id": "slot.1", "capacity": 1, "costGold": "0" },
+    "slot.2": { "id": "slot.2", "previousId": "slot.1", "capacity": 2, "costGold": "500" },
+    "slot.3": { "id": "slot.3", "previousId": "slot.2", "capacity": 3, "costGold": "1800" },
+    "slot.4": { "id": "slot.4", "previousId": "slot.3", "capacity": 4, "costGold": "6000" }
+  },
+  "tanks": {
+    "tank.small": {
+      "id": "tank.small",
+      "waterType": "FRESH",
+      "allowedTags": [],
+      "maxWeightG": 500,
+      "spaceUnits": "30",
+      "priceGold": "120",
+      "condition": { "type": "ALL", "children": [] },
+      "upgradeFromIds": []
+    },
+    "tank.medium": {
+      "id": "tank.medium",
+      "waterType": "FRESH",
+      "allowedTags": [],
+      "maxWeightG": 3000,
+      "spaceUnits": "60",
+      "priceGold": "450",
+      "condition": { "type": "ALL", "children": [] },
+      "upgradeFromIds": [ "tank.small" ]
+    },
+    "tank.large": {
+      "id": "tank.large",
+      "waterType": "FRESH",
+      "allowedTags": [],
+      "maxWeightG": 15000,
+      "spaceUnits": "120",
+      "priceGold": "1600",
+      "condition": { "type": "ALL", "children": [] },
+      "upgradeFromIds": [ "tank.medium" ]
+    },
+    "tank.xl": {
+      "id": "tank.xl",
+      "waterType": "FRESH",
+      "allowedTags": [],
+      "maxWeightG": 100000,
+      "spaceUnits": "240",
+      "priceGold": "6000",
+      "condition": { "type": "ALL", "children": [] },
+      "upgradeFromIds": [ "tank.large" ]
+    }
+  },
+  "cosmetics": {}
+}

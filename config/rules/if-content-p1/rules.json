@@ -1,0 +1,148 @@
+{
+  "attributes": {
+    "initial": {
+      "strength": "10",
+      "skill": "10",
+      "agility": "10",
+      "perception": "10",
+      "luck": "10"
+    },
+    "pointsPerLevel": "5",
+    "castAgility": { "k": 50, "maxEffect": 0.5 },
+    "reelAgility": { "k": 50, "maxEffect": 0.5 },
+    "prepareAgility": { "k": 50, "maxEffect": 0.5 },
+    "bitePerception": { "k": 50, "maxEffect": 0.55 },
+    "fightStrength": { "k": 30, "maxEffect": 0.55 }
+  },
+  "admission": { "lineReserve": 0.1 },
+  "timing": {
+    "cast": { "minRealMs": 1000, "maxActiveMs": 15000, "minWorkMs": 1000, "maxWorkMs": 10000 },
+    "wait": { "minRealMs": 3000, "maxActiveMs": 240000, "minWorkMs": 0, "maxWorkMs": 0 },
+    "fight": { "minRealMs": 2000, "maxActiveMs": 300000, "minWorkMs": 2000, "maxWorkMs": 240000 },
+    "prepare": { "minRealMs": 1000, "maxActiveMs": 10000, "minWorkMs": 1000, "maxWorkMs": 6000 },
+    "prepareMs": {
+      "SUCCESS": 3000,
+      "FAILURE": 3000,
+      "EMPTY": 3000,
+      "REPLACEMENT": 3000,
+      "CANCELLED": 3000,
+      "STRENGTH": 3000,
+      "HOOK": 3000,
+      "LINE_PHYSICAL": 3000,
+      "ROD_PHYSICAL": 3000,
+      "LINE_OPERATION": 3000,
+      "ROD_OPERATION": 3000
+    },
+    "reelOperationMs": 1500,
+    "reelBaseMps": 1.5,
+    "signalRodWeight": 0.6,
+    "signalMaxReduction": 0.2,
+    "triangle": { "a": 0.45, "mode": 0.9, "b": 1.65 },
+    "activity": { "min": 0.5, "max": 1.5 },
+    "emptyTimeoutMs": 30000,
+    "maxRateMicro": "2000000"
+  },
+  "probability": {
+    "stealthMaxLoss": 0.5,
+    "speciesLuck": {
+      "COMMON": { "k": 80, "maxMultiplier": 1 },
+      "UNCOMMON": { "k": 80, "maxMultiplier": 1.3 },
+      "RARE": { "k": 80, "maxMultiplier": 2 },
+      "EPIC": { "k": 80, "maxMultiplier": 3 },
+      "LEGENDARY": { "k": 80, "maxMultiplier": 4 }
+    },
+    "gradeLuck": {
+      "TINY": { "k": 80, "maxMultiplier": 1 },
+      "SMALL": { "k": 80, "maxMultiplier": 1 },
+      "NORMAL": { "k": 80, "maxMultiplier": 1 },
+      "LARGE": { "k": 80, "maxMultiplier": 1.4 },
+      "GIANT": { "k": 80, "maxMultiplier": 2.5 },
+      "RECORD": { "k": 80, "maxMultiplier": 4 }
+    },
+    "colorLuck": {
+      "normal": { "k": 80, "maxMultiplier": 1 },
+      "gold.crucian": { "k": 80, "maxMultiplier": 3 },
+      "pale.catfish": { "k": 80, "maxMultiplier": 3 },
+      "albino.snakehead": { "k": 80, "maxMultiplier": 3 },
+      "gold.snakehead": { "k": 80, "maxMultiplier": 3 }
+    },
+    "activityBounds": { "min": 0.5, "max": 1.5 },
+    "speciesBounds": { "min": 0.25, "max": 4 },
+    "gradeBounds": { "min": 0.25, "max": 4 },
+    "colorBounds": { "min": 0.25, "max": 4 },
+    "specialColorCap": 0.05,
+    "replacementCap": 0.03,
+    "extraCap": 0.05
+  },
+  "capture": {
+    "forceReferenceN": 30,
+    "strengthK": 20,
+    "strengthMaxRisk": 0.18,
+    "strengthGamma": 1,
+    "hookSkill": { "k": 35, "maxEffect": 0.65 },
+    "errorSkill": { "k": 35, "maxEffect": 0.7 },
+    "hookControlExponent": 0.5,
+    "sustainProgress": 0.45,
+    "burstProgress": 0.75,
+    "strengthNodeRange": [0.2, 0.6],
+    "hookNodeRange": [0.3, 0.7]
+  },
+  "growth": {
+    "nextLevelA": 48,
+    "nextLevelB": 1.35,
+    "failRatio": 0.05,
+    "failXpCap": "3",
+    "capabilityExponent": 1,
+    "recordRelativeThreshold": 0.1,
+    "recordAbsoluteThresholdG": 1,
+    "recordRewardXp": "5",
+    "maxLevelUpsPerTransaction": 100
+  },
+  "economy": {
+    "minSaleGold": "1",
+    "resetInitialGold": "1000",
+    "resetMultiplier": 2,
+    "resetCapGold": "6000",
+    "freeResetCount": 1,
+    "freeResetMaxLevel": "10"
+  },
+  "offline": {
+    "tiers": [
+      { "minLevel": "1", "allowanceMs": 28800000 },
+      { "minLevel": "10", "allowanceMs": 43200000 },
+      { "minLevel": "25", "allowanceMs": 57600000 },
+      { "minLevel": "50", "allowanceMs": 72000000 },
+      { "minLevel": "80", "allowanceMs": 86400000 }
+    ],
+    "maxMs": 86400000
+  },
+  "ads": {
+    "speedMultiplier": 1,
+    "speedDurationMs": 1800000,
+    "speedDailyLimit": 0,
+    "extensionMs": 1800000,
+    "extensionDailyLimit": 0,
+    "goldRate": 0,
+    "goldCap": "0",
+    "goldClaimWindowMs": 86400000,
+    "requestTimeoutMs": 60000,
+    "baitSupply": {},
+    "resetDailyLimit": 0,
+    "quotaTimezoneOffsetMinutes": 480
+  },
+  "persistence": {
+    "autoSaveIntervalMs": 30000,
+    "checkpointMaxNodes": 500,
+    "deleteConfirmMs": 60000,
+    "clockToleranceMs": 2000
+  },
+  "inventory": {
+    "baitStockLimit": "1000",
+    "maxBatch": 20,
+    "maxPageSize": 50,
+    "maxEventSteps": 1000,
+    "maxLedgerEntries": 1000,
+    "maxRecentSettlements": 50,
+    "maxClosedReports": 20
+  }
+}
