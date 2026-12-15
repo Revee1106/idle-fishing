@@ -1,0 +1,30 @@
+# CP1 P1 candidate push and independent read-back
+# utc_start=2026-12-15T15:51:46Z
+
+$ git ls-remote --heads origin
+exit=0 count=59
+29169b399b3cd25ca19949f3887698a685490d7b	refs/heads/dev/if-content-p1-sim
+
+$ git fetch origin
+exit=0
+
+$ git rev-parse origin/dev/if-content-p1-sim HEAD
+29169b399b3cd25ca19949f3887698a685490d7b
+29169b399b3cd25ca19949f3887698a685490d7b
+
+== byte-level read-back of candidate files
+apps/simulator/if-content-p1/s2/r1/cp1/manifest.json match=YES
+apps/simulator/if-content-p1/s2/r1/cp1/run.ts match=YES
+apps/simulator/if-content-p1/s2/r1/cp1/pair.ts match=YES
+apps/simulator/if-content-p1/s2/r1/cp1/c06.ts match=YES
+apps/simulator/if-content-p1/s2/domain.ts match=YES
+apps/simulator/if-content-p1/s2/observation.ts match=YES
+tests/content/if-content-p1/sim/s2/r1-cp1.test.ts match=YES
+reports/content/IF-CONTENT-P1-SIM/EVENTS.md match=YES
+
+== remote codeFingerprint recomputed from remote blobs ==
+remote_fingerprint=b0ca759ee2fd466028cafcc5f6fde148fb2a5f8c0b867bbf992e5498e6de50e7
+local_registration=b0ca759ee2fd466028cafcc5f6fde148fb2a5f8c0b867bbf992e5498e6de50e7
+remote_manifest_fingerprint_field=b0ca759ee2fd466028cafcc5f6fde148fb2a5f8c0b867bbf992e5498e6de50e7
+
+# utc_end=2026-12-15T15:52:07Z

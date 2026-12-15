@@ -1,0 +1,6 @@
+# E01 attempt-1 aborted (harness defect) — raw artifacts preserved
+# The worker executed real application initialize + START dispatch on both sides (0 terminals, 0 virtual ms),
+# then crashed in Pair.#compareCalls at canonicalHash(undefined) for non-advance engine calls.
+# Additionally evidenceRoot resolved to apps/reports because run.ts used five instead of six parent levels.
+# Files below are the untouched outputs of that aborted attempt.
+# utc_preserved=2026-12-15T15:53:32Z

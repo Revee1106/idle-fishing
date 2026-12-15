@@ -1,0 +1,31 @@
+{
+  "unit": "E01",
+  "runId": "cp1-e01",
+  "superviseArgv": [
+    "node",
+    "apps/simulator/if-content-p1/s2/r1/cp1/run.ts",
+    "supervise",
+    "--case",
+    "E01",
+    "--run-id",
+    "cp1-e01"
+  ],
+  "workerArgv": [
+    "node",
+    "apps/simulator/if-content-p1/s2/r1/cp1/run.ts",
+    "run",
+    "--manifest",
+    "apps/simulator/if-content-p1/s2/r1/cp1/manifest.json",
+    "--case",
+    "E01",
+    "--run-id",
+    "cp1-e01"
+  ],
+  "startedUtc": "2026-12-15T15:52:17.253Z",
+  "elapsedMs": 1044,
+  "exit": 1,
+  "signal": null,
+  "timedOut": false,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "2df55c8de57862fdd4916eb6f644dcab2a0a315a798b1635e37e576347a78954"
+}

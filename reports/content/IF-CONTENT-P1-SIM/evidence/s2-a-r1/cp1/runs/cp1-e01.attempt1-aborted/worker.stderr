@@ -1,0 +1,10 @@
+TypeError: unsupported canonical JSON value: undefined
+    at stableStringify (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/hash.ts:16:9)
+    at canonicalHash (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/hash.ts:24:21)
+    at #compareCalls (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/pair.ts:228:11)
+    at #recordStep (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/pair.ts:207:23)
+    at Pair.dispatch (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/pair.ts:323:21)
+    at async run (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/run.ts:167:20)
+    at async Object.e01 [as E01] (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/cases.ts:87:10)
+    at async runPairUnit (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/run.ts:372:23)
+    at async main (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/r1/cp1/run.ts:638:8)
