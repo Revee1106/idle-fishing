@@ -3,8 +3,24 @@ import { createFishingEngine, createProductionFishingEngine } from '@idle-fishin
 import type {
   AttemptSettlement, CommitResult, EngineApi, GameState, GoldEntry, Nat,
 } from '@idle-fishing/contracts';
+import { canonicalHash } from './r1/cp1/hash.ts';
 
 export type Evidence = (event: object) => void;
+
+export interface MonitorOptions {
+  /** CP1: include canonical full-state hashes on settlement candidates. */
+  hashStates?: boolean;
+}
+
+export interface SettleInputFacts {
+  attemptId: string;
+  seq: string;
+  cast: unknown;
+  level: string;
+  work: unknown;
+  activeElapsedMs: number;
+  cursorMs: number;
+}
 
 function nat(value: string): bigint {
   assert.match(value, /^(0|[1-9][0-9]*)$/);
@@ -57,7 +73,7 @@ export function cashBetween(from: Boundary, to: Readonly<GameState>): GoldEntry[
   return entries;
 }
 
-export function monitor(write: Evidence) {
+export function monitor(write: Evidence, options: MonitorOptions = {}) {
   const production = createProductionFishingEngine();
   let event = 0;
   let confirmedEvent = 0;
@@ -71,7 +87,8 @@ export function monitor(write: Evidence) {
   let frontBoundary: number | undefined;
   let active: { boundary: Boundary; mode: string; settlements: number } | undefined;
 
-  function observe(from: Boundary, state: Readonly<GameState>, origin: string, settlement?: AttemptSettlement) {
+  function observe(from: Boundary, state: Readonly<GameState>, origin: string, settlement?: AttemptSettlement,
+    settleInput?: SettleInputFacts, beforeHash?: string, afterHash?: string) {
     const entries = cashBetween(from, state);
     const to = assets(state);
     const delta = nat(to.terminal) - nat(from.terminal);
@@ -82,6 +99,8 @@ export function monitor(write: Evidence) {
     if (settlement) {
       assert.equal(BigInt(settlement.goldDelta), nat(to.gold) - nat(from.gold), 'settlement cash');
       assert.equal(settlement.at, state.cursorMs);
+      assert(settleInput, 'settlement observation needs its input attempt facts');
+      assert.equal(settleInput.attemptId, settlement.attemptId, 'settlement input identity');
     }
     assert.equal(Object.values(to.allocated).reduce((sum, points) => sum + nat(points), nat(to.unspent)), nat(to.points));
     assert(nat(to.points) >= nat(from.points));
@@ -93,7 +112,10 @@ export function monitor(write: Evidence) {
     if (entries.length || delta > 0n || to.phase !== from.phase || to.pause !== from.pause ||
         to.attempts !== from.attempts || to.activeMs !== from.activeMs || !['ONLINE', 'OFFLINE', 'WORLD_ONLY'].includes(origin)) {
       write({ kind: 'candidate', event: ++event, origin, before: from, after: to, entries,
-        settlement, archive, fish, attempt: state.fishing.attempt, sessionId: state.offline?.id });
+        settlement, archive, fish, attempt: state.fishing.attempt, sessionId: state.offline?.id,
+        ...(settleInput === undefined ? {} : { settleInput }),
+        ...(beforeHash === undefined ? {} : { beforeStateSha256: beforeHash }),
+        ...(afterHash === undefined ? {} : { afterStateSha256: afterHash }) });
     }
   }
 
@@ -102,9 +124,16 @@ export function monitor(write: Evidence) {
     assert(slice, 'settlement outside an advance');
     observe(slice.boundary, input, slice.mode);
     const before = boundary(input);
+    const attempt = input.fishing.attempt;
+    const settleInput: SettleInputFacts | undefined = attempt === undefined ? undefined : {
+      attemptId: attempt.id, seq: attempt.seq, cast: attempt.cast, level: attempt.cast.level,
+      work: attempt.work, activeElapsedMs: attempt.activeElapsedMs, cursorMs: input.cursorMs,
+    };
+    const beforeHash = options.hashStates ? canonicalHash(input) : undefined;
     const result = production.settleAttempt(input, attemptId, versions);
     if (result.ok) {
-      observe(before, result.data.state, 'SETTLEMENT', result.data.settlement);
+      observe(before, result.data.state, 'SETTLEMENT', result.data.settlement, settleInput,
+        beforeHash, options.hashStates ? canonicalHash(result.data.state) : undefined);
       slice.boundary = boundary(result.data.state);
       slice.settlements++;
     }

@@ -22,7 +22,7 @@ export class Clock implements ClockProvider {
   }
 }
 
-class Identity implements IdentityProvider {
+export class Identity implements IdentityProvider {
   #next = 0;
   readonly #seed: number;
   constructor(seed: number) { this.#seed = seed; }
@@ -42,8 +42,8 @@ export function memoryFiles(): FilePort {
 
 const missing = (error: unknown) => (error as NodeJS.ErrnoException).code === 'ENOENT';
 
-export async function diskFiles(write: Evidence) {
-  const parent = await realpath(tmpdir());
+export async function diskFiles(write: Evidence, base: string = tmpdir()) {
+  const parent = await realpath(base);
   const root = await realpath(await mkdtemp(join(parent, 'ifp1-s2-')));
   assert.equal(dirname(root), parent);
   assert(basename(root).startsWith('ifp1-s2-'));

@@ -1,0 +1,42 @@
+# CP1 P1 static checks (final pre-commit)
+# utc=2026-12-15T15:50:35Z
+
+$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit
+exit=0 elapsed_ms=1411
+
+$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit
+exit=0 elapsed_ms=1602
+
+$ node --test tests/content/IF-CONTENT-P1-SIM 2>/dev/null || node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts
+exit=0 elapsed_ms=530
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.9338
+
+$ node --test tests/content/if-content-p1/sim/s2/s2.test.ts
+exit=0 elapsed_ms=437
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.846
+
+$ node --test tests/content/if-content-p1/sim/s1.test.ts
+exit=0 elapsed_ms=522
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.6371
+
+$ node run.ts registration | sha256
+ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb *-
+$ sha256sum manifest.json
+ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb *apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+$ git rev-parse HEAD
+51af326f7ccaa30c89330c8d9dff6a46ce2faf05
