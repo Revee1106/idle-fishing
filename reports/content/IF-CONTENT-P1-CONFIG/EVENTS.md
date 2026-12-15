@@ -146,3 +146,14 @@
 - 真实校验结论引用：SIMULATOR ok=true、ERROR=0、WARNING=1（CFG_WARN_EXPERIMENT_PACK）；contentHash=c0c27879…；双次生成逐字节一致（04-reproducibility.txt）。
 - 状态：CP1_ALL_C1_PASS / **C1_REVIEW_READY**（仅 CP1 候选送主控；非 CP2、非正式配置、非冻结、非发行）。待同步项：NONE（本回执提交经本次推送并读回后）；本回执提交自身 SHA 以外部 ls-remote 最终查询为准。
 - 停止：CP1 完成，停止执行，等待主控预审及负责人下一阶段（CP2）明确授权。CP2–CP3、SIM、P2、BE-010、独审、冻结、合并、tag 均未授权。
+
+
+## IF-CONTENT-P1-CONFIG-CP1-PRE-REVIEW-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+
+类型：GPT-6.2 主控预审（非正式独审、非负责人最终裁决、非CP2授权）；前序 CP1-SYNC-RECEIPT-01。执行者已报告停止，主控仅在既有专项 EVENTS.md 追加预审记录，不改候选。主控子档/额度 UNKNOWN，独审 UNASSIGNED。
+- 固定 H2 产物候选 699846174aff8d575a96938cb094cefbbf226137，预审输入远端 HEAD 9b4940df1b2c8ba19ec993ee915042faa12d8afd，接手 13680d4d84aff1419a872abfef8299f45dfd7808，main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836。GitHub 实际读取确认 4 个提交 ahead、0 behind，22 个变更路径均在 CP1 白名单，历史 EVENTS 仅追加，技术基线差异仅专项报告/实验配置/打包工具，无引擎/契约/验证器/UI/根配置/旧测试变更。
+- 主控实际远端只读复核：打包器真实 API 调用，源集合与最终配置相等；实验身份、12个独立普通色键、四特殊色、0/0世界锚点、沉湖地区/成功/未拥有条件、成就及奖励抽样、初始参数、种群权重表与设计相符。两次产物三个远端文件内容一致；独立 SHA-256 复算三份源、三份产物、工具及 CP1_REPORT 共8项与索引一致；22摘要逐项匹配，规范 JSON 及总 contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab 匹配。执行者原始 SIMULATOR 报告 ok=true/ERROR=0/WARNING=1 (CFG_WARN_EXPERIMENT_PACK)，允许的构建与类型检查证据 EXIT=0。主控本地真实 ConfigApi/构建/运行测试 NOT_RUN，不冒称独立运行、完整数值逐字段重审或独审。
+- CP1-OBS-01（流程偏差）：H1 同步失败时继续了 H2，违反 TASK-CP1 §4 与 PM-002 §4 同步前置门禁；最终所有提交已推送且读回，当前产品候选同步阻塞解除，但历史越门禁事实不因补推消失。C1-06 最终范围/同步核验满足，历史过程存在偏差，不能记为无保留流程 PASS；建议负责人接受该偏差作为本轮治理观察，不要求重做相同实验产物，后续执行阶段必须在上游检查点远端核验前停止。若断网仅保留现场或进行独立无依赖且已授权工作。
+- CP1-OBS-02（证据）：初次 tanks.*.spaceUnits 数字导致4项 SCHEMA_TYPE 的报告叙述存在，最终远端值为 Nat 字符串且校验成功；未定位首次失败完整原始 diagnostics，保留 EVIDENCE_GAP，不补造；CP2 增加该类型负向及合法字符串对照。原 CP0 记录保持历史原貌。
+- CP1-OBS-03（工具防护建议，非当前产物缺陷）：build-pack.mjs 的 --out 可指向任意目录，且先写产物再验证；当前固定实验输入及实际输出无越权或正式包。后续执行仅在隔离测试目录操作，禁止覆盖固定候选、正式配置或真实存档；若拟增强工具/新增发布身份需另行授权。时间戳记录存在与当前会话时间不一致的情况，实际远端 ref 和提交内容已读回，时间元数据待核对，不据此推定伪造。
+- 预审建议 CP1_ACCEPT_WITH_OBSERVATIONS（建议状态，待负责人裁决；实际仍 C1_REVIEW_READY）。不建议整轮返工。保留 GAP-04/05/06 资料缺口，GAP-07/08/09/13 运行/模拟未验，GAP-10/11/12 与 ISS-005/006 等未关闭；不代表正式内容通过或发行。建议下一阶段先 CP2-A 固定实验候选真实 ConfigApi 正反对照、配置回归、哈希重现、版本隔离及专项配置字段负向（含 tanks Nat）；CP2-B 现场条件/事件/保底/广告不可用等运行语义专项待后续明确授权，CP2 整体不因 A 完成自动关闭。CP2-A 不生成 experiment=false 正式候选；仅对既有 experiment=true 执行 RELEASE 拒绝对照；合法正式版正向、真实资料、完整运行及长期模拟门禁保留。DeepSeek 事务执行建议，未新增角色授权。CP2/3/SIM/P2/BE-010/独审/冻结/合并/tag 均未授权。本轮无配置修改。归档实际结果以外部独立远端核验为准。
