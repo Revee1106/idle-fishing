@@ -36,3 +36,33 @@
 > main 持久任务指针登记及实际执行接手按既有治理门禁另行确认。
 
 主控GPT-6.2，子档/额度UNKNOWN，本次仅创建规范任务、S1正式任务书及启动归档；实际执行者/事务执行者/独审UNASSIGNED，Codex为负责人认可的优先候选非实际任命，DeepSeek后续机械任务待授权，Gemini独占边界不变。原执行者N/A（新任务）；无实施成果，待指针登记/实际模型任命/§5确认/执行。已核对实际远端main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836、CONFIG关闭025718fb204b07dab2bcfeeaeb6399b07c9edc16、design方案9b63bef93b4f98ebf52b9bb509753ec1779ec2c4、BE010暂停3337c9303d2f4107d13264f8287f83fd6443ceda；完整58heads无SIM分支。创建dev/if-content-p1-sim从固定父基线025718fb的单父文档提交；TASK.md为唯一入口，M01~08和K0~K3、具体CLI入口/命令、前台策略、测试目录与停止为批准C3范围内主控细化，体验判据不升级硬规则，不扩大模拟预算。不复制历史证据/授权，不改固定设计/CONFIG分支/main。主控短归档减少交接成本；本地工作区/构建/测试/模拟NOT_RUN，未代填NONE。状态 S1_SCOPE_APPROVED / POINTER_PENDING / IMPLEMENTER_CONFIRMATION_PENDING；先由负责人另行授权main单行持久导航、确认实际实现模型/额度及权限，实际接手按PM002 §5；门禁核验前不可实施。S2/S3/P2/BE010/生产绑定/正式非实验包/正式独审/冻结/合并/tag未授权。归档以实际远端读回为准。
+
+
+## IF-CONTENT-P1-SIM-OWNER-POINTER-AUTH-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+类型：负责人单独授权持久导航登记，非业务实施授权。负责人原文：
+
+> 授权当前 GPT-6.2 主控在 main 的 PROJECT_CONTEXT.md §5.0 登记 IF-CONTENT-P1-SIM 持久任务指针。
+>
+> 任务 ID：IF-CONTENT-P1-SIM
+>
+> 规范分支：dev/if-content-p1-sim
+>
+> 权威任务书：reports/content/IF-CONTENT-P1-SIM/TASK.md
+>
+> 固定启动归档 SHA：
+>
+> cd8dbc10a8c483c88494c3ddf5ae993e39a0d50c
+>
+> 固定 main 基线：
+>
+> 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836
+>
+> 仅授权新增该任务导航指针及必要的专项登记回执，不修改其他任务指针、治理制度、业务代码、配置或历史交付。
+>
+> 完成 GitHub 提交及实际远端读回核验后，报告登记结果。
+>
+> 本次不授权合并 main、不创建 tag、不启动模拟器实现或模拟执行。
+>
+> 实际 S1 执行模型另行确认。
+
+授权人项目负责人，唯一导航写入者GPT-6.2主控（子档/额度UNKNOWN），依据PM002 §4.2及本次原文；实核59 heads、main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836、SIM=cd8dbc10a8c483c88494c3ddf5ae993e39a0d50c、CONFIG=025718fb204b07dab2bcfeeaeb6399b07c9edc16、设计=9b63bef93b4f98ebf52b9bb509753ec1779ec2c4。现有main §5.0无本任务重复指针；SIM TASK.md可读，启动授权有效。仅允许main PROJECT_CONTEXT.md在§5.0新增一行及本EVENTS追加授权/回执；不得改其他行/任务书/治理/业务/配置/历史，不合并main、不创建tag。短归档由主控直接执行避免额外交接。实际实现者/事务执行者/独审仍UNASSIGNED，无角色切换；本次不代填PM002 §5 NONE。验收为main单父非force一行新增、实际远端读回一致、专项回执同步及保护分支无变化；漂移/权限冲突/同步失败停止，未完成GITHUB_SYNC_PENDING。状态S1_SCOPE_APPROVED / POINTER_REGISTRATION_AUTHORIZED / IMPLEMENTER_CONFIRMATION_PENDING；登记未完成前不越门禁，登记后仍待实际模型任命及§5接手确认。
