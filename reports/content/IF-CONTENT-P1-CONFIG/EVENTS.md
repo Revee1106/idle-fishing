@@ -542,3 +542,15 @@
 **新材料哈希**：四份材料与 evidence/cp3/00–04 的 SHA-256 见 evidence/cp3/05-cp3-delivery-sha256.txt（清单不自引用自身与 EVENTS；本提交 SHA 由外部回执给出）。
 **同步**：本事件随 C3-1 提交推送并独立 ls-remote + fetch 读回；网络中断期间仅保留现场并重试同步（GITHUB_SYNC_PENDING），完成前不得宣称 EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW。
 **状态**：CP3_C31_LOCAL_DONE。CP3 完成即停，等待主控预审与负责人裁决；不是正式发布候选、不是正式独审、不是生产绑定、不是冻结；SIM/P2/BE-010/正式候选/冻结/合并/tag 均未授权。
+
+
+## IF-CONTENT-P1-CONFIG-CP3-SYNC-RECEIPT-01 · 2026-12-15 17:40 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP3 交付同步回执（引用前一提交，不自我引用）。依据 PM-002 §4.3.4。
+
+- 推送结果：C3-1 提交推送成功，范围 `3c087de..0f0afe4`（期间本机网络中断，按 GITHUB_SYNC_PENDING 仅保留现场并重试同步 16 次后完成；未 force/amend/rebase/merge/tag）。
+- 检查点提交链（本轮，单父）：C3-0 `3c087de5f3afc585551f9c217f249e493d39d352` → C3-1 `0f0afe4c243bc55ec2b0c0b91dbe12423b4770b9`。
+- 独立核验：`git ls-remote origin main dev/if-content-p1` 返回 dev/if-content-p1=`0f0afe4c243bc55ec2b0c0b91dbe12423b4770b9`（= 本地 HEAD）、main=`3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836`（未变）；fetch 后读回 IMPLEMENTATION_REPORT.md、TEST_REPORT.md、ISSUE_REPORT.md、CP3_DELIVERY_INDEX.md、evidence/cp3/03（TOTAL 288/288）、05 清单，内容与本地一致。
+- 结果引用（本轮实测）：D01 七文件字节 SHA-256=固定 blob=CP1_MANIFEST（HEAD blob 零漂移）；身份/contentHash/22 摘要一致；CP1→当前 config/tools 零差异。D02–D04 四份正式材料归档。D05 既有索引 288/288 匹配、0 缺失、0 失败。D06 相对接手 3db4cf87 的变更仅白名单，历史与生产路径零差异，EVENTS 前缀保留。
+- 状态：CP3 必验完成且 C3-0/C3-1 同步闭环 → **EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW**（对应设计 C2.2 的候选交付，**明确仅限实验配置候选**；不是正式非实验发布包、不是正式独审、不是生产绑定、不是冻结）。待同步项：NONE（本回执提交经本次推送并读回后）；本回执提交自身 SHA 以外部 ls-remote 最终查询为准。
+- 停止：CP3 完成，停止执行。SIM、P2、BE-010、正式候选、正式独审、冻结、main 合并、tag 均未授权，等待主控预审与负责人裁决。
