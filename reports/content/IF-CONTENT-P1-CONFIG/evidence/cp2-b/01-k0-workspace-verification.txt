@@ -1,0 +1,11 @@
+IF-CONTENT-P1-CONFIG · CP2-B · K0 接手前工作区与基线核验原始证据（只读）
+采集时间：2026-12-15 11:10 Asia/Taipei
+
+[1] origin：https://github.com/Revee1106/idle-fishing.git
+[2] 远端 heads 完整枚举 58 个（00-remote-heads.txt）；main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（一致）；dev/if-content-p1=c999ea1744d92753dff14ad5cc85105a63f5a82c（= 任务书最新接手 HEAD）
+[3] 固定对象存在：7480e7de（接手父基线）、c999ea17、0a53951b（CP2-A 交付）、6e1d66a6（K2）、699846174（CP1 产物）、9b4940df（CP1 回执）、7a634657（技术）、7e081c66（设计 v0.24）
+[4] 本地接手状态：HEAD 0a53951b（CP2-A 回执）、分支 dev/if-content-p1、upstream origin/dev/if-content-p1、clean、stash 0、ahead/behind 0/0；经 merge-base --is-ancestor 验证后 git merge --ff-only 快进至 c999ea1744d92753dff14ad5cc85105a63f5a82c（未 reset/rebase/force）；同步后 clean、0/0
+[5] CP1 指纹复核（sha256sum 实测与 CP1_MANIFEST 一致）：identity 6e07f679…、rules ca1946f6…、content 426914218…、build-pack 1f20139f…、config 7b81ee77…、manifest 327448fb…、validation-report d15f6229…；contentHash=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab
+[6] 环境：node v24.20.0 / npm 11.4.2（DECISIONS 一致）；package-lock.json 存在未变；packages/contracts|game-config dist 存在；game-core/game-application dist 由本轮允许构建生成
+[7] 负责人当次确认（2026-12-15 本会话）：未同步事项 NONE；模型选型符合 DeepSeek 4.1 Flash 1017（子档 UNKNOWN）
+[8] 截至本证据：本轮运行语义测试 NOT_RUN；无任何配置/引擎/契约修改

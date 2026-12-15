@@ -279,3 +279,23 @@
 > 授权主控归档本次裁决、制定 CP2-B 正式任务书并核验远端后提供完整执行提示词。
 
 实际远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836、dev/if-content-p1 7480e7de0b9d6a0c74a2940ea56a5f91367a954d 核对一致。CP2A_CLOSED_WITH_OBSERVATIONS；CP2-B_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING；CP2整体未关闭。固定CP2-A交付0a53951b250153f9fa967fb173e9729ead49b19c，CP1产物699846174aff8d575a96938cb094cefbbf226137及总contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab 不变。TASK-CP2B.md 为唯一CP2-B续篇，TASK.md持久入口不变。DeepSeek 4.1 Flash 1017 延续事务执行者（当次宿主/子档/额度UNKNOWN，接手实报）；GPT-6.2主控（子档/额度UNKNOWN），独审UNASSIGNED；无角色扩大或替代独审。主控直接执行短授权归档避免额外交接；随后移交唯一专项写入权。B01–B10、K0–K3、隔离范围、确定性输入/有限预算、真实接口与停止条件见正式任务书；这些属于本次授权下的工程测试设计，未改变游戏规则。主控只读源码核对，运行/公司工作区NOT_RUN；当次§5确认尚未取得，不代填NONE；接手归档同步通过才执行。保留全部历史OBS/GAP/ISS，尤其同步原始证据及历史诊断保护；BE-010暂停，CP3/SIM/P2/正式独审/冻结/合并/tag未授权。归档实际结果以外部读回为准。
+
+
+## IF-CONTENT-P1-CONFIG-HANDOVER-04 · 2026-12-15 11:35 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B 在线接手与交接确认。依据 TASK-CP2B.md §1 及 PM-002 §4.2/§5，上级事件 IF-CONTENT-P1-CONFIG-OWNER-CP2A-CLOSE-CP2B-AUTH-01。
+
+**负责人当次确认（2026-12-15，本次会话书面答复）**：
+- 未同步事项：NONE。自最后核验远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 及 dev/if-content-p1 c999ea1744d92753dff14ad5cc85105a63f5a82c 至本次 CP2-B 接手，无尚未归档同步的授权撤销、缩权、角色/授权变更或影响本任务的关键决定。
+- 模型选型：负责人确认本次实际模型选型符合指定模型 DeepSeek 4.1 Flash 1017；具体子档不可自省，登记 UNKNOWN。
+
+**交接记录**：
+- 执行者：DeepSeek 4.1 Flash 1017 延续唯一事务执行者；宿主 Qoder Desktop 公司电脑会话（QoderCN，实例 UNKNOWN）；额度快照 UNKNOWN；承担 CP2-B 确定性专项测试、有限隔离存档验证、证据与 Git 同步。
+- 独立性：实现者角色；独审 UNASSIGNED 不变；主控 GPT-6.2 预审，执行者不能自审。
+- 固定依赖核对（实际远端读回）：dev/if-content-p1 = c999ea17（任务书一致；本地 clean 快进同步，ahead/behind 0/0）；负责人固定接手父基线 7480e7de（= c999ea17 父提交）；CP2-A 交付 0a53951b、K2 6e1d66a6；CP1 产物 699846174 / 回执 9b4940df；main 未变；技术 7a634657、设计 7e081c66 对象存在；远端 heads 完整枚举 58。
+- CP1 指纹复核：三源/三产物/工具 SHA-256 与 CP1_MANIFEST 全部一致；固定 contentHash=c0c27879… 不变。
+- 环境：Windows 10.0.19045 x64；node v24.20.0 / npm 11.4.2；锁文件未变；GitHub 直连（命令级覆盖）。
+- 已完成：门禁阅读（main PROJECT_CONTEXT、AGENTS、PM-002 §5、PM-004、TASK/TASK-CP1/TASK-CP2A/TASK-CP2B/EVENTS 全文、CP2-A 预审 OBS-01~03、CP0/CP1/CP2-A 报告与证据）；运行接口只读研读（engine/application/ports/save/ad-policy/random 的实际导出与既有 BE-007/008/009 测试范式）。
+- 未完成：K1（B01/B02/B09）、K2（B03~B06）、K3（B07/B08/B10 报告矩阵）。
+- 待同步项：NONE（本事件同步并读回后）。本轮运行测试 NOT_RUN（截至本事件）。
+- 状态：CP2B_K0_IN_PROGRESS。严格执行 K0→K1→K2→K3 同步门禁；网络中断即 GITHUB_SYNC_PENDING 并停止依赖检查点后续执行。
