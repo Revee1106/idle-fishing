@@ -1,0 +1,27 @@
+# CP0 candidate push and independent read-back
+# utc_start=2026-12-15T15:22:23Z
+
+To https://github.com/Revee1106/idle-fishing.git
+   5ad8124..bafe0c7  dev/if-content-p1-sim -> dev/if-content-p1-sim
+push_exit=0 elapsed_ms=5777
+
+$ git ls-remote --heads origin   # independent enumeration
+lsremote_exit=0
+bafe0c7b93dbdc20985984a50aa85a90fb17bf29	refs/heads/dev/if-content-p1-sim
+head_count=59
+
+fetch_exit=0 elapsed_ms=1169
+
+$ git rev-parse origin/dev/if-content-p1-sim
+bafe0c7b93dbdc20985984a50aa85a90fb17bf29
+
+== byte-level read-back of key files (remote blob SHA256 == local worktree SHA256)
+reports/content/IF-CONTENT-P1-SIM/S2A_R1_CP0_FACTS.md remote=f776ad193172348f4fd9e7a8ba4f80c5ba24481e1951e96ab63b1bf122045fef local=f776ad193172348f4fd9e7a8ba4f80c5ba24481e1951e96ab63b1bf122045fef match=YES
+reports/content/IF-CONTENT-P1-SIM/S2A_R1_CP0_EVIDENCE_MATRIX.md remote=6d3e40d04bd058334012aa28fe914e395964e801db25b22778ab72adefee733b local=6d3e40d04bd058334012aa28fe914e395964e801db25b22778ab72adefee733b match=YES
+reports/content/IF-CONTENT-P1-SIM/EVENTS.md remote=cff766378be83c4b8dfec2e9cf520fd79a37155c2afdb0efae94bc1c2b34b7a2 local=cff766378be83c4b8dfec2e9cf520fd79a37155c2afdb0efae94bc1c2b34b7a2 match=YES
+reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/SHA256SUMS remote=fa0ebeb58f9eb979928edb8afa19ebe80d55163f3c3cbdeb11491a371fcc900f local=fa0ebeb58f9eb979928edb8afa19ebe80d55163f3c3cbdeb11491a371fcc900f match=YES
+
+$ git show origin/dev/if-content-p1-sim:reports/.../EVENTS.md | tail -2 (presence)
+1
+
+# utc_end=2026-12-15T15:22:32Z

@@ -322,3 +322,8 @@ CP0-06：CLI 8 verbs 与默认拒绝（注册清单 realpath+deepEqual、固定 
 CP0-07：A3 575 项索引实际 `sha256sum -c` 575/575 OK、0 FAILED，索引 SHA256 f26ddacc… 与回执一致；a3-readback 独立索引 52/52 OK；s2a-manifest 4ae16f85…、codeFingerprint 4dc64550…、diagnostics 2310d103… 三项与 A2 冻结一致；A01~A06 与 R1-01~06 适用性矩阵、建议主控考虑复用组（C03/C04 RED、C07/C08、C02、H/F 等，非批准）、历史消耗 1054.522s/143,131,242B/728,719,360B 来源及原 08 R01~22 保留状态见 S2A_R1_CP0_EVIDENCE_MATRIX.md。
 
 CP0-08：报告 S2A_R1_CP0_FACTS.md、矩阵 S2A_R1_CP0_EVIDENCE_MATRIX.md、同步回执 S2A_R1_CP0_SYNC_RECEIPT.md（回执在本候选读回后另行提交）。当前状态：CP0 候选待推送与独立读回；读回通过后报 S2A_R1_CP0_REVIEW_READY，等待主控预审；CP0 完成不等于 A01~06 通过，不关闭任何 FAIL/BLOCKED/NOT_RUN/证据缺口。CP1~CP4 未授权未启动；S2B/S3/P2/BE010/生产绑定/正式独审/冻结/main 合并/tag 均未启动。归档以实际远端读回为准。
+
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP0-SYNC-RECEIPT-01 · 2026-12-15T23:22:59+08:00 Asia/Taipei
+
+CP0 候选 bafe0c7b93dbdc20985984a50aa85a90fb17bf29 已正常推送（父 5ad8124，单亲非 force）；独立 git ls-remote --heads origin 实测 59 heads、SIM=bafe0c7…；fetch 后 origin 一致；S2A_R1_CP0_FACTS.md、S2A_R1_CP0_EVIDENCE_MATRIX.md、EVENTS.md、cp0/SHA256SUMS 的远端 blob 与本地工作树逐字节一致（evidence/s2-a-r1/cp0/cp0-report-readback.txt）；8dfafc0→bafe0c7 全树仅 19 个白名单路径（EVENTS 追加 32/0、两报告、cp0 证据目录），main=0aa69bb、CONFIG=025718fb、DESIGN=9b63bef9、BE010=3337c930 读回未变（cp0-tree-check.txt）。回执 S2A_R1_CP0_SYNC_RECEIPT.md、本追加事件及 cp0 读回日志随本次提交；回执最终远端 SHA 由推送后的独立远端查询提供（不自引用），本事件结尾的实际 HEAD 以外部查询为准。角色/额度沿 CP0-HANDOFF-01（指定 DeepSeek 4.1 Flash 1017，宿主 Qoder Desktop，路由/子档/剩余额度 UNKNOWN，负责人确认额度足够）；主控 GPT-6.2；独审 UNASSIGNED。新增游戏模拟普通 0 / 短属性 0 / 专项 0 域 / 虚拟推进 0ms / 游戏测试 0；源码/配置/契约/UI/历史证据零修改；证据约 190 KiB。CP0 交付状态 S2A_R1_CP0_REVIEW_READY，等待主控预审；CP0 完成不等于 A01~06 通过，全部历史 FAIL/BLOCKED/NOT_RUN/OBS/GAP/ISS 保留。CP1~CP4 未授权未启动；S2B/S3/P2/BE010/生产绑定/正式独审/冻结/main 合并/tag 均未启动。归档以实际远端读回为准。

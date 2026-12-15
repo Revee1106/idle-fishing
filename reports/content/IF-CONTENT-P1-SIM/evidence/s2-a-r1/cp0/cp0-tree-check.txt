@@ -1,0 +1,34 @@
+# CP0 tree whitelist check 8dfafc0 -> bafe0c7 (candidate)
+# utc=2026-12-15T15:22:39Z
+$ git diff --name-status 8dfafc0 bafe0c7
+M	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+A	reports/content/IF-CONTENT-P1-SIM/S2A_R1_CP0_EVIDENCE_MATRIX.md
+A	reports/content/IF-CONTENT-P1-SIM/S2A_R1_CP0_FACTS.md
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/SHA256SUMS
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-01-fingerprints.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-01-fixed-shas.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-01-protection.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-01-segments.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-01-whitelist.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-02-environment.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-06-fingerprints.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/cp0-07-index-check.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/handoff-ff.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/handoff-readback.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/handoff-sync.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/lsremote-heads.txt
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/segments/seg1-raw.bin
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/segments/seg2-raw.bin
+A	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp0/segments/seg3-raw.bin
+
+$ git diff --numstat 8dfafc0 bafe0c7 -- EVENTS.md (deletions must be 0)
+32	0	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+
+$ git rev-list --parents -n1 bafe0c7
+bafe0c7b93dbdc20985984a50aa85a90fb17bf29 5ad812465e51a282e0e10407b2eede48ea23fe5c
+
+$ main / CONFIG / DESIGN / BE010 heads at readback time
+9b63bef93b4f98ebf52b9bb509753ec1779ec2c4	refs/heads/design/if-content-p1
+3337c9303d2f4107d13264f8287f83fd6443ceda	refs/heads/dev/be-010
+025718fb204b07dab2bcfeeaeb6399b07c9edc16	refs/heads/dev/if-content-p1
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
