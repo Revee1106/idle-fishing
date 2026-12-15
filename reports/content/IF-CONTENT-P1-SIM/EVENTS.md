@@ -85,3 +85,11 @@
 - 工作区为 E:\idle-fishing-sim，路径原不存在，经全新单分支克隆，未复用或改写原 E:\idle-fishing checkout。克隆成功，耗时 67181ms。隔离工作区 clean、upstream origin/dev/if-content-p1-sim、ahead/behind 0/0、stash 空。复核 59 个远端 heads，七项工作树字节、固定 blob 字节、CP1 SHA-256 与接手 blob 全部匹配。技术受保护路径和固定配置工具差异检查通过；接手与任务父基线之差仅既有 SIM 任务书及事件。
 - 证据：evidence/s1/k0/preflight.txt。首轮只读脚本误从清单根读取三元组，七项指纹均通过后该断言退出 1，已按真实 version 字段修正并复核。原输出见 evidence/s1/k0/preflight-first-attempt.txt。未安装、构建、运行模拟或编辑模拟器。
 - 授权边界与余项：只做 TASK.md S1 M01–M08、K0–K3。独审、S2、S3、P2、BE-010、配置调参、核心改动、UI/美术、生产绑定、发布、冻结、main 合并及 tag 均未获授权。CP3 历史观察与 ISSUE/GAP 原状态保留。K0 提交正常推送、独立枚举远端并 fetch 读回本事件后方进入 K1；当前 K1–K3 未开始。
+
+## IF-CONTENT-P1-SIM-S1-K1-01 · 2026-12-15 16:05:38 Asia/Taipei
+
+- K0 接手提交及独立读回为 213a60322acf2adb83f9d65f4a255499f6052ec6。原始推送、全量 ls-remote、后续 fetch 及 blob 读回见 evidence/s1/k0/sync.txt。
+- K1 提供 CLI、固定包加载、可重复虚拟时间与身份、正式应用/生产引擎接线、逐事件归档及专用测试。README 固定下一段的玩家策略、seed32、阶段预算和执行入口。工作区沿用 E:\idle-fishing-sim；执行模型与角色同 K0，额度确切值 UNKNOWN。
+- M01 新实测 PASS。七指纹相同，SIMULATOR 注册并激活，RELEASE 真实拒绝。初始新档状态符合任务书。两份 seed89 独立存档域的完整业务轨迹逐字节一致，SHA-256 57af236ecb380eea2c0195756d836a5fcd98e012228546e30545fabd875aecc1，均出现 14 个结算终态。首捕 30.413s、公开首次升级观察点 248s、首次出售 31s。当前不作 M02～M08 完成裁决。
+- 实际 Node 24.20.0 / TypeScript 5.9.3，npm ci 与 Node 正式包构建均退出 0；专用类型检查退出 0；Node 专项测试 4/4。首次类型检查发现自定义内存存档的返回类型需细化，修正后通过；默认 npm 镜像 TLS 中断，使用 npmjs.org 复跑审计发现 0 漏洞。原命令/stdout/退出/耗时见 evidence/s1/k1，双跑输入、输出及比较见 evidence/s1/runs/k1-m01。
+- 余项为 K2 的 M02～M04 与 K3 的 M05～M08。现阶段仅本机证据，须正常推送、独立远端枚举与 fetch 后读回，再进入 K2。保护路径及原 TASK.md 未修改。

@@ -1,0 +1,26 @@
+> npm.cmd exec --no -- tsc --version
+Version 5.9.3
+exit=0 elapsedMs=4458
+
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+exit=0 elapsedMs=10847
+
+> node --test tests/content/if-content-p1/sim/s1.test.ts
+✔ fixed bytes are accepted by SIMULATOR and rejected for RELEASE (806.6675ms)
+✔ virtual clock and identity start from an independent deterministic domain (26.1753ms)
+✔ CLI rejects unapproved seed and traversal or reused flag syntax (0.9936ms)
+✔ balanced allocation resumes the fixed rotation from public allocated points (0.616ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2370.5741
+exit=0 elapsedMs=3714
+
+> node apps/simulator/if-content-p1/run.ts --suite m01 --seed 89 --run-id k1-m01
+{"status":"M01_PASS","runId":"k1-m01","seed":89,"sha256":"57af236ecb380eea2c0195756d836a5fcd98e012228546e30545fabd875aecc1","terminals":14,"firstCatchMs":30413,"firstLevelMs":248000,"firstSaleMs":31000,"exit":0,"elapsedMs":7026}
+exit=0 elapsedMs=8979
+

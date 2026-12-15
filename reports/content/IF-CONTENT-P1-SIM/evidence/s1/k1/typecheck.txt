@@ -1,0 +1,10 @@
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+apps/simulator/if-content-p1/opening.ts(28,16): error TS18046: 'initial' is of type 'unknown'.
+apps/simulator/if-content-p1/opening.ts(41,16): error TS18046: 'initial' is of type 'unknown'.
+apps/simulator/if-content-p1/opening.ts(41,34): error TS18046: 'player.state' is of type 'unknown'.
+apps/simulator/if-content-p1/opening.ts(51,16): error TS18046: 'player.initial' is of type 'unknown'.
+apps/simulator/if-content-p1/opening.ts(52,42): error TS18046: 'player.initial' is of type 'unknown'.
+apps/simulator/if-content-p1/opening.ts(78,31): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'Readonly<GameState>'.
+apps/simulator/if-content-p1/opening.ts(84,24): error TS18046: 'player.initial' is of type 'unknown'.
+apps/simulator/if-content-p1/opening.ts(92,37): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'Readonly<GameState>'.
+exit=2 elapsedMs=7473
