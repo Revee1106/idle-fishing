@@ -1,0 +1,23 @@
+{
+  "id": "A07-band-gap",
+  "expected": {
+    "code": "CFG03_BAND_GAP",
+    "path": "/config/species/sp.jiyu/bands/1/minG",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.jiyu/bands/1/minG",
+      "code": "CFG03_BAND_GAP",
+      "message": "weight bands must be contiguous",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

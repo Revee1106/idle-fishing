@@ -1,0 +1,35 @@
+{
+  "id": "A03-collection-count",
+  "expected": {
+    "code": "COLLECTION_COUNT_MISMATCH",
+    "path": "/manifest/collections/0/count",
+    "noHashNoise": false
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "config.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/0/count",
+      "code": "COLLECTION_COUNT_MISMATCH",
+      "message": "expected count 10",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "manifest.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A06-free-bait-offer",
+  "expected": {
+    "code": "CFG07_FREE_BAIT_OFFER",
+    "path": "/config/offers/offer.bait.free/item/id",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/offers/offer.bait.free/item/id",
+      "code": "CFG07_FREE_BAIT_OFFER",
+      "message": "FREE bait cannot be sold",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A09-offline-max",
+  "expected": {
+    "code": "CFG08_OFFLINE_MAX",
+    "path": "/config/offline/tiers/4/allowanceMs",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/offline/tiers/4/allowanceMs",
+      "code": "CFG08_OFFLINE_MAX",
+      "message": "last tier must reach maxMs",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

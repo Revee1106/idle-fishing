@@ -1,0 +1,23 @@
+{
+  "id": "A05-chain-capacity",
+  "expected": {
+    "code": "CFG07_CHAIN_CAPACITY",
+    "path": "/config/initial/wh.60/capacity",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/initial/wh.60/capacity",
+      "code": "CFG07_CHAIN_CAPACITY",
+      "message": "warehouse capacity must strictly increase",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

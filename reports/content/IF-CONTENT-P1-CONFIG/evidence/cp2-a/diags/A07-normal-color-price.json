@@ -1,0 +1,23 @@
+{
+  "id": "A07-normal-color-price",
+  "expected": {
+    "code": "CFG03_NORMAL_COLOR_PRICE",
+    "path": "/config/species/sp.maisui/colors",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.maisui/colors",
+      "code": "CFG03_NORMAL_COLOR_PRICE",
+      "message": "normal color priceMultiplier must be 1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

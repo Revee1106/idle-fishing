@@ -1,0 +1,23 @@
+{
+  "id": "A07-pop-normal-color-zero",
+  "expected": {
+    "code": "CFG03_NORMAL_COLOR_WEIGHT",
+    "path": "/config/populations/pop.p2.jiyu/colorMultipliers/normal",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/populations/pop.p2.jiyu/colorMultipliers/normal",
+      "code": "CFG03_NORMAL_COLOR_WEIGHT",
+      "message": "normal color modifier must be finite and positive",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

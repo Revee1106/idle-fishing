@@ -1,0 +1,23 @@
+{
+  "id": "A09-curve-order",
+  "expected": {
+    "code": "CFG04_CURVE_ORDER",
+    "path": "/config/species/sp.liyu/combat/hookDifficulty/points/1/x",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.liyu/combat/hookDifficulty/points/1/x",
+      "code": "CFG04_CURVE_ORDER",
+      "message": "curve points must have strictly increasing x",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

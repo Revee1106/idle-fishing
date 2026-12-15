@@ -1,0 +1,23 @@
+{
+  "id": "A05-chain-root",
+  "expected": {
+    "code": "CFG07_CHAIN_ROOT",
+    "path": "/config/initial/warehouseTierId",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/initial/warehouseTierId",
+      "code": "CFG07_CHAIN_ROOT",
+      "message": "warehouse chain must have exactly one root, got 2",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

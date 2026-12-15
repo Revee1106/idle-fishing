@@ -1,0 +1,23 @@
+{
+  "id": "A08-event-mount-scope",
+  "expected": {
+    "code": "CFG01_EVENT_SCOPE",
+    "path": "/config/regions/region.pond/eventIds/1",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/regions/region.pond/eventIds/1",
+      "code": "CFG01_EVENT_SCOPE",
+      "message": "region event must be an ENVIRONMENT event for this region",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

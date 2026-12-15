@@ -1,0 +1,23 @@
+{
+  "id": "A09-triangle-mean",
+  "expected": {
+    "code": "CFG04_TRIANGLE_MEAN",
+    "path": "/config/timing/triangle",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/timing/triangle",
+      "code": "CFG04_TRIANGLE_MEAN",
+      "message": "triangle mean must be 1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "A03-json-parse",
+  "expected": {
+    "code": "JSON_PARSE",
+    "path": "/configJson"
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/configJson",
+      "code": "JSON_PARSE",
+      "message": "expected , or } at /configJson",
+      "severity": "ERROR"
+    }
+  ]
+}

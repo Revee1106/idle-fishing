@@ -200,3 +200,17 @@
 - 未完成：K1（A01–A10 专项测试）、K2（A11 verify:be001、A12 固定产物复现）、CP2A 报告/矩阵/证据。
 - 待同步项：NONE（本事件同步并读回核验后）。本轮专项测试/回归/复现：NOT_RUN（截至本事件）。
 - 状态：CP2A_K0_IN_PROGRESS。严格执行 K0→K1→K2 同步门禁；网络中断即 GITHUB_SYNC_PENDING 并停止依赖该检查点的后续执行。
+
+
+## IF-CONTENT-P1-CONFIG-CP2A-K1-DELIVERY-01 · 2026-12-15 10:41 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-A 检查点 K1 交付（A01–A10 专项测试）。上级事件 IF-CONTENT-P1-CONFIG-HANDOVER-03。
+
+- 测试入口：tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs（新增，唯一专项测试；仅使用 @idle-fishing/game-config 真实导出 validateConfig/inspectConfig/ConfigVersionResolver/canonicalStringify/computeCollectionDigests/computeContentHash/parseStrictJson；负向输入均从固定实验包内存深复制，全部变体 experiment=true）。
+- 构建前置：npm ci（added 7 packages，锁文件未变，EXIT=0）；npm run build:contracts / build:config / typecheck:config 均 EXIT=0（node v24.20.0 / npm 11.4.2）。
+- 执行结果：`node --test --test-reporter=spec tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs` → **tests=23 pass=23 fail=0 EXIT=0（约 7.9s）**，A01–A10 全部通过；逐例完整 diagnostics 已落盘 evidence/cp2-a/diags/（75 份）。
+- 迭代留痕（按任务书保留原始失败，不冒充最终结果）：首跑 6 失败、修正迭代后 2 失败，均定位为测试脚本对固定契约的表述错误（固定产物为 canonical JSON 排序键导致 offers 迭代顺序、checkChain 派生路径基于初始档路径、stage-work 量化器先 clamp 至 maxWorkMs、wait-rate 溢出需 A_max~1e11 量级、null 原型与字面量 deepEqual）；修正仅在测试白名单内按固定契约进行，未改验证器/配置/引擎。原始输出见 evidence/cp2-a/02-k1-node-test-run1-pre-fix.txt、02-k1-node-test-run2-pre-fix.txt 与 diags-run1-pre-fix/。
+- A02 说明：RELEASE 拒绝为同一实验字节的真实对照；未构造 experiment=false 包；默认 RELEASE resolver 拒绝注册（size=0、current 抛错）。A03 experiment mismatch 未新造反例（任务书豁免，历史回归证据由 A11 承接）。A07 零档恢复仅作受控设计对照（通用 API 接受 0.1 正权，设计值断言固定包 RECORD=0），不冒称验证器拒绝。
+- 变更范围：新增测试 1 文件 + evidence/cp2-a/** + EVENTS 追加；config/tools/packages/apps/docs/其他 tests/根配置零差异。
+- 同步状态：本事件随 K1 提交推送并按门禁独立 ls-remote + 读回核验后进入 K2；网络中断即 GITHUB_SYNC_PENDING 并停止 K2。
+- 状态：CP2A_K1_LOCAL_DONE。剩余：K2（A11 verify:be001 全量历史回归、A12 固定产物复现）、CP2A 报告与矩阵。

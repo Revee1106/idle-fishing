@@ -1,0 +1,167 @@
+{
+  "id": "A03-missing-collection",
+  "expected": {
+    "code": "COLLECTION_MISSING",
+    "path": "/manifest/collections",
+    "noHashNoise": false
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "config.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections",
+      "code": "COLLECTION_COUNT",
+      "message": "expected 22 collections, got 21",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections",
+      "code": "COLLECTION_MISSING",
+      "message": "missing collection achievements",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/0/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected achievements at index 0",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/1/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected baits at index 1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/10/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected populations at index 10",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/11/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected positions at index 11",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/12/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected regions at index 12",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/13/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected rewards at index 13",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/14/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected rods at index 14",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/15/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected rules at index 15",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/16/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected slots at index 16",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/17/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected species at index 17",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/18/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected tanks at index 18",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/19/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected warehouse at index 19",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/2/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected cosmetics at index 2",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/20/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected weather at index 20",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/3/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected discoveries at index 3",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/4/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected environment at index 4",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/5/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected events at index 5",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/6/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected initial at index 6",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/7/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected lines at index 7",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/8/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected offers at index 8",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/9/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected pity at index 9",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "manifest.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

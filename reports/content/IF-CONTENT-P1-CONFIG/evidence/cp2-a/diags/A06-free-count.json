@@ -1,0 +1,29 @@
+{
+  "id": "A06-free-count",
+  "expected": {
+    "code": "CFG02_FREE_BAIT_COUNT",
+    "path": "/config/baits",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/baits",
+      "code": "CFG02_FREE_BAIT_COUNT",
+      "message": "expected exactly one FREE bait, got 2",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/offers/offer.bait.worm/item/id",
+      "code": "CFG07_FREE_BAIT_OFFER",
+      "message": "FREE bait cannot be sold",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

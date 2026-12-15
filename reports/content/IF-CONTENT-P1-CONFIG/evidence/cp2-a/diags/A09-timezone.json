@@ -1,0 +1,23 @@
+{
+  "id": "A09-timezone",
+  "expected": {
+    "code": "CFG08_TIMEZONE",
+    "path": "/config/ads/quotaTimezoneOffsetMinutes",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/ads/quotaTimezoneOffsetMinutes",
+      "code": "CFG08_TIMEZONE",
+      "message": "business day must use fixed UTC+8 (480)",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

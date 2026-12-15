@@ -1,0 +1,23 @@
+{
+  "id": "A09-stage-work",
+  "expected": {
+    "code": "CFG04_STAGE_WORK",
+    "path": "/config/timing/prepare",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/timing/prepare",
+      "code": "CFG04_STAGE_WORK",
+      "message": "prepare work cannot be quantized to safe micro-units (unquantizable)",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

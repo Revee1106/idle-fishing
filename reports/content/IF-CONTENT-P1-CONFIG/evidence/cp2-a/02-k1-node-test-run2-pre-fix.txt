@@ -1,0 +1,78 @@
+本文件为 CP2-A 专项测试第二次运行（修正迭代 2 前）原始输出，保留真实迭代证据。
+运行时点：2026-12-15 10:29 Asia/Taipei
+EXIT=1（2 失败：CFG07 容量链路径派生、wait-rate 溢出阈值量级不足）
+============================================================
+✔ A01 fixed pack validates SIMULATOR ok=true with only the experiment warning (283.4399ms)
+✔ A02 RELEASE rejects the experimental pack and default RELEASE resolver refuses it (246.736ms)
+✔ A03 strict JSON duplicate keys and malformed text are rejected with exact diagnostics (21.6146ms)
+✔ A03 content tamper without hash recompute is caught by CONTENT_HASH_MISMATCH (83.7257ms)
+✔ A03 collection sha256 / count tamper is caught with exact collection paths (110.4693ms)
+✔ A03 total contentHash tamper, missing/duplicate-order collections and identity drift are rejected (431.6895ms)
+✔ A03 fixed pack canonical text and UTF-16 collection order are stable (12.6683ms)
+✔ A04 missing references, id/key drift, required/unknown fields and schema types are rejected (158.4378ms)
+✔ A04 tanks spaceUnits: numeric 30 rejected (SCHEMA_TYPE) while Nat string "30" is legal (88.0321ms)
+✖ A05 warehouse/slot chains and achievement stage orders reject structural drift (128.5599ms)
+✔ A05 fixed chains, tank bounds and achievement orders remain the legal positive baseline (9.4307ms)
+✔ A06 free bait identity, initial geometry and shop boundaries reject drift (372.8056ms)
+✔ A06 fixed initial selection and free-bait path remain legal (11.7714ms)
+✔ A07 weight bands and normal-color rules reject structural drift (349.7616ms)
+✔ A07 fixed bands/zero-bans/resource keys match the approved design (design assertions) (33.1494ms)
+✔ A07 controlled counter-example: restoring a banned grade is API-legal but violates the design value (59.1585ms)
+✔ A08 condition scope, reward cycles, event scope and pity targets reject drift (253.7963ms)
+✔ A08 day-phase gaps, weather weights and event durations reject drift (CFG06) (129.6301ms)
+✔ A08 fixed events/pity/rewards structure matches the approved design (design assertions) (9.3446ms)
+✔ A09 dormant ads, offline tiers, persistence and inventory boundaries reject drift (432.3028ms)
+✖ A09 timing order, curve order and certification negatives reject drift (CFG04) (341.7636ms)
+✔ A10 resolver lifecycle, idempotency and same-version different-hash rejection (182.6564ms)
+✔ A10 legal multi-version switching works in-memory without persisting new packs (120.5557ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 21
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4402.8423
+
+✖ failing tests:
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:366:1
+✖ A05 warehouse/slot chains and achievement stage orders reject structural drift (128.5599ms)
+  AssertionError [ERR_ASSERTION]: A05-chain-capacity: expected CFG07_CHAIN_CAPACITY at /config/warehouse/wh.60/capacity; got ["ERROR:CFG07_CHAIN_CAPACITY@/config/initial/wh.60/capacity","WARNING:CFG_WARN_EXPERIMENT_PACK@/manifest/experiment"]
+      at expectNegativePack (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:121:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:375:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:741:1
+✖ A09 timing order, curve order and certification negatives reject drift (CFG04) (341.7636ms)
+  AssertionError [ERR_ASSERTION]: A09-wait-rate: expected ok=false; issues=["WARNING:CFG_WARN_EXPERIMENT_PACK@/manifest/experiment"]
+  
+  true !== false
+  
+      at expectNegativePack (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:118:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:758:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

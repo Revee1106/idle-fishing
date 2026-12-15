@@ -1,0 +1,23 @@
+{
+  "id": "A06-consumable-price",
+  "expected": {
+    "code": "CFG07_REFERENCE_PRICE",
+    "path": "/config/offers/offer.bait.corn/priceGold",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/offers/offer.bait.corn/priceGold",
+      "code": "CFG07_REFERENCE_PRICE",
+      "message": "consumable offer price must equal bait.referenceGold",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A03-schema-unsupported",
+  "expected": {
+    "code": "VERSION_UNSUPPORTED",
+    "path": "/config/version/schemaVersion",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/version/schemaVersion",
+      "code": "VERSION_UNSUPPORTED",
+      "message": "schemaVersion 2 is not supported",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

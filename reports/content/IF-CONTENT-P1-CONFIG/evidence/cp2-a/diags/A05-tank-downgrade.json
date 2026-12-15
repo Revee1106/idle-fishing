@@ -1,0 +1,23 @@
+{
+  "id": "A05-tank-downgrade",
+  "expected": {
+    "code": "CFG10_TANK_DOWNGRADE",
+    "path": "/config/tanks/tank.medium/upgradeFromIds",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/tanks/tank.medium/upgradeFromIds",
+      "code": "CFG10_TANK_DOWNGRADE",
+      "message": "upgraded tank must not reduce space",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A09-sustain-certification",
+  "expected": {
+    "code": "CFG04_PHYSICAL",
+    "path": "/config/species/sp.qingyu/combat/sustainExponent",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.qingyu/combat/sustainExponent",
+      "code": "CFG04_PHYSICAL",
+      "message": "SUSTAIN_POW_UNREPRESENTABLE endpoint=min weightG=100 wRef=3000 sustainExponent=5000 sustainN=12 forceReferenceN=30 C_min=0.95 C_max=1.55 control=1.55 r=0.03333333333333333 pow=0",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

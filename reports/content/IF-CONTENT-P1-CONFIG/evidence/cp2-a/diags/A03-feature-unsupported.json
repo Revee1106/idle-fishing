@@ -1,0 +1,23 @@
+{
+  "id": "A03-feature-unsupported",
+  "expected": {
+    "code": "FEATURE_UNSUPPORTED",
+    "path": "/manifest/enabledFeatures/0",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/manifest/enabledFeatures/0",
+      "code": "FEATURE_UNSUPPORTED",
+      "message": "feature feat.p1.preview is not enabled in P0",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

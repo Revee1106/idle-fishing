@@ -1,0 +1,34 @@
+{
+  "id": "A03-content-tamper",
+  "expected": {
+    "code": "CONTENT_HASH_MISMATCH",
+    "noHashNoise": false
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "config.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/6/sha256",
+      "code": "COLLECTION_HASH_MISMATCH",
+      "message": "collection digest mismatch",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "manifest.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

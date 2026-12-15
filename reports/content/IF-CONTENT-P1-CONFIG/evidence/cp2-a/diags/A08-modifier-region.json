@@ -1,0 +1,29 @@
+{
+  "id": "A08-modifier-region",
+  "expected": {
+    "code": "CFG01_EVENT_SCOPE",
+    "path": "/config/events/event.pond.school/modifiers/0/regionId",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/events/event.pond.school/modifiers/0/positionId",
+      "code": "CFG01_EVENT_SCOPE",
+      "message": "modifier position must belong to the modifier region",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/events/event.pond.school/modifiers/0/regionId",
+      "code": "CFG01_EVENT_SCOPE",
+      "message": "modifier region must match the event region",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

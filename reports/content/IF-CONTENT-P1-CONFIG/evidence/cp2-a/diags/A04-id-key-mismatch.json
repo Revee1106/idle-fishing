@@ -1,0 +1,23 @@
+{
+  "id": "A04-id-key-mismatch",
+  "expected": {
+    "code": "CFG01_ID_KEY_MISMATCH",
+    "path": "/config/rods/rod.bamboo/id",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/rods/rod.bamboo/id",
+      "code": "CFG01_ID_KEY_MISMATCH",
+      "message": "id must equal dictionary key \"rod.bamboo\"",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

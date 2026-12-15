@@ -1,0 +1,23 @@
+{
+  "id": "A06-free-price",
+  "expected": {
+    "code": "CFG02_FREE_BAIT_PRICE",
+    "path": "/config/baits/bait.free/referenceGold",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/baits/bait.free/referenceGold",
+      "code": "CFG02_FREE_BAIT_PRICE",
+      "message": "FREE bait referenceGold must be 0",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

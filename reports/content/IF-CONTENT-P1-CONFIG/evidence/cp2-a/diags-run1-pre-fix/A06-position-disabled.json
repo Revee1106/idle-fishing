@@ -1,0 +1,23 @@
+{
+  "id": "A06-position-disabled",
+  "expected": {
+    "code": "CFG02_INITIAL_DISABLED",
+    "path": "/config/initial/positionId",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/initial/positionId",
+      "code": "CFG02_INITIAL_DISABLED",
+      "message": "initial position must be enabled",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

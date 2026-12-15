@@ -1,0 +1,23 @@
+{
+  "id": "A03-legacy-unmapped",
+  "expected": {
+    "code": "LEGACY_RULESET_UNMAPPED",
+    "path": "/manifest/legacyRulesetVersion",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    },
+    {
+      "path": "/manifest/legacyRulesetVersion",
+      "code": "LEGACY_RULESET_UNMAPPED",
+      "message": "no explicit mapping for legacy.ifp1.v0",
+      "severity": "ERROR"
+    }
+  ]
+}

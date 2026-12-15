@@ -1,0 +1,23 @@
+{
+  "id": "A08-pity-normal-rod",
+  "expected": {
+    "code": "CFG10_PITY_TARGET",
+    "path": "/config/pity/pity.sunk.rod/targetEquipmentId",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/pity/pity.sunk.rod/targetEquipmentId",
+      "code": "CFG10_PITY_TARGET",
+      "message": "pity equipment target must be a special rod",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

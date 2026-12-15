@@ -1,0 +1,23 @@
+{
+  "id": "A07-band-order",
+  "expected": {
+    "code": "CFG03_BAND_ORDER",
+    "path": "/config/species/sp.liyu/bands/0/grade",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.liyu/bands/0/grade",
+      "code": "CFG03_BAND_ORDER",
+      "message": "expected grade TINY",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "A02",
+  "expected": "CONFIG_INVALID + CFG_RELEASE_EXPERIMENT, no snapshot; SIMULATOR control ok",
+  "releaseOk": false,
+  "issues": [
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_RELEASE_EXPERIMENT",
+      "message": "RELEASE must not activate experimental packs",
+      "severity": "ERROR"
+    }
+  ]
+}

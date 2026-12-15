@@ -1,0 +1,23 @@
+{
+  "id": "A09-ad-duration",
+  "expected": {
+    "code": "CFG08_AD_DURATION",
+    "path": "/config/ads/speedDurationMs",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/ads/speedDurationMs",
+      "code": "CFG08_AD_DURATION",
+      "message": "speed duration must be positive",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

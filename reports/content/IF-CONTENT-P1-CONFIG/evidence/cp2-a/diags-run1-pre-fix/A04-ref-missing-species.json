@@ -1,0 +1,23 @@
+{
+  "id": "A04-ref-missing-species",
+  "expected": {
+    "code": "REF_MISSING",
+    "path": "/config/populations/pop.p1.maisui/speciesId",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/populations/pop.p1.maisui/speciesId",
+      "code": "REF_MISSING",
+      "message": "species \"sp.ghost\" does not exist",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

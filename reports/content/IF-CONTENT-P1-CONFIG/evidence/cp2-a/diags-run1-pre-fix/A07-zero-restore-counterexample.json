@@ -1,0 +1,13 @@
+{
+  "id": "A07-zero-restore-counterexample",
+  "expected": "generic ConfigApi accepts the positive weight (design deviation only, not validator rejection)",
+  "ok": true,
+  "issues": [
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

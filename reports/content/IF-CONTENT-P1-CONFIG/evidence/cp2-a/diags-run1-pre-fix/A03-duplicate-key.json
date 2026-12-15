@@ -1,0 +1,16 @@
+{
+  "id": "A03-duplicate-key",
+  "expected": {
+    "code": "JSON_DUPLICATE_KEY",
+    "path": "/manifestJson/experiment"
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/manifestJson/experiment",
+      "code": "JSON_DUPLICATE_KEY",
+      "message": "duplicate object key \"experiment\"",
+      "severity": "ERROR"
+    }
+  ]
+}

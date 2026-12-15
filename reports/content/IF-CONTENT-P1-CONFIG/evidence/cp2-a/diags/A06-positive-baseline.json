@@ -1,0 +1,14 @@
+{
+  "id": "A06-positive-baseline",
+  "expected": "fixed initial selection and FREE bait legal",
+  "initial": {
+    "freeBaitId": "bait.free",
+    "gold": "0",
+    "lineId": "line.nylon",
+    "positionId": "pos.p1",
+    "regionId": "region.pond",
+    "rodId": "rod.bamboo",
+    "slotTierId": "slot.1",
+    "warehouseTierId": "wh.30"
+  }
+}

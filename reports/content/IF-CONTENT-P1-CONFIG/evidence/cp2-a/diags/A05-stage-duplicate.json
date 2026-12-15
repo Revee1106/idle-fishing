@@ -1,0 +1,23 @@
+{
+  "id": "A05-stage-duplicate",
+  "expected": {
+    "code": "CFG10_ACHIEVEMENT_STAGE",
+    "path": "/config/achievements",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/achievements",
+      "code": "CFG10_ACHIEVEMENT_STAGE",
+      "message": "stage orders in group ach.stage.successes must be consecutive 0..n-1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

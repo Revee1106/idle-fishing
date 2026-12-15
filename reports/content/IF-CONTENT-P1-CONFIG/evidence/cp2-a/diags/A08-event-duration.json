@@ -1,0 +1,23 @@
+{
+  "id": "A08-event-duration",
+  "expected": {
+    "code": "CFG06_EVENT_DURATION",
+    "path": "/config/events/event.pond.school/durationGameMs",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/events/event.pond.school/durationGameMs",
+      "code": "CFG06_EVENT_DURATION",
+      "message": "event duration must be positive",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

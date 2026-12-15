@@ -1,0 +1,23 @@
+{
+  "id": "A09-ad-extension-cap",
+  "expected": {
+    "code": "CFG08_AD_EXTENSION_CAP",
+    "path": "/config/ads/extensionMs",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/ads/extensionMs",
+      "code": "CFG08_AD_EXTENSION_CAP",
+      "message": "extension cannot exceed the remaining allowance cap",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

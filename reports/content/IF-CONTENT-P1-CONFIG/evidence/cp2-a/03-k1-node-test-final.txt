@@ -1,0 +1,37 @@
+IF-CONTENT-P1-CONFIG · CP2-A · K1 专项测试最终运行原始输出（A01–A10）
+运行时点：2026-12-15 10:30 Asia/Taipei（UTC 2026-12-15T02:30Z）
+命令：node --test --test-reporter=spec tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs
+node=v24.20.0 npm=11.4.2；EXIT=0；tests=23 pass=23 fail=0
+说明：脚本修正迭代及首跑失败原始输出见 02-k1-node-test-run1-pre-fix.txt 与 02-k1-node-test-run2-pre-fix.txt（按任务书保留，不得冒充最终结果）。
+============================================================
+✔ A01 fixed pack validates SIMULATOR ok=true with only the experiment warning (515.2015ms)
+✔ A02 RELEASE rejects the experimental pack and default RELEASE resolver refuses it (246.5007ms)
+✔ A03 strict JSON duplicate keys and malformed text are rejected with exact diagnostics (21.6947ms)
+✔ A03 content tamper without hash recompute is caught by CONTENT_HASH_MISMATCH (76.5633ms)
+✔ A03 collection sha256 / count tamper is caught with exact collection paths (121.0029ms)
+✔ A03 total contentHash tamper, missing/duplicate-order collections and identity drift are rejected (397.3506ms)
+✔ A03 fixed pack canonical text and UTF-16 collection order are stable (13.0375ms)
+✔ A04 missing references, id/key drift, required/unknown fields and schema types are rejected (187.7279ms)
+✔ A04 tanks spaceUnits: numeric 30 rejected (SCHEMA_TYPE) while Nat string "30" is legal (302.3416ms)
+✔ A05 warehouse/slot chains and achievement stage orders reject structural drift (658.9577ms)
+✔ A05 fixed chains, tank bounds and achievement orders remain the legal positive baseline (12.5603ms)
+✔ A06 free bait identity, initial geometry and shop boundaries reject drift (1270.5232ms)
+✔ A06 fixed initial selection and free-bait path remain legal (16.1249ms)
+✔ A07 weight bands and normal-color rules reject structural drift (744.6449ms)
+✔ A07 fixed bands/zero-bans/resource keys match the approved design (design assertions) (27.121ms)
+✔ A07 controlled counter-example: restoring a banned grade is API-legal but violates the design value (136.021ms)
+✔ A08 condition scope, reward cycles, event scope and pity targets reject drift (535.1642ms)
+✔ A08 day-phase gaps, weather weights and event durations reject drift (CFG06) (247.825ms)
+✔ A08 fixed events/pity/rewards structure matches the approved design (design assertions) (17.8373ms)
+✔ A09 dormant ads, offline tiers, persistence and inventory boundaries reject drift (494.6998ms)
+✔ A09 timing order, curve order and certification negatives reject drift (CFG04) (382.633ms)
+✔ A10 resolver lifecycle, idempotency and same-version different-hash rejection (252.9515ms)
+✔ A10 legal multi-version switching works in-memory without persisting new packs (318.6517ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7876.2007

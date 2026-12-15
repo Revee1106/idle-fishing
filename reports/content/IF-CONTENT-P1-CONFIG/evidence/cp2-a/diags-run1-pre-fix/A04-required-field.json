@@ -1,0 +1,23 @@
+{
+  "id": "A04-required-field",
+  "expected": {
+    "code": "SCHEMA_REQUIRED",
+    "path": "/config/timing/cast",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/timing/cast",
+      "code": "SCHEMA_REQUIRED",
+      "message": "missing required field cast",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A09-duration-order",
+  "expected": {
+    "code": "CFG04_DURATION_ORDER",
+    "path": "/config/timing/cast/minRealMs",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/timing/cast/minRealMs",
+      "code": "CFG04_DURATION_ORDER",
+      "message": "minRealMs must not exceed maxActiveMs",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A05-tank-zero-space",
+  "expected": {
+    "code": "CFG10_TANK_SPACE",
+    "path": "/config/tanks/tank.small/spaceUnits",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/tanks/tank.small/spaceUnits",
+      "code": "CFG10_TANK_SPACE",
+      "message": "tank spaceUnits must be positive",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

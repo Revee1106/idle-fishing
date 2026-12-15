@@ -1,0 +1,33 @@
+{
+  "id": "A05-positive-baseline",
+  "expected": "fixed chains/tanks/stage orders legal",
+  "warehouse": [
+    30,
+    60,
+    120,
+    240
+  ],
+  "slots": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tankSpaces": [
+    30,
+    60,
+    120,
+    240
+  ],
+  "groups": {
+    "ach.stage.successes": [
+      0,
+      1,
+      2
+    ],
+    "ach.stage.species": [
+      0,
+      1
+    ]
+  }
+}

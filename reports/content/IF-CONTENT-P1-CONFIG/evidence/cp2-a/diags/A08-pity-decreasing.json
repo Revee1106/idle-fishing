@@ -1,0 +1,23 @@
+{
+  "id": "A08-pity-decreasing",
+  "expected": {
+    "code": "CFG10_PITY_CURVE",
+    "path": "/config/pity/pity.sunk.rod/curve/points/3/y",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/pity/pity.sunk.rod/curve/points/3/y",
+      "code": "CFG10_PITY_CURVE",
+      "message": "pity curve must not decrease",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

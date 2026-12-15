@@ -1,0 +1,29 @@
+{
+  "id": "A08-condition-scope",
+  "expected": {
+    "code": "CFG05_CONDITION_SCOPE",
+    "path": "/config/regions/region.pond/unlockCondition/children/0",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/regions/region.pond/unlockCondition",
+      "code": "CFG02_INITIAL_CONDITION",
+      "message": "initial region unlock condition must hold for a new player",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/regions/region.pond/unlockCondition/children/0",
+      "code": "CFG05_CONDITION_SCOPE",
+      "message": "condition type FISH_COLOR is not allowed in REGION_UNLOCK scope",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

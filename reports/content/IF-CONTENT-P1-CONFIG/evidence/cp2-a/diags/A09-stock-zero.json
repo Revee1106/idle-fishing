@@ -1,0 +1,23 @@
+{
+  "id": "A09-stock-zero",
+  "expected": {
+    "code": "CFG09_STOCK",
+    "path": "/config/inventory/baitStockLimit",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/inventory/baitStockLimit",
+      "code": "CFG09_STOCK",
+      "message": "baitStockLimit must be >= 1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

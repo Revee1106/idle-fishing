@@ -1,0 +1,23 @@
+{
+  "id": "A06-line-length",
+  "expected": {
+    "code": "CFG02_LINE_LENGTH",
+    "path": "/config/initial/lineId",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/initial/lineId",
+      "code": "CFG02_LINE_LENGTH",
+      "message": "required line 5.099019513592785 exceeds effective line 4.5",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

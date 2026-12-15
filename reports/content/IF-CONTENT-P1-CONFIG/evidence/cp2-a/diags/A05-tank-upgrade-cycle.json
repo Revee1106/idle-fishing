@@ -1,0 +1,35 @@
+{
+  "id": "A05-tank-upgrade-cycle",
+  "expected": {
+    "code": "CFG10_TANK_CYCLE",
+    "path": "/config/tanks",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/tanks",
+      "code": "CFG10_TANK_CYCLE",
+      "message": "tank upgrade cycle: tank.large -> tank.medium -> tank.large",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/tanks/tank.medium/upgradeFromIds",
+      "code": "CFG10_TANK_DOWNGRADE",
+      "message": "upgraded tank must not reduce max weight",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/tanks/tank.medium/upgradeFromIds",
+      "code": "CFG10_TANK_DOWNGRADE",
+      "message": "upgraded tank must not reduce space",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "A05-slot-fork",
+  "expected": {
+    "code": "CFG07_CHAIN_FORK",
+    "path": "/config/initial/slot.1",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/initial/slot.1",
+      "code": "CFG07_CHAIN_FORK",
+      "message": "slot chain must not fork at slot.1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/initial/slot.3",
+      "code": "CFG07_CHAIN_UNREACHABLE",
+      "message": "slot tier is not reachable from the chain root",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/initial/slot.4",
+      "code": "CFG07_CHAIN_UNREACHABLE",
+      "message": "slot tier is not reachable from the chain root",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

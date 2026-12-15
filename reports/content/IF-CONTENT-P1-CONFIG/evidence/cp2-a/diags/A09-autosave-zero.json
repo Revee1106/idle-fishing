@@ -1,0 +1,23 @@
+{
+  "id": "A09-autosave-zero",
+  "expected": {
+    "code": "CFG09_PERSISTENCE",
+    "path": "/config/persistence/autoSaveIntervalMs",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/persistence/autoSaveIntervalMs",
+      "code": "CFG09_PERSISTENCE",
+      "message": "autoSaveIntervalMs must be positive",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A04-unknown-field",
+  "expected": {
+    "code": "SCHEMA_UNKNOWN_FIELD",
+    "path": "/config/rods/rod.bamboo/extraField",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/rods/rod.bamboo/extraField",
+      "code": "SCHEMA_UNKNOWN_FIELD",
+      "message": "unknown field extraField",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+本文件为 CP2-A 专项测试首跑（修正前）原始输出，按任务书保留原始失败证据，不得冒充最终结果。
+运行时点：2026-12-15 10:28 Asia/Taipei
+EXIT=1（6 失败，均为测试脚本对固定契约的表述错误：canonical 键序、null 原型比较、stage-work clamp 语义）
+============================================================
+✔ A01 fixed pack validates SIMULATOR ok=true with only the experiment warning (247.862ms)
+✔ A02 RELEASE rejects the experimental pack and default RELEASE resolver refuses it (172.0421ms)
+✔ A03 strict JSON duplicate keys and malformed text are rejected with exact diagnostics (19.5193ms)
+✔ A03 content tamper without hash recompute is caught by CONTENT_HASH_MISMATCH (72.7204ms)
+✔ A03 collection sha256 / count tamper is caught with exact collection paths (165.9189ms)
+✔ A03 total contentHash tamper, missing/duplicate-order collections and identity drift are rejected (870.0437ms)
+✔ A03 fixed pack canonical text and UTF-16 collection order are stable (27.1311ms)
+✔ A04 missing references, id/key drift, required/unknown fields and schema types are rejected (256.4735ms)
+✔ A04 tanks spaceUnits: numeric 30 rejected (SCHEMA_TYPE) while Nat string "30" is legal (150.2688ms)
+✖ A05 warehouse/slot chains and achievement stage orders reject structural drift (185.9104ms)
+✔ A05 fixed chains, tank bounds and achievement orders remain the legal positive baseline (10.5451ms)
+✖ A06 free bait identity, initial geometry and shop boundaries reject drift (615.0177ms)
+✖ A06 fixed initial selection and free-bait path remain legal (26.4448ms)
+✔ A07 weight bands and normal-color rules reject structural drift (533.5831ms)
+✔ A07 fixed bands/zero-bans/resource keys match the approved design (design assertions) (13.5504ms)
+✔ A07 controlled counter-example: restoring a banned grade is API-legal but violates the design value (69.7691ms)
+✔ A08 condition scope, reward cycles, event scope and pity targets reject drift (473.4432ms)
+✔ A08 day-phase gaps, weather weights and event durations reject drift (CFG06) (274.5272ms)
+✖ A08 fixed events/pity/rewards structure matches the approved design (design assertions) (9.9041ms)
+✖ A09 dormant ads, offline tiers, persistence and inventory boundaries reject drift (8.4307ms)
+✖ A09 timing order, curve order and certification negatives reject drift (CFG04) (216.7956ms)
+✔ A10 resolver lifecycle, idempotency and same-version different-hash rejection (191.6117ms)
+✔ A10 legal multi-version switching works in-memory without persisting new packs (259.3446ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 17
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5266.946
+
+✖ failing tests:
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:365:1
+✖ A05 warehouse/slot chains and achievement stage orders reject structural drift (185.9104ms)
+  AssertionError [ERR_ASSERTION]: A05-chain-fork: expected CFG07_CHAIN_FORK at /config/warehouse/wh.30; got ["ERROR:CFG07_CHAIN_FORK@/config/initial/wh.30","ERROR:CFG07_CHAIN_UNREACHABLE@/config/initial/wh.60","WARNING:CFG_WARN_EXPERIMENT_PACK@/manifest/experiment"]
+      at expectNegativePack (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:120:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:370:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:426:1
+✖ A06 free bait identity, initial geometry and shop boundaries reject drift (615.0177ms)
+  AssertionError [ERR_ASSERTION]: A06-duplicate-offer: expected CFG07_DUPLICATE_OFFER at /config/offers/offer.bait.corn; got ["ERROR:CFG07_REFERENCE_PRICE@/config/offers/offer.bait.corn/priceGold","ERROR:CFG07_DUPLICATE_OFFER@/config/offers/offer.bait.worm","WARNING:CFG_WARN_EXPERIMENT_PACK@/manifest/experiment"]
+      at expectNegativePack (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:120:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:456:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:466:1
+✖ A06 fixed initial selection and free-bait path remain legal (26.4448ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  - {
+      freeBaitId: 'bait.free',
+      gold: '0',
+      lineId: 'line.nylon',
+      positionId: 'pos.p1',
+      regionId: 'region.pond',
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:468:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { freeBaitId: 'bait.free', gold: '0', lineId: 'line.nylon', positionId: 'pos.p1', regionId: 'region.pond', rodId: 'rod.bamboo', slotTierId: 'slot.1', warehouseTierId: 'wh.30' },
+    expected: { regionId: 'region.pond', positionId: 'pos.p1', rodId: 'rod.bamboo', lineId: 'line.nylon', freeBaitId: 'bait.free', warehouseTierId: 'wh.30', slotTierId: 'slot.1', gold: '0' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:637:1
+✖ A08 fixed events/pity/rewards structure matches the approved design (design assertions) (9.9041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  - {
+      children: [
+  +     [Object: null prototype] {
+  -     {
+          id: 'region.reservoir',
+          type: 'CURRENT_REGION'
+        },
+  +     [Object: null prototype] {
+  -     {
+          type: 'OUTCOME',
+          value: 'SUCCESS'
+        },
+  +     [Object: null prototype] {
+  +       child: [Object: null prototype] {
+  -     {
+  -       child: {
+            id: 'rod.sunk',
+            type: 'EQUIPMENT_OWNED'
+          },
+          type: 'NOT'
+        }
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:647:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { children: [ [Object], [Object], [Object] ], type: 'ALL' },
+    expected: { type: 'ALL', children: [ [Object], [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:691:1
+✖ A09 dormant ads, offline tiers, persistence and inventory boundaries reject drift (8.4307ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  +   baitSupply: [Object: null prototype] {},
+  - {
+  -   baitSupply: {},
+      extensionDailyLimit: 0,
+      extensionMs: 1800000,
+      goldCap: '0',
+      goldClaimWindowMs: 86400000,
+      goldRate: 0,
+  
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:693:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { baitSupply: {}, extensionDailyLimit: 0, extensionMs: 1800000, goldCap: '0', goldClaimWindowMs: 86400000, goldRate: 0, quotaTimezoneOffsetMinutes: 480, requestTimeoutMs: 60000, resetDailyLimit: 0, speedDailyLimit: 0, speedDurationMs: 1800000, speedMultiplier: 1 },
+    expected: { speedMultiplier: 1, speedDurationMs: 1800000, speedDailyLimit: 0, extensionMs: 1800000, extensionDailyLimit: 0, goldRate: 0, goldCap: '0', goldClaimWindowMs: 86400000, requestTimeoutMs: 60000, baitSupply: {}, resetDailyLimit: 0, quotaTimezoneOffsetMinutes: 480 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\content\if-content-p1\config\cp2-a\cp2-a.test.mjs:740:1
+✖ A09 timing order, curve order and certification negatives reject drift (CFG04) (216.7956ms)
+  AssertionError [ERR_ASSERTION]: A09-stage-work: expected ok=false; issues=["WARNING:CFG_WARN_EXPERIMENT_PACK@/manifest/experiment"]
+  
+  true !== false
+  
+      at expectNegativePack (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:117:10)
+      at TestContext.<anonymous> (file:///E:/idle-fishing-content/tests/content/if-content-p1/config/cp2-a/cp2-a.test.mjs:753:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

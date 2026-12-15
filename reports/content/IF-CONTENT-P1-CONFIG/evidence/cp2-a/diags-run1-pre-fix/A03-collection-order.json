@@ -1,0 +1,41 @@
+{
+  "id": "A03-collection-order",
+  "expected": {
+    "code": "COLLECTION_ORDER",
+    "path": "/manifest/collections/0/collection",
+    "noHashNoise": false
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "config.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/0/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected achievements at index 0",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/collections/1/collection",
+      "code": "COLLECTION_ORDER",
+      "message": "expected baits at index 1",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/contentHash",
+      "code": "CONTENT_HASH_MISMATCH",
+      "message": "manifest.contentHash does not match computed contentHash",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

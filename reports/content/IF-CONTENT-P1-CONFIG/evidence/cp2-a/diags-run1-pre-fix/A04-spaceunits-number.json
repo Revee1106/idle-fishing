@@ -1,0 +1,23 @@
+{
+  "id": "A04-spaceunits-number",
+  "expected": {
+    "code": "SCHEMA_TYPE",
+    "path": "/config/tanks/tank.small/spaceUnits",
+    "noHashNoise": false
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/tanks/tank.small/spaceUnits",
+      "code": "SCHEMA_TYPE",
+      "message": "expected string",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "A07-shape-alpha",
+  "expected": {
+    "code": "CFG03_SHAPE_ALPHA",
+    "path": "/config/species/sp.pangpi/bands/0/shapeAlpha",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.pangpi/bands/0/shapeAlpha",
+      "code": "CFG03_SHAPE_ALPHA",
+      "message": "shapeAlpha must be positive",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "A04-spaceunits-string-control",
+  "label": "tanks spaceUnits as Nat string control",
+  "expected": "ok=true, ERROR=0, only CFG_WARN_EXPERIMENT_PACK",
+  "ok": true,
+  "issues": [
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

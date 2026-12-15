@@ -1,0 +1,16 @@
+{
+  "id": "A10-multi-version",
+  "expected": "legal explicit switching in memory",
+  "versions": [
+    {
+      "configVersion": "ifp1.config.0.1.0",
+      "engineVersion": "engine.v0.3",
+      "schemaVersion": 1
+    },
+    {
+      "configVersion": "ifp1.config.0.1.1-test",
+      "engineVersion": "engine.v0.3",
+      "schemaVersion": 1
+    }
+  ]
+}

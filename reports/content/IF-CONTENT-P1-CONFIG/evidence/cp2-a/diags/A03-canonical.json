@@ -1,0 +1,30 @@
+{
+  "id": "A03-canonical",
+  "expected": "canonical text and UTF-16 order stable",
+  "canonicalConfigEqual": true,
+  "canonicalManifestEqual": true,
+  "order": [
+    "achievements",
+    "baits",
+    "cosmetics",
+    "discoveries",
+    "environment",
+    "events",
+    "initial",
+    "lines",
+    "offers",
+    "pity",
+    "populations",
+    "positions",
+    "regions",
+    "rewards",
+    "rods",
+    "rules",
+    "slots",
+    "species",
+    "tanks",
+    "warehouse",
+    "weather",
+    "world"
+  ]
+}

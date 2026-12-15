@@ -1,0 +1,17 @@
+{
+  "id": "A09-stage-work",
+  "expected": {
+    "code": "CFG04_STAGE_WORK",
+    "path": "/config/timing/fight",
+    "noHashNoise": true
+  },
+  "ok": true,
+  "issues": [
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

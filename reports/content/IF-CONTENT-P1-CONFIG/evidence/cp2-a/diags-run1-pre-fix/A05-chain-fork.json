@@ -1,0 +1,29 @@
+{
+  "id": "A05-chain-fork",
+  "expected": {
+    "code": "CFG07_CHAIN_FORK",
+    "path": "/config/warehouse/wh.30",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/initial/wh.30",
+      "code": "CFG07_CHAIN_FORK",
+      "message": "warehouse chain must not fork at wh.30",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/config/initial/wh.60",
+      "code": "CFG07_CHAIN_UNREACHABLE",
+      "message": "warehouse tier is not reachable from the chain root",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

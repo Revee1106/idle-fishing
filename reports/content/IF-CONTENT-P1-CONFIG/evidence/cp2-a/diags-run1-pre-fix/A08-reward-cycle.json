@@ -1,0 +1,23 @@
+{
+  "id": "A08-reward-cycle",
+  "expected": {
+    "code": "CFG05_REWARD_CYCLE",
+    "path": "/config/rewards",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/rewards",
+      "code": "CFG05_REWARD_CYCLE",
+      "message": "equipment conversion cycle: reward.dup.sunkrod -> reward.event.sunkrod -> reward.dup.sunkrod",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

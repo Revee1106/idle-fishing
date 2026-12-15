@@ -1,0 +1,23 @@
+{
+  "id": "A07-normal-color-weight",
+  "expected": {
+    "code": "CFG03_NORMAL_COLOR_WEIGHT",
+    "path": "/config/species/sp.liyu/colors",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/species/sp.liyu/colors",
+      "code": "CFG03_NORMAL_COLOR_WEIGHT",
+      "message": "normal color must have positive weight",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}

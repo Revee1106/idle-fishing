@@ -1,0 +1,23 @@
+{
+  "id": "A08-day-phase-gap",
+  "expected": {
+    "code": "CFG06_DAY_PHASE_GAP",
+    "path": "/config/world/dayPhases/1/startMinute",
+    "noHashNoise": true
+  },
+  "ok": false,
+  "issues": [
+    {
+      "path": "/config/world/dayPhases/1/startMinute",
+      "code": "CFG06_DAY_PHASE_GAP",
+      "message": "day phases must be contiguous",
+      "severity": "ERROR"
+    },
+    {
+      "path": "/manifest/experiment",
+      "code": "CFG_WARN_EXPERIMENT_PACK",
+      "message": "experimental pack accepted for non-release usage",
+      "severity": "WARNING"
+    }
+  ]
+}
