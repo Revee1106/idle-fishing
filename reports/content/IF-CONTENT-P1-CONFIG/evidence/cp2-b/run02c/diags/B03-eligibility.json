@@ -1,0 +1,23 @@
+{
+  "id": "B03-eligibility",
+  "mode": "WHITEBOX",
+  "provenance": "real commands + crafted personal-event hitting word; settles via real settleAttempt",
+  "pond": {
+    "pity": "5",
+    "rngUnchanged": true
+  },
+  "failure": {
+    "outcome": "FAILURE",
+    "pity": "7",
+    "rngUnchanged": true
+  },
+  "empty": {
+    "outcome": "EMPTY",
+    "pity": "8",
+    "rngUnchanged": true
+  },
+  "owned": {
+    "pity": "0",
+    "rngUnchanged": true
+  }
+}

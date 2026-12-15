@@ -1,0 +1,44 @@
+{
+  "id": "B05-environment",
+  "mode": "E2E",
+  "advancedMs": 1500000,
+  "pondInitial": {
+    "regionId": "region.pond",
+    "configVersion": "ifp1.config.0.1.0",
+    "weatherId": "overcast",
+    "nextWeatherAt": 642161,
+    "active": [],
+    "nextChecks": {
+      "event.pond.school": 210000
+    }
+  },
+  "pondAfter": {
+    "regionId": "region.pond",
+    "configVersion": "ifp1.config.0.1.0",
+    "weatherId": "sunny",
+    "nextWeatherAt": 1724033,
+    "active": [],
+    "nextChecks": {
+      "event.pond.school": 1410000
+    }
+  },
+  "reservoirAfter": {
+    "regionId": "region.reservoir",
+    "configVersion": "ifp1.config.0.1.0",
+    "weatherId": "overcast",
+    "nextWeatherAt": 1715688,
+    "active": [],
+    "nextChecks": {}
+  },
+  "pondKept": {
+    "regionId": "region.pond",
+    "configVersion": "ifp1.config.0.1.0",
+    "weatherId": "sunny",
+    "nextWeatherAt": 1724033,
+    "active": [],
+    "nextChecks": {
+      "event.pond.school": 1710000
+    }
+  },
+  "note": "shared weather.main; per-region independent runtime state advanced through real engine calls"
+}

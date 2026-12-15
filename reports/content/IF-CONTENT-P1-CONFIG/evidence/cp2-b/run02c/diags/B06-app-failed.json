@@ -1,0 +1,17 @@
+{
+  "id": "B06-app-failed",
+  "mode": "WHITEBOX",
+  "provenance": "real GameApplication + production engine + injected MemorySave FAILED outcome",
+  "control": {
+    "persistence": "READY",
+    "durableGold": "5",
+    "settlements": 1
+  },
+  "failing": {
+    "tick": "SAVE_IO",
+    "persistence": "FROZEN",
+    "durableGold": "0",
+    "candidatesReceived": 3,
+    "confirmedRevision": "2"
+  }
+}

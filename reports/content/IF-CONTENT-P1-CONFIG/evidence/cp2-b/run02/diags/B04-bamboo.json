@@ -1,0 +1,19 @@
+{
+  "id": "B04-bamboo",
+  "mode": "WHITEBOX",
+  "provenance": "real capture() plans; level-2 purchase via real BUY for the other-rod control",
+  "positive": {
+    "achievements": [
+      "ach.bamboo.challenge",
+      "ach.first.catch"
+    ],
+    "ownedRods": [
+      "rod.bamboo",
+      "rod.heritage"
+    ]
+  },
+  "below999": false,
+  "otherRod": false,
+  "otherSpecies": false,
+  "failure": false
+}

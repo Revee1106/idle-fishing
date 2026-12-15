@@ -1,0 +1,34 @@
+{
+  "id": "B06-settlement-buckets",
+  "mode": "WHITEBOX",
+  "provenance": "real capture() plan; settlement via real settleAttempt",
+  "buckets": {
+    "fish": [
+      "cp2b.test.epoch:fish:1"
+    ],
+    "archives": [
+      "cp2b.test.epoch:archive:1"
+    ],
+    "claims": [
+      "[\"firstSpecies\",\"sp.liyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+      "[\"achievement\",\"ach.bamboo.challenge\"]",
+      "[\"achievement\",\"ach.first.catch\"]"
+    ],
+    "achievements": [
+      "ach.bamboo.challenge",
+      "ach.first.catch"
+    ],
+    "ownedRods": [
+      "rod.bamboo",
+      "rod.heritage"
+    ],
+    "pity": {},
+    "rngPersonalEventUnchanged": true,
+    "ledgerSum": "5",
+    "gold": "5",
+    "terminalWatermark": "1",
+    "mustCommit": true
+  },
+  "replay": "STALE_COMMAND"
+}

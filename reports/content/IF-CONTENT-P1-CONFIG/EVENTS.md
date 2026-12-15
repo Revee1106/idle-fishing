@@ -314,3 +314,18 @@
 - 变更范围：新增 tests/content/if-content-p1/runtime/cp2-b/** 与 evidence/cp2-b/run01/**；config/tools/packages/apps/docs/其他 tests/根配置零差异（构建产物 dist 不跟踪）。
 - 同步：本事件随 K1 提交推送并独立 ls-remote + fetch 读回；完成前 GITHUB_SYNC_PENDING，不得进入 K2。
 - 状态：CP2B_K1_LOCAL_DONE。剩余：K2（B03 保底/B04 成就/B05 事件/B06 原子性）、K3（B07 广告/B08 存档/B10 交付）。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-K2-DELIVERY-01 · 2026-12-15 12:35 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B 检查点 K2 交付（B03 保底 / B04 成就 / B05 事件 / B06 原子性）。上级事件 CP2B-K1-DELIVERY-01。
+
+- 新增/扩展：tests/content/if-content-p1/runtime/cp2-b/{whitebox.ts,appports.ts,cp2-b.test.ts}（白盒构造器全部经真实命令/coreModels/capture 模型；应用端口为测试专用注入，无生产接线）。
+- 规范复跑：`CP2B_RUN=run02c node --test --test-reporter=spec --test-name-pattern 'B03|B04|B05|B06' ...` → tests=8 pass=8 fail=0 EXIT=0；逐例 diag 见 evidence/cp2-b/run02c/diags/；迭代留痕保留于 run02/run02b。
+- B03（WHITEBOX+真实 settleAttempt）：先判再增 n=300 vs 301 同一合法 cast（luck=10，冻结 A/(A+K)）与同一构造 U（p300=0.00111111≤U<p301=0.00111556 实测）；n=300 未命中→恰 +1 至 301 且未发竿；n=301 命中→rod.sunk 一次、pity→0、claim ["event","loot.sunkrod.v1"]、eventIds=[event.loot.rod]、档案 importantEventIds/acquiredSpecialRodIds 关联、无 50 金币（claim 守卫使正常路径重复转换不可达，配置保留为防御，NOT_RUN 记录）；池塘成功/水库物理通过失败/空竿/已拥有四种资格外情形均不累计且不消耗 EXTRA personal-event 流；同一 attempt 重放 STALE_COMMAND。
+- B04（WHITEBOX）：竹竿挑战 1000g 鲤鱼成功→rod.heritage 恰一次；999g/真实购得的 rod.stream/另一鱼种 caoyu/物理通过失败均不授予。特殊体色四色各做真实条件结算：gold.crucian/pale.catfish/albino.snakehead/gold.snakehead 均可授予；normal 与非成功不授予；60 金币 ACHIEVEMENT 分录恰一条，后续其他特殊色不重复；firstColor XP claim 键 ["firstColor",species,color] 核对。
+- B05（E2E）：真实 BEFORE_DRAW 路径构造命中（构造 U<p_bag=0.005556）→REPLACEMENT、恢复工作量、20 金币一次、无鱼/档案/纪录/成功计数/捕获 XP、无 claimKey；同 attempt 重放拒绝；另一次命中再得 20；高 U 确定未命中。环境推进：共享 weather.main 且地区状态独立（pond 20min 实推进天气跃迁、reservoir 切区后独立建立并保留 pond 状态、active 事件仅挂载范围）。
+- B06（WHITEBOX）：成功结算桶全量核对（输入不变、鱼/档案/奖励/所有权/claim/pity/RNG/ledger 余额链/terminal watermark/mustCommit）；应用层真实 GameApplication+生产引擎+MemorySave：真实推进至 mustCommit 后注入 FAILED→tick 返回 SAVE_IO、persistence FROZEN、durable 无结算/金币/鱼/档案、确认修订不动、端口收到完整候选；同输入无注入对照 COMMITTED（金币 5、结算入档、READY）。
+- 变更范围：仅 tests/content/if-content-p1/runtime/cp2-b/**、evidence/cp2-b/**、EVENTS 追加；受保护路径零差异。
+- 同步：本事件随 K2 提交推送并独立 ls-remote + fetch 读回；完成前不得进入 K3。
+- 状态：CP2B_K2_LOCAL_DONE。剩余：K3（B07 广告休眠、B08 有限隔离保存恢复、B10 最终交付：完整复跑/报告/矩阵）。

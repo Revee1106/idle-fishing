@@ -1,0 +1,37 @@
+{
+  "id": "B05-bag",
+  "mode": "E2E",
+  "bagChance": 0.005555555555555556,
+  "craftedU": 0.00277777798464085,
+  "first": {
+    "settlement": {
+      "attemptId": "cp2b.test.epoch:attempt:1",
+      "at": 28956,
+      "activeElapsedMs": 28956,
+      "outcome": "REPLACEMENT",
+      "xp": "0",
+      "goldDelta": "20",
+      "referenceBaitGold": "0",
+      "eventIds": [
+        "event.loot.bag"
+      ],
+      "progress": 1
+    },
+    "mustCommit": true,
+    "bagLedger": [
+      {
+        "delta": "20",
+        "reason": "EVENT"
+      }
+    ]
+  },
+  "replay": "STALE_COMMAND",
+  "second": {
+    "outcome": "REPLACEMENT",
+    "total20Entries": 2
+  },
+  "miss": {
+    "outcome": "SUCCESS",
+    "noBagGold": true
+  }
+}

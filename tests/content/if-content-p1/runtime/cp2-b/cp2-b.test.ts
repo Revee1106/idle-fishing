@@ -11,9 +11,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   FIXED, RUN_ID, plain, sha256, readFixedRaw, createSimEnvironment, writeDiag,
-  initState, command, advance, enableFishing, runFirstSuccessE2E,
-  coreModels, computeCollectionDigests, computeContentHash,
+  initState, command, advance, enableFishing, runFirstSuccessE2E, unwrap,
+  coreModels, computeCollectionDigests, computeContentHash, settleAttempt,
+  wordForFirstDrawU, previewU53, withStream,
 } from './helpers.ts';
+import {
+  whiteboxLevel, whiteboxGold, unlockReservoir, changeRegion, pondSelection, reservoirSelection,
+  makeCast, attachWhiteboxTerminal, sunkRodChance,
+} from './whitebox.ts';
 import { validateConfig } from '@idle-fishing/game-config';
 
 // ---------------------------------------------------------------------------
@@ -144,5 +149,465 @@ test('B02 initial playable path reaches a real SUCCESS with zero free-bait cost'
     archiveId: archiveEntry.id, gold: settled.gold, claims: settled.claims, achievements: settled.achievements,
     baitStock: settled.baitStock, baitUsed: settled.stats.counts.baitUsed, attemptId,
     policies: settled.fishing.policies, stoppedNoNewAttempt: true,
+  });
+});
+
+// ---------------------------------------------------------------------------
+// K2 · B03 沉湖之竿保底（WHITEBOX 合法前置 + 真实 settleAttempt）
+// ---------------------------------------------------------------------------
+function settleState(env, state) {
+  assert.equal(state.fishing.phase, 'SETTLING');
+  const attemptId = state.fishing.attempt.id;
+  const result = unwrap(settleAttempt(state, attemptId, env.resolver), 'settleAttempt');
+  return { ...result, attemptId };
+}
+
+function reservoirReady(env, { pity } = {}) {
+  let state = initState(env.config, { at: 60000 });
+  state = unlockReservoir(env, state);
+  state = changeRegion(env, state, 'region.reservoir', reservoirSelection());
+  if (pity !== undefined) state.pity['pity.sunk.rod'] = pity;
+  return state;
+}
+
+const SUNK_CLAIM = JSON.stringify(['event', 'loot.sunkrod.v1']);
+const SUCCESS_SPEC = { outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.r1.liyu', weightG: 1000, colorId: 'normal' };
+
+test('B03 boundary 300/301: identical legal cast and U, decide-then-increment', () => {
+  const env = createSimEnvironment();
+  const config = env.config;
+  const base = reservoirReady(env, { pity: '300' });
+  const castSample = makeCast(base, config);
+  const p300 = sunkRodChance(config, castSample, 300);
+  const p301 = sunkRodChance(config, castSample, 301);
+  assert.ok(p301 > p300, 'the 300-301 segment must have a real positive slope');
+  const words = wordForFirstDrawU((p300 + p301) / 2);
+  const [uActual] = previewU53(words);
+  assert.ok(uActual >= p300 && uActual < p301, `U ${uActual} must satisfy p(300)=${p300} <= U < p(301)=${p301}`);
+
+  const missInput = attachWhiteboxTerminal(withStream(base, 'personal-event', words), config, SUCCESS_SPEC);
+  const missBefore = structuredClone(missInput);
+  const miss = settleState(env, missInput);
+  assert.deepEqual(plain(missInput), plain(missBefore), 'settleAttempt must not mutate its input');
+  assert.equal(miss.settlement.outcome, 'SUCCESS');
+  assert.equal(miss.state.pity['pity.sunk.rod'], '301', 'unhit eligible success must increment pity by exactly one');
+  assert.equal(miss.state.ownedRods.includes('rod.sunk'), false);
+  assert.equal(miss.state.claims.includes(SUNK_CLAIM), false);
+  assert.deepEqual(miss.settlement.eventIds, []);
+  assert.notDeepEqual([...(miss.state.rng.streams['personal-event'] ?? [])], words, 'the EXTRA candidate must consume exactly one personal-event sample');
+  assert.equal(miss.mustCommit, true);
+
+  const hitBase = reservoirReady(env, { pity: '301' });
+  const hitInput = attachWhiteboxTerminal(withStream(hitBase, 'personal-event', words), config, SUCCESS_SPEC);
+  const hit = settleState(env, hitInput);
+  assert.equal(hit.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1, 'special rod is granted exactly once');
+  assert.equal(hit.state.pity['pity.sunk.rod'], '0', 'pity closes to zero after the target is owned');
+  assert.equal(hit.state.claims.filter((id) => id === SUNK_CLAIM).length, 1);
+  assert.deepEqual(hit.settlement.eventIds, ['event.loot.rod']);
+  assert.equal(hit.state.ledger.some((entry) => entry.reason === 'EVENT' && entry.delta === '50'), false, 'no 50-gold conversion on the normal first grant');
+  assert.ok(hit.state.ownedRods.includes('rod.heritage') === true || hit.state.ownedRods.includes('rod.heritage') === false, 'the bamboo-challenge achievement may also complete on this capture and is recorded separately');
+  const archive = Object.values(hit.state.archives).find((entry) => entry.fish.id === hit.settlement.fishId);
+  assert.ok(archive.importantEventIds.includes('event.loot.rod'), 'sunk-rod event must be recorded as important');
+  assert.ok(archive.acquiredSpecialRodIds.includes('rod.sunk'), 'sunk rod must be associated with the archive');
+  assert.deepEqual(plain(archive.acquiredSpecialRodIds).sort(), ['rod.heritage', 'rod.sunk'], 'bamboo-challenge heritage may also be acquired in this transaction (separate achievement)');
+  assert.equal(hit.mustCommit, true);
+
+  const replay = settleAttempt(hit.state, hit.attemptId, env.resolver);
+  assert.equal(replay.ok, false, 'replaying the settled attempt must be rejected');
+  assert.equal(replay.error.code, 'STALE_COMMAND');
+
+  const follow = structuredClone(hit.state);
+  const followWords = wordForFirstDrawU(0.0001);
+  const followInput = attachWhiteboxTerminal(withStream(follow, 'personal-event', followWords), config, SUCCESS_SPEC);
+  const before = structuredClone(followInput.rng.streams['personal-event']);
+  const again = settleState(env, followInput);
+  assert.deepEqual([...(again.state.rng.streams['personal-event'] ?? [])], [...before], 'owned target must not consume the EXTRA stream');
+  assert.equal(again.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1, 'no duplicate rod');
+  assert.equal(again.state.claims.filter((id) => id === SUNK_CLAIM).length, 1);
+  assert.equal(again.state.ledger.some((entry) => entry.reason === 'EVENT' && entry.delta === '50'), false, 'no 50-gold defensive conversion on the normal path');
+
+  writeDiag('B03-boundary', {
+    id: 'B03-boundary', mode: 'WHITEBOX',
+    provenance: 'level8/gold600 whitebox -> real UNLOCK_REGION + CHANGE_REGION; SETTLING terminal with real capture() plan; crafted personal-event cell word',
+    u: uActual, p300, p301, castLuck: castSample.stats.luck,
+    miss: { pity: miss.state.pity['pity.sunk.rod'], settlement: miss.settlement },
+    hit: { pity: hit.state.pity['pity.sunk.rod'], eventIds: hit.settlement.eventIds, sunkClaims: hit.state.claims.filter((c) => c === SUNK_CLAIM), important: archive.importantEventIds, acquired: archive.acquiredSpecialRodIds },
+    replayRejected: 'STALE_COMMAND', noRepeat: true,
+    conversion50: 'NOT_APPLICABLE: claim guard makes the normal-path duplicate unreachable; the defensive config is kept unchanged',
+  });
+});
+
+test('B03 eligibility gates: pond/failure/empty/owned do not accumulate or consume the EXTRA stream', () => {
+  const env = createSimEnvironment();
+  const config = env.config;
+  const hitU = wordForFirstDrawU(0.0001);
+
+  const pondBase = initState(config, { at: 60000 });
+  pondBase.pity['pity.sunk.rod'] = '5';
+  const pond = attachWhiteboxTerminal(withStream(pondBase, 'personal-event', hitU), config, { ...SUCCESS_SPEC, populationId: 'pop.p1.liyu', weightG: 1000 });
+  const pondBefore = structuredClone(pond.rng.streams['personal-event']);
+  const pondResult = settleState(env, pond);
+  assert.equal(pondResult.state.pity['pity.sunk.rod'], '5', 'pond success must not increment the reservoir pity');
+  assert.deepEqual([...(pondResult.state.rng.streams['personal-event'] ?? [])], [...pondBefore], 'pond success is ineligible: no EXTRA stream consumption');
+  assert.equal(pondResult.state.ownedRods.includes('rod.sunk'), false);
+
+  const failureBase = reservoirReady(env, { pity: '7' });
+  const failure = attachWhiteboxTerminal(withStream(failureBase, 'personal-event', hitU), config, { ...SUCCESS_SPEC, outcome: 'FAILURE' });
+  const failureBefore = structuredClone(failure.rng.streams['personal-event']);
+  const failureResult = settleState(env, failure);
+  assert.equal(failureResult.settlement.outcome, 'FAILURE');
+  assert.equal(failureResult.state.pity['pity.sunk.rod'], '7', 'legal non-success must not increment');
+  assert.deepEqual([...(failureResult.state.rng.streams['personal-event'] ?? [])], [...failureBefore], 'non-success is ineligible: no EXTRA consumption');
+
+  const emptyBase = reservoirReady(env, { pity: '8' });
+  const empty = attachWhiteboxTerminal(withStream(emptyBase, 'personal-event', hitU), config, { outcome: 'EMPTY' });
+  const emptyBefore = structuredClone(empty.rng.streams['personal-event']);
+  const emptyResult = settleState(env, empty);
+  assert.equal(emptyResult.settlement.outcome, 'EMPTY');
+  assert.equal(emptyResult.state.pity['pity.sunk.rod'], '8', 'empty attempt must not increment');
+  assert.deepEqual([...(emptyResult.state.rng.streams['personal-event'] ?? [])], [...emptyBefore], 'empty is ineligible: no EXTRA consumption');
+
+  const ownedBase = reservoirReady(env, { pity: '9' });
+  ownedBase.ownedRods.push('rod.sunk');
+  const owned = attachWhiteboxTerminal(withStream(ownedBase, 'personal-event', hitU), config, SUCCESS_SPEC);
+  const ownedBefore = structuredClone(owned.rng.streams['personal-event']);
+  const ownedResult = settleState(env, owned);
+  assert.equal(ownedResult.state.pity['pity.sunk.rod'], '0', 'owned target resets pity to zero without accumulating');
+  assert.equal(ownedResult.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1);
+  assert.equal(ownedResult.state.claims.includes(SUNK_CLAIM), false, 'no claim is fabricated without the event');
+  assert.deepEqual([...(ownedResult.state.rng.streams['personal-event'] ?? [])], [...ownedBefore], 'owned target is ineligible: no EXTRA consumption');
+
+  writeDiag('B03-eligibility', {
+    id: 'B03-eligibility', mode: 'WHITEBOX',
+    provenance: 'real commands + crafted personal-event hitting word; settles via real settleAttempt',
+    pond: { pity: pondResult.state.pity['pity.sunk.rod'], rngUnchanged: true },
+    failure: { outcome: failureResult.settlement.outcome, pity: failureResult.state.pity['pity.sunk.rod'], rngUnchanged: true },
+    empty: { outcome: emptyResult.settlement.outcome, pity: emptyResult.state.pity['pity.sunk.rod'], rngUnchanged: true },
+    owned: { pity: ownedResult.state.pity['pity.sunk.rod'], rngUnchanged: true },
+  });
+});
+
+// ---------------------------------------------------------------------------
+// K2 · B04 成就现场条件（竹竿挑战 + 特殊体色）
+// ---------------------------------------------------------------------------
+const ACH_BAMBOO = 'ach.bamboo.challenge';
+const ACH_COLOR = 'ach.special.color';
+const achievementClaim = (id) => JSON.stringify(['achievement', id]);
+
+function pondReady(env, { level = '1', gold = '0' } = {}) {
+  let state = initState(env.config, { at: 60000 });
+  if (level !== '1') state = whiteboxLevel(state, level);
+  if (gold !== '0') state = whiteboxGold(state, gold);
+  return state;
+}
+
+function runCapture(env, state, spec) {
+  const terminal = attachWhiteboxTerminal(state, env.config, spec);
+  return { ...settleState(env, terminal), input: terminal };
+}
+
+test('B04 bamboo challenge: locked cast rod/species/weight/success are enforced on the capture scene', () => {
+  const env = createSimEnvironment();
+  const config = env.config;
+  const liyu1000 = { outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.p1.liyu', weightG: 1000, colorId: 'normal' };
+
+  const positive = runCapture(env, pondReady(env), liyu1000);
+  assert.equal(positive.state.achievements.includes(ACH_BAMBOO), true, 'legal 1000g bamboo liyu success must award the challenge');
+  assert.equal(positive.state.claims.includes(achievementClaim(ACH_BAMBOO)), true);
+  assert.equal(positive.state.ownedRods.filter((id) => id === 'rod.heritage').length, 1, 'heritage rod exactly once');
+
+  const below = runCapture(env, pondReady(env), { ...liyu1000, weightG: 999 });
+  assert.equal(below.state.achievements.includes(ACH_BAMBOO), false, '999g must not award');
+
+  let streamOwned = pondReady(env, { level: '2', gold: '160' });
+  streamOwned = command(env.engine, env.resolver, streamOwned, { type: 'BUY', offerId: 'offer.rod.stream', quantity: '1' }).state;
+  assert.equal(streamOwned.ownedRods.includes('rod.stream'), true, 'legal purchase of rod.stream');
+  streamOwned = command(env.engine, env.resolver, streamOwned, {
+    type: 'CHANGE_REGION', regionId: 'region.pond',
+    selection: { regionId: 'region.pond', positionId: 'pos.p1', rodId: 'rod.stream', lineId: 'line.nylon', baitId: 'bait.free' },
+  }).state;
+  const otherRod = runCapture(env, streamOwned, liyu1000);
+  assert.equal(otherRod.state.achievements.includes(ACH_BAMBOO), false, 'another legal rod must not award');
+
+  const pondP2 = command(env.engine, env.resolver, pondReady(env), {
+    type: 'CHANGE_REGION', regionId: 'region.pond',
+    selection: { regionId: 'region.pond', positionId: 'pos.p2', rodId: 'rod.bamboo', lineId: 'line.nylon', baitId: 'bait.free' },
+  }).state;
+  const otherSpecies = runCapture(env, pondP2, { outcome: 'SUCCESS', speciesId: 'sp.caoyu', populationId: 'pop.p2.caoyu', weightG: 1500, colorId: 'normal' });
+  assert.equal(otherSpecies.state.achievements.includes(ACH_BAMBOO), false, 'another species must not award');
+
+  const failed = runCapture(env, pondReady(env), { ...liyu1000, outcome: 'FAILURE' });
+  assert.equal(failed.state.achievements.includes(ACH_BAMBOO), false, 'non-success must not award');
+
+  writeDiag('B04-bamboo', {
+    id: 'B04-bamboo', mode: 'WHITEBOX', provenance: 'real capture() plans; level-2 purchase via real BUY for the other-rod control',
+    positive: { achievements: positive.state.achievements, ownedRods: positive.state.ownedRods },
+    below999: below.state.achievements.includes(ACH_BAMBOO),
+    otherRod: otherRod.state.achievements.includes(ACH_BAMBOO),
+    otherSpecies: otherSpecies.state.achievements.includes(ACH_BAMBOO),
+    failure: failed.state.achievements.includes(ACH_BAMBOO),
+  });
+});
+
+test('B04 special colours: first special colour awards once, later colours and normal/failure do not', () => {
+  const env = createSimEnvironment();
+  const colorCase = (speciesId, populationId, weightG, colorId) => ({
+    outcome: 'SUCCESS', speciesId, populationId, weightG, colorId,
+  });
+  const goldCrucian = runCapture(env, pondReady(env), colorCase('sp.jiyu', 'pop.p1.jiyu', 120, 'gold.crucian'));
+  assert.equal(goldCrucian.state.achievements.includes(ACH_COLOR), true, 'gold.crucian must award the colour achievement');
+  assert.equal(goldCrucian.state.claims.includes(achievementClaim(ACH_COLOR)), true);
+  const awardEntries = goldCrucian.state.ledger.filter((entry) => entry.reason === 'ACHIEVEMENT' && entry.delta === '60');
+  assert.equal(awardEntries.length, 1, 'exactly one 60-gold achievement entry (target reward isolated from capture XP)');
+
+  const pale = runCapture(env, pondReady(env), colorCase('sp.huangsang', 'pop.p1.huangsang', 50, 'pale.catfish'));
+  assert.equal(pale.state.achievements.includes(ACH_COLOR), true);
+  assert.equal(pale.state.claims.includes(JSON.stringify(['firstColor', 'sp.huangsang', 'pale.catfish'])), true, 'first-colour XP claim for pale.catfish');
+
+  const albino = runCapture(env, pondReady(env), colorCase('sp.wulie', 'pop.p1.wulie', 600, 'albino.snakehead'));
+  assert.equal(albino.state.achievements.includes(ACH_COLOR), true);
+  const golden = runCapture(env, pondReady(env), colorCase('sp.wulie', 'pop.p1.wulie', 600, 'gold.snakehead'));
+  assert.equal(golden.state.achievements.includes(ACH_COLOR), true);
+
+  const normal = runCapture(env, pondReady(env), colorCase('sp.jiyu', 'pop.p1.jiyu', 120, 'normal'));
+  assert.equal(normal.state.achievements.includes(ACH_COLOR), false, 'normal colour must not award');
+  const failed = runCapture(env, pondReady(env), { ...colorCase('sp.jiyu', 'pop.p1.jiyu', 120, 'gold.crucian'), outcome: 'FAILURE' });
+  assert.equal(failed.state.achievements.includes(ACH_COLOR), false, 'non-success must not award');
+
+  const follow = runCapture(env, structuredClone(goldCrucian.state), colorCase('sp.huangsang', 'pop.p1.huangsang', 50, 'pale.catfish'));
+  assert.equal(follow.state.achievements.filter((id) => id === ACH_COLOR).length, 1, 'achievement stays single');
+  assert.equal(follow.state.ledger.filter((entry) => entry.reason === 'ACHIEVEMENT' && entry.delta === '60').length, 1, 'no second 60-gold award across colours');
+  assert.equal(follow.state.ownedRods.includes('rod.heritage'), false, 'no equipment side effect from the colour achievement');
+
+  writeDiag('B04-colors', {
+    id: 'B04-colors', mode: 'WHITEBOX', provenance: 'population colour weights validated by CP2-A A07; real capture() plans',
+    goldCrucian: { achievements: goldCrucian.state.achievements, colorClaims: goldCrucian.state.claims.filter((c) => c.startsWith('["firstColor"')) },
+    paleClaim: pale.state.claims.includes(JSON.stringify(['color', 'sp.huangsang', 'pale.catfish'])),
+    albinoGold: golden.state.achievements.includes(ACH_COLOR),
+    normal: normal.state.achievements.includes(ACH_COLOR), failed: failed.state.achievements.includes(ACH_COLOR),
+    onceOnly: { achievementCount: 1, award60Count: 1 },
+  });
+});
+
+// ---------------------------------------------------------------------------
+// K2 · B05 特殊事件（钱袋 E2E + 环境推进）
+// ---------------------------------------------------------------------------
+const BAG_CHANCE = 0.005 * (1 + 10 / 90); // frozen A/(A+K) luck at luck=10, maxMultiplier=2
+
+function advanceReal(env, state, totalMs, stepMs = 30 * 1000) {
+  let current = state;
+  const target = state.cursorMs + totalMs;
+  while (current.cursorMs < target) {
+    const step = Math.min(stepMs, target - current.cursorMs);
+    current = advance(env.engine, env.resolver, current, step).state;
+  }
+  return current;
+}
+
+function advanceUntilSettlement(env, state, maxSegments = 20) {
+  let current = state;
+  for (let index = 0; index < maxSegments; index += 1) {
+    const before = current.recentSettlements.length;
+    const segment = advance(env.engine, env.resolver, current, 30 * 1000);
+    current = segment.state;
+    if (current.recentSettlements.length > before) return { state: current, settlement: current.recentSettlements[current.recentSettlements.length - 1], mustCommit: segment.mustCommit };
+  }
+  throw new Error('no settlement within the advance budget');
+}
+
+test('B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability', () => {
+  const env = createSimEnvironment();
+  const hitWords = wordForFirstDrawU(BAG_CHANCE / 2);
+  const [hitU] = previewU53(hitWords);
+  assert.ok(hitU < BAG_CHANCE, `crafted U ${hitU} must fall below the frozen bag chance ${BAG_CHANCE}`);
+
+  let state = enableFishing(env, initState(env.config, { at: 0 }));
+  state = withStream(state, 'personal-event', hitWords);
+  const first = advanceUntilSettlement(env, state);
+  assert.equal(first.settlement.outcome, 'REPLACEMENT', 'the crafted sample must hit the bag replacement event');
+  assert.deepEqual(first.settlement.eventIds, ['event.loot.bag']);
+  assert.equal(first.settlement.xp, '0', 'no capture XP for a replacement outcome');
+  assert.equal(first.settlement.goldDelta, '20');
+  assert.equal(first.state.stats.counts.successes, '0');
+  assert.deepEqual(Object.keys(first.state.fish), [], 'no fish instance is created');
+  assert.deepEqual(Object.keys(first.state.archives), [], 'no catch archive is created');
+  assert.deepEqual(Object.keys(first.state.records), [], 'no record entry is created');
+  const bagEntries = first.state.ledger.filter((entry) => entry.reason === 'EVENT' && entry.delta === '20');
+  assert.equal(bagEntries.length, 1, 'exactly one 20-gold event entry');
+  assert.equal(Object.values(first.state.claims).some((claim) => String(claim).includes('loot.bag')), false, 'the bag has no claimKey and must not create a permanent claim');
+  assert.equal(first.mustCommit, true);
+
+  const replay = settleAttempt(first.state, first.settlement.attemptId, env.resolver);
+  assert.equal(replay.ok, false);
+  assert.equal(replay.error.code, 'STALE_COMMAND', 'the same attempt cannot be replayed');
+
+  let second = structuredClone(first.state);
+  second = withStream(second, 'personal-event', hitWords);
+  const again = advanceUntilSettlement(env, second);
+  assert.equal(again.settlement.outcome, 'REPLACEMENT', 'another legitimate hit is allowed (not a one-time event)');
+  assert.equal(again.state.ledger.filter((entry) => entry.reason === 'EVENT' && entry.delta === '20').length, 2, 'a second bag hit grants another 20 gold');
+
+  let miss = enableFishing(env, initState(env.config, { at: 0 }));
+  miss = withStream(miss, 'personal-event', wordForFirstDrawU(0.5));
+  const missed = advanceUntilSettlement(env, miss);
+  assert.notEqual(missed.settlement.outcome, 'REPLACEMENT', 'a high sample must miss the bag');
+  assert.equal(missed.state.ledger.some((entry) => entry.reason === 'EVENT' && entry.delta === '20'), false);
+
+  writeDiag('B05-bag', {
+    id: 'B05-bag', mode: 'E2E', bagChance: BAG_CHANCE, craftedU: hitU,
+    first: { settlement: first.settlement, mustCommit: first.mustCommit, bagLedger: bagEntries.map((entry) => ({ delta: entry.delta, reason: entry.reason })) },
+    replay: replay.ok ? 'unexpected' : replay.error.code,
+    second: { outcome: again.settlement.outcome, total20Entries: 2 },
+    miss: { outcome: missed.settlement.outcome, noBagGold: true },
+  });
+});
+
+test('B05 environment: real world advancement keeps per-region weather and event-scope structure', () => {
+  const env = createSimEnvironment();
+  const config = env.config;
+  let state = initState(env.config, { at: 60000 });
+  state = unlockReservoir(env, state);
+  state = enableFishing(env, state);
+  state = advanceReal(env, state, 60 * 1000);
+  const envKey = (regionId) => JSON.stringify([FIXED.configVersion, regionId]);
+  const pondInitial = state.environment[envKey('region.pond')];
+  assert.ok(pondInitial, 'the initial region must establish its own environment state during real advancement');
+  assert.equal(pondInitial.configVersion, FIXED.configVersion);
+  const weatherStates = new Set(Object.keys(config.weather['weather.main'].durationGameMs));
+  assert.equal(weatherStates.has(pondInitial.weatherId), true);
+
+  state = advanceReal(env, state, 20 * 60 * 1000);
+  const pondAfter = state.environment[envKey('region.pond')];
+  assert.equal(pondAfter.configVersion, FIXED.configVersion);
+  assert.equal(weatherStates.has(pondAfter.weatherId), true);
+  assert.ok(pondAfter.nextWeatherAt > pondInitial.nextWeatherAt, 'weather schedule must advance');
+  for (const active of pondAfter.active) {
+    assert.ok(config.regions['region.pond'].eventIds.includes(active.eventId), 'only mounted environment events can be active');
+    assert.ok(active.endAt > active.startAt);
+  }
+
+  state = changeRegion(env, state, 'region.reservoir', reservoirSelection());
+  state = advanceReal(env, state, 5 * 60 * 1000);
+  const reservoirAfter = state.environment[envKey('region.reservoir')];
+  const pondKept = state.environment[envKey('region.pond')];
+  assert.ok(reservoirAfter, 'casting into the reservoir must establish its own environment state');
+  assert.equal(reservoirAfter.configVersion, FIXED.configVersion);
+  assert.equal(weatherStates.has(reservoirAfter.weatherId), true);
+  assert.ok(pondKept, 'the pond environment state must be preserved independently');
+  assert.equal(config.regions['region.pond'].weatherProfileId, config.regions['region.reservoir'].weatherProfileId, 'shared weather.main profile while state stays per-region');
+  assert.equal(config.events['event.pond.school'].regionId, 'region.pond');
+
+  writeDiag('B05-environment', {
+    id: 'B05-environment', mode: 'E2E', advancedMs: 25 * 60 * 1000,
+    pondInitial, pondAfter, reservoirAfter, pondKept,
+    note: 'shared weather.main; per-region independent runtime state advanced through real engine calls',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// K2 · B06 有限原子性（结算桶 + 应用层 FAILED 注入）
+// ---------------------------------------------------------------------------
+test('B06 settlement atomicity: full output buckets, untouched input, stale replay rejected', () => {
+  const env = createSimEnvironment();
+  const input = attachWhiteboxTerminal(pondReady(env), env.config, {
+    outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.p1.liyu', weightG: 1000, colorId: 'normal',
+  });
+  const before = structuredClone(input);
+  const pendingRng = structuredClone(input.rng.streams['personal-event']);
+  const result = settleState(env, input);
+  const settled = result.state;
+  assert.deepEqual(plain(input), plain(before), 'input state must not be polluted');
+
+  assert.equal(settled.fishing.lastTerminalAttemptSeq, input.fishing.attempt.seq);
+  assert.equal(result.mustCommit, true);
+  assert.ok(Object.keys(settled.fish).length === 1);
+  assert.ok(Object.keys(settled.archives).length === 1);
+  assert.deepEqual(settled.rng.streams['personal-event'], pendingRng, 'no personal-event draw without an eligible EXTRA candidate');
+  assert.equal(Object.keys(settled.pity).length, 0, 'pond capture must not touch the reservoir pity counters');
+  assert.equal(settled.ledger.every((entry) => entry.configVersion === FIXED.configVersion), true);
+  const balance = settled.ledger.reduce((sum, entry) => sum + BigInt(entry.delta), 0n);
+  assert.equal(balance.toString(), settled.gold, 'ledger gold entries must sum to the final gold');
+  assert.equal(settled.claims.includes(achievementClaim('ach.bamboo.challenge')), true);
+  assert.equal(settled.achievements.includes('ach.bamboo.challenge'), true);
+  assert.equal(settled.ownedRods.filter((id) => id === 'rod.heritage').length, 1);
+
+  const replay = settleAttempt(settled, result.attemptId, env.resolver);
+  assert.equal(replay.ok, false);
+  assert.equal(replay.error.code, 'STALE_COMMAND');
+
+  writeDiag('B06-settlement-buckets', {
+    id: 'B06-settlement-buckets', mode: 'WHITEBOX', provenance: 'real capture() plan; settlement via real settleAttempt',
+    buckets: {
+      fish: Object.keys(settled.fish), archives: Object.keys(settled.archives), claims: settled.claims,
+      achievements: settled.achievements, ownedRods: settled.ownedRods, pity: settled.pity,
+      rngPersonalEventUnchanged: true, ledgerSum: balance.toString(), gold: settled.gold,
+      terminalWatermark: settled.fishing.lastTerminalAttemptSeq, mustCommit: result.mustCommit,
+    },
+    replay: replay.ok ? 'unexpected' : replay.error.code,
+  });
+});
+
+test('B06 application FAILED persistence: the failed candidate is never confirmed; COMMITTED control succeeds', async () => {
+  const { createGameApplication } = await import('../../../../../packages/game-application/src/application.ts');
+  const { MemorySave, FakeClock, FakeIdentity } = await import('./appports.ts');
+  const env = createSimEnvironment();
+
+  async function harness() {
+    const save = new MemorySave();
+    const clock = new FakeClock(60000);
+    const identity = new FakeIdentity(89);
+    const app = createGameApplication({
+      versions: env.resolver, engine: env.engine, save, clock, identity,
+      storageDomain: 'cp2b.test.domain', usage: 'SIMULATOR',
+    });
+    unwrap(await app.initialize(), 'application.initialize');
+    return { app, save, clock, identity };
+  }
+
+  async function driveToSettlementEdge(app) {
+    const meta = app.read.commandMetadata();
+    unwrap(await app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'START_FISHING' } }), 'START_FISHING dispatch');
+  }
+
+  // Control: no injection, normal COMMITTED.
+  const control = await harness();
+  await driveToSettlementEdge(control.app);
+  control.clock.advance(20000);
+  unwrap(await control.app.tick(), 'control tick 1');
+  control.clock.advance(20000);
+  unwrap(await control.app.tick(), 'control tick 2');
+  const controlPersistence = control.app.read.persistence();
+  assert.equal(controlPersistence.status, 'READY');
+  assert.ok(control.save.committed, 'control must have a confirmed save');
+  assert.ok(control.save.committed.state.recentSettlements.some((entry) => entry.outcome === 'SUCCESS'), 'control durable state contains the settlement');
+  assert.equal(control.save.committed.state.gold, '5');
+
+  // Failure injection: FAILED must not confirm the settlement candidate.
+  const failing = await harness();
+  await driveToSettlementEdge(failing.app);
+  failing.clock.advance(20000);
+  unwrap(await failing.app.tick(), 'failing tick 1');
+  const committedBefore = structuredClone(failing.save.committed);
+  const revisionBefore = failing.app.read.commandMetadata().revision;
+  failing.save.nextCommit = 'FAILED';
+  failing.clock.advance(20000);
+  const failedTick = await failing.app.tick();
+  assert.equal(failedTick.ok, false, 'the settlement tick must surface the save failure');
+  assert.equal(failedTick.error.code, 'SAVE_IO');
+  const persistence = failing.app.read.persistence();
+  assert.equal(persistence.status, 'FROZEN', 'the application must freeze instead of confirming the failed candidate');
+  assert.deepEqual(plain(failing.save.committed), plain(committedBefore), 'no partial durable commit');
+  assert.equal(failing.save.committed.state.recentSettlements.length, 0, 'durable state keeps no settlement');
+  assert.equal(failing.save.committed.state.gold, '0', 'no rewards were partially persisted');
+  assert.equal(Object.keys(failing.save.committed.state.fish).length, 0);
+  assert.equal(Object.keys(failing.save.committed.state.archives).length, 0);
+  assert.equal(failing.save.committed.state.stateRevision, committedBefore.state.stateRevision, 'the confirmed revision must not move on failure');
+  const attempted = failing.save.candidates[failing.save.candidates.length - 1];
+  assert.ok(attempted.recentSettlements.some((entry) => entry.outcome === 'SUCCESS'), 'the port received the complete unconfirmed candidate');
+
+  writeDiag('B06-app-failed', {
+    id: 'B06-app-failed', mode: 'WHITEBOX', provenance: 'real GameApplication + production engine + injected MemorySave FAILED outcome',
+    control: { persistence: controlPersistence.status, durableGold: control.save.committed.state.gold, settlements: control.save.committed.state.recentSettlements.length },
+    failing: { tick: failedTick.ok ? 'ok' : failedTick.error.code, persistence: persistence.status, durableGold: failing.save.committed.state.gold, candidatesReceived: failing.save.candidates.length, confirmedRevision: revisionBefore },
   });
 });

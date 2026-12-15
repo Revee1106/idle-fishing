@@ -1,0 +1,43 @@
+{
+  "id": "B03-boundary",
+  "mode": "WHITEBOX",
+  "provenance": "level8/gold600 whitebox -> real UNLOCK_REGION + CHANGE_REGION; SETTLING terminal with real capture() plan; crafted personal-event cell word",
+  "u": 0.0011133331731241203,
+  "p300": 0.0011111111111111111,
+  "p301": 0.0011155555555555556,
+  "castLuck": "10",
+  "miss": {
+    "pity": "301",
+    "settlement": {
+      "attemptId": "cp2b.test.epoch:attempt:1",
+      "at": 60000,
+      "activeElapsedMs": 10000,
+      "outcome": "SUCCESS",
+      "fishId": "cp2b.test.epoch:fish:1",
+      "xp": "30",
+      "goldDelta": "5",
+      "referenceBaitGold": "0",
+      "eventIds": [],
+      "progress": 1
+    }
+  },
+  "hit": {
+    "pity": "0",
+    "eventIds": [
+      "event.loot.rod"
+    ],
+    "sunkClaims": [
+      "[\"event\",\"loot.sunkrod.v1\"]"
+    ],
+    "important": [
+      "event.loot.rod"
+    ],
+    "acquired": [
+      "rod.heritage",
+      "rod.sunk"
+    ]
+  },
+  "replayRejected": "STALE_COMMAND",
+  "noRepeat": true,
+  "conversion50": "NOT_APPLICABLE: claim guard makes the normal-path duplicate unreachable; the defensive config is kept unchanged"
+}

@@ -1,0 +1,22 @@
+IF-CONTENT-P1-CONFIG · CP2-B · K2 规范复跑原始输出（B03–B06，run02c）
+运行时点：2026-12-15 11:49 Asia/Taipei（UTC 2026-12-15T03:49Z）
+命令：CP2B_RUN=run02c node --test --test-reporter=spec --test-name-pattern 'B03|B04|B05|B06' tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts
+EXIT=0；tests=8 pass=8 fail=0；duration_ms≈4342
+迭代留痕：B03/B04 首轮修正见 run02/diags（保留）；B05/B06 稳定迭代见 run02b/diags（保留）；本 run02c 为 K2 规范复跑。
+============================================================
+✔ B03 boundary 300/301: identical legal cast and U, decide-then-increment (391.155ms)
+✔ B03 eligibility gates: pond/failure/empty/owned do not accumulate or consume the EXTRA stream (215.4274ms)
+✔ B04 bamboo challenge: locked cast rod/species/weight/success are enforced on the capture scene (395.7678ms)
+✔ B04 special colours: first special colour awards once, later colours and normal/failure do not (275.2165ms)
+✔ B05 bag event: real BEFORE_DRAW hit path, recovery facts, replay rejection and repeatability (237.106ms)
+✔ B05 environment: real world advancement keeps per-region weather and event-scope structure (864.2259ms)
+✔ B06 settlement atomicity: full output buckets, untouched input, stale replay rejected (151.6025ms)
+✔ B06 application FAILED persistence: the failed candidate is never confirmed; COMMITTED control succeeds (609.8865ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4342.0782
