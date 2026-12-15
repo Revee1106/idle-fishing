@@ -1,0 +1,22 @@
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+exit=0 elapsedMs=10864
+Initial wait wrapper: 120 x Start-Sleep -Seconds 2 for both growth summaries. Exit 1: Growth samples still active. No position CLI launched.
+> node apps/simulator/if-content-p1/run.ts --suite m04 --seed 89 --run-id k2-positions-89
+Error: BUY: {"code":"INVARIANT_VIOLATION","detail":"invalid experience or allocated-point balance","retryable":false}
+    at unwrap (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/fixed.ts:31:25)
+    at Object.dispatch (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/runtime.ts:138:14)
+    at async geometryContrast (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/positions.ts:223:3)
+    at async recordTrace (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:35:20)
+    at async run (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:95:9)
+exit=1 elapsedMs=1239
+> node apps/simulator/if-content-p1/run.ts --suite m04 --seed 89 --run-id k2-positions-89-r1
+{"positionId":"pos.p1","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.id.2:fish:50","gold":"2","at":1838000,"attemptId":"s1.id.2:attempt:50","xp":"3"}}
+{"positionId":"pos.p2","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.id.2:fish:50","gold":"32","at":1849000,"attemptId":"s1.id.2:attempt:50","xp":"20"}}
+{"positionId":"pos.p3","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.test.epoch:fish:1","gold":"6","at":31000,"attemptId":"s1.test.epoch:attempt:1","xp":"15"}}
+{"positionId":"pos.p4","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.test.epoch:fish:1","gold":"6","at":38000,"attemptId":"s1.test.epoch:attempt:1","xp":"15"}}
+{"positionId":"pos.r1","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.id.2:fish:553","gold":"36","at":17978000,"attemptId":"s1.id.2:attempt:553","xp":"28"}}
+{"positionId":"pos.r2","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.test.epoch:fish:1","gold":"6","at":39000,"attemptId":"s1.test.epoch:attempt:1","xp":"15"}}
+{"positionId":"pos.r3","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.test.epoch:fish:1","gold":"19","at":55000,"attemptId":"s1.test.epoch:attempt:1","xp":"29"}}
+{"positionId":"pos.r4","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.test.epoch:fish:1","gold":"19","at":60000,"attemptId":"s1.test.epoch:attempt:1","xp":"29"}}
+{"positionId":"pos.r5","seed":89,"status":"NATURAL_SUCCESS","attempts":1,"sale":{"fishId":"s1.test.epoch:fish:1","gold":"19","at":78000,"attemptId":"s1.test.epoch:attempt:1","xp":"29"}}
+exit=0 elapsedMs=6080

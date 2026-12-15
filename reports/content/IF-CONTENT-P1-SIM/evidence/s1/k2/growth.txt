@@ -1,0 +1,18 @@
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+apps/simulator/if-content-p1/growth.ts(102,11): error TS2322: Type '{ at: number; activeMs: number; level: string; before: string; after: string; }' is not assignable to type 'null'.
+apps/simulator/if-content-p1/run.ts(65,77): error TS2322: Type 'Promise<{ seed: Seed; firstCatchMs: number | null; firstLevelMs: number | null; firstSaleMs: number | null; firstCatchEntries: GoldEntry[]; beforeStop: { cursor: number; ... 17 more ...; activeMs: number; }; afterStop: { ...; }; settlements: AttemptSettlement[]; ledger: GoldEntry[]; }> | Promise<...>' is not assignable to type 'Promise<{ seed: Seed; firstCatchMs: number | null; firstLevelMs: number | null; firstSaleMs: number | null; firstCatchEntries: GoldEntry[]; beforeStop: { cursor: number; gold: string; ... 16 more ...; activeMs: number; }; afterStop: { ...; }; settlements: AttemptSettlement[]; ledger: GoldEntry[]; }>'.
+  Type 'Promise<{ status: string; mode: string; seed: Seed; exitReason: string; firstCatchMs: number | null; firstLevelMs: number | null; firstSaleMs: number | null; firstCatchEntries: GoldEntry[]; ... 10 more ...; reservoirWitnesses: AttemptSettlement[]; }>' is not assignable to type 'Promise<{ seed: Seed; firstCatchMs: number | null; firstLevelMs: number | null; firstSaleMs: number | null; firstCatchEntries: GoldEntry[]; beforeStop: { cursor: number; gold: string; ... 16 more ...; activeMs: number; }; afterStop: { ...; }; settlements: AttemptSettlement[]; ledger: GoldEntry[]; }>'.
+    Type '{ status: string; mode: string; seed: Seed; exitReason: string; firstCatchMs: number | null; firstLevelMs: number | null; firstSaleMs: number | null; firstCatchEntries: GoldEntry[]; ... 10 more ...; reservoirWitnesses: AttemptSettlement[]; }' is missing the following properties from type '{ seed: Seed; firstCatchMs: number | null; firstLevelMs: number | null; firstSaleMs: number | null; firstCatchEntries: GoldEntry[]; beforeStop: { cursor: number; gold: string; ... 16 more ...; activeMs: number; }; afterStop: { ...; }; settlements: AttemptSettlement[]; ledger: GoldEntry[]; }': beforeStop, afterStop, settlements, ledger
+apps/simulator/if-content-p1/run.ts(68,51): error TS2698: Spread types may only be created from object types.
+exit=2 elapsedMs=8562
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+exit=0 elapsedMs=6515
+
+> node apps/simulator/if-content-p1/run.ts --suite m03 --seed 89 --run-id k2-growth-89
+{"scenario":"m03","seed":89,"trace":"2984e4885c549f2bf73d320c0212c95913e525fbcc99a6a0b2bee045aaa8ec85","elapsedMs":374404}
+exit=0 elapsedMs=375690
+
+> node apps/simulator/if-content-p1/run.ts --suite m03 --seed 1 --run-id k2-growth-1
+{"scenario":"m03","seed":1,"trace":"5b0728f63effc92749aed65adadf254ee30689ce62604f5d92691db4a2de97b9","elapsedMs":262531}
+exit=0 elapsedMs=263502
+

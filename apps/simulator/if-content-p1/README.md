@@ -20,3 +20,11 @@ build 已包含 build:contracts。M01 对 seed 89 建两份独立内存确认域
 - 前台每步虚拟 1 秒，临界步缩到剩余自然及有效预算。应用负责节点分片、同刻顺序和提交。每个成长样本限 24 小时虚拟自然时间、8 小时有效作钓、2000 个终态、30 分钟实耗，先到即停。记录 10 分钟、1 小时、8 小时及实际退出。有效作钓时间取引擎计数。
 - 每位置最多 20 次真实尝试、30 分钟虚拟时间、5 分钟实际时间，各限 seed 89、必要时 seed 1。优先引用可明确关联该位置及装备的 M03 成功见证。缺装备时用独立合法受控前置，按公开准入和价格、ID 顺序确定一组普通竿线，再运行固定随机流。底层分布、重量与负载诊断只用于分析。M05 的 8 小时后台、M06 重开及 M07 最小反例各为独立场景。
 - CLI 每次核验固定候选 699846174aff8d575a96938cb094cefbbf226137 的七项字节哈希，真实校验、注册并在 SIMULATOR 激活，使用同字节验证 RELEASE 拒绝。前台由正式 ApplicationApi 调度生产引擎，数值速度与结算规则取固定包。
+
+## K2 执行入口
+
+    node apps/simulator/if-content-p1/run.ts --suite m03 --seed 89 --run-id k2-growth-89
+    node apps/simulator/if-content-p1/run.ts --suite m03 --seed 1 --run-id k2-growth-1
+    node apps/simulator/if-content-p1/run.ts --suite m04 --seed 89 --run-id k2-positions-89-r1
+
+上述 M03 运行提供 M04 合法新档分支快照。若 M04 未全数达成，可用 m04、seed 1 与新 run-id 对 89 结果中未达的钓位做预先批准的复验。M02 使用 M01 的 89 开场轨迹与 M03 的 1 前 10 分钟轨迹。独立开场命令为 m02 参数配指定 seed 和新 run-id。

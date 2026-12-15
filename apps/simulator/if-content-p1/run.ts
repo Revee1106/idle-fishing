@@ -1,17 +1,20 @@
 import assert from 'node:assert/strict';
-import { closeSync, mkdirSync, openSync, readFileSync, writeFileSync, writeSync } from 'node:fs';
+import { existsSync, closeSync, mkdirSync, openSync, readFileSync, writeFileSync, writeSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { contentHash, fixedCandidate, loadPack, traceRoot } from './fixed.ts';
 import { opening } from './opening.ts';
+import { grow } from './growth.ts';
+import { examinePosition, geometryContrast, positionIds } from './positions.ts';
+import type { GameState } from '@idle-fishing/contracts';
 import type { Seed, WriteEvent } from './runtime.ts';
 
 export function parseArguments(args: string[]) {
   const [suiteFlag, suite, seedFlag, seedText, idFlag, runId] = args;
-  if (args.length !== 6 || suiteFlag !== '--suite' || suite !== 'm01' ||
-      seedFlag !== '--seed' || seedText !== '89' || idFlag !== '--run-id' ||
+  if (args.length !== 6 || suiteFlag !== '--suite' || !['m01', 'm02', 'm03', 'm04'].includes(suite) ||
+      seedFlag !== '--seed' || !['89', '1'].includes(seedText) || (suite === 'm01' && seedText !== '89') || idFlag !== '--run-id' ||
       !/^[a-z0-9][a-z0-9-]{0,62}$/.test(runId)) {
-    throw new Error('Usage: node apps/simulator/if-content-p1/run.ts --suite m01 --seed 89 --run-id <unique-id>');
+    throw new Error('Usage: node apps/simulator/if-content-p1/run.ts --suite <m01|m02|m03|m04> --seed <89|1> --run-id <unique-id>');
   }
   return { suite, seed: Number(seedText) as Seed, runId };
 }
@@ -58,6 +61,56 @@ export async function run(args: string[]) {
     startedAt: new Date().toISOString(), configCandidate: fixedCandidate, contentHash,
   });
   try {
+    if (options.suite === 'm02' || options.suite === 'm03') {
+      const pack = loadPack();
+      const scenario = options.suite;
+      const result = await recordTrace<object>(join(dir, 'trace.jsonl'), (write) => scenario === 'm03'
+        ? grow(pack.resolver, options.seed, write)
+        : opening(pack, options.seed, 'ifp1.s1.opening', write));
+      json(join(dir, 'summary.json'), { scenario, ...result.data, sha256: result.sha256, exit: 0 });
+      console.log(JSON.stringify({ scenario, seed: options.seed, trace: result.sha256, elapsedMs: Math.round(performance.now() - start) }));
+      return;
+    }
+    if (options.suite === 'm04') {
+      const pack = loadPack();
+      const traceFile = join(traceRoot, 'k2-growth-' + options.seed, 'trace.jsonl');
+      const checkpoints = new Map<string, GameState>();
+      if (existsSync(traceFile)) {
+        const raw = readFileSync(traceFile, 'utf8');
+        for (const line of raw.trimEnd().split('\n')) {
+          if (!line.startsWith('{"kind":"growth-checkpoint",')) continue;
+          const record = JSON.parse(line) as { after: string; state: GameState };
+          assert.equal(record.state.rootSeed, options.seed);
+          checkpoints.set(record.after, record.state);
+        }
+      }
+      let targets = positionIds;
+      if (options.seed === 1) {
+        const first = JSON.parse(readFileSync(join(traceRoot, 'k2-positions-89-r1', 'summary.json'), 'utf8')) as {
+          rows: { positionId: string; status: string }[];
+        };
+        targets = first.rows.filter(({ status }) => status !== 'NATURAL_SUCCESS').map(({ positionId }) => positionId);
+        assert(targets.length > 0, 'second seed only for unresolved positions');
+      } else {
+        await recordTrace(join(dir, 'geometry.jsonl'), (write) => geometryContrast(pack.resolver, 89, write));
+      }
+      const rows = [];
+      for (const positionId of targets) {
+        const state = checkpoints.get(positionId.startsWith('pos.p') ? 'first-purchase' : 'reservoir-switch');
+        const result = await recordTrace(join(dir, positionId + '.jsonl'), (write) =>
+          examinePosition(pack.resolver, options.seed, positionId, write, state));
+        rows.push({ ...result.data, sha256: result.sha256 });
+        console.log(JSON.stringify({
+          positionId, seed: options.seed, status: result.data.status,
+          attempts: result.data.attempts, sale: result.data.sell,
+        }));
+      }
+      json(join(dir, 'summary.json'), {
+        seed: options.seed, rows, growthTrace: existsSync(traceFile) ? traceFile : null, exit: 0,
+        elapsedMs: Math.round(performance.now() - start),
+      });
+      return;
+    }
     const first = join(dir, 'seed89-a.jsonl');
     const second = join(dir, 'seed89-b.jsonl');
     const a = loadPack();

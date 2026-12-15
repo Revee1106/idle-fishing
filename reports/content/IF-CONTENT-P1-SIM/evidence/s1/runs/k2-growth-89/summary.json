@@ -1,0 +1,431 @@
+{
+  "scenario": "m03",
+  "status": "COMPLETE",
+  "mode": "B",
+  "seed": 89,
+  "exitReason": "COMPLETE",
+  "firstCatchMs": 30413,
+  "firstLevelMs": 247450,
+  "firstSaleMs": 31000,
+  "firstCatchEntries": [
+    {
+      "id": "s1.id.2:gold:1",
+      "at": 30413,
+      "delta": "5",
+      "balanceAfter": "5",
+      "configVersion": "ifp1.config.0.1.0",
+      "attemptId": "s1.id.2:attempt:1",
+      "reason": "ACHIEVEMENT"
+    }
+  ],
+  "purchase": {
+    "at": 1809000,
+    "activeMs": 1809000,
+    "level": "3",
+    "before": "160",
+    "after": "0"
+  },
+  "unlock": {
+    "at": 17939000,
+    "activeMs": 17939000,
+    "level": "8",
+    "before": "2090",
+    "after": "1490"
+  },
+  "saleInReservoir": {
+    "at": 17974000,
+    "fishIds": [
+      "s1.id.2:fish:552"
+    ],
+    "gold": "36",
+    "goldAfter": "1526"
+  },
+  "saleCount": 535,
+  "windows": [
+    {
+      "cursor": 600000,
+      "gold": "56",
+      "xp": "103",
+      "level": "2",
+      "allocated": {
+        "strength": "1",
+        "skill": "1",
+        "agility": "1",
+        "perception": "1",
+        "luck": "1"
+      },
+      "unspent": "0",
+      "pointsGranted": "5",
+      "baitStock": {},
+      "claims": [
+        "[\"firstSpecies\",\"sp.jiyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+        "[\"achievement\",\"ach.first.catch\"]",
+        "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+        "[\"firstSpecies\",\"sp.maisui\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+        "[\"firstSpecies\",\"sp.liyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+        "[\"milestone\",\"sp.maisui\",\"LARGE\"]"
+      ],
+      "counts": {
+        "attempts": "15",
+        "successes": "14",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "754",
+        "goldIn": "56",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "600000",
+        "paidResets": "0"
+      },
+      "ownedRods": [
+        "rod.bamboo"
+      ],
+      "ownedLines": [
+        "line.nylon"
+      ],
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "phase": "WAITING",
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "pos.p1",
+        "rodId": "rod.bamboo",
+        "lineId": "line.nylon",
+        "baitId": "bait.free"
+      },
+      "terminal": "14",
+      "fish": 0,
+      "activeMs": 600000
+    },
+    {
+      "cursor": 3600000,
+      "gold": "344",
+      "xp": "538",
+      "level": "4",
+      "allocated": {
+        "strength": "3",
+        "skill": "3",
+        "agility": "3",
+        "perception": "3",
+        "luck": "3"
+      },
+      "unspent": "0",
+      "pointsGranted": "15",
+      "baitStock": {},
+      "claims": [
+        "[\"firstSpecies\",\"sp.jiyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+        "[\"achievement\",\"ach.first.catch\"]",
+        "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+        "[\"firstSpecies\",\"sp.maisui\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+        "[\"firstSpecies\",\"sp.liyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+        "[\"milestone\",\"sp.maisui\",\"LARGE\"]",
+        "[\"firstSpecies\",\"sp.huangsang\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.huangsang\"]",
+        "[\"milestone\",\"sp.maisui\",\"GIANT\"]",
+        "[\"firstSpecies\",\"sp.caoyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.caoyu\"]",
+        "[\"firstColor\",\"sp.jiyu\",\"gold.crucian\"]",
+        "[\"achievement\",\"ach.special.color\"]",
+        "[\"achievement\",\"ach.catches.100\"]"
+      ],
+      "counts": {
+        "attempts": "107",
+        "successes": "103",
+        "failures": "4",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "6530",
+        "goldIn": "504",
+        "goldOut": "160",
+        "baitUsed": "0",
+        "fishingMs": "3600000",
+        "paidResets": "0"
+      },
+      "ownedRods": [
+        "rod.bamboo",
+        "rod.stream"
+      ],
+      "ownedLines": [
+        "line.nylon"
+      ],
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "phase": "PREPARING",
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "pos.p1",
+        "rodId": "rod.stream",
+        "lineId": "line.nylon",
+        "baitId": "bait.free"
+      },
+      "terminal": "107",
+      "fish": 0,
+      "activeMs": 3600000
+    }
+  ],
+  "opening": {
+    "cursor": 600000,
+    "gold": "56",
+    "xp": "103",
+    "level": "2",
+    "allocated": {
+      "strength": "1",
+      "skill": "1",
+      "agility": "1",
+      "perception": "1",
+      "luck": "1"
+    },
+    "unspent": "0",
+    "pointsGranted": "5",
+    "baitStock": {},
+    "claims": [
+      "[\"firstSpecies\",\"sp.jiyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+      "[\"achievement\",\"ach.first.catch\"]",
+      "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+      "[\"firstSpecies\",\"sp.maisui\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+      "[\"firstSpecies\",\"sp.liyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+      "[\"milestone\",\"sp.maisui\",\"LARGE\"]"
+    ],
+    "counts": {
+      "attempts": "15",
+      "successes": "14",
+      "failures": "0",
+      "empty": "0",
+      "cancelled": "0",
+      "caughtWeightG": "754",
+      "goldIn": "56",
+      "goldOut": "0",
+      "baitUsed": "0",
+      "fishingMs": "600000",
+      "paidResets": "0"
+    },
+    "ownedRods": [
+      "rod.bamboo"
+    ],
+    "ownedLines": [
+      "line.nylon"
+    ],
+    "unlockedRegions": [
+      "region.pond"
+    ],
+    "phase": "WAITING",
+    "selection": {
+      "regionId": "region.pond",
+      "positionId": "pos.p1",
+      "rodId": "rod.bamboo",
+      "lineId": "line.nylon",
+      "baitId": "bait.free"
+    },
+    "terminal": "14",
+    "fish": 0,
+    "activeMs": 600000
+  },
+  "openingOutcomes": [
+    {
+      "at": 30413,
+      "outcome": "SUCCESS",
+      "xp": "15",
+      "activeElapsedMs": 30413,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 78253,
+      "outcome": "SUCCESS",
+      "xp": "3",
+      "activeElapsedMs": 45090,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 127301,
+      "outcome": "SUCCESS",
+      "xp": "5",
+      "activeElapsedMs": 46298,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 166808,
+      "outcome": "SUCCESS",
+      "xp": "15",
+      "activeElapsedMs": 36757,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 207517,
+      "outcome": "SUCCESS",
+      "xp": "7",
+      "activeElapsedMs": 37959,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 247450,
+      "outcome": "SUCCESS",
+      "xp": "24",
+      "activeElapsedMs": 37183,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 280946,
+      "outcome": "SUCCESS",
+      "xp": "5",
+      "activeElapsedMs": 30746,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 326044,
+      "outcome": "SUCCESS",
+      "xp": "11",
+      "activeElapsedMs": 42368,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 359634,
+      "outcome": "SUCCESS",
+      "xp": "2",
+      "activeElapsedMs": 30860,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 398232,
+      "outcome": "SUCCESS",
+      "xp": "5",
+      "activeElapsedMs": 35868,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 445346,
+      "outcome": "SUCCESS",
+      "xp": "4",
+      "activeElapsedMs": 44384,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 478258,
+      "outcome": "SUCCESS",
+      "xp": "2",
+      "activeElapsedMs": 30182,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 521757,
+      "outcome": "SUCCESS",
+      "xp": "2",
+      "activeElapsedMs": 40769,
+      "referenceBaitGold": "0"
+    },
+    {
+      "at": 566980,
+      "outcome": "SUCCESS",
+      "xp": "3",
+      "activeElapsedMs": 42493,
+      "referenceBaitGold": "0"
+    }
+  ],
+  "goldDeltas": {
+    "ACHIEVEMENT": "125",
+    "SALE": "2141",
+    "EQUIPMENT_BUY": "-160",
+    "EVENT": "20",
+    "REGION_UNLOCK": "-600"
+  },
+  "final": {
+    "cursor": 17974000,
+    "gold": "1526",
+    "xp": "2349",
+    "level": "8",
+    "allocated": {
+      "strength": "7",
+      "skill": "7",
+      "agility": "7",
+      "perception": "7",
+      "luck": "7"
+    },
+    "unspent": "0",
+    "pointsGranted": "35",
+    "baitStock": {},
+    "claims": [
+      "[\"firstSpecies\",\"sp.jiyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+      "[\"achievement\",\"ach.first.catch\"]",
+      "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+      "[\"firstSpecies\",\"sp.maisui\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+      "[\"firstSpecies\",\"sp.liyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+      "[\"milestone\",\"sp.maisui\",\"LARGE\"]",
+      "[\"firstSpecies\",\"sp.huangsang\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.huangsang\"]",
+      "[\"milestone\",\"sp.maisui\",\"GIANT\"]",
+      "[\"firstSpecies\",\"sp.caoyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.caoyu\"]",
+      "[\"firstColor\",\"sp.jiyu\",\"gold.crucian\"]",
+      "[\"achievement\",\"ach.special.color\"]",
+      "[\"achievement\",\"ach.catches.100\"]",
+      "[\"milestone\",\"sp.jiyu\",\"GIANT\"]",
+      "[\"firstRegion\",\"region.reservoir\",\"sp.caoyu\"]"
+    ],
+    "counts": {
+      "attempts": "552",
+      "successes": "535",
+      "failures": "16",
+      "empty": "0",
+      "cancelled": "0",
+      "caughtWeightG": "44041",
+      "goldIn": "2286",
+      "goldOut": "760",
+      "baitUsed": "0",
+      "fishingMs": "17974000",
+      "paidResets": "0"
+    },
+    "ownedRods": [
+      "rod.bamboo",
+      "rod.stream"
+    ],
+    "ownedLines": [
+      "line.nylon"
+    ],
+    "unlockedRegions": [
+      "region.pond",
+      "region.reservoir"
+    ],
+    "phase": "PREPARING",
+    "selection": {
+      "regionId": "region.reservoir",
+      "positionId": "pos.r1",
+      "rodId": "rod.stream",
+      "lineId": "line.nylon",
+      "baitId": "bait.free"
+    },
+    "terminal": "552",
+    "fish": 0,
+    "activeMs": 17974000
+  },
+  "elapsedMs": 373918,
+  "reservoirWitnesses": [
+    {
+      "attemptId": "s1.id.2:attempt:552",
+      "at": 17973218,
+      "activeElapsedMs": 34218,
+      "outcome": "SUCCESS",
+      "fishId": "s1.id.2:fish:552",
+      "xp": "28",
+      "goldDelta": "0",
+      "referenceBaitGold": "0",
+      "eventIds": [],
+      "progress": 1
+    }
+  ],
+  "sha256": "2984e4885c549f2bf73d320c0212c95913e525fbcc99a6a0b2bee045aaa8ec85",
+  "exit": 0
+}

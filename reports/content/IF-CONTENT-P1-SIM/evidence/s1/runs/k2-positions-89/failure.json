@@ -1,0 +1,6 @@
+{
+  "message": "BUY: {\"code\":\"INVARIANT_VIOLATION\",\"detail\":\"invalid experience or allocated-point balance\",\"retryable\":false}",
+  "stack": "Error: BUY: {\"code\":\"INVARIANT_VIOLATION\",\"detail\":\"invalid experience or allocated-point balance\",\"retryable\":false}\n    at unwrap (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/fixed.ts:31:25)\n    at Object.dispatch (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/runtime.ts:138:14)\n    at async geometryContrast (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/positions.ts:223:3)\n    at async recordTrace (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:35:20)\n    at async run (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:95:9)",
+  "exit": 1,
+  "elapsedMs": 424
+}

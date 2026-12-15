@@ -1,0 +1,1518 @@
+{
+  "seed": 89,
+  "rows": [
+    {
+      "positionId": "pos.p1",
+      "seed": 89,
+      "origin": "A_LEGAL_GROWTH_SNAPSHOT",
+      "geometry": {
+        "distanceM": 5,
+        "depthM": 1
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p1",
+          "rodId": "rod.bamboo",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "cost": 0,
+        "rodCost": 0,
+        "lineCost": 0,
+        "loads": {
+          "rodN": 18,
+          "lineN": 18,
+          "lengthM": 15,
+          "maxCastM": 8,
+          "maxDepthM": 2.5
+        }
+      },
+      "selectedGearOffers": [],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5.099019513592785,
+        "effectiveLineM": 13.5
+      },
+      "before": {
+        "cursor": 1809000,
+        "gold": "0",
+        "xp": "237",
+        "level": "3",
+        "allocated": {
+          "strength": "2",
+          "skill": "2",
+          "agility": "2",
+          "perception": "2",
+          "luck": "2"
+        },
+        "unspent": "0",
+        "pointsGranted": "10",
+        "baitStock": {},
+        "claims": [
+          "[\"firstSpecies\",\"sp.jiyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+          "[\"achievement\",\"ach.first.catch\"]",
+          "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+          "[\"firstSpecies\",\"sp.maisui\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+          "[\"firstSpecies\",\"sp.liyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+          "[\"milestone\",\"sp.maisui\",\"LARGE\"]"
+        ],
+        "counts": {
+          "attempts": "49",
+          "successes": "48",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "1",
+          "caughtWeightG": "2153",
+          "goldIn": "160",
+          "goldOut": "160",
+          "baitUsed": "0",
+          "fishingMs": "1809000",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.stream"
+        ],
+        "ownedLines": [
+          "line.nylon"
+        ],
+        "unlockedRegions": [
+          "region.pond"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p1",
+          "rodId": "rod.bamboo",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "terminal": "49",
+        "fish": 0,
+        "activeMs": 1809000
+      },
+      "attempts": 1,
+      "naturalMs": 29000,
+      "wallMs": 370,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.id.2:fish:50",
+        "gold": "2",
+        "at": 1838000,
+        "attemptId": "s1.id.2:attempt:50",
+        "xp": "3"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.id.2:attempt:50",
+          "fish": {
+            "id": "s1.id.2:fish:50",
+            "speciesId": "sp.maisui",
+            "populationId": "pop.p1.maisui",
+            "weightG": 5,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 1832374,
+            "environment": {
+              "regionId": "region.pond",
+              "gameMs": 21988488,
+              "dayPhaseId": "dawn",
+              "weatherId": "sunny",
+              "activeEvents": [
+                "event.pond.school"
+              ]
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9778643846942844
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.id.2:attempt:50",
+          "at": 1837405,
+          "activeElapsedMs": 28405,
+          "outcome": "SUCCESS",
+          "fishId": "s1.id.2:fish:50",
+          "xp": "3",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "03e72b959dd210eb1bfc0f7efa4abd10fcde4eb9024d8e8ae54b04b1c6ef2271"
+    },
+    {
+      "positionId": "pos.p2",
+      "seed": 89,
+      "origin": "A_LEGAL_GROWTH_SNAPSHOT",
+      "geometry": {
+        "distanceM": 5,
+        "depthM": 2.5
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p2",
+          "rodId": "rod.bamboo",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "cost": 0,
+        "rodCost": 0,
+        "lineCost": 0,
+        "loads": {
+          "rodN": 18,
+          "lineN": 18,
+          "lengthM": 15,
+          "maxCastM": 8,
+          "maxDepthM": 2.5
+        }
+      },
+      "selectedGearOffers": [],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 5.5901699437494745,
+        "effectiveLineM": 13.5
+      },
+      "before": {
+        "cursor": 1809000,
+        "gold": "0",
+        "xp": "237",
+        "level": "3",
+        "allocated": {
+          "strength": "2",
+          "skill": "2",
+          "agility": "2",
+          "perception": "2",
+          "luck": "2"
+        },
+        "unspent": "0",
+        "pointsGranted": "10",
+        "baitStock": {},
+        "claims": [
+          "[\"firstSpecies\",\"sp.jiyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+          "[\"achievement\",\"ach.first.catch\"]",
+          "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+          "[\"firstSpecies\",\"sp.maisui\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+          "[\"firstSpecies\",\"sp.liyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+          "[\"milestone\",\"sp.maisui\",\"LARGE\"]"
+        ],
+        "counts": {
+          "attempts": "49",
+          "successes": "48",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "1",
+          "caughtWeightG": "2153",
+          "goldIn": "160",
+          "goldOut": "160",
+          "baitUsed": "0",
+          "fishingMs": "1809000",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.stream"
+        ],
+        "ownedLines": [
+          "line.nylon"
+        ],
+        "unlockedRegions": [
+          "region.pond"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p2",
+          "rodId": "rod.bamboo",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "terminal": "49",
+        "fish": 0,
+        "activeMs": 1809000
+      },
+      "attempts": 1,
+      "naturalMs": 40000,
+      "wallMs": 308,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.id.2:fish:50",
+        "gold": "32",
+        "at": 1849000,
+        "attemptId": "s1.id.2:attempt:50",
+        "xp": "20"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.id.2:attempt:50",
+          "fish": {
+            "id": "s1.id.2:fish:50",
+            "speciesId": "sp.liyu",
+            "populationId": "pop.p2.liyu",
+            "weightG": 1742,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 1839849,
+            "environment": {
+              "regionId": "region.pond",
+              "gameMs": 22078188,
+              "dayPhaseId": "dawn",
+              "weatherId": "sunny",
+              "activeEvents": [
+                "event.pond.school"
+              ]
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9120224792635871
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.id.2:attempt:50",
+          "at": 1848931,
+          "activeElapsedMs": 39931,
+          "outcome": "SUCCESS",
+          "fishId": "s1.id.2:fish:50",
+          "xp": "20",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "ef2314db57a924a68076c13266761b0b5dd556ed37f9b311aa7c5303e936b58f"
+    },
+    {
+      "positionId": "pos.p3",
+      "seed": 89,
+      "origin": "A_CONTROLLED_FUNDS_AND_LEVEL",
+      "geometry": {
+        "distanceM": 15,
+        "depthM": 1.5
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p3",
+          "rodId": "rod.stream",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "cost": 340,
+        "rodCost": 160,
+        "lineCost": 180,
+        "loads": {
+          "rodN": 25,
+          "lineN": 90,
+          "lengthM": 40,
+          "maxCastM": 15,
+          "maxDepthM": 3
+        }
+      },
+      "selectedGearOffers": [
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "2",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.line.stretch",
+          "item": {
+            "id": "line.stretch",
+            "kind": "LINE"
+          },
+          "priceGold": "180"
+        },
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "2",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.rod.stream",
+          "item": {
+            "id": "rod.stream",
+            "kind": "ROD"
+          },
+          "priceGold": "160"
+        }
+      ],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 15.074813431681335,
+        "effectiveLineM": 36
+      },
+      "before": {
+        "cursor": 0,
+        "gold": "7810",
+        "xp": "4050",
+        "level": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "unspent": "45",
+        "pointsGranted": "45",
+        "baitStock": {},
+        "claims": [],
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "12190",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.deep",
+          "rod.heavy",
+          "rod.leisure",
+          "rod.stream",
+          "rod.surf"
+        ],
+        "ownedLines": [
+          "line.nylon",
+          "line.braid",
+          "line.carbon",
+          "line.stretch"
+        ],
+        "unlockedRegions": [
+          "region.pond"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p3",
+          "rodId": "rod.stream",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "terminal": "0",
+        "fish": 0,
+        "activeMs": 0
+      },
+      "attempts": 1,
+      "naturalMs": 31000,
+      "wallMs": 164,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.test.epoch:fish:1",
+        "gold": "6",
+        "at": 31000,
+        "attemptId": "s1.test.epoch:attempt:1",
+        "xp": "15"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "fish": {
+            "id": "s1.test.epoch:fish:1",
+            "speciesId": "sp.jiyu",
+            "populationId": "pop.p3.jiyu",
+            "weightG": 107,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 22407,
+            "environment": {
+              "regionId": "region.pond",
+              "gameMs": 268884,
+              "dayPhaseId": "night.late",
+              "weatherId": "overcast",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9567375955021046
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "at": 30947,
+          "activeElapsedMs": 30947,
+          "outcome": "SUCCESS",
+          "fishId": "s1.test.epoch:fish:1",
+          "xp": "15",
+          "goldDelta": "5",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "a2424164579fa685220a3e36ba1576ebccff6ccea3b42f4457c80acc12f21b1e"
+    },
+    {
+      "positionId": "pos.p4",
+      "seed": 89,
+      "origin": "A_CONTROLLED_FUNDS_AND_LEVEL",
+      "geometry": {
+        "distanceM": 15,
+        "depthM": 3
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p4",
+          "rodId": "rod.stream",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "cost": 340,
+        "rodCost": 160,
+        "lineCost": 180,
+        "loads": {
+          "rodN": 25,
+          "lineN": 90,
+          "lengthM": 40,
+          "maxCastM": 15,
+          "maxDepthM": 3
+        }
+      },
+      "selectedGearOffers": [
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "2",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.line.stretch",
+          "item": {
+            "id": "line.stretch",
+            "kind": "LINE"
+          },
+          "priceGold": "180"
+        },
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "2",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.rod.stream",
+          "item": {
+            "id": "rod.stream",
+            "kind": "ROD"
+          },
+          "priceGold": "160"
+        }
+      ],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 15.297058540778355,
+        "effectiveLineM": 36
+      },
+      "before": {
+        "cursor": 0,
+        "gold": "7810",
+        "xp": "4050",
+        "level": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "unspent": "45",
+        "pointsGranted": "45",
+        "baitStock": {},
+        "claims": [],
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "12190",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.deep",
+          "rod.heavy",
+          "rod.leisure",
+          "rod.stream",
+          "rod.surf"
+        ],
+        "ownedLines": [
+          "line.nylon",
+          "line.braid",
+          "line.carbon",
+          "line.stretch"
+        ],
+        "unlockedRegions": [
+          "region.pond"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "pos.p4",
+          "rodId": "rod.stream",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "terminal": "0",
+        "fish": 0,
+        "activeMs": 0
+      },
+      "attempts": 1,
+      "naturalMs": 38000,
+      "wallMs": 292,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.test.epoch:fish:1",
+        "gold": "6",
+        "at": 38000,
+        "attemptId": "s1.test.epoch:attempt:1",
+        "xp": "15"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "fish": {
+            "id": "s1.test.epoch:fish:1",
+            "speciesId": "sp.jiyu",
+            "populationId": "pop.p4.jiyu",
+            "weightG": 107,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 28444,
+            "environment": {
+              "regionId": "region.pond",
+              "gameMs": 341328,
+              "dayPhaseId": "night.late",
+              "weatherId": "overcast",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9567375955021046
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "at": 37081,
+          "activeElapsedMs": 37081,
+          "outcome": "SUCCESS",
+          "fishId": "s1.test.epoch:fish:1",
+          "xp": "15",
+          "goldDelta": "5",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "357111294a6a69e0ac1c6354a63fdeaa1ee652d5c0741636ccb2e3de7919a382"
+    },
+    {
+      "positionId": "pos.r1",
+      "seed": 89,
+      "origin": "A_LEGAL_GROWTH_SNAPSHOT",
+      "geometry": {
+        "distanceM": 8,
+        "depthM": 2
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r1",
+          "rodId": "rod.bamboo",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "cost": 0,
+        "rodCost": 0,
+        "lineCost": 0,
+        "loads": {
+          "rodN": 18,
+          "lineN": 18,
+          "lengthM": 15,
+          "maxCastM": 8,
+          "maxDepthM": 2.5
+        }
+      },
+      "selectedGearOffers": [],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 8.246211251235321,
+        "effectiveLineM": 13.5
+      },
+      "before": {
+        "cursor": 17939000,
+        "gold": "1490",
+        "xp": "2321",
+        "level": "8",
+        "allocated": {
+          "strength": "7",
+          "skill": "7",
+          "agility": "7",
+          "perception": "7",
+          "luck": "7"
+        },
+        "unspent": "0",
+        "pointsGranted": "35",
+        "baitStock": {},
+        "claims": [
+          "[\"firstSpecies\",\"sp.jiyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+          "[\"achievement\",\"ach.first.catch\"]",
+          "[\"milestone\",\"sp.jiyu\",\"LARGE\"]",
+          "[\"firstSpecies\",\"sp.maisui\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.maisui\"]",
+          "[\"firstSpecies\",\"sp.liyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.liyu\"]",
+          "[\"milestone\",\"sp.maisui\",\"LARGE\"]",
+          "[\"firstSpecies\",\"sp.huangsang\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.huangsang\"]",
+          "[\"milestone\",\"sp.maisui\",\"GIANT\"]",
+          "[\"firstSpecies\",\"sp.caoyu\"]",
+          "[\"firstRegion\",\"region.pond\",\"sp.caoyu\"]",
+          "[\"firstColor\",\"sp.jiyu\",\"gold.crucian\"]",
+          "[\"achievement\",\"ach.special.color\"]",
+          "[\"achievement\",\"ach.catches.100\"]",
+          "[\"milestone\",\"sp.jiyu\",\"GIANT\"]"
+        ],
+        "counts": {
+          "attempts": "552",
+          "successes": "534",
+          "failures": "16",
+          "empty": "0",
+          "cancelled": "1",
+          "caughtWeightG": "41920",
+          "goldIn": "2250",
+          "goldOut": "760",
+          "baitUsed": "0",
+          "fishingMs": "17939000",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.stream"
+        ],
+        "ownedLines": [
+          "line.nylon"
+        ],
+        "unlockedRegions": [
+          "region.pond",
+          "region.reservoir"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r1",
+          "rodId": "rod.bamboo",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "terminal": "552",
+        "fish": 0,
+        "activeMs": 17939000
+      },
+      "attempts": 1,
+      "naturalMs": 39000,
+      "wallMs": 1793,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.id.2:fish:553",
+        "gold": "36",
+        "at": 17978000,
+        "attemptId": "s1.id.2:attempt:553",
+        "xp": "28"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.id.2:attempt:553",
+          "fish": {
+            "id": "s1.id.2:fish:553",
+            "speciesId": "sp.caoyu",
+            "populationId": "pop.r1.caoyu",
+            "weightG": 2121,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 17965944,
+            "environment": {
+              "regionId": "region.reservoir",
+              "gameMs": 215591328,
+              "dayPhaseId": "day",
+              "weatherId": "sunny",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9194778351885131
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.id.2:attempt:553",
+          "at": 17977469,
+          "activeElapsedMs": 38469,
+          "outcome": "SUCCESS",
+          "fishId": "s1.id.2:fish:553",
+          "xp": "28",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "dbf8e7f066be6d14291350fa54c4926a61c9ed9adc04fa8589b7ef1a0fd4ec59"
+    },
+    {
+      "positionId": "pos.r2",
+      "seed": 89,
+      "origin": "A_CONTROLLED_FUNDS_AND_LEVEL",
+      "geometry": {
+        "distanceM": 8,
+        "depthM": 5
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r2",
+          "rodId": "rod.leisure",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "cost": 650,
+        "rodCost": 650,
+        "lineCost": 0,
+        "loads": {
+          "rodN": 80,
+          "lineN": 18,
+          "lengthM": 15,
+          "maxCastM": 28,
+          "maxDepthM": 8
+        }
+      },
+      "selectedGearOffers": [
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "5",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.rod.leisure",
+          "item": {
+            "id": "rod.leisure",
+            "kind": "ROD"
+          },
+          "priceGold": "650"
+        }
+      ],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 9.433981132056603,
+        "effectiveLineM": 13.5
+      },
+      "before": {
+        "cursor": 0,
+        "gold": "7210",
+        "xp": "4050",
+        "level": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "unspent": "45",
+        "pointsGranted": "45",
+        "baitStock": {},
+        "claims": [],
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "12790",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.deep",
+          "rod.heavy",
+          "rod.leisure",
+          "rod.stream",
+          "rod.surf"
+        ],
+        "ownedLines": [
+          "line.nylon",
+          "line.braid",
+          "line.carbon",
+          "line.stretch"
+        ],
+        "unlockedRegions": [
+          "region.pond",
+          "region.reservoir"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r2",
+          "rodId": "rod.leisure",
+          "lineId": "line.nylon",
+          "baitId": "bait.free"
+        },
+        "terminal": "0",
+        "fish": 0,
+        "activeMs": 0
+      },
+      "attempts": 1,
+      "naturalMs": 39000,
+      "wallMs": 311,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.test.epoch:fish:1",
+        "gold": "6",
+        "at": 39000,
+        "attemptId": "s1.test.epoch:attempt:1",
+        "xp": "15"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "fish": {
+            "id": "s1.test.epoch:fish:1",
+            "speciesId": "sp.jiyu",
+            "populationId": "pop.r2.jiyu",
+            "weightG": 107,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 31244,
+            "environment": {
+              "regionId": "region.reservoir",
+              "gameMs": 374928,
+              "dayPhaseId": "night.late",
+              "weatherId": "sunny",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9656166136957064
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "at": 38288,
+          "activeElapsedMs": 38288,
+          "outcome": "SUCCESS",
+          "fishId": "s1.test.epoch:fish:1",
+          "xp": "15",
+          "goldDelta": "5",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "af47986bc25da3065ad34ac525daeab9b0ecb78a019e91d0a061ee25e0ca9ca0"
+    },
+    {
+      "positionId": "pos.r3",
+      "seed": 89,
+      "origin": "A_CONTROLLED_FUNDS_AND_LEVEL",
+      "geometry": {
+        "distanceM": 25,
+        "depthM": 6
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r3",
+          "rodId": "rod.leisure",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "cost": 830,
+        "rodCost": 650,
+        "lineCost": 180,
+        "loads": {
+          "rodN": 80,
+          "lineN": 90,
+          "lengthM": 40,
+          "maxCastM": 28,
+          "maxDepthM": 8
+        }
+      },
+      "selectedGearOffers": [
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "2",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.line.stretch",
+          "item": {
+            "id": "line.stretch",
+            "kind": "LINE"
+          },
+          "priceGold": "180"
+        },
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "5",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.rod.leisure",
+          "item": {
+            "id": "rod.leisure",
+            "kind": "ROD"
+          },
+          "priceGold": "650"
+        }
+      ],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 25.709920264364882,
+        "effectiveLineM": 36
+      },
+      "before": {
+        "cursor": 0,
+        "gold": "7210",
+        "xp": "4050",
+        "level": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "unspent": "45",
+        "pointsGranted": "45",
+        "baitStock": {},
+        "claims": [],
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "12790",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.deep",
+          "rod.heavy",
+          "rod.leisure",
+          "rod.stream",
+          "rod.surf"
+        ],
+        "ownedLines": [
+          "line.nylon",
+          "line.braid",
+          "line.carbon",
+          "line.stretch"
+        ],
+        "unlockedRegions": [
+          "region.pond",
+          "region.reservoir"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r3",
+          "rodId": "rod.leisure",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "terminal": "0",
+        "fish": 0,
+        "activeMs": 0
+      },
+      "attempts": 1,
+      "naturalMs": 55000,
+      "wallMs": 258,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.test.epoch:fish:1",
+        "gold": "19",
+        "at": 55000,
+        "attemptId": "s1.test.epoch:attempt:1",
+        "xp": "29"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "fish": {
+            "id": "s1.test.epoch:fish:1",
+            "speciesId": "sp.liyu",
+            "populationId": "pop.r3.liyu",
+            "weightG": 828,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 37484,
+            "environment": {
+              "regionId": "region.reservoir",
+              "gameMs": 449808,
+              "dayPhaseId": "night.late",
+              "weatherId": "sunny",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9390164529879587
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "at": 54564,
+          "activeElapsedMs": 54564,
+          "outcome": "SUCCESS",
+          "fishId": "s1.test.epoch:fish:1",
+          "xp": "29",
+          "goldDelta": "5",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "d24a29a0d89e07772239f29af6020a315c1986163e23a2ed5e551f980e33b5af"
+    },
+    {
+      "positionId": "pos.r4",
+      "seed": 89,
+      "origin": "A_CONTROLLED_FUNDS_AND_LEVEL",
+      "geometry": {
+        "distanceM": 25,
+        "depthM": 12
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r4",
+          "rodId": "rod.deep",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "cost": 2380,
+        "rodCost": 2200,
+        "lineCost": 180,
+        "loads": {
+          "rodN": 200,
+          "lineN": 90,
+          "lengthM": 40,
+          "maxCastM": 30,
+          "maxDepthM": 20
+        }
+      },
+      "selectedGearOffers": [
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "2",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.line.stretch",
+          "item": {
+            "id": "line.stretch",
+            "kind": "LINE"
+          },
+          "priceGold": "180"
+        },
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "8",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.rod.deep",
+          "item": {
+            "id": "rod.deep",
+            "kind": "ROD"
+          },
+          "priceGold": "2200"
+        }
+      ],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 27.730849247724095,
+        "effectiveLineM": 36
+      },
+      "before": {
+        "cursor": 0,
+        "gold": "7210",
+        "xp": "4050",
+        "level": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "unspent": "45",
+        "pointsGranted": "45",
+        "baitStock": {},
+        "claims": [],
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "12790",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.deep",
+          "rod.heavy",
+          "rod.leisure",
+          "rod.stream",
+          "rod.surf"
+        ],
+        "ownedLines": [
+          "line.nylon",
+          "line.braid",
+          "line.carbon",
+          "line.stretch"
+        ],
+        "unlockedRegions": [
+          "region.pond",
+          "region.reservoir"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r4",
+          "rodId": "rod.deep",
+          "lineId": "line.stretch",
+          "baitId": "bait.free"
+        },
+        "terminal": "0",
+        "fish": 0,
+        "activeMs": 0
+      },
+      "attempts": 1,
+      "naturalMs": 60000,
+      "wallMs": 319,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.test.epoch:fish:1",
+        "gold": "19",
+        "at": 60000,
+        "attemptId": "s1.test.epoch:attempt:1",
+        "xp": "29"
+      },
+      "plans": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "fish": {
+            "id": "s1.test.epoch:fish:1",
+            "speciesId": "sp.liyu",
+            "populationId": "pop.r4.liyu",
+            "weightG": 828,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 40082,
+            "environment": {
+              "regionId": "region.reservoir",
+              "gameMs": 480984,
+              "dayPhaseId": "night.late",
+              "weatherId": "sunny",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9466877916115072
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "at": 59885,
+          "activeElapsedMs": 59885,
+          "outcome": "SUCCESS",
+          "fishId": "s1.test.epoch:fish:1",
+          "xp": "29",
+          "goldDelta": "5",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "c11f96c1fc67d041c3a7a343af257072f6da3cbd0d9d8c79b630b3ddba96e910"
+    },
+    {
+      "positionId": "pos.r5",
+      "seed": 89,
+      "origin": "A_CONTROLLED_FUNDS_AND_LEVEL",
+      "geometry": {
+        "distanceM": 45,
+        "depthM": 18
+      },
+      "pair": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r5",
+          "rodId": "rod.surf",
+          "lineId": "line.carbon",
+          "baitId": "bait.free"
+        },
+        "cost": 4000,
+        "rodCost": 2600,
+        "lineCost": 1400,
+        "loads": {
+          "rodN": 150,
+          "lineN": 160,
+          "lengthM": 70,
+          "maxCastM": 50,
+          "maxDepthM": 18
+        }
+      },
+      "selectedGearOffers": [
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "6",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.line.carbon",
+          "item": {
+            "id": "line.carbon",
+            "kind": "LINE"
+          },
+          "priceGold": "1400"
+        },
+        {
+          "condition": {
+            "children": [
+              {
+                "min": "8",
+                "type": "LEVEL"
+              }
+            ],
+            "type": "ALL"
+          },
+          "enabled": true,
+          "id": "offer.rod.surf",
+          "item": {
+            "id": "rod.surf",
+            "kind": "ROD"
+          },
+          "priceGold": "2600"
+        }
+      ],
+      "admission": {
+        "allowed": true,
+        "reasons": [],
+        "requiredLineM": 48.466483264210545,
+        "effectiveLineM": 63
+      },
+      "before": {
+        "cursor": 0,
+        "gold": "7210",
+        "xp": "4050",
+        "level": "10",
+        "allocated": {
+          "strength": "0",
+          "skill": "0",
+          "agility": "0",
+          "perception": "0",
+          "luck": "0"
+        },
+        "unspent": "45",
+        "pointsGranted": "45",
+        "baitStock": {},
+        "claims": [],
+        "counts": {
+          "attempts": "0",
+          "successes": "0",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "0",
+          "goldIn": "0",
+          "goldOut": "12790",
+          "baitUsed": "0",
+          "fishingMs": "0",
+          "paidResets": "0"
+        },
+        "ownedRods": [
+          "rod.bamboo",
+          "rod.deep",
+          "rod.heavy",
+          "rod.leisure",
+          "rod.stream",
+          "rod.surf"
+        ],
+        "ownedLines": [
+          "line.nylon",
+          "line.braid",
+          "line.carbon",
+          "line.stretch"
+        ],
+        "unlockedRegions": [
+          "region.pond",
+          "region.reservoir"
+        ],
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r5",
+          "rodId": "rod.surf",
+          "lineId": "line.carbon",
+          "baitId": "bait.free"
+        },
+        "terminal": "0",
+        "fish": 0,
+        "activeMs": 0
+      },
+      "attempts": 1,
+      "naturalMs": 78000,
+      "wallMs": 279,
+      "status": "NATURAL_SUCCESS",
+      "sell": {
+        "fishId": "s1.test.epoch:fish:1",
+        "gold": "19",
+        "at": 78000,
+        "attemptId": "s1.test.epoch:attempt:1",
+        "xp": "29"
+      },
+      "recordExcluded": true,
+      "plans": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "fish": {
+            "id": "s1.test.epoch:fish:1",
+            "speciesId": "sp.liyu",
+            "populationId": "pop.r5.liyu",
+            "weightG": 828,
+            "grade": "NORMAL",
+            "colorId": "normal",
+            "biteAt": 49131,
+            "environment": {
+              "regionId": "region.reservoir",
+              "gameMs": 589572,
+              "dayPhaseId": "night.late",
+              "weatherId": "sunny",
+              "activeEvents": []
+            }
+          },
+          "physicalPass": true,
+          "probability": 0.9349436710832969
+        }
+      ],
+      "settlements": [
+        {
+          "attemptId": "s1.test.epoch:attempt:1",
+          "at": 77807,
+          "activeElapsedMs": 77807,
+          "outcome": "SUCCESS",
+          "fishId": "s1.test.epoch:fish:1",
+          "xp": "29",
+          "goldDelta": "5",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 1
+        }
+      ],
+      "sha256": "26784885b8d9b6810bcd5837085786d7d82f8fa9dcf0cfb46d68dd9288901c00"
+    }
+  ],
+  "growthTrace": "E:\\idle-fishing-sim\\reports\\content\\IF-CONTENT-P1-SIM\\evidence\\s1\\runs\\k2-growth-89\\trace.jsonl",
+  "exit": 0,
+  "elapsedMs": 4905
+}

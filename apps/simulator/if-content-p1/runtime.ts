@@ -27,9 +27,10 @@ export class VirtualClock implements ClockProvider {
 export class SimIdentity implements IdentityProvider {
   private count = 0;
   readonly seed: Seed;
-  constructor(seed: Seed) { this.seed = seed; }
+  readonly prefix: string;
+  constructor(seed: Seed, prefix = 's1.id') { this.seed = seed; this.prefix = prefix; }
   seed32() { return this.seed; }
-  newId() { return 's1.id.' + ++this.count; }
+  newId() { return this.prefix + '.' + ++this.count; }
 }
 
 type ValidMemorySave = Omit<Extract<LoadResult, { kind: 'VALID' }>, 'state'> & { state: GameState };
