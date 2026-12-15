@@ -342,3 +342,15 @@
 - 保留：CP1-OBS-01~03、CP2A-OBS-01~03、GAP/ISS 全部原文保留；NOT_RUN（真实广告回调/正向收益、正常路径 50 金币重复转换不可达、全 9 钓位可捕获性、长期概率/经济、完整离线一致性、迁移/崩溃矩阵、真机/平台存储）；CP1-OBS-02 历史日志缺口仍 EVIDENCE_GAP（B09/CP2-A 已补独立对照）。
 - 同步：本事件随 K3 提交推送并独立 ls-remote + fetch 读回；网络中断即 GITHUB_SYNC_PENDING；完成前不得宣称 CP2B_REVIEW_READY。
 - 状态：CP2B_K3_LOCAL_DONE。CP2-B 结束即停，等待主控预审与负责人裁决；CP2 整体未关闭，CP3/SIM/P2/BE-010/独审/冻结/合并/tag 未授权。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-SYNC-RECEIPT-01 · 2026-12-15 13:20 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B 交付同步回执（引用前一提交，不自我引用）。依据 PM-002 §4.3.4。
+
+- 推送结果：K3 提交推送成功，范围 `1eacf6f..8112286`（未 force/amend/rebase/merge/tag）。
+- 检查点提交链（本轮，全部单父）：K0 `834552e431b716e267de21a93ea8a0f82e8f5cde` → K1 `8c4e2f11df688264d2b5fc72a4e13cd295a0ba23` → K2 `1eacf6fc149e4cfac5d350bc599449f0597c211d` → K3 `8112286ad33d96be01a536323da02d0fe0f19e14`。
+- 独立核验：`git ls-remote origin main dev/if-content-p1` 返回 dev/if-content-p1=`8112286ad33d96be01a536323da02d0fe0f19e14`（= 本地 HEAD）、main=`3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836`（未变）；fetch 后读回 CP2B_REPORT.md、CP2B_MATRIX.md、evidence/cp2-b/run04/final-node-test.txt（tests 13/pass 13/fail 0）、saveport.ts，内容与本地一致。
+- 结果引用（本轮实测）：最终完整复跑 13/13 EXIT=0；B03 边界 p300=0.001111111≤U=0.001113333<p301=0.001115556 先判再增；B05 钱袋真实 BEFORE_DRAW 命中/重放 STALE_COMMAND/再命中；B06 FAILED 注入无部分提交；B07 广告五类拒绝且 beginAd=0、真实零收益报告 GOLD→AD_UNAVAILABLE；B08 三份状态 COMMITTED/VALID；B09 CFG10_TANK_DOWNGRADE；受保护路径与 CP2-A 历史零差异；CP1 指纹不变。
+- 状态：CP2-B 全部必验通过且 K0–K3 同步闭环 → **CP2B_REVIEW_READY**（仅 CP2-B 候选送主控；CP2 整体未关闭，非独审/冻结/发行）。待同步项：NONE（本回执提交经本次推送并读回后）；本回执提交自身 SHA 以外部 ls-remote 最终查询为准。
+- 停止：CP2-B 完成，停止执行。CP3、SIM、P2、BE-010、正式独审、冻结、main 合并、tag 均未授权，等待主控预审与负责人裁决。
