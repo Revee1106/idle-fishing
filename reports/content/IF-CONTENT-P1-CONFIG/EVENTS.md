@@ -180,3 +180,23 @@
 > 授权主控归档本次裁决、制定 CP2-A 正式任务书并核验远端后提供完整执行提示词。
 
 实际远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836、dev/if-content-p1 c6f89438ff40b1c0c1f17948821a7ca5f75e59e0 核对一致。CP1_CLOSED_WITH_OBSERVATIONS（阶段关闭、非独审/冻结/发行PASS）；CP2-A_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING；CP2整体未关闭。仅替代 CP1执行权限，其余禁止项及历史OBS保留。固定CP1产物699846174aff8d575a96938cb094cefbbf226137，执行者交付9b4940df1b2c8ba19ec993ee915042faa12d8afd，总contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab。TASK-CP2A.md 是唯一 CP2-A 续篇，既有 TASK.md 持久指针不变。允许路径、A01–A12、K0–K2、停止及待授权范围见该任务书。DeepSeek 4.1 Flash 1017 → 同模型延续，CP2-A 事务执行（新会话宿主/选型细档/额度 UNKNOWN，接手时核对），GPT-6.2 主控（子档/额度 UNKNOWN），独审 UNASSIGNED 不变。主控直接执行短授权归档减少交接成本，完成后移交唯一专项写入权，不并行写。公司工作区/本轮测试 NOT_RUN；负责人未明确本次接手未同步事项清单/实际平台选型，不代填 NONE，按§5取得确认并同步接手声明后执行。此前 H1 越门禁不追溯洗白，CP2-A K0/K1/K2 之间强制远端核验，网络中断不得继续依赖后续。无非实验正式候选，既有 BE001 回归夹具不算新正式包；CP2-B、CP3、SIM、P2、BE-010、独审、冻结、合并、tag 均未授权。同步结果以外部实际核验为准。
+
+
+## IF-CONTENT-P1-CONFIG-HANDOVER-03 · 2026-12-15 10:19 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-A 在线接手与交接确认。依据 TASK-CP2A.md §1 及 PM-002 §4.2/§5，上级事件 IF-CONTENT-P1-CONFIG-OWNER-CP1-CLOSE-CP2A-AUTH-01。
+
+**负责人当次确认（2026-12-15，本次会话书面答复）**：
+- 未同步事项：NONE。自最后核验远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 及 dev/if-content-p1 9c2442492f4a5b94ce6335ea578571e5a3ada1f1 至本次 CP2-A 接手，无尚未归档同步的授权撤销、缩权、角色/授权变更或影响本任务的关键决定。
+- 模型选型：负责人确认本次实际模型选型符合指定模型 DeepSeek 4.1 Flash 1017；具体子档不可自省，登记 UNKNOWN。
+
+**交接记录**：
+- 执行者：DeepSeek 4.1 Flash 1017 延续唯一事务执行者；宿主 Qoder Desktop 公司电脑会话（QoderCN，实例标识 UNKNOWN）；额度快照 UNKNOWN；承担 CP2-A 专项测试、既有回归、复现、证据与 Git 同步。
+- 独立性：实现者角色；独审 UNASSIGNED 不变；主控 GPT-6.2 预审，执行者不能自审。
+- 固定依赖核对（实际远端读回）：dev/if-content-p1 = 9c24424（= 任务书最新接手 HEAD；本地已 clean 快进同步，ahead/behind 0/0）；负责人固定接手父基线 c6f8943（= 9c24424 父提交，存在）；固定 CP1 产物候选 6998461、交付回执 9b4940d（存在）；main = 3c5e8c3（未变）；技术 7a63465、设计 7e081c66（v0.24）对象存在；远端 heads 完整枚举 58 个。
+- CP1 固定指纹复核：三份源、三份产物、build-pack.mjs 的 SHA-256 与 CP1_MANIFEST.md 全部一致；固定 contentHash=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab。
+- 环境：Windows 10.0.19045 x64；node v24.20.0 / npm 11.4.2（与 DECISIONS 一致）；锁文件未变；GitHub 直连（命令级覆盖）。
+- 已完成：门禁阅读（main PROJECT_CONTEXT、AGENTS、PM-002 §5、PM-004、本专项 TASK/TASK-CP1/TASK-CP2A/EVENTS 全文、CP1 预审记录、CP0/CP1 报告与证据、game-config 实际 API/Schema/semantics/manifest/resolver 源码）。
+- 未完成：K1（A01–A10 专项测试）、K2（A11 verify:be001、A12 固定产物复现）、CP2A 报告/矩阵/证据。
+- 待同步项：NONE（本事件同步并读回核验后）。本轮专项测试/回归/复现：NOT_RUN（截至本事件）。
+- 状态：CP2A_K0_IN_PROGRESS。严格执行 K0→K1→K2 同步门禁；网络中断即 GITHUB_SYNC_PENDING 并停止依赖该检查点的后续执行。

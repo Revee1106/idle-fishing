@@ -1,0 +1,49 @@
+IF-CONTENT-P1-CONFIG · CP2-A · K0 接手前工作区与基线核验原始证据（只读）
+采集时间：2026-12-15 10:19 Asia/Taipei（UTC 2026-12-15T02:19Z）
+采集者：DeepSeek 4.1 Flash 1017（CP2-A 事务执行者）
+
+[1] origin 与仓库
+- git remote -v：origin https://github.com/Revee1106/idle-fishing.git（fetch/push 一致）。
+- 工作区 E:\idle-fishing-content（公司电脑，CP1 会话延续，非新建克隆）。
+
+[2] 远端 heads 完整枚举
+- git ls-remote --heads origin：58 个，全量快照见 00-remote-heads.txt。
+- main = 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（与任务书一致，未变）。
+- dev/if-content-p1 = 9c2442492f4a5b94ce6335ea578571e5a3ada1f1（= 任务书“最新实际接手 HEAD”）。
+
+[3] 固定依赖对象可用性（git cat-file -t）
+- c6f89438ff40b1c0c1f17948821a7ca5f75e59e0（负责人固定接手父基线）= commit。
+- 699846174aff8d575a96938cb094cefbbf226137（固定 CP1 实验产物候选）= commit。
+- 9b4940df1b2c8ba19ec993ee915042faa12d8afd（CP1 执行者交付回执）= commit。
+- 7a634657e3d404ecef0137f70910b3de1aa7eea5（技术基线）= commit。
+- 7e081c66757fc69a4359785bce5cf7a5f3f8c63e（固定设计输入 v0.24）= commit。
+- d1b8bd677e4a90d546a807b747a9d432f87617b9（CP0 父基线）= commit。
+- 提交链：9b4940d -> c6f8943（主控 CP1 预审记录，仅 EVENTS 追加 11 行）-> 9c24424（CP1 关闭及 CP2-A 授权，新增 TASK-CP2A.md 与 EVENTS 追加 23 行）。
+
+[4] 本地工作区状态
+- 接手时：分支 dev/if-content-p1，HEAD 9b4940d（= 上一会话交付回执），工作树 clean，stash 0 条，upstream origin/dev/if-content-p1。
+- 同步：git fetch 后确认 merge-base --is-ancestor（HEAD 为 origin/dev/if-content-p1 祖先），git merge --ff-only 快进至 9c2442492f4a5b94ce6335ea578571e5a3ada1f1；未 reset、未 rebase、未 force。
+- 同步后：HEAD 9c24424 = 远端；ahead/behind 0/0；clean；stash 0。
+- 未触碰其他工作区（本会话仅本工作区操作）。
+
+[5] CP1 固定指纹复核（sha256sum 实测，与 CP1_MANIFEST.md 一致）
+- config/rules/if-content-p1/identity.json 6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559
+- config/rules/if-content-p1/rules.json ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a
+- config/content/if-content-p1/content.json 426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706
+- tools/if-content-p1/pack/build-pack.mjs 1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973
+- config/scenarios/if-content-p1/config.json 7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3
+- config/scenarios/if-content-p1/manifest.json 327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d
+- config/scenarios/if-content-p1/validation-report.json d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567
+- 固定 contentHash=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab（CP1_MANIFEST 登记值）。
+
+[6] 环境与工具链
+- node v24.20.0 / npm 11.4.2（与 DECISIONS 固化及 CP1 记录一致）；package-lock.json 存在且未变。
+- packages/contracts/dist 与 packages/game-config/dist 存在（CP1 会话构建产物，K1 前将按固定锁重建并记录）。
+- 本机 7890/7892 代理不可用；GitHub 直连（命令级 -c 覆盖，未改 git 配置）。
+
+[7] 负责人当次确认（2026-12-15，本次会话书面答复）
+- 未同步事项：NONE。自最后核验远端 main 3c5e8c3 及 dev/if-content-p1 9c24424 至本次 CP2-A 接手，无尚未归档同步的授权撤销、缩权、角色/授权变更或影响本任务的关键决定。
+- 模型选型：负责人确认本次实际模型选型符合 DeepSeek 4.1 Flash 1017；具体子档不可自省，登记 UNKNOWN。
+
+[8] 未执行事项（截至本证据时点）
+- 本轮专项测试、历史回归、复现生成：NOT_RUN；无配置/工具/引擎修改。
