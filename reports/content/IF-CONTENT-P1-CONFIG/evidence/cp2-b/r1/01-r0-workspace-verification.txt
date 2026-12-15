@@ -1,0 +1,11 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · R0 接手前工作区与基线核验原始证据（只读）
+采集时间：2026-12-15 12:29 Asia/Taipei
+
+[1] origin：https://github.com/Revee1106/idle-fishing.git
+[2] 远端 heads 完整枚举 58（00-remote-heads.txt）；main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（一致）；dev/if-content-p1=911498fd99dde37f53be9a47bedc9f80f6cd8e9a（= 任务书最新接手 HEAD）
+[3] 固定对象存在：a401a155（固定父基线）、911498fd、b15a5567（CP2-B 交付）、8112286a（K3）、0a53951b（CP2-A）、699846174（CP1 包）、7a634657、7e081c66
+[4] 本地接手：HEAD b15a5567（CP2-B 回执）、clean、stash 0、upstream origin/dev/if-content-p1；merge-base 验证后 merge --ff-only 快进至 911498fd；同步后 clean、ahead/behind 0/0；未 reset/rebase/force
+[5] CP1 指纹（sha256sum 实测，与 CP1_MANIFEST 一致）：identity 6e07f679…、rules ca1946f6…、content 426914218…、build-pack 1f20139f…、config 7b81ee77…、manifest 327448fb…、validation-report d15f6229…；contentHash=c0c27879…
+[6] 环境：node v24.20.0 / npm 11.4.2（DECISIONS 一致）；锁文件未变；GitHub 直连（命令级 -c 覆盖）
+[7] 负责人当次确认（2026-12-15 本会话）：未同步事项 NONE；模型选型符合 DeepSeek 4.1 Flash 1017（子档 UNKNOWN）
+[8] 截至本证据：R1 补验 NOT_RUN；无配置/引擎/历史证据修改
