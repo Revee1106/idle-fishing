@@ -299,3 +299,18 @@
 - 未完成：K1（B01/B02/B09）、K2（B03~B06）、K3（B07/B08/B10 报告矩阵）。
 - 待同步项：NONE（本事件同步并读回后）。本轮运行测试 NOT_RUN（截至本事件）。
 - 状态：CP2B_K0_IN_PROGRESS。严格执行 K0→K1→K2→K3 同步门禁；网络中断即 GITHUB_SYNC_PENDING 并停止依赖检查点后续执行。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-K1-DELIVERY-01 · 2026-12-15 11:55 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B 检查点 K1 交付（B01 真实装配 / B02 初始可玩 E2E / B09 鱼缸单体上限补充反例）。上级事件 IF-CONTENT-P1-CONFIG-HANDOVER-04。
+
+- 测试入口：tests/content/if-content-p1/runtime/cp2-b/{cp2-b.test.ts,helpers.ts}（新增；仅使用真实 @idle-fishing/game-config（SIMULATOR validate+真实 ConfigVersionResolver 注册激活）与真实 game-core initializeState/createProductionFishingEngine(tryStart/advanceUntil/settleAttempt/applyCommand)/coreModels/randomApi/projectEnvironment；负向配置变体内存深复制并重封印，全部 experiment=true，未落盘）。
+- 构建前置（固定锁）：npm ci（EXIT=0，锁未变）；npm run build:contracts / build:config / build（core dist）/ build:application / typecheck:config 均 EXIT=0；node v24.20.0 / npm 11.4.2。
+- 执行：`CP2B_RUN=run01 node --test --test-reporter=spec tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts` → **tests=3 pass=3 fail=0 EXIT=0**；逐例 diag 落盘 evidence/cp2-b/run01/diags/{B01,B02,B09}.json，原始输出 run01/k1-node-test.txt。
+- B01 结果：固定三文件哈希一致；JSON_TEXT SIMULATOR ok=true、0 ERROR、唯一 CFG_WARN_EXPERIMENT_PACK；真实 resolver 注册+显式激活、contentHash=c0c27879…；生产引擎四入口齐备；RELEASE 拒绝引用 CP2-A 真实证据（REUSED_EVIDENCE，不新造包）。
+- B02 结果（E2E）：initializeState（seed 89、锚点 0）→ START_FISHING 真实命令 → 真实推进；初始 0 金币/1 级/竹竿/尼龙/免费饵/P1/wh.30/slot.1、STOP、补货关闭、无自动售；首条真实 SUCCESS：attempt cp2b.test.epoch:attempt:1，模拟 30413ms，鲫 sp.jiyu 107g NORMAL normal 色，XP 15、goldDelta 5（首捕成就），claim 含 ["achievement","ach.first.catch"]，档案关联；免费饵零购买/零库存消耗/零 baitUsed；无广告请求；STOP_FISHING 后 120s 无新尝试。
+- B09 结果（WHITEBOX）：仅 tank.medium.maxWeightG=499（spaceUnits '60' 不变）重封印变体 → ok=false 无快照、CFG10_TANK_DOWNGRADE@/config/tanks/tank.medium/upgradeFromIds、无哈希噪声；原 3000g 固定包正向 ok=true。CP2A-OBS-02 补充完成。
+- 变更范围：新增 tests/content/if-content-p1/runtime/cp2-b/** 与 evidence/cp2-b/run01/**；config/tools/packages/apps/docs/其他 tests/根配置零差异（构建产物 dist 不跟踪）。
+- 同步：本事件随 K1 提交推送并独立 ls-remote + fetch 读回；完成前 GITHUB_SYNC_PENDING，不得进入 K2。
+- 状态：CP2B_K1_LOCAL_DONE。剩余：K2（B03 保底/B04 成就/B05 事件/B06 原子性）、K3（B07 广告/B08 存档/B10 交付）。

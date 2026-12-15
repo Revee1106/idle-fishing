@@ -1,0 +1,59 @@
+{
+  "id": "B02",
+  "mode": "E2E",
+  "journal": [
+    {
+      "seed": 89,
+      "attempts": 1,
+      "simulatedMs": 30413,
+      "attemptId": "cp2b.test.epoch:attempt:1",
+      "at": 30413
+    }
+  ],
+  "seed": 89,
+  "settlement": {
+    "attemptId": "cp2b.test.epoch:attempt:1",
+    "at": 30413,
+    "activeElapsedMs": 30413,
+    "outcome": "SUCCESS",
+    "fishId": "cp2b.test.epoch:fish:1",
+    "xp": "15",
+    "goldDelta": "5",
+    "referenceBaitGold": "0",
+    "eventIds": [],
+    "progress": 1
+  },
+  "fish": {
+    "id": "cp2b.test.epoch:fish:1",
+    "speciesId": "sp.jiyu",
+    "populationId": "pop.p1.jiyu",
+    "grade": "NORMAL",
+    "weightG": 107,
+    "colorId": "normal"
+  },
+  "archiveId": "cp2b.test.epoch:archive:1",
+  "gold": "5",
+  "claims": [
+    "[\"firstSpecies\",\"sp.jiyu\"]",
+    "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+    "[\"achievement\",\"ach.first.catch\"]"
+  ],
+  "achievements": [
+    "ach.first.catch"
+  ],
+  "baitStock": {},
+  "baitUsed": "0",
+  "attemptId": "cp2b.test.epoch:attempt:1",
+  "policies": {
+    "retain": [],
+    "sell": [],
+    "overflow": "STOP",
+    "replenish": {
+      "enabled": false,
+      "batch": 1,
+      "reserveGold": "0",
+      "onInsufficient": "STOP"
+    }
+  },
+  "stoppedNoNewAttempt": true
+}

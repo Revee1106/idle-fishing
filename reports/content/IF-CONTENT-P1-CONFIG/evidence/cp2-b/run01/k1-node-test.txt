@@ -1,0 +1,16 @@
+IF-CONTENT-P1-CONFIG · CP2-B · K1 专项测试原始输出（B01/B02/B09，run01）
+运行时点：2026-12-15 11:21 Asia/Taipei（UTC 2026-12-15T03:21Z）
+命令：CP2B_RUN=run01 node --test --test-reporter=spec tests/content/if-content-p1/runtime/cp2-b/cp2-b.test.ts
+node=v24.20.0 npm=11.4.2；EXIT=0；tests=3 pass=3 fail=0
+============================================================
+✔ B01 fixed experiment pack assembles with the real SIMULATOR pipeline (288.5157ms)
+✔ B09 tank.medium maxWeightG downgrade alone is rejected (CFG10_TANK_DOWNGRADE) (226.5988ms)
+✔ B02 initial playable path reaches a real SUCCESS with zero free-bait cost (223.0836ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1534.487
