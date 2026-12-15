@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "http.version=HTTP/1.1",
+    "-c",
+    "http.lowSpeedLimit=1",
+    "-c",
+    "http.lowSpeedTime=40",
+    "clone",
+    "--reference-if-able",
+    "E:\\idle-fishing",
+    "--dissociate",
+    "--no-tags",
+    "--single-branch",
+    "--branch",
+    "dev/if-content-p1-sim",
+    "https://github.com/Revee1106/idle-fishing.git",
+    "E:\\idle-fishing-sim"
+  ],
+  "at": "2026-12-15T13:43:09.236492+00:00",
+  "exit": 0,
+  "wall_seconds": 25.22543890000088
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--name-status",
+    "--no-renames",
+    "HEAD"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T13:46:18.981148+00:00",
+  "exit": 0,
+  "wall_seconds": 0.07311720000143396
+}

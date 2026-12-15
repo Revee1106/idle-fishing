@@ -1,0 +1,32 @@
+[
+  {
+    "path": "config/rules/if-content-p1/identity.json",
+    "bytes": 183,
+    "raw_sha256": "6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559"
+  },
+  {
+    "path": "config/rules/if-content-p1/rules.json",
+    "bytes": 4545,
+    "raw_sha256": "ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a"
+  },
+  {
+    "path": "config/content/if-content-p1/content.json",
+    "bytes": 92540,
+    "raw_sha256": "426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706"
+  },
+  {
+    "path": "tools/if-content-p1/pack/build-pack.mjs",
+    "bytes": 5509,
+    "raw_sha256": "1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973"
+  },
+  {
+    "path": "config/scenarios/if-content-p1/validation-report.json",
+    "bytes": 3728,
+    "raw_sha256": "d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567"
+  },
+  {
+    "path": "reports/content/IF-CONTENT-P1-SIM/EVENTS.md",
+    "bytes": 33256,
+    "raw_sha256": "a611f9369a2c60f28be4df35e4f3a50f51f629a15b3727d5ee25cb02231f148f"
+  }
+]

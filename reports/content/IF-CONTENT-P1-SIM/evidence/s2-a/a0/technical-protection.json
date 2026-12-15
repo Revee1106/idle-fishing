@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "7a634657e3d404ecef0137f70910b3de1aa7eea5",
+    "ccf657a106b87fd48b3fb4dce43e7dfb0cd3a2d8",
+    "--",
+    "packages/contracts/",
+    "packages/game-core/",
+    "packages/game-application/",
+    "packages/game-config/"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T13:43:40.133806+00:00",
+  "exit": 0,
+  "wall_seconds": 0.06250119999822346
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "stash",
+    "list",
+    "--format=%gd %H"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T13:43:35.133560+00:00",
+  "exit": 0,
+  "wall_seconds": 0.061136399999668356
+}

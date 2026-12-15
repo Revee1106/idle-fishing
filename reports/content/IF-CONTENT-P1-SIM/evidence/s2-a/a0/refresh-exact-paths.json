@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "git",
+    "add",
+    "--",
+    "config/rules/if-content-p1/identity.json",
+    "config/rules/if-content-p1/rules.json",
+    "config/content/if-content-p1/content.json",
+    "tools/if-content-p1/pack/build-pack.mjs",
+    "config/scenarios/if-content-p1/config.json",
+    "config/scenarios/if-content-p1/manifest.json",
+    "config/scenarios/if-content-p1/validation-report.json",
+    "reports/content/IF-CONTENT-P1-SIM/EVENTS.md"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T13:45:17.937662+00:00",
+  "exit": 0,
+  "wall_seconds": 0.06979460000002291
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "rev-list",
+    "--left-right",
+    "--count",
+    "HEAD...@{u}"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T13:43:35.071497+00:00",
+  "exit": 0,
+  "wall_seconds": 0.06204970000180765
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "ls-remote",
+    "--symref",
+    "https://github.com/Revee1106/idle-fishing",
+    "HEAD",
+    "refs/heads/*"
+  ],
+  "at": "2026-12-15T13:39:35.874021+00:00",
+  "exit": 0,
+  "wall_seconds": 1.6897062000025471
+}
