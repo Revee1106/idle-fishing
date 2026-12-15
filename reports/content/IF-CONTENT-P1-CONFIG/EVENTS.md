@@ -100,3 +100,36 @@
 - 未完成：CP1 全部实质交付（配置源、打包/校验工具、实验产物、真实 SIMULATOR 校验、双次生成可重现、证据与报告）；CP2–CP3、SIM、P2、独审、冻结、合并、tag 均未授权。
 - 待同步项：NONE（本事件同步并读回核验后）。构建/校验/模拟/RELEASE：NOT_RUN（截至本事件）。
 - 状态：CP1_IN_PROGRESS。后续按 H1（配置源/工具）、H2（实验产物/真实校验/报告）检查点正常提交并推送，独立 ls-remote 与远端文件读回核验。
+
+
+## IF-CONTENT-P1-CONFIG-CP1-H1-DELIVERY-01 · 2026-12-15 10:05 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP1 检查点 H1 交付（配置源与打包工具）。上级事件 IF-CONTENT-P1-CONFIG-HANDOVER-02。
+
+- 交付提交：`6592720048c60ac9b929fec87dcd83e3a3d00817`（单父 6d67ccf4bc4164b58b3daa2fe1e3d2dec133be15；本地创建）。
+- 变更：新增 config/rules/if-content-p1/{identity.json,rules.json}、config/content/if-content-p1/content.json、tools/if-content-p1/pack/build-pack.mjs（4 文件，2648 行插入）；未触碰其他路径。
+- 工具性质：复用 @idle-fishing/game-config 真实 parseStrictJson/canonicalStringify/computeCollectionDigests/computeContentHash/validateConfig；无第二验证器、无第二哈希实现。
+- 构建记录：npm ci（added 7 packages，锁文件未变）；npm run build:contracts / typecheck:config / build:config 均 EXIT=0。
+- 推送状态：首次推送出现 `Recv failure: Connection was reset`（本机网络于 10:00 前后中断；GitHub 直连间歇不可达）。本事件与后续 H2 交付在联网恢复后统一推送，推送与读回结果见同步回执事件；完成前标记 **GITHUB_SYNC_PENDING**。
+- 待同步项：H1 提交推送 + 独立 ls-remote 读回（PENDING）；H2 提交（本地生成中/生成后同批）。状态：CP1_H1_LOCAL_DONE / GITHUB_SYNC_PENDING。
+
+
+## IF-CONTENT-P1-CONFIG-CP1-DELIVERY-01 · 2026-12-15 10:15 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP1 检查点 H2 交付（实验产物、真实 SIMULATOR 校验、可重现性、报告与证据）。上级事件 CP1-H1-DELIVERY-01。
+
+**生成与校验结果（本机实际执行）**：
+- 生成器：node tools/if-content-p1/pack/build-pack.mjs（run1，real 0m0.327s，EXIT=0）；产物 config/scenarios/if-content-p1/{config.json,manifest.json,validation-report.json}。
+- 真实校验：validateConfig(JSON_TEXT, 'SIMULATOR') → ok=true，ERROR=0，WARNING=1（CFG_WARN_EXPERIMENT_PACK，预期）；完整 diagnostics 落盘 validation-report.json。
+- contentHash=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab（config 与 manifest 一致）；config.json SHA-256 7b81ee77…、manifest.json SHA-256 327448fb…。
+- 过程事实：首次生成被真实校验捕获 4 个 SCHEMA_TYPE 错误（tanks.*.spaceUnits 为 Nat 字符串而非数字，CP0 MAPPING 静态盘点误记）；按真实 Schema 修正内容数据后复跑通过；未改验证器、未过滤 diagnostics。
+- 22 集合计数全部符合（rules 1 / rods 8 / lines 4 / baits 7 / regions 2 / positions 9 / populations 65 / species 12 / weather 1 / environment 4 / events 3 / pity 1 / discoveries 0 / achievements 10 / rewards 13 / offers 14 / warehouse 4 / slots 4 / tanks 4 / cosmetics 0 / world 1 / initial 1）；地区×鱼种组合=19；六档连续互斥 0 违例；显式零权禁档 31 处（含 R5 青鱼 RECORD=0）。
+- 可重现：run2 输出至 evidence/cp1/repro-run2/，三个产物与 run1 `cmp` 逐字节一致，contentHash/SHA-256 全同。
+- 保护路径：packages/apps/docs/tests/根构建/锁/CI 零差异；全部变更在白名单内。
+- 未执行：RELEASE 校验、verify:be001 全量回归、业务测试、模拟、CP2–CP3、独审、冻结、合并、tag（未授权）。
+
+**交付文件**：CP1_REPORT.md、CP1_MANIFEST.md、evidence/cp1/（00–06 原始证据 + repro-run2/ 产物）；EVENTS.md 本追加。
+
+**同步状态**：GitHub 连接中断（直连间歇不可达，本机代理不可用），本事件与 H1 提交未能即时推送；标记 **GITHUB_SYNC_PENDING**，恢复后统一推送、独立 ls-remote 与实际远端文件读回，并以“同步回执事件”记录实际提交 SHA 与核验结果；完成前不宣称 C1_REVIEW_READY。
+
+**状态**：CP1_H2_LOCAL_DONE / GITHUB_SYNC_PENDING。剩余：推送 + 远端读回（C1-06 远端部分）；之后 CP1 停止，等待主控预审与负责人 CP2 授权。

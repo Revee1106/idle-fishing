@@ -1,0 +1,17 @@
+IF-CONTENT-P1-CONFIG · CP1 · 变更范围与受保护路径零差异证明
+基线：dev/if-content-p1 @ 13680d4d84aff1419a872abfef8299f45dfd7808（接手 HEAD）
+
+[1] 工作区变更清单（git status --porcelain，提交前）
+?? config/content/if-content-p1/
+?? config/rules/if-content-p1/
+?? config/scenarios/if-content-p1/
+?? reports/content/IF-CONTENT-P1-CONFIG/evidence/cp1/repro-run2/
+?? tools/if-content-p1/
+
+[2] 受保护路径 diff（git diff --stat <baseline> -- packages apps docs tests package.json package-lock.json tsconfig.json .github）
+（无输出 = 零差异）
+
+[3] 结论
+- 全部新增文件均在 TASK-CP1.md §3 白名单：config/rules/if-content-p1/、config/content/if-content-p1/、config/scenarios/if-content-p1/、tools/if-content-p1/pack/、reports/content/IF-CONTENT-P1-CONFIG/（CP1_REPORT.md、CP1_MANIFEST.md、evidence/cp1/、EVENTS.md 追加）。
+- packages/**、apps/**、docs/**、根构建文件、锁文件、CI、旧测试与旧 fixture 均未修改。
+- 未修改验证器、核心引擎、公共契约、正式配置或既有 fixture；未制作 UI/美术资源。

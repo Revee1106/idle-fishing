@@ -1,0 +1,48 @@
+IF-CONTENT-P1-CONFIG · CP1 · 工具链、构建与校验命令原始记录
+采集时间：2026-12-15 09:52-10:0x Asia/Taipei（UTC 约 2026-12-15T02:00Z；秒 UNKNOWN）
+执行者：DeepSeek 4.1 Flash 1017
+
+[1] 环境
+node=v24.20.0 npm=11.4.2（与本机 node --version / npm --version 实读一致；DECISIONS 固化工具链）
+platform=win32 x64 Windows 10.0.19045；npm registry=https://registry.npmmirror.com（本机既有配置）
+
+[2] 依赖安装（npm ci；package-lock.json 未修改）
+命令：npm ci
+输出：added 7 packages in 2s
+EXIT=0
+锁文件核对：git status --porcelain package-lock.json 无输出；git diff --stat HEAD -- package-lock.json 无输出
+
+[3] 允许的构建/类型检查命令（固定锁文件，未改根脚本）
+命令：npm run build:contracts
+
+> idle-fishing@0.1.0 build:contracts
+> npm run build -w @idle-fishing/contracts
+
+
+> @idle-fishing/contracts@0.0.0-contract build
+> tsc -p tsconfig.json
+
+EXIT=0
+命令：npm run typecheck:config
+
+> idle-fishing@0.1.0 typecheck:config
+> npm run typecheck -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract typecheck
+> tsc -p tsconfig.json --noEmit
+
+EXIT=0
+命令：npm run build:config
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+EXIT=0
+
+[4] 工具入口
+tools/if-content-p1/pack/build-pack.mjs（新增，唯一 CP1 打包/校验入口；复用 @idle-fishing/game-config 真实 canonical/parseStrictJson/computeCollectionDigests/computeContentHash/validateConfig，未实现第二验证器或第二哈希实现）

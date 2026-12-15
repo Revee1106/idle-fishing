@@ -1,0 +1,26 @@
+IF-CONTENT-P1-CONFIG · CP1 · 双次隔离生成可重现性原始记录
+
+[1] 生成命令与耗时
+run1: node tools/if-content-p1/pack/build-pack.mjs -> config/scenarios/if-content-p1/ ; real 0m0.327s user 0m0.000s sys 0m0.031s ; EXIT=0
+run2: node tools/if-content-p1/pack/build-pack.mjs --out reports/content/IF-CONTENT-P1-CONFIG/evidence/cp1/repro-run2 ; real 0m0.364s user 0m0.000s sys 0m0.046s ; EXIT=0
+
+[2] 逐字节比较（cmp）
+config.json IDENTICAL
+manifest.json IDENTICAL
+validation-report.json IDENTICAL
+
+[3] 产物 SHA-256（两次相同）
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp1/repro-run2/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp1/repro-run2/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *reports/content/IF-CONTENT-P1-CONFIG/evidence/cp1/repro-run2/validation-report.json
+
+[4] contentHash（两次一致，config 与 manifest 相同）
+c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab
+
+[5] 输入源 SHA-256（两次相同）
+identity 6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559
+rules    ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a
+content  426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706

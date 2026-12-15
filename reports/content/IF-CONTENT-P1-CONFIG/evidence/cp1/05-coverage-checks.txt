@@ -1,0 +1,81 @@
+[A] identity
+config.version={"configVersion":"ifp1.config.0.1.0","engineVersion":"engine.v0.3","schemaVersion":1}
+manifest.version={"configVersion":"ifp1.config.0.1.0","engineVersion":"engine.v0.3","schemaVersion":1}
+config.experiment=true manifest.experiment=true
+manifest.enabledFeatures=[] legacyRulesetVersion=undefined
+manifest.contentPackId=pack.ifp1.core
+contentHash equal = true value=c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab
+
+[B] collection counts
+rules=1
+rods=8
+lines=4
+baits=7
+regions=2
+positions=9
+populations=65
+species=12
+weather=1
+environment=4
+events=3
+pity=1
+discoveries=0
+achievements=10
+rewards=13
+offers=14
+warehouse=4
+slots=4
+tanks=4
+cosmetics=0
+world=1
+initial=1
+manifest.collections.length=22
+
+[C] region-species combos (unique regionId x speciesId over populations)
+count=19
+
+[D] species bands contiguity + R5 qingyu RECORD + pond upper bans
+band problems=0
+R5 qingyu RECORD multiplier=0
+pond qingyu GIANT/RECORD=0/0
+zero-value grade multipliers present: 31
+
+[E] initial / C2.1 values
+initial={"freeBaitId":"bait.free","gold":"0","lineId":"line.nylon","positionId":"pos.p1","regionId":"region.pond","rodId":"rod.bamboo","slotTierId":"slot.1","warehouseTierId":"wh.30"}
+inventory.baitStockLimit=1000 autoSaveIntervalMs=30000
+ads.speedMultiplier=1 speedDailyLimit=0 extensionDailyLimit=0 goldRate=0 baitSupply={} resetDailyLimit=0
+warehouse=wh.120:120,wh.240:240,wh.30:30,wh.60:60
+slots=slot.1:1,slot.2:2,slot.3:3,slot.4:4
+
+[F] achievements stage groups
+ach.stage.successes orders=0,1,2
+ach.stage.species orders=0,1
+achievements without stage=ach.bamboo.challenge,ach.pond.8,ach.qing.10kg,ach.reservoir.11,ach.special.color
+
+[G] special constraints
+rod.heritage reward duplicateRewardId={"equipmentId":"rod.heritage","type":"EQUIPMENT"}
+reward.event.sunkrod={"duplicateRewardId":"reward.dup.sunkrod","equipmentId":"rod.sunk","type":"EQUIPMENT"}
+pity.sunk.rod.eligible={"children":[{"id":"region.reservoir","type":"CURRENT_REGION"},{"type":"OUTCOME","value":"SUCCESS"},{"child":{"id":"rod.sunk","type":"EQUIPMENT_OWNED"},"type":"NOT"}],"type":"ALL"}
+event.loot.rod.eligibility={"children":[{"id":"region.reservoir","type":"CURRENT_REGION"},{"type":"OUTCOME","value":"SUCCESS"},{"child":{"id":"rod.sunk","type":"EQUIPMENT_OWNED"},"type":"NOT"}],"type":"ALL"}
+weather profiles=weather.main (regions reference=weather.main,weather.main)
+normal color assetKeys=normal@asset.color.caoyu.normal; normal@asset.color.ganyu.normal; normal@asset.color.guiyu.normal; normal@asset.color.huangsang.normal; normal@asset.color.jiyu.normal; normal@asset.color.lianyu.normal; normal@asset.color.liyu.normal; normal@asset.color.maisui.normal; normal@asset.color.pangpi.normal; normal@asset.color.qiaozui.normal; normal@asset.color.qingyu.normal; normal@asset.color.wulie.normal
+
+[H] count expectations (vs TASK-CP1)
+species expected=12 actual=12 match=true
+regions expected=2 actual=2 match=true
+positions expected=9 actual=9 match=true
+populations expected=65 actual=65 match=true
+rods expected=8 actual=8 match=true
+lines expected=4 actual=4 match=true
+baits expected=7 actual=7 match=true
+achievements expected=10 actual=10 match=true
+events expected=3 actual=3 match=true
+offers expected=14 actual=14 match=true
+rewards expected=13 actual=13 match=true
+tanks expected=4 actual=4 match=true
+slots expected=4 actual=4 match=true
+warehouse expected=4 actual=4 match=true
+environment expected=4 actual=4 match=true
+weather expected=1 actual=1 match=true
+pity expected=1 actual=1 match=true
+region-species combos expected=19 actual=19 match=true
