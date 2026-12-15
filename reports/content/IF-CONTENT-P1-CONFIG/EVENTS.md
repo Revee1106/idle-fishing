@@ -567,3 +567,41 @@
 - CP3-OBS-02（非阻断文字及索引精度）：IMPLEMENTATION_REPORT“10成就金币奖励”不准确，固定rewards实际9份成就金币奖励+1份rod.heritage装备奖励，另moneybag/sunkrod/dup.sunkrod三份，总数13不变；ISSUE_REPORT CP1-OBS-02字符串/数字对照应引用CP2-A A04，而CP2-B B09为鱼缸maxWeightG降级补CP2A-OBS-02；ISSUE_REPORT R07 25000ms为锁定FIGHTING观察时整竿累计耗时，不是最终整竿，最终28956ms；恢复工作量4000×10^6=4×10^9。部分索引检查点仅短SHA，以EVENTS中完整SHA为准；部分命令/相对证据路径以历史索引及固定提交为准，不将摘要当完整原始终端输出。历史失败并非完整日志全部保留，8份tail与EVIDENCE_GAP仍在。GAP08后续有限覆盖不得理解为重新启动已关闭CP2-B。以上不影响实验包字节、批准规则或核心验收，保留原材料，后续引用按本事件更正。无须整改业务。
 - 主控结论建议 CP3_ACCEPT_WITH_OBSERVATIONS，建议负责人最终裁决 EXPERIMENT_CONFIG_CANDIDATE_ACCEPTED / IF_CONTENT_P1_CONFIG_CLOSED_WITH_OBSERVATIONS；实际仍EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW，待负责人确认。固定实验候选与所有历史OBS/NOT_RUN/EVIDENCE_GAP/GAP/ISS保留；不自动升级experiment=false、不冻结、不生产绑定、不解除ISS005/006/GAP11/BE010暂停。
 - 下一阶段建议遵照v0.24 C1既定CONFIG→SIM→P2依赖，负责人确认本次交付后先由主控制定 IF-CONTENT-P1-SIM 分阶段任务提案（未授权执行）：优先全9钓位合法可捕获性、初始/成长及解锁/仓满/关键资产风险的真实引擎单种子smoke和必要有限验证，再按原设计明确关键采样/成长/稀有/长期范围与门禁；不能静默删原必验或把短测当全部SIM PASS。如需调整范围由负责人单独裁决。复杂真实模拟工具/策略/诊断可经授权调度非UI合适模型（原设计建议Codex，非本次任命），确定性批跑/归档优先DeepSeek。资源需求与GAP04/05/06补证可另行讨论并按负责人授权协调；Gemini唯一UI/美术/图像/交互，未分配资源任务，不允许Codex/DeepSeek触UI。P2须满足配置/模拟及资产前置并另行授权，正式版本、存储域、生产信任及L3另案；SIM/P2/BE010/正式候选/正式独审/冻结/main合并/tag均未启动。主控预审归档结果以实际远端读回为准。
+
+
+## IF-CONTENT-P1-CONFIG-OWNER-FINAL-CLOSE-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+类型：负责人最终裁决及SIM方案设计授权；前序 CP3-PRE-REVIEW-01。负责人原文：
+
+> 接受 IF-CONTENT-P1-CONFIG CP3 交付及主控 CP3_ACCEPT_WITH_OBSERVATIONS 预审结论。
+>
+> 接受 CP3-OBS-01～02 处理建议及主控补充核验结果，保留全部历史观察、实际未验证事项、证据缺口及 GAP/ISS。
+>
+> 正式裁决：
+>
+> EXPERIMENT_CONFIG_CANDIDATE_ACCEPTED
+>
+> IF_CONTENT_P1_CONFIG_CLOSED_WITH_OBSERVATIONS
+>
+> 固定实验配置候选为：
+>
+> 699846174aff8d575a96938cb094cefbbf226137
+>
+> 固定主控预审归档基线为：
+>
+> ccbdf480ff067d2ab636df57ee9b91bc48ab5d13
+>
+> 不安排 CP3-R1，不重新启动 CP2，不修改已接受的实验配置及历史交付。
+>
+> 授权 GPT-6.2 主控归档本次最终裁决，并制定 IF-CONTENT-P1-SIM 分阶段任务方案。
+>
+> SIM 优先验证直接影响玩家体验的核心成长路径及全9钓位合法可捕获性，先进行有限验证方案设计，再确定后续采样及长期模拟范围。
+>
+> 本次仅授权主控制定方案，不自动授权模拟器实现、模拟执行或业务整改。
+>
+> 保持 Gemini 独占 UI、美术、图片及交互设计与实现的规则。
+>
+> BE-010 继续暂停。
+>
+> 不生成正式非实验发布包，不启动 P2、正式独审、生产绑定、冻结、main 合并或 tag。
+
+实际远端 dev/if-content-p1=ccbdf480ff067d2ab636df57ee9b91bc48ab5d13、main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 一致。CP3固定交付e1ae8a51b8264f762a91867c0adad44ac97df600；固定实验候选699846174aff8d575a96938cb094cefbbf226137、contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab、experiment=true不变。正式裁决 EXPERIMENT_CONFIG_CANDIDATE_ACCEPTED / IF_CONTENT_P1_CONFIG_CLOSED_WITH_OBSERVATIONS。CP0~CP3均已结束（带观察），不是正式发布、正式独审、冻结或生产绑定；CP3-OBS-01/02以主控预审更正为准，历史报告/证据保持不动。DeepSeek 4.1 Flash 1017事务执行者结束本专项（实际历史宿主/额度见原记录）；GPT-6.2主控获授权仅设计SIM分阶段方案，子档/额度UNKNOWN；SIM实现者/事务执行者/独审均UNASSIGNED，Gemini UI独占边界不变；不分配或启动任何执行模型。主控直接短归档以避免额外交接。SIM方案拟作为已获批准P1设计的后续提案，非新执行任务成立；不新建执行分支、不登记main指针、不运行构建/测试/模拟；新执行任务及其路径/分支/角色/指针须另获负责人授权，按PM-002门禁登记。原设计CONFIG→SIM→P2依赖、GAP/ISS/NOT_RUN/EVIDENCE_GAP、GAP11资产阻断、ISS005 PRODUCTION_UNBOUND、ISS006、BE010暂停全部保留。归档以实际远端核验为准。
