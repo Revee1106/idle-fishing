@@ -127,3 +127,44 @@ K3 候选 16c0cbd5c81315f1b728391f847481db994a18a4 已普通推送。独立全�
 - S1-OBS-02（真实挂机体验）：默认STOP有效1160333ms=19m20.333s，暂停27639667ms；自动售有效6529210ms=1h48m49.210s，暂停22270790ms=6h11m10.790s，保留规则触发PENDING_FISH；不是连续8h收益或无限自动售，属于实际安全暂停，未见非法资产丢失/重复发奖，需S2代表登录策略量化满仓/待处理频率、暂停损失与玩家选择，非擅改保护或默认规则。
 - S1-OBS-03（后续工具准备）：当前CLI硬限89/1、M03连续前台且首次水库出售即退出、M04硬编码历史run-id/固定两种子；非通用S2工具，不能直接由DeepSeek放大seed或把S1完成当7d/九策略通过。逐秒tick及observer arrays、全部JSONL的成本需以小批运行实测，先设计S2批处理/流式统计及有限日志、固定可复现策略/运行输入/目录/预算/异常停止，不能只放宽seed；离线逐笔terminal已补，但trace.entries/observer.ledger仍从切片末态有界ledger差集取，现有样本与逐笔金增量一致，未来跨保留窗口须防漏记（补正向及截断反例，不改引擎），并核对连续时间线/实际确认、时长边界和所有新轨迹；M07使用14份中M06原轨迹而非复跑，M06新原始4终态与等价证据本次补核，不冒称全部轨迹审计。4/4是专用工具单测，M01~08另实测。75索引非全仓哈希，未由主控全部重算。S2前置消费者/确定性及日志门禁应在另获授权任务内处理，不以此判当前S1业务失败。所有历史失败、观察保留；不安排S1全量返工或业务整改建议。
 - 主控建议 S1_ACCEPT_WITH_OBSERVATIONS，建议负责人裁决 IF_CONTENT_P1_SIM_S1_CLOSED_WITH_OBSERVATIONS（仅S1有限范围、非整个SIM通过、正式独审或冻结）；实际仍S1_REVIEW_READY待负责人裁决。建议随后主控制定S2分段正式方案：S2A非UI模拟工具/策略/可重放统计准备（需复杂工程推理，Codex适配但未任命，先小批smoke与修补工具证据）；S2B固定批量执行优先DeepSeek 4.1 Flash 1017；首批均衡/经济与登录节奏，先1→10→100，原C1.4全九策略/全部非零种群档端点、12鱼/两图稀有度/四色、特殊竿/事件/成就及R项后续门禁保留。S2A/B只是方案建议未获启动授权，实际模型、预算、具体范围、是否复用及进一步延期由负责人裁决。Gemini独占UI/美术/图像/交互；S2/S3/P2、BE010、配置调参、正式非实验候选、生产绑定、独审、冻结、main合并/tag不启动。GAP04/05/06正式前补证、GAP11资产阻断、ISS005 PRODUCTION_UNBOUND、ISS006及历史观察继续保留。仅主控本事件短归档（避免事务交接），不改候选源码或报告；归档以实际远端读回为准。
+
+
+## IF-CONTENT-P1-SIM-OWNER-S1-FINAL-CLOSE-S2-PLAN-01 · 2026-12-15 Asia/Taipei（具体时分秒 UNKNOWN）
+类型：负责人最终裁决及S2A/S2B方案制定授权。负责人原文：
+
+> 接受 IF-CONTENT-P1-SIM S1 交付及主控 S1_ACCEPT_WITH_OBSERVATIONS 预审结论。
+>
+> 正式裁决：
+>
+> IF_CONTENT_P1_SIM_S1_CLOSED_WITH_OBSERVATIONS
+>
+> 固定 S1 实现候选：
+>
+> 16c0cbd5c81315f1b728391f847481db994a18a4
+>
+> 固定主控预审归档基线：
+>
+> dd6ecad0073c8fd33e483de16eaecc8ba34cfc48
+>
+> 接受 S1-OBS-01～03 的处理建议，保留全部历史观察、未验证事项、证据缺口及 GAP/ISS。
+>
+> 不安排 S1-R1，不立即调整游戏数值，不重新启动核心引擎整改。
+>
+> 认可将 S2 拆分为 S2A 批量模拟器准备及 S2B 事务性批量执行。
+>
+> 授权 GPT-6.2 主控归档本次最终裁决并制定 S2A、S2B 分阶段任务方案。
+>
+> S2 优先验证实际挂机体验、玩家成长、登录频率、鱼护容量及自动出售策略。
+>
+> S2A 建议使用 Codex，S2B 确定性批量执行优先 DeepSeek 4.1 Flash 1017，实际模型任命另行确认。
+>
+> 本次仅授权方案制定，不自动授权 S2 实现、模拟执行或配置修改。
+>
+> 保持 Gemini 独占 UI、美术、图片及交互设计与实现。
+>
+> BE-010 继续暂停。
+>
+> 不启动 P2、S3、正式非实验候选、生产绑定、正式独审、冻结、main 合并或 tag。
+
+实际远端59 heads；SIM=dd6ecad0073c8fd33e483de16eaecc8ba34cfc48，main=0aa69bb6def04c666a94092d2dec12091864bca7、CONFIG=025718fb204b07dab2bcfeeaeb6399b07c9edc16、design=9b63bef93b4f98ebf52b9bb509753ec1779ec2c4、BE010=3337c9303d2f4107d13264f8287f83fd6443ceda。固定S1候选16c0cbd5c81315f1b728391f847481db994a18a4，交付dfb654e467316c0ddd5db9ee9bc9eb2bd07be64a，预审dd6ecad0073c8fd33e483de16eaecc8ba34cfc48一致。正式裁决 IF_CONTENT_P1_SIM_S1_CLOSED_WITH_OBSERVATIONS；S1实现者Codex 6.2 Sol High本阶段职责结束（原宿主Codex Desktop，具体剩余额度UNKNOWN），GPT-6.2主控负责本次关闭及方案；S2A/B角色均UNASSIGNED，独审UNASSIGNED，无永久绑定。仅S1关闭而非整个SIM通过、非冻结、非独审。S1-OBS-01~03和所有历史缺口/门禁保留，S1源码/证据及实验配置不修改。
+主控依本授权提交同目录 S2_PLAN.md v0.1（提案，非执行授权）：S2A A01~A06及A0~A3，S2B B0~B2与B-H/B-G/B-F/B-C分批优先矩阵，建议12个挂机cell及原9策略/物种端点、统计删失、日志完整性和性能预算；具体日历/升级策略、样本/资源预算/命令/覆盖细化均主控提案待负责人审议，不改变原设计/配置/硬规则。后续实际任务书、工具候选接受、模型分配、接手确认及S2B批次均单独授权；建议同规范分支、现有指针无需修改。状态 IF_CONTENT_P1_SIM_S1_CLOSED_WITH_OBSERVATIONS / S2_PLAN_PROPOSED / OWNER_DECISION_PENDING。主控直接短归档减少交接，不检查本地/构建/测试/运行模拟，未代填后续接手NONE。仅追加EVENTS及新增方案文件；保护范围不变，归档以实际远端读回为准。
