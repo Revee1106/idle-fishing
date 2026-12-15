@@ -508,3 +508,21 @@
 > CP3 完成后立即停止，等待主控预审及负责人裁决。
 
 实际远端dev/if-content-p1=d23dd84656e7c5d3480716da4130ad5ecbf36fd6、main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836一致。正式裁决 CP2B_F01_CLOSED、CP2B_F02_ACCEPT_WITH_OBSERVATIONS、CP2B_R1_CLOSED_WITH_OBSERVATIONS、CP2B_CLOSED_WITH_OBSERVATIONS、CP2_CLOSED_WITH_OBSERVATIONS；CP3_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING。固定实验配置候选699846174aff8d575a96938cb094cefbbf226137/contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab/experiment=true不动。TASK-CP3.md为唯一CP3续篇，TASK.md持久入口不变。DeepSeek 4.1 Flash 1017延续唯一事务执行者（宿主/子档/额度待接手实报），GPT-6.2主控，独审UNASSIGNED；主控短归档减少交接成本后移交唯一报告写入权。D01~D06及C3-0/C3-1两检查点是主控在批准范围内细化的机械整理和核验，不新增测试、构建、模拟或业务实施。全部历史OBS、NOT_RUN、EVIDENCE_GAP、GAP/ISS保留，F01关闭基于R1新合法证据而非旧B04复跑。CP3只交付现有实验候选，状态名EXPERIMENT_CONFIG_CANDIDATE_READY_FOR_REVIEW明确实验限定，不等于正式发行、绑定或冻结。GAP11资产/P2阻断、ISS005/006、PRODUCTION_UNBOUND及BE010暂停保留。主控未运行CP3、未检查公司工作区、未代填§5 NONE；实际接手确认仍待完成。归档以实际远端读回为准，未授权后续任务。
+
+
+## IF-CONTENT-P1-CONFIG-HANDOVER-06 · 2026-12-15 16:20 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP3 在线接手与交接确认。依据 TASK-CP3.md §1 及 PM-002 §4.2/§5，上级事件 IF-CONTENT-P1-CONFIG-OWNER-CP2-CLOSE-CP3-AUTH-01。
+
+**负责人当次确认（2026-12-15，本次会话书面答复）**：
+- 未同步事项：NONE。自最后核验远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 及 dev/if-content-p1 3db4cf8740aabbe97ca4acc859f302dbe353e0b1 至本次 CP3 接手，无尚未归档同步的授权撤销、缩权、角色/授权变更或影响本任务的关键决定。
+- 模型选型：负责人确认本次实际模型选型符合指定模型 DeepSeek 4.1 Flash 1017；具体子档不可自省，登记 UNKNOWN。
+
+**交接记录**：
+- 执行者：DeepSeek 4.1 Flash 1017 延续唯一事务执行者；宿主 Qoder Desktop 公司电脑（QoderCN，实例 UNKNOWN）；额度快照 UNKNOWN；本轮仅 L1 事务性整理、只读核验与归档（D01–D06），不重新验收业务、不生成新包。
+- 独立性：实现者角色；正式独审 UNASSIGNED；主控 GPT-6.2 预审。
+- 固定依赖核对（实际远端读回）：dev/if-content-p1 = 3db4cf87（任务书一致；本地 clean 快进，0/0）；固定父基线 d23dd846（= 3db4cf87 父提交，主控 R1 复审）；唯一固定实验候选 699846174；CP1 回执 9b4940df；CP2-A 0a53951b；CP2-B b15a5567；R1 回执 4d379eca；main 未变；远端 heads 58。
+- 已完成：门禁阅读（main PROJECT_CONTEXT、AGENTS、PM-002 §4/§5、PM-004、TASK 系列全文、EVENTS、CP2B-R1-REVIEW-01、OWNER-CP2-CLOSE-CP3-AUTH-01、各阶段报告/矩阵/证据索引）。
+- 未完成：C3-1（D01–D06 四份正式材料与证据核验）。
+- 待同步项：NONE（本事件同步并读回后）。CP3 D01–D06：NOT_RUN（截至本事件）。
+- 状态：CP3_C30_IN_PROGRESS。执行 C3-0→C3-1 门禁；网络中断即 GITHUB_SYNC_PENDING。

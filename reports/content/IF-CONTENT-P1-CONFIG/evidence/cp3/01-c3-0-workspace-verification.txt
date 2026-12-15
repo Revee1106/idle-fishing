@@ -1,0 +1,11 @@
+IF-CONTENT-P1-CONFIG · CP3 · C3-0 接手前工作区与基线核验原始证据（只读）
+采集时间：2026-12-15 14:08 Asia/Taipei
+
+[1] origin：https://github.com/Revee1106/idle-fishing.git
+[2] 远端 heads 完整枚举 58（00-remote-heads.txt）；main=3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（一致）；dev/if-content-p1=3db4cf8740aabbe97ca4acc859f302dbe353e0b1（= 任务书最新接手 HEAD）
+[3] 固定对象存在：d23dd846（固定父基线/主控R1复审）、3db4cf87（CP3 授权归档）、699846174（唯一固定实验候选）、9b4940df（CP1 回执）、0a53951b（CP2-A）、b15a5567（CP2-B）、4d379eca（R1 回执）、7a634657（技术）、7e081c66（设计 v0.24）
+[4] 本地接手：HEAD 4d379eca（R1 回执）、clean、stash 0、upstream origin/dev/if-content-p1；merge-base 验证后 merge --ff-only 快进至 3db4cf87；同步后 clean、ahead/behind 0/0；未 reset/rebase/force
+[5] 环境：node v24.20.0 / npm 11.4.2；GitHub 直连（命令级 -c 覆盖）；本轮不执行 npm/构建/测试/打包
+[6] 负责人当次确认（2026-12-15 本会话）：未同步事项 NONE；模型选型符合 DeepSeek 4.1 Flash 1017（子档 UNKNOWN）
+[7] 角色：主控 GPT-6.2；事务执行者 DeepSeek 4.1 Flash 1017；正式独审 UNASSIGNED
+[8] 截至本证据：CP3 D01–D06 NOT_RUN；无任何配置/测试/生产文件修改
