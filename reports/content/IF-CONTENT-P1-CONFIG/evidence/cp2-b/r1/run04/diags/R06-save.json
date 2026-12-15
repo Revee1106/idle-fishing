@@ -1,0 +1,29 @@
+{
+  "id": "R06-save",
+  "mode": "WHITEBOX+E2E",
+  "target": "F02",
+  "usage": "SIMULATOR",
+  "dirs": [
+    "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\cp2b-r1-save-X7vaNY",
+    "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\cp2b-r1-save-oGWz75",
+    "C:\\Users\\WANGWE~1\\AppData\\Local\\Temp\\cp2b-r1-save-mvCk8O"
+  ],
+  "freshInstanceLoads": true,
+  "miss": {
+    "loadPity": "301",
+    "progressed": "302"
+  },
+  "hit": {
+    "claimed": true,
+    "pity": "0",
+    "noRepeat": true,
+    "no50": true
+  },
+  "heritage": {
+    "achievement": 1,
+    "rod": 1,
+    "claim": 1,
+    "repeatArchive": "cp2b.r1.epoch:archive:2",
+    "newAcquisitionAssociation": false
+  }
+}

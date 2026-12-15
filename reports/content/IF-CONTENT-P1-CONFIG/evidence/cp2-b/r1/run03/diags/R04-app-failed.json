@@ -1,0 +1,69 @@
+{
+  "id": "R04-app-failed",
+  "mode": "WHITEBOX",
+  "target": "F02",
+  "before": {
+    "metadata": {
+      "revision": "2",
+      "nextSeq": "2",
+      "runState": "RUNNING"
+    },
+    "persistence": {
+      "status": "READY",
+      "identity": {
+        "generation": "1",
+        "epoch": "cp2b.id.2"
+      },
+      "revision": "2"
+    },
+    "playerGold": "0"
+  },
+  "candidate": {
+    "settlement": [
+      {
+        "attemptId": "cp2b.id.2:attempt:1",
+        "at": 90413,
+        "activeElapsedMs": 30413,
+        "outcome": "SUCCESS",
+        "fishId": "cp2b.id.2:fish:1",
+        "xp": "15",
+        "goldDelta": "5",
+        "referenceBaitGold": "0",
+        "eventIds": [],
+        "progress": 1
+      }
+    ],
+    "fish": [
+      "cp2b.id.2:fish:1"
+    ],
+    "archives": [
+      "cp2b.id.2:archive:1"
+    ],
+    "gold": "5",
+    "claims": [
+      "[\"firstSpecies\",\"sp.jiyu\"]",
+      "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+      "[\"achievement\",\"ach.first.catch\"]"
+    ],
+    "ledgerDelta": 1,
+    "watermark": "1"
+  },
+  "after": {
+    "persistence": {
+      "status": "FROZEN",
+      "reason": "IO_UNAVAILABLE",
+      "confirmedFloor": "2"
+    },
+    "metadata": {
+      "revision": "1",
+      "nextSeq": "2",
+      "runState": "RUNNING"
+    },
+    "playerGold": "0"
+  },
+  "control": {
+    "persistence": "READY",
+    "durableGold": "5"
+  },
+  "contractNote": "FROZEN projections expose the last confirmed snapshot; fields not provided by the contract are not required"
+}

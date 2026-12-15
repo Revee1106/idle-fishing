@@ -426,3 +426,17 @@
 - 变更范围：仅 tests/.../r1/**、evidence/cp2-b/r1/**、EVENTS 追加；历史 CP2-B 文件与全部生产路径零修改。
 - 同步：本事件随 R1C1 提交推送并独立 ls-remote + fetch 读回；完成前不得进入 R1C2。
 - 状态：CP2B_R1C1_LOCAL_DONE。剩余：R1C2（R04–R07）、R1C3（R08 复跑与报告）。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-R1C2-DELIVERY-01 · 2026-12-15 15:05 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B-R1 检查点 R1C2 交付（R04 应用失败公开态 / R05 广告完整业务对照 / R06 新仓储实例恢复 / R07 首捕与钱袋工作量口径）。上级事件 CP2B-R1C1-DELIVERY-01。
+
+- R04（WHITEBOX）：真实失败前记录 commandMetadata/persistence/player/inventory/achievements/statistics 与已确认持久态；mustCommit 后注入 FAILED→SAVE_IO、FROZEN、confirmedFloor=最后确认物理修订、durable 零变化、公开投影未宣布候选、端口收到完整结算候选；COMMITTED 对照（金币 5、结算入档、READY）。
+- R05（E2E+WHITEBOX）：无 coordinator 五类拒绝；探针 coordinator 下 SPEED/EXTENSION/RESET/BAIT 逐命令业务切片（gold/level/xpInLevel/totalXp/allocated/unspent/totalPointsGranted/baitStock/ads/claims/报告领取标记）前后全等；分点后 RESET 行与命令均 AD_LIMIT 且字段不变；真实持久化离线 30min 生成零广告收益报告（adEligibleGold '0'、未领取），STOP_FISHING 后真实仓储双层读回：报告未领取/收益 '0'、BEGIN_AD GOLD→AD_UNAVAILABLE、持久业务切片不变；beginAd 全程 0 次。
+- R06（WHITEBOX+E2E）：沉湖未命中(pity301→302)、命中(竿/claim/档案/pity0)、传承成就 三独立域；每次写入后均以**新仓储实例** load VALID（非原 writer），字段还原；命中/传承恢复后合法成功不重复发竿、无 50 金币、成就/claim/竿唯一、传承重复捕获无新增特殊竿档案关联；均二次 COMMITTED+新实例读回。
+- R07（E2E_WITH_CONTROLLED_RNG）：seed89 首捕 +5 金币为独立 ACHIEVEMENT 分录恰一（记录 balanceAfter）；钱袋受控命中真实锁定 FIGHTING 窗口被实际观察（work.required=4000000000、work.activeMs、attemptElapsedMs 分列），结算 activeElapsedMs 与 recoveryMs 明确区分；新报告更正 8000ms/28956ms 口径（不改旧报告）。
+- 执行：run04 规范复跑 tests=4 pass=4 fail=0 EXIT=0；diags/B04…见 evidence/cp2-b/r1/run04/diags（R04-app-failed、R05-ads、R06-save、R07-firstcatch-and-bag）；迭代 run02/run03 留存。
+- 变更范围：仅 R1 测试与证据、EVENTS 追加；历史与生产路径零修改。
+- 同步：本事件随 R1C2 提交推送并独立核验；完成前不得进入 R1C3。
+- 状态：CP2B_R1C2_LOCAL_DONE。剩余：R1C3（R08 历史日志恢复、原 13 测试与 R1 全套复跑、报告矩阵）。

@@ -1,0 +1,17 @@
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · R1C2 原始输出（R04–R07，规范复跑 run04）
+运行时点：2026-12-15 13:02 Asia/Taipei（UTC 2026-12-15T05:02Z）
+命令：R1_RUN=run04 node --test --test-reporter=spec --test-name-pattern 'R04|R05|R06|R07' tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts
+迭代留痕：run02（仅 R04 diag，R05–R07 修正前失败未写 diag）、run03（修正后全绿，保留）；本 run04 为 R1C2 规范复跑。
+============================================================
+✔ R04 application FAILED: public projection never confirms the failed candidate; confirmed floor per contract (367.0608ms)
+✔ R05 dormant ads: full business slices per command, allocated RESET, real zero-gold GOLD report with storage readback (1142.1904ms)
+✔ R06 isolated storage: fresh-instance loads for all states, heritage repeat scene stays unique (297.5799ms)
+✔ R07 first-catch exact +5 entry; replacement locked work separated from attempt elapsed time (102.7517ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2395.8322

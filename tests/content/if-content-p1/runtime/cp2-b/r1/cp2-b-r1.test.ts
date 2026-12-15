@@ -334,3 +334,383 @@ test('R03 active selection change cancels the old attempt; history records canno
     claimsIntact: 'no achievement/claim was removed; the negatives are genuine capture scenes',
   });
 });
+
+// ---------------------------------------------------------------------------
+// R1C2 · R04 真实应用保存失败后的公开状态
+// ---------------------------------------------------------------------------
+test('R04 application FAILED: public projection never confirms the failed candidate; confirmed floor per contract', async () => {
+  const { createGameApplication } = await import('../../../../../../packages/game-application/src/application.ts');
+  const { MemorySave, FakeClock, FakeIdentity } = await import('../appports.ts');
+  const env = createSimEnvironment();
+
+  const harness = async () => {
+    const save = new MemorySave();
+    const clock = new FakeClock(60000);
+    const app = createGameApplication({
+      versions: env.resolver, engine: env.engine, save, clock, identity: new FakeIdentity(89),
+      storageDomain: 'cp2b.r1.domain', usage: 'SIMULATOR',
+    });
+    unwrap(await app.initialize(), 'initialize');
+    const meta = app.read.commandMetadata();
+    unwrap(await app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'START_FISHING' } }), 'START_FISHING');
+    return { app, save, clock };
+  };
+  const publicSlice = (app) => ({
+    metadata: plain(app.read.commandMetadata()),
+    persistence: plain(app.read.persistence()),
+    player: plain(app.read.player()),
+    inventory: plain(app.read.inventory()),
+    achievements: plain(app.read.achievements()),
+    statistics: plain(app.read.statistics()),
+  });
+
+  const failing = await harness();
+  failing.clock.advance(20000);
+  unwrap(await failing.app.tick(), 'tick 1');
+  const before = publicSlice(failing.app);
+  const durableBefore = plain(failing.save.committed);
+  failing.save.nextCommit = 'FAILED';
+  failing.clock.advance(20000);
+  const failedTick = await failing.app.tick();
+  assert.equal(failedTick.ok, false);
+  assert.equal(failedTick.error.code, 'SAVE_IO');
+  const after = publicSlice(failing.app);
+  assert.equal(after.persistence.status, 'FROZEN');
+  assert.equal(after.persistence.confirmedFloor, durableBefore.revision, 'confirmedFloor must equal the last confirmed physical revision');
+  assert.deepEqual(plain(failing.save.committed), durableBefore, 'durable state is unchanged by the failed candidate');
+  assert.equal(after.player.gold, durableBefore.state.gold, 'the failed +5 gold candidate is not reported as confirmed');
+  assert.equal(Object.keys(durableBefore.state.archives).length, 0, 'no archive was ever durably confirmed');
+  assert.notEqual(after.metadata.revision, undefined);
+  const candidate = failing.save.candidates[failing.save.candidates.length - 1];
+  assert.ok(candidate.recentSettlements.some((entry) => entry.outcome === 'SUCCESS'), 'the port received the complete settlement candidate');
+
+  const control = await harness();
+  control.clock.advance(20000);
+  unwrap(await control.app.tick(), 'control tick 1');
+  control.clock.advance(20000);
+  unwrap(await control.app.tick(), 'control tick 2');
+  const controlSlice = publicSlice(control.app);
+  assert.equal(controlSlice.persistence.status, 'READY');
+  assert.equal(control.save.committed.state.gold, '5');
+  assert.ok(control.save.committed.state.recentSettlements.some((entry) => entry.outcome === 'SUCCESS'));
+
+  writeDiag('R04-app-failed', {
+    id: 'R04-app-failed', mode: 'WHITEBOX', target: 'F02',
+    before: { metadata: before.metadata, persistence: before.persistence, playerGold: before.player.gold },
+    candidate: {
+      settlement: candidate.recentSettlements, fish: Object.keys(candidate.fish), archives: Object.keys(candidate.archives),
+      gold: candidate.gold, claims: candidate.claims, ledgerDelta: candidate.ledger.length, watermark: candidate.fishing.lastTerminalAttemptSeq,
+    },
+    after: { persistence: after.persistence, metadata: after.metadata, playerGold: after.player.gold },
+    control: { persistence: controlSlice.persistence.status, durableGold: control.save.committed.state.gold },
+    contractNote: 'FROZEN projections expose the last confirmed snapshot; fields not provided by the contract are not required',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// R1C2 · R05 广告休眠完整业务对照
+// ---------------------------------------------------------------------------
+test('R05 dormant ads: full business slices per command, allocated RESET, real zero-gold GOLD report with storage readback', async () => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { randomUUID } = await import('node:crypto');
+  const { createGameApplication, createPersistentGameApplication } = await import('../../../../../../packages/game-application/src/application.ts');
+  const { ThreeSlotSaveRepository } = await import('../../../../../../packages/game-application/src/save-repository.ts');
+  const { MemorySave, FakeClock, FakeIdentity, ProbeAdCoordinator } = await import('../appports.ts');
+  const { openNodeStore } = await import('../saveport.ts');
+  const env = createSimEnvironment();
+
+  const slice = (state) => ({
+    gold: state.gold, level: state.level, xpInLevel: state.xpInLevel, totalXp: state.totalXp,
+    allocated: plain(state.allocated), unspentPoints: state.unspentPoints, totalPointsGranted: state.totalPointsGranted,
+    baitStock: plain(state.baitStock), ads: plain(state.ads), claims: plain(state.claims),
+    reportsClaimed: Object.fromEntries(Object.values(state.reports).map((report) => [report.id, report.adClaimed])),
+  });
+
+  async function plainHarness(withProbe) {
+    const save = new MemorySave();
+    const clock = new FakeClock(60000);
+    const coordinator = withProbe ? new ProbeAdCoordinator() : undefined;
+    const app = createGameApplication({
+      versions: env.resolver, engine: env.engine, save, clock, identity: new FakeIdentity(89),
+      storageDomain: 'cp2b.r1.domain', usage: 'SIMULATOR', ...(coordinator ? { ad: coordinator } : {}),
+    });
+    unwrap(await app.initialize());
+    const meta = app.read.commandMetadata();
+    const stop = await app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'STOP_FISHING' } });
+    if (!stop.ok) assert.equal(stop.error.code, 'NO_CHANGE', 'a fresh state is already stopped');
+    return { app, save, clock, coordinator };
+  }
+  const dispatchAd = async (h, target) => {
+    const meta = h.app.read.commandMetadata();
+    return h.app.dispatch({ seq: meta.nextSeq, expectedRevision: meta.revision, command: { type: 'BEGIN_AD', target } });
+  };
+
+  const noCoordinator = await plainHarness(false);
+  const rows0 = noCoordinator.app.read.adOptions();
+  for (const row of rows0.slice(0, 3)) assert.equal(row.reason, 'AD_UNAVAILABLE');
+  for (const target of [{ kind: 'SPEED' }, { kind: 'EXTENSION' }, { kind: 'RESET' }, { kind: 'BAIT', baitId: 'bait.worm' }, { kind: 'GOLD', reportId: 'cp2b.r1.none' }]) {
+    const before = slice(noCoordinator.save.committed.state);
+    const result = await dispatchAd(noCoordinator, target);
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, 'AD_UNAVAILABLE');
+    assert.deepEqual(slice(noCoordinator.save.committed.state), before, `capability rejection must not change business fields (${target.kind})`);
+  }
+
+  const probe = await plainHarness(true);
+  const rows1 = probe.app.read.adOptions();
+  assert.equal(rows1.find((row) => row.target.kind === 'SPEED').reason, 'AD_UNAVAILABLE');
+  assert.equal(rows1.find((row) => row.target.kind === 'EXTENSION').reason, 'AD_LIMIT');
+  assert.equal(rows1.find((row) => row.target.kind === 'RESET').reason, 'AD_UNAVAILABLE');
+  assert.equal(rows1.some((row) => row.target.kind === 'GOLD' || row.target.kind === 'BAIT'), false, 'unavailable GOLD/BAIT rows may be filtered');
+  for (const [target, code] of [[{ kind: 'SPEED' }, 'AD_UNAVAILABLE'], [{ kind: 'EXTENSION' }, 'AD_LIMIT'], [{ kind: 'RESET' }, 'AD_UNAVAILABLE'], [{ kind: 'BAIT', baitId: 'bait.worm' }, 'AD_UNAVAILABLE']]) {
+    const before = slice(probe.save.committed.state);
+    const result = await dispatchAd(probe, target);
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, code);
+    assert.deepEqual(slice(probe.save.committed.state), before, `business rejection must not change business fields (${target.kind})`);
+  }
+  assert.equal(probe.coordinator.calls, 0);
+
+  const allocatedState = whiteboxLevel(initState(env.config), '2');
+  const saveAlloc = new MemorySave();
+  saveAlloc.loadResult = { kind: 'VALID', state: allocatedState, schemaVersion: 1, epoch: allocatedState.saveEpoch, revision: '0', recovered: false };
+  const clockAlloc = new FakeClock(60000);
+  const allocCoordinator = new ProbeAdCoordinator();
+  const allocApp = createGameApplication({
+    versions: env.resolver, engine: env.engine, save: saveAlloc, clock: clockAlloc, identity: new FakeIdentity(89),
+    storageDomain: 'cp2b.r1.domain', usage: 'SIMULATOR', ad: allocCoordinator,
+  });
+  unwrap(await allocApp.initialize());
+  const metaAlloc = allocApp.read.commandMetadata();
+  unwrap(await allocApp.dispatch({ seq: metaAlloc.nextSeq, expectedRevision: metaAlloc.revision, command: { type: 'ALLOCATE', points: { strength: '1', skill: '0', agility: '0', perception: '0', luck: '0' } } }), 'ALLOCATE');
+  const allocatedBefore = slice(saveAlloc.committed.state);
+  assert.equal(allocApp.read.adOptions().find((row) => row.target.kind === 'RESET').reason, 'AD_LIMIT');
+  const resetResult = await dispatchAd({ app: allocApp, save: saveAlloc }, { kind: 'RESET' });
+  assert.equal(resetResult.ok, false);
+  assert.equal(resetResult.error.code, 'AD_LIMIT');
+  assert.deepEqual(slice(saveAlloc.committed.state), allocatedBefore, 'allocated points and other business fields stay unchanged');
+  assert.equal(allocCoordinator.calls, 0);
+
+  const dir = await mkdtemp(join(tmpdir(), 'cp2b-r1-ad-'));
+  let goldReport = null;
+  let goldReadback = null;
+  try {
+    const store = await openNodeStore(dir);
+    const clock = new FakeClock(60000);
+    const coordinator = new ProbeAdCoordinator();
+    const app = createPersistentGameApplication({
+      versions: env.resolver, engine: env.engine, storage: { files: store.files, lock: store.lock },
+      storageDomain: 'cp2b.r1.domain', clock, identity: new FakeIdentity(89), usage: 'SIMULATOR', ad: coordinator,
+    });
+    unwrap(await app.initialize());
+    const m0 = app.read.commandMetadata();
+    unwrap(await app.dispatch({ seq: m0.nextSeq, expectedRevision: m0.revision, command: { type: 'START_FISHING' } }));
+    unwrap(await app.onHide());
+    clock.advance(30 * 60 * 1000);
+    unwrap(await app.onShow());
+    const m1 = app.read.commandMetadata();
+    unwrap(await app.dispatch({ seq: m1.nextSeq, expectedRevision: m1.revision, command: { type: 'STOP_FISHING' } }), 'STOP_FISHING');
+    const page = unwrap(app.read.reports({ limit: 10 }));
+    assert.ok(page.items.length >= 1);
+    const report = page.items[0];
+    assert.equal(report.adEligibleGold, '0');
+    assert.equal(report.adClaimed, false);
+    const repoFor = () => new ThreeSlotSaveRepository({ domain: 'cp2b.r1.domain', files: store.files, lock: store.lock, versions: env.resolver, newId: () => randomUUID(), usage: 'SIMULATOR' });
+    const beforeLoad = await repoFor().load();
+    assert.equal(beforeLoad.kind, 'VALID');
+    const beforeGold = slice(beforeLoad.state);
+    const metaGold = app.read.commandMetadata();
+    const goldReject = await app.dispatch({ seq: metaGold.nextSeq, expectedRevision: metaGold.revision, command: { type: 'BEGIN_AD', target: { kind: 'GOLD', reportId: report.id } } });
+    assert.equal(goldReject.ok, false);
+    assert.equal(goldReject.error.code, 'AD_UNAVAILABLE');
+    assert.equal(coordinator.calls, 0);
+    const afterLoad = await repoFor().load();
+    assert.equal(afterLoad.kind, 'VALID');
+    assert.deepEqual(slice(afterLoad.state), beforeGold, 'GOLD rejection must not change any business field in the persisted store');
+    goldReadback = { persistedClaimed: afterLoad.state.reports[report.id]?.adClaimed, persistedEligible: afterLoad.state.reports[report.id]?.adEligibleGold };
+    assert.equal(goldReadback.persistedClaimed, false, 'the report stays unclaimed in the persisted store');
+    assert.equal(goldReadback.persistedEligible, '0');
+    goldReport = { id: report.id, adEligibleGold: report.adEligibleGold, adClaimed: report.adClaimed, claimExpiresAt: report.claimExpiresAt, wall: clock.wallNowMs() };
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+
+  writeDiag('R05-ads', {
+    id: 'R05-ads', mode: 'E2E+WHITEBOX', target: 'F02',
+    capabilityRows: rows0.map((row) => ({ kind: row.target.kind, reason: row.reason })),
+    businessRows: rows1.map((row) => ({ kind: row.target.kind, reason: row.reason })),
+    beginAdCalls: 0, allocatedReset: 'AD_LIMIT', goldReport, goldReadback,
+    sideEffectScope: 'business slices compared per command; legal receipts/revisions are allowed and not counted as ad rewards',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// R1C2 · R06 真实新仓储实例保存恢复及奖励去重
+// ---------------------------------------------------------------------------
+test('R06 isolated storage: fresh-instance loads for all states, heritage repeat scene stays unique', async () => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { randomUUID } = await import('node:crypto');
+  const { openNodeStore } = await import('../saveport.ts');
+  const { ThreeSlotSaveRepository } = await import('../../../../../../packages/game-application/src/save-repository.ts');
+  const env = createSimEnvironment();
+  const dirs = [];
+  const repoFor = async (domain) => {
+    const dir = await mkdtemp(join(tmpdir(), 'cp2b-r1-save-'));
+    dirs.push(dir);
+    const store = await openNodeStore(dir);
+    return { dir, store, open: () => new ThreeSlotSaveRepository({ domain, files: store.files, lock: store.lock, versions: env.resolver, newId: () => randomUUID(), usage: 'SIMULATOR' }) };
+  };
+  const reservoirBase = () => {
+    const state = whiteboxLevel(initState(env.config), '8');
+    state.unlockedRegions.push('region.reservoir');
+    state.fishing.selection = { regionId: 'region.reservoir', positionId: 'pos.r1', rodId: 'rod.bamboo', lineId: 'line.nylon', baitId: 'bait.free' };
+    return state;
+  };
+  const successSpec = { outcome: 'SUCCESS', speciesId: 'sp.liyu', populationId: 'pop.r1.liyu', weightG: 1000, colorId: 'normal' };
+  const SUNK_CLAIM = JSON.stringify(['event', 'loot.sunkrod.v1']);
+
+  try {
+    const cast = makeCast(reservoirBase(), env.config);
+    const p300 = sunkRodChance(env.config, cast, 300);
+    const p301 = sunkRodChance(env.config, cast, 301);
+    const words = wordForFirstDrawU((p300 + p301) / 2);
+
+    const missBase = reservoirBase();
+    missBase.pity['pity.sunk.rod'] = '300';
+    const miss = settleState(env, attachFreshAttempt(withStream(missBase, 'personal-event', words), env.config, successSpec));
+    const missStore = await repoFor('cp2b.r1.miss');
+    const missWriter = missStore.open();
+    assert.equal((await missWriter.beginEpoch(miss.state.saveEpoch)).ok, true);
+    assert.equal((await missWriter.commit(miss.state, null)).kind, 'COMMITTED');
+    const missLoad1 = await missStore.open().load();
+    assert.equal(missLoad1.kind, 'VALID');
+    assert.equal(missLoad1.state.pity['pity.sunk.rod'], '301');
+    assert.equal(missLoad1.state.version.configVersion, FIXED.configVersion);
+    assert.equal(missLoad1.state.version.engineVersion, FIXED.engineVersion);
+    const missNext = settleState(env, attachFreshAttempt(missLoad1.state, env.config, successSpec));
+    assert.equal(missNext.state.pity['pity.sunk.rod'], '302');
+    assert.equal((await missWriter.commit(missNext.state, missLoad1.revision)).kind, 'COMMITTED');
+    const missLoad2 = await missStore.open().load();
+    assert.equal(missLoad2.kind, 'VALID');
+    assert.equal(missLoad2.state.pity['pity.sunk.rod'], '302');
+
+    const hitBase = reservoirBase();
+    hitBase.pity['pity.sunk.rod'] = '301';
+    const hit = settleState(env, attachFreshAttempt(withStream(hitBase, 'personal-event', words), env.config, successSpec));
+    assert.equal(hit.state.pity['pity.sunk.rod'], '0');
+    const hitStore = await repoFor('cp2b.r1.hit');
+    const hitWriter = hitStore.open();
+    assert.equal((await hitWriter.beginEpoch(hit.state.saveEpoch)).ok, true);
+    assert.equal((await hitWriter.commit(hit.state, null)).kind, 'COMMITTED');
+    const hitLoad = await hitStore.open().load();
+    assert.equal(hitLoad.kind, 'VALID');
+    assert.equal(hitLoad.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1);
+    assert.equal(hitLoad.state.claims.filter((id) => id === SUNK_CLAIM).length, 1);
+    assert.equal(hitLoad.state.pity['pity.sunk.rod'], '0');
+    const hitArchive = Object.values(hitLoad.state.archives).find((entry) => entry.fish.speciesId === 'sp.liyu' && entry.fish.weightG === 1000);
+    assert.ok(hitArchive && hitArchive.importantEventIds.includes('event.loot.rod'));
+    assert.ok(hitArchive.acquiredSpecialRodIds.includes('rod.sunk'));
+    assert.equal(hitLoad.state.gold, hit.state.gold);
+    assert.equal(hitLoad.state.fishing.lastTerminalAttemptSeq, hit.state.fishing.lastTerminalAttemptSeq);
+    const hitFollow = settleState(env, attachFreshAttempt(hitLoad.state, env.config, successSpec));
+    assert.equal(hitFollow.state.ownedRods.filter((id) => id === 'rod.sunk').length, 1);
+    assert.equal(hitFollow.state.claims.filter((id) => id === SUNK_CLAIM).length, 1);
+    assert.equal(hitFollow.state.ledger.some((entry) => entry.reason === 'EVENT' && entry.delta === '50'), false);
+    assert.equal((await hitWriter.commit(hitFollow.state, hitLoad.revision)).kind, 'COMMITTED');
+
+    const heritageBase = initState(env.config);
+    const heritage = settleState(env, attachFreshAttempt(heritageBase, env.config, { ...successSpec, populationId: 'pop.p1.liyu' }));
+    assert.equal(heritage.state.ownedRods.filter((id) => id === 'rod.heritage').length, 1);
+    const heritageStore = await repoFor('cp2b.r1.heritage');
+    const heritageWriter = heritageStore.open();
+    assert.equal((await heritageWriter.beginEpoch(heritage.state.saveEpoch)).ok, true);
+    assert.equal((await heritageWriter.commit(heritage.state, null)).kind, 'COMMITTED');
+    const heritageLoad = await heritageStore.open().load();
+    assert.equal(heritageLoad.kind, 'VALID');
+    assert.equal(heritageLoad.state.achievements.filter((id) => id === 'ach.bamboo.challenge').length, 1);
+    assert.equal(heritageLoad.state.claims.filter((id) => id === BAMBOO_CLAIM).length, 1);
+    const archivesBefore = Object.keys(heritageLoad.state.archives).length;
+    const heritageRepeat = settleState(env, attachFreshAttempt(heritageLoad.state, env.config, { ...successSpec, populationId: 'pop.p1.liyu' }));
+    assert.equal(heritageRepeat.state.ownedRods.filter((id) => id === 'rod.heritage').length, 1, 'the heritage rod stays unique after recovery');
+    assert.equal(heritageRepeat.state.achievements.filter((id) => id === 'ach.bamboo.challenge').length, 1, 'the achievement stays unique');
+    assert.equal(heritageRepeat.state.claims.filter((id) => id === BAMBOO_CLAIM).length, 1);
+    const newArchive = Object.values(heritageRepeat.state.archives).find((entry) => !heritageLoad.state.archives[entry.id]);
+    assert.ok(newArchive, 'the repeat capture produced its own archive');
+    assert.equal((newArchive.acquiredSpecialRodIds ?? []).includes('rod.heritage'), false, 'no new special-rod acquisition association');
+    assert.equal(Object.keys(heritageRepeat.state.archives).length, archivesBefore + 1);
+    assert.equal((await heritageWriter.commit(heritageRepeat.state, heritageLoad.revision)).kind, 'COMMITTED');
+    const heritageLoad2 = await heritageStore.open().load();
+    assert.equal(heritageLoad2.kind, 'VALID');
+    assert.equal(heritageLoad2.state.ownedRods.filter((id) => id === 'rod.heritage').length, 1);
+
+    writeDiag('R06-save', {
+      id: 'R06-save', mode: 'WHITEBOX+E2E', target: 'F02', usage: 'SIMULATOR',
+      dirs, freshInstanceLoads: true,
+      miss: { loadPity: missLoad1.state.pity['pity.sunk.rod'], progressed: missLoad2.state.pity['pity.sunk.rod'] },
+      hit: { claimed: true, pity: hitLoad.state.pity['pity.sunk.rod'], noRepeat: true, no50: true },
+      heritage: { achievement: 1, rod: 1, claim: 1, repeatArchive: newArchive.id, newAcquisitionAssociation: false },
+    });
+  } finally {
+    for (const dir of dirs) await rm(dir, { recursive: true, force: true });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// R1C2 · R07 首捕奖励、钱袋工作量及报告口径
+// ---------------------------------------------------------------------------
+test('R07 first-catch exact +5 entry; replacement locked work separated from attempt elapsed time', () => {
+  const env = createSimEnvironment();
+
+  const first = runFirstCatch(env);
+  const five = first.state.ledger.filter((entry) => entry.reason === 'ACHIEVEMENT' && entry.delta === '5');
+  assert.equal(five.length, 1, 'exactly one independent +5 achievement entry');
+  assert.equal(first.state.claims.includes(JSON.stringify(['achievement', 'ach.first.catch'])), true);
+  assert.equal(five[0].balanceAfter, String(BigInt(five[0].balanceAfter)));
+
+  let state = enableFishing(env, initState(env.config));
+  state = advanceReal(env, state, 12000, 2000);
+  assert.equal(state.fishing.phase, 'WAITING');
+  const bagChance = 0.005 * (1 + 10 / 90);
+  const hitWords = wordForFirstDrawU(bagChance / 2);
+  state = withStream(state, 'personal-event', hitWords);
+  let locked = null;
+  for (let step = 0; step < 200 && locked === null; step += 1) {
+    state = advance(env.engine, env.resolver, state, 500).state;
+    const attempt = state.fishing.attempt;
+    if (attempt && attempt.replacementEventId !== undefined) {
+      locked = {
+        attemptId: attempt.id, seq: attempt.seq, phase: attempt.phase, replacementEventId: attempt.replacementEventId,
+        required: attempt.work.required, done: attempt.work.done, stageActiveMs: attempt.work.activeMs,
+        attemptElapsedMs: attempt.activeElapsedMs, cursorMs: state.cursorMs,
+      };
+      assert.equal(attempt.work.required, String(4000 * 1000000), 'locked replacement work.required equals recoveryMs x 1e6');
+      assert.equal(attempt.fish, undefined, 'replacement attempts carry no fish');
+      break;
+    }
+  }
+  assert.ok(locked, 'the real replacement was locked inside the fight window (observable before settlement)');
+  for (let step = 0; step < 40 && state.recentSettlements.length === 0; step += 1) {
+    state = advance(env.engine, env.resolver, state, 500).state;
+  }
+  const settlement = state.recentSettlements[state.recentSettlements.length - 1];
+  assert.equal(settlement.outcome, 'REPLACEMENT');
+  assert.equal(settlement.eventIds.includes('event.loot.bag'), true);
+  assert.ok(settlement.activeElapsedMs > locked.attemptElapsedMs, 'settlement elapsed advanced past the mid-fight observation');
+  assert.notEqual(locked.stageActiveMs, locked.attemptElapsedMs, 'stage work elapsed and whole-attempt elapsed are distinct');
+  assert.notEqual(settlement.activeElapsedMs, 4000, 'the attempt elapsed is distinct from recoveryMs');
+  assert.equal(state.ledger.filter((entry) => entry.reason === 'EVENT' && entry.delta === '20').length, 1);
+
+  writeDiag('R07-firstcatch-and-bag', {
+    id: 'R07-firstcatch-and-bag', mode: 'E2E_WITH_CONTROLLED_RNG', target: 'F02',
+    firstCatch: { fiveGoldEntries: five.length, entry: { delta: five[0].delta, reason: five[0].reason, balanceAfter: five[0].balanceAfter } },
+    bag: {
+      craftedU: previewStream(state.rng, state.rootSeed, 'personal-event').u, bagChance,
+      locked, settlement: { outcome: settlement.outcome, activeElapsedMs: settlement.activeElapsedMs, eventIds: settlement.eventIds },
+      correction: 'the former report figure 8000ms was not the recovery work; run04 28956ms is the whole-attempt elapsed. The locked replacement work.required is 4000000000 micro-ms and stage work.activeMs progressed independently; observed via the real FIGHTING window then confirmed by terminal validation.',
+    },
+  });
+});
