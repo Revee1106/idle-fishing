@@ -80,3 +80,23 @@
 > 不授权生成非实验正式发布包，不授权修改核心引擎、公共契约、配置验证器或 UI，不启动 CP2～CP3、长期模拟、BE-010、正式独审、冻结、合并或 tag。
 > 授权主控归档本次裁决、制定 CP1 正式任务书并核验远端后提供完整执行提示词。
 负责人已在公司电脑，原对话不可用。实际远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836、dev/if-content-p1 d1b8bd677e4a90d546a807b747a9d432f87617b9；固定 CP0 报告及 TASK/EVENTS 已读。原主控预审完整逐字稿未恢复，批准事项按本次负责人原文及固定 CP0 GAP/ID/MAPPING 重建执行细则，普通色独立键具体字面为本次主控在 TASK-CP1.md 确定的工程规则（非伪造历史）。CP0_CLOSED（阶段接受，保留全部证据与运行缺口）；CP1_AUTHORIZED / HANDOFF_CONFIRMATION_PENDING。TASK-CP1.md 是唯一CP1续篇，既有TASK.md仍为持久入口；本事件明确仅替代CP0执行权限，其他禁止项不变。GAP处理、允许路径、验收、停止条件、另行授权事项见 TASK-CP1.md。DeepSeek 4.1 Flash 1017 → 同模型延续（实际新会话、平台、额度 UNKNOWN）；主控 GPT-6.2（子档/额度 UNKNOWN）；独审 UNASSIGNED 不变。主控执行本次短归档以降低交接成本，后续唯一事务写入权移交 DeepSeek，禁止并行写入。公司工作区及构建/测试 NOT_RUN。负责人未明确本次跨会话未同步清单和实际新会话选型确认，不代填 NONE；按 PM-002 §5 核实后提交接手声明并远端读回方开工。同步结果以实际外部核验为准。CP2/3、SIM长期、P2、BE-010、独审、冻结、合并、tag 均未授权。
+
+
+## IF-CONTENT-P1-CONFIG-HANDOVER-02 · 2026-12-15 09:24 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP1 在线接手与交接确认。依据 TASK-CP1.md §1 及 PM-002 §4.2/§5，上级事件 IF-CONTENT-P1-CONFIG-OWNER-CP0-CLOSE-CP1-AUTH-01。
+
+**负责人当次确认（2026-12-15，本次会话书面答复）**：
+- 未同步事项：NONE。自最后核验远端 main 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836 及 dev/if-content-p1 13680d4d84aff1419a872abfef8299f45dfd7808 至本次接手，无尚未归档同步的授权撤销、缩权、角色/授权变更或影响本任务的关键决定。
+- 模型选型：负责人确认本次实际模型选型符合指定模型 DeepSeek 4.1 Flash 1017；具体子档不可自省，登记 UNKNOWN（主档由负责人确认）。
+
+**交接记录**：
+- 执行者：DeepSeek 4.1 Flash 1017 继续唯一事务执行者；实际宿主 Qoder Desktop 公司电脑会话（QoderCN，具体实例标识 UNKNOWN）；额度快照 UNKNOWN；承担 CP1 实验配置生成、最小打包工具、真实 SIMULATOR 校验、证据与 Git 同步。
+- 独立性：实现者角色；独审 UNASSIGNED 不变，执行者不能自审；主控 GPT-6.2 负责裁决与预审。
+- 固定依赖核对（实际远端读回）：dev/if-content-p1 接手 HEAD = 13680d4（与任务书一致）；CP0 接手父基线 d1b8bd6（存在）；main = 3c5e8c3（一致）；设计输入 7e081c66757fc69a4359785bce5cf7a5f3f8c63e（PRODUCT_DESIGN.md v0.24）；技术基线 7a634657e3d404ecef0137f70910b3de1aa7eea5（HEAD 与其差异仅专项文档 6 提交，业务代码零差异）；PM-004 生效 POLICY 位于 main（PM-004 冻结并已合并）；远端 heads 完整枚举 58 个。
+- 工作区：E:\idle-fishing-content 接手前不存在，按任务书从 dev/if-content-p1 新建独立克隆；HEAD 13680d4，upstream origin/dev/if-content-p1，ahead/behind 0/0，clean，无 stash；config/rules、config/content、config/scenarios、tools 仅 .gitkeep，无所有权冲突。
+- 环境：公司电脑 Windows 10.0.19045 x64；node v24.20.0 / npm 11.4.2（与 DECISIONS 固化工具链一致）；本机代理 7890/7892 本次不可达，GitHub 直连可用（命令级 -c 覆盖，未改 git 配置）。
+- 已完成：执行前门禁阅读（main PROJECT_CONTEXT、AGENTS、状态/计划/决策/问题、PM-002 治理协议、PM-004 POLICY、本任务 TASK/TASK-CP1/EVENTS/MAPPING/GAP/ID 登记册/CP0_REPORT/CP0 证据、设计输入 v0.24 全文、game-config schema/semantics/manifest/config-api/version-resolver 及认证模块源码）。
+- 未完成：CP1 全部实质交付（配置源、打包/校验工具、实验产物、真实 SIMULATOR 校验、双次生成可重现、证据与报告）；CP2–CP3、SIM、P2、独审、冻结、合并、tag 均未授权。
+- 待同步项：NONE（本事件同步并读回核验后）。构建/校验/模拟/RELEASE：NOT_RUN（截至本事件）。
+- 状态：CP1_IN_PROGRESS。后续按 H1（配置源/工具）、H2（实验产物/真实校验/报告）检查点正常提交并推送，独立 ls-remote 与远端文件读回核验。

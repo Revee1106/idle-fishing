@@ -1,0 +1,44 @@
+IF-CONTENT-P1-CONFIG · CP1 · 接手前工作区与基线核验原始证据（只读）
+采集时间：2026-12-15 09:24 Asia/Taipei（UTC 2026-12-15T01:24Z）
+采集者：DeepSeek 4.1 Flash 1017（CP1 事务执行者）
+
+[1] origin 与仓库
+- git remote -v：origin https://github.com/Revee1106/idle-fishing.git（fetch/push 一致）。
+- E:\idle-fishing-content 接手前不存在（NOT_EXISTS）；按 TASK-CP1.md §1 从授权远端新建独立克隆：
+  git clone --branch dev/if-content-p1 https://github.com/Revee1106/idle-fishing.git E:/idle-fishing-content
+- 未触碰其他工作区（E:\idle-fishing 仅执行只读查询：remote -v / ls-remote / status --porcelain）。
+
+[2] 远端 heads 完整枚举
+- git ls-remote --heads origin：58 个，全量快照见同目录 00-remote-heads.txt。
+- main = 3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836（与任务书一致）。
+- dev/if-content-p1 = 13680d4d84aff1419a872abfef8299f45dfd7808（与任务书“实际接手 HEAD”一致）。
+- design/if-content-p1 = 4b4d9f8947dadf9c13f5b2d283aeaac1f7391456（v0.25 仅任务导航；本任务固定设计输入为 7e081c66）。
+- docs/pm-002 = 60874b585a9324f0ac11bd87fb6224c41fc8b261；docs/pm-004 = 87e9d80cea5afb18489f2175b4a85d0019a1acca。
+
+[3] 固定基线对象可用性（本地对象库 cat-file）
+- d1b8bd677e4a90d546a807b747a9d432f87617b9（CP0 接手父基线）= commit。
+- 7e081c66757fc69a4359785bce5cf7a5f3f8c63e（固定设计输入 v0.24）= commit。
+- 7a634657e3d404ecef0137f70910b3de1aa7eea5（固定技术基线）至 HEAD 共 6 个提交，全部为 reports/content/IF-CONTENT-P1-CONFIG 下文档提交（TASK/EVENTS/报告），业务代码零差异：
+  13680d4 close CP0 and authorize CP1 experimental config
+  d1b8bd6 record CP0 delivery sync receipt
+  8e37c48 deliver CP0 static config mapping and gap register
+  02d0a9f register DeepSeek handover declaration and CP0 start
+  79d9fa7 record pointer registration and CP0 handoff gate
+  271e01a establish authorized CP0 task
+
+[4] 本地工作区状态（接手时）
+- 路径 E:\idle-fishing-content；分支 dev/if-content-p1；HEAD 13680d4d84aff1419a872abfef8299f45dfd7808（= 远端 HEAD）。
+- upstream = origin/dev/if-content-p1；ahead/behind = 0/0；工作树 clean（porcelain 0 行）；stash 0 条。
+- config/rules、config/content、config/scenarios 仅 .gitkeep；tools/ 仅 .gitkeep；无既有实验产物或所有权冲突。
+
+[5] 环境版本（非破坏性查询）
+- node v24.20.0 / npm 11.4.2（与 DECISIONS.md 固化工具链一致）；package-lock.json 存在。
+- Windows 10.0.19045 x64；Git Bash。
+- 网络：本机 git 配置的 127.0.0.1:7890 与 7892 代理本次不可达（用户确认刚断网后恢复）；GitHub 直连可用（git -c http.proxy= ls-remote 成功）。所有网络命令使用 -c 临时覆盖，未修改任何 git 配置。
+
+[6] 负责人当次确认（2026-12-15，本次会话书面答复，Qoder Desktop）
+- 未同步事项：NONE。自最后核验远端 main 3c5e8c3 及 dev/if-content-p1 13680d4 至本次接手，无尚未归档同步的授权撤销、缩权、角色/授权变更或影响本任务的关键决定。
+- 模型选型：负责人确认本次实际模型选型符合指定模型 DeepSeek 4.1 Flash 1017；具体子档不可自省，登记 UNKNOWN。
+
+[7] 未执行事项
+- 构建、依赖安装、配置校验、模拟、RELEASE、业务测试：NOT_RUN（接手时点）。
