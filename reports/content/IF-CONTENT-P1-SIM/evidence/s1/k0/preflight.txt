@@ -1,0 +1,268 @@
+K0 fixed baseline check
+2026-12-15T07:56:45.946Z
+
+> git remote get-url origin
+https://github.com/Revee1106/idle-fishing.git
+exit=0 elapsedMs=1287
+
+> git ls-remote --heads origin
+03639ab7511c0399439a63d9a50084c9aaf2600e	refs/heads/archive/20261127-project-evidence
+fc22f8fa42597c3563b44955df99340577e0fdcb	refs/heads/archive/20261127-rework06-astra
+bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3	refs/heads/archive/20261128-gate01-final
+e523d67d92dd85499a3ddca0dc8a84dfcb437f3b	refs/heads/archive/20261128-rework07-08-astra
+a039ade9472a9097ba24c3871f85035f5203f65c	refs/heads/archive/20261128-rework08-astra-final
+e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee	refs/heads/archive/be-001-r1-review
+66ffeacc84c1c5073a19697443d3649356723a6f	refs/heads/archive/be-001-r2-review
+f6a24e5b351c197fa0e61d65f5ce7f0cef354747	refs/heads/archive/be-001-r3-review
+932479733419f211063655b18e5c095ad60da502	refs/heads/archive/be-001-r4-review
+bff45e023e8446641eade50379213fca7d99ab7f	refs/heads/archive/fe-001-r1-review
+1be7f55b97bf61f3e51e0163ea3e84a595a86094	refs/heads/archive/fe-001-r2-review
+5fe53f4f809b1031a1bb4d222bf2221c685bad85	refs/heads/archive/fe-001-r3-review
+a4da91c22668987496e74b99decd7a193dd394a7	refs/heads/archive/fe-001-r4-review
+512f0f668af44583cada73cdbccfd70b05f81dfb	refs/heads/archive/fe-003-final-review-20261207
+a2d9f643523958139b26d32fb7c8a9f1e4af4b0c	refs/heads/archive/pm-001-offline-review-20261208
+9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3	refs/heads/candidate/be-001
+0e21bdf934c0ac74e6d93934496405bbf4d9970b	refs/heads/candidate/be-001-rework01
+4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc	refs/heads/candidate/be-001-rework02
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/candidate/be-001-rework03
+dda015cbc5ae698f3df406ea8ffbdd7f756332bc	refs/heads/candidate/fe-000-rework06
+8458cb34362cf3a207eed963355cdfcd6ba36ea7	refs/heads/candidate/fe-000-rework07
+ff6941f013fefd385c904920d69c1b12d43742c6	refs/heads/candidate/fe-000-rework08
+b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208	refs/heads/candidate/fe-001
+e59922025a16107b6b5019a43f09d090e81190da	refs/heads/candidate/fe-001-rework01
+5ff399fce381f9e59a09e75b86d15a637c10045c	refs/heads/candidate/fe-001-rework02
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/candidate/fe-001-rework03
+d507968925dd19bea773b8e8bea9d574bec0336c	refs/heads/candidate/s1-gate01
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+9b63bef93b4f98ebf52b9bb509753ec1779ec2c4	refs/heads/design/if-content-p1
+2bba76e54153f9e323b21601e7cb6180f277c23a	refs/heads/design/ui-001
+b3b1e8d755b4149929449ff717f57409d24d3b72	refs/heads/design/v0.3-contract-freeze
+14d2f40fba53b5bd1607586a255c42c678a6355a	refs/heads/dev/be-001
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+825f2772693e431b17988843e8e12f63014ed1a2	refs/heads/dev/be-004
+f92cf6b406b60c4c6fea52f334ae77725e6fc910	refs/heads/dev/be-005
+1571892d37e4845dfbebd576165891b594e7b771	refs/heads/dev/be-006
+678dfd956e8682240fd9fa235aeb95436ea30cb5	refs/heads/dev/be-007
+90fb179b029bbe3a894118bfe2fd93d53eacec3d	refs/heads/dev/be-008
+f152de61fd5a4adeba14991e5dc3489d92eb0105	refs/heads/dev/be-009
+3337c9303d2f4107d13264f8287f83fd6443ceda	refs/heads/dev/be-010
+85964bb6b192854fef3c02a2968bd4905c1f94c9	refs/heads/dev/fe-001
+3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6	refs/heads/dev/fe-002
+1df727d46759f5e0427a20c6e6f21c13722fa571	refs/heads/dev/fe-003
+82b483af38bfb80ff3e914a01440ab9105491c32	refs/heads/dev/fe-ui-001
+025718fb204b07dab2bcfeeaeb6399b07c9edc16	refs/heads/dev/if-content-p1
+c3ef585f662c2ffaf30a4f8ddbbd350d43446b33	refs/heads/dev/if-content-p1-sim
+60874b585a9324f0ac11bd87fb6224c41fc8b261	refs/heads/docs/pm-002
+8b60237efc4043feb224d09b599a90641d1ae54d	refs/heads/docs/pm-003
+87e9d80cea5afb18489f2175b4a85d0019a1acca	refs/heads/docs/pm-004
+1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c	refs/heads/docs/project-context-governance
+be62996fae44df24094331d670f6f0ab3741a4f2	refs/heads/feature/fe-000
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+250f377f9df3ce8d1a4312f097268a51f61965ec	refs/heads/handoff/be-001-contracts
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+96adda3a60da6feb273e79066079f537c35488d5	refs/heads/integration/if-playable-p0
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/integration/s1-gate01
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355	refs/heads/r1/be-000
+exit=0 elapsedMs=2962
+remote heads: 59
+
+> git rev-parse HEAD
+c3ef585f662c2ffaf30a4f8ddbbd350d43446b33
+exit=0 elapsedMs=545
+
+> git rev-parse --abbrev-ref --symbolic-full-name @{upstream}
+origin/dev/if-content-p1-sim
+exit=0 elapsedMs=698
+
+> git rev-list --left-right --count HEAD...@{upstream}
+0	0
+exit=0 elapsedMs=1718
+
+> git status --porcelain=v2 --untracked-files=all
+exit=0 elapsedMs=2716
+
+> git stash list
+exit=0 elapsedMs=1604
+
+> git --version
+git version 2.50.1.windows.1
+exit=0 elapsedMs=577
+
+> git var GIT_AUTHOR_IDENT
+stdout: 64 bytes; sha256=35038a68c9e75940f82073bbc1501341cecd4702a2cc1f6dd286a037910a03d5
+exit=0 elapsedMs=819
+
+> git var GIT_COMMITTER_IDENT
+stdout: 64 bytes; sha256=411609092408f65389966a8fb461be4b534b573a81ae3939b41d103526d262e1
+exit=0 elapsedMs=826
+Node v24.20.0 / win32 x64 / npm 11.4.2 (npm.cmd --version before checkout)
+
+> git fetch --no-tags --no-write-fetch-head --refmap= origin 0aa69bb6def04c666a94092d2dec12091864bca7 9b63bef93b4f98ebf52b9bb509753ec1779ec2c4 7e081c66757fc69a4359785bce5cf7a5f3f8c63e
+exit=0 elapsedMs=1980
+
+> git rev-parse --verify c3ef585f662c2ffaf30a4f8ddbbd350d43446b33^{commit}
+c3ef585f662c2ffaf30a4f8ddbbd350d43446b33
+exit=0 elapsedMs=1016
+
+> git rev-parse --verify 025718fb204b07dab2bcfeeaeb6399b07c9edc16^{commit}
+025718fb204b07dab2bcfeeaeb6399b07c9edc16
+exit=0 elapsedMs=753
+
+> git rev-parse --verify 0aa69bb6def04c666a94092d2dec12091864bca7^{commit}
+0aa69bb6def04c666a94092d2dec12091864bca7
+exit=0 elapsedMs=850
+
+> git rev-parse --verify 699846174aff8d575a96938cb094cefbbf226137^{commit}
+699846174aff8d575a96938cb094cefbbf226137
+exit=0 elapsedMs=651
+
+> git rev-parse --verify 7a634657e3d404ecef0137f70910b3de1aa7eea5^{commit}
+7a634657e3d404ecef0137f70910b3de1aa7eea5
+exit=0 elapsedMs=1042
+
+> git rev-parse --verify 7e081c66757fc69a4359785bce5cf7a5f3f8c63e^{commit}
+7e081c66757fc69a4359785bce5cf7a5f3f8c63e
+exit=0 elapsedMs=1636
+
+> git rev-parse --verify 9b63bef93b4f98ebf52b9bb509753ec1779ec2c4^{commit}
+9b63bef93b4f98ebf52b9bb509753ec1779ec2c4
+exit=0 elapsedMs=1888
+
+> git merge-base --is-ancestor 025718fb204b07dab2bcfeeaeb6399b07c9edc16 c3ef585f662c2ffaf30a4f8ddbbd350d43446b33
+exit=0 elapsedMs=1639
+
+> git merge-base --is-ancestor 699846174aff8d575a96938cb094cefbbf226137 025718fb204b07dab2bcfeeaeb6399b07c9edc16
+exit=0 elapsedMs=967
+
+> git merge-base --is-ancestor 7a634657e3d404ecef0137f70910b3de1aa7eea5 025718fb204b07dab2bcfeeaeb6399b07c9edc16
+exit=0 elapsedMs=862
+
+> git merge-base --is-ancestor 7e081c66757fc69a4359785bce5cf7a5f3f8c63e 9b63bef93b4f98ebf52b9bb509753ec1779ec2c4
+exit=0 elapsedMs=371
+
+> git log -1 --format=%H 0aa69bb6def04c666a94092d2dec12091864bca7 -- reports/project-governance/PM-002/FROZEN_BASELINE.md
+7ec50af5b76b42706cc34e19553c7997dc3a4639
+exit=0 elapsedMs=434
+
+> git merge-base --is-ancestor 7ec50af5b76b42706cc34e19553c7997dc3a4639 0aa69bb6def04c666a94092d2dec12091864bca7
+exit=0 elapsedMs=721
+
+> git log -1 --format=%H 0aa69bb6def04c666a94092d2dec12091864bca7 -- reports/project-governance/PM-004/FROZEN_BASELINE.md
+cd174928024bb7f5373afc8a7f88e4fd475a526e
+exit=0 elapsedMs=373
+
+> git merge-base --is-ancestor cd174928024bb7f5373afc8a7f88e4fd475a526e 0aa69bb6def04c666a94092d2dec12091864bca7
+exit=0 elapsedMs=674
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:reports/content/IF-CONTENT-P1-SIM/TASK.md
+5af99dfef3c66634a066a36f62697c94096d6aa7
+exit=0 elapsedMs=457
+
+> git diff --name-status 025718fb204b07dab2bcfeeaeb6399b07c9edc16 c3ef585f662c2ffaf30a4f8ddbbd350d43446b33
+A	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+A	reports/content/IF-CONTENT-P1-SIM/TASK.md
+exit=0 elapsedMs=458
+
+> git diff --exit-code 7a634657e3d404ecef0137f70910b3de1aa7eea5 c3ef585f662c2ffaf30a4f8ddbbd350d43446b33 -- packages apps/simulator docs/interfaces package.json package-lock.json
+exit=0 elapsedMs=519
+
+> git diff --exit-code 699846174aff8d575a96938cb094cefbbf226137 c3ef585f662c2ffaf30a4f8ddbbd350d43446b33 -- config tools
+exit=0 elapsedMs=512
+
+> git show 025718fb204b07dab2bcfeeaeb6399b07c9edc16:reports/content/IF-CONTENT-P1-CONFIG/CP1_MANIFEST.md
+stdout: 4370 bytes; sha256=83cabc47f598543b6a6401494f71783acc9b2908dddd8379b4e85767fca4011f
+exit=0 elapsedMs=453
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:config/rules/if-content-p1/identity.json
+stdout: 183 bytes; sha256=6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559
+exit=0 elapsedMs=474
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:config/rules/if-content-p1/identity.json
+dcd1801c132489b6fb747fb00ebb9634f07232eb
+exit=0 elapsedMs=252
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:config/rules/if-content-p1/identity.json
+dcd1801c132489b6fb747fb00ebb9634f07232eb
+exit=0 elapsedMs=359
+PASS config/rules/if-content-p1/identity.json bytes=183 sha256=6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 blob=dcd1801c132489b6fb747fb00ebb9634f07232eb
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:config/rules/if-content-p1/rules.json
+stdout: 4545 bytes; sha256=ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a
+exit=0 elapsedMs=226
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:config/rules/if-content-p1/rules.json
+b957ce371ed849114353d02f992b260317b28605
+exit=0 elapsedMs=361
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:config/rules/if-content-p1/rules.json
+b957ce371ed849114353d02f992b260317b28605
+exit=0 elapsedMs=338
+PASS config/rules/if-content-p1/rules.json bytes=4545 sha256=ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a blob=b957ce371ed849114353d02f992b260317b28605
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:config/content/if-content-p1/content.json
+stdout: 92540 bytes; sha256=426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706
+exit=0 elapsedMs=376
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:config/content/if-content-p1/content.json
+c9a4d90d9b94e54d0dbc7ae57628bd4d8cdd7f43
+exit=0 elapsedMs=297
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:config/content/if-content-p1/content.json
+c9a4d90d9b94e54d0dbc7ae57628bd4d8cdd7f43
+exit=0 elapsedMs=477
+PASS config/content/if-content-p1/content.json bytes=92540 sha256=426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 blob=c9a4d90d9b94e54d0dbc7ae57628bd4d8cdd7f43
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:tools/if-content-p1/pack/build-pack.mjs
+stdout: 5509 bytes; sha256=1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973
+exit=0 elapsedMs=232
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:tools/if-content-p1/pack/build-pack.mjs
+f484044a24da5df630a16d9dfc033e511c65e5c5
+exit=0 elapsedMs=294
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:tools/if-content-p1/pack/build-pack.mjs
+f484044a24da5df630a16d9dfc033e511c65e5c5
+exit=0 elapsedMs=385
+PASS tools/if-content-p1/pack/build-pack.mjs bytes=5509 sha256=1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 blob=f484044a24da5df630a16d9dfc033e511c65e5c5
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:config/scenarios/if-content-p1/config.json
+stdout: 71648 bytes; sha256=7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3
+exit=0 elapsedMs=325
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:config/scenarios/if-content-p1/config.json
+ed94ec9ca80fb080841d824e75491ac667c7eab1
+exit=0 elapsedMs=481
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:config/scenarios/if-content-p1/config.json
+ed94ec9ca80fb080841d824e75491ac667c7eab1
+exit=0 elapsedMs=326
+PASS config/scenarios/if-content-p1/config.json bytes=71648 sha256=7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 blob=ed94ec9ca80fb080841d824e75491ac667c7eab1
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:config/scenarios/if-content-p1/manifest.json
+stdout: 2716 bytes; sha256=327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d
+exit=0 elapsedMs=322
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:config/scenarios/if-content-p1/manifest.json
+9e6245eed57d26ecb4d0f841320bdc51cd3998e8
+exit=0 elapsedMs=413
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:config/scenarios/if-content-p1/manifest.json
+9e6245eed57d26ecb4d0f841320bdc51cd3998e8
+exit=0 elapsedMs=344
+PASS config/scenarios/if-content-p1/manifest.json bytes=2716 sha256=327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d blob=9e6245eed57d26ecb4d0f841320bdc51cd3998e8
+
+> git show 699846174aff8d575a96938cb094cefbbf226137:config/scenarios/if-content-p1/validation-report.json
+stdout: 3728 bytes; sha256=d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567
+exit=0 elapsedMs=259
+
+> git rev-parse 699846174aff8d575a96938cb094cefbbf226137:config/scenarios/if-content-p1/validation-report.json
+106b8c46fd1c59b46edd66eccd229d8aa0ffee79
+exit=0 elapsedMs=219
+
+> git rev-parse c3ef585f662c2ffaf30a4f8ddbbd350d43446b33:config/scenarios/if-content-p1/validation-report.json
+106b8c46fd1c59b46edd66eccd229d8aa0ffee79
+exit=0 elapsedMs=343
+PASS config/scenarios/if-content-p1/validation-report.json bytes=3728 sha256=d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 blob=106b8c46fd1c59b46edd66eccd229d8aa0ffee79
+PASS fixed manifest identity/contentHash c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab
