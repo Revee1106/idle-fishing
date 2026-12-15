@@ -31,7 +31,7 @@ export async function scenarioPlayer(
   return { app, clock, observer, ...userControls(app, clock, write), get state() { return observer.state ?? state; } };
 }
 
-function testState(versions: ConfigVersionResolver, seed: Seed) {
+export function testState(versions: ConfigVersionResolver, seed: Seed) {
   const config = versions.current();
   const state = initializeState(config, { playerId: 's1.test.player', saveEpoch: 's1.test.epoch', rootSeed: seed, at: 0 });
   let amount = 0n;

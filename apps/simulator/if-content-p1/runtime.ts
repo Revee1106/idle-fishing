@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createGameApplication } from '@idle-fishing/game-application';
-import { createProductionFishingEngine } from '@idle-fishing/game-core/engine';
+import { createFishingEngine, createProductionFishingEngine } from '@idle-fishing/game-core/engine';
 import type {
   ApplicationApi, AttemptSettlement, ClockProvider, Command, CommandEnvelope, CommitResult, EngineApi,
   GameState, GoldEntry, IdentityProvider, LoadResult, Nat, RecoveryResult, Result, SaveRepository,
@@ -81,12 +81,24 @@ export function observeEngine(write: WriteEvent) {
   let latest: Readonly<GameState> | undefined;
   const settlements: AttemptSettlement[] = [];
   const ledger: GoldEntry[] = [];
-  const trace = (kind: string, before: Readonly<GameState>, after: Readonly<GameState>, context: object) => {
+  type OfflineTerminal = {
+    settlement: AttemptSettlement;
+    before: ReturnType<typeof balances>;
+    after: ReturnType<typeof balances>;
+    entries: GoldEntry[];
+    archive?: GameState['archives'][string];
+  };
+  const trace = (
+    kind: string, before: Readonly<GameState>, after: Readonly<GameState>, context: object,
+    offlineTerminals?: OfflineTerminal[],
+  ) => {
     latest = after;
     const oldLedger = new Set(before.ledger.map(({ id }) => id));
     const entries = after.ledger.filter(({ id }) => !oldLedger.has(id));
     const oldTerminals = new Set(before.recentSettlements.map(({ attemptId }) => attemptId));
-    const terminalEvents = after.recentSettlements.filter(({ attemptId }) => !oldTerminals.has(attemptId));
+    const terminalEvents = offlineTerminals
+      ? offlineTerminals.map(({ settlement }) => settlement)
+      : after.recentSettlements.filter(({ attemptId }) => !oldTerminals.has(attemptId));
     ledger.push(...entries);
     settlements.push(...terminalEvents);
     const oldAttempt = before.fishing.attempt;
@@ -101,19 +113,36 @@ export function observeEngine(write: WriteEvent) {
       });
       write({
         kind, context, before: balances(before), after: balances(after), entries,
-        settlements: terminalEvents, fish, attempt,
+        settlements: terminalEvents, fish, attempt, offlineTerminals,
       });
     }
   };
   const observed: EngineApi = {
     ...engine,
     advanceUntil(state, target, context) {
-      const result = engine.advanceUntil(state, target, context);
+      // The formal engine binds advanceWith to its settlement port. Observe that same port
+      // before bounded recentSettlements can discard entries from a long offline slice.
+      const offlineTerminals: OfflineTerminal[] | undefined = context.mode === 'OFFLINE' ? [] : undefined;
+      const advance = offlineTerminals ? createFishingEngine((input, id, versions) => {
+        const result = engine.settleAttempt(input, id, versions);
+        if (result.ok) {
+          const { state: output, settlement } = result.data;
+          const previous = new Set(input.ledger.map(({ id: entryId }) => entryId));
+          const fishId = settlement.fishId;
+          const archive = fishId ? Object.values(output.archives).find((item) => item.fish.id === fishId) : undefined;
+          offlineTerminals.push({
+            settlement, before: balances(input), after: balances(output), archive,
+            entries: output.ledger.filter(({ id: entryId }) => !previous.has(entryId)),
+          });
+        }
+        return result;
+      }).advanceUntil : engine.advanceUntil;
+      const result = advance(state, target, context);
       if (result.ok) {
         const { processedNodes, reachedTarget, mustCommit } = result.data;
         trace('advance', state, result.data.state, {
           target, mode: context.mode, maxNodes: context.maxNodes, processedNodes, reachedTarget, mustCommit,
-        });
+        }, offlineTerminals);
       } else write({ kind: 'advance-error', cursor: state.cursorMs, target, error: result.error });
       return result;
     },

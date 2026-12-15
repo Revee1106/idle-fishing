@@ -1,0 +1,810 @@
+{
+  "status": "M07_PASS",
+  "past": [
+    {
+      "path": "k1-m01/seed89-a.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 15,
+          "terminals": 14,
+          "fishIds": 14,
+          "firstCatchRewards": 1,
+          "cancels": 1,
+          "revisions": 74
+        }
+      ]
+    },
+    {
+      "path": "k2-growth-89/trace.jsonl",
+      "physical": [
+        {
+          "attemptId": "s1.id.2:attempt:77",
+          "at": 2620707,
+          "activeElapsedMs": 30176,
+          "outcome": "FAILURE",
+          "failure": "LINE_PHYSICAL",
+          "xp": "0",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 0.75
+        },
+        {
+          "attemptId": "s1.id.2:attempt:288",
+          "at": 9520509,
+          "activeElapsedMs": 36862,
+          "outcome": "FAILURE",
+          "failure": "LINE_PHYSICAL",
+          "xp": "0",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 0.7499999999798943
+        }
+      ],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 541,
+          "terminals": 552,
+          "fishIds": 535,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 2752
+        }
+      ]
+    },
+    {
+      "path": "k2-growth-1/trace.jsonl",
+      "physical": [
+        {
+          "attemptId": "s1.id.2:attempt:243",
+          "at": 7937214,
+          "activeElapsedMs": 36239,
+          "outcome": "FAILURE",
+          "failure": "LINE_PHYSICAL",
+          "xp": "0",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 0.7499999999558016
+        },
+        {
+          "attemptId": "s1.id.2:attempt:506",
+          "at": 16226171,
+          "activeElapsedMs": 28164,
+          "outcome": "FAILURE",
+          "failure": "LINE_PHYSICAL",
+          "xp": "0",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 0.7499999999564523
+        }
+      ],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 534,
+          "terminals": 551,
+          "fishIds": 526,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 2739
+        }
+      ]
+    },
+    {
+      "path": "k3-m05-89-r1/trace.jsonl",
+      "physical": [
+        {
+          "attemptId": "s1.id.2:attempt:77",
+          "at": 2771535,
+          "activeElapsedMs": 37150,
+          "outcome": "FAILURE",
+          "failure": "LINE_PHYSICAL",
+          "xp": "0",
+          "goldDelta": "0",
+          "referenceBaitGold": "0",
+          "eventIds": [],
+          "progress": 0.7499999999844761
+        }
+      ],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "stop-warehouse",
+          "ledgerEntries": 2,
+          "terminals": 31,
+          "fishIds": 31,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 48
+        },
+        {
+          "label": "auto-warehouse",
+          "ledgerEntries": 147,
+          "terminals": 180,
+          "fishIds": 175,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 27
+        },
+        {
+          "label": "paid-bait",
+          "ledgerEntries": 2,
+          "terminals": 3,
+          "fishIds": 3,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 17
+        }
+      ]
+    },
+    {
+      "path": "k3-m06-89/trace.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 2,
+          "terminals": 6,
+          "fishIds": 6,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 14
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.p1.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 1,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 0,
+          "cancels": 1,
+          "revisions": 7
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.p2.jsonl",
+      "physical": [],
+      "zeroRecord": true,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 1,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 0,
+          "cancels": 1,
+          "revisions": 7
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.p3.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 10,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 14
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.p4.jsonl",
+      "physical": [],
+      "zeroRecord": true,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 10,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 14
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.r1.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 1,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 0,
+          "cancels": 1,
+          "revisions": 7
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.r2.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 11,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 15
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.r3.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 11,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 15
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.r4.jsonl",
+      "physical": [],
+      "zeroRecord": false,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 11,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 15
+        }
+      ]
+    },
+    {
+      "path": "k2-positions-89-r1/pos.r5.jsonl",
+      "physical": [],
+      "zeroRecord": true,
+      "groups": [
+        {
+          "label": "sample",
+          "ledgerEntries": 11,
+          "terminals": 1,
+          "fishIds": 1,
+          "firstCatchRewards": 1,
+          "cancels": 0,
+          "revisions": 15
+        }
+      ]
+    }
+  ],
+  "replay": {
+    "beforeCancel": {
+      "cursor": 34000,
+      "gold": "11",
+      "xp": "15",
+      "level": "1",
+      "allocated": {
+        "strength": "0",
+        "skill": "0",
+        "agility": "0",
+        "perception": "0",
+        "luck": "0"
+      },
+      "unspent": "0",
+      "pointsGranted": "0",
+      "baitStock": {},
+      "claims": [
+        "[\"firstSpecies\",\"sp.jiyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+        "[\"achievement\",\"ach.first.catch\"]"
+      ],
+      "counts": {
+        "attempts": "2",
+        "successes": "1",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "107",
+        "goldIn": "11",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "34000",
+        "paidResets": "0"
+      },
+      "ownedRods": [
+        "rod.bamboo"
+      ],
+      "ownedLines": [
+        "line.nylon"
+      ],
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "phase": "CASTING",
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "pos.p1",
+        "rodId": "rod.bamboo",
+        "lineId": "line.nylon",
+        "baitId": "bait.free"
+      },
+      "terminal": "1",
+      "fish": 0,
+      "activeMs": 34000
+    },
+    "afterCancel": {
+      "cursor": 34000,
+      "gold": "11",
+      "xp": "15",
+      "level": "1",
+      "allocated": {
+        "strength": "0",
+        "skill": "0",
+        "agility": "0",
+        "perception": "0",
+        "luck": "0"
+      },
+      "unspent": "0",
+      "pointsGranted": "0",
+      "baitStock": {},
+      "claims": [
+        "[\"firstSpecies\",\"sp.jiyu\"]",
+        "[\"firstRegion\",\"region.pond\",\"sp.jiyu\"]",
+        "[\"achievement\",\"ach.first.catch\"]"
+      ],
+      "counts": {
+        "attempts": "2",
+        "successes": "1",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "1",
+        "caughtWeightG": "107",
+        "goldIn": "11",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "34000",
+        "paidResets": "0"
+      },
+      "ownedRods": [
+        "rod.bamboo"
+      ],
+      "ownedLines": [
+        "line.nylon"
+      ],
+      "unlockedRegions": [
+        "region.pond"
+      ],
+      "phase": "IDLE",
+      "selection": {
+        "regionId": "region.pond",
+        "positionId": "pos.p1",
+        "rodId": "rod.bamboo",
+        "lineId": "line.nylon",
+        "baitId": "bait.free"
+      },
+      "terminal": "2",
+      "fish": 0,
+      "activeMs": 34000
+    },
+    "terminalError": "STALE_COMMAND",
+    "replay": {
+      "changed": true,
+      "goldDelta": "6",
+      "fishIds": [
+        "s1.id.2:fish:1"
+      ],
+      "objectIds": [],
+      "notices": [],
+      "revision": "34"
+    },
+    "commandConflict": "COMMAND_CONFLICT"
+  },
+  "zero": {
+    "mode": "A_CONTROLLED_FUNDS_AND_LEVEL",
+    "zeroSpecies": "sp.guiyu",
+    "zeroGrade": "sp.qingyu:RECORD",
+    "freeCast": {
+      "cast": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r5",
+          "rodId": "rod.surf",
+          "lineId": "line.carbon",
+          "baitId": "bait.free"
+        },
+        "version": {
+          "configVersion": "ifp1.config.0.1.0",
+          "engineVersion": "engine.v0.3",
+          "schemaVersion": 1
+        },
+        "stats": {
+          "strength": "12",
+          "skill": "12",
+          "agility": "14",
+          "perception": "12",
+          "luck": "10"
+        },
+        "level": "10",
+        "requiredLineM": 48.466483264210545,
+        "baitReferenceGold": "0",
+        "startedAt": 0
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 0.7515789473684211,
+        "candidates": [
+          {
+            "populationId": "pop.r5.huangsang",
+            "speciesId": "sp.huangsang",
+            "weight": 2.729166666666667,
+            "probability": 0.07224795940878007,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              },
+              {
+                "grade": "RECORD",
+                "weight": 0.26666666666666666
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 0.9951348960636887
+              },
+              {
+                "id": "pale.catfish",
+                "probability": 0.004865103936311367
+              }
+            ]
+          },
+          {
+            "populationId": "pop.r5.liyu",
+            "speciesId": "sp.liyu",
+            "weight": 30.712499999999995,
+            "probability": 0.8130377233620119,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              },
+              {
+                "grade": "RECORD",
+                "weight": 0.26666666666666666
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 1
+              }
+            ]
+          },
+          {
+            "populationId": "pop.r5.qingyu",
+            "speciesId": "sp.qingyu",
+            "weight": 4.333333333333333,
+            "probability": 0.11471431722920802,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shrimp": {
+      "cast": {
+        "selection": {
+          "regionId": "region.reservoir",
+          "positionId": "pos.r5",
+          "rodId": "rod.surf",
+          "lineId": "line.carbon",
+          "baitId": "bait.shrimp"
+        },
+        "version": {
+          "configVersion": "ifp1.config.0.1.0",
+          "engineVersion": "engine.v0.3",
+          "schemaVersion": 1
+        },
+        "stats": {
+          "strength": "12",
+          "skill": "12",
+          "agility": "14",
+          "perception": "12",
+          "luck": "10"
+        },
+        "level": "10",
+        "requiredLineM": 48.466483264210545,
+        "baitReferenceGold": "8",
+        "startedAt": 0
+      },
+      "distribution": {
+        "empty": false,
+        "activity": 0.7586250000000001,
+        "candidates": [
+          {
+            "populationId": "pop.r5.guiyu",
+            "speciesId": "sp.guiyu",
+            "weight": 14.781250000000002,
+            "probability": 0.42932349025777566,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              },
+              {
+                "grade": "RECORD",
+                "weight": 0.26666666666666666
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 1
+              }
+            ]
+          },
+          {
+            "populationId": "pop.r5.huangsang",
+            "speciesId": "sp.huangsang",
+            "weight": 8.733333333333334,
+            "probability": 0.2536608979789423,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              },
+              {
+                "grade": "RECORD",
+                "weight": 0.26666666666666666
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 0.9951348960636887
+              },
+              {
+                "id": "pale.catfish",
+                "probability": 0.004865103936311367
+              }
+            ]
+          },
+          {
+            "populationId": "pop.r5.liyu",
+            "speciesId": "sp.liyu",
+            "weight": 6.58125,
+            "probability": 0.1911533341401428,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              },
+              {
+                "grade": "RECORD",
+                "weight": 0.26666666666666666
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 1
+              }
+            ]
+          },
+          {
+            "populationId": "pop.r5.qingyu",
+            "speciesId": "sp.qingyu",
+            "weight": 4.333333333333333,
+            "probability": 0.12586227762313928,
+            "grades": [
+              {
+                "grade": "TINY",
+                "weight": 160
+              },
+              {
+                "grade": "SMALL",
+                "weight": 350
+              },
+              {
+                "grade": "NORMAL",
+                "weight": 385.00000000000006
+              },
+              {
+                "grade": "LARGE",
+                "weight": 66.84444444444445
+              },
+              {
+                "grade": "GIANT",
+                "weight": 7.3500000000000005
+              }
+            ],
+            "colors": [
+              {
+                "id": "normal",
+                "probability": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "adjacent": {
+      "populationId": "pop.r5.guiyu",
+      "speciesId": "sp.guiyu",
+      "weight": 14.781250000000002,
+      "probability": 0.42932349025777566,
+      "grades": [
+        {
+          "grade": "TINY",
+          "weight": 160
+        },
+        {
+          "grade": "SMALL",
+          "weight": 350
+        },
+        {
+          "grade": "NORMAL",
+          "weight": 385.00000000000006
+        },
+        {
+          "grade": "LARGE",
+          "weight": 66.84444444444445
+        },
+        {
+          "grade": "GIANT",
+          "weight": 7.3500000000000005
+        },
+        {
+          "grade": "RECORD",
+          "weight": 0.26666666666666666
+        }
+      ],
+      "colors": [
+        {
+          "id": "normal",
+          "probability": 1
+        }
+      ]
+    }
+  },
+  "sha256": "5d686b29bba331e579d46cc74018d9d9df5defe7fddf9f3e447e7254968f1908",
+  "elapsedMs": 562,
+  "exit": 0
+}

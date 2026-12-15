@@ -1,0 +1,30 @@
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+exit=0 elapsedMs=7868
+> node apps/simulator/if-content-p1/run.ts --suite m05 --seed 89 --run-id k3-m05-89
+{"suite":"m05","trace":"d1be226f14603f091de21fdc4282823ba3c9494d53eeafce851b22fefd86e118","elapsedMs":8890}
+exit=0 elapsedMs=9743
+> node apps/simulator/if-content-p1/run.ts --suite m06 --seed 89 --run-id k3-m06-89
+{"suite":"m06","trace":"32dceb51c662cdbec32527ae5f0f911569bdea38bc3c727457762d374f303491","elapsedMs":1701}
+exit=0 elapsedMs=2242
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+exit=0 elapsedMs=3458
+> node apps/simulator/if-content-p1/run.ts --suite m05 --seed 89 --run-id k3-m05-89-r1
+{"suite":"m05","trace":"96eed80dfa09adf3a793c236a6225b435de598d689b02da9e8baac3a56c7d85f","elapsedMs":7931}
+exit=0 elapsedMs=8422
+> node apps/simulator/if-content-p1/run.ts --suite m07 --seed 89 --run-id k3-m07-89-r2
+{"suite":"m07","trace":"5d686b29bba331e579d46cc74018d9d9df5defe7fddf9f3e447e7254968f1908","elapsedMs":562}
+exit=0 elapsedMs=1049
+> node --test tests/content/if-content-p1/sim/s1.test.ts
+✔ fixed bytes are accepted by SIMULATOR and rejected for RELEASE (169.4899ms)
+✔ virtual clock and identity start from an independent deterministic domain (6.5421ms)
+✔ CLI rejects unapproved seed and traversal or reused flag syntax (0.5066ms)
+✔ balanced allocation resumes the fixed rotation from public allocated points (0.2765ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 732.1198
+exit=0 elapsedMs=850

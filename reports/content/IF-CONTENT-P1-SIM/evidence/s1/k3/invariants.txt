@@ -1,0 +1,38 @@
+> npm.cmd exec --no -- tsc -p apps/simulator/if-content-p1/tsconfig.json --noEmit
+exit=0 elapsedMs=8638
+> node apps/simulator/if-content-p1/run.ts --suite m07 --seed 89 --run-id k3-m07-89
+AssertionError [ERR_ASSERTION]: k3-m05-89/trace.jsonl ledger close at 28876000
+
+5n !== 10n
+
+    at inspectTrace (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/invariants.ts:78:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async invariantSuite (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/invariants.ts:198:21)
+    at async recordTrace (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:37:20)
+    at async run (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:119:22) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 5n,
+  expected: 10n,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+exit=1 elapsedMs=1478
+> node apps/simulator/if-content-p1/run.ts --suite m07 --seed 89 --run-id k3-m07-89-r1
+AssertionError [ERR_ASSERTION]: k3-m05-89/trace.jsonl XP close at 5850000
+
+717n !== 739n
+
+    at inspectTrace (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/invariants.ts:100:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async invariantSuite (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/invariants.ts:198:21)
+    at async recordTrace (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:37:20)
+    at async run (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/run.ts:119:22) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 717n,
+  expected: 739n,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+exit=1 elapsedMs=3323

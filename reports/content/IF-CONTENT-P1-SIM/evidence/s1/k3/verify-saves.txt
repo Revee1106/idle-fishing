@@ -1,0 +1,6 @@
+> node apps/simulator/if-content-p1/run.ts --suite m06 --seed 89 --run-id k3-m06-89-r1
+{"suite":"m06","trace":"f6fa66a84aec3cb68496127526cd5f457c73ea9687eaca80c8a04f400acc2335","elapsedMs":1897}
+exit=0 elapsedMs=2768
+> node reports/content/IF-CONTENT-P1-SIM/evidence/s1/k3/verify-saves.mjs
+{"status":"PASS","stopCount":30,"autoGold":"526","persistedRecoveredCatch":"31","recoveryRevisions":["15","15"],"audit":{"ledger":1310,"terminals":1346,"fish":1299,"cancels":4,"revisions":5780},"physicalFailures":5,"zeroControl":{"species":"sp.guiyu","grade":"sp.qingyu:RECORD","adjacentProbability":0.42932349025777566}}
+exit=0 elapsedMs=384

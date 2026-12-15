@@ -28,3 +28,11 @@ build 已包含 build:contracts。M01 对 seed 89 建两份独立内存确认域
     node apps/simulator/if-content-p1/run.ts --suite m04 --seed 89 --run-id k2-positions-89-r1
 
 上述 M03 运行提供 M04 合法新档分支快照。若 M04 未全数达成，可用 m04、seed 1 与新 run-id 对 89 结果中未达的钓位做预先批准的复验。M02 使用 M01 的 89 开场轨迹与 M03 的 1 前 10 分钟轨迹。独立开场命令为 m02 参数配指定 seed 和新 run-id。
+
+## K3 执行入口
+
+    node apps/simulator/if-content-p1/run.ts --suite m05 --seed 89 --run-id k3-m05-89-r1
+    node apps/simulator/if-content-p1/run.ts --suite m06 --seed 89 --run-id k3-m06-89-r1
+    node apps/simulator/if-content-p1/run.ts --suite m07 --seed 89 --run-id k3-m07-89-r2
+
+M05 与 M06 在新建临时目录用真实 ThreeSlotSaveRepository 和应用生命周期推进。M07 核对已归档轨迹，再做独立而短小的真实重放、取消和零权对照。上述 run-id 已用于本次归档；重新运行请用新名字。

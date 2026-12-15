@@ -5,16 +5,18 @@ import { join } from 'node:path';
 import { contentHash, fixedCandidate, loadPack, traceRoot } from './fixed.ts';
 import { opening } from './opening.ts';
 import { grow } from './growth.ts';
+import { recoverySuite, warehouseSuite } from './save-scenarios.ts';
+import { invariantSuite } from './invariants.ts';
 import { examinePosition, geometryContrast, positionIds } from './positions.ts';
 import type { GameState } from '@idle-fishing/contracts';
 import type { Seed, WriteEvent } from './runtime.ts';
 
 export function parseArguments(args: string[]) {
   const [suiteFlag, suite, seedFlag, seedText, idFlag, runId] = args;
-  if (args.length !== 6 || suiteFlag !== '--suite' || !['m01', 'm02', 'm03', 'm04'].includes(suite) ||
-      seedFlag !== '--seed' || !['89', '1'].includes(seedText) || (suite === 'm01' && seedText !== '89') || idFlag !== '--run-id' ||
+  if (args.length !== 6 || suiteFlag !== '--suite' || !['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07'].includes(suite) ||
+      seedFlag !== '--seed' || !['89', '1'].includes(seedText) || (['m01', 'm05', 'm06', 'm07'].includes(suite) && seedText !== '89') || idFlag !== '--run-id' ||
       !/^[a-z0-9][a-z0-9-]{0,62}$/.test(runId)) {
-    throw new Error('Usage: node apps/simulator/if-content-p1/run.ts --suite <m01|m02|m03|m04> --seed <89|1> --run-id <unique-id>');
+    throw new Error('Usage: node apps/simulator/if-content-p1/run.ts --suite <m01|m02|m03|m04|m05|m06|m07> --seed <89|1> --run-id <unique-id>');
   }
   return { suite, seed: Number(seedText) as Seed, runId };
 }
@@ -109,6 +111,15 @@ export async function run(args: string[]) {
         seed: options.seed, rows, growthTrace: existsSync(traceFile) ? traceFile : null, exit: 0,
         elapsedMs: Math.round(performance.now() - start),
       });
+      return;
+    }
+    if (['m05','m06','m07'].includes(options.suite)) {
+      const pack = loadPack();
+      const scenario = options.suite === 'm05' ? warehouseSuite : options.suite === 'm06' ? recoverySuite : invariantSuite;
+      const result = await recordTrace<object>(join(dir, 'trace.jsonl'), (write) => scenario(pack.resolver, options.seed, write));
+      const elapsedMs = Math.round(performance.now() - start);
+      json(join(dir, 'summary.json'), { ...result.data, sha256: result.sha256, elapsedMs, exit: 0 });
+      console.log(JSON.stringify({ suite: options.suite, trace: result.sha256, elapsedMs }));
       return;
     }
     const first = join(dir, 'seed89-a.jsonl');
