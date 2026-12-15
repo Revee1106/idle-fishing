@@ -1,6 +1,6 @@
-IF-CONTENT-P1-CONFIG · CP2-B-R1 · 交付物与证据 SHA-256 清单
-生成时间：2026-12-15 13:32 Asia/Taipei（UTC 2026-12-15T05:32Z）
-说明：不收录本清单自身与 EVENTS.md（追加型）；报告正文哈希在下方。
+IF-CONTENT-P1-CONFIG · CP2-B-R1 · 交付物与证据 SHA-256 清单（校正版：补入 original-recovered/00-recovered-manifest.txt）
+生成时间：2026-12-15 13:34 Asia/Taipei（UTC 2026-12-15T05:34Z）
+说明：不收录本清单自身与 EVENTS.md；首版清单遗漏 manifest 条目，已在本回执提交中校正（不改历史，仅追加新版本内容）。
 
 [1] R1 测试入口与辅助
 73288326694445e6dbdfd43873a585d281dc0da4a0c2daec486a30258054fe4a *tests/content/if-content-p1/runtime/cp2-b/r1/cp2-b-r1.test.ts

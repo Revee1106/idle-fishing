@@ -453,3 +453,16 @@
 - 保留：CP1-OBS-01~03、CP2A-OBS-01~03、CP2B-F01/F02 历史原文、CP2B-OBS-01（部分恢复+完整转录 EVIDENCE_GAP）、CP2B-OBS-02（新报告更正，旧报告未改）、GAP/ISS/PRODUCTION_UNBOUND/BE-010 暂停；NOT_RUN（真实广告平台、50 金币正常路径、长期概率/经济、全 9 钓位、迁移/崩溃、真机）。
 - 同步：本事件随 R1C3 提交推送并独立 ls-remote + fetch 读回；完成前不得宣称 CP2B_R1_REVIEW_READY。
 - 状态：CP2B_R1C3_LOCAL_DONE。CP2-B-R1 结束即停，等待主控复审与负责人裁决；CP2 整体未关闭，CP3/SIM/P2/BE-010/独审/冻结/合并/tag 未授权。
+
+
+## IF-CONTENT-P1-CONFIG-CP2B-R1-SYNC-RECEIPT-01 · 2026-12-15 15:55 Asia/Taipei（秒 UNKNOWN）
+
+类型：CP2-B-R1 交付同步回执（引用前一提交，不自我引用）。依据 PM-002 §4.3.4。
+
+- 推送结果：R1C3 提交推送成功，范围 `1dd93c5..0cf9028`（未 force/amend/rebase/merge/tag；K0 与 R1C2 推送期间遇本机网络中断，均按 GITHUB_SYNC_PENDING 仅重试同步后完成）。
+- 检查点提交链（本轮，单父）：R0 `f1a2b14` → R1C1 `1a5d28c` → R1C2 `1dd93c5` → R1C3 `0cf9028adae4cdb33b03de6d23d6a95c0db7301e`。
+- 独立核验：`git ls-remote origin main dev/if-content-p1` 返回 dev/if-content-p1=`0cf9028adae4cdb33b03de6d23d6a95c0db7301e`（= 本地 HEAD）、main=`3c5e8c3dd9bd3ccee3f6b9d82e9da145923b0836`（未变）；fetch 后读回 CP2B_R1_REPORT.md、CP2B_R1_MATRIX.md（31 条矩阵行）、run05/final-node-test.txt（12/12）、r1-replay-01/node-test.txt（13/13）、original-recovered/00-recovered-manifest.txt，内容与本地一致。
+- 校正说明：11-sha256-index.txt 首版漏列 original-recovered/00-recovered-manifest.txt（命令路径笔误），已在本回执提交中以校正版替换文件内容（不改历史提交）。
+- 结果引用（本轮实测）：R01 四色合法准入（真实 distribution 概率>0）与恰一 60 金币；R02 整份随机流精确推进；R03 切竿取消与历史纪录负向；R04 FAILED 无部分提交；R05 广告五类拒绝+分点 RESET+真实零收益报告双层读回；R06 新实例恢复去重；R07 首捕独立 +5 与钱袋锁定工作量；R08 恢复 8 份原始片段、原 13 复跑 13/13、R1 全套 12/12。
+- 状态：CP2-B-R1 全部定点必验通过且 R0/R1C1/R1C2/R1C3 同步闭环 → **CP2B_R1_REVIEW_READY**（仅 R1 候选送主控；CP2 整体未关闭，非独审/冻结/发行）。待同步项：NONE（本回执提交经本次推送并读回后）；本回执提交自身 SHA 以外部 ls-remote 最终查询为准。
+- 停止：CP2-B-R1 完成，停止执行。CP3、SIM、P2、BE-010、正式独审、冻结、main 合并、tag 均未授权，等待主控复审与负责人裁决。
