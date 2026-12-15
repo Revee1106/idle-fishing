@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import json,pathlib; data=json.loads(pathlib.Path('config/content/if-content-p1/content.json').read_text(encoding='utf-8')); b=data['baits']['bait.free']['speciesPreference']['bySpecies']; p=data['populations']; print(json.dumps({'bait':'bait.free','lockedC06Population':p['pop.p1.wulie']['id'],'lockedC06Species':p['pop.p1.wulie']['speciesId'],'speciesPreference':b['sp.wulie'],'comparisonSpeciesPreference':b['sp.caoyu']},sort_keys=True)); assert b['sp.wulie']==0"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:20:57.772786+00:00",
+  "exit": 0,
+  "wall_seconds": 0.08793549999973038
+}

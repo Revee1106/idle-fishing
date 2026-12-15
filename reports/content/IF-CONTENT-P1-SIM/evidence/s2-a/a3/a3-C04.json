@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "node",
+    "apps/simulator/if-content-p1/s2/run.ts",
+    "diagnose",
+    "--case",
+    "C04",
+    "--seed",
+    "89",
+    "--run-id",
+    "a3-c04-89"
+  ],
+  "at": "2026-12-15T14:26:31.277420+00:00",
+  "cwd": "E:\\idle-fishing-sim",
+  "exit": 0,
+  "wall_ms": 15510,
+  "timeout": false,
+  "summary": "reports/content/IF-CONTENT-P1-SIM/evidence/s2-a/a3-c04-89/summary.json",
+  "mode": "diagnostic",
+  "case": "C04",
+  "status": "COMPLETE"
+}

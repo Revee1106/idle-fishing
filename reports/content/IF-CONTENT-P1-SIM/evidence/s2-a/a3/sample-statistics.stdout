@@ -1,0 +1,681 @@
+{
+  "cells": {
+    "B-H-L1-STOP-W30@86400000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 1713652,
+        "max": 1713652,
+        "mean": 1713652,
+        "quantile": {
+          "0.1": 1713652,
+          "0.25": 1713652,
+          "0.5": 1713652,
+          "0.75": 1713652,
+          "0.9": 1713652
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 0,
+          "rightCensored": 1,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.9": null
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 0,
+          "rightCensored": 1,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.9": null
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "37",
+          "monetaryIn": "37",
+          "monetaryOut": "0",
+          "unsoldWarehouseEstimate": "88",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "5",
+            "SALE": "32"
+          }
+        }
+      ]
+    },
+    "B-H-L2-STOP-W30@86400000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 3407592,
+        "max": 3407592,
+        "mean": 3407592,
+        "quantile": {
+          "0.1": 3407592,
+          "0.25": 3407592,
+          "0.5": 3407592,
+          "0.75": 3407592,
+          "0.9": 3407592
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43476000,
+            "0.25": 43476000,
+            "0.5": 43476000,
+            "0.75": 43476000,
+            "0.9": 43476000
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 0,
+          "rightCensored": 1,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.9": null
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "68",
+          "monetaryIn": "228",
+          "monetaryOut": "160",
+          "unsoldWarehouseEstimate": "167",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "5",
+            "SALE": "203",
+            "EQUIPMENT_BUY": "-160",
+            "EVENT": "20"
+          }
+        }
+      ]
+    },
+    "B-H-L4-STOP-W30@86400000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 6751921,
+        "max": 6751921,
+        "mean": 6751921,
+        "quantile": {
+          "0.1": 6751921,
+          "0.25": 6751921,
+          "0.5": 6751921,
+          "0.75": 6751921,
+          "0.9": 6751921
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 21890000,
+            "0.25": 21890000,
+            "0.5": 21890000,
+            "0.75": 21890000,
+            "0.9": 21890000
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 0,
+          "rightCensored": 1,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.9": null
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "598",
+          "monetaryIn": "758",
+          "monetaryOut": "160",
+          "unsoldWarehouseEstimate": "105",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "65",
+            "SALE": "633",
+            "EQUIPMENT_BUY": "-160",
+            "EVENT": "60"
+          }
+        }
+      ]
+    },
+    "B-H-L2-SELL-W30@86400000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 34301419,
+        "max": 34301419,
+        "mean": 34301419,
+        "quantile": {
+          "0.1": 34301419,
+          "0.25": 34301419,
+          "0.5": 34301419,
+          "0.75": 34301419,
+          "0.9": 34301419
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43200000,
+            "0.25": 43200000,
+            "0.5": 43200000,
+            "0.75": 43200000,
+            "0.9": 43200000
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43200000,
+            "0.25": 43200000,
+            "0.5": 43200000,
+            "0.75": 43200000,
+            "0.9": 43200000
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "3089",
+          "monetaryIn": "3849",
+          "monetaryOut": "760",
+          "unsoldWarehouseEstimate": "117",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "185",
+            "SALE": "176",
+            "AUTO_SALE": "3408",
+            "EVENT": "80",
+            "EQUIPMENT_BUY": "-160",
+            "REGION_UNLOCK": "-600"
+          }
+        }
+      ]
+    },
+    "B-H-L2-SELL-WUP@86400000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 34301419,
+        "max": 34301419,
+        "mean": 34301419,
+        "quantile": {
+          "0.1": 34301419,
+          "0.25": 34301419,
+          "0.5": 34301419,
+          "0.75": 34301419,
+          "0.9": 34301419
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43200000,
+            "0.25": 43200000,
+            "0.5": 43200000,
+            "0.75": 43200000,
+            "0.9": 43200000
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43200000,
+            "0.25": 43200000,
+            "0.5": 43200000,
+            "0.75": 43200000,
+            "0.9": 43200000
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "2674",
+          "monetaryIn": "3684",
+          "monetaryOut": "1010",
+          "unsoldWarehouseEstimate": "282",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "185",
+            "SALE": "176",
+            "AUTO_SALE": "3243",
+            "EVENT": "80",
+            "EQUIPMENT_BUY": "-160",
+            "REGION_UNLOCK": "-600",
+            "WAREHOUSE": "-250"
+          }
+        }
+      ]
+    },
+    "B-H-L2-STOP-WUP@86400000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 3407592,
+        "max": 3407592,
+        "mean": 3407592,
+        "quantile": {
+          "0.1": 3407592,
+          "0.25": 3407592,
+          "0.5": 3407592,
+          "0.75": 3407592,
+          "0.9": 3407592
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43476000,
+            "0.25": 43476000,
+            "0.5": 43476000,
+            "0.75": 43476000,
+            "0.9": 43476000
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 0,
+          "rightCensored": 1,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.9": null
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "68",
+          "monetaryIn": "228",
+          "monetaryOut": "160",
+          "unsoldWarehouseEstimate": "167",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "5",
+            "SALE": "203",
+            "EQUIPMENT_BUY": "-160",
+            "EVENT": "20"
+          }
+        }
+      ]
+    },
+    "B-H-L2-SELL-WUP@604800000": {
+      "n": 1,
+      "effectiveN": 1,
+      "failureOrMissing": 0,
+      "activeTimeMs": {
+        "min": 506609499,
+        "max": 506609499,
+        "mean": 506609499,
+        "quantile": {
+          "0.1": 506609499,
+          "0.25": 506609499,
+          "0.5": 506609499,
+          "0.75": 506609499,
+          "0.9": 506609499
+        }
+      },
+      "censored": {
+        "firstCapture": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 33954,
+            "0.25": 33954,
+            "0.5": 33954,
+            "0.75": 33954,
+            "0.9": 33954
+          }
+        },
+        "firstLevel": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 297171,
+            "0.25": 297171,
+            "0.5": 297171,
+            "0.75": 297171,
+            "0.9": 297171
+          }
+        },
+        "firstPurchase": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43200000,
+            "0.25": 43200000,
+            "0.5": 43200000,
+            "0.75": 43200000,
+            "0.9": 43200000
+          }
+        },
+        "reservoir": {
+          "n": 1,
+          "usable": 1,
+          "reached": 1,
+          "rightCensored": 0,
+          "missingOrFailed": 0,
+          "quantileMs": {
+            "0.1": 43200000,
+            "0.25": 43200000,
+            "0.5": 43200000,
+            "0.75": 43200000,
+            "0.9": 43200000
+          }
+        }
+      },
+      "exactBalances": [
+        {
+          "seed": 1,
+          "gold": "81495",
+          "monetaryIn": "87505",
+          "monetaryOut": "6010",
+          "unsoldWarehouseEstimate": "1388",
+          "baitReference": "0",
+          "byReason": {
+            "ACHIEVEMENT": "485",
+            "SALE": "17141",
+            "AUTO_SALE": "68039",
+            "EVENT": "1840",
+            "EQUIPMENT_BUY": "-160",
+            "REGION_UNLOCK": "-600",
+            "WAREHOUSE": "-5250"
+          }
+        }
+      ]
+    }
+  },
+  "contrasts": [
+    {
+      "from": "H01",
+      "to": "H02",
+      "seed": 1,
+      "status": "OBSERVED_PAIRED_DELTA",
+      "deltaActiveMs": 1693940,
+      "deltaGold": "31"
+    },
+    {
+      "from": "H02",
+      "to": "H03",
+      "seed": 1,
+      "status": "OBSERVED_PAIRED_DELTA",
+      "deltaActiveMs": 3344329,
+      "deltaGold": "530"
+    },
+    {
+      "from": "H04",
+      "to": "H05",
+      "seed": 1,
+      "status": "OBSERVED_PAIRED_DELTA",
+      "deltaActiveMs": 0,
+      "deltaGold": "-415"
+    },
+    {
+      "from": "H02",
+      "to": "H06",
+      "seed": 1,
+      "status": "OBSERVED_PAIRED_DELTA",
+      "deltaActiveMs": 0,
+      "deltaGold": "0"
+    }
+  ]
+}

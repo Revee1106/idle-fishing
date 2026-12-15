@@ -1,0 +1,21 @@
+{
+  "ordinary_instances": 10,
+  "ordinary_complete": 10,
+  "attributes_instances": 6,
+  "attributes_complete": 6,
+  "diagnostic_groups_executed": 8,
+  "diagnostic_groups_complete": 7,
+  "diagnostic_domains": 12,
+  "ordinary_virtual_ms": 1125180000,
+  "attribute_virtual_ms": 3600000,
+  "diagnostic_virtual_ms": 87051000,
+  "diagnostic_confirmed_terminals": 1662,
+  "sample_seconds": 1054.522,
+  "peak_rss_bytes": 728719360,
+  "trace_bytes": 143131242,
+  "failed": [
+    "a3-c06-89"
+  ],
+  "missing": [],
+  "audit_failures": []
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import json,pathlib; p=pathlib.Path('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a/a3-h04/trace.jsonl'); r=[a for a in map(json.loads,p.open(encoding='utf-8')) if a['kind']=='advance' and a['mode']=='OFFLINE']; red=[(x['from'],x['to'],x['settlements'],x['retainedNewTerminals']) for x in r if x['settlements']>x['retainedNewTerminals']]; print('max observed slice',max(x['settlements'] for x in r)); print('old-diff missed slices',red); assert len(red)>0"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:20:57.580277+00:00",
+  "exit": 0,
+  "wall_seconds": 0.19246080000084476
+}

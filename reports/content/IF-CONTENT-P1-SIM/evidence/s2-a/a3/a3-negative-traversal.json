@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "node",
+    "apps/simulator/if-content-p1/s2/run.ts",
+    "run",
+    "--manifest",
+    "apps/simulator/if-content-p1/s2/s2a-manifest.json",
+    "--cell",
+    "H01",
+    "--seed",
+    "1",
+    "--run-id",
+    "../a3-h01"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:12:35.463501+00:00",
+  "exit": 1,
+  "wall_seconds": 0.29778559999977006
+}

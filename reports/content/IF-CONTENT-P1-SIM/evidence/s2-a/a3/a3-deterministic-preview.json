@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import sys,pathlib; sys.dont_write_bytecode=True; root=pathlib.Path('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a'); sys.path.insert(0,str(root/'a3')); from audit_traces import signature; a=[signature(root/f'a3-d{i:02}'/'trace.jsonl') for i in (1,2,3)]; print(a); assert len({row['sha256'] for row in a})==1"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:26:45.039828+00:00",
+  "exit": 0,
+  "wall_seconds": 0.23893560000215075
+}

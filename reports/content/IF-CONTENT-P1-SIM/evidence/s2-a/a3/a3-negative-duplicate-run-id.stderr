@@ -1,0 +1,14 @@
+Error: EEXIST: file already exists, open 'E:\idle-fishing-sim\reports\content\IF-CONTENT-P1-SIM\evidence\s2-a\reserved-H01.json'
+    at Object.openSync (node:fs:622:18)
+    at writeFileSync (node:fs:2497:35)
+    at sample (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/sample.ts:18:3)
+    at main (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:233:11)
+    at file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:251:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'open',
+  path: 'E:\\idle-fishing-sim\\reports\\content\\IF-CONTENT-P1-SIM\\evidence\\s2-a\\reserved-H01.json'
+}

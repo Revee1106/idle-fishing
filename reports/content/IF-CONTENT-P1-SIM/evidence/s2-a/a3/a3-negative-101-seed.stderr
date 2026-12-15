@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: seed must be in 1..100
+    at seed32 (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:25:3)
+    at parseArguments (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:63:27)
+    at main (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:207:15)
+    at file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:251:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

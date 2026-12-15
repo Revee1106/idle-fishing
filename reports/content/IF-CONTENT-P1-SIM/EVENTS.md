@@ -233,3 +233,14 @@ A0 候选/已核验实际远端 4cbe646997226f695808dbe0c16992ec4bbc6fc1。独�
 冻结策略版本 s2a.1、12 B-H cell、九种玩家策略、场景清单 apps/simulator/if-content-p1/s2/s2a-manifest.json，SHA256 4ae16f854bb8ea2173dea030806ffadb33a98774c3db4629a1364e188f1f36ef，source fingerprint 4dc6455003b0d6e6878ad53714b26b0c3c0777ce90152a4a4d43e6eea5127737。A3 的精确命令、普通/属性/专项实体及预算见 evidence/s2-a/a2/a3-commands.json，诊断沿首个 C 运行前已固定的 diagnostics.json。seed1/10/100 的 B0/B1/B2 计划只解析及核对唯一键，均 NOT_RUN；普通/短属性样本未启动。原始配置 65×6 共 390 行，12 鱼种，原始全集与真实锁定竿判定分列，内容诊断与原08续验尚需实际运行与报告。专用 tsc、7 项静态单测和 npm audit 已通过。资源账本截至 A2 为普通 0、短属性 0、专项 3 个已运行域、0.631s 模拟实耗、271,000ms 虚拟、6 终态、72,707 字节实际诊断轨迹。保留 A1 的失败预检查与 C02 受控 FAILED 证据。
 
 A2 完成后须独立 ls-remote、fetch 读回计划/预算/策略及此追加事件。远端核验前不得执行普通 smoke。A3 只依上述既定命令执行，记录实际 PASS/FAIL/NOT_RUN，失败、删失和耗尽保留，不走 S2B 批量。A01–A06 尚待真实样本、边界诊断、资源验证与最终裁决。白名单内无 S1、固定配置、应用、核心、公共契约、锁文件或 UI 变更。
+
+
+## IF-CONTENT-P1-SIM-S2A-A3-01 · 2026-12-15T22:31:16+08:00 Asia/Taipei
+
+状态 S2A_REWORK_REQUIRED。实际执行的固定工具代码候选 7559ca1df2c577699af3ae05d47dfefefb863d4c，A2 已于同一实际远端读回，写入 A3 前另核 59 个 heads，main 0aa69bb6def04c666a94092d2dec12091864bca7。A2 第一次独立 ls-remote 遇 TLS EOF，原始退出 128 保留。HTTP/1.1 重试、独立查询、fetch 及关键文件远端读回均成功后才启动普通样本。读回证据 evidence/s2-a/a2-readback/。角色、选型与未知具体额度引用本会话 A0 记录。
+
+普通 10/10 和短属性 6/6 均达到实际期限。H07 达 604,800,000ms、14,950 终态，实际 907,075ms、峰值 RSS 728,719,360 字节。H05/H07 截至首日终点行动前的 3,402 条轨迹同 hash，D01–D03 参考同种重复业务一致。专项 8 组共 12 个真实域，7 组 COMPLETE，C06 FAIL。C03 单实际切片 60 个终态，旧尾窗丢项。C04 实际累计 1,671 笔流水，旧末态仅保留 1,000。C05 真实补货、手售及自动售对照，C07 两个零权相邻对照，C08 正式 +20 钱袋替代及重复拒绝。C06 原脚本使用固定免费饵零权鱼种作为物理负例，候选缺失而退出 1，保留证据且未替换输入复跑。该失败属于工具前置覆盖问题，实际物理负例尚未形成。
+
+普通累计 1,125,180,000ms，属性 3,600,000ms，专项 87,051,000ms，所有已执行模拟本体墙钟累计 1,054.522s，原始轨迹 143,131,242 字节，峰值 728,719,360 字节，均在授权预算内。24 份运行的 JSONL 摘要与独立现金、XP、点数、确认和唯一性核账见 evidence/s2-a/a3/trajectory-audit.stdout。A2 npm audit 为 0 漏洞，A3 两次重复查询出现 registry TLS 中断，原始记录保留，依赖未变。命令、退出码、资源、只读统计及报告随本次归档。
+
+报告见 S2A_IMPLEMENTATION_REPORT.md、S2A_TEST_REPORT.md、S2A_ISSUE_REPORT.md、S2A_MATRIX.md、S2A_RUN_INDEX.md、S2B_EXECUTION_PROPOSAL.md。完整验收及 S2B 获批后的执行入口仍有缺口，S2B 只生成与校验了 1/10/100 种子计划。等待主控预审和负责人裁决。正式独审、扩大预算、调参、核心修改、S2B、S3、P2、生产绑定、冻结、main 合并和 tag 未启动。所有旧 OBS、GAP、ISS、NOT_RUN、EVIDENCE_GAP 保留。

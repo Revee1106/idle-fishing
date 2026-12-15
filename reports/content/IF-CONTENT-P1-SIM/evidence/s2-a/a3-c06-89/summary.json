@@ -1,0 +1,15 @@
+{
+  "name": "C06",
+  "seed": 89,
+  "id": "a3-c06-89",
+  "status": "FAIL",
+  "manifestSha256": "2310d1032beb606b90647aa8b4046775206c8f57988fe3423d5666d90d9881e5",
+  "elapsedMs": 145,
+  "peakRss": 66850816,
+  "domains": 1,
+  "virtualMs": 0,
+  "terminals": 0,
+  "bytes": 3121,
+  "traceSha256": "90452888734739e1a4a9b8533f843bbe96d6092c011419515ad4f37b1d6d0c8d",
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(heavy)\n\n    at Object.colorsAndLoads [as C06] (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/boundary-diagnostics.ts:152:3)\n    at async main (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:242:10)"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "$x=Get-CimInstance Win32_Process -Filter \"Name = 'node.exe'\" | Where-Object { $_.CommandLine -match 'if-content-p1/s2/run.ts' -and $_.CommandLine -match 'a3-h07' }\nforeach($item in $x){ Get-Process -Id $item.ProcessId -ErrorAction SilentlyContinue | Select-Object Id,CPU,WorkingSet64,PeakWorkingSet64,StartTime | ConvertTo-Json -Compress }"
+  ],
+  "cwd": "E:\\idle-fishing-sim",
+  "at": "2026-12-15T14:16:52.193402+00:00",
+  "exit": 0,
+  "wall_seconds": 3.152631699998892
+}

@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(heavy)
+
+    at Object.colorsAndLoads [as C06] (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/boundary-diagnostics.ts:152:3)
+    at async main (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/s2/run.ts:242:10) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

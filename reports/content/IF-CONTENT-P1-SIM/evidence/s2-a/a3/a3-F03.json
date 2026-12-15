@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "node",
+    "apps/simulator/if-content-p1/s2/run.ts",
+    "run",
+    "--manifest",
+    "apps/simulator/if-content-p1/s2/s2a-manifest.json",
+    "--cell",
+    "F03",
+    "--seed",
+    "1",
+    "--run-id",
+    "a3-f03"
+  ],
+  "at": "2026-12-15T14:26:13.018037+00:00",
+  "cwd": "E:\\idle-fishing-sim",
+  "exit": 0,
+  "wall_ms": 1286,
+  "timeout": false,
+  "summary": "reports/content/IF-CONTENT-P1-SIM/evidence/s2-a/a3-f03/summary.json",
+  "mode": "attribute",
+  "case": "F03",
+  "status": "COMPLETE"
+}
