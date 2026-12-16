@@ -1230,3 +1230,9 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 **契约变更候选与阶段 1 任务书已形成，待负责人审议。** 承接 IF-CONTENT-P1-SIM-TRADE-CONTRACT-DRAFT-AUTH-01（`5994b25c5394ac3eb0b2b5cb032e6be265c66ef4`）及本次 NONE 恢复记录（`c0a27d13ed3ffb2de1bbdd166cc52cd28be474aa` 已远端读回）。同一主控提交 [契约候选 v0.1](TRADE_CONTRACT_CANDIDATE_V0.1.md) 和 [阶段 1 开发任务书送审版](TRADE_STAGE1_TASK.md)。T1～T3 不变。新增包标识、每档 6 套、每套 8 条及 4096 字节内容限制、具体接口与错误语义、独立分支方案和 L3 专项验收均为待审提案。
 - **核验范围。** 静态核对原配置与契约、两处终态校验、目录树身份、文档链接和 18 组验收预期。未构建、运行验收、测试、模拟或调参，未访问负责人本机。仅本专项同目录新增两稿并追加台账，正常单父提交，按实际提交与远端全文复核，交付 SHA 以 Git 历史为准。
 - **停点。** 没有创建开发分支、修改 main、冻结规范、正式类型、配置、源码、UI、存档或历史证据。未任命开发、映射或独审模型。负责人评议后，契约批准与映射、建枝与导航、实际人员指定和实施权限均按各自范围另行授权。BD_R1_REWORK_REQUIRED 保持，R2、旧 CP1、其余八条、BE-010 不启动。
+
+## IF-CONTENT-P1-SIM-TRADE-CONTRACT-DRAFT-DECISION-01 · 2026-12-17 06:26 +0800 Asia/Shanghai（登记）
+
+**负责人认可过滤方案及阶段 1 任务书方向。** 针对 [契约候选](https://github.com/Revee1106/idle-fishing/blob/639b90d2c141aa47937806547b2bcb0b76db4bd1/reports/content/IF-CONTENT-P1-SIM/TRADE_CONTRACT_CANDIDATE_V0.1.md) 和 [阶段 1 任务书](https://github.com/Revee1106/idle-fishing/blob/639b90d2c141aa47937806547b2bcb0b76db4bd1/reports/content/IF-CONTENT-P1-SIM/TRADE_STAGE1_TASK.md) 的交付与容量建议，负责人于本会话明确回复「认可方案及任务书方向。」接手和固定候选均为 `639b90d2c141aa47937806547b2bcb0b76db4bd1`。方向包括每档 6 套预设、每套至多 8 条、每份 FilterBody 4096 字节作为首轮容量建议，以及 CP0～CP3 的开发顺序。保留原稿及其历史状态。
+- **权限与下一步。** 当前可据此准备契约审议与启动建议。尚未批准正式契约生效、类型映射、具体开发授权或人员任命，18 组验收为计划，未执行。独审 UNASSIGNED，后续独审人选与范围由负责人另行明确。未创建新专项、建枝、写 main、开发、模拟、冻结、合并或 tag。BD_R1_REWORK_REQUIRED 保持，R2 暂缓，旧 CP1、其余八条与 BE-010 不启动。
+- **同步。** 延续本会话同一主控，仅在 dev/if-content-p1-sim 本台账追加该决定，核验单父、增量与远端全文。无可直接调度 1017 通道，短记录随授权边界判读一并归档。负责人另索取的 dot 规划提示词仅供只读咨询，不构成角色变更或执行授权。
