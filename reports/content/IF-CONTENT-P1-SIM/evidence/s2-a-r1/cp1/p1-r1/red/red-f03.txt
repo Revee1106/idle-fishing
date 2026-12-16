@@ -1,0 +1,5 @@
+# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)
+# utc=2026-12-16T01:54:31Z
+$ node red-f03.mjs
+RED confirmed: projecting past the virtual/terminal caps did NOT throw in the old gate
+exit=1

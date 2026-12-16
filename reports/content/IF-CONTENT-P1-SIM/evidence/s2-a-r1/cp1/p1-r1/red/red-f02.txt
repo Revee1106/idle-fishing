@@ -1,0 +1,8 @@
+# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)
+# utc=2026-12-16T01:53:00Z
+$ node red-f02.mjs
+old root          = E:\idle-fishing-cp1-red\apps\
+old evidenceRoot  = E:\idle-fishing-cp1-red\apps\reports\content\IF-CONTENT-P1-SIM\evidence\s2-a-r1\cp1
+expected evidence = E:\idle-fishing-sim\reports\content\IF-CONTENT-P1-SIM\evidence\s2-a-r1\cp1
+RED confirmed: evidence root escapes to E:\idle-fishing-cp1-red\apps\reports\content\IF-CONTENT-P1-SIM\evidence\s2-a-r1\cp1
+exit=1

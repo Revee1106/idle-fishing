@@ -1,0 +1,80 @@
+# P1-R1 GREEN: static checks and pure test suites (raw, with actual elapsed)
+# utc=2026-12-16T02:00:05Z  HEAD=a691a06e47e3a84b88c9599bab9a6f66e64b4dd7  (working tree carries the R1 candidate)
+
+$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit
+exit=0 elapsed_ms=4296
+
+$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit
+exit=0 elapsed_ms=5024
+
+$ node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts
+✔ canonical hash is key-order stable and firstDifference reports the first path (8.3443ms)
+✔ audit rebuilds confirmed intervals and rejects unconfirmed profit (7.1911ms)
+✔ audit rejects duplicate, missing and unbalanced cash entries inside a domain (4.0667ms)
+✔ audit keeps identical raw ids distinct across runs and domains (0.5324ms)
+✔ audit rejects decision-chain gaps, duplicate attempts, epoch mixing and keeps same-time legal (1.2269ms)
+✔ audit enforces automatic-sale provenance and manual-sale purity (0.6624ms)
+✔ F06 audit: tail pending is a partial trace, UNCERTAIN freezes, interval income must close (0.903ms)
+✔ budget ledger projections enforce every approved cap (1.3705ms)
+✔ registered manifest and CLI pin the approved units, banned key and claim token (11.2297ms)
+✔ F01 comparator: both-missing optional context is legal for non-advance calls (old crash fixed) (0.8201ms)
+✔ F01 comparator: permit, command, context and attemptId are compared field by field (2.821ms)
+✔ F01 comparator: input hashes, resolver fingerprint and full result (RNG included) are compared (3.8274ms)
+✔ F02 root resolution and evidence/temp path validation reject escapes (11.472ms)
+✔ F03 reservation: fresh keys only, banned key rejected, wrong token rejected, single claim (13.5497ms)
+✔ F03 concurrent reservation: exactly one of two racing processes wins the same key (962.5289ms)
+✔ F04 per-settlement replay matches full production results and rejects tampering (3.1432ms)
+✔ F04 shadow micro-slice: matched hard-true, false must fail, no-progress and overshoot rejected (2.2141ms)
+✔ F05 window search: consecutive offsets, earliest match, offset 0/1/9999 and out-of-range block (73.4124ms)
+✔ F05 terminalState: offset-0 absent stream stays absent and recorded words reproduce (1.4575ms)
+✔ F05 stored probe re-read: zero advancement, drift and tamper rejected (1080.4786ms)
+✔ F05 endpoint midpoint honours GIVEN grade order, BY_ID colour order and U53 lattice (2.7554ms)
+ℹ tests 21
+ℹ pass 21
+ℹ fail 0
+ℹ duration_ms 3542.2903
+elapsed_ms=4368
+
+$ node --test tests/content/if-content-p1/sim/s2/s2.test.ts
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+elapsed_ms=644
+
+$ node --test tests/content/if-content-p1/sim/s1.test.ts
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+elapsed_ms=1247
+
+$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum
+f974c4e2fead83cd2f92c9fa52b27446fce36fb22a695e3f71f3d60a217effb7 *-
+elapsed_ms=674
+$ sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+f974c4e2fead83cd2f92c9fa52b27446fce36fb22a695e3f71f3d60a217effb7 *apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+
+$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+{"stage":"S2A_R1_CP1","manifestVersion":2,"units":9,"codeFingerprint":"17925fb214f1c8b4f73648353f3bf61b22a9268d4d67bddc1274df78aa28a42b"}
+exit=0
+
+$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget
+{
+  "totals": {
+    "domains": 2,
+    "virtualMs": 0,
+    "replayVirtualMs": 0,
+    "shadowVirtualMs": 0,
+    "terminals": 0,
+    "replayTerminals": 0,
+    "shadowTerminals": 0,
+    "wallMs": 5546,
+    "evidenceBytes": 22914,
+    "searchWords": 0
+  },
+  "budgets": {
+    "realDomains": 17,
+    "virtualMs": 122400000,
+exit=0
+
+# RED+GREEN harness combined wall (6 RED scripts + 6 GREEN mirrors, sequential):
+elapsed_ms=11252

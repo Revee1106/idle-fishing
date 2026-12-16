@@ -1,0 +1,7 @@
+# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim
+# utc=2026-12-16T01:59:08Z
+$ node green-mirror.mjs f02
+new root         = E:\idle-fishing-sim
+new evidenceRoot = E:\idle-fishing-sim\reports\content\IF-CONTENT-P1-SIM\evidence\s2-a-r1\cp1
+matches fixed evidence tree: true
+exit=0

@@ -1,0 +1,8 @@
+# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)
+# utc=2026-12-16T01:53:02Z
+$ node red-f05.mjs
+(a) THROWN: unsupported canonical JSON value: undefined
+RED confirmed: offset-0 streams became undefined entries and canonicalHash crashed
+(b) old stride-3 search for the window starting at offset 1 (words[1..3]): NOT FOUND
+RED confirmed: the old stride-3 search skipped offsets 1 and 2
+exit=1

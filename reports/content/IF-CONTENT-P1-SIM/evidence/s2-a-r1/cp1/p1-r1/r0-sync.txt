@@ -1,0 +1,36 @@
+# P1-R1 R0 sync: push, independent ls-remote, fetch and remote blob read-back
+# utc=2026-12-16T01:15:25Z
+
+$ git ls-remote --heads origin (independent, after push)
+a691a06e47e3a84b88c9599bab9a6f66e64b4dd7	refs/heads/dev/if-content-p1-sim
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+
+$ git fetch origin
+exit=0
+
+$ git rev-parse origin/dev/if-content-p1-sim HEAD
+a691a06e47e3a84b88c9599bab9a6f66e64b4dd7
+a691a06e47e3a84b88c9599bab9a6f66e64b4dd7
+
+$ git show origin/dev/if-content-p1-sim:reports/content/IF-CONTENT-P1-SIM/EVENTS.md | sha256sum
+10ed74f1026ecae798a054b5d2833d7f6ac1728bda5295e0414ba189585e2831 *-
+$ sha256sum reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+10ed74f1026ecae798a054b5d2833d7f6ac1728bda5295e0414ba189585e2831 *reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+$ git show origin/dev/if-content-p1-sim:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl | sha256sum
+143382405365874ec48014c4a0ea005cb1827012bf062d6b17654eb07b61d8fe *-
+$ sha256sum reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl
+143382405365874ec48014c4a0ea005cb1827012bf062d6b17654eb07b61d8fe *reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl
+
+# EVENTS remote prefix check
+$ git show origin/dev/if-content-p1-sim:reports/content/IF-CONTENT-P1-SIM/EVENTS.md | sha256sum (17cf3de prefix)
+54658766f171697fe6614a6648b94a813d43040a64ee9a871831247381810e73 *-
+$ cmp prefix: git diff 17cf3de..origin/dev/if-content-p1-sim --stat
+ reports/content/IF-CONTENT-P1-SIM/EVENTS.md        | 12 ++++
+ .../evidence/s2-a-r1/cp1/budget-ledger.jsonl       |  2 +
+ .../evidence/s2-a-r1/cp1/p1-r1/r0-accounting.txt   | 56 ++++++++++++++++++
+ .../evidence/s2-a-r1/cp1/p1-r1/r0-baselines.txt    | 35 +++++++++++
+ .../evidence/s2-a-r1/cp1/p1-r1/r0-environment.txt  | 22 +++++++
+ .../evidence/s2-a-r1/cp1/p1-r1/r0-fingerprints.txt | 39 +++++++++++++
+ .../evidence/s2-a-r1/cp1/p1-r1/r0-heads.txt        | 67 ++++++++++++++++++++++
+ .../evidence/s2-a-r1/cp1/p1-r1/r0-workspace.txt    | 32 +++++++++++
+ 8 files changed, 265 insertions(+)

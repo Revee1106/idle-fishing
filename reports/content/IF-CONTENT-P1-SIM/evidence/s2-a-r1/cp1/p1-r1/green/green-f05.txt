@@ -1,0 +1,6 @@
+# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim
+# utc=2026-12-16T01:59:52Z
+$ node green-mirror.mjs f05
+(a) offset-0 absent streams stay absent: true canonicalHash ok: true
+(b) consecutive search finds the offset-1 window at: 1
+exit=0

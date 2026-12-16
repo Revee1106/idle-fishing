@@ -9,7 +9,8 @@ export const manifestPath = join(here, 'manifest.json');
 
 const fingerprintFiles = [
   '../../domain.ts', '../../observation.ts',
-  './cases.ts', './c06.ts', './hash.ts', './manifest.ts', './pair.ts', './repository.ts', './run.ts', './trace.ts',
+  './cases.ts', './c06.ts', './hash.ts', './manifest.ts', './pair.ts', './replay.ts', './repository.ts',
+  './run.ts', './shadow.ts', './trace.ts',
 ];
 
 export function codeFingerprint(): string {
@@ -22,7 +23,7 @@ export function codeFingerprint(): string {
 }
 
 export const budgets = {
-  realDomains: 15,
+  realDomains: 17,
   virtualMs: 122_400_000,
   terminals: 8_300,
   wallMs: 1_800_000,
@@ -50,12 +51,16 @@ export interface UnitPlan {
   superviseArgv: string[];
 }
 
+function runIdOf(id: UnitId): string {
+  return id === 'E01' ? 'cp1-e01-attempt2' : 'cp1-' + id.toLowerCase();
+}
+
 export function unitPlan(id: UnitId): UnitPlan {
-  const runId = 'cp1-' + id.toLowerCase();
+  const runId = runIdOf(id);
   const argv = [
     'node', 'apps/simulator/if-content-p1/s2/r1/cp1/run.ts', 'run',
     '--manifest', 'apps/simulator/if-content-p1/s2/r1/cp1/manifest.json',
-    '--case', id, '--run-id', runId,
+    '--case', id, '--run-id', runId, '--claim-token', '<claim-token>',
   ];
   const base = { id, runId, argv, superviseArgv: [argv[0], argv[1], 'supervise', '--case', id, '--run-id', runId] };
   switch (id) {
@@ -74,6 +79,7 @@ export function unitPlan(id: UnitId): UnitPlan {
 export function registeredManifest() {
   return {
     stage: 'S2A_R1_CP1',
+    manifestVersion: 2,
     seed: 89,
     fixed: {
       tool: '7559ca1df2c577699af3ae05d47dfefefb863d4c',
@@ -84,8 +90,23 @@ export function registeredManifest() {
       specBlob: 'c40dccb61a08fbf471812c6972c05e9e4f50b15c',
       main: '0aa69bb6def04c666a94092d2dec12091864bca7',
     },
+    previous: {
+      manifestSha256: 'ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb',
+      codeFingerprint: 'b0ca759ee2fd466028cafcc5f6fde148fb2a5f8c0b867bbf992e5498e6de50e7',
+      toolCommit: '29169b399b3cd25ca19949f3887698a685490d7b',
+      abortDelivery: 'df58878a7375155e07654f7a3740dff4bcdbfc5e',
+      abortedUnit: 'E01',
+      abortedRunId: 'cp1-e01',
+      abortedDomains: 2,
+      bannedRunKeys: ['cp1-e01'],
+    },
     budgets,
     units: unitIds.map(unitPlan),
+    release: {
+      p1R1Candidate: 'P1_R1_REVIEW_READY_PENDING_MAIN_CONTROL_PRE_REVIEW',
+      e01Attempt2: 'MAIN_CONTROL_RELEASE_PENDING',
+      note: 'The manifest never authorizes execution by itself; a supervisor run additionally needs the archived main-control release event.',
+    },
     codeFingerprint: codeFingerprint(),
   };
 }

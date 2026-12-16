@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createGameApplication } from '@idle-fishing/game-application';
 import type { GameApplication, SaveDomainLock } from '@idle-fishing/game-application';
-import { createFishingEngine, createProductionFishingEngine } from '@idle-fishing/game-core/engine';
+import { createProductionFishingEngine } from '@idle-fishing/game-core/engine';
 import type {
   AdvanceContext, Command, CommandReply, EngineApi, FilePort, GameState, LoadResult, Nat, ReadApi, Result,
 } from '@idle-fishing/contracts';
@@ -15,17 +15,35 @@ import { canonicalHash, firstDifference } from './hash.ts';
 export type Side = 'REF' | 'OBS';
 export type EngineName = 'tryStart' | 'applyCommand' | 'advanceUntil' | 'settleAttempt';
 
+/** Serialized advance context: the resolver function is never serialized, its config fingerprint is. */
+export interface SerializedContext {
+  mode: 'ONLINE' | 'OFFLINE' | 'WORLD_ONLY';
+  maxNodes: number;
+  hasDeadline: boolean;
+  deadline?: number;
+  hasAllowStartAtTarget: boolean;
+  allowStartAtTarget?: boolean;
+}
+
+/** Actual arguments of one engine call, keyed by function: presence is tracked explicitly. */
+export interface CallArgs {
+  versionsFingerprint: string;
+  permit?: boolean;
+  command?: Command;
+  target?: number;
+  context?: SerializedContext;
+  attemptId?: string;
+}
+
 export interface CallRecord {
   seq: number;
   fn: EngineName;
   side: Side;
-  inputHash: string;
-  inputState?: Readonly<GameState>;
-  target?: number;
-  context?: { mode: string; maxNodes: number; deadline?: number; allowStartAtTarget?: boolean };
-  rawContext?: AdvanceContext;
-  command?: Command;
-  attemptId?: string;
+  inputHashBefore: string;
+  inputHashAfter: string;
+  /** Canonical JSON of the pre-call state, streamed for advance calls when enabled. */
+  inputSnapshotJson?: string;
+  args: CallArgs;
   eventsBefore?: number;
   eventsAfter?: number;
   result: Result<unknown>;
@@ -47,6 +65,21 @@ export interface LoadRecord {
   result: LoadResult;
 }
 
+export interface AdvanceLogEntry {
+  seq: number;
+  side: Side;
+  mode: 'ONLINE' | 'OFFLINE' | 'WORLD_ONLY';
+  context: SerializedContext;
+  target: number;
+  fromCursor: number;
+  toCursor: number;
+  deltaTerminals: number;
+  inputState?: Readonly<GameState>;
+  outputState?: Readonly<GameState>;
+  eventsBefore?: number;
+  eventsAfter?: number;
+}
+
 export interface Runtime {
   side: Side;
   pack: Pack;
@@ -59,6 +92,8 @@ export interface Runtime {
   calls: CallRecord[];
   commits: CommitRecord[];
   loads: LoadRecord[];
+  advanceLog: AdvanceLogEntry[];
+  versionsFingerprint: string;
   domainKey: string;
 }
 
@@ -73,36 +108,95 @@ function serializeLock(): SaveDomainLock {
   };
 }
 
-function wrapEngine(inner: EngineApi, side: Side, calls: CallRecord[], retainInputs: boolean,
-  events?: () => number): EngineApi {
-  let seq = 0;
-  function record<T>(fn: EngineName, state: Readonly<GameState>, extra: Partial<CallRecord>, run: () => Result<T>): Result<T> {
-    const eventsBefore = events?.();
+function serializeContext(context: AdvanceContext): SerializedContext {
+  const serialized: SerializedContext = {
+    mode: context.mode,
+    maxNodes: context.maxNodes,
+    hasDeadline: context.deadline !== undefined,
+    hasAllowStartAtTarget: context.allowStartAtTarget !== undefined,
+  };
+  if (context.deadline !== undefined) serialized.deadline = context.deadline;
+  if (context.allowStartAtTarget !== undefined) serialized.allowStartAtTarget = context.allowStartAtTarget;
+  return serialized;
+}
+
+function wrapEngine(inner: EngineApi, side: Side, calls: CallRecord[], versionsFingerprint: string,
+  options: { retainAdvanceStates?: boolean; streamAdvanceInputs?: boolean; events?: () => number; seqRef?: { value: number };
+    onAdvance?: (entry: AdvanceLogEntry, record: CallRecord) => void } = {}): EngineApi {
+  const counter = options.seqRef ?? { value: 0 };
+  function record<T>(fn: EngineName, state: Readonly<GameState>, args: Omit<CallArgs, 'versionsFingerprint'>,
+    run: () => Result<T>): Result<T> {
+    const inputHashBefore = canonicalHash(state);
+    const eventsBefore = options.events?.();
+    const inputSnapshotJson = fn === 'advanceUntil' && options.streamAdvanceInputs
+      ? JSON.stringify(state) : undefined;
     const result = run();
-    const eventsAfter = events?.();
-    calls.push({
-      seq: ++seq, fn, side, inputHash: canonicalHash(state),
-      ...(retainInputs ? { inputState: state } : {}),
-      ...extra, ...(eventsBefore === undefined ? {} : { eventsBefore }), ...(eventsAfter === undefined ? {} : { eventsAfter }),
+    const eventsAfter = options.events?.();
+    const inputHashAfter = canonicalHash(state);
+    assert.equal(inputHashAfter, inputHashBefore, side + ' ' + fn + ': engine call mutated its input state');
+    const row: CallRecord = {
+      seq: ++counter.value, fn, side, inputHashBefore, inputHashAfter, args: { versionsFingerprint, ...args },
+      ...(inputSnapshotJson === undefined ? {} : { inputSnapshotJson }),
+      ...(eventsBefore === undefined ? {} : { eventsBefore }), ...(eventsAfter === undefined ? {} : { eventsAfter }),
       result: result as Result<unknown>,
-    });
+    };
+    calls.push(row);
+    if (fn === 'advanceUntil' && result.ok) {
+      const data = result.data as { state: GameState; processedNodes: number; reachedTarget: boolean; mustCommit: boolean };
+      const deltaTerminals = Number(BigInt(data.state.fishing.lastTerminalAttemptSeq) -
+        BigInt(state.fishing.lastTerminalAttemptSeq));
+      const entry: AdvanceLogEntry = {
+        seq: row.seq, side, mode: (args.context as SerializedContext).mode, context: args.context as SerializedContext,
+        target: args.target!, fromCursor: state.cursorMs, toCursor: data.state.cursorMs, deltaTerminals,
+        ...(eventsBefore === undefined ? {} : { eventsBefore }), ...(eventsAfter === undefined ? {} : { eventsAfter }),
+        ...(options.retainAdvanceStates ? { inputState: state, outputState: data.state } : {}),
+      };
+      options.onAdvance?.(entry, row);
+    }
     return result;
   }
   return {
-    tryStart: (state, versions, permit) => record('tryStart', state, {}, () => inner.tryStart(state, versions, permit)),
+    tryStart: (state, versions, permit) =>
+      record('tryStart', state, { permit }, () => inner.tryStart(state, versions, permit)),
     applyCommand: (state, command, versions) =>
       record('applyCommand', state, { command }, () => inner.applyCommand(state, command, versions)),
     advanceUntil: (state, target, context) =>
-      record('advanceUntil', state, {
-        target,
-        rawContext: context,
-        context: { mode: context.mode, maxNodes: context.maxNodes,
-          ...(context.deadline === undefined ? {} : { deadline: context.deadline }),
-          ...(context.allowStartAtTarget === undefined ? {} : { allowStartAtTarget: context.allowStartAtTarget }) },
-      }, () => inner.advanceUntil(state, target, context)),
+      record('advanceUntil', state, { target, context: serializeContext(context) },
+        () => inner.advanceUntil(state, target, context)),
     settleAttempt: (state, attemptId, versions) =>
       record('settleAttempt', state, { attemptId }, () => inner.settleAttempt(state, attemptId, versions)),
   };
+}
+
+/** The one comparator used by Pair: compares the complete recorded arguments, inputs and results of a call batch. */
+export function compareCallRecords(label: string, refCalls: readonly CallRecord[], obsCalls: readonly CallRecord[]): void {
+  assert.equal(refCalls.length, obsCalls.length, label + ': engine call count ' + refCalls.length + ' vs ' + obsCalls.length);
+  for (let index = 0; index < refCalls.length; index++) {
+    const x = refCalls[index];
+    const y = obsCalls[index];
+    const where = label + ': call #' + index + ' ' + x.fn;
+    assert.equal(x.fn, y.fn, where + ' function');
+    assert.equal(x.inputHashBefore, y.inputHashBefore, where + ' input state hash');
+    assert.equal(x.inputHashAfter, y.inputHashAfter, where + ' post-call input hash');
+    assert.equal(x.args.versionsFingerprint, y.args.versionsFingerprint, where + ' version resolver fingerprint');
+    compareOptional(where, 'permit', x.args.permit, y.args.permit);
+    compareOptional(where, 'command', x.args.command, y.args.command);
+    compareOptional(where, 'target', x.args.target, y.args.target);
+    compareOptional(where, 'context', x.args.context, y.args.context);
+    compareOptional(where, 'attemptId', x.args.attemptId, y.args.attemptId);
+    const diff = firstDifference(x.result, y.result);
+    assert.equal(diff, undefined, where + ' result differs at ' + JSON.stringify(diff));
+  }
+}
+
+function compareOptional(where: string, name: string, left: unknown, right: unknown): void {
+  const leftMissing = left === undefined;
+  const rightMissing = right === undefined;
+  assert.equal(leftMissing, rightMissing, where + ' ' + name + ' presence differs (left missing=' +
+    leftMissing + ', right missing=' + rightMissing + ')');
+  if (leftMissing) return;
+  const diff = firstDifference(left, right);
+  assert.equal(diff, undefined, where + ' ' + name + ' differs at ' + JSON.stringify(diff));
 }
 
 export interface RuntimeOptions {
@@ -111,7 +205,12 @@ export interface RuntimeOptions {
   seed: number;
   files: FilePort;
   write: (event: object) => void;
-  retainInputs: boolean;
+  retainAdvanceStates?: boolean;
+  streamAdvanceInputs?: boolean;
+  onAdvance?: (entry: AdvanceLogEntry) => void;
+  onCall?: (call: CallRecord) => void;
+  engineCallId?: () => number | undefined;
+  seqRef?: { value: number };
 }
 
 export function createRuntime(options: RuntimeOptions): Runtime {
@@ -121,8 +220,12 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   const calls: CallRecord[] = [];
   const commits: CommitRecord[] = [];
   const loads: LoadRecord[] = [];
+  const advanceLog: AdvanceLogEntry[] = [];
+  const versionsFingerprint = canonicalHash(pack.config);
   const domainKey = options.caseId + '.' + options.side.toLowerCase();
-  const observer = options.side === 'OBS' ? monitor(options.write, { hashStates: true }) : undefined;
+  const observer = options.side === 'OBS' ? monitor(options.write, {
+    hashStates: true, callId: options.engineCallId,
+  }) : undefined;
   const repo = new Cp1Repository({
     domain: domainKey, files: options.files, lock: serializeLock(), versions: pack.resolver,
     usage: 'SIMULATOR', newId: () => identity.newId(), recoveryWall: () => clock.wallNowMs(),
@@ -145,18 +248,28 @@ export function createRuntime(options: RuntimeOptions): Runtime {
     },
   });
   const inner: EngineApi = observer === undefined ? createProductionFishingEngine() : observer.engine;
+  const options_: Parameters<typeof wrapEngine>[4] = {
+    events: observer === undefined ? undefined : () => observer.totals.candidateEvents,
+    ...(options.retainAdvanceStates === undefined ? {} : { retainAdvanceStates: options.retainAdvanceStates }),
+    ...(options.streamAdvanceInputs === undefined ? {} : { streamAdvanceInputs: options.streamAdvanceInputs }),
+    ...(options.seqRef === undefined ? {} : { seqRef: options.seqRef }),
+    onAdvance(entry, record) {
+      advanceLog.push(entry);
+      options.onAdvance?.(entry);
+      options.onCall?.(record);
+    },
+  };
+  const wrap = (side: Side) => wrapEngine(inner, side, calls, versionsFingerprint, options_);
   const app = createGameApplication({
-    versions: pack.resolver, engine: wrapEngine(inner, options.side, calls, options.retainInputs,
-      observer === undefined ? undefined : () => observer.totals.candidateEvents),
+    versions: pack.resolver, engine: wrap(options.side),
     save: repo, deleteEvidence: repo, clock, identity, storageDomain: domainKey, usage: 'SIMULATOR',
   });
   const runtime: Runtime = {
-    side: options.side, pack, clock, identity, repo, app, calls, commits, loads, domainKey,
+    side: options.side, pack, clock, identity, repo, app, calls, commits, loads, advanceLog, versionsFingerprint, domainKey,
     ...(observer === undefined ? {} : { observer }),
     factory() {
       return createGameApplication({
-        versions: pack.resolver, engine: wrapEngine(inner, options.side, calls, options.retainInputs,
-          observer === undefined ? undefined : () => observer.totals.candidateEvents),
+        versions: pack.resolver, engine: wrap(options.side),
         save: repo, deleteEvidence: repo, clock, identity, storageDomain: domainKey, usage: 'SIMULATOR',
       });
     },
@@ -169,19 +282,44 @@ function describeMismatch(label: string, what: string, left: unknown, right: unk
   throw new Error(label + ': ' + what + ' differs at ' + JSON.stringify(diff));
 }
 
+export interface PairOptions {
+  caseId: string;
+  seed: number;
+  refFiles: FilePort;
+  obsFiles: FilePort;
+  obsWrite: (event: object) => void;
+  retainRefAdvanceStates?: boolean;
+  onAdvance?: (side: Side, entry: AdvanceLogEntry) => void;
+  onCall?: (side: Side, call: CallRecord) => void;
+  onCommand?: (event: { envelope: { command: Command; expectedRevision: Nat; seq: Nat }; reply: Result<CommandReply> }) => void;
+  obsEngineCallId?: () => number | undefined;
+  obsSeqRef?: { value: number };
+}
+
 export class Pair {
   readonly caseId: string;
   readonly ref: Runtime;
   readonly obs: Runtime;
-  #calls = { REF: 0, OBS: 0 };
-  #commits = { REF: 0, OBS: 0 };
-  #loads = { REF: 0, OBS: 0 };
-  readonly steps: { label: string; refCalls: [number, number]; obsCalls: [number, number] }[] = [];
+  readonly steps: { label: string; refCalls: number; obsCalls: number }[] = [];
+  #onCommand?: PairOptions['onCommand'];
 
-  constructor(options: { caseId: string; seed: number; refFiles: FilePort; obsFiles: FilePort; obsWrite: (event: object) => void }) {
+  constructor(options: PairOptions) {
     this.caseId = options.caseId;
-    this.ref = createRuntime({ caseId: options.caseId, side: 'REF', seed: options.seed, files: options.refFiles, write: () => {}, retainInputs: true });
-    this.obs = createRuntime({ caseId: options.caseId, side: 'OBS', seed: options.seed, files: options.obsFiles, write: options.obsWrite, retainInputs: false });
+    this.ref = createRuntime({
+      caseId: options.caseId, side: 'REF', seed: options.seed, files: options.refFiles, write: () => {},
+      ...(options.retainRefAdvanceStates === undefined ? {} : { retainAdvanceStates: options.retainRefAdvanceStates }),
+      ...(options.onAdvance === undefined ? {} : { onAdvance: entry => options.onAdvance!('REF', entry) }),
+    });
+    this.obs = createRuntime({
+      caseId: options.caseId, side: 'OBS', seed: options.seed, files: options.obsFiles, write: options.obsWrite,
+      retainAdvanceStates: false,
+      streamAdvanceInputs: true,
+      ...(options.onAdvance === undefined ? {} : { onAdvance: entry => options.onAdvance!('OBS', entry) }),
+      ...(options.onCall === undefined ? {} : { onCall: call => options.onCall!('OBS', call) }),
+      ...(options.obsEngineCallId === undefined ? {} : { engineCallId: options.obsEngineCallId }),
+      ...(options.obsSeqRef === undefined ? {} : { seqRef: options.obsSeqRef }),
+    });
+    this.#onCommand = options.onCommand;
   }
 
   get read(): ReadApi { return this.ref.app.read; }
@@ -203,42 +341,20 @@ export class Pair {
   }
 
   #recordStep(label: string): void {
-    const refFrom = this.#calls.REF, obsFrom = this.#calls.OBS;
-    this.#compareCalls(label);
+    // The comparator consumes the newly recorded batch, then the batch is dropped so memory
+    // stays bounded by one step instead of the whole run.
+    const refBatch = this.ref.calls.splice(0, this.ref.calls.length);
+    const obsBatch = this.obs.calls.splice(0, this.obs.calls.length);
+    compareCallRecords(label, refBatch, obsBatch);
     this.#compareCommits(label);
     this.#compareLoads(label);
     this.#compareViews(label);
-    this.steps.push({ label, refCalls: [refFrom, this.#calls.REF], obsCalls: [obsFrom, this.#calls.OBS] });
-  }
-
-  #compareCalls(label: string): void {
-    const a = this.ref.calls.slice(this.#calls.REF);
-    const b = this.obs.calls.slice(this.#calls.OBS);
-    assert.equal(a.length, b.length, label + ': engine call count ' + a.length + ' vs ' + b.length);
-    for (let index = 0; index < a.length; index++) {
-      const x = a[index];
-      const y = b[index];
-      assert.equal(x.fn, y.fn, label + ': call #' + index + ' function');
-      assert.equal(x.inputHash, y.inputHash, label + ': call #' + index + ' ' + x.fn + ' input state hash');
-      if (x.target !== y.target) describeMismatch(label, 'advance target', x.target, y.target);
-      if (x.command !== undefined || y.command !== undefined) {
-        if (canonicalHash(x.command) !== canonicalHash(y.command)) describeMismatch(label, 'command', x.command, y.command);
-      }
-      if (x.attemptId !== y.attemptId) describeMismatch(label, 'attempt id', x.attemptId, y.attemptId);
-      if (canonicalHash(x.context) !== canonicalHash(y.context)) describeMismatch(label, 'advance context', x.context, y.context);
-      try {
-        assert.deepStrictEqual(x.result, y.result);
-      } catch {
-        describeMismatch(label + ' call #' + index + ' ' + x.fn, 'result', x.result, y.result);
-      }
-    }
-    this.#calls.REF += a.length;
-    this.#calls.OBS += b.length;
+    this.steps.push({ label, refCalls: refBatch.length, obsCalls: obsBatch.length });
   }
 
   #compareCommits(label: string): void {
-    const a = this.ref.commits.slice(this.#commits.REF);
-    const b = this.obs.commits.slice(this.#commits.OBS);
+    const a = this.ref.commits.splice(0, this.ref.commits.length);
+    const b = this.obs.commits.splice(0, this.obs.commits.length);
     assert.equal(a.length, b.length, label + ': commit count');
     for (let index = 0; index < a.length; index++) {
       const x = a[index];
@@ -249,13 +365,11 @@ export class Pair {
       assert.equal(x.stateHash, y.stateHash, label + ': commit state hash');
       assert.equal(x.detail ?? null, y.detail ?? null, label + ': commit detail');
     }
-    this.#commits.REF += a.length;
-    this.#commits.OBS += b.length;
   }
 
   #compareLoads(label: string): void {
-    const a = this.ref.loads.slice(this.#loads.REF);
-    const b = this.obs.loads.slice(this.#loads.OBS);
+    const a = this.ref.loads.splice(0, this.ref.loads.length);
+    const b = this.obs.loads.splice(0, this.obs.loads.length);
     assert.equal(a.length, b.length, label + ': load count');
     for (let index = 0; index < a.length; index++) {
       try {
@@ -264,14 +378,12 @@ export class Pair {
         describeMismatch(label + ' load #' + index, 'load result', a[index].result, b[index].result);
       }
     }
-    this.#loads.REF += a.length;
-    this.#loads.OBS += b.length;
   }
 
   #compareViews(label: string): void {
     const left = this.ref.app.read;
     const right = this.obs.app.read;
-    const pairs: [string, () => unknown][] = [
+    const views: [string, () => unknown][] = [
       ['commandMetadata', () => left.commandMetadata()],
       ['player', () => left.player()], ['fishing', () => left.fishing()], ['policies', () => left.policies()],
       ['inventory', () => left.inventory()], ['statistics', () => left.statistics()],
@@ -279,6 +391,10 @@ export class Pair {
       ['offers', () => left.offers()], ['regions', () => left.regions()], ['tanks', () => left.tanks()],
       ['tankCatalog', () => left.tankCatalog()], ['achievements', () => left.achievements()],
       ['discoveries', () => left.discoveries()],
+      ['fishPage', () => left.fish({ limit: 50, sort: 'TIME_DESC' })],
+      ['reports', () => left.reports({ limit: 20 })],
+      ['records', () => left.records({ limit: 20 })],
+      ['encyclopedia', () => left.encyclopedia({ limit: 20 })],
     ];
     const mirrors: [string, () => unknown][] = [
       ['commandMetadata', () => right.commandMetadata()],
@@ -288,13 +404,18 @@ export class Pair {
       ['offers', () => right.offers()], ['regions', () => right.regions()], ['tanks', () => right.tanks()],
       ['tankCatalog', () => right.tankCatalog()], ['achievements', () => right.achievements()],
       ['discoveries', () => right.discoveries()],
+      ['fishPage', () => right.fish({ limit: 50, sort: 'TIME_DESC' })],
+      ['reports', () => right.reports({ limit: 20 })],
+      ['records', () => right.records({ limit: 20 })],
+      ['encyclopedia', () => right.encyclopedia({ limit: 20 })],
     ];
-    for (let index = 0; index < pairs.length; index++) {
-      const [name, getLeft] = pairs[index];
+    for (let index = 0; index < views.length; index++) {
+      const [name, getLeft] = views[index];
       const [, getRight] = mirrors[index];
       const l = getLeft();
       const r = getRight();
-      if (canonicalHash(l) !== canonicalHash(r)) describeMismatch(label + ' view', name, l, r);
+      const diff = firstDifference(l, r);
+      if (diff !== undefined) describeMismatch(label + ' view', name, l, r);
     }
   }
 
@@ -313,6 +434,7 @@ export class Pair {
     const m1 = this.ref.app.read.commandMetadata();
     const m2 = this.obs.app.read.commandMetadata();
     if (canonicalHash(m1) !== canonicalHash(m2)) describeMismatch('dispatch', 'metadata', m1, m2);
+    const envelope = { command, expectedRevision: m1.revision, seq: m1.nextSeq };
     const refReply = await this.ref.app.dispatch({ command, expectedRevision: m1.revision, seq: m1.nextSeq });
     const obsReply = await this.obs.app.dispatch({ command, expectedRevision: m2.revision, seq: m2.nextSeq });
     try {
@@ -320,6 +442,7 @@ export class Pair {
     } catch {
       describeMismatch('dispatch ' + command.type, 'reply', refReply, obsReply);
     }
+    this.#onCommand?.({ envelope, reply: refReply });
     this.#recordStep('dispatch:' + command.type);
     return refReply;
   }
@@ -381,124 +504,10 @@ export class Pair {
       describeMismatch('load', 'load result', ref, obs);
     }
     assert.equal(ref.kind, 'VALID', 'load must be VALID for the paired domain');
-    this.#recordStep('load');
+    // Drop the load records produced by this explicit load; they were compared directly above.
+    this.ref.loads.splice(0, this.ref.loads.length);
+    this.obs.loads.splice(0, this.obs.loads.length);
     return ref;
-  }
-}
-
-export interface SoloOptions {
-  caseId: string;
-  seed: number;
-  files: FilePort;
-  write?: (event: object) => void;
-}
-
-/** Replay/solo runtime: fresh domain on the unwrapped production engine with per-settlement double-run. */
-export class Solo {
-  readonly caseId: string;
-  readonly rt: Runtime;
-  readonly settled: { attemptId: string; settlement: unknown; stateHash: string }[] = [];
-
-  constructor(options: SoloOptions) {
-    const pack = loadPack();
-    const clock = new Clock();
-    const identity = new Identity(options.seed);
-    const calls: CallRecord[] = [];
-    const commits: CommitRecord[] = [];
-    const loads: LoadRecord[] = [];
-    const domainKey = options.caseId + '.replay';
-    const production = createProductionFishingEngine();
-    const replayed: { attemptId: string; settlement: unknown; stateHash: string }[] = [];
-    const hook = createFishingEngine((input, attemptId, versions) => {
-      const first = production.settleAttempt(input, attemptId, versions);
-      const second = production.settleAttempt(JSON.parse(JSON.stringify(input)) as GameState, attemptId, versions);
-      try {
-        assert.deepStrictEqual(first, second);
-      } catch {
-        describeMismatch('settle replay ' + attemptId, 'independent production settle', first, second);
-      }
-      if (first.ok) {
-        replayed.push({ attemptId, settlement: first.data.settlement, stateHash: canonicalHash(first.data.state) });
-      }
-      return first;
-    });
-    const engine: EngineApi = {
-      tryStart: (state, versions, permit) => production.tryStart(state, versions, permit),
-      applyCommand: (state, command, versions) => production.applyCommand(state, command, versions),
-      advanceUntil: (state, target, context) => hook.advanceUntil(state, target, context),
-      settleAttempt: (state, attemptId, versions) => production.settleAttempt(state, attemptId, versions),
-    };
-    const repo = new Cp1Repository({
-      domain: domainKey, files: options.files, lock: serializeLock(), versions: pack.resolver,
-      usage: 'SIMULATOR', newId: () => identity.newId(), recoveryWall: () => clock.wallNowMs(),
-    }, {
-      onCommit(state, expected, result) {
-        commits.push({ expected, kind: result.kind,
-          ...(result.kind === 'COMMITTED' ? { revision: result.revision } : {}),
-          ...('detail' in result && result.detail !== undefined ? { detail: result.detail } : {}),
-          stateHash: canonicalHash(state) });
-      },
-      onLoad(result) {
-        loads.push({ kind: result.kind,
-          ...(result.kind === 'VALID' ? { revision: result.revision, epoch: result.epoch, stateHash: canonicalHash(result.state) } : {}),
-          result });
-      },
-    });
-    const wrapped = wrapEngine(engine, 'REF', calls, false);
-    const app = createGameApplication({
-      versions: pack.resolver, engine: wrapped, save: repo, deleteEvidence: repo, clock, identity,
-      storageDomain: domainKey, usage: 'SIMULATOR',
-    });
-    this.caseId = options.caseId;
-    this.settled = replayed;
-    this.rt = {
-      side: 'REF', pack, clock, identity, repo, app, calls, commits, loads, domainKey,
-      factory: () => createGameApplication({
-        versions: pack.resolver, engine: wrapEngine(engine, 'REF', calls, false),
-        save: repo, deleteEvidence: repo, clock, identity, storageDomain: domainKey, usage: 'SIMULATOR',
-      }),
-    };
-  }
-
-  get read(): ReadApi { return this.rt.app.read; }
-  get pack(): Pack { return this.rt.pack; }
-  async prime(state: GameState): Promise<void> {
-    const begun = await this.rt.repo.beginEpoch(state.saveEpoch);
-    assert(begun.ok, 'solo prime beginEpoch: ' + JSON.stringify(begun));
-    const committed = await this.rt.repo.commit(state, null);
-    assert.equal(committed.kind, 'COMMITTED', 'solo prime initial commit');
-  }
-  clockTo(ms: number): void { this.rt.clock.advanceTo(ms); }
-  async initialize(): Promise<void> {
-    const result = await this.rt.app.initialize();
-    assert(result.ok, 'solo initialize failed: ' + JSON.stringify(result));
-  }
-  async dispatch(command: Command): Promise<Result<CommandReply>> {
-    const meta = this.rt.app.read.commandMetadata();
-    return this.rt.app.dispatch({ command, expectedRevision: meta.revision, seq: meta.nextSeq });
-  }
-  async tick(): Promise<void> {
-    const result = await this.rt.app.tick();
-    assert(result.ok, 'solo tick failed: ' + JSON.stringify(result));
-  }
-  async onHide(): Promise<void> {
-    const result = await this.rt.app.onHide();
-    assert(result.ok, 'solo onHide failed: ' + JSON.stringify(result));
-  }
-  async onShow(): Promise<void> {
-    const result = await this.rt.app.onShow();
-    assert(result.ok, 'solo onShow failed: ' + JSON.stringify(result));
-  }
-  async reopen(): Promise<void> {
-    this.rt.app = this.rt.factory();
-    const result = await this.rt.app.initialize();
-    assert(result.ok && result.data.state === 'RUNNING', 'solo reopen');
-  }
-  failNext(): void { this.rt.repo.failNextCommit(); }
-  async load(): Promise<LoadResult> {
-    const result = await this.rt.repo.load();
-    assert.equal(result.kind, 'VALID', 'solo load');
-    return result;
   }
 }
 

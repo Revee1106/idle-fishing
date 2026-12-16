@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { initializeState, createProductionFishingEngine } from '@idle-fishing/game-core/engine';
-import { capture, combat, distribution, individual, salePrice, sampleWeightG, xpNormal } from '@idle-fishing/game-core/models';
+import { capture, combat, distribution, individual, salePrice, xpNormal } from '@idle-fishing/game-core/models';
 import { projectEnvironment } from '@idle-fishing/game-core/environment';
 import {
   randomApi, STREAM_CAPTURE, STREAM_INDIVIDUAL, STREAM_PERSONAL_EVENT, STREAM_SPECIES,
 } from '@idle-fishing/game-core/random';
 import { weightDraw } from '@idle-fishing/game-core/math';
-import type { Attempt, Candidate, GameState, Grade, ModelContext, RngState } from '@idle-fishing/contracts';
+import type {
+  Attempt, Candidate, GameState, Grade, ModelContext, RngState,
+} from '@idle-fishing/contracts';
 import { loadPack } from '../../domain.ts';
 import type { Pack } from '../../domain.ts';
 import { canonicalHash } from './hash.ts';
@@ -18,6 +20,12 @@ export class C06Blocked extends Error {}
 export const c06Seed = 89;
 export const c06Player = 'cp1.c06.player';
 export const c06Epoch = 'cp1.c06.epoch';
+
+/** The formal grade enumeration order used by the official individual() draw. */
+const GRADE_ORDER: readonly Grade[] = ['TINY', 'SMALL', 'NORMAL', 'LARGE', 'GIANT', 'RECORD'];
+
+const U53 = 2 ** 53;
+const quantize = (u: number): number => Math.floor(u * U53) / U53;
 
 const FIGHT_DRAWS = { strength: 0.5, hook: 0.5, error: 0.5, strengthAt: 0.5, hookAt: 0.5 } as const;
 
@@ -56,7 +64,7 @@ export interface ProbeDerivation {
   wallMs: number;
 }
 
-/** C06.a: deterministic maxNodes=1 probe to the first real locked bite on the fixed P1 opening. */
+/** C06.a: deterministic maxNodes=1 probe to the first real locked bite on the fixed P1 opening. Runs exactly once. */
 export function deriveProbe(): ProbeDerivation {
   const pack = loadPack();
   const config = pack.config;
@@ -113,7 +121,7 @@ function midpoint(rows: readonly { id: string; weight: number }[], target: strin
   assert(index >= 0, 'requested model endpoint has zero weight');
   const total = positive.reduce((sum, row) => sum + row.weight, 0);
   const before = positive.slice(0, index).reduce((sum, row) => sum + row.weight, 0);
-  return (before + positive[index].weight / 2) / total;
+  return quantize((before + positive[index].weight / 2) / total);
 }
 
 export interface EndpointFacts {
@@ -130,8 +138,14 @@ function endpoint(probe: ProbeDerivation, populationId: string, grade: Grade, co
   end: 'min' | 'max', fishId: string): EndpointFacts {
   const candidate = probe.distribution.candidates.find(row => row.populationId === populationId);
   assert(candidate, 'missing model candidate: ' + populationId);
-  const gradeRows = candidate.grades.map(row => ({ id: row.grade as string, weight: row.weight, value: row.grade as string }));
-  const colorRows = candidate.colors.map(row => ({ id: row.id, weight: row.probability, value: row.id }));
+  // Official draw orders: grades follow the formal GRADE enum with GIVEN order;
+  // colors are selected in BY_ID order by the official weightDraw default.
+  const gradeRows = GRADE_ORDER.flatMap(item => {
+    const choice = candidate.grades.find(row => row.grade === item);
+    return choice ? [{ id: choice.grade as string, weight: choice.weight, value: choice.grade as string }] : [];
+  });
+  const colorRows = candidate.colors.map(row => ({ id: row.id, weight: row.probability, value: row.id }))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const draws = {
     grade: midpoint(gradeRows, grade),
     weight: end === 'min' ? 0 : 1 - 2 ** -53,
@@ -139,8 +153,8 @@ function endpoint(probe: ProbeDerivation, populationId: string, grade: Grade, co
   };
   const gradePick = weightDraw(gradeRows, draws.grade, 'GIVEN');
   assert.equal(gradePick?.id, grade, 'grade midpoint must select the requested grade');
-  const colorPick = weightDraw(colorRows, draws.color);
-  assert.equal(colorPick?.id, colorId, 'color midpoint must select the requested color');
+  const colorPick = weightDraw(colorRows, draws.color, 'BY_ID');
+  assert.equal(colorPick?.id, colorId, 'colour midpoint must select the requested colour');
   const fish = individual(candidate, draws, fishId, probe.biteAt, probe.context);
   assert.equal(fish.grade, grade);
   assert.equal(fish.colorId, colorId);
@@ -168,7 +182,7 @@ export interface ModelEndpointFacts {
   };
 }
 
-/** C06.b: fixed model endpoints over the probe distribution (no game advancement, no extra randomness). */
+/** C06.b: fixed model endpoints over the probe distribution (pure model calls, no game advancement). */
 export function modelEndpoints(probe: ProbeDerivation): ModelEndpointFacts {
   const caoyuLarge = endpoint(probe, 'pop.p1.caoyu', 'LARGE', 'normal', 'max', 'cp1.c06.model.caoyu');
   const jiyuMin = endpoint(probe, 'pop.p1.jiyu', 'NORMAL', 'normal', 'min', 'cp1.c06.model.jiyu.min');
@@ -201,15 +215,20 @@ export function modelEndpoints(probe: ProbeDerivation): ModelEndpointFacts {
 export interface ProbeFacts {
   generatedUtc: string;
   seed: number;
+  configFingerprint: string;
   personal: PersonalPrep;
   biteAt: number;
   virtualMs: number;
   nodes: number;
   wallMs: number;
   stateHashes: { start: string; bite: string };
+  startStateJson: string;
+  biteStateJson: string;
   cast: unknown;
+  castHash: string;
   context: { environment: unknown; regionModifiers: unknown };
   distribution: { empty: boolean; activity: number; candidates: ReturnType<typeof candidateSummary>[] };
+  distributionHash: string;
   endpointChecks: ModelEndpointFacts;
   checks: { wulieAbsent: boolean; caoyuPositive: boolean; caoyuLargePositive: boolean; jiyuPositive: boolean; jiyuColorsPositive: boolean };
 }
@@ -230,20 +249,65 @@ export function probeFacts(probe: ProbeDerivation, endpoints: ModelEndpointFacts
   return {
     generatedUtc: new Date().toISOString(),
     seed: c06Seed,
+    configFingerprint: canonicalHash(probe.pack.config),
     personal: probe.personal,
     biteAt: probe.biteAt,
     virtualMs: probe.virtualMs,
     nodes: probe.nodes,
     wallMs: probe.wallMs,
     stateHashes: { start: canonicalHash(probe.startState), bite: canonicalHash(probe.biteState) },
+    startStateJson: JSON.stringify(probe.startState),
+    biteStateJson: JSON.stringify(probe.biteState),
     cast: probe.cast,
+    castHash: canonicalHash(probe.cast),
     context: { environment: probe.context.environment, regionModifiers: probe.context.regionModifiers },
     distribution: { empty: probe.distribution.empty, activity: probe.distribution.activity, candidates },
+    distributionHash: canonicalHash(candidates),
     endpointChecks: endpoints,
     checks: {
       wulieAbsent: true, caoyuPositive: true, caoyuLargePositive: true, jiyuPositive: true, jiyuColorsPositive: true,
     },
   };
+}
+
+export type StoredProbe = ProbeFacts;
+
+export interface VerifiedProbe {
+  stored: StoredProbe;
+  derivation: ProbeDerivation;
+}
+
+/**
+ * F05: rebuild the probe facts from the persisted JSON only. No engine advancement
+ * and no re-derivation: the recorded states are re-validated against their hashes and
+ * re-hashed against the fixed configuration; divergence stops the unit.
+ */
+export function verifyStoredProbe(stored: StoredProbe): VerifiedProbe {
+  const pack = loadPack();
+  assert.equal(stored.seed, c06Seed, 'stored probe seed drifted');
+  assert.equal(canonicalHash(pack.config), stored.configFingerprint, 'stored probe config fingerprint drifted');
+  const startState = JSON.parse(stored.startStateJson) as GameState;
+  const biteState = JSON.parse(stored.biteStateJson) as GameState;
+  assert.equal(canonicalHash(startState), stored.stateHashes.start, 'stored probe start state does not reproduce its hash');
+  assert.equal(canonicalHash(biteState), stored.stateHashes.bite, 'stored probe bite state does not reproduce its hash');
+  const attempt = biteState.fishing.attempt;
+  assert(attempt && attempt.fish && attempt.fight, 'stored probe bite state has no locked attempt');
+  assert.equal(attempt.fish.biteAt, stored.biteAt, 'stored probe bite time drifted');
+  assert.equal(canonicalHash(attempt.cast), stored.castHash, 'stored probe cast drifted');
+  const context: ModelContext = {
+    config: pack.config,
+    environment: stored.context.environment as ModelContext['environment'],
+    regionModifiers: stored.context.regionModifiers as ModelContext['regionModifiers'],
+  };
+  const dist = distribution(attempt.cast, context, biteState);
+  assert.equal(canonicalHash(dist.candidates.map(candidateSummary)), stored.distributionHash,
+    'stored probe distribution does not reproduce');
+  const derivation: ProbeDerivation = {
+    pack, startState, personal: stored.personal, biteState, attempt, biteAt: stored.biteAt,
+    cast: attempt.cast, context, distribution: dist,
+    virtualMs: stored.virtualMs, nodes: stored.nodes, wallMs: stored.wallMs,
+  };
+  return { stored, derivation };
 }
 
 export interface StreamFindings {
@@ -254,81 +318,111 @@ export interface StreamFindings {
   wallMs: number;
 }
 
-type Predicate<T> = (value: T) => boolean;
-
-function searchStream<T>(state: RngState, rootSeed: number, stream: string, wordsPerTest: number,
-  test: (u: number[]) => T | undefined): { preState: RngState; offset: number; words: number[]; value: T; calls: number } {
-  let current = state;
-  let offset = 0;
-  let calls = 0;
-  for (;;) {
-    const words: number[] = [];
-    let cursor = current;
-    for (let index = 0; index < wordsPerTest; index++) {
-      const sample = randomApi.next(cursor, rootSeed, stream);
-      words.push(sample.u);
-      cursor = sample.state;
-      calls++;
-    }
-    const value = test(words);
-    if (value !== undefined) return { preState: current, offset, words, value, calls };
-    current = cursor;
-    offset++;
-    if (offset > 9999) throw new C06Blocked('C06 ' + stream + ' stream predicate not found inside offsets 0..9999');
-  }
+interface WindowSearchResult<T> {
+  preState: RngState;
+  offset: number;
+  words: number[];
+  value: T;
+  calls: number;
 }
 
-export function searchStreams(probe: ProbeDerivation, kind: 'overload' | 'legal'): StreamFindings {
+interface SearchBudget {
+  wordsLeft: number;
+  wallStarted: number;
+  wallMs: number;
+  maxOffset: number;
+}
+
+/**
+ * F05: earliest-match window search over one stream. The window slides one real
+ * randomApi.next word at a time from offset 0 to 9999; the recorded words are the
+ * exact consecutive words the official models consume when started at that offset.
+ */
+export function searchStreamWindow<T>(state: RngState, rootSeed: number, stream: string, size: number,
+  budget: SearchBudget, test: (words: number[]) => T | undefined):
+  WindowSearchResult<T> {
+  const chain: { state: RngState; word: number }[] = [];
+  let cursor = state;
+  const ensure = (index: number) => {
+    while (chain.length <= index) {
+      assert(budget.wordsLeft > 0, 'BUDGET: C06 model-word cap exceeded');
+      assert(Date.now() - budget.wallStarted <= budget.wallMs, 'BUDGET: C06 search wall exceeded');
+      const sample = randomApi.next(cursor, rootSeed, stream);
+      chain.push({ state: cursor, word: sample.u });
+      cursor = sample.state;
+      budget.wordsLeft--;
+    }
+  };
+  for (let offset = 0; offset <= budget.maxOffset; offset++) {
+    ensure(offset + size - 1);
+    const words = chain.slice(offset, offset + size).map(item => item.word);
+    const value = test(words);
+    if (value !== undefined) {
+      return { preState: chain[offset].state, offset, words, value, calls: chain.length };
+    }
+  }
+  throw new C06Blocked('C06 ' + stream + ' stream predicate not found inside offsets 0..' + budget.maxOffset);
+}
+
+export function searchStreams(probe: ProbeDerivation, kind: 'overload' | 'legal',
+  budget?: SearchBudget): StreamFindings {
   const wallStart = Date.now();
   const config = probe.pack.config;
   const rootSeed = c06Seed;
   const candidates = probe.distribution.candidates;
+  const shared: SearchBudget = budget ?? {
+    wordsLeft: 200_000, wallStarted: wallStart, wallMs: 60_000, maxOffset: 9_999,
+  };
+  shared.wallStarted = wallStart;
 
   const speciesTest = (words: number[]) => {
     const picked = weightDraw(candidates.map(row => ({ id: row.populationId, weight: row.weight, value: row })), words[0]);
     if (!picked) return undefined;
     const want = kind === 'overload' ? 'pop.p1.caoyu' : 'pop.p1.jiyu';
-    return picked.value.populationId === want ? { populationId: picked.value.populationId, candidate: picked.value } : undefined;
+    return picked.value.populationId === want
+      ? { populationId: picked.value.populationId, candidate: picked.value } : undefined;
   };
-  const speciesSearch = searchStream(probe.startState.rng, rootSeed, STREAM_SPECIES, 1, speciesTest);
+  const speciesSearch = searchStreamWindow(probe.startState.rng, rootSeed, STREAM_SPECIES, 1, shared, speciesTest);
 
   const individualTest = (words: number[]) => {
     const candidate = speciesSearch.value.candidate;
-    const gradeRows = candidate.grades.map(row => ({ id: row.grade as string, weight: row.weight, value: row.grade as string }));
-    const gradePick = weightDraw(gradeRows, words[0], 'GIVEN');
-    if (!gradePick) return undefined;
-    const speciesDef = config.species[candidate.speciesId];
-    const band = speciesDef.bands.find(row => row.grade === gradePick.id);
-    if (!band) return undefined;
-    const weightG = sampleWeightG(band.minG, band.maxG, band.shapeAlpha, words[1]);
-    const colorRows = candidate.colors.map(row => ({ id: row.id, weight: row.probability, value: row.id }));
-    const colorPick = weightDraw(colorRows, words[2]);
-    if (!colorPick) return undefined;
+    let fish;
+    try {
+      fish = individual(candidate, { grade: words[0], weight: words[1], color: words[2] },
+        c06Epoch + ':fish:1', probe.biteAt, probe.context);
+    } catch {
+      return undefined;
+    }
     const wantGrade = kind === 'overload' ? 'LARGE' : 'NORMAL';
-    if (gradePick.id !== wantGrade || colorPick.id !== 'normal') return undefined;
-    if (kind === 'overload') return weightG >= 5900 && weightG <= 6000 ? { grade: gradePick.id, weightG, colorId: colorPick.id } : undefined;
-    return weightG >= 81 && weightG <= 200 ? { grade: gradePick.id, weightG, colorId: colorPick.id } : undefined;
+    if (fish.grade !== wantGrade || fish.colorId !== 'normal') return undefined;
+    const inBand = kind === 'overload'
+      ? fish.weightG >= 5900 && fish.weightG <= 6000
+      : fish.weightG >= 81 && fish.weightG <= 200;
+    return inBand ? { grade: fish.grade, weightG: fish.weightG, colorId: fish.colorId, fish } : undefined;
   };
-  const individualSearch = searchStream(probe.startState.rng, rootSeed, STREAM_INDIVIDUAL, 3, individualTest);
+  const individualSearch = searchStreamWindow(probe.startState.rng, rootSeed, STREAM_INDIVIDUAL, 3, shared, individualTest);
 
-  const predictedFish = individual(probe.distribution.candidates.find(row => row.populationId === speciesSearch.value.populationId)!,
-    { grade: individualSearch.words[0], weight: individualSearch.words[1], color: individualSearch.words[2] },
-    c06Epoch + ':fish:1', probe.biteAt, probe.context);
+  const predictedFish = individualSearch.value.fish;
 
   const captureTest = (words: number[]) => {
-    const plan = capture(predictedFish, probe.cast, {
-      strength: words[0], hook: words[1], error: words[2], strengthAt: words[3], hookAt: words[4],
-    }, config);
+    let plan;
+    try {
+      plan = capture(predictedFish, probe.cast, {
+        strength: words[0], hook: words[1], error: words[2], strengthAt: words[3], hookAt: words[4],
+      }, config);
+    } catch {
+      return undefined;
+    }
     const firstFailure = plan.nodes.find(node => node.failure !== undefined);
     if (kind === 'overload') {
       if (plan.physicalPass) return undefined;
-      if (firstFailure?.kind !== 'SUSTAIN' || firstFailure.failure !== 'LINE_PHYSICAL') return undefined;
+      if (firstFailure?.failure !== 'LINE_PHYSICAL') return undefined;
     } else {
       if (!plan.physicalPass || firstFailure !== undefined) return undefined;
     }
     return { physicalPass: plan.physicalPass, firstFailure: firstFailure === undefined ? null : (firstFailure.failure ?? null) };
   };
-  const captureSearch = searchStream(probe.startState.rng, rootSeed, STREAM_CAPTURE, 5, captureTest);
+  const captureSearch = searchStreamWindow(probe.startState.rng, rootSeed, STREAM_CAPTURE, 5, shared, captureTest);
 
   const words = speciesSearch.calls + individualSearch.calls + captureSearch.calls;
   const wallMs = Date.now() - wallStart;
@@ -343,24 +437,39 @@ export function searchStreams(probe: ProbeDerivation, kind: 'overload' | 'legal'
   };
 }
 
-/** Builds the fixed pre-registered initial state for the terminal domains. */
+/** F05: rebuild the fixed pre-registered initial state; absent streams stay absent (no undefined entries). */
 export function terminalState(probe: ProbeDerivation, findings: StreamFindings): GameState {
   const base = probe.startState;
   const streams = { ...base.rng.streams };
-  let rng = base.rng;
-  // Re-derive the exact per-stream pre-states by consuming the recorded offsets with the official API.
-  const advance = (state: RngState, stream: string, offset: number) => {
-    let cursor = state;
+  const advance = (stream: string, offset: number) => {
+    let cursor = base.rng;
     for (let index = 0; index < offset; index++) cursor = randomApi.next(cursor, c06Seed, stream).state;
     return cursor;
   };
-  const species = advance(rng, STREAM_SPECIES, findings.species.offset);
-  const individualPre = advance(rng, STREAM_INDIVIDUAL, findings.individual.offset);
-  const capturePre = advance(rng, STREAM_CAPTURE, findings.capture.offset);
-  streams[STREAM_SPECIES] = species.streams[STREAM_SPECIES];
-  streams[STREAM_INDIVIDUAL] = individualPre.streams[STREAM_INDIVIDUAL];
-  streams[STREAM_CAPTURE] = capturePre.streams[STREAM_CAPTURE];
-  rng = { algorithm: base.rng.algorithm, streams };
+  const species = advance(STREAM_SPECIES, findings.species.offset);
+  const individualPre = advance(STREAM_INDIVIDUAL, findings.individual.offset);
+  const capturePre = advance(STREAM_CAPTURE, findings.capture.offset);
+  const speciesWords = species.streams[STREAM_SPECIES];
+  const individualWords = individualPre.streams[STREAM_INDIVIDUAL];
+  const captureWords = capturePre.streams[STREAM_CAPTURE];
+  if (speciesWords !== undefined) streams[STREAM_SPECIES] = speciesWords;
+  if (individualWords !== undefined) streams[STREAM_INDIVIDUAL] = individualWords;
+  if (captureWords !== undefined) streams[STREAM_CAPTURE] = captureWords;
+  const rng: RngState = { algorithm: base.rng.algorithm, streams };
+  // The rebuilt pre-states must reproduce the exact recorded consecutive words.
+  const consume = (rngState: RngState, stream: string, count: number) => {
+    const words: number[] = [];
+    let cursor = rngState;
+    for (let index = 0; index < count; index++) {
+      const sample = randomApi.next(cursor, c06Seed, stream);
+      words.push(sample.u);
+      cursor = sample.state;
+    }
+    return words;
+  };
+  assert.deepStrictEqual(consume(rng, STREAM_SPECIES, 1), [findings.species.word], 'rebuilt species word mismatch');
+  assert.deepStrictEqual(consume(rng, STREAM_INDIVIDUAL, 3), findings.individual.words, 'rebuilt individual words mismatch');
+  assert.deepStrictEqual(consume(rng, STREAM_CAPTURE, 5), findings.capture.words, 'rebuilt capture words mismatch');
   return { ...base, rng };
 }
 
@@ -385,12 +494,13 @@ export interface TerminalSummary {
 }
 
 /** C06.c: one real terminal domain under the monitor engine with the pre-registered RNG streams. */
-export async function runTerminal(kind: 'overload' | 'legal', probe: ProbeDerivation, findings: StreamFindings,
+export async function runTerminal(kind: 'overload' | 'legal', probe: VerifiedProbe, findings: StreamFindings,
   options: { write: (event: object) => void; caseId: string }): Promise<TerminalSummary> {
-  const pack = probe.pack;
-  const state = terminalState(probe, findings);
+  const derivation = probe.derivation;
+  const pack = derivation.pack;
+  const state = terminalState(derivation, findings);
   const rt = createRuntime({
-    caseId: options.caseId, side: 'OBS', seed: c06Seed, files: memoryFiles(), write: options.write, retainInputs: false,
+    caseId: options.caseId, side: 'OBS', seed: c06Seed, files: memoryFiles(), write: options.write,
   });
   const begun = await rt.repo.beginEpoch(state.saveEpoch);
   assert(begun.ok, 'C06 beginEpoch');
@@ -416,12 +526,12 @@ export async function runTerminal(kind: 'overload' | 'legal', probe: ProbeDeriva
     if (!verified && current && current.fishing.phase === 'FIGHTING' && current.fishing.attempt?.fish) {
       const attempt = current.fishing.attempt;
       assert(attempt.fish, 'C06 fighting state lost its locked fish');
-      assert.deepStrictEqual(attempt.cast, probe.cast, 'C06 real cast differs from the probe cast');
+      assert.deepStrictEqual(attempt.cast, derivation.cast, 'C06 real cast differs from the probe cast');
       const expectedFish = individual(
-        probe.distribution.candidates.find(row => row.populationId === findings.species.populationId)!,
+        derivation.distribution.candidates.find(row => row.populationId === findings.species.populationId)!,
         { grade: findings.individual.words[0], weight: findings.individual.words[1], color: findings.individual.words[2] },
-        c06Epoch + ':fish:1', attempt.fish.biteAt, probe.context);
-      assert.equal(attempt.fish.biteAt, probe.biteAt, 'C06 real bite time differs from the probe');
+        c06Epoch + ':fish:1', attempt.fish.biteAt, derivation.context);
+      assert.equal(attempt.fish.biteAt, derivation.biteAt, 'C06 real bite time differs from the probe');
       assert.deepStrictEqual(attempt.fish, expectedFish, 'C06 locked fish differs from the pre-registered prediction');
       const expectedFight = capture(expectedFish, attempt.cast, {
         strength: findings.capture.words[0], hook: findings.capture.words[1], error: findings.capture.words[2],
@@ -472,8 +582,8 @@ export async function runTerminal(kind: 'overload' | 'legal', probe: ProbeDeriva
     xp: settlement.xp,
     goldDelta: settlement.goldDelta,
     fishId: settlement.fishId ?? null,
-    weightG: kind === 'legal' ? findings.individual.weightG : findings.individual.weightG,
-    biteAt: probe.biteAt,
+    weightG: findings.individual.weightG,
+    biteAt: derivation.biteAt,
     predictedMatched: true,
     committedRevision: committed.revision,
     stateHash: canonicalHash(committedState),

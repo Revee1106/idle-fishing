@@ -1,0 +1,7 @@
+# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)
+# utc=2026-12-16T01:52:59Z
+$ node red-f01.mjs
+$ node red-f01.mjs (old cp1 hash.ts @ a691a06 tree)
+THROWN: TypeError: unsupported canonical JSON value: undefined
+RED confirmed: the old comparator crashes on undefined context (the archived worker.stderr TypeError).
+exit=1

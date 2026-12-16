@@ -1,0 +1,7 @@
+# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)
+# utc=2026-12-16T01:53:02Z
+$ node red-f04.mjs
+replay hash  = 665957097588efce725c29cd0ec1e00eedba3200368c0d0f21895b8ac2c8b20d
+observed hash= a186b49bd0edd2d543b1dedcb9cf9b1ad0edce3a55b9d7f104f704e1e7c31e78
+RED confirmed: identical settlements never compare equal under the old replay schema
+exit=1

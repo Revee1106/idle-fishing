@@ -1,0 +1,6 @@
+# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim
+# utc=2026-12-16T01:59:11Z
+$ node green-mirror.mjs f06
+(a) tail pending reported as partial: true
+(b) same-time different attempts accepted: true complete: true
+exit=0

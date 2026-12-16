@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
-import { closeSync, openSync, writeSync } from 'node:fs';
+import { closeSync, openSync, readFileSync, writeSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 export interface CandidateRow {
   kind: 'candidate';
-  domainId: string;
+  runId?: string;
+  side?: string;
+  domainKey?: string;
+  domainId?: string;
+  epoch?: string;
+  engineCallId?: number;
   event: number;
   origin: string;
   before: AssetsLike;
@@ -12,6 +17,8 @@ export interface CandidateRow {
   entries: GoldEntryLike[];
   settlement?: SettlementLike;
   settleInput?: unknown;
+  mustCommit?: boolean;
+  baitOverflow?: unknown;
   [key: string]: unknown;
 }
 
@@ -51,18 +58,24 @@ export interface SettlementLike {
 
 interface DecisionRow {
   kind: 'confirmed' | 'unconfirmed';
-  domainId: string;
+  runId?: string;
+  side?: string;
+  domainKey?: string;
+  domainId?: string;
+  epoch?: string;
   afterEvent: number;
   through: number;
   revision?: string;
   expected?: string | null;
+  commitId?: string;
   assets?: AssetsLike;
+  result?: { kind?: string; detail?: string };
   [key: string]: unknown;
 }
 
 const nat = (value: string) => BigInt(value);
 
-/** Streaming JSONL evidence writer with a single-file byte ceiling. */
+/** Streaming JSONL evidence writer with a single-file byte ceiling. Rows are never retained in memory. */
 export class EvidenceWriter {
   readonly bytesLimit: number;
   #fd: number;
@@ -70,7 +83,6 @@ export class EvidenceWriter {
   #closed = false;
   bytes = 0;
   rows = 0;
-  records: Record<string, unknown>[] = [];
 
   constructor(path: string, bytesLimit = 1_073_741_824) {
     this.bytesLimit = bytesLimit;
@@ -85,7 +97,6 @@ export class EvidenceWriter {
     this.#hash.update(line);
     this.bytes += line.length;
     this.rows++;
-    this.records.push(event as Record<string, unknown>);
   }
 
   close(): { sha256: string; bytes: number; rows: number } {
@@ -96,24 +107,54 @@ export class EvidenceWriter {
   }
 }
 
+/** Reads a finished JSONL evidence file from disk (the only audit input; writer memory is not trusted). */
+export function readJsonl(path: string): Record<string, unknown>[] {
+  const text = readFileSync(path, 'utf8');
+  const rows: Record<string, unknown>[] = [];
+  for (const line of text.split('\n')) {
+    if (line.length === 0) continue;
+    rows.push(JSON.parse(line) as Record<string, unknown>);
+  }
+  return rows;
+}
+
+export interface AuditIdentity {
+  runId: string;
+  side: string;
+  domainKey: string;
+}
+
 export interface AuditSummary {
-  domainId: string;
+  domainKey: string;
+  epoch?: string;
+  complete: boolean;
+  frozen: boolean;
   confirmedIntervals: number;
   rejectedIntervals: number;
   confirmedTerminals: number;
   cashEntries: number;
   goldIn: string;
   goldOut: string;
+  initialAssets?: AssetsLike;
   finalAssets?: AssetsLike;
 }
 
+function rowIdentityMatches(row: Record<string, unknown>, identity: AuditIdentity): boolean {
+  const runId = row.runId as string | undefined;
+  const side = row.side as string | undefined;
+  const domainKey = (row.domainKey as string | undefined) ?? (row as { domainId?: string }).domainId;
+  if (runId !== identity.runId || side !== identity.side || domainKey !== identity.domainKey) return false;
+  const kind = row.kind as string;
+  return kind === 'candidate' || kind === 'confirmed' || kind === 'unconfirmed';
+}
+
 /**
- * Independent read-only audit of one domain trace: rebuilds the candidate/decision
- * intervals from the monitor rows and re-proves cash closure, uniqueness and the
- * confirmation watermark without trusting the writer's own bookkeeping.
+ * Independent read-only audit of one domain trace read from disk.
+ * Identity is (runId, side, domainKey): the same raw business id in another run or
+ * domain is a different stream and can never be deduplicated across that boundary.
  */
-export function auditDomain(domainId: string, rows: readonly (CandidateRow | DecisionRow | { kind: string })[]): AuditSummary {
-  const domainRows = rows.filter(row => (row as { domainId?: string }).domainId === domainId);
+export function auditDomain(identity: AuditIdentity, rows: readonly Record<string, unknown>[]): AuditSummary {
+  const domainRows = rows.filter(row => rowIdentityMatches(row, identity));
   let pending: CandidateRow[] = [];
   let latestEvent = 0;
   let decidedEvent = 0;
@@ -122,15 +163,26 @@ export function auditDomain(domainId: string, rows: readonly (CandidateRow | Dec
   let terminals = 0;
   let goldIn = 0n;
   let goldOut = 0n;
-  let finalAssets: AssetsLike | undefined;
+  let epoch: string | undefined;
+  let frozen = false;
+  let previous: AssetsLike | undefined;
+  let initialAssets: AssetsLike | undefined;
+  let previousRevision: string | null | undefined;
   const cashIds = new Set<string>();
   const attemptIds = new Set<string>();
-  const settlementSeq = new Map<number, number>();
 
-  for (const row of domainRows) {
-    const kind = (row as { kind: string }).kind;
+  const recordEpoch = (value: unknown) => {
+    if (typeof value !== 'string' || value.length === 0) return;
+    if (epoch === undefined) epoch = value;
+    else assert.equal(value, epoch, 'rows mix save epochs inside one domain audit');
+  };
+
+  for (const raw of domainRows) {
+    const kind = raw.kind as string;
     if (kind === 'candidate') {
-      const candidate = row as CandidateRow;
+      const candidate = raw as unknown as CandidateRow;
+      assert(!frozen, 'candidate after an UNCERTAIN decision in a frozen domain');
+      recordEpoch(candidate.epoch);
       assert.equal(candidate.event, latestEvent + 1, 'candidate event sequence gap');
       latestEvent++;
       const before = candidate.before;
@@ -155,79 +207,109 @@ export function auditDomain(domainId: string, rows: readonly (CandidateRow | Dec
       if (candidate.settlement) {
         assert.equal(delta, 1n, 'settlement must advance the terminal watermark by one');
         assert.equal(nat(candidate.settlement.xp), nat(candidate.after.xp) - nat(before.xp), 'settlement XP');
-        const seq = Number(candidate.settlement.at);
-        assert(Number.isFinite(seq), 'settlement time');
-        pending.push(candidate);
+        assert(!attemptIds.has(candidate.settlement.attemptId), 'duplicate settlement attempt id inside the domain');
+        attemptIds.add(candidate.settlement.attemptId);
       } else {
         assert(delta === 0n || delta === 1n, 'non-settlement terminal drift');
-        if (candidate.entries.length || candidate.settlement === undefined) pending.push(candidate);
       }
+      pending.push(candidate);
       continue;
     }
     if (kind === 'unconfirmed') {
-      const decision = row as DecisionRow;
+      const decision = raw as unknown as DecisionRow;
+      recordEpoch(decision.epoch);
+      assert(!frozen, 'decision after an UNCERTAIN decision in a frozen domain');
       assert.equal(decision.afterEvent, decidedEvent, 'unconfirmed decision chain');
       assert.equal(decision.through, latestEvent, 'unconfirmed coverage gap');
       rejected++;
       pending = [];
       decidedEvent = decision.through;
+      if (decision.result?.kind === 'UNCERTAIN') frozen = true;
       continue;
     }
     if (kind === 'confirmed') {
-      const decision = row as DecisionRow;
+      const decision = raw as unknown as DecisionRow;
+      assert(!frozen, 'confirmation after an UNCERTAIN decision in a frozen domain');
+      recordEpoch(decision.epoch);
       assert.equal(decision.afterEvent, decidedEvent, 'confirmed decision chain');
       assert.equal(decision.through, latestEvent, 'confirmed coverage gap');
       const assets = decision.assets;
       assert(assets, 'confirmed row has no assets');
-      if (finalAssets) {
-        assert(nat(assets!.terminal) >= nat(finalAssets.terminal), 'confirmed terminal regression');
-        assert(nat(assets!.xp) >= nat(finalAssets.xp), 'confirmed XP regression');
-        assert(nat(assets!.points) >= nat(finalAssets.points), 'confirmed points regression');
-        assert.equal(
-          nat(finalAssets.gold) + (nat(assets!.goldIn) - nat(finalAssets.goldIn)) - (nat(assets!.goldOut) - nat(finalAssets.goldOut)),
-          nat(assets!.gold), 'confirmed cash continuity');
+      if (previousRevision !== undefined) {
+        assert.equal(nat(decision.expected ?? '-1').toString(), previousRevision, 'physical commit chain');
       }
+      if (decision.revision !== undefined) {
+        assert.equal(BigInt(decision.revision), nat(decision.expected ?? '0') + 1n, 'physical revision increment');
+      }
+      // Interval closure: the pending candidates since the previous decision must exactly
+      // explain the confirmed asset movement; a missing entry or a netting pair fails here.
+      let pendingIn = 0n;
+      let pendingOut = 0n;
+      let pendingXp = 0n;
+      let pendingTerminals = 0;
       for (const candidate of pending) {
         for (const entry of candidate.entries) {
-          const key = domainId + '\u0000' + entry.id;
-          assert(!cashIds.has(key), 'duplicate cash entry across the domain');
-          cashIds.add(key);
+          if (nat(entry.delta) >= 0n) pendingIn += nat(entry.delta);
+          else pendingOut -= nat(entry.delta);
+          assert(!cashIds.has(entry.id), 'duplicate cash entry across the domain');
+          cashIds.add(entry.id);
         }
-        goldIn += candidate.entries.filter(entry => nat(entry.delta) >= 0n)
-          .reduce((sum, entry) => sum + nat(entry.delta), 0n);
-        goldOut -= candidate.entries.filter(entry => nat(entry.delta) < 0n)
-          .reduce((sum, entry) => sum + nat(entry.delta), 0n);
-        terminals += candidate.settlement ? 1 : 0;
-        if (candidate.settlement?.attemptId) {
-          assert(!attemptIds.has(candidate.settlement.attemptId), 'duplicate settlement attempt id');
-          attemptIds.add(candidate.settlement.attemptId);
-          assert(!settlementSeq.has(candidate.settlement.at), 'duplicate settlement time in domain');
-          settlementSeq.set(candidate.settlement.at, 1);
+        if (candidate.settlement) {
+          pendingTerminals++;
+          pendingXp += nat(candidate.settlement.xp);
         }
+      }
+      if (previous === undefined) {
+        initialAssets = assets;
+        goldIn += pendingIn;
+        goldOut += pendingOut;
+        terminals += pendingTerminals;
+      } else {
+        assert.equal(nat(assets.goldIn) - nat(previous.goldIn), pendingIn, 'confirmed interval incoming gold');
+        assert.equal(nat(assets.goldOut) - nat(previous.goldOut), pendingOut, 'confirmed interval outgoing gold');
+        assert.equal(nat(assets.gold) - nat(previous.gold), pendingIn - pendingOut, 'confirmed interval net gold');
+        assert.equal(nat(assets.terminal) - nat(previous.terminal), BigInt(pendingTerminals), 'confirmed interval terminals');
+        assert.equal(nat(assets.xp) - nat(previous.xp), pendingXp, 'confirmed interval XP');
+        assert(nat(assets.terminal) >= nat(previous.terminal), 'confirmed terminal regression');
+        assert(nat(assets.xp) >= nat(previous.xp), 'confirmed XP regression');
+        assert(nat(assets.points) >= nat(previous.points), 'confirmed points regression');
+        assert(nat(assets.gold) >= 0n, 'confirmed negative gold');
+        goldIn += pendingIn;
+        goldOut += pendingOut;
+        terminals += pendingTerminals;
       }
       intervals++;
       pending = [];
       decidedEvent = decision.through;
-      finalAssets = assets;
+      previous = assets;
+      if (decision.revision !== undefined) previousRevision = decision.revision;
       continue;
     }
   }
-  assert.equal(pending.length === 0 || pending.every(row => row.kind === 'candidate'), true,
-    'audit ended with undecided candidate rows');
   return {
-    domainId, confirmedIntervals: intervals, rejectedIntervals: rejected, confirmedTerminals: terminals,
-    cashEntries: cashIds.size, goldIn: goldIn.toString(), goldOut: goldOut.toString(),
-    ...(finalAssets === undefined ? {} : { finalAssets }),
+    domainKey: identity.domainKey,
+    ...(epoch === undefined ? {} : { epoch }),
+    complete: pending.length === 0,
+    frozen,
+    confirmedIntervals: intervals,
+    rejectedIntervals: rejected,
+    confirmedTerminals: terminals,
+    cashEntries: cashIds.size,
+    goldIn: goldIn.toString(),
+    goldOut: goldOut.toString(),
+    ...(initialAssets === undefined ? {} : { initialAssets }),
+    ...(previous === undefined ? {} : { finalAssets: previous }),
   };
 }
 
 /** Settlement sequence of one domain in event order (used for replay comparison). */
-export function settleLog(rows: readonly (CandidateRow | { kind: string })[]): SettlementLike[] {
-  return rows.flatMap(row => row.kind === 'candidate' && (row as CandidateRow).settlement
-    ? [(row as CandidateRow).settlement!] : []);
+export function settleLog(identity: AuditIdentity, rows: readonly Record<string, unknown>[]): SettlementLike[] {
+  return rows.filter(row => rowIdentityMatches(row, identity) && row.kind === 'candidate' && (row as CandidateRow).settlement)
+    .map(row => (row as CandidateRow).settlement!);
 }
 
 /** Cash entry sequence of one domain in event order (used for shadow comparison). */
-export function cashLog(rows: readonly (CandidateRow | { kind: string })[]): GoldEntryLike[] {
-  return rows.flatMap(row => row.kind === 'candidate' ? (row as CandidateRow).entries : []);
+export function cashLog(identity: AuditIdentity, rows: readonly Record<string, unknown>[]): GoldEntryLike[] {
+  return rows.filter(row => rowIdentityMatches(row, identity) && row.kind === 'candidate')
+    .flatMap(row => (row as CandidateRow).entries);
 }

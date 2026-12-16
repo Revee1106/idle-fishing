@@ -1,0 +1,8 @@
+# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim
+# utc=2026-12-16T01:59:08Z
+$ node green-mirror.mjs f01
+tryStart both-missing optional args: OK (no crash)
+applyCommand both-missing optional args: OK (no crash)
+settleAttempt both-missing optional args: OK (no crash)
+permit mismatch rejected: true
+exit=0

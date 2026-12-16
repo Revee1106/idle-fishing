@@ -1,0 +1,5 @@
+# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim
+# utc=2026-12-16T01:59:10Z
+$ node green-mirror.mjs f04
+same settlement shape in/out replay matched: true settlements: 1
+exit=0

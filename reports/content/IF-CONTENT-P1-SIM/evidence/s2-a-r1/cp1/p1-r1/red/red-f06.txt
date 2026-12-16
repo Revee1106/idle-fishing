@@ -1,0 +1,8 @@
+# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)
+# utc=2026-12-16T01:57:30Z
+$ node red-f06.mjs
+(a) old audit of a trailing undecided candidate: complete = undefined
+RED confirmed: the old audit silently accepted a partial trace (no completion signal)
+(b) THROWN: duplicate settlement time in domain
+RED confirmed: the old audit rejected legal same-timestamp different attempts
+exit=1

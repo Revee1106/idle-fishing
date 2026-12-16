@@ -10,6 +10,8 @@ export type Evidence = (event: object) => void;
 export interface MonitorOptions {
   /** CP1: include canonical full-state hashes on settlement candidates. */
   hashStates?: boolean;
+  /** CP1: current outer engine-call id, used to bind settlements to their advance checkpoint. */
+  callId?: () => number | undefined;
 }
 
 export interface SettleInputFacts {
@@ -88,7 +90,8 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
   let active: { boundary: Boundary; mode: string; settlements: number } | undefined;
 
   function observe(from: Boundary, state: Readonly<GameState>, origin: string, settlement?: AttemptSettlement,
-    settleInput?: SettleInputFacts, beforeHash?: string, afterHash?: string) {
+    settleInput?: SettleInputFacts, beforeHash?: string, afterHash?: string,
+    commit?: { mustCommit: boolean; baitOverflow?: unknown }) {
     const entries = cashBetween(from, state);
     const to = assets(state);
     const delta = nat(to.terminal) - nat(from.terminal);
@@ -111,8 +114,13 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
     terminals += Number(delta);
     if (entries.length || delta > 0n || to.phase !== from.phase || to.pause !== from.pause ||
         to.attempts !== from.attempts || to.activeMs !== from.activeMs || !['ONLINE', 'OFFLINE', 'WORLD_ONLY'].includes(origin)) {
+      const callId = options.callId?.();
       write({ kind: 'candidate', event: ++event, origin, before: from, after: to, entries,
         settlement, archive, fish, attempt: state.fishing.attempt, sessionId: state.offline?.id,
+        epoch: state.saveEpoch,
+        ...(callId === undefined ? {} : { engineCallId: callId }),
+        ...(commit === undefined ? {} : { mustCommit: commit.mustCommit,
+          ...(commit.baitOverflow === undefined ? {} : { baitOverflow: commit.baitOverflow }) }),
         ...(settleInput === undefined ? {} : { settleInput }),
         ...(beforeHash === undefined ? {} : { beforeStateSha256: beforeHash }),
         ...(afterHash === undefined ? {} : { afterStateSha256: afterHash }) });
@@ -133,7 +141,8 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
     const result = production.settleAttempt(input, attemptId, versions);
     if (result.ok) {
       observe(before, result.data.state, 'SETTLEMENT', result.data.settlement, settleInput,
-        beforeHash, options.hashStates ? canonicalHash(result.data.state) : undefined);
+        beforeHash, options.hashStates ? canonicalHash(result.data.state) : undefined,
+        { mustCommit: result.data.mustCommit, baitOverflow: result.data.baitOverflow });
       slice.boundary = boundary(result.data.state);
       slice.settlements++;
     }
