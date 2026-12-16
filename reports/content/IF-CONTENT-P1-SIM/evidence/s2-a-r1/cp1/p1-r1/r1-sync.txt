@@ -1,0 +1,56 @@
+# P1-R1 candidate sync: independent ls-remote, fetch, remote blob read-back and fingerprint recompute
+# utc=2026-12-16T02:08:00Z
+
+$ git ls-remote --heads origin (independent)
+36a90ce1e62a7095492156ee060e5822832c1dc7	refs/heads/dev/if-content-p1-sim
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+
+$ git fetch origin
+exit=0
+
+$ git rev-parse origin/dev/if-content-p1-sim HEAD
+36a90ce1e62a7095492156ee060e5822832c1dc7
+36a90ce1e62a7095492156ee060e5822832c1dc7
+
+# remote vs local blob hashes (key files)
+match=YES reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+match=YES reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/pair.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/replay.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/trace.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/run.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/c06.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts
+match=YES apps/simulator/if-content-p1/s2/observation.ts
+match=YES tests/content/if-content-p1/sim/s2/r1-cp1.test.ts
+
+# codeFingerprint recomputed from REMOTE blobs (manifest.ts file list, sorted)
+remote_codeFingerprint=17925fb214f1c8b4f73648353f3bf61b22a9268d4d67bddc1274df78aa28a42b
+manifest_field       =17925fb214f1c8b4f73648353f3bf61b22a9268d4d67bddc1274df78aa28a42b
+fingerprint match: true
+
+$ git show origin/dev/if-content-p1-sim:...manifest.json | sha256sum
+f974c4e2fead83cd2f92c9fa52b27446fce36fb22a695e3f71f3d60a217effb7 *-
+
+# EVENTS append-only prefix check (a691a06..36a90ce numstat)
+14	0	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+2	0	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl
+
+# protection check: no changes outside the CP1 white list since 17cf3de
+(empty above = zero changes outside the white list)
+
+# protection baselines vs fixed commits
+no-change packages/
+no-change config/
+no-change docs/
+no-change apps/game-client/
+no-change package.json
+no-change package-lock.json
+no-change tsconfig.base.json
+no-change tools/
+
+# full changed-path list a691a06..36a90ce
+     26 A
+     11 M
