@@ -1,0 +1,41 @@
+== BD-R1 static round 2026-12-16 15:49:05 +0800
+node v24.20.0 npm 11.4.2 tsc 5.9.3 locked
+
+## 1) npm ci
+
+added 7 packages in 3s
+exit=0 elapsed_ms=5605
+
+## 2) npm run build
+> @idle-fishing/game-core@0.0.0-spike build
+> tsc -p tsconfig.json
+
+exit=0 elapsed_ms=19574
+
+## 3) npm run build:config
+> tsc -p tsconfig.json
+
+exit=0 elapsed_ms=5942
+
+## 4) npm run build:application
+> tsc -p tsconfig.json
+
+exit=0 elapsed_ms=7076
+
+## 5) tsc noEmit
+exit=0 elapsed_ms=8195
+
+## 6) node --test
+✔ fish paging folds ten-item pages across owners and rejects duplicates (1.7793ms)
+✔ real evidence writer serializes BigInt offline lines into a temp file and reads them back (5.822ms)
+✔ success and failure summaries share the BigInt-safe writer and round-trip intact (8.9559ms)
+✔ stringifyEvidence and deltaNat keep canonical decimal strings (1.0317ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 903.4509
+exit=0 elapsed_ms=1663

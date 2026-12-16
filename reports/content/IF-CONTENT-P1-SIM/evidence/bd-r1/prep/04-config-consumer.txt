@@ -1,0 +1,51 @@
+{
+ "consumer": "OK",
+ "fingerprints": [
+  {
+   "path": "config/rules/if-content-p1/identity.json",
+   "sha256": "6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559"
+  },
+  {
+   "path": "config/rules/if-content-p1/rules.json",
+   "sha256": "ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a"
+  },
+  {
+   "path": "config/content/if-content-p1/content.json",
+   "sha256": "426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706"
+  },
+  {
+   "path": "tools/if-content-p1/pack/build-pack.mjs",
+   "sha256": "1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973"
+  },
+  {
+   "path": "config/scenarios/if-content-p1/config.json",
+   "sha256": "7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3"
+  },
+  {
+   "path": "config/scenarios/if-content-p1/manifest.json",
+   "sha256": "327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d"
+  },
+  {
+   "path": "config/scenarios/if-content-p1/validation-report.json",
+   "sha256": "d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567"
+  }
+ ],
+ "simulatorAccepted": true,
+ "releaseRegistrationRejected": true,
+ "releaseIssues": [
+  "CFG_RELEASE_EXPERIMENT"
+ ],
+ "contentHash": "c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab",
+ "version": {
+  "configVersion": "ifp1.config.0.1.0",
+  "engineVersion": "engine.v0.3",
+  "schemaVersion": 1
+ },
+ "diagnostics": [
+  {
+   "path": "/manifest/experiment",
+   "code": "CFG_WARN_EXPERIMENT_PACK",
+   "severity": "WARNING"
+  }
+ ]
+}

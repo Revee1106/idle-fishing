@@ -1,16 +1,16 @@
 {
   "task": "IF-CONTENT-P1-SIM",
   "subtask": "BD",
-  "version": "bd.1",
-  "authorizationEvent": "IF-CONTENT-P1-SIM-OWNER-BD-EXEC-AUTH-01",
+  "version": "bd.r1",
+  "authorizationEvent": "IF-CONTENT-P1-SIM-OWNER-BD-R1-EXEC-AUTH-01",
   "contentHash": "c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab",
   "fixedCandidate": "699846174aff8d575a96938cb094cefbbf226137",
-  "taskBook": "reports/content/IF-CONTENT-P1-SIM/TASK-BD.md",
-  "evidenceRoot": "reports/content/IF-CONTENT-P1-SIM/evidence/bd",
+  "taskBook": "reports/content/IF-CONTENT-P1-SIM/TASK-BD-R1.md",
+  "evidenceRoot": "reports/content/IF-CONTENT-P1-SIM/evidence/bd-r1",
   "limits": { "wallMsPerRun": 300000, "bytesPerRun": 25165824 },
   "cases": {
     "B": {
-      "runId": "bd-b-01",
+      "runId": "bd-r1-b-01",
       "seed32": 1,
       "durationMs": 86400000,
       "logins": [
@@ -23,7 +23,7 @@
       "bd05": "REPEAT_SHOW_AND_REOPEN"
     },
     "D": {
-      "runId": "bd-d-01",
+      "runId": "bd-r1-d-01",
       "seed32": 1,
       "durationMs": 86400000,
       "logins": [

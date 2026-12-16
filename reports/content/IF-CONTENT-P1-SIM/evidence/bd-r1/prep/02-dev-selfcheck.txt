@@ -1,0 +1,3 @@
+== BD-R1 dev self-check 2026-12-16 15:48:42 +0800
+tsc noEmit ok (7.7s); node --test 16/16 (1.2s, after one fixture fix); counted in prep pool, disclosed in report
+whitelist: run.ts + manifest.json + bd.test.ts only

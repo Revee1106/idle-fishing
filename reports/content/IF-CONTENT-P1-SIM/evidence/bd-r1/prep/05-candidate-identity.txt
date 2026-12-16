@@ -1,0 +1,20 @@
+== BD-R1 candidate identity 2026-12-16 15:51:03 +0800
+ee7c5848c5b643cf433b079c5016beb3e342549bdf9ec06f8ba48fafa14103e0 *apps/simulator/if-content-p1/bd/run.ts
+ee657ba4f2553fb52561bfff20a3795c125ceadaa075ddfa0c11a8ddf9a1c95a *apps/simulator/if-content-p1/bd/manifest.json
+1369aad69387c1079110a200c6e06ed1810227c23d6c27cf1f5daa3f9ddf3177 *apps/simulator/if-content-p1/bd/tsconfig.json
+f8ca2939ca98393a1017079ee7d5d85db102b7ff21e7b6c41903092d986e7775 *tests/content/if-content-p1/sim/bd/bd.test.ts
+
+git status:
+ M apps/simulator/if-content-p1/bd/manifest.json
+ M apps/simulator/if-content-p1/bd/run.ts
+ M tests/content/if-content-p1/sim/bd/bd.test.ts
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd-r1/prep/02-dev-selfcheck.txt
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd-r1/prep/03-static-round.txt
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd-r1/prep/04-config-consumer.txt
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd-r1/prep/05-candidate-identity.txt
+
+diff stat:
+ apps/simulator/if-content-p1/bd/manifest.json |  12 +-
+ apps/simulator/if-content-p1/bd/run.ts        | 533 ++++++++++++++++++--------
+ tests/content/if-content-p1/sim/bd/bd.test.ts | 269 +++++++++----
+ 3 files changed, 580 insertions(+), 234 deletions(-)

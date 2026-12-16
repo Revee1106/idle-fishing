@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 import { createGameApplication, ThreeSlotSaveRepository } from '@idle-fishing/game-application';
 import type { SaveDomainLock } from '@idle-fishing/game-application';
 import { createProductionFishingEngine } from '@idle-fishing/game-core/engine';
-import type { ClockProvider, Command, IdentityProvider, Nat, OfflineReport, PublicFish, ReadApi, Stats } from '@idle-fishing/contracts';
+import type { ClockProvider, Command, IdentityProvider, OfflineReport, PublicFish, ReadApi, Stats } from '@idle-fishing/contracts';
 import { loadPack, root, sha256, unwrap } from '../fixed.ts';
 
-// Fixed first-day B/D comparison. One entry point, one input manifest, no
-// framework: the runner drives the formal ApplicationApi with a virtual clock,
-// a deterministic identity and an isolated temporary save domain.
+// Fixed first-day B/D comparison (BD-R1). One entry point, one input manifest,
+// no framework: the runner drives the formal ApplicationApi with a virtual
+// clock, a deterministic identity and an isolated temporary save domain.
 
 export const attributes = ['strength', 'skill', 'agility', 'perception', 'luck'] as const;
 const streamRod = 'rod.stream';
@@ -35,7 +35,7 @@ export interface CaseManifest {
 export interface Manifest {
   task: 'IF-CONTENT-P1-SIM';
   subtask: 'BD';
-  version: 'bd.1';
+  version: 'bd.r1';
   authorizationEvent: string;
   contentHash: string;
   fixedCandidate: string;
@@ -44,6 +44,56 @@ export interface Manifest {
   limits: { wallMsPerRun: number; bytesPerRun: number };
   cases: { B: CaseManifest; D: CaseManifest };
 }
+
+// ---------------------------------------------------------------------------
+// Evidence serialization: the single BigInt-safe path used by the real trace
+// writer and by every summary write, so no raw BigInt can reach JSON.stringify.
+
+export const bigintText = (_key: string, value: unknown): unknown =>
+  typeof value === 'bigint' ? value.toString() : value;
+
+/** One serialization path for trace lines and summaries; always ends with a newline. */
+export function stringifyEvidence(value: unknown): string {
+  return JSON.stringify(value, bigintText) + '\n';
+}
+
+export interface EvidenceSink {
+  write(row: object): void;
+  close(): { bytes: number; sha256: string };
+}
+
+/** Real evidence writer: exclusive file, bounded bytes, SHA-256 over exactly the written bytes. */
+export function openEvidenceSink(path: string, limitBytes: number): EvidenceSink {
+  assert(Number.isSafeInteger(limitBytes) && limitBytes > 0, 'evidence limit must be a positive integer');
+  const fd = openSync(path, 'wx');
+  const hash = createHash('sha256');
+  let bytes = 0;
+  let closed = false;
+  return {
+    write(row: object) {
+      assert(!closed, 'evidence sink already closed');
+      const line = Buffer.from(stringifyEvidence(row));
+      assert(bytes + line.length <= limitBytes, 'EVIDENCE_LIMIT_EXCEEDED');
+      assert.equal(writeSync(fd, line), line.length, 'trace write incomplete');
+      bytes += line.length;
+      hash.update(line);
+    },
+    close() {
+      assert(!closed, 'evidence sink closed twice');
+      closed = true;
+      closeSync(fd);
+      return { bytes, sha256: hash.digest('hex') };
+    },
+  };
+}
+
+/** Success and failure summaries use the same BigInt-safe serialization. */
+export function writeSummaryFile(path: string, summary: unknown): void {
+  writeFileSync(path, stringifyEvidence(summary), { flag: 'wx' });
+}
+
+// ---------------------------------------------------------------------------
+// Input validation
 
 export function parseBdArguments(args: readonly string[]): { caseName: 'B' | 'D' } {
   assert.equal(args.length, 2, 'usage: run.ts --case <B|D>');
@@ -70,14 +120,16 @@ export function validateManifest(raw: unknown, eventsText: string): Manifest {
     'taskBook', 'evidenceRoot', 'limits', 'cases'], 'manifest');
   assert.equal(raw.task, 'IF-CONTENT-P1-SIM');
   assert.equal(raw.subtask, 'BD');
-  assert.equal(raw.version, 'bd.1');
-  assert(typeof raw.authorizationEvent === 'string', 'authorizationEvent must be a string');
-  assert.match(raw.authorizationEvent, /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/);
-  assert(eventsText.includes('\n## ' + raw.authorizationEvent + ' '), 'authorization event missing from EVENTS.md');
+  assert.equal(raw.version, 'bd.r1', 'manifest version must be bd.r1');
+  assert.equal(raw.authorizationEvent, 'IF-CONTENT-P1-SIM-OWNER-BD-R1-EXEC-AUTH-01',
+    'authorization event must be the R1 event');
+  const headings = eventsText.match(new RegExp('^## ' + raw.authorizationEvent + ' ', 'gm')) ?? [];
+  assert.equal(headings.length, 1, 'authorization event heading must appear exactly once in EVENTS.md');
   assert.equal(raw.contentHash, 'c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab');
   assert.equal(raw.fixedCandidate, '699846174aff8d575a96938cb094cefbbf226137');
-  assert.equal(raw.taskBook, 'reports/content/IF-CONTENT-P1-SIM/TASK-BD.md');
-  assert.equal(raw.evidenceRoot, 'reports/content/IF-CONTENT-P1-SIM/evidence/bd');
+  assert.equal(raw.taskBook, 'reports/content/IF-CONTENT-P1-SIM/TASK-BD-R1.md', 'task book must be TASK-BD-R1.md');
+  assert.equal(raw.evidenceRoot, 'reports/content/IF-CONTENT-P1-SIM/evidence/bd-r1',
+    'evidence root must be evidence/bd-r1');
   assert(isRecord(raw.limits), 'limits must be an object');
   exactKeys(raw.limits, ['wallMsPerRun', 'bytesPerRun'], 'limits');
   assert(Number.isSafeInteger(raw.limits.wallMsPerRun) && raw.limits.wallMsPerRun === 300_000);
@@ -93,7 +145,7 @@ export function validateManifest(raw: unknown, eventsText: string): Manifest {
     const keys = ['runId', 'seed32', 'durationMs', 'logins', 'policyMode', 'warehouse', 'allocation', 'bd05'];
     if (value.policyMode === 'SELL_NEW_FIRST_COLOR') keys.push('retain');
     exactKeys(value, keys, name + ' case');
-    assert.equal(value.runId, name === 'B' ? 'bd-b-01' : 'bd-d-01');
+    assert.equal(value.runId, name === 'B' ? 'bd-r1-b-01' : 'bd-r1-d-01', 'run id must be the fresh R1 key');
     assert.equal(value.seed32, 1);
     assert.equal(value.durationMs, 86_400_000);
     assert.deepEqual(value.logins, fixedLogins, name + ' login calendar changed');
@@ -114,6 +166,9 @@ export function validateManifest(raw: unknown, eventsText: string): Manifest {
   return { ...(raw as unknown as Manifest), cases };
 }
 
+// ---------------------------------------------------------------------------
+// Pure planning helpers
+
 /** Balanced point rotation continuing the already granted total (TASK-S2A §4). */
 export function allocation(amount: string, previous: Stats): Stats {
   assertNat(amount, 'allocation amount');
@@ -128,16 +183,12 @@ export function allocation(amount: string, previous: Stats): Stats {
 }
 
 const lexical = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const byCatch = (a: PublicFish, b: PublicFish) => a.catchAt - b.catchAt || lexical(a.id, b.id);
 
 /** Canonical Nat difference for evidence rows: always a decimal string, never a raw BigInt. */
 export function deltaNat(left: string, right: string): string {
   return String(BigInt(left) - BigInt(right));
 }
-
-/** Evidence serialization replacer: BigInt values must never reach JSON.stringify raw. */
-export const bigintText = (_key: string, value: unknown): unknown =>
-  typeof value === 'bigint' ? value.toString() : value;
-const byCatch = (a: PublicFish, b: PublicFish) => a.catchAt - b.catchAt || lexical(a.id, b.id);
 
 /** Sellable ordinary fish in catch order; manual-locked and protected fish never enter a batch. */
 export function saleBatches(fish: readonly PublicFish[], maxBatch = 20): PublicFish[][] {
@@ -172,19 +223,109 @@ export function purchaseDecision(
   return { buy: true, offerId: offer.id };
 }
 
+/** True when the item is not owned, eligible and affordable right now (checked before any BUY). */
+export function affordableNow(
+  offers: readonly { item: { id: string }; owned: boolean; eligible: boolean; canAfford: boolean }[],
+  itemId: string,
+): boolean {
+  const offer = offers.find(entry => entry.item.id === itemId);
+  return !!offer && !offer.owned && offer.eligible && offer.canAfford;
+}
+
+export interface StashFish {
+  id: string;
+  owner: string;
+  manualLocked: boolean;
+  protected: boolean | null;
+}
+
+export function stashFishFromView(fish: readonly PublicFish[]): StashFish[] {
+  return fish.map(item => ({
+    id: item.id,
+    owner: item.owner.kind === 'TANK' ? 'TANK:' + item.owner.tankId : item.owner.kind,
+    manualLocked: item.manualLocked,
+    protected: item.protected,
+  })).sort((a, b) => lexical(a.id, b.id));
+}
+
+export function stashFishFromState(state: unknown): StashFish[] {
+  const fish = (state as { fish: Record<string, { id: string; owner: { kind: string; tankId?: string };
+    manualLocked: boolean }> }).fish;
+  return Object.values(fish).map(item => ({
+    id: item.id,
+    owner: item.owner.kind === 'TANK' ? 'TANK:' + item.owner.tankId : item.owner.kind,
+    manualLocked: item.manualLocked,
+    protected: null,
+  })).sort((a, b) => lexical(a.id, b.id));
+}
+
+/** Stash identity check: same ids, owners and lock flags; a single difference must fail. */
+export function assertSameStash(expected: readonly StashFish[], actual: readonly StashFish[], label: string): void {
+  assert.equal(actual.length, expected.length, label + ': stash fish count differs');
+  for (const [index, item] of expected.entries()) {
+    assert.equal(actual[index].id, item.id, label + ': stash fish id differs');
+    assert.equal(actual[index].owner, item.owner, label + ': stash fish owner differs for ' + item.id);
+    assert.equal(actual[index].manualLocked, item.manualLocked, label + ': stash lock differs for ' + item.id);
+    if (item.protected !== null) {
+      assert.equal(actual[index].protected, item.protected, label + ': stash protection differs for ' + item.id);
+    }
+  }
+}
+
+/** Sellable / protected / locked split without double counting; pending listed separately. */
+export function stashSummary(fish: readonly PublicFish[]) {
+  const warehouse = fish.filter(item => item.owner.kind === 'WAREHOUSE');
+  const pending = fish.filter(item => item.owner.kind === 'PENDING');
+  const tanks = fish.filter(item => item.owner.kind === 'TANK');
+  const sellable = warehouse.filter(item => !item.manualLocked && !item.protected && BigInt(item.saleGold) > 0n);
+  const locked = warehouse.filter(item => item.manualLocked);
+  const protectedOpen = warehouse.filter(item => !item.manualLocked && item.protected);
+  const value = (rows: readonly PublicFish[]) => rows.reduce((sum, item) => sum + BigInt(item.saleGold), 0n).toString();
+  return {
+    warehouseCount: warehouse.length,
+    tankCount: tanks.length,
+    pendingIds: pending.map(item => item.id),
+    sellable: sellable.map(item => ({ id: item.id, saleGold: item.saleGold })),
+    sellableValue: value(sellable),
+    lockedIds: locked.map(item => item.id),
+    lockedValue: value(locked),
+    protectedIds: protectedOpen.map(item => item.id),
+    protectedValue: value(protectedOpen),
+  };
+}
+
+export interface OfflineGapView {
+  expected: number;
+  fishingMs: number;
+  pausedMs: number;
+  lostMs: number;
+  reportId: string;
+  sessionId: string;
+}
+
 /** Every offline gap must conserve its full length across fishing, paused and lost time. */
-export function checkTimeConservation(
-  gaps: readonly { expected: number; fishingMs: number; pausedMs: number; lostMs: number }[],
-  expectedGaps: readonly number[], durationMs: number, foregroundMs: number,
-): void {
+export function checkGapConservation(gaps: readonly OfflineGapView[], expectedGaps: readonly number[]): void {
   assert.equal(gaps.length, expectedGaps.length, 'offline gap count mismatch (missing or duplicate report)');
-  let background = 0;
   for (const [index, gap] of gaps.entries()) {
     assert.equal(gap.expected, expectedGaps[index], 'offline gap boundaries do not pair with the calendar');
     assert.equal(gap.fishingMs + gap.pausedMs + gap.lostMs, gap.expected,
       'offline time does not conserve fishing + paused + lost');
-    background += gap.expected;
   }
+}
+
+/** The two offline reports must be independent sessions with independent report ids. */
+export function checkDistinctSessions(rows: readonly { sessionId: string; reportId: string }[]): void {
+  assert.equal(new Set(rows.map(row => row.sessionId)).size, rows.length, 'offline session ids must be distinct');
+  assert.equal(new Set(rows.map(row => row.reportId)).size, rows.length, 'offline report ids must be distinct');
+}
+
+/** Day-level conservation: foreground calendar plus both offline gaps is the full day. */
+export function checkDayConservation(
+  gaps: readonly OfflineGapView[], expectedGaps: readonly number[], durationMs: number, foregroundMs: number,
+): void {
+  checkGapConservation(gaps, expectedGaps);
+  let background = 0;
+  for (const gap of gaps) background += gap.expected;
   assert.equal(foregroundMs + background, durationMs, 'day does not conserve foreground + background time');
 }
 
@@ -327,22 +468,38 @@ function viewSnapshot(read: ReadApi, label: string, at: number, login: number | 
   };
 }
 
-export async function warehousePages(read: ReadApi, pageSize = 10) {
+/** Full-fish paging (all owners); ten items per page, unique ids, warehouse count reconciled. */
+export async function allFishPages(read: ReadApi, pageSize = 10) {
   const items: PublicFish[] = [];
   let cursor: string | undefined;
   let pages = 0;
   do {
-    const page = unwrap(read.fish({ owner: { kind: 'WAREHOUSE' }, limit: pageSize, sort: 'TIME_DESC',
-      ...(cursor === undefined ? {} : { cursor }) }), 'warehouse page');
+    const page = unwrap(read.fish({ limit: pageSize, sort: 'TIME_DESC',
+      ...(cursor === undefined ? {} : { cursor }) }), 'fish page');
     pages += 1;
-    assert(pages <= 64, 'warehouse pagination did not terminate');
+    assert(pages <= 64, 'fish pagination did not terminate');
     items.push(...page.items);
     cursor = page.nextCursor;
   } while (cursor !== undefined);
   const ids = new Set(items.map(item => item.id));
-  assert.equal(ids.size, items.length, 'warehouse pages contain duplicate fish ids');
-  assert.equal(items.length, read.inventory().count, 'warehouse pages do not cover the warehouse count');
+  assert.equal(ids.size, items.length, 'fish pages contain duplicate ids');
+  const warehouse = items.filter(item => item.owner.kind === 'WAREHOUSE');
+  assert.equal(warehouse.length, read.inventory().count, 'warehouse pages do not cover the warehouse count');
   return { items: items.sort(byCatch), pages };
+}
+
+/** Evidence row with the per-fish stash list and the recomputable valuation split. */
+function stashRow(read: ReadApi, fish: readonly PublicFish[], label: string, at: number,
+  login: number | 'final' | 'bd05', pages: number) {
+  return {
+    kind: 'stash', label, at, login, pages,
+    inventory: { tierId: read.inventory().warehouseTierId, capacity: read.inventory().capacity,
+      count: read.inventory().count },
+    summary: stashSummary(fish),
+    pending: read.inventory().pending ?? null,
+    fish: fish.map(item => ({ id: item.id, speciesId: item.speciesId, catchAt: item.catchAt,
+      saleGold: item.saleGold, owner: item.owner, protected: item.protected, manualLocked: item.manualLocked })),
+  };
 }
 
 function reportFor(read: ReadApi, startedAt: number, endedAt: number): OfflineReport {
@@ -363,19 +520,24 @@ const zeroCounters = (): Counters => ({
   allocations: 0, buys: 0, unlocks: 0, policySets: 0, selectionChanges: 0, regionChanges: 0, otherRejections: {},
 });
 
+interface MilestoneRecord {
+  at: number;
+  occurredAt: number | null;
+}
+
 interface Milestones {
-  firstCatchAt: number | null;
-  firstLevelAt: number | null;
-  streamAffordableAt: number | null;
-  streamBoughtAt: number | null;
-  level8At: number | null;
-  unlockedAt: number | null;
-  reservoirCatchAt: number | null;
+  firstCatch: MilestoneRecord | null;
+  firstLevel: MilestoneRecord | null;
+  streamAffordable: MilestoneRecord | null;
+  streamBought: MilestoneRecord | null;
+  level8: MilestoneRecord | null;
+  unlocked: MilestoneRecord | null;
+  reservoirCatch: MilestoneRecord | null;
 }
 
 const zeroMilestones = (): Milestones => ({
-  firstCatchAt: null, firstLevelAt: null, streamAffordableAt: null, streamBoughtAt: null,
-  level8At: null, unlockedAt: null, reservoirCatchAt: null,
+  firstCatch: null, firstLevel: null, streamAffordable: null, streamBought: null,
+  level8: null, unlocked: null, reservoirCatch: null,
 });
 
 interface RunContext {
@@ -401,6 +563,7 @@ async function runCase(pack: Pack, ctx: RunContext) {
   const milestones = zeroMilestones();
   let loginsDone = 0;
   let previousVisible = '';
+  const soldIds = new Set<string>();
 
   async function dispatch(command: Command) {
     const { revision, nextSeq, runState } = read.commandMetadata();
@@ -411,27 +574,43 @@ async function runCase(pack: Pack, ctx: RunContext) {
     return result;
   }
 
-  function milestone(name: string, field: keyof Milestones) {
+  function milestone(name: string, field: keyof Milestones, occurredAt: number | null) {
     if (milestones[field] !== null) return;
-    (milestones as unknown as Record<string, number | null>)[field] = clock.wallNowMs();
-    write({ kind: 'milestone', name, at: clock.wallNowMs(), fishingMs: read.statistics().counts.fishingMs,
+    const record = { at: clock.wallNowMs(), occurredAt };
+    (milestones as unknown as Record<string, MilestoneRecord | null>)[field] = record;
+    write({ kind: 'milestone', name, at: record.at, occurredAt, fishingMs: read.statistics().counts.fishingMs,
       login: loginsDone });
+  }
+
+  function firstCatchOccurredAt(): number | null {
+    let earliest: number | null = null;
+    for (const species of Object.values(read.statistics().bySpecies)) {
+      if (BigInt(species.count) === 0n) continue;
+      if (earliest === null || species.firstAt < earliest) earliest = species.firstAt;
+    }
+    return earliest;
+  }
+
+  function reservoirCatchOccurredAt(): number | null {
+    let earliest: number | null = null;
+    for (const [key, value] of Object.entries(read.statistics().byRegionSpecies)) {
+      if (!key.includes(reservoir) || BigInt(value.count) === 0n) continue;
+      if (earliest === null || value.firstAt < earliest) earliest = value.firstAt;
+    }
+    return earliest;
   }
 
   function recordMilestones() {
     const counts = read.statistics().counts;
-    if (BigInt(counts.successes) > 0n) milestone('FIRST_CATCH', 'firstCatchAt');
+    if (BigInt(counts.successes) > 0n) milestone('FIRST_CATCH', 'firstCatch', firstCatchOccurredAt());
     const level = BigInt(read.player().level);
-    if (level >= 2n) milestone('FIRST_LEVEL_2', 'firstLevelAt');
-    const stream = read.offers().find(offer => offer.item.id === streamRod);
-    if (stream && !stream.owned && stream.eligible && stream.canAfford) milestone('STREAM_ROD_AFFORDABLE', 'streamAffordableAt');
-    if (level >= 8n) milestone('LEVEL_8', 'level8At');
+    if (level >= 2n) milestone('FIRST_LEVEL_2', 'firstLevel', null);
+    if (affordableNow(read.offers(), streamRod)) milestone('STREAM_ROD_AFFORDABLE', 'streamAffordable', null);
+    if (level >= 8n) milestone('LEVEL_8', 'level8', null);
     const region = read.regions().find(entry => entry.id === reservoir);
-    if (region?.unlocked) milestone('RESERVOIR_UNLOCKED', 'unlockedAt');
+    if (region?.unlocked) milestone('RESERVOIR_UNLOCKED', 'unlocked', null);
     if (read.fishing().selection.regionId === reservoir) {
-      const caught = Object.entries(read.statistics().byRegionSpecies)
-        .some(([key, value]) => key.includes(reservoir) && BigInt(value.count) > 0n);
-      if (caught) milestone('RESERVOIR_FIRST_CATCH', 'reservoirCatchAt');
+      milestone('RESERVOIR_FIRST_CATCH', 'reservoirCatch', reservoirCatchOccurredAt());
     }
   }
 
@@ -460,13 +639,14 @@ async function runCase(pack: Pack, ctx: RunContext) {
       write({ kind: 'policies-readback', at: clock.wallNowMs(), login, policies: readBack });
     }
 
-    const warehouse = await warehousePages(read);
-    write({ kind: 'warehouse-read', at: clock.wallNowMs(), login, pages: warehouse.pages,
-      count: warehouse.items.length, pending: read.inventory().pending ?? null,
-      items: warehouse.items.map(item => ({ id: item.id, speciesId: item.speciesId, catchAt: item.catchAt,
-        saleGold: item.saleGold, protected: item.protected, manualLocked: item.manualLocked })) });
+    const all = await allFishPages(read);
+    const warehouse = all.items.filter(item => item.owner.kind === 'WAREHOUSE');
+    for (const id of warehouse.map(item => item.id)) {
+      assert(!soldIds.has(id), 'sold fish must not be held again: ' + id);
+    }
+    write(stashRow(read, all.items, 'pre-clean', clock.wallNowMs(), login, all.pages));
 
-    for (const batch of saleBatches(warehouse.items)) {
+    for (const batch of saleBatches(warehouse)) {
       const result = await dispatch({ type: 'SELL_FISH', fishIds: batch.map(item => item.id), confirmProtected: false });
       if (!result.ok) {
         counters.sellRejections += 1;
@@ -475,9 +655,10 @@ async function runCase(pack: Pack, ctx: RunContext) {
         break;
       }
       counters.sells += 1;
+      for (const item of batch) soldIds.add(item.id);
     }
 
-    for (const item of protectedTargets(warehouse.items, read.inventory().pending)) {
+    for (const item of protectedTargets(warehouse, read.inventory().pending)) {
       let handled = false;
       for (const tank of read.tanks().sort((a, b) => a.slot - b.slot || lexical(a.id, b.id))) {
         if (BigInt(tank.usedSpace) >= BigInt(tank.totalSpace)) continue;
@@ -489,6 +670,7 @@ async function runCase(pack: Pack, ctx: RunContext) {
         const sold = await dispatch({ type: 'SELL_FISH', fishIds: [item.id], confirmProtected: true });
         if (sold.ok) {
           counters.protectedSales += 1;
+          soldIds.add(item.id);
           write({ kind: 'protected-sale', at: clock.wallNowMs(), login, id: item.id, owner: item.owner,
             saleGold: item.saleGold });
         } else {
@@ -503,11 +685,13 @@ async function runCase(pack: Pack, ctx: RunContext) {
       counters.allocations += 1;
     }
 
+    // First-affordability is checked before any purchase so a same-tick buy cannot hide it.
+    recordMilestones();
     const rodDecision = purchaseDecision(read.offers(), streamRod);
     if (rodDecision.buy) {
       unwrap(await dispatch({ type: 'BUY', offerId: rodDecision.offerId, quantity: '1' }), 'BUY rod.stream');
       counters.buys += 1;
-      milestone('STREAM_ROD_BOUGHT', 'streamBoughtAt');
+      milestone('STREAM_ROD_BOUGHT', 'streamBought', clock.wallNowMs());
       const pick = { ...read.fishing().selection, rodId: streamRod };
       if (read.admission(pick).allowed) {
         const equipped = await dispatch({ type: 'CHANGE_SELECTION', selection: pick });
@@ -520,6 +704,7 @@ async function runCase(pack: Pack, ctx: RunContext) {
         BigInt(read.player().level) >= 8n && BigInt(read.player().gold) >= BigInt(region.cost)) {
       unwrap(await dispatch({ type: 'UNLOCK_REGION', regionId: reservoir }), 'UNLOCK_REGION');
       counters.unlocks += 1;
+      milestone('RESERVOIR_UNLOCKED', 'unlocked', clock.wallNowMs());
     }
     const unlockedRegion = read.regions().find(entry => entry.id === reservoir);
     if (unlockedRegion?.unlocked && read.fishing().selection.regionId !== reservoir) {
@@ -547,6 +732,8 @@ async function runCase(pack: Pack, ctx: RunContext) {
       counters.starts += 1;
     }
 
+    const after = await allFishPages(read);
+    write(stashRow(read, after.items, 'post-clean', clock.wallNowMs(), login, after.pages));
     write(viewSnapshot(read, 'post-clean', clock.wallNowMs(), login));
     previousVisible = visibleKey();
   }
@@ -559,8 +746,8 @@ async function runCase(pack: Pack, ctx: RunContext) {
       recordMilestones();
       await act(login, false);
     }
-    clock.advanceTo(end);
-    recordMilestones();
+    // The last tick left the engine at end-1000; onHide advances it to the boundary.
+    assert.equal(clock.wallNowMs(), end - 1_000, 'last foreground tick boundary');
   }
 
   function cashState() {
@@ -577,12 +764,58 @@ async function runCase(pack: Pack, ctx: RunContext) {
     return allowance;
   }
 
-  const gaps: { expected: number; fishingMs: number; pausedMs: number; lostMs: number; reportId: string;
-    sessionId: string; deadline: number; startedAt: number; endedAt: number }[] = [];
+  interface GapRecord extends OfflineGapView {
+    deadline: number;
+    startedAt: number;
+    endedAt: number;
+    allowanceMs: number;
+  }
+  const gaps: GapRecord[] = [];
   const expectedGaps = config.logins.slice(1)
     .map((entry, index) => entry.at - (config.logins[index].at + config.logins[index].foregroundMs));
   expectedGaps.push(config.durationMs -
     (config.logins[config.logins.length - 1].at + config.logins[config.logins.length - 1].foregroundMs));
+  const cashTimeline: object[] = [];
+  const returns: object[] = [];
+
+  function confirmGap(label: string, hideBoundary: number, returnAt: number,
+    leave: ReturnType<typeof cashState>, leaveCounts: Record<string, string>, leaveLevel: bigint) {
+    const report = reportFor(read, hideBoundary, returnAt);
+    assert.equal(report.startedAt, hideBoundary, label + ': report start boundary');
+    assert.equal(report.endedAt, returnAt, label + ': report end boundary');
+    const allowance = allowanceForLevel(leaveLevel);
+    assert.equal(report.deadline - report.startedAt, allowance, label + ': offline allowance tier');
+    assert.equal(report.deadline, report.startedAt + allowance, label + ': locked deadline');
+    const gap = returnAt - hideBoundary;
+    assert.equal(report.acc.fishingMs + report.acc.pausedMs + report.acc.lostMs, gap,
+      label + ': offline time does not conserve fishing + paused + lost');
+    const ret = cashState();
+    reconcileCash(BigInt(leave.gold), BigInt(ret.goldIn) - BigInt(leave.goldIn),
+      BigInt(ret.goldOut) - BigInt(leave.goldOut), BigInt(ret.gold), 'offline gap ' + label);
+    const countsAfter = read.statistics().counts;
+    assert.equal(deltaNat(countsAfter.goldIn, leaveCounts.goldIn), report.acc.goldIn,
+      label + ': stats goldIn delta must equal the report');
+    assert.equal(deltaNat(countsAfter.goldOut, leaveCounts.goldOut), report.acc.goldOut,
+      label + ': stats goldOut delta must equal the report');
+    assert.equal(deltaNat(countsAfter.fishingMs, leaveCounts.fishingMs), String(report.acc.fishingMs),
+      label + ': stats fishing delta must equal the report');
+    assert.equal(deltaNat(countsAfter.attempts, leaveCounts.attempts), report.acc.attempts,
+      label + ': stats attempts delta must equal the report');
+    gaps.push({ expected: gap, fishingMs: report.acc.fishingMs, pausedMs: report.acc.pausedMs,
+      lostMs: report.acc.lostMs, reportId: report.id, sessionId: report.sessionId,
+      deadline: report.deadline, startedAt: report.startedAt, endedAt: report.endedAt, allowanceMs: allowance });
+    checkGapConservation(gaps, expectedGaps.slice(0, gaps.length));
+    cashTimeline.push({ kind: 'cash-after-offline', label, leave, ret });
+    write({ kind: 'offline-report', label, report,
+      cross: { statsFishingDelta: deltaNat(countsAfter.fishingMs, leaveCounts.fishingMs),
+        reportFishingMs: report.acc.fishingMs,
+        statsGoldInDelta: deltaNat(ret.goldIn, leave.goldIn), reportGoldIn: report.acc.goldIn,
+        statsGoldOutDelta: deltaNat(ret.goldOut, leave.goldOut), reportGoldOut: report.acc.goldOut,
+        statsAttemptsDelta: deltaNat(countsAfter.attempts, leaveCounts.attempts), reportAttempts: report.acc.attempts } });
+    const view = viewSnapshot(read, 'return-before-actions', clock.wallNowMs(), loginsDone);
+    write(view);
+    return view;
+  }
 
   const initial = unwrap(await app.initialize(), 'initialize');
   assert.equal(initial.state, 'RUNNING', 'fresh initialize must run');
@@ -599,13 +832,14 @@ async function runCase(pack: Pack, ctx: RunContext) {
       experiment: pack.manifest.experiment, version: pack.manifest.version, fingerprints: pack.fingerprints,
       releaseRejected: pack.releaseDiagnostics.map(issue => issue.code) } });
   write(viewSnapshot(read, 'new-game', 0, 0));
-  const opening = cashState();
-  const cashTimeline: object[] = [{ kind: 'cash-open', ...opening }];
+  const openingCash = cashState();
+  cashTimeline.push({ kind: 'cash-open', ...openingCash });
+  let frontFishingTotal = 0;
   let foregroundTotal = 0;
-  const returns: object[] = [];
 
   for (const [index, entry] of config.logins.entries()) {
     guard();
+    loginsDone = index + 1;
     if (index > 0) {
       const previous = config.logins[index - 1];
       const hide = previous.at + previous.foregroundMs;
@@ -614,39 +848,30 @@ async function runCase(pack: Pack, ctx: RunContext) {
       const leaveLevel = BigInt(read.player().level);
       clock.advanceTo(entry.at);
       unwrap(await app.onShow(), 'onShow');
-      const report = reportFor(read, hide, entry.at);
-      assert.equal(report.startedAt, hide, 'report start boundary');
-      assert.equal(report.endedAt, entry.at, 'report end boundary');
-      assert.equal(report.deadline - report.startedAt, allowanceForLevel(leaveLevel),
-        'offline allowance tier of the leaving level');
-      gaps.push({ expected: entry.at - hide, fishingMs: report.acc.fishingMs, pausedMs: report.acc.pausedMs,
-        lostMs: report.acc.lostMs, reportId: report.id, sessionId: report.sessionId,
-        deadline: report.deadline, startedAt: report.startedAt, endedAt: report.endedAt });
-      const ret = cashState();
-      reconcileCash(BigInt(leave.gold), BigInt(ret.goldIn) - BigInt(leave.goldIn),
-        BigInt(ret.goldOut) - BigInt(leave.goldOut), BigInt(ret.gold), 'offline gap ' + index);
-      cashTimeline.push({ kind: 'cash-after-offline', login: index, leave, ret });
-      const countsAfter = read.statistics().counts;
-      write({ kind: 'offline-report', login: index, report,
-        cross: { statsFishingDelta: deltaNat(countsAfter.fishingMs, leaveCounts.fishingMs),
-          reportFishingMs: report.acc.fishingMs,
-          statsGoldInDelta: deltaNat(ret.goldIn, leave.goldIn), reportGoldIn: report.acc.goldIn,
-          statsGoldOutDelta: deltaNat(ret.goldOut, leave.goldOut), reportGoldOut: report.acc.goldOut,
-          statsSuccessDelta: deltaNat(countsAfter.successes, leaveCounts.successes) } });
-      const view = viewSnapshot(read, 'return-before-actions', clock.wallNowMs(), index);
-      returns.push(view);
-      write(view);
+      returns.push(confirmGap(String(index), hide, entry.at, leave, leaveCounts, leaveLevel));
+      const all = await allFishPages(read);
+      write(stashRow(read, all.items, 'return-before-actions', clock.wallNowMs(), loginsDone, all.pages));
+      recordMilestones();
     }
-    loginsDone = index + 1;
+    const foregroundFishingStart = read.statistics().counts.fishingMs;
     await act(index, true);
     const end = entry.at + entry.foregroundMs;
     await foregroundLoop(index, end);
-    foregroundTotal += entry.foregroundMs;
-    recordMilestones();
-    write(viewSnapshot(read, 'leave', end, index));
-    assert.equal(clock.wallNowMs(), end, 'exit boundary');
+    write(viewSnapshot(read, 'pre-leave-last-tick', end - 1_000, index));
+    clock.advanceTo(end);
     unwrap(await app.onHide(), 'onHide');
-    write({ kind: 'hide', at: end, gapStartedAt: end });
+    foregroundTotal += entry.foregroundMs;
+    const leave = cashState();
+    const leaveCounts = read.statistics().counts;
+    const foregroundFishingMs = Number(BigInt(leaveCounts.fishingMs) - BigInt(foregroundFishingStart));
+    assert(foregroundFishingMs >= 0 && foregroundFishingMs <= entry.foregroundMs,
+      'foreground fishing time must stay within the session');
+    frontFishingTotal += foregroundFishingMs;
+    recordMilestones();
+    write(viewSnapshot(read, 'leave-confirmed', end, index));
+    const all = await allFishPages(read);
+    write(stashRow(read, all.items, 'leave-confirmed', end, index, all.pages));
+    write({ kind: 'leave', at: end, login: loginsDone, foregroundFishingMs, leave, leaveCounts });
   }
 
   // Final return: settle only, record the player-visible state, no further actions.
@@ -658,59 +883,66 @@ async function runCase(pack: Pack, ctx: RunContext) {
   const leaveLevel = BigInt(read.player().level);
   clock.advanceTo(config.durationMs);
   unwrap(await app.onShow(), 'final onShow');
-  const report = reportFor(read, lastHide, config.durationMs);
-  assert.equal(report.deadline - report.startedAt, allowanceForLevel(leaveLevel),
-    'offline allowance tier of the final leaving level');
-  gaps.push({ expected: config.durationMs - lastHide, fishingMs: report.acc.fishingMs,
-    pausedMs: report.acc.pausedMs, lostMs: report.acc.lostMs, reportId: report.id, sessionId: report.sessionId,
-    deadline: report.deadline, startedAt: report.startedAt, endedAt: report.endedAt });
-  const ret = cashState();
-  reconcileCash(BigInt(leave.gold), BigInt(ret.goldIn) - BigInt(leave.goldIn),
-    BigInt(ret.goldOut) - BigInt(leave.goldOut), BigInt(ret.gold), 'offline gap final');
-  cashTimeline.push({ kind: 'cash-after-offline', login: 'final', leave, ret });
-  {
-    const countsAfter = read.statistics().counts;
-    write({ kind: 'offline-report', login: 'final', report,
-      cross: { statsFishingDelta: deltaNat(countsAfter.fishingMs, leaveCounts.fishingMs),
-        reportFishingMs: report.acc.fishingMs,
-        statsGoldInDelta: deltaNat(ret.goldIn, leave.goldIn), reportGoldIn: report.acc.goldIn,
-        statsGoldOutDelta: deltaNat(ret.goldOut, leave.goldOut), reportGoldOut: report.acc.goldOut,
-        statsSuccessDelta: deltaNat(countsAfter.successes, leaveCounts.successes) } });
-  }
+  returns.push(confirmGap('final', lastHide, config.durationMs, leave, leaveCounts, leaveLevel));
+  const terminalAll = await allFishPages(read);
+  write(stashRow(read, terminalAll.items, 'terminal-before-actions', clock.wallNowMs(), 'final', terminalAll.pages));
+  recordMilestones();
   const terminal = viewSnapshot(read, 'terminal-before-actions', clock.wallNowMs(), 'final');
-  returns.push(terminal);
   write(terminal);
-  checkTimeConservation(gaps, expectedGaps, config.durationMs, foregroundTotal);
-  reconcileCash(BigInt(opening.gold), BigInt(ret.goldIn), BigInt(ret.goldOut), BigInt(ret.gold), 'full day');
-  write({ kind: 'terminal-sealed', at: clock.wallNowMs(), gold: terminal.player.gold });
+  checkDistinctSessions(gaps);
+  checkDayConservation(gaps, expectedGaps, config.durationMs, foregroundTotal);
+  reconcileCash(BigInt(openingCash.gold), BigInt(cashState().goldIn), BigInt(cashState().goldOut),
+    BigInt(cashState().gold), 'full day');
+  assert(frontFishingTotal >= 0 && frontFishingTotal <= 720_000, 'whole-day foreground fishing must stay in 0..720000');
+  write({ kind: 'terminal-sealed', at: clock.wallNowMs(), gold: terminal.player.gold,
+    frontFishingTotal, foregroundTotal });
 
   // BD05: both cases read the terminal save back VALID; B additionally repeats onShow and reopens
   // the same domain with a fresh application at the same wall clock, without advancing or dispatching.
   const loaded = await repository.load();
   if (loaded.kind !== 'VALID') throw new Error('terminal save must read back VALID, got ' + loaded.kind);
+  const stateView = loaded.state as unknown as {
+    gold: string; level: string; xpInLevel: string; totalXp: string; cursorMs: number; stateRevision: string;
+    reports: Record<string, { id: string; sessionId: string; startedAt: number; endedAt: number }>;
+    stats: { counts: Record<string, string> };
+  };
   const saveReadback = {
     epoch: loaded.epoch, revision: loaded.revision,
-    gold: (loaded.state as { gold: string }).gold,
-    level: (loaded.state as { level: string }).level,
-    xpInLevel: (loaded.state as { xpInLevel: string }).xpInLevel,
-    cursorMs: (loaded.state as { cursorMs: number }).cursorMs,
-    stateRevision: (loaded.state as { stateRevision: string }).stateRevision,
+    gold: stateView.gold, level: stateView.level, xpInLevel: stateView.xpInLevel, totalXp: stateView.totalXp,
+    cursorMs: stateView.cursorMs, stateRevision: stateView.stateRevision,
+    reportIds: Object.keys(stateView.reports).sort(),
+    reportSessions: Object.values(stateView.reports).map(item => item.sessionId).sort(),
+    counts: stateView.stats.counts,
   };
   write({ kind: 'save-readback', loaded: saveReadback });
   assert.equal(saveReadback.gold, terminal.player.gold, 'save readback gold');
   assert.equal(saveReadback.level, terminal.player.level, 'save readback level');
   assert.equal(saveReadback.xpInLevel, terminal.player.xpInLevel, 'save readback xp');
   assert.equal(saveReadback.cursorMs, clock.wallNowMs(), 'save readback cursor');
+  assert.deepEqual(saveReadback.counts.fishingMs, terminal.counts.fishingMs, 'save readback fishing stats');
+  assert.deepEqual(saveReadback.reportIds, gaps.map(gap => gap.reportId).sort(), 'save readback report set');
+  const stateStash = stashFishFromState(loaded.state);
+  const viewStash = stashFishFromView(terminalAll.items);
+  assert.equal(stateStash.length, viewStash.length, 'save stash count must match the view');
+  for (const [index, item] of stateStash.entries()) {
+    assert.equal(viewStash[index].id, item.id, 'save stash id must match the view');
+    assert.equal(viewStash[index].owner, item.owner, 'save stash owner must match the view');
+    assert.equal(viewStash[index].manualLocked, item.manualLocked, 'save stash lock must match the view');
+  }
 
   let bd05: object | undefined;
   if (config.bd05 === 'REPEAT_SHOW_AND_REOPEN') {
     const beforeRepeat = viewSnapshot(read, 'bd05-before-repeat', clock.wallNowMs(), 'bd05');
+    const beforeStash = await allFishPages(read);
     unwrap(await app.onShow(), 'repeat onShow');
     const afterRepeat = viewSnapshot(read, 'bd05-after-repeat', clock.wallNowMs(), 'bd05');
+    const afterStash = await allFishPages(read);
     assert.deepEqual(afterRepeat.counts, beforeRepeat.counts, 'repeat onShow changed statistics');
     assert.deepEqual(afterRepeat.player, beforeRepeat.player, 'repeat onShow changed the player');
     assert.deepEqual(afterRepeat.inventory, beforeRepeat.inventory, 'repeat onShow changed the warehouse');
     assert.deepEqual(afterRepeat.persistence, beforeRepeat.persistence, 'repeat onShow changed persistence');
+    assertSameStash(stashFishFromView(beforeStash.items), stashFishFromView(afterStash.items),
+      'repeat onShow stash');
     assert.equal(read.commandMetadata().runState, 'RUNNING', 'repeat onShow run state');
 
     const reopenedApp = makeApp();
@@ -721,15 +953,22 @@ async function runCase(pack: Pack, ctx: RunContext) {
     const reopenedView = viewSnapshot(reopenedApp.read, 'bd05-reopened', clock.wallNowMs(), 'bd05');
     assert.equal(reopenedView.player.gold, beforeRepeat.player.gold, 'reopen changed gold');
     assert.equal(reopenedView.player.level, beforeRepeat.player.level, 'reopen changed level');
+    assert.equal(reopenedView.player.xpInLevel, beforeRepeat.player.xpInLevel, 'reopen changed xp');
     assert.deepEqual(reopenedView.counts, beforeRepeat.counts, 'reopen changed statistics');
     assert.deepEqual(reopenedView.inventory, beforeRepeat.inventory, 'reopen changed the warehouse');
     assert.deepEqual(reopenedView.persistence, beforeRepeat.persistence, 'reopen changed the save identity');
+    const reopenedFish = await allFishPages(reopenedApp.read);
+    assertSameStash(stashFishFromView(beforeStash.items), stashFishFromView(reopenedFish.items),
+      'reopen stash');
     const reports = unwrap(reopenedApp.read.reports({ limit: 10 }), 'reopened reports');
-    const expectedReportIds = gaps.map(gap => gap.reportId).sort();
     const actualReportIds = reports.items.map(item => item.id).sort();
-    for (const id of expectedReportIds) assert(actualReportIds.includes(id), 'reopen lost offline report ' + id);
+    const expectedReportIds = gaps.map(gap => gap.reportId).sort();
+    assert.deepEqual(actualReportIds, expectedReportIds, 'reopen report set');
+    const actualSessions = reports.items.map(item => item.sessionId).sort();
+    assert.deepEqual(actualSessions, gaps.map(gap => gap.sessionId).sort(), 'reopen session set');
     bd05 = { kind: 'bd05-reopen', reopened, persistence, counts: reopenedView.counts,
-      inventory: reopenedView.inventory, reportIds: actualReportIds, repeatShowEqual: true };
+      inventory: reopenedView.inventory, fish: stashFishFromView(reopenedFish.items),
+      reportIds: actualReportIds, sessionIds: actualSessions, repeatShowEqual: true };
     write(bd05);
   }
 
@@ -737,8 +976,9 @@ async function runCase(pack: Pack, ctx: RunContext) {
   await saveDomain.cleanup();
   return { runId: config.runId, case: ctx.caseName, seed32: config.seed32, durationMs: config.durationMs,
     logins: config.logins, policyMode: config.policyMode, warehouse: config.warehouse,
-    foregroundMs: foregroundTotal, gaps, expectedGaps, counters, milestones, terminal: returns[returns.length - 1],
-    returns, cashTimeline, saveReadback, saveFiles, bd05 };
+    foregroundMs: foregroundTotal, frontFishingTotal, gaps, expectedGaps, counters, milestones,
+    terminal, returns, cashTimeline, saveReadback, saveFiles, bd05,
+    terminalStash: stashSummary(terminalAll.items) };
 }
 
 // ---------------------------------------------------------------------------
@@ -770,45 +1010,38 @@ export async function main(args: string[]) {
   assert.equal(dirname(appDir), evidenceRoot, 'run directory must be a direct child of the evidence root');
   claimRunDirectory(appDir);
   writeFileSync(join(appDir, 'reservation.json'),
-    JSON.stringify({ runId: config.runId, case: caseName, seed32: config.seed32,
-      manifestSha256: sha256(readFileSync(manifestPath)), authorizationEvent: manifest.authorizationEvent }) + '\n',
+    stringifyEvidence({ runId: config.runId, case: caseName, seed32: config.seed32,
+      manifestSha256: sha256(readFileSync(manifestPath)), authorizationEvent: manifest.authorizationEvent }),
     { flag: 'wx' });
 
-  const fd = openSync(join(appDir, 'trace.jsonl'), 'wx');
-  const hash = createHash('sha256');
+  const sink = openEvidenceSink(join(appDir, 'trace.jsonl'), manifest.limits.bytesPerRun);
   const started = performance.now();
-  let bytes = 0;
-  const write: Evidence = row => {
-    const line = Buffer.from(JSON.stringify(row) + '\n');
-    assert(bytes + line.length <= manifest.limits.bytesPerRun, 'EVIDENCE_LIMIT_EXCEEDED');
-    assert.equal(writeSync(fd, line), line.length, 'trace write incomplete');
-    bytes += line.length;
-    hash.update(line);
-  };
   const guard = () => {
     assert(performance.now() - started <= manifest.limits.wallMsPerRun, 'WALL_LIMIT_EXCEEDED');
   };
   try {
-    const result = await runCase(pack, { caseName, config, write, guard });
+    const result = await runCase(pack, { caseName, config, write: sink.write, guard });
+    const trace = sink.close();
     const summary = { ...result, status: 'COMPLETE', elapsedMs: Math.round(performance.now() - started),
-      bytes, traceSha256: hash.digest('hex'),
+      bytes: trace.bytes, traceSha256: trace.sha256,
       pack: { contentHash: pack.manifest.contentHash, version: pack.manifest.version,
         experiment: pack.manifest.experiment } };
-    closeSync(fd);
-    writeFileSync(join(appDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', { flag: 'wx' });
-    process.stdout.write(JSON.stringify({ runId: config.runId, status: 'COMPLETE',
-      elapsedMs: summary.elapsedMs, bytes, traceSha256: summary.traceSha256 }) + '\n');
+    writeSummaryFile(join(appDir, 'summary.json'), summary);
+    process.stdout.write(stringifyEvidence({ runId: config.runId, status: 'COMPLETE',
+      elapsedMs: summary.elapsedMs, bytes: trace.bytes, traceSha256: trace.sha256 }));
   } catch (error) {
     const status = error instanceof Error && error.message.includes('LIMIT_EXCEEDED') ? 'BUDGET_EXCEEDED' : 'FAIL';
+    try {
+      sink.write({ kind: 'anomaly', at: performance.now(), status,
+        error: error instanceof Error ? error.stack : String(error) });
+    } catch { /* the trace may already be over its byte budget */ }
+    const trace = sink.close();
     const summary = { runId: config.runId, case: caseName, status,
-      elapsedMs: Math.round(performance.now() - started), bytes,
+      elapsedMs: Math.round(performance.now() - started), bytes: trace.bytes, traceSha256: trace.sha256,
       error: error instanceof Error ? error.stack : String(error) };
-    try { write({ kind: 'anomaly', at: performance.now(), status, error: summary.error }); }
-    catch { /* trace may already be over budget */ }
-    closeSync(fd);
-    writeFileSync(join(appDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', { flag: 'wx' });
-    process.stdout.write(JSON.stringify({ runId: config.runId, status,
-      elapsedMs: summary.elapsedMs, bytes }) + '\n');
+    writeSummaryFile(join(appDir, 'summary.json'), summary);
+    process.stdout.write(stringifyEvidence({ runId: config.runId, status, elapsedMs: summary.elapsedMs,
+      bytes: trace.bytes, traceSha256: trace.sha256 }));
     throw error;
   }
 }
