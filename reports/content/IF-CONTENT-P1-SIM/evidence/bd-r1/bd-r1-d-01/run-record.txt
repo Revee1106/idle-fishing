@@ -1,0 +1,10 @@
+== bd-r1-d-01 run record 2026-12-16 15:58:29 +0800
+command: node apps/simulator/if-content-p1/bd/run.ts --case D
+candidate: f24a14d51f98ae02da017e361452c6cdecc2b3f8
+run.ts sha256: ee7c5848c5b643cf433b079c5016beb3e342549bdf9ec06f8ba48fafa14103e0
+manifest sha256: ee657ba4f2553fb52561bfff20a3795c125ceadaa075ddfa0c11a8ddf9a1c95a
+exit=exit=0
+process wall: 92661 ms
+in-program elapsed: 89855 ms; trace bytes 269128; trace sha256 6830ed4031aae36f2ba312b5ea13ab1fec1dbc69f4cbe258ddff0518adbb2323
+run key consumed: bd-r1-d-01 (single start, no retry)
+gates: 2 distinct sessions/reports, per-gap conservation, stats cross-checks, terminal readback VALID (READBACK_ONLY)
