@@ -164,3 +164,33 @@
 - 2026-12-09（UTC+08:00，时分 UNKNOWN）；原授权 PM002-AUTH-09 / PM002-ROLE-09，Codex 已实际交付并停止，可见模型 GPT-6，精确型号/档位/额度 UNKNOWN。主控已实际核验补档提交 `b96d4bdf2e06183d26106c36de150f3fc6a879bd`、19个新增授权文件、原报告 Git blob 与 7889 字节、冻结规范与报告保护身份及完整具名 refs。详见 [补档主控复核](evidence/freeze/FREEZE_ARCHIVE_MAIN_CONTROL_VERIFICATION.md)。
 - PM-002_FREEZE_ARCHIVE_COMPLETE；原冻结交付报告及必要证据的已知 GITHUB_SYNC_PENDING 解除（以本记录远端核验为准）。正式 main/冻结 `7ec50af5b76b42706cc34e19553c7997dc3a4639` 不变。保留所有 P3、历史缺口、NOT_RUN；无业务授权、无额外 tag。
 - PM003-AUTH-01 原条件授权依赖满足；本事件仅确认前置条件，不代替 PM-003 的正式任务书、实际角色分配、单独 main 导航授权和新会话接手确认。PM-003 启动准备允许按原授权执行；实质验收仍待这些门禁。原授权历史保留，PM-003 权威执行记录转入规范任务分支的 TASK.md/其指定 EVENTS.md，引用本节和 §16，不复制竞争授权。
+
+## 18. 已合入历史分支退役第一批（PM-002-REF-RETIRE-01）
+
+2026-12-16 Asia/Taipei，具体时分 UNKNOWN。负责人原文「批准第一批17个分支清理」。本事件按已生效的 [PM-002 §4.2～4.3](https://github.com/Revee1106/idle-fishing/blob/0aa69bb6def04c666a94092d2dec12091864bca7/reports/project-governance/PM-002/GOVERNANCE_PROTOCOL.md) 登记日常退役操作，沿用 main PROJECT_CONTEXT.md §5.0 的 PM-002 持久入口及本台账，不改协议或冻结历史。授权前 59 个 heads，治理分支 `docs/pm-002` 父提交 `60874b585a9324f0ac11bd87fb6224c41fc8b261`。
+
+- 目的与范围：清理已集成、无独有提交的早期候选、开发与交接引用。下表为唯一授权集合，禁止按名称模式扩展。仅删除对应远端 heads，保留全部提交历史、所有 tags、其他分支与本地工作区。不涵盖第二批、分支合并、历史改写、正式规则、业务、UI 或其他任务状态变更。
+- 职责：原清理执行者未实际接手，曾拟优先 DeepSeek 4.1 Flash 1017。当前会话没有可调用的 DeepSeek，负责人已批准本批清理。由当前 ChatGPT/Codex 会话承担本次范围核定、归档及逐项退役核验，具体模型子档、路由、额度 UNKNOWN。仅本次操作，不变更现有专项角色或独立审核关系。
+- 共同去向：已逐项核对以下原 HEAD 均为 `main`（`0aa69bb6def04c666a94092d2dec12091864bca7`）和已保留的 [baseline/s1-gate01](https://github.com/Revee1106/idle-fishing/tree/6115f52e95866e577ac1424a8be8d8ab74c34253)（`6115f52e95866e577ac1424a8be8d8ab74c34253`）的祖先。保留 `integration/s1-gate01` 同指该基线。[S1 集成记录](https://github.com/Revee1106/idle-fishing/blob/6115f52e95866e577ac1424a8be8d8ab74c34253/reports/integration/S1-GATE-01/INTEGRATION_REPORT.md)。下表链接直接定位各原提交。恢复时可从保留历史按原名和完整 SHA 重建引用，恢复操作另行确认。
+- 终态：各项均已随历史集成保留，不再作为在办任务入口，不改变各轮审核原结论。预检 17 项均未标保护，开放 PR 为 0。当前为授权归档，执行结果待回执。
+- 执行门禁：先提交及远端核验本记录。逐项复核仓库、完整分支名和原 HEAD，发生漂移、保护冲突、无法确认身份或缺失保留依据时停报。完成后独立重查远端，预期只移除表内 17 个引用，剩余 42 个 heads，除本台账追加外其余引用保持。部分执行时列出已完成与剩余，不自动覆盖或复建。
+
+| 原远端分支 | 退役前完整 HEAD 及历史入口 | 状态与去向 |
+|---|---|---|
+| `candidate/be-001` | [`9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3`](https://github.com/Revee1106/idle-fishing/commit/9b5f81a04f2b1447e15d9ef36d18cb70d2d15cf3) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/be-001-rework01` | [`0e21bdf934c0ac74e6d93934496405bbf4d9970b`](https://github.com/Revee1106/idle-fishing/commit/0e21bdf934c0ac74e6d93934496405bbf4d9970b) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/be-001-rework02` | [`4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc`](https://github.com/Revee1106/idle-fishing/commit/4ea4b1c0d1540e406d9a2b8acc94c5834edfb1fc) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/be-001-rework03` | [`14d2f40fba53b5bd1607586a255c42c678a6355a`](https://github.com/Revee1106/idle-fishing/commit/14d2f40fba53b5bd1607586a255c42c678a6355a) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-000-rework06` | [`dda015cbc5ae698f3df406ea8ffbdd7f756332bc`](https://github.com/Revee1106/idle-fishing/commit/dda015cbc5ae698f3df406ea8ffbdd7f756332bc) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-000-rework07` | [`8458cb34362cf3a207eed963355cdfcd6ba36ea7`](https://github.com/Revee1106/idle-fishing/commit/8458cb34362cf3a207eed963355cdfcd6ba36ea7) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-000-rework08` | [`ff6941f013fefd385c904920d69c1b12d43742c6`](https://github.com/Revee1106/idle-fishing/commit/ff6941f013fefd385c904920d69c1b12d43742c6) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-001` | [`b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208`](https://github.com/Revee1106/idle-fishing/commit/b930b71e0ae89bd7c08eb5df2d8fa2f6aeb41208) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-001-rework01` | [`e59922025a16107b6b5019a43f09d090e81190da`](https://github.com/Revee1106/idle-fishing/commit/e59922025a16107b6b5019a43f09d090e81190da) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-001-rework02` | [`5ff399fce381f9e59a09e75b86d15a637c10045c`](https://github.com/Revee1106/idle-fishing/commit/5ff399fce381f9e59a09e75b86d15a637c10045c) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/fe-001-rework03` | [`85964bb6b192854fef3c02a2968bd4905c1f94c9`](https://github.com/Revee1106/idle-fishing/commit/85964bb6b192854fef3c02a2968bd4905c1f94c9) | 候选历史已集成，main 与 S1 基线保留 |
+| `candidate/s1-gate01` | [`d507968925dd19bea773b8e8bea9d574bec0336c`](https://github.com/Revee1106/idle-fishing/commit/d507968925dd19bea773b8e8bea9d574bec0336c) | 候选历史已集成，main 与 S1 基线保留 |
+| `dev/be-001` | [`14d2f40fba53b5bd1607586a255c42c678a6355a`](https://github.com/Revee1106/idle-fishing/commit/14d2f40fba53b5bd1607586a255c42c678a6355a) | 开发历史已集成，main 与 S1 基线保留 |
+| `dev/fe-001` | [`85964bb6b192854fef3c02a2968bd4905c1f94c9`](https://github.com/Revee1106/idle-fishing/commit/85964bb6b192854fef3c02a2968bd4905c1f94c9) | 开发历史已集成，main 与 S1 基线保留 |
+| `feature/fe-000` | [`be62996fae44df24094331d670f6f0ab3741a4f2`](https://github.com/Revee1106/idle-fishing/commit/be62996fae44df24094331d670f6f0ab3741a4f2) | 开发历史已集成，main 与 S1 基线保留 |
+| `r1/be-000` | [`5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355`](https://github.com/Revee1106/idle-fishing/commit/5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355) | 开发历史已集成，main 与 S1 基线保留 |
+| `handoff/be-001-contracts` | [`250f377f9df3ce8d1a4312f097268a51f61965ec`](https://github.com/Revee1106/idle-fishing/commit/250f377f9df3ce8d1a4312f097268a51f61965ec) | 契约交接已集成，main 与 S1 基线保留 |
