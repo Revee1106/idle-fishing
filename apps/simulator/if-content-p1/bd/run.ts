@@ -128,6 +128,15 @@ export function allocation(amount: string, previous: Stats): Stats {
 }
 
 const lexical = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Canonical Nat difference for evidence rows: always a decimal string, never a raw BigInt. */
+export function deltaNat(left: string, right: string): string {
+  return String(BigInt(left) - BigInt(right));
+}
+
+/** Evidence serialization replacer: BigInt values must never reach JSON.stringify raw. */
+export const bigintText = (_key: string, value: unknown): unknown =>
+  typeof value === 'bigint' ? value.toString() : value;
 const byCatch = (a: PublicFish, b: PublicFish) => a.catchAt - b.catchAt || lexical(a.id, b.id);
 
 /** Sellable ordinary fish in catch order; manual-locked and protected fish never enter a batch. */
@@ -619,11 +628,11 @@ async function runCase(pack: Pack, ctx: RunContext) {
       cashTimeline.push({ kind: 'cash-after-offline', login: index, leave, ret });
       const countsAfter = read.statistics().counts;
       write({ kind: 'offline-report', login: index, report,
-        cross: { statsFishingDelta: BigInt(countsAfter.fishingMs) - BigInt(leaveCounts.fishingMs),
+        cross: { statsFishingDelta: deltaNat(countsAfter.fishingMs, leaveCounts.fishingMs),
           reportFishingMs: report.acc.fishingMs,
-          statsGoldInDelta: BigInt(ret.goldIn) - BigInt(leave.goldIn), reportGoldIn: report.acc.goldIn,
-          statsGoldOutDelta: BigInt(ret.goldOut) - BigInt(leave.goldOut), reportGoldOut: report.acc.goldOut,
-          statsXpDelta: BigInt(countsAfter.successes) - BigInt(leaveCounts.successes) } });
+          statsGoldInDelta: deltaNat(ret.goldIn, leave.goldIn), reportGoldIn: report.acc.goldIn,
+          statsGoldOutDelta: deltaNat(ret.goldOut, leave.goldOut), reportGoldOut: report.acc.goldOut,
+          statsSuccessDelta: deltaNat(countsAfter.successes, leaveCounts.successes) } });
       const view = viewSnapshot(read, 'return-before-actions', clock.wallNowMs(), index);
       returns.push(view);
       write(view);
@@ -662,11 +671,11 @@ async function runCase(pack: Pack, ctx: RunContext) {
   {
     const countsAfter = read.statistics().counts;
     write({ kind: 'offline-report', login: 'final', report,
-      cross: { statsFishingDelta: BigInt(countsAfter.fishingMs) - BigInt(leaveCounts.fishingMs),
+      cross: { statsFishingDelta: deltaNat(countsAfter.fishingMs, leaveCounts.fishingMs),
         reportFishingMs: report.acc.fishingMs,
-        statsGoldInDelta: BigInt(ret.goldIn) - BigInt(leave.goldIn), reportGoldIn: report.acc.goldIn,
-        statsGoldOutDelta: BigInt(ret.goldOut) - BigInt(leave.goldOut), reportGoldOut: report.acc.goldOut,
-        statsXpDelta: BigInt(countsAfter.successes) - BigInt(leaveCounts.successes) } });
+        statsGoldInDelta: deltaNat(ret.goldIn, leave.goldIn), reportGoldIn: report.acc.goldIn,
+        statsGoldOutDelta: deltaNat(ret.goldOut, leave.goldOut), reportGoldOut: report.acc.goldOut,
+        statsSuccessDelta: deltaNat(countsAfter.successes, leaveCounts.successes) } });
   }
   const terminal = viewSnapshot(read, 'terminal-before-actions', clock.wallNowMs(), 'final');
   returns.push(terminal);

@@ -1,0 +1,5 @@
+TypeError: Do not know how to serialize a BigInt
+    at JSON.stringify (<anonymous>)
+    at write (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/bd/run.ts:773:35)
+    at runCase (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/bd/run.ts:621:7)
+    at async main (file:///E:/idle-fishing-sim/apps/simulator/if-content-p1/bd/run.ts:783:20)

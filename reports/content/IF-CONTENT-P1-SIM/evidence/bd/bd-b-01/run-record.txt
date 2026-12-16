@@ -1,0 +1,13 @@
+== bd-b-01 run record 2026-12-16 15:14:26 +0800
+command: node apps/simulator/if-content-p1/bd/run.ts --case B
+candidate: c6404fd12e13133bd1bdc2ff7830c2a034cdb9cf
+run.ts sha256: e21b205dc69feee3b28eb831fbf4d754466f3912f991e9ce4a16ba1583e1cb59
+manifest.json sha256: ffd257449564d98512a4436f3b670d2d64a96b61bb4141a02917abd80887da97
+exit=exit=1
+process wall: 5132 ms
+in-program elapsedMs: 3251 (from summary.json)
+trace bytes: 89377 (summary) / 89799 (file)
+failing line: run.ts:621/622 offline-report cross contained raw BigInt deltas
+state before failure: initialize OK, first foreground 6 min OK, onHide OK, first offline onShow OK, reportFor/startedAt/endedAt/allowance OK, reconcileCash gap1 OK; failure at evidence serialization
+temp save domain (retained, not committed): C:\Users\WANGWENJIE10\AppData\Local\Temp\ifp1-bd-mFGGkp
+restart policy: none (no retry, no new key, domain consumed)

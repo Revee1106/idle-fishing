@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import type { PublicFish, ReadApi } from '@idle-fishing/contracts';
 import {
-  allocation, checkTimeConservation, claimRunDirectory, parseBdArguments, protectedTargets,
+  allocation, bigintText, checkTimeConservation, claimRunDirectory, deltaNat, parseBdArguments, protectedTargets,
   purchaseDecision, reconcileCash, saleBatches, validateManifest, warehousePages,
 } from '../../../../../apps/simulator/if-content-p1/bd/run.ts';
 
@@ -160,6 +160,15 @@ test('cash reconciliation detects a one-gold difference in either direction', ()
   assert.throws(() => reconcileCash(0n, 100n, 40n, 61n, 'off'), /does not close/);
   assert.throws(() => reconcileCash(0n, 100n, 40n, 59n, 'off'), /does not close/);
   assert.throws(() => reconcileCash(5n, 100n, 40n, 60n, 'off'), /does not close/);
+});
+
+test('evidence rows never fail serialization on Nat deltas or stray BigInt values', () => {
+  assert.equal(deltaNat('120', '35'), '85');
+  assert.equal(deltaNat('35', '120'), '-85');
+  assert.equal(typeof deltaNat('0', '0'), 'string');
+  const row = { cross: { delta: deltaNat('86', '1'), raw: 7n } };
+  assert.doesNotThrow(() => JSON.stringify(row, bigintText));
+  assert.equal(JSON.parse(JSON.stringify(row, bigintText)).cross.raw, '7');
 });
 
 test('warehouse paging folds 30 fish across ten-item pages and rejects duplicates', async () => {

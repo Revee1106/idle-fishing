@@ -868,3 +868,13 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - **§5 当次确认。** 负责人 2026-12-16 明确确认本次接手未同步事项 NONE，并已归档于 OWNER-BD-EXEC-AUTH-01；唯一预期增量（本预授权事件）已由上述提交覆盖。交付前的实施方案与计划：准备一轮命令（npm ci、build、build:config、build:application、独立 tsc、纯数据测试），最小实现白名单 apps/simulator/if-content-p1/bd/、tests/content/if-content-p1/sim/bd/、本目录 BD_REPORT.md 与 evidence/bd/；候选推送读回后按序执行 B（bd-b-01）→ D（bd-d-01）。
 - **预算。** 准备命令实耗 ≤15 分钟（零建档、零游戏推进）；B、D 各一个新档、一次启动、≤300 秒，串行合计 ≤600 秒含 BD05；新增证据 ≤64 MiB（B/D 各 ≤24 MiB，准备与交付合计 ≤16 MiB）；零重试、零额外模拟域。失败与中断照计。不得借用、重置或补记 CP1 预算。
 - **下一步。** 最小实现与纯数据测试 → 准备命令与配置消费者检查 → 实现候选提交、推送并独立读回 → 依次 B、D → 交付 BD_REPORT.md 后立即停止。独审 UNASSIGNED；任何撤销、缩权、切换或硬失败按任务书停报。准备证据见 evidence/bd/prep/。
+
+## IF-CONTENT-P1-SIM-BD-RUN-01 · 2026-12-16 15:14 +0800 Asia/Taipei
+
+**B 硬失败，D NOT_RUN，交付 BD_REWORK_REQUIRED。** 承接 IF-CONTENT-P1-SIM-BD-EXEC-HANDOFF-01。执行者 DeepSeek 4.1 Flash 1017，范围未变。
+
+- **候选与运行。** 实现候选 c6404fd12e13133bd1bdc2ff7830c2a034cdb9cf 已推送并独立读回（run.ts e21b205d…、manifest ffd257…、tsconfig 1369aa…、测试 4826d1…，本地与远端逐字节一致）。随后按授权执行 `node apps/simulator/if-content-p1/bd/run.ts --case B`：exit=1，进程墙钟 5132 ms，程序内 3251 ms，唯一域 bd-b-01 消耗，证据约 90 KB（trace 89,377 B）。失败前已完成新档 initialize、首次 6 分钟前台、onHide、后台 11.9 h onShow 真实结算、离线报告边界/额度档配对与第一段现金闭合断言；失败点为实现自身证据序列化：`offline-report.cross` 差值携带原始 BigInt，JSON.stringify 抛 TypeError（stack 见 evidence/bd/bd-b-01/stderr.txt）。离线报告 acc 等数据未落盘，构成必要证据缺口。
+- **停止处置。** 按任务书"B 有硬失败或必要证据缺口即停止，D 标 NOT_RUN"：不重试、不重入 bd-b-01、不换键、不新建域；D 未启动。失败数据原样保留。临时存档域 C:\Users\WANGWENJIE10\AppData\Local\Temp\ifp1-bd-mFGGkp 留场未清理、未提交。
+- **返工材料（未运行）。** 修复为 deltaNat 十进制字符串 + 证据序列化 bigintText 兜底，纯数据测试新增守护用例（11/11），类型检查通过。修复候选已随本事件提交，但因"一次启动/零重试/额外域 0"，未再运行；新的 B/D 运行须由负责人另行明确放行并给出新运行键。
+- **预算。** 准备一轮六条命令约 38.7 s（另有约 9 s 开发迭代复核）；B 1 次启动 5.1 s；D 0 次；运行合计 5.1 s / 600 s；新增证据约 0.15 MiB / 64 MiB；零重试、零额外域。CP1 预算未触碰。
+- **交付。** [BD_REPORT.md](BD_REPORT.md) 记录玩家对照表（本批未产出）、BD01～06 逐项状态（BD01 部分/整体不成立、BD02 FAIL、BD03–05 NOT_RUN、BD06 不完整）、失败前可复核观察、预算账与证据索引。状态 BD_REWORK_REQUIRED，不自裁通过。主控预审与负责人裁决待办；独审 UNASSIGNED。
