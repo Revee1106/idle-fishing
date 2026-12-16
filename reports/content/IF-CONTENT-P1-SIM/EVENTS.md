@@ -1218,3 +1218,9 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 **仅授权主控起草契约变更候选与阶段 1 开发任务书。** 依据上条同一回复，接手点 `62345be4c81f09202e59a474e5ac3003353435ba`，main `0aa69bb6def04c666a94092d2dec12091864bca7`，设计 `9b63bef93b4f98ebf52b9bb509753ec1779ec2c4`，配置关闭 `025718fb204b07dab2bcfeeaeb6399b07c9edc16`。实际远端均已核实。延续本会话交接，原、新主控均为本会话 ChatGPT（Codex，GPT-6 自述，子档及额度 UNKNOWN），负责语义取舍、阶段边界、验收设计及本次唯一归档。无可直接调用的 1017 通道，短事务随设计稿归档，避免另行交接。开发、契约映射、独审均 UNASSIGNED，作者不独审本候选。
 - **范围与验收。** 延续 IF-CONTENT-P1-SIM 的 TASK.md 入口，先读回本授权，再在 dev/if-content-p1-sim 的 reports/content/IF-CONTENT-P1-SIM/ 仅追加 EVENTS.md，新增 TRADE_CONTRACT_CANDIDATE_V0.1.md 与 TRADE_STAGE1_TASK.md。候选需给出可审议的接口、状态、拒绝、版本及兼容差异，任务书需能定位输入、责任、文件范围、检查点、正反验收和停止条件。仅文档，普通单父提交，核对差异、远端实际 SHA 和全文后停止；漂移、越权或关键冲突停报。
 - **未授权。** 不修改冻结规范、公共类型、配置、源码、存档、UI、main 或历史材料。不启动开发、运行测试、模拟、调参、分配执行模型、正式独审、冻结、合并或 tag。BD_R1_REWORK_REQUIRED、R2 暂缓、旧 CP1、其余八条及 BE-010 原边界不变。后续另行授权。
+
+## IF-CONTENT-P1-SIM-TRADE-CONTRACT-DRAFT-RESUME-01 · 2026-12-17 06:15 +0800 Asia/Shanghai（登记）
+
+**额度中断后恢复原有两份文稿的起草与归档。** 本次接手点为 dev/if-content-p1-sim `5994b25c5394ac3eb0b2b5cb032e6be265c66ef4`，原授权 IF-CONTENT-P1-SIM-TRADE-CONTRACT-DRAFT-AUTH-01，main `0aa69bb6def04c666a94092d2dec12091864bca7`、设计与配置依赖均已核对未变。负责人于本会话说明「继续，昨天限额了」，针对该 SHA 至本次恢复的未同步撤销、缩权、授权或角色变更及关键决定明确回复「NONE」。按 PM-002 §5 仅恢复本次原范围。
+- 原主控与恢复者均为本对话 ChatGPT（Codex，GPT-6 自述，子档、实际路由及剩余额度 UNKNOWN）。原主控已归档 T1～T3 及起草授权，两稿尚未交付。继续由本会话负责契约与验收取舍、唯一文档写入和远端核验。没有直接调度 1017 通道，随实质设计完成短记录。通过 GitHub 连接器操作，未检查负责人本机工作区。开发、映射、独审仍 UNASSIGNED，作者不得独审。
+- 本条先单独读回。仅按原白名单交付契约候选及阶段 1 任务书，追加交付记录后停止。所有原禁项、独审边界及暂停状态不变，未授权实施或冻结。
