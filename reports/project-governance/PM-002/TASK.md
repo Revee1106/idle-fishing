@@ -194,3 +194,11 @@
 | `feature/fe-000` | [`be62996fae44df24094331d670f6f0ab3741a4f2`](https://github.com/Revee1106/idle-fishing/commit/be62996fae44df24094331d670f6f0ab3741a4f2) | 开发历史已集成，main 与 S1 基线保留 |
 | `r1/be-000` | [`5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355`](https://github.com/Revee1106/idle-fishing/commit/5bcc9accfe6dfd60e0da0de0fa44bde9dc88f355) | 开发历史已集成，main 与 S1 基线保留 |
 | `handoff/be-001-contracts` | [`250f377f9df3ce8d1a4312f097268a51f61965ec`](https://github.com/Revee1106/idle-fishing/commit/250f377f9df3ce8d1a4312f097268a51f61965ec) | 契约交接已集成，main 与 S1 基线保留 |
+
+## 19. 第一批退役完成回执（PM-002-REF-RETIRE-01-RECEIPT）
+
+2026-12-16 Asia/Taipei，具体时分 UNKNOWN。[授权清单及回退定位](https://github.com/Revee1106/idle-fishing/commit/42f2276bbeb7fce374cc87f2155262474dabb924) 经 GitHub 读回后执行。当前会话通过 GitHub 仓库分支管理界面按 §18 的 17 个完整名称逐项移除，按批核验。仅操作远端引用，不改本地工作区。
+
+- 完成 17/17，候选 12、开发及交接 5。远端 heads 实际 59 → 58 → 52 → 46 → 42。GitHub branches 和 Git refs 两次查询均为 42 项且逐名逐 SHA 一致。原清单 17 项全部不存在，未出现额外删除或新增分支。
+- 回执写入前与原快照比较，除本治理分支授权归档外，其余保留的 41 个分支均同名同 SHA，3 个标签均未变。main 仍为 `0aa69bb6def04c666a94092d2dec12091864bca7`，`dev/if-content-p1-sim` 仍为 `5ad31df832d2ab27468572c3e92edc3a07cc55ab`。恢复映射见 §18，历史提交仍由 main 和 S1 标签保留。
+- 本批清理结束。第二批未授权、未执行。无其他任务状态、角色或权限调整。回执提交 SHA 和最终远端状态由提交后独立读回确认。
