@@ -1,0 +1,87 @@
+# P1-R3 company-host row-level reconciliation (population = committed host-record-extraction.txt, 80 rows)
+# verification: every row re-matched to raw tool.shell.started/finished by exact start ts and tool_call_id;
+#               recomputed wall == committed ms for all 80 rows (0 mismatches); global interval overlap = 0.
+# columns: start | committed_ms | tag | status | node_exec | git | internal_counted_ms | note
+
+2026-12-16T09:06:36.218 | 9418 | UH | success | EXEC | - | - | 
+2026-12-16T09:09:09.650 | 9979 | UH | error | EXEC | g | - | status=error: exit≠0 expected (trailing grep no-match/subcommand)
+2026-12-16T09:09:50.221 | 1996 | UH | success | EXEC | - | - | 
+2026-12-16T09:10:34.581 | 6790 | UH | success | EXEC | - | - | 
+2026-12-16T09:11:29.984 | 2902 | UH | success | EXEC | - | - | 
+2026-12-16T09:12:06.956 | 2108 | UH | success | EXEC | - | - | 
+2026-12-16T09:12:40.403 | 1583 | UH | success | EXEC | - | - | 
+2026-12-16T09:35:53.574 | 2059 | UH | success | EXEC | - | - | 
+2026-12-16T09:36:19.659 | 5090 | UH | success | EXEC | - | - | 
+2026-12-16T09:39:57.642 | 6906 | UH | success | EXEC | - | - | 
+2026-12-16T09:41:08.769 | 8219 | UH | success | EXEC | - | - | 
+2026-12-16T09:41:55.856 | 3186 | UH | success | EXEC | - | - | 
+2026-12-16T09:42:35.372 | 4468 | UH | success | EXEC | - | - | 
+2026-12-16T09:43:06.304 | 15178 | UH | success | EXEC | - | - | 
+2026-12-16T09:47:36.198 | 7764 | UH | success | EXEC | - | - | 
+2026-12-16T09:48:13.994 | 9956 | UH | success | EXEC | - | - | 
+2026-12-16T09:49:26.996 | 8722 | UH | success | EXEC | g | - | 
+2026-12-16T09:50:15.346 | 2484 | UH | error | text | - | - | status=error: exit≠0; exact cause UNKNOWN (short-lived RED setup step)
+2026-12-16T09:52:23.324 | 3669 | UH | error | EXEC | - | - | status=error: exit≠0 by design (red scripts set exit=1 after confirming defect)
+2026-12-16T09:52:59.000 | 7240 | UH | success | EXEC | - | - | 
+2026-12-16T09:54:31.098 | 2153 | UH | success | EXEC | - | - | 
+2026-12-16T09:55:50.124 | 4224 | UH | success | EXEC | - | - | 
+2026-12-16T09:57:29.536 | 1785 | UH | success | EXEC | - | - | 
+2026-12-16T09:59:07.873 | 5352 | UH | success | EXEC | - | - | 
+2026-12-16T09:59:51.767 | 3107 | UH | success | EXEC | - | - | 
+2026-12-16T10:00:04.690 | 16772 | TH | success | EXEC | g | 13,688 (cp1 tsc 4,296 + s2 tsc 5,024 + r1-cp1 4,368) | 
+2026-12-16T10:00:54.087 | 5712 | TH | success | EXEC | - | 2,565 (s2.test 644 + s1.test 1,247 + registration 674) | 
+2026-12-16T10:01:28.354 | 16546 | TH | success | EXEC | - | 11,252 (RED+GREEN harness rerun) | 
+2026-12-16T10:03:36.754 | 3313 | XH | success | EXEC | - | - | 
+2026-12-16T10:04:49.491 | 4279 | UH | success | EXEC | g | - | 
+2026-12-16T10:05:37.787 | 7223 | UH | success | EXEC | g | - | 
+2026-12-16T10:07:01.362 | 30003 | UH | success | EXEC | g | - | 
+2026-12-16T10:07:59.723 | 14196 | UH | success | EXEC | g | - | 
+2026-12-16T10:08:47.632 | 4931 | UH | success | EXEC | - | - | 
+2026-12-16T11:08:22.110 | 2925 | UH | error | EXEC | g | - | status=error: exit≠0; exact cause UNKNOWN (short-lived capture step)
+2026-12-16T11:08:48.789 | 9134 | UH | success | EXEC | g | - | 
+2026-12-16T11:11:09.906 | 33454 | XH | success | text | g | - | 
+2026-12-16T11:12:35.438 | 4360 | UH | success | EXEC | g | - | 
+2026-12-16T11:13:58.333 | 2535 | UH | success | EXEC | - | - | 
+2026-12-16T11:14:19.300 | 1948 | UH | success | EXEC | - | - | 
+2026-12-16T11:14:37.049 | 1612 | UH | success | EXEC | - | - | 
+2026-12-16T11:15:03.274 | 5621 | XH | success | EXEC | - | - | 
+2026-12-16T11:27:38.289 | 6381 | UH | success | EXEC | - | - | 
+2026-12-16T11:31:49.152 | 3942 | UH | success | EXEC | - | - | 
+2026-12-16T11:32:01.802 | 4006 | UH | success | EXEC | - | - | 
+2026-12-16T11:32:56.321 | 9150 | XH | success | EXEC | - | - | 
+2026-12-16T11:33:26.257 | 121945 | UH | success | EXEC | - | - | 121,945ms: foreground limit 120s then moved to background, host-regained, TaskStop later; status success; no overlap with next rows
+2026-12-16T11:36:12.450 | 5186 | UH | success | EXEC | - | - | 
+2026-12-16T11:36:23.761 | 4076 | UH | success | EXEC | - | - | 
+2026-12-16T11:36:33.852 | 3359 | UH | success | EXEC | - | - | 
+2026-12-16T11:36:48.373 | 5416 | UH | success | EXEC | - | - | 
+2026-12-16T11:38:03.981 | 8821 | UH | success | EXEC | - | - | 
+2026-12-16T11:38:27.964 | 6936 | UH | success | EXEC | - | - | 
+2026-12-16T11:38:57.702 | 6331 | UH | success | EXEC | - | - | 
+2026-12-16T11:39:16.923 | 10787 | UH | success | EXEC | - | - | 
+2026-12-16T11:39:49.544 | 8000 | UH | success | EXEC | - | - | 
+2026-12-16T11:40:14.502 | 22604 | UH | success | EXEC | - | - | 
+2026-12-16T11:41:28.367 | 8388 | UH | success | EXEC | g | - | 
+2026-12-16T11:41:51.126 | 9649 | UH | success | EXEC | g | - | 
+2026-12-16T11:42:15.491 | 1872 | UH | success | EXEC | - | - | 
+2026-12-16T11:42:42.581 | 3125 | UH | success | EXEC | g | - | 
+2026-12-16T11:42:53.447 | 3141 | UH | success | EXEC | - | - | 
+2026-12-16T11:44:04.871 | 5194 | UH | success | EXEC | - | - | 
+2026-12-16T11:44:39.107 | 2086 | UH | success | EXEC | - | - | 
+2026-12-16T11:44:54.714 | 14003 | TH | success | EXEC | g | 11,424 (cp1 tsc 4,841 + s2 tsc 4,303 + r1-cp1 2,280) | 
+2026-12-16T11:45:26.637 | 6510 | TH | success | EXEC | g | 2,465 (s2.test 769 + s1.test 1,042 + registration 654) | 
+2026-12-16T11:45:50.847 | 9066 | TH | success | EXEC | - | 4,069 (RED harness rerun; validate/budget in same shell untimed) | 
+2026-12-16T11:46:58.074 | 4200 | TH | success | EXEC | g | none (text-match only; utility grep, no internal timing) | TH by text-match only: pure grep utility, no node exec, no internal timing
+2026-12-16T11:48:10.922 | 1792 | UH | success | EXEC | - | - | 
+2026-12-16T11:48:24.808 | 3215 | UH | success | EXEC | - | - | 
+2026-12-16T11:49:10.147 | 32209 | UH | success | EXEC | g | - | 
+2026-12-16T11:51:20.071 | 10392 | UH | success | EXEC | g | - | 
+2026-12-16T11:51:39.928 | 6603 | UH | success | EXEC | g | - | 
+2026-12-16T12:47:28.369 | 4393 | UR3 | success | EXEC | - | - | 
+2026-12-16T12:49:28.885 | 10614 | UR3 | success | EXEC | - | - | 
+2026-12-16T12:51:10.998 | 1642 | UR3 | success | EXEC | - | - | 
+2026-12-16T12:53:37.255 | 2384 | UR3 | success | text | g | - | 
+2026-12-16T12:54:07.916 | 1480 | TR3 | success | EXEC | - | - | false-timed: embedded script text contains t0= pattern; NOT internally timed; NOT in 27,505/17,958; previously uncounted
+2026-12-16T12:57:10.270 | 1383 | TR3 | success | EXEC | - | - | false-timed: embedded script text contains t0= pattern; NOT internally timed; NOT in 27,505/17,958; previously uncounted
+2026-12-16T12:57:30.752 | 11642 | UR3 | success | EXEC | g | - | node-class flag from echoed text (git ff/capture shell); wall already ledgered in fixed UR3 row (conservative inclusion kept)
+
+# tag sums (committed): UH 524940 | XH 51538 | TH 72809 | UR3 30675 | TR3 2863 | total 682825

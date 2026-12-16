@@ -1,0 +1,802 @@
+[
+ {
+  "start": "2026-12-16T09:06:36.218+08:00",
+  "end": "2026-12-16T09:06:45.636+08:00",
+  "msCommitted": 9418,
+  "msRecomputed": 9418,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_AEtHItXkYDT7gVWredAz1218",
+  "cmd": "cd /e/idle-fishing-sim && node -v && npm -v 2>/dev/null | head -1; ls node_modules/.bin/ 2>/dev/null | head -5; node node_modules/typescript/bin/tsc --version 2>/dev/null; echo \"=== disk ===\"; df -h /e 2>/dev/null | tail -1; echo \"=== git ver ===\"; git --version"
+ },
+ {
+  "start": "2026-12-16T09:09:09.650+08:00",
+  "end": "2026-12-16T09:09:19.629+08:00",
+  "msCommitted": 9979,
+  "msRecomputed": 9979,
+  "tag": "UH",
+  "status": "error",
+  "toolCallId": "call_00_QMbbikGQ63QdMDBCxJV88530",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo \"# P1-R1 R0 accounting: original E01 attempt-1 abort (read-only re-verification)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo \"## manifest and codeFingerprint (fixed identity)\"; echo '$ git show 29169b3:...manifest.json | sha256sum'; git show 29169b399b3cd25ca19949f3887698a685490d7b:apps/simulator/if-content-p1/s2/r1/cp1/manifest.json | sha256sum; echo '$ sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json'; sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; echo '$ node run.ts registration (compute current codeFingerprint, no execution)'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration 2>&1 | head -c 400; echo; echo; echo \"## budget ledger (original line preserved; blob d2c38fae)\"; echo '$ git rev-parse HEAD:...budget-ledger.jsonl'; git rev-parse HEAD:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; echo '$ cat budget-ledger.jsonl'; cat reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; echo; echo \"## aborted attempt file inventory (bytes >= git blob size)\"; cd reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/runs/cp1-e01.attempt1-aborted; find . -type f | sort | while read f; do printf \"%8d  %s\\n\" \"$(stat -c %s \"$f\")\" \"$f\"; done; echo; echo \"sum bytes:\"; find . -type f -exec stat -c %s {} \\; | awk '{s+=$1} END {print s}'; echo; echo \"## original ledger recorded evidenceBytes vs actual\"; echo \"recorded=8000 actual_runs_dir=$(find . -type f -exec stat -c %s {} \\; | awk '{s+=$1} END {print s}') delta=+$(($(find . -type f -exec stat -c %s {} \\; | awk '{s+=$1} END {print s}')-8000))\"; echo; echo \"## pure static checks actual wall (from p1/p1-static-checks.txt)\"; echo \"tsc cp1=1411ms tsc s2=1602ms r1-cp1.test=530ms s2.test=437ms s1.test=522ms sum=4502ms\"; echo; echo \"## second supervise analysis (static code path, current tree 17cf3de)\"; echo \"run.ts supervise(): mkdir unitDir -> checkFreeSpace -> assertBudgetProjection -> spawnSync(worker) -> then writeFileSync supervisor.json {flag:'wx'}\"; echo \"run.ts runPairUnit(): mkdir unitDir -> writeFileSync reserved.json {flag:'wx'} BEFORE checkFreeSpace/EvidenceWriter/diskFiles\"; echo \"=> second supervise spawns one worker (spawn precedes wx receipt); worker exits at reserved.json EEXIST\"; echo \"   before any temp domain directory or game write is created; supervisor then throws at supervisor.json EEXIST.\"; echo \"   Observed residue: exactly two disk domains (ref/obs, generation=1), one obs-trace.jsonl, one ledger line.\"; echo \"   Second supervise/worker wall: UNKNOWN (no supervisor.json/stdout/stderr preserved; wx receipt failed).\"; echo \"   Not counted as zero; game/virtual/terminal/domain consumption of that spawn: 0 (verified: no third domain, unchanged ledger/trace hashes).\"; echo; echo \"## residual error directories\"; echo \"apps/reports: absent; repo tmp: absent; E:/idle-fishing-sim-tmp: absent (checked in r0-workspace.txt)\"; } > $E/r0-accounting.txt; tail -20 $E/r0-accounting.txt"
+ },
+ {
+  "start": "2026-12-16T09:09:50.221+08:00",
+  "end": "2026-12-16T09:09:52.217+08:00",
+  "msCommitted": 1996,
+  "msRecomputed": 1996,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_fdymwjQnVaKtR2lEiWI00344",
+  "cmd": "cd /e/idle-fishing-sim && ls reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration 2>&1 | head -c 300; echo; echo \"EXIT=$?\""
+ },
+ {
+  "start": "2026-12-16T09:10:34.581+08:00",
+  "end": "2026-12-16T09:10:41.371+08:00",
+  "msCommitted": 6790,
+  "msRecomputed": 6790,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_uIp9uJghkRZod8wwx9rN6778",
+  "cmd": "cd /e/idle-fishing-sim && cat reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/r0-accounting.txt | tail -22; echo; echo \"=== registration full fp ===\"; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | grep -o '\"codeFingerprint\":\"[0-9a-f]*\"'"
+ },
+ {
+  "start": "2026-12-16T09:11:29.984+08:00",
+  "end": "2026-12-16T09:11:32.886+08:00",
+  "msCommitted": 2902,
+  "msRecomputed": 2902,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_xHgLTzaxQi932Uqq1rVx5659",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo \"# P1-R1 R0 handoff: platform, toolchain, resources\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo '$ node -v'; node -v; echo '$ npm -v'; npm -v; echo '$ node node_modules/typescript/bin/tsc --version'; node node_modules/typescript/bin/tsc --version; echo '$ git --version'; git --version; echo; echo '$ df -h /e (raw)'; df -h /e; echo; echo '$ uname -a'; uname -a; echo; echo \"# host/OS: $(cmd //c ver 2>/dev/null | tr -d '\\r' | head -1)\"; echo \"# owner-declared executor: DeepSeek 4.1 Flash 1017; host Qoder Desktop (QoderCN agent, Git Bash); quota: available (owner), exact balance UNKNOWN;\"; echo \"# routing/sub-tier instance id: UNKNOWN (not exposed by host).\"; } > $E/r0-environment.txt; cat $E/r0-environment.txt"
+ },
+ {
+  "start": "2026-12-16T09:12:06.956+08:00",
+  "end": "2026-12-16T09:12:09.064+08:00",
+  "msCommitted": 2108,
+  "msRecomputed": 2108,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_HAgThXjzccaGq7KhDGBZ7001",
+  "cmd": "cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && printf '%s\\n' '{\"unit\":\"E01#attempt1-aborted\",\"runId\":\"cp1-e01\",\"kind\":\"correction\",\"domains\":0,\"virtualMs\":0,\"replayVirtualMs\":0,\"shadowVirtualMs\":0,\"terminals\":0,\"replayTerminals\":0,\"shadowTerminals\":0,\"wallMs\":0,\"evidenceBytes\":14914,\"searchWords\":0,\"note\":\"R0 correction (append-only): recorded 8000 B vs actual preserved runs/cp1-e01.attempt1-aborted bytes 22914 B; delta +14914. Source: git blobs @ df58878 and evidence/s2-a-r1/cp1/p1-r1/r0-accounting.txt. Original 8000 B line kept; total not double-counted.\"}' >> $L && printf '%s\\n' '{\"unit\":\"P1#static-checks\",\"runId\":\"none\",\"kind\":\"correction\",\"domains\":0,\"virtualMs\":0,\"replayVirtualMs\":0,\"shadowVirtualMs\":0,\"terminals\":0,\"replayTerminals\":0,\"shadowTerminals\":0,\"wallMs\":4502,\"evidenceBytes\":0,\"searchWords\":0,\"note\":\"R0 correction (append-only): actual pure static-check and unit-test wall from evidence/s2-a-r1/cp1/p1/p1-static-checks.txt (tsc 1411+1602 ms; r1-cp1.test 530; s2.test 437; s1.test 522) was never ledgered. Counts toward the 1800000 ms cumulative wall. Second-supervise wall UNKNOWN (no receipt preserved) and deliberately not counted as zero.\"}' >> $L && cat $L && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -20"
+ },
+ {
+  "start": "2026-12-16T09:12:40.403+08:00",
+  "end": "2026-12-16T09:12:41.986+08:00",
+  "msCommitted": 1583,
+  "msRecomputed": 1583,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_axCL6lMRpvmCqzgQq8VT1880",
+  "cmd": "cd /e/idle-fishing-sim && node -e \"const fs=require('node:fs');const rows=fs.readFileSync('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl','utf8').split('\\n').filter(Boolean).map(JSON.parse);const t=rows.reduce((s,r)=>({domains:s.domains+r.domains,virtualMs:s.virtualMs+r.virtualMs,terminals:s.terminals+r.terminals,replayTerminals:s.replayTerminals+r.replayTerminals,shadowTerminals:s.shadowTerminals+r.shadowTerminals,wallMs:s.wallMs+r.wallMs,evidenceBytes:s.evidenceBytes+r.evidenceBytes,searchWords:s.searchWords+r.searchWords,replayVirtualMs:s.replayVirtualMs+r.replayVirtualMs,shadowVirtualMs:s.shadowVirtualMs+r.shadowVirtualMs}),{domains:0,virtualMs:0,terminals:0,replayTerminals:0,shadowTerminals:0,wallMs:0,evidenceBytes:0,searchWords:0,replayVirtualMs:0,shadowVirtualMs:0});console.log(JSON.stringify(t))\"; date +\"%Y-%m-%dT%H:%M:%S%z\""
+ },
+ {
+  "start": "2026-12-16T09:35:53.574+08:00",
+  "end": "2026-12-16T09:35:55.633+08:00",
+  "msCommitted": 2059,
+  "msRecomputed": 2059,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_TJzB4ZfWwuPv17aoP37e3305",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/manifest-new.json 2>/tmp/manifest-err.txt; echo \"EXIT=$?\"; head -c 400 /tmp/manifest-new.json; echo; head -5 /tmp/manifest-err.txt"
+ },
+ {
+  "start": "2026-12-16T09:36:19.659+08:00",
+  "end": "2026-12-16T09:36:24.749+08:00",
+  "msCommitted": 5090,
+  "msRecomputed": 5090,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_hll91jpt1xpEv9gVILMb0133",
+  "cmd": "cd /e/idle-fishing-sim && cp /tmp/manifest-new.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.json && node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -50; echo \"TSC_EXIT=$?\""
+ },
+ {
+  "start": "2026-12-16T09:39:57.642+08:00",
+  "end": "2026-12-16T09:40:04.548+08:00",
+  "msCommitted": 6906,
+  "msRecomputed": 6906,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_heJ8GgmTidZIGQGCnBpC1273",
+  "cmd": "cd /e/idle-fishing-sim && node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -30; echo \"TSC_EXIT=${PIPESTATUS[0]}\""
+ },
+ {
+  "start": "2026-12-16T09:41:08.769+08:00",
+  "end": "2026-12-16T09:41:16.988+08:00",
+  "msCommitted": 8219,
+  "msRecomputed": 8219,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_CA7TIE2uFMPIvkIW4ZU98961",
+  "cmd": "cd /e/idle-fishing-sim && node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -30; echo \"TSC_EXIT=${PIPESTATUS[0]}\""
+ },
+ {
+  "start": "2026-12-16T09:41:55.856+08:00",
+  "end": "2026-12-16T09:41:59.042+08:00",
+  "msCommitted": 3186,
+  "msRecomputed": 3186,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_9fvIPzfFhN1xMj8lnHiG1027",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | tail -40"
+ },
+ {
+  "start": "2026-12-16T09:42:35.372+08:00",
+  "end": "2026-12-16T09:42:39.840+08:00",
+  "msCommitted": 4468,
+  "msRecomputed": 4468,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_PwSRiKDsV9rs0iOHjMhL7457",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✔|✖|ℹ (pass|fail))\" | head -40"
+ },
+ {
+  "start": "2026-12-16T09:43:06.304+08:00",
+  "end": "2026-12-16T09:43:21.482+08:00",
+  "msCommitted": 15178,
+  "msRecomputed": 15178,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_WxWYmAMkAJVHu9WAjffv1178",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -B2 -A12 \"✖ audit rebuilds\\|✖ audit rejects duplicate, missing\\|✖ audit rejects decision-chain\\|✖ budget ledger\" | head -80"
+ },
+ {
+  "start": "2026-12-16T09:47:36.198+08:00",
+  "end": "2026-12-16T09:47:43.962+08:00",
+  "msCommitted": 7764,
+  "msRecomputed": 7764,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_qwXAA0ZqG0F8UOPVpT4p9151",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✔|✖|ℹ (pass|fail))\" | head -30"
+ },
+ {
+  "start": "2026-12-16T09:48:13.994+08:00",
+  "end": "2026-12-16T09:48:23.950+08:00",
+  "msCommitted": 9956,
+  "msRecomputed": 9956,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_tYZmyHBlnclLYUyA4mzp3961",
+  "cmd": "cd /e/idle-fishing-sim && echo \"=s2 tsc=\"; node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit 2>&1 | head -10; echo \"EXIT=$?\"; echo \"=s2 tests=\"; node --test tests/content/if-content-p1/sim/s2/s2.test.ts 2>&1 | grep -E \"^(✖|ℹ (pass|fail))\" | head -6; echo \"=s1 tests=\"; node --test tests/content/if-content-p1/sim/s1.test.ts 2>&1 | grep -E \"^(✖|ℹ (pass|fail))\" | head -6"
+ },
+ {
+  "start": "2026-12-16T09:49:26.996+08:00",
+  "end": "2026-12-16T09:49:35.718+08:00",
+  "msCommitted": 8722,
+  "msRecomputed": 8722,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_oLpqs6cmeafFZCUTAMfu2758",
+  "cmd": "cd /e/idle-fishing-sim && RED=/e/idle-fishing-cp1-red && rm -rf $RED && mkdir -p $RED/apps/simulator/if-content-p1/s2/r1/cp1 && printf '{\"name\":\"cp1-red-harness\",\"private\":true,\"type\":\"module\"}\\n' > $RED/package.json && node -e \"require('node:fs').symlinkSync('E:/idle-fishing-sim/node_modules','E:/idle-fishing-cp1-red/node_modules','junction')\" && for f in apps/simulator/if-content-p1/fixed.ts apps/simulator/if-content-p1/s2/domain.ts apps/simulator/if-content-p1/s2/observation.ts apps/simulator/if-content-p1/s2/r1/cp1/run.ts apps/simulator/if-content-p1/s2/r1/cp1/pair.ts apps/simulator/if-content-p1/s2/r1/cp1/trace.ts apps/simulator/if-content-p1/s2/r1/cp1/c06.ts apps/simulator/if-content-p1/s2/r1/cp1/cases.ts apps/simulator/if-content-p1/s2/r1/cp1/hash.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts apps/simulator/if-content-p1/s2/r1/cp1/repository.ts; do mkdir -p \"$RED/$(dirname $f)\"; git show a691a06e47e3a84b88c9599bab9a6f66e64b4dd7:$f > \"$RED/$f\"; done && ls $RED/apps/simulator/if-content-p1/s2/r1/cp1/ && node $RED/apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -5"
+ },
+ {
+  "start": "2026-12-16T09:50:15.346+08:00",
+  "end": "2026-12-16T09:50:17.830+08:00",
+  "msCommitted": 2484,
+  "msRecomputed": 2484,
+  "tag": "UH",
+  "status": "error",
+  "toolCallId": "call_00_bSATbs0IzHHvirWTpZmx6683",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && mkdir -p $E/red && cat > $RED/red-f01.mjs << 'EOF'\n// RED F01: reproduce the pre-fix comparator crash that aborted E01 attempt-1.\n// Old code: pair.ts #compareCalls unconditionally called canonicalHash(context) -> hash.ts stableStringify\nimport { canonicalHash } from './apps/simulator/if-content-p1/s2/r1/cp1/hash.ts';\nconsole.log('$ node red-f01.mjs (old cp1 hash.ts @ a691a06 tree)');\ntry {\n  canonicalHash(undefined);\n  console.log('UNEXPECTED: no throw');\n} catch (error) {\n  console.log('THROWN:', error.constructor.name + ':', error.message);\n  console.log('RED confirmed: the old comparator crashes on undefined context (the archived worker.stderr TypeError).');\n  process.exitCode = 1;\n}\nEOF\ncat > $RED/red-f02.mjs << 'EOF'\n// RED F02: old five-level root resolves evidenceRoot to apps/reports, not the repo evidence tree.\nimport { root, evidenceRoot } from './apps/simulator/if-content-p1/s2/r1/cp1/run.ts';\nconst expected = 'E:\\\\idle-fishing-sim\\\\reports\\\\content\\\\IF-CONTENT-P1-SIM\\\\evidence\\\\s2-a-r1\\\\cp1';\nconsole.log('old root          =', root);\nconsole.log('old evidenceRoot  =', evidenceRoot);\nconsole.log('expected evidence =', expected);\nif (evidenceRoot.toLowerCase() !== expected.toLowerCase()) {\n  console.log('RED confirmed: evidence root escapes to', evidenceRoot);\n  process.exitCode = 1;\n}\nEOF\ncat > $RED/red-f03.mjs << 'EOF'\n// RED F03: old assertBudgetProjection ignores virtual time, terminals and evidence in its plan.\nimport { assertBudgetProjection } from './apps/simulator/if-content-p1/s2/r1/cp1/run.ts';\nconst prior = [{ unit: 'x', runId: 'x', domains: 15, virtualMs: 122400000, replayVirtualMs: 0, shadowVirtualMs: 0,\n  terminals: 8300, replayTerminals: 0, shadowTerminals: 0, wallMs: 0, evidenceBytes: 0, searchWords: 0 }];\ntry {\n  assertBudgetProjection(prior, { domains: 2, wallMs: 1 });\n  console.log('RED confirmed: projecting past the virtual/terminal caps did NOT throw in the old gate');\n  process.exitCode = 1;\n} catch (error) {\n  console.log('UNEXPECTED throw:', error.message);\n}\nEOF\ncat > $RED/red-f04.mjs << 'EOF'\n// RED F04: old whole-case replay compared structurally different shapes:\n// replay.settled[i] = {attemptId, settlement, stateHash} vs observedSettlements[i] = {attemptId, settlement}\nimport { canonicalHash } from './apps/simulator/if-content-p1/s2/r1/cp1/hash.ts';\nconst settlement = { attemptId: 'cp1:attempt:1', at: 10, outcome: 'SUCCESS', xp: '3', goldDelta: '5', referenceBaitGold: '0' };\nconst replayShape = { attemptId: settlement.attemptId, settlement, stateHash: 'abc123' };\nconst observedShape = { attemptId: settlement.attemptId, settlement };\nconsole.log('replay hash  =', canonicalHash(replayShape));\nconsole.log('observed hash=', canonicalHash(observedShape));\nif (canonicalHash(replayShape) !== canonicalHash(observedShape)) {\n  console.log('RED confirmed: identical settlements never compare equal under the old replay schema');\n  process.exitCode = 1;\n}\nEOF\ncat > $RED/red-f05.mjs << 'EOF'\n// RED F05: (a) old terminalState wrote undefined for an offset-0 stream that did not exist yet;\n// (b) old searchStream advanced 3/5 words per candidate window (offsets 0,3,6,...), so a target at\n//     offset 1 or 2 was silently skipped. (b) replicates the old six-line loop verbatim from c06.ts@29169b3.\nimport { canonicalHash } from './apps/simulator/if-content-p1/s2/r1/cp1/hash.ts';\nimport { terminalState } from './apps/simulator/if-content-p1/s2/r1/cp1/c06.ts';\nimport { randomApi, STREAM_SPECIES, STREAM_INDIVIDUAL } from '@idle-fishing/game-core/random';\nconst probe = { startState: { rng: { algorithm: 'XOSHIRO128SS_V1', streams: {} } } };\nconst findings = {\n  species: { offset: 0, word: 0, populationId: 'p' },\n  individual: { offset: 0, words: [0, 0, 0], grade: 'NORMAL', weightG: 1, colorId: 'normal' },\n  capture: { offset: 0, words: [0, 0, 0, 0, 0], firstFailure: null, physicalPass: true }, words: 0, wallMs: 0,\n};\ntry {\n  const built = terminalState(probe, findings);\n  canonicalHash(built);\n  console.log('UNEXPECTED: old terminalState/canonicalHash survived');\n} catch (error) {\n  console.log('(a) THROWN:', error.message);\n  console.log('RED confirmed: offset-0 streams became undefined entries and canonicalHash crashed');\n  process.exitCode = 1;\n}\n// (b) verbatim old loop from c06.ts searchStream(): window advances by wordsPerTest, not 1.\nconst oldSearch = (state, rootSeed, stream, wordsPerTest, test) => {\n  let current = state; let offset = 0;\n  for (;;) {\n    const words = []; let cursor = current;\n    for (let index = 0; index < wordsPerTest; index++) {\n      const sample = randomApi.next(cursor, rootSeed, stream);\n      words.push(sample.u); cursor = sample.state;\n    }\n    if (test(words)) return { offset, words };\n    current = cursor; offset++;\n    if (offset > 9999) return undefined;\n  }\n};\nlet cursor = { algorithm: 'XOSHIRO128SS_V1', streams: {} };\nconst w = [];\nfor (let i = 0; i < 6; i++) { const s = randomApi.next(cursor, 89, STREAM_INDIVIDUAL); w.push(s.u); cursor = s.state; }\nconst hit = oldSearch({ algorithm: 'XOSHIRO128SS_V1', streams: {} }, 89, STREAM_INDIVIDUAL, 3,\n  words => words[0] === w[1] && words[1] === w[2] && words[2] === w[3]);\nconsole.log('(b) old step-3 search for the window starting at offset 1 (words[1..3]):', hit === undefined ? 'NOT FOUND' : 'found at ' + hit.offset);\nif (hit === undefined) {\n  console.log('RED confirmed: the old stride-3 search skipped offsets 1 and 2');\n  process.exitCode = 1;\n}\nEOF\ncat > $RED/red-f06.mjs << 'EOF'\n// RED F06: old auditDomain had no completion flag and treated same-time duplicate check by timestamp.\nimport { auditDomain } from './apps/simulator/if-content-p1/s2/r1/cp1/trace.ts';\nconst assets = (gold, goldIn, goldOut, xp, terminal) => ({ gold, goldIn, goldOut, xp, terminal, points: '0', unspent: '0', claims: 0 });\nconst start = assets('0', '0', '0', '0', '0');\nconst moved = assets('5', '5', '0', '0', '0');\nconst tail = [\n  { kind: 'candidate', domainId: 'obs', event: 1, origin: 'COMMAND', before: start, after: moved,\n    entries: [{ id: 'g1', at: 1, delta: '5', balanceAfter: '5', reason: 'SALE' }] },\n];\nconst auditTail = auditDomain('obs', tail);\nconsole.log('(a) old audit of a trailing undecided candidate: complete =', auditTail.complete);\nif (auditTail.complete !== false) {\n  console.log('RED confirmed: the old audit silently accepted a partial trace (no completion signal)');\n  process.exitCode = 1;\n}\nconst twoAttempts = [\n  { kind: 'candidate', domainId: 'obs', event: 1, origin: 'SETTLEMENT', before: start, after: moved,\n    entries: [], settlement: { attemptId: 'e:attempt:1', at: 5, outcome: 'SUCCESS', xp: '0', goldDelta: '0', referenceBaitGold: '0' } },\n  { kind: 'confirmed', domainId: 'obs', afterEvent: 0, through: 1, assets: moved },\n  { kind: 'candidate', domainId: 'obs', event: 2, origin: 'SETTLEMENT', before: moved, after: moved,\n    entries: [], settlement: { attemptId: 'e:attempt:2', at: 5, outcome: 'SUCCESS', xp: '0', goldDelta: '0', referenceBaitGold: '0' } },\n  { kind: 'confirmed', domainId: 'obs', afterEvent: 1, through: 2, assets: moved },\n];\ntry {\n  auditDomain('obs', twoAttempts);\n  console.log('(b) same-time different attempts accepted');\n} catch (error) {\n  console.log('(b) THROWN:', error.message);\n  console.log('RED confirmed: the old audit rejected legal same-timestamp different attempts');\n  process.exitCode = 1;\n}\nEOF\necho \"scripts ready\"; ls $RED/*.mjs"
+ },
+ {
+  "start": "2026-12-16T09:52:23.324+08:00",
+  "end": "2026-12-16T09:52:26.993+08:00",
+  "msCommitted": 3669,
+  "msRecomputed": 3669,
+  "tag": "UH",
+  "status": "error",
+  "toolCallId": "call_00_ET_4rrufW00kLnEPlGJWDFn8566",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && cd $RED && for n in 01 02 03 04 05 06; do { echo \"# RED reproduction against pre-fix CP1 code @ a691a06 tree (checkout of old files into E:/idle-fishing-cp1-red)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo \"\\$ node red-f$n.mjs\"; node red-f$n.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f$n.txt; done; for n in 01 02 03 04 05 06; do echo \"=== red-f$n ===\"; tail -4 $E/red/red-f$n.txt; done"
+ },
+ {
+  "start": "2026-12-16T09:52:59.000+08:00",
+  "end": "2026-12-16T09:53:06.240+08:00",
+  "msCommitted": 7240,
+  "msRecomputed": 7240,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_frRVoV5K2BlRBEMwtWnj2942",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && mkdir -p $E/red && cd $RED && for n in 01 02 03 04 05 06; do { echo \"# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo \"\\$ node red-f$n.mjs\"; node red-f$n.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f$n.txt; done; for n in 01 02 03 04 05 06; do echo \"=== red-f$n ===\"; tail -3 $E/red/red-f$n.txt; done"
+ },
+ {
+  "start": "2026-12-16T09:54:31.098+08:00",
+  "end": "2026-12-16T09:54:33.251+08:00",
+  "msCommitted": 2153,
+  "msRecomputed": 2153,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_cV0CEoziu9FRW4BTYGyE1034",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && cd $RED && { echo \"# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo '$ node red-f03.mjs'; node red-f03.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f03.txt; cat $E/red/red-f03.txt; echo; echo \"=== f05 full ===\"; cat $E/red/red-f05.txt; echo; echo \"=== f06 full ===\"; cat $E/red/red-f06.txt"
+ },
+ {
+  "start": "2026-12-16T09:55:50.124+08:00",
+  "end": "2026-12-16T09:55:54.348+08:00",
+  "msCommitted": 4224,
+  "msRecomputed": 4224,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_Uk6uPvw8YL9q1dbxPhxm8535",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && cd $RED && { echo \"# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo '$ node red-f06.mjs'; node red-f06.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f06.txt; cat $E/red/red-f06.txt"
+ },
+ {
+  "start": "2026-12-16T09:57:29.536+08:00",
+  "end": "2026-12-16T09:57:31.321+08:00",
+  "msCommitted": 1785,
+  "msRecomputed": 1785,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_VcehdZ2XVmahj0q4qxGO9059",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && cd $RED && { echo \"# RED reproduction against pre-fix CP1 code (old files checked out from a691a06 tree into E:/idle-fishing-cp1-red)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo '$ node red-f06.mjs'; node red-f06.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f06.txt; cat $E/red/red-f06.txt"
+ },
+ {
+  "start": "2026-12-16T09:59:07.873+08:00",
+  "end": "2026-12-16T09:59:13.225+08:00",
+  "msCommitted": 5352,
+  "msRecomputed": 5352,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_89DKBWG8CS8BvqIwmAHI4908",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && cd $RED && for g in f01 f02 f03 f04 f05 f06; do { echo \"# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo \"\\$ node green-mirror.mjs $g\"; node green-mirror.mjs $g 2>&1; echo \"exit=$?\"; } > $E/green/green-$g.txt; done; for g in f01 f02 f03 f04 f05 f06; do echo \"=== green-$g ===\"; tail -3 $E/green/green-$g.txt; done"
+ },
+ {
+  "start": "2026-12-16T09:59:51.767+08:00",
+  "end": "2026-12-16T09:59:54.874+08:00",
+  "msCommitted": 3107,
+  "msRecomputed": 3107,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_ly6KmkEWRdVPfvhR8tHK7760",
+  "cmd": "RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && cd $RED && { echo \"# GREEN mirror: the same RED scenario assertions against the repaired code in E:/idle-fishing-sim\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo '$ node green-mirror.mjs f05'; node green-mirror.mjs f05 2>&1; echo \"exit=$?\"; } > $E/green/green-f05.txt; cat $E/green/green-f05.txt"
+ },
+ {
+  "start": "2026-12-16T10:00:04.690+08:00",
+  "end": "2026-12-16T10:00:21.462+08:00",
+  "msCommitted": 16772,
+  "msRecomputed": 16772,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_PLZ4Df83YxjxsGV1krXK7266",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/green && { echo \"# P1-R1 GREEN: static checks and pure test suites (raw, with actual elapsed)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)  HEAD=$(git rev-parse HEAD)  (working tree carries the R1 candidate)\"; echo; echo '$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit'; t0=$(date +%s%3N); node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit; echo \"exit=$? elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit'; t0=$(date +%s%3N); node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit; echo \"exit=$? elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts'; t0=$(date +%s%3N); node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✔|✖|ℹ (tests|pass|fail|duration_ms))\"; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; } > $E/static-checks.txt; tail -32 $E/static-checks.txt"
+ },
+ {
+  "start": "2026-12-16T10:00:54.087+08:00",
+  "end": "2026-12-16T10:00:59.799+08:00",
+  "msCommitted": 5712,
+  "msRecomputed": 5712,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_ET_spbeUhcntA9HJ35NQjRk3380",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/green && { echo; echo '$ node --test tests/content/if-content-p1/sim/s2/s2.test.ts'; t0=$(date +%s%3N); node --test tests/content/if-content-p1/sim/s2/s2.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\"; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node --test tests/content/if-content-p1/sim/s1.test.ts'; t0=$(date +%s%3N); node --test tests/content/if-content-p1/sim/s1.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\"; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum'; t0=$(date +%s%3N); node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo '$ sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json'; sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; echo; echo '$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; echo \"exit=$?\"; echo; echo '$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -16; echo \"exit=$?\"; } >> $E/static-checks.txt; tail -40 $E/static-checks.txt"
+ },
+ {
+  "start": "2026-12-16T10:01:28.354+08:00",
+  "end": "2026-12-16T10:01:44.900+08:00",
+  "msCommitted": 16546,
+  "msRecomputed": 16546,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_ouDe8xHNkQOvySDGBZoI2783",
+  "cmd": "cd /e/idle-fishing-cp1-red && t0=$(date +%s%3N); for n in 01 02 03 04 05 06; do node red-f$n.mjs > /dev/null 2>&1; done; for g in f01 f02 f03 f04 f05 f06; do node green-mirror.mjs $g > /dev/null 2>&1; done; t1=$(date +%s%3N); echo \"RED+GREEN harness total elapsed_ms=$((t1-t0))\"; cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo; echo \"# RED+GREEN harness combined wall (6 RED scripts + 6 GREEN mirrors, sequential):\"; echo \"elapsed_ms=$((t1-t0))\"; } >> $E/green/static-checks.txt; tail -3 $E/green/static-checks.txt"
+ },
+ {
+  "start": "2026-12-16T10:03:36.754+08:00",
+  "end": "2026-12-16T10:03:40.067+08:00",
+  "msCommitted": 3313,
+  "msRecomputed": 3313,
+  "tag": "XH",
+  "status": "success",
+  "toolCallId": "call_00_ET_a9qLzaGSU4LvAkXvgTjn0149",
+  "cmd": "cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && printf '%s\\n' '{\"unit\":\"P1-R1#pure-checks-and-evidence\",\"runId\":\"none\",\"kind\":\"correction\",\"domains\":0,\"virtualMs\":0,\"replayVirtualMs\":0,\"shadowVirtualMs\":0,\"terminals\":0,\"replayTerminals\":0,\"shadowTerminals\":0,\"wallMs\":27505,\"evidenceBytes\":31127,\"searchWords\":0,\"note\":\"R1 (append-only): actual pure static-check/test wall 27505 ms (cp1 tsc 4296 + s2 tsc 5024 + r1-cp1 tests 4368 + s2 tests 644 + s1 tests 1247 + registration 674 + RED/GREEN harness 11252; see p1-r1/green/static-checks.txt) plus R0/R1 evidence bytes 31127 measured over p1-r1/ before this line and SHA256SUMS were added (those two derivatives are excluded to avoid double counting). Zero real domains, zero virtual time, zero natural terminals; replay/shadow zero this round.\"}' >> $L && tail -1 $L | head -c 300; echo; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -14"
+ },
+ {
+  "start": "2026-12-16T10:04:49.491+08:00",
+  "end": "2026-12-16T10:04:53.770+08:00",
+  "msCommitted": 4279,
+  "msRecomputed": 4279,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_GwSXdGCSstx8gvNljMHu5565",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum; sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; git status --porcelain; git add apps/simulator/if-content-p1/s2/observation.ts apps/simulator/if-content-p1/s2/r1/cp1 apps/simulator/if-content-p1/s2/r1/cp1/replay.ts apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts tests/content/if-content-p1/sim/s2/r1-cp1.test.ts reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/ && git status --porcelain | head -40"
+ },
+ {
+  "start": "2026-12-16T10:05:37.787+08:00",
+  "end": "2026-12-16T10:05:45.010+08:00",
+  "msCommitted": 7223,
+  "msRecomputed": 7223,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_3QQyfMFPV2hgd6ySGdFh3585",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && T=$(find $E -type f -exec stat -c %s {} \\; | awk '{s+=$1} END {print s}') && D=$((T-31127)) && echo \"total=$T delta=$D\" && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && printf '%s\\n' \"{\\\"unit\\\":\\\"P1-R1#evidence-delta\\\",\\\"runId\\\":\\\"none\\\",\\\"kind\\\":\\\"correction\\\",\\\"domains\\\":0,\\\"virtualMs\\\":0,\\\"replayVirtualMs\\\":0,\\\"shadowVirtualMs\\\":0,\\\"terminals\\\":0,\\\"replayTerminals\\\":0,\\\"shadowTerminals\\\":0,\\\"wallMs\\\":0,\\\"evidenceBytes\\\":$D,\\\"searchWords\\\":0,\\\"note\\\":\\\"R1 delta: verbatim RED/GREEN harness scripts (red/scripts/), RED setup README and SHA256SUMS added after the 31127 B measurement; delta $D B appends the previously excluded derivatives exactly once. Total p1-r1 bytes now $T.\\\"}\" >> $L && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -13; git add reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl"
+ },
+ {
+  "start": "2026-12-16T10:07:01.362+08:00",
+  "end": "2026-12-16T10:07:31.365+08:00",
+  "msCommitted": 30003,
+  "msRecomputed": 30003,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_JPfHPHnYsPOzNqN8JuQu4856",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo \"# P1-R1 candidate sync: independent ls-remote, fetch, remote blob read-back and fingerprint recompute\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo '$ git ls-remote --heads origin (independent)'; git ls-remote --heads origin 2>&1 | grep -E \"refs/heads/(dev/if-content-p1-sim|main)$\"; echo; echo '$ git fetch origin'; git fetch origin 2>&1; echo \"exit=$?\"; echo; echo '$ git rev-parse origin/dev/if-content-p1-sim HEAD'; git rev-parse origin/dev/if-content-p1-sim HEAD; echo; echo '# remote vs local blob hashes (key files)'; for f in reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl apps/simulator/if-content-p1/s2/r1/cp1/manifest.json apps/simulator/if-content-p1/s2/r1/cp1/pair.ts apps/simulator/if-content-p1/s2/r1/cp1/replay.ts apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts apps/simulator/if-content-p1/s2/r1/cp1/trace.ts apps/simulator/if-content-p1/s2/r1/cp1/run.ts apps/simulator/if-content-p1/s2/r1/cp1/c06.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts apps/simulator/if-content-p1/s2/observation.ts tests/content/if-content-p1/sim/s2/r1-cp1.test.ts; do r=$(git cat-file blob origin/dev/if-content-p1-sim:$f | sha256sum | cut -d' ' -f1); l=$(sha256sum $f | cut -d' ' -f1); if [ \"$r\" = \"$l\" ]; then echo \"match=YES $f\"; else echo \"match=NO  $f remote=$r local=$l\"; fi; done; echo; echo '# codeFingerprint recomputed from REMOTE blobs (same list/order as manifest.ts)'; node -e '\nconst { execSync } = require(\"node:child_process\");\nconst { createHash } = require(\"node:crypto\");\nconst files = [\"../../domain.ts\",\"../../observation.ts\",\"./cases.ts\",\"./c06.ts\",\"./hash.ts\",\"./manifest.ts\",\"./pair.ts\",\"./replay.ts\",\"./repository.ts\",\"./run.ts\",\"./shadow.ts\",\"./trace.ts\"].sort();\nconst base = \"apps/simulator/if-content-p1/s2/r1/cp1/\";\nconst hash = createHash(\"sha256\");\nfor (const name of files) {\n  const rel = name.startsWith(\"./\") ? base + name.slice(2) : base + name;\n  const bytes = execSync(\"git cat-file blob origin/dev/if-content-p1-sim:\" + rel, { maxBuffer: 1 << 24 });\n  hash.update(name + \"\\0\" + bytes.length + \"\\0\"); hash.update(bytes);\n}\nconsole.log(\"remote_codeFingerprint=\" + hash.digest(\"hex\"));\n'; echo; echo '$ git show origin/dev/if-content-p1-sim:...manifest.json | sha256sum'; git show origin/dev/if-content-p1-sim:apps/simulator/if-content-p1/s2/r1/cp1/manifest.json | sha256sum; echo; echo '# EVENTS append-only prefix check (a691a06..36a90ce numstat)'; git diff a691a06e47e3a84b88c9599bab9a6f66e64b4dd7..36a90ce1e62a7095492156ee060e5822832c1dc7 --numstat -- reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; echo; echo '# full changed-path list (should be white-list only)'; git diff --name-status a691a06e47e3a84b88c9599bab9a6f66e64b4dd7..36a90ce1e62a7095492156ee060e5822832c1dc7; } > $E/r1-sync.txt; cat $E/r1-sync.txt | head -45"
+ },
+ {
+  "start": "2026-12-16T10:07:59.723+08:00",
+  "end": "2026-12-16T10:08:13.919+08:00",
+  "msCommitted": 14196,
+  "msRecomputed": 14196,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_KRNH3yyloanxMrfu0zFs7333",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo \"# P1-R1 candidate sync: independent ls-remote, fetch, remote blob read-back and fingerprint recompute\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo '$ git ls-remote --heads origin (independent)'; git ls-remote --heads origin 2>&1 | grep -E \"refs/heads/(dev/if-content-p1-sim|main)$\"; echo; echo '$ git fetch origin'; git fetch origin 2>&1; echo \"exit=$?\"; echo; echo '$ git rev-parse origin/dev/if-content-p1-sim HEAD'; git rev-parse origin/dev/if-content-p1-sim HEAD; echo; echo '# remote vs local blob hashes (key files)'; for f in reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl apps/simulator/if-content-p1/s2/r1/cp1/manifest.json apps/simulator/if-content-p1/s2/r1/cp1/pair.ts apps/simulator/if-content-p1/s2/r1/cp1/replay.ts apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts apps/simulator/if-content-p1/s2/r1/cp1/trace.ts apps/simulator/if-content-p1/s2/r1/cp1/run.ts apps/simulator/if-content-p1/s2/r1/cp1/c06.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts apps/simulator/if-content-p1/s2/observation.ts tests/content/if-content-p1/sim/s2/r1-cp1.test.ts; do r=$(git cat-file blob origin/dev/if-content-p1-sim:$f | sha256sum | cut -d' ' -f1); l=$(sha256sum $f | cut -d' ' -f1); if [ \"$r\" = \"$l\" ]; then echo \"match=YES $f\"; else echo \"match=NO  $f remote=$r local=$l\"; fi; done; echo; echo '# codeFingerprint recomputed from REMOTE blobs (manifest.ts file list, sorted)'; node -e '\nconst { execSync } = require(\"node:child_process\");\nconst { createHash } = require(\"node:crypto\");\nconst path = require(\"node:path\").posix;\nconst files = [\"../../domain.ts\",\"../../observation.ts\",\"./cases.ts\",\"./c06.ts\",\"./hash.ts\",\"./manifest.ts\",\"./pair.ts\",\"./replay.ts\",\"./repository.ts\",\"./run.ts\",\"./shadow.ts\",\"./trace.ts\"].sort();\nconst base = \"apps/simulator/if-content-p1/s2/r1/cp1\";\nconst hash = createHash(\"sha256\");\nfor (const name of files) {\n  const rel = path.normalize(base + \"/\" + name);\n  const bytes = execSync(\"git cat-file blob origin/dev/if-content-p1-sim:\" + rel, { maxBuffer: 1 << 24 });\n  hash.update(name + \"\\0\" + bytes.length + \"\\0\"); hash.update(bytes);\n}\nconst remote = hash.digest(\"hex\");\nconst manifest = JSON.parse(execSync(\"git cat-file blob origin/dev/if-content-p1-sim:apps/simulator/if-content-p1/s2/r1/cp1/manifest.json\", { maxBuffer: 1 << 24 }).toString());\nconsole.log(\"remote_codeFingerprint=\" + remote);\nconsole.log(\"manifest_field       =\" + manifest.codeFingerprint);\nconsole.log(\"fingerprint match:\", remote === manifest.codeFingerprint);\n'; echo; echo '$ git show origin/dev/if-content-p1-sim:...manifest.json | sha256sum'; git show origin/dev/if-content-p1-sim:apps/simulator/if-content-p1/s2/r1/cp1/manifest.json | sha256sum; echo; echo '# EVENTS append-only prefix check (a691a06..36a90ce numstat)'; git diff a691a06e47e3a84b88c9599bab9a6f66e64b4dd7..36a90ce1e62a7095492156ee060e5822832c1dc7 --numstat -- reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; echo; echo '# protection check: no changes outside the CP1 white list since 17cf3de'; git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..36a90ce1e62a7095492156ee060e5822832c1dc7 | grep -vE \"^(apps/simulator/if-content-p1/s2/r1/cp1/|apps/simulator/if-content-p1/s2/observation.ts|tests/content/if-content-p1/sim/s2/r1-cp1.test.ts|reports/content/IF-CONTENT-P1-SIM/)\" || echo \"(empty above = zero changes outside the white list)\"; echo; echo '# protection baselines vs fixed commits'; for p in packages/ config/ docs/ apps/game-client/ package.json package-lock.json tsconfig.base.json tools/; do out=$(git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..36a90ce1e62a7095492156ee060e5822832c1dc7 -- $p); [ -z \"$out\" ] && echo \"no-change $p\" || echo \"CHANGED $p: $out\"; done; echo; echo '# full changed-path list a691a06..36a90ce'; git diff --name-status a691a06e47e3a84b88c9599bab9a6f66e64b4dd7..36a90ce1e62a7095492156ee060e5822832c1dc7 | awk '{print $1}' | sort | uniq -c; } > $E/r1-sync.txt; sed -n '20,60p' $E/r1-sync.txt"
+ },
+ {
+  "start": "2026-12-16T10:08:47.632+08:00",
+  "end": "2026-12-16T10:08:52.563+08:00",
+  "msCommitted": 4931,
+  "msRecomputed": 4931,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_PclCKZtbYBDLRlERLASZ3051",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && S=$(stat -c %s $E/r1-sync.txt) && echo \"r1-sync bytes=$S\" && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && printf '%s\\n' \"{\\\"unit\\\":\\\"P1-R1#sync-readback-evidence\\\",\\\"runId\\\":\\\"none\\\",\\\"kind\\\":\\\"correction\\\",\\\"domains\\\":0,\\\"virtualMs\\\":0,\\\"replayVirtualMs\\\":0,\\\"shadowVirtualMs\\\":0,\\\"terminals\\\":0,\\\"replayTerminals\\\":0,\\\"shadowTerminals\\\":0,\\\"wallMs\\\":0,\\\"evidenceBytes\\\":$S,\\\"searchWords\\\":0,\\\"note\\\":\\\"R1 delta: r1-sync.txt (independent ls-remote/fetch/remote-blob read-back log) is new evidence; counted once here. No other p1-r1 content changed in this receipt commit except SHA256SUMS regeneration which lists, not adds, bytes.\\\"}\" >> $L && cd $E && find . -type f | sort | grep -v SHA256SUMS | while read f; do sha256sum \"$f\"; done > SHA256SUMS && sha256sum -c SHA256SUMS > /dev/null && echo \"sums OK $(wc -l < SHA256SUMS) entries\" && cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | grep -E '\"wallMs\"|\"evidenceBytes\"|\"domains\"' | head -3"
+ },
+ {
+  "start": "2026-12-16T11:08:22.110+08:00",
+  "end": "2026-12-16T11:08:25.035+08:00",
+  "msCommitted": 2925,
+  "msRecomputed": 2925,
+  "tag": "UH",
+  "status": "error",
+  "toolCallId": "call_00_hk0FxoQSoMSPVy5xUbuF5450",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '# seven fixed config fingerprints (recomputed at 5ad31df)'; for f in config/rules/if-content-p1/identity.json config/rules/if-content-p1/rules.json config/content/if-content-p1/content.json tools/if-content-p1/pack/build-pack.mjs config/scenarios/if-content-p1/config.json config/scenarios/if-content-p1/manifest.json config/scenarios/if-content-p1/validation-report.json; do sha256sum \"$f\"; done; echo; echo '# protection check since original CP1 authorization 17cf3de (white list only expected)'; git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..HEAD | grep -vE \"^(apps/simulator/if-content-p1/s2/r1/cp1/|apps/simulator/if-content-p1/s2/observation.ts|tests/content/if-content-p1/sim/s2/r1-cp1.test.ts|reports/content/IF-CONTENT-P1-SIM/)\" || echo \"(empty = all changes inside the CP1 white list)\"; echo; echo '# residual directories'; ls -d apps/reports tmp /e/idle-fishing-sim-tmp 2>&1; echo \"(ENOENT = no residue)\"; echo; echo \"# node -v / npm -v\"; node -v; npm -v. } >> $E/handoff.txt; tail -15 $E/handoff.txt"
+ },
+ {
+  "start": "2026-12-16T11:08:48.789+08:00",
+  "end": "2026-12-16T11:08:57.923+08:00",
+  "msCommitted": 9134,
+  "msRecomputed": 9134,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_autFp5BCTJQ42dwTfApw5972",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '# seven fixed config fingerprints (recomputed at 5ad31df)'; for f in config/rules/if-content-p1/identity.json config/rules/if-content-p1/rules.json config/content/if-content-p1/content.json tools/if-content-p1/pack/build-pack.mjs config/scenarios/if-content-p1/config.json config/scenarios/if-content-p1/manifest.json config/scenarios/if-content-p1/validation-report.json; do sha256sum \"$f\"; done; echo; echo '# protection check since 17cf3de'; git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..HEAD | grep -vE '^(apps/simulator/if-content-p1/s2/r1/cp1/|apps/simulator/if-content-p1/s2/observation.ts|tests/content/if-content-p1/sim/s2/r1-cp1.test.ts|reports/content/IF-CONTENT-P1-SIM/)' | head -5; echo '---(empty above = all inside white list)---'; echo; echo '# residual dirs'; ls -d apps/reports tmp /e/idle-fishing-sim-tmp 2>&1 | head -3; echo; node -v; npm -v; } >> $E/handoff.txt && tail -22 $E/handoff.txt"
+ },
+ {
+  "start": "2026-12-16T11:11:09.906+08:00",
+  "end": "2026-12-16T11:11:43.360+08:00",
+  "msCommitted": 33454,
+  "msRecomputed": 33454,
+  "tag": "XH",
+  "status": "success",
+  "toolCallId": "call_01_CH8sl20H4SfMx79F1mmb8351",
+  "cmd": "cd /e/idle-fishing-sim && git ls-tree -r 6a5111a8f689909d87cac13154af42c8e98711c6 -- reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1 | while read mode type sha path; do echo \"$(git cat-file blob $sha | sha256sum | cut -d' ' -f1)  ${path#reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/}\"; done | sort -k2 > /tmp/snapshot-6a5111a.txt; wc -l /tmp/snapshot-6a5111a.txt; sha256sum /tmp/snapshot-6a5111a.txt; head -3 /tmp/snapshot-6a5111a.txt; echo \"=== ledger lines at 6a5111a ===\"; git cat-file blob 6a5111a8f689909d87cac13154af42c8e98711c6:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl | node -e \"const rows=require('node:fs').readFileSync(0,'utf8').split('\\n').filter(Boolean).map(JSON.parse);let s=0;for(const r of rows){s+=r.evidenceBytes;} console.log('lines='+rows.length,'evidenceSum='+s)\""
+ },
+ {
+  "start": "2026-12-16T11:12:35.438+08:00",
+  "end": "2026-12-16T11:12:39.798+08:00",
+  "msCommitted": 4360,
+  "msRecomputed": 4360,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_cgBYAi0z7sT1gPqfGvyA9206",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && cp /tmp/snapshot-6a5111a.txt $E/snapshot-6a5111a.txt && { echo; echo \"# composite snapshot identity: sha256 over the sorted 'sha256  path' listing above\"; sha256sum $E/snapshot-6a5111a.txt; echo \"# utf8 listing itself (first 3 / last 3):\"; head -3 $E/snapshot-6a5111a.txt; tail -3 $E/snapshot-6a5111a.txt; } >> $E/snapshot-6a5111a.txt && { echo \"# P1-R2 accounting raw outputs\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo '$ git ls-tree -r -l 6a5111a -- evidence/s2-a-r1/cp1 (per-directory summary)'; for d in runs handoff p1 p1-r1; do git ls-tree -r -l 6a5111a8f689909d87cac13154af42c8e98711c6 -- \"reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/$d\" | awk -v d=$d '{s+=$4; c++} END {print d, \"files=\"c, \"bytes=\"s}'; done; git ls-tree -r -l 6a5111a8f689909d87cac13154af42c8e98711c6 -- reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1 | awk '{s+=$4; c++} END {print \"TOTAL files=\"c\" bytes=\"s}'; echo; echo '$ ledger evidenceBytes sum at 6a5111a'; git cat-file blob 6a5111a8f689909d87cac13154af42c8e98711c6:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl | node -e \"const rows=require('node:fs').readFileSync(0,'utf8').split('\\n').filter(Boolean).map(JSON.parse);let s=0,lines=0;for(const r of rows){s+=r.evidenceBytes;lines++;}console.log('lines='+lines,'evidenceSum='+s)\"; echo; echo '$ abort-chain commit timestamps (Git objects)'; git log -1 --format='094dbf9 aI=%aI cI=%cI' 094dbf9; git log -1 --format='df58878 aI=%aI cI=%cI' df58878a7375155e07654f7a3740dff4bcdbfc5e; echo; echo '$ supervisor.json startedUtc/elapsed (first attempt)'; node -e \"const s=require('node:fs').readFileSync('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/runs/cp1-e01.attempt1-aborted/supervisor.json','utf8');const j=JSON.parse(s);console.log('startedUtc(field name is write-time in original code; see R2 report)',j.startedUtc,'elapsedMs',j.elapsedMs)\"; echo '$ reserved.json startedUtc'; node -e \"const j=JSON.parse(require('node:fs').readFileSync('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/runs/cp1-e01.attempt1-aborted/reserved.json','utf8'));console.log(j.startedUtc)\"; echo; echo '$ ATTEMPT-NOTE utc_preserved line'; grep utc_preserved reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/runs/cp1-e01.attempt1-aborted/ATTEMPT-NOTE.txt; echo; echo '$ P2-ABORT event contains the retry-fix proposal (proves refusal known before its commit 15:53:53Z)'; git cat-file blob 094dbf9:reports/content/IF-CONTENT-P1-SIM/EVENTS.md | grep -o '显式拒绝重试' | head -1; } > $E/accounting-raw.txt && cat $E/accounting-raw.txt | head -30"
+ },
+ {
+  "start": "2026-12-16T11:13:58.333+08:00",
+  "end": "2026-12-16T11:14:00.868+08:00",
+  "msCommitted": 2535,
+  "msRecomputed": 2535,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_53MS5kUkdt1mnDrH25mj4254",
+  "cmd": "cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && printf '%s\\n' '{\"unit\":\"P1-R2#snapshot-delta\",\"runId\":\"none\",\"kind\":\"correction\",\"domains\":0,\"virtualMs\":0,\"replayVirtualMs\":0,\"shadowVirtualMs\":0,\"terminals\":0,\"replayTerminals\":0,\"shadowTerminals\":0,\"wallMs\":0,\"evidenceBytes\":12550,\"searchWords\":0,\"note\":\"P1-R2-SNAPSHOT-DELTA-01: fixed snapshot @6a5111a has 53 blobs / 86670 B (composite sha256 6f860dc17463c95e1889a1981e5da29a49ce64108f0c0f47a35f33e23e1356ea over the sorted sha256+path listing). Ledger evidence sum at the same commit is 74120 B. Delta 12550 = handoff 7019 + p1 2424 + budget-ledger.jsonl itself 3027 + p1-r1 SHA256SUMS regeneration growth 80 (actual 51286 vs ledgered 51206). Unique-id dedupe: 86670 is never re-added in full; original runs/p1-r1 lines unchanged. Source: evidence/s2-a-r1/cp1/p1-r2/{snapshot-6a5111a.txt,accounting-raw.txt,r0-accounting.md}.'' ' >> $L && printf '%s\\n' '{\"unit\":\"P1-R2#ub-second-supervise\",\"runId\":\"cp1-e01\",\"kind\":\"unknown-reservation\",\"domains\":0,\"virtualMs\":0,\"replayVirtualMs\":0,\"shadowVirtualMs\":0,\"terminals\":0,\"replayTerminals\":0,\"shadowTerminals\":0,\"wallMs\":76000,\"evidenceBytes\":0,\"searchWords\":0,\"note\":\"P1-R2-UB-SUPERVISE-01: conservative wall upper bound for the UNKNOWN-duration second supervise. Proven envelope (r0-accounting.md §4.1): after first-attempt completion 2026-12-15T15:52:17.253Z (supervisor.json startedUtc is write-time in old code; reserved.json 15:52:16.510Z consistent) and before ATTEMPT-NOTE utc_preserved 15:53:32Z (second floor => <=15:53:32.999Z) because the EEXIST refusal required the pre-move reservation and a post-move retry would have executed a third real attempt, contradicted by the fixed no-new-domain/no-new-trace/single-ledger facts. 75.746 s rounded up to 76000 ms; covers any number of spawns inside the window; no timeout constants, no source inference as actuals, no re-run.'' ' >> $L && printf '%s\\n' '{\"unit\":\"P1-R2#ub-untimed-pure-ops\",\"runId\":\"none\",\"kind\":\"unknown-reservation\",\"domains\":0,\"virtualMs\":0,\"replayVirtualMs\":0,\"shadowVirtualMs\":0,\"terminals\":0,\"replayTerminals\":0,\"shadowTerminals\":0,\"wallMs\":135000,\"evidenceBytes\":0,\"searchWords\":0,\"note\":\"P1-R2-UB-UNTIMED-01: untimed pure CLI/test executions from the R0/R1 sessions, class ceilings anchored to same-binary measurements (registration 674 ms; tsc 4296/5024 ms; 12-script harness 11252 ms): 13 node CLI invocations x3000 + 4 untimed tsc runs x10000 + 12 RED/GREEN evidence-generation runs x3000 + 4 untimed debug suite runs x5000 = 135000 ms. These classes provably produce zero model words and zero virtual advancement; deduped against the already-timed 27505 ms set. Enumeration in r0-accounting.md §4.2.'' ' >> $L && tail -3 $L | cut -c1-120 && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -14"
+ },
+ {
+  "start": "2026-12-16T11:14:19.300+08:00",
+  "end": "2026-12-16T11:14:21.248+08:00",
+  "msCommitted": 1948,
+  "msRecomputed": 1948,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_xRv3Tqc7B4HbZ1PhuekA0629",
+  "cmd": "cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && awk '{print NR\": \"length($0)}' $L; node -e \"const fs=require('node:fs');const lines=fs.readFileSync('$L','utf8').split('\\n');for(let i=0;i<lines.length;i++){if(!lines[i])continue;try{JSON.parse(lines[i])}catch(e){console.log('BAD line',i+1,'len',lines[i].length);console.log(lines[i].slice(700,900));}}\""
+ },
+ {
+  "start": "2026-12-16T11:14:37.049+08:00",
+  "end": "2026-12-16T11:14:38.661+08:00",
+  "msCommitted": 1612,
+  "msRecomputed": 1612,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_lVAnZHkVCmtQ0Lfqwt1X6340",
+  "cmd": "cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && node -e \"\nconst fs=require('node:fs');\nconst path='$L';\nconst lines=fs.readFileSync(path,'utf8').split('\\n').filter(Boolean);\nconst bad=lines.slice(6);\nconsole.log('removing tail lines:', bad.length);\nfs.writeFileSync(path, lines.slice(0,6).join('\\n')+'\\n');\n\" && wc -l $L && node -e \"const fs=require('node:fs');const rows=fs.readFileSync('$L','utf8').split('\\n').filter(Boolean);rows.forEach((l,i)=>{try{JSON.parse(l)}catch(e){console.log('BAD',i+1)}});console.log('lines',rows.length)\""
+ },
+ {
+  "start": "2026-12-16T11:15:03.274+08:00",
+  "end": "2026-12-16T11:15:08.895+08:00",
+  "msCommitted": 5621,
+  "msRecomputed": 5621,
+  "tag": "XH",
+  "status": "success",
+  "toolCallId": "call_00_kfsoXlLKQKGKrnk7f0tw8075",
+  "cmd": "cd /e/idle-fishing-sim && cat > /tmp/append-ledger-r2.mjs << 'XEOF'\nimport { appendFileSync } from 'node:fs';\nconst path = 'reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl';\nconst base = { domains: 0, virtualMs: 0, replayVirtualMs: 0, shadowVirtualMs: 0, terminals: 0,\n  replayTerminals: 0, shadowTerminals: 0, searchWords: 0 };\nconst rows = [\n  { ...base, unit: 'P1-R2#snapshot-delta', runId: 'none', kind: 'correction', wallMs: 0, evidenceBytes: 12550,\n    note: 'P1-R2-SNAPSHOT-DELTA-01: fixed snapshot @6a5111a has 53 blobs / 86670 B (composite sha256 6f860dc17463c95e1889a1981e5da29a49ce64108f0c0f47a35f33e23e1356ea over the sorted sha256+path listing). Ledger evidence sum at the same commit is 74120 B. Delta 12550 = handoff 7019 + p1 2424 + budget-ledger.jsonl itself 3027 + p1-r1 SHA256SUMS regeneration growth 80 (actual 51286 vs ledgered 51206). Unique-id dedupe: 86670 is never re-added in full; original runs and p1-r1 lines unchanged. Source: evidence/s2-a-r1/cp1/p1-r2/{snapshot-6a5111a.txt, accounting-raw.txt, r0-accounting.md}.' },\n  { ...base, unit: 'P1-R2#ub-second-supervise', runId: 'cp1-e01', kind: 'unknown-reservation', wallMs: 76000, evidenceBytes: 0,\n    note: 'P1-R2-UB-SUPERVISE-01: conservative wall upper bound for the UNKNOWN-duration second supervise. Proven envelope (r0-accounting.md section 4.1): the retry lies entirely after first-attempt completion 2026-12-15T15:52:17.253Z (supervisor.json startedUtc is write-time in the old code; reserved.json 15:52:16.510Z is consistent) and before ATTEMPT-NOTE utc_preserved 15:53:32Z (second floor, so <= 15:53:32.999Z): the EEXIST refusal required the pre-move reservation, and a post-move retry would have executed a third real attempt, contradicted by the fixed no-new-domain / single-trace / single-ledger-line facts. 75.746 s rounded up to 76000 ms; covers any number of spawns inside the window; no timeout constants, no source inference as actuals, no re-run.' },\n  { ...base, unit: 'P1-R2#ub-untimed-pure-ops', runId: 'none', kind: 'unknown-reservation', wallMs: 135000, evidenceBytes: 0,\n    note: 'P1-R2-UB-UNTIMED-01: untimed pure CLI/test executions from the R0/R1 sessions, class ceilings anchored to same-binary measurements (registration 674 ms; tsc 4296/5024 ms; 12-script harness 11252 ms): 13 node CLI invocations x 3000 + 4 untimed tsc runs x 10000 + 12 RED/GREEN evidence-generation runs x 3000 + 4 untimed debug suite runs x 5000 = 135000 ms. These classes provably produce zero model words and zero virtual advancement, and are deduped against the already-timed 27505 ms set. Enumeration in r0-accounting.md section 4.2.' },\n];\nfor (const row of rows) appendFileSync(path, JSON.stringify(row) + '\\n');\nconsole.log('appended', rows.length);\nXEOF\nnode /tmp/append-ledger-r2.mjs && node -e \"const fs=require('node:fs');const rows=fs.readFileSync('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl','utf8').split('\\n').filter(Boolean).map(JSON.parse);const t=rows.reduce((s,r)=>({wallMs:s.wallMs+r.wallMs,evidenceBytes:s.evidenceBytes+r.evidenceBytes}),{wallMs:0,evidenceBytes:0});console.log('lines',rows.length,'wall',t.wallMs,'evidence',t.evidenceBytes)\" && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -14"
+ },
+ {
+  "start": "2026-12-16T11:27:38.289+08:00",
+  "end": "2026-12-16T11:27:44.670+08:00",
+  "msCommitted": 6381,
+  "msRecomputed": 6381,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_nYqoE93KyjAlho1XY94h6874",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/manifest-r2.json 2>/tmp/reg-err.txt; echo \"EXIT=$?\"; head -c 220 /tmp/manifest-r2.json; echo; head -3 /tmp/reg-err.txt; node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -30"
+ },
+ {
+  "start": "2026-12-16T11:31:49.152+08:00",
+  "end": "2026-12-16T11:31:53.094+08:00",
+  "msCommitted": 3942,
+  "msRecomputed": 3942,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_IFW42zm440n4rlkUvbJ60577",
+  "cmd": "cd /e/idle-fishing-sim && cp /tmp/manifest-r2.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json && sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum"
+ },
+ {
+  "start": "2026-12-16T11:32:01.802+08:00",
+  "end": "2026-12-16T11:32:05.808+08:00",
+  "msCommitted": 4006,
+  "msRecomputed": 4006,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_KL0xqQVPfRX2yXPqGE5c5273",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json 2>/tmp/reg2.txt; echo EXIT=$?; head -2 /tmp/reg2.txt; sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum; grep -o '\"codeFingerprint\":\"[0-9a-f]*\"' apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json"
+ },
+ {
+  "start": "2026-12-16T11:32:56.321+08:00",
+  "end": "2026-12-16T11:33:05.471+08:00",
+  "msCommitted": 9150,
+  "msRecomputed": 9150,
+  "tag": "XH",
+  "status": "success",
+  "toolCallId": "call_01_cG8xDqXT639NNH3TQuHj5526",
+  "cmd": "cd /e/idle-fishing-sim && cat >> tests/content/if-content-p1/sim/s2/r1-cp1.test.ts << 'XEOF'\n\n/* ------------------------------ accepted F05 model-order assertion (kept) ------------------------------ */\n\ntest('F05 endpoint midpoint honours GIVEN grade order, BY_ID colour order and U53 lattice', () => {\n  const grades = [{ id: 'NORMAL', weight: 0.7 }, { id: 'LARGE', weight: 0.3 }];\n  const ordered = grades.slice().sort((a, b) => (a.id === b.id ? 0 : a.id === 'NORMAL' ? -1 : 1));\n  const largeMid = 0.7 + 0.15;\n  const picked = weightDraw(ordered.map(row => ({ id: row.id, weight: row.weight, value: row.id })), largeMid, 'GIVEN');\n  assert.equal(picked?.id, 'LARGE');\n  const colors = [{ id: 'normal', weight: 1000 }, { id: 'gold.crucian', weight: 5 }]\n    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));\n  const goldMid = (5 / 2) / 1005;\n  const colorPick = weightDraw(colors.map(row => ({ id: row.id, weight: row.weight, value: row.id })), goldMid, 'BY_ID');\n  assert.equal(colorPick?.id, 'gold.crucian', 'BY_ID ordering must select gold.crucian from the first window');\n  const raw = goldMid + 0.01234;\n  const lattice = Math.floor(raw * 2 ** 53) / 2 ** 53;\n  assert.equal(lattice * 2 ** 53, Math.trunc(lattice * 2 ** 53), 'midpoint must sit on the U53 lattice');\n  assert.equal(Math.floor(0 * 2 ** 53) / 2 ** 53, 0, 'weight endpoint 0 is on the lattice');\n  assert.equal((1 - 2 ** -53) * 2 ** 53, 2 ** 53 - 1, 'weight endpoint 1-2^-53 is on the lattice');\n});\nXEOF\nnode node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -40"
+ },
+ {
+  "start": "2026-12-16T11:33:26.257+08:00",
+  "end": "2026-12-16T11:35:28.202+08:00",
+  "msCommitted": 121945,
+  "msRecomputed": 121945,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_aixTgT7TjZepa8a6JL7M3107",
+  "cmd": "cd /e/idle-fishing-sim && python3 - << 'PYEOF' 2>/dev/null || node -e \"\nconst fs=require('node:fs');\nconst p='tests/content/if-content-p1/sim/s2/r1-cp1.test.ts';\nlet s=fs.readFileSync(p,'utf8');\ns=s.replace(\\\"parseArguments(['run', '--manifest', argv[2], '--case', unit.id, '--run-id', argv.runId,\\\", \\\"parseArguments(['run', '--manifest', argv.argv[2], '--case', unit.id, '--run-id', argv.runId,\\\");\ns=s.replace(\\\"test('F03 supervision success, failure, timeout and post-summary crash stay fully accounted', () => {\\\", \\\"test('F03 supervision success, failure, timeout and post-summary crash stay fully accounted', async () => {\\\");\ns=s.replace(\\\"test('F05/R2 window search shares one word/wall pool across units and keeps counts on failure', () => {\\\", \\\"test('F05/R2 window search shares one word/wall pool across units and keeps counts on failure', async () => {\\\");\ns=s.replace(\\\"const search = (await import('node:fs')).readFileSync(join(repoRoot,\\\", \\\"const search = readFileSync(join(repoRoot,\\\");\nfs.writeFileSync(p,s);\nconsole.log('patched');\n\"\nPYEOF\nnode node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -20; echo \"TSC=${PIPESTATUS[0]}\""
+ },
+ {
+  "start": "2026-12-16T11:36:12.450+08:00",
+  "end": "2026-12-16T11:36:17.636+08:00",
+  "msCommitted": 5186,
+  "msRecomputed": 5186,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_582hnu0qWwKuxdkG2FVP0625",
+  "cmd": "cd /e/idle-fishing-sim && grep -n \"argv.argv\\[2\\]\\|argv\\[2\\]\" tests/content/if-content-p1/sim/s2/r1-cp1.test.ts | head -3; grep -n \"async () =>\" tests/content/if-content-p1/sim/s2/r1-cp1.test.ts | wc -l; node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit 2>&1 | head -25; echo \"TSC_EXIT=${PIPESTATUS[0]}\""
+ },
+ {
+  "start": "2026-12-16T11:36:23.761+08:00",
+  "end": "2026-12-16T11:36:27.837+08:00",
+  "msCommitted": 4076,
+  "msRecomputed": 4076,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_sHpHH50GTvdOEkHDqIlq3898",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✔|✖|ℹ (tests|pass|fail))\" | head -40"
+ },
+ {
+  "start": "2026-12-16T11:36:33.852+08:00",
+  "end": "2026-12-16T11:36:37.211+08:00",
+  "msCommitted": 3359,
+  "msRecomputed": 3359,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_Fmt8M5tkStotXV8rnJFE3843",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A12 \"✖ registered manifest\\|✖ F01/R2 pagination\\|✖ F04/R2 shadow\\|✖ F05/R2 window search\" | head -70"
+ },
+ {
+  "start": "2026-12-16T11:36:48.373+08:00",
+  "end": "2026-12-16T11:36:53.789+08:00",
+  "msCommitted": 5416,
+  "msRecomputed": 5416,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ClprK5zaRB0VgL39wv5p6407",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A12 \"✖ F04/R2 chain: zero-settle\\|✖ F04/R2 chain: multi-settle\\|✖ F06/R2 streaming\\|✖ F03 supervision success\" | head -80"
+ },
+ {
+  "start": "2026-12-16T11:38:03.981+08:00",
+  "end": "2026-12-16T11:38:12.802+08:00",
+  "msCommitted": 8821,
+  "msRecomputed": 8821,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_WTXTNHmeu7qpGV9oCl6H3820",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\" | head -12; node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A8 \"✖ \" | head -60"
+ },
+ {
+  "start": "2026-12-16T11:38:27.964+08:00",
+  "end": "2026-12-16T11:38:34.900+08:00",
+  "msCommitted": 6936,
+  "msRecomputed": 6936,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_01_PtyicCigmXaeHDusbZl07203",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json && grep -o '\"codeFingerprint\":\"[0-9a-f]*\"' apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\" | head -8"
+ },
+ {
+  "start": "2026-12-16T11:38:57.702+08:00",
+  "end": "2026-12-16T11:39:04.033+08:00",
+  "msCommitted": 6331,
+  "msRecomputed": 6331,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_MptIIsUIYNuK1coJbHRW5360",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A10 \"✖ F04/R2 chain: zero-settle\\|✖ F04/R2 chain: multi-settle\" | head -30"
+ },
+ {
+  "start": "2026-12-16T11:39:16.923+08:00",
+  "end": "2026-12-16T11:39:27.710+08:00",
+  "msCommitted": 10787,
+  "msRecomputed": 10787,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_01_KIXr0HluVTCRzqIuzmit2393",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\" | head -8; node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A8 \"✖ F04/R2 chain\" | head -30"
+ },
+ {
+  "start": "2026-12-16T11:39:49.544+08:00",
+  "end": "2026-12-16T11:39:57.544+08:00",
+  "msCommitted": 8000,
+  "msRecomputed": 8000,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_qCSFBF21vVTUxmpCZWYA6487",
+  "cmd": "cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\" | head -6; node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A10 \"✖ \" | head -25"
+ },
+ {
+  "start": "2026-12-16T11:40:14.502+08:00",
+  "end": "2026-12-16T11:40:37.106+08:00",
+  "msCommitted": 22604,
+  "msRecomputed": 22604,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_mNvjSVQb7VO14j0G481W1849",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json && sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json && grep -o '\"codeFingerprint\":\"[0-9a-f]*\"' apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json; echo \"=== regressions ===\"; node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit; echo \"s2tsc=$?\"; node --test tests/content/if-content-p1/sim/s2/s2.test.ts 2>&1 | grep -E \"^ℹ (pass|fail)\"; node --test tests/content/if-content-p1/sim/s1.test.ts 2>&1 | grep -E \"^ℹ (pass|fail)\"; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json; echo \"validate=$?\"; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json 2>&1 | tail -2"
+ },
+ {
+  "start": "2026-12-16T11:41:28.367+08:00",
+  "end": "2026-12-16T11:41:36.755+08:00",
+  "msCommitted": 8388,
+  "msRecomputed": 8388,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_9ovc5pR0WIA3sd314DpS5384",
+  "cmd": "R=/e/idle-fishing-cp1-red-r2 && rm -rf $R && mkdir -p $R/apps/simulator/if-content-p1/s2/r1/cp1 && printf '{\"name\":\"cp1-red-r2\",\"private\":true,\"type\":\"module\"}\\n' > $R/package.json && node -e \"require('node:fs').symlinkSync('E:/idle-fishing-sim/node_modules','E:/idle-fishing-cp1-red-r2/node_modules','junction')\" && for f in apps/simulator/if-content-p1/fixed.ts apps/simulator/if-content-p1/s2/domain.ts apps/simulator/if-content-p1/s2/observation.ts apps/simulator/if-content-p1/s2/r1/cp1/run.ts apps/simulator/if-content-p1/s2/r1/cp1/pair.ts apps/simulator/if-content-p1/s2/r1/cp1/trace.ts apps/simulator/if-content-p1/s2/r1/cp1/replay.ts apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts apps/simulator/if-content-p1/s2/r1/cp1/c06.ts apps/simulator/if-content-p1/s2/r1/cp1/cases.ts apps/simulator/if-content-p1/s2/r1/cp1/hash.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts apps/simulator/if-content-p1/s2/r1/cp1/repository.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; do mkdir -p \"$R/$(dirname $f)\"; git show 5ad31df832d2ab27468572c3e92edc3a07cc55ab:$f > \"$R/$f\"; done && ls $R/apps/simulator/if-content-p1/s2/r1/cp1/ && cd $R && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/old-reg.json 2>&1; echo \"old_reg_exit=$?\"; grep -o '\"codeFingerprint\":\"[0-9a-f]*\"' /tmp/old-reg.json | head -1"
+ },
+ {
+  "start": "2026-12-16T11:41:51.126+08:00",
+  "end": "2026-12-16T11:42:00.775+08:00",
+  "msCommitted": 9649,
+  "msRecomputed": 9649,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_KbHzS5oa9IXpdPjqOyyA1090",
+  "cmd": "cd /e/idle-fishing-sim && R=/e/idle-fishing-cp1-red-r2 && rm -rf $R && mkdir -p $R/apps/simulator/if-content-p1/s2/r1/cp1 && printf '{\"name\":\"cp1-red-r2\",\"private\":true,\"type\":\"module\"}\\n' > $R/package.json && node -e \"require('node:fs').symlinkSync('E:/idle-fishing-sim/node_modules','E:/idle-fishing-cp1-red-r2/node_modules','junction')\" && for f in apps/simulator/if-content-p1/fixed.ts apps/simulator/if-content-p1/s2/domain.ts apps/simulator/if-content-p1/s2/observation.ts apps/simulator/if-content-p1/s2/r1/cp1/run.ts apps/simulator/if-content-p1/s2/r1/cp1/pair.ts apps/simulator/if-content-p1/s2/r1/cp1/trace.ts apps/simulator/if-content-p1/s2/r1/cp1/replay.ts apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts apps/simulator/if-content-p1/s2/r1/cp1/c06.ts apps/simulator/if-content-p1/s2/r1/cp1/cases.ts apps/simulator/if-content-p1/s2/r1/cp1/hash.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts apps/simulator/if-content-p1/s2/r1/cp1/repository.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; do mkdir -p \"$R/$(dirname $f)\"; git show 5ad31df832d2ab27468572c3e92edc3a07cc55ab:\"$f\" > \"$R/$f\" || echo \"MISS $f\"; done; ls $R/apps/simulator/if-content-p1/s2/r1/cp1/ | head -20; cd $R && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/old-reg.json 2>&1; echo \"old_reg_exit=$?\"; grep -o '\"codeFingerprint\":\"[0-9a-f]*\"' /tmp/old-reg.json | head -1"
+ },
+ {
+  "start": "2026-12-16T11:42:15.491+08:00",
+  "end": "2026-12-16T11:42:17.363+08:00",
+  "msCommitted": 1872,
+  "msRecomputed": 1872,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_wFoBSVtn1ARFd11huEvk6020",
+  "cmd": "cd /e/idle-fishing-cp1-red-r2 && printf '{\"name\":\"idle-fishing\",\"private\":true,\"type\":\"module\"}\\n' > package.json && mkdir -p .git && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/old-reg.json 2>&1; echo \"old_reg_exit=$?\"; grep -o '\"codeFingerprint\":\"[0-9a-f]*\"' /tmp/old-reg.json | head -1"
+ },
+ {
+  "start": "2026-12-16T11:42:42.581+08:00",
+  "end": "2026-12-16T11:42:45.706+08:00",
+  "msCommitted": 3125,
+  "msRecomputed": 3125,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_x93bWlsQqGecbGKABLCu7343",
+  "cmd": "cd /e/idle-fishing-cp1-red-r2/apps/simulator/if-content-p1/s2/r1/cp1 && node -e \"\nconst fs=require('node:fs');const crypto=require('node:crypto');\nconst files=['../../domain.ts','../../observation.ts','./cases.ts','./c06.ts','./hash.ts','./manifest.ts','./pair.ts','./replay.ts','./repository.ts','./run.ts','./shadow.ts','./trace.ts'].sort();\nconst h=crypto.createHash('sha256');\nfor(const n of files){const b=fs.readFileSync(n);h.update(n+'\\u0000'+b.length+'\\u0000');h.update(b);console.log(n,b.length);}\nconsole.log('fp='+h.digest('hex'));\n\"; echo ---; cd /e/idle-fishing-sim && node -e \"\nconst {execSync}=require('node:child_process');const crypto=require('node:crypto');\nconst files=['../../domain.ts','../../observation.ts','./cases.ts','./c06.ts','./hash.ts','./manifest.ts','./pair.ts','./replay.ts','./repository.ts','./run.ts','./shadow.ts','./trace.ts'].sort();\nconst base='apps/simulator/if-content-p1/s2/r1/cp1/';const h=crypto.createHash('sha256');\nfor(const n of files){const rel=require('node:path').posix.normalize(base+'/'+n);const b=execSync('git cat-file blob 5ad31df:'+rel);h.update(n+'\\u0000'+b.length+'\\u0000');h.update(b);console.log(n,b.length);}\nconsole.log('fp='+h.digest('hex'));\n\""
+ },
+ {
+  "start": "2026-12-16T11:42:53.447+08:00",
+  "end": "2026-12-16T11:42:56.588+08:00",
+  "msCommitted": 3141,
+  "msRecomputed": 3141,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_b84P6cY0viNnjj0m1tGi0294",
+  "cmd": "cd /e/idle-fishing-cp1-red-r2 && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | grep -o '\"codeFingerprint\":\"[0-9a-f]*\"'"
+ },
+ {
+  "start": "2026-12-16T11:44:04.871+08:00",
+  "end": "2026-12-16T11:44:10.065+08:00",
+  "msCommitted": 5194,
+  "msRecomputed": 5194,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_03_ddzAKqTou0Ra9H09RZts6274",
+  "cmd": "cd /e/idle-fishing-cp1-red-r2 && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && mkdir -p $E/red && for n in 01 02 03 04 05 06; do { echo \"# RED reproduction against the P1-R1 code (5ad31df tree), harness at E:/idle-fishing-cp1-red-r2\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo \"\\$ node red-f$n.mjs\"; node red-f$n.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f$n.txt; done; { echo \"# RED manifest protection check (old tree)\"; echo \"\\$ node red-manifest.mjs\"; node red-manifest.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-manifest.txt; for n in 01 02 03 04 05 06; do echo \"=== f$n ===\"; tail -3 $E/red/red-f$n.txt; done; echo \"=== manifest ===\"; tail -2 $E/red/red-manifest.txt"
+ },
+ {
+  "start": "2026-12-16T11:44:39.107+08:00",
+  "end": "2026-12-16T11:44:41.193+08:00",
+  "msCommitted": 2086,
+  "msRecomputed": 2086,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_zJEFE2BYNLC4KdAsQYBE6329",
+  "cmd": "cd /e/idle-fishing-cp1-red-r2 && node - << 'NEOF'\nconst fs = require('node:fs');\nlet s = fs.readFileSync('red-f04.mjs', 'utf8');\ns = s.split(\"state: attemptId === 'a:attempt:1' ? out1 : out2,\\n    settlement: { attemptId, at: 0, outcome: 'SUCCESS', xp: '0', goldDelta: '0', referenceBaitGold: '0' },\").join(\"state: attemptId === 'a:attempt:1' ? out1 : out2,\\n    settlement: { attemptId, at: attemptId === 'a:attempt:1' ? 1 : 2, outcome: 'SUCCESS', xp: '0', goldDelta: '0', referenceBaitGold: '0' },\");\ns = s.split(\"state: attemptId === 'b:attempt:1' ? out1 : out2,\\n    settlement: { attemptId, at: 0, outcome: 'SUCCESS', xp: '0', goldDelta: '0', referenceBaitGold: '0' },\").join(\"state: attemptId === 'b:attempt:1' ? out1 : out2,\\n    settlement: { attemptId, at: attemptId === 'b:attempt:1' ? 1 : 2, outcome: 'SUCCESS', xp: '0', goldDelta: '0', referenceBaitGold: '0' },\");\nfs.writeFileSync('red-f04.mjs', s);\nconsole.log('patched');\nNEOF\nE=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo \"# RED reproduction against the P1-R1 code (5ad31df tree), harness at E:/idle-fishing-cp1-red-r2\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo '$ node red-f04.mjs'; node red-f04.mjs 2>&1; echo \"exit=$?\"; } > $E/red/red-f04.txt; cat $E/red/red-f04.txt"
+ },
+ {
+  "start": "2026-12-16T11:44:54.714+08:00",
+  "end": "2026-12-16T11:45:08.717+08:00",
+  "msCommitted": 14003,
+  "msRecomputed": 14003,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_y45IlxgjDh4mSsDC1PJC2506",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && mkdir -p $E/green && { echo \"# P1-R2 GREEN: typecheck, test suites, manifest identity and budget view (raw, with actual elapsed)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)  HEAD=$(git rev-parse HEAD) (tree carries the R2 candidate)\"; echo; echo '$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit'; t0=$(date +%s%3N); node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit; echo \"exit=$? elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit'; t0=$(date +%s%3N); node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit; echo \"exit=$? elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts'; t0=$(date +%s%3N); node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E \"^(✔|✖|ℹ (tests|pass|fail|duration_ms))\"; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; } > $E/green/static-checks.txt; tail -30 $E/green/static-checks.txt"
+ },
+ {
+  "start": "2026-12-16T11:45:26.637+08:00",
+  "end": "2026-12-16T11:45:33.147+08:00",
+  "msCommitted": 6510,
+  "msRecomputed": 6510,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_ET_ijICcbGk0aXwXAOaYh6V8258",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '$ node --test tests/content/if-content-p1/sim/s2/s2.test.ts'; t0=$(date +%s%3N); node --test tests/content/if-content-p1/sim/s2/s2.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\"; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node --test tests/content/if-content-p1/sim/s1.test.ts'; t0=$(date +%s%3N); node --test tests/content/if-content-p1/sim/s1.test.ts 2>&1 | grep -E \"^(✖|ℹ (tests|pass|fail))\"; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo; echo '$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum'; t0=$(date +%s%3N); node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum; echo \"elapsed_ms=$(( $(date +%s%3N) - t0 ))\"; echo '$ sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.json'; sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; echo '$ git hash-object apps/simulator/if-content-p1/s2/r1/cp1/manifest.json'; git hash-object apps/simulator/if-content-p1/s2/r1/cp1/manifest.json; echo; echo '$ node run.ts validate --manifest manifest.p1-r2.json'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json; echo \"exit=$?\"; echo '$ node run.ts validate --manifest manifest.json (historical; must reject)'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json 2>&1 | tail -1; echo \"exit=$?\"; echo; echo '$ node run.ts budget'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -30; } >> $E/green/static-checks.txt; tail -45 $E/green/static-checks.txt"
+ },
+ {
+  "start": "2026-12-16T11:45:50.847+08:00",
+  "end": "2026-12-16T11:45:59.913+08:00",
+  "msCommitted": 9066,
+  "msRecomputed": 9066,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_JcEszd8KHhGc1aWUb30Y8309",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '$ node run.ts validate --manifest manifest.json (historical; must reject)'; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json 2>&1 | grep -o \"only the P1-R2 manifest may be launched.*\" | head -1; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts validate --manifest apps/simulator/if-content-p1/s2/r1/cp1/manifest.json > /dev/null 2>&1; echo \"exit=$?\"; } >> $E/green/static-checks.txt; cd /e/idle-fishing-cp1-red-r2 && t0=$(date +%s%3N); for n in 01 02 03 04 05 06; do node red-f$n.mjs > /dev/null 2>&1; done; node red-manifest.mjs > /dev/null 2>&1; t1=$(date +%s%3N); E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo \"# RED harness total wall (7 scripts): elapsed_ms=$((t1-t0))\"; echo \"# harness setup: old files from 5ad31df, junction node_modules, dummy .git + package name idle-fishing; scripts verbatim in red/scripts/\"; mkdir -p $E/red/scripts; cp red-f0{1,2,3,4,5,6}.mjs red-manifest.mjs $E/red/scripts/; } >> $E/green/static-checks.txt; tail -3 $E/green/static-checks.txt; ls $E/red/scripts/"
+ },
+ {
+  "start": "2026-12-16T11:46:58.074+08:00",
+  "end": "2026-12-16T11:47:02.274+08:00",
+  "msCommitted": 4200,
+  "msRecomputed": 4200,
+  "tag": "TH",
+  "status": "success",
+  "toolCallId": "call_00_fl9ANDVgaoAm8DRPpHPu7526",
+  "cmd": "cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && grep -E \"elapsed_ms=|RED harness\" $E/green/static-checks.txt; echo \"---\"; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum; sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json; git status --porcelain | head -20"
+ },
+ {
+  "start": "2026-12-16T11:48:10.922+08:00",
+  "end": "2026-12-16T11:48:12.714+08:00",
+  "msCommitted": 1792,
+  "msRecomputed": 1792,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_7GhwFBUGnV1ekmJPOyzC4880",
+  "cmd": "cd /e/idle-fishing-sim && tail -1 reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl | head -c 400; echo; node -e \"const fs=require('node:fs');const rows=fs.readFileSync('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl','utf8').split('\\n').filter(Boolean).map(JSON.parse); rows.forEach((r,i)=>{ if(typeof r.wallMs!=='number'||typeof r.evidenceBytes!=='number') console.log('BAD',i+1,r.unit, typeof r.wallMs, typeof r.evidenceBytes); });\""
+ },
+ {
+  "start": "2026-12-16T11:48:24.808+08:00",
+  "end": "2026-12-16T11:48:28.023+08:00",
+  "msCommitted": 3215,
+  "msRecomputed": 3215,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_Jb9OoPHr5TFZrbXoJDZw6234",
+  "cmd": "cd /e/idle-fishing-sim && node -e \"const fs=require('node:fs');const rows=fs.readFileSync('reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl','utf8').split('\\n').filter(Boolean).map(JSON.parse); let wall=0,ev=0; for(const r of rows){wall+=Number(r.wallMs||0);ev+=Number(r.evidenceBytes||0);} console.log('lines',rows.length,'wall',wall,'evidence',ev);\" && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -16"
+ },
+ {
+  "start": "2026-12-16T11:49:10.147+08:00",
+  "end": "2026-12-16T11:49:42.356+08:00",
+  "msCommitted": 32209,
+  "msRecomputed": 32209,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_CKcm50ADdqQ5cOnJSwBB3192",
+  "cmd": "cd /e/idle-fishing-sim && git push origin dev/if-content-p1-sim 2>&1 | tail -2; E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo \"# P1-R2 candidate sync: independent ls-remote, fetch, remote blob read-back and identity recompute\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo '$ git ls-remote --heads origin'; git ls-remote --heads origin 2>&1 | grep -E \"refs/heads/(dev/if-content-p1-sim|main)$\"; echo; echo '$ git fetch origin'; git fetch origin 2>&1; echo \"exit=$?\"; echo; echo '$ git rev-parse origin/dev/if-content-p1-sim HEAD'; git rev-parse origin/dev/if-content-p1-sim HEAD; echo; echo '# remote vs local blob hashes'; for f in apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.json apps/simulator/if-content-p1/s2/r1/cp1/run.ts apps/simulator/if-content-p1/s2/r1/cp1/pair.ts apps/simulator/if-content-p1/s2/r1/cp1/trace.ts apps/simulator/if-content-p1/s2/r1/cp1/replay.ts apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts apps/simulator/if-content-p1/s2/r1/cp1/c06.ts apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts apps/simulator/if-content-p1/s2/observation.ts tests/content/if-content-p1/sim/s2/r1-cp1.test.ts reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; do r=$(git cat-file blob origin/dev/if-content-p1-sim:$f | sha256sum | cut -d' ' -f1); l=$(sha256sum $f | cut -d' ' -f1); [ \"$r\" = \"$l\" ] && echo \"match=YES $f\" || echo \"match=NO $f\"; done; echo; echo '# codeFingerprint recomputed from REMOTE blobs'; node -e '\nconst { execSync } = require(\"node:child_process\");\nconst { createHash } = require(\"node:crypto\");\nconst path = require(\"node:path\").posix;\nconst files = [\"../../domain.ts\",\"../../observation.ts\",\"./cases.ts\",\"./c06.ts\",\"./hash.ts\",\"./manifest.ts\",\"./pair.ts\",\"./replay.ts\",\"./repository.ts\",\"./run.ts\",\"./shadow.ts\",\"./trace.ts\"].sort();\nconst base = \"apps/simulator/if-content-p1/s2/r1/cp1\";\nconst hash = createHash(\"sha256\");\nfor (const name of files) {\n  const rel = path.normalize(base + \"/\" + name);\n  const bytes = execSync(\"git cat-file blob origin/dev/if-content-p1-sim:\" + rel, { maxBuffer: 1 << 24 });\n  hash.update(name + \"\\u0000\" + bytes.length + \"\\u0000\"); hash.update(bytes);\n}\nconst remote = hash.digest(\"hex\");\nconst manifest = JSON.parse(execSync(\"git cat-file blob origin/dev/if-content-p1-sim:apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json\", { maxBuffer: 1 << 24 }).toString());\nconsole.log(\"remote_codeFingerprint=\" + remote);\nconsole.log(\"manifest_field=\" + manifest.codeFingerprint, \"match:\", remote === manifest.codeFingerprint);\n'; echo; echo '$ remote manifest shas'; git cat-file blob origin/dev/if-content-p1-sim:apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json | sha256sum; git cat-file blob origin/dev/if-content-p1-sim:apps/simulator/if-content-p1/s2/r1/cp1/manifest.json | sha256sum; echo; echo '# EVENTS/ledger append-only numstat vs 5ad31df'; git diff 5ad31df832d2ab27468572c3e92edc3a07cc55ab..origin/dev/if-content-p1-sim --numstat -- reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; echo; echo '# protection: changes outside white list since 17cf3de'; git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..origin/dev/if-content-p1-sim | grep -vE \"^(apps/simulator/if-content-p1/s2/r1/cp1/|apps/simulator/if-content-p1/s2/observation.ts|tests/content/if-content-p1/sim/s2/r1-cp1.test.ts|reports/content/IF-CONTENT-P1-SIM/)\" | head -5; echo \"---(empty=clean)---\"; echo; echo '# baseline protections vs fixed commits'; for p in packages/ config/ docs/ apps/game-client/ package.json package-lock.json tsconfig.base.json tools/; do out=$(git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..origin/dev/if-content-p1-sim -- $p); [ -z \"$out\" ] && echo \"no-change $p\" || echo \"CHANGED $p\"; done; } > $E/r2-sync.txt; sed -n '1,40p' $E/r2-sync.txt"
+ },
+ {
+  "start": "2026-12-16T11:51:20.071+08:00",
+  "end": "2026-12-16T11:51:30.463+08:00",
+  "msCommitted": 10392,
+  "msRecomputed": 10392,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_ET_q37xQo0su4SlGqbYfZZN1714",
+  "cmd": "cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -16; NOW=$(date +\"%Y-%m-%dT%H:%M:%S%z\") && LEDGELINE=$(tail -1 reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl | wc -c) && cat >> reports/content/IF-CONTENT-P1-SIM/EVENTS.md << EVENT_EOF\n\n## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R2-SYNC-RECEIPT-01 · $NOW Asia/Taipei\n\n类型：P1-R2 候选同步回执。候选提交 5a8328b936eb9293fbcd6c8e7d62835b350ded73 已正常推送（父 b3694b5，单亲非 force）。独立 git ls-remote 实测 SIM=5a8328b、main=0aa69bb6def04c666a94092d2dec12091864bca7；fetch 后 13 个关键文件远端 blob 与本地逐字节一致（含 manifest.p1-r2.json、历史 manifest.json、run/pair/trace/replay/shadow/c06/manifest.ts、observation.ts、测试、EVENTS、账本）；从远端 Git 对象重算 codeFingerprint=c52ea446053809b57dfdeb2472217f5378d714c30964f2047af6e8713768ba0e 与清单字段一致；新清单 SHA-256=ab08b01ee7af53c91e2221bbca6965eb6b6eb0d61a63d2c9c06c3750501b6484，历史清单 SHA-256=ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb（原字节保持）；EVENTS 31/0、账本 4/0 纯追加；自 17cf3de 起白名单外零变更（packages/config/docs/客户端/根构建/锁/工具均无差异）。原始输出 evidence/s2-a-r1/cp1/p1-r2/r2-sync.txt（2134 B，已入账）。收口核销：p1-r2 实测总计 49,397 B，其中 45,427（本轮证据主体）+ 3,890（SHA256SUMS 1,756 + r2-sync 2,134）已在账本逐次计入；剩余 80 B 为 SHA256SUMS 收口再生成增长，作为已披露的终止残差不再递归追加（账本行自增同理，账本当前实际 7,157 B）。账本累计：domains 2/17、virtual 0/122400000、terminals 0/8300、wall 262,009/1,800,000（含 211,000 未决上界预留）、evidence 136,067/268,435,456（含 3,890 收口；80 B 与账本自增为披露残差）、searchWords 0/200000、searchWallMs 0/60000。\n\n最终状态 P1_R2_REVIEW_READY：§2 核账（快照 53/86,670 B、净差 12,550 已校正、第二次 supervise 上界 76,000 ms 经可证区间封闭、未计时同类专项 135,000 ms 保守上界、无无法解释差异）；§3 七项整改全部关闭并附真实 RED（7 脚本对 5ad31df 旧代码）与 GREEN（tsc×2=0、r1-cp1 25/25、s2 7/7、s1 4/4、注册与清单逐字节一致、历史路径拒绝、budget 显示预留）；原 manifest.json 以正常新提交恢复原字节；新清单 manifest.p1-r2.json 独立命名并同步登记/校验/argv/指纹；真实域新增 0；未生成任何真实放行凭据，真实入口当前拒绝一切单元。现停止等待主控预审；E01 attempt-2 仍未被任何事件放行，剩余 P2 单元须按既有分段门禁另行授权。CP2~CP4、S2B、BE-010、S3、P2 内容阶段、正式非实验候选、生产绑定、正式独审、冻结、main 合并与 tag 均未授权未启动。归档以实际远端读回为准。\nEVENT_EOF\necho \"receipt appended ($LEDGELINE bytes ledger tail)\"; git add reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2/ && git commit -m \"docs(if-content-p1-sim): record P1-R2 candidate sync receipt and closing accounting\" 2>&1 | tail -2 && git rev-parse HEAD && git push origin dev/if-content-p1-sim 2>&1 | tail -2"
+ },
+ {
+  "start": "2026-12-16T11:51:39.928+08:00",
+  "end": "2026-12-16T11:51:46.531+08:00",
+  "msCommitted": 6603,
+  "msRecomputed": 6603,
+  "tag": "UH",
+  "status": "success",
+  "toolCallId": "call_00_3kFhQ5Jydy2Si2fmh0of3617",
+  "cmd": "cd /e/idle-fishing-sim && git ls-remote --heads origin | grep -E \"refs/heads/(dev/if-content-p1-sim|main)$\"; git fetch origin 2>&1; git rev-parse origin/dev/if-content-p1-sim; for f in reports/content/IF-CONTENT-P1-SIM/EVENTS.md reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2/r2-sync.txt; do r=$(git cat-file blob origin/dev/if-content-p1-sim:$f | sha256sum | cut -d' ' -f1); l=$(sha256sum $f | cut -d' ' -f1); [ \"$r\" = \"$l\" ] && echo \"match=YES $f\" || echo \"match=NO $f\"; done; echo \"--- worktree ---\"; git status --porcelain; echo \"(empty=clean)\"; echo \"--- budget final ---\"; node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -15"
+ },
+ {
+  "start": "2026-12-16T12:47:28.369+08:00",
+  "end": "2026-12-16T12:47:32.762+08:00",
+  "msCommitted": 4393,
+  "msRecomputed": 4393,
+  "tag": "UR3",
+  "status": "success",
+  "toolCallId": "call_00_7MnAzAofREtPaBzwol9r9777",
+  "cmd": "S=\"C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl\" && node -e \"\nconst fs=require('node:fs');\nconst lines=fs.readFileSync(process.argv[1],'utf8').split('\\n').filter(Boolean);\nlet min=null,max=null,dec15=0,ev=0;\nconst types=new Map();\nfor(const l of lines){let j;try{j=JSON.parse(l)}catch{continue}ev++;const t=j.ts;if(!min||t<min)min=t;if(!max||t>max)max=t;if(t.startsWith('2026-12-15'))dec15++;types.set(j.type,(types.get(j.type)||0)+1);}\nconsole.log('events',ev,'min',min,'max',max,'dec15_events',dec15);\nconsole.log([...types.entries()].sort((a,b)=>b[1]-a[1]).slice(0,14));\n\" \"$S\"; echo \"=== qodercli.log ===\"; L=\"C:/Users/WANGWENJIE10/.qoder-cn/logs/runs/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520/qodercli.log\" && ls -la \"$(dirname \"$L\")\" | head; wc -l \"$L\" 2>/dev/null; grep -c \"supervise\" \"$L\" 2>/dev/null"
+ },
+ {
+  "start": "2026-12-16T12:49:28.885+08:00",
+  "end": "2026-12-16T12:49:39.499+08:00",
+  "msCommitted": 10614,
+  "msRecomputed": 10614,
+  "tag": "UR3",
+  "status": "success",
+  "toolCallId": "call_00_xKpFga2AnSLc7CimuRg89303",
+  "cmd": "L=\"C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing\" && for s in 89257f46-e613-4614-8104-dac0ca5b65de 49f884d0-bde4-421c-b583-d7aada5611db 6caf8628-9d87-4782-88bb-eec97d85265d 82640108-c2ac-4249-8900-1da5f219ed14 e438eb23-e543-4796-aae2-63132d320a30; do for f in \"$L/$s/segments/\"*.jsonl; do [ -f \"$f\" ] && echo \"$(basename $s) $(stat -c '%s %y' \"$f\" | cut -c1-19,21-40)\"; done; done; echo \"=== scan 89257f46 segment content range ===\"; f=\"$L/89257f46-e613-4614-8104-dac0ca5b65de/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl\"; ls -la \"$f\" 2>/dev/null; node -e \"\nconst fs=require('node:fs');const lines=fs.readFileSync(process.argv[1],'utf8').split('\\n').filter(Boolean);\nlet min=null,max=null;const hours=new Map();\nfor(const l of lines){let j;try{j=JSON.parse(l)}catch{continue}const t=j.ts;if(!min||t<min)min=t;if(!max||t>max)max=t;const h=t.slice(0,13);hours.set(h,(hours.get(h)||0)+1);}\nconsole.log('events',lines.length,'min',min,'max',max);\nconsole.log([...hours.entries()].sort());\n\" \"$f\" 2>/dev/null | head -20"
+ },
+ {
+  "start": "2026-12-16T12:51:10.998+08:00",
+  "end": "2026-12-16T12:51:12.640+08:00",
+  "msCommitted": 1642,
+  "msRecomputed": 1642,
+  "tag": "UR3",
+  "status": "success",
+  "toolCallId": "call_00_3mYv4Sx7fVZRGK5ZwZqy2280",
+  "cmd": "F=\"C:/Users/WANGWENJIE10/.qoder-cn/projects/E--QoderData-2026-12-15-0b7b2128/0b7b2128-714c-405e-b92a-275d6743f048.jsonl\" && ls -la \"$F\"; node -e \"\nconst fs=require('node:fs');const lines=fs.readFileSync(process.argv[1],'utf8').split('\\n').filter(Boolean);\nlet min=null,max=null;let sup=0;\nfor(const l of lines){let j;try{j=JSON.parse(l)}catch{continue}const t=j.ts||j.created_at||j.timestamp;if(typeof t==='string'){if(!min||t<min)min=t;if(!max||t>max)max=t;}if(l.includes('supervise'))sup++;}\nconsole.log('lines',lines.length,'min',min,'max',max,'supervise_hits',sup);\n\" \"$F\"; grep -c \"cp1\\|E01\\|idle-fishing\" \"$F\" 2>/dev/null; head -c 500 \"$F\""
+ },
+ {
+  "start": "2026-12-16T12:53:37.255+08:00",
+  "end": "2026-12-16T12:53:39.639+08:00",
+  "msCommitted": 2384,
+  "msRecomputed": 2384,
+  "tag": "UR3",
+  "status": "success",
+  "toolCallId": "call_00_jE808kMtmUH8ztWxbgSa6447",
+  "cmd": "cd /e/idle-fishing-sim && C=6ba57486b57e1274c92c9e63cf976194dce3f2b8 && echo \"=== snapshot @receipt commit ===\"; git ls-tree -r 6ba57486b57e1274c92c9e63cf976194dce3f2b8 -- reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1 | awk '{c++} END {print \"blobs=\"c}'; git ls-tree -r -l $C -- reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1 | awk '{s+=$4} END {print \"bytes=\"s}'; echo \"=== ledger blob & sum ===\"; git rev-parse $C:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; git cat-file -s $C:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl; git cat-file blob $C:reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl | node -e \"const rows=require('node:fs').readFileSync(0,'utf8').split('\\n').filter(Boolean).map(JSON.parse);let s=0,ln=0;for(const r of rows){s+=r.evidenceBytes;ln++;}console.log('lines='+ln,'evidenceSum='+s)\"; echo \"=== diff reconciliation ===\"; echo \"140197-135987 = $((140197-135987))  (index 80 + ledger self-growth $((7157-3027)))\""
+ },
+ {
+  "start": "2026-12-16T12:54:07.916+08:00",
+  "end": "2026-12-16T12:54:09.396+08:00",
+  "msCommitted": 1480,
+  "msRecomputed": 1480,
+  "tag": "TR3",
+  "status": "success",
+  "toolCallId": "call_00_hCZsfgTPsROQPopIME4F4977",
+  "cmd": "S=\"C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl\" && node - << NEOF \"$S\"\nconst fs = require('node:fs');\nconst lines = fs.readFileSync(process.argv[2], 'utf8').split('\\n').filter(Boolean);\nconst started = new Map();\nconst pairs = [];\nfor (const line of lines) {\n  let ev; try { ev = JSON.parse(line); } catch { continue; }\n  if (ev.type === 'tool.shell.started') started.set(ev.tool_call_id, { ts: ev.ts, cmd: ev.data.command });\n  else if (ev.type === 'tool.execution.finished' && started.has(ev.tool_call_id)) {\n    const s = started.get(ev.tool_call_id);\n    pairs.push({ id: ev.tool_call_id, start: s.ts, end: ev.ts, cmd: s.cmd,\n      ms: new Date(ev.ts) - new Date(s.ts) });\n    started.delete(ev.tool_call_id);\n  }\n}\nconst pure = pairs.filter(p => /node (apps\\/simulator\\/if-content-p1\\/s2\\/r1\\/cp1\\/run\\.ts (registration|budget|validate)|node_modules\\/typescript\\/bin\\/tsc|--test tests\\/content|red-f0|green-mirror|node -e|node -v|npm -v)/.test(p.cmd)\n  && !/--version/.test(p.cmd) === false || /typescript\\/bin\\/tsc --version/.test(p.cmd));\nconst timed = p => /elapsed_ms=|t0=\\$\\(date \\+%s%3N\\)/.test(p.cmd);\nconst nodeOps = pairs.filter(p => /\\bnode\\b|\\bnpm\\b/.test(p.cmd));\nlet totalAll = 0, totalUncounted = 0, countUncounted = 0, countTimed = 0;\nconst rows = [];\nfor (const p of nodeOps) {\n  const isTimed = timed(p);\n  if (isTimed) countTimed++;\n  else { totalUncounted += p.ms; countUncounted++; }\n  totalAll += p.ms;\n  rows.push({ ms: p.ms, start: p.start.slice(11, 23), end: p.end.slice(11, 23), timed: isTimed ? 'T' : 'U',\n    cmd: p.cmd.replace(/\\s+/g, ' ').slice(0, 110) });\n}\nrows.sort((a, b) => a.start < b.start ? -1 : 1);\nfor (const r of rows) console.log(`${r.start} -> ${r.end} ${String(r.ms).padStart(6)}ms [${r.timed}] ${r.cmd}`);\nconsole.log('---');\nconsole.log('node/npm invocations:', nodeOps.length, 'timed-capture shells:', countTimed, 'uncounted:', countUncounted);\nconsole.log('host-measured total ms(all node/npm shells):', totalAll);\nconsole.log('host-measured UNC0UNTED pure-ops ms:', totalUncounted);\nNEOF"
+ },
+ {
+  "start": "2026-12-16T12:57:10.270+08:00",
+  "end": "2026-12-16T12:57:11.653+08:00",
+  "msCommitted": 1383,
+  "msRecomputed": 1383,
+  "tag": "TR3",
+  "status": "success",
+  "toolCallId": "call_00_M7uZODmwPbS1Vay5LjhD7131",
+  "cmd": "export SEG=\"C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl\" && node - << 'NEOF'\nconst fs = require('node:fs');\nconst lines = fs.readFileSync(process.env.SEG, 'utf8').split('\\n').filter(Boolean);\nconst started = new Map(); const pairs = [];\nfor (const line of lines) {\n  let ev; try { ev = JSON.parse(line); } catch { continue; }\n  if (ev.type === 'tool.shell.started') started.set(ev.tool_call_id, { ts: ev.ts, cmd: ev.data.command });\n  else if (ev.type === 'tool.execution.finished' && started.has(ev.tool_call_id)) {\n    const s = started.get(ev.tool_call_id);\n    pairs.push({ start: s.ts, end: ev.ts, cmd: s.cmd, ms: new Date(ev.ts) - new Date(s.ts) });\n    started.delete(ev.tool_call_id);\n  }\n}\nconst nodeExec = c => /(^|[;&|({]\\s*|\\bdo\\s+|\\bthen\\s+|\\|\\|\\s*|\\&\\&\\s*)node\\s+(-e|--test|-v|node_modules|apps\\/|[A-Za-z0-9_\"$])/.test(c)\n  || /typescript\\/bin\\/tsc\\s/.test(c) || /\\bnpm\\s+(-v|ci|audit)\\b/.test(c) || /\\bnode\\s+[A-Za-z0-9_.\"'$]/.test(c);\nconst timed = c => /elapsed_ms=|t0=\\$\\(date \\+%s%3N\\)/.test(c);\nconst r3First = '2026-12-16T12:44:32.974+08:00';\nconst runs = pairs.filter(p => nodeExec(p.cmd));\nlet hist = 0, histN = 0, r3 = 0, r3N = 0, timedN = 0, timedMs = 0;\nconst strictRows = [];\nfor (const p of runs) {\n  const t = timed(p.cmd);\n  const isR3 = p.start >= r3First;\n  if (t) { timedN++; timedMs += p.ms; }\n  else if (isR3) { r3 += p.ms; r3N++; }\n  else { hist += p.ms; histN++; }\n  strictRows.push({ start: p.start.slice(5, 23), ms: p.ms, tag: (t ? 'T' : 'U') + (isR3 ? 'R3' : 'H'),\n    cmd: p.cmd.replace(/\\s+/g, ' ').slice(0, 100) });\n}\nstrictRows.sort((a, b) => a.start < b.start ? -1 : 1);\nfor (const r of strictRows) console.log(r.start + ' ' + String(r.ms).padStart(7) + 'ms [' + r.tag + '] ' + r.cmd);\nconsole.log('---');\nconsole.log('node-exec shells total:', runs.length, 'timed:', timedN, 'timed-host-ms:', timedMs);\nconsole.log('HISTORICAL uncounted: count=' + histN + ' host_measured_ms=' + hist);\nconsole.log('R3 current round: count=' + r3N + ' host_measured_ms=' + r3);\n// also count non-node shells matched before (false positives removed)\nconst falsePos = pairs.filter(p => !nodeExec(p.cmd) && /\\bnode\\b/.test(p.cmd));\nconsole.log('keyword-only (excluded):', falsePos.length, falsePos.slice(0, 5).map(p => p.ms + 'ms ' + p.cmd.slice(0, 60)));\nNEOF"
+ },
+ {
+  "start": "2026-12-16T12:57:30.752+08:00",
+  "end": "2026-12-16T12:57:42.394+08:00",
+  "msCommitted": 11642,
+  "msRecomputed": 11642,
+  "tag": "UR3",
+  "status": "success",
+  "toolCallId": "call_00_EVDgzbfCXOi0QSYnkpFY0983",
+  "cmd": "cd /e/idle-fishing-sim && git merge --ff-only 55c3a142e51e440614c589eeefe574722ba0fb03 2>&1 | tail -2 && git rev-parse HEAD && git rev-list --left-right --count origin/dev/if-content-p1-sim...HEAD && mkdir -p reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r3 && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r3 && { echo \"# P1-R3 handoff: read-only verification (raw)\"; echo \"# utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)\"; echo; echo '$ git ls-remote --heads origin (full)'; git ls-remote --heads origin 2>&1; echo \"head_count=$(git ls-remote --heads origin 2>/dev/null | wc -l)\"; echo; echo '# fixed objects'; for sha in 2740c4e548ce04f6cc76722a27c72130918ef04f 55c3a142e51e440614c589eeefe574722ba0fb03 5a8328b936eb9293fbcd6c8e7d62835b350ded73 6ba57486b57e1274c92c9e63cf976194dce3f2b8 5ad31df832d2ab27468572c3e92edc3a07cc55ab 29169b399b3cd25ca19949f3887698a685490d7b df58878a7375155e07654f7a3740dff4bcdbfc5e 0aa69bb6def04c666a94092d2dec12091864bca7; do echo -n \"$sha: \"; git cat-file -t $sha; done; echo; echo '$ git log --oneline -3 origin/dev/if-content-p1-sim'; git log --oneline -3 origin/dev/if-content-p1-sim; echo; echo '$ git diff --name-status 6ba5748..55c3a14 (authorization delta)'; git diff --name-status 6ba57486b57e1274c92c9e63cf976194dce3f2b8..55c3a142e51e440614c589eeefe574722ba0fb03; echo; echo '$ git rev-parent of 55c3a14'; git rev-parse 55c3a142e51e440614c589eeefe574722ba0fb03^; echo; echo '$ branch/status/stash/ahead-behind'; git branch -vv; git status --porcelain; echo \"(untracked p1-r3 expected)\"; git stash list; echo \"(empty=no stash)\"; echo; echo '# seven fixed fingerprints'; for f in config/rules/if-content-p1/identity.json config/rules/if-content-p1/rules.json config/content/if-content-p1/content.json tools/if-content-p1/pack/build-pack.mjs config/scenarios/if-content-p1/config.json config/scenarios/if-content-p1/manifest.json config/scenarios/if-content-p1/validation-report.json; do sha256sum \"$f\"; done; echo; echo '# protection check since 17cf3de'; git diff --name-only 17cf3de646a4077d5f288ecf27ef663caf05749e..HEAD | grep -vE '^(apps/simulator/if-content-p1/s2/r1/cp1/|apps/simulator/if-content-p1/s2/observation.ts|tests/content/if-content-p1/sim/s2/r1-cp1.test.ts|reports/content/IF-CONTENT-P1-SIM/)' | head -5; echo '---(empty above = white list only)---'; node -v; npm -v; } > $E/handoff.txt && tail -8 $E/handoff.txt"
+ }
+]

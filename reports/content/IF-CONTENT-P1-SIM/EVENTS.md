@@ -685,3 +685,13 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 身份：执行者自述宿主 Qoder Desktop（QoderCN agent，Windows 10.0.19045，Git Bash），路由/精确额度 UNKNOWN；主控 GPT-6.2；独审 UNASSIGNED；Gemini 独占 UI；BE-010 暂停。状态 P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED 维持。
 
 基线核验（原始输出 evidence/s2-a-r1/cp1/p1-r3/company/handoff.txt）：SIM=7378e12、main=0aa69bb；7378e12 为 44fc682 单父后继，596bfb1..7378e12 增量仅 EVENTS.md；账本 blob=2d67df2d929ed54b0c578c430f4e2b3c9705aa0a（与授权事件一致）；工作区自 596bfb1 干净快进，ahead/behind 0/0、无 stash；七项指纹一致；自 17cf3de 起白名单外零变更；Node v24.20.0/npm 11.4.2。补证工作（行级重分类、TH 与内层计时映射、TR3 覆盖、截止后遗漏、失败/中断核验）将仅新增于 evidence/s2-a-r1/cp1/p1-r3/company/ 并串行追加事件；补证成本单独记录、不改账本。归档以实际远端读回为准。
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R3-COMPANY-EVIDENCE-01 · 2026-12-16T13:24:59+0800 Asia/Taipei
+
+类型：公司电脑历史记录补证完成（仅补证与核账分析，未改账、未裁定上界、未进入整改/测试/真实运行）。依据 OWNER-S2A-R1-CP1-P1-R3-BUDGET-EVIDENCE-AUTH-01 与 PREVIEW-01 四点建议；接手事件 @f4c6fdf、远端澄清事件 @e548acd 经正常 merge @80586d0 集成（EVENTS 先远端后本地，账本 blob 全程 2d67df2d… 未变）。执行者 DeepSeek 4.1 Flash 1017；主控 GPT-6.2；独审 UNASSIGNED。
+
+复核方法与完整性：对 committed 摘录 80 组行（UH 62/524,940；XH 4/51,538；TH 7/72,809；UR3 5/30,675；TR3 2/2,863；合计 682,825 ms）逐行回到原始分段日志按精确起始时间+tool_call_id 重配对：80/80 配对成功、毫秒值 0 差异、76 success/4 error、全部区间（含非相邻）零重叠。明细：evidence/s2-a-r1/cp1/p1-r3/company/row-reconciliation.txt、row-reconciliation-raw.json、TH-internal-mapping.md、company-reconciliation.md。
+
+关键确认：(1) 内层已计入账的 45,463 ms（R1 27,505 + R2 17,958）全部落在 TH1–TH6 六个真实捕获外壳内，恒等式逐项成立；TH 整壳墙钟不得再加计；TH7（4,200）为纯 grep 文本误标，不属专项。(2) XH 确为 4 条 51,538 ms、均无 node 执行；此前"5 条"为叙事笔误已更正。(3) TR3 2 条 2,863 ms 为 t0 字样误标、未被任何内层计时覆盖，属上一轮未入账成本；另发现上一轮截止后遗漏 7,234 ms（12:59:30 4,083 + 13:00:12 3,151）；上一轮缺口合计 10,097 ms 仅列发现、本轮不改账。(4) UR3 5 条 30,675 为固定已入账行，其中 12:57:30 为混合 git/采集外壳，保守保留。(5) 4 条 error 行原因部分可证（grep 无匹配/RED 按设计 exit=1），2 条 UNKNOWN；121,945 ms 中断行照计、内部执行细节 UNKNOWN。(6) 二次 supervise 76,000 ms 仍 UNKNOWN，公司机补证不改变该状态；S2 情景算式的 76,000 重复扣减按预审更正为 1,800,000−51,009−524,940−30,675−U=1,193,376−U（仅材料更正，未释放预留）。
+
+本轮成本：公司补证自身 node/npm 类实测 34,747 ms 及证据字节仅记录于 company/supplement-costs.txt，不写入账本（按授权）。状态维持 P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED；等待主控预审与家中电脑补证（第二次 supervise 原始记录）。未修改源码/测试/清单/账本；无真实域、无放行凭据、无正式预占；E01 attempt-2 未放行；P3、CP2~CP4、S2B、BE-010、S3、P2 内容阶段、正式非实验候选、生产绑定、正式独审、冻结、main 合并与 tag 均保持未启动。归档以实际远端读回为准。

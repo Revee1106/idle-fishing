@@ -1,0 +1,16 @@
+# P1-R3 company-host supplement costs (NOT ledgered; recorded here only, per authorization)
+# cutoff_utc=2026-12-16T05:23:08.006Z
+# boundary=2026-12-16T13:05:00+08:00 (start of this company-evidence round)
+# method: host tool.shell.started/finished ms pairs, node/npm-exec-class only; whole-shell wall (upper figure; mixed Git/heredoc parts included)
+# rows=7 total_ms=34747
+  2026-12-16T13:17:33.584+08:00 15468ms success :: cd /e/idle-fishing-sim && git merge --ff-only 7378e1238f1b6559e51510536ae2f5931baf2b8d 2>&1 | tail -
+  2026-12-16T13:19:22.695+08:00 6883ms success :: cd /e/idle-fishing-sim && node - << 'NEOF' const fs = require('node:fs'); const { execSync } = requi
+  2026-12-16T13:20:41.217+08:00 3045ms error :: cd /e/idle-fishing-sim && export SEG="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/
+  2026-12-16T13:20:58.801+08:00 4008ms success :: cd /e/idle-fishing-sim && export SEG="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/
+  2026-12-16T13:21:33.479+08:00 1513ms success :: cd /e/idle-fishing-sim && export SEG="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/
+  2026-12-16T13:21:58.917+08:00 1367ms success :: cd /e/idle-fishing-sim && node -e " const fs=require('node:fs'); const rows=JSON.parse(fs.readFileSy
+  2026-12-16T13:22:35.550+08:00 2463ms success :: cd /e/idle-fishing-sim && node -e " const fs=require('node:fs'); const rows=JSON.parse(fs.readFileSy
+# note: this file is generated before the final EVENTS/commit commands of this round; the few later git/text tool
+#       invocations are outside the node-class accounting lineage per the inherited cost rules and are neither
+#       ledgered nor counted; the cutoff above bounds this measurement.
+# prior-round uncounted findings carried here for the review (not adjusted anywhere): TR3 2,863 ms + post-cutoff 7,234 ms = 10,097 ms. All belong to the P1-R3 blocked round; no ledger change is made in this round.
