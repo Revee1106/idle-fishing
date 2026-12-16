@@ -1025,3 +1025,9 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - **计价口径。** 鱼市以收购单价和实际重量计算金额。以金币/千克报价时，取整前金额为单价 × 实际克重 ÷ 1000。报价区间、取整与尾数处理、收购上限、具体来访日和稀有鱼商加价规则尚未确定。此前列举的价格、鱼商和日程均为示例。
 - **适用范围。** [现有普通售价](https://github.com/Revee1106/idle-fishing/blob/9b63bef93b4f98ebf52b9bb509753ec1779ec2c4/reports/design/IF-CONTENT-P1/PRODUCT_DESIGN.md#L240)已考虑鱼种、重量及体色，本次不替换普通出售或自动出售公式。鱼护仍按条数计容，满仓停钓。
 - **归档与停点。** 本对话主控依负责人关键节点归档要求仅追加本条。维持 `BD_R1_REWORK_REQUIRED`，R2 暂缓，原始证据、预算与角色不变。本次未授权实施、修改设计基线或契约、调参、测试或新模拟。
+
+## IF-CONTENT-P1-SIM-BD-R1-OWNER-EXPERIENCE-04 · 2026-12-16 21:32 +0800 Asia/Taipei（登记）
+
+**入护前过滤的四项设计输入。** 承接 IF-CONTENT-P1-SIM-BD-R1-OWNER-EXPERIENCE-02、03（接手点 `52e61ada9f273b91d35cc2a2f6ab62778f282741`）。负责人就自动过滤提出「我计划就是按稀有度、重量、颜色和具体什么鱼」。本轮按鱼种稀有度、鱼获实际重量、鱼获体色和具体鱼种四项规划。沿用[鱼种全局稀有度](https://github.com/Revee1106/idle-fishing/blob/9b63bef93b4f98ebf52b9bb509753ec1779ec2c4/reports/design/IF-CONTENT-P1/PRODUCT_DESIGN.md#L113)与[个体体色](https://github.com/Revee1106/idle-fishing/blob/9b63bef93b4f98ebf52b9bb509753ec1779ec2c4/reports/design/IF-CONTENT-P1/PRODUCT_DESIGN.md#L368)的区分。此前举例的售价和图鉴状态不列入本次四项。
+
+鱼护有空位时才可继续作钓，满仓即停。条件组合、重量边界、默认策略、与既有保护规则的关系仍待讨论。本对话主控按项目要求仅追加设计输入，未修改基线、代码或参数，未授权开发、测试或模拟。维持 `BD_R1_REWORK_REQUIRED`，暂缓 R2，其他边界不变。
