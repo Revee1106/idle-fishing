@@ -1,0 +1,89 @@
+# P1-R3 company-host evidence supplement: handoff verification (raw)
+# utc=2026-12-16T05:17:37Z
+
+$ git ls-remote --heads origin
+03639ab7511c0399439a63d9a50084c9aaf2600e	refs/heads/archive/20261127-project-evidence
+fc22f8fa42597c3563b44955df99340577e0fdcb	refs/heads/archive/20261127-rework06-astra
+bf7b21950dd7259ff3b37c75dbf2af1c15e16ec3	refs/heads/archive/20261128-gate01-final
+e523d67d92dd85499a3ddca0dc8a84dfcb437f3b	refs/heads/archive/20261128-rework07-08-astra
+a039ade9472a9097ba24c3871f85035f5203f65c	refs/heads/archive/20261128-rework08-astra-final
+e09d3d4de33b9154d63f5b2c3db40c374d2fe8ee	refs/heads/archive/be-001-r1-review
+66ffeacc84c1c5073a19697443d3649356723a6f	refs/heads/archive/be-001-r2-review
+f6a24e5b351c197fa0e61d65f5ce7f0cef354747	refs/heads/archive/be-001-r3-review
+932479733419f211063655b18e5c095ad60da502	refs/heads/archive/be-001-r4-review
+bff45e023e8446641eade50379213fca7d99ab7f	refs/heads/archive/fe-001-r1-review
+1be7f55b97bf61f3e51e0163ea3e84a595a86094	refs/heads/archive/fe-001-r2-review
+5fe53f4f809b1031a1bb4d222bf2221c685bad85	refs/heads/archive/fe-001-r3-review
+a4da91c22668987496e74b99decd7a193dd394a7	refs/heads/archive/fe-001-r4-review
+512f0f668af44583cada73cdbccfd70b05f81dfb	refs/heads/archive/fe-003-final-review-20261207
+a2d9f643523958139b26d32fb7c8a9f1e4af4b0c	refs/heads/archive/pm-001-offline-review-20261208
+94a79fbf80fa9f37c2e3d367033bf06a04996e05	refs/heads/design/be002-b-company
+9b63bef93b4f98ebf52b9bb509753ec1779ec2c4	refs/heads/design/if-content-p1
+2bba76e54153f9e323b21601e7cb6180f277c23a	refs/heads/design/ui-001
+b3b1e8d755b4149929449ff717f57409d24d3b72	refs/heads/design/v0.3-contract-freeze
+492c7f9f6bcaaa34d55e44fe7d6099764a3352ff	refs/heads/dev/be-002
+143b4ea4494454e4be462fb05b0335f639189a43	refs/heads/dev/be-003
+825f2772693e431b17988843e8e12f63014ed1a2	refs/heads/dev/be-004
+f92cf6b406b60c4c6fea52f334ae77725e6fc910	refs/heads/dev/be-005
+1571892d37e4845dfbebd576165891b594e7b771	refs/heads/dev/be-006
+678dfd956e8682240fd9fa235aeb95436ea30cb5	refs/heads/dev/be-007
+90fb179b029bbe3a894118bfe2fd93d53eacec3d	refs/heads/dev/be-008
+f152de61fd5a4adeba14991e5dc3489d92eb0105	refs/heads/dev/be-009
+3337c9303d2f4107d13264f8287f83fd6443ceda	refs/heads/dev/be-010
+3a3d2a5ba2d3515b6b8845607a2a33bda38cedd6	refs/heads/dev/fe-002
+1df727d46759f5e0427a20c6e6f21c13722fa571	refs/heads/dev/fe-003
+82b483af38bfb80ff3e914a01440ab9105491c32	refs/heads/dev/fe-ui-001
+025718fb204b07dab2bcfeeaeb6399b07c9edc16	refs/heads/dev/if-content-p1
+e548acdd4333533f8c1c7ab4a988e201f731a733	refs/heads/dev/if-content-p1-sim
+df471c3e1822cd4ee61794e793a3cd4dadee315d	refs/heads/docs/pm-002
+8b60237efc4043feb224d09b599a90641d1ae54d	refs/heads/docs/pm-003
+87e9d80cea5afb18489f2175b4a85d0019a1acca	refs/heads/docs/pm-004
+1892a9f6cfcff1d1da6ad13b3132c368f9bf9c9c	refs/heads/docs/project-context-governance
+a4555729bc6dd10d3f98f7ae73b5565f0aa5b6e1	refs/heads/fix/be-002-b
+dd0342da5ef850a6d4bcd0ba225b495fe7b03d03	refs/heads/integration/be-002-final
+96adda3a60da6feb273e79066079f537c35488d5	refs/heads/integration/if-playable-p0
+6115f52e95866e577ac1424a8be8d8ab74c34253	refs/heads/integration/s1-gate01
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+head_count=42
+
+# fixed objects
+44fc682b958afcaa7fe87d3301ab214b21343dee: commit
+7378e1238f1b6559e51510536ae2f5931baf2b8d: commit
+596bfb13deb0277524c6ecaafd8f7e0ff614481b: commit
+687291b0dcd59ba9eca9709f4dff8ed6acfd183d: commit
+6d7cf9eb51093062adc7d1c2034339ba2955eba9: commit
+55c3a142e51e440614c589eeefe574722ba0fb03: commit
+0aa69bb6def04c666a94092d2dec12091864bca7: commit
+
+# parent chain 44fc682 -> 7378e12
+44fc682b958afcaa7fe87d3301ab214b21343dee
+
+$ git log --oneline -4 origin/dev/if-content-p1-sim
+7378e12 docs(if-content-p1-sim): authorize P1-R3 evidence collection on two hosts only
+44fc682 docs(if-content-p1-sim): verify P1-R3 budget stop and record open timing evidence
+596bfb1 docs(if-content-p1-sim): correct P1-R3 block event residual byte figure
+687291b docs(if-content-p1-sim): record P1-R3 budget accounting and BUDGET_BLOCKED stop
+
+$ git diff --name-status 596bfb1..7378e12
+M	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+
+# ledger blob at HEAD (must equal 2d67df2d929ed54b0c578c430f4e2b3c9705aa0a)
+2d67df2d929ed54b0c578c430f4e2b3c9705aa0a
+
+$ branch/status/stash/ahead-behind
+* dev/if-content-p1-sim 7378e12 [origin/dev/if-content-p1-sim] docs(if-content-p1-sim): authorize P1-R3 evidence collection on two hosts only
+?? reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r3/company/
+---
+# seven fixed fingerprints
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+
+# protection since 17cf3de
+---(empty above = white list only)---
+v24.20.0
+11.4.2

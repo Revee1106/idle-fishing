@@ -667,3 +667,11 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - 每机分别正常提交 Git、推送并以独立 ls-remote、fetch 按完整远端 SHA 读回，核实父链、变更范围、事件前缀、证据与账本原字节。逐机报告已完成、未决、实际 SHA、工作区及待同步事项。失败标 GITHUB_SYNC_PENDING 并停报。禁止 force、覆盖历史或删除原件。
 
 补证交付后等待主控预审和负责人裁决。原失败 2/17 域和两项待核预留均保留，不增加任何预算。禁止整改、编译、测试、RED/GREEN、新清单、真实运行、额外重放、重复 probe、正式预占或放行凭据。cp1-e01 永拒，唯一 cp1-e01-attempt2 未放行。Gemini 独占 UI，BE-010 暂停。P3、CP2~CP4、S2B、S3、P2 内容阶段、正式非实验候选、生产绑定、正式独审、冻结、main 合并及 tag 均不启动。
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R3-COMPANY-EVIDENCE-HANDOFF-01 · 2026-12-16T13:18:00+0800 Asia/Taipei
+
+类型：公司电脑 P1-R3 历史预算补证当次接手。负责人当次确认（本会话，结构化问答）：确认 DeepSeek 4.1 Flash 1017 在本会话接手补证（公司电脑），固定补证基线 44fc682b958afcaa7fe87d3301ab214b21343dee、授权归档 HEAD 7378e1238f1b6559e51510536ae2f5931baf2b8d；当前额度可用（精确余额 UNKNOWN）；自 44fc682 至 7378e12 不存在未同步撤销/缩权/角色变更或关键决定（NONE）。授权依据 OWNER-S2A-R1-CP1-P1-R3-BUDGET-EVIDENCE-AUTH-01；范围仅限历史取证、核账分析及本目录补证归档，不修改历史账本、不裁定上界、不进入任何整改或真实运行。
+
+身份：执行者自述宿主 Qoder Desktop（QoderCN agent，Windows 10.0.19045，Git Bash），路由/精确额度 UNKNOWN；主控 GPT-6.2；独审 UNASSIGNED；Gemini 独占 UI；BE-010 暂停。状态 P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED 维持。
+
+基线核验（原始输出 evidence/s2-a-r1/cp1/p1-r3/company/handoff.txt）：SIM=7378e12、main=0aa69bb；7378e12 为 44fc682 单父后继，596bfb1..7378e12 增量仅 EVENTS.md；账本 blob=2d67df2d929ed54b0c578c430f4e2b3c9705aa0a（与授权事件一致）；工作区自 596bfb1 干净快进，ahead/behind 0/0、无 stash；七项指纹一致；自 17cf3de 起白名单外零变更；Node v24.20.0/npm 11.4.2。补证工作（行级重分类、TH 与内层计时映射、TR3 覆盖、截止后遗漏、失败/中断核验）将仅新增于 evidence/s2-a-r1/cp1/p1-r3/company/ 并串行追加事件；补证成本单独记录、不改账本。归档以实际远端读回为准。
