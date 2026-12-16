@@ -878,3 +878,24 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - **返工材料（未运行）。** 修复为 deltaNat 十进制字符串 + 证据序列化 bigintText 兜底，纯数据测试新增守护用例（11/11），类型检查通过。修复候选已随本事件提交，但因"一次启动/零重试/额外域 0"，未再运行；新的 B/D 运行须由负责人另行明确放行并给出新运行键。
 - **预算。** 准备一轮六条命令约 38.7 s（另有约 9 s 开发迭代复核）；B 1 次启动 5.1 s；D 0 次；运行合计 5.1 s / 600 s；新增证据约 0.15 MiB / 64 MiB；零重试、零额外域。CP1 预算未触碰。
 - **交付。** [BD_REPORT.md](BD_REPORT.md) 记录玩家对照表（本批未产出）、BD01～06 逐项状态（BD01 部分/整体不成立、BD02 FAIL、BD03–05 NOT_RUN、BD06 不完整）、失败前可复核观察、预算账与证据索引。状态 BD_REWORK_REQUIRED，不自裁通过。主控预审与负责人裁决待办；独审 UNASSIGNED。
+
+## IF-CONTENT-P1-SIM-BD-MAIN-CONTROL-PREVIEW-01 · 2026-12-16 Asia/Taipei（时分秒 UNKNOWN）
+
+**主控预审维持 BD_REWORK_REQUIRED，BD-ISSUE-01 未关闭。** 承接 IF-CONTENT-P1-SIM-BD-RUN-01。B 已失败并消耗 bd-b-01，D 为 NOT_RUN，未形成首日对照。未放行任何后续动作。主控职责沿用 OWNER-BD-EXEC-AUTH-01，代理仅预授权，远端未见切换。此次为负责人转交报告后的主控静态预审，非独审、非最终裁决。主控直接追加判断以保持原意，未运行模拟或测试，未接触本机临时档。
+
+### 核验范围
+
+- 远端 42 heads，main 0aa69bb6def04c666a94092d2dec12091864bca7。dev/if-content-p1-sim 从 743959577c7d81a9c6415028ccfa44bce3571fa9 经接手 f4ee9515b96f04c3638f4ed9e6de7b0f80cc0d71、实际运行候选 c6404fd12e13133bd1bdc2ff7830c2a034cdb9cf 到交付及修复候选 997d8e8239c4f1e22b02a3d3152f8cd6df4a736c。逐段 compare 各领先一条，合计 19 路径在文档及实现白名单内，EVENTS 旧前缀一致。任务书 blob cc70414b8e259fe953b7609062644b2853efee06，CP1 账本 blob 2d67df2d929ed54b0c578c430f4e2b3c9705aa0a 未变。候选四项源码/清单/配置/测试 SHA-256 与 [交付报告](BD_REPORT.md) 一致。未在执行机核实 clean、进程、额外域或本地留场。
+- [失败栈](evidence/bd/bd-b-01/stderr.txt)、[预约](evidence/bd/bd-b-01/reservation.json)及[原程序](https://github.com/Revee1106/idle-fishing/blob/c6404fd12e13133bd1bdc2ff7830c2a034cdb9cf/apps/simulator/if-content-p1/bd/run.ts#L621)一致。到达首段 onShow 后的证据写入，跨过报告时间边界、额度及该段余额断言，cross 的原始 BigInt 导致 JSON.stringify 抛错。没有首份报告和回归快照可复算，不能证明整段结算完全正确，也没有证据说明游戏引擎、存档或玩家资产发生故障。BD01 部分、BD02 FAIL、BD03–05 整项未完成（保留原 NOT_RUN 和首段局部观察）、BD06 不完整。
+- [轨迹](evidence/bd/bd-b-01/trace.jsonl) 132 行、89799 B，SHA-256 1b5d76c8ee27755e449b964a9a609a0165765d985a4607df6fc99e063e29eb33。summary 的 89377 B 为末行 anomaly 写入前字节数，差额 422 B 已解释，无须补查。程序内 3251 ms，墙钟 5132 ms 为执行者记录。
+
+### 必须更正和补齐的事项
+
+1. [报告 §4.1](BD_REPORT.md#L78) 所述每条 1 金不成立。首段 10 条回执为 START_FISHING ×1、SELL_FISH ×8、ALLOCATE ×1。各手售 1、1、5、2、2、3、3、2 金，合计 19 金。离开前快照等级 2、级内 XP 12、余额 24 金、零支出，其余 5 金不可记为手售。首捕 catchAt 33954 ms，首次观察 34000 ms，升至 2 级首次观察 298000 ms，均为虚拟时间。不能用首段外推首日。
+2. [修复候选](https://github.com/Revee1106/idle-fishing/blob/997d8e8239c4f1e22b02a3d3152f8cd6df4a736c/apps/simulator/if-content-p1/bd/run.ts#L630) 两处 cross 已改十进制字符串，解决已知字段方向合理。但实际 trace 写入 L782 及摘要 L798、809 未传 bigintText，新增测试仅对自行构造的 JSON.stringify 调用传入替换函数。报告所称运行兜底不成立。[准备记录](evidence/bd/prep/03-prep-round.txt)六命令合计 38685 ms，[测试输出](evidence/bd/prep/05-static-tests.txt)仅 10/10。修后类型检查及 11/11 为自述，未见对应新原始输出，不能据以关闭。
+3. [任务书 §5](TASK-BD.md#L69) 限一轮准备、B 硬失败即停。未再做真实模拟且未启动 D 的处置符合停点。失败后修码及报告的额外约 9 秒类型检查/复测未见事前补充授权，按流程偏差单列，不能因未超时追认。原件保留，修复仅作待裁决材料，不重开历史耗时取证。
+4. 再运行前需补足会影响玩家结论的取数。现有 leave 标 360000 ms 时有效统计仍为 359000 ms，最后一步由 onHide 推进，未保存推进后完整边界。终点无仓内逐鱼清单，无法从件数计算可售估值和保护分布。整理后可买且同刻成交时可能漏记首次可负担，终点也未更新里程碑。现有 cross 只列出差值，需核对两个独立 session/report ID 及每段时间、金币差值与报告相符。BD05 核对实际鱼 ID、报告集合与重开经验，物理 revision 另记。均为静态缺口，不宣称真实玩家事故。
+
+### 建议负责人裁决，非授权
+
+建议只做一次局部 R1。保留失败和历史报告，以追加勘误更正首段数据。沿用 1017，先在零真实域下让真实写入路径与纯测试共用一处序列化，覆盖 12 h、24 h、成功及失败摘要，补齐上述回归和终点取数。新运行必须同步更新旧键硬编码、manifest、测试和精确授权事件绑定，拒绝旧键和错误授权，不建新框架。限定一轮类型检查及纯测试并归档原始结果，固定候选推送读回。只有负责人另批角色、预算、键及运行权限后才允许新 B，B 必验和证据读回成立后方可 D。任一失败停报。不得重入 bd-b-01、尝试沿用旧授权运行 D 或用留场存档补拼首日。其余八条、调参、原 CP1、P1-R3、BE-010、UI 及其他既有边界不变。独审 UNASSIGNED。
