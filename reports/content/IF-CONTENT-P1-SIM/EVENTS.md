@@ -948,3 +948,14 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - **范围与计划。** 严格按 [TASK-BD-R1.md](TASK-BD-R1.md)：整改 BigInt 真实写入路径（trace/成功/失败摘要共用同一序列化，测试调用真实写入函数落临时文件读回）、onHide 后取离开边界并核对两个互异 sessionId/报告 ID、逐段守恒与累计一致性、仓储逐鱼清单与估值、经济逐段断言、成长里程碑（含整理后同刻购竿与终点）、BD05 鱼获/报告集合/重开经验核对；清单换 bd.r1、R1 授权事件、evidence/bd-r1、新键 bd-r1-b-01 / bd-r1-d-01 并拒绝旧键旧事件。写入白名单：run.ts、manifest.json、bd.test.ts、BD_R1_REPORT.md、evidence/bd-r1/，EVENTS.md 仅追加。
 - **预算。** 静态检查一轮六条命令 ≤15 分钟、零真实域；B、D 依次各一次、各一域、各 ≤300 秒，合计 ≤600 秒；新增证据 ≤64 MiB（准备交付 ≤16 MiB）；零重试、零额外域；禁止重入 bd-b-01 或使用 bd-d-01。失败即停，不改码再测，未执行项 NOT_RUN。
 - **下一步。** 整改与纯数据测试 → 一轮静态检查并归档 → 候选提交推送读回 → B（bd-r1-b-01）→ D（bd-r1-d-01）→ BD_R1_REPORT.md（含历史勘误）→ 立即停止。准备证据见 evidence/bd-r1/prep/。
+
+## IF-CONTENT-P1-SIM-BD-R1-DELIVERY-01 · 2026-12-16 16:02 +0800 Asia/Taipei
+
+**BD-R1 交付完成，BD_R1_READY_FOR_REVIEW。** 承接 IF-CONTENT-P1-SIM-BD-R1-HANDOFF-01。执行者 DeepSeek 4.1 Flash 1017；1214 未切换，独审 UNASSIGNED。
+
+- **候选与静态检查。** 实现候选 f24a14d51f98ae02da017e361452c6cdecc2b3f8（run.ts ee7c5848…、manifest ee657ba4…、tsconfig 1369aad6…、bd.test.ts f8ca2939…）推送并独立读回。六条静态命令一轮全部 exit=0（npm ci 5.6 s、build 19.6 s、build:config 5.9 s、build:application 7.1 s、tsc 8.2 s、node --test 16/16 1.7 s），配置消费者 7 指纹一致、SIMULATOR 接受 / RELEASE 拒绝；整改期自检约 19 s 一并披露。清单换 bd.r1、R1 授权事件唯一绑定、新键 bd-r1-b-01 / bd-r1-d-01，旧键旧事件拒绝入测。
+- **B（bd-r1-b-01）。** 一次启动 COMPLETE，墙钟 12.0 s，证据 251,783 B。首日有效 3,126,390 ms（0:52:06），暂停 55,194,000 ms（两段均 WAREHOUSE_FULL），额度外 28,080,000 ms；终点 3 级 / 159 金 / 30 格满仓，可售估值 133 金，差 1 金未购溪流竿、未解锁水库。两段 session/report 互异、逐段守恒与 stats 交叉断言通过；BD05 同刻重复 onShow 与同域新实例重开一致（物理 revision 68、stateRevision 770 分记）。提交 bfca3fc 推送并读回。
+- **D（bd-r1-d-01）。** 一次启动 COMPLETE，墙钟 92.7 s，证据 269,128 B。首日有效 34,320,066 ms（9:32:00），第一段 8 小时额度全钓满（暂停 0），第二段 80 分钟后因满仓时首次体色保护鱼转待处理暂停 24,000,000 ms；额度外 28,080,000 ms。12 h 同刻买溪流竿（160）、解锁水库（600）并切 R1，水库首捕 43,201,000 ms；终点 9 级 / 3,159 金 / 30 格 + 待处理保护鱼 1 条（金色鲫鱼 13 金）/ PENDING_FISH。手售 150、后台自动售 3,464、其他 305、支出 760，现金闭合；BD05 终点读回 VALID（revision 131 / stateRevision 833），未额外重开。提交 ef541ea 推送并读回。
+- **勘误。** 原报告"每条 1 金/8 批"更正为 1、1、5、2、2、3、3、2 金共 19 金、余额 24 金、另两条命令为 START 与加点；旧 10/10 有原始输出，修后 11/11 为自述不追认；未接入写入的兜底不追认；旧耗时不再追查。详见 [BD_R1_REPORT.md](BD_R1_REPORT.md) §2。
+- **预算。** 静态轮 48.1 s（加披露自检约 67 s）/ 900 s；B+D 运行 104.7 s / 600 s；证据约 0.55 MiB / 64 MiB；零重试、零额外域；旧键未重入，CP1 预算未触碰。
+- **交付与停点。** [BD_R1_REPORT.md](BD_R1_REPORT.md) 含玩家对照表、D−B、BD01～06 与定点项实测状态、自然未遇项 NOT_OBSERVED、资源账、证据索引。主控预审与负责人裁决待办；其余八条、调参、旧路线、冻结与合并未触碰。交付后立即停止。
