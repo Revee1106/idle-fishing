@@ -1,0 +1,78 @@
+# P1-R3 host-record inventory: exhaustive search for 2026-12-15 evening (21:00-24:00 +08) execution records
+# utc=2026-12-16T04:58:48Z
+
+# A. Qoder session stores (transcripts + state)
+$ grep -rl "cp1-e01|attempt1-aborted|unsupported canonical JSON" ~/.qoder-cn/projects ~/.qoder-cn/logs ~/.qoder-cn/host-actions
+C:/Users/WANGWENJIE10/.qoder-cn/projects/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30.jsonl
+C:/Users/WANGWENJIE10/.qoder-cn/logs/runs/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520/qodercli.log
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl
+(only current-session artifacts; all other hits are this session quoting history)
+
+# B. Qoder runs and qodercli.log hourly coverage (Dec-15)
+2026-11-16T08-36-33-721+08-00-n6z2ae-p35340/
+2026-11-16T08-53-01-449+08-00-aaw3x3-p16896/
+2026-11-16T09-48-10-840+08-00-h94wmq-p37584/
+2026-11-16T09-48-47-113+08-00-j9s75f-p10188/
+2026-11-16T10-04-29-271+08-00-3dlpex-p15188/
+2026-11-16T10-04-52-003+08-00-79pymp-p25092/
+2026-11-16T10-31-50-866+08-00-l427ve-p26072/
+2026-11-16T10-44-00-274+08-00-lrmv9j-p36972/
+2026-11-16T10-44-45-073+08-00-mtp0xz-p20188/
+2026-11-16T10-54-01-736+08-00-zo2l5w-p18548/
+2026-11-16T10-54-21-639+08-00-orpmjb-p16732/
+2026-11-16T16-38-48-956+08-00-e65407-p1320/
+$ grep -o "2026-12-15T[0-9][0-9]" runs/2026-12-15T14-35-52-556.../qodercli.log | uniq -c
+   4807 2026-12-15T14
+   7935 2026-12-15T15
+  11167 2026-12-15T16
+      4 2026-12-15T23
+(T14/T15/T16 only; the keyword-only T23 lines above are this session echoing its own grep pattern)
+
+# C. Per-session segment start times (all session dirs)
+      2 2026-11-25T09-56-37-427+08-00-ummj3a-p22948.jsonl
+      4 2026-11-25T16-29-00-813+08-00-f9i7n0-p17540.jsonl
+      2 2026-11-30T10-16-32-511+08-00-yz6imj-p6128.jsonl
+      9 2026-11-30T14-15-19-720+08-00-5vxgyu-p27368.jsonl
+      2 2026-12-04T09-58-24-380+08-00-2vpm4a-p18968.jsonl
+      1 2026-12-04T13-27-36-316+08-00-yn644q-p29132.jsonl
+      7 2026-12-07T09-32-43-715+08-00-5r29ia-p18292.jsonl
+      9 2026-12-10T09-11-35-817+08-00-uuloph-p31244.jsonl
+      4 2026-12-11T09-10-37-849+08-00-mre42j-p18976.jsonl
+      5 2026-12-14T09-20-51-962+08-00-fzktox-p23484.jsonl
+      4 2026-12-15T09-19-08-253+08-00-7fosl5-p13788.jsonl
+      4 2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl
+(latest Dec-15 segment starts 14:35; none at 21:00-24:00)
+
+# D. Electron logs (E:/QoderData/logs/20261215-063546...-1ab160ec)
+$ grep -o "2026-12-15T[0-9][0-9]" main.log | sort | uniq -c
+    667 2026-12-15T06
+   1364 2026-12-15T07
+   1876 2026-12-15T08
+      4 2026-12-15T09
+(UTC hours 06-09 = 14:00-17:00+08; nothing 13:00-16:00Z = 21:00-24:00+08)
+
+# E. LevelDB / UI storage string scan
+(no hits)
+
+# F. tool-outputs session dirs
+session-21492ae2-7257-4599-b983-1851d82ebf41/
+session-89257f46-e613-4614-8104-dac0ca5b65de/
+session-975dfaff-cc23-474d-84de-e0d915ccc517/
+session-bbe44eec-f9fe-4e30-a7a2-6d73c2e25241/
+session-cc20bb3a-9111-49dd-84e0-aa64593e74ec/
+session-d2af9f96-4546-491f-9e9c-e25b6b7319ae/
+session-d9197f26-bec3-42f6-8550-d45c88f546dc/
+session-e438eb23-e543-4796-aae2-63132d320a30/
+(none between 2026-12-15 15:26 and 2026-12-16 08:48)
+
+# G. host-actions receipts/result-index newest Dec-15 entries
+-rw-r--r-- 1 WANGWENJIE10 1049089 413 Dec 15 10:02 35fac933-e336-42a5-88b0-ab8e5a67dbba.json
+-rw-r--r-- 1 WANGWENJIE10 1049089 413 Dec 14 16:11 7af24bef-1238-4c4e-90d8-03fbb61ee78d.json
+-rw-r--r-- 1 WANGWENJIE10 1049089 413 Dec 14 15:58 b9031d1a-f0a9-4ed2-8ed6-f8d8e1aae452.json
+
+# H. Windows Security event log query (process creation 15:40-16:05Z Dec-15)
+$ wevtutil qe Security ... (see session log; empty result = no audit events retained/matched)
+
+# I. Current-session host log (usable as PRIMARY per-command evidence for 2026-12-16 R0/R1/R2 rounds):
+#   C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl
+#   (tool.shell.started/finished pairs with millisecond timestamps; extraction in host-record-extraction.txt)

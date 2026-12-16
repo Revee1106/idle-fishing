@@ -1,0 +1,12 @@
+# P1-R3 snapshot verification @6ba5748 (raw)
+# utc=2026-12-16T05:00:13Z
+$ git ls-tree -r 6ba5748 -- .../cp1 | wc -l
+75
+$ git ls-tree -r -l 6ba5748 -- .../cp1 | awk sum
+140197
+$ git rev-parse 6ba5748:.../budget-ledger.jsonl
+ab73de325705aecf7785abcdd898db8fafaf2c74
+$ git cat-file -s ...ledger
+7157
+$ evidenceBytes sum at 6ba5748
+lines=11 evidenceSum=135987

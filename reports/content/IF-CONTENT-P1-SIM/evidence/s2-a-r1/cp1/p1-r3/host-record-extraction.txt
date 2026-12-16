@@ -1,0 +1,97 @@
+# P1-R3 host-record extraction (primary per-command evidence for 2026-12-16 R0/R1/R2 rounds)
+# utc=2026-12-16T04:59:31Z
+# source: C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/2026-12-15T14-35-52-556+08-00-e0pqwf-p8520.jsonl
+# source_size_bytes_at_extraction=7266171
+# source_sha256_at_extraction=a56341acfed7bec2673b8eb3be37d4a7d62e1bd94e95fee2ea864ca77ab36b79  (live appending file; extraction rows below are stable)
+# method: pair tool.shell.started (command,ms ts) with tool.execution.finished (same tool_call_id,ms ts);
+#   wall = end-start; classification regex requires an actual node/npm execution token; 4 keyword-only shells excluded;
+#   whole-shell wall is an UPPER figure because some shells mix incidental Git/heredoc work (see exclusion list).
+
+12-16T09:06:36.218 -> 09:06:45.636    9418ms [UH] cd /e/idle-fishing-sim && node -v && npm -v 2>/dev/null | head -1; ls node_modules/.bin/ 2>/dev/null | head -5
+12-16T09:09:09.650 -> 09:09:19.629    9979ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo "# P1-R1 R0
+12-16T09:09:50.221 -> 09:09:52.217    1996ms [UH] cd /e/idle-fishing-sim && ls reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/; node apps/simulato
+12-16T09:10:34.581 -> 09:10:41.371    6790ms [UH] cd /e/idle-fishing-sim && cat reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/r0-accounting.txt |
+12-16T09:11:29.984 -> 09:11:32.886    2902ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo "# P1-R1 R0
+12-16T09:12:06.956 -> 09:12:09.064    2108ms [UH] cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && prin
+12-16T09:12:40.403 -> 09:12:41.986    1583ms [UH] cd /e/idle-fishing-sim && node -e "const fs=require('node:fs');const rows=fs.readFileSync('reports/content/IF-
+12-16T09:35:53.574 -> 09:35:55.633    2059ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/manifest-new.
+12-16T09:36:19.659 -> 09:36:24.749    5090ms [UH] cd /e/idle-fishing-sim && cp /tmp/manifest-new.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.json && no
+12-16T09:39:57.642 -> 09:40:04.548    6906ms [UH] cd /e/idle-fishing-sim && node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tscon
+12-16T09:41:08.769 -> 09:41:16.988    8219ms [UH] cd /e/idle-fishing-sim && node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tscon
+12-16T09:41:55.856 -> 09:41:59.042    3186ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | tail -40
+12-16T09:42:35.372 -> 09:42:39.840    4468ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E "^(✔|✖|
+12-16T09:43:06.304 -> 09:43:21.482   15178ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -B2 -A12 "
+12-16T09:47:36.198 -> 09:47:43.962    7764ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E "^(✔|✖|
+12-16T09:48:13.994 -> 09:48:23.950    9956ms [UH] cd /e/idle-fishing-sim && echo "=s2 tsc="; node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p
+12-16T09:49:26.996 -> 09:49:35.718    8722ms [UH] cd /e/idle-fishing-sim && RED=/e/idle-fishing-cp1-red && rm -rf $RED && mkdir -p $RED/apps/simulator/if-conten
+12-16T09:50:15.346 -> 09:50:17.830    2484ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:52:23.324 -> 09:52:26.993    3669ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:52:59.000 -> 09:53:06.240    7240ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:54:31.098 -> 09:54:33.251    2153ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:55:50.124 -> 09:55:54.348    4224ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:57:29.536 -> 09:57:31.321    1785ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:59:07.873 -> 09:59:13.225    5352ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T09:59:51.767 -> 09:59:54.874    3107ms [UH] RED=/e/idle-fishing-cp1-red && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1
+12-16T10:00:04.690 -> 10:00:21.462   16772ms [TH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/green && { echo "# P1
+12-16T10:00:54.087 -> 10:00:59.799    5712ms [TH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/green && { echo; echo
+12-16T10:01:28.354 -> 10:01:44.900   16546ms [TH] cd /e/idle-fishing-cp1-red && t0=$(date +%s%3N); for n in 01 02 03 04 05 06; do node red-f$n.mjs > /dev/null 2
+12-16T10:03:36.754 -> 10:03:40.067    3313ms [XH] cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && prin
+12-16T10:04:49.491 -> 10:04:53.770    4279ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum; sha256s
+12-16T10:05:37.787 -> 10:05:45.010    7223ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && T=$(find $E -type 
+12-16T10:07:01.362 -> 10:07:31.365   30003ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo "# P1-R1 ca
+12-16T10:07:59.723 -> 10:08:13.919   14196ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && { echo "# P1-R1 ca
+12-16T10:08:47.632 -> 10:08:52.563    4931ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1 && S=$(stat -c %s $E/
+12-16T11:08:22.110 -> 11:08:25.035    2925ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '# se
+12-16T11:08:48.789 -> 11:08:57.923    9134ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '# se
+12-16T11:11:09.906 -> 11:11:43.360   33454ms [XH] cd /e/idle-fishing-sim && git ls-tree -r 6a5111a8f689909d87cac13154af42c8e98711c6 -- reports/content/IF-CONTEN
+12-16T11:12:35.438 -> 11:12:39.798    4360ms [UH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && cp /tmp/snapshot-6
+12-16T11:13:58.333 -> 11:14:00.868    2535ms [UH] cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && prin
+12-16T11:14:19.300 -> 11:14:21.248    1948ms [UH] cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && awk 
+12-16T11:14:37.049 -> 11:14:38.661    1612ms [UH] cd /e/idle-fishing-sim && L=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl && node
+12-16T11:15:03.274 -> 11:15:08.895    5621ms [XH] cd /e/idle-fishing-sim && cat > /tmp/append-ledger-r2.mjs << 'XEOF' import { appendFileSync } from 'node:fs'; 
+12-16T11:27:38.289 -> 11:27:44.670    6381ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > /tmp/manifest-r2.j
+12-16T11:31:49.152 -> 11:31:53.094    3942ms [UH] cd /e/idle-fishing-sim && cp /tmp/manifest-r2.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json 
+12-16T11:32:01.802 -> 11:32:05.808    4006ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > apps/simulator/if-
+12-16T11:32:56.321 -> 11:33:05.471    9150ms [XH] cd /e/idle-fishing-sim && cat >> tests/content/if-content-p1/sim/s2/r1-cp1.test.ts << 'XEOF' /* --------------
+12-16T11:33:26.257 -> 11:35:28.202  121945ms [UH] cd /e/idle-fishing-sim && python3 - << 'PYEOF' 2>/dev/null || node -e " const fs=require('node:fs'); const p='
+12-16T11:36:12.450 -> 11:36:17.636    5186ms [UH] cd /e/idle-fishing-sim && grep -n "argv.argv\[2\]\|argv\[2\]" tests/content/if-content-p1/sim/s2/r1-cp1.test.t
+12-16T11:36:23.761 -> 11:36:27.837    4076ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E "^(✔|✖|
+12-16T11:36:33.852 -> 11:36:37.211    3359ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A12 "✖ re
+12-16T11:36:48.373 -> 11:36:53.789    5416ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A12 "✖ F0
+12-16T11:38:03.981 -> 11:38:12.802    8821ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E "^(✖|ℹ 
+12-16T11:38:27.964 -> 11:38:34.900    6936ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > apps/simulator/if-
+12-16T11:38:57.702 -> 11:39:04.033    6331ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -A10 "✖ F0
+12-16T11:39:16.923 -> 11:39:27.710   10787ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E "^(✖|ℹ 
+12-16T11:39:49.544 -> 11:39:57.544    8000ms [UH] cd /e/idle-fishing-sim && node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts 2>&1 | grep -E "^(✖|ℹ 
+12-16T11:40:14.502 -> 11:40:37.106   22604ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration > apps/simulator/if-
+12-16T11:41:28.367 -> 11:41:36.755    8388ms [UH] R=/e/idle-fishing-cp1-red-r2 && rm -rf $R && mkdir -p $R/apps/simulator/if-content-p1/s2/r1/cp1 && printf '{"n
+12-16T11:41:51.126 -> 11:42:00.775    9649ms [UH] cd /e/idle-fishing-sim && R=/e/idle-fishing-cp1-red-r2 && rm -rf $R && mkdir -p $R/apps/simulator/if-content-p
+12-16T11:42:15.491 -> 11:42:17.363    1872ms [UH] cd /e/idle-fishing-cp1-red-r2 && printf '{"name":"idle-fishing","private":true,"type":"module"}\n' > package.j
+12-16T11:42:42.581 -> 11:42:45.706    3125ms [UH] cd /e/idle-fishing-cp1-red-r2/apps/simulator/if-content-p1/s2/r1/cp1 && node -e " const fs=require('node:fs');
+12-16T11:42:53.447 -> 11:42:56.588    3141ms [UH] cd /e/idle-fishing-cp1-red-r2 && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | grep -o '"c
+12-16T11:44:04.871 -> 11:44:10.065    5194ms [UH] cd /e/idle-fishing-cp1-red-r2 && E=/e/idle-fishing-sim/reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/
+12-16T11:44:39.107 -> 11:44:41.193    2086ms [UH] cd /e/idle-fishing-cp1-red-r2 && node - << 'NEOF' const fs = require('node:fs'); let s = fs.readFileSync('red-
+12-16T11:44:54.714 -> 11:45:08.717   14003ms [TH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && mkdir -p $E/green 
+12-16T11:45:26.637 -> 11:45:33.147    6510ms [TH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '$ no
+12-16T11:45:50.847 -> 11:45:59.913    9066ms [TH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && { echo; echo '$ no
+12-16T11:46:58.074 -> 11:47:02.274    4200ms [TH] cd /e/idle-fishing-sim && E=reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r2 && grep -E "elapsed_m
+12-16T11:48:10.922 -> 11:48:12.714    1792ms [UH] cd /e/idle-fishing-sim && tail -1 reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl |
+12-16T11:48:24.808 -> 11:48:28.023    3215ms [UH] cd /e/idle-fishing-sim && node -e "const fs=require('node:fs');const rows=fs.readFileSync('reports/content/IF-
+12-16T11:49:10.147 -> 11:49:42.356   32209ms [UH] cd /e/idle-fishing-sim && git push origin dev/if-content-p1-sim 2>&1 | tail -2; E=reports/content/IF-CONTENT-P
+12-16T11:51:20.071 -> 11:51:30.463   10392ms [UH] cd /e/idle-fishing-sim && node apps/simulator/if-content-p1/s2/r1/cp1/run.ts budget 2>&1 | head -16; NOW=$(dat
+12-16T11:51:39.928 -> 11:51:46.531    6603ms [UH] cd /e/idle-fishing-sim && git ls-remote --heads origin | grep -E "refs/heads/(dev/if-content-p1-sim|main)$"; g
+12-16T12:47:28.369 -> 12:47:32.762    4393ms [UR3] S="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments
+12-16T12:49:28.885 -> 12:49:39.499   10614ms [UR3] L="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing" && for s in 89257f46-e613-4614-8104-dac0ca5b
+12-16T12:51:10.998 -> 12:51:12.640    1642ms [UR3] F="C:/Users/WANGWENJIE10/.qoder-cn/projects/E--QoderData-2026-12-15-0b7b2128/0b7b2128-714c-405e-b92a-275d6743f
+12-16T12:53:37.255 -> 12:53:39.639    2384ms [UR3] cd /e/idle-fishing-sim && C=6ba57486b57e1274c92c9e63cf976194dce3f2b8 && echo "=== snapshot @receipt commit ===
+12-16T12:54:07.916 -> 12:54:09.396    1480ms [TR3] S="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments
+12-16T12:57:10.270 -> 12:57:11.653    1383ms [TR3] export SEG="C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30
+12-16T12:57:30.752 -> 12:57:42.394   11642ms [UR3] cd /e/idle-fishing-sim && git merge --ff-only 55c3a142e51e440614c589eeefe574722ba0fb03 2>&1 | tail -2 && git r
+---
+node-exec shell pairs total: 80
+timed-capture shells (already in 27505+17958 internal timings, excluded): 9 host_ms=75672
+historical untimed node/npm shells (excl. text-only): 62 host_measured_ms=524940
+historical text-only false positives excluded: 5 host_ms=51538
+R3 current round node/npm shells: 5 host_measured_ms=30675
+NOTE: whole-shell walls include incidental non-node work in mixed shells; the definite node-exec
+subset is 524940 ms and even that alone exceeds the old class-based 135000 ms reservation.
