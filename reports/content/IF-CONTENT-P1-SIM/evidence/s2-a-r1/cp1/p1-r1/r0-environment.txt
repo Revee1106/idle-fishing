@@ -1,0 +1,22 @@
+# P1-R1 R0 handoff: platform, toolchain, resources
+# utc=2026-12-16T01:11:30Z
+
+$ node -v
+v24.20.0
+$ npm -v
+11.4.2
+$ node node_modules/typescript/bin/tsc --version
+Version 5.9.3
+$ git --version
+git version 2.50.1.windows.1
+
+$ df -h /e (raw)
+Filesystem      Size  Used Avail Use% Mounted on
+E:              113G   42G   71G  38% /e
+
+$ uname -a
+MINGW64_NT-10.0-19045 SH-WANGWENJIE10 3.6.3-7674c51e.x86_64 2025-07-01 09:13 UTC x86_64 Msys
+
+# host/OS: 
+# owner-declared executor: DeepSeek 4.1 Flash 1017; host Qoder Desktop (QoderCN agent, Git Bash); quota: available (owner), exact balance UNKNOWN;
+# routing/sub-tier instance id: UNKNOWN (not exposed by host).

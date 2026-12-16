@@ -1,0 +1,39 @@
+# P1-R1 R0 handoff: seven fixed CP1 fingerprints recomputed at 17cf3de
+# utc=2026-12-16T01:08:25Z  HEAD=17cf3de646a4077d5f288ecf27ef663caf05749e
+$ git rev-parse HEAD:config/rules/if-content-p1/identity.json
+dcd1801c132489b6fb747fb00ebb9634f07232eb
+$ sha256sum config/rules/if-content-p1/identity.json
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+$ git rev-parse HEAD:config/rules/if-content-p1/rules.json
+b957ce371ed849114353d02f992b260317b28605
+$ sha256sum config/rules/if-content-p1/rules.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+$ git rev-parse HEAD:config/content/if-content-p1/content.json
+c9a4d90d9b94e54d0dbc7ae57628bd4d8cdd7f43
+$ sha256sum config/content/if-content-p1/content.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+$ git rev-parse HEAD:tools/if-content-p1/pack/build-pack.mjs
+f484044a24da5df630a16d9dfc033e511c65e5c5
+$ sha256sum tools/if-content-p1/pack/build-pack.mjs
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs
+$ git rev-parse HEAD:config/scenarios/if-content-p1/config.json
+ed94ec9ca80fb080841d824e75491ac667c7eab1
+$ sha256sum config/scenarios/if-content-p1/config.json
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+$ git rev-parse HEAD:config/scenarios/if-content-p1/manifest.json
+9e6245eed57d26ecb4d0f841320bdc51cd3998e8
+$ sha256sum config/scenarios/if-content-p1/manifest.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+$ git rev-parse HEAD:config/scenarios/if-content-p1/validation-report.json
+106b8c46fd1c59b46edd66eccd229d8aa0ffee79
+$ sha256sum config/scenarios/if-content-p1/validation-report.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+
+# expected (CP0 record at cp0-01-fingerprints.txt):
+identity 6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559
+rules    ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a
+content  426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706
+buildpack 1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973
+cfg-json 7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3
+cfg-manifest 327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d
+cfg-validation d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567

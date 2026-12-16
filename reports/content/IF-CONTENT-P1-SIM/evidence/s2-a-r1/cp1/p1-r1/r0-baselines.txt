@@ -1,0 +1,35 @@
+# P1-R1 R0 handoff: fixed baselines and topology (raw)
+# utc=2026-12-16T01:07:40Z
+$ git cat-file -t 17cf3de646a4077d5f288ecf27ef663caf05749e
+commit
+$ git cat-file -t 0aa69bb6def04c666a94092d2dec12091864bca7
+commit
+$ git cat-file -t 29169b399b3cd25ca19949f3887698a685490d7b
+commit
+$ git cat-file -t df58878a7375155e07654f7a3740dff4bcdbfc5e
+commit
+$ git cat-file -t 82569334c50c611836c9ae802bf081b59a4f3f85
+commit
+$ git cat-file -t ee17b5969c55b585f598ac80430b9125952514e2
+commit
+$ git cat-file -t e6f448ee43e95b7d5638c53d0c8c08682b8bf917
+commit
+$ git cat-file -t bafe0c7b93dbdc20985984a50aa85a90fb17bf29
+commit
+$ git cat-file -t 7eb5ab1dcd8b1be85797146965838f0f7445dcb8
+commit
+
+$ git merge-base --is-ancestor dfb654e 17cf3de && git rev-list --count dfb654e..17cf3de
+23
+
+$ git log --oneline 17cf3de -6
+17cf3de docs(if-content-p1-sim): record CP1 abort decision and authorize P1-R1 tool repair only
+8256933 docs(if-content-p1-sim): review CP1 abort and propose bounded recovery
+df58878 docs(if-content-p1-sim): preserve aborted E01 disk domains in attempt evidence
+094dbf9 docs(if-content-p1-sim): record S2A-R1 CP1 P2 abort and preserve failed attempt
+29169b3 feat(if-content-p1-sim): implement S2A-R1 CP1 paired observation and C06 tooling
+51af326 docs(if-content-p1-sim): archive S2A-R1 CP1 handoff and P0 verification
+
+$ git log --oneline 0aa69bb -2
+0aa69bb docs(governance): register IF-CONTENT-P1-SIM durable task pointer
+3c5e8c3 docs(governance): register IF-CONTENT-P1-CONFIG task pointer

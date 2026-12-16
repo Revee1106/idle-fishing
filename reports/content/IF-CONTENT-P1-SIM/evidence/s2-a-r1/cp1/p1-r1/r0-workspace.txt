@@ -1,0 +1,32 @@
+# P1-R1 R0 handoff: workspace state after fetch + ff-only
+# utc=2026-12-16T01:08:22Z
+
+$ git remote -v
+origin	https://github.com/Revee1106/idle-fishing.git (fetch)
+origin	https://github.com/Revee1106/idle-fishing.git (push)
+
+$ git branch -vv
+* dev/if-content-p1-sim 17cf3de [origin/dev/if-content-p1-sim] docs(if-content-p1-sim): record CP1 abort decision and authorize P1-R1 tool repair only
+
+$ git rev-parse HEAD origin/dev/if-content-p1-sim
+17cf3de646a4077d5f288ecf27ef663caf05749e
+17cf3de646a4077d5f288ecf27ef663caf05749e
+
+$ git status --porcelain
+?? reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/p1-r1/
+(empty above = clean)
+
+$ git stash list
+(empty above = no stash)
+
+$ git rev-list --left-right --count origin/dev/if-content-p1-sim...HEAD
+0	0
+
+# residual error directories
+$ ls apps/reports
+ls: cannot access 'apps/reports': No such file or directory
+$ ls tmp
+ls: cannot access 'tmp': No such file or directory
+$ ls E:/idle-fishing-sim-tmp
+ls: cannot access '/e/idle-fishing-sim-tmp': No such file or directory
+(all ENOENT above = no residue)

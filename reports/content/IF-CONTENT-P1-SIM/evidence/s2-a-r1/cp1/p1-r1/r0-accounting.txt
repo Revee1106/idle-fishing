@@ -1,0 +1,56 @@
+# P1-R1 R0 accounting: original E01 attempt-1 abort (read-only re-verification)
+# utc=2026-12-16T01:09:10Z
+
+## manifest and codeFingerprint (fixed identity)
+$ git show 29169b3:...manifest.json | sha256sum
+ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb *-
+$ sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb *apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+$ node run.ts registration (compute current codeFingerprint, no execution)
+{"stage":"S2A_R1_CP1","seed":89,"fixed":{"tool":"7559ca1df2c577699af3ae05d47dfefefb863d4c","a3Delivery":"65fc2e4fe901739bf8ef17c0a24c842d57aaef05","cp0Delivery":"e6f448ee43e95b7d5638c53d0c8c08682b8bf917","cp0Candidate":"bafe0c7b93dbdc20985984a50aa85a90fb17bf29","spec":"ee17b5969c55b585f598ac80430b9125952514e2","specBlob":"c40dccb61a08fbf471812c6972c05e9e4f50b15c","main":"0aa69bb6def04c666a94092d2d
+
+## budget ledger (original line preserved; blob d2c38fae)
+$ git rev-parse HEAD:...budget-ledger.jsonl
+d2c38fae0051b37c7b575d112435fc0a798039bf
+$ cat budget-ledger.jsonl
+{"unit":"E01#attempt1-aborted","runId":"cp1-e01","status":"ABORTED_TOOL_DEFECT","domains":2,"virtualMs":0,"replayVirtualMs":0,"shadowVirtualMs":0,"terminals":0,"replayTerminals":0,"shadowTerminals":0,"wallMs":1044,"evidenceBytes":8000,"searchWords":0}
+
+## aborted attempt file inventory (bytes >= git blob size)
+     599  ./ATTEMPT-NOTE.txt
+    1613  ./SHA256SUMS
+     664  ./SHA256SUMS.attempt
+     134  ./disk-temp/cp1/cp1-e01/obs/ifp1-s2-4yXLww/save_generation.json
+     215  ./disk-temp/cp1/cp1-e01/obs/ifp1-s2-4yXLww/save_history_meta.json
+    3048  ./disk-temp/cp1/cp1-e01/obs/ifp1-s2-4yXLww/save_slot_0.json
+    4065  ./disk-temp/cp1/cp1-e01/obs/ifp1-s2-4yXLww/save_slot_1.json
+     134  ./disk-temp/cp1/cp1-e01/ref/ifp1-s2-X5k5OP/save_generation.json
+     215  ./disk-temp/cp1/cp1-e01/ref/ifp1-s2-X5k5OP/save_history_meta.json
+    3048  ./disk-temp/cp1/cp1-e01/ref/ifp1-s2-X5k5OP/save_slot_0.json
+    4065  ./disk-temp/cp1/cp1-e01/ref/ifp1-s2-X5k5OP/save_slot_1.json
+    2972  ./obs-trace.jsonl
+       0  ./pair-digest.jsonl
+     414  ./reserved.json
+     726  ./supervisor.json
+    1002  ./worker.stderr
+       0  ./worker.stdout
+
+sum bytes:
+22914
+
+## original ledger recorded evidenceBytes vs actual
+recorded=8000 actual_runs_dir=22914 delta=+14914
+
+## pure static checks actual wall (from p1/p1-static-checks.txt)
+tsc cp1=1411ms tsc s2=1602ms r1-cp1.test=530ms s2.test=437ms s1.test=522ms sum=4502ms
+
+## second supervise analysis (static code path, current tree 17cf3de)
+run.ts supervise(): mkdir unitDir -> checkFreeSpace -> assertBudgetProjection -> spawnSync(worker) -> then writeFileSync supervisor.json {flag:'wx'}
+run.ts runPairUnit(): mkdir unitDir -> writeFileSync reserved.json {flag:'wx'} BEFORE checkFreeSpace/EvidenceWriter/diskFiles
+=> second supervise spawns one worker (spawn precedes wx receipt); worker exits at reserved.json EEXIST
+   before any temp domain directory or game write is created; supervisor then throws at supervisor.json EEXIST.
+   Observed residue: exactly two disk domains (ref/obs, generation=1), one obs-trace.jsonl, one ledger line.
+   Second supervise/worker wall: UNKNOWN (no supervisor.json/stdout/stderr preserved; wx receipt failed).
+   Not counted as zero; game/virtual/terminal/domain consumption of that spawn: 0 (verified: no third domain, unchanged ledger/trace hashes).
+
+## residual error directories
+apps/reports: absent; repo tmp: absent; E:/idle-fishing-sim-tmp: absent (checked in r0-workspace.txt)
