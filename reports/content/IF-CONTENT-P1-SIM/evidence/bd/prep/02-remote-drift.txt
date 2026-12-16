@@ -1,0 +1,13 @@
+== remote drift check 2026-12-16 14:53:40 +0800
+first observed sim HEAD: 1cd5141695a13f5569cdbe12ac77b39e55f38b24 (owner message / first ls-remote 14:48)
+second ls-remote observed: 743959577c7d81a9c6415028ccfa44bce3571fa9
+delta 1cd5141..7439595:
+7439595 docs(if-content-p1-sim): preauthorize owner-triggered read-only B/D handoff and verbatim archiving
+ .../content/IF-CONTENT-P1-SIM/BD_PROXY_HANDOFF.md  | 48 ++++++++++++++++++++++
+ reports/content/IF-CONTENT-P1-SIM/EVENTS.md        | 14 +++++++
+ 2 files changed, 62 insertions(+)
+commit metadata:
+743959577c7d81a9c6415028ccfa44bce3571fa9 Revee1106 <100116122@qq.com> Wed Dec 16 14:46:22 2026 +0800
+parents: 743959577c7d81a9c6415028ccfa44bce3571fa9 1cd5141695a13f5569cdbe12ac77b39e55f38b24
+content: BD_PROXY_HANDOFF.md + EVENTS.md OWNER-BD-PROXY-AUTH-01 (proxy pre-authorization, switch NOT executed, 1017 duties unchanged)
+action: fast-forwarded to 7439595; no conflict; continued per event text.

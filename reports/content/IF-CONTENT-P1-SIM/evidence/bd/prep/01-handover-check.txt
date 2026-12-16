@@ -1,0 +1,19 @@
+== handover verification 2026-12-16 14:51:39 +0800
+workspace: E:\idle-fishing-sim
+branch: dev/if-content-p1-sim
+upstream: origin/dev/if-content-p1-sim
+local HEAD: 1cd5141695a13f5569cdbe12ac77b39e55f38b24
+remote sim HEAD: 743959577c7d81a9c6415028ccfa44bce3571fa9
+main: 0aa69bb6def04c666a94092d2dec12091864bca7
+ahead/behind vs upstream: 0	0
+stash entries: 0
+worktree: 1 changed paths
+task-book blob: cc70414b8e259fe953b7609062644b2853efee06
+fast-forward base ed664f1 -> 1cd5141
+1cd5141 docs(if-content-p1-sim): authorize DeepSeek for minimum B/D implementation and two first-day runs
+398e900 docs(if-content-p1-sim): specify first-day B/D player comparison and minimum checks
+ee4f0b5 docs(if-content-p1-sim): record owner mandate to specify the B/D comparison only
+d26ec75 docs(if-content-p1-sim): record owner acceptance of first-day scope, keep execution pending
+d74ba9a docs(if-content-p1-sim): assess first-day idle experience and propose five limited comparisons
+29a3209 docs(if-content-p1-sim): stop historical evidence search, pause CP1 and limit work to scope review
+739bc7f docs(if-content-p1-sim): distinguish local UNKNOWN from pending home-host check

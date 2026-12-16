@@ -857,3 +857,14 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - 固定登记基线 dev/if-content-p1-sim 1cd5141695a13f5569cdbe12ac77b39e55f38b24，main 0aa69bb6def04c666a94092d2dec12091864bca7，任务书提交 398e9000e1a5f2f9835c5ec8db8aea2b3b4e908a。已枚举 42 个远端分支。此时已完成 [TASK-BD.md](TASK-BD.md) 编制及首批授权，远端尚未见 1017 接手、候选或交付，未检查其本机。本次仅新增指引和追加事件，为已说明的文档增量。1017 若仍持有上一 HEAD，须核对实际父链、差异、§5 确认及本地状态，保留现场，不回退、不重复启动。
 - 生效门禁为先核验本预授权，再由负责人明确切入，按 PM-002 §2、§4.4、§5 固定当时真实 HEAD、依赖及候选（未产生则明示）、平台选型、当次未同步事项和交接范围。1017 追加切入及上述依据，提交 Git、推送并独立读回后，1214 核对再接手。原有 NONE 不自动沿用。未同步的关键材料标 GITHUB_SYNC_PENDING，依赖阶段停等。额度耗尽或恢复均不自动切换。负责人回切、撤销或本轮结束即终止代理职责，回交记录读回并核实后恢复原主控工作。不平行发令，无权限时只读恢复。
 - B/D 各一次、零重试及其他边界均不变。未授权其余八条、调参、旧路线恢复、UI 工作或新增预算。本事件不启动模拟、不替代执行者接手、不改变历史 UNKNOWN 或失败状态。
+
+## IF-CONTENT-P1-SIM-BD-EXEC-HANDOFF-01 · 2026-12-16 14:56 +0800 Asia/Taipei
+
+**1017 已接手，BD_HANDOFF_RECORDED。** 承接 IF-CONTENT-P1-SIM-OWNER-BD-EXEC-AUTH-01 及 IF-CONTENT-P1-SIM-OWNER-BD-PROXY-AUTH-01（预授权，未切换）。本轮唯一非 UI 实现、必要自测、B/D 运行及随附 Git 交付由 DeepSeek 4.1 Flash 1017 承担。
+
+- **实际身份。** 模型自述 DeepSeek 4.1 Flash 1017；宿主 Windows 10.0.19045 x64（工作区 E:\idle-fishing-sim，Git Bash）；工具链 Node v24.20.0 / npm 11.4.2 / TypeScript 5.9.3（锁定）/ git 2.50.1；会话与实例 ID、平台子档、精确额度 UNKNOWN。负责人已当次确认平台选型一致、额度可用；本次未见相反证据。
+- **接手时点与远端。** 先按负责人消息核验到 dev/if-content-p1-sim 1cd5141695a13f5569cdbe12ac77b39e55f38b24；14:51 复查发现远端前进至 743959577c7d81a9c6415028ccfa44bce3571fa9（负责人 14:46:22 +0800 提交，新增 [BD_PROXY_HANDOFF.md](BD_PROXY_HANDOFF.md) 及 OWNER-BD-PROXY-AUTH-01 事件）。该增量已解释：代理预授权尚未切换，事件明确不改变 1017 原实施和运行职责、预算及停止条件。核对为单父链（7439595→1cd5141）后以 ff-only 快进至 7439595，未回退、未覆盖、未重复启动。完整枚举 42 个远端 heads；main 0aa69bb6def04c666a94092d2dec12091864bca7、设计 C3 9b63bef93b4f98ebf52b9bb509753ec1779ec2c4、CONFIG 关闭 025718fb204b07dab2bcfeeaeb6399b07c9edc16、实验候选 699846174aff8d575a96938cb094cefbbf226137 均与任务书一致。
+- **基线与指纹。** 任务书提交 398e9000e1a5f2f9835c5ec8db8aea2b3b4e908a，任务书 blob cc70414b8e259fe953b7609062644b2853efee06 与远端一致；398e900→1cd5141 增量仅 EVENTS.md。七项 SHA-256 实测均与 [CP1_MANIFEST](../IF-CONTENT-P1-CONFIG/CP1_MANIFEST.md) 一致（identity 6e07f679…、rules ca1946f6…、content 426914218…、build-pack 1f20139f…、config 7b81ee77…、manifest 327448fb…、validation d15f6229…），contentHash c0c27879… 与身份字段在 loadPack 校验时复核。工作区 clean、upstream 同步（0/0）、stash 0、无未发布材料；本事件与准备证据为预期新增。
+- **§5 当次确认。** 负责人 2026-12-16 明确确认本次接手未同步事项 NONE，并已归档于 OWNER-BD-EXEC-AUTH-01；唯一预期增量（本预授权事件）已由上述提交覆盖。交付前的实施方案与计划：准备一轮命令（npm ci、build、build:config、build:application、独立 tsc、纯数据测试），最小实现白名单 apps/simulator/if-content-p1/bd/、tests/content/if-content-p1/sim/bd/、本目录 BD_REPORT.md 与 evidence/bd/；候选推送读回后按序执行 B（bd-b-01）→ D（bd-d-01）。
+- **预算。** 准备命令实耗 ≤15 分钟（零建档、零游戏推进）；B、D 各一个新档、一次启动、≤300 秒，串行合计 ≤600 秒含 BD05；新增证据 ≤64 MiB（B/D 各 ≤24 MiB，准备与交付合计 ≤16 MiB）；零重试、零额外模拟域。失败与中断照计。不得借用、重置或补记 CP1 预算。
+- **下一步。** 最小实现与纯数据测试 → 准备命令与配置消费者检查 → 实现候选提交、推送并独立读回 → 依次 B、D → 交付 BD_REPORT.md 后立即停止。独审 UNASSIGNED；任何撤销、缩权、切换或硬失败按任务书停报。准备证据见 evidence/bd/prep/。
