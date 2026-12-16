@@ -770,3 +770,10 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - 原登记主控 GPT-6.2 → 本次负责人指定的当前主控（ChatGPT Work Mode，运行身份自述 Codex / GPT-6，具体平台子档、路由、会话 ID 和额度 UNKNOWN，不冒称原型号），仅负责本次范围判断、提案和随附归档。原补证执行者 DeepSeek 4.1 Flash 1017 的补证任务结束，整改停工，无新实现者接手。独审 UNASSIGNED，主控不作同候选独审。评估涉及风险取舍与验收设计，当前无直接调度 DeepSeek 的通道，短文档归档与判断一并由主控单人完成，避免额外交接。未来可分离的机械工作仍优先 DeepSeek，未任命。
 - 本事件远端核验后，仅静态核对 S1、S2A 与遗留项，比较保留、简化、隔离、延期，提出玩家问题、最小对照、复杂度预算、风险门禁和待决事项。唯一写入范围为本目录 EVENTS.md 追加及新增 SIM_SCOPE_REVIEW_V0.1.md。交付并读回后停等负责人。漂移、冲突、越权、证据不明影响结论或同步失败即停相应部分，未同步标 GITHUB_SYNC_PENDING。
 - 禁止新工具、源码/测试/配置/参数修改、执行测试或模拟、预算操作、S2B/S3、正式独审、冻结、合并 main、tag、发布。BE-010 暂停，UI 仍限负责人指定的 Gemini。方案确认与实施授权分开，旧路线不得自动恢复。
+
+## IF-CONTENT-P1-SIM-SCOPE-REVIEW-01 · 2026-12-16 Asia/Taipei（时分秒 UNKNOWN）
+
+**主控范围评估已交付，方案待负责人确认，实施与运行未授权。** 承接 IF-CONTENT-P1-SIM-OWNER-SCOPE-REVIEW-AUTH-01，授权归档 29a3209dd82281325833bf95f84360de61fae659 在 dev/if-content-p1-sim 已独立读回，较 739bc7f2d0025b8e388647ad471d4108bfd0d26b 仅追加 EVENTS.md，main 0aa69bb6def04c666a94092d2dec12091864bca7 未变。负责人、主控文档职责及独审关系沿用该事件。此次评估以 [SIM_SCOPE_REVIEW_V0.1.md](SIM_SCOPE_REVIEW_V0.1.md) 为唯一提案正文。
+
+- 只读核对 S1、S2A、CP0、CP1 遗留和正式接口。历史 H01～07 摘要与 A3 归档 5926e782be77ef6147b27b60b935dedf9245c7a6 对应文件一致。旧样本只用于发现问题。建议固定每日在线总时间，按五组首日策略、两个配对种子、先 B/D 再决定剩余范围来比较。日历、预算、最低验收及后续分组均为建议，未取代原 S2 方案或批准延期。
+- 历史补证终止，P1-R3 及原 CP1 路线暂停，P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED / S2A_REWORK_REQUIRED 不变。实耗和上界 UNKNOWN，原账本、失败、预留及旧证据不变。未补查、未启动测试或模拟、未开发工具、未调参，未修改旧任务书、代码、配置、main 或其他分支。仅远端文档工作，不对本地工作树作声明。完成本提交远端核验后停等裁决，未核验则 GITHUB_SYNC_PENDING。新方案即使获认可也须另获实施授权。
