@@ -1,0 +1,22 @@
+{
+ "consumer": "OK",
+ "fingerprints": 7,
+ "simulatorAccepted": true,
+ "releaseRegistrationRejected": true,
+ "releaseIssues": [
+  "CFG_RELEASE_EXPERIMENT"
+ ],
+ "contentHash": "c0c27879ecc365633dbc1fe62927a82f2a9f74cf9d518b39114e5bf9d793b6ab",
+ "version": {
+  "configVersion": "ifp1.config.0.1.0",
+  "engineVersion": "engine.v0.3",
+  "schemaVersion": 1
+ },
+ "diagnostics": [
+  {
+   "path": "/manifest/experiment",
+   "code": "CFG_WARN_EXPERIMENT_PACK",
+   "severity": "WARNING"
+  }
+ ]
+}

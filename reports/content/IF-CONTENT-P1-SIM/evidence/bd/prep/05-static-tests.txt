@@ -1,0 +1,15 @@
+== static tests 2026-12-16 15:07:21 +0800
+✔ CLI accepts only the two manifest cases and rejects unknown or repeated input (4.4027ms)
+✔ manifest is fixed: legal input passes, changed input and missing authorization are rejected (3.4479ms)
+✔ an existing output directory refuses the run before any save is created (3.4707ms)
+✔ balanced allocation continues the granted point total across attributes (0.9057ms)
+✔ sale batches never include manual-locked, protected or zero-price fish and split at 20 (0.6159ms)
+✔ protected targets skip manual locks and include the unprotected pending fish (0.3113ms)
+✔ purchase decisions require a legal, affordable, not-yet-owned offer (0.3075ms)
+✔ time conservation detects a missing or duplicated offline segment and any lost millisecond (0.7728ms)
+✔ cash reconciliation detects a one-gold difference in either direction (0.7515ms)
+✔ warehouse paging folds 30 fish across ten-item pages and rejects duplicates (1.9356ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+exit=0

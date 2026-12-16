@@ -1,0 +1,10 @@
+== whitelist check 2026-12-16 15:07:22 +0800
+git status --porcelain:
+?? apps/simulator/if-content-p1/bd/
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd/prep/03-prep-round.txt
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd/prep/04-config-consumer.txt
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd/prep/05-static-tests.txt
+?? reports/content/IF-CONTENT-P1-SIM/evidence/bd/prep/06-whitelist-check.txt
+?? tests/content/if-content-p1/sim/bd/
+
+diff vs HEAD (tracked):
