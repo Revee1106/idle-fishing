@@ -489,3 +489,13 @@ RED→GREEN：red/red-f01..06.txt 为旧代码（a691a06 树检出至仓外 E:/i
 角色无替换。负责人指定主控 GPT-6.2 继续负责技术任务制定和候选预审，当前 ChatGPT 工作会话直接办理获授权的任务书与配套事件，避免同一授权拆分写入。具体子档、实例、路由及额度 UNKNOWN。原及新唯一非 UI 实现者均为 DeepSeek 4.1 Flash 1017，保持原工具责任连续，负责接手、核账、整改、纯测试与本轮证据及 Git 同步。实际宿主、平台选型、额度、PM-002 §5 当次未同步事项与授权有效性待确认，不能沿用前轮 NONE。正式独审 UNASSIGNED，独立关系不变。Gemini 独占 UI、图像、美术和交互。
 
 已完成预审及本轮授权制定，尚未完成执行者接手、上界核验、整改及贯通测试。主控本次仅写任务书与本事件，未检查执行者本机或运行测试。原失败已耗 2/17 域，历史账本只追加，未知无法证明上界即停报。禁止新增真实域、任何正式运行键预占、额外整场重放、重复 probe 或追加预算。cp1-e01-attempt2 唯一机会保留，本事件没有放行效力。R2 推送并独立读回后立即停审。后续真实单元仍须按既有分段门禁另行放行。CP2~CP4、S2B 另行授权，BE-010 暂停。禁止改核心、实验配置、契约、历史交付或 UI，禁止 S3、P2 内容阶段、正式非实验候选、生产绑定、正式独审、冻结、main 合并及 tag。
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R2-HANDOFF-01 · 2026-12-16T11:09:27+0800 Asia/Taipei
+
+类型：P1-R2 当次接手与只读核验。负责人当次确认（本会话，2026-12-16）：针对 IF-CONTENT-P1-SIM S2A-R1 CP1 P1-R2 明确「确认当次接手。实际执行模型 DeepSeek 4.1 Flash 1017，额度可用，精确余额未知。负责人指定整改基线 a136de64fc587230dad98155ce8d5e62480dd4f8，本次授权归档及实际接手 HEAD 5ad31df832d2ab27468572c3e92edc3a07cc55ab。未同步撤销、缩权、角色变更及关键决定：NONE。当前授权有效，仅允许执行 P1-R2 正式任务书。不增加预算，不新增真实游戏域，不放行 E01 attempt-2。」按 PM-002 §5 记录：确认对象为本任务 R2、实际远端 HEAD、平台选型与额度可用性（精确余额 UNKNOWN）、未同步事项 NONE（负责人确认，非执行者代填）。授权依据 OWNER-S2A-R1-CP1-P1-R2-AUTH-01 与 TASK-S2A-R1-CP1-P1-R2.md v1.0。
+
+身份：执行者自述宿主 Qoder Desktop（QoderCN agent，Windows 10.0.19045，Git Bash），底层路由/子档/实例号与精确剩余额度 UNKNOWN；主控 GPT-6.2；正式独审 UNASSIGNED；Gemini 独占 UI/图像/美术/交互；BE-010 暂停。本轮裁决 P1_R1_REWORK_REQUIRED / S2A_R1_CP1_BLOCKED；仅 R2 整改与纯合成测试，真实域增量 0，E01 attempt-2 未放行。
+
+基线核验（原始输出 evidence/s2-a-r1/cp1/p1-r2/handoff.txt）：ls-remote 实测 SIM=5ad31df832d2ab27468572c3e92edc3a07cc55ab、main=0aa69bb6def04c666a94092d2dec12091864bca7；固定对象 5ad31df/a136de6/36a90ce/6a5111a/29169b3/df58878/17cf3de 均存在；授权增量仅 EVENTS.md 与 TASK-S2A-R1-CP1-P1-R2.md 两路径；工作区 6a5111a 干净快进至 5ad31df，ahead/behind 0/0、无 stash、无 tracked 修改。七项固定配置指纹与固定记录一致；自 17cf3de 起全部变更在白名单内；apps/reports、仓库 tmp、E:/idle-fishing-sim-tmp 无残留。Node v24.20.0、npm 11.4.2。
+
+历史核账（下一步 P1-R2 核账事件）：将按 §2 快照（53 文件/86670 B）复算并追加差额；第二次 supervise 上界须证明区间覆盖后才可预留；无法证明即停。本事件仅接手归档。核账提交读回后进入 §3 七项定点整改。CP2~CP4、S2B、E01、C06、P3、S3、P2 内容阶段、正式非实验候选、生产绑定、正式独审、冻结、main 合并与 tag 均未授权未启动。归档以实际远端读回为准。
