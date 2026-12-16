@@ -938,3 +938,13 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - 主控按预审批复将本轮两条新运行固定为 bd-r1-b-01 与 bd-r1-d-01，均 seed 1，输出仅在 evidence/bd-r1/。沿用原 §5 一轮六条准备命令，禁止试跑或重试。修复须用真实证据写入路径做纯数据回归，补齐回归边界、仓储、经济和 BD05 身份核验。旧报告更正仅在 BD_R1_REPORT.md 追加勘误说明，不改原件。
 - 本提交经远端核验后，1017 按 PM-002 §5 从包含本任务书的已核验 HEAD 接手，核对两笔文档增量及实际工作区，先归档接手并读回，再按任务书依次完成必要整改、静态检查、候选、B、D 和交付。每阶段提交 Git、推送并独立核实。失败立即停报，未执行项 NOT_RUN。首批范围外动作仍禁止。代理未切换，正式独审 UNASSIGNED。
 - 本轮主控仅作授权及任务书归档。未改模拟器、未启动安装/构建/测试或真实运行，未代 1017 检查本地工作区。未核验前 GITHUB_SYNC_PENDING。
+
+## IF-CONTENT-P1-SIM-BD-R1-HANDOFF-01 · 2026-12-16 15:40 +0800 Asia/Taipei
+
+**1017 已接手 BD-R1，R1_HANDOFF_RECORDED。** 承接 IF-CONTENT-P1-SIM-OWNER-BD-R1-EXEC-AUTH-01 与 IF-CONTENT-P1-SIM-BD-R1-TASK-DELIVERY-01。R1 唯一非 UI 实现、一轮静态检查、固定 B/D 运行及交付由 DeepSeek 4.1 Flash 1017 承担；1214 未切换，独审 UNASSIGNED。
+
+- **实际身份。** 模型自述 DeepSeek 4.1 Flash 1017；宿主 Windows 10.0.19045 x64（E:\idle-fishing-sim，Git Bash）；Node v24.20.0 / npm 11.4.2 / TypeScript 5.9.3（锁定）/ git 2.50.1；会话、实例与精确额度 UNKNOWN。负责人当次确认平台选型一致、额度可用、未同步事项 NONE。
+- **接手时点与远端。** 从含任务书的最新远端 HEAD a3165fd9b1e56abc3921b6dbf393edd62c941d16 接手（工作区 clean、upstream 0/0、stash 0）。父链核对：4111bc8fa1777b13be3c69f7551ff9ae9d1f6fad（负责人固定基线，单父为旧交付 997d8e8）→ be7fcde914b483ba078edd1f93642fd1c9758cd3（授权）→ a3165fd（任务书），增量仅 EVENTS.md +60 与 TASK-BD-R1.md +65。任务书 blob 9d7825bd2dc02d62134c4bfdc227310e4bcddca0 一致。main 0aa69bb6def04c666a94092d2dec12091864bca7 未变，42 heads 枚举。七指纹未变，候选四项身份待整改后重固定。
+- **范围与计划。** 严格按 [TASK-BD-R1.md](TASK-BD-R1.md)：整改 BigInt 真实写入路径（trace/成功/失败摘要共用同一序列化，测试调用真实写入函数落临时文件读回）、onHide 后取离开边界并核对两个互异 sessionId/报告 ID、逐段守恒与累计一致性、仓储逐鱼清单与估值、经济逐段断言、成长里程碑（含整理后同刻购竿与终点）、BD05 鱼获/报告集合/重开经验核对；清单换 bd.r1、R1 授权事件、evidence/bd-r1、新键 bd-r1-b-01 / bd-r1-d-01 并拒绝旧键旧事件。写入白名单：run.ts、manifest.json、bd.test.ts、BD_R1_REPORT.md、evidence/bd-r1/，EVENTS.md 仅追加。
+- **预算。** 静态检查一轮六条命令 ≤15 分钟、零真实域；B、D 依次各一次、各一域、各 ≤300 秒，合计 ≤600 秒；新增证据 ≤64 MiB（准备交付 ≤16 MiB）；零重试、零额外域；禁止重入 bd-b-01 或使用 bd-d-01。失败即停，不改码再测，未执行项 NOT_RUN。
+- **下一步。** 整改与纯数据测试 → 一轮静态检查并归档 → 候选提交推送读回 → B（bd-r1-b-01）→ D（bd-r1-d-01）→ BD_R1_REPORT.md（含历史勘误）→ 立即停止。准备证据见 evidence/bd-r1/prep/。

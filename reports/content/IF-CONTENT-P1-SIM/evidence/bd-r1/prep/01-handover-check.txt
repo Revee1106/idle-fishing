@@ -1,0 +1,17 @@
+== BD-R1 handover verification 2026-12-16 15:39:51 +0800
+workspace: E:\idle-fishing-sim
+branch: dev/if-content-p1-sim; upstream: origin/dev/if-content-p1-sim
+local HEAD: a3165fd9b1e56abc3921b6dbf393edd62c941d16
+remote sim HEAD: a3165fd9b1e56abc3921b6dbf393edd62c941d16
+main: 0aa69bb6def04c666a94092d2dec12091864bca7
+ahead/behind vs upstream: 0	0
+stash: 0; worktree changed: 1
+task-book blob: 9d7825bd2dc02d62134c4bfdc227310e4bcddca0
+increment 997d8e8..HEAD:
+a3165fd docs(if-content-p1-sim): issue focused BD-R1 checks, fresh run keys and stop conditions
+be7fcde docs(if-content-p1-sim): record owner acceptance of BD rework and limited R1 authorization
+4111bc8 docs(if-content-p1-sim): review B failure, correct partial sales and retain BD_REWORK_REQUIRED
+ reports/content/IF-CONTENT-P1-SIM/EVENTS.md     | 60 +++++++++++++++++++++++
+ reports/content/IF-CONTENT-P1-SIM/TASK-BD-R1.md | 65 +++++++++++++++++++++++++
+ 2 files changed, 125 insertions(+)
+baseline chain 4111bc8 parents: 4111bc8fa1777b13be3c69f7551ff9ae9d1f6fad 997d8e8239c4f1e22b02a3d3152f8cd6df4a736c
