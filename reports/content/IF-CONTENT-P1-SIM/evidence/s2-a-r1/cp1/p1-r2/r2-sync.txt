@@ -1,0 +1,53 @@
+# P1-R2 candidate sync: independent ls-remote, fetch, remote blob read-back and identity recompute
+# utc=2026-12-16T03:49:21Z
+
+$ git ls-remote --heads origin
+5a8328b936eb9293fbcd6c8e7d62835b350ded73	refs/heads/dev/if-content-p1-sim
+0aa69bb6def04c666a94092d2dec12091864bca7	refs/heads/main
+
+$ git fetch origin
+exit=0
+
+$ git rev-parse origin/dev/if-content-p1-sim HEAD
+5a8328b936eb9293fbcd6c8e7d62835b350ded73
+5a8328b936eb9293fbcd6c8e7d62835b350ded73
+
+# remote vs local blob hashes
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/run.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/pair.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/trace.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/replay.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/shadow.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/c06.ts
+match=YES apps/simulator/if-content-p1/s2/r1/cp1/manifest.ts
+match=YES apps/simulator/if-content-p1/s2/observation.ts
+match=YES tests/content/if-content-p1/sim/s2/r1-cp1.test.ts
+match=YES reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+match=YES reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl
+
+# codeFingerprint recomputed from REMOTE blobs
+remote_codeFingerprint=c52ea446053809b57dfdeb2472217f5378d714c30964f2047af6e8713768ba0e
+manifest_field=c52ea446053809b57dfdeb2472217f5378d714c30964f2047af6e8713768ba0e match: true
+
+$ remote manifest shas
+ab08b01ee7af53c91e2221bbca6965eb6b6eb0d61a63d2c9c06c3750501b6484 *-
+ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb *-
+
+# EVENTS/ledger append-only numstat vs 5ad31df
+31	0	reports/content/IF-CONTENT-P1-SIM/EVENTS.md
+4	0	reports/content/IF-CONTENT-P1-SIM/evidence/s2-a-r1/cp1/budget-ledger.jsonl
+
+# protection: changes outside white list since 17cf3de
+---(empty=clean)---
+
+# baseline protections vs fixed commits
+no-change packages/
+no-change config/
+no-change docs/
+no-change apps/game-client/
+no-change package.json
+no-change package-lock.json
+no-change tsconfig.base.json
+no-change tools/
