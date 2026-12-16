@@ -714,3 +714,9 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 ### 下一步
 
 家中机仍按 IF-CONTENT-P1-SIM-OWNER-S2A-R1-CP1-P1-R3-BUDGET-EVIDENCE-AUTH-01 仅补查 2026-12-15 当晚第二次 supervise。固定基线 44fc682b958afcaa7fe87d3301ab214b21343dee 不变，另核含本事件的实际完整远端 HEAD，按 PM-002 §5 当次确认及接手归档读回。找不到完整返回记录即如实交付 UNKNOWN。不得改账、重跑或自行定上界。独立提交、推送及读回后停等主控预审与负责人裁决。旧失败 2/17 域保留，cp1-e01-attempt2 未用未放行，不恢复整改、测试或模拟，其余既有限制不变。
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R3-HOME-EVIDENCE-HANDOFF-01 · 2026-12-16T13:45:27+0800 Asia/Taipei
+
+类型：家中机 P1-R3 单点补证当次接手（含主机身份核验）。负责人当次确认（本会话，结构化问答）：确认 DeepSeek 4.1 Flash 1017 接手本次补证（固定基线 44fc682b、预期接手 HEAD 7232ff0f），额度可用（精确余额 UNKNOWN），自 44fc682 至 7232ff0 无未同步撤销/缩权/角色变更或关键决定（NONE）；并针对主机身份发现选择「就地检索并归档 UNKNOWN」。授权依据 OWNER-S2A-R1-CP1-P1-R3-BUDGET-EVIDENCE-AUTH-01 与 COMPANY-EVIDENCE-MAIN-CONTROL-PREVIEW-01；范围仅历史记录读取、核账分析与本目录归档，不动账本、不裁定上界、不整改。
+
+基线核验（原始输出 evidence/s2-a-r1/cp1/p1-r3/home/handoff.txt）：ls-remote 实测 SIM=7232ff0、main=0aa69bb；7232ff0 父提交链衔接 49509dc（增量仅 EVENTS 19 行）；账本 blob=2d67df2d…（未变）；工作区自 49509dc 干净快进，ahead/behind 0/0、无 stash、无未同步修改；七项指纹一致；白名单外零变更。**主机指纹发现**：本机 CPU=i5-8250U、RAM≈21,298,561,024 B、C:251G（余 11G）、E:113G（余 71G），与 CP0 记录的 2026-12-15 晚间执行机（i5-8600K、17,132,781,568 B、C:232G、E:196G）**不同**；且本机 Qoder 会话/运行目录、仓库 reflog、Prefetch、PowerShell 历史、Electron/存储时间戳均无 12-15 21:00–24:00 活动——本会话主机与公司轮为同一台，家中电脑（晚间执行机）记录不在本机。据此本机执行“就地检索并归档 UNKNOWN”，家中机专项检索须在真实家中桌面机（i5-8600K）或经数据拷贝后另行执行。身份论证、检索清单与补证成本将仅新增于 evidence/s2-a-r1/cp1/p1-r3/home/。归档以实际远端读回为准。
