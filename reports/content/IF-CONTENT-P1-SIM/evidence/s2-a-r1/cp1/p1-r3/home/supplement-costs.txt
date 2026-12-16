@@ -1,0 +1,8 @@
+# P1-R3 home-scope supplement costs on THIS host (NOT ledgered; recorded here only)
+# cutoff_utc=2026-12-16T05:47:55.563Z
+# boundary=2026-12-16T13:35:00+08:00 (start of this home-scope round)
+# method: host tool.shell.started/finished ms pairs; node/npm-exec-class only; whole-shell wall (upper figure)
+# rows=1 total_ms=10812
+  2026-12-16T13:44:42.991+08:00 10812ms success :: cd /e/idle-fishing-sim && git merge --ff-only 7232ff0fa92244ca024676abd08639ffc822bc31 2>&1 | tail -
+# note: the dominant work of this round is read-only grep/find/wmic inspection (utility-class, not counted per the inherited cost rules).
+#       If the home-machine search is later executed on the real home desktop, its costs must be measured and recorded there.

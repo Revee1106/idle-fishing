@@ -720,3 +720,13 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 类型：家中机 P1-R3 单点补证当次接手（含主机身份核验）。负责人当次确认（本会话，结构化问答）：确认 DeepSeek 4.1 Flash 1017 接手本次补证（固定基线 44fc682b、预期接手 HEAD 7232ff0f），额度可用（精确余额 UNKNOWN），自 44fc682 至 7232ff0 无未同步撤销/缩权/角色变更或关键决定（NONE）；并针对主机身份发现选择「就地检索并归档 UNKNOWN」。授权依据 OWNER-S2A-R1-CP1-P1-R3-BUDGET-EVIDENCE-AUTH-01 与 COMPANY-EVIDENCE-MAIN-CONTROL-PREVIEW-01；范围仅历史记录读取、核账分析与本目录归档，不动账本、不裁定上界、不整改。
 
 基线核验（原始输出 evidence/s2-a-r1/cp1/p1-r3/home/handoff.txt）：ls-remote 实测 SIM=7232ff0、main=0aa69bb；7232ff0 父提交链衔接 49509dc（增量仅 EVENTS 19 行）；账本 blob=2d67df2d…（未变）；工作区自 49509dc 干净快进，ahead/behind 0/0、无 stash、无未同步修改；七项指纹一致；白名单外零变更。**主机指纹发现**：本机 CPU=i5-8250U、RAM≈21,298,561,024 B、C:251G（余 11G）、E:113G（余 71G），与 CP0 记录的 2026-12-15 晚间执行机（i5-8600K、17,132,781,568 B、C:232G、E:196G）**不同**；且本机 Qoder 会话/运行目录、仓库 reflog、Prefetch、PowerShell 历史、Electron/存储时间戳均无 12-15 21:00–24:00 活动——本会话主机与公司轮为同一台，家中电脑（晚间执行机）记录不在本机。据此本机执行“就地检索并归档 UNKNOWN”，家中机专项检索须在真实家中桌面机（i5-8600K）或经数据拷贝后另行执行。身份论证、检索清单与补证成本将仅新增于 evidence/s2-a-r1/cp1/p1-r3/home/。归档以实际远端读回为准。
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R3-HOME-EVIDENCE-01 · 2026-12-16T13:48:23+0800 Asia/Taipei
+
+类型：家中机单点补证结果（本会话主机检索，**UNKNOWN**）。依据 OWNER-S2A-R1-CP1-P1-R3-BUDGET-EVIDENCE-AUTH-01（家中机部分）、COMPANY-EVIDENCE-MAIN-CONTROL-PREVIEW-01 与本次 §5 确认；接手事件 @d12d776。执行者 DeepSeek 4.1 Flash 1017；主控 GPT-6.2；独审 UNASSIGNED。
+
+- 目标：2026-12-15 23:52–23:56 +08 的 CP1 E01 第二次 supervise（worker 遇 reserved.json EEXIST）。本机检索结论：**无该记录，UNKNOWN**。
+- 机器身份核验（关键证据，详见 home/machine-identity.md）：本机 CPU=i5-8250U、RAM≈19.8GiB、C:251G、E:113G/71G，与 CP0 记录的晚间执行机（i5-8600K、≈16GiB、C:232G、E:196G/44G）不同；本机 Qoder run/分段/转录/tool-outputs、Electron 日志（UTC 14–16 零行）、Prefetch（无 21:00–24:00 Qoder/Node 执行）、PowerShell 历史（最后 14:16）、仓库 reflog（克隆 15:53→S1 至 16:47→次条 12-16 08:48；无晚间条目）、Qoder 存储时间戳均证明当晚无本机活动。结论：本会话主机仍是公司轮同一台机器，并非家中电脑（晚间执行机）。
+- 检索清单（home/search-inventory.txt，含逐条命令与原始输出）：run 目录、qodercli.log 小时覆盖、segment 文件名枚举、转录 grep、tool-outputs、Electron 各 run、Prefetch、PS 历史、reflog、context 日志、存储 mtime —— 全部为空/仅本会话自身痕迹。
+- 家中机待检清单（home/home-reconciliation.md）：须在真实家中桌面机（i5-8600K）执行同一配对方法（segments tool.shell.started/finished + tool_call_id，23:40–24:00 窗口；qodercli.log UTC 15:40–16:00；Electron 同窗），交付调用身份、起止/毫秒差、状态、脱敏片段与来源校验值；不得以首轮回执、EEXIST、备注、事件正文或 Git 时间差充当返回证明，不得重跑。
+- 边界：账本 blob 全程 2d67df2d… 未动；未裁定任何上界（76,000 ms 预留保留、实耗 UNKNOWN）；未重复公司机补证；未动源码/测试/清单/真实运行；无真实域、无放行凭据、无正式预占。本轮补证成本 10,812 ms（node 类整壳上界）仅记录于 home/supplement-costs.txt，不入账。状态维持 P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED；等待主控预审与负责人裁决；若需在真实家中机补查，须再次按 PM-002 §5 确认接手。归档以实际远端读回为准。

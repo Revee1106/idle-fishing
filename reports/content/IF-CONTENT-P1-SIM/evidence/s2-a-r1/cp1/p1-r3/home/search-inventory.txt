@@ -1,0 +1,84 @@
+# P1-R3 home-scope search inventory (target: 2026-12-15 23:52-23:56 +08, the second cp1-e01 supervise)
+# utc=2026-12-16T05:46:32Z
+
+# A. Qoder run dirs with evening start
+$ ls ~/.qoder-cn/logs/runs/ | grep -E '2026-12-15T(1[6-9]|2[0-3])'
+(empty = none)
+
+# B. qodercli.log real-hour coverage Dec-15 (p8520 run)
+$ grep -o "2026-12-15T[0-9][0-9]" .../qodercli.log | sort | uniq -c
+   4822 2026-12-15T14
+   7938 2026-12-15T15
+  11167 2026-12-15T16
+      3 2026-12-15T18
+      4 2026-12-15T23
+(14/15/16 only; any "T23" text hits earlier traced to self-referential command echoes)
+
+# C. session segment start names (all projects, this host)
+$ ls ~/.qoder-cn/logs/sessions/*/*/segments/ | sort -u | tail -8
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e09d13ca-d615-408a-bbf7-2b3e6949e432/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/f03e4bc2-edbb-42d0-b14d-1476a73c461b/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/f1626472-f88f-4640-8d77-eb67507469c8/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/f6a11f6a-568b-4f83-82d3-7ea1621f3a5d/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/f7f72e86-4735-4d2a-adea-eb4d52066a5d/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/f89816e2-82b9-4c68-909a-6957c0dfde3d/segments/:
+C:/Users/WANGWENJIE10/.qoder-cn/logs/sessions/E--idle-fishing/fde7a49e-9e12-4ae1-a27f-0dd682949a83/segments/:
+
+# D. supervise mentions across transcripts (this host)
+$ grep -rl 'run.ts supervise' ~/.qoder-cn/projects --include=*.jsonl
+C:/Users/WANGWENJIE10/.qoder-cn/projects/E--idle-fishing/e438eb23-e543-4796-aae2-63132d320a30.jsonl
+(only this conversation's own history)
+
+# E. tmp tool-outputs session dirs (evening?)
+session-21492ae2-7257-4599-b983-1851d82ebf41/
+session-89257f46-e613-4614-8104-dac0ca5b65de/
+session-975dfaff-cc23-474d-84de-e0d915ccc517/
+session-bbe44eec-f9fe-4e30-a7a2-6d73c2e25241/
+session-cc20bb3a-9111-49dd-84e0-aa64593e74ec/
+session-d2af9f96-4546-491f-9e9c-e25b6b7319ae/
+session-d9197f26-bec3-42f6-8550-d45c88f546dc/
+session-e438eb23-e543-4796-aae2-63132d320a30/
+(none created 2026-12-15 21:00-24:00; see F timestamps)
+
+# F. Electron runs: any log lines in UTC 14-16 (=+08 22-24) on Dec-15?
+(no output = zero evening coverage in any Electron run)
+$ ls E:/QoderData/logs | tail -3
+20261215-011454.557-29272-6aa35e0b/
+20261215-011902.629-27300-4db3cf29/
+20261215-063546.829-14240-1ab160ec/
+(latest run dir starts 20261215-063546 = 14:35+08; none later)
+
+# G. Prefetch evidence
+-rw-r--r-- 1 WANGWENJIE10 1049089  24146 Dec 16 08:27 NODE.EXE-3B991650.pf
+-rw-r--r-- 1 WANGWENJIE10 1049089  15501 Dec 15 16:44 NODE.EXE-84ED6C81.pf
+-rw-r--r-- 1 WANGWENJIE10 1049089   7933 Dec 16 13:03 NODE.EXE-A11D1210.pf
+-rw-r--r-- 1 WANGWENJIE10 1049089  14433 Dec 15 09:23 NODE.EXE-A71DD2FE.pf
+-rw-r--r-- 1 WANGWENJIE10 1049089  13952 Dec 14 09:21 QODER CN LAUNCHER.EXE-587113AB.pf
+-rw-r--r-- 1 WANGWENJIE10 1049089  26178 Dec 15 14:35 QODER CN LAUNCHER.EXE-69D2640C.pf
+(Qoder launcher last-run 2026-12-15 14:35; no NODE/Qoder prefetch stamps inside 21:00-24:00 of Dec-15)
+
+# H. PowerShell history
+-rw-r--r-- 1 WANGWENJIE10 1049089 44265 Dec 15 14:16 C:/Users/WANGWENJIE10/AppData/Roaming/Microsoft/Windows/PowerShell/PSReadLine/ConsoleHost_history.txt
+(last modified 2026-12-15 14:16; no evening console use)
+
+# I. Workspace reflog continuity
+$ git reflog show --date=iso HEAD | tail -3 / head -2
+74b75a9 HEAD@{2026-12-15 16:06:22 +0800}: commit: feat(if-content-p1-sim): add K1 deterministic production simulator
+213a603 HEAD@{2026-12-15 15:58:09 +0800}: commit: docs(if-content-p1-sim): record K0 handoff and fixed inputs
+c3ef585 HEAD@{2026-12-15 15:53:26 +0800}: clone: from https://github.com/Revee1106/idle-fishing.git
+...
+d12d776 HEAD@{2026-12-16 13:45:28 +0800}: commit: docs(if-content-p1-sim): record home-scope P1-R3 evidence handoff and host identity
+7232ff0 HEAD@{2026-12-16 13:44:43 +0800}: merge 7232ff0fa92244ca024676abd08639ffc822bc31: Fast-forward
+(clone 15:53:26 -> S1 commits 15:58-16:47 -> next 2026-12-16 08:48 ff; no evening entries)
+
+# J. context logs evening
+(none)
+
+# K. QoderData storage mtimes
+-rw-r--r-- 1 WANGWENJIE10 1049089 2216 Dec 16 13:26 E:/QoderData/Local Storage/leveldb/LOG
+-rw-r--r-- 1 WANGWENJIE10 1049089  197 Dec 15 14:35 E:/QoderData/Preferences
+-rw-r--r-- 1 WANGWENJIE10 1049089 1501 Dec 16 13:35 E:/QoderData/Session Storage/LOG
+
+# Verdict for THIS host
+No record of the 2026-12-15 23:52-23:56 +08 second supervise exists on this machine: the target is UNKNOWN here, and the machine-identity analysis (machine-identity.md) shows this host is the company laptop, not the evening desktop (i5-8600K).
