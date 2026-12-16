@@ -730,3 +730,14 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 - 检索清单（home/search-inventory.txt，含逐条命令与原始输出）：run 目录、qodercli.log 小时覆盖、segment 文件名枚举、转录 grep、tool-outputs、Electron 各 run、Prefetch、PS 历史、reflog、context 日志、存储 mtime —— 全部为空/仅本会话自身痕迹。
 - 家中机待检清单（home/home-reconciliation.md）：须在真实家中桌面机（i5-8600K）执行同一配对方法（segments tool.shell.started/finished + tool_call_id，23:40–24:00 窗口；qodercli.log UTC 15:40–16:00；Electron 同窗），交付调用身份、起止/毫秒差、状态、脱敏片段与来源校验值；不得以首轮回执、EEXIST、备注、事件正文或 Git 时间差充当返回证明，不得重跑。
 - 边界：账本 blob 全程 2d67df2d… 未动；未裁定任何上界（76,000 ms 预留保留、实耗 UNKNOWN）；未重复公司机补证；未动源码/测试/清单/真实运行；无真实域、无放行凭据、无正式预占。本轮补证成本 10,812 ms（node 类整壳上界）仅记录于 home/supplement-costs.txt，不入账。状态维持 P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED；等待主控预审与负责人裁决；若需在真实家中机补查，须再次按 PM-002 §5 确认接手。归档以实际远端读回为准。
+
+## IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R3-HOME-EVIDENCE-MAIN-CONTROL-PREVIEW-01 · 2026-12-16 Asia/Taipei（具体时分秒 UNKNOWN）
+
+**主控预审接受负责人当次选择的“就地检索并归档 UNKNOWN”交付。当前主机检索已结束，实际晚间执行机检索仍为 NOT_RUN。维持 P1_R3_BUDGET_BLOCKED / S2A_R1_CP1_BLOCKED。** 承接 IF-CONTENT-P1-SIM-S2A-R1-CP1-P1-R3-HOME-EVIDENCE-01，适用两机补证授权及报告采信说明。主控直接归档本次判断，角色与独审关系不变，未代替执行者访问本机日志。
+
+- 远端 dev/if-content-p1-sim 从 7232ff0fa92244ca024676abd08639ffc822bc31 经接手 d12d7769f8f3bd8b1348066f08784ae033f47ddc 到 [交付 ed664f1973787752eabc085181265b076c048155](https://github.com/Revee1106/idle-fishing/commit/ed664f1973787752eabc085181265b076c048155)，单父链。EVENTS +16/−0，旧前缀一致，另增 home/ 六件共 16246 B（五份材料及索引本身）。[索引](evidence/s2-a-r1/cp1/p1-r3/home/SHA256SUMS) 所列五项 SHA-256 均匹配。CP1 证据树共 94 个 blob、319834 B。三节点账本 blob 均为 2d67df2d929ed54b0c578c430f4e2b3c9705aa0a，main 0aa69bb6def04c666a94092d2dec12091864bca7 未变。未见越界改动、额外真实域、凭据或预占。
+- [主机对照](evidence/s2-a-r1/cp1/p1-r3/home/machine-identity.md)及[检索清单](evidence/s2-a-r1/cp1/p1-r3/home/search-inventory.txt)支持本机与公司轮相符，i5-8250U 与 CP0 所记晚间机 i5-8600K 不同。home/ 是归档目录名。此处仅采信当前主机所查范围未找到目标记录，不能推断另一台机器没有日志或调用未发生。保留原件，当前主机无须重查。
+- 第二次 supervise 实耗与可信上界仍 UNKNOWN，76000 ms 预留原样保留。按上次预审的整段命令情景，本轮单列 10812 ms，已列范围小计 730352 + 10812 = 741164 ms。此数不含未证部分，不作总上界、账本校正或余额认证。既有预留、失败 2/17 域及原始账本不动。
+- 建议负责人暂停继续追查，优先评估现有模拟成果和最小必要验证范围。若仍需沿原预算门禁推进，唯一待查来源为实际晚间执行机或其既存原始记录。届时按 PM-002 §5 先核对实际主机、远端完整 HEAD 及接手范围，避免再次在同一主机重复检索。不得重跑历史命令。建议待裁决，本事件不撤销既有授权，也不批准新动作。
+
+维持停点。未恢复源码整改、测试或真实模拟，唯一 cp1-e01-attempt2 未使用、未放行。BE-010 暂停，Gemini 独占 UI，其他边界保持。
