@@ -1,0 +1,27 @@
+# P1-R2 accounting raw outputs
+# utc=2026-12-16T03:12:36Z
+
+$ git ls-tree -r -l 6a5111a -- evidence/s2-a-r1/cp1 (per-directory summary)
+runs files=17 bytes=22914
+handoff files=2 bytes=7019
+p1 files=2 bytes=2424
+p1-r1 files=31 bytes=51286
+TOTAL files=53 bytes=86670
+
+$ ledger evidenceBytes sum at 6a5111a
+lines=6 evidenceSum=74120
+
+$ abort-chain commit timestamps (Git objects)
+094dbf9 aI=2026-12-15T23:53:53+08:00 cI=2026-12-15T23:53:53+08:00
+df58878 aI=2026-12-15T23:54:14+08:00 cI=2026-12-15T23:54:14+08:00
+
+$ supervisor.json startedUtc/elapsed (first attempt)
+startedUtc(field name is write-time in original code; see R2 report) 2026-12-15T15:52:17.253Z elapsedMs 1044
+$ reserved.json startedUtc
+2026-12-15T15:52:16.510Z
+
+$ ATTEMPT-NOTE utc_preserved line
+# utc_preserved=2026-12-15T15:53:32Z
+
+$ P2-ABORT event contains the retry-fix proposal (proves refusal known before its commit 15:53:53Z)
+显式拒绝重试
