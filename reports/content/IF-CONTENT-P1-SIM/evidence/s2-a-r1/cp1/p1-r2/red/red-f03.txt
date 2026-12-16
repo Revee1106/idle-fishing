@@ -1,0 +1,7 @@
+# RED reproduction against the P1-R1 code (5ad31df tree), harness at E:/idle-fishing-cp1-red-r2
+# utc=2026-12-16T03:44:07Z
+$ node red-f03.mjs
+old run.ts mentions releases/verifyRelease: false
+old run.ts supervise flow lines: 0
+RED confirmed: the old supervisor could reserve and spawn with zero release authorization
+exit=1

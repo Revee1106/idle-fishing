@@ -68,7 +68,8 @@ export function runShadow(production: EngineApi, versions: VersionResolver, slic
     ...(slice.context.deadline === undefined ? {} : { deadline: slice.context.deadline }),
   };
   while (current.cursorMs < slice.outputState.cursorMs) {
-    assert(calls <= limits.calls, 'BUDGET_EXCEEDED: shadow node call budget');
+    // R2: check the remaining call budget BEFORE invoking; at exactly the cap no further call runs.
+    assert(calls < limits.calls, 'BUDGET_EXCEEDED: shadow node call budget');
     assert(nodes <= limits.nodes, 'BUDGET_EXCEEDED: shadow processed node budget');
     assert(performance.now() - started <= limits.wallMs, 'BUDGET_EXCEEDED: shadow wall budget');
     assert(slice.outputState.cursorMs - slice.inputState.cursorMs <= limits.virtualMs,

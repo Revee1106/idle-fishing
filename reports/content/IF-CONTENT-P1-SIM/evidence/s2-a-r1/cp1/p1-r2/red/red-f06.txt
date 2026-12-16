@@ -1,0 +1,8 @@
+# RED reproduction against the P1-R1 code (5ad31df tree), harness at E:/idle-fishing-cp1-red-r2
+# utc=2026-12-16T03:44:08Z
+$ node red-f06.mjs
+(a) old audit of an empty stream: complete = true intervals = 0
+RED confirmed: the old audit accepted an empty stream as complete
+(b) old audit accepted a confirmed row without commitId: intervals = 1
+RED confirmed: commitId/epoch identity was not required by the old audit
+exit=1

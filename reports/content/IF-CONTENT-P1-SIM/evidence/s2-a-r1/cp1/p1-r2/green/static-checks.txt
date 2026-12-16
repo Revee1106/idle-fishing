@@ -1,0 +1,107 @@
+# P1-R2 GREEN: typecheck, test suites, manifest identity and budget view (raw, with actual elapsed)
+# utc=2026-12-16T03:44:55Z  HEAD=b3694b5e3a44e365ea19ce3e221d1457b211090d (tree carries the R2 candidate)
+
+$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/r1/cp1/tsconfig.json --noEmit
+exit=0 elapsed_ms=4841
+
+$ node node_modules/typescript/bin/tsc -p apps/simulator/if-content-p1/s2/tsconfig.json --noEmit
+exit=0 elapsed_ms=4303
+
+$ node --test tests/content/if-content-p1/sim/s2/r1-cp1.test.ts
+✔ canonical hash is key-order stable and firstDifference reports the first path (4.0304ms)
+✔ audit rebuilds confirmed intervals and rejects unconfirmed profit (1.6628ms)
+✔ audit rejects duplicate, missing and unbalanced cash entries inside a domain (2.6303ms)
+✔ audit keeps identical raw ids distinct across runs and domains (0.7333ms)
+✔ audit rejects decision-chain gaps, duplicate attempts, epoch mixing and keeps same-time legal (1.2101ms)
+✔ audit enforces automatic-sale provenance and manual-sale purity (0.6779ms)
+✔ audit tail pending is a partial trace, UNCERTAIN freezes, interval income must close (1.2391ms)
+✔ budget ledger projections enforce every approved cap including C06 shared wall (5.765ms)
+✔ registered manifest (v3) and CLI pin units, banned key, claim token and the R2 manifest file (572.7444ms)
+✔ F01/R2 comparator distinguishes absent key, explicit undefined and null (1.393ms)
+✔ F01/R2 pagination comparison follows cursors and catches later-page differences (1.5969ms)
+✔ F02 write-path verification rejects junction redirection before any write (7.5786ms)
+✔ F03 release gate rejects missing, mismatched, expired, unproven or incomplete releases (16.6781ms)
+✔ F03 supervision: no release means zero directories, zero spawn, zero ledger (7.8636ms)
+✔ F03 supervision success, failure, timeout and post-summary crash stay fully accounted (141.7658ms)
+✔ F03 reservation: fresh keys only, banned key rejected, wrong token rejected, single claim (13.074ms)
+✔ F03 concurrent reservation: exactly one of two racing processes wins the same key (553.6847ms)
+✔ F04/R2 chain: zero-settle run produces a checkpoint with no settlement rows and replays clean (14.8802ms)
+✔ F04/R2 chain: multi-settle with intermediate state changes replays per-settlement, rejects tampering (23.9993ms)
+✔ F04/R2 shadow: exactly-at-cap succeeds without extra calls; cap+1 rejected before a further call (2.1741ms)
+✔ F05/R2 window search shares one word/wall pool across units and keeps counts on failure (2.7234ms)
+✔ F05/R2 terminalState: rebuild words charged to the shared allowance and offset-0 streams stay absent (2.6878ms)
+✔ F05/R2 shared budget maker is the single pool constructor used by all C06 units (0.5893ms)
+✔ F06/R2 streaming audit equals the array audit on a real writer file and rejects empty/mismatched input (18.5831ms)
+✔ F05 endpoint midpoint honours GIVEN grade order, BY_ID colour order and U53 lattice (0.8328ms)
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ duration_ms 1971.0017
+elapsed_ms=2280
+
+$ node --test tests/content/if-content-p1/sim/s2/s2.test.ts
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+elapsed_ms=769
+
+$ node --test tests/content/if-content-p1/sim/s1.test.ts
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+elapsed_ms=1042
+
+$ node apps/simulator/if-content-p1/s2/r1/cp1/run.ts registration | sha256sum
+ab08b01ee7af53c91e2221bbca6965eb6b6eb0d61a63d2c9c06c3750501b6484 *-
+elapsed_ms=654
+$ sha256sum apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+ab08b01ee7af53c91e2221bbca6965eb6b6eb0d61a63d2c9c06c3750501b6484 *apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json
+ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb *apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+$ git hash-object apps/simulator/if-content-p1/s2/r1/cp1/manifest.json
+5821aa87b128b00849bb837be36fdde0d6b7eead
+
+$ node run.ts validate --manifest manifest.p1-r2.json
+{"stage":"S2A_R1_CP1","manifestVersion":3,"units":9,"codeFingerprint":"c52ea446053809b57dfdeb2472217f5378d714c30964f2047af6e8713768ba0e"}
+exit=0
+$ node run.ts validate --manifest manifest.json (historical; must reject)
+}
+exit=0
+
+$ node run.ts budget
+{
+  "totals": {
+    "domains": 2,
+    "virtualMs": 0,
+    "replayVirtualMs": 0,
+    "shadowVirtualMs": 0,
+    "terminals": 0,
+    "replayTerminals": 0,
+    "shadowTerminals": 0,
+    "wallMs": 244051,
+    "evidenceBytes": 86670,
+    "searchWords": 0,
+    "searchWallMs": 0
+  },
+  "reserved": {
+    "wallMs": 211000,
+    "evidenceBytes": 0
+  },
+  "budgets": {
+    "realDomains": 17,
+    "virtualMs": 122400000,
+    "terminals": 8300,
+    "wallMs": 1800000,
+    "evidenceBytes": 268435456,
+    "rssBytes": 2147483648,
+    "short": {
+      "virtualMs": 1800000,
+      "terminals": 20,
+      "wallMs": 120000
+    },
+
+$ node run.ts validate --manifest manifest.json (historical; must reject)
+only the P1-R2 manifest may be launched (historical manifests are for read-only comparison)
+exit=1
+
+# RED harness total wall (7 scripts): elapsed_ms=4069
+# harness setup: old files from 5ad31df, junction node_modules, dummy .git + package name idle-fishing; scripts verbatim in red/scripts/

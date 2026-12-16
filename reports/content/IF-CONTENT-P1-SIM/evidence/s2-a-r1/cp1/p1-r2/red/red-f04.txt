@@ -1,0 +1,8 @@
+# RED reproduction against the P1-R1 code (5ad31df tree), harness at E:/idle-fishing-cp1-red-r2
+# utc=2026-12-16T03:44:40Z
+$ node red-f04.mjs
+(a) old replay result: matched=true settlements=0 (checkpoint id 7, settlement id 6)
+RED confirmed: old replay accepted an id-mismatched trace as fully matched
+(b) old replay THROWN: replay input chain diverged from the observed state
+RED confirmed: a legal multi-settle slice with intermediate state change was falsely rejected by output-chaining
+exit=1

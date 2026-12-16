@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('./', import.meta.url));
-export const manifestPath = join(here, 'manifest.json');
+/** R2: the only launchable manifest. Historical manifest.json stays byte-identical for reference. */
+export const manifestPath = join(here, 'manifest.p1-r2.json');
 
 const fingerprintFiles = [
   '../../domain.ts', '../../observation.ts',
@@ -59,7 +60,7 @@ export function unitPlan(id: UnitId): UnitPlan {
   const runId = runIdOf(id);
   const argv = [
     'node', 'apps/simulator/if-content-p1/s2/r1/cp1/run.ts', 'run',
-    '--manifest', 'apps/simulator/if-content-p1/s2/r1/cp1/manifest.json',
+    '--manifest', 'apps/simulator/if-content-p1/s2/r1/cp1/manifest.p1-r2.json',
     '--case', id, '--run-id', runId, '--claim-token', '<claim-token>',
   ];
   const base = { id, runId, argv, superviseArgv: [argv[0], argv[1], 'supervise', '--case', id, '--run-id', runId] };
@@ -79,7 +80,7 @@ export function unitPlan(id: UnitId): UnitPlan {
 export function registeredManifest() {
   return {
     stage: 'S2A_R1_CP1',
-    manifestVersion: 2,
+    manifestVersion: 3,
     seed: 89,
     fixed: {
       tool: '7559ca1df2c577699af3ae05d47dfefefb863d4c',
@@ -90,22 +91,25 @@ export function registeredManifest() {
       specBlob: 'c40dccb61a08fbf471812c6972c05e9e4f50b15c',
       main: '0aa69bb6def04c666a94092d2dec12091864bca7',
     },
-    previous: {
-      manifestSha256: 'ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb',
-      codeFingerprint: 'b0ca759ee2fd466028cafcc5f6fde148fb2a5f8c0b867bbf992e5498e6de50e7',
-      toolCommit: '29169b399b3cd25ca19949f3887698a685490d7b',
+    history: {
+      originalManifestSha256: 'ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb',
+      originalToolCommit: '29169b399b3cd25ca19949f3887698a685490d7b',
       abortDelivery: 'df58878a7375155e07654f7a3740dff4bcdbfc5e',
       abortedUnit: 'E01',
       abortedRunId: 'cp1-e01',
       abortedDomains: 2,
       bannedRunKeys: ['cp1-e01'],
+      p1r1ManifestSha256: 'f974c4e2fead83cd2f92c9fa52b27446fce36fb22a695e3f71f3d60a217effb7',
+      p1r1ToolCandidate: '36a90ce1e62a7095492156ee060e5822832c1dc7',
+      p1r1Delivery: '6a5111a8f689909d87cac13154af42c8e98711c6',
     },
     budgets,
     units: unitIds.map(unitPlan),
     release: {
-      p1R1Candidate: 'P1_R1_REVIEW_READY_PENDING_MAIN_CONTROL_PRE_REVIEW',
+      requiredRecord: 'evidence/s2-a-r1/cp1/releases/<run-id>.json',
+      binds: ['stage', 'runKey', 'manifestSha256', 'codeFingerprint', 'authorizationCommit', 'event', 'prerequisites'],
       e01Attempt2: 'MAIN_CONTROL_RELEASE_PENDING',
-      note: 'The manifest never authorizes execution by itself; a supervisor run additionally needs the archived main-control release event.',
+      note: 'No boolean override exists; without an archived release record every unit start is rejected before reservation or spawn.',
     },
     codeFingerprint: codeFingerprint(),
   };

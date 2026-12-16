@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createFishingEngine, createProductionFishingEngine } from '@idle-fishing/game-core/engine';
 import type {
-  AttemptSettlement, CommitResult, EngineApi, GameState, GoldEntry, Nat,
+  AdvanceContext, AdvanceResult, AttemptSettlement, BaitOverflowNotice, CommitResult, EngineApi, GameState, GoldEntry, Nat,
+  Result, VersionResolver,
 } from '@idle-fishing/contracts';
 import { canonicalHash } from './r1/cp1/hash.ts';
 
@@ -12,6 +13,18 @@ export interface MonitorOptions {
   hashStates?: boolean;
   /** CP1: current outer engine-call id, used to bind settlements to their advance checkpoint. */
   callId?: () => number | undefined;
+  /** CP1/R2: persist the immutable pre-settle input state so every settlement can be replayed alone. */
+  captureSettleInput?: boolean;
+  /** Test seam: replace the production settlement with a controlled stub (never used by real runs). */
+  settle?: (input: Readonly<GameState>, attemptId: string, versions: VersionResolver) =>
+    Result<{ state: GameState; settlement: AttemptSettlement; mustCommit: boolean; baitOverflow?: readonly BaitOverflowNotice[] }>;
+  /**
+   * Test seam: replace the whole advance machinery with a controlled stub that may call the
+   * provided settlement hook directly. Real runs never pass this; the hook path itself is real.
+   */
+  advance?: (input: Readonly<GameState>, target: number, context: AdvanceContext,
+    settle: (input: Readonly<GameState>, attemptId: string, versions: VersionResolver) =>
+      Result<{ state: GameState; settlement: AttemptSettlement; mustCommit: boolean; baitOverflow?: readonly BaitOverflowNotice[] }>) => Result<AdvanceResult>;
 }
 
 export interface SettleInputFacts {
@@ -22,6 +35,8 @@ export interface SettleInputFacts {
   work: unknown;
   activeElapsedMs: number;
   cursorMs: number;
+  /** Canonical JSON of the exact input state at the settlement boundary. */
+  snapshotJson?: string;
 }
 
 function nat(value: string): bigint {
@@ -127,7 +142,7 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
     }
   }
 
-  const advancing = createFishingEngine((input, attemptId, versions) => {
+  const settleHook = (input: Readonly<GameState>, attemptId: string, versions: VersionResolver) => {
     const slice = active;
     assert(slice, 'settlement outside an advance');
     observe(slice.boundary, input, slice.mode);
@@ -136,9 +151,10 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
     const settleInput: SettleInputFacts | undefined = attempt === undefined ? undefined : {
       attemptId: attempt.id, seq: attempt.seq, cast: attempt.cast, level: attempt.cast.level,
       work: attempt.work, activeElapsedMs: attempt.activeElapsedMs, cursorMs: input.cursorMs,
+      ...(options.captureSettleInput ? { snapshotJson: JSON.stringify(input) } : {}),
     };
     const beforeHash = options.hashStates ? canonicalHash(input) : undefined;
-    const result = production.settleAttempt(input, attemptId, versions);
+    const result = (options.settle ?? production.settleAttempt)(input, attemptId, versions);
     if (result.ok) {
       observe(before, result.data.state, 'SETTLEMENT', result.data.settlement, settleInput,
         beforeHash, options.hashStates ? canonicalHash(result.data.state) : undefined,
@@ -147,7 +163,8 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
       slice.settlements++;
     }
     return result;
-  });
+  };
+  const advancing = createFishingEngine(settleHook);
 
   const engine: EngineApi = {
     ...production,
@@ -174,7 +191,9 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
       const slice = { boundary: boundary(input), mode: context.mode, settlements: 0 };
       active = slice;
       try {
-        const result = advancing.advanceUntil(input, target, context);
+        const result = options.advance === undefined
+          ? advancing.advanceUntil(input, target, context)
+          : options.advance(input, target, context, settleHook);
         if (result.ok) {
           const { state, processedNodes, reachedTarget, mustCommit } = result.data;
           observe(slice.boundary, state, context.mode);
@@ -213,7 +232,8 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
     get totals() { return { terminals, totalAdvanced, maxEngineSliceTerminals, candidateEvents: event, confirmedEvent }; },
     committed(state: Readonly<GameState>, expected: Nat | null, result: CommitResult) {
       if (result.kind !== 'COMMITTED') {
-        write({ kind: 'unconfirmed', afterEvent: settledEvent, through: event, expected, epoch: state.saveEpoch, result, candidate: assets(state) });
+        write({ kind: 'unconfirmed', afterEvent: settledEvent, through: event, expected, epoch: state.saveEpoch,
+          commitId: state.saveEpoch + ':rejected:' + String(expected ?? 'null') + ':' + event, result, candidate: assets(state) });
         settledEvent = event;
         return;
       }
@@ -230,6 +250,7 @@ export function monitor(write: Evidence, options: MonitorOptions = {}) {
       assert.equal(new Set(state.claims).size, state.claims.length, 'duplicate claims');
       assert(Object.values(state.fish).filter(item => item.owner.kind === 'PENDING').length <= 1, 'multiple pending fish');
       write({ kind: 'confirmed', afterEvent: settledEvent, through: event, epoch: state.saveEpoch,
+        commitId: state.saveEpoch + ':commit:' + result.revision,
         expected, revision: result.revision, assets: to });
       confirmed = to;
       confirmedRevision = result.revision;

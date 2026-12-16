@@ -1,0 +1,6 @@
+# RED manifest protection check (old tree)
+$ node red-manifest.mjs
+old tree manifest.json sha256 = f974c4e2fead83cd2f92c9fa52b27446fce36fb22a695e3f71f3d60a217effb7
+expected original            = ba66ddb2a4f8e061bc88ea8e6315a6264fbca8a636eea64066f5412e680264cb
+RED confirmed: the original manifest bytes were overwritten in the P1-R1 tree
+exit=1

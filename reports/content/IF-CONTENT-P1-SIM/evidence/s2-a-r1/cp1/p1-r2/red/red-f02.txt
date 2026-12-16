@@ -1,0 +1,5 @@
+# RED reproduction against the P1-R1 code (5ad31df tree), harness at E:/idle-fishing-cp1-red-r2
+# utc=2026-12-16T03:44:06Z
+$ node red-f02.mjs
+RED confirmed: old reserveUnit succeeded through a junction; hijack write = true
+exit=1

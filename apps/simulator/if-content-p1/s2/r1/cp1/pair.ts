@@ -78,6 +78,8 @@ export interface AdvanceLogEntry {
   outputState?: Readonly<GameState>;
   eventsBefore?: number;
   eventsAfter?: number;
+  /** REF only: raw cash window of this top-level call and whether the boundary survived retention. */
+  cash?: { entries: import('@idle-fishing/contracts').GoldEntry[]; recoverable: boolean };
 }
 
 export interface Runtime {
@@ -95,6 +97,55 @@ export interface Runtime {
   advanceLog: AdvanceLogEntry[];
   versionsFingerprint: string;
   domainKey: string;
+}
+
+/** R2: raw cash window of one top-level REF call and whether its anchor survived ledger retention. */
+export function cashWindow(input: Readonly<GameState>, output: Readonly<GameState>):
+  { entries: import('@idle-fishing/contracts').GoldEntry[]; recoverable: boolean } {
+  const priorIds = new Set(input.ledger.map(entry => entry.id));
+  const entries = output.ledger.filter(entry => !priorIds.has(entry.id));
+  const anchor = input.ledger.length === 0 ? undefined : input.ledger[input.ledger.length - 1].id;
+  const recoverable = anchor === undefined || output.ledger.some(entry => entry.id === anchor);
+  return { entries, recoverable };
+}
+
+/** R2: same-call order-sensitive cash comparison between the REF window and the OBS rows. */
+export function assertSameCashWindow(label: string, ref: { entries: readonly { id: string; [key: string]: unknown }[]; recoverable: boolean },
+  obs: readonly { id: string; [key: string]: unknown }[]): void {
+  if (!ref.recoverable) return;
+  assert.equal(obs.length, ref.entries.length, label + ': observed cash entry count differs');
+  for (let index = 0; index < ref.entries.length; index++) {
+    const diff = firstDifference(ref.entries[index], obs[index]);
+    assert.equal(diff, undefined, label + ': cash entry #' + index + ' differs at ' + JSON.stringify(diff));
+  }
+}
+
+export interface PagedView { ok: boolean; data?: { nextCursor?: string; [key: string]: unknown } }
+
+/** R2: bounded page-following comparison; identical first page with different later pages is detected. */
+export function comparePages(label: string, fetchLeft: (cursor?: string) => unknown, fetchRight: (cursor?: string) => unknown,
+  maxPages = 4): void {
+  let cursorLeft: string | undefined;
+  let cursorRight: string | undefined;
+  for (let page = 0; page < maxPages; page++) {
+    const l = fetchLeft(cursorLeft) as PagedView;
+    const r = fetchRight(cursorRight) as PagedView;
+    const diff = firstDifference(l, r);
+    assert.equal(diff, undefined, label + ' page ' + page + ' differs at ' + JSON.stringify(diff));
+    if (!l.ok || !l.data) return;
+    cursorLeft = l.data.nextCursor;
+    cursorRight = r.ok && r.data ? r.data.nextCursor : undefined;
+    assert.equal(cursorLeft, cursorRight, label + ' page ' + page + ' next cursor differs');
+    if (cursorLeft === undefined) return;
+  }
+}
+
+function fieldState(bag: Record<string, unknown>, name: string): 'absent' | 'undefined' | 'null' | 'value' {
+  if (!Object.hasOwn(bag, name)) return 'absent';
+  const value = bag[name];
+  if (value === undefined) return 'undefined';
+  if (value === null) return 'null';
+  return 'value';
 }
 
 function serializeLock(): SaveDomainLock {
@@ -126,6 +177,9 @@ function wrapEngine(inner: EngineApi, side: Side, calls: CallRecord[], versionsF
   const counter = options.seqRef ?? { value: 0 };
   function record<T>(fn: EngineName, state: Readonly<GameState>, args: Omit<CallArgs, 'versionsFingerprint'>,
     run: () => Result<T>): Result<T> {
+    // R2/F04: the id is allocated before the call runs so observation callbacks and the
+    // checkpoint written by the caller see the same id as this call record.
+    const seq = ++counter.value;
     const inputHashBefore = canonicalHash(state);
     const eventsBefore = options.events?.();
     const inputSnapshotJson = fn === 'advanceUntil' && options.streamAdvanceInputs
@@ -135,7 +189,7 @@ function wrapEngine(inner: EngineApi, side: Side, calls: CallRecord[], versionsF
     const inputHashAfter = canonicalHash(state);
     assert.equal(inputHashAfter, inputHashBefore, side + ' ' + fn + ': engine call mutated its input state');
     const row: CallRecord = {
-      seq: ++counter.value, fn, side, inputHashBefore, inputHashAfter, args: { versionsFingerprint, ...args },
+      seq, fn, side, inputHashBefore, inputHashAfter, args: { versionsFingerprint, ...args },
       ...(inputSnapshotJson === undefined ? {} : { inputSnapshotJson }),
       ...(eventsBefore === undefined ? {} : { eventsBefore }), ...(eventsAfter === undefined ? {} : { eventsAfter }),
       result: result as Result<unknown>,
@@ -146,10 +200,11 @@ function wrapEngine(inner: EngineApi, side: Side, calls: CallRecord[], versionsF
       const deltaTerminals = Number(BigInt(data.state.fishing.lastTerminalAttemptSeq) -
         BigInt(state.fishing.lastTerminalAttemptSeq));
       const entry: AdvanceLogEntry = {
-        seq: row.seq, side, mode: (args.context as SerializedContext).mode, context: args.context as SerializedContext,
+        seq, side, mode: (args.context as SerializedContext).mode, context: args.context as SerializedContext,
         target: args.target!, fromCursor: state.cursorMs, toCursor: data.state.cursorMs, deltaTerminals,
         ...(eventsBefore === undefined ? {} : { eventsBefore }), ...(eventsAfter === undefined ? {} : { eventsAfter }),
         ...(options.retainAdvanceStates ? { inputState: state, outputState: data.state } : {}),
+        ...(side === 'REF' ? { cash: cashWindow(state, data.state) } : {}),
       };
       options.onAdvance?.(entry, row);
     }
@@ -178,25 +233,50 @@ export function compareCallRecords(label: string, refCalls: readonly CallRecord[
     assert.equal(x.fn, y.fn, where + ' function');
     assert.equal(x.inputHashBefore, y.inputHashBefore, where + ' input state hash');
     assert.equal(x.inputHashAfter, y.inputHashAfter, where + ' post-call input hash');
-    assert.equal(x.args.versionsFingerprint, y.args.versionsFingerprint, where + ' version resolver fingerprint');
-    compareOptional(where, 'permit', x.args.permit, y.args.permit);
-    compareOptional(where, 'command', x.args.command, y.args.command);
-    compareOptional(where, 'target', x.args.target, y.args.target);
-    compareOptional(where, 'context', x.args.context, y.args.context);
-    compareOptional(where, 'attemptId', x.args.attemptId, y.args.attemptId);
+    compareArgsPresence(where, x.args as unknown as Record<string, unknown>,
+      y.args as unknown as Record<string, unknown>,
+      ['versionsFingerprint', 'permit', 'command', 'target', 'context', 'attemptId']);
     const diff = firstDifference(x.result, y.result);
     assert.equal(diff, undefined, where + ' result differs at ' + JSON.stringify(diff));
   }
 }
 
 function compareOptional(where: string, name: string, left: unknown, right: unknown): void {
-  const leftMissing = left === undefined;
-  const rightMissing = right === undefined;
-  assert.equal(leftMissing, rightMissing, where + ' ' + name + ' presence differs (left missing=' +
-    leftMissing + ', right missing=' + rightMissing + ')');
-  if (leftMissing) return;
+  const leftState = fieldState({ value: left }, 'value');
+  const rightState = fieldState({ value: right }, 'value');
+  assert.equal(leftState, rightState, where + ' ' + name + ' presence differs (left=' + leftState + ', right=' + rightState + ')');
+  if (leftState !== 'value') return;
   const diff = firstDifference(left, right);
   assert.equal(diff, undefined, where + ' ' + name + ' differs at ' + JSON.stringify(diff));
+}
+
+/** R2: presence-aware field comparator used on the actual argument bag of a call record. */
+export function compareArgsPresence(label: string, refArgs: Record<string, unknown>, obsArgs: Record<string, unknown>,
+  names: readonly string[]): void {
+  for (const name of names) {
+    const leftState = fieldState(refArgs, name);
+    const rightState = fieldState(obsArgs, name);
+    assert.equal(leftState, rightState, label + ' ' + name + ' presence differs (left=' + leftState + ', right=' + rightState + ')');
+    if (leftState !== 'value') continue;
+    const diff = firstDifference(refArgs[name], obsArgs[name]);
+    assert.equal(diff, undefined, label + ' ' + name + ' differs at ' + JSON.stringify(diff));
+  }
+}
+
+/** The real engine recorder used by every runtime; exported so the通 chain test drives the production wrapper. */
+export function createRecordingEngine(inner: EngineApi, side: Side, versionsFingerprint: string,
+  options: { retainAdvanceStates?: boolean; streamAdvanceInputs?: boolean; events?: () => number; seqRef?: { value: number };
+    onAdvance?: (entry: AdvanceLogEntry, record: CallRecord) => void } = {}): { engine: EngineApi; calls: CallRecord[]; advanceLog: AdvanceLogEntry[] } {
+  const calls: CallRecord[] = [];
+  const advanceLog: AdvanceLogEntry[] = [];
+  const engine = wrapEngine(inner, side, calls, versionsFingerprint, {
+    ...options,
+    onAdvance(entry, record) {
+      advanceLog.push(entry);
+      options.onAdvance?.(entry, record);
+    },
+  });
+  return { engine, calls, advanceLog };
 }
 
 export interface RuntimeOptions {
@@ -391,10 +471,6 @@ export class Pair {
       ['offers', () => left.offers()], ['regions', () => left.regions()], ['tanks', () => left.tanks()],
       ['tankCatalog', () => left.tankCatalog()], ['achievements', () => left.achievements()],
       ['discoveries', () => left.discoveries()],
-      ['fishPage', () => left.fish({ limit: 50, sort: 'TIME_DESC' })],
-      ['reports', () => left.reports({ limit: 20 })],
-      ['records', () => left.records({ limit: 20 })],
-      ['encyclopedia', () => left.encyclopedia({ limit: 20 })],
     ];
     const mirrors: [string, () => unknown][] = [
       ['commandMetadata', () => right.commandMetadata()],
@@ -404,10 +480,6 @@ export class Pair {
       ['offers', () => right.offers()], ['regions', () => right.regions()], ['tanks', () => right.tanks()],
       ['tankCatalog', () => right.tankCatalog()], ['achievements', () => right.achievements()],
       ['discoveries', () => right.discoveries()],
-      ['fishPage', () => right.fish({ limit: 50, sort: 'TIME_DESC' })],
-      ['reports', () => right.reports({ limit: 20 })],
-      ['records', () => right.records({ limit: 20 })],
-      ['encyclopedia', () => right.encyclopedia({ limit: 20 })],
     ];
     for (let index = 0; index < views.length; index++) {
       const [name, getLeft] = views[index];
@@ -416,6 +488,20 @@ export class Pair {
       const r = getRight();
       const diff = firstDifference(l, r);
       if (diff !== undefined) describeMismatch(label + ' view', name, l, r);
+    }
+    // R2: follow real paging cursors so identical first pages with different later pages are caught.
+    const paged: [string, (cursor?: string) => unknown, (cursor?: string) => unknown][] = [
+      ['fishPage', cursor => left.fish({ limit: 50, sort: 'TIME_DESC', ...(cursor === undefined ? {} : { cursor }) }),
+        cursor => right.fish({ limit: 50, sort: 'TIME_DESC', ...(cursor === undefined ? {} : { cursor }) })],
+      ['reports', cursor => left.reports({ limit: 20, ...(cursor === undefined ? {} : { cursor }) }),
+        cursor => right.reports({ limit: 20, ...(cursor === undefined ? {} : { cursor }) })],
+      ['records', cursor => left.records({ limit: 20, ...(cursor === undefined ? {} : { cursor }) }),
+        cursor => right.records({ limit: 20, ...(cursor === undefined ? {} : { cursor }) })],
+      ['encyclopedia', cursor => left.encyclopedia({ limit: 20, ...(cursor === undefined ? {} : { cursor }) }),
+        cursor => right.encyclopedia({ limit: 20, ...(cursor === undefined ? {} : { cursor }) })],
+    ];
+    for (const [name, fetchLeft, fetchRight] of paged) {
+      comparePages(label + ' view ' + name, cursor => fetchLeft(cursor), cursor => fetchRight(cursor));
     }
   }
 

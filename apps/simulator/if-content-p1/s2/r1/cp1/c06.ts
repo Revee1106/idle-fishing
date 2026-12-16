@@ -15,7 +15,15 @@ import { canonicalHash } from './hash.ts';
 import { createRuntime } from './pair.ts';
 import { memoryFiles } from '../../domain.ts';
 
-export class C06Blocked extends Error {}
+export class C06Blocked extends Error {
+  readonly words: number;
+  readonly searchWallMs: number;
+  constructor(message: string, words = 0, searchWallMs = 0) {
+    super(message);
+    this.words = words;
+    this.searchWallMs = searchWallMs;
+  }
+}
 
 export const c06Seed = 89;
 export const c06Player = 'cp1.c06.player';
@@ -53,6 +61,7 @@ export interface ProbeDerivation {
   pack: Pack;
   startState: GameState;
   personal: PersonalPrep;
+  personalWallMs: number;
   biteState: GameState;
   attempt: Attempt;
   biteAt: number;
@@ -70,7 +79,9 @@ export function deriveProbe(): ProbeDerivation {
   const config = pack.config;
   const rootSeed = c06Seed;
   const base = initializeState(config, { playerId: c06Player, saveEpoch: c06Epoch, rootSeed, at: 0 });
+  const personalStart = Date.now();
   const { rng, prep } = personalPreState(rootSeed, base.rng, config.probability.replacementCap);
+  const personalWallMs = Date.now() - personalStart;
   const startState: GameState = { ...base, rng };
   const engine = createProductionFishingEngine();
   const started = engine.tryStart(startState, pack.resolver, true);
@@ -100,7 +111,7 @@ export function deriveProbe(): ProbeDerivation {
   };
   const dist = distribution(attempt.cast, context, current);
   return {
-    pack, startState, personal: prep, biteState: current, attempt, biteAt: attempt.fish.biteAt,
+    pack, startState, personal: prep, personalWallMs, biteState: current, attempt, biteAt: attempt.fish.biteAt,
     cast: attempt.cast, context, distribution: dist,
     virtualMs: current.cursorMs, nodes, wallMs: Date.now() - wallStart,
   };
@@ -217,6 +228,7 @@ export interface ProbeFacts {
   seed: number;
   configFingerprint: string;
   personal: PersonalPrep;
+  personalWallMs: number;
   biteAt: number;
   virtualMs: number;
   nodes: number;
@@ -251,6 +263,7 @@ export function probeFacts(probe: ProbeDerivation, endpoints: ModelEndpointFacts
     seed: c06Seed,
     configFingerprint: canonicalHash(probe.pack.config),
     personal: probe.personal,
+    personalWallMs: probe.personalWallMs,
     biteAt: probe.biteAt,
     virtualMs: probe.virtualMs,
     nodes: probe.nodes,
@@ -303,7 +316,8 @@ export function verifyStoredProbe(stored: StoredProbe): VerifiedProbe {
   assert.equal(canonicalHash(dist.candidates.map(candidateSummary)), stored.distributionHash,
     'stored probe distribution does not reproduce');
   const derivation: ProbeDerivation = {
-    pack, startState, personal: stored.personal, biteState, attempt, biteAt: stored.biteAt,
+    pack, startState, personal: stored.personal, personalWallMs: stored.personalWallMs ?? 0,
+    biteState, attempt, biteAt: stored.biteAt,
     cast: attempt.cast, context, distribution: dist,
     virtualMs: stored.virtualMs, nodes: stored.nodes, wallMs: stored.wallMs,
   };
@@ -326,27 +340,45 @@ interface WindowSearchResult<T> {
   calls: number;
 }
 
-interface SearchBudget {
+export interface SearchBudget {
   wordsLeft: number;
+  wallMsLeft: number;
   wallStarted: number;
-  wallMs: number;
   maxOffset: number;
+  now: () => number;
+}
+
+export class SearchBudgetError extends Error {
+  readonly consumedWords: number;
+  readonly consumedWallMs: number;
+  constructor(message: string, consumedWords: number, consumedWallMs: number) {
+    super(message);
+    this.consumedWords = consumedWords;
+    this.consumedWallMs = consumedWallMs;
+  }
 }
 
 /**
- * F05: earliest-match window search over one stream. The window slides one real
- * randomApi.next word at a time from offset 0 to 9999; the recorded words are the
- * exact consecutive words the official models consume when started at that offset.
+ * R2/F05: earliest-match window search over one stream. The window slides one real
+ * randomApi.next word at a time from offset 0 to 9999. Every consumption checks the
+ * SHARED remaining word and wall allowance first (probe/overload/legal share one pool),
+ * and failures keep the consumed counts on the thrown error.
  */
 export function searchStreamWindow<T>(state: RngState, rootSeed: number, stream: string, size: number,
-  budget: SearchBudget, test: (words: number[]) => T | undefined):
-  WindowSearchResult<T> {
+  budget: SearchBudget, test: (words: number[]) => T | undefined): WindowSearchResult<T> {
+  const initial = budget.wordsLeft;
   const chain: { state: RngState; word: number }[] = [];
   let cursor = state;
   const ensure = (index: number) => {
     while (chain.length <= index) {
-      assert(budget.wordsLeft > 0, 'BUDGET: C06 model-word cap exceeded');
-      assert(Date.now() - budget.wallStarted <= budget.wallMs, 'BUDGET: C06 search wall exceeded');
+      if (budget.wordsLeft <= 0) {
+        throw new SearchBudgetError('BUDGET: C06 shared model-word allowance exhausted',
+          initial - budget.wordsLeft, budget.now() - budget.wallStarted);
+      }
+      if (budget.now() - budget.wallStarted > budget.wallMsLeft) {
+        throw new SearchBudgetError('BUDGET: C06 shared search wall allowance exhausted',
+          initial - budget.wordsLeft, budget.now() - budget.wallStarted);
+      }
       const sample = randomApi.next(cursor, rootSeed, stream);
       chain.push({ state: cursor, word: sample.u });
       cursor = sample.state;
@@ -364,16 +396,19 @@ export function searchStreamWindow<T>(state: RngState, rootSeed: number, stream:
   throw new C06Blocked('C06 ' + stream + ' stream predicate not found inside offsets 0..' + budget.maxOffset);
 }
 
+export function makeSearchBudget(remainingWords: number, remainingWallMs: number, now: () => number = Date.now,
+  maxOffset = 9_999): SearchBudget {
+  return { wordsLeft: remainingWords, wallMsLeft: remainingWallMs, wallStarted: now(), maxOffset, now };
+}
+
 export function searchStreams(probe: ProbeDerivation, kind: 'overload' | 'legal',
-  budget?: SearchBudget): StreamFindings {
-  const wallStart = Date.now();
+  remaining?: { words: number; wallMs: number; now?: () => number }): StreamFindings {
+  const now = remaining?.now ?? Date.now;
+  const shared = makeSearchBudget(remaining?.words ?? 200_000, remaining?.wallMs ?? 60_000, now);
+  const wallStart = shared.wallStarted;
   const config = probe.pack.config;
   const rootSeed = c06Seed;
   const candidates = probe.distribution.candidates;
-  const shared: SearchBudget = budget ?? {
-    wordsLeft: 200_000, wallStarted: wallStart, wallMs: 60_000, maxOffset: 9_999,
-  };
-  shared.wallStarted = wallStart;
 
   const speciesTest = (words: number[]) => {
     const picked = weightDraw(candidates.map(row => ({ id: row.populationId, weight: row.weight, value: row })), words[0]);
@@ -425,8 +460,10 @@ export function searchStreams(probe: ProbeDerivation, kind: 'overload' | 'legal'
   const captureSearch = searchStreamWindow(probe.startState.rng, rootSeed, STREAM_CAPTURE, 5, shared, captureTest);
 
   const words = speciesSearch.calls + individualSearch.calls + captureSearch.calls;
-  const wallMs = Date.now() - wallStart;
-  if (wallMs > 60_000) throw new C06Blocked('C06 controlled search exceeded its 60-second wall cap');
+  const wallMs = now() - wallStart;
+  if (wallMs > shared.wallMsLeft) {
+    throw new C06Blocked('C06 controlled search exceeded its shared wall allowance', words, wallMs);
+  }
   return {
     species: { offset: speciesSearch.offset, word: speciesSearch.words[0], populationId: speciesSearch.value.populationId },
     individual: { offset: individualSearch.offset, words: individualSearch.words,
@@ -437,8 +474,15 @@ export function searchStreams(probe: ProbeDerivation, kind: 'overload' | 'legal'
   };
 }
 
-/** F05: rebuild the fixed pre-registered initial state; absent streams stay absent (no undefined entries). */
-export function terminalState(probe: ProbeDerivation, findings: StreamFindings): GameState {
+/** R2/F05: rebuild the fixed pre-registered initial state; absent streams stay absent. Rebuild words are charged to the shared allowance. */
+export function terminalState(probe: ProbeDerivation, findings: StreamFindings,
+  allowance?: { words: number }): { state: GameState; rebuildWords: number } {
+  const needed = findings.species.offset + findings.individual.offset + findings.capture.offset + 1 + 3 + 5;
+  if (allowance !== undefined) {
+    if (allowance.words < needed) {
+      throw new C06Blocked('BUDGET: C06 shared model-word allowance exhausted during offset rebuild', 0, 0);
+    }
+  }
   const base = probe.startState;
   const streams = { ...base.rng.streams };
   const advance = (stream: string, offset: number) => {
@@ -456,7 +500,6 @@ export function terminalState(probe: ProbeDerivation, findings: StreamFindings):
   if (individualWords !== undefined) streams[STREAM_INDIVIDUAL] = individualWords;
   if (captureWords !== undefined) streams[STREAM_CAPTURE] = captureWords;
   const rng: RngState = { algorithm: base.rng.algorithm, streams };
-  // The rebuilt pre-states must reproduce the exact recorded consecutive words.
   const consume = (rngState: RngState, stream: string, count: number) => {
     const words: number[] = [];
     let cursor = rngState;
@@ -470,7 +513,7 @@ export function terminalState(probe: ProbeDerivation, findings: StreamFindings):
   assert.deepStrictEqual(consume(rng, STREAM_SPECIES, 1), [findings.species.word], 'rebuilt species word mismatch');
   assert.deepStrictEqual(consume(rng, STREAM_INDIVIDUAL, 3), findings.individual.words, 'rebuilt individual words mismatch');
   assert.deepStrictEqual(consume(rng, STREAM_CAPTURE, 5), findings.capture.words, 'rebuilt capture words mismatch');
-  return { ...base, rng };
+  return { state: { ...base, rng }, rebuildWords: needed };
 }
 
 export interface TerminalSummary {
@@ -495,10 +538,12 @@ export interface TerminalSummary {
 
 /** C06.c: one real terminal domain under the monitor engine with the pre-registered RNG streams. */
 export async function runTerminal(kind: 'overload' | 'legal', probe: VerifiedProbe, findings: StreamFindings,
-  options: { write: (event: object) => void; caseId: string }): Promise<TerminalSummary> {
+  options: { write: (event: object) => void; caseId: string; wordAllowance?: number }): Promise<TerminalSummary> {
   const derivation = probe.derivation;
   const pack = derivation.pack;
-  const state = terminalState(derivation, findings);
+  const rebuilt = terminalState(derivation, findings,
+    options.wordAllowance === undefined ? undefined : { words: options.wordAllowance });
+  const state = rebuilt.state;
   const rt = createRuntime({
     caseId: options.caseId, side: 'OBS', seed: c06Seed, files: memoryFiles(), write: options.write,
   });
@@ -591,7 +636,7 @@ export async function runTerminal(kind: 'overload' | 'legal', probe: VerifiedPro
     terminals: Number(finalState.fishing.lastTerminalAttemptSeq),
     nodes: rt.calls.reduce((sum, call) => sum + (call.result.ok && call.fn === 'advanceUntil'
       ? (call.result.data as { processedNodes: number }).processedNodes : 0), 0),
-    words: findings.words,
+    words: findings.words + rebuilt.rebuildWords,
     searchWallMs: findings.wallMs,
     wallMs: Date.now() - wallStart,
   };
