@@ -76,3 +76,10 @@
   - 专用验证仅在 `tests/backend/if-trade-filter/cp1/` 新增 `v01-config.test.ts`、`v02-domain.test.ts`、`v03-reopen.test.ts`、`v04-structure.test.ts`、`read-api.test.ts`、`fixtures.ts`、`tsconfig.node-consumer.json`、`tsconfig.cocos-consumer.json`、`node-consumer.mts`、`cocos-consumer.mts`、`dist-consumer.mjs`；交付与证据限 `reports/content/IF-TRADE-FILTER/CP1_DELIVERY.md` 及同目录 `evidence/cp1/`。需要名单外文件即停报，不援引目录扩大代码授权。
 - **D｜预算与验证边界。** 批准 L3 受影响专项及开窗后验证资源上限：阶段累计 3,600 秒，CP1 最多 1,200 秒；单命令取 900 秒及两级余额中最小者，自动重试 0。只验 V01–V03、V04 结构子集、DEC-01 与真实读取；前端窄检查不替代既定回归，V2 真产物必须分别验证 Node 和 Cocos ESM；旧冻结链不在专项运行。既定回归和 18 组门槛不删，现仍全部 `NOT_RUN`。
 - **生效门禁与停止线。** 首个正式类型提交前，核实 Gemini 与 1017 实际选型、额度、材料可读及获准的独立可写环境，以及验证宿主可强制终止整棵进程树；隔离位置、域和锁须同源且与旧档不重叠。未核实不启动工程、不推正式类型。门禁满足后按主控 → Gemini → 1017 串行，每棒核对上一棒实际远端 SHA 和当次负责人交接，单一齐备候选才进入已批验证，中间提交仅 `INTEGRATION_PENDING`。不批 CP2/CP3、生产接入、冻结或合并；本登记未派发、检出、实现、构建或测试。
+
+## IF-TRADE-FILTER-CP1-FE-PATCH-PROXY-AUTH-01 · 2026-12-17 16:07:09 +08
+
+- **负责人确认与本笔范围。** 负责人在当前对话选择「确认 NONE，授权补丁代提交」，确认从专项 `f5b1db4b3d8c8ce2a0c3e1ffc187ef82bafd0e12` 至主控接手未同步事项为 `NONE`。当前主控（OpenAI Dot，GitHub 连接器）仅在 `dev/if-trade-filter` 本任务书追加 B 项写入方式变更；本登记固定单父、普通非强制推送并独立远端读回。
+- **只变更 B 项落盘方式。** Gemini 4 Neon（High）仍是前端适配及测试补丁的唯一作者。因其同模型会话在 Plan Mode 不具备编辑能力，改由其在可读会话以文本交付一次性补丁，不退出换模、不绕过编辑限制、不操作仓库。本变更以同模型可读取实际契约基线并交付补丁取代 Gemini 同模型可写环境前置；不对其他角色生效。
+- **开窗后的机械提交。** 仅当前主控代 Gemini 原样应用并提交，基于主控正式契约的实际远端读回 SHA（不是本登记 SHA），对照原文件标识、精确匹配行与上下文。限 `apps/game-client/assets/scripts/testing/MockApplicationApi.ts`、`apps/game-client/assets/scripts/app/ErrorMessages.ts`、`tests/frontend/if-trade-filter/tsconfig.dec01.json`、`tests/frontend/if-trade-filter/mock-v1.test.ts`，单独单父提交，普通非强制更新，独立读回并对照补丁，分别记作者与实际提交者。禁止模糊应用、三方合并、顺手修补、换行归一化、扩大路径或与登记/契约混入同一提交；基线、路径或补丁任何一项不符，退回 Gemini 更正。
+- **未变更的门禁与停止线。** `IF-TRADE-FILTER-CP1-CONDITIONAL-WINDOW-AUTH-01` 的 A/C/D、给定预算和既定验证不变。1017 的宿主硬超时整棵进程树和独立环境前置尚待核实；未齐以前不推正式类型、不派发工程。本次仅登记，未收到或应用补丁，未检出、构建或测试；18 组仍 `NOT_RUN`，不改 main、不进 CP2/CP3、不冻结或合并。
