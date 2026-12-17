@@ -341,3 +341,9 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - **授权及交接。** 负责人在 13:46:25 +08 回复「确认 NONE，授权零改动冻结」，确认自 `d35e210f523866ed68a12030dd8e460d80dbaca3` 至当次接手未同步事项 `NONE`。实际唯一写入者 OpenAI Dot（GitHub 连接器；实际底层模型、实例及额度 UNKNOWN）。
 - **冻结依据与方式。** 固定候选 `32b21a9cc152485bd570d02d7f4de79b84e00520` / blob `a841ec41ac42eef210c5e5293a8c19b2e08ff608`，依 Gemini 独审原文和 §23 负责人接受（`d35e210f523866ed68a12030dd8e460d80dbaca3`）进行零改动冻结。新增 [DISPATCH_ADDENDUM_FROZEN_BASELINE.md](DISPATCH_ADDENDUM_FROZEN_BASELINE.md) 并仅追加本索引；原候选、报告与 POLICY.md 均不变，不作文本升格。四项非阻断观察原样保留。
 - **停点。** 仅在 `docs/pm-004` 完成正常非强制提交并独立远端读回；冻结提交以实际 Git 历史为准。不改 main、不合并、不宣布生效、不运行工程或开启业务。合并须负责人另行授权。
+
+## 25. 2026-12-17 Asia/Shanghai · PM-004 调度补充主干合并及生效核验（PM-004-DISPATCH-ADDENDUM-MERGE-VERIFIED-01）
+
+- **负责人授权。** 2026-12-17 13:47:40 +08 回复「确认 NONE，授权合并并登记」，确认自 `main@0aa69bb6def04c666a94092d2dec12091864bca7` 及 `docs/pm-004@2b1da03d2d6dc909c8ca02744721411541be34ea` 至本次接手均无未同步事项。唯一写入者为 OpenAI Dot（当前主控对话，GitHub 连接器；底层模型、实例、额度 UNKNOWN），仅合并已冻结的四份治理文档，并在主干追加本次读回记录。
+- **实际合并与读回。** 合并提交 `021d53087b58a0ad72a4c5859c14b261fa340b04`，保留原 main 与冻结分支两条父链，以正常非强制方式更新 main，并独立读回两条祖先关系。相对合并前 main，只引入 [固定候选](DISPATCH_ADDENDUM_CANDIDATE.md)、[独审报告](DISPATCH_ADDENDUM_INDEPENDENT_REVIEW.md)、[冻结记录](DISPATCH_ADDENDUM_FROZEN_BASELINE.md) 和本 TASK.md 的既有治理追加内容；四文件与冻结分支 blob 一致，冻结 POLICY.md blob `8e92deffc3ede6a5133571909fc407c645c6be75` 未改，未覆盖 main 其他内容。规范分支仍指向 `2b1da03d2d6dc909c8ca02744721411541be34ea`。
+- **生效裁定。** 经负责人接受、零改动冻结、另行授权正常合并及独立主干读回，PM-004 G5 调度补充已在主干生效。已审正文 blob `a841ec41ac42eef210c5e5293a8c19b2e08ff608` 及原文件名、标题完全保留；原文中的「候选／尚未生效」是起草历史字样，当前生效状态以本记录和实际主干为准。与既有冻结 G5 并读，其授权、验收及所有权边界不变。NB-01 至 NB-04 保留；本轮未运行工程、未改业务，也未授权任何实施、测试、正式契约映射或冻结其他任务。本登记自身提交以实际远端历史定位。
