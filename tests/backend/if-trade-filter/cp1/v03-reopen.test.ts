@@ -9,12 +9,12 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { GameState } from '@idle-fishing/contracts';
+import type { FilePort, GameState } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical } from '../../../../packages/game-config/src/index.ts';
 import { initializeState } from '../../../../packages/game-core/src/engine/index.ts';
 import { createProductionFishingEngine } from '../../../../packages/game-core/src/engine/index.ts';
 import {
-  createFilterBoundPersistentApplication, resetFilterSaveBindingRegistry,
+  createFilterBoundPersistentApplication, createFilterSaveBinding, resetFilterSaveBindingRegistry,
 } from '../../../../packages/game-application/src/filter-save-binding.ts';
 import { ThreeSlotSaveRepository } from '../../../../packages/game-application/src/index.ts';
 import { decodeSlot, transactionPath, writeMetadata } from '../../../../packages/game-application/src/save-format.ts';
@@ -186,6 +186,45 @@ test('V03-4: pending transactions, valid-signature conflicts and tombstones clas
   hstore.data.set('save_history_meta.json', historyRaw.replace(/"revision":"1"/, '"revision":"2"'));
   const historyLoad = await makeBoundRepo(hstore, { domain: 'cp1-pending' }).load();
   assert.equal(historyLoad.kind === 'FROZEN' || historyLoad.kind === 'CORRUPT', true);
+});
+
+test('V03-9: post-write verification never bypasses the mixed-version block', async () => {
+  const store = memoryStore();
+  let failSlotWrite = true;
+  const failingFiles: FilePort = {
+    read: store.files.read,
+    write: async (path, text) => {
+      if (failSlotWrite && path === 'save_slot_0.json') {
+        failSlotWrite = false;
+        throw new Error('injected slot write failure');
+      }
+      return store.files.write(path, text);
+    },
+    remove: store.files.remove,
+    list: store.files.list,
+  };
+  const lock = memoryLock();
+  const root = 'E:\\synthetic-host\\cp1-verify';
+  resetFilterSaveBindingRegistry();
+  const bound = createFilterSaveBinding(
+    { physicalRoot: root, files: failingFiles, domain: 'cp1-verify', lock },
+    { newRoot: root }, { ...V2_VERSION }, 'AUTOMATED_TEST',
+  );
+  assert.equal(bound.ok, true);
+  if (!bound.ok) throw new Error(JSON.stringify(bound.error));
+  const repo = new ThreeSlotSaveRepository({
+    domain: 'cp1-verify', files: failingFiles, lock, versions: versionsV2(),
+    newId: () => 'token', usage: 'AUTOMATED_TEST', binding: bound.data.credential,
+  });
+  assert.equal((await repo.beginEpoch('epoch.cp1')).ok, true);
+  const commit = await repo.commit(v2Initial(), null);
+  assert.equal(commit.kind, 'UNCERTAIN', 'the injected slot write failure leaves the write unverified');
+  // An unretired unsupported slot appears while the instance is still in its
+  // post-write-verification mode; the whole domain must block first.
+  store.data.set('save_slot_1.json', envelopeFor(v1Initial(), '2'));
+  const load = await repo.load();
+  assert.equal(load.kind, 'UNSUPPORTED', 'mixed slots block before the write-verification path');
+  resetFilterSaveBindingRegistry();
 });
 
 test('V03-5: V2 never enters the V1 D04 compatibility rewrite', async () => {

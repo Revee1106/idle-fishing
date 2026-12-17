@@ -167,8 +167,11 @@ export function makeBoundRepo(
   const usage = (options.usage ?? 'AUTOMATED_TEST') as ConfigUsage;
   const physicalRoot = options.physicalRoot ?? `E:\\synthetic-host\\${domain}`;
   resetFilterSaveBindingRegistry();
+  // R2: the credential binds the real objects, so the fixture proves the exact
+  // lock instance it hands to the repository.
+  const lock = memoryLock();
   const bound = createFilterSaveBinding(
-    { physicalRoot, files: store.files, domain, lock: memoryLock() },
+    { physicalRoot, files: store.files, domain, lock },
     { newRoot: physicalRoot },
     { ...V2_VERSION },
     usage,
@@ -178,7 +181,7 @@ export function makeBoundRepo(
   return new ThreeSlotSaveRepository({
     domain,
     files: store.files,
-    lock: memoryLock(),
+    lock,
     versions,
     newId: () => 'token',
     usage,

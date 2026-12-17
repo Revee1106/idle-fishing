@@ -21,7 +21,10 @@ import {
   createDomainBinding, ThreeSlotSaveRepository, type DomainBinding, type SaveDomainLock,
 } from './save-repository.ts';
 
-export { canonicalDomainLocation, resetDomainBindingRegistry } from './save-repository.ts';
+export {
+  canonicalDomainLocation,
+  resetDomainBindingRegistry as resetFilterSaveBindingRegistry,
+} from './save-repository.ts';
 
 export interface FilterStorageAdapter {
   /** Adapter-proven canonical absolute root of the V2 save domain (real path). */
@@ -91,6 +94,7 @@ export function createFilterSaveBinding(
     controlledNewRoot: controlled.newRoot,
     ...(controlled.oldRoot === undefined ? {} : { controlledOldRoot: controlled.oldRoot }),
     domain,
+    files,
     lock,
     expectedVersion,
     usage,

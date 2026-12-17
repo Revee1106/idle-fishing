@@ -20,10 +20,12 @@ export interface SaveDomainLock {
 const BINDING_BRAND: unique symbol = Symbol('if-trade-filter-binding');
 
 /**
- * CP1-R1: the inseparable V2 domain binding (physical root, repository domain,
- * lock key and target triple). Only `createDomainBinding`, which proves the
- * controlled locations, the one-to-one registry and the lock, can mint it; a
- * bare `expectedVersion` parameter is NOT a credential.
+ * CP1-R1/R2: the inseparable V2 domain binding. Only `createDomainBinding`,
+ * which proves the controlled locations, the one-to-one registry, the lock and
+ * the usage label, can mint it; a bare `expectedVersion` parameter is NOT a
+ * credential. The credential carries the exact file port, lock and usage it was
+ * proven against, so a swapped port, a swapped lock or a switched usage label
+ * is refused at construction.
  */
 export interface DomainBinding {
   readonly [BINDING_BRAND]: true;
@@ -32,6 +34,9 @@ export interface DomainBinding {
   readonly domain: Id;
   readonly lockKey: Id;
   readonly expectedVersion: Version;
+  readonly files: FilePort;
+  readonly lock: SaveDomainLock;
+  readonly usage: ConfigUsage;
 }
 
 export interface DomainBindingInput {
@@ -39,6 +44,7 @@ export interface DomainBindingInput {
   readonly controlledNewRoot: Id;
   readonly controlledOldRoot?: Id;
   readonly domain: Id;
+  readonly files: FilePort;
   readonly lock?: SaveDomainLock;
   readonly expectedVersion: Version;
   readonly usage?: ConfigUsage;
@@ -102,7 +108,12 @@ function overlapsOrAdjacent(a: string, b: string): boolean {
  */
 export function createDomainBinding(input: DomainBindingInput): Result<DomainBinding> {
   if (input === null || typeof input !== 'object') return fail('SAVE_IO', 'DOMAIN_BINDING_REQUIRED');
-  const { physicalRoot, controlledNewRoot, controlledOldRoot, domain, lock, expectedVersion, usage } = input;
+  const { physicalRoot, controlledNewRoot, controlledOldRoot, domain, files, lock, expectedVersion, usage } = input;
+  if (files === null || files === undefined || typeof files !== 'object' ||
+      typeof files.read !== 'function' || typeof files.write !== 'function' ||
+      typeof files.remove !== 'function' || typeof files.list !== 'function') {
+    return fail('SAVE_IO', 'DOMAIN_FILE_PORT_INVALID');
+  }
   if (lock === null || lock === undefined || typeof lock !== 'object' || typeof lock.run !== 'function') {
     return fail('SAVE_IO', 'LOCK_UNAVAILABLE');
   }
@@ -138,6 +149,9 @@ export function createDomainBinding(input: DomainBindingInput): Result<DomainBin
       domain,
       lockKey: domain,
       expectedVersion: { ...expectedVersion },
+      files,
+      lock,
+      usage,
     },
   };
 }
@@ -221,7 +235,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   private readonly identities = new WeakMap<object, SaveIdentity>();
   private readonly usage: ConfigUsage;
   private readonly options: ThreeSlotSaveOptions;
-  private readonly binding: DomainBinding | null;
+  private readonly domainBinding: DomainBinding | null;
   private initial: { epoch: string; hash?: string } | null = null;
   private preview: { confirmation: ControlledCorruptMarkerRecoveryConfirmation; evidence: string } | null = null;
   private verification = false;
@@ -239,14 +253,20 @@ export class ThreeSlotSaveRepository implements SaveRepository {
           binding.expectedVersion.schemaVersion !== 2) {
         throw new Error('invalid domain binding credential');
       }
-      if (!options.lock) throw new Error('a bound domain requires its domain lock');
+      // R2: the credential binds the real objects. A swapped file port, a
+      // swapped lock or a switched usage label is not the proven domain.
+      if (options.lock === undefined || options.lock !== binding.lock) {
+        throw new Error('a bound domain requires its proven domain lock');
+      }
+      if (options.files !== binding.files) throw new Error('a bound domain requires its proven file port');
+      if (this.usage !== binding.usage) throw new Error('a bound domain requires its proven usage');
     }
-    this.binding = binding ?? null;
+    this.domainBinding = binding ?? null;
   }
 
   /** The bound target triple when this repository serves a V2 domain; null for legacy domains. */
   boundVersion(): Version | null {
-    return this.binding === null ? null : { ...this.binding.expectedVersion };
+    return this.domainBinding === null ? null : { ...this.domainBinding.expectedVersion };
   }
 
   /** Identity observed in the same locked operation as the formal result. */
@@ -305,8 +325,8 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     const complete = all.filter(isComplete)
       .filter(slot => !generation?.retired.includes(slot.envelope.epoch))
       .sort((a, b) => compareRevision(b.envelope.revision, a.envelope.revision) || a.slot - b.slot);
-    const binding = this.binding;
-    // CP1-R1: every unretired trusted unsupported slot blocks the whole domain
+    const binding = this.domainBinding;
+    // CP1-R1/R2: every unretired trusted unsupported slot blocks the whole domain
     // — unsupported decodes always, V2-bearing slots in a legacy domain, and
     // triple mismatches in a bound domain. Physical revision ordering can
     // never bypass this.
@@ -557,7 +577,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         const serialized = canonicalStringify(state);
         const candidate = validateSaveStateWithIdentity(JSON.parse(serialized), this.options.versions, this.usage);
         if (!candidate.ok) return { kind: 'FAILED', detail: candidate.error.detail ?? candidate.error.code };
-        const binding = this.binding;
+        const binding = this.domainBinding;
         if (binding === null) {
           // A V2 candidate can never be written by an unbound (legacy) repository.
           if (candidate.data.version.schemaVersion >= 2) return { kind: 'FAILED', detail: 'DOMAIN_BINDING_REQUIRED' };

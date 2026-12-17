@@ -18,8 +18,8 @@ import {
   resetFilterSaveBindingRegistry,
 } from '../../../../packages/game-application/src/filter-save-binding.ts';
 import {
-  SIX_DOMAIN_FILES, V2_VERSION, clockAt, countingFiles, disposeDirectory, identityProvider, openDirectoryStore,
-  snapshotDirectory, unwrap, v1Initial, v2Pack, versionsV1, versionsV2, versionsV2RegisteredV1Active,
+  SIX_DOMAIN_FILES, V2_VERSION, clockAt, countingFiles, disposeDirectory, identityProvider, memoryLock, memoryStore,
+  openDirectoryStore, snapshotDirectory, unwrap, v1Initial, v2Pack, versionsV1, versionsV2, versionsV2RegisteredV1Active,
 } from './fixtures.ts';
 
 const base = () => mkdtemp(join(process.env.IFTF_CP1_WORKDIR ?? tmpdir(), 'iftf-cp1r1-'));
@@ -125,6 +125,35 @@ test('V02-2: binding matrix — mismatches, aliases, overlaps, escapes, lock, do
     );
     assert.equal(v1Version.ok, false);
     if (!v1Version.ok) assert.equal(v1Version.error.code, 'VERSION_UNSUPPORTED');
+
+    // R2: the credential binds the real objects — a swapped file port, a
+    // swapped lock or a switched usage label is refused at construction, and
+    // only the exact proven objects construct.
+    resetFilterSaveBindingRegistry();
+    const lockOne = memoryLock();
+    const lockTwo = memoryLock();
+    const swapFilesOne = memoryStore();
+    const swapFilesTwo = memoryStore();
+    const swapRoot = 'E:\\synthetic-host\\dom-swap';
+    const minted = createFilterSaveBinding(
+      { physicalRoot: swapRoot, files: swapFilesOne.files, domain: 'dom-swap', lock: lockOne },
+      { newRoot: swapRoot }, { ...V2_VERSION }, 'AUTOMATED_TEST',
+    );
+    assert.equal(minted.ok, true);
+    if (!minted.ok) throw new Error(JSON.stringify(minted.error));
+    const construct = (files: FilePort, lock: ReturnType<typeof memoryLock>, usage: 'AUTOMATED_TEST' | 'DEVELOPMENT') =>
+      new ThreeSlotSaveRepository({
+        domain: 'dom-swap', files, lock, versions: versionsV2(), newId: () => 'token', usage,
+        binding: minted.data.credential,
+      });
+    assert.throws(() => construct(swapFilesTwo.files, lockOne, 'AUTOMATED_TEST'), /proven file port/,
+      'a replaced file port must be refused');
+    assert.throws(() => construct(swapFilesOne.files, lockTwo, 'AUTOMATED_TEST'), /proven domain lock/,
+      'a replaced lock must be refused');
+    assert.throws(() => construct(swapFilesOne.files, lockOne, 'DEVELOPMENT'), /proven usage/,
+      'a switched usage label must be refused');
+    assert.doesNotThrow(() => construct(swapFilesOne.files, lockOne, 'AUTOMATED_TEST'),
+      'the exact proven objects construct');
 
     // The application domain must equal the adapter/repository domain.
     const appDomainMismatch = createFilterBoundPersistentApplication({
