@@ -64,6 +64,7 @@ export const ERROR_CODE_TEXT: Readonly<Record<ErrorCode, string>> = {
   INVARIANT_VIOLATION: '检测到状态不变量异常，已拦截本次变更。',
   CONFIRM_REQUIRED: '需要重新确认当前操作或挑战凭证已失效。',
   UNSUPPORTED_FEATURE: '当前版本暂不支持该功能。',
+  FILTER_VERSION_CONFLICT: '过滤方案版本已变化，请刷新最新方案后再试。',
 };
 
 export const SAVE_FAILURE_TEXT: Readonly<Record<SaveFailure, string>> = {

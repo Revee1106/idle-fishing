@@ -15,6 +15,7 @@ import type {
   ApplicationNotice,
   ApplicationUpdate,
   ApplicationUpdateReason,
+  CatchFilterView,
   CommandEnvelope,
   CommandReply,
   ControlledCorruptMarkerRecoveryConfirmation,
@@ -285,6 +286,21 @@ export class MockApplicationApi implements ApplicationApi {
       adOptions: () => [],
       adStatus: () => undefined,
       admission: () => ({ allowed: true, reasons: [], requiredLineM: 5, effectiveLineM: 10 }),
+      catchFilter: (): Result<CatchFilterView> => {
+        if (
+          this.persistence.status !== 'READY' ||
+          (this.runState !== 'RUNNING' && this.runState !== 'BACKGROUND')
+        ) {
+          return {
+            ok: false,
+            error: { code: 'NOT_RUNNING', detail: 'APP_NOT_RUNNING', retryable: false },
+          };
+        }
+        return {
+          ok: false,
+          error: { code: 'UNSUPPORTED_FEATURE', detail: 'CATCH_FILTER_UNSUPPORTED_IN_V1', retryable: false },
+        };
+      },
     };
   }
 
