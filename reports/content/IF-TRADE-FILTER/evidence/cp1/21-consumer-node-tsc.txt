@@ -1,0 +1,9 @@
+=== BUDGET name=31b-consumer-node-tsc cum_before=157s chosen_timeout=900s (cap900/cp1rem=1013/stagerem=3413)
+=== WATCHDOG START 2026-12-17T09:34:22Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npx tsc -p tests/backend/if-trade-filter/cp1/tsconfig.node-consumer.json
+=== job_created kill_on_close=1
+=== root_pid=16188 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=5
+=== WATCHDOG END command_completed rc=0 elapsed_s=5
+=== COMMAND STDOUT ===
+=== COMMAND STDERR ===

@@ -134,6 +134,15 @@ function runConfigValidation(
         makeIssue('/manifest/experiment', 'CFG_WARN_EXPERIMENT_PACK', 'experimental pack accepted for non-release usage', 'WARNING')
       );
     }
+    // Stage 1 usage dispatch (doc 24 §1): a V2 pack is only valid for explicit
+    // DEVELOPMENT or AUTOMATED_TEST. SIMULATOR, RELEASE and any other usage
+    // reject the pack; an AUTOMATED_TEST-verified pack cannot be re-used by
+    // switching the usage label.
+    const schemaVersion = (pack.config as { version?: { schemaVersion?: unknown } } | null)?.version?.schemaVersion;
+    if (schemaVersion === 2 && usage !== 'DEVELOPMENT' && usage !== 'AUTOMATED_TEST') {
+      issues.push(makeIssue('/config/version/schemaVersion', 'CFG_V2_USAGE_DENIED',
+        `schemaVersion 2 is only allowed for DEVELOPMENT or AUTOMATED_TEST, not ${usage}`));
+    }
 
     return { issues: sortIssues(issues), pack };
   } catch (error) {

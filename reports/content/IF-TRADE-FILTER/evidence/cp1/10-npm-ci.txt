@@ -1,0 +1,7 @@
+=== BUDGET name=10-npm-ci cum_before=s chosen_timeout=900s (cap900/cp1rem=1170/stagerem=3570)
+=== WATCHDOG START 2026-12-17T09:12:36Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npm ci
+=== job_created kill_on_close=1
+=== root_pid=13632 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=6
+=== WATCHDOG END command_completed rc=0 elapsed_s=6

@@ -1,0 +1,23 @@
+=== BUDGET name=15-build-cocos-application cum_before=61s chosen_timeout=900s (cap900/cp1rem=1109/stagerem=3509)
+=== WATCHDOG START 2026-12-17T09:16:32Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npm run build:cocos:application
+=== job_created kill_on_close=1
+=== root_pid=1460 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=7
+=== WATCHDOG END command_completed rc=0 elapsed_s=7
+=== COMMAND STDOUT ===
+
+> idle-fishing@0.1.0 build:cocos:application
+> npm run build:cocos -w @idle-fishing/game-config && npm run build:cocos -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-config@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 16 .mjs + 16 .d.mts -> <iso-root>\repo\packages\game-config\dist\cocos\
+
+> @idle-fishing/game-application@0.0.0-contract build:cocos
+> node scripts/emit-cocos-mjs.mjs
+
+cocos artifacts: 15 .mjs + 15 .d.mts -> <iso-root>\repo\packages\game-application\dist\cocos\
+=== COMMAND STDERR ===

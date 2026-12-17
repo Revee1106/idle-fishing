@@ -1,0 +1,9 @@
+=== BUDGET name=32-consumer-cocos-tsc cum_before=162s chosen_timeout=900s (cap900/cp1rem=1008/stagerem=3408)
+=== WATCHDOG START 2026-12-17T09:34:45Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npx tsc -p tests/backend/if-trade-filter/cp1/tsconfig.cocos-consumer.json
+=== job_created kill_on_close=1
+=== root_pid=17992 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=7
+=== WATCHDOG END command_completed rc=0 elapsed_s=7
+=== COMMAND STDOUT ===
+=== COMMAND STDERR ===

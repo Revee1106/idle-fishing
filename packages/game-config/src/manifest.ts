@@ -33,7 +33,22 @@ const RULES_SLICE_KEYS = [
   'economy', 'offline', 'ads', 'persistence', 'inventory',
 ] as const;
 
-export const SUPPORTED_SCHEMA_VERSIONS: readonly number[] = Object.freeze([1]);
+export const SUPPORTED_SCHEMA_VERSIONS: readonly number[] = Object.freeze([1, 2]);
+
+/**
+ * Stage 1 V2 identity (doc 24 §1). A schemaVersion 2 pack is accepted only
+ * with this exact triple, pack id, feature set, experiment flag and limits.
+ * Usage is dispatched separately by ConfigApi (DEVELOPMENT / AUTOMATED_TEST).
+ */
+export const V2_IDENTITY = Object.freeze({
+  schemaVersion: 2,
+  configVersion: 'if.filter.0.1.0',
+  engineVersion: 'engine.filter.0.1',
+  contentPackId: 'pack.if.filter.dev',
+  enabledFeatures: Object.freeze(['catch-filter-v1']),
+  catchFilterLimits: Object.freeze({ maxPresets: 6, maxRules: 8, maxBodyBytes: 4096 }),
+});
+
 
 /**
  * P0 feature whitelist. The v0.3 design defines no P0 feature IDs; until the
@@ -157,29 +172,75 @@ export function validateManifestConsistency(
     issues.push(makeIssue('/manifest/experiment', 'MANIFEST_EXPERIMENT_MISMATCH', 'manifest.experiment must equal config.experiment'));
   }
 
-  for (let index = 0; index < manifest.enabledFeatures.length; index += 1) {
-    const feature = manifest.enabledFeatures[index]!;
-    if (!isEnabledFeature(feature)) {
-      issues.push(
-        makeIssue(pointer('/manifest', 'enabledFeatures', index), 'FEATURE_UNSUPPORTED', `feature ${feature} is not enabled in P0`)
-      );
+  const schemaVersion = config.version.schemaVersion;
+  if (schemaVersion === 2) {
+    // Stage 1: the V2 triple, pack id, experiment flag, feature set, absence
+    // of a legacy mapping and the exact filter limits are fixed as one identity.
+    if (config.version.configVersion !== V2_IDENTITY.configVersion) {
+      issues.push(makeIssue(pointer('/config', 'version', 'configVersion'), 'VERSION_UNSUPPORTED',
+        `schemaVersion 2 requires configVersion ${V2_IDENTITY.configVersion}`));
+    }
+    if (config.version.engineVersion !== V2_IDENTITY.engineVersion) {
+      issues.push(makeIssue(pointer('/config', 'version', 'engineVersion'), 'VERSION_UNSUPPORTED',
+        `schemaVersion 2 requires engineVersion ${V2_IDENTITY.engineVersion}`));
+    }
+    if (manifest.contentPackId !== V2_IDENTITY.contentPackId) {
+      issues.push(makeIssue('/manifest/contentPackId', 'CFG_V2_PACK_ID',
+        `schemaVersion 2 requires contentPackId ${V2_IDENTITY.contentPackId}`));
+    }
+    if (manifest.experiment !== true || config.experiment !== true) {
+      issues.push(makeIssue('/manifest/experiment', 'CFG_V2_EXPERIMENT', 'schemaVersion 2 requires experiment=true'));
+    }
+    if (manifest.enabledFeatures.length !== V2_IDENTITY.enabledFeatures.length ||
+        manifest.enabledFeatures.some((feature, index) => feature !== V2_IDENTITY.enabledFeatures[index])) {
+      issues.push(makeIssue('/manifest/enabledFeatures', 'CFG_V2_FEATURES',
+        `schemaVersion 2 requires enabledFeatures [${V2_IDENTITY.enabledFeatures.join(',')}]`));
+    }
+    const limits = config.inventory.catchFilterLimits;
+    const expected = V2_IDENTITY.catchFilterLimits;
+    if (limits === undefined) {
+      issues.push(makeIssue(pointer('/config', 'inventory', 'catchFilterLimits'), 'CFG_V2_LIMITS',
+        'schemaVersion 2 requires inventory.catchFilterLimits'));
+    } else if (limits.maxPresets !== expected.maxPresets || limits.maxRules !== expected.maxRules ||
+        limits.maxBodyBytes !== expected.maxBodyBytes) {
+      issues.push(makeIssue(pointer('/config', 'inventory', 'catchFilterLimits'), 'CFG_V2_LIMITS',
+        `catchFilterLimits must be {${expected.maxPresets},${expected.maxRules},${expected.maxBodyBytes}}`));
+    }
+  } else {
+    for (let index = 0; index < manifest.enabledFeatures.length; index += 1) {
+      const feature = manifest.enabledFeatures[index]!;
+      if (!isEnabledFeature(feature)) {
+        issues.push(
+          makeIssue(pointer('/manifest', 'enabledFeatures', index), 'FEATURE_UNSUPPORTED', `feature ${feature} is not enabled in P0`)
+        );
+      }
+    }
+    if (config.inventory.catchFilterLimits !== undefined) {
+      issues.push(makeIssue(pointer('/config', 'inventory', 'catchFilterLimits'), 'CFG_V1_FILTER_LIMITS',
+        'V1 configuration must not declare catchFilterLimits'));
     }
   }
 
+
   if (manifest.legacyRulesetVersion !== undefined) {
-    const mapped = legacyLookup(manifest.legacyRulesetVersion);
-    if (mapped === undefined) {
-      issues.push(
-        makeIssue('/manifest/legacyRulesetVersion', 'LEGACY_RULESET_UNMAPPED', `no explicit mapping for ${manifest.legacyRulesetVersion}`)
-      );
-    } else if (mapped !== config.version.engineVersion) {
-      issues.push(
-        makeIssue(
-          '/manifest/legacyRulesetVersion',
-          'LEGACY_RULESET_MISMATCH',
-          `legacy ruleset maps to ${mapped}, not ${config.version.engineVersion}`
-        )
-      );
+    if (schemaVersion === 2) {
+      issues.push(makeIssue('/manifest/legacyRulesetVersion', 'CFG_V2_LEGACY',
+        'schemaVersion 2 never registers legacyRulesetVersion'));
+    } else {
+      const mapped = legacyLookup(manifest.legacyRulesetVersion);
+      if (mapped === undefined) {
+        issues.push(
+          makeIssue('/manifest/legacyRulesetVersion', 'LEGACY_RULESET_UNMAPPED', `no explicit mapping for ${manifest.legacyRulesetVersion}`)
+        );
+      } else if (mapped !== config.version.engineVersion) {
+        issues.push(
+          makeIssue(
+            '/manifest/legacyRulesetVersion',
+            'LEGACY_RULESET_MISMATCH',
+            `legacy ruleset maps to ${mapped}, not ${config.version.engineVersion}`
+          )
+        );
+      }
     }
   }
 

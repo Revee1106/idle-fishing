@@ -7,7 +7,7 @@
  * to NOT_FOUND exactly like unknown ids.
  */
 import type {
-  AchievementView, AdmissionResult, AdTarget, Aggregate, ApplicationNotice, ConfigSnapshot, DeepReadonly, EquipmentView,
+  AchievementView, AdmissionResult, AdTarget, Aggregate, ApplicationNotice, CatchFilterView, ConfigSnapshot, DeepReadonly, EquipmentView,
   ErrorCode, FishInstance, GameState, Grade, Id, Nat, OfferView, OfflineReport, Owner, Page, PageRequest,
   PersistenceView, PlayerView, Policies, PublicCatchArchive, PublicFish, PublicFishing, PublicRecordEntry,
   Rarity, ReadApi, RegionView, RunState, Selection, SpeciesView, TankView, Water,
@@ -842,6 +842,36 @@ export function createReadApi(access: ReadAccess): ReadApi {
         return { allowed: false, reasons: ['NOT_FOUND'], requiredLineM: 0, effectiveLineM: 0 };
       }
       return coreModels.admission(state, { regionId, positionId, rodId, lineId, baitId }, config);
+    },
+
+    /**
+     * Stage 1 read-only projection from the published state/config (doc 24 §2).
+     * Fresh deep copies in slot order, no clock/RNG/persistence side effects.
+     * No readable state is NOT_RUNNING; a ready V1 save is UNSUPPORTED_FEATURE.
+     */
+    catchFilter(): Result<CatchFilterView> {
+      const ctx = context(access);
+      if (!ctx.ok) return ctx;
+      const { state, config } = ctx.data;
+      if (state.version.schemaVersion !== 2) {
+        return fail('UNSUPPORTED_FEATURE', 'CATCH_FILTER_UNSUPPORTED_IN_V1');
+      }
+      const filter = state.fishing.catchFilter;
+      const limits = config.inventory.catchFilterLimits;
+      if (filter === undefined || limits === undefined) {
+        return fail('CONFIG_INVALID', 'catchFilter state or limits are unavailable');
+      }
+      const attempt = state.fishing.attempt;
+      const view: CatchFilterView = {
+        revision: state.stateRevision,
+        presets: [...filter.presets].sort((a, b) => a.slot - b.slot).map(preset => deepCopy(preset)),
+        active: deepCopy(filter.active),
+        ...(attempt !== undefined && attempt.filterAtCast !== undefined
+          ? { inFlight: deepCopy(attempt.filterAtCast) } : {}),
+        reservedSlots: attempt !== undefined ? 1 : 0,
+        limits: { ...limits },
+      };
+      return { ok: true, data: view };
     },
 
     equipmentCatalog(): EquipmentView[] {

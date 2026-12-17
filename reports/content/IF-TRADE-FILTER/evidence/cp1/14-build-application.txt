@@ -1,0 +1,17 @@
+=== BUDGET name=14b-build-application cum_before=54s chosen_timeout=900s (cap900/cp1rem=1116/stagerem=3516)
+=== WATCHDOG START 2026-12-17T09:16:08Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npm run build:application
+=== job_created kill_on_close=1
+=== root_pid=27156 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=7
+=== WATCHDOG END command_completed rc=0 elapsed_s=7
+=== COMMAND STDOUT ===
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+=== COMMAND STDERR ===

@@ -1,0 +1,22 @@
+=== BUDGET name=50-v1-fingerprints cum_before=191s chosen_timeout=900s (cap900/cp1rem=979/stagerem=3379)
+=== WATCHDOG START 2026-12-17T09:36:58Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: sha256sum config/rules/if-content-p1/identity.json config/rules/if-content-p1/rules.json config/content/if-content-p1/content.json tools/if-content-p1/pack/build-pack.mjs config/scenarios/if-content-p1/config.json config/scenarios/if-content-p1/manifest.json config/scenarios/if-content-p1/validation-report.json config/scenarios/if-trade-filter/config.json config/scenarios/if-trade-filter/manifest.json config/scenarios/if-trade-filter/validation-report.json tools/if-trade-filter/pack/build-pack.mjs config/rules/if-trade-filter/identity.json config/rules/if-trade-filter/rules.json
+=== job_created kill_on_close=1
+=== root_pid=17444 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=0
+=== WATCHDOG END command_completed rc=0 elapsed_s=0
+=== COMMAND STDOUT ===
+6e07f679c2e9435ca78f1d096f026b3f92ec4a01e7e93d995a86c89ec9569559 *config/rules/if-content-p1/identity.json
+ca1946f6c973701b9cd97bf84ef9c307f241464001e762d68cef468acb20793a *config/rules/if-content-p1/rules.json
+426914218ae134a5cd700eb1cfc7cdc3ac85565e2081d981c8b9932a9e1f7706 *config/content/if-content-p1/content.json
+1f20139f623f4218671405dceabcb73cb225d50e0f40ceec1b7d463853f60973 *tools/if-content-p1/pack/build-pack.mjs
+7b81ee77a016adf051f2d2fa18ce0678ebbd97917e1c69b6ada2ee8cf974d2b3 *config/scenarios/if-content-p1/config.json
+327448fb4482cb93b13e1a28fab7f6d118d19a35238dffc44cebc60c75699c7d *config/scenarios/if-content-p1/manifest.json
+d15f62297798f4c023a5a352c1e20c76d887da2531794dab98092b9c67898567 *config/scenarios/if-content-p1/validation-report.json
+408b9fb55b0dc5fc4e01124388d47f0696e2f9984dbd131b480ab4baca92e1ba *config/scenarios/if-trade-filter/config.json
+ccbd5f01f94ecd2e64002bbab9966f64e76e13dbc30799b8681b8e5e426eadb5 *config/scenarios/if-trade-filter/manifest.json
+494fc8f85988ce9474b0cd7377bbe4480097921b5b1a74d5b11b0b2cb359e0fb *config/scenarios/if-trade-filter/validation-report.json
+1dc3fb835b03e7f364a72108365e1a16ca70a98ee9570aa7b80f78344d7a90d2 *tools/if-trade-filter/pack/build-pack.mjs
+619110d56ae8cdeb45db9e482321fa569a6f6ed45a93185ad6e9def74e46f25a *config/rules/if-trade-filter/identity.json
+b04ea0a5d4964eac13bfd19f8b0a83598cac2af1dd05c45a3a7ad049fe822e76 *config/rules/if-trade-filter/rules.json
+=== COMMAND STDERR ===

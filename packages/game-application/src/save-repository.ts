@@ -1,7 +1,7 @@
 import type {
   CommitResult, ConfigUsage, ControlledCorruptMarkerRecoveryConfirmation, CorruptMarkerRecoveryPreview,
   DeleteBinding, FilePort, GameState, Id, LoadResult, MigrationApi, Ms, Nat, RecoveryFailureReason,
-  RepositoryRecoverOptions, RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, VersionResolver,
+  RepositoryRecoverOptions, RecoveryResult, Result, SaveFailure, SaveIdentity, SaveRepository, Version, VersionResolver,
 } from '@idle-fishing/contracts';
 import { canonicalStringify, sha256HexCanonical, sha256HexUtf8 } from '@idle-fishing/game-config';
 import { fail } from './ports.ts';
@@ -25,6 +25,13 @@ export interface ThreeSlotSaveOptions {
   usage?: ConfigUsage;
   migration?: MigrationApi;
   recoveryWall?(): number;
+  /**
+   * Target business version of this storage domain (V2 assembly). When set, any
+   * unretired complete slot whose triple differs, any unsupported slot, and any
+   * commit candidate with another triple reject the WHOLE domain as
+   * VERSION_UNSUPPORTED — never a silent fallback to a surviving slot.
+   */
+  expectedVersion?: Version;
 }
 
 /**
@@ -70,6 +77,7 @@ interface Scan {
   floor: Nat | null;
   issue?: SaveFailure | 'CORRUPT';
   conflict: boolean;
+  versionConflict: boolean;
 }
 
 const ok = <T>(data: T): Result<T> => ({ ok: true, data });
@@ -154,6 +162,12 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     const complete = all.filter(isComplete)
       .filter(slot => !generation?.retired.includes(slot.envelope.epoch))
       .sort((a, b) => compareRevision(b.envelope.revision, a.envelope.revision) || a.slot - b.slot);
+    const expected = this.options.expectedVersion;
+    const versionConflict = expected !== undefined && complete.some(slot =>
+      slot.kind === 'UNSUPPORTED' ||
+      slot.state.version.schemaVersion !== expected.schemaVersion ||
+      slot.state.version.configVersion !== expected.configVersion ||
+      slot.state.version.engineVersion !== expected.engineVersion);
     let conflict = complete.some(slot => slot.envelope.epoch !== identity?.epoch) ||
       complete.some((slot, i) => i > 0 && complete[i - 1].envelope.revision === slot.envelope.revision &&
         complete[i - 1].envelope.sha256 !== slot.envelope.sha256);
@@ -174,7 +188,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     if (history && complete.some(slot => slot.envelope.revision === history?.revision && slot.envelope.sha256 !== history.candidate)) {
       conflict = true;
     }
-    return { generation, history, transaction, txCorrupt, complete, all, records, floor, issue, conflict };
+    return { generation, history, transaction, txCorrupt, complete, all, records, floor, issue, conflict, versionConflict };
   }
 
   private frozen(scan: Scan, reason: SaveFailure, corruptMarkerPreview?: CorruptMarkerRecoveryPreview): LoadResult {
@@ -231,6 +245,11 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     if (scan.issue === 'CORRUPT' || scan.conflict) return { kind: 'CORRUPT', detail: 'untrusted save generation or conflicting evidence' };
     if (scan.generation?.epoch === null) return { kind: 'DELETED' };
     if (scan.issue) return this.frozen(scan, scan.issue, this.corruptPreview(scan));
+    if (scan.versionConflict && scan.transaction === null && !this.verification) {
+      // Any unretired slot of another business version rejects the whole
+      // domain (doc 24 §6); there is no fallback to a 'best' surviving slot.
+      return { kind: 'UNSUPPORTED', detail: 'VERSION_UNSUPPORTED' };
+    }
     const highest = scan.complete[0];
     if (highest?.kind === 'UNSUPPORTED') return { kind: 'UNSUPPORTED', detail: highest.detail };
     if (scan.txCorrupt) return this.frozen(scan, 'TX_STATE_CORRUPT', this.corruptPreview(scan));
@@ -388,6 +407,13 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         const serialized = canonicalStringify(state);
         const candidate = validateSaveStateWithIdentity(JSON.parse(serialized), this.options.versions, this.usage);
         if (!candidate.ok) return { kind: 'FAILED', detail: candidate.error.detail ?? candidate.error.code };
+        const expected = this.options.expectedVersion;
+        if (expected !== undefined &&
+            (candidate.data.version.schemaVersion !== expected.schemaVersion ||
+             candidate.data.version.configVersion !== expected.configVersion ||
+             candidate.data.version.engineVersion !== expected.engineVersion)) {
+          return { kind: 'FAILED', detail: 'VERSION_UNSUPPORTED' };
+        }
         const versionConfig = this.options.versions.get(candidate.data.version);
         if (!versionConfig) return { kind: 'FAILED', detail: 'VERSION_UNSUPPORTED' };
         const maxEntries = versionConfig.inventory.maxLedgerEntries;

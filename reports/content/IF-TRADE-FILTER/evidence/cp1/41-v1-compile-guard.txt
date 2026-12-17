@@ -1,0 +1,9 @@
+=== BUDGET name=51-v1-compile-guard cum_before=191s chosen_timeout=900s (cap900/cp1rem=979/stagerem=3379)
+=== WATCHDOG START 2026-12-17T09:37:03Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npx tsc -p tsconfig.test.json
+=== job_created kill_on_close=1
+=== root_pid=5324 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=10
+=== WATCHDOG END command_completed rc=0 elapsed_s=10
+=== COMMAND STDOUT ===
+=== COMMAND STDERR ===

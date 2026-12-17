@@ -188,10 +188,17 @@ export function validateSaveState(
 ): Result<GameState> {
   try {
     const version = saveVersion(raw);
-    if (version.schemaVersion !== 1) return fail('VERSION_UNSUPPORTED', `schemaVersion=${version.schemaVersion}`);
+    if (version.schemaVersion !== 1 && version.schemaVersion !== 2) {
+      return fail('VERSION_UNSUPPORTED', `schemaVersion=${version.schemaVersion}`);
+    }
     checkSchemaOne(raw);
     const get = configResolver(versions, usage);
     const config = get(version);
+    if (version.schemaVersion === 1) {
+      forbidFilterFieldsInV1(raw);
+    } else {
+      checkCatchFilterStructure(raw, config);
+    }
     get(raw.fishing.attempt?.cast.version ?? raw.fishing.prepare?.cast.version ?? version);
     for (const archive of Object.values(raw.archives)) get(archive.cast.version);
     validateAssets(raw, config, config, versions, { ledgerTail: options.ledgerTail });
@@ -208,6 +215,94 @@ export function validateSaveState(
   } catch (error) {
     const code = error instanceof CoreFault && error.code === 'VERSION_UNSUPPORTED' ? 'VERSION_UNSUPPORTED' : 'SAVE_CORRUPT';
     return fail(code, error instanceof Error ? error.message : 'invalid save state');
+  }
+}
+
+/** V1 keeps its frozen shape: no filter state, snapshot, receipt or error code may leak in. */
+function forbidFilterFieldsInV1(state: GameState): void {
+  check(state.fishing.catchFilter === undefined, 'fishing.catchFilter');
+  check(state.fishing.attempt?.filterAtCast === undefined, 'fishing.attempt.filterAtCast');
+  const reply = state.lastCommandReceipt?.reply;
+  if (reply !== undefined) {
+    if (reply.ok) check(reply.data.filter === undefined, 'lastCommandReceipt.reply.filter');
+    else check(reply.error.code !== 'FILTER_VERSION_CONFLICT', 'lastCommandReceipt.reply.error');
+  }
+}
+
+/** UTF-8 byte length of a canonical string (BOM-free; no platform encoder needed). */
+function utf8ByteLength(text: string): number {
+  let bytes = 0;
+  for (const character of text) {
+    const code = character.codePointAt(0)!;
+    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+  }
+  return bytes;
+}
+
+type FilterLimitsView = { maxPresets: number; maxRules: number; maxBodyBytes: number };
+
+function checkFilterPreset(
+  preset: NonNullable<GameState['fishing']['catchFilter']>['presets'][number],
+  nextVersion: bigint, limits: FilterLimitsView,
+  versionIndex: Map<string, { slot: number; hash: string }>,
+): void {
+  check(Number.isSafeInteger(preset.slot) && preset.slot >= 1 && preset.slot <= limits.maxPresets, 'catchFilter.preset.slot');
+  const version = BigInt(preset.version);
+  check(version >= 1n && version < nextVersion, 'catchFilter.preset.version');
+  check(preset.body.rules.length <= limits.maxRules, 'catchFilter.preset.rules');
+  const hash = canonicalStringify(preset.body);
+  check(utf8ByteLength(hash) <= limits.maxBodyBytes, 'catchFilter.preset.bytes');
+  const prior = versionIndex.get(preset.version);
+  if (prior === undefined) {
+    versionIndex.set(preset.version, { slot: preset.slot, hash });
+  } else {
+    // One allocated version always denotes the same slot and the same content.
+    check(prior.slot === preset.slot && prior.hash === hash, 'catchFilter.version.reuse');
+  }
+}
+
+function checkAppliedFilter(
+  filter: NonNullable<GameState['fishing']['catchFilter']>['active'],
+  nextVersion: bigint, limits: FilterLimitsView,
+  versionIndex: Map<string, { slot: number; hash: string }>,
+): void {
+  if (filter.mode === 'OFF') return;
+  // KEEP.confirmedEmpty is true exactly when the rules list is empty.
+  check(filter.confirmedEmpty === (filter.preset.body.rules.length === 0), 'catchFilter.confirmedEmpty');
+  checkFilterPreset(filter.preset, nextVersion, limits, versionIndex);
+}
+
+/**
+ * Stage 1 V2 structure (doc 24 §6): unique ascending preset slots bounded by the
+ * package limits, positive versions below the nextVersion water line, one
+ * content per allocated version, an existing active slot and immutable-copy
+ * semantics for the in-flight snapshot. The in-flight copy may reference a
+ * since-deleted slot version; drafts stay referenced by slot only.
+ */
+function checkCatchFilterStructure(state: GameState, config: ConfigSnapshot): void {
+  const filter = state.fishing.catchFilter;
+  check(filter !== undefined, 'fishing.catchFilter');
+  const limits = config.inventory.catchFilterLimits;
+  check(limits !== undefined, 'config.inventory.catchFilterLimits');
+  const nextVersion = BigInt(filter.nextVersion);
+  check(nextVersion >= 1n, 'catchFilter.nextVersion');
+  check(filter.presets.length <= limits.maxPresets, 'catchFilter.presets.count');
+  const versionIndex = new Map<string, { slot: number; hash: string }>();
+  let previousSlot = 0;
+  for (const preset of filter.presets) {
+    check(preset.slot > previousSlot, 'catchFilter.presets.order');
+    previousSlot = preset.slot;
+    checkFilterPreset(preset, nextVersion, limits, versionIndex);
+  }
+  if (filter.active.mode === 'KEEP') {
+    const activePreset = filter.active.preset;
+    check(filter.presets.some(preset => preset.slot === activePreset.slot), 'catchFilter.activeSlot');
+  }
+  checkAppliedFilter(filter.active, nextVersion, limits, versionIndex);
+  const attempt = state.fishing.attempt;
+  if (attempt !== undefined) {
+    check(attempt.filterAtCast !== undefined, 'fishing.attempt.filterAtCast');
+    checkAppliedFilter(attempt.filterAtCast, nextVersion, limits, versionIndex);
   }
 }
 
@@ -335,6 +430,13 @@ function prefixContinuous(entries: readonly GoldEntry[]): boolean {
 export function validateSaveStateCompat(
   raw: unknown, versions: VersionResolver, usage: ConfigUsage = 'RELEASE',
 ): CompatValidation {
+  // D04 is a V1-only historical boundary: a V2 candidate is never admitted
+  // through the legacy ledger rewrite or any migration fallback (doc 24 §6).
+  try {
+    if (saveVersion(raw).schemaVersion !== 1) return { ok: false };
+  } catch {
+    return { ok: false };
+  }
   const strict = validateSaveStateWithIdentity(raw, versions, usage);
   if (strict.ok) return { ok: true, data: strict.data };
   if (strict.error.code !== 'SAVE_CORRUPT') return { ok: false };
@@ -522,8 +624,24 @@ export function validateSaveTransition(
       a.deadline === b.deadline && a.extensionMs === b.extensionMs &&
       a.settledUntil <= b.settledUntil && (a.target === undefined || a.target === b.target), 'offline lock');
   }
+  const oldFilter = before.fishing.catchFilter;
+  const newFilter = after.fishing.catchFilter;
+  if (oldFilter !== undefined && newFilter !== undefined) {
+    // The allocated version water line never regresses or gets reused.
+    check(BigInt(newFilter.nextVersion) >= BigInt(oldFilter.nextVersion), 'catchFilter.nextVersion regression');
+    const oldVersions = new Set(oldFilter.presets.map(preset => preset.version));
+    for (const preset of newFilter.presets) {
+      if (!oldVersions.has(preset.version)) continue;
+      const previous = oldFilter.presets.find(candidate => candidate.version === preset.version)!;
+      check(previous.slot === preset.slot && canonicalStringify(previous.body) === canonicalStringify(preset.body),
+        'catchFilter.version rewritten');
+    }
+  }
   if (before.fishing.attempt && before.fishing.attempt.id === after.fishing.attempt?.id) {
     check(canonicalStringify(before.fishing.attempt.cast) === canonicalStringify(after.fishing.attempt.cast), 'locked cast');
+    // The cast-level filter snapshot is part of the same immutable attempt.
+    check(canonicalStringify(before.fishing.attempt.filterAtCast ?? null) ===
+      canonicalStringify(after.fishing.attempt.filterAtCast ?? null), 'locked filter snapshot');
     const oldAttempt = before.fishing.attempt;
     const newAttempt = after.fishing.attempt;
     if (oldAttempt.fish) {

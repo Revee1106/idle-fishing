@@ -463,6 +463,8 @@ const PersistenceRules = obj({
   clockToleranceMs: ms(),
 });
 
+const CatchFilterLimits = obj({ maxPresets: intPos, maxRules: intPos, maxBodyBytes: intPos });
+
 const InventoryRules = obj({
   baitStockLimit: nat(),
   maxBatch: intNonNeg,
@@ -471,7 +473,8 @@ const InventoryRules = obj({
   maxLedgerEntries: intPos,
   maxRecentSettlements: intNonNeg,
   maxClosedReports: intNonNeg,
-});
+  catchFilterLimits: CatchFilterLimits,
+}, ['catchFilterLimits']);
 
 const WorldRules = obj({ anchorRealMs: ms(), anchorGameMs: ms(), speed: { const: 12 }, dayPhases: arr(DayPhase) });
 const Cosmetic = obj({ id: id(), kind: enumStr(['TITLE', 'AVATAR_FRAME', 'DECOR']), nameKey: id() });

@@ -1,0 +1,7 @@
+=== BUDGET name=12-build-config cum_before=14s chosen_timeout=900s (cap900/cp1rem=1156/stagerem=3556)
+=== WATCHDOG START 2026-12-17T09:13:57Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npm run build:config
+=== job_created kill_on_close=1
+=== root_pid=27216 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=9
+=== WATCHDOG END command_completed rc=0 elapsed_s=9

@@ -1,0 +1,25 @@
+=== BUDGET name=33b-dist-consumer cum_before=170s chosen_timeout=900s (cap900/cp1rem=1000/stagerem=3400)
+=== WATCHDOG START 2026-12-17T09:35:37Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: node tests/backend/if-trade-filter/cp1/dist-consumer.mjs
+=== job_created kill_on_close=1
+=== root_pid=36192 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=2
+=== WATCHDOG END command_completed rc=0 elapsed_s=2
+=== COMMAND STDOUT ===
+RESOLUTION flavor=node spec=@idle-fishing/game-application path=file:///<iso-root>/repo/packages/game-application/dist/index.js
+RESOLUTION flavor=node spec=@idle-fishing/game-config path=file:///<iso-root>/repo/packages/game-config/dist/index.js
+RESOLUTION flavor=node spec=@idle-fishing/game-core/engine path=file:///<iso-root>/repo/packages/game-core/dist/engine/index.js
+ARTIFACT node-application packages/game-application/dist/index.js sha256=53f89a151565c770a9ad402e989c2a1d1596c18b6f2813670161a26bb46766d2
+ARTIFACT node-binding packages/game-application/dist/filter-save-binding.js sha256=7615df4b94f8be784b1539bd869c64d580a7b0d3af165a224d197c8b6155bd71
+ARTIFACT node-config packages/game-config/dist/index.js sha256=6c88a69a6ec7b0730f8d1a2f1b61d9edcb66a61a4b87e3ade30f524d0fe6b245
+ARTIFACT node-engine packages/game-core/dist/engine/index.js sha256=e94f5f777d79b517535b1ec1aeaf00eca5cb10ad910aaabe15770da4fd6a81eb
+ARTIFACT node-contracts packages/contracts/dist/index.js sha256=8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881
+PASS flavor=node initialize=RUNNING read=OK reopen=OK files=save_generation.json,save_history_meta.json,save_slot_0.json
+RESOLUTION flavor=cocos spec=relative-artifact root=file:///<iso-root>/repo/packages
+ARTIFACT cocos-application packages/game-application/dist/cocos/index.mjs sha256=394cf22b60eae93057a364c7f0d3438f107e5ac98f20f2f7de2cd81096ffa059
+ARTIFACT cocos-binding packages/game-application/dist/cocos/filter-save-binding.mjs sha256=01301ae4ebe8a5a2befbaa82b7130dae051dd6e95f17ca4691e68b882e6291a7
+ARTIFACT cocos-config packages/game-config/dist/cocos/index.mjs sha256=a3f5ca6147b3ae7cf032cff707651fe70983720eaedc39ad582001682ec20679
+ARTIFACT cocos-engine packages/game-core/dist/cocos/engine/index.mjs sha256=36e7fd5490918091538ac90387af0571f7bd789b77fc40f0c3e78cb68cdfee5a
+PASS flavor=cocos-esm initialize=RUNNING read=OK reopen=OK files=save_generation.json,save_history_meta.json,save_slot_0.json
+DIST_CONSUMER_PASS node=1 cocos_esm=1
+=== COMMAND STDERR ===

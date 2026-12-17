@@ -1,0 +1,9 @@
+=== BUDGET name=41-dec01-compile cum_before=181s chosen_timeout=900s (cap900/cp1rem=989/stagerem=3389)
+=== WATCHDOG START 2026-12-17T09:36:22Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: npx tsc -p tests/frontend/if-trade-filter/tsconfig.dec01.json --noEmit false --outDir <iso-root>/out/dec01
+=== job_created kill_on_close=1
+=== root_pid=17972 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=9
+=== WATCHDOG END command_completed rc=0 elapsed_s=9
+=== COMMAND STDOUT ===
+=== COMMAND STDERR ===

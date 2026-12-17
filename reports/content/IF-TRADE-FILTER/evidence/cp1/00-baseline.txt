@@ -1,0 +1,9 @@
+IF-TRADE-FILTER CP1 · handover baseline (captured 2026-12-17T09:37:48Z)
+owner_confirmed_unsynced_changes=NONE from 8f0a4b80f7cc8c27fb3e67706ceb792461aa4661
+branch_head=8f0a4b80f7cc8c27fb3e67706ceb792461aa4661
+head_parent=4b197f27629088ccea96279a86ce9361cfb0fc35
+anchor_command=git rev-parse HEAD HEAD^1 (isolated checkout of dev/if-trade-filter)
+authorization_anchors:
+  f5b1db4b3d8c8ce2a0c3e1ffc187ef82bafd0e12 = CP1-CONDITIONAL-WINDOW-AUTH-01 (A-D)
+  060e1676d68c636b7b751675f020beaf93e8fffd = FE-PATCH-PROXY-AUTH-01 (B delivery only)
+contract_commit=4b197f27629088ccea96279a86ce9361cfb0fc35 (three-file contract, not handover head)

@@ -105,10 +105,53 @@ const fight = shape({
 const work = shape({ done: nat, required: nat, activeMs: ms, emptyMs: ms });
 const attemptPhases = ['CASTING', 'WAITING', 'FIGHTING', 'SETTLING'];
 const resumePhases = ['IDLE', ...attemptPhases, 'PREPARING'];
+const uniqueNonEmptyIds: Check = (value, path) => {
+  array(id)(value, path);
+  const list = value as string[];
+  check(list.length > 0 && new Set(list).size === list.length, path);
+};
+const catchColor: Check = (value, path) => {
+  byTag('kind', {
+    NORMAL: shape({ kind: oneOf('NORMAL') }),
+    SPECIAL: shape({ kind: oneOf('SPECIAL') }),
+    ONLY: shape({ kind: oneOf('ONLY'), ids: uniqueNonEmptyIds }),
+  })(value, path);
+};
+const keepRule: Check = (value, path) => {
+  check(record(value), path);
+  for (const key of Object.keys(value)) {
+    check(['rarityAtLeast', 'minG', 'maxG', 'color', 'speciesIds'].includes(key), `${path}.${key}`);
+  }
+  check(Object.keys(value).length > 0, `${path}.empty`);
+  if (value.rarityAtLeast !== undefined) rarity(value.rarityAtLeast, `${path}.rarityAtLeast`);
+  if (value.minG !== undefined) positive(value.minG, `${path}.minG`);
+  if (value.maxG !== undefined) positive(value.maxG, `${path}.maxG`);
+  if (value.minG !== undefined && value.maxG !== undefined) {
+    check((value.minG as number) <= (value.maxG as number), `${path}.range`);
+  }
+  if (value.color !== undefined) catchColor(value.color, `${path}.color`);
+  if (value.speciesIds !== undefined) uniqueNonEmptyIds(value.speciesIds, `${path}.speciesIds`);
+};
+const filterBody: Check = (value, path) => shape({ protectSpecial: bool, rules: array(keepRule) })(value, path);
+const savedFilter: Check = (value, path) => shape({ slot: positive, version: nat, body: filterBody })(value, path);
+const appliedFilter: Check = (value, path) => byTag('mode', {
+  OFF: shape({ mode: oneOf('OFF') }),
+  KEEP: shape({ mode: oneOf('KEEP'), preset: savedFilter, confirmedEmpty: bool }),
+})(value, path);
+const catchFilterState: Check = (value, path) => shape({
+  nextVersion: nat, presets: array(savedFilter), active: appliedFilter,
+})(value, path);
+const filterReceipt: Check = (value, path) => byTag('op', {
+  SAVE: shape({ op: oneOf('SAVE'), slot: positive, version: nat, effect: oneOf('SAVED', 'NEXT_CAST') }),
+  ACTIVATE: shape({ op: oneOf('ACTIVATE'), slot: positive, version: nat, effect: oneOf('NEXT_CAST') }),
+  DISABLE: shape({ op: oneOf('DISABLE'), effect: oneOf('DISABLED') }),
+  DELETE: shape({ op: oneOf('DELETE'), slot: positive, version: nat, effect: oneOf('DELETED') }),
+})(value, path);
 const attempt = shape({
   id, seq: nat, activeElapsedMs: ms, encounterKey: optional(id), cast, phase: oneOf(...attemptPhases),
   work, baitDebitKey: id, fish: optional(plannedFish), fight: optional(fight),
   replacementEventId: optional(id), outcome: optional(outcome), failure: optional(failure), settled: bool,
+  filterAtCast: optional(appliedFilter),
 });
 const predicate = byTag('type', {
   SPECIES: shape({ type: oneOf('SPECIES'), ids }), COLOR: shape({ type: oneOf('COLOR'), ids }),
@@ -127,6 +170,7 @@ const fishing = shape({
     replenish: shape({ enabled: bool, batch: positive, reserveGold: nat, onInsufficient: oneOf('FREE', 'STOP') }),
   }),
   nextAttemptSeq: nat, lastTerminalAttemptSeq: nat,
+  catchFilter: optional(catchFilterState),
 });
 const flags = shape({ firstSpecies: bool, firstRegion: bool, firstColor: bool, newRecord: bool });
 const owner = byTag('kind', {
@@ -189,6 +233,7 @@ const request = shape({
 const reply = shape({
   changed: bool, revision: nat, goldDelta: signed, fishIds: ids, objectIds: ids, notices: ids, adRequestId: optional(id),
   baitOverflow: optional(array(shape({ code: oneOf('BAIT_REWARD_OVERFLOW'), baitId: id, granted: nat, overflow: nat }))),
+  filter: optional(filterReceipt),
 });
 const errorCode = oneOf(
   'INVALID_ARGUMENT', 'NOT_FOUND', 'LOCKED', 'NOT_OWNED', 'ALREADY_OWNED', 'INSUFFICIENT_GOLD', 'INSUFFICIENT_POINTS',
@@ -197,6 +242,7 @@ const errorCode = oneOf(
   'NOT_RUNNING', 'BUSY', 'STALE_REVISION', 'STALE_COMMAND', 'COMMAND_CONFLICT', 'AD_UNAVAILABLE', 'AD_LIMIT', 'AD_EXPIRED',
   'AD_IN_PROGRESS', 'ALREADY_CLAIMED', 'CLOCK_ERROR', 'CONFIG_INVALID', 'VERSION_UNSUPPORTED', 'SAVE_CORRUPT', 'SAVE_IO',
   'SAVE_UNCERTAIN', 'MIGRATION_FAILED', 'NUMERIC_LIMIT', 'EVENT_LIMIT', 'INVARIANT_VIOLATION', 'CONFIRM_REQUIRED', 'UNSUPPORTED_FEATURE',
+  'FILTER_VERSION_CONFLICT',
 );
 const result: Check = (value, path) => {
   check(record(value), path);

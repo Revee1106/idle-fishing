@@ -1,0 +1,46 @@
+=== BUDGET name=30j-tests-cp1 cum_before=136s chosen_timeout=900s (cap900/cp1rem=1034/stagerem=3434)
+=== WATCHDOG START 2026-12-17T09:33:17Z timeout_s=900 wd=<iso-root>\repo ===
+=== CMD: node --test "tests/backend/if-trade-filter/**/*.test.ts"
+=== job_created kill_on_close=1
+=== root_pid=5772 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=11
+=== WATCHDOG END command_completed rc=0 elapsed_s=11
+=== COMMAND STDOUT ===
+✔ READ-1: real bound V2 application projects the committed filter state (731.4431ms)
+✔ READ-2: white-box projection of draft/active/in-flight (labelled non-closed-loop) (422.0419ms)
+✔ READ-3: no readable state is NOT_RUNNING; a ready V1 save is UNSUPPORTED_FEATURE (362.2033ms)
+✔ READ-4: reads consume no clock, RNG or persistence (bytes identical after N reads) (366.2791ms)
+✔ V01-1: V1 seven fingerprints and declared contentHash are unchanged (39.36ms)
+✔ V01-2: V2 package is self-consistent, reproducible and only differs by explainable fields (200.4094ms)
+✔ V01-3: config-validation layer — exact V2 identity accepted for DEVELOPMENT/AUTOMATED_TEST only (913.4841ms)
+✔ V01-4: config-validation layer — single identity/feature/limit/digest changes reject (1440.3058ms)
+✔ V01-5: resolver layer — V2 registers only under approved usage and exact triple (1153.4586ms)
+✔ V01-6: application init layer — positive V2 boot and usage swap denial (452.5121ms)
+✔ V01-7: save adoption layer — V2 state commits/loads; missing or mutated identity rejects (411.5555ms)
+✔ V02-1: canonical locations unify aliases and refuse unprovable forms (7.3056ms)
+✔ V02-2: binding matrix — mismatches, aliases, overlaps, escapes and lock absence reject before file access (61.6531ms)
+✔ V02-3: two disposable domains — first-empty create, reopen, delete and explicit recreate on real files (2731.9895ms)
+✔ V02-4: legacy domain is byte-identical afterwards and the app never reaches it (1196.8183ms)
+✔ V03-1: V1 domain meets unregistered V2 / unknown schema slots — no silent adoption (1941.5917ms)
+✔ V03-2: V2 domain meets V1 slots — unsupported at higher AND lower revision rejects the domain (1910.6081ms)
+✔ V03-3: unknown future schema mixed with a legal V2 slot rejects at any revision (603.9016ms)
+✔ V03-4: tombstone, generation conflict and history anomalies classify without clearing (272.5434ms)
+✔ V03-5: V2 never enters the V1 D04 compatibility rewrite (626.2478ms)
+✔ V03-6: V1 freeze regression — real V1 domain create/reopen still healthy (255.4702ms)
+✔ V03-7: bound V2 entry refuses to boot on a mixed domain and reads V1 as unsupported (815.6015ms)
+✔ V03-8: V1 save read through the real read API answers UNSUPPORTED_FEATURE (498.085ms)
+✔ V04-1: legal V2 filter structures validate (drafts, active older than draft, in-flight copies) (1227.7437ms)
+✔ V04-2: structural mutations reject as SAVE_CORRUPT (3718.0688ms)
+✔ V04-3: V1 never carries V2 state, receipt field or error code (393.4841ms)
+✔ V04-4: V2 accepts a filter receipt and keeps the last-receipt timeline intact (283.6688ms)
+✔ V04-5: in-flight snapshot is immutable across adjacent commits (89.8842ms)
+✔ V04-6: legal in-flight state survives a real commit + reopen (446.7926ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9571.1993
+=== COMMAND STDERR ===

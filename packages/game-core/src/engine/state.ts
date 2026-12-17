@@ -66,6 +66,9 @@ export function initializeState(
         lineId: initial.lineId, baitId: initial.freeBaitId,
       },
       preferredBaitId: initial.freeBaitId, lastSelectionByRegion: {}, nextAttemptSeq: '1', lastTerminalAttemptSeq: '0',
+      ...(config.version.schemaVersion === 2
+        ? { catchFilter: { nextVersion: '1', presets: [], active: { mode: 'OFF' as const } } }
+        : {}),
       policies: {
         retain: [], sell: [], overflow: 'STOP',
         replenish: { enabled: false, batch: 1, reserveGold: '0', onInsufficient: 'STOP' },

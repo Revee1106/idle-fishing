@@ -1,0 +1,22 @@
+=== BUDGET name=42-dec01-mock-run cum_before=190s chosen_timeout=900s (cap900/cp1rem=980/stagerem=3380)
+=== WATCHDOG START 2026-12-17T09:36:34Z timeout_s=900 wd=<iso-root>\out\dec01 ===
+=== CMD: NODE_PATH=<iso-root>/repo/node_modules node --test tests/frontend/if-trade-filter/mock-v1.test.js
+=== job_created kill_on_close=1
+=== root_pid=33060 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=1
+=== WATCHDOG END command_completed rc=0 elapsed_s=1
+=== COMMAND STDOUT ===
+▶ IF-TRADE-FILTER DEC-01 V1 frontend compatibility
+  ✔ returns NOT_RUNNING with zero side effects when mock has no readable state (4.2242ms)
+  ✔ returns UNSUPPORTED_FEATURE when V1 mock is ready and toggles across lifecycle transitions (1.5476ms)
+  ✔ maps FILTER_VERSION_CONFLICT in ERROR_CODE_TEXT and formatErrorCode (0.7572ms)
+✔ IF-TRADE-FILTER DEC-01 V1 frontend compatibility (9.1308ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.6625
+=== COMMAND STDERR ===
