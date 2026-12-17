@@ -1,0 +1,17 @@
+=== BUDGET_R1 name=r1-03-build-config window_used=38s chosen_timeout=532s (cap900/window_rem=532/stage_rem=2072)
+=== WATCHDOG START 2026-12-17T10:23:45Z timeout_s=532 wd=<iso-root>\repo ===
+=== CMD: npm run build:config
+=== job_created kill_on_close=1
+=== root_pid=29224 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=5
+=== WATCHDOG END command_completed rc=0 elapsed_s=6
+=== COMMAND STDOUT ===
+
+> idle-fishing@0.1.0 build:config
+> npm run build -w @idle-fishing/game-config
+
+
+> @idle-fishing/game-config@0.0.0-contract build
+> tsc -p tsconfig.json
+
+=== COMMAND STDERR ===

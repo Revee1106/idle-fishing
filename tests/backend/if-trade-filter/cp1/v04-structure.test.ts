@@ -12,7 +12,7 @@ import { sha256HexCanonical } from '../../../../packages/game-config/src/index.t
 import { validateSaveState, validateSaveTransition } from '../../../../packages/game-application/src/save-validation.ts';
 import { ThreeSlotSaveRepository } from '../../../../packages/game-application/src/index.ts';
 import {
-  V2_VERSION, clone, memoryLock, memoryStore, v1Initial, v2Initial, versionsMixed, versionsV1, versionsV2,
+  V2_VERSION, clone, makeBoundRepo, memoryLock, memoryStore, v1Initial, v2Initial, versionsMixed, versionsV1, versionsV2,
 } from './fixtures.ts';
 
 const BODY_KEEP = { protectSpecial: true, rules: [{ minG: 2000 }] } as const;
@@ -189,7 +189,7 @@ test('V04-4: V2 accepts a filter receipt and keeps the last-receipt timeline int
   assert.equal(ok.ok, true, 'a well-formed V2 filter receipt is legal');
 });
 
-test('V04-5: in-flight snapshot is immutable across adjacent commits', () => {
+test('V04-5: adjacent transitions pin the snapshot, the water line and the allocations', () => {
   const before = stateWithFilter({ withAttempt: true });
   const after = clone(before);
   after.stateRevision = '1';
@@ -200,20 +200,53 @@ test('V04-5: in-flight snapshot is immutable across adjacent commits', () => {
   const watermark = clone(after);
   watermark.fishing.catchFilter!.nextVersion = '8';
   assert.throws(() => validateSaveTransition(before, watermark), /nextVersion regression/);
+
+  // A fresh allocation from the previous water line is legal.
+  const allocated = clone(before);
+  allocated.stateRevision = '1';
+  allocated.fishing.catchFilter!.nextVersion = '10';
+  allocated.fishing.catchFilter!.presets.push({ slot: 2, version: '9', body: BODY_KEEP as never });
+  validateSaveTransition(before, allocated);
+
+  // Squatting below the old water line, skipping ahead and skipping numbers reject.
+  const squatted = clone(before);
+  squatted.stateRevision = '1';
+  squatted.fishing.catchFilter!.presets.push({ slot: 2, version: '3', body: BODY_KEEP as never });
+  assert.throws(() => validateSaveTransition(before, squatted), /below the old water line/);
+  const ahead = clone(before);
+  ahead.stateRevision = '1';
+  ahead.fishing.catchFilter!.nextVersion = '10';
+  ahead.fishing.catchFilter!.presets.push({ slot: 2, version: '10', body: BODY_KEEP as never });
+  assert.throws(() => validateSaveTransition(before, ahead), /at or above nextVersion/);
+  const skipped = clone(before);
+  skipped.stateRevision = '1';
+  skipped.fishing.catchFilter!.nextVersion = '11';
+  skipped.fishing.catchFilter!.presets.push({ slot: 2, version: '10', body: BODY_KEEP as never });
+  assert.throws(() => validateSaveTransition(before, skipped), /allocation continuity/);
+
+  // Reused versions keep slot and content across drafts, active copy and snapshot.
+  const activeRewrite = clone(before);
+  activeRewrite.stateRevision = '1';
+  (activeRewrite.fishing.catchFilter!.active as { preset: { body: { rules: { minG: number }[] } } })
+    .preset.body.rules[0]!.minG = 3000;
+  assert.throws(() => validateSaveTransition(before, activeRewrite), /version rewritten/);
+  const retried = clone(before);
+  retried.stateRevision = '1';
+  retried.fishing.attempt!.id = 'attempt.cp1.2';
+  retried.fishing.attempt!.filterAtCast = {
+    mode: 'KEEP', preset: { slot: 2, version: '8', body: { protectSpecial: false, rules: [] } }, confirmedEmpty: true,
+  } as never;
+  assert.throws(() => validateSaveTransition(before, retried), /version rewritten/);
 });
 
-test('V04-6: legal in-flight state survives a real commit + reopen', async () => {
+test('V04-6: legal in-flight state survives a real bound commit + reopen', async () => {
   const store = memoryStore();
-  const repo = () => new ThreeSlotSaveRepository({
-    domain: 'cp1-v04', files: store.files, lock: memoryLock(), versions: versionsV2(),
-    newId: () => 'token', usage: 'AUTOMATED_TEST', expectedVersion: { ...V2_VERSION },
-  });
-  const writer = repo();
+  const writer = makeBoundRepo(store, { domain: 'cp1-v04' });
   assert.equal((await writer.beginEpoch('epoch.cp1')).ok, true);
   const state = stateWithFilter({ withAttempt: true });
   const commit = await writer.commit(state, null);
   assert.equal(commit.kind, 'COMMITTED', 'a legal in-flight snapshot must persist');
-  const loaded = await repo().load();
+  const loaded = await makeBoundRepo(store, { domain: 'cp1-v04' }).load();
   assert.equal(loaded.kind, 'VALID');
   if (loaded.kind === 'VALID') {
     const adopted = loaded.state as GameState;
@@ -226,6 +259,6 @@ test('V04-6: legal in-flight state survives a real commit + reopen', async () =>
   const rewired = clone(state);
   rewired.stateRevision = '1';
   rewired.fishing.attempt!.filterAtCast = { mode: 'OFF' };
-  const rewritten = await repo().commit(rewired, '1');
+  const rewritten = await makeBoundRepo(store, { domain: 'cp1-v04' }).commit(rewired, '1');
   assert.equal(rewritten.kind, 'FAILED', 'an adjacent commit may not rewrite the in-flight snapshot');
 });

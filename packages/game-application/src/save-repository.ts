@@ -16,6 +16,132 @@ import { validateSaveStateCompat, validateSaveStateWithIdentity, validateSaveTra
 export interface SaveDomainLock {
   run<T>(domain: Id, task: () => Promise<T>): Promise<T>;
 }
+
+const BINDING_BRAND: unique symbol = Symbol('if-trade-filter-binding');
+
+/**
+ * CP1-R1: the inseparable V2 domain binding (physical root, repository domain,
+ * lock key and target triple). Only `createDomainBinding`, which proves the
+ * controlled locations, the one-to-one registry and the lock, can mint it; a
+ * bare `expectedVersion` parameter is NOT a credential.
+ */
+export interface DomainBinding {
+  readonly [BINDING_BRAND]: true;
+  readonly physicalRoot: string;
+  readonly legacyRoot: string | null;
+  readonly domain: Id;
+  readonly lockKey: Id;
+  readonly expectedVersion: Version;
+}
+
+export interface DomainBindingInput {
+  readonly physicalRoot: Id;
+  readonly controlledNewRoot: Id;
+  readonly controlledOldRoot?: Id;
+  readonly domain: Id;
+  readonly lock?: SaveDomainLock;
+  readonly expectedVersion: Version;
+  readonly usage?: ConfigUsage;
+}
+
+const boundByRoot = new Map<string, Id>();
+const rootByDomain = new Map<string, string>();
+
+/** Clears the in-process one-to-one registry (scoped assemblies and tests). */
+export function resetDomainBindingRegistry(): void {
+  boundByRoot.clear();
+  rootByDomain.clear();
+}
+
+function segmentsOf(rest: string): string[] | null {
+  const parts = rest.split(/[\\/]+/).filter(part => part !== '' && part !== '.');
+  return parts.some(part => part === '..') ? null : parts;
+}
+
+/** Canonical identity of a declared location, or null when it cannot be proven absolute. */
+export function canonicalDomainLocation(raw: unknown): string | null {
+  if (typeof raw !== 'string' || raw.length === 0) return null;
+  if (raw.startsWith('\\\\') || raw.startsWith('//')) {
+    const match = /^[\\/]{2}([^\\/]+)[\\/]+([^\\/]+)(.*)$/.exec(raw);
+    if (!match) return null;
+    const rest = segmentsOf(match[3]!);
+    if (rest === null) return null;
+    return `\\\\${match[1]!.toLowerCase()}\\${match[2]!.toLowerCase()}` +
+      (rest.length === 0 ? '' : `\\${rest.map(segment => segment.toLowerCase()).join('\\')}`);
+  }
+  const drive = /^([A-Za-z]):(.*)$/.exec(raw);
+  if (drive) {
+    const restRaw = drive[2]!;
+    if (restRaw !== '' && !restRaw.startsWith('\\') && !restRaw.startsWith('/')) return null;
+    const rest = segmentsOf(restRaw);
+    if (rest === null) return null;
+    return `${drive[1]!.toLowerCase()}:\\${rest.map(segment => segment.toLowerCase()).join('\\')}`;
+  }
+  if (raw.startsWith('\\')) return null;
+  if (raw.startsWith('/')) {
+    const rest = segmentsOf(raw);
+    if (rest === null || rest.length === 0) return null;
+    return `/${rest.join('/')}`;
+  }
+  return null;
+}
+
+function overlapsOrAdjacent(a: string, b: string): boolean {
+  if (a === b) return true;
+  const sa = a.split(/[\\/]/).filter(segment => segment !== '');
+  const sb = b.split(/[\\/]/).filter(segment => segment !== '');
+  const short = sa.length <= sb.length ? sa : sb;
+  const long = sa.length <= sb.length ? sb : sa;
+  return short.length > 0 && short.every((segment, index) => segment === long[index]);
+}
+
+/**
+ * Proves one inseparable location/domain/lock binding. No file call happens
+ * here: rejection is decided purely from declarations and the in-process
+ * one-to-one registry, before any business file access.
+ */
+export function createDomainBinding(input: DomainBindingInput): Result<DomainBinding> {
+  if (input === null || typeof input !== 'object') return fail('SAVE_IO', 'DOMAIN_BINDING_REQUIRED');
+  const { physicalRoot, controlledNewRoot, controlledOldRoot, domain, lock, expectedVersion, usage } = input;
+  if (lock === null || lock === undefined || typeof lock !== 'object' || typeof lock.run !== 'function') {
+    return fail('SAVE_IO', 'LOCK_UNAVAILABLE');
+  }
+  if (typeof domain !== 'string' || domain.length === 0) return fail('SAVE_IO', 'DOMAIN_IDENTITY_REQUIRED');
+  if (usage !== 'DEVELOPMENT' && usage !== 'AUTOMATED_TEST') {
+    return fail('CONFIG_INVALID', `V2 usage ${String(usage)} is not DEVELOPMENT or AUTOMATED_TEST`);
+  }
+  if (expectedVersion === null || typeof expectedVersion !== 'object' || expectedVersion.schemaVersion !== 2) {
+    return fail('VERSION_UNSUPPORTED', 'V2 expectedVersion is required');
+  }
+  const actualNew = canonicalDomainLocation(physicalRoot);
+  const expectedNew = canonicalDomainLocation(controlledNewRoot);
+  if (actualNew === null || expectedNew === null) return fail('SAVE_IO', 'DOMAIN_LOCATION_UNPROVABLE');
+  if (actualNew !== expectedNew) return fail('SAVE_IO', 'DOMAIN_LOCATION_MISMATCH');
+  let legacyRoot: string | null = null;
+  if (controlledOldRoot !== undefined) {
+    legacyRoot = canonicalDomainLocation(controlledOldRoot);
+    if (legacyRoot === null) return fail('SAVE_IO', 'DOMAIN_LEGACY_LOCATION_UNPROVABLE');
+    if (overlapsOrAdjacent(actualNew, legacyRoot)) return fail('SAVE_IO', 'DOMAIN_OVERLAP_WITH_LEGACY');
+  }
+  const knownRoot = rootByDomain.get(domain);
+  if (knownRoot !== undefined && knownRoot !== actualNew) return fail('SAVE_IO', 'DOMAIN_SAME_NAME_DIFFERENT_LOCATION');
+  const knownDomain = boundByRoot.get(actualNew);
+  if (knownDomain !== undefined && knownDomain !== domain) return fail('SAVE_IO', 'DOMAIN_SAME_LOCATION_DIFFERENT_NAME');
+  boundByRoot.set(actualNew, domain);
+  rootByDomain.set(domain, actualNew);
+  return {
+    ok: true,
+    data: {
+      [BINDING_BRAND]: true,
+      physicalRoot: actualNew,
+      legacyRoot,
+      domain,
+      lockKey: domain,
+      expectedVersion: { ...expectedVersion },
+    },
+  };
+}
+
 export interface ThreeSlotSaveOptions {
   domain: Id;
   files: FilePort;
@@ -26,12 +152,12 @@ export interface ThreeSlotSaveOptions {
   migration?: MigrationApi;
   recoveryWall?(): number;
   /**
-   * Target business version of this storage domain (V2 assembly). When set, any
-   * unretired complete slot whose triple differs, any unsupported slot, and any
-   * commit candidate with another triple reject the WHOLE domain as
-   * VERSION_UNSUPPORTED — never a silent fallback to a surviving slot.
+   * CP1-R1: the minted V2 domain binding. A bound repository serves exactly the
+   * bound triple: any unretired unsupported slot, any slot of another triple and
+   * any foreign candidate reject the WHOLE domain; a bare expectedVersion
+   * parameter is never accepted as a credential.
    */
-  expectedVersion?: Version;
+  binding?: DomainBinding;
 }
 
 /**
@@ -95,6 +221,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   private readonly identities = new WeakMap<object, SaveIdentity>();
   private readonly usage: ConfigUsage;
   private readonly options: ThreeSlotSaveOptions;
+  private readonly binding: DomainBinding | null;
   private initial: { epoch: string; hash?: string } | null = null;
   private preview: { confirmation: ControlledCorruptMarkerRecoveryConfirmation; evidence: string } | null = null;
   private verification = false;
@@ -104,6 +231,22 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     if (!isId(options.domain)) throw new Error('A storage domain is required');
     this.options = options;
     this.usage = options.usage ?? 'RELEASE';
+    const binding = options.binding;
+    if (binding !== undefined) {
+      if (binding[BINDING_BRAND] !== true || binding.domain !== options.domain || binding.lockKey !== binding.domain ||
+          typeof binding.physicalRoot !== 'string' || binding.physicalRoot.length === 0 ||
+          binding.expectedVersion === null || typeof binding.expectedVersion !== 'object' ||
+          binding.expectedVersion.schemaVersion !== 2) {
+        throw new Error('invalid domain binding credential');
+      }
+      if (!options.lock) throw new Error('a bound domain requires its domain lock');
+    }
+    this.binding = binding ?? null;
+  }
+
+  /** The bound target triple when this repository serves a V2 domain; null for legacy domains. */
+  boundVersion(): Version | null {
+    return this.binding === null ? null : { ...this.binding.expectedVersion };
   }
 
   /** Identity observed in the same locked operation as the formal result. */
@@ -162,12 +305,18 @@ export class ThreeSlotSaveRepository implements SaveRepository {
     const complete = all.filter(isComplete)
       .filter(slot => !generation?.retired.includes(slot.envelope.epoch))
       .sort((a, b) => compareRevision(b.envelope.revision, a.envelope.revision) || a.slot - b.slot);
-    const expected = this.options.expectedVersion;
-    const versionConflict = expected !== undefined && complete.some(slot =>
+    const binding = this.binding;
+    // CP1-R1: every unretired trusted unsupported slot blocks the whole domain
+    // — unsupported decodes always, V2-bearing slots in a legacy domain, and
+    // triple mismatches in a bound domain. Physical revision ordering can
+    // never bypass this.
+    const versionConflict = complete.some(slot =>
       slot.kind === 'UNSUPPORTED' ||
-      slot.state.version.schemaVersion !== expected.schemaVersion ||
-      slot.state.version.configVersion !== expected.configVersion ||
-      slot.state.version.engineVersion !== expected.engineVersion);
+      (binding === null
+        ? slot.state.version.schemaVersion >= 2
+        : slot.state.version.schemaVersion !== binding.expectedVersion.schemaVersion ||
+          slot.state.version.configVersion !== binding.expectedVersion.configVersion ||
+          slot.state.version.engineVersion !== binding.expectedVersion.engineVersion));
     let conflict = complete.some(slot => slot.envelope.epoch !== identity?.epoch) ||
       complete.some((slot, i) => i > 0 && complete[i - 1].envelope.revision === slot.envelope.revision &&
         complete[i - 1].envelope.sha256 !== slot.envelope.sha256);
@@ -243,13 +392,14 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   private classify(scan: Scan, allowInitial = false): LoadResult {
     if (scan.records[0].raw === undefined) return this.frozen(scan, 'IO_UNAVAILABLE');
     if (scan.issue === 'CORRUPT' || scan.conflict) return { kind: 'CORRUPT', detail: 'untrusted save generation or conflicting evidence' };
-    if (scan.generation?.epoch === null) return { kind: 'DELETED' };
-    if (scan.issue) return this.frozen(scan, scan.issue, this.corruptPreview(scan));
-    if (scan.versionConflict && scan.transaction === null && !this.verification) {
-      // Any unretired slot of another business version rejects the whole
-      // domain (doc 24 §6); there is no fallback to a 'best' surviving slot.
+    if (scan.versionConflict) {
+      // Doc 24 §6 / CP1-R1: an unsupported or mixed-version domain is blocked
+      // before tombstones, recovery previews, pending transactions and
+      // post-write verification paths; nothing may be written first.
       return { kind: 'UNSUPPORTED', detail: 'VERSION_UNSUPPORTED' };
     }
+    if (scan.generation?.epoch === null) return { kind: 'DELETED' };
+    if (scan.issue) return this.frozen(scan, scan.issue, this.corruptPreview(scan));
     const highest = scan.complete[0];
     if (highest?.kind === 'UNSUPPORTED') return { kind: 'UNSUPPORTED', detail: highest.detail };
     if (scan.txCorrupt) return this.frozen(scan, 'TX_STATE_CORRUPT', this.corruptPreview(scan));
@@ -407,11 +557,14 @@ export class ThreeSlotSaveRepository implements SaveRepository {
         const serialized = canonicalStringify(state);
         const candidate = validateSaveStateWithIdentity(JSON.parse(serialized), this.options.versions, this.usage);
         if (!candidate.ok) return { kind: 'FAILED', detail: candidate.error.detail ?? candidate.error.code };
-        const expected = this.options.expectedVersion;
-        if (expected !== undefined &&
-            (candidate.data.version.schemaVersion !== expected.schemaVersion ||
-             candidate.data.version.configVersion !== expected.configVersion ||
-             candidate.data.version.engineVersion !== expected.engineVersion)) {
+        const binding = this.binding;
+        if (binding === null) {
+          // A V2 candidate can never be written by an unbound (legacy) repository.
+          if (candidate.data.version.schemaVersion >= 2) return { kind: 'FAILED', detail: 'DOMAIN_BINDING_REQUIRED' };
+        } else if (candidate.data.version.schemaVersion !== binding.expectedVersion.schemaVersion ||
+            candidate.data.version.configVersion !== binding.expectedVersion.configVersion ||
+            candidate.data.version.engineVersion !== binding.expectedVersion.engineVersion) {
+          // Bound domains carry exactly their V2 triple; V1 candidates are refused too.
           return { kind: 'FAILED', detail: 'VERSION_UNSUPPORTED' };
         }
         const versionConfig = this.options.versions.get(candidate.data.version);
@@ -507,6 +660,7 @@ export class ThreeSlotSaveRepository implements SaveRepository {
 
   /** The state whose high-water mark the locked recovery path will adopt; null when no write is planned. */
   private recoveryClockCandidate(scan: Scan, options: RepositoryRecoverOptions): GameState | null {
+    if (scan.versionConflict) return null;
     const identity = identityOf(scan.generation);
     const highest = scan.complete[0];
     if (options.mode === 'CONFIRM_CORRUPT_MARKER') {
@@ -583,6 +737,10 @@ export class ThreeSlotSaveRepository implements SaveRepository {
   }
 
   private async recoverScan(scan: Scan, options: RepositoryRecoverOptions, mutate: Mutation): Promise<LoadResult> {
+    // CP1-R1: an unsupported or mixed-version domain never enters any recovery
+    // write path — trusted confirmation included; the pure pending-transaction
+    // domain keeps its original recovery classification.
+    if (scan.versionConflict) return { kind: 'UNSUPPORTED', detail: 'VERSION_UNSUPPORTED' };
     const identity = identityOf(scan.generation);
     const highest = scan.complete[0];
     if (options.mode === 'CONFIRM_CORRUPT_MARKER') {

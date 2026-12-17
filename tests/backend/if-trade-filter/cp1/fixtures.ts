@@ -1,10 +1,11 @@
 /**
- * IF-TRADE-FILTER CP1 fixtures.
+ * IF-TRADE-FILTER CP1-R1 fixtures.
  *
  * Loads the REAL committed configuration packs (V1 if-content-p1 and V2
  * if-trade-filter) from this checkout, builds version resolvers for the
  * approved usages, and provides disposable memory/file adapters for the real
- * ThreeSlotSaveRepository. Test-only content never enters config/.
+ * ThreeSlotSaveRepository. Bound repositories are minted only through the
+ * validated binding entry; unbound ones model the legacy V1 domain.
  */
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -19,7 +20,10 @@ import {
   canonicalStringify, ConfigVersionResolver, validateConfig,
 } from '../../../../packages/game-config/src/index.ts';
 import { initializeState } from '../../../../packages/game-core/src/engine/index.ts';
-import type { SaveDomainLock } from '../../../../packages/game-application/src/index.ts';
+import { ThreeSlotSaveRepository, type SaveDomainLock } from '../../../../packages/game-application/src/index.ts';
+import {
+  createFilterSaveBinding, resetFilterSaveBindingRegistry,
+} from '../../../../packages/game-application/src/filter-save-binding.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repoRoot = resolve(here, '..', '..', '..', '..');
@@ -93,14 +97,19 @@ function resolverOf(
   return resolver;
 }
 
-/** V2-only resolver (AUTOMATED_TEST). */
+/** V2-only resolver (AUTOMATED_TEST, V2 activated). */
 export function versionsV2(): ConfigVersionResolver {
   return resolverOf('AUTOMATED_TEST', [v2Pack('AUTOMATED_TEST')], 0);
 }
 
-/** Both packs registered under AUTOMATED_TEST (V2 active) for mixed-domain crafts. */
+/** Both packs registered under AUTOMATED_TEST with V2 activated. */
 export function versionsMixed(): ConfigVersionResolver {
   return resolverOf('AUTOMATED_TEST', [v2Pack('AUTOMATED_TEST'), v1Pack('AUTOMATED_TEST')], 0);
+}
+
+/** Both packs registered under AUTOMATED_TEST with the V1 pack activated. */
+export function versionsV2RegisteredV1Active(): ConfigVersionResolver {
+  return resolverOf('AUTOMATED_TEST', [v2Pack('AUTOMATED_TEST'), v1Pack('AUTOMATED_TEST')], 1);
 }
 
 /** V1-only resolver (SIMULATOR) proving the legacy pack still works. */
@@ -146,6 +155,50 @@ export function memoryStore(seed?: Map<string, string>): MemoryStore {
 
 export function memoryLock(): SaveDomainLock {
   return { run: async (_domain, task) => task() };
+}
+
+/** A bound V2 repository minted only through the validated binding entry. */
+export function makeBoundRepo(
+  store: { files: FilePort },
+  options: { domain?: string; versions?: VersionResolver; usage?: ConfigUsage; physicalRoot?: string } = {},
+): ThreeSlotSaveRepository {
+  const domain = options.domain ?? 'cp1-bound';
+  const versions = options.versions ?? versionsV2();
+  const usage = (options.usage ?? 'AUTOMATED_TEST') as ConfigUsage;
+  const physicalRoot = options.physicalRoot ?? `E:\\synthetic-host\\${domain}`;
+  resetFilterSaveBindingRegistry();
+  const bound = createFilterSaveBinding(
+    { physicalRoot, files: store.files, domain, lock: memoryLock() },
+    { newRoot: physicalRoot },
+    { ...V2_VERSION },
+    usage,
+  );
+  assert.equal(bound.ok, true, 'fixture domain binding must succeed');
+  if (!bound.ok) throw new Error(`fixture binding failed: ${JSON.stringify(bound.error)}`);
+  return new ThreeSlotSaveRepository({
+    domain,
+    files: store.files,
+    lock: memoryLock(),
+    versions,
+    newId: () => 'token',
+    usage,
+    binding: bound.data.credential,
+  });
+}
+
+/** An unbound legacy repository (V1 semantics, no V2 credential). */
+export function unboundRepo(
+  store: { files: FilePort },
+  options: { domain?: string; versions?: VersionResolver; usage?: ConfigUsage } = {},
+): ThreeSlotSaveRepository {
+  return new ThreeSlotSaveRepository({
+    domain: options.domain ?? 'cp1-legacy',
+    files: store.files,
+    lock: memoryLock(),
+    versions: options.versions ?? versionsV1('SIMULATOR'),
+    newId: () => 'token',
+    usage: (options.usage ?? 'SIMULATOR') as ConfigUsage,
+  });
 }
 
 export interface FileCall {

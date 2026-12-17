@@ -1,0 +1,33 @@
+=== BUDGET_R1 name=r1-05-build-application window_used=73s chosen_timeout=497s (cap900/window_rem=497/stage_rem=2046)
+=== WATCHDOG START 2026-12-17T10:24:23Z timeout_s=497 wd=<iso-root>\repo ===
+=== CMD: npm run build:application
+=== job_created kill_on_close=1
+=== root_pid=34528 assigned_to_job=1
+=== command_exited rc=2 elapsed_s=12
+=== WATCHDOG END command_completed rc=2 elapsed_s=12
+=== COMMAND STDOUT ===
+
+> idle-fishing@0.1.0 build:application
+> npm run build -w @idle-fishing/game-application
+
+
+> @idle-fishing/game-application@0.0.0-contract build
+> tsc -p tsconfig.json
+
+src/save-repository.ts(224,20): error TS2300: Duplicate identifier 'binding'.
+src/save-repository.ts(857,11): error TS2300: Duplicate identifier 'binding'.
+src/save-repository.ts(868,52): error TS2531: Object is possibly 'null'.
+src/save-repository.ts(868,52): error TS2721: Cannot invoke an object which is possibly 'null'.
+src/save-repository.ts(868,57): error TS2349: This expression is not callable.
+  Type 'DomainBinding' has no call signatures.
+src/save-repository.ts(928,17): error TS2721: Cannot invoke an object which is possibly 'null'.
+src/save-repository.ts(928,22): error TS2349: This expression is not callable.
+  Type 'DomainBinding' has no call signatures.
+=== COMMAND STDERR ===
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path <iso-root>\repo\packages\game-application
+npm error workspace @idle-fishing/game-application@0.0.0-contract
+npm error location <iso-root>\repo\packages\game-application
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc -p tsconfig.json

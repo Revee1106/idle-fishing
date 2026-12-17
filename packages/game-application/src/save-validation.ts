@@ -590,6 +590,29 @@ export interface TransitionValidationOptions {
   readonly ledgerCapacity?: number;
 }
 
+interface FilterVersionRef {
+  readonly slot: number;
+  readonly hash: string;
+}
+
+/** Version → (slot, canonical content) across drafts, the active copy and the in-flight snapshot. */
+function filterVersionRefs(state: GameState): Map<string, FilterVersionRef> {
+  const refs = new Map<string, FilterVersionRef>();
+  const filter = state.fishing.catchFilter;
+  if (filter === undefined) return refs;
+  for (const preset of filter.presets) {
+    refs.set(preset.version, { slot: preset.slot, hash: canonicalStringify(preset.body) });
+  }
+  const addApplied = (applied: NonNullable<GameState['fishing']['catchFilter']>['active']): void => {
+    if (applied.mode !== 'KEEP') return;
+    refs.set(applied.preset.version, { slot: applied.preset.slot, hash: canonicalStringify(applied.preset.body) });
+  };
+  addApplied(filter.active);
+  const inFlight = state.fishing.attempt?.filterAtCast;
+  if (inFlight !== undefined) addApplied(inFlight);
+  return refs;
+}
+
 export function validateSaveTransition(
   before: GameState, after: GameState, options: TransitionValidationOptions = {},
 ): void {
@@ -624,18 +647,31 @@ export function validateSaveTransition(
       a.deadline === b.deadline && a.extensionMs === b.extensionMs &&
       a.settledUntil <= b.settledUntil && (a.target === undefined || a.target === b.target), 'offline lock');
   }
+  check((before.fishing.catchFilter === undefined) === (after.fishing.catchFilter === undefined),
+    'catchFilter introduced or removed by a plain commit');
   const oldFilter = before.fishing.catchFilter;
   const newFilter = after.fishing.catchFilter;
   if (oldFilter !== undefined && newFilter !== undefined) {
-    // The allocated version water line never regresses or gets reused.
+    // Adjacent-pair constraints (CP1-R1): the water line never regresses; an
+    // allocated version always denotes the same slot and content; fresh
+    // versions are allocated consecutively from the previous water line, never
+    // squatted, skipped or reused. Terminal state counting never replaces this.
     check(BigInt(newFilter.nextVersion) >= BigInt(oldFilter.nextVersion), 'catchFilter.nextVersion regression');
-    const oldVersions = new Set(oldFilter.presets.map(preset => preset.version));
-    for (const preset of newFilter.presets) {
-      if (!oldVersions.has(preset.version)) continue;
-      const previous = oldFilter.presets.find(candidate => candidate.version === preset.version)!;
-      check(previous.slot === preset.slot && canonicalStringify(previous.body) === canonicalStringify(preset.body),
-        'catchFilter.version rewritten');
+    const oldRefs = filterVersionRefs(before);
+    const newRefs = filterVersionRefs(after);
+    const fresh: string[] = [];
+    for (const [version, ref] of newRefs) {
+      const prior = oldRefs.get(version);
+      if (prior !== undefined) {
+        check(prior.slot === ref.slot && prior.hash === ref.hash, 'catchFilter.version rewritten');
+      } else {
+        fresh.push(version);
+        check(BigInt(version) >= BigInt(oldFilter.nextVersion), 'catchFilter.version below the old water line');
+        check(BigInt(version) < BigInt(newFilter.nextVersion), 'catchFilter.version at or above nextVersion');
+      }
     }
+    check(BigInt(fresh.length) === BigInt(newFilter.nextVersion) - BigInt(oldFilter.nextVersion),
+      'catchFilter.version allocation continuity');
   }
   if (before.fishing.attempt && before.fishing.attempt.id === after.fishing.attempt?.id) {
     check(canonicalStringify(before.fishing.attempt.cast) === canonicalStringify(after.fishing.attempt.cast), 'locked cast');

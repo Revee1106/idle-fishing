@@ -128,6 +128,9 @@ async function runFlavor(flavor, sdk, binding, gameConfigModule, engineModule) {
     assert.equal(reopened.ok, true);
     await reopened.data.app.initialize();
     assert.deepEqual(reopened.data.app.read.persistence(), app.read.persistence(), `${flavor}: reopen equality`);
+    const reopenedRead = reopened.data.app.read.catchFilter();
+    assert.equal(reopenedRead.ok, true, `${flavor}: the reopened domain must serve the real read`);
+    assert.deepEqual(reopenedRead.data, read.data, `${flavor}: reopen equality for the filter projection`);
     const files = (await readdir(directory)).sort();
     assert.deepEqual(files, ['save_generation.json', 'save_history_meta.json', 'save_slot_0.json'],
       `${flavor}: the real domain files exist after the first confirmed commit`);

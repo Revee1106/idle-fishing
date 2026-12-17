@@ -1,0 +1,30 @@
+FROZEN SOURCE CANDIDATE EVIDENCE GAP (disclosed):
+- Item r1-00-freeze executed rc=0 but its intended artifacts (files.txt / freeze-hashes.txt) were NOT produced: nested quoting across the tool/wrapper layers corrupted the inner script (mkdir received a foreign argument; awk program mangled; output empty). First full log preserved: evidence/cp1-r1/10-freeze.txt.
+- Per the single-shot rule the freeze item cannot be re-run; freeze-time hashes are UNKNOWN.
+- No tracked source was modified during the window: the only executed items were the freeze attempt, npm ci and three builds; all of them write only node_modules/ and dist/ (both git-ignored).
+
+POST-STOP INVENTORY (captured after the round stopped; NOT freeze-time evidence):
+$ git status --porcelain=v1 (captured 2026-12-17T10:26:18Z)
+ M packages/game-application/src/application.ts
+ M packages/game-application/src/filter-save-binding.ts
+ M packages/game-application/src/save-repository.ts
+ M packages/game-application/src/save-validation.ts
+ M tests/backend/if-trade-filter/cp1/dist-consumer.mjs
+ M tests/backend/if-trade-filter/cp1/fixtures.ts
+ M tests/backend/if-trade-filter/cp1/v01-config.test.ts
+ M tests/backend/if-trade-filter/cp1/v02-domain.test.ts
+ M tests/backend/if-trade-filter/cp1/v03-reopen.test.ts
+ M tests/backend/if-trade-filter/cp1/v04-structure.test.ts
+?? reports/content/IF-TRADE-FILTER/evidence/cp1-r1/
+
+$ sha256sum <changed files>
+40bd51ed356d38ac05a701b78cf20fb5ba3a295014b2085a9147e1ca16f07272 *packages/game-application/src/application.ts
+f593ab6f7a9291d59fb6d7314d4fa3be80daeca7141fb69d4ba743d76e757811 *packages/game-application/src/filter-save-binding.ts
+6b21854f594b852f2c9de183335354684a85986d37e7076b4555cfb6f9b8a221 *packages/game-application/src/save-repository.ts
+2fb4908c33d98fedd2b8138db3172a833d1be71d252b29feefaee5ba122e5021 *packages/game-application/src/save-validation.ts
+601a705e2df035e3e86cb018f300338272c6ff998961aced831f29941d028d1b *tests/backend/if-trade-filter/cp1/dist-consumer.mjs
+b0f3b61b4e26f1372a76a8f85754c828951deb301d51ec47aa0d6ba357ac8622 *tests/backend/if-trade-filter/cp1/fixtures.ts
+d7dcba737d0c7e3a12866584f18c5f1d46d8c328d2ed1b4d2659730a3ab4726b *tests/backend/if-trade-filter/cp1/v01-config.test.ts
+452925fbc33307e6fcb798bd7e27ef054cd6394a821c416ce36fa1b0a2d58ae5 *tests/backend/if-trade-filter/cp1/v02-domain.test.ts
+a2907f56974d29ce85fc29b3d8f65d0429008de81f64c231428e732c0f348798 *tests/backend/if-trade-filter/cp1/v03-reopen.test.ts
+146da1b809debc12a0a717b9007861c7c45edd1550f67eed87dc0dd7d05a161c *tests/backend/if-trade-filter/cp1/v04-structure.test.ts

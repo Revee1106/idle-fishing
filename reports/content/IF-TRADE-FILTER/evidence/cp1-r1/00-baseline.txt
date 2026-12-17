@@ -1,0 +1,8 @@
+IF-TRADE-FILTER CP1-R1 · handover baseline (captured 2026-12-17T10:25:40Z)
+owner_confirmed_unsynced_changes=NONE from 657001b7117fde21c1f20b8b3734b066c8c8fcc7
+handover_head=657001b7117fde21c1f20b8b3734b066c8c8fcc7
+handover_parent=d3fa22653ee18753a806a5216b1800e7ec65b7fa (fixed technical candidate)
+fixed_candidate_ancestor=confirmed (git merge-base --is-ancestor d3fa226 657001b)
+authorization=TASK.md IF-TRADE-FILTER-CP1-R1-REWORK-AUTH-01 (2026-12-17 18:06:18 +08)
+executor_model=DeepSeek 4.1 Flash 1017 (Qoder) unchanged
+isolation=fresh clone of dev/if-trade-filter at 657001b under <iso-root>/repo; old worktree and player saves untouched

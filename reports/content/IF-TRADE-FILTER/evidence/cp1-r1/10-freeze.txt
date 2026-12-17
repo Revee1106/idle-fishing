@@ -1,0 +1,16 @@
+=== BUDGET_R1 name=r1-00-freeze window_used=0s chosen_timeout=570s (cap900/window_rem=570/stage_rem=2093)
+=== WATCHDOG START 2026-12-17T10:23:07Z timeout_s=570 wd=<iso-root>\repo ===
+=== CMD: P=<iso-root>/private-logs/window; mkdir -p \; git status --porcelain=v1 | awk '{print \}' | sort > \/files.txt; xargs sha256sum < \/files.txt > \/freeze-hashes.txt; git status --porcelain=v1 > \/status.txt; echo FREEZE_FILES=\0
+=== job_created kill_on_close=1
+=== root_pid=29672 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=5
+=== WATCHDOG END command_completed rc=0 elapsed_s=5
+=== COMMAND STDOUT ===
+FREEZE_FILES=0
+=== COMMAND STDERR ===
+mkdir: unknown option -- porcelain=v1
+Try 'mkdir --help' for more information.
+awk: cmd. line:1: {print \}
+awk: cmd. line:1:        ^ backslash not last character on line
+awk: cmd. line:1: {print \}
+awk: cmd. line:1:        ^ syntax error

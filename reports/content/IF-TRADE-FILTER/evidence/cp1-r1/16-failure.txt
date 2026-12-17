@@ -1,0 +1,14 @@
+first full failure log preserved (item 5, rc=2). Root cause excerpt:
+src/save-repository.ts(224,20): error TS2300: Duplicate identifier 'binding'.
+src/save-repository.ts(857,11): error TS2300: Duplicate identifier 'binding'.
+src/save-repository.ts(868,52): error TS2531: Object is possibly 'null'.
+src/save-repository.ts(868,52): error TS2721: Cannot invoke an object which is possibly 'null'.
+src/save-repository.ts(868,57): error TS2349: This expression is not callable.
+src/save-repository.ts(928,17): error TS2721: Cannot invoke an object which is possibly 'null'.
+src/save-repository.ts(928,22): error TS2349: This expression is not callable.
+
+root cause: the new private field 'binding' collides with the existing private delete-evidence method binding(scan) in ThreeSlotSaveRepository (TS2300), cascading to null-callable errors at this.binding(scan) call sites.
+failed-command stdout sha256=7ab82bfb570de783e11615a6b79b7eb2dfbeef880cd26dc3b1a9ef3352355aa9
+failed-command stderr sha256=6c97dbd247ffa2c70679266558eecb124b6ba5c6bd519d35f16075228e03cfc5
+full-log sha256=a1d4b2023fa774076db526642428ecf3f2cfd9d7193049ff9282e00cbdaffadb
+no fix was applied and no per-command continuation was attempted (single-shot rule).

@@ -1,0 +1,20 @@
+frozen command list (single execution each; any non-zero stops the round):
+0 r1-00-freeze PASS rc=0 10:23:07Z-10:23:12Z
+1 r1-01-npm-ci PASS rc=0 10:23:23Z-10:23:35Z
+2 r1-02-build-contracts PASS rc=0 10:23:38Z-10:23:42Z
+3 r1-03-build-config PASS rc=0 10:23:45Z-10:23:51Z
+4 r1-04-build-cocos PASS rc=0 10:23:55Z-10:24:15Z
+5 r1-05-build-application FAILED rc=2 10:24:23Z-10:24:35Z -> STOP
+6 r1-06-build-cocos-application NOT_RUN
+7 r1-07-pack-run1 NOT_RUN
+8 r1-08-pack-run2-compare NOT_RUN
+9 r1-09-tests-cp1 NOT_RUN
+10 r1-10-consumer-node-tsc NOT_RUN
+11 r1-11-consumer-cocos-tsc NOT_RUN
+12 r1-12-dist-consumer NOT_RUN
+13 r1-13-dec01-tsc NOT_RUN
+14 r1-14-dec01-compile NOT_RUN
+15 r1-15-dec01-mock NOT_RUN
+16 r1-16-v1-fingerprints NOT_RUN
+17 r1-17-v1-compile-guard NOT_RUN
+18 r1-18-drift-check NOT_RUN

@@ -1,0 +1,11 @@
+=== BUDGET_R1 name=r1-01-npm-ci window_used=10s chosen_timeout=560s (cap900/window_rem=560/stage_rem=2088)
+=== WATCHDOG START 2026-12-17T10:23:23Z timeout_s=560 wd=<iso-root>\repo ===
+=== CMD: npm ci
+=== job_created kill_on_close=1
+=== root_pid=17512 assigned_to_job=1
+=== command_exited rc=0 elapsed_s=12
+=== WATCHDOG END command_completed rc=0 elapsed_s=12
+=== COMMAND STDOUT ===
+
+added 7 packages in 8s
+=== COMMAND STDERR ===

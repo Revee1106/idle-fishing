@@ -1,0 +1,10 @@
+accounting: old CP1 round billed by owner at 1,477 s continuous wall clock; stage total 3,600 s; stage balance before R1 = 2,123 s.
+R1 window: continuous from first item (freeze) to stop, no pause, no reset; executed items consumed 59 s; window used 88 s of 600 s; stage now 1,536 s of 3,600 s (R1 remainder unused, round closed by rule).
+
+stage_ledger (elapsed name rc):
+5 r1-00-freeze rc=0
+12 r1-01-npm-ci rc=0
+4 r1-02-build-contracts rc=0
+6 r1-03-build-config rc=0
+20 r1-04-build-cocos rc=0
+12 r1-05-build-application rc=2

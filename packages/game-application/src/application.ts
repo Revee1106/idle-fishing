@@ -11,7 +11,7 @@ import type {
   ApplicationApi, ApplicationNotice, ApplicationUpdate, ApplicationUpdateReason, AdTarget, Command, CommandEnvelope,
   CommandReply, ConfigSnapshot, DeleteChallenge, ErrorCode, GameState, Id, LoadResult, Ms, Nat, OfflineAccumulator,
   PersistenceView, ReadApi, RecoverSaveRequest, RecoveryResult, Result, RunState, SaveFailure, SaveIdentity,
-  StartNewGameReply,
+  StartNewGameReply, Version,
 } from '@idle-fishing/contracts';
 import { initializeState, resumeFishing, sameVersion, validateCommand } from '@idle-fishing/game-core/engine';
 import { CoreFault } from '@idle-fishing/game-core/faults';
@@ -140,6 +140,26 @@ export class GameApplication implements ApplicationApi {
     }
     if (typeof options.storageDomain !== 'string' || options.storageDomain.length === 0) {
       throw new Error('the storage domain identity is required');
+    }
+    // CP1-R1: a V2 configuration opens only through the trusted bound assembly
+    // (physical root, repository domain, application domain, lock and activated
+    // version proven together); generic entries cannot bypass it.
+    let activeVersion: Version | null = null;
+    try {
+      activeVersion = options.versions.current().version;
+    } catch {
+      activeVersion = null;
+    }
+    if (activeVersion !== null && activeVersion.schemaVersion >= 2) {
+      const usage = options.usage ?? 'RELEASE';
+      if (usage !== 'DEVELOPMENT' && usage !== 'AUTOMATED_TEST') {
+        throw new Error('V2 applications require an explicit DEVELOPMENT or AUTOMATED_TEST usage');
+      }
+      const bound = options.save instanceof ThreeSlotSaveRepository ? options.save.boundVersion() : null;
+      if (bound === null || bound.schemaVersion !== activeVersion.schemaVersion ||
+          bound.configVersion !== activeVersion.configVersion || bound.engineVersion !== activeVersion.engineVersion) {
+        throw new Error('V2 applications require the bound filter assembly entry');
+      }
     }
     if (options.lifecycle) {
       options.lifecycle.subscribe((event) => {
@@ -1384,6 +1404,16 @@ export interface PersistentGameApplicationOptions extends Omit<GameApplicationOp
 }
 
 export function createPersistentGameApplication(options: PersistentGameApplicationOptions): GameApplication {
+  let activeVersion: Version | null = null;
+  try {
+    activeVersion = options.versions.current().version;
+  } catch {
+    activeVersion = null;
+  }
+  if (activeVersion !== null && activeVersion.schemaVersion >= 2) {
+    // CP1-R1: the generic persistent entry never serves a V2 domain.
+    throw new Error('V2 domains require the bound filter assembly entry (createFilterBoundPersistentApplication)');
+  }
   const save = new ThreeSlotSaveRepository({
     ...options.storage, versions: options.versions, domain: options.storageDomain,
     newId: () => options.identity.newId(), usage: options.usage, migration: options.migration,

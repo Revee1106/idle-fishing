@@ -1,7 +1,9 @@
 /**
- * V02 · location/domain/lock binding proven before file access, two disposable
- * real three-slot domains, new/reopen/delete/explicit-recreate, and the legacy
- * domain byte-for-byte untouched with zero app-side access.
+ * V02 · location/domain/lock/activation binding proven before file access,
+ * two disposable real three-slot domains EACH running the full create → reopen
+ * → delete → explicit-recreate loop, rejection comparisons with zero business
+ * file calls, and the legacy domain byte-identical with a zero-operation
+ * counter on its own port (verifier reads go through the filesystem instead).
  */
 import assert from 'node:assert/strict';
 import { mkdtemp } from 'node:fs/promises';
@@ -10,17 +12,17 @@ import { join } from 'node:path';
 import test from 'node:test';
 import type { FilePort } from '@idle-fishing/contracts';
 import { createProductionFishingEngine } from '../../../../packages/game-core/src/engine/index.ts';
-import { ThreeSlotSaveRepository, type GameApplication } from '../../../../packages/game-application/src/index.ts';
+import { ThreeSlotSaveRepository } from '../../../../packages/game-application/src/index.ts';
 import {
   canonicalDomainLocation, createFilterBoundPersistentApplication, createFilterSaveBinding,
   resetFilterSaveBindingRegistry,
 } from '../../../../packages/game-application/src/filter-save-binding.ts';
 import {
   SIX_DOMAIN_FILES, V2_VERSION, clockAt, countingFiles, disposeDirectory, identityProvider, openDirectoryStore,
-  snapshotDirectory, unwrap, v1Initial, v2Pack, versionsV1, versionsV2,
+  snapshotDirectory, unwrap, v1Initial, v2Pack, versionsV1, versionsV2, versionsV2RegisteredV1Active,
 } from './fixtures.ts';
 
-const base = () => mkdtemp(join(process.env.IFTF_CP1_WORKDIR ?? tmpdir(), 'iftf-cp1-'));
+const base = () => mkdtemp(join(process.env.IFTF_CP1_WORKDIR ?? tmpdir(), 'iftf-cp1r1-'));
 
 function throwingPort(): FilePort {
   const boom = () => { throw new Error('binding must reject before any file access'); };
@@ -39,7 +41,7 @@ test('V02-1: canonical locations unify aliases and refuse unprovable forms', () 
   assert.notEqual(canonicalDomainLocation('E:\\A\\b'), canonicalDomainLocation('E:\\A\\bc'), 'segment boundary matters');
 });
 
-test('V02-2: binding matrix — mismatches, aliases, overlaps, escapes and lock absence reject before file access', async () => {
+test('V02-2: binding matrix — mismatches, aliases, overlaps, escapes, lock, domain and activation reject before file access', async () => {
   const dir = await base();
   const a = join(dir, 'domain-a');
   const b = join(dir, 'domain-b');
@@ -123,101 +125,116 @@ test('V02-2: binding matrix — mismatches, aliases, overlaps, escapes and lock 
     );
     assert.equal(v1Version.ok, false);
     if (!v1Version.ok) assert.equal(v1Version.error.code, 'VERSION_UNSUPPORTED');
+
+    // The application domain must equal the adapter/repository domain.
+    const appDomainMismatch = createFilterBoundPersistentApplication({
+      versions: versionsV2(),
+      engine: createProductionFishingEngine(),
+      storageDomain: 'dom-other',
+      usage: 'AUTOMATED_TEST',
+      clock: clockAt(0),
+      identity: identityProvider,
+      adapter: { physicalRoot: storeA.directory, files: throwingPort(), domain: 'dom-a', lock: storeA.lock },
+      controlled: { newRoot: storeA.directory },
+      expectedVersion: { ...V2_VERSION },
+    });
+    assert.equal(appDomainMismatch.ok, false);
+    if (!appDomainMismatch.ok) assert.equal(appDomainMismatch.error.detail, 'DOMAIN_APP_REPOSITORY_MISMATCH');
+
+    // The activated version must equal the bound version.
+    const wrongActive = createFilterBoundPersistentApplication({
+      versions: versionsV2RegisteredV1Active(),
+      engine: createProductionFishingEngine(),
+      storageDomain: 'dom-a',
+      usage: 'AUTOMATED_TEST',
+      clock: clockAt(0),
+      identity: identityProvider,
+      adapter: { physicalRoot: storeA.directory, files: throwingPort(), domain: 'dom-a', lock: storeA.lock },
+      controlled: { newRoot: storeA.directory },
+      expectedVersion: { ...V2_VERSION },
+    });
+    assert.equal(wrongActive.ok, false);
+    if (!wrongActive.ok) assert.equal(wrongActive.error.code, 'VERSION_UNSUPPORTED');
   } finally {
     resetFilterSaveBindingRegistry();
     await disposeDirectory(dir);
   }
 });
 
-test('V02-3: two disposable domains — first-empty create, reopen, delete and explicit recreate on real files', async () => {
+test('V02-3: two disposable domains — each runs create, reopen, delete and explicit recreate on real files', async () => {
   const dir = await base();
   const domains = [join(dir, 'd1'), join(dir, 'd2')];
   resetFilterSaveBindingRegistry();
   const pack = v2Pack('AUTOMATED_TEST');
+  const opened: Array<{
+    store: Awaited<ReturnType<typeof openDirectoryStore>>;
+    counts: ReturnType<typeof countingFiles>;
+  }> = [];
+  const openApp = (store: Awaited<ReturnType<typeof openDirectoryStore>>, domainName: string, files: FilePort) =>
+    createFilterBoundPersistentApplication({
+      versions: versionsV2(),
+      engine: createProductionFishingEngine(),
+      storageDomain: domainName,
+      usage: 'AUTOMATED_TEST',
+      clock: clockAt(pack.config.world.anchorRealMs),
+      identity: identityProvider,
+      adapter: { physicalRoot: store.directory, files, domain: domainName, lock: store.lock },
+      controlled: { newRoot: store.directory },
+      expectedVersion: { ...V2_VERSION },
+    });
   try {
-    const opened: Array<{
-      store: Awaited<ReturnType<typeof openDirectoryStore>>;
-      app: GameApplication;
-      counts: ReturnType<typeof countingFiles>;
-    }> = [];
     for (const [index, location] of domains.entries()) {
       const store = await openDirectoryStore(location);
       assert.deepEqual(await store.files.list(''), [], 'first use is a genuinely empty directory');
       const counts = countingFiles(store.files);
-      const created = createFilterBoundPersistentApplication({
-        versions: versionsV2(),
-        engine: createProductionFishingEngine(),
-        storageDomain: `cp1-dom-${index}`,
-        usage: 'AUTOMATED_TEST',
-        clock: clockAt(pack.config.world.anchorRealMs),
-        identity: identityProvider,
-        adapter: { physicalRoot: store.directory, files: counts.files, domain: `cp1-dom-${index}`, lock: store.lock },
-        controlled: { newRoot: store.directory },
-        expectedVersion: { ...V2_VERSION },
-      });
+      const domainName = `cp1-dom-${index}`;
+
+      // 1) Create on the first empty directory.
+      const created = openApp(store, domainName, counts.files);
       assert.equal(created.ok, true);
-      if (!created.ok) continue;
-      const { app, binding } = created.data;
-      assert.equal(binding.physicalRoot, store.directory.toLowerCase());
-      const initialized = unwrap(await app.initialize());
+      if (!created.ok) throw new Error(JSON.stringify(created.error));
+      const initialized = unwrap(await created.data.app.initialize());
       assert.equal(initialized.state, 'RUNNING');
-      const first = app.read.catchFilter();
-      assert.equal(first.ok, true, 'V2 read after real creation');
-      const files = (await store.files.list('')).sort();
-      assert.equal(files.every(name => SIX_DOMAIN_FILES.includes(name)), true, 'only whitelisted file names');
-      assert.deepEqual(files, ['save_generation.json', 'save_history_meta.json', 'save_slot_0.json'],
+      assert.equal(created.data.app.read.catchFilter().ok, true, 'V2 read after real creation');
+      assert.equal(created.data.binding.domain, domainName);
+      assert.equal(created.data.binding.physicalRoot, store.directory.toLowerCase());
+      const creationFiles = (await store.files.list('')).sort();
+      assert.equal(creationFiles.every(name => SIX_DOMAIN_FILES.includes(name)), true, 'only whitelisted file names');
+      assert.deepEqual(creationFiles, ['save_generation.json', 'save_history_meta.json', 'save_slot_0.json'],
         'a first confirmed commit leaves generation, history and the first slot (the tx marker is cleared)');
       const nonFile = counts.calls.filter(call => !SIX_DOMAIN_FILES.includes(call.path));
       assert.deepEqual(nonFile, [], 'the app touches only the six domain files');
-      opened.push({ store, app, counts });
-    }
 
-    // Reopen the first domain with a fresh application instance.
-    const [first] = opened;
-    const reopen = createFilterBoundPersistentApplication({
-      versions: versionsV2(),
-      engine: createProductionFishingEngine(),
-      storageDomain: 'cp1-dom-0',
-      usage: 'AUTOMATED_TEST',
-      clock: clockAt(pack.config.world.anchorRealMs),
-      identity: identityProvider,
-      adapter: { physicalRoot: first.store.directory, files: first.store.files, domain: 'cp1-dom-0', lock: first.store.lock },
-      controlled: { newRoot: first.store.directory },
-      expectedVersion: { ...V2_VERSION },
-    });
-    assert.equal(reopen.ok, true, 'same root and domain re-open idempotently');
-    if (reopen.ok) {
-      unwrap(await reopen.data.app.initialize());
-      assert.deepEqual(reopen.data.app.read.persistence(), first.app.read.persistence());
-    }
+      // 2) Reopen with a fresh application instance.
+      const reopened = openApp(store, domainName, store.files);
+      assert.equal(reopened.ok, true, 'same root and domain re-open idempotently');
+      if (!reopened.ok) throw new Error(JSON.stringify(reopened.error));
+      unwrap(await reopened.data.app.initialize());
+      assert.deepEqual(reopened.data.app.read.persistence(), created.data.app.read.persistence());
+      assert.equal(reopened.data.app.read.catchFilter().ok, true, 'real read after reopen');
 
-    // Delete, then explicit recreate — the tombstone never revives on its own.
-    const challenge = unwrap(await first.app.requestDelete());
-    unwrap(await first.app.confirmDelete(challenge.token));
-    const tombstoneFiles = (await first.store.files.list('')).sort();
-    assert.deepEqual(tombstoneFiles, ['save_generation.json'], 'delete leaves only the generation tombstone');
-    const afterDelete = createFilterBoundPersistentApplication({
-      versions: versionsV2(),
-      engine: createProductionFishingEngine(),
-      storageDomain: 'cp1-dom-0',
-      usage: 'AUTOMATED_TEST',
-      clock: clockAt(pack.config.world.anchorRealMs),
-      identity: identityProvider,
-      adapter: { physicalRoot: first.store.directory, files: first.store.files, domain: 'cp1-dom-0', lock: first.store.lock },
-      controlled: { newRoot: first.store.directory },
-      expectedVersion: { ...V2_VERSION },
-    });
-    assert.equal(afterDelete.ok, true);
-    if (afterDelete.ok) {
-      const initialized = unwrap(await afterDelete.data.app.initialize());
-      assert.equal(initialized.state, 'DELETED', 'a tombstoned domain must load as DELETED, not auto-revive');
+      // 3) Delete — only the tombstone remains; no auto-revival.
+      const challenge = unwrap(await reopened.data.app.requestDelete());
+      unwrap(await reopened.data.app.confirmDelete(challenge.token));
+      assert.deepEqual((await store.files.list('')).sort(), ['save_generation.json'],
+        'delete leaves only the generation tombstone');
+
+      // 4) Explicit recreate with a fresh generation.
+      const afterDelete = openApp(store, domainName, store.files);
+      assert.equal(afterDelete.ok, true);
+      if (!afterDelete.ok) throw new Error(JSON.stringify(afterDelete.error));
+      const deletedState = unwrap(await afterDelete.data.app.initialize());
+      assert.equal(deletedState.state, 'DELETED', 'a tombstoned domain must load as DELETED, not auto-revive');
       const recreated = unwrap(await afterDelete.data.app.startNewGame());
       assert.equal(recreated.state, 'RUNNING');
-      const files = (await first.store.files.list('')).sort();
-      assert.equal(files.every(name => SIX_DOMAIN_FILES.includes(name)), true, 'only whitelisted file names after recreate');
-      assert.deepEqual(files, ['save_generation.json', 'save_history_meta.json', 'save_slot_0.json'],
+      const recreatedFiles = (await store.files.list('')).sort();
+      assert.equal(recreatedFiles.every(name => SIX_DOMAIN_FILES.includes(name)), true,
+        'only whitelisted file names after recreate');
+      assert.deepEqual(recreatedFiles, ['save_generation.json', 'save_history_meta.json', 'save_slot_0.json'],
         'explicit recreate rebuilds the real domain files');
+      opened.push({ store, counts });
     }
+    assert.equal(opened.length, 2, 'both disposable domains completed the full loop');
   } finally {
     resetFilterSaveBindingRegistry();
     for (const location of domains) await disposeDirectory(location);
@@ -225,7 +242,7 @@ test('V02-3: two disposable domains — first-empty create, reopen, delete and e
   }
 });
 
-test('V02-4: legacy domain is byte-identical afterwards and the app never reaches it', async () => {
+test('V02-4: legacy domain keeps zero operations and identical bytes while the bound domain works', async () => {
   const dir = await base();
   const oldDir = join(dir, 'legacy-v1');
   const newDir = join(dir, 'v2');
@@ -239,8 +256,9 @@ test('V02-4: legacy domain is byte-identical afterwards and the app never reache
     });
     assert.equal((await v1repo.beginEpoch('epoch.legacy')).ok, true);
     assert.equal((await v1repo.commit(v1Initial('epoch.legacy'), null)).kind, 'COMMITTED');
-    const before = await snapshotDirectory(v1store.directory);
+    const before = await snapshotDirectory(v1store.directory); // verifier-side fs read, counted separately
     assert.equal(Object.keys(before.files).length > 0, true);
+    const legacyCalls = countingFiles(v1store.files);
 
     // V2 application bound to the new root, with the legacy root declared.
     const store = await openDirectoryStore(newDir);
@@ -258,12 +276,13 @@ test('V02-4: legacy domain is byte-identical afterwards and the app never reache
       expectedVersion: { ...V2_VERSION },
     });
     assert.equal(created.ok, true);
-    if (created.ok) {
-      unwrap(await created.data.app.initialize());
-      assert.equal(created.data.app.read.catchFilter().ok, true);
-    }
+    if (!created.ok) throw new Error(JSON.stringify(created.error));
+    unwrap(await created.data.app.initialize());
+    assert.equal(created.data.app.read.catchFilter().ok, true);
 
-    // Verifier-side independent snapshot: legacy domain unchanged in bytes and listing.
+    // Zero operations on the legacy port: no read, enumerate, write or delete.
+    assert.deepEqual(legacyCalls.calls, [], 'not one legacy-domain file operation in any direction');
+    // Independent snapshot: legacy domain unchanged in bytes and listing.
     const after = await snapshotDirectory(v1store.directory);
     assert.deepEqual(after.listing, before.listing, 'legacy listing unchanged');
     assert.deepEqual(after.files, before.files, 'legacy bytes unchanged');

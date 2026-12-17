@@ -13,10 +13,13 @@ import {
   computeCollectionDigests, computeContentHash, ConfigVersionResolver, V2_IDENTITY, validateConfig,
 } from '../../../../packages/game-config/src/index.ts';
 import { createProductionFishingEngine, initializeState } from '../../../../packages/game-core/src/engine/index.ts';
-import { createPersistentGameApplication, ThreeSlotSaveRepository } from '../../../../packages/game-application/src/index.ts';
+import { createGameApplication, createPersistentGameApplication, ThreeSlotSaveRepository } from '../../../../packages/game-application/src/index.ts';
 import {
-  V1_PATHS, V2_PATHS, V2_VERSION, clockAt, identityProvider, memoryLock, memoryStore, readJson, readText,
-  unwrap, v1Pack, v2Pack, versionsV2, versionsV1,
+  createFilterBoundPersistentApplication, resetFilterSaveBindingRegistry,
+} from '../../../../packages/game-application/src/filter-save-binding.ts';
+import {
+  V1_PATHS, V2_PATHS, V2_VERSION, clockAt, identityProvider, makeBoundRepo, memoryLock, memoryStore, readJson, readText,
+  unboundRepo, unwrap, v1Initial, v1Pack, v2Pack, versionsMixed, versionsV2, versionsV1,
 } from './fixtures.ts';
 
 const V1_FINGERPRINTS: ReadonlyArray<readonly [string, string]> = [
@@ -180,23 +183,24 @@ test('V01-5: resolver layer — V2 registers only under approved usage and exact
     'same triple with different frozen content must not re-register');
 });
 
-test('V01-6: application init layer — positive V2 boot and usage swap denial', async () => {
-  const versions = versionsV2();
+test('V01-6: application layer — bound boot only; generic entries and usage swaps are refused', async () => {
   const pack = v2Pack('AUTOMATED_TEST');
-  const store = memoryStore();
-  let tick = pack.config.world.anchorRealMs;
-  const app = createPersistentGameApplication({
-    versions,
+  const created = createFilterBoundPersistentApplication({
+    versions: versionsV2(),
     engine: createProductionFishingEngine(),
-    storage: { files: store.files, lock: memoryLock() },
     storageDomain: 'cp1-app',
     usage: 'AUTOMATED_TEST',
-    clock: { wallNowMs: () => tick++, monotonicNowMs: () => 0 },
+    clock: clockAt(pack.config.world.anchorRealMs),
     identity: identityProvider,
+    adapter: { physicalRoot: 'E:\\synthetic-host\\cp1-app', files: memoryStore().files, domain: 'cp1-app', lock: memoryLock() },
+    controlled: { newRoot: 'E:\\synthetic-host\\cp1-app' },
+    expectedVersion: { ...V2_VERSION },
   });
-  const initialized = await app.initialize();
+  assert.equal(created.ok, true);
+  if (!created.ok) throw new Error(JSON.stringify(created.error));
+  const initialized = await created.data.app.initialize();
   assert.equal(unwrap(initialized).state, 'RUNNING');
-  const read = app.read.catchFilter();
+  const read = created.data.app.read.catchFilter();
   assert.equal(read.ok, true);
   if (read.ok) {
     assert.deepEqual(read.data.limits, { ...V2_IDENTITY.catchFilterLimits });
@@ -206,30 +210,62 @@ test('V01-6: application init layer — positive V2 boot and usage swap denial',
     assert.equal(read.data.reservedSlots, 0);
   }
 
-  // Usage swap: a pack verified under AUTOMATED_TEST cannot be served by a
-  // RELEASE-usage application even if the resolver was built elsewhere.
-  const releaseApp = createPersistentGameApplication({
+  // The generic persistent entry refuses a V2 configuration outright.
+  assert.throws(() => createPersistentGameApplication({
     versions: versionsV2(),
     engine: createProductionFishingEngine(),
     storage: { files: memoryStore().files, lock: memoryLock() },
-    storageDomain: 'cp1-app-release',
+    storageDomain: 'cp1-generic',
+    usage: 'AUTOMATED_TEST',
+    clock: clockAt(pack.config.world.anchorRealMs),
+    identity: identityProvider,
+  }), /bound filter assembly/, 'generic V2 boot must refuse');
+
+  // A V2 save port that is not the bound repository is refused by the constructor.
+  assert.throws(() => createGameApplication({
+    versions: versionsV2(),
+    engine: createProductionFishingEngine(),
+    save: unboundRepo(memoryStore(), { domain: 'cp1-generic' }),
+    storageDomain: 'cp1-generic',
+    usage: 'AUTOMATED_TEST',
+    clock: clockAt(pack.config.world.anchorRealMs),
+    identity: identityProvider,
+  }), /bound filter assembly/, 'unbound V2 save port must refuse');
+
+  // A pack verified under AUTOMATED_TEST cannot be served by a RELEASE label.
+  const releaseAttempt = createFilterBoundPersistentApplication({
+    versions: versionsV2(),
+    engine: createProductionFishingEngine(),
+    storageDomain: 'cp1-rel',
     usage: 'RELEASE',
     clock: clockAt(pack.config.world.anchorRealMs),
     identity: identityProvider,
+    adapter: { physicalRoot: 'E:\\synthetic-host\\cp1-rel', files: memoryStore().files, domain: 'cp1-rel', lock: memoryLock() },
+    controlled: { newRoot: 'E:\\synthetic-host\\cp1-rel' },
+    expectedVersion: { ...V2_VERSION },
   });
-  const rejected = await releaseApp.initialize();
-  assert.equal(rejected.ok, false, 'RELEASE app must not boot an experimental V2 pack');
+  assert.equal(releaseAttempt.ok, false, 'RELEASE usage never assembles a V2 domain');
+  if (!releaseAttempt.ok) assert.equal(releaseAttempt.error.code, 'CONFIG_INVALID');
+
+  // The legacy V1 SIMULATOR entry keeps working untouched.
+  const v1pack = v1Pack('SIMULATOR');
+  const v1app = createPersistentGameApplication({
+    versions: versionsV1('SIMULATOR'),
+    engine: createProductionFishingEngine(),
+    storage: { files: memoryStore().files, lock: memoryLock() },
+    storageDomain: 'cp1-v1-generic',
+    usage: 'SIMULATOR',
+    clock: clockAt(v1pack.config.world.anchorRealMs),
+    identity: identityProvider,
+  });
+  assert.equal(unwrap(await v1app.initialize()).state, 'RUNNING', 'V1 SIMULATOR still boots generically');
+  resetFilterSaveBindingRegistry();
 });
 
-test('V01-7: save adoption layer — V2 state commits/loads; missing or mutated identity rejects', async () => {
-  const versions = versionsV2();
+test('V01-7: save adoption layer — bound V2 writes/loads; unbound, cross-version and mutated candidates are refused', async () => {
   const pack = v2Pack('AUTOMATED_TEST');
   const store = memoryStore();
-  const repo = () => new ThreeSlotSaveRepository({
-    domain: 'cp1-adopt', files: store.files, lock: memoryLock(), versions,
-    newId: () => 'token', usage: 'AUTOMATED_TEST', expectedVersion: { ...V2_VERSION },
-  });
-  const writer = repo();
+  const writer = makeBoundRepo(store, { domain: 'cp1-adopt' });
   assert.deepEqual(await writer.load(), { kind: 'EMPTY' });
   assert.equal((await writer.beginEpoch('epoch.cp1')).ok, true);
   const state = initializeState(pack.config, {
@@ -238,27 +274,32 @@ test('V01-7: save adoption layer — V2 state commits/loads; missing or mutated 
   assert.deepEqual(state.fishing.catchFilter, { nextVersion: '1', presets: [], active: { mode: 'OFF' } },
     'V2 initialization must reserve the filter structure');
   assert.deepEqual(await writer.commit(state, null), { kind: 'COMMITTED', revision: '1' });
-  const loaded = await repo().load();
+  const loaded = await makeBoundRepo(store, { domain: 'cp1-adopt' }).load();
   assert.equal(loaded.kind, 'VALID');
   if (loaded.kind === 'VALID') {
     const adopted = loaded.state as typeof state;
     assert.deepEqual(adopted.fishing.catchFilter, { nextVersion: '1', presets: [], active: { mode: 'OFF' } });
   }
 
-  // Adoption denial 1: the V2 config is not registered in the V1-only resolver.
-  const v1Only = versionsV1();
-  const v1Repo = new ThreeSlotSaveRepository({
-    domain: 'cp1-adopt-denied', files: memoryStore().files, lock: memoryLock(), versions: v1Only,
-    newId: () => 'token', usage: 'AUTOMATED_TEST',
-  });
-  assert.equal((await v1Repo.beginEpoch('epoch.cp1')).ok, true);
-  const denied = await v1Repo.commit(state, null);
-  assert.equal(denied.kind, 'FAILED', 'V2 state must not commit without its exact pack');
-  if (denied.kind === 'FAILED') assert.match(denied.detail, /if\.filter\.0\.1\.0|VERSION_UNSUPPORTED/);
+  // An unbound repository can never write a V2 candidate (a bare parameter is
+  // not a credential) and blocks on V2-bearing slots when reading.
+  const emptyStore = memoryStore();
+  const unboundWriter = unboundRepo(emptyStore, { domain: 'cp1-adopt-denied', versions: versionsMixed(), usage: 'AUTOMATED_TEST' });
+  assert.equal((await unboundWriter.beginEpoch('epoch.cp1')).ok, true);
+  const deniedWrite = await unboundWriter.commit(state, null);
+  assert.equal(deniedWrite.kind, 'FAILED', 'unbound V2 commit must fail');
+  if (deniedWrite.kind === 'FAILED') assert.match(deniedWrite.detail, /DOMAIN_BINDING_REQUIRED/);
+  const unboundRead = await unboundRepo(store, { domain: 'cp1-adopt', versions: versionsV2(), usage: 'AUTOMATED_TEST' }).load();
+  assert.equal(unboundRead.kind, 'UNSUPPORTED', 'a V2 slot blocks an unbound domain');
 
-  // Adoption denial 2: a mutated single version field is refused.
+  // A V1 candidate can never enter a bound V2 domain.
+  const v1State = v1Initial();
+  const deniedV1 = await makeBoundRepo(store, { domain: 'cp1-adopt', versions: versionsMixed() }).commit(v1State, '1');
+  assert.equal(deniedV1.kind, 'FAILED', 'V1 must not be written into a bound V2 domain');
+
+  // A mutated single version field is refused at adoption.
   const mutated = structuredClone(state);
   (mutated.version as { engineVersion: string }).engineVersion = 'engine.filter.9.9';
-  const mutatedCommit = await repo().commit(mutated, '1');
+  const mutatedCommit = await makeBoundRepo(store, { domain: 'cp1-adopt', versions: versionsMixed() }).commit(mutated, '1');
   assert.equal(mutatedCommit.kind, 'FAILED', 'mutated triple must not adopt');
 });
