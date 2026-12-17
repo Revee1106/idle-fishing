@@ -1,0 +1,27 @@
+# IF-TRADE-FILTER · 交易过滤与存档隔离专项启动任务书
+
+## IF-TRADE-FILTER-START-01 · 2026-12-17 14:11:18 +08
+
+**状态：仅启动归档与导航登记。不得开工。** 本文件是专项唯一任务入口；历史 SIM 裁决不迁移、不重复裁决。后续授权、变更、交付和证据须按 PM-002/PM-004 在获准路径内留痕。
+
+### 本轮负责人授权与交接
+
+- 负责人 Wenjie Wang 在当前主控对话选择「确认 NONE，授权启动归档和 main 指针」。确认自 SIM `66a971566cfef4787b5115ec54d9372903656914` 和 main `fe2e8f906fb84543c9e86aa822e8231325d2dd91` 至本次接手未同步事项 `NONE`。
+- 当前主控（OpenAI Dot，GitHub 连接器）为本轮唯一写入者。权限仅限从 `025718fb204b07dab2bcfeeaeb6399b07c9edc16` 建 `dev/if-trade-filter`、单独提交本任务书，并在任务书远端读回后仅为本任务向 main 的 `PROJECT_CONTEXT.md` §5.0 指针表追加一行（入口 SHA 为本启动提交）。分别普通非强制更新并远端读回；登记不是合并。未指派工程实现者或独立审核者；未使用外部执行人、子智能体或本地环境。主控底层模型及额度未核实，记 UNKNOWN。
+- 发现基线漂移、路径/所有权冲突、提交范围不符或读回失败，停止受影响步骤；报告实际进度，不补写无授权路径。
+
+### 固定依据
+
+- 规范分支：`dev/if-trade-filter`。唯一建枝父提交：[CONFIG 关闭点](https://github.com/Revee1106/idle-fishing/commit/025718fb204b07dab2bcfeeaeb6399b07c9edc16)。沿用已验收输入，不从 main、SIM、BE-010 或漂移后的分支头建枝。
+- [负责人文稿接受裁决](https://github.com/Revee1106/idle-fishing/blob/66a971566cfef4787b5115ec54d9372903656914/reports/content/IF-CONTENT-P1-SIM/EVENTS.md#L1356)：`IF-CONTENT-P1-SIM-TRADE-R1-B-DOC-ACCEPT-01`。方案 B 固定候选 `aed04578703717cb1595889ea035e1c0eb8115a5`，仅作正式契约映射的文稿依据，R1-BLK-01 仅文稿闭合。
+- 固定文稿：[契约 §5.3 与阶段 1 契约差异](https://github.com/Revee1106/idle-fishing/blob/aed04578703717cb1595889ea035e1c0eb8115a5/reports/content/IF-CONTENT-P1-SIM/TRADE_CONTRACT_CANDIDATE_V0.2_B.md)，SHA-256 `11305fb2ab6ac2c90c1e1425fc79e8a20cd930ab6c93dd140dde71ed3beebd74`；[阶段 1 任务书 R1（B）](https://github.com/Revee1106/idle-fishing/blob/aed04578703717cb1595889ea035e1c0eb8115a5/reports/content/IF-CONTENT-P1-SIM/TRADE_STAGE1_TASK_R1_B.md)，SHA-256 `6cc2c33bd15ec0473c4695284353f8c6fc9104905fdb7221f2d1656e557f2620`。独立定点复核归档 `401f519bedbde3ded1c7b899cdd90d8769571244`。
+- BE-009 冻结基线 `03c64fc6e1057c9cee8c813450d1b43b447384f4`。其为 CONFIG 祖先；全 `packages/game-application/` 目录级零差异、工作区、工具链和实际运行环境留待获授权的 CP0 核验，不以远程比较摘要替代。
+
+### 待批的后续门禁（不是执行授权）
+
+1. 主干导航可恢复后，先审纸面映射：拟新增 `docs/interfaces/24-鱼护过滤与存档隔离.md`（再次核对编号），并同步 `docs/interfaces/contracts.ts` 与 `packages/contracts/src/index.ts`（逐字节一致）。正式映射前为设计、配置、应用、消费者及验收分别确定唯一负责人并授权；纸面差异不等于映射完成。
+2. DEC-01：CP1 同一获批集成窗口落地必填 `ReadApi.catchFilter()`、应用真实投影和必要消费者适配。保持旧 `createReadApi(access)` 调用，V1 就绪显式 `UNSUPPORTED_FEATURE`，V2 从真实状态与配置只读投影。提前核实 `views.ts`、`application.ts`、只读代理、Node/Cocos 入口及 `MockApplicationApi.ts`。待单独授权的 Gemini 才能改前端；不得用空桩、可选接口、断言或跳验。旧生产 Cocos 桥接继续锁定 BE-009，不作为 V2 证据。CP2 才接通 `SET_CATCH_FILTER` 写入。
+3. 保留方案 B、特殊色普通手售的显式整批确认和暂停/恢复边界。V2 仅 DEVELOPMENT/AUTOMATED_TEST，实验包、存档位置、域和锁隔离；不迁移、读写或替换 V1 存档。现有 V1 行为、原 CONFIG 与历史证据受保护，不涉及鱼市、鱼商、原模拟器、BE-010、UI、调参或发布。
+4. 18 组 `V01–V04 / F01–F08 / R01–R06` 全部 `NOT_RUN`；验收等级和预算均未批准。F08 小限额附加用例仍仅 NB-08 建议。未来验证分列 V1 历史回归、当前候选真实 Node/Cocos 产物消费、实际客户端/平台覆盖；后者没执行仍为 `NOT_RUN`。保护玩家资产和核心玩法的必验不得放宽。
+
+**本轮停止线：** 不授权正式契约生效、类型映射、阶段 1 实施、测试、预算、冻结、合并或发布；不改两稿、旧台账、源码、配置、UI 或其他治理文件。
