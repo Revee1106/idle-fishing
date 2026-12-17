@@ -314,3 +314,10 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - 主控 GPT-6.2 独立复核实际 main 0035a9855e0830bfbe553b2bf7391dbdd7f38a0d、规范分支 ee8d0bf552ae0b12073c31bfcefc55dacfc17230、冻结 cd174928024bb7f5373afc8a7f88e4fd475a526e、固定审核候选 8490c0fc482d15e302a58ea4a11422e6e6d05ebc 及双父合并历史；冻结 POLICY blob 8e92deffc3ede6a5133571909fc407c645c6be75 唯一状态行逆转换与候选内容完全一致，原独审 ae6170eaee5414efa568a646096ac8ffa33a7b82 和 R1 复审 e5b018b16785cb0f7580b1c7288e99a17a20b9be 原件不变；合并前 main 至实际 main 仅新增7个本专项文档，既有 PROJECT_CONTEXT 指针不变。负责人明确确认 §17 授权原文真实有效并接受生效结果。保留 §18 已披露的执行前未形成独立主控冻结/合并任务书、归档与交接顺序偏差；不追溯补造、不重新审核/冻结/合并，不将本次接受视为未来跳过任务书或接手门禁的先例。DeepSeek 宿主实际 DeepSeek-Flash，子版本及额度 UNKNOWN，已报告停止，主控未检查其本机。Gemini 复审结束。PM-004_FINAL_PASS / FROZEN / EFFECTIVE / CLOSEOUT；所有历史裁决、NOT_RUN、观察、延期及未关闭事项保留。
 - 本次仅追加本 TASK.md 作为规范分支唯一权威收尾事件，主控明确获授权直接执行短事务以避免额外交接；不修改 POLICY、冻结原件或 main（已生效 main 仍可经现有持久指针恢复本最新事件），不创建 tag。本次独立读回以 Git 历史为准；无已知未同步关键治理变更之外推，不将未核查本地状态冒称已核查。
 - P1 仅授权主控产品规则/最小真实内容与成长体系设计，非代码实施、非正式配置改动、非冻结/独审/合并授权。拟独立设计任务入口及固定依赖按 PM-002 与当前 PM-004 制定，具体内容待负责人确认；不得将本事件当作新业务实现任务书。BE-010 3337c9303d2f4107d13264f8287f83fd6443ceda 继续暂停。
+
+
+## 21. 2026-12-17 Asia/Shanghai · PM-004 调度补充候选登记（PM-004-DISPATCH-ADDENDUM-CANDIDATE-01）
+
+- 负责人在主控对话提出项目设定第 9 节调度补充，GitHub 对应 PM-004 G5。于 2026-12-17 13:21:02 +08 回复「确认 NONE，授权候选归档」；自 `87e9d80cea5afb18489f2175b4a85d0019a1acca` 至本次接手未同步事项 `NONE`。
+- 唯一写入者为 OpenAI Dot（当前主控对话，直接使用 GitHub 连接器；底层模型、实例及额度未核实，记 `UNKNOWN`）。白名单：新增 [DISPATCH_ADDENDUM_CANDIDATE.md](DISPATCH_ADDENDUM_CANDIDATE.md)，仅在本 TASK.md 末尾追加本事件和索引。
+- 本分支候选归档前实际 HEAD 为 `87e9d80cea5afb18489f2175b4a85d0019a1acca`，main 核验点为 `0aa69bb6def04c666a94092d2dec12091864bca7`。候选所在提交由本事件的 Git 历史定位。未修改冻结 POLICY.md、main、历史审核原件或业务文件；未建枝、未运行工程、未冻结或合并。候选尚未生效，独立审核人未任命，下一步等待负责人单独授权独立审核。
