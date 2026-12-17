@@ -335,3 +335,9 @@ PM-004 启动归档仅含本文件；正式候选拟限定于本目录新增 POL
 - **独审归档。** [Gemini 4 Neon（High）在线只读独立审核报告](DISPATCH_ADDENDUM_INDEPENDENT_REVIEW.md)，blob `c95e9924f5aae55c6f8e8ee302b88320b0580c51`。按附件正式标题起至末尾原样归档正文，不包含工具输出和标题前导语；引用 PM-004-DISPATCH-ADDENDUM-REVIEW-AUTH-01。报告注明独立性、在线开审核验及审核者本次交接 NONE；结果「可提交裁决」，零阻断、四项非阻断，构建、测试及未执行项继续为 `NOT_RUN`。
 - **负责人裁决。** 接受固定候选 `32b21a9cc152485bd570d02d7f4de79b84e00520` 的 [调度补充候选](DISPATCH_ADDENDUM_CANDIDATE.md)（blob `a841ec41ac42eef210c5e5293a8c19b2e08ff608`）及报告四项非阻断观察：NB-01 冻结升格白名单尚未定义；NB-02 保留负责人确认后续型号的弹性；NB-03 连续会话不重复确认不免写前核验、远端独立读回及必要重新交接；NB-04 保留完整 UI 授权边界和 GitHub 权威口径。不退回返修；冻结路径尚待单独授权，不在本轮推断升格白名单。
 - **状态与边界。** 已接受候选不等于生效。未授权冻结、合并、改候选、改冻结规范或 main，未建枝、未运行工程或启动任何业务。仅在 `docs/pm-004` 以 `ff3ab89c6898057e70ff5e3860895dc2e407649f` 为唯一父提交正常提交，非强制更新并远端读回。下一步停待负责人另批冻结及其路径；合并和生效另行核验和授权。
+
+## 24. 2026-12-17 Asia/Shanghai · PM-004 调度补充零改动冻结（PM-004-DISPATCH-ADDENDUM-FROZEN-01）
+
+- **授权及交接。** 负责人在 13:46:25 +08 回复「确认 NONE，授权零改动冻结」，确认自 `d35e210f523866ed68a12030dd8e460d80dbaca3` 至当次接手未同步事项 `NONE`。实际唯一写入者 OpenAI Dot（GitHub 连接器；实际底层模型、实例及额度 UNKNOWN）。
+- **冻结依据与方式。** 固定候选 `32b21a9cc152485bd570d02d7f4de79b84e00520` / blob `a841ec41ac42eef210c5e5293a8c19b2e08ff608`，依 Gemini 独审原文和 §23 负责人接受（`d35e210f523866ed68a12030dd8e460d80dbaca3`）进行零改动冻结。新增 [DISPATCH_ADDENDUM_FROZEN_BASELINE.md](DISPATCH_ADDENDUM_FROZEN_BASELINE.md) 并仅追加本索引；原候选、报告与 POLICY.md 均不变，不作文本升格。四项非阻断观察原样保留。
+- **停点。** 仅在 `docs/pm-004` 完成正常非强制提交并独立远端读回；冻结提交以实际 Git 历史为准。不改 main、不合并、不宣布生效、不运行工程或开启业务。合并须负责人另行授权。
