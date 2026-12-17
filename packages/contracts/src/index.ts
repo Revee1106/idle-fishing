@@ -77,7 +77,7 @@ export interface GrowthRules {nextLevelA:number;nextLevelB:number;failRatio:Rati
 export interface EconomyRules {minSaleGold:Nat;resetInitialGold:Nat;resetMultiplier:number;resetCapGold:Nat;freeResetCount:number;freeResetMaxLevel:Nat}
 export interface OfflineRules {tiers:{minLevel:Nat;allowanceMs:Ms}[];maxMs:Ms}
 export interface AdsRules {speedMultiplier:number;speedDurationMs:Ms;speedDailyLimit:number;extensionMs:Ms;extensionDailyLimit:number;goldRate:Ratio;goldCap:Nat;goldClaimWindowMs:Ms;requestTimeoutMs:Ms;baitSupply:Dict<{count:Nat;quotaGroup:Id;dailyLimit:number}>;resetDailyLimit:number;quotaTimezoneOffsetMinutes:number}
-export interface GameConfig {version:Version;cosmetics:Dict<{id:Id;kind:'TITLE'|'AVATAR_FRAME'|'DECOR';nameKey:Id}>;contentHash:Id;experiment:boolean;initial:{regionId:Id;positionId:Id;rodId:Id;lineId:Id;freeBaitId:Id;warehouseTierId:Id;slotTierId:Id;gold:Nat};attributes:AttributeRules;admission:{lineReserve:Ratio};timing:TimingRules;probability:ProbabilityRules;capture:CaptureRules;growth:GrowthRules;economy:EconomyRules;offline:OfflineRules;ads:AdsRules;persistence:{autoSaveIntervalMs:Ms;checkpointMaxNodes:number;deleteConfirmMs:Ms;clockToleranceMs:Ms};inventory:{baitStockLimit:Nat;maxBatch:number;maxPageSize:number;maxEventSteps:number;maxLedgerEntries:number;maxRecentSettlements:number;maxClosedReports:number};world:{anchorRealMs:Ms;anchorGameMs:Ms;speed:12;dayPhases:DayPhase[]};rods:Dict<RodDef>;lines:Dict<LineDef>;baits:Dict<BaitDef>;regions:Dict<RegionDef>;positions:Dict<PositionDef>;populations:Dict<PopulationDef>;species:Dict<SpeciesDef>;weather:Dict<WeatherProfile>;environment:Dict<EnvironmentProfile>;events:Dict<EventDef>;pity:Dict<PityDef>;discoveries:Dict<DiscoveryDef>;achievements:Dict<AchievementDef>;rewards:Dict<RewardDef>;offers:Dict<ShopOffer>;warehouse:Dict<WarehouseTier>;slots:Dict<SlotTier>;tanks:Dict<TankType>}
+export interface GameConfig {version:Version;cosmetics:Dict<{id:Id;kind:'TITLE'|'AVATAR_FRAME'|'DECOR';nameKey:Id}>;contentHash:Id;experiment:boolean;initial:{regionId:Id;positionId:Id;rodId:Id;lineId:Id;freeBaitId:Id;warehouseTierId:Id;slotTierId:Id;gold:Nat};attributes:AttributeRules;admission:{lineReserve:Ratio};timing:TimingRules;probability:ProbabilityRules;capture:CaptureRules;growth:GrowthRules;economy:EconomyRules;offline:OfflineRules;ads:AdsRules;persistence:{autoSaveIntervalMs:Ms;checkpointMaxNodes:number;deleteConfirmMs:Ms;clockToleranceMs:Ms};inventory:{baitStockLimit:Nat;maxBatch:number;maxPageSize:number;maxEventSteps:number;maxLedgerEntries:number;maxRecentSettlements:number;maxClosedReports:number;catchFilterLimits?:CatchFilterLimits};world:{anchorRealMs:Ms;anchorGameMs:Ms;speed:12;dayPhases:DayPhase[]};rods:Dict<RodDef>;lines:Dict<LineDef>;baits:Dict<BaitDef>;regions:Dict<RegionDef>;positions:Dict<PositionDef>;populations:Dict<PopulationDef>;species:Dict<SpeciesDef>;weather:Dict<WeatherProfile>;environment:Dict<EnvironmentProfile>;events:Dict<EventDef>;pity:Dict<PityDef>;discoveries:Dict<DiscoveryDef>;achievements:Dict<AchievementDef>;rewards:Dict<RewardDef>;offers:Dict<ShopOffer>;warehouse:Dict<WarehouseTier>;slots:Dict<SlotTier>;tanks:Dict<TankType>}
 export interface Selection {regionId:Id;positionId:Id;rodId:Id;lineId:Id;baitId:Id}
 export type FishPredicate = {type:'SPECIES'|'COLOR';ids:Id[]}|{type:'RARITY';values:Rarity[]}|{type:'GRADE';values:Grade[]}|{type:'WEIGHT';minG?:Gram;maxG?:Gram}|{type:'FIRST_SPECIES'|'FIRST_REGION'|'FIRST_COLOR'|'NEW_RECORD'};
 export interface FishRule {id:Id;enabled:boolean;predicate:FishPredicate}
@@ -89,8 +89,8 @@ export interface Combat {sustainN:number;burstExtraN:number;hookDifficulty:numbe
 export interface FightNode {id:Id;work:Nat;kind:'SUSTAIN'|'BURST'|'OPERATION'|'STRENGTH'|'HOOK'|'COMPLETE';failure?:Failure;loadN?:number}
 export interface FightPlan {baseWork:Nat;extraWork:Nat;totalWork:Nat;physicalPass:boolean;successProbability:Ratio;nodes:FightNode[];cursor:number}
 export interface WorkState {done:Nat;required:Nat;activeMs:Ms;emptyMs:Ms}
-export interface Attempt {id:Id;seq:Nat;activeElapsedMs:Ms;encounterKey?:Id;cast:CastSnapshot;phase:'CASTING'|'WAITING'|'FIGHTING'|'SETTLING';work:WorkState;baitDebitKey:Id;fish?:PlannedFish;fight?:FightPlan;replacementEventId?:Id;outcome?:Outcome;failure?:Failure;settled:boolean}
-export interface FishingState {enabled:boolean;phase:Phase;pausedFrom?:Exclude<Phase,'PAUSED'>;pauseReason?:PauseReason;attempt?:Attempt;prepare?:{work:WorkState;cast:CastSnapshot;outcome:Outcome;failure?:Failure};selection:Selection;preferredBaitId:Id;lastSelectionByRegion:Dict<Selection>;policies:Policies;nextAttemptSeq:Nat;lastTerminalAttemptSeq:Nat}
+export interface Attempt {id:Id;seq:Nat;activeElapsedMs:Ms;encounterKey?:Id;cast:CastSnapshot;phase:'CASTING'|'WAITING'|'FIGHTING'|'SETTLING';work:WorkState;baitDebitKey:Id;fish?:PlannedFish;fight?:FightPlan;replacementEventId?:Id;outcome?:Outcome;failure?:Failure;settled:boolean;filterAtCast?:AppliedFilter}
+export interface FishingState {enabled:boolean;phase:Phase;pausedFrom?:Exclude<Phase,'PAUSED'>;pauseReason?:PauseReason;attempt?:Attempt;prepare?:{work:WorkState;cast:CastSnapshot;outcome:Outcome;failure?:Failure};selection:Selection;preferredBaitId:Id;lastSelectionByRegion:Dict<Selection>;policies:Policies;nextAttemptSeq:Nat;lastTerminalAttemptSeq:Nat;catchFilter?:CatchFilterState}
 export interface CatchFlags {firstSpecies:boolean;firstRegion:boolean;firstColor:boolean;newRecord:boolean}
 export interface CatchArchive {id:Id;rarityAtCatch:Rarity;fish:PlannedFish;cast:CastSnapshot;catchAt:Ms;catchEnvironment:EnvironmentSnapshot;flags:CatchFlags;
   /** 仅内部持久化；不进入公开投影。字段缺失表示历史关联未知，必须保守保留。 */
@@ -120,7 +120,49 @@ export interface AdState {speedUntil:Ms;speedMultiplier:number;nextOfflineExtens
 export interface RegionEnvironment {regionId:Id;configVersion:Id;weatherId:Id;nextWeatherAt:Ms;active:{eventId:Id;startAt:Ms;endAt:Ms}[];nextChecks:Dict<Ms>}
 export interface RngState {algorithm:'XOSHIRO128SS_V1';streams:Dict<[number,number,number,number]>}
 export interface GameState {version:Version;rootSeed:number;playerId:Id;saveEpoch:Id;cursorMs:Ms;stateRevision:Nat;level:Nat;xpInLevel:Nat;totalXp:Nat;unspentPoints:Nat;totalPointsGranted:Nat;allocated:Stats;paidResets:Nat;freeResetsUsed:number;gold:Nat;ownedRods:Id[];ownedLines:Id[];ownedReusableBaits:Id[];baitStock:Dict<Nat>;unlockedRegions:Id[];discoveredPositions:Id[];discoveries:Id[];discoveryLog:Dict<{at:Ms;sourceId:Id;archiveId?:Id}>;achievements:Id[];cosmetics:Id[];claims:Id[];pity:Dict<Nat>;fishing:FishingState;fish:Dict<FishInstance>;archives:Dict<CatchArchive>;records:Dict<RecordEntry>;recordHistory:{scopeKey:Id;kind:'MIN'|'MAX';archiveId:Id;at:Ms}[];warehouseTierId:Id;slotTierId:Id;tanks:Dict<TankInstance>;stats:Aggregate;ledger:GoldEntry[];recentSettlements:AttemptSettlement[];environment:Dict<RegionEnvironment>;rng:RngState;offline?:OfflineSession;reports:Dict<OfflineReport>;ads:AdState;clock:{lastWallMs:Ms;highWaterMs:Ms};nextObjectSeq:Nat;lastClientCommandSeq:Nat;lastCommandReceipt?:{seq:Nat;requestHash:Id;reply:Result<CommandReply>}}
-export type ErrorCode = 'INVALID_ARGUMENT'|'NOT_FOUND'|'LOCKED'|'NOT_OWNED'|'ALREADY_OWNED'|'INSUFFICIENT_GOLD'|'INSUFFICIENT_POINTS'|'INVALID_SELECTION'|'LINE_TOO_SHORT'|'CAST_TOO_FAR'|'DEPTH_TOO_DEEP'|'NO_BAIT'|'STOCK_LIMIT'|'WAREHOUSE_FULL'|'FISH_PROTECTED'|'PENDING_FISH'|'TANK_INCOMPATIBLE'|'TANK_FULL'|'NO_TANK_SLOT'|'NOT_NEXT_TIER'|'NO_CHANGE'|'NOT_RUNNING'|'BUSY'|'STALE_REVISION'|'STALE_COMMAND'|'COMMAND_CONFLICT'|'AD_UNAVAILABLE'|'AD_LIMIT'|'AD_EXPIRED'|'AD_IN_PROGRESS'|'ALREADY_CLAIMED'|'CLOCK_ERROR'|'CONFIG_INVALID'|'VERSION_UNSUPPORTED'|'SAVE_CORRUPT'|'SAVE_IO'|'SAVE_UNCERTAIN'|'MIGRATION_FAILED'|'NUMERIC_LIMIT'|'EVENT_LIMIT'|'INVARIANT_VIOLATION'|'CONFIRM_REQUIRED'|'UNSUPPORTED_FEATURE';
+export type CatchColor =
+  | { kind: 'NORMAL' | 'SPECIAL' }
+  | { kind: 'ONLY'; ids: Id[] };
+export interface KeepRule {
+  rarityAtLeast?: Rarity;
+  minG?: Gram;
+  maxG?: Gram;
+  color?: CatchColor;
+  speciesIds?: Id[];
+}
+export interface FilterBody { protectSpecial: boolean; rules: KeepRule[] }
+export interface SavedFilter { slot: number; version: Nat; body: FilterBody }
+export type AppliedFilter =
+  | { mode: 'OFF' }
+  | { mode: 'KEEP'; preset: SavedFilter; confirmedEmpty: boolean };
+export type FilterEdit =
+  | { op: 'SAVE'; slot: number; expectedVersion: Nat; body: FilterBody; activate: boolean }
+  | { op: 'ACTIVATE'; slot: number; version: Nat; expectedIdentity: SaveIdentity;
+      bodySha256: Id; confirmEmpty: boolean }
+  | { op: 'DISABLE' }
+  | { op: 'DELETE'; slot: number; version: Nat };
+export type FilterCommand = { type: 'SET_CATCH_FILTER'; edit: FilterEdit };
+export interface CatchFilterLimits { maxPresets: number; maxRules: number; maxBodyBytes: number }
+export interface CatchFilterState {
+  nextVersion: Nat;
+  presets: SavedFilter[];
+  active: AppliedFilter;
+}
+export interface CatchFilterView {
+  revision: Nat;
+  presets: SavedFilter[];
+  active: AppliedFilter;
+  inFlight?: AppliedFilter;
+  reservedSlots: 0 | 1;
+  limits: CatchFilterLimits;
+}
+export type FilterReceipt =
+  | { op: 'SAVE'; slot: number; version: Nat; effect: 'SAVED' | 'NEXT_CAST' }
+  | { op: 'ACTIVATE'; slot: number; version: Nat; effect: 'NEXT_CAST' }
+  | { op: 'DISABLE'; effect: 'DISABLED' }
+  | { op: 'DELETE'; slot: number; version: Nat; effect: 'DELETED' };
+
+export type ErrorCode = 'INVALID_ARGUMENT'|'NOT_FOUND'|'LOCKED'|'NOT_OWNED'|'ALREADY_OWNED'|'INSUFFICIENT_GOLD'|'INSUFFICIENT_POINTS'|'INVALID_SELECTION'|'LINE_TOO_SHORT'|'CAST_TOO_FAR'|'DEPTH_TOO_DEEP'|'NO_BAIT'|'STOCK_LIMIT'|'WAREHOUSE_FULL'|'FISH_PROTECTED'|'PENDING_FISH'|'TANK_INCOMPATIBLE'|'TANK_FULL'|'NO_TANK_SLOT'|'NOT_NEXT_TIER'|'NO_CHANGE'|'NOT_RUNNING'|'BUSY'|'STALE_REVISION'|'STALE_COMMAND'|'COMMAND_CONFLICT'|'AD_UNAVAILABLE'|'AD_LIMIT'|'AD_EXPIRED'|'AD_IN_PROGRESS'|'ALREADY_CLAIMED'|'CLOCK_ERROR'|'CONFIG_INVALID'|'VERSION_UNSUPPORTED'|'SAVE_CORRUPT'|'SAVE_IO'|'SAVE_UNCERTAIN'|'MIGRATION_FAILED'|'NUMERIC_LIMIT'|'EVENT_LIMIT'|'INVARIANT_VIOLATION'|'CONFIRM_REQUIRED'|'UNSUPPORTED_FEATURE'|'FILTER_VERSION_CONFLICT';
 export type Result<T> = {ok:true;data:T}|{ok:false;error:{code:ErrorCode;field?:string;detail?:string;retryable:boolean}};
 export type Command = {type:'START_FISHING'|'STOP_FISHING'|'RESUME_FISHING'|'RESTORE_PREFERRED_BAIT'}
  | {type:'CHANGE_SELECTION';selection:Selection}|{type:'CHANGE_REGION';regionId:Id;selection:Selection}
@@ -128,10 +170,11 @@ export type Command = {type:'START_FISHING'|'STOP_FISHING'|'RESUME_FISHING'|'RES
  | {type:'BUY';offerId:Id;quantity:Nat}|{type:'UNLOCK_REGION';regionId:Id}|{type:'EXPAND_WAREHOUSE';tierId:Id}
  | {type:'SET_FISH_LOCK';fishId:Id;locked:boolean}|{type:'SELL_FISH';fishIds:Id[];confirmProtected:boolean}
  | {type:'BUY_TANK';typeId:Id;slot:number}|{type:'EXPAND_TANK_SLOTS';tierId:Id}|{type:'UPGRADE_TANK';tankId:Id;typeId:Id}
- | {type:'MOVE_FISH';fishId:Id;destination:Owner}|{type:'BEGIN_AD';target:AdTarget};
+ | {type:'MOVE_FISH';fishId:Id;destination:Owner}|{type:'BEGIN_AD';target:AdTarget}
+ | FilterCommand;
 export interface CommandEnvelope {seq:Nat;expectedRevision:Nat;command:Command}
 export interface BaitOverflowNotice {code:'BAIT_REWARD_OVERFLOW';baitId:Id;granted:Nat;overflow:Nat}
-export interface CommandReply {changed:boolean;revision:Nat;goldDelta:Signed;fishIds:Id[];objectIds:Id[];notices:Id[];baitOverflow?:readonly BaitOverflowNotice[];adRequestId?:Id}
+export interface CommandReply {changed:boolean;revision:Nat;goldDelta:Signed;fishIds:Id[];objectIds:Id[];notices:Id[];baitOverflow?:readonly BaitOverflowNotice[];adRequestId?:Id;filter?:FilterReceipt}
 export interface PageRequest {limit:number;cursor?:Id}
 export interface Page<T> {items:T[];nextCursor?:Id;revision:Nat;total:number}
 export interface PublicCatchArchive {id:Id;fishId:Id;speciesId:Id;weightG:Gram;grade:Grade;colorId:Id;biteAt:Ms;catchAt:Ms;selection:Selection;stats:Stats;level:Nat;environment:EnvironmentSnapshot;catchEnvironment:EnvironmentSnapshot;version:Version;flags:CatchFlags}
@@ -145,7 +188,7 @@ export interface AchievementView {id:Id;completed:boolean;nameKey:Id;progress?:{
 export interface TankView {id:Id;typeId:Id;slot:number;usedSpace:Nat;totalSpace:Nat;fishCount:number}
 export interface PublicRecordEntry {scopeKey:Id;maxG:Gram;maxFishId:Id;minG:Gram;minFishId:Id;maxTies:Nat;minTies:Nat}
 export interface EquipmentView {id:Id;nameKey:Id;kind:'ROD'|'LINE'|'BAIT';owned:boolean;eligible:boolean;type:Id;quality?:Id;stats?:Stats;maxCastM?:number;maxDepthM?:number;capacityN?:number;control?:number;sensitivity?:Ratio;reelEfficiency?:number;lengthM?:number;stealth?:Ratio;burstBuffer?:Ratio;signal?:Ratio;baitKind?:BaitKind;stock?:Nat;attraction?:number;hintKeys?:Id[]}
-export interface ReadApi {persistence():PersistenceView;equipmentCatalog():EquipmentView[];commandMetadata():{revision:Nat;nextSeq:Nat;runState:RunState};player():PlayerView;fishing():PublicFishing;policies():Policies;inventory():{rods:Id[];lines:Id[];reusableBaits:Id[];baitStock:Dict<Nat>;warehouseTierId:Id;capacity:number;count:number;pending?:PublicFish};fish(req:PageRequest&{owner?:Owner;speciesId?:Id;rarity?:Rarity;grade?:Grade;colorId?:Id;sort:'TIME_DESC'|'WEIGHT_DESC'|'PRICE_DESC'}):Result<Page<PublicFish>>;fishArchive(id:Id):Result<PublicCatchArchive>;regions():RegionView[];offers():OfferView[];encyclopedia(req:PageRequest&{regionId?:Id;rarity?:Rarity;discovered?:boolean;colorId?:Id}):Result<Page<SpeciesView>>;records(req:PageRequest&{scopePrefix?:Id}):Result<Page<PublicRecordEntry>>;recordHistory(req:PageRequest&{scopeKey:Id}):Result<Page<{scopeKey:Id;kind:'MIN'|'MAX';archiveId:Id;at:Ms}>>;achievements():AchievementView[];discoveries():{id:Id;logKey:Id;at:Ms}[];tanks():TankView[];tankCatalog():{id:Id;waterType:Water;maxWeightG:Gram;spaceUnits:Nat;priceGold:Nat;eligible:boolean;upgradeFromIds:Id[]}[];reports(req:PageRequest):Result<Page<OfflineReport>>;statistics():Aggregate;adOptions():{target:AdTarget;available:boolean;reason?:ErrorCode;rewardPreview?:Nat}[];adStatus():{id:Id;target:AdTarget;status:AdRequest['status'];reward?:Nat;failureCode?:Id}|undefined;admission(selection:Selection):AdmissionResult}
+export interface ReadApi {persistence():PersistenceView;equipmentCatalog():EquipmentView[];commandMetadata():{revision:Nat;nextSeq:Nat;runState:RunState};player():PlayerView;fishing():PublicFishing;policies():Policies;inventory():{rods:Id[];lines:Id[];reusableBaits:Id[];baitStock:Dict<Nat>;warehouseTierId:Id;capacity:number;count:number;pending?:PublicFish};fish(req:PageRequest&{owner?:Owner;speciesId?:Id;rarity?:Rarity;grade?:Grade;colorId?:Id;sort:'TIME_DESC'|'WEIGHT_DESC'|'PRICE_DESC'}):Result<Page<PublicFish>>;fishArchive(id:Id):Result<PublicCatchArchive>;regions():RegionView[];offers():OfferView[];encyclopedia(req:PageRequest&{regionId?:Id;rarity?:Rarity;discovered?:boolean;colorId?:Id}):Result<Page<SpeciesView>>;records(req:PageRequest&{scopePrefix?:Id}):Result<Page<PublicRecordEntry>>;recordHistory(req:PageRequest&{scopeKey:Id}):Result<Page<{scopeKey:Id;kind:'MIN'|'MAX';archiveId:Id;at:Ms}>>;achievements():AchievementView[];discoveries():{id:Id;logKey:Id;at:Ms}[];tanks():TankView[];tankCatalog():{id:Id;waterType:Water;maxWeightG:Gram;spaceUnits:Nat;priceGold:Nat;eligible:boolean;upgradeFromIds:Id[]}[];reports(req:PageRequest):Result<Page<OfflineReport>>;statistics():Aggregate;adOptions():{target:AdTarget;available:boolean;reason?:ErrorCode;rewardPreview?:Nat}[];adStatus():{id:Id;target:AdTarget;status:AdRequest['status'];reward?:Nat;failureCode?:Id}|undefined;admission(selection:Selection):AdmissionResult;catchFilter():Result<CatchFilterView>}
 export interface AdmissionResult {allowed:boolean;reasons:ErrorCode[];requiredLineM:number;effectiveLineM:number}
 export interface Candidate {populationId:Id;speciesId:Id;weight:number;probability:Ratio;grades:{grade:Grade;weight:number}[];colors:{id:Id;probability:Ratio}[]}
 export interface Distribution {candidates:Candidate[];activity:number;empty:boolean}
