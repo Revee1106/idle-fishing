@@ -1236,3 +1236,16 @@ RED→GREEN：red/red-f01/02/03/04/05/06/manifest.txt 为对 P1-R1 旧代码（5
 **负责人认可过滤方案及阶段 1 任务书方向。** 针对 [契约候选](https://github.com/Revee1106/idle-fishing/blob/639b90d2c141aa47937806547b2bcb0b76db4bd1/reports/content/IF-CONTENT-P1-SIM/TRADE_CONTRACT_CANDIDATE_V0.1.md) 和 [阶段 1 任务书](https://github.com/Revee1106/idle-fishing/blob/639b90d2c141aa47937806547b2bcb0b76db4bd1/reports/content/IF-CONTENT-P1-SIM/TRADE_STAGE1_TASK.md) 的交付与容量建议，负责人于本会话明确回复「认可方案及任务书方向。」接手和固定候选均为 `639b90d2c141aa47937806547b2bcb0b76db4bd1`。方向包括每档 6 套预设、每套至多 8 条、每份 FilterBody 4096 字节作为首轮容量建议，以及 CP0～CP3 的开发顺序。保留原稿及其历史状态。
 - **权限与下一步。** 当前可据此准备契约审议与启动建议。尚未批准正式契约生效、类型映射、具体开发授权或人员任命，18 组验收为计划，未执行。独审 UNASSIGNED，后续独审人选与范围由负责人另行明确。未创建新专项、建枝、写 main、开发、模拟、冻结、合并或 tag。BD_R1_REWORK_REQUIRED 保持，R2 暂缓，旧 CP1、其余八条与 BE-010 不启动。
 - **同步。** 延续本会话同一主控，仅在 dev/if-content-p1-sim 本台账追加该决定，核验单父、增量与远端全文。无可直接调度 1017 通道，短记录随授权边界判读一并归档。负责人另索取的 dot 规划提示词仅供只读咨询，不构成角色变更或执行授权。
+
+## IF-CONTENT-P1-SIM-TRADE-PRECHANGE-REVIEW-AUTH-01 · 2026-12-17 08:41:13 +08 Asia/Shanghai（登记）
+
+项目负责人本次明确回复「两项都确认」，授权要点如下。
+
+**交易契约变更前只读独审的任命与归档授权已登记；审核尚未启动。** 本事件承接 IF-CONTENT-P1-SIM-TRADE-CONTRACT-DRAFT-DECISION-01。负责人于 2026-12-17 08:41:13 +08 确认本次从 SIM HEAD `a87c1191c9a0d2446981108342b5bee1829e6180` 接手的未同步事项为 **NONE**，并同时批准下列两项。本条读回前不得开审；任命归档不等于审核已启动、更不等于通过。
+
+- **确认一：只读独审任命。** 由未参与本候选的 Gemini Neon High 担任本候选的唯一独立审核者，只读审核固定两稿（`639b90d2c141aa47937806547b2bcb0b76db4bd1` 下的 [TRADE_CONTRACT_CANDIDATE_V0.1.md](TRADE_CONTRACT_CANDIDATE_V0.1.md)（blob `109fd78914893bc1806b29b0b88024618e98b8de`）与 [TRADE_STAGE1_TASK.md](TRADE_STAGE1_TASK.md)（blob `cd0cb91b5a3b9166d0708826b1ecc8892adce373`），当前 HEAD 内容与候选一致）。开审前提：Gemini 在开审前自行核实并声明实际模型选型、与本候选的独立性、可用额度及材料访问条件；缺一即不得开审。审核为只读，不得修改候选、契约、台账或任何源码；提交原始独立审核报告即停止，不代为裁决。
+- **确认二：唯一归档写入者。** DeepSeek 4.1 Flash 1017 为规范分支 `dev/if-content-p1-sim` 本子项的唯一授权与原始报告归档写入者。本轮先归档本授权；审核完成后才允许将原始独立审核报告原样追加归档于本目录 `TRADE_CONTRACT_PRECHANGE_INDEPENDENT_REVIEW.md`，并登记索引；不得提前创建空文件或占位，不得编辑、摘要或改写原始报告结论。
+- **固定基线。** SIM HEAD／本事件父提交 `a87c1191c9a0d2446981108342b5bee1829e6180`；送审候选 `639b90d2c141aa47937806547b2bcb0b76db4bd1`（两稿 blob 如上，自候选以来未改）；治理 main `0aa69bb6def04c666a94092d2dec12091864bca7`；CONFIG 关闭点／仅拟议建枝父点 `025718fb204b07dab2bcfeeaeb6399b07c9edc16`；设计 C3 `9b63bef93b4f98ebf52b9bb509753ec1779ec2c4`；可玩技术输入 `7a634657e3d404ecef0137f70910b3de1aa7eea5`；BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4`。远端 42 heads 已枚举，main 未变。
+- **独审范围（固定两稿）。** ①旧档与 Version 2 的用途及归档隔离是否成立（旧档原样保留、不导入、不补算，独立域新档，DEV/AUTOMATED_TEST 与 RELEASE 的版本、用途、功能三元组匹配）；②预设激活/切换与空规则/未确认状态是否会防住误售（空方案未确认不得启用，命中留鱼规则不因关闭自动保护而失效，不得退化为全售）；③合法末格结算与内外层校验（29/30 留鱼两例、满仓即停、零待处理、下一竿前提交与内层/外层一致性）；④换档后重递旧确认与回执的版本绑定（旧确认不得跨版本复用、同请求回执重放语义、序号/修订消费）；⑤必验矩阵 18 组（V01–V04、F01–F08、R01–R06）在现状输入与真实链路上是否可执行、预期是否可复算；⑥文稿声明类型与未来正式 `packages/contracts` 类型之间的差异界线是否清晰、不构成对正式契约的既成修改。
+- **额度与参与史。** 1017 依据负责人当次确认平台选型一致、额度可用执行归档；精确余额、会话与实例标识 UNKNOWN。Gemini Neon High 的额度、实际路由、参与史以其次开审声明为准；当前 **UNKNOWN**，未核实前不推定。主控本会话沿用既有记录，未切换。
+- **未授权事项。** 不建开发分支、不改 main 指针、不写正式契约或类型、不做开发/测试/模拟/调参、不冻结、不合并、不发版、不改旧报告与旧证据；BD_R1_REWORK_REQUIRED、R2 暂缓、旧 CP1/P1-R3、其余八条及 BE-010 边界不变。漂移、事件冲突、越权或同步失败即停报，未同步标 GITHUB_SYNC_PENDING。本条以固定父提交正常提交、推送并独立读回后，Gemini 方可开始只读审核；本执行者不代审、不代写结论。
