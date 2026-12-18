@@ -1,0 +1,118 @@
+{
+  "schema": "wx-v1-sim-wx04-initial-state-v1",
+  "atWallMs": 1797587885257,
+  "session": {
+    "sessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+    "storageDomain": "wxv1dev.a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+    "entropySource": "math.random.fallback",
+    "runtimeHost": "WECHAT_DEVTOOLS"
+  },
+  "clockCalibration": {
+    "ok": true,
+    "status": "CALIBRATED",
+    "reason": null,
+    "source": "wx.getPerformance",
+    "unit": "ms",
+    "divider": 1,
+    "samples": 3,
+    "elapsedWallMs": 207,
+    "elapsedPerfRaw": 207.70000000018626,
+    "elapsedPerfNormalizedMs": 207.70000000018626,
+    "monotonic": true,
+    "toleranceRatio": 0.4,
+    "calibratedAtWallMs": 1797587771182
+  },
+  "initResult": {
+    "ok": true,
+    "data": {
+      "state": "RUNNING",
+      "revision": "0",
+      "reportIds": []
+    }
+  },
+  "player": {
+    "level": "1",
+    "xpInLevel": "0",
+    "nextXp": "50",
+    "gold": "300"
+  },
+  "fishing": {
+    "phase": "IDLE",
+    "selection": {
+      "regionId": "region.pond",
+      "positionId": "position.pond.shore",
+      "rodId": "rod.basic",
+      "lineId": "line.basic",
+      "baitId": "bait.free"
+    },
+    "preferredBaitId": "bait.free",
+    "progress": 0,
+    "enabled": false
+  },
+  "inventory": {
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "reusableBaits": [],
+    "baitStock": {},
+    "warehouseTierId": "warehouse.0",
+    "capacity": 8,
+    "count": 0
+  },
+  "statistics": {
+    "attempts": "0",
+    "successes": "0",
+    "failures": "0",
+    "empty": "0",
+    "cancelled": "0",
+    "caughtWeightG": "0",
+    "goldIn": "0",
+    "goldOut": "0",
+    "baitUsed": "0",
+    "fishingMs": "0",
+    "paidResets": "0"
+  },
+  "storage": {
+    "filePort": {
+      "sessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+      "disposed": false,
+      "fileCount": 5,
+      "reads": 53,
+      "writes": 13,
+      "removes": 4,
+      "lists": 0
+    },
+    "lock": {
+      "sessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+      "disposed": false,
+      "totalRuns": 6,
+      "completedRuns": 6,
+      "failedRuns": 0,
+      "contentions": 0,
+      "activeRuns": 0,
+      "maxConcurrentActive": 1,
+      "pendingWaiters": 0,
+      "domains": {
+        "wxv1dev.a2c4e0a7-99b0-469e-91c2-413ecf41c25c": {
+          "active": 0,
+          "pending": 0,
+          "totalRuns": 6
+        }
+      }
+    }
+  },
+  "freeBait": {
+    "id": "bait.free",
+    "kind": "FREE",
+    "stock": "unlimited / not counted"
+  },
+  "equipmentUsed": {
+    "rod": "rod.basic",
+    "line": "line.basic",
+    "bait": "bait.free"
+  },
+  "screenshot": "screenshots/wx04-initial-home.png"
+}

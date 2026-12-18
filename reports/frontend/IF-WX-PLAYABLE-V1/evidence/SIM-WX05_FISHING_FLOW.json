@@ -1,0 +1,99 @@
+{
+  "schema": "wx-v1-sim-wx05-fishing-flow-v1",
+  "naturalProgression": {
+    "idle": {
+      "atWallMs": 1797587989576,
+      "revision": "873",
+      "runState": "RUNNING",
+      "persistenceStatus": "READY",
+      "phase": "IDLE",
+      "fishingEnabled": false,
+      "progress": 0,
+      "level": "1",
+      "xpInLevel": "0",
+      "nextXp": "50",
+      "gold": "300",
+      "baitStock": {},
+      "warehouseCount": 0,
+      "warehouseCapacity": 8,
+      "fishCount": null,
+      "successes": "0"
+    },
+    "firstFight": {
+      "atWallMs": 1797588020843,
+      "revision": "1000",
+      "runState": "RUNNING",
+      "persistenceStatus": "READY",
+      "phase": "FIGHTING",
+      "fishingEnabled": true,
+      "progress": 0.243,
+      "level": "1",
+      "xpInLevel": "0",
+      "nextXp": "50",
+      "gold": "300",
+      "baitStock": {},
+      "warehouseCount": 0,
+      "warehouseCapacity": 8,
+      "fishCount": null,
+      "successes": "0"
+    },
+    "firstPrepare": {
+      "atWallMs": 1797588021842,
+      "revision": "1004",
+      "runState": "RUNNING",
+      "persistenceStatus": "READY",
+      "phase": "PREPARING",
+      "fishingEnabled": true,
+      "progress": 0,
+      "level": "2",
+      "xpInLevel": "70",
+      "nextXp": "100",
+      "gold": "350",
+      "baitStock": {},
+      "warehouseCount": 1,
+      "warehouseCapacity": 8,
+      "fishCount": null,
+      "successes": "1"
+    },
+    "note": "Phases advanced by the real application ticker; no clock change, injection, or forced catch was used."
+  },
+  "illegalDuplicateStartWhileFishing": {
+    "action": "Clicked disabled 开始垂钓 button while fishing was already active/paused",
+    "stateAfterClick": {
+      "phase": "PAUSED",
+      "enabled": true,
+      "pauseReason": "WAREHOUSE_FULL",
+      "player": {
+        "level": "5",
+        "xp": "9",
+        "gold": "400"
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8
+      },
+      "statistics": {
+        "attempts": "8",
+        "successes": "8",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "796",
+        "goldIn": "100",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "18400",
+        "paidResets": "0"
+      },
+      "fishTotal": 8
+    },
+    "observation": "No additional attempt, fish, gold, or inventory change was produced by the duplicate/illegal click; the button was disabled."
+  },
+  "totalFishingObservation": {
+    "attempts": "8",
+    "successes": "8",
+    "failures": "0",
+    "empty": "0",
+    "fishingMs": "18400"
+  }
+}

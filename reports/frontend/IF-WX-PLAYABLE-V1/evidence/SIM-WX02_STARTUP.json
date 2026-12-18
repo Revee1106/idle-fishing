@@ -1,0 +1,82 @@
+{
+  "schema": "wx-v1-sim-wx02-startup-v1",
+  "task": "IF-WX-PLAYABLE-V1",
+  "runtimeHost": "WECHAT_DEVTOOLS",
+  "devtools": {
+    "installedVersion": "2.02.2612010",
+    "actualRunningVersion": "2.02.2612010 Stable (project window title)",
+    "importMethod": "manual import of repo-external prepared copy (devtools-project)",
+    "firstScreen": "existing home page rendered; console shows WX-V1 INITIALIZED ok=true RUNNING/READY and STATUS_READY",
+    "firstError": "0 errors; 1 warning (non-blocking; console status 调试器 - Errors: 0, Warnings: 1)",
+    "diagnosticObservation": "Startup diagnostic log line fishTotal=err came from the read-only diagnostics query using limit=200 > maxPageSize=50; it is not an application startup error and does not affect UI/business."
+  },
+  "clock": {
+    "calibration": {
+      "ok": true,
+      "status": "CALIBRATED",
+      "reason": null,
+      "source": "wx.getPerformance",
+      "unit": "ms",
+      "divider": 1,
+      "samples": 3,
+      "elapsedWallMs": 207,
+      "elapsedPerfRaw": 207.70000000018626,
+      "elapsedPerfNormalizedMs": 207.70000000018626,
+      "monotonic": true,
+      "toleranceRatio": 0.4,
+      "calibratedAtWallMs": 1797587771182
+    },
+    "anomalies": [],
+    "monotonicSupported": true,
+    "monotonicSource": "wx.getPerformance:ms",
+    "wallNowMs": 1797587885258,
+    "monotonicNowMs": 116929
+  },
+  "session": {
+    "sessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+    "storageDomain": "wxv1dev.a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+    "entropySource": "math.random.fallback",
+    "runtimeHost": "WECHAT_DEVTOOLS"
+  },
+  "initResult": {
+    "ok": true,
+    "data": {
+      "state": "RUNNING",
+      "revision": "0",
+      "reportIds": []
+    }
+  },
+  "initialStorage": {
+    "filePort": {
+      "sessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+      "disposed": false,
+      "fileCount": 5,
+      "reads": 53,
+      "writes": 13,
+      "removes": 4,
+      "lists": 0
+    },
+    "lock": {
+      "sessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+      "disposed": false,
+      "totalRuns": 6,
+      "completedRuns": 6,
+      "failedRuns": 0,
+      "contentions": 0,
+      "activeRuns": 0,
+      "maxConcurrentActive": 1,
+      "pendingWaiters": 0,
+      "domains": {
+        "wxv1dev.a2c4e0a7-99b0-469e-91c2-413ecf41c25c": {
+          "active": 0,
+          "pending": 0,
+          "totalRuns": 6
+        }
+      }
+    }
+  },
+  "screenshots": [
+    "screenshots/wx02-first-screen.png",
+    "screenshots/wx02-console-errors-warnings.png"
+  ]
+}

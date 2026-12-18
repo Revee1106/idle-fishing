@@ -1,0 +1,29 @@
+{
+  "schema": "wx-v1-sim-wx06-first-catch-v1",
+  "firstFish": {
+    "id": "4c3a186f-338e-4f09-8d00-13e23c48cfc2:fish:1",
+    "archiveId": "4c3a186f-338e-4f09-8d00-13e23c48cfc2:archive:1",
+    "speciesId": "species.carp",
+    "nameKey": "name.species.carp",
+    "weightG": 180,
+    "grade": "RECORD",
+    "colorId": "normal",
+    "catchAt": 1797588021576,
+    "biteAt": 1797588020576,
+    "levelAtCatch": "1",
+    "flags": {
+      "firstSpecies": true,
+      "firstRegion": true,
+      "firstColor": false,
+      "newRecord": true
+    },
+    "owner": {
+      "kind": "WAREHOUSE"
+    },
+    "protected": false,
+    "saleGold": "45"
+  },
+  "preCatchScreenshot": "screenshots/wx04-initial-home.png",
+  "postCatchScreenshot": "screenshots/wx05-first-catch.png",
+  "observation": "First fish was obtained naturally by waiting through the UI; the confirmed catch toast displayed 池塘鲤鱼 180g with a new-record badge."
+}

@@ -1,0 +1,298 @@
+{
+  "schema": "wx-v1-sim-wx08-stop-lifecycle-reopen-v1",
+  "stop": {
+    "fromPhase": "PAUSED (auto-paused because warehouse full 8/8)",
+    "action": "Clicked 停止垂钓 through UI; phase became IDLE and enabled=false",
+    "postStopState": {
+      "fishing": {
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "preferredBaitId": "bait.free",
+        "progress": 0,
+        "enabled": false
+      },
+      "player": {
+        "level": "5",
+        "xp": "9",
+        "gold": "400"
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8
+      },
+      "statistics": {
+        "attempts": "8",
+        "successes": "8",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "796",
+        "goldIn": "100",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "18400",
+        "paidResets": "0"
+      },
+      "fishTotal": 8
+    },
+    "after10sNoNewSettlement": true,
+    "after10sState": {
+      "fishing": {
+        "phase": "IDLE",
+        "selection": {
+          "regionId": "region.pond",
+          "positionId": "position.pond.shore",
+          "rodId": "rod.basic",
+          "lineId": "line.basic",
+          "baitId": "bait.free"
+        },
+        "preferredBaitId": "bait.free",
+        "progress": 0,
+        "enabled": false
+      },
+      "player": {
+        "level": "5",
+        "xp": "9",
+        "gold": "400"
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8
+      },
+      "statistics": {
+        "attempts": "8",
+        "successes": "8",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "796",
+        "goldIn": "100",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "18400",
+        "paidResets": "0"
+      },
+      "fishTotal": 8
+    }
+  },
+  "lifecycleSwitch": {
+    "action": "模拟操作 → Home → scene value 1001; app remained stable",
+    "beforeStoppedStateCounters": {
+      "player": {
+        "level": "5",
+        "xp": "9",
+        "gold": "400"
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8
+      },
+      "stats": {
+        "attempts": "8",
+        "successes": "8",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "796",
+        "goldIn": "100",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "18400",
+        "paidResets": "0"
+      },
+      "fishTotal": 8
+    },
+    "afterStoppedStateCounters": {
+      "player": {
+        "level": "5",
+        "xp": "9",
+        "gold": "400"
+      },
+      "inventory": {
+        "count": 8,
+        "capacity": 8
+      },
+      "stats": {
+        "attempts": "8",
+        "successes": "8",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "796",
+        "goldIn": "100",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "18400",
+        "paidResets": "0"
+      },
+      "fishTotal": 8
+    },
+    "stoppedStateUnchanged": true,
+    "activeFishingSwitchObservation": {
+      "before": {
+        "fishing": {
+          "phase": "CASTING",
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "preferredBaitId": "bait.free",
+          "progress": 0.37,
+          "enabled": true
+        },
+        "player": {
+          "level": "4",
+          "xp": "62",
+          "gold": "400"
+        },
+        "inventory": {
+          "count": 5,
+          "capacity": 8
+        },
+        "stats": {
+          "attempts": "6",
+          "successes": "5",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "547",
+          "goldIn": "100",
+          "goldOut": "0",
+          "baitUsed": "0",
+          "fishingMs": "11537",
+          "paidResets": "0"
+        },
+        "fishTotal": 5
+      },
+      "after": {
+        "fishing": {
+          "phase": "PAUSED",
+          "selection": {
+            "regionId": "region.pond",
+            "positionId": "position.pond.shore",
+            "rodId": "rod.basic",
+            "lineId": "line.basic",
+            "baitId": "bait.free"
+          },
+          "preferredBaitId": "bait.free",
+          "progress": 0,
+          "enabled": true,
+          "pausedFrom": "IDLE",
+          "pauseReason": "WAREHOUSE_FULL"
+        },
+        "player": {
+          "level": "5",
+          "xp": "20",
+          "gold": "400"
+        },
+        "inventory": {
+          "count": 8,
+          "capacity": 8
+        },
+        "stats": {
+          "attempts": "8",
+          "successes": "8",
+          "failures": "0",
+          "empty": "0",
+          "cancelled": "0",
+          "caughtWeightG": "780",
+          "goldIn": "100",
+          "goldOut": "0",
+          "baitUsed": "0",
+          "fishingMs": "18400",
+          "paidResets": "0"
+        },
+        "fishTotal": 8
+      },
+      "note": "The sample continued fishing during the manual UI operations and naturally filled the warehouse again; no duplicate fish/attempts or gold inflation were observed (attempts == successes == fishTotal == 8; goldIn stayed 100)."
+    }
+  },
+  "exitReopen": {
+    "action": "Restarted/reopened the project in DevTools; the app created a brand-new isolated session",
+    "newSession": {
+      "sessionId": "c4e0bfd0-6f70-4611-a48d-746c977568bf",
+      "storageDomain": "wxv1dev.c4e0bfd0-6f70-4611-a48d-746c977568bf",
+      "entropySource": "math.random.fallback",
+      "runtimeHost": "WECHAT_DEVTOOLS"
+    },
+    "newInit": {
+      "ok": true,
+      "data": {
+        "state": "RUNNING",
+        "revision": "0",
+        "reportIds": []
+      }
+    },
+    "freshState": {
+      "player": {
+        "level": "1",
+        "xpInLevel": "0",
+        "gold": "300"
+      },
+      "fishing": {
+        "phase": "IDLE",
+        "enabled": false
+      },
+      "inventory": {
+        "count": 0,
+        "capacity": 8
+      },
+      "statistics": {
+        "attempts": "0",
+        "successes": "0",
+        "failures": "0",
+        "empty": "0",
+        "cancelled": "0",
+        "caughtWeightG": "0",
+        "goldIn": "0",
+        "goldOut": "0",
+        "baitUsed": "0",
+        "fishingMs": "0",
+        "paidResets": "0"
+      },
+      "fishTotal": 0,
+      "filePort": {
+        "sessionId": "c4e0bfd0-6f70-4611-a48d-746c977568bf",
+        "disposed": false,
+        "fileCount": 4,
+        "reads": 33,
+        "writes": 7,
+        "removes": 2,
+        "lists": 0
+      },
+      "lock": {
+        "sessionId": "c4e0bfd0-6f70-4611-a48d-746c977568bf",
+        "disposed": false,
+        "totalRuns": 4,
+        "completedRuns": 4,
+        "failedRuns": 0,
+        "contentions": 0,
+        "activeRuns": 0,
+        "maxConcurrentActive": 1,
+        "pendingWaiters": 0,
+        "domains": {
+          "wxv1dev.c4e0bfd0-6f70-4611-a48d-746c977568bf": {
+            "active": 0,
+            "pending": 0,
+            "totalRuns": 4
+          }
+        }
+      }
+    },
+    "oldSessionId": "a2c4e0a7-99b0-469e-91c2-413ecf41c25c",
+    "sessionIdsDiffer": true,
+    "screenshots": [
+      "screenshots/wx08-lifecycle-scene.png",
+      "screenshots/wx08-reopen-fresh.png"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "wx-v1-sim-wx03-sizes-v1",
+  "sizes": [
+    {
+      "requested": "320x568",
+      "actualSystem": {
+        "windowWidth": 320,
+        "windowHeight": 568,
+        "pixelRatio": 2,
+        "platform": "devtools"
+      },
+      "layout": {
+        "visibleWidth": 320,
+        "visibleHeight": 568,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.444,
+        "safeInsets": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 0,
+          "width": 721,
+          "height": 1279
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "screenshot": "screenshots/wx03-320x568.png"
+    },
+    {
+      "requested": "360x640",
+      "actualSystem": {
+        "windowWidth": 360,
+        "windowHeight": 640,
+        "pixelRatio": 2,
+        "platform": "devtools"
+      },
+      "layout": {
+        "visibleWidth": 360,
+        "visibleHeight": 640,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.5,
+        "safeInsets": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 0,
+          "width": 720,
+          "height": 1280
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "screenshot": "screenshots/wx03-360x640.png"
+    },
+    {
+      "requested": "430x900",
+      "actualSystem": {
+        "w": 430,
+        "h": 900,
+        "pr": 2
+      },
+      "layout": {
+        "visibleWidth": 430,
+        "visibleHeight": 900,
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "PORTRAIT",
+        "scale": 0.597,
+        "safeInsets": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "contentRect": {
+          "x": 0,
+          "y": 0,
+          "width": 720,
+          "height": 1508
+        },
+        "minActionButtonHeight": 48,
+        "buttonsReachable": true,
+        "bannerVisible": true
+      },
+      "screenshot": "screenshots/wx03-430x900.png",
+      "interactionCheck": "Bottom navigation 鱼护 tab click switched to warehouse page and back to home within <1s (visual observation)."
+    }
+  ],
+  "firstScreenTimeObservation": "First screen appeared within the 12 s observation window after trust/compile; no millisecond-precision timer was used.",
+  "operationResponseObservation": "Main navigation and start-fishing button responses were visually immediate (<1 s observation window).",
+  "screenshots": [
+    "screenshots/wx03-320x568.png",
+    "screenshots/wx03-360x640.png",
+    "screenshots/wx03-430x900.png"
+  ]
+}
