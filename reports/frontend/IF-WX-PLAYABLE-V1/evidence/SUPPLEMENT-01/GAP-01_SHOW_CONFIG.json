@@ -1,0 +1,42 @@
+{
+    "compilerOptions": {
+        "target": "es2020",
+        "lib": [
+            "es2020",
+            "dom"
+        ],
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "experimentalDecorators": true,
+        "useDefineForClassFields": false,
+        "strict": false,
+        "noImplicitAny": false,
+        "skipLibCheck": true,
+        "noEmit": true,
+        "paths": {
+            "cc": [
+                "./temp/declarations/cc.d.ts"
+            ]
+        },
+        "allowSyntheticDefaultImports": true,
+        "resolvePackageJsonExports": true,
+        "resolvePackageJsonImports": true,
+        "resolveJsonModule": true
+    },
+    "files": [
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/temp/declarations/cc.d.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionFilePort.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionLock.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionIdentity.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionClock.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts"
+    ],
+    "include": [
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/temp/declarations/cc.d.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionFilePort.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionLock.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionIdentity.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionClock.ts",
+        "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts"
+    ]
+}

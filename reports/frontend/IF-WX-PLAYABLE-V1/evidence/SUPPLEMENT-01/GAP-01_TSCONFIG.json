@@ -1,0 +1,11 @@
+{
+  "extends": "../../../idle-fishing-wx-playable-v1/apps/game-client/tsconfig.typecheck.json",
+  "include": [
+    "../../../idle-fishing-wx-playable-v1/apps/game-client/temp/declarations/cc.d.ts",
+    "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionFilePort.ts",
+    "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionLock.ts",
+    "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionIdentity.ts",
+    "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionClock.ts",
+    "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts"
+  ]
+}

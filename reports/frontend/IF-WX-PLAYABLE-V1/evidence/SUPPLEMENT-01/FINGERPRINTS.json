@@ -1,0 +1,260 @@
+{
+  "schema": "wx-v1-supplement-01-fingerprints-v1",
+  "task": "IF-WX-PLAYABLE-V1-SUPPLEMENT-01",
+  "generatedAtAsiaTaipei": "2026-12-18T21:21:29.115+08:00",
+  "note": "SHA-256 of fixed source, type-check inputs, external raw records and archived evidence used by SUPPLEMENT-01. External paths are shown relative to E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3/ for raw records and config; Cocos engine declaration is an installation path. This manifest does not hash itself.",
+  "groups": {
+    "fixedSource": [
+      {
+        "id": "source.SessionFilePort",
+        "kind": "source",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionFilePort.ts",
+        "bytes": 3616,
+        "sha256": "e7e386a5be527490e739cf3d3dd103cb88fcaaf6d301e4834007d8ab884a2c3b"
+      },
+      {
+        "id": "source.SessionLock",
+        "kind": "source",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionLock.ts",
+        "bytes": 5004,
+        "sha256": "9a52b1679358f751dae23e8685b6ebe5ed05fa537f25671cfd848820e25cd8db"
+      },
+      {
+        "id": "source.SessionIdentity",
+        "kind": "source",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionIdentity.ts",
+        "bytes": 5124,
+        "sha256": "ac5d3c0234a6791fd1f1c84da87d5816e567fc3364e4f67d72c8b9ae75c0cfea"
+      },
+      {
+        "id": "source.SessionClock",
+        "kind": "source",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionClock.ts",
+        "bytes": 11453,
+        "sha256": "adb278537a366030265d29029e7a6b37ebfd9980a7c1a84b9a7a9f4f38ed9c92"
+      },
+      {
+        "id": "source.WxV1DevBootEntry",
+        "kind": "source",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts",
+        "bytes": 15357,
+        "sha256": "bd81e3706251fb0696cdb44013538fb14ce687ace892999ddddf4160888daa8e"
+      }
+    ],
+    "typecheckInputs": [
+      {
+        "id": "config.originalClientTypecheck",
+        "kind": "tsconfig",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/tsconfig.typecheck.json",
+        "bytes": 460,
+        "sha256": "63992950b15c0bc1055f187da95951aab18659570577664785f461b00d0af92e"
+      },
+      {
+        "id": "config.executedTemp",
+        "kind": "tsconfig",
+        "path": "run-20261218071525-8f89b3/supplement-01/tsconfig.supplement01.json",
+        "bytes": 647,
+        "sha256": "07a94338d8af1ee80413f6fe46a2c325ba4acfd35dda28547838c96b6e57c3c6"
+      },
+      {
+        "id": "decl.cocosWrapper",
+        "kind": "declaration",
+        "path": "E:/idle-fishing-wx-playable-v1/apps/game-client/temp/declarations/cc.d.ts",
+        "bytes": 297,
+        "sha256": "005311360ac0a050c4f5cb6ab7a6a3a5c9cabd64ddf5d06dde10d12f0d8282ed"
+      },
+      {
+        "id": "decl.cocosEngine",
+        "kind": "declaration",
+        "path": "C:/ProgramData/cocos/editors/Creator/3.8.8/resources/resources/3d/engine/bin/.declarations/cc.d.ts",
+        "bytes": 3365341,
+        "sha256": "88fa33fe074ccd5471fb1bea6779a37d025dbf9570a195fc0d9f684a3608dcc9"
+      },
+      {
+        "id": "dep.contractsDist",
+        "kind": "declaration",
+        "path": "E:/idle-fishing-wx-playable-v1/packages/contracts/dist/index.d.ts",
+        "bytes": 44072,
+        "sha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781"
+      },
+      {
+        "id": "tool.typescriptPackageJson",
+        "kind": "toolchain",
+        "path": "E:/idle-fishing-wx-playable-v1/node_modules/typescript/package.json",
+        "bytes": 3620,
+        "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+      },
+      {
+        "id": "tool.typescriptTscJs",
+        "kind": "toolchain",
+        "path": "E:/idle-fishing-wx-playable-v1/node_modules/typescript/lib/tsc.js",
+        "bytes": 267,
+        "sha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983"
+      },
+      {
+        "id": "config.packageLock",
+        "kind": "lockfile",
+        "path": "E:/idle-fishing-wx-playable-v1/package-lock.json",
+        "bytes": 2839,
+        "sha256": "9447d1a0c11318cd5593f227d44d0a31685223770c3db55df8d80aa483703f12"
+      }
+    ],
+    "gap01Evidence": [
+      {
+        "id": "ev.GAP-01_TSCONFIG.json",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TSCONFIG.json",
+        "bytes": 647,
+        "sha256": "07a94338d8af1ee80413f6fe46a2c325ba4acfd35dda28547838c96b6e57c3c6"
+      },
+      {
+        "id": "ev.GAP-01_SHOW_CONFIG.json",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_SHOW_CONFIG.json",
+        "bytes": 1822,
+        "sha256": "f27e55cd29f9b221ca4e509c0144d5110fbd8d8a0217b428695fe9d6c6ec9286"
+      },
+      {
+        "id": "ev.GAP-01_TSC_OUTPUT.txt",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TSC_OUTPUT.txt",
+        "bytes": 10917,
+        "sha256": "c674c4afab838ae04d08dd27a846f89f5c3daf4531045ac5d6cd549215773eb0"
+      },
+      {
+        "id": "ev.GAP-01_TYPECHECK.json",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TYPECHECK.json",
+        "bytes": 7116,
+        "sha256": "b05ce372b95d756656afb9af52f0408508e81d50a590e15fd149702d82eff63d"
+      }
+    ],
+    "gap02RawRecords": [
+      {
+        "id": "raw.sim-wx04-initial.json",
+        "kind": "raw-record",
+        "path": "run-20261218071525-8f89b3/records/sim-wx04-initial.json",
+        "bytes": 121756,
+        "sha256": "3df8d9c8c326d9e775ac665d5fb399213c9168583eb7cf89e85f2010de33b709"
+      },
+      {
+        "id": "raw.sim-wx04-initial-430.json",
+        "kind": "raw-record",
+        "path": "run-20261218071525-8f89b3/records/sim-wx04-initial-430.json",
+        "bytes": 2326,
+        "sha256": "b99b03291666bc0293c3a51284a876407d72d1bb3490d6a8afaa52aa01f30e9b"
+      },
+      {
+        "id": "raw.sim-wx05-illegal-start-click.json",
+        "kind": "raw-record",
+        "path": "run-20261218071525-8f89b3/records/sim-wx05-illegal-start-click.json",
+        "bytes": 578,
+        "sha256": "428156ab4e804bc3b05fa0e8e2e4ac5760e40fb1b7480a00b2fa63f0dd4fe00a"
+      },
+      {
+        "id": "raw.sim-wx06-post-first-catch.json",
+        "kind": "raw-record",
+        "path": "run-20261218071525-8f89b3/records/sim-wx06-post-first-catch.json",
+        "bytes": 29590,
+        "sha256": "c5cb3dcdce745695a936c4901dbb94cba3b78f3fe0ae16a6a38167792929be33"
+      },
+      {
+        "id": "raw.sim-wx06-first-fish-archive.json",
+        "kind": "raw-record",
+        "path": "run-20261218071525-8f89b3/records/sim-wx06-first-fish-archive.json",
+        "bytes": 1035,
+        "sha256": "8e7116db2009399fba129d6ec1ebd9bbfcb38e069e81f960c867cb182cb9d17b"
+      },
+      {
+        "id": "raw.sim-wx07-after-8-catches.json",
+        "kind": "raw-record",
+        "path": "run-20261218071525-8f89b3/records/sim-wx07-after-8-catches.json",
+        "bytes": 126950,
+        "sha256": "773dcb79c87bdf8cc605c1b3a58a6f999bdee994a23bf5f2439d73b12c0088cd"
+      }
+    ],
+    "gap02Evidence": [
+      {
+        "id": "ev.GAP-02_ORIGINAL_EXCERPTS.json",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-02_ORIGINAL_EXCERPTS.json",
+        "bytes": 19862,
+        "sha256": "abf4e3ff5ec1ac684fa36168915be9248ae8c16f4ecb84ea2f499a4ea92e5680"
+      },
+      {
+        "id": "ev.GAP-02_RAW_FIELD_EXCERPTS.json",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-02_RAW_FIELD_EXCERPTS.json",
+        "bytes": 36730,
+        "sha256": "c6e1397db61211cf6762f159a20d9bd22f9e23f299b36cb5add239ac608b0bcf"
+      }
+    ],
+    "obs03Inputs": [
+      {
+        "id": "orig.REPORT.md",
+        "kind": "original-report",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/REPORT.md",
+        "bytes": 17638,
+        "sha256": "5d9b7104e2e0150d4f26acc29ab28a985706d9ead9a93195f08922bf0bcea0c3"
+      },
+      {
+        "id": "orig.WX-01_VERIFY.json",
+        "kind": "original-evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/WX-01_VERIFY.json",
+        "bytes": 3873,
+        "sha256": "3dbd35a95798b6e251153aa7c89840f176b754fc15a4ea7b96470730d87854bd"
+      },
+      {
+        "id": "orig.SIM-WX02_STARTUP.json",
+        "kind": "original-evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SIM-WX02_STARTUP.json",
+        "bytes": 2534,
+        "sha256": "bab366f454a537a645914def496ae60c008098cbc987cb865fad0ddb8d4dbb27"
+      },
+      {
+        "id": "orig.SIM-WX06_FIRST_CATCH.json",
+        "kind": "original-evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SIM-WX06_FIRST_CATCH.json",
+        "bytes": 918,
+        "sha256": "f0b997363f05b8687ecff37beede9a46b85423a3cc0e1505f085d28660f6e31e"
+      },
+      {
+        "id": "orig.SIM-WX07_SETTLEMENT.json",
+        "kind": "original-evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SIM-WX07_SETTLEMENT.json",
+        "bytes": 5050,
+        "sha256": "d3c43d2dc732b9375db02d3484b62bb1f7870034c099cbbbe64fca6438f1f437"
+      },
+      {
+        "id": "orig.wx02-first-screen.png",
+        "kind": "original-screenshot",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/screenshots/wx02-first-screen.png",
+        "bytes": 645611,
+        "sha256": "fd9526a7bafb375a9d1faa9ad8637bfc6176295b15141a159e89448485c05608"
+      },
+      {
+        "id": "orig.wx02-console-errors-warnings.png",
+        "kind": "original-screenshot",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/screenshots/wx02-console-errors-warnings.png",
+        "bytes": 17145,
+        "sha256": "35f53879120cdbf89ba67e5a50c6199dbc1084ac2db3f090f9d3ae2e0d3697c5"
+      },
+      {
+        "id": "orig.wx05-first-catch.png",
+        "kind": "original-screenshot",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/screenshots/wx05-first-catch.png",
+        "bytes": 519568,
+        "sha256": "4290a0c54204e4107d037625c6f2715558651ddeeb1848a2dd35cf7f92062459"
+      }
+    ],
+    "supplementReport": [
+      {
+        "id": "ev.SUPPLEMENT-01_REPORT.md",
+        "kind": "evidence",
+        "path": "E:/idle-fishing-wx-playable-v1/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/SUPPLEMENT-01_REPORT.md",
+        "bytes": 22138,
+        "sha256": "b959189925b14ff4693a6ba0799ea4ebb31dc468b4e818f14394fe68536e0b50"
+      }
+    ]
+  }
+}

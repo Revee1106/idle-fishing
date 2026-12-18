@@ -1,0 +1,142 @@
+{
+  "schema": "wx-v1-supplement-01-gap01-typecheck-v1",
+  "task": "IF-WX-PLAYABLE-V1-SUPPLEMENT-01",
+  "result": "PASS",
+  "sourceCandidate": "4b736efb098eba8671fd5db80ebcf013a178f1cb",
+  "repoHeadAtExecution": "53ab412b7210962c98473ac95ced995d570374d6",
+  "sourceUnchangedCheck": "git diff 4b736efb098eba8671fd5db80ebcf013a178f1cb HEAD -- apps packages tests config returned empty before execution; only reports/.../evidence/SUPPLEMENT-01 was untracked afterwards",
+  "targetFiles": [
+    {
+      "path": "apps/game-client/wx-v1-dev/SessionFilePort.ts",
+      "bytes": 3616,
+      "sha256": "e7e386a5be527490e739cf3d3dd103cb88fcaaf6d301e4834007d8ab884a2c3b"
+    },
+    {
+      "path": "apps/game-client/wx-v1-dev/SessionLock.ts",
+      "bytes": 5004,
+      "sha256": "9a52b1679358f751dae23e8685b6ebe5ed05fa537f25671cfd848820e25cd8db"
+    },
+    {
+      "path": "apps/game-client/wx-v1-dev/SessionIdentity.ts",
+      "bytes": 5124,
+      "sha256": "ac5d3c0234a6791fd1f1c84da87d5816e567fc3364e4f67d72c8b9ae75c0cfea"
+    },
+    {
+      "path": "apps/game-client/wx-v1-dev/SessionClock.ts",
+      "bytes": 11453,
+      "sha256": "adb278537a366030265d29029e7a6b37ebfd9980a7c1a84b9a7a9f4f38ed9c92"
+    },
+    {
+      "path": "apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts",
+      "bytes": 15357,
+      "sha256": "bd81e3706251fb0696cdb44013538fb14ce687ace892999ddddf4160888daa8e"
+    }
+  ],
+  "compiler": {
+    "nodeVersion": "v24.20.0",
+    "typescriptVersion": "5.9.3",
+    "typescriptPackageJson": "node_modules/typescript/package.json",
+    "typescriptPackageJsonSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+    "typescriptTscJs": "node_modules/typescript/lib/tsc.js",
+    "typescriptTscJsSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983"
+  },
+  "execution": {
+    "workingDirectory": "E:/idle-fishing-wx-playable-v1",
+    "command": "node node_modules/typescript/bin/tsc -p \"E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3/supplement-01/tsconfig.supplement01.json\" --noEmit --listFiles --pretty false",
+    "exitCode": 0,
+    "durationMs": 1913,
+    "completedAtFileMtimeAsiaTaipei": "2026-12-18T21:16:09.331+08:00",
+    "outputEvidence": "reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TSC_OUTPUT.txt",
+    "outputSha256": "c674c4afab838ae04d08dd27a846f89f5c3daf4531045ac5d6cd549215773eb0",
+    "outputLineCount": 115,
+    "diagnosticErrorLines": 0
+  },
+  "temporaryConfig": {
+    "executedPath": "E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3/supplement-01/tsconfig.supplement01.json",
+    "evidenceCopy": "reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TSCONFIG.json",
+    "sha256": "07a94338d8af1ee80413f6fe46a2c325ba4acfd35dda28547838c96b6e57c3c6",
+    "matchesExecutedFile": true,
+    "extends": "../../../idle-fishing-wx-playable-v1/apps/game-client/tsconfig.typecheck.json",
+    "originalClientTypecheckConfig": "apps/game-client/tsconfig.typecheck.json",
+    "originalClientTypecheckConfigSha256": "63992950b15c0bc1055f187da95951aab18659570577664785f461b00d0af92e",
+    "compilerOptionsSource": "Inherited unchanged from apps/game-client/tsconfig.typecheck.json",
+    "resolvedCompilerOptions": {
+      "target": "es2020",
+      "lib": ["es2020", "dom"],
+      "module": "esnext",
+      "moduleResolution": "bundler",
+      "experimentalDecorators": true,
+      "useDefineForClassFields": false,
+      "strict": false,
+      "noImplicitAny": false,
+      "skipLibCheck": true,
+      "noEmit": true,
+      "paths": {
+        "cc": ["./temp/declarations/cc.d.ts"]
+      },
+      "allowSyntheticDefaultImports": true,
+      "resolvePackageJsonExports": true,
+      "resolvePackageJsonImports": true,
+      "resolveJsonModule": true
+    },
+    "pathsBasePathResolvedByTypeScriptApi": "E:/idle-fishing-wx-playable-v1/apps/game-client",
+    "includeOverride": [
+      "../../../idle-fishing-wx-playable-v1/apps/game-client/temp/declarations/cc.d.ts",
+      "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionFilePort.ts",
+      "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionLock.ts",
+      "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionIdentity.ts",
+      "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionClock.ts",
+      "../../../idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts"
+    ],
+    "showConfigEvidence": "reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_SHOW_CONFIG.json",
+    "showConfigSha256": "f27e55cd29f9b221ca4e509c0144d5110fbd8d8a0217b428695fe9d6c6ec9286",
+    "showConfigExitCode": 0
+  },
+  "declarationSources": {
+    "cocosWrapper": {
+      "path": "apps/game-client/temp/declarations/cc.d.ts",
+      "bytes": 297,
+      "sha256": "005311360ac0a050c4f5cb6ab7a6a3a5c9cabd64ddf5d06dde10d12f0d8282ed",
+      "origin": "Existing ignored client temp/declarations output, generated by real Cocos Creator 3.8.8 via apps/game-client/scripts/prepare-cc-declarations.mjs; not regenerated for this check",
+      "referencedEngineDeclaration": {
+        "path": "C:/ProgramData/cocos/editors/Creator/3.8.8/resources/resources/3d/engine/bin/.declarations/cc.d.ts",
+        "bytes": 3365341,
+        "sha256": "88fa33fe074ccd5471fb1bea6779a37d025dbf9570a195fc0d9f684a3608dcc9"
+      }
+    },
+    "contracts": {
+      "path": "packages/contracts/dist/index.d.ts",
+      "bytes": 44072,
+      "sha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+      "origin": "Existing built workspace declaration resolved through node_modules/@idle-fishing/contracts package exports; not regenerated for this check"
+    },
+    "runtimeDist": {
+      "root": "apps/game-client/assets/scripts/runtime-dist",
+      "loadedDeclarationCount": 32,
+      "origin": "Existing BE-009-synced runtime declarations (game-application/game-core/game-config .d.mts); not regenerated for this check"
+    }
+  },
+  "coverage": {
+    "listFilesTotal": 115,
+    "typescriptStdLib": 46,
+    "cocosDeclarations": 2,
+    "contractsDeclarations": 1,
+    "runtimeDistDeclarations": 32,
+    "clientAssetScripts": 29,
+    "wxV1DevTargets": 5,
+    "other": 0,
+    "allFiveTargetsCovered": true,
+    "coveredTargets": [
+      "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionFilePort.ts",
+      "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionLock.ts",
+      "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionIdentity.ts",
+      "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/SessionClock.ts",
+      "E:/idle-fishing-wx-playable-v1/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts"
+    ]
+  },
+  "notes": [
+    "No compiler option was relaxed or changed; strict=false, noImplicitAny=false and skipLibCheck=true are the original apps/game-client/tsconfig.typecheck.json settings.",
+    "No source, tsconfig, business config or declaration was generated, installed, modified or rebuilt.",
+    "The type-check was executed once with the existing TypeScript 5.9.3 compiler and exited 0 with no diagnostics."
+  ]
+}

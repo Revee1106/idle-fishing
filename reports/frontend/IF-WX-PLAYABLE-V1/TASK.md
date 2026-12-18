@@ -205,3 +205,22 @@
 - 未完成：GAP-02、OBS-03、GAP-01 待执行；补证报告待提交与远端读回。
 - 待同步项：NONE（本事件提交后以远端实际核验为准）。
 - 下一步门禁：完成本事件提交/普通推送/独立远端读回后直接进入定点补证；补证交付后停止，等待主控预审与后续 Gemini 复核。
+
+### IF-WX-PLAYABLE-V1-SUPPLEMENT-01-DELIVERY-01 · 2026-12-18 Asia/Taipei（记录时点 21:22 +08:00）
+
+- Event ID: IF-WX-PLAYABLE-V1-SUPPLEMENT-01-DELIVERY-01
+- Task ID: IF-WX-PLAYABLE-V1 / IF-WX-PLAYABLE-V1-SUPPLEMENT-01（定点补证）
+- Type: 定点补证交付 / Git 同步记录
+- Occurred at: 2026-12-18 21:22 +08:00
+- Source & authority: TASK.md `ARCHIVE-AUTH-01 / SUPPLEMENT-01 / REVIEW-CONFIRM-01` 与 `SUPPLEMENT-01-HANDOVER-01`
+- Previous event ID: IF-WX-PLAYABLE-V1-SUPPLEMENT-01-HANDOVER-01
+- 执行者：DeepSeek 4.1 Flash 1017；角色与禁止项沿用接手事件，未扩大范围。
+- 固定基线：`main=dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19`；固定源码候选 `4b736efb098eba8671fd5db80ebcf013a178f1cb`；原报告 `01c474a8f6ca00bb23c94789b030485ab5763673`；原证据 HEAD `fe1f30fea1315e1be4141f483d9bf1935d95b525`。
+- 结果：
+  - **GAP-01 PASS**：既有 TypeScript `5.9.3`、Node `v24.20.0`，仓库外临时配置继承 `apps/game-client/tsconfig.typecheck.json`，执行一次 `tsc --noEmit --listFiles --pretty false`，退出码 `0`、耗时 `1913 ms`、115 个文件实际覆盖（含 5 个 `wx-v1-dev` 目标、真实 contracts/runtime-dist 声明和真实 Cocos 3.8.8 `cc.d.ts`），无类型错误；未修改源码或放宽约束。
+  - **GAP-02 PASS**：原会话操作记录与原始快照证实保存 `SIM-WX06/07` 数据时实际调用 `queryFish({limit:50,sort:'TIME_DESC'})` 与 `queryFishArchive('…:fish:1')`；`limit=200` 仅导致启动日志 `fishTotal=err`、journal `fishCount:null`、`getDiagnostics().fishList=null/fishArchives=[]`，未被用于结算取数。逐笔鱼 ID↔journal 成功事件为顺序/时间间接关联、单鱼瞬时 JSON 快照缺失，已作为非阻断局限记录，无核心 EVIDENCE_GAP。
+  - **OBS-03 COMPLETED**：新增三项勘误：`verify.mjs` 正向项为 17 非 15；归档时钟样本为 `207/207.7 ms`（`204/204.4 ms` 属较早另一会话）；首屏截屏警告徽标 2 与较晚控制台状态条 `Errors:0, Warnings:1` 属不同时刻，原报告未分列。不改原报告及原证据，结论影响均为无。
+- 新增文件（仅 `reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/`）：`SUPPLEMENT-01_REPORT.md`、`GAP-01_TYPECHECK.json`、`GAP-01_TSCONFIG.json`、`GAP-01_SHOW_CONFIG.json`、`GAP-01_TSC_OUTPUT.txt`、`GAP-02_ORIGINAL_EXCERPTS.json`、`GAP-02_RAW_FIELD_EXCERPTS.json`、`FINGERPRINTS.json`（以及随后同步回执，若另行追加）。
+- 源码变化：NONE；未修改原报告、原证据、Gemini 报告、测试、配置、构建/验证脚本；未修复 DEF-01；未启动开发者工具、未重新首钓、未运行原工程测试套件、未构建/安装/生成声明。
+- Git 同步：目标分支 `dev/if-wx-playable-v1`；写入前远端 HEAD `53ab412b7210962c98473ac95ced995d570374d6`；本事件及补证文件以普通提交、非强制推送并独立远端读回核验父链、路径、SHA 与内容。提交 SHA 由外部读回记录（文件不能自含自身 SHA）；若同步失败则标记 `GITHUB_SYNC_PENDING` 并停止依赖动作。
+- 下一步门禁：补证交付后停止；等待主控预审及后续 Gemini 独审确认/补证复核，未获授权不自行启动复核或整改。

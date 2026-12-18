@@ -1,0 +1,138 @@
+{
+  "schema": "wx-v1-supplement-01-gap02-original-excerpts-v1",
+  "task": "IF-WX-PLAYABLE-V1-SUPPLEMENT-01",
+  "source": {
+    "description": "Original prior-session Qoder JSONL operation record (repo-external local file), selected tool_use/tool_result entries copied verbatim except local path placeholders <LOCAL_TEMP> and <EXTERNAL_RUN>; console JS expressions unchanged.",
+    "sessionId": "7c62f2b2-9f0c-4d17-8dff-12c7aa5ec8e5",
+    "selectedTranscriptLines": [
+      1571,
+      1852,
+      1862,
+      1872,
+      1882
+    ],
+    "sanitization": "Local user temp paths were replaced with <LOCAL_TEMP>/ and the repo-external run root with <EXTERNAL_RUN>/ in full command/result strings; consoleJsExpression is unchanged because it contains no local paths."
+  },
+  "entries": [
+    {
+      "id": "GAP02-01-getDiagnostics-initial",
+      "transcriptLine": 1571,
+      "timestampUtc": "2026-12-18T09:46:21.634Z",
+      "timestampAsiaTaipei": "2026-12-18T17:46:21.634+08:00",
+      "description": "Read read-only diagnostics from simulator (WX-04 initial state)",
+      "consoleJsExpression": "copy(JSON.stringify(__WX_V1_DEV_STATUS__.getDiagnostics()))",
+      "originalCommandSanitized": "RUN=\"E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3\"; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-console-eval.ps1\" -Js \"copy(JSON.stringify(__WX_V1_DEV_STATUS__.getDiagnostics()))\" -Out \"$RUN/records/sim-wx04-initial.json\" -WaitAfterMs 1200 2>&1 | head -3; node -e '\nconst fs=require(\"fs\");const p=\"<EXTERNAL_RUN>/records/sim-wx04-initial.json\";const j=JSON.parse(fs.readFileSync(p,\"utf8\").replace(/^\\uFEFF/,\"\"));console.log(JSON.stringify({at:j.atWallMs,boot:j.bootState,host:j.runtimeHost,init:j.initResult,session:j.session,clock:j.clock,storage:j.storage,player:j.player,fishing:j.fishing,inventory:j.inventory,stats:j.statistics&&j.statistics.counts,fishList:j.fishList&&{total:j.fishList.total,items:j.fishList.items.length},journalLen:j.journal&&j.journal.length,equipment:j.equipment},null,1).slice(0,6500));\n'",
+      "toolUseId": "call_01_dgCW3h0euXJoaB06LA0V2157",
+      "toolResult": {
+        "transcriptLine": 1575,
+        "timestampUtc": "2026-12-18T09:46:28.241Z",
+        "timestampAsiaTaipei": "2026-12-18T17:46:28.241+08:00",
+        "is_error": false,
+        "textSanitized": "LEN=121756 OUT=<EXTERNAL_RUN>/records/sim-wx04-initial.json\r\n{\n \"at\": 1797587186549,\n \"boot\": \"READY\",\n \"host\": \"WECHAT_DEVTOOLS\",\n \"init\": {\n  \"ok\": true,\n  \"data\": {\n   \"state\": \"RUNNING\",\n   \"revision\": \"0\",\n   \"reportIds\": []\n  }\n },\n \"session\": {\n  \"sessionId\": \"01adfd1b-91da-4926-a859-3c489d9530bf\",\n  \"storageDomain\": \"wxv1dev.01adfd1b-91da-4926-a859-3c489d9530bf\",\n  \"entropySource\": \"math.random.fallback\"\n },\n \"clock\": {\n  \"calibration\": {\n   \"ok\": true,\n   \"status\": \"CALIBRATED\",\n   \"reason\": null,\n   \"source\": \"wx.getPerformance\",\n   \"unit\": \"ms\",\n   \"divider\": 1,\n   \"samples\": 3,\n   \"elapsedWallMs\": 204,\n   \"elapsedPerfRaw\": 204.4000000001397,\n   \"elapsedPerfNormalizedMs\": 204.4000000001397,\n   \"monotonic\": true,\n   \"toleranceRatio\": 0.4,\n   \"calibratedAtWallMs\": 1797586958496\n  },\n  \"anomalies\": [],\n  \"monotonicSupported\": true,\n  \"monotonicSource\": \"wx.getPerformance:ms\"\n },\n \"storage\": {\n  \"filePort\": {\n   \"sessionId\": \"01adfd1b-91da-4926-a859-3c489d9530bf\",\n   \"disposed\": false,\n   \"fileCount\": 5,\n   \"reads\": 93,\n   \"writes\": 25,\n   \"removes\": 8,\n   \"lists\": 0\n  },\n  \"lock\": {\n   \"sessionId\": \"01adfd1b-91da-4926-a859-3c489d9530bf\",\n   \"disposed\": false,\n   \"totalRuns\": 10,\n   \"completedRuns\": 10,\n   \"failedRuns\": 0,\n   \"contentions\": 0,\n   \"activeRuns\": 0,\n   \"maxConcurrentActive\": 1,\n   \"pendingWaiters\": 0,\n   \"domains\": {\n    \"wxv1dev.01adfd1b-91da-4926-a859-3c489d9530bf\": {\n     \"active\": 0,\n     \"pending\": 0,\n     \"totalRuns\": 10\n    }\n   }\n  }\n },\n \"player\": {\n  \"revision\": \"863\",\n  \"level\": \"1\",\n  \"xpInLevel\": \"0\",\n  \"nextXp\": \"50\",\n  \"unspent\": \"0\",\n  \"allocated\": {\n   \"strength\": \"0\",\n   \"skill\": \"0\",\n   \"agility\": \"0\",\n   \"perception\": \"0\",\n   \"luck\": \"0\"\n  },\n  \"effectiveStats\": {\n   \"strength\": \"0\",\n   \"skill\": \"10\",\n   \"agility\": \"10\",\n   \"perception\": \"10\",\n   \"luck\": \"10\"\n  },\n  \"gold\": \"300\",\n  \"offlineAllowanceMs\": 28800000,\n  \"nextOfflineExtensionMs\": 0,\n  \"speedUntil\": 0,\n  \"paidResetCost\": \"50\",\n  \"freeResetAvailable\": true\n },\n \"fishing\": {\n  \"phase\": \"IDLE\",\n  \"selection\": {\n   \"regionId\": \"region.pond\",\n   \"positionId\": \"position.pond.shore\",\n   \"rodId\": \"rod.basic\",\n   \"lineId\": \"line.basic\",\n   \"baitId\": \"bait.free\"\n  },\n  \"preferredBaitId\": \"bait.free\",\n  \"progress\": 0,\n  \"enabled\": false\n },\n \"inventory\": {\n  \"rods\": [\n   \"rod.basic\"\n  ],\n  \"lines\": [\n   \"line.basic\"\n  ],\n  \"reusableBaits\": [],\n  \"baitStock\": {},\n  \"warehouseTierId\": \"warehouse.0\",\n  \"capacity\": 8,\n  \"count\": 0\n },\n \"stats\": {\n  \"attempts\": \"0\",\n  \"successes\": \"0\",\n  \"failures\": \"0\",\n  \"empty\": \"0\",\n  \"cancelled\": \"0\",\n  \"caughtWeightG\": \"0\",\n  \"goldIn\": \"0\",\n  \"goldOut\": \"0\",\n  \"baitUsed\": \"0\",\n  \"fishingMs\": \"0\",\n  \"paidResets\": \"0\"\n },\n \"fishList\": null,\n \"journalLen\": 400,\n \"equipment\": [\n  {\n   \"id\": \"rod.basic\",\n   \"nameKey\": \"name.rod.basic\",\n   \"kind\": \"ROD\",\n   \"owned\": true,\n   \"eligible\": true,\n   \"stock\": null,\n   \"baitKind\": null\n  },\n  {\n   \"id\": \"rod.plus\",\n   \"nameKey\": \"name.rod.plus\",\n   \"kind\": \"ROD\",\n   \"owned\": false,\n   \"eligible\": true,\n   \"stock\": null,\n   \"baitKind\": null\n  },\n  {\n   \"id\": \"line.basic\",\n   \"nameKey\": \"name.line.basic\",\n   \"kind\": \"LINE\",\n   \"owned\": true,\n   \"eligible\": true,\n   \"stock\": null,\n   \"baitKind\": null\n  },\n  {\n   \"id\": \"line.plus\",\n   \"nameKey\": \"name.line.plus\",\n   \"kind\": \"LINE\",\n   \"owned\": false,\n   \"eligible\": true,\n   \"stock\": null,\n   \"baitKind\": null\n  },\n  {\n   \"id\": \"bait.consumable\",\n   \"nameKey\": \"name.bait.consumable\",\n   \"kind\": \"BAIT\",\n   \"owned\": false,\n   \"eligible\": true,\n   \"stock\": \"0\",\n   \"baitKind\": \"CONSUMABLE\"\n  },\n  {\n   \"id\": \"bait.free\",\n   \"nameKey\": \"name.bait.free\",\n   \"kind\": \"BAIT\",\n   \"owned\": false,\n   \"eligible\": true,\n   \"stock\": null,\n   \"baitKind\": \"FREE\"\n  },\n  {\n   \"id\": \"bait.reusable\",\n   \"nameKey\": \"name.bait.reusable\",\n   \"kind\": \"BAIT\",\n   \"owned\": false,\n   \"eligible\": true,\n   \"stock\": null,\n   \"baitKind\": \"REUSABLE\"\n  }\n ]\n}"
+      },
+      "rawRecord": {
+        "relativePath": "records/sim-wx04-initial.json",
+        "bytes": 121756,
+        "sha256": "3df8d9c8c326d9e775ac665d5fb399213c9168583eb7cf89e85f2010de33b709",
+        "capturedAtEpochMs": 1797587186549,
+        "capturedAtUtc": "2026-12-18T09:46:26.549Z"
+      }
+    },
+    {
+      "id": "GAP02-02-post-first-catch-queryFish",
+      "transcriptLine": 1852,
+      "timestampUtc": "2026-12-18T10:00:48.578Z",
+      "timestampAsiaTaipei": "2026-12-18T18:00:48.578+08:00",
+      "description": "Capture first-catch and settlement state from simulator",
+      "consoleJsExpression": "copy(JSON.stringify({at:Date.now(),fishes:__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'}),player:__WX_V1_DEV_STATUS__.getPlayer(),fishing:__WX_V1_DEV_STATUS__.getFishing(),inventory:__WX_V1_DEV_STATUS__.getInventory(),stats:__WX_V1_DEV_STATUS__.getStatistics(),journalTail:__WX_V1_DEV_STATUS__.getJournal().slice(-80)}))",
+      "originalCommandSanitized": "RUN=\"E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3\"; J=\"copy(JSON.stringify({at:Date.now(),fishes:__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'}),player:__WX_V1_DEV_STATUS__.getPlayer(),fishing:__WX_V1_DEV_STATUS__.getFishing(),inventory:__WX_V1_DEV_STATUS__.getInventory(),stats:__WX_V1_DEV_STATUS__.getStatistics(),journalTail:__WX_V1_DEV_STATUS__.getJournal().slice(-80)}))\"; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-console-eval.ps1\" -Js \"$J\" -Out \"$RUN/records/sim-wx06-post-first-catch.json\" -WaitAfterMs 1200 2>&1 | head -2; node -e '\nconst fs=require(\"fs\");const j=JSON.parse(fs.readFileSync(\"<EXTERNAL_RUN>/records/sim-wx06-post-first-catch.json\",\"utf8\"));const f=j.fishes;console.log(JSON.stringify({at:j.at,fishTotal:f.total,items:f.items.map(x=>({id:x.id,species:x.speciesId,weight:x.weightG,grade:x.grade,color:x.colorId,catchAt:x.catchAt,owner:x.owner,saleGold:x.saleGold})),player:{level:j.player.level,xp:j.player.xpInLevel,nextXp:j.player.nextXp,gold:j.player.gold,unspent:j.player.unspent},fishing:j.fishing,inventory:{count:j.inventory.count,capacity:j.inventory.capacity,baitStock:j.inventory.baitStock},stats:j.stats.counts,journalLen:j.journalTail.length},null,1));\n'",
+      "toolUseId": "call_00_4rfD67LdrY121NC4uPvs9939",
+      "toolResult": {
+        "transcriptLine": 1854,
+        "timestampUtc": "2026-12-18T10:00:54.903Z",
+        "timestampAsiaTaipei": "2026-12-18T18:00:54.903+08:00",
+        "is_error": true,
+        "textSanitized": "Exit code 1\nLEN=29590 OUT=<EXTERNAL_RUN>/records/sim-wx06-post-first-catch.json\r\n[eval]:2\r\nconst fs=require(\"fs\");const j=JSON.parse(fs.readFileSync(\"<EXTERNAL_RUN>/records/sim-wx06-post-first-catch.json\",\"utf8\"));const f=j.fishes;console.log(JSON.stringify({at:j.at,fishTotal:f.total,items:f.items.map(x=>({id:x.id,species:x.speciesId,weight:x.weightG,grade:x.grade,color:x.colorId,catchAt:x.catchAt,owner:x.owner,saleGold:x.saleGold})),player:{level:j.player.level,xp:j.player.xpInLevel,nextXp:j.player.nextXp,gold:j.player.gold,unspent:j.player.unspent},fishing:j.fishing,inventory:{count:j.inventory.count,capacity:j.inventory.capacity,baitStock:j.inventory.baitStock},stats:j.stats.counts,journalLen:j.journalTail.length},null,1));\r\n                                                                                                                                                                                                                                                          ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'map')\r\n    at [eval]:2:251\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3)\r\n    at node:internal/main/eval_string:71:3\r\n\r\nNode.js v24.20.0"
+      },
+      "rawRecord": {
+        "relativePath": "records/sim-wx06-post-first-catch.json",
+        "bytes": 29590,
+        "sha256": "c5cb3dcdce745695a936c4901dbb94cba3b78f3fe0ae16a6a38167792929be33",
+        "capturedAtEpochMs": 1797588053466,
+        "capturedAtUtc": "2026-12-18T10:00:53.466Z"
+      }
+    },
+    {
+      "id": "GAP02-03-settlement-queryFish-journal",
+      "transcriptLine": 1862,
+      "timestampUtc": "2026-12-18T10:01:23.603Z",
+      "timestampAsiaTaipei": "2026-12-18T18:01:23.603+08:00",
+      "description": "Capture full settlement state, journal and paused/full screenshot",
+      "consoleJsExpression": "copy(JSON.stringify({at:Date.now(),fishes:__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'}),player:__WX_V1_DEV_STATUS__.getPlayer(),fishing:__WX_V1_DEV_STATUS__.getFishing(),inventory:__WX_V1_DEV_STATUS__.getInventory(),stats:__WX_V1_DEV_STATUS__.getStatistics(),journal:__WX_V1_DEV_STATUS__.getJournal(),session:__WX_V1_DEV_STATUS__.getSessionInfo(),storage:{filePort:__WX_V1_DEV_STATUS__.getFilePortStats(),lock:__WX_V1_DEV_STATUS__.getLockStats()},clock:__WX_V1_DEV_STATUS__.getClockReport()}))",
+      "originalCommandSanitized": "RUN=\"E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3\"; J=\"copy(JSON.stringify({at:Date.now(),fishes:__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'}),player:__WX_V1_DEV_STATUS__.getPlayer(),fishing:__WX_V1_DEV_STATUS__.getFishing(),inventory:__WX_V1_DEV_STATUS__.getInventory(),stats:__WX_V1_DEV_STATUS__.getStatistics(),journal:__WX_V1_DEV_STATUS__.getJournal(),session:__WX_V1_DEV_STATUS__.getSessionInfo(),storage:{filePort:__WX_V1_DEV_STATUS__.getFilePortStats(),lock:__WX_V1_DEV_STATUS__.getLockStats()},clock:__WX_V1_DEV_STATUS__.getClockReport()}))\"; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-console-eval.ps1\" -Js \"$J\" -Out \"$RUN/records/sim-wx07-after-8-catches.json\" -WaitAfterMs 1400 2>&1 | head -2; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-ui.ps1\" -Action shot -Out \"<LOCAL_TEMP>/wxv1-wx07-full-paused.png\"",
+      "toolUseId": "call_00_izKDdayKndtWpJ7FTWsT6315",
+      "toolResult": {
+        "transcriptLine": 1864,
+        "timestampUtc": "2026-12-18T10:01:32.588Z",
+        "timestampAsiaTaipei": "2026-12-18T18:01:32.588+08:00",
+        "is_error": false,
+        "textSanitized": "LEN=126950 OUT=<EXTERNAL_RUN>/records/sim-wx07-after-8-catches.json\r\nSHOT title=WeChat Web Devtools rect=560,40,1250x1000 out=<LOCAL_TEMP>/wxv1-wx07-full-paused.png"
+      },
+      "rawRecord": {
+        "relativePath": "records/sim-wx07-after-8-catches.json",
+        "bytes": 126950,
+        "sha256": "773dcb79c87bdf8cc605c1b3a58a6f999bdee994a23bf5f2439d73b12c0088cd",
+        "capturedAtEpochMs": 1797588088104,
+        "capturedAtUtc": "2026-12-18T10:01:28.104Z"
+      }
+    },
+    {
+      "id": "GAP02-04-first-fish-archive",
+      "transcriptLine": 1872,
+      "timestampUtc": "2026-12-18T10:02:12.150Z",
+      "timestampAsiaTaipei": "2026-12-18T18:02:12.150+08:00",
+      "description": "Capture public archive and identifier for the first caught fish",
+      "consoleJsExpression": "copy(JSON.stringify({at:Date.now(),fishId:'4c3a186f-338e-4f09-8d00-13e23c48cfc2:fish:1',archive:__WX_V1_DEV_STATUS__.queryFishArchive('4c3a186f-338e-4f09-8d00-13e23c48cfc2:fish:1')}))",
+      "originalCommandSanitized": "RUN=\"E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3\"; ID=\"4c3a186f-338e-4f09-8d00-13e23c48cfc2:fish:1\"; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-console-eval.ps1\" -Js \"copy(JSON.stringify({at:Date.now(),fishId:'$ID',archive:__WX_V1_DEV_STATUS__.queryFishArchive('$ID')}))\" -Out \"$RUN/records/sim-wx06-first-fish-archive.json\" -WaitAfterMs 1200 2>&1 | head -2; node -e '\nconst fs=require(\"fs\");const j=JSON.parse(fs.readFileSync(\"<EXTERNAL_RUN>/records/sim-wx06-first-fish-archive.json\",\"utf8\"));const a=j.archive;console.log(JSON.stringify({ok:a.ok,id:a.data&&a.data.id,fishId:a.data&&a.data.fishId,species:a.data&&a.data.speciesId,weight:a.data&&a.data.weightG,grade:a.data&&a.data.grade,biteAt:a.data&&a.data.biteAt,catchAt:a.data&&a.data.catchAt,selection:a.data&&a.data.selection,levelAtCatch:a.data&&a.data.level,flags:a.data&&a.data.flags},null,1));\n'",
+      "toolUseId": "call_00_3fDR4wxgwNKid5gMsJCS7400",
+      "toolResult": {
+        "transcriptLine": 1874,
+        "timestampUtc": "2026-12-18T10:02:18.113Z",
+        "timestampAsiaTaipei": "2026-12-18T18:02:18.113+08:00",
+        "is_error": false,
+        "textSanitized": "LEN=1035 OUT=<EXTERNAL_RUN>/records/sim-wx06-first-fish-archive.json\r\n{\n \"ok\": true,\n \"id\": \"4c3a186f-338e-4f09-8d00-13e23c48cfc2:archive:1\",\n \"fishId\": \"4c3a186f-338e-4f09-8d00-13e23c48cfc2:fish:1\",\n \"species\": \"species.carp\",\n \"weight\": 180,\n \"grade\": \"RECORD\",\n \"biteAt\": 1797588020576,\n \"catchAt\": 1797588021576,\n \"selection\": {\n  \"regionId\": \"region.pond\",\n  \"positionId\": \"position.pond.shore\",\n  \"rodId\": \"rod.basic\",\n  \"lineId\": \"line.basic\",\n  \"baitId\": \"bait.free\"\n },\n \"levelAtCatch\": \"1\",\n \"flags\": {\n  \"firstSpecies\": true,\n  \"firstRegion\": true,\n  \"firstColor\": false,\n  \"newRecord\": true\n }\n}"
+      },
+      "rawRecord": {
+        "relativePath": "records/sim-wx06-first-fish-archive.json",
+        "bytes": 1035,
+        "sha256": "8e7116db2009399fba129d6ec1ebd9bbfcb38e069e81f960c867cb182cb9d17b",
+        "capturedAtEpochMs": 1797588136641,
+        "capturedAtUtc": "2026-12-18T10:02:16.641Z"
+      }
+    },
+    {
+      "id": "GAP02-05-illegal-start-queryFish-total",
+      "transcriptLine": 1882,
+      "timestampUtc": "2026-12-18T10:02:36.020Z",
+      "timestampAsiaTaipei": "2026-12-18T18:02:36.020+08:00",
+      "description": "Click disabled start button while paused and verify no duplicate state/income",
+      "consoleJsExpression": "copy(JSON.stringify({at:Date.now(),fishing:__WX_V1_DEV_STATUS__.getFishing(),player:{level:__WX_V1_DEV_STATUS__.getPlayer().level,xp:__WX_V1_DEV_STATUS__.getPlayer().xpInLevel,gold:__WX_V1_DEV_STATUS__.getPlayer().gold},inventory:{count:__WX_V1_DEV_STATUS__.getInventory().count,capacity:__WX_V1_DEV_STATUS__.getInventory().capacity},stats:__WX_V1_DEV_STATUS__.getStatistics().counts,fishTotal:__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'}).data.total}))",
+      "originalCommandSanitized": "RUN=\"E:/idle-fishing-wx-v1-dev-runs/run-20261218071525-8f89b3\"; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-ui.ps1\" -Action clickrel -X 880 -Y 676 -WaitMs 1200; powershell -NoProfile -ExecutionPolicy Bypass -File \"<LOCAL_TEMP>/wxv1-console-eval.ps1\" -Js \"copy(JSON.stringify({at:Date.now(),fishing:__WX_V1_DEV_STATUS__.getFishing(),player:{level:__WX_V1_DEV_STATUS__.getPlayer().level,xp:__WX_V1_DEV_STATUS__.getPlayer().xpInLevel,gold:__WX_V1_DEV_STATUS__.getPlayer().gold},inventory:{count:__WX_V1_DEV_STATUS__.getInventory().count,capacity:__WX_V1_DEV_STATUS__.getInventory().capacity},stats:__WX_V1_DEV_STATUS__.getStatistics().counts,fishTotal:__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'}).data.total}))\" -Out \"$RUN/records/sim-wx05-illegal-start-click.json\" -WaitAfterMs 1200 2>&1 | head -2; node -e '\nconst fs=require(\"fs\");const j=JSON.parse(fs.readFileSync(\"<EXTERNAL_RUN>/records/sim-wx05-illegal-start-click.json\",\"utf8\"));console.log(JSON.stringify({at:j.at,phase:j.fishing.phase,enabled:j.fishing.enabled,pauseReason:j.fishing.pauseReason,player:j.player,inventory:j.inventory,stats:j.stats,fishTotal:j.fishTotal},null,1));\n'",
+      "toolUseId": "call_00_5zlJrZJr6Jw4UuAWbtgT6958",
+      "toolResult": {
+        "transcriptLine": 1884,
+        "timestampUtc": "2026-12-18T10:02:46.191Z",
+        "timestampAsiaTaipei": "2026-12-18T18:02:46.191+08:00",
+        "is_error": false,
+        "textSanitized": "CLICKED 1440,716\r\nLEN=578 OUT=<EXTERNAL_RUN>/records/sim-wx05-illegal-start-click.json\r\n{\n \"at\": 1797588164673,\n \"phase\": \"PAUSED\",\n \"enabled\": true,\n \"pauseReason\": \"WAREHOUSE_FULL\",\n \"player\": {\n  \"level\": \"5\",\n  \"xp\": \"9\",\n  \"gold\": \"400\"\n },\n \"inventory\": {\n  \"count\": 8,\n  \"capacity\": 8\n },\n \"stats\": {\n  \"attempts\": \"8\",\n  \"successes\": \"8\",\n  \"failures\": \"0\",\n  \"empty\": \"0\",\n  \"cancelled\": \"0\",\n  \"caughtWeightG\": \"796\",\n  \"goldIn\": \"100\",\n  \"goldOut\": \"0\",\n  \"baitUsed\": \"0\",\n  \"fishingMs\": \"18400\",\n  \"paidResets\": \"0\"\n },\n \"fishTotal\": 8\n}"
+      },
+      "rawRecord": {
+        "relativePath": "records/sim-wx05-illegal-start-click.json",
+        "bytes": 578,
+        "sha256": "428156ab4e804bc3b05fa0e8e2e4ac5760e40fb1b7480a00b2fa63f0dd4fe00a",
+        "capturedAtEpochMs": 1797588164673,
+        "capturedAtUtc": "2026-12-18T10:02:44.673Z"
+      }
+    }
+  ]
+}
