@@ -153,10 +153,10 @@ export class HomeV2ActionDock {
     this.statusCard.node.addChild(this.progressBar.root);
     this.node.addChild(this.statusCard.node);
 
-    // 3. Row 2: 3-Segment Cream Loadout Pill (`596 x 54`, centered at y = -2)
+    // 3. Row 2: 3-Segment Cream Loadout Pill (`648 x 54`, centered at y = -2)
     this.loadoutCard = createHomeV2Card(
       'LoadoutStripCard',
-      596,
+      648,
       54,
       'home_v2_ui_loadout_pill',
       HEALING_COLORS.creamPaper,
@@ -172,15 +172,15 @@ export class HomeV2ActionDock {
     this.loadoutCard.node.on(Button.EventType.CLICK, callbacks.onGoGear);
 
     const div1 = createPanel('LoadoutDiv1', 2, 26, new Color(216, 204, 186, 220), assets.whiteFrame);
-    div1.setPosition(-96, 0, 0);
+    div1.setPosition(-108, 0, 0);
     const div2 = createPanel('LoadoutDiv2', 2, 26, new Color(216, 204, 186, 220), assets.whiteFrame);
-    div2.setPosition(96, 0, 0);
+    div2.setPosition(108, 0, 0);
     this.loadoutCard.node.addChild(div1);
     this.loadoutCard.node.addChild(div2);
 
     const makeLoadoutSlot = (slotName: string, centerX: number): { icon: Sprite; label: Label } => {
       const icNode = createUiNode(`${slotName}_Icon`, 28, 28);
-      icNode.setPosition(centerX - 66, 0, 0);
+      icNode.setPosition(centerX - 80, 0, 0);
       const icon = icNode.addComponent(Sprite);
       icon.type = Sprite.Type.SIMPLE;
       icon.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -188,22 +188,22 @@ export class HomeV2ActionDock {
       this.loadoutCard.node.addChild(icNode);
 
       const { node: lblNode, label } = createLabel(`${slotName}_Label`, '-', {
-        fontSize: 20,
-        width: 132,
+        fontSize: 19,
+        width: 144,
         height: 30,
         hAlign: HorizontalTextAlignment.LEFT,
         color: HEALING_COLORS.espressoInk,
         overflow: Label.Overflow.SHRINK,
         isBold: false,
       });
-      lblNode.setPosition(centerX + 18, 0, 0);
+      lblNode.setPosition(centerX + 16, 0, 0);
       this.loadoutCard.node.addChild(lblNode);
       return { icon, label };
     };
 
-    const sRod = makeLoadoutSlot('LoadoutRod', -192);
+    const sRod = makeLoadoutSlot('LoadoutRod', -210);
     const sLine = makeLoadoutSlot('LoadoutLine', 0);
-    const sBait = makeLoadoutSlot('LoadoutBait', 192);
+    const sBait = makeLoadoutSlot('LoadoutBait', 210);
     this.rodIcon = sRod.icon;
     this.rodLabel = sRod.label;
     this.lineIcon = sLine.icon;

@@ -46,7 +46,7 @@ const ANGLER_SCALE = 246 / 288;
 
 export function resolveAnglerPoseLayout(phase: Phase): AnglerPoseLayout {
   if (phase === 'CASTING') {
-    const center = { x: 126, y: -138 };
+    const center = { x: 112, y: -132 };
     return {
       artKey: 'home_v2_char_cast',
       center,
@@ -58,7 +58,7 @@ export function resolveAnglerPoseLayout(phase: Phase): AnglerPoseLayout {
     };
   }
   if (phase === 'FIGHTING') {
-    const center = { x: 126, y: -138 };
+    const center = { x: 112, y: -132 };
     return {
       artKey: 'home_v2_char_fight',
       center,

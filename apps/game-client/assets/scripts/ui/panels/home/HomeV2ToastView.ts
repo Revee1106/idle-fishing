@@ -7,6 +7,7 @@
  */
 import {
   Color,
+  Graphics,
   HorizontalTextAlignment,
   Label,
   Node,
@@ -17,7 +18,7 @@ import {
   tween,
 } from 'cc';
 import type { PublicCatchArchive, PublicFish, Rarity } from '@idle-fishing/contracts';
-import { createLabel, createPanel, createUiNode, type UiAssets } from '../../CodeFirstFactory';
+import { createLabel, createUiNode, type UiAssets } from '../../CodeFirstFactory';
 import { GRADE_TOKENS, HEALING_COLORS, RARITY_TOKENS, localizeKey } from '../../GameTheme';
 import { resolveSpeciesArtKey, type HealingArtLoader } from '../ui-kit/HealingArtLoader';
 import { applyHomeV2Sprite, createHomeV2Card, type HomeV2CardHandle } from './HomeV2Components';
@@ -93,7 +94,11 @@ export class HomeV2ToastView {
     this.medalSprite.color = HEALING_COLORS.honeyGold.clone();
     this.node.addChild(this.medalNode);
 
-    this.awardPillNode = createPanel('ToastAwardPill', 110, 32, new Color(252, 232, 178, 255), assets.whiteFrame);
+    this.awardPillNode = createUiNode('ToastAwardPill', 112, 32);
+    const awGfx = this.awardPillNode.addComponent(Graphics);
+    awGfx.fillColor = new Color(252, 232, 178, 255);
+    awGfx.roundRect(-56, -16, 112, 32, 16);
+    awGfx.fill();
     this.awardPillNode.setPosition(18, -22, 0);
     const { node: awLblNode, label: awLbl } = createLabel('ToastAwardLabel', '', {
       fontSize: 18,
@@ -120,8 +125,12 @@ export class HomeV2ToastView {
     this.metaLabel = metaLbl;
     this.node.addChild(metaNode);
 
-    this.keepBadgeNode = createPanel('ToastKeepBadge', 92, 32, HEALING_COLORS.mintPrimary, assets.whiteFrame);
-    this.keepBadgeNode.setPosition(160, -22, 0);
+    this.keepBadgeNode = createUiNode('ToastKeepBadge', 98, 32);
+    const kbGfx = this.keepBadgeNode.addComponent(Graphics);
+    kbGfx.fillColor = HEALING_COLORS.mintPrimary.clone();
+    kbGfx.roundRect(-49, -16, 98, 32, 16);
+    kbGfx.fill();
+    this.keepBadgeNode.setPosition(158, -22, 0);
     const { node: kbLblNode, label: kbLbl } = createLabel('ToastKeepBadgeLabel', '+1 入护', {
       fontSize: 19,
       width: 92,
@@ -149,13 +158,6 @@ export class HomeV2ToastView {
       HEALING_COLORS.honeyGold,
       false
     );
-    const btnMint = this.artLoader?.getFrame('home_v2_ui_btn_mint') ?? null;
-    if (btnMint) {
-      const sp = this.keepBadgeNode.getComponent(Sprite);
-      if (sp) {
-        applyHomeV2Sprite(sp, btnMint, this.assets.whiteFrame, HEALING_COLORS.mintPrimary, true);
-      }
-    }
   }
 
   showConfirmedCatch(

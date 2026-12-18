@@ -796,16 +796,18 @@ export class MainGameShellView {
       this.headerGoldLabel.fontSize = 30;
       this.headerGoldLabel.string = s.player ? `${s.player.gold}` : '-';
 
-      // Top-right vertical column of 3 frosted circular utility medallions
-      this.utilityRowNode.getComponent(UITransform)?.setContentSize(88, 276);
+      // Top-right vertical column of 3 frosted circular utility medallions (explicit coords, no Layout race)
+      this.utilityRowLayout.enabled = false;
       this.utilityRowLayout.type = Layout.Type.VERTICAL;
-      this.utilityRowLayout.spacingX = 0;
-      this.utilityRowLayout.spacingY = 12;
+      this.utilityRowNode.getComponent(UITransform)?.setContentSize(88, 276);
+      this.utilityRowNode.setPosition(0, 0, 0);
 
+      const vPosY: Record<string, number> = { reports: 94, policies: 0, ads: -94 };
       for (const spec of TOP_UTILITIES) {
         const entry = this.utilityButtons.get(spec.id);
         if (!entry) continue;
         entry.node.getComponent(UITransform)?.setContentSize(84, 84);
+        entry.node.setPosition(0, vPosY[spec.id] ?? 0, 0);
         entry.icon.node.getComponent(UITransform)?.setContentSize(38, 38);
         entry.icon.node.setPosition(0, 11, 0);
         entry.label.node.setPosition(0, -24, 0);
@@ -819,7 +821,6 @@ export class MainGameShellView {
           entry.icon.color = Color.WHITE.clone();
         }
       }
-      this.utilityRowLayout.updateLayout();
 
       // Bottom Nav rounded-top cream card + dividers + V2 icons
       const navV2Bar = this.artLoader.getFrame('home_v2_ui_nav_bar');
@@ -860,14 +861,18 @@ export class MainGameShellView {
     this.headerGoldLabel.fontSize = 24;
     this.headerGoldLabel.string = s.player ? `${s.player.gold} 金` : '- 金';
 
+    this.utilityRowLayout.enabled = true;
     this.utilityRowNode.getComponent(UITransform)?.setContentSize(274, 54);
+    this.utilityRowNode.setPosition(0, 0, 0);
     this.utilityRowLayout.type = Layout.Type.HORIZONTAL;
     this.utilityRowLayout.spacingX = 8;
     this.utilityRowLayout.spacingY = 0;
+    const hPosX: Record<string, number> = { reports: -94, policies: 0, ads: 94 };
     for (const spec of TOP_UTILITIES) {
       const entry = this.utilityButtons.get(spec.id);
       if (!entry) continue;
       entry.node.getComponent(UITransform)?.setContentSize(86, 52);
+      entry.node.setPosition(hPosX[spec.id] ?? 0, 0, 0);
       entry.icon.node.getComponent(UITransform)?.setContentSize(22, 22);
       entry.icon.node.setPosition(-23, 0, 0);
       entry.label.node.setPosition(15, 0, 0);
