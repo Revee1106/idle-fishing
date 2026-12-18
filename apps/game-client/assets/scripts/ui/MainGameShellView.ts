@@ -225,6 +225,7 @@ export class MainGameShellView {
   private layout: ViewportSafeAreaLayout;
   private responsiveMetrics: ShellResponsiveMetrics;
   private capsuleOverride: Partial<MenuButtonCapsuleRect> | null;
+  private homeTallBottomShift = 0;
   private destroyed = false;
 
   constructor(
@@ -715,13 +716,26 @@ export class MainGameShellView {
 
     const isHomeNow = (this.router.getCurrentId() ?? this.controller.getState().recommendedRoute) === 'home' &&
       this.controller.getState().bindingMode !== 'PRODUCTION_UNBOUND';
+    const safeHalfDesignH = tr.usableCanvasHeight / (2 * Math.max(0.05, tr.scale));
+    this.homeTallBottomShift = Math.max(0, Math.min(200, Math.round(safeHalfDesignH - SHELL_HEIGHT / 2)));
     this.positionUtilityCol(isHomeNow);
+    this.applyHomeBottomAnchoring(isHomeNow);
     this.subTabStrip.setPosition(
       0,
       Math.min(SHELL_HEIGHT / 2 - 208, this.responsiveMetrics.utilityButtonsTopY - 82),
       0
     );
     return this.layout;
+  }
+
+  private applyHomeBottomAnchoring(isHome: boolean): void {
+    const shift = isHome ? this.homeTallBottomShift : 0;
+    this.navBarNode.setPosition(0, -SHELL_HEIGHT / 2 + 56 - shift, 0);
+    this.navBottomSkirt.setPosition(0, -SHELL_HEIGHT / 2 - 96 - shift, 0);
+    const homePanel = this.panels.get('home');
+    if (homePanel && 'setTallScreenBottomShift' in homePanel) {
+      (homePanel as { setTallScreenBottomShift(s: number): void }).setTallScreenBottomShift(shift);
+    }
   }
 
   private positionUtilityCol(isHome: boolean): void {
@@ -765,6 +779,7 @@ export class MainGameShellView {
 
   private applyRouteChromeStyle(isHome: boolean, s: ShellViewState): void {
     this.positionUtilityCol(isHome);
+    this.applyHomeBottomAnchoring(isHome);
     if (isHome) {
       // Top-left V1 circular Lv medallion + compact gold pill
       this.playerPillNode.getComponent(UITransform)?.setContentSize(286, 64);

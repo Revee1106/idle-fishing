@@ -55,6 +55,8 @@ export class FishingSceneStage {
   private readonly fallbackGraphics: Graphics;
   private readonly skyExtendNode: Node;
   private readonly skyExtendSprite: Sprite;
+  private readonly bottomExtendNode: Node;
+  private readonly bottomExtendSprite: Sprite;
   private readonly bgNode: Node;
   private readonly bgSprite: Sprite;
   private readonly lineGraphics: Graphics;
@@ -103,6 +105,18 @@ export class FishingSceneStage {
     this.skyExtendSprite.color = Color.WHITE.clone();
     this.skyExtendNode.active = false;
     this.node.addChild(this.skyExtendNode);
+
+    // 2b. Bottom seamless waterside extension (covers tall screens like 430x900 behind lowered bottom dock/nav)
+    this.bottomExtendNode = createUiNode('SceneBottomExtend', HOME_BG_WIDTH, HOME_BG_HEIGHT);
+    this.bottomExtendNode.setPosition(0, -HOME_BG_HEIGHT, 0);
+    this.bottomExtendNode.setScale(1, -1, 1);
+    this.bottomExtendSprite = this.bottomExtendNode.addComponent(Sprite);
+    this.bottomExtendSprite.type = Sprite.Type.SIMPLE;
+    this.bottomExtendSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    this.bottomExtendSprite.spriteFrame = assets.whiteFrame;
+    this.bottomExtendSprite.color = Color.WHITE.clone();
+    this.bottomExtendNode.active = false;
+    this.node.addChild(this.bottomExtendNode);
 
     // 3. Full-bleed V1 illustrated region background layer (9:16 exact aspect)
     this.bgNode = createUiNode('SceneBgArt', HOME_BG_WIDTH, HOME_BG_HEIGHT);
@@ -368,6 +382,13 @@ export class FishingSceneStage {
     }
   }
 
+  /** Anchors foreground reeds with the lowered bottom nav on tall screens (keeps scene/pier/angler aligned). */
+  setTallBottomShift(shift: number): void {
+    const s = Math.max(0, Math.min(200, Math.round(shift)));
+    this.reedsLeftNode.setPosition(HOME_CATTAILS_POS.x, HOME_CATTAILS_POS.y - s, 0);
+    this.reedsRightNode.setPosition(HOME_REEDS_RIGHT_POS.x, HOME_REEDS_RIGHT_POS.y - s, 0);
+  }
+
   refreshArt(): void {
     if (this.disposed || !this.artLoader) return;
 
@@ -388,8 +409,12 @@ export class FishingSceneStage {
       this.bgNode.active = true;
       this.bgSprite.spriteFrame = bgFrame;
       this.bgSprite.color = Color.WHITE.clone();
+      this.bottomExtendNode.active = true;
+      this.bottomExtendSprite.spriteFrame = bgFrame;
+      this.bottomExtendSprite.color = Color.WHITE.clone();
     } else {
       this.bgNode.active = false;
+      this.bottomExtendNode.active = false;
     }
 
     const pose = resolveAnglerPoseLayout(this.currentPhase);
