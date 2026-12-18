@@ -237,3 +237,10 @@
 - **主控预审。** GAP-01 归档 TypeScript 5.9.3 检查退出 0，列出五个新增 TS 文件与 cc.d.ts，沿用原类型约束。GAP-02 历史摘录见 limit=50 查询及首鱼档案调用，8 条鱼获 ID、重量、时间和售价与原表一致；journal 无 fishId，仅按顺序及时间关联，无逐鱼独立瞬时完整快照。OBS-03 正向 17 项、归档校准样本 207/207.7 ms、两次截图警告数分列。预审支持送审，未在家机复跑；DEF-01 及 OBS-01/02/04 仍保留。
 - **人员及权限。** DeepSeek 4.1 Flash 1017 已结束补证。原指定独审 Gemini Neon High 续任，仅对本轮增量及补证独立确认。前置回报为 Antigravity IDE、Gemini 4 Neon (High)、会话 63a08253-91f4-4749-b993-5e2bc573703e，内部路由与实例 UNKNOWN。既有 UI 参与须披露，接手时重新核实未参与本轮候选实质设计、实现、改动或补证。当前主控 ChatGPT（Codex 工作会话，GitHub 连接器，具体版本、额度 UNKNOWN）为唯一代归档人，不参与独审。指定分支 dev/if-wx-playable-v1 下 reports/frontend/IF-WX-PLAYABLE-V1/evidence/GEMINI-REVIEW-CONFIRM-01.txt 原样存声明及报告；若分件，声明另存同目录 GEMINI-HANDOVER-CONFIRM-01.txt。仅追加 TASK.md 必要索引，普通推送并独立远端读回。
 - **交付与停止。** Gemini 核实本笔实际 SHA、固定材料和确认，先形成当次声明，随独立报告返回。沿用原 L2 与相关 L3 标准，逐项确认 A01～08、WX-01～10 及补证，区分沿用、实证缺陷、证据缺口和观察，限定 legacyPort 证明范围。禁止写仓库或工作区、重跑、构建、启动客户端、改源、整改、扩项、上传、冻结、合并、tag 或发布。材料缺失、非预期漂移、撤销缩权、独立性或额度问题即停报；换人另批。归档或核验失败标 GITHUB_SYNC_PENDING。复核交付即停，待主控原样归档读回及负责人裁决。
+
+## IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01 · 收件与归档 · 2026-12-18 Asia/Taipei（具体时刻 UNKNOWN）
+
+- 承接 HANDOVER-01，写前基线 1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b。负责人在本次会话明确授权主控仅将本机路径前缀替换为 `<WORKSPACE>`，归档脱敏副本并登记差异，原件留在 Library。仅调整本份报告原样入库要求，保留原授权历史。主控 ChatGPT（Codex 工作会话，型号细分及额度 UNKNOWN）按既定唯一代归档权限执行，无角色变化。仅新增副本并追加本索引，普通提交并读回，失败记 GITHUB_SYNC_PENDING 并停止。
+- Gemini Neon High 的[操作记录、§2 接手声明及复核报告脱敏副本](evidence/GEMINI-REVIEW-CONFIRM-01.txt) 提交 cf3bd8228c3517b0a662a9f124d959f1de747ed3，已远端读回一致。原件 Library ID libfile_2e2d0c28b2e88191afe111c105e9986a，31,375 字节，SHA-256 `6af4b92b2f54b978a079118b548cc5714bd064152764a3f52cc01a64e6986803`。副本 31,335 字节，SHA-256 `7b609225570a518e9e0bc3c69dfb3b539e4fe605015cdeff9af396dcc949d3d7`。仅第 37、49、126、128、129、182、194 行共 13 处替换（工作区 11 处、用户目录规则示例 2 处），其余字节含 CRLF 保持。副本六条路径及敏感模式静态检查零命中。报告内待同步状态为交付时快照。
+- 独审结论 PASS_WITH_OBSERVATIONS，限源码 4b736efb098eba8671fd5db80ebcf013a178f1cb 的模拟器隔离临时存储首钓。GAP-01/02、OBS-03 经复核闭合，GAP-03 本次手续满足，首次缺口保留。DEF-01、OBS-01/02/04 和既有观察延续。新增 OBS-05 经主控静态核对，旧归档 7 文件 163 处仍触发 WX-10 路径规则，未重跑测试，未改旧证据、测试或源码。禁止据此宣称分支全绿。
+- 收件后停止，待负责人裁决阶段接受与 OBS-05 后续处理。未授权整改、下一阶段、冻结、合并、tag、上传或发布。
