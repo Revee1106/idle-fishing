@@ -516,7 +516,7 @@ export function runStaticArtifactChecks(outputDir) {
     settings = JSON.parse(fs.readFileSync(path.join(outputDir, 'src/settings.json'), 'utf8'));
     add(
       'launch_scene_is_fe003_dev_copy',
-      settings?.launch?.launchScene === `db://${SCENE_ASSET_REL}`,
+      settings?.launch?.launchScene === `db://assets/${SCENE_ASSET_REL}`,
       `launchScene=${settings?.launch?.launchScene}`
     );
   } catch (err) {
