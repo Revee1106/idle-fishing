@@ -51,3 +51,78 @@
 2. 仓库根依次运行 node apps/game-client/scripts/wx-v1-dev/build.mjs 和同目录 verify.mjs（以上为待实现命令）。正式对照对 web-mobile、wechatgame 分别运行 node apps/game-client/scripts/build-cocos.mjs <目标> 和 node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>，沿用原隔离与微信审计，禁止把开发包传给正式验证器冒充正式目标。随后在开发者工具走 WX-02～08。
 3. 每组一次，历史同目标耗时未知。单次构建 30 分钟、首钓观察 10 分钟为停查点，超时记 BLOCKED 并保留现场，不据此判业务失败。异常、无进展、资源不足、验证失败或需扩权即停报，不自动重试。记录实际命令、耗时、退出码、环境、变更清单、证据及各项 PASS/FAIL/BLOCKED/NOT_RUN/EVIDENCE_GAP。已有同候选有效证据不重复跑。
 4. 每个关键节点在专项分支正常 Git 提交、非强制推送，独立远端核对 SHA、父链、路径和内容。分列源码 SHA 与报告 HEAD。失败标 GITHUB_SYNC_PENDING，停止依赖动作。十项均通过才可报模拟器首钓工程通过待审；不替代独审、负责人裁决或发布。未通过保留原始失败和待复验项。当前仅启动归档，下一步为家机只读接手与负责人确认。
+
+## EVENTS（PM-002 追加记录）
+
+### IF-WX-PLAYABLE-V1-OWNER-AUTH-02 · 2026-12-18 Asia/Taipei（记录时点 14:50 +08:00，授权消息具体时分 UNKNOWN）
+
+- Event ID: IF-WX-PLAYABLE-V1-OWNER-AUTH-02
+- Task ID: IF-WX-PLAYABLE-V1（第一阶段，微信开发者工具首钓闭环）
+- Type: 接手确认 + 实施授权 + 环境裁决
+- Source & authority: 项目负责人本会话明确授权（以下为原文摘录）
+- Previous event ID: AUTH-01 / ROLE-01
+
+负责人原文摘录（保留）：
+
+> 我作为项目负责人，批准 IF-WX-PLAYABLE-V1 第一阶段正式启动实施。
+>
+> 固定专项接手基线：b15e537df7f4ef13afbad50a26658a475d349d4a
+> 固定 main：dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19
+> 确认自上述专项基线至本次接手，未同步的撤销、缩权、角色变更、授权变更及影响本任务的关键决定为 NONE。
+> 已核对当前 Qoder Desktop 模型选型为 DeepSeek 4.1 Flash 1017，额度可用。内部路由、实例、精确余额等不可见信息记 UNKNOWN。
+>
+> 批准现行 TASK.md 全部实施范围、文件白名单、隔离方案及 WX-01～10 验收标准。
+> 批准 L2 内部可玩验收，存储隔离及构建信任按 L3 相关专项核验。
+> 授权 DeepSeek 4.1 Flash 1017 为本轮唯一非 UI 工程实现者、家机验证执行者及专项分支写入者。
+> Gemini 保留 UI 独占权限。独立审核者暂为 UNASSIGNED。
+>
+> 同意使用家机当前安装的微信开发者工具 2.02.2612010，启动后核实实际运行版本，作为本轮实测基线并留档。
+> 历史 2.01.2510280 记录原样保留，无需降级、重装或复现历史版本。
+> 允许创建独立专项工作区、仓库外临时 Cocos 工程及独立构建输出目录。
+> 不要求同步其他历史工作区，不得清理或覆盖既有文件及历史构建包。
+>
+> 沿用本次已经完成且仍有效的只读核验结果，执行前重新核实关键远端 HEAD。
+> 先追加本次接手、实施授权、模型分配及环境裁决事件，提交 Git、普通推送、独立远端读回。
+> 归档核验完成后直接继续工程实施，无需再次等待普通步骤确认。
+> ... 全过程留档，关键节点提交 Git、普通推送并独立远端读回核验。
+> 额度不足时保留完整交接记录，允许其他模型经重新授权后接手。无需离线包。
+> 不批准扩大文件白名单、修改正式安全门禁、UI、冻结业务引擎、公共契约、生产存档、恢复其他专项、微信平台上传、正式发布、冻结、合并或 tag。
+> 遇到正式停止条件时保留现场并报告主控，不得自行扩大整改范围。
+
+- 允许：现行 TASK.md 封闭白名单内实施（独立 wechatgame-v1-dev 构建目标、开发入口/会话存储与锁/身份/时钟模块、专项测试、脱敏报告与证据）；创建独立专项工作区、仓库外临时 Cocos 工程及独立构建输出；家机微信开发者工具模拟器实测与必要 Git 提交/普通推送。
+- 禁止：扩大文件白名单、修改正式安全门禁、UI、冻结业务引擎、公共契约、正式配置、生产存档、恢复其他专项、微信平台上传/预览分发、正式发布、冻结、合并 main、tag、强推。
+- 固定基线与依赖：专项分支 HEAD b15e537df7f4ef13afbad50a26658a475d349d4a；固定 main dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19；固定代码起点/技术候选 7a634657e3d404ecef0137f70910b3de1aa7eea5；FE-UI-001 阶段接受记录 82b483af38bfb80ff3e914a01440ab9105491c32。
+- 验收：L2 内部可玩；WX-01～10 按本任务书必验；存储隔离与构建信任按 L3 相关专项核验；独立审核者 UNASSIGNED。
+- 未同步事项确认：NONE（项目负责人本会话确认，自 b15e537 至本次接手无未同步撤销、缩权、角色/授权变更及关键决定）。
+- 环境裁决：采用家机当前安装的微信开发者工具 2.02.2612010，启动后核实实际运行版本并作为本轮实测基线留档；历史 2.01.2510280 记录原样保留；不清理、不覆盖既有文件及历史构建包；不要求同步其他历史工作区。
+- 停止条件：按本任务书（远端漂移、工作区冲突、授权/材料矛盾、需改白名单外文件、需改正式安全门禁、资产或存档风险、构建/测试失败需技术决策、超时或异常循环、必需 UI 改动）。
+- 后续须独立授权事项：独立审核、最终裁决、冻结、合并 main、创建 tag、正式发布、上传/分发等。
+- 被替代/撤销事件 ID：NONE（AUTH-01 继续有效，由本事件确认并进入实施）。
+
+### IF-WX-PLAYABLE-V1-ROLE-02 · 2026-12-18 Asia/Taipei（记录时点 14:50 +08:00）
+
+- Event ID: IF-WX-PLAYABLE-V1-ROLE-02
+- Task ID: IF-WX-PLAYABLE-V1
+- Type: 角色分配 / 会话接手
+- Source & authority: 项目负责人本会话明确授权（见 IF-WX-PLAYABLE-V1-OWNER-AUTH-02）
+- Previous event ID: ROLE-01
+- 原执行者：UNASSIGNED（ROLE-01 中实际执行者、独审均未定）
+- 新执行者：DeepSeek 4.1 Flash 1017（实际宿主：Qoder Desktop / Qoder CN，宿主机 DESKTOP-SU4QKI6；会话实例标识由宿主控制，UNKNOWN）
+- 身份核验：事前指定模型 DeepSeek 4.1 Flash 1017；负责人确认当前 Qoder Desktop 模型选型为 DeepSeek 4.1 Flash 1017；执行者自述无法自省内部路由、子版本及实例，记 UNKNOWN；额度：负责人确认可用，精确余额 UNKNOWN。
+- 承担角色与权限边界：本轮唯一非 UI 工程实现者、家机验证执行者及专项分支 dev/if-wx-playable-v1 写入者；在 TASK.md 封闭白名单内实施、测试、构建、模拟器实测并归档脱敏证据。不承担独立审核、最终裁决、冻结、合并或发布。
+- UI 边界：Gemini 保留 UI 独占权限；本执行者不得修改 UI、设计、表现层或交互，挂载如必需 UI 改动即停报主控。
+- 独立审核：UNASSIGNED；实现者、实质设计者及本轮提交者不得担任同一候选独立审核者。
+- 交接完整基线：专项 b15e537df7f4ef13afbad50a26658a475d349d4a；固定代码起点 7a634657e3d404ecef0137f70910b3de1aa7eea5；main dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19。
+- 已完成：只读接手核验（远端完整 heads、main 指针、专项 HEAD、任务书、依赖、本地工作区、工具环境）。
+- 未完成：WX-01～10 全部 NOT_RUN，待实施。
+- 待同步项：NONE。
+- 模型分配原因：PM-004 G5 机械工程工作优先 DeepSeek 4.1 Flash 1017，负责人明确批准。
+
+### IF-WX-PLAYABLE-V1-SYNC-01 · 2026-12-18 Asia/Taipei
+
+- Event ID: IF-WX-PLAYABLE-V1-SYNC-01
+- Type: 归档同步记录（随本事件一并提交）
+- 目标分支/路径：dev/if-wx-playable-v1，reports/frontend/IF-WX-PLAYABLE-V1/TASK.md
+- 写入前远端 HEAD：b15e537df7f4ef13afbad50a26658a475d349d4a
+- 提交 SHA：由独立远端读回核验后记入后续 REPORT.md 证据（提交不能自含自身 SHA）
+- 结果：提交后普通推送并按远端独立读回核验 SHA、父链、路径与内容；若失败按 GITHUB_SYNC_PENDING 处理并停止依赖动作。
