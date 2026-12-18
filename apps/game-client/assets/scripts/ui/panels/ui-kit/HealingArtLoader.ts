@@ -45,7 +45,48 @@ export type HealingArtKey =
   | 'ui_btn_disabled'
   | 'ui_signpost_wood'
   | 'ui_progress_track'
-  | 'ui_progress_fill';
+  | 'ui_progress_fill'
+  | 'home_v2_bg_pond'
+  | 'home_v2_bg_river'
+  | 'home_v2_bg_sky_extend'
+  | 'home_v2_fg_cattails'
+  | 'home_v2_fg_reeds_right'
+  | 'home_v2_char_idle'
+  | 'home_v2_char_cast'
+  | 'home_v2_char_fight'
+  | 'home_v2_char_rest'
+  | 'home_v2_prop_cat'
+  | 'home_v2_prop_basket'
+  | 'home_v2_prop_bobber'
+  | 'home_v2_icon_coin'
+  | 'home_v2_icon_report'
+  | 'home_v2_icon_policy'
+  | 'home_v2_icon_settings'
+  | 'home_v2_icon_rod'
+  | 'home_v2_icon_line'
+  | 'home_v2_icon_bait'
+  | 'home_v2_icon_basket'
+  | 'home_v2_icon_medal'
+  | 'home_v2_icon_nav_home'
+  | 'home_v2_icon_nav_gear'
+  | 'home_v2_icon_nav_shop'
+  | 'home_v2_icon_nav_collection'
+  | 'home_v2_ui_signpost'
+  | 'home_v2_ui_player_pill'
+  | 'home_v2_ui_lv_circle'
+  | 'home_v2_ui_util_circle'
+  | 'home_v2_ui_toast'
+  | 'home_v2_ui_progress_pill'
+  | 'home_v2_ui_loadout_pill'
+  | 'home_v2_ui_btn_mint'
+  | 'home_v2_ui_btn_gold'
+  | 'home_v2_ui_btn_coral'
+  | 'home_v2_ui_btn_keep'
+  | 'home_v2_ui_btn_keep_full'
+  | 'home_v2_ui_nav_bar'
+  | 'home_v2_ui_nav_active'
+  | 'home_v2_ui_progress_track'
+  | 'home_v2_ui_progress_fill';
 
 const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   bg_pond_scene: 'ui/bg/bg_pond_scene/spriteFrame',
@@ -86,6 +127,47 @@ const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   ui_signpost_wood: 'ui/kit/ui_signpost_wood/spriteFrame',
   ui_progress_track: 'ui/kit/ui_progress_track/spriteFrame',
   ui_progress_fill: 'ui/kit/ui_progress_fill/spriteFrame',
+  home_v2_bg_pond: 'ui/home-v2/bg/bg_home_pond_v2/spriteFrame',
+  home_v2_bg_river: 'ui/home-v2/bg/bg_home_river_v2/spriteFrame',
+  home_v2_bg_sky_extend: 'ui/home-v2/bg/bg_sky_extend_v2/spriteFrame',
+  home_v2_fg_cattails: 'ui/home-v2/bg/fg_cattails_left_v2/spriteFrame',
+  home_v2_fg_reeds_right: 'ui/home-v2/bg/fg_reeds_right_v2/spriteFrame',
+  home_v2_char_idle: 'ui/home-v2/chars/char_angler_idle_v2/spriteFrame',
+  home_v2_char_cast: 'ui/home-v2/chars/char_angler_cast_v2/spriteFrame',
+  home_v2_char_fight: 'ui/home-v2/chars/char_angler_fight_v2/spriteFrame',
+  home_v2_char_rest: 'ui/home-v2/chars/char_angler_rest_v2/spriteFrame',
+  home_v2_prop_cat: 'ui/home-v2/props/prop_cat_sleep_v2/spriteFrame',
+  home_v2_prop_basket: 'ui/home-v2/props/prop_basket_v2/spriteFrame',
+  home_v2_prop_bobber: 'ui/home-v2/props/prop_bobber_v2/spriteFrame',
+  home_v2_icon_coin: 'ui/home-v2/icons/icon_v2_coin/spriteFrame',
+  home_v2_icon_report: 'ui/home-v2/icons/icon_v2_report/spriteFrame',
+  home_v2_icon_policy: 'ui/home-v2/icons/icon_v2_policy/spriteFrame',
+  home_v2_icon_settings: 'ui/home-v2/icons/icon_v2_settings/spriteFrame',
+  home_v2_icon_rod: 'ui/home-v2/icons/icon_v2_rod/spriteFrame',
+  home_v2_icon_line: 'ui/home-v2/icons/icon_v2_line/spriteFrame',
+  home_v2_icon_bait: 'ui/home-v2/icons/icon_v2_bait/spriteFrame',
+  home_v2_icon_basket: 'ui/home-v2/icons/icon_v2_basket/spriteFrame',
+  home_v2_icon_medal: 'ui/home-v2/icons/icon_v2_medal_record/spriteFrame',
+  home_v2_icon_nav_home: 'ui/home-v2/icons/icon_v2_nav_home/spriteFrame',
+  home_v2_icon_nav_gear: 'ui/home-v2/icons/icon_v2_nav_gear/spriteFrame',
+  home_v2_icon_nav_shop: 'ui/home-v2/icons/icon_v2_nav_shop/spriteFrame',
+  home_v2_icon_nav_collection: 'ui/home-v2/icons/icon_v2_nav_collection/spriteFrame',
+  home_v2_ui_signpost: 'ui/home-v2/kit/ui_home_signpost_v2/spriteFrame',
+  home_v2_ui_player_pill: 'ui/home-v2/kit/ui_home_player_pill_v2/spriteFrame',
+  home_v2_ui_lv_circle: 'ui/home-v2/kit/ui_home_lv_circle_v2/spriteFrame',
+  home_v2_ui_util_circle: 'ui/home-v2/kit/ui_home_util_circle_v2/spriteFrame',
+  home_v2_ui_toast: 'ui/home-v2/kit/ui_home_toast_parchment_v2/spriteFrame',
+  home_v2_ui_progress_pill: 'ui/home-v2/kit/ui_home_progress_pill_v2/spriteFrame',
+  home_v2_ui_loadout_pill: 'ui/home-v2/kit/ui_home_loadout_pill_v2/spriteFrame',
+  home_v2_ui_btn_mint: 'ui/home-v2/kit/ui_home_btn_mint_v2/spriteFrame',
+  home_v2_ui_btn_gold: 'ui/home-v2/kit/ui_home_btn_gold_v2/spriteFrame',
+  home_v2_ui_btn_coral: 'ui/home-v2/kit/ui_home_btn_coral_v2/spriteFrame',
+  home_v2_ui_btn_keep: 'ui/home-v2/kit/ui_home_btn_keep_v2/spriteFrame',
+  home_v2_ui_btn_keep_full: 'ui/home-v2/kit/ui_home_btn_keep_full_v2/spriteFrame',
+  home_v2_ui_nav_bar: 'ui/home-v2/kit/ui_home_nav_bar_v2/spriteFrame',
+  home_v2_ui_nav_active: 'ui/home-v2/kit/ui_home_nav_active_v2/spriteFrame',
+  home_v2_ui_progress_track: 'ui/home-v2/kit/ui_home_progress_track_v2/spriteFrame',
+  home_v2_ui_progress_fill: 'ui/home-v2/kit/ui_home_progress_fill_v2/spriteFrame',
 };
 
 export function resolveSpeciesArtKey(speciesId: string): HealingArtKey {

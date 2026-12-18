@@ -12,12 +12,15 @@ import {
   Button,
   Color,
   Component,
+  Graphics,
   HorizontalTextAlignment,
   isValid,
   Label,
+  Layout,
   Node,
   Sprite,
   sys,
+  UITransform,
   Vec3,
   view,
 } from 'cc';
@@ -87,26 +90,28 @@ interface PrimaryNavSpec {
   readonly id: ShellPageId;
   readonly label: string;
   readonly iconKey: HealingArtKey;
+  readonly homeV2IconKey: HealingArtKey;
 }
 
 const PRIMARY_NAV: readonly PrimaryNavSpec[] = [
-  { id: 'home', label: '垂钓', iconKey: 'icon_nav_home' },
-  { id: 'warehouse', label: '鱼护', iconKey: 'icon_nav_keep' },
-  { id: 'gear', label: '钓具', iconKey: 'icon_nav_gear' },
-  { id: 'shop', label: '商店', iconKey: 'icon_nav_shop' },
-  { id: 'collection', label: '收藏', iconKey: 'icon_nav_collection' },
+  { id: 'home', label: '垂钓', iconKey: 'icon_nav_home', homeV2IconKey: 'home_v2_icon_nav_home' },
+  { id: 'warehouse', label: '鱼护', iconKey: 'icon_nav_keep', homeV2IconKey: 'home_v2_icon_basket' },
+  { id: 'gear', label: '钓具', iconKey: 'icon_nav_gear', homeV2IconKey: 'home_v2_icon_nav_gear' },
+  { id: 'shop', label: '商店', iconKey: 'icon_nav_shop', homeV2IconKey: 'home_v2_icon_nav_shop' },
+  { id: 'collection', label: '收藏', iconKey: 'icon_nav_collection', homeV2IconKey: 'home_v2_icon_nav_collection' },
 ];
 
 interface UtilityBtnSpec {
   readonly id: ShellPageId;
   readonly label: string;
   readonly iconKey: HealingArtKey;
+  readonly homeV2IconKey: HealingArtKey;
 }
 
 const TOP_UTILITIES: readonly UtilityBtnSpec[] = [
-  { id: 'reports', label: '简报', iconKey: 'icon_report' },
-  { id: 'policies', label: '策略', iconKey: 'icon_policy' },
-  { id: 'ads', label: '权益', iconKey: 'icon_settings' },
+  { id: 'reports', label: '简报', iconKey: 'icon_report', homeV2IconKey: 'home_v2_icon_report' },
+  { id: 'policies', label: '策略', iconKey: 'icon_policy', homeV2IconKey: 'home_v2_icon_policy' },
+  { id: 'ads', label: '权益', iconKey: 'icon_settings', homeV2IconKey: 'home_v2_icon_settings' },
 ];
 
 function readLiveViewport(): { visibleWidth: number; visibleHeight: number } {
@@ -181,14 +186,20 @@ export class MainGameShellView {
   private readonly headerBackdropSprite: Sprite;
   private readonly playerPillCard: HealingCardHandle;
   private readonly playerPillNode: Node;
+  private readonly lvBadgeNode: Node;
   private readonly lvBadgeSprite: Sprite;
+  private readonly lvXpRingNode: Node;
+  private readonly lvXpRingGfx: Graphics;
   private readonly headerLevelLabel: Label;
   private readonly headerGoldLabel: Label;
+  private readonly headerCoinNode: Node;
   private readonly headerCoinSprite: Sprite;
   private readonly headerUnspentDot: Node;
   private readonly headerStatusLabel: Label;
 
   private readonly utilityCol: Node;
+  private readonly utilityRowNode: Node;
+  private readonly utilityRowLayout: Layout;
   private readonly utilityButtons = new Map<
     ShellPageId,
     { node: Node; card: HealingCardHandle; btn: Button; icon: Sprite; label: Label }
@@ -202,6 +213,11 @@ export class MainGameShellView {
   private readonly blockedBannerLabel: Label;
   private readonly panelHost: Node;
   private readonly panels = new Map<ShellPageId, GamePanel>();
+  private readonly navBarNode: Node;
+  private readonly navBarSprite: Sprite;
+  private readonly navBorderNode: Node;
+  private readonly navBottomSkirt: Node;
+  private readonly navDividers: Node[] = [];
   private readonly navButtons = new Map<ShellPageId, NavTabButtonHandle>();
   private readonly unsubscribers: UnsubscribeFn[] = [];
   private readonly boundOnResize: () => void;
@@ -312,6 +328,7 @@ export class MainGameShellView {
     this.node.addChild(this.playerPillNode);
 
     const lvBadge = createPanel('HeaderLvCircle', 68, 44, HEALING_COLORS.mintDeep, this.assets.whiteFrame);
+    this.lvBadgeNode = lvBadge;
     this.lvBadgeSprite = lvBadge.getComponent(Sprite)!;
     applyHealingSprite(
       this.lvBadgeSprite,
@@ -321,6 +338,11 @@ export class MainGameShellView {
       true
     );
     lvBadge.setPosition(-106, 0, 0);
+    const lvXpNode = createUiNode('HeaderLvXpRing', 92, 92);
+    this.lvXpRingNode = lvXpNode;
+    this.lvXpRingGfx = lvXpNode.addComponent(Graphics);
+    this.lvXpRingNode.active = false;
+    lvBadge.addChild(lvXpNode);
     const { node: lvNode, label: lvLabel } = createLabel('MainHeaderLv', 'Lv.-', {
       fontSize: 20,
       width: 64,
@@ -340,6 +362,7 @@ export class MainGameShellView {
     this.playerPillNode.addChild(this.headerUnspentDot);
 
     const coinNode = createUiNode('HeaderCoinIcon', 32, 32);
+    this.headerCoinNode = coinNode;
     coinNode.setPosition(-42, 0, 0);
     this.headerCoinSprite = coinNode.addComponent(Sprite);
     this.headerCoinSprite.type = Sprite.Type.SIMPLE;
@@ -386,6 +409,8 @@ export class MainGameShellView {
       0,
       false
     );
+    this.utilityRowNode = utilRow;
+    this.utilityRowLayout = utilRowLayout;
     this.utilityCol.addChild(utilRow);
 
     for (const spec of TOP_UTILITIES) {
@@ -475,11 +500,28 @@ export class MainGameShellView {
     this.subTabStrip.addChild(subRow);
 
     // 3. Single-Row 5-Tab Bottom Navigation Bar (height 112)
+    const navBottomSkirt = createPanel('MainBottomNavSkirt', SHELL_WIDTH, 200, HEALING_COLORS.creamPaper, this.assets.whiteFrame);
+    navBottomSkirt.setPosition(0, -SHELL_HEIGHT / 2 - 96, 0);
+    navBottomSkirt.active = false;
+    this.navBottomSkirt = navBottomSkirt;
+    this.node.addChild(navBottomSkirt);
+
     const navBar = createPanel('MainBottomNav', SHELL_WIDTH, 112, GAME_THEME.navBg, this.assets.whiteFrame);
+    this.navBarNode = navBar;
+    this.navBarSprite = navBar.getComponent(Sprite)!;
     navBar.setPosition(0, -SHELL_HEIGHT / 2 + 56, 0);
     const navBorder = createPanel('MainBottomNavTopBorder', SHELL_WIDTH, 2, new Color(74, 59, 50, 50), this.assets.whiteFrame);
+    this.navBorderNode = navBorder;
     navBorder.setPosition(0, 55, 0);
     navBar.addChild(navBorder);
+
+    for (let i = 0; i < 4; i += 1) {
+      const div = createPanel(`NavDivider_${i}`, 2, 46, new Color(218, 206, 188, 200), this.assets.whiteFrame);
+      div.setPosition(-211 + i * 141, 0, 0);
+      div.active = false;
+      this.navDividers.push(div);
+      navBar.addChild(div);
+    }
 
     const { node: navRow, layout: navRowLayout } = createLayoutContainer('NavRow', 704, 102, 'HORIZONTAL', 8, 4, false);
     for (const spec of PRIMARY_NAV) {
@@ -671,17 +713,173 @@ export class MainGameShellView {
     this.node.setScale(new Vec3(tr.scale, tr.scale, 1));
     this.node.setPosition(tr.offsetX, tr.offsetY, 0);
 
-    this.utilityCol.setPosition(
-      SHELL_WIDTH / 2 - 152,
-      this.responsiveMetrics.utilityButtonsTopY - 22,
-      0
-    );
+    const isHomeNow = (this.router.getCurrentId() ?? this.controller.getState().recommendedRoute) === 'home' &&
+      this.controller.getState().bindingMode !== 'PRODUCTION_UNBOUND';
+    this.positionUtilityCol(isHomeNow);
     this.subTabStrip.setPosition(
       0,
       Math.min(SHELL_HEIGHT / 2 - 208, this.responsiveMetrics.utilityButtonsTopY - 82),
       0
     );
     return this.layout;
+  }
+
+  private positionUtilityCol(isHome: boolean): void {
+    if (isHome) {
+      this.utilityCol.getComponent(UITransform)?.setContentSize(88, 276);
+      this.utilityCol.setPosition(
+        SHELL_WIDTH / 2 - 58,
+        this.responsiveMetrics.utilityButtonsTopY - 144,
+        0
+      );
+    } else {
+      this.utilityCol.getComponent(UITransform)?.setContentSize(274, 56);
+      this.utilityCol.setPosition(
+        SHELL_WIDTH / 2 - 152,
+        this.responsiveMetrics.utilityButtonsTopY - 22,
+        0
+      );
+    }
+  }
+
+  private drawLvXpRing(ratio: number): void {
+    const g = this.lvXpRingGfx;
+    g.clear();
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(ratio) ? ratio : 0));
+    if (clamped <= 0.005) return;
+    const radius = 36;
+    const startAngle = Math.PI / 2;
+    const sweep = clamped * Math.PI * 2;
+    const steps = Math.max(8, Math.round(36 * clamped));
+    g.strokeColor = HEALING_COLORS.mintPrimary.clone();
+    g.lineWidth = 5;
+    for (let i = 0; i <= steps; i += 1) {
+      const a = startAngle - (sweep * i) / steps;
+      const x = Math.cos(a) * radius;
+      const y = Math.sin(a) * radius;
+      if (i === 0) g.moveTo(x, y);
+      else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+
+  private applyRouteChromeStyle(isHome: boolean, s: ShellViewState): void {
+    this.positionUtilityCol(isHome);
+    if (isHome) {
+      // Top-left V1 circular Lv medallion + compact gold pill
+      this.playerPillNode.getComponent(UITransform)?.setContentSize(286, 64);
+      this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 186, SHELL_HEIGHT / 2 - 64, 0);
+      const pillV2 = this.artLoader.getFrame('home_v2_ui_player_pill');
+      applyHealingSprite(this.playerPillCard.bgSprite, pillV2, this.assets.whiteFrame, HEALING_COLORS.creamPaper, true);
+
+      this.lvBadgeNode.getComponent(UITransform)?.setContentSize(92, 92);
+      this.lvBadgeNode.setPosition(-116, 0, 0);
+      const lvCircleFrame = this.artLoader.getFrame('home_v2_ui_lv_circle');
+      applyHealingSprite(this.lvBadgeSprite, lvCircleFrame, this.assets.whiteFrame, HEALING_COLORS.creamPaper, false);
+      this.lvXpRingNode.active = true;
+      const xpRatio = s.player
+        ? Number(BigInt(s.player.xpInLevel)) / Math.max(1, Number(BigInt(s.player.nextXp)))
+        : 0;
+      this.drawLvXpRing(xpRatio);
+      this.headerLevelLabel.fontSize = 23;
+      this.headerLevelLabel.color = HEALING_COLORS.mintDeep.clone();
+      this.headerUnspentDot.setPosition(-78, 30, 0);
+
+      this.headerCoinNode.getComponent(UITransform)?.setContentSize(38, 38);
+      this.headerCoinNode.setPosition(-30, 0, 0);
+      const v2Coin = this.artLoader.getFrame('home_v2_icon_coin') ?? this.artLoader.getFrame('icon_coin');
+      if (v2Coin) {
+        this.headerCoinSprite.spriteFrame = v2Coin;
+        this.headerCoinSprite.color = Color.WHITE.clone();
+      }
+      this.headerGoldLabel.node.setPosition(56, 0, 0);
+      this.headerGoldLabel.fontSize = 30;
+      this.headerGoldLabel.string = s.player ? `${s.player.gold}` : '-';
+
+      // Top-right vertical column of 3 frosted circular utility medallions
+      this.utilityRowNode.getComponent(UITransform)?.setContentSize(88, 276);
+      this.utilityRowLayout.type = Layout.Type.VERTICAL;
+      this.utilityRowLayout.spacingX = 0;
+      this.utilityRowLayout.spacingY = 12;
+
+      for (const spec of TOP_UTILITIES) {
+        const entry = this.utilityButtons.get(spec.id);
+        if (!entry) continue;
+        entry.node.getComponent(UITransform)?.setContentSize(84, 84);
+        entry.icon.node.getComponent(UITransform)?.setContentSize(38, 38);
+        entry.icon.node.setPosition(0, 11, 0);
+        entry.label.node.setPosition(0, -24, 0);
+        entry.label.node.getComponent(UITransform)?.setContentSize(64, 24);
+        entry.label.fontSize = 17;
+        const v2Util = this.artLoader.getFrame('home_v2_ui_util_circle');
+        applyHealingSprite(entry.card.bgSprite, v2Util, this.assets.whiteFrame, HEALING_COLORS.creamPaper, false);
+        const v2Icon = this.artLoader.getFrame(spec.homeV2IconKey) ?? this.artLoader.getFrame(spec.iconKey);
+        if (v2Icon) {
+          entry.icon.spriteFrame = v2Icon;
+          entry.icon.color = Color.WHITE.clone();
+        }
+      }
+      this.utilityRowLayout.updateLayout();
+
+      // Bottom Nav rounded-top cream card + dividers + V2 icons
+      const navV2Bar = this.artLoader.getFrame('home_v2_ui_nav_bar');
+      applyHealingSprite(this.navBarSprite, navV2Bar, this.assets.whiteFrame, GAME_THEME.navBg, true);
+      this.navBorderNode.active = false;
+      this.navBottomSkirt.active = true;
+      for (const d of this.navDividers) d.active = true;
+      return;
+    }
+
+    // Restore original FE-UI-001 chrome 100% when leaving home
+    this.playerPillNode.getComponent(UITransform)?.setContentSize(308, 66);
+    this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 168, SHELL_HEIGHT / 2 - 66, 0);
+    this.playerPillCard.refreshArt(this.artLoader);
+
+    this.lvBadgeNode.getComponent(UITransform)?.setContentSize(68, 44);
+    this.lvBadgeNode.setPosition(-106, 0, 0);
+    applyHealingSprite(
+      this.lvBadgeSprite,
+      this.artLoader.getFrame('ui_btn_mint'),
+      this.assets.whiteFrame,
+      HEALING_COLORS.mintDeep,
+      true
+    );
+    this.lvXpRingNode.active = false;
+    this.headerLevelLabel.fontSize = 20;
+    this.headerLevelLabel.color = HEALING_COLORS.buttonTextLight.clone();
+    this.headerUnspentDot.setPosition(-76, 18, 0);
+
+    this.headerCoinNode.getComponent(UITransform)?.setContentSize(32, 32);
+    this.headerCoinNode.setPosition(-42, 0, 0);
+    const coinFrame = this.artLoader.getFrame('icon_coin');
+    if (coinFrame) {
+      this.headerCoinSprite.spriteFrame = coinFrame;
+      this.headerCoinSprite.color = Color.WHITE.clone();
+    }
+    this.headerGoldLabel.node.setPosition(42, 0, 0);
+    this.headerGoldLabel.fontSize = 24;
+    this.headerGoldLabel.string = s.player ? `${s.player.gold} 金` : '- 金';
+
+    this.utilityRowNode.getComponent(UITransform)?.setContentSize(274, 54);
+    this.utilityRowLayout.type = Layout.Type.HORIZONTAL;
+    this.utilityRowLayout.spacingX = 8;
+    this.utilityRowLayout.spacingY = 0;
+    for (const spec of TOP_UTILITIES) {
+      const entry = this.utilityButtons.get(spec.id);
+      if (!entry) continue;
+      entry.node.getComponent(UITransform)?.setContentSize(86, 52);
+      entry.icon.node.getComponent(UITransform)?.setContentSize(22, 22);
+      entry.icon.node.setPosition(-23, 0, 0);
+      entry.label.node.setPosition(15, 0, 0);
+      entry.label.node.getComponent(UITransform)?.setContentSize(46, 28);
+      entry.label.fontSize = 18;
+    }
+    this.utilityRowLayout.updateLayout();
+
+    applyHealingSprite(this.navBarSprite, null, this.assets.whiteFrame, GAME_THEME.navBg, false);
+    this.navBorderNode.active = true;
+    this.navBottomSkirt.active = false;
+    for (const d of this.navDividers) d.active = false;
   }
 
   navigateTo(route: ShellPageId): boolean {
@@ -753,6 +951,8 @@ export class MainGameShellView {
       ).clone();
     }
 
+    this.applyRouteChromeStyle(isHomeView, s);
+
     // Handle PRODUCTION_UNBOUND fail-closed overlay explicitly
     if (s.bindingMode === 'PRODUCTION_UNBOUND') {
       for (const panel of Array.from(this.panels.values())) {
@@ -819,6 +1019,27 @@ export class MainGameShellView {
       const enabled = !mandatory;
       const showBadge = (id === 'warehouse' && keepBadge) || (id === 'gear' && gearBadge);
       btn.setActiveVisual(isSelected, enabled, showBadge, this.artLoader);
+      if (isHomeView) {
+        const spec = PRIMARY_NAV.find((n) => n.id === id);
+        const v2NavIcon = spec ? this.artLoader.getFrame(spec.homeV2IconKey) : null;
+        if (v2NavIcon) {
+          btn.iconSprite.spriteFrame = v2NavIcon;
+          btn.iconSprite.color = (enabled ? Color.WHITE : new Color(175, 168, 160, 195)).clone();
+        }
+        btn.iconSprite.node.getComponent(UITransform)?.setContentSize(46, 46);
+        btn.iconSprite.node.setPosition(0, 15, 0);
+        if (enabled && isSelected) {
+          const v2Active = this.artLoader.getFrame('home_v2_ui_nav_active');
+          if (v2Active) {
+            btn.bgSprite.spriteFrame = v2Active;
+            btn.bgSprite.type = Sprite.Type.SLICED;
+            btn.bgSprite.color = Color.WHITE.clone();
+          }
+        }
+      } else {
+        btn.iconSprite.node.getComponent(UITransform)?.setContentSize(40, 40);
+        btn.iconSprite.node.setPosition(0, 14, 0);
+      }
     }
   }
 

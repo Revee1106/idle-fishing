@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": "../../..",
+    "paths": {
+      "cc": ["./tests/frontend/fe-ui-002/cc-test-shim-v2.d.ts"]
+    },
+    "outDir": "./.compiled",
+    "rootDir": "../../..",
+    "types": ["node"]
+  },
+  "include": [
+    "./cc-test-shim-v2.d.ts",
+    "./fe-ui-002-phase-a.test.ts",
+    "../../../apps/game-client/assets/scripts/app/ViewportSafeArea.ts",
+    "../../../apps/game-client/assets/scripts/ui/MainGameShellView.ts"
+  ]
+}

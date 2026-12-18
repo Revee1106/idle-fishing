@@ -1,9 +1,12 @@
 /**
- * FE-UI-001 Real Illustrated Waterside Fishing Stage (Cocos Creator 3.8.8).
+ * FE-UI-002 Phase A Illustrated Waterside Fishing Stage (Cocos Creator 3.8.8).
  *
- * Renders the layered "清新治愈插画风" waterside backdrop, wooden dock,
- * straw-hat angler (posing by PublicFishing.phase), purely decorative sleepy cat,
- * woven basket, Bezier fishing line, floating bobber, water ripples, and reeds.
+ * Renders the V1-faithful "清新治愈插画风" layered waterside stage:
+ *   1. Seamless sky extension + full-bleed pond/river background with empty pier
+ *   2. Concentric water ripples + Bezier fishing line + floating bobber
+ *   3. Pier props (woven basket, purely decorative sleeping calico cat)
+ *   4. Unmirrored straw-hat angler posing by `PublicFishing.phase`
+ *   5. Foreground left cattails and right reeds with gentle breeze sway
  *
  * Strict compliance:
  * - Static daytime presentation per region (GAP-01 deferred; no fake weather/day-night).
@@ -25,6 +28,23 @@ import type { Phase } from '@idle-fishing/contracts';
 import { createUiNode, type UiAssets } from '../../CodeFirstFactory';
 import { HEALING_COLORS } from '../../GameTheme';
 import type { HealingArtKey, HealingArtLoader } from '../ui-kit/HealingArtLoader';
+import {
+  HOME_BG_HEIGHT,
+  HOME_BG_WIDTH,
+  HOME_BOBBER_POS,
+  HOME_BOBBER_SIZE,
+  HOME_BASKET_POS,
+  HOME_BASKET_SIZE,
+  HOME_CATTAILS_POS,
+  HOME_CATTAILS_SIZE,
+  HOME_CAT_POS,
+  HOME_CAT_SIZE,
+  HOME_REEDS_RIGHT_POS,
+  HOME_REEDS_RIGHT_SIZE,
+  HOME_SKY_EXTEND_HEIGHT,
+  HOME_SKY_EXTEND_Y,
+  resolveAnglerPoseLayout,
+} from '../home/HomeV2LayoutSpec';
 
 export class FishingSceneStage {
   readonly node: Node;
@@ -33,25 +53,28 @@ export class FishingSceneStage {
 
   private readonly fallbackNode: Node;
   private readonly fallbackGraphics: Graphics;
+  private readonly skyExtendNode: Node;
+  private readonly skyExtendSprite: Sprite;
   private readonly bgNode: Node;
   private readonly bgSprite: Sprite;
   private readonly lineGraphics: Graphics;
   private readonly rippleNodes: { node: Node; gfx: Graphics; op: UIOpacity }[] = [];
   private readonly bobberNode: Node;
   private readonly bobberSprite: Sprite;
-  private readonly anglerNode: Node;
-  private readonly anglerSprite: Sprite;
-  private readonly catNode: Node;
-  private readonly catSprite: Sprite;
   private readonly basketNode: Node;
   private readonly basketSprite: Sprite;
+  private readonly catNode: Node;
+  private readonly catSprite: Sprite;
+  private readonly anglerNode: Node;
+  private readonly anglerSprite: Sprite;
   private readonly reedsLeftNode: Node;
   private readonly reedsLeftSprite: Sprite;
+  private readonly reedsRightNode: Node;
+  private readonly reedsRightSprite: Sprite;
 
   private currentRegionId = 'region.pond';
   private currentPhase: Phase = 'IDLE';
   private disposed = false;
-  private rippleLoopActive = false;
 
   constructor(
     width: number,
@@ -63,16 +86,27 @@ export class FishingSceneStage {
     this.artLoader = artLoader ?? null;
     this.node = createUiNode('FishingSceneStage', width, height);
 
-    // 1. Procedural watercolor fallback backdrop (visible when real PNG is loading or excluded)
+    // 1. Procedural watercolor fallback backdrop (visible only before real PNGs finish loading)
     const fallbackNode = createUiNode('SceneWatercolorFallback', width, height);
     this.fallbackNode = fallbackNode;
     this.fallbackGraphics = fallbackNode.addComponent(Graphics);
     this.drawFallbackScenery(width, height);
     this.node.addChild(fallbackNode);
 
-    // 2. Real illustrated region background layer (3:4 exact aspect 900x1200 to prevent stretch distortion)
-    this.bgNode = createUiNode('SceneBgArt', 900, 1200);
-    this.bgNode.setPosition(-18, 16, 0);
+    // 2. Top seamless sky extension (covers tall screens like 430x900 behind WeChat capsule)
+    this.skyExtendNode = createUiNode('SceneSkyExtend', HOME_BG_WIDTH, HOME_SKY_EXTEND_HEIGHT);
+    this.skyExtendNode.setPosition(0, HOME_SKY_EXTEND_Y, 0);
+    this.skyExtendSprite = this.skyExtendNode.addComponent(Sprite);
+    this.skyExtendSprite.type = Sprite.Type.SIMPLE;
+    this.skyExtendSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    this.skyExtendSprite.spriteFrame = assets.whiteFrame;
+    this.skyExtendSprite.color = Color.WHITE.clone();
+    this.skyExtendNode.active = false;
+    this.node.addChild(this.skyExtendNode);
+
+    // 3. Full-bleed V1 illustrated region background layer (9:16 exact aspect)
+    this.bgNode = createUiNode('SceneBgArt', HOME_BG_WIDTH, HOME_BG_HEIGHT);
+    this.bgNode.setPosition(0, 0, 0);
     this.bgSprite = this.bgNode.addComponent(Sprite);
     this.bgSprite.type = Sprite.Type.SIMPLE;
     this.bgSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -81,15 +115,14 @@ export class FishingSceneStage {
     this.bgNode.active = false;
     this.node.addChild(this.bgNode);
 
-    // 3. Expanding water ripple pool (anchored around bobber landing spot, above lower dock)
-    const bobberPos = new Vec3(-158, -172, 0);
+    // 4. Expanding water ripple pool around bobber
     for (let i = 0; i < 3; i += 1) {
-      const rn = createUiNode(`WaterRipple_${i}`, 120, 48);
-      rn.setPosition(bobberPos.x, bobberPos.y - 8, 0);
+      const rn = createUiNode(`WaterRipple_${i}`, 110, 44);
+      rn.setPosition(HOME_BOBBER_POS.x, HOME_BOBBER_POS.y - 10, 0);
       const gfx = rn.addComponent(Graphics);
-      gfx.strokeColor = new Color(255, 251, 242, 200);
-      gfx.lineWidth = 2.5;
-      gfx.ellipse(0, 0, 38, 13);
+      gfx.strokeColor = new Color(255, 253, 246, 215);
+      gfx.lineWidth = 2.2;
+      gfx.ellipse(0, 0, 36, 12);
       gfx.stroke();
       const op = rn.addComponent(UIOpacity);
       op.opacity = 0;
@@ -97,14 +130,14 @@ export class FishingSceneStage {
       this.rippleNodes.push({ node: rn, gfx, op });
     }
 
-    // 4. Fishing line (Bezier curve drawn dynamically from rod tip to bobber)
-    const lineNode = createUiNode('FishingLineOverlay', width, height);
+    // 5. Fishing line (Bezier curve drawn dynamically from pose rod tip to bobber)
+    const lineNode = createUiNode('FishingLineOverlay', HOME_BG_WIDTH, HOME_BG_HEIGHT);
     this.lineGraphics = lineNode.addComponent(Graphics);
     this.node.addChild(lineNode);
 
-    // 5. Bobber sprite
-    this.bobberNode = createUiNode('PropBobber', 40, 40);
-    this.bobberNode.setPosition(bobberPos);
+    // 6. Bobber sprite
+    this.bobberNode = createUiNode('PropBobber', HOME_BOBBER_SIZE.width, HOME_BOBBER_SIZE.height);
+    this.bobberNode.setPosition(HOME_BOBBER_POS.x, HOME_BOBBER_POS.y, 0);
     this.bobberSprite = this.bobberNode.addComponent(Sprite);
     this.bobberSprite.type = Sprite.Type.SIMPLE;
     this.bobberSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -112,9 +145,9 @@ export class FishingSceneStage {
     this.bobberSprite.color = new Color(232, 92, 74, 255);
     this.node.addChild(this.bobberNode);
 
-    // 6. Decorative wicker basket on wooden dock
-    this.basketNode = createUiNode('PropBasket', 78, 78);
-    this.basketNode.setPosition(254, -124, 0);
+    // 7. Decorative wicker basket on wooden pier
+    this.basketNode = createUiNode('PropBasket', HOME_BASKET_SIZE.width, HOME_BASKET_SIZE.height);
+    this.basketNode.setPosition(HOME_BASKET_POS.x, HOME_BASKET_POS.y, 0);
     this.basketSprite = this.basketNode.addComponent(Sprite);
     this.basketSprite.type = Sprite.Type.SIMPLE;
     this.basketSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -123,9 +156,9 @@ export class FishingSceneStage {
     this.basketNode.active = false;
     this.node.addChild(this.basketNode);
 
-    // 7. Purely decorative sleepy calico cat (zero gameplay stats or rewards)
-    this.catNode = createUiNode('DecorCatSleep', 90, 68);
-    this.catNode.setPosition(242, -182, 0);
+    // 8. Purely decorative sleepy calico cat on wooden pier (zero gameplay stats or rewards)
+    this.catNode = createUiNode('DecorCatSleep', HOME_CAT_SIZE.width, HOME_CAT_SIZE.height);
+    this.catNode.setPosition(HOME_CAT_POS.x, HOME_CAT_POS.y, 0);
     this.catSprite = this.catNode.addComponent(Sprite);
     this.catSprite.type = Sprite.Type.SIMPLE;
     this.catSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -134,10 +167,10 @@ export class FishingSceneStage {
     this.catNode.active = false;
     this.node.addChild(this.catNode);
 
-    // 8. Straw-hat angler character (horizontally mirrored so rod points left toward open water)
-    this.anglerNode = createUiNode('CharAngler', 232, 232);
-    this.anglerNode.setPosition(88, -106, 0);
-    this.anglerNode.setScale(new Vec3(-1, 1, 1));
+    // 9. Straw-hat angler character (already faces 3/4 left, unmirrored)
+    const initPose = resolveAnglerPoseLayout('IDLE');
+    this.anglerNode = createUiNode('CharAngler', initPose.size, initPose.size);
+    this.anglerNode.setPosition(initPose.center.x, initPose.center.y, 0);
     this.anglerSprite = this.anglerNode.addComponent(Sprite);
     this.anglerSprite.type = Sprite.Type.SIMPLE;
     this.anglerSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -146,11 +179,10 @@ export class FishingSceneStage {
     this.anglerNode.active = false;
     this.node.addChild(this.anglerNode);
 
-    // 9. Foreground reeds cluster (gentle ambient sway along left shoreline)
-    this.reedsLeftNode = createUiNode('FgReedsLeft', 150, 176);
-    const reedsTf = this.reedsLeftNode.getComponent(UITransform);
-    reedsTf?.setAnchorPoint(0.5, 0);
-    this.reedsLeftNode.setPosition(-width / 2 + 58, -246, 0);
+    // 10. Foreground left cattails & right shoreline reeds
+    this.reedsLeftNode = createUiNode('FgReedsLeft', HOME_CATTAILS_SIZE.width, HOME_CATTAILS_SIZE.height);
+    this.reedsLeftNode.getComponent(UITransform)?.setAnchorPoint(0.5, 0);
+    this.reedsLeftNode.setPosition(HOME_CATTAILS_POS.x, HOME_CATTAILS_POS.y, 0);
     this.reedsLeftSprite = this.reedsLeftNode.addComponent(Sprite);
     this.reedsLeftSprite.type = Sprite.Type.SIMPLE;
     this.reedsLeftSprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -158,6 +190,17 @@ export class FishingSceneStage {
     this.reedsLeftSprite.color = Color.WHITE.clone();
     this.reedsLeftNode.active = false;
     this.node.addChild(this.reedsLeftNode);
+
+    this.reedsRightNode = createUiNode('FgReedsRight', HOME_REEDS_RIGHT_SIZE.width, HOME_REEDS_RIGHT_SIZE.height);
+    this.reedsRightNode.getComponent(UITransform)?.setAnchorPoint(0.5, 0);
+    this.reedsRightNode.setPosition(HOME_REEDS_RIGHT_POS.x, HOME_REEDS_RIGHT_POS.y, 0);
+    this.reedsRightSprite = this.reedsRightNode.addComponent(Sprite);
+    this.reedsRightSprite.type = Sprite.Type.SIMPLE;
+    this.reedsRightSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    this.reedsRightSprite.spriteFrame = assets.whiteFrame;
+    this.reedsRightSprite.color = Color.WHITE.clone();
+    this.reedsRightNode.active = false;
+    this.node.addChild(this.reedsRightNode);
 
     this.startAmbientAnimations();
     this.refreshArt();
@@ -168,9 +211,9 @@ export class FishingSceneStage {
     const g = this.fallbackGraphics;
     g.clear();
 
-    // Pastel sky
+    // Pastel sky extending above top edge for tall screens
     g.fillColor = HEALING_COLORS.skyPastel;
-    g.rect(-width / 2, 20, width, height / 2 - 20);
+    g.rect(-width / 2, 0, width, height / 2 + 240);
     g.fill();
 
     // Soft clouds
@@ -191,63 +234,50 @@ export class FishingSceneStage {
 
     // Turquoise water body
     g.fillColor = HEALING_COLORS.lakeTeal;
-    g.rect(-width / 2, -height / 2, width, height / 2 + 30);
-    g.fill();
-
-    // Sunlit water shimmer band
-    g.fillColor = new Color(180, 232, 238, 110);
-    g.ellipse(-60, -90, 220, 60);
-    g.fill();
-
-    // Lush shoreline grass bank
-    g.fillColor = HEALING_COLORS.willowGreen;
-    g.ellipse(width / 2 - 80, -170, 220, 88);
-    g.fill();
-
-    // Rustic wooden dock
-    g.fillColor = new Color(192, 152, 104, 255);
-    g.rect(40, -190, 290, 66);
-    g.fill();
-    g.strokeColor = HEALING_COLORS.outlineBrown;
-    g.lineWidth = 2;
-    g.rect(40, -190, 290, 66);
-    g.stroke();
-
-    // Minimalist fallback angler silhouette on wooden dock (hidden once PNG sprites load)
-    g.fillColor = new Color(96, 138, 122, 235);
-    g.roundRect(148, -126, 46, 54, 16);
-    g.fill();
-    g.fillColor = new Color(242, 214, 184, 245);
-    g.circle(171, -60, 15);
-    g.fill();
-    g.fillColor = new Color(235, 198, 126, 255);
-    g.ellipse(171, -49, 26, 8);
-    g.fill();
-
-    // Purely decorative sleeping cat silhouette beside angler
-    g.fillColor = new Color(230, 186, 132, 240);
-    g.ellipse(246, -118, 18, 11);
-    g.fill();
-    g.circle(233, -112, 8);
+    g.rect(-width / 2, -height / 2 - 120, width, height / 2 + 150);
     g.fill();
   }
 
   private startAmbientAnimations(): void {
-    // Gentle reeds sway
+    // Gentle cattails & reeds sway
     tween(this.reedsLeftNode)
       .repeatForever(
         tween()
-          .to(2.4, { eulerAngles: new Vec3(0, 0, 2.2) }, { easing: 'sineInOut' })
-          .to(2.4, { eulerAngles: new Vec3(0, 0, -1.8) }, { easing: 'sineInOut' })
+          .to(2.6, { eulerAngles: new Vec3(0, 0, 1.8) }, { easing: 'sineInOut' })
+          .to(2.6, { eulerAngles: new Vec3(0, 0, -1.4) }, { easing: 'sineInOut' })
       )
       .start();
 
-    // Gentle bobber idle float
+    tween(this.reedsRightNode)
+      .repeatForever(
+        tween()
+          .to(2.9, { eulerAngles: new Vec3(0, 0, -1.5) }, { easing: 'sineInOut' })
+          .to(2.9, { eulerAngles: new Vec3(0, 0, 1.2) }, { easing: 'sineInOut' })
+      )
+      .start();
+
+    // Gentle peaceful cat breathing (purely decorative)
+    tween(this.catNode)
+      .repeatForever(
+        tween()
+          .to(2.2, { scale: new Vec3(1.02, 0.985, 1) }, { easing: 'sineInOut' })
+          .to(2.2, { scale: new Vec3(1, 1, 1) }, { easing: 'sineInOut' })
+      )
+      .start();
+
+    this.restartBobberTween(false);
+  }
+
+  private restartBobberTween(isFighting: boolean): void {
+    Tween.stopAllByTarget(this.bobberNode);
+    this.bobberNode.setPosition(HOME_BOBBER_POS.x, HOME_BOBBER_POS.y, 0);
+    const amp = isFighting ? 6 : 3.5;
+    const dur = isFighting ? 0.35 : 1.3;
     tween(this.bobberNode)
       .repeatForever(
         tween()
-          .to(1.2, { position: new Vec3(-158, -166, 0) }, { easing: 'sineInOut' })
-          .to(1.2, { position: new Vec3(-158, -174, 0) }, { easing: 'sineInOut' })
+          .to(dur, { position: new Vec3(HOME_BOBBER_POS.x, HOME_BOBBER_POS.y + amp, 0) }, { easing: 'sineInOut' })
+          .to(dur, { position: new Vec3(HOME_BOBBER_POS.x, HOME_BOBBER_POS.y - amp, 0) }, { easing: 'sineInOut' })
       )
       .start();
   }
@@ -255,7 +285,6 @@ export class FishingSceneStage {
   private ensureRippleLoop(active: boolean, fast: boolean): void {
     if (this.disposed) return;
     if (!active) {
-      this.rippleLoopActive = false;
       for (const r of this.rippleNodes) {
         Tween.stopAllByTarget(r.node);
         Tween.stopAllByTarget(r.op);
@@ -264,8 +293,7 @@ export class FishingSceneStage {
       }
       return;
     }
-    this.rippleLoopActive = true;
-    const cycleSec = fast ? 0.9 : 1.8;
+    const cycleSec = fast ? 0.95 : 1.9;
     for (let i = 0; i < this.rippleNodes.length; i += 1) {
       const r = this.rippleNodes[i];
       Tween.stopAllByTarget(r.node);
@@ -279,7 +307,7 @@ export class FishingSceneStage {
         .repeatForever(
           tween()
             .call(() => r.node.setScale(new Vec3(0.35, 0.35, 1)))
-            .to(cycleSec, { scale: new Vec3(1.5, 1.5, 1) }, { easing: 'quadOut' })
+            .to(cycleSec, { scale: new Vec3(1.45, 1.45, 1) }, { easing: 'quadOut' })
         )
         .start();
       tween(r.op)
@@ -287,7 +315,7 @@ export class FishingSceneStage {
         .repeatForever(
           tween()
             .call(() => {
-              r.op.opacity = 190;
+              r.op.opacity = 185;
             })
             .to(cycleSec, { opacity: 0 }, { easing: 'quadOut' })
         )
@@ -306,20 +334,19 @@ export class FishingSceneStage {
     this.bobberNode.active = isLineOut;
     if (!isLineOut) return;
 
-    const rodTip =
+    const pose = resolveAnglerPoseLayout(this.currentPhase);
+    const rodTip = pose.rodTipStage;
+    const bobberEnd = new Vec3(HOME_BOBBER_POS.x, HOME_BOBBER_POS.y + 14, 0);
+    const midX = (rodTip.x + bobberEnd.x) * 0.5;
+    const sagY =
       this.currentPhase === 'FIGHTING'
-        ? new Vec3(-2, -16, 0)
-        : this.currentPhase === 'CASTING'
-          ? new Vec3(-12, -34, 0)
-          : new Vec3(-18, -56, 0);
-    const bobberPos = this.bobberNode.position;
-    const midX = (rodTip.x + bobberPos.x) * 0.5;
-    const sagY = this.currentPhase === 'FIGHTING' ? (rodTip.y + bobberPos.y) * 0.5 + 14 : Math.min(rodTip.y, bobberPos.y) - 24;
+        ? (rodTip.y + bobberEnd.y) * 0.5 + 12
+        : (rodTip.y + bobberEnd.y) * 0.5 - 18;
 
-    g.strokeColor = new Color(74, 59, 50, 175);
+    g.strokeColor = new Color(246, 242, 232, 215);
     g.lineWidth = 2;
     g.moveTo(rodTip.x, rodTip.y);
-    g.quadraticCurveTo(midX, sagY, bobberPos.x, bobberPos.y + 8);
+    g.quadraticCurveTo(midX, sagY, bobberEnd.x, bobberEnd.y);
     g.stroke();
   }
 
@@ -335,15 +362,27 @@ export class FishingSceneStage {
       this.redrawLine();
       const ripplesOn = phase === 'WAITING' || phase === 'FIGHTING' || phase === 'CASTING';
       this.ensureRippleLoop(ripplesOn, phase === 'FIGHTING');
+      if (phaseChanged) {
+        this.restartBobberTween(phase === 'FIGHTING');
+      }
     }
   }
 
   refreshArt(): void {
     if (this.disposed || !this.artLoader) return;
 
+    const skyFrame = this.artLoader.getFrame('home_v2_bg_sky_extend');
+    if (skyFrame) {
+      this.skyExtendNode.active = true;
+      this.skyExtendSprite.spriteFrame = skyFrame;
+      this.skyExtendSprite.color = Color.WHITE.clone();
+    } else {
+      this.skyExtendNode.active = false;
+    }
+
     const bgKey: HealingArtKey = this.currentRegionId.includes('river')
-      ? 'bg_river_scene'
-      : 'bg_pond_scene';
+      ? 'home_v2_bg_river'
+      : 'home_v2_bg_pond';
     const bgFrame = this.artLoader.getFrame(bgKey);
     if (bgFrame) {
       this.bgNode.active = true;
@@ -353,15 +392,10 @@ export class FishingSceneStage {
       this.bgNode.active = false;
     }
 
-    const poseKey: HealingArtKey =
-      this.currentPhase === 'CASTING'
-        ? 'char_angler_cast'
-        : this.currentPhase === 'FIGHTING'
-          ? 'char_angler_fight'
-          : this.currentPhase === 'PAUSED'
-            ? 'char_angler_rest'
-            : 'char_angler_idle';
-    const anglerFrame = this.artLoader.getFrame(poseKey);
+    const pose = resolveAnglerPoseLayout(this.currentPhase);
+    this.anglerNode.setPosition(pose.center.x, pose.center.y, 0);
+    this.anglerNode.getComponent(UITransform)?.setContentSize(pose.size, pose.size);
+    const anglerFrame = this.artLoader.getFrame(pose.artKey);
     if (anglerFrame) {
       this.anglerNode.active = true;
       this.anglerSprite.spriteFrame = anglerFrame;
@@ -371,7 +405,7 @@ export class FishingSceneStage {
     }
     this.fallbackNode.active = !(bgFrame && anglerFrame);
 
-    const catFrame = this.artLoader.getFrame('char_cat_sleep');
+    const catFrame = this.artLoader.getFrame('home_v2_prop_cat');
     if (catFrame) {
       this.catNode.active = true;
       this.catSprite.spriteFrame = catFrame;
@@ -380,7 +414,7 @@ export class FishingSceneStage {
       this.catNode.active = false;
     }
 
-    const basketFrame = this.artLoader.getFrame('prop_basket');
+    const basketFrame = this.artLoader.getFrame('home_v2_prop_basket');
     if (basketFrame) {
       this.basketNode.active = true;
       this.basketSprite.spriteFrame = basketFrame;
@@ -389,19 +423,28 @@ export class FishingSceneStage {
       this.basketNode.active = false;
     }
 
-    const bobberFrame = this.artLoader.getFrame('prop_bobber');
+    const bobberFrame = this.artLoader.getFrame('home_v2_prop_bobber');
     if (bobberFrame) {
       this.bobberSprite.spriteFrame = bobberFrame;
       this.bobberSprite.color = Color.WHITE.clone();
     }
 
-    const reedsFrame = this.artLoader.getFrame('fg_reeds');
-    if (reedsFrame) {
+    const cattailsFrame = this.artLoader.getFrame('home_v2_fg_cattails');
+    if (cattailsFrame) {
       this.reedsLeftNode.active = true;
-      this.reedsLeftSprite.spriteFrame = reedsFrame;
+      this.reedsLeftSprite.spriteFrame = cattailsFrame;
       this.reedsLeftSprite.color = Color.WHITE.clone();
     } else {
       this.reedsLeftNode.active = false;
+    }
+
+    const reedsRightFrame = this.artLoader.getFrame('home_v2_fg_reeds_right');
+    if (reedsRightFrame) {
+      this.reedsRightNode.active = true;
+      this.reedsRightSprite.spriteFrame = reedsRightFrame;
+      this.reedsRightSprite.color = Color.WHITE.clone();
+    } else {
+      this.reedsRightNode.active = false;
     }
   }
 
@@ -409,6 +452,8 @@ export class FishingSceneStage {
     if (this.disposed) return;
     this.disposed = true;
     Tween.stopAllByTarget(this.reedsLeftNode);
+    Tween.stopAllByTarget(this.reedsRightNode);
+    Tween.stopAllByTarget(this.catNode);
     Tween.stopAllByTarget(this.bobberNode);
     for (const r of this.rippleNodes) {
       Tween.stopAllByTarget(r.node);
