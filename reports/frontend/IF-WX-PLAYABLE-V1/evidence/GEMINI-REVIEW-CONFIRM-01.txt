@@ -1,0 +1,196 @@
+Ran verify main diff and 1e8959e5 handover registration patch
+Ran read SUPPLEMENT-01 report and all GAP-01 typecheck evidence files
+Ran read GAP-02 original excerpts and FINGERPRINTS.json
+Analyzed output.txt:L80-291
+Ran fetch and verify SHA-256 of GAP-02 excerpts, FINGERPRINTS, and original review · Exited with code 1
+Ran read raw JSON text and verify SHA-256 for GAP-01, GAP-02, FINGERPRINTS
+Ran verify hashes of remaining supplement files and inspect GAP-02_RAW_FIELD_EXCERPTS
+Analyzed output.txt:L100-608
+Ran inspect GAP-02_RAW_FIELD_EXCERPTS records for WX-06 and WX-07
+Ran scan all new files since 02075065 against isolation.test.mjs secretPatterns
+Ran cross-check GAP-02_RAW_FIELD_EXCERPTS against SIM-WX06 and SIM-WX07
+Ran verify GAP-01 source and tsconfig SHA-256 hashes against 4b736efb blobs
+Ran inspect settlementCapture journal and stats excerpts and verify clean workspace
+
+# IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01 — 固定源码候选正式独立复核与确认报告
+
+> **报告性质**：独立成立的只读正式复核报告（未修改任何文件或工作区，未运行构建、类型检查、测试、微信开发者工具或游戏客户端，未执行 Git 写入）  
+> **复核日期**：2026-12-18 Asia/Taipei  
+> **任务 / 轮次**：`IF-WX-PLAYABLE-V1` 第一阶段微信开发试玩增量 — `IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01`  
+> **规范分支**：`dev/if-wx-playable-v1`  
+> **正式复核交接基线 HEAD**：`1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b`  
+> **唯一固定源码候选**：`4b736efb098eba8671fd5db80ebcf013a178f1cb`（相对技术起点 `7a634657e3d404ecef0137f70910b3de1aa7eea5`）  
+> **当前归档状态**：`GITHUB_SYNC_PENDING`（待预授权唯一代归档人主控 ChatGPT 原样归档至 `reports/frontend/IF-WX-PLAYABLE-V1/evidence/GEMINI-REVIEW-CONFIRM-01.txt`、普通推送并独立远端读回核验）
+
+---
+
+## 1. 复核结论摘要
+
+**正式复核结论：`PASS_WITH_OBSERVATIONS`（固定源码候选 `4b736efb098eba8671fd5db80ebcf013a178f1cb` 通过第一阶段原批准核心工程验收及补证复核；原阻塞完整验收口径的 `GAP-01` 已实证关闭，`GAP-02` 与 `OBS-03` 已核验闭合，本次复核事前治理手续 `GAP-03` 合规满足；同时如实保留首次独审历史程序缺口、非阻断缺陷 `DEF-01`、既往观察及 1 项新发现的补证文档本地路径脱敏瑕疵 `OBS-05`）。**
+
+- **是否建议阶段接受**：**是**——建议项目负责人对本轮 `IF-WX-PLAYABLE-V1` 第一阶段（隔离临时存储、家机微信开发者工具模拟器首钓闭环）给予**阶段接受**（仍严格限定于本阶段边界，不冻结、不合并 `main`、不宣称正式发行/正式存储/真机能力）。
+- **是否满足原任务书完整验收要求**：
+  - **就固定源码候选 `4b736efb098eba8671fd5db80ebcf013a178f1cb` 与 L2 内部可玩 + L3 存储隔离/构建信任专项要求而言**：**满足**（WX-01～WX-10 全部 `PASS`，原检查点 #1 受影响类型检查 `A07 / GAP-01` 经补证后升级为 `PASS`）。
+  - **须显式附带的三项边界声明（不隐瞒、不追认）**：
+    1. 首次独审（`1b7ae698`）当时存在的 `GAP-03` 事前程序缺口作为历史事实永久保留，不追溯补造；本次正式复核（`1e8959e5`）在合规事前交接后独立成立。
+    2. 负责人已阶段接受的 5 项观察、开发诊断缺陷 `DEF-01`（`limit=200`）与 `OBS-01/02/04` 保持未关闭并在限定边界内延期。
+    3. **新发现文档卫生/测试回归观察 `OBS-05`**：`53ab412b`、`411019b2` 与 `1b7ae698` 归档文档中残留本地盘符工作区路径 `<WORKSPACE>-...` / `<WORKSPACE>`（不含 AppID、密钥或系统用户名），在分支 HEAD `1e8959e5` 上会触发既有测试 [`tests/frontend/if-wx-playable-v1/isolation.test.mjs:378-412`](https://github.com/Revee1106/idle-fishing/blob/4b736efb098eba8671fd5db80ebcf013a178f1cb/tests/frontend/if-wx-playable-v1/isolation.test.mjs#L378-L412) 的路径规则失败（固定源码候选 `4b736efb` 及原工程证据 `fe1f30fe` 本身 0 命中）。是否按非阻断文档瑕疵登记或由后续授权做纯文档脱敏，交负责人裁决。
+
+---
+
+## 2. 完整接手声明（`IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01`）
+
+| 字段 | 核实记录 |
+|---|---|
+| 任务与轮次 | `IF-WX-PLAYABLE-V1` 第一阶段 / `IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01`（固定源码候选独立复核与补证确认） |
+| 角色与权限边界 | 唯一只读独立审核者；仅对固定源码候选、必要直接/传递依赖及固定补证材料执行只读复核并返回本报告。**本会话保持微信试玩独审身份，不承担 `FE-UI-002` 设计/实现**，不修改文件/工作区、不构建/运行类型检查/测试/客户端、不写入 Git、不宣布冻结或合并。 |
+| 事前指定模型 | `Gemini Neon High`（首次授权 `02075065`；复核授权 `00aca1fe`；复核交接登记 `1e8959e5`） |
+| 实际模型自述与平台选型 | 自述 `Gemini Neon High`；宿主平台设置元数据确认 `Gemini 4 Neon (High)`；内部路由及后端实例标识不可自省，记 `UNKNOWN` |
+| 宿主与会话 | Antigravity IDE，会话 ID `63a08253-91f4-4749-b993-5e2bc573703e`；本地观测目录 `<WORKSPACE>`（全程保持 `main @ e91c378c6051a9a2974a8b537e51598c281bdb0d` 干净未动） |
+| 额度状态 | 负责人于 `00aca1fe` 及 `1e8959e5` 确认额度可用；本轮完整完成全部复核，未遇额度不足；精确剩余额度 `UNKNOWN` |
+| 历史参与披露与独立性核实 | **如实披露历史 UI 参与**：同家族模型 `Gemini Neon High` 的历史独立会话曾参与既有前端/UI 实现（含技术起点 `7a634657...` 的 `FE-UI-001` C-R1 及早期 `FE-002`/`FE-003`）。<br>**本轮独立性确认成立**：本轮微信开发增量（`7a634657..4b736efb`）对既有 UI 为 0 修改，由主控 `ChatGPT` 编制任务书、`DeepSeek 4.1 Flash 1017` 完成全部工程实现（`4b736efb`）与定点补证（`411019b2` / `8c14de76`）。本会话未参与本轮增量或补证的任何设计、实现、修改或代写，也未承接 `FE-UI-002` 实现。 |
+| 当次交接确认与代归档人 | 1. 负责人于 `1e8959e5`（`TASK.md` `IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01 · HANDOVER-01`）明确确认：“自 `8c14de765b4014968437cd1d2c2329bbc59e1294` 至本次主控登记及 Gemini 复核接手，未同步事项 `NONE`。Gemini Neon High 选型及额度仍然有效，精确余额 `UNKNOWN`。”<br>2. 预授权唯一代归档人：当前主控 `ChatGPT`（Codex 工作会话，GitHub 连接器），仅将本声明及报告原样归档至 `dev/if-wx-playable-v1` 的 `reports/frontend/IF-WX-PLAYABLE-V1/evidence/GEMINI-REVIEW-CONFIRM-01.txt`（分件则声明存 `evidence/GEMINI-HANDOVER-CONFIRM-01.txt`），追加 `TASK.md` 必要索引后普通推送并独立远端读回。 |
+| 首次独审程序缺口保留声明 | 首次独审交付（已于 `1b7ae698` 原样保存为 `evidence/GEMINI-REVIEW-01-ORIGINAL.txt`，40,158 字节，SHA-256 `ca7e06b6f70924bc9e4448e4d261285f944093a55c87d8a116218aef24b89e7f`）在启动前缺少 PM-002 §4.4 事前具名代归档人及 §5 当棒 `NONE` 确认记录；该历史程序缺口**如实永久保留，不追溯补造**。此前于 21:26 +08 首次收到复核指令时，因远端尚停留在 `8c14de76` 未见主控交接登记而按规停步；现已核验 `1e8959e5` 正式登记落地，本轮复核事前程序完备。 |
+
+---
+
+## 3. 授权链、治理主干与固定候选核验
+
+通过只读远端接口（GitHub API / Raw）及本地只读 Git 对象交叉核验：
+
+| 核验对象 | 预期 / 登记 SHA | 实测结果 | 独立核验事实 |
+|---|---|---|---|
+| 治理主干 `main` | `3845f911eab7eb7ee9e1163aa9ce63c12786900e` | **MATCH** | 相对原 `dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19` 仅前进 1 笔提交，仅在 `PROJECT_CONTEXT.md` §5.0 新增 1 行 `FE-UI-002` 任务指针（`+1/-0`）；`IF-WX-PLAYABLE-V1` 指针、`AGENTS.md`、`PM-002`、`PM-004` 零变更 |
+| 固定技术起点 | `7a634657e3d404ecef0137f70910b3de1aa7eea5` | **MATCH** | `FE-UI-001` C-R1 基线未变 |
+| 唯一固定源码候选 | `4b736efb098eba8671fd5db80ebcf013a178f1cb` | **MATCH** | 自 `4b736efb` 至 `1e8959e5` 共 11 笔提交，全部变更严格限于 `reports/frontend/IF-WX-PLAYABLE-V1/`；5 个新增 `.ts`、`apps/game-client/tsconfig.typecheck.json`、`package-lock.json` 等 7 个关键文件与 `4b736efb` Git blob 的 SHA-256 **7/7 精确匹配** |
+| 原工程报告 / 原证据回执 | `01c474a8f6ca00bb23c94789b030485ab5763673` / `fe1f30fea1315e1be4141f483d9bf1935d95b525` | **MATCH** | 父链完整，原报告及原 `evidence/` 零修改 |
+| 首次独审授权 | `0207506581d893df1ce11ecb406eeb40bc4c2805` | **MATCH** | 父 `fe1f30fe`，仅追加 `TASK.md` |
+| 补证及复核授权 | `00aca1fe279c757a286d6ec50e606229f70d650c` | **MATCH** | 父 `02075065`，作者 `Revee1106`，批准归档、1017 定点补证及 Gemini 复核 |
+| 首次独审原文归档 | `1b7ae69840b30a2522326dbc848e12af084c2c2c` | **MATCH** | 父 `00aca1fe`，`evidence/GEMINI-REVIEW-01-ORIGINAL.txt` 实测 40,158 字节、SHA-256 `ca7e06b6...` 与 `TASK.md:160` 一致 |
+| 1017 补证接手登记 | `53ab412b7210962c98473ac95ced995d570374d6` | **MATCH** | 父 `1b7ae698`，作者 `WANGWENJIE10`，追加 `SUPPLEMENT-01-HANDOVER-01` |
+| 1017 补证报告与证据 | `411019b2ee8a2f858f938083ee77b858d19f38a2` | **MATCH** | 父 `53ab412b`，追加 `SUPPLEMENT-01-DELIVERY-01` 并新增 `evidence/SUPPLEMENT-01/` 下 8 个文件，独立复算全部 8 文件 SHA-256 与 `FINGERPRINTS.json` / `SYNC_RECEIPT.md` 一致 |
+| 1017 补证同步回执 | `8c14de765b4014968437cd1d2c2329bbc59e1294` | **MATCH** | 父 `411019b2`，仅新增 `evidence/SUPPLEMENT-01/SYNC_RECEIPT.md` |
+| 正式复核交接登记（当前 HEAD） | `1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b` | **MATCH** | 父 `8c14de76`，仅在 `TASK.md` 追加 13 行 `REVIEW-CONFIRM-01 · HANDOVER-01` |
+
+---
+
+## 4. 新增补证与 8 项重点复核结果
+
+### 重点 1 & 2：`GAP-01` 受影响范围类型检查复核 — **PASS（关闭原 A07 缺口）**
+
+- **目标文件覆盖核验**：[`evidence/SUPPLEMENT-01/GAP-01_TSC_OUTPUT.txt`](https://github.com/Revee1106/idle-fishing/blob/1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TSC_OUTPUT.txt)（SHA-256 `c674c4af...`，115 行）实际列出的 `--listFiles` 包含全部 5 个新增 TypeScript 文件（行 50–53 与行 115）：
+  1. `apps/game-client/wx-v1-dev/SessionFilePort.ts`（SHA-256 `e7e386a5...` = `4b736efb` 原件）
+  2. `apps/game-client/wx-v1-dev/SessionLock.ts`（SHA-256 `9a52b167...` = `4b736efb` 原件）
+  3. `apps/game-client/wx-v1-dev/SessionIdentity.ts`（SHA-256 `ac5d3c02...` = `4b736efb` 原件）
+  4. `apps/game-client/wx-v1-dev/SessionClock.ts`（SHA-256 `adb27853...` = `4b736efb` 原件）
+  5. `apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts`（SHA-256 `bd81e370...` = `4b736efb` 原件）
+- **编译器参数、约束与依赖声明有效性核验**：
+  - 编译器为锁定仓库既有 TypeScript `5.9.3`（`lib/tsc.js` SHA-256 `2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983`，与 `WX-01_BUILD_PROVENANCE.json` 一致），Node `v24.20.0`。
+  - 仓库外临时配置 [`GAP-01_TSCONFIG.json`](https://github.com/Revee1106/idle-fishing/blob/1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_TSCONFIG.json) 继承 `apps/game-client/tsconfig.typecheck.json`（SHA-256 `63992950...` 匹配 `4b736efb`），[`GAP-01_SHOW_CONFIG.json`](https://github.com/Revee1106/idle-fishing/blob/1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-01_SHOW_CONFIG.json) 证明全部编译参数（`target=es2020`、`lib=[es2020,dom]`、`module=esnext`、`moduleResolution=bundler`、`experimentalDecorators=true`、`useDefineForClassFields=false`、`strict=false`、`noImplicitAny=false`、`skipLibCheck=true`、`noEmit=true`、`paths.cc=["./temp/declarations/cc.d.ts"]`）与原客户端配置逐项一致，未放宽约束、未造声明、未改导入。
+    - *口径透明注记*：`strict=false` 与 `noImplicitAny=false` 属原 `apps/game-client/tsconfig.typecheck.json` 既有设置，满足本轮任务书“继承原客户端类型约束”要求，但不等同于 `strict: true` 严格模式检查。
+  - 真实依赖声明覆盖完整（`115 = 46 TS stdlib + 2 真实 Cocos 3.8.8 cc.d.ts（含 3,365,341 B 引擎声明） + 1 真实 packages/contracts/dist/index.d.ts（SHA-256 cfa162f6... 与 WX-01 一致） + 32 真实 BE-009 runtime-dist .d.mts + 29 真实客户端 assets/scripts/**/*.ts（含 FormalAppController、MainGameShellView、DevConfigFixture 等） + 5 目标文件`）。
+  - **退出码与诊断**：`tsc --noEmit --listFiles --pretty false` 退出码 `0`、耗时 `1913 ms`、0 条诊断错误行（115 行全为文件路径）。
+- **独立判定**：`GAP-01` / `A07` 判为 **PASS**。
+
+### 重点 3 & 4：`GAP-02` 实际数据取得路径与合法能力区分 — **PASS（闭合 GAP-02；保留非阻断采样局限）**
+
+严格区分**代码具备的合法查询能力**与**历史实际调用记录**：
+- **合法查询能力（源码事实）**：[`WxV1DevBootEntry.ts:299-302`](https://github.com/Revee1106/idle-fishing/blob/4b736efb098eba8671fd5db80ebcf013a178f1cb/apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts#L299-L302) 暴露的 `__WX_V1_DEV_STATUS__.queryFish(req)` 与 `queryFishArchive(id)` 透传调用至 `FormalAppController`，在 `limit <= 50` 时合法；同时 L147/L277/L338 三处硬编码 `limit: 200` 超过 `maxPageSize = 50`（`DEF-01`）。
+- **历史实际调用证据（非从接口存在性反推）**：[`GAP-02_ORIGINAL_EXCERPTS.json`](https://github.com/Revee1106/idle-fishing/blob/1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-02_ORIGINAL_EXCERPTS.json)（原 Qoder JSONL 会话 `7c62f2b2...` 行 1571/1852/1862/1872/1882 逐字命令与输出摘录）与 [`GAP-02_RAW_FIELD_EXCERPTS.json`](https://github.com/Revee1106/idle-fishing/blob/1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/GAP-02_RAW_FIELD_EXCERPTS.json)（原始快照关键字段与 SHA-256）证实：
+  1. `09:46:21Z` 实际调用 `getDiagnostics()`（`sim-wx04-initial.json`，会话 `01adfd1b...`）→ 实证 `fishList=null`、`fishArchives=[]`、`journal[].fishCount=null`（验证 `DEF-01` 真实运行表现，且该文件未被用于 WX-06/07）。
+  2. `10:00:48Z`、`10:01:23Z`、`10:02:36Z` 三次实际调用 `__WX_V1_DEV_STATUS__.queryFish({limit:50,sort:'TIME_DESC'})`（对应保存 `sim-wx06-post-first-catch.json`、`sim-wx07-after-8-catches.json`、`sim-wx05-illegal-start-click.json`），其中 `10:01:23Z` 快照完整返回 8 条鱼获（`fish:1..8`，重量/等级/售价/时间戳与 `SIM-WX07_SETTLEMENT.json` 逐字段一致）、`stats.counts`（`attempts=8, successes=8, caughtWeightG=796, goldIn=100, baitUsed=0, fishingMs=18400`）、`bySpecies["species.carp"].firstFishId = "...:fish:1"`、`firstAt = 1797588021576` 及 400 条 `journal`；另由 `wx02-console-errors-warnings.png` 控制台截屏直接视觉佐证 `queryFish({limit:50,sort:'TIME_DESC'}).data.total`。
+  3. `10:02:12Z` 实际调用 `__WX_V1_DEV_STATUS__.queryFishArchive('4c3a186f-338e-4f09-8d00-13e23c48cfc2:fish:1')`（保存 `sim-wx06-first-fish-archive.json`，1,035 B），返回 `ok: true`、`id: "...:archive:1"`、`biteAt: 1797588020576`、`catchAt: 1797588021576`、`flags: {firstSpecies:true, firstRegion:true, firstColor:false, newRecord:true}`。
+- **如实区分并保留的间接关联与采样局限（不冒充直接证据）**：
+  - `journal` 无 `fishId` 外键，鱼获条目与 8 次 `successes` 递增事件按 `catchAt` 排序及时间邻近（约 209–266ms，符合 250ms tick）间接关联；
+  - `sim-wx06-post-first-catch.json` 保存时已完成 8 次捕获，第 1 条与第 2 条鱼之间（2.3s 内）无单独中间 JSON 快照，首获瞬间由 `wx05-first-catch.png` UI 截图 + `firstFishArchive` 响应 + `bySpecies.firstFishId/firstAt` 联合佐证；
+  - `xpGained`、`totalXpAfter`、`goldDelta` 及成就归因属结合冻结规则的离线派生计算（首次独审已独立按 `game-core` 公式 100% 复算验证）；
+  - 仓库外原记录与原 JSONL 位于家机外部目录，本次独审基于入库脱敏摘录、SHA-256 指纹与截图交叉一致性确认，未直接读取家机外部原文件。
+- **独立判定**：`GAP-02` 判为 **PASS**（核心取证路径已有充分历史证据支持，两项非阻断局限已诚实标注）。
+
+### 重点 5：`OBS-03` 勘误准确性复核 — **PASS**
+
+核对 [`SUPPLEMENT-01_REPORT.md` §3](https://github.com/Revee1106/idle-fishing/blob/1e8959e5ca23decc5b14bb8b1e50a0f30a0bab2b/reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/SUPPLEMENT-01_REPORT.md#L146-L153) 三项勘误（原报告与原证据保持未改）：
+1. **`verify.mjs` 正向项数**：`REPORT.md:69` 误写“15 项”，核定为 `WX-01_VERIFY.json` 实际 `checks[0..16]` **17 项**全 PASS——**准确**。
+2. **时钟校准样本**：`REPORT.md:88` 写 `204 / 204.4 ms` 实为较早会话 `01adfd1b...`（`sim-wx04-initial.json`，已在 `GAP-02_RAW_FIELD_EXCERPTS.json` 印证），归档 `SIM-WX02_STARTUP.json`（会话 `a2c4e0a7...`）实际为 **`207 / 207.7 ms`**，两者均为 `ms / divider=1 / monotonic=true`——**准确**。
+3. **两张截图警告数**：`wx02-first-screen.png`（09:42:42Z）显示警告徽标 **2**、无错误；`wx02-console-errors-warnings.png`（10:17:59Z）显示 `Errors: 0, Warnings: 1`，属不同时刻分列，且已诚实标注“警告具体内容与 2→1 变化原因未留档（非阻断 `EVIDENCE_GAP`）”——**准确**。
+
+### 重点 6：`GAP-03` 本次正式复核事前治理条件复核 — **PASS（历史缺口保留，本次手续完备）**
+
+- 首次独审（`1b7ae698`）当时缺少 PM-002 §4.4 事前具名代归档人及 §5 当棒 `NONE` 确认——已在 `00aca1fe`、`1b7ae698` 与 `1e8959e5` 中作为历史缺口原样保留，未追认、未补造。
+- 本次 `IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01` 的全部事前条件（授权 `00aca1fe`、补证读回 `411019b2`/`8c14de76`、主控正式复核交接登记 `1e8959e5`、负责人当棒 `NONE` 及选型/额度确认、预授权唯一代归档人 ChatGPT 及明确归档路径 `evidence/GEMINI-REVIEW-CONFIRM-01.txt`）均已在启动正式复核前落地并经远端核验——**PASS**。
+
+### 重点 7：`DEF-01` 及其他观察的新风险排查 — **无新阻断风险；新发现 1 项非阻断文档脱敏瑕疵（`OBS-05`）**
+
+- `DEF-01`（`WxV1DevBootEntry.ts:147, 277, 338` `limit: 200`）：经 `GAP-02_RAW_FIELD_EXCERPTS.json` 实证，仅影响开发诊断封装，未发现对 UI、业务结算、三槽存储或正式隔离的任何新阻断风险。
+- `OBS-01/02/04` 及负责人已接受的 5 项观察：未出现新阻断风险。
+- **新发现非阻断观察 `OBS-05`（补证及归档文档残留本地盘符路径 `<WORKSPACE>` / `<WORKSPACE>`，影响分支 HEAD 上既有测试 #5）**：
+  - 独立扫描 `02075065..1e8959e5` 全部新增/变更文本文件对照 `tests/frontend/if-wx-playable-v1/isolation.test.mjs:398-405` 的 6 条规则：
+    - 真实 AppID（`wx[0-9a-f]{16}`）、私钥、`<WORKSPACE>` / `<WORKSPACE>`：**0 命中**（无凭据/账号/个人用户名泄漏）；
+    - 本地工作区盘符路径 `<WORKSPACE>` / `<WORKSPACE>`：**163 处命中**，分布于：`TASK.md:200`（1 处）、`evidence/GEMINI-REVIEW-01-ORIGINAL.txt`（2 处）、`SUPPLEMENT-01_REPORT.md`（5 处）、`GAP-01_TYPECHECK.json`（9 处）、`GAP-01_TSC_OUTPUT.txt`（114 处）、`GAP-02_ORIGINAL_EXCERPTS.json`（5 处，其 `RUN="<WORKSPACE>-wx-v1-dev-runs/..."` 漏脱敏，与第 221 行声明不完全一致）、`FINGERPRINTS.json`（27 处）。
+  - **影响界定**：固定源码候选 `4b736efb` 与原工程证据 `fe1f30fe` 本身 0 命中，且无业务/安全/正式包泄漏，**不构成 G2-A 产品阻断**；但在当前分支 HEAD `1e8959e5` 上直接复跑 `node --test tests/frontend/if-wx-playable-v1/*.test.mjs` 会导致第 5 项测试（`WX-10 no AppID/secret/personal-path leakage in whitelisted source & reports`）失败，且未完全满足 `TASK.md:27`“禁止提交个人路径”与补证任务“脱敏日志”的文字要求，须如实报告交负责人决定按非阻断瑕疵留存或另批纯文档路径脱敏。
+
+### 重点 8：`legacyPort` 负向对照能够证明的实际范围（精准界定）
+
+- **`legacyPort` 本身不能证明的内容**：在 [`tests/frontend/if-wx-playable-v1/isolation.test.mjs:104-231`](https://github.com/Revee1106/idle-fishing/blob/4b736efb098eba8671fd5db80ebcf013a178f1cb/tests/frontend/if-wx-playable-v1/isolation.test.mjs#L104-L231) 中，`legacyPort` 为未注入任何被测对象的局部对象（第 225 行 `void legacyPort;`），随后于第 228–231 行由测试代码自行调用。因此 `legacyCounters` 单独**只能证明替身计数器在被调用时会递增，不能独立证明运行时业务模块未访问旧端口**。
+- **整个 WX-09/隔离证据链实际能够证明的范围**：
+  1. 同测试中 `globalThis.wx`（`getFileSystemManager`、`get/set/removeStorageSync`、`login`、`getAccountInfoSync`）、`globalThis.localStorage`、`globalThis.indexedDB` 为真实全局环境替身，在独立调用 `SessionFilePort`、`SessionLock`、`SessionIdentity`、`SessionClock` 期间均为 0 调用，且负向对照有效检出——**证明这 4 个独立会话模块本身不触碰上述同步全局平台存储/账号接口**；
+  2. `isolation.test.mjs:254-279` 源码静态扫描 + `build.mjs:199-209, 606-611` 对最终编译产物 `assets/main/index.js` 的 `main_bundle_zero_external_storage_io` 校验——**证明编译后整个微信开发主包静态不含任何 `getFileSystemManager`/`USER_DATA_PATH`/`WeChatFsFilePort`/`WebIndexedDbFilePort`/`wx.setStorage`/`wx.getStorage`/`localStorage`/`indexedDB`/`wx.login` 外部 IO 标识**；
+  3. `session.test.mjs:394-457` 与 `SIM-WX04`/`SIM-WX08` 运行统计——**证明真实 BE-009 `ThreeSlotSaveRepository` 通过 `SessionFilePort` + `SessionLock` 完成读写回读与排他锁串行**。
+- **尚未覆盖的测试边界（保留为 `OBS-01`）**：自动化测试尚未将完整 `createPersistentGameApplication` 装配实例置于活跃全局替身（含异步 `wx.getStorage`/`wx.setStorage`/`wx.removeStorage`）下执行一体化运行态负向拦截。
+
+---
+
+## 5. 原结论沿用依据与逐项最终判定矩阵
+
+### 5.1 A01～A08 逐项复核矩阵
+
+| 项目 | 首次独审（`1b7ae698`） | 本次复核判定 | 沿用依据 / 变化说明 |
+|---|---|---|---|
+| **A01 候选身份及文件边界** | PASS | **PASS**（沿用并延伸核验） | 源码候选 `4b736efb` 零改动；`02075065..1e8959e5` 全部新增/修改仍限于 `reports/frontend/IF-WX-PLAYABLE-V1/`；`main` 新增仅 `FE-UI-002` 指针（`3845f911`）。（注：补证文档路径脱敏瑕疵单列于 `OBS-05`） |
+| **A02 临时存储隔离（L3）** | PASS（含 OBS-01） | **PASS**（沿用，附 OBS-01 范围界定） | 源码、三槽仓储接线、排他锁、旧域零访问静态/全局替身证据均未变化，沿用原审独立源码核查依据；已按要求精准限定 `legacyPort` 实际证明边界（见 §4 重点 8） |
+| **A03 真实业务及结算** | PASS | **PASS**（沿用并获 GAP-02 强化） | 源码与 8 笔结算公式独立复算结果未变；新增 `GAP-02_RAW_FIELD_EXCERPTS.json` 进一步从原始 `sim-wx07-after-8-catches.json` 与 `sim-wx06-first-fish-archive.json` 摘录印证原始读数来源 |
+| **A04 微信平台适配** | PASS（含 OBS-02/03） | **PASS**（沿用；OBS-03 勘误完成） | `SessionClock` / `SessionIdentity` / `WeChatLifecycleProvider` 未变；沿用原审依据并保留 `OBS-02`（运行时异常返回 `lastMono` 不触发 `CLOCK_ERROR`）及已接受的 `math.random.fallback` 边界；`OBS-03` 三处文档差异已完成勘误 |
+| **A05 构建及来源隔离（L3）** | PASS（含 OBS-04） | **PASS**（沿用） | `4b736efb`、13 个构建候选文件 SHA-256、148 文件输出摘要、3 项负向对照及正式 `web-mobile`/`wechatgame` 隔离证据均未变化，沿用原审独立复算依据；保留 `OBS-04` 与已接受的 chunk 非逐字节可复现观察 |
+| **A06 诊断接口与证据来源** | DEF-01（非阻断）+ GAP-02 | **PASS（GAP-02 闭合；DEF-01 保留为非阻断缺陷）** | `GAP-02` 历史实际调用（`queryFish({limit:50})` 与 `queryFishArchive`）已获原会话摘录、原始响应指纹与截图交叉证实；三处 `limit=200` 影响面已完整补齐并确认零 UI/业务影响 |
+| **A07 类型检查证据** | EVIDENCE_GAP（GAP-01） | **PASS（GAP-01 闭合）** | 经 `411019b2` 补证复核：TypeScript `5.9.3`、继承原客户端约束、真实覆盖全部 5 个 `wx-v1-dev/*.ts` 与 110 个真实依赖/Cocos 声明，退出码 `0`、0 错误 |
+| **A08 WX-01～10 综合核对** | WX-01～10 PASS；检查点 #1 GAP | **PASS**（原检查点 #1 缺口闭合） | 见下表 §5.2 |
+
+### 5.2 WX-01～WX-10 与 SUPPLEMENT-01 逐项判定矩阵
+
+| 项 | 本次复核判定 | 沿用 / 变更依据 |
+|---|---|---|
+| **WX-01** | **PASS** | 沿用原审独立 SHA-256 复算与 3 项负向核验；`OBS-03` 已勘误报告“15 项→17 项”笔误 |
+| **WX-02** | **PASS** | 沿用原审截图与校准核验；`OBS-03` 已勘误 `207/207.7 ms` 会话归属及两张截图不同时刻警告数（警告正文缺失保留为非阻断 `EVIDENCE_GAP`） |
+| **WX-03** | **PASS** | 沿用原审三尺寸截图与布局数据视觉复核（源码与截图未变；保留已接受观察窗计时） |
+| **WX-04** | **PASS** | 沿用原审初始档与真实三槽统计核验，并获 `GAP-02_RAW_FIELD_EXCERPTS.json`（`initial430`）印证 |
+| **WX-05** | **PASS** | 沿用原审自然推进与禁用重复点击核验，并获 `GAP02-05` 原会话摘录印证 |
+| **WX-06** | **PASS** | 沿用原审首获截图与档案核验，并获 `GAP02-04` 原会话 `queryFishArchive` 实际调用与完整响应摘录印证（单鱼瞬时中间 JSON 缺失作为非阻断采样局限保留） |
+| **WX-07** | **PASS** | 沿用原审冻结 `game-core` 公式 100% 复算，并获 `GAP02-03` 原会话 `queryFish({limit:50})` 完整 8 鱼及 `stats` 摘录印证（保留已接受无空竿观察及 journal 顺序/时间间接关联局限） |
+| **WX-08** | **PASS** | 沿用原审停钓 10s、前后台切换与重开新会话截图/数据核验（保留已接受满仓后停钓观察） |
+| **WX-09** | **PASS** | 沿用原审 `WX-09_TESTS.txt`（17/17）及静态/全局替身/真实三槽集成核验；保留 `OBS-01`（精准限定 `legacyPort` 实际证明边界） |
+| **WX-10** | **PASS**（针对 `4b736efb` 及正式产物） | 沿用原审正式双端重建/来源门禁/开发包冒充拒绝/`PRODUCTION_UNBOUND` 核验；保留 `OBS-04`；另注明分支 HEAD `1e8959e5` 上补证文档路径残留会触发 `isolation.test.mjs` 第 5 项测试失败（`OBS-05`，不影响正式产物与 `4b736efb` 源码） |
+| **SUPPLEMENT-01 / GAP-01** | **PASS** | 5 个新增 TS 真实覆盖、原约束继承、真实依赖/Cocos 声明、退出码 `0` |
+| **SUPPLEMENT-01 / GAP-02** | **PASS** | 原会话命令/响应摘录、快照指纹与截图交叉证实实际调用 `limit=50` 及 `queryFishArchive` |
+| **SUPPLEMENT-01 / OBS-03** | **PASS** | 3 项勘误准确且未修改原报告/原证据 |
+| **本次复核 GAP-03 手续** | **PASS**（首次历史缺口保留） | `00aca1fe` + `1b7ae698` + `1e8959e5` 完整落实本次事前交接与唯一代归档授权 |
+
+---
+
+## 6. 未关闭风险与遗留边界
+
+1. **未关闭非阻断实现缺陷**：`DEF-01`（`WxV1DevBootEntry.ts:147, 277, 338` `limit: 200 > 50`）仍未修改，下一阶段任何微信源码迭代前应修复。
+2. **未关闭文档/测试卫生瑕疵（新发现）**：`OBS-05`（`TASK.md:200`、`GEMINI-REVIEW-01-ORIGINAL.txt` 及 `evidence/SUPPLEMENT-01/` 5 个文件残留 `<WORKSPACE>` / `<WORKSPACE>` 本地路径），在 `1e8959e5` 上会触发 `isolation.test.mjs:403-404` 失败；虽无凭据/用户名/AppID 泄漏，后续如在 `dev/if-wx-playable-v1` 复跑该测试或继续归档需先处理或明确口径。
+3. **未关闭工程与测试观察**：`OBS-01`（`legacyPort` 未接入完整应用 + 异步 `wx.*Storage` 未入运行时 spy）、`OBS-02`（`SessionClock` 运行时异常返回 `lastMono` 静默停表而非触发 `CLOCK_ERROR`）、`OBS-04`（冻结正式审计器未内建 `WxV1Dev*` 黑名单）；`WX-02` 首屏 2 条警告正文及 2→1 变化原因未留档（非阻断 `EVIDENCE_GAP`）；`GAP-02` 的 journal 间接关联与第 1–2 鱼间无独立瞬时 JSON 快照。
+4. **负责人已接受但仍属后续阶段必须重验的边界**：无自然空竿样本、活跃态直接停钓未测、观测窗计时、Cocos 共享 chunk 非逐字节可复现、`math.random.fallback` 不可用于正式版。
+5. **不在本轮结论内且不可推定的能力**：真实微信持久化存档、跨会话离线补算、Android/iOS 真机、真机内存/性能、正式内容绑定（ISS-005）、真实激励视频广告（ISS-001）、微信平台上传/预览/发布。
+6. **未复跑边界**：本次严格遵守只读禁令，未在家机重新运行 `tsc`、构建、测试或开发者工具；仓库外原记录与 Qoder JSONL 未直接读取，基于入库固定文件与 SHA-256 交叉核验。
+
+---
+
+## 7. 交付与停止声明
+
+- **已审范围**：`main:3845f911` 差异、`dev/if-wx-playable-v1` 完整提交链 `4b736efb..1e8959e5`、`TASK.md` 全部追加事件、`GEMINI-REVIEW-01-ORIGINAL.txt` 原件指纹、`evidence/SUPPLEMENT-01/` 全部 9 个文件（`SUPPLEMENT-01_REPORT.md`、`GAP-01_TSCONFIG.json`、`GAP-01_SHOW_CONFIG.json`、`GAP-01_TYPECHECK.json`、`GAP-01_TSC_OUTPUT.txt`、`GAP-02_ORIGINAL_EXCERPTS.json`、`GAP-02_RAW_FIELD_EXCERPTS.json`、`FINGERPRINTS.json`、`SYNC_RECEIPT.md`）、原报告与原证据交叉核验及敏感路径模式扫描。
+- **未审范围**：历史非本轮分支及其他专项（含 `FE-UI-002`、`BE-010`、`S2A`、`V2`）、仓库外未入库构建与原始记录文件。
+- **工作区与同步**：本地工作区 `<WORKSPACE>` 保持 `main @ e91c378c` 零改动；本报告交付后由已获授权的主控 `ChatGPT` 原样接收、提交至 `dev/if-wx-playable-v1` 的 `reports/frontend/IF-WX-PLAYABLE-V1/evidence/GEMINI-REVIEW-CONFIRM-01.txt`、普通推送并完成独立远端读回核验。
+
+> `IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01` 正式只读复核报告交付完毕，立即停止。不修改文件，不写入 Git，不执行 UI 实现或启动其他专项，等待主控原样代归档读回及项目负责人最终裁决。
