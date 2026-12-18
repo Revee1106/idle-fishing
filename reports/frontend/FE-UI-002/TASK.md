@@ -47,3 +47,17 @@
 2. 微信开发版沿用 node apps/game-client/scripts/wx-v1-dev/build.mjs 和同目录 verify.mjs，在全新隔离输出上运行。对受影响的 web-mobile-fe003-dev、web-mobile、wechatgame 分别执行 node apps/game-client/scripts/build-cocos.mjs <目标> 与 node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>，按现有工具要求传实际参数。保留来源和隔离反例，不重开无关历史专项。仅用隔离测试档，测试 AppID 只在仓库外副本。
 3. 已有同一候选有效证据不重复。每组先执行一次，单构建 30 分钟为停查点，异常、资源不足、验证失败、漂移、冲突或需扩权时保存现场并报告，不循环重试。按 PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP 分列，失败不隐藏。素材和截图为必要交付，压缩不能牺牲原稿关键细节。
 4. 全过程留档，接手、候选、交付分开记录。只在专项普通提交 Git、非强制推送并独立远端读回，核对实际 SHA、父链、路径、内容与指纹，分列源码及证据 HEAD；不得改写历史。额度不足留已完成、未完成、工作区和未同步清单，经负责人授权的合格 Gemini 会话可接续 UI，其他模型不得代做。无需离线包。交付即停等负责人看稿。
+
+## HANDOFF-01 · 2026-12-18 22:13 Asia/Taipei（阶段 A 接手登记）
+
+- **执行角色**：FE-UI-002 A 阶段唯一 UI 设计师、美术资源制作者、交互设计师及 Cocos Creator 前端表现层实现者（不承担历史微信试玩专项独审职责）。
+- **模型与平台选型**：任务指定 `Gemini Neon High`；实际平台选型 `Gemini 4 Neon (High)`；宿主机 `DESKTOP-SU4QKI6`（Windows 10）；会话 ID `3489611f-6faf-4811-9d0b-059ac0121f80`；额度经项目负责人确认可用，精确余额 `UNKNOWN`。
+- **负责人接手确认**：项目负责人确认此前 `dev/if-wx-playable-v1` 独立审核已完成并交付（远端核验 HEAD `6e059880dadaa19830239b0f87e8203e39aae240`，结论 `PASS_WITH_OBSERVATIONS`；本专项不合并其历史观察项或后续记录）；自 `cf9442d29d29a91c31420d0e21efc2dac5a004d7` 至本次接手未同步事项 `NONE`。
+- **已核验固定基线**：
+  - 远端 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（含 `PROJECT_CONTEXT.md` §5.0 `FE-UI-002` 持久指针）
+  - 远端 `origin/dev/fe-ui-002` 接手 HEAD：`cf9442d29d29a91c31420d0e21efc2dac5a004d7`
+  - 固定技术候选：`4b736efb098eba8671fd5db80ebcf013a178f1cb`
+  - 固定视觉设计基线：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（`reports/design/UI-001/concept/01-fishing-home.png` blob `3246f7e467325d960d333cfff6d574375ea40e3e`，SHA-256 `4A5FE0DD1F07021B5A917FFB0AA02B5971C2F57F18FBB87D15896B91C7D25EA9`；`08-style-guide-sheet.png` blob `9a774171321584aed373d8ca84fdb7e969ae4b11`，SHA-256 `B94FE804DD1D85B4C7C49F645958F29C5D01FA8198A3A6B3F7EC8D17A681D955`；均已实际图像读取）
+  - 历史约束参考：`dev/fe-ui-001` `82b483af38bfb80ff3e914a01440ab9105491c32` 所载 `TASK.md` 与 `UI-R01～04`
+- **隔离工作区与工具链**：新独立 worktree `E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`，不触碰既有工作区与历史试玩包）；Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、微信开发者工具 `2.02.2612010`（Stable）。
+- **写入边界声明**：严格遵守本文档“写入边界”，仅在阶段 A 修改钓鱼主页表现层与新增 `home-v2` 资源及阶段 A 报告/非侵入验证，不修改业务源码、契约、配置、构建脚本、既有测试及其他页面。
