@@ -1,0 +1,137 @@
+{
+  "schema": "wx-v1-devtools-blocker-evidence-v1",
+  "recordedAtUtc": "2026-12-18T07:25:45.156Z",
+  "installedVersion": "2.02.2612010",
+  "actualRunningVersion": "NOT_RUN / UNKNOWN (IDE never reached a window)",
+  "launchSymptom": {
+    "processExitCodeSigned": -2147483645,
+    "processExitCodeHex": "0x80000003",
+    "stdoutTail": [
+      "appPath ...resources/app.asar",
+      "electron crash reporter deprecation notice"
+    ],
+    "windowOpened": false,
+    "ideServiceReached": false
+  },
+  "attempts": [
+    {
+      "atLocal": "2026-12-18 15:08",
+      "method": "direct exe launch",
+      "flags": [],
+      "result": "exit 0x80000003"
+    },
+    {
+      "atLocal": "2026-12-18 15:09",
+      "method": "raw launcher executable",
+      "flags": [],
+      "result": "child processes then exit; crashpad dump"
+    },
+    {
+      "atLocal": "2026-12-18 15:12",
+      "method": "direct exe, captured stdout/stderr, crashpad env cleared",
+      "flags": [
+        "--enable-logging=stderr",
+        "--v=1"
+      ],
+      "result": "exit 0x80000003 after \"appPath\" log"
+    },
+    {
+      "atLocal": "2026-12-18 15:14",
+      "method": "direct exe",
+      "flags": [
+        "--no-sandbox",
+        "--disable-gpu"
+      ],
+      "result": "exit 0x80000003"
+    },
+    {
+      "atLocal": "2026-12-18 15:14",
+      "method": "direct exe with fresh temporary user-data-dir",
+      "flags": [
+        "--user-data-dir=<temp>",
+        "--disable-gpu"
+      ],
+      "result": "exit 0x80000003"
+    },
+    {
+      "atLocal": "2026-12-18 15:19",
+      "method": "official CLI open",
+      "flags": [
+        "open --project <prepared copy>"
+      ],
+      "result": "CLI initialize error: .cli missing / service port disabled; IDE never reached"
+    }
+  ],
+  "crashpadDumpCount": 11,
+  "crashpadDumps": [
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9178704,
+      "modifiedAt": "2026-12-18T06:25:31.477Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9189520,
+      "modifiedAt": "2026-12-18T07:08:31.233Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9193072,
+      "modifiedAt": "2026-12-18T07:09:12.967Z"
+    },
+    {
+      "profile": "nwjs-launcher",
+      "sizeBytes": 1968416,
+      "modifiedAt": "2026-12-18T07:09:42.618Z"
+    },
+    {
+      "profile": "nwjs-launcher",
+      "sizeBytes": 1842048,
+      "modifiedAt": "2026-12-18T07:10:53.236Z"
+    },
+    {
+      "profile": "nwjs-launcher",
+      "sizeBytes": 1793968,
+      "modifiedAt": "2026-12-18T07:11:14.436Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9187328,
+      "modifiedAt": "2026-12-18T07:11:51.683Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9178128,
+      "modifiedAt": "2026-12-18T07:12:00.545Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9183008,
+      "modifiedAt": "2026-12-18T07:12:14.738Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9165184,
+      "modifiedAt": "2026-12-18T07:12:33.011Z"
+    },
+    {
+      "profile": "wechat-devtools-2.02",
+      "sizeBytes": 9181984,
+      "modifiedAt": "2026-12-18T07:13:20.118Z"
+    }
+  ],
+  "note": "A crashpad dump already existed at 14:25 local time before this session retried launches; the launcher log shows the previous 2.01 process exiting at 14:22 after an automatic update/restart.",
+  "preparedRepoExternalProjectCopy": {
+    "copyRelativeName": "devtools-project",
+    "sourceRelativeName": "output/wechatgame-v1-dev",
+    "appidFieldReplaced": true,
+    "appidValueRedacted": true,
+    "changedKeys": [
+      "appid"
+    ],
+    "projectConfigBytesBefore": 463,
+    "projectConfigBytesAfter": 660,
+    "originalArtifactPreserved": true,
+    "importedIntoIDE": false
+  }
+}

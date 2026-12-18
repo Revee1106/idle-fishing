@@ -1,0 +1,194 @@
+{
+  "schema": "wx-v1-dev-build-provenance-evidence-v1",
+  "task": "IF-WX-PLAYABLE-V1",
+  "phase": "WX-01",
+  "target": "wechatgame-v1-dev",
+  "platform": "wechatgame",
+  "isFormalTarget": false,
+  "buildStatus": "PASS",
+  "runId": "run-20261218071525-8f89b3",
+  "startedAtUtc": "2026-12-18T07:15:25.762Z",
+  "finishedAtUtc": "2026-12-18T07:16:52.899Z",
+  "totalDurationMs": 87135,
+  "repo": {
+    "branch": "dev/if-wx-playable-v1",
+    "headSha": "4b736efb098eba8671fd5db80ebcf013a178f1cb",
+    "clean": true
+  },
+  "buildConfig": {
+    "relativePath": "apps/game-client/scripts/wx-v1-dev/buildConfig_wechatgame_v1_dev.json",
+    "sha256": "5408036b943df6c573dcc3a3317f915f6234b5844e53bf8d55ab60a86eaecf56",
+    "outputName": "wechatgame-v1-dev",
+    "taskName": "wechatgame-v1-dev",
+    "platform": "wechatgame",
+    "startScene": "fe003102-4a1b-4c2d-8e3f-665544332211",
+    "scenes": [
+      {
+        "url": "db://assets/scenes/Fe003Dev.scene",
+        "uuid": "fe003102-4a1b-4c2d-8e3f-665544332211"
+      }
+    ],
+    "appid": "touristappid"
+  },
+  "toolchain": {
+    "node": "v24.20.0",
+    "npm": "11.4.2",
+    "typescript": "5.9.3",
+    "typescriptCompilerSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+    "cocosCreator": "3.8.8",
+    "cocosCreatorExeSha256": "801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5",
+    "tsconfigHashes": {
+      "tsconfig.base.json": "c956d090499ea12199514a5ac40cbb339daecceeacc07f0f0fa07fbafed53752",
+      "tsconfig.test.json": "3ab8d4ebeffd9ef3fae057ef409558c27b8ea48d7fb3794644c7e5c865f31939",
+      "tsconfig.cocos-consumer.json": "3373edb492cff8d5e6390e7d4f45593a70084e7b976c4421c4b8a22a4263547f"
+    }
+  },
+  "be009Runtime": {
+    "backendBaseline": "BE-009",
+    "backendFrozenSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+    "verifiedBe009Sha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+    "frozenFingerprintSchema": "fe003-frozen-be009-fingerprint-v1",
+    "combinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+    "fileCount": 160,
+    "mjsCount": 80,
+    "dmtsCount": 80,
+    "contractsDistIndexDtsSha256": "cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+    "be009InputDigestSha256": "34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67",
+    "runtimeProvenanceSha256": "ef917721acd8cc149b6665d5a48fc153660dda90318ea49207e188665dd501dc",
+    "trustedCacheManifestSha256": "2e3a6e260c0b0920d7445bbb1b27c20fa140eeb4fb075eabb77640f8a04c7984"
+  },
+  "inputs": {
+    "fileCount": 369,
+    "combinedInputDigestSha256": "4f42564d05ec99041406ab67347c087c7f170c40091182f7b268a0e36f2ebdd2"
+  },
+  "staging": {
+    "scene": {
+      "sourceRelativePath": "apps/game-client/assets/scenes/Fe003Dev.scene",
+      "sourceSha256": "45add7986f831035aa4ae980dc053d2542d86465897614b769aaa682b4ddc819",
+      "stagedRelativePath": "scenes/Fe003Dev.scene",
+      "stagedSha256": "905e5eb5973f1c01b6338644804bf13ab56ad8f5a02e6d0a8c1c277db56737e8",
+      "bootComponentId": "fe003-dev-boot-comp",
+      "replacedTypeFrom": "fe003ACShtMLY4/ZlVEMyIR",
+      "replacedTypeTo": "d98948PluRE6IC9lYE9CWa3",
+      "onlyBootBindingChanged": true
+    },
+    "bootEntry": {
+      "sourceRelativePath": "apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts",
+      "sourceSha256": "bd81e3706251fb0696cdb44013538fb14ce687ace892999ddddf4160888daa8e",
+      "stagedRelativePath": "scripts/wx-v1-dev/WxV1DevBootEntry.ts",
+      "stagedSha256": "5b585dc64d035e81efe5f375e1c8fe458ebf1fb5b7181855f271bf292dfe55fd",
+      "importRewrites": 7,
+      "transform": "rewrite 'from ../assets/scripts/' -> 'from ../'"
+    },
+    "sessionModules": [
+      {
+        "relativePath": "apps/game-client/wx-v1-dev/SessionFilePort.ts",
+        "sha256": "e7e386a5be527490e739cf3d3dd103cb88fcaaf6d301e4834007d8ab884a2c3b",
+        "bytes": 3616
+      },
+      {
+        "relativePath": "apps/game-client/wx-v1-dev/SessionLock.ts",
+        "sha256": "9a52b1679358f751dae23e8685b6ebe5ed05fa537f25671cfd848820e25cd8db",
+        "bytes": 5004
+      },
+      {
+        "relativePath": "apps/game-client/wx-v1-dev/SessionIdentity.ts",
+        "sha256": "ac5d3c0234a6791fd1f1c84da87d5816e567fc3364e4f67d72c8b9ae75c0cfea",
+        "bytes": 5124
+      },
+      {
+        "relativePath": "apps/game-client/wx-v1-dev/SessionClock.ts",
+        "sha256": "adb278537a366030265d29029e7a6b37ebfd9980a7c1a84b9a7a9f4f38ed9c92",
+        "bytes": 11453
+      }
+    ],
+    "stagedAssetsFileCount": 349,
+    "stagedAssetsTotalBytes": 2892696,
+    "stagedAssetsBundleDigestSha256": "ac0be30721f32a60a8910bd275e397675e0df1cecbeec13450d7f9d72e01bba4"
+  },
+  "output": {
+    "relativeDir": "output/wechatgame-v1-dev",
+    "fileCount": 148,
+    "totalBytes": 4005199,
+    "bundleDigestSha256": "c9d619d1b4c77287c98ce09107b69a3b86d11aa95021a1f10042554360029222"
+  },
+  "verification": {
+    "syncExitCode": 0,
+    "syncDurationMs": 17406,
+    "cocosRawExitCode": 36,
+    "cocosBuildDurationMs": 67882,
+    "missingClassDetected": false,
+    "staticChecksPassed": true,
+    "staticChecks": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "required_file:game.js",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "required_file:game.json",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "required_file:project.config.json",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "required_file:src/settings.json",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "required_file:assets/main/index.js",
+          "status": "PASS",
+          "detail": "present"
+        },
+        {
+          "name": "project_config_game_and_expected_appid",
+          "status": "PASS",
+          "detail": "compileType=game appidMatchesExpected=true"
+        },
+        {
+          "name": "game_json_no_dev_subpackages",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "name": "launch_scene_is_fe003_dev_copy",
+          "status": "PASS",
+          "detail": "launchScene=db://assets/scenes/Fe003Dev.scene"
+        },
+        {
+          "name": "zero_forbidden_dev_control_markers",
+          "status": "PASS",
+          "detail": "0 forbidden markers"
+        },
+        {
+          "name": "required_boot_and_be009_symbols_present",
+          "status": "PASS",
+          "detail": "all required symbols present"
+        },
+        {
+          "name": "main_bundle_zero_external_storage_io",
+          "status": "PASS",
+          "detail": "0 external storage/file IO tokens in assets/main/index.js"
+        },
+        {
+          "name": "main_bundle_has_wx_v1_boot_entry",
+          "status": "PASS",
+          "detail": "WxV1DevBootEntry present in main bundle"
+        }
+      ],
+      "failures": []
+    }
+  },
+  "security": {
+    "testAppIdInArtifact": false,
+    "originalArtifactAppId": "touristappid",
+    "noFaultInjectionOrControlApis": true
+  }
+}

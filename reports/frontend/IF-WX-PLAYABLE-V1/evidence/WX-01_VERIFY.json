@@ -1,0 +1,126 @@
+{
+  "schema": "wx-v1-dev-verify-evidence-v1",
+  "runId": "run-20261218071525-8f89b3",
+  "expectedTarget": "wechatgame-v1-dev",
+  "overallStatus": "PASS",
+  "positiveStatus": "PASS",
+  "negativeControlsStatus": "PASS",
+  "durationMs": 4923,
+  "checks": [
+    {
+      "name": "record_schema_valid",
+      "status": "PASS",
+      "detail": "schema=wx-v1-dev-build-provenance-v1 buildStatus=PASS"
+    },
+    {
+      "name": "record_target_match",
+      "status": "PASS",
+      "detail": "record.target=wechatgame-v1-dev expected=wechatgame-v1-dev"
+    },
+    {
+      "name": "record_is_dedicated_dev_target",
+      "status": "PASS",
+      "detail": "target=wechatgame-v1-dev isFormalTarget=false platform=wechatgame"
+    },
+    {
+      "name": "output_dir_exists",
+      "status": "PASS",
+      "detail": "<external-run>"
+    },
+    {
+      "name": "run_dir_outside_repo",
+      "status": "PASS",
+      "detail": "external run directory"
+    },
+    {
+      "name": "output_dir_outside_repo",
+      "status": "PASS",
+      "detail": "external output directory"
+    },
+    {
+      "name": "source_commit_is_fixed_clean_candidate",
+      "status": "PASS",
+      "detail": "exact HEAD match 4b736efb098eba8671fd5db80ebcf013a178f1cb"
+    },
+    {
+      "name": "workspace_clean_for_build_inputs",
+      "status": "PASS",
+      "detail": "clean (outside report path)"
+    },
+    {
+      "name": "toolchain_locked_match",
+      "status": "PASS",
+      "detail": "node=v24.20.0 ts=5.9.3 cocos=3.8.8 exeShaMatch=true"
+    },
+    {
+      "name": "be009_frozen_runtime_verified",
+      "status": "PASS",
+      "detail": "BE-009 03c64fc6e1057c9cee8c813450d1b43b447384f4 combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9"
+    },
+    {
+      "name": "repo_inputs_match_build_record",
+      "status": "PASS",
+      "detail": "files=369 digest=4f42564d05ec99041406ab67347c087c7f170c40091182f7b268a0e36f2ebdd2"
+    },
+    {
+      "name": "build_config_sha_match",
+      "status": "PASS",
+      "detail": "shaMatch=true"
+    },
+    {
+      "name": "staging_scene_transform_verified",
+      "status": "PASS",
+      "detail": "bootType=d98948PluRE6IC9lYE9CWa3"
+    },
+    {
+      "name": "staging_boot_and_session_transform_verified",
+      "status": "PASS",
+      "detail": "bootStagedShaMatch=true sessionModulesMatch=true"
+    },
+    {
+      "name": "staging_assets_manifest_verified",
+      "status": "PASS",
+      "detail": "files=349 digest=ac0be30721f32a60a8910bd275e397675e0df1cecbeec13450d7f9d72e01bba4"
+    },
+    {
+      "name": "output_inventory_and_bundle_digest_match",
+      "status": "PASS",
+      "detail": "files=148 bytes=4005199 digest=c9d619d1b4c77287c98ce09107b69a3b86d11aa95021a1f10042554360029222"
+    },
+    {
+      "name": "static_artifact_checks",
+      "status": "PASS",
+      "detail": "12/12 checks passed"
+    }
+  ],
+  "failures": [],
+  "negativeControls": [
+    {
+      "id": "NEG-01-tampered-output-copy",
+      "expected": "REJECTED",
+      "rejected": true,
+      "failureCount": 1,
+      "failures": [
+        "output_inventory_and_bundle_digest_match: mismatch at game.js: actual=(2636, 178bc0fe9bb0a4f79232de4ce9925601cdb89ceed21e33dc9ec31174f6569a56) record=(2608, ae7c0256508b4f8c2b0a97e67291c43e9c9317cecfc6db7b2495b0818a22aa05); totalBytesMatch=false; digestMatch=false"
+      ]
+    },
+    {
+      "id": "NEG-02-wrong-target-wechatgame",
+      "expected": "REJECTED",
+      "rejected": true,
+      "failureCount": 1,
+      "failures": [
+        "record_target_match: record.target=wechatgame-v1-dev expected=wechatgame"
+      ]
+    },
+    {
+      "id": "NEG-03-tampered-record-digest",
+      "expected": "REJECTED",
+      "rejected": true,
+      "failureCount": 1,
+      "failures": [
+        "output_inventory_and_bundle_digest_match: exact 1:1 path/size/sha256 match; totalBytesMatch=true; digestMatch=false"
+      ]
+    }
+  ]
+}

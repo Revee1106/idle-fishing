@@ -1,0 +1,79 @@
+{
+  "schema": "wx-v1-dev-formal-verification-evidence-v1",
+  "generatedAtUtc": "2026-12-18T07:28:08.365Z",
+  "formalRebuildAndVerify": {
+    "web-mobile": {
+      "status": "PASS",
+      "fileCount": 143,
+      "totalBytes": 4082150,
+      "bundleDigestSha256": "f125d3c666c572a3f9a959a740a8088c25db517ebba7ce31cbbced8a72df3b0b",
+      "failures": []
+    },
+    "wechatgame": {
+      "status": "PASS",
+      "fileCount": 155,
+      "totalBytes": 3994102,
+      "bundleDigestSha256": "9688dadb1e36ff5f23819d6a080e23a2c9abc0d6d2a11fbe7990b582a3b12ff6",
+      "failures": []
+    }
+  },
+  "isolationAudit": {
+    "overallStatus": "PASS",
+    "verificationScope": "FULL_STRUCTURAL_ISOLATION_AND_FINAL_ARTIFACT_PROVENANCE",
+    "finalArtifactIntegrityVerified": true,
+    "targets": {
+      "web-mobile": {
+        "status": "PASS",
+        "fileCount": 143,
+        "totalBytes": 4082150,
+        "bundleDigestSha256": "f125d3c666c572a3f9a959a740a8088c25db517ebba7ce31cbbced8a72df3b0b",
+        "failures": []
+      },
+      "wechatgame": {
+        "status": "PASS",
+        "fileCount": 155,
+        "totalBytes": 3994102,
+        "bundleDigestSha256": "9688dadb1e36ff5f23819d6a080e23a2c9abc0d6d2a11fbe7990b582a3b12ff6",
+        "failures": []
+      }
+    }
+  },
+  "devPackageImpersonatingFormalTarget": {
+    "expected": "REJECTED",
+    "formalGateOverallStatus": "FAIL",
+    "rejected": true,
+    "failureReasons": [
+      "trusted_artifact_record_valid_schema: schema=wx-v1-dev-build-provenance-v1 buildStatus=PASS",
+      "structural_isolation_audit: exit=1",
+      "wechat_static_audit: exit=1"
+    ]
+  },
+  "devMarkerScan": {
+    "formalWebHits": 0,
+    "formalWechatHits": 0,
+    "injectedCopyDetected": true,
+    "markers": [
+      "WxV1DevBootEntry",
+      "SessionFilePort",
+      "SessionLock",
+      "SessionIdentity",
+      "SessionClock",
+      "__WX_V1_DEV_STATUS__",
+      "wxv1dev."
+    ]
+  },
+  "formalUnboundProtection": {
+    "webMobile": {
+      "PRODUCTION_UNBOUND": 7,
+      "FORMAL_CONTENT_CONFIG_MISSING": 1,
+      "__FORMAL_GAME_STATUS__": 1,
+      "FormalGameBootEntry": 6
+    },
+    "wechatgame": {
+      "PRODUCTION_UNBOUND": 7,
+      "FORMAL_CONTENT_CONFIG_MISSING": 1,
+      "__FORMAL_GAME_STATUS__": 1,
+      "FormalGameBootEntry": 6
+    }
+  }
+}

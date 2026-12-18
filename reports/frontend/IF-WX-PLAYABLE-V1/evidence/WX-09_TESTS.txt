@@ -1,0 +1,33 @@
+(node:24732) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <repo> is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repo>
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ WX-09 runtime spy: session modules perform zero old-domain/wx storage accesses; deliberate violations are detected (4.5052ms)
+✔ WX-09/WX-10 static isolation: dev entry surface stays inside approved boundary (4.0172ms)
+✔ WX-10 formal targets/gates unchanged vs fixed code baseline and dev entry not referenced (691.3235ms)
+✔ WX-10 change whitelist: every change vs fixed baseline stays inside TASK.md allowed paths (1019.7861ms)
+✔ WX-10 no AppID/secret/personal-path leakage in whitelisted source & reports (5.5592ms)
+✔ WX-10 formal audit detects injected dev marker in an isolated copy (when formal build exists) (2159.4275ms)
+(node:22536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <repo> is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repo>
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ WX-09 SessionFilePort: real in-memory read/write/readback/remove/list semantics (2.3688ms)
+✔ WX-09 SessionFilePort: invalid paths/dirs/text and disposed operations are rejected (1.6048ms)
+✔ WX-09 SessionFilePort: sessions are mutually invisible and never shared (0.272ms)
+✔ WX-09 SessionLock: true serial exclusive execution, FIFO queue, contention stats (11.0728ms)
+✔ WX-09 SessionLock: rejection and synchronous throw release the lock (0.6136ms)
+✔ WX-09 SessionLock: separate sessions/locks never share exclusion and dispose rejects queued work (0.3945ms)
+✔ WX-09 SessionIdentity: unique session domain, unique IDs and non-fixed normal random seeds (6.1113ms)
+✔ WX-09 SessionClock: calibrates ms and us units by real elapsed-time cross-check (0.7405ms)
+✔ WX-09 SessionClock: rejects unavailable/non-monotonic/ambiguous/static counters and never falls back to wall clock (0.587ms)
+✔ WX-09 SessionClock: runtime perf regression/throw disables monotonic clock (fail closed) (0.5148ms)
+✔ WX-09 real BE-009 ThreeSlotSaveRepository uses private port + shared lock with read-back and failure rejection (80.5256ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4439.2496
