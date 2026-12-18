@@ -176,3 +176,32 @@
 - 复核原报告 A01～08、WX-01～10 的适用性和新增证据，逐项说明沿用依据、变化、缺口和阻断性。核验 GAP-01 实际类型覆盖、GAP-02 实际查询链、OBS-03 原证据及 GAP-03 手续时间线。保留 DEF-01 和其他观察，尤其区分未接入的 legacyPort 替身与完整应用隔离证明，不把缺证写成 PASS。无需重复无变化的工程实测。输出可独立成立的新结论，不以原结论替代确认。
 - Gemini 仅返回原始声明及报告，不写 Git、不改工作区。预授权当前主控在上述专项分支本目录 evidence/GEMINI-REVIEW-CONFIRM-01.txt 原样归档合并交付的声明和报告，若分件则声明单存 evidence/GEMINI-HANDOVER-CONFIRM-01.txt；仅追加本文件必要索引。正常推送并独立读回。任何同步失败标 GITHUB_SYNC_PENDING，暂停依赖动作。
 - 全程禁止修改源码、UI、测试和正式链路，禁止重建、重测首钓、启动客户端、整改、恢复其他专项、上传、冻结、合并、tag 或发布。复核归档后停等负责人裁决。现为补证及复核已授权，均未执行，未 FINAL_PASS。
+
+### IF-WX-PLAYABLE-V1-SUPPLEMENT-01-HANDOVER-01 · 2026-12-18 Asia/Taipei（记录时点 21:12 +08:00，授权消息具体时分 UNKNOWN）
+
+- Event ID: IF-WX-PLAYABLE-V1-SUPPLEMENT-01-HANDOVER-01
+- Task ID: IF-WX-PLAYABLE-V1 / IF-WX-PLAYABLE-V1-SUPPLEMENT-01（定点补证）
+- Type: 接手核验 / 角色与授权确认
+- Occurred at: 2026-12-18 21:12 +08:00
+- Source & authority: 项目负责人经主控归档的本轮授权（TASK.md `ARCHIVE-AUTH-01 / SUPPLEMENT-01 / REVIEW-CONFIRM-01` 负责人原文）及本次会话交接指令
+- Previous event ID: IF-WX-PLAYABLE-V1-ARCHIVE-AUTH-01 / SUPPLEMENT-01 / REVIEW-CONFIRM-01
+- 执行者：DeepSeek 4.1 Flash 1017（Qoder Desktop / Qoder CN；宿主机 DESKTOP-SU4QKI6；会话/内部路由实例 UNKNOWN）
+- 执行者角色：原工程实现者、本轮唯一专项补证执行者；仅执行 GAP-02、OBS-03、GAP-01；不承担独立审核或最终裁决。
+- 主控：ChatGPT（Codex 工作会话；具体版本、实例、额度 UNKNOWN）；独审：Gemini Neon High（原独审及后续复核，不参与本轮补证）。
+- 选型与额度：负责人已确认 DeepSeek 4.1 Flash 1017 与 Gemini Neon High 选型，额度可用；精确余额、内部路由/实例 UNKNOWN。
+- 固定基线核验：
+  - 远端 `main` = `dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19`
+  - 规范分支 `dev/if-wx-playable-v1` 本次接手 HEAD = `1b7ae69840b30a2522326dbc848e12af084c2c2c`
+  - 补证授权提交 = `00aca1fe279c757a286d6ec50e606229f70d650c`
+  - 固定源码候选 = `4b736efb098eba8671fd5db80ebcf013a178f1cb`
+  - 原工程报告 = `01c474a8f6ca00bb23c94789b030485ab5763673`
+  - 原工程证据 HEAD = `fe1f30fea1315e1be4141f483d9bf1935d95b525`
+  - Gemini 原始独审报告 = `reports/frontend/IF-WX-PLAYABLE-V1/evidence/GEMINI-REVIEW-01-ORIGINAL.txt`（随 `1b7ae698` 原样归档）
+- 接手确认：负责人明确确认自 `0207506581d893df1ce11ecb406eeb40bc4c2805` 至本次接手未同步事项为 NONE；自最后核验的专项 HEAD 至本次接手无未同步撤销、缩权、角色/授权变更或影响本任务的关键决定。已按 PM-002 §4.2 完整枚举远端 heads，除本任务已归档提交外无其他适用于本交接的变更；本地专项工作区干净，位于 `1b7ae69840b30a2522326dbc848e12af084c2c2c`。工作区：`E:\idle-fishing-wx-playable-v1`（CLEAN）。
+- 已读取正式材料：`main:dbe7bf68` 的 `PROJECT_CONTEXT.md`、`DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`ISSUES.md`、PM-002 治理协议、PM-004 政策；专项 `1b7ae698` 的完整 `TASK.md`（含 `ARCHIVE-AUTH-01 / SUPPLEMENT-01 / REVIEW-CONFIRM-01`）与 `GEMINI-REVIEW-01-ORIGINAL.txt` 原件。
+- 允许：仅在 `reports/frontend/IF-WX-PLAYABLE-V1/TASK.md` 追加本次接手/交付事件；在 `reports/frontend/IF-WX-PLAYABLE-V1/evidence/SUPPLEMENT-01/` 新增补证说明、独立临时类型检查配置副本、脱敏日志和指纹清单；执行 GAP-02 原始取证路径追溯、OBS-03 勘误、GAP-01 受影响范围一次性独立类型检查。
+- 禁止：修改任何源码、UI、测试、正式 tsconfig、业务配置、构建脚本、验证器、原报告、原始证据、Gemini 报告及历史授权；修复 DEF-01；扩至 OBS-01/02/04；安装、重新生成、重建、运行原工程测试套件、启动微信开发者工具或重新首钓；上传、冻结、合并 main、tag、amend、rebase、force push；自行启动 Gemini 复核。
+- 已完成：只读门禁核验与授权事件归档准备。
+- 未完成：GAP-02、OBS-03、GAP-01 待执行；补证报告待提交与远端读回。
+- 待同步项：NONE（本事件提交后以远端实际核验为准）。
+- 下一步门禁：完成本事件提交/普通推送/独立远端读回后直接进入定点补证；补证交付后停止，等待主控预审与后续 Gemini 复核。
