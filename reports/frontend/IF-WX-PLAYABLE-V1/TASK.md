@@ -224,3 +224,16 @@
 - 源码变化：NONE；未修改原报告、原证据、Gemini 报告、测试、配置、构建/验证脚本；未修复 DEF-01；未启动开发者工具、未重新首钓、未运行原工程测试套件、未构建/安装/生成声明。
 - Git 同步：目标分支 `dev/if-wx-playable-v1`；写入前远端 HEAD `53ab412b7210962c98473ac95ced995d570374d6`；本事件及补证文件以普通提交、非强制推送并独立远端读回核验父链、路径、SHA 与内容。提交 SHA 由外部读回记录（文件不能自含自身 SHA）；若同步失败则标记 `GITHUB_SYNC_PENDING` 并停止依赖动作。
 - 下一步门禁：补证交付后停止；等待主控预审及后续 Gemini 独审确认/补证复核，未获授权不自行启动复核或整改。
+
+
+## IF-WX-PLAYABLE-V1-REVIEW-CONFIRM-01 · HANDOVER-01 · 2026-12-18 Asia/Taipei
+
+项目负责人在本次主控会话明确确认如下（重复确认合并为同一事件）。
+
+> 确认自 8c14de765b4014968437cd1d2c2329bbc59e1294 至本次主控登记及 Gemini 复核接手，未同步事项 NONE。Gemini Neon High 选型及额度仍然有效，精确余额 UNKNOWN。
+
+- **交接依据与状态。** 依 PM-002 §2、§4.4、§5 及 00aca1fe279c757a286d6ec50e606229f70d650c 预授权。此前 Gemini 于 21:26 +08 仅核验前置条件，因缺登记及当次确认而停步，未开始正式复核。本事件落实当次确认和事前登记，提交并远端读回一致后可进入只读复核。保留首次 GAP-03 程序缺口，不追溯补造，不宣告独审通过。
+- **固定输入。** main dbe7bf688c6a2d3a2679cc23cb2ac3f8f846aa19 的指针已核实。dev/if-wx-playable-v1 技术起点 7a634657e3d404ecef0137f70910b3de1aa7eea5，唯一源码候选 4b736efb098eba8671fd5db80ebcf013a178f1cb，工程报告 01c474a8f6ca00bb23c94789b030485ab5763673，原证据 fe1f30fea1315e1be4141f483d9bf1935d95b525，首次独审原文 1b7ae69840b30a2522326dbc848e12af084c2c2c。已核对 1017 接手 53ab412b7210962c98473ac95ced995d570374d6 → [补证报告及证据](evidence/SUPPLEMENT-01/SUPPLEMENT-01_REPORT.md) 411019b2ee8a2f858f938083ee77b858d19f38a2 → [同步回执](evidence/SUPPLEMENT-01/SYNC_RECEIPT.md) 8c14de765b4014968437cd1d2c2329bbc59e1294（本笔写入前远端 HEAD）。源码候选至回执仅本专项报告目录变更。
+- **主控预审。** GAP-01 归档 TypeScript 5.9.3 检查退出 0，列出五个新增 TS 文件与 cc.d.ts，沿用原类型约束。GAP-02 历史摘录见 limit=50 查询及首鱼档案调用，8 条鱼获 ID、重量、时间和售价与原表一致；journal 无 fishId，仅按顺序及时间关联，无逐鱼独立瞬时完整快照。OBS-03 正向 17 项、归档校准样本 207/207.7 ms、两次截图警告数分列。预审支持送审，未在家机复跑；DEF-01 及 OBS-01/02/04 仍保留。
+- **人员及权限。** DeepSeek 4.1 Flash 1017 已结束补证。原指定独审 Gemini Neon High 续任，仅对本轮增量及补证独立确认。前置回报为 Antigravity IDE、Gemini 4 Neon (High)、会话 63a08253-91f4-4749-b993-5e2bc573703e，内部路由与实例 UNKNOWN。既有 UI 参与须披露，接手时重新核实未参与本轮候选实质设计、实现、改动或补证。当前主控 ChatGPT（Codex 工作会话，GitHub 连接器，具体版本、额度 UNKNOWN）为唯一代归档人，不参与独审。指定分支 dev/if-wx-playable-v1 下 reports/frontend/IF-WX-PLAYABLE-V1/evidence/GEMINI-REVIEW-CONFIRM-01.txt 原样存声明及报告；若分件，声明另存同目录 GEMINI-HANDOVER-CONFIRM-01.txt。仅追加 TASK.md 必要索引，普通推送并独立远端读回。
+- **交付与停止。** Gemini 核实本笔实际 SHA、固定材料和确认，先形成当次声明，随独立报告返回。沿用原 L2 与相关 L3 标准，逐项确认 A01～08、WX-01～10 及补证，区分沿用、实证缺陷、证据缺口和观察，限定 legacyPort 证明范围。禁止写仓库或工作区、重跑、构建、启动客户端、改源、整改、扩项、上传、冻结、合并、tag 或发布。材料缺失、非预期漂移、撤销缩权、独立性或额度问题即停报；换人另批。归档或核验失败标 GITHUB_SYNC_PENDING。复核交付即停，待主控原样归档读回及负责人裁决。
