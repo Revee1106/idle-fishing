@@ -296,7 +296,7 @@ export class FishingMainPanel implements GamePanel {
   /** Shifts the floating action dock and foreground reeds downward on tall screens so bottom chrome sits flush. */
   setTallScreenBottomShift(shift: number): void {
     const s = Math.max(0, Math.min(200, Math.round(shift)));
-    this.actionDock.node.setPosition(0, -s, 0);
+    this.actionDock.node.setPosition(0, -396 - s, 0);
     this.stage.setTallBottomShift(s);
   }
 
