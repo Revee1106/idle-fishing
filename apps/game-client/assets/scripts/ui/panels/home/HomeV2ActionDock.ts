@@ -306,7 +306,7 @@ export class HomeV2ActionDock {
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
     });
-    hintNode.setPosition(0, -124, 0);
+    hintNode.setPosition(0, 120, 0);
     hintNode.active = false;
     this.noticeHintLabel = hintLbl;
     this.node.addChild(hintNode);
@@ -403,6 +403,7 @@ export class HomeV2ActionDock {
     this.setKeepPulse(b.needsKeepAction);
 
     this.noticeHintLabel.string = params.noticeHint;
+    this.noticeHintLabel.node.setPosition(0, hasAlert ? 162 : 120, 0);
     this.noticeHintLabel.node.active = params.noticeHint.length > 0;
   }
 

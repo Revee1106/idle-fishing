@@ -781,14 +781,14 @@ export class MainGameShellView {
     this.positionUtilityCol(isHome);
     this.applyHomeBottomAnchoring(isHome);
     if (isHome) {
-      // Top-left V1 circular Lv medallion + compact gold pill
-      this.playerPillNode.getComponent(UITransform)?.setContentSize(286, 64);
-      this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 186, SHELL_HEIGHT / 2 - 64, 0);
+      // Top-left V1 circular Lv medallion + compact gold pill (sized to clear WeChat's 更多游戏 pill on 320x568)
+      this.playerPillNode.getComponent(UITransform)?.setContentSize(228, 64);
+      this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 158, SHELL_HEIGHT / 2 - 64, 0);
       const pillV2 = this.artLoader.getFrame('home_v2_ui_player_pill');
       applyHealingSprite(this.playerPillCard.bgSprite, pillV2, this.assets.whiteFrame, HEALING_COLORS.creamPaper, true);
 
       this.lvBadgeNode.getComponent(UITransform)?.setContentSize(92, 92);
-      this.lvBadgeNode.setPosition(-116, 0, 0);
+      this.lvBadgeNode.setPosition(-88, 0, 0);
       const lvCircleFrame = this.artLoader.getFrame('home_v2_ui_lv_circle');
       applyHealingSprite(this.lvBadgeSprite, lvCircleFrame, this.assets.whiteFrame, HEALING_COLORS.creamPaper, false);
       this.lvXpRingNode.active = true;
@@ -798,15 +798,16 @@ export class MainGameShellView {
       this.drawLvXpRing(xpRatio);
       this.headerLevelLabel.fontSize = 23;
       this.headerLevelLabel.color = HEALING_COLORS.mintDeep.clone();
-      this.headerUnspentDot.setPosition(-78, 30, 0);
+      this.headerUnspentDot.setPosition(-50, 30, 0);
 
       this.headerCoinNode.getComponent(UITransform)?.setContentSize(38, 38);
-      this.headerCoinNode.setPosition(-30, 0, 0);
+      this.headerCoinNode.setPosition(-12, 0, 0);
       const v2Coin = this.artLoader.getFrame('home_v2_icon_coin') ?? this.artLoader.getFrame('icon_coin');
       if (v2Coin) {
         this.headerCoinSprite.spriteFrame = v2Coin;
         this.headerCoinSprite.color = Color.WHITE.clone();
       }
+      this.headerGoldLabel.node.getComponent(UITransform)?.setContentSize(104, 34);
       this.headerGoldLabel.node.setPosition(56, 0, 0);
       this.headerGoldLabel.fontSize = 30;
       this.headerGoldLabel.string = s.player ? `${s.player.gold}` : '-';
@@ -872,6 +873,7 @@ export class MainGameShellView {
       this.headerCoinSprite.spriteFrame = coinFrame;
       this.headerCoinSprite.color = Color.WHITE.clone();
     }
+    this.headerGoldLabel.node.getComponent(UITransform)?.setContentSize(120, 34);
     this.headerGoldLabel.node.setPosition(42, 0, 0);
     this.headerGoldLabel.fontSize = 24;
     this.headerGoldLabel.string = s.player ? `${s.player.gold} 金` : '- 金';

@@ -226,13 +226,17 @@ export class FishingMainPanel implements GamePanel {
     const clampedProgress = Math.max(0, Math.min(1, Number.isFinite(f.progress) ? f.progress : 0));
 
     // 4. Pause & Full-Warehouse Alert Banner
-    const alertText = f.pauseReason
-      ? `${PAUSE_REASON_TEXT[f.pauseReason]} — 请前往「鱼护」整理后恢复`
-      : inv.pending
-        ? `有待处理鱼获：${localizeKey(inv.pending.nameKey)} ${inv.pending.weightG}g，请前往鱼护`
-        : inv.count >= inv.capacity
-          ? '鱼护已满，可前往鱼护出售或放入水族馆'
-          : '';
+    const stillBlockedByKeep = Boolean(inv.pending || inv.count >= inv.capacity);
+    const alertText =
+      f.phase === 'PAUSED' && !stillBlockedByKeep
+        ? '鱼护已腾出空位，点击下方「继续垂钓」即可恢复'
+        : f.pauseReason
+          ? `${PAUSE_REASON_TEXT[f.pauseReason]} — 请前往「鱼护」整理后恢复`
+          : inv.pending
+            ? `有待处理鱼获：${localizeKey(inv.pending.nameKey)} ${inv.pending.weightG}g，请前往鱼护`
+            : inv.count >= inv.capacity
+              ? '鱼护已满，可前往鱼护出售或放入水族馆'
+              : '';
 
     // 5. Primary Actions (UI-R01 strictly enforces "停止垂钓")
     const buttons = resolveHomeDockButtonState({

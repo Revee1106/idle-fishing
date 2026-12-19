@@ -115,12 +115,7 @@ export function resolveHomeDockButtonState(params: {
   readonly baitId: string;
   readonly preferredBaitId: string;
 }): HomeDockButtonState {
-  const needsKeepAction = Boolean(
-    params.hasPending ||
-      params.count >= params.capacity ||
-      params.pauseReason === 'WAREHOUSE_FULL' ||
-      params.pauseReason === 'PENDING_FISH'
-  );
+  const needsKeepAction = Boolean(params.hasPending || params.count >= params.capacity);
   const canStart = params.canCmd && params.phase === 'IDLE' && !params.enabled;
   const canStop = params.canCmd && (params.enabled || params.phase !== 'IDLE');
   const canResume = params.canCmd && params.phase === 'PAUSED';

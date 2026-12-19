@@ -232,6 +232,20 @@ describe('FE-UI-002 Phase A — V1 Fishing Home Restoration Verification', () =>
       }).primaryKind,
       'FULL_KEEP'
     );
+    const postSellState = resolveHomeDockButtonState({
+      canCmd: true,
+      phase: 'PAUSED',
+      enabled: false,
+      pauseReason: 'WAREHOUSE_FULL',
+      hasPending: false,
+      count: 7,
+      capacity: 8,
+      baitId: 'bait.free',
+      preferredBaitId: 'bait.free',
+    });
+    assert.equal(postSellState.primaryKind, 'RESUME');
+    assert.equal(postSellState.canResume, true);
+    assert.equal(postSellState.needsKeepAction, false);
 
     shell.dispose();
     bundle.controller.destroy();
