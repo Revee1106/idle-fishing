@@ -3,7 +3,7 @@
 > **当前状态**：`FE_UI_002_A_READY_FOR_OWNER_PREVIEW`（全部授权范围工程必验项已通过，等待项目负责人亲自预览并裁决最终视觉是否通过；未获批准前不进入 B 阶段、不修改其他页面）  
 > **日期**：2026-12-19（Asia/Taipei）  
 > **规范分支**：`dev/fe-ui-002`  
-> **固定源码候选 SHA**：`f7245380cc64f25b3178b8f7cae46698eca48d89`
+> **固定源码候选 SHA**：`d3dae1dcf954f9395e0db21db28a663614084d5c`（含负责人批准的方案 A 微信 `resources` 分包配置；主页视觉与业务源码候选为 `f7245380cc64f25b3178b8f7cae46698eca48d89`）
 
 ---
 
@@ -37,7 +37,9 @@
 - `9a07b133a61f35adeb4015a4923fa68b3fbe7394`：首轮视觉细节校准（右侧竖排圆形快捷按钮、鱼获浮条角标、装备条间距）
 - `b8c1ea1dedb7d9ad0c9c689e8aa5436f6db5038c`：修复微信开发者工具 `430×900` 长屏底部白边（新增无接缝 `SceneBottomExtend` 与底栏锚定）
 - `087a671335dd7eee4b9cd1850b350dc7a27f7c5b`：校准下沉操作坞基准坐标 `-396 - s`（避免遮挡人物）
-- **`f7245380cc64f25b3178b8f7cae46698eca48d89`（最终固定源码候选）**：修复售出鱼护后未出现金色「继续垂钓」按钮的逻辑缺陷（`HomeV2LayoutSpec.ts` + `FishingMainPanel.ts` + 回归单测），收紧主页顶栏胶囊至 `228px` 避开 `320×568` 微信「更多游戏」图标，并将 `NoticeHintLabel` 上移避免贴压底栏
+- **`f7245380cc64f25b3178b8f7cae46698eca48d89`**：修复售出鱼护后未出现金色「继续垂钓」按钮的逻辑缺陷（`HomeV2LayoutSpec.ts` + `FishingMainPanel.ts` + 回归单测），收紧主页顶栏胶囊至 `228px` 避开 `320×568` 微信「更多游戏」图标，并将 `NoticeHintLabel` 上移避免贴压底栏
+- `eb5718c23a2adb006c859270a9d792ad366e520c`：初版阶段 A 报告、双/三图对照与 11 张微信开发者工具实机截图归档
+- **`d3dae1dcf954f9395e0db21db28a663614084d5c`（当前最终固定源码候选 · 方案 A）**：经项目负责人明确批准**方案 A**（`2026-12-19 10:52 Asia/Taipei`），仅修改 `apps/game-client/settings/v2/packages/builder.json` 与 `apps/game-client/assets/resources.meta`（共 2 文件），将 `resources` bundle 在 `wechatgame` 平台配置为官方本地分包（`compressionType: "subpackage"`, `isRemote: false`），**零 TypeScript 改动、零画质压缩损失、零旧资源删除、零构建脚本修改**，彻底解除真机调试 `source size 4609KB exceed max limit 4MB` 阻塞
 
 ---
 
@@ -147,12 +149,14 @@
 9. `cf3a887c-60f4-5716-aeca-9f1d4ea60222.png`（旧鱼图/ UI）：`58,478` B
 10. `01961ac7-ac54-5315-b170-3bff9a876596.png`：`53,602` B
 
-### 微信 4 MiB 主包预算冲突坦诚报告与建议方案
-- **冲突事实**：改版前 `wechatgame-v1-dev` 主包已达 `4,005,205` B（占 `4,194,304` B 限额的 **95.5%**）。因阶段 A 规定必须只读保留旧版 39 张 PNG（含两张旧背景共 `522,944` B）且不得为了凑体积删除 V1 关键美术，叠加 `home-v2/`（`632,302` B）后，当前主包达 `4.48 MiB`（超出 4 MiB 限额约 `508 KB`）。
-- **实测影响**：微信开发者工具 `2.02.2612010 Stable` 本地模拟器正常运行，`Errors: 0 / Warnings: 1`，首屏加载与操作响应正常，无任何运行阻断。
-- **建议方案（留待后续获批专项执行，本阶段未改动共享打包架构）**：
-  1. B 阶段完成全页面统一切换后，退休旧版重复背景与旧 UI 切片（立减约 `0.8–1.0 MiB`）；
-  2. 将场景背景图（如 `bg_home_river_v2` 及其他地区背景）迁入微信官方分包或远程资源包，使主包稳妥回归 `~3.2–3.5 MiB` 安全水位。
+### 方案 A（微信官方 `resources` 分包）已实施并彻底解决 4 MiB 主包超限
+- **原阻塞现象**：负责人在 `eb5718c`（`f7245380`）点击微信开发者工具「真机调试」时弹出 `Error: 源码包超出最大限制, source size 4609KB exceed max limit 4MB`。
+- **方案 A 授权与改动**：`2026-12-19 10:52 Asia/Taipei` 负责人回复批准 **方案 A**；提交 `d3dae1dcf954f9395e0db21db28a663614084d5c` 仅在 `apps/game-client/settings/v2/packages/builder.json` 新增 `auto_resources_wx_subpack` 并在 `apps/game-client/assets/resources.meta` 引用该 `bundleConfigID`（`wechatgame` 为 `subpackage`，`web`/`native`/其他小游戏保持 `merge_dep`）。
+- **拆分后实测体积（`d3dae1dcf954f9395e0db21db28a663614084d5c`）**：
+  - **`wechatgame-v1-dev`（`run-20261219025715-3084a4`）**：总计 `271` 文件 / `4,702,460` B；`subpackages/resources/` 分包 `247` 文件 / `1,961,575` B（`1.871 MiB`）；**真实主包 `2,740,885` B（`2,676.65 KB` / `2.614 MiB`）**，距 4 MiB 硬限余量 **`1.386 MiB`**。`game.json` 已注册 `{"name":"resources","root":"subpackages/resources/"}`，`src/settings.json` 已将 `"resources"` 写入 `assets.subpackages` 与 `assets.preloadBundles`。
+  - **正式 `wechatgame`**：总计 `278` 文件 / `4,691,338` B；`subpackages/resources/` 分包 `247` 文件 / `1,961,575` B（`1.871 MiB`）；`subpackages/spike-pack/` 分包 `7` 文件 / `2,597` B；**真实主包 `2,727,166` B（`2,663.25 KB` / `2.601 MiB`）**，距 4 MiB 硬限余量 **`1.399 MiB`**。（注：未修改的历史脚本 `verify-wechat-build.mjs` 打印的 `sizes.mainBytes` 仅扣除了 `spike-pack`，未扣除新增 `resources` 分包；实际磁盘主包体积为 `2,727,166` B。）
+  - **Web 目标无回归**：`web-mobile-fe003-dev`（`266` 文件 / `4,801,061` B，`digest=8a865e11...`）与 `web-mobile`（`266` 文件 / `4,779,285` B，`digest=fcb223b9...`）均 PASS；Chrome 实机检查确认 `artLoadedCount: 79`、`Console errors: 0`。
+- **最新状态**：`devtools-project` 现已具备真机调试与预览条件（待负责人点击「真机调试 / 预览」实测确认）。B 阶段完成后仍建议退休重复的旧背景以优化分包总下载体积。
 
 ---
 
@@ -221,13 +225,18 @@
 | `node apps/game-client/scripts/build-cocos.mjs web-mobile` & `verify-build-artifacts.mjs --targets=web-mobile` | `f7245380` | `0` / `0` | `266` 文件 / `4,779,279` B，`digest=a77b688a59a50946b9787cd5c89082b98f2bff8f22438862f8ef4a31ebba8603` PASS |
 | `node apps/game-client/scripts/build-cocos.mjs wechatgame` & `verify-build-artifacts.mjs --targets=wechatgame` | `f7245380` | `0` / `0` | `278` 文件 / `4,691,226` B（主包 `4,688,629` + 分包 `2,597`），10/10 审计 PASS，`digest=570241baf9f29705e810ae11408d9ce79445800f2ba51fd9489f2ecf77323f9f` |
 | `node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev` & `verify-build-artifacts.mjs --targets=web-mobile-fe003-dev` | `f7245380` | `0` / `0` | `266` 文件 / `4,801,061` B，`digest=a0ec0451853ff30aa85109582db44588cc99116d60fe12c27616818e0827959d` PASS |
+| `node tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs` & `fe-ui-002` & `tsc --noEmit` | `d3dae1dc` | `0` | `fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS、`tsc` 0 错误 |
+| `node apps/game-client/scripts/wx-v1-dev/build.mjs` & `verify.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `run-20261219025715-3084a4`：`271` 文件 / `4,702,460` B（**主包 `2,740,885` B** + `resources` 分包 `1,961,575` B），`digest=034bf002d653c1a06798efca9dd551e02bf78dbb594f913ddf584813011e026e`，正反校验 OVERALL PASS |
+| `node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev` & `verify-build-artifacts.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `266` 文件 / `4,801,061` B，`digest=8a865e11206eb4a596091c5dc4aa4521e55f2153d8eff9d84f4f791dbc623d0e` PASS；Chrome `artLoadedCount: 79`、`0` 错误 |
+| `node apps/game-client/scripts/build-cocos.mjs web-mobile` & `verify-build-artifacts.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `266` 文件 / `4,779,285` B，`digest=fcb223b9f8f23fe8cebdc0334db2eb7d9fdaf1fd593379ad522b4c0792f3e642` PASS |
+| `node apps/game-client/scripts/build-cocos.mjs wechatgame` & `verify-build-artifacts.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `278` 文件 / `4,691,338` B（**主包 `2,727,166` B** + `resources` 分包 `1,961,575` B + `spike-pack` `2,597` B），`digest=d02b1e0f57f7abd671f8c1c7ae8422250c57c0e67b998e1a86b8037ea0edcc24`，10/10 审计 PASS |
 
 ---
 
 ## 8. 负责人本地试玩入口
 
-- **微信开发者工具直接打开目录**：  
-  `E:\idle-fishing-fe-ui-002-runs\after\run-20261219011705-6b31ab\devtools-project`
+- **微信开发者工具直接打开目录（方案 A 分包版，支持真机调试/预览）**：  
+  `E:\idle-fishing-fe-ui-002-runs\after\run-20261219025715-3084a4\devtools-project`
 - **源码工作区**：`E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`）
-- 打开方式：在微信开发者工具中切换 `320×568` / `360×640` / `430×900` 即可直接体验最新 `f7245380` 版本；该目录为隔离测试档副本，不会影响任何历史试玩包或正式存档。
+- 打开方式：已在微信开发者工具打开上述 `devtools-project`（真实主包 `2.614 MiB < 4 MB`），可直接点击 **「真机调试」** 或 **「预览」** 进行手机端实测，或在模拟器切换 `320×568` / `360×640` / `430×900` 体验；该目录为隔离测试档副本，不会影响任何历史试玩包或正式存档。
 - **阶段门禁**：本报告交付即停止，等待项目负责人最终视觉审阅与裁决。未经明确批准不得启动 B 阶段或修改其他页面。

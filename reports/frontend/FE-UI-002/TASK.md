@@ -74,3 +74,13 @@
 - **交付状态**：`FE_UI_002_A_READY_FOR_OWNER_PREVIEW`（等待项目负责人最终视觉预览确认，不自行宣布最终验收通过，不启动 B 阶段）。
 - **交付材料**：`reports/frontend/FE-UI-002/A-REPORT.md`、`evidence/a/before/`（5 张改版前）、`evidence/a/after/`（11 张微信开发者工具 `2.02.2612010 Stable` 真实截图）、`evidence/a/compare-v1-vs-after.png`、`evidence/a/compare-v1-before-after.png`。
 - **本地试玩目录**：`E:\idle-fishing-fe-ui-002-runs\after\run-20261219011705-6b31ab\devtools-project`（测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
+
+## OPTION-A-SUBPACKAGE · 2026-12-19 10:52 Asia/Taipei（负责人授权微信 `resources` 分包）
+
+- **授权来源**：负责人实机点击「真机调试」触发 `source size 4609KB exceed max limit 4MB` 后，明确回复批准 **方案 A**（新增微信官方分包，保留全部高保真画质与旧资源零删改）。
+- **固定源码候选 SHA**：`d3dae1dcf954f9395e0db21db28a663614084d5c`（仅改动 `apps/game-client/settings/v2/packages/builder.json` 与 `apps/game-client/assets/resources.meta` 共 2 文件）。
+- **拆分结果**：
+  - `wechatgame-v1-dev`（`run-20261219025715-3084a4`）：真实主包 `2,740,885` B（`2.614 MiB`）+ `subpackages/resources/` `1,961,575` B（`1.871 MiB`），正反校验 OVERALL PASS。
+  - 正式 `wechatgame`：真实主包 `2,727,166` B（`2.601 MiB`）+ `subpackages/resources/` `1,961,575` B + `subpackages/spike-pack/` `2,597` B，10/10 审计与来源门禁 PASS。
+  - `web-mobile-fe003-dev` 与 `web-mobile` 均 PASS，Chrome 确认 `artLoadedCount: 79`、`0` 错误；`tsc` 0 错误、`fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS。
+- **最新试玩目录**：`E:\idle-fishing-fe-ui-002-runs\after\run-20261219025715-3084a4\devtools-project`（已通过 `cli.bat open` 打开，测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
