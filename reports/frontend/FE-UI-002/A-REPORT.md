@@ -1,6 +1,6 @@
 # FE-UI-002 阶段 A 报告｜第一版钓鱼主页高保真还原
 
-> **当前状态**：`FE_UI_002_A_READY_FOR_OWNER_PREVIEW`（全部授权范围工程必验项已通过，等待项目负责人亲自预览并裁决最终视觉是否通过；未获批准前不进入 B 阶段、不修改其他页面）  
+> **当前状态**：`FE_UI_002_A_OWNER_PREVIEW_CONFIRMED`（2026-12-19 15:59 Asia/Taipei 项目负责人已确认「先保持A阶段边界，新版钓鱼主页我是满意的」；严格维持 A 阶段边界零越界。独立审核仍为 `UNASSIGNED`，尚未获冻结/合入 `main`/启动 B 阶段授权，继续停止等待后续指示）  
 > **日期**：2026-12-19（Asia/Taipei）  
 > **规范分支**：`dev/fe-ui-002`  
 > **固定源码候选 SHA**：`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（含方案 A 微信 `resources` 分包及完整 7 鱼图/4 坐姿垂脚重绘修复）
@@ -27,7 +27,7 @@
 | 历史微信独审归档 | `dev/if-wx-playable-v1` @ `6e059880dadaa19830239b0f87e8203e39aae240`（`PASS_WITH_OBSERVATIONS`，负责人确认已交付；未将任何历史观察项合并进本专项） |
 | 工具链 | Node.js `v24.20.0` / npm `11.4.2` / TypeScript `5.9.3` / Cocos Creator `3.8.8` / 微信开发者工具 `2.02.2612010 Stable`（`SDKVersion 3.18.2`） |
 | 写入边界核验 | `git diff --name-status cf9442d2..f7245380` 显示仅涉及主页表现层、`home/`、`home-v2/`、`HealingArtLoader.ts`、`MainGameShellView.ts`（home 路由切换）、`tests/frontend/fe-ui-002/` 及 `reports/frontend/FE-UI-002/`；`packages/`、`config/`、`ASSET_MANIFEST.json`、39 张旧版 PNG、`scripts/`、`wx-v1-dev/` 均为 **0 改动** |
-| 未同步事项 | 报告提交推送并远端读回核验后更新；源码候选 `f7245380cc64f25b3178b8f7cae46698eca48d89` 已推送至 `origin/dev/fe-ui-002` |
+| 未同步事项 | 固定源码候选 `1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2` 与前次报告归档 `448d9817be2c2fc57b6444d47b7366a4a9ad1e38` 均已推送至 `origin/dev/fe-ui-002` 并远端读回；本笔为负责人预览确认归档提交 |
 
 ### 关键提交链（`dev/fe-ui-002`）
 - `cf9442d29d29a91c31420d0e21efc2dac5a004d7`：专项接手基线
@@ -42,6 +42,7 @@
 - **`d3dae1dcf954f9395e0db21db28a663614084d5c`（方案 A）**：经项目负责人明确批准**方案 A**（`2026-12-19 10:52 Asia/Taipei`），仅修改 `apps/game-client/settings/v2/packages/builder.json` 与 `apps/game-client/assets/resources.meta`（共 2 文件），将 `resources` bundle 在 `wechatgame` 平台配置为官方本地分包（`compressionType: "subpackage"`, `isRemote: false`），**零 TypeScript 改动、零画质压缩损失、零旧资源删除、零构建脚本修改**，彻底解除真机调试 `source size 4609KB exceed max limit 4MB` 阻塞
 - `5718533734328d610eb7c33b26be46dd01625328`：方案 A 分包核验报告更新
 - **`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（当前最终固定源码候选）**：针对负责人手机端实测反馈，① 新绘 7 张完整不裁腹、标准 `240×156`（`1.5385:1`，`trimType: none`）鱼类插画放入 `home-v2/fish/` 并将 `HealingArtLoader.ts` 中 7 枚 `fish_*` 键映射至此（彻底消除鱼获浮条与「鱼护」卡片的裁腹拉伸变形，零修改旧版 PNG 或 `WarehousePanel.ts`）；② 重绘全部 4 套统一坐在栈桥沿、双膝弯过木沿、小腿与光脚自然垂在桥沿下方的垂钓姿态并校准 `HomeV2LayoutSpec.ts` 坐标与竿梢；同步更新 `fe-ui-002-phase-a.test.ts` 至 `48` 张 PNG
+- `448d9817be2c2fc57b6444d47b7366a4a9ad1e38`：鱼图与坐姿垂脚修复验收报告归档
 
 ---
 
@@ -217,6 +218,7 @@
 - 画面细节差异：新生成的 `bg_home_pond_v2` 垂柳与远山构图与 V1 原稿高度接近，但受生成式重绘特性影响，叶簇纹理、水面反光分布与木栈桥纹路存在细微笔触差异；提示栏文案「检测到设备时间异常，已暂停推进以保护存档安全」来自模拟器切后台/时钟保护提示（未修改时钟或绕过校验）。
 - 静态昼景：按 GAP-01 延期约定，当前仅提供各地区静态昼景，无伪造昼夜/天气。
 - 其他页面（鱼护、钓具、商店、收藏、水族馆、策略、简报、权益）本阶段按授权保持原状，待负责人确认主页视觉后再决定 B 阶段。
+- **延期观察项（B 阶段处理，A 阶段零改动）**：负责人实测发现「收藏 → 图鉴与纪录 → 钓鱼纪录」（`apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts`）标题展示原始 JSON 数组字符串（如 `["global"]`、`["region","region.pond"]`、`["regionSpecies","region.pond","species.carp"]`、`["color","species.carp","gold"]`、`["color","species.carp","normal"]`），系 `FE-UI-001` 遗留 `formatRecordScopeLabel` 按 `:` 拆分而非解析 JSON 数组所致；遵照负责人指令「先保持A阶段边界」，登记待 B 阶段统一修复。
 
 ---
 
@@ -253,4 +255,4 @@
   `E:\idle-fishing-fe-ui-002-runs\after\run-20261219040149-3b9172\devtools-project`
 - **源码工作区**：`E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`）
 - 打开方式：已在微信开发者工具打开上述 `devtools-project`（真实主包 `2.614 MiB < 4 MB`），可直接点击 **「真机调试」** 或 **「预览」** 进行手机端实测，或在模拟器切换 `320×568` / `360×640` / `430×900` 体验；该目录为隔离测试档副本，不会影响任何历史试玩包或正式存档。
-- **阶段门禁**：本报告交付即停止，等待项目负责人最终视觉审阅与裁决。未经明确批准不得启动 B 阶段或修改其他页面。
+- **阶段门禁**：负责人已于 `2026-12-19 15:59 Asia/Taipei` 确认阶段 A 新版钓鱼主页预览满意（`FE_UI_002_A_OWNER_PREVIEW_CONFIRMED`），并明确保持 A 阶段边界。本确认不等于独立审核 PASS（独审仍为 `UNASSIGNED`）、冻结、合并 `main` 或启动 B 阶段；继续停止等待项目负责人后续明确授权。

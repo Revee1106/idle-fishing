@@ -92,3 +92,13 @@
 - **修复提交 SHA**：`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（新增 7 张完整不裁腹 `240×156` 鱼图至 `home-v2/fish/`、`HealingArtLoader.ts` 重映射 7 枚 `fish_*` 键、重绘 4 套坐姿垂脚垂钓姿态并校准 `HomeV2LayoutSpec.ts`，`home-v2/` 共 `48` 张 PNG / `969,139` B）。
 - **验证**：`fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS；Chrome 实机复核 `79` 图 / `0` 错误；`wx-v1-dev`（主包 `2,740,965` B / `2.614 MiB` + `resources` 分包 `2,304,848` B）、正式 `wechatgame`（主包 `2,727,241` B / `2.601 MiB`）、`web-mobile`、`web-mobile-fe003-dev` 全部 PASS。
 - **最新试玩目录**：`E:\idle-fishing-fe-ui-002-runs\after\run-20261219040149-3b9172\devtools-project`（已通过 `cli.bat open` 打开，测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
+
+## OWNER-PREVIEW-01 · 2026-12-19 15:59 Asia/Taipei（负责人阶段 A 预览满意与边界确认）
+
+- **负责人原文**：`先保持A阶段边界，新版钓鱼主页我是满意的`
+- **确认对象**：固定源码候选 `1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（此前报告归档 HEAD `448d9817be2c2fc57b6444d47b7366a4a9ad1e38`，本地试玩目录 `E:\idle-fishing-fe-ui-002-runs\after\run-20261219040149-3b9172\devtools-project`）。
+- **状态区分（按 AGENTS.md / PM-002）**：
+  - 阶段 A 钓鱼主页视觉预览状态更新为 `FE_UI_002_A_OWNER_PREVIEW_CONFIRMED`（负责人已确认满意，严格维持 A 阶段修改边界，零额外代码变更）。
+  - 本确认**不自动等于**独立审核 PASS（本轮独审仍为 `UNASSIGNED`）、**不等于**冻结授权、**不等于** `main` 合并/打 tag 授权，也**未启动** B 阶段或修改其他二级页面。
+- **延期至 B 阶段的二级页面观察项（A 阶段零改动）**：
+  - 负责人实测发现「收藏 → 图鉴与纪录 → 钓鱼纪录」（`apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts`）标题展示原始 JSON 数组字符串（如 `["global"]`、`["region","region.pond"]`、`["regionSpecies","region.pond","species.carp"]`、`["color","species.carp","gold"]`、`["color","species.carp","normal"]`）；原因为 `FE-UI-001` 遗留 `formatRecordScopeLabel` 按 `:` 拆分而非解析 JSON 数组。遵照负责人指令保持 A 阶段边界不动，登记待 B 阶段（二级页面改版）统一修复。
