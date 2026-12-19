@@ -264,3 +264,18 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 2. 固定源码并远端读回，使用干净候选执行 node apps/game-client/scripts/wx-v1-dev/build.mjs 与同目录 verify.mjs。对 web-mobile-fe003-dev、web-mobile、wechatgame 各执行 node apps/game-client/scripts/build-cocos.mjs <目标> 和 node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>，按既有入口传参，保留正反例。使用独立新输出与仓库外测试副本，不覆盖既有包。微信 CLI 截图不可用时可用正常桌面窗口截图。禁止真机调试、微信上传、预览分发或发布。
 3. 每组一次，单构建 30 分钟停查。已有同候选有效证据不重复。失败、异常超时、预算不足、需扩权即停报，不循环重试。留实际命令、退出码、时间、日志与截图，按最终源码 SHA 逐项关联 PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP。禁止提交凭证、AppID、个人绝对路径、存档、缓存或包体。
 4. 全过程留档。接手、固定源码、报告证据分别提交 Git，普通非强制推送，独立读回实际远端 SHA、父链、文件范围、内容与必要指纹。失败标 GITHUB_SYNC_PENDING，停止依赖动作。额度不足保存基线、已做与剩余、工作区及同步清单，经负责人授权的其他 Gemini 会话可续接；不自动转交 UI。无需离线包。必验通过方可报 FE_UI_002_B2_READY_FOR_OWNER_PREVIEW，交付后停止等待负责人亲自验收。未授权 B3、B4、综合独审执行、冻结、合并、tag 或发布。
+
+
+## HANDOFF-B2-01 · 2026-12-19 22:53 Asia/Taipei（FE-UI-002 B2 阶段接手登记）
+
+- **执行角色**：B2 唯一 UI 设计师、美术资源制作者、交互设计师、表现层实现者与接手后专项唯一工程写入者（非独审，综合独审仍为 `UNASSIGNED`）。
+- **模型与平台选型**：任务指定 `Gemini Neon High`；实际平台选型 `Gemini 4 Neon (High)`；宿主机 `DESKTOP-SU4QKI6`（Windows 10）；会话 ID `3489611f-6faf-4811-9d0b-059ac0121f80`；额度经项目负责人确认可用，精确余额 `UNKNOWN`。
+- **负责人接手确认**：
+  - 接受 A 阶段钓鱼主页（`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`）与 B1 鱼护及补证结果（固定源码 `990fd6042b02f4e52684c8c9670b986e3b7c6806`，补证归档 `92118b7f5142c22cabf965307551065b64a4070d`，历史 Run #2 之 `462` 金明细永久保留 `EVIDENCE_GAP` 不再追查）。
+  - 自 B2 正式授权 HEAD `c5ebbe268d274e43681acfbd853e944632c6d873` 至本次接手，未同步事项 `NONE`。
+  - 授权在原隔离工作区 `<WORKTREE_ROOT>` 直接进入 B2（装备/钓点与商店）实施、构建、微信模拟器验证及远端留档；不启动 B3、B4、综合独审、冻结、合并、tag、真机调试或发布。
+- **已核验固定基线**：
+  - 远端 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 远端 `origin/dev/fe-ui-002` HEAD：`c5ebbe268d274e43681acfbd853e944632c6d873`（本地已快进同步，工作区干净）
+  - 固定视觉设计候选：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（已实际读取 `07-gear-spot-prep.png`、`03-shop-bait-gear.png`、`08-style-guide-sheet.png`、`DESIGN.md`、`ASSET_LIST.md`）
+- **封闭写入白名单**：仅 `GearAndRegionPanel.ts`、`ShopPanel.ts`、新增 `gear-v2/` 与 `shop-v2/`、`HealingArtLoader.ts`（仅增量新键）、`resources/ui/gear-v2/` 与 `shop-v2/` 及必要 `.meta`、`tests/frontend/fe-ui-002/` 新增 B2 用例与入口、`reports/frontend/FE-UI-002/{TASK.md,B2-REPORT.md,evidence/b2/**}`；其余全部只读（`CollectionPanel.ts` JSON 标题留待 B3）。
