@@ -86,7 +86,30 @@ export type HealingArtKey =
   | 'home_v2_ui_nav_bar'
   | 'home_v2_ui_nav_active'
   | 'home_v2_ui_progress_track'
-  | 'home_v2_ui_progress_fill';
+  | 'home_v2_ui_progress_fill'
+  | 'wh_v2_header_water'
+  | 'wh_v2_icon_wave'
+  | 'wh_v2_icon_crown'
+  | 'wh_v2_icon_shield'
+  | 'wh_v2_icon_lock'
+  | 'wh_v2_icon_tank'
+  | 'wh_v2_icon_sparkle'
+  | 'wh_v2_panel_paper'
+  | 'wh_v2_banner_recovery'
+  | 'wh_v2_banner_alert'
+  | 'wh_v2_card_common'
+  | 'wh_v2_card_uncommon'
+  | 'wh_v2_card_rare'
+  | 'wh_v2_card_gold'
+  | 'wh_v2_bottom_dock'
+  | 'wh_v2_cap_track'
+  | 'wh_v2_cap_fill'
+  | 'wh_v2_pill_mint'
+  | 'wh_v2_pill_cream'
+  | 'wh_v2_pill_gold'
+  | 'wh_v2_pill_coral'
+  | 'wh_v2_pill_disabled'
+  | 'wh_v2_aura_variant';
 
 const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   bg_pond_scene: 'ui/bg/bg_pond_scene/spriteFrame',
@@ -168,6 +191,29 @@ const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   home_v2_ui_nav_active: 'ui/home-v2/kit/ui_home_nav_active_v2/spriteFrame',
   home_v2_ui_progress_track: 'ui/home-v2/kit/ui_home_progress_track_v2/spriteFrame',
   home_v2_ui_progress_fill: 'ui/home-v2/kit/ui_home_progress_fill_v2/spriteFrame',
+  wh_v2_header_water: 'ui/warehouse-v2/bg/wh_v2_header_water/spriteFrame',
+  wh_v2_icon_wave: 'ui/warehouse-v2/icons/wh_v2_icon_wave/spriteFrame',
+  wh_v2_icon_crown: 'ui/warehouse-v2/icons/wh_v2_icon_crown/spriteFrame',
+  wh_v2_icon_shield: 'ui/warehouse-v2/icons/wh_v2_icon_shield/spriteFrame',
+  wh_v2_icon_lock: 'ui/warehouse-v2/icons/wh_v2_icon_lock/spriteFrame',
+  wh_v2_icon_tank: 'ui/warehouse-v2/icons/wh_v2_icon_tank/spriteFrame',
+  wh_v2_icon_sparkle: 'ui/warehouse-v2/icons/wh_v2_icon_sparkle/spriteFrame',
+  wh_v2_panel_paper: 'ui/warehouse-v2/kit/wh_v2_panel_paper/spriteFrame',
+  wh_v2_banner_recovery: 'ui/warehouse-v2/kit/wh_v2_banner_recovery/spriteFrame',
+  wh_v2_banner_alert: 'ui/warehouse-v2/kit/wh_v2_banner_alert/spriteFrame',
+  wh_v2_card_common: 'ui/warehouse-v2/kit/wh_v2_card_common/spriteFrame',
+  wh_v2_card_uncommon: 'ui/warehouse-v2/kit/wh_v2_card_uncommon/spriteFrame',
+  wh_v2_card_rare: 'ui/warehouse-v2/kit/wh_v2_card_rare/spriteFrame',
+  wh_v2_card_gold: 'ui/warehouse-v2/kit/wh_v2_card_gold/spriteFrame',
+  wh_v2_bottom_dock: 'ui/warehouse-v2/kit/wh_v2_bottom_dock/spriteFrame',
+  wh_v2_cap_track: 'ui/warehouse-v2/kit/wh_v2_cap_track/spriteFrame',
+  wh_v2_cap_fill: 'ui/warehouse-v2/kit/wh_v2_cap_fill/spriteFrame',
+  wh_v2_pill_mint: 'ui/warehouse-v2/kit/wh_v2_pill_mint/spriteFrame',
+  wh_v2_pill_cream: 'ui/warehouse-v2/kit/wh_v2_pill_cream/spriteFrame',
+  wh_v2_pill_gold: 'ui/warehouse-v2/kit/wh_v2_pill_gold/spriteFrame',
+  wh_v2_pill_coral: 'ui/warehouse-v2/kit/wh_v2_pill_coral/spriteFrame',
+  wh_v2_pill_disabled: 'ui/warehouse-v2/kit/wh_v2_pill_disabled/spriteFrame',
+  wh_v2_aura_variant: 'ui/warehouse-v2/kit/wh_v2_aura_variant/spriteFrame',
 };
 
 export function resolveSpeciesArtKey(speciesId: string): HealingArtKey {

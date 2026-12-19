@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": "../../..",
+    "paths": {
+      "cc": ["./tests/frontend/fe-ui-002/cc-test-shim-v2.d.ts"]
+    },
+    "outDir": "./.compiled-b1",
+    "rootDir": "../../..",
+    "types": ["node"]
+  },
+  "include": [
+    "./cc-test-shim-v2.d.ts",
+    "./fe-ui-002-b1-warehouse.test.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/warehouse-v2/WarehouseV2LayoutSpec.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/warehouse-v2/WarehouseV2Components.ts",
+    "../../../apps/game-client/assets/scripts/ui/MainGameShellView.ts"
+  ]
+}
