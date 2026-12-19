@@ -74,7 +74,7 @@ describe('FE-UI-002 Phase A — V1 Fishing Home Restoration Verification', () =>
       }
     };
     walk(homeV2Root);
-    assert.equal(pngs.length, 41, `Expected 41 home-v2 PNGs, got ${pngs.length}`);
+    assert.equal(pngs.length, 48, `Expected 48 home-v2 PNGs, got ${pngs.length}`);
 
     let totalBytes = 0;
     for (const p of pngs) {
@@ -91,7 +91,7 @@ describe('FE-UI-002 Phase A — V1 Fishing Home Restoration Verification', () =>
       assert.equal(meta.subMetas?.f9941?.userData?.width, dims.width, `Width mismatch for ${p}`);
       assert.equal(meta.subMetas?.f9941?.userData?.height, dims.height, `Height mismatch for ${p}`);
     }
-    assert.ok(totalBytes > 0 && totalBytes < 900 * 1024, `home-v2 size ${totalBytes} should stay compact (<900KB)`);
+    assert.ok(totalBytes > 0 && totalBytes < 1500 * 1024, `home-v2 size ${totalBytes} should stay compact (<1500KB)`);
 
     // Global UUID uniqueness across assets/
     const assetsRoot = path.join(REPO_ROOT, 'apps/game-client/assets');

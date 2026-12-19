@@ -46,49 +46,49 @@ const ANGLER_SCALE = 246 / 288;
 
 export function resolveAnglerPoseLayout(phase: Phase): AnglerPoseLayout {
   if (phase === 'CASTING') {
-    const center = { x: 112, y: -132 };
+    const center = { x: 119, y: -164 };
     return {
       artKey: 'home_v2_char_cast',
       center,
       size: 246,
       rodTipStage: {
-        x: Math.round(center.x + -128 * ANGLER_SCALE),
-        y: Math.round(center.y + 129 * ANGLER_SCALE),
+        x: Math.round(center.x + -102 * ANGLER_SCALE),
+        y: Math.round(center.y + 138 * ANGLER_SCALE),
       },
     };
   }
   if (phase === 'FIGHTING') {
-    const center = { x: 112, y: -132 };
+    const center = { x: 122, y: -164 };
     return {
       artKey: 'home_v2_char_fight',
       center,
       size: 246,
       rodTipStage: {
-        x: Math.round(center.x + -117 * ANGLER_SCALE),
-        y: Math.round(center.y + 129 * ANGLER_SCALE),
+        x: Math.round(center.x + -105 * ANGLER_SCALE),
+        y: Math.round(center.y + 100 * ANGLER_SCALE),
       },
     };
   }
   if (phase === 'PAUSED') {
-    const center = { x: 118, y: -144 };
+    const center = { x: 161, y: -164 };
     return {
       artKey: 'home_v2_char_rest',
       center,
       size: 246,
       rodTipStage: {
-        x: Math.round(center.x + -76 * ANGLER_SCALE),
-        y: Math.round(center.y + 129 * ANGLER_SCALE),
+        x: Math.round(center.x + 75 * ANGLER_SCALE),
+        y: Math.round(center.y + 135 * ANGLER_SCALE),
       },
     };
   }
-  const center = { x: 118, y: -144 };
+  const center = { x: 121, y: -164 };
   return {
     artKey: 'home_v2_char_idle',
     center,
     size: 246,
     rodTipStage: {
-      x: Math.round(center.x + -115 * ANGLER_SCALE),
-      y: Math.round(center.y + 96 * ANGLER_SCALE),
+      x: Math.round(center.x + -96 * ANGLER_SCALE),
+      y: Math.round(center.y + 88 * ANGLER_SCALE),
     },
   };
 }
