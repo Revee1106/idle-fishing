@@ -102,3 +102,51 @@
   - 本确认**不自动等于**独立审核 PASS（本轮独审仍为 `UNASSIGNED`）、**不等于**冻结授权、**不等于** `main` 合并/打 tag 授权，也**未启动** B 阶段或修改其他二级页面。
 - **延期至 B 阶段的二级页面观察项（A 阶段零改动）**：
   - 负责人实测发现「收藏 → 图鉴与纪录 → 钓鱼纪录」（`apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts`）标题展示原始 JSON 数组字符串（如 `["global"]`、`["region","region.pond"]`、`["regionSpecies","region.pond","species.carp"]`、`["color","species.carp","gold"]`、`["color","species.carp","normal"]`）；原因为 `FE-UI-001` 遗留 `formatRecordScopeLabel` 按 `:` 拆分而非解析 JSON 数组。遵照负责人指令保持 A 阶段边界不动，登记待 B 阶段（二级页面改版）统一修复。
+
+
+## OWNER-A-ACCEPT-01 / B-PLAN-01 / B1-AUTH-01 · 2026-12-19 Asia/Taipei（具体时分 UNKNOWN）
+
+项目负责人在当前主控会话的正式裁决与授权原文
+
+> 接受 FE-UI-002 A 阶段主页视觉成果，保留固定候选 1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2。批准 B1～B4 分阶段改造路线，A 阶段独审纳入后续综合独审，不降低原验收标准。当前仅启动 B1 鱼护页面改造，由 Gemini Neon High 继续独占 UI、美术及交互实现。授权主控制定正式任务书、验收标准并完成 GitHub 归档。保留现有业务规则及资产安全机制，不启动其余阶段、冻结、合并或发布。
+
+### 1. 状态、基线与角色
+
+- A 主页视觉已接受。原 A01～A08、原图、实测、历史状态和缺口全部保留，独审延期纳入综合独审（UNASSIGNED）。综合独审按原任务书逐项映射，区分早期 f7245380cc64f25b3178b8f7cae46698eca48d89 与最终 1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2，检查末版鱼图、坐姿、共享加载与 resources 分包及实际回归证据。早期 PASS 不自动覆盖末版，视觉接受不授予正式终验、冻结或发布。
+- B1 鱼护、鱼获详情、出售确认与满仓恢复现已获启动授权，待接手。B2 装备、钓点、商店；B3 水族馆、图鉴、钓鱼纪录及 CollectionPanel.ts 的 JSON 标题修复；B4 离线报告、设置和其余弹窗。后三阶段仅路线获批，逐阶段另行授权。综合独审也须另行指派、登记。
+- 共用 dev/fe-ui-002 与 reports/frontend/FE-UI-002/TASK.md。main 3845f911eab7eb7ee9e1163aa9ce63c12786900e 的指针不变。本笔父基线 effd2adf5ee6b8f3f3585fb901a175003a5bbbde。主控已核实从 A 末版源码至父基线仅两笔 TASK.md、A-REPORT.md 变更。B1 从本授权读回后的专项 HEAD 继续，不回退 A，不另起权威入口。
+- ROLE-B1-01 同日。Gemini Neon High 从 A 续任 B1 唯一 UI、美术、交互实现者，沿用已有资源和页面经验；接手后为本轮唯一专项工程写入者。ChatGPT 主控（Codex 工作会话，GitHub 连接器，具体子档及额度 UNKNOWN）仅负责范围、风险、归档与预审，本笔单文件授权直接闭环，避免转交。其他工程角色未任命。主控、实现者、实质设计及修改者不得独审自身候选。Gemini 本棒宿主、选型、额度及未同步事项待实核，不沿用 A 的 NONE。
+- PM-002 §5 接手前核对实际 main 指针、完整远端 refs、专项 HEAD、隔离工作区、依赖、当棒负责人 NONE 或差异、实际模型和可用额度。仅在本文件追加 B1 接手事件，正常提交 Git、非强制推送及独立远端读回后实施。未确认时只读；漂移、并发、所有权冲突、额度不足或跨会话中断即保存现场和未完成项，按原规则交接。主控本笔归档后不并行写入。
+
+### 2. B1 唯一实施范围
+
+实际查看 UI-001 固定提交 027fe25b21d6c136c1bcf1c93102bc01a612556f 的 [鱼护与满仓恢复原稿](https://github.com/Revee1106/idle-fishing/blob/027fe25b21d6c136c1bcf1c93102bc01a612556f/reports/design/UI-001/concept/02-fish-keep-full-recovery.png)、[风格表](https://github.com/Revee1106/idle-fishing/blob/027fe25b21d6c136c1bcf1c93102bc01a612556f/reports/design/UI-001/concept/08-style-guide-sheet.png)、DESIGN.md 和 concept/ASSET_LIST.md。对照已接受 A 主页及改前鱼护实图，先记录差异与资源计划。由 Gemini 确定具体表现，保留原稿视觉层次与已有真实功能。示意数值不得写死；公共数据、保护规则和真实命令优先。禁止整图贴底套热区、伪造状态或修饰运行截图。必要新美术需可追溯来源与许可。
+
+**B1 封闭写入清单**（A 权限不自动延续）
+
+- apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts 与同级新增 warehouse-v2/ 专用表现模块。仅鱼护范围的详情、批选、确认、恢复提示及操作反馈；沿用现有确认服务与命令路径。
+- 同级 ui-kit/HealingArtLoader.ts 仅可增量注册鱼护专用键，禁止改写现有键、生命周期、缓存或其他消费者。apps/game-client/assets/resources/ui/warehouse-v2/ 与上述新增目录、文件的必要 .meta。优先复用 A 的完整鱼图。不得改 A 资源、主页、全局主题或导航。
+- tests/frontend/fe-ui-002/ 仅新增 B1 专项用例及独立入口，不修改既有断言或工具。reports/frontend/FE-UI-002/ 下仅 TASK.md 追加事件、新增 B1-REPORT.md 和 evidence/b1/ 脱敏证据。保留 A 报告和原件。
+- 其余只读，尤其 WarehouseBatchSellHelper.ts、ConfirmDialog.ts、CollectionPanel.ts、控制器、契约、后端、经济与保护规则、时钟、存档、广告、分包配置、构建及验证器。鱼护内可调用现有鱼缸移动和详情接口，不改其他页面。不得引入 V2 过滤、自动出售或新接口。需扩范围先停报。禁止真实档、上传、发布、冻结、合并、tag 或重启其他专项。
+
+### 3. 必验矩阵与判定
+
+PM-004 L2 阶段可玩，误售、重复收益、保护绕过和存档风险按 G2 A 阻断；若牵涉交易语义、持久化、可信构建或冻结边界先停报，按相关 L3 范围另行评估。复用 A 原稿、固定指纹及未改模块背景，不复用旧包替代 B1 实测。
+
+| ID | 原批准规则下的验收条件 |
+|---|---|
+| B1-01 | 提交原稿、改前、改后同宽保比例对照及差异说明。微信开发者工具 320×568、360×640、430×900 真实截图；空护、已有鱼、满仓、详情、批选、确认、恢复均有证据。检查长文案、胶囊、安全区、触控及弹窗遮挡。 |
+| B1-02 | 容量、鱼获 ID、名称、重量、等级、体色、归属、报价、锁及保护信息与公开查询一致。筛选、排序、翻页、切换目标与档案读取不串鱼，不暴露隐藏信息或内部技术字段。空态、拒绝和失效选择可恢复。 |
+| B1-03 | 保留现有普通单卖路径；受保护鱼单卖保持危险确认和真实对象、报价、保护原因，取消零变更，仅明确确认后沿用原受保护出售命令。手动锁定与解除正确，不因解锁绕过其他保护。 |
+| B1-04 | 保留人工选中及确认。批量选择普通鱼沿用现有公开 COMMON 查询和全页遍历，鱼护内、未手锁、未受保护、普通体色，不能按重量等级猜稀有度。验证首 20 条之外的 25/60 格历史场景，校验精确 ID 集、数量、金额、去重、取消与实际确认。不可将首屏当全集，不能把受保护、特殊体色、鱼缸或待处理鱼混入批售。 |
+| B1-05 | 覆盖确认前状态改变、锁定、转移、失效游标、拒绝及连续点击。核对命令、资产和回执；不得错售、重复结算、静默替换对象或误报成功。成功仅扣相应鱼获并入账一次，失败和取消无额外资产变化。 |
+| B1-06 | 鱼护满后实际停钓；未腾位或仍有待处理鱼不得绕过暂停。验证出售或移入鱼缸、待处理鱼归位及合法恢复；满足原规则后由玩家手动继续，禁止擅自自动恢复。返回主页状态、容量、金币同步。 |
+| B1-07 | 已接受主页、鱼图比例、导航及相邻页面保持可用。验证开始、停止、正常捕获、后台返回、跨页反复进入无重复监听或遗留选中状态。保留旧档、安全保护及正式未绑定边界。 |
+| B1-08 | 固定最终候选核验类型、受影响测试、构建来源、分包、资源体积、加载、响应与隔离。按目标分别列实际主包、resources 分包、总量及对 A 增量。不得把目录总量当主包，模拟器与真机分列。 |
+
+### 4. 执行、停止与交付
+
+1. 先核对工具链和受保护路径基线，改前保留截图。仅用独立测试档。类型检查用 node node_modules/typescript/bin/tsc -p apps/game-client/tsconfig.typecheck.json --noEmit --listFiles，核实新增文件覆盖。运行 node tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs、node tests/frontend/fe-ui-002/run-fe-ui-002-tests.mjs 及 B1 新增验证。复用已有受控回归方法核验多页及危险反例，区分用例与真实操作。禁止直接改档、调钟、强刷或用测试替身冒充实测。
+2. 固定干净源码后执行 node apps/game-client/scripts/wx-v1-dev/build.mjs 及同目录 verify.mjs；web-mobile-fe003-dev、web-mobile、wechatgame 各执行 node apps/game-client/scripts/build-cocos.mjs <目标> 及 node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>，按工具要求提供实际参数。沿用已批准分包，不动来源/隔离门禁。实际走微信开发者工具模拟器和受影响 Web 路径，记录环境、命令、耗时与退出码。无真机及平台上传授权。
+3. 每组一次，单构建 30 分钟停查，已有效同候选证据不重复。安全风险、失败、超时、缺材料或需改禁区时保留现场并停报，不循环整改。PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP 分列。逐项映射 B1-01～08 至最终源码 SHA、实际证据和差异，历史结果不可替代。截图、日志及配置摘录脱敏，不提交 AppID、凭证、本机绝对路径、存档、缓存或构建包。
+4. 全过程留档，接手、固定源码、报告分开提交 Git，普通推送、独立读回完整 HEAD、父链、路径、内容及资源指纹；同步失败标 GITHUB_SYNC_PENDING 并停止后续依赖动作。额度不足留接手清单，其他获负责人授权的 Gemini 会话可接续，非 UI 工程协助另批。无需离线包。必验通过方可报 FE_UI_002_B1_READY_FOR_OWNER_PREVIEW；交付即停，等待负责人预览及裁决。严禁自行进入 B2～B4。
