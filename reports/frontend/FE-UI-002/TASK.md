@@ -163,3 +163,16 @@ PM-004 L2 阶段可玩，误售、重复收益、保护绕过和存档风险按 
   - 固定视觉设计基线：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（`reports/design/UI-001/concept/02-fish-keep-full-recovery.png` blob `a52deed8a985e804862e73a085187b177ded9e76`，SHA-256 `DB43C5B237B9B17998344CDD992EF318AE56B47E8719FE749298D2DBD3A5B6CD`；`08-style-guide-sheet.png` blob `9a774171321584aed373d8ca84fdb7e969ae4b11`，SHA-256 `B94FE804DD1D85B4C7C49F645958F29C5D01FA8198A3A6B3F7EC8D17A681D955`；均已实际图像读取）
 - **隔离工作区**：继续使用 `E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`）。
 - **B1 封闭写入边界承诺**：仅修改 `WarehousePanel.ts`、`HealingArtLoader.ts`（仅增量注册 `wh_v2_*` 键），新增 `panels/warehouse-v2/`、`resources/ui/warehouse-v2/` 及 `.meta`、`tests/frontend/fe-ui-002/` 新增 B1 专项用例与独立入口、`reports/frontend/FE-UI-002/TASK.md`（追加）、`B1-REPORT.md`、`evidence/b1/`。严禁修改 `WarehouseBatchSellHelper.ts`、`ConfirmDialog.ts`、`CollectionPanel.ts`、`MainGameShellView.ts`、`FishingMainPanel.ts`、`GameTheme.ts`、`home-v2/`、`builder.json`、`resources.meta`、后端/契约/配置/脚本及既有测试。
+
+## CANDIDATE-B1-01 · 2026-12-19 16:27 Asia/Taipei（阶段 B1 固定最终源码候选）
+
+- **固定源码候选 SHA**：`990fd6042b02f4e52684c8c9670b986e3b7c6806`（父链：`71d245a4` → `0c7d3e00` → `76ca2ff3` → `990fd604`）
+- **关键变更**：`WarehousePanel.ts`、`HealingArtLoader.ts`（增量注册 23 枚 `wh_v2_*` 键）、`warehouse-v2/` 表现模块、23 张 `resources/ui/warehouse-v2/` 水彩美术资源（`77,613` B）、`tests/frontend/fe-ui-002/{tsconfig.b1.json,fe-ui-002-b1-warehouse.test.ts,run-fe-ui-002-b1-tests.mjs}`；强化 `localCommandInFlight` 防连点重入锁、受保护单卖确认前实时复核、以及修复 `8/8` 满仓误亮 `继续垂钓` 缺陷。
+- **零越界核验**：`WarehouseBatchSellHelper.ts`、`ConfirmDialog.ts`、`CollectionPanel.ts`、`MainGameShellView.ts`、`FishingMainPanel.ts`、`GameTheme.ts`、`home-v2/`、`builder.json`、`resources.meta`、`packages/`、`config/`、`scripts/` 与既有测试均为 0 改动。
+- **验证**：`tsc` 0 错误、`fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS、`fe-ui-002-b1` `5/5` PASS；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame`（主包 `2.626 MiB`）、`wx-v1-dev`（主包 `2.639 MiB` + `resources` 分包 `2.293 MiB`，正反校验 `3/3` 拒绝）全部 `RC=0` PASS。
+
+## DELIVERY-B1-01 · 2026-12-19 16:37 Asia/Taipei（阶段 B1 报告与证据交付）
+
+- **交付状态**：`FE_UI_002_B1_READY_FOR_OWNER_PREVIEW`（等待项目负责人亲自预览并裁决最终视觉是否通过；未获批准前绝不启动 B2～B4，不宣布正式终验通过）。
+- **交付材料**：`reports/frontend/FE-UI-002/B1-REPORT.md`、`evidence/b1/before/`（4 张改版前）、`evidence/b1/after/`（12 张 Chrome 实机全状态与 3 分辨率截图）、`evidence/b1/compare-v1-vs-b1.png`、`evidence/b1/compare-v1-before-b1.png`。
+- **最新试玩目录**：`E:\idle-fishing-fe-ui-002-runs\b1\run-20261219083453-c7e696\devtools-project`（已通过 `cli.bat open` 在微信开发者工具打开，测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
