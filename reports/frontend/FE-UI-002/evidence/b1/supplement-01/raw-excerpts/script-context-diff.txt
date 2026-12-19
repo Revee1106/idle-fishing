@@ -1,0 +1,56 @@
+# Sanitized Historical Script Context Comparison (`B1-GAP-02`)
+# Originals preserved locally (read-only):
+#   <SCRATCH_DIR>/b1_chrome_verify.mjs    (10,218 B, mtime 2026-12-19 16:26:53, SHA-256 E3F78FF4F2ED5DE5F081D2E79A8F9B576021DACFDDAB2E127B92833F8CF048AA)
+#   <SCRATCH_DIR>/capture_b1_12_home.mjs  ( 5,839 B, mtime 2026-12-19 16:33:53, SHA-256 D5F6120CF77325987D81AD18659013C06DBCEF7C47D70F887300B2445D34481A)
+# Redaction: local personal user paths replaced with <SCRATCH_DIR>; repo root replaced with <REPO_ROOT>.
+
+--- Run #1: b1_chrome_verify.mjs (lines 37-56, 228-247) ---
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;           // actual logged port: 8009
+console.log('[1] server port:', port);
+
+const debugPort = 9863;
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'feui002-b1-live-'));
+// Launched fresh headless Chrome process with isolated temp --user-data-dir
+// WebIndexedDbFilePort origin = http://127.0.0.1:8009 (deleted in finally block)
+...
+  // 8. Unlock & sell 1 fish -> 7/8 freed -> V1 mint recovery banner with breathing 继续垂钓
+  await clickNode('BtnWhBatchSelectCommon'); // clear batch selection
+  await sleep(150);
+  await clickNode('BtnWhLock'); // unlock
+  await waitIdle();
+  await sleep(200);
+  await clickNode('BtnWhSell'); // sell 1 unlocked fish
+  await waitIdle();
+  await sleep(350);
+  await shot('b1-11-recovery-banner-430x900.png');   // mtime 16:33:19, gold="446", count=7/8
+  // 9. Tap 继续垂钓 -> back on home synced!
+  await clickNode('BtnWhResumeFishing');
+  await sleep(600);                                   // captured mid-flight while route was still 'warehouse'
+  console.log('[6] after resume:', JSON.stringify(sAfter)); // gold="446", count=7/8, phase="PAUSED"
+  await shot('b1-12-home-resumed-430x900.png');       // later OVERWRITTEN by Run #2 at 16:34:22
+
+--- Run #2: capture_b1_12_home.mjs (lines 17-21, 38-55) ---
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;           // ephemeral port (not logged)
+const debugPort = 9865;
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'feui002-b1-home-'));
+// Launched SECOND fresh headless Chrome process with SEPARATE temp --user-data-dir
+// WebIndexedDbFilePort origin = http://127.0.0.1:<port> (deleted in finally block)
+...
+  await send('Page.navigate', { url: `http://127.0.0.1:${port}/?autoTick=1` });
+  await waitUntil(() => evalJson('Boolean(globalThis.__FE003_DEV_HARNESS__?.ready)'), 25000, 'ready');
+  await waitUntil(() => evalJson('(globalThis.__FE003_DEV_HARNESS__.getSnapshot().artLoadedCount ?? 0) >= 100'), 20000, 'art');
+  await clickNode('BtnStartFishing');
+  await waitUntil(() => evalJson('globalThis.__FE003_DEV_HARNESS__.getControllerState().fishing?.phase === "PAUSED" && (globalThis.__FE003_DEV_HARNESS__.getControllerState().inventory?.count ?? 0) >= 8'), 150000, 'full');
+  await clickNode('NavBtn_warehouse');
+  await sleep(350);
+  await clickNode('BtnWhSell');               // sold 1 fish (fishId, pre-sale gold & receipt NOT logged -> EVIDENCE_GAP)
+  await waitUntil(() => evalJson('(globalThis.__FE003_DEV_HARNESS__.getControllerState().inventory?.count ?? 8) === 7 && !globalThis.__FE003_DEV_HARNESS__.getControllerState().commandInFlight'), 10000, 'sold');
+  await sleep(250);
+  await clickNode('BtnWhResumeFishing');
+  await waitUntil(() => evalJson('globalThis.__FE003_DEV_HARNESS__.getSnapshot().route === "home"'), 15000, 'route_home');
+  await sleep(500);
+  // Logged ONLY: {"route":"home","count":7,"cap":8,"gold":"462","lv":"5","phase":"FIGHTING","artLoadedCount":102}
+  fs.writeFileSync(path.join(outDir, 'b1-12-home-resumed-430x900.png'), Buffer.from(data, 'base64'));
+  // OVERWROTE b1-12-home-resumed-430x900.png at 2026-12-19 16:34:22 +08:00

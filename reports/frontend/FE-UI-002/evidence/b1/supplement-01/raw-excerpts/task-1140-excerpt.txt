@@ -1,0 +1,24 @@
+# Sanitized Historical Log Excerpt — Run #1 (`b1_chrome_verify.mjs`)
+# Local original: <TASK_LOGS_DIR>/task-1140.log (861 B, mtime 2026-12-19 16:33:20 +08:00)
+# Original SHA-256: AF2308808CBBDE48A19837288375EF694C232F25AEED875E1C3FF128EA925F04
+# Redaction: none needed inside log body (no AppID / secret / personal path present)
+
+[1] server port: 8009
+[2] initial artLoadedCount: 102 route: home
+[3] warehouse open ms: 488
+[SHOT] b1-01-empty-430x900.png
+[4] fishing started, waiting for natural 8/8 WAREHOUSE_FULL pause...
+[5] naturally FULL: {"count":8,"cap":8,"gold":"400","lv":"5","phase":"PAUSED","reason":"WAREHOUSE_FULL"}
+[SHOT] b1-02-full-paused-430x900.png
+[SHOT] b1-03-full-360x640.png
+[SHOT] b1-04-full-320x568.png
+[SHOT] b1-05-detail-dialog-430x900.png
+[SHOT] b1-06-filter-sort-430x900.png
+[SHOT] b1-07-locked-card-430x900.png
+[SHOT] b1-08-protected-sell-confirm-430x900.png
+[SHOT] b1-09-batch-selected-430x900.png
+[SHOT] b1-10-batch-sell-confirm-430x900.png
+[SHOT] b1-11-recovery-banner-430x900.png
+[6] after resume: {"route":"warehouse","count":7,"cap":8,"gold":"446","lv":"5","phase":"PAUSED","artLoadedCount":102}
+[SHOT] b1-12-home-resumed-430x900.png
+DONE. Console errors: 0

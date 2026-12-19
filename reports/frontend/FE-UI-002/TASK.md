@@ -209,3 +209,11 @@ PM-004 L2 阶段可玩，误售、重复收益、保护绕过和存档风险按 
   - 原 B1 报告及证据基线：`a4668cb86c378507d26da996818ba8fa57442bbf`
   - 既有微信开发试玩副本核验：`run-20261219083453-c7e696` 之 `devtools-project` 与 `output/wechatgame-v1-dev` 逐文件 SHA-256 比对为 `361/361` 文件一致，仅 `project.config.json` 不同（测试 AppID 仅存于该仓库外副本）；`build-record.json` 指向 `headSha=990fd6042b02f4e52684c8c9670b986e3b7c6806`（`clean=true`，`bundleDigest=5ae97cc959c4430618db0d81fb20a3edbb80715f69a4f1c336143948c085beb6`），`verify-report.json` 为 `OVERALL=PASS`。
 - **封闭写入范围**：仅追加 `reports/frontend/FE-UI-002/TASK.md` 接手/交付事件，并新增 `reports/frontend/FE-UI-002/evidence/b1/supplement-01/` 下补证报告、脱敏摘录、微信模拟器截图与指纹清单；不覆盖 `B1-REPORT.md` 或任何既有证据。
+
+
+## DELIVERY-B1-SUPP-01 · 2026-12-19 22:25 Asia/Taipei（FE-UI-002-B1-SUPPLEMENT-01 补证交付）
+
+- **交付内容**：新增 `reports/frontend/FE-UI-002/evidence/b1/supplement-01/`（`REPORT.md`、`raw-excerpts/` 3 份脱敏摘录、`screenshots/` 13 张真实微信开发者工具 `2.02.2612010 Stable` 模拟器脱敏截图），原 `B1-REPORT.md` 及既有证据未覆盖。
+- **`B1-GAP-02` 结论**：`b1-11`（`446` 金，`16:33:19`）与现行 `b1-12`（`462` 金，`16:34:22`）证实来自两个独立无头 Chrome 进程（`b1_chrome_verify.mjs` `task-1140` vs `capture_b1_12_home.mjs` `task-1150`）、两个独立 `--user-data-dir` 与随机端口来源，属跨会话/跨隔离档拼接，非同档 `+16` 金异动或 `FIGHTING` 收益。Run #1 收支闭合（`300 + 100(Lv.5) + 46 = 446`，未见异常）；Run #2 内部 `462` 金明细因删除临时目录前未记录售前余额/鱼获 ID/回执，严格保留 **`EVIDENCE_GAP`**；已在 `supplement-01/REPORT.md` §2.2 第 7 项登记对 `B1-REPORT.md` §5 `B1-06`（第 129 行）的正式勘误。
+- **`B1-GAP-01` 结论**：只读复用 `run-20261219083453-c7e696` 之 `devtools-project`（361/361 核验仅 `project.config.json` 差异，`headSha=990fd6042b02f4e52684c8c9670b986e3b7c6806`，未重建），补齐 `320×568`（6 张）、`360×640`（3 张，含同档连续恢复 `426→426` 金返回主页）、`430×900`（4 张，含 `0/8` 空护、`8/8` 双 `金色异色` 满仓、批量售出 6 条普通鱼排除异色 `400+197=597` 恢复、及 `2/8` 非暂停正常鱼护）共 13 张实机截图，完整覆盖全部 7 项必覆状态；胶囊无遮挡、无裁切重叠、按钮可达、Console 均 `0` 错误。
+- **零越界与停报声明**：源码候选 `990fd6042b02f4e52684c8c9670b986e3b7c6806` 及全部代码、美术、配置、测试、构建链 0 修改；未执行真机调试、上传、发布、冻结、合并、tag 或启动 B2～B4。交付即停，等待主控预审及项目负责人裁决。
