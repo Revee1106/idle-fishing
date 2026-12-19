@@ -205,8 +205,8 @@ export class WarehousePanel implements GamePanel {
     this.capacityTitleLabel = capLbl;
     this.node.addChild(capNode);
 
-    this.capacityBar = createWhV2CapacityBar('WhCapacityBar', 508, 22, ctx.assets, this.artLoader);
-    this.capacityBar.root.setPosition(-84, 348, 0);
+    this.capacityBar = createWhV2CapacityBar('WhCapacityBar', 506, 28, ctx.assets, this.artLoader);
+    this.capacityBar.root.setPosition(-84, 349, 0);
     this.node.addChild(this.capacityBar.root);
 
     this.btnGoExpand = createWhV2PillButton({
@@ -481,7 +481,7 @@ export class WarehousePanel implements GamePanel {
     this.btnFirstPage = createWhV2PillButton({
       name: 'BtnWhFirst',
       text: '首页',
-      width: 96,
+      width: 112,
       height: 38,
       variant: 'CREAM',
       assets: ctx.assets,
@@ -489,13 +489,13 @@ export class WarehousePanel implements GamePanel {
       fontSize: 14,
       onClick: () => this.resetToFirstPage(),
     });
-    this.btnFirstPage.node.setPosition(-290, 0, 0);
+    this.btnFirstPage.node.setPosition(-282, 0, 0);
     pageToolbar.addChild(this.btnFirstPage.node);
 
     this.btnPrevFish = createWhV2PillButton({
       name: 'BtnWhPrevFish',
       text: '‹',
-      width: 44,
+      width: 42,
       height: 38,
       variant: 'CREAM',
       assets: ctx.assets,
@@ -503,13 +503,13 @@ export class WarehousePanel implements GamePanel {
       fontSize: 22,
       onClick: () => this.stepSelected(-1),
     });
-    this.btnPrevFish.node.setPosition(-214, 0, 0);
+    this.btnPrevFish.node.setPosition(-199, 0, 0);
     pageToolbar.addChild(this.btnPrevFish.node);
 
     this.btnNextFish = createWhV2PillButton({
       name: 'BtnWhNextFish',
       text: '›',
-      width: 44,
+      width: 42,
       height: 38,
       variant: 'CREAM',
       assets: ctx.assets,
@@ -517,13 +517,13 @@ export class WarehousePanel implements GamePanel {
       fontSize: 22,
       onClick: () => this.stepSelected(1),
     });
-    this.btnNextFish.node.setPosition(-164, 0, 0);
+    this.btnNextFish.node.setPosition(-151, 0, 0);
     pageToolbar.addChild(this.btnNextFish.node);
 
     this.btnNextPage = createWhV2PillButton({
       name: 'BtnWhNext',
       text: '下一页',
-      width: 92,
+      width: 90,
       height: 38,
       variant: 'MINT',
       assets: ctx.assets,
@@ -531,7 +531,7 @@ export class WarehousePanel implements GamePanel {
       fontSize: 14,
       onClick: () => this.goNextPage(),
     });
-    this.btnNextPage.node.setPosition(-90, 0, 0);
+    this.btnNextPage.node.setPosition(-79, 0, 0);
     pageToolbar.addChild(this.btnNextPage.node);
 
     this.btnInspect = createWhV2PillButton({
@@ -1449,6 +1449,7 @@ export class WarehousePanel implements GamePanel {
     } else {
       this.listBody.string = '';
     }
+    this.pageSummaryLabel.node.setPosition(0, this.listBody.string.length > 0 ? 12 : 0, 0);
   }
 
   getSummarySnapshot(): Record<string, unknown> {
