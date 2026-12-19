@@ -61,3 +61,16 @@
   - 历史约束参考：`dev/fe-ui-001` `82b483af38bfb80ff3e914a01440ab9105491c32` 所载 `TASK.md` 与 `UI-R01～04`
 - **隔离工作区与工具链**：新独立 worktree `E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`，不触碰既有工作区与历史试玩包）；Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、微信开发者工具 `2.02.2612010`（Stable）。
 - **写入边界声明**：严格遵守本文档“写入边界”，仅在阶段 A 修改钓鱼主页表现层与新增 `home-v2` 资源及阶段 A 报告/非侵入验证，不修改业务源码、契约、配置、构建脚本、既有测试及其他页面。
+
+## CANDIDATE-01 · 2026-12-19 09:16 Asia/Taipei（阶段 A 固定源码候选）
+
+- **固定源码候选 SHA**：`f7245380cc64f25b3178b8f7cae46698eca48d89`（父链：`cf9442d2` → `64f72250` → `8da7b42` → `a6974305` → `9a07b133` → `b8c1ea1d` → `087a6713` → `f7245380`）
+- **关键变更**：41 张 `home-v2/` 原创分层水彩美术资源、Modular `panels/home/*`、`FishingSceneStage.ts`、`FishingMainPanel.ts`、`HealingArtLoader.ts`、`MainGameShellView.ts`（home 路由切换，离页 100% 恢复原版 FE-UI-001 壳层）、长屏底部无接缝延展与锚定、售出鱼护后金色「继续垂钓」恢复、`320×568` 顶栏胶囊防遮挡、`tests/frontend/fe-ui-002/` 3 项自动化检查。
+- **零越界核验**：`packages/`、`config/`、`ASSET_MANIFEST.json`、39 张旧版 PNG、`scripts/`、`wx-v1-dev/` 及二级页面面板均为 0 改动。
+- **验证状态**：`tsc` 0 错误、`fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS、`wx-v1-dev` / `web-mobile` / `wechatgame` 构建及来源门禁 PASS。
+
+## DELIVERY-01 · 2026-12-19 09:33 Asia/Taipei（阶段 A 报告与证据交付）
+
+- **交付状态**：`FE_UI_002_A_READY_FOR_OWNER_PREVIEW`（等待项目负责人最终视觉预览确认，不自行宣布最终验收通过，不启动 B 阶段）。
+- **交付材料**：`reports/frontend/FE-UI-002/A-REPORT.md`、`evidence/a/before/`（5 张改版前）、`evidence/a/after/`（11 张微信开发者工具 `2.02.2612010 Stable` 真实截图）、`evidence/a/compare-v1-vs-after.png`、`evidence/a/compare-v1-before-after.png`。
+- **本地试玩目录**：`E:\idle-fishing-fe-ui-002-runs\after\run-20261219011705-6b31ab\devtools-project`（测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
