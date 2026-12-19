@@ -84,3 +84,11 @@
   - 正式 `wechatgame`：真实主包 `2,727,166` B（`2.601 MiB`）+ `subpackages/resources/` `1,961,575` B + `subpackages/spike-pack/` `2,597` B，10/10 审计与来源门禁 PASS。
   - `web-mobile-fe003-dev` 与 `web-mobile` 均 PASS，Chrome 确认 `artLoadedCount: 79`、`0` 错误；`tsc` 0 错误、`fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS。
 - **最新试玩目录**：`E:\idle-fishing-fe-ui-002-runs\after\run-20261219025715-3084a4\devtools-project`（已通过 `cli.bat open` 打开，测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
+
+## VISUAL-POLISH-02 · 2026-12-19 12:00 Asia/Taipei（完整鱼图与坐姿垂脚修复）
+
+- **触发**：负责人手机端实测反馈「钓上鱼时和鱼护里鱼的图片变形了，钓鱼时，人物的脚和坐姿都不自然」。
+- **根因**：① 旧版 `resources/ui/fish/fish_*.png` 底部鱼腹被横切（`3:1`）并被 `CUSTOM` 拉伸进 `1.54:1` 槽位；② `idle` 脚部悬在栈桥前梁上方，`cast`/`fight` 为站姿且左脚伸出桥沿悬空。
+- **修复提交 SHA**：`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（新增 7 张完整不裁腹 `240×156` 鱼图至 `home-v2/fish/`、`HealingArtLoader.ts` 重映射 7 枚 `fish_*` 键、重绘 4 套坐姿垂脚垂钓姿态并校准 `HomeV2LayoutSpec.ts`，`home-v2/` 共 `48` 张 PNG / `969,139` B）。
+- **验证**：`fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS；Chrome 实机复核 `79` 图 / `0` 错误；`wx-v1-dev`（主包 `2,740,965` B / `2.614 MiB` + `resources` 分包 `2,304,848` B）、正式 `wechatgame`（主包 `2,727,241` B / `2.601 MiB`）、`web-mobile`、`web-mobile-fe003-dev` 全部 PASS。
+- **最新试玩目录**：`E:\idle-fishing-fe-ui-002-runs\after\run-20261219040149-3b9172\devtools-project`（已通过 `cli.bat open` 打开，测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。

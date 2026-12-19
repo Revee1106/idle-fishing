@@ -3,7 +3,7 @@
 > **当前状态**：`FE_UI_002_A_READY_FOR_OWNER_PREVIEW`（全部授权范围工程必验项已通过，等待项目负责人亲自预览并裁决最终视觉是否通过；未获批准前不进入 B 阶段、不修改其他页面）  
 > **日期**：2026-12-19（Asia/Taipei）  
 > **规范分支**：`dev/fe-ui-002`  
-> **固定源码候选 SHA**：`d3dae1dcf954f9395e0db21db28a663614084d5c`（含负责人批准的方案 A 微信 `resources` 分包配置；主页视觉与业务源码候选为 `f7245380cc64f25b3178b8f7cae46698eca48d89`）
+> **固定源码候选 SHA**：`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（含方案 A 微信 `resources` 分包及完整 7 鱼图/4 坐姿垂脚重绘修复）
 
 ---
 
@@ -39,7 +39,9 @@
 - `087a671335dd7eee4b9cd1850b350dc7a27f7c5b`：校准下沉操作坞基准坐标 `-396 - s`（避免遮挡人物）
 - **`f7245380cc64f25b3178b8f7cae46698eca48d89`**：修复售出鱼护后未出现金色「继续垂钓」按钮的逻辑缺陷（`HomeV2LayoutSpec.ts` + `FishingMainPanel.ts` + 回归单测），收紧主页顶栏胶囊至 `228px` 避开 `320×568` 微信「更多游戏」图标，并将 `NoticeHintLabel` 上移避免贴压底栏
 - `eb5718c23a2adb006c859270a9d792ad366e520c`：初版阶段 A 报告、双/三图对照与 11 张微信开发者工具实机截图归档
-- **`d3dae1dcf954f9395e0db21db28a663614084d5c`（当前最终固定源码候选 · 方案 A）**：经项目负责人明确批准**方案 A**（`2026-12-19 10:52 Asia/Taipei`），仅修改 `apps/game-client/settings/v2/packages/builder.json` 与 `apps/game-client/assets/resources.meta`（共 2 文件），将 `resources` bundle 在 `wechatgame` 平台配置为官方本地分包（`compressionType: "subpackage"`, `isRemote: false`），**零 TypeScript 改动、零画质压缩损失、零旧资源删除、零构建脚本修改**，彻底解除真机调试 `source size 4609KB exceed max limit 4MB` 阻塞
+- **`d3dae1dcf954f9395e0db21db28a663614084d5c`（方案 A）**：经项目负责人明确批准**方案 A**（`2026-12-19 10:52 Asia/Taipei`），仅修改 `apps/game-client/settings/v2/packages/builder.json` 与 `apps/game-client/assets/resources.meta`（共 2 文件），将 `resources` bundle 在 `wechatgame` 平台配置为官方本地分包（`compressionType: "subpackage"`, `isRemote: false`），**零 TypeScript 改动、零画质压缩损失、零旧资源删除、零构建脚本修改**，彻底解除真机调试 `source size 4609KB exceed max limit 4MB` 阻塞
+- `5718533734328d610eb7c33b26be46dd01625328`：方案 A 分包核验报告更新
+- **`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`（当前最终固定源码候选）**：针对负责人手机端实测反馈，① 新绘 7 张完整不裁腹、标准 `240×156`（`1.5385:1`，`trimType: none`）鱼类插画放入 `home-v2/fish/` 并将 `HealingArtLoader.ts` 中 7 枚 `fish_*` 键映射至此（彻底消除鱼获浮条与「鱼护」卡片的裁腹拉伸变形，零修改旧版 PNG 或 `WarehousePanel.ts`）；② 重绘全部 4 套统一坐在栈桥沿、双膝弯过木沿、小腿与光脚自然垂在桥沿下方的垂钓姿态并校准 `HomeV2LayoutSpec.ts` 坐标与竿梢；同步更新 `fe-ui-002-phase-a.test.ts` 至 `48` 张 PNG
 
 ---
 
@@ -77,7 +79,7 @@
 ## 3. 新增美术资源清单（`apps/game-client/assets/resources/ui/home-v2/`）
 
 - **来源与许可可追溯性**：全部 41 张 PNG 均在本会话内由平台图像生成工具（`image-generator`）依据本项目自有固定视觉基线 `027fe25b21d6c136c1bcf1c93102bc01a612556f` 原创生成 5 组水彩素材表，经本地 Python 脚本（边界泛洪抠图、白孔清理、边缘去白边与 256 色量化）切片制作，并生成唯一小写 hex UUID 的 Cocos `.meta` 文件。**未使用任何来源不明第三方素材或未经核验授权字体**。
-- **统计**：共 **41 张 PNG**，合计 **632,302 bytes（617.5 KB）**；目录内无任何杂散文件。
+- **统计**：共 **48 张 PNG**（原 41 张 + 新增 7 张完整鱼类插画 `home-v2/fish/`），合计 **969,139 bytes（946.4 KB）**；目录内无任何杂散文件。
 - **历史资源保护**：原有 `apps/game-client/assets/resources/ui/` 下 **39 张旧版 PNG（1,234,969 bytes）** 及 `ASSET_MANIFEST.json` **完全未改动**。
 
 | 相对路径（`home-v2/` 下） | 尺寸 | 字节 | SHA-256 |
@@ -87,10 +89,17 @@
 | `bg/bg_sky_extend_v2.png` | 540x240 | 4,372 | `5e64a4494d3a2cc4394fa11d836706a30ecbd6aa6c200d061839c74aad8ba1a8` |
 | `bg/fg_cattails_left_v2.png` | 224x336 | 15,777 | `80a61218c2d2e6ba7b990844ef687156c37baa08cd8f27eacf2322c17b218a5c` |
 | `bg/fg_reeds_right_v2.png` | 168x200 | 8,744 | `5b85e8fe504892f25d8cc235e05ffd121460aa75d530b1f46abce45eb9364774` |
-| `chars/char_angler_cast_v2.png` | 288x288 | 14,924 | `87848e0ed5ff2347e6b29f70fc003913b4ebdc97743165fb6405c9e58c5a449c` |
-| `chars/char_angler_fight_v2.png` | 288x288 | 14,146 | `ce6011c52d38f5eec2c88a179e87d29d0f04d38a8ef35864b7d896e7a68bd3ba` |
-| `chars/char_angler_idle_v2.png` | 288x288 | 14,368 | `20e69ac36e447475acb54e29657de4ae79946aec0a168a651256acd34079cff6` |
-| `chars/char_angler_rest_v2.png` | 288x288 | 13,763 | `7f1b304890264793178520faa5e17f40b3ff5a216f0d35ff02680167a0a2bb9b` |
+| `chars/char_angler_cast_v2.png` | 288x288 | 47,757 | `e660b615e2df833c4c2a3039b1d6d2cf31d3accb410bb54bc2664dfcb52b3444` |
+| `chars/char_angler_fight_v2.png` | 288x288 | 45,488 | `842d09d6538b5044953431927ebf60b85941e90fbf93b3595966d1fb5c698a42` |
+| `chars/char_angler_idle_v2.png` | 288x288 | 43,649 | `66452e9efb0ca3568a977e7c9f5497dfacd6dc6c6e6a6c02779dfe7e1d903e4e` |
+| `chars/char_angler_rest_v2.png` | 288x288 | 40,400 | `bb12ba588fdb50298cdfce27f18c7c932502222b7b72a1ec88054fbc092f7385` |
+| `fish/fish_bass_v2.png` | 240x156 | 34,540 | `9e71b638255757f8e0d7c44a79c6f35e0e6c6da960b464a09a6cbd48dd868d8e` |
+| `fish/fish_bitterling_v2.png` | 240x156 | 32,305 | `1ee4a58a5dfb17f233126b29047e0503a8166001d3624701ef3d146741a5fbc8` |
+| `fish/fish_carp_v2.png` | 240x156 | 33,416 | `b9fa3e319028eeb64214632be9fc710953273490ece5749900dc8f6a0651e6ad` |
+| `fish/fish_catfish_v2.png` | 240x156 | 26,177 | `e8a46bf932e0aaa1d72a82d6ee534a5b0fa1f6981720e3467163d74995b22679` |
+| `fish/fish_crucian_v2.png` | 240x156 | 35,869 | `d9dadab54c5a88630b2728e598d28a984a36d5159adf2240616c14f64041efb3` |
+| `fish/fish_koi_v2.png` | 240x156 | 30,982 | `506b91af66ceaf2f56d87040a7e0947a0843d3dd37f5a51265a088fad91589a3` |
+| `fish/fish_minnow_v2.png` | 240x156 | 23,455 | `ecd11ba5c38ce2a59e7b7d8a42d1a546effefbae712b1cc08dc8a3acf4ef00d1` |
 | `icons/icon_v2_bait.png` | 96x96 | 3,319 | `5c4de4848bce66046b78e66b08b99c9b716d9f85372d621235ae93fa81ffe8ee` |
 | `icons/icon_v2_basket.png` | 96x96 | 4,034 | `34b950564a1cabe24e858156a015c9c9a6d6ca18e4ff0c762ff343e0bd750e9a` |
 | `icons/icon_v2_coin.png` | 96x96 | 4,046 | `7e27f4ff92d6135b61a89aab75f5d27386d2fb4465df5b7349a5013bebc3a58d` |
@@ -230,13 +239,18 @@
 | `node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev` & `verify-build-artifacts.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `266` 文件 / `4,801,061` B，`digest=8a865e11206eb4a596091c5dc4aa4521e55f2153d8eff9d84f4f791dbc623d0e` PASS；Chrome `artLoadedCount: 79`、`0` 错误 |
 | `node apps/game-client/scripts/build-cocos.mjs web-mobile` & `verify-build-artifacts.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `266` 文件 / `4,779,285` B，`digest=fcb223b9f8f23fe8cebdc0334db2eb7d9fdaf1fd593379ad522b4c0792f3e642` PASS |
 | `node apps/game-client/scripts/build-cocos.mjs wechatgame` & `verify-build-artifacts.mjs`（方案 A） | `d3dae1dc` | `0` / `0` | `278` 文件 / `4,691,338` B（**主包 `2,727,166` B** + `resources` 分包 `1,961,575` B + `spike-pack` `2,597` B），`digest=d02b1e0f57f7abd671f8c1c7ae8422250c57c0e67b998e1a86b8037ea0edcc24`，10/10 审计 PASS |
+| `node tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs` & `fe-ui-002`（鱼图+坐姿修复） | `1f459f0d` | `0` | `fe-ui-001` `33/33` PASS、`fe-ui-002` `3/3` PASS（`48` PNG） |
+| `node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev` & `verify-build-artifacts.mjs` | `1f459f0d` | `0` / `0` | `287` 文件 / `5,144,399` B，`digest=cf5b6f0de4d639a6d6a4e67761647768919d7d9a8117bb957632615a9065acf3` PASS；Chrome 实机复核 `79` 图、`0` 错误，坐姿/鱼获/鱼护均无裁切无拉伸 |
+| `node apps/game-client/scripts/wx-v1-dev/build.mjs` & `verify.mjs` | `1f459f0d` | `0` / `0` | `run-20261219040149-3b9172`：`292` 文件 / `5,045,813` B（**真实主包 `2,740,965` B / `2.614 MiB`** + `resources` 分包 `2,304,848` B），`digest=b3a86e2f736d3b9781abb97c7676cc87700bda593d5327af0ecb0f84c94e4d7a`，正反校验 OVERALL PASS |
+| `node apps/game-client/scripts/build-cocos.mjs web-mobile` & `verify-build-artifacts.mjs` | `1f459f0d` | `0` / `0` | `287` 文件 / `5,122,626` B，`digest=1c050262dcfdccaa32385e405081f2f379771ac2695cde601588d71a651629ab` PASS |
+| `node apps/game-client/scripts/build-cocos.mjs wechatgame` & `verify-build-artifacts.mjs` | `1f459f0d` | `0` / `0` | `299` 文件 / `5,034,686` B（**真实主包 `2,727,241` B / `2.601 MiB`** + `resources` 分包 `2,304,848` B + `spike-pack` `2,597` B），`digest=f7c576f5da7d48951d14ef73a55a1326ebdcbfad0b2433dbe41ca61e80099df8`，10/10 审计 PASS |
 
 ---
 
 ## 8. 负责人本地试玩入口
 
-- **微信开发者工具直接打开目录（方案 A 分包版，支持真机调试/预览）**：  
-  `E:\idle-fishing-fe-ui-002-runs\after\run-20261219025715-3084a4\devtools-project`
+- **微信开发者工具直接打开目录（`1f459f0` 最新修复版，含方案 A 分包）**：  
+  `E:\idle-fishing-fe-ui-002-runs\after\run-20261219040149-3b9172\devtools-project`
 - **源码工作区**：`E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`）
 - 打开方式：已在微信开发者工具打开上述 `devtools-project`（真实主包 `2.614 MiB < 4 MB`），可直接点击 **「真机调试」** 或 **「预览」** 进行手机端实测，或在模拟器切换 `320×568` / `360×640` / `430×900` 体验；该目录为隔离测试档副本，不会影响任何历史试玩包或正式存档。
 - **阶段门禁**：本报告交付即停止，等待项目负责人最终视觉审阅与裁决。未经明确批准不得启动 B 阶段或修改其他页面。
