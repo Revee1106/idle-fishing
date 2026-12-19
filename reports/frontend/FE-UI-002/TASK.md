@@ -150,3 +150,16 @@ PM-004 L2 阶段可玩，误售、重复收益、保护绕过和存档风险按 
 2. 固定干净源码后执行 node apps/game-client/scripts/wx-v1-dev/build.mjs 及同目录 verify.mjs；web-mobile-fe003-dev、web-mobile、wechatgame 各执行 node apps/game-client/scripts/build-cocos.mjs <目标> 及 node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>，按工具要求提供实际参数。沿用已批准分包，不动来源/隔离门禁。实际走微信开发者工具模拟器和受影响 Web 路径，记录环境、命令、耗时与退出码。无真机及平台上传授权。
 3. 每组一次，单构建 30 分钟停查，已有效同候选证据不重复。安全风险、失败、超时、缺材料或需改禁区时保留现场并停报，不循环整改。PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP 分列。逐项映射 B1-01～08 至最终源码 SHA、实际证据和差异，历史结果不可替代。截图、日志及配置摘录脱敏，不提交 AppID、凭证、本机绝对路径、存档、缓存或构建包。
 4. 全过程留档，接手、固定源码、报告分开提交 Git，普通推送、独立读回完整 HEAD、父链、路径、内容及资源指纹；同步失败标 GITHUB_SYNC_PENDING 并停止后续依赖动作。额度不足留接手清单，其他获负责人授权的 Gemini 会话可接续，非 UI 工程协助另批。无需离线包。必验通过方可报 FE_UI_002_B1_READY_FOR_OWNER_PREVIEW；交付即停，等待负责人预览及裁决。严禁自行进入 B2～B4。
+
+## HANDOFF-B1-01 · 2026-12-19 16:10 Asia/Taipei（阶段 B1 接手登记）
+
+- **执行角色**：`ROLE-B1-01`，FE-UI-002 B1 阶段唯一 UI 设计师、美术资源制作者、交互设计师及表现层实现者（不承担综合独审职责，不启动 B2～B4）。
+- **模型与平台选型**：任务指定 `Gemini Neon High`；实际平台选型 `Gemini 4 Neon (High)`；宿主机 `DESKTOP-SU4QKI6`（Windows 10）；会话 ID `3489611f-6faf-4811-9d0b-059ac0121f80`；额度经项目负责人确认可用，精确余额 `UNKNOWN`。
+- **负责人接手确认**：负责人确认自 `71d245a4d81159e6b84572ab9db6d12ab1bea7f1` 至本次接手未同步事项 `NONE`；正式接受 A 阶段新版钓鱼主页视觉成果（固定候选 `1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`），批准 B1～B4 分阶段路线，当前仅启动 B1 鱼护页面改造。
+- **已核验固定基线**：
+  - 远端 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（`PROJECT_CONTEXT.md` §5.0 指针未变）
+  - 远端 `origin/dev/fe-ui-002` B1 授权接手 HEAD：`71d245a4d81159e6b84572ab9db6d12ab1bea7f1`（本地已快进同步，0 ahead / 0 behind，工作区干净）
+  - A 阶段负责人确认归档：`effd2adf5ee6b8f3f3585fb901a175003a5bbbde`；A 阶段固定源码候选：`1f459f0d9e5bc94e2492c78d71e9f62d3b1ccfd2`
+  - 固定视觉设计基线：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（`reports/design/UI-001/concept/02-fish-keep-full-recovery.png` blob `a52deed8a985e804862e73a085187b177ded9e76`，SHA-256 `DB43C5B237B9B17998344CDD992EF318AE56B47E8719FE749298D2DBD3A5B6CD`；`08-style-guide-sheet.png` blob `9a774171321584aed373d8ca84fdb7e969ae4b11`，SHA-256 `B94FE804DD1D85B4C7C49F645958F29C5D01FA8198A3A6B3F7EC8D17A681D955`；均已实际图像读取）
+- **隔离工作区**：继续使用 `E:\idle-fishing-fe-ui-002`（分支 `dev/fe-ui-002`）。
+- **B1 封闭写入边界承诺**：仅修改 `WarehousePanel.ts`、`HealingArtLoader.ts`（仅增量注册 `wh_v2_*` 键），新增 `panels/warehouse-v2/`、`resources/ui/warehouse-v2/` 及 `.meta`、`tests/frontend/fe-ui-002/` 新增 B1 专项用例与独立入口、`reports/frontend/FE-UI-002/TASK.md`（追加）、`B1-REPORT.md`、`evidence/b1/`。严禁修改 `WarehouseBatchSellHelper.ts`、`ConfirmDialog.ts`、`CollectionPanel.ts`、`MainGameShellView.ts`、`FishingMainPanel.ts`、`GameTheme.ts`、`home-v2/`、`builder.json`、`resources.meta`、后端/契约/配置/脚本及既有测试。
