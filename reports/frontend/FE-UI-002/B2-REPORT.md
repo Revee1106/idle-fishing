@@ -279,3 +279,22 @@
 ### 停止声明
 
 本报告交付后即停止所有修改与运行，等待项目负责人亲自在微信开发者工具试玩并裁决最终视觉是否通过；未获新授权前绝不启动 B3、B4、综合独审、冻结、合并、创建 tag、真机调试、微信上传或发布。
+
+---
+
+## 9. 补证勘误与定点验证追加（`FE-UI-002-B2-SUPPLEMENT-01` · 2026-12-20）
+
+> 本节仅以追加方式记录依据主控授权归档 `e04f9639d552b4ff266386570a5916b9840a7c9f` 执行的定点测试补证与勘误，**原文 §1～§8 与旧证据完整保留以便历史追溯**；固定游戏源码候选保持 **`730ab2a518f823958b63da99888bd5cc35044550`**（0 改动）；原微信模拟器手工 `NOT_RUN` 项全部维持 `NOT_RUN`。
+
+### 9.1 `B2-OBS-01`（`B2-05`）库存上限描述勘误
+
+- **原报告 §5 边界说明表与 §6 `B2-05` 勘误**：原文表述自动化测试「验证买满 50 后的 `STOCK_LIMIT` 拒绝」与实际执行步骤存在偏差。实际原用例（`tests/frontend/fe-ui-002/fe-ui-002-b2-gear-shop.test.ts` 原 `L537` / 现 `L572–L574`）系直接派发超上限单笔请求 `{ type: 'BUY', offerId: 'offer.bait', quantity: '60' }`，由真实 BE-009 引擎返回 `STOCK_LIMIT` 且余额保持不变，并未先购满 50 个后再请求。按授权仅作勘误记录，不额外增做满库存实验；微信模拟器手工实测仍为 **`NOT_RUN`**。
+
+### 9.2 `B2-GAP-01`～`03` 定点测试补证汇总
+
+- **补证测试提交**：`16fded2af688f40bad4e6e63ec88967ef12fa211`（仅修改 `tests/frontend/fe-ui-002/fe-ui-002-b2-gear-shop.test.ts`；执行命令 `node tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs`，**`EXIT_CODE=0`**，**`9/9 PASS`**，未发现游戏源码或引擎缺陷）。
+- **`B2-GAP-01`（`B2-04` 首选鱼饵恢复）— 自动化 `PASS` / 微信手工 `NOT_RUN`**：移除原用例 6 的 `if` 跳过保护并新增独立隔离档 `SAVE-GAP01`；查明 BE-009 默认 `onInsufficient='STOP'`，测试合法执行 `SET_POLICIES` (`onInsufficient='FREE'`) 后买 1 饵 (`300→290`)、自然垂钓耗尽至 `0`（自动回落 `bait.free` 且保留 `preferredBaitId='bait.consumable'`，`gold=340` 含 `achievement.catch1 +50`）、强断言 0 库存 `RESTORE_PREFERRED_BAIT` 返回 `NO_BAIT` 且零扣款、合法补货 2 饵 (`340→320`) 后 `RESTORE_PREFERRED_BAIT` 成功切回 `bait.consumable`（活跃重抛扣 1 剩 1）。
+- **`B2-GAP-02`（`B2-06` 鱼护与鱼缸槽位逐档扩容）— 自动化 `PASS` / 微信手工 `warehouse.2` 与 `EXPAND_TANK_SLOTS` 维持 `NOT_RUN`**：分别在独立隔离档 `SAVE-GAP02-WH` 与 `SAVE-GAP02-SLOT` 通过合法垂钓售鱼（6 鱼）备资至 `671 金`，验证 `warehouse.0(8)→1(25,-100)→2(60,-250)` 与 `slot.0(1槽)→1(2槽,-100)→2(3槽,-220)` 全逐档成功、越级/重复/到顶拒绝（均 `NOT_NEXT_TIER` 且零扣款）、真实 `ShopPanel` 最高档禁用，并借 `BUY_TANK` 槽位探针（`NO_TANK_SLOT`）清晰区分 UI 推导、实际已建缸数（`0→1→2`）与引擎解锁槽位（`1→2→3`）。
+- **`B2-GAP-03`（`B2-07` 真实购买按钮连续点击）— 自动化 `PASS`**：严格区分 **UI 桩派发门禁**（同 `BtnBuyFive` 3 次点击仅 1 次 `BUY` + 中途切 `GEAR` 防串单 + 解锁重试）与 **真实 BE-009 引擎结算**（独立隔离档 `SAVE-GAP03-REAL`：真实 `ShopPanel` 在回执未返回前同按钮 2 次点击——`BtnBuyFive` 成功单次结算 `300→250`、库存 `0→5` + 重试 `250→240`；`BtnBuyOne` 余额不足 `40<45` 单次派发 `INSUFFICIENT_GOLD` 零扣款零发货；内联快捷按钮 `ShopQuickBuyOne_0` 2 次点击单次结算 `40→30`、库存 `6→7`）。
+- **详尽分账与脱敏原始日志**：见 [supplement-01/REPORT.md](evidence/b2/supplement-01/REPORT.md) 与 [b2-supplement-01-test-run.log](evidence/b2/supplement-01/b2-supplement-01-test-run.log)。
+

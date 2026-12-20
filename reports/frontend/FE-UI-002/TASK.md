@@ -330,3 +330,22 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - **封闭写入白名单**：仅 `tests/frontend/fe-ui-002/fe-ui-002-b2-gear-shop.test.ts`、必要时 `tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs`、`reports/frontend/FE-UI-002/TASK.md`（仅追加）、`reports/frontend/FE-UI-002/B2-REPORT.md`（仅追加）、`reports/frontend/FE-UI-002/evidence/b2/supplement-01/`（新增脱敏证据）。其余路径全部只读，严禁修改游戏源码、UI、美术、配置、旧证据或重新构建。
 - **待执行事项**：`B2-GAP-01`（首选鱼饵耗尽/回落/`NO_BAIT`/补货/恢复强断言补证）、`B2-GAP-02`（鱼护与鱼缸槽位按真实配置逐档扩容至最高档及越级/重复/超限拒绝补证）、`B2-GAP-03`（真实 `ShopPanel` 同按钮连点防重入与真实引擎结算区分补证）、`B2-OBS-01`（`STOCK_LIMIT` 60 请求报告勘误追加）。
 
+
+## DELIVERY-B2-SUPPLEMENT-01 · 2026-12-20 23:06 Asia/Taipei（FE-UI-002-B2-SUPPLEMENT-01 补证与勘误交付）
+
+- **交付状态**：补证测试与勘误报告已全部完成并同步远端；交付即停，等待主控预审复核及项目负责人最终裁决（未自行宣布 B2 正式验收通过）。
+- **关键完整 SHA**：
+  - 固定游戏源码候选（零改动）：`730ab2a518f823958b63da99888bd5cc35044550`
+  - 原 B2 交付基线：`1f34f424ebc1018199f830c0b5ff70fc6434c73f`
+  - 补证授权基线：`e04f9639d552b4ff266386570a5916b9840a7c9f`
+  - 补证接手登记：`266ca2f3ee2108803a09645ba2e50f8806dec85c`
+  - 补证测试提交：`16fded2af688f40bad4e6e63ec88967ef12fa211`（仅修改 `tests/frontend/fe-ui-002/fe-ui-002-b2-gear-shop.test.ts`）
+- **实测结果**：执行 `node tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs`：**`EXIT_CODE=0`**、**`9/9 PASS`**（`0 fail`, `0 skipped`, `579.31 ms`）；未发现实际游戏源码或引擎缺陷。
+  - `B2-GAP-01`（`B2-04`）：自动化 **`PASS`**（移除 `if` 跳过，独立档 `SAVE-GAP01` 合法配置 `onInsufficient='FREE'` 实测耗尽→回落 `bait.free`→保留首选→`NO_BAIT` 零扣款→合法补货→`RESTORE_PREFERRED_BAIT` 成功）；微信模拟器手工维持 `NOT_RUN`。
+  - `B2-GAP-02`（`B2-06`）：自动化 **`PASS`**（独立档 `SAVE-GAP02-WH` 与 `SAVE-GAP02-SLOT` 合法售鱼备资 `671 金`，覆盖 `warehouse.0→1→2` 与 `slot.0→1→2` 逐档升顶、越级/重复/到顶拒绝及 UI 推导/已建缸数/引擎解锁槽位三者区分）；微信模拟器手工 `warehouse.2` 与 `EXPAND_TANK_SLOTS` 维持 `NOT_RUN`。
+  - `B2-GAP-03`（`B2-07`）：自动化 **`PASS`**（严格区分 UI 桩同按钮 3 连点派发门禁与独立档 `SAVE-GAP03-REAL` 真实 `ShopPanel` + 真实 BE-009 引擎成功/拒绝/重试/内联快捷按钮 2 连点单次结算）。
+  - `B2-OBS-01`（`B2-05`）：仅勘误 **`PASS`**（在 `B2-REPORT.md` §9 与 `evidence/b2/supplement-01/REPORT.md` 如实澄清原用例 `L572` 直接请求 `quantity: '60'` 触发 `STOCK_LIMIT`，保留原记录，微信手工维持 `NOT_RUN`）。
+- **交付材料**：[evidence/b2/supplement-01/REPORT.md](evidence/b2/supplement-01/REPORT.md)、[evidence/b2/supplement-01/b2-supplement-01-test-run.log](evidence/b2/supplement-01/b2-supplement-01-test-run.log)、`B2-REPORT.md` §9 勘误与追加说明、本事件。
+- **零越界与停止声明**：相对原交付基线 `1f34f424` 全部差异严格位于封闭白名单；游戏源码、UI、美术、配置、业务规则、构建脚本及旧证据 0 改动；未重新构建，未启动 B3/B4/综合独审/冻结/合并/tag/上传/发布。
+
+
