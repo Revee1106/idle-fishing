@@ -132,12 +132,12 @@
 
 ## 7. 原始脱敏日志与证据指纹清单
 
-- **脱敏原始日志**：[b2-supplement-01-test-run.log](b2-supplement-01-test-run.log)（仅将本机工作区绝对路径替换为 `<WORKTREE_ROOT>`，无 AppID、无凭证、无个人路径、无真实存档）。
+- **脱敏原始日志**：[b2-supplement-01-test-run.txt](b2-supplement-01-test-run.txt)（仅将本机工作区绝对路径替换为 `<WORKTREE_ROOT>`，无 AppID、无凭证、无个人路径、无真实存档；因仓库 `.gitignore` 忽略 `*.log`，故采用 `.txt` 扩展名入库以确保远端可直接读回）。
 
 | 文件路径（相对仓库根） | 大小 (B) | SHA-256 |
 |---|---:|---|
 | `tests/frontend/fe-ui-002/fe-ui-002-b2-gear-shop.test.ts`（`16fded2a`） | 50,021 | `55A80BCA7C79C1E807FC23495C474E868B7792CBF5BC9223A7B39AABC6F6ECB0` |
-| `reports/frontend/FE-UI-002/evidence/b2/supplement-01/b2-supplement-01-test-run.log` | 3,741 | `F5975311867696C5CFFA1C238BABEC8D40E4BCF2F7388C72C0E3E56DCC36222E` |
+| `reports/frontend/FE-UI-002/evidence/b2/supplement-01/b2-supplement-01-test-run.txt` | 3,741 | `F5975311867696C5CFFA1C238BABEC8D40E4BCF2F7388C72C0E3E56DCC36222E` |
 
 ### 零越界与停止声明
 

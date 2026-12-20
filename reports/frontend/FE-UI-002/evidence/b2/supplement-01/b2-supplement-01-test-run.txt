@@ -1,0 +1,39 @@
+# FE-UI-002-B2-SUPPLEMENT-01 Sanitized Test Execution Log
+# Executed At: 2026-12-20 23:04:28 Asia/Taipei -> 2026-12-20 23:04:32 Asia/Taipei
+# Command: node tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs
+# Fixed Game Source SHA: 730ab2a518f823958b63da99888bd5cc35044550
+# Supplement Test Commit SHA: 16fded2af688f40bad4e6e63ec88967ef12fa211
+# Exit Code: 0
+# Sanitization: replaced local workspace root path with <WORKTREE_ROOT>
+# ====================================================================
+
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+[B2-GAP-03][UI-STUB] sameButton=BtnBuyFive inputs=3 dispatched=1 cmd={"type":"BUY","offerId":"offer.bait","quantity":"5"}
+[B2-GAP-01][SAVE-GAP01] policy=FREE buy1=300->290 ticks=2 depletedStock=0 fallback=bait.free preferred=bait.consumable goldAfterDeplete=340 noBaitErr=NO_BAIT restock2=340->320 stockBeforeRestore=2 restored=bait.consumable stockAfterRecast=1
+[B2-GAP-02][SAVE-GAP02-WH] legalFunds=671 (sold=6) wh0(8)->skip2:NOT_NEXT_TIER->wh1(-100,571,cap=25)->dup1:NOT_NEXT_TIER->wh2(-250,321,cap=60)->maxRep2:NOT_NEXT_TIER btnMaxDisabled=true
+[B2-GAP-02][SAVE-GAP02-SLOT] legalFunds=671 (sold=6) slot0(unlocked=1,built=0)->probeS2:NO_TANK_SLOT->skip2:NOT_NEXT_TIER->slot1(-100,571,unlocked=2,built=0)->dup1:NOT_NEXT_TIER->buildS2(-30,541,built=1)->probeS3:NO_TANK_SLOT->slot2(-220,321,unlocked=3,built=1)->buildS3(-30,291,built=2)->probeS4:NO_TANK_SLOT->maxRep2:NOT_NEXT_TIER btnMaxDisabled=true
+[B2-GAP-03][SAVE-GAP03-REAL] successTap=2->dispatch=1(300->250,stock=0->5) retry1(250->240,stock=5->6) rejectTap=2->dispatch=1(INSUFFICIENT_GOLD,gold=40,owned=false) quickTap=2->dispatch=1(40->30,stock=6->7)
+▶ FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite
+  ✔ B2-01/08: all 27 gear-v2 & shop-v2 PNGs and Cocos .meta files are valid, globally unique UUIDs, compact budget (33.217ms)
+  ✔ Isolation: zero forbidden dev/hidden/ad tokens in modified and new B2 UI scripts (2.1204ms)
+  ✔ B2-02/03/04 pure helpers: cutaway, icons, spot sanitization, unlock states, and bait/offer descriptions (0.7627ms)
+  ✔ B2-02/03/05/07 controlled guards: browse no-dispatch, leave reset, double-tap & mid-flight switch protection (7.9216ms)
+  ✔ B2-04/05/06/07 real BE-009 E2E: shop buy, errors, expansions, gear apply, home fishing, warehouse, zero A/B1 regression (99.7261ms)
+  ✔ B2-03/04/06 isolated real-engine boundary checks: UNLOCK_REGION, CHANGE_REGION, EXPAND_TANK_SLOTS (0->1->2 + max), RESTORE_PREFERRED_BAIT (43.4081ms)
+  ✔ B2-GAP-01 (B2-04): dedicated isolated real-engine preferred bait deplete -> free fallback -> NO_BAIT -> restock -> restore (25.8836ms)
+  ✔ B2-GAP-02 (B2-06): full tier-by-tier EXPAND_WAREHOUSE (0->1->2 max) and EXPAND_TANK_SLOTS (0->1->2 max) with legal funds (109.2924ms)
+  ✔ B2-GAP-03 (B2-07): real ShopPanel rapid same-button double-tap with real BE-009 engine settlement (success, reject, retry) (16.71ms)
+✔ FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite (340.6267ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 579.3091

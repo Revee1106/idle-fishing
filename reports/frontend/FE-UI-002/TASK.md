@@ -347,5 +347,6 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - `B2-OBS-01`（`B2-05`）：仅勘误 **`PASS`**（在 `B2-REPORT.md` §9 与 `evidence/b2/supplement-01/REPORT.md` 如实澄清原用例 `L572` 直接请求 `quantity: '60'` 触发 `STOCK_LIMIT`，保留原记录，微信手工维持 `NOT_RUN`）。
 - **交付材料**：[evidence/b2/supplement-01/REPORT.md](evidence/b2/supplement-01/REPORT.md)、[evidence/b2/supplement-01/b2-supplement-01-test-run.log](evidence/b2/supplement-01/b2-supplement-01-test-run.log)、`B2-REPORT.md` §9 勘误与追加说明、本事件。
 - **零越界与停止声明**：相对原交付基线 `1f34f424` 全部差异严格位于封闭白名单；游戏源码、UI、美术、配置、业务规则、构建脚本及旧证据 0 改动；未重新构建，未启动 B3/B4/综合独审/冻结/合并/tag/上传/发布。
+- **日志入库路径补充**：因 `.gitignore` 忽略 `*.log`，脱敏原始测试日志（`3,741 B`，SHA-256 `F5975311867696C5CFFA1C238BABEC8D40E4BCF2F7388C72C0E3E56DCC36222E`）已以 [evidence/b2/supplement-01/b2-supplement-01-test-run.txt](evidence/b2/supplement-01/b2-supplement-01-test-run.txt) 正式入库远端。
 
 
