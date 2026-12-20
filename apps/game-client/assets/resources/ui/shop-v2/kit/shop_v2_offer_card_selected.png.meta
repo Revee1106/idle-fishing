@@ -1,0 +1,89 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "893c7f35-2184-47e2-ae47-a6e6f83b80f7",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "893c7f35-2184-47e2-ae47-a6e6f83b80f7@6c48a",
+      "displayName": "shop_v2_offer_card_selected",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "893c7f35-2184-47e2-ae47-a6e6f83b80f7",
+        "visible": false
+      },
+      "ver": "1.0.26",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "893c7f35-2184-47e2-ae47-a6e6f83b80f7@f9941",
+      "displayName": "shop_v2_offer_card_selected",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 88,
+        "height": 88,
+        "rawWidth": 88,
+        "rawHeight": 88,
+        "borderTop": 24,
+        "borderBottom": 24,
+        "borderLeft": 24,
+        "borderRight": 24,
+        "packable": true,
+        "pixelsToUnits": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [],
+          "indexes": [],
+          "uv": [],
+          "nuv": [],
+          "minPos": {},
+          "maxPos": {}
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "893c7f35-2184-47e2-ae47-a6e6f83b80f7@6c48a",
+        "atlasUuid": "",
+        "trimType": "none"
+      },
+      "ver": "1.0.11",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "893c7f35-2184-47e2-ae47-a6e6f83b80f7@6c48a",
+    "compressSettings": {}
+  }
+}

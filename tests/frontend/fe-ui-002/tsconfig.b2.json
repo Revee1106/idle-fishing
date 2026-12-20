@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": "../../..",
+    "paths": {
+      "cc": ["./tests/frontend/fe-ui-002/cc-test-shim-v2.d.ts"]
+    },
+    "outDir": "./.compiled-b2",
+    "rootDir": "../../..",
+    "types": ["node"]
+  },
+  "include": [
+    "./cc-test-shim-v2.d.ts",
+    "./fe-ui-002-b2-gear-shop.test.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/GearAndRegionPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/ShopPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/gear-v2/GearV2LayoutSpec.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/gear-v2/GearV2Components.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/shop-v2/ShopV2LayoutSpec.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/shop-v2/ShopV2Components.ts",
+    "../../../apps/game-client/assets/scripts/ui/MainGameShellView.ts"
+  ]
+}

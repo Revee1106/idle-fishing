@@ -109,7 +109,34 @@ export type HealingArtKey =
   | 'wh_v2_pill_gold'
   | 'wh_v2_pill_coral'
   | 'wh_v2_pill_disabled'
-  | 'wh_v2_aura_variant';
+  | 'wh_v2_aura_variant'
+  | 'gear_v2_cutaway_pond'
+  | 'gear_v2_cutaway_river'
+  | 'gear_v2_rod_basic'
+  | 'gear_v2_rod_plus'
+  | 'gear_v2_line_basic'
+  | 'gear_v2_line_plus'
+  | 'gear_v2_bait_free'
+  | 'gear_v2_stage_card'
+  | 'gear_v2_row_card'
+  | 'gear_v2_row_card_draft'
+  | 'gear_v2_icon_well'
+  | 'gear_v2_region_pin'
+  | 'gear_v2_spot_pill_active'
+  | 'gear_v2_spot_pill_idle'
+  | 'gear_v2_admit_ok'
+  | 'gear_v2_admit_fail'
+  | 'shop_v2_awning_header'
+  | 'shop_v2_bait_worm'
+  | 'shop_v2_bait_lure'
+  | 'shop_v2_expand_basket'
+  | 'shop_v2_expand_tank'
+  | 'shop_v2_offer_card'
+  | 'shop_v2_offer_card_selected'
+  | 'shop_v2_tag_mint'
+  | 'shop_v2_tag_linen'
+  | 'shop_v2_tag_coral'
+  | 'shop_v2_gold_pill';
 
 const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   bg_pond_scene: 'ui/bg/bg_pond_scene/spriteFrame',
@@ -214,6 +241,33 @@ const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   wh_v2_pill_coral: 'ui/warehouse-v2/kit/wh_v2_pill_coral/spriteFrame',
   wh_v2_pill_disabled: 'ui/warehouse-v2/kit/wh_v2_pill_disabled/spriteFrame',
   wh_v2_aura_variant: 'ui/warehouse-v2/kit/wh_v2_aura_variant/spriteFrame',
+  gear_v2_cutaway_pond: 'ui/gear-v2/bg/gear_v2_cutaway_pond/spriteFrame',
+  gear_v2_cutaway_river: 'ui/gear-v2/bg/gear_v2_cutaway_river/spriteFrame',
+  gear_v2_rod_basic: 'ui/gear-v2/icons/gear_v2_rod_basic/spriteFrame',
+  gear_v2_rod_plus: 'ui/gear-v2/icons/gear_v2_rod_plus/spriteFrame',
+  gear_v2_line_basic: 'ui/gear-v2/icons/gear_v2_line_basic/spriteFrame',
+  gear_v2_line_plus: 'ui/gear-v2/icons/gear_v2_line_plus/spriteFrame',
+  gear_v2_bait_free: 'ui/gear-v2/icons/gear_v2_bait_free/spriteFrame',
+  gear_v2_stage_card: 'ui/gear-v2/kit/gear_v2_stage_card/spriteFrame',
+  gear_v2_row_card: 'ui/gear-v2/kit/gear_v2_row_card/spriteFrame',
+  gear_v2_row_card_draft: 'ui/gear-v2/kit/gear_v2_row_card_draft/spriteFrame',
+  gear_v2_icon_well: 'ui/gear-v2/kit/gear_v2_icon_well/spriteFrame',
+  gear_v2_region_pin: 'ui/gear-v2/kit/gear_v2_region_pin/spriteFrame',
+  gear_v2_spot_pill_active: 'ui/gear-v2/kit/gear_v2_spot_pill_active/spriteFrame',
+  gear_v2_spot_pill_idle: 'ui/gear-v2/kit/gear_v2_spot_pill_idle/spriteFrame',
+  gear_v2_admit_ok: 'ui/gear-v2/kit/gear_v2_admit_ok/spriteFrame',
+  gear_v2_admit_fail: 'ui/gear-v2/kit/gear_v2_admit_fail/spriteFrame',
+  shop_v2_awning_header: 'ui/shop-v2/bg/shop_v2_awning_header/spriteFrame',
+  shop_v2_bait_worm: 'ui/shop-v2/icons/shop_v2_bait_worm/spriteFrame',
+  shop_v2_bait_lure: 'ui/shop-v2/icons/shop_v2_bait_lure/spriteFrame',
+  shop_v2_expand_basket: 'ui/shop-v2/icons/shop_v2_expand_basket/spriteFrame',
+  shop_v2_expand_tank: 'ui/shop-v2/icons/shop_v2_expand_tank/spriteFrame',
+  shop_v2_offer_card: 'ui/shop-v2/kit/shop_v2_offer_card/spriteFrame',
+  shop_v2_offer_card_selected: 'ui/shop-v2/kit/shop_v2_offer_card_selected/spriteFrame',
+  shop_v2_tag_mint: 'ui/shop-v2/kit/shop_v2_tag_mint/spriteFrame',
+  shop_v2_tag_linen: 'ui/shop-v2/kit/shop_v2_tag_linen/spriteFrame',
+  shop_v2_tag_coral: 'ui/shop-v2/kit/shop_v2_tag_coral/spriteFrame',
+  shop_v2_gold_pill: 'ui/shop-v2/kit/shop_v2_gold_pill/spriteFrame',
 };
 
 export function resolveSpeciesArtKey(speciesId: string): HealingArtKey {

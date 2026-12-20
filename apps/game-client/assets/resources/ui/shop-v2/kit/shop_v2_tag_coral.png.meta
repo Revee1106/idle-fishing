@@ -1,0 +1,89 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "21a9d70c-2c5b-4cac-a4b5-1e2b030ea807",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "21a9d70c-2c5b-4cac-a4b5-1e2b030ea807@6c48a",
+      "displayName": "shop_v2_tag_coral",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "21a9d70c-2c5b-4cac-a4b5-1e2b030ea807",
+        "visible": false
+      },
+      "ver": "1.0.26",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "21a9d70c-2c5b-4cac-a4b5-1e2b030ea807@f9941",
+      "displayName": "shop_v2_tag_coral",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 64,
+        "height": 34,
+        "rawWidth": 64,
+        "rawHeight": 34,
+        "borderTop": 12,
+        "borderBottom": 12,
+        "borderLeft": 16,
+        "borderRight": 16,
+        "packable": true,
+        "pixelsToUnits": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [],
+          "indexes": [],
+          "uv": [],
+          "nuv": [],
+          "minPos": {},
+          "maxPos": {}
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "21a9d70c-2c5b-4cac-a4b5-1e2b030ea807@6c48a",
+        "atlasUuid": "",
+        "trimType": "none"
+      },
+      "ver": "1.0.11",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "21a9d70c-2c5b-4cac-a4b5-1e2b030ea807@6c48a",
+    "compressSettings": {}
+  }
+}

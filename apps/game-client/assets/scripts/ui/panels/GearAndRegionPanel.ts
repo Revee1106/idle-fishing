@@ -1,12 +1,16 @@
 /**
- * FE-UI-001 Fresh Healing Illustration Gear, Spot & Region Prep Panel (Checkpoint B).
+ * FE-UI-002 B2 High-Fidelity Watercolor Gear, Spot & Region Prep Panel.
  *
- * Uses strictly official `regions()`, `inventory()`, `equipmentCatalog()`, and
- * `admission(selection)` projections:
- * - Visual region & water-depth preview matching approved UI-001 design (`07-gear-spot-prep`)
- * - Authentic unlock status & live backend admission check without client rule duplication
- * - Never auto-substitutes an illegal target; submits `CHANGE_SELECTION`,
- *   `CHANGE_REGION`, `UNLOCK_REGION`, or `RESTORE_PREFERRED_BAIT`.
+ * Visually restored to UI-001 `concept/07-gear-spot-prep.png` and harmonized with
+ * the accepted Phase A Fishing Home and Phase B1 Fish Keep pages.
+ *
+ * Preserves strictly official `regions()`, `inventory()`, `equipmentCatalog()`,
+ * and `admission(selection)` projections without duplicating backend rules:
+ * - Interactive isometric water-layer cutaway with clickable spot bobber pins
+ * - Distinct "当前生效" vs "待应用" vs "未拥有" visual badges
+ * - Region unlock states (`已解锁` / `可解锁` / `暂未满足`) & live `UNLOCK_REGION`
+ * - Resets stale unapplied draft on leave/re-enter and live selection updates
+ * - Local command re-entrancy guard prevents duplicate dispatches on rapid taps
  * - Preserves `BtnCycleRod`, `BtnCycleLine`, `BtnCycleBait`, `BtnCycleRegion`,
  *   `BtnCyclePos`, `BtnApplySelection`, `BtnUnlockRegion`, `BtnGearRestoreBait`,
  *   and `getSummarySnapshot()` invariants.
@@ -18,6 +22,7 @@ import type { ShellViewState } from '../../app/FormalAppController';
 import {
   createLabel,
   createLayoutContainer,
+  createPanel,
   createUiNode,
 } from '../CodeFirstFactory';
 import { HEALING_COLORS, localizeKey } from '../GameTheme';
@@ -27,22 +32,31 @@ import {
   type GamePanel,
   type PanelHostContext,
 } from './PanelTypes';
-import type { HealingArtKey, HealingArtLoader } from './ui-kit/HealingArtLoader';
+import type { HealingArtLoader } from './ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
   createHealingButton,
-  createHealingCard,
   type HealingButtonHandle,
-  type HealingCardHandle,
 } from './ui-kit/HealingComponents';
+import {
+  createGearV2EquipRow,
+  createGearV2SpotPin,
+  type GearV2EquipRowWidgets,
+  type GearV2SpotPinHandle,
+} from './gear-v2/GearV2Components';
+import {
+  formatBaitStockLine,
+  GEAR_V2_LAYOUT,
+  isDraftDifferentFromLive,
+  resolveCutawayArtKey,
+  resolveGearArtKey,
+  resolveRegionUnlockUiState,
+  resolveSpotPinCoord,
+  sanitizeDraftForRegions,
+  selectionKey,
+} from './gear-v2/GearV2LayoutSpec';
 
-interface GearRowWidgets {
-  readonly card: HealingCardHandle;
-  readonly iconSprite: Sprite;
-  readonly titleLabel: Label;
-  readonly specLabel: Label;
-  readonly btnCycle: HealingButtonHandle;
-}
+const MAX_SPOT_PINS = 4;
 
 export class GearAndRegionPanel implements GamePanel {
   readonly id = 'gear' as const;
@@ -50,14 +64,15 @@ export class GearAndRegionPanel implements GamePanel {
   private readonly ctx: PanelHostContext;
   private readonly artLoader: HealingArtLoader | null;
 
-  private readonly regionCard: HealingCardHandle;
+  private readonly paperBgSprite: Sprite;
+  private readonly stageCardNode: Node;
+  private readonly stageCardBg: Sprite;
+  private readonly regionPinBg: Sprite;
   private readonly regionTitleLabel: Label;
   private readonly regionStatusLabel: Label;
-  private readonly regionThumbSprite: Sprite;
-  private readonly spotWellCard: HealingCardHandle;
-  private readonly spotTitleLabel: Label;
-  private readonly spotSpecLabel: Label;
-  private readonly admissionPill: HealingCardHandle;
+  private readonly cutawaySprite: Sprite;
+  private readonly spotPins: GearV2SpotPinHandle[] = [];
+  private readonly admissionBg: Sprite;
   private readonly admissionLabel: Label;
   private readonly admissionReasonLabel: Label;
 
@@ -65,27 +80,47 @@ export class GearAndRegionPanel implements GamePanel {
   private readonly btnUnlockRegion: HealingButtonHandle;
   private readonly btnCyclePosition: HealingButtonHandle;
 
-  private readonly rodRow: GearRowWidgets;
-  private readonly lineRow: GearRowWidgets;
-  private readonly baitRow: GearRowWidgets;
+  private readonly rodRow: GearV2EquipRowWidgets;
+  private readonly lineRow: GearV2EquipRowWidgets;
+  private readonly baitRow: GearV2EquipRowWidgets;
 
   private readonly btnApplySelection: HealingButtonHandle;
   private readonly btnRestoreBait: HealingButtonHandle;
 
-  private readonly summaryCard: HealingCardHandle;
+  private readonly summaryCardBg: Sprite;
   private readonly summaryLiveLabel: Label;
   private readonly summaryHintLabel: Label;
 
   private draft: Selection | null = null;
   private lastLiveSelectionKey = '';
   private lastState: ShellViewState | null = null;
+  private localCommandInFlight = false;
   private unsubArt: (() => void) | null = null;
+  private unsubRouter: (() => void) | null = null;
   private disposed = false;
 
   constructor(ctx: PanelHostContext) {
     this.ctx = ctx;
     this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.node = createUiNode('GearAndRegionPanel', PANEL_WIDTH, PANEL_HEIGHT);
+
+    // 0. Full-bleed warm handmade cream paper backing (matches B1 Fish Keep)
+    const paperNode = createPanel(
+      'GearPaperBg',
+      PANEL_WIDTH + 20,
+      PANEL_HEIGHT + 40,
+      new Color(250, 245, 232, 255),
+      ctx.assets.whiteFrame
+    );
+    this.paperBgSprite = paperNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.paperBgSprite,
+      this.artLoader?.getFrame('wh_v2_panel_paper') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(250, 245, 232, 255),
+      false
+    );
+    this.node.addChild(paperNode);
 
     const { node: col, layout: colLayout } = createLayoutContainer(
       'GearCol',
@@ -98,175 +133,223 @@ export class GearAndRegionPanel implements GamePanel {
     );
     this.node.addChild(col);
 
-    // 1. Region, Spot Preview & Live Admission Card
-    this.regionCard = createHealingCard('GearRegionCard', 676, 310, ctx.assets, this.artLoader, 'CREAM');
+    // 1. V1 Isometric Water-Layer Cutaway Stage Card (region pin + bobbers + admission pill)
+    this.stageCardNode = createPanel(
+      'GearRegionCard',
+      GEAR_V2_LAYOUT.stageCardWidth,
+      GEAR_V2_LAYOUT.stageCardHeight,
+      new Color(253, 249, 239, 255),
+      ctx.assets.whiteFrame
+    );
+    this.stageCardBg = this.stageCardNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.stageCardBg,
+      this.artLoader?.getFrame('gear_v2_stage_card') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(253, 249, 239, 255),
+      true
+    );
+
+    // Pinned paper region plaque (top-left, V1 `清溪河湾` pin style)
+    const pinNode = createPanel('GearRegionPin', 236, 46, new Color(244, 235, 214, 255), ctx.assets.whiteFrame);
+    pinNode.setPosition(-198, 152, 0);
+    this.regionPinBg = pinNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.regionPinBg,
+      this.artLoader?.getFrame('gear_v2_region_pin') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(244, 235, 214, 255),
+      true
+    );
     const { node: rTitleNode, label: rTitle } = createLabel('GearRegionTitle', '钓场准备', {
-      fontSize: 23,
-      width: 240,
+      fontSize: 22,
+      width: 214,
       height: 32,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    rTitleNode.setPosition(-202, 122, 0);
+    pinNode.addChild(rTitleNode);
     this.regionTitleLabel = rTitle;
-    this.regionCard.node.addChild(rTitleNode);
+    this.stageCardNode.addChild(pinNode);
 
     const { node: rStatNode, label: rStat } = createLabel('GearRegionStatus', '', {
-      fontSize: 16,
-      width: 240,
-      height: 24,
+      fontSize: 15,
+      width: 236,
+      height: 22,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.mintDeep,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    rStatNode.setPosition(-202, 94, 0);
+    rStatNode.setPosition(-198, 118, 0);
     this.regionStatusLabel = rStat;
-    this.regionCard.node.addChild(rStatNode);
+    this.stageCardNode.addChild(rStatNode);
 
     this.btnCycleRegion = createHealingButton(
       'BtnCycleRegion',
       '切换地区 ▸',
-      146,
-      46,
+      138,
+      44,
       'NEUTRAL',
       ctx.assets,
       () => this.cycleRegion(),
-      17,
+      16,
       this.artLoader
     );
-    this.btnCycleRegion.node.setPosition(86, 112, 0);
-    this.regionCard.node.addChild(this.btnCycleRegion.node);
+    this.btnCycleRegion.node.setPosition(34, 150, 0);
+    this.stageCardNode.addChild(this.btnCycleRegion.node);
 
     this.btnUnlockRegion = createHealingButton(
       'BtnUnlockRegion',
       '已解锁',
-      154,
-      46,
+      142,
+      44,
       'MINT',
       ctx.assets,
       () => this.unlockSelectedRegion(),
-      17,
+      16,
       this.artLoader
     );
-    this.btnUnlockRegion.node.setPosition(244, 112, 0);
-    this.regionCard.node.addChild(this.btnUnlockRegion.node);
-
-    // Illustrated Region Thumbnail + Spot Card
-    const thumbNode = createUiNode('GearRegionThumb', 194, 112);
-    thumbNode.setPosition(-224, 12, 0);
-    this.regionThumbSprite = thumbNode.addComponent(Sprite);
-    this.regionThumbSprite.type = Sprite.Type.SIMPLE;
-    this.regionThumbSprite.sizeMode = Sprite.SizeMode.CUSTOM;
-    applyHealingSprite(
-      this.regionThumbSprite,
-      this.artLoader?.getFrame('bg_pond_scene') ?? null,
-      ctx.assets.whiteFrame,
-      HEALING_COLORS.skyPastel,
-      false
-    );
-    this.regionCard.node.addChild(thumbNode);
-
-    this.spotWellCard = createHealingCard('GearSpotWellCard', 436, 112, ctx.assets, this.artLoader, 'WELL');
-    this.spotWellCard.node.setPosition(104, 12, 0);
-    const { node: spTitleNode, label: spTitle } = createLabel('GearSpotTitle', '钓位：-', {
-      fontSize: 20,
-      width: 248,
-      height: 30,
-      color: HEALING_COLORS.espressoInk,
-      overflow: Label.Overflow.SHRINK,
-      isBold: true,
-    });
-    spTitleNode.setPosition(-78, 22, 0);
-    this.spotTitleLabel = spTitle;
-    this.spotWellCard.node.addChild(spTitleNode);
-
-    const { node: spSpecNode, label: spSpec } = createLabel('GearSpotSpec', '-', {
-      fontSize: 16,
-      width: 248,
-      height: 44,
-      color: HEALING_COLORS.mutedInk,
-      overflow: Label.Overflow.SHRINK,
-    });
-    spSpecNode.setPosition(-78, -20, 0);
-    this.spotSpecLabel = spSpec;
-    this.spotWellCard.node.addChild(spSpecNode);
+    this.btnUnlockRegion.node.setPosition(182, 150, 0);
+    this.stageCardNode.addChild(this.btnUnlockRegion.node);
 
     this.btnCyclePosition = createHealingButton(
       'BtnCyclePos',
       '切换钓位 ▸',
-      152,
-      46,
+      118,
+      44,
       'NEUTRAL',
       ctx.assets,
       () => this.cyclePosition(),
-      17,
+      15,
       this.artLoader
     );
-    this.btnCyclePosition.node.setPosition(128, 0, 0);
-    this.spotWellCard.node.addChild(this.btnCyclePosition.node);
-    this.regionCard.node.addChild(this.spotWellCard.node);
+    this.btnCyclePosition.node.setPosition(264, 112, 0);
+    this.stageCardNode.addChild(this.btnCyclePosition.node);
 
-    // Live Backend Admission Strip
-    this.admissionPill = createHealingCard('GearAdmissionPill', 644, 78, ctx.assets, this.artLoader, 'PILL');
-    this.admissionPill.node.setPosition(0, -100, 0);
+    // Centered Isometric Water Cutaway Diorama (504 x 288, exact 560x320 ratio!)
+    const cutawayNode = createUiNode(
+      'GearRegionCutaway',
+      GEAR_V2_LAYOUT.cutawayWidth,
+      GEAR_V2_LAYOUT.cutawayHeight
+    );
+    cutawayNode.setPosition(0, 14, 0);
+    this.cutawaySprite = cutawayNode.addComponent(Sprite);
+    this.cutawaySprite.type = Sprite.Type.SIMPLE;
+    this.cutawaySprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    applyHealingSprite(
+      this.cutawaySprite,
+      this.artLoader?.getFrame('gear_v2_cutaway_pond') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(220, 238, 240, 255),
+      false
+    );
+    this.stageCardNode.addChild(cutawayNode);
+
+    // Clickable interactive bobber pins overlaid on the water surface
+    for (let i = 0; i < MAX_SPOT_PINS; i += 1) {
+      const pin = createGearV2SpotPin(`GearSpotPin_${i}`, ctx.assets, this.artLoader, () => {
+        this.selectPositionByIndex(i);
+      });
+      pin.node.active = false;
+      this.spotPins.push(pin);
+      cutawayNode.addChild(pin.node);
+    }
+
+    // Live Backend Admission Strip (bottom of stage card)
+    const admitNode = createPanel('GearAdmissionPill', 636, 62, new Color(223, 245, 234, 255), ctx.assets.whiteFrame);
+    admitNode.setPosition(0, -148, 0);
+    this.admissionBg = admitNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.admissionBg,
+      this.artLoader?.getFrame('gear_v2_admit_ok') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(223, 245, 234, 255),
+      true
+    );
     const { node: adTitleNode, label: adTitle } = createLabel('GearAdmissionTitle', '准入检查中…', {
       fontSize: 18,
-      width: 616,
-      height: 28,
+      width: 604,
+      height: 26,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.mintDeep,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    adTitleNode.setPosition(0, 16, 0);
+    adTitleNode.setPosition(0, 13, 0);
     this.admissionLabel = adTitle;
-    this.admissionPill.node.addChild(adTitleNode);
+    admitNode.addChild(adTitleNode);
 
     const { node: adReasonNode, label: adReason } = createLabel('GearAdmissionReason', '', {
-      fontSize: 16,
-      width: 616,
-      height: 28,
+      fontSize: 15,
+      width: 604,
+      height: 22,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
     });
-    adReasonNode.setPosition(0, -14, 0);
+    adReasonNode.setPosition(0, -13, 0);
     this.admissionReasonLabel = adReason;
-    this.admissionPill.node.addChild(adReasonNode);
-    this.regionCard.node.addChild(this.admissionPill.node);
-    col.addChild(this.regionCard.node);
+    admitNode.addChild(adReasonNode);
+    this.stageCardNode.addChild(admitNode);
 
-    // 2. Three Equipment Cards (Rod, Line, Bait)
-    this.rodRow = this.createEquipmentRow('GearRodCard', 'BtnCycleRod', '更换钓竿 ▸', 'icon_nav_home', () => this.cycleItem('ROD'));
-    this.lineRow = this.createEquipmentRow('GearLineCard', 'BtnCycleLine', '更换鱼线 ▸', 'icon_nav_gear', () => this.cycleItem('LINE'));
-    this.baitRow = this.createEquipmentRow('GearBaitCard', 'BtnCycleBait', '更换鱼饵 ▸', 'icon_bait', () => this.cycleItem('BAIT'));
-    col.addChild(this.rodRow.card.node);
-    col.addChild(this.lineRow.card.node);
-    col.addChild(this.baitRow.card.node);
+    col.addChild(this.stageCardNode);
 
-    // 3. Apply & Restore Row
+    // 2. Three Watercolor Equipment Rows (Rod, Line, Bait)
+    this.rodRow = createGearV2EquipRow({
+      cardName: 'GearRodCard',
+      btnName: 'BtnCycleRod',
+      btnLabel: '更换 ▸',
+      initialIconKey: 'gear_v2_rod_basic',
+      assets: ctx.assets,
+      artLoader: this.artLoader,
+      onCycle: () => this.cycleItem('ROD'),
+    });
+    this.lineRow = createGearV2EquipRow({
+      cardName: 'GearLineCard',
+      btnName: 'BtnCycleLine',
+      btnLabel: '更换 ▸',
+      initialIconKey: 'gear_v2_line_basic',
+      assets: ctx.assets,
+      artLoader: this.artLoader,
+      onCycle: () => this.cycleItem('LINE'),
+    });
+    this.baitRow = createGearV2EquipRow({
+      cardName: 'GearBaitCard',
+      btnName: 'BtnCycleBait',
+      btnLabel: '更换 ▸',
+      initialIconKey: 'gear_v2_bait_free',
+      assets: ctx.assets,
+      artLoader: this.artLoader,
+      onCycle: () => this.cycleItem('BAIT'),
+    });
+    col.addChild(this.rodRow.cardNode);
+    col.addChild(this.lineRow.cardNode);
+    col.addChild(this.baitRow.cardNode);
+
+    // 3. Apply & Restore Action Row (V1 wide mint primary + honey gold restore)
     const { node: row3, layout: r3 } = createLayoutContainer('GearRow3', 676, 56, 'HORIZONTAL', 12, 0, false);
     this.btnApplySelection = createHealingButton(
       'BtnApplySelection',
       '应用当前配置',
-      426,
-      52,
+      432,
+      54,
       'MINT',
       ctx.assets,
       () => this.applySelection(),
-      20,
+      21,
       this.artLoader
     );
     this.btnRestoreBait = createHealingButton(
       'BtnGearRestoreBait',
       '恢复首选鱼饵',
-      238,
-      52,
+      232,
+      54,
       'GOLD',
       ctx.assets,
-      () => {
-        if (!this.btnRestoreBait.button.interactable) return;
-        void this.ctx.controller.dispatchCommand({ type: 'RESTORE_PREFERRED_BAIT' });
-      },
+      () => this.restorePreferredBait(),
       18,
       this.artLoader
     );
@@ -275,34 +358,49 @@ export class GearAndRegionPanel implements GamePanel {
     r3.updateLayout();
     col.addChild(row3);
 
-    // 4. Active Loadout Summary & Feedback Well
-    this.summaryCard = createHealingCard('GearCatalogCard', 676, 108, ctx.assets, this.artLoader, 'WELL');
+    // 4. Compact Live Summary & Command Feedback Card
+    const summaryNode = createPanel('GearCatalogCard', 676, 94, new Color(243, 236, 222, 255), ctx.assets.whiteFrame);
+    this.summaryCardBg = summaryNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.summaryCardBg,
+      this.artLoader?.getFrame('gear_v2_icon_well') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(243, 236, 222, 255),
+      true
+    );
     const { node: sLiveNode, label: sLive } = createLabel('GearSummaryLive', '', {
-      fontSize: 17,
-      lineHeight: 25,
+      fontSize: 16,
+      lineHeight: 23,
       width: 644,
-      height: 54,
+      height: 50,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
     });
-    sLiveNode.setPosition(0, 18, 0);
+    sLiveNode.setPosition(0, 16, 0);
     this.summaryLiveLabel = sLive;
-    this.summaryCard.node.addChild(sLiveNode);
+    summaryNode.addChild(sLiveNode);
 
-    const { node: sHintNode, label: sHint } = createLabel('GearSummaryHint', '', {
-      fontSize: 16,
+    const { node: sHintNode, label: sHint } = createLabel('GearSummaryHint', '切换配置将重新抛竿', {
+      fontSize: 15,
       width: 644,
-      height: 26,
-      color: HEALING_COLORS.mintDeep,
+      height: 24,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.mutedInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    sHintNode.setPosition(0, -28, 0);
+    sHintNode.setPosition(0, -24, 0);
     this.summaryHintLabel = sHint;
-    this.summaryCard.node.addChild(sHintNode);
-    col.addChild(this.summaryCard.node);
+    summaryNode.addChild(sHintNode);
+    col.addChild(summaryNode);
 
     colLayout.updateLayout();
+
+    // Reposition cycle buttons cleanly inside stage header row
+    this.btnCycleRegion.node.setPosition(50, 152, 0);
+    this.btnUnlockRegion.node.setPosition(200, 152, 0);
+    this.btnCyclePosition.node.setPosition(264, 102, 0);
 
     if (this.artLoader) {
       this.unsubArt = this.artLoader.subscribe(() => {
@@ -310,68 +408,37 @@ export class GearAndRegionPanel implements GamePanel {
         this.render(this.lastState);
       });
     }
-  }
-
-  private createEquipmentRow(
-    cardName: string,
-    btnName: string,
-    btnLabel: string,
-    iconKey: HealingArtKey,
-    onClick: () => void
-  ): GearRowWidgets {
-    const card = createHealingCard(cardName, 676, 94, this.ctx.assets, this.artLoader, 'CREAM');
-    const icNode = createUiNode(`${cardName}_Icon`, 54, 54);
-    icNode.setPosition(-294, 0, 0);
-    const iconSprite = icNode.addComponent(Sprite);
-    iconSprite.type = Sprite.Type.SIMPLE;
-    iconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
-    applyHealingSprite(iconSprite, this.artLoader?.getFrame(iconKey) ?? null, this.ctx.assets.whiteFrame, HEALING_COLORS.mintDeep, false);
-    card.node.addChild(icNode);
-
-    const { node: tNode, label: titleLabel } = createLabel(`${cardName}_Title`, '', {
-      fontSize: 20,
-      width: 390,
-      height: 28,
-      color: HEALING_COLORS.espressoInk,
-      overflow: Label.Overflow.SHRINK,
-      isBold: true,
-    });
-    tNode.setPosition(-54, 16, 0);
-    card.node.addChild(tNode);
-
-    const { node: sNode, label: specLabel } = createLabel(`${cardName}_Spec`, '', {
-      fontSize: 16,
-      width: 390,
-      height: 24,
-      color: HEALING_COLORS.mutedInk,
-      overflow: Label.Overflow.SHRINK,
-    });
-    sNode.setPosition(-54, -18, 0);
-    card.node.addChild(sNode);
-
-    const btnCycle = createHealingButton(btnName, btnLabel, 152, 48, 'NEUTRAL', this.ctx.assets, onClick, 17, this.artLoader);
-    btnCycle.node.setPosition(244, 0, 0);
-    card.node.addChild(btnCycle.node);
-
-    return { card, iconSprite, titleLabel, specLabel, btnCycle };
-  }
-
-  private selectionKey(sel: Selection): string {
-    return `${sel.regionId}|${sel.positionId}|${sel.rodId}|${sel.lineId}|${sel.baitId}`;
+    if (typeof this.ctx.router?.subscribe === 'function') {
+      this.unsubRouter = this.ctx.router.subscribe((ev) => {
+        if (this.disposed) return;
+        if (ev.to !== 'gear') {
+          this.resetDraftToLive();
+        }
+      });
+    }
   }
 
   private ensureDraft(s: ShellViewState): Selection | null {
     if (!s.fishing) return null;
-    const liveKey = this.selectionKey(s.fishing.selection);
-    if (!this.draft) {
-      this.draft = { ...s.fishing.selection };
-      this.lastLiveSelectionKey = liveKey;
-    } else if (liveKey !== this.lastLiveSelectionKey) {
-      // Live selection changed via backend command; sync draft if user didn't branch off
+    const liveKey = selectionKey(s.fishing.selection);
+    if (!this.draft || liveKey !== this.lastLiveSelectionKey) {
       this.draft = { ...s.fishing.selection };
       this.lastLiveSelectionKey = liveKey;
     }
+    this.draft = sanitizeDraftForRegions(this.draft, s.regions);
     return this.draft;
+  }
+
+  /** Resets unapplied draft when navigating away & back so stale drafts never mislead. */
+  resetDraftToLive(): void {
+    const live = this.lastState?.fishing?.selection;
+    if (live) {
+      this.draft = { ...live };
+      this.lastLiveSelectionKey = selectionKey(live);
+    } else {
+      this.draft = null;
+      this.lastLiveSelectionKey = '';
+    }
   }
 
   private cycleItem(kind: 'ROD' | 'LINE' | 'BAIT'): void {
@@ -406,7 +473,7 @@ export class GearAndRegionPanel implements GamePanel {
     const idx = s.regions.findIndex((r) => r.id === draft.regionId);
     const nextRegion = s.regions[(idx + 1) % s.regions.length];
     const nextPos = nextRegion.positions[0]?.id ?? draft.positionId;
-    this.draft = { ...draft, regionId: nextRegion.id, positionId: nextPos };
+    this.draft = sanitizeDraftForRegions({ ...draft, regionId: nextRegion.id, positionId: nextPos }, s.regions);
     this.render(s);
   }
 
@@ -423,31 +490,74 @@ export class GearAndRegionPanel implements GamePanel {
     this.render(s);
   }
 
+  private selectPositionByIndex(idx: number): void {
+    const s = this.lastState;
+    if (!s) return;
+    const draft = this.ensureDraft(s);
+    if (!draft) return;
+    const region = s.regions.find((r) => r.id === draft.regionId);
+    const pos = region?.positions[idx];
+    if (!pos) return;
+    this.draft = { ...draft, positionId: pos.id };
+    this.render(s);
+  }
+
+  private async dispatchGuarded(fn: () => Promise<unknown>): Promise<void> {
+    if (this.localCommandInFlight || this.disposed) return;
+    this.localCommandInFlight = true;
+    if (this.lastState) this.render(this.lastState);
+    try {
+      await fn();
+    } finally {
+      this.localCommandInFlight = false;
+      if (!this.disposed && this.lastState) this.render(this.lastState);
+    }
+  }
+
   private applySelection(): void {
     const s = this.lastState;
-    if (!s || !s.fishing || !this.draft || !s.canDispatchBusinessCommands) return;
-    const selection: Selection = { ...this.draft };
+    if (!s || !s.fishing || !this.draft || !s.canDispatchBusinessCommands || this.localCommandInFlight) return;
+    const sanitized = sanitizeDraftForRegions({ ...this.draft }, s.regions);
+    const selection: Selection = { ...sanitized };
     if (selection.regionId !== s.fishing.selection.regionId) {
-      void this.ctx.controller.dispatchCommand({
-        type: 'CHANGE_REGION',
-        regionId: selection.regionId,
-        selection,
-      });
+      void this.dispatchGuarded(() =>
+        this.ctx.controller.dispatchCommand({
+          type: 'CHANGE_REGION',
+          regionId: selection.regionId,
+          selection,
+        })
+      );
     } else {
-      void this.ctx.controller.dispatchCommand({
-        type: 'CHANGE_SELECTION',
-        selection,
-      });
+      void this.dispatchGuarded(() =>
+        this.ctx.controller.dispatchCommand({
+          type: 'CHANGE_SELECTION',
+          selection,
+        })
+      );
     }
   }
 
   private unlockSelectedRegion(): void {
     const s = this.lastState;
-    if (!s || !this.draft || !s.canDispatchBusinessCommands) return;
-    void this.ctx.controller.dispatchCommand({
-      type: 'UNLOCK_REGION',
-      regionId: this.draft.regionId,
-    });
+    if (!s || !this.draft || !s.canDispatchBusinessCommands || this.localCommandInFlight) return;
+    const targetRegion = s.regions.find((r) => r.id === this.draft?.regionId);
+    if (!targetRegion || targetRegion.unlocked) return;
+    void this.dispatchGuarded(() =>
+      this.ctx.controller.dispatchCommand({
+        type: 'UNLOCK_REGION',
+        regionId: targetRegion.id,
+      })
+    );
+  }
+
+  private restorePreferredBait(): void {
+    const s = this.lastState;
+    if (!s || !s.fishing || !s.canDispatchBusinessCommands || this.localCommandInFlight) return;
+    if (!this.btnRestoreBait.button.interactable) return;
+    if (s.fishing.selection.baitId === s.fishing.preferredBaitId) return;
+    void this.dispatchGuarded(() =>
+      this.ctx.controller.dispatchCommand({ type: 'RESTORE_PREFERRED_BAIT' })
+    );
   }
 
   private formatEquipName(catalog: readonly EquipmentView[], id: string): string {
@@ -458,125 +568,217 @@ export class GearAndRegionPanel implements GamePanel {
   render(s: ShellViewState): void {
     this.lastState = s;
 
-    this.regionCard.refreshArt(this.artLoader);
-    this.spotWellCard.refreshArt(this.artLoader);
-    this.rodRow.card.refreshArt(this.artLoader);
-    this.lineRow.card.refreshArt(this.artLoader);
-    this.baitRow.card.refreshArt(this.artLoader);
-    this.summaryCard.refreshArt(this.artLoader);
+    // Refresh paper & stage art frames when async sprites finish loading
+    applyHealingSprite(
+      this.paperBgSprite,
+      this.artLoader?.getFrame('wh_v2_panel_paper') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(250, 245, 232, 255),
+      false
+    );
+    applyHealingSprite(
+      this.stageCardBg,
+      this.artLoader?.getFrame('gear_v2_stage_card') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(253, 249, 239, 255),
+      true
+    );
+    applyHealingSprite(
+      this.regionPinBg,
+      this.artLoader?.getFrame('gear_v2_region_pin') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(244, 235, 214, 255),
+      true
+    );
+    applyHealingSprite(
+      this.summaryCardBg,
+      this.artLoader?.getFrame('gear_v2_icon_well') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(243, 236, 222, 255),
+      true
+    );
 
     const draft = this.ensureDraft(s);
     if (!s.fishing || !s.inventory || !draft) {
       this.regionTitleLabel.string = '同步钓场中…';
       this.admissionLabel.string = '等待公开数据';
       this.summaryLiveLabel.string = '';
+      for (const pin of this.spotPins) pin.node.active = false;
       return;
     }
 
+    const live = s.fishing.selection;
+    const busy = this.localCommandInFlight || s.commandInFlight;
+    const canCmd = s.canDispatchBusinessCommands && !busy;
     const adm = this.ctx.controller.queryAdmission(draft);
     const selectedRegion = s.regions.find((r) => r.id === draft.regionId);
-    const selectedPos = selectedRegion?.positions.find((p) => p.id === draft.positionId);
+    const unlockState = resolveRegionUnlockUiState(selectedRegion, canCmd);
 
-    // 1. Region & Thumbnail
+    // 1. Region Plaque, Cutaway Diorama & Unlock Button
     this.regionTitleLabel.string = localizeKey(selectedRegion?.nameKey ?? draft.regionId);
-    if (selectedRegion?.unlocked) {
-      this.regionStatusLabel.string = '✓ 地区已解锁';
-      this.regionStatusLabel.color = HEALING_COLORS.mintDeep.clone();
-    } else if (selectedRegion?.eligible) {
-      this.regionStatusLabel.string = `可解锁 · 需 ${selectedRegion.cost} 金`;
-      this.regionStatusLabel.color = HEALING_COLORS.honeyGold.clone();
+    this.regionStatusLabel.string = unlockState.statusText;
+    this.regionStatusLabel.color = (
+      unlockState.tone === 'UNLOCKED'
+        ? HEALING_COLORS.mintDeep
+        : unlockState.tone === 'ELIGIBLE'
+          ? HEALING_COLORS.honeyGold
+          : HEALING_COLORS.apricotCoral
+    ).clone();
+
+    const cutawayKey = resolveCutawayArtKey(draft.regionId);
+    const cutFrame = this.artLoader?.getFrame(cutawayKey) ?? null;
+    if (cutFrame) {
+      this.cutawaySprite.spriteFrame = cutFrame;
+      this.cutawaySprite.color = Color.WHITE.clone();
     } else {
-      this.regionStatusLabel.string = `暂未满足解锁条件 (${selectedRegion?.cost ?? 0} 金)`;
-      this.regionStatusLabel.color = HEALING_COLORS.apricotCoral.clone();
+      applyHealingSprite(
+        this.cutawaySprite,
+        this.artLoader?.getFrame(draft.regionId.includes('river') ? 'bg_river_scene' : 'bg_pond_scene') ?? null,
+        this.ctx.assets.whiteFrame,
+        HEALING_COLORS.skyPastel,
+        false
+      );
     }
 
-    const bgKey: HealingArtKey = draft.regionId.includes('river') ? 'bg_river_scene' : 'bg_pond_scene';
-    applyHealingSprite(
-      this.regionThumbSprite,
-      this.artLoader?.getFrame(bgKey) ?? null,
-      this.ctx.assets.whiteFrame,
-      HEALING_COLORS.skyPastel,
-      false
-    );
+    // Interactive Spot Bobber Pins on the cutaway water surface
+    const positions = selectedRegion?.positions ?? [];
+    for (let i = 0; i < MAX_SPOT_PINS; i += 1) {
+      const pin = this.spotPins[i];
+      const pos = positions[i];
+      if (!pos) {
+        pin.node.active = false;
+        continue;
+      }
+      pin.node.active = true;
+      const coord = resolveSpotPinCoord(draft.regionId, pos, i, positions.length);
+      const isSelected = pos.id === draft.positionId;
+      const shortLabel = `${localizeKey(pos.id)} · ${pos.distanceM}m`;
+      pin.updateState(
+        shortLabel,
+        isSelected,
+        pos.admitted,
+        coord.x,
+        coord.y,
+        coord.pillOffsetY,
+        this.artLoader,
+        this.ctx.assets.whiteFrame
+      );
+    }
 
-    this.spotTitleLabel.string = `钓位：${localizeKey(draft.positionId)}`;
-    this.spotSpecLabel.string = selectedPos
-      ? `距岸 ${selectedPos.distanceM}m · 水深 ${selectedPos.depthM}m · ${selectedPos.admitted ? '当前可钓' : '需调整配置'}`
-      : '请选择可用钓位';
-
-    const canCmd = s.canDispatchBusinessCommands;
-    const canUnlock = Boolean(canCmd && selectedRegion && !selectedRegion.unlocked);
-    this.btnCycleRegion.setVariant(s.regions.length > 1, 'NEUTRAL', '切换地区 ▸');
-    this.btnCyclePosition.setVariant((selectedRegion?.positions.length ?? 0) > 1, 'NEUTRAL', '切换钓位 ▸');
+    this.btnCycleRegion.setVariant(s.regions.length > 1 && !busy, 'NEUTRAL', '切换地区 ▸');
+    this.btnCyclePosition.setVariant(positions.length > 1 && !busy, 'NEUTRAL', '切换钓位 ▸');
     this.btnUnlockRegion.setVariant(
-      canUnlock,
-      canUnlock && selectedRegion?.eligible ? 'GOLD' : 'MINT',
-      selectedRegion && !selectedRegion.unlocked ? `解锁 (${selectedRegion.cost}金)` : '已解锁'
+      unlockState.buttonEnabled,
+      unlockState.buttonVariant === 'DISABLED' ? 'NEUTRAL' : unlockState.buttonVariant,
+      unlockState.buttonText
     );
 
-    // Live Backend Admission Banner
-    this.admissionPill.refreshArt(this.artLoader, adm.allowed ? HEALING_COLORS.mintTint : HEALING_COLORS.coralTint);
+    // Live Backend Admission Pill
+    applyHealingSprite(
+      this.admissionBg,
+      this.artLoader?.getFrame(adm.allowed ? 'gear_v2_admit_ok' : 'gear_v2_admit_fail') ?? null,
+      this.ctx.assets.whiteFrame,
+      adm.allowed ? new Color(223, 245, 234, 255) : new Color(252, 228, 220, 255),
+      true
+    );
     this.admissionLabel.string = `${adm.allowed ? '✓ 准入通过' : '✗ 准入未通过'} · 需线 ${adm.requiredLineM.toFixed(1)}m / 有效线长 ${adm.effectiveLineM.toFixed(1)}m`;
     this.admissionLabel.color = (adm.allowed ? HEALING_COLORS.mintDeep : new Color(172, 56, 46, 255)).clone();
+    const hasDraftDiff = isDraftDifferentFromLive(draft, live);
     this.admissionReasonLabel.string =
       adm.reasons.length > 0
         ? adm.reasons.map((r) => formatErrorCode(r)).join('；')
-        : this.selectionKey(draft) === this.selectionKey(s.fishing.selection)
-          ? '与当前正在使用的钓场及装备一致'
-          : '配置符合准入要求，点击「应用当前配置」立即切换';
+        : hasDraftDiff
+          ? '拟选配置符合准入要求，点击「应用当前配置」生效'
+          : '与当前正在使用的钓场及装备一致';
 
-    // 2. Rod, Line, Bait Cards
+    // 2. Equipment Rows (Rod, Line, Bait)
     const rodEq = s.equipmentCatalog.find((e) => e.id === draft.rodId && e.kind === 'ROD');
     const lineEq = s.equipmentCatalog.find((e) => e.id === draft.lineId && e.kind === 'LINE');
     const baitEq = s.equipmentCatalog.find((e) => e.id === draft.baitId && e.kind === 'BAIT');
 
-    applyHealingSprite(this.rodRow.iconSprite, this.artLoader?.getFrame('icon_nav_home') ?? null, this.ctx.assets.whiteFrame, HEALING_COLORS.mintDeep, false);
+    this.rodRow.setIcon(resolveGearArtKey('ROD', draft.rodId), this.artLoader, this.ctx.assets.whiteFrame);
     this.rodRow.titleLabel.string = `钓竿：${this.formatEquipName(s.equipmentCatalog, draft.rodId)}`;
     this.rodRow.specLabel.string = rodEq
       ? `抛投 ${rodEq.maxCastM ?? '-'}m · 水深 ${rodEq.maxDepthM ?? '-'}m · 承重 ${rodEq.capacityN ?? '-'}N`
       : '钓竿属性同步中';
-    this.rodRow.btnCycle.setVariant(s.inventory.rods.length > 1, 'NEUTRAL', '更换钓竿 ▸');
+    this.rodRow.setDraftHighlight(
+      draft.rodId !== live.rodId,
+      rodEq ? rodEq.owned : s.inventory.rods.includes(draft.rodId),
+      this.artLoader,
+      this.ctx.assets.whiteFrame
+    );
+    this.rodRow.btnCycle.interactable = s.inventory.rods.length > 1 && !busy;
 
-    applyHealingSprite(this.lineRow.iconSprite, this.artLoader?.getFrame('icon_nav_gear') ?? null, this.ctx.assets.whiteFrame, HEALING_COLORS.mintDeep, false);
+    this.lineRow.setIcon(resolveGearArtKey('LINE', draft.lineId), this.artLoader, this.ctx.assets.whiteFrame);
     this.lineRow.titleLabel.string = `鱼线：${this.formatEquipName(s.equipmentCatalog, draft.lineId)}`;
     this.lineRow.specLabel.string = lineEq
       ? `线长 ${lineEq.lengthM ?? '-'}m · 承重 ${lineEq.capacityN ?? '-'}N`
       : '鱼线属性同步中';
-    this.lineRow.btnCycle.setVariant(s.inventory.lines.length > 1, 'NEUTRAL', '更换鱼线 ▸');
-
-    applyHealingSprite(this.baitRow.iconSprite, this.artLoader?.getFrame('icon_bait') ?? null, this.ctx.assets.whiteFrame, HEALING_COLORS.mintDeep, false);
-    this.baitRow.titleLabel.string = `鱼饵：${this.formatEquipName(s.equipmentCatalog, draft.baitId)}`;
-    const baitStock = s.inventory.baitStock[draft.baitId];
-    const baitKindText =
-      baitEq?.baitKind === 'FREE'
-        ? '免费无限可用'
-        : baitEq?.baitKind === 'REUSABLE'
-          ? baitEq.owned ? '永久拟饵 (已拥有)' : '永久拟饵 (未拥有)'
-          : `当前持有：${baitStock ?? baitEq?.stock ?? '0'} 个`;
-    this.baitRow.specLabel.string = `${baitKindText} · 诱鱼 ${baitEq?.attraction ?? 1}x`;
-    this.baitRow.btnCycle.setVariant(
-      s.equipmentCatalog.filter((e) => e.kind === 'BAIT').length > 1,
-      'NEUTRAL',
-      '更换鱼饵 ▸'
+    this.lineRow.setDraftHighlight(
+      draft.lineId !== live.lineId,
+      lineEq ? lineEq.owned : s.inventory.lines.includes(draft.lineId),
+      this.artLoader,
+      this.ctx.assets.whiteFrame
     );
+    this.lineRow.btnCycle.interactable = s.inventory.lines.length > 1 && !busy;
+
+    const baitOwned =
+      baitEq?.baitKind === 'FREE'
+        ? true
+        : baitEq?.baitKind === 'REUSABLE'
+          ? Boolean(baitEq.owned || s.inventory.reusableBaits.includes(draft.baitId))
+          : true;
+    this.baitRow.setIcon(
+      resolveGearArtKey('BAIT', draft.baitId, baitEq?.baitKind),
+      this.artLoader,
+      this.ctx.assets.whiteFrame
+    );
+    this.baitRow.titleLabel.string = `鱼饵：${this.formatEquipName(s.equipmentCatalog, draft.baitId)}`;
+    this.baitRow.specLabel.string = formatBaitStockLine(baitEq, s.inventory.baitStock, draft.baitId);
+    this.baitRow.setDraftHighlight(
+      draft.baitId !== live.baitId,
+      baitOwned,
+      this.artLoader,
+      this.ctx.assets.whiteFrame
+    );
+    this.baitRow.btnCycle.interactable =
+      s.equipmentCatalog.filter((e) => e.kind === 'BAIT').length > 1 && !busy;
+
+    // Refresh pill button text tint for interactable state
+    for (const row of [this.rodRow, this.lineRow, this.baitRow]) {
+      const enabled = row.btnCycle.interactable;
+      applyHealingSprite(
+        row.btnCycleBg,
+        this.artLoader?.getFrame(enabled ? 'wh_v2_pill_cream' : 'wh_v2_pill_disabled') ?? null,
+        this.ctx.assets.whiteFrame,
+        enabled ? new Color(252, 247, 236, 255) : new Color(216, 208, 194, 255),
+        true
+      );
+      row.btnCycleLabel.color = (enabled ? HEALING_COLORS.espressoInk : new Color(118, 108, 96, 255)).clone();
+    }
 
     // 3. Apply & Restore
-    const isRegionChange = draft.regionId !== s.fishing.selection.regionId;
+    const isRegionChange = draft.regionId !== live.regionId;
     this.btnApplySelection.setVariant(
-      canCmd,
-      adm.allowed ? 'MINT' : 'GOLD',
-      adm.allowed ? (isRegionChange ? '切换钓场并应用' : '应用当前配置') : '提交配置（校验提示）'
+      canCmd && hasDraftDiff,
+      !hasDraftDiff ? 'NEUTRAL' : adm.allowed ? 'MINT' : 'GOLD',
+      !hasDraftDiff
+        ? '当前配置已生效'
+        : adm.allowed
+          ? isRegionChange
+            ? '切换钓场并应用'
+            : '应用当前配置'
+          : '提交配置（校验提示）'
     );
-    const canRestore = canCmd && s.fishing.selection.baitId !== s.fishing.preferredBaitId;
+    const canRestore = canCmd && live.baitId !== s.fishing.preferredBaitId;
     this.btnRestoreBait.setVariant(canRestore, 'GOLD', '恢复首选鱼饵');
 
-    // 4. Live Summary & Feedback
-    const live = s.fishing.selection;
+    // 4. Live Summary & Receipt
     const liveRegion = s.regions.find((r) => r.id === live.regionId);
     const unlockedCount = s.regions.filter((r) => r.unlocked).length;
     this.summaryLiveLabel.string = [
       `生效中：${localizeKey(liveRegion?.nameKey ?? live.regionId)} · ${localizeKey(live.positionId)} | ${this.formatEquipName(s.equipmentCatalog, live.rodId)} · ${this.formatEquipName(s.equipmentCatalog, live.baitId)}`,
-      `已解锁地区 ${unlockedCount}/${s.regions.length} · 持有钓竿 ${s.inventory.rods.length} · 鱼线 ${s.inventory.lines.length}（切换配置将重新抛竿）`,
+      `已解锁地区 ${unlockedCount}/${s.regions.length} · 持有钓竿 ${s.inventory.rods.length} · 鱼线 ${s.inventory.lines.length}`,
     ].join('\n');
 
     if (
@@ -590,7 +792,7 @@ export class GearAndRegionPanel implements GamePanel {
         this.summaryHintLabel.string =
           s.lastCommand.commandType === 'UNLOCK_REGION'
             ? '✓ 新地区已解锁！可切换钓位并应用配置'
-            : '✓ 垂钓配置已更新并生效';
+            : '✓ 垂钓配置已更新并生效（重新抛竿）';
         this.summaryHintLabel.color = HEALING_COLORS.mintDeep.clone();
       } else {
         this.summaryHintLabel.string = s.lastCommand.errorCode
@@ -599,15 +801,25 @@ export class GearAndRegionPanel implements GamePanel {
         this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
       }
     } else {
-      this.summaryHintLabel.string = '';
+      this.summaryHintLabel.string = hasDraftDiff
+        ? '存在待应用更改 · 切换配置将重新抛竿'
+        : '切换配置将重新抛竿';
+      this.summaryHintLabel.color = (
+        hasDraftDiff ? HEALING_COLORS.honeyGold : HEALING_COLORS.mutedInk
+      ).clone();
     }
   }
 
   getSummarySnapshot(): Record<string, unknown> {
     return {
       draft: this.draft ? { ...this.draft } : null,
+      live: this.lastState?.fishing?.selection ? { ...this.lastState.fishing.selection } : null,
       visibleRegions: this.lastState?.regions.map((r) => r.id) ?? [],
       equipmentCount: this.lastState?.equipmentCatalog.length ?? 0,
+      hasUnappliedDraft:
+        this.draft && this.lastState?.fishing?.selection
+          ? isDraftDifferentFromLive(this.draft, this.lastState.fishing.selection)
+          : false,
     };
   }
 
@@ -616,5 +828,7 @@ export class GearAndRegionPanel implements GamePanel {
     this.disposed = true;
     this.unsubArt?.();
     this.unsubArt = null;
+    this.unsubRouter?.();
+    this.unsubRouter = null;
   }
 }

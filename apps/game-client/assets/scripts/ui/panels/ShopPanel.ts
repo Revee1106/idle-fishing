@@ -1,21 +1,26 @@
 /**
- * FE-UI-001 Fresh Healing Illustration Shop & Capacity Panel (Checkpoint B).
+ * FE-UI-002 B2 High-Fidelity Watercolor Shore Fishing Shop & Capacity Panel.
  *
- * Uses strictly official `offers()`, `equipmentCatalog()`, and `inventory()` projections:
- * - Clearly separates consumable bait inventory (`当前持有：N 个`, never "已拥有")
- *   from permanent gear ownership (`✓ 已拥有` vs `未拥有` / `未解锁`).
- * - Dispatches real `BUY`, `EXPAND_WAREHOUSE`, and `EXPAND_TANK_SLOTS` commands without
- *   local price/total/partial-fill math, auto-equipping, or fake ad rewards.
+ * Visually restored to UI-001 `concept/03-shop-bait-gear.png` and harmonized with
+ * the accepted Phase A Fishing Home and Phase B1 Fish Keep pages.
+ *
+ * Preserves strictly official `offers()`, `equipmentCatalog()`, and `inventory()`
+ * projections without inventing prices, discounts, stock limits, or ad rewards:
+ * - Scalloped mint-and-cream awning + blank honey-oak wooden sign with live gold & capacity pills
+ * - Clearly separates consumable bait inventory (`当前持有：N 个`) from permanent gear (`✓ 已拥有`)
+ * - Dispatches real `BUY`, `EXPAND_WAREHOUSE`, and `EXPAND_TANK_SLOTS` commands with
+ *   local re-entrancy guard & live `offerId` verification against mid-flight switches
  * - Preserves `BtnBuyOne`, `BtnBuyFive`, `BtnPrevOffer`, `BtnNextOffer`,
- *   `BtnExpandWh`, `BtnExpandSlot`, and `getSummarySnapshot()` invariants.
+ *   `BtnExpandWh`, `BtnExpandSlot`, `免费基础饵永久可用`, and `getSummarySnapshot()`.
  */
-import { Button, Color, HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
-import type { EquipmentView, OfferView } from '@idle-fishing/contracts';
+import { Color, HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
+import type { OfferView } from '@idle-fishing/contracts';
 import { formatErrorCode } from '../../app/ErrorMessages';
 import type { ShellViewState } from '../../app/FormalAppController';
 import {
   createLabel,
   createLayoutContainer,
+  createPanel,
   createUiNode,
 } from '../CodeFirstFactory';
 import { HEALING_COLORS, localizeKey } from '../GameTheme';
@@ -25,39 +30,25 @@ import {
   type GamePanel,
   type PanelHostContext,
 } from './PanelTypes';
-import type { HealingArtKey, HealingArtLoader } from './ui-kit/HealingArtLoader';
+import type { HealingArtLoader } from './ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
   createHealingButton,
-  createHealingCard,
   type HealingButtonHandle,
-  type HealingCardHandle,
 } from './ui-kit/HealingComponents';
-
-type ShopCategory = 'ALL' | 'BAIT' | 'GEAR';
-
-const NEXT_WAREHOUSE_TIER: Readonly<Record<string, string>> = {
-  'warehouse.0': 'warehouse.1',
-  'warehouse.1': 'warehouse.2',
-};
-
-const NEXT_SLOT_TIER: Readonly<Record<string, string>> = {
-  'slot.0': 'slot.1',
-  'slot.1': 'slot.2',
-};
-
-const CARDS_PER_PAGE = 4;
-
-interface OfferCardWidgets {
-  readonly root: Node;
-  readonly bgCard: HealingCardHandle;
-  readonly iconSprite: Sprite;
-  readonly titleLabel: Label;
-  readonly specLabel: Label;
-  readonly stockLabel: Label;
-  readonly priceLabel: Label;
-  boundFilteredIdx: number;
-}
+import {
+  createShopV2OfferCard,
+  type ShopV2OfferCardWidgets,
+} from './shop-v2/ShopV2Components';
+import {
+  describeShopOffer,
+  filterShopOffers,
+  isOfferConsumableBait,
+  resolveNextSlotTier,
+  resolveNextWarehouseTier,
+  SHOP_V2_LAYOUT,
+  type ShopCategory,
+} from './shop-v2/ShopV2LayoutSpec';
 
 export class ShopPanel implements GamePanel {
   readonly id = 'shop' as const;
@@ -65,15 +56,18 @@ export class ShopPanel implements GamePanel {
   private readonly ctx: PanelHostContext;
   private readonly artLoader: HealingArtLoader | null;
 
-  private readonly bannerCard: HealingCardHandle;
-  private readonly bannerTitle: Label;
-  private readonly bannerMeta: Label;
+  private readonly paperBgSprite: Sprite;
+  private readonly awningSprite: Sprite;
+  private readonly goldPillBg: Sprite;
+  private readonly goldCoinSprite: Sprite;
+  private readonly bannerGoldLabel: Label;
+  private readonly bannerKeepLabel: Label;
 
   private readonly btnCatAll: HealingButtonHandle;
   private readonly btnCatBait: HealingButtonHandle;
   private readonly btnCatGear: HealingButtonHandle;
 
-  private readonly offerCards: OfferCardWidgets[] = [];
+  private readonly offerCards: ShopV2OfferCardWidgets[] = [];
   private readonly emptyLabel: Label;
 
   private readonly btnPrevOffer: HealingButtonHandle;
@@ -81,13 +75,13 @@ export class ShopPanel implements GamePanel {
   private readonly btnBuyOne: HealingButtonHandle;
   private readonly btnBuyFive: HealingButtonHandle;
 
-  private readonly expandCard: HealingCardHandle;
-  private readonly expandTitle: Label;
+  private readonly expandCardBg: Sprite;
+  private readonly expandWhIcon: Sprite;
+  private readonly expandSlotIcon: Sprite;
   private readonly btnExpandWh: HealingButtonHandle;
   private readonly btnExpandSlot: HealingButtonHandle;
 
-  private readonly footerCard: HealingCardHandle;
-  private readonly footerHintLabel: Label;
+  private readonly footerBg: Sprite;
   private readonly receiptLabel: Label;
 
   private category: ShopCategory = 'ALL';
@@ -95,6 +89,8 @@ export class ShopPanel implements GamePanel {
   private lastOffers: readonly OfferView[] = [];
   private lastFiltered: readonly OfferView[] = [];
   private lastState: ShellViewState | null = null;
+  private confirmedSlotTierId: string | null = null;
+  private localCommandInFlight = false;
   private unsubArt: (() => void) | null = null;
   private disposed = false;
 
@@ -103,46 +99,120 @@ export class ShopPanel implements GamePanel {
     this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.node = createUiNode('ShopPanel', PANEL_WIDTH, PANEL_HEIGHT);
 
+    // 0. Full-bleed warm handmade cream paper backing (matches B1 Fish Keep & B2 Gear)
+    const paperNode = createPanel(
+      'ShopPaperBg',
+      PANEL_WIDTH + 20,
+      PANEL_HEIGHT + 40,
+      new Color(250, 245, 232, 255),
+      ctx.assets.whiteFrame
+    );
+    this.paperBgSprite = paperNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.paperBgSprite,
+      this.artLoader?.getFrame('wh_v2_panel_paper') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(250, 245, 232, 255),
+      false
+    );
+    this.node.addChild(paperNode);
+
     const { node: col, layout: colLayout } = createLayoutContainer(
       'ShopCol',
       PANEL_WIDTH - 16,
       PANEL_HEIGHT - 16,
       'VERTICAL',
-      9,
-      6,
+      8,
+      4,
       false
     );
     this.node.addChild(col);
 
-    // 1. Wooden Store Sign Header
-    this.bannerCard = createHealingCard('ShopBannerCard', 676, 66, ctx.assets, this.artLoader, 'WOOD');
-    const { node: bTitleNode, label: bTitle } = createLabel('ShopBannerTitle', '岸边渔具小铺', {
-      fontSize: 25,
-      width: 300,
-      height: 36,
+    // 1. V1 Scalloped Mint Awning + Blank Honey-Oak Wooden Sign Header
+    const bannerRoot = createUiNode(
+      'ShopBannerCard',
+      SHOP_V2_LAYOUT.awningWidth,
+      SHOP_V2_LAYOUT.awningHeight
+    );
+    this.awningSprite = bannerRoot.addComponent(Sprite);
+    this.awningSprite.type = Sprite.Type.SIMPLE;
+    this.awningSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    applyHealingSprite(
+      this.awningSprite,
+      this.artLoader?.getFrame('shop_v2_awning_header') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(224, 200, 160, 255),
+      false
+    );
+
+    const { node: bTitleNode } = createLabel('ShopBannerTitle', '岸边渔具小铺', {
+      fontSize: 28,
+      width: 248,
+      height: 38,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    bTitleNode.setPosition(-170, 0, 0);
-    this.bannerTitle = bTitle;
-    this.bannerCard.node.addChild(bTitleNode);
+    bTitleNode.setPosition(-122, -26, 0);
+    bannerRoot.addChild(bTitleNode);
 
-    const { node: bMetaNode, label: bMeta } = createLabel('ShopBannerMeta', '金币 - · 鱼护 -/-', {
-      fontSize: 19,
-      width: 320,
-      height: 32,
-      hAlign: HorizontalTextAlignment.RIGHT,
+    // Dynamic honey-gold coin balance pill on wood sign
+    const goldPillNode = createPanel('ShopBannerGoldPill', 148, 38, new Color(250, 224, 148, 255), ctx.assets.whiteFrame);
+    goldPillNode.setPosition(106, -26, 0);
+    this.goldPillBg = goldPillNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.goldPillBg,
+      this.artLoader?.getFrame('shop_v2_gold_pill') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(250, 224, 148, 255),
+      true
+    );
+    const gcNode = createUiNode('ShopBannerCoin', 24, 24);
+    gcNode.setPosition(-46, 0, 0);
+    this.goldCoinSprite = gcNode.addComponent(Sprite);
+    this.goldCoinSprite.type = Sprite.Type.SIMPLE;
+    this.goldCoinSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    goldPillNode.addChild(gcNode);
+    const { node: gLblNode, label: gLbl } = createLabel('ShopBannerMeta', '- 金', {
+      fontSize: 18,
+      width: 96,
+      height: 26,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: new Color(74, 48, 20, 255),
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    gLblNode.setPosition(12, 0, 0);
+    this.bannerGoldLabel = gLbl;
+    goldPillNode.addChild(gLblNode);
+    bannerRoot.addChild(goldPillNode);
+
+    // Compact capacity pill beside gold pill
+    const keepPillNode = createPanel('ShopBannerKeepPill', 112, 34, new Color(244, 236, 218, 255), ctx.assets.whiteFrame);
+    keepPillNode.setPosition(244, -26, 0);
+    applyHealingSprite(
+      keepPillNode.getComponent(Sprite)!,
+      this.artLoader?.getFrame('wh_v2_pill_cream') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(244, 236, 218, 255),
+      true
+    );
+    const { node: kLblNode, label: kLbl } = createLabel('ShopBannerKeep', '鱼护 -/-', {
+      fontSize: 15,
+      width: 102,
+      height: 24,
+      hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    bMetaNode.setPosition(162, 0, 0);
-    this.bannerMeta = bMeta;
-    this.bannerCard.node.addChild(bMetaNode);
-    col.addChild(this.bannerCard.node);
+    keepPillNode.addChild(kLblNode);
+    this.bannerKeepLabel = kLbl;
+    bannerRoot.addChild(keepPillNode);
+    col.addChild(bannerRoot);
 
-    // 2. Category Filter Tabs
+    // 2. Category Filter Pill Tabs
     const { node: filterRow, layout: frLayout } = createLayoutContainer('ShopFilterRow', 676, 44, 'HORIZONTAL', 10, 0, false);
     this.btnCatAll = createHealingButton('BtnShopCatAll', '全部商品', 218, 42, 'MINT', ctx.assets, () => this.setCategory('ALL'), 18, this.artLoader);
     this.btnCatBait = createHealingButton('BtnShopCatBait', '消耗鱼饵', 218, 42, 'NEUTRAL', ctx.assets, () => this.setCategory('BAIT'), 18, this.artLoader);
@@ -152,91 +222,29 @@ export class ShopPanel implements GamePanel {
     filterRow.addChild(this.btnCatGear.node);
     col.addChild(filterRow);
 
-    // 3. Illustrated Offer Card Stack (4 slots visible cleanly at 320..430 widths)
-    const cardStack = createUiNode('ShopOfferStack', 676, 404);
-    const { node: stackCol, layout: stackLayout } = createLayoutContainer('ShopOfferStackCol', 676, 404, 'VERTICAL', 8, 0, false);
-    for (let i = 0; i < CARDS_PER_PAGE; i += 1) {
-      const cardRoot = createUiNode(`ShopOfferCard_${i}`, 676, 94);
-      const btn = cardRoot.addComponent(Button);
-      btn.transition = Button.Transition.SCALE;
-      btn.zoomScale = 0.985;
-      btn.target = cardRoot;
-
-      const bgCard = createHealingCard(`ShopOfferCardBg_${i}`, 676, 94, ctx.assets, this.artLoader, 'CREAM');
-      cardRoot.addChild(bgCard.node);
-
-      const icNode = createUiNode(`ShopOfferIcon_${i}`, 56, 56);
-      icNode.setPosition(-294, 0, 0);
-      const icSprite = icNode.addComponent(Sprite);
-      icSprite.type = Sprite.Type.SIMPLE;
-      icSprite.sizeMode = Sprite.SizeMode.CUSTOM;
-      icSprite.spriteFrame = ctx.assets.whiteFrame;
-      icSprite.color = HEALING_COLORS.mintDeep.clone();
-      cardRoot.addChild(icNode);
-
-      const { node: tNode, label: titleLabel } = createLabel(`ShopOfferTitle_${i}`, '', {
-        fontSize: 21,
-        width: 310,
-        height: 28,
-        color: HEALING_COLORS.espressoInk,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
-      });
-      tNode.setPosition(-96, 18, 0);
-      cardRoot.addChild(tNode);
-
-      const { node: sNode, label: specLabel } = createLabel(`ShopOfferSpec_${i}`, '', {
-        fontSize: 16,
-        width: 320,
-        height: 24,
-        color: HEALING_COLORS.mutedInk,
-        overflow: Label.Overflow.SHRINK,
-      });
-      sNode.setPosition(-91, -18, 0);
-      cardRoot.addChild(sNode);
-
-      const { node: stNode, label: stockLabel } = createLabel(`ShopOfferStock_${i}`, '', {
-        fontSize: 17,
-        width: 230,
-        height: 26,
-        hAlign: HorizontalTextAlignment.RIGHT,
-        color: HEALING_COLORS.mintDeep,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
-      });
-      stNode.setPosition(200, 18, 0);
-      cardRoot.addChild(stNode);
-
-      const { node: pNode, label: priceLabel } = createLabel(`ShopOfferPrice_${i}`, '', {
-        fontSize: 18,
-        width: 230,
-        height: 26,
-        hAlign: HorizontalTextAlignment.RIGHT,
-        color: HEALING_COLORS.honeyGold,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
-      });
-      pNode.setPosition(200, -18, 0);
-      cardRoot.addChild(pNode);
-
-      const widget: OfferCardWidgets = {
-        root: cardRoot,
-        bgCard,
-        iconSprite: icSprite,
-        titleLabel,
-        specLabel,
-        stockLabel,
-        priceLabel,
-        boundFilteredIdx: -1,
-      };
-      cardRoot.on(Button.EventType.CLICK, () => {
-        if (widget.boundFilteredIdx >= 0 && widget.boundFilteredIdx < this.lastFiltered.length) {
-          this.selectedFilteredIdx = widget.boundFilteredIdx;
-          if (this.lastState) this.render(this.lastState);
-        }
+    // 3. V1 Illustrated Offer Card Stack (4 slots visible cleanly at 320..430 widths)
+    const cardStack = createUiNode('ShopOfferStack', 676, 408);
+    const { node: stackCol, layout: stackLayout } = createLayoutContainer('ShopOfferStackCol', 676, 408, 'VERTICAL', 8, 0, false);
+    for (let i = 0; i < SHOP_V2_LAYOUT.cardsPerPage; i += 1) {
+      const widget = createShopV2OfferCard({
+        index: i,
+        assets: ctx.assets,
+        artLoader: this.artLoader,
+        onSelect: (idx) => {
+          if (idx >= 0 && idx < this.lastFiltered.length) {
+            this.selectedFilteredIdx = idx;
+            if (this.lastState) this.render(this.lastState);
+          }
+        },
+        onQuickBuy: (offerId, qty, idx) => {
+          if (idx >= 0 && idx < this.lastFiltered.length) {
+            this.selectedFilteredIdx = idx;
+          }
+          this.dispatchBuyByOfferId(offerId, qty);
+        },
       });
       this.offerCards.push(widget);
-      stackCol.addChild(cardRoot);
+      stackCol.addChild(widget.root);
     }
     stackLayout.updateLayout();
     cardStack.addChild(stackCol);
@@ -254,74 +262,101 @@ export class ShopPanel implements GamePanel {
     cardStack.addChild(emptyNode);
     col.addChild(cardStack);
 
-    // 4. Purchase Actions Row (preserving BtnPrevOffer, BtnNextOffer, BtnBuyOne, BtnBuyFive)
-    const { node: row1, layout: r1 } = createLayoutContainer('ShopRow1', 676, 52, 'HORIZONTAL', 8, 0, false);
-    this.btnPrevOffer = createHealingButton('BtnPrevOffer', '◀ 上项', 122, 48, 'NEUTRAL', ctx.assets, () => this.stepOffer(-1), 18, this.artLoader);
-    this.btnNextOffer = createHealingButton('BtnNextOffer', '下项 ▶', 122, 48, 'NEUTRAL', ctx.assets, () => this.stepOffer(1), 18, this.artLoader);
-    this.btnBuyOne = createHealingButton('BtnBuyOne', '购买 ×1', 216, 48, 'MINT', ctx.assets, () => this.buySelected('1'), 19, this.artLoader);
-    this.btnBuyFive = createHealingButton('BtnBuyFive', '购买 ×5', 192, 48, 'GOLD', ctx.assets, () => this.buySelected('5'), 19, this.artLoader);
+    // 4. Bottom Selection & Purchase Action Row (preserves BtnPrevOffer, BtnNextOffer, BtnBuyOne, BtnBuyFive)
+    const { node: row1, layout: r1 } = createLayoutContainer('ShopRow1', 676, 50, 'HORIZONTAL', 8, 0, false);
+    this.btnPrevOffer = createHealingButton('BtnPrevOffer', '◀ 上项', 120, 46, 'NEUTRAL', ctx.assets, () => this.stepOffer(-1), 17, this.artLoader);
+    this.btnNextOffer = createHealingButton('BtnNextOffer', '下项 ▶', 120, 46, 'NEUTRAL', ctx.assets, () => this.stepOffer(1), 17, this.artLoader);
+    this.btnBuyOne = createHealingButton('BtnBuyOne', '购买 ×1', 220, 46, 'MINT', ctx.assets, () => this.buySelected('1'), 18, this.artLoader);
+    this.btnBuyFive = createHealingButton('BtnBuyFive', '购买 ×5', 192, 46, 'GOLD', ctx.assets, () => this.buySelected('5'), 18, this.artLoader);
     row1.addChild(this.btnPrevOffer.node);
     row1.addChild(this.btnNextOffer.node);
     row1.addChild(this.btnBuyOne.node);
     row1.addChild(this.btnBuyFive.node);
     col.addChild(row1);
 
-    // 5. Capacity Expansion Well Card (GAP-03 strict existing commands)
-    this.expandCard = createHealingCard('ShopExpandCard', 676, 102, ctx.assets, this.artLoader, 'WELL');
-    const { node: exTitleNode, label: exTitle } = createLabel('ShopExpandTitle', '鱼护与水族馆扩容（按现有档位顺序升级）', {
-      fontSize: 17,
+    // 5. Capacity Expansion Card with woven creel basket & mini aquarium icons
+    const expandNode = createPanel('ShopExpandCard', 676, 108, new Color(243, 236, 222, 255), ctx.assets.whiteFrame);
+    this.expandCardBg = expandNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.expandCardBg,
+      this.artLoader?.getFrame('gear_v2_icon_well') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(243, 236, 222, 255),
+      true
+    );
+    const { node: exTitleNode } = createLabel('ShopExpandTitle', '鱼护与水族馆扩容（按现有档位顺序升级）', {
+      fontSize: 16,
       width: 644,
-      height: 26,
+      height: 24,
       hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    exTitleNode.setPosition(0, 28, 0);
-    this.expandTitle = exTitle;
-    this.expandCard.node.addChild(exTitleNode);
+    exTitleNode.setPosition(0, 32, 0);
+    expandNode.addChild(exTitleNode);
 
-    const { node: row2, layout: r2 } = createLayoutContainer('ShopRow2', 652, 50, 'HORIZONTAL', 10, 0, false);
-    row2.setPosition(0, -16, 0);
-    this.btnExpandWh = createHealingButton('BtnExpandWh', '扩容鱼护', 321, 46, 'GOLD', ctx.assets, () => this.expandWarehouse(), 18, this.artLoader);
-    this.btnExpandSlot = createHealingButton('BtnExpandSlot', '扩容鱼缸槽位', 321, 46, 'GOLD', ctx.assets, () => this.expandTankSlots(), 18, this.artLoader);
-    row2.addChild(this.btnExpandWh.node);
-    row2.addChild(this.btnExpandSlot.node);
-    r2.updateLayout();
-    this.expandCard.node.addChild(row2);
-    col.addChild(this.expandCard.node);
+    const whIcNode = createUiNode('ShopExpandWhIcon', 50, 50);
+    whIcNode.setPosition(-298, -14, 0);
+    this.expandWhIcon = whIcNode.addComponent(Sprite);
+    this.expandWhIcon.type = Sprite.Type.SIMPLE;
+    this.expandWhIcon.sizeMode = Sprite.SizeMode.CUSTOM;
+    expandNode.addChild(whIcNode);
 
-    // 6. Player Reassurance & Receipt Pill
-    this.footerCard = createHealingCard('ShopFooterCard', 676, 74, ctx.assets, this.artLoader, 'PILL');
-    const { node: fhNode, label: fhLbl } = createLabel(
+    this.btnExpandWh = createHealingButton('BtnExpandWh', '扩容鱼护', 262, 46, 'GOLD', ctx.assets, () => this.expandWarehouse(), 17, this.artLoader);
+    this.btnExpandWh.node.setPosition(-136, -14, 0);
+    expandNode.addChild(this.btnExpandWh.node);
+
+    const slotIcNode = createUiNode('ShopExpandSlotIcon', 50, 50);
+    slotIcNode.setPosition(34, -14, 0);
+    this.expandSlotIcon = slotIcNode.addComponent(Sprite);
+    this.expandSlotIcon.type = Sprite.Type.SIMPLE;
+    this.expandSlotIcon.sizeMode = Sprite.SizeMode.CUSTOM;
+    expandNode.addChild(slotIcNode);
+
+    this.btnExpandSlot = createHealingButton('BtnExpandSlot', '扩容鱼缸槽位', 256, 46, 'GOLD', ctx.assets, () => this.expandTankSlots(), 17, this.artLoader);
+    this.btnExpandSlot.node.setPosition(194, -14, 0);
+    expandNode.addChild(this.btnExpandSlot.node);
+    col.addChild(expandNode);
+
+    // 6. Player Reassurance & Transaction Receipt Footer
+    const footerNode = createPanel('ShopFooterCard', 676, 70, new Color(255, 252, 244, 255), ctx.assets.whiteFrame);
+    this.footerBg = footerNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.footerBg,
+      this.artLoader?.getFrame('gear_v2_row_card') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(255, 252, 244, 255),
+      true
+    );
+    const { node: fhNode } = createLabel(
       'ShopFooterHint',
       '免费基础饵永久可用 · 购入装备存入装备库，不打断当前垂钓',
       {
-        fontSize: 16,
+        fontSize: 15,
         width: 648,
-        height: 24,
+        height: 22,
         hAlign: HorizontalTextAlignment.CENTER,
         color: HEALING_COLORS.mutedInk,
         overflow: Label.Overflow.SHRINK,
       }
     );
-    fhNode.setPosition(0, 15, 0);
-    this.footerHintLabel = fhLbl;
-    this.footerCard.node.addChild(fhNode);
+    fhNode.setPosition(0, 14, 0);
+    footerNode.addChild(fhNode);
 
     const { node: rcNode, label: rcLbl } = createLabel('ShopReceiptLabel', '', {
-      fontSize: 18,
+      fontSize: 17,
       width: 648,
-      height: 26,
+      height: 24,
       hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.mintDeep,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    rcNode.setPosition(0, -15, 0);
+    rcNode.setPosition(0, -14, 0);
     this.receiptLabel = rcLbl;
-    this.footerCard.node.addChild(rcNode);
-    col.addChild(this.footerCard.node);
+    footerNode.addChild(rcNode);
+    col.addChild(footerNode);
 
     frLayout.updateLayout();
     r1.updateLayout();
@@ -342,15 +377,6 @@ export class ShopPanel implements GamePanel {
     if (this.lastState) this.render(this.lastState);
   }
 
-  private filterOffers(offers: readonly OfferView[], catalog: readonly EquipmentView[]): OfferView[] {
-    if (this.category === 'ALL') return [...offers];
-    return offers.filter((o) => {
-      const eq = catalog.find((e) => e.id === o.item.id && e.kind === o.item.kind);
-      const isConsumableBait = o.item.kind === 'BAIT' && eq?.baitKind !== 'REUSABLE';
-      return this.category === 'BAIT' ? isConsumableBait : !isConsumableBait;
-    });
-  }
-
   private stepOffer(delta: number): void {
     if (this.lastFiltered.length === 0) return;
     this.selectedFilteredIdx =
@@ -358,185 +384,198 @@ export class ShopPanel implements GamePanel {
     if (this.lastState) this.render(this.lastState);
   }
 
-  private buySelected(quantity: '1' | '5'): void {
+  private async dispatchGuarded(fn: () => Promise<unknown>): Promise<void> {
+    if (this.localCommandInFlight || this.disposed) return;
+    this.localCommandInFlight = true;
+    if (this.lastState) this.render(this.lastState);
+    try {
+      await fn();
+    } finally {
+      this.localCommandInFlight = false;
+      if (!this.disposed && this.lastState) this.render(this.lastState);
+    }
+  }
+
+  private dispatchBuyByOfferId(offerId: string, quantity: '1' | '5'): void {
     const s = this.lastState;
-    if (!s || !s.canDispatchBusinessCommands) return;
+    if (!s || !s.canDispatchBusinessCommands || this.localCommandInFlight || s.commandInFlight) return;
+    // Live offer verification: never dispatch a stale or mismatched offerId after category/list changes
+    const liveOffer = s.offers.find((o) => o.id === offerId);
+    if (!liveOffer) return;
+    const eq = s.equipmentCatalog.find((e) => e.id === liveOffer.item.id && e.kind === liveOffer.item.kind);
+    if (quantity === '5' && !isOfferConsumableBait(liveOffer, eq)) return;
+    if (liveOffer.owned && !isOfferConsumableBait(liveOffer, eq)) return;
+    void this.dispatchGuarded(() =>
+      this.ctx.controller.dispatchCommand({ type: 'BUY', offerId: liveOffer.id, quantity })
+    );
+  }
+
+  private buySelected(quantity: '1' | '5'): void {
     const offer = this.lastFiltered[this.selectedFilteredIdx];
     if (!offer) return;
-    void this.ctx.controller.dispatchCommand({ type: 'BUY', offerId: offer.id, quantity });
+    this.dispatchBuyByOfferId(offer.id, quantity);
   }
 
   private expandWarehouse(): void {
     const s = this.lastState;
-    if (!s || !s.inventory || !s.canDispatchBusinessCommands) return;
-    const nextTier = NEXT_WAREHOUSE_TIER[s.inventory.warehouseTierId];
+    if (!s || !s.inventory || !s.canDispatchBusinessCommands || this.localCommandInFlight || s.commandInFlight) return;
+    const nextTier = resolveNextWarehouseTier(s.inventory.warehouseTierId);
     if (!nextTier) return;
-    void this.ctx.controller.dispatchCommand({ type: 'EXPAND_WAREHOUSE', tierId: nextTier });
+    void this.dispatchGuarded(() =>
+      this.ctx.controller.dispatchCommand({ type: 'EXPAND_WAREHOUSE', tierId: nextTier })
+    );
   }
 
   private expandTankSlots(): void {
     const s = this.lastState;
-    if (!s || !s.canDispatchBusinessCommands) return;
-    const curSlotCount = s.tanks.length;
-    const guessTier = curSlotCount >= 2 ? 'slot.2' : 'slot.1';
-    const nextTier = NEXT_SLOT_TIER['slot.0'] === guessTier ? 'slot.1' : 'slot.2';
-    void this.ctx.controller.dispatchCommand({ type: 'EXPAND_TANK_SLOTS', tierId: nextTier });
-  }
-
-  private describeOffer(
-    offer: OfferView,
-    eq: EquipmentView | undefined,
-    baitStock: Readonly<Record<string, string>>
-  ): {
-    readonly iconKey: HealingArtKey;
-    readonly title: string;
-    readonly spec: string;
-    readonly stockText: string;
-    readonly stockColor: Color;
-    readonly priceText: string;
-    readonly isConsumableBait: boolean;
-  } {
-    const displayName = localizeKey(eq?.nameKey ?? `name.${offer.item.id}`);
-    const title = displayName === `name.${offer.item.id}` ? localizeKey(offer.item.id) : displayName;
-
-    if (offer.item.kind === 'BAIT') {
-      if (eq?.baitKind === 'REUSABLE') {
-        const status = offer.owned ? '✓ 已拥有' : !offer.eligible ? '尚未解锁' : !offer.canAfford ? '金币不足' : '永久拟饵 · 可购';
-        return {
-          iconKey: 'icon_bait',
-          title,
-          spec: `永久拟饵 · 诱鱼效果 ${eq.attraction ?? 1}x`,
-          stockText: status,
-          stockColor: offer.owned ? HEALING_COLORS.mintDeep : offer.eligible && offer.canAfford ? HEALING_COLORS.espressoInk : HEALING_COLORS.apricotCoral,
-          priceText: `${offer.price} 金`,
-          isConsumableBait: false,
-        };
+    if (!s || !s.canDispatchBusinessCommands || this.localCommandInFlight || s.commandInFlight) return;
+    const nextTier = resolveNextSlotTier(s.tanks.length, this.confirmedSlotTierId);
+    if (!nextTier) return;
+    void this.dispatchGuarded(async () => {
+      const res = await this.ctx.controller.dispatchCommand({
+        type: 'EXPAND_TANK_SLOTS',
+        tierId: nextTier,
+      });
+      if (res.ok && res.data.objectIds.includes(nextTier)) {
+        this.confirmedSlotTierId = nextTier;
       }
-      const stockStr = baitStock[offer.item.id] ?? eq?.stock ?? '0';
-      const stockNum = Number(stockStr);
-      const attrText = eq?.attraction ? `诱鱼 ${eq.attraction}x` : '消耗型鱼饵';
-      return {
-        iconKey: 'icon_bait',
-        title,
-        spec: `消耗型鱼饵 · ${attrText}`,
-        stockText: `当前持有：${stockStr} 个`,
-        stockColor: stockNum > 0 ? HEALING_COLORS.mintDeep : HEALING_COLORS.mutedInk,
-        priceText: `${offer.price} 金/个`,
-        isConsumableBait: true,
-      };
-    }
-
-    if (offer.item.kind === 'ROD') {
-      const status = offer.owned ? '✓ 已拥有' : !offer.eligible ? '尚未解锁' : !offer.canAfford ? '金币不足' : '可购买';
-      const spec = eq
-        ? `抛投 ${eq.maxCastM ?? '-'}m · 水深 ${eq.maxDepthM ?? '-'}m · ${eq.capacityN ?? '-'}N`
-        : '钓竿装备';
-      return {
-        iconKey: 'icon_nav_home',
-        title,
-        spec,
-        stockText: status,
-        stockColor: offer.owned ? HEALING_COLORS.mintDeep : offer.eligible && offer.canAfford ? HEALING_COLORS.espressoInk : HEALING_COLORS.apricotCoral,
-        priceText: offer.owned ? '已在装备库' : `${offer.price} 金`,
-        isConsumableBait: false,
-      };
-    }
-
-    const status = offer.owned ? '✓ 已拥有' : !offer.eligible ? '尚未解锁' : !offer.canAfford ? '金币不足' : '可购买';
-    const spec = eq ? `线长 ${eq.lengthM ?? '-'}m · 承重 ${eq.capacityN ?? '-'}N` : '鱼线装备';
-    return {
-      iconKey: 'icon_nav_gear',
-      title,
-      spec,
-      stockText: status,
-      stockColor: offer.owned ? HEALING_COLORS.mintDeep : offer.eligible && offer.canAfford ? HEALING_COLORS.espressoInk : HEALING_COLORS.apricotCoral,
-      priceText: offer.owned ? '已在装备库' : `${offer.price} 金`,
-      isConsumableBait: false,
-    };
+    });
   }
 
   render(s: ShellViewState): void {
     this.lastState = s;
     this.lastOffers = s.offers;
 
-    this.bannerCard.refreshArt(this.artLoader);
-    this.expandCard.refreshArt(this.artLoader);
-    this.footerCard.refreshArt(this.artLoader);
+    // Refresh static art frames when async loader delivers sprites
+    applyHealingSprite(
+      this.paperBgSprite,
+      this.artLoader?.getFrame('wh_v2_panel_paper') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(250, 245, 232, 255),
+      false
+    );
+    applyHealingSprite(
+      this.awningSprite,
+      this.artLoader?.getFrame('shop_v2_awning_header') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(224, 200, 160, 255),
+      false
+    );
+    applyHealingSprite(
+      this.goldPillBg,
+      this.artLoader?.getFrame('shop_v2_gold_pill') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(250, 224, 148, 255),
+      true
+    );
+    const coinF = this.artLoader?.getFrame('home_v2_icon_coin') ?? this.artLoader?.getFrame('icon_coin') ?? null;
+    if (coinF) {
+      this.goldCoinSprite.spriteFrame = coinF;
+      this.goldCoinSprite.color = Color.WHITE.clone();
+    }
+    applyHealingSprite(
+      this.expandCardBg,
+      this.artLoader?.getFrame('gear_v2_icon_well') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(243, 236, 222, 255),
+      true
+    );
+    applyHealingSprite(
+      this.footerBg,
+      this.artLoader?.getFrame('gear_v2_row_card') ?? null,
+      this.ctx.assets.whiteFrame,
+      new Color(255, 252, 244, 255),
+      true
+    );
+    const whF = this.artLoader?.getFrame('shop_v2_expand_basket') ?? null;
+    if (whF) {
+      this.expandWhIcon.spriteFrame = whF;
+      this.expandWhIcon.color = Color.WHITE.clone();
+    }
+    const tankF = this.artLoader?.getFrame('shop_v2_expand_tank') ?? null;
+    if (tankF) {
+      this.expandSlotIcon.spriteFrame = tankF;
+      this.expandSlotIcon.color = Color.WHITE.clone();
+    }
 
     const p = s.player;
     const inv = s.inventory;
     if (!p || !inv) {
-      this.bannerMeta.string = '同步商店中…';
+      this.bannerGoldLabel.string = '- 金';
+      this.bannerKeepLabel.string = '鱼护 -/-';
       for (const w of this.offerCards) w.root.active = false;
       this.receiptLabel.string = '';
       return;
     }
 
-    this.bannerMeta.string = `${p.gold} 金 · 鱼护 ${inv.count}/${inv.capacity}`;
+    this.bannerGoldLabel.string = `${p.gold} 金`;
+    this.bannerKeepLabel.string = `鱼护 ${inv.count}/${inv.capacity}`;
 
     this.btnCatAll.setVariant(true, this.category === 'ALL' ? 'MINT' : 'NEUTRAL', '全部商品');
     this.btnCatBait.setVariant(true, this.category === 'BAIT' ? 'MINT' : 'NEUTRAL', '消耗鱼饵');
     this.btnCatGear.setVariant(true, this.category === 'GEAR' ? 'MINT' : 'NEUTRAL', '钓具与拟饵');
 
-    this.lastFiltered = this.filterOffers(this.lastOffers, s.equipmentCatalog);
+    this.lastFiltered = filterShopOffers(this.lastOffers, s.equipmentCatalog, this.category);
     if (this.selectedFilteredIdx >= this.lastFiltered.length) {
       this.selectedFilteredIdx = 0;
     }
 
     const cur = this.lastFiltered[this.selectedFilteredIdx] ?? null;
     const curEq = cur ? s.equipmentCatalog.find((e) => e.id === cur.item.id && e.kind === cur.item.kind) : undefined;
+    const busy = this.localCommandInFlight || s.commandInFlight;
+    const canCmd = s.canDispatchBusinessCommands && !busy;
 
     this.emptyLabel.node.active = this.lastFiltered.length === 0;
-    const pageStart = Math.floor(this.selectedFilteredIdx / CARDS_PER_PAGE) * CARDS_PER_PAGE;
+    const pageStart = Math.floor(this.selectedFilteredIdx / SHOP_V2_LAYOUT.cardsPerPage) * SHOP_V2_LAYOUT.cardsPerPage;
 
-    for (let i = 0; i < CARDS_PER_PAGE; i += 1) {
+    for (let i = 0; i < SHOP_V2_LAYOUT.cardsPerPage; i += 1) {
       const widget = this.offerCards[i];
       const idx = pageStart + i;
       const offer = this.lastFiltered[idx];
       if (!offer) {
+        widget.boundOfferId = null;
         widget.boundFilteredIdx = -1;
         widget.root.active = false;
         continue;
       }
+      widget.boundOfferId = offer.id;
       widget.boundFilteredIdx = idx;
       widget.root.active = true;
       const eq = s.equipmentCatalog.find((e) => e.id === offer.item.id && e.kind === offer.item.kind);
-      const desc = this.describeOffer(offer, eq, inv.baitStock);
-      const isSelected = idx === this.selectedFilteredIdx;
-      widget.bgCard.refreshArt(this.artLoader, isSelected ? HEALING_COLORS.mintTint : null);
-      applyHealingSprite(
-        widget.iconSprite,
-        this.artLoader?.getFrame(desc.iconKey) ?? null,
-        this.ctx.assets.whiteFrame,
-        HEALING_COLORS.mintDeep,
-        false
+      const desc = describeShopOffer(offer, eq, inv.baitStock);
+      widget.applyDescriptor(
+        desc,
+        offer.price,
+        idx === this.selectedFilteredIdx,
+        canCmd,
+        this.artLoader,
+        this.ctx.assets.whiteFrame
       );
-      widget.titleLabel.string = isSelected ? `▶ ${desc.title}` : desc.title;
-      widget.specLabel.string = desc.spec;
-      widget.stockLabel.string = desc.stockText;
-      widget.stockLabel.color = desc.stockColor.clone();
-      widget.priceLabel.string = desc.priceText;
-      widget.priceLabel.color = (offer.canAfford || offer.owned ? HEALING_COLORS.honeyGold : HEALING_COLORS.apricotCoral).clone();
     }
 
-    const canCmd = s.canDispatchBusinessCommands;
-    this.btnPrevOffer.setVariant(this.lastFiltered.length > 1, 'NEUTRAL', '◀ 上项');
-    this.btnNextOffer.setVariant(this.lastFiltered.length > 1, 'NEUTRAL', '下项 ▶');
+    const curConsumable = Boolean(cur && isOfferConsumableBait(cur, curEq));
+    const curBuyable = Boolean(cur && (curConsumable || !cur.owned));
+    this.btnPrevOffer.setVariant(this.lastFiltered.length > 1 && !busy, 'NEUTRAL', '◀ 上项');
+    this.btnNextOffer.setVariant(this.lastFiltered.length > 1 && !busy, 'NEUTRAL', '下项 ▶');
     this.btnBuyOne.setVariant(
-      canCmd && Boolean(cur),
+      canCmd && curBuyable,
       'MINT',
-      cur ? `购买 ×1 (${cur.price}金)` : '购买 ×1'
+      cur ? (cur.owned && !curConsumable ? '✓ 已拥有' : `购买 ×1 (${cur.price}金)`) : '购买 ×1'
     );
-    const canBuyFive = Boolean(canCmd && cur && cur.item.kind === 'BAIT' && curEq?.baitKind !== 'REUSABLE');
-    this.btnBuyFive.setVariant(canBuyFive, 'GOLD', '购买 ×5');
+    this.btnBuyFive.setVariant(canCmd && curConsumable, 'GOLD', '购买 ×5');
 
-    const nextWh = NEXT_WAREHOUSE_TIER[inv.warehouseTierId];
+    const nextWh = resolveNextWarehouseTier(inv.warehouseTierId);
     this.btnExpandWh.setVariant(
       canCmd && Boolean(nextWh),
       'GOLD',
       nextWh ? `扩容鱼护 → ${localizeKey(nextWh)}` : '鱼护已达最高档'
     );
-    this.btnExpandSlot.setVariant(canCmd, 'GOLD', '扩容鱼缸槽位');
+    const nextSlot = resolveNextSlotTier(s.tanks.length, this.confirmedSlotTierId);
+    this.btnExpandSlot.setVariant(
+      canCmd && Boolean(nextSlot),
+      'GOLD',
+      nextSlot ? `扩容缸位 → ${localizeKey(nextSlot)}` : '缸位已达最高档'
+    );
 
     if (
       s.lastCommand &&
@@ -555,8 +594,11 @@ export class ShopPanel implements GamePanel {
         this.receiptLabel.color = HEALING_COLORS.apricotCoral.clone();
       }
     } else if (cur && curEq?.baitKind === 'CONSUMABLE') {
-      this.receiptLabel.string = `已选：${localizeKey(curEq.nameKey)} · 持有 ${inv.baitStock[cur.item.id] ?? curEq.stock ?? '0'} 个`;
+      this.receiptLabel.string = `已选：${localizeKey(curEq.nameKey)} · 当前持有：${inv.baitStock[cur.item.id] ?? curEq.stock ?? '0'} 个`;
       this.receiptLabel.color = HEALING_COLORS.espressoInk.clone();
+    } else if (cur && cur.owned && !curConsumable) {
+      this.receiptLabel.string = `已选：${localizeKey(curEq?.nameKey ?? cur.item.id)} · 已在装备库`;
+      this.receiptLabel.color = HEALING_COLORS.mintDeep.clone();
     } else {
       this.receiptLabel.string = '';
     }
@@ -566,8 +608,11 @@ export class ShopPanel implements GamePanel {
     const selected = this.lastFiltered[this.selectedFilteredIdx] ?? this.lastOffers[0] ?? null;
     return {
       offerCount: this.lastOffers.length,
+      filteredCount: this.lastFiltered.length,
+      category: this.category,
       selectedOfferId: selected?.id ?? null,
       gold: this.lastState?.player?.gold ?? null,
+      confirmedSlotTierId: this.confirmedSlotTierId,
     };
   }
 
