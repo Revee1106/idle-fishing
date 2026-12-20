@@ -314,3 +314,19 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 ### 交付与停止
 
 - 保留原断言强度，逐项给出 PASS / FAIL / BLOCKED / NOT_RUN、命令、退出码、断言位置、脱敏原始输出与关键前后状态。按测试档分账，标明真实引擎与模拟边界。若发现产品缺陷或需越权，停止并留证，禁止直接修复。测试变更与报告证据分开提交，核实相对交付基线只有白名单差异。普通非强制推送，独立读回 HEAD、父链、路径、内容及证据指纹。同步异常标 GITHUB_SYNC_PENDING。额度不足保留进度、待办及同步清单，获负责人授权后可由其他模型按权限接续，无需离线包。交付即停，等待主控复核及负责人裁决。
+
+
+## HANDOFF-B2-SUPPLEMENT-01 · 2026-12-20 22:26 Asia/Taipei（FE-UI-002-B2-SUPPLEMENT-01 接手登记）
+
+- **执行角色与授权边界**：`FE-UI-002-B2-SUPPLEMENT-01` 唯一执行者及接手后唯一专项写入者（无新增 UI 实施权，不兼任独审；综合独审仍为 `UNASSIGNED`）。
+- **平台、模型、额度与参与史**：
+  - 任务指定：`Gemini Neon High`；实际平台选型：`Gemini 4 Neon (High)`（选型依据：沿用原 B2 同一实现会话与隔离工作区，延续既有用例与工具链上下文）；宿主机：`DESKTOP-SU4QKI6`（Windows 10）；会话 ID：`3489611f-6faf-4811-9d0b-059ac0121f80`。
+  - 额度：经项目负责人确认可用，精确余额 `UNKNOWN`。
+  - 参与史：原 `FE-UI-002` A / B1 / B1-SUPPLEMENT-01 / B2 实现与交付会话（B2 期间 `2026-12-19 23:06`–`2026-12-20 08:02` 曾短暂切换 `Claude Opus 5.5 (Medium)` 仅执行只读核验，零写入，后切回 `Gemini 4 Neon (High)` 完成 B2 交付 `1f34f424ebc1018199f830c0b5ff70fc6434c73f`）。
+- **负责人确认来源与无漂移核验**：
+  - 依据 2026-12-20 项目负责人正式授权及主控远端归档事件 `e04f9639d552b4ff266386570a5916b9840a7c9f`（已确认自 `1f34f424ebc1018199f830c0b5ff70fc6434c73f` 至本次主控登记与接手，除本授权及登记外未同步事项 `NONE`）。
+  - 远端完整核验：`origin/main` = `3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已自该 SHA 只读恢复 `PROJECT_CONTEXT.md`）；`origin/dev/fe-ui-002` = `e04f9639d552b4ff266386570a5916b9840a7c9f`；父链核验 `e04f9639` → `1f34f424`（原 B2 交付）→ `730ab2a518f823958b63da99888bd5cc35044550`（固定游戏源码候选）。
+  - 本地隔离工作区 `<WORKTREE_ROOT>` 干净，已仅以 `--ff-only` 快进至 `e04f9639d552b4ff266386570a5916b9840a7c9f`，无冲突或未预期漂移。
+- **封闭写入白名单**：仅 `tests/frontend/fe-ui-002/fe-ui-002-b2-gear-shop.test.ts`、必要时 `tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs`、`reports/frontend/FE-UI-002/TASK.md`（仅追加）、`reports/frontend/FE-UI-002/B2-REPORT.md`（仅追加）、`reports/frontend/FE-UI-002/evidence/b2/supplement-01/`（新增脱敏证据）。其余路径全部只读，严禁修改游戏源码、UI、美术、配置、旧证据或重新构建。
+- **待执行事项**：`B2-GAP-01`（首选鱼饵耗尽/回落/`NO_BAIT`/补货/恢复强断言补证）、`B2-GAP-02`（鱼护与鱼缸槽位按真实配置逐档扩容至最高档及越级/重复/超限拒绝补证）、`B2-GAP-03`（真实 `ShopPanel` 同按钮连点防重入与真实引擎结算区分补证）、`B2-OBS-01`（`STOCK_LIMIT` 60 请求报告勘误追加）。
+
