@@ -279,3 +279,19 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 远端 `origin/dev/fe-ui-002` HEAD：`c5ebbe268d274e43681acfbd853e944632c6d873`（本地已快进同步，工作区干净）
   - 固定视觉设计候选：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（已实际读取 `07-gear-spot-prep.png`、`03-shop-bait-gear.png`、`08-style-guide-sheet.png`、`DESIGN.md`、`ASSET_LIST.md`）
 - **封闭写入白名单**：仅 `GearAndRegionPanel.ts`、`ShopPanel.ts`、新增 `gear-v2/` 与 `shop-v2/`、`HealingArtLoader.ts`（仅增量新键）、`resources/ui/gear-v2/` 与 `shop-v2/` 及必要 `.meta`、`tests/frontend/fe-ui-002/` 新增 B2 用例与入口、`reports/frontend/FE-UI-002/{TASK.md,B2-REPORT.md,evidence/b2/**}`；其余全部只读（`CollectionPanel.ts` JSON 标题留待 B3）。
+
+
+## DELIVERY-B2-01 · 2026-12-20 15:40 Asia/Taipei（FE-UI-002 阶段 B2 报告与实机证据交付）
+
+- **交付状态**：`FE_UI_002_B2_READY_FOR_OWNER_PREVIEW`（等待项目负责人亲自试玩并裁决最终视觉是否通过；未获批准前绝不启动 B3、B4、综合独审、冻结、合并、tag、真机调试、上传或发布）。
+- **唯一固定源码候选**：`730ab2a518f823958b63da99888bd5cc35044550`（共 78 个文件，100% 位于 B2 封闭白名单内；已推送并完成远端独立读回；后续报告与全部实机证据均绑定该唯一源码候选）。
+- **中途模型切换记录**：接手与源码/美术实现及最终验证交付均由指定模型 `Gemini 4 Neon (High)` 完成；`2026-12-19 23:06`–`2026-12-20 08:02` 期间曾短暂切换至 `Claude Opus 5.5 (Medium)` 仅执行只读状态检查（零文件写入、零提交），经项目负责人确认「三件事都确认」及「继续完成」后切回 `Gemini 4 Neon (High)` 完成全部实机验收与交付。
+- **交付材料**：
+  - [B2-REPORT.md](B2-REPORT.md)（全过程工程验证、同档连续账目、包体对比及 `B2-01`～`B2-08` 验收矩阵）
+  - `evidence/b2/before/`（2 张改前 B1 微信 `430×900` 截图）
+  - `evidence/b2/wx/`（16 张真实微信开发者工具 `2.02.2612010 Stable` 脱敏截图，覆盖 `320×568`、`360×640`、`430×900` 及同档闭环 `300→250→190→110→10 (+100成就)→110→60` 与 A/B1 零回归联动）
+  - `evidence/b2/compare-{gear,shop}-v1-{before-b2,vs-b2}.png`（4 张同宽保比例视觉对照）
+- **关键验收汇总**：`tsc --noEmit --listFiles` `RC=0`（覆盖 6 份新 TS）；`fe-ui-001` `33/33`、`fe-ui-002` `3/3`、`fe-ui-002-b1` `5/5`、`fe-ui-002-b2` `6/6` 全部 `RC=0` PASS；`wx-v1-dev`（主包 `2,793,925 B` / `2.664 MiB`，`resources` 分包 `2,910,205 B` / `2.775 MiB`，正反校验 `3/3` 拒绝）、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame`（正式主包 `2,780,206 B` / `2.651 MiB`，保留 `PRODUCTION_UNBOUND`）四目标构建与来源验证全部 `RC=0` PASS；平台手工边界 `STOCK_LIMIT` 50 上限、`RESTORE_PREFERRED_BAIT` 自然耗尽与 `EXPAND_TANK_SLOTS` 实机点击如实标 `NOT_RUN` 并已由真实 BE-009 自动化用例验证通过。
+- **最新外置试玩目录**：`<EXT_RUN_ROOT>/b2/run-20261220071218-d181ce/devtools-project`（与 `output/wechatgame-v1-dev` `442/442` 文件 SHA-256 一致，测试 AppID 仅存于该仓库外副本，未进入 Git 或报告）。
+- **停止声明**：交付即停，等待项目负责人亲自试玩与视觉确认。
+
