@@ -416,3 +416,27 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - **环境裁定**　允许公司机以微信开发者工具 2.01.2510280 完成 B3 改前、改后模拟器验证。B2 的 2.02.2612010 Stable 记录原样保留，不推定两版本等效。保持 Node v24.20.0、npm 11.4.2、项目 TypeScript 5.9.3、Cocos Creator 3.8.8 及原来源和隔离校验。不改系统环境、验证器或工程配置。按 PM-004 G6.2 区分历史证据与本轮实测，受版本影响的结果须本轮实测。
 - **执行顺序**　接手读回后先用改前干净基线取得可追溯的微信开发包。无匹配包时按既有 wx-v1-dev 入口单独构建及验证一次，记录实际接手 SHA 及与 B2 游戏源码一致的证据。只用仓库外新副本确认模拟器加载、三尺寸切换及页面可操作，保留改前三页和 JSON 复现证据。改后按原任务书执行固定候选四目标、三页三尺寸至少九张微信原图及全部必验。无法加载、操作、验证或完整留证时保留现场并停报，不能降级为 Web 替代或擅自升级软件。
 - **状态**　公司机工作区同步已报告就绪，版本口径待确认项已解决，待 Gemini 接手。B3 实施、构建、模拟器兼容性和验收均 NOT_RUN。本笔不代记 HANDOFF-B3-01。B4、综合独审、冻结、合并、tag、真机调试、上传及发布均未启动或授权。
+
+## HANDOFF-B3-01 · 2026-12-21 13:41 Asia/Taipei（FE-UI-002 阶段 B3 公司机接手登记）
+
+- **执行角色与授权边界**：`ROLE-B3-01` / `ROLE-B3-02`，FE-UI-002 B3 阶段唯一 UI 设计者、美术资源制作者、交互设计者、Cocos Creator 表现层实现者与接手后唯一专项工程写入者（非独审；综合独审仍为 `UNASSIGNED`）。不启动 B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+- **实际模型、可见自述、选型依据与额度**：
+  - 任务指定：`Gemini Neon High`；实际平台选型：`Gemini Neon (High)`（可见自述：Antigravity 宿主下之 Gemini Neon High 会话）。
+  - 选型依据：依 `B3-ENV-01 / ROLE-B3-02` 经项目负责人确认由公司机 Gemini Neon High 接手 B3，职责与原家机一致，家机不得并行写入。
+  - 额度：经项目负责人确认可用，精确余额 `UNKNOWN`。
+- **宿主、会话与参与史**：
+  - 宿主机：`SH-WANGWENJIE10`（Windows 10 x64）；会话 ID：`999ebcef-7720-47f1-96b9-b2e1dc068ef9`。
+  - 参与史：全新公司机会话接手 B3（自原家机会话 `3489611f-6faf-4811-9d0b-059ac0121f80` 交接）；公司机工程同步由 `DeepSeek 4.1 Flash 1017`（Qoder Desktop）完成（独立 worktree、按锁 `npm ci` 与工具链核验，未提交、推送或参与 B3 UI 实现）。
+- **负责人确认与无漂移核验**：
+  - 直接引用 `OWNER-B2-ACCEPT-01 / B3-AUTH-01 / ROLE-B3-01` 与 `B3-ENV-01 / ROLE-B3-02` 负责人确认：批准沿用微信开发者工具 `2.01.2510280` 并归档；自 `868e16254bb48bba3ad398ea30a83546b92bb8e0` 至本次登记及接手，除本次工程同步、确认及登记外未同步事项 `NONE`；公司机 `Gemini Neon High` 选型已核对、额度可用。
+  - 远端完整核验：`origin/main` = `3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已自该 SHA 只读恢复 `PROJECT_CONTEXT.md`）；`origin/dev/fe-ui-002` = `0c2fdbc8801d8316490a300d9cd48b7695d93d63`（完整枚举远端 heads，父链 `0c2fdbc8` → `868e1625`）。
+  - 源码一致性核验：`git diff --name-only 730ab2a518f823958b63da99888bd5cc35044550..HEAD -- apps/ packages/ config/` 为空，确认当前游戏源码与固定 B2 源码 `730ab2a518f823958b63da99888bd5cc35044550` 100% 一致。
+  - 本地隔离工作区：`<WORKTREE_ROOT>`（分支 `dev/fe-ui-002`，上游 `origin/dev/fe-ui-002`，无未提交改动、无未推送提交、无 stash，已通过 `--ff-only` 安全快进至 `0c2fdbc8801d8316490a300d9cd48b7695d93d63`）。未触碰主目录及其他工作区。
+- **固定视觉设计基准（已从 Git 对象库实际提取并图像读取）**：
+  - 提交 `027fe25b21d6c136c1bcf1c93102bc01a612556f`：`reports/design/UI-001/DESIGN.md`、`concept/ASSET_LIST.md`、
+  - `concept/04-aquarium.png`（blob `0996a01a273c7a2ccdef252a926bd6ad81c049bd`，SHA-256 `71B8469346E7B3FA87DD1AF651B9E3859C029C43FC4579A15CF2C83B773B47DC`）
+  - `concept/05-encyclopedia-records.png`（blob `18934b510adfa461740ff9edb2fd06ced8ee6888`，SHA-256 `C4B0566A1943EAD61C6C007FADE4EC1655DA75CDBEC3D36C173E6CF88C47D021`）
+  - `concept/08-style-guide-sheet.png`（blob `9a774171321584aed373d8ca84fdb7e969ae4b11`，SHA-256 `B94FE804DD1D85B4C7C49F645958F29C5D01FA8198A3A6B3F7EC8D17A681D955`）
+- **公司机锁定工具链与路径占位**：Windows 10 x64 · Node.js `v24.20.0` · npm `11.4.2` · TypeScript `5.9.3` · Cocos Creator `3.8.8`（`<COCOS_CREATOR_EXE>`）· 微信开发者工具 `2.01.2510280`（已批准，`<WECHAT_DEVTOOLS_CLI>`；历史 B2 记录为 `2.02.2612010 Stable`，两者不推定等效）· Python `3.14.3`（PIL `12.2.0`）。隔离运行目录 `<EXT_RUN_ROOT>`。
+- **封闭写入白名单**：仅 `AquariumPanel.ts`、`CollectionPanel.ts`、新增 `aquarium-v2/` 与 `collection-v2/`、`HealingArtLoader.ts`（仅增补 B3 专用键）、`resources/ui/aquarium-v2/` 与 `collection-v2/` 及必要 `.meta`、`tests/frontend/fe-ui-002/` 新增 B3 用例/配置/入口、`reports/frontend/FE-UI-002/{TASK.md,B3-REPORT.md,evidence/b3/**}`。其余全部只读。
+- **待执行事项**：先完成改前基线 `wx-v1-dev` 隔离重建包、微信开发者工具 `2.01.2510280` 兼容性验证及三页改前截图/JSON 标题复现留证；再按 `B3-01`～`B3-09` 完成美术资源制作、水族馆/图鉴/钓鱼纪录改造与 JSON 标题修复、自动化测试与回归、固定源码候选提交与远端读回、四目标真实构建、微信三尺寸实测截图、报告与证据交付。
