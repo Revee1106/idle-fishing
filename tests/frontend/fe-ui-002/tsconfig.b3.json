@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": "../../..",
+    "paths": {
+      "cc": ["./tests/frontend/fe-ui-002/cc-test-shim-v2.d.ts"]
+    },
+    "outDir": "./.compiled-b3",
+    "rootDir": "../../..",
+    "types": ["node"]
+  },
+  "include": [
+    "./cc-test-shim-v2.d.ts",
+    "./fe-ui-002-b3-aquarium-collection.test.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/aquarium-v2/AquariumV2LayoutSpec.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/aquarium-v2/AquariumV2Components.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/collection-v2/CollectionV2LayoutSpec.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/collection-v2/CollectionV2Components.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/ui-kit/HealingArtLoader.ts",
+    "../../../apps/game-client/assets/scripts/ui/MainGameShellView.ts"
+  ]
+}

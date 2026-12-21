@@ -1,13 +1,16 @@
 /**
- * FE-UI-001 Fresh Healing Illustration Collection, Encyclopedia, Records, Achievements & Career Panel
- * (Checkpoint C / C-V02).
+ * FE-UI-002 B3 Fresh Healing Illustration Collection, Encyclopedia, Records, Achievements & Career Panel.
  *
  * Strictly bound to public `ReadApi`:
- * - `encyclopedia(req)` (paginated 6/page, rarity filter, opaque cursor verbatim, STALE_REVISION reset)
- * - `records(req)` & `recordHistory(req)` (paginated 5/page, clickable rows + full history modal)
- * - `achievements()` & `discoveries()` (progress rendered ONLY when provided by backend)
- * - `statistics()` (readable career & failure summary)
- * - Zero hidden species/achievement leakage; strict UI-R03 Rarity vs Weight Grade vs Color separation.
+ * - `encyclopedia(req)` (paginated 6/page, rarity filter + public-only region filter, opaque cursor
+ *   verbatim, STALE_REVISION reset, botanical header + misty `?` silhouette for undiscovered public species)
+ * - `records(req)` & `recordHistory(req)` (paginated 5/page, clickable rows + full history modal;
+ *   fixes OWNER-PREVIEW-01 / B3-06 JSON scopeKey rendering across all 5 real `catch-facts.ts` shapes
+ *   in BOTH list rows and history modal while passing opaque `scopeKey` verbatim)
+ * - `achievements()` & `discoveries()` (progress rendered ONLY when provided by backend; compatibility preserved)
+ * - `statistics()` (readable career & failure summary; compatibility preserved)
+ * - Zero hidden species/achievement leakage; zero `rewardBaselineG` exposure; strict UI-R03 separation.
+ * - Preserves 100% of FE-UI-001 `C-T02` button names, dialog assertions, and `getSummarySnapshot()` keys.
  */
 import { Button, Color, HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
 import type { Id, PublicRecordEntry, Rarity, SpeciesView } from '@idle-fishing/contracts';
@@ -16,6 +19,7 @@ import type { ShellViewState } from '../../app/FormalAppController';
 import {
   createLabel,
   createLayoutContainer,
+  createPanel,
   createUiNode,
 } from '../CodeFirstFactory';
 import { HEALING_COLORS, RARITY_TOKENS, localizeKey } from '../GameTheme';
@@ -35,46 +39,25 @@ import {
   type HealingCardHandle,
   type HealingProgressHandle,
 } from './ui-kit/HealingComponents';
+import {
+  COL_V2_LAYOUT,
+  formatRecordHistoryModalBody,
+  formatRecordScopeInfo,
+  formatRecordScopeLabel,
+  type RecordScopeNameMaps,
+} from './collection-v2/CollectionV2LayoutSpec';
+import {
+  createColV2EncCard,
+  createColV2RecordRow,
+  type ColV2EncCardWidgets,
+  type ColV2RecordRowWidgets,
+} from './collection-v2/CollectionV2Components';
 
 type SubTab = 'ENCYCLOPEDIA' | 'RECORDS' | 'ACHIEVEMENTS' | 'STATS';
 
 const ENC_PAGE_LIMIT = 6;
 const REC_PAGE_LIMIT = 5;
 const RARITY_FILTERS: readonly (Rarity | null)[] = [null, 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
-
-interface EncCardWidgets {
-  readonly root: Node;
-  readonly bgCard: HealingCardHandle;
-  readonly sprite: Sprite;
-  readonly rarityLabel: Label;
-  readonly colorLabel: Label;
-  readonly nameLabel: Label;
-  readonly hintLabel: Label;
-  boundSpecies: SpeciesView | null;
-}
-
-interface RecordRowWidgets {
-  readonly root: Node;
-  readonly bgCard: HealingCardHandle;
-  readonly scopeLabel: Label;
-  readonly valuesLabel: Label;
-  boundRecord: PublicRecordEntry | null;
-}
-
-function formatRecordScopeLabel(scopeKey: string): string {
-  const parts = scopeKey.split(':');
-  if (parts.length >= 2) {
-    const scopeKind = parts[0];
-    if (scopeKind === 'global' || scopeKind === 'ALL') {
-      return `全区 · ${localizeKey(`name.${parts.slice(1).join(':')}`)}`;
-    }
-    if (parts.length >= 3) {
-      return `${localizeKey(`name.${parts[1]}`)} · ${localizeKey(`name.${parts[2]}`)}`;
-    }
-    return `${localizeKey(`name.${parts[0]}`)} · ${localizeKey(`name.${parts[1]}`)}`;
-  }
-  return localizeKey(scopeKey);
-}
 
 export class CollectionPanel implements GamePanel {
   readonly id = 'collection' as const;
@@ -90,30 +73,38 @@ export class CollectionPanel implements GamePanel {
   private readonly btnNext: HealingButtonHandle;
   private readonly btnInspectRecHistory: HealingButtonHandle;
 
-  // Sub-view 1: Encyclopedia (6 visual cards)
+  // Sub-view 1: Encyclopedia (botanical header + 6 specimen cards + golden record banner)
   private readonly encContainer: Node;
-  private readonly encSummaryCard: HealingCardHandle;
+  private readonly encHeaderBg: Sprite;
+  private readonly encFishMarkSprite: Sprite;
   private readonly encSummaryLabel: Label;
+  private readonly encCountLabel: Label;
   private readonly encProgressBar: HealingProgressHandle;
+  private readonly btnEncRegion: HealingButtonHandle;
   private readonly btnEncRarity: HealingButtonHandle;
-  private readonly encCards: EncCardWidgets[] = [];
+  private readonly encCards: ColV2EncCardWidgets[] = [];
   private readonly encEmptyLabel: Label;
+  private readonly encRecordBannerNode: Node;
+  private readonly encRecordBannerBg: Sprite;
+  private readonly encRecordBannerTrophy: Sprite;
+  private readonly encRecordBannerLabel: Label;
 
-  // Sub-view 2: Records (5 clickable rows)
+  // Sub-view 2: Records (journal header + 5 clickable rows)
   private readonly recContainer: Node;
-  private readonly recSummaryCard: HealingCardHandle;
+  private readonly recHeaderBg: Sprite;
+  private readonly recTrophySprite: Sprite;
   private readonly recSummaryLabel: Label;
-  private readonly recRows: RecordRowWidgets[] = [];
+  private readonly recRows: ColV2RecordRowWidgets[] = [];
   private readonly recEmptyLabel: Label;
 
-  // Sub-view 3: Achievements & Discoveries
+  // Sub-view 3: Achievements & Discoveries (compatibility preserved)
   private readonly achContainer: Node;
   private readonly achCard: HealingCardHandle;
   private readonly achBodyLabel: Label;
   private readonly discCard: HealingCardHandle;
   private readonly discBodyLabel: Label;
 
-  // Sub-view 4: Career Statistics
+  // Sub-view 4: Career Statistics (compatibility preserved)
   private readonly statsContainer: Node;
   private readonly statsCard: HealingCardHandle;
   private readonly statsBodyLabel: Label;
@@ -122,6 +113,7 @@ export class CollectionPanel implements GamePanel {
 
   private activeTab: SubTab = 'ENCYCLOPEDIA';
   private encRarityIdx = 0;
+  private encRegionIdx = 0;
   private encCursor: Id | undefined = undefined;
   private encNextCursor: Id | undefined = undefined;
   private encStaleResetCount = 0;
@@ -131,7 +123,10 @@ export class CollectionPanel implements GamePanel {
   private selectedScopeKey: Id | null = null;
   private lastState: ShellViewState | null = null;
   private lastEncIds: string[] = [];
+  private publicSpeciesNameCache = new Map<string, string>();
+  private publicRegionNameCache = new Map<string, string>();
   private unsubArt: (() => void) | null = null;
+  private unsubRouter: (() => void) | null = null;
   private disposed = false;
 
   constructor(ctx: PanelHostContext) {
@@ -168,25 +163,88 @@ export class CollectionPanel implements GamePanel {
 
     // 2A. Encyclopedia Container
     this.encContainer = createUiNode('ColEncStage', 676, 764);
-    this.encSummaryCard = createHealingCard('ColEncHeaderCard', 676, 106, ctx.assets, this.artLoader, 'CREAM');
-    this.encSummaryCard.node.setPosition(0, 326, 0);
+
+    // Botanical header card (676 x 136)
+    const encHdrNode = createPanel('ColEncHeaderCard', 676, 136, new Color(255, 251, 242, 255), ctx.assets.whiteFrame);
+    encHdrNode.setPosition(0, 312, 0);
+    this.encHeaderBg = encHdrNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.encHeaderBg,
+      this.artLoader?.getFrame('col_v2_enc_header') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(255, 251, 242, 255),
+      false
+    );
+
+    const fmNode = createUiNode('ColEncFishMark', 38, 26);
+    fmNode.setPosition(-252, 34, 0);
+    this.encFishMarkSprite = fmNode.addComponent(Sprite);
+    this.encFishMarkSprite.type = Sprite.Type.SIMPLE;
+    this.encFishMarkSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    applyHealingSprite(
+      this.encFishMarkSprite,
+      this.artLoader?.getFrame('col_v2_icon_fish_mark') ?? null,
+      ctx.assets.whiteFrame,
+      HEALING_COLORS.mintPrimary,
+      false
+    );
+    encHdrNode.addChild(fmNode);
+
     const { node: esNode, label: esLbl } = createLabel('ColEncSummary', '自然鱼类图鉴', {
-      fontSize: 18,
-      width: 416,
-      height: 28,
+      fontSize: 20,
+      width: 280,
+      height: 30,
+      hAlign: HorizontalTextAlignment.LEFT,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    esNode.setPosition(-114, 24, 0);
+    esNode.setPosition(-82, 34, 0);
     this.encSummaryLabel = esLbl;
-    this.encSummaryCard.node.addChild(esNode);
+    encHdrNode.addChild(esNode);
+
+    const { node: ecNode, label: ecLbl } = createLabel('ColEncCount', '已发现 0/0', {
+      fontSize: 16,
+      width: 196,
+      height: 26,
+      hAlign: HorizontalTextAlignment.RIGHT,
+      color: HEALING_COLORS.mintDeep,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    ecNode.setPosition(174, 34, 0);
+    this.encCountLabel = ecLbl;
+    encHdrNode.addChild(ecNode);
+
+    this.encProgressBar = createHealingProgressBar('ColEncProgress', 540, 14, ctx.assets, this.artLoader);
+    this.encProgressBar.root.setPosition(0, -2, 0);
+    encHdrNode.addChild(this.encProgressBar.root);
+
+    this.btnEncRegion = createHealingButton(
+      'BtnColEncRegion',
+      '水域:全部',
+      174,
+      34,
+      'NEUTRAL',
+      ctx.assets,
+      () => {
+        const publicRegions = this.getPublicRegions();
+        const totalChoices = publicRegions.length + 1;
+        this.encRegionIdx = (this.encRegionIdx + 1) % Math.max(1, totalChoices);
+        this.encCursor = undefined;
+        if (this.lastState) this.render(this.lastState);
+      },
+      14,
+      this.artLoader
+    );
+    this.btnEncRegion.node.setPosition(-102, -38, 0);
+    encHdrNode.addChild(this.btnEncRegion.node);
 
     this.btnEncRarity = createHealingButton(
       'BtnColEncRarity',
       '稀有:全部',
       174,
-      36,
+      34,
       'NEUTRAL',
       ctx.assets,
       () => {
@@ -194,191 +252,165 @@ export class CollectionPanel implements GamePanel {
         this.encCursor = undefined;
         if (this.lastState) this.render(this.lastState);
       },
-      15,
+      14,
       this.artLoader
     );
-    this.btnEncRarity.node.setPosition(230, 24, 0);
-    this.encSummaryCard.node.addChild(this.btnEncRarity.node);
+    this.btnEncRarity.node.setPosition(102, -38, 0);
+    encHdrNode.addChild(this.btnEncRarity.node);
+    this.encContainer.addChild(encHdrNode);
 
-    this.encProgressBar = createHealingProgressBar('ColEncProgress', 636, 14, ctx.assets, this.artLoader);
-    this.encProgressBar.root.setPosition(0, -18, 0);
-    this.encSummaryCard.node.addChild(this.encProgressBar.root);
-    this.encContainer.addChild(this.encSummaryCard.node);
-
-    // 3 columns x 2 rows of specimen cards (each 218 x 308)
+    // 3 columns x 2 rows of botanical specimen cards (218 x 256)
     const encCoords: readonly [number, number][] = [
       [-228, 102],
       [0, 102],
       [228, 102],
-      [-228, -218],
-      [0, -218],
-      [228, -218],
+      [-228, -166],
+      [0, -166],
+      [228, -166],
     ];
     for (let i = 0; i < ENC_PAGE_LIMIT; i += 1) {
       const [cx, cy] = encCoords[i];
-      const root = createUiNode(`ColEncCard_${i}`, 218, 306);
-      root.setPosition(cx, cy, 0);
-      const btn = root.addComponent(Button);
-      btn.transition = Button.Transition.SCALE;
-      btn.zoomScale = 0.98;
-      btn.target = root;
-
-      const bgCard = createHealingCard(`ColEncCardBg_${i}`, 218, 306, ctx.assets, this.artLoader, 'CREAM');
-      root.addChild(bgCard.node);
-
-      const { node: rNode, label: rarityLabel } = createLabel(`ColEncRarity_${i}`, '', {
-        fontSize: 14,
-        width: 110,
-        height: 24,
-        color: HEALING_COLORS.mintDeep,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
+      const w = createColV2EncCard({
+        index: i,
+        assets: ctx.assets,
+        artLoader: this.artLoader,
+        onInspect: (sp) => this.inspectSpecies(sp),
       });
-      rNode.setPosition(-44, 128, 0);
-      root.addChild(rNode);
-
-      const { node: cNode, label: colorLabel } = createLabel(`ColEncColor_${i}`, '', {
-        fontSize: 13,
-        width: 96,
-        height: 24,
-        hAlign: HorizontalTextAlignment.RIGHT,
-        color: HEALING_COLORS.honeyGold,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
-      });
-      cNode.setPosition(52, 128, 0);
-      root.addChild(cNode);
-
-      const spNode = createUiNode(`ColEncArt_${i}`, 132, 92);
-      spNode.setPosition(0, 46, 0);
-      const sp = spNode.addComponent(Sprite);
-      sp.type = Sprite.Type.SIMPLE;
-      sp.sizeMode = Sprite.SizeMode.CUSTOM;
-      sp.spriteFrame = ctx.assets.whiteFrame;
-      sp.color = HEALING_COLORS.mintPrimary.clone();
-      root.addChild(spNode);
-
-      const { node: nNode, label: nameLabel } = createLabel(`ColEncName_${i}`, '', {
-        fontSize: 18,
-        width: 196,
-        height: 28,
-        hAlign: HorizontalTextAlignment.CENTER,
-        color: HEALING_COLORS.espressoInk,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
-      });
-      nNode.setPosition(0, -24, 0);
-      root.addChild(nNode);
-
-      const { node: hNode, label: hintLabel } = createLabel(`ColEncHint_${i}`, '', {
-        fontSize: 14,
-        lineHeight: 20,
-        width: 194,
-        height: 92,
-        hAlign: HorizontalTextAlignment.CENTER,
-        color: HEALING_COLORS.mutedInk,
-        overflow: Label.Overflow.SHRINK,
-      });
-      hNode.setPosition(0, -90, 0);
-      root.addChild(hNode);
-
-      const w: EncCardWidgets = {
-        root,
-        bgCard,
-        sprite: sp,
-        rarityLabel,
-        colorLabel,
-        nameLabel,
-        hintLabel,
-        boundSpecies: null,
-      };
-      root.on(Button.EventType.CLICK, () => {
-        if (!w.boundSpecies) return;
-        this.inspectSpecies(w.boundSpecies);
-      });
+      w.root.setPosition(cx, cy, 0);
       this.encCards.push(w);
-      this.encContainer.addChild(root);
+      this.encContainer.addChild(w.root);
     }
 
     const { node: encEmptyNode, label: encEmptyLbl } = createLabel('ColEncEmpty', '当前筛选下暂无公开鱼种', {
-      fontSize: 19,
+      fontSize: 18,
       width: 560,
       height: 40,
       hAlign: HorizontalTextAlignment.CENTER,
       color: HEALING_COLORS.mutedInk,
       overflow: Label.Overflow.SHRINK,
     });
-    encEmptyNode.setPosition(0, -40, 0);
+    encEmptyNode.setPosition(0, -32, 0);
     encEmptyNode.active = false;
     this.encEmptyLabel = encEmptyLbl;
     this.encContainer.addChild(encEmptyNode);
+
+    // Bottom golden global-record teaser banner (clicks straight to RECORDS tab)
+    this.encRecordBannerNode = createPanel(
+      'BtnColEncRecordBanner',
+      676,
+      58,
+      new Color(255, 243, 210, 255),
+      ctx.assets.whiteFrame
+    );
+    this.encRecordBannerNode.setPosition(0, -342, 0);
+    this.encRecordBannerBg = this.encRecordBannerNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.encRecordBannerBg,
+      this.artLoader?.getFrame('col_v2_trophy_banner') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(255, 243, 210, 255),
+      true
+    );
+    const banBtn = this.encRecordBannerNode.addComponent(Button);
+    banBtn.transition = Button.Transition.SCALE;
+    banBtn.zoomScale = 0.98;
+    banBtn.target = this.encRecordBannerNode;
+    this.encRecordBannerNode.on(Button.EventType.CLICK, () => {
+      this.switchTab('RECORDS');
+    });
+
+    const tNode = createUiNode('ColEncBannerTrophy', 36, 36);
+    tNode.setPosition(-298, 0, 0);
+    this.encRecordBannerTrophy = tNode.addComponent(Sprite);
+    this.encRecordBannerTrophy.type = Sprite.Type.SIMPLE;
+    this.encRecordBannerTrophy.sizeMode = Sprite.SizeMode.CUSTOM;
+    applyHealingSprite(
+      this.encRecordBannerTrophy,
+      this.artLoader?.getFrame('col_v2_icon_trophy') ?? null,
+      ctx.assets.whiteFrame,
+      HEALING_COLORS.honeyGold,
+      false
+    );
+    this.encRecordBannerNode.addChild(tNode);
+
+    const { node: banLNode, label: banLbl } = createLabel(
+      'ColEncRecordBannerLabel',
+      '钓鱼纪录手账 · 点击查看历史最重/最轻纪录 ›',
+      {
+        fontSize: 16,
+        width: 560,
+        height: 30,
+        hAlign: HorizontalTextAlignment.LEFT,
+        color: new Color(102, 66, 18, 255),
+        overflow: Label.Overflow.SHRINK,
+        isBold: true,
+      }
+    );
+    banLNode.setPosition(18, 0, 0);
+    this.encRecordBannerLabel = banLbl;
+    this.encRecordBannerNode.addChild(banLNode);
+    this.encContainer.addChild(this.encRecordBannerNode);
     stageHost.addChild(this.encContainer);
 
-    // 2B. Records Container (5 clickable rows)
+    // 2B. Records Container (journal header + 5 clickable rows)
     this.recContainer = createUiNode('ColRecStage', 676, 764);
-    this.recSummaryCard = createHealingCard('ColRecHeaderCard', 676, 86, ctx.assets, this.artLoader, 'PILL');
-    this.recSummaryCard.node.setPosition(0, 336, 0);
-    const { node: recSumNode, label: recSumLbl } = createLabel('ColRecSummary', '钓鱼体重纪录榜', {
-      fontSize: 17,
+
+    const recHdrNode = createPanel('ColRecHeaderCard', 676, 98, new Color(255, 249, 232, 255), ctx.assets.whiteFrame);
+    recHdrNode.setPosition(0, 326, 0);
+    this.recHeaderBg = recHdrNode.getComponent(Sprite)!;
+    applyHealingSprite(
+      this.recHeaderBg,
+      this.artLoader?.getFrame('col_v2_rec_header') ?? null,
+      ctx.assets.whiteFrame,
+      new Color(255, 249, 232, 255),
+      false
+    );
+
+    const rtNode = createUiNode('ColRecHeaderTrophy', 44, 44);
+    rtNode.setPosition(-286, 0, 0);
+    this.recTrophySprite = rtNode.addComponent(Sprite);
+    this.recTrophySprite.type = Sprite.Type.SIMPLE;
+    this.recTrophySprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    applyHealingSprite(
+      this.recTrophySprite,
+      this.artLoader?.getFrame('col_v2_icon_trophy') ?? null,
+      ctx.assets.whiteFrame,
+      HEALING_COLORS.honeyGold,
+      false
+    );
+    recHdrNode.addChild(rtNode);
+
+    const { node: recSumNode, label: recSumLbl } = createLabel('ColRecSummary', '钓鱼体重纪录手账', {
+      fontSize: 16,
       lineHeight: 24,
-      width: 636,
-      height: 62,
+      width: 560,
+      height: 60,
+      hAlign: HorizontalTextAlignment.LEFT,
       color: HEALING_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
+    recSumNode.setPosition(28, 0, 0);
     this.recSummaryLabel = recSumLbl;
-    this.recSummaryCard.node.addChild(recSumNode);
-    this.recContainer.addChild(this.recSummaryCard.node);
+    recHdrNode.addChild(recSumNode);
+    this.recContainer.addChild(recHdrNode);
 
     for (let i = 0; i < REC_PAGE_LIMIT; i += 1) {
-      const root = createUiNode(`ColRecRow_${i}`, 676, 118);
-      root.setPosition(0, 212 - i * 128, 0);
-      const btn = root.addComponent(Button);
-      btn.transition = Button.Transition.SCALE;
-      btn.zoomScale = 0.99;
-      btn.target = root;
-
-      const bgCard = createHealingCard(`ColRecRowBg_${i}`, 676, 118, ctx.assets, this.artLoader, 'CREAM');
-      root.addChild(bgCard.node);
-
-      const { node: sNode, label: sLbl } = createLabel(`ColRecScope_${i}`, '', {
-        fontSize: 18,
-        width: 636,
-        height: 30,
-        color: HEALING_COLORS.espressoInk,
-        overflow: Label.Overflow.SHRINK,
-        isBold: true,
+      const row = createColV2RecordRow({
+        index: i,
+        assets: ctx.assets,
+        artLoader: this.artLoader,
+        onSelect: (rec) => {
+          // ALWAYS keep the raw opaque scopeKey verbatim for queries!
+          this.selectedScopeKey = rec.scopeKey;
+          if (this.lastState) this.render(this.lastState);
+        },
       });
-      sNode.setPosition(0, 26, 0);
-      root.addChild(sNode);
-
-      const { node: vNode, label: vLbl } = createLabel(`ColRecValues_${i}`, '', {
-        fontSize: 16,
-        lineHeight: 22,
-        width: 636,
-        height: 48,
-        color: HEALING_COLORS.mintDeep,
-        overflow: Label.Overflow.SHRINK,
-      });
-      vNode.setPosition(0, -18, 0);
-      root.addChild(vNode);
-
-      const row: RecordRowWidgets = {
-        root,
-        bgCard,
-        scopeLabel: sLbl,
-        valuesLabel: vLbl,
-        boundRecord: null,
-      };
-      root.on(Button.EventType.CLICK, () => {
-        if (!row.boundRecord) return;
-        this.selectedScopeKey = row.boundRecord.scopeKey;
-        if (this.lastState) this.render(this.lastState);
-      });
+      row.root.setPosition(0, 206 - i * 118, 0);
       this.recRows.push(row);
-      this.recContainer.addChild(root);
+      this.recContainer.addChild(row.root);
     }
+
     const { node: recEmptyNode, label: recEmptyLbl } = createLabel(
       'ColRecEmpty',
       '暂无捕获纪录，首次成功捕获鱼获后将自动载入史册',
@@ -391,14 +423,14 @@ export class CollectionPanel implements GamePanel {
         overflow: Label.Overflow.SHRINK,
       }
     );
-    recEmptyNode.setPosition(0, 0, 0);
+    recEmptyNode.setPosition(0, -10, 0);
     recEmptyNode.active = false;
     this.recEmptyLabel = recEmptyLbl;
     this.recContainer.addChild(recEmptyNode);
     this.recContainer.active = false;
     stageHost.addChild(this.recContainer);
 
-    // 2C. Achievements & Discoveries Container
+    // 2C. Achievements & Discoveries Container (compatibility preserved)
     this.achContainer = createUiNode('ColAchStage', 676, 764);
     this.achCard = createHealingCard('ColAchCard', 676, 444, ctx.assets, this.artLoader, 'CREAM');
     this.achCard.node.setPosition(0, 156, 0);
@@ -456,7 +488,7 @@ export class CollectionPanel implements GamePanel {
     this.achContainer.active = false;
     stageHost.addChild(this.achContainer);
 
-    // 2D. Career Statistics Container
+    // 2D. Career Statistics Container (compatibility preserved)
     this.statsContainer = createUiNode('ColStatsStage', 676, 764);
     this.statsCard = createHealingCard('CollectionBodyCard', 676, 444, ctx.assets, this.artLoader, 'CREAM');
     this.statsCard.node.setPosition(0, 156, 0);
@@ -524,8 +556,8 @@ export class CollectionPanel implements GamePanel {
       'NEUTRAL',
       ctx.assets,
       () => {
-        this.encCursor = undefined;
-        this.recCursor = undefined;
+        if (this.activeTab === 'ENCYCLOPEDIA') this.encCursor = undefined;
+        else if (this.activeTab === 'RECORDS') this.recCursor = undefined;
         if (this.lastState) this.render(this.lastState);
       },
       16,
@@ -575,6 +607,40 @@ export class CollectionPanel implements GamePanel {
         this.render(this.lastState);
       });
     }
+
+    if (typeof this.ctx.router?.subscribe === 'function') {
+      this.unsubRouter = this.ctx.router.subscribe((ev) => {
+        if (this.disposed) return;
+        if (ev.to === 'collection' && this.lastState) {
+          this.render(this.lastState);
+        }
+      });
+    }
+  }
+
+  private getPublicRegions(): readonly { readonly id: Id; readonly nameKey: Id }[] {
+    return this.lastState?.regions ?? [];
+  }
+
+  private refreshPublicNameCaches(): void {
+    this.publicRegionNameCache.clear();
+    for (const r of this.getPublicRegions()) {
+      this.publicRegionNameCache.set(r.id, localizeKey(r.nameKey));
+    }
+    const encRes = this.ctx.controller.queryEncyclopedia({ limit: 50 });
+    if (encRes.ok) {
+      this.publicSpeciesNameCache.clear();
+      for (const sp of encRes.data.items) {
+        this.publicSpeciesNameCache.set(sp.id, localizeKey(sp.nameKey));
+      }
+    }
+  }
+
+  private getScopeNameMaps(): RecordScopeNameMaps {
+    return {
+      publicSpeciesNames: this.publicSpeciesNameCache,
+      publicRegionNames: this.publicRegionNameCache,
+    };
   }
 
   private switchTab(tab: SubTab): void {
@@ -586,7 +652,7 @@ export class CollectionPanel implements GamePanel {
     const rar = RARITY_TOKENS[sp.rarity];
     if (sp.discovered && sp.stats) {
       const colors = sp.stats.colors.map(localizeKey).join('、') || '普通体色';
-      const regions = sp.stats.regions.map((id) => localizeKey(`name.${id}`)).join('、') || '暂无';
+      const regions = sp.stats.regions.map((id) => this.publicRegionNameCache.get(id) ?? localizeKey(`name.${id}`)).join('、') || '暂无';
       this.ctx.dialog.showInfo(
         `图鉴档案 · ${localizeKey(sp.nameKey)}`,
         [
@@ -614,19 +680,19 @@ export class CollectionPanel implements GamePanel {
 
   private inspectRecordHistory(): void {
     if (!this.selectedScopeKey) return;
-    const res = this.ctx.controller.queryRecordHistory({ limit: 10, scopeKey: this.selectedScopeKey });
+    const rawKey = this.selectedScopeKey;
+    const res = this.ctx.controller.queryRecordHistory({ limit: 10, scopeKey: rawKey });
     if (res.ok === false) {
       this.ctx.dialog.showInfo('纪录历史', formatErrorCode(res.error.code));
       return;
     }
-    const lines = [
-      `范围：${formatRecordScopeLabel(this.selectedScopeKey)}（共 ${res.data.total} 条真实刷新历史）`,
-      '',
-      ...res.data.items.map(
-        (h) => `• [${h.kind === 'MAX' ? '最重纪录' : '最轻纪录'}] 档案=${h.archiveId} · 时间=${h.at}`
-      ),
-    ];
-    this.ctx.dialog.showInfo('真实纪录刷新历史（recordHistory）', lines.join('\n'));
+    const body = formatRecordHistoryModalBody(
+      rawKey,
+      res.data.total,
+      res.data.items,
+      this.getScopeNameMaps()
+    );
+    this.ctx.dialog.showInfo('钓鱼纪录刷新历史（recordHistory）', body);
   }
 
   private countPublicDiscovered(): { discovered: number; publicTotal: number } {
@@ -634,6 +700,22 @@ export class CollectionPanel implements GamePanel {
     if (!allRes.ok) return { discovered: 0, publicTotal: 0 };
     const discovered = allRes.data.items.filter((i) => i.discovered).length;
     return { discovered, publicTotal: allRes.data.total };
+  }
+
+  private refreshEncRecordBanner(): void {
+    if (typeof this.ctx.controller.queryRecords !== 'function') {
+      this.encRecordBannerLabel.string = '钓鱼纪录手账 · 点击查看全部纪录 ›';
+      return;
+    }
+    const rRes = this.ctx.controller.queryRecords({ limit: 5 });
+    if (!rRes.ok || rRes.data.items.length === 0) {
+      this.encRecordBannerLabel.string = '钓鱼纪录手账 · 捕获鱼获后自动载入史册 ›';
+      return;
+    }
+    const maps = this.getScopeNameMaps();
+    const globalRec = rRes.data.items.find((e) => formatRecordScopeInfo(e.scopeKey, maps).kind === 'GLOBAL') ?? rRes.data.items[0];
+    const label = formatRecordScopeLabel(globalRec.scopeKey, maps);
+    this.encRecordBannerLabel.string = `${label} · 最重 ${globalRec.maxG}g（查看纪录 ›）`;
   }
 
   render(s: ShellViewState): void {
@@ -650,13 +732,58 @@ export class CollectionPanel implements GamePanel {
     this.statsContainer.active = this.activeTab === 'STATS';
 
     if (this.activeTab === 'ENCYCLOPEDIA') {
-      this.encSummaryCard.refreshArt(this.artLoader);
+      this.refreshPublicNameCaches();
+      applyHealingSprite(
+        this.encHeaderBg,
+        this.artLoader?.getFrame('col_v2_enc_header') ?? null,
+        this.ctx.assets.whiteFrame,
+        new Color(255, 251, 242, 255),
+        false
+      );
+      applyHealingSprite(
+        this.encFishMarkSprite,
+        this.artLoader?.getFrame('col_v2_icon_fish_mark') ?? null,
+        this.ctx.assets.whiteFrame,
+        HEALING_COLORS.mintPrimary,
+        false
+      );
+      this.encFishMarkSprite.color = Color.WHITE.clone();
+      applyHealingSprite(
+        this.encRecordBannerBg,
+        this.artLoader?.getFrame('col_v2_trophy_banner') ?? null,
+        this.ctx.assets.whiteFrame,
+        new Color(255, 243, 210, 255),
+        true
+      );
+      applyHealingSprite(
+        this.encRecordBannerTrophy,
+        this.artLoader?.getFrame('col_v2_icon_trophy') ?? null,
+        this.ctx.assets.whiteFrame,
+        HEALING_COLORS.honeyGold,
+        false
+      );
+      this.encRecordBannerTrophy.color = Color.WHITE.clone();
       this.encProgressBar.refreshArt(this.artLoader, this.ctx.assets.whiteFrame);
+
+      const publicRegions = this.getPublicRegions();
+      if (this.encRegionIdx > publicRegions.length) this.encRegionIdx = 0;
+      const selectedRegion = this.encRegionIdx > 0 ? publicRegions[this.encRegionIdx - 1] : null;
       const rarityFilter = RARITY_FILTERS[this.encRarityIdx];
-      this.btnEncRarity.setVariant(true, 'NEUTRAL', `稀有:${rarityFilter ? RARITY_TEXT[rarityFilter] : '全部'}`);
+
+      this.btnEncRegion.setVariant(
+        true,
+        selectedRegion ? 'MINT' : 'NEUTRAL',
+        `水域:${selectedRegion ? localizeKey(selectedRegion.nameKey) : '全部'}`
+      );
+      this.btnEncRarity.setVariant(
+        true,
+        rarityFilter ? 'MINT' : 'NEUTRAL',
+        `稀有:${rarityFilter ? RARITY_TEXT[rarityFilter] : '全部'}`
+      );
 
       const buildReq = (cursor?: Id) => ({
         limit: ENC_PAGE_LIMIT,
+        ...(selectedRegion ? { regionId: selectedRegion.id } : {}),
         ...(rarityFilter ? { rarity: rarityFilter } : {}),
         ...(cursor ? { cursor } : {}),
       });
@@ -669,7 +796,8 @@ export class CollectionPanel implements GamePanel {
 
       const totals = this.countPublicDiscovered();
       const pct = totals.publicTotal > 0 ? totals.discovered / totals.publicTotal : 0;
-      this.encSummaryLabel.string = `自然鱼类图鉴 · 已发现 ${totals.discovered}/${totals.publicTotal} 公开种`;
+      this.encSummaryLabel.string = '自然鱼类图鉴';
+      this.encCountLabel.string = `已发现 ${totals.discovered}/${totals.publicTotal} 公开种`;
       this.encProgressBar.setProgress(pct);
 
       if (res.ok === false) {
@@ -678,50 +806,20 @@ export class CollectionPanel implements GamePanel {
         this.encEmptyLabel.node.active = true;
         this.encEmptyLabel.string = formatErrorCode(res.error.code);
         for (const c of this.encCards) {
-          c.boundSpecies = null;
-          c.root.active = false;
+          c.applySpecies(null, 'fish_carp', this.artLoader, this.ctx.assets.whiteFrame);
         }
       } else {
         this.encNextCursor = res.data.nextCursor;
         this.lastEncIds = res.data.items.map((i) => i.id);
         this.encEmptyLabel.node.active = res.data.items.length === 0;
         for (let i = 0; i < ENC_PAGE_LIMIT; i += 1) {
-          const card = this.encCards[i];
           const sp = res.data.items[i] ?? null;
-          card.boundSpecies = sp;
-          if (!sp) {
-            card.root.active = false;
-            continue;
-          }
-          card.root.active = true;
-          card.bgCard.refreshArt(this.artLoader, sp.discovered ? null : HEALING_COLORS.linenWell);
-          const rTok = RARITY_TOKENS[sp.rarity];
-          card.rarityLabel.string = `${rTok.symbol} ${rTok.label}`;
-          card.rarityLabel.color = rTok.color.clone();
-
-          const artKey = resolveSpeciesArtKey(sp.id);
-          const frame = this.artLoader?.getFrame(artKey) ?? null;
-          applyHealingSprite(card.sprite, frame, this.ctx.assets.whiteFrame, HEALING_COLORS.mintPrimary, false);
-          if (!sp.discovered) {
-            card.sprite.color = new Color(150, 162, 168, 175);
-          }
-
-          if (sp.discovered && sp.stats) {
-            const hasVariant = sp.stats.colors.some((c) => c !== 'normal');
-            card.colorLabel.string = hasVariant ? '✦ 含异色' : '普通体色';
-            card.colorLabel.color = (hasVariant ? HEALING_COLORS.honeyGold : HEALING_COLORS.mutedInk).clone();
-            card.nameLabel.string = localizeKey(sp.nameKey);
-            card.hintLabel.string = `最大 ${sp.stats.maxG}g · 最小 ${sp.stats.minG}g\n已捕获 ${sp.stats.count} 条 · 点击看详情`;
-          } else {
-            card.colorLabel.string = '未解锁';
-            card.colorLabel.color = HEALING_COLORS.mutedInk.clone();
-            card.nameLabel.string = `${localizeKey(sp.nameKey)} (?)`;
-            const hintText = sp.hintKeys.length > 0 ? sp.hintKeys.map(localizeKey).join('；') : '暂无习性线索';
-            card.hintLabel.string = `习性：${hintText}`;
-          }
+          const artKey = sp ? resolveSpeciesArtKey(sp.id) : 'fish_carp';
+          this.encCards[i].applySpecies(sp, artKey, this.artLoader, this.ctx.assets.whiteFrame);
         }
       }
 
+      this.refreshEncRecordBanner();
       this.btnFirst.setVariant(Boolean(this.encCursor), 'NEUTRAL', '图鉴首页');
       this.btnNext.setVariant(Boolean(this.encNextCursor), 'MINT', this.encNextCursor ? '下一页' : '末页');
       this.btnInspectRecHistory.setVariant(false, 'DISABLED', '仅纪录页可查历史');
@@ -729,8 +827,27 @@ export class CollectionPanel implements GamePanel {
     }
 
     if (this.activeTab === 'RECORDS') {
-      this.recSummaryCard.refreshArt(this.artLoader);
-      let res = this.ctx.controller.queryRecords({ limit: REC_PAGE_LIMIT, ...(this.recCursor ? { cursor: this.recCursor } : {}) });
+      this.refreshPublicNameCaches();
+      applyHealingSprite(
+        this.recHeaderBg,
+        this.artLoader?.getFrame('col_v2_rec_header') ?? null,
+        this.ctx.assets.whiteFrame,
+        new Color(255, 249, 232, 255),
+        false
+      );
+      applyHealingSprite(
+        this.recTrophySprite,
+        this.artLoader?.getFrame('col_v2_icon_trophy') ?? null,
+        this.ctx.assets.whiteFrame,
+        HEALING_COLORS.honeyGold,
+        false
+      );
+      this.recTrophySprite.color = Color.WHITE.clone();
+
+      let res = this.ctx.controller.queryRecords({
+        limit: REC_PAGE_LIMIT,
+        ...(this.recCursor ? { cursor: this.recCursor } : {}),
+      });
       if (res.ok === false && res.error.code === 'STALE_REVISION' && this.recCursor) {
         this.recCursor = undefined;
         this.recStaleResetCount += 1;
@@ -742,8 +859,7 @@ export class CollectionPanel implements GamePanel {
         this.recSummaryLabel.string = formatErrorCode(res.error.code);
         this.recEmptyLabel.node.active = true;
         for (const r of this.recRows) {
-          r.boundRecord = null;
-          r.root.active = false;
+          r.applyRecord(null, false, this.getScopeNameMaps(), this.artLoader, this.ctx.assets.whiteFrame);
         }
       } else {
         this.recNextCursor = res.data.nextCursor;
@@ -751,21 +867,13 @@ export class CollectionPanel implements GamePanel {
         if (!this.selectedScopeKey || !items.some((i) => i.scopeKey === this.selectedScopeKey)) {
           this.selectedScopeKey = items[0]?.scopeKey ?? null;
         }
-        this.recSummaryLabel.string = `已建立公开纪录总数：${res.data.total} 条（点击条目选中后可查刷新历史）`;
+        this.recSummaryLabel.string = `已建立公开纪录总数：${res.data.total} 条\n点击条目选中后，可点击右下查看真实刷新历史`;
         this.recEmptyLabel.node.active = items.length === 0;
+        const maps = this.getScopeNameMaps();
         for (let i = 0; i < REC_PAGE_LIMIT; i += 1) {
-          const row = this.recRows[i];
           const rec = items[i] ?? null;
-          row.boundRecord = rec;
-          if (!rec) {
-            row.root.active = false;
-            continue;
-          }
-          row.root.active = true;
-          const isSel = rec.scopeKey === this.selectedScopeKey;
-          row.bgCard.refreshArt(this.artLoader, isSel ? HEALING_COLORS.mintTint : null);
-          row.scopeLabel.string = `${isSel ? '▶ ' : ''}${formatRecordScopeLabel(rec.scopeKey)}`;
-          row.valuesLabel.string = `最重纪录 ${rec.maxG}g（平手 ${rec.maxTies} 次） | 最轻纪录 ${rec.minG}g（平手 ${rec.minTies} 次）`;
+          const isSel = Boolean(rec && rec.scopeKey === this.selectedScopeKey);
+          this.recRows[i].applyRecord(rec, isSel, maps, this.artLoader, this.ctx.assets.whiteFrame);
         }
       }
 
@@ -867,5 +975,7 @@ export class CollectionPanel implements GamePanel {
     this.disposed = true;
     this.unsubArt?.();
     this.unsubArt = null;
+    this.unsubRouter?.();
+    this.unsubRouter = null;
   }
 }

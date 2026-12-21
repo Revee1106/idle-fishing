@@ -136,7 +136,35 @@ export type HealingArtKey =
   | 'shop_v2_tag_mint'
   | 'shop_v2_tag_linen'
   | 'shop_v2_tag_coral'
-  | 'shop_v2_gold_pill';
+  | 'shop_v2_gold_pill'
+  | 'aq_v2_tank_fresh'
+  | 'aq_v2_tank_salt'
+  | 'aq_v2_tank_special'
+  | 'aq_v2_tank_empty'
+  | 'aq_v2_icon_water_fresh'
+  | 'aq_v2_icon_water_salt'
+  | 'aq_v2_icon_water_special'
+  | 'aq_v2_bubble'
+  | 'aq_v2_tab_active'
+  | 'aq_v2_tab_idle'
+  | 'aq_v2_tab_dashed'
+  | 'aq_v2_fish_card'
+  | 'aq_v2_fish_card_sel'
+  | 'aq_v2_pure_pill'
+  | 'col_v2_enc_header'
+  | 'col_v2_rec_header'
+  | 'col_v2_silhouette_fish'
+  | 'col_v2_icon_trophy'
+  | 'col_v2_icon_fish_mark'
+  | 'col_v2_icon_scope_global'
+  | 'col_v2_icon_scope_species'
+  | 'col_v2_icon_scope_region'
+  | 'col_v2_icon_scope_color'
+  | 'col_v2_spec_card'
+  | 'col_v2_spec_card_undisc'
+  | 'col_v2_rec_row'
+  | 'col_v2_rec_row_sel'
+  | 'col_v2_trophy_banner';
 
 const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   bg_pond_scene: 'ui/bg/bg_pond_scene/spriteFrame',
@@ -268,6 +296,34 @@ const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   shop_v2_tag_linen: 'ui/shop-v2/kit/shop_v2_tag_linen/spriteFrame',
   shop_v2_tag_coral: 'ui/shop-v2/kit/shop_v2_tag_coral/spriteFrame',
   shop_v2_gold_pill: 'ui/shop-v2/kit/shop_v2_gold_pill/spriteFrame',
+  aq_v2_tank_fresh: 'ui/aquarium-v2/bg/aq_v2_tank_fresh/spriteFrame',
+  aq_v2_tank_salt: 'ui/aquarium-v2/bg/aq_v2_tank_salt/spriteFrame',
+  aq_v2_tank_special: 'ui/aquarium-v2/bg/aq_v2_tank_special/spriteFrame',
+  aq_v2_tank_empty: 'ui/aquarium-v2/bg/aq_v2_tank_empty/spriteFrame',
+  aq_v2_icon_water_fresh: 'ui/aquarium-v2/icons/aq_v2_icon_water_fresh/spriteFrame',
+  aq_v2_icon_water_salt: 'ui/aquarium-v2/icons/aq_v2_icon_water_salt/spriteFrame',
+  aq_v2_icon_water_special: 'ui/aquarium-v2/icons/aq_v2_icon_water_special/spriteFrame',
+  aq_v2_bubble: 'ui/aquarium-v2/icons/aq_v2_bubble/spriteFrame',
+  aq_v2_tab_active: 'ui/aquarium-v2/kit/aq_v2_tab_active/spriteFrame',
+  aq_v2_tab_idle: 'ui/aquarium-v2/kit/aq_v2_tab_idle/spriteFrame',
+  aq_v2_tab_dashed: 'ui/aquarium-v2/kit/aq_v2_tab_dashed/spriteFrame',
+  aq_v2_fish_card: 'ui/aquarium-v2/kit/aq_v2_fish_card/spriteFrame',
+  aq_v2_fish_card_sel: 'ui/aquarium-v2/kit/aq_v2_fish_card_sel/spriteFrame',
+  aq_v2_pure_pill: 'ui/aquarium-v2/kit/aq_v2_pure_pill/spriteFrame',
+  col_v2_enc_header: 'ui/collection-v2/bg/col_v2_enc_header/spriteFrame',
+  col_v2_rec_header: 'ui/collection-v2/bg/col_v2_rec_header/spriteFrame',
+  col_v2_silhouette_fish: 'ui/collection-v2/icons/col_v2_silhouette_fish/spriteFrame',
+  col_v2_icon_trophy: 'ui/collection-v2/icons/col_v2_icon_trophy/spriteFrame',
+  col_v2_icon_fish_mark: 'ui/collection-v2/icons/col_v2_icon_fish_mark/spriteFrame',
+  col_v2_icon_scope_global: 'ui/collection-v2/icons/col_v2_icon_scope_global/spriteFrame',
+  col_v2_icon_scope_species: 'ui/collection-v2/icons/col_v2_icon_scope_species/spriteFrame',
+  col_v2_icon_scope_region: 'ui/collection-v2/icons/col_v2_icon_scope_region/spriteFrame',
+  col_v2_icon_scope_color: 'ui/collection-v2/icons/col_v2_icon_scope_color/spriteFrame',
+  col_v2_spec_card: 'ui/collection-v2/kit/col_v2_spec_card/spriteFrame',
+  col_v2_spec_card_undisc: 'ui/collection-v2/kit/col_v2_spec_card_undisc/spriteFrame',
+  col_v2_rec_row: 'ui/collection-v2/kit/col_v2_rec_row/spriteFrame',
+  col_v2_rec_row_sel: 'ui/collection-v2/kit/col_v2_rec_row_sel/spriteFrame',
+  col_v2_trophy_banner: 'ui/collection-v2/kit/col_v2_trophy_banner/spriteFrame',
 };
 
 export function resolveSpeciesArtKey(speciesId: string): HealingArtKey {
