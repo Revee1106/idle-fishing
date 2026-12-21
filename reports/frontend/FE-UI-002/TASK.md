@@ -350,3 +350,56 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - **日志入库路径补充**：因 `.gitignore` 忽略 `*.log`，脱敏原始测试日志（`3,741 B`，SHA-256 `F5975311867696C5CFFA1C238BABEC8D40E4BCF2F7388C72C0E3E56DCC36222E`）已以 [evidence/b2/supplement-01/b2-supplement-01-test-run.txt](evidence/b2/supplement-01/b2-supplement-01-test-run.txt) 正式入库远端。
 
 
+## OWNER-B2-ACCEPT-01 / B3-AUTH-01 / ROLE-B3-01 · 2026-12-21 Asia/Taipei（具体时分 UNKNOWN）
+
+项目负责人在本次主控会话对 FE-UI-002 的裁决与授权原文
+
+> 接受 FE-UI-002 B2 装备、钓点及商店视觉成果和补证结果，保留固定源码候选 730ab2a518f823958b63da99888bd5cc35044550。B2 纳入后续综合独审，不降低原验收标准。批准启动 B3 水族馆、图鉴及钓鱼纪录页面改造，包含 CollectionPanel.ts 原始 JSON 标题显示修复，由 Gemini Neon High 继续独占 UI、美术及交互实现。授权主控制定正式任务书、验收标准并完成 GitHub 归档。不启动 B4、冻结、合并或发布。
+
+### 1. B2 裁决和 B3 交接
+
+- 承接 DELIVERY-B2-SUPPLEMENT-01、FE-UI-002-B2-SUPPLEMENT-01 及 B-PLAN-01。负责人接受 B2 视觉及补证，保留源码 730ab2a518f823958b63da99888bd5cc35044550、[原交付](B2-REPORT.md) 1f34f424ebc1018199f830c0b5ff70fc6434c73f、补证测试 16fded2af688f40bad4e6e63ec88967ef12fa211、[补证报告](evidence/b2/supplement-01/REPORT.md) 和[实际入库的原始日志](evidence/b2/supplement-01/b2-supplement-01-test-run.txt)。日志为 9/9 通过、0 跳过。B2-GAP-01～03 按自动化证据接受，B2-OBS-01 按直接请求 60 触发 STOCK_LIMIT 勘误，未做买满 50 再买的实验。保留微信手工 NOT_RUN 及证据边界。本次主控核对远端材料，未复跑。
+- A、B1、B2 仍按原标准纳入后续综合独审。B2-01～08 须结合原候选、原报告和补证逐项核对。保留 B1 历史缺口和其他既有裁决。综合独审 UNASSIGNED，未启动，未授予独审 PASS、终验或冻结。只解除前次对 B3 的待授权限制。B3 已获启动授权，待接手，实施与实测 NOT_RUN。
+- 唯一入口 dev/fe-ui-002 的 reports/frontend/FE-UI-002/TASK.md，沿用 main 3845f911eab7eb7ee9e1163aa9ce63c12786900e 的既有指针。归档父提交及补证 HEAD b78d57ac6525881e7add8b43eb87272c7f5cbe3a。已核实固定 B2 源码至该父提交共 6 笔、27 个变更路径，仅专项报告目录与 B2 测试文件，游戏源码无差异。B3 从本笔读回后的完整 HEAD 继续，保留补证、既有 A/B1/B2、微信分包及原业务。
+- 同日负责人就上述补证 HEAD 至本次主控登记及原 Gemini 接手确认原文
+
+> 除本次裁决、授权及登记外未同步事项 NONE，已核对 Gemini Neon High，额度可用，精确余额 UNKNOWN
+
+- ROLE-B3-01 依据本次授权。原 Gemini Neon High 从 B2 补证续任 B3，延续原稿与工程上下文，独占 UI、美术、交互、表现层实现和相关自测，接手起为本轮唯一专项写入者。选型和额度依据上引确认，实际宿主、会话、可见模型自述与参与史由 Gemini 接手登记，未知记 UNKNOWN。主控 ChatGPT（Codex 工作会话，精确子档、额度 UNKNOWN）负责验收设计与本笔唯一写入。GPT-6.3 Astra High 子智能体仅只读核对范围，额度 UNKNOWN。按 PM-004 调度补充规则，单文件归档由主控通过 GitHub 连接器直接完成，避免额外交接。未检查本机工程。无其他工程分配，参与设计或实现者不得独审自身候选。
+- 按 PM-002 §5 恢复实际 main 及指针，完整枚举 refs，核对专项 HEAD、父链、授权、候选、归属和隔离工作区（含未提交、未推送及 stash）。本次确认涵盖本笔预定登记与原 Gemini 接手，无其他变化时直接引用。仅在干净工作区快进至已核验登记，在本文件追加 HANDOFF-B3-01，普通提交推送并独立远端读回后方可实施。意外漂移、身份不符、再次中断或新增冲突时停在只读并重新核实，不沿用失效确认。
+
+### 2. B3 范围与文件所有权
+
+Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a612556f 的 [04 水族馆](https://github.com/Revee1106/idle-fishing/blob/027fe25b21d6c136c1bcf1c93102bc01a612556f/reports/design/UI-001/concept/04-aquarium.png)、[05 图鉴与纪录](https://github.com/Revee1106/idle-fishing/blob/027fe25b21d6c136c1bcf1c93102bc01a612556f/reports/design/UI-001/concept/05-encyclopedia-records.png)、[08 视觉规范](https://github.com/Revee1106/idle-fishing/blob/027fe25b21d6c136c1bcf1c93102bc01a612556f/reports/design/UI-001/concept/08-style-guide-sheet.png)，读取 DESIGN.md §4.5～4.6 和 concept/ASSET_LIST.md。先留三页改前运行图、原始 JSON 复现和差异表，沿用 UI-R01～04 及已接受页面的视觉基准。具体构图、美术及交互由 Gemini 决定。复用合适资源，可重制必要分层素材，登记来源、许可、UUID 和引用。不得整图铺底套热区、烘焙示例数据、引入未授权素材或修饰实测图。
+
+**以下为全部可写范围，历史阶段权限不叠加。**
+
+- apps/game-client/assets/scripts/ui/panels/ 下 AquariumPanel.ts、CollectionPanel.ts，新增 aquarium-v2/、collection-v2/ 专用表现模块。CollectionPanel.ts 仅图鉴、钓鱼纪录及其必要页签接线，包含 OWNER-PREVIEW-01 登记的标题缺陷。成就探索、生涯统计只做兼容回归。ui-kit/HealingArtLoader.ts 仅可增补 B3 专用资源键，不改旧键、缓存、生命周期或其他使用方。
+- apps/game-client/assets/resources/ui/ 下新增 aquarium-v2/、collection-v2/，以及上述新增资源、脚本和目录必要的 .meta。tests/frontend/fe-ui-002/ 仅新增 B3 用例、专用测试配置和入口。reports/frontend/FE-UI-002/ 仅 TASK.md 追加事件、新增 B3-REPORT.md 与 evidence/b3/ 脱敏原始材料和清单。
+- 其余只读。保留既有命令、资格、报价、选择及回执语义。不得修改主页、鱼护、整备、商店、公共壳层、主题、弹窗服务、控制器、规则、契约、配置、经济、存档、广告、时钟、平台、依赖、分包及构建验证链、旧测试或历史证据。禁止新增养成、产出、交易、过滤、接口或绕开存档保护。
+
+### 3. B3 验收矩阵
+
+按 PM-004 L2 内部可玩执行。直接影响水族馆资产操作、图鉴与纪录读取，间接影响鱼护、商店、后台推进、资源加载及构建。先验证纪录键和资产归属，再检查三页表现、完整玩家路径及工程交付。沿用所有原硬门禁。
+
+| ID | 必验与通过条件 |
+|---|---|
+| B3-01 | 每页提交原稿、改前、改后同宽等比例对照及差异说明。微信开发者工具模拟器 320×568、360×640、430×900 每尺寸各拍三页，至少 9 张改后原图。记录 IDE、视口、缩放、时间、状态、胶囊和安全区。验证长标题、数字、翻页、滚动与触控，无关键截断、重叠、鱼图拉伸或热区偏移。关键空态、操作回执和历史详情另留证。Web 图单列。 |
+| B3-02 | 无缸、空缸、有鱼、多缸和切换后均与公开数据相符。区分已建缸、解锁槽位与缸内容量，显示真实缸型、水域、空间与单鱼限制，保留去商店扩槽入口。展示真实在缸鱼，纯观赏无产出。切换、离页、重入无串缸、残留动画、重复监听或失效选中。 |
+| B3-03 | 购缸 BUY_TANK 和升级 UPGRADE_TANK 各验选择、确认、取消、成功、合法拒绝、拒绝后恢复。核对 typeId、slot 或 tankId、资格、价格、余额、原有鱼及回执。覆盖无槽位、余额不足、非法升级路径。确认期间切换或重复点击不得买错、重复扣费或改错缸。 |
+| B3-04 | 从鱼护与水族馆既有入口验证 MOVE_FISH 移入和移回。核对操作所指鱼、实际 fishId、目标 tankId、归属唯一、锁定及保护、两侧数量和空间。覆盖不兼容、缸满、鱼护满的拒绝及腾位后重试。失败不丢鱼、不换鱼、不误售。选中项过期或换缸不得静默改派另一条鱼。 |
+| B3-05 | 图鉴验证已发现、公开未发现、隐藏未发现、空结果及详情。进度、统计、体色、提示仅取公开字段。隐藏未发现项不得以名称、剪影、数量差或详情泄露。稀有度筛选、首末页、下一页、切换重进及 STALE_REVISION 恢复可用，不混用游标或展示过期内容。物种稀有度、重量等级、特殊体色分开。 |
+| B3-06 | 修复 CollectionPanel.ts 纪录列表标题与历史弹窗范围。按 packages/game-core/src/engine/catch-facts.ts 的 recordScopeKeys 验证 `["global"]`、`["species","species.carp"]`、`["region","region.pond"]`、`["regionSpecies","region.pond","species.carp"]`、`["color","species.carp","gold"]` 五类，含普通与特殊体色。按可公开名称正确区分全局、鱼种、地区、地区与鱼种、鱼种与体色。范围文字不得显示原始 JSON、内部标识或未翻译键。畸形、未知、缺字段及缺译名安全回退，不崩溃、不误标、不泄密。只改展示，不重写键、数据或持久化格式。 |
+| B3-07 | 实际选择不同纪录并查历史。分别核对最轻、最重、各自平局次数、MIN/MAX 历史与当前范围。选择和 queryRecordHistory 原样透传完整 scopeKey，不能按显示文字反查。空态、翻页、游标过期、换页换选中、历史为空或查询失败均不串项。不得暴露 rewardBaselineG。保留原接口、按钮与快照回归。 |
+| B3-08 | 同一隔离档走自然垂钓→鱼护→购缸与移入→查看图鉴、纪录和历史→移回→返回主页。核验商店往返、批售排除锁定和保护鱼、满仓停钓与正常恢复、切页不打断正常挂机、后台返回、离线及重开。按既有存储模式核验存档隔离与恢复，微信临时档允许重开丢失，不能用新档冒充旧档。成就、生涯及 A/B1/B2 受影响路径无回退。 |
+| B3-09 | 最终干净候选类型检查、受影响测试、四目标构建、来源与隔离正反例通过。对照 B2 记录主包、resources 分包、总量、最大新增资源、现行预算、首屏与切页响应、动画及卸载、加载错误和警告。保持正式未绑定保护，不以旧包、目录总量或 Web 截图替代。 |
+
+### 4. 执行、证据与停止条件
+
+1. 保留原 FE-UI-001 C-T01/C-T02 等回归。新增 B3 测试先证明旧版真实 JSON 标题错误，再对修复候选验证列表、历史范围和原键透传。用真实引擎捕获生成的键接入实际面板，补齐五类及异常输入的确定性断言。旧冒号桩或只测格式化函数不足以证明修复。保留微信改前和改后同类纪录对照。
+2. 对购缸、升级、移动在首笔回执前对同一实际操作控件连续输入，记录输入次数、命令次数与参数。区分 UI 防重和真实引擎结算。每次意图至多一次有效操作，取消零派发，拒绝无该笔资产变更。按档分列 ID、前后余额、收支、鱼的归属、容量与回执，单列伴随收益。前置状态必须断言，不得条件跳过。核心路径走正常界面，平台不可自然到达的边界用隔离受控测试并标明平台 NOT_RUN、原因和覆盖层次。未证明的必验项记 EVIDENCE_GAP。禁止改钟、写档、注入收益或改配置造状态。
+3. 原隔离工作区与锁定工具链。根目录运行 node node_modules/typescript/bin/tsc -p apps/game-client/tsconfig.typecheck.json --noEmit --listFiles 并核实覆盖。执行 node tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs 及 tests/frontend/fe-ui-002/ 下的 run-fe-ui-002-tests.mjs、run-fe-ui-002-b1-tests.mjs、run-fe-ui-002-b2-tests.mjs 和新增 run-fe-ui-002-b3-tests.mjs（各用 node）。前四组历史规模 33、3、5、9 项，保留补证强断言。未改业务及工具链按 PM-004 G6.2 检查输入、传递依赖、契约和受保护路径，只对确实未受影响部分复用有效证据，逐项列原 SHA、路径、匹配依据与本轮消费者回归。条件不明停报，不重开无关专项。
+4. 固定并读回源码，在干净候选上执行 node apps/game-client/scripts/wx-v1-dev/build.mjs 及同目录 verify.mjs。对 web-mobile-fe003-dev、web-mobile、wechatgame 分别执行 `node apps/game-client/scripts/build-cocos.mjs <目标>` 和 `node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>`，按现有脚本传参。独立新输出，仓库外微信测试副本，核验来源与副本差异，不覆盖旧包。禁用生产档，不真机调试、不上传、不分发。只归档脱敏证据，不提交 AppID、凭证、个人路径、存档、缓存或包体。
+5. 每组一次，计划内缺陷改前复现与改后验证分列。单构建 30 分钟停查，不循环重试。保存命令、时间、退出码、日志、截图、清单及指纹。按候选和 B3-01～09 区分 PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP、REUSED_EVIDENCE。异常失败、超时、资源不足、需扩权或基线冲突停报。错扣、错移、误售、重复收益、存档受损、核心阻断等按 G2 A 停止受影响工作并留证。触及契约、经济语义、存档机制、冻结或构建信任，另报相关 L3 和授权。
+6. 全过程留档，接手、固定源码、报告及证据分开提交 Git，仅普通非强制推送专项，独立读回实际远端 HEAD、父链、差异路径、文件内容及关键指纹，区分源码和交付 SHA。同步异常标 GITHUB_SYNC_PENDING 并停止依赖动作。额度不足保留基线、已做、未做、工作区及同步清单，获负责人授权且完成交接后可由其他合格 Gemini 会话接续，其他模型不得接管 UI。无需离线包。
+7. 必验通过方可报告 FE_UI_002_B3_READY_FOR_OWNER_PREVIEW，交付即停等负责人看稿与裁决。本授权限本轮，完成、撤销或被替代即止，缩权立即按新边界停查。B4、综合独审任命与执行、冻结、合并、tag、发布及其他专项均未授权。
