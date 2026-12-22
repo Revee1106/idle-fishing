@@ -497,3 +497,26 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - 先核对已有可信缓存，注意同步脚本无参时缓存失效会回退重建，校验失败还可能清理生成物。确认保护现场且入口已透传后，仅用 `node tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs --no-build` 执行本轮专项及必要的测试编译，核实 VERIFIED_TRUSTED_BUILD_CACHE。缓存缺失、校验失败或需要重建即 BLOCKED，不允许无参回退、跳过校验或重建任何游戏、引擎与包体。禁止改游戏源码、UI、美术、业务规则、契约、依赖、正式配置、存档及其他测试。禁止重跑整套构建和微信试玩、真机、上传、B4、综合独审、冻结、合并、tag 或发布。
 - 仅一轮定点补证。原有效断言不得删除或弱化，关键前置必须断言，禁止条件空过。逐项列 PASS、FAIL、BLOCKED、NOT_RUN 或 EVIDENCE_GAP，保留命令、时间、退出码、断言位置及关键前后值。真实引擎结算、面板桩派发与微信手工分列，禁止用桩证明资产结算。发现产品缺陷、异常失败、需扩权或超出范围立即留证停报，禁止顺手修游戏或循环重试。
 - 全过程留档。接手、测试、报告证据分别提交 Git，普通非强制推送，逐次独立远端读回实际 SHA、父链、路径、内容及指纹。对照原交付确认仅白名单变更，分列固定游戏源码、测试提交和交付 HEAD。同步失败标 GITHUB_SYNC_PENDING 并停止依赖动作。额度不足保存已做、待办、工作区及同步清单，经负责人另行授权后其他合格会话方可接续。无需离线包。追加 DELIVERY-B3-SUPPLEMENT-01 后停止，等待主控复核与负责人裁决。
+
+## HANDOFF-B3-SUPPLEMENT-01 · 2026-12-22 13:26 Asia/Taipei（FE-UI-002-B3-SUPPLEMENT-01 接手登记）
+
+- **任务 ID**：`FE-UI-002-B3-SUPPLEMENT-01`（B3 预审后一次定点补证与证据勘误）
+- **执行角色与授权边界**：沿用 `ROLE-B3-01` / `ROLE-B3-02` 及 `FE-UI-002-B3-SUPPLEMENT-01 · PRECHECK / AUTH / ROLE`，本会话为唯一补证执行者与本轮唯一专项写入者。**无游戏源码修改权限**（`apps/`、`packages/`、`config/` 只读）；不启动 B4、综合独审、冻结、合并、tag、真机调试、上传或发布；综合独审仍为 `UNASSIGNED`。
+- **实际模型、可见自述、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；实际平台选型：`Gemini Neon (High)`（可见自述：Antigravity 宿主下之原公司机 Gemini Neon High 会话，执行阶段由计划/执行双阶段协议承载）。
+  - 宿主机：`SH-WANGWENJIE10`（Windows 10 x64）；会话 ID：`999ebcef-7720-47f1-96b9-b2e1dc068ef9`。
+  - 参与史：原公司机 B3 实施会话续接本轮补证；无其他并发写入者。
+- **负责人确认与无漂移核验（直接引用 `e3422d5f` 归档）**：
+  - 自 `feb9f5f7b4d15f71e80eea97e8f60efa2e17b34a` 至主控登记 `e3422d5f5e6656e1f26dd02f7730510c30232066` 及本次接手，除本授权与登记外未同步事项：`NONE`。
+  - 选型已核对，额度可用，精确余额：`UNKNOWN`。
+- **固定远端基线与本地工作区状态**：
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已只读恢复 `PROJECT_CONTEXT.md`）。
+  - `origin/dev/fe-ui-002`（接手快进后 HEAD）：`e3422d5f5e6656e1f26dd02f7730510c30232066`（父提交 `feb9f5f7b4d15f71e80eea97e8f60efa2e17b34a`）。
+  - 原 B3 交付 HEAD：`feb9f5f7b4d15f71e80eea97e8f60efa2e17b34a`。
+  - 固定 B3 游戏源码 SHA（只读不变）：`12dd6666c23eb57f7d326798a6d055134a3d1f28`。
+  - 隔离工作区：`<WORKTREE_ROOT>`（分支 `dev/fe-ui-002`，上游 `origin/dev/fe-ui-002`；接手前干净、0 未提交变更、0 未推送提交、0 stash；已通过 `git merge --ff-only origin/dev/fe-ui-002` 安全快进至 `e3422d5f5e6656e1f26dd02f7730510c30232066`）。未触碰主目录及其他工作区。
+  - 可信构建缓存已确认存在：`apps/game-client/build/fe003-trusted-build-cache.json`（`69,097 B`）；`sync-be009-runtime.mjs` 原生支持 `--no-build`。
+- **四项限定工作与封闭写入白名单**：
+  - 范围：`B3-GAP-01`（购缸与升级）、`B3-GAP-02`（鱼获归属与保护）、`B3-GAP-03`（同档闭环）、`B3-OBS-01`（试玩副本 526/526 vs 525/526 勘误）。
+  - 唯一可写路径：`tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.ts`（增补/强化）、`tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs`（仅透传 `--no-build`）、`reports/frontend/FE-UI-002/TASK.md`（追加）、`reports/frontend/FE-UI-002/B3-REPORT.md`（追加）、`reports/frontend/FE-UI-002/evidence/b3/supplement-01/`（新增）。其余路径全部只读。
+- **执行限制与待办**：仅运行 `node tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs --no-build` 并核实 `VERIFIED_TRUSTED_BUILD_CACHE`，禁止回退重建；发现实际产品缺陷即留证停报，不改游戏源码。下一步：提交本接手登记并远端读回 → 补齐测试与 `--no-build` 透传并执行 → 归档报告、勘误及证据并远端读回 → 停止待复核。
