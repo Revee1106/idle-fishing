@@ -520,3 +520,18 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 范围：`B3-GAP-01`（购缸与升级）、`B3-GAP-02`（鱼获归属与保护）、`B3-GAP-03`（同档闭环）、`B3-OBS-01`（试玩副本 526/526 vs 525/526 勘误）。
   - 唯一可写路径：`tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.ts`（增补/强化）、`tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs`（仅透传 `--no-build`）、`reports/frontend/FE-UI-002/TASK.md`（追加）、`reports/frontend/FE-UI-002/B3-REPORT.md`（追加）、`reports/frontend/FE-UI-002/evidence/b3/supplement-01/`（新增）。其余路径全部只读。
 - **执行限制与待办**：仅运行 `node tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs --no-build` 并核实 `VERIFIED_TRUSTED_BUILD_CACHE`，禁止回退重建；发现实际产品缺陷即留证停报，不改游戏源码。下一步：提交本接手登记并远端读回 → 补齐测试与 `--no-build` 透传并执行 → 归档报告、勘误及证据并远端读回 → 停止待复核。
+
+## DELIVERY-B3-SUPPLEMENT-01 · 2026-12-22 13:40 Asia/Taipei（FE-UI-002-B3-SUPPLEMENT-01 定点补证与勘误交付）
+
+- **交付状态**：**`DONE_WITH_REAL_PRODUCT_DEFECT_REPORTED`**（`B3-GAP-01` `PASS` · `B3-GAP-02` `PASS` · `B3-GAP-03` **`FAIL` / 复现真实缺陷 `DEFECT-B3-SUPP-01`** · `B3-OBS-01` `PASS`）。未修改游戏源码，停止待主控复核与负责人裁决。
+- **关键提交链**：
+  - 固定 B3 游戏源码 SHA（只读零改动）：`12dd6666c23eb57f7d326798a6d055134a3d1f28`
+  - 原 B3 交付 HEAD：`feb9f5f7b4d15f71e80eea97e8f60efa2e17b34a`
+  - 补证授权 HEAD：`e3422d5f5e6656e1f26dd02f7730510c30232066`
+  - 接手登记 SHA（`HANDOFF-B3-SUPPLEMENT-01`）：`ad4814292c342af646e4fa8f5ee684c58de4f29e`
+  - 补证测试 SHA：`a73e2d86790b7942550a71411faacd5e2a7a7528`
+  - 报告与证据交付 HEAD：见本次推送后独立远端读回实际 HEAD（父提交 `a73e2d86790b7942550a71411faacd5e2a7a7528`）。
+- **验证摘要**：`node tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs --no-build` → `PASS (VERIFIED_TRUSTED_BUILD_CACHE)`；`13` 项：`12 PASS`、`1 FAIL`、`0 skipped`，退出码 `1`；原始脱敏输出与清单见 [evidence/b3/supplement-01/](evidence/b3/supplement-01/REPORT.md)。
+- **需负责人裁决的新发现缺陷**：`DEFECT-B3-SUPP-01`（`apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts:638-642`：`runGuardedCommand` 在 `.finally()` 清空 `localCommandInFlight` 后漏调 `this.render(latest)`，对比 `WarehousePanel.ts:728-734` 与 `ShopPanel.ts:395`）。
+- **未同步事项**：`NONE`（待本次最终提交推送及独立远端读回确认）。
+- **停止声明**：已完成一轮定点补证并完整归档；立即停止，等待主控复核与负责人裁决，绝不擅自修复游戏源码或推进后续阶段。

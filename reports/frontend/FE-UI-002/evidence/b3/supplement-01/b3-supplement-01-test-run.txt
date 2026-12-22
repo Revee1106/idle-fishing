@@ -1,0 +1,59 @@
+COMMAND=node tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs --no-build
+STARTED_UTC=2026-12-22T05:35:16Z
+STARTED_LOCAL=2026-12-22 13:35:16 +08:00
+
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-002 B3 — Aquarium, Encyclopedia & Fishing Records Verification Suite
+  ✔ B3-01/09: all 28 aquarium-v2 & collection-v2 PNGs and Cocos .meta files are valid with globally unique UUIDs and lean budget (564.8412ms)
+  ✔ Isolation: zero forbidden dev/hidden/ad/rewardBaselineG tokens in all B3 UI scripts (8.2163ms)
+  ✔ B3-06: pure formatRecordScopeLabel/Info decodes all 5 real JSON keys and safely falls back on malformed/unknown/untranslated inputs (21.7403ms)
+  ✔ B3-06/07: real BE-009 engine catches fed into real CollectionPanel render clean Chinese scope titles & pass opaque scopeKey verbatim (573.2496ms)
+  ✔ B3-05: Encyclopedia hides hidden species, filters by public region & rarity, separates rarity/grade/color, recovers STALE_REVISION (113.2483ms)
+  ✔ B3-02/03/04: Aquarium UI double-tap re-entrancy lock, mid-confirm target change guard & stale fishId guard (stubbed dispatch) (21.8555ms)
+  ✔ B3-02/03/04: real unmodified BE-009 engine aquarium accounting, rejections (NO_TANK_SLOT, INSUFFICIENT_GOLD, TANK_INCOMPATIBLE, TANK_FULL, WAREHOUSE_FULL) & upgrade preserves fish (1537.422ms)
+  ✔ B3-08: full single-save E2E loop + MainGameShellView A/B1/B2/Achievements/Stats zero regression & clean lifecycle (437.8406ms)
+✔ FE-UI-002 B3 — Aquarium, Encyclopedia & Fishing Records Verification Suite (3291.9467ms)
+▶ FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03)
+  ✔ B3-SUPP-01A [UI STUB]: BUY_TANK & UPGRADE_TANK ConfirmDialog cancel, rapid pre-reply double-click, mid-confirm mutation & UI-disabled illegal upgrade (12.052ms)
+  ✔ B3-SUPP-01B [REAL ENGINE SAVE-B3-SUPP-01B]: BUY_TANK & UPGRADE_TANK INSUFFICIENT_GOLD, legal recovery, NO_TANK_SLOT & illegal upgrade rejection (894.8851ms)
+  ✔ B3-SUPP-02 [REAL ENGINE SAVE-B3-SUPP-02 + UI STUB]: both Warehouse & Aquarium MOVE_FISH entries, unique ownership, lock protection, rapid click, switch/stale guards, TANK_FULL/WAREHOUSE_FULL same-fish retry, TANK_INCOMPATIBLE vs unreachable overweight (1036.0975ms)
+  ✖ B3-SUPP-03 [REAL ENGINE SAVE-B3-SUPP-03-LOOP]: single-save full closed loop Home -> Warehouse -> BUY_TANK -> MoveIn -> Encyclopedia -> Records -> History -> MoveOut -> Home sync (286.6095ms)
+  ✔ B3-SUPP-03-DIAG [DIAGNOSTIC POST-TICK ONLY — DOES NOT WAIVE B3-SUPP-03 DEFECT]: SAVE-B3-SUPP-03-DIAG verifies Steps 4-9 after foreground tick() (325.8843ms)
+✖ FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03) (2557.0517ms)
+ℹ tests 13
+ℹ suites 2
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13703.4938
+
+✖ failing tests:
+
+test at tests\frontend\fe-ui-002\.compiled-b3\tests\frontend\fe-ui-002\fe-ui-002-b3-aquarium-collection.test.js:1480:5
+✖ B3-SUPP-03 [REAL ENGINE SAVE-B3-SUPP-03-LOOP]: single-save full closed loop Home -> Warehouse -> BUY_TANK -> MoveIn -> Encyclopedia -> Records -> History -> MoveOut -> Home sync (286.6095ms)
+  AssertionError [ERR_ASSERTION]: Button "BtnMoveWarehouseFishToTank" must be interactable
+  
+  false !== true
+  
+      at clickBtn (file:///<WORKTREE_ROOT>/tests/frontend/fe-ui-002/.compiled-b3/tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.js:65:12)
+      at TestContext.<anonymous> (file:///<WORKTREE_ROOT>/tests/frontend/fe-ui-002/.compiled-b3/tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.js:1550:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+FINAL_EXIT_CODE=1
+
+FINISHED_UTC=2026-12-22T05:36:00Z
+EXIT_CODE=1

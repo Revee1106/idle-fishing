@@ -280,3 +280,19 @@
   2. §3.4 图鉴未发现卡片两行小字习性说明及水族馆图录区域可随负责人试玩反馈决定是否后续微调字号。
 - **未同步事项**：`NONE`（待本交付提交推送并完成独立远端读回后归零）。
 - **停止声明**：报告与证据交付即停，等待项目负责人亲自试玩与视觉确认及主控预审；绝不擅自启动 B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+
+---
+
+## 10. 补充勘误、缺陷复现与定点补证（`FE-UI-002-B3-SUPPLEMENT-01` · 2026-12-22）
+
+本节仅追加归档，不修改上文任何既有内容或历史 `evidence/b3/` 原件；完整细节与原始脱敏测试输出见 [evidence/b3/supplement-01/REPORT.md](evidence/b3/supplement-01/REPORT.md) 及 [evidence/b3/supplement-01/b3-supplement-01-test-run.txt](evidence/b3/supplement-01/b3-supplement-01-test-run.txt)。
+
+- **可信缓存与命令**：仅在 `run-fe-ui-002-b3-tests.mjs` 透传 `--no-build`，执行 `node tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs --no-build`；核实 **`PASS (VERIFIED_TRUSTED_BUILD_CACHE)`**，未重建游戏、引擎或包体。
+- **固定游戏源码零改动**：`12dd6666c23eb57f7d326798a6d055134a3d1f28`（`apps/`、`packages/`、`config/` `0` diff）。
+- **补证测试提交**：`a73e2d86790b7942550a71411faacd5e2a7a7528`（`13` 项：`12 PASS`、`1 FAIL`、`0 skipped`，退出码 `1`）。
+- **逐项结果**：
+  1. **`B3-GAP-01`（购缸与升级）— `PASS`**：`B3-SUPP-01A`（UI 桩确认取消零派发、回执前 3 输入仅 1 派发、确认期间变更拦截、非法升级禁用）+ `B3-SUPP-01B`（真实 BE-009 `SAVE-B3-SUPP-01B`：`BUY_TANK` 与 `UPGRADE_TANK` 均合法制造 `INSUFFICIENT_GOLD` 零误扣并合法售鱼恢复成功、`NO_TANK_SLOT`、非法升级 UI 禁用 vs 引擎拒绝、金流闭合）。
+  2. **`B3-GAP-02`（鱼获归属与保护）— `PASS`**：`B3-SUPP-02`（`WarehousePanel` 与 `AquariumPanel` 双入口、唯一 `fishId` 归属、锁定与保护往返保留、回执前连点/换缸/过期防静默、`TANK_FULL` 与 `WAREHOUSE_FULL` 腾位后同鱼重试、`TANK_INCOMPATIBLE` 及固定 `DevConfigFixture` 超重不可达证明 `199g < 250g`）。
+  3. **`B3-GAP-03`（同档闭环）— `FAIL`（复现真实产品缺陷 `DEFECT-B3-SUPP-01`，源码未改）**：`B3-SUPP-03`（`SAVE-B3-SUPP-03-LOOP`）发现 `apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts:638-642` 在 `.finally()` 中仅重置 `localCommandInFlight = false` 而漏调 `this.render(latest)`（对比 `WarehousePanel.ts:728-734` 与 `ShopPanel.ts:395`），在无额外 `tick()` 刷新时 `BtnMoveWarehouseFishToTank` 卡禁用。诊断对照 `B3-SUPP-03-DIAG`（`SAVE-B3-SUPP-03-DIAG`）确认模拟前台 `tick()` 刷新后步骤 4～9（移入→图鉴→纪录→历史→移回→回主页同步及 `300+50-30=320` 金流闭合）无下游缺陷。
+  4. **`B3-OBS-01`（`526/526` vs `525/526` 勘误）— `PASS`**：`b3-wx-v1-dev-summary.txt:13` 记录的是 **T1（`2026-12-21 ~16:15–16:16`，配置替换前）** `526/526` 匹配快照且未刷新；`B3-REPORT.md` §6.1 及 `DELIVERY-B3-01` 记录的是 **T2（`~17:04` 仅向仓库外 `devtools-project` 复制测试 `project.config.json` 与 `project.private.config.json` 后）及 T3（`2026-12-22 09:49:54` 开发者工具写回 mtime）** 的结果。实盘只读复核：`output/wechatgame-v1-dev` = `526` 文件（`project.config.json` `463 B`、`touristappid`）；`devtools-project` = `527` 文件（`525/526` SHA-256 匹配 + `1` 修改 `project.config.json` `1,338 B` + `1` 额外 `project.private.config.json` `622 B`）。
+
