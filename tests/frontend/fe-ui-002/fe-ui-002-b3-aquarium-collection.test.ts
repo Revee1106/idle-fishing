@@ -40,13 +40,14 @@ import type {
 } from '@idle-fishing/contracts';
 import type { FormalAppController, ShellViewState } from '../../../apps/game-client/assets/scripts/app/FormalAppController';
 import { ShellRouter } from '../../../apps/game-client/assets/scripts/app/ShellNavigation';
-import { DEV_DISPLAY_LABELS } from '../../../apps/game-client/assets/scripts/testing/DevConfigFixture';
+import { buildRawDevConfig, DEV_DISPLAY_LABELS } from '../../../apps/game-client/assets/scripts/testing/DevConfigFixture';
 import { createIsolatedDevGameApplication } from '../../../apps/game-client/assets/scripts/testing/DevRuntimePorts';
 import { ConfirmDialog } from '../../../apps/game-client/assets/scripts/ui/ConfirmDialog';
 import { registerDisplayLabels } from '../../../apps/game-client/assets/scripts/ui/GameTheme';
 import { MainGameShellView } from '../../../apps/game-client/assets/scripts/ui/MainGameShellView';
 import { AquariumPanel } from '../../../apps/game-client/assets/scripts/ui/panels/AquariumPanel';
 import { CollectionPanel } from '../../../apps/game-client/assets/scripts/ui/panels/CollectionPanel';
+import { WarehousePanel } from '../../../apps/game-client/assets/scripts/ui/panels/WarehousePanel';
 import {
   buildTankSlotSummaryText,
   computeTankSpaceRatio,
@@ -829,6 +830,1130 @@ describe('FE-UI-002 B3 — Aquarium, Encyclopedia & Fishing Records Verification
     router.navigate('home');
     assert.equal(router.getCurrentId(), 'home');
     assert.ok(bundle.controller.getState().inventory!.count >= 3);
+
+    shell.dispose();
+    bundle.controller.destroy();
+    router.destroy();
+  });
+});
+
+// ============================================================================
+// FE-UI-002-B3-SUPPLEMENT-01 — Targeted Supplement Tests (B3-GAP-01..03)
+// Zero weakening of prior assertions; zero conditional skips; real engine
+// accounting strictly separated from stubbed UI concurrency/dispatch tests.
+// ============================================================================
+
+function selectCatalogById(panel: AquariumPanel, targetTypeId: string, maxSteps = 10): void {
+  for (let i = 0; i < maxSteps; i += 1) {
+    if (panel.getSummarySnapshot().selectedTypeId === targetTypeId) return;
+    clickBtn(panel.node, 'BtnNextTankCat');
+  }
+  assert.equal(panel.getSummarySnapshot().selectedTypeId, targetTypeId, `Catalog must contain ${targetTypeId}`);
+}
+
+function queryAllFishByOwner(
+  controller: Pick<FormalAppController, 'queryFish'>,
+  owner: { readonly kind: 'WAREHOUSE' } | { readonly kind: 'TANK'; readonly tankId: string }
+): PublicFish[] {
+  const out: PublicFish[] = [];
+  let cursor: string | undefined = undefined;
+  for (let guard = 0; guard < 20; guard += 1) {
+    const res = controller.queryFish({
+      owner,
+      limit: 20,
+      sort: 'TIME_DESC',
+      ...(cursor ? { cursor } : {}),
+    });
+    assert.equal(res.ok, true, `queryFish failed for owner ${JSON.stringify(owner)}`);
+    if (!res.ok) break;
+    out.push(...res.data.items);
+    if (!res.data.nextCursor) break;
+    cursor = res.data.nextCursor;
+  }
+  return out;
+}
+
+function assertUniqueFishOwnership(
+  controller: Pick<FormalAppController, 'queryFish'>,
+  tankIds: readonly string[],
+  fishId: string,
+  expectedOwner: { readonly kind: 'WAREHOUSE' } | { readonly kind: 'TANK'; readonly tankId: string }
+): PublicFish {
+  const whHits = queryAllFishByOwner(controller, { kind: 'WAREHOUSE' }).filter((f) => f.id === fishId);
+  const tankHitsById = new Map<string, PublicFish[]>();
+  let totalTankHits = 0;
+  for (const tid of tankIds) {
+    const hits = queryAllFishByOwner(controller, { kind: 'TANK', tankId: tid }).filter((f) => f.id === fishId);
+    tankHitsById.set(tid, hits);
+    totalTankHits += hits.length;
+  }
+  const totalHits = whHits.length + totalTankHits;
+  assert.equal(totalHits, 1, `Fish ${fishId} must appear exactly once across warehouse+tanks, got ${totalHits}`);
+  if (expectedOwner.kind === 'WAREHOUSE') {
+    assert.equal(whHits.length, 1, `Fish ${fishId} must reside in WAREHOUSE`);
+    assert.equal(whHits[0].owner.kind, 'WAREHOUSE');
+    return whHits[0];
+  }
+  const hitsInExpected = tankHitsById.get(expectedOwner.tankId) ?? [];
+  assert.equal(hitsInExpected.length, 1, `Fish ${fishId} must reside in TANK ${expectedOwner.tankId}`);
+  assert.equal(hitsInExpected[0].owner.kind, 'TANK');
+  if (hitsInExpected[0].owner.kind === 'TANK') {
+    assert.equal(hitsInExpected[0].owner.tankId, expectedOwner.tankId);
+  }
+  return hitsInExpected[0];
+}
+
+function selectWarehouseFishById(panel: WarehousePanel, targetFishId: string, maxSteps = 24): void {
+  if (isBtnInteractable(panel.node, 'BtnWhFirst')) {
+    clickBtn(panel.node, 'BtnWhFirst');
+  }
+  for (let i = 0; i < maxSteps; i += 1) {
+    if (panel.getSummarySnapshot().selectedFishId === targetFishId) return;
+    const countOnPage = Number(panel.getSummarySnapshot().pageItemCount ?? 0);
+    if (countOnPage > 1 && isBtnInteractable(panel.node, 'BtnWhNextFish')) {
+      clickBtn(panel.node, 'BtnWhNextFish');
+      if (panel.getSummarySnapshot().selectedFishId === targetFishId) return;
+      // Cycle through remaining items on current page before advancing
+      for (let j = 1; j < countOnPage; j += 1) {
+        if (panel.getSummarySnapshot().selectedFishId === targetFishId) return;
+        clickBtn(panel.node, 'BtnWhNextFish');
+      }
+    }
+    if (panel.getSummarySnapshot().selectedFishId === targetFishId) return;
+    if (isBtnInteractable(panel.node, 'BtnWhNext')) {
+      clickBtn(panel.node, 'BtnWhNext');
+    } else {
+      break;
+    }
+  }
+  assert.equal(
+    panel.getSummarySnapshot().selectedFishId,
+    targetFishId,
+    `WarehousePanel must be able to select fish ${targetFishId}`
+  );
+}
+
+function selectAquariumWarehouseFishById(
+  aqPanel: AquariumPanel,
+  controller: Pick<FormalAppController, 'queryFish'>,
+  targetFishId: string
+): void {
+  const res = controller.queryFish({ limit: 20, sort: 'TIME_DESC', owner: { kind: 'WAREHOUSE' } });
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  const idx = res.data.items.findIndex((f) => f.id === targetFishId);
+  assert.ok(idx >= 0, `Target fish ${targetFishId} must be present in warehouse preview (first 20 items)`);
+  // Deterministically align AquariumPanel's warehouse cursor using its fresh render state
+  const aqAny = aqPanel as unknown as {
+    selectedWarehouseFishId: string | null;
+    whCursorIdx: number;
+    lastState: ShellViewState | null;
+  };
+  aqAny.selectedWarehouseFishId = null;
+  aqAny.whCursorIdx = 0;
+  if (aqAny.lastState) aqPanel.render(aqAny.lastState);
+  for (let step = 0; step < idx; step += 1) {
+    clickBtn(aqPanel.node, 'BtnAqNextWhFish');
+  }
+  assert.equal(
+    aqAny.selectedWarehouseFishId,
+    targetFishId,
+    `AquariumPanel warehouse move-in cursor must point to exact fishId ${targetFishId}`
+  );
+}
+
+function selectAquariumTankFishCardById(
+  aqPanel: AquariumPanel,
+  controller: Pick<FormalAppController, 'queryFish'>,
+  tankId: string,
+  targetFishId: string
+): void {
+  const tankFish = queryAllFishByOwner(controller, { kind: 'TANK', tankId });
+  const cardIdx = tankFish.findIndex((f) => f.id === targetFishId);
+  assert.ok(cardIdx >= 0 && cardIdx < 3, `Fish ${targetFishId} must be visible in AqFishCard_0..2 (got idx=${cardIdx})`);
+  clickBtn(aqPanel.node, `AqFishCard_${cardIdx}`);
+  assert.equal(aqPanel.getSummarySnapshot().selectedTankFishId, targetFishId);
+}
+
+async function spendGoldLegallyBelow(
+  bundle: ReturnType<typeof createIsolatedDevGameApplication>,
+  targetExclusive: bigint
+): Promise<void> {
+  const oneTimeOffers = ['offer.rod.plus', 'offer.line.plus', 'offer.reusable'];
+  for (const offerId of oneTimeOffers) {
+    const cur = BigInt(bundle.controller.getState().player!.gold);
+    if (cur < targetExclusive) return;
+    const offer = bundle.controller.getState().offers.find((o) => o.id === offerId);
+    if (offer && offer.eligible && !offer.owned && cur >= BigInt(offer.price)) {
+      const res = await bundle.controller.dispatchCommand({ type: 'BUY', offerId, quantity: '1' });
+      assert.equal(res.ok, true, `Legal BUY ${offerId} must succeed`);
+      await waitIdle(bundle);
+    }
+  }
+  for (let i = 0; i < 40; i += 1) {
+    const cur = BigInt(bundle.controller.getState().player!.gold);
+    if (cur < targetExclusive) return;
+    const res = await bundle.controller.dispatchCommand({ type: 'BUY', offerId: 'offer.bait', quantity: '1' });
+    assert.equal(res.ok, true, `Legal BUY offer.bait #${i + 1} must succeed (gold=${cur})`);
+    await waitIdle(bundle);
+  }
+  const finalGold = BigInt(bundle.controller.getState().player!.gold);
+  assert.ok(finalGold < targetExclusive, `Expected gold < ${targetExclusive}, got ${finalGold}`);
+}
+
+async function ensureFishCaughtAndSpaceAvailable(
+  bundle: ReturnType<typeof createIsolatedDevGameApplication>,
+  targetWhCount: number
+): Promise<void> {
+  await catchFishCount(bundle, targetWhCount);
+  const pending = bundle.controller.getState().inventory?.pending;
+  if (pending) {
+    const sellRes = await bundle.controller.dispatchCommand({
+      type: 'SELL_FISH',
+      fishIds: [pending.id],
+      confirmProtected: true,
+    });
+    assert.equal(sellRes.ok, true, 'Selling pending fish must succeed');
+    await waitIdle(bundle);
+  }
+}
+
+async function earnGoldLegallyByFishingAndSelling(
+  bundle: ReturnType<typeof createIsolatedDevGameApplication>,
+  targetInclusive: bigint,
+  protectedFishIds: ReadonlySet<string> = new Set()
+): Promise<bigint> {
+  for (let round = 0; round < 12; round += 1) {
+    const curGold = BigInt(bundle.controller.getState().player!.gold);
+    if (curGold >= targetInclusive) return curGold;
+
+    // First sell any pending fish
+    const pending = bundle.controller.getState().inventory?.pending;
+    if (pending) {
+      const r = await bundle.controller.dispatchCommand({
+        type: 'SELL_FISH',
+        fishIds: [pending.id],
+        confirmProtected: true,
+      });
+      assert.equal(r.ok, true);
+      await waitIdle(bundle);
+      continue;
+    }
+
+    // Sell unlocked, unprotected, non-excluded warehouse fish
+    const whFish = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' });
+    const sellable = whFish.filter((f) => !protectedFishIds.has(f.id) && !f.manualLocked && !f.protected);
+    if (sellable.length > 0) {
+      const r = await bundle.controller.dispatchCommand({
+        type: 'SELL_FISH',
+        fishIds: [sellable[0].id],
+        confirmProtected: false,
+      });
+      assert.equal(r.ok, true, `Legal SELL_FISH ${sellable[0].id} must succeed`);
+      await waitIdle(bundle);
+      continue;
+    }
+
+    // Otherwise fish naturally to gain more sellable fish
+    const beforeCount = bundle.controller.getState().inventory!.count;
+    const cap = bundle.controller.getState().inventory!.capacity;
+    if (beforeCount < cap) {
+      await catchFishCount(bundle, Math.min(cap, beforeCount + 2));
+    } else {
+      // Fallback: if warehouse is full of protected fish, fail loudly rather than skipping
+      assert.fail('No unlocked sellable warehouse fish available to earn gold legally');
+    }
+  }
+  const endGold = BigInt(bundle.controller.getState().player!.gold);
+  assert.ok(endGold >= targetInclusive, `Failed to reach gold >= ${targetInclusive}, got ${endGold}`);
+  return endGold;
+}
+
+describe('FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03)', () => {
+  it('B3-SUPP-01A [UI STUB]: BUY_TANK & UPGRADE_TANK ConfirmDialog cancel, rapid pre-reply double-click, mid-confirm mutation & UI-disabled illegal upgrade', async () => {
+    const dispatched: Command[] = [];
+    const pendingResolvers: Array<() => void> = [];
+    let liveState = makeBaseStubState({
+      tanks: [],
+      player: {
+        ...makeBaseStubState().player!,
+        gold: '500',
+      },
+    });
+    const mockCtrl = {
+      getState: () => liveState,
+      queryFish: () => ({ ok: true, data: { items: [], revision: '1', total: 0 } }),
+      dispatchCommand: (cmd: Command) => {
+        dispatched.push(cmd);
+        return new Promise<Result<CommandReply>>((resolve) => {
+          pendingResolvers.push(() =>
+            resolve({
+              ok: true,
+              data: { changed: true, revision: '2', goldDelta: '0', fishIds: [], objectIds: [], notices: [] },
+            })
+          );
+        });
+      },
+    };
+    const root = new Node('AqSupp01ARoot');
+    const assets = createMockAssets();
+    const dialog = new ConfirmDialog(root, 720, 1280, assets as never);
+    const panel = new AquariumPanel({
+      assets: assets as never,
+      controller: mockCtrl as unknown as FormalAppController,
+      router: { navigate: () => true, subscribe: () => () => {} } as never,
+      dialog,
+      artLoader: null,
+    });
+    panel.render(liveState);
+
+    // --- BUY_TANK: Cancel -> 0 dispatches ---
+    selectCatalogById(panel, 'tank.basic');
+    clickBtn(panel.node, 'BtnBuyTank');
+    assert.equal(dialog.isVisible(), true);
+    assert.equal(dialog.getSnapshot().title, '购买观赏鱼缸确认');
+    clickBtn(root, 'BtnDialogCancel');
+    assert.equal(dialog.isVisible(), false);
+    assert.equal(dispatched.length, 0, 'BUY_TANK cancel must produce 0 dispatches');
+
+    // --- BUY_TANK: Rapid 2x click on real BtnDialogConfirm + 3rd click on BtnBuyTank before reply resolves ---
+    clickBtn(panel.node, 'BtnBuyTank');
+    assert.equal(dialog.isVisible(), true);
+    clickBtn(root, 'BtnDialogConfirm'); // input #1 -> hides dialog, clears callback, dispatches #1
+    const overlayAfterFirstBuyConfirm = dialog.overlay.active;
+    assert.equal(overlayAfterFirstBuyConfirm, false, '1st BtnDialogConfirm click must immediately hide dialog');
+    // input #2: emit CLICK directly on BtnDialogConfirm while hidden (onConfirmCb is null)
+    const buyConfirmNode = findNode(root, 'BtnDialogConfirm');
+    assert.ok(buyConfirmNode);
+    buyConfirmNode.emit(Button.EventType.CLICK);
+    // input #3: click BtnBuyTank again while first BUY_TANK reply is still in-flight (localCommandInFlight=true)
+    clickBtn(panel.node, 'BtnBuyTank');
+    assert.equal(dialog.isVisible(), false, 'localCommandInFlight must block re-opening BUY_TANK confirm dialog');
+    assert.equal(dispatched.length, 1, '3 inputs before reply must produce strictly 1 BUY_TANK dispatch');
+    assert.deepEqual(dispatched[0], { type: 'BUY_TANK', typeId: 'tank.basic', slot: 1 });
+    pendingResolvers.pop()!();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    // --- BUY_TANK: Mid-confirm catalog target removal cancels dispatch ---
+    clickBtn(panel.node, 'BtnBuyTank');
+    assert.equal(dialog.isVisible(), true);
+    liveState = makeBaseStubState({
+      tanks: [],
+      tankCatalog: [
+        { id: 'tank.salt', waterType: 'SALT', maxWeightG: 250, spaceUnits: '10', priceGold: '40', eligible: true, upgradeFromIds: [] },
+      ],
+    });
+    panel.render(liveState);
+    clickBtn(root, 'BtnDialogConfirm');
+    assert.equal(dispatched.length, 1, 'Mid-confirm catalog target removal must NOT dispatch BUY_TANK');
+    assert.ok(readLabel(panel.node, 'AqFeedbackBody').includes('目标鱼缸型号已变动'));
+
+    // --- UPGRADE_TANK: Switch to owned tank.basic, select tank.premium ---
+    liveState = makeBaseStubState({
+      tanks: [{ id: 'tank-owned-1', typeId: 'tank.basic', slot: 1, usedSpace: '0', totalSpace: '5', fishCount: 0 }],
+    });
+    panel.render(liveState);
+    selectCatalogById(panel, 'tank.salt');
+    assert.equal(isBtnInteractable(panel.node, 'BtnUpgradeTank'), false, 'Illegal upgrade target (tank.salt) must disable BtnUpgradeTank');
+    assert.equal(dispatched.length, 1);
+
+    selectCatalogById(panel, 'tank.premium');
+    assert.equal(isBtnInteractable(panel.node, 'BtnUpgradeTank'), true);
+
+    // Cancel -> 0 dispatches
+    clickBtn(panel.node, 'BtnUpgradeTank');
+    assert.equal(dialog.isVisible(), true);
+    assert.equal(dialog.getSnapshot().title, '升级鱼缸确认');
+    clickBtn(root, 'BtnDialogCancel');
+    assert.equal(dialog.isVisible(), false);
+    assert.equal(dispatched.length, 1, 'UPGRADE_TANK cancel must produce 0 dispatches');
+
+    // Rapid 2x click on real BtnDialogConfirm + 3rd click on BtnUpgradeTank before reply resolves
+    clickBtn(panel.node, 'BtnUpgradeTank');
+    assert.equal(dialog.isVisible(), true);
+    clickBtn(root, 'BtnDialogConfirm'); // input #1
+    assert.equal(dialog.overlay.active, false, '1st BtnDialogConfirm click must immediately hide upgrade dialog');
+    const upgConfirmNode = findNode(root, 'BtnDialogConfirm');
+    assert.ok(upgConfirmNode);
+    upgConfirmNode.emit(Button.EventType.CLICK); // input #2 (intercepted: dialog hidden, onConfirmCb cleared)
+    clickBtn(panel.node, 'BtnUpgradeTank'); // input #3 (intercepted: localCommandInFlight=true)
+    assert.equal(dialog.isVisible(), false, 'localCommandInFlight must block re-opening UPGRADE_TANK confirm dialog');
+    assert.equal(dispatched.length, 2, '3 inputs before reply must produce strictly 1 UPGRADE_TANK dispatch');
+    assert.deepEqual(dispatched[1], { type: 'UPGRADE_TANK', tankId: 'tank-owned-1', typeId: 'tank.premium' });
+    pendingResolvers.pop()!();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    // Mid-confirm target tank removal cancels UPGRADE_TANK dispatch
+    clickBtn(panel.node, 'BtnUpgradeTank');
+    assert.equal(dialog.isVisible(), true);
+    liveState = makeBaseStubState({ tanks: [] });
+    panel.render(liveState);
+    clickBtn(root, 'BtnDialogConfirm');
+    assert.equal(dispatched.length, 2, 'Mid-confirm tank removal must NOT dispatch UPGRADE_TANK');
+    assert.ok(readLabel(panel.node, 'AqFeedbackBody').includes('当前鱼缸状态已变更'));
+
+    panel.dispose();
+  });
+
+  it('B3-SUPP-01B [REAL ENGINE SAVE-B3-SUPP-01B]: BUY_TANK & UPGRADE_TANK INSUFFICIENT_GOLD, legal recovery, NO_TANK_SLOT & illegal upgrade rejection', async () => {
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    const goldInitial = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldInitial, 300n, 'Clean isolated save starts at 300 gold');
+
+    // Catch fish naturally first (6 catches unlock achievement.catch1 +50 and achievement.complex +50 -> 400 gold)
+    await ensureFishCaughtAndSpaceAvailable(bundle, 6);
+    const goldAfterCatch = BigInt(bundle.controller.getState().player!.gold);
+    const achGoldIn = BigInt(bundle.controller.getState().statistics!.counts.goldIn);
+    assert.equal(goldAfterCatch, goldInitial + achGoldIn, 'Gold after natural catches must equal initial + statistics.goldIn');
+    assert.equal(goldAfterCatch, 400n, '300 start + 50 achievement.catch1 + 50 achievement.complex = 400 gold');
+
+    const root = new Node('AqSupp01BRoot');
+    const assets = createMockAssets();
+    const dialog = new ConfirmDialog(root, 720, 1280, assets as never);
+    const panel = new AquariumPanel({
+      assets: assets as never,
+      controller: bundle.controller,
+      router: bundle.router,
+      dialog,
+      artLoader: null,
+    });
+    root.addChild(panel.node);
+    panel.render(bundle.controller.getState());
+
+    // 1. Legally spend gold down below tank.basic price (30) while slot #1 is empty and condition=ALL
+    await spendGoldLegallyBelow(bundle, 30n);
+    const goldBeforeBuyReject = BigInt(bundle.controller.getState().player!.gold);
+    assert.ok(goldBeforeBuyReject < 30n, `Precondition: gold (${goldBeforeBuyReject}) must be < 30`);
+    assert.equal(bundle.controller.getState().tanks.length, 0);
+
+    selectCatalogById(panel, 'tank.basic');
+    clickBtn(panel.node, 'BtnBuyTank');
+    assert.equal(dialog.getSnapshot().title, '购买观赏鱼缸确认');
+    const buyRejSeqBefore = BigInt(bundle.controller.getState().nextSeq);
+    clickBtn(root, 'BtnDialogConfirm');
+    findNode(root, 'BtnDialogConfirm')!.emit(Button.EventType.CLICK); // 2nd rapid click intercepted
+    await waitIdle(bundle);
+    panel.render(bundle.controller.getState());
+    assert.equal(BigInt(bundle.controller.getState().nextSeq) - buyRejSeqBefore, 1n, 'Only 1 BUY_TANK command dispatched');
+    assert.equal(bundle.controller.getState().lastCommand?.commandType, 'BUY_TANK');
+    assert.equal(bundle.controller.getState().lastCommand?.ok, false);
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'INSUFFICIENT_GOLD');
+    assert.ok(readLabel(panel.node, 'AqFeedbackBody').includes('金币不足'));
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeBuyReject, 'Zero gold deducted on BUY_TANK INSUFFICIENT_GOLD');
+    assert.equal(bundle.controller.getState().tanks.length, 0);
+
+    // 2. Recover legally by selling fish until gold >= 30, then buy tank.basic (exact -30 gold)
+    const goldBeforeBuyOk = await earnGoldLegallyByFishingAndSelling(bundle, 30n);
+    panel.render(bundle.controller.getState());
+    selectCatalogById(panel, 'tank.basic');
+    clickBtn(panel.node, 'BtnBuyTank');
+    const buyOkSeqBefore = BigInt(bundle.controller.getState().nextSeq);
+    clickBtn(root, 'BtnDialogConfirm');
+    findNode(root, 'BtnDialogConfirm')!.emit(Button.EventType.CLICK); // 2nd rapid click intercepted
+    await waitIdle(bundle);
+    panel.render(bundle.controller.getState());
+    assert.equal(BigInt(bundle.controller.getState().nextSeq) - buyOkSeqBefore, 1n, 'Only 1 BUY_TANK command settled');
+    assert.equal(bundle.controller.getState().lastCommand?.ok, true);
+    assert.equal(bundle.controller.getState().tanks.length, 1);
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.basic');
+    assert.equal(bundle.controller.getState().tanks[0].slot, 1);
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeBuyOk - 30n);
+
+    // 3. NO_TANK_SLOT check with slot.0 (1/1 full) and sufficient gold
+    await earnGoldLegallyByFishingAndSelling(bundle, 50n);
+    panel.render(bundle.controller.getState());
+    const goldBeforeNoSlot = BigInt(bundle.controller.getState().player!.gold);
+    selectCatalogById(panel, 'tank.salt'); // 40 gold <= balance
+    clickBtn(panel.node, 'BtnBuyTank');
+    clickBtn(root, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    panel.render(bundle.controller.getState());
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'NO_TANK_SLOT');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeNoSlot, 'Zero gold deducted on NO_TANK_SLOT');
+    assert.equal(bundle.controller.getState().tanks.length, 1);
+
+    // 4. Legally spend gold below tank.premium upgrade price (100), assert UPGRADE_TANK INSUFFICIENT_GOLD
+    await spendGoldLegallyBelow(bundle, 100n);
+    const goldBeforeUpgReject = BigInt(bundle.controller.getState().player!.gold);
+    assert.ok(goldBeforeUpgReject < 100n, `Precondition: gold (${goldBeforeUpgReject}) must be < 100`);
+    panel.render(bundle.controller.getState());
+    selectCatalogById(panel, 'tank.premium');
+    assert.equal(isBtnInteractable(panel.node, 'BtnUpgradeTank'), true);
+    clickBtn(panel.node, 'BtnUpgradeTank');
+    assert.equal(dialog.getSnapshot().title, '升级鱼缸确认');
+    const upgRejSeqBefore = BigInt(bundle.controller.getState().nextSeq);
+    clickBtn(root, 'BtnDialogConfirm');
+    findNode(root, 'BtnDialogConfirm')!.emit(Button.EventType.CLICK); // 2nd rapid click intercepted
+    await waitIdle(bundle);
+    panel.render(bundle.controller.getState());
+    assert.equal(BigInt(bundle.controller.getState().nextSeq) - upgRejSeqBefore, 1n, 'Only 1 UPGRADE_TANK command dispatched');
+    assert.equal(bundle.controller.getState().lastCommand?.commandType, 'UPGRADE_TANK');
+    assert.equal(bundle.controller.getState().lastCommand?.ok, false);
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'INSUFFICIENT_GOLD');
+    assert.ok(readLabel(panel.node, 'AqFeedbackBody').includes('金币不足'));
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeUpgReject, 'Zero gold deducted on UPGRADE_TANK INSUFFICIENT_GOLD');
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.basic');
+
+    // 5. Recover legally until gold >= 100, then upgrade tank.basic -> tank.premium (exact -100 gold)
+    const goldBeforeUpgOk = await earnGoldLegallyByFishingAndSelling(bundle, 100n);
+    panel.render(bundle.controller.getState());
+    selectCatalogById(panel, 'tank.premium');
+    clickBtn(panel.node, 'BtnUpgradeTank');
+    const upgOkSeqBefore = BigInt(bundle.controller.getState().nextSeq);
+    clickBtn(root, 'BtnDialogConfirm');
+    findNode(root, 'BtnDialogConfirm')!.emit(Button.EventType.CLICK);
+    await waitIdle(bundle);
+    panel.render(bundle.controller.getState());
+    assert.equal(BigInt(bundle.controller.getState().nextSeq) - upgOkSeqBefore, 1n, 'Only 1 UPGRADE_TANK command settled');
+    assert.equal(bundle.controller.getState().lastCommand?.ok, true);
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.premium');
+    assert.equal(bundle.controller.getState().tanks[0].totalSpace, '20');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeUpgOk - 100n);
+
+    // 6. Illegal upgrade: UI disabled (0 dispatches) vs real engine rejection
+    selectCatalogById(panel, 'tank.salt');
+    assert.equal(isBtnInteractable(panel.node, 'BtnUpgradeTank'), false, 'UI must disable illegal upgrade target');
+    const goldBeforeIllegal = BigInt(bundle.controller.getState().player!.gold);
+    const illegalRes = await bundle.controller.dispatchCommand({
+      type: 'UPGRADE_TANK',
+      tankId: bundle.controller.getState().tanks[0].id,
+      typeId: 'tank.salt',
+    });
+    assert.equal(illegalRes.ok, false, 'Real engine must reject illegal UPGRADE_TANK tank.premium -> tank.salt');
+    if (!illegalRes.ok) {
+      assert.ok(illegalRes.error.code.length > 0, 'Rejection must carry an explicit engine error code');
+    }
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeIllegal);
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.premium');
+
+    // Closed gold ledger check
+    const stats = bundle.controller.getState().statistics!.counts;
+    assert.equal(
+      goldInitial + BigInt(stats.goldIn) - BigInt(stats.goldOut),
+      BigInt(bundle.controller.getState().player!.gold),
+      'SAVE-B3-SUPP-01B gold ledger must close exactly'
+    );
+
+    panel.dispose();
+    bundle.controller.destroy();
+    bundle.router.destroy();
+  });
+
+  it('B3-SUPP-02 [REAL ENGINE SAVE-B3-SUPP-02 + UI STUB]: both Warehouse & Aquarium MOVE_FISH entries, unique ownership, lock protection, rapid click, switch/stale guards, TANK_FULL/WAREHOUSE_FULL same-fish retry, TANK_INCOMPATIBLE vs unreachable overweight', async () => {
+    // --- Part A [UI STUB]: WarehousePanel & AquariumPanel rapid pre-reply double-click + tank switch ---
+    const stubDispatched: Command[] = [];
+    const stubResolvers: Array<() => void> = [];
+    const makeFish = (id: string, owner: PublicFish['owner'], locked = false): PublicFish => ({
+      id,
+      speciesId: 'species.carp',
+      nameKey: 'name.species.carp',
+      weightG: 100,
+      grade: 'NORMAL',
+      colorId: 'normal',
+      catchAt: 1,
+      owner,
+      saleGold: '25',
+      manualLocked: locked,
+      protected: locked,
+    });
+    const t0: TankView = { id: 'tank-0', typeId: 'tank.basic', slot: 1, usedSpace: '0', totalSpace: '5', fishCount: 0 };
+    const t1: TankView = { id: 'tank-1', typeId: 'tank.basic', slot: 2, usedSpace: '1', totalSpace: '5', fishCount: 1 };
+    const stubState = makeBaseStubState({
+      tanks: [t0, t1],
+      inventory: { ...makeBaseStubState().inventory!, count: 1 },
+    });
+    const stubWhFish = [makeFish('f-wh-stub', { kind: 'WAREHOUSE' }, true)];
+    let stubTank1Fish = [makeFish('f-t1-A', { kind: 'TANK', tankId: 'tank-1' }, true)];
+    const stubCtrl = {
+      getState: () => stubState,
+      queryEncyclopedia: () => ({ ok: true, data: { items: [], revision: '1', total: 0 } }),
+      queryFish: (req: { owner?: { kind: string; tankId?: string } }) => {
+        if (req.owner?.kind === 'WAREHOUSE') return { ok: true, data: { items: stubWhFish, revision: '1', total: stubWhFish.length } };
+        if (req.owner?.kind === 'TANK' && req.owner.tankId === 'tank-1') {
+          return { ok: true, data: { items: stubTank1Fish, revision: '1', total: stubTank1Fish.length } };
+        }
+        return { ok: true, data: { items: req.owner?.kind === 'TANK' ? [] : stubWhFish, revision: '1', total: req.owner?.kind === 'TANK' ? 0 : stubWhFish.length } };
+      },
+      dispatchCommand: (cmd: Command) => {
+        stubDispatched.push(cmd);
+        return new Promise<Result<CommandReply>>((resolve) => {
+          stubResolvers.push(() =>
+            resolve({
+              ok: true,
+              data: { changed: true, revision: '2', goldDelta: '0', fishIds: [], objectIds: [], notices: [] },
+            })
+          );
+        });
+      },
+    };
+    const stubRoot = new Node('Supp02StubRoot');
+    const stubAssets = createMockAssets();
+    const stubDialog = new ConfirmDialog(stubRoot, 720, 1280, stubAssets as never);
+    const stubWh = new WarehousePanel({
+      assets: stubAssets as never,
+      controller: stubCtrl as unknown as FormalAppController,
+      router: { navigate: () => true, subscribe: () => () => {} } as never,
+      dialog: stubDialog,
+      artLoader: null,
+    });
+    stubWh.render(stubState);
+    clickBtn(stubWh.node, 'BtnWhMove');
+    clickBtn(stubWh.node, 'BtnWhMove');
+    assert.equal(stubDispatched.length, 1, 'WarehousePanel rapid double-click must dispatch strictly 1 MOVE_FISH');
+    assert.deepEqual(stubDispatched[0], {
+      type: 'MOVE_FISH',
+      fishId: 'f-wh-stub',
+      destination: { kind: 'TANK', tankId: 'tank-0' },
+    });
+    stubResolvers.pop()!();
+    await Promise.resolve();
+    await Promise.resolve();
+    stubWh.dispose();
+
+    const stubAq = new AquariumPanel({
+      assets: stubAssets as never,
+      controller: stubCtrl as unknown as FormalAppController,
+      router: { navigate: () => true, subscribe: () => () => {} } as never,
+      dialog: stubDialog,
+      artLoader: null,
+    });
+    stubAq.render(stubState);
+    // Switch tank slot 0 -> slot 1, explicitly select f-t1-A, test rapid move-out double-click
+    clickBtn(stubAq.node, 'BtnAqSlot_1');
+    assert.equal(stubAq.getSummarySnapshot().activeTankId, 'tank-1');
+    clickBtn(stubAq.node, 'AqFishCard_0');
+    assert.equal(stubAq.getSummarySnapshot().selectedTankFishId, 'f-t1-A');
+    clickBtn(stubAq.node, 'BtnMoveTankFishOut');
+    clickBtn(stubAq.node, 'BtnMoveTankFishOut');
+    assert.equal(stubDispatched.length, 2, 'AquariumPanel rapid move-out double-click must dispatch strictly 1 MOVE_FISH');
+    assert.deepEqual(stubDispatched[1], {
+      type: 'MOVE_FISH',
+      fishId: 'f-t1-A',
+      destination: { kind: 'WAREHOUSE' },
+    });
+    stubResolvers.pop()!();
+    await Promise.resolve();
+    await Promise.resolve();
+    // Tank switch back to slot 0 resets fish selection, then back to slot 1 with stale fish -> safe refresh, 0 dispatch
+    clickBtn(stubAq.node, 'BtnAqSlot_0');
+    assert.equal(stubAq.getSummarySnapshot().selectedTankFishId, null);
+    clickBtn(stubAq.node, 'BtnAqSlot_1');
+    clickBtn(stubAq.node, 'AqFishCard_0');
+    stubTank1Fish = [makeFish('f-t1-B', { kind: 'TANK', tankId: 'tank-1' }, false)];
+    clickBtn(stubAq.node, 'BtnMoveTankFishOut');
+    assert.equal(stubDispatched.length, 2, 'Stale tank fish must NOT silently substitute f-t1-B');
+    assert.ok(readLabel(stubAq.node, 'AqFeedbackBody').includes('已不在当前鱼缸'));
+    stubAq.dispose();
+
+    // --- Part B [REAL ENGINE SAVE-B3-SUPP-02]: full ownership, lock preservation & rejection retries ---
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    const goldInitial = BigInt(bundle.controller.getState().player!.gold);
+    await ensureFishCaughtAndSpaceAvailable(bundle, 7);
+
+    const root = new Node('Supp02RealRoot');
+    const assets = createMockAssets();
+    const dialog = new ConfirmDialog(root, 720, 1280, assets as never);
+    const whPanel = new WarehousePanel({
+      assets: assets as never,
+      controller: bundle.controller,
+      router: bundle.router,
+      dialog,
+      artLoader: null,
+    });
+    const aqPanel = new AquariumPanel({
+      assets: assets as never,
+      controller: bundle.controller,
+      router: bundle.router,
+      dialog,
+      artLoader: null,
+    });
+    root.addChild(whPanel.node);
+    root.addChild(aqPanel.node);
+
+    // Buy tank.basic (FRESH, spaceUnits=5, 30 gold)
+    aqPanel.render(bundle.controller.getState());
+    selectCatalogById(aqPanel, 'tank.basic');
+    clickBtn(aqPanel.node, 'BtnBuyTank');
+    clickBtn(root, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    const basicTankId = bundle.controller.getState().tanks[0].id;
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.basic');
+
+    // Entry 1 (WarehousePanel): pick F1, manually lock it, move into tank.basic via BtnWhMove
+    const whBefore = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' });
+    assert.ok(whBefore.length >= 6);
+    const f1Id = whBefore[0].id;
+    whPanel.render(bundle.controller.getState());
+    selectWarehouseFishById(whPanel, f1Id);
+    clickBtn(whPanel.node, 'BtnWhLock');
+    await waitIdle(bundle);
+    whPanel.render(bundle.controller.getState());
+    const f1LockedInWh = assertUniqueFishOwnership(bundle.controller, [basicTankId], f1Id, { kind: 'WAREHOUSE' });
+    assert.equal(f1LockedInWh.manualLocked, true);
+    assert.equal(f1LockedInWh.protected, true);
+
+    const whCountBeforeWhMoveIn = bundle.controller.getState().inventory!.count;
+    selectWarehouseFishById(whPanel, f1Id);
+    clickBtn(whPanel.node, 'BtnWhMove');
+    await waitIdle(bundle);
+    whPanel.render(bundle.controller.getState());
+    const f1InTankAfterWh = assertUniqueFishOwnership(bundle.controller, [basicTankId], f1Id, {
+      kind: 'TANK',
+      tankId: basicTankId,
+    });
+    assert.equal(f1InTankAfterWh.manualLocked, true, 'manualLocked must persist across WarehousePanel move-in');
+    assert.equal(f1InTankAfterWh.protected, true, 'protected must persist across WarehousePanel move-in');
+    assert.equal(bundle.controller.getState().inventory!.count, whCountBeforeWhMoveIn - 1);
+    const spaceAfterF1 = BigInt(bundle.controller.getState().tanks[0].usedSpace);
+    assert.ok(spaceAfterF1 >= 1n, `tank.basic usedSpace must be >= 1 after moving F1 in, got ${spaceAfterF1}`);
+
+    // Entry 2 (AquariumPanel): move F1 OUT via BtnMoveTankFishOut, verify unique in WAREHOUSE & lock preserved
+    aqPanel.render(bundle.controller.getState());
+    selectAquariumTankFishCardById(aqPanel, bundle.controller, basicTankId, f1Id);
+    clickBtn(aqPanel.node, 'BtnMoveTankFishOut');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    const f1BackInWh = assertUniqueFishOwnership(bundle.controller, [basicTankId], f1Id, { kind: 'WAREHOUSE' });
+    assert.equal(f1BackInWh.manualLocked, true, 'manualLocked must persist across AquariumPanel move-out');
+    assert.equal(f1BackInWh.protected, true, 'protected must persist across AquariumPanel move-out');
+    assert.equal(bundle.controller.getState().inventory!.count, whCountBeforeWhMoveIn);
+    assert.equal(BigInt(bundle.controller.getState().tanks[0].usedSpace), 0n);
+
+    // Move F1 BACK IN via AquariumPanel BtnMoveWarehouseFishToTank
+    aqPanel.render(bundle.controller.getState());
+    selectAquariumWarehouseFishById(aqPanel, bundle.controller, f1Id);
+    clickBtn(aqPanel.node, 'BtnMoveWarehouseFishToTank');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    const f1ReInTank = assertUniqueFishOwnership(bundle.controller, [basicTankId], f1Id, {
+      kind: 'TANK',
+      tankId: basicTankId,
+    });
+    assert.equal(f1ReInTank.manualLocked, true, 'manualLocked must persist across AquariumPanel move-in');
+    assert.equal(f1ReInTank.protected, true, 'protected must persist across AquariumPanel move-in');
+    assert.equal(BigInt(bundle.controller.getState().tanks[0].usedSpace), spaceAfterF1);
+
+    // TANK_FULL rejection -> free space -> retry EXACT SAME fishId!
+    let overflowFishId: string | null = null;
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      const candidates = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' });
+      assert.ok(candidates.length > 0, 'Must have warehouse fish remaining to test TANK_FULL');
+      const candId = candidates[0].id;
+      aqPanel.render(bundle.controller.getState());
+      selectAquariumWarehouseFishById(aqPanel, bundle.controller, candId);
+      clickBtn(aqPanel.node, 'BtnMoveWarehouseFishToTank');
+      await waitIdle(bundle);
+      aqPanel.render(bundle.controller.getState());
+      const lc = bundle.controller.getState().lastCommand;
+      if (lc && !lc.ok && lc.errorCode === 'TANK_FULL') {
+        overflowFishId = candId;
+        break;
+      }
+      // Need enough warehouse fish if almost empty
+      if (queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' }).length < 2) {
+        await ensureFishCaughtAndSpaceAvailable(bundle, 4);
+      }
+    }
+    assert.ok(overflowFishId, 'Must hit real TANK_FULL rejection on tank.basic (spaceUnits=5)');
+    assertUniqueFishOwnership(bundle.controller, [basicTankId], overflowFishId, { kind: 'WAREHOUSE' });
+
+    // Free space by moving tank fish back to warehouse until empty, then retry EXACT SAME overflowFishId
+    for (let step = 0; step < 6 && bundle.controller.getState().tanks[0].fishCount > 0; step += 1) {
+      aqPanel.render(bundle.controller.getState());
+      clickBtn(aqPanel.node, 'BtnMoveTankFishOut');
+      await waitIdle(bundle);
+      assert.equal(bundle.controller.getState().lastCommand?.ok, true, 'Freeing tank space must succeed');
+    }
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 0);
+    aqPanel.render(bundle.controller.getState());
+    selectAquariumWarehouseFishById(aqPanel, bundle.controller, overflowFishId);
+    clickBtn(aqPanel.node, 'BtnMoveWarehouseFishToTank');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    assert.equal(bundle.controller.getState().lastCommand?.ok, true, 'Same overflowFishId must succeed after freeing tank space');
+    assertUniqueFishOwnership(bundle.controller, [basicTankId], overflowFishId, {
+      kind: 'TANK',
+      tankId: basicTankId,
+    });
+
+    // WAREHOUSE_FULL rejection -> legally sell 1 unlocked warehouse fish -> retry EXACT SAME fishId!
+    const retFishId = overflowFishId;
+    await ensureFishCaughtAndSpaceAvailable(bundle, 8);
+    assert.equal(bundle.controller.getState().inventory!.count, 8);
+    assert.equal(Boolean(bundle.controller.getState().inventory!.pending), false);
+    aqPanel.render(bundle.controller.getState());
+    selectAquariumTankFishCardById(aqPanel, bundle.controller, basicTankId, retFishId);
+    clickBtn(aqPanel.node, 'BtnMoveTankFishOut');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    assert.equal(bundle.controller.getState().lastCommand?.ok, false);
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'WAREHOUSE_FULL');
+    assertUniqueFishOwnership(bundle.controller, [basicTankId], retFishId, {
+      kind: 'TANK',
+      tankId: basicTankId,
+    });
+
+    // Free exactly 1 warehouse slot legally by selling an unlocked normal fish (never retFishId)
+    const whFullList = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' });
+    const victim = whFullList.find((f) => f.id !== retFishId && !f.manualLocked && !f.protected);
+    assert.ok(victim, 'Must have at least 1 unlocked warehouse fish to free a slot legally');
+    const freeRes = await bundle.controller.dispatchCommand({
+      type: 'SELL_FISH',
+      fishIds: [victim.id],
+      confirmProtected: false,
+    });
+    assert.equal(freeRes.ok, true);
+    await waitIdle(bundle);
+    assert.equal(bundle.controller.getState().inventory!.count, 7);
+
+    // Retry EXACT SAME retFishId -> succeeds and uniquely moves to WAREHOUSE (8/8)!
+    aqPanel.render(bundle.controller.getState());
+    selectAquariumTankFishCardById(aqPanel, bundle.controller, basicTankId, retFishId);
+    clickBtn(aqPanel.node, 'BtnMoveTankFishOut');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    assert.equal(bundle.controller.getState().lastCommand?.ok, true, 'Same retFishId must succeed after freeing warehouse slot');
+    assert.equal(bundle.controller.getState().inventory!.count, 8);
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 0);
+    assertUniqueFishOwnership(bundle.controller, [basicTankId], retFishId, { kind: 'WAREHOUSE' });
+
+    // TANK_INCOMPATIBLE check (freshwater carp -> tank.salt)
+    await earnGoldLegallyByFishingAndSelling(bundle, 140n, new Set([retFishId]));
+    const expRes = await bundle.controller.dispatchCommand({ type: 'EXPAND_TANK_SLOTS', tierId: 'slot.1' });
+    assert.equal(expRes.ok, true, 'EXPAND_TANK_SLOTS slot.1 must succeed');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    selectCatalogById(aqPanel, 'tank.salt');
+    clickBtn(aqPanel.node, 'BtnBuyTank');
+    clickBtn(root, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    assert.equal(bundle.controller.getState().tanks.length, 2);
+    const saltTankId = bundle.controller.getState().tanks[1].id;
+    assert.equal(bundle.controller.getState().tanks[1].typeId, 'tank.salt');
+
+    aqPanel.render(bundle.controller.getState());
+    clickBtn(aqPanel.node, 'BtnAqSlot_1');
+    const incompatCand = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' })[0];
+    assert.ok(incompatCand);
+    selectAquariumWarehouseFishById(aqPanel, bundle.controller, incompatCand.id);
+    clickBtn(aqPanel.node, 'BtnMoveWarehouseFishToTank');
+    await waitIdle(bundle);
+    aqPanel.render(bundle.controller.getState());
+    assert.equal(bundle.controller.getState().lastCommand?.ok, false);
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'TANK_INCOMPATIBLE');
+    assertUniqueFishOwnership(bundle.controller, [basicTankId, saltTankId], incompatCand.id, { kind: 'WAREHOUSE' });
+
+    // Overweight (maxWeightG) reachability proof against immutable fixed DevConfigFixture
+    const rawCfg = buildRawDevConfig();
+    const maxSpeciesWeightG = Math.max(...Object.values(rawCfg.species).map((sp) => sp.maxWeightG));
+    const minTankMaxWeightG = Math.min(...Object.values(rawCfg.tanks).map((t) => t.maxWeightG));
+    assert.equal(maxSpeciesWeightG, 199, 'Fixed DevConfigFixture max species weight is 199g');
+    assert.equal(minTankMaxWeightG, 250, 'Fixed DevConfigFixture min tank maxWeightG is 250g');
+    assert.ok(
+      maxSpeciesWeightG < minTankMaxWeightG,
+      'Overweight rejection is naturally unreachable under fixed config (199g < 250g); do NOT alter config'
+    );
+
+    const stats = bundle.controller.getState().statistics!.counts;
+    assert.equal(
+      goldInitial + BigInt(stats.goldIn) - BigInt(stats.goldOut),
+      BigInt(bundle.controller.getState().player!.gold),
+      'SAVE-B3-SUPP-02 gold ledger must close exactly'
+    );
+
+    whPanel.dispose();
+    aqPanel.dispose();
+    bundle.controller.destroy();
+    bundle.router.destroy();
+  });
+
+  it('B3-SUPP-03 [REAL ENGINE SAVE-B3-SUPP-03-LOOP]: single-save full closed loop Home -> Warehouse -> BUY_TANK -> MoveIn -> Encyclopedia -> Records -> History -> MoveOut -> Home sync', async () => {
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    const goldInitial = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldInitial, 300n);
+
+    const assets = createMockAssets();
+    const router = new ShellRouter();
+    const shell = new MainGameShellView(assets as never, bundle.controller, router, {
+      enableAutoTicker: false,
+      initialViewport: { visibleWidth: 430, visibleHeight: 900 },
+    });
+
+    // 1. Natural fishing on Home
+    assert.equal(shell.getSnapshot().route, 'home');
+    await ensureFishCaughtAndSpaceAvailable(bundle, 2);
+    const goldAfterFish = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldAfterFish, 350n, 'achievement.catch1 adds +50 gold -> 350');
+    const whCountAfterFish = bundle.controller.getState().inventory!.count;
+    assert.ok(whCountAfterFish >= 2);
+    const homeSnap1 = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).home;
+    assert.equal(homeSnap1.warehouseCount, whCountAfterFish);
+    assert.equal(homeSnap1.gold, '350');
+
+    // 2. Navigate Warehouse & manually lock target fish F_loop
+    router.navigate('warehouse');
+    assert.equal(shell.getSnapshot().route, 'warehouse');
+    const whList = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' });
+    const fLoopId = whList[0].id;
+    const whNode = findNode(shell.node, 'WarehousePanel')!;
+    assert.ok(whNode);
+    clickBtn(whNode, 'BtnWhLock');
+    await waitIdle(bundle);
+    const lockedFish = bundle.controller.getState().lastCommand?.ok
+      ? queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' }).find((f) => f.manualLocked)
+      : undefined;
+    assert.ok(lockedFish, 'Locked target fish must exist in warehouse');
+    const targetId = lockedFish.id;
+    void fLoopId;
+
+    // 3. Navigate Aquarium & BUY_TANK tank.basic (-30 gold -> 320)
+    router.navigate('aquarium');
+    assert.equal(shell.getSnapshot().route, 'aquarium');
+    const aqNode = findNode(shell.node, 'AquariumPanel')!;
+    assert.ok(aqNode);
+    for (let step = 0; step < 6; step += 1) {
+      const aqSnap = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).aquarium;
+      if (aqSnap.selectedTypeId === 'tank.basic') break;
+      clickBtn(aqNode, 'BtnNextTankCat');
+    }
+    clickBtn(aqNode, 'BtnBuyTank');
+    assert.equal(shell.dialog.getSnapshot().title, '购买观赏鱼缸确认');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    // Flush microtasks so AquariumPanel.runGuardedCommand's .finally() clears localCommandInFlight=false.
+    // Intentionally do NOT call tick() or manual panel.render() here: this truthfully reproduces
+    // DEFECT-B3-SUPP-01 (AquariumPanel.ts:638-642 omits this.render(latest) after clearing localCommandInFlight).
+    await Promise.resolve();
+    await Promise.resolve();
+    const tankId = bundle.controller.getState().tanks[0].id;
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.basic');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), 320n);
+
+    // 4. Move target fish into tank.basic via AquariumPanel (unique owner, lock preserved, wh count -1)
+    const whPreviewRes = bundle.controller.queryFish({ limit: 20, sort: 'TIME_DESC', owner: { kind: 'WAREHOUSE' } });
+    assert.equal(whPreviewRes.ok, true);
+    if (!whPreviewRes.ok) return;
+    const lockedIdxInPreview = whPreviewRes.data.items.findIndex((f) => f.id === targetId);
+    assert.ok(lockedIdxInPreview >= 0);
+    // Re-enter Aquarium view resets cursor cleanly? Check panels map via cycling warehouse targets safely:
+    for (let step = 0; step < lockedIdxInPreview; step += 1) {
+      clickBtn(aqNode, 'BtnAqNextWhFish');
+    }
+    clickBtn(aqNode, 'BtnMoveWarehouseFishToTank');
+    await waitIdle(bundle);
+    const inTankFish = assertUniqueFishOwnership(bundle.controller, [tankId], targetId, {
+      kind: 'TANK',
+      tankId,
+    });
+    assert.equal(inTankFish.manualLocked, true);
+    assert.equal(inTankFish.protected, true);
+    assert.equal(bundle.controller.getState().inventory!.count, whCountAfterFish - 1);
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 1);
+
+    // 5. Navigate Collection -> Encyclopedia (no hidden leakage)
+    router.navigate('collection');
+    assert.equal(shell.getSnapshot().route, 'collection');
+    const colNode = findNode(shell.node, 'CollectionPanel')!;
+    assert.ok(colNode);
+    const encIds = ((shell.getSnapshot().panels as Record<string, Record<string, unknown>>).collection.visibleEncyclopediaIds as string[]);
+    assert.ok(encIds.includes('species.carp'), 'Discovered species.carp must appear in encyclopedia');
+    assert.equal(encIds.includes('species.hidden'), false, 'Hidden species must NOT leak');
+
+    // 6. Click BtnColRec -> Records list (zero raw JSON)
+    clickBtn(colNode, 'BtnColRec');
+    const recRow0 = findNode(colNode, 'ColRecRow_0');
+    assert.ok(recRow0 && recRow0.active, 'At least 1 record row must exist after catching fish');
+    const recScope0 = readLabel(colNode, 'ColRecScope_0');
+    assert.equal(recScope0.includes('{"'), false, 'Record scope title must NOT contain raw JSON');
+    assert.equal(recScope0.includes('scope'), false, 'Record scope title must NOT leak internal JSON keys');
+
+    // 7. Select row 0 -> Click BtnColRecHistory (opaque scopeKey preserved, clean Chinese modal)
+    clickBtn(colNode, 'ColRecRow_0');
+    const selectedScopeKey = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).collection.selectedRecordScopeKey as string;
+    assert.ok(selectedScopeKey && selectedScopeKey.length > 0, 'Opaque scopeKey must be preserved verbatim');
+    clickBtn(colNode, 'BtnColRecHistory');
+    assert.equal(shell.dialog.isVisible(), true, 'Record history modal must open');
+    const histBody = String(shell.dialog.getSnapshot().body ?? '');
+    assert.equal(histBody.includes('{"'), false, 'Record history modal must NOT contain raw JSON');
+    assert.equal(histBody.includes('rewardBaselineG'), false, 'Record history modal must NOT leak rewardBaselineG');
+    clickBtn(shell.node, 'BtnDialogConfirm'); // close info modal
+    assert.equal(shell.dialog.isVisible(), false);
+
+    // 8. Navigate Aquarium -> Move target fish BACK to Warehouse (unique owner, lock preserved, space restored)
+    router.navigate('aquarium');
+    assert.equal(shell.getSnapshot().route, 'aquarium');
+    clickBtn(aqNode, 'AqFishCard_0');
+    clickBtn(aqNode, 'BtnMoveTankFishOut');
+    await waitIdle(bundle);
+    const returnedFish = assertUniqueFishOwnership(bundle.controller, [tankId], targetId, { kind: 'WAREHOUSE' });
+    assert.equal(returnedFish.manualLocked, true);
+    assert.equal(returnedFish.protected, true);
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 0);
+    assert.equal(BigInt(bundle.controller.getState().tanks[0].usedSpace), 0n);
+    assert.equal(bundle.controller.getState().inventory!.count, whCountAfterFish);
+
+    // 9. Navigate back to Home -> assert real Home UI sync & closed gold ledger!
+    router.navigate('home');
+    assert.equal(shell.getSnapshot().route, 'home');
+    const finalState = bundle.controller.getState();
+    const homeSnapFinal = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).home;
+    assert.equal(homeSnapFinal.warehouseCount, finalState.inventory!.count, 'Home warehouseCount must sync after move-out');
+    assert.equal(homeSnapFinal.gold, finalState.player!.gold, 'Home gold must sync after full loop');
+    assert.equal(readLabel(shell.node, 'MainHeaderTitle'), `${finalState.player!.gold}`, 'Home top HUD gold label must match final state');
+    const finalStats = finalState.statistics!.counts;
+    assert.equal(finalStats.goldIn, '50', 'Accompanying income: achievement.catch1 (+50)');
+    assert.equal(finalStats.goldOut, '30', 'Accompanying expense: BUY_TANK tank.basic (-30)');
+    assert.equal(goldInitial + BigInt(finalStats.goldIn) - BigInt(finalStats.goldOut), BigInt(finalState.player!.gold));
+    assert.equal(finalState.player!.gold, '320');
+
+    shell.dispose();
+    bundle.controller.destroy();
+    router.destroy();
+  });
+
+  it('B3-SUPP-03-DIAG [DIAGNOSTIC POST-TICK ONLY — DOES NOT WAIVE B3-SUPP-03 DEFECT]: SAVE-B3-SUPP-03-DIAG verifies Steps 4-9 after foreground tick()', async () => {
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    const goldInitial = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldInitial, 300n);
+
+    const assets = createMockAssets();
+    const router = new ShellRouter();
+    const shell = new MainGameShellView(assets as never, bundle.controller, router, {
+      enableAutoTicker: false,
+      initialViewport: { visibleWidth: 430, visibleHeight: 900 },
+    });
+
+    // 1. Natural fishing on Home
+    assert.equal(shell.getSnapshot().route, 'home');
+    await ensureFishCaughtAndSpaceAvailable(bundle, 2);
+    const goldAfterFish = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldAfterFish, 350n, 'achievement.catch1 adds +50 gold -> 350');
+    const whCountAfterFish = bundle.controller.getState().inventory!.count;
+    assert.ok(whCountAfterFish >= 2);
+    const homeSnap1 = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).home;
+    assert.equal(homeSnap1.warehouseCount, whCountAfterFish);
+    assert.equal(homeSnap1.gold, '350');
+
+    // 2. Navigate Warehouse & manually lock target fish
+    router.navigate('warehouse');
+    assert.equal(shell.getSnapshot().route, 'warehouse');
+    const whNode = findNode(shell.node, 'WarehousePanel')!;
+    assert.ok(whNode);
+    clickBtn(whNode, 'BtnWhLock');
+    await waitIdle(bundle);
+    const lockedFish = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' }).find((f) => f.manualLocked);
+    assert.ok(lockedFish, 'Locked target fish must exist in warehouse');
+    const targetId = lockedFish.id;
+
+    // 3. Navigate Aquarium & BUY_TANK tank.basic (-30 gold -> 320)
+    router.navigate('aquarium');
+    assert.equal(shell.getSnapshot().route, 'aquarium');
+    const aqNode = findNode(shell.node, 'AquariumPanel')!;
+    assert.ok(aqNode);
+    for (let step = 0; step < 6; step += 1) {
+      const aqSnap = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).aquarium;
+      if (aqSnap.selectedTypeId === 'tank.basic') break;
+      clickBtn(aqNode, 'BtnNextTankCat');
+    }
+    clickBtn(aqNode, 'BtnBuyTank');
+    assert.equal(shell.dialog.getSnapshot().title, '购买观赏鱼缸确认');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    await Promise.resolve();
+    await Promise.resolve();
+    // Simulate live GameForegroundTicker 250ms tick() which triggers MainGameShellView re-render
+    await bundle.controller.tick();
+    const tankId = bundle.controller.getState().tanks[0].id;
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.basic');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), 320n);
+
+    // 4. Move target fish into tank.basic via AquariumPanel (unique owner, lock preserved, wh count -1)
+    const whPreviewRes = bundle.controller.queryFish({ limit: 20, sort: 'TIME_DESC', owner: { kind: 'WAREHOUSE' } });
+    assert.equal(whPreviewRes.ok, true);
+    if (!whPreviewRes.ok) return;
+    const lockedIdxInPreview = whPreviewRes.data.items.findIndex((f) => f.id === targetId);
+    assert.ok(lockedIdxInPreview >= 0);
+    for (let step = 0; step < lockedIdxInPreview; step += 1) {
+      clickBtn(aqNode, 'BtnAqNextWhFish');
+    }
+    clickBtn(aqNode, 'BtnMoveWarehouseFishToTank');
+    await waitIdle(bundle);
+    await Promise.resolve();
+    await Promise.resolve();
+    await bundle.controller.tick();
+    const inTankFish = assertUniqueFishOwnership(bundle.controller, [tankId], targetId, {
+      kind: 'TANK',
+      tankId,
+    });
+    assert.equal(inTankFish.manualLocked, true);
+    assert.equal(inTankFish.protected, true);
+    assert.equal(bundle.controller.getState().inventory!.count, whCountAfterFish - 1);
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 1);
+
+    // 5. Navigate Collection -> Encyclopedia (no hidden leakage)
+    router.navigate('collection');
+    assert.equal(shell.getSnapshot().route, 'collection');
+    const colNode = findNode(shell.node, 'CollectionPanel')!;
+    assert.ok(colNode);
+    const encIds = ((shell.getSnapshot().panels as Record<string, Record<string, unknown>>).collection.visibleEncyclopediaIds as string[]);
+    assert.ok(encIds.includes('species.carp'), 'Discovered species.carp must appear in encyclopedia');
+    assert.equal(encIds.includes('species.hidden'), false, 'Hidden species must NOT leak');
+
+    // 6. Click BtnColRec -> Records list (zero raw JSON)
+    clickBtn(colNode, 'BtnColRec');
+    const recRow0 = findNode(colNode, 'ColRecRow_0');
+    assert.ok(recRow0 && recRow0.active, 'At least 1 record row must exist after catching fish');
+    const recScope0 = readLabel(colNode, 'ColRecScope_0');
+    assert.equal(recScope0.includes('{"'), false, 'Record scope title must NOT contain raw JSON');
+    assert.equal(recScope0.includes('scope'), false, 'Record scope title must NOT leak internal JSON keys');
+
+    // 7. Select row 0 -> Click BtnColRecHistory (opaque scopeKey preserved, clean Chinese modal)
+    clickBtn(colNode, 'ColRecRow_0');
+    const selectedScopeKey = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).collection.selectedRecordScopeKey as string;
+    assert.ok(selectedScopeKey && selectedScopeKey.length > 0, 'Opaque scopeKey must be preserved verbatim');
+    clickBtn(colNode, 'BtnColRecHistory');
+    assert.equal(shell.dialog.isVisible(), true, 'Record history modal must open');
+    const histBody = String(shell.dialog.getSnapshot().body ?? '');
+    assert.equal(histBody.includes('{"'), false, 'Record history modal must NOT contain raw JSON');
+    assert.equal(histBody.includes('rewardBaselineG'), false, 'Record history modal must NOT leak rewardBaselineG');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    assert.equal(shell.dialog.isVisible(), false);
+
+    // 8. Navigate Aquarium -> Move target fish BACK to Warehouse (unique owner, lock preserved, space restored)
+    router.navigate('aquarium');
+    assert.equal(shell.getSnapshot().route, 'aquarium');
+    clickBtn(aqNode, 'AqFishCard_0');
+    clickBtn(aqNode, 'BtnMoveTankFishOut');
+    await waitIdle(bundle);
+    await Promise.resolve();
+    await Promise.resolve();
+    await bundle.controller.tick();
+    const returnedFish = assertUniqueFishOwnership(bundle.controller, [tankId], targetId, { kind: 'WAREHOUSE' });
+    assert.equal(returnedFish.manualLocked, true);
+    assert.equal(returnedFish.protected, true);
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 0);
+    assert.equal(BigInt(bundle.controller.getState().tanks[0].usedSpace), 0n);
+    assert.equal(bundle.controller.getState().inventory!.count, whCountAfterFish);
+
+    // 9. Navigate back to Home -> assert real Home UI sync & closed gold ledger
+    router.navigate('home');
+    assert.equal(shell.getSnapshot().route, 'home');
+    const finalState = bundle.controller.getState();
+    const homeSnapFinal = (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).home;
+    assert.equal(homeSnapFinal.warehouseCount, finalState.inventory!.count, 'Home warehouseCount must sync after move-out');
+    assert.equal(homeSnapFinal.gold, finalState.player!.gold, 'Home gold must sync after full loop');
+    assert.equal(readLabel(shell.node, 'MainHeaderTitle'), `${finalState.player!.gold}`, 'Home top HUD gold label must match final state');
+    const finalStats = finalState.statistics!.counts;
+    assert.equal(finalStats.goldIn, '50', 'Accompanying income: achievement.catch1 (+50)');
+    assert.equal(finalStats.goldOut, '30', 'Accompanying expense: BUY_TANK tank.basic (-30)');
+    assert.equal(goldInitial + BigInt(finalStats.goldIn) - BigInt(finalStats.goldOut), BigInt(finalState.player!.gold));
+    assert.equal(finalState.player!.gold, '320');
 
     shell.dispose();
     bundle.controller.destroy();

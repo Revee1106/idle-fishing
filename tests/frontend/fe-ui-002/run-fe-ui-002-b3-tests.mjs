@@ -12,7 +12,8 @@ const compiledDir = path.join(__dirname, '.compiled-b3');
 const tscBin = path.join(repoRoot, 'node_modules', 'typescript', 'bin', 'tsc');
 const syncScript = path.join(repoRoot, 'apps', 'game-client', 'scripts', 'sync-be009-runtime.mjs');
 
-const syncRes = spawnSync(process.execPath, [syncScript], { cwd: repoRoot, stdio: 'inherit' });
+const syncArgs = process.argv.includes('--no-build') ? [syncScript, '--no-build'] : [syncScript];
+const syncRes = spawnSync(process.execPath, syncArgs, { cwd: repoRoot, stdio: 'inherit' });
 if (syncRes.status !== 0) {
   process.exit(syncRes.status || 1);
 }
