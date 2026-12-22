@@ -1,0 +1,66 @@
+R1_SOURCE_SHA=032a76972058225c391a597c6665d89cbe4591c8
+PREV_B3_SOURCE_SHA=12dd6666c23eb57f7d326798a6d055134a3d1f28
+COCOS_CREATOR=3.8.8
+BE009_FROZEN_SHA=03c64fc6e1057c9cee8c813450d1b43b447384f4
+BE009_COMBINED_MANIFEST_SHA256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+
+[wx-v1-dev]
+runId=run-20261222064756-75220c
+runsRoot=<EXT_RUN_ROOT>/b3-r1
+files=526
+mainBytes=2824336
+resourcesSubpackageBytes=3377973
+totalBytes=6202309
+bundleDigestSha256=07e4f55daafaf44502b9510b04e635fb900bcbc2b0968113912ad589973ab0cb
+buildExitCode=0
+buildDurationS=499.3
+verifyExitCode=0
+verifyDurationS=34.9
+verifyOverall=PASS
+staticChecks=12/12 PASS
+negativeControls=NEG-01/NEG-02/NEG-03 REJECTED (PASS)
+devtoolsCopyT1PreConfig=526/526 matched (0 diffs)
+devtoolsCopyT2PostConfig=OUT_COUNT=526 DEV_COUNT=527 MATCH=525 DIFF=project.config.json EXTRA=project.private.config.json
+outputProjectConfigTourist=True
+outputProjectConfigBytes=463
+devtoolsProjectConfigBytes=1338
+devtoolsProjectPrivateConfigBytes=622
+
+[web-mobile-fe003-dev]
+files=521
+totalBytes=6300912
+bundleDigestSha256=419d3121c114be6ff68d4b8b043327f7fe555c5b8914eb5daf03d7d8a6da5387
+launch=db://assets/scenes/Fe003Dev.scene
+buildExitCode=0
+buildDurationS=438.8
+verifyExitCode=0
+verifyDurationS=5.4
+verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+
+[web-mobile]
+files=521
+totalBytes=6279135
+bundleDigestSha256=533cba80e4e557423d54442549cd2f0eb44b0cee350e678534b558958dafb9c1
+launch=db://assets/scenes/MainGame.scene
+productionUnboundPreserved=True
+buildExitCode=0
+buildDurationS=388.9
+verifyExitCode=0
+verifyDurationS=4.3
+verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+
+[wechatgame]
+files=533
+mainBytes=2810627
+resourcesSubpackageBytes=3377973
+spikePackBytes=2597
+totalBytes=6191197
+bundleDigestSha256=93ac39c6d0bad89c0df4a566fdefb8092643d089aa7380aac13e8712ac9259b6
+launch=db://assets/scenes/MainGame.scene
+productionUnboundPreserved=True
+wechatAudit=10/10 PASS
+buildExitCode=0
+buildDurationS=383.7
+verifyExitCode=0
+verifyDurationS=7.2
+verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)

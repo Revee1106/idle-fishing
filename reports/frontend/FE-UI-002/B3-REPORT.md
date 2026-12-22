@@ -296,3 +296,26 @@
   3. **`B3-GAP-03`（同档闭环）— `FAIL`（复现真实产品缺陷 `DEFECT-B3-SUPP-01`，源码未改）**：`B3-SUPP-03`（`SAVE-B3-SUPP-03-LOOP`）发现 `apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts:638-642` 在 `.finally()` 中仅重置 `localCommandInFlight = false` 而漏调 `this.render(latest)`（对比 `WarehousePanel.ts:728-734` 与 `ShopPanel.ts:395`），在无额外 `tick()` 刷新时 `BtnMoveWarehouseFishToTank` 卡禁用。诊断对照 `B3-SUPP-03-DIAG`（`SAVE-B3-SUPP-03-DIAG`）确认模拟前台 `tick()` 刷新后步骤 4～9（移入→图鉴→纪录→历史→移回→回主页同步及 `300+50-30=320` 金流闭合）无下游缺陷。
   4. **`B3-OBS-01`（`526/526` vs `525/526` 勘误）— `PASS`**：`b3-wx-v1-dev-summary.txt:13` 记录的是 **T1（`2026-12-21 ~16:15–16:16`，配置替换前）** `526/526` 匹配快照且未刷新；`B3-REPORT.md` §6.1 及 `DELIVERY-B3-01` 记录的是 **T2（`~17:04` 仅向仓库外 `devtools-project` 复制测试 `project.config.json` 与 `project.private.config.json` 后）及 T3（`2026-12-22 09:49:54` 开发者工具写回 mtime）** 的结果。实盘只读复核：`output/wechatgame-v1-dev` = `526` 文件（`project.config.json` `463 B`、`touristappid`）；`devtools-project` = `527` 文件（`525/526` SHA-256 匹配 + `1` 修改 `project.config.json` `1,338 B` + `1` 额外 `project.private.config.json` `622 B`）。
 
+---
+
+## 11. 定点整改与复验记录（`FE-UI-002-B3-R1` · 2026-12-22）
+
+本节仅追加归档，完整报告、脱敏日志、15 张微信原图与校验清单见 [evidence/b3/r1/REPORT.md](evidence/b3/r1/REPORT.md) 及 [evidence/b3/r1/SHA256SUMS.txt](evidence/b3/r1/SHA256SUMS.txt)。第 1～10 节及历史 `evidence/b3/`（含 `supplement-01/` 原 `FAIL` 记录）均原样保留未改动。
+
+- **接手与源码候选**：
+  - 授权 HEAD：`c0fc1c5060db26e5cb81f60a8327beca7c9ea73a`
+  - 接手提交（`HANDOFF-B3-R1-01`）：`4bfccce414eb1bcbb4ec219c8ff53ee807d54a93`
+  - **固定修复源码候选**：`032a76972058225c391a597c6665d89cbe4591c8`（相对 `12dd6666` 游戏源码唯一修改：`apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts` `+16/-3`；专项测试仅在 `fe-ui-002-b3-aquarium-collection.test.ts` 追加 `B3-R1-01/02` `+304` 行，原 13 项与 `B3-SUPP-03` / `B3-SUPP-03-DIAG` 零修改）。
+- **缺陷根因与修复**：`AquariumPanel.ts` 在 `dispatchCommand()` 同步通知早于 `.finally()` 解除 `localCommandInFlight` 后缺少重绘；现新增 `syncAfterCommandSettled()`（带 `disposed` 与活动路由守卫，优先读取 `getState?.() ?? this.lastState`），并在 `catch` / `p.finally()` / 同步 `else` 解除标记后立即调用。
+- **修复前后与回归结果**：
+  - 修复前（`a73e2d86` / `75ecc23a`）：`B3-SUPP-03` **`FAIL`**（`12/13 PASS`, `1 FAIL`, `EXIT_CODE=1`）。
+  - 修复后（`032a7697`）：`tsc` **`EXIT_CODE=0`**（`268` 清单文件 / `68` 个 `.ts` 源码文件，覆盖 `AquariumPanel.ts`）；五组前端测试 **`65/65 PASS`**（`fe-ui-001` `33/33`、`A` `3/3`、`B1` `5/5`、`B2` `9/9`、`B3` **`15/15`**；原 `B3-SUPP-03` 在 `autoTicker=false` 且零手动 `tick`/`render` 下直接 **`PASS`**，`B3-SUPP-03-DIAG` 独立保留，`B3-R1-01/02` 全 `PASS`）。
+- **四目标真实构建与隔离核对（干净 `032a7697`）**：
+  - `wx-v1-dev`：`526` 文件，主包 `2,824,336 B`（较 `12dd6666` `+545 B`）+ `resources` `3,377,973 B`（`0 B` 增量），`OVERALL: PASS`（静态 `12/12` + 反例 `3/3 REJECTED`）；副本 T1 `526/526`、T2 `525/526`（预期差异 `project.config.json` 与新增 `project.private.config.json`）。
+  - `web-mobile-fe003-dev`：`521` 文件，`6,300,912 B`，`OVERALL: PASS`。
+  - `web-mobile`：`521` 文件，`6,279,135 B`，`OVERALL: PASS`（保留 `PRODUCTION_UNBOUND`）。
+  - `wechatgame`：`533` 文件，主包 `2,810,627 B`（较 `12dd6666` `+555 B`）+ `resources` `3,377,973 B` + `spike-pack` `2,597 B`，`OVERALL: PASS`（审计 `10/10` + 保留 `PRODUCTION_UNBOUND`）。
+- **微信开发者工具 `2.01.2510280` 三尺寸实测**：共 **15 张**头像脱敏原图（`430×900` 9 张完整闭环含 `15:34:16` 移回→`15:34:18` 主页同步及 `300+50+50-30=370` 账目闭合；`360×640` 3 张；`320×568` 3 张），三尺寸均 `Lv.5 / 400 金`（购缸后 `370 金`）、5 类中文纪录范围无原始 JSON、`0` Console 错误。
+- **阶段状态**：**`FE_UI_002_B3_R1_READY_FOR_OWNER_PREVIEW`**；停止等待项目负责人试玩与主控复核，不启动 B4、综合独审、冻结、合并、tag、真机调试、上传或发布。
+
+

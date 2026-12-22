@@ -615,3 +615,22 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 唯一可增补专项测试：`tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.ts`（保留全部 13 项及原失败断言 `B3-SUPP-03`）。
   - 报告与新证据：`reports/frontend/FE-UI-002/{TASK.md,B3-REPORT.md}`（仅追加）、`reports/frontend/FE-UI-002/evidence/b3/r1/`（新增）。其余路径全部只读。
 - **待执行事项**：提交推送本接手登记并独立远端读回 → 定点修复 `AquariumPanel.ts` 并补充 `B3-R1-01/02` 回归 → 提交推送固定修复源码候选并独立远端读回 → 执行 `tsc`、5 组前端测试、4 目标真实构建与来源隔离校验 → 微信开发者工具 `2.01.2510280` 新隔离副本三尺寸实测与同档闭环验证 → 归档 `evidence/b3/r1/`、`B3-REPORT.md` 与 `DELIVERY-B3-R1-01` 并远端读回 → 停止待负责人试玩与主控复核。
+
+## DELIVERY-B3-R1-01 · 2026-12-22 15:56 Asia/Taipei（FE-UI-002-B3-R1 交付登记）
+
+- **任务 ID / 角色**：`FE-UI-002-B3-R1` / `ROLE-B3-R1-01`（原公司机 Gemini Neon High，综合独审仍 `UNASSIGNED`）。
+- **完整提交链（不含本笔最终提交自身）**：
+  - 授权 HEAD：`c0fc1c5060db26e5cb81f60a8327beca7c9ea73a`
+  - 接手提交（`HANDOFF-B3-R1-01`）：`4bfccce414eb1bcbb4ec219c8ff53ee807d54a93`
+  - **固定修复源码及测试候选**：`032a76972058225c391a597c6665d89cbe4591c8`（父提交 `4bfccce4`）
+  - 最终交付提交 SHA：由本次普通提交推送 `origin/dev/fe-ui-002` 并经独立远端读回后在交付回复中给出（遵循非自引用原则）。
+- **白名单与零越界**：相对 `12dd6666c23eb57f7d326798a6d055134a3d1f28`，`apps/`、`packages/`、`config/` 唯一修改为 `apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts`（`+16/-3`）；专项测试仅增补 `tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.ts`（`+304`，原 13 项与 `B3-SUPP-03` 失败断言零修改）；报告与证据仅追加 `TASK.md`、`B3-REPORT.md` 与新增 `evidence/b3/r1/`。历史 `evidence/b3/`（含 `supplement-01/` 原 `FAIL`）原样保留。
+- **验收摘要**：
+  - **`B3-SUPP-03` 修复前/后**：修复前 `a73e2d86` **`FAIL`**（`12/13`, `EXIT_CODE=1`） → 修复后 `032a7697` **`PASS`**（`15/15`, `EXIT_CODE=0`，`autoTicker=false` 且零手动 `tick`/`render` 直接跑通全闭环；`B3-SUPP-03-DIAG` 独立保留；新增 `B3-R1-01/02` 全 `PASS`）。
+  - **类型检查与回归**：`tsc` `EXIT_CODE=0`（`268` 清单文件 / `68` `.ts` 源码，含 `AquariumPanel.ts`）；五组测试合计 **`65/65 PASS`**（`0 fail`, `0 skipped`）。
+  - **四目标真实构建（`032a7697`）**：`wx-v1-dev`（`526` 文件）、`web-mobile-fe003-dev`（`521`）、`web-mobile`（`521`、`PRODUCTION_UNBOUND`）、`wechatgame`（`533`、`PRODUCTION_UNBOUND`）全部 **`OVERALL: PASS`**；R1 副本 T1 `526/526`、T2 `525/526`（`project.config.json` + `project.private.config.json`）。
+  - **微信开发者工具 `2.01.2510280` 三尺寸实测**：**15 张**头像脱敏原图（`430×900` 9 张完整闭环含 `15:34:16` 移回→`15:34:18` 主页同步、`360×640` 3 张、`320×568` 3 张），均 `0` Console 错误、5 类中文纪录范围无原始 JSON。
+  - **`B3-01～09` 与 `R1-FIX`**：全部 **`PASS`**（微信实测、真实 BE-009 自动化、UI 桩/G6.2 复用及平台 `NOT_RUN` 边界分列见 [evidence/b3/r1/REPORT.md](evidence/b3/r1/REPORT.md)）。
+- **交付状态**：**`FE_UI_002_B3_R1_READY_FOR_OWNER_PREVIEW`**。
+- **未完成事项 / 未同步事项**：`NONE`（待本笔提交推送及独立远端读回确认）。
+- **停止声明**：已完成定点整改与全部必验项留档；立即停止，等待负责人亲自试玩与主控复核。不启动 B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。

@@ -1,0 +1,184 @@
+R1_SOURCE_SHA=032a76972058225c391a597c6665d89cbe4591c8
+STARTED_UTC=2026-12-22T06:45:28Z
+
+
+=== SUITE: tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints
+  ✔ UI-R04: Responsive layout and WeChat capsule clearance hold across 430x900, 360x640, and 320x568 (12.269ms)
+  ✔ UI-R01: Stop fishing button strictly uses "停止垂钓" and avoids misleading "点击暂停" (2.4259ms)
+  ✔ UI-R02 / UI-R03 / Isolation: UI scripts keep rarity vs grade distinct, zero PlannedFish/FightPlan leakage, and zero forbidden markers (20.3911ms)
+  ✔ A01: Split UI art assets match ASSET_MANIFEST.json, have valid PNGs and Cocos .meta files, and total < 2MB (144.7537ms)
+  ✔ A-R01: build-cocos.mjs includes resources/ui only in FORMAL_CORE_ASSETS and web-mobile-fe003-dev (76.4447ms)
+  ✔ A-R02: NavTabButton and BtnLocationSignpost separate background rendering so child labels remain opaque (6.6068ms)
+  ✔ A-R03: Repaired panels .meta files and ASSET_MANIFEST.json.meta have valid unique hex UUIDs (275.8681ms)
+✔ FE-UI-001 Checkpoint A — Responsive, Asset Integrity & Constraints (550.7372ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07)
+  ✔ BR1-T01: Count boundaries 0/1/20/21/25/50/51/60/65 with strict limit <= 20 enforcement (121.2545ms)
+  ✔ BR1-T02: Public single-page upper limit boundary (maxPageSize=50) & real BE-009 ReadApi limit boundary (185.2ms)
+  ✔ BR1-T03: Selects & sells eligible fish appearing ONLY on page 2+ (after 20 ineligible page-1 fish) (4.094ms)
+  ✔ BR1-T04: Excludes cross-page locked/protected/gold/non-common/tank fish regardless of display filters & UI-R03 weight grade (7.3546ms)
+  ✔ BR1-T05: STALE_REVISION discards temporary pages, prevents revision mixing, and retries cleanly from page 1 (6.3384ms)
+  ✔ BR1-T06: Fail-closed on query error, persistent STALE_REVISION, cyclic cursor, empty page w/ cursor, duplicate ID, & incomplete total (19.5404ms)
+  ✔ BR1-T07: Confirmation window isolation (new catches excluded, unrelated rev succeeds, status/price changes re-confirm, cancel safe) (13.3209ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 1: Isolated Behavioral Tests (BR1-01..07) (365.3779ms)
+▶ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot)
+  ✔ BR1-T08: Real BE-009 engine + WarehousePanel across 25-slot & 60-slot tiers, tank/locked exclusions, live catch during confirm, and exact SELL_FISH receipt (2545.6733ms)
+✔ FE-UI-001 Checkpoint B-R1 — Group 2: Real BE-009 Frozen Engine E2E (25-Slot & 60-Slot) (2548.4388ms)
+▶ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance
+  ✔ B01 Shop: distinguishes consumable bait stock from permanent gear, preserves BtnBuyOne/BtnBuyFive and free basic bait (3.0558ms)
+  ✔ B02 Gear & Region: uses live queryAdmission(), localized nameKey, and forbids rule bypasses (2.1928ms)
+  ✔ B03 Warehouse & Recovery: keeps UI-R03 rarity/grade distinct, manual-confirms batch common sell, and supports recovery (1.6977ms)
+  ✔ B04 Shell Clearance & Isolation: SubTabStrip sits strictly below TopUtilityCol and UI files stay clean of dev/hidden tokens (11.9488ms)
+✔ FE-UI-001 Checkpoint B — Shop, Gear/Region, Warehouse & Shell Clearance (51.8249ms)
+▶ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08)
+  ✔ CR1-T01 (CR1-01): complete pagination across 0/1/3/4/7/10/25/53 reports without ShellViewState truncation or exceeding page limit (286.1395ms)
+  ✔ CR1-T02 (CR1-02): multi-page navigation, in-page prev/next, detail modal fidelity, and voluntary return to first page (8.8731ms)
+  ✔ CR1-T03 (CR1-03): reading position stays locked on older report across continuous global revision, ticker ticks, art refreshes, and 4 real BE-009 reports (1881.0881ms)
+  ✔ CR1-T04 (CR1-04): bounded STALE_REVISION retry, mixed-revision rejection, anomalous/failed page fail-closed, and explicit stale-fallback labeling (49.7938ms)
+  ✔ CR1-T05 (CR1-05): handles report insertion, retention eviction with detail auto-close, and same-ID field updates (6.7959ms)
+  ✔ CR1-T06 (CR1-06): save identity isolation across real delete-cancel, FROZEN recovery, delete -> new generation, and unreadable states (1342.2602ms)
+  ✔ CR1-T07 (CR1-07): strict read-only guarantee — zero business commands and unchanged assets on 4 real reports (826.3757ms)
+✔ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08) (4410.2254ms)
+▶ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08)
+  ✔ C-T01 (C-V01 AquariumPanel): tank buy confirm/cancel, move fish in/out, upgrade confirm, and illegal rejections (790.0097ms)
+  ✔ C-T02 (C-V02 CollectionPanel): hidden species/achievement exclusion, complex progress honesty, record history, and STALE_REVISION pagination reset (168.7263ms)
+  ✔ C-T03 (C-V03 StatsPanel): real ALLOCATE, FREE/GOLD RESET with ConfirmDialog cancel/confirm & unavailable ad reset (210.2236ms)
+  ✔ C-T04 (C-V04 PoliciesPanel): draft vs live separation, discard, preserving untouched custom rules, and SET_POLICIES persistence (127.2027ms)
+  ✔ C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and revision-stable historical reading under STALE_REVISION retry (89.266ms)
+  ✔ C-T06 (C-V06 SaveAndReportsPanel Save Security): FROZEN standard recovery, TX_STATE_CORRUPT verbatim confirm & drift hide, two-step delete & startNewGame (316.3554ms)
+  ✔ C-T07 (C-V07 AdsPanel & C-V08 Isolation): BE-010 disabled states, non-blocking beginner tips, FakeAd protocol handoff without reward, & zero forbidden tokens (162.5306ms)
+✔ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08) (1870.601ms)
+ℹ tests 33
+ℹ suites 6
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5869.0488
+EXIT_CODE=0 DURATION_S=22.8
+
+=== SUITE: tests/frontend/fe-ui-002/run-fe-ui-002-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-002 Phase A — V1 Fishing Home Restoration Verification
+  ✔ A01/A07: home-v2 PNGs and Cocos .meta files are valid, unique UUID, exact dimensions, zero stray files (232.8432ms)
+  ✔ UI-R01/03/04 & Isolation: home UI scripts have zero forbidden tokens and clear WeChat capsule across 3 viewports (10.2264ms)
+  ✔ A04/A06: Home V2 chrome toggles cleanly on home <-> secondary routes and Start/Stop clicks are idempotent (320.285ms)
+✔ FE-UI-002 Phase A — V1 Fishing Home Restoration Verification (567.7081ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1847.012
+EXIT_CODE=0 DURATION_S=18.4
+
+=== SUITE: tests/frontend/fe-ui-002/run-fe-ui-002-b1-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-002 B1 — Fish Keep High-Fidelity Restoration & Asset Safety
+  ✔ B1-01/B1-08: warehouse-v2 PNGs and Cocos .meta files are valid, unique UUID, compact, and zero stray files (194.4349ms)
+  ✔ B1-02/B1-06: fish card aspect ratio matches Phase A source, UI-R03 rarity/grade stay distinct, and banner strictly blocks premature resume (1.3475ms)
+  ✔ B1-03/B1-05: protected sell confirms/cancels safely, blocks stale quote/missing fish, and prevents duplicate rapid clicks (55.8416ms)
+  ✔ B1-06: full-keep (8/8) blocks resume until slot freed, then manual tap dispatches RESUME_FISHING and navigates home (60.8007ms)
+  ✔ B1-07: zero forbidden tokens in B1 files and clean home <-> warehouse round-trips (215.1033ms)
+✔ FE-UI-002 B1 — Fish Keep High-Fidelity Restoration & Asset Safety (532.9925ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1855.0424
+EXIT_CODE=0 DURATION_S=13.9
+
+=== SUITE: tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+[B2-GAP-03][UI-STUB] sameButton=BtnBuyFive inputs=3 dispatched=1 cmd={"type":"BUY","offerId":"offer.bait","quantity":"5"}
+[B2-GAP-01][SAVE-GAP01] policy=FREE buy1=300->290 ticks=2 depletedStock=0 fallback=bait.free preferred=bait.consumable goldAfterDeplete=340 noBaitErr=NO_BAIT restock2=340->320 stockBeforeRestore=2 restored=bait.consumable stockAfterRecast=1
+[B2-GAP-02][SAVE-GAP02-WH] legalFunds=671 (sold=6) wh0(8)->skip2:NOT_NEXT_TIER->wh1(-100,571,cap=25)->dup1:NOT_NEXT_TIER->wh2(-250,321,cap=60)->maxRep2:NOT_NEXT_TIER btnMaxDisabled=true
+[B2-GAP-02][SAVE-GAP02-SLOT] legalFunds=671 (sold=6) slot0(unlocked=1,built=0)->probeS2:NO_TANK_SLOT->skip2:NOT_NEXT_TIER->slot1(-100,571,unlocked=2,built=0)->dup1:NOT_NEXT_TIER->buildS2(-30,541,built=1)->probeS3:NO_TANK_SLOT->slot2(-220,321,unlocked=3,built=1)->buildS3(-30,291,built=2)->probeS4:NO_TANK_SLOT->maxRep2:NOT_NEXT_TIER btnMaxDisabled=true
+[B2-GAP-03][SAVE-GAP03-REAL] successTap=2->dispatch=1(300->250,stock=0->5) retry1(250->240,stock=5->6) rejectTap=2->dispatch=1(INSUFFICIENT_GOLD,gold=40,owned=false) quickTap=2->dispatch=1(40->30,stock=6->7)
+▶ FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite
+  ✔ B2-01/08: all 27 gear-v2 & shop-v2 PNGs and Cocos .meta files are valid, globally unique UUIDs, compact budget (213.7133ms)
+  ✔ Isolation: zero forbidden dev/hidden/ad tokens in modified and new B2 UI scripts (5.3792ms)
+  ✔ B2-02/03/04 pure helpers: cutaway, icons, spot sanitization, unlock states, and bait/offer descriptions (2.3629ms)
+  ✔ B2-02/03/05/07 controlled guards: browse no-dispatch, leave reset, double-tap & mid-flight switch protection (20.9497ms)
+  ✔ B2-04/05/06/07 real BE-009 E2E: shop buy, errors, expansions, gear apply, home fishing, warehouse, zero A/B1 regression (298.2784ms)
+  ✔ B2-03/04/06 isolated real-engine boundary checks: UNLOCK_REGION, CHANGE_REGION, EXPAND_TANK_SLOTS (0->1->2 + max), RESTORE_PREFERRED_BAIT (117.7467ms)
+  ✔ B2-GAP-01 (B2-04): dedicated isolated real-engine preferred bait deplete -> free fallback -> NO_BAIT -> restock -> restore (118.0033ms)
+  ✔ B2-GAP-02 (B2-06): full tier-by-tier EXPAND_WAREHOUSE (0->1->2 max) and EXPAND_TANK_SLOTS (0->1->2 max) with legal funds (419.4681ms)
+  ✔ B2-GAP-03 (B2-07): real ShopPanel rapid same-button double-tap with real BE-009 engine settlement (success, reject, retry) (177.8764ms)
+✔ FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite (1377.7251ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2011.4804
+EXIT_CODE=0 DURATION_S=19.2
+
+=== SUITE: tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs ===
+[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)
+[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67
+[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+[FE-003 Sync] provenance -> <WORKTREE_ROOT>\apps\game-client\build\fe003-runtime-provenance.json
+[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)
+▶ FE-UI-002 B3 — Aquarium, Encyclopedia & Fishing Records Verification Suite
+  ✔ B3-01/09: all 28 aquarium-v2 & collection-v2 PNGs and Cocos .meta files are valid with globally unique UUIDs and lean budget (167.129ms)
+  ✔ Isolation: zero forbidden dev/hidden/ad/rewardBaselineG tokens in all B3 UI scripts (3.7961ms)
+  ✔ B3-06: pure formatRecordScopeLabel/Info decodes all 5 real JSON keys and safely falls back on malformed/unknown/untranslated inputs (2.7788ms)
+  ✔ B3-06/07: real BE-009 engine catches fed into real CollectionPanel render clean Chinese scope titles & pass opaque scopeKey verbatim (330.4462ms)
+  ✔ B3-05: Encyclopedia hides hidden species, filters by public region & rarity, separates rarity/grade/color, recovers STALE_REVISION (111.9256ms)
+  ✔ B3-02/03/04: Aquarium UI double-tap re-entrancy lock, mid-confirm target change guard & stale fishId guard (stubbed dispatch) (18.6665ms)
+  ✔ B3-02/03/04: real unmodified BE-009 engine aquarium accounting, rejections (NO_TANK_SLOT, INSUFFICIENT_GOLD, TANK_INCOMPATIBLE, TANK_FULL, WAREHOUSE_FULL) & upgrade preserves fish (577.9017ms)
+  ✔ B3-08: full single-save E2E loop + MainGameShellView A/B1/B2/Achievements/Stats zero regression & clean lifecycle (221.2433ms)
+✔ FE-UI-002 B3 — Aquarium, Encyclopedia & Fishing Records Verification Suite (1438.0496ms)
+▶ FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03)
+  ✔ B3-SUPP-01A [UI STUB]: BUY_TANK & UPGRADE_TANK ConfirmDialog cancel, rapid pre-reply double-click, mid-confirm mutation & UI-disabled illegal upgrade (11.8695ms)
+  ✔ B3-SUPP-01B [REAL ENGINE SAVE-B3-SUPP-01B]: BUY_TANK & UPGRADE_TANK INSUFFICIENT_GOLD, legal recovery, NO_TANK_SLOT & illegal upgrade rejection (353.5444ms)
+  ✔ B3-SUPP-02 [REAL ENGINE SAVE-B3-SUPP-02 + UI STUB]: both Warehouse & Aquarium MOVE_FISH entries, unique ownership, lock protection, rapid click, switch/stale guards, TANK_FULL/WAREHOUSE_FULL same-fish retry, TANK_INCOMPATIBLE vs unreachable overweight (368.5915ms)
+  ✔ B3-SUPP-03 [REAL ENGINE SAVE-B3-SUPP-03-LOOP]: single-save full closed loop Home -> Warehouse -> BUY_TANK -> MoveIn -> Encyclopedia -> Records -> History -> MoveOut -> Home sync (108.5146ms)
+  ✔ B3-SUPP-03-DIAG [DIAGNOSTIC POST-TICK ONLY — DOES NOT WAIVE B3-SUPP-03 DEFECT]: SAVE-B3-SUPP-03-DIAG verifies Steps 4-9 after foreground tick() (124.3575ms)
+✔ FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03) (968.2078ms)
+▶ FE-UI-002-B3-R1 — DEFECT-B3-SUPP-01 Targeted Remediation Regressions
+  ✔ B3-R1-01 [REAL ENGINE SAVE-B3-R1-01, autoTicker=false, ZERO manual tick/render]: BUY_TANK, UPGRADE_TANK & bi-directional MOVE_FISH recover controls on both success and rejection while preserving ineligible disables (447.4498ms)
+  ✔ B3-R1-02 [UI STUB + LIFECYCLE + FOREGROUND/BACKGROUND]: auto-recovery, canDispatch=false gate, leave/reenter fresh state, post-dispose safety & hide/show (76.4896ms)
+✔ FE-UI-002-B3-R1 — DEFECT-B3-SUPP-01 Targeted Remediation Regressions (524.8825ms)
+ℹ tests 15
+ℹ suites 3
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5478.4072
+EXIT_CODE=0 DURATION_S=21.2
+
+ALL_5_SUITES_EXIT=0 FINISHED_UTC=2026-12-22T06:47:06Z
