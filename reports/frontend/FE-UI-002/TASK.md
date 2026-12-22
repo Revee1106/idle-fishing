@@ -440,3 +440,18 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - **公司机锁定工具链与路径占位**：Windows 10 x64 · Node.js `v24.20.0` · npm `11.4.2` · TypeScript `5.9.3` · Cocos Creator `3.8.8`（`<COCOS_CREATOR_EXE>`）· 微信开发者工具 `2.01.2510280`（已批准，`<WECHAT_DEVTOOLS_CLI>`；历史 B2 记录为 `2.02.2612010 Stable`，两者不推定等效）· Python `3.14.3`（PIL `12.2.0`）。隔离运行目录 `<EXT_RUN_ROOT>`。
 - **封闭写入白名单**：仅 `AquariumPanel.ts`、`CollectionPanel.ts`、新增 `aquarium-v2/` 与 `collection-v2/`、`HealingArtLoader.ts`（仅增补 B3 专用键）、`resources/ui/aquarium-v2/` 与 `collection-v2/` 及必要 `.meta`、`tests/frontend/fe-ui-002/` 新增 B3 用例/配置/入口、`reports/frontend/FE-UI-002/{TASK.md,B3-REPORT.md,evidence/b3/**}`。其余全部只读。
 - **待执行事项**：先完成改前基线 `wx-v1-dev` 隔离重建包、微信开发者工具 `2.01.2510280` 兼容性验证及三页改前截图/JSON 标题复现留证；再按 `B3-01`～`B3-09` 完成美术资源制作、水族馆/图鉴/钓鱼纪录改造与 JSON 标题修复、自动化测试与回归、固定源码候选提交与远端读回、四目标真实构建、微信三尺寸实测截图、报告与证据交付。
+
+## DELIVERY-B3-01 · 2026-12-22 11:02 Asia/Taipei（FE-UI-002 阶段 B3 报告与实机证据交付）
+
+- **交付状态**：`FE_UI_002_B3_READY_FOR_OWNER_PREVIEW`（等待项目负责人亲自试玩并裁决最终视觉是否通过；未获批准前绝不启动 B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布）。
+- **唯一固定源码候选**：`12dd6666c23eb57f7d326798a6d055134a3d1f28`（父提交 `e3f1c932d3e48daea67c75fb7ce97f9a41d3b15b`，80 个文件 100% 位于 B3 封闭白名单内；已推送并完成远端独立读回；后续报告与全部实机证据均绑定该唯一源码候选）。
+- **交付材料**：
+  - [B3-REPORT.md](B3-REPORT.md)（全过程工程验证、改前重建与兼容性、`B3-06/07` JSON 修复证明、28 张资源 UUID/SHA-256 清单、同档闭环账目、包体对比、G6.2 复用及 `B3-01`～`B3-09` 验收矩阵）
+  - `evidence/b3/before/`（4 张公司机改前重建微信截图 + `pre-change-json-title-repro.txt` `6/6 RAW_JSON_LEAK=true`）
+  - `evidence/b3/wx/`（16 张真实微信开发者工具 `2.01.2510280` 脱敏截图，覆盖 `430×900` 闭环 10 张、`360×640` 3 张、`320×568` 3 张，Console `0` 错误，头像均已涂抹脱敏）
+  - `evidence/b3/compare-{aquarium,encyclopedia,records}-v1-{before-b3,vs-b3}.png`（6 张等宽保比例视觉对照图）
+  - `evidence/b3/b3-tests-run.txt`（5 套前端测试 `58/58 PASS` 脱敏日志）、`b3-wx-v1-dev-summary.txt`、`b3-3targets-and-tsc-summary.txt`、`SHA256SUMS.txt`（30 个被校验文件，共 `8,962,956 B`）
+- **关键验收汇总**：`tsc --noEmit --listFiles` `RC=0`（269 文件，覆盖 7 份 B3 `.ts`）；`fe-ui-001` `33/33`、`fe-ui-002` `3/3`、`fe-ui-002-b1` `5/5`、`fe-ui-002-b2` `9/9`、`fe-ui-002-b3` `8/8` 全部 **`RC=0` PASS**（`58/58`）；`wx-v1-dev`（主包 `2,823,791 B` / `2.693 MiB`，`resources` 分包 `3,377,973 B` / `3.221 MiB`，正反校验 `3/3` 拒绝）、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame`（正式主包 `2,810,072 B` / `2.680 MiB`，保留 `PRODUCTION_UNBOUND`）四目标构建与来源验证全部 `RC=0` `OVERALL: PASS`；5 类真实 `catch-facts.ts` `recordScopeKeys`（含 `normal` 与 `gold` 体色）在微信三尺寸列表与历史弹窗均已实测显示清洁中文标题，零原始 JSON 泄露；会话 S1 同档账目 `300+50+50-30=370 金` 及双鱼入缸/移回闭环无误；高阶开发配置不可自然到达边界如实标 `NOT_RUN` 并由真实 BE-009 自动化用例验证通过。
+- **公司机最新外置试玩目录**：`<EXT_RUN_ROOT>/b3-after/run-20261221065814-9a1bbd/devtools-project`（与 `output/wechatgame-v1-dev` `525/526` 文件 SHA-256 一致，仅仓库外 `project.config.json` 携带开发测试 AppID 以小游戏模式打开，未进入 Git 或报告）。
+- **环境差异与未同步事项**：微信开发者工具沿用经批准的公司机 `2.01.2510280`（历史 B2 为家机 `2.02.2612010 Stable`，不推定等效）；改前包为公司机干净隔离重建包，非家机原始包；未同步事项 `NONE`。
+- **停止声明**：交付即停，等待项目负责人亲自试玩与视觉确认及主控预审。

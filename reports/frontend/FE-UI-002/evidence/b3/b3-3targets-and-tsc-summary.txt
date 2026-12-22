@@ -1,0 +1,41 @@
+﻿=== START tsc typecheck (2026-12-21T16:28:51.1815633+08:00) ===
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/ui-kit/HealingArtLoader.ts
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/aquarium-v2/AquariumV2LayoutSpec.ts
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/aquarium-v2/AquariumV2Components.ts
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/collection-v2/CollectionV2LayoutSpec.ts
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/collection-v2/CollectionV2Components.ts
+<WORKTREE_ROOT>/apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts
+TSC_TOTAL_FILES=269
+=== END tsc typecheck RC=0 elapsed=22.6916174s ===
+=== START web-mobile-fe003-dev build (2026-12-21T16:29:14.1580449+08:00) ===
+2026-12-21 16:36:38 - debug: ================================ build Task (web-mobile-fe003-dev) Finished in (2 min 21 s)ms ================================
+[FE-002-R1 Build Audit] web-mobile-fe003-dev: status=PASS files=521 bytes=6300349 digest=7c10500da8137a62eebc004a69ad5a1ca74eefe36a3cb6d416ec1e2c47366da8 launch=db://assets/scenes/Fe003Dev.scene
+[FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=STRUCTURAL_ISOLATION_AND_RUNTIME_SYNC_ONLY finalArtifactIntegrityVerified=false (structural audit alone does NOT verify final bundle bytes against a trusted build record; run verify-build-artifacts.mjs or pass --verify-artifact-provenance)
+[FE-002-R1 Build Audit] OVERALL: PASS
+=== END web-mobile-fe003-dev build RC=0 elapsed=466.8167657s ===
+=== START web-mobile-fe003-dev verify (2026-12-21T16:37:01.4746279+08:00) ===
+[FE-003 Artifact Gate] web-mobile-fe003-dev: status=PASS files=521 bytes=6300349 digest=7c10500da8137a62eebc004a69ad5a1ca74eefe36a3cb6d416ec1e2c47366da8
+[FE-003 Artifact Gate] OVERALL: PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+=== END web-mobile-fe003-dev verify RC=0 elapsed=7.9110632s ===
+=== START web-mobile build (2026-12-21T16:37:09.7736982+08:00) ===
+2026-12-21 16:42:59 - debug: ================================ build Task (web-mobile) Finished in (2 min 41 s)ms ================================
+[FE-002-R1 Build Audit] web-mobile: status=PASS files=521 bytes=6278578 digest=630c235c77db8ca1bace94631931b4e3c23bfebfc81919b9125ac6298da79cff launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=STRUCTURAL_ISOLATION_AND_RUNTIME_SYNC_ONLY finalArtifactIntegrityVerified=false (structural audit alone does NOT verify final bundle bytes against a trusted build record; run verify-build-artifacts.mjs or pass --verify-artifact-provenance)
+[FE-002-R1 Build Audit] OVERALL: PASS
+=== END web-mobile build RC=0 elapsed=371.5631565s ===
+=== START web-mobile verify (2026-12-21T16:43:21.3846411+08:00) ===
+[FE-003 Artifact Gate] web-mobile: status=PASS files=521 bytes=6278578 digest=630c235c77db8ca1bace94631931b4e3c23bfebfc81919b9125ac6298da79cff
+[FE-003 Artifact Gate] OVERALL: PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+=== END web-mobile verify RC=0 elapsed=6.9142057s ===
+=== START wechatgame build (2026-12-21T16:43:28.3282362+08:00) ===
+2026-12-21 16:50:58 - debug: ================================ build Task (wechatgame) Finished in (2 min 44 s)ms ================================
+[FE-002-R1 Build Audit] wechatgame: status=PASS files=533 bytes=6190642 digest=9819bd67745385986ae114d7177a2db6ab9295025b566283c91ffb167c572efd launch=db://assets/scenes/MainGame.scene
+[FE-002-R1 Build Audit] TRUST_BOUNDARY: scope=STRUCTURAL_ISOLATION_AND_RUNTIME_SYNC_ONLY finalArtifactIntegrityVerified=false (structural audit alone does NOT verify final bundle bytes against a trusted build record; run verify-build-artifacts.mjs or pass --verify-artifact-provenance)
+[FE-002-R1 Build Audit] OVERALL: PASS
+=== END wechatgame build RC=0 elapsed=469.8453477s ===
+=== START wechatgame verify (2026-12-21T16:51:18.4547547+08:00) ===
+[FE-003 Artifact Gate] wechatgame: status=PASS files=533 bytes=6190642 digest=9819bd67745385986ae114d7177a2db6ab9295025b566283c91ffb167c572efd
+[FE-003 Artifact Gate] OVERALL: PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+=== END wechatgame verify RC=0 elapsed=7.5663503s ===
+=== ALL REMAINING TARGETS + TSC COMPLETE ===
