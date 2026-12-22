@@ -596,8 +596,9 @@ export class AquariumPanel implements GamePanel {
         if (!activeNow) {
           this.stopStageAnimations();
           this.localNotice = null;
-        } else if (this.lastState) {
-          this.render(this.lastState);
+        } else {
+          const latest = this.ctx.controller.getState?.() ?? this.lastState;
+          if (latest) this.render(latest);
         }
       });
     }
@@ -621,9 +622,18 @@ export class AquariumPanel implements GamePanel {
     this.render(s);
   }
 
+  private syncAfterCommandSettled(): void {
+    if (this.disposed) return;
+    if (!this.isRouteActive || !this.node.active) return;
+    const latest = this.ctx.controller.getState?.() ?? this.lastState;
+    if (latest) {
+      this.render(latest);
+    }
+  }
+
   private runGuardedCommand(cmd: Parameters<PanelHostContext['controller']['dispatchCommand']>[0]): void {
     if (this.disposed || this.localCommandInFlight) return;
-    const live = this.lastState;
+    const live = this.ctx.controller.getState?.() ?? this.lastState;
     if (!live || !live.canDispatchBusinessCommands || live.commandInFlight) return;
 
     this.localCommandInFlight = true;
@@ -633,14 +643,17 @@ export class AquariumPanel implements GamePanel {
       p = this.ctx.controller.dispatchCommand(cmd);
     } catch (err) {
       this.localCommandInFlight = false;
+      this.syncAfterCommandSettled();
       throw err;
     }
     if (p && typeof (p as Promise<unknown>).finally === 'function') {
       void (p as Promise<unknown>).finally(() => {
         this.localCommandInFlight = false;
+        this.syncAfterCommandSettled();
       });
     } else {
       this.localCommandInFlight = false;
+      this.syncAfterCommandSettled();
     }
   }
 

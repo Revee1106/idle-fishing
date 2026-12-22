@@ -1960,3 +1960,307 @@ describe('FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03)', () 
     router.destroy();
   });
 });
+
+// ============================================================================
+// FE-UI-002-B3-R1 — DEFECT-B3-SUPP-01 Targeted Remediation Regressions
+// Preserves ALL 13 prior tests (incl. unweakened B3-SUPP-03 & B3-SUPP-03-DIAG).
+// ============================================================================
+
+async function flushMicrotasks(): Promise<void> {
+  await Promise.resolve();
+  await Promise.resolve();
+  await Promise.resolve();
+}
+
+describe('FE-UI-002-B3-R1 — DEFECT-B3-SUPP-01 Targeted Remediation Regressions', () => {
+  it('B3-R1-01 [REAL ENGINE SAVE-B3-R1-01, autoTicker=false, ZERO manual tick/render]: BUY_TANK, UPGRADE_TANK & bi-directional MOVE_FISH recover controls on both success and rejection while preserving ineligible disables', async () => {
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    const goldInitial = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldInitial, 300n);
+
+    const assets = createMockAssets();
+    const router = new ShellRouter();
+    const shell = new MainGameShellView(assets as never, bundle.controller, router, {
+      enableAutoTicker: false,
+      initialViewport: { visibleWidth: 430, visibleHeight: 900 },
+    });
+
+    // Catch fish naturally on Home (6 catches -> 400 gold via catch1 + complex)
+    await ensureFishCaughtAndSpaceAvailable(bundle, 6);
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), 400n);
+
+    router.navigate('aquarium');
+    assert.equal(shell.getSnapshot().route, 'aquarium');
+    const aqNode = findNode(shell.node, 'AquariumPanel')!;
+    assert.ok(aqNode);
+    const aqPanelSnap = () => (shell.getSnapshot().panels as Record<string, Record<string, unknown>>).aquarium;
+    const selectCatOnShell = (typeId: string) => {
+      for (let i = 0; i < 6; i += 1) {
+        if (aqPanelSnap().selectedTypeId === typeId) return;
+        clickBtn(aqNode, 'BtnNextTankCat');
+      }
+      assert.equal(aqPanelSnap().selectedTypeId, typeId);
+    };
+
+    // 1. BUY_TANK reject (INSUFFICIENT_GOLD) -> BtnBuyTank auto-recovers; Upgrade & MoveIn stay disabled (no tank)
+    await spendGoldLegallyBelow(bundle, 30n);
+    const goldBeforeBuyRej = BigInt(bundle.controller.getState().player!.gold);
+    assert.ok(goldBeforeBuyRej < 30n);
+    selectCatOnShell('tank.basic');
+    clickBtn(aqNode, 'BtnBuyTank');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    await flushMicrotasks();
+    // NO tick(), NO manual render()!
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'INSUFFICIENT_GOLD');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeBuyRej);
+    assert.equal(isBtnInteractable(aqNode, 'BtnBuyTank'), true, 'BtnBuyTank must auto-recover after BUY_TANK reject');
+    assert.equal(isBtnInteractable(aqNode, 'BtnUpgradeTank'), false, 'BtnUpgradeTank must stay disabled without tank');
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveWarehouseFishToTank'), false, 'BtnMoveWarehouseFishToTank must stay disabled without tank');
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveTankFishOut'), false, 'BtnMoveTankFishOut must stay disabled without tank');
+
+    // 2. Recover gold legally -> BUY_TANK success (tank.basic, -30 gold) -> MoveIn & Buy auto-recover immediately!
+    const goldBeforeBuyOk = await earnGoldLegallyByFishingAndSelling(bundle, 40n);
+    selectCatOnShell('tank.basic');
+    clickBtn(aqNode, 'BtnBuyTank');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    await flushMicrotasks();
+    assert.equal(bundle.controller.getState().lastCommand?.ok, true);
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeBuyOk - 30n);
+    assert.equal(bundle.controller.getState().tanks.length, 1);
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveWarehouseFishToTank'), true, 'BtnMoveWarehouseFishToTank must auto-recover after BUY_TANK success');
+    assert.equal(isBtnInteractable(aqNode, 'BtnBuyTank'), true, 'BtnBuyTank must auto-recover after BUY_TANK success');
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveTankFishOut'), false, 'Empty tank must keep BtnMoveTankFishOut disabled');
+    assert.equal(isBtnInteractable(aqNode, 'BtnUpgradeTank'), false, 'tank.basic->tank.basic must keep BtnUpgradeTank disabled');
+
+    // 3. MOVE_FISH in success -> BtnMoveTankFishOut immediately enables; fill until TANK_FULL reject -> both recover
+    const basicTankId = bundle.controller.getState().tanks[0].id;
+    let hitTankFull = false;
+    for (let step = 0; step < 6; step += 1) {
+      if (queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' }).length < 2) {
+        await ensureFishCaughtAndSpaceAvailable(bundle, 5);
+      }
+      clickBtn(aqNode, 'BtnMoveWarehouseFishToTank');
+      await waitIdle(bundle);
+      await flushMicrotasks();
+      assert.equal(isBtnInteractable(aqNode, 'BtnMoveTankFishOut'), true, 'BtnMoveTankFishOut must stay enabled with fish in tank');
+      assert.equal(isBtnInteractable(aqNode, 'BtnMoveWarehouseFishToTank'), true, 'BtnMoveWarehouseFishToTank must auto-recover after MOVE_FISH in');
+      if (bundle.controller.getState().lastCommand?.errorCode === 'TANK_FULL') {
+        hitTankFull = true;
+        break;
+      }
+    }
+    assert.equal(hitTankFull, true, 'Must reach real TANK_FULL reject');
+    const tankFishBeforeUpg = bundle.controller.getState().tanks[0].fishCount;
+    assert.ok(tankFishBeforeUpg >= 1);
+
+    // 4. UPGRADE_TANK reject (INSUFFICIENT_GOLD) -> BtnUpgradeTank auto-recovers
+    await spendGoldLegallyBelow(bundle, 100n);
+    const goldBeforeUpgRej = BigInt(bundle.controller.getState().player!.gold);
+    assert.ok(goldBeforeUpgRej < 100n);
+    selectCatOnShell('tank.premium');
+    assert.equal(isBtnInteractable(aqNode, 'BtnUpgradeTank'), true);
+    clickBtn(aqNode, 'BtnUpgradeTank');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    await flushMicrotasks();
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'INSUFFICIENT_GOLD');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeUpgRej);
+    assert.equal(isBtnInteractable(aqNode, 'BtnUpgradeTank'), true, 'BtnUpgradeTank must auto-recover after UPGRADE_TANK reject');
+
+    // 5. Recover gold -> UPGRADE_TANK success (tank.basic -> tank.premium, -100 gold) -> BtnUpgradeTank becomes DISABLED (no further upgrade)
+    const goldBeforeUpgOk = await earnGoldLegallyByFishingAndSelling(bundle, 100n);
+    selectCatOnShell('tank.premium');
+    clickBtn(aqNode, 'BtnUpgradeTank');
+    clickBtn(shell.node, 'BtnDialogConfirm');
+    await waitIdle(bundle);
+    await flushMicrotasks();
+    assert.equal(bundle.controller.getState().lastCommand?.ok, true);
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.premium');
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, tankFishBeforeUpg);
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeUpgOk - 100n);
+    assert.equal(isBtnInteractable(aqNode, 'BtnUpgradeTank'), false, 'BtnUpgradeTank must stay disabled once tank is already tank.premium');
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveWarehouseFishToTank'), true);
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveTankFishOut'), true);
+
+    // 6. MOVE_FISH out reject (WAREHOUSE_FULL) -> BtnMoveTankFishOut auto-recovers; empty tank -> BtnMoveTankFishOut disables
+    await ensureFishCaughtAndSpaceAvailable(bundle, 8);
+    assert.equal(bundle.controller.getState().inventory!.count, 8);
+    clickBtn(aqNode, 'BtnMoveTankFishOut');
+    await waitIdle(bundle);
+    await flushMicrotasks();
+    assert.equal(bundle.controller.getState().lastCommand?.errorCode, 'WAREHOUSE_FULL');
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveTankFishOut'), true, 'BtnMoveTankFishOut must auto-recover after WAREHOUSE_FULL reject');
+
+    // Legally sell unlocked fish to free space and move all tank fish out without manual tick/render
+    const inTankAll = queryAllFishByOwner(bundle.controller, { kind: 'TANK', tankId: basicTankId });
+    const whSellables = queryAllFishByOwner(bundle.controller, { kind: 'WAREHOUSE' }).filter((f) => !f.manualLocked && !f.protected);
+    assert.ok(whSellables.length >= inTankAll.length);
+    for (let i = 0; i < inTankAll.length; i += 1) {
+      const sr = await bundle.controller.dispatchCommand({ type: 'SELL_FISH', fishIds: [whSellables[i].id], confirmProtected: false });
+      assert.equal(sr.ok, true);
+      await waitIdle(bundle);
+    }
+    for (let i = 0; i < inTankAll.length; i += 1) {
+      clickBtn(aqNode, 'BtnMoveTankFishOut');
+      await waitIdle(bundle);
+      await flushMicrotasks();
+    }
+    assert.equal(bundle.controller.getState().tanks[0].fishCount, 0);
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveTankFishOut'), false, 'BtnMoveTankFishOut must disable once tank is empty');
+    assert.equal(isBtnInteractable(aqNode, 'BtnMoveWarehouseFishToTank'), true);
+
+    const stats = bundle.controller.getState().statistics!.counts;
+    assert.equal(goldInitial + BigInt(stats.goldIn) - BigInt(stats.goldOut), BigInt(bundle.controller.getState().player!.gold));
+
+    shell.dispose();
+    bundle.controller.destroy();
+    router.destroy();
+  });
+
+  it('B3-R1-02 [UI STUB + LIFECYCLE + FOREGROUND/BACKGROUND]: auto-recovery, canDispatch=false gate, leave/reenter fresh state, post-dispose safety & hide/show', async () => {
+    // Part A: Deferred-promise stub verifying pre-reply lock, auto-recovery without external render, and canDispatch=false gate
+    const dispatched: Command[] = [];
+    const resolvers: Array<() => void> = [];
+    const fishA: PublicFish = {
+      id: 'r1-fish-a',
+      speciesId: 'species.carp',
+      nameKey: 'name.species.carp',
+      weightG: 100,
+      grade: 'NORMAL',
+      colorId: 'normal',
+      catchAt: 1,
+      owner: { kind: 'TANK', tankId: 't-r1' },
+      saleGold: '25',
+      manualLocked: true,
+      protected: true,
+    };
+    let liveState = makeBaseStubState({
+      tanks: [{ id: 't-r1', typeId: 'tank.basic', slot: 1, usedSpace: '1', totalSpace: '5', fishCount: 1 }],
+      canDispatchBusinessCommands: true,
+    });
+    let renderCount = 0;
+    let stubDisposed = false;
+    const mockCtrl = {
+      getState: () => liveState,
+      queryFish: (req: { owner?: { kind: string } }) => ({
+        ok: true,
+        data: {
+          items: req.owner?.kind === 'WAREHOUSE' ? [{ ...fishA, id: 'r1-wh-1', owner: { kind: 'WAREHOUSE' as const } }] : [fishA],
+          revision: '1',
+          total: 1,
+        },
+      }),
+      dispatchCommand: (cmd: Command) => {
+        dispatched.push(cmd);
+        // Simulate real FormalAppController notifying synchronously BEFORE promise resolves
+        liveState = { ...liveState, commandInFlight: true };
+        panel.render(liveState);
+        return new Promise<Result<CommandReply>>((resolve) => {
+          resolvers.push(() => {
+            liveState = { ...liveState, commandInFlight: false };
+            // Match MainGameShellView:615/1003 (only renders the active, non-destroyed panel on notify)
+            if (!stubDisposed && panel.node.active) panel.render(liveState);
+            resolve({ ok: true, data: { changed: true, revision: '2', goldDelta: '0', fishIds: [], objectIds: [], notices: [] } });
+          });
+        });
+      },
+    };
+    const root = new Node('R1StubRoot');
+    const assets = createMockAssets();
+    const router = new ShellRouter();
+    router.register({ id: 'aquarium', onEnter: () => {}, onReenter: () => {} });
+    router.register({ id: 'collection', onEnter: () => {}, onReenter: () => {} });
+    router.navigate('aquarium');
+    const dialog = new ConfirmDialog(root, 720, 1280, assets as never);
+    const panel = new AquariumPanel({
+      assets: assets as never,
+      controller: mockCtrl as unknown as FormalAppController,
+      router,
+      dialog,
+      artLoader: null,
+    });
+    const origRender = panel.render.bind(panel);
+    panel.render = (s: ShellViewState) => {
+      renderCount += 1;
+      origRender(s);
+    };
+    panel.render(liveState);
+
+    // 1. Pre-reply rapid double-click -> strictly 1 dispatch; disabled while in-flight; auto-recovers after reply!
+    clickBtn(panel.node, 'BtnMoveWarehouseFishToTank');
+    assert.equal(dispatched.length, 1);
+    assert.equal(isBtnInteractable(panel.node, 'BtnMoveWarehouseFishToTank'), false, 'Must stay disabled while in-flight');
+    resolvers.pop()!();
+    await flushMicrotasks();
+    assert.equal(isBtnInteractable(panel.node, 'BtnMoveWarehouseFishToTank'), true, 'Must auto-recover without external render');
+
+    // 2. When latest state has canDispatchBusinessCommands=false, settling must keep buttons disabled!
+    clickBtn(panel.node, 'BtnMoveTankFishOut');
+    assert.equal(dispatched.length, 2);
+    liveState = { ...liveState, canDispatchBusinessCommands: false };
+    resolvers.pop()!();
+    await flushMicrotasks();
+    assert.equal(isBtnInteractable(panel.node, 'BtnMoveTankFishOut'), false, 'Must respect canDispatchBusinessCommands=false');
+    assert.equal(isBtnInteractable(panel.node, 'BtnBuyTank'), false, 'Must respect canDispatchBusinessCommands=false');
+
+    // 3. In-flight leave page -> reply resolves while inactive -> no stale render; re-enter fetches latest state!
+    liveState = { ...liveState, canDispatchBusinessCommands: true };
+    panel.render(liveState);
+    clickBtn(panel.node, 'BtnMoveWarehouseFishToTank');
+    assert.equal(dispatched.length, 3);
+    router.navigate('collection');
+    panel.node.active = false;
+    const rendersBeforeOffpageResolve = renderCount;
+    liveState = {
+      ...liveState,
+      tanks: [{ id: 't-r1', typeId: 'tank.premium', slot: 1, usedSpace: '1', totalSpace: '20', fishCount: 1 }],
+    };
+    resolvers.pop()!();
+    await flushMicrotasks();
+    assert.equal(renderCount, rendersBeforeOffpageResolve, 'Must NOT render while inactive/off-page');
+    panel.node.active = true;
+    router.navigate('aquarium');
+    assert.equal(renderCount, rendersBeforeOffpageResolve + 1, 'Re-enter must render fresh controller state');
+    assert.equal(isBtnInteractable(panel.node, 'BtnMoveWarehouseFishToTank'), true);
+    assert.ok(readLabel(panel.node, 'AqFeedbackBody').length > 0);
+
+    // 4. In-flight dispose -> reply resolves after dispose -> 0 exceptions, 0 stale renders
+    clickBtn(panel.node, 'BtnMoveWarehouseFishToTank');
+    assert.equal(dispatched.length, 4);
+    const rendersBeforeDispose = renderCount;
+    stubDisposed = true;
+    panel.dispose();
+    resolvers.pop()!();
+    await flushMicrotasks();
+    assert.equal(renderCount, rendersBeforeDispose, 'Must NOT render after dispose()');
+
+    // Part B: Foreground/Background hide/show safety with BOTH enableAutoTicker=false and enableAutoTicker=true
+    for (const autoTick of [false, true]) {
+      const b = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+      await b.controller.initialize();
+      const r = new ShellRouter();
+      const sh = new MainGameShellView(createMockAssets() as never, b.controller, r, {
+        enableAutoTicker: autoTick,
+        initialViewport: { visibleWidth: 360, visibleHeight: 640 },
+      });
+      r.navigate('aquarium');
+      assert.equal(r.getCurrentId(), 'aquarium');
+      assert.equal(sh.getSnapshot().tickerRunning, autoTick);
+      const hideRes = await b.controller.handlePlatformHide();
+      assert.equal(hideRes.ok, true);
+      const showRes = await b.controller.handlePlatformShow();
+      assert.equal(showRes.ok, true);
+      const rs = b.controller.getState().runState;
+      assert.ok(rs === 'RUNNING' || rs === 'OFFLINE_SETTLING', `Unexpected runState ${rs}`);
+      r.navigate('aquarium');
+      assert.equal(r.getCurrentId(), 'aquarium');
+      sh.dispose();
+      assert.equal(sh.getSnapshot().tickerRunning, false);
+      b.controller.destroy();
+      r.destroy();
+    }
+  });
+});
