@@ -591,3 +591,27 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - 原 B3 第 4 节第 4 项四目标全部绑定同一 R1 干净源码 SHA。wx-v1-dev 执行 `node apps/game-client/scripts/wx-v1-dev/build.mjs` 和同目录 verify.mjs。web-mobile-fe003-dev、web-mobile、wechatgame 各执行 `node apps/game-client/scripts/build-cocos.mjs <目标>` 和 `node apps/game-client/scripts/verify-build-artifacts.mjs --targets=<目标>`。保持 PRODUCTION_UNBOUND。微信模拟器 320×568、360×640、430×900 各验水族馆、图鉴、钓鱼纪录。记录本轮原包与副本前后文件总数、指纹和配置差异，禁入库 AppID、凭证、个人路径、缓存、存档和包体。不得用 Web 替代或预览分发。
 - 交付追加 DELIVERY-B3-R1-01，分列接手、固定源码、最终交付的实际 SHA 或读回依据。对照 B3-01～09 及本轮定点要求逐项标明结论与证据，按原规则区分实测、复用及缺口。必验全部闭合方可报 `FE_UI_002_B3_R1_READY_FOR_OWNER_PREVIEW`。原 FAIL 和新结果同时保留。
 - **登记时状态**　`B3-R1_AUTHORIZED`，待原公司机 Gemini 接手。接手、修复、回归、构建、微信验证均 NOT_RUN。主控未代记接手，未启动其他阶段。
+
+## HANDOFF-B3-R1-01 · 2026-12-22 14:37 Asia/Taipei（FE-UI-002-B3-R1 接手登记）
+
+- **任务 ID**：`FE-UI-002-B3-R1`（`DEFECT-B3-SUPP-01` 正式定点整改）
+- **执行角色与权限边界**：`ROLE-B3-R1-01` / `B3-R1-AUTH-01`（沿用原公司机 Gemini Neon High），担任本轮唯一实现、自测及接手后专项写入者；综合独审仍为 `UNASSIGNED`；不启动 B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+- **实际模型、可见自述、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；实际平台选型：`Gemini Neon (High)`（可见自述：Antigravity 宿主下之原公司机 Gemini Neon High 会话，执行阶段由计划/执行双阶段协议承载）。
+  - 宿主机：`SH-WANGWENJIE10`（Windows 10 x64）；会话 ID：`999ebcef-7720-47f1-96b9-b2e1dc068ef9`。
+  - 参与史：续接原公司机 B3 与 `FE-UI-002-B3-SUPPLEMENT-01` 会话，无并行写入者。
+- **负责人确认与无漂移核验（直接引用 `c0fc1c50` 归档）**：
+  - 负责人已接受 `B3-GAP-01`、`B3-GAP-02`、`B3-OBS-01`，确认 `B3-GAP-03 FAIL`，并批准启动 `FE-UI-002-B3-R1` 定点修复 `DEFECT-B3-SUPP-01`。
+  - 自 `75ecc23a855a024bdff1a679c1d64cf44b0fe580` 至主控登记 `c0fc1c5060db26e5cb81f60a8327beca7c9ea73a` 及本次接手，除本授权与登记外未同步事项：`NONE`。
+  - 实际选型已核对，额度可用，精确余额：`UNKNOWN`。
+- **固定远端基线与本地现场**：
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已只读恢复 `PROJECT_CONTEXT.md`）。
+  - `origin/dev/fe-ui-002`（快进后接手 HEAD）：`c0fc1c5060db26e5cb81f60a8327beca7c9ea73a`（父提交 `75ecc23a855a024bdff1a679c1d64cf44b0fe580`）。
+  - 原固定 B3 游戏源码：`12dd6666c23eb57f7d326798a6d055134a3d1f28`（`diff 12dd6666..c0fc1c50 -- apps/ packages/ config/` 为空）。
+  - 补证交付 HEAD：`75ecc23a855a024bdff1a679c1d64cf44b0fe580`。
+  - 本地隔离工作区：`<WORKTREE_ROOT>`（分支 `dev/fe-ui-002`，上游 `origin/dev/fe-ui-002`；干净、0 未提交改动、0 未推送提交、0 stash；E 盘剩余 `69.06 GB`，C 盘剩余 `8.81 GB`）。
+- **封闭写入白名单**：
+  - 唯一可修改游戏文件：`apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts`（仅命令完成后本地防重与按钮状态同步）。
+  - 唯一可增补专项测试：`tests/frontend/fe-ui-002/fe-ui-002-b3-aquarium-collection.test.ts`（保留全部 13 项及原失败断言 `B3-SUPP-03`）。
+  - 报告与新证据：`reports/frontend/FE-UI-002/{TASK.md,B3-REPORT.md}`（仅追加）、`reports/frontend/FE-UI-002/evidence/b3/r1/`（新增）。其余路径全部只读。
+- **待执行事项**：提交推送本接手登记并独立远端读回 → 定点修复 `AquariumPanel.ts` 并补充 `B3-R1-01/02` 回归 → 提交推送固定修复源码候选并独立远端读回 → 执行 `tsc`、5 组前端测试、4 目标真实构建与来源隔离校验 → 微信开发者工具 `2.01.2510280` 新隔离副本三尺寸实测与同档闭环验证 → 归档 `evidence/b3/r1/`、`B3-REPORT.md` 与 `DELIVERY-B3-R1-01` 并远端读回 → 停止待负责人试玩与主控复核。
