@@ -1,0 +1,46 @@
+# FE-UI-002-B3-R1-SUPPLEMENT-01 Playable Copy T1/T2/T3 SHA-256 Diff Audit (Sanitized)
+
+READ_ONLY_SOURCE=<EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf/output/wechatgame-v1-dev
+PLAYABLE_COPY=<EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf/devtools-project
+WECHAT_DEVTOOLS_VERSION=2.02.2612242 Nightly
+
+[T1_AFTER_COPY_PRE_CONFIG]
+T1_OUT_COUNT=526
+T1_DEV_COUNT=526
+T1_MATCH_COUNT=526
+T1_MODIFIED=[]
+T1_ADDED=[]
+T1_MISSING=[]
+
+[T2_T3_AFTER_OWNER_IMPORT_AND_IDE_WRITEBACK_PRE_TEST]
+T3_OUT_COUNT=526
+T3_DEV_COUNT=528
+T3_MATCH_COUNT=525
+T3_MODIFIED=['project.config.json']
+T3_ADDED=['debug.log', 'project.private.config.json']
+T3_MISSING=[]
+MOD_DETAIL project.config.json: out_bytes=463 dev_bytes=1236
+ADD_DETAIL project.private.config.json: dev_bytes=641
+ADD_DETAIL debug.log: dev_bytes=3598144
+OUT_APPID_IS_TOURIST=True
+DEV_APPID_IS_TOURIST=False (local dev test AppID configured by owner locally; redacted, never committed)
+DEV_COMPILE_TYPE=game
+DEV_LIB_VERSION=widelyUsed
+PCFG_CHANGED_TOP_KEYS=['appid', 'editorSetting', 'isGameTourist', 'packOptions', 'setting', 'simulatorPluginLibVersion']
+
+[T3_POST_TEST_RECHECK]
+T3_POST_OUT_COUNT=526
+T3_POST_DEV_COUNT=528
+T3_POST_MATCH_COUNT=525
+T3_POST_MODIFIED=['project.config.json']
+T3_POST_ADDED=['debug.log', 'project.private.config.json']
+T3_POST_MISSING=[]
+MOD_DETAIL project.config.json: out_bytes=463 dev_bytes=1236
+ADD_DETAIL project.private.config.json: dev_bytes=641
+ADD_DETAIL debug.log: dev_bytes=3598144 (20444 lines, mtime=2026-12-25 16:39:09, unchanged during testing)
+
+[EXPLANATION_OF_DIFFS]
+1. project.config.json (modified only in external copy): owner-applied local dev test AppID & WeChat DevTools IDE settings; original output/wechatgame-v1-dev retains 463 B touristappid untouched.
+2. project.private.config.json (added only in external copy): IDE-generated private configuration.
+3. debug.log (added only in external copy): Electron/Chromium runtime diagnostic warning log written by WeChat DevTools 2.02.2612242 Nightly upon project launch (repeated line: WARNING:electron\shell\common\asar\archive.cc:195 Opening <REDACTED_PATH>\resources\app.asar: FILE_ERROR_FAILED). Contains zero game source/asset edits and was NOT written to Git.
+NOTE: Separate T2 snapshot before IDE opened the directory was not captured separately because the owner imported and opened the project in one step; T1 (pre-config) and T3 (post-open and post-test) both verified. All 525/526 game code and asset files match output/wechatgame-v1-dev SHA-256 byte-for-byte.

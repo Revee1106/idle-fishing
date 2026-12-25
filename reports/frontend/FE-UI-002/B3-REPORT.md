@@ -318,4 +318,29 @@
 - **微信开发者工具 `2.01.2510280` 三尺寸实测**：共 **15 张**头像脱敏原图（`430×900` 9 张完整闭环含 `15:34:16` 移回→`15:34:18` 主页同步及 `300+50+50-30=370` 账目闭合；`360×640` 3 张；`320×568` 3 张），三尺寸均 `Lv.5 / 400 金`（购缸后 `370 金`）、5 类中文纪录范围无原始 JSON、`0` Console 错误。
 - **阶段状态**：**`FE_UI_002_B3_R1_READY_FOR_OWNER_PREVIEW`**；停止等待项目负责人试玩与主控复核，不启动 B4、综合独审、冻结、合并、tag、真机调试、上传或发布。
 
+---
+
+## 12. 跨机单次重建补证与勘误记录（`FE-UI-002-B3-R1-SUPPLEMENT-01` · 方案 B · 2026-12-25）
+
+本节仅追加归档，第 1～11 节及历史 `evidence/b3/`（含 `evidence/b3/supplement-01/` 原 `FAIL` 与 `evidence/b3/r1/REPORT.md`、`evidence/b3/r1/SHA256SUMS.txt`）均原样保留未改动。完整报告、脱敏构建/校验摘要、副本差异记录、微信实测日志、6 张头像脱敏原图及独立纯 LF 清单见 [evidence/b3/r1/supplement-01/REPORT.md](evidence/b3/r1/supplement-01/REPORT.md) 与 [evidence/b3/r1/supplement-01/SHA256SUMS.txt](evidence/b3/r1/supplement-01/SHA256SUMS.txt)。
+
+- **跨机接手与授权链（固定源码零改动）**：
+  - 固定 R1 游戏源码及测试候选：**`032a76972058225c391a597c6665d89cbe4591c8`**（`apps/`、`packages/`、`config/`、`tests/` 零修改）
+  - 方案 B 跨机授权 HEAD：`b333ed011203f842b758c043d92bb994cd7fa7a4`（`OWNER-NEW-PC-BOOTSTRAP-01` / `B3-ENV-02` / `ROLE-B3-R1-SUPPLEMENT-02` / `B3-R1-SUPPLEMENT-AUTH-02`）
+  - 新机接手提交（`HANDOFF-B3-R1-SUPPLEMENT-01`）：`ece29acddf7ce32e80707c81dae0a8d2c517442a`
+  - 负责人追加补建授权（`B3-R1-SUPPLEMENT-AUTH-03`）：`a82b44bb5e4ea5f243d64008a3acb54b3ce2e1c0`（原话：`额外授权1次`）
+  - 执行者与环境：新电脑 Antigravity `Gemini Neon High`（宿主机 `ERICWONG`，Windows 11 Pro x64）；Node `v24.20.0` / npm `11.4.2` / TS `5.9.3` / Cocos Creator `3.8.8` / **微信开发者工具 `2.02.2612242 Nightly`**（与原公司机 `2.01.2510280` 及历史家机 `2.02.2612010 Stable` **不推定等效**）。
+- **单次重建（累计 `2/2`）、校验与副本 T1/T2/T3**：
+  - 第 1 次构建（`run-20261225082704-98ae33`，`153s`，`EXIT_CODE=1`）：Cocos Creator 构建 526 文件完成后，因 PowerShell 5.1 `$ErrorActionPreference='Stop'` 捕获 `stderr` 正常警告导致拷贝中断于 `10/526`；已保留现场并停报。
+  - 第 2 次补建（`run-20261225083405-fbfdaf`，`80.03s`，`EXIT_CODE=0`）：`526` 文件，主包 `2,824,342 B`（较旧 R1 `2,824,336 B` 差 `+6 B`）+ `resources` `3,377,973 B`（`0 B` 差）= `6,202,315 B`，`bundleDigestSha256=94868e283f8a91a36c5c173282a64a8ebe0c082b2e05575c04d2594026c4a2c1`；`verify.mjs` **`OVERALL: PASS`**（`8.07s`，正例 `17/17` 含静态 `12/12`，反例 `NEG-01/02/03` 全部 `REJECTED`）。
+  - 新副本核验：T1 `526/526` 完全匹配；T2/T3（导入打开及实测后复核）`525/526` 完全匹配（`project.config.json` 本地测试配置修改；新增 `project.private.config.json` `641 B` 与 Electron 运行日志 `debug.log` `3,598,144 B` 未入库）。
+- **`B3-R1-GAP-01`（微信真实业务拒绝后直接恢复）— `PASS`**：
+  - 视口 `430×900 (DPR 2)`、新隔离自然档 `NEW-PC-S1`、Console `0` Errors：`Lv.5 / 400 金 / 8/8` → 购置 `#1 基础淡水缸` (`370 金`, `0/5`) → 移入 `池塘鲤鱼 154g · 巨型` (`4/5`, 余 `1` 格) → 点击 `移入:池塘鲤鱼 195g` 触发真实缸满拒绝 **`目标鱼缸空间不足。`**（界面未显错误码；`370 金` 零误扣、`154g` 未动、`195g` 未丢未重、`移入`/`移回`/`购买` 均立即可用）→ 原面板直接点击 `移回鱼护`（`0/5`，游标保持 `195g`，`移回` 诚实禁用）→ 原面板直接点击 `移入:池塘鲤鱼 195g`（`4/5`，**`195g · 纪录级`** 唯一入缸，`154g` 归还鱼护，`✓ 鱼获移动成功（金币变动 0）`）→ 闭环后回主页 `Lv.5 / 370 金 / 鱼护 7/8`。全程无切页、无重载、无刻意等待、无手动刷新；截图不声称零 tick，关闭自动刷新证据引用原 R1 自动化。
+- **`B3-R1-OBS-01`（验收矩阵编号勘误与历史引用修正）— `PASS`**：
+  - 已在 [evidence/b3/r1/supplement-01/REPORT.md](evidence/b3/r1/supplement-01/REPORT.md) §4 追加严格对齐 `TASK.md` 原表的 `B3-01`～`B3-09`、`R1-FIX` 及「证据脱敏与留档」完整矩阵（分层标注新机微信、原公司机微信、真实 BE-009 自动化、UI 桩、历史复用与平台 `NOT_RUN`），并更正原 R1 §7 末历史引用：
+    - 原 B3 游戏源码 `12dd6666c23eb57f7d326798a6d055134a3d1f28` → 原 B3 交付证据 `feb9f5f7b4d15f71e80eea97e8f60efa2e17b34a`
+    - 原补证专项测试 `a73e2d86790b7942550a71411faacd5e2a7a7528` → 原补证交付证据 `75ecc23a855a024bdff1a679c1d64cf44b0fe580`
+    - 原 R1 固定候选 `032a76972058225c391a597c6665d89cbe4591c8` → R1 交付证据 `f4b4a08a32d1a390ae2b70eba0ded4b6f68480da`
+- **阶段状态**：**`FE_UI_002_B3_R1_SUPPLEMENT_01_READY_FOR_REVIEW`**；停止等待项目负责人试玩与 ChatGPT 主控复核，不自行宣布 B3 整体最终验收通过。
+
 

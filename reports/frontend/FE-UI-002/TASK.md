@@ -780,3 +780,27 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 执行方式须在会话内重置 `$ErrorActionPreference = 'Continue'` 并通过独立 stdout/stderr 文件重定向调用 `node.exe`，避免 PowerShell 5.1 误杀进程；不修改任何仓库脚本、源码、测试、规则、配置或历史证据。
   - 其余 `B3-R1-SUPPLEMENT-AUTH-02` 全部验收标准、文件白名单、禁止项与停止条件保持不变。
 - **归档写入者**：已获 `ROLE-B3-R1-SUPPLEMENT-02` 授权的新电脑 Antigravity `Gemini Neon High`（会话 `c62354b0-05da-4c37-8036-50519fb4dde5`），本次普通提交推送并独立远端读回后再启动补建。
+
+## DELIVERY-B3-R1-SUPPLEMENT-01 · 2026-12-25 16:57 Asia/Taipei（FE-UI-002-B3-R1-SUPPLEMENT-01 方案 B 交付登记）
+
+- **任务 ID / 角色**：`FE-UI-002-B3-R1-SUPPLEMENT-01` / `ROLE-B3-R1-SUPPLEMENT-02`（新电脑 Antigravity `Gemini Neon High`，宿主机 `ERICWONG`，会话 `c62354b0-05da-4c37-8036-50519fb4dde5`；综合独审仍 `UNASSIGNED`）。
+- **完整提交链（遵循非自引用原则，本笔交付 SHA 以推送后独立远端读回为准）**：
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 固定 R1 游戏源码及测试候选：**`032a76972058225c391a597c6665d89cbe4591c8`**
+  - R1 原交付：`f4b4a08a32d1a390ae2b70eba0ded4b6f68480da`
+  - 上一笔授权 HEAD：`54949d1a825014a9cd8954dd9988f3ab6a6a2152`
+  - 方案 B 跨机授权 HEAD：`b333ed011203f842b758c043d92bb994cd7fa7a4`
+  - 新机接手登记（`HANDOFF-B3-R1-SUPPLEMENT-01`）：`ece29acddf7ce32e80707c81dae0a8d2c517442a`
+  - 负责人追加补建授权（`B3-R1-SUPPLEMENT-AUTH-03`）：`a82b44bb5e4ea5f243d64008a3acb54b3ce2e1c0`
+- **白名单与零改动核验**：仅追加 `reports/frontend/FE-UI-002/TASK.md`、`reports/frontend/FE-UI-002/B3-REPORT.md`，并新增 `reports/frontend/FE-UI-002/evidence/b3/r1/supplement-01/`（11 个被校验文件 + 独立纯 LF `SHA256SUMS.txt`）。固定源码 `032a7697`、`tests/`、构建验证脚本、历史报告原文及原 `evidence/b3/r1/SHA256SUMS.txt` 均零改动。
+- **核心结果摘要**：
+  - **工具链与构建额度**：锁定工具链 Node `v24.20.0` / npm `11.4.2` / TS `5.9.3` / Cocos Creator `3.8.8` / 微信开发者工具 `2.02.2612242 Nightly`（不推定与旧版等效）。累计构建 **`2/2`**（第 1 次 `run-20261225082704-98ae33` 因 PowerShell 5.1 `$ErrorActionPreference='Stop'` 误杀 `stderr` 警告在拷贝阶段中断并保留现场；经负责人 `B3-R1-SUPPLEMENT-AUTH-03` 批准补建第 2 次 `run-20261225083405-fbfdaf`，`80.03s`，`EXIT_CODE=0`）。
+  - **新包与来源隔离**：`526` 文件，主包 `2,824,342 B`（较旧 R1 `+6 B`）+ `resources` `3,377,973 B`（`0 B`）= `6,202,315 B`，`bundleDigestSha256=94868e283f8a91a36c5c173282a64a8ebe0c082b2e05575c04d2594026c4a2c1`；`verify.mjs` **`OVERALL: PASS`**（`8.07s`，`17/17` 正例含 `12/12` 静态检查，`NEG-01/02/03` 全 `REJECTED`）。
+  - **试玩副本 T1/T2/T3**：T1 `526/526`；T2/T3（导入打开及实测后复核）`525/526`（仅预期修改 `project.config.json` 与预期新增 `project.private.config.json` `641 B`、Electron 诊断日志 `debug.log` `3,598,144 B` 未入库）。
+  - **`B3-R1-GAP-01`（微信拒绝后直接恢复）**：**`PASS`**（`NEW-PC-S1`，`430×900 DPR 2`，`Console Errors: 0`；`154g` 入缸 `4/5` → 点击 `移入:池塘鲤鱼 195g` 真实拒绝 `目标鱼缸空间不足。`、`370 金` 零误扣、`移入`/`移回`/`购买` 立即可用 → 同面板直接移回 `154g` 腾至 `0/5` → 同面板直接重试 `195g` 唯一入缸 `4/5 · 纪录级` → 回主页 `370 金 / 7/8`；6 张头像脱敏原图及日志见 [evidence/b3/r1/supplement-01/REPORT.md](evidence/b3/r1/supplement-01/REPORT.md)）。
+  - **`B3-R1-OBS-01`（编号与历史引用勘误）**：**`PASS`**（完整对齐 `TASK.md` 原表 `B3-01`～`B3-09`、`R1-FIX` 及「证据脱敏与留档」，并更正 `12dd6666→feb9f5f7`、`a73e2d86→75ecc23a`、`032a7697→f4b4a08a` 历史对应关系）。
+- **遗留事项 / 未完成事项 / 未同步事项**：
+  - 遗留：微信手工侧高阶 `NOT_RUN` 边界按原说明保留（自动化已覆或自然不可达）；微信工具 `2.02.2612242 Nightly` 与旧版不等效；中断现场 `run-20261225082704-98ae33` 原样保留备查；综合独审仍 `UNASSIGNED`。
+  - 未完成事项：`NONE`。
+  - 未同步事项：`GITHUB_SYNC_PENDING: NONE`（待本笔提交推送及远端独立读回复算 `11/11` 后确认）。
+- **交付状态**：**`FE_UI_002_B3_R1_SUPPLEMENT_01_READY_FOR_REVIEW`**。立即停止，等待项目负责人试玩及 ChatGPT 主控复核；不自行宣布 B3 整体最终验收通过，不启动 R2、B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。

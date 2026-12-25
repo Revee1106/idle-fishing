@@ -1,0 +1,69 @@
+# FE-UI-002-B3-R1-SUPPLEMENT-01 New PC wx-v1-dev Build Summary (Sanitized)
+
+FIXED_SOURCE_HEAD=032a76972058225c391a597c6665d89cbe4591c8
+DETACHED_WORKTREE=<DETACHED_SOURCE_WORKTREE> (git -c core.autocrlf=false worktree add --detach)
+LOCKFILE_GIT_AND_DISK_SHA256=9447d1a0c11318cd5593f227d44d0a31685223770c3db55df8d80aa483703f12 (2839 B, exact LF match)
+NPM_CI=PASS (npm ci --no-audit --no-fund)
+BE009_FROZEN_SHA=03c64fc6e1057c9cee8c813450d1b43b447384f4
+BE009_COMBINED_MANIFEST_SHA256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+BE009_SYNC_FILES=160
+
+[TOOLCHAIN_NEW_PC]
+OS=Windows 11 Pro 25H2 Build 26200.9457 x64 (C/D drives only, no E drive)
+NODE=v24.20.0 (isolated project Node; system default v26.15.1 unused)
+NPM=11.4.2 (isolated project npm; system default 11.21.3 unused)
+TYPESCRIPT=5.9.3 (tsc.js sha256=2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983)
+COCOS_CREATOR=3.8.8 (CocosCreator.exe sha256=801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5)
+PYTHON_HELPER=3.13.18 / Pillow 12.2.0 (isolated venv, helper only)
+WECHAT_DEVTOOLS=2.02.2612242 Nightly (approved under B3-ENV-02; NOT presumed equivalent to 2.01.2510280 or 2.02.2612010 Stable)
+BUILD_QUOTA_USED=2/2 (AUTH-02 initial 1 + AUTH-03 owner-approved replacement 1)
+
+[BUILD_ATTEMPT_1_INTERRUPTED_PRESERVED]
+AUTH_EVENT=B3-R1-SUPPLEMENT-AUTH-02 (b333ed011203f842b758c043d92bb994cd7fa7a4)
+RUN_ID=run-20261225082704-98ae33
+RUNS_ROOT=<EXT_RUN_ROOT>/b3-r1-new-pc
+START_LOCAL=2026-12-25 16:27:03 +08:00
+START_UTC=2026-12-25T08:27:03Z
+WALL_DURATION_S=153
+EXIT_CODE=1
+STATUS=INTERRUPTED_MID_COPY_PRESERVED_UNTOUCHED
+CAUSE=PowerShell 5.1 inherited $ErrorActionPreference='Stop' from activation script and terminated node.exe via NativeCommandError when build.mjs printed normal Cocos importer warnings to stderr through 2>&1 | Tee-Object. BE-009 sync (160 files) and Cocos Creator 3.8.8 build (71024 ms, staging/build/wechatgame-v1-dev 526 files, MISSING_CLASS_HIT=False) had already completed; output/wechatgame-v1-dev stopped at 10/526 files (9 matched, 1 truncated); records/ remained empty. Scene preserved untouched; no manual copy; no forged build-record.json; halted and escalated to owner.
+
+[BUILD_ATTEMPT_2_SUCCESS]
+AUTH_EVENT=B3-R1-SUPPLEMENT-AUTH-03 (a82b44bb5e4ea5f243d64008a3acb54b3ce2e1c0)
+COMMAND=node apps/game-client/scripts/wx-v1-dev/build.mjs --runs-root=<EXT_RUN_ROOT>/b3-r1-new-pc-r2 (invoked via Start-Process with $ErrorActionPreference='Continue' and separate stdout/stderr log files)
+RUN_ID=run-20261225083405-fbfdaf
+RUNS_ROOT=<EXT_RUN_ROOT>/b3-r1-new-pc-r2
+START_LOCAL=2026-12-25 16:34:05 +08:00
+START_UTC=2026-12-25T08:34:05.466Z
+END_LOCAL=2026-12-25 16:35:25 +08:00
+END_UTC=2026-12-25T08:35:24.576Z
+WALL_DURATION_S=80.03
+INTERNAL_TOTAL_DURATION_MS=79109
+SYNC_DURATION_MS=8415
+COCOS_BUILD_DURATION_MS=62735
+COCOS_TASK_DURATION_MS=19847
+COCOS_RAW_EXIT_CODE=36
+EXIT_CODE=0
+PRE_BUILD_HEAD=032a76972058225c391a597c6665d89cbe4591c8 (clean=true)
+POST_BUILD_HEAD=032a76972058225c391a597c6665d89cbe4591c8 (clean=true)
+TARGET=wechatgame-v1-dev (isFormalTarget=false)
+OUTPUT_DIR=<EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf/output/wechatgame-v1-dev
+BUILD_RECORD=<EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf/records/build-record.json
+OUTPUT_FILE_COUNT=526
+MAIN_PACKAGE_BYTES=2824342
+RESOURCES_SUBPACKAGE_BYTES=3377973
+TOTAL_BYTES=6202315
+BUNDLE_DIGEST_SHA256=94868e283f8a91a36c5c173282a64a8ebe0c082b2e05575c04d2594026c4a2c1
+OUTPUT_PROJECT_CONFIG_BYTES=463
+OUTPUT_PROJECT_CONFIG_APPID=touristappid
+
+[NEW_VS_OLD_R1_BUILD_COMPARISON]
+OLD_COMPANY_PC_RUN_ID=run-20261222064756-75220c (historical reference only)
+OLD_FILES=526 / NEW_FILES=526 (DELTA=0)
+OLD_MAIN_BYTES=2824336 / NEW_MAIN_BYTES=2824342 (DELTA=+6 B)
+OLD_RESOURCES_BYTES=3377973 / NEW_RESOURCES_BYTES=3377973 (DELTA=0 B)
+OLD_TOTAL_BYTES=6202309 / NEW_TOTAL_BYTES=6202315 (DELTA=+6 B)
+OLD_BUNDLE_DIGEST=07e4f55daafaf44502b9510b04e635fb900bcbc2b0968113912ad589973ab0cb
+NEW_BUNDLE_DIGEST=94868e283f8a91a36c5c173282a64a8ebe0c082b2e05575c04d2594026c4a2c1
+NOTE=Independent new-PC artifact identity established cleanly without modifying outputs to force historical hash equality. Old company-PC run directory does not exist on the new PC (OLD_MACHINE_PLAYABLE_COPY_MISSING).

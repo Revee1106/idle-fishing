@@ -1,0 +1,38 @@
+# FE-UI-002-B3-R1-SUPPLEMENT-01 wx-v1-dev Verify Summary (Sanitized)
+
+COMMAND=node apps/game-client/scripts/wx-v1-dev/verify.mjs --run=<EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf
+WORKTREE=<DETACHED_SOURCE_WORKTREE> (detached HEAD 032a76972058225c391a597c6665d89cbe4591c8)
+VERIFY_DURATION_S=8.07
+VERIFY_EXIT_CODE=0
+VERIFY_REPORT=<EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf/records/verify-report.json
+GIT_HEAD_AFTER_VERIFY=032a76972058225c391a597c6665d89cbe4591c8
+GIT_STATUS_AFTER_VERIFY=## HEAD (no branch) (clean)
+
+[POSITIVE_CHECKS 17/17 PASS]
+PASS record_schema_valid: schema=wx-v1-dev-build-provenance-v1 buildStatus=PASS
+PASS record_target_match: record.target=wechatgame-v1-dev expected=wechatgame-v1-dev
+PASS record_is_dedicated_dev_target: target=wechatgame-v1-dev isFormalTarget=false platform=wechatgame
+PASS output_dir_exists: <EXT_RUN_ROOT>/b3-r1-new-pc-r2/run-20261225083405-fbfdaf/output/wechatgame-v1-dev
+PASS run_dir_outside_repo: external run directory
+PASS output_dir_outside_repo: external output directory
+PASS source_commit_is_fixed_clean_candidate: exact HEAD match 032a76972058225c391a597c6665d89cbe4591c8
+PASS workspace_clean_for_build_inputs: clean (outside report path)
+PASS toolchain_locked_match: node=v24.20.0 ts=5.9.3 cocos=3.8.8 exeShaMatch=true
+PASS be009_frozen_runtime_verified: BE-009 03c64fc6e1057c9cee8c813450d1b43b447384f4 combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+PASS repo_inputs_match_build_record: files=682 digest=871f86c8ef16efd3fff407922e9d55ba4db118e0596f26d2ab1d6b27cc713857
+PASS build_config_sha_match: shaMatch=true
+PASS staging_scene_transform_verified: bootType=d98948PluRE6IC9lYE9CWa3
+PASS staging_boot_and_session_transform_verified: bootStagedShaMatch=true sessionModulesMatch=true
+PASS staging_assets_manifest_verified: files=662 digest=85a46a1f70857c77fd0abb801c57d5c3ec10b59257af2085c056e0380cb0b40c
+PASS output_inventory_and_bundle_digest_match: files=526 bytes=6202315 digest=94868e283f8a91a36c5c173282a64a8ebe0c082b2e05575c04d2594026c4a2c1
+PASS static_artifact_checks: 12/12 checks passed
+
+[NEGATIVE_CONTROLS 3/3 REJECTED PASS]
+PASS NEG-01-tampered-output-copy: expected=REJECTED rejected=true
+PASS NEG-02-wrong-target-wechatgame: expected=REJECTED rejected=true
+PASS NEG-03-tampered-record-digest: expected=REJECTED rejected=true
+
+[OVERALL]
+POSITIVE=PASS
+NEGATIVE_CONTROLS=PASS
+OVERALL=PASS

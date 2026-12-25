@@ -1,0 +1,58 @@
+# FE-UI-002-B3-R1-SUPPLEMENT-01 · B3-R1-GAP-01 Real WeChat Execution Log
+
+SESSION_ID=NEW-PC-S1 (isolated new save, zero splicing with historical company-PC sessions)
+FIXED_SOURCE_SHA=032a76972058225c391a597c6665d89cbe4591c8
+BUILD_RUN_ID=run-20261225083405-fbfdaf
+WECHAT_DEVTOOLS=2.02.2612242 Nightly (NOT presumed equivalent to 2.01.2510280 or 2.02.2612010 Stable)
+VIEWPORT=430x900 (custom screen, DPR 2; DevTools window 1250x1000; simulator scale default fit)
+HOT_RELOAD=OFF (verified in simulator menu)
+CONSOLE_STATUS=Errors: 0, Warnings: 2 (throughout entire closure)
+INJECTIONS=NONE (no save edits, no gold edits, no fish injection, no runtime mutation, no clock tamper, no source edits)
+RECOVERY_PROHIBITIONS_RESPECTED=NO tab switch, NO reload, NO deliberate wait, NO manual refresh between rejection and retry
+
+[STEP_SEQUENCE]
+STEP=0 TIME=2026-12-25 16:48:11 +08:00 SCREEN=Fresh Home (recompiled cleanly at 430x900)
+  STATE: Lv.1 | Gold=300 | Warehouse=0/8 | Tanks=0 | bootState=READY | Console Errors=0
+
+STEP=1 TIME=2026-12-25 16:49:17 -> 16:49:49 +08:00 SCREEN=wx/supp-wx-430x900-00-fishing-ready.png
+  ACTION: Clicked Start Fishing; waited naturally for real-time catches to fill warehouse.
+  STATE: Lv.5 | Gold=400 (+50 +50 natural achievements) | Warehouse=8/8 (auto-paused when full) | Console Errors=0
+
+STEP=2 TIME=2026-12-25 16:50:27 -> 16:52:21 +08:00 SCREEN=Collection -> Aquarium -> Buy Confirm -> Owned Empty
+  ACTION: Entered Aquarium, clicked Buy (30 gold), confirmed purchase of #1 basic freshwater tank.
+  STATE: Lv.5 | Gold=370 (400-30) | Tank #1=0/5 (<=250g, fresh, pure display) | Receipt="✓ 购买鱼缸成功（金币变动 -30）" | MoveIn="移入:池塘鲤鱼 154g" ENABLED | Console Errors=0
+
+STEP=3 TIME=2026-12-25 16:52:43 +08:00 SCREEN=wx/supp-wx-430x900-01-before-reject.png
+  ACTION: Clicked "移入:池塘鲤鱼 154g" (moved 154g giant carp into #1).
+  STATE: Lv.5 | Gold=370 | Tank #1=4/5 (remaining=1, 共1条 · 纯观赏, holding 池塘鲤鱼 154g · 巨型) | Warehouse=7/8
+  NEXT_TARGET_F_TARGET=池塘鲤鱼 195g (button "移入:池塘鲤鱼 195g" ENABLED green)
+  RECEIPT="✓ 鱼获移动成功（金币变动 0）"
+  BUTTONS: MoveIn=ENABLED | ReturnToWarehouse=ENABLED | BuyTank=ENABLED | ExpandSlot=ENABLED | Console Errors=0
+
+STEP=4 TIME=2026-12-25 16:53:10 +08:00 SCREEN=wx/supp-wx-430x900-02-reject-receipt.png (REAL BUSINESS REJECTION)
+  ACTION: Clicked enabled "移入:池塘鲤鱼 195g" directly on #1 (remaining capacity 1 < fish space).
+  VERBATIM_VISIBLE_RECEIPT="目标鱼缸空间不足。" (coral/red pill; NO error code text displayed on screen; do not infer unshown error code)
+  STATE: Lv.5 | Gold=370 (ZERO mis-deduction) | Tank #1=4/5 (UNCHANGED, 共1条 · 纯观赏, still holding 池塘鲤鱼 154g · 巨型) | Warehouse=7/8 (F_target 195g NOT lost/duplicated/mis-moved)
+  BUTTONS_IMMEDIATELY_AFTER_REJECTION: MoveIn("移入:池塘鲤鱼 195g")=ENABLED green | ReturnToWarehouse("移回鱼护")=ENABLED | BuyTank("购买(30金)")=ENABLED | ExpandSlot=ENABLED | Console Errors=0
+
+STEP=5 TIME=2026-12-25 16:53:31 +08:00 SCREEN=wx/supp-wx-430x900-03-recovery-return.png (DIRECT IN-PLACE RECOVERY)
+  ACTION: Clicked enabled "移回鱼护" directly on the SAME Aquarium panel (0 tab switch / 0 reload / 0 manual refresh).
+  VERBATIM_VISIBLE_RECEIPT="✓ 鱼获移动成功（金币变动 0）"
+  STATE: Lv.5 | Gold=370 | Tank #1=0/5 (remaining=5, 共0条 · 纯观赏, empty) | Warehouse=8/8 (154g returned)
+  BUTTONS: MoveIn("移入:池塘鲤鱼 195g")=ENABLED green (cursor preserved on exact original F_target!) | ReturnToWarehouse("移回鱼护")=DISABLED (honestly disabled because tank is empty) | Console Errors=0
+
+STEP=6 TIME=2026-12-25 16:53:56 +08:00 SCREEN=wx/supp-wx-430x900-04-retry-success.png (DIRECT RETRY OF EXACT F_TARGET)
+  ACTION: Clicked enabled "移入:池塘鲤鱼 195g" directly on the SAME Aquarium panel.
+  VERBATIM_VISIBLE_RECEIPT="✓ 鱼获移动成功（金币变动 0）"
+  STATE: Lv.5 | Gold=370 | Tank #1=4/5 (共1条 · 纯观赏, stage & card #1 show 池塘鲤鱼 195g · 纪录级) | Warehouse=7/8 (returned 154g shown on enabled "移入:池塘鲤鱼 154g")
+  BUTTONS: MoveIn("移入:池塘鲤鱼 154g")=ENABLED green | ReturnToWarehouse("移回鱼护")=ENABLED | BuyTank("购买(30金)")=ENABLED | Console Errors=0
+  OWNERSHIP_CHECK: Exact original rejected F_target (195g) moved in ONCE; 154g cleanly back in warehouse; 0 lost, 0 duplicate, 0 gold drift.
+
+STEP=7 TIME=2026-12-25 16:54:21 +08:00 SCREEN=wx/supp-wx-430x900-05-home-sync.png (POST-CLOSURE HOME SYNC)
+  ACTION: Switched to Fishing Home tab AFTER Step 6 closure completed.
+  STATE: Lv.5 | Gold=370 (300+50+50-30=370) | Warehouse=7/8 (8-1=7) | Banner="鱼护已腾出空位，点击下方「继续垂钓」即可恢复" | Console Errors=0
+
+[METHODOLOGY_AND_ZERO_TICK_BOUNDARY]
+- Normal WeChat foreground scheduling remained active; these screenshots do NOT claim to prove zero tick.
+- Closed-auto-refresh (autoTicker=false, zero manual tick/render) recovery proof cites existing R1 automation on fixed candidate 032a76972058225c391a597c6665d89cbe4591c8 (../r1-tests-run.txt: B3-SUPP-03 PASS, B3-R1-01/02 PASS).
+- Earlier initial startup attempt at 16:45:44 (prior to any rejection test) reset to the Cocos splash screen after the 25s wait (hot reload verified OFF; debug.log unchanged since 16:39:09); cleanly restarted via compile button at 16:48:11 for NEW-PC-S1 before running Steps 0-7 above.
