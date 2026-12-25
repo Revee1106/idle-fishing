@@ -881,3 +881,34 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 4. 仅普通提交、非强制推送规范分支。接手、固定候选、交付报告与证据分开提交，逐次独立读回完整 SHA、父链、路径、内容和关键指纹。交付在 TASK.md 追加 DELIVERY-B4-01，B4-REPORT.md 按 B4-01～10 逐项列状态与可定位证据，单列延期复验、原候选与交付 HEAD、工具链、操作、时间、命令、退出码、包体、剩余问题与同步状态。保留 evidence/b4/ 脱敏原图、对照、日志、资源与文件清单及 SHA256SUMS.txt，按远端 Git blob 复算。除隐私遮盖不修饰原图，禁止入库个人路径、账号、头像、AppID、凭证、原始私有配置、存档、缓存和包体。保留新试玩副本供负责人本机试玩，路径仅在交付回执中给出。
 5. 分列 PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP、REUSED_EVIDENCE。异常失败、超时、资源不足、同步冲突、需扩权即停报并保留现场。误删、误售、重复收益、错档、保护绕过、核心阻断按 G2 A 停受影响操作。同步异常标 GITHUB_SYNC_PENDING。额度不足保存已做、剩余、基线、证据、已用次数及同步清单，其他合格 Gemini 须获负责人另行授权并完成交接才能接续，次数不重置。无需离线包。全部必验闭合后方可报 `FE_UI_002_B4_READY_FOR_OWNER_PREVIEW`，交付即停等负责人试玩及主控复核。
 - **登记状态**　B3 阶段已接受，B3-R1-OBS-02 为 C 类延期 EVIDENCE_GAP。B4_AUTHORIZED，待新电脑 Gemini 接手。B4 接手、实施、测试、构建、延期复验及试玩均 NOT_RUN，四目标各 0/1。综合独审未启动。
+
+## HANDOFF-B4-01 · 2026-12-25 22:11 Asia/Taipei（FE-UI-002-B4 正式接手登记）
+
+- **任务 ID**：`FE-UI-002-B4`（离线收益简报与欢迎明信片、历史报告稳定阅读、设置及存档安全保护、既有挂机策略设置、权益与广告不可用提示、共用弹窗 `ConfirmDialog` 及 `B4-10` 延期项 `B3-R1-OBS-02` 独立复验）。
+- **实际模型、可见自述、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；平台实际选型：`Gemini Neon (High)`（经负责人核对确认）；可见自述：新电脑 Antigravity 宿主下的 `Gemini Neon High` 连续会话（采用平台计划/执行双阶段协议承载）。
+  - 宿主机：Windows 11 Pro x64（新开发机，已脱敏机名与盘符）；会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`。
+- **新旧角色关系、参与史及独审关系**：
+  - 依据 `ROLE-B4-01` / `B4-AUTH-01`，由上一轮新电脑 `ROLE-B3-R1-SUPPLEMENT-02` 正式转为 `FE-UI-002-B4` 唯一 UI、美术、交互、表现层实现、专项测试与交付执行者，及接手后的唯一专项写入者。
+  - 参与史：本会话已完成 `FE-UI-002-B3-R1-SUPPLEMENT-01` 交付（`ba8649680f7b7b055447ee1c8fe4371a49a23e60`），项目负责人已于 `OWNER-B3-ACCEPT-01` 正式接受 B3 视觉成果、R1 定点修复及两项补证；主控 ChatGPT（Codex 工作会话）负责范围、验收设计与本轮授权归档（`ba89420c6a877dc7e3a9158aa530b69bc6f30a92`）。旧电脑及其他模型无实施权，无并行写入者。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；设计、实现或自测执行者不得独立审核本人候选。
+- **负责人选型确认与额度状态**：负责人已核对新电脑 `Gemini Neon High` 选型，额度可用，精确余额 `UNKNOWN`。
+- **PM-002 §5 负责人确认依据**：直接引用 `ba89420c6a877dc7e3a9158aa530b69bc6f30a92` 归档的 `OWNER-B3-ACCEPT-01 / B3-R1-OBS-02 / B4-AUTH-01 / ROLE-B4-01`：负责人已确认自 `ba8649680f7b7b055447ee1c8fe4371a49a23e60` 至本次主控登记及本次 Gemini B4 接手，除本次裁决、授权及登记外未同步事项为 `NONE`。
+- **固定基线、完整交接 SHA 与现场核验**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已核验 `refs/heads/main` 与 `refs/heads/dev/fe-ui-002`，共 45 个远端 heads）；
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已从该 SHA 只读核验 `PROJECT_CONTEXT.md`、`AGENTS.md` 及治理指针）；
+  - `origin/dev/fe-ui-002` B4 授权起点：`ba89420c6a877dc7e3a9158aa530b69bc6f30a92`（单父 `ba8649680f7b7b055447ee1c8fe4371a49a23e60`）；
+  - B3 固定游戏源码及测试候选：`032a76972058225c391a597c6665d89cbe4591c8`；
+  - UI-001 原始设计固定候选：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（已从 Git 对象只读提取并实际查看 `06-offline-report.png`、`08-style-guide-sheet.png`、`DESIGN.md` §4.7–4.8 及 `ASSET_LIST.md`）；
+  - BE-009 冻结核心候选：`03c64fc6e1057c9cee8c813450d1b43b447384f4`；
+  - 工作区现场：专项工作区 `<WORKTREE_ROOT>` 已安全快进至 `ba89420c6a877dc7e3a9158aa530b69bc6f30a92`（未并入 `main`；未在旧 detached 源码目录施工），0 staged/unstaged/untracked，0 未推送提交，0 stash，无并行写入。
+- **新电脑工具链与环境约束**：
+  - 继续使用会话级隔离工具链（不改动系统全局环境）：Node.js `v24.20.0`、npm `11.4.2`、本地 TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。
+  - 吸取上一轮中断经验：PowerShell 5.1 激活脚本后显式使用 `$ErrorActionPreference = 'Continue'`，长时间构建采用独立 stdout/stderr 文件重定向及真实退出码检测，避免原生警告中断流程。
+- **权限边界、封闭白名单与构建额度**：
+  - 仅修改 `SaveAndReportsPanel.ts`、`AdsPanel.ts`、`PoliciesPanel.ts`、`ConfirmDialog.ts`、必要接线的 `MainGameShellView.ts`、追加 B4 键的 `HealingArtLoader.ts`；新增 `panels/b4/`、`resources/ui/b4/` 及必要 `.meta`；新增 `tests/frontend/fe-ui-002/` 下 B4 测试文件；追加 `TASK.md`、新增 `B4-REPORT.md` 及 `evidence/b4/`。
+  - 严禁修改 `OfflineReportPaginationHelper.ts`、`FormalAppController.ts`、其他已接受页面主体、后端核心、公共契约、规则配置、构建及验证脚本、原有测试及历史证据。
+  - 本轮四目标构建额度各 `0/1`（`wx-v1-dev`、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame`），单目标 30 分钟停查，禁止自动重试；严格保留 `PRODUCTION_UNBOUND`。
+- **待完成事项与延期复验承诺**：
+  - 改前 R1 实机截图采集 → B4 分层治愈系美术与表现层实现 → B4 专项测试与 65 项基准 + `FE-003` + `tsc` 回归 → 固定候选提交与远端读回 → 四目标单次构建与隔离验证 → `B4-10`（`B3-R1-OBS-02`）独立 T1/T2/T3/T3-POST 审计（先完成 T2 独立核验再由 IDE 打开）→ 微信三尺寸（>=15 张）与同档闭环 + Web 持久化验证 → 报告与 `SHA256SUMS.txt` 远端 blob 复算及 `DELIVERY-B4-01`。
+  - 历史 `B3-R1-OBS-02` 保持 `EVIDENCE_GAP` 不追改；本轮交付后立即停止等待负责人试玩及主控复核，不启动综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
