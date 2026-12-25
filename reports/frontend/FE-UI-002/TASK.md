@@ -767,3 +767,16 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 禁止：修改 `AquariumPanel.ts`、`CollectionPanel.ts` 或任何游戏源码、UI/美术资源、业务规则、经济/受控配置、测试代码、构建/验证脚本、历史报告原文、历史证据及已冻结候选；禁止第二次 `wx-v1-dev` 构建或执行其他三目标/全套测试/全套三尺寸截图；禁止入库真实 AppID、凭证、个人绝对路径、用户名、头像、存档、缓存及构建包；禁止启动 R2、B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
 - **构建次数已用**：**`0 / 1`**（尚未构建）。
 - **待完成事项**：提交推送本接手登记并独立远端读回 → 创建独立 detached 固定候选工作区并按锁 `npm ci` 及构建前置核验（含等待负责人完成 Cocos Creator 首次运行许可/登录确认）→ 执行唯一一次 `wx-v1-dev` 构建（`0/1 -> 1/1`）与同目录 `verify.mjs` 校验 → 创建并核验新试玩副本 T1/T2/T3 → 执行 `B3-R1-GAP-01` 微信最小补证 → 完成 `B3-R1-OBS-01` 勘误与 `evidence/b3/r1/supplement-01/` 及 `SHA256SUMS.txt` 归档 → 追加 `DELIVERY-B3-R1-SUPPLEMENT-01` 提交推送并独立远端读回 → 停止等待负责人试玩及主控复核。
+
+## B3-R1-SUPPLEMENT-AUTH-03 · 2026-12-25 16:33 Asia/Taipei（项目负责人直接追加 1 次 wx-v1-dev 补建额度）
+
+- **事件 ID / 任务 ID**：`B3-R1-SUPPLEMENT-AUTH-03` / `FE-UI-002-B3-R1-SUPPLEMENT-01`（方案 B）
+- **前序事件**：`B3-R1-SUPPLEMENT-AUTH-02`（`b333ed011203f842b758c043d92bb994cd7fa7a4`）、`HANDOFF-B3-R1-SUPPLEMENT-01`（`ece29acddf7ce32e80707c81dae0a8d2c517442a`）
+- **授权人及可核对原话**：项目负责人于本会话明确裁决：`额外授权1次`。
+- **中断原因与保留现场**：第 1 次构建（`run-20261225082704-98ae33`，额度 `1/1` 已计次）中，BE-009 同步（160 文件、`combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9`）及 Cocos Creator `3.8.8` 构建（`71,024 ms`，`staging/build/wechatgame-v1-dev` 共 526 文件，`MISSING_CLASS_HIT=False`）均已完成；随后 `build.mjs` 输出正常 Cocos 导入器警告摘要至 `stderr`，因 PowerShell 5.1 沿用激活脚本 `$ErrorActionPreference = 'Stop'` 并通过 `2>&1` 管道捕获，触发终止性 `NativeCommandError`，导致 `node.exe` 在拷贝 `output/wechatgame-v1-dev` 第 10/526 文件时中断且未写出 `records/build-record.json`。已按治理红线立即停报、未重试、未手工补拷、未自造记录，并完整保留中断现场目录备查。
+- **本次追加授权边界**：
+  - 仅额外批准 **1 次** `wx-v1-dev` 补建（累计构建额度由 `1` 调整为 `2`，当前已用 `1/2`，本次发起即消耗 `2/2`，严禁失败重试或第三次构建）。
+  - 固定源码保持 `032a76972058225c391a597c6665d89cbe4591c8`（同一干净 detached 固定候选工作区 `<DETACHED_SOURCE_WORKTREE>`），输出至仓库外独立新目录 `<EXT_RUN_ROOT>/b3-r1-new-pc-r2`；中断目录 `run-20261225082704-98ae33` 保留原样。
+  - 执行方式须在会话内重置 `$ErrorActionPreference = 'Continue'` 并通过独立 stdout/stderr 文件重定向调用 `node.exe`，避免 PowerShell 5.1 误杀进程；不修改任何仓库脚本、源码、测试、规则、配置或历史证据。
+  - 其余 `B3-R1-SUPPLEMENT-AUTH-02` 全部验收标准、文件白名单、禁止项与停止条件保持不变。
+- **归档写入者**：已获 `ROLE-B3-R1-SUPPLEMENT-02` 授权的新电脑 Antigravity `Gemini Neon High`（会话 `c62354b0-05da-4c37-8036-50519fb4dde5`），本次普通提交推送并独立远端读回后再启动补建。
