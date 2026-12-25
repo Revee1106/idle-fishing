@@ -737,3 +737,33 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 4. **B3-R1-GAP-01**。沿用上一节“两项验收与交付”第 1 项的实际操作和证据要求，使用上述新机 IDE 与经校验的新副本，单独编号新会话。一个尺寸（优先 430×900）、同一自然隔离档，完成一条真实业务拒绝后直接恢复的成功闭环。优先缸满拒绝→移回腾位→重试原鱼，或无槽购缸拒绝→合法移鱼。保留时间、视口、脱敏原图、回执、按钮、余额、鱼获归属及容量变化；不可靠切页、重载、手动刷新或刻意等待恢复。自然不可达记 NOT_RUN 并说明，异常或资产风险停报。不得拼接旧会话。
 5. **B3-R1-OBS-01 与交付**。完整沿用原第 2 项验收编号、证据分层与历史提交勘误。沿用原第 3 项白名单，仅追加 TASK.md、B3-REPORT.md 和新增 `evidence/b3/r1/supplement-01/` 内 REPORT.md、脱敏构建与验证摘要、必要截图及记录、SHA256SUMS.txt。不得入库 AppID、凭证、头像、个人路径、存档、缓存及包体。保留全过程记录，追加 DELIVERY-B3-R1-SUPPLEMENT-01。接手与交付分开普通提交，非强制推送至规范分支，逐次独立读回实际远端 SHA、父链及差异，核验新清单、历史证据与固定源码零改动。同步异常标 GITHUB_SYNC_PENDING。额度不足或需扩权，保留已做、待办、包身份、已用次数和同步清单，另行授权交接，构建次数不重置。无需离线包。
 - **登记状态**　NEW-PC-BOOTSTRAP-01 已接受，方案 B 已授权，待新机 Gemini 接手。新机本轮构建已用 0/1，校验、试玩副本及两项补证 NOT_RUN。交付即停，授权至本次交付、撤销或被替代时止。待主控复核和负责人试玩裁决，B3 整体未最终验收，后续阶段另行授权。
+
+## HANDOFF-B3-R1-SUPPLEMENT-01 · 2026-12-25 16:04 Asia/Taipei（FE-UI-002-B3-R1-SUPPLEMENT-01 新电脑跨机接手登记）
+
+- **任务 ID**：`FE-UI-002-B3-R1-SUPPLEMENT-01`（方案 B：新电脑跨机接手、固定源码单次 `wx-v1-dev` 构建与校验、新试玩副本准备、`B3-R1-GAP-01` 微信拒绝后恢复最小补证及 `B3-R1-OBS-01` 验收矩阵与历史引用勘误）。
+- **实际模型、可见自述、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；平台实际选型：`Gemini Neon (High)`（经负责人核对确认）；可见自述：新电脑 Antigravity（`2.43.1`）宿主下的 `Gemini Neon High` 新会话（执行阶段由平台计划/执行双阶段协议承载）。
+  - 宿主机：`ERICWONG`（Windows 11 Pro 25H2 Build 26200.9457 x64，仅 C/D 盘、无 E 盘）；新会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`。
+- **新旧角色关系、参与史及独审关系**：
+  - 依据 `ROLE-B3-R1-SUPPLEMENT-02` / `B3-R1-SUPPLEMENT-AUTH-02`，正式接替原公司机 `ROLE-B3-R1-SUPPLEMENT-01`（原公司机执行与写入权限终止，禁止双机并行）；担任本轮唯一补证执行者、单次构建与微信实测执行者及接手后唯一专项写入者。
+  - 参与史：本机工程恢复 `NEW-PC-BOOTSTRAP-01` 由 DeepSeek Harness（可见标识 `deepseek-flash`，精确子版本及额度 `UNKNOWN`）完成，仅执行只读环境恢复与依赖安装，未代记接手、未提交、未推送、未构建、未试玩，恢复职责已结束；本会话为新电脑首次接手，无并行写入者。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；执行者自测、补证与归档均不替代独立审核。
+- **负责人选型确认与额度状态**：负责人已核对新电脑 `Gemini Neon High` 选型，额度可用，精确余额 `UNKNOWN`。
+- **PM-002 §5 负责人确认依据**：直接引用 `b333ed011203f842b758c043d92bb994cd7fa7a4` 归档的 `OWNER-NEW-PC-BOOTSTRAP-01 / B3-ENV-02 / ROLE-B3-R1-SUPPLEMENT-02 / B3-R1-SUPPLEMENT-AUTH-02`：负责人已接受新电脑工程恢复并批准方案 B；确认自 `54949d1a825014a9cd8954dd9988f3ab6a6a2152` 至主控归档及本次新电脑 Gemini 接手，除本次工程恢复、授权及登记外未同步事项为 `NONE`。
+- **固定基线、完整交接 SHA 与现场核验**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（全部 45 个远端 heads 已核验）；
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已从该 SHA 只读恢复 `PROJECT_CONTEXT.md`、`AGENTS.md`、`DEVELOPMENT_STATUS.md`、`DEVELOPMENT_PLAN.md`、`DECISIONS.md`、`ISSUES.md`、`DECISION_LEDGER.md` 及 `PM-002/GOVERNANCE_PROTOCOL.md`，核实 §5.0 持久指针 `FE-UI-002 -> dev/fe-ui-002 -> reports/frontend/FE-UI-002/TASK.md`）；
+  - 固定 R1 游戏源码及测试候选：`032a76972058225c391a597c6665d89cbe4591c8`；
+  - R1 原交付：`f4b4a08a32d1a390ae2b70eba0ded4b6f68480da`；
+  - 上一笔授权 HEAD：`54949d1a825014a9cd8954dd9988f3ab6a6a2152`；
+  - 本次授权 HEAD（已安全快进）：`b333ed011203f842b758c043d92bb994cd7fa7a4`（单父链 `b333ed01 -> 54949d1a -> f4b4a08a -> 032a7697` 核验通过；相对固定源码 `032a7697` 仅 22 个报告与证据文件差异，`apps/`、`packages/`、`config/`、`tests/` 零差异）；
+  - 工作区现场：主仓（`main @ 3845f911`）与专项工作区 `<WORKTREE_ROOT>`（`dev/fe-ui-002`，上游 `origin/dev/fe-ui-002`）均干净，0 staged/unstaged/untracked，0 未推送提交，0 stash，无并行写入，D 盘可用空间约 `641.43 GB`。
+- **新电脑工具链与环境差异**：
+  - 会话级激活项目独立工具链（未改动系统全局环境）：Node.js `v24.20.0`、npm `11.4.2`、项目本地 TypeScript `5.9.3`、Cocos Creator `3.8.8`（通过会话变量 `COCOS_CREATOR_EXE` 指定）、Python `3.13.18` / Pillow `12.2.0` 独立虚拟环境；系统默认 Node `v26.15.1` / npm `11.21.3` 保留未使用；Git `2.56.1.windows.2`（系统 `core.autocrlf=true`，网络操作按需使用命令级 `-c http.version=HTTP/1.1`，不改全局网络或换行配置）。
+  - 微信开发者工具：本机实际版本 **`2.02.2612242`**（已获 `B3-ENV-02` 批准用于本轮实测），与原公司机 `2.01.2510280` 及历史家机 `2.02.2612010 Stable` 分列并存，**不推定等效**。
+- **原副本缺失情况**：`OLD_MACHINE_PLAYABLE_COPY_MISSING`（新机无 E 盘及原公司机仓库外副本 `run-20261222064756-75220c`，不推断旧机文件丢失；历史 526 文件及 `bundleDigestSha256=07e4f55daafaf44502b9510b04e635fb900bcbc2b0968113912ad589973ab0cb` 仅作对照）。
+- **本轮工作范围、白名单与禁止事项**：
+  - 允许：基于 `032a7697` 创建独立本地 detached worktree（`<DETACHED_SOURCE_WORKTREE>`）独立 `npm ci`，核验构建前置条件后执行唯一一次 `wx-v1-dev` 构建（输出至 `<EXT_RUN_ROOT>/b3-r1-new-pc`）及同目录 `verify.mjs` 校验；创建并核验仓库外 `devtools-project` 副本 T1/T2/T3；在微信开发者工具 `2.02.2612242` 完成 `B3-R1-GAP-01`（单尺寸优先 `430×900`、单一自然隔离档、真实业务拒绝后直接恢复闭环）；完成 `B3-R1-OBS-01` 验收矩阵编号与历史证据引用勘误；仅在专项工作区追加 `reports/frontend/FE-UI-002/{TASK.md,B3-REPORT.md}` 并新增 `reports/frontend/FE-UI-002/evidence/b3/r1/supplement-01/`。
+  - 禁止：修改 `AquariumPanel.ts`、`CollectionPanel.ts` 或任何游戏源码、UI/美术资源、业务规则、经济/受控配置、测试代码、构建/验证脚本、历史报告原文、历史证据及已冻结候选；禁止第二次 `wx-v1-dev` 构建或执行其他三目标/全套测试/全套三尺寸截图；禁止入库真实 AppID、凭证、个人绝对路径、用户名、头像、存档、缓存及构建包；禁止启动 R2、B4、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+- **构建次数已用**：**`0 / 1`**（尚未构建）。
+- **待完成事项**：提交推送本接手登记并独立远端读回 → 创建独立 detached 固定候选工作区并按锁 `npm ci` 及构建前置核验（含等待负责人完成 Cocos Creator 首次运行许可/登录确认）→ 执行唯一一次 `wx-v1-dev` 构建（`0/1 -> 1/1`）与同目录 `verify.mjs` 校验 → 创建并核验新试玩副本 T1/T2/T3 → 执行 `B3-R1-GAP-01` 微信最小补证 → 完成 `B3-R1-OBS-01` 勘误与 `evidence/b3/r1/supplement-01/` 及 `SHA256SUMS.txt` 归档 → 追加 `DELIVERY-B3-R1-SUPPLEMENT-01` 提交推送并独立远端读回 → 停止等待负责人试玩及主控复核。
