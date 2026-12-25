@@ -912,3 +912,27 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - **待完成事项与延期复验承诺**：
   - 改前 R1 实机截图采集 → B4 分层治愈系美术与表现层实现 → B4 专项测试与 65 项基准 + `FE-003` + `tsc` 回归 → 固定候选提交与远端读回 → 四目标单次构建与隔离验证 → `B4-10`（`B3-R1-OBS-02`）独立 T1/T2/T3/T3-POST 审计（先完成 T2 独立核验再由 IDE 打开）→ 微信三尺寸（>=15 张）与同档闭环 + Web 持久化验证 → 报告与 `SHA256SUMS.txt` 远端 blob 复算及 `DELIVERY-B4-01`。
   - 历史 `B3-R1-OBS-02` 保持 `EVIDENCE_GAP` 不追改；本轮交付后立即停止等待负责人试玩及主控复核，不启动综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+
+
+## DELIVERY-B4-01 · 2026-12-25 23:32 Asia/Taipei（FE-UI-002-B4 正式交付登记）
+
+- **交付状态**：**`FE_UI_002_B4_READY_FOR_OWNER_PREVIEW`**（仅表示 B4 必验项、四目标构建隔离验证、`B4-10` 独立复验与脱敏证据已就绪，待负责人本机试玩与主控复核；未启动综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布）。
+- **完整提交链（`dev/fe-ui-002`）**：
+  - B4 授权起点：`ba89420c6a877dc7e3a9158aa530b69bc6f30a92`（单父 `ba8649680f7b7b055447ee1c8fe4371a49a23e60`）
+  - Commit 1（`HANDOFF-B4-01`）：`64d315d41ee79751bee3dad6421d2081eefff60c`
+  - Commit 2（固定 B4 源码、美术与测试候选）：**`2b229b80cca74f16051b5d81e99b7f2b76bcbd25`**（58 个白名单文件，+4410/-586）
+  - Commit 3（本笔 `DELIVERY-B4-01`、`B4-REPORT.md` 与 `evidence/b4/`）：完整 SHA 由推送后远端独立读回回执给出（单父 `2b229b80cca74f16051b5d81e99b7f2b76bcbd25`）。
+- **执行角色与工具链**：新电脑 Antigravity `Gemini Neon High`（`ROLE-B4-01`，会话 `c62354b0-05da-4c37-8036-50519fb4dde5`）；锁定工具链 Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。综合独审仍为 `UNASSIGNED`。
+- **工程与验收结果**：
+  - 真实 Cocos Creator 3.8.8 `cc.d.ts` `tsc` 类型检查：`EXIT_CODE=0`，`160` 文件、`0` 错误（覆盖全部 9 个 B4 `.ts` 模块）。
+  - 七组自动化测试：**`78/78 PASS`**（`fe-ui-001` 33/33、`fe-ui-002-a` 3/3、`b1` 5/5、`b2` 9/9、`b3` 15/15、新增 `b4` 7/7、`fe-003` 6/6）。
+  - 四目标单次构建与来源隔离校验（配额各 **`1/1`**，全部 **`OVERALL: PASS`**）：
+    - `wx-v1-dev`：`run-20261225142610-6f2968`，`583` 文件 / `6,481,599 B`（主包 `2,844,890 B`，`resources` `3,636,709 B`），`digest=60283e235e1c831c48738ae29cfc5ded8ff859c4ac6b23a4de790582d2f686df`，`17/17` 正例 + `12/12` 静态 + `NEG-01/02/03 REJECTED`。
+    - `web-mobile-fe003-dev`：`578` 文件 / `6,560,664 B`，`digest=41f9a714c80e4f99bfb845719e1ac07fac36609d9edbd455ca034ecb26bff04c`。
+    - `web-mobile`（`PRODUCTION_UNBOUND`）：`578` 文件 / `6,538,893 B`，`digest=fbc93f9728f66b2f779eae8a310945e41113ff897242332a889e7a765c5c7227`。
+    - `wechatgame`（`PRODUCTION_UNBOUND`）：`590` 文件 / `6,470,478 B`（主包 `2,831,172 B`，`resources` `3,636,709 B`，`spike-pack` `2,597 B`），`digest=5ce5cbd66b0a93241d13f84c6867cceb86edb8379ec8bc72d6f07837be823b5b`，`WeChat Audit 10/10 PASS`。
+  - 微信三尺寸与 `B4-08` 同档闭环：`430×900`、`360×640`、`320×568` 共 15 类必拍原图及关键态齐备，真实 `wx.onHide()` → 场景 `1001` `wx.onShow()` 离线简报（`+982 金 (+982/-0)`、只读收下无重发）、危险删除外侧遮罩零穿透、全程 **`Errors: 0`**；独立 `web-mobile-fe003-dev` 刷新重开通过（`INITIALIZING` 安全停显 → `Lv.5 · 400 金` / `物理rev=12` / 1 份离线简报）。
+  - `B4-10`（`B3-R1-OBS-02` 延期项独立复验）：`T1` `583/583` → 独立 `T2`（`ideOpenedYet=false`）`582/583`（仅 `project.config.json` `appid` 键变化）→ `T3` `582/583` → `T3-POST` `582/583`（游戏代码与资源 100% 字节一致）；历史 `B3-R1-OBS-02` `EVIDENCE_GAP` 原样保留不追改。
+- **报告与证据**：正式报告见 [B4-REPORT.md](B4-REPORT.md)，脱敏证据及纯 LF 独立清单见 [evidence/b4/SHA256SUMS.txt](evidence/b4/SHA256SUMS.txt)。
+- **遗留观察项**：`RepSubSummary` 长 UUID 在更宽 Web 视口右端轻微紧贴 `上一份` 按钮（非阻塞视觉观察项，已记录于 `B4-REPORT.md`）；`debug.log` 为微信开发者工具 `2.02.2612242 Nightly` 启动生成的 Electron 诊断警告日志（已核源、未入库）。
+- **停止声明**：交付即停，保留新电脑已验证微信试玩副本供负责人试玩，等待主控复核。
