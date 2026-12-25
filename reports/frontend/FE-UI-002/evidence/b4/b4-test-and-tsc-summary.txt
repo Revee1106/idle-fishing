@@ -1,0 +1,52 @@
+FE-UI-002-B4 类型检查与七组自动化测试汇总（固定候选 2b229b80cca74f16051b5d81e99b7f2b76bcbd25）
+=====================================================================================
+TOOLCHAIN: Node.js v24.20.0 | npm 11.4.2 | TypeScript 5.9.3 | Cocos Creator 3.8.8
+BE009_FROZEN_SHA=03c64fc6e1057c9cee8c813450d1b43b447384f4
+BE009_COMBINED_MANIFEST_SHA256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+BE009_INPUT_DIGEST_SHA256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+CONTRACTS_DIST_INDEX_DTS_SHA256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+
+[TypeScript Typecheck]
+command_real_cc=node node_modules/typescript/bin/tsc -p <TEMP_TSCONFIG_REAL_CC> --noEmit --listFiles (referencing real Cocos Creator 3.8.8 temp/declarations/cc.d.ts)
+exit_code=0 files_checked=160 errors=0
+all_9_b4_ts_covered=true (HealingArtLoader.ts, B4LayoutSpec.ts, B4ReportFormatters.ts, B4Components.ts, ConfirmDialog.ts, AdsPanel.ts, PoliciesPanel.ts, SaveAndReportsPanel.ts, MainGameShellView.ts)
+note_repo_tsconfig=直接运行 apps/game-client/tsconfig.typecheck.json 在本专项工作区仅报缺少未初始化的 temp/declarations/cc.d.ts；不修改仓库 tsconfig，采用临时配置指向真实 Creator 3.8.8 cc.d.ts 完成完整类型校验，并经四目标真实 Cocos 构建二次印证。
+
+[Automated Test Suites — Total 78/78 PASS]
+1. tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs         | exit=0 | 33/33 PASS | 6 suites | 1511.0 ms (incl. C-T01..C-T07, CR1-T01..CR1-T07)
+2. tests/frontend/fe-ui-002/run-fe-ui-002-tests.mjs         | exit=0 |  3/3  PASS | 1 suite  | 1125.8 ms
+3. tests/frontend/fe-ui-002/run-fe-ui-002-b1-tests.mjs      | exit=0 |  5/5  PASS | 1 suite  |  869.3 ms
+4. tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs      | exit=0 |  9/9  PASS | 1 suite  | 1061.6 ms
+5. tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs      | exit=0 | 15/15 PASS | 3 suites | 2538.2 ms (incl. B3-SUPP-03, B3-R1-01, B3-R1-02)
+6. tests/frontend/fe-ui-002/run-fe-ui-002-b4-tests.mjs (r3) | exit=0 |  7/7  PASS | 1 suite  | 1999.7 ms (B4-T01..B4-T07)
+7. tests/frontend/fe-003/run-fe003-tests.mjs                | exit=0 |  6/6  PASS | 2 suites | 1785.7 ms
+
+BASELINES_65_OF_65_PASS=true (33+3+5+9+15=65)
+B4_NEW_TESTS_7_OF_7_PASS=true
+FE003_SAVE_REGRESSION_6_OF_6_PASS=true
+GRAND_TOTAL=78/78 PASS (0 FAIL, 0 SKIPPED, 0 CANCELLED)
+
+[B4 Test Details (r3)]
+- B4-T01 (B4-02): exact BigInt signed net gold, real-only highlights, read-only acknowledge & once-per-save-per-report welcome tracker (5.5ms) PASS
+- B4-T02 (B4-03): real BE-009 engine with 4 reports — >=10s stopped reading & active fishing ticks stay locked with zero commands (532.4ms) PASS
+- B4-T03 (B4-04): collapsible diagnostics default collapsed, always-visible risk warnings, mandatory safety preemption & corrupt drift (77.5ms) PASS
+- B4-T04 (B4-05): isolated delete token flow, double-click <= 1, cancel clears challenge, DELETED never auto-creates, explicit new generation (278.0ms) PASS
+- B4-T05 (B4-06): PoliciesPanel draft/order/re-entrancy/reject & AdsPanel BE-010 paused honesty (83.8ms) PASS
+- B4-T06 (B4-07): shared ConfirmDialog anti-double-click, replacement invalidation, destroy safety & ALL consumer flows (204.5ms) PASS
+- B4-T07 (B4-01 / B4-09): B4 art resource manifest, global UUID uniqueness, byte budget & zero forbidden tokens (51.1ms) PASS
+
+[Key Preserved Assertions]
+✔ CR1-T01 (CR1-01): complete pagination across 0/1/3/4/7/10/25/53 reports without ShellViewState truncation or exceeding page limit (41.0395ms)
+✔ CR1-T02 (CR1-02): multi-page navigation, in-page prev/next, detail modal fidelity, and voluntary return to first page (0.9449ms)
+✔ CR1-T03 (CR1-03): reading position stays locked on older report across continuous global revision, ticker ticks, art refreshes, and 4 real BE-009 reports (292.0327ms)
+✔ CR1-T04 (CR1-04): bounded STALE_REVISION retry, mixed-revision rejection, anomalous/failed page fail-closed, and explicit stale-fallback labeling (4.3457ms)
+✔ CR1-T05 (CR1-05): handles report insertion, retention eviction with detail auto-close, and same-ID field updates (0.7936ms)
+✔ CR1-T06 (CR1-06): save identity isolation across real delete-cancel, FROZEN recovery, delete -> new generation, and unreadable states (367.1513ms)
+✔ CR1-T07 (CR1-07): strict read-only guarantee — zero business commands and unchanged assets on 4 real reports (166.9446ms)
+✔ C-T01 (C-V01 AquariumPanel): tank buy confirm/cancel, move fish in/out, upgrade confirm, and illegal rejections (255.7909ms)
+✔ C-T02 (C-V02 CollectionPanel): hidden species/achievement exclusion, complex progress honesty, record history, and STALE_REVISION pagination reset (20.8701ms)
+✔ C-T03 (C-V03 StatsPanel): real ALLOCATE, FREE/GOLD RESET with ConfirmDialog cancel/confirm & unavailable ad reset (144.3716ms)
+✔ C-T04 (C-V04 PoliciesPanel): draft vs live separation, discard, preserving untouched custom rules, and SET_POLICIES persistence (50.1994ms)
+✔ C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and revision-stable historical reading under STALE_REVISION retry (22.4754ms)
+✔ C-T06 (C-V06 SaveAndReportsPanel Save Security): FROZEN standard recovery, TX_STATE_CORRUPT verbatim confirm & drift hide, two-step delete & startNewGame (245.1887ms)
+✔ C-T07 (C-V07 AdsPanel & C-V08 Isolation): BE-010 disabled states, non-blocking beginner tips, FakeAd protocol handoff without reward, & zero forbidden tokens (51.8025ms)

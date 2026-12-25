@@ -1,0 +1,61 @@
+FE-UI-002-B4 四目标单次构建与来源隔离验证汇总
+================================================
+FIXED_SOURCE_CANDIDATE_SHA=2b229b80cca74f16051b5d81e99b7f2b76bcbd25
+PREV_R1_SOURCE_SHA=032a76972058225c391a597c6665d89cbe4591c8
+COCOS_CREATOR=3.8.8 (exeShaMatch=true)
+NODE=v24.20.0 | NPM=11.4.2 | TYPESCRIPT=5.9.3
+BE009_FROZEN_SHA=03c64fc6e1057c9cee8c813450d1b43b447384f4
+BE009_COMBINED_MANIFEST_SHA256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+QUOTA_USED=wx-v1-dev:1/1, web-mobile-fe003-dev:1/1, web-mobile:1/1, wechatgame:1/1
+WORKSPACE_CLEAN_AFTER_ALL_4_BUILDS=true
+
+[1. wx-v1-dev] (1/1)
+runId=run-20261225142610-6f2968
+runsRoot=<EXT_RUN_ROOT>/b4
+windowLocal=2026-12-25T22:26:09+08:00 -> 2026-12-25T22:28:31+08:00 (startedAtUtc=2026-12-25T14:26:10.108Z finishedAtUtc=2026-12-25T14:28:30.372Z)
+buildExitCode=0 buildDurationS=141.1 (internal totalDurationMs=140263)
+verifyExitCode=0 verifyDurationS=12.1 verifyOverall=PASS
+files=583 (vs R1 526, +57)
+mainBytes=2844890 (vs R1 2824336, +20554)
+resourcesSubpackageBytes=3636709 (vs R1 3377973, +258736)
+otherSubpackageBytes=0
+totalBytes=6481599 (vs R1 6202309, +279290)
+bundleDigestSha256=60283e235e1c831c48738ae29cfc5ded8ff859c4ac6b23a4de790582d2f686df
+repoInputs=731 digest=b5ddd9f43f995d2ade2828b203a8bf61ef7da5670f9a98a0a787321c582ad2fc
+stagingAssets=711 digest=81deff713e1863a3ff7110cc8e504fbddee3992401cb82b7acd4653ddc016ae6
+staticChecks=12/12 PASS
+negativeControls=NEG-01-tampered-output-copy:REJECTED, NEG-02-wrong-target-wechatgame:REJECTED, NEG-03-tampered-record-digest:REJECTED (PASS)
+positiveChecks=17/17 PASS
+
+[2. web-mobile-fe003-dev] (1/1)
+windowLocal=2026-12-25T22:28:55+08:00 -> 2026-12-25T22:32:20+08:00 (builtAtUtc=2026-12-25T14:32:17.765Z)
+buildExitCode=0 buildDurationS=204.6
+verifyExitCode=0 verifyDurationS=2.0 verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+files=578 (vs R1 521, +57)
+totalBytes=6560664 (vs R1 6300912, +259752)
+bundleDigestSha256=41f9a714c80e4f99bfb845719e1ac07fac36609d9edbd455ca034ecb26bff04c
+
+[3. web-mobile] (1/1, PRODUCTION_UNBOUND)
+windowLocal=2026-12-25T22:32:22+08:00 -> 2026-12-25T22:34:23+08:00 (builtAtUtc=2026-12-25T14:34:21.316Z)
+buildExitCode=0 buildDurationS=120.8
+verifyExitCode=0 verifyDurationS=2.0 verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+files=578 (vs R1 521, +57)
+totalBytes=6538893 (vs R1 6279135, +259758)
+bundleDigestSha256=fbc93f9728f66b2f779eae8a310945e41113ff897242332a889e7a765c5c7227
+productionUnboundPreserved=true
+
+[4. wechatgame] (1/1, PRODUCTION_UNBOUND)
+windowLocal=2026-12-25T22:34:25+08:00 -> 2026-12-25T22:36:25+08:00 (builtAtUtc=2026-12-25T14:36:22.848Z)
+buildExitCode=0 buildDurationS=119.8
+verifyExitCode=0 verifyDurationS=3.0 verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+files=590 (vs R1 533, +57)
+mainBytes=2831172 (vs R1 2810627, +20545)
+resourcesSubpackageBytes=3636709 (vs R1 3377973, +258736)
+spikePackBytes=2597 (vs R1 2597, +0)
+totalBytes=6470478 (vs R1 6191197, +279281)
+bundleDigestSha256=5ce5cbd66b0a93241d13f84c6867cceb86edb8379ec8bc72d6f07837be823b5b
+wechatAudit=10/10 PASS
+productionUnboundPreserved=true
+
+NOTE: 全部构建使用 PowerShell 5.1 独立 stdout/stderr 文件重定向及真实进程退出码检测，未将正常 Cocos 导入器警告误判为失败。
+NOTE: 文件数 +57 对应 19 张 PNG 及其 Cocos 导入产物（json/png/atlas 拆分）；resources 分包增量 +258,736 B 主要来自 19 张 B4 PNG（219,743 B）及对应元数据/清单；主包增量约 +20.1 KiB 来自 B4 表现层模块。
