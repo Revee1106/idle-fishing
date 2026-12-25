@@ -164,7 +164,26 @@ export type HealingArtKey =
   | 'col_v2_spec_card_undisc'
   | 'col_v2_rec_row'
   | 'col_v2_rec_row_sel'
-  | 'col_v2_trophy_banner';
+  | 'col_v2_trophy_banner'
+  | 'b4_report_crest'
+  | 'b4_postcard_frame'
+  | 'b4_pill_well'
+  | 'b4_pill_highlight'
+  | 'b4_card_cream'
+  | 'b4_card_danger'
+  | 'b4_dialog_frame'
+  | 'b4_icon_fish'
+  | 'b4_icon_star'
+  | 'b4_icon_coin'
+  | 'b4_icon_basket'
+  | 'b4_icon_clock'
+  | 'b4_icon_sparkle'
+  | 'b4_icon_shield_ok'
+  | 'b4_icon_shield_warn'
+  | 'b4_icon_danger'
+  | 'b4_icon_ad_locked'
+  | 'b4_icon_tips'
+  | 'b4_icon_postcard';
 
 const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   bg_pond_scene: 'ui/bg/bg_pond_scene/spriteFrame',
@@ -324,6 +343,25 @@ const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   col_v2_rec_row: 'ui/collection-v2/kit/col_v2_rec_row/spriteFrame',
   col_v2_rec_row_sel: 'ui/collection-v2/kit/col_v2_rec_row_sel/spriteFrame',
   col_v2_trophy_banner: 'ui/collection-v2/kit/col_v2_trophy_banner/spriteFrame',
+  b4_report_crest: 'ui/b4/bg/b4_report_crest/spriteFrame',
+  b4_postcard_frame: 'ui/b4/kit/b4_postcard_frame/spriteFrame',
+  b4_pill_well: 'ui/b4/kit/b4_pill_well/spriteFrame',
+  b4_pill_highlight: 'ui/b4/kit/b4_pill_highlight/spriteFrame',
+  b4_card_cream: 'ui/b4/kit/b4_card_cream/spriteFrame',
+  b4_card_danger: 'ui/b4/kit/b4_card_danger/spriteFrame',
+  b4_dialog_frame: 'ui/b4/kit/b4_dialog_frame/spriteFrame',
+  b4_icon_fish: 'ui/b4/icons/b4_icon_fish/spriteFrame',
+  b4_icon_star: 'ui/b4/icons/b4_icon_star/spriteFrame',
+  b4_icon_coin: 'ui/b4/icons/b4_icon_coin/spriteFrame',
+  b4_icon_basket: 'ui/b4/icons/b4_icon_basket/spriteFrame',
+  b4_icon_clock: 'ui/b4/icons/b4_icon_clock/spriteFrame',
+  b4_icon_sparkle: 'ui/b4/icons/b4_icon_sparkle/spriteFrame',
+  b4_icon_shield_ok: 'ui/b4/icons/b4_icon_shield_ok/spriteFrame',
+  b4_icon_shield_warn: 'ui/b4/icons/b4_icon_shield_warn/spriteFrame',
+  b4_icon_danger: 'ui/b4/icons/b4_icon_danger/spriteFrame',
+  b4_icon_ad_locked: 'ui/b4/icons/b4_icon_ad_locked/spriteFrame',
+  b4_icon_tips: 'ui/b4/icons/b4_icon_tips/spriteFrame',
+  b4_icon_postcard: 'ui/b4/icons/b4_icon_postcard/spriteFrame',
 };
 
 export function resolveSpeciesArtKey(speciesId: string): HealingArtKey {

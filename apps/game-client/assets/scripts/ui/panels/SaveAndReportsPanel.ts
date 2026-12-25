@@ -1,16 +1,22 @@
 /**
- * FE-UI-001 Fresh Healing Illustration Offline Reports & Save Safety Panel (Checkpoint C / C-V05 & C-V06).
+ * FE-UI-001 / FE-UI-002 B4 Healing Postcard Offline Reports & Save Safety Panel.
  *
- * Strictly bound to `persistence()`, `reports(req)`, `recoverSave`, `requestDelete`,
- * `confirmDelete`, `clearDeleteChallenge`, and `startNewGame`:
- * - Top card (`OfflineReportsCard`): illustrated read-only Offline Fishing Report with duration breakdown,
- *   yields, report gold vs real-time player gold, bait overflow, empty state, and pagination (`limit: 3`).
- *   Viewing or closing NEVER recalculates or double-grants rewards.
- * - Bottom card (`PersistenceCard`): authentic PersistenceView & RunState guidance with zero loss of real
- *   risk semantics; preserves `recoverStandard`, verbatim `corruptMarkerPreview.confirmation` + drift
- *   reconfirmation/auto-hide, strict 2-step `requestDelete`/`confirmDelete`/`clearDeleteChallenge`, and
- *   explicit `DELETED + DELETED` `startNewGame()`.
- * - Preserves 100% of FE-002/FE-003 button names and `getSummarySnapshot()` keys.
+ * Strictly bound to `persistence()`, `reports(req)`, `recoverStandard`,
+ * `confirmCorruptMarkerRecovery`, `requestDelete`, `confirmDelete`,
+ * `clearDeleteChallenge`, and `startNewGame`:
+ * - Top card (`OfflineReportsCard`): UI-001 `06-offline-report.png` stitched cream
+ *   postcard with sunrise-bobber botanical crest, 3 duration pills, 2x2 illustrated
+ *   yield grid with exact BigInt signed net gold (zero double-counting of auto-sale
+ *   or fish reference valuation), real-only highlights, read-only "收下简报" dismiss,
+ *   honest BE-010 paused footer, and full C-R1 pagination/anchoring/identity isolation
+ *   via unmodified `OfflineReportPaginationHelper.ts`.
+ * - Bottom card (`PersistenceCard`): authentic save status (`READY`/`INITIALIZING`/
+ *   `FROZEN`/`DELETED`/`PRODUCTION_UNBOUND`), explicit WeChat temporary-save notice,
+ *   always-visible risk warnings on abnormal states, collapsible technical diagnostics
+ *   (collapsed by default), `localSafetyActionInFlight` double-click guards,
+ *   `isSafety: true` danger confirmations, verbatim `corruptMarkerPreview.confirmation`,
+ *   drift auto-hide, and 2-step delete token lifecycle.
+ * - Zero forbidden dev/hidden tokens; preserves 100% of existing node names & snapshot keys.
  */
 import { HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
 import type { Id, OfflineReport } from '@idle-fishing/contracts';
@@ -29,14 +35,19 @@ import {
   createLayoutContainer,
   createUiNode,
 } from '../CodeFirstFactory';
-import { HEALING_COLORS, localizeKey } from '../GameTheme';
+import { HEALING_COLORS } from '../GameTheme';
 import {
   PANEL_HEIGHT,
   PANEL_WIDTH,
   type GamePanel,
   type PanelHostContext,
 } from './PanelTypes';
-import type { HealingArtLoader } from './ui-kit/HealingArtLoader';
+import type { HealingArtKey, HealingArtLoader } from './ui-kit/HealingArtLoader';
+import {
+  applyHealingSprite,
+  createHealingButton,
+  type HealingButtonHandle,
+} from './ui-kit/HealingComponents';
 import {
   collectAllOfflineReports,
   DEFAULT_REPORT_DISPLAY_PAGE_SIZE,
@@ -50,16 +61,29 @@ import {
   type ReportScanFailure,
 } from './OfflineReportPaginationHelper';
 import {
-  applyHealingSprite,
-  createHealingButton,
-  createHealingCard,
-  type HealingButtonHandle,
-  type HealingCardHandle,
-} from './ui-kit/HealingComponents';
+  createB4Card,
+  createB4Icon,
+  createB4StitchDivider,
+  type B4CardHandle,
+  type B4IconBadgeHandle,
+} from './b4/B4Components';
+import { B4_COLORS, B4_LAYOUT } from './b4/B4LayoutSpec';
+import {
+  buildRealHighlightsSummary,
+  buildReportDetailBody,
+  computeSignedNetGold,
+  formatBaitOverflowSummary,
+  formatBaitUsedSummary,
+} from './b4/B4ReportFormatters';
 
 function shortHash(v: string | null | undefined): string {
   if (!v) return '无';
   return v.length <= 16 ? v : `${v.slice(0, 16)}...`;
+}
+
+export interface SaveAndReportsPanelOptions {
+  /** Read-only callback invoked when user clicks "收下简报" (zero business commands). */
+  readonly onAcknowledgeReport?: (identityKey: string | null, reportId: Id | null) => void;
 }
 
 export class SaveAndReportsPanel implements GamePanel {
@@ -67,10 +91,11 @@ export class SaveAndReportsPanel implements GamePanel {
   readonly node: Node;
   private readonly ctx: PanelHostContext;
   private readonly artLoader: HealingArtLoader | null;
+  private readonly onAcknowledgeReport: ((identityKey: string | null, reportId: Id | null) => void) | null;
 
-  // Top Section: Offline Reports (C-V05)
-  private readonly reportCard: HealingCardHandle;
-  private readonly reportIconSprite: Sprite;
+  // Top Section: UI-001 Stitched Postcard Offline Reports
+  private readonly reportCard: B4CardHandle;
+  private readonly reportCrestSprite: Sprite;
   private readonly reportTitleLabel: Label;
   private readonly btnReportsFirst: HealingButtonHandle;
   private readonly btnReportsNext: HealingButtonHandle;
@@ -80,25 +105,29 @@ export class SaveAndReportsPanel implements GamePanel {
   private readonly btnInspectDetail: HealingButtonHandle;
 
   private readonly reportContentNode: Node;
-  private readonly durWells: HealingCardHandle[] = [];
+  private readonly durWells: B4CardHandle[] = [];
   private readonly durLabels: Label[] = [];
-  private readonly yieldWells: HealingCardHandle[] = [];
-  private readonly yieldSprites: Sprite[] = [];
+  private readonly yieldWells: B4CardHandle[] = [];
+  private readonly yieldIcons: B4IconBadgeHandle[] = [];
   private readonly yieldLabels: Label[] = [];
   private readonly reportOverflowLabel: Label;
+  private readonly btnAcknowledge: HealingButtonHandle;
   private readonly reportFooterLabel: Label;
 
   private readonly reportEmptyNode: Node;
-  private readonly emptyBobberSprite: Sprite;
+  private readonly emptyArtIcon: B4IconBadgeHandle;
   private readonly reportEmptyLabel: Label;
 
-  // Bottom Section: Save State, Controlled Recovery, Delete & New Game (C-V06)
-  private readonly persistenceCard: HealingCardHandle;
-  private readonly settingsIconSprite: Sprite;
-  private readonly persistStatusBadge: HealingCardHandle;
+  // Bottom Section: Save State, Risk Warnings, Collapsible Diagnostics & Safe Actions
+  private readonly persistenceCard: B4CardHandle;
+  private readonly settingsIcon: B4IconBadgeHandle;
+  private readonly persistStatusBadge: B4CardHandle;
   private readonly persistStatusBadgeLabel: Label;
-  private readonly persistDetailWell: HealingCardHandle;
+  private readonly btnToggleDiag: HealingButtonHandle;
+  private readonly persistDetailWell: B4CardHandle;
   private readonly persistenceBody: Label;
+  private readonly persistRiskBanner: B4CardHandle;
+  private readonly persistRiskLabel: Label;
   private readonly btnRecoverStd: HealingButtonHandle;
   private readonly btnConfirmCorrupt: HealingButtonHandle;
   private readonly btnDeleteSave: HealingButtonHandle;
@@ -131,18 +160,23 @@ export class SaveAndReportsPanel implements GamePanel {
   private activeReportDetailReportFp: string | null = null;
   private lastState: ShellViewState | null = null;
   private activeCorruptDialogPreviewKey: string | null = null;
+
+  private diagnosticsExpanded = false;
+  private localSafetyActionInFlight = false;
+  private acknowledgedKey: string | null = null;
   private unsubArt: (() => void) | null = null;
   private disposed = false;
 
-  constructor(ctx: PanelHostContext) {
+  constructor(ctx: PanelHostContext, options: SaveAndReportsPanelOptions = {}) {
     this.ctx = ctx;
     this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
+    this.onAcknowledgeReport = options.onAcknowledgeReport ?? null;
     this.node = createUiNode('SaveAndReportsPanel', PANEL_WIDTH, PANEL_HEIGHT);
 
     const { node: col, layout: colLayout } = createLayoutContainer(
       'SaveReportsCol',
       PANEL_WIDTH - 16,
-      PANEL_HEIGHT - 16,
+      PANEL_HEIGHT - 12,
       'VERTICAL',
       8,
       4,
@@ -151,134 +185,149 @@ export class SaveAndReportsPanel implements GamePanel {
     this.node.addChild(col);
 
     // =========================================================================
-    // 1. Offline Fishing Reports Card (426 px)
+    // 1. Offline Fishing Reports Stitched Postcard (472 px)
     // =========================================================================
-    this.reportCard = createHealingCard('OfflineReportsCard', 676, 426, ctx.assets, this.artLoader, 'CREAM');
+    this.reportCard = createB4Card(
+      'OfflineReportsCard',
+      B4_LAYOUT.cardWidth,
+      472,
+      ctx.assets,
+      this.artLoader,
+      'POSTCARD'
+    );
 
-    const rIconNode = createUiNode('RepHeaderIcon', 32, 32);
-    rIconNode.setPosition(-306, 186, 0);
-    this.reportIconSprite = rIconNode.addComponent(Sprite);
-    this.reportIconSprite.type = Sprite.Type.SIMPLE;
-    this.reportIconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    // Sunrise + bobber + botanical wreath crest medallion (06-offline-report.png)
+    const crestNode = createUiNode('RepHeaderCrest', 112, 70);
+    crestNode.setPosition(-258, 190, 0);
+    this.reportCrestSprite = crestNode.addComponent(Sprite);
+    this.reportCrestSprite.type = Sprite.Type.SIMPLE;
+    this.reportCrestSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     applyHealingSprite(
-      this.reportIconSprite,
-      this.artLoader?.getFrame('icon_report') ?? null,
+      this.reportCrestSprite,
+      this.artLoader?.getFrame('b4_report_crest') ?? null,
       ctx.assets.whiteFrame,
-      HEALING_COLORS.mintDeep,
+      HEALING_COLORS.mintPrimary,
       false
     );
-    this.reportCard.node.addChild(rIconNode);
+    this.reportCard.node.addChild(crestNode);
 
     const { node: rTitleNode, label: rTitleLbl } = createLabel('OfflineReportsCard_Title', '离线垂钓简报', {
       fontSize: 19,
-      width: 344,
+      width: 298,
       height: 28,
-      color: HEALING_COLORS.espressoInk,
+      hAlign: HorizontalTextAlignment.LEFT,
+      color: B4_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    rTitleNode.setPosition(-112, 186, 0);
+    rTitleNode.setPosition(-44, 202, 0);
     this.reportTitleLabel = rTitleLbl;
     this.reportCard.node.addChild(rTitleNode);
 
     this.btnReportsFirst = createHealingButton(
       'BtnRepFirst',
       '最新首页',
-      116,
-      34,
+      104,
+      32,
       'NEUTRAL',
       ctx.assets,
       () => this.handleFirstOrRetryClick(),
-      14,
+      13,
       this.artLoader
     );
-    this.btnReportsFirst.node.setPosition(136, 186, 0);
+    this.btnReportsFirst.node.setPosition(158, 202, 0);
     this.reportCard.node.addChild(this.btnReportsFirst.node);
 
     this.btnReportsNext = createHealingButton(
       'BtnRepNext',
       '更早一页',
-      116,
-      34,
+      104,
+      32,
       'MINT',
       ctx.assets,
       () => this.handleNextPageClick(),
-      14,
+      13,
       this.artLoader
     );
-    this.btnReportsNext.node.setPosition(262, 186, 0);
+    this.btnReportsNext.node.setPosition(268, 202, 0);
     this.reportCard.node.addChild(this.btnReportsNext.node);
 
-    // Sub-header row for active report index & inspection
+    // Sub-header row for report pagination & detail inspection
     const { node: subNode, label: subLbl } = createLabel('RepSubSummary', '等待离线简报…', {
-      fontSize: 14,
-      width: 368,
+      fontSize: 13,
+      width: 296,
       height: 24,
-      color: HEALING_COLORS.mutedInk,
+      hAlign: HorizontalTextAlignment.LEFT,
+      color: B4_COLORS.sepiaInk,
       overflow: Label.Overflow.SHRINK,
     });
-    subNode.setPosition(-136, 148, 0);
+    subNode.setPosition(-44, 168, 0);
     this.reportSubLabel = subLbl;
     this.reportCard.node.addChild(subNode);
 
     this.btnPrevItem = createHealingButton(
       'BtnRepPrevItem',
       '上一份',
-      84,
+      70,
       28,
       'NEUTRAL',
       ctx.assets,
       () => this.stepReportItem(-1),
-      13,
+      12,
       this.artLoader
     );
-    this.btnPrevItem.node.setPosition(98, 148, 0);
+    this.btnPrevItem.node.setPosition(126, 168, 0);
     this.reportCard.node.addChild(this.btnPrevItem.node);
 
     this.btnNextItem = createHealingButton(
       'BtnRepNextItem',
       '下一份',
-      84,
+      70,
       28,
       'NEUTRAL',
       ctx.assets,
       () => this.stepReportItem(1),
-      13,
+      12,
       this.artLoader
     );
-    this.btnNextItem.node.setPosition(188, 148, 0);
+    this.btnNextItem.node.setPosition(200, 168, 0);
     this.reportCard.node.addChild(this.btnNextItem.node);
 
     this.btnInspectDetail = createHealingButton(
       'BtnRepInspectDetail',
       '完整明细',
-      92,
+      78,
       28,
       'GOLD',
       ctx.assets,
       () => this.inspectActiveReport(),
-      13,
+      12,
       this.artLoader
     );
-    this.btnInspectDetail.node.setPosition(282, 148, 0);
+    this.btnInspectDetail.node.setPosition(280, 168, 0);
     this.reportCard.node.addChild(this.btnInspectDetail.node);
 
-    // Report populated body group
-    this.reportContentNode = createUiNode('RepContentGroup', 652, 326);
-    this.reportContentNode.setPosition(0, -34, 0);
+    const topDivider = createB4StitchDivider('RepTopDivider', 636, ctx.assets);
+    topDivider.setPosition(0, 148, 0);
+    this.reportCard.node.addChild(topDivider);
 
-    // 3 Duration pills
-    const durX = [-214, 0, 214];
+    // Populated Report Content Group
+    this.reportContentNode = createUiNode('RepContentGroup', 652, 366);
+    this.reportContentNode.setPosition(0, -40, 0);
+
+    // 3 Duration pills (06-offline-report.png: effective / paused / over-cap)
+    const durX = [-212, 0, 212];
     for (let i = 0; i < 3; i += 1) {
-      const well = createHealingCard(`RepDurWell_${i}`, 206, 54, ctx.assets, this.artLoader, 'WELL');
-      well.node.setPosition(durX[i], 132, 0);
+      const surface = i === 0 ? 'PILL_HIGHLIGHT' : 'PILL_WELL';
+      const well = createB4Card(`RepDurWell_${i}`, 204, 52, ctx.assets, this.artLoader, surface);
+      well.node.setPosition(durX[i], 150, 0);
       const { node: dLblNode, label: dLbl } = createLabel(`RepDurLbl_${i}`, '', {
-        fontSize: 14,
-        lineHeight: 19,
-        width: 192,
+        fontSize: 13,
+        lineHeight: 18,
+        width: 188,
         height: 44,
         hAlign: HorizontalTextAlignment.CENTER,
-        color: HEALING_COLORS.espressoInk,
+        color: B4_COLORS.espressoInk,
         overflow: Label.Overflow.SHRINK,
         isBold: true,
       });
@@ -288,104 +337,122 @@ export class SaveAndReportsPanel implements GamePanel {
       this.reportContentNode.addChild(well.node);
     }
 
-    // 2x2 Yield Grid
-    const yieldSpecs: readonly { x: number; y: number; color: ReturnType<typeof HEALING_COLORS.mintDeep.clone> }[] = [
-      { x: -162, y: 66, color: HEALING_COLORS.mintPrimary },
-      { x: 162, y: 66, color: HEALING_COLORS.honeyGold },
-      { x: -162, y: 0, color: HEALING_COLORS.honeyGold },
-      { x: 162, y: 0, color: HEALING_COLORS.apricotCoral },
+    // 2x2 Framed Watercolor Yield Tiles
+    const yieldSpecs: readonly {
+      x: number;
+      y: number;
+      icon: HealingArtKey;
+      color: ReturnType<typeof HEALING_COLORS.mintDeep.clone>;
+    }[] = [
+      { x: -161, y: 80, icon: 'b4_icon_fish', color: HEALING_COLORS.mintPrimary },
+      { x: 161, y: 80, icon: 'b4_icon_star', color: HEALING_COLORS.honeyGold },
+      { x: -161, y: 6, icon: 'b4_icon_coin', color: HEALING_COLORS.honeyGold },
+      { x: 161, y: 6, icon: 'b4_icon_basket', color: HEALING_COLORS.apricotCoral },
     ];
     for (let i = 0; i < 4; i += 1) {
       const spec = yieldSpecs[i];
-      const well = createHealingCard(`RepYieldWell_${i}`, 314, 58, ctx.assets, this.artLoader, 'WELL');
+      const well = createB4Card(`RepYieldWell_${i}`, 312, 66, ctx.assets, this.artLoader, 'PILL_WELL');
       well.node.setPosition(spec.x, spec.y, 0);
-      const iconN = createUiNode(`RepYieldIcon_${i}`, 38, 38);
-      iconN.setPosition(-126, 0, 0);
-      const sp = iconN.addComponent(Sprite);
-      sp.type = Sprite.Type.SIMPLE;
-      sp.sizeMode = Sprite.SizeMode.CUSTOM;
-      sp.spriteFrame = ctx.assets.whiteFrame;
-      sp.color = spec.color.clone();
-      well.node.addChild(iconN);
+      const ic = createB4Icon(`RepYieldIcon_${i}`, 40, ctx.assets, this.artLoader, spec.icon, spec.color);
+      ic.node.setPosition(-126, 0, 0);
+      well.node.addChild(ic.node);
 
       const { node: yLblNode, label: yLbl } = createLabel(`RepYieldLbl_${i}`, '', {
-        fontSize: 14,
-        lineHeight: 20,
-        width: 244,
-        height: 46,
-        color: HEALING_COLORS.espressoInk,
+        fontSize: 13,
+        lineHeight: 19,
+        width: 242,
+        height: 54,
+        hAlign: HorizontalTextAlignment.LEFT,
+        color: B4_COLORS.espressoInk,
         overflow: Label.Overflow.SHRINK,
       });
-      yLblNode.setPosition(22, 0, 0);
+      yLblNode.setPosition(23, 0, 0);
       well.node.addChild(yLblNode);
 
       this.yieldWells.push(well);
-      this.yieldSprites.push(sp);
+      this.yieldIcons.push(ic);
       this.yieldLabels.push(yLbl);
       this.reportContentNode.addChild(well.node);
     }
 
+    // Real-only highlights + bait overflow + locked ad status summary
+    const hlBox = createB4Card('RepSummaryStrip', 636, 76, ctx.assets, this.artLoader, 'CREAM');
+    hlBox.node.setPosition(0, -76, 0);
     const { node: ovNode, label: ovLbl } = createLabel('OfflineReportsCard_Body', '', {
-      fontSize: 14,
-      lineHeight: 21,
-      width: 640,
-      height: 76,
-      color: HEALING_COLORS.espressoInk,
+      fontSize: 13,
+      lineHeight: 19,
+      width: 616,
+      height: 66,
+      hAlign: HorizontalTextAlignment.LEFT,
+      color: B4_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
     });
-    ovNode.setPosition(0, -84, 0);
+    ovLbl.verticalAlign = Label.VerticalAlign.CENTER;
     this.reportOverflowLabel = ovLbl;
-    this.reportContentNode.addChild(ovNode);
+    hlBox.node.addChild(ovNode);
+    this.reportContentNode.addChild(hlBox.node);
+
+    // Prominent read-only "收下简报" CTA (zero business commands) + honest footer
+    this.btnAcknowledge = createHealingButton(
+      'BtnRepAcknowledge',
+      '收下简报（只读）',
+      210,
+      36,
+      'MINT',
+      ctx.assets,
+      () => this.handleAcknowledgeClick(),
+      14,
+      this.artLoader
+    );
+    this.btnAcknowledge.node.setPosition(212, -142, 0);
+    this.reportContentNode.addChild(this.btnAcknowledge.node);
 
     const { node: rFootNode, label: rFootLbl } = createLabel(
       'RepReadOnlyFooter',
-      '说明：离线收益已在返航结算时入账 · 本页仅作只读展示，反复打开或翻页绝不重复发奖',
+      '收益已自动入账 · 激励视频加成暂未开放（只读绝不重发奖）',
       {
-        fontSize: 13,
-        width: 640,
-        height: 24,
-        hAlign: HorizontalTextAlignment.CENTER,
-        color: HEALING_COLORS.mintDeep,
+        fontSize: 12,
+        width: 416,
+        height: 30,
+        hAlign: HorizontalTextAlignment.LEFT,
+        color: B4_COLORS.mintInk,
         overflow: Label.Overflow.SHRINK,
         isBold: true,
       }
     );
-    rFootNode.setPosition(0, -144, 0);
+    rFootNode.setPosition(-108, -142, 0);
     this.reportFooterLabel = rFootLbl;
     this.reportContentNode.addChild(rFootNode);
     this.reportCard.node.addChild(this.reportContentNode);
 
-    // Calm empty state container
-    this.reportEmptyNode = createUiNode('RepEmptyGroup', 640, 290);
-    this.reportEmptyNode.setPosition(0, -40, 0);
-    const ebNode = createUiNode('RepEmptyArt', 84, 84);
-    ebNode.setPosition(0, 56, 0);
-    this.emptyBobberSprite = ebNode.addComponent(Sprite);
-    this.emptyBobberSprite.type = Sprite.Type.SIMPLE;
-    this.emptyBobberSprite.sizeMode = Sprite.SizeMode.CUSTOM;
-    applyHealingSprite(
-      this.emptyBobberSprite,
-      this.artLoader?.getFrame('prop_bobber') ?? null,
-      ctx.assets.whiteFrame,
-      HEALING_COLORS.mintPrimary,
-      false
+    // Calm empty / error state container
+    this.reportEmptyNode = createUiNode('RepEmptyGroup', 636, 310);
+    this.reportEmptyNode.setPosition(0, -34, 0);
+    this.emptyArtIcon = createB4Icon(
+      'RepEmptyArt',
+      84,
+      ctx.assets,
+      this.artLoader,
+      'b4_icon_postcard',
+      HEALING_COLORS.mintPrimary
     );
-    this.reportEmptyNode.addChild(ebNode);
+    this.emptyArtIcon.node.setPosition(0, 62, 0);
+    this.reportEmptyNode.addChild(this.emptyArtIcon.node);
 
     const { node: eTxtNode, label: eTxtLbl } = createLabel(
       'RepEmptyText',
-      '暂无已完成离线简报\n离开游戏切入后台或关闭重开后，系统将按真实离线时长结算并生成只读报告（绝不二次发奖）。',
+      '暂无已完成离线报告\n离开游戏切入后台或关闭重开后，系统将按真实离线时长结算并生成只读报告（绝不二次发奖）。',
       {
-        fontSize: 16,
-        lineHeight: 24,
+        fontSize: 15,
+        lineHeight: 23,
         width: 580,
-        height: 110,
+        height: 120,
         hAlign: HorizontalTextAlignment.CENTER,
-        color: HEALING_COLORS.mutedInk,
+        color: B4_COLORS.sepiaInk,
         overflow: Label.Overflow.SHRINK,
       }
     );
-    eTxtNode.setPosition(0, -42, 0);
+    eTxtNode.setPosition(0, -38, 0);
     this.reportEmptyLabel = eTxtLbl;
     this.reportEmptyNode.addChild(eTxtNode);
     this.reportEmptyNode.active = false;
@@ -393,43 +460,55 @@ export class SaveAndReportsPanel implements GamePanel {
     col.addChild(this.reportCard.node);
 
     // =========================================================================
-    // 2. Save Security, Controlled Recovery & Deletion Card (438 px)
+    // 2. Save Security, Controlled Recovery, Collapsible Diagnostics (416 px)
     // =========================================================================
-    this.persistenceCard = createHealingCard('PersistenceCard', 676, 438, ctx.assets, this.artLoader, 'CREAM');
-
-    const sIconNode = createUiNode('SaveSettingsIcon', 32, 32);
-    sIconNode.setPosition(-306, 192, 0);
-    this.settingsIconSprite = sIconNode.addComponent(Sprite);
-    this.settingsIconSprite.type = Sprite.Type.SIMPLE;
-    this.settingsIconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
-    applyHealingSprite(
-      this.settingsIconSprite,
-      this.artLoader?.getFrame('icon_settings') ?? null,
-      ctx.assets.whiteFrame,
-      HEALING_COLORS.espressoInk,
-      false
+    this.persistenceCard = createB4Card(
+      'PersistenceCard',
+      B4_LAYOUT.cardWidth,
+      416,
+      ctx.assets,
+      this.artLoader,
+      'CREAM'
     );
-    this.persistenceCard.node.addChild(sIconNode);
 
-    const { node: pTitleNode } = createLabel('PersistenceCard_Title', '设置与存档安全（正式三槽防覆盖协议）', {
+    this.settingsIcon = createB4Icon(
+      'SaveSettingsIcon',
+      32,
+      ctx.assets,
+      this.artLoader,
+      'b4_icon_shield_ok',
+      HEALING_COLORS.mintDeep
+    );
+    this.settingsIcon.node.setPosition(-306, 178, 0);
+    this.persistenceCard.node.addChild(this.settingsIcon.node);
+
+    const { node: pTitleNode } = createLabel('PersistenceCard_Title', '设置与存档安全', {
       fontSize: 18,
-      width: 400,
+      width: 240,
       height: 28,
-      color: HEALING_COLORS.espressoInk,
+      hAlign: HorizontalTextAlignment.LEFT,
+      color: B4_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    pTitleNode.setPosition(-84, 192, 0);
+    pTitleNode.setPosition(-160, 178, 0);
     this.persistenceCard.node.addChild(pTitleNode);
 
-    this.persistStatusBadge = createHealingCard('PersistBadgePill', 184, 34, ctx.assets, this.artLoader, 'PILL');
-    this.persistStatusBadge.node.setPosition(226, 192, 0);
+    this.persistStatusBadge = createB4Card(
+      'PersistBadgePill',
+      174,
+      32,
+      ctx.assets,
+      this.artLoader,
+      'PILL_WELL'
+    );
+    this.persistStatusBadge.node.setPosition(98, 178, 0);
     const { node: pbLblNode, label: pbLbl } = createLabel('PersistBadgeLabel', '同步中', {
-      fontSize: 14,
-      width: 172,
+      fontSize: 13,
+      width: 162,
       height: 24,
       hAlign: HorizontalTextAlignment.CENTER,
-      color: HEALING_COLORS.mintDeep,
+      color: B4_COLORS.mintInk,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
@@ -437,14 +516,40 @@ export class SaveAndReportsPanel implements GamePanel {
     this.persistStatusBadge.node.addChild(pbLblNode);
     this.persistenceCard.node.addChild(this.persistStatusBadge.node);
 
-    this.persistDetailWell = createHealingCard('PersistDetailWell', 644, 214, ctx.assets, this.artLoader, 'WELL');
+    this.btnToggleDiag = createHealingButton(
+      'BtnSaveToggleDiag',
+      '展开诊断',
+      118,
+      32,
+      'NEUTRAL',
+      ctx.assets,
+      () => {
+        this.diagnosticsExpanded = !this.diagnosticsExpanded;
+        if (this.lastState) this.renderPersistenceSection(this.lastState);
+      },
+      13,
+      this.artLoader
+    );
+    this.btnToggleDiag.node.setPosition(258, 178, 0);
+    this.persistenceCard.node.addChild(this.btnToggleDiag.node);
+
+    // Friendly status / expandable technical diagnostics well
+    this.persistDetailWell = createB4Card(
+      'PersistDetailWell',
+      636,
+      176,
+      ctx.assets,
+      this.artLoader,
+      'PILL_WELL'
+    );
     this.persistDetailWell.node.setPosition(0, 62, 0);
     const { node: pBodyNode, label: pBodyLbl } = createLabel('PersistenceCard_Body', '等待存档投影…', {
-      fontSize: 15,
-      lineHeight: 22,
-      width: 620,
-      height: 194,
-      color: HEALING_COLORS.espressoInk,
+      fontSize: 13,
+      lineHeight: 20,
+      width: 612,
+      height: 158,
+      hAlign: HorizontalTextAlignment.LEFT,
+      color: B4_COLORS.espressoInk,
       overflow: Label.Overflow.SHRINK,
     });
     pBodyLbl.verticalAlign = Label.VerticalAlign.TOP;
@@ -452,83 +557,94 @@ export class SaveAndReportsPanel implements GamePanel {
     this.persistDetailWell.node.addChild(pBodyNode);
     this.persistenceCard.node.addChild(this.persistDetailWell.node);
 
-    const { node: sWarnNode } = createLabel(
+    // Always-visible risk / WeChat temporary-save warning banner
+    this.persistRiskBanner = createB4Card(
+      'PersistRiskBanner',
+      636,
+      40,
+      ctx.assets,
+      this.artLoader,
+      'PILL_HIGHLIGHT'
+    );
+    this.persistRiskBanner.node.setPosition(0, -54, 0);
+    const { node: sWarnNode, label: sWarnLbl } = createLabel(
       'PersistSafetyNote',
-      '安全保护：永久删档需两次独立确认；若触发异常冻结，需按受控预览恢复，绝不静默清档。',
+      '提示：永久删档需两次独立确认；微信开发试玩使用临时档，重开不保证永久保留。',
       {
-        fontSize: 13,
-        width: 644,
-        height: 22,
+        fontSize: 12,
+        width: 616,
+        height: 30,
         hAlign: HorizontalTextAlignment.CENTER,
-        color: HEALING_COLORS.mutedInk,
+        color: B4_COLORS.amberInk,
         overflow: Label.Overflow.SHRINK,
+        isBold: true,
       }
     );
-    sWarnNode.setPosition(0, -60, 0);
-    this.persistenceCard.node.addChild(sWarnNode);
+    this.persistRiskLabel = sWarnLbl;
+    this.persistRiskBanner.node.addChild(sWarnNode);
+    this.persistenceCard.node.addChild(this.persistRiskBanner.node);
 
+    // 2x2 Action buttons with localSafetyActionInFlight guards
     this.btnRecoverStd = createHealingButton(
       'BtnSaveRecoverStd',
       '执行标准恢复',
-      314,
-      46,
+      310,
+      44,
       'MINT',
       ctx.assets,
       () => {
-        if (!this.btnRecoverStd.button.interactable) return;
-        void this.ctx.controller.recoverStandard();
+        void this.handleRecoverStandard();
       },
-      16,
+      15,
       this.artLoader
     );
-    this.btnRecoverStd.node.setPosition(-165, -104, 0);
+    this.btnRecoverStd.node.setPosition(-162, -106, 0);
     this.persistenceCard.node.addChild(this.btnRecoverStd.node);
 
     this.btnConfirmCorrupt = createHealingButton(
       'BtnSaveConfirmCorrupt',
       '确认损坏标记受控恢复',
-      314,
-      46,
+      310,
+      44,
       'GOLD',
       ctx.assets,
       () => this.promptCorruptMarkerRecovery(),
-      15,
+      14,
       this.artLoader
     );
-    this.btnConfirmCorrupt.node.setPosition(165, -104, 0);
+    this.btnConfirmCorrupt.node.setPosition(162, -106, 0);
     this.persistenceCard.node.addChild(this.btnConfirmCorrupt.node);
 
     this.btnDeleteSave = createHealingButton(
       'BtnSaveRequestDelete',
       '删除当前存档（需二次确认）',
-      314,
-      46,
+      310,
+      44,
       'CORAL',
       ctx.assets,
       () => {
         void this.startDeleteFlow();
       },
-      15,
+      14,
       this.artLoader
     );
-    this.btnDeleteSave.node.setPosition(-165, -162, 0);
+    this.btnDeleteSave.node.setPosition(-162, -162, 0);
     this.persistenceCard.node.addChild(this.btnDeleteSave.node);
 
     this.btnStartNewGame = createHealingButton(
       'BtnSaveStartNewGame',
       '开始新游戏（仅已删档可用）',
-      314,
-      46,
+      310,
+      44,
       'MINT',
       ctx.assets,
       () => {
-        if (!this.btnStartNewGame.button.interactable) return;
-        void this.ctx.controller.startNewGame();
+        void this.handleStartNewGame();
       },
-      15,
+      14,
       this.artLoader
     );
-    this.btnStartNewGame.node.setPosition(165, -162, 0);
+    this.btnStartNewGame.node.setPosition(162, -162, 0);
     this.persistenceCard.node.addChild(this.btnStartNewGame.node);
     col.addChild(this.persistenceCard.node);
 
@@ -542,35 +658,46 @@ export class SaveAndReportsPanel implements GamePanel {
     }
   }
 
+  /**
+   * Read-only signal used by `MainGameShellView` so welcome prompts never
+   * interrupt a user actively browsing an older report or reading report details.
+   */
+  isReadingOlderReport(): boolean {
+    if (this.currentPageIndex > 0 || this.reportItemIdx > 0) return true;
+    if (this.activeReportDetailDialogId !== null && this.ctx.dialog.isVisible()) return true;
+    return false;
+  }
+
+  /**
+   * Returns the latest confirmed report ID (index 0) and save identity key
+   * purely from already-loaded read-only snapshots.
+   */
+  getLatestReadableReportRef(): { identityKey: string; reportId: Id } | null {
+    if (!this.reportSnapshot || this.reportSnapshot.items.length === 0) return null;
+    return {
+      identityKey: this.reportSnapshot.identityKey,
+      reportId: this.reportSnapshot.items[0].id,
+    };
+  }
+
   private refreshArtVisuals(): void {
     this.reportCard.refreshArt(this.artLoader);
-    this.persistenceCard.refreshArt(this.artLoader);
-    this.persistStatusBadge.refreshArt(this.artLoader);
-    this.persistDetailWell.refreshArt(this.artLoader);
+    this.emptyArtIcon.refresh(this.artLoader, 'b4_icon_postcard', HEALING_COLORS.mintPrimary);
 
     applyHealingSprite(
-      this.reportIconSprite,
-      this.artLoader?.getFrame('icon_report') ?? null,
-      this.ctx.assets.whiteFrame,
-      HEALING_COLORS.mintDeep,
-      false
-    );
-    applyHealingSprite(
-      this.settingsIconSprite,
-      this.artLoader?.getFrame('icon_settings') ?? null,
-      this.ctx.assets.whiteFrame,
-      HEALING_COLORS.espressoInk,
-      false
-    );
-    applyHealingSprite(
-      this.emptyBobberSprite,
-      this.artLoader?.getFrame('prop_bobber') ?? null,
+      this.reportCrestSprite,
+      this.artLoader?.getFrame('b4_report_crest') ?? null,
       this.ctx.assets.whiteFrame,
       HEALING_COLORS.mintPrimary,
       false
     );
 
-    const yieldArtKeys = ['fish_carp', 'prop_bobber', 'icon_coin', 'icon_bait'] as const;
+    const yieldArtKeys: readonly HealingArtKey[] = [
+      'b4_icon_fish',
+      'b4_icon_star',
+      'b4_icon_coin',
+      'b4_icon_basket',
+    ];
     const yieldFallback = [
       HEALING_COLORS.mintPrimary,
       HEALING_COLORS.honeyGold,
@@ -579,15 +706,25 @@ export class SaveAndReportsPanel implements GamePanel {
     ];
     for (let i = 0; i < 4; i += 1) {
       this.yieldWells[i].refreshArt(this.artLoader);
-      applyHealingSprite(
-        this.yieldSprites[i],
-        this.artLoader?.getFrame(yieldArtKeys[i]) ?? null,
-        this.ctx.assets.whiteFrame,
-        yieldFallback[i],
-        false
-      );
+      this.yieldIcons[i].refresh(this.artLoader, yieldArtKeys[i], yieldFallback[i]);
     }
     for (const w of this.durWells) w.refreshArt(this.artLoader);
+
+    const per = this.lastState?.persistence;
+    const isAbnormal = per?.status === 'FROZEN' || per?.status === 'DELETED';
+    this.persistenceCard.refreshArt(this.artLoader, isAbnormal ? 'DANGER' : 'CREAM');
+    this.persistStatusBadge.refreshArt(this.artLoader);
+    this.persistDetailWell.refreshArt(this.artLoader);
+    this.persistRiskBanner.refreshArt(this.artLoader, isAbnormal ? 'DANGER' : 'PILL_HIGHLIGHT');
+    this.settingsIcon.refresh(
+      this.artLoader,
+      per?.status === 'READY'
+        ? 'b4_icon_shield_ok'
+        : per?.status === 'FROZEN'
+          ? 'b4_icon_danger'
+          : 'b4_icon_shield_warn',
+      per?.status === 'READY' ? HEALING_COLORS.mintDeep : HEALING_COLORS.apricotCoral
+    );
   }
 
   private closeActiveReportDetailDialog(): void {
@@ -613,6 +750,7 @@ export class SaveAndReportsPanel implements GamePanel {
     this.currentPageIndex = 0;
     this.totalReportPages = 1;
     this.reportItemIdx = 0;
+    this.acknowledgedKey = null;
     this.closeActiveReportDetailDialog();
   }
 
@@ -743,39 +881,32 @@ export class SaveAndReportsPanel implements GamePanel {
     this.renderReportSection(this.lastState, readability);
   }
 
-  private formatReportDetailTitle(r: OfflineReport): string {
-    return `离线垂钓简报明细 · ${r.id}`;
+  private handleAcknowledgeClick(): void {
+    const r = this.currentPageReports[this.reportItemIdx] ?? null;
+    if (this.activeIdentityKey && r) {
+      this.acknowledgedKey = `${this.activeIdentityKey}::${r.id}`;
+    }
+    // Purely read-only acknowledgement: ZERO business command dispatched.
+    this.onAcknowledgeReport?.(this.activeIdentityKey, r?.id ?? null);
+    if (this.lastState) {
+      const readability = resolveReadableSaveIdentity(this.lastState);
+      this.renderReportSection(this.lastState, readability);
+    }
   }
 
-  private formatReportDetailBody(r: OfflineReport, s: ShellViewState | null): string {
-    const ovEntries = Object.entries(r.acc.baitOverflow)
-      .map(([bid, val]) => `${localizeKey(bid)}：实发 ${val.granted} 个 / 溢出 ${val.overflow} 个`)
-      .join('\n  ');
-    const usedEntries = Object.entries(r.acc.baitUsed)
-      .map(([bid, cnt]) => `${localizeKey(bid)} ×${cnt}`)
-      .join('、');
-
-    return [
-      `有效垂钓：${formatDurationMs(r.acc.fishingMs)} | 暂停：${formatDurationMs(r.acc.pausedMs)} | 超上限：${formatDurationMs(r.acc.lostMs)}`,
-      `抛竿尝试：${r.acc.attempts} 次 | 成功上钩：${r.acc.successes} 条 | 空竿：${r.acc.empty} 次`,
-      `获得经验：+${r.acc.xp} XP（升级 +${r.acc.levels}）`,
-      `报告金币收入：+${r.acc.goldIn} 金 | 支出：-${r.acc.goldOut} 金（其中自动售鱼 ${r.acc.newFishAutoSaleGold} 金）`,
-      `报告期鱼获估值：${r.acc.fishValueGold} 金 | 当前实时余额：${s?.player?.gold ?? '-'} 金`,
-      `消耗鱼饵：${usedEntries || '仅免费饵或无消耗'}`,
-      `鱼饵溢出记录：${ovEntries || '无溢出'}`,
-      `广告奖励锁值：${r.adRewardGold} 金（基数 ${r.adEligibleGold} 金，已领=${String(r.adClaimed)}；BE-010 暂停暂不开放领取）`,
-    ].join('\n');
+  private formatReportDetailTitle(r: OfflineReport): string {
+    return `离线垂钓简报明细 · ${r.id}`;
   }
 
   private inspectActiveReport(): void {
     const r = this.currentPageReports[this.reportItemIdx];
     if (!r) return;
     const title = this.formatReportDetailTitle(r);
-    const body = this.formatReportDetailBody(r, this.lastState);
+    const body = buildReportDetailBody(r, this.lastState?.player?.gold);
     this.activeReportDetailDialogId = r.id;
     this.activeReportDetailDialogTitle = title;
     this.activeReportDetailReportFp = fingerprintReportList([r]);
-    this.ctx.dialog.showInfo(title, body);
+    this.ctx.dialog.showInfo(title, body, '收起明细', 'b4_icon_postcard');
   }
 
   private syncActiveReportDetailDialog(s: ShellViewState): void {
@@ -790,7 +921,6 @@ export class SaveAndReportsPanel implements GamePanel {
     }
     const snap = this.ctx.dialog.getSnapshot();
     if (snap.hasCancel || snap.title !== this.activeReportDetailDialogTitle) {
-      // Another modal (e.g. delete / corrupt recovery) is currently displayed; never touch it.
       this.activeReportDetailDialogId = null;
       this.activeReportDetailDialogTitle = null;
       this.activeReportDetailReportFp = null;
@@ -804,15 +934,60 @@ export class SaveAndReportsPanel implements GamePanel {
     const nextFp = fingerprintReportList([live]);
     if (nextFp !== this.activeReportDetailReportFp) {
       this.activeReportDetailReportFp = nextFp;
-      this.ctx.dialog.showInfo(this.activeReportDetailDialogTitle, this.formatReportDetailBody(live, s));
+      this.ctx.dialog.showInfo(
+        this.activeReportDetailDialogTitle,
+        buildReportDetailBody(live, s.player?.gold),
+        '收起明细',
+        'b4_icon_postcard'
+      );
+    }
+  }
+
+  private isSafetyBusy(s: ShellViewState): boolean {
+    return (
+      this.localSafetyActionInFlight ||
+      Boolean(s.recoveryInFlight) ||
+      Boolean(s.deleteInFlight) ||
+      Boolean(s.startNewGameInFlight)
+    );
+  }
+
+  private async handleRecoverStandard(): Promise<void> {
+    const s = this.ctx.controller.getState?.() ?? this.lastState;
+    if (!s || !s.canRecoverStandard || this.isSafetyBusy(s)) return;
+    this.localSafetyActionInFlight = true;
+    this.renderPersistenceSection(s);
+    try {
+      await this.ctx.controller.recoverStandard();
+    } finally {
+      this.localSafetyActionInFlight = false;
+      if (!this.disposed) {
+        const latest = this.ctx.controller.getState?.() ?? this.lastState;
+        if (latest) this.renderPersistenceSection(latest);
+      }
+    }
+  }
+
+  private async handleStartNewGame(): Promise<void> {
+    const s = this.ctx.controller.getState?.() ?? this.lastState;
+    if (!s || !s.canStartNewGame || this.isSafetyBusy(s)) return;
+    this.localSafetyActionInFlight = true;
+    this.renderPersistenceSection(s);
+    try {
+      await this.ctx.controller.startNewGame();
+    } finally {
+      this.localSafetyActionInFlight = false;
+      if (!this.disposed) {
+        const latest = this.ctx.controller.getState?.() ?? this.lastState;
+        if (latest) this.renderPersistenceSection(latest);
+      }
     }
   }
 
   private promptCorruptMarkerRecovery(): void {
     const s = this.lastState;
     const p = s?.corruptMarkerPreview;
-    if (!s || !s.canConfirmCorruptMarker || !p || !p.canConfirmRecovery) return;
-    // Capture an immutable verbatim copy of the displayed confirmation object and track preview key
+    if (!s || !s.canConfirmCorruptMarker || !p || !p.canConfirmRecovery || this.isSafetyBusy(s)) return;
     const boundConfirmation = JSON.parse(JSON.stringify(p.confirmation)) as typeof p.confirmation;
     const dialogPreviewKey = computeCorruptPreviewKey(p);
     this.activeCorruptDialogPreviewKey = dialogPreviewKey;
@@ -833,9 +1008,19 @@ export class SaveAndReportsPanel implements GamePanel {
       ].join('\n'),
       confirmLabel: '确认放弃损坏标记并恢复',
       danger: true,
+      isSafety: true,
+      iconKey: 'b4_icon_danger',
       onConfirm: () => {
         this.activeCorruptDialogPreviewKey = null;
-        void this.ctx.controller.confirmCorruptMarkerRecovery(boundConfirmation);
+        if (this.localSafetyActionInFlight) return;
+        this.localSafetyActionInFlight = true;
+        void Promise.resolve(this.ctx.controller.confirmCorruptMarkerRecovery(boundConfirmation)).finally(() => {
+          this.localSafetyActionInFlight = false;
+          if (!this.disposed) {
+            const latest = this.ctx.controller.getState?.() ?? this.lastState;
+            if (latest) this.renderPersistenceSection(latest);
+          }
+        });
       },
       onCancel: () => {
         this.activeCorruptDialogPreviewKey = null;
@@ -845,34 +1030,55 @@ export class SaveAndReportsPanel implements GamePanel {
 
   private async startDeleteFlow(): Promise<void> {
     const s = this.lastState;
-    if (!s || !s.canRequestDelete) return;
-    const req = await this.ctx.controller.requestDelete();
-    if (req.ok === false) {
-      this.ctx.dialog.showInfo('无法发起删除', formatErrorCode(req.error.code));
-      return;
+    if (!s || !s.canRequestDelete || this.isSafetyBusy(s)) return;
+    this.localSafetyActionInFlight = true;
+    this.renderPersistenceSection(s);
+    try {
+      const req = await this.ctx.controller.requestDelete();
+      if (this.disposed) return;
+      if (req.ok === false) {
+        this.ctx.dialog.showInfo('无法发起删除', formatErrorCode(req.error.code), '知道了', 'b4_icon_shield_warn');
+        return;
+      }
+      const ch = req.data;
+      this.ctx.dialog.showConfirm({
+        title: '⚠ 危险操作：确认永久删除存档',
+        body: [
+          '删除存档后当前所有金币、鱼获、装备、图鉴与纪录将不可逆清空！',
+          `目标范围：存储域 ${ch.binding.domain}`,
+          `世代 / 版本：${ch.binding.identity ? `${ch.binding.identity.generation}/${ch.binding.identity.epoch}` : '无'} | rev=${ch.binding.revision ?? '无'}`,
+          `证据指纹：${shortHash(ch.binding.evidenceHash)}`,
+          `确认凭证有效期截止时间戳：${ch.expiresAt}`,
+          '',
+          '删除完成后将进入 DELETED 态，不会自动建档，需手动点击“开始新游戏”。',
+        ].join('\n'),
+        confirmLabel: '确认永久删除',
+        cancelLabel: '取消删除',
+        danger: true,
+        isSafety: true,
+        iconKey: 'b4_icon_danger',
+        onConfirm: () => {
+          if (this.localSafetyActionInFlight) return;
+          this.localSafetyActionInFlight = true;
+          void Promise.resolve(this.ctx.controller.confirmDelete(ch.token)).finally(() => {
+            this.localSafetyActionInFlight = false;
+            if (!this.disposed) {
+              const latest = this.ctx.controller.getState?.() ?? this.lastState;
+              if (latest) this.renderPersistenceSection(latest);
+            }
+          });
+        },
+        onCancel: () => {
+          this.ctx.controller.clearDeleteChallenge();
+        },
+      });
+    } finally {
+      this.localSafetyActionInFlight = false;
+      if (!this.disposed) {
+        const latest = this.ctx.controller.getState?.() ?? this.lastState;
+        if (latest) this.renderPersistenceSection(latest);
+      }
     }
-    const ch = req.data;
-    this.ctx.dialog.showConfirm({
-      title: '⚠ 危险操作：确认永久删除存档',
-      body: [
-        '删除存档后当前所有金币、鱼获、装备、图鉴与纪录将不可逆清空！',
-        `存储域：${ch.binding.domain}`,
-        `世代 / 版本：${ch.binding.identity ? `${ch.binding.identity.generation}/${ch.binding.identity.epoch}` : '无'} | rev=${ch.binding.revision ?? '无'}`,
-        `证据指纹：${shortHash(ch.binding.evidenceHash)}`,
-        `确认截止时间戳：${ch.expiresAt}`,
-        '',
-        '删除完成后将进入 DELETED 态，不会自动建档，需手动点击“开始新游戏”。',
-      ].join('\n'),
-      confirmLabel: '确认永久删除',
-      cancelLabel: '取消删除',
-      danger: true,
-      onConfirm: () => {
-        void this.ctx.controller.confirmDelete(ch.token);
-      },
-      onCancel: () => {
-        this.ctx.controller.clearDeleteChallenge();
-      },
-    });
   }
 
   private renderReportSection(s: ShellViewState, readability: ReportReadability): void {
@@ -892,6 +1098,7 @@ export class SaveAndReportsPanel implements GamePanel {
       this.btnPrevItem.setVariant(false, 'NEUTRAL', '上一份');
       this.btnNextItem.setVariant(false, 'NEUTRAL', '下一份');
       this.btnInspectDetail.setVariant(false, 'GOLD', '完整明细');
+      this.btnAcknowledge.setVariant(false, 'NEUTRAL', '收下简报');
       return;
     }
 
@@ -916,6 +1123,7 @@ export class SaveAndReportsPanel implements GamePanel {
       this.btnPrevItem.setVariant(false, 'NEUTRAL', '上一份');
       this.btnNextItem.setVariant(false, 'NEUTRAL', '下一份');
       this.btnInspectDetail.setVariant(false, 'GOLD', '完整明细');
+      this.btnAcknowledge.setVariant(false, 'NEUTRAL', '收下简报');
       return;
     }
 
@@ -943,9 +1151,15 @@ export class SaveAndReportsPanel implements GamePanel {
       this.reportEmptyLabel.string =
         this.reportSnapshotStale && this.lastReportScanFailure
           ? `当前展示上次完整只读快照（非最新）：${formatReportScanFailure(this.lastReportScanFailure)}`
-          : '当前暂无已完成离线报告。\n说明：离开游戏切入后台或关闭重开后，满足离线条件时由后端只读结算并记录，绝不二次发奖。';
+          : '暂无已完成离线报告。\n说明：离开游戏切入后台或关闭重开后，满足离线条件时由后端只读结算并记录，绝不二次发奖。';
+      this.btnAcknowledge.setVariant(false, 'NEUTRAL', '收下简报');
     } else {
       const r = view.selectedReport;
+      const net = computeSignedNetGold(r.acc.goldIn, r.acc.goldOut);
+      const hl = buildRealHighlightsSummary(r.acc);
+      const baitSummary = formatBaitUsedSummary(r.acc.baitUsed);
+      const ovSummary = formatBaitOverflowSummary(r.acc.baitOverflow);
+
       this.reportContentNode.active = true;
       this.reportEmptyNode.active = false;
       this.reportTitleLabel.string = this.reportSnapshotStale
@@ -953,27 +1167,30 @@ export class SaveAndReportsPanel implements GamePanel {
         : `离线垂钓简报（共 ${this.reportSnapshot.total} 份）`;
       this.reportSubLabel.string = `第 ${view.pageIndex + 1}/${view.totalPages} 页 · 本页 ${view.itemInPageIndex + 1}/${view.pageItems.length} · ${r.id}`;
 
-      this.durLabels[0].string = `有效垂钓时长\n${formatDurationMs(r.acc.fishingMs)}`;
+      this.durLabels[0].string = `有效垂钓\n${formatDurationMs(r.acc.fishingMs)}`;
       this.durLabels[1].string = `满仓/缺饵暂停\n${formatDurationMs(r.acc.pausedMs)}`;
-      this.durLabels[2].string = `超出上限弃置\n${formatDurationMs(r.acc.lostMs)}`;
+      this.durLabels[2].string = `超限弃置\n${formatDurationMs(r.acc.lostMs)}`;
 
-      this.yieldLabels[0].string = `成功渔获：${r.acc.successes} 条\n抛竿 ${r.acc.attempts} 次 · 空竿 ${r.acc.empty}`;
-      this.yieldLabels[1].string = `获得经验：+${r.acc.xp}\n离线提升：+${r.acc.levels} 级`;
-      this.yieldLabels[2].string = `报告入账：+${r.acc.goldIn} / 支出 -${r.acc.goldOut} 金\n当前实时余额：${s.player?.gold ?? '-'} 金`;
-      const baitUsedCount = Object.values(r.acc.baitUsed).reduce((acc, v) => acc + BigInt(v), 0n);
-      this.yieldLabels[3].string = `鱼获估值：${r.acc.fishValueGold} 金（自动售 ${r.acc.newFishAutoSaleGold} 金）\n累计耗饵：${baitUsedCount.toString()} 个`;
+      this.yieldLabels[0].string = `成功渔获：${r.acc.successes} 条\n尝试 ${r.acc.attempts} · 空竿 ${r.acc.empty} · 替换 ${r.acc.replacement}`;
+      this.yieldLabels[1].string = `获得经验：+${r.acc.xp} XP\n离线提升：+${r.acc.levels} 级`;
+      this.yieldLabels[2].string = `净入账：${net.signedText} 金（+${r.acc.goldIn}/-${r.acc.goldOut}）\n当前实时余额：${s.player?.gold ?? '-'} 金`;
+      this.yieldLabels[3].string = `鱼获参考估值：${r.acc.fishValueGold} 金（含自售 ${r.acc.newFishAutoSaleGold} 金）\n耗饵：${baitSummary}`;
 
-      const ovEntries = Object.entries(r.acc.baitOverflow)
-        .map(([bid, val]) => `${localizeKey(bid)}:实发${val.granted}/溢出${val.overflow}`)
-        .join('，');
       this.reportOverflowLabel.string = [
-        `• 鱼饵溢出明细：${ovEntries || '无'}`,
-        `• 激励视频加成（BE-010 未开放）：报告锁值 ${r.adRewardGold} 金（基数 ${r.adEligibleGold} 金，已领=${String(r.adClaimed)}）`,
+        hl.text,
+        `鱼饵溢出：${ovSummary} · 激励视频锁值 ${r.adRewardGold} 金（基数 ${r.adEligibleGold}，已领=${String(r.adClaimed)}）`,
       ].join('\n');
+
+      const isAcked = this.acknowledgedKey === `${readability.identityKey}::${r.id}`;
+      this.btnAcknowledge.setVariant(true, isAcked ? 'NEUTRAL' : 'MINT', isAcked ? '已收下简报' : '收下简报');
+
       this.reportFooterLabel.string =
         this.reportSnapshotStale && this.lastReportScanFailure
           ? `⚠ 非最新（刷新失败）：${formatReportScanFailure(this.lastReportScanFailure)}`
-          : '只读历史简报 · 查看与翻页不修改资产，不重新计算离线规则';
+          : '收益已自动入账 · 激励视频加成暂未开放（只读绝不重发奖）';
+      this.reportFooterLabel.color = (
+        this.reportSnapshotStale ? B4_COLORS.dangerInk : B4_COLORS.mintInk
+      ).clone();
     }
 
     const canFirstOrRetry = this.reportSnapshotStale || view.pageIndex > 0;
@@ -986,26 +1203,7 @@ export class SaveAndReportsPanel implements GamePanel {
     this.btnInspectDetail.setVariant(view.selectedReport !== null, 'GOLD', '完整明细');
   }
 
-  render(s: ShellViewState): void {
-    this.lastState = s;
-    this.refreshArtVisuals();
-
-    // -------------------------------------------------------------------------
-    // Top: Identity-Bound Consistent Read-Only Offline Reports Snapshot (CR1-01..08)
-    // -------------------------------------------------------------------------
-    const readability = resolveReadableSaveIdentity(s);
-    if (!readability.readable) {
-      this.resetReportState(null);
-      this.renderReportSection(s, readability);
-    } else {
-      this.syncReportSnapshotForState(s, readability);
-      this.renderReportSection(s, readability);
-      this.syncActiveReportDetailDialog(s);
-    }
-
-    // -------------------------------------------------------------------------
-    // Bottom: Save State, Recovery & Deletion (Preserve Drift & Confirmation Guards)
-    // -------------------------------------------------------------------------
+  private renderPersistenceSection(s: ShellViewState): void {
     const currentPreviewKey = computeCorruptPreviewKey(s.corruptMarkerPreview);
     if (
       this.activeCorruptDialogPreviewKey !== null &&
@@ -1018,62 +1216,61 @@ export class SaveAndReportsPanel implements GamePanel {
     }
 
     const per = s.persistence;
-    if (per.status === 'READY') {
+    const isAbnormal = per.status === 'FROZEN' || per.status === 'DELETED';
+    this.persistenceCard.refreshArt(this.artLoader, isAbnormal ? 'DANGER' : 'CREAM');
+    this.persistRiskBanner.refreshArt(this.artLoader, isAbnormal ? 'DANGER' : 'PILL_HIGHLIGHT');
+    this.settingsIcon.refresh(
+      this.artLoader,
+      per.status === 'READY'
+        ? 'b4_icon_shield_ok'
+        : per.status === 'FROZEN'
+          ? 'b4_icon_danger'
+          : 'b4_icon_shield_warn',
+      per.status === 'READY' ? HEALING_COLORS.mintDeep : HEALING_COLORS.apricotCoral
+    );
+
+    if (s.bindingMode === 'PRODUCTION_UNBOUND') {
+      this.persistStatusBadgeLabel.string = '⛔ 正式未绑定';
+      this.persistStatusBadgeLabel.color = B4_COLORS.dangerInk.clone();
+    } else if (per.status === 'READY') {
       this.persistStatusBadgeLabel.string = '✓ 存档状态正常';
-      this.persistStatusBadgeLabel.color = HEALING_COLORS.mintDeep.clone();
+      this.persistStatusBadgeLabel.color = B4_COLORS.mintInk.clone();
     } else if (per.status === 'FROZEN') {
       this.persistStatusBadgeLabel.string = '⚠ 已冻结保护';
-      this.persistStatusBadgeLabel.color = HEALING_COLORS.apricotCoral.clone();
+      this.persistStatusBadgeLabel.color = B4_COLORS.dangerInk.clone();
     } else if (per.status === 'DELETED') {
       this.persistStatusBadgeLabel.string = '存档已清空';
-      this.persistStatusBadgeLabel.color = HEALING_COLORS.mutedInk.clone();
+      this.persistStatusBadgeLabel.color = B4_COLORS.sepiaInk.clone();
     } else {
       this.persistStatusBadgeLabel.string = '⏳ 初始化中';
-      this.persistStatusBadgeLabel.color = HEALING_COLORS.honeyGold.clone();
+      this.persistStatusBadgeLabel.color = B4_COLORS.amberInk.clone();
     }
 
-    const lines: string[] = [
-      `• 运行态：${RUN_STATE_TEXT[s.runState]}（${s.runState}） | 逻辑版本 rev=${s.revision} | 模式：${s.bindingMode}`,
-    ];
+    this.btnToggleDiag.setVariant(true, 'NEUTRAL', this.diagnosticsExpanded ? '收起诊断' : '展开诊断');
 
+    // User-friendly summary lines (default) + collapsible technical diagnostics
+    const lines: string[] = [];
     if (per.status === 'READY') {
-      lines.push(
-        `• 存档正常（READY）：世代 ${per.identity.generation} / ${per.identity.epoch} | 物理版本 rev=${per.revision}`
-      );
+      lines.push(`• 存档正常（READY）：运行态「${RUN_STATE_TEXT[s.runState]}」`);
+      lines.push('• 自动保存使用底层三槽防覆盖保护（非玩家多档槽位）。');
     } else if (per.status === 'INITIALIZING') {
-      lines.push('• 存档状态：初始化中（INITIALIZING），请稍候完成三槽核验。');
+      lines.push('• 存档状态：初始化核验中（INITIALIZING），请稍候。');
     } else if (per.status === 'DELETED') {
       lines.push('• 存档已删除（DELETED）：不会自动建档，请手动点击「开始新游戏」创建新世代。');
     } else if (per.status === 'FROZEN') {
-      lines.push(`• 存档冻结保护（FROZEN）：${formatSaveFailure(per.reason)}`);
-      lines.push(`• 已确认安全下限：${per.confirmedFloor ?? '无'} | 可读备份版本：${per.backupRevision ?? '无'}`);
+      lines.push(`• ⚠ 存档冻结保护（FROZEN）：${formatSaveFailure(per.reason)}`);
+      lines.push('• 冻结态禁止盲目覆盖；如需继续，请先核对恢复或受控删除选项。');
       if (per.corruptMarkerPreview) {
         const cp = per.corruptMarkerPreview;
-        lines.push(
-          `• 损坏标记预览：canConfirm=${String(cp.canConfirmRecovery)} | rev=${cp.verifiedRevision ?? '无'} | marker=${shortHash(cp.corruptMarkerSha256)} | slots=${shortHash(cp.slotsSnapshotSha256)}`
-        );
-        lines.push(`  警告：${cp.warning}`);
+        lines.push(`• 损坏标记预览：可确认恢复=${String(cp.canConfirmRecovery)} | 警告：${cp.warning}`);
       }
       if (s.activeReconfirmationPrompt) {
         lines.push('• ⚠ 检测到并发状态漂移（CONCURRENT_RECOVERY_STATE_CHANGED），请重新核验预览后再确认。');
       }
-      lines.push('• 提示：冻结态禁止盲目覆盖；如确认放弃恢复，可发起受控删除由锁内证据裁决。');
     }
 
     if (s.lastError?.code === 'CONFIRM_REQUIRED') {
       lines.push('• ⚠ 删除确认凭证已过期或时钟异常，请重新点击「删除当前存档」获取新凭证。');
-    }
-    if (s.lastRecovery) {
-      lines.push(
-        `• 最近恢复：${s.lastRecovery.mode} -> ${s.lastRecovery.outcome}${s.lastRecovery.reason ? ` (${formatSaveFailure(s.lastRecovery.reason)})` : ''}`
-      );
-    }
-    if (s.lastNewGame) {
-      lines.push(
-        s.lastNewGame.ok
-          ? `• 最近新建存档成功：epoch=${s.lastNewGame.reply?.identity.epoch ?? ''} rev=${s.lastNewGame.reply?.revision ?? '0'}`
-          : `• 最近新建存档拒绝：${s.lastNewGame.errorCode ? formatErrorCode(s.lastNewGame.errorCode) : ''}`
-      );
     }
     if (s.bindingMode === 'EXPLICIT_DEV_REAL_ENGINE') {
       lines.push('• 环境说明：当前为显式开发隔离环境，不代表微信真机或正式发行包已通过。');
@@ -1081,12 +1278,70 @@ export class SaveAndReportsPanel implements GamePanel {
       lines.push('• 正式门禁提示：正式内容包未绑定，已安全阻断，不回退测试夹具。');
     }
 
+    if (this.diagnosticsExpanded) {
+      lines.push(`• [诊断] rev=${s.revision} | 模式=${s.bindingMode} | 世代=${per.status === 'READY' ? `${per.identity.generation}/${per.identity.epoch} (物理rev=${per.revision})` : '-'}`);
+      if (per.status === 'FROZEN') {
+        lines.push(`• [诊断] 安全下限=${per.confirmedFloor ?? '无'} | 备份版本=${per.backupRevision ?? '无'}`);
+        if (per.corruptMarkerPreview) {
+          const cp = per.corruptMarkerPreview;
+          lines.push(`• [诊断] marker=${shortHash(cp.corruptMarkerSha256)} | slots=${shortHash(cp.slotsSnapshotSha256)}`);
+        }
+      }
+      if (s.lastRecovery) {
+        lines.push(
+          `• [诊断] 最近恢复：${s.lastRecovery.mode} -> ${s.lastRecovery.outcome}${s.lastRecovery.reason ? ` (${formatSaveFailure(s.lastRecovery.reason)})` : ''}`
+        );
+      }
+      if (s.lastNewGame) {
+        lines.push(
+          s.lastNewGame.ok
+            ? `• [诊断] 最近新建：epoch=${s.lastNewGame.reply?.identity.epoch ?? ''} rev=${s.lastNewGame.reply?.revision ?? '0'}`
+            : `• [诊断] 最近新建拒绝：${s.lastNewGame.errorCode ? formatErrorCode(s.lastNewGame.errorCode) : ''}`
+        );
+      }
+    } else {
+      lines.push('• 技术诊断信息已收起（点击右上角「展开诊断」可查看版本/摘要详情）。');
+    }
+
     this.persistenceBody.string = lines.join('\n');
 
-    this.btnRecoverStd.setVariant(s.canRecoverStandard, 'MINT', '执行标准恢复');
-    this.btnConfirmCorrupt.setVariant(s.canConfirmCorruptMarker, 'GOLD', '确认损坏标记受控恢复');
-    this.btnDeleteSave.setVariant(s.canRequestDelete, 'CORAL', '删除当前存档（需二次确认）');
-    this.btnStartNewGame.setVariant(s.canStartNewGame, 'MINT', '开始新游戏（仅 DELETED）');
+    // Always-visible risk banner
+    if (per.status === 'FROZEN') {
+      this.persistRiskLabel.string = '⚠ 高风险保护中：存档已冻结，请仔细核对警告与备份信息后再执行恢复或删除。';
+      this.persistRiskLabel.color = B4_COLORS.dangerInk.clone();
+    } else if (per.status === 'DELETED') {
+      this.persistRiskLabel.string = '⚠ 存档已永久清空：不会自动建档，请手动点击「开始新游戏」。';
+      this.persistRiskLabel.color = B4_COLORS.dangerInk.clone();
+    } else if (s.bindingMode === 'PRODUCTION_UNBOUND') {
+      this.persistRiskLabel.string = '⛔ 正式版本未绑定：已安全阻断，不回退测试夹具或模拟存档。';
+      this.persistRiskLabel.color = B4_COLORS.dangerInk.clone();
+    } else {
+      this.persistRiskLabel.string = '提示：永久删档需两次独立确认；微信开发试玩使用临时档，重开不保证永久保留。';
+      this.persistRiskLabel.color = B4_COLORS.amberInk.clone();
+    }
+
+    const busy = this.isSafetyBusy(s);
+    this.btnRecoverStd.setVariant(s.canRecoverStandard && !busy, 'MINT', '执行标准恢复');
+    this.btnConfirmCorrupt.setVariant(s.canConfirmCorruptMarker && !busy, 'GOLD', '确认损坏标记受控恢复');
+    this.btnDeleteSave.setVariant(s.canRequestDelete && !busy, 'CORAL', '删除当前存档（需二次确认）');
+    this.btnStartNewGame.setVariant(s.canStartNewGame && !busy, 'MINT', '开始新游戏（仅 DELETED）');
+  }
+
+  render(s: ShellViewState): void {
+    this.lastState = s;
+    this.refreshArtVisuals();
+
+    const readability = resolveReadableSaveIdentity(s);
+    if (!readability.readable) {
+      this.resetReportState(null);
+      this.renderReportSection(s, readability);
+    } else {
+      this.syncReportSnapshotForState(s, readability);
+      this.renderReportSection(s, readability);
+      this.syncActiveReportDetailDialog(s);
+    }
+
+    this.renderPersistenceSection(s);
   }
 
   getSummarySnapshot(): Record<string, unknown> {
@@ -1109,6 +1364,7 @@ export class SaveAndReportsPanel implements GamePanel {
       reportScanCount: this.reportScanCount,
       lastReportScanFailureReason: this.lastReportScanFailure?.reason ?? null,
       lastReportScanErrorCode: this.lastReportScanFailure?.errorCode ?? null,
+      isDiagnosticsExpanded: this.diagnosticsExpanded,
     };
   }
 

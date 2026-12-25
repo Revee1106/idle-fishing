@@ -59,6 +59,10 @@ import { SaveAndReportsPanel } from './panels/SaveAndReportsPanel';
 import { ShopPanel } from './panels/ShopPanel';
 import { StatsPanel } from './panels/StatsPanel';
 import { WarehousePanel } from './panels/WarehousePanel';
+import {
+  resolveWelcomeSaveIdentityKey,
+  WelcomeReportPromptTracker,
+} from './panels/b4/B4ReportFormatters';
 import { HealingArtLoader, type HealingArtKey } from './panels/ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
@@ -213,6 +217,9 @@ export class MainGameShellView {
   private readonly blockedBannerLabel: Label;
   private readonly panelHost: Node;
   private readonly panels = new Map<ShellPageId, GamePanel>();
+  private readonly saveReportsPanel: SaveAndReportsPanel;
+  private readonly welcomeTracker = new WelcomeReportPromptTracker();
+  private pendingShowPromptCheck = false;
   private readonly navBarNode: Node;
   private readonly navBarSprite: Sprite;
   private readonly navBorderNode: Node;
@@ -549,7 +556,7 @@ export class MainGameShellView {
     this.node.addChild(navBar);
 
     // 4. Shared Confirm & Detail Dialog
-    this.dialog = new ConfirmDialog(this.node, SHELL_WIDTH, SHELL_HEIGHT, this.assets);
+    this.dialog = new ConfirmDialog(this.node, SHELL_WIDTH, SHELL_HEIGHT, this.assets, this.artLoader);
 
     // 5. Instantiate Modular Panels
     const panelCtx: PanelHostContext = {
@@ -559,6 +566,22 @@ export class MainGameShellView {
       router: this.router,
       dialog: this.dialog,
     };
+    this.saveReportsPanel = new SaveAndReportsPanel(panelCtx, {
+      onAcknowledgeReport: (identityKey, reportId) => {
+        if (identityKey && reportId) {
+          this.welcomeTracker.markPrompted(identityKey, reportId);
+        }
+        // Purely read-only acknowledgement: navigate back to home if not in mandatory safety route.
+        const st = this.controller.getState();
+        if (
+          !this.destroyed &&
+          !this.isMandatoryStatusRoute(st.recommendedRoute) &&
+          this.router.getCurrentId() === 'reports'
+        ) {
+          this.router.navigate('home');
+        }
+      },
+    });
     const panelList: GamePanel[] = [
       new FishingMainPanel(panelCtx),
       new GearAndRegionPanel(panelCtx),
@@ -569,7 +592,7 @@ export class MainGameShellView {
       new PoliciesPanel(panelCtx),
       new CollectionPanel(panelCtx),
       new AdsPanel(panelCtx),
-      new SaveAndReportsPanel(panelCtx),
+      this.saveReportsPanel,
     ];
     for (const panel of panelList) {
       this.panels.set(panel.id, panel);
@@ -601,6 +624,7 @@ export class MainGameShellView {
         void this.controller.handlePlatformHide();
       } else if (ev === 'SHOW') {
         this.ticker.setForeground(true);
+        this.pendingShowPromptCheck = true;
         void this.controller.handlePlatformShow();
       }
     });
@@ -663,6 +687,10 @@ export class MainGameShellView {
   private syncRouteForState(s: ShellViewState): void {
     const cur = this.router.getCurrentId();
     if (this.isMandatoryStatusRoute(s.recommendedRoute)) {
+      // B4-04: Mandatory safety routes preempt ordinary non-safety dialogs without killing safety confirms.
+      if (this.dialog.isVisible() && !this.dialog.isSafetyDialog()) {
+        this.dialog.hide();
+      }
       if (cur !== s.recommendedRoute) {
         this.router.replace(s.recommendedRoute);
       }
@@ -670,6 +698,32 @@ export class MainGameShellView {
     }
     if (cur === null || this.isMandatoryStatusRoute(cur)) {
       this.router.replace('home');
+      return;
+    }
+    // B4-02: Once-per-save-per-report read-only welcome postcard prompt ONLY on newly arriving confirmed report.
+    const identityKey = resolveWelcomeSaveIdentityKey(s);
+    const topReportId = s.reports.length > 0 ? s.reports[0].id : null;
+    const shouldCheckAfterShow = this.pendingShowPromptCheck;
+    if (shouldCheckAfterShow && s.runState === 'RUNNING' && s.persistence.status === 'READY') {
+      this.pendingShowPromptCheck = false;
+    }
+    const shouldPrompt = this.welcomeTracker.evaluate({
+      identityKey,
+      topReportId,
+      allowInitialPrompt: false,
+      isAfterShowReturn: shouldCheckAfterShow,
+    });
+    if (
+      shouldPrompt &&
+      identityKey &&
+      topReportId &&
+      !this.dialog.isVisible() &&
+      !this.saveReportsPanel.isReadingOlderReport()
+    ) {
+      this.welcomeTracker.markPrompted(identityKey, topReportId);
+      if (cur !== 'reports') {
+        this.router.navigate('reports');
+      }
     }
   }
 
@@ -1104,7 +1158,8 @@ export class MainGameShellView {
     if (this.destroyed) return;
     this.destroyed = true;
     this.ticker.dispose();
-    this.dialog.hide();
+    this.welcomeTracker.clear();
+    this.dialog.dispose();
     if (this.ownsArtLoader) {
       this.artLoader.dispose();
     }
