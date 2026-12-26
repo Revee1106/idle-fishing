@@ -826,7 +826,7 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     await waitForIdle(bundle.controller);
     const buyCmds = dispatched.slice(dBeforeBuyConfirm);
     assert.equal(buyCmds.length, 1);
-    assert.deepEqual(buyCmds[0], { type: 'BUY_TANK', typeId: 'tank.basic', slot: 0 });
+    assert.deepEqual(buyCmds[0], { type: 'BUY_TANK', typeId: 'tank.basic', slot: 1 });
     assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreTank - 30n);
     assert.equal(bundle.controller.getState().tanks.length, 1);
     const ownedTank = bundle.controller.getState().tanks[0];
