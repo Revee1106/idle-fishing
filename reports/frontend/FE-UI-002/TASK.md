@@ -1192,3 +1192,28 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 - **微信试玩副本审计（`B4-10`）**：`T1` `592/592`、`T2`（`ideOpenedYet=false`，IDE 打开前独立采集）`591/592`（仅 `project.config.json` `appid` 键变化）、`T3` 与 `T3-POST` `591/592`（IDE 配置写回 + `project.private.config.json` + `debug.log`），游戏代码与资源 100% 字节一致。
 - **交付档案**：[B4-R1-REPORT.md](B4-R1-REPORT.md)、[evidence/b4/r1/SHA256SUMS.txt](evidence/b4/r1/SHA256SUMS.txt)（51 份证据文件 + 清单，无 `logs/` 子目录避开 `.gitignore`）。未同步事项：`NONE`。
 - **停止边界**：交付即停，保留新机隔离微信试玩副本供负责人试玩；未启动 R2、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+
+## OWNER-B4-R1-PREVIEW-01 / B4-R1-PRECHECK-02 · 2026-12-26 Asia/Taipei（具体时分 UNKNOWN）
+
+### FE-UI-002-B4-R1 负责人试玩反馈
+
+> 已体验，无问题
+
+- 项目负责人在本次主控会话回复。按前一事件 `DELIVERY-B4-R1-01` 的试玩交付关联固定源码、美术和测试候选 `8eaf75a9aa353264f407bee472516f0ad63b83c7`，交付与本笔父提交 `525d1207fe20d1e3d480a5c7de0190fcb021ec5d`。见 [B4-R1-REPORT.md](B4-R1-REPORT.md) 和 [51 份证据清单](evidence/b4/r1/SHA256SUMS.txt)。
+- **FE_UI_002_B4_R1_OWNER_PREVIEW_CONFIRMED**。负责人完成本次体验，未反馈问题。主控建议保留当前欢迎明信片的视觉和交互。本次反馈不推定具体设备、覆盖场景或技术验收结论。下列预审项仍待裁决。
+
+### B4-R1-PRECHECK-02 主控只读预审
+
+保留原交付结论与实测记录。交付方报告 8 组 82/82、四目标最终构建通过，首次构建失败及补建分列。主控核对远端候选、交付文件、测试断言和报告，未在新机复跑。以下按原任务标准区分显示问题与证据缺口。
+
+| 编号 | 已核实范围及待处理事项 |
+|---|---|
+| B4-R1-DEFECT-02 | [引擎计时](https://github.com/Revee1106/idle-fishing/blob/8eaf75a9aa353264f407bee472516f0ad63b83c7/packages/game-core/src/engine/advance.ts#L35-L51)将离线结算期内无活动阶段的时间累计到 `pausedMs`，该总量无法区分原因。[欢迎明信片](https://github.com/Revee1106/idle-fishing/blob/8eaf75a9aa353264f407bee472516f0ad63b83c7/apps/game-client/assets/scripts/ui/panels/b4/WelcomePostcardOverlay.ts#L469)写成「满仓暂停」，[历史简报](https://github.com/Revee1106/idle-fishing/blob/8eaf75a9aa353264f407bee472516f0ad63b83c7/apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts#L1199)写成「满仓/缺饵暂停」。建议两处统一用「暂停时长」，以非满仓情形验证，保留数值、规则和布局。 |
+| B4-R1-GAP-04 → B4-GAP-02 | [T03](https://github.com/Revee1106/idle-fishing/blob/8eaf75a9aa353264f407bee472516f0ad63b83c7/tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts#L530-L670)已严格断言时钟回拨拒绝及恢复后旧挑战不可用。取消验证到界面零派发，[清理方法](https://github.com/Revee1106/idle-fishing/blob/8eaf75a9aa353264f407bee472516f0ad63b83c7/apps/game-client/assets/scripts/app/FormalAppController.ts#L2026-L2031)只清界面状态。尚缺取消后原挑战的实际处置证据，末尾仅销毁对象，未展示在途回执迟到。须区分界面与应用层，按协议核实负例前后存档、报告和资产。 |
+| B4-R1-GAP-05 → B4-GAP-03 | [T04](https://github.com/Revee1106/idle-fishing/blob/8eaf75a9aa353264f407bee472516f0ad63b83c7/tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts#L706-L763)受保护鱼单卖走到取消、解锁，后续精确确认断言针对批售。[交付报告](B4-R1-REPORT.md#L87)单卖确认一次的结论仍缺对应控件、目标鱼、命令次数与精确资产差额的同次证据。 |
+| B4-R1-GAP-06 → B4-GAP-01 | [Web 阅读记录](evidence/b4/r1/b4-r1-web-realtime-log.md)支持停钓 11,123 ms、垂钓中 11,098 ms 及选中报告稳定。需核对重开前后报告数与后续 `report:14`、`report:20` 的先后关系，补明细、鱼获 ID、物品与命令序列的逐次采样，区分自然变化。 |
+| B4-R1-OBS-01 | 保留首次停机口述与交付勘误两种来源。[构建摘要](evidence/b4/r1/b4-r1-builds-and-verify-summary.txt)所载 `DataManager.getValue` 报错应由脱敏原日志佐证。按实际命令核对[测试摘要](evidence/b4/r1/b4-r1-test-and-tsc-summary.txt)中阶段 A 与 FE-003 入口名称、临时 tsconfig 覆盖与中间尝试。无法还原的记录保留缺口。 |
+
+- 上述材料未证实误删、误售或重复结算。原 B3-R1-OBS-02 后续追踪闭合及历史 EVIDENCE_GAP、B4 旧版小尺寸有内容对照缺口继续保留。建议先查原始材料，再对不足处定点验证。
+- **停止边界**　原新机 Antigravity Gemini Neon High 已交付即停。R1 构建额度已用完（微信开发 2/2，其余各 1/1）。本次无新授权或角色变更，综合独审 UNASSIGNED。未启动 R2、重新构建、综合独审、冻结、合并、tag、上传、分发或发布。进一步改动、补测与构建须由负责人另行授权并完成归档。
+- **记录归属**　按项目关键节点归档要求，由原 ChatGPT 主控（Codex 工作会话，具体子档、实例及额度 UNKNOWN）随预审单独追加本文件，单笔登记免去另行交接。规范分支 `dev/fe-ui-002`，沿用 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的任务指针。无代码、原报告或证据改写，未检查新机工作区。本事件不代替下次 PM-002 §5 接手确认。
