@@ -1703,3 +1703,164 @@ node apps/game-client/scripts/verify-build-artifacts.mjs --targets=wechatgame --
 
 - 保留原构建工作区、失败复核树、原记录、四包、T1 与全部运行日志。建议在全新隔离的固定候选分离 HEAD 先核实差异路径集合、原记录、原机源文件、候选 blob 与纯换行关系。仅对三方可证的 35 份文件从原工作区逐字节复制，原记录和候选 blob 必须同时匹配，不批量转换或改 Git 配置，不变更索引内容、提交、校验器或包体。核实干净状态、739/739、完整输入摘要、暂存数量/字节/摘要及其余目标各自的[独立输入范围](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L187-L264)，任何非预期差异停报。原失败不得改记 PASS。
 - 建议先核证前置结果和各次偏差，不重跑 tsc 或八组，不增加构建。对固定 run7 脚本另作一次受控同域验证，微信原校验器补核一次，其余三目标各首次核验一次，全部串行且输出另存。原来源、隔离及后续平台门禁不变。只有负责人另行明确裁决、授权及当次交接确认，完成远端归档核验及正式续接后才可执行。当前不得继续操作或填写 AppID，未启动 R3、综合独审、冻结、合并、tag、上传、分发或发布。
+
+## OWNER-B4-R2-PRECHECK-03 / B4-R2-AUTH-04 · 2026-12-27 Asia/Taipei（授权具体时分 UNKNOWN）
+
+### 1. FE-UI-002-B4-R2 方案 A 改进版 · 项目负责人当次授权原文
+
+```text
+接受 B4-R2 第三次主控停机预审结论。
+
+批准采用方案 A 改进版，
+继续 FE-UI-002-B4-R2 受控复验及补证。
+
+维持原机 Antigravity 双阶段模型分工，
+gemini-4-neon-high 负责规划及复核，
+gemini-helium-high 负责执行。
+
+保留 dc171782 固定候选、
+全部构建产物、T1 原始副本、
+本次失败工作树及全部历史失败记录。
+
+允许另建固定候选隔离复核工作树，
+仅对经三方核实的 35 份换行差异文件
+恢复构建时原始字节。
+
+禁止修改 Git 配置、校验器、构建记录、
+游戏源码内容、仓库测试及原始产物。
+
+允许核实前置测试原始日志及交付勘误。
+
+额外批准固定版本 GAP-04 同域迟到回执
+仓库外脚本受控验证一次。
+
+额外批准 wx-v1-dev 现有产物复核一次，
+其余三个目标各执行首次复核一次。
+
+不追加类型检查、八组自动化测试
+及任何构建额度。
+
+全部复核通过后，继续完成 Web、
+微信三尺寸及原 B4-R2 全部验收与交付。
+
+任何失败立即停报，
+包括仓库外脚本、环境准备及工作树操作失败，
+禁止自行修补后重跑。
+
+授权主控制定正式续接任务书、
+归档补充授权并完成 GitHub 远端核验。
+
+确认自 7f43d575 至本次主控登记
+及原机续接，除已披露偏差、
+待归档证据、本次裁决授权及登记外，
+未同步事项 NONE。
+
+双阶段选型已核对，额度可用，
+精确余额 UNKNOWN。
+
+不降低验收标准，不启动 R3、
+综合独审、冻结、合并或发布。
+```
+
+### 2. 正式续接任务书 · 权限及基线
+
+- **OWNER-B4-R2-PRECHECK-03**　负责人接受[第三次停机预审](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1680-L1705)。保留原候选、三次停机和所有历史失败。仅对下列后续动作解除 B4-R2-BLOCK-03，不追认此前超次、未停报及异常恢复，不将 run7、旧校验或自报 85/85 视为已验收。
+- **B4-R2-AUTH-04**　承接[原 R2 矩阵](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1257-L1343)、[删除安全要求](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1432-L1469)、[上次受控复验](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1592-L1655)。本笔替代其中涉及本次顺序、工作树、额度和停止条件的条款。原 B4-01～10、R1、R2 全部必验、冻结依赖、工具链与 L2 内部可玩标准不变。BE-010 暂停。
+- 主控从 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 恢复，核对全部 45 个远端 heads。规范分支 `dev/fe-ui-002`，唯一入口 `reports/frontend/FE-UI-002/TASK.md`。固定源码与测试 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`。上轮授权 `6330d19fe1f1657df3a38dba5e20a2fa3375baeb` → 续接 `dc98caa69aeeb902c5461378e139fa77083eabc0` → 第三次停机 `7f43d575bfe0e7f83ae171a7569aed943f9cedfb`（本笔唯一父提交）。候选至停机四笔仅本文 +207/−0。归档与接手 SHA 不替代候选。
+- 沿用 ROLE-B4-R2-02。原机 Antigravity 的 `gemini-4-neon-high` 仅规划复核，`gemini-helium-high` 唯一执行、取证和交付写入者。负责人核对选型，额度可用、精确余额 UNKNOWN。记录实际阶段、宿主、会话、路由依据、执行时间与额度，未知项据实标注。无新角色分配。综合独审 UNASSIGNED，参与设计、实施、修改者及主控不得独审本候选。
+- ChatGPT 主控（Codex 工作会话，实例、具体子档及额度 UNKNOWN）负责本方案和本笔单文件归档读回，未操作原机。按 PM-004 G5 评估过 DeepSeek 4.1 Flash 1017。授权、原件边界和技术判断在同一笔登记，原机证据、失败树及单次验证需同一执行者连续保全，避免增加写入者和交接成本。
+- 除 §5 新隔离树的字节恢复外，工程内容只读。规范分支仅可在 reports/frontend/FE-UI-002/ 追加 TASK.md 事件、新增 B4-R2-REPORT.md、evidence/b4/r2/ 下脱敏证据及 SHA256SUMS.txt。必要取证脚本只放仓库外。不得改 Git 配置（包括临时覆盖换行策略）、校验器、构建记录、源代码内容、仓库测试、规则、契约、后端、存储协议、美术、视觉交互、依赖清单、旧证据或原始产物。不另建分支，不动 main。
+
+### 3. 先接手，再核证 · 失败即停覆盖全过程
+
+1. PM-002 §5 以 §1 为本次凭证。自 `7f43d575bfe0e7f83ae171a7569aed943f9cedfb` 至本次主控登记及原机续接，除已披露偏差、待归档证据、本次裁决授权及登记外未同步事项 NONE。条件不变直接引用。按实时 main 根入口和治理顺序只读核实全部 heads、本笔实际 SHA 与父链、唯一变更、身份、原机工具、工作区、未跟踪、未推送、stash、残留进程及并行写入。先只读定位原件与失败工作树。仅在干净无分叉时快进规范分支。
+2. 先在本文末单独追加 `HANDOFF-B4-R2-04`，记录本笔与候选完整 SHA、交接依据、分工及实际选型、现场、原始证据缺口、历次用量、本次预算、权限、余项及独审关系。普通提交、非强推、从远端独立读回 HEAD、单父、路径与全文，成功后才执行下列工作。
+3. **从第一步起逐项串行**。核对每条命令退出码、完整输出和实际后置条件后才派发下一条，禁并行、预排、自动重试、跳过或掩盖失败。任何失败包括准备命令、工作树、依赖、文件操作、仓库外脚本、取证和校验均立即停报。已知历史失败与本笔指定检查的预期差异按原样记录，预期反例必须精确命中。越界、身份或依赖不明、证据不足以满足必验、漂移、冲突、超时、异常中断或额度不足同样停止。新树经授权的预期换行差异本身不算失败。保留首个错误、命令、时间、退出码、剩余次数、原件及待同步项，禁止自行修补、重建环境再试或唤醒后自动续做。同步异常标 GITHUB_SYNC_PENDING。重大风险按 G2 A 上报并评估相关 L3。额外次数、扩权、换人或异常恢复须按 PM-002 另行核实并归档。
+4. 保留原构建工作区输入、原测试树、上次失败复核树、原包及四目标来源记录、T1、历次原始日志和脚本、已删除反例档与 Web 原件。先作只读清点和指纹记录，旧目录不清理、不覆盖。新输出写到独立目录，关联命令、工作目录代号、版本、候选、实际模型、时间、stdout、stderr、退出码和证据指纹。
+5. **仅核日志**　按[前置九条命令与断言](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1612-L1624)核实真实声明清单、273 文件说法、八组 7/33/3/5/9/15/7/6、无跳过、顺序和时长。查明第九条实际入口是否为 `tests/frontend/fe-003/run-fe003-tests.mjs`，用原命令、cwd、六项结果和退出码勘误。分列 LF 测试树和原构建树的输入摘要与 BE-009 产出证据。无法证实必验则停报，不补跑。保留 GAP-04 run1～7、工作树操作退出 1、微信补核前首次 FAIL 的原始信息，区分环境失败、业务断言和流程偏差。按失败 JSON 分列 checks、静态子项、negativeControls 与各自原因，不沿用“17 项 PASS”口述。
+
+### 4. 次数与 GAP-04 同域验证
+
+| 动作 | 本笔预算 | 边界 |
+|---|---:|---|
+| 独立类型检查、原八组及其子集、四目标构建 | 全部新增 0 | 既有额度均已用完，禁止重新运行或间接触发 |
+| GAP-04 固定仓库外脚本 | 0/1 | 仅本笔新获准的单次运行，旧 run1～7 另列 |
+| wx-v1-dev 现有产物 | 0/1 | 保留首次 FAIL，本次只补核一次 |
+| web-mobile-fe003-dev、web-mobile、wechatgame | 各 0/1 | 各首次复核一次 |
+
+- 发起即计次，失败、中断不返还。先核实仓库外 `run_gap04_same_domain_late_receipt.mjs` 与 run7 固定 SHA-256 `cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154`，核对原成功命令、依赖、加载器、路径与输出隔离。仅用等字节脚本及原有机制运行一次。不得改脚本、断言、运行逻辑、仓库测试或以试跑排错。若无法保全既有证据，或需要另跑类型检查或仓库套件，执行前停报。
+- 完成[既定同域时序与断言](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1625-L1626)。使用全新可丢弃测试档，真实申请和确认各一次，应用已完成删除且回执仍挂起 → 销毁旧控制器 → 同域同存储同锁读到 DELETED → 显式新建且新世代 READY → 放行旧回执。旧控制器返回 NOT_RUNNING，无串写、弹层复活、重复提交或误解锁。核实释放前后身份、物理版本、命令、资产、报告、文件、通知与新控制器可继续操作。无原始凭证落档。
+
+### 5. 方案 A 改进版 · 限定新复核树的原始字节恢复
+
+1. 在原机另建全新、独立的分离 HEAD 复核工作树，精确固定 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`。原失败树只读取证，禁止复用、覆盖或删除。预先核对路径、磁盘、现有换行策略与权限。不改任何层级 Git 配置或属性，不设置忽略变更标记。按[原隔离要求](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1603-L1606)准备锁定依赖及经核实的原始运行时、声明、缓存与来源文件，隔离可写目录。不得用测试树同步后的来源替换原构建来源。不得修改 Git 索引中的候选内容。
+2. **先比对全量，再允许复制**。限定 wx 运行 `run-20261226141708-8a59eb`。核实原 records/build-record.json 的候选、目标、完整输入清单与记录指纹。原构建工作区按原记录的路径、大小、SHA-256 须 739/739 一致。失败树相对原记录的实际差异必须恰为下表 35 条，按完整相对路径核实，不凭文件名或合计数判定。739−35 的其余 704 项只代表匹配，包含二进制文件。新复核树逐项取证，不允许表外差异。
+3. **三方核实**　对表中每个路径，原构建记录的长度与 SHA-256、原工作区磁盘原始字节、候选提交中该路径的未过滤 Git blob 必须相互吻合。按二进制流读原始 blob，单独计算 SHA-256，Git 对象 ID 只标识对象。禁用会重新编码的文本管道。对照失败树及新树，证明差异仅为同位置 LF 与 CRLF，不能忽略 BOM、空格、末行或其他字节。失败树若恰为全量 LF 转 CRLF，总长应为 92,191 字节，须以逐路径实测为准。任何路径、数量、类型或三方依据不符即停报。
+4. 三方全部过关后，仅在新树对表内确有换行差异者，从已核实的原工作区逐文件二进制复制原字节，已相同者不写。禁止批量换行转换、重新保存文本、改 PNG 或其他文件。留存逐路径恢复前后字节数、换行统计、SHA-256、blob ID 与操作。复核 Git HEAD、索引、完整工作区干净和旧现场未变。复算 739/739、总输入摘要，按[原暂存算法](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/build.mjs#L340-L390)核实 719 项数量、总字节及暂存摘要，目标值取自原构建记录，不能用上次失败摘要。另按[各目标输入算法](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L187-L264)核实另外三目标各自的允许范围、配置、工具链与摘要。可只读使用原计算函数，不调用构建或提前试跑正式校验器。
+
+**候选路径上限**　以下相对 `apps/game-client/assets/`。主控从 GitHub 逐个核对 31 份 .meta 和 4 份 .ts，共 89,062 字节、3,129 个 LF、0 个 CR。此表仅固定 Git 侧依据，原机构建记录与原工作区仍待执行者核实。
+
+<details>
+<summary>展开 35 个候选路径与原始 Git blob 清单</summary>
+
+| 相对路径 | 字节 | LF | Git blob ID |
+|---|---:|---:|---|
+| `resources/ui/b4.meta` | 169 | 9 | `8cef6b90c460161273354352347eb5a2b3d320f8` |
+| `resources/ui/b4/bg.meta` | 169 | 9 | `4d1b6f9964257ee61023d8310b6f49b7dc9a75a6` |
+| `resources/ui/b4/bg/b4_report_crest.png.meta` | 2168 | 89 | `49300c359ae64e887ae6f4585530dd488a4f5019` |
+| `resources/ui/b4/bg/b4_welcome_backdrop.png.meta` | 2178 | 89 | `1347882f2dfec30aca220d13e5aa239500dd9195` |
+| `resources/ui/b4/icons.meta` | 169 | 9 | `44b61a7f67d1b4d225909ef50a6b906075fdb140` |
+| `resources/ui/b4/icons/b4_icon_ad_locked.png.meta` | 2168 | 89 | `c69495c5ebcff4072259517924c53127aca2a4ae` |
+| `resources/ui/b4/icons/b4_icon_basket.png.meta` | 2162 | 89 | `5f0915e21c04803713ea23fd12c32f111b17bdaa` |
+| `resources/ui/b4/icons/b4_icon_clock.png.meta` | 2160 | 89 | `2a1188a33e6cb919802b48b0a645e67091575245` |
+| `resources/ui/b4/icons/b4_icon_coin.png.meta` | 2158 | 89 | `095487826eea70f19bc82ce373eee3cadc22a8ef` |
+| `resources/ui/b4/icons/b4_icon_danger.png.meta` | 2162 | 89 | `492f22a04aa280d34a7b249c15d5adda90e43aeb` |
+| `resources/ui/b4/icons/b4_icon_fish.png.meta` | 2158 | 89 | `dbc64481196d6a0ca459d3d84b90a56bef3f9279` |
+| `resources/ui/b4/icons/b4_icon_postcard.png.meta` | 2166 | 89 | `c6da5abd3fa01f07c6c4a44d9d9ee99d7c0cfe23` |
+| `resources/ui/b4/icons/b4_icon_shield_ok.png.meta` | 2168 | 89 | `556ed3a8d128a2e2925ba009ae758bcaa1226ac7` |
+| `resources/ui/b4/icons/b4_icon_shield_warn.png.meta` | 2172 | 89 | `22d4032b2aa22311d91d740a9f3d55c7aa75be16` |
+| `resources/ui/b4/icons/b4_icon_sparkle.png.meta` | 2164 | 89 | `dd212dba8561501bfd38fdbda2988a01a04575ee` |
+| `resources/ui/b4/icons/b4_icon_star.png.meta` | 2158 | 89 | `23c67bedb03e3e1c163be07c119421f4f5722d8e` |
+| `resources/ui/b4/icons/b4_icon_tips.png.meta` | 2158 | 89 | `437aec1deb16ea2ace8a02b4fe1374b4569571a1` |
+| `resources/ui/b4/icons/b4_leaf_sprig.png.meta` | 2160 | 89 | `5354f40a8fc052e3850084023ed0dca71a81ccc6` |
+| `resources/ui/b4/kit.meta` | 169 | 9 | `a2ab906cd24443b9eea8f0aaac14d2280f0cbf49` |
+| `resources/ui/b4/kit/b4_card_cream.png.meta` | 2164 | 89 | `9b52e28bbe997b0c2f69a4428e9689a72bbac6b3` |
+| `resources/ui/b4/kit/b4_card_danger.png.meta` | 2166 | 89 | `5696e0377cf5e90f4a49fd40e749f433942a7f4e` |
+| `resources/ui/b4/kit/b4_dialog_frame.png.meta` | 2168 | 89 | `be1d9a203e435651c271eb58a3e5ef6459b13187` |
+| `resources/ui/b4/kit/b4_inner_dotted_box.png.meta` | 2176 | 89 | `a9b8073228d6f29008a3a6d98b2ffc2765e6dea2` |
+| `resources/ui/b4/kit/b4_pill_highlight.png.meta` | 2172 | 89 | `cd573f47d7047ddb0b22aabd39f553a431eaafb9` |
+| `resources/ui/b4/kit/b4_pill_well.png.meta` | 2162 | 89 | `4bc54167c0cc59ed8435f77722d0e79ccaadc4c3` |
+| `resources/ui/b4/kit/b4_postcard_frame.png.meta` | 2172 | 89 | `454a8c48fb27741bf45d7876b3a92bd97cf456e7` |
+| `scripts/ui/panels/b4.meta` | 169 | 9 | `753b070278ce9626408c10580e2d23f0874eae00` |
+| `scripts/ui/panels/b4/B4Components.ts` | 4167 | 126 | `039fbfd23958b560f3ba72b7477be2b365445957` |
+| `scripts/ui/panels/b4/B4Components.ts.meta` | 171 | 9 | `4fd75ad89024fb22839c61fd6b3412881e3289b6` |
+| `scripts/ui/panels/b4/B4LayoutSpec.ts` | 1711 | 46 | `51e5cc357d603304b7a2f9d1964974edefd17dd6` |
+| `scripts/ui/panels/b4/B4LayoutSpec.ts.meta` | 171 | 9 | `b01510871fd5a7484b86295e5f0a91a91f2ff026` |
+| `scripts/ui/panels/b4/B4ReportFormatters.ts` | 10445 | 287 | `735b9281a808665c3e83d5ba10f269e38bcab7ac` |
+| `scripts/ui/panels/b4/B4ReportFormatters.ts.meta` | 171 | 9 | `1f427a1fed397eb3a15a31115c211f5ce503034b` |
+| `scripts/ui/panels/b4/WelcomePostcardOverlay.ts` | 23570 | 631 | `d5300433634c9fb32dcf180a0a4c1bf26c79ab58` |
+| `scripts/ui/panels/b4/WelcomePostcardOverlay.ts.meta` | 171 | 9 | `24e255c2075a7eb918695190b2e0da54a4f62623` |
+
+</details>
+
+### 6. 现有产物复核 · 四条命令逐项执行
+
+前述步骤全部通过后，在新复核树根目录按下列顺序执行。使用同轮原包和原记录，核对[四组已登记指纹](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1522-L1530)。尖括号替换为已核实的绝对路径，正确引用含空格参数。`--out` 指向本次全新仓库外目录，禁止默认写回或复用文件名覆盖历史。
+
+
+```text
+node apps/game-client/scripts/wx-v1-dev/verify.mjs --run=<原R2运行目录> --out=<新目录/wx-v1-dev.json>
+node apps/game-client/scripts/verify-build-artifacts.mjs --targets=web-mobile-fe003-dev --build-root=<R2-build根> --out=<新目录/web-mobile-fe003-dev.json>
+node apps/game-client/scripts/verify-build-artifacts.mjs --targets=web-mobile --build-root=<R2-build根> --out=<新目录/web-mobile.json>
+node apps/game-client/scripts/verify-build-artifacts.mjs --targets=wechatgame --build-root=<R2-build根> --out=<新目录/wechatgame.json>
+```
+
+- 微信必须退出 0、OVERALL PASS。按[原正向校验器](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/verify.mjs#L83-L336)核实 17 个顶层 checks 全过、静态 12/12、739 份输入与 719 项暂存清单、输出 592 个文件共 6,742,788 字节、逐文件与总摘要、BE-009 冻结指纹和原始来源。[三项负向对照](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/verify.mjs#L339-L389)逐个核实 rejected、failureCount 和 failures。NEG-01 命中 game.js 副本改动，NEG-02 命中 record_target_match，NEG-03 命中副本记录摘要改动。01、03 应命中 output_inventory_and_bundle_digest_match，分别核对文件不符和摘要不符。不能靠无关错误取得拒绝。
+- 其余三个目标按[原来源与输入校验](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L498-L538)及原结构、隔离、输出、适用反例逐项验证，保留两个正式目标 PRODUCTION_UNBOUND。每项退出 0 且报告实质通过才可进入下一项。四项结束复核原件指纹，原构建、历史失败、本笔复核分别记录，不将校验计为新构建。
+
+### 7. 平台、交付与停止
+
+- 四目标全部通过后才按[既定 Web 与微信实测](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1643-L1649)继续。Web 使用独立回环源、新 profile 和可信非空鱼获对照，实测同档重开、报告有序列表、无新增时不误弹与新增时只提示一次，停钓和垂钓中各自连续前台阅读 ≥10,000 ms，保留完整采样与原分页矩阵。历史 report:16、report:17 均为新增，旧空数组缺口不得倒填。
+- Web 通过后再核原包和 T1 全同 592/592。原 T1 不动。另建仓库外独立工作副本、再次留 T1 全同快照，届时才请负责人仅改工作副本 appid，暂不开 IDE。独立 T2 核实仅此字段变化后再通知开 IDE。完成 T3、T3-POST、320×568、360×640、430×900 每尺寸五类原图合计至少 15 张及附加对照、同档闭环和相邻回归。保留两处暂停时长及真实数值对照、删除保护、单卖、OBS-01 和所有原验收项。
+- 按[原交付要求](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1651-L1654)单独追加 DELIVERY-B4-R2-01，提交报告与脱敏证据。分列三次停机、勘误、授权前后实际用量、35 路径三方证据、全部命令结果、未测与历史缺口。原件留机，禁入库私有路径、账号、AppID、凭证、存档、原始会话、缓存及包体。只普通提交、非强推，不改历史。逐笔重读远端实际 HEAD、单父、路径及内容，按远端 Git blob 逐项复算 SHA-256 清单。无需离线包。
+- 本笔推送并独立读回后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，待 HANDOFF-B4-R2-04。本笔原机动作均 NOT_RUN。全部必验闭合且远端证据核实后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停待裁决。撤销、缩权、替代或交付即停止相应权限。不得启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
