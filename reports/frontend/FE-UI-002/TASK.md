@@ -1152,3 +1152,25 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 3. 执行原 B4-01～10、B4-DEFECT-01、B4-VIS-01、B4-GAP-01～03 及勘误全部要求。原包只读，副本独立取 T1、仅本地测试配置且 IDE 未打开的 T2、T3、T3-POST。完成微信 320×568、360×640、430×900 三尺寸每尺寸五类原图及关键状态、06 原稿对照、同档闭环，隔离 Web 持久化重开及真实 ≥10 秒停钓阅读与垂钓中阅读。真实平台、受控测试、未测与复用分列。
 4. 交付按原 R1 §5 单独提交 `DELIVERY-B4-R1-01`、`B4-R1-REPORT.md`、`evidence/b4/r1/` 及 SHA256SUMS.txt。原失败和本次补建分行，分列各候选及交付 SHA。全程仅普通提交、非强制推送，逐次独立读回单父链、路径、内容与指纹，远端 blob 逐项复算。不得提交包体、凭据、AppID、存档或私有路径。额度不足保留现场、次数、已做/待做与同步清单，未经另行授权不得换人。无需离线包。
 5. 本笔授权核验后为 **FE_UI_002_B4_R1_RESUME_AUTHORIZED**，待原 Gemini 续接。新候选、复跑、补建、其余构建与实测尚未执行。全部必验闭合且远端读回后才能报 `FE_UI_002_B4_R1_READY_FOR_OWNER_PREVIEW`，交付即停。超预算、扩权、换人、R2、综合独审、冻结、合并、tag、上传、分发或发布均未获授权。撤销、缩权、被替代或交付时原范围相应停止。同步异常标记 GITHUB_SYNC_PENDING，停止依赖动作。
+
+
+## HANDOFF-B4-R1-02 · 2026-12-26 18:56 Asia/Taipei（FE-UI-002-B4-R1 定点修正及补建续接登记）
+
+- **任务 ID**：`FE-UI-002-B4-R1`（`B4-R1-AUTH-02` 定点修正及补建续接，承接 `B4-R1-BLOCK-01`、`B4-R1-PRECHECK-01`、`HANDOFF-B4-R1-01`）。
+- **实际模型、可见自述、宿主与会话**：
+  - 原执行者续任：`Gemini Neon High`（平台选型 `Gemini Neon (High)`）；宿主机 Windows 11 Pro x64（已脱敏机名与盘符）；会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`。无换人，无并行写入者。
+- **独审关系与额度状态**：综合独立审核仍为 `UNASSIGNED`；设计、实现或参与改动者不得独审本候选。负责人已核对选型，额度可用，精确余额 `UNKNOWN`。
+- **PM-002 §5 负责人确认依据**：直接引用 `2c195989ddd0455859fb8eea3f732a2af27a4692` 归档的 `B4-R1-AUTH-02` 原文：负责人已确认自 `3573e337c1f9453e2662d330b606c35b4ff43e5e` 至本次主控登记及原 Gemini 续接，除本次停机报告、裁决、授权及登记外未同步事项为 `NONE`。
+- **基线、现场与首次失败保留**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（45 个远端 heads 已核验）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`。
+  - 授权起点：`2c195989ddd0455859fb8eea3f732a2af27a4692`（单父 `3573e337c1f9453e2662d330b606c35b4ff43e5e`）；已干净安全快进至本笔（0 staged/unstaged/untracked，0 stash，0 未推送提交）。
+  - 首次失败现场原样只读保留：`<EXT_RUN_ROOT>/b4-r1/run-20261226092443-c9f2f5`（`wx-v1-dev` `1/2` 首次 `FAIL`，`83.0s`，`raw exit=34`）。
+- **锁定工具链**：Node.js `v24.20.0`、npm `11.4.2`、本地 TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。
+- **本次严格四文件工程白名单**：
+  1. `apps/game-client/assets/resources/ui/b4/bg/b4_welcome_backdrop.png.meta`（主 UUID `d0afb6fb-ae3b-4899-bb8f-c98bf00f76a6`）
+  2. `apps/game-client/assets/resources/ui/b4/icons/b4_leaf_sprig.png.meta`（主 UUID `6d754297-d8ba-47f0-bd37-581cf63d6d73`）
+  3. `apps/game-client/assets/resources/ui/b4/kit/b4_inner_dotted_box.png.meta`（主 UUID `cb1d1153-a807-406e-bb46-6a6bb03a6266`，保留四边边距 `20`）
+  4. `tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts`（仅补强 `B4-R1-T03` 严格时钟回拨拒绝断言、`B4-R1-T04` 鱼缸升级控件与精确命令/参数/目标/资产断言及说明）
+  - 原 PNG、全部 UUID、UI 实现、业务逻辑、后端引擎、公共契约、存储协议、构建与验证工具均只读。
+- **当前构建预算**：`wx-v1-dev` 已用 `1/2`（剩余 `1` 次）；`web-mobile-fe003-dev` `0/1`、`web-mobile` `0/1`、`wechatgame` `0/1`。每目标 30 分钟停查，禁止自动重试。
+- **待完成事项**：对照 `b4_report_crest.png.meta` 修正 3 份 `.meta` 与补强 `T03/T04` → 静态元数据/diff 预检 → 锁定新干净固定候选并远端读回 → 全量 `tsc` + 8 组测试 + `defect01` 修后复跑 → `wx-v1-dev` 补建与隔离校验 → 其余 3 目标单次构建与校验 → 新副本 `T1/T2/T3/T3-POST`（`T2` 早于 IDE 打开）及微信三尺寸实测与 `06` 对照 → 隔离 Web 实时 ≥10s 持续阅读与持久化重开 → `B4-R1-REPORT.md`、`evidence/b4/r1/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R1-01`。交付即停。
