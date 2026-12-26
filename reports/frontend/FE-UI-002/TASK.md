@@ -1341,3 +1341,30 @@ node tests/frontend/fe-003/run-fe003-tests.mjs
 - **交付**　接手、固定候选、交付分开普通提交，仅非强制推送规范分支。逐次从远端重新读取实际 HEAD、单父链、路径、内容与指纹，禁止 amend、rebase、强推或覆盖历史。交付时追加 `DELIVERY-B4-R2-01`，报告按 §4 五项及原必验逐项列操作、预期、实得、证据和剩余风险。分列授权、接手、源码与报告身份，交付提交自身 SHA 和最新远端 HEAD 在回执中据实给出。核实忽略规则及证据清单完整性，按远端 Git blob 逐项复算 SHA-256。除必要隐私遮盖外不改原图，个人路径、AppID、账号、凭据、删除 token、原始私有配置、存档、缓存及包体均不得入库。保留新机隔离试玩副本，路径仅回执负责人，无需离线包。
 - **异常**　分列 PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP 和 REUSED_EVIDENCE。失败、超时、资源不足、身份/依赖不明、意外漂移、来源异常或越界立即停止受影响动作，保留现场，记录首次失败、实际 SHA、已用次数、证据、剩余与待同步项。误删、误售、重复收益、错档、保护绕过或核心阻断按 G2 A 上报，重大风险另报 L3。未查明的取消凭证风险不得自判通过。发生同步异常标 GITHUB_SYNC_PENDING，禁止推进依赖动作。额度不足不擅自换人，保留可接续记录，须经负责人另行授权、归档和核验后接手，次数不重置。
 - **登记状态**　主控本笔推送并独立读回后为 `FE_UI_002_B4_R2_AUTHORIZED`，待原 Gemini 正式接手。本笔仅追加任务书，无工程变更。接手、候选、测试、四目标构建与实测均 NOT_RUN，本轮四目标各 0/1。全部必验闭合且远端读回后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`。交付即停，等待主控预审和负责人裁决。未启动综合独审、冻结、合并或发布。
+
+## HANDOFF-B4-R2-01 · 2026-12-26 21:46 Asia/Taipei（FE-UI-002-B4-R2 正式接手登记）
+
+- **任务 ID**：`FE-UI-002-B4-R2`（`B4-R1-DEFECT-02` 暂停时长文案、`B4-R1-GAP-04` 删除取消原挑战与迟到回执、`B4-R1-GAP-05` 受保护鱼单卖真实确认闭环、`B4-R1-GAP-06` Web 持久化与实时阅读补证、`B4-R1-OBS-01` 交付勘误）。
+- **实际模型、可见自述、平台选型、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；平台实际选型：`Gemini Neon (High)`（经负责人核对确认）；可见自述：新电脑 Antigravity 宿主下的 `Gemini Neon High` 连续会话。
+  - 宿主机：Windows 11 Pro x64（已脱敏机名与盘符）；会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`。
+- **新旧角色关系、参与史及独审关系**：
+  - 依据 `ROLE-B4-R2-01` / `B4-R2-AUTH-01`，由上一轮 `ROLE-B4-R1-01` 续任为 `FE-UI-002-B4-R2` 唯一文案、专项验证及交付执行者，接手后独占专项写入。无并行写入者。
+  - 参与史：本会话已完成 `FE-UI-002-B3-R1-SUPPLEMENT-01`（`ba8649680f7b7b055447ee1c8fe4371a49a23e60`）、`FE-UI-002-B4`（`6ec6ddb825cb18b91f28ca8d6b6a003cc853a070`）、`FE-UI-002-B4-R1`（`525d1207fe20d1e3d480a5c7de0190fcb021ec5d`，负责人已体验确认视觉及交互无问题）。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；主控、设计、实现及改动者不得独审本候选。
+- **负责人选型确认与额度状态**：负责人已核对 `Gemini Neon High` 选型，额度可用，精确余额 `UNKNOWN`。
+- **PM-002 §5 负责人确认依据**：直接引用 `305c11be3c67ccafd21222c7b484378a1109360a` 归档的 `OWNER-B4-R1-PRECHECK-02 / B4-R2-AUTH-01 / ROLE-B4-R2-01` 原文：负责人确认自 `624d0b03a0ac58d66fe4b9817ab65e061903c590` 至本次主控登记及原 Gemini 接手，除本次授权及登记外未同步事项为 `NONE`。
+- **固定基线、远端核验与现场状态**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已枚举 `45` 个远端 heads）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已只读恢复 `PROJECT_CONTEXT.md`）。
+  - `origin/dev/fe-ui-002` 授权起点：`305c11be3c67ccafd21222c7b484378a1109360a`（单父 `624d0b03a0ac58d66fe4b9817ab65e061903c590`）；R1 交付：`525d1207fe20d1e3d480a5c7de0190fcb021ec5d`；R1 固定源码候选：`8eaf75a9aa353264f407bee472516f0ad63b83c7`。
+  - 冻结依赖：BE-009 `03c64fc6e1057c9cee8c813450d1b43b447384f4`；FE-UI-001 C/C-R1 `82b483af38bfb80ff3e914a01440ab9105491c32`；UI-001 第一版 `027fe25b21d6c136c1bcf1c93102bc01a612556f`。
+  - 工作区已干净安全快进至 `305c11be3c67ccafd21222c7b484378a1109360a`（0 staged/unstaged/untracked，0 stash，0 未推送提交，未合并 `main`）。
+- **锁定工具链与声明来源**：Node.js `v24.20.0`、npm `11.4.2`、本地 TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）；已核实 `apps/game-client/temp/declarations/cc.d.ts` 存在并引用 Creator 3.8.8 引擎声明。
+- **本轮构建预算**（独立计次，禁止自动重试）：`wx-v1-dev` `0/1`、`web-mobile-fe003-dev` `0/1`、`web-mobile` `0/1`、`wechatgame` `0/1`。
+- **严格 §3 写入白名单**：
+  1. `apps/game-client/assets/scripts/ui/panels/b4/WelcomePostcardOverlay.ts`（仅将第 469 行「满仓暂停」改为「暂停时长」，可同步第 12 行同词注释）；
+  2. `apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts`（仅将第 1199 行「满仓/缺饵暂停」改为「暂停时长」）；
+  3. `tests/frontend/fe-ui-002/`（在 `fe-ui-002-b4-r1-remediation.test.ts` 或必要时同目录 `b4-r2/` 增补本轮断言与隔离用例，保留原 82 项基准）；
+  4. `reports/frontend/FE-UI-002/`（仅追加 `TASK.md`，新增 `B4-R2-REPORT.md` 与 `evidence/b4/r2/`）。
+  - 明确只读：`FormalAppController.ts`、`packages/game-application/src/application.ts`、全部美术/PNG/`.meta`/UUID、共用弹窗、其他已接受页面、后端引擎、公共契约、存储协议、构建与校验工具、历史报告及证据。
+- **执行顺序与待办**：先进行只读 `B4-R1-OBS-01` 原始日志核对及隔离可丢弃档 `B4-R1-GAP-04` 第 2 项（取消后原凭证实际处置）与 `GAP-05` 风险预检（不消耗构建额度；若取消后接口层仍可删除则立即停报主控裁决） → 确认无阻塞后实施两处文案修正与测试 → 固定干净候选并远端读回 → 全量 `tsc` + 八组 82+ 自动化 → 四目标各一次构建校验 → 新副本 `T1/T2/T3/T3-POST`、微信三尺寸与隔离 Web 实时阅读验证 → `B4-R2-REPORT.md`、`evidence/b4/r2/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R2-01`。交付即停，不启动综合独审、冻结、合并、tag、真机调试、上传或发布。
