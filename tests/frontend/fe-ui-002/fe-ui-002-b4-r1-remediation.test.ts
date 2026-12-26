@@ -25,12 +25,15 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { BlockInputEvents, Button, Label, Node, SpriteFrame } from 'cc';
 import type {
+  ApplicationApi,
   Command,
   FilePort,
   Id,
   OfflineReport,
   Policies,
+  Result,
 } from '@idle-fishing/contracts';
+import { formatDurationMs } from '../../../apps/game-client/assets/scripts/app/ErrorMessages';
 import {
   createPersistentGameApplication,
   createProductionFishingEngine,
@@ -923,6 +926,783 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     dialog.dispose();
     dialog.showInfo('已销毁', '不应弹出');
     assert.equal(dialog.isVisible(), false);
+    bundle.controller.destroy();
+    bundle.router.destroy();
+  });
+
+  it('B4-R2-T01 (B4-R1-DEFECT-02): neutral 暂停时长 label on WelcomePostcardOverlay and SaveAndReportsPanel across zero, non-full, and full pause', async () => {
+    const cases: { tag: string; pausedMs: number; fishingMs: number; lostMs: number }[] = [
+      { tag: 'zero_pause', pausedMs: 0, fishingMs: 60_000, lostMs: 0 },
+      { tag: 'non_full_pause', pausedMs: 24_000, fishingMs: 45_000, lostMs: 3_000 },
+      { tag: 'full_pause', pausedMs: 95_000, fishingMs: 120_000, lostMs: 15_000 },
+    ];
+
+    const assets = createMockUiAssets();
+    const root = new Node('B4R2PauseRoot');
+    const overlay = new WelcomePostcardOverlay(root, 720, 1280, assets, null, {
+      onAcknowledge: () => {},
+      onOpenDetail: () => {},
+      onOpenHistory: () => {},
+    });
+    const pRoot = new Node('B4R2PausePanelRoot');
+    const dlg = new ConfirmDialog(pRoot, 720, 1280, assets);
+
+    for (const c of cases) {
+      const rep = makeReport(`rep.r2.${c.tag}`, {
+        fishingMs: c.fishingMs,
+        pausedMs: c.pausedMs,
+        lostMs: c.lostMs,
+      });
+      const stubState = {
+        player: { gold: '420' },
+        persistence: { status: 'READY', identity: { generation: '1', epoch: 'ep.r2' }, revision: '5' },
+        runState: 'RUNNING',
+        bindingMode: 'EXPLICIT_DEV_REAL_ENGINE',
+        bound: true,
+        destroyed: false,
+        initialized: true,
+        revision: '5',
+        reports: [rep],
+      } as unknown as ShellViewState;
+
+      overlay.show(rep, stubState, '1:ep.r2');
+      const wDur0 = readLabel(overlay.overlay, 'WelcomeDurLbl_0');
+      const wDur1 = readLabel(overlay.overlay, 'WelcomeDurLbl_1');
+      const wDur2 = readLabel(overlay.overlay, 'WelcomeDurLbl_2');
+      assert.equal(wDur0, `有效垂钓\n${formatDurationMs(c.fishingMs)}`);
+      assert.equal(wDur1, `暂停时长\n${formatDurationMs(c.pausedMs)}`);
+      assert.equal(wDur2, `超限弃置\n${formatDurationMs(c.lostMs)}`);
+      assert.equal(wDur1.includes('满仓'), false);
+      assert.equal(wDur1.includes('缺饵'), false);
+      overlay.hide();
+
+      const panel = new SaveAndReportsPanel({
+        assets,
+        controller: {
+          getState: () => stubState,
+          queryReports: () => ({ ok: true as const, data: { items: [rep], revision: '5', total: 1 } }),
+        } as unknown as FormalAppController,
+        router: { navigate: () => true } as never,
+        dialog: dlg,
+        artLoader: null,
+      });
+      panel.render(stubState);
+      const pDur0 = readLabel(panel.node, 'RepDurLbl_0');
+      const pDur1 = readLabel(panel.node, 'RepDurLbl_1');
+      const pDur2 = readLabel(panel.node, 'RepDurLbl_2');
+      assert.equal(pDur0, `有效垂钓\n${formatDurationMs(c.fishingMs)}`);
+      assert.equal(pDur1, `暂停时长\n${formatDurationMs(c.pausedMs)}`);
+      assert.equal(pDur2, `超限弃置\n${formatDurationMs(c.lostMs)}`);
+      assert.equal(pDur1.includes('满仓'), false);
+      assert.equal(pDur1.includes('缺饵'), false);
+      panel.dispose();
+    }
+    overlay.dispose();
+    dlg.dispose();
+
+    // Real-engine persistence: old report never re-prompts, new report prompts once, ack/reopen = 0 commands & 0n gold change
+    const domain = 'dev.b4r2.defect02.engine';
+    const b1 = createPersistentBundle(domain);
+    await b1.controller.initialize();
+    const repA = await produceOneRealReport(b1);
+    const savedMem = b1.mem;
+    const savedClock = b1.clock;
+    b1.controller.destroy();
+    b1.router.destroy();
+
+    const b2 = createPersistentBundle(domain, savedMem, savedClock);
+    await b2.controller.initialize();
+    let cmds = 0;
+    const origDispatch = b2.controller.dispatchCommand.bind(b2.controller);
+    b2.controller.dispatchCommand = (async (cmd: Command) => {
+      cmds += 1;
+      return origDispatch(cmd);
+    }) as typeof b2.controller.dispatchCommand;
+    const shell = new MainGameShellView(createMockUiAssets(), b2.controller, b2.router, {
+      enableAutoTicker: false,
+      initialViewport: { visibleWidth: 430, visibleHeight: 900 },
+    });
+    assert.equal(shell.welcomePostcard.isVisible(), false, 'Old report A must not auto-prompt');
+    const g0 = BigInt(b2.controller.getState().player!.gold);
+    await origDispatch({ type: 'START_FISHING' });
+    b2.clock.advance(2000);
+    await b2.controller.tick();
+    await b2.controller.handlePlatformHide();
+    b2.clock.advance(10_000);
+    await b2.controller.handlePlatformShow();
+    const repB = b2.controller.getState().reports[0]?.id;
+    assert.notEqual(repB, repA);
+    assert.equal(shell.welcomePostcard.isVisible(), true);
+    assert.ok(readLabel(shell.welcomePostcard.overlay, 'WelcomeDurLbl_1').startsWith('暂停时长\n'));
+    const gAfterNew = BigInt(b2.controller.getState().player!.gold);
+    const cmdsBeforeAck = cmds;
+    assert.equal(shell.welcomePostcard.triggerAckForTest(), true);
+    assert.equal(cmds, cmdsBeforeAck);
+    assert.equal(BigInt(b2.controller.getState().player!.gold), gAfterNew);
+    assert.ok(gAfterNew >= g0);
+    await b2.controller.handlePlatformHide();
+    await b2.controller.handlePlatformShow();
+    assert.equal(shell.welcomePostcard.isVisible(), false, 'No duplicate prompt on zero-new-report ON_SHOW');
+    shell.dispose();
+    b2.controller.destroy();
+    b2.router.destroy();
+  });
+
+  it('B4-R2-T02 (B4-R1-GAP-04): Cases A-E delete challenge matching, sync-cancel, delayed receipts, READY & FROZEN rejections, and explicit ApplicationApi boundary', async () => {
+    // Helper creating an isolated persistent bundle WITH transparent pass-through ApplicationApi counters
+    const makeObservedBundle = (
+      domain: string,
+      opts?: { sharedMem?: MemoryFilePort; sharedClock?: DevControllableClock }
+    ) => {
+      const { config, versions } = buildValidatedDevConfigPack();
+      const mem = opts?.sharedMem ?? new MemoryFilePort(10 * 1024 * 1024, domain);
+      let failNextWrite = false;
+      const files: FilePort = {
+        read: (p) => mem.read(p),
+        list: (p) => mem.list(p),
+        remove: (p) => mem.remove(p),
+        write: async (p, text) => {
+          if (failNextWrite) {
+            failNextWrite = false;
+            throw new Error('INJECTED_B4R2_WRITE_FAULT');
+          }
+          return mem.write(p, text);
+        },
+      };
+      const clock = opts?.sharedClock ?? new DevControllableClock(config.world.anchorRealMs, { realtime: false });
+      const rawApp = createPersistentGameApplication({
+        versions,
+        engine: createProductionFishingEngine(),
+        storage: { files, lock: createLock() },
+        clock,
+        identity: new DevIdentityProvider(919),
+        storageDomain: domain,
+        usage: 'RELEASE',
+      });
+      const counts = { appReqCalls: 0, appConfirmCalls: 0 };
+      let reqDelayHook: ((orig: () => ReturnType<ApplicationApi['requestDelete']>) => ReturnType<ApplicationApi['requestDelete']>) | null = null;
+      let confirmDelayHook: ((tok: Id, orig: () => ReturnType<ApplicationApi['confirmDelete']>) => ReturnType<ApplicationApi['confirmDelete']>) | null = null;
+      const observedApp: ApplicationApi = {
+        ...rawApp,
+        initialize: () => rawApp.initialize(),
+        dispatch: (env) => rawApp.dispatch(env),
+        recoverSave: (...args) => rawApp.recoverSave(...args),
+        startNewGame: () => rawApp.startNewGame(),
+        onHide: () => rawApp.onHide(),
+        onShow: () => rawApp.onShow(),
+        tick: () => rawApp.tick(),
+        subscribe: (fn) => rawApp.subscribe(fn),
+        get read() {
+          return rawApp.read;
+        },
+        requestDelete: () => {
+          counts.appReqCalls += 1;
+          const run = () => rawApp.requestDelete();
+          return reqDelayHook ? reqDelayHook(run) : run();
+        },
+        confirmDelete: (tok: Id) => {
+          counts.appConfirmCalls += 1;
+          const run = () => rawApp.confirmDelete(tok);
+          return confirmDelayHook ? confirmDelayHook(tok, run) : run();
+        },
+      };
+      const controller = new FormalAppController(observedApp, {
+        bindingMode: 'EXPLICIT_DEV_REAL_ENGINE',
+        storageDomain: domain,
+      });
+      const router = new ShellRouter();
+      return {
+        mem,
+        clock,
+        rawApp,
+        observedApp,
+        controller,
+        router,
+        counts,
+        setNextWriteFault: (v: boolean) => { failNextWrite = v; },
+        setReqDelayHook: (h: typeof reqDelayHook) => { reqDelayHook = h; },
+        setConfirmDelayHook: (h: typeof confirmDelayHook) => { confirmDelayHook = h; },
+      };
+    };
+
+    const captureFullSnapshot = async (b: ReturnType<typeof makeObservedBundle>) => {
+      const s = b.controller.getState();
+      const p = s.persistence;
+      const fishRes =
+        p.status === 'READY'
+          ? b.controller.queryFish({ sort: 'TIME_DESC', limit: 50 })
+          : null;
+      if (fishRes) {
+        assert.equal(fishRes.ok, true, 'queryFish with required sort must succeed on READY save');
+      }
+      const files = await b.mem.list('');
+      const txState = await b.mem.readTxState();
+      const historyState = await b.mem.readHistoryState();
+      return {
+        runState: s.runState,
+        persistenceStatus: p.status,
+        identity: 'identity' in p && p.identity ? { gen: p.identity.generation, epoch: p.identity.epoch } : null,
+        physicalRevision: p.status === 'READY' || p.status === 'FROZEN' ? p.revision : null,
+        activeChallengePresent: s.activeDeleteChallenge !== null,
+        gold: s.player?.gold ?? null,
+        fishIds: fishRes && fishRes.ok ? fishRes.data.items.map((f) => f.id).sort() : null,
+        baitStock: s.inventory ? { ...s.inventory.baitStock } : null,
+        rods: s.inventory ? [...s.inventory.rods].sort() : null,
+        lines: s.inventory ? [...s.inventory.lines].sort() : null,
+        reportIds: s.reports.map((r) => r.id),
+        fileCount: files.length,
+        filesSorted: files,
+        hasTxState: txState !== null,
+        hasHistoryState: historyState !== null,
+      };
+    };
+
+    const assertSnapEqual = (
+      after: Awaited<ReturnType<typeof captureFullSnapshot>>,
+      before: Awaited<ReturnType<typeof captureFullSnapshot>>,
+      msg: string
+    ) => {
+      assert.deepEqual(
+        { ...after, activeChallengePresent: undefined },
+        { ...before, activeChallengePresent: undefined },
+        msg
+      );
+    };
+
+    // ===== CASE A: Real UI cancel -> re-confirm -> leave/re-enter (0 ctrl & 0 app confirm calls) =====
+    {
+      const b = makeObservedBundle('dev.b4r2.gap04.caseA');
+      await b.controller.initialize();
+      await produceOneRealReport(b);
+      await fishUntil(b, () => (b.controller.getState().inventory?.count ?? 0) >= 1);
+      const before = await captureFullSnapshot(b);
+      assert.ok(before.fileCount > 0, 'MemoryFilePort.list("") must report actual persisted files');
+      assert.ok(before.fishIds && before.fishIds.length >= 1);
+
+      const assets = createMockUiAssets();
+      const root = new Node('B4R2Gap04ARoot');
+      const dlg = new ConfirmDialog(root, 720, 1280, assets);
+      const panel = new SaveAndReportsPanel({ assets, controller: b.controller, router: b.router, dialog: dlg, artLoader: null });
+      panel.render(b.controller.getState());
+
+      let ctrlConfirmCalls = 0;
+      const origCtrlConfirm = b.controller.confirmDelete.bind(b.controller);
+      b.controller.confirmDelete = (async (tok: Id) => {
+        ctrlConfirmCalls += 1;
+        return origCtrlConfirm(tok);
+      }) as typeof b.controller.confirmDelete;
+
+      clickBtn(panel.node, 'BtnSaveRequestDelete');
+      await waitForIdle(b.controller);
+      assert.equal(dlg.isVisible(), true);
+      assert.equal(b.counts.appReqCalls, 1);
+      assert.equal(dlg.triggerCancelForTest(), true);
+      await waitForIdle(b.controller);
+      assert.equal(b.controller.getState().activeDeleteChallenge, null);
+      assert.equal(dlg.triggerConfirmForTest(), false);
+      panel.dispose();
+      // Re-enter panel fresh
+      const panel2 = new SaveAndReportsPanel({ assets, controller: b.controller, router: b.router, dialog: dlg, artLoader: null });
+      panel2.render(b.controller.getState());
+      assert.equal(dlg.isVisible(), false);
+      assert.equal(dlg.triggerConfirmForTest(), false);
+      assert.equal(ctrlConfirmCalls, 0);
+      assert.equal(b.counts.appConfirmCalls, 0);
+      const after = await captureFullSnapshot(b);
+      assertSnapEqual(after, before, 'Case A must leave save, files, fish, items, gold, and reports identical');
+      panel2.dispose();
+      dlg.dispose();
+      b.controller.destroy();
+      b.router.destroy();
+    }
+
+    // ===== CASE B: Same-condition counterexample re-verification (canceled token -> controller CONFIRM_REQUIRED, app=0) =====
+    {
+      const b = makeObservedBundle('dev.b4r2.gap04.caseB');
+      await b.controller.initialize();
+      await fishUntil(b, () => (b.controller.getState().inventory?.count ?? 0) >= 1);
+      const before = await captureFullSnapshot(b);
+      assert.ok(before.fileCount > 0);
+      const assets = createMockUiAssets();
+      const root = new Node('B4R2Gap04BRoot');
+      const dlg = new ConfirmDialog(root, 720, 1280, assets);
+      const panel = new SaveAndReportsPanel({ assets, controller: b.controller, router: b.router, dialog: dlg, artLoader: null });
+      panel.render(b.controller.getState());
+
+      clickBtn(panel.node, 'BtnSaveRequestDelete');
+      await waitForIdle(b.controller);
+      const heldCh = b.controller.getState().activeDeleteChallenge!;
+      assert.ok(heldCh);
+      const heldToken = heldCh.token; // kept in memory only, never logged
+      const wallBefore = b.clock.wallNowMs();
+      assert.ok(wallBefore <= heldCh.expiresAt, 'Must stay within validity window');
+
+      // Cancel via real UI button; do NOT advance clock, re-request, or mutate save
+      assert.equal(dlg.triggerCancelForTest(), true);
+      await waitForIdle(b.controller);
+      assert.equal(b.controller.getState().activeDeleteChallenge, null);
+      assert.equal(b.clock.wallNowMs(), wallBefore);
+
+      const res = await b.controller.confirmDelete(heldToken);
+      assert.equal(res.ok, false, 'Case B MUST reject canceled token at controller');
+      if (!res.ok) {
+        assert.equal(res.error.code, 'CONFIRM_REQUIRED');
+        assert.equal(res.error.detail, 'DELETE_CHALLENGE_NOT_ACTIVE');
+      }
+      assert.equal(b.counts.appConfirmCalls, 0, 'Case B MUST forward 0 calls to ApplicationApi.confirmDelete');
+      const after = await captureFullSnapshot(b);
+      assertSnapEqual(after, before, 'Case B must keep RUNNING/READY & full save/assets intact');
+      panel.dispose();
+      dlg.dispose();
+      b.controller.destroy();
+      b.router.destroy();
+    }
+
+    // ===== CASE C: Empty / wrong token / replacement preserves active challenge & re-request issues new token =====
+    {
+      const b = makeObservedBundle('dev.b4r2.gap04.caseC');
+      await b.controller.initialize();
+      const before = await captureFullSnapshot(b);
+
+      // No active challenge
+      const noCh = await b.controller.confirmDelete('nonexistent-tok');
+      assert.equal(noCh.ok, false);
+      if (!noCh.ok) assert.equal(noCh.error.code, 'CONFIRM_REQUIRED');
+      assert.equal(b.counts.appConfirmCalls, 0);
+
+      // Request T1, submit wrong token -> rejected locally, T1 stays intact
+      const r1 = await b.controller.requestDelete();
+      assert.equal(r1.ok, true);
+      if (!r1.ok) throw new Error('req1');
+      const t1 = r1.data.token;
+      const wrong = await b.controller.confirmDelete('wrong-token-not-t1');
+      assert.equal(wrong.ok, false);
+      if (!wrong.ok) {
+        assert.equal(wrong.error.code, 'CONFIRM_REQUIRED');
+        assert.equal(wrong.error.detail, 'DELETE_CHALLENGE_TOKEN_MISMATCH');
+      }
+      assert.equal(b.counts.appConfirmCalls, 0);
+      assert.equal(b.controller.getState().activeDeleteChallenge?.token, t1, 'Rejecting wrong token must not clear T1');
+
+      // Cancel T1, re-request T2 -> T2 != T1, T1 rejected locally, T2 still active
+      b.controller.clearDeleteChallenge();
+      const r2 = await b.controller.requestDelete();
+      assert.equal(r2.ok, true);
+      if (!r2.ok) throw new Error('req2');
+      const t2 = r2.data.token;
+      assert.notEqual(t2, t1);
+      const oldAfterRereq = await b.controller.confirmDelete(t1);
+      assert.equal(oldAfterRereq.ok, false);
+      if (!oldAfterRereq.ok) {
+        assert.equal(oldAfterRereq.error.code, 'CONFIRM_REQUIRED');
+        assert.equal(oldAfterRereq.error.detail, 'DELETE_CHALLENGE_TOKEN_MISMATCH');
+      }
+      assert.equal(b.counts.appConfirmCalls, 0);
+      assert.equal(b.controller.getState().activeDeleteChallenge?.token, t2, 'Rejecting old T1 must not clear live T2');
+      const midSnap = await captureFullSnapshot(b);
+      assertSnapEqual(midSnap, before, 'Save must stay intact after rejected tokens');
+
+      // Legal replacement: T3 replaces T2; T2 rejected locally; T3 deletes once
+      const r3 = await b.controller.requestDelete();
+      assert.equal(r3.ok, true);
+      if (!r3.ok) throw new Error('req3');
+      const t3 = r3.data.token;
+      assert.notEqual(t3, t2);
+      const repT2 = await b.controller.confirmDelete(t2);
+      assert.equal(repT2.ok, false);
+      assert.equal(b.counts.appConfirmCalls, 0);
+      const okT3 = await b.controller.confirmDelete(t3);
+      assert.equal(okT3.ok, true);
+      assert.equal(b.counts.appConfirmCalls, 1);
+      assert.equal(b.controller.getState().runState, 'DELETED');
+      assert.equal(b.controller.getState().persistence.status, 'DELETED');
+      b.controller.destroy();
+      b.router.destroy();
+    }
+
+    // ===== CASE D: Sync-notification cancel, BUSY reentry, destroyed/unbound, & delayed in-flight Promises =====
+    {
+      // D1: Sync-notification cancel during publishOperationStarted
+      const b = makeObservedBundle('dev.b4r2.gap04.caseD1');
+      await b.controller.initialize();
+      const before = await captureFullSnapshot(b);
+      const req = await b.controller.requestDelete();
+      assert.equal(req.ok, true);
+      if (!req.ok) throw new Error('req');
+      const tok = req.data.token;
+      const events: string[] = [];
+      let cancelOnce = true;
+      const unsub = b.controller.subscribe((st) => {
+        if (cancelOnce && st.deleteInFlight) {
+          cancelOnce = false;
+          events.push('sync_cancel_during_publish');
+          b.controller.clearDeleteChallenge();
+        }
+      });
+      const res = await b.controller.confirmDelete(tok);
+      unsub();
+      assert.deepEqual(events, ['sync_cancel_during_publish']);
+      assert.equal(res.ok, false);
+      if (!res.ok) {
+        assert.equal(res.error.code, 'CONFIRM_REQUIRED');
+        assert.equal(res.error.detail, 'DELETE_CHALLENGE_CANCELLED_DURING_PUBLISH');
+      }
+      assert.equal(b.counts.appConfirmCalls, 0, 'Sync-cancel during publish must prevent forwarding');
+      const stAfter = b.controller.getState();
+      assert.equal(stAfter.deleteInFlight, false, 'opToken must be cleanly released');
+      assert.equal(stAfter.canRequestDelete, true);
+      assert.equal(stAfter.canDispatchBusinessCommands, true);
+      assertSnapEqual(await captureFullSnapshot(b), before, 'Save intact after sync-cancel');
+      // Normal command & fresh requestDelete still work cleanly afterwards
+      assert.equal((await b.controller.dispatchCommand({ type: 'START_FISHING' })).ok, true);
+      assert.equal((await b.controller.dispatchCommand({ type: 'STOP_FISHING' })).ok, true);
+      const freshReq = await b.controller.requestDelete();
+      assert.equal(freshReq.ok, true);
+      if (freshReq.ok) assert.notEqual(freshReq.data.token, tok);
+      b.controller.destroy();
+      // Destroyed guard
+      const destroyedRes = await b.controller.confirmDelete(tok);
+      assert.equal(destroyedRes.ok, false);
+      if (!destroyedRes.ok) assert.equal(destroyedRes.error.code, 'NOT_RUNNING');
+      b.router.destroy();
+
+      // Unbound guard
+      const unboundCtrl = new FormalAppController(null, { bindingMode: 'PRODUCTION_UNBOUND' });
+      const unboundRes = await unboundCtrl.confirmDelete('any');
+      assert.equal(unboundRes.ok, false);
+      if (!unboundRes.ok) assert.equal(unboundRes.error.code, 'NOT_RUNNING');
+      unboundCtrl.destroy();
+    }
+    {
+      // D2: Delayed in-flight confirmDelete Promise -> BUSY reentry & late clearDeleteChallenge does NOT undo committed delete
+      const b = makeObservedBundle('dev.b4r2.gap04.caseD2');
+      await b.controller.initialize();
+      const req = await b.controller.requestDelete();
+      assert.equal(req.ok, true);
+      if (!req.ok) throw new Error('req');
+      const tok = req.data.token;
+      let releaseConfirm!: () => void;
+      b.setConfirmDelayHook(async (_t, orig) => {
+        const real = await orig();
+        await new Promise<void>((r) => { releaseConfirm = r; });
+        return real;
+      });
+      const inFlight = b.controller.confirmDelete(tok);
+      assert.equal(b.controller.getState().deleteInFlight, true);
+      const busyReentry = await b.controller.confirmDelete(tok);
+      assert.equal(busyReentry.ok, false);
+      if (!busyReentry.ok) assert.equal(busyReentry.error.code, 'BUSY');
+      assert.equal(b.counts.appConfirmCalls, 1);
+      // Late cancel while already forwarded: cannot undo in-flight deletion
+      b.controller.clearDeleteChallenge();
+      releaseConfirm();
+      const finalRes = await inFlight;
+      assert.equal(finalRes.ok, true);
+      assert.equal(b.controller.getState().runState, 'DELETED');
+      assert.equal(b.controller.getState().persistence.status, 'DELETED');
+      b.controller.destroy();
+      b.router.destroy();
+    }
+    {
+      // D3: Delayed in-flight requestDelete after panel dispose never resurrects ConfirmDialog
+      const b = makeObservedBundle('dev.b4r2.gap04.caseD3');
+      await b.controller.initialize();
+      let releaseReq!: () => void;
+      b.setReqDelayHook(async (orig) => {
+        const real = await orig();
+        await new Promise<void>((r) => { releaseReq = r; });
+        return real;
+      });
+      const assets = createMockUiAssets();
+      const root = new Node('B4R2Gap04D3Root');
+      const dlg = new ConfirmDialog(root, 720, 1280, assets);
+      const panel = new SaveAndReportsPanel({ assets, controller: b.controller, router: b.router, dialog: dlg, artLoader: null });
+      panel.render(b.controller.getState());
+      clickBtn(panel.node, 'BtnSaveRequestDelete');
+      panel.dispose();
+      releaseReq();
+      await waitForIdle(b.controller);
+      assert.equal(dlg.isVisible(), false, 'Disposed panel must not resurrect ConfirmDialog on late requestDelete receipt');
+      assert.equal(b.counts.appConfirmCalls, 0);
+      dlg.dispose();
+      b.controller.destroy();
+      b.router.destroy();
+    }
+    {
+      // D4: Delayed confirmDelete receipt after controller.destroy() emits 0 updates & cannot affect a brand-new generation
+      const b = makeObservedBundle('dev.b4r2.gap04.caseD4');
+      await b.controller.initialize();
+      const req = await b.controller.requestDelete();
+      assert.equal(req.ok, true);
+      if (!req.ok) throw new Error('req');
+      let releaseLate!: () => void;
+      b.setConfirmDelayHook(async (_t, orig) => {
+        const real = await orig();
+        await new Promise<void>((r) => { releaseLate = r; });
+        return real;
+      });
+      let postDestroyUpdates = 0;
+      const inFlight = b.controller.confirmDelete(req.data.token);
+      b.controller.subscribe(() => { postDestroyUpdates += 1; });
+      b.controller.destroy();
+      postDestroyUpdates = 0;
+      releaseLate();
+      const lateRes = await inFlight;
+      assert.equal(lateRes.ok, false);
+      if (!lateRes.ok) assert.equal(lateRes.error.code, 'NOT_RUNNING');
+      assert.equal(postDestroyUpdates, 0);
+      b.router.destroy();
+      // Fresh bundle in distinct domain is completely isolated
+      const bNew = makeObservedBundle('dev.b4r2.gap04.caseD4.newgen');
+      await bNew.controller.initialize();
+      assert.equal(bNew.controller.getState().persistence.status, 'READY');
+      bNew.controller.destroy();
+      bNew.router.destroy();
+    }
+
+    // ===== CASE E: Legal & Application-layer real rejections (READY + FROZEN) =====
+    {
+      // E1: READY — expired, rollback, revision drift, consumed replay (distinguishing controller-local vs app-layer)
+      const b = makeObservedBundle('dev.b4r2.gap04.caseE1');
+      await b.controller.initialize();
+      const baseSnap = await captureFullSnapshot(b);
+
+      // Expired (forwarded to app -> app rejects)
+      const rExp = await b.controller.requestDelete();
+      assert.equal(rExp.ok, true);
+      if (!rExp.ok) throw new Error('rExp');
+      const expTok = rExp.data.token;
+      b.clock.advance(Math.max(10_000, rExp.data.expiresAt - b.clock.wallNowMs() + 2_000));
+      const cBeforeExp = b.counts.appConfirmCalls;
+      const expRes = await b.controller.confirmDelete(expTok);
+      assert.equal(b.counts.appConfirmCalls, cBeforeExp + 1, 'Expired active token must be judged by ApplicationApi');
+      assert.equal(expRes.ok, false);
+      if (!expRes.ok) assert.equal(expRes.error.code, 'CONFIRM_REQUIRED');
+      assertSnapEqual(await captureFullSnapshot(b), baseSnap, 'Expired reject leaves save intact');
+
+      // Physical revision drift (forwarded to app -> app rejects)
+      const rRev = await b.controller.requestDelete();
+      assert.equal(rRev.ok, true);
+      if (!rRev.ok) throw new Error('rRev');
+      const revTok = rRev.data.token;
+      assert.equal((await b.controller.dispatchCommand({ type: 'START_FISHING' })).ok, true);
+      const cBeforeRev = b.counts.appConfirmCalls;
+      const revRes = await b.controller.confirmDelete(revTok);
+      assert.equal(b.counts.appConfirmCalls, cBeforeRev + 1, 'Drifted active token must be judged by ApplicationApi');
+      assert.equal(revRes.ok, false);
+      if (!revRes.ok) assert.equal(revRes.error.code, 'CONFIRM_REQUIRED');
+      assert.equal(b.controller.getState().persistence.status, 'READY');
+      assert.equal((await b.controller.dispatchCommand({ type: 'STOP_FISHING' })).ok, true);
+
+      // Clock rollback < issuedAt (forwarded to app -> app rejects), then restore & replay (controller local = +0, direct app = consumed)
+      const rClk = await b.controller.requestDelete();
+      assert.equal(rClk.ok, true);
+      if (!rClk.ok) throw new Error('rClk');
+      const clkTok = rClk.data.token;
+      b.clock.rollbackWall(30_000);
+      const cBeforeClk = b.counts.appConfirmCalls;
+      const clkRes = await b.controller.confirmDelete(clkTok);
+      assert.equal(b.counts.appConfirmCalls, cBeforeClk + 1);
+      assert.equal(clkRes.ok, false);
+      if (!clkRes.ok) assert.equal(clkRes.error.code, 'CONFIRM_REQUIRED');
+      b.clock.advance(30_000);
+      const cBeforeClkReplay = b.counts.appConfirmCalls;
+      const clkReplayCtrl = await b.controller.confirmDelete(clkTok);
+      assert.equal(b.counts.appConfirmCalls, cBeforeClkReplay, 'Controller blocks cleared token locally');
+      assert.equal(clkReplayCtrl.ok, false);
+      const clkReplayApp = await b.rawApp.confirmDelete(clkTok);
+      assert.equal(clkReplayApp.ok, false, 'ApplicationApi also rejects already-consumed token');
+      if (!clkReplayApp.ok) assert.equal(clkReplayApp.error.code, 'CONFIRM_REQUIRED');
+
+      // Legal READY delete -> DELETED (no auto new game) -> post-delete replay rejected -> explicit startNewGame -> cross-gen rejected
+      const rOk = await b.controller.requestDelete();
+      assert.equal(rOk.ok, true);
+      if (!rOk.ok) throw new Error('rOk');
+      const okTok = rOk.data.token;
+      const cBeforeOk = b.counts.appConfirmCalls;
+      assert.equal((await b.controller.confirmDelete(okTok)).ok, true);
+      assert.equal(b.counts.appConfirmCalls, cBeforeOk + 1);
+      assert.equal(b.controller.getState().persistence.status, 'DELETED');
+      assert.equal(b.controller.getState().runState, 'DELETED');
+      assert.equal((await b.controller.confirmDelete(okTok)).ok, false);
+      assert.equal(b.counts.appConfirmCalls, cBeforeOk + 1);
+      const ng = await b.controller.startNewGame();
+      assert.equal(ng.ok, true);
+      assert.equal(b.controller.getState().persistence.status, 'READY');
+      assert.equal((await b.controller.confirmDelete(okTok)).ok, false);
+      assert.equal(b.counts.appConfirmCalls, cBeforeOk + 1);
+      b.controller.destroy();
+      b.router.destroy();
+    }
+    {
+      // E2: FROZEN save — cancel blocked locally (app=0), expired rejected by app, fresh legal delete -> DELETED -> explicit startNewGame
+      const b = makeObservedBundle('dev.b4r2.gap04.caseE2.frozen');
+      await b.controller.initialize();
+      b.setNextWriteFault(true);
+      await b.controller.dispatchCommand({ type: 'START_FISHING' });
+      assert.equal(b.controller.getState().persistence.status, 'FROZEN');
+      assert.equal(b.controller.getState().canRequestDelete, true);
+
+      // Cancel on FROZEN
+      const f1 = await b.controller.requestDelete();
+      assert.equal(f1.ok, true);
+      if (!f1.ok) throw new Error('f1');
+      const f1Tok = f1.data.token;
+      b.controller.clearDeleteChallenge();
+      const c0 = b.counts.appConfirmCalls;
+      const f1CancelRes = await b.controller.confirmDelete(f1Tok);
+      assert.equal(f1CancelRes.ok, false);
+      if (!f1CancelRes.ok) assert.equal(f1CancelRes.error.code, 'CONFIRM_REQUIRED');
+      assert.equal(b.counts.appConfirmCalls, c0);
+      assert.equal(b.controller.getState().persistence.status, 'FROZEN');
+
+      // Expired on FROZEN (forwarded -> app rejects)
+      const f2 = await b.controller.requestDelete();
+      assert.equal(f2.ok, true);
+      if (!f2.ok) throw new Error('f2');
+      b.clock.advance(Math.max(10_000, f2.data.expiresAt - b.clock.wallNowMs() + 2_000));
+      const f2Exp = await b.controller.confirmDelete(f2.data.token);
+      assert.equal(b.counts.appConfirmCalls, c0 + 1);
+      assert.equal(f2Exp.ok, false);
+      if (!f2Exp.ok) assert.equal(f2Exp.error.code, 'CONFIRM_REQUIRED');
+      assert.equal(b.controller.getState().persistence.status, 'FROZEN');
+
+      // Legal delete on FROZEN -> DELETED -> explicit startNewGame
+      const f3 = await b.controller.requestDelete();
+      assert.equal(f3.ok, true);
+      if (!f3.ok) throw new Error('f3');
+      const f3Ok = await b.controller.confirmDelete(f3.data.token);
+      assert.equal(b.counts.appConfirmCalls, c0 + 2);
+      assert.equal(f3Ok.ok, true);
+      assert.equal(b.controller.getState().runState, 'DELETED');
+      assert.equal(b.controller.getState().persistence.status, 'DELETED');
+      const ng = await b.controller.startNewGame();
+      assert.equal(ng.ok, true);
+      assert.equal(b.controller.getState().runState, 'RUNNING');
+      assert.equal(b.controller.getState().persistence.status, 'READY');
+      b.controller.destroy();
+      b.router.destroy();
+    }
+    // Note: Direct ApplicationApi.confirmDelete(token) bypassing FormalAppController after UI cancel
+    // remains the documented protocol boundary (public contract has no cancelDelete()).
+  });
+
+  it('B4-R2-T03 (B4-R1-GAP-05): protected fish single-sell real BtnWhSell confirm -> cancel (0 cmds) -> confirm+double-click (1 SELL_FISH, exact BigInt delta) + adjacent reject control', async () => {
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    await fishUntil(bundle, () => (bundle.controller.getState().inventory?.count ?? 0) >= 2);
+
+    const assets = createMockUiAssets();
+    const root = new Node('B4R2Gap05Root');
+    const dialog = new ConfirmDialog(root, 720, 1280, assets);
+    const wh = new WarehousePanel({
+      assets,
+      controller: bundle.controller,
+      router: bundle.router,
+      dialog,
+      artLoader: null,
+    });
+
+    const dispatched: Command[] = [];
+    const origDispatch = bundle.controller.dispatchCommand.bind(bundle.controller);
+    bundle.controller.dispatchCommand = (async (cmd: Command) => {
+      dispatched.push(cmd);
+      return origDispatch(cmd);
+    }) as typeof bundle.controller.dispatchCommand;
+
+    const queryWh = () => {
+      const res = bundle.controller.queryFish({
+        owner: { kind: 'WAREHOUSE' },
+        sort: 'TIME_DESC',
+        limit: 50,
+      });
+      assert.equal(res.ok, true);
+      if (!res.ok) throw new Error('queryFish failed');
+      return res.data.items;
+    };
+
+    // Select first fish & manually lock so it is guaranteed protected
+    wh.render(bundle.controller.getState());
+    clickBtn(wh.node, 'BtnWhLock');
+    await waitForIdle(bundle.controller);
+    wh.render(bundle.controller.getState());
+
+    const preItems = queryWh();
+    assert.ok(preItems.length >= 2, 'Need >= 2 warehouse fish to verify non-target integrity');
+    const target = preItems[0];
+    assert.equal(target.owner.kind, 'WAREHOUSE');
+    assert.equal(target.protected, true);
+    assert.equal(target.manualLocked, true);
+    const otherFishBefore = preItems
+      .filter((f) => f.id !== target.id)
+      .map((f) => ({ id: f.id, protected: f.protected, manualLocked: f.manualLocked, saleGold: f.saleGold }))
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    const targetPrice = BigInt(target.saleGold);
+    const goldBefore = BigInt(bundle.controller.getState().player!.gold);
+    const countBefore = bundle.controller.getState().inventory!.count;
+
+    // 1. Open protected single-sell confirm -> cancel (0 commands, 0n delta, all fish intact)
+    const d0 = dispatched.length;
+    clickBtn(wh.node, 'BtnWhSell');
+    assert.equal(dialog.isVisible(), true);
+    const snapCancel = dialog.getSnapshot();
+    assert.equal(snapCancel.danger, true);
+    assert.ok(snapCancel.body.includes(target.saleGold), 'Confirm dialog must quote exact backend saleGold');
+    assert.ok(snapCancel.body.includes('已手动锁定'), 'Confirm dialog must state protection reason');
+    assert.equal(dialog.triggerCancelForTest(), true);
+    assert.equal(dispatched.length, d0, 'Canceling protected single-sell must dispatch 0 commands');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBefore);
+    assert.equal(bundle.controller.getState().inventory!.count, countBefore);
+
+    // 2. Re-open -> confirm + rapid double-click -> strictly 1 SELL_FISH with fishIds=[target.id], confirmProtected=true
+    const d1 = dispatched.length;
+    clickBtn(wh.node, 'BtnWhSell');
+    assert.equal(dialog.isVisible(), true);
+    assert.equal(dialog.triggerConfirmForTest(), true);
+    assert.equal(dialog.triggerConfirmForTest(), false, 'Second rapid confirm click must be ignored');
+    await waitForIdle(bundle.controller);
+    const sellCmds = dispatched.slice(d1);
+    assert.equal(sellCmds.length, 1, 'Protected single-sell must dispatch strictly 1 command');
+    assert.deepEqual(sellCmds[0], {
+      type: 'SELL_FISH',
+      fishIds: [target.id],
+      confirmProtected: true,
+    });
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBefore + targetPrice);
+    assert.equal(bundle.controller.getState().inventory!.count, countBefore - 1);
+    const postItems = queryWh();
+    assert.equal(postItems.some((f) => f.id === target.id), false, 'Target fish must be removed');
+    const otherFishAfter = postItems
+      .map((f) => ({ id: f.id, protected: f.protected, manualLocked: f.manualLocked, saleGold: f.saleGold }))
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    assert.deepEqual(otherFishAfter, otherFishBefore, 'All other fish IDs, protection flags, and quotes must remain unchanged');
+
+    // 3. Adjacent reject control: open protected sell dialog on next fish, remove target behind dialog, then confirm -> live guard blocks dispatch
+    wh.render(bundle.controller.getState());
+    clickBtn(wh.node, 'BtnWhLock');
+    await waitForIdle(bundle.controller);
+    wh.render(bundle.controller.getState());
+    const adjTarget = queryWh()[0];
+    assert.equal(adjTarget.protected, true);
+    const goldPreAdj = BigInt(bundle.controller.getState().player!.gold);
+    clickBtn(wh.node, 'BtnWhSell');
+    assert.equal(dialog.isVisible(), true);
+    // Simulate target disappearing (sold externally) before user clicks confirm
+    const extSell = await origDispatch({ type: 'SELL_FISH', fishIds: [adjTarget.id], confirmProtected: true });
+    assert.equal(extSell.ok, true);
+    await waitForIdle(bundle.controller);
+    const goldAfterExt = BigInt(bundle.controller.getState().player!.gold);
+    assert.equal(goldAfterExt, goldPreAdj + BigInt(adjTarget.saleGold));
+    const dBeforeStaleConfirm = dispatched.length;
+    assert.equal(dialog.triggerConfirmForTest(), true);
+    await waitForIdle(bundle.controller);
+    assert.equal(dispatched.length, dBeforeStaleConfirm, 'Stale confirm after target disappearance must dispatch 0 SELL_FISH');
+    assert.equal(dialog.isVisible(), true);
+    assert.equal(dialog.getSnapshot().title, '出售对象已变化');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldAfterExt);
+
+    wh.dispose();
+    dialog.dispose();
     bundle.controller.destroy();
     bundle.router.destroy();
   });

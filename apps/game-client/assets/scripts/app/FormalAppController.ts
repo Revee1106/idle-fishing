@@ -1977,11 +1977,45 @@ export class FormalAppController {
       return { ok: false, error: { code: 'BUSY', detail: this.getActiveOperationDetail(), retryable: true } };
     }
 
+    const activeChallenge = this.state.activeDeleteChallenge;
+    if (!activeChallenge || typeof token !== 'string' || token.length === 0 || activeChallenge.token !== token) {
+      const rejected: Result<void> = {
+        ok: false,
+        error: {
+          code: 'CONFIRM_REQUIRED',
+          detail: !activeChallenge
+            ? 'DELETE_CHALLENGE_NOT_ACTIVE'
+            : 'DELETE_CHALLENGE_TOKEN_MISMATCH',
+          retryable: false,
+        },
+      };
+      this.updateState({ lastError: rejected.error });
+      return rejected;
+    }
+
     const opToken = this.acquireOperation('DELETE');
     this.publishOperationStarted('DELETE');
     if (this.destroyed || !this.isOperationOwner(opToken)) {
       this.releaseOperation(opToken);
       return { ok: false, error: { code: 'NOT_RUNNING', detail: 'SHELL_DESTROYED', retryable: false } };
+    }
+
+    const liveChallenge = this.state.activeDeleteChallenge;
+    if (!liveChallenge || liveChallenge.token !== token) {
+      const rejected: Result<void> = {
+        ok: false,
+        error: {
+          code: 'CONFIRM_REQUIRED',
+          detail: !liveChallenge
+            ? 'DELETE_CHALLENGE_CANCELLED_DURING_PUBLISH'
+            : 'DELETE_CHALLENGE_CHANGED_DURING_PUBLISH',
+          retryable: false,
+        },
+      };
+      this.settleOperationAndPublish(opToken, () => ({
+        lastError: rejected.error,
+      }));
+      return rejected;
     }
 
     let res: Result<void>;

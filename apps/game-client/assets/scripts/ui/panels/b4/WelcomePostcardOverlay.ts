@@ -9,7 +9,7 @@
  * - Floating top-center sunrise/bobber botanical crest (`b4_report_crest`)
  *   straddling the top border.
  * - Bold `欢迎回来` headline + leaf-sprig flanked `离线垂钓简报` subtitle.
- * - 3 rounded parchment duration pills (`有效垂钓`, `满仓暂停`, `超限弃置`) —
+ * - 3 rounded parchment duration pills (`有效垂钓`, `暂停时长`, `超限弃置`) —
  *   strictly real backend values, zero fabricated `额度 8小时`.
  * - Inner stitched/dotted box (`b4_inner_dotted_box`) housing spacious 2x2
  *   watercolor yield tiles (`成功渔获`, `获得经验`, `实际入账` exact BigInt
@@ -466,7 +466,7 @@ export class WelcomePostcardOverlay {
     const ovSummary = formatBaitOverflowSummary(r.acc.baitOverflow);
 
     this.durLabels[0].string = `有效垂钓\n${formatDurationMs(r.acc.fishingMs)}`;
-    this.durLabels[1].string = `满仓暂停\n${formatDurationMs(r.acc.pausedMs)}`;
+    this.durLabels[1].string = `暂停时长\n${formatDurationMs(r.acc.pausedMs)}`;
     this.durLabels[2].string = `超限弃置\n${formatDurationMs(r.acc.lostMs)}`;
 
     this.yieldLabels[0].string = `成功渔获：\n${r.acc.successes} 条（尝试${r.acc.attempts}）`;

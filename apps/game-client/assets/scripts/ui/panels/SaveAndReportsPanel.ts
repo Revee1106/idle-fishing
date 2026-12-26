@@ -1196,7 +1196,7 @@ export class SaveAndReportsPanel implements GamePanel {
       this.reportSubLabel.string = `第 ${view.pageIndex + 1}/${view.totalPages} 页 · 本页 ${view.itemInPageIndex + 1}/${view.pageItems.length} · ${formatShortReportId(r.id)}`;
 
       this.durLabels[0].string = `有效垂钓\n${formatDurationMs(r.acc.fishingMs)}`;
-      this.durLabels[1].string = `满仓/缺饵暂停\n${formatDurationMs(r.acc.pausedMs)}`;
+      this.durLabels[1].string = `暂停时长\n${formatDurationMs(r.acc.pausedMs)}`;
       this.durLabels[2].string = `超限弃置\n${formatDurationMs(r.acc.lostMs)}`;
 
       this.yieldLabels[0].string = `成功渔获：${r.acc.successes} 条\n尝试 ${r.acc.attempts} · 空竿 ${r.acc.empty} · 替换 ${r.acc.replacement}`;
