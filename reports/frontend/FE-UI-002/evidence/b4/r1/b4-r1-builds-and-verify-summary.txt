@@ -1,0 +1,76 @@
+FE-UI-002-B4-R1 · 四目标构建与来源隔离验证汇总（含首次失败保留与补建）
+=======================================================================
+COCOS_CREATOR=3.8.8 (exeShaMatch=true)
+NODE=v24.20.0 | NPM=11.4.2 | TYPESCRIPT=5.9.3
+BE009_FROZEN_SHA=03c64fc6e1057c9cee8c813450d1b43b447384f4
+BE009_COMBINED_MANIFEST_SHA256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+QUOTA_USED=wx-v1-dev:2/2 (1st FAIL preserved, 2nd PASS), web-mobile-fe003-dev:1/1, web-mobile:1/1, wechatgame:1/1
+WORKSPACE_CLEAN_AFTER_ALL_BUILDS=true
+
+[0. wx-v1-dev — 首次尝试（1/2，FAIL，已原样保留）]
+sourceSha=3573e337c1f9453e2662d330b606c35b4ff43e5e (initial B4-R1 candidate)
+runId=run-20261226092443-c9f2f5
+runsRoot=<EXT_RUN_ROOT>/b4-r1
+windowLocal=2026-12-26T17:24:43+08:00 -> 2026-12-26T17:26:06+08:00
+outerExitCode=1 rawCocosExit=34 missingClass=false durationS=83.0
+errorExcerpt=TypeError: Cannot read properties of undefined (reading 'value') at DataManager.getValue -> VirtualAsset.getData -> AssetManager.queryAssetProperty -> Bundle.genPackedAssetsConfig (cocostask build task finished in 18384ms with failure)
+rootCause=3 份新增 PNG 的 .meta 结构与参考 b4_report_crest.png.meta 不一致（vertices 空对象缺数组字段、误拼单数键 pixelsToUnit、subMetas.6c48a.ver 为 1.0.22、缺根 userData.compressSettings）。经 B4-R1-BLOCK-01 / B4-R1-PRECHECK-01 / B4-R1-AUTH-02 批准后仅修正 3 份 .meta 并追加一次 wx-v1-dev 构建，原失败目录只读保留未删除、未覆写。
+preservedDir=<EXT_RUN_ROOT>/b4-r1/run-20261226092443-c9f2f5 (entries: logs, records, staging)
+
+[1. wx-v1-dev — 获批补建（2/2，PASS）]
+sourceSha=8eaf75a9aa353264f407bee472516f0ad63b83c7 (clean final B4-R1 candidate)
+runId=run-20261226110049-80c216
+runsRoot=<EXT_RUN_ROOT>/b4-r1-r2
+command=node apps/game-client/scripts/wx-v1-dev/build.mjs --runs-root=<EXT_RUN_ROOT>/b4-r1-r2
+windowLocal=2026-12-26T19:00:49+08:00 -> 2026-12-26T19:02:10+08:00 (startedAtUtc=2026-12-26T11:00:49.439Z finishedAtUtc=2026-12-26T11:02:10.400Z)
+buildExitCode=0 buildDurationMs=80961 (81.0s)
+verifyExitCode=0 verifyDurationS=7.4 verifyOverall=PASS
+files=592 (vs B4 583, +9)
+mainBytes=2862716 (vs B4 2844890, +17826)
+resourcesSubpackageBytes=3879517 (vs B4 3636709, +242808)
+otherSubpackageBytes=0
+totalBytes=6742233 (vs B4 6481599, +260634)
+bundleDigestSha256=c68b0064e4dbec8a4fb26c6c2554ad3cd181fdc6721c5334b627db86ab3f1bde
+repoInputs=739 digest=88276a270fcd2c3e1a5bd7be6e0087fad9bb5f0953f6ea4af1cf09b831b6e85a
+stagingAssets=719 totalBytes=5713639 digest=f2f7b55d6ad31bad79a00cedbae44061ba071037cac05483047b3a2d3aab496a
+staticChecks=12/12 PASS
+negativeControls=NEG-01-tampered-output-copy:REJECTED, NEG-02-wrong-target-wechatgame:REJECTED, NEG-03-tampered-record-digest:REJECTED (PASS)
+positiveChecks=PASS
+
+[2. web-mobile-fe003-dev] (1/1, PASS)
+sourceSha=8eaf75a9aa353264f407bee472516f0ad63b83c7
+command=node apps/game-client/scripts/build-cocos.mjs web-mobile-fe003-dev && node apps/game-client/scripts/verify-build-artifacts.mjs --targets=web-mobile-fe003-dev
+windowLocal=2026-12-26T19:02:17+08:00 -> 2026-12-26T19:03:40+08:00
+buildExitCode=0 buildDurationS=83.1
+verifyExitCode=0 verifyDurationS=1.4 verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+files=587 (vs B4 578, +9)
+totalBytes=6821301 (vs B4 6560664, +260637)
+bundleDigestSha256=284c0e955dec652f99d33d39d4379a72c188523319ba44a36f48907ab21070ba
+
+[3. web-mobile] (1/1, PASS, PRODUCTION_UNBOUND)
+sourceSha=8eaf75a9aa353264f407bee472516f0ad63b83c7
+command=node apps/game-client/scripts/build-cocos.mjs web-mobile && node apps/game-client/scripts/verify-build-artifacts.mjs --targets=web-mobile
+windowLocal=2026-12-26T19:03:42+08:00 -> 2026-12-26T19:05:07+08:00
+buildExitCode=0 buildDurationS=85.4
+verifyExitCode=0 verifyDurationS=1.4 verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+files=587 (vs B4 578, +9)
+totalBytes=6799518 (vs B4 6538893, +260625)
+bundleDigestSha256=0de1f294aec9963c98fa058229062011996ddf0de5aba32f9b1869672558f571
+productionUnboundPreserved=true
+
+[4. wechatgame] (1/1, PASS, PRODUCTION_UNBOUND)
+sourceSha=8eaf75a9aa353264f407bee472516f0ad63b83c7
+command=node apps/game-client/scripts/build-cocos.mjs wechatgame && node apps/game-client/scripts/verify-build-artifacts.mjs --targets=wechatgame
+windowLocal=2026-12-26T19:05:09+08:00 -> 2026-12-26T19:06:34+08:00
+buildExitCode=0 buildDurationS=85.2
+verifyExitCode=0 verifyDurationS=1.5 verifyOverall=PASS (scope=FULL_FINAL_ARTIFACT_INTEGRITY_AND_PROVENANCE)
+files=599 (vs B4 590, +9)
+mainBytes=2848997 (vs B4 2831172, +17825)
+resourcesSubpackageBytes=3879517 (vs B4 3636709, +242808)
+spikePackBytes=2597 (vs B4 2597, +0)
+totalBytes=6731111 (vs B4 6470478, +260633)
+bundleDigestSha256=24cbb7ba1a2958b360c7364d9e462c9729f2d78210b8ac900bc6137a4735bead
+productionUnboundPreserved=true
+
+DELTA_EXPLANATION: 相对 B4 (2b229b80)，全部目标文件数 +9（对应新增 3 张 PNG 的 Cocos 导入产物json/png/meta拆分）；resources 分包 +242,808 B 主要来自 3 张新增分层 PNG（239,594 B）及清单开销；主包 +17,826 B 来自 WelcomePostcardOverlay.ts 及跟踪器修复。
+NOTE: PowerShell 5.1 使用独立 stdout/stderr 文件重定向及真实进程退出码检测；未修改任何构建或验证脚本。

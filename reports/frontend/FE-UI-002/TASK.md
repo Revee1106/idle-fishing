@@ -1174,3 +1174,21 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 原 PNG、全部 UUID、UI 实现、业务逻辑、后端引擎、公共契约、存储协议、构建与验证工具均只读。
 - **当前构建预算**：`wx-v1-dev` 已用 `1/2`（剩余 `1` 次）；`web-mobile-fe003-dev` `0/1`、`web-mobile` `0/1`、`wechatgame` `0/1`。每目标 30 分钟停查，禁止自动重试。
 - **待完成事项**：对照 `b4_report_crest.png.meta` 修正 3 份 `.meta` 与补强 `T03/T04` → 静态元数据/diff 预检 → 锁定新干净固定候选并远端读回 → 全量 `tsc` + 8 组测试 + `defect01` 修后复跑 → `wx-v1-dev` 补建与隔离校验 → 其余 3 目标单次构建与校验 → 新副本 `T1/T2/T3/T3-POST`（`T2` 早于 IDE 打开）及微信三尺寸实测与 `06` 对照 → 隔离 Web 实时 ≥10s 持续阅读与持久化重开 → `B4-R1-REPORT.md`、`evidence/b4/r1/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R1-01`。交付即停。
+
+## DELIVERY-B4-R1-01 · 2026-12-26 21:15 Asia/Taipei（FE-UI-002-B4-R1 整改交付）
+
+- **交付状态**：`FE_UI_002_B4_R1_READY_FOR_OWNER_PREVIEW`（仅实现者自测、构建验证及平台实测交付；**非**综合独审通过、**非**最终接受/冻结/合并/发布）。
+- **执行角色与独立性**：新电脑 Antigravity `Gemini Neon High`（会话 `c62354b0-05da-4c37-8036-50519fb4dde5`），综合独立审核 `UNASSIGNED`。
+- **完整提交链（单父线性）**：
+  - 授权起点：`af53a9869a60dd62f717b60384d8b02745c97788` → `HANDOFF-B4-R1-01` `cf88f69a89cb3f734970e8bc616826c8f931cff0` → 原 R1 候选（首次构建 FAIL，现场保留）`3573e337c1f9453e2662d330b606c35b4ff43e5e` → `B4-R1-AUTH-02` `2c195989ddd0455859fb8eea3f732a2af27a4692` → `HANDOFF-B4-R1-02` `8fe39c77b5c2b0b0876ea649309dbe9fe8850f84` → `cbc915f1d4930a033d89f9b68b1fd6bc96cde404` → `6b69e9cf1de14b8b48a8c515c0fe192fd89f9ba0` → **最终干净 R1 候选 `8eaf75a9aa353264f407bee472516f0ad63b83c7`** → 本交付提交（父提交 `8eaf75a9aa353264f407bee472516f0ad63b83c7`）。
+- **整改关闭**：
+  - `B4-DEFECT-01`：改前 `2b229b80` 跟踪器反例 `EXPECTED_PRE_FIX_FAIL`（`EXIT_CODE=1`），改后 `8eaf75a9` `2/2 PASS`、`B4-R1-T01` `PASS`、隔离 Web `Page.reload` 零误弹且新报告 `report:20` 正常弹出。
+  - `B4-VIS-01`：独立 `WelcomePostcardOverlay` + 3 张新增分层水彩 PNG（共 22 PNG，全仓 345 `.meta` UUID 零重复，3 份 `.meta` 已按 `B4-R1-AUTH-02` 补齐）；微信三尺寸（`430×900` / `360×640` / `320×568`）均含真实新报告实测 `Errors: 0` 与 `06` 同宽对照（B4 360/320 空态如实标为 `EVIDENCE_GAP`）；Web 副标题短 ID 修复拥挤并新增 `明信片` 手动重开。
+  - `B4-GAP-01`：隔离 Web 真实 4 份报告 + `firstClickHitFourth=true` + 停钓 `11,123 ms`（`tick 15→59`、`rev 92→136`、`stoppedNextSeqDelta=0`）+ 垂钓中 `11,098 ms`（`tick 60→105`、`rev 139→184`、Lv.6→Lv.7），全程锁定第 4 份 `report:5`。
+  - `B4-GAP-02`：`B4-R1-T03` 覆盖取消/过期/严格 `rollbackWall(60_000)` → `CONFIRM_REQUIRED` / 替换 / 跨世代 / 重放 / 拒绝 / 连点与迟到回执（并如实记录 `FormalAppController.clearDeleteChallenge()` 仅清 UI 投影的边界）。
+  - `B4-GAP-03`：`B4-R1-T04` 零跳过覆盖全部共用 `ConfirmDialog` 消费者实际控件链与精确命令/参数/目标/BigInt 校验（与 `B3-R1-01` 分列）。
+  - **交付勘误**：`BtnRepAcknowledge` 只读返回主页真实行为、原 `B4-T01/02/04/06` 范围与原两笔 B4 提交（`12c5ae62` + `6ec6ddb8`）、首次失败日志准确报错（`Cannot read properties of undefined (reading 'value')`）、`320×568` BE-009 在途一竿统计透传。
+- **验证与构建额度**：真实 Creator 3.8.8 `cc.d.ts` `tsc` `161` 文件 `0` 错；8 组自动化 `82/82 PASS`；`wx-v1-dev` `2/2`（首次 FAIL `run-20261226092443-c9f2f5` 原样保留，补建 PASS `run-20261226110049-80c216`：`592` 文件 / `6,742,233 B` / `12/12` 静态 / `NEG-01..03 REJECTED` / `OVERALL: PASS`）；`web-mobile-fe003-dev` `1/1`（`587` 文件 / `6,821,301 B` / `PASS`）；`web-mobile` `1/1`（`587` 文件 / `6,799,518 B` / `PRODUCTION_UNBOUND` / `PASS`）；`wechatgame` `1/1`（`599` 文件 / `6,731,111 B` / `PRODUCTION_UNBOUND` / `PASS`）。
+- **微信试玩副本审计（`B4-10`）**：`T1` `592/592`、`T2`（`ideOpenedYet=false`，IDE 打开前独立采集）`591/592`（仅 `project.config.json` `appid` 键变化）、`T3` 与 `T3-POST` `591/592`（IDE 配置写回 + `project.private.config.json` + `debug.log`），游戏代码与资源 100% 字节一致。
+- **交付档案**：[B4-R1-REPORT.md](B4-R1-REPORT.md)、[evidence/b4/r1/SHA256SUMS.txt](evidence/b4/r1/SHA256SUMS.txt)（51 份证据文件 + 清单，无 `logs/` 子目录避开 `.gitignore`）。未同步事项：`NONE`。
+- **停止边界**：交付即停，保留新机隔离微信试玩副本供负责人试玩；未启动 R2、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。

@@ -1,0 +1,33 @@
+FE-UI-002-B4-R1 · 类型检查与八组自动化测试汇总（固定候选 8eaf75a9aa353264f407bee472516f0ad63b83c7）
+====================================================================================================
+TOOLCHAIN: Node.js v24.20.0 | npm 11.4.2 | TypeScript 5.9.3 | Cocos Creator 3.8.8
+BE009_FROZEN_SHA=03c64fc6e1057c9cee8c813450d1b43b447384f4
+BE009_COMBINED_MANIFEST_SHA256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9
+BE009_INPUT_DIGEST_SHA256=d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc
+CONTRACTS_DIST_INDEX_DTS_SHA256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781
+
+[TypeScript Typecheck — Real Cocos Creator 3.8.8 cc.d.ts]
+exit_code=0 files_checked=161 errors=0
+all_b4_r1_ts_covered=true (incl. WelcomePostcardOverlay.ts, SaveAndReportsPanel.ts, MainGameShellView.ts, B4ReportFormatters.ts, B4LayoutSpec.ts, B4Components.ts, HealingArtLoader.ts, ConfirmDialog.ts, AdsPanel.ts, PoliciesPanel.ts)
+note_repo_tsconfig=沿用临时 tsconfig 指向真实 Creator 3.8.8 temp/declarations/cc.d.ts 完成完整类型校验，不修改仓库 tsconfig；经四目标真实 Cocos 构建二次印证。
+
+[Automated Test Suites on Exact Clean 8eaf75a9 — Total 82/82 PASS]
+1. tests/frontend/fe-ui-001/run-fe-ui-001-tests.mjs              | exit=0 | 33/33 PASS | 6 suites | 1515.4 ms (incl. C-T01..C-T07, CR1-T01..CR1-T07)
+2. tests/frontend/fe-ui-002/run-fe-ui-002-a-tests.mjs            | exit=0 |  3/3  PASS | 1 suite  |  716.7 ms
+3. tests/frontend/fe-ui-002/run-fe-ui-002-b1-tests.mjs           | exit=0 |  5/5  PASS | 1 suite  |  730.8 ms
+4. tests/frontend/fe-ui-002/run-fe-ui-002-b2-tests.mjs           | exit=0 |  9/9  PASS | 1 suite  |  801.0 ms
+5. tests/frontend/fe-ui-002/run-fe-ui-002-b3-tests.mjs           | exit=0 | 15/15 PASS | 3 suites | 1683.8 ms (incl. B3-SUPP-03, B3-R1-01, B3-R1-02)
+6. tests/frontend/fe-ui-002/run-fe-ui-002-b4-tests.mjs           | exit=0 |  7/7  PASS | 1 suite  | 1411.1 ms
+7. tests/frontend/fe-003/run-fe-003-tests.mjs                    | exit=0 |  6/6  PASS | 2 suites | 1377.3 ms
+8. tests/frontend/fe-ui-002/run-fe-ui-002-b4-r1-tests.mjs        | exit=0 |  4/4  PASS | 1 suite  | 1502.8 ms
+   - B4-R1-T01 (B4-DEFECT-01 + B4-02): PASS (312.2786ms)
+   - B4-R1-T02 (B4-VIS-01): PASS (34.0867ms) — WelcomePostcardOverlay real data, short ID, ack wording, 22 PNG manifest, global UUID uniqueness, zero forbidden tokens
+   - B4-R1-T03 (B4-GAP-02): PASS (173.0956ms) — cancel replay (UI clears callbacks, 0 confirmDelete calls), expired, strict rollbackWall(60_000) -> ok=false & CONFIRM_REQUIRED & save READY & gen/assets unchanged & old token unusable after clock restore, replaced challenge, cross-gen, post-delete replay, reject, double-confirm
+   - B4-R1-T04 (B4-GAP-03): PASS (404.4546ms) — zero conditional skips; actual button click chains & exact command names, counts, params, target IDs & BigInt deltas (SELL_FISH, batch SELL_FISH, FREE/GOLD RESET, BUY_TANK slot:1, UPGRADE_TANK tank.premium cancel+confirm, Collection/Aquarium/Tips/Report detail/Save danger)
+
+[HONEST SCOPE MAPPING — 原 B4 测试证明边界与 R1 增量]
+- 原 B4-T01：预先手动 markPrompted，漏掉未收下旧报告 A 的 ON_SHOW 误提示；R1 由改前反例 + B4-R1-T01 闭合。
+- 原 B4-T02：使用 6 x 2000ms 测试时钟（532.4ms）且跨停钓/垂钓才比对 revision；R1 保留该逻辑回归，另补真实隔离 Web >=10s 停钓（11,123ms）与垂钓中（11,098ms）双段实时阅读（b4-r1-web-realtime-log.md）。
+- 原 B4-T04：覆盖申请连点/取消/合法删除/新建，未直接证明过期与时钟回拨拒绝；R1 由 B4-R1-T03 严格断言闭合（含明确记录 FormalAppController.clearDeleteChallenge() 仅清 UI 投影的边界）。
+- 原 B4-T06：批售/洗点曾有条件跳过，图鉴/水族馆仅 render，购缸未含实际升级控件；R1 由 B4-R1-T04 零跳过补全，并与 B3-R1-01（升级拒绝与成功）分列映射。
+- 原候选 3573e337 的 B4-R1-T03/T04 中间版本已被 B4-R1-AUTH-02 预审指出断言不足，已于 8eaf75a9 完成补强并通过上述 82/82。

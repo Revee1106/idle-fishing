@@ -1,0 +1,48 @@
+FE-UI-002-B4-R1 · 微信试玩副本 T1/T2/T3/T3-POST 独立审计摘要
+==========================================================
+FIXED_CANDIDATE_SHA=8eaf75a9aa353264f407bee472516f0ad63b83c7
+WX_V1_DEV_RUN_ID=run-20261226110049-80c216
+WECHAT_DEVTOOLS_VERSION=2.02.2612242 Nightly (不推定与历史版本等效)
+NOTE=本轮新包独立执行 T1->T2->T3->T3-POST；历史 B3-R1-OBS-02 EVIDENCE_GAP 保持原样不追改。
+NOTE=真实 AppID、project.private.config.json 原文及 debug.log 原文均未入库。
+OUTPUT_READONLY=<EXT_RUN_ROOT>/b4-r1-r2/run-20261226110049-80c216/output/wechatgame-v1-dev
+PLAYABLE_COPY=<EXT_RUN_ROOT>/b4-r1-r2/run-20261226110049-80c216/devtools-project
+
+[T1]
+timestampLocal=2026-12-26T19:06:55+08:00
+srcCount=592 dstCount=592 sha256Match=592
+modified=[]
+missing=[]
+added=[]
+reason=复制完成，尚未应用测试配置；全部 592/592 文件逐字节 SHA-256 完全一致。
+
+[T2]
+timestampLocal=2026-12-26T20:49:42+08:00
+ideOpenedYet=false
+srcCount=592 dstCount=592 sha256Match=591
+modified=['project.config.json']
+missing=[]
+added=[]
+projectConfigChangedKeys=['appid']
+reason=仅由负责人在 IDE 打开前替换本地测试 AppID；ideOpenedYet=false；591/592 匹配，仅 project.config.json 顶层 appid 键变化（值已脱敏），零新增/零缺失。
+
+[T3]
+timestampLocal=2026-12-26T20:53:26+08:00
+srcCount=592 dstCount=594 sha256Match=591
+modified=['project.config.json']
+missing=[]
+added=['debug.log', 'project.private.config.json']
+projectConfigChangedKeys=['appid', 'editorSetting', 'isGameTourist', 'packOptions', 'setting.babelSetting', 'setting.compileWorklet', 'setting.condition', 'setting.disableUseStrict', 'setting.es6', 'setting.localPlugins', 'setting.minifyWXML', 'setting.minifyWXSS', 'setting.packNpmManually', 'setting.packNpmRelationList', 'setting.uglifyFileName', 'setting.uploadWithSourceMap', 'setting.useCompilerPlugins', 'simulatorPluginLibVersion']
+addedFile[debug.log]: bytes=3599904 sha256=3c3b6b01079d5599a3f6bec82e28f7d607f2c93ba31d974c22e234d3e0210170 lines=20454 sourceNote=Electron archive.cc diagnostic warning log
+addedFile[project.private.config.json]: bytes=664 sha256=f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09
+reason=微信开发者工具 2.02.2612242 Nightly 打开并加载后写回 IDE 配置键，生成 project.private.config.json 与 Electron archive.cc 诊断警告日志 debug.log；游戏代码与资源 100% 字节一致。
+
+[T3-POST]
+timestampLocal=2026-12-26T21:12:16+08:00
+srcCount=592 dstCount=594 sha256Match=591
+modified=['project.config.json']
+missing=[]
+added=['debug.log', 'project.private.config.json']
+addedFile[debug.log]: bytes=3599904 sha256=3c3b6b01079d5599a3f6bec82e28f7d607f2c93ba31d974c22e234d3e0210170 lines=20454 sourceNote=Electron archive.cc diagnostic warning log
+addedFile[project.private.config.json]: bytes=664 sha256=f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09
+reason=全部微信三尺寸实测与 B4-08 同档闭环完成后复核；与 T3 逐文件 SHA-256 完全一致，游戏代码与资源零变化、无新增不明文件。

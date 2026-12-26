@@ -1,0 +1,22 @@
+FE-UI-002-B4-R1 · B4-DEFECT-01 旧简报误提示：改前反例 vs 改后验证
+=================================================================
+PRE_FIX_SOURCE_SHA=2b229b80cca74f16051b5d81e99b7f2b76bcbd25 (detached clean worktree, removed after run)
+POST_FIX_SOURCE_SHA=8eaf75a9aa353264f407bee472516f0ad63b83c7 (clean final B4-R1 candidate)
+STATUS_CLASSIFICATION=EXPECTED_PRE_FIX_FAIL (2b229b80) -> PASS (8eaf75a9)
+
+[1. 改前反例（2b229b80，预期失败，EXIT_CODE=1）]
+tests=2 suites=1 pass=1 fail=1 duration_ms=784.2824
+- FAIL: tracker: seeded report A (NOT pre-marked) MUST return false on isAfterShowReturn=true (0.8387ms)
+  AssertionError [ERR_ASSERTION]: DEFECT-01: Existing unacknowledged report A MUST NOT false-prompt on ON_SHOW!
+  actual: true, expected: false (strictEqual)
+- PASS: shell: reopen save with existing report A + repeat ON_SHOW with no new report MUST stay on home without auto-prompting (193.7475ms)
+HONEST_NOTE: 在原 B4 候选 2b229b80 中，MainGameShellView.ts 曾于 BACKGROUND 路径清空 lastIdentityKey，因此单次 hide->show 壳层子项恰好未误弹；但未清身份的普通 ON_SHOW 路径及跟踪器直接触发误提示（true !== false），证实原报告“已解决”结论存在源码级缺陷。
+
+[2. 改后复跑（8eaf75a9，全部通过，EXIT_CODE=0）]
+tests=2 suites=1 pass=2 fail=0 duration_ms=757.7988
+- PASS: tracker: seeded report A (NOT pre-marked) MUST return false on isAfterShowReturn=true (0.6623ms)
+- PASS: shell: reopen save with existing report A + repeat ON_SHOW with no new report MUST stay on home without auto-prompting (196.7756ms)
+
+[3. 配套真实壳层与跟踪器回归（8eaf75a9）]
+- B4-R1-T01（fe-ui-002-b4-r1-remediation.test.ts）：PASS (312.2786ms) — 覆盖仅播种不预标记、无新报告反复前后台/重绘/重开、同 ID 刷新、临时不可读再恢复、列表回退、换档、同 ID 跨世代、首份及后续真实新报告各弹一次、历史阅读/详情/危险确认/安全路由优先、销毁与迟到回调。
+- 真实隔离 Web 重开与新增报告验证：见 b4-r1-web-realtime-log.md（重载后 reportCount=5 且 welcomeVisible=false，真实新报告 report:20 到达后 welcomeVisible=true）。

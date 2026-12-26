@@ -1,0 +1,36 @@
+# FE-UI-002-B4-R1 美术资源清单（`apps/game-client/assets/resources/ui/b4/`）
+
+- 固定候选 SHA：`8eaf75a9aa353264f407bee472516f0ad63b83c7`
+- 设计依据：UI-001 第一版固定候选 `027fe25b21d6c136c1bcf1c93102bc01a612556f`（`06-offline-report.png` SHA-256 `ab78fc3829d7ab625ca9bc944881b148b425aa2cdcf47ffc1a130702c17ead72`、`08-style-guide-sheet.png` SHA-256 `b94fe804dd1d85b4c7c49f645958f29c5d01fa8198a3a6b3f7ec8d17a681d955`）。
+- B4-R1 新增 3 张分层水彩 PNG（原有 19 张 PNG 原样保留未修改），合计 **22** 张 PNG；零整图铺底套热区，零烘焙示例文字或业务数据。
+- `.meta` 定点修复说明（`B4-R1-AUTH-02`）：3 张新增 PNG 的 `.meta` 对照 `b4_report_crest.png.meta` 补全 `subMetas.f9941.userData.vertices` 数组与 `minPos`/`maxPos`、`pixelsToUnits: 100`、`subMetas.6c48a.ver: "1.0.26"`、`userData.compressSettings: {}`；全部 PNG 字节、主/子 UUID、尺寸、透明度及九宫格边距（含 `b4_inner_dotted_box.png` 四边各 `20`）零改动。
+- UUID 全局唯一性：通过全仓 `apps/game-client/assets/**/*.meta`（345 份 `.meta`）校验零重复 UUID。
+
+| 资源相对路径 | 批次 | 尺寸 | 格式 | 字节数 | 九宫格 border (T/B/L/R) | Cocos Meta UUID | Git Blob SHA | SHA-256 |
+|---|---|---|---|---:|---|---|---|---|
+| `apps/game-client/assets/resources/ui/b4/bg/b4_report_crest.png` | B4 沿用 | `280x176` | `RGBA` | 95,364 | `0/0/0/0` | `6fe94454-a4c5-475f-ae86-6569a5be56bf` | `d885e83ec92bd67bf3d7363fb9b54fb6b07dab70` | `93c31004f2ce2d56214bcd2d3f821ca205db1d8557fd88eaff94b7cafa547931` |
+| `apps/game-client/assets/resources/ui/b4/bg/b4_welcome_backdrop.png` | **B4-R1 新增** | `432x768` | `P` | 231,466 | `0/0/0/0` | `d0afb6fb-ae3b-4899-bb8f-c98bf00f76a6` | `6c6d1d69e56211d1d2a7d9c878b9261a9b5cccda` | `83fcb72bb74ae803f3778fc803592294186dd2c22392b2219a523554110bfa7b` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_ad_locked.png` | B4 沿用 | `64x64` | `RGBA` | 6,419 | `0/0/0/0` | `fffa4b0c-a896-4c6c-8863-7ba7555db3ad` | `16defac266ab101a17e70c82de9d77b52b6dc938` | `f16cd49f7c109212f0df0ea1da2fe28f17e1d7ff9e0b6043798041b8ec6ef6ec` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_basket.png` | B4 沿用 | `64x64` | `RGBA` | 7,131 | `0/0/0/0` | `263e5bcb-1160-44f7-bc50-f6e419280892` | `93c4130edfa4cbbac8f4e88ec231325968ce8ef0` | `371462c661781c97fa50ea75cde693d94adc605748beacc58f648c13e5d02aad` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_clock.png` | B4 沿用 | `64x64` | `RGBA` | 5,335 | `0/0/0/0` | `6d73a7aa-2d55-4f0e-a95e-7747e22e4596` | `e7f54daba8e30458204f135c3bed831e7efda05c` | `449a3095ec5672b30db92a1190a00ea13a2b673f976adf6b9a7d611d6ed1bec1` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_coin.png` | B4 沿用 | `64x64` | `RGBA` | 7,172 | `0/0/0/0` | `a73d1aca-9c40-4ef1-898e-22e1c9a0e23d` | `d6e86873840a9b6594b231e60a2e77b039404060` | `f5db94a392b01b5d0545acf5c95885468c42b56c46b80b61003ec79aca0fdf3f` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_danger.png` | B4 沿用 | `64x64` | `RGBA` | 4,926 | `0/0/0/0` | `e00e06d4-1ff7-40b3-9dca-945bd7cad067` | `d7abd8e8e1b76976d6badc27990b736ee66c8de0` | `aedb1efa84b407c34437d6df9bb1854299ef4b72195a06f1b095118eac38832a` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_fish.png` | B4 沿用 | `64x64` | `RGBA` | 4,964 | `0/0/0/0` | `f4aab3ea-ae91-4fdb-ba9c-04d5cd8a2b2b` | `f35e89c43ef542dd3f047fc42c9558143954df88` | `efa0a62e81caf0431ab28ce4106fc3feb31c1d02532ca6e493bbc6eaa697cebf` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_postcard.png` | B4 沿用 | `64x64` | `RGBA` | 5,149 | `0/0/0/0` | `3c39dc8e-4fef-4d4d-8caa-6337c93b4e1a` | `2c7e0e424db1afdbfc4588481894fb557c1ac407` | `407255a31b8c9f591ff0114f557262790097edc89a0330b5fd5cfdb9ba29eb30` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_shield_ok.png` | B4 沿用 | `64x64` | `RGBA` | 5,999 | `0/0/0/0` | `ff362524-589c-47a5-ad33-7f1664437862` | `4b793b9410f7fd4c1a4e94b95bf2865a4e9593b4` | `e92d56a6b7c08567e0c42282a61c0e3c8516e9993e5906b4ef6fb02950205ddf` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_shield_warn.png` | B4 沿用 | `64x64` | `RGBA` | 5,678 | `0/0/0/0` | `ba4d0aba-406b-4481-9631-089a4f240dae` | `73848dcb2a195ce87dd4fc35f90c1d12d20cff66` | `e5b2c75265b8ad54268c3838352bfefb0458b2524024fc0fcffa334d4a30bb4f` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_sparkle.png` | B4 沿用 | `64x64` | `RGBA` | 5,146 | `0/0/0/0` | `2e834ded-4cf4-4c7e-ae7d-6e5ef0b55df5` | `493e0f9b29aba7dca088d505a6b566f127f8b9e8` | `7a754ecc2ba69002f0fc6aedab5a0367b045afb5b06215260020482314667db6` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_star.png` | B4 沿用 | `64x64` | `RGBA` | 5,291 | `0/0/0/0` | `ef7b59c2-b848-4bdc-b70f-983b9fcda7ad` | `26e7e2c310bb1c837746d2715d94f7c7d646b8ec` | `190435e27f86d9348cebb8450939e2ea0c82874b96e1e658dbfd2d5fd5962806` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_icon_tips.png` | B4 沿用 | `64x64` | `RGBA` | 6,224 | `0/0/0/0` | `3d2630bc-b700-4222-9ddc-2a44932857c2` | `f8118014782aa7fb9c6c4eb9cf5f127ca11ba348` | `2f107708ceee630ced20662f3a8b41fa9e9b1ba47bee5b09154fc9b429b2f3f6` |
+| `apps/game-client/assets/resources/ui/b4/icons/b4_leaf_sprig.png` | **B4-R1 新增** | `96x32` | `RGBA` | 4,897 | `0/0/0/0` | `6d754297-d8ba-47f0-bd37-581cf63d6d73` | `0fd52babb2a36fa7ebf4215a4f1cb02a1991339a` | `f13196b9d7ba54b3844c81cc58b9a7bc482e6c5c636822caf52fcb5e1afc722e` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_card_cream.png` | B4 沿用 | `96x96` | `RGBA` | 10,495 | `22/22/22/22` | `053a3cd2-6a43-463e-8a6e-ab0a9dd3b433` | `5730d375d0265bc9c4efe531dab885a2c82f68c1` | `c4751ec1eb4bc3074fb2116f7836ed5e463148629537d9a57ffaf38109d4cf1c` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_card_danger.png` | B4 沿用 | `96x96` | `RGBA` | 10,534 | `22/22/22/22` | `9fed0393-937d-4ca1-b757-5121805819a9` | `ab50d478b996eb33494b4269ea295eaa9a528209` | `c6d3a93e5a5fd659748f00ae14fcd4207f63fd0735de8a7e0a91aba770fba2dc` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_dialog_frame.png` | B4 沿用 | `96x96` | `RGBA` | 12,351 | `26/26/26/26` | `cf90792b-2f46-4dfc-b324-b189cfde5a76` | `0705bbae50a1ac647aa99a231229b735706dc27e` | `d56c5a1b0aa099d15e237fa2a7e6f4f98b2a6807a0b408daf1f49fc06b13073c` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_inner_dotted_box.png` | **B4-R1 新增** | `96x96` | `RGBA` | 3,231 | `20/20/20/20` | `cb1d1153-a807-406e-bb46-6a6bb03a6266` | `d03a47fca9dccb8129825c26086d40c34f9b934d` | `97197f9635478261379b6d0a4aa4d34b231d01552aeaf92ea08a747a8e63707c` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_pill_highlight.png` | B4 沿用 | `64x64` | `RGBA` | 4,958 | `18/18/18/18` | `cec81363-216f-4c0c-b0b4-6343b5714c5b` | `a1023b53ec06d816d0371927dd96231e34d3808f` | `4d0ad6c9540cc1bf900b328b9f461fc12f1f5c000e7649607ae9bfd8d8d3cac1` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_pill_well.png` | B4 沿用 | `64x64` | `RGBA` | 4,557 | `18/18/18/18` | `fcfee861-9ea8-4326-9628-56c3c4e775e7` | `d69f8f6af78a1651bdd8a203a1101f6986566a28` | `8d7a595260d4d95971e481850ebac1a4472d8781a2b32f66d084b5f52e369c2e` |
+| `apps/game-client/assets/resources/ui/b4/kit/b4_postcard_frame.png` | B4 沿用 | `96x96` | `RGBA` | 12,050 | `24/24/24/24` | `240abb0e-0eb4-4e22-af07-8b0cdf76b3c7` | `ded5956caf0137824921bf0aa3c5287be46290e5` | `7ed51a2633cb84359400882678d874905de676e4e5c9a1bdd0bd861dfc723dfc` |
+
+- 合计：**22** 张 PNG，总体积 **459,337 B**（448.6 KiB）；其中 B4-R1 新增 **3** 张，增量 **239,594 B**（234.0 KiB）。
+- 最大单张资源：`apps/game-client/assets/resources/ui/b4/bg/b4_welcome_backdrop.png`（231,466 B）。
+- 许可与来源：项目自制原创生成资产，仅限本项目使用；未引入第三方付费或未授权素材。
