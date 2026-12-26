@@ -1038,3 +1038,32 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
 5. **归档**。接手、候选、交付分开正常提交，仅非强制推送规范分支，逐次独立读回完整 HEAD、单父链、路径、内容及指纹。交付追加 `DELIVERY-B4-R1-01`，报告分列授权、接手、源码与交付身份、工具链、操作/命令、实际时间、前后差异、逐项结果、局限、剩余问题和同步状态。保留脱敏原图、同宽对照、必要原始日志与清单，检查忽略规则，按远端 blob 逐项复算 SHA-256。除隐私遮盖外不修图，不入库个人路径、账号、AppID、私有配置、凭证、存档、缓存或包体。保留新机隔离试玩副本，路径仅回执给负责人，无需离线包。
 6. **门禁**。PASS、FAIL、BLOCKED、NOT_RUN、EVIDENCE_GAP、REUSED_EVIDENCE 分列。预定旧版反例的预期失败单列。非预期失败、超时、资源不足、异常漂移、依赖不明、越界或同步冲突立即停止受影响操作，保留现场。误售、误删、错档、重复收益、保护绕过或核心阻断按 G2 A 上报，触及重大风险另报 L3。同步异常记 GITHUB_SYNC_PENDING，禁止继续依赖动作。额度不足交代 SHA、工作区、证据、已做、剩余、次数与待同步清单；仅经负责人另行授权并完成交接的合格 Gemini 可接续，次数不重置。全部必验闭合且远端核实后方可报 `FE_UI_002_B4_R1_READY_FOR_OWNER_PREVIEW`。交付即停，等待主控复核及负责人试玩裁决。
 - **登记状态**　`FE_UI_002_B4_R1_AUTHORIZED`，本笔推送与独立读回后待 Gemini 登记接手。R1 接手、实现、测试、构建与试玩均 NOT_RUN，四目标各 0/1。五项整改及勘误待交付，综合独审未启动。
+
+
+## HANDOFF-B4-R1-01 · 2026-12-26 17:13 Asia/Taipei（FE-UI-002-B4-R1 正式接手登记）
+
+- **任务 ID**：`FE-UI-002-B4-R1`（`B4-DEFECT-01` 旧简报误提示修复、`B4-VIS-01` 恢复 UI-001 第一版 `06` 欢迎明信片独立视觉与信息主次、`B4-GAP-01` 隔离 Web 真实 ≥10s 持续阅读、`B4-GAP-02` 删除负向拒绝全路径、`B4-GAP-03` 共用 `ConfirmDialog` 全消费者无跳过验证，及交付勘误）。
+- **实际模型、可见自述、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；平台实际选型：`Gemini Neon (High)`（经负责人核对确认）；可见自述：新电脑 Antigravity 宿主下的 `Gemini Neon High` 连续会话（采用平台计划/执行双阶段协议承载）。
+  - 宿主机：Windows 11 Pro x64（新开发机，已脱敏机名与盘符）；会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`。
+- **新旧角色关系、参与史及独审关系**：
+  - 依据 `ROLE-B4-R1-01` / `B4-R1-AUTH-01`，由上一轮 `ROLE-B4-01` 续任为 `FE-UI-002-B4-R1` 唯一 UI、美术、交互、表现层实现、专项自测与交付执行者，及接手后的唯一专项写入者。
+  - 参与史：本会话已完成 `FE-UI-002-B3-R1-SUPPLEMENT-01`（`ba8649680f7b7b055447ee1c8fe4371a49a23e60`，已获 `OWNER-B3-ACCEPT-01` 接受）及 `FE-UI-002-B4` 交付（`6ec6ddb825cb18b91f28ca8d6b6a003cc853a070`，`B4-10` 独立复验已获 `B3-R1-OBS-02-CLOSE-01` 关闭后续追踪并保留历史 `EVIDENCE_GAP`）；主控 ChatGPT（Codex 工作会话）负责预审、整改任务书与本轮授权归档（`af53a9869a60dd62f717b60384d8b02745c97788`）。旧机及其他模型无实施权，无并行写入者。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；设计、实现或参与改动者不得独立审核本候选。
+- **负责人选型确认与额度状态**：负责人已核对新电脑 `Gemini Neon High` 选型，额度可用，精确余额 `UNKNOWN`。
+- **PM-002 §5 负责人确认依据**：直接引用 `af53a9869a60dd62f717b60384d8b02745c97788` 归档的 `OWNER-B4-PRECHECK-01 / B3-R1-OBS-02-CLOSE-01 / B4-R1-AUTH-01 / ROLE-B4-R1-01`：负责人已确认自 `6ec6ddb825cb18b91f28ca8d6b6a003cc853a070` 至本次主控登记及本次 Gemini B4-R1 接手，除本次裁决、授权及登记外未同步事项为 `NONE`。
+- **固定基线、完整交接 SHA 与现场核验**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已枚举 45 个远端 heads，已核验 `refs/heads/main` 与 `refs/heads/dev/fe-ui-002`）；
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已从该 SHA 只读读取 `PROJECT_CONTEXT.md` 及根治理导航）；
+  - `origin/dev/fe-ui-002` B4-R1 授权起点：`af53a9869a60dd62f717b60384d8b02745c97788`（单父 `6ec6ddb825cb18b91f28ca8d6b6a003cc853a070`）；
+  - 原 B4 固定源码、美术及测试候选：`2b229b80cca74f16051b5d81e99b7f2b76bcbd25`；
+  - UI-001 第一版原始设计固定候选：`027fe25b21d6c136c1bcf1c93102bc01a612556f`（已核验 Git 对象 SHA-256 并以高分辨率实际查看 `06-offline-report.png` 与 `08-style-guide-sheet.png`）；
+  - BE-009 冻结核心候选：`03c64fc6e1057c9cee8c813450d1b43b447384f4`；FE-UI-001 约束：`82b483af38bfb80ff3e914a01440ab9105491c32`；
+  - 工作区现场：专项工作区 `<WORKTREE_ROOT>` 已干净安全快进至 `af53a9869a60dd62f717b60384d8b02745c97788`（0 staged/unstaged/untracked，0 未推送提交，0 stash，无并行写入；未回退到源码 SHA、未并入 `main`）。
+- **新电脑工具链与构建额度**：
+  - 会话级隔离工具链（不改动系统全局环境）：Node.js `v24.20.0`、npm `11.4.2`、本地 TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。
+  - 构建预算（本轮独立重新计次）：`wx-v1-dev` `0/1`、`web-mobile-fe003-dev` `0/1`、`web-mobile` `0/1`、`wechatgame` `0/1`，每目标 30 分钟停查，禁止自动重试；严格保留 `PRODUCTION_UNBOUND`。
+- **封闭白名单与待完成事项**：
+  - 仅允许修改 `SaveAndReportsPanel.ts`、`panels/b4/`（含新增 `WelcomePostcardOverlay.ts`）、`MainGameShellView.ts`（欢迎触发、互斥及显示接线）、必要时 `ConfirmDialog.ts`、仅追加专用键的 `HealingArtLoader.ts`、`resources/ui/b4/` 下新增分层 PNG 与必要 `.meta`；专项测试限 `tests/frontend/fe-ui-002/` 下 B4 / B4-R1 文件；文档限追加 `TASK.md`、新增 `B4-R1-REPORT.md` 与 `evidence/b4/r1/`（不建 `logs/` 子目录避开 `.gitignore`）。
+  - 严禁修改 `AdsPanel.ts`、`PoliciesPanel.ts`、`OfflineReportPaginationHelper.ts`、`FormalAppController.ts`、A/B1/B2/B3 已接受页面主体、后端引擎、公共契约、规则配置、依赖与锁文件、构建及验证脚本、其他测试套件及历史证据。
+  - 待办：隔离复现 `2b229b80` 上 `B4-DEFECT-01` 反例 → 制作 3 张新增分层水彩素材 → 实施整改与专项测试 → 全量 `tsc` + 8 组测试 → 固定候选提交与远端读回 → 四目标单次构建与隔离验证 → 新副本 `T1/T2/T3/T3-POST`（`T2` 早于 IDE 打开）与微信三尺寸实测 → 隔离 Web 实时 ≥10s 持续阅读与持久化重开 → `B4-R1-REPORT.md`、`evidence/b4/r1/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R1-01`。交付即停，不启动综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
