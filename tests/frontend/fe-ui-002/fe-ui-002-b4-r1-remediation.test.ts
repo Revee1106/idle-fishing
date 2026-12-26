@@ -1142,7 +1142,7 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
         runState: s.runState,
         persistenceStatus: p.status,
         identity: 'identity' in p && p.identity ? { gen: p.identity.generation, epoch: p.identity.epoch } : null,
-        physicalRevision: p.status === 'READY' || p.status === 'FROZEN' ? p.revision : null,
+        physicalRevision: p.status === 'READY' ? p.revision : p.status === 'FROZEN' ? (p.backupRevision ?? null) : null,
         activeChallengePresent: s.activeDeleteChallenge !== null,
         gold: s.player?.gold ?? null,
         fishIds: fishRes && fishRes.ok ? fishRes.data.items.map((f) => f.id).sort() : null,
@@ -1382,9 +1382,10 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
       if (!req.ok) throw new Error('req');
       const tok = req.data.token;
       let releaseConfirm!: () => void;
+      const gateConfirm = new Promise<void>((r) => { releaseConfirm = r; });
       b.setConfirmDelayHook(async (_t, orig) => {
         const real = await orig();
-        await new Promise<void>((r) => { releaseConfirm = r; });
+        await gateConfirm;
         return real;
       });
       const inFlight = b.controller.confirmDelete(tok);
@@ -1408,9 +1409,10 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
       const b = makeObservedBundle('dev.b4r2.gap04.caseD3');
       await b.controller.initialize();
       let releaseReq!: () => void;
+      const gateReq = new Promise<void>((r) => { releaseReq = r; });
       b.setReqDelayHook(async (orig) => {
         const real = await orig();
-        await new Promise<void>((r) => { releaseReq = r; });
+        await gateReq;
         return real;
       });
       const assets = createMockUiAssets();
@@ -1436,9 +1438,10 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
       assert.equal(req.ok, true);
       if (!req.ok) throw new Error('req');
       let releaseLate!: () => void;
+      const gateLate = new Promise<void>((r) => { releaseLate = r; });
       b.setConfirmDelayHook(async (_t, orig) => {
         const real = await orig();
-        await new Promise<void>((r) => { releaseLate = r; });
+        await gateLate;
         return real;
       });
       let postDestroyUpdates = 0;
