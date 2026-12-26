@@ -1387,3 +1387,83 @@ node tests/frontend/fe-003/run-fe003-tests.mjs
 2. [公开接口](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/packages/contracts/src/index.ts#L282-L289)无独立取消操作。[应用实现](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/packages/game-application/src/application.ts#L1281-L1323)保存最近签发挑战，核对凭证、消费状态、时间、身份与版本。界面取消未通知该层。此次为取消后首次提交原凭证，不能据此断言应用层已消费凭证可再次使用、锁内复核失效或存在真实平台事故。按删除风险保持阻塞。
 3. **主控建议，尚未授权**　优先评估仅在本分支 FormalAppController 的删除确认入口核对当前有效挑战。未持有或不匹配时，正常可用且空闲的控制器应返回 CONFIRM_REQUIRED，向应用层转交 0 次，不影响新挑战。不积存已取消凭证。保留 BUSY、销毁保护、READY/FROZEN 合法确认及应用层原校验，覆盖同步通知期间取消、迟到回执、重复输入及重新申请的对照。必须区分控制器的拒绝与应用层的撤销，后者未实现。如需跨入口撤销或发现实际旁路，另报契约与后端范围，不能将前端拒绝记为全局撤销。
 4. **待裁决**　B4-R2-AUTH-01 的只读边界仍有效。暂无对 FormalAppController、后端、公共契约或存储协议的改动授权。本轮尚无新候选，暂停文案、GAP-04 其余路径、GAP-05/06、完整 OBS-01、正式类型检查及八组自动化、微信三尺寸与 Web 实测、交付待完成。按执行者报告，`wx-v1-dev`、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 各 0/1，不重置不追加。保留原机现场与所有历史记录。须经负责人明确裁决、补充授权及当次交接确认，归档并远端读回后方可续接。综合独审 UNASSIGNED，未启动冻结、合并、tag、上传、分发或发布。
+
+## OWNER-B4-R2-PRECHECK-01 / B4-R2-AUTH-02 · 2026-12-26 Asia/Taipei（授权具体时分 UNKNOWN）
+
+### 1. FE-UI-002-B4-R2 · 项目负责人补充授权与当次交接确认原文
+
+> 接受 B4-R2 主控停机预审结论。
+>
+> 批准采用方案 2 改进版，
+> 继续 FE-UI-002-B4-R2。
+>
+> 由原新电脑 Antigravity Gemini Neon High
+> 继续执行。
+>
+> 额外允许定点修改 FormalAppController.ts，
+> 实施当前有效删除挑战匹配校验，
+> 取消后旧凭证必须被控制器拒绝，
+> 不得转交应用层执行删除。
+>
+> 允许补强对应专项测试及必要回归验证，
+> 保留既有合法删除、冻结档处理、
+> 并发互斥及存档安全机制。
+>
+> 应用层直接调用的协议边界如实留档，
+> 不宣称已实现全局凭证撤销。
+>
+> 继续完成原 B4-R2 全部整改与验收要求，
+> 四目标构建各保留一次，禁止自动重试。
+>
+> 禁止修改后端引擎、公共契约、
+> 存储协议、业务规则及既有视觉交互。
+>
+> 授权主控制定正式续接任务书，
+> 归档补充授权并完成 GitHub 远端核验。
+>
+> 确认自 79b9d35d 至本次主控登记
+> 及原 Gemini 续接，除本次裁决、
+> 授权及登记外未同步事项 NONE。
+>
+> 选型已核对，额度可用，精确余额 UNKNOWN。
+>
+> 不降低验收标准，不启动 R3、
+> 综合独审、冻结、合并或发布。
+
+### 2. 正式续接任务书 · 裁决、基线与接手
+
+- **OWNER-B4-R2-PRECHECK-01**　项目负责人接受 [B4-R2-BLOCK-01 / B4-R2-PRECHECK-01](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/reports/frontend/FE-UI-002/TASK.md#L1372-L1389)，批准方案 2 改进版。解除本次停机对授权范围内整改的限制。Case A 的已测路径保留，Case B 的旧凭证经控制器删除隔离档为修复前反例，仍待复验。未认定普通玩家误删，未关闭 B4-R1-GAP-04。
+- **B4-R2-AUTH-02**　承接 [B4-R2-AUTH-01](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/reports/frontend/FE-UI-002/TASK.md#L1221-L1343)、ROLE-B4-R2-01 和 HANDOFF-B4-R2-01。仅对原 §3 及接手记录中控制器只读条款作下述定点例外，补充原 §4 删除验收及 §5 同候选覆盖。原其他限制、固定依赖、B4-01～10、R1 和 R2 全部适用标准、停止与失效条件不变。历史授权及停机事实原样保留。
+- **基线**　规范分支 `dev/fe-ui-002`，唯一入口 `reports/frontend/FE-UI-002/TASK.md`。主控已从 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 核对指针和 45 个远端 heads。原授权 `305c11be3c67ccafd21222c7b484378a1109360a` → 首次接手 `35a45aa7d1f0c463be6c99c1e4473f0397fa2800` → 停机归档 `79b9d35d64ce7d6cf8586b34a91b5be30eaf758e`（本笔唯一父提交）。自 R1 候选 `8eaf75a9aa353264f407bee472516f0ad63b83c7` 至本笔父提交仅有本专项记录与证据差异。BE-009 冻结代码 `03c64fc6e1057c9cee8c813450d1b43b447384f4` 不变。
+- **分工**　原新机 Antigravity Gemini Neon High 续任本轮唯一实现、专项验证与交付执行者，权限仅按本笔增加。负责人已核对选型，额度可用，精确余额 UNKNOWN。原 ChatGPT 主控（Codex 工作会话，具体子档、实例及额度 UNKNOWN）仅负责续接方案及本笔单文件归档、读回。已按 PM-004 G5 评估 DeepSeek 4.1 Flash 1017，单笔登记随裁决完成，原机反例、一次性构建及交付需同人同候选，避免另拆写入者。综合独审 UNASSIGNED，参与设计、实施或改动者不得独审本候选。主控未操作新机。
+- **PM-002 §5**　上方原文覆盖自完整 `79b9d35d64ce7d6cf8586b34a91b5be30eaf758e` 至本次主控登记及原 Gemini 本次续接，除本次裁决、授权及登记外未同步事项 NONE。条件未变直接引用，不把原机待归档证据写成已上传。原 Gemini 按原 §2 从实时 main 恢复，核实治理、任务指针、所有 heads、本笔实际 SHA 与父链、身份选型、工具链、工作区、未跟踪/未推送、stash、并行写入及原机留存。只在干净无分叉时安全快进到本笔。先在本文末单独追加 `HANDOFF-B4-R2-02`，据实记录授权 SHA、实际宿主/会话、自述、选型与额度、确认依据、责任边界、原反例、待办、次数及独审关系。普通提交推送并独立读回后才继续实施。漂移、冲突、身份不符、确认失效或再次中断先停报。
+
+### 3. 控制器修改权限与生效边界
+
+- 在[原白名单](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/reports/frontend/FE-UI-002/TASK.md#L1266-L1277)上仅增加 `apps/game-client/assets/scripts/app/FormalAppController.ts` 的[删除确认路径](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/apps/game-client/assets/scripts/app/FormalAppController.ts#L1969-L2031)。以当前控制器持有的待确认挑战为准。仅当挑战存在且传入凭证与其严格匹配时，才允许沿原链路转交。正常可用且空闲时，挑战为空、已取消或不匹配均返回 `ok=false`、`CONFIRM_REQUIRED`，应用层确认调用为 0。拒绝旧凭证不得清除或消费另一份有效挑战，不积存取消凭证，不新增持久化。
+- 保留销毁/未绑定的 NOT_RUNNING、在途 BUSY 和既有操作归属。注意[操作开始通知](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/apps/game-client/assets/scripts/app/FormalAppController.ts#L806-L819)会[同步调用订阅者](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/apps/game-client/assets/scripts/app/FormalAppController.ts#L2554-L2569)。直至实际转交前仍须匹配，通知期间发生取消也应拦截，正确释放本次操作，不能遗留忙态、误解锁或覆盖新状态。已转交的操作按真实回执处理，不能将后到的取消描述为撤回已提交删除。
+- 继续由[应用层](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/packages/game-application/src/application.ts#L1294-L1340)完成消费状态、有效期、时钟、身份、物理版本及锁内证据复核。控制器不得自行复制、放宽或绕开这些检查。[公共接口](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/packages/contracts/src/index.ts#L282-L289)没有全局撤销操作。直接调用 ApplicationApi 的边界须单列，不能把控制器拒绝写成底层凭证失效，也不新增直调删除入口。若发现真实路径绕过控制器或必须改契约，停报另裁。
+- 原 §3 两处「暂停时长」文案及原限定专项测试、报告证据权限继续有效。控制器以外无新增生产代码写入权。不得改界面行为、美术、其他页面、公共契约、后端、存储与恢复协议、规则、共享测试设施、构建或校验链。
+
+### 4. B4-R1-GAP-04 · 必验对照及取证
+
+保持 PM-004 L2 内部可玩门禁，对删除风险先做针对性回归。仅用独立、可丢弃的新测试档。只读保留首轮探针、三次非零退出、最终 Case A/B 快照及已删除现场，分列准备失败和实测反例，不重建该档。将同条件反例纳入[现有 B4-R1 专项](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts#L530-L670)，测试观测可计数并透传真实调用，不得伪造拒绝或只靠界面状态判定。下表各项均须有可定位断言及结果。
+
+| 对照 | 必须验证 |
+|---|---|
+| A · 真实控件取消 | 从申请到二次确认，取消、再点确认、离页重进。旧回调不复活，控制器和应用层确认次数均为 0。 |
+| B · 原反例同条件复验 | 申请时在测试内存暂存原凭证，界面取消后仍在有效期内、同身份/世代/物理版本、未重申请且无额外状态推进。用原凭证调用控制器一次，明确断言 CONFIRM_REQUIRED、应用层确认 0 次、RUNNING/READY 和原档完整。不能用过期、换档或替换制造拒绝。原反例与新候选实测分列。 |
+| 当前挑战与替换 | 无当前挑战、错误凭证、旧挑战被新挑战替换后均按 §3 拦截。旧凭证被拒后，新挑战仍可按原合法路径使用一次。取消后重新申请必须取得新凭证。 |
+| 互斥与迟到回执 | 实测同步通知中取消、连点、在途重入、销毁或离页后的迟到回执。逐步记录事件顺序和两层调用次数，区分转交之前与之后。正常可继续操作，旧回执不复活弹层、不向新世代串写。保留未绑定/销毁与 BUSY 原语义。 |
+| 合法与应用层拒绝 | READY 和 [FROZEN](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/tests/frontend/fe-003/fe003-node-persistence.test.ts#L458-L485) 都保留合法申请、显式确认仅转交一次、进入 DELETED、不自动新建、显式新建与世代隔离。保留冻结档取消及过期拒绝、时钟回拨与恢复后重放、身份或版本漂移、错档、跨世代和已消费凭证重放。分列控制器本地拒绝和应用层真实拒绝，不能用前置拦截代替原应转交的校验。 |
+
+每例记录前置、申请与确认次数、实际拒绝层、错误码、操作结束状态、世代、物理版本、报告、金币、鱼获 ID 和物品前后差异。负例零误删、零误扣。按实际存储端口核实档案范围，使用[有效鱼获查询参数](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/packages/contracts/src/index.ts#L148)（sort 必填，owner 按目标选择），检查查询成功再对账。空枚举或 null 不能证明数据已清空或完整。实测、受控测试和未测分列。凭证只用代号表示，任何证据不得含原值、私有路径或原始存档。
+
+### 5. 续接顺序、交付及停止
+
+1. 完成续接登记后，核对原机证据，实施 §3 定点修改与原专项测试补强。将控制器、两处文案和专项测试固定为同一个干净候选，普通提交、推送并独立读回，核实自 R1 候选以来的全部差异。按[原 §5 命令和门禁](https://github.com/Revee1106/idle-fishing/blob/79b9d35d64ce7d6cf8586b34a91b5be30eaf758e/reports/frontend/FE-UI-002/TASK.md#L1310-L1338)运行真实 Creator 3.8.8 类型检查，清单须含控制器及两处文案脚本。八组自动化各一次，先跑 B4-R1 专项，保留原 82 项和全部有效断言，增量单列。FE-003 冻结档回归在原八组内核实。删除、受保护鱼单卖及其他构建前必验未通过，不得启动构建。
+2. 原 §4～6 其他要求全部继续。完成 DEFECT-02 两处文字和真实数值对照，GAP-05 受保护鱼单卖真实点击及精确账目，GAP-06 独立 Web 持久化、报告时序及停钓/垂钓中各 ≥10 秒阅读，OBS-01 两阶段原错误日志、历史尝试、命令与类型检查勘误。保留 B4-01～10、R1 原矩阵及历史 EVIDENCE_GAP，原机材料缺失如实登记。
+3. **次数沿用**　`wx-v1-dev`、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 各已用 0/1，剩余各 1 次，本笔不追加。按原顺序同一候选逐目标执行，发起即计次，每目标 30 分钟停查，禁止自动重试。保留来源与隔离正反例、正式 PRODUCTION_UNBOUND、微信新副本 T1 / 独立 T2（仅本地测试配置、IDE 未打开）/ T3 / T3-POST、三尺寸每尺寸五类原图及同档闭环。禁止用旧包代验。
+4. 续接、候选、交付分开提交，每笔核验实际远端 SHA、单父链、变更路径和内容。交付在本文追加 `DELIVERY-B4-R2-01`，新增 B4-R2-REPORT.md 与 evidence/b4/r2/ 下脱敏证据及 SHA256SUMS.txt，包含首轮停机材料、原机日志来源、本次对照与剩余边界，逐项按远端 Git blob 复算 SHA-256。保留原件，无需离线包。
+5. 取消后原凭证仍被转交、出现误删/误售/串档、合法操作失效、失败、超时、越界或其他原停止条件触发时立即停报，保留现场、已用次数、已做/待做及待同步清单。重大风险按 G2 A 上报并评估相关 L3，禁止自行扩大范围。同步异常标 GITHUB_SYNC_PENDING。额度不足不得擅自换人。撤销、缩权、替代、交付时按原约定停止。不得启动 R3、综合独审、冻结、合并、tag、上传、分发或发布。
+6. **状态**　本笔非强制推送并独立远端核验后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，待原 Gemini 登记续接。原反例仍未闭合，修复候选、正式测试、构建和平台实测均 NOT_RUN。全部必验闭合且远端核实后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停，待主控复核及负责人裁决。
