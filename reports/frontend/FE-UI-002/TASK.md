@@ -1467,3 +1467,32 @@ node tests/frontend/fe-003/run-fe003-tests.mjs
 4. 续接、候选、交付分开提交，每笔核验实际远端 SHA、单父链、变更路径和内容。交付在本文追加 `DELIVERY-B4-R2-01`，新增 B4-R2-REPORT.md 与 evidence/b4/r2/ 下脱敏证据及 SHA256SUMS.txt，包含首轮停机材料、原机日志来源、本次对照与剩余边界，逐项按远端 Git blob 复算 SHA-256。保留原件，无需离线包。
 5. 取消后原凭证仍被转交、出现误删/误售/串档、合法操作失效、失败、超时、越界或其他原停止条件触发时立即停报，保留现场、已用次数、已做/待做及待同步清单。重大风险按 G2 A 上报并评估相关 L3，禁止自行扩大范围。同步异常标 GITHUB_SYNC_PENDING。额度不足不得擅自换人。撤销、缩权、替代、交付时按原约定停止。不得启动 R3、综合独审、冻结、合并、tag、上传、分发或发布。
 6. **状态**　本笔非强制推送并独立远端核验后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，待原 Gemini 登记续接。原反例仍未闭合，修复候选、正式测试、构建和平台实测均 NOT_RUN。全部必验闭合且远端核实后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停，待主控复核及负责人裁决。
+
+## HANDOFF-B4-R2-02 · 2026-12-26 22:13 Asia/Taipei（FE-UI-002-B4-R2 续接正式登记）
+
+- **任务 ID**：`FE-UI-002-B4-R2`（方案 2 改进版续接：FormalAppController.ts 删除确认入口当前有效挑战匹配校验 + 原 R2 全部五项 B4-R1-DEFECT-02 / B4-R1-GAP-04 / B4-R1-GAP-05 / B4-R1-GAP-06 / B4-R1-OBS-01）。
+- **实际模型、可见自述、平台选型、宿主与会话**：
+  - 任务指定：`Gemini Neon High`；平台实际选型：`Gemini Neon (High)`（经负责人核对确认）；可见自述：新电脑 Antigravity 宿主下的 `Gemini Neon High` 原连续会话。
+  - 宿主机：Windows 11 Pro x64（已脱敏机名与盘符）；会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`。
+- **新旧角色关系、参与史及独审关系**：
+  - 依据 `OWNER-B4-R2-PRECHECK-01 / B4-R2-AUTH-02`（承接 `ROLE-B4-R2-01` 与 `HANDOFF-B4-R2-01`），由原新电脑 Antigravity `Gemini Neon High` 续任唯一实现、专项验证与交付执行者，独占本专项写入。无并行写入者。
+  - 参与史：本会话已完成 `FE-UI-002-B3-R1-SUPPLEMENT-01`（`ba8649680f7b7b055447ee1c8fe4371a49a23e60`）、`FE-UI-002-B4`（`6ec6ddb825cb18b91f28ca8d6b6a003cc853a070`）、`FE-UI-002-B4-R1`（`525d1207fe20d1e3d480a5c7de0190fcb021ec5d`，负责人已体验确认视觉及交互无问题），并已提交 `HANDOFF-B4-R2-01`（`35a45aa7d1f0c463be6c99c1e4473f0397fa2800`）及触发 `B4-R2-BLOCK-01` 停机预检。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；主控、设计、实现及改动者不得独审本候选。
+- **负责人选型确认与额度状态**：负责人已核对 `Gemini Neon High` 选型，额度可用，精确余额 `UNKNOWN`。
+- **PM-002 §5 负责人确认依据**：直接引用 `cd30798fa225e1a6beed76c34ab84d4b03475bb3` 归档的 `OWNER-B4-R2-PRECHECK-01 / B4-R2-AUTH-02` 原文：负责人确认自 `79b9d35d64ce7d6cf8586b34a91b5be30eaf758e` 至本次主控登记及原 Gemini 续接，除本次裁决、授权及登记外未同步事项为 `NONE`（另明确说明：首轮仓库外探针现场 `gap04-disposable-site.json` 与历次探针输出仍只读留存于本机待交付一并归档，尚未上传）。
+- **固定基线、远端核验与现场状态**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已枚举 `45` 个远端 heads）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已只读恢复 `PROJECT_CONTEXT.md`）。
+  - `origin/dev/fe-ui-002` 最新授权起点：`cd30798fa225e1a6beed76c34ab84d4b03475bb3`（单父 `79b9d35d64ce7d6cf8586b34a91b5be30eaf758e` → `35a45aa7d1f0c463be6c99c1e4473f0397fa2800` → `305c11be3c67ccafd21222c7b484378a1109360a`）。
+  - R1 固定源码候选：`8eaf75a9aa353264f407bee472516f0ad63b83c7`（至 `cd30798f` 仅有 `reports/frontend/FE-UI-002/` 差异）；BE-009 冻结代码：`03c64fc6e1057c9cee8c813450d1b43b447384f4`；UI-001 第一版：`027fe25b21d6c136c1bcf1c93102bc01a612556f`。
+  - 工作区已干净安全快进至 `cd30798fa225e1a6beed76c34ab84d4b03475bb3`（0 staged/unstaged/untracked，0 stash，0 未推送提交，未合并 `main`）。
+  - 首轮停机现场：本机仓库外保留原 Case A/B 探针脚本、历次运行输出与 `gap04-disposable-site.json`（只读未重建、未掩盖），`run-20261226092443-c9f2f5` 失败日志保留只读。
+- **锁定工具链与声明来源**：Node.js `v24.20.0`、npm `11.4.2`、本地 TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）；已核实 `apps/game-client/temp/declarations/cc.d.ts` 指向 Creator 3.8.8 引擎声明。
+- **本轮构建预算**（沿用，禁止自动重试）：`wx-v1-dev` `0/1`、`web-mobile-fe003-dev` `0/1`、`web-mobile` `0/1`、`wechatgame` `0/1`。
+- **严格授权写入白名单（`B4-R2-AUTH-02 §3`）**：
+  1. `apps/game-client/assets/scripts/app/FormalAppController.ts`（仅限删除确认路径 L1969–2031：实施当前有效删除挑战匹配校验，取消/为空/不匹配及同步通知期间取消均拦截并返回 `CONFIRM_REQUIRED`，应用层转交 `0` 次，不积存取消凭证，保留 `NOT_RUNNING`/`BUSY`/互斥/合法删除与 `FROZEN` 处理）；
+  2. `apps/game-client/assets/scripts/ui/panels/b4/WelcomePostcardOverlay.ts`（仅将第 469 行「满仓暂停」改为「暂停时长」，同步第 12 行同词注释）；
+  3. `apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts`（仅将第 1199 行「满仓/缺饵暂停」改为「暂停时长」）；
+  4. `tests/frontend/fe-ui-002/`（在 `fe-ui-002-b4-r1-remediation.test.ts` 补强 `B4-R2` 专项断言与隔离用例，保留原 82 项基准）；
+  5. `reports/frontend/FE-UI-002/`（仅追加 `TASK.md`，新增 `B4-R2-REPORT.md` 及 `evidence/b4/r2/` 与 `SHA256SUMS.txt`）。
+  - 明确只读：`packages/game-application`、`packages/contracts`、存储与恢复协议、后端引擎、业务规则、全部美术/PNG/`.meta`/UUID、其他已接受页面、共用弹窗、构建与校验工具、历史报告及证据。直接调用 `ApplicationApi.confirmDelete` 的协议边界将如实记录，不宣称已实现全局凭证撤销。
+- **待办**：完成三处定点源码修改与专项测试（覆盖 `DEFECT-02`、`GAP-04` A–E 全项对照、`GAP-05` 受保护鱼单卖） → 固定干净候选提交推送并远端读回 → 真实 Creator `tsc` 与原八组自动化（82+ 增量） → 四目标各一次构建及隔离校验 → 独立 Web 持久化及双段 >=10s 实时阅读（`GAP-06`）、微信新副本 `T1/T2/T3/T3-POST` 与三尺寸实测 → `OBS-01` 勘误、`B4-R2-REPORT.md`、`evidence/b4/r2/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R2-01`。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
