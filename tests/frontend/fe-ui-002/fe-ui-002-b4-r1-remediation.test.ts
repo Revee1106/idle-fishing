@@ -721,11 +721,16 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     wh.render(bundle.controller.getState());
 
     // 3. Warehouse: batch select common -> compute exact eligible fish IDs & sale sum -> cancel (0 cmds) -> confirm (exact 1 SELL_FISH)
-    const fishPageRes = bundle.controller.queryFish({ location: 'WAREHOUSE', limit: 50 });
+    const fishPageRes = bundle.controller.queryFish({
+      owner: { kind: 'WAREHOUSE' },
+      rarity: 'COMMON',
+      sort: 'TIME_DESC',
+      limit: 50,
+    });
     assert.equal(fishPageRes.ok, true);
     if (!fishPageRes.ok) throw new Error('queryFish failed');
     const eligibleCommon = fishPageRes.data.items.filter(
-      (f) => f.rarity === 'COMMON' && !f.locked && !f.protected
+      (f) => f.owner.kind === 'WAREHOUSE' && !f.manualLocked && !f.protected && f.colorId === 'normal'
     );
     assert.ok(eligibleCommon.length >= 1, 'Expected at least 1 eligible common fish');
     const expectedSoldIds = eligibleCommon.map((f) => f.id).sort();
