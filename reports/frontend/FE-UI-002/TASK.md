@@ -1368,3 +1368,22 @@ node tests/frontend/fe-003/run-fe003-tests.mjs
   4. `reports/frontend/FE-UI-002/`（仅追加 `TASK.md`，新增 `B4-R2-REPORT.md` 与 `evidence/b4/r2/`）。
   - 明确只读：`FormalAppController.ts`、`packages/game-application/src/application.ts`、全部美术/PNG/`.meta`/UUID、共用弹窗、其他已接受页面、后端引擎、公共契约、存储协议、构建与校验工具、历史报告及证据。
 - **执行顺序与待办**：先进行只读 `B4-R1-OBS-01` 原始日志核对及隔离可丢弃档 `B4-R1-GAP-04` 第 2 项（取消后原凭证实际处置）与 `GAP-05` 风险预检（不消耗构建额度；若取消后接口层仍可删除则立即停报主控裁决） → 确认无阻塞后实施两处文案修正与测试 → 固定干净候选并远端读回 → 全量 `tsc` + 八组 82+ 自动化 → 四目标各一次构建校验 → 新副本 `T1/T2/T3/T3-POST`、微信三尺寸与隔离 Web 实时阅读验证 → `B4-R2-REPORT.md`、`evidence/b4/r2/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R2-01`。交付即停，不启动综合独审、冻结、合并、tag、真机调试、上传或发布。
+
+## B4-R2-BLOCK-01 / B4-R2-PRECHECK-01 · 2026-12-26 Asia/Taipei（停机具体时分 UNKNOWN）
+
+### FE-UI-002-B4-R2 停机收件 · B4-R1-GAP-04 第 2 项
+
+**FE_UI_002_B4_R2_BLOCKED**。依据 [B4-R2-AUTH-01 §4、§6](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/reports/frontend/FE-UI-002/TASK.md#L1287-L1292) 和前一事件 HANDOFF-B4-R2-01。项目负责人转交原新机 Antigravity Gemini Neon High 的停机报告。以下为脱敏摘要及主控只读核对，未作续工、扩权或豁免裁决。
+
+- 主控核实 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0、45 个远端 heads 及规范分支 `dev/fe-ui-002`。R1 固定候选 `8eaf75a9aa353264f407bee472516f0ad63b83c7` 至接手的差异均限本专项目录。授权 `305c11be3c67ccafd21222c7b484378a1109360a` → 接手 `35a45aa7d1f0c463be6c99c1e4473f0397fa2800`（单父，仅追加 TASK.md 27 行，本笔唯一父提交）。原 Gemini 报告已停机、工作区干净，无仓库源码或测试修改。ChatGPT 主控仅通过 GitHub 在此文件登记安全阻塞，未检查原机工作区，未复跑测试或构建。无并行施工或角色调整。
+- **Case A · 界面路径**　执行者报告在隔离档中经申请、取消、尝试再次确认，弹窗返回 false，控制器确认调用 0 次。前后均为 RUNNING/READY，世代 1、物理版本 1、金币 300。该序列未误删，不能外推到全部异步与平台场景。
+- **Case B · 控制器路径**　独立可丢弃档，界面取消、当前挑战已清空。在有效期内、同身份同版本、未重申请且未推进状态时，将保留的原凭证传给控制器，控制器转交应用层后返回 `ok=true`。RUNNING/READY、世代 1、物理版本 1、金币 300 → DELETED/DELETED，身份、版本和金币投影为 null。执行者报告保留现场且未新建掩盖。该反例触发停机。没有证据表明普通玩家通过取消按钮误删真实存档，亦未独立实测绕开控制器直调应用层的第二条路径。
+- **证据状态**　执行者报告仓库外探针有 3 次非零退出，调整启动方式后取得上述结果。原机留存 `gap04-disposable-site.json`，原探针、历次命令与输出及该快照尚未在本分支归档。未持有原凭证。文件枚举为空、鱼获查询为 null，不能据此认定文件已物理清空或资产核验完整。[查询契约](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/packages/contracts/src/index.ts#L148)中 owner 可选、sort 必填，报告所列仅传 limit 的调用缺 sort，实际返回与存储范围仍待核实。
+- **B4-R1-OBS-01 部分进展**　执行者报告旧 `run-20261226092443-c9f2f5` 的 `cocos-build.stderr.log` 共 190,302 字节、1,306 行，SHA-256 `35b9379d0084f9e4d44d74c6d8da3bbf4ff2e5fcb116ce8d4ea768d97170334e`。在 298–299、386–387、425–426 行出现导入阶段 `initVerticesData / length`，在 1236–1237、1272–1273 行出现打包阶段 `DataManager.getValue / value`。两种报错可共存。原日志和脱敏片段尚待原机归档核验，保留首次失败、停机口述及交付摘要，完整勘误未完成。
+
+### B4-R2-PRECHECK-01 主控静态核对与待决范围
+
+1. [弹窗](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/apps/game-client/assets/scripts/ui/ConfirmDialog.ts#L216-L229)在回调前隐藏并清除回调，[简报面板](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts#L1086-L1100)取消时调用 clearDeleteChallenge。[控制器](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/apps/game-client/assets/scripts/app/FormalAppController.ts#L1969-L2031)清除当前界面挑战，但确认前仅检查销毁、应用绑定和在途操作，未校验传入凭证是否仍属当前待确认项。扫描本提交客户端脚本目录 72 个 TypeScript 文件，发现简报面板和 [FE-002](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/apps/game-client/assets/scripts/testing/Fe002DevBootEntry.ts#L103-L109)、[FE-003](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts#L285-L295) 开发测试入口均经控制器确认。开发入口可调用不等同于普通玩家可达。
+2. [公开接口](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/packages/contracts/src/index.ts#L282-L289)无独立取消操作。[应用实现](https://github.com/Revee1106/idle-fishing/blob/35a45aa7d1f0c463be6c99c1e4473f0397fa2800/packages/game-application/src/application.ts#L1281-L1323)保存最近签发挑战，核对凭证、消费状态、时间、身份与版本。界面取消未通知该层。此次为取消后首次提交原凭证，不能据此断言应用层已消费凭证可再次使用、锁内复核失效或存在真实平台事故。按删除风险保持阻塞。
+3. **主控建议，尚未授权**　优先评估仅在本分支 FormalAppController 的删除确认入口核对当前有效挑战。未持有或不匹配时，正常可用且空闲的控制器应返回 CONFIRM_REQUIRED，向应用层转交 0 次，不影响新挑战。不积存已取消凭证。保留 BUSY、销毁保护、READY/FROZEN 合法确认及应用层原校验，覆盖同步通知期间取消、迟到回执、重复输入及重新申请的对照。必须区分控制器的拒绝与应用层的撤销，后者未实现。如需跨入口撤销或发现实际旁路，另报契约与后端范围，不能将前端拒绝记为全局撤销。
+4. **待裁决**　B4-R2-AUTH-01 的只读边界仍有效。暂无对 FormalAppController、后端、公共契约或存储协议的改动授权。本轮尚无新候选，暂停文案、GAP-04 其余路径、GAP-05/06、完整 OBS-01、正式类型检查及八组自动化、微信三尺寸与 Web 实测、交付待完成。按执行者报告，`wx-v1-dev`、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 各 0/1，不重置不追加。保留原机现场与所有历史记录。须经负责人明确裁决、补充授权及当次交接确认，归档并远端读回后方可续接。综合独审 UNASSIGNED，未启动冻结、合并、tag、上传、分发或发布。
