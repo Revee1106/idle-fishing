@@ -74,6 +74,7 @@ import {
   computeSignedNetGold,
   formatBaitOverflowSummary,
   formatBaitUsedSummary,
+  formatShortReportId,
 } from './b4/B4ReportFormatters';
 
 function shortHash(v: string | null | undefined): string {
@@ -84,6 +85,8 @@ function shortHash(v: string | null | undefined): string {
 export interface SaveAndReportsPanelOptions {
   /** Read-only callback invoked when user clicks "收下简报" (zero business commands). */
   readonly onAcknowledgeReport?: (identityKey: string | null, reportId: Id | null) => void;
+  /** Read-only callback invoked when user clicks "明信片" to re-open UI-001 06 postcard. */
+  readonly onOpenWelcomePostcard?: (report: OfflineReport, identityKey: string | null) => void;
 }
 
 export class SaveAndReportsPanel implements GamePanel {
@@ -92,6 +95,7 @@ export class SaveAndReportsPanel implements GamePanel {
   private readonly ctx: PanelHostContext;
   private readonly artLoader: HealingArtLoader | null;
   private readonly onAcknowledgeReport: ((identityKey: string | null, reportId: Id | null) => void) | null;
+  private readonly onOpenWelcomePostcard: ((report: OfflineReport, identityKey: string | null) => void) | null;
 
   // Top Section: UI-001 Stitched Postcard Offline Reports
   private readonly reportCard: B4CardHandle;
@@ -102,6 +106,7 @@ export class SaveAndReportsPanel implements GamePanel {
   private readonly reportSubLabel: Label;
   private readonly btnPrevItem: HealingButtonHandle;
   private readonly btnNextItem: HealingButtonHandle;
+  private readonly btnOpenPostcard: HealingButtonHandle;
   private readonly btnInspectDetail: HealingButtonHandle;
 
   private readonly reportContentNode: Node;
@@ -171,6 +176,7 @@ export class SaveAndReportsPanel implements GamePanel {
     this.ctx = ctx;
     this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.onAcknowledgeReport = options.onAcknowledgeReport ?? null;
+    this.onOpenWelcomePostcard = options.onOpenWelcomePostcard ?? null;
     this.node = createUiNode('SaveAndReportsPanel', PANEL_WIDTH, PANEL_HEIGHT);
 
     const { node: col, layout: colLayout } = createLayoutContainer(
@@ -252,23 +258,23 @@ export class SaveAndReportsPanel implements GamePanel {
     this.btnReportsNext.node.setPosition(268, 202, 0);
     this.reportCard.node.addChild(this.btnReportsNext.node);
 
-    // Sub-header row for report pagination & detail inspection
+    // Sub-header row for report pagination, postcard preview & detail inspection
     const { node: subNode, label: subLbl } = createLabel('RepSubSummary', '等待离线简报…', {
       fontSize: 13,
-      width: 296,
+      width: 222,
       height: 24,
       hAlign: HorizontalTextAlignment.LEFT,
       color: B4_COLORS.sepiaInk,
       overflow: Label.Overflow.SHRINK,
     });
-    subNode.setPosition(-44, 168, 0);
+    subNode.setPosition(-80, 168, 0);
     this.reportSubLabel = subLbl;
     this.reportCard.node.addChild(subNode);
 
     this.btnPrevItem = createHealingButton(
       'BtnRepPrevItem',
       '上一份',
-      70,
+      64,
       28,
       'NEUTRAL',
       ctx.assets,
@@ -276,13 +282,13 @@ export class SaveAndReportsPanel implements GamePanel {
       12,
       this.artLoader
     );
-    this.btnPrevItem.node.setPosition(126, 168, 0);
+    this.btnPrevItem.node.setPosition(72, 168, 0);
     this.reportCard.node.addChild(this.btnPrevItem.node);
 
     this.btnNextItem = createHealingButton(
       'BtnRepNextItem',
       '下一份',
-      70,
+      64,
       28,
       'NEUTRAL',
       ctx.assets,
@@ -290,13 +296,27 @@ export class SaveAndReportsPanel implements GamePanel {
       12,
       this.artLoader
     );
-    this.btnNextItem.node.setPosition(200, 168, 0);
+    this.btnNextItem.node.setPosition(142, 168, 0);
     this.reportCard.node.addChild(this.btnNextItem.node);
+
+    this.btnOpenPostcard = createHealingButton(
+      'BtnRepOpenPostcard',
+      '明信片',
+      66,
+      28,
+      'MINT',
+      ctx.assets,
+      () => this.openActiveReportPostcard(),
+      12,
+      this.artLoader
+    );
+    this.btnOpenPostcard.node.setPosition(212, 168, 0);
+    this.reportCard.node.addChild(this.btnOpenPostcard.node);
 
     this.btnInspectDetail = createHealingButton(
       'BtnRepInspectDetail',
       '完整明细',
-      78,
+      74,
       28,
       'GOLD',
       ctx.assets,
@@ -304,7 +324,7 @@ export class SaveAndReportsPanel implements GamePanel {
       12,
       this.artLoader
     );
-    this.btnInspectDetail.node.setPosition(280, 168, 0);
+    this.btnInspectDetail.node.setPosition(288, 168, 0);
     this.reportCard.node.addChild(this.btnInspectDetail.node);
 
     const topDivider = createB4StitchDivider('RepTopDivider', 636, ctx.assets);
@@ -898,6 +918,12 @@ export class SaveAndReportsPanel implements GamePanel {
     return `离线垂钓简报明细 · ${r.id}`;
   }
 
+  private openActiveReportPostcard(): void {
+    const r = this.currentPageReports[this.reportItemIdx];
+    if (!r) return;
+    this.onOpenWelcomePostcard?.(r, this.activeIdentityKey);
+  }
+
   private inspectActiveReport(): void {
     const r = this.currentPageReports[this.reportItemIdx];
     if (!r) return;
@@ -1097,6 +1123,7 @@ export class SaveAndReportsPanel implements GamePanel {
       this.btnReportsNext.setVariant(false, 'MINT', '更早一页');
       this.btnPrevItem.setVariant(false, 'NEUTRAL', '上一份');
       this.btnNextItem.setVariant(false, 'NEUTRAL', '下一份');
+      this.btnOpenPostcard.setVariant(false, 'MINT', '明信片');
       this.btnInspectDetail.setVariant(false, 'GOLD', '完整明细');
       this.btnAcknowledge.setVariant(false, 'NEUTRAL', '收下简报');
       return;
@@ -1122,6 +1149,7 @@ export class SaveAndReportsPanel implements GamePanel {
       this.btnReportsNext.setVariant(false, 'MINT', '更早一页');
       this.btnPrevItem.setVariant(false, 'NEUTRAL', '上一份');
       this.btnNextItem.setVariant(false, 'NEUTRAL', '下一份');
+      this.btnOpenPostcard.setVariant(false, 'MINT', '明信片');
       this.btnInspectDetail.setVariant(false, 'GOLD', '完整明细');
       this.btnAcknowledge.setVariant(false, 'NEUTRAL', '收下简报');
       return;
@@ -1165,7 +1193,7 @@ export class SaveAndReportsPanel implements GamePanel {
       this.reportTitleLabel.string = this.reportSnapshotStale
         ? `离线垂钓简报（共 ${this.reportSnapshot.total} 份 · 非最新）`
         : `离线垂钓简报（共 ${this.reportSnapshot.total} 份）`;
-      this.reportSubLabel.string = `第 ${view.pageIndex + 1}/${view.totalPages} 页 · 本页 ${view.itemInPageIndex + 1}/${view.pageItems.length} · ${r.id}`;
+      this.reportSubLabel.string = `第 ${view.pageIndex + 1}/${view.totalPages} 页 · 本页 ${view.itemInPageIndex + 1}/${view.pageItems.length} · ${formatShortReportId(r.id)}`;
 
       this.durLabels[0].string = `有效垂钓\n${formatDurationMs(r.acc.fishingMs)}`;
       this.durLabels[1].string = `满仓/缺饵暂停\n${formatDurationMs(r.acc.pausedMs)}`;
@@ -1182,7 +1210,12 @@ export class SaveAndReportsPanel implements GamePanel {
       ].join('\n');
 
       const isAcked = this.acknowledgedKey === `${readability.identityKey}::${r.id}`;
-      this.btnAcknowledge.setVariant(true, isAcked ? 'NEUTRAL' : 'MINT', isAcked ? '已收下简报' : '收下简报');
+      // Delivery errata alignment: button remains truthfully interactive (read-only return-to-home, zero business commands).
+      this.btnAcknowledge.setVariant(
+        true,
+        isAcked ? 'NEUTRAL' : 'MINT',
+        isAcked ? '已收下简报 · 返回垂钓' : '收下简报'
+      );
 
       this.reportFooterLabel.string =
         this.reportSnapshotStale && this.lastReportScanFailure
@@ -1200,6 +1233,7 @@ export class SaveAndReportsPanel implements GamePanel {
     this.btnReportsNext.setVariant(hasOlderPage, 'MINT', hasOlderPage ? '更早一页' : '已到末页');
     this.btnPrevItem.setVariant(view.pageItems.length > 1, 'NEUTRAL', '上一份');
     this.btnNextItem.setVariant(view.pageItems.length > 1, 'NEUTRAL', '下一份');
+    this.btnOpenPostcard.setVariant(view.selectedReport !== null, 'MINT', '明信片');
     this.btnInspectDetail.setVariant(view.selectedReport !== null, 'GOLD', '完整明细');
   }
 

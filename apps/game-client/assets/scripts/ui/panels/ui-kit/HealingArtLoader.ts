@@ -183,7 +183,10 @@ export type HealingArtKey =
   | 'b4_icon_danger'
   | 'b4_icon_ad_locked'
   | 'b4_icon_tips'
-  | 'b4_icon_postcard';
+  | 'b4_icon_postcard'
+  | 'b4_welcome_backdrop'
+  | 'b4_leaf_sprig'
+  | 'b4_inner_dotted_box';
 
 const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   bg_pond_scene: 'ui/bg/bg_pond_scene/spriteFrame',
@@ -362,6 +365,9 @@ const ART_RESOURCE_PATHS: Readonly<Record<HealingArtKey, string>> = {
   b4_icon_ad_locked: 'ui/b4/icons/b4_icon_ad_locked/spriteFrame',
   b4_icon_tips: 'ui/b4/icons/b4_icon_tips/spriteFrame',
   b4_icon_postcard: 'ui/b4/icons/b4_icon_postcard/spriteFrame',
+  b4_welcome_backdrop: 'ui/b4/bg/b4_welcome_backdrop/spriteFrame',
+  b4_leaf_sprig: 'ui/b4/icons/b4_leaf_sprig/spriteFrame',
+  b4_inner_dotted_box: 'ui/b4/kit/b4_inner_dotted_box/spriteFrame',
 };
 
 export function resolveSpeciesArtKey(speciesId: string): HealingArtKey {

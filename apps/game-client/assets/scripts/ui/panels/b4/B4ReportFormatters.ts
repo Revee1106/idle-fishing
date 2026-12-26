@@ -155,84 +155,132 @@ export function resolveWelcomeSaveIdentityKey(s: ShellViewState): string | null 
 }
 
 /**
- * Ensures each confirmed latest report ID triggers the read-only welcome
- * postcard prompt AT MOST ONCE per save identity (`generation:epoch`).
- * Never prompts without reliable identity + report ID.
+ * Produces a compact display label for long UUID-prefixed report IDs while
+ * preserving the trailing report sequence number (e.g. `…:report:26`).
+ * Full verbatim IDs remain shown inside the reconciled detail dialog.
+ */
+export function formatShortReportId(id: Id): string {
+  if (!id) return '';
+  if (id.length <= 18) return id;
+  const repIdx = id.lastIndexOf(':report:');
+  if (repIdx >= 0) {
+    return `…${id.slice(repIdx)}`;
+  }
+  return `${id.slice(0, 6)}…${id.slice(-8)}`;
+}
+
+/**
+ * Ensures each genuinely newly arriving confirmed report ID triggers the
+ * read-only welcome postcard prompt AT MOST ONCE per save identity
+ * (`generation:epoch`).
+ *
+ * B4-DEFECT-01 Fix:
+ * - Never wipes seeded/known/prompted state on temporary unreadable states
+ *   (e.g. `BACKGROUND`, `INITIALIZING`, `FROZEN`, `OFFLINE_SETTLING`).
+ * - On the first readable observation of an unseeded save identity, ALL
+ *   existing `reportIds` are seeded as `known` and `evaluate()` returns `false`
+ *   even if `isAfterShowReturn === true` or reports are unacknowledged.
+ * - On subsequent observations of a seeded identity, `evaluate()` returns `true`
+ *   ONLY when `topReportId` is strictly NEW (not previously seen in `known` for
+ *   that identity) AND not already in `prompted`. Never prompts solely because
+ *   of `isAfterShowReturn`, same-ID refresh, list rollback, or unacked state.
  */
 export class WelcomeReportPromptTracker {
-  private readonly promptedKeys = new Set<string>();
-  private lastIdentityKey: string | null = null;
-  private seededOnIdentity = false;
-  private lastKnownTopReportId: Id | null = null;
+  private readonly seededIdentities = new Set<string>();
+  private readonly knownByIdentity = new Map<string, Set<Id>>();
+  private readonly promptedByIdentity = new Map<string, Set<Id>>();
+
+  private getOrCreateSet(map: Map<string, Set<Id>>, identityKey: string): Set<Id> {
+    let set = map.get(identityKey);
+    if (!set) {
+      set = new Set<Id>();
+      map.set(identityKey, set);
+    }
+    return set;
+  }
 
   /**
    * Resets internal state on explicit shell/view dispose.
    */
   clear(): void {
-    this.promptedKeys.clear();
-    this.lastIdentityKey = null;
-    this.seededOnIdentity = false;
-    this.lastKnownTopReportId = null;
+    this.seededIdentities.clear();
+    this.knownByIdentity.clear();
+    this.promptedByIdentity.clear();
   }
 
   /**
-   * Records that a report has been observed or dismissed/acknowledged manually.
+   * Records that a report has been observed/dismissed/acknowledged for this save identity.
    */
   markPrompted(identityKey: string, reportId: Id): void {
     if (!identityKey || !reportId) return;
-    this.promptedKeys.add(`${identityKey}::${reportId}`);
+    this.seededIdentities.add(identityKey);
+    this.getOrCreateSet(this.knownByIdentity, identityKey).add(reportId);
+    this.getOrCreateSet(this.promptedByIdentity, identityKey).add(reportId);
   }
 
   hasPrompted(identityKey: string, reportId: Id): boolean {
-    return this.promptedKeys.has(`${identityKey}::${reportId}`);
+    return this.promptedByIdentity.get(identityKey)?.has(reportId) ?? false;
+  }
+
+  hasKnown(identityKey: string, reportId: Id): boolean {
+    return this.knownByIdentity.get(identityKey)?.has(reportId) ?? false;
   }
 
   /**
-   * Evaluates whether a new confirmed report arrived that should open the
-   * read-only welcome postcard right now.
-   *
-   * - On first ready observation of a save identity: if `allowInitialPrompt` is
-   *   true and a report exists, it can prompt once; otherwise it seeds the baseline
-   *   so only newly arriving reports after ON_SHOW prompt.
-   * - Subsequent observations only return true when `topReportId` changed to an
-   *   unprompted ID (or `forceCheckAfterShow` is true and ID is unprompted).
+   * Seeds all currently present reports for a save identity without prompting.
+   */
+  seed(identityKey: string | null, reportIds: readonly Id[]): void {
+    if (!identityKey) return;
+    this.seededIdentities.add(identityKey);
+    const known = this.getOrCreateSet(this.knownByIdentity, identityKey);
+    for (const id of reportIds) {
+      if (id) known.add(id);
+    }
+  }
+
+  /**
+   * Evaluates whether a genuinely newly arrived confirmed report should open
+   * the read-only welcome postcard right now.
    */
   evaluate(options: {
     readonly identityKey: string | null;
     readonly topReportId: Id | null;
+    readonly reportIds?: readonly Id[];
     readonly allowInitialPrompt: boolean;
     readonly isAfterShowReturn: boolean;
   }): boolean {
-    const { identityKey, topReportId, allowInitialPrompt, isAfterShowReturn } = options;
+    const { identityKey, topReportId, reportIds, allowInitialPrompt } = options;
     if (!identityKey) {
-      this.lastIdentityKey = null;
-      this.seededOnIdentity = false;
-      this.lastKnownTopReportId = null;
+      // Preserve seeded/known/prompted sets across temporary unreadable transitions
+      // (BACKGROUND / INITIALIZING / FROZEN / OFFLINE_SETTLING) so returning to
+      // READY with the same existing report never causes a false prompt.
       return false;
     }
 
-    if (this.lastIdentityKey !== identityKey) {
-      this.lastIdentityKey = identityKey;
-      this.seededOnIdentity = true;
-      this.lastKnownTopReportId = topReportId;
-      if (!topReportId) return false;
-      if (!allowInitialPrompt) return false;
-      if (this.hasPrompted(identityKey, topReportId)) return false;
-      return true;
+    const observedIds = reportIds && reportIds.length > 0
+      ? reportIds
+      : topReportId
+        ? [topReportId]
+        : [];
+    const known = this.getOrCreateSet(this.knownByIdentity, identityKey);
+
+    if (!this.seededIdentities.has(identityKey)) {
+      this.seededIdentities.add(identityKey);
+      for (const id of observedIds) {
+        if (id) known.add(id);
+      }
+      if (!allowInitialPrompt || !topReportId) {
+        return false;
+      }
+      return !this.hasPrompted(identityKey, topReportId);
     }
 
-    if (!topReportId) {
-      this.lastKnownTopReportId = null;
-      return false;
+    const isTopNew = topReportId !== null && !known.has(topReportId);
+    for (const id of observedIds) {
+      if (id) known.add(id);
     }
-
-    const changed = topReportId !== this.lastKnownTopReportId;
-    this.lastKnownTopReportId = topReportId;
-    if (!changed && !isAfterShowReturn) {
+    if (!isTopNew || !topReportId) {
       return false;
-    }
-    if (!this.seededOnIdentity) {
-      this.seededOnIdentity = true;
     }
     return !this.hasPrompted(identityKey, topReportId);
   }

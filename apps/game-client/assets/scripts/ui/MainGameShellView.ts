@@ -63,6 +63,7 @@ import {
   resolveWelcomeSaveIdentityKey,
   WelcomeReportPromptTracker,
 } from './panels/b4/B4ReportFormatters';
+import { WelcomePostcardOverlay } from './panels/b4/WelcomePostcardOverlay';
 import { HealingArtLoader, type HealingArtKey } from './panels/ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
@@ -176,6 +177,7 @@ export interface MainGameShellViewOptions {
 export class MainGameShellView {
   readonly node: Node;
   readonly dialog: ConfirmDialog;
+  readonly welcomePostcard: WelcomePostcardOverlay;
   readonly ticker: GameForegroundTicker;
   readonly platformLifecycle: RuntimeLifecycleProvider;
 
@@ -555,7 +557,33 @@ export class MainGameShellView {
     navBar.addChild(navRow);
     this.node.addChild(navBar);
 
-    // 4. Shared Confirm & Detail Dialog
+    // 4. Full-screen UI-001 06 Welcome Postcard Overlay (below ConfirmDialog so details/safety always sit on top)
+    this.welcomePostcard = new WelcomePostcardOverlay(
+      this.node,
+      SHELL_WIDTH,
+      SHELL_HEIGHT,
+      this.assets,
+      this.artLoader,
+      {
+        onAcknowledge: (identityKey, reportId) => {
+          if (identityKey && reportId) {
+            this.welcomeTracker.markPrompted(identityKey, reportId);
+          }
+          // Purely read-only dismiss: zero business commands.
+        },
+        onOpenDetail: (title, body) => {
+          this.dialog.showInfo(title, body, '收起明细', 'b4_icon_postcard');
+        },
+        onOpenHistory: () => {
+          const st = this.controller.getState();
+          if (!this.destroyed && !this.isMandatoryStatusRoute(st.recommendedRoute)) {
+            this.router.navigate('reports');
+          }
+        },
+      }
+    );
+
+    // 4b. Shared Confirm & Detail Dialog (strictly above WelcomePostcardOverlay)
     this.dialog = new ConfirmDialog(this.node, SHELL_WIDTH, SHELL_HEIGHT, this.assets, this.artLoader);
 
     // 5. Instantiate Modular Panels
@@ -579,6 +607,16 @@ export class MainGameShellView {
           this.router.getCurrentId() === 'reports'
         ) {
           this.router.navigate('home');
+        }
+      },
+      onOpenWelcomePostcard: (report, identityKey) => {
+        const st = this.controller.getState();
+        if (
+          !this.destroyed &&
+          st.bindingMode !== 'PRODUCTION_UNBOUND' &&
+          !this.isMandatoryStatusRoute(st.recommendedRoute)
+        ) {
+          this.welcomePostcard.show(report, st, identityKey);
         }
       },
     });
@@ -672,9 +710,19 @@ export class MainGameShellView {
       gWin?.removeEventListener?.('resize', this.boundOnResize);
     });
 
-    this.router.navigate(this.controller.getState().recommendedRoute);
+    // Seed existing reports at mount so pre-existing unacknowledged reports NEVER false-prompt
+    const mountState = this.controller.getState();
+    const mountIdKey = resolveWelcomeSaveIdentityKey(mountState);
+    if (mountIdKey) {
+      this.welcomeTracker.seed(
+        mountIdKey,
+        mountState.reports.map((r) => r.id)
+      );
+    }
+
+    this.router.navigate(mountState.recommendedRoute);
     this.applyViewport(initVp, options.initialSafeArea);
-    this.render(this.controller.getState());
+    this.render(mountState);
     if (options.enableAutoTicker !== false) {
       this.ticker.start();
     }
@@ -686,12 +734,15 @@ export class MainGameShellView {
 
   private syncRouteForState(s: ShellViewState): void {
     const cur = this.router.getCurrentId();
-    if (this.isMandatoryStatusRoute(s.recommendedRoute)) {
-      // B4-04: Mandatory safety routes preempt ordinary non-safety dialogs without killing safety confirms.
+    if (s.bindingMode === 'PRODUCTION_UNBOUND' || this.isMandatoryStatusRoute(s.recommendedRoute)) {
+      // B4-04 / B4-VIS-01: Mandatory safety routes preempt WelcomePostcardOverlay and non-safety dialogs.
+      if (this.welcomePostcard.isVisible()) {
+        this.welcomePostcard.hide();
+      }
       if (this.dialog.isVisible() && !this.dialog.isSafetyDialog()) {
         this.dialog.hide();
       }
-      if (cur !== s.recommendedRoute) {
+      if (this.isMandatoryStatusRoute(s.recommendedRoute) && cur !== s.recommendedRoute) {
         this.router.replace(s.recommendedRoute);
       }
       return;
@@ -700,16 +751,19 @@ export class MainGameShellView {
       this.router.replace('home');
       return;
     }
-    // B4-02: Once-per-save-per-report read-only welcome postcard prompt ONLY on newly arriving confirmed report.
+    // B4-DEFECT-01 / B4-VIS-01: Once-per-save-per-report full-screen Welcome Postcard ONLY for strictly NEW report IDs.
     const identityKey = resolveWelcomeSaveIdentityKey(s);
-    const topReportId = s.reports.length > 0 ? s.reports[0].id : null;
+    const reportIds = s.reports.map((r) => r.id);
+    const topReportId = reportIds.length > 0 ? reportIds[0] : null;
     const shouldCheckAfterShow = this.pendingShowPromptCheck;
     if (shouldCheckAfterShow && s.runState === 'RUNNING' && s.persistence.status === 'READY') {
       this.pendingShowPromptCheck = false;
     }
+    const isReadingOlder = this.saveReportsPanel.isReadingOlderReport();
     const shouldPrompt = this.welcomeTracker.evaluate({
       identityKey,
       topReportId,
+      reportIds,
       allowInitialPrompt: false,
       isAfterShowReturn: shouldCheckAfterShow,
     });
@@ -718,12 +772,11 @@ export class MainGameShellView {
       identityKey &&
       topReportId &&
       !this.dialog.isVisible() &&
-      !this.saveReportsPanel.isReadingOlderReport()
+      !this.welcomePostcard.isVisible() &&
+      !isReadingOlder
     ) {
       this.welcomeTracker.markPrompted(identityKey, topReportId);
-      if (cur !== 'reports') {
-        this.router.navigate('reports');
-      }
+      this.welcomePostcard.show(s.reports[0], s, identityKey);
     }
   }
 
@@ -1059,6 +1112,8 @@ export class MainGameShellView {
       }
     }
 
+    this.welcomePostcard.updateLiveState(s);
+
     // Contextual sub-tab strip & panelHost Y offset (guarantees clearance below TopUtilityCol & SubTabStrip)
     if (route === 'gear' || route === 'stats') {
       this.subTabStrip.active = true;
@@ -1147,6 +1202,7 @@ export class MainGameShellView {
       tickerRunning: this.ticker.isRunning(),
       tickCount: this.ticker.getTickCount(),
       dialog: this.dialog.getSnapshot(),
+      welcomePostcard: this.welcomePostcard.getSnapshot(),
       layout: this.layout,
       responsiveMetrics: this.responsiveMetrics,
       artLoadedCount: this.artLoader.getLoadedCount(),
@@ -1159,6 +1215,7 @@ export class MainGameShellView {
     this.destroyed = true;
     this.ticker.dispose();
     this.welcomeTracker.clear();
+    this.welcomePostcard.dispose();
     this.dialog.dispose();
     if (this.ownsArtLoader) {
       this.artLoader.dispose();

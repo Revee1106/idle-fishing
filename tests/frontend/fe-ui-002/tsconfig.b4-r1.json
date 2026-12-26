@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "baseUrl": "../../..",
+    "paths": {
+      "cc": ["./tests/frontend/fe-ui-002/cc-test-shim-v2.d.ts"]
+    },
+    "outDir": "./.compiled-b4-r1",
+    "rootDir": "../../..",
+    "types": ["node"]
+  },
+  "include": [
+    "./cc-test-shim-v2.d.ts",
+    "./fe-ui-002-b4-r1-remediation.test.ts",
+    "../../../apps/game-client/assets/scripts/ui/ConfirmDialog.ts",
+    "../../../apps/game-client/assets/scripts/ui/MainGameShellView.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/SaveAndReportsPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/AdsPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/AquariumPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/CollectionPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/StatsPanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/WarehousePanel.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/b4/B4LayoutSpec.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/b4/B4ReportFormatters.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/b4/B4Components.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/b4/WelcomePostcardOverlay.ts",
+    "../../../apps/game-client/assets/scripts/ui/panels/ui-kit/HealingArtLoader.ts"
+  ]
+}
