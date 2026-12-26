@@ -1067,3 +1067,88 @@ Gemini 须实际查看 UI-001 固定候选 027fe25b21d6c136c1bcf1c93102bc01a6125
   - 仅允许修改 `SaveAndReportsPanel.ts`、`panels/b4/`（含新增 `WelcomePostcardOverlay.ts`）、`MainGameShellView.ts`（欢迎触发、互斥及显示接线）、必要时 `ConfirmDialog.ts`、仅追加专用键的 `HealingArtLoader.ts`、`resources/ui/b4/` 下新增分层 PNG 与必要 `.meta`；专项测试限 `tests/frontend/fe-ui-002/` 下 B4 / B4-R1 文件；文档限追加 `TASK.md`、新增 `B4-R1-REPORT.md` 与 `evidence/b4/r1/`（不建 `logs/` 子目录避开 `.gitignore`）。
   - 严禁修改 `AdsPanel.ts`、`PoliciesPanel.ts`、`OfflineReportPaginationHelper.ts`、`FormalAppController.ts`、A/B1/B2/B3 已接受页面主体、后端引擎、公共契约、规则配置、依赖与锁文件、构建及验证脚本、其他测试套件及历史证据。
   - 待办：隔离复现 `2b229b80` 上 `B4-DEFECT-01` 反例 → 制作 3 张新增分层水彩素材 → 实施整改与专项测试 → 全量 `tsc` + 8 组测试 → 固定候选提交与远端读回 → 四目标单次构建与隔离验证 → 新副本 `T1/T2/T3/T3-POST`（`T2` 早于 IDE 打开）与微信三尺寸实测 → 隔离 Web 实时 ≥10s 持续阅读与持久化重开 → `B4-R1-REPORT.md`、`evidence/b4/r1/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R1-01`。交付即停，不启动综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+
+## B4-R1-BLOCK-01 / B4-R1-PRECHECK-01 / B4-R1-AUTH-02 · 2026-12-26 Asia/Taipei（授权具体时分 UNKNOWN）
+
+### 1. FE-UI-002-B4-R1 停机报告收件与主控预审
+
+- **B4-R1-BLOCK-01**　主控核实 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0、45 个远端 heads 与规范分支 `dev/fe-ui-002`。原授权 `af53a9869a60dd62f717b60384d8b02745c97788` → HANDOFF-B4-R1-01 `cf88f69a89cb3f734970e8bc616826c8f931cff0` → [原 R1 候选](https://github.com/Revee1106/idle-fishing/commit/3573e337c1f9453e2662d330b606c35b4ff43e5e) `3573e337c1f9453e2662d330b606c35b4ff43e5e`（15 个变更文件，本笔唯一父提交）。只追加 `reports/frontend/FE-UI-002/TASK.md`，沿用原任务指针。
+- 以下为负责人转交的原 Gemini 停机报告脱敏摘要。执行者报告固定前完成旧候选 `2b229b80cca74f16051b5d81e99b7f2b76bcbd25` 反例预期 FAIL（退出 1）、修后 2/2 PASS（退出 0）、Cocos Creator 3.8.8 类型检查 161 文件零错误、8 组 82/82（原 78 + R1 4）。已推送并读回原 R1 候选，报告工作区干净。
+- 2026-12-26 17:24:43～17:26:06 +08:00，`wx-v1-dev` 首次构建 `run-20261226092443-c9f2f5`，83.0 秒，外层 RC=1、Cocos raw exit=34、missingClass=false。报告导入三张新图时在 `sprite-frame.ccc:initVerticesData` 抛出 `TypeError: Cannot set properties of undefined (setting 'length')`。现场保留于 `<EXT_RUN_ROOT>/b4-r1/run-20261226092443-c9f2f5`。首次 FAIL 已用 1/1，未自动重试，其余三目标各 0/1。执行者停机请求定点修正元数据与追加一次微信开发构建，原状态 BLOCKED。
+- 主控通过远端对象核实提交、文件及下述差异。新机现场及工程复跑为 NOT_RUN。原候选尚未包含 R1 原始运行日志、反例输出和最终报告。上述运行结果按执行者自报保存。原失败目录只读保留，交付时补齐脱敏失败日志、运行身份、历次尝试、命令、时间、退出码与指纹，分清预期反例、固定前调试、正式验证及补建，不以新成功覆盖旧失败。
+
+**B4-R1-PRECHECK-01**　主控静态预审，非综合独审。
+
+1. 三份新增 .meta 的 sprite-frame 顶点对象均为空，使用 pixelsToUnit，texture 子版本 1.0.22，缺根 userData.compressSettings。与[原有可构建参考文件](https://github.com/Revee1106/idle-fishing/blob/3573e337c1f9453e2662d330b606c35b4ff43e5e/apps/game-client/assets/resources/ui/b4/bg/b4_report_crest.png.meta)存在同类差异。缺失顶点数组与报错吻合，执行者提出的唯一根因仍需新包验证。
+2. [B4-R1-T03](https://github.com/Revee1106/idle-fishing/blob/3573e337c1f9453e2662d330b606c35b4ff43e5e/tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts#L599-L610) 在测试时钟回拨 60 秒后允许确认成功、进入 DELETED 再新建，也允许拒绝。按[当前应用实现](https://github.com/Revee1106/idle-fishing/blob/3573e337c1f9453e2662d330b606c35b4ff43e5e/packages/game-application/src/application.ts#L1294-L1311)，早于挑战签发时间必须拒绝。这里确认的是断言缺口，尚无据认定发生真实误删。
+3. [B4-R1-T04](https://github.com/Revee1106/idle-fishing/blob/3573e337c1f9453e2662d330b606c35b4ff43e5e/tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts#L700-L763) 注释包含升级，实际只操作购缸；批售和购缸仅凭金币方向无法证明目标、次数或金额正确。B3-R1-01 已覆盖升级拒绝和成功，按实际证据区分其覆盖与 T04 本轮补强。B4-GAP-02/03 保持待验，原 82/82 不代替验收。
+
+### 2. B4-R1-AUTH-02 · 项目负责人补充授权与当次交接确认原文
+
+> 批准 FE-UI-002-B4-R1 定点修正及补建。
+>
+> 由原新电脑 Antigravity Gemini Neon High
+> 继续执行。
+>
+> 仅允许修正三份新增 PNG 的 .meta，
+> 补强 B4-R1-T03、T04 专项测试，
+> 保留原 PNG、UUID、UI 实现及业务逻辑。
+>
+> 允许固定新候选后重新执行类型检查、
+> 八组自动化测试及必要的专项验证。
+>
+> 额外批准一次 wx-v1-dev 构建，
+> 其余三个目标各保留一次构建额度。
+>
+> 首次失败记录及原候选完整保留。
+> 继续完成原 B4-R1 全部验收要求。
+>
+> 授权主控归档停机报告、预审发现、
+> 补充授权及正式续接任务书。
+>
+> 确认自 3573e337 至本次主控登记
+> 及原 Gemini 续接，除本次停机报告、
+> 裁决、授权及登记外未同步事项 NONE。
+>
+> 选型已核对，额度可用，精确余额 UNKNOWN。
+>
+> 不降低验收标准，不启动 R2、
+> 综合独审、冻结、合并或发布。
+
+### 3. 正式续接任务书 · FE-UI-002-B4-R1 定点修正及补建
+
+**范围与角色**　B4-R1-AUTH-02 承接 B4-R1-AUTH-01、ROLE-B4-R1-01 和 HANDOFF-B4-R1-01，仅调整本次停机后的写入范围及验证次数。原 B4、B4-R1 的固定依赖、PM-004 L2 标准、停止条件和全部交付要求继续有效。原宽范围实现权限本次不再开放。原候选保留，原执行者续任，无换人。
+
+- 本笔由负责人指定 ChatGPT 主控（Codex 工作会话，具体子档、实例及额度 UNKNOWN）单独归档并独立读回。属于随预审和验收设计完成的单文件操作，另交 DeepSeek 会增加交接。本笔核验后由原新电脑 Antigravity Gemini Neon High 恢复专项唯一写入，沿用原现场及责任链。负责人已核对选型，额度可用，精确余额 UNKNOWN。综合独审 UNASSIGNED，原独立性限制不变。
+- PM-002 §5 以上方原文为凭证，起点为完整 `3573e337c1f9453e2662d330b606c35b4ff43e5e`，覆盖本笔登记和原 Gemini 本次续接，除停机报告、本次裁决及登记外未同步事项 NONE。条件未变直接引用。新机先只读恢复实时 main、治理协议、指针、远端 heads 和本任务，核对本笔实际 SHA、唯一父链、原工作区与失败现场、选型、未推送/未提交、stash 及并行写入。仅在无分叉且干净时安全快进到本笔。按 PM-002 §5 在本文末单独追加 `HANDOFF-B4-R1-02`，记录实际宿主/会话、身份与额度、授权 SHA、范围、原候选、现场、已用次数、待办及独审关系，普通推送并独立读回后才修正。漂移、身份不符、交接凭证失效或冲突停报，不覆盖现场。
+
+#### 3.1 新候选只允许以下四个文件的定点差异
+
+三个元数据文件相对 `apps/game-client/assets/resources/ui/b4/`。下表的 PNG blob 与 UUID 必须保持不变。
+
+| .meta 路径 | 原尺寸 | 主 UUID | PNG Git blob |
+|---|---|---|---|
+| `bg/b4_welcome_backdrop.png.meta` | 432×768 | `d0afb6fb-ae3b-4899-bb8f-c98bf00f76a6` | `6c6d1d69e56211d1d2a7d9c878b9261a9b5cccda` |
+| `icons/b4_leaf_sprig.png.meta` | 96×32 | `6d754297-d8ba-47f0-bd37-581cf63d6d73` | `0fd52babb2a36fa7ebf4215a4f1cb02a1991339a` |
+| `kit/b4_inner_dotted_box.png.meta` | 96×96 | `cb1d1153-a807-406e-bb46-6a6bb03a6266` | `d03a47fca9dccb8129825c26086d40c34f9b934d` |
+
+- 对照同目录树的 `bg/b4_report_crest.png.meta`，仅补全 `subMetas.f9941.userData.vertices` 的 rawPosition、indexes、uv、nuv 空数组及 minPos、maxPos 空对象，订正为 `pixelsToUnits: 100` 并去掉误拼单数键，`subMetas.6c48a.ver` 对齐 `1.0.26`，补 `userData.compressSettings` 空对象。逐图保留主/子 UUID、资源名、引用、尺寸、透明度、裁切和九宫格边距，尤其保留内框四边各 20。构建前只读比对 JSON 路径与类型、贴图引用、PNG 身份和完整 diff。禁止整份复制参考图参数、改原图或另写入库工具。
+- 第四个文件为 `tests/frontend/fe-ui-002/fe-ui-002-b4-r1-remediation.test.ts`，只补强 B4-R1-T03、T04 及其对应说明，保留其他测试与有效断言。T03 用原隔离测试时钟证明回拨早于签发，明确断言 `ok === false`、错误码 `CONFIRM_REQUIRED`、原档 READY、世代/报告/资产未变，旧挑战不能重用，正常恢复后重新申请。删除异常成功必须立即失败并保留现场，不得新建档掩盖。保留合法删除至多一次、显式新建及原 B4-GAP-02 全部负例与拒绝证据。
+- T04 从合法前置实际点击 `BtnUpgradeTank` 进入升级确认，补齐取消和确认，核对目标鱼缸、类型、报价、命令及资产。将批售、金币洗点、购缸等断言补到实际命令名、参数、目标、调用次数和准确增减。只读/取消零业务派发，合法确认只派发一次，拒绝无误扣误售。原 B4-GAP-03 调用清单逐项映射到具体证据，不得按条件跳过。注释或仅检查增减方向均不能代替实测。
+- 除原任务指定的接手与交付文档、脱敏证据外，不得再动其他文件。UI、原图、游戏逻辑、契约、存储、引擎、其他测试、构建与校验工具均只读。发现真实误删等资产风险按 G2 A 停报，严禁自行修业务或放宽断言。
+
+#### 3.2 先锁定、再验证、后交付
+
+1. 元数据、白名单与身份预检通过后，将上述修正固定为同一新候选，正常提交、推送、独立读回。核对原候选至新候选仅含续接登记、本笔授权及四文件差异。固定前不得消耗正式复跑次数。仅在该干净 SHA 按原 B4 §5 与 R1 §5 重新执行带文件清单的类型检查和八组自动化各一次（原七组加 `run-fe-ui-002-b4-r1-tests.mjs`），完成必要专项验证，逐项保留结果。任一前置未过即停，不能先用掉补建机会。
+2. **预算按发起计次**。微信开发包先在仓库外全新目录补建一次，沿用原命令、来源、隔离正反例，核实导入、资源与包体。成功后在同一候选依次完成其他三目标各一次。每目标 30 分钟停查，失败或异常立即停止，禁止自动重试、串用旧包、重置次数或修改验证链。保留正式 PRODUCTION_UNBOUND。
+
+| 目标 | 已用 / 获批总数 | 剩余 |
+|---|---|---|
+| wx-v1-dev | 1/2，首次 FAIL 计入 | 1 |
+| web-mobile-fe003-dev | 0/1 | 1 |
+| web-mobile | 0/1 | 1 |
+| wechatgame | 0/1 | 1 |
+
+3. 执行原 B4-01～10、B4-DEFECT-01、B4-VIS-01、B4-GAP-01～03 及勘误全部要求。原包只读，副本独立取 T1、仅本地测试配置且 IDE 未打开的 T2、T3、T3-POST。完成微信 320×568、360×640、430×900 三尺寸每尺寸五类原图及关键状态、06 原稿对照、同档闭环，隔离 Web 持久化重开及真实 ≥10 秒停钓阅读与垂钓中阅读。真实平台、受控测试、未测与复用分列。
+4. 交付按原 R1 §5 单独提交 `DELIVERY-B4-R1-01`、`B4-R1-REPORT.md`、`evidence/b4/r1/` 及 SHA256SUMS.txt。原失败和本次补建分行，分列各候选及交付 SHA。全程仅普通提交、非强制推送，逐次独立读回单父链、路径、内容与指纹，远端 blob 逐项复算。不得提交包体、凭据、AppID、存档或私有路径。额度不足保留现场、次数、已做/待做与同步清单，未经另行授权不得换人。无需离线包。
+5. 本笔授权核验后为 **FE_UI_002_B4_R1_RESUME_AUTHORIZED**，待原 Gemini 续接。新候选、复跑、补建、其余构建与实测尚未执行。全部必验闭合且远端读回后才能报 `FE_UI_002_B4_R1_READY_FOR_OWNER_PREVIEW`，交付即停。超预算、扩权、换人、R2、综合独审、冻结、合并、tag、上传、分发或发布均未获授权。撤销、缩权、被替代或交付时原范围相应停止。同步异常标记 GITHUB_SYNC_PENDING，停止依赖动作。
