@@ -25,7 +25,7 @@
         "imageUuidOrDatabaseUri": "6d754297-d8ba-47f0-bd37-581cf63d6d73",
         "visible": false
       },
-      "ver": "1.0.22",
+      "ver": "1.0.26",
       "imported": true,
       "files": [
         ".json"
@@ -55,14 +55,21 @@
         "borderLeft": 0,
         "borderRight": 0,
         "packable": true,
-        "pixelsToUnit": 100,
         "pivotX": 0.5,
         "pivotY": 0.5,
         "meshType": 0,
-        "vertices": {},
+        "vertices": {
+          "rawPosition": [],
+          "indexes": [],
+          "uv": [],
+          "nuv": [],
+          "minPos": {},
+          "maxPos": {}
+        },
         "isUuid": true,
         "imageUuidOrDatabaseUri": "6d754297-d8ba-47f0-bd37-581cf63d6d73@6c48a",
-        "atlasUuid": ""
+        "atlasUuid": "",
+        "pixelsToUnits": 100
       },
       "ver": "1.0.11",
       "imported": true,
@@ -76,6 +83,7 @@
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": true,
     "hasAlpha": true,
-    "redirect": "6d754297-d8ba-47f0-bd37-581cf63d6d73@6c48a"
+    "redirect": "6d754297-d8ba-47f0-bd37-581cf63d6d73@6c48a",
+    "compressSettings": {}
   }
 }

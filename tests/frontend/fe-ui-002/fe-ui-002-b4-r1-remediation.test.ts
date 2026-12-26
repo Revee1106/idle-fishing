@@ -10,14 +10,14 @@
  *   safety preemption, manual reopen via BtnRepOpenPostcard, short ID formatting,
  *   22 B4/B4-R1 art PNGs, global UUID uniqueness, lean budget & zero forbidden tokens.
  * - B4-R1-T03 (B4-GAP-02): Exhaustive isolated disposable-save delete negative paths
- *   (cancel replay, expiration, clock anomaly, replacement, cross-generation, post-delete
- *   replay, backend reject, double-confirm <=1, late receipt, legal control -> DELETED
+ *   (cancel replay, expiration, strict wall-clock rollback < issuedAt -> CONFIRM_REQUIRED,
+ *   replaced, cross-gen, post-delete replay, double-confirm <=1, legal control -> DELETED
  *   never auto-creates -> explicit new generation).
  * - B4-R1-T04 (B4-GAP-03): Exhaustive shared ConfirmDialog consumer matrix with ZERO
- *   conditional skips (Warehouse inspect/protected-sell/batch-sell, Stats free/gold reset,
- *   Aquarium buy/upgrade/empty-moveIn/tank-full recovery, Collection enc/records history,
- *   Ads tips, SaveAndReports detail/corrupt/delete, WelcomePostcard detail, scrim blocking,
- *   double-click, replacement invalidation, hide/show & dispose).
+ *   conditional skips and exact command/param/target/BigInt asset assertions (Warehouse
+ *   inspect/protected-sell/batch-sell, Stats free/gold reset, Aquarium buy & upgrade via
+ *   BtnNextTankCat -> BtnUpgradeTank, Collection enc/records history, Ads tips,
+ *   SaveAndReports delete cancel, scrim blocking & dispose).
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,6 +25,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { BlockInputEvents, Button, Label, Node, SpriteFrame } from 'cc';
 import type {
+  Command,
   FilePort,
   Id,
   OfflineReport,
@@ -593,21 +594,40 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     assert.equal(replayReplaced.ok, false);
     assert.equal(bundle.controller.getState().persistence.status, 'READY');
 
-    // 4. Clock anomaly (backward jump) handled safely
+    // 4. Strict clock anomaly: roll wall clock strictly BEFORE challenge issuedAt -> MUST reject with CONFIRM_REQUIRED
     const r4 = await bundle.controller.requestDelete();
     assert.equal(r4.ok, true);
     if (!r4.ok) throw new Error('expected ok');
     const clockToken = r4.data.token;
-    bundle.clock.advance(-60_000);
+    const preRollbackGold = bundle.controller.getState().player!.gold;
+    const preRollbackReports = panel.getSummarySnapshot().reportCount;
+    const preRollbackPer = bundle.controller.getState().persistence;
+    assert.equal(preRollbackPer.status, 'READY');
+    const preRollbackGen = preRollbackPer.identity.generation;
+    const wallAtIssue = bundle.clock.wallNowMs();
+    bundle.clock.rollbackWall(60_000);
+    assert.ok(bundle.clock.wallNowMs() < wallAtIssue, 'Wall clock must be strictly earlier than challenge issue time');
     const replayClockAnomaly = await origConfirm(clockToken);
-    if (replayClockAnomaly.ok) {
-      assert.equal(bundle.controller.getState().persistence.status, 'DELETED');
-      await bundle.controller.startNewGame();
-      await waitForIdle(bundle.controller);
-    } else {
-      assert.equal(bundle.controller.getState().persistence.status, 'READY');
+    assert.equal(replayClockAnomaly.ok, false, 'Clock rollback before challenge issuedAt MUST reject delete');
+    if (!replayClockAnomaly.ok) {
+      assert.equal(replayClockAnomaly.error.code, 'CONFIRM_REQUIRED');
     }
+    const postRollbackPer = bundle.controller.getState().persistence;
+    assert.equal(postRollbackPer.status, 'READY');
+    assert.equal(postRollbackPer.identity.generation, preRollbackGen);
+    assert.equal(bundle.controller.getState().player!.gold, preRollbackGold);
+    panel.render(bundle.controller.getState());
+    assert.equal(panel.getSummarySnapshot().reportCount, preRollbackReports);
+
+    // Restore wall clock forward and prove the invalidated old clockToken CANNOT be reused
     bundle.clock.advance(60_000);
+    const replayOldClockToken = await origConfirm(clockToken);
+    assert.equal(replayOldClockToken.ok, false, 'Old challenge invalidated by clock rollback must stay unusable');
+    if (!replayOldClockToken.ok) {
+      assert.equal(replayOldClockToken.error.code, 'CONFIRM_REQUIRED');
+    }
+    assert.equal(bundle.controller.getState().persistence.status, 'READY');
+    bundle.controller.clearDeleteChallenge();
 
     // 5. Legal control via real SaveAndReportsPanel + ConfirmDialog (double-confirm <= 1)
     panel.render(bundle.controller.getState());
@@ -667,98 +687,194 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     const ads = new AdsPanel(ctx);
     const rep = new SaveAndReportsPanel(ctx);
 
-    let cmdCount = 0;
+    const dispatched: Command[] = [];
     const origDispatch = bundle.controller.dispatchCommand.bind(bundle.controller);
-    bundle.controller.dispatchCommand = (async (cmd: Parameters<typeof origDispatch>[0]) => {
-      cmdCount += 1;
+    bundle.controller.dispatchCommand = (async (cmd: Command) => {
+      dispatched.push(cmd);
       return origDispatch(cmd);
     }) as typeof bundle.controller.dispatchCommand;
 
-    // 1. Warehouse: inspect (info, 0 cmds)
+    // 1. Warehouse: inspect (info modal, 0 commands)
     wh.render(bundle.controller.getState());
-    const c0 = cmdCount;
+    const d0 = dispatched.length;
     clickBtn(wh.node, 'BtnWhInspect');
     assert.equal(dialog.isVisible(), true);
     assert.ok(dialog.getSnapshot().title.includes('鱼获档案'));
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
-    assert.equal(cmdCount, c0);
+    assert.equal(dispatched.length, d0);
 
-    // 2. Warehouse: lock -> protected single sell cancel (0 gold change) -> confirm (1 SELL_FISH)
+    // 2. Warehouse: lock -> protected single sell cancel (0 cmds, 0n gold delta) -> unlock
     const goldBeforeSell = BigInt(bundle.controller.getState().player!.gold);
+    const invCountBefore = bundle.controller.getState().inventory!.count;
     clickBtn(wh.node, 'BtnWhLock');
     await waitForIdle(bundle.controller);
     wh.render(bundle.controller.getState());
+    const dLockCancel = dispatched.length;
     clickBtn(wh.node, 'BtnWhSell');
     assert.equal(dialog.isVisible(), true);
     assert.equal(dialog.getSnapshot().danger, true);
     clickBtn(dialog.overlay, 'BtnDialogCancel');
+    assert.equal(dispatched.length, dLockCancel);
     assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeSell);
-    // Unlock so batch select has eligible common fish
     clickBtn(wh.node, 'BtnWhLock');
     await waitForIdle(bundle.controller);
     wh.render(bundle.controller.getState());
 
-    // 3. Warehouse: batch select common -> batch sell dialog cancel (0 cmds) -> hard-asserted reachable!
+    // 3. Warehouse: batch select common -> compute exact eligible fish IDs & sale sum -> cancel (0 cmds) -> confirm (exact 1 SELL_FISH)
+    const fishPageRes = bundle.controller.queryFish({ location: 'WAREHOUSE', limit: 50 });
+    assert.equal(fishPageRes.ok, true);
+    if (!fishPageRes.ok) throw new Error('queryFish failed');
+    const eligibleCommon = fishPageRes.data.items.filter(
+      (f) => f.rarity === 'COMMON' && !f.locked && !f.protected
+    );
+    assert.ok(eligibleCommon.length >= 1, 'Expected at least 1 eligible common fish');
+    const expectedSoldIds = eligibleCommon.map((f) => f.id).sort();
+    const expectedBatchSum = eligibleCommon.reduce((acc, f) => acc + BigInt(f.saleGold), 0n);
+
     clickBtn(wh.node, 'BtnWhBatchSelectCommon');
     await waitForIdle(bundle.controller);
     wh.render(bundle.controller.getState());
     assert.equal(getBtnInteractable(wh.node, 'BtnWhBatchSell'), true, 'Batch sell MUST be reachable with >=3 natural fish');
-    const cBeforeBatch = cmdCount;
+    const dBeforeBatchCancel = dispatched.length;
     clickBtn(wh.node, 'BtnWhBatchSell');
     assert.equal(dialog.isVisible(), true);
+    assert.ok(dialog.getSnapshot().body.includes(expectedBatchSum.toString()), 'Batch sell modal must quote exact total gold');
     clickBtn(dialog.overlay, 'BtnDialogCancel');
-    assert.equal(cmdCount, cBeforeBatch, 'Canceling batch sell must dispatch 0 commands');
-    // Confirm batch sell executes once
+    assert.equal(dispatched.length, dBeforeBatchCancel, 'Canceling batch sell must dispatch 0 commands');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeSell);
+
+    const dBeforeBatchConfirm = dispatched.length;
     clickBtn(wh.node, 'BtnWhBatchSell');
     assert.equal(dialog.isVisible(), true);
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
     await waitForIdle(bundle.controller);
-    assert.ok(BigInt(bundle.controller.getState().player!.gold) > goldBeforeSell);
+    const batchCmds = dispatched.slice(dBeforeBatchConfirm);
+    assert.equal(batchCmds.length, 1, 'Batch sell confirm must dispatch exactly 1 command');
+    assert.equal(batchCmds[0].type, 'SELL_FISH');
+    if (batchCmds[0].type === 'SELL_FISH') {
+      assert.deepEqual([...batchCmds[0].fishIds].sort(), expectedSoldIds);
+      assert.equal(batchCmds[0].confirmProtected, false);
+    }
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), goldBeforeSell + expectedBatchSum);
+    assert.equal(bundle.controller.getState().inventory!.count, invCountBefore - expectedSoldIds.length);
 
-    // 4. StatsPanel: free reset (direct, no dialog) + gold reset (confirm cancel & confirm)
+    // 4. StatsPanel: free reset (direct, no dialog, exact 1 RESET FREE) + gold reset (cancel 0 cmds -> confirm exact 1 RESET GOLD)
     st.render(bundle.controller.getState());
     clickBtn(st.node, 'BtnAlloc_strength');
     await waitForIdle(bundle.controller);
     st.render(bundle.controller.getState());
     assert.equal(getBtnInteractable(st.node, 'BtnResetFree'), true, 'Free reset MUST be reachable');
+    const gPreFree = BigInt(bundle.controller.getState().player!.gold);
+    const dBeforeFree = dispatched.length;
     clickBtn(st.node, 'BtnResetFree');
     await waitForIdle(bundle.controller);
+    const freeCmds = dispatched.slice(dBeforeFree);
+    assert.equal(freeCmds.length, 1);
+    assert.deepEqual(freeCmds[0], { type: 'RESET', method: 'FREE' });
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreFree);
     st.render(bundle.controller.getState());
     assert.equal(bundle.controller.getState().player!.allocated.strength, '0');
 
-    // Re-allocate so paid gold reset is guaranteed reachable
     clickBtn(st.node, 'BtnAlloc_agility');
     await waitForIdle(bundle.controller);
     st.render(bundle.controller.getState());
     assert.equal(getBtnInteractable(st.node, 'BtnResetGold'), true, 'Gold reset MUST be reachable after consuming free reset');
+    const paidResetCost = BigInt(bundle.controller.getState().player!.paidResetCost);
     const gPreReset = BigInt(bundle.controller.getState().player!.gold);
+    const dBeforeResetCancel = dispatched.length;
     clickBtn(st.node, 'BtnResetGold');
     assert.equal(dialog.isVisible(), true);
     assert.equal(dialog.getSnapshot().title, '金币洗点重置确认');
+    assert.ok(dialog.getSnapshot().body.includes(paidResetCost.toString()), 'Gold reset modal must quote exact backend cost');
     clickBtn(dialog.overlay, 'BtnDialogCancel');
+    assert.equal(dispatched.length, dBeforeResetCancel);
     assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreReset);
+
+    const dBeforeResetConfirm = dispatched.length;
     clickBtn(st.node, 'BtnResetGold');
     assert.equal(dialog.isVisible(), true);
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
     await waitForIdle(bundle.controller);
+    const resetCmds = dispatched.slice(dBeforeResetConfirm);
+    assert.equal(resetCmds.length, 1);
+    assert.deepEqual(resetCmds[0], { type: 'RESET', method: 'GOLD' });
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreReset - paidResetCost);
     assert.equal(bundle.controller.getState().player!.allocated.agility, '0');
 
-    // 5. AquariumPanel: buy tank cancel (0 gold change) -> confirm -> upgrade cancel -> confirm
+    // 5. AquariumPanel: BUY_TANK (tank.basic, 30g) cancel & confirm, then UPGRADE_TANK (tank.premium, 100g) cancel & confirm
     aq.render(bundle.controller.getState());
     const gPreTank = BigInt(bundle.controller.getState().player!.gold);
+    assert.ok(gPreTank >= 130n, `Need >=130g for buy+upgrade (got ${gPreTank})`);
+    const dBeforeBuyCancel = dispatched.length;
     clickBtn(aq.node, 'BtnBuyTank');
     assert.equal(dialog.isVisible(), true);
+    assert.ok(dialog.getSnapshot().body.includes('基础淡水缸') && dialog.getSnapshot().body.includes('30'));
     clickBtn(dialog.overlay, 'BtnDialogCancel');
+    assert.equal(dispatched.length, dBeforeBuyCancel);
     assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreTank);
+    assert.equal(bundle.controller.getState().tanks.length, 0);
+
+    const dBeforeBuyConfirm = dispatched.length;
     clickBtn(aq.node, 'BtnBuyTank');
     assert.equal(dialog.isVisible(), true);
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
     await waitForIdle(bundle.controller);
-    aq.render(bundle.controller.getState());
-    assert.ok(BigInt(bundle.controller.getState().player!.gold) < gPreTank);
+    const buyCmds = dispatched.slice(dBeforeBuyConfirm);
+    assert.equal(buyCmds.length, 1);
+    assert.deepEqual(buyCmds[0], { type: 'BUY_TANK', typeId: 'tank.basic', slot: 0 });
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreTank - 30n);
+    assert.equal(bundle.controller.getState().tanks.length, 1);
+    const ownedTank = bundle.controller.getState().tanks[0];
+    assert.equal(ownedTank.typeId, 'tank.basic');
+    const ownedTankId = ownedTank.id;
 
-    // 6. CollectionPanel: encyclopedia card info + records history Chinese titles zero JSON
+    // Step catalog to tank.premium ('豪华淡水缸', upgradeFromIds=['tank.basic'], price=100)
+    aq.render(bundle.controller.getState());
+    let steppedToPremium = false;
+    for (let i = 0; i < 6; i += 1) {
+      if (readLabel(aq.node, 'AquariumCatalogCard_Title').includes('豪华淡水缸')) {
+        steppedToPremium = true;
+        break;
+      }
+      clickBtn(aq.node, 'BtnNextTankCat');
+    }
+    assert.equal(steppedToPremium, true, 'Must reach tank.premium (豪华淡水缸) in catalog');
+    assert.equal(getBtnInteractable(aq.node, 'BtnUpgradeTank'), true, 'BtnUpgradeTank MUST be interactable for owned tank.basic -> tank.premium');
+
+    const gPreUpgrade = BigInt(bundle.controller.getState().player!.gold);
+    const dBeforeUpgCancel = dispatched.length;
+    clickBtn(aq.node, 'BtnUpgradeTank');
+    assert.equal(dialog.isVisible(), true);
+    const upgSnap = dialog.getSnapshot();
+    assert.ok(
+      upgSnap.body.includes('豪华淡水缸') && upgSnap.body.includes('100'),
+      `Upgrade modal must quote target tank & exact price (got: ${upgSnap.body})`
+    );
+    clickBtn(dialog.overlay, 'BtnDialogCancel');
+    assert.equal(dispatched.length, dBeforeUpgCancel, 'Canceling upgrade must dispatch 0 commands');
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreUpgrade);
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.basic');
+
+    const dBeforeUpgConfirm = dispatched.length;
+    clickBtn(aq.node, 'BtnUpgradeTank');
+    assert.equal(dialog.isVisible(), true);
+    clickBtn(dialog.overlay, 'BtnDialogConfirm');
+    await waitForIdle(bundle.controller);
+    const upgCmds = dispatched.slice(dBeforeUpgConfirm);
+    assert.equal(upgCmds.length, 1, 'Upgrade confirm must dispatch exactly 1 command');
+    assert.deepEqual(upgCmds[0], {
+      type: 'UPGRADE_TANK',
+      tankId: ownedTankId,
+      typeId: 'tank.premium',
+    });
+    assert.equal(BigInt(bundle.controller.getState().player!.gold), gPreUpgrade - 100n);
+    assert.equal(bundle.controller.getState().tanks[0].id, ownedTankId);
+    assert.equal(bundle.controller.getState().tanks[0].typeId, 'tank.premium');
+    assert.equal(bundle.controller.getState().tanks[0].totalSpace, '20');
+
+    // 6. CollectionPanel: encyclopedia card info (0 cmds) + records history Chinese titles zero JSON (0 cmds)
     col.render(bundle.controller.getState());
+    const dCol0 = dispatched.length;
     clickBtn(col.node, 'ColEncCard_0');
     assert.equal(dialog.isVisible(), true);
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
@@ -770,17 +886,19 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     assert.equal(dialog.isVisible(), true);
     assert.ok(!dialog.getSnapshot().body.includes('{"'), 'Record history must not leak raw JSON');
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
+    assert.equal(dispatched.length, dCol0);
 
     // 7. AdsPanel: beginner tips info (0 cmds)
     ads.render(bundle.controller.getState());
-    const cTips = cmdCount;
+    const dTips = dispatched.length;
     clickBtn(ads.node, 'BtnGuideTips');
     assert.equal(dialog.isVisible(), true);
     clickBtn(dialog.overlay, 'BtnDialogConfirm');
-    assert.equal(cmdCount, cTips);
+    assert.equal(dispatched.length, dTips);
 
-    // 8. SaveAndReportsPanel: delete cancel clears challenge safely
+    // 8. SaveAndReportsPanel: delete cancel clears challenge safely (0 cmds)
     rep.render(bundle.controller.getState());
+    const dDel = dispatched.length;
     clickBtn(rep.node, 'BtnSaveRequestDelete');
     await waitForIdle(bundle.controller);
     assert.equal(dialog.isVisible(), true);
@@ -788,6 +906,7 @@ describe('FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-
     clickBtn(dialog.overlay, 'BtnDialogCancel');
     await waitForIdle(bundle.controller);
     assert.equal(bundle.controller.getState().activeDeleteChallenge, null);
+    assert.equal(dispatched.length, dDel);
 
     // 9. Clean teardown & disposed safety
     wh.dispose();
