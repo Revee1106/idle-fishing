@@ -2443,3 +2443,33 @@ Step 2 修正版、GAP-04、
 - **写入及交付**　沿用[原白名单](https://github.com/Revee1106/idle-fishing/blob/4e97fc876c17c94d6bb7882f61c031b0c267066d/reports/frontend/FE-UI-002/TASK.md#L1768-L1772)和[交付与停止规则](https://github.com/Revee1106/idle-fishing/blob/4e97fc876c17c94d6bb7882f61c031b0c267066d/reports/frontend/FE-UI-002/TASK.md#L1651-L1654)。禁止改源码、仓库测试、视觉交互、美术、规则、引擎、公共契约、存储协议、依赖、Git 配置、属性、忽略标记、工程配置、构建及校验工具、原记录、旧证据及原始产物。仅由 Helium 在规范分支 `reports/frontend/FE-UI-002/` 追加 TASK.md 事件，提交 B4-R2-REPORT.md、evidence/b4/r2/ 下脱敏证据与 SHA256SUMS.txt。追加 DELIVERY-B4-R2-01，列七次停机、偏差和勘误、逐项用量、首版调用链、v2 指纹与静态复核、结果及缺口。原件留机，私有路径、账号、AppID、凭据、会话原文、索引备份、存档、缓存与包体不入库。逐笔普通提交、非强推，独立重读远端 HEAD、单父、全部路径和内容，按远端 Git blob 逐项复算 SHA-256。无需离线包。
 
 **状态**　本笔推送及独立读回通过后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，先开放接手准备和 HANDOFF-B4-R2-07 登记。原机本次接手、核实、静态复核、v2 及后续各项均 NOT_RUN。全部必验和远端证据核验通过后才可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停。撤销、缩权、替代或交付立即停止相应权限。恢复、扩权、增次、变更候选或换人须另行确认并归档。BE-010 继续暂停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## HANDOFF-B4-R2-07 · 2026-12-27 16:40 Asia/Taipei（FE-UI-002-B4-R2 依据 B4-R2-AUTH-08 正式续接登记）
+
+- **任务 ID**：`FE-UI-002-B4-R2`（依据 `OWNER-B4-R2-PRECHECK-07 / B4-R2-AUTH-08`，沿用 `AUTH-06`、`AUTH-07` 全部纪律；零源码/仓库测试/美术/Git 配置/属性/忽略标记/校验器/构建产物改动，零新增构建、`tsc`、八组自动化、`Step 2` 修正版、`GAP-04` 或 35 路径 `git add`，禁止方案 2）。
+- **正式双阶段模型分工（`ROLE-B4-R2-02`）**：
+  - 规划及完整静态复核模型：`gemini-4-neon-high`（本轮规划阶段零终端操作、零工程读取、零文件写入；将在 Helium 编写完成 `phase4_pre_verify_inputs_v2.mjs` 后依据所供材料完成全脚本静态复核并确认版本指纹）；
+  - 执行、读取、编写、取证、报告及 Git 提交模型：`gemini-helium-high`（自本轮首条准备命令 `git fetch origin` 起独占终端操作、工程读取、接手登记、只读核实、脚本编写、单次预核及后续验收交付）；
+  - 宿主机：Windows 11 Pro x64（已脱敏机名与盘符）；原连续会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`；负责人已核对选型，额度可用，精确余额 `UNKNOWN`。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；参与设计、实施、修改者及主控不得独审本候选。
+- **PM-002 §5 负责人确认依据**：直接引用 `cc64daec8fd73556dce792c12ecac77556194fff` §1 授权原文：负责人确认自 `4e97fc876c17c94d6bb7882f61c031b0c267066d` 至本次主控登记及原机续接，除已披露偏差、待归档证据、本次裁决授权及登记外未同步事项为 `NONE`。
+- **固定基线与远端核验（全部由 `gemini-helium-high` 逐条单一原生命令核实，退出码均为 `0`）**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已核验 `45` 个远端 heads）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已完整只读恢复 `PROJECT_CONTEXT.md`，未接截断管道）。
+  - 规范分支 `origin/dev/fe-ui-002` 授权起点：`cc64daec8fd73556dce792c12ecac77556194fff`（单父 `4e97fc876c17c94d6bb7882f61c031b0c267066d` `B4-R2-BLOCK-07 / B4-R2-PRECHECK-07` ← `9497a83a83415995d78a499ff944407763ccccd9` `HANDOFF-B4-R2-06`）。
+  - `HANDOFF-B4-R2-06..AUTH-08` 差异核实：仅 `reports/frontend/FE-UI-002/TASK.md`（`+132/-0`）。
+  - 固定源码与测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`；固定候选根 tree：`e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`；冻结依赖：BE-009 `03c64fc6e1057c9cee8c813450d1b43b447384f4`；UI-001 第一版 `027fe25b21d6c136c1bcf1c93102bc01a612556f`。
+  - 规范工作区已干净安全快进至 `cc64daec8fd73556dce792c12ecac77556194fff`（0 staged/unstaged/untracked，0 stash，未合并 `main`，未改动任何 Git 配置/属性/忽略标记，未在隔离复核树快进、切分支或提交）。
+- **锁定工具链与工作树分工**：Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。规范工作区仅用于登记与交付；现有 `idle-fishing-fe-ui-002-b4-r2-verify-auth06` 分离复核树仅用于只读预核及四目标产物复核（禁止提交/推送）；失败复核树、LF 测试树、原运行目录与原始 `T1` 均原样保全。
+- **历次停机、历史偏差及勘误（原样保留，不追认）**：
+  - 七次停机：`BLOCK-01`（R2 初始探针）、`BLOCK-02`（开发期超次及生成错误自动唤醒）、`BLOCK-03`（GAP-04 `run1..6` 未停报、失败树重建退出 1 后继续、首次 `wx-v1-dev` 校验 `OVERALL: FAIL`）、`BLOCK-04`（`AUTH-04` 四次非零退出及失败后继续）、`BLOCK-05`（`AUTH-05` 准备三组命令与规划阶段终端调用偏差）、`BLOCK-06`（`AUTH-06` 35 份 LF 文件恢复后 `status --porcelain` 报 35 条 ` M`，及随后 Case 2 只读排查时序偏差）、`BLOCK-07`（`AUTH-07 §5.1` 首版 `phase4_pre_verify_inputs.mjs` 未先读取 `build.mjs` 输入摘要定义即手拼总摘要，退出 `1`，此后立即停报零追加动作）。
+  - `GAP-04` 指纹勘误（更正 `HANDOFF-B4-R2-06` 笔误）：固定脚本 `run_gap04_same_domain_late_receipt.mjs` SHA-256 为 `cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154`；`AUTH-06` 受控结果 JSON SHA-256 为 `c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff`；旧 `run7` 结果 JSON SHA-256 为 `2487ab113fdc02f3c26ae599f7d1c342d0c11fa6783efee4dbd07c49f66b8e2a`（保留原地覆盖后恢复之原件隔离偏差）。
+- **已用、待核与本轮权限边界**：
+  - 独立 `tsc`、原八组自动化及其子集、四目标构建：新增额度 `0`（禁止调用）；
+  - Step 2 修正版日志审计：已用 `1/1`（PASS，禁止再跑）；
+  - 固定 GAP-04 同域脚本：已用 `1/1`（PASS，禁止再跑）；
+  - 隔离复核树精确 35 路径 `git add -- ...`（`AUTH-07 §4.2`）：已用 `1/1`（PASS，禁止再执行）；
+  - `phase4_pre_verify_inputs_v2.mjs` 仓库外单次预核：`0/1`（须待 `§3` 通过、复用原 6 函数编写完成并经 `gemini-4-neon-high` 完整静态复核通过后方可由 Helium 执行一次）；
+  - 既有四目标产物正式复核（`wx-v1-dev` 补核、`web-mobile-fe003-dev` / `web-mobile` / `wechatgame` 首次复核）：**待核**（将在 `§3.3` 完成首版调用链与顶层加载取证、逐项确认 `0/1` 未消耗后方可沿用）；
+  - 仓库写入白名单：仅限规范分支 `reports/frontend/FE-UI-002/`。
+- **执行与停止纪律**：严格遵守 `AUTH-06 §3`、`AUTH-07 §2` 及 `AUTH-08 §2`，每次仅派发一条原生命令，完整分存 stdout/stderr 并检查退出码及后置条件；任何新失败、异常、冲突、权限或用量不明、路由不符或证据不足即刻停报（不再追加命令、读取、修补、回滚或重试）。
+- **待办顺序**：`AUTH-08 §3` 只读核实（首版脚本调用链与顶层行为、四目标 `0/1` 确认、复核树/35 文件/索引前后记录、`GAP-04` 18 份原件及指纹勘误） → `AUTH-08 §4` 核实原函数导出与结构后编写 `phase4_pre_verify_inputs_v2.mjs` → 交 `gemini-4-neon-high` 全脚本静态复核并确认 SHA-256 → 切回 Helium 单次执行 v2 → `§5` 严格串行四目标 `--out` 正式复核 → Web `GAP-06` 与微信 `T1 / T1-work / 负责人改 appid / T2 / T3 / 三尺寸 / T3-POST` → `B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01` 及远端 Git blob SHA-256 逐项复算。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
