@@ -1,0 +1,38 @@
+{
+  "schema": "b4-r2-auth07-sec3-readonly-audit-v1",
+  "generatedAtUtc": "2026-12-27T08:17:00.000Z",
+  "auth07HeadSha": "b8b5dc4faf6ba3fa54436f4a542f1a11b84c7e00",
+  "handoff06Sha": "9497a83a83415995d78a499ff944407763ccccd9",
+  "replayedOldCommands": false,
+  "reranStep2OrGap04": false,
+  "inheritedFormalVerifierQuotas": {
+    "wxV1DevSupplementVerify": { "used": 0, "limit": 1, "remaining": 1, "confirmedBy": "transcript.jsonl 1961-2215 zero calls to wx-v1-dev/verify.mjs since AUTH-03 step 1951" },
+    "webMobileFe003DevFirstVerify": { "used": 0, "limit": 1, "remaining": 1, "confirmedBy": "transcript_full.jsonl 1968/1972/1974 + transcript.jsonl 1975-2215 zero calls to verify-build-artifacts.mjs" },
+    "webMobileFirstVerify": { "used": 0, "limit": 1, "remaining": 1, "confirmedBy": "transcript_full.jsonl 1968/1972/1974 + transcript.jsonl 1975-2215 zero calls to verify-build-artifacts.mjs" },
+    "wechatgameFirstVerify": { "used": 0, "limit": 1, "remaining": 1, "confirmedBy": "transcript_full.jsonl 1968/1972/1974 + transcript.jsonl 1975-2215 zero calls to verify-build-artifacts.mjs" }
+  },
+  "alreadyConsumedQuotas": {
+    "step2AuditV2": { "used": 1, "limit": 1, "remaining": 0, "status": "PASS", "exitCode": 0, "scriptSha256": "b9d5d7e0d8829f8854c7d518863b71276784a99af838c2aed0c683012ae4f3a8" },
+    "gap04FixedScriptAuth06": { "used": 1, "limit": 1, "remaining": 0, "status": "PASS", "exitCode": 0, "scriptSha256": "cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154", "freshOutputSha256": "c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff" },
+    "tscEightSuitesFourBuilds": { "newQuotaAllowed": 0, "usedInAuth04To07": 0 }
+  },
+  "gap04Run7PreservationAudit": {
+    "manifestPath": "scratch/b4-r2-auth06/preserved-run7/preserved-run7-sha256.json",
+    "backedUpFileCount": 18,
+    "backedUpAtUtc": "2026-12-27T07:35:47.412Z",
+    "run7JsonOriginalBytes": 6296,
+    "run7JsonOriginalSha256": "2487ab113fdc02f3c26ae599f7d1c342d0c11fa6783efee4dbd07c49f66b8e2a",
+    "freshJsonBytes": 6297,
+    "freshJsonSha256": "c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff",
+    "freshJsonTimestampUtc": "2026-12-27T07:36:02.235Z",
+    "freshJsonIndependentFromRun7": true,
+    "oldDirOverwriteDeviationDisclosure": "Because run_gap04_same_domain_late_receipt.mjs (fixed unmodified SHA-256 cdabcb9c...) hardcodes OUT_DIR to scratch/b4-r2-auth03/gap04 and STAGE_DIR to b4-r2-auth03-scripts/gap04, the single controlled run overwrote gap04-same-domain-late-receipt.json and STAGE_DIR compiled/source files in place after the 18-file pre-backup; phase4_archive_gap04.mjs then archived the fresh JSON to scratch/b4-r2-auth06/gap04/ and restored byte-identical run7 JSON (2487ab11...) back into auth03/gap04/. All 15 log files in auth03/gap04/ (run*.log) were NOT overwritten. STAGE_DIR was backed up before the run and remains preserved in preserved-run7/stage/. Disclosed transparently as an in-place-write-then-restore deviation (not concealed)."
+  },
+  "block06StopChronology": [
+    { "seq": 1, "stepIndex": "2195/2196", "utc": "2026-12-27T07:38:23Z..07:38:24Z", "role": "gemini-helium-high", "action": "git status --short on WT_NEW returned exit 0 with 35 ' M' lines (first detection of non-empty status)." },
+    { "seq": 2, "stepIndex": "2197/2198/2199", "utc": "2026-12-27T07:38:24Z..07:38:33Z", "role": "gemini-helium-high -> gemini-4-neon-high", "action": "System [plan review due] triggered immediately; handed back reporting the 35 ' M' lines without running any verifier." },
+    { "seq": 3, "stepIndex": "2201", "utc": "2026-12-27T07:38:33Z..07:39:01Z", "role": "gemini-4-neon-high", "action": "Plan review instructed checking verifier cleanliness lines + git diff --stat + git status --porcelain + git rev-parse HEAD (Case 2 gate) before stopping." },
+    { "seq": 4, "stepIndex": "2204-2214", "utc": "2026-12-27T07:39Z", "role": "gemini-helium-high", "action": "Executed read_file on verify.mjs & build-artifact-provenance.mjs, git diff --stat (0 content diff, 35 LF->CRLF warnings), git status --porcelain (35 ' M'), git rev-parse HEAD (dc171782), then entered plan mode and stopped without running any verifier or index command." }
+  ],
+  "chronologyDeviationNote": "Between first observing the 35 ' M' lines in step 2196 (after binary copy) and final stop report, read-only diagnostics (read_file on two verifier scripts, git diff --stat, git status --porcelain, git rev-parse HEAD) were executed under the plan-review Case 2 gate to confirm whether the 4 formal verifiers would fail. Zero verifier quotas were consumed and zero files/configs/index entries were altered. Disclosed transparently per AUTH-07 §3.3."
+}

@@ -1,0 +1,2269 @@
+{
+  "schema": "b4-r2-auth10-web-gap06-realtime-v1",
+  "testHostingNote": "TEST_HOSTING_ONLY_EXACT_GET_FAVICON_ICO_RETURNS_FAVICON_SOURCE_PNG",
+  "domain": "dev.fe003.b4r2.auth10.1798366696991",
+  "url": "http://127.0.0.1:18430/?domain=dev.fe003.b4r2.auth10.1798366696991",
+  "zeroClockOffset": true,
+  "zeroInjection": true,
+  "reportsCreated": [
+    {
+      "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+      "fishingMs": 6501,
+      "pausedMs": 0,
+      "lostMs": 0,
+      "xp": "175",
+      "goldIn": "72",
+      "successes": "3"
+    },
+    {
+      "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "fishingMs": 6600,
+      "pausedMs": 0,
+      "lostMs": 0,
+      "xp": "167",
+      "goldIn": "54",
+      "successes": "3"
+    },
+    {
+      "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+      "fishingMs": 5609,
+      "pausedMs": 0,
+      "lostMs": 0,
+      "xp": "133",
+      "goldIn": "0",
+      "successes": "2"
+    },
+    {
+      "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1",
+      "fishingMs": 5835,
+      "pausedMs": 0,
+      "lostMs": 0,
+      "xp": "227",
+      "goldIn": "100",
+      "successes": "3"
+    }
+  ],
+  "welcomeEventTimeline": [
+    {
+      "step": "cycle_1_after_show",
+      "wallIso": "2026-12-27T10:18:31.295Z",
+      "reportCount": 1,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1",
+      "visible": true,
+      "reportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+    },
+    {
+      "step": "cycle_2_after_show",
+      "wallIso": "2026-12-27T10:18:42.915Z",
+      "reportCount": 2,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+      "visible": true,
+      "reportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4"
+    },
+    {
+      "step": "cycle_3_after_show",
+      "wallIso": "2026-12-27T10:18:54.228Z",
+      "reportCount": 3,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "visible": true,
+      "reportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5"
+    },
+    {
+      "step": "cycle_4_after_show",
+      "wallIso": "2026-12-27T10:19:05.504Z",
+      "reportCount": 4,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+      "visible": true,
+      "reportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9"
+    },
+    {
+      "step": "post_reload",
+      "wallIso": "2026-12-27T10:19:14.387Z",
+      "reportCount": 5,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+      "visible": false,
+      "reportId": null
+    },
+    {
+      "step": "dup_show_after_1",
+      "wallIso": "2026-12-27T10:19:15.874Z",
+      "reportCount": 5,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+      "visible": false,
+      "reportId": null
+    },
+    {
+      "step": "dup_show_after_2",
+      "wallIso": "2026-12-27T10:19:16.929Z",
+      "reportCount": 5,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+      "visible": false,
+      "reportId": null
+    },
+    {
+      "step": "single_new_report_pop",
+      "wallIso": "2026-12-27T10:19:27.995Z",
+      "reportCount": 6,
+      "topReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+      "visible": true,
+      "reportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14"
+    },
+    {
+      "step": "after_welcome_ack",
+      "wallIso": "2026-12-27T10:19:28.954Z",
+      "visible": false
+    }
+  ],
+  "preReload": {
+    "label": "pre_reload_stopped",
+    "wallIso": "2026-12-27T10:19:08.424Z",
+    "monoMs": 50991,
+    "monoDeltaMs": 512,
+    "route": "home",
+    "tickCount": 30,
+    "revision": "67",
+    "physicalRev": "31",
+    "persistenceStatus": "READY",
+    "identity": {
+      "gen": "1",
+      "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+    },
+    "runState": "RUNNING",
+    "reportCount": 4,
+    "orderedReportIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+    ],
+    "panelReportCount": 0,
+    "selectedReportId": null,
+    "selectedDetailSnapshot": null,
+    "reportPageIndex": 0,
+    "reportStaleResetCount": 0,
+    "welcomeVisible": false,
+    "welcomeReportId": null,
+    "dialogVisible": false,
+    "gold": "539",
+    "level": "6",
+    "xpInLevel": "112",
+    "invCount": 8,
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "reusableBaits": [],
+    "fishIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+    ],
+    "saveSlotSummary": {
+      "slotCount": 3,
+      "slotKeys": [
+        "save_slot_0.json",
+        "save_slot_1.json",
+        "save_slot_2.json"
+      ],
+      "selectedSlotKey": "save_slot_0.json",
+      "bestRev": "31",
+      "envKeys": [
+        "epoch",
+        "format",
+        "magic",
+        "payload",
+        "revision",
+        "sha256"
+      ],
+      "payloadType": "string",
+      "stateTopKeys": [
+        "achievements",
+        "ads",
+        "allocated",
+        "archives",
+        "baitStock",
+        "claims",
+        "clock",
+        "cosmetics",
+        "cursorMs",
+        "discoveredPositions",
+        "discoveries",
+        "discoveryLog",
+        "environment",
+        "fish",
+        "fishing",
+        "freeResetsUsed",
+        "gold",
+        "lastClientCommandSeq",
+        "lastCommandReceipt",
+        "ledger"
+      ],
+      "stateFishCount": 8
+    },
+    "fishParseError": null,
+    "fishingEnabled": false,
+    "baitStock": {
+      "bait.consumable": "5"
+    },
+    "nextSeq": "4"
+  },
+  "postReloadPersistence": {
+    "label": "post_reload_persistence",
+    "wallIso": "2026-12-27T10:19:14.387Z",
+    "monoMs": 5955,
+    "monoDeltaMs": 541,
+    "route": "home",
+    "tickCount": 5,
+    "revision": "72",
+    "physicalRev": "36",
+    "persistenceStatus": "READY",
+    "identity": {
+      "gen": "1",
+      "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+    },
+    "runState": "RUNNING",
+    "reportCount": 5,
+    "orderedReportIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+    ],
+    "panelReportCount": 0,
+    "selectedReportId": null,
+    "selectedDetailSnapshot": null,
+    "reportPageIndex": 0,
+    "reportStaleResetCount": 0,
+    "welcomeVisible": false,
+    "welcomeReportId": null,
+    "dialogVisible": false,
+    "gold": "539",
+    "level": "6",
+    "xpInLevel": "112",
+    "invCount": 8,
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "reusableBaits": [],
+    "fishIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+    ],
+    "saveSlotSummary": {
+      "slotCount": 3,
+      "slotKeys": [
+        "save_slot_0.json",
+        "save_slot_1.json",
+        "save_slot_2.json"
+      ],
+      "selectedSlotKey": "save_slot_2.json",
+      "bestRev": "36",
+      "envKeys": [
+        "epoch",
+        "format",
+        "magic",
+        "payload",
+        "revision",
+        "sha256"
+      ],
+      "payloadType": "string",
+      "stateTopKeys": [
+        "achievements",
+        "ads",
+        "allocated",
+        "archives",
+        "baitStock",
+        "claims",
+        "clock",
+        "cosmetics",
+        "cursorMs",
+        "discoveredPositions",
+        "discoveries",
+        "discoveryLog",
+        "environment",
+        "fish",
+        "fishing",
+        "freeResetsUsed",
+        "gold",
+        "lastClientCommandSeq",
+        "lastCommandReceipt",
+        "ledger"
+      ],
+      "stateFishCount": 8
+    },
+    "fishParseError": null,
+    "fishingEnabled": false,
+    "baitStock": {
+      "bait.consumable": "5"
+    },
+    "nextSeq": "4"
+  },
+  "controlledDuplicateShow": {
+    "note": "Dev harness triggerPlatformShow() without prior HIDE (separate from real shell lifecycle)",
+    "beforeShow": {
+      "label": "dup_show_before",
+      "wallIso": "2026-12-27T10:19:14.841Z",
+      "monoMs": 6408,
+      "monoDeltaMs": 434,
+      "route": "home",
+      "tickCount": 7,
+      "revision": "74",
+      "physicalRev": "36",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 5,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 0,
+      "selectedReportId": null,
+      "selectedDetailSnapshot": null,
+      "reportPageIndex": 0,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "539",
+      "level": "6",
+      "xpInLevel": "112",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_2.json",
+        "bestRev": "36",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "4"
+    },
+    "afterShow1": {
+      "label": "dup_show_after_1",
+      "wallIso": "2026-12-27T10:19:15.874Z",
+      "monoMs": 7441,
+      "monoDeltaMs": 1467,
+      "route": "home",
+      "tickCount": 11,
+      "revision": "78",
+      "physicalRev": "36",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 5,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 0,
+      "selectedReportId": null,
+      "selectedDetailSnapshot": null,
+      "reportPageIndex": 0,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "539",
+      "level": "6",
+      "xpInLevel": "112",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_2.json",
+        "bestRev": "36",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "4"
+    },
+    "afterShow2": {
+      "label": "dup_show_after_2",
+      "wallIso": "2026-12-27T10:19:16.929Z",
+      "monoMs": 8496,
+      "monoDeltaMs": 2522,
+      "route": "home",
+      "tickCount": 15,
+      "revision": "82",
+      "physicalRev": "36",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 5,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 0,
+      "selectedReportId": null,
+      "selectedDetailSnapshot": null,
+      "reportPageIndex": 0,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "539",
+      "level": "6",
+      "xpInLevel": "112",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_2.json",
+        "bestRev": "36",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "4"
+    },
+    "zeroNewReports": true,
+    "zeroWelcomePopup": true
+  },
+  "singleNewReportPromptCheck": {
+    "label": "single_new_report_pop",
+    "wallIso": "2026-12-27T10:19:27.995Z",
+    "monoMs": 19562,
+    "monoDeltaMs": 834,
+    "route": "home",
+    "tickCount": 24,
+    "revision": "99",
+    "physicalRev": "42",
+    "persistenceStatus": "READY",
+    "identity": {
+      "gen": "1",
+      "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+    },
+    "runState": "RUNNING",
+    "reportCount": 6,
+    "orderedReportIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+    ],
+    "panelReportCount": 0,
+    "selectedReportId": null,
+    "selectedDetailSnapshot": null,
+    "reportPageIndex": 0,
+    "reportStaleResetCount": 0,
+    "welcomeVisible": true,
+    "welcomeReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+    "dialogVisible": false,
+    "gold": "586",
+    "level": "6",
+    "xpInLevel": "253",
+    "invCount": 8,
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "reusableBaits": [],
+    "fishIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+    ],
+    "saveSlotSummary": {
+      "slotCount": 3,
+      "slotKeys": [
+        "save_slot_0.json",
+        "save_slot_1.json",
+        "save_slot_2.json"
+      ],
+      "selectedSlotKey": "save_slot_2.json",
+      "bestRev": "42",
+      "envKeys": [
+        "epoch",
+        "format",
+        "magic",
+        "payload",
+        "revision",
+        "sha256"
+      ],
+      "payloadType": "string",
+      "stateTopKeys": [
+        "achievements",
+        "ads",
+        "allocated",
+        "archives",
+        "baitStock",
+        "claims",
+        "clock",
+        "cosmetics",
+        "cursorMs",
+        "discoveredPositions",
+        "discoveries",
+        "discoveryLog",
+        "environment",
+        "fish",
+        "fishing",
+        "freeResetsUsed",
+        "gold",
+        "lastClientCommandSeq",
+        "lastCommandReceipt",
+        "ledger"
+      ],
+      "stateFishCount": 8
+    },
+    "fishParseError": null,
+    "fishingEnabled": true,
+    "baitStock": {
+      "bait.consumable": "5"
+    },
+    "nextSeq": "5"
+  },
+  "afterWelcomeAckVisible": false,
+  "preClickOrderedReportIds": [
+    "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+    "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+    "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+    "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+    "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+    "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+  ],
+  "expectedFourthReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+  "actualAfterFirstNextId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+  "firstClickHitFourth": true,
+  "stoppedReadingSamples": [
+    {
+      "label": "stopped_0",
+      "wallIso": "2026-12-27T10:19:33.509Z",
+      "monoMs": 25077,
+      "monoDeltaMs": 576,
+      "route": "reports",
+      "tickCount": 44,
+      "revision": "121",
+      "physicalRev": "43",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "43",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "6"
+    },
+    {
+      "label": "stopped_1",
+      "wallIso": "2026-12-27T10:19:36.291Z",
+      "monoMs": 27859,
+      "monoDeltaMs": 3357,
+      "route": "reports",
+      "tickCount": 55,
+      "revision": "132",
+      "physicalRev": "43",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "43",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "6"
+    },
+    {
+      "label": "stopped_2",
+      "wallIso": "2026-12-27T10:19:39.068Z",
+      "monoMs": 30635,
+      "monoDeltaMs": 6134,
+      "route": "reports",
+      "tickCount": 66,
+      "revision": "143",
+      "physicalRev": "43",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "43",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "6"
+    },
+    {
+      "label": "stopped_3",
+      "wallIso": "2026-12-27T10:19:41.826Z",
+      "monoMs": 33393,
+      "monoDeltaMs": 8892,
+      "route": "reports",
+      "tickCount": 77,
+      "revision": "154",
+      "physicalRev": "43",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "43",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "6"
+    },
+    {
+      "label": "stopped_4",
+      "wallIso": "2026-12-27T10:19:44.615Z",
+      "monoMs": 36183,
+      "monoDeltaMs": 11681,
+      "route": "reports",
+      "tickCount": 88,
+      "revision": "165",
+      "physicalRev": "43",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "43",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "6"
+    },
+    {
+      "label": "stopped_5",
+      "wallIso": "2026-12-27T10:19:47.395Z",
+      "monoMs": 38962,
+      "monoDeltaMs": 14461,
+      "route": "reports",
+      "tickCount": 99,
+      "revision": "176",
+      "physicalRev": "43",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "43",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": false,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "6"
+    }
+  ],
+  "stoppedMonoSpanMs": 13885,
+  "stoppedTickDelta": 55,
+  "stoppedRevDelta": "55",
+  "stoppedNextSeqDelta": "0",
+  "stoppedAllPinnedToFourth": true,
+  "stoppedDetailStable": true,
+  "stoppedAssetsStable": true,
+  "activeReadingSamples": [
+    {
+      "label": "active_0",
+      "wallIso": "2026-12-27T10:19:49.305Z",
+      "monoMs": 40872,
+      "monoDeltaMs": 571,
+      "route": "reports",
+      "tickCount": 104,
+      "revision": "183",
+      "physicalRev": "44",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "613",
+      "level": "7",
+      "xpInLevel": "16",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_1.json",
+        "bestRev": "44",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": true,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "7"
+    },
+    {
+      "label": "active_1",
+      "wallIso": "2026-12-27T10:19:52.139Z",
+      "monoMs": 43707,
+      "monoDeltaMs": 3406,
+      "route": "reports",
+      "tickCount": 115,
+      "revision": "194",
+      "physicalRev": "44",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "640",
+      "level": "7",
+      "xpInLevel": "78",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_1.json",
+        "bestRev": "44",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": true,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "7"
+    },
+    {
+      "label": "active_2",
+      "wallIso": "2026-12-27T10:19:54.917Z",
+      "monoMs": 46484,
+      "monoDeltaMs": 6183,
+      "route": "reports",
+      "tickCount": 124,
+      "revision": "204",
+      "physicalRev": "45",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "719",
+      "level": "7",
+      "xpInLevel": "244",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_2.json",
+        "bestRev": "45",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": true,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "7"
+    },
+    {
+      "label": "active_3",
+      "wallIso": "2026-12-27T10:19:57.713Z",
+      "monoMs": 49280,
+      "monoDeltaMs": 8979,
+      "route": "reports",
+      "tickCount": 135,
+      "revision": "215",
+      "physicalRev": "45",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "737",
+      "level": "7",
+      "xpInLevel": "294",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_2.json",
+        "bestRev": "45",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": true,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "7"
+    },
+    {
+      "label": "active_4",
+      "wallIso": "2026-12-27T10:20:00.478Z",
+      "monoMs": 52045,
+      "monoDeltaMs": 11744,
+      "route": "reports",
+      "tickCount": 143,
+      "revision": "224",
+      "physicalRev": "46",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "785",
+      "level": "8",
+      "xpInLevel": "42",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "46",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": true,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "7"
+    },
+    {
+      "label": "active_5",
+      "wallIso": "2026-12-27T10:20:03.274Z",
+      "monoMs": 54841,
+      "monoDeltaMs": 14540,
+      "route": "reports",
+      "tickCount": 154,
+      "revision": "235",
+      "physicalRev": "46",
+      "persistenceStatus": "READY",
+      "identity": {
+        "gen": "1",
+        "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+      },
+      "runState": "RUNNING",
+      "reportCount": 6,
+      "orderedReportIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+      ],
+      "panelReportCount": 6,
+      "selectedReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "selectedDetailSnapshot": {
+        "id": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+        "fishingMs": 6600,
+        "pausedMs": 0,
+        "lostMs": 0,
+        "successes": "3",
+        "xp": "167",
+        "goldIn": "54",
+        "goldOut": "0"
+      },
+      "reportPageIndex": 1,
+      "reportStaleResetCount": 0,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "gold": "799",
+      "level": "8",
+      "xpInLevel": "87",
+      "invCount": 8,
+      "rods": [
+        "rod.basic"
+      ],
+      "lines": [
+        "line.basic"
+      ],
+      "reusableBaits": [],
+      "fishIds": [
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+        "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+      ],
+      "saveSlotSummary": {
+        "slotCount": 3,
+        "slotKeys": [
+          "save_slot_0.json",
+          "save_slot_1.json",
+          "save_slot_2.json"
+        ],
+        "selectedSlotKey": "save_slot_0.json",
+        "bestRev": "46",
+        "envKeys": [
+          "epoch",
+          "format",
+          "magic",
+          "payload",
+          "revision",
+          "sha256"
+        ],
+        "payloadType": "string",
+        "stateTopKeys": [
+          "achievements",
+          "ads",
+          "allocated",
+          "archives",
+          "baitStock",
+          "claims",
+          "clock",
+          "cosmetics",
+          "cursorMs",
+          "discoveredPositions",
+          "discoveries",
+          "discoveryLog",
+          "environment",
+          "fish",
+          "fishing",
+          "freeResetsUsed",
+          "gold",
+          "lastClientCommandSeq",
+          "lastCommandReceipt",
+          "ledger"
+        ],
+        "stateFishCount": 8
+      },
+      "fishParseError": null,
+      "fishingEnabled": true,
+      "baitStock": {
+        "bait.consumable": "5"
+      },
+      "nextSeq": "7"
+    }
+  ],
+  "activeMonoSpanMs": 13969,
+  "activeTickDelta": 50,
+  "activeRevDelta": "52",
+  "activeNextSeqDelta": "0",
+  "activeAllPinnedToFourth": true,
+  "activeDetailStable": true,
+  "fifthReportWelcomeCheck": {
+    "label": "after_final_report_pop",
+    "wallIso": "2026-12-27T10:20:12.654Z",
+    "monoMs": 64222,
+    "monoDeltaMs": 960,
+    "route": "home",
+    "tickCount": 161,
+    "revision": "248",
+    "physicalRev": "51",
+    "persistenceStatus": "READY",
+    "identity": {
+      "gen": "1",
+      "epoch": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc"
+    },
+    "runState": "RUNNING",
+    "reportCount": 7,
+    "orderedReportIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:26",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:14",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:13",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:9",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:1"
+    ],
+    "panelReportCount": 0,
+    "selectedReportId": null,
+    "selectedDetailSnapshot": null,
+    "reportPageIndex": 0,
+    "reportStaleResetCount": 0,
+    "welcomeVisible": true,
+    "welcomeReportId": "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:report:26",
+    "dialogVisible": false,
+    "gold": "942",
+    "level": "8",
+    "xpInLevel": "372",
+    "invCount": 8,
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "reusableBaits": [],
+    "fishIds": [
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:1",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:2",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:3",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:4",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:5",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:6",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:7",
+      "176fb1e5-bbfe-4bf5-aa43-9c29c56819fc:fish:8"
+    ],
+    "saveSlotSummary": {
+      "slotCount": 3,
+      "slotKeys": [
+        "save_slot_0.json",
+        "save_slot_1.json",
+        "save_slot_2.json"
+      ],
+      "selectedSlotKey": "save_slot_2.json",
+      "bestRev": "51",
+      "envKeys": [
+        "epoch",
+        "format",
+        "magic",
+        "payload",
+        "revision",
+        "sha256"
+      ],
+      "payloadType": "string",
+      "stateTopKeys": [
+        "achievements",
+        "ads",
+        "allocated",
+        "archives",
+        "baitStock",
+        "claims",
+        "clock",
+        "cosmetics",
+        "cursorMs",
+        "discoveredPositions",
+        "discoveries",
+        "discoveryLog",
+        "environment",
+        "fish",
+        "fishing",
+        "freeResetsUsed",
+        "gold",
+        "lastClientCommandSeq",
+        "lastCommandReceipt",
+        "ledger"
+      ],
+      "stateFishCount": 8
+    },
+    "fishParseError": null,
+    "fishingEnabled": true,
+    "baitStock": {
+      "bait.consumable": "5"
+    },
+    "nextSeq": "7"
+  },
+  "faviconObserved": true,
+  "faviconResponses": [
+    {
+      "wallIso": "2026-12-27T10:19:08.474Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:18430/favicon.ico",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "image/png",
+      "headers": {
+        "content-length": "5342",
+        "content-type": "image/png"
+      }
+    }
+  ],
+  "serverEvents": [
+    {
+      "event": "AUTH10_SERVER_READY",
+      "bind": "127.0.0.1",
+      "port": 18430,
+      "faviconBytes": 5342,
+      "faviconGitBlob": "f70f2c59f5eee60a5e1e5471ff66779464b8f5d2",
+      "faviconSha256": "077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9",
+      "note": "TEST_HOSTING_ONLY_EXACT_GET_FAVICON_ICO"
+    },
+    {
+      "tsUtc": "2026-12-27T10:18:17.554181+00:00",
+      "event": "auth10_favicon_exact_get",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 5342,
+      "note": "test_hosting_only;image/png;sha256=077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+    },
+    {
+      "tsUtc": "2026-12-27T10:19:08.472661+00:00",
+      "event": "auth10_favicon_exact_get",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 5342,
+      "note": "test_hosting_only;image/png;sha256=077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+    }
+  ],
+  "serverFaviconEvents": [
+    {
+      "tsUtc": "2026-12-27T10:18:17.554181+00:00",
+      "event": "auth10_favicon_exact_get",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 5342,
+      "note": "test_hosting_only;image/png;sha256=077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+    },
+    {
+      "tsUtc": "2026-12-27T10:19:08.472661+00:00",
+      "event": "auth10_favicon_exact_get",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 5342,
+      "note": "test_hosting_only;image/png;sha256=077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9"
+    }
+  ],
+  "httpErrorResponses": [],
+  "networkFailures": [],
+  "uncanceledNetworkFailures": [],
+  "networkResponseCount": 1114,
+  "runtimeExceptions": [],
+  "logErrors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "after_web_auth10_welcome_postcard.png",
+    "after_web_auth10_reports_page1.png",
+    "after_web_auth10_reports_4th_selected.png"
+  ],
+  "overall": "PASS"
+}

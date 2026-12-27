@@ -1,0 +1,95 @@
+{
+  "schema": "b4-r2-auth08-pre-verify-inputs-check-v2",
+  "generatedAtUtc": "2026-12-27T08:46:03.085Z",
+  "verifyWorktree": "<ISOLATED_VERIFY_WT>",
+  "repoRootExportedByBuildMjs": "<ISOLATED_VERIFY_WT>",
+  "wxTargetExportedByBuildMjs": "wechatgame-v1-dev",
+  "liveToolchainMeasured": {
+    "node": "v24.20.0",
+    "npm": "11.4.2",
+    "typescript": "5.9.3",
+    "typescriptCompilerSha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+    "cocosCreator": "3.8.8",
+    "cocosCreatorExePath": "<DEVTOOLS_DIR>",
+    "cocosCreatorExeSha256": "801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5",
+    "tsconfigHashes": {
+      "tsconfig.base.json": "4e3d1e2adfabaf434900bf9eadfc60c50afa225f17e322bd9fc350b4152fe73d",
+      "tsconfig.test.json": "b2bd56dd800abcf4f15abdd3d19b61de9cc2de7be7b6fc662f17a34647f34fd1",
+      "tsconfig.cocos-consumer.json": "b519ee9c4c4632b20d2aef44d4265bbf322a5a21fd7a50eb3407a655b8f09cd1"
+    }
+  },
+  "gitInfo": {
+    "ok": true,
+    "headSha": "dc171782c2bd8671d3c11e39568cfbb5cfb85471",
+    "branch": "HEAD",
+    "dirtyBuildInputPaths": [],
+    "cleanBuildInputs": true
+  },
+  "wxV1Dev": {
+    "liveMeasured": {
+      "inputFileCount": 739,
+      "inputMismatches": 0,
+      "combinedInputDigestSha256": "a0e58e8b5ae8857e921ccc2c657f01730e0bdba0e53caf23abff4350c2b5ba6c",
+      "stagingEntriesLength": 719,
+      "stagingFileCount": 719,
+      "stagingTotalBytes": 5714771,
+      "stagingBundleDigestSha256": "18b2bc4472c5ded2f2afa65164ab6914aab225fc3e2b2c6be5c5ccf1ec60ca4f"
+    },
+    "recordedExpected": {
+      "inputFileCount": 739,
+      "combinedInputDigestSha256": "a0e58e8b5ae8857e921ccc2c657f01730e0bdba0e53caf23abff4350c2b5ba6c",
+      "stagedAssetsFileCount": 719,
+      "stagedAssetsTotalBytes": 5714771,
+      "stagedAssetsBundleDigestSha256": "18b2bc4472c5ded2f2afa65164ab6914aab225fc3e2b2c6be5c5ccf1ec60ca4f"
+    },
+    "match": true
+  },
+  "otherTargets": {
+    "web-mobile-fe003-dev": {
+      "liveMeasured": {
+        "fileCount": 735,
+        "frontendBuildInputDigestSha256": "3d97a8e2675f68339e74026c796b9ee1fbf6b6a0cfb95df6ae7fb9a2f1e27929",
+        "buildConfigRelPath": "apps/game-client/build-configs/buildConfig_web-mobile_fe003_dev.json",
+        "buildConfigSha256": "5badee9fbb7d87716a509a925d0d65483397068f53ccd31f3d07b16f945ceafd"
+      },
+      "recordedExpected": {
+        "inputFileCount": 735,
+        "frontendBuildInputDigestSha256": "3d97a8e2675f68339e74026c796b9ee1fbf6b6a0cfb95df6ae7fb9a2f1e27929",
+        "buildConfigRelPath": "apps/game-client/build-configs/buildConfig_web-mobile_fe003_dev.json",
+        "buildConfigSha256": "5badee9fbb7d87716a509a925d0d65483397068f53ccd31f3d07b16f945ceafd"
+      },
+      "match": true
+    },
+    "web-mobile": {
+      "liveMeasured": {
+        "fileCount": 733,
+        "frontendBuildInputDigestSha256": "d9ca49daa4fbf04a0368c6bfc274223987c4c8bd742ef40f491756bf4e177e33",
+        "buildConfigRelPath": "apps/game-client/build-configs/buildConfig_web-mobile.json",
+        "buildConfigSha256": "7bf484668b8df05439411284e3fcc76434cd9e408cc38816a06f2dca5d897461"
+      },
+      "recordedExpected": {
+        "inputFileCount": 733,
+        "frontendBuildInputDigestSha256": "d9ca49daa4fbf04a0368c6bfc274223987c4c8bd742ef40f491756bf4e177e33",
+        "buildConfigRelPath": "apps/game-client/build-configs/buildConfig_web-mobile.json",
+        "buildConfigSha256": "7bf484668b8df05439411284e3fcc76434cd9e408cc38816a06f2dca5d897461"
+      },
+      "match": true
+    },
+    "wechatgame": {
+      "liveMeasured": {
+        "fileCount": 739,
+        "frontendBuildInputDigestSha256": "782490650bcb74335f1efe8634bce80b87a58b40ba0221b0393c60b2e17a3b3e",
+        "buildConfigRelPath": "apps/game-client/build-configs/buildConfig_wechatgame.json",
+        "buildConfigSha256": "dc949fc8a82ad8e1cc644f34d4d1400491a7e9c01d69b3c78620ea8271fb7650"
+      },
+      "recordedExpected": {
+        "inputFileCount": 739,
+        "frontendBuildInputDigestSha256": "782490650bcb74335f1efe8634bce80b87a58b40ba0221b0393c60b2e17a3b3e",
+        "buildConfigRelPath": "apps/game-client/build-configs/buildConfig_wechatgame.json",
+        "buildConfigSha256": "dc949fc8a82ad8e1cc644f34d4d1400491a7e9c01d69b3c78620ea8271fb7650"
+      },
+      "match": true
+    }
+  },
+  "overall": "PASS"
+}

@@ -1,0 +1,798 @@
+{
+  "schema": "b4-r2-pre-reval-log-audit-v2",
+  "generatedAtUtc": "2026-12-27T07:35:08.899Z",
+  "whitelistFixSummary": {
+    "v1Path": "<LOCAL_SCRATCH>",
+    "v1Sha256": "323104c943bffcae2e16df857359d7946d78a302bc8151865952a78612996d64",
+    "v2Path": "<LOCAL_SCRATCH>",
+    "v2Sha256": "b9d5d7e0d8829f8854c7d518863b71276784a99af838c2aed0c683012ae4f3a8",
+    "changes": [
+      "inputs.files[] field mapping fixed from (item.path || item.relPath, item.size) to (item.relativePath, item.bytes)",
+      "Added strict presence/type checks for buildRec.inputs.files array, non-empty string relativePath, non-negative integer bytes, and 64-hex sha256 (0 bytes treated as valid)",
+      "Added separate WT_ORIG vs build-record.json check alongside LF WT_TEST vs build-record.json check",
+      "Aligned failed wx-v1-dev.json field read to overallStatus / positiveStatus / negativeControlsStatus / static_artifact_checks",
+      "Output directed to scratch/b4-r2-auth06/audit/pre-reval-log-audit.json"
+    ]
+  },
+  "preserved": {
+    "wxBuildRecord": {
+      "path": "<RUN_DIR_REDACTED>",
+      "exists": true,
+      "size": 306889,
+      "sha256": "cfe5b72556425ee8fea65908ffd2788e4741bff7d3973903d96dc4d0bf9b9bb6"
+    },
+    "wxVerifyReport": {
+      "path": "<RUN_DIR_REDACTED>",
+      "exists": true,
+      "size": 4030,
+      "sha256": "142b4970f1d39c67ecb67c71aca5cdf4dd7cf21ae28193205ffb9673ad80a351"
+    },
+    "fe003RuntimeProvOrig": {
+      "path": "<REPO_WORKTREE>\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+      "exists": true,
+      "size": 57645,
+      "sha256": "6685cf65470706f71e60864cb60546b117cea6b2f5e9fd288d024ff356731bb0"
+    },
+    "fe003TrustedCacheOrig": {
+      "path": "<REPO_WORKTREE>\\apps\\game-client\\build\\fe003-trusted-build-cache.json",
+      "exists": true,
+      "size": 69097,
+      "sha256": "bdec3cdd56d19ee9047320bb38114a068f766b3009f230f8ec2c550eef73a09a"
+    },
+    "provWebDev": {
+      "path": "<REPO_WORKTREE>\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile-fe003-dev.json",
+      "exists": true,
+      "size": 127684,
+      "sha256": "72b78dd61a4aa0f552342b4fd7b9ce756475360221fc2dc13b11853872e3c090"
+    },
+    "provWebProd": {
+      "path": "<REPO_WORKTREE>\\apps\\game-client\\build\\fe003-artifact-provenance-web-mobile.json",
+      "exists": true,
+      "size": 127623,
+      "sha256": "8361fbaefe15f914e4e0a2c70fb075612812bc03ac9f4beae0b94edaf210dccf"
+    },
+    "provWechatProd": {
+      "path": "<REPO_WORKTREE>\\apps\\game-client\\build\\fe003-artifact-provenance-wechatgame.json",
+      "exists": true,
+      "size": 132690,
+      "sha256": "7e1f945af3d7cb979d6750750007715ab899a1046152666c1bd44b6034779e87"
+    },
+    "failedWxVerifyJson": {
+      "path": "<LOCAL_SCRATCH>",
+      "exists": true,
+      "size": 5283,
+      "sha256": "f24ef0f9dd40f6fcb0fbeea557082fcdabbb329a52faa813302de90279fff781"
+    },
+    "gap04Script": {
+      "path": "<LOCAL_SCRATCH>",
+      "exists": true,
+      "size": 17288,
+      "sha256": "cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154"
+    },
+    "gap04Run7Json": {
+      "path": "<LOCAL_SCRATCH>",
+      "exists": true,
+      "size": 6296,
+      "sha256": "2487ab113fdc02f3c26ae599f7d1c342d0c11fa6783efee4dbd07c49f66b8e2a"
+    },
+    "priorWebGap06Json": {
+      "path": "<LOCAL_SCRATCH>",
+      "exists": true,
+      "size": 30372,
+      "sha256": "f67e5aa9f3cb943d5ce838ab901c88fd1ebade6a3635d71220c810d53670acfd"
+    },
+    "v1FailedAuditScript": {
+      "path": "<LOCAL_SCRATCH>",
+      "exists": true,
+      "size": 10256,
+      "sha256": "323104c943bffcae2e16df857359d7946d78a302bc8151865952a78612996d64"
+    },
+    "v2RevisedAuditScript": {
+      "path": "<LOCAL_SCRATCH>",
+      "exists": true,
+      "size": 12980,
+      "sha256": "b9d5d7e0d8829f8854c7d518863b71276784a99af838c2aed0c683012ae4f3a8"
+    }
+  },
+  "testProv": {
+    "fe003RuntimeProvTest": {
+      "exists": true,
+      "size": 57656,
+      "sha256": "ad1e15c2d35220184bc998413123b7b1e62a0cbe09dbd8b88e74acf5a483447c"
+    },
+    "fe003TrustedCacheTest": {
+      "exists": true,
+      "size": 69097,
+      "sha256": "2db65c1f35896e1b25a6616d286ff5d001eb4089b49e74dcf96915d85893de2d"
+    }
+  },
+  "origProvMeta": {
+    "generatedAtUtc": "2026-12-26T14:22:56.465Z",
+    "provenanceSource": "CLEAN_SOURCE_BUILD",
+    "combinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+    "inputDigestSha256": "d0564f9f96264e34b757488c47bef41873c2d2278723f6bf09a63cb7ab00aafc",
+    "keys": [
+      "schema",
+      "generatedAtUtc",
+      "provenanceSource",
+      "builtDuringSync",
+      "cleanDistRemovedBeforeBuild",
+      "cacheVerified",
+      "backendBaseline",
+      "backendFrozenSha",
+      "backendVerifiedSha",
+      "frozenFingerprintSchema",
+      "frozenFingerprintVerified",
+      "workspaceHeadSha",
+      "gitProvenanceVerified",
+      "protectedPathsZeroDiff",
+      "declarationEsmPairingVerified",
+      "inputFileCount",
+      "inputDigestSha256",
+      "trustedCacheManifestSha256",
+      "versions",
+      "toolchain",
+      "buildCommands",
+      "contractsDistIndexDtsSha256",
+      "syncedDestination",
+      "syncedFileCount",
+      "mjsModuleCount",
+      "excludedLegacySpikeCount",
+      "combinedManifestSha256",
+      "audit",
+      "importGraph",
+      "artifacts"
+    ]
+  },
+  "testProvMeta": {
+    "generatedAtUtc": "2026-12-26T15:20:15.896Z",
+    "provenanceSource": "VERIFIED_TRUSTED_BUILD_CACHE",
+    "combinedManifestSha256": "3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+    "inputDigestSha256": "34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67",
+    "keys": [
+      "schema",
+      "generatedAtUtc",
+      "provenanceSource",
+      "builtDuringSync",
+      "cleanDistRemovedBeforeBuild",
+      "cacheVerified",
+      "backendBaseline",
+      "backendFrozenSha",
+      "backendVerifiedSha",
+      "frozenFingerprintSchema",
+      "frozenFingerprintVerified",
+      "workspaceHeadSha",
+      "gitProvenanceVerified",
+      "protectedPathsZeroDiff",
+      "declarationEsmPairingVerified",
+      "inputFileCount",
+      "inputDigestSha256",
+      "trustedCacheManifestSha256",
+      "versions",
+      "toolchain",
+      "buildCommands",
+      "contractsDistIndexDtsSha256",
+      "syncedDestination",
+      "syncedFileCount",
+      "mjsModuleCount",
+      "excludedLegacySpikeCount",
+      "combinedManifestSha256",
+      "audit",
+      "importGraph",
+      "artifacts"
+    ]
+  },
+  "buildRecordTopKeys": [
+    "schema",
+    "task",
+    "phase",
+    "target",
+    "platform",
+    "isFormalTarget",
+    "buildStatus",
+    "runId",
+    "startedAtUtc",
+    "finishedAtUtc",
+    "repo",
+    "buildConfig",
+    "toolchain",
+    "be009Runtime",
+    "inputs",
+    "staging",
+    "output",
+    "verification",
+    "security",
+    "totalDurationMs"
+  ],
+  "buildRecordInputListKey": "inputs.files",
+  "buildRecordInputCount": 739,
+  "origBuildTreeVsBuildRecord": {
+    "matches": 739,
+    "diffCount": 0,
+    "sampleDiffs": []
+  },
+  "testTreeVsBuildRecord": {
+    "matches": 573,
+    "diffCount": 166,
+    "sampleDiffs": [
+      {
+        "rel": "apps/game-client/.creator/default-meta.json",
+        "recBytes": 53,
+        "testBytes": 48,
+        "recSha": "3decdcb98befe486b0f5dd1efc12f5e00643ec11c8a064f19885a393059f1f79",
+        "testSha": "b52800a6063e26378a7ed6610800cbec4261614c507e7b5a1afc0c0b696605f3"
+      },
+      {
+        "rel": "apps/game-client/assets/resources.meta",
+        "recBytes": 308,
+        "testBytes": 294,
+        "recSha": "b0710a4c06177eda6150583be90462546109dfb03360c25362715425e1d28614",
+        "testSha": "5e025fc4391ad5bb71c366e9232ff0ec989a350fc673675b167b62cface6e6a8"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/textures.meta",
+        "recBytes": 178,
+        "testBytes": 169,
+        "recSha": "651b790c83e10825e75c6eebdb3ed2b6ed8eb244a0807396fddde865b5a8d6d2",
+        "testSha": "99e23428fea55b89f23972766472235ebe46d48473f89d55f845df507fe44aeb"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/textures/white_pixel.png.meta",
+        "recBytes": 2924,
+        "testBytes": 2790,
+        "recSha": "42c131661b6dbbb3cb1f33026ad7fcfbfc7f35bb314a0e5f1acd643bd7964a7f",
+        "testSha": "7f9e5e79007b9190c79166d3dc62139e0303f8d4f03287efe6d9e9efa8142123"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/ui.meta",
+        "recBytes": 178,
+        "testBytes": 169,
+        "recSha": "c15f6619eca452de90c9c2893588c41bdd06b544349fb455c1778eca78e13122",
+        "testSha": "3b289486125704a22a51a833c355fd62aa08d0645c3f05cfe95d78456fb72f42"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/ui/ASSET_MANIFEST.json",
+        "recBytes": 22010,
+        "testBytes": 21496,
+        "recSha": "e81ecab55cd7c5b666b6d7ac86cd0f8e0a968eedeadfc72813ac9a5a4974b315",
+        "testSha": "143ad0b4066827fe86c7b89ddb03494a359ed1685e138d4bd14b956346e572e4"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/ui/ASSET_MANIFEST.json.meta",
+        "recBytes": 190,
+        "testBytes": 179,
+        "recSha": "f2495738c85ec2578cd6734452228d79463078d80f4b054bc7177d1c684f2e94",
+        "testSha": "6c7641ea9ebcd57a00719932e9e83bfe161b6d39601662584307d89482584718"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/ui/bg.meta",
+        "recBytes": 178,
+        "testBytes": 169,
+        "recSha": "77f15256c7832dba8af0dbc670fec8015c56c710c441e33779dd37572f958f5b",
+        "testSha": "9920853bc720b750a9b1d4ef453525fe2bfe8cb7fe0681333267ad845da61d7d"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/ui/bg/bg_pond_scene.png.meta",
+        "recBytes": 2992,
+        "testBytes": 2858,
+        "recSha": "f4bbbb6be37c6689f783c427c8d08443094acb1dd96a68eb02009512a03796ec",
+        "testSha": "4ec734c7b709a9c0ad90765d47a0d42daf80cc6a48fa11bfe16c7fed57175880"
+      },
+      {
+        "rel": "apps/game-client/assets/resources/ui/bg/bg_river_scene.png.meta",
+        "recBytes": 2994,
+        "testBytes": 2860,
+        "recSha": "689443184e96f59082601d666ff8c4c1e7860a6bd3653436eea9f24b55cca37e",
+        "testSha": "d64052125d2ee67beb49acfaad61b054c936bb309919b08d79e3289b61966e00"
+      }
+    ]
+  },
+  "tscSummary": {
+    "totalListFileLines": 273,
+    "ccDtsMatches": [
+      "<DEVTOOLS_DIR>",
+      "<REPO_WORKTREE>-b4-r2-test/apps/game-client/temp/declarations/cc.d.ts"
+    ],
+    "hasRealCreator388CcDts": true,
+    "hasErrorText": false
+  },
+  "revalPrefixes": [
+    "01-tsc",
+    "02-b4-r1",
+    "03-fe-ui-001",
+    "04-fe-ui-002-a",
+    "05-fe-ui-002-b1",
+    "06-fe-ui-002-b2",
+    "07-fe-ui-002-b3",
+    "08-fe-ui-002-b4",
+    "09-fe-003"
+  ],
+  "reval": {
+    "01-tsc": {
+      "outBytes": 25168,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:18:03.597Z",
+      "errMtime": "2026-12-26T15:17:59.756Z",
+      "outSha256": "9ddfc13073c1941773be44f90b74a809b3e5bd22610525672aefd91579b7b3f8",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 273,
+      "errPreview": "",
+      "outTail": [
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/sqlite.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/stream.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/stream/promises.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/stream/consumers.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/stream/web.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/string_decoder.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/test.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/timers.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/timers/promises.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/tls.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/trace_events.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/tty.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/url.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/util.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/v8.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/vm.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/wasi.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/worker_threads.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/zlib.d.ts",
+        "<REPO_WORKTREE>-b4-r2-test/node_modules/@types/node/index.d.ts"
+      ]
+    },
+    "02-b4-r1": {
+      "outBytes": 5071,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:18:30.178Z",
+      "errMtime": "2026-12-26T15:18:10.417Z",
+      "outSha256": "0ee5179455a8e6ef0c283ad382782b2f2cdf1374a0491e2ef7a6e0844ced9b90",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 72,
+      "errPreview": "",
+      "outTail": [
+        "[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+        "[FE-003 Sync] provenance -> <REPO_WORKTREE>-b4-r2-test\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+        "[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)",
+        "▶ FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-03)",
+        "  ✔ B4-R1-T01 (B4-DEFECT-01 + B4-02): tracker + real MainGameShellView never false-prompt existing reports & prompt strictly once per new report (436.0599ms)",
+        "  ✔ B4-R1-T02 (B4-VIS-01): WelcomePostcardOverlay real data, short ID, errata ack wording, art manifest (22 PNGs), UUID uniqueness & zero forbidden tokens (1620.3501ms)",
+        "  ✔ B4-R1-T03 (B4-GAP-02): isolated delete negative paths (cancel replay, expired, clock anomaly, replaced, cross-gen, post-delete replay, reject, double-confirm) (215.4193ms)",
+        "  ✔ B4-R1-T04 (B4-GAP-03): exhaustive shared ConfirmDialog consumers with ZERO conditional skips (433.63ms)",
+        "  ✔ B4-R2-T01 (B4-R1-DEFECT-02): neutral 暂停时长 label on WelcomePostcardOverlay and SaveAndReportsPanel across zero, non-full, and full pause (216.856ms)",
+        "  ✔ B4-R2-T02 (B4-R1-GAP-04): Cases A-E delete challenge matching, sync-cancel, delayed receipts, READY & FROZEN rejections, and explicit ApplicationApi boundary (358.2041ms)",
+        "  ✔ B4-R2-T03 (B4-R1-GAP-05): protected fish single-sell real BtnWhSell confirm -> cancel (0 cmds) -> confirm+double-click (1 SELL_FISH, exact BigInt delta) + adjacent reject control (159.1034ms)",
+        "✔ FE-UI-002 B4-R1 — Remediation Suite (DEFECT-01, VIS-01, GAP-02, GAP-03) (3441.7943ms)",
+        "ℹ tests 7",
+        "ℹ suites 1",
+        "ℹ pass 7",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 4129.6307"
+      ]
+    },
+    "03-fe-ui-001": {
+      "outBytes": 6523,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:18:49.112Z",
+      "errMtime": "2026-12-26T15:18:42.521Z",
+      "outSha256": "f76b89f1fda5215c60735f09a40739e1b319c48e3594ad95ce5ed5cb11648ce0",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 59,
+      "errPreview": "",
+      "outTail": [
+        "  ✔ CR1-T06 (CR1-06): save identity isolation across real delete-cancel, FROZEN recovery, delete -> new generation, and unreadable states (507.8046ms)",
+        "  ✔ CR1-T07 (CR1-07): strict read-only guarantee — zero business commands and unchanged assets on 4 real reports (265.0685ms)",
+        "✔ FE-UI-001 Checkpoint C-R1 — Offline Report Pagination & Reading Stability (CR1-01..CR1-08) (1436.8158ms)",
+        "▶ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08)",
+        "  ✔ C-T01 (C-V01 AquariumPanel): tank buy confirm/cancel, move fish in/out, upgrade confirm, and illegal rejections (310.5226ms)",
+        "  ✔ C-T02 (C-V02 CollectionPanel): hidden species/achievement exclusion, complex progress honesty, record history, and STALE_REVISION pagination reset (47.2945ms)",
+        "  ✔ C-T03 (C-V03 StatsPanel): real ALLOCATE, FREE/GOLD RESET with ConfirmDialog cancel/confirm & unavailable ad reset (166.9798ms)",
+        "  ✔ C-T04 (C-V04 PoliciesPanel): draft vs live separation, discard, preserving untouched custom rules, and SET_POLICIES persistence (67.3623ms)",
+        "  ✔ C-T05 (C-V05 SaveAndReportsPanel Offline Reports): empty state, read-only OfflineReport (no double reward), and revision-stable historical reading under STALE_REVISION retry (34.718ms)",
+        "  ✔ C-T06 (C-V06 SaveAndReportsPanel Save Security): FROZEN standard recovery, TX_STATE_CORRUPT verbatim confirm & drift hide, two-step delete & startNewGame (248.9743ms)",
+        "  ✔ C-T07 (C-V07 AdsPanel & C-V08 Isolation): BE-010 disabled states, non-blocking beginner tips, FakeAd protocol handoff without reward, & zero forbidden tokens (53.3988ms)",
+        "✔ FE-UI-001 Checkpoint C — Full Functional Coverage Behavioral Suite (C-V01..C-V08) (931.7314ms)",
+        "ℹ tests 33",
+        "ℹ suites 6",
+        "ℹ pass 33",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 2125.3658"
+      ]
+    },
+    "04-fe-ui-002-a": {
+      "outBytes": 1348,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:19:04.446Z",
+      "errMtime": "2026-12-26T15:18:59.004Z",
+      "outSha256": "3bef02e87b00ab179fa18a3610093333d252a63f6c1feb59735d1cae9df4b3a9",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 19,
+      "errPreview": "",
+      "outTail": [
+        "[FE-003 Sync] PASS (VERIFIED_TRUSTED_BUILD_CACHE): synced 160 BE-009 dist/cocos files (80 .mjs modules, excluded 18 legacy spike/acceptance files)",
+        "[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67",
+        "[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+        "[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+        "[FE-003 Sync] provenance -> <REPO_WORKTREE>-b4-r2-test\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+        "[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)",
+        "▶ FE-UI-002 Phase A — V1 Fishing Home Restoration Verification",
+        "  ✔ A01/A07: home-v2 PNGs and Cocos .meta files are valid, unique UUID, exact dimensions, zero stray files (251.819ms)",
+        "  ✔ UI-R01/03/04 & Isolation: home UI scripts have zero forbidden tokens and clear WeChat capsule across 3 viewports (2.9903ms)",
+        "  ✔ A04/A06: Home V2 chrome toggles cleanly on home <-> secondary routes and Start/Stop clicks are idempotent (150.3993ms)",
+        "✔ FE-UI-002 Phase A — V1 Fishing Home Restoration Verification (406.7646ms)",
+        "ℹ tests 3",
+        "ℹ suites 1",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1105.5163"
+      ]
+    },
+    "05-fe-ui-002-b1": {
+      "outBytes": 1636,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:19:18.237Z",
+      "errMtime": "2026-12-26T15:19:12.951Z",
+      "outSha256": "5c85a07feefbc13ed8dd50694da5e069860218e78b045204a7a1f265bffb5394",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 21,
+      "errPreview": "",
+      "outTail": [
+        "[FE-003 Sync] inputDigestSha256=34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67",
+        "[FE-003 Sync] combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9",
+        "[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+        "[FE-003 Sync] provenance -> <REPO_WORKTREE>-b4-r2-test\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+        "[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)",
+        "▶ FE-UI-002 B1 — Fish Keep High-Fidelity Restoration & Asset Safety",
+        "  ✔ B1-01/B1-08: warehouse-v2 PNGs and Cocos .meta files are valid, unique UUID, compact, and zero stray files (144.8037ms)",
+        "  ✔ B1-02/B1-06: fish card aspect ratio matches Phase A source, UI-R03 rarity/grade stay distinct, and banner strictly blocks premature resume (0.3323ms)",
+        "  ✔ B1-03/B1-05: protected sell confirms/cancels safely, blocks stale quote/missing fish, and prevents duplicate rapid clicks (22.7881ms)",
+        "  ✔ B1-06: full-keep (8/8) blocks resume until slot freed, then manual tap dispatches RESUME_FISHING and navigates home (49.8431ms)",
+        "  ✔ B1-07: zero forbidden tokens in B1 files and clean home <-> warehouse round-trips (66.671ms)",
+        "✔ FE-UI-002 B1 — Fish Keep High-Fidelity Restoration & Asset Safety (285.8956ms)",
+        "ℹ tests 5",
+        "ℹ suites 1",
+        "ℹ pass 5",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 939.5787"
+      ]
+    },
+    "06-fe-ui-002-b2": {
+      "outBytes": 3263,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:19:30.883Z",
+      "errMtime": "2026-12-26T15:19:25.412Z",
+      "outSha256": "ee78844be38b8e4176c04f720f41787e62db541bf49598c837c5fd2565d07e4d",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 30,
+      "errPreview": "",
+      "outTail": [
+        "[B2-GAP-03][SAVE-GAP03-REAL] successTap=2->dispatch=1(300->250,stock=0->5) retry1(250->240,stock=5->6) rejectTap=2->dispatch=1(INSUFFICIENT_GOLD,gold=40,owned=false) quickTap=2->dispatch=1(40->30,stock=6->7)",
+        "▶ FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite",
+        "  ✔ B2-01/08: all 27 gear-v2 & shop-v2 PNGs and Cocos .meta files are valid, globally unique UUIDs, compact budget (164.4792ms)",
+        "  ✔ Isolation: zero forbidden dev/hidden/ad tokens in modified and new B2 UI scripts (1.6826ms)",
+        "  ✔ B2-02/03/04 pure helpers: cutaway, icons, spot sanitization, unlock states, and bait/offer descriptions (0.7029ms)",
+        "  ✔ B2-02/03/05/07 controlled guards: browse no-dispatch, leave reset, double-tap & mid-flight switch protection (7.8274ms)",
+        "  ✔ B2-04/05/06/07 real BE-009 E2E: shop buy, errors, expansions, gear apply, home fishing, warehouse, zero A/B1 regression (117.4971ms)",
+        "  ✔ B2-03/04/06 isolated real-engine boundary checks: UNLOCK_REGION, CHANGE_REGION, EXPAND_TANK_SLOTS (0->1->2 + max), RESTORE_PREFERRED_BAIT (52.1688ms)",
+        "  ✔ B2-GAP-01 (B2-04): dedicated isolated real-engine preferred bait deplete -> free fallback -> NO_BAIT -> restock -> restore (26.8178ms)",
+        "  ✔ B2-GAP-02 (B2-06): full tier-by-tier EXPAND_WAREHOUSE (0->1->2 max) and EXPAND_TANK_SLOTS (0->1->2 max) with legal funds (115.656ms)",
+        "  ✔ B2-GAP-03 (B2-07): real ShopPanel rapid same-button double-tap with real BE-009 engine settlement (success, reject, retry) (18.3931ms)",
+        "✔ FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite (506.9095ms)",
+        "ℹ tests 9",
+        "ℹ suites 1",
+        "ℹ pass 9",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1173.5336"
+      ]
+    },
+    "07-fe-ui-002-b3": {
+      "outBytes": 3849,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:19:44.581Z",
+      "errMtime": "2026-12-26T15:19:37.905Z",
+      "outSha256": "6152f06f167f854377031491a8f9a2abe16aba55adf838d82626d8102a6e8a6d",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 35,
+      "errPreview": "",
+      "outTail": [
+        "✔ FE-UI-002 B3 — Aquarium, Encyclopedia & Fishing Records Verification Suite (605.859ms)",
+        "▶ FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03)",
+        "  ✔ B3-SUPP-01A [UI STUB]: BUY_TANK & UPGRADE_TANK ConfirmDialog cancel, rapid pre-reply double-click, mid-confirm mutation & UI-disabled illegal upgrade (2.51ms)",
+        "  ✔ B3-SUPP-01B [REAL ENGINE SAVE-B3-SUPP-01B]: BUY_TANK & UPGRADE_TANK INSUFFICIENT_GOLD, legal recovery, NO_TANK_SLOT & illegal upgrade rejection (173.1239ms)",
+        "  ✔ B3-SUPP-02 [REAL ENGINE SAVE-B3-SUPP-02 + UI STUB]: both Warehouse & Aquarium MOVE_FISH entries, unique ownership, lock protection, rapid click, switch/stale guards, TANK_FULL/WAREHOUSE_FULL same-fish retry, TANK_INCOMPATIBLE vs unreachable overweight (314.4644ms)",
+        "  ✔ B3-SUPP-03 [REAL ENGINE SAVE-B3-SUPP-03-LOOP]: single-save full closed loop Home -> Warehouse -> BUY_TANK -> MoveIn -> Encyclopedia -> Records -> History -> MoveOut -> Home sync (100.2365ms)",
+        "  ✔ B3-SUPP-03-DIAG [DIAGNOSTIC POST-TICK ONLY — DOES NOT WAIVE B3-SUPP-03 DEFECT]: SAVE-B3-SUPP-03-DIAG verifies Steps 4-9 after foreground tick() (102.1246ms)",
+        "✔ FE-UI-002-B3-SUPPLEMENT-01 — Targeted Evidence (B3-GAP-01..03) (693.3503ms)",
+        "▶ FE-UI-002-B3-R1 — DEFECT-B3-SUPP-01 Targeted Remediation Regressions",
+        "  ✔ B3-R1-01 [REAL ENGINE SAVE-B3-R1-01, autoTicker=false, ZERO manual tick/render]: BUY_TANK, UPGRADE_TANK & bi-directional MOVE_FISH recover controls on both success and rejection while preserving ineligible disables (314.7811ms)",
+        "  ✔ B3-R1-02 [UI STUB + LIFECYCLE + FOREGROUND/BACKGROUND]: auto-recovery, canDispatch=false gate, leave/reenter fresh state, post-dispose safety & hide/show (32.7557ms)",
+        "✔ FE-UI-002-B3-R1 — DEFECT-B3-SUPP-01 Targeted Remediation Regressions (347.8584ms)",
+        "ℹ tests 15",
+        "ℹ suites 3",
+        "ℹ pass 15",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 2280.2833"
+      ]
+    },
+    "08-fe-ui-002-b4": {
+      "outBytes": 1996,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:19:57.987Z",
+      "errMtime": "2026-12-26T15:19:51.824Z",
+      "outSha256": "9cf8177075507c8d672ac5e35a9dda25eca2009e9457cea8187063646bc9fe1d",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 23,
+      "errPreview": "",
+      "outTail": [
+        "[FE-003 Sync] contractsDistIndexDtsSha256=cfa162f62ee73fe429cb97a256ccf1b9c38a73dc08140822ef54c39abc928781",
+        "[FE-003 Sync] provenance -> <REPO_WORKTREE>-b4-r2-test\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+        "[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)",
+        "▶ FE-UI-002 B4 — Offline Reports, Save Safety, Policies, Ads, Dialogs & Art Audit",
+        "  ✔ B4-T01 (B4-02): exact BigInt signed net gold, real-only highlights, read-only acknowledge & once-per-save-per-report welcome tracker (5.2216ms)",
+        "  ✔ B4-T02 (B4-03): real BE-009 engine with 4 reports — >=10s stopped reading & active fishing ticks stay locked with zero commands (497.4937ms)",
+        "  ✔ B4-T03 (B4-04): collapsible diagnostics default collapsed, always-visible risk warnings, mandatory safety preemption & corrupt drift (97.9484ms)",
+        "  ✔ B4-T04 (B4-05): isolated delete token flow, double-click <= 1, cancel clears challenge, DELETED never auto-creates, explicit new generation (248.0386ms)",
+        "  ✔ B4-T05 (B4-06): PoliciesPanel draft/order/re-entrancy/reject & AdsPanel BE-010 paused honesty (67.2231ms)",
+        "  ✔ B4-T06 (B4-07): shared ConfirmDialog anti-double-click, replacement invalidation, destroy safety & ALL consumer flows (217.1823ms)",
+        "  ✔ B4-T07 (B4-01 / B4-09): B4 art resource manifest, global UUID uniqueness, byte budget & zero forbidden tokens (52.9439ms)",
+        "✔ FE-UI-002 B4 — Offline Reports, Save Safety, Policies, Ads, Dialogs & Art Audit (1187.8632ms)",
+        "ℹ tests 7",
+        "ℹ suites 1",
+        "ℹ pass 7",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1812.857"
+      ]
+    },
+    "09-fe-003": {
+      "outBytes": 1912,
+      "errBytes": 0,
+      "outMtime": "2026-12-26T15:20:19.184Z",
+      "errMtime": "2026-12-26T15:20:14.542Z",
+      "outSha256": "8c7de12d0a8a9965915b0aa916d2e71e71e72a593502e11b754ad54445d10295",
+      "errSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outLineCount": 24,
+      "errPreview": "",
+      "outTail": [
+        "[FE-003 Sync] provenance -> <REPO_WORKTREE>-b4-r2-test\\apps\\game-client\\build\\fe003-runtime-provenance.json",
+        "[FE-003 Sync] SCOPE: RUNTIME_SYNC_CACHE_ONLY (verifies BE-009 packages/dist and runtime-dist; does NOT verify Cocos build/<target> bundles)",
+        "▶ FE-003-B Platform Ports & Fail-Closed Capability Gates",
+        "  ✔ L4 WeChatFsFilePort conforms strictly to BE-009 FilePort with zero constructor writes (4.5456ms)",
+        "  ✔ WebIndexedDbFilePort rejects when indexedDB is unavailable without falling back to localStorage (0.7889ms)",
+        "  ✔ ProductionRuntimeAssembly rejects Date.now clock fallback, missing crypto identity, missing lock, and experimental config (43.6998ms)",
+        "✔ FE-003-B Platform Ports & Fail-Closed Capability Gates (50.2349ms)",
+        "▶ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics",
+        "  ✔ Real ThreeSlotSaveRepository: SAVE_UNCERTAIN -> recoverStandard -> retryPendingCommand -> single charge (290/1/1/2) & reopen (142.8032ms)",
+        "  ✔ BE-009 D03 first-commit clear failure recovers to physical rev=2 & FROZEN state allows legal delete (closing FE002-H02) (138.6566ms)",
+        "  ✔ BE-009 CLOCK_ERROR preserves corruptMarkerPreview (D01 C02), RecoveryOwner honors destroy boundaries, & OFFLINE_SETTLING blocks in-flight commands (554.8753ms)",
+        "✔ FE-003-C / BE-009 Real Persistent Controller & Recovery Semantics (836.774ms)",
+        "ℹ tests 6",
+        "ℹ suites 2",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1495.5082"
+      ]
+    }
+  },
+  "suiteCounts": {
+    "02-b4-r1": {
+      "outLines": 72,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "03-fe-ui-001": {
+      "outLines": 59,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "04-fe-ui-002-a": {
+      "outLines": 19,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "05-fe-ui-002-b1": {
+      "outLines": 21,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "06-fe-ui-002-b2": {
+      "outLines": 30,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "07-fe-ui-002-b3": {
+      "outLines": 35,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "08-fe-ui-002-b4": {
+      "outLines": 23,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    },
+    "09-fe-003": {
+      "outLines": 24,
+      "passLineCount": 1,
+      "failLineCount": 0,
+      "skipLineCount": 1,
+      "errBytes": 0,
+      "summaryMatch": []
+    }
+  },
+  "suitePassLineTotal": 8,
+  "wxFailureAudit": {
+    "overall": "FAIL",
+    "positiveStatus": "FAIL",
+    "negativeControlsStatus": "PASS",
+    "topLevelTotal": 17,
+    "topLevelPass": 15,
+    "topLevelFail": 2,
+    "failedChecks": [
+      {
+        "name": "repo_inputs_match_build_record",
+        "status": "FAIL",
+        "detail": "mismatch at apps/game-client/assets/resources/ui/b4.meta (recorded=apps/game-client/assets/resources/ui/b4.meta); digestMatch=false"
+      },
+      {
+        "name": "staging_assets_manifest_verified",
+        "status": "FAIL",
+        "detail": "files=719 digest=4e8d60f9584822973c457a6a5555deb5391562cd893447536841e2f84f4d0dc2"
+      }
+    ],
+    "staticCheckEntry": {
+      "name": "static_artifact_checks",
+      "status": "PASS",
+      "detail": "12/12 checks passed"
+    },
+    "negativeControls": [
+      {
+        "id": "NEG-01-tampered-output-copy",
+        "expected": "REJECTED",
+        "rejected": true,
+        "failureCount": 3,
+        "failures": [
+          "repo_inputs_match_build_record: mismatch at apps/game-client/assets/resources/ui/b4.meta (recorded=apps/game-client/assets/resources/ui/b4.meta); digestMatch=false",
+          "staging_assets_manifest_verified: files=719 digest=4e8d60f9584822973c457a6a5555deb5391562cd893447536841e2f84f4d0dc2",
+          "output_inventory_and_bundle_digest_match: mismatch at game.js: actual=(2636, 178bc0fe9bb0a4f79232de4ce9925601cdb89ceed21e33dc9ec31174f6569a56) record=(2608, ae7c0256508b4f8c2b0a97e67291c43e9c9317cecfc6db7b2495b0818a22aa05); totalBytesMatch=false; digestMatch=false"
+        ]
+      },
+      {
+        "id": "NEG-02-wrong-target-wechatgame",
+        "expected": "REJECTED",
+        "rejected": true,
+        "failureCount": 3,
+        "failures": [
+          "record_target_match: record.target=wechatgame-v1-dev expected=wechatgame",
+          "repo_inputs_match_build_record: mismatch at apps/game-client/assets/resources/ui/b4.meta (recorded=apps/game-client/assets/resources/ui/b4.meta); digestMatch=false",
+          "staging_assets_manifest_verified: files=719 digest=4e8d60f9584822973c457a6a5555deb5391562cd893447536841e2f84f4d0dc2"
+        ]
+      },
+      {
+        "id": "NEG-03-tampered-record-digest",
+        "expected": "REJECTED",
+        "rejected": true,
+        "failureCount": 3,
+        "failures": [
+          "repo_inputs_match_build_record: mismatch at apps/game-client/assets/resources/ui/b4.meta (recorded=apps/game-client/assets/resources/ui/b4.meta); digestMatch=false",
+          "staging_assets_manifest_verified: files=719 digest=4e8d60f9584822973c457a6a5555deb5391562cd893447536841e2f84f4d0dc2",
+          "output_inventory_and_bundle_digest_match: exact 1:1 path/size/sha256 match; totalBytesMatch=true; digestMatch=false"
+        ]
+      }
+    ]
+  },
+  "gap04Logs": {
+    "run.err.log": {
+      "size": 221,
+      "sha256": "6e9d8d10600cf73c75c7a497f97ac4088ebd1007940621e952de9cbb7ada163f",
+      "preview": "TSC_FAIL: <LOCAL_SCRATCH>,5): error TS5009: Cannot find the common subdirectory path for the input files.\r\n \n"
+    },
+    "run.out.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preview": ""
+    },
+    "run2.err.log": {
+      "size": 902,
+      "sha256": "c3e68ee95932e25fdb6ea1b968ec01a68b1e62874e5d0bc8054ef2a6826e7380",
+      "preview": "TSC_FAIL: ../idle-fishing-fe-ui-002-runs/b4-r2-auth03-scripts/gap04/gap04_same_domain_late_receipt.ts(4,41): error TS2307: Cannot find module '@idle-fishing/contracts' or its corresponding type declarations.\r\n../idle-fishing-fe-ui-002-runs/b4-r2-auth03-scripts/gap04/gap04_same_domain_late_receipt.ts(108,16): error TS7006: Parameter 'env' implicitly has an 'any' type.\r\n../idle-fishing-fe-ui-002-runs/b4-r2-auth03-scripts/gap04/gap04_same_domain_late_receipt.ts(109,19): error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.\r\n../idle-fishing-fe-ui-002-runs/b4-r2-auth03-scripts/gap04/g"
+    },
+    "run2.out.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preview": ""
+    },
+    "run3.err.log": {
+      "size": 953,
+      "sha256": "4575ede53e248b9db6aa54119ad8337a4f915f21138fc15f50bf97bf311dd147",
+      "preview": "node:fs:622\r\n  return binding.open(\r\n                 ^\r\n\r\nError: ENOENT: no such file or directory, open '<LOCAL_SCRATCH>'\r\n    at Object.openSync (node:fs:622:18)\r\n    at Object.readFileSync (node:fs:488:35)\r\n    at file:///<LOCAL_SCRATCH>    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\r\n    at async node:internal/modul"
+    },
+    "run3.out.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preview": ""
+    },
+    "run4.err.log": {
+      "size": 1125,
+      "sha256": "88e33a040bd34667059b898893af2f81e0de173d0c9659bf92b1639f1b559f73",
+      "preview": "node:internal/modules/esm/load:193\r\n    throw new ERR_UNSUPPORTED_ESM_URL_SCHEME(parsed, schemes);\r\n          ^\r\n\r\nError [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'd:'\r\n    at throwIfUnsupportedURLScheme (node:internal/modules/esm/load:193:11)\r\n    at defaultLoadSync (node:internal/modules/esm/load:146:3)\r\n    at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:806:12)\r\n    at #loadSync (node:internal/modules/esm/loader:838"
+    },
+    "run4.out.log": {
+      "size": 79,
+      "sha256": "c8826eb961e3998fe1858a3b38f6fe65360d2f72139f3c4b04d1a0f94a10c028",
+      "preview": "SCRIPT_SHA256=e1be03b110102bee1ccdb1e6b3f7df30e18263f39a28681adb5cc2c5bab75025\n"
+    },
+    "run5.err.log": {
+      "size": 1203,
+      "sha256": "a15be81d9d64e2f017feb9960131f433dbc8b7778793efe95c92278c51444028",
+      "preview": "node:internal/modules/package_json_reader:301\r\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\r\n        ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find package '@idle-fishing/game-core' imported from <RUN_DIR_REDACTED>    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\r\n    at packageResolve (node:internal/modules/esm/resolve:784:25)\r\n    at moduleResolve (node:internal/modules/esm/resolve:873:18)"
+    },
+    "run5.out.log": {
+      "size": 79,
+      "sha256": "7f51f15451db0a4f2c124263987925d0982965e5f80c0abae46e81a3864726b8",
+      "preview": "SCRIPT_SHA256=04f31608821bfcc3324f6d147c7dea564609e33d14a7d9f134665629c470f190\n"
+    },
+    "run6.err.log": {
+      "size": 995,
+      "sha256": "57818102c97ac3bbd2213bfde137c01c92bdcbbd8cfc409598b9fbaf863b8053",
+      "preview": "node:fs:622\r\n  return binding.open(\r\n                 ^\r\n\r\nError: ENOENT: no such file or directory, open '<REPO_WORKTREE>-b4-r2-test\\packages\\game-core\\dist\\index.js'\r\n    at Object.openSync (node:fs:622:18)\r\n    at Object.readFileSync (node:fs:488:35)\r\n    at getSourceSync (node:internal/modules/esm/load:41:17)\r\n    at defaultLoadSync (node:internal/modules/esm/load:156:34)\r\n    at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:806:12)\r\n    at #loadSync (node:internal/modules/esm/loader:838:53)\r\n    at ModuleLoader.load (node:internal/modules/esm/loader:787:26)\r"
+    },
+    "run6.out.log": {
+      "size": 79,
+      "sha256": "58b2b9f10af05344dc4ca934c167f34fdadd27c8b2fc5d89b8ee587c56956b73",
+      "preview": "SCRIPT_SHA256=583a2b905c15bca2997376c39e293b8326a1a478ad2eb6205fa7a7b8b893dad7\n"
+    },
+    "run7.err.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preview": ""
+    },
+    "run7.out.log": {
+      "size": 406,
+      "sha256": "15fab8ab9b7db19b500b6fac0c37645014a2b38e6a35b102e0698ea2269e2eae",
+      "preview": "SCRIPT_SHA256=cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154\nGAP04_SAME_DOMAIN_LATE_RECEIPT=PASS {\"app1ReqCalls\":1,\"app1ConfirmCalls\":1,\"oldConfirmResult\":{\"ok\":false,\"error\":{\"code\":\"NOT_RUNNING\",\"detail\":\"SHELL_DESTROYED\",\"retryable\":false}},\"postDestroyUpdates\":0,\"ctrl2UpdatesDuringRelease\":0,\"gen1\":{\"generation\":\"1\",\"epoch\":\"dev.id.2\"},\"gen2\":{\"generation\":\"3\",\"epoch\":\"dev.id.5\"}}\n"
+    }
+  }
+}

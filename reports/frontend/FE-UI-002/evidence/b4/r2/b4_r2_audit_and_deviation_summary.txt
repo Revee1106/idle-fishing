@@ -1,0 +1,21 @@
+# B4-R2 Consolidated Verification & Script Audit Summary (Sanitized)
+
+## Fixed Candidate & Locked External Script Digests (SHA-256)
+- Fixed source & test candidate: dc171782c2bd8671d3c11e39568cfbb5cfb85471 (root tree e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b)
+- Step 2 v2 audit script (step2_audit_logs.mjs): b9d5d7e0... (01-tsc 273 files / 0 errors; 8 suites 85/85 PASS, 0 fail, 0 skip; runner #9 = tests/frontend/fe-003/run-fe003-tests.mjs)
+- GAP-04 fixed late-receipt script: cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154 (result JSON: c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff)
+- AUTH-08 pre-verify v1 (failed at L38, preserved): 48610E33...
+- AUTH-08 pre-verify v2 (Neon static review PASS, executed once EXIT=0): 3B1C2157D1235F2C297D2DA4FF2C5C50C55D88D24885BBF0D969DC4CDBC116CF
+- AUTH-10 serve_web_auth10.py (Neon PASS): F1D3624136EC2BE0CB2384664A732FD6E197A485B47B22F430F3B4CBC12EFA02
+- AUTH-10 run_b4_r2_web_gap06_auth10.mjs (Neon PASS): D9004262EE3E2E966E4C28FF151FD15418577254FCDB5AD16BD33D78BC2E3FF5
+- AUTH-10 favicon_source.png Git blob: f70f2c59f5eee60a5e1e5471ff66779464b8f5d2 (5342 bytes, served HTTP 200 image/png for exact GET /favicon.ico in test hosting only; SHA-256 077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9)
+- WeChat T3 audit v1 (AUTH-10 first T3 FAIL at L88 on debug.log): 99068502B91FF6FFF7EBAFEB8C3C135C5CAFE70E350EFED55D457EF02BA56D7F
+- WeChat T3 audit v2 (AUTH-12 re-collection FAIL on replacementCharRatio < 0.01): 1D21B2F18C7FE473F8585FB6173BFFDB538794D57EC5FB7EF4D2CD8F30EE542E (16592 bytes, output JSON bc02e97b441af3c9a4598afda2b9b22e7a6ce18caa006018435f7ea19809f06d)
+- WeChat T3 audit v3 (AUTH-14 Neon static review PASS, executed T3 + T3-POST EXIT=0): E9C773190EA86A2EA4642153FBD4632905D333AE3E8B1A1599D8559DA648A62D
+  - T3 re-collect v3 JSON: 146800 bytes, sha256=2f81b244be173df3d1531a90a1dc0c4338fc521968c4f82729a28cd036a10628
+  - T3-POST v3 JSON: 146908 bytes, sha256=507845701370e5f7928c177e5bf0a2f9be0c650d5dfa6caba4df0d06233a341e
+
+## Block 11 Post-Failure Read Deviation (Honest Record)
+- After AUTH-12 v2 exited 1 at 2026-12-27T14:55:24.79Z, gemini-helium-high issued 4 executor-initiated read_file calls (out.log, err.log, t3-recollect-audit.json L1-800, L2980-3145) following the prior plan's Step 1.4.
+- These were active post-failure reads (NOT automatic display / in-process output) and contradicted the opening phrase in the Block 11 stop report. Recorded as process deviation; zero retroactive authorization.
+- In AUTH-14, v3 emitted full sanitized summary lines directly in-process to stdout before exit, so zero post-failure reads occurred.

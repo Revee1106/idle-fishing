@@ -1,0 +1,296 @@
+{
+  "schema": "gap04-same-domain-late-receipt-v1",
+  "sourceCandidateSha": "dc171782c2bd8671d3c11e39568cfbb5cfb85471",
+  "domain": "dev.b4r2.auth03.same-domain-late",
+  "sharedMemoryPort": true,
+  "sharedDomainLock": true,
+  "app1ReqCalls": 1,
+  "app1ConfirmCalls": 1,
+  "tokenRedacted": "<TOK_LATE>",
+  "oldConfirmResult": {
+    "ok": false,
+    "error": {
+      "code": "NOT_RUNNING",
+      "detail": "SHELL_DESTROYED",
+      "retryable": false
+    }
+  },
+  "postDestroyUpdates": 0,
+  "ctrl2UpdatesDuringRelease": 0,
+  "gen1Snap": {
+    "runState": "RUNNING",
+    "persistenceStatus": "READY",
+    "identity": {
+      "generation": "1",
+      "epoch": "dev.id.2"
+    },
+    "physicalRevision": "4",
+    "nextSeq": "3",
+    "gold": "350",
+    "reportIds": [],
+    "fishIds": [
+      "dev.id.2:fish:1"
+    ],
+    "baitStock": {},
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "fileCount": 5,
+    "filesSorted": [
+      "save_generation.json",
+      "save_history_meta.json",
+      "save_slot_0.json",
+      "save_slot_1.json",
+      "save_slot_2.json"
+    ],
+    "generationFile": {
+      "epoch": "dev.id.2",
+      "generation": "1",
+      "retired": []
+    }
+  },
+  "deletedSnap": {
+    "runState": "DELETED",
+    "persistenceStatus": "DELETED",
+    "identity": null,
+    "physicalRevision": null,
+    "nextSeq": "1",
+    "gold": null,
+    "reportIds": [],
+    "fishIds": null,
+    "baitStock": null,
+    "rods": null,
+    "lines": null,
+    "fileCount": 1,
+    "filesSorted": [
+      "save_generation.json"
+    ],
+    "generationFile": {
+      "epoch": null,
+      "generation": "2",
+      "retired": [
+        "dev.id.2"
+      ]
+    }
+  },
+  "gen2BeforeRelease": {
+    "runState": "RUNNING",
+    "persistenceStatus": "READY",
+    "identity": {
+      "generation": "3",
+      "epoch": "dev.id.5"
+    },
+    "physicalRevision": "1",
+    "nextSeq": "1",
+    "gold": "300",
+    "reportIds": [],
+    "fishIds": [],
+    "baitStock": {},
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "fileCount": 3,
+    "filesSorted": [
+      "save_generation.json",
+      "save_history_meta.json",
+      "save_slot_0.json"
+    ],
+    "generationFile": {
+      "epoch": "dev.id.5",
+      "generation": "3",
+      "retired": [
+        "dev.id.2"
+      ]
+    }
+  },
+  "gen2AfterRelease": {
+    "runState": "RUNNING",
+    "persistenceStatus": "READY",
+    "identity": {
+      "generation": "3",
+      "epoch": "dev.id.5"
+    },
+    "physicalRevision": "1",
+    "nextSeq": "1",
+    "gold": "300",
+    "reportIds": [],
+    "fishIds": [],
+    "baitStock": {},
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "fileCount": 3,
+    "filesSorted": [
+      "save_generation.json",
+      "save_history_meta.json",
+      "save_slot_0.json"
+    ],
+    "generationFile": {
+      "epoch": "dev.id.5",
+      "generation": "3",
+      "retired": [
+        "dev.id.2"
+      ]
+    }
+  },
+  "gen2AfterCmds": {
+    "runState": "RUNNING",
+    "persistenceStatus": "READY",
+    "identity": {
+      "generation": "3",
+      "epoch": "dev.id.5"
+    },
+    "physicalRevision": "3",
+    "nextSeq": "3",
+    "gold": "300",
+    "reportIds": [],
+    "fishIds": [],
+    "baitStock": {},
+    "rods": [
+      "rod.basic"
+    ],
+    "lines": [
+      "line.basic"
+    ],
+    "fileCount": 5,
+    "filesSorted": [
+      "save_generation.json",
+      "save_history_meta.json",
+      "save_slot_0.json",
+      "save_slot_1.json",
+      "save_slot_2.json"
+    ],
+    "generationFile": {
+      "epoch": "dev.id.5",
+      "generation": "3",
+      "retired": [
+        "dev.id.2"
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "seq": 1,
+      "monoMs": 25.67,
+      "wallIso": "2026-12-27T07:36:02.235Z",
+      "event": "gen1_ready_with_real_fish",
+      "detail": {
+        "identity": {
+          "generation": "1",
+          "epoch": "dev.id.2"
+        },
+        "fishCount": 1,
+        "gold": "350"
+      }
+    },
+    {
+      "seq": 2,
+      "monoMs": 28.59,
+      "wallIso": "2026-12-27T07:36:02.238Z",
+      "event": "gen1_delete_requested",
+      "detail": {
+        "tokenRedacted": "<TOK_LATE>",
+        "app1ReqCalls": 1
+      }
+    },
+    {
+      "seq": 3,
+      "monoMs": 28.71,
+      "wallIso": "2026-12-27T07:36:02.238Z",
+      "event": "app1_confirmDelete_entered",
+      "detail": {
+        "app1ConfirmCalls": 1
+      }
+    },
+    {
+      "seq": 4,
+      "monoMs": 30.57,
+      "wallIso": "2026-12-27T07:36:02.240Z",
+      "event": "app1_confirmDelete_committed_on_storage",
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "seq": 5,
+      "monoMs": 30.63,
+      "wallIso": "2026-12-27T07:36:02.240Z",
+      "event": "ctrl1_destroyed_while_receipt_held",
+      "detail": {
+        "postDestroyUpdates": 0
+      }
+    },
+    {
+      "seq": 6,
+      "monoMs": 30.81,
+      "wallIso": "2026-12-27T07:36:02.240Z",
+      "event": "ctrl2_observed_DELETED_no_auto_create",
+      "detail": {
+        "fileCount": 1,
+        "generationFile": {
+          "epoch": null,
+          "generation": "2",
+          "retired": [
+            "dev.id.2"
+          ]
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "monoMs": 32.32,
+      "wallIso": "2026-12-27T07:36:02.242Z",
+      "event": "ctrl2_gen2_READY_before_old_receipt_release",
+      "detail": {
+        "identity": {
+          "generation": "3",
+          "epoch": "dev.id.5"
+        },
+        "gold": "300",
+        "physicalRevision": "1"
+      }
+    },
+    {
+      "seq": 8,
+      "monoMs": 32.33,
+      "wallIso": "2026-12-27T07:36:02.242Z",
+      "event": "app1_confirmDelete_receipt_released_to_ctrl1",
+      "detail": {
+        "ok": true
+      }
+    },
+    {
+      "seq": 9,
+      "monoMs": 32.36,
+      "wallIso": "2026-12-27T07:36:02.242Z",
+      "event": "old_receipt_settled_on_destroyed_ctrl1",
+      "detail": {
+        "ok": false,
+        "errorCode": "NOT_RUNNING",
+        "errorDetail": "SHELL_DESTROYED",
+        "postDestroyUpdates": 0,
+        "ctrl2UpdatesDuringRelease": 0
+      }
+    },
+    {
+      "seq": 10,
+      "monoMs": 35.03,
+      "wallIso": "2026-12-27T07:36:02.245Z",
+      "event": "ctrl2_post_release_commands_ok",
+      "detail": {
+        "physicalRevision": "3",
+        "nextSeq": "3"
+      }
+    }
+  ],
+  "overall": "PASS"
+}

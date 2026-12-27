@@ -1,0 +1,57 @@
+{
+  "schema": "b4-r2-auth08-sec3-readonly-audit-v1",
+  "generatedAtUtc": "2026-12-27T08:42:00.000Z",
+  "auth08HeadSha": "cc64daec8fd73556dce792c12ecac77556194fff",
+  "handoff07Sha": "c6dd2a846594d7c739d83562e6ab6111bd64205c",
+  "v1ScriptAudit": {
+    "path": "scratch/b4-r2-auth07/scripts/phase4_pre_verify_inputs.mjs",
+    "lineCount": 97,
+    "preservedUntouched": true,
+    "exitCode": 1,
+    "failedLine": "38 (assert.equal(computedWxInputDigest, wxRec.inputs.combinedInputDigestSha256))",
+    "line36Passed": true,
+    "unexecutedLines": "41-97 (computeExpectedStagingAssets, getFrontendGitInfo, computeFrontendBuildInputs, report write)",
+    "topLevelImports": [
+      { "module": "apps/game-client/scripts/wx-v1-dev/build.mjs", "imports": ["computeExpectedStagingAssets"], "cliGuardVerified": "L933-938 if (isDirectCli) { await runBuildCli(); }", "sideEffectsOnImport": "NONE" },
+      { "module": "apps/game-client/scripts/build-artifact-provenance.mjs", "imports": ["computeFrontendBuildInputs", "getFrontendGitInfo", "TARGET_CONFIGS"], "cliGuardVerified": "pure shared library, no CLI entry", "sideEffectsOnImport": "NONE" },
+      { "module": "apps/game-client/scripts/build-cocos.mjs", "imports": ["TARGET_ASSET_ALLOWLISTS"], "cliGuardVerified": "L831-833 if (isDirectCli) { await runBuildCli(); }", "sideEffectsOnImport": "NONE" }
+    ],
+    "importedVerifyBuildArtifacts": false,
+    "importedWxV1DevVerify": false,
+    "spawnedSubprocesses": "NONE (never reached getFrontendGitInfo)",
+    "rootCauseConfirmed": "v1 manually concatenated `${h}  ${entry.relativePath}\\n` omitting the 6 header lines (target=, node=, ts=, tscSha256=, cocos=, cocosExeSha256=) emitted by build.mjs:computeInputDigest() (L310-322). Also v1 backfilled tc/exeSha from wxRec.toolchain on lines 54-55 instead of calling getActualToolchainMetadata/sha256FileChunked."
+  },
+  "inheritedFormalVerifierQuotas": {
+    "wxV1DevSupplementVerify": { "used": 0, "limit": 1, "remaining": 1, "status": "CONFIRMED_UNCONSUMED" },
+    "webMobileFe003DevFirstVerify": { "used": 0, "limit": 1, "remaining": 1, "status": "CONFIRMED_UNCONSUMED" },
+    "webMobileFirstVerify": { "used": 0, "limit": 1, "remaining": 1, "status": "CONFIRMED_UNCONSUMED" },
+    "wechatgameFirstVerify": { "used": 0, "limit": 1, "remaining": 1, "status": "CONFIRMED_UNCONSUMED" }
+  },
+  "alreadyExhaustedQuotas": {
+    "tscEightSuitesFourBuilds": { "newQuotaAllowed": 0, "usedInAuth04To08": 0 },
+    "step2AuditV2": { "used": 1, "limit": 1, "status": "PASS", "scriptSha256": "b9d5d7e0d8829f8854c7d518863b71276784a99af838c2aed0c683012ae4f3a8" },
+    "gap04FixedScript": { "used": 1, "limit": 1, "status": "PASS", "scriptSha256": "cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154" },
+    "exact35PathGitAdd": { "used": 1, "limit": 1, "status": "PASS" }
+  },
+  "gap04FingerprintErrata": {
+    "fixedScriptPath": "scratch/b4-r2-auth03/run_gap04_same_domain_late_receipt.mjs",
+    "fixedScriptSha256": "cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154",
+    "auth06ResultJsonPath": "scratch/b4-r2-auth06/gap04/gap04-same-domain-late-receipt.json",
+    "auth06ResultJsonSha256": "c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff",
+    "oldRun7ResultJsonPath": "scratch/b4-r2-auth03/gap04/gap04-same-domain-late-receipt.json",
+    "oldRun7ResultJsonSha256": "2487ab113fdc02f3c26ae599f7d1c342d0c11fa6783efee4dbd07c49f66b8e2a",
+    "backupManifest18Files": "scratch/b4-r2-auth06/preserved-run7/preserved-run7-sha256.json",
+    "overwriteThenRestoreDeviationPreserved": true
+  },
+  "verifyWorktreeEvidence": {
+    "path": "<ISOLATED_VERIFY_WT>",
+    "head": "dc171782c2bd8671d3c11e39568cfbb5cfb85471",
+    "rootTree": "e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b",
+    "indexBeforeSha256": "f650e29462ff9224fa80e34011701536e5f2d7d40fc9cdf993c2aa5d34891a2b",
+    "indexAfterSha256": "869b179f3e51e240696e3d5b1e1ac76d1313b17262596b68f877aa5ad3aae204",
+    "stageListSha256Identical": "4f184df7198d8edbae51a1aeeecc6ebe3b2aa6d2d9b8af2ab928485ed82e17c0",
+    "porcelainAfterEmpty": true,
+    "disk35FilesMtimeChanges": 0,
+    "failedWorktreePreserved": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "b4-r2-auth10-wechat-t2-audit-v1",
+  "capturedAtUtc": "2026-12-27T10:25:49.919Z",
+  "ideOpenedYet": false,
+  "ownerInstructionNote": "2026-12-27 18:24+08 Owner directed reusing the same appid from prior local project configuration",
+  "origT1Intact": {
+    "fileCount": 592,
+    "totalBytes": 6742788,
+    "bundleDigestSha256": "07ea8295555738ba0291b4feee22b0751c478bed5a39c857241a681939ecf353",
+    "appid": "touristappid"
+  },
+  "workT2": {
+    "fileCount": 592,
+    "totalBytes": 6742794,
+    "bundleDigestSha256": "14715b68d060e08e3d3a77c06cbbb251fe7f0f13a88700c5ec3e70cf919d70c6",
+    "identicalFileCountVsT1Work": 591,
+    "added": [],
+    "deleted": [],
+    "modified": [
+      {
+        "relativePath": "project.config.json",
+        "baseBytes": 463,
+        "targetBytes": 469,
+        "baseSha256": "80f1f113d6ca8202ed11a184ef9a4a35b6f21d3d9422bf399e0f2d1d534b53be",
+        "targetSha256": "12f2a5c8a58b5745c82b57f64998bc5de43e0d39a5b152f8530950bc0f02539e"
+      }
+    ],
+    "projectConfigChangedKeys": [
+      "appid"
+    ],
+    "appidRedacted": "<REDACTED>",
+    "appidLength": 18,
+    "appidIsNonTourist": true
+  },
+  "overall": "PASS"
+}

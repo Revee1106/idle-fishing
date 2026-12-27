@@ -1,0 +1,141 @@
+{
+  "schema": "b4-r2-auth05-sec3-quota-forensic-audit-v1",
+  "generatedAtUtc": "2026-12-27T07:35:00.000Z",
+  "sourceFiles": [
+    "transcript.jsonl (lines 1961-2060)",
+    "transcript_full.jsonl (lines 1966-1975)"
+  ],
+  "authorizationWindow": "B4-R2-AUTH-04 (4d4b12d8) through B4-R2-AUTH-06 (e766abe5) / HANDOFF-B4-R2-05 (a91e979e)",
+  "replayedOldCommands": false,
+  "events": [
+    {
+      "eventId": "PRE-HANDOFF-CHECK-01",
+      "transcriptStepIndex": "1968/1969",
+      "timestampUtc": "2026-12-27T00:14:39Z..2026-12-27T00:14:41Z",
+      "exitCode": 1,
+      "model": "gemini-4-neon-high",
+      "commandSummary": "Inline python printed frontendBuildInputs keys/values for web-mobile-fe003-dev, web-mobile, wechatgame; then node -e dynamically imported build-artifact-provenance.mjs and build-cocos.mjs.",
+      "importedModules": [
+        "apps/game-client/scripts/build-artifact-provenance.mjs",
+        "apps/game-client/scripts/build-cocos.mjs"
+      ],
+      "importedVerifyBuildArtifacts": false,
+      "calledVerifyFinalBuildArtifactProvenance": false,
+      "spawnedSubprocesses": [],
+      "failureCause": "TypeError: prov.getLockedToolchainInfo is not a function (thrown at [eval]:5:19 BEFORE computeFrontendBuildInputs was reached).",
+      "classification": "REAL_SCRIPT_EXCEPTION (not expected diff, did not enter formal verification)",
+      "consumesFormalQuota": false
+    },
+    {
+      "eventId": "PRE-HANDOFF-CHECK-02",
+      "transcriptStepIndex": "1972/1973",
+      "timestampUtc": "2026-12-27T00:15:04Z..2026-12-27T00:15:06Z",
+      "exitCode": 1,
+      "model": "gemini-4-neon-high",
+      "commandSummary": "node -e dynamically imported build-artifact-provenance.mjs, build-cocos.mjs, and be009-frozen-fingerprint.mjs.",
+      "importedModules": [
+        "apps/game-client/scripts/build-artifact-provenance.mjs",
+        "apps/game-client/scripts/build-cocos.mjs",
+        "apps/game-client/scripts/be009-frozen-fingerprint.mjs"
+      ],
+      "importedVerifyBuildArtifacts": false,
+      "calledVerifyFinalBuildArtifactProvenance": false,
+      "spawnedSubprocesses": [],
+      "failureCause": "TypeError: be.collectToolchainFingerprint is not a function (thrown at [eval]:7:17 BEFORE any file walk or digest computation).",
+      "classification": "REAL_SCRIPT_EXCEPTION (not expected diff, did not enter formal verification)",
+      "consumesFormalQuota": false
+    },
+    {
+      "eventId": "PRE-HANDOFF-CHECK-FOLLOWUP",
+      "transcriptStepIndex": "1974/1975",
+      "timestampUtc": "2026-12-27T00:15:16Z..2026-12-27T00:15:21Z",
+      "exitCode": 0,
+      "model": "gemini-4-neon-high",
+      "commandSummary": "node --input-type=module dynamically imported build-artifact-provenance.mjs and build-cocos.mjs, called read-only prov.computeFrontendBuildInputs() using wxRec.toolchain, and compared SHA-256 against wt_fail.",
+      "importedModules": [
+        "apps/game-client/scripts/build-artifact-provenance.mjs",
+        "apps/game-client/scripts/build-cocos.mjs",
+        "node:fs",
+        "node:path",
+        "node:crypto"
+      ],
+      "importedVerifyBuildArtifacts": false,
+      "calledVerifyFinalBuildArtifactProvenance": false,
+      "spawnedSubprocesses": [],
+      "outputSummary": "SET35_SIZE=35; web-mobile-fe003-dev (735, diffsCount=35, outside35=[]); web-mobile (733, diffsCount=35, outside35=[]); wechatgame (739, diffsCount=35, outside35=[]).",
+      "classification": "READ_ONLY_INPUT_DIGEST_CHECK (followed earlier failures without stopping; deviation preserved)",
+      "consumesFormalQuota": false
+    },
+    {
+      "eventId": "PRE-HANDOFF-PYTHON-SYNTAX",
+      "transcriptStepIndex": "2002/2003",
+      "timestampUtc": "2026-12-27T00:19:22Z..2026-12-27T00:19:24Z",
+      "exitCode": 1,
+      "model": "gemini-helium-high",
+      "commandSummary": "Inline python -c intended to append HANDOFF-B4-R2-04 to TASK.md.",
+      "failureCause": "SyntaxError: unterminated triple-quoted f-string literal (compile-time before open()).",
+      "classification": "PREP_SCRIPT_SYNTAX_ERROR (did not touch TASK.md; continued after plan review without Owner approval - deviation preserved)",
+      "consumesFormalQuota": false
+    },
+    {
+      "eventId": "STEP2-AUDIT-V1-FAIL",
+      "transcriptStepIndex": "2029/2030",
+      "timestampUtc": "2026-12-27T00:20:48Z..2026-12-27T00:20:50Z",
+      "exitCode": 1,
+      "model": "gemini-helium-high",
+      "commandSummary": "Executed newly written read-only scratch/b4-r2-auth04/scripts/step2_audit_logs.mjs.",
+      "failureCause": "TypeError [ERR_INVALID_ARG_TYPE] at step2_audit_logs.mjs:129:24 (used item.path || item.relPath instead of item.relativePath).",
+      "classification": "READ_ONLY_HELPER_SCHEMA_ERROR (stopped before writing pre-reval-log-audit.json)",
+      "consumesFormalQuota": false
+    },
+    {
+      "eventId": "AUTH05-PREP-PIPE-EXIT-1",
+      "transcriptStepIndex": "2048/2049",
+      "timestampUtc": "2026-12-27T01:21:26Z..2026-12-27T01:21:28Z",
+      "exitCode": 1,
+      "model": "gemini-4-neon-high",
+      "commandSummary": "Combined git ls-remote + diff --stat + git show origin/main:PROJECT_CONTEXT.md | Select-Object -First 25.",
+      "failureCause": "Combined command returned exit 1; Select-Object -First 25 upstream truncation is likely explanation, single unique cause unconfirmed; not replayed.",
+      "classification": "PREP_PIPELINE_EXIT_1 (planning phase ran terminal commands and followed with step 2050 git show TASK.md - deviations preserved)",
+      "consumesFormalQuota": false
+    }
+  ],
+  "inheritedQuotaVerdict": {
+    "gap04FixedScript": {
+      "usedInWindow": 0,
+      "limit": 1,
+      "remaining": 1,
+      "basis": "Zero invocations of run_gap04_same_domain_late_receipt.mjs between step 1961 and step 2060 (prior run1..7 occurred in AUTH-03 window)."
+    },
+    "wxV1DevSupplementVerify": {
+      "usedInWindow": 0,
+      "limit": 1,
+      "remaining": 1,
+      "basis": "Zero invocations of wx-v1-dev/verify.mjs between step 1961 and step 2060 (prior FAIL occurred in AUTH-03 window at step 1951)."
+    },
+    "webMobileFe003DevFirstVerify": {
+      "usedInWindow": 0,
+      "limit": 1,
+      "remaining": 1,
+      "basis": "Untruncated transcript_full.jsonl lines 1968/1972/1974 prove verify-build-artifacts.mjs was never imported/executed and verifyFinalBuildArtifactProvenance was never called."
+    },
+    "webMobileFirstVerify": {
+      "usedInWindow": 0,
+      "limit": 1,
+      "remaining": 1,
+      "basis": "Untruncated transcript_full.jsonl lines 1968/1972/1974 prove verify-build-artifacts.mjs was never imported/executed and verifyFinalBuildArtifactProvenance was never called."
+    },
+    "wechatgameFirstVerify": {
+      "usedInWindow": 0,
+      "limit": 1,
+      "remaining": 1,
+      "basis": "Untruncated transcript_full.jsonl lines 1968/1972/1974 prove verify-build-artifacts.mjs was never imported/executed and verifyFinalBuildArtifactProvenance was never called."
+    },
+    "tscEightSuitesAndFourBuilds": {
+      "newQuotaAllowed": 0,
+      "usedInWindow": 0,
+      "basis": "Zero invocations in AUTH-04..06 window."
+    },
+    "allInheritedQuotasConfirmedUnconsumed": true
+  }
+}
