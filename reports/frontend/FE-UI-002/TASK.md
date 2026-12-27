@@ -2012,3 +2012,29 @@ node apps/game-client/scripts/verify-build-artifacts.mjs --targets=wechatgame --
 - 四目标全部通过后才继续[原 Web、微信、交付要求](https://github.com/Revee1106/idle-fishing/blob/d172989ffae019b937849931c9cb6709591ed840/reports/frontend/FE-UI-002/TASK.md#L1861-L1866)。保留 Web 无新增与新增一次对照、可信鱼获及双段各 ≥10 秒阅读。Web 通过后核实原包和 T1 全同 592/592。原 T1 不改，独立工作副本全同后才请负责人仅改 appid，独立 T2 核实前不开 IDE。完成 T3、T3-POST、微信三尺寸和原全部矩阵。
 - 仅在 reports/frontend/FE-UI-002/ 追加 TASK.md 事件、新增 B4-R2-REPORT.md 与 evidence/b4/r2/ 下脱敏证据和 SHA256SUMS.txt。交付追加 DELIVERY-B4-R2-01，分列四次停机、四次非零退出、偏差、额度核实、修正差异、结果及历史缺口。保留原件，禁入库私有路径、原始会话、凭据、AppID、存档、缓存和包体。普通提交，非强推，禁改写历史。逐笔独立核实远端 SHA、单父、路径、内容，按远端 Git blob 逐项复算 SHA-256。无需离线包。
 - 本笔推送并独立核验后状态为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`（分步生效），待 HANDOFF-B4-R2-05。原机额度核实、修正及后续执行均 NOT_RUN。仅在全部必验闭合和证据读回后可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停。撤销、缩权、替代或交付即停止相应权限。不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## B4-R2-BLOCK-05 / B4-R2-PRECHECK-05 · 2026-12-27 Asia/Taipei（收件登记，原机具体时分 UNKNOWN）
+
+**FE_UI_002_B4_R2_BLOCKED**。负责人转交原机准备阶段停机回执。依据[B4-R2-AUTH-05 §2～3](https://github.com/Revee1106/idle-fishing/blob/488acc49a62ad09bcfcc35b94d4bde3265d69738/reports/frontend/FE-UI-002/TASK.md#L1980-L1994)、[原停止条件](https://github.com/Revee1106/idle-fishing/blob/488acc49a62ad09bcfcc35b94d4bde3265d69738/reports/frontend/FE-UI-002/TASK.md#L1774-L1780)及 PM-002 §3～5 仅登记阻塞与主控预审。原机报告已停，未完成接手。不得直接按旧授权快进、补登记、追加取证、重放、修脚本或运行验证。本笔不授予恢复权限，不追认偏差。
+
+### 1. 远端事实及原机自报
+
+- 以 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 恢复，核对 45 个远端 heads。规范分支 `dev/fe-ui-002`，唯一入口 `reports/frontend/FE-UI-002/TASK.md`。固定候选 `dc171782c2bd8671d3c11e39568cfbb5cfb85471` 未变。最近接手 `b5141120e00ca23c13b91bc940fe2566584105b7` → 第四次停机 `d172989ffae019b937849931c9cb6709591ed840` → [第五笔授权](https://github.com/Revee1106/idle-fishing/blob/488acc49a62ad09bcfcc35b94d4bde3265d69738/reports/frontend/FE-UI-002/TASK.md#L1928-L2014) `488acc49a62ad09bcfcc35b94d4bde3265d69738`（本笔唯一父提交）。从最近接手至该授权共两笔，仅本文 +120/−0，全文 2,014 行。未见 HANDOFF-B4-R2-05 事件、B4-R2-REPORT.md 或 R2 交付目录。
+- 原机报本地仍在上次接手提交，当时落后两笔，工作区干净，未快进。原包、失败树、T1、失败脚本和历史证据据报保留。此处只核 GitHub，不把原机自报当作现场独立核验。ChatGPT 主控（Codex 工作会话，具体子档、实例与额度 UNKNOWN）按 PM-004 G5 评估过 DeepSeek 4.1 Flash 1017，本次需同时判断归因、分工和停止条件，一并完成单文件阻塞登记，避免增设写入者。综合独审 UNASSIGNED。
+
+### 2. 三组命令及处置顺序（按回执脱敏摘要）
+
+| 顺序 | 原机报告 | 主控核对 |
+|---|---|---|
+| 1 | fetch、两次 rev-parse、log、status 合为一组，整体 0 | 仅 fetch 后显式拦截非零。其余未逐条核对并留存结果。fetch 可更新本地远端跟踪引用及 FETCH_HEAD，工作区干净不能表述为本机零写入。前两组含命令级 HTTP 参数，未见持久配置改动证据。 |
+| 2 | ls-remote、diff --stat、git show origin/main:PROJECT_CONTEXT.md 接 Select-Object -First 25，整体 1 | 返回 45 个 heads、单文件 +120 和前 25 行。前两项与远端吻合。未见各子命令独立退出码、完整 stderr 或宿主退出码传递记录。该组是本轮首个已知非零退出，触发停报。 |
+| 3 | 随后另发 git show 读取 488acc49 下 TASK.md，报告 Git 与外层均为 0，再以 read_file 查看正文 | 读取动机为核实停止条款。此后才停。未见重试命令 2 或开展正式验证。第三组的对象与第二组不同，其成功不能证明第二组的归因。 |
+
+- **原因待证**　[Windows PowerShell 5.1 的 Select-Object 说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-5.1)支持取足对象后提前停止上游的解释。仅凭组合退出码和截取结果不能证明 git show 原生进程返回 1，亦不能认定 broken pipe 为唯一原因。保留原始退出记录，不改判为预期成功。现有材料未指向游戏或产物缺陷，无须以重放失败管道证明归因。
+- **流程偏差**　前两组未落实逐条核对后再派发。组 2 后续发组 3 并读文件，不能记为立即停止全部派发。读取范围有限，不与重跑测试混算。按[ROLE-B4-R2-02](https://github.com/Revee1106/idle-fishing/blob/488acc49a62ad09bcfcc35b94d4bde3265d69738/reports/frontend/FE-UI-002/TASK.md#L1597)，规划及复核归 `gemini-4-neon-high`，执行、取证与专项写入归 `gemini-helium-high`。回执称三组均由前者在规划阶段执行，包含 fetch 及远端取证，按所报登记分工偏差，真实路由以原始记录为准。未见换人授权，实际额度 UNKNOWN。
+
+### 3. 额度与待裁决建议
+
+- 本次列出的三组命令未见调用正式校验器、GAP-04、测试或构建。按回执，[§3 额度核实](https://github.com/Revee1106/idle-fishing/blob/488acc49a62ad09bcfcc35b94d4bde3265d69738/reports/frontend/FE-UI-002/TASK.md#L1988-L1994)尚未执行，[Step 2 修正版](https://github.com/Revee1106/idle-fishing/blob/488acc49a62ad09bcfcc35b94d4bde3265d69738/reports/frontend/FE-UI-002/TASK.md#L1996-L2000)未改、未跑（已用 0/1）。AUTH-04 前两次三目标检查及后续调用的实际用量仍待核，GAP-04 与微信补核仍须确认。正式额度不重置、不增加。类型检查、八组及四目标构建新增均为 0。后续实测、验收与交付未完成。
+- **建议，待负责人明确授权**　维持原机双阶段分工，由执行阶段从首条准备命令开始负责全部终端操作与取证，规划阶段仅审阅已有材料。按新授权实际远端 HEAD 恢复，不回退至旧授权。单次只派发一个原生命令，完整承接输出，立即保存该进程退出码、错误输出并确认后置条件，成功后才从内存摘行。失败时仅根据已有输出报告，不再另发命令或读取文件。保留本轮记录和上轮四次非零退出，不为确定旧故障唯一原因重演管道。
+- 若获批并完成新交接确认、授权归档和远端核验，方可按新任务书先登记实际接手，再按 AUTH-05 §3～5 顺序核实原用量、条件修正一次及继续原验收。任何承接正式次数已用或无法证实未用，立即停报，不得修正脚本。沿用原白名单、隔离、串行、失败即停和全部验收要求。未启动 R3、综合独审、冻结、合并、tag、上传、分发或发布。
