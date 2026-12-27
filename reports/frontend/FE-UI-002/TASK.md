@@ -1892,3 +1892,35 @@ node apps/game-client/scripts/verify-build-artifacts.mjs --targets=wechatgame --
   - 仓库写入白名单：仅限 `reports/frontend/FE-UI-002/`（`TASK.md` 追加、新增 `B4-R2-REPORT.md`、`evidence/b4/r2/` 与 `SHA256SUMS.txt`）；
   - 严格串行、失败即停：从第一步准备命令起逐条核对退出码、完整输出与后置条件；任何失败（含环境、工作树、依赖、文件操作、仓库外脚本、校验与断言不符）立即停报，禁止自行修补重跑、并行预排或自动重试。
 - **待办顺序**：只读核验前置九条日志及 `wx-v1-dev.json` 勘误 → 固定 GAP-04 脚本单次受控运行（先完整备份 `run7` 原件） → 新建独立 `dc171782` 复核树并完成 35 路径三方核实与逐文件二进制复制 → 预核 739/719 及另三目标输入摘要 → 严格串行四目标 `--out` 产物复核 → 独立 Web `GAP-06` 补证（字符串 `payload` 解析确认非空 `fishIds` + 受控无新增 `SHOW` 对照 + 双段 `>=10,000 ms`） → 复核原 `T1` 并另建工作副本交负责人仅填 `appid`（禁提前开 IDE） → `T2 / T3 / 微信三尺寸 / T3-POST` → `B4-R2-REPORT.md`、`evidence/b4/r2/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R2-01`。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
+
+## B4-R2-BLOCK-04 / B4-R2-PRECHECK-04 · 2026-12-27 Asia/Taipei（收件登记，原机时刻以原日志为准）
+
+**FE_UI_002_B4_R2_BLOCKED**。负责人转交原机停机回执及操作顺序。执行者报告已停止。依据[负责人停止条件](https://github.com/Revee1106/idle-fishing/blob/b5141120e00ca23c13b91bc940fe2566584105b7/reports/frontend/FE-UI-002/TASK.md#L1746-L1748)、[B4-R2-AUTH-04 §3](https://github.com/Revee1106/idle-fishing/blob/b5141120e00ca23c13b91bc940fe2566584105b7/reports/frontend/FE-UI-002/TASK.md#L1774-L1780)及 PM-002 §4、§5 仅登记阻塞与主控预审。本笔无补充授权，不批准改脚本、重跑、恢复工作树字节、进入 T2 或继续验收。
+
+### 1. 远端与现场
+
+- 主控从 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 恢复，核对 45 个远端 heads。规范分支 `dev/fe-ui-002`。固定候选 `dc171782c2bd8671d3c11e39568cfbb5cfb85471` → 历次归档 → B4-R2-AUTH-04 `4d4b12d8e60ee4eea49b2b73471a96f9b8bc064a` → [HANDOFF-B4-R2-04](https://github.com/Revee1106/idle-fishing/blob/b5141120e00ca23c13b91bc940fe2566584105b7/reports/frontend/FE-UI-002/TASK.md#L1868-L1894) `b5141120e00ca23c13b91bc940fe2566584105b7`（本笔唯一父提交）。接手为单父，只有 TASK.md +28/−0。候选至接手共六笔，仅本文 +396/−0。未见 B4-R2-REPORT.md 或 evidence/b4/r2/ 交付。保留接手记录的事实，不将其视为此前失败后获准继续的依据。
+- ROLE-B4-R2-02 未变。原机 Antigravity 登记 `gemini-4-neon-high` 规划复核、`gemini-helium-high` 执行，接手时额度可用、精确余额 UNKNOWN，综合独审 UNASSIGNED。主控仅核对远端代码、提交及转交内容，未读原机脚本、命令原文、原始日志、包体或存档。按 PM-004 G5 评估过 DeepSeek 4.1 Flash 1017，此次阻塞判定和单文件安全登记一并完成，不增设写入者。
+
+### 2. 本轮退出码与执行顺序
+
+转交的操作记录中至少四次标记退出码 1。Step 2 是本次停报位置，不能登记为本轮首次非零退出。按已知顺序分列如下。
+
+| 顺序 | 事件与后续 | 待核事项 |
+|---|---|---|
+| 1 | 接手提交前检查三目标 frontendBuildInputs 精确差异，退出 1，随后继续读代码和检查 | 首个可见非零退出。需原命令、结果、是否按预定规则表示预期差异及是否触发正式校验器。 |
+| 2 | 检查三目标在 35 路径外是否零差异，退出 1，随后又执行三目标差异检查 | 第二次非零退出和后续调用均须核对，不能仅据操作标题认定失败性质、检查通过或次数。 |
+| 3 | PowerShell 内联 Python 追加接手记录报 SyntaxError，退出 1。改用直接编辑，提交推送接手记录，继续 Step 2 | [接手记录](https://github.com/Revee1106/idle-fishing/blob/b5141120e00ca23c13b91bc940fe2566584105b7/reports/frontend/FE-UI-002/TASK.md#L1886)已披露，自报未写入文件。即使前两项是预期差异，这次准备操作失败也已触发立即停报。转交内部规划复核未取得负责人续作授权。 |
+| 4 | 约 08:21，仓库外 step2_audit_logs.mjs 第 129 行 path.join 收到 undefined，ERR_INVALID_ARG_TYPE，退出 1。自报未生成 pre-reval-log-audit.json，后只读查字段并停报 | 本次日志核验未完成。保留原脚本、指纹、错误、可能的部分输出以及失败前后的完整命令时序。未见此脚本被重跑的证据。 |
+
+- 现有材料足以确认至少一次失败后继续，不能认定全过程遵守首次失败即停。前两次非零退出是否为任务书已列明且精确命中的预期对照仍待证。要区分只读定位、提前实质检查、独立输入计算与正式校验器调用，逐次核实实际进程、命令参数、cwd、时间、输出、退出码及后置条件。不得事后把脚本异常改称预期差异。
+
+### 3. 技术预审及额度
+
+- 候选[微信输入生成](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/build.mjs#L300-L322)与[记录写入](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/build.mjs#L858-L864)确认 inputs.files[] 使用 relativePath、bytes、sha256，[校验器](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/verify.mjs#L216-L242)按这三项比对。回执所述 item.path 或 item.relPath 造成路径缺失，与异常相符。item.size 也不符合记录结构。代码核对只支持这一解释，不能证明原机辅助脚本只有两个问题。未发现需要修改候选或构建产物的依据。
+- [另外三目标来源记录](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-cocos.mjs#L725-L733)的 frontendBuildInputs 包含 cleanBuildInputs、dirtyBuildInputPaths、inputFileCount 和 frontendBuildInputDigestSha256，不含逐文件输入表。[计算函数](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L187-L266)返回的数量名为 fileCount。不能以输出清单当输入表，或从摘要直接推断具体差异路径。此处不推定前两次退出原因。LF 测试树只作测试证据，不能替代原构建工作区完成 739/739 核对。
+- 按回执，未新增 tsc、八组或构建，三类新增额度均为 0。固定 GAP-04 脚本与 wx-v1-dev 补核据报本笔均已用 0/1，各余 1 次。另三目标首次正式复核据报各已用 0/1，需先核对接手前调用记录。按[原计次条款](https://github.com/Revee1106/idle-fishing/blob/b5141120e00ca23c13b91bc940fe2566584105b7/reports/frontend/FE-UI-002/TASK.md#L1782-L1792)发起即计次，失败不返还。只读字段检查不等于正式校验，未查明前不按全部未用放行。原机自报未创建本次新复核树，原失败树、构建记录、四包与 T1 留存，后续 Web、微信及交付均未完成。
+
+### 4. 待负责人裁决
+
+建议保留原件及四次非零退出，先核清前两次及其后续调用、接手前后执行范围和实际预算。仅在确认未越用正式次数、来源可核后，允许在仓库外保留原脚本另作修正版，限定上述字段映射与缺字段报错，复核真实结构后单次执行日志审计。核清 LF 测试树、原工作区和失败树的不同用途。一次通过后才按原顺序使用已证实未消耗的剩余额度。任何失败、证据不足或次数不明均停报，不追认偏差，不重置或增加正式额度。须经负责人明确授权、当次交接确认及远端归档核验后方可续接。未启动 R3、综合独审、冻结、合并、tag、上传、分发或发布。
