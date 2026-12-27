@@ -2136,3 +2136,36 @@ gemini-helium-high 从首条准备命令开始
   - 每次仅执行一条原生命令，完整接收 stdout / stderr，立即保存并核对退出码及后置条件；禁止组合多条 Git 命令、禁止原生命令直连 `Select-Object -First`、禁止并行/预排/自动重试；
   - 仓库写入白名单仅限 `reports/frontend/FE-UI-002/`；任何新失败、越界、来源不符或任一承接正式额度已消耗/无法确认，立即停止所有操作并仅依据已有输出上报。
 - **待办顺序**：`AUTH-05 §3` 只读核实三目标调用链与全部承接正式额度 → 若确认未消耗，按 `AUTH-05 §4` 定点修正并单次执行 `step2_audit_logs_v2.mjs` → 按 `AUTH-05 §5` 与 `AUTH-04 §4～7` 完成固定 GAP-04 单次验证、新建 `dc171782` 隔离复核树与 35 路径三方核实及二进制恢复、四目标既有产物 `--out` 串行复核、独立 Web `GAP-06` 补证、原 `T1` 复核与工作副本交负责人仅改 `appid`（禁提前开 IDE）、`T2 / T3 / 微信三尺寸 / T3-POST`、`B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01` 及远端 Git blob SHA-256 复算。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
+
+## B4-R2-BLOCK-06 / B4-R2-PRECHECK-06 · 2026-12-27 Asia/Taipei（收件登记，停机具体时分 UNKNOWN）
+
+**FE_UI_002_B4_R2_BLOCKED**。收到负责人转交的原机停机回执（15,201 字节，SHA-256 `fb163a7a15846c86d670a2248570496e7a14b78c28e897970307426a80651ec1`，仅标识转交文本）。[AUTH-04 §5](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L1794-L1799)要求复核树在恢复后干净。原机报告 35 个未暂存修改，正式产物复核前应停。依[AUTH-06 §3～4](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L2095-L2110)及 PM-002 §3～5 仅登记阻塞、技术预审及建议。未授权原机继续、改索引、转用原工作区、重跑或增加次数。
+
+### 1. 已独立核实的远端事实
+
+- main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 指向 `dev/fe-ui-002` 的 `reports/frontend/FE-UI-002/TASK.md`。核对 45 个远端 heads。[HANDOFF-B4-R2-05](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L2112-L2138) `a91e979ee1926ea690a0877be327de24454f56e9`（本笔唯一父提交）为 `e766abe54daa018f6d4f4d5412698cec19918eb8` 的单父后继，仅本文 +28/−0。固定候选 `dc171782c2bd8671d3c11e39568cfbb5cfb85471` 至接手共 11 笔，仅本文 +640/−0。尚无 B4-R2-REPORT.md 或 evidence/b4/r2/ 正式交付。
+- 固定候选根 tree 为 `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`。主控重新按[35 路径表](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L1801-L1844)核对远端树及逐个文件内容。35 个不同路径均在 apps/game-client/assets/，31 份 .meta、4 份 .ts，模式均为 100644。各 Git blob ID、字节数、LF 数逐项吻合，合计 89,062 字节、3,129 LF、0 CR。若逐个 LF 转成 CRLF，总长为 92,191 字节。此项只证明候选侧数据。
+- [ROLE-B4-R2-02](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L2092) 延续，原机自报 Antigravity 的 gemini-4-neon-high 仅规划复核，gemini-helium-high 独占终端、取证及交付。接手登记额度可用、精确余额 UNKNOWN。实际路由与时序仍须原机证据，综合独审 UNASSIGNED。ChatGPT 主控（Codex 工作会话，具体子档、实例及额度 UNKNOWN）按 PM-004 G5 评估过 DeepSeek 4.1 Flash 1017，因需在同一笔判断候选来源、索引风险和停止条件，自行完成单文件登记及读回，未操作原机。
+
+### 2. 原机回执与保留事项
+
+下表用量按回执登记，尚未独立读到原机日志、脚本、索引、构建记录、包体或存档。已发起动作计次，不以待归档为由重跑。
+
+| 项目 | 回执和主控预审 |
+|---|---|
+| 旧额度取证 | AUTH-04 两次退出 1 归因于调用不存在的 getLockedToolchainInfo、collectToolchainFingerprint，后续仅计算输入摘要。候选中[输入计算](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L187-L266)与[正式校验](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L364-L393)分开，[构建入口](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-cocos.mjs#L831-L833)受直接启动条件约束。所述原因与代码相容。保留脱敏命令、导入、子进程及覆盖到本次停机的逐目标时序，不能仅用步骤编号或缺少输出证明零调用。 |
+| Step 2 修正版 | 报告 1/1、退出 0。原日志复核为 tsc 273 文件、八组 85/85，第九项 tests/frontend/fe-003/run-fe003-tests.mjs。原构建树 739/739，LF 测试树 573/739。首次微信失败为 15 过、2 败，静态 12/12。三项负向对照各含两个正向失败，保留失败明细，不能代替干净复核。 |
+| GAP-04 | 固定脚本报告 1/1、退出 0，同域新世代放行旧回执后无串写。受控结果 SHA-256 `c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff`。与旧 run7 分列，禁止再跑。 |
+| AUTH-06 复核树 | 报告已建分离 HEAD、准备依赖并复制来源、完成三方核实及 35 份二进制复制。恢复后完整干净度条件未通过，不能把 §5 整体记为 PASS。新树 739/719 与另外三目标输入摘要预核尚未完成。 |
+| 四个既有产物 | 报告 wx-v1-dev 补核及 web-mobile-fe003-dev、web-mobile、wechatgame 首次复核各 0/1。此为承接用量，不抹去历史微信 FAIL。类型检查、八组和构建均无新增额度。后续 Web、T1 工作副本、T2、T3、T3-POST、三尺寸及交付仍待完成。 |
+
+- **原件保全待核。** [旧目录保全要求](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L1779-L1780)要求新旧输出分离。回执称备份 18 个文件后恢复 run7，旧 JSON 指纹一致不能单独证明旧目录未被覆盖。须凭既有记录核实实际输出路径、备份方式、旧目录写入范围、18 个文件相对路径与前后指纹，以及新证据独立性。如有覆盖后恢复，如实记偏差，不追认，不得再次覆盖或重跑。
+- **停机时序待核。** 操作清单在复制后出现第一次干净度检查，随后有源码读取、diff、porcelain，最后还有 HEAD 查询。须核实首次显示异常的原始输出与宿主获知时点、此后派发及阶段归属。若已知条件失败仍继续则记偏差。退出码 0 不能证明后置条件成立，当前不认定全程零偏差。
+
+### 3. 两方案预审与授权边界
+
+- **不采用原工作区方案。** [微信专用校验器](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/verify.mjs#L113-L141)仅允许固定 HEAD 或只涉及 reports/frontend/IF-WX-PLAYABLE-V1/ 的后代。实际增量为 reports/frontend/FE-UI-002/TASK.md，即使 739/739 相同也不满足 source_commit_is_fixed_clean_candidate。[另三目标](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L300-L362)对 reports/frontend/ 的规则较宽，不能套到微信。[原隔离要求](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L1606)也已明确规范分支只作登记和交付。不得混用两棵树。
+- **现树不可直接验证。** 若所报 35 条 ` M` 在校验器查询时仍存在，[微信完整状态检查](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/wx-v1-dev/verify.mjs#L60-L70)及[其余目标资产范围检查](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L135-L181)均会命中，后者还要求[输入干净](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/scripts/build-artifact-provenance.mjs#L496-L520)。Git 状态缓存与换行转换可解释 diff 为空而 status 仍列修改，现有材料不足以锁定唯一根因。按 [Git add 文档](https://git-scm.com/docs/git-add)，普通 add 会将指定路径当前内容写入索引，不能预先假定只变缓存。
+- **建议方案 1 改进版，待负责人裁决。** 仅限已恢复的 AUTH-06 隔离复核树。获新授权并完成接手登记后，先以既有记录核清用量、时序和保全情况。保留操作前原始状态及该树独立索引副本，排除并发、索引重定向、外部过滤与忽略标记干扰。确认 HEAD 仍为固定候选、暂存差异为空、完整索引路径/模式/对象与候选相同。按固定表逐项核实磁盘原字节、构建记录、原始及按路径过滤后的 Git 对象 ID，均须与对应候选一致。未暂存内容差异也须为空。若完整状态已干净，跳过写入。否则只允许精确 35 条表内未暂存 M，无额外路径、暂存、冲突、删除或未跟踪项。
+- 经批准且前置全部满足时，仅在上述状态仍存在时对表内 35 个明确路径执行一次定点 `git add -- <逐项路径>`。不得用目录、通配符、全量 add、忽略标记、配置或属性修改掩盖差异。前后均以 `git write-tree` 对照上述候选根 tree，逐项复核索引条目、模式及原始文件指纹不变。操作后暂存与未暂存差异、完整 porcelain（含全部未跟踪）及校验器对应范围均须为空。复核树禁止提交、推送、自动重置或另试方案。任何异常、证据不足或未达到后置条件立即停报。
+- 满足前述门禁后，方可在原额度内从[恢复后预核](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L1799)继续，按[既定四目标和平台顺序](https://github.com/Revee1106/idle-fishing/blob/a91e979ee1926ea690a0877be327de24454f56e9/reports/frontend/FE-UI-002/TASK.md#L1846-L1866)逐条执行并交付。全部历史记录、白名单、隔离、串行及失败即停规则保留。不得增加测试、构建或校验次数。不启动 R3、综合独审、冻结、合并、tag、上传、分发或发布。当前仅完成停机预审，须负责人明确授权、当次交接确认和远端归档核验后才能续接。
