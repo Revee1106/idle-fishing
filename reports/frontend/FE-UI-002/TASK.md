@@ -2108,3 +2108,31 @@ gemini-helium-high 从首条准备命令开始
 6. **平台与交付。** 四目标全过后方可继续 Web 持久化、鱼获、无新增与新增一次对照及双段各 ≥10 秒阅读。Web 通过后核对原包和 T1、独立工作副本各 592/592 全同，原 T1 不动。届时才请负责人仅改工作副本 appid，独立 T2 核实前不开 IDE。继续 T3、T3-POST、微信三尺寸及全部原矩阵。按[原白名单](https://github.com/Revee1106/idle-fishing/blob/9c27ae3a26ef124b88063f8b22ffc4013237e797/reports/frontend/FE-UI-002/TASK.md#L1768-L1772)及[交付要求](https://github.com/Revee1106/idle-fishing/blob/9c27ae3a26ef124b88063f8b22ffc4013237e797/reports/frontend/FE-UI-002/TASK.md#L1861-L1866)在专项内追加 DELIVERY-B4-R2-01，提交 B4-R2-REPORT.md、脱敏证据及 SHA256SUMS.txt。分列五次停机、上轮四次非零退出与本轮三组命令、全部偏差、用量及历史缺口。原件留机，敏感信息不入库。逐笔普通提交、非强推，远端复核父链、路径、全文及逐项 Git blob 内容的 SHA-256。无需离线包。
 
 **状态**　本笔远端核验通过后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，仅先开放接手准备和登记。原机本次接手、额度核实、脚本修正与后续执行均 NOT_RUN。全部必验及远端证据核验通过后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停。撤销、缩权、替代或交付即停止相应权限。BE-010 保持暂停。不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## HANDOFF-B4-R2-05 · 2026-12-27 15:31 Asia/Taipei（FE-UI-002-B4-R2 依据 B4-R2-AUTH-06 正式续接登记）
+
+- **任务 ID**：`FE-UI-002-B4-R2`（依据 `OWNER-B4-R2-PRECHECK-05 / B4-R2-AUTH-06`，完成接手登记远端核验后按 `B4-R2-AUTH-05 §3～5` 及 `B4-R2-AUTH-04 §4～7` 仍有效条款推进；零源码/仓库测试/美术/Git 配置/校验器改动，零新增构建、`tsc` 及八组自动化）。
+- **正式双阶段模型分工（`ROLE-B4-R2-02`）**：
+  - 规划及复核模型：`gemini-4-neon-high`（本轮仅在规划阶段依据已有材料生成执行计划并立即移交，零终端操作、零 Git 命令、零文件读写）；
+  - 执行、取证、报告及 Git 提交模型：`gemini-helium-high`（自本轮首条准备命令 `git fetch origin` 起独占终端操作、只读核验、接手登记及后续执行）；
+  - 宿主机：Windows 11 Pro x64（已脱敏机名与盘符）；原连续会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`；负责人已核对选型，额度可用，精确余额 `UNKNOWN`。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；参与设计、实施、修改者及主控不得独审本候选。
+- **PM-002 §5 负责人确认依据**：直接引用 `e766abe54daa018f6d4f4d5412698cec19918eb8` §1 授权原文：负责人确认自 `9c27ae3a26ef124b88063f8b22ffc4013237e797` 至本次主控登记及原机续接，除已披露偏差、待归档证据、本次裁决授权及登记外未同步事项为 `NONE`。
+- **固定基线与远端核验（全部由 `gemini-helium-high` 逐条单一原生命令核实，退出码均为 `0`）**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已核验 `45` 个远端 heads）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已完整只读恢复 `PROJECT_CONTEXT.md`，未接截断管道）。
+  - 规范分支 `origin/dev/fe-ui-002` 授权起点：`e766abe54daa018f6d4f4d5412698cec19918eb8`（单父 `9c27ae3a26ef124b88063f8b22ffc4013237e797` `B4-R2-BLOCK-05 / B4-R2-PRECHECK-05` ← `488acc49a62ad09bcfcc35b94d4bde3265d69738` `AUTH-05` ← `d172989ffae019b937849931c9cb6709591ed840` `B4-R2-BLOCK-04` ← `b5141120e00ca23c13b91bc940fe2566584105b7` `HANDOFF-B4-R2-04`）。
+  - `AUTH-05..AUTH-06` 差异核实：仅 `reports/frontend/FE-UI-002/TASK.md`（`+96/-0`）。
+  - 固定源码与测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`；冻结依赖：BE-009 `03c64fc6e1057c9cee8c813450d1b43b447384f4`；UI-001 第一版 `027fe25b21d6c136c1bcf1c93102bc01a612556f`。
+  - 工作区已从 `b5141120e00ca23c13b91bc940fe2566584105b7` 干净安全快进至 `e766abe54daa018f6d4f4d5412698cec19918eb8`（0 staged/unstaged/untracked，0 stash，未合并 `main`，未修改任何 Git 配置）。
+- **锁定工具链与现场保全**：Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。既有现场（原构建工作区、LF 隔离测试树、失败复核树、`run-20261226141708-8a59eb`、原始 `T1` 副本、`scratch\b4-r2-logs\`、`scratch\b4-r2-auth03\`、原始失败 `step2_audit_logs.mjs`）均原样保留。残留进程检查未见 Cocos Creator 进程（仅存 1 个早期 `node` 与若干 `WeChatAppEx` 后台进程，待后续需要时核对隔离）。
+- **历次停机与全部流程偏差（原样保留，不追认）**：
+  - 历史停机：`BLOCK-01`（R2 初始探针）、`BLOCK-02`（开发期超次及 5 次生成错误自动唤醒）、`BLOCK-03`（GAP-04 `run1..6` 未停报、失败树重建退出 1 后继续、首次 `wx-v1-dev` 校验 `OVERALL: FAIL`）、`BLOCK-04`（`AUTH-04` 四次非零退出：接手前两次三目标检查退出 1、内联 `python -c` `SyntaxError` 退出 1、`step2_audit_logs.mjs` 第 129 行 `TypeError` 退出 1；失败后继续执行）、`BLOCK-05`（`AUTH-05` 准备阶段三组命令：组合命令整体 0、含 `Select-Object -First 25` 管道组合整体 1、非零退出后仍发第三组读取 `TASK.md` 整体 0 且规划阶段执行了终端取证操作；不重演失败管道）。
+- **已用、待核及本轮预算（`AUTH-06` 零新增额度）**：
+  - 独立 `tsc`、原八组自动化及其子集、四目标构建：授权前已用完，新增额度全部 `0`（禁止直接或间接重跑）；
+  - `AUTH-04` 前两次三目标检查及后续调用的实际用量：**待核**（将在本笔登记远端核验通过后，立即按 `AUTH-05 §3` 只读取证 `transcript.jsonl` / `transcript_full.jsonl` 逐目标判定，禁止重放）；
+  - 固定 GAP-04 脚本（`cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154`）、`wx-v1-dev` 补核、`web-mobile-fe003-dev` / `web-mobile` / `wechatgame` 首次复核：**待核**（须在 `AUTH-05 §3` 证实未消耗后才可沿用原各 1 次）；
+  - 仓库外 `step2_audit_logs.mjs` 修正版：已用 `0/1`（仅在 `AUTH-05 §3` 证实承接正式额度未消耗后，按 `AUTH-05 §4` 仅修正 `relativePath`、`bytes` 与字段存在性检查并执行一次）。
+- **执行与停止纪律（自首条准备命令起严格落实）**：
+  - 每次仅执行一条原生命令，完整接收 stdout / stderr，立即保存并核对退出码及后置条件；禁止组合多条 Git 命令、禁止原生命令直连 `Select-Object -First`、禁止并行/预排/自动重试；
+  - 仓库写入白名单仅限 `reports/frontend/FE-UI-002/`；任何新失败、越界、来源不符或任一承接正式额度已消耗/无法确认，立即停止所有操作并仅依据已有输出上报。
+- **待办顺序**：`AUTH-05 §3` 只读核实三目标调用链与全部承接正式额度 → 若确认未消耗，按 `AUTH-05 §4` 定点修正并单次执行 `step2_audit_logs_v2.mjs` → 按 `AUTH-05 §5` 与 `AUTH-04 §4～7` 完成固定 GAP-04 单次验证、新建 `dc171782` 隔离复核树与 35 路径三方核实及二进制恢复、四目标既有产物 `--out` 串行复核、独立 Web `GAP-06` 补证、原 `T1` 复核与工作副本交负责人仅改 `appid`（禁提前开 IDE）、`T2 / T3 / 微信三尺寸 / T3-POST`、`B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01` 及远端 Git blob SHA-256 复算。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
