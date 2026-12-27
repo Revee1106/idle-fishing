@@ -2763,3 +2763,26 @@ B4-R2 全部剩余验收及正式交付。
   - 本轮新增唯一额度：完整隔离 Web `GAP-06` **`0/1`**（必须先完成原三图视觉复核、原包 `favicon` 静态依赖核实、固定候选 `favicon_source.png` Git blob `f70f2c59f5eee60a5e1e5471ff66779464b8f5d2` / `5,342` 字节核实、仓库外脚本编写及 `gemini-4-neon-high` 完整静态复核 PASS 后方可发起）。
   - 后续 `NOT_RUN`：Web 全部通过后的微信 `T1` 复核、`T1-work`、负责人改 `appid`、独立 `T2`、`T3`、三尺寸（`≥15` 原图）、`T3-POST`、同档闭环回归、`B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01`。
 - **执行纪律与停点**：单命令串行、完整接收 stdout/stderr、即时核查退出码及后置条件；禁止修改源码/仓库测试/美术/配置/校验器/构建记录/原始产物/原 T1 及旧证据，禁止过滤错误/屏蔽 404/放宽断言；任何新失败即停报。完成后回报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW` 并停止，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
+
+## B4-R2-BLOCK-09 / B4-R2-PRECHECK-10 · 2026-12-27 Asia/Taipei（收件登记，原机停机时分 UNKNOWN）
+
+**FE_UI_002_B4_R2_BLOCKED**。项目负责人转交原机停机回执。微信 T3 首次快照审计报退出 1，根因 UNKNOWN。依据[AUTH-10 §3](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2719-L2723)及 PM-002 §3～5，仅追加必要的阻塞与主控预审记录。原机请求只读查看两份日志。请求待负责人裁决，未授权查因、修补、再采、继续实测或交付。
+
+### 1. 远端事实与接手勘误
+
+- 主控自 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 根 PROJECT_CONTEXT.md §5.0 恢复，核对 45 个远端 heads。规范分支 `dev/fe-ui-002`，唯一入口 `reports/frontend/FE-UI-002/TASK.md`。[HANDOFF-B4-R2-09](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2748-L2765) `b2488c82a217206f2f12aabd74a59ff25df1337b`（本笔唯一父提交）单父 [AUTH-10](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2643-L2746) `d7fb0df7538159822714c7df283bf21ee9dd0c2f`，仅本文 +19/−0。固定源码和测试候选 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`，至此次接手 23 笔仅本文 +1267/−0。
+- **追加勘误**　[接手登记](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2753)混用了起点和累计行数。按 GitHub 实际差异，`ceb59923` 至 `d4e8e993` 为 DIAG-01 单笔 +39/−0，`d4e8e993` 至 `d7fb0df7` 为 AUTH-10 单笔 +105/−0，`ceb59923` 至 `d7fb0df7` 两笔合计 +144/−0。保留原文。
+- 维持[原机双阶段分工](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2716-L2717)。Antigravity 的 gemini-4-neon-high 仅规划与静态复核，gemini-helium-high 独占执行。接手所报额度可用、精确余额 UNKNOWN，实际逐阶段记录待交证。综合独审 UNASSIGNED。ChatGPT 主控（Codex 工作会话，具体子档、实例与额度 UNKNOWN）按 PM-004 G5 评估 DeepSeek 4.1 Flash 1017 后，因须区分失败层次、取证边界及操作授权，随预审直接归档。仅核对 GitHub 与转交回执，原机现场、工作区和本次原始证据未独立检查。
+
+### 2. 分项判断与证据边界
+
+1. **Web GAP-06**　原机报告原三图、原包依赖及源图核实完成，新增唯一一次验证已用 1/1，退出 0、整体 PASS、stderr 为空，三张新图视觉核对通过。据报 consoleErrors、httpErrors、uncanceledNetFailures 均为 0，serverFaviconEvents=2，fishIds=8，停钓与垂钓中阅读分别 13,885 ms、13,969 ms，nextSeqDelta=0。两段所报时长均超过 10 秒。按[原条件](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2725-L2737)保留为执行方结果，完整静态复核记录与执行版对应关系、图标响应及错误采集、持久化与提示时序、鱼获和双段明细等仍待交证。未据此认定独立验收通过。保留 AUTH-08 原始 FAIL、历史问题及[五份记录的指纹边界](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2743)。不重跑 Web。
+2. **T1 与 T1-work**　原机报告均退出 0，各 592/592 份文件全同，摘要 `07ea8295555738ba0291b4feee22b0751c478bed5a39c857241a681939ecf353` 与[原包登记](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L1522-L1529)相符。原机称原 T1 未动。逐文件原件待交证。
+3. **T2 技术结果与流程分列**　原机报告退出 0、ideOpenedYet=false、592 份文件中 591 份逐字节一致，仅工作副本 project.config.json 的 appid 字段值变更。[AUTH-10 §6.1](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2741)要求负责人仅改新副本该键并确认，执行者独立采集 T2 通过后才通知打开 IDE。“复用此前测试 appid”未说明实际填写人、确认依据与时序，不能由键差异或布尔标记推定上述流程完成，亦不据此断定越权。需区分本地工作副本必要配置与日志、脚本、证据中的明文留存，禁止回传值。流程待核，不追认、不事后重造 T2。
+4. **首个已报失败**　原机称打开工作副本后运行 `wechat_t3_audit.mjs --phase=T3` 退出 1，随即停机，未另读日志、修补、重跑或操作 IDE。可确认已报 T3 审计失败，尚不知是否生成完整或部分快照、是否进入比对、首个错误行、预期与实得、差异对象及来源。不能判定是脚本或环境异常、IDE 配置与日志写回，还是代码或资源发生改变，也不能宣称游戏文件全同或已受损。[R1 同类快照](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/evidence/b4/r1/b4-r1-copy-audit.txt#L29-L38)有私有配置及 debug.log 的历史记录，不能套用为本轮事实或自动放行。按[B4-10](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L874)逐项核源，游戏代码与资源必须字节一致。
+
+### 3. 停点及建议，待负责人另行裁决
+
+- **保全和用量**　原机称接手后无新仓库修改、提交或推送。Web、T1、T1-work、T2 及 T3 失败现场仍在原机仓库外，待归档。T3 首次审计失败，无重试许可。[此前各项用量](https://github.com/Revee1106/idle-fishing/blob/b2488c82a217206f2f12aabd74a59ff25df1337b/reports/frontend/FE-UI-002/TASK.md#L2760-L2764)不重置，无新增测试、构建或正式校验额度。微信三尺寸与截图、T3-POST、等宽对照、B4-R2-REPORT.md、evidence/b4/r2/、SHA256SUMS.txt 及 DELIVERY-B4-R2-01 均报 NOT_RUN。原机保持停止，不操作 IDE 或改动现场。
+- **建议仅只读诊断**　如另获授权，先看本轮既有 wechat-t3.err.log 与 wechat-t3.out.log，限必要时对照失败脚本相关代码、已有同轮 T3 输出或部分清单、T2 脱敏摘要及现有操作时序。核实首次失败、最后成功步骤、快照覆盖范围与可用性、是否存在实际文件差异及 T2 操作与开 IDE 顺序。只报有证据的事实及脱敏定位，缺失列 EVIDENCE_GAP，未知记 UNKNOWN。不得读出或索取 AppID、回传私有配置、扫描现存工作副本补历史、补算、补拍或执行脚本。完成后提交脱敏文字回执即停。
+- **门禁**　上述建议尚未生效。须负责人明确授权与当次交接确认、正式归档及远端核验后才可开始相应动作。不得以本预审或旧授权自行恢复。BE-010 继续暂停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
