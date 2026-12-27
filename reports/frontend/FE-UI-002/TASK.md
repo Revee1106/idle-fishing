@@ -2284,3 +2284,30 @@ git add -- "apps/game-client/assets/resources/ui/b4.meta" "apps/game-client/asse
 4. **交付范围**　沿用[原白名单](https://github.com/Revee1106/idle-fishing/blob/5a0f949af7a539338587a337703e11f59c3715f1/reports/frontend/FE-UI-002/TASK.md#L1768-L1772)，禁止改源码、仓库测试、美术交互、规则、引擎、契约、存储协议、依赖、Git 配置、属性、忽略标记、校验器、构建记录及产物。仅由 Helium 在规范分支 reports/frontend/FE-UI-002/ 内追加 TASK.md 事件、交付 B4-R2-REPORT.md 与 evidence/b4/r2/ 下脱敏证据和 SHA256SUMS.txt。追加 DELIVERY-B4-R2-01，分列六次停机、历史用量及偏差、旧件保全、首次异常时序、索引操作或跳过及前后核实、各项实测和未闭合缺口。原件留机，禁止提交索引备份、私有路径、账号、凭据、AppID、会话原文、存档、缓存及包体。逐笔普通提交、非强推，核实实际远端 SHA、单父、路径、内容和逐项远端 Git blob 内容 SHA-256。无需离线包。
 
 **状态**　本笔推送并独立核验后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`（分步生效），待 HANDOFF-B4-R2-06。原机本次核实、索引操作及后续验收均 NOT_RUN。仅在全部必验和远端证据核验通过后可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停。撤销、缩权、替代或交付即停止相应权限。BE-010 保持暂停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## HANDOFF-B4-R2-06 · 2026-12-27 16:16 Asia/Taipei（FE-UI-002-B4-R2 依据 B4-R2-AUTH-07 方案 1 改进版正式续接登记）
+
+- **任务 ID**：`FE-UI-002-B4-R2`（依据 `OWNER-B4-R2-PRECHECK-06 / B4-R2-AUTH-07`，采用**方案 1 改进版**，禁止方案 2；零源码/仓库测试/美术/Git 配置/属性/忽略标记/校验器/构建产物改动，零新增构建、`tsc`、八组自动化、`Step 2` 修正版或 `GAP-04`）。
+- **正式双阶段模型分工（`ROLE-B4-R2-02`）**：
+  - 规划及复核模型：`gemini-4-neon-high`（本轮仅在规划阶段依据已有材料生成执行计划并立即移交，零终端操作、零 Git 读取、零文件读写）；
+  - 执行、取证、报告及 Git 提交模型：`gemini-helium-high`（自本轮首条准备命令 `git fetch origin` 起独占终端操作、工程读取、接手登记、索引操作及后续验收交付）；
+  - 宿主机：Windows 11 Pro x64（已脱敏机名与盘符）；原连续会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`；负责人已核对选型，额度可用，精确余额 `UNKNOWN`。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；参与设计、实施、修改者及主控不得独审本候选。
+- **PM-002 §5 负责人确认依据**：直接引用 `b8b5dc4faf6ba3fa54436f4a542f1a11b84c7e00` §1 授权原文：负责人确认自 `5a0f949af7a539338587a337703e11f59c3715f1` 至本次主控登记及原机续接，除已披露偏差、待归档证据、本次裁决授权及登记外未同步事项为 `NONE`。
+- **固定基线与远端核验（全部由 `gemini-helium-high` 逐条单一原生命令核实，退出码均为 `0`）**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已核验 `45` 个远端 heads）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已完整只读恢复 `PROJECT_CONTEXT.md`，未接截断管道）。
+  - 规范分支 `origin/dev/fe-ui-002` 授权起点：`b8b5dc4faf6ba3fa54436f4a542f1a11b84c7e00`（单父 `5a0f949af7a539338587a337703e11f59c3715f1` `B4-R2-BLOCK-06 / B4-R2-PRECHECK-06` ← `a91e979ee1926ea690a0877be327de24454f56e9` `HANDOFF-B4-R2-05`）。
+  - `HANDOFF-B4-R2-05..AUTH-07` 差异核实：仅 `reports/frontend/FE-UI-002/TASK.md`（`+148/-0`）。
+  - 固定源码与测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`；固定候选根 tree：`e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`；冻结依赖：BE-009 `03c64fc6e1057c9cee8c813450d1b43b447384f4`；UI-001 第一版 `027fe25b21d6c136c1bcf1c93102bc01a612556f`。
+  - 规范工作区已干净安全快进至 `b8b5dc4faf6ba3fa54436f4a542f1a11b84c7e00`（0 staged/unstaged/untracked，0 stash，未合并 `main`，未改动任何 Git 配置/属性/忽略标记，未在隔离复核树快进或切分支）。
+- **锁定工具链与工作树分工**：Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。规范工作区仅用于登记与交付；`idle-fishing-fe-ui-002-b4-r2-verify-auth06` 隔离复核树仅用于方案 1 改进版及四目标产物复核（禁止提交/推送）；失败复核树、LF 测试树、原运行目录与原始 `T1` 均原样保全。
+- **历次停机与历史偏差（原样保留，不追认）**：`BLOCK-01`（R2 初始探针）、`BLOCK-02`（开发期超次及生成错误自动唤醒）、`BLOCK-03`（GAP-04 `run1..6` 未停报、失败树重建退出 1 后继续、首次 `wx-v1-dev` 校验 `OVERALL: FAIL`）、`BLOCK-04`（`AUTH-04` 四次非零退出及失败后继续）、`BLOCK-05`（`AUTH-05` 准备三组命令与规划阶段终端调用偏差）、`BLOCK-06`（`AUTH-06` 复核树二进制恢复 35 份 LF 文件后 `git status --porcelain` 仍报 35 条 ` M`，正式校验前主动停报；停机时序与 `GAP-04` `run7` 18 份文件备份/恢复完整性待在 `§3` 只读核实）。
+- **已用、待核与本轮权限边界**：
+  - 独立 `tsc`、原八组自动化及其子集、四目标构建：新增额度 `0`（禁止调用）；
+  - Step 2 修正版日志审计：已用 `1/1`（PASS，禁止再跑）；
+  - 固定 GAP-04 同域脚本：已用 `1/1`（PASS，SHA-256 `c9cb7f3b8464f1d0fa207488fc793bd590a2a3f6236e00361aef0794fb17efff`，禁止再跑）；
+  - 隔离复核树精确 35 路径 `git add -- ...`（`AUTH-07 §4.2`）：`0/1`（先备份独立索引并完成全部前置核实；若已干净则跳过并记 `SKIPPED_CLEAN`）；
+  - 既有四目标产物复核（`wx-v1-dev` 补核、`web-mobile-fe003-dev` / `web-mobile` / `wechatgame` 首次复核）：待 `§3` 核清时序后各沿用原未用的 `0/1`；
+  - 仓库写入白名单：仅限规范分支 `reports/frontend/FE-UI-002/`（禁止提交索引备份、私有路径、凭证、AppID、存档、缓存及包体）。
+- **执行纪律**：严格遵守 `AUTH-06 §3` 与 `AUTH-07 §2`，每次仅执行一条原生命令、完整接收 stdout/stderr、核对退出码及后置条件，任何新失败或条件不符立即停报（不追加命令、不读文件、不重试、不自行解禁）。
+- **待办顺序**：`AUTH-07 §3` 只读核实（历史额度、停机时序、`GAP-04` 18 份原件保全与流程偏差） → `AUTH-07 §4` 方案 1 改进版（备份索引 → 前置核实 → 条件单次执行 `§4.2` 或跳过 → 共同后置门禁） → `§5.1` 输入与暂存预核（739/719 及另三目标） → `§5.2` 严格串行四目标 `--out` 正式复核 → `§5.3` Web `GAP-06` 与微信 `T1 / T1-work / 负责人改 appid / T2 / T3 / 三尺寸 / T3-POST` → `§5.4` `B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01` 与远端 Git blob SHA-256 逐项复算。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
