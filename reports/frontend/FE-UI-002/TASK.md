@@ -2744,3 +2744,22 @@ B4-R2 全部剩余验收及正式交付。
 4. **交付**　执行[原白名单与交付规则](https://github.com/Revee1106/idle-fishing/blob/d4e8e993071ce9fceef661bc3aa0ef58995fb49c/reports/frontend/FE-UI-002/TASK.md#L2441-L2444)及[验收和停止要求](https://github.com/Revee1106/idle-fishing/blob/d4e8e993071ce9fceef661bc3aa0ef58995fb49c/reports/frontend/FE-UI-002/TASK.md#L1339-L1343)。仅由 Helium 在规范分支 `reports/frontend/FE-UI-002/` 追加 TASK.md 的 `DELIVERY-B4-R2-01`，提交 `B4-R2-REPORT.md`、`evidence/b4/r2/` 下脱敏证据及 SHA256SUMS.txt。列八次停机、只读查因、历次授权与偏差、勘误、各项实际用量、分轮结果、既有四包复核证据、静态复核、原新图与时序、保全边界、缺口和风险。原件留机，排除个人路径、账号、AppID、凭据、会话原文、索引备份、私有配置、存档、缓存和包体。核实忽略规则，普通单父提交、非强推，禁 amend、rebase。独立读回远端实际 HEAD、父链、全部路径及内容，按远端 Git blob 逐项复算 SHA-256 对照清单。回执给出完整提交与读回结果，无需离线包。
 
 **状态**　本笔推送并独立核验后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，待 HANDOFF-B4-R2-09。原机本次接手、原包依赖核实、视觉复核、新 Web、微信及交付均 NOT_RUN。全部必验闭合并核实远端证据后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停，待主控预审及负责人裁决。原 G2 A 风险立即上报，重大风险另报 L3。撤销、缩权、替代或交付立即停止相应权限。异常恢复、扩权、增次、换人或变更候选须另行确认、归档及核验。BE-010 继续暂停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## HANDOFF-B4-R2-09 · 2026-12-27 Asia/Taipei（18:14+08 接手登记）
+
+- **状态与范围**：`FE_UI_002_B4_R2_RESUME_AUTHORIZED`。依据 `OWNER-B4-R2-PRECHECK-09 / B4-R2-AUTH-10` 正式续接 `FE-UI-002-B4-R2`（方案 2 改进版：仅对仓库外回环静态托管服务的精确 `GET /favicon.ico` 返回固定候选既有项目图标源图；保留原全部断言、错误采集及 `AUTH-08` 原始 FAIL）。
+- **权威基线与核验**：
+  - 实时 `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已读取根 `PROJECT_CONTEXT.md`）；枚举远端 `45` 个 heads 一致。
+  - 最新授权 `B4-R2-AUTH-10` HEAD：`d7fb0df7538159822714c7df283bf21ee9dd0c2f`（唯一父提交 `B4-R2-DIAG-01 / B4-R2-PRECHECK-09` `d4e8e993071ce9fceef661bc3aa0ef58995fb49c` → `HANDOFF-B4-R2-08` `ceb59923490160c2b47528d176ec4d5dddb45462`）；`d4e8e993` 至 `d7fb0df7` 仅修改 `reports/frontend/FE-UI-002/TASK.md`（两笔合计 `+144/-0`）。
+  - 固定源码与测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`（根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`）。
+  - 规范分支 `dev/fe-ui-002` 原处 `ceb59923...`（干净、`0/2` behind、无 stash、无并行写入），已安全 `--ff-only` 快进至 `d7fb0df7538159822714c7df283bf21ee9dd0c2f`。
+  - 未操作任何隔离工作树（含未检查状态）。
+- **PM-002 §5 当次确认引用**：直接引用 `B4-R2-AUTH-10 §1` 已归档的负责人原文——自 `d4e8e993` 至本次主控登记及原机续接，除已披露偏差、待归档证据、本次裁决授权及登记外未同步事项 `NONE`；双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。
+- **执行身份、路由与独审关系**：沿用 `ROLE-B4-R2-02`（原机 Antigravity）。`gemini-4-neon-high` 仅据已提供材料规划与完整静态复核，不操作终端、不读写文件；`gemini-helium-high` 独占准备、登记、执行、取证及交付。综合独审 `UNASSIGNED`，内部复核不具独审效力。
+- **保留的历史偏差与勘误**：完整保留八次停机记录（`BLOCK-01..08`）、`AUTH-08` 原始 Web FAIL（`EXIT_CODE=1`，L500 `favicon.ico` 404，`58,406` 字节 JSON 与三张截图原样留存）、历史 R1/R2 同名 JSON 及 `favicon` 问题、`AUTH-09` 接手登记误记单笔行数及越界检查隔离树状态等偏差（均不追认、不重演）。
+- **当前用量、保全项与待办**：
+  - 已用尽 / 无新增：`tsc`、八组及子集、四目标构建（新增 `0`）；`Step 2 v2`、`GAP-04` 固定脚本、35 路径 `git add`、`phase4_pre_verify_inputs_v2.mjs`、四目标正式复核（各 `1/1`，产物待正式交付）。
+  - 五份原始构建记录前后同值指纹按 `AUTH-10 §6.3` 留档（前值 `pre-reval-log-audit.json` `07:35:08.899Z`，后值 `AUTH-08` 复核后已有 `Get-FileHash` 输出，精确采集时刻 `UNKNOWN` 及 `task-2490` 后未再散列边界均如实保留）。
+  - 本轮新增唯一额度：完整隔离 Web `GAP-06` **`0/1`**（必须先完成原三图视觉复核、原包 `favicon` 静态依赖核实、固定候选 `favicon_source.png` Git blob `f70f2c59f5eee60a5e1e5471ff66779464b8f5d2` / `5,342` 字节核实、仓库外脚本编写及 `gemini-4-neon-high` 完整静态复核 PASS 后方可发起）。
+  - 后续 `NOT_RUN`：Web 全部通过后的微信 `T1` 复核、`T1-work`、负责人改 `appid`、独立 `T2`、`T3`、三尺寸（`≥15` 原图）、`T3-POST`、同档闭环回归、`B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01`。
+- **执行纪律与停点**：单命令串行、完整接收 stdout/stderr、即时核查退出码及后置条件；禁止修改源码/仓库测试/美术/配置/校验器/构建记录/原始产物/原 T1 及旧证据，禁止过滤错误/屏蔽 404/放宽断言；任何新失败即停报。完成后回报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW` 并停止，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
