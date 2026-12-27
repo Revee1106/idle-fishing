@@ -3249,3 +3249,22 @@ gemini-helium-high 独占执行。
 - **实际角色与独审关系**：沿用 `ROLE-B4-R2-02` 原机 Antigravity 双阶段分工（宿主 Windows 11 Pro x64，会话标识 `c62354b0-05da-4c37-8036-50519fb4dde5`，精确切换时间戳记 `UNKNOWN`）：`gemini-4-neon-high` 仅依据脱敏材料负责规划及完整静态复核；`gemini-helium-high` 自首条准备命令起独占终端、读取、脚本编写、执行、取证、提交、推送及远端核验。双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。综合独立审核 `UNASSIGNED`（内部复核不具独审效力）。
 - **历史失败、流程偏差与保全范围**：保留首次 `T3` FAIL 及原时点 `EVIDENCE_GAP`、AUTH-12 `wechat_t3_audit_v2.mjs` 实测前 `T3` 补采 FAIL（已用 `1/1`）、第十次推送停机与已用尽的 AUTH-13 同步恢复记录、以及 BLOCK-11 所登退出码 1 后另行读取 stdout/stderr/JSON 的疑似流程偏差与回执矛盾（均不追溯授权、不改判、不覆盖）。完整保全原 `T1`、`T1-work`、已接受 `T2`、前两次 `T3` 原始脚本与证据、已完成的 `Step 2 v2`、`GAP-04`、`AUTH-08` 预核及四包复核、`AUTH-08` Web FAIL 与 `AUTH-10` Web PASS、五份原始构建记录及当前微信工作副本现场。
 - **当前用量与待核事项**：`tsc`、8 组自动化、4 目标构建、`Step 2 v2`、`GAP-04`、35 路径 `git add`、预核 v2、四包正式复核、`AUTH-10` Web、`T1`/`T1-work`/`T2`、AUTH-13 同步恢复及 AUTH-12 `T3` 补采（`1/1` FAIL）均不再重做；本笔新增实测前 `T3` 补采 `0/1`（两笔补采累计 `1/2`），微信三尺寸实测 `0/1`（未启动），独立 `T3-POST` `0/1`（未启动），等宽对照、正式报告、脱敏证据、校验清单及 `DELIVERY-B4-R2-01` 均 `NOT_RUN`。接手提交推送并独立远端读回通过后，依次进入 AUTH-14 §4 只读核实及现场连续性确认、§5 `wechat_t3_audit_v3.mjs` 另存与 Neon 静态复核锁版。
+
+### DELIVERY-B4-R2-01 · 2026-12-27T23:44+08:00（2026-12-27T15:44Z，FE-UI-002-B4-R2 正式交付登记）
+
+- **交付状态**：`FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`（交付即停，等待主控预审及项目负责人试玩裁决；综合独立审核 `UNASSIGNED`）。
+- **固定基线与提交链**：
+  - 固定源码及测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`（根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`）
+  - 最新授权：`OWNER-B4-R2-PRECHECK-13 / B4-R2-AUTH-14`（`b2b9b8bbcc1ff314da2a85bc54663c2537385ffd`，唯一父提交 `98322e0dedaa63771d9153f55cd9dda69a342b15`）
+  - 最新接手：`HANDOFF-B4-R2-12`（`55be5ec029ccda9a20aa69371bc9dad8488486af`）
+  - 报告与脱敏证据提交（Commit #1）：`2bbd5653764601bbc3ccd5a6f142372b196f5952`（唯一父提交 `55be5ec029ccda9a20aa69371bc9dad8488486af`，`72` 文件：`reports/frontend/FE-UI-002/B4-R2-REPORT.md` + `reports/frontend/FE-UI-002/evidence/b4/r2/` 平铺 `70` 份脱敏证据 + 纯 LF `SHA256SUMS.txt`，无 `logs/` 子目录，已推送并远端核验通过）。
+- **整改与验收摘要**：
+  - `B4-R1-DEFECT-02`（PASS）：欢迎明信片、历史简报与完整明细统一使用「暂停时长」，Web 与微信三尺寸数值完全对账一致。
+  - `B4-R1-GAP-04`（PASS）：`dc171782` 于 `FormalAppController.ts` 实施当前有效删除挑战匹配校验，固定脚本完成同域新世代迟到回执隔离验证；`ApplicationApi` 直接调用边界如实保留记录。
+  - `B4-R1-GAP-05`（PASS）：受保护鱼单卖二次确认（`confirmProtected=true`、精确金额 `25 金币`、`400 → 425 金`、`8/8 → 7/8`）闭合。
+  - `B4-R1-GAP-06`（PASS）：保留 `AUTH-08` Web FAIL（仅 `/favicon.ico` 404），`AUTH-10` 仅测试托管返回已有 `favicon_source.png`（Git blob `f70f2c59...`）后唯一完整验证 `EXIT=0 / PASS`（`1,114` 响应、0 控制台/运行时/日志/HTTP/网络错误、停钓 `13,885 ms` 与垂钓中 `13,969 ms` 持续阅读均零新增零复位）。
+  - `B4-R1-OBS-01`（PASS）：完成历史日志、临时 tsconfig、`fe-003` runner 路径与笔误勘误。
+  - **测试、构建复核与五份原始记录**：`Step 2 v2`（`01-tsc` `273` 文件 / `0` 错误，8 组 `85/85 PASS`）、`AUTH-07` 精确 35 路径 `git add`、`AUTH-08` 预核 `v2`、四目标正式复核（`wx-v1-dev` `17/17`、`web-mobile-fe003-dev` `12/12`、`web-mobile` `12/12`、`wechatgame` `13/13`，新增构建 0）、五份原始构建记录前后指纹精确一致（采后毫秒级时间 `EVIDENCE_GAP` 如实保留）。
+  - **微信 `T1 → T2 → T3(v3) → 三尺寸 → T3-POST(v3)`**：锁定 `wechat_t3_audit_v3.mjs`（`E9C773190EA86A2EA4642153FBD4632905D333AE3E8B1A1599D8559DA648A62D`），实测前 `T3`（`1/1`，累计补采 `2/2`）与独立 `T3-POST`（`1/1`）均 `EXIT=0 / PASS / FAILURES=[]`（同进程直出安全摘要，零失败后补读）。原 `T1` `592/592` 完好，`591/591` 游戏代码与资源相对 `T1-work`/`T2`/`T3` 均 `0/0/0` 差异；`debug.log` `strictUtf8=true`、`literalFFFD=40908`、`decoderFallback=0`、`histogram={"2":20454}`、`uniqueTpl=1`、`IDE_RUNTIME_LOG_VERIFIED`；`project.config.json` 密码学证实 `appidMatchesT2=true`、核心键不变、相对 `T2` 仅 20 项标准新增键 / 0 删除 / 0 修改；三尺寸共 `38` 张已脱敏目检 PNG（`320×568` 8 张、`360×640` 6 张、`430×900` 24 张含 `B4-08` 完整闭环与 B1/B2/B3 回归）及 3 张三向等宽对照图，全程 `Console Errors: 0`。
+- **历史停机与偏差**：完整保留 `BLOCK-01～11`（含 `BLOCK-10` TLS 推送停机与 `AUTH-13` 单次恢复、`BLOCK-11` `v2` 误拒及 4 次主动 `read_file` 补读流程偏差）、两次既有只读查因 `DIAG-01～02`、`T2` 委托代填未提前归档偏差及全部勘误；未追溯授权、未覆盖历史失败。
+- **未测与边界**：`BE-010` 广告真实发奖继续暂停；微信为临时开发档，持久化由 Web 证明；未制作离线包；未启动 R3、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
