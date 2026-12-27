@@ -1864,3 +1864,31 @@ node apps/game-client/scripts/verify-build-artifacts.mjs --targets=wechatgame --
 - Web 通过后再核原包和 T1 全同 592/592。原 T1 不动。另建仓库外独立工作副本、再次留 T1 全同快照，届时才请负责人仅改工作副本 appid，暂不开 IDE。独立 T2 核实仅此字段变化后再通知开 IDE。完成 T3、T3-POST、320×568、360×640、430×900 每尺寸五类原图合计至少 15 张及附加对照、同档闭环和相邻回归。保留两处暂停时长及真实数值对照、删除保护、单卖、OBS-01 和所有原验收项。
 - 按[原交付要求](https://github.com/Revee1106/idle-fishing/blob/7f43d575bfe0e7f83ae171a7569aed943f9cedfb/reports/frontend/FE-UI-002/TASK.md#L1651-L1654)单独追加 DELIVERY-B4-R2-01，提交报告与脱敏证据。分列三次停机、勘误、授权前后实际用量、35 路径三方证据、全部命令结果、未测与历史缺口。原件留机，禁入库私有路径、账号、AppID、凭证、存档、原始会话、缓存及包体。只普通提交、非强推，不改历史。逐笔重读远端实际 HEAD、单父、路径及内容，按远端 Git blob 逐项复算 SHA-256 清单。无需离线包。
 - 本笔推送并独立读回后为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`，待 HANDOFF-B4-R2-04。本笔原机动作均 NOT_RUN。全部必验闭合且远端证据核实后方可报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW`，交付即停待裁决。撤销、缩权、替代或交付即停止相应权限。不得启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## HANDOFF-B4-R2-04 · 2026-12-27 08:20 Asia/Taipei（FE-UI-002-B4-R2 方案 A 改进版正式续接登记）
+
+- **任务 ID**：`FE-UI-002-B4-R2`（依据 `OWNER-B4-R2-PRECHECK-03 / B4-R2-AUTH-04`，承接 `ROLE-B4-R2-02` 及原 `B4-R2-AUTH-01..03` 仍有效条款，零源码/仓库测试/美术/Git 配置/校验器改动，零新增构建、`tsc` 及八组自动化）。
+- **正式双阶段模型分工（`ROLE-B4-R2-02`）**：
+  - 规划及复核模型：`gemini-4-neon-high`（Antigravity 内置规划阶段）；
+  - 执行、取证、报告及 Git 提交模型：`gemini-helium-high`（Antigravity 内置执行阶段）；
+  - 宿主机：Windows 11 Pro x64（已脱敏机名与盘符）；原连续会话 ID：`c62354b0-05da-4c37-8036-50519fb4dde5`；负责人已核对选型，额度可用，精确余额 `UNKNOWN`。
+  - 独审关系：综合独立审核仍为 `UNASSIGNED`；参与设计、实施、修改者及主控不得独审本候选。
+- **PM-002 §5 负责人确认依据**：直接引用 `4d4b12d8e60ee4eea49b2b73471a96f9b8bc064a` §1 授权原文：负责人确认自 `7f43d575bfe0e7f83ae171a7569aed943f9cedfb` 至本次主控登记及原机续接，除已披露偏差、待归档证据、本次裁决授权及登记外未同步事项为 `NONE`。
+- **固定基线与远端核验**：
+  - 远端 `origin`：`https://github.com/Revee1106/idle-fishing.git`（已核验 `45` 个远端 heads）；`origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已只读恢复 `PROJECT_CONTEXT.md`）。
+  - 规范分支 `origin/dev/fe-ui-002` 授权起点：`4d4b12d8e60ee4eea49b2b73471a96f9b8bc064a`（单父 `7f43d575bfe0e7f83ae171a7569aed943f9cedfb` `B4-R2-BLOCK-03 / B4-R2-PRECHECK-03` ← `dc98caa69aeeb902c5461378e139fa77083eabc0` `HANDOFF-B4-R2-03` ← `6330d19fe1f1657df3a38dba5e20a2fa3375baeb`）。
+  - 固定源码与测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`；冻结依赖：BE-009 `03c64fc6e1057c9cee8c813450d1b43b447384f4`；UI-001 第一版 `027fe25b21d6c136c1bcf1c93102bc01a612556f`。
+  - 工作区已干净安全快进至 `4d4b12d8e60ee4eea49b2b73471a96f9b8bc064a`（0 staged/unstaged/untracked，0 stash，未合并 `main`，未修改任何 Git 配置；系统级 `core.autocrlf=true` 只读确认）。
+- **锁定工具链**：Node.js `v24.20.0`、npm `11.4.2`、TypeScript `5.9.3`、Cocos Creator `3.8.8`、Python `3.13.18` / Pillow `12.2.0`、微信开发者工具 `2.02.2612242 Nightly`（不推定与历史版本等效）。
+- **原机保留现场与历史偏差**：
+  - 只读保全：原构建工作区（`dev/fe-ui-002` 源输入与 `build/` 四目标来源记录）、LF 隔离测试树（`dc171782`）、上次失败复核树（`dc171782`，wx-v1-dev 首次 FAIL）、R2 四目标原包与 `run-20261226141708-8a59eb`、原始 `T1` 副本（592/592，未改 `appid`、未开 IDE）、历次日志、GAP-04 `run1..7` 现场、旧 Web `web-gap06-realtime.json` 及 3 张原图（`report:16`/`report:17` 均为新增，空 `fishIds` 缺口不倒填）。
+  - 历史用量（授权前）：R2 开发期 `tsc` 2 次、`b4-r1` 专项 3 次、其余七组各 2 次；AUTH-03 独立 `tsc` 1 次、八组各 1 次（报 85/85，待仅核日志）；GAP-04 仓库外探针 `run1..7`（`run1..6` 失败后未停报续跑）；失败复核树重建退出 1 后继续；`wx-v1-dev` 校验 1 次退出 1（`OVERALL: FAIL`，待按 JSON 勘误）；四目标构建各 `1/1`。上述历史偏差与失败均原样保留，不追认。
+  - 登记准备说明：初次尝试以 PowerShell 内联 `python -c` 追加本段时因反引号转义发生编译期 `SyntaxError`（退出 1，未打开或改动 `TASK.md`，已向规划阶段上报），现改为直接编辑文件并规定后续一律使用独立脚本文件。
+- **本笔授权预算（`B4-R2-AUTH-04`）与硬停止规则**：
+  - 独立 `tsc`、原八组及其子集、四目标构建：新增额度全部 `0`（禁止重跑或间接触发）；
+  - GAP-04 固定仓库外脚本（SHA-256 `cdabcb9c39c17043adef1d6dfbd8d70fc69863d8fd2ee274113ff83a8ce78154`）：`0/1`（保留原 `run7` 字节后以等字节脚本受控执行一次）；
+  - `wx-v1-dev` 既有产物复核：`0/1`（保留首次 FAIL，补核一次）；
+  - `web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 既有产物复核：各 `0/1`（各首次复核一次）；
+  - 仓库写入白名单：仅限 `reports/frontend/FE-UI-002/`（`TASK.md` 追加、新增 `B4-R2-REPORT.md`、`evidence/b4/r2/` 与 `SHA256SUMS.txt`）；
+  - 严格串行、失败即停：从第一步准备命令起逐条核对退出码、完整输出与后置条件；任何失败（含环境、工作树、依赖、文件操作、仓库外脚本、校验与断言不符）立即停报，禁止自行修补重跑、并行预排或自动重试。
+- **待办顺序**：只读核验前置九条日志及 `wx-v1-dev.json` 勘误 → 固定 GAP-04 脚本单次受控运行（先完整备份 `run7` 原件） → 新建独立 `dc171782` 复核树并完成 35 路径三方核实与逐文件二进制复制 → 预核 739/719 及另三目标输入摘要 → 严格串行四目标 `--out` 产物复核 → 独立 Web `GAP-06` 补证（字符串 `payload` 解析确认非空 `fishIds` + 受控无新增 `SHOW` 对照 + 双段 `>=10,000 ms`） → 复核原 `T1` 并另建工作副本交负责人仅填 `appid`（禁提前开 IDE） → `T2 / T3 / 微信三尺寸 / T3-POST` → `B4-R2-REPORT.md`、`evidence/b4/r2/`、远端 Git blob SHA-256 复算及 `DELIVERY-B4-R2-01`。交付即停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
