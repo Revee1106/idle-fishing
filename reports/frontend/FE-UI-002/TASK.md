@@ -3047,3 +3047,73 @@ T3-POST、B4-R2 剩余验收及正式交付。
   - 已用尽 / 禁重跑：`tsc`、八组及子集、四目标构建（新增 `0`）；`Step 2 v2`、`GAP-04` 固定脚本、35 路径 `git add`、`phase4_pre_verify_inputs_v2.mjs`、四目标正式复核、`AUTH-10` Web `GAP-06`（各 `1/1`）；`T1`、`T1-work`、`T2`（不重做）。
   - 本轮新增与待执行额度：实测前 `T3` 补采 **`0/1`**（须先通过现场连续性核实、`wechat_t3_audit_v2.mjs` 编写及 `gemini-4-neon-high` 完整静态复核 `PASS`）；微信三尺寸（`≥15` 原图）与剩余验收、独立 `T3-POST` **`0/1`**、`B4-R2-REPORT.md`、`evidence/b4/r2/`、`SHA256SUMS.txt`、`DELIVERY-B4-R2-01` 均 `NOT_RUN`。
 - **保密纪律与停点**：禁止暴露 `AppID` 明文、私有配置值、原始敏感日志及个人路径；禁止修改游戏源码/测试/美术/工程配置/正式校验器/构建记录/原始产物及原 `T1`；任何失败、连续性不明或代码/资源差异即刻停报。完成后回报 `FE_UI_002_B4_R2_READY_FOR_OWNER_PREVIEW` 并停止，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传或发布。
+
+## B4-R2-BLOCK-10 / B4-R2-PRECHECK-12 · 2026-12-27 Asia/Taipei（第十次停机，具体时分 UNKNOWN）
+
+- **停机事实**　原机报告按[AUTH-12 §3](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3006-L3010)完成规范分支快进及本地 HANDOFF-B4-R2-11 登记后，首次普通推送 `git push origin dev/fe-ui-002` 退出 1，报 `schannel: failed to receive handshake, SSL/TLS connection failed`。原机仅据已有输出报告短 SHA `8a3fb6f`，立即停机，标记 GITHUB_SYNC_PENDING。未自行重试或进入现场核实、脚本修正、T3 补采及平台实测。
+- **主控预审**　首次失败后，主控只读核实远端 `dev/fe-ui-002` 仍为 [AUTH-12](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L2920-L3031) `19af0e3392150784456c439ae80214baca1513e1`，当时远端 TASK.md 尚无该接手事件正文。确认本次阻塞发生在接手提交推送阶段，不推定网络故障的具体责任端。为保留本地原提交及其单父链，未抢先推进同一分支。按 PM-002 §4.3～4.4，建议核对是否已同步，仅在远端仍为原父提交且本地核对通过时补推原提交一次，读回即停，主控随后归档。
+
+## OWNER-B4-R2-PRECHECK-12 / B4-R2-AUTH-13 · 2026-12-27 Asia/Taipei（仅限同步恢复，授权具体时分 UNKNOWN）
+
+### 1. FE-UI-002-B4-R2 项目负责人当次裁决及补充授权原文
+
+```text
+接受 B4-R2 第十次主控停机预审结论。
+
+确认本次为 GitHub 推送网络异常，
+批准执行同步恢复。
+
+维持原机 Antigravity 双阶段模型分工。
+
+允许 gemini-helium-high
+核实网络连接、远端 HEAD、
+本地 8a3fb6f 完整 SHA、
+父提交及单文件差异。
+
+确认远端仍为 19af0e33，
+且本地提交符合原 AUTH-12 要求后，
+仅批准重新普通推送原提交一次，
+并完成独立远端读回核验。
+
+若原提交已经存在于远端，
+直接核验，禁止重复推送。
+
+禁止修改原提交、重新生成接手记录、
+amend、rebase、强推及修改 Git 配置。
+
+授权主控在原提交同步成功后，
+归档本次停机、补充授权及恢复记录，
+完成远端核验后继续 AUTH-12。
+
+原授权范围、验收标准、
+执行纪律及全部验证额度保持不变。
+
+不增加测试、构建、正式校验
+及 T3 补采额度。
+
+任何新失败立即停报。
+
+确认自 19af0e33 至本次恢复接手，
+除已披露的本地 8a3fb6f 提交、
+网络异常、历史偏差、待归档证据
+及本次授权登记外，
+未同步事项 NONE。
+
+双阶段选型已核对，额度可用，
+精确余额 UNKNOWN。
+
+不启动 R3、综合独审、
+冻结、合并或发布。
+```
+
+### 2. 生效顺序与责任
+
+- 负责人在原机补推前于主控会话明确批准本次纯同步恢复，并指定主控在原提交同步后归档。本笔依 PM-002 §4.4 保留该顺序。PM-002 §5 确认限 §1 所列自 `19af0e33` 至本次恢复接手的范围，已披露的本地提交、网络异常、历史偏差、待归档证据及本次授权登记均明列例外。该授权仅解决本次原提交同步，不赋予后续失败的自行重试权，不替换 AUTH-12 的验收任务书。
+- 沿用[ROLE-B4-R2-02 及当次分工](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3003-L3004)。原机 Antigravity 的 `gemini-4-neon-high` 仅规划复核，`gemini-helium-high` 独占原机终端、核对、推送及读回。负责人确认双阶段选型已核对、额度可用、精确余额 UNKNOWN。综合独审 UNASSIGNED。按 PM-004 G5 评估 DeepSeek 4.1 Flash 1017 后，原机未同步提交由负责人指定的原执行者保全，ChatGPT 主控（Codex 工作会话，具体子档、实例及额度 UNKNOWN）承担授权边界核实、单文件追加登记及远端独立核验，不增加并行写入者。
+
+## B4-R2-SYNC-RECOVERY-01 · 2026-12-27 Asia/Taipei（补推及读回具体时分 UNKNOWN）
+
+1. **原机回执**　`HANDOFF_B4_R2_11_SYNC_RECOVERED`。原机核实完整 SHA、父提交、差异及推送前远端后，普通补推一次，退出 0（`19af0e3..8a3fb6f`），随后查询远端、重新拉取并读回父链及登记内容。原机报告规范工作区当时干净、ahead/behind 0/0，未改原提交、Git 配置或隔离工作树，未操作微信开发者工具，读回后已停。首次推送失败和获批补推成功分列。补推已用 **1/1**，该项权限已用尽。
+2. **GitHub 独立核验**　主控自 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 根 PROJECT_CONTEXT.md §5.0 恢复，核对全部 45 个远端 heads、规范分支 `dev/fe-ui-002` 及唯一入口 `reports/frontend/FE-UI-002/TASK.md`。归档前实际 HEAD 为[原接手提交](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3033-L3049) `8a3fb6f774f4014e50095a84388e9401f31c009d`（本笔唯一父提交），其唯一父提交为 AUTH-12 `19af0e3392150784456c439ae80214baca1513e1`。主控分别按分支和完整 SHA 读回，同一 Git blob `c784195de60e3ea8e9b8f8a07ea6711b4992c2cd`，全文一致。相对 AUTH-12 仅本文 +18/−0，原文前缀完整，唯一新增章节为 HANDOFF-B4-R2-11。固定源码和测试候选 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`，至接手共 29 笔仅本文 +1551/−0。主控未操作原机，未独立检查本地工作区、网络、微信现场或原始实测材料。
+3. **解除范围与续接**　HANDOFF-B4-R2-11 的 GITHUB_SYNC_PENDING 已核实解除。本笔非强制推送并独立核验通过后，状态为 `FE_UI_002_B4_R2_RESUME_AUTHORIZED`。同一原机、同一执行者继续原任务。核实实际远端、本笔单父及仅本文追加、规范工作区干净且无分叉或并行写入，安全快进至本笔并核对 HEAD 后，直接进入[AUTH-12 §4](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3012-L3016)。不再创建接手记录，不重复推送，不重做已完成步骤。原逐条执行、保密和新失败立即停报纪律继续生效，身份、权限、基线或现场条件不符即停。
+4. **用量与待办**　此次仅解决同步。[现场连续性](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3014-L3016)、仓库外修正版及 Neon 静态复核均 NOT_RUN。[实测前 T3 补采](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3018-L3023)仍为 **0/1**，须先确认现场可追溯且未开始三尺寸实测。完整保存脱敏差异后按原标准判定，首次 T3 FAIL 及原时点 EVIDENCE_GAP 保留。全部通过后才按[AUTH-12 §6](https://github.com/Revee1106/idle-fishing/blob/8a3fb6f774f4014e50095a84388e9401f31c009d/reports/frontend/FE-UI-002/TASK.md#L3025-L3031)完成微信三尺寸、独立 T3-POST（仍为 **0/1**）、剩余验收和正式交付。原机仓库外 AUTH-08、AUTH-10 等证据仍待交付。最终报告在原九次停机、两次查因基础上另列本次第十次推送停机及恢复，不计作测试或 T3 新失败。所有原验证额度与禁区不变，不重跑 Web、不重建，BE-010 继续暂停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
