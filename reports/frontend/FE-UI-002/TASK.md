@@ -3373,3 +3373,70 @@ B4-R2-GAP-02 历史勘误及证据对账。
 - **回执勘误**　[原报告 L134](https://github.com/Revee1106/idle-fishing/blob/285fde9452434563358dbbbbbb47821adce8bfd2/reports/frontend/FE-UI-002/B4-R2-REPORT.md#L134)误录「7 条（尝试5）」。[四图清单](https://github.com/Revee1106/idle-fishing/blob/285fde9452434563358dbbbbbb47821adce8bfd2/reports/frontend/FE-UI-002/evidence/b4/r2/SHA256SUMS.txt)指纹前缀与回执一致，沿用 PRECHECK-14 已核「尝试 6 次、上钩 7 条」。回执所称第二处 [TASK.md L3264](https://github.com/Revee1106/idle-fishing/blob/285fde9452434563358dbbbbbb47821adce8bfd2/reports/frontend/FE-UI-002/TASK.md#L3264) 实为 B4-R1-GAP-05 受保护鱼单卖。交付和接手两版 DELIVERY-B4-R2-01 均无该尝试数笔误。保留回执偏差，禁止误改该行。原报告继续保留，OBS-01 仍待追加补证。
 - **建议，尚未授权**　按 AUTH-15 停报处理。仅建议原机沿用现有 PowerShell 及内置 .NET 能力，只读提取同一历史日志的必要脱敏信息，不激活环境、不猜路径、不安装依赖或修改配置。保留原机双阶段分工、三项范围、逐条执行、隐私和零新增实测约束。正常核查仍缺历史证据时标 EVIDENCE_GAP 并列影响，任何新操作失败立即停报。不得补造、覆盖历史或自行降低验收标准。
 - **停点**　须负责人明确续接范围并按 PM-002 §5 确认本次交接，主控归档新授权且远端核验、原机按新授权完成接手后方可继续。BE-010 继续暂停。B4-R2 最终验收待裁决，未启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+## OWNER-B4-R2-PRECHECK-15 / B4-R2-AUTH-16 · 2026-12-28 Asia/Taipei（第十二次停机后续接最小补证，授权具体时分 UNKNOWN）
+
+### 1. 项目负责人当次裁决、授权及交接原文
+
+```text
+接受 B4-R2 第十二次主控停机预审结论。
+
+批准继续 AUTH-15 最小补证任务，
+保留固定源码及测试候选 dc171782，
+维持原机 Antigravity 双阶段模型分工。
+
+保留本次非零退出及执行回执偏差，
+不追溯授权。
+
+允许使用现有 PowerShell 和内置 .NET
+只读核查既有历史日志及必要证据，
+提取脱敏摘要、行号、时间及文件指纹。
+
+不激活 Python 环境，
+不猜测工具路径，不安装依赖，
+不修改任何环境配置。
+
+仅继续原 OBS-01、GAP-01、GAP-02。
+
+确认 TASK.md 第3264行无需勘误，
+仅追加原报告第134行的数值勘误。
+
+历史材料不足如实登记 EVIDENCE_GAP，
+禁止补造、覆盖历史或降低验收标准。
+
+维持零构建、零重测、零平台重采，
+其余 AUTH-15 边界和停报纪律不变。
+
+授权主控归档本次裁决、
+制定续接任务书并完成远端核验。
+
+确认自 187eb7a5 至本次主控登记
+及原机续接，除本次授权及登记外，
+未同步事项 NONE。
+
+双阶段选型已核对，额度可用，
+精确余额 UNKNOWN。
+
+禁止启动 R3、综合独审、
+冻结、合并或发布。
+```
+
+### 2. 续接任务书 · 基线和分工
+
+- **裁决**　负责人接受[第十二次停机预审](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/TASK.md#L3357-L3375)。保留未核实 Python 路径导致的 CommandNotFoundException、宿主退出 1 及回执误指本文第 3264 行的偏差，不覆盖、不追溯授权。仅恢复[AUTH-15 原三项补证](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/TASK.md#L3323-L3347)，本笔明确的接手、日志读取方式和勘误位置以本笔为准。其他验收标准、白名单、执行和停报纪律继续有效。负责人本机隔离试玩范围不变，试玩不抵补证，B4-R2 最终验收待裁决。
+- **基线**　从 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 恢复，核对全部 45 个远端 heads。唯一规范分支 `dev/fe-ui-002`，任务入口 `reports/frontend/FE-UI-002/TASK.md`。AUTH-15 `a1745641bda35f4cd13e16b0c9e6acec4194b642` → HANDOFF-B4-R2-13 `285fde9452434563358dbbbbbb47821adce8bfd2` → BLOCK-12 / PRECHECK-15 `187eb7a573bb5478e7f457408cabf8478d5c2f3a`（本笔唯一父提交，停机登记仅本文 +20/−0）。保留固定源码及测试 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`。不回退原交付，不重复旧接手。
+- **职责**　依 PM-004 G5 已评估 DeepSeek 4.1 Flash 1017。负责人指定主控制定续接边界并随文归档，单文件写入与核验一并办理，避免额外交接。ChatGPT 主控（Codex 工作会话，具体子档、实例和精确额度 UNKNOWN）仅负责本笔归档和核验。GPT-6.3 Astra High 仅作内部只读辅助，额度 UNKNOWN，无执行或裁决权。保留原机 Antigravity 的 ROLE-B4-R2-02，`gemini-4-neon-high` 仅据脱敏材料规划、静态复核，无终端及文件操作。自首条准备命令起由 `gemini-helium-high` 独占实际操作、整理、登记、交付及远端核验。沿用负责人已核选型及可用额度，精确余额 UNKNOWN。记录实际路由、阶段切换、静态复核时点、版本及结论。综合独审 UNASSIGNED。
+
+### 3. 续接顺序及验收
+
+1. **先登记**　主控推送并独立读回本笔后，原机直接引用 §1 自 `187eb7a573bb5478e7f457408cabf8478d5c2f3a` 到本次主控登记及原机续接的 PM-002 §5 限定确认，条件未变无需重复询问。按实时 main 根 PROJECT_CONTEXT.md 恢复，核实全部 heads、指针、授权完整 SHA、唯一父提交、候选及交付链、实际选型。只查规范工作区、未跟踪、未推送、stash 及并行写入，不操作隔离 Git 工作树。若仍在 HANDOFF-B4-R2-13，核对其后两笔依次仅为停机预审与本次授权，仅追加本文。干净、无分叉且增量符合才可安全快进。仅在本文末追加 `HANDOFF-B4-R2-14`，登记实际时间、确认、角色、基线、工作区、首错、回执偏差、原进度和待办、零新增实测及禁区。单独普通提交、推送，独立读回远端 HEAD、单父、路径及全文通过后方可继续。
+2. **只读日志**　沿用已取得的材料，按需以现有 PowerShell 和内置 .NET 只读核查原 R1 `run-20261226092443-c9f2f5` 保留日志及必要既有证据。仅用已核实的来源和路径，禁止重试 Python 命令、激活环境脚本、猜路径、安装依赖或改环境配置。Git 登记与读回仍按原流程。文件指纹基于原始字节，保留可证的行号、时间与时区、文件大小、SHA-256 和脱敏错误类别，原日志仅在本地处理。输出前排除敏感内容，不直接输出原始行或含个人路径的异常。区分本次读取结果、历史构建内外退出码和先前工具启动失败。不得用本次时间、文件时间或推断补历史事实。
+3. **三项交付**　逐条执行[AUTH-15 §3](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/TASK.md#L3329-L3338)及所引原标准，不新增项目。B4-R2-OBS-01 仅在新增补证报告中对[原报告 L134](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/B4-R2-REPORT.md#L134)追加数值勘误「尝试 5 → 6，上钩 7 条不变」，引用原四图。[本文 L3264](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/TASK.md#L3264) 是受保护鱼单卖，原文正确，不改、不列作第二处勘误。B4-R2-GAP-01 完成 B4-01～10、R1、R2 及删除补充要求逐项映射，重点保留 B4-08～10。B4-R2-GAP-02 继续两类历史构建错误、三次提交和实际尝试、测试入口与临时 tsconfig、R1 Web 报告份数及事件时序对账。正常核查后历史材料不足，列 EVIDENCE_GAP、来源、影响与待裁决项，可据实交付，不补造或降标。新操作失败不得作为历史缺证绕过停报。
+
+### 4. 留档、交付及停点
+
+- 依[AUTH-15 §4](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/TASK.md#L3340-L3347)及[逐条执行纪律](https://github.com/Revee1106/idle-fishing/blob/187eb7a573bb5478e7f457408cabf8478d5c2f3a/reports/frontend/FE-UI-002/TASK.md#L2095-L2099)，从首条准备操作起单条串行，保存安全输出、退出状态、起止时间及结果。仅在规范专项目录追加本文登记、新增 `B4-R2-SUPPLEMENT-01.md` 及 `evidence/b4/r2/supplement-01/` 内必要脱敏材料、过程记录和独立 `SHA256SUMS.txt`。新清单以 `reports/frontend/FE-UI-002/` 为相对根，覆盖新增报告和全部新增证据，排除清单自身及 TASK.md。保留原报告、70 份证据和原清单。核验白名单、脱敏、忽略规则及复核版本一致性。
+- 先提交补证报告及新证据和清单，核验后仅在本文末追加 `DELIVERY-B4-R2-SUPP-01` 并单独提交。逐笔普通单父、非强推、独立远端读回 HEAD、父链、路径及内容，逐项按远端 Git blob 复算新清单，核实原件不变。禁 amend、rebase。回执列完整 SHA、实际远端 HEAD、三项结果、缺口、指纹匹配数、工作区和未同步项。无需离线包。
+- 零构建、零重测、零平台重采。不改源码、测试、美术、配置、工具、契约、存储、原件或历史。禁运行正式校验器、操作 IDE、重开 Web 或微信及重做 T1～T3-POST。任何新失败、非零退出、漂移、冲突、越权、确认失效、隐私无法保障、额度不足、超时或中断，立即停报，仅据已得输出报告，禁止补读、修补、重试或自行换人。同步异常标 GITHUB_SYNC_PENDING。资产安全及核心阻断按原 G2 A、L3 规则上报。撤销、缩权或交付即停。BE-010 继续暂停，禁止 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。
+
+**本笔状态**　主控独立远端核验通过后，仅授权最小补证续接，待 HANDOFF-B4-R2-14。补证尚未交付，交付后停待主控复核及负责人裁决。
