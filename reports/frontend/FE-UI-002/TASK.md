@@ -3268,3 +3268,80 @@ gemini-helium-high 独占执行。
   - **微信 `T1 → T2 → T3(v3) → 三尺寸 → T3-POST(v3)`**：锁定 `wechat_t3_audit_v3.mjs`（`E9C773190EA86A2EA4642153FBD4632905D333AE3E8B1A1599D8559DA648A62D`），实测前 `T3`（`1/1`，累计补采 `2/2`）与独立 `T3-POST`（`1/1`）均 `EXIT=0 / PASS / FAILURES=[]`（同进程直出安全摘要，零失败后补读）。原 `T1` `592/592` 完好，`591/591` 游戏代码与资源相对 `T1-work`/`T2`/`T3` 均 `0/0/0` 差异；`debug.log` `strictUtf8=true`、`literalFFFD=40908`、`decoderFallback=0`、`histogram={"2":20454}`、`uniqueTpl=1`、`IDE_RUNTIME_LOG_VERIFIED`；`project.config.json` 密码学证实 `appidMatchesT2=true`、核心键不变、相对 `T2` 仅 20 项标准新增键 / 0 删除 / 0 修改；三尺寸共 `38` 张已脱敏目检 PNG（`320×568` 8 张、`360×640` 6 张、`430×900` 24 张含 `B4-08` 完整闭环与 B1/B2/B3 回归）及 3 张三向等宽对照图，全程 `Console Errors: 0`。
 - **历史停机与偏差**：完整保留 `BLOCK-01～11`（含 `BLOCK-10` TLS 推送停机与 `AUTH-13` 单次恢复、`BLOCK-11` `v2` 误拒及 4 次主动 `read_file` 补读流程偏差）、两次既有只读查因 `DIAG-01～02`、`T2` 委托代填未提前归档偏差及全部勘误；未追溯授权、未覆盖历史失败。
 - **未测与边界**：`BE-010` 广告真实发奖继续暂停；微信为临时开发档，持久化由 Web 证明；未制作离线包；未启动 R3、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布。
+
+## B4-R2-PRECHECK-14 · 2026-12-28 Asia/Taipei（交付只读预审，具体时分 UNKNOWN）
+
+- **来源与范围**　ChatGPT 主控在 Codex 工作会话通过 GitHub 连接器只读预审。GPT-6.3 Astra High 仅作内部只读交叉核对，无写入权或裁决权。主控具体子档、实例、精确额度及辅助额度 UNKNOWN。未操作原机、未跑工程，工作树状态及本机副本留存仅有交付方回执，主控现场检查 NOT_RUN。综合独审 UNASSIGNED。
+- **远端基线**　从 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 的 PROJECT_CONTEXT.md §5.0 恢复，枚举 45 个远端 heads。唯一规范分支 `dev/fe-ui-002`，入口 `reports/frontend/FE-UI-002/TASK.md`。固定源码和测试 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`。AUTH-14 `b2b9b8bbcc1ff314da2a85bc54663c2537385ffd` → HANDOFF-B4-R2-12 `55be5ec029ccda9a20aa69371bc9dad8488486af` → 报告与证据 `2bbd5653764601bbc3ccd5a6f142372b196f5952`（72 文件）→ DELIVERY-B4-R2-01 `48628e74cb887c0e40b4aa655a10213e2e5fd5e0`（仅本文 +19/−0，本笔唯一父提交），逐笔单父已核。候选至交付 35 笔累计仅专项文档及证据 73 路径。[清单](evidence/b4/r2/SHA256SUMS.txt)与远端逐文件 SHA-256 复算 70/70 相符。
+- **已核实范围**　[八组输出](evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json)合计 85/85、零失败零跳过，四目标正式复核记录均 PASS。T3 v3 与独立 T3-POST 均 PASS，工作副本 594/594 快照一致。DEFECT-02 两处「暂停时长」通过。GAP-04 取消后控制器拒绝，未将原凭证交应用确认，[迟到回执](evidence/b4/r2/auth06_gap04_same_domain_late_receipt.json)释放前后新世代快照一致，保留 ApplicationApi 直调边界，不主张全局撤销。GAP-05 受保护鱼单卖取消零派发、连点一次指定鱼，微信报价 25 金，余额 400 → 425、鱼护 8/8 → 7/8。[GAP-06 R2 Web](evidence/b4/r2/auth10_web_gap06_pass_realtime.json)停钓与垂钓阅读分别 13,885、13,969 ms，命令序列增量均 0。微信临时档与 Web 持久化分列。现有证据未显示误删、误售、重复发奖或串档。
+- **保留问题**　[交付报告](B4-R2-REPORT.md)第 134 行 430×900 尝试次数与原图不符，第 79 行合并 PASS 缺原矩阵逐项映射。R1 历史对账及 OBS-01 勘误依据不足。维持原交付记录及其时点，三项依下文补证。保留全部既有失败、偏差、额度用量、勘误及 EVIDENCE_GAP。PRECHECK-14 不构成综合独审或最终验收。
+
+## OWNER-B4-R2-PRECHECK-14 / B4-R2-AUTH-15 · 2026-12-28 Asia/Taipei（最小补证，授权具体时分 UNKNOWN）
+
+### 1. 项目负责人当次授权与交接原文
+
+```text
+接受 FE-UI-002-B4-R2 主控只读预审建议。
+
+保留固定源码及测试候选：
+dc171782c2bd8671d3c11e39568cfbb5cfb85471
+
+接受当前候选用于负责人本机隔离试玩，
+暂不作 B4-R2 最终验收裁决。
+
+批准主控归档本次预审及补证授权，
+制定最小补证任务书。
+
+维持原机 Antigravity 双阶段模型分工：
+gemini-4-neon-high 负责规划与静态复核；
+gemini-helium-high 独占实际操作及交付。
+
+仅允许处理：
+B4-R2-OBS-01 报告数值勘误；
+B4-R2-GAP-01 原验收矩阵逐项映射；
+B4-R2-GAP-02 历史勘误及证据对账。
+
+仅可读取已有材料、追加专项报告、
+必要脱敏证据、校验清单和任务登记。
+
+缺失的历史证据如实标记 EVIDENCE_GAP，
+不得补造、覆盖历史或自行降级验收标准。
+
+禁止修改源码、测试、美术、配置及原始证据。
+禁止重新构建、重新测试、重新采集平台证据。
+禁止启动 R3、综合独审、冻结、合并及发布。
+
+完成后提交 Git、推送并远端读回核验，
+全过程留档，交付即停，无需离线包。
+
+确认自 48628e74 至本次主控登记及原机接手，
+除本次预审、授权及登记外，未同步事项 NONE。
+双阶段选型已核对，额度可用，
+精确余额 UNKNOWN。
+```
+
+### 2. B4-R2 最小补证任务书 · 边界与交接
+
+- **裁决**　接受 PRECHECK-14 建议，保留上述候选供负责人在原机隔离试玩。负责人试玩结果待反馈，B4-R2 最终验收待裁决。AUTH-14 随交付停止，不恢复旧操作权限。AUTH-15 仅授权下列三项既有材料补证，原 L2 验收标准不变。负责人试玩不得计作补测或补采。
+- **职责**　按 PM-004 G5 评估 DeepSeek 4.1 Flash 1017。主控依负责人指定承担本次预审判断、验收标准、单文件授权归档与读回，另拆提交增加交接成本。原机涉及历史来源判断、原件保全及脱敏，维持 ROLE-B4-R2-02，无换人或新增写入者。原机 Antigravity 的 `gemini-4-neon-high` 仅凭脱敏材料规划、静态复核，不用终端、不读写文件。自首条准备命令起仅 `gemini-helium-high` 操作、取证整理、登记、交付及核验。记录实际宿主、选型依据、阶段切换及复核时点、版本、结论和额度，未知记 UNKNOWN。内部复核无独审效力。
+- **先接手**　本笔主控推送且独立远端读回通过后，原机引用 §1 自 `48628e74cb887c0e40b4aa655a10213e2e5fd5e0` 至本次主控登记及原机接手的 PM-002 §5 当次确认。按实际 main 根 PROJECT_CONTEXT.md 恢复并核实治理、全部 heads、唯一任务指针、本笔完整 SHA、单父和仅本文追加、候选及交付链。只查规范工作区、未跟踪、未推送、stash、并行写入和实际路由，勿操作隔离 Git 工作树。确认干净且增量仅授权登记才可安全快进。仅在本文末追加 `HANDOFF-B4-R2-13`，登记当次确认、角色、时间、基线、授权、工作区、未决项及禁区，单独普通提交、推送并远端读回核实后开始补证。条件变化或本次确认失效即停。
+
+### 3. 仅限以下三项，逐项给出证据和结论
+
+1. **B4-R2-OBS-01 · 追加勘误**　保留[原报告第 134 行](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/B4-R2-REPORT.md#L134)及回执原值。依据 430×900 同一份简报的[明信片](evidence/b4/r2/wx_r2_430x900_welcome_postcard.png)、[历史页](evidence/b4/r2/wx_r2_430x900_reports_reopened.png)、[完整明细](evidence/b4/r2/wx_r2_430x900_dialog.png)和[手动重看](evidence/b4/r2/wx_r2_430x900_welcome_reopened_manual.png)，列原值「7 条（尝试 5）」、更正「7 条（尝试 6）」及同一报告关联依据，核对有效 15 秒、暂停 27 秒、超限弃置 0 秒。仅更正转录，不能改图、改计数或仅凭次数差推定结算原因。
+2. **B4-R2-GAP-01 · 原矩阵逐项映射**　按[原 B4-01～10](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L865-L874)、[R1](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L993-L1041)、[R2](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L1283-L1343)及[删除补充要求](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L1443-L1460)逐项列原判据、已有操作、预期、实得、候选/平台、证据定位、判定和剩余风险。可交叉引用，每个子项须可定位，禁止用汇总 PASS 代替。区分真实引擎、受控测试、桩、微信临时档及 Web 持久化。复用列原 SHA、路径、适用依据、匹配范围、原授权及本轮覆盖，失败和缺证不能复用过关。
+   - B4-08 按同一隔离档串联自然垂钓、策略、后台、阅读/收下/重看、设置与权益、返回及相邻回归，列时间顺序、状态、鱼获和金币，区分自然变化、收下及受保护单卖。不得跨档拼接。将恢复、删除、批售保护等独立验证分列。
+   - B4-09 按原口径列与 R1 的主包、resources、其他分包、总量及增量、最大新增资源、预算、纹理尺寸、首屏及开关响应、连续切换与卸载、警告与加载错误，说明来源与可比性。不得把目录总量当主包或把零错误写成零警告。B4-10 引用既有快照、时序与差异核源，保留先前失败和时点缺口。
+3. **B4-R2-GAP-02 · 历史勘误及证据对账**　逐条对应[原 GAP-06 与 OBS-01](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L1300-L1308)及[首次核实边界](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L1382)，不以 R2 成功替代 R1 历史。
+   - 对照原 `3573e337c1f9453e2662d330b606c35b4ff43e5e`、`run-20261226092443-c9f2f5` 和[历史摘要](evidence/b4/r1/b4-r1-builds-and-verify-summary.txt)，分列停机口述、交付摘要、可证日志中的导入阶段 initVerticesData / length 与打包阶段 DataManager.getValue / value，列行号、时间、指纹、内外退出码及证据限制。核实 cbc915f1、6b69e9cf、8eaf75a9 各次尝试的完整 SHA、参数与结果。对照[测试摘要](evidence/b4/r1/b4-r1-test-and-tsc-summary.txt)核实 A、FE-003 实际入口、临时 tsconfig、声明来源、覆盖差异和退出码，不凭提交推断执行或等效。
+   - 据[R1 Web 时序](evidence/b4/r1/b4-r1-web-realtime-log.md)及已有样本、截图对账重开前 4 份、重开后 5 份、后续数量、report:14 和 report:20 各自事件、点击前有序列表与第 4 份依据。区分报告 ID 后缀与份数，不能倒推缺失事件。R2 的 AUTH-08 FAIL 和 AUTH-10 PASS 分列保留。
+- **判定**　区分 PASS、FAIL、REUSED_EVIDENCE、NOT_RUN、BLOCKED、EVIDENCE_GAP。可正常读取的已有材料不足以证明某项历史事实时，按负责人要求列出缺什么、已查来源、影响和待裁决项，不猜测、不补跑、不升级为通过。可交付有缺口的对账结果，不得宣称全项闭合。若发生新的操作失败或发现资产安全风险，按 §4 即停。
+
+### 4. 操作、交付及停止
+
+- **零新增实测**　只读已有材料。禁止改动游戏源码、测试、美术、配置、依赖、工程工具、契约、存储、原包、原始记录和证据。禁止构建、运行测试或正式校验器、重新采集平台证据、操作 IDE、重开 Web 或微信、重做 T1～T3-POST。仅做本任务必要的文档、证据整理、脱敏检查、指纹和 Git 核验。遵守[原逐条执行及停报纪律](https://github.com/Revee1106/idle-fishing/blob/48628e74cb887c0e40b4aa655a10213e2e5fd5e0/reports/frontend/FE-UI-002/TASK.md#L2095-L2099)，单条串行，完整保存安全输出、退出码、目录代号、实际时间和结果。严禁输出或入库个人路径、账号、明文 AppID、敏感日志、私有配置值、凭据、删除令牌、原始会话、存档、缓存和包体。
+- **白名单**　限规范分支 `reports/frontend/FE-UI-002/` 下本文末尾接手及交付登记、新增 `B4-R2-SUPPLEMENT-01.md` 和 `evidence/b4/r2/supplement-01/` 内必要脱敏摘录、过程记录及独立 `SHA256SUMS.txt`。优先链接原件，禁止改原报告、原 70 份证据及原清单。新清单以专项目录为相对根，覆盖新增报告及全部新增证据，排除清单自身与 TASK.md。原机按阶段记录静态复核依据、结论及与交付版一致性。
+- **交付**　核对脱敏、忽略规则、差异白名单。先提交补证报告、证据与清单，核验后仅在本文末追加 `DELIVERY-B4-R2-SUPP-01`，列来源、完整 SHA、三项结论、缺口、风险和待裁决项。逐笔普通单父、非强推，远端独立读回 HEAD、父链、路径及内容，按远端 Git blob 逐项复算新清单，核实历史文件未改。禁 amend、rebase 或覆盖历史。回执给出完整提交链、远端 HEAD、路径、匹配数、工作区、未同步项及停止状态。无需离线包。
+- **停点**　新失败、非零退出、越权、漂移、冲突、隐私或身份无法保障、额度不足、超时或中断即停，仅据已有输出报告，不追加读取、修补、重试或自行换人。同步异常标 GITHUB_SYNC_PENDING。误售、误删、重复收益、错档或核心阻断按 G2 A 立即上报，重大风险另报 L3。撤销、缩权或交付即停。不得启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布。BE-010 继续暂停。
+
+**本笔状态**　主控完成本笔远端读回后，仅 B4-R2 最小补证获授权，待 HANDOFF-B4-R2-13。三个补证项均待原机执行。补证交付后停待主控复核及负责人另行裁决，不自动进入任何后续阶段。
