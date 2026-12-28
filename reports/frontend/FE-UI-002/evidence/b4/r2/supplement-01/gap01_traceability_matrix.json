@@ -1,0 +1,224 @@
+{
+  "schema": "fe-ui-002-b4-r2-gap01-traceability-v1",
+  "itemId": "B4-R2-GAP-01",
+  "fixedCandidateSha": "dc171782c2bd8671d3c11e39568cfbb5cfb85471",
+  "previousR1CandidateSha": "8eaf75a9aa353264f407bee472516f0ad63b83c7",
+  "previousB4CandidateSha": "2b229b80cca74f16051b5d81e99b7f2b76bcbd25",
+  "ui001DesignCandidateSha": "027fe25b21d6c136c1bcf1c93102bc01a612556f",
+  "be009FrozenCoreSha": "03c64fc6e1057c9cee8c813450d1b43b447384f4",
+  "entries": [
+    {
+      "id": "B4-01",
+      "sourceRef": "TASK.md#L865",
+      "criterion": "UI-001 06/08 visual parity, equal-width comparisons, >=15 WeChat screenshots across 320x568/360x640/430x900 (5 categories each), no clipping/overlap/bleed-through",
+      "operation": "WeChat DevTools 2.02.2612242 Nightly 3-size captures (38 PNGs) + 3 equal-width 3-way strips (UI-001 06 vs B4-R1 vs B4-R2)",
+      "expected": "Layered welcome postcard & 08-style panels matching real data; >=15 originals across 3 viewports; clean safe areas/capsule",
+      "actual": "38 redacted PNGs (320x568: 8, 360x640: 6, 430x900: 24) + 3 strips verified visually; 0 console errors (2 DevTools warning badge)",
+      "platformType": "WECHAT_DEVTOOLS_SIMULATOR_TEMP_SAVE",
+      "evidence": [
+        "evidence/b4/r2/compare_430x900_welcome_ui001_vs_r1_vs_r2.png",
+        "evidence/b4/r2/compare_360x640_welcome_ui001_vs_r1_vs_r2.png",
+        "evidence/b4/r2/compare_320x568_welcome_ui001_vs_r1_vs_r2.png",
+        "evidence/b4/r2/wx_r2_{320x568,360x640,430x900}_*.png"
+      ],
+      "reuseBasis": "B4-R1 360x640/320x568 lack of B4 same-state non-empty screenshots preserved as historical EVIDENCE_GAP in R1; R2 compares UI-001 06 vs R1 vs R2 directly",
+      "verdict": "PASS_PENDING_OWNER_VISUAL_VERDICT",
+      "residualRisk": "Final visual acceptance awaits owner preview; real mobile device rendering NOT_RUN."
+    },
+    {
+      "id": "B4-02",
+      "sourceRef": "TASK.md#L866",
+      "criterion": "Real background return report read; prompt at most once per save/report; no preemption of safety/danger/older report; exact BigInt accounting; read-only ack/reopen",
+      "operation": "B4-T01, B4-R1-T01, B4-R2-T01 (dc171782 Step 2 v2) + AUTH-10 Web dup_show & single new pop + WeChat 3-size real wx.onHide/wx.onShow(1001)",
+      "expected": "Zero false prompts, once-per-new-report, exact net/valuation/zero/negative/overflow/unreleased ads, zero rewards on ack/reopen",
+      "actual": "Step 2 v2 all pass (B4-T01/B4-R1-T01/B4-R2-T01); AUTH-10 Web dup_show zero-new/zero-pop, single new report:14 popped once, ack closed overlay; WeChat 430x900/360x640/320x568 reconciled",
+      "platformType": "CONTROLLED_REAL_ENGINE_AND_WEB_AND_WECHAT_SIMULATOR",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/auth10_web_gap06_pass_realtime.json",
+        "evidence/b4/r2/wx_r2_430x900_welcome_postcard.png",
+        "evidence/b4/r2/wx_r2_430x900_after_ack.png"
+      ],
+      "reuseBasis": "B4-R2-OBS-01 fixes transcription typo in B4-R2-REPORT.md L134 only (尝试5 -> 尝试6)",
+      "verdict": "PASS",
+      "residualRisk": "Zero-value/negative-net/overflow covered by controlled real-engine tests, not naturally triggered on WeChat simulator."
+    },
+    {
+      "id": "B4-03",
+      "sourceRef": "TASK.md#L867",
+      "criterion": "Preserve C-R1 pagination (0/1/3/4/7/10/25/53), identity isolation, STALE_REVISION retry; >=4 real reports, first click earlier page -> 4th, >=10s stopped & active reading with tick/rev growth",
+      "operation": "FE-UI-001 33/33 (incl. C-T05, CR1-T01..07) + B4-T02 (dc171782) + AUTH-10 isolated Web real-time validation",
+      "expected": "First click selects exact 4th report; >=10,000 ms stopped & active reading pinned to 4th, staleReset=0, nextSeqDelta=0",
+      "actual": "AUTH-10 Web: preClickOrderedReportIds saved (6 reports), expected 4th = report:5, firstClickHitFourth=true; stopped 13,885 ms (nextSeqDelta=0, resets=0); active 13,969 ms (nextSeqDelta=0, resets=0, tick +50, rev +52, gold 613->799, lv 7->8)",
+      "platformType": "CONTROLLED_REAL_ENGINE_AND_ISOLATED_WEB_PERSISTENT",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/auth10_web_gap06_pass_realtime.json",
+        "evidence/b4/r2/web_auth10_pass_reports_page1.png",
+        "evidence/b4/r2/web_auth10_pass_reports_4th_selected.png"
+      ],
+      "reuseBasis": "AUTH-10 replaces R1 Web gap for B4-03 closure; R1 Web gaps remain honestly documented in GAP-02",
+      "verdict": "PASS",
+      "residualRisk": "WeChat simulator did not naturally create >=4 reports for >=10s reading; covered by Web + controlled BE-009."
+    },
+    {
+      "id": "B4-04",
+      "sourceRef": "TASK.md#L868",
+      "criterion": "Accessible settings, honest save states (READY/INIT/FROZEN/DELETED/UNBOUND), temp-save disclaimer, default-collapsed diagnostics with visible risks, recovery & corruptMarkerPreview",
+      "operation": "B4-T03 + FE-003 6/6 (dc171782) + WeChat 430x900 reports_empty (collapsed) / settings (expanded) + AUTH-10 Web persistence",
+      "expected": "Collapsed diagnostics default, visible temp-save warning, mandatory safety preemption, standard/corrupt-marker recovery semantics preserved",
+      "actual": "All 6 FE-003 & B4-T03 pass; WeChat 430x900 shows READY, temp-save notice, collapsed/expanded diag (rev=167, EXPLICIT_DEV_REAL_ENGINE, 物理rev=2)",
+      "platformType": "CONTROLLED_REAL_ENGINE_AND_WECHAT_SIMULATOR",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/wx_r2_430x900_reports_empty.png",
+        "evidence/b4/r2/wx_r2_430x900_settings.png"
+      ],
+      "reuseBasis": "Reused B4/R1 layout & recovery logic unchanged in dc171782, re-verified by Step 2 v2 85/85",
+      "verdict": "PASS",
+      "residualRisk": "Corrupt-marker recovery & CLOCK_ERROR not naturally triggered on WeChat simulator."
+    },
+    {
+      "id": "B4-05",
+      "sourceRef": "TASK.md#L869",
+      "criterion": "Disposable test-save delete chain (canRequestDelete -> requestDelete -> 2nd confirm -> confirmDelete), irreversible/scope/expiry, cancel clears challenge, negative rejects, DELETED no auto-create, explicit new gen",
+      "operation": "B4-T04 + B4-R1-T03 + B4-R2-T02 (dc171782 FormalAppController fix) + GAP-04 fixed late-receipt script + WeChat 430x900 dialog_danger/scrim_blocked/after_cancel_delete",
+      "expected": "Cancelled/missing/mismatched token rejected by controller (CONFIRM_REQUIRED, 0 app confirms), late receipt isolated, READY & FROZEN legal delete once",
+      "actual": "All tests pass; GAP-04 late-receipt script PASS (NOT_RUNNING/SHELL_DESTROYED, postDestroyUpdates=0, ctrl2UpdatesDuringRelease=0, gen2 intact); WeChat danger dialog shows scope/gen/fingerprint/expiry, scrim blocks tap, cancel leaves Lv.1 300 gold READY",
+      "platformType": "CONTROLLED_REAL_ENGINE_AND_WECHAT_SIMULATOR",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/auth06_gap04_same_domain_late_receipt.json",
+        "evidence/b4/r2/wx_r2_430x900_dialog_danger.png",
+        "evidence/b4/r2/wx_r2_430x900_scrim_blocked.png",
+        "evidence/b4/r2/wx_r2_430x900_after_cancel_delete.png"
+      ],
+      "reuseBasis": "Direct ApplicationApi calls without controller remain outside controller cancellation (documented protocol boundary, no global revocation claimed)",
+      "verdict": "PASS",
+      "residualRisk": "ApplicationApi direct-call protocol boundary remains (contracts lack cancelDeleteChallenge); WeChat destructive DELETED execution NOT_RUN."
+    },
+    {
+      "id": "B4-06",
+      "sourceRef": "TASK.md#L870",
+      "criterion": "Policies draft vs live separation, untouched custom rules/order, explicit SET_POLICIES, reject/reentry/gen-reset; Ads 5 BE-010 paused honest cards, zero fake reward",
+      "operation": "C-T04, C-T07, B4-T05 (dc171782) + WeChat 430x900 policies/dirty/saved + 3-size ads",
+      "expected": "Draft edits do not apply until saved; BE-010 paused honestly stated across viewports",
+      "actual": "All tests pass; WeChat 430x900 toggled 保护新纪录鱼: 开启 -> saved (SET_POLICIES); all 3 viewports show 5 honest BE-010 paused cards",
+      "platformType": "CONTROLLED_REAL_ENGINE_AND_WECHAT_SIMULATOR",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/wx_r2_430x900_policies.png",
+        "evidence/b4/r2/wx_r2_430x900_policies_dirty.png",
+        "evidence/b4/r2/wx_r2_430x900_policies_saved.png",
+        "evidence/b4/r2/wx_r2_{320x568,360x640,430x900}_ads.png"
+      ],
+      "reuseBasis": "PoliciesPanel & AdsPanel unchanged since B4 (2b229b80); re-verified by Step 2 v2 85/85 and R2 WeChat captures",
+      "verdict": "PASS",
+      "residualRisk": "Real WeChat ad SDK paused (BE-010)."
+    },
+    {
+      "id": "B4-07",
+      "sourceRef": "TASK.md#L871",
+      "criterion": "Every ConfirmDialog consumer (fish archive, single/batch sell, reset stats, buy/upgrade tank, encyclopedia/records, tips, report detail, danger delete), anti-double-click/scrim/destroy",
+      "operation": "B4-T06 + B4-R1-T04 + B4-R2-T03 + B3-R1-01 (dc171782) + WeChat 430x900 dialogs (archive, protected sell confirm, tips, report detail, danger delete)",
+      "expected": "Zero skipped consumers, cancel zero dispatch, confirm single dispatch with exact BigInt delta, scrim blocks bleed-through",
+      "actual": "All suites pass (0 fail, 0 skip); WeChat protected sell confirm showed 25金币 & confirmProtected=true -> 400->425, 8/8->7/8",
+      "platformType": "CONTROLLED_REAL_ENGINE_AND_WECHAT_SIMULATOR",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/wx_r2_430x900_dialog_fish_archive.png",
+        "evidence/b4/r2/wx_r2_430x900_wh_sell_confirm.png",
+        "evidence/b4/r2/wx_r2_430x900_wh_after_sell.png",
+        "evidence/b4/r2/wx_r2_430x900_dialog_tips.png"
+      ],
+      "reuseBasis": "B3-R1-01 re-run on dc171782 within Step 2 v2",
+      "verdict": "PASS",
+      "residualRisk": "Batch-sell/reset/buy-tank/upgrade-tank verified via real-engine automated tests (B4-R1-T04), not manually repeated on WeChat."
+    },
+    {
+      "id": "B4-08",
+      "sourceRef": "TASK.md#L872",
+      "criterion": "Single isolated save end-to-end closed loop + adjacent regression + separate independent verification of recovery/delete/batch-sell/Web persistence vs WeChat temp save",
+      "operation": "WeChat 430x900 single save (epoch d34caeaa-1412-4286-8c9b-76c67b744514) 24-PNG sequence; separate Web AUTH-10 & FE-003/B4-R1-T04/B4-R2-T02",
+      "expected": "Coherent state/fish/gold progression on one save without splicing; clear separation of natural changes, ack (0 reward), protected sell (+25 gold)",
+      "actual": "Single save Lv.1/300 -> settings/danger/cancel (Lv.1/300) -> policies save (Lv.1/300) -> ads/tips/reg -> real hide/show welcome report:2 (+50 gold, Lv.5/400, 8/8) -> ack (Lv.5/400, 8/8, 0 reward) -> reopen reports & manual postcard (Lv.5/400, 物理rev=24) -> keepnet full & fish archive -> protected single sell confirm 25金 (Lv.5/425, 7/8)",
+      "platformType": "WECHAT_DEVTOOLS_TEMP_SAVE_PLUS_SEPARATE_WEB_AND_NODE_REAL_ENGINE",
+      "evidence": [
+        "evidence/b4/r2/wx_r2_430x900_home.png",
+        "evidence/b4/r2/wx_r2_430x900_settings.png",
+        "evidence/b4/r2/wx_r2_430x900_dialog_danger.png",
+        "evidence/b4/r2/wx_r2_430x900_after_cancel_delete.png",
+        "evidence/b4/r2/wx_r2_430x900_policies_saved.png",
+        "evidence/b4/r2/wx_r2_430x900_welcome_postcard.png",
+        "evidence/b4/r2/wx_r2_430x900_after_ack.png",
+        "evidence/b4/r2/wx_r2_430x900_reports_reopened.png",
+        "evidence/b4/r2/wx_r2_430x900_reg_keepnet_full.png",
+        "evidence/b4/r2/wx_r2_430x900_wh_sell_confirm.png",
+        "evidence/b4/r2/wx_r2_430x900_wh_after_sell.png"
+      ],
+      "reuseBasis": "Zero cross-save splicing; exact step order grounded in visual sequence on session f1b80d2a-e542-4566-ac8d-aa64b8fb37d9 (note: exact per-PNG wall-clock timestamps omitted in original R2 report -> documented honestly)",
+      "verdict": "PASS",
+      "residualRisk": "Exact millisecond capture timestamps for individual WeChat PNGs were not committed in B4-R2-REPORT.md; sequence verified via sessionId, saveEpoch, revision (167->268->1199), gold (300->400->425), and fish count (0/8->8/8->7/8)."
+    },
+    {
+      "id": "B4-09",
+      "sourceRef": "TASK.md#L873",
+      "criterion": "Same clean candidate tsc, tests, 4-target build & provenance/isolation; R2 vs R1 main/resources/other/total/deltas/max-asset/budget/texture/perf/warnings vs errors",
+      "operation": "Step 2 v2 (01-tsc 273 files/0 errors, 8 suites 85/85) + AUTH-08 4 formal verifiers (0 extra builds) + raw build-record/provenance size breakdown",
+      "expected": "All 4 targets PASS, PRODUCTION_UNBOUND preserved on formal targets, accurate subpackage accounting, warnings separated from errors",
+      "actual": "wx-v1-dev: 592 files, main 2,863,271 B (+555 vs R1), resources 3,879,517 B (+0), other 0, total 6,742,788 B (+555); web-mobile-fe003-dev: 587 files, total 6,821,862 B (+561); web-mobile: 587 files, total 6,800,084 B (+566, PRODUCTION_UNBOUND); wechatgame: 599 files, main 2,849,546 B (+549), resources 3,879,517 B (+0), spike-pack 2,597 B (+0), total 6,731,660 B (+549, PRODUCTION_UNBOUND). Max bundle file: cocos-js/cc.js (1,522,281 B WeChat / 1,677,662 B Web); max B4 art asset: b4_welcome_backdrop.png (231,466 B, 432x768, 0 new art in R2). Console errors: 0; DevTools warning badge: 2.",
+      "platformType": "NODE_TSC_AND_FOUR_TARGET_BUILD_VERIFIERS",
+      "evidence": [
+        "evidence/b4/r2/auth06_pre_reval_log_and_5records_audit.json",
+        "evidence/b4/r2/auth08_pre_verify_inputs_v2.json",
+        "evidence/b4/r2/auth08_verify_wx_v1_dev.json",
+        "evidence/b4/r2/auth08_verify_web_mobile_fe003_dev.json",
+        "evidence/b4/r2/auth08_verify_web_mobile.json",
+        "evidence/b4/r2/auth08_verify_wechatgame.json",
+        "evidence/b4/r1/b4-r1-art-inventory.md"
+      ],
+      "reuseBasis": "B4-R1 art inventory (22 PNGs, 459,337 B) reused verbatim because resources subpackage delta = 0 B",
+      "verdict": "PARTIAL_EVIDENCE_GAP",
+      "residualRisk": "First-screen load time, panel open/close latency, repeated switch/unload memory metrics were NOT separately benchmarked in R2 (EVIDENCE_GAP, non-blocking); post-capture millisecond timestamp of 5 original build records remains EVIDENCE_GAP."
+    },
+    {
+      "id": "B4-10",
+      "sourceRef": "TASK.md#L874",
+      "criterion": "WeChat copy audit T1 (unconfigured) -> independent T2 (pre-IDE) -> T3 (post-IDE) -> T3-POST (post-test), full SHA-256 diffs, debug.log provenance, zero code/asset changes",
+      "operation": "T1/T1-work/T2 (AUTH-10) + locked v3 T3 re-collect & T3-POST (AUTH-14), preserving v1 FAIL / v2 FAIL / T2 delegation deviation / BLOCK-11 deviation / B3-R1-OBS-02 historical gap",
+      "expected": "T1 592/592, T2 591/592 (appid only, ideOpenedYet=false), T3 & T3-POST 591/591 game code/asset 0/0/0, debug.log classified by provenance",
+      "actual": "T1/T1-work 592/592 (07ea8295...); T2 591/592 (appid only, ideOpenedYet=false); v3 T3 & T3-POST both EXIT=0 / PASS / FAILURES=[], 591/591 code/assets 0/0/0, debug.log IDE_RUNTIME_LOG_VERIFIED (strictUtf8=true, literalFFFD=40,908, decoderFallback=0, histogram={2:20454}, uniqueTpl=1), project.config appidMatchesT2=true + 20 standard added keys",
+      "platformType": "EXTERNAL_COPY_SHA256_FORENSIC_AUDIT",
+      "evidence": [
+        "evidence/b4/r2/auth10_wechat_t1_and_t1_work.json",
+        "evidence/b4/r2/auth10_wechat_t2_audit.json",
+        "evidence/b4/r2/auth12_wechat_t3_v2_fail_audit.json",
+        "evidence/b4/r2/auth14_wechat_t3_v3_pass_audit.json",
+        "evidence/b4/r2/auth14_wechat_t3_post_v3_pass_audit.json"
+      ],
+      "reuseBasis": "First T3 v1 FAIL (no JSON written, EVIDENCE_GAP), v2 FAIL (ratio threshold), T2 delegated-fill timing deviation (accepted AUTH-12 §1), BLOCK-11 4 post-failure reads, and B3-R1-OBS-02 historical gap all preserved",
+      "verdict": "PASS",
+      "residualRisk": "WeChat DevTools 2.02.2612242 Nightly not assumed equivalent to older versions."
+    }
+  ],
+  "r1RemediationMapping": [
+    {"id": "B4-DEFECT-01", "sourceRef": "TASK.md#L997", "verdict": "PASS", "evidence": "evidence/b4/r1/b4-r1-defect01-repro-and-fix.txt + dc171782 B4-R1-T01 + AUTH-10 Web dup_show"},
+    {"id": "B4-VIS-01", "sourceRef": "TASK.md#L1005", "verdict": "PASS_PENDING_OWNER_VISUAL_VERDICT", "evidence": "evidence/b4/r1/comparisons/ + evidence/b4/r2/compare_*_ui001_vs_r1_vs_r2.png"},
+    {"id": "B4-GAP-01", "sourceRef": "TASK.md#L1012", "verdict": "PASS", "evidence": "R2 closure via AUTH-10 (13,885 ms stopped / 13,969 ms active); R1 historical gaps tracked separately in B4-R2-GAP-02"},
+    {"id": "B4-GAP-02", "sourceRef": "TASK.md#L1016", "verdict": "PASS", "evidence": "dc171782 B4-R1-T03 + B4-R2-T02 + GAP-04 late-receipt script"},
+    {"id": "B4-GAP-03", "sourceRef": "TASK.md#L1020", "verdict": "PASS", "evidence": "dc171782 B4-R1-T04 + B4-R2-T03 + B3-R1-01 + WeChat dialogs"}
+  ],
+  "r2RemediationAndAuth02Mapping": [
+    {"id": "B4-R1-DEFECT-02", "sourceRef": "TASK.md#L1283", "verdict": "PASS", "evidence": "B4-R2-T01 + Web AUTH-10 + WeChat 3-size PNGs ('暂停时长')"},
+    {"id": "B4-R1-GAP-04", "sourceRef": "TASK.md#L1287", "verdict": "PASS", "evidence": "dc171782 FormalAppController.ts + B4-R2-T02 + auth06_gap04_same_domain_late_receipt.json (ApplicationApi direct-call boundary preserved)"},
+    {"id": "AUTH-02-Case-A", "sourceRef": "TASK.md#L1449", "verdict": "PASS", "evidence": "B4-R2-T02 real UI cancel -> re-confirm -> leave/reenter (0 controller/app confirms)"},
+    {"id": "AUTH-02-Case-B", "sourceRef": "TASK.md#L1450", "verdict": "PASS", "evidence": "B4-R2-T02 original token after UI cancel -> CONFIRM_REQUIRED, 0 app confirms, save READY"},
+    {"id": "AUTH-02-Challenge-Replace", "sourceRef": "TASK.md#L1451", "verdict": "PASS", "evidence": "B4-R2-T02 missing/wrong/replaced token blocked; new token remains usable once"},
+    {"id": "AUTH-02-Mutex-LateReceipt", "sourceRef": "TASK.md#L1452", "verdict": "PASS", "evidence": "B4-R2-T02 sync-cancel + auth06_gap04_same_domain_late_receipt.json"},
+    {"id": "AUTH-02-Legit-And-AppReject", "sourceRef": "TASK.md#L1453", "verdict": "PASS", "evidence": "B4-R2-T02 + FE-003 6/6 (READY & FROZEN legal delete, clock rollback, drift, cross-gen, replay)"},
+    {"id": "B4-R1-GAP-05", "sourceRef": "TASK.md#L1294", "verdict": "PASS", "evidence": "B4-R2-T03 + WeChat 430x900 wh_sell_confirm (25金, confirmProtected=true) -> wh_after_sell (400->425, 7/8)"},
+    {"id": "B4-R1-GAP-06", "sourceRef": "TASK.md#L1299", "verdict": "PASS_R2_WITH_R1_EVIDENCE_GAP", "evidence": "R2: AUTH-08 FAIL preserved + AUTH-10 PASS; R1 historical gaps tracked in B4-R2-GAP-02"},
+    {"id": "B4-R1-OBS-01", "sourceRef": "TASK.md#L1304", "verdict": "PARTIAL_EVIDENCE_GAP", "evidence": "See gap02_historical_reconciliation.json for exact primary-log proofs and remaining historical EVIDENCE_GAPs"}
+  ],
+  "overallVerdict": "PARTIAL_EVIDENCE_GAP"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "fe-ui-002-b4-r2-obs01-erratum-v1",
+  "itemId": "B4-R2-OBS-01",
+  "authorization": "B4-R2-AUTH-15 / B4-R2-AUTH-16",
+  "erratumMode": "ADDITIVE_ONLY_ORIGINAL_PRESERVED",
+  "targetErratum": {
+    "file": "reports/frontend/FE-UI-002/B4-R2-REPORT.md",
+    "line": 134,
+    "originalModified": false,
+    "originalTextFragment": "7 条 (尝试5)",
+    "correctedTextFragment": "7 条 (尝试6)",
+    "fishCaughtRetained": 7,
+    "attemptsBefore": 5,
+    "attemptsAfter": 6,
+    "causalSpeculation": "NONE — transcription erratum only; no inference made regarding why caught count (7) differs from cast attempts (6)."
+  },
+  "explicitNonErratumConfirmation": {
+    "file": "reports/frontend/FE-UI-002/TASK.md",
+    "line": 3264,
+    "actualContentSummary": "B4-R1-GAP-05 (protected fish single-sell double confirmation)",
+    "containsAttemptTypo": false,
+    "modified": false,
+    "listedAsSecondErratum": false,
+    "block12DeviationNote": "Block 12 stop report erroneously stated TASK.md L3264 repeated '尝试5'; verified directly against TASK.md L3264 and preserved as a receipt deviation per PRECHECK-15 / AUTH-16."
+  },
+  "associatedReport": {
+    "viewport": "430x900",
+    "sessionId": "f1b80d2a-e542-4566-ac8d-aa64b8fb37d9",
+    "saveEpoch": "d34caeaa-1412-4286-8c9b-76c67b744514",
+    "reportId": "d34caeaa-1412-4286-8c9b-76c67b744514:report:2",
+    "effectiveFishingDuration": "15秒",
+    "pauseDuration": "27秒",
+    "discardedOverLimitDuration": "0秒",
+    "fishCaught": 7,
+    "castAttempts": 6,
+    "emptyCasts": 0,
+    "replacedFish": 0,
+    "xpGained": "+456 XP",
+    "levelDelta": "+3级",
+    "goldIn": "+50 金",
+    "goldOut": "-0 金",
+    "netGold": "+50 金",
+    "currentBalance": "400 金",
+    "estimatedFishValue": "248 金",
+    "highlightFishCount": 7,
+    "newAchievementsCount": 2,
+    "baitUsed": "仅免费饵或无消耗"
+  },
+  "primaryImageEvidence": [
+    {
+      "path": "evidence/b4/r2/wx_r2_430x900_welcome_postcard.png",
+      "sha256": "71890516d4a780925b3c0ce3022ac86282fc75c629d9a201a782477414d08306",
+      "visibleText": "成功渔获: 7 条 (尝试6); 有效垂钓 15秒; 暂停时长 27秒; 超限弃置 0秒"
+    },
+    {
+      "path": "evidence/b4/r2/wx_r2_430x900_reports_reopened.png",
+      "sha256": "14acbc0010d5ad2c8556d477888672431026309318182ce90876125cdbb5f804",
+      "visibleText": "离线垂钓简报（共 1 份）; ...report:2; 成功渔获: 7 条 / 尝试 6 · 空竿 0 · 替换 0; 有效垂钓 15秒; 暂停时长 27秒; 超限弃置 0秒; 物理rev=24"
+    },
+    {
+      "path": "evidence/b4/r2/wx_r2_430x900_dialog.png",
+      "sha256": "a723111669ad7495e79d1842abe24a9adb4a93412dfaf42eb1c2e254a936bd34",
+      "visibleText": "离线垂钓简报明细 · d34caeaa-1412-4286-8c9b-76c67b744514:report:2; 有效垂钓: 15秒 | 暂停: 27秒 | 超限上限: 0秒; 抛竿尝试: 6 次 | 成功上钩: 7 条 | 空竿: 0 次 | 替换: 0 条"
+    },
+    {
+      "path": "evidence/b4/r2/wx_r2_430x900_welcome_reopened_manual.png",
+      "sha256": "45c89d7c3e95e77fbf54a01ad5aa7d3faa55f090cfb87ce98b988c1904e7fd91",
+      "visibleText": "成功渔获: 7 条 (尝试6); 有效垂钓 15秒; 暂停时长 27秒; 超限弃置 0秒"
+    }
+  ],
+  "verdict": "PASS"
+}

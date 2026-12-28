@@ -1,0 +1,82 @@
+# Sanitized Excerpt: run-20261226092443-c9f2f5 cocos-build.stderr.log
+# Original bytes: 190302 | LF=1283 CRLF=1 BARE_CR=23 (1284 lines on \r?\n; 1306 total LF+bareCR breaks)
+# Original raw-byte SHA-256: 35b9379d0084f9e4d44d74c6d8da3bbf4ff2e5fcb116ce8d4ea768d97170334e
+# Source candidate: 3573e337c1f9453e2662d330b606c35b4ff43e5e
+# Redaction: local drive paths -> <LOCAL_PATH_REDACTED>, usernames -> <USER_REDACTED>, embedded bare CR normalized to LF for safe display.
+
+## Import-stage error 1: b4_welcome_backdrop.png (@f9941) [L291-L304]
+L291: Error: [Assets] Importer exec failed: {asset[<LOCAL_PATH_REDACTED>](d0afb6fb-ae3b-4899-bb8f-c98bf00f76a6@f9941)}
+L292:     at console.error (<LOCAL_PATH_REDACTED>)
+L293:     at NewConsole.error (<LOCAL_PATH_REDACTED>)
+L294:     at ImportTask.importVirtualAsset (<LOCAL_PATH_REDACTED>)
+L295:     at ImportTask.exec (<LOCAL_PATH_REDACTED>)
+L296:     at ImportTask.exec (<LOCAL_PATH_REDACTED>)
+L297:     at ParallelQueue._generate (<LOCAL_PATH_REDACTED>)
+L298: TypeError: Cannot set properties of undefined (setting 'length')
+L299:     at initVerticesData (<LOCAL_PATH_REDACTED>)
+L300:     at import (<LOCAL_PATH_REDACTED>)
+L301:     at CustomImporter.import (<LOCAL_PATH_REDACTED>)
+L302: Warn: [Assets] Importer exec warning: {asset[<LOCAL_PATH_REDACTED>](263e5bcb-1160-44f7-bc50-f6e419280892@6c48a)}: The importer version is lower than asset
+L303:     at console.warn (<LOCAL_PATH_REDACTED>)
+L304:     at NewConsole.warn (<LOCAL_PATH_REDACTED>)
+
+## Import-stage error 2: b4_leaf_sprig.png (@f9941) [L379-L392]
+L379: Error: [Assets] Importer exec failed: {asset[<LOCAL_PATH_REDACTED>](6d754297-d8ba-47f0-bd37-581cf63d6d73@f9941)}
+L380:     at console.error (<LOCAL_PATH_REDACTED>)
+L381:     at NewConsole.error (<LOCAL_PATH_REDACTED>)
+L382:     at ImportTask.importVirtualAsset (<LOCAL_PATH_REDACTED>)
+L383:     at ImportTask.exec (<LOCAL_PATH_REDACTED>)
+L384:     at ImportTask.exec (<LOCAL_PATH_REDACTED>)
+L385:     at ParallelQueue._generate (<LOCAL_PATH_REDACTED>)
+L386: TypeError: Cannot set properties of undefined (setting 'length')
+L387:     at initVerticesData (<LOCAL_PATH_REDACTED>)
+L388:     at import (<LOCAL_PATH_REDACTED>)
+L389:     at CustomImporter.import (<LOCAL_PATH_REDACTED>)
+L390: Warn: [Assets] Importer exec warning: {asset[<LOCAL_PATH_REDACTED>](053a3cd2-6a43-463e-8a6e-ab0a9dd3b433@6c48a)}: The importer version is lower than asset
+L391:     at console.warn (<LOCAL_PATH_REDACTED>)
+L392:     at NewConsole.warn (<LOCAL_PATH_REDACTED>)
+
+## Import-stage error 3: b4_inner_dotted_box.png (@f9941) [L418-L431]
+L418: Error: [Assets] Importer exec failed: {asset[<LOCAL_PATH_REDACTED>](cb1d1153-a807-406e-bb46-6a6bb03a6266@f9941)}
+L419:     at console.error (<LOCAL_PATH_REDACTED>)
+L420:     at NewConsole.error (<LOCAL_PATH_REDACTED>)
+L421:     at ImportTask.importVirtualAsset (<LOCAL_PATH_REDACTED>)
+L422:     at ImportTask.exec (<LOCAL_PATH_REDACTED>)
+L423:     at ImportTask.exec (<LOCAL_PATH_REDACTED>)
+L424:     at ParallelQueue._generate (<LOCAL_PATH_REDACTED>)
+L425: TypeError: Cannot set properties of undefined (setting 'length')
+L426:     at initVerticesData (<LOCAL_PATH_REDACTED>)
+L427:     at import (<LOCAL_PATH_REDACTED>)
+L428:     at CustomImporter.import (<LOCAL_PATH_REDACTED>)
+L429: Warn: [Assets] Importer exec warning: {asset[<LOCAL_PATH_REDACTED>](fcfee861-9ea8-4326-9628-56c3c4e775e7@6c48a)}: The importer version is lower than asset
+L430:     at console.warn (<LOCAL_PATH_REDACTED>)
+L431:     at NewConsole.warn (<LOCAL_PATH_REDACTED>)
+
+## Pack-stage error: DataManager.getValue / Bundle.genPackedAssetsConfig [L1235-L1255]
+L1235:     at Ipc.<anonymous> (<LOCAL_PATH_REDACTED>)
+L1236: TypeError: Cannot read properties of undefined (reading 'value')
+L1237:     at DataManager.getValue (<LOCAL_PATH_REDACTED>)
+L1238:     at VirtualAsset.getData (<LOCAL_PATH_REDACTED>)
+L1239:     at AssetManager.queryAssetProperty (<LOCAL_PATH_REDACTED>)
+L1240:     at <LOCAL_PATH_REDACTED>
+L1241:     at Array.forEach (<anonymous>)
+L1242:     at AssetManager.encodeAsset (<LOCAL_PATH_REDACTED>)
+L1243:     at AssetManager.encodeAsset (<LOCAL_PATH_REDACTED>)
+L1244:     at AssetManager.queryAssetInfoByUUID (<LOCAL_PATH_REDACTED>)
+L1245:     at AssetManager.queryAssetInfo (<LOCAL_PATH_REDACTED>)
+L1246:     at BuildAssetLibrary.getAssetInfo (<LOCAL_PATH_REDACTED>)
+L1247:     at <LOCAL_PATH_REDACTED>
+L1248:     at Array.forEach (<anonymous>)
+L1249:     at Bundle.initAssetPaths (<LOCAL_PATH_REDACTED>)
+L1250:     at Bundle.genPackedAssetsConfig (<LOCAL_PATH_REDACTED>)
+L1251:     at Bundle.build (<LOCAL_PATH_REDACTED>)
+L1252:     at <LOCAL_PATH_REDACTED>
+L1253:     at async Promise.all (index 1)
+L1254:     at BundleManager.outputBundle (<LOCAL_PATH_REDACTED>)
+L1255:     at BuildTask.handle (<LOCAL_PATH_REDACTED>)
+
+## Pack-stage timestamped error summary (2026-12-26 17:26:05) [L1272-L1274]
+L1272: Error: 2026-12-26 17:26:05 - error: TypeError: Cannot read properties of undefined (reading 'value') |     at DataManager.getValue (<LOCAL_PATH_REDACTED>) |     at VirtualAsset.getData (<LOCAL_PATH_REDACTED>) |     at AssetManager.queryAssetProperty (<LOCAL_PATH_REDACTED>) |     at <LOCAL_PATH_REDACTED> |     at Array.forEach (<anonymous>) |     at AssetManager.encodeAsset (<LOCAL_PATH_REDACTED>) |     at AssetManager.encodeAsset (<LOCAL_PATH_REDACTED>) |     at AssetManager.queryAssetInfoByUUID ...<LINE_TRUNCATED>
+L1273: 
+L1274:     at console.<anonymous> (<LOCAL_PATH_REDACTED>)
+

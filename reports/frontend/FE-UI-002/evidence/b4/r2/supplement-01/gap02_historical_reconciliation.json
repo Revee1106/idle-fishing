@@ -1,0 +1,167 @@
+{
+  "schema": "fe-ui-002-b4-r2-gap02-historical-reconciliation-v1",
+  "itemId": "B4-R2-GAP-02",
+  "r1FailedBuild": {
+    "sourceCandidateSha": "3573e337c1f9453e2662d330b606c35b4ff43e5e",
+    "runId": "run-20261226092443-c9f2f5",
+    "logFiles": {
+      "be009SyncLog": {
+        "relativePath": "<RUN_ROOT>/b4-r1/run-20261226092443-c9f2f5/logs/be009-sync.log",
+        "bytes": 3407,
+        "linesSplitCrLfOrLf": 89,
+        "mtimeUtc": "2026-12-26T09:24:51.6394039Z",
+        "sha256": "56616456729f481998399d18db0f94bc4e3096abe02d8d3a5a2d70472a0bfdfd"
+      },
+      "cocosBuildStderrLog": {
+        "relativePath": "<RUN_ROOT>/b4-r1/run-20261226092443-c9f2f5/logs/cocos-build.stderr.log",
+        "bytes": 190302,
+        "lfCount": 1283,
+        "crCount": 24,
+        "crlfCount": 1,
+        "bareCrCount": 23,
+        "linesSplitCrLfOrLf": 1284,
+        "totalLfPlusBareCrBreaks": 1306,
+        "lineCountReconciliation": "Split on \\r?\\n yields 1,284 lines; counting LF (1,283) + embedded bare CR (23) yields 1,306 breaks, reconciling BLOCK-01 prose count.",
+        "mtimeUtc": "2026-12-26T09:26:05.9586453Z",
+        "sha256": "35b9379d0084f9e4d44d74c6d8da3bbf4ff2e5fcb116ce8d4ea768d97170334e",
+        "sanitizedExcerptFile": "evidence/b4/r2/supplement-01/gap02_r1_failed_build_stderr_excerpt.txt"
+      },
+      "cocosBuildStdoutLog": {
+        "relativePath": "<RUN_ROOT>/b4-r1/run-20261226092443-c9f2f5/logs/cocos-build.stdout.log",
+        "bytes": 123267,
+        "linesSplitCrLfOrLf": 1448,
+        "mtimeUtc": "2026-12-26T09:26:05.9586453Z",
+        "sha256": "d2654c32eb5fc07d02900837a56f91d3612b3c0ec26bd0c745eff90c938b9466",
+        "buildStartLocal": "2026-12-26 17:25:47 (L373)",
+        "buildFinishLocal": "2026-12-26 17:26:05 (L1440/L1446, 18384ms)"
+      },
+      "outerWrapperStderrLog": {
+        "relativePath": "<LOCAL_SCRATCH>/b4-r1-logs/build-wx-v1-dev.err.log",
+        "bytes": 10844,
+        "mtimeUtc": "2026-12-26T09:26:06.0150373Z",
+        "sha256": "2e9d6f56816c1f17b27bf09a8534fe70af750289be7107b6222dc49fd61a935f",
+        "containsRawExitLine": "Cocos build failed (raw exit=34, missingClass=false)"
+      },
+      "outerWrapperStdoutLog": {
+        "relativePath": "<LOCAL_SCRATCH>/b4-r1-logs/build-wx-v1-dev.out.log",
+        "bytes": 3874,
+        "mtimeUtc": "2026-12-26T09:26:05.9606533Z",
+        "sha256": "a19cd3783e4b545eb4a0cf8e5ae65383c24c9e258f873b55460cf5f9a7648ce3"
+      },
+      "recordsDirFileCount": 0
+    },
+    "twoErrorCategoriesConfirmed": {
+      "importStage": [
+        {"lines": "L291, L298-L299", "asset": "b4_welcome_backdrop.png (d0afb6fb-ae3b-4899-bb8f-c98bf00f76a6@f9941)", "error": "TypeError: Cannot set properties of undefined (setting 'length') at initVerticesData"},
+        {"lines": "L379, L386-L387", "asset": "b4_leaf_sprig.png (6d754297-d8ba-47f0-bd37-581cf63d6d73@f9941)", "error": "TypeError: Cannot set properties of undefined (setting 'length') at initVerticesData"},
+        {"lines": "L418, L425-L426", "asset": "b4_inner_dotted_box.png (cb1d1153-a807-406e-bb46-6a6bb03a6266@f9941)", "error": "TypeError: Cannot set properties of undefined (setting 'length') at initVerticesData"}
+      ],
+      "packStage": [
+        {"lines": "L1236-L1237, L1250", "error": "TypeError: Cannot read properties of undefined (reading 'value') at DataManager.getValue ... at Bundle.genPackedAssetsConfig"},
+        {"lines": "L1272", "timestampLocal": "2026-12-26 17:26:05", "error": "TypeError: Cannot read properties of undefined (reading 'value') at DataManager.getValue -> VirtualAsset.getData -> AssetManager.queryAssetProperty"}
+      ],
+      "reconciliationNote": "Oral stop report cited only import-stage initVerticesData; R1 summary b4-r1-builds-and-verify-summary.txt cited only pack-stage DataManager.getValue. Both errors genuinely coexist in the same cocos-build.stderr.log."
+    },
+    "exitCodes": {
+      "innerRawCocosExit": 34,
+      "innerRawCocosExitSource": "CONFIRMED_IN_PRIMARY_LOG (scratch/b4-r1-logs/build-wx-v1-dev.err.log)",
+      "outerExitCodeSummary": 1,
+      "outerExitCodeInPrimaryLog": false,
+      "outerExitCodeEvidenceStatus": "EVIDENCE_GAP"
+    }
+  },
+  "r1CommitsAndAttempts": [
+    {
+      "commitSha": "cbc915f1d4930a033d89f9b68b1fd6bc96cde404",
+      "parentSha": "8fe39c77b5c2b0b0876ea649309dbe9fe8850f84",
+      "authorTime": "2026-12-26T18:57:57+08:00",
+      "filesChanged": 4,
+      "primaryAttemptLogs": "scratch/b4-r1-logs/cand2-* (2026-12-26T10:58:01Z–10:58:33Z)",
+      "observedResult": "cand2-tsc err=0 B; cand2-fe-ui-002-b4-r1 FAILED compile (TS2353 'location', TS2339 'rarity'/'locked' at L724/L728)",
+      "numericExitCodesInLog": false,
+      "evidenceStatus": "PARTIAL_EVIDENCE_GAP"
+    },
+    {
+      "commitSha": "6b69e9cf1de14b8b48a8c515c0fe192fd89f9ba0",
+      "parentSha": "cbc915f1d4930a033d89f9b68b1fd6bc96cde404",
+      "authorTime": "2026-12-26T18:59:06+08:00",
+      "filesChanged": 1,
+      "primaryAttemptLogs": "scratch/b4-r1-logs/cand3-* (2026-12-26T10:59:09Z–10:59:44Z)",
+      "observedResult": "cand3-tsc err=0 B; cand3-fe-ui-002-b4-r1 FAILED runtime assertion in B4-R1-T04 (BUY_TANK actual slot:1 vs expected slot:0)",
+      "numericExitCodesInLog": false,
+      "evidenceStatus": "PARTIAL_EVIDENCE_GAP"
+    },
+    {
+      "commitSha": "8eaf75a9aa353264f407bee472516f0ad63b83c7",
+      "parentSha": "6b69e9cf1de14b8b48a8c515c0fe192fd89f9ba0",
+      "authorTime": "2026-12-26T18:59:57+08:00",
+      "filesChanged": 1,
+      "primaryAttemptLogs": "scratch/b4-r1-logs/cand4-* (2026-12-26T11:00:01Z–11:00:37Z) + r2-build-*/r2-verify-*",
+      "observedResult": "cand4-tsc 161 files / err=0 B; all 8 test suite logs show 0 failures (4/4 in cand4-fe-ui-002-b4-r1.out.log); 4 target builds/verifies archived",
+      "numericExitCodesInLog": false,
+      "evidenceStatus": "PARTIAL_EVIDENCE_GAP"
+    }
+  ],
+  "testEntrypointsAndTempTsconfig": {
+    "runnerTypoReconciliation": [
+      {
+        "summaryFile": "evidence/b4/r1/b4-r1-test-and-tsc-summary.txt",
+        "writtenInSummary": "tests/frontend/fe-ui-002/run-fe-ui-002-a-tests.mjs",
+        "existsInRepo": false,
+        "actualFileInRepo": "tests/frontend/fe-ui-002/run-fe-ui-002-tests.mjs",
+        "actualExists": true
+      },
+      {
+        "summaryFile": "evidence/b4/r1/b4-r1-test-and-tsc-summary.txt",
+        "writtenInSummary": "tests/frontend/fe-003/run-fe-003-tests.mjs",
+        "existsInRepo": false,
+        "actualFileInRepo": "tests/frontend/fe-003/run-fe003-tests.mjs",
+        "actualExists": true
+      }
+    ],
+    "tempTsconfigComparison": {
+      "r1TempConfig": {
+        "name": "tsconfig.b4-cc.json (preserved in local scratch)",
+        "bytes": 627,
+        "sha256": "2c535a3dfd4c668f2633ba36cb2ab9044777c6310ab369001225107765c0d150",
+        "ccDeclarationPath": "<CREATOR_388>/resources/resources/3d/engine/bin/.declarations/cc.d.ts",
+        "filesCheckedInCand4Tsc": 161
+      },
+      "repoFormalConfig": {
+        "path": "apps/game-client/tsconfig.typecheck.json",
+        "ccDeclarationPath": "./temp/declarations/cc.d.ts",
+        "filesCheckedInR2Step2V2": 273
+      },
+      "equivalenceClaimed": false,
+      "note": "R1 cand4-tsc used temporary tsconfig.b4-cc.json (161 files, engine bin/.declarations/cc.d.ts). No equivalence is claimed with formal apps/game-client/tsconfig.typecheck.json (273 files, ./temp/declarations/cc.d.ts), which separately passed on R2 dc171782 Step 2 v2."
+    }
+  },
+  "r1WebReportCountAndTimeline": {
+    "primaryJson": {
+      "relativePath": "<LOCAL_SCRATCH>/b4-r1-logs/web-gap01-realtime.json",
+      "bytes": 13071,
+      "sha256": "f5053a9052387d640a1d254ad697639a7d27fbae6c1fe2e2242b0111941ef069"
+    },
+    "events": [
+      {"phase": "preReload", "reportCount": 4, "physicalRev": 29, "orderedIds": ["report:9","report:5","report:4","report:1"], "note": "4 natural reports recorded"},
+      {"phase": "postReload", "wallUtc": "2026-12-26T11:10:22.569Z", "reportCount": 5, "physicalRev": 34, "welcomeVisible": false, "fifthReportIdRecorded": false, "status": "EVIDENCE_GAP"},
+      {"phase": "defect01NoNewReportCheck", "wallUtc": "2026-12-26T11:10:27.201Z", "reportCount": 6, "physicalRev": 39, "welcomeVisible": true, "welcomeReportId": "a9fc5edf-e23f-4cf0-b09f-41cdb27c86a2:report:14", "note": "MISLEADING FIELD NAME: a 6th report (report:14) actually arrived during post-reload hide/show; explains why both R1 Web list PNGs display 共 6 份"},
+      {"phase": "reports_page1_png", "file": "evidence/b4/r1/after/after_web_b4r1_reports_page1.png", "visibleCount": "共 6 份", "visibleTopId": "...:report:14", "page": "1/2"},
+      {"phase": "reports_4th_selected_png", "file": "evidence/b4/r1/after/after_web_b4r1_reports_4th_selected.png", "visibleCount": "共 6 份", "visibleId": "...:report:5", "page": "2/2", "note": "preClickOrderedReportIds was NOT saved; run_b4_r1_web_gap01.mjs L270 read reports[3]?.id AFTER clicking BtnRepNext -> EVIDENCE_GAP"},
+      {"phase": "stoppedReadingSamples", "reportCount": 6, "monoSpanMs": 11123, "selectedId": "...:report:5", "staleReset": 0, "nextSeqDelta": 0},
+      {"phase": "activeReadingSamples", "reportCount": 6, "monoSpanMs": 11098, "selectedId": "...:report:5", "staleReset": 0, "nextSeqDelta": 0},
+      {"phase": "fifthReportWelcomeCheck", "wallUtc": "2026-12-26T11:11:01.702Z", "reportCount": 7, "physicalRev": 46, "welcomeVisible": true, "welcomeReportId": "a9fc5edf-e23f-4cf0-b09f-41cdb27c86a2:report:20", "note": "MISLEADING FIELD NAME: actually the 7th report (report:20), not the 5th"}
+    ],
+    "r1ConsoleErrors": ["404 /favicon.ico (1 entry)"],
+    "r2SeparationNote": "R2 AUTH-08 Web FAIL (task-2490, /favicon.ico 404 only) and AUTH-10 Web PASS (1,114 responses, 0 errors, preClickOrderedReportIds captured before click, controlled dup_show zero-new/zero-pop) are recorded separately and do NOT overwrite R1 historical gaps."
+  },
+  "evidenceGapRegister": [
+    {"gapId": "GAP02-EG-01", "missing": "Exact numeric outer wrapper exit code (1) inside raw build logs of run-20261226092443-c9f2f5", "checked": "records/ (empty), cocos-build.stdout/stderr.log, build-wx-v1-dev.out/err.log (raw exit=34 confirmed)", "impact": "Minor provenance completeness gap; build failure itself is fully confirmed", "pendingDecision": "Owner/controller accept summary + raw exit=34 log"},
+    {"gapId": "GAP02-EG-02", "missing": "Numeric process exit codes and exact CLI invocation strings inside cand2/cand3/cand4 redirected .out/.err logs", "checked": "scratch/b4-r1-logs/cand2-*, cand3-*, cand4-*", "impact": "Historical R1 attempt exit codes cannot be independently re-proved from .out/.err alone", "pendingDecision": "Owner/controller accept R1 log excerpts as historical record; R2 Step 2 v2 separately verified"},
+    {"gapId": "GAP02-EG-03", "missing": "R1 Web 5th report ID & full ordered list between postReload (reportCount=5) and report:14 (reportCount=6)", "checked": "scratch/b4-r1-logs/web-gap01-realtime.json, run_b4_r1_web_gap01.mjs, 3 committed R1 Web PNGs", "impact": "R1 sequence between reload and report:14 cannot be reconstructed from existing records", "pendingDecision": "Owner/controller accept as historical gap (do not reconstruct); R2 AUTH-10 provides full ordered list"},
+    {"gapId": "GAP02-EG-04", "missing": "R1 Web pre-click ordered report list (reports[3] read after clicking BtnRepNext at L270)", "checked": "run_b4_r1_web_gap01.mjs L260-L275, web-gap01-realtime.json", "impact": "R1 4th-report click basis incomplete; R2 AUTH-10 separately saves preClickOrderedReportIds before click", "pendingDecision": "Owner/controller accept historical gap"},
+    {"gapId": "GAP02-EG-05", "missing": "R1 formal tsconfig.typecheck.json (273-file) run; R1 used temporary tsconfig.b4-cc.json (161 files)", "checked": "tsconfig.b4-cc.json, cand4-tsc.out.log", "impact": "R1 typecheck not equivalent to repo-formal config; R2 dc171782 Step 2 v2 separately passed 273 files / 0 errors", "pendingDecision": "Owner/controller accept non-equivalence note"},
+    {"gapId": "GAP02-EG-06", "missing": "R2 separate first-screen/open-close/switch-unload perf timing benchmarks (B4-09) and post-capture ms timestamp of 5 original build records", "checked": "evidence/b4/r2/*.json, build-record.json, fe003-artifact-provenance-*.json", "impact": "Perf timing unmeasured in R2; provenance integrity unaffected", "pendingDecision": "Owner/controller decide whether to accept or defer to future release check"}
+  ],
+  "overallVerdict": "PARTIAL_EVIDENCE_GAP"
+}
