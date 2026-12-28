@@ -3469,3 +3469,76 @@ B4-R2-GAP-02 历史勘误及证据对账。
   - **`B4-R2-GAP-02`**：**`PARTIAL_EVIDENCE_GAP`**（证实 `run-20261226092443-c9f2f5` `cocos-build.stderr.log` 共存导入阶段 `initVerticesData` 与打包阶段 `DataManager.getValue` 且 `LF=1283/CRLF=1/BARE_CR=23`、`build-wx-v1-dev.err.log` 证实 `raw exit=34`；完成 `cbc915f1`/`6b69e9cf`/`8eaf75a9` 与 `cand2..4`、两处 runner 笔误、临时 `tsconfig.b4-cc.json` 非等效说明及 R1 Web `4→5→6(report:14)→7(report:20)` 对账，保留 R2 `AUTH-08` FAIL 与 `AUTH-10` PASS 分列）。
 - **历史 `EVIDENCE_GAP`（`6` 项，待主控与负责人裁决）**：`GAP02-EG-01`（原始日志未含 `outerExitCode=1`）、`GAP02-EG-02`（R1 `cand2..4` 重定向日志缺数字退出码与完整命令行）、`GAP02-EG-03`（R1 Web 第 5 份报告 ID 与列表缺失）、`GAP02-EG-04`（R1 Web 点击前有序列表缺失）、`GAP02-EG-05`（R1 仅用临时 `tsconfig.b4-cc.json` 161 文件，非正式 273 文件配置）、`GAP02-EG-06`（R2 未单测首屏/开关/切换卸载耗时及五份构建记录采后毫秒时间）。
 - **合规与停止声明**：`AUTH-16` 全程零 Python、零 `Enter-IdleFishingEnv.ps1`、零构建/重测/校验/IDE/Web/微信/T1～T3-POST 操作；脱敏扫描 `0` 命中、无忽略文件、无离线包。未同步事项 `NONE`（本笔推送并远端读回核验后生效）。`BE-010` 继续暂停，未启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；交付即停。
+
+## B4-R2-PRECHECK-16 / OWNER-B4-R2-SUPP-ACCEPT-01 · 2026-12-28 Asia/Taipei（最小补证交付裁决，具体时分 UNKNOWN）
+
+### 1. 项目负责人当次裁决、授权及交接原文
+
+```text
+接受 FE-UI-002-B4-R2 最小补证交付及主控复核建议。
+
+接受 OBS-01 关闭。
+接受 GAP-01、GAP-02 的补证交付，
+保留 PARTIAL_EVIDENCE_GAP 真实状态。
+
+批准 EG-01～05 保留历史缺口，
+EG-06 性能部分延期至后续必要平台性能验证，
+其余时间戳缺口保留。
+
+接受主控新增 B4-R2-SUPP-OBS-01，
+由主控直接追加版本号勘误。
+
+保留 B4-R2-SUPP-GAP-01 单档资产对账缺口，
+列为后续综合独审重点核查项，
+不认定已发生重复发奖。
+
+固定源码及测试候选：
+dc171782c2bd8671d3c11e39568cfbb5cfb85471
+
+结束本轮补证，不启动 R3，
+不再安排 Gemini 追加补证。
+
+授权主控归档本次裁决、复核结论、
+延期事项及后续复验条件，
+完成 GitHub 推送和远端读回核验。
+
+确认自 b384006d 至本次主控登记，
+除本次裁决授权及登记外，
+未同步事项 NONE。
+
+暂不作 B4-R2 最终验收裁决，
+等待负责人试玩反馈。
+
+不启动综合独审、冻结、合并或发布。
+```
+
+### 2. 归档依据与主控复核
+
+- **权限和交接**　项目负责人授权 ChatGPT 主控仅在 `dev/fe-ui-002` 的 `reports/frontend/FE-UI-002/TASK.md` 末尾追加本笔并完成远端核验。PM-002 §5 当次确认见 §1，自 [DELIVERY-B4-R2-SUPP-01](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/TASK.md#L3453-L3471) `b384006d8be81bddd1912897790b0084a6a7f8d4`（本笔唯一父提交）至主控登记，除本次裁决授权及登记外未同步事项 NONE。写入前核对 main `3845f911eab7eb7ee9e1163aa9ce63c12786900e` 根 PROJECT_CONTEXT.md §5.0、全部 45 个远端 heads、规范分支和交付原文。漂移、冲突或越权即停，同步异常标 GITHUB_SYNC_PENDING。
+- **分工**　主控在 Codex 工作会话通过 GitHub 连接器核查，具体子档、实例及精确额度 UNKNOWN。GPT-6.3 Astra High 仅作内部只读交叉核对，额度 UNKNOWN，无写入权或独审效力。按 PM-004 G5 评估 DeepSeek 4.1 Flash 1017 后，依负责人明确指定，由主控随证据判断和复验条件制定直接办理单文件归档，避免另行交接。原机 Antigravity 的 gemini-4-neon-high（规划与静态复核）及 gemini-helium-high（实际操作及交付）已交付即停，无替任者，本轮不再派发补证。主控未操作原机，未重跑构建、测试或平台验证。
+- **候选与证据**　固定源码及测试 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`。从原交付 `48628e74cb887c0e40b4aa655a10213e2e5fd5e0` 至本次补证交付的 7 笔单父链已核。AUTH-16 `6fbff2f66ab88fb992ebb9e4332eeae79e9c8027` → HANDOFF-B4-R2-14 `00a5f1824e1bc91a92e232d0405d720cd2f805de` → [补证报告及证据](https://github.com/Revee1106/idle-fishing/commit/8f1ad88e525b16dbb16e60e423a4d0d68376cd2f) `8f1ad88e525b16dbb16e60e423a4d0d68376cd2f` → `b384006d8be81bddd1912897790b0084a6a7f8d4`。累计仅追加本文及新增 7 份补证文件，原报告、70 份证据和原清单未改。[独立清单](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/supplement-01/SHA256SUMS.txt) 为 LF、739 B，SHA-256 `f57516002ee07fa98f0d1ae78305fab230426a5f7c8dc7644f82f0f72008b9a0`，按远端 Git blob 复算报告及 5 份证据 6/6 相符。
+- **复核范围**　[原始摘录](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/supplement-01/gap02_r1_failed_build_stderr_excerpt.txt)支持 R1 导入和打包两类错误共存。核对三次提交及父链，保留[历史对账](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/B4-R2-SUPPLEMENT-01.md#L87-L119)的 R1 Web 4 → 5 → 6 → 7 份及缺失时点。R2 [AUTH-10 样本](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/auth10_web_gap06_pass_realtime.json)独立记录点击前列表、第 4 份命中、停钓 13,885 ms 和垂钓中 13,969 ms 阅读，两段命令序列增量均 0。按[B3 项目预算口径](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/B3-REPORT.md#L255-L260)与[R2 包体表](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/B4-R2-SUPPLEMENT-01.md#L61-L74)复算，开发和正式微信主包距 4 MiB 分别余 1,331,033 B、1,344,758 B，总量均低于 20 MiB。该对照不证明平台性能或发行通过。
+
+### 3. 补证裁决、勘误与资产核查
+
+- **B4-R2-OBS-01 · 关闭**　接受[尝试次数勘误](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/B4-R2-SUPPLEMENT-01.md#L12-L27)。原报告 L134 的 430×900 数值读作尝试 6 次、上钩 7 条。本文 L3264 无需更正。
+- **B4-R2-GAP-01 / B4-R2-GAP-02 · 接受补证交付**　两项分别保持 `PARTIAL_EVIDENCE_GAP`。保留原有失败、未测、历史偏差和证据边界，不将矩阵汇总或本次收件升级为全项通过。
+- **B4-R2-SUPP-OBS-01 · 主控追加勘误已完成**　[矩阵 L161](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/supplement-01/gap01_traceability_matrix.json#L161) 的 B4-08 序列 `167→268→1199` 应读作 `167→768→1199`。依据[取消删除后的原图](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/wx_r2_430x900_after_cancel_delete.png)与[补证报告 §2.1](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/B4-R2-SUPPLEMENT-01.md#L54)，中间值为逻辑 `rev=768`，物理版本为 3。仅在本文追加更正，原 JSON、截图、报告及清单保持原样。
+- **B4-R2-SUPP-GAP-01 · EVIDENCE_GAP，后续综合独审重点**　[同档初始](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/wx_r2_430x900_reg_keepnet.png) 300 金、0/8 至[收下后](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/wx_r2_430x900_after_ack.png) 400 金、8/8，净增 100 金、8 条。[离线明细](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/wx_r2_430x900_dialog.png)记录净增 50 金、上钩 7 条。其余 50 金、1 条缺进入后台前同档快照。[开发配置](https://github.com/Revee1106/idle-fishing/blob/dc171782c2bd8671d3c11e39568cfbb5cfb85471/apps/game-client/assets/scripts/testing/DevConfigFixture.ts#L601-L645)中的首次捕获奖励可解释该差额，现有材料不能确认具体发生时点与来源。明信片和收下后均为 400 金，[受保护鱼报价](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/wx_r2_430x900_wh_sell_confirm.png) 25 金，[售后](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/evidence/b4/r2/wx_r2_430x900_wh_after_sell.png) 425 金、7/8。保留对账缺口，不认定已发生重复发奖，也不宣称全程账目已逐笔核清。
+- **复验条件**　后续综合独审经另行授权并任命后，优先按同档、同世代与报告 ID 核对进入后台前鱼获和成就、离线结算、返回、收下、重看及单卖的金币、鱼获 ID、奖励来源和命令次数。区分自然垂钓、一次性成就及离线计入，核实收下和重看不重复入账、出售仅移除目标并按报价入账。缺原始快照仍保留历史缺口，新验证不得冒充原现场。若出现可信误售、重复或遗漏收益、损档等风险，立即按 PM-004 G2 A 上报并停止受影响动作。当前独审责任方 UNASSIGNED，未启动。
+
+### 4. 保留缺口、延期与重开条件
+
+沿用[原六项缺口登记](https://github.com/Revee1106/idle-fishing/blob/b384006d8be81bddd1912897790b0084a6a7f8d4/reports/frontend/FE-UI-002/B4-R2-SUPPLEMENT-01.md#L120-L129)及原编号。下列历史项保留 EVIDENCE_GAP，执行责任方均为 UNASSIGNED。若找回可核验原始材料、出现矛盾或后续决策依赖该历史事实，另行授权后仅复核对应来源、身份和时序。不得以新结果倒填旧记录。
+
+| 编号 | 负责人裁决与影响 | 后续核对范围及边界 |
+|---|---|---|
+| GAP02-EG-01 | 保留 R1 外层数字退出码原证缺口。构建失败事实不变 | 区分内层 raw exit=34 与摘要的外层 1，复核原包装进程记录 |
+| GAP02-EG-02 | 保留 cand2～4 精确命令行及退出码缺失 | 复核原调用与重定向日志，不由空错误输出反推成功 |
+| GAP02-EG-03 | 保留 R1 重开后第 5 份报告身份及有序列表缺失 | 仅凭同档原始快照和时间线核查，不用 ID 后缀推定份数 |
+| GAP02-EG-04 | 保留 R1 点击前列表缺失 | 事后读取不能证明点击前顺序，R2 AUTH-10 仅证明对应新场景 |
+| GAP02-EG-05 | 保留 R1 临时 161 文件配置与正式检查非等效的历史限制 | 按原声明、入口及覆盖范围核对，R2 正式 273 文件零错误不追溯覆盖 R1 |
+| GAP02-EG-06 时间戳 | 保留五份记录采后毫秒级时间缺口 | 保留前后指纹相符的已有结论，不用 mtime 或新散列补历史时点 |
+| GAP02-EG-06 性能 | 仅此部分批准延期，原未测状态保留。首屏、面板响应及切换卸载表现尚未量化 | 后续必要平台性能验证时复验。记录候选、平台及环境，核查首屏、面板开关、连续切换和卸载耗时及内存、警告和错误。若试玩暴露卡顿或核心阻断，及时上报并按风险重评。未复验前不作性能达标承诺 |
+
+**当前停点**　本轮最小补证结束。保留现有候选供负责人本机隔离试玩，等待试玩反馈及另行裁决。B4-R2 尚未最终验收。未授权后续复验执行或新任务，不启动 R3，不再安排 Gemini 追加补证，不启动综合独审、冻结、合并、tag、真机调试、上传、分发或发布。BE-010 继续暂停。主控仅完成本笔非强推及独立远端读回后停止。
