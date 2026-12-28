@@ -3449,3 +3449,23 @@ B4-R2-GAP-02 历史勘误及证据对账。
 - **首错与回执偏差保全**：如实保留 `BLOCK-12`（未先核实可执行路径直接调用猜测的 Python 路径，报 `CommandNotFoundException`、退出 `1`）及上次停机回执误指 `TASK.md` 第 3264 行的偏差（实核第 3264 行为 `B4-R1-GAP-05` 受保护鱼单卖，原文正确，不得修改、不得列为第二处勘误）；均不覆盖、不追溯授权。
 - **工具约束与原进度**：严格遵守 `AUTH-16`：禁止重试原 Python 命令、禁止激活 `Enter-IdleFishingEnv.ps1`、禁止猜测工具路径/安装依赖/修改环境配置；仅使用现有 PowerShell 与内置 `.NET`（及原流程 `git`）完成只读日志提取、哈希计算与脱敏检查。此前已完成 `OBS-01` 四张 430×900 高分辨率原图目检、`GAP-01` 部分报告/清单/JSON 读取及 R1 Web 三张截图目检；待完成 `run-20261226092443-c9f2f5` 保留日志提取、`cbc915f1`/`6b69e9cf`/`8eaf75a9` 与本机历史记录核查、`B4-R2-OBS-01`（仅勘误 `B4-R2-REPORT.md` L134）、`B4-R2-GAP-01`、`B4-R2-GAP-02`、补充报告、脱敏证据、独立 `SHA256SUMS.txt`（相对根 `reports/frontend/FE-UI-002/`）、Neon 静态复核及两笔交付提交。
 - **写入白名单与禁区**：白名单仅限规范分支 `reports/frontend/FE-UI-002/` 下本文末尾登记、新增 `B4-R2-SUPPLEMENT-01.md` 及 `evidence/b4/r2/supplement-01/` 下必要脱敏材料、过程记录与独立清单；原 `B4-R2-REPORT.md`、原 70 份证据及原 `SHA256SUMS.txt` 保持不变。零构建、零重测、零平台重采、零运行校验器、零 IDE/Web/微信/T1～T3-POST 操作；`BE-010` 继续暂停，不启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布，无需离线包。本笔单独普通提交、推送并独立远端读回通过后方可继续。
+
+### DELIVERY-B4-R2-SUPP-01 · 2026-12-28T09:39:40+08:00（2026-12-28T01:39:40Z，FE-UI-002-B4-R2 最小补证正式交付登记）
+
+- **交付状态**：`FE_UI_002_B4_R2_SUPPLEMENT_DELIVERED`（含真实历史 `EVIDENCE_GAP`，不虚报全项闭合；交付即停，等待主控复核及项目负责人裁决；综合独立审核 `UNASSIGNED`）。
+- **固定基线与提交链**：
+  - `origin/main`：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 固定源码及测试候选：`dc171782c2bd8671d3c11e39568cfbb5cfb85471`（根 tree `e7ab4f30aeaa31fa5bd3faffbc2108be0ebfaf2b`，零改动）
+  - `DELIVERY-B4-R2-01`：`48628e74cb887c0e40b4aa655a10213e2e5fd5e0`
+  - `B4-R2-AUTH-15`：`a1745641bda35f4cd13e16b0c9e6acec4194b642` → `HANDOFF-B4-R2-13`：`285fde9452434563358dbbbbbb47821adce8bfd2` → `BLOCK-12 / PRECHECK-15`：`187eb7a573bb5478e7f457408cabf8478d5c2f3a` → `B4-R2-AUTH-16`：`6fbff2f66ab88fb992ebb9e4332eeae79e9c8027` → `HANDOFF-B4-R2-14`：`00a5f1824e1bc91a92e232d0405d720cd2f805de`
+  - 补证报告、脱敏证据与独立清单提交（Commit #1）：`8f1ad88e525b16dbb16e60e423a4d0d68376cd2f`（唯一父提交 `00a5f1824e1bc91a92e232d0405d720cd2f805de`，`7` 个新增文件：`B4-R2-SUPPLEMENT-01.md` + `evidence/b4/r2/supplement-01/` 下 `5` 份平铺脱敏证据 + 纯 LF `SHA256SUMS.txt`）。
+- **提交前静态复核与远端 Git blob 复算**：
+  - `gemini-4-neon-high` 提交前内部静态复核（无独审效力）：`PASS`，锁定 `6` 项 SHA-256 指纹，提交前零改动。
+  - 远端 `origin/dev/fe-ui-002` `evidence/b4/r2/supplement-01/SHA256SUMS.txt`（相对根 `reports/frontend/FE-UI-002/`，`739 B`，`PURE_LF=True`，`SHA-256 = f57516002ee07fa98f0d1ae78305fab230426a5f7c8dc7644f82f0f72008b9a0`）：逐项经 `.NET Process` 读取远端 Git blob 复算 **`6/6 MATCHED, BAD=0`**。
+  - `git diff --name-status 48628e74..origin/dev/fe-ui-002` 证实原 `B4-R2-REPORT.md`、原 `70` 份证据及原 `evidence/b4/r2/SHA256SUMS.txt` **100% 零改动**。
+- **三项独立结论**：
+  - **`B4-R2-OBS-01`**：**`PASS`**（仅追加勘误 `B4-R2-REPORT.md` L134：`7 条 (尝试5)` → `7 条 (尝试6)`，`7 条` 保留；明确 `TASK.md` L3264 为 `B4-R1-GAP-05` 受保护鱼单卖，原文正确、未改未勘误；`BLOCK-12` 回执偏差保留；四张 `430×900` 原图一致，未推定 `7` vs `6` 原因）。
+  - **`B4-R2-GAP-01`**：**`PARTIAL_EVIDENCE_GAP`**（完成 `B4-01～10`、R1/R2 及 `AUTH-02` 全部逐项映射；`B4-08` 单档时间轴 `Lv.1/300 → Lv.5/400 → 收下零发奖 → 受保护单卖 +25 → Lv.5/425, 7/8` 与独立验证分列；`B4-09` 精确列示 R2 vs R1 主包/分包/总量/增量/0 新增美术/0 错误 vs `⚠ 2` 警告，未单测性能耗时与五份记录采后毫秒时间如实记缺口；`B4-10` 闭合且保留全部历史失败与偏差）。
+  - **`B4-R2-GAP-02`**：**`PARTIAL_EVIDENCE_GAP`**（证实 `run-20261226092443-c9f2f5` `cocos-build.stderr.log` 共存导入阶段 `initVerticesData` 与打包阶段 `DataManager.getValue` 且 `LF=1283/CRLF=1/BARE_CR=23`、`build-wx-v1-dev.err.log` 证实 `raw exit=34`；完成 `cbc915f1`/`6b69e9cf`/`8eaf75a9` 与 `cand2..4`、两处 runner 笔误、临时 `tsconfig.b4-cc.json` 非等效说明及 R1 Web `4→5→6(report:14)→7(report:20)` 对账，保留 R2 `AUTH-08` FAIL 与 `AUTH-10` PASS 分列）。
+- **历史 `EVIDENCE_GAP`（`6` 项，待主控与负责人裁决）**：`GAP02-EG-01`（原始日志未含 `outerExitCode=1`）、`GAP02-EG-02`（R1 `cand2..4` 重定向日志缺数字退出码与完整命令行）、`GAP02-EG-03`（R1 Web 第 5 份报告 ID 与列表缺失）、`GAP02-EG-04`（R1 Web 点击前有序列表缺失）、`GAP02-EG-05`（R1 仅用临时 `tsconfig.b4-cc.json` 161 文件，非正式 273 文件配置）、`GAP02-EG-06`（R2 未单测首屏/开关/切换卸载耗时及五份构建记录采后毫秒时间）。
+- **合规与停止声明**：`AUTH-16` 全程零 Python、零 `Enter-IdleFishingEnv.ps1`、零构建/重测/校验/IDE/Web/微信/T1～T3-POST 操作；脱敏扫描 `0` 命中、无忽略文件、无离线包。未同步事项 `NONE`（本笔推送并远端读回核验后生效）。`BE-010` 继续暂停，未启动 R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；交付即停。
