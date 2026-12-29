@@ -3712,3 +3712,35 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `9f2d30a968c783103a03927a528b692d0fdf3f4d`（唯一父 `fa12077d8ad09315c645908c8d9bff33b829ba0f`），游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 核验有效，工作区干净、`stash list` 为空、未触碰隔离工作树。`Test-Path` 已核实 `.compiled-b5-a` 为 `False`（`EVIDENCE_GAP` 已如实登记），`logs-v2\` 四份原始文件字节数与 SHA-256 已完整只读保全。
 - **引用确认与分工**　直接引用 `B5-A-AUTH-05` 已归档的负责人当次确认（未同步事项 `NONE`；原机双阶段选型已核对；额度可用、精确余额 `UNKNOWN`），`gemini-4-neon-high`（仅规划/设计判断/静态复核）与 `gemini-helium-high`（唯一执行写入者）分工不变，综合独审 `UNASSIGNED`。
 - **后续步骤**　本笔单独提交、推送并独立远端读回通过后，只读读取 `MainGameShellView.ts`、`cc-test-shim-v2.mjs`、`fe-ui-002-phase-a.test.ts` 与 `fe-ui-002-b5-a-fullscreen-layout.test.ts` 完成全量 16 节点映射核查；仅在 `fe-ui-002-b5-a-fullscreen-layout.test.ts` 执行单文件定点修正后停止提交/运行，交 `gemini-4-neon-high` 专项静态复核 PASS 后再固定新候选并进入 `logs-v3\` 串行验证。
+
+## B5-A-BLOCK-05 · 2026-12-29 09:55+08:00（第五次停机：`wx-v1-dev` 构建退出码 `1`，待只读查因）
+
+- **历史保留与固定候选**　完整保留 `B5-A-BLOCK-01`～`04` 与 16:03 `git fetch` TLS 失败全部历史，不追溯授权、不覆盖历史。固定候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`（唯一父 `0b52262db41bb5cfdcec9297a81e785d1bb9bacc`），相对 `0b52262d` 仅改 `fe-ui-002-b5-a-fullscreen-layout.test.ts`（`+8/-2`，经 `gemini-4-neon-high` 16 节点源码映射静态复核 PASS）；相对游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 游戏源码零改动。
+- **Stage C 自动化验证回执（`logs-v3\`，同一干净候选 `b0c2113a`，全部 `exit 0` 且 `.err.log` = `0 B`）**：
+  - `01-tsc`：**PASS**，`274` 文件零错误，`out=44548 B`（SHA-256 `7c0ec6d25b2e9d149cf4f14e9c30b8e6e1094cce18a28f28f51769171a45decf`）。
+  - `02-b5-a-tests`：**PASS `5/5`**，`out=3156 B`（`1e3dcf2aacec81efd2c30c715caf726712e7f8f452790fb82707c621b84bb75a`）。
+  - `03-b4-r1-tests`：**PASS `7/7`**，`out=4238 B`（`c923fd87959f74b51d3a4aa8f8d8206a8b23fbd06db9fb1aec58603b52f24041`）。
+  - `04-fe-ui-001-tests`：**PASS `33/33`**，`out=12846 B`（`3e1667c35e6e17b6395075f921e7ff95aad014489981d9cc7876fff2e434f6c8`）。
+  - `05-fe-ui-002-phase-a-tests`：**PASS `3/3`**，`out=2656 B`（`b9418028c880c3470a72c9602bb88d72a0d596ca813604b679212fb6fcc21ddf`）。
+  - `06-b1-tests`：**PASS `5/5`**，`out=3230 B`（`7aa89fa8d85b5af935ee91b6a02f777b6d1585648f89af1b26d3640faa56429e`）。
+  - `07-b2-tests`：**PASS `9/9`**，`out=6478 B`（`8e8b9cb639d9e8785c4cab3d1a4f4bf8db5320546d49816b2dbfbb628556b44a`）。
+  - `08-b3-tests`：**PASS `15/15`**，`out=7600 B`（`c35bc28961b969064715af5137bad2b4155a846757d0ba979fe6085dd500a7b2`）。
+  - `09-b4-tests`：**PASS `7/7`**，`out=3936 B`（`77bfd2f7786bad6a40be6889402d36e0a12fdbc78dffc0c727ae0eb8a2cdc83f`）。
+  - `10-fe-003-tests`：**PASS `6/6`**，`out=3778 B`（`2bc785d7b1f1edfd825645c96f41d1d8b8d5893626362658689e28b3eec9741c`）。
+  - 合计：原 8 组 `85/85` + 新 B5-A `5/5` = **`90/90 PASS`**（`0 fail / 0 cancelled / 0 skipped`）。构建前已移除 `06-b1-tests` 遗留未跟踪临时目录 `.compiled-b1/` 并备份原有 R2 构建目录（`8` 项）至仓库外 `preserved-prior-build\`。
+- **Stage D 首错与停机现场**　执行 `node apps/game-client/scripts/wx-v1-dev/build.mjs --runs-root=<RUNS_ROOT>\wx-v1-dev`（任务 `task-4216`，耗时 `1m48s`）外层退出码 `1`，stderr 首行捕获到 `node : --- COCOS STDERR TAIL ---`（`NativeCommandError`）。停机时未读取 `01-wx-v1-dev-build.{out,err}.log` 及运行目录，根因暂标记 `UNKNOWN`（待本次只读查因核实）。
+- **已用与剩余预算**　`wx-v1-dev` 构建 `1/1`（FAIL），校验 `0/1`（`NOT_RUN`）；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验均 `0/1`（`NOT_RUN`）；隔离 Web 与微信四尺寸实测均 `NOT_RUN`。
+
+## B5-A-AUTH-06 · 2026-12-29 10:10+08:00（第五次停机裁决：仅限只读查因授权）
+
+- **负责人裁决与当次确认**　项目负责人接受第五次主控停机预审建议，批准**仅限只读查因**，暂不批准任何修复、补建、重新测试或运行正式校验器。保留当前固定候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`、全部历史失败、原始日志、构建现场及已消耗预算。负责人确认自 `b0c2113a` 至本次续接，除本次停报、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。
+- **模型分工**　维持原机 Antigravity 双阶段分工：`gemini-4-neon-high` 仅负责分析、规划及静态复核（禁操作终端及读写文件）；`gemini-helium-high` 独占全部实际读取、核验、脱敏整理及 Git 登记（唯一写入者）。综合独审 `UNASSIGNED`。
+- **重点核查与允许范围**　先读 `TASK.md` L776–781、L880、L907 核查历史 B3-R1 PowerShell 捕获 stderr 中断问题（不得直接套用为本次根因）。仅限只读检查 `01-wx-v1-dev-build.{out,err}.log`、本次 `wx-v1-dev` 失败运行目录下经 `Test-Path` 确认存在的 `logs/`、`staging/build/`、`output/`、`records/` 与 `latest.json`、`build.mjs`/`verify.mjs`、工具链激活脚本与实际外层命令、必要时 `b5a` 及其 `.meta`/staging 对应文件、以及 `logs-v3\` 全部 20 份原始日志完整性。
+- **必答事项与交付门禁**　须逐项回答：确切 `runId`、脱敏外层 PowerShell 命令结构、四层退出码区分（未知填 `UNKNOWN`）、Cocos 构建完成度及错误/警告上下文、实际 staging/output/records 产物状态、`build.mjs` 执行停点、新增 B5-A 文件与失败的证据关系，并仅提出 A/B/C/D/E 后续方案评估及 `verify.mjs` HEAD 关系静态分析。脱敏查因材料先交 `gemini-4-neon-high` 静态复核，再仅允许在 `TASK.md` 追加查因结果并普通提交、推送、独立远端读回。
+- **绝对禁止与停止条件**　零源码/测试/美术/配置/构建链/环境修改；零重构建、重测试、`verify.mjs` 运行、平台实测、手工补拷、缓存清理或伪造记录；不用历史包代替本次产物，不覆盖失败日志。发现任何新非预期失败立即停报；查因交付即停，等待主控及负责人裁决。`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-05 · 2026-12-29 10:11+08:00（第五次停机后只读查因接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`（注：首次 `git show ... | Select-Object -First 40` 因 PS 5.1 提前关管返回退出码 `1`，改用无管道 `git show` 核验退出码 `0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`（唯一父 `0b52262db41bb5cfdcec9297a81e785d1bb9bacc`），游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 核验有效，工作区干净、`stash list` 为空、未触碰隔离工作树。
+- **引用确认与分工**　直接引用 `B5-A-AUTH-06` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`），双阶段分工维持不变。
+- **后续步骤**　本笔单独提交、推送并独立远端读回通过后，严格按 `B5-A-AUTH-06 §四–§八` 执行纯只读查因，整理完整脱敏查因报告交 `gemini-4-neon-high` 内部静态复核，通过后仅向 `TASK.md` 追加查因结果并推送读回，交付即停。
