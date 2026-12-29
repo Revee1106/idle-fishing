@@ -60,6 +60,12 @@ import { ShopPanel } from './panels/ShopPanel';
 import { StatsPanel } from './panels/StatsPanel';
 import { WarehousePanel } from './panels/WarehousePanel';
 import {
+  computeB5AShellLayout,
+  makeRect,
+  type B5AShellLayoutResult,
+  type Rect2D,
+} from './panels/b5a/FullscreenLayoutSpec';
+import {
   resolveWelcomeSaveIdentityKey,
   WelcomeReportPromptTracker,
 } from './panels/b4/B4ReportFormatters';
@@ -188,6 +194,7 @@ export class MainGameShellView {
   private readonly router: ShellRouter;
   private readonly blockedReasons: readonly string[];
 
+  private readonly mainBgNode: Node;
   private readonly headerBackdrop: Node;
   private readonly headerBackdropSprite: Sprite;
   private readonly playerPillCard: HealingCardHandle;
@@ -234,6 +241,12 @@ export class MainGameShellView {
   private layout: ViewportSafeAreaLayout;
   private responsiveMetrics: ShellResponsiveMetrics;
   private capsuleOverride: Partial<MenuButtonCapsuleRect> | null;
+  private b5aLayout: B5AShellLayoutResult | null = null;
+  private lastShellScale = 1;
+  private lastShellOffsetX = 0;
+  private lastShellOffsetY = 0;
+  private lastCanvasVisW = SHELL_WIDTH;
+  private lastCanvasVisH = SHELL_HEIGHT;
   private homeTallBottomShift = 0;
   private destroyed = false;
 
@@ -274,6 +287,7 @@ export class MainGameShellView {
     lc.onDestroyedCallback = () => this.dispose();
 
     const bg = createPanel('MainGameBg', SHELL_WIDTH, SHELL_HEIGHT, GAME_THEME.bg, this.assets.whiteFrame);
+    this.mainBgNode = bg;
     this.node.addChild(bg);
 
     // 1. Center Panel Host (mounted first so floating Top HUD & Bottom Nav layer cleanly above home scenery)
@@ -330,7 +344,7 @@ export class MainGameShellView {
     pillBtn.zoomScale = 0.97;
     pillBtn.target = this.playerPillNode;
     this.playerPillNode.on(Button.EventType.CLICK, () => {
-      if (this.destroyed) return;
+      if (this.destroyed || this.welcomePostcard.isVisible() || this.dialog.isVisible()) return;
       const s = this.controller.getState();
       if (this.isMandatoryStatusRoute(s.recommendedRoute)) return;
       this.router.navigate('stats');
@@ -452,7 +466,7 @@ export class MainGameShellView {
       card.node.addChild(lblNode);
 
       card.node.on(Button.EventType.CLICK, () => {
-        if (this.destroyed) return;
+        if (this.destroyed || this.welcomePostcard.isVisible() || this.dialog.isVisible()) return;
         const s = this.controller.getState();
         if (this.isMandatoryStatusRoute(s.recommendedRoute) && spec.id !== 'reports') return;
         this.router.navigate(spec.id);
@@ -506,7 +520,9 @@ export class MainGameShellView {
     );
     subRow.addChild(this.subBtnLeft.node);
     subRow.addChild(this.subBtnRight.node);
-    subLayout.updateLayout();
+    this.subBtnLeft.node.setPosition(-172, 0, 0);
+    this.subBtnRight.node.setPosition(172, 0, 0);
+    subLayout.enabled = false;
     this.subTabStrip.addChild(subRow);
 
     // 3. Single-Row 5-Tab Bottom Navigation Bar (height 112)
@@ -534,7 +550,8 @@ export class MainGameShellView {
     }
 
     const { node: navRow, layout: navRowLayout } = createLayoutContainer('NavRow', 704, 102, 'HORIZONTAL', 8, 4, false);
-    for (const spec of PRIMARY_NAV) {
+    for (let i = 0; i < PRIMARY_NAV.length; i += 1) {
+      const spec = PRIMARY_NAV[i];
       const navHandle = createNavTabButton(
         `NavBtn_${spec.id}`,
         spec.label,
@@ -543,17 +560,18 @@ export class MainGameShellView {
         96,
         this.assets,
         () => {
-          if (this.destroyed) return;
+          if (this.destroyed || this.welcomePostcard.isVisible() || this.dialog.isVisible()) return;
           const s = this.controller.getState();
           if (this.isMandatoryStatusRoute(s.recommendedRoute)) return;
           this.router.navigate(spec.id);
         },
         this.artLoader
       );
+      navHandle.node.setPosition((i - 2) * 141, 0, 0);
       this.navButtons.set(spec.id, navHandle);
       navRow.addChild(navHandle.node);
     }
-    navRowLayout.updateLayout();
+    navRowLayout.enabled = false;
     navBar.addChild(navRow);
     this.node.addChild(navBar);
 
@@ -803,61 +821,131 @@ export class MainGameShellView {
     );
 
     const vis = view.getVisibleSize();
+    const canvasVisW = Math.max(1, vis.width || SHELL_WIDTH);
+    const canvasVisH = Math.max(1, vis.height || SHELL_HEIGHT);
     const domRect = readDomCanvasRect();
     const tr = computeCanvasSafeTransform({
       visibleCssWidth: this.layout.visibleWidth,
       visibleCssHeight: this.layout.visibleHeight,
       safeInsets: this.layout.safeInsets,
-      canvasVisibleWidth: Math.max(1, vis.width || SHELL_WIDTH),
-      canvasVisibleHeight: Math.max(1, vis.height || SHELL_HEIGHT),
+      canvasVisibleWidth: canvasVisW,
+      canvasVisibleHeight: canvasVisH,
       contentWidth: SHELL_WIDTH,
       contentHeight: SHELL_HEIGHT,
       canvasRectLeft: domRect?.left,
       canvasRectTop: domRect?.top,
       canvasRectWidth: domRect?.width,
       canvasRectHeight: domRect?.height,
-      marginRatio: 0.99,
+      marginRatio: 1.0,
     });
+    this.lastShellScale = tr.scale;
+    this.lastShellOffsetX = tr.offsetX;
+    this.lastShellOffsetY = tr.offsetY;
+    this.lastCanvasVisW = canvasVisW;
+    this.lastCanvasVisH = canvasVisH;
     this.node.setScale(new Vec3(tr.scale, tr.scale, 1));
     this.node.setPosition(tr.offsetX, tr.offsetY, 0);
 
-    const isHomeNow = (this.router.getCurrentId() ?? this.controller.getState().recommendedRoute) === 'home' &&
-      this.controller.getState().bindingMode !== 'PRODUCTION_UNBOUND';
-    const safeHalfDesignH = tr.usableCanvasHeight / (2 * Math.max(0.05, tr.scale));
-    this.homeTallBottomShift = Math.max(0, Math.min(200, Math.round(safeHalfDesignH - SHELL_HEIGHT / 2)));
+    const b5a = computeB5AShellLayout({
+      shellWidth: SHELL_WIDTH,
+      shellHeight: SHELL_HEIGHT,
+      canvasVisibleWidth: canvasVisW,
+      canvasVisibleHeight: canvasVisH,
+      transform: tr,
+      visibleCssHeight: this.layout.visibleHeight,
+      canvasRectTop: domRect?.top,
+      canvasRectHeight: domRect?.height,
+      capsuleRect: capsule,
+      panelHeight: PANEL_HEIGHT,
+    });
+    this.b5aLayout = b5a;
+    this.homeTallBottomShift = b5a.homeBottomShift;
+
+    // B5-A-02: Full-bleed background & extended top header backdrop covering entire visible canvas.
+    this.mainBgNode
+      .getComponent(UITransform)
+      ?.setContentSize(b5a.overlayViewport.coverWidth, b5a.overlayViewport.coverHeight);
+    this.mainBgNode.setPosition(b5a.overlayViewport.coverCenterX, b5a.overlayViewport.coverCenterY, 0);
+
+    this.headerBackdrop
+      .getComponent(UITransform)
+      ?.setContentSize(b5a.overlayViewport.coverWidth, b5a.headerBackdropHeight);
+    this.headerBackdrop.setPosition(b5a.overlayViewport.coverCenterX, b5a.headerBackdropCenterY, 0);
+
+    const curRoute = this.router.getCurrentId() ?? this.controller.getState().recommendedRoute;
+    const isHomeNow = curRoute === 'home' && this.controller.getState().bindingMode !== 'PRODUCTION_UNBOUND';
     this.positionUtilityCol(isHomeNow);
-    this.applyHomeBottomAnchoring(isHomeNow);
-    this.subTabStrip.setPosition(
-      0,
-      Math.min(SHELL_HEIGHT / 2 - 208, this.responsiveMetrics.utilityButtonsTopY - 82),
-      0
-    );
+    this.applyUnifiedBottomAnchoring(isHomeNow);
+    this.subTabStrip.setPosition(0, b5a.subTabCenterY, 0);
+    this.applyPanelHostPlacement(curRoute);
+
+    // B5-A-03: Sync full-visible-canvas coverage & capsule-safe card layout to overlays.
+    this.welcomePostcard.applyViewport(b5a.overlayViewport);
+    this.dialog.applyViewport(b5a.overlayViewport);
     return this.layout;
   }
 
-  private applyHomeBottomAnchoring(isHome: boolean): void {
-    const shift = isHome ? this.homeTallBottomShift : 0;
-    this.navBarNode.setPosition(0, -SHELL_HEIGHT / 2 + 56 - shift, 0);
-    this.navBottomSkirt.setPosition(0, -SHELL_HEIGHT / 2 - 96 - shift, 0);
+  private applyUnifiedBottomAnchoring(isHome: boolean): void {
+    const b5a = this.b5aLayout;
+    const navX = b5a ? b5a.overlayViewport.coverCenterX : 0;
+    const navY = b5a ? b5a.navCenterY : -SHELL_HEIGHT / 2 + 56 - this.homeTallBottomShift;
+    const navW = b5a ? b5a.navWidth : SHELL_WIDTH;
+
+    // Identical Y anchor across ALL 5 primary pages (zero jump on tab switch).
+    this.navBarNode.getComponent(UITransform)?.setContentSize(navW, b5a ? b5a.navHeight : 112);
+    this.navBarNode.setPosition(navX, navY, 0);
+    this.navBorderNode.getComponent(UITransform)?.setContentSize(navW, 2);
+
+    this.navBottomSkirt
+      .getComponent(UITransform)
+      ?.setContentSize(navW, b5a ? b5a.navSkirtHeight : 200);
+    this.navBottomSkirt.setPosition(
+      navX,
+      b5a ? b5a.navSkirtCenterY : -SHELL_HEIGHT / 2 - 96 - this.homeTallBottomShift,
+      0
+    );
+    this.navBottomSkirt.active = b5a ? b5a.navSkirtActive : false;
+
     const homePanel = this.panels.get('home');
     if (homePanel && 'setTallScreenBottomShift' in homePanel) {
-      (homePanel as { setTallScreenBottomShift(s: number): void }).setTallScreenBottomShift(shift);
+      (homePanel as { setTallScreenBottomShift(s: number): void }).setTallScreenBottomShift(
+        isHome ? this.homeTallBottomShift : 0
+      );
+    }
+  }
+
+  private applyPanelHostPlacement(route: ShellPageId): void {
+    const b5a = this.b5aLayout;
+    if (route === 'home') {
+      this.panelHost.setPosition(0, -4, 0);
+      this.panelHost.setScale(new Vec3(1, 1, 1));
+    } else if (route === 'gear' || route === 'stats' || route === 'collection' || route === 'aquarium') {
+      const py = b5a ? b5a.subTabPanelY : -62;
+      const ps = b5a ? b5a.subTabPanelScale : 1;
+      this.panelHost.setPosition(0, py, 0);
+      this.panelHost.setScale(new Vec3(ps, ps, 1));
+    } else {
+      const py = b5a ? b5a.plainPanelY : -32;
+      const ps = b5a ? b5a.plainPanelScale : 1;
+      this.panelHost.setPosition(0, py, 0);
+      this.panelHost.setScale(new Vec3(ps, ps, 1));
     }
   }
 
   private positionUtilityCol(isHome: boolean): void {
+    const b5a = this.b5aLayout;
     if (isHome) {
       this.utilityCol.getComponent(UITransform)?.setContentSize(88, 276);
       this.utilityCol.setPosition(
         SHELL_WIDTH / 2 - 58,
-        this.responsiveMetrics.utilityButtonsTopY - 144,
+        b5a ? b5a.homeUtilCenterY : this.responsiveMetrics.utilityButtonsTopY - 144,
         0
       );
     } else {
       this.utilityCol.getComponent(UITransform)?.setContentSize(274, 56);
       this.utilityCol.setPosition(
         SHELL_WIDTH / 2 - 152,
-        this.responsiveMetrics.utilityButtonsTopY - 22,
+        b5a ? b5a.nonHomeUtilCenterY : this.responsiveMetrics.utilityButtonsTopY - 22,
         0
       );
     }
@@ -886,11 +974,12 @@ export class MainGameShellView {
 
   private applyRouteChromeStyle(isHome: boolean, s: ShellViewState): void {
     this.positionUtilityCol(isHome);
-    this.applyHomeBottomAnchoring(isHome);
+    this.applyUnifiedBottomAnchoring(isHome);
     if (isHome) {
       // Top-left V1 circular Lv medallion + compact gold pill (sized to clear WeChat's 更多游戏 pill on 320x568)
       this.playerPillNode.getComponent(UITransform)?.setContentSize(228, 64);
       this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 158, SHELL_HEIGHT / 2 - 64, 0);
+      this.headerStatusLabel.node.setPosition(-SHELL_WIDTH / 2 + 168, SHELL_HEIGHT / 2 - 110, 0);
       const pillV2 = this.artLoader.getFrame('home_v2_ui_player_pill');
       applyHealingSprite(this.playerPillCard.bgSprite, pillV2, this.assets.whiteFrame, HEALING_COLORS.creamPaper, true);
 
@@ -949,14 +1038,17 @@ export class MainGameShellView {
       const navV2Bar = this.artLoader.getFrame('home_v2_ui_nav_bar');
       applyHealingSprite(this.navBarSprite, navV2Bar, this.assets.whiteFrame, GAME_THEME.navBg, true);
       this.navBorderNode.active = false;
-      this.navBottomSkirt.active = true;
+      this.navBottomSkirt.active = this.b5aLayout ? this.b5aLayout.navSkirtActive : true;
       for (const d of this.navDividers) d.active = true;
       return;
     }
 
-    // Restore original FE-UI-001 chrome 100% when leaving home
+    // Restore original FE-UI-001 chrome when leaving home, aligned inside safe top band.
+    const nhPillY = this.b5aLayout ? this.b5aLayout.nonHomePlayerPillY : SHELL_HEIGHT / 2 - 66;
+    const nhStatusY = this.b5aLayout ? this.b5aLayout.nonHomeStatusY : SHELL_HEIGHT / 2 - 110;
     this.playerPillNode.getComponent(UITransform)?.setContentSize(308, 66);
-    this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 168, SHELL_HEIGHT / 2 - 66, 0);
+    this.playerPillNode.setPosition(-SHELL_WIDTH / 2 + 168, nhPillY, 0);
+    this.headerStatusLabel.node.setPosition(-SHELL_WIDTH / 2 + 168, nhStatusY, 0);
     this.playerPillCard.refreshArt(this.artLoader);
 
     this.lvBadgeNode.getComponent(UITransform)?.setContentSize(68, 44);
@@ -1007,7 +1099,7 @@ export class MainGameShellView {
 
     applyHealingSprite(this.navBarSprite, null, this.assets.whiteFrame, GAME_THEME.navBg, false);
     this.navBorderNode.active = true;
-    this.navBottomSkirt.active = false;
+    this.navBottomSkirt.active = this.b5aLayout ? this.b5aLayout.navSkirtActive : false;
     for (const d of this.navDividers) d.active = false;
   }
 
@@ -1114,24 +1206,19 @@ export class MainGameShellView {
 
     this.welcomePostcard.updateLiveState(s);
 
-    // Contextual sub-tab strip & panelHost Y offset (guarantees clearance below TopUtilityCol & SubTabStrip)
+    // Contextual sub-tab strip & dynamically cleared panelHost placement (B5-A-01)
     if (route === 'gear' || route === 'stats') {
       this.subTabStrip.active = true;
       this.subBtnLeft.setVariant(true, route === 'gear' ? 'MINT' : 'NEUTRAL', '装备与钓场');
       this.subBtnRight.setVariant(true, route === 'stats' ? 'MINT' : 'NEUTRAL', '角色成长');
-      this.panelHost.setPosition(0, -62, 0);
     } else if (route === 'collection' || route === 'aquarium') {
       this.subTabStrip.active = true;
       this.subBtnLeft.setVariant(true, route === 'collection' ? 'MINT' : 'NEUTRAL', '图鉴与纪录');
       this.subBtnRight.setVariant(true, route === 'aquarium' ? 'MINT' : 'NEUTRAL', '水族馆');
-      this.panelHost.setPosition(0, -62, 0);
-    } else if (route === 'home') {
-      this.subTabStrip.active = false;
-      this.panelHost.setPosition(0, -4, 0);
     } else {
       this.subTabStrip.active = false;
-      this.panelHost.setPosition(0, -32, 0);
     }
+    this.applyPanelHostPlacement(route);
 
     const mandatory = this.isMandatoryStatusRoute(s.recommendedRoute);
     const activePrimary: ShellPageId =
@@ -1172,6 +1259,113 @@ export class MainGameShellView {
         btn.iconSprite.node.setPosition(0, 14, 0);
       }
     }
+  }
+
+  /**
+   * Read-only sanitized geometry diagnostics for B5-A layout verification tests
+   * and simulator checks (does not alter `getSnapshot()` shape).
+   */
+  getB5ALayoutDiagnostics(): {
+    readonly route: ShellPageId | null;
+    readonly canvasVisibleWidth: number;
+    readonly canvasVisibleHeight: number;
+    readonly shellScale: number;
+    readonly shellOffsetX: number;
+    readonly shellOffsetY: number;
+    readonly b5aLayout: B5AShellLayoutResult | null;
+    readonly welcomeVisible: boolean;
+    readonly dialogVisible: boolean;
+    readonly rectsInCanvas: Record<string, Rect2D>;
+  } {
+    const findChildDeep = (root: Node, targetName: string): Node | null => {
+      if (root.name === targetName) return root;
+      for (const ch of root.children) {
+        const hit = findChildDeep(ch, targetName);
+        if (hit) return hit;
+      }
+      return null;
+    };
+    const toCanvasRect = (target: Node | null): Rect2D | null => {
+      if (!target) return null;
+      const tf = target.getComponent(UITransform);
+      if (!tf) return null;
+      const chain: Node[] = [];
+      let cur: Node | null = target;
+      while (cur) {
+        chain.push(cur);
+        if (cur === this.node) break;
+        cur = cur.parent;
+      }
+      chain.reverse();
+      let cx = 0;
+      let cy = 0;
+      let sx = 1;
+      let sy = 1;
+      for (const n of chain) {
+        cx += n.position.x * sx;
+        cy += n.position.y * sy;
+        sx *= n.scale.x;
+        sy *= n.scale.y;
+      }
+      const w = tf.width * Math.abs(sx);
+      const h = tf.height * Math.abs(sy);
+      return makeRect(
+        Number(cx.toFixed(2)),
+        Number(cy.toFixed(2)),
+        Number(w.toFixed(2)),
+        Number(h.toFixed(2))
+      );
+    };
+    const tracked: Record<string, Node | null> = {
+      shellRoot: this.node,
+      mainBg: this.mainBgNode,
+      headerBackdrop: this.headerBackdrop,
+      playerPill: this.playerPillNode,
+      utilityCol: this.utilityCol,
+      subTabStrip: this.subTabStrip,
+      subBtnLeft: this.subBtnLeft.node,
+      subBtnRight: this.subBtnRight.node,
+      panelHost: this.panelHost,
+      navBar: this.navBarNode,
+      navBottomSkirt: this.navBottomSkirt,
+      welcomeOverlay: this.welcomePostcard.overlay,
+      welcomeBackdrop: findChildDeep(this.welcomePostcard.overlay, 'WelcomeBackdrop'),
+      welcomeVeil: findChildDeep(this.welcomePostcard.overlay, 'WelcomeMistVeil'),
+      welcomeCard: findChildDeep(this.welcomePostcard.overlay, 'WelcomePostcardCard'),
+      welcomeCrest: findChildDeep(this.welcomePostcard.overlay, 'WelcomeHeaderCrest'),
+      confirmOverlay: this.dialog.overlay,
+      confirmScrim: findChildDeep(this.dialog.overlay, 'Fe002ConfirmScrim'),
+      confirmCard: findChildDeep(this.dialog.overlay, 'Fe002ConfirmCard'),
+    };
+    const colPanel = this.panels.get('collection');
+    if (colPanel) {
+      tracked.colTabRow = findChildDeep(colPanel.node, 'ColTabRow');
+      tracked.btnColEnc = findChildDeep(colPanel.node, 'BtnColEnc');
+      tracked.btnColRec = findChildDeep(colPanel.node, 'BtnColRec');
+      tracked.btnColAch = findChildDeep(colPanel.node, 'BtnColAch');
+      tracked.btnColStats = findChildDeep(colPanel.node, 'BtnColStats');
+      tracked.colPageRow = findChildDeep(colPanel.node, 'ColPageRow');
+      tracked.btnColFirst = findChildDeep(colPanel.node, 'BtnColFirst');
+      tracked.btnColNext = findChildDeep(colPanel.node, 'BtnColNext');
+      tracked.btnColRecHistory = findChildDeep(colPanel.node, 'BtnColRecHistory');
+    }
+    const rectsInCanvas: Record<string, Rect2D> = {};
+    for (const [k, n] of Object.entries(tracked)) {
+      const r = toCanvasRect(n);
+      if (r) rectsInCanvas[k] = r;
+    }
+    return {
+      route: this.destroyed ? null : this.router.getCurrentId(),
+      canvasVisibleWidth: this.lastCanvasVisW,
+      canvasVisibleHeight: this.lastCanvasVisH,
+      shellScale: this.lastShellScale,
+      shellOffsetX: this.lastShellOffsetX,
+      shellOffsetY: this.lastShellOffsetY,
+      b5aLayout: this.b5aLayout,
+      welcomeVisible: this.welcomePostcard.isVisible(),
+      dialogVisible: this.dialog.isVisible(),
+      rectsInCanvas,
+    };
   }
 
   getSnapshot(): Record<string, unknown> {

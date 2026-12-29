@@ -13,9 +13,8 @@
  *   transitions while preempting non-safety dialogs on safety routes.
  * - Preserves 100% of existing FE-002/FE-003/FE-UI-001 node names and APIs.
  */
-import { BlockInputEvents, HorizontalTextAlignment, Label, Node, Sprite, Tween, Vec3, tween } from 'cc';
+import { BlockInputEvents, HorizontalTextAlignment, Label, Node, Sprite, Tween, UITransform, Vec3, tween } from 'cc';
 import {
-  addFullStretchWidget,
   createLabel,
   createPanel,
   createUiNode,
@@ -23,6 +22,10 @@ import {
 } from './CodeFirstFactory';
 import { GAME_THEME, HEALING_COLORS } from './GameTheme';
 import { B4_COLORS, B4_LAYOUT } from './panels/b4/B4LayoutSpec';
+import {
+  computeB5AOverlayCardLayout,
+  type B5AOverlayViewport,
+} from './panels/b5a/FullscreenLayoutSpec';
 import type { HealingArtKey, HealingArtLoader } from './panels/ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
@@ -42,10 +45,21 @@ export interface ConfirmDialogOptions {
   readonly onCancel?: () => void;
 }
 
+const BLOCKED_INPUT_EVENTS = [
+  'touch-start',
+  'touch-move',
+  'touch-end',
+  'touch-cancel',
+  'mouse-down',
+  'mouse-move',
+  'mouse-up',
+] as const;
+
 export class ConfirmDialog {
   readonly overlay: Node;
   private readonly assets: UiAssets;
   private readonly artLoader: HealingArtLoader | null;
+  private readonly scrimNode: Node;
   private readonly card: Node;
   private readonly cardSprite: Sprite;
   private readonly headerBadgeSprite: Sprite;
@@ -64,8 +78,14 @@ export class ConfirmDialog {
   private currentIconKey: HealingArtKey = 'b4_icon_tips';
   private dialogGeneration = 0;
   private actionSettled = false;
+  private cardBaseScale = 1;
   private disposed = false;
   private unsubArt: (() => void) | null = null;
+  private readonly swallowInput = (ev: unknown): void => {
+    if (ev && typeof ev === 'object') {
+      (ev as { propagationStopped?: boolean }).propagationStopped = true;
+    }
+  };
 
   private readonly dialogW: number;
   private readonly dialogH: number;
@@ -80,10 +100,12 @@ export class ConfirmDialog {
     this.assets = assets;
     this.artLoader = artLoader ?? assets.artLoader ?? null;
 
-    // Root overlay carries UITransform + BlockInputEvents ONLY (blocks all click-through).
+    // Root overlay carries UITransform + BlockInputEvents ONLY (covers full visible canvas via applyViewport).
     this.overlay = createUiNode('Fe002ConfirmOverlay', width, height);
     this.overlay.addComponent(BlockInputEvents);
-    addFullStretchWidget(this.overlay, 0);
+    for (const evType of BLOCKED_INPUT_EVENTS) {
+      this.overlay.on(evType, this.swallowInput);
+    }
     this.overlay.active = false;
 
     const scrim = createPanel(
@@ -93,7 +115,7 @@ export class ConfirmDialog {
       B4_COLORS.scrimWarm,
       assets.whiteFrame
     );
-    addFullStretchWidget(scrim, 0);
+    this.scrimNode = scrim;
     this.overlay.addChild(scrim);
 
     this.dialogW = Math.min(B4_LAYOUT.dialogMaxWidth, width - 36);
@@ -281,12 +303,27 @@ export class ConfirmDialog {
     this.present();
   }
 
+  /** Covers the entire visible Canvas with scrim & input blocker while keeping the card safely centered. */
+  applyViewport(vp: B5AOverlayViewport): void {
+    if (this.disposed) return;
+    this.overlay.getComponent(UITransform)?.setContentSize(vp.coverWidth, vp.coverHeight);
+    this.overlay.setPosition(vp.coverCenterX, vp.coverCenterY, 0);
+
+    this.scrimNode.getComponent(UITransform)?.setContentSize(vp.coverWidth, vp.coverHeight);
+    this.scrimNode.setPosition(0, 0, 0);
+
+    const cardFit = computeB5AOverlayCardLayout(vp, this.dialogW, this.dialogH, 0, 720, 1280);
+    this.cardBaseScale = cardFit.cardScale;
+    this.card.setPosition(cardFit.cardLocalX - vp.coverCenterX, cardFit.cardLocalY - vp.coverCenterY, 0);
+    this.card.setScale(new Vec3(this.cardBaseScale, this.cardBaseScale, 1));
+  }
+
   private present(): void {
     this.overlay.active = true;
     Tween.stopAllByTarget(this.card);
-    this.card.setScale(new Vec3(0.92, 0.92, 1));
+    this.card.setScale(new Vec3(0.92 * this.cardBaseScale, 0.92 * this.cardBaseScale, 1));
     tween(this.card)
-      .to(0.16, { scale: new Vec3(1, 1, 1) }, { easing: 'backOut' })
+      .to(0.16, { scale: new Vec3(this.cardBaseScale, this.cardBaseScale, 1) }, { easing: 'backOut' })
       .start();
   }
 
@@ -294,7 +331,7 @@ export class ConfirmDialog {
     this.dialogGeneration += 1;
     this.actionSettled = true;
     Tween.stopAllByTarget(this.card);
-    this.card.setScale(new Vec3(1, 1, 1));
+    this.card.setScale(new Vec3(this.cardBaseScale, this.cardBaseScale, 1));
     this.overlay.active = false;
     this.onConfirmCb = null;
     this.onCancelCb = null;
@@ -339,6 +376,9 @@ export class ConfirmDialog {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    for (const evType of BLOCKED_INPUT_EVENTS) {
+      this.overlay.off(evType, this.swallowInput);
+    }
     this.unsubArt?.();
     this.unsubArt = null;
     this.hide();

@@ -52,6 +52,7 @@ import {
   type ColV2EncCardWidgets,
   type ColV2RecordRowWidgets,
 } from './collection-v2/CollectionV2Components';
+import { computeB5ACollectionLayout } from './b5a/FullscreenLayoutSpec';
 
 type SubTab = 'ENCYCLOPEDIA' | 'RECORDS' | 'ACHIEVEMENTS' | 'STATS';
 
@@ -134,23 +135,39 @@ export class CollectionPanel implements GamePanel {
     this.artLoader = ctx.artLoader ?? ctx.assets.artLoader ?? null;
     this.node = createUiNode('CollectionPanel', PANEL_WIDTH, PANEL_HEIGHT);
 
+    const colSpec = computeB5ACollectionLayout(PANEL_WIDTH, PANEL_HEIGHT);
     const { node: col, layout: colLayout } = createLayoutContainer(
       'CollectionCol',
-      PANEL_WIDTH - 16,
-      PANEL_HEIGHT - 16,
+      colSpec.colWidth,
+      colSpec.colHeight,
       'VERTICAL',
       8,
       4,
       false
     );
+    colLayout.enabled = false;
     this.node.addChild(col);
 
-    // 1. Sub-Navigation Tabs Row (44 px)
-    const { node: tabRow, layout: tr } = createLayoutContainer('ColTabRow', 676, 44, 'HORIZONTAL', 8, 0, false);
-    this.btnTabEnc = createHealingButton('BtnColEnc', '自然图鉴', 162, 42, 'MINT', ctx.assets, () => this.switchTab('ENCYCLOPEDIA'), 16, this.artLoader);
-    this.btnTabRec = createHealingButton('BtnColRec', '钓鱼纪录', 162, 42, 'NEUTRAL', ctx.assets, () => this.switchTab('RECORDS'), 16, this.artLoader);
-    this.btnTabAch = createHealingButton('BtnColAch', '成就探索', 162, 42, 'NEUTRAL', ctx.assets, () => this.switchTab('ACHIEVEMENTS'), 16, this.artLoader);
-    this.btnTabStats = createHealingButton('BtnColStats', '生涯统计', 162, 42, 'NEUTRAL', ctx.assets, () => this.switchTab('STATS'), 16, this.artLoader);
+    // 1. Sub-Navigation Tabs Row (44 px, explicit deterministic coordinates shared with tests)
+    const { node: tabRow, layout: tr } = createLayoutContainer(
+      'ColTabRow',
+      colSpec.tabRowWidth,
+      colSpec.tabRowHeight,
+      'HORIZONTAL',
+      8,
+      0,
+      false
+    );
+    tr.enabled = false;
+    tabRow.setPosition(0, colSpec.tabRowY, 0);
+    this.btnTabEnc = createHealingButton('BtnColEnc', '自然图鉴', colSpec.tabButtonWidth, colSpec.tabButtonHeight, 'MINT', ctx.assets, () => this.switchTab('ENCYCLOPEDIA'), 16, this.artLoader);
+    this.btnTabRec = createHealingButton('BtnColRec', '钓鱼纪录', colSpec.tabButtonWidth, colSpec.tabButtonHeight, 'NEUTRAL', ctx.assets, () => this.switchTab('RECORDS'), 16, this.artLoader);
+    this.btnTabAch = createHealingButton('BtnColAch', '成就探索', colSpec.tabButtonWidth, colSpec.tabButtonHeight, 'NEUTRAL', ctx.assets, () => this.switchTab('ACHIEVEMENTS'), 16, this.artLoader);
+    this.btnTabStats = createHealingButton('BtnColStats', '生涯统计', colSpec.tabButtonWidth, colSpec.tabButtonHeight, 'NEUTRAL', ctx.assets, () => this.switchTab('STATS'), 16, this.artLoader);
+    this.btnTabEnc.node.setPosition(colSpec.tabButtonX[0], 0, 0);
+    this.btnTabRec.node.setPosition(colSpec.tabButtonX[1], 0, 0);
+    this.btnTabAch.node.setPosition(colSpec.tabButtonX[2], 0, 0);
+    this.btnTabStats.node.setPosition(colSpec.tabButtonX[3], 0, 0);
     tabRow.addChild(this.btnTabEnc.node);
     tabRow.addChild(this.btnTabRec.node);
     tabRow.addChild(this.btnTabAch.node);
@@ -158,7 +175,8 @@ export class CollectionPanel implements GamePanel {
     col.addChild(tabRow);
 
     // 2. Central Visual Stage Host (764 px)
-    const stageHost = createUiNode('ColStageHost', 676, 764);
+    const stageHost = createUiNode('ColStageHost', colSpec.stageHostWidth, colSpec.stageHostHeight);
+    stageHost.setPosition(0, colSpec.stageHostY, 0);
     col.addChild(stageHost);
 
     // 2A. Encyclopedia Container
@@ -546,13 +564,23 @@ export class CollectionPanel implements GamePanel {
     this.statsContainer.active = false;
     stageHost.addChild(this.statsContainer);
 
-    // 3. Bottom Pagination & Record History Row (46 px)
-    const { node: pageRow, layout: pr } = createLayoutContainer('ColPageRow', 676, 46, 'HORIZONTAL', 8, 0, false);
+    // 3. Bottom Pagination & Record History Row (46 px, explicit deterministic coordinates)
+    const { node: pageRow, layout: pr } = createLayoutContainer(
+      'ColPageRow',
+      colSpec.pageRowWidth,
+      colSpec.pageRowHeight,
+      'HORIZONTAL',
+      8,
+      0,
+      false
+    );
+    pr.enabled = false;
+    pageRow.setPosition(0, colSpec.pageRowY, 0);
     this.btnFirst = createHealingButton(
       'BtnColFirst',
       '刷新首页',
-      218,
-      44,
+      colSpec.pageButtonWidths[0],
+      colSpec.pageButtonHeight,
       'NEUTRAL',
       ctx.assets,
       () => {
@@ -566,8 +594,8 @@ export class CollectionPanel implements GamePanel {
     this.btnNext = createHealingButton(
       'BtnColNext',
       '下一页',
-      218,
-      44,
+      colSpec.pageButtonWidths[1],
+      colSpec.pageButtonHeight,
       'MINT',
       ctx.assets,
       () => {
@@ -584,22 +612,21 @@ export class CollectionPanel implements GamePanel {
     this.btnInspectRecHistory = createHealingButton(
       'BtnColRecHistory',
       '查看纪录历史',
-      224,
-      44,
+      colSpec.pageButtonWidths[2],
+      colSpec.pageButtonHeight,
       'GOLD',
       ctx.assets,
       () => this.inspectRecordHistory(),
       16,
       this.artLoader
     );
+    this.btnFirst.node.setPosition(colSpec.pageButtonX[0], 0, 0);
+    this.btnNext.node.setPosition(colSpec.pageButtonX[1], 0, 0);
+    this.btnInspectRecHistory.node.setPosition(colSpec.pageButtonX[2], 0, 0);
     pageRow.addChild(this.btnFirst.node);
     pageRow.addChild(this.btnNext.node);
     pageRow.addChild(this.btnInspectRecHistory.node);
     col.addChild(pageRow);
-
-    tr.updateLayout();
-    pr.updateLayout();
-    colLayout.updateLayout();
 
     if (this.artLoader) {
       this.unsubArt = this.artLoader.subscribe(() => {
@@ -644,6 +671,7 @@ export class CollectionPanel implements GamePanel {
   }
 
   private switchTab(tab: SubTab): void {
+    if (this.disposed || this.activeTab === tab) return;
     this.activeTab = tab;
     if (this.lastState) this.render(this.lastState);
   }

@@ -32,6 +32,7 @@ import {
   Node,
   Sprite,
   Tween,
+  UITransform,
   Vec3,
   tween,
 } from 'cc';
@@ -39,13 +40,16 @@ import type { Id, OfflineReport } from '@idle-fishing/contracts';
 import { formatDurationMs } from '../../../app/ErrorMessages';
 import type { ShellViewState } from '../../../app/FormalAppController';
 import {
-  addFullStretchWidget,
   createLabel,
   createPanel,
   createUiNode,
   type UiAssets,
 } from '../../CodeFirstFactory';
 import { HEALING_COLORS } from '../../GameTheme';
+import {
+  computeB5AOverlayCardLayout,
+  type B5AOverlayViewport,
+} from '../b5a/FullscreenLayoutSpec';
 import type { HealingArtKey, HealingArtLoader } from '../ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
@@ -69,6 +73,16 @@ export interface WelcomePostcardOverlayCallbacks {
 
 const POSTCARD_W = 616;
 const POSTCARD_H = 884;
+const CREST_TOP_PROTRUSION = 92;
+const BLOCKED_INPUT_EVENTS = [
+  'touch-start',
+  'touch-move',
+  'touch-end',
+  'touch-cancel',
+  'mouse-down',
+  'mouse-move',
+  'mouse-up',
+] as const;
 
 export class WelcomePostcardOverlay {
   readonly overlay: Node;
@@ -76,6 +90,8 @@ export class WelcomePostcardOverlay {
   private readonly artLoader: HealingArtLoader | null;
   private readonly callbacks: WelcomePostcardOverlayCallbacks;
 
+  private readonly bgNode: Node;
+  private readonly veilNode: Node;
   private readonly backdropSprite: Sprite;
   private readonly card: B4CardHandle;
   private readonly crestSprite: Sprite;
@@ -102,9 +118,15 @@ export class WelcomePostcardOverlay {
   private activeReport: OfflineReport | null = null;
   private activeIdentityKey: string | null = null;
   private latestGoldText = '-';
+  private cardBaseScale = 1;
   private ackSettled = false;
   private disposed = false;
   private unsubArt: (() => void) | null = null;
+  private readonly swallowInput = (ev: unknown): void => {
+    if (ev && typeof ev === 'object') {
+      (ev as { propagationStopped?: boolean }).propagationStopped = true;
+    }
+  };
 
   constructor(
     parent: Node,
@@ -120,20 +142,22 @@ export class WelcomePostcardOverlay {
 
     this.overlay = createUiNode('Fe002WelcomeOverlay', width, height);
     this.overlay.addComponent(BlockInputEvents);
-    addFullStretchWidget(this.overlay, 0);
+    for (const evType of BLOCKED_INPUT_EVENTS) {
+      this.overlay.on(evType, this.swallowInput);
+    }
     this.overlay.active = false;
 
-    // 1. Sunlit watercolor lakeside vignette backdrop
+    // 1. Sunlit watercolor lakeside vignette backdrop (sized isotropically via applyViewport)
     const bgNode = createUiNode('WelcomeBackdrop', width, height);
+    this.bgNode = bgNode;
     this.backdropSprite = bgNode.addComponent(Sprite);
     this.backdropSprite.type = Sprite.Type.SIMPLE;
     this.backdropSprite.sizeMode = Sprite.SizeMode.CUSTOM;
-    addFullStretchWidget(bgNode, 0);
     this.overlay.addChild(bgNode);
 
-    // Gentle sunlit mist veil so the postcard pops cleanly across all ratios
+    // Gentle sunlit mist veil covering the full visible viewport
     const veil = createPanel('WelcomeMistVeil', width, height, new Color(246, 243, 232, 86), assets.whiteFrame);
-    addFullStretchWidget(veil, 0);
+    this.veilNode = veil;
     this.overlay.addChild(veil);
 
     // 2. Centered stitched cream postcard (positioned slightly low to clear WeChat capsule cleanly)
@@ -553,8 +577,36 @@ export class WelcomePostcardOverlay {
     this.callbacks.onOpenDetail?.(title, body);
   }
 
+  /** Covers the entire visible Canvas (never exposing home sky/nav) while keeping postcard proportions. */
+  applyViewport(vp: B5AOverlayViewport): void {
+    if (this.disposed) return;
+    this.overlay.getComponent(UITransform)?.setContentSize(vp.coverWidth, vp.coverHeight);
+    this.overlay.setPosition(vp.coverCenterX, vp.coverCenterY, 0);
+
+    const cardFit = computeB5AOverlayCardLayout(
+      vp,
+      POSTCARD_W,
+      POSTCARD_H,
+      CREST_TOP_PROTRUSION,
+      720,
+      1280
+    );
+    this.bgNode.getComponent(UITransform)?.setContentSize(cardFit.backdropWidth, cardFit.backdropHeight);
+    this.bgNode.setPosition(0, 0, 0);
+
+    this.veilNode.getComponent(UITransform)?.setContentSize(vp.coverWidth, vp.coverHeight);
+    this.veilNode.setPosition(0, 0, 0);
+
+    this.cardBaseScale = cardFit.cardScale;
+    const localCardX = cardFit.cardLocalX - vp.coverCenterX;
+    const localCardY = cardFit.cardLocalY - vp.coverCenterY;
+    this.card.node.setPosition(localCardX, localCardY, 0);
+    this.card.node.setScale(new Vec3(this.cardBaseScale, this.cardBaseScale, 1));
+  }
+
   private handleHistoryClick(): void {
-    if (this.disposed || !this.overlay.active) return;
+    if (this.disposed || !this.overlay.active || this.ackSettled) return;
+    this.ackSettled = true;
     this.hide();
     this.callbacks.onOpenHistory?.();
   }
@@ -569,9 +621,9 @@ export class WelcomePostcardOverlay {
     this.renderContent(report);
     this.overlay.active = true;
     Tween.stopAllByTarget(this.card.node);
-    this.card.node.setScale(new Vec3(0.94, 0.94, 1));
+    this.card.node.setScale(new Vec3(0.94 * this.cardBaseScale, 0.94 * this.cardBaseScale, 1));
     tween(this.card.node)
-      .to(0.18, { scale: new Vec3(1, 1, 1) }, { easing: 'backOut' })
+      .to(0.18, { scale: new Vec3(this.cardBaseScale, this.cardBaseScale, 1) }, { easing: 'backOut' })
       .start();
   }
 
@@ -587,7 +639,7 @@ export class WelcomePostcardOverlay {
   hide(): void {
     this.ackSettled = true;
     Tween.stopAllByTarget(this.card.node);
-    this.card.node.setScale(new Vec3(1, 1, 1));
+    this.card.node.setScale(new Vec3(this.cardBaseScale, this.cardBaseScale, 1));
     this.overlay.active = false;
   }
 
@@ -622,6 +674,9 @@ export class WelcomePostcardOverlay {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    for (const evType of BLOCKED_INPUT_EVENTS) {
+      this.overlay.off(evType, this.swallowInput);
+    }
     this.unsubArt?.();
     this.unsubArt = null;
     this.activeReport = null;
