@@ -4087,3 +4087,35 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `d3b1c208471a2d5d37dbc800789422f4fb7a41c9`（唯一父 `b6a9868f5a7f5b126f9bbd43f92c8d032018917a`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-12` / `B5-A-AUTH-14` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C `tsc` + `90/90 PASS` 保留（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`2/2`（已耗尽，`FAIL`）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，执行 `B5-A-AUTH-14` §四～§九纯只读查因与连续性复核，随后交 `gemini-4-neon-high` 判定 `Case A`～`E` 并回答 10 项必答问题，审定前不写入 `B5-A-DIAG-09`。
+
+## B5-A-DIAG-09 · 2026-12-29 14:10+08:00（第九次停机第二次正式校验失败只读查因结论 · 纯 Case A 停报）
+
+- **查因基线与零副作用声明**　基于 `b3cb83a3a7a6d6d66ce3bccc0fd508da0a7efbc1`（固定候选 `b0c2113a`、独立 `<DETACHED_WT>` 工作树干净）完成纯只读查因、字段/文件级对账与 Run 3 连续性复核。**零新增构建、零第三次正式校验、零导入/调用验证器或构建/同步/业务模块、零启动 Node/Cocos 探测、零改源码/配置/环境/包装**。脱敏材料已经 `gemini-4-neon-high` 静态复核，正式归类为**纯 `Case A`**（命令级 Node 可执行路径选择及预检疏漏，无 `Case B`/`C`/`D`/`E` 缺陷）。
+- **第二次正式校验完整还原与首次对照矩阵（§五）**：
+  - `verify-report-r2.json`：`5,001 B`，`2026-12-29T13:55:11.0974614+08:00`，SHA-256 `68981c44b2432af56d92c3a41f946b9ef0728d3750010fc780a3e9702177605c`，`schema=wx-v1-dev-verify-v1`，`expectedTarget=wechatgame-v1-dev`，`verifiedAtUtc=2026-12-29T05:55:11.096Z`，`durationMs=13452`，`overallStatus=FAIL`，`positiveStatus=FAIL`，`negativeControlsStatus=PASS`。
+  - `03-wx-v1-dev-verify-r2.out.log`：`2,159 B`，SHA-256 `01ae2af53fe1797880a16ed5fc9b9d1f82ef97ccbf4332ef8a786a3c0404b885`。
+  - `03-wx-v1-dev-verify-r2.err.log`（`263 B`，SHA-256 `30ffbae0a2029d351f29622c744affdcb824d63e72664dc958bc04b633e4667d`）：确认为纯 Node 弃用警告 `(node:6928) [DEP0190] DeprecationWarning`（来自 `getToolchainRecord()` 内 `spawnSync('npm', ['--version'], { shell: true })`），零致命错误、零异常。
+  - **17 项正向检查对照（首次 `13 PASS / 3 FAIL / 1 NOT_RUN` → 第二次 `14 PASS / 3 FAIL / 0 NOT_RUN`）**：
+    - 维持 **PASS（13 项）**：`record_schema_valid`、`record_target_match`、`record_is_dedicated_dev_target`、`output_dir_exists`、`run_dir_outside_repo`、`output_dir_outside_repo`、`source_commit_is_fixed_clean_candidate`（`b0c2113a`）、`workspace_clean_for_build_inputs`、`staging_scene_transform_verified`（`bootType=d98948PluRE6IC9lYE9CWa3`）、`staging_boot_and_session_transform_verified`、`staging_assets_manifest_verified`（`722` 文件）、`output_inventory_and_bundle_digest_match`（`592` 文件 / `6,755,613 B` / `3b3d6f0d...`）、`static_artifact_checks`（`12/12`）。
+    - 由 `NOT_RUN` 转为 **PASS（1 项）**：`build_config_sha_match`（`shaMatch=true`）。
+    - **直接根因 FAIL（1 项）**：`toolchain_locked_match` → `node=v26.15.1 ts=5.9.3 cocos=3.8.8 exeShaMatch=true`（Cocos 路径问题已彻底解除，唯一不匹配项为 `node` 版本 `v26.15.1` ≠ 构建记录 `v24.20.0`）。
+    - **由 Node 版本不匹配导致的关联 FAIL（2 项）**：`be009_frozen_runtime_verified`（`git=true parity=true fpErrors=0 digest=true provSemantic=false`）与 `repo_inputs_match_build_record`（`exact match; digestMatch=false`）。
+- **单一根因与闭环数学证明（§六、§七）**：
+  - `Get-Command node.exe -All` 仅解析到 PATH 上的 `<USERPROFILE>\AppData\Local\Programs\nodejs\node.exe`（`ProductVersion=26.15.1`），而本机 `<TOOLS_ROOT>\node-v24.20.0\node.exe`（`ProductVersion=24.20.0`）实际存在且为 Run 3 构建所用 Node。规划与预检疏漏：12 项预检仅核验 `Test-Path $nodeCmd.Source` 而未核实 `ProductVersion=24.20.0`。
+  - 其余全部工具链字段 100% 匹配：`CocosCreator.exe`（`80133498...11cb5`，`exeShaMatch=true`）、`typescript=5.9.3`、`tsc.js`（`2cffde0b...d983`）、三份 `tsconfigHashes` 及 `buildConfig_wechatgame_v1_dev.json`（`5408036b...cf56`）均 `MATCH=True`。
+  - **BE-009 字段级对账闭环**：`fe003-runtime-provenance.json` 与 `fe003-trusted-build-cache.json` 全部字段与 `build-record.json` 100% 一致（`toolchain.node=v24.20.0`、`combinedManifestSha256=3353d7f4...`、`trustedCacheManifestSha256=2e3a6e26...`）；`be009-frozen-fingerprint.mjs` L189 在 `computeBe009InputDigest` 中嵌入 `node=${toolchain.node}`；纯 PowerShell/.NET 对全部 `111` 份 BE-009 输入独立复算：`node=v24.20.0` 精确等于记录值 `34cbdd583e1228c4cba686961903acb86516e0a9963f659323e0fa30a9623b67`（`MATCH=True`），`node=v26.15.1` 得 `532a3d41cdb7941f9aa77d204b10aa1cf0849ba900630e27b5f185f2540c97cc`（`MATCH=False`）。
+  - **742 份仓内输入对账闭环**：全部 `742` 份输入文件逐一核对 **`MISSING=0`、`MISMATCH=0`**；纯 PowerShell/.NET 独立复算 `combinedInputDigestSha256`：`node=v24.20.0` 精确等于记录值 `15276b8fcc362c3c32813f6c61068d08162c9ed9d181c3d384fe4d878785e08a`（`MATCH=True`），`node=v26.15.1` 得 `2ee86da6f5df44bba895daf1d9331f28f43244588d414695b475c84d544250d2`（`MATCH=False`）。
+- **三个负向用例复核（§八）**：`NEG-01-tampered-output-copy`（`game.js` 篡改）、`NEG-02-wrong-target-wechatgame`（错误目标）、`NEG-03-tampered-record-digest`（摘要篡改）均 `rejected=true`、`failureCount=4`（无 `slice(0,5)` 截断），各自命中预期拒绝原因但均伴随上述 3 项 Node 版本失败；因此**不宣称已完成 `failureCount=1` 纯净负向验证**，须在后续 `v24.20.0` 复验中确认。
+- **Run 3 现场连续性（§九）**：`<DETACHED_WT>` 干净位于 `b0c2113a`；`build-record.json`（`88bf1b9f...`）、`latest.json`（`76793da8...`）、首次 `verify-report.json`（`1d4c1e52...`）、第二次 `verify-report-r2.json`（`68981c44...`）、锁定包装（`1c594b24...`）、`CocosCreator.exe`（`80133498...`）及全部 **`592/592`** 输出文件（`6,755,613 B`，`MISS=0`，`EXTRA=0`，`MISMATCH=0`，`bundleDigestSha256=3b3d6f0d...`）零漂移。
+- **十项必答问题逐项回答（§十）**：
+  1. 第二次正式校验具体失败 3 项：`toolchain_locked_match`（直接根因）、`be009_frozen_runtime_verified`（关联）、`repo_inputs_match_build_record`（关联）；`build_config_sha_match` 已转 PASS。
+  2. 首次 Cocos 路径问题**已完全解除**（`exeShaMatch=true`）。
+  3. 此次新暴露问题为命令级误用 PATH 上的 `node.exe`（`v26.15.1`）及 12 项预检未校验 `ProductVersion=24.20.0`。
+  4. **不涉及**游戏源码或 UI 实现。
+  5. **不涉及** BE-009 冻结来源（`111` 份输入与 `160` 份产物均匹配）。
+  6. **不涉及**正式构建链或验证器缺陷（全部哈希差异严格由嵌入 `node=` 版本号引起）。
+  7. 现有 Run 3 **保留价值极高**（全部 592 文件、记录及 BE-009 同步完整无损）。
+  8. **可在零第 4 次构建条件下恢复**。
+  9. 最小修复范围、责任归属及必要预算：零源码/脚本改动；归属命令调用与预检疏漏；仅需对现有 Run 3 追加 **1 次正式 `verify.mjs` 复验（`3/3`）**（`--out=...verify-report-r3.json`），硬指定 `<TOOLS_ROOT>\node-v24.20.0\node.exe`、子进程前置 `PATH` 含 `<TOOLS_ROOT>\node-v24.20.0` 并显式传入 `COCOS_CREATOR_EXE`（保留 `; exit $LASTEXITCODE`），预检硬断言 `node.exe` `ProductVersion=24.20.0` 及同目录 `npm.cmd` 存在；后续三个正式目标同等遵守。
+  10. **无需**单独启动构建工具链专项。
+- **停机状态**：本轮未执行任何修复、重验、构建或测试；全部原件保留，现停机等待主控预审与项目负责人裁决。
