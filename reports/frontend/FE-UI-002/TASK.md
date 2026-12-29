@@ -3972,3 +3972,36 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `38c2bcc5fe536fde9b06820637a6be0af460b6c7`（唯一父 `ee9a5a66792869dbea96e23c9e919d3183316c74`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-09` / `B5-A-AUTH-11` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。剩余预算：Stage C `tsc` + `90/90 PASS` 已完成验收（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式校验 **`0/1`**（`NOT_RUN`）；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验均 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，写入并锁定经 Neon 静态复核通过之仓库外 `Invoke-ReliableProcess.ps1`，执行 `P01`/`P02`/`P03` 自检，通过后对 Run 3 执行正式 `verify.mjs`（`0/1`→`1/1`）。
+
+## B5-A-BLOCK-08 · 2026-12-29 13:21+08:00（包装锁定、P01–P03 自检及 Run 3 正式 `verify.mjs` 第八次停报）
+
+- **仓库外锁定进程包装**：`<RUNS_ROOT>\wrapper\Invoke-ReliableProcess.ps1`（`4,469 B`，SHA-256 `1c594b245e4eef23e526651114e511e3704012d2c993905d472e64cba6af17c6`），原生 `.NET System.Diagnostics.Process` 实现，经 `gemini-4-neon-high` 静态复核后锁定未改。
+- **`P01`～`P03` 自检实际回执（各 1 次）**：
+  - `P01`（stdout）：`PID=11356`，`HANDLE_VALID=True`，`OUT_DRAINED=True`，`ERR_DRAINED=True`，`ELAPSED_MS=82`，内层 `REAL_EXIT_CODE=0`，外层 PowerShell `EXIT=0`，`STDOUT_BYTES=14`（`P01_STDOUT_OK`，SHA-256 `511b139f78b23cd40bc4ad0a74cc32141f94608936053108334646015a7d8bd6`），`STDERR_BYTES=0`。
+  - `P02`（stderr）：`PID=36332`，`HANDLE_VALID=True`，`OUT_DRAINED=True`，`ERR_DRAINED=True`，`ELAPSED_MS=79`，内层 `REAL_EXIT_CODE=0`，外层 PowerShell `EXIT=0`，`STDOUT_BYTES=0`，`STDERR_BYTES=14`（`P02_STDERR_OK`，SHA-256 `e38974de4425d110698c7745816640d2c7949104c8d2e470f7fecf88bdf8502c`）。
+  - `P03`（预期负向退出 `7`）：`PID=35092`，`HANDLE_VALID=True`，`OUT_DRAINED=True`，`ERR_DRAINED=True`，`ELAPSED_MS=80`，**内层 `REAL_EXIT_CODE=7`**，**外层 PowerShell `-Command` 宿主 `EXIT=1`**（因调用未追加 `; exit $LASTEXITCODE`），`STDOUT_BYTES=0`，`STDERR_BYTES=20`（`P03_EXPECTED_EXIT_7`，SHA-256 `747d0c9284f2d3f7e4734d464be24eea38bda40c0271c45e6c50118e299fa135`）。**流程事实保留**：P03 外层非零后继续读取日志并经 Neon 静态确认放行 `verify.mjs` 之前后时序如实保留，不追溯授权。
+  - **后续调用变更**：正式 `verify.mjs` 外层调用行尾追加 `; exit $LASTEXITCODE`，未修改锁定包装 `.ps1` 文件。
+- **Run 3 正式 `verify.mjs`（首次额度 `1/1` 已耗尽）停机回执**：
+  - `PID=10488`，**`REAL_EXIT_CODE=1`**，外层 PowerShell **`EXIT=1`**，`ELAPSED_MS=8149`，`TIMED_OUT=False`，`HANDLE_VALID=True`，`OUT_DRAINED=True`，`ERR_DRAINED=True`。
+  - `STDOUT_BYTES=2116`（`build-logs-r3\02-wx-v1-dev-verify.out.log`，SHA-256 `cc99381079cd465ecadb2693b079760836b27d7fc1f4304b9b06ed7cfba8c2aa`）；`STDERR_BYTES=0`（`build-logs-r3\02-wx-v1-dev-verify.err.log`，SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`）。
+  - **首错停机纪律**：返回退出码 `1` 后立即停止，未补读日志或 `verify-report.json`，未修改文件，未重试，未启动其余三个目标。
+
+## OWNER-B5-A-PRECHECK-10 · 2026-12-29 13:31+08:00（第八次停机预审裁决）
+
+- **负责人裁决**　项目负责人接受 `FE-UI-002-B5-A` 第八次主控停机预审建议，批准 **`B5-A-AUTH-12`**，**仅限 `wx-v1-dev` 正式校验失败只读查因、包装调用复核及必要归档**。不追加构建或正式校验额度。
+- **保留与边界**　保留 Stage C 正式类型检查及 `90/90 PASS`（禁重跑）；保留 `B5-A-EG-01` 原专项裁决，不得扩展至本次失败的 `verify.mjs`。
+- **当次确认与模型分工**　负责人确认自 `00aa62c7cfcb318063080e42f8ec537bba8a0b0e` 至本次登记及原机续接，除本次停报、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/风险分析/内部静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、只读取证、脱敏归档及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-12 · 2026-12-29 13:31+08:00（`verify.mjs` 失败只读查因授权）
+
+- **允许范围（§四～§九）**：只读读取 `02-wx-v1-dev-verify.{out,err}.log`、`verify-report.json`、`build-record.json`、`latest.json`、锁定包装、`P01`～`P03` 日志及固定候选相关脚本；逐项还原正反例失败矩阵；专项核查 `COCOS_CREATOR_EXE` 根因（只读哈希既有可执行文件，禁启动 Cocos、禁激活环境脚本、禁输出完整环境变量列表）；复核 `NEG-01`/`NEG-02`/`NEG-03` 是否因预期原因拒绝（排查共同工具链失败掩盖与截断缺口）；复核包装指纹与 `P03` 流程偏差；只读核验 Run 3 `592/592` 证据连续性。
+- **查因分类（§十）**：经 `gemini-4-neon-high` 静态复核后按 `Case A` / `Case B` / `Case C` 归类，仅在 `TASK.md` 追加 `B5-A-DIAG-08` 并推送远端读回。
+- **禁止事项（§十一）**：零第 4 次构建、零正式复验（禁导入 `verifyRun` 变相重验）、零重测、零包装自检、零环境修改、零篡改实验、零平台实测、零启动其余三个目标；禁改源码/测试/美术/构建链/配置/验证器/历史证据；禁启动 B5-B、地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-11 · 2026-12-29 13:42+08:00（B5-A-AUTH-12 接手登记与网络波动重试记录）
+
+- **PM-002 §5 恢复核验与网络波动记录**：
+  - `2026-12-29 13:31+08:00` 首次执行 `git -C D:\idle-fishing-fe-ui-002 fetch origin` 返回退出码 `1`（`schannel: failed to receive handshake, SSL/TLS connection failed`），按首错停报纪律立即停止，零自动重试。
+  - `2026-12-29 13:42+08:00` 经项目负责人明确指示重试后，已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `00aa62c7cfcb318063080e42f8ec537bba8a0b0e`（唯一父 `38c2bcc5fe536fde9b06820637a6be0af460b6c7`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-10` / `B5-A-AUTH-12` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。剩余预算：Stage C `tsc` + `90/90 PASS` 有效（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`1/1`（已消耗，`FAIL / EXIT=1`）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，执行 `B5-A-AUTH-12` §四～§九纯只读查因与连续性核验，随后交 `gemini-4-neon-high` 判定 `Case A`/`B`/`C`，审定前不写入 `B5-A-DIAG-08`。
