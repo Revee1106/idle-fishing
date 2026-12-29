@@ -3907,3 +3907,32 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `3db9ed850ae990410c294fc4653cae4fd5d2dda2`（唯一父 `e3cd4b876e15ea4585d0ba617ed243065e331dc1`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-08` / `B5-A-AUTH-10` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。剩余预算：Stage C `tsc` + `90/90 PASS` 已完成验收（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、校验 `0/1`（`NOT_RUN`）；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验均 `0/1`（`NOT_RUN`）；平台实测 `NOT_RUN`。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，执行 `B5-A-AUTH-10` §四～§六纯只读查因与 17 项对账，随后交 `gemini-4-neon-high` 判定 Case A/B/C，审定前不写入 `B5-A-DIAG-07`、不运行 `verify.mjs` 或 P01–P03。
+
+## B5-A-DIAG-07 · 2026-12-29 13:05+08:00（第七次停机 Run 3 只读查因结论 · Case B EVIDENCE_GAP 停报）
+
+- **查因基线与零副作用声明**　基于 `ee9a5a66792869dbea96e23c9e919d3183316c74`（固定候选 `b0c2113a`、独立 `<DETACHED_WT>` 工作树干净）完成纯只读查因与 17 项对账。**零提权、零修改系统审计策略、零 `verify.mjs` 执行、零 P01–P03 自检、零第 4 次构建、零产物修改**。脱敏查因材料已经 `gemini-4-neon-high` 内部静态复核，正式判定为 **`Case B`（`EVIDENCE_GAP`）**。
+- **四层退出码与合法只读恢复结果（§五）**：
+  - `task-4569`：`DONE`；外层 PowerShell 退出码 **`1`**，抛出 `Process ExitCode is null`（line 1 char 1203）。
+  - **Node（`PID=6084` / `0x17c4`，由 `01-wx-v1-dev-build.err.log` `(node:6084) [DEP0190] DeprecationWarning` 证实）真实 OS 退出码**：**`UNKNOWN`**。在 `2026-12-29 12:40:40 +08:00` → `12:42:35 +08:00` 窄窗口内无提权只读探测 `Security` `4688/4689` 与 `Application` `1000/1001` 均返回 `No events were found that match the specified selection criteria.`（无可用进程退出审计或崩溃事件）。**严禁且未**依据 `WaitForExit=true`、`buildStatus=PASS`、`SUCCESS` 日志、源码逻辑、耗时或产物完整性推断 `ExitCode=0`。
+  - `build-record.json` 内部记录：`syncExitCode=0`、`cocosRawExitCode=36`（`build.mjs` L789–790 明确接受 Cocos 3.8.8 CLI 退出码 `0` 或 `36`）。
+  - 外层包装根因定性：PS 5.1 `Start-Process -PassThru` 未在退出前缓存进程句柄导致 `$p.ExitCode` 为 `$null` 维持**待核/强疑似根因**（Case B 未执行复现自检）。
+- **Run 3 现场与文件指纹（`run-20261229044049-4e3195`）**：
+  - **活动进程与工作树**：`LIVE_COCOS_COUNT=0`，零匹配 `wx-v1-dev-r3` / `<DETACHED_WT>` / `wechat-v1-dev` 之 `node.exe`；`<DETACHED_WT>` `HEAD=b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc` 干净（`## HEAD (no branch)`），`apps\game-client\build\` 仅含 BE-009 同步产物 `fe003-runtime-provenance.json`（`57,645 B`，`12:40:58`）与 `fe003-trusted-build-cache.json`（`69,097 B`，`12:40:56`），无 Cocos 构建输出泄漏。
+  - **外层日志（`build-logs-r3\`）**：
+    - `01-wx-v1-dev-build.out.log`：`2,033 B`，`2026-12-29T12:42:18.5793777+08:00`，SHA-256 `7f90f8e2d91c0d0ab466113c814d1fbf2f78038dd9df8df7ccd5ff807b5dcd93`（末尾含 `[WX-V1 Build] SUCCESS target=wechatgame-v1-dev files=592 bytes=6755613 bundleDigest=3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c` 与 `Duration: 88753 ms`）。
+    - `01-wx-v1-dev-build.err.log`：`3,089 B`，`2026-12-29T12:42:18.5799105+08:00`，SHA-256 `609cafc028c51d5c7f15b5f0ea9b3b9560151ed1d385a832512e93611995668b`（Cocos 导入警告及 `(node:6084) [DEP0190]`）。
+  - **运行目录关键文件**：
+    - `wx-v1-dev-r3\latest.json`：`433 B`，`12:42:18.578+08:00`，SHA-256 `76793da8acedcde10a75de1602b9828653d368415818cf1f1dc13c9bfab82358`。
+    - `records\build-record.json`：`307,529 B`，`12:42:18.578+08:00`，SHA-256 `88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10`。
+    - `logs\be009-sync.log`：`3,506 B`，`12:40:58.318+08:00`，SHA-256 `d093df0894f52526af94dba2114589bef8ca3d27a723e3585d78df57f136898a`。
+    - `logs\cocos-build.stdout.log`：`133,817 B`，`12:42:14.482+08:00`，SHA-256 `6f2fd82e13a1eb4fc7ec97e2bc848e1dcde9934079c318740b969fc68b819a49`。
+    - `logs\cocos-build.stderr.log`：`182,600 B`，`12:42:14.483+08:00`，SHA-256 `03b060cd0b88cb5dd8c0b5c6ee954b65056950eec02edae3188f8c167c665e35`（`1,222` 行，导入警告）。
+- **17 项只读对账汇总（`17/17 PASS`，`0 FAIL`，不替代正式 `verify.mjs`）**：
+  - `C01`～`C10` 全部 PASS：`latest.json` 与 `build-record.json` 一致（`run-20261229044049-4e3195`、`2026-12-29T04:42:18.576Z`）；`schema=wx-v1-dev-build-provenance-v1`、`target=wechatgame-v1-dev`、`buildStatus=PASS`、`isFormalTarget=false`；`headSha=b0c2113a`、`clean=true`；`totalDurationMs=88750 <= 1800000`（`syncMs=8362`、`cocosMs=70435`）；`syncExitCode=0`；BE-009 `160` 文件 `combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9`；`cocosRawExitCode=36`；`missingClassDetected=false`；记录静态检查 `12/12` 零失败；Cocos 日志含 `build Task (wechatgame-v1-dev) Finished in (22 s)ms` 且零 Missing class。
+  - `C11`～`C14` 逐文件 1:1 磁盘对账全部 PASS：**`592/592` 文件**（缺 `0`、多 `0`）、总字节 **`6,755,613 B`** 完全一致、逐文件 SHA-256 **`592/592`** 全匹配（不匹配 `0`）、按 Ordinal UTF-8 LF 独立复算 `bundleDigestSha256` = **`3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c`** 与记录完全一致。
+  - `C15`～`C17` 全部 PASS：关键入口文件非空（`game.js=2608`、`game.json=312`、`project.config.json=463`、`application.js=3302`、`src/settings.json=2008`、`assets/main/index.js=989729`）；`project.config.json` `compileType=game` 且 `appid=touristappid`（零个人 `wx[0-9a-f]{16}`）；Run 1（`run-20261229015337-91cbd1`）与 Run 2（`run-20261229022805-4f1d02`）原样保留未动。`STAGING_OUT_EXISTS=True`。
+- **Case B 强制停机状态与待裁决选项（未执行）**：
+  - **明确声明**：不宣称 Run 3 `wx-v1-dev` 构建 `PASS`；全部 Run 1/2/3 产物与日志原样保留；剩余预算不变（Stage C `tsc` + `90/90 PASS` 保留；`wx-v1-dev` 构建 **`3/3` 已耗尽**、正式校验 **`0/1` `NOT_RUN`**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1` `NOT_RUN`**；平台实测 **`NOT_RUN`**）。
+  - **供主控与项目负责人裁决之建议方案（均未执行）**：
+    - **方案 1（推荐）**：负责人专项裁决保留外层 Node OS 退出码 `EVIDENCE_GAP`，基于 17/17 独立 1:1 只读产物对账与内部记录完整性，特批接受 Run 3（`run-20261229044049-4e3195`）进入 `§八`（采用原生 `.NET System.Diagnostics.Process` 预取句柄 + 异步流排空的仓库外三用例包装自检 P01/P02/P03）→ `§九`（`wx-v1-dev` 正式 `verify.mjs` `0/1` → 其余三目标各 `0/1` → `B5-A-01`～`06` Web/微信四尺寸与 `T1`/`T2`/`T3`/`T3-POST`）→ `§十` 正式交付。
+    - **方案 2（备选）**：若负责人不同意豁免外层 Node OS 退出码 `EVIDENCE_GAP`，则先完成 `§八` P01/P02/P03 新包装自检，再另行特批 `wx-v1-dev` 第 4 次补建。
