@@ -3688,3 +3688,27 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 
 - **恢复核验与现场保全**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，枚举 45 个远端 heads，核实 `origin/dev/fe-ui-002` = `27b64318e8b81334cc765ee3cf86f17f5e20d645`（唯一父 `116e3c92ceccd48b1e2577d70e4de9e84316e455`），工作区干净、`0/0` 同步、无 stash、未触碰隔离工作树。10 份原始日志与留存 `.compiled/.../fe-ui-002-phase-a.test.js` SHA-256 均已只读记录（未运行任何测试入口）。
 - **引用确认与后续**　直接引用 `B5-A-AUTH-04` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`），双阶段分工维持不变。本笔单独提交、推送并独立远端读回通过后，只读核查 `fe-ui-002-phase-a.test.ts`、`run-fe-ui-002-tests.mjs` 及留存 `.compiled` 第 158 行，交 `gemini-4-neon-high` 审定根因与新断言方案。
+
+## B5-A-BLOCK-04 · 2026-12-29 09:31+08:00（第四次停机：B5-A 专项测试节点名称误写）
+
+- **历史保留与候选**　完整保留 `B5-A-BLOCK-01`、16:03 `git fetch` TLS 失败、`B5-A-BLOCK-02`、`B5-A-BLOCK-03` 全部历史，不追溯授权、不覆盖历史。失败候选 `9f2d30a968c783103a03927a528b692d0fdf3f4d`（唯一父 `fa12077d8ad09315c645908c8d9bff33b829ba0f`），相对游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 仅修改 `TASK.md` 与两份 AUTH-04 白名单测试文件，游戏源码零改动。
+- **已执行预算与 `logs-v2\` 原始指纹（保留目录未覆盖）**：
+  - `01-tsc`（AUTH-04 复验 `1/1`）：**PASS**，`exit 0`，`274` 文件零错误，`01-tsc.out.log` = `44548 B`（`2026-12-29 09:31:14 +08:00`，SHA-256 `7c0ec6d25b2e9d149cf4f14e9c30b8e6e1094cce18a28f28f51769171a45decf`）；`01-tsc.err.log` = `0 B`（`2026-12-29 09:31:06 +08:00`，SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`）。
+  - `02-b5-a-tests`（AUTH-04 复验 `1/1`）：**FAIL**，`exit 1`，`5` 项 `3 pass / 2 fail`（`B5-A-T01`/`T03`/`T04` PASS；`B5-A-T02`/`T05` FAIL），`02-b5-a-tests.out.log` = `7230 B`（`2026-12-29 09:31:35 +08:00`，SHA-256 `b175a2a350c61b082371d5c0538ce1761bd380ce5616cd1e25fc6accd288a25c`）；`02-b5-a-tests.err.log` = `0 B`（`2026-12-29 09:31:21 +08:00`，SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`）。
+- **根因与复核疏漏**　主控已通过 GitHub 远端核实：`MainGameShellView.ts` 第 294 行实际创建节点名称为 `MainPanelHost`，而 `fe-ui-002-b5-a-fullscreen-layout.test.ts` 第 323 行错误查找 `'PanelHost'`。属测试自身缺陷，且原 7 节点合并存在性断言未列具体缺失节点名。同步如实记录静态复核疏漏：编辑前未核对 `panelHost` 实际节点名，静态复核亦未逐项核实全部被查找节点名。
+- **证据状态勘误（`EVIDENCE_GAP`）**　经原生 PowerShell `Test-Path` 核实 `tests\frontend\fe-ui-002\.compiled-b5-a` 实际为 `False`。核查 `run-fe-ui-002-b5-a-tests.mjs` 第 71–73 行证实运行器在 `finally` 中执行 `fs.rmSync(compiledDir, { recursive: true, force: true })` 自动清理编译产物。上次停报回执所称「`.compiled-b5-a/` 现场已保留」存在未经核实的证据状态偏差，现予勘误并登记 `EVIDENCE_GAP`；严禁重编译冒充原始失败现场。原始日志、远端源码与错误信息足以核实本次节点名错误。
+- **停机时未用预算**　`B4-R1`、`FE-UI-001`、`FE-UI-002 Phase A`（AUTH-04 复验预算）及 `B1`/`B2`/`B3`/`B4`/`FE-003` 均未运行（各 `0/1`）；四目标构建与完整校验均 `0/1`；隔离 Web 及微信四尺寸实测均 `NOT_RUN`。
+
+## B5-A-AUTH-05 · 2026-12-29 09:45+08:00（第四次停机续接授权与单文件测试定点修正）
+
+- **负责人裁决与当次确认**　项目负责人接受第四次主控停机预审结论，批准 `FE-UI-002-B5-A` 专项测试单文件定点修正，保留现有游戏源码（`27b64318e8b81334cc765ee3cf86f17f5e20d645`）与 `fe-ui-002-phase-a.test.ts`。保留本次测试失败、静态复核疏漏、证据状态偏差、全部原始日志及历史停机记录，不追溯授权、不覆盖历史。负责人确认自 `9f2d30a968c783103a03927a528b692d0fdf3f4d` 至本次续接，除本次停报、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。
+- **模型分工**　维持原机 Antigravity 双阶段分工：`gemini-4-neon-high` 仅负责规划、设计判断及静态复核（禁止操作终端及读写文件）；`gemini-helium-high` 独占全部实际操作、读取、单文件测试修改、验证、证据整理及 Git 交付（唯一写入者）。综合独审维持 `UNASSIGNED`。
+- **唯一允许修改范围（封闭白名单）**　仅允许修改 `tests/frontend/fe-ui-002/fe-ui-002-b5-a-fullscreen-layout.test.ts`：（1）将 `'PanelHost'` 修正为 `'MainPanelHost'`；（2）将七个节点的合并存在性断言拆分为逐节点存在性断言，错误提示包含具体缺失节点名、视口名称及当前路由；（3）必要的对应注释勘误。禁改其他任何断言逻辑、几何容差、测试场景、负向验证、通过条件及覆盖范围；禁改游戏源码、`fe-ui-002-phase-a.test.ts`、其他测试、运行器、测试桩、配置、依赖、美术、构建链及正式校验器；不得为适配测试修改游戏节点名称。
+- **提交前强制专项静态复核**　由 `gemini-helium-high` 实际读取源码并整理精确节点映射（`MainBottomNav`、`NavRow`、`MainBottomNavTopBorder`、`MainBottomNavSkirt`、`HeaderLvXpRing`、`TopUtilityRow`、`MainPanelHost`、`NavDivider_0～3`、`NavBtn_home/warehouse/gear/shop/collection` 的创建名、父子层级、动态命名规则、组件类型、坐标及测试桩支持）及 `T02`/`T05` 后续断言与 `Phase A` 新断言只读复核材料，交 `gemini-4-neon-high` 静态复核通过后方可提交新候选。严禁运行预试验消耗正式次数。如发现其他需改缺陷，集中列出后停报。
+- **新候选与验证预算**　静态复核通过后固定新候选（相对 `9f2d30a9` 除本次登记外仅改上述单文件，游戏源码与 `27b64318` 一致），普通提交、推送并独立远端读回。使用独立 `logs-v3\` 目录（不得覆盖 `logs\` 或 `logs-v2\`）。额外批准：正式 `tsc` `1` 次、`B5-A` 专项测试 `1` 次（保留全部 `5` 项用例及原负向验证）；其余维持原剩余预算：`B4-R1`、`FE-UI-001`、`FE-UI-002 Phase A`、`B1`、`B2`、`B3`、`B4`、`FE-003` 各 `1` 次；四目标构建与完整校验各 `1` 次。严禁跨 SHA 拼接验收结果。其余 `AUTH-03`/`AUTH-04` 纪律、禁止事项与停报条件全部保持。
+
+## HANDOFF-B5-A-04 · 2026-12-29 09:46+08:00（第四次停机后正式恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `9f2d30a968c783103a03927a528b692d0fdf3f4d`（唯一父 `fa12077d8ad09315c645908c8d9bff33b829ba0f`），游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 核验有效，工作区干净、`stash list` 为空、未触碰隔离工作树。`Test-Path` 已核实 `.compiled-b5-a` 为 `False`（`EVIDENCE_GAP` 已如实登记），`logs-v2\` 四份原始文件字节数与 SHA-256 已完整只读保全。
+- **引用确认与分工**　直接引用 `B5-A-AUTH-05` 已归档的负责人当次确认（未同步事项 `NONE`；原机双阶段选型已核对；额度可用、精确余额 `UNKNOWN`），`gemini-4-neon-high`（仅规划/设计判断/静态复核）与 `gemini-helium-high`（唯一执行写入者）分工不变，综合独审 `UNASSIGNED`。
+- **后续步骤**　本笔单独提交、推送并独立远端读回通过后，只读读取 `MainGameShellView.ts`、`cc-test-shim-v2.mjs`、`fe-ui-002-phase-a.test.ts` 与 `fe-ui-002-b5-a-fullscreen-layout.test.ts` 完成全量 16 节点映射核查；仅在 `fe-ui-002-b5-a-fullscreen-layout.test.ts` 执行单文件定点修正后停止提交/运行，交 `gemini-4-neon-high` 专项静态复核 PASS 后再固定新候选并进入 `logs-v3\` 串行验证。
