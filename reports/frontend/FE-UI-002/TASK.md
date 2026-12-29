@@ -3744,3 +3744,33 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`（注：首次 `git show ... | Select-Object -First 40` 因 PS 5.1 提前关管返回退出码 `1`，改用无管道 `git show` 核验退出码 `0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`（唯一父 `0b52262db41bb5cfdcec9297a81e785d1bb9bacc`），游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 核验有效，工作区干净、`stash list` 为空、未触碰隔离工作树。
 - **引用确认与分工**　直接引用 `B5-A-AUTH-06` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`），双阶段分工维持不变。
 - **后续步骤**　本笔单独提交、推送并独立远端读回通过后，严格按 `B5-A-AUTH-06 §四–§八` 执行纯只读查因，整理完整脱敏查因报告交 `gemini-4-neon-high` 内部静态复核，通过后仅向 `TASK.md` 追加查因结果并推送读回，交付即停。
+
+## B5-A-DIAG-05 · 2026-12-29 10:15+08:00（第五次停机纯只读查因结论，类型 B）
+
+- **查因基线与零变更声明**　基于固定候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc` 及治理归档 `ebd217c32faa99b2ba550ed606b0adba7f4f4f76` 完成纯只读核查；零源码/测试/美术/配置/构建链/环境修改，零重构建、重测试、`verify.mjs` 运行、手工补拷或记录补造。脱敏查因材料已通过 `gemini-4-neon-high` 内部静态复核。
+- **历史对照（`TASK.md` L776–781、L880、L907）**　已核查 B3-R1 `run-20261225082704-98ae33` 历史故障记录；本次独立证据证实与历史案例属**同类复发**（均为 `Enter-IdleFishingEnv.ps1` 第 6 行设置 `$ErrorActionPreference = 'Stop'` 后未重置，PowerShell 5.1 遇到正常 Cocos `stderr` 警告摘要触发终止性 `NativeCommandError` 中断 `node.exe`），但全部事实均以本次磁盘现场与原始日志独立验证，未直接套用历史。
+- **必答事项（`AUTH-06 §六` 1～7）**：
+  1. **确切 `runId`**：`run-20261229015337-91cbd1`（`<RUNS_ROOT>\wx-v1-dev\run-20261229015337-91cbd1`，目录时间戳 `2026-12-29 09:53:48 +08:00`）。
+  2. **脱敏外层 PowerShell 命令结构**：
+     `. '<LOCAL_DOCS>\Enter-IdleFishingEnv.ps1'; Set-Location '<WORKSPACE>'; $out = '<RUNS_ROOT>\build-logs\01-wx-v1-dev-build.out.log'; $err = '<RUNS_ROOT>\build-logs\01-wx-v1-dev-build.err.log'; $sw = [System.Diagnostics.Stopwatch]::StartNew(); node apps/game-client/scripts/wx-v1-dev/build.mjs --runs-root=<RUNS_ROOT>\wx-v1-dev 1> $out 2> $err; $ec = $LASTEXITCODE; $sw.Stop(); Write-Output "EXIT=$ec ELAPSED_MS=$($sw.ElapsedMilliseconds)"; Get-Content $out; if ((Get-Item $err).Length -gt 0) { Write-Output '---STDERR---'; Get-Content $err }; exit $ec`
+     开关核实：`$ErrorActionPreference = 'Stop'` = **是**（`Enter-IdleFishingEnv.ps1` L6 设置，未重置）；`2>&1` = **否**；PowerShell 原生重定向（`1> $out 2> $err`）= **是**；管道捕获 = **否**；`Get-Content` = **是**（未到达）；`Stopwatch` / `$LASTEXITCODE` = **是**（未到达）。
+  3. **四层退出码严格区分**：外层任务 `task-4216` = **`1`**（耗时 `1m48s`）；PowerShell = **`1`**（`NativeCommandError` 终止）；Node（`build.mjs`）= **`UNKNOWN`**（拷贝中途被终止，未正常退出）；Cocos 原始 `res.status` = **`UNKNOWN`**（无 `build-record.json`，仅由越过 `build.mjs` L789 推断为 `0` 或 `36`）。
+  4. **Cocos 构建完成度与关键字扫描**：
+     - `logs/be009-sync.log`（`3407 B`，`2026-12-29 09:53:47 +08:00`，SHA-256 `56616456729f481998399d18db0f94bc4e3096abe02d8d3a5a2d70472a0bfdfd`）：`PASS (CLEAN_SOURCE_BUILD)`，160 文件，`combinedManifestSha256=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9`。
+     - `logs/cocos-build.stdout.log`（`133020 B`，`2026-12-29 09:55:23 +08:00`，SHA-256 `f044fcba262f3d8a42ae4df89ca474b5e6d4a2ab3b5db5bb3e62cd88b6582501`）：完成标志齐全（`Build script success in 15 s√`、`builder:build-project-total (25758ms)`、`build Task (wechatgame-v1-dev) Finished in (25 s)ms`）。命中统计：`Missing class=0`、`missing or invalid=0`、`TypeError=0`、`DataManager=0`、`initVerticesData=0`、`duplicate=0`、`conflict=0`、`FullscreenLayoutSpec=0`、`b5a=0`。L1363 `Error: Exit process with code:null, signal:SIGTERM in task build-script` 出现于 `Build project script in (9956 ms) √` 之后、`Build engine start...` 与 `Build script success in 15 s√` 之前，属 Cocos 子进程池回收调试信息；L327–328 为良性 `trackTimeEnd failed!`。
+     - `logs/cocos-build.stderr.log`（`182084 B`，`2026-12-29 09:55:23 +08:00`，SHA-256 `71daf5ef7d2de687b1b1f339e982a78ba2c74d262f2f80c37ac9a5f2f1b1b77e`，`1222` 行）：**`NON_IMPORTER_WARN_LINES=0`**，全部 `172` 条均为常规 `Warn: [Assets] Importer exec warning: ... The importer version is lower than asset`（含 `panels\b5a` 目录 L171，与其余 171 个存量资源同类）；零错误、零 `Missing class`、零 `TypeError`、零 UUID 冲突/重复。
+  5. **实际产物与 `logs-v3\` 完整性**：
+     - `build-logs\01-wx-v1-dev-build.out.log`：`EXISTS=True`，`3246 B`，`2026-12-29 09:55:23 +08:00`，`61b48f21f7a777c76ac1d7989f112d014877f9cc16567dd2998096938455df7c`。
+     - `build-logs\01-wx-v1-dev-build.err.log`：`EXISTS=True`，`0 B`，`2026-12-29 09:53:36 +08:00`，`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`（PS 5.1 在写入 `$err` 前即因 `NativeCommandError` 终止）。
+     - `staging\build\wechatgame-v1-dev`：`EXISTS=True`，**`592` 文件 / `6,755,611 B`**。
+     - `output\wechatgame-v1-dev`：`EXISTS=True`，仅 **`2` 文件 / `5,227 B`**（`application.js` `3302 B` / `359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2`；`assets\internal\config.json` `1925 B` / `ed5fe4286ac7ccc8bc08188296502480f98cf956e74dc04780afa9b58fc60385`），属未完成复制。
+     - `records\`：`EXISTS=True`，**`0` 文件**（`build-record.json`：`False`）。
+     - `wx-v1-dev\latest.json`：**`False`**。
+     - `logs-v3\`：**`20/20` 文件完好**，逐项 SHA-256 与 Stage C 交付记录一致。
+  6. **`build.mjs` 执行停点（L767–929）**：已完成 L767–773（Cocos 调用与日志落盘）、L776（`missingClassErr=false`）、L778–780（stdout 尾输出）、L786–792（输出目录与退出码门禁通过），并进入 L794 `copyPathSync`（完成 `2/592` 文件）；L781–783 输出 `stderr` 警告触发 PS 5.1 终止性 `NativeCommandError` 杀死 `node.exe`；其余 `590/592` 复制、L796、L798、L803、L808–926（`build-record.json` 与 `latest.json`）均未到达。
+  7. **新增 B5-A 文件证据评估**：已证实 `panels\b5a` 仅在 stderr L171 出现 1 条常规导入器版本警告（与其余 171 个存量资源同类），无 `FullscreenLayoutSpec` 报错、无 UUID 冲突、无编译错误；**已排除**新增 B5-A 源码/meta/测试导致构建失败；保留 `res.status`/Node 退出码未落盘之缺口。
+- **方案评估与 `verify.mjs` HEAD 限制分析（`AUTH-06 §八`，仅建议、未执行）**：
+  - **归类**：**类型 B**（PowerShell 导致 Node 中途终止，Cocos 构建已完成但交付产物仅 `2/592` 不完整且无构建记录）。
+  - **建议**：不手工补拷、不伪造记录；零源码/测试/构建链修改；申请仅对 `wx-v1-dev` 追加 **+1 次补建额度**（累计 2 次，全新独立运行目录，原失败目录 `run-20261229015337-91cbd1` 保留备查）。后续全部四目标构建与校验在激活环境后均显式重置 `$ErrorActionPreference = 'Continue'`（或以 `Start-Process -Wait -PassThru` 直接重定向 stdout/stderr）再调用 `node.exe`，避免复发。其余三目标维持原 `0/1` 额度。
+  - **`verify.mjs` HEAD 关系限制（L122–129、L133–138 静态核实，未运行）**：`verify.mjs` 仅放行 `currentHead === recordedHead` 或仅修改 `reports/frontend/IF-WX-PLAYABLE-V1/` 的后代提交，**不放行**修改 `reports/frontend/FE-UI-002/TASK.md` 的后代提交。因此建议的 `+1` 补建须与 `verify.mjs` 在同一干净续接 HEAD 上成对完成（且在追加后续交付 `TASK.md` 提交前执行 `verify.mjs`），相对游戏源码 `27b64318` 及测试候选 `b0c2113a` 保持零改动。
+- **当前状态**：查因已完成，停机等待主控复核与项目负责人裁决。
