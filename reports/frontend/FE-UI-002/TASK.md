@@ -3792,3 +3792,25 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `153fb9c1eac799d7baf776f503f6496babc1c5c9`（唯一父 `ebd217c32faa99b2ba550ed606b0adba7f4f4f76`），固定源码及测试候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc` 与游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 均核验有效，工作区干净、`stash list` 为空。
 - **引用确认与后续**　直接引用 `B5-A-AUTH-07` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。本笔单独提交、推送并独立远端读回通过后，依次完成：detached-HEAD 兼容性只读核查 → 创建仓库外独立 detached worktree 并独立 `npm ci` 及字节/换行/工具链核验 → 提交完整 `Start-Process` 包装交 `gemini-4-neon-high` 静态复核 PASS → 正式发起 `wx-v1-dev` 补建 `2/2` 及后续验证。
+
+## B5-A-BLOCK-06 · 2026-12-29 10:58+08:00（第六次停机：`wx-v1-dev` 补建 `2/2` 超过 1800s 超时）
+
+- **历史保留与 SHA 勘误**　完整保留 `B5-A-BLOCK-01`～`05` 与 16:03 `git fetch` TLS 失败全部历史，不追溯授权、不覆盖历史。同时明确勘误中途交接回执中的拼接误写 `95f5534461a9d7baf776f503f6496babc1c5c9`，以最终停机报告及实际远端完整 SHA **`95f5534461a9d1094a0967ec53e235a72bf30ca7`**（唯一父 `153fb9c1eac799d7baf776f503f6496babc1c5c9`）为准。
+- **超时停点与现场**　在干净独立 detached 工作树 `<DETACHED_WORKTREE>`（`b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`，纯 LF `CR=0`，独立 `npm ci` 退出码 `0`）上，经 `gemini-4-neon-high` 静态复核通过后，以原生 `Start-Process -Wait -PassThru -RedirectStandardOutput/-RedirectStandardError -WindowStyle Hidden` 发起 `wx-v1-dev` 补建（`2/2`，输出至 `<RUNS_ROOT>\wx-v1-dev-r2`）。后台任务 `task-4399` 于 `2026-12-29 10:58:14 +08:00` 触发 `1800s` 超时通知（状态 `TIMEOUT_PENDING_DIAG`）。停机时严格执行零重试、零修改、零追加读取、未擅自杀进程。
+- **已用与剩余预算**　Stage C 正式 `tsc` + `90/90 PASS` 保持有效、未重跑；`wx-v1-dev` 构建 **`2/2`**（第 1 次 `run-20261229015337-91cbd1` 失败保留；第 2 次 `TIMEOUT_PENDING_DIAG`），校验 `0/1`（`NOT_RUN`）；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验均 `0/1`（`NOT_RUN`）；平台实测 `NOT_RUN`。
+
+## OWNER-B5-A-PRECHECK-06 · 2026-12-29 12:13+08:00（第六次停机预审裁决）
+
+- **负责人裁决**　项目负责人接受 `FE-UI-002-B5-A` 第六次主控停机预审建议，批准 `B5-A-AUTH-08`，**仅执行本次超时只读查因及严格限定的必要进程止损**。保留 Stage C 正式类型检查及 `90/90 PASS`（禁重跑），保留 `task-4399` 超过 `1800s` 触发停报之原始事实及全部历史缺口。
+
+## B5-A-AUTH-08 · 2026-12-29 12:13+08:00（超时只读查因与受限进程止损授权）
+
+- **负责人当次确认与分工**　负责人确认自 `95f5534461a9d1094a0967ec53e235a72bf30ca7` 至本次登记及原机续接，除本次停报、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/查因方案/静态复核（禁操作终端及读写文件），`gemini-helium-high` 独占全部实际操作、现场核查、脱敏归档及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+- **允许只读核查范围**　核查 Antigravity `task-4399` 状态（不将其当作 OS PID）；核查相关进程 PID、父 PID、启动时间、命令行归属、存活状态、CPU/I/O 活动（仍存活时至少间隔 60 秒二次采样）；读取 `<RUNS_ROOT>\build-logs-r2\` 与 `<RUNS_ROOT>\wx-v1-dev-r2\` 下确认存在的外层日志、`runId`、`logs\`、`staging\`、`output\`、`records\build-record.json`、`latest.json` 及相关脚本；区分外层/PS/Node/Cocos 退出码（未知一律 `UNKNOWN`）；若记录存在且产物稳定，只读核对逐文件 SHA-256、总字节与整体摘要（不预设 592 文件，不替代正式 `verify.mjs`）。
+- **严格限定的止损边界**　若任务已自然结束，禁追加进程终止；仅在完成现场取证、明确证明进程归属本次 `task-4399`、确认无构建/写入活动且经 `gemini-4-neon-high` 静态复核同意后，方可定向停止已确认的阻塞残留或仅属本任务的外层等待。禁按进程名批量结束、禁盲目杀整棵进程树、禁影响其他工具/IDE/服务、禁将人为取消记为自然成功；归属不明或仍在写入则停报待裁决。
+- **绝对禁止事项**　不批准第 3 次 `wx-v1-dev` 构建、正式 `verify.mjs`、其余三目标构建/校验、Web/微信平台实测、重跑测试/tsc；禁改源码/测试/美术/配置/构建链/校验器/环境/detached 工作树/既有产物与历史证据；禁手工补拷/补写记录/伪造退出码/拼装跨运行产物；禁启动 B5-B、地图、R3、独审、冻结、合并、tag、上传、分发、发布；`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-07 · 2026-12-29 12:14+08:00（第六次停机后只读查因接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `95f5534461a9d1094a0967ec53e235a72bf30ca7`（唯一父 `153fb9c1eac799d7baf776f503f6496babc1c5c9`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
+- **引用确认与后续**　直接引用 `B5-A-AUTH-08` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。本笔单独提交、推送并独立远端读回通过后，进入 `task-4399` 状态、OS 进程树、双采样（如需）、日志/产物核查与只读 1:1 对账，不擅自杀进程，先交 `gemini-4-neon-high` 审定后再决定是否执行定向止损及归档 `B5-A-DIAG-06`。
