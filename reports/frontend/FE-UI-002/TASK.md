@@ -3645,3 +3645,23 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **工作区与历史保留**　快进前规范工作区位于 `b384006d8be81bddd1912897790b0084a6a7f8d4`，`status` 干净无未跟踪/未提交改动、`stash list` 为空、无分叉（`behind 6`），已安全 `merge --ff-only` 至 `418556c6a880d7ddfc0f5c0e0675e9c8e24cfe08` 并完成 `B5-A-AUTH-02` 归档；未触碰任何隔离 Git 工作树。完整保留 `B5-A-BLOCK-01`（首次 PowerShell 5.1 未引号 `{commit}` 退出码 `1`）及 2026-12-28 16:03+08:00 `git fetch origin` TLS 握手失败（退出码 `1`），不追溯授权、不覆盖历史。
 - **平台、角色、路由与额度**　运行环境为新电脑 Antigravity 原机会话（会话 ID `c62354b0-05da-4c37-8036-50519fb4dde5`，平台精确版本与模型可见自述 `UNKNOWN`）。双阶段分工依据 `ROLE-B5-A-01` 与 `B5-A-AUTH-02`：`gemini-4-neon-high` 负责规划、UI 设计及静态复核（未操作终端、未读写文件）；`gemini-helium-high` 独占所有终端操作、读取、实现、测试、构建、取证及 Git 交付（唯一专项写入者）。负责人当次确认已归档（未同步事项 `NONE`；双阶段选型已核对；额度可用，精确余额 `UNKNOWN`），条件未变直接引用。综合独立审核 `UNASSIGNED`，静态复核不替代独审。
 - **当前预算与执行纪律**　全部业务验证预算均未使用：正式 `tsc` `0/1`、原八组自动化 `0/1`、新增 B5-A 专项测试 `0/1`；`wx-v1-dev`、`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及完整校验各 `0/1`；隔离 Web 及微信开发者工具四尺寸/比例（`320×568`、`360×640`、`430×900`、`951:2048`）均 `NOT_RUN`。严格执行单条原生命令串行、PowerShell 5.1 参数静态预检、严守 `B5-A-TASK-01 §2` 白名单与禁改范围、不暴露敏感值；任何新失败立即停报。本笔单独提交、推送并独立远端读回通过后，进入只读工程排查并交回 `gemini-4-neon-high` 审定精确设计方案。
+
+## B5-A-BLOCK-02 · 2026-12-28（阶段 2 生成 UUID 嵌套引号解析错误停报，具体时分 UNKNOWN）
+
+- **历史保留**　完整保留 `B5-A-BLOCK-01`（首次 PowerShell 5.1 未引号 `{commit}` 引发 `ParameterBindingException` / 退出码 `1`）与 2026-12-28 16:03+08:00 `git fetch origin` TLS 握手失败（退出码 `1`），不追溯授权、不覆盖历史。
+- **失败命令与退出码**　在当前 PowerShell 5.1 会话内嵌套执行双引号 `powershell.exe -NoProfile -Command "$u1 = [guid]::NewGuid().ToString(); $u2 = [guid]::NewGuid().ToString(); $hits = Get-ChildItem -Path '<WORKSPACE>\apps\game-client\assets' -Recurse -Filter '*.meta' | Select-String -SimpleMatch -Pattern $u1,$u2; Write-Output ('UUID_DIR=' + $u1); Write-Output ('UUID_TS=' + $u2); Write-Output ('COLLISIONS=' + @($hits).Count)"`，外层退出码 `1`，子进程报 `ParserError / ExpectedExpression`。
+- **直接原因**　当前已处 PowerShell 5.1 会话，却嵌套调用双引号包裹的 `powershell.exe -Command "..."`，致使 `$u1`、`$u2`、`$hits` 在外层被提前展开为空字符串；属命令传参失误，未触及任何仓库文件。
+- **停机现场与未用预算**　规范工作区停留在 `dev/fe-ui-002` @ `c244192e8056f31dc9d124ff9073e8259263b103`（干净、零改动、零 stash、未触碰隔离工作树）。阶段 1 根因排查及 `05`/`08` 原稿查阅已完成，阶段 2 源码与测试均未写入，全部验证预算均未使用（正式 `tsc` `0/1`、原八组各 `0/1`、新专项 `0/1`、四目标构建与校验各 `0/1`、四尺寸平台验证 `NOT_RUN`）。
+
+## B5-A-AUTH-03 · 2026-12-29 08:31+08:00（第二次停机续接授权与命令执行要求）
+
+- **负责人续接授权**　项目负责人接受第二次停机预审结论，批准继续原 `FE-UI-002-B5-A` 任务。保留 `B5-A-BLOCK-01`、16:03 `git fetch` TLS 失败、`B5-A-BLOCK-02` 全部历史，不追溯授权。允许使用当前 PowerShell 5.1 会话的原生指令重新执行一次 UUID 生成与全量 `.meta` 查重，核验通过后继续原阶段 2 实现。
+- **基线、角色与当次确认**　仓库规范分支 `dev/fe-ui-002`，唯一父提交 `c244192e8056f31dc9d124ff9073e8259263b103`（其父 `bf8c3fe08b0cb551b965ab2273c20ffe5b8c4727`），固定源码及测试起点 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，`main` 恢复基准 `3845f911eab7eb7ee9e1163aa9ce63c12786900e`，UI-001 基准 `027fe25b21d6c136c1bcf1c93102bc01a612556f`。负责人确认自 `c244192e` 至本次续接，除本次停报、授权及登记外，未同步事项 `NONE`；双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/UI 设计/静态复核（禁操作工具），`gemini-helium-high` 独占实际操作及唯一写入者职责；综合独审维持 `UNASSIGNED`。
+- **新增命令执行要求**　（1）当前已是 PowerShell 5.1 时直接使用原生指令；（2）禁止不必要的 `powershell.exe -Command` 嵌套调用，尤其禁止包含 PowerShell 变量的双引号嵌套命令；（3）UUID 使用内置 `.NET Guid.NewGuid()` 生成，在当前会话内完成全量 `.meta` 查重，须确认两个 UUID 彼此不同、无碰撞、扫描完整且无读取错误；（4）执行前静态检查变量展开、引号、特殊字符、参数绑定及退出码语义；（5）复杂命令优先拆解为清晰原生步骤；（6）不修改全局环境、不安装额外依赖、不猜测工具路径、不改变 Git 配置。
+- **原稿、预算与禁止事项**　若 UI-001 `01`、`06` 此前仅查看拼接对照图，须在实施前补看原始 PNG。维持 `B5-A-TASK-01 §2–§4` 全部范围、白名单、验收标准（`B5-A-01`～`06`）、剩余全部预算及禁止事项：先 Neon 静态复核再固定并推送新候选、独立远端读回后再正式验证；完成四目标各 1 次构建与完整校验、微信开发者工具及隔离 Web 四尺寸/比例（`320×568`、`360×640`、`430×900`、`951:2048`）实测；交付 `B5-A-REPORT.md`、`evidence/b5-a/`、`SHA256SUMS.txt`、`DELIVERY-B5-A-01` 并复算远端 blob SHA-256。禁止世界地图、钓具页结构重构、R3、综合独审、冻结、合并、tag、真机调试、上传、分发、发布；`BE-010` 继续暂停；无需离线包；交付即停。
+
+## HANDOFF-B5-A-02 · 2026-12-29 08:32+08:00（第二次停机后正式恢复接手登记）
+
+- **恢复核验结果**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，枚举 45 个远端 heads，核实 `origin/dev/fe-ui-002` = `c244192e8056f31dc9d124ff9073e8259263b103`（唯一父 `bf8c3fe08b0cb551b965ab2273c20ffe5b8c4727`）。规范工作区 `status` 干净、`0/0` 同步、`stash list` 为空，未触碰任何隔离 Git 工作树。
+- **引用确认与分工**　直接引用 `B5-A-AUTH-03` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。原机 Antigravity 会话 `c62354b0-05da-4c37-8036-50519fb4dde5`，双阶段维持 `gemini-4-neon-high`（规划/UI 设计/静态复核）与 `gemini-helium-high`（唯一执行写入者），综合独审 `UNASSIGNED`。
+- **剩余预算与后续**　正式 `tsc` `0/1`、原八组自动化各 `0/1`、新增 B5-A 专项测试 `0/1`、`wx-v1-dev` / `web-mobile-fe003-dev` / `web-mobile` / `wechatgame` 构建及校验各 `0/1`、Web 及微信四尺寸实测 `NOT_RUN`。本笔提交、推送并独立远端读回通过后，先补看 UI-001 `01`/`06` 原始 PNG，再以原生 PowerShell 5.1 生成并查重 `b5a` 新 UUID，继续阶段 2 白名单实现并交 Neon 静态复核。
