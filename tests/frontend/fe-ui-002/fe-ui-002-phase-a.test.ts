@@ -5,8 +5,9 @@
  * 1. All `resources/ui/home-v2/**` PNGs and Cocos `.meta` files (PNG header, unique UUIDs, exact dims, no JSON/non-asset files).
  * 2. UI-R01..04 compliance and zero forbidden dev/hidden tokens in modified/new home UI files.
  * 3. Real `MainGameShellView` + `FishingMainPanel` instantiation with real BE-009 controller:
- *    - V1 chrome active on `home` route (`MainBottomNavSkirt`, `NavDivider_*`, `HeaderLvXpRing`, vertical `TopUtilityRow`)
- *    - 100% restored to original FE-UI-001 shared chrome when navigating to `warehouse`/`gear`/`shop`/`collection`
+ *    - V1 chrome active on `home` route (`NavDivider_*`, `HeaderLvXpRing`, vertical `TopUtilityRow`)
+ *    - `MainBottomNavSkirt` provides unified full-screen bottom safe-area fill across all 5 primary routes (B5-A-02)
+ *    - Home-exclusive decorations (`NavDivider_*`, `HeaderLvXpRing`, vertical `TopUtilityRow`) restored to FE-UI-001 shared chrome on `warehouse`/`gear`/`shop`/`collection`
  *    - Cleanly re-activated upon returning to `home`
  *    - Idempotent Start/Stop clicks without duplicate dispatch or errors
  */
@@ -14,7 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { Button, Layout, Node, SpriteFrame } from 'cc';
+import { BlockInputEvents, Button, Layout, Node, Sprite, SpriteFrame, UITransform } from 'cc';
 import {
   computeShellResponsiveMetrics,
   readPlatformCapsuleRect,
@@ -170,31 +171,62 @@ describe('FE-UI-002 Phase A — V1 Fishing Home Restoration Verification', () =>
       { enableAutoTicker: false, initialViewport: { visibleWidth: 430, visibleHeight: 900 } }
     );
 
+    const navBar = findNode(shell.node, 'MainBottomNav');
     const skirt = findNode(shell.node, 'MainBottomNavSkirt');
     const div0 = findNode(shell.node, 'NavDivider_0');
     const xpRing = findNode(shell.node, 'HeaderLvXpRing');
     const utilRow = findNode(shell.node, 'TopUtilityRow');
-    assert.ok(skirt && div0 && xpRing && utilRow);
+    assert.ok(navBar && skirt && div0 && xpRing && utilRow);
+    const navTf = navBar.getComponent(UITransform);
+    const skirtTf = skirt.getComponent(UITransform);
+    const skirtSprite = skirt.getComponent(Sprite);
+    assert.ok(navTf && skirtTf && skirtSprite);
 
-    // 1. Initial route is home -> V2 chrome active
+    const assertSkirtGeometry = (label: string) => {
+      assert.equal(skirt.active, true, `${label}: MainBottomNavSkirt must stay active when bottom fill is required`);
+      assert.equal(skirtSprite.color.a, 255, `${label}: MainBottomNavSkirt must be opaque`);
+      assert.ok(
+        shell.node.children.indexOf(skirt) < shell.node.children.indexOf(navBar),
+        `${label}: MainBottomNavSkirt must render behind MainBottomNav`
+      );
+      const navBottom = navBar.position.y - navTf.height / 2;
+      const navTop = navBar.position.y + navTf.height / 2;
+      const skirtBottom = skirt.position.y - skirtTf.height / 2;
+      const skirtTop = skirt.position.y + skirtTf.height / 2;
+      assert.ok(skirtTop >= navBottom - 0.5, `${label}: gap between skirt (${skirtTop}) and navBar (${navBottom})`);
+      assert.equal(skirt.getComponent(BlockInputEvents), null, `${label}: MainBottomNavSkirt must not intercept input`);
+      assert.ok(skirtTop <= navTop - 0.5, `${label}: skirt (${skirtTop}) protrudes above MainBottomNav top (${navTop})`);
+      assert.ok(skirtBottom <= -640 + 0.5, `${label}: skirt bottom (${skirtBottom}) misses visible bottom (-640)`);
+    };
+
+    // 1. Initial route is home -> V2 chrome active & bottom skirt covers edge cleanly
+    const homeNavY = navBar.position.y;
     assert.equal(shell.getSnapshot().route, 'home');
-    assert.equal(skirt.active, true);
+    assertSkirtGeometry('home');
     assert.equal(div0.active, true);
     assert.equal(xpRing.active, true);
     assert.equal(utilRow.getComponent(Layout)?.type, Layout.Type.VERTICAL);
 
-    // 2. Navigate away to warehouse -> original FE-UI-001 shared chrome restored
+    // 2. Navigate away to warehouse -> home-exclusive chrome restored, unified B5-A-02 bottom bar & skirt preserved
     shell.navigateTo('warehouse');
     assert.equal(shell.getSnapshot().route, 'warehouse');
-    assert.equal(skirt.active, false);
+    assert.ok(
+      Math.abs(navBar.position.y - homeNavY) <= 0.01,
+      `warehouse: navBar Y drifted from home (${homeNavY} vs ${navBar.position.y})`
+    );
+    assertSkirtGeometry('warehouse');
     assert.equal(div0.active, false);
     assert.equal(xpRing.active, false);
     assert.equal(utilRow.getComponent(Layout)?.type, Layout.Type.HORIZONTAL);
 
-    // 3. Navigate back to home -> V2 chrome re-applied
+    // 3. Navigate back to home -> V2 chrome re-applied & navBar Y unchanged
     shell.navigateTo('home');
     assert.equal(shell.getSnapshot().route, 'home');
-    assert.equal(skirt.active, true);
+    assert.ok(
+      Math.abs(navBar.position.y - homeNavY) <= 0.01,
+      `home return: navBar Y drifted (${homeNavY} vs ${navBar.position.y})`
+    );
+    assertSkirtGeometry('home-return');
     assert.equal(div0.active, true);
     assert.equal(xpRing.active, true);
 

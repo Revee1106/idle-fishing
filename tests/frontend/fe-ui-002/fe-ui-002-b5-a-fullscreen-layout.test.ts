@@ -18,12 +18,16 @@
  *   same-save fishing -> hide/show -> welcome read/ack/reopen (zero double credit),
  *   delete cancel rejects stale token, policy draft leave-page safety, and global uniqueness
  *   of new `b5a` `.meta` UUIDs.
+ * - B5-A-T05 (AUTH-04 §六 Negative Tests): Disposable real `MainGameShellView` fault-injection
+ *   checks proving the independent bottom-bar/skirt validator catches hidden skirt,
+ *   skirt-nav gap, uncovered bottom edge, nav vertical drift, clickable-UI occlusion,
+ *   and safe-area encroachment.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { BlockInputEvents, Button, Node, SpriteFrame, view } from 'cc';
+import { BlockInputEvents, Button, Layout, Node, Sprite, SpriteFrame, UITransform, view } from 'cc';
 import type {
   ApplicationApi,
   CommandEnvelope,
@@ -267,6 +271,166 @@ function makeVisibleCanvasRect(visW: number, visH: number): Rect2D {
   return makeRect(0, 0, visW, visH);
 }
 
+const PRIMARY_NAV_BUTTON_NAMES = [
+  'NavBtn_home',
+  'NavBtn_warehouse',
+  'NavBtn_gear',
+  'NavBtn_shop',
+  'NavBtn_collection',
+] as const;
+
+/**
+ * Independent node-tree geometry reader in true visible Canvas coordinates.
+ * Walks from `target` up through `shellRoot` using raw Cocos `position`, `scale`,
+ * and `UITransform` without calling `shell.getB5ALayoutDiagnostics()`.
+ */
+function getNodeRectInCanvas(shellRoot: Node, target: Node): Rect2D {
+  const tf = target.getComponent(UITransform);
+  assert.ok(tf, `missing UITransform on ${target.name}`);
+  const chain: Node[] = [];
+  let cur: Node | null = target;
+  while (cur) {
+    chain.push(cur);
+    if (cur === shellRoot) break;
+    cur = cur.parent;
+  }
+  chain.reverse();
+  let cx = 0;
+  let cy = 0;
+  let sx = 1;
+  let sy = 1;
+  for (const n of chain) {
+    cx += n.position.x * sx;
+    cy += n.position.y * sy;
+    sx *= n.scale.x;
+    sy *= n.scale.y;
+  }
+  return makeRect(cx, cy, tf.width * Math.abs(sx), tf.height * Math.abs(sy));
+}
+
+function assertIndependentBottomBarAndSkirt(
+  shell: MainGameShellView,
+  profile: ViewportProfile,
+  route: 'home' | 'warehouse' | 'gear' | 'shop' | 'collection',
+  baselineNavRect: Rect2D | null
+): Rect2D {
+  const navBar = findNode(shell.node, 'MainBottomNav');
+  const navRow = findNode(shell.node, 'NavRow');
+  const navBorder = findNode(shell.node, 'MainBottomNavTopBorder');
+  const skirt = findNode(shell.node, 'MainBottomNavSkirt');
+  const xpRing = findNode(shell.node, 'HeaderLvXpRing');
+  const utilRow = findNode(shell.node, 'TopUtilityRow');
+  const panelHost = findNode(shell.node, 'PanelHost');
+  assert.ok(navBar && navRow && navBorder && skirt && xpRing && utilRow && panelHost, `${profile.name}/${route}: missing shell nodes`);
+
+  const skirtSprite = skirt.getComponent(Sprite);
+  const utilLayout = utilRow.getComponent(Layout);
+  assert.ok(skirtSprite && utilLayout, `${profile.name}/${route}: missing Sprite/Layout components`);
+
+  const navRect = getNodeRectInCanvas(shell.node, navBar);
+  const navRowRect = getNodeRectInCanvas(shell.node, navRow);
+  const skirtRect = getNodeRectInCanvas(shell.node, skirt);
+  const panelRect = getNodeRectInCanvas(shell.node, panelHost);
+
+  const visibleLeftCanvas = -profile.visW / 2;
+  const visibleRightCanvas = profile.visW / 2;
+  const visibleBottomCanvas = -profile.visH / 2;
+  const sy = profile.visH / profile.cssH;
+  const safeBottomCanvas = visibleBottomCanvas + profile.safe.bottom * sy;
+
+  // 1. Unified 5-page bottom bar anchor (<= 0.01 px drift)
+  if (baselineNavRect) {
+    if (
+      Math.abs(navRect.bottom - baselineNavRect.bottom) > 0.01 ||
+      Math.abs(navRect.top - baselineNavRect.top) > 0.01 ||
+      Math.abs(navRect.centerY - baselineNavRect.centerY) > 0.01
+    ) {
+      throw new Error(
+        `NAV_VERTICAL_DRIFT: ${profile.name}/${route} navBar drifted (${baselineNavRect.centerY} vs ${navRect.centerY})`
+      );
+    }
+  }
+
+  // 2. Bottom nav & all 5 NavBtn_* stay above bottom gesture safe area
+  if (navRect.bottom < safeBottomCanvas - 0.5) {
+    throw new Error(
+      `NAV_ENCROACHES_SAFE_BOTTOM: ${profile.name}/${route} navBottom=${navRect.bottom} < safeBottom=${safeBottomCanvas}`
+    );
+  }
+  for (const btnName of PRIMARY_NAV_BUTTON_NAMES) {
+    const btnNode = findNode(navRow, btnName);
+    assert.ok(btnNode, `${profile.name}/${route}: missing ${btnName}`);
+    const btnRect = getNodeRectInCanvas(shell.node, btnNode);
+    if (btnRect.bottom < safeBottomCanvas - 0.5) {
+      throw new Error(
+        `NAV_ENCROACHES_SAFE_BOTTOM: ${profile.name}/${route} ${btnName}.bottom=${btnRect.bottom} < safeBottom=${safeBottomCanvas}`
+      );
+    }
+  }
+
+  // 3. Bottom fill skirt behavior (fill required vs not required) & zero occlusion
+  const fillRequired = navRect.bottom > visibleBottomCanvas - 2;
+  if (fillRequired) {
+    if (!skirt.active || skirtSprite.color.a !== 255) {
+      throw new Error(
+        `HIDDEN_SKIRT_WHEN_FILL_REQUIRED: ${profile.name}/${route} active=${skirt.active} alpha=${skirtSprite.color.a}`
+      );
+    }
+    assert.ok(
+      shell.node.children.indexOf(skirt) < shell.node.children.indexOf(navBar),
+      `${profile.name}/${route}: MainBottomNavSkirt must render behind MainBottomNav`
+    );
+    if (skirtRect.top < navRect.bottom - 0.5) {
+      throw new Error(
+        `SKIRT_NAV_GAP: ${profile.name}/${route} skirtTop=${skirtRect.top} < navBottom=${navRect.bottom}`
+      );
+    }
+    if (skirtRect.bottom > visibleBottomCanvas + 0.5) {
+      throw new Error(
+        `SKIRT_BOTTOM_UNCOVERED: ${profile.name}/${route} skirtBottom=${skirtRect.bottom} > visibleBottom=${visibleBottomCanvas}`
+      );
+    }
+    if (skirtRect.left > visibleLeftCanvas + 0.5 || skirtRect.right < visibleRightCanvas - 0.5) {
+      throw new Error(
+        `SKIRT_WIDTH_UNCOVERED: ${profile.name}/${route} [${skirtRect.left}, ${skirtRect.right}] misses [${visibleLeftCanvas}, ${visibleRightCanvas}]`
+      );
+    }
+  }
+
+  // Skirt must never occlude clickable NavRow or panelHost whether fill is required or not
+  if (skirt.active) {
+    if (
+      shell.node.children.indexOf(skirt) >= shell.node.children.indexOf(navBar) ||
+      Boolean(skirt.getComponent(BlockInputEvents)) ||
+      Boolean(skirt.getComponent(Button)) ||
+      skirtRect.top > navRect.top - 0.5 ||
+      (route !== 'home' && skirtRect.top > panelRect.bottom + 0.5) ||
+      (navRect.bottom - visibleBottomCanvas >= 30 && skirtRect.top > navRowRect.bottom + 0.5)
+    ) {
+      throw new Error(
+        `SKIRT_OCCLUDES_CLICKABLE_UI: ${profile.name}/${route} skirtTop=${skirtRect.top} navTop=${navRect.top} navRowBottom=${navRowRect.bottom} panelBottom=${panelRect.bottom}`
+      );
+    }
+  }
+
+  // 4. Home-exclusive chrome strictly isolated from non-home routes
+  const isHome = route === 'home';
+  assert.equal(xpRing.active, isHome, `${profile.name}/${route}: HeaderLvXpRing active mismatch`);
+  assert.equal(navBorder.active, !isHome, `${profile.name}/${route}: MainBottomNavTopBorder active mismatch`);
+  assert.equal(
+    utilLayout.type,
+    isHome ? Layout.Type.VERTICAL : Layout.Type.HORIZONTAL,
+    `${profile.name}/${route}: TopUtilityRow layout mismatch`
+  );
+  for (let i = 0; i < 4; i += 1) {
+    const div = findNode(navBar, `NavDivider_${i}`);
+    assert.ok(div, `${profile.name}/${route}: missing NavDivider_${i}`);
+    assert.equal(div.active, isHome, `${profile.name}/${route}: NavDivider_${i} active mismatch`);
+  }
+
+  return navRect;
+}
+
 function collectFiles(dir: string, suffix: string): string[] {
   const out: string[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -348,15 +512,29 @@ describe('FE-UI-002 B5-A Fullscreen, Safe-Area, Capsule & Tab Layout Suite', () 
   });
 
   it('B5-A-T02: Five primary pages share identical bottom nav Y, full-bleed cover, capsule clearance & resize recovery', async () => {
-    const primaryRoutes = ['home', 'warehouse', 'gear', 'shop', 'collection', 'home'] as const;
+    const primaryRoutes = [
+      'home',
+      'warehouse',
+      'gear',
+      'shop',
+      'collection',
+      'home',
+      'collection',
+      'warehouse',
+      'home',
+    ] as const;
     for (const p of VIEWPORT_PROFILES) {
       const env = await createMemoryShellEnv(p);
       try {
         const visRect = makeVisibleCanvasRect(p.visW, p.visH);
         const navSnapshots: Rect2D[] = [];
+        let baselineIndepNav: Rect2D | null = null;
 
         for (const rt of primaryRoutes) {
           env.router.navigate(rt);
+          const indepNav = assertIndependentBottomBarAndSkirt(env.shell, p, rt, baselineIndepNav);
+          if (!baselineIndepNav) baselineIndepNav = indepNav;
+
           const d = env.shell.getB5ALayoutDiagnostics();
           const r = d.rectsInCanvas;
           assert.ok(r.navBar && r.mainBg && r.headerBackdrop, `${p.name}/${rt}: missing core layout nodes`);
@@ -445,14 +623,21 @@ describe('FE-UI-002 B5-A Fullscreen, Safe-Area, Capsule & Tab Layout Suite', () 
           );
         }
 
-        // Dynamic viewport resize & restore test
+        // Dynamic viewport resize & restore round-trip across compact, tall, standard, and restored ratios
         const beforeResize = env.shell.getB5ALayoutDiagnostics().rectsInCanvas.navBar;
-        withMockVisibleSize(720, 1280, () => {
-          env.shell.applyViewport({ visibleWidth: 360, visibleHeight: 640 }, { top: 0, bottom: 0, left: 0, right: 0 });
-        });
-        withMockVisibleSize(p.visW, p.visH, () => {
-          env.shell.applyViewport({ visibleWidth: p.cssW, visibleHeight: p.cssH }, p.safe);
-        });
+        const resizeStops = [
+          VIEWPORT_PROFILES[0],
+          VIEWPORT_PROFILES[3],
+          VIEWPORT_PROFILES[1],
+          VIEWPORT_PROFILES[2],
+          p,
+        ] as const;
+        for (const stop of resizeStops) {
+          withMockVisibleSize(stop.visW, stop.visH, () => {
+            env.shell.applyViewport({ visibleWidth: stop.cssW, visibleHeight: stop.cssH }, stop.safe);
+          });
+          assertIndependentBottomBarAndSkirt(env.shell, stop, 'home', null);
+        }
         const afterRestore = env.shell.getB5ALayoutDiagnostics().rectsInCanvas.navBar;
         assert.ok(
           Math.abs(afterRestore.centerY - beforeResize.centerY) <= 0.01,
@@ -694,6 +879,88 @@ describe('FE-UI-002 B5-A Fullscreen, Safe-Area, Capsule & Tab Layout Suite', () 
       }
       assert.ok(metas.some((m) => m.endsWith(path.join('panels', 'b5a.meta'))));
       assert.ok(metas.some((m) => m.endsWith(path.join('b5a', 'FullscreenLayoutSpec.ts.meta'))));
+    } finally {
+      env.shell.dispose();
+      env.controller.destroy();
+      env.router.destroy();
+    }
+  });
+
+  it('B5-A-T05: Independent bottom-bar/skirt validator rejects injected layout defects on real nodes', async () => {
+    const profile = VIEWPORT_PROFILES[3]; // 951x2048 real phone deep capsule with nonzero safe bottom
+    const env = await createMemoryShellEnv(profile);
+    try {
+      env.router.navigate('warehouse');
+      const baselineNav = assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', null);
+
+      const navBar = findNode(env.shell.node, 'MainBottomNav')!;
+      const skirt = findNode(env.shell.node, 'MainBottomNavSkirt')!;
+      const skirtTf = skirt.getComponent(UITransform)!;
+      const origNavPos = { x: navBar.position.x, y: navBar.position.y, z: navBar.position.z };
+      const origSkirtPos = { x: skirt.position.x, y: skirt.position.y, z: skirt.position.z };
+      const origSkirtSize = { w: skirtTf.width, h: skirtTf.height };
+      const origSkirtActive = skirt.active;
+
+      const reset = () => {
+        navBar.setPosition(origNavPos.x, origNavPos.y, origNavPos.z);
+        skirt.setPosition(origSkirtPos.x, origSkirtPos.y, origSkirtPos.z);
+        skirtTf.setContentSize(origSkirtSize.w, origSkirtSize.h);
+        skirt.active = origSkirtActive;
+      };
+
+      // 1. Hidden skirt when bottom fill is required
+      skirt.active = false;
+      assert.throws(
+        () => assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', baselineNav),
+        /HIDDEN_SKIRT_WHEN_FILL_REQUIRED/
+      );
+      reset();
+
+      // 2. Vertical gap between skirt top and navBar bottom
+      skirtTf.setContentSize(origSkirtSize.w, Math.max(10, origSkirtSize.h - 30));
+      skirt.setPosition(origSkirtPos.x, origSkirtPos.y - 15, origSkirtPos.z);
+      assert.throws(
+        () => assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', baselineNav),
+        /SKIRT_NAV_GAP/
+      );
+      reset();
+
+      // 3. Skirt stops short of visible bottom edge
+      skirtTf.setContentSize(origSkirtSize.w, Math.max(10, origSkirtSize.h - 40));
+      skirt.setPosition(origSkirtPos.x, origSkirtPos.y + 20, origSkirtPos.z);
+      assert.throws(
+        () => assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', baselineNav),
+        /SKIRT_BOTTOM_UNCOVERED/
+      );
+      reset();
+
+      // 4. Bottom nav Y drift across routes
+      navBar.setPosition(origNavPos.x, origNavPos.y + 2, origNavPos.z);
+      assert.throws(
+        () => assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', baselineNav),
+        /NAV_VERTICAL_DRIFT/
+      );
+      reset();
+
+      // 5. Skirt extends upward and occludes clickable NavRow / panelHost
+      skirtTf.setContentSize(origSkirtSize.w, origSkirtSize.h + 240);
+      skirt.setPosition(origSkirtPos.x, origSkirtPos.y + 120, origSkirtPos.z);
+      assert.throws(
+        () => assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', baselineNav),
+        /SKIRT_OCCLUDES_CLICKABLE_UI/
+      );
+      reset();
+
+      // 6. Bottom nav drops below bottom gesture safe area
+      navBar.setPosition(origNavPos.x, origNavPos.y - 60, origNavPos.z);
+      assert.throws(
+        () => assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', null),
+        /NAV_ENCROACHES_SAFE_BOTTOM/
+      );
+      reset();
+
+      // Sanity check after restoring nodes: validator passes again
+      assertIndependentBottomBarAndSkirt(env.shell, profile, 'warehouse', baselineNav);
     } finally {
       env.shell.dispose();
       env.controller.destroy();
