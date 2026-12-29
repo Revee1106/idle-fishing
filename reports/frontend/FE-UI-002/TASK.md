@@ -3665,3 +3665,26 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **恢复核验结果**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，枚举 45 个远端 heads，核实 `origin/dev/fe-ui-002` = `c244192e8056f31dc9d124ff9073e8259263b103`（唯一父 `bf8c3fe08b0cb551b965ab2273c20ffe5b8c4727`）。规范工作区 `status` 干净、`0/0` 同步、`stash list` 为空，未触碰任何隔离 Git 工作树。
 - **引用确认与分工**　直接引用 `B5-A-AUTH-03` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。原机 Antigravity 会话 `c62354b0-05da-4c37-8036-50519fb4dde5`，双阶段维持 `gemini-4-neon-high`（规划/UI 设计/静态复核）与 `gemini-helium-high`（唯一执行写入者），综合独审 `UNASSIGNED`。
 - **剩余预算与后续**　正式 `tsc` `0/1`、原八组自动化各 `0/1`、新增 B5-A 专项测试 `0/1`、`wx-v1-dev` / `web-mobile-fe003-dev` / `web-mobile` / `wechatgame` 构建及校验各 `0/1`、Web 及微信四尺寸实测 `NOT_RUN`。本笔提交、推送并独立远端读回通过后，先补看 UI-001 `01`/`06` 原始 PNG，再以原生 PowerShell 5.1 生成并查重 `b5a` 新 UUID，继续阶段 2 白名单实现并交 Neon 静态复核。
+
+## B5-A-BLOCK-03 · 2026-12-29（阶段 3 第 5 条 Phase A 测试断言失败停报，具体时分 UNKNOWN）
+
+- **历史保留与候选**　完整保留 `B5-A-BLOCK-01`、16:03 `git fetch` TLS 失败、`B5-A-BLOCK-02` 全部历史。固定源码及测试候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645`（唯一父 `116e3c92ceccd48b1e2577d70e4de9e84316e455`，UI-001 `01`/`05`/`06`/`08` 原图已直看，`b5a` 新 UUID 345 份 `.meta` 查重 `COLLISIONS=0`）。
+- **已消耗预算与原始日志保全**　均在 `27b64318` 上串行执行（日志留存于仓库外 `b5-a/logs/`，指纹已保全）：
+  - `01-tsc`（`1/1`）：**PASS**，`exit 0`，`274` 文件，`out=22273 B`（`e963c1869b3831008270881b97bedb2ef0a6ce1b62d65f9b75871ca8b1b6497c`），`err=0 B`。
+  - `02-b5-a-tests`（`1/1`）：**PASS**（`4/4`），`exit 0`，`out=1473 B`（`18f7dd1ae91cd94ecb2a8ace8fa096723dbd9c17a14f60bb7f62e489a10c99e7`），`err=0 B`。
+  - `03-b4-r1-tests`（`1/1`）：**PASS**（`7/7`），`exit 0`，`out=2140 B`（`62a4bd3c8e08cabedd61286ee6bdadf3067ff9c79c3a719dd5dad400882ecb85`），`err=0 B`。
+  - `04-fe-ui-001-tests`（`1/1`）：**PASS**（`33/33`），`exit 0`，`out=6511 B`（`781f0b558ada3bb6421a20e2c332646790ae9eafabc32bb7ab79fcbcfe8e2d63`），`err=0 B`。
+  - `05-fe-ui-002-phase-a-tests`（`1/1`）：**FAIL**（`2/3 pass, 1 fail`），`exit 1`，`out=2131 B`（`e9895a9176f767dce6808a35af1969f25eea22f0015e09f6cf8b331573e9fde5`），`err=0 B`。
+- **首错与现场**　失败用例 `A04/A06: Home V2 chrome toggles cleanly on home <-> secondary routes and Start/Stop clicks are idempotent`，报错 `AssertionError: true !== false` at `.compiled/.../fe-ui-002-phase-a.test.js:158:16`（编译产物留存，`11375 B`，SHA-256 `3658c5e080df8923195feedae06a6965620f9df730b582b262df203603814b19`）。停机时未运行 B1/B2/B3/B4/FE-003（均 `0/1`），未运行四目标构建及校验（均 `0/1`），未运行 Web/微信四尺寸验证（`NOT_RUN`）。
+
+## B5-A-AUTH-04 · 2026-12-29 09:21+08:00（第三次停机续接授权与方案 B 测试扩权）
+
+- **负责人裁决与授权**　项目负责人接受第三次主控停机预审建议，批准采用方案 B：在只读确认失败原因仅属旧断言与 B5-A 新需求冲突且当前实现符合新需求后，定点更新 `tests/frontend/fe-ui-002/fe-ui-002-phase-a.test.ts` 中与 `MainBottomNavSkirt` 旧行为直接相关的断言及注释，并同步增强 `tests/frontend/fe-ui-002/fe-ui-002-b5-a-fullscreen-layout.test.ts`。保留当前全面屏实现作为待核候选，严禁为过测恢复旧布局、删断言、跳过用例或降标准。保留全部历史失败与原始日志，不追溯授权。
+- **基线、角色与当次确认**　规范分支 `dev/fe-ui-002`，唯一父提交 `27b64318e8b81334cc765ee3cf86f17f5e20d645`，原始源码基线 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`，`main` 恢复基准 `3845f911eab7eb7ee9e1163aa9ce63c12786900e`。负责人确认自 `27b64318` 至本次续接除本次停报、授权及登记外未同步事项 `NONE`；双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/设计判断/静态复核（禁操作终端及读写文件），`gemini-helium-high` 独占实际操作及唯一写入者；综合独审 `UNASSIGNED`。
+- **测试扩权白名单与新断言要求**　仅额外批准修改 `tests/frontend/fe-ui-002/fe-ui-002-phase-a.test.ts`（仅 `MainBottomNavSkirt` 旧行为直接相关断言及注释，保留全部其他断言）及同步增强 `tests/frontend/fe-ui-002/fe-ui-002-b5-a-fullscreen-layout.test.ts`；禁改游戏源码、其他既有测试、运行器、测试桩、配置、美术、构建链及正式校验器。新断言须基于独立视口/安全区/实际节点坐标及新需求建立，覆盖 9 项要求（五页底栏锚点一致、需补色时启用可见且全覆盖、禁仅检隐藏节点几何、底栏与补色层无空隙、底栏不侵占安全区、无需补色时不误遮挡、首页装饰不污染他页、往返与尺寸变化稳定、保留原三尺寸及 `951:2048` 长屏比例）及有效负向验证；禁止恒真、伪造或环境特判。
+- **复验预算与停报纪律**　先只读核查原始失败证据及 `.compiled` 第 158 行映射并交 Neon 审定；静态复核通过后提交推送新候选并核验相对 `27b64318` 游戏源码零改动。新候选独立日志目录额外批准各重跑 1 次：正式 `tsc`、B5-A 新专项、B4-R1 专项、FE-UI-001、FE-UI-002 Phase A；原未执行的 B1/B2/B3/B4/FE-003 维持原各 1 次预算；四目标构建及完整校验维持原各 1 次预算；禁止跨 SHA 拼证或覆盖原失败日志。其余 AUTH-03 命令纪律、禁止事项及停报条件全部保持。
+
+## HANDOFF-B5-A-03 · 2026-12-29 09:22+08:00（第三次停机后正式恢复接手登记）
+
+- **恢复核验与现场保全**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，枚举 45 个远端 heads，核实 `origin/dev/fe-ui-002` = `27b64318e8b81334cc765ee3cf86f17f5e20d645`（唯一父 `116e3c92ceccd48b1e2577d70e4de9e84316e455`），工作区干净、`0/0` 同步、无 stash、未触碰隔离工作树。10 份原始日志与留存 `.compiled/.../fe-ui-002-phase-a.test.js` SHA-256 均已只读记录（未运行任何测试入口）。
+- **引用确认与后续**　直接引用 `B5-A-AUTH-04` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`），双阶段分工维持不变。本笔单独提交、推送并独立远端读回通过后，只读核查 `fe-ui-002-phase-a.test.ts`、`run-fe-ui-002-tests.mjs` 及留存 `.compiled` 第 158 行，交 `gemini-4-neon-high` 审定根因与新断言方案。
