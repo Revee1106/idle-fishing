@@ -3774,3 +3774,21 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - **建议**：不手工补拷、不伪造记录；零源码/测试/构建链修改；申请仅对 `wx-v1-dev` 追加 **+1 次补建额度**（累计 2 次，全新独立运行目录，原失败目录 `run-20261229015337-91cbd1` 保留备查）。后续全部四目标构建与校验在激活环境后均显式重置 `$ErrorActionPreference = 'Continue'`（或以 `Start-Process -Wait -PassThru` 直接重定向 stdout/stderr）再调用 `node.exe`，避免复发。其余三目标维持原 `0/1` 额度。
   - **`verify.mjs` HEAD 关系限制（L122–129、L133–138 静态核实，未运行）**：`verify.mjs` 仅放行 `currentHead === recordedHead` 或仅修改 `reports/frontend/IF-WX-PLAYABLE-V1/` 的后代提交，**不放行**修改 `reports/frontend/FE-UI-002/TASK.md` 的后代提交。因此建议的 `+1` 补建须与 `verify.mjs` 在同一干净续接 HEAD 上成对完成（且在追加后续交付 `TASK.md` 提交前执行 `verify.mjs`），相对游戏源码 `27b64318` 及测试候选 `b0c2113a` 保持零改动。
 - **当前状态**：查因已完成，停机等待主控复核与项目负责人裁决。
+
+## OWNER-B5-A-PRECHECK-05 · 2026-12-29 10:23+08:00（第五次停机裁决与流程偏差保留）
+
+- **负责人裁决**　项目负责人接受第五次停机查因结论（`B5-A-DIAG-05`，类型 B，保留 Node 与 Cocos 原始退出码为 `UNKNOWN`）及主控复核建议。接受保留同候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc` 上已完成的 Stage C 自动化验证结果（`01-tsc` 274 文件零错误 + `90/90 PASS`），不重新运行 `tsc` 及 90 项自动化测试。
+- **历史与偏差保留**　完整保留全部历史停机、失败与证据缺口（含 `run-20261229015337-91cbd1` 原样留存、`.compiled-b5-a` `EVIDENCE_GAP`、Node/Cocos 退出码 `UNKNOWN`）。同时如实保留 `AUTH-06` 接手期间的一处流程偏差：执行 `git show ... | Select-Object -First 40` 读取 `PROJECT_CONTEXT.md` 时因截断管道提前关闭上游进程导致退出码 `1`，随后未经停报直接重跑无管道 `git show` 取得退出码 `0`。不删除历史、不追溯授权；自本笔起严禁继续使用可能提前关闭上游进程的截断管道读取 Git 原生命令输出。
+
+## B5-A-AUTH-07 · 2026-12-29 10:23+08:00（`wx-v1-dev` 补建授权、隔离构建树与执行改进要求）
+
+- **负责人当次确认与分工**　负责人确认自 `153fb9c1eac799d7baf776f503f6496babc1c5c9` 至本次续接，除本次裁决、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅负责规划、风险分析及静态复核（禁操作终端及读写文件），`gemini-helium-high` 独占全部实际操作、构建、验证、取证和 Git 交付（唯一写入者）。综合独审 `UNASSIGNED`。
+- **补建与剩余预算**　仅对 `wx-v1-dev` 额外增加 **1 次**补建额度（累计上限 `2` 次，当前已用 `1/2`，本次发起即 `2/2`，严禁第三次构建），使用全新仓库外独立运行根目录（原失败目录 `run-20261229015337-91cbd1` 保留不动）；`wx-v1-dev` 正式校验维持 `0/1`。仅在 `wx-v1-dev` 校验全部通过后，继续按序执行 `web-mobile-fe003-dev`、`web-mobile`、`wechatgame`（各构建 `0/1`、完整校验 `0/1`），保留正式 `PRODUCTION_UNBOUND` 保护。单目标构建上限 30 分钟，禁止自动重试。禁止重跑 Stage C 自动化，禁止跨 SHA 拼证。
+- **固定候选独立隔离构建树**　规范工作区负责治理登记与最终交付；批准在仓库外新建独立干净 detached Git worktree 精确检出 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`（参考 `TASK.md` L734 历史隔离方案，允许命令级 `-c core.autocrlf=false`，禁改持久 Git 配置），按锁文件独立执行 `npm ci`，禁止复用其他工作区可写缓存、`node_modules`、构建目录及运行时产物。必须核验候选 HEAD、索引、字节换行、锁文件、BE-009 冻结来源、工具链及四目标脚本对 detached HEAD 的兼容性；若出现输入不一致或来源无法确认立即停报。
+- **PowerShell 原生启动方式强制改进**　不得沿用发生中断的命令包装方式。优先采用 PowerShell 原生 `Start-Process` 配合核实的 `node.exe` 绝对路径及 `-Wait -PassThru -RedirectStandardOutput -RedirectStandardError -WindowStyle Hidden`，独立保存 stdout/stderr 并读取进程对象真实 `ExitCode`。禁全局忽略错误、禁 `2>&1` 混流、禁截断管道、禁因常规 stderr 警告误杀进程；保留全部真实错误与警告。发起正式构建前须经 `gemini-4-neon-high` 静态复核完整执行包装、路径、参数、日志捕获、退出码、超时及停止条件；禁止试构建。
+- **平台验收与交付范围**　四目标全部通过后继续 `B5-A-TASK-01` 全部 `B5-A-01`～`06` 验收（微信副本隔离流程 `T1`/`T2`/`T3`/`T3-POST`，隔离 Web 与微信开发者工具 `320×568`、`360×640`、`430×900`、`951:2048` 长屏比例，模拟/近似不冒充真机）。交付 `B5-A-REPORT.md`、`evidence/b5-a/`、纯 LF `SHA256SUMS.txt`、`DELIVERY-B5-A-01`，普通提交推送、独立远端读回并逐项复算远端 Git blob SHA-256。无需离线包；交付即停。禁改源码/测试/美术/正式配置/契约/构建链/校验器；禁启动世界地图、其他 B5 分段、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-06 · 2026-12-29 10:24+08:00（第五次停机后正式恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `153fb9c1eac799d7baf776f503f6496babc1c5c9`（唯一父 `ebd217c32faa99b2ba550ed606b0adba7f4f4f76`），固定源码及测试候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc` 与游戏源码候选 `27b64318e8b81334cc765ee3cf86f17f5e20d645` 均核验有效，工作区干净、`stash list` 为空。
+- **引用确认与后续**　直接引用 `B5-A-AUTH-07` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。本笔单独提交、推送并独立远端读回通过后，依次完成：detached-HEAD 兼容性只读核查 → 创建仓库外独立 detached worktree 并独立 `npm ci` 及字节/换行/工具链核验 → 提交完整 `Start-Process` 包装交 `gemini-4-neon-high` 静态复核 PASS → 正式发起 `wx-v1-dev` 补建 `2/2` 及后续验证。
