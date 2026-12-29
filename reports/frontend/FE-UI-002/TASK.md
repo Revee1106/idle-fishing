@@ -3864,3 +3864,46 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `e3cd4b876e15ea4585d0ba617ed243065e331dc1`（唯一父 `74c24fd6f46a96a18cb73d6b7938d4e17579fec1`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与后续**　直接引用 `B5-A-AUTH-09` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。本笔单独提交、推送并独立远端读回通过后，先只读重核 `task-4399`、全部目标进程与 Run 2 磁盘状态，交 `gemini-4-neon-high` 审定止损方案及 Run 3 有时限启动包装后方可实施止损与 `wx-v1-dev` 第 3 次补建。
+
+## B5-A-BLOCK-07 · 2026-12-29 12:42+08:00（AUTH-09 Run 2 止损回执及 Run 3 第七次停报记录）
+
+- **AUTH-09 Run 2 定向止损回执（已完成）**：
+  - **止损前重核（`2026-12-29 12:38:53 +08:00`）**：重新核实目标进程无 PID 复用，`run-20261229022805-4f1d02` 自 `10:30:03` 起无新写入活动。
+  - **人工终止对象**：`node.exe`（`PID=31716`，`2026-12-29 12:40:04 +08:00`，`wx-v1-dev-r2` 构建进程）；孤儿 `CocosCreator.exe --type=renderer`（`PID=4176`，`2026-12-29 12:40:18 +08:00`）。
+  - **随之自动退出对象**：`conhost.exe`（`PID=18816`）；`CocosCreator.exe --type=crashpad-handler`（`PID=9828`）；外层 `powershell.exe`（`PID=27684` / `task-4399`，`2026-12-29 12:40:19 +08:00`，退出码 `EXIT=-1` 人工终止，总耗时 `ELAPSED_MS=7934722` = `2h12m15s`）。
+  - **止损后核验**：全部 5 个相关 PID 均已退出、`LIVE_COCOS_COUNT=0`；`run-20261229022805-4f1d02` 原样保留未改（`output\` 不存在、`records\` 0 文件、`latest.json` 不存在）。
+  - **解锁后的 Run 2 外层日志指纹**：
+    - `build-logs-r2\01-wx-v1-dev-build.out.log`：`755 B`，末次写入 `2026-12-29 10:28:28 +08:00`，SHA-256 `ca0343207a7e7069555a2d8fa97f39d74c6fcac366530d3bcced1ce26d4e799b`。
+    - `build-logs-r2\01-wx-v1-dev-build.err.log`：`0 B`，SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`。
+- **Run 3（`wx-v1-dev` `3/3`）停机现场**：
+  - 任务 ID：`task-4569`；执行工作树：`<DETACHED_WT>`（精确 detached `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`）；运行目录：`--runs-root=<RUNS_ROOT>\wx-v1-dev-r3`；外层日志：`<RUNS_ROOT>\build-logs-r3\01-wx-v1-dev-build.{out,err}.log`。
+  - 构建额度：**`3/3`（已达上限，严禁第 4 次构建）**。
+  - 外层耗时：`89s`（`1m29s`）；`$p.WaitForExit(1800000)` 返回 `$true`。
+  - 外层 PowerShell 退出码：**`1`**；错误信息：`Process ExitCode is null`。
+  - **Node 真实退出码**：**`UNKNOWN`**；**Cocos 原始退出码**：**`UNKNOWN`**；正式校验（`verify.mjs`）：**`NOT_RUN`**（`0/1`）。
+  - **流程与复核疏漏保留**：本次 `Start-Process -NoNewWindow -PassThru` 包装及对应静态复核疏漏如实保留，不追溯授权。进程句柄未在退出前缓存（导致退出后 `$p.ExitCode` 为 `$null`）仅记为**待核/疑似根因**，在取得直接证据前不得认定为唯一已证实根因。
+  - **停机后动作**：严格按停报纪律立即停止，未进行任何日志/产物补读、重试或修补。
+
+## OWNER-B5-A-PRECHECK-08 · 2026-12-29 13:00+08:00（第七次停机预审裁决）
+
+- **负责人裁决**　项目负责人接受 `FE-UI-002-B5-A` 第七次主控停机预审建议，批准 **`B5-A-AUTH-10`**。
+- **核心约束**　**严禁第 4 次 `wx-v1-dev` 构建**。保留 Stage C 正式类型检查 `274` 文件零错误及 **`90/90 PASS`**（禁重跑），保留全部历史失败、超时、流程偏差、证据缺口及停机现场。
+- **当次确认与模型分工**　负责人确认自 `3db9ed850ae990410c294fc4653cae4fd5d2dda2` 至本次登记及原机续接，除本次停报、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅负责规划、查因分析、风险分析及静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、现场核查、验证、证据整理及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-10 · 2026-12-29 13:00+08:00（Run 3 只读查因、退出码恢复核验及条件分支授权）
+
+- **允许范围（§四～§六）**：
+  - **§四 Run 3 只读查因**：核查 `task-4569` 最终状态及活动进程；只读核查 `<RUNS_ROOT>\build-logs-r3\` 与 `<RUNS_ROOT>\wx-v1-dev-r3\`；核实 `<DETACHED_WT>` 工作树干净状态。
+  - **§五 合法只读退出码证据恢复**：在不提权、不修改系统审计策略的前提下，只读核查既有任务输出及已启用的 Windows 事件日志（`Security` 4688/4689 与 `Application` 1000/1001，严格限定时间窗并脱敏过滤，禁输出无关进程/用户名/SID/个人路径）。**严禁**从 `WaitForExit=true`、`buildStatus=PASS`、`SUCCESS` 日志文本、耗时或产物存在推断 `Node ExitCode = 0`；无独立可追溯 OS/宿主证据唯一绑定 Run 3 `node.exe` 且证明 `0` 时，必须保持 **`UNKNOWN`**。
+  - **§六 17 项只读对账**：不运行正式 `verify.mjs`，纯只读核对 `latest.json`、`build-record.json`、`syncExitCode`、BE-009、Cocos 日志、逐文件 1:1 数量/字节/SHA-256、独立复算 `bundleDigestSha256`、关键入口文件及 Run 1/Run 2 原样保留情况。
+- **条件分支（§七，须经 `gemini-4-neon-high` 审定并归档 `B5-A-DIAG-07` 后执行）**：
+  - **Case A**（合法恢复且独立可追溯证明 Node `ExitCode === 0` **且** 17/17 对账全通过）：推进 §八（仓库外新包装三用例自检 P01/P02/P03）→ §九（`wx-v1-dev` `verify.mjs` `0/1` → `web-mobile-fe003-dev`/`web-mobile`/`wechatgame` 各 `0/1` → `B5-A-01`～`06` Web 与微信四尺寸及 `T1`/`T2`/`T3`/`T3-POST`）→ §十（正式交付）。
+  - **Case B**（产物/记录/完整性齐备，**但 Node 真实 `ExitCode` 仍为 `UNKNOWN`**）：登记 `EVIDENCE_GAP`，保留全部产物，**不得宣称构建 PASS，不得执行 P01–P03 或 `verify.mjs`**，归档 `B5-A-DIAG-07` 后立即停止等待负责人/主控专项裁决。
+  - **Case C**（非零退出码、缺失记录、产物不全、源码异常或残留活动进程）：登记 `FAIL/BLOCKED` 并立即停止升级工具链问题。
+- **绝对禁止**　严禁第 4 次 `wx-v1-dev` 构建；严禁重跑 Stage C `tsc` 或 `90` 项自动化测试；严禁在 Case A 确认前运行 `verify.mjs` 或 P01–P03；严禁提权/改审计策略/手工补拷/伪造记录；严禁启动 B5-B、地图、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-09 · 2026-12-29 13:01+08:00（第七次停机后只读查因接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `3db9ed850ae990410c294fc4653cae4fd5d2dda2`（唯一父 `e3cd4b876e15ea4585d0ba617ed243065e331dc1`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-08` / `B5-A-AUTH-10` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。剩余预算：Stage C `tsc` + `90/90 PASS` 已完成验收（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、校验 `0/1`（`NOT_RUN`）；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验均 `0/1`（`NOT_RUN`）；平台实测 `NOT_RUN`。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，执行 `B5-A-AUTH-10` §四～§六纯只读查因与 17 项对账，随后交 `gemini-4-neon-high` 判定 Case A/B/C，审定前不写入 `B5-A-DIAG-07`、不运行 `verify.mjs` 或 P01–P03。
