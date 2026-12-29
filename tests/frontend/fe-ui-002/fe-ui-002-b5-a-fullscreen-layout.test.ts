@@ -320,8 +320,14 @@ function assertIndependentBottomBarAndSkirt(
   const skirt = findNode(shell.node, 'MainBottomNavSkirt');
   const xpRing = findNode(shell.node, 'HeaderLvXpRing');
   const utilRow = findNode(shell.node, 'TopUtilityRow');
-  const panelHost = findNode(shell.node, 'PanelHost');
-  assert.ok(navBar && navRow && navBorder && skirt && xpRing && utilRow && panelHost, `${profile.name}/${route}: missing shell nodes`);
+  const panelHost = findNode(shell.node, 'MainPanelHost');
+  assert.ok(navBar, `${profile.name}/${route}: missing shell node MainBottomNav`);
+  assert.ok(navRow, `${profile.name}/${route}: missing shell node NavRow`);
+  assert.ok(navBorder, `${profile.name}/${route}: missing shell node MainBottomNavTopBorder`);
+  assert.ok(skirt, `${profile.name}/${route}: missing shell node MainBottomNavSkirt`);
+  assert.ok(xpRing, `${profile.name}/${route}: missing shell node HeaderLvXpRing`);
+  assert.ok(utilRow, `${profile.name}/${route}: missing shell node TopUtilityRow`);
+  assert.ok(panelHost, `${profile.name}/${route}: missing shell node MainPanelHost`);
 
   const skirtSprite = skirt.getComponent(Sprite);
   const utilLayout = utilRow.getComponent(Layout);
