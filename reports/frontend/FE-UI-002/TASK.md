@@ -3814,3 +3814,36 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `95f5534461a9d1094a0967ec53e235a72bf30ca7`（唯一父 `153fb9c1eac799d7baf776f503f6496babc1c5c9`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与后续**　直接引用 `B5-A-AUTH-08` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。本笔单独提交、推送并独立远端读回通过后，进入 `task-4399` 状态、OS 进程树、双采样（如需）、日志/产物核查与只读 1:1 对账，不擅自杀进程，先交 `gemini-4-neon-high` 审定后再决定是否执行定向止损及归档 `B5-A-DIAG-06`。
+
+## B5-A-DIAG-06 · 2026-12-29 12:20+08:00（第六次停机超时只读查因结论与未实施止损说明）
+
+- **查因基线与零副作用声明**　基于 `74c24fd6f46a96a18cb73d6b7938d4e17579fec1`（固定候选 `b0c2113a`、独立 `<DETACHED_WT>` 工作区干净）执行纯只读现场取证与双采样（间隔 `86s`）。**零进程终止（`STOP_LOSS = NONE`）**、零源码/测试/美术/配置/构建链/环境修改、零重构建、零 `verify.mjs` 运行、零手工补拷、零记录补造。脱敏查因材料已经 `gemini-4-neon-high` 内部静态复核通过。
+- **双采样进程证据（已证实，`2026-12-29 12:16:52 +08:00` → `12:18:18 +08:00`，Δ=`86s`）**：
+  - `task-4399`：Antigravity 后台任务状态仍为 **`RUNNING`**（非 OS PID）。
+  - `PID=27684`（`PPID=8068`，`powershell.exe`，启动 `10:28:04`）：在 `Start-Process ... -Wait -PassThru` 等待；CPU_K `30156250→31093750`（`+0.094s`）、CPU_U `20937500→21250000`（`+0.031s`）；I/O 零变化（`104/2/289405/120`）。
+  - `PID=31716`（`PPID=27684`，`node.exe`，启动 `10:28:04`）：运行 `build.mjs --runs-root=<RUNS_ROOT>\wx-v1-dev-r2`；**CPU_K/U 零变化**（`10000000/6093750`）、**I/O 零变化**（`9200/11/206709851/5730271`），独占写锁 `01-wx-v1-dev-build.{out,err}.log`。
+  - `PID=18816`（`PPID=31716`，`conhost.exe`，启动 `10:28:04`）：CPU/I/O 零变化。
+  - `PID=9700`：已退出（**`GONE`**，原主 `CocosCreator.exe` PID）。
+  - `PID=9828`（`PPID=9700`，`<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe --type=crashpad-handler`，启动 `10:28:29`）：CPU/I/O 零变化（`156250/781250`、`55/54/8310/648`）。
+  - `PID=4176`（`PPID=9700`，`<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe --type=renderer --renderer-client-id=8`，启动 `10:30:03`）：**CPU_K `28848281250→29217343750`（`+36.91s`）、CPU_U `25142812500→25482343750`（`+33.95s`），86 秒内空转 `+70.86` CPU 秒（约 `82%` 单核），累计约 `5,470` CPU 秒；磁盘 I/O 零变化（`17/26/36264/5184`）**。系统内无其他 `CocosCreator.exe` 实例。
+- **磁盘与日志证据（已证实，运行目录 `run-20261229022805-4f1d02`，86s 内零变化）**：
+  - `build-logs-r2\01-wx-v1-dev-build.out.log`：`755 B`，创建 `10:28:04`、末次写入 `10:28:28`（因写锁未计哈希；共享只读确认停在 `Args: [...]`，即调用 `spawnSync(cocosExe, ...)` 前）。
+  - `build-logs-r2\01-wx-v1-dev-build.err.log`：`0 B`，`10:28:04`（被锁未计哈希）。
+  - `wx-v1-dev-r2\latest.json`：**`MISSING`（`False`）**。
+  - `logs\be009-sync.log`：`3,506 B`，`10:28:19`，SHA-256 `d093df0894f52526af94dba2114589bef8ca3d27a723e3585d78df57f136898a`（`CLEAN_SOURCE_BUILD`，160 文件，`combined=3353d7f4859fb780b06ecfa5082b434722ce42558b71e53ea7e2f4675173e0c9`）。
+  - `staging\build\wechatgame-v1-dev`：**`592` 文件 / `6,755,611 B`**，末次写入 **`10:30:03 +08:00`**。
+  - `staging\temp\builder\log\wechatgame2026-12-29 10-28.log`：`111,866 B`，`10:30:03 +08:00`，SHA-256 `4e4c35b1f37430c3b0811f3ece1ade13f42e2fc50d9f7e3d217a7febe36512b9`，`693` 行：`MissingClass=0`、`TypeError=0`、`FinishedIn=1`（`builder:build-project-total (32898ms)`、`build Task (wechatgame-v1-dev) Finished in (33 s)ms`）。
+  - `output\wechatgame-v1-dev`：**`DIR_EXISTS=False`**；`records\`：**`0` 文件**（`build-record.json` = `False`）；`<DETACHED_WT>` `git status --porcelain=v1` 干净。
+- **`AUTH-08 §七` 九问逐项回答（严格区分已证实 / 推断 / `UNKNOWN`）**：
+  1. `task-4399` 当前是否仍在运行：**是**（`RUNNING`）。
+  2. Node 与 Cocos 是否已经结束：**Node（`PID=31716`）未结束**（0 CPU/I/O 阻塞于 `spawnSync`）；**主 `CocosCreator.exe`（`PID=9700`）已结束（`GONE`）**；**孤儿辅助子进程 `PID=4176`（renderer，空转 ~82% CPU，0 I/O）与 `PID=9828`（crashpad-handler，闲置）仍存活**。
+  3. 外层等待超过 1800s 的真实原因：**高度强推断**：`PID=4176` / `PID=9828`（启动时间精确吻合 `10:28:29` 与 `10:30:03`，共享已退出父进程 `PID=9700`）继承了 `build.mjs` `spawnSync` 管道句柄且未随主进程退出，导致 `node.exe`（`PID=31716`）永久阻塞在 `spawnSync` EOF，外层 `Start-Process -Wait` 同步永久挂起（与 Run 1 的 PS 5.1 `$ErrorActionPreference='Stop'` 故障不同）。**待核假设（非已证实根因）**：Run 1 未使用 `-WindowStyle Hidden` 时 Cocos 主从进程于 `25.7s` 正常退净；Run 2 使用了 `Start-Process -WindowStyle Hidden`，随后在 `10:30:03` 出现孤儿 renderer 自旋。
+  4. 是否在 1800s 授权窗口内完成：**否**（`staging` 于 `10:30:03` 完成，耗时约 `118s`，但 `build.mjs` 未完成）。四层退出码：`task-4399` = `RUNNING`；PowerShell = `UNKNOWN`；Node = `UNKNOWN`；Cocos 原始 `res.status` = `UNKNOWN`。
+  5. `build-record.json` 与 `latest.json` 是否完整：**否**（均不存在）。
+  6. 实际产物与记录是否逐文件一致：**否**（`output\wechatgame-v1-dev` 不存在，无记录可对账）。
+  7. 是否实施了进程止损：**否（`STOP_LOSS = NONE`）**。理由：（a）实际构建进程 `node.exe`（`PID=31716`）仍存活，强制终止实际构建进程须负责人另行裁决；（b）仅终止 `PID=4176`/`9828` 可能解锁 `spawnSync` 并在超时近 2 小时后改动 Run 2 现场；（c）因 `PID=9700` 已退出，OS 已无 `9700 -> 31716` 活跃父子边。
+  8. 能否保留本次产物供后续正式校验：**否**（无 `output\`、无 `build-record.json`）。
+  9. 后续最小恢复方案及所需授权（**未执行，待裁决**）：
+     - **方案 A（推荐）**：负责人明确授权清理本次挂起现场（停止 `PID=4176`、`PID=9828` 及 `task-4399` 对应的 `PID=31716`/`27684` 以解除约 82% CPU 空转，原样保留 `run-20261229022805-4f1d02`），并仅对 `wx-v1-dev` 追加 **+1 次补建**（累计上限 `3`，新独立目录；保持 `b0c2113a` 不变、使用无 `-WindowStyle Hidden` 且仅在命令作用域内重置 `$ErrorActionPreference = 'Continue'`、带显式超时检测与单独 stdout/stderr 文件重定向的 `node` 启动方式）。其余三目标仍保留原 `0/1` 额度。
+     - **方案 B（备选）**：负责人明确授权仅定向停止 `PID=4176`、`PID=9828` 观察 `node.exe`（`PID=31716`）是否脱离阻塞完成退出（若完成后仍须如实记录超时与人工介入事实，不得冒充 1800s 内自然完成）。
+- **当前状态**：查因已归档，未实施任何止损或补建，等待主控与项目负责人裁决。
