@@ -3936,3 +3936,39 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - **供主控与项目负责人裁决之建议方案（均未执行）**：
     - **方案 1（推荐）**：负责人专项裁决保留外层 Node OS 退出码 `EVIDENCE_GAP`，基于 17/17 独立 1:1 只读产物对账与内部记录完整性，特批接受 Run 3（`run-20261229044049-4e3195`）进入 `§八`（采用原生 `.NET System.Diagnostics.Process` 预取句柄 + 异步流排空的仓库外三用例包装自检 P01/P02/P03）→ `§九`（`wx-v1-dev` 正式 `verify.mjs` `0/1` → 其余三目标各 `0/1` → `B5-A-01`～`06` Web/微信四尺寸与 `T1`/`T2`/`T3`/`T3-POST`）→ `§十` 正式交付。
     - **方案 2（备选）**：若负责人不同意豁免外层 Node OS 退出码 `EVIDENCE_GAP`，则先完成 `§八` P01/P02/P03 新包装自检，再另行特批 `wx-v1-dev` 第 4 次补建。
+
+## OWNER-B5-A-PRECHECK-09 · 2026-12-29 13:15+08:00（第七次停机查因裁决）
+
+- **负责人裁决**　项目负责人接受 `FE-UI-002-B5-A` 第七次停机查因（`B5-A-DIAG-07`，`Case B`）及主控复核建议，批准**方案 1** 与 **`B5-A-AUTH-11`**。**严禁第 4 次 `wx-v1-dev` 构建**；保留 Stage C 正式类型检查 `274` 文件零错误及 **`90/90 PASS`**（禁重跑）。
+- **当次确认与模型分工**　负责人确认自 `38c2bcc5fe536fde9b06820637a6be0af460b6c7` 至本次登记及原机续接，除本次裁决、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅负责规划、风险分析及内部静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、包装自检、正式验证、平台实测、证据归档及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+
+## B5-A-EG-01 · 2026-12-29 13:15+08:00（Run 3 缺失 Node OS 退出码之一次性专项例外裁决）
+
+- **裁决性质与范围**　项目负责人专项例外裁决：**仅解除** Run 3（`run-20261229044049-4e3195`）因缺失 Node OS 退出码对后续正式 `verify.mjs` 校验的阻塞；**不覆盖、不追溯修改** `AUTH-09`、`AUTH-10`、`B5-A-DIAG-07` 及任何历史记录；**不得扩展**至 `verify.mjs`、其余三个目标（`web-mobile-fe003-dev`、`web-mobile`、`wechatgame`）或其他任何项目任务。
+- **永久保留之真实状态（10 项）**：
+  - `task-4569 DONE`
+  - `PowerShell EXIT=1`
+  - `Process ExitCode is null`
+  - `Node OS EXIT=UNKNOWN`
+  - `Cocos raw EXIT=36`
+  - `syncExitCode=0`
+  - `内部 buildStatus=PASS`
+  - `静态检查 12/12 PASS`
+  - `只读对账 17/17 PASS`
+  - `文件指纹 592/592 MATCHED`（总字节 `6,755,613 B`，`bundleDigestSha256=3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c`，`build-record.json` SHA-256 `88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10`）
+- **硬性禁令与登记口径**　禁止推定或补写 `Node EXIT=0`；无需继续探测 Windows 审计日志；禁止为恢复历史退出码进行重新构建。若后续正式 `verify.mjs` 完整通过，本次 Run 3 产物允许登记为 **`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP`**，且必须同时保留外层包装 `FAIL` 与 `Node EXIT=UNKNOWN`。
+
+## B5-A-AUTH-11 · 2026-12-29 13:15+08:00（包装自检、Run 3 正式校验及剩余验收交付授权）
+
+- **§五 仓库外进程包装自检**：恢复 `AUTH-10 §八`，批准采用经 `gemini-4-neon-high` 静态复核通过并锁定 SHA-256 之原生 `.NET System.Diagnostics.Process` 包装实现（句柄预取、独立 stdout/stderr 并发排空、有时限等待、不吞错误、无 `2>&1`、无截断管道），依次运行 `P01`（stdout，退出码 `0`）、`P02`（stderr，退出码 `0`）、`P03`（预期负向，退出码 `7`）各 1 次；不加载业务/测试/构建脚本/Cocos，不消耗正式预算。
+- **§六 Run 3 正式校验**：`P01`～`P03` 全通过后，复核固定候选 `b0c2113a`、干净 `<DETACHED_WT>` 及 Run 3 原件连续性，在 `<DETACHED_WT>` 显式指定 `run-20261229044049-4e3195` 执行原正式 `verify.mjs` 1 次（`0/1`→`1/1`，禁自动重试）；须取得真实进程退出码 `0`、`positiveStatus=PASS`、`negativeControlsStatus=PASS`、`overallStatus=PASS`，逐项核实 `NEG-01`/`NEG-02`/`NEG-03` 均因预期原因拒绝，并复核原 `build-record.json`、`latest.json` 及输出产物未改动。
+- **§七 其余三正式目标**：按 `web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 顺序各构建 1 次、正式校验 1 次，独立目录、严格串行、单目标构建上限 `1800s`，必须取得真实 OS 退出码（`B5-A-EG-01` 不适用），保留 `PRODUCTION_UNBOUND`。
+- **§八 平台验收**：四目标全通过后执行原 `B5-A-01`～`06`（隔离 Web 与微信开发者工具 `320×568`、`360×640`、`430×900`、`951:2048` 及 `T1`/`T2`/`T3`/`T3-POST`）。
+- **§九 正式交付**：完成 `B5-A-REPORT.md`、`evidence/b5-a/`、纯 LF `SHA256SUMS.txt`、远端 Git blob SHA-256 逐项复算，再单独追加 `DELIVERY-B5-A-01` 并完成最终远端读回；无需离线包，交付即停。
+- **§十 停止纪律**：严禁第 4 次 `wx-v1-dev` 构建；严禁重跑 Stage C；严禁改源码/测试/美术/正式配置/构建链/验证器；除 `P03` 预期退出码 `7` 及正式校验器内部负向对照外，任何新非预期失败或非零退出立即首错停报；严禁启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-10 · 2026-12-29 13:16+08:00（B5-A-AUTH-11 恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `38c2bcc5fe536fde9b06820637a6be0af460b6c7`（唯一父 `ee9a5a66792869dbea96e23c9e919d3183316c74`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-09` / `B5-A-AUTH-11` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。剩余预算：Stage C `tsc` + `90/90 PASS` 已完成验收（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式校验 **`0/1`**（`NOT_RUN`）；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验均 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，写入并锁定经 Neon 静态复核通过之仓库外 `Invoke-ReliableProcess.ps1`，执行 `P01`/`P02`/`P03` 自检，通过后对 Run 3 执行正式 `verify.mjs`（`0/1`→`1/1`）。
