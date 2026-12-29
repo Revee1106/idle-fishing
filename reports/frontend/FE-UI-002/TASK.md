@@ -4119,3 +4119,23 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   9. 最小修复范围、责任归属及必要预算：零源码/脚本改动；归属命令调用与预检疏漏；仅需对现有 Run 3 追加 **1 次正式 `verify.mjs` 复验（`3/3`）**（`--out=...verify-report-r3.json`），硬指定 `<TOOLS_ROOT>\node-v24.20.0\node.exe`、子进程前置 `PATH` 含 `<TOOLS_ROOT>\node-v24.20.0` 并显式传入 `COCOS_CREATOR_EXE`（保留 `; exit $LASTEXITCODE`），预检硬断言 `node.exe` `ProductVersion=24.20.0` 及同目录 `npm.cmd` 存在；后续三个正式目标同等遵守。
   10. **无需**单独启动构建工具链专项。
 - **停机状态**：本轮未执行任何修复、重验、构建或测试；全部原件保留，现停机等待主控预审与项目负责人裁决。
+
+## OWNER-B5-A-PRECHECK-13 · 2026-12-29 14:15+08:00（第九次停机查因裁决）
+
+- **负责人裁决**　项目负责人接受 `B5-A-DIAG-09` `Case A` 结论及主控复核建议，批准 **`B5-A-AUTH-15`**，**仅对现有 Run 3 追加 1 次正式 `wx-v1-dev` `verify.mjs` 复验额度（累计上限 `3/3`）**，批准命令级工具链身份固定及一次轻量预检；严禁第 4 次 `wx-v1-dev` 构建及第 4 次正式校验；保留 Stage C 正式类型检查 `274` 文件零错误及 **`90/90 PASS`**（禁重跑）。
+- **历史保留与边界确认**　保留首次正式校验遗漏 Cocos 路径（`verify-report.json` `1d4c1e52...`）、第二次正式校验误用 Node `v26.15.1`（`verify-report-r2.json` `68981c44...`）、12 项预检未核实真实运行版本的执行偏差、两次正式校验 `FAIL` 及全部历史停机/授权/查因/证据缺口；维持 `B5-A-EG-01` 原专项例外（**仅限 Run 3 构建，不得扩展至本次正式复验和其他目标**）；不追溯授权，不覆盖历史。
+- **当次确认与模型分工**　负责人确认自 `1587c3758da5a948202da5bdee8fef4524fab8ed` 至本次登记及原机续接，除本次裁决、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/风险分析/完整静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、工具链核查、正式构建与验证、平台实测、证据归档及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-15 · 2026-12-29 14:15+08:00（固定工具链身份、Run 3 第三次正式校验及恢复交付授权）
+
+- **§四 固定工具链身份**：`Node v24.20.0`（`<TOOLS_ROOT>\node-v24.20.0\node.exe`，禁默认 PATH/裸 `node`）、`npm 11.4.2`（核实本机既有实际安装位置）、`TypeScript 5.9.3`、`Cocos Creator 3.8.8`（`<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe`，`80133498...11cb5`）；禁止重装或修改全局 PATH/持久配置。
+- **§五 轻量工具链身份预检**：正式复验前允许经锁定 `Invoke-ReliableProcess.ps1` 执行一次无业务工具身份核查（`process.execPath`、`process.version`、`npm --version`、`typescript` 版本、`tsc.js` SHA-256、`CocosCreator.exe` SHA-256、三份 `tsconfigHashes` 及子进程解析到的 Node/npm 路径）；不加载业务/构建/校验/同步模块，不启动 Cocos，不消耗正式预算，不重跑 `P01`～`P03`。
+- **§六～§八 Run 3 第三次正式校验（`3/3`）与通过条件**：经 Neon 静态复核通过之预检及完整调用参数后，使用固定 Node `v24.20.0`、命令级前置 `PATH`、显式 `COCOS_CREATOR_EXE`、锁定包装（`1c594b24...`）、`; exit $LASTEXITCODE`、`--out=...verify-report-r3.json` 及新日志 `04-wx-v1-dev-verify-r3.{out,err}.log` 执行 `verify.mjs`（`600s` 超时）；须满足 `REAL_EXIT_CODE=0`、PS `EXIT=0`、`TIMED_OUT=False`、`OUT_DRAINED=True`、`ERR_DRAINED=True`、`positiveStatus=PASS`、`negativeControlsStatus=PASS`、`overallStatus=PASS`、**`17/17` 正向全 PASS**（含 `node=v24.20.0`、`ts=5.9.3`、`cocos=3.8.8`、`exeShaMatch=true`、`be009_frozen_runtime_verified`、`repo_inputs_match_build_record`、`build_config_sha_match`），及 `NEG-01`/`02`/`03` 均 `rejected=true` 且 **`failureCount=1`**；复核原件与 `592/592` 输出未变后，允许按 `B5-A-EG-01` 登记 **`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP`**。
+- **§九～§十一 其余三目标、平台验收与交付**：全通过后直接沿用同一锁定工具链执行 `web-mobile-fe003-dev`、`web-mobile`、`wechatgame`（各构建 1 次上限 `1800s`、正式校验 1 次，保留 `PRODUCTION_UNBOUND`）；四目标全通过后执行 `B5-A-01`～`06` 平台验收（Web 与微信四尺寸及 `T1`/`T1-work`/`T2`/`T3`/`T3-POST`）并交付 `B5-A-REPORT.md`、`evidence/b5-a/`、纯 LF `SHA256SUMS.txt`、远端 Git blob 复算与独立 `DELIVERY-B5-A-01`。
+- **§十二 停止纪律**：严禁第 4 次构建、第 4 次正式校验、重跑 Stage C/`P01`～`P03`、改源码/测试/美术/配置/构建链/校验器；严禁启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。任何新非预期失败或身份不一致立即首错停报。
+
+## HANDOFF-B5-A-14 · 2026-12-29 14:16+08:00（B5-A-AUTH-15 恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `1587c3758da5a948202da5bdee8fef4524fab8ed`（唯一父 `b3cb83a3a7a6d6d66ce3bccc0fd508da0a7efbc1`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-13` / `B5-A-AUTH-15` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C `tsc` + `90/90 PASS` 保留（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`2/3`（剩余最后 1 次复验）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，只读发现并锁定 Node `v24.20.0` 与 `npm 11.4.2` 路径及指纹，执行一次无业务工具链身份预检，随后交 `gemini-4-neon-high` 静态复核通过后再发起 `wx-v1-dev` 第三次正式校验（`3/3`）。
