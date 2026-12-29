@@ -4139,3 +4139,56 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `1587c3758da5a948202da5bdee8fef4524fab8ed`（唯一父 `b3cb83a3a7a6d6d66ce3bccc0fd508da0a7efbc1`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-13` / `B5-A-AUTH-15` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C `tsc` + `90/90 PASS` 保留（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`2/3`（剩余最后 1 次复验）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，只读发现并锁定 Node `v24.20.0` 与 `npm 11.4.2` 路径及指纹，执行一次无业务工具链身份预检，随后交 `gemini-4-neon-high` 静态复核通过后再发起 `wx-v1-dev` 第三次正式校验（`3/3`）。
+
+## B5-A-BLOCK-10 · 2026-12-29 14:35+08:00（第十次停机：Phase 4 Step 0 只读勘察 PowerShell 默认编码解析异常及 AUTH-15 四目标成果补录）
+
+- **同步状态修正说明**　首次发出第十次停报时，下列 `B5-A-AUTH-15` 已完成之工具链预检及四目标正式构建/校验成果尚未写入本 `TASK.md`；因此不得将当时“无未推送提交”表述为“全部关键事项已经同步”。现于本节如实补录全部已核实指标（不追溯授权、不覆盖历史）。
+- **已完成的 `B5-A-AUTH-15` 成果补录**：
+  1. **工具链身份预检（`00-toolchain-identity-precheck.{out,err}.log`）**：`PID=34040`、`REAL_EXIT_CODE=0`、外层 `EXIT=0`；锁定 `Node v24.20.0`（`<TOOLS_ROOT>\node-v24.20.0\node.exe`，`93,381,448 B`，SHA-256 `5c976096e04e5c2c1f091938926234cc9fbebfe9787ddd149351b3b0ecc707b5`）、`npm 11.4.2`（`<TOOLS_ROOT>\npm-11.4.2\node_modules\.bin\npm.cmd`）、`TypeScript 5.9.3`（`tsc.js` `2cffde0b...d983`，三份 `tsconfigHashes` 匹配）、`Cocos Creator 3.8.8`（`<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe`，`180,338,408 B`，SHA-256 `801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5`）；锁定进程包装 SHA-256 `1c594b245e4eef23e526651114e511e3704012d2c993905d472e64cba6af17c6`。
+  2. **`wx-v1-dev`（Run 3 `run-20261229044049-4e3195`，构建 `3/3` 已耗尽，正式校验 `3/3` 已耗尽）**：
+     - 状态：**`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP`**（完整保留 `B5-A-EG-01` 专项裁决；保留 Run 3 原构建 `Node EXIT=UNKNOWN` / PowerShell 外层 `EXIT=1` / Cocos 原始 `EXIT=36` / `syncExitCode=0`；保留首次正式校验 `FAIL` `verify-report.json` `1d4c1e52c309750fe135dacc29c4dcf4e48c86500ee852f9b443e9ccba798182` 及第二次正式校验 `FAIL` `verify-report-r2.json` `68981c44b2432af56d92c3a41f946b9ef0728d3750010fc780a3e9702177605c`）。
+     - 第三次正式校验：`task-5167`、`PID=35608`、`ELAPSED_MS=11877`、`REAL_EXIT_CODE=0`、外层 `EXIT=0`；`verify-report-r3.json`（`4,057 B`，SHA-256 `645c83447359a97b4ea7c8679304fc7bc2595dff60d3aaeee4d5e339338e14c7`）；**`17/17` 正向全 PASS**（`failures=[]`）、**`NEG-01`/`NEG-02`/`NEG-03` 均 `rejected=true` 且纯 `failureCount=1`**。
+     - 产物：`592` 文件、`6,755,613 B`（较 `dc171782` `6,742,788 B` 增量 `+12,825 B`）、`bundleDigestSha256=3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c`、`build-record.json` `88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10`、`latest.json` `76793da8acedcde10a75de1602b9828653d368415818cf1f1dc13c9bfab82358`。
+  3. **`web-mobile-fe003-dev`（构建 `1/1`，校验 `1/1`）**：
+     - 构建：`task-5202`、`PID=14384`、`ELAPSED_MS=119351`、`REAL_EXIT_CODE=0`、`buildDurationMs=97907`、`cocosRawExitCode=36`、`STDOUT=9,903 B`（`36250033d532d06b476e8817bab18066047bdccb5489d27b0288331346e91c40`）、`STDERR=0 B`。
+     - 校验：`PID=13416`、`ELAPSED_MS=1828`、`REAL_EXIT_CODE=0`、`STDOUT=243 B`（`883e8987edd425943e27e3f0c58ad604a8ca607b69d5cbb9a9c00027caf1c200`）、`STDERR=0 B`、**`12/12 PASS`**（`failures=[]`）；`02-web-mobile-fe003-dev-verify.json` SHA-256 `5819bd50ac592af40ea3eaf877b7736a4cc4e833535c871026d7532c116462bf`；provenance（`127,675 B`）SHA-256 `10021660c1766537889ca6ba0fe50bfc514450e67bfb1709d90d02626f962190`。
+     - 产物：`587` 文件、`6,834,682 B`（较 `dc171782` `6,821,862 B` 增量 `+12,820 B`）、`bundleDigestSha256=2913f6a91416b8f1b8c6e1a32e5ff67a5d9e71447108977e257314cdcd34a679`。
+  4. **`web-mobile`（`PRODUCTION_UNBOUND`，构建 `1/1`，校验 `1/1`）**：
+     - 构建：`task-5213`、`PID=2020`、`ELAPSED_MS=99093`、`REAL_EXIT_CODE=0`、`buildDurationMs=79780`、`cocosRawExitCode=36`、`STDOUT=9,783 B`（`c9a0f53e27a414a6a6e66fa7af01a7f57e44197cc346d162045ee80704234c05`）、`STDERR=0 B`。
+     - 校验：`PID=32204`、`ELAPSED_MS=1145`、`REAL_EXIT_CODE=0`、`STDOUT=233 B`（`03758023b27d904415d4a63b70fa8b47a5f1ededf6917ea06b6b61dd39c2bcb0`）、`STDERR=0 B`、**`12/12 PASS`**（`failures=[]`）；`04-web-mobile-verify.json` SHA-256 `3179cc6cc53e083291b653b16acef7c684d6cfac6c2bd7f9939c942f7e6e3f59`；provenance（`127,614 B`）SHA-256 `df3d82c7114c030192d49a9c73a16fe5cb40d862fe5915239aaa0941b697a295`。
+     - 产物：`587` 文件、`6,812,905 B`（较 `dc171782` `6,800,084 B` 增量 `+12,821 B`）、`bundleDigestSha256=06baaa97f8d03ef5cf33c547bf80e4998594dd2bcfd32fe1839e87127cd09460`。
+  5. **`wechatgame`（`PRODUCTION_UNBOUND`，构建 `1/1`，校验 `1/1`）**：
+     - 构建：`task-5224`、`PID=15452`、`ELAPSED_MS=120855`、`REAL_EXIT_CODE=0`、`buildDurationMs=99422`、`cocosRawExitCode=36`、`STDOUT=13,015 B`（`e1e087382c99a1ad6ca9acf949aab8403dba6cdc0694ef26925f6e6fe747fc7b`）、`STDERR=0 B`。
+     - 校验：`PID=24136`、`ELAPSED_MS=2142`、`REAL_EXIT_CODE=0`、`STDOUT=233 B`（`4be049388440e99a13cf1a68ab3660c9c167a4aa3e94073408417bd47c0016e1`）、`STDERR=0 B`、**`13/13 PASS`**（`failures=[]`，含 `structural_isolation_audit=PASS`、`wechat_static_audit=PASS`）；`06-wechatgame-verify.json` SHA-256 `ce417b61a1129cb8b82b9356cb8ccec735b79c8456442b6dc96c1a9251b30257`；provenance（`132,681 B`）SHA-256 `6ae891caceee71b6adb8ddf6d7b090e6ce248e1867fcc9f2bfa76c16d31fba5d`。
+     - 产物：`599` 文件、`6,744,495 B`（较 `dc171782` `6,731,660 B` 增量 `+12,835 B`）、`bundleDigestSha256=5a7589b9d4fb3ce216b7afb7107260fae46c495088892be6eb94c809b1066633`。
+- **Phase 4 Step 0 停机事件**：
+  - 失败命令：PowerShell 5.1 `Get-Content -LiteralPath <Run3 output/wechatgame-v1-dev/project.config.json> -Raw | ConvertFrom-Json` 未显式指定 `-Encoding UTF8`，默认编码解码 UTF-8 中文 `"description"` 触发 `System.ArgumentException`、退出码 **`1`**（stdout 显示合法 JSON 含 `"appid":"touristappid"`、`"compileType":"game"`）。
+  - 错误入口查找：对不存在的猜测路径 `Fe003DevBootEntry.ts` 执行 `read_file` 返回文件未找到；主控已在固定候选确认实际入口为 `apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts` 与 `apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts`。
+  - 操作时序状态：`PENDING_AUTH16_STEP5_TIMELINE_AUDIT`（待本治理提交完成远端独立读回后，按 `B5-A-AUTH-16` §五核查 `FullscreenLayoutSpec.ts` / `Fe003DevBootEntry.ts` 读取与本次非零退出的先后时序并如实定性）。
+  - 停机纪律执行：当场停止，零重试、零修补、零追加读取/命令、零源码或产物修改；Phase 4 平台验收额度未消耗。
+
+## OWNER-B5-A-PRECHECK-14 · 2026-12-29 14:42+08:00（第十次停机主控预审裁决）
+
+- **负责人裁决**　项目负责人接受第十次停机主控预审建议，批准 **`B5-A-AUTH-16`**。保留固定源码及测试候选 `b0c2113a`（游戏源码 `27b64318`）、Stage C 正式类型检查 `274` 文件零错误及 **`90/90 PASS`**（禁重跑）、四目标正式校验成果与 `B5-A-EG-01` 真实状态（`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP`）；允许完成只读勘察异常核查并恢复平台验收与正式交付。
+- **微信测试 AppID 专项批准**　批准本次 `FE-UI-002-B5-A` **全新微信隔离工作副本**（`devtools-project-work`）一次性复用现有合法本地测试 AppID，由 `gemini-helium-high` 在本次治理归档完成独立远端读回后进程内脱敏代填（禁止明文输出、禁止触碰 B4-R2 试玩副本、历史原包或原 `T1`，不延伸至其他阶段或后续任务）。
+- **当次确认与模型分工**　负责人确认自 `b29442a70e2cf34c46e3eb76280d99b6885b5b6e` 至本次登记及原机续接，除已披露的四目标验收结果、本次停报、待归档证据、本次裁决授权及登记外，未同步事项 `NONE`；双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/平台验收方案/风险分析/静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、隔离副本创建、平台验收、脱敏证据归档及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-16 · 2026-12-29 14:42+08:00（只读异常核查、平台验收恢复与微信测试 AppID 一次性复用授权）
+
+- **生效前置门禁**　本授权及 §九微信测试 AppID 专项授权，仅在本笔治理归档完成普通提交、推送及独立远端读回核验后生效。
+- **§四～§六 只读核查与连续性复核**：
+  - 使用严格 UTF-8 解码（`TextDecoder('utf-8', { fatal: true })` / 锁定 `Node v24.20.0` `fs.readFileSync(path, 'utf8')`）对 Run 3 原始 `project.config.json` 执行一次只读解析，仅输出脱敏判定字段（`JSON_PARSE_OK`、`compileTypeMatches`、`appidMatchesTourist`、原始字节、SHA-256 及构建记录匹配结果）；后续所有 UTF-8 JSON/日志/脚本/报告禁止依赖 PowerShell 5.1 默认编码。
+  - 按主控确认的实际入口 `apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts` 与 `apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts` 只读核对测试接口，严禁猜测路径；核实 Step 0 失败前后 `FullscreenLayoutSpec.ts`、`Fe003DevBootEntry.ts` 读取时序，区分失败前并行发起/失败后主动追加/无法独立证明（`UNKNOWN`）。
+  - 只读复核四目标既有构建记录、校验报告、日志与产物指纹连续性，不重跑任何正式校验器。
+- **§七～§十一 辅助工具与平台验收**：
+  - 在全新仓库外 B5-A 独立目录参考 B4-R2 辅助脚本另存本轮脚本，由 `gemini-4-neon-high` 事先完整静态复核并锁定版本，由 `gemini-helium-high` 独占创建及执行；沿用锁定工具链，禁止安装依赖或修改环境。
+  - 隔离 Web 实测：仅使用已验证 `web-mobile-fe003-dev`，覆盖 `320×568`、`360×640`、`430×900`、`951:2048` 长屏比例及 `B5-A-01`～`06` 全部验收要求。
+  - 微信 `T1`/`T1-work`/`T2`：核实 Run 3 原包 → 创建全新隔离 `T1`（`592/592` 逐文件核验）→ 创建全新 `devtools-project-work` 并核验 `T1-work` → 仅进程内替换新工作副本 `project.config.json` 中 `appid` 字段值 → 采集脱敏 `T2`（其余 `591/591` 零差异且 IDE 未打开）。**T2 全通过后必须暂停**，告知负责人全新工作副本本机完整路径并等待负责人手动在微信开发者工具中打开后回复「已打开」，不得提前打开或调用 CLI 导入。
+  - 微信 `T3` 至 `T3-POST`：收到「已打开」后执行 `T3`（Neon 事先静态复核脚本，严禁无条件放行 IDE 写回）→ 四尺寸/比例 `B5-A-01`～`06`（长屏若工具不支持则按任务书用隔离 Web 等比例证据并明确标记缺口，禁模拟器冒充真机）→ 独立 `T3-POST`。保留新 `T1` 与完成 `T3-POST` 之隔离副本供后续真机试玩准备。
+- **§十二～§十三 交付与停止纪律**：完成 `B5-A-REPORT.md`、`evidence/b5-a/`、纯 LF `SHA256SUMS.txt`、远端 Git blob SHA-256 全量复算及独立 `DELIVERY-B5-A-01`，完整保留 `BLOCK-01`～`10`、`B5-A-EG-01` 及全部历史失败与流程偏差，全过程脱敏（零个人路径、零明文 AppID、零原始存档/负责人原图）。严禁新增任何构建或正式校验、严禁重跑 Stage C 及 `P01`～`P03`、严禁修改源码/测试/美术/正式配置/构建链/验证器；禁启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、预览分发或发布；`BE-010` 继续暂停。任何新非预期失败立即首错停报。
+
+## HANDOFF-B5-A-15 · 2026-12-29 14:43+08:00（B5-A-AUTH-16 恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `b29442a70e2cf34c46e3eb76280d99b6885b5b6e`（唯一父 `1587c3758da5a948202da5bdee8fef4524fab8ed`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-14` / `B5-A-AUTH-16` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C `tsc` + `90/90 PASS` 保留（禁重跑）；`P01`～`P03` 保留（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽，`B5-A-EG-01`）**、正式校验 **`3/3`（已耗尽，`17/17 PASS`）**；`web-mobile-fe003-dev`（`1/1` 构建 + `1/1` 校验 `12/12 PASS`）、`web-mobile`（`1/1` 构建 + `1/1` 校验 `12/12 PASS`）、`wechatgame`（`1/1` 构建 + `1/1` 校验 `13/13 PASS`）全部已耗尽且通过；平台验收（Web / 微信 `T1`～`T3-POST`）**`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回核验通过后，依次执行 `B5-A-AUTH-16` §四严格 UTF-8 只读核查、§五入口与时序核查、§六四目标只读连续性复核，并于全新仓库外目录起草 4 个本轮平台验收脚本交 `gemini-4-neon-high` 静态复核（运行前不执行任何平台验收脚本）。
