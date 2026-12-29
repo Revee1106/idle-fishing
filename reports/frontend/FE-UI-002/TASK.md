@@ -4192,3 +4192,33 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `b29442a70e2cf34c46e3eb76280d99b6885b5b6e`（唯一父 `1587c3758da5a948202da5bdee8fef4524fab8ed`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-14` / `B5-A-AUTH-16` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C `tsc` + `90/90 PASS` 保留（禁重跑）；`P01`～`P03` 保留（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽，`B5-A-EG-01`）**、正式校验 **`3/3`（已耗尽，`17/17 PASS`）**；`web-mobile-fe003-dev`（`1/1` 构建 + `1/1` 校验 `12/12 PASS`）、`web-mobile`（`1/1` 构建 + `1/1` 校验 `12/12 PASS`）、`wechatgame`（`1/1` 构建 + `1/1` 校验 `13/13 PASS`）全部已耗尽且通过；平台验收（Web / 微信 `T1`～`T3-POST`）**`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回核验通过后，依次执行 `B5-A-AUTH-16` §四严格 UTF-8 只读核查、§五入口与时序核查、§六四目标只读连续性复核，并于全新仓库外目录起草 4 个本轮平台验收脚本交 `gemini-4-neon-high` 静态复核（运行前不执行任何平台验收脚本）。
+
+## B5-A-BLOCK-11 · 2026-12-29 14:50+08:00（第十一次停机：AUTH-16 §四首次只读核查路径假设疏漏与 ENOENT 退出码 1）
+
+- **失败事实**　`B5-A-AUTH-16` 治理提交（`004dc960fc9de7dae1a953a82f57edee7a73e575`）完成独立远端读回后，执行 §四首次严格 UTF-8 只读核查命令（锁定 `Node v24.20.0`）；规划阶段误将 `build-record.json` 定位于 `run-20261229044049-4e3195\` 根目录、缺少 `records\` 路径层级，导致打开不存在路径抛出 `ENOENT: no such file or directory`，退出码 **`1`**。
+- **结果界定**　该次命令在 `console.log` 前中止，**未输出完整 UTF-8 核查结果**；明确**不得将前半段对 `project.config.json` 未报错的读取/解析过程登记为完整核查通过**。
+- **停机纪律与影响**　严格执行首错立即停报：失败后零补读目录或文件、零重试、零修补、零文件修改；不追溯授权，不覆盖历史；平台验收（隔离 Web 及微信 `T1`～`T3-POST`）仍为 **`NOT_RUN`**。
+
+## OWNER-B5-A-PRECHECK-15 · 2026-12-29 14:56+08:00（第十一次停机主控预审裁决）
+
+- **负责人裁决**　项目负责人接受第十一次停机主控预审建议，批准 **`B5-A-AUTH-17`**；保留本次路径假设疏漏及 `ENOENT` 退出码 `1` 历史事实，不追溯授权。批准一次路径纠正后的严格 UTF-8 只读核查，通过后直接恢复 `B5-A-AUTH-16` 剩余平台验收及正式交付。
+- **基线与保留成果**　固定源码及测试候选 `b0c2113a`（游戏源码 `27b64318`）、固定 Run 3 `run-20261229044049-4e3195`、Stage C 正式类型检查 `274` 文件零错误及 **`90/90 PASS`**、`P01`～`P03` 及四目标正式校验成果与 `B5-A-EG-01`（`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP`）全部保留，禁止重新构建或正式校验。
+- **当次确认与模型分工**　负责人确认自 `004dc960fc9de7dae1a953a82f57edee7a73e575` 至本次登记及原机续接，除本次停报、待归档证据、本次裁决授权及登记外，未同步事项 `NONE`；双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/脚本设计/路径来源及完整静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、隔离副本创建、平台验收、脱敏证据归档及 Git 交付；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-17 · 2026-12-29 14:56+08:00（路径纠正、严格 UTF-8 补核查及恢复 AUTH-16 平台验收与交付授权）
+
+- **§四 只读定位实际路径**：主控已在固定候选 `build.mjs`（L912–917）与 `verify.mjs`（L83–98）独立确认 `recordPath = path.join(runDir, 'records', 'build-record.json')`。先只读列举 `wx-v1-dev-r3` 及固定 run 目录结构，优先核验 `latest.json` 指纹（`76793da8acedcde10a75de1602b9828653d368415818cf1f1dc13c9bfab82358`）并通过其 `runId`、`runDir`、`outputDir`、`recordPath` 确认规范化路径均位于授权目录内；确认实际记录 `<runDir>\records\build-record.json`（SHA-256 `88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10`）与 `<runDir>\output\wechatgame-v1-dev\project.config.json` 存在且类型正确。
+- **§五 严格 UTF-8 只读补核查（`0/1` → `1/1`）**：经 Neon 静态复核完整命令后，以锁定 `Node v24.20.0` 及锁定进程包装执行一次；原始字节 + `TextDecoder('utf-8', { fatal: true })` + `JSON.parse`；在 `record.output.files` 中按 `relativePath === 'project.config.json'` 匹配唯一条目并按原始 Buffer 核对 `bytes` 与 `sha256`；仅输出 `JSON_PARSE_OK`、`UTF8_STRICT_OK`、`compileTypeMatches`、`appidMatchesTourist`、`recordEntryUnique`、`fileBytes`、`sha256`、`sizeMatchesRecord`、`sha256MatchesRecord` 九项脱敏字段。禁止改写或重格式化原文件。
+- **§六 路径与执行预检纪律（后续全程适用）**：1. 明确路径来源；2. 优先读取既有索引或实际目录清单；3. 验证存在性与文件类型；4. 验证位于授权目录；5. 关键文件核实版本/指纹；6. 明确编码与 JSON 字段结构；7. 经 Neon 静态复核后实际执行。禁止臆测路径/入口/目录/参数/JSON 字段，禁止将未经验证的多路径假设拼接进同一命令；关键读取及执行保持串行。
+- **§七～§九 恢复 AUTH-16 §五～§十二**：
+  - 核查第十次停机入口及读取时序；只读复核四目标连续性；于全新仓库外目录准备本轮平台验收脚本并交 Neon 完整静态复核与锁定。
+  - 固定实际入口：Web `apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts`、微信 `apps/game-client/wx-v1-dev/WxV1DevBootEntry.ts`。
+  - 维持原 `B5-A-01`～`06` 全部必验矩阵（`320×568`、`360×640`、`430×900`、`951:2048` 长屏比例）。
+  - 维持 `AUTH-16` §九一次性测试 AppID 复用授权：仅对全新 B5-A 隔离工作副本 `devtools-project-work` 进程内脱敏代填（禁触碰 B4-R2 试玩副本、历史原包或原 `T1`，禁输出/归档明文 AppID）。严格遵守原包核验 → 全新 `T1` → `T1-work`（`592/592` 全同）→ 仅替换新工作副本 `appid` → 独立 `T2`（其余 `591/591` 零差异且 IDE 未打开）。**T2 后必须暂停**，向负责人提供新工作副本完整本机路径，待负责人手动打开并回复「已打开」后直接继续 `T3` → 微信四尺寸/比例实测 → `T3-POST` → `B5-A-REPORT.md` / `evidence/b5-a/` / 纯 LF `SHA256SUMS.txt` / 远端 Git blob SHA-256 复算 / 独立 `DELIVERY-B5-A-01`（完整保留 `BLOCK-01`～`11`、`B5-A-EG-01` 及全部历史偏差）。
+- **§十 停止纪律**：严禁新增构建或正式校验、严禁重跑 Stage C 及 `P01`～`P03`、严禁修改源码/测试/美术/正式配置/构建链/验证器；禁启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。任何新非预期失败、非零退出、超时、身份异常或未知差异立即停报。
+
+## HANDOFF-B5-A-16 · 2026-12-29 14:57+08:00（B5-A-AUTH-17 恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `004dc960fc9de7dae1a953a82f57edee7a73e575`（唯一父 `b29442a70e2cf34c46e3eb76280d99b6885b5b6e`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-15` / `B5-A-AUTH-17` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C/`P01`～`P03`/四目标构建与正式校验均已耗尽并保留（禁重跑）；`AUTH-17` §五严格 UTF-8 补核查 **`0/1`**；平台验收（Web / 微信 `T1`～`T3-POST`）**`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，按 §四与 §六执行只读目录列举、`latest.json` 索引与路径边界核验、`Invoke-ReliableProcess.ps1` 参数核对、第十次停机时序核查、实际入口与参考脚本只读核对，随后交 `gemini-4-neon-high` 静态复核再执行 §五补核查。
