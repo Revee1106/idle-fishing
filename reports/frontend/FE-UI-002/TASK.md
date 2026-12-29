@@ -4222,3 +4222,35 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `004dc960fc9de7dae1a953a82f57edee7a73e575`（唯一父 `b29442a70e2cf34c46e3eb76280d99b6885b5b6e`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-15` / `B5-A-AUTH-17` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C/`P01`～`P03`/四目标构建与正式校验均已耗尽并保留（禁重跑）；`AUTH-17` §五严格 UTF-8 补核查 **`0/1`**；平台验收（Web / 微信 `T1`～`T3-POST`）**`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，按 §四与 §六执行只读目录列举、`latest.json` 索引与路径边界核验、`Invoke-ReliableProcess.ps1` 参数核对、第十次停机时序核查、实际入口与参考脚本只读核对，随后交 `gemini-4-neon-high` 静态复核再执行 §五补核查。
+
+## B5-A-BLOCK-12 · 2026-12-29 15:10+08:00（第十二次停机：隔离 Web 验收 task-5506 非零退出及 AUTH-17 已完成事项补录）
+
+- **已完成的 `B5-A-AUTH-17` 核验事项（执行者本机实测核验）**：
+  1. **§四 + §六 路径与边界预检 `PASS`**：核实 `wx-v1-dev-r3/latest.json`（`433 B`，SHA-256 `76793da8acedcde10a75de1602b9828653d368415818cf1f1dc13c9bfab82358`）指向固定 `run-20261229044049-4e3195`，规范化 `runDir`/`outputDir`/`recordPath` 均位于授权目录内；确认 `records/build-record.json`（`307,529 B`，SHA-256 `88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10`，`record.output.files.length=592`）与 `output/wechatgame-v1-dev/project.config.json`（`463 B`）存在且类型正确；确认锁定包装 `Invoke-ReliableProcess.ps1`（`4,469 B`，SHA-256 `1c594b245e4eef23e526651114e511e3704012d2c993905d472e64cba6af17c6`）真实参数签名。
+  2. **§五 严格 UTF-8 补核查 `1/1 PASS`**：锁定包装 + 锁定 `Node v24.20.0` 执行 `check_run3_project_config_v2.mjs`（`PID=34172`、`ELAPSED_MS=111`、`REAL_EXIT_CODE=0`、`STDERR_BYTES=0`、`STDOUT_BYTES=304` `0b1f061ebc6072958759ea55c9e132e8794696d0e38dd1c36addc5282f859180`）；9 项脱敏结果全部符合（`JSON_PARSE_OK=true`、`UTF8_STRICT_OK=true`、`compileTypeMatches=true`、`appidMatchesTourist=true`、`recordEntryUnique=true`、`fileBytes=463`、`sha256=80f1f113d6ca8202ed11a184ef9a4a35b6f21d3d9422bf399e0f2d1d534b53be`、`sizeMatchesRecord=true`、`sha256MatchesRecord=true`）。
+  3. **§七.1 第十次停机时序核查与接口核对**：会话 `transcript.jsonl` 只读脱敏证据显示 `step_index=5259`（`2026-12-29T06:31:04Z`）同轮并行发出 `update_focus`、`run_command`（`ConvertFrom-Json`）及 `read_file`（`FullscreenLayoutSpec.ts`、错误路径 `Fe003DevBootEntry.ts`）；`step_index=5261` 返回 `exit 1` 后下一轮 `step_index=5264` 仅执行 `enter_plan_mode`，定性为「① 失败前同轮并行发起」（无失败后主动追加）。实际入口 `Fe003DevBootEntry.ts`、`WxV1DevBootEntry.ts` 及 10 个核心 UI 源码节点已核对；4 份历史授权配置合法本地测试 AppID 来源一致（`LEGAL_APPID_SOURCE_EXISTS=true`、`FORMAT_VALID=true`、`APPID_LENGTH=18`、`APPID_SHA256_PREFIX=911da505789a`、零明文）。
+  4. **§七.2 四目标连续性只读复核 `PASS`**：锁定包装 + 锁定 `Node v24.20.0` 执行 `verify_four_targets_continuity.mjs`（`PID=30516`、`ELAPSED_MS=550`、`REAL_EXIT_CODE=0`、`STDERR_BYTES=0`、`STDOUT_BYTES=3614` `d7c73832f885ece878d2e47c8a7562f4455bdf6e299c724ed3b622be3b63a774`）；四目标文件数/字节/`dc171782` 增量/主分包拆分/摘要/校验报告/provenance/保留 1st & 2nd FAIL 原件/`latest.json`/`favicon_source.png`（`5,342 B`，Git blob `f70f2c59f5eee60a5e1e5471ff66779464b8f5d2`）均 `allMatch=true`；独立构建工作树干净且位于 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`。
+  5. **§七.3–4 四个仓库外平台验收脚本落盘并经 Neon 完整静态复核锁定**：`serve_web_b5a.py`（`2,606 B`，`1d434bb8e882c01dafc5c9e1321449651be6f0cb0d5f1a821ef67b241b1984d9`）、`run_b5a_web_acceptance.mjs`（`42,947 B`，`0316a051596c69dbfb9f470eb6bfccb2862edc26ccd1cbe384dc0eaf821358cf`）、`wx_b5a_t1_and_work.mjs`（`5,564 B`，`c4b73f48563b89220da4fa126a306a263dd66dae104a24e74217d6b580962cde`）、`wx_b5a_t2_apply_and_audit.mjs`（`7,964 B`，`e3000a1e273d87d524c46075ceebfb947aaba06fea857347505745ca778f7837`）。
+- **第十二次停机失败事实（`task-5506` · 隔离 Web 验收初版 `1/1 FAIL`）**：
+  - 执行回执：`WRAPPER_STATUS=EXITED`、`PID=21724`、`HANDLE_VALID=True`、`TIMED_OUT=False`、`OUT_DRAINED=True`、`ERR_DRAINED=True`、`ELAPSED_MS=12754`、**`REAL_EXIT_CODE=1`**（外层 `EXIT=1`）、`STDOUT_BYTES=0`（`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`）、**`STDERR_BYTES=336`**（`20c078b1ba69fde153a17442ebd5820c477d6350e63bb01851ba85481f3625d8`）。
+  - 停报状态：首次停报时严格执行首错纪律，尚未读取 `01-web-acceptance.err.log`、`http-server.{out,err}.log` 及 `b5a-web-acceptance-report.json`（`UNREAD_PENDING_AUTH`），零补读、零重试、零修补、零文件改动；区分“执行者已核验之报告结果”与待独立复核之原件证据。
+  - 未执行项：微信 `T1`/`T1-work`/`T2`/`T3`～`T3-POST` 及正式交付均为 `NOT_RUN`。
+
+## OWNER-B5-A-PRECHECK-16 · 2026-12-29 15:23+08:00（第十二次停机负责人裁决）
+
+- **负责人原文**　“批准 B5-A-AUTH-18，按主控预审方案执行。确认自 a935e254 至本次续接，除本次停报、待归档证据及本次授权外，无其他未同步变更，原双阶段模型分工及选型继续有效。”
+- **模型分工**　维持 `gemini-4-neon-high` 仅规划和完整静态复核（不操作终端或直接读写文件）；`gemini-helium-high` 独占全部实际操作及 Git 交付；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-18 · 2026-12-29 15:23+08:00（task-5506 只读查因及条件性 A 类外部脚本 v2 重跑授权）
+
+- **条款 1（治理前置）**：先按 PM-002 恢复并核验交接基准 `a935e254a08a4d403c5e4f0e9193c287befe3d9f`，仅追加 `TASK.md` 治理记录并完成提交、推送与独立远端读回通过后方可查因。
+- **条款 2（纯只读查因）**：只读核对实际存在的 `01-web-acceptance.err.log`、`http-server.{out,err}.log`、`b5a-web-acceptance-report.json`、已锁定外部验收脚本及直接相关固定候选源码，记录原件指纹、失败步骤、脱敏堆栈、触发条件和影响范围。
+- **条款 3（A/B/C/D 分类门禁）**：仅 **A 类**（证据明确且仅为外部验收脚本缺陷）可继续；**B 类**（环境/浏览器/依赖/工具链异常）、**C 类**（游戏源码/UI/交互/正式产物缺陷，须附返工建议）、**D 类**（混合原因或证据不足）均须立即停报。禁止调整环境或推测性修补。
+- **条款 4（条件性 v2 重跑，预算 `0/1`）**：仅 A 类可将已证实有缺陷之外部脚本另存 `v2`，保留初版、日志及报告；经 Neon 完整静态复核差异、路径、断言及执行参数并重新锁定 SHA-256 后，在全新证据目录隔离重跑 1 次；保持 `320×568`、`360×640`、`430×900`、`951:2048` 及 `B5-A-01`～`06` 全部要求（禁删断言、降阈值、跳项、伪造结果或改运行时代码）。再次非预期失败立即停报，禁止第三次运行。
+- **条款 5～6（后续恢复与禁令）**：仅 Web 全通过后恢复 `AUTH-17` 微信 `T1` → `T1-work` → `T2`（T2 后强制暂停告知负责人新工作副本本机完整路径，待回复“已打开”后再继续 `T3`～`T3-POST` 及正式交付，最终报告保留 `BLOCK-01`～`12`、`B5-A-EG-01` 及全部偏差）；固定候选 `b0c2113a`、游戏源码 `27b64318`、Run 3 不变；禁重跑 Stage C、`P01`～`P03`、任何构建与正式校验；禁改源码/测试/美术/正式配置/构建链/验证器；`AUTH-17` 其余禁令继续有效。
+
+## HANDOFF-B5-A-17 · 2026-12-29 15:24+08:00（B5-A-AUTH-18 恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `a935e254a08a4d403c5e4f0e9193c287befe3d9f`（唯一父 `004dc960fc9de7dae1a953a82f57edee7a73e575`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-16` 负责人原文确认；Stage C/`P01`～`P03`/四目标构建与正式校验均已耗尽并保留（禁重跑）；Web 隔离验收初版 `1/1 FAIL`，条件性纯 A 类 v2 重跑预算 **`0/1`**；微信 `T1`～`T3-POST` **`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，按 `AUTH-18` 条款 2 对 `task-5506` 执行纯只读查因，随后交 `gemini-4-neon-high` 执行 A/B/C/D 定性裁决。
