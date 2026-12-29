@@ -4034,3 +4034,28 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **真实剩余预算与最小恢复建议（均未执行，待裁决）**：
   - 真实剩余预算：Stage C `tsc` + `90/90 PASS` 有效（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`1/1`（已消耗，`FAIL`）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`（`NOT_RUN`）**；平台实测 **`NOT_RUN`**。
   - **最小恢复建议（Case A，本轮未执行）**：仅批准对现有 Run 3（`run-20261229044049-4e3195`，零第 4 次构建）追加 **1 次正式 `verify.mjs` 复验额度**（累计上限 `2` 次），保持锁定包装不变，仅在命令级显式传入 `-Environment @{ COCOS_CREATOR_EXE = '<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe' }`（末尾保留 `; exit $LASTEXITCODE`）并以 `--out=...verify-report-r2.json` 写出新报告以原样保留首次失败报告 `verify-report.json`（`1d4c1e52...`）；后续三个正式目标的所有构建与校验命令均须显式传入同一 `-Environment @{ COCOS_CREATOR_EXE = ... }`。
+
+## OWNER-B5-A-PRECHECK-11 · 2026-12-29 13:51+08:00（第八次停机查因裁决）
+
+- **负责人裁决**　项目负责人接受 `B5-A-DIAG-08` `Case A` 结论及主控复核建议，批准 **`B5-A-AUTH-13`**，**仅追加 1 次 `wx-v1-dev` 正式 `verify.mjs` 复验额度（累计上限 `2/2`）**；严禁第 4 次 `wx-v1-dev` 构建及第 3 次正式校验；保留 Stage C 正式类型检查 `274` 文件零错误及 **`90/90 PASS`**（禁重跑）。
+- **历史保留与边界确认**：
+  - 保留首次正式 `verify.mjs` `FAIL`（`13` 项通过、`1` 项直接失败、`2` 项关联失败、`1` 项未执行，以及 3 项负向用例伴随共同工具链失败之事实；`verify-report.json` SHA-256 `1d4c1e52c309750fe135dacc29c4dcf4e48c86500ee852f9b443e9ccba798182`）。
+  - 接受现有锁定包装 `Invoke-ReliableProcess.ps1`（`1c594b245e4eef23e526651114e511e3704012d2c993905d472e64cba6af17c6`）之技术有效性。
+  - 保留 `P03` 内层 `REAL_EXIT_CODE=7`、外层 PowerShell `EXIT=1` 及未先上报便继续读取日志、经内部放行后执行正式校验之流程偏差（不追溯授权、不删除历史、不重跑 `P01`～`P03`）。
+  - 保留 `13:31` TLS 失败及 `13:42` 经负责人明确指示重试之历史。
+  - 维持 `B5-A-EG-01` 原专项例外（**仅限 Run 3 构建，不得扩展至本次正式复验和其他目标**）。
+- **当次确认与模型分工**　负责人确认自 `b6a9868f5a7f5b126f9bbd43f92c8d032018917a` 至本次登记及原机续接，除本次裁决、授权及登记外，未同步事项 `NONE`；原机双阶段选型已核对，额度可用，精确余额 `UNKNOWN`。维持 `gemini-4-neon-high` 仅规划/风险分析/内部静态复核（禁操作终端及直接读写文件）；`gemini-helium-high` 独占全部实际操作、构建、验证、平台实测、脱敏证据及 Git 交付（唯一写入者）；综合独审维持 `UNASSIGNED`。
+
+## B5-A-AUTH-13 · 2026-12-29 13:51+08:00（`wx-v1-dev` 正式复验及恢复剩余验收交付授权）
+
+- **§四 统一工具链与命令级环境传递**：所有后续构建与正式校验均须使用未改动之锁定包装 `Invoke-ReliableProcess.ps1`，仅在命令级显式传入 `-Environment @{ COCOS_CREATOR_EXE = '<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe' }` 并保留外层 `; exit $LASTEXITCODE`；使用前核实 Cocos 文件存在、大小及 SHA-256（`801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5`），禁止修改全局/持久环境。
+- **§五 强制 12 项静态预检**：每个后续构建或正式校验命令发起前均须经 `gemini-4-neon-high` 完成 12 项静态复核。
+- **§六～§七 Run 3 正式复验（`2/2`）与通过条件**：复核固定原件与 `<DETACHED_WT>` 一致性后，对现有 `run-20261229044049-4e3195` 执行原正式 `verify.mjs`（`--out=...verify-report-r2.json`、新日志 `03-wx-v1-dev-verify-r2.{out,err}.log`、`600s` 超时）；须同时满足 `REAL_EXIT_CODE=0`、PowerShell `EXIT=0`、`TIMED_OUT=False`、`OUT_DRAINED=True`、`ERR_DRAINED=True`、`positiveStatus=PASS`、`negativeControlsStatus=PASS`、`overallStatus=PASS`、**`17/17` 正向检查全 PASS**（含 `toolchain_locked_match`、`be009_frozen_runtime_verified`、`repo_inputs_match_build_record`、`build_config_sha_match`），以及 `NEG-01`/`NEG-02`/`NEG-03` 均 `rejected=true` 且 **`failureCount=1`**（仅因各自预期原因拒绝）。复核原 `build-record.json`、`latest.json`、首次 `verify-report.json` 及 `592/592` 输出未变后，允许登记 Run 3 为 **`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP`**（永久保留原构建 PS `EXIT=1`、Node `EXIT=UNKNOWN` 及首次 `verify.mjs` `FAIL`）。
+- **§八～§九 其余三目标与平台验收**：复验全通过后直接依序执行 `web-mobile-fe003-dev`、`web-mobile`、`wechatgame`（各构建 1 次上限 `1800s`、正式校验 1 次，均显式传入 `COCOS_CREATOR_EXE`，保留 `PRODUCTION_UNBOUND`）；四目标全通过后执行原 `B5-A-01`～`06` 平台验收（隔离 Web 与微信开发者工具 `320×568`、`360×640`、`430×900`、`951:2048` 及 `T1`/`T1-work`/`T2`/`T3`/`T3-POST`）。
+- **§十～§十一 交付与停止纪律**：完成 `B5-A-REPORT.md`、`evidence/b5-a/`、纯 LF `SHA256SUMS.txt`、远端 Git blob SHA-256 复算及独立 `DELIVERY-B5-A-01` 交付即停；严禁第 4 次 `wx-v1-dev` 构建、第 3 次正式校验、重跑 Stage C/`P01`～`P03`、改源码/测试/美术/配置/构建链/校验器；严禁启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。任何新非预期失败或非零退出立即首错停报。
+
+## HANDOFF-B5-A-12 · 2026-12-29 13:52+08:00（B5-A-AUTH-13 恢复接手登记）
+
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `b6a9868f5a7f5b126f9bbd43f92c8d032018917a`（唯一父 `c27d317af7017b967058cd403a320f4481c6a484`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-11` / `B5-A-AUTH-13` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。预算：Stage C `tsc` + `90/90 PASS` 保留（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`1/2`（剩余 1 次复验）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，执行 12 项只读预检，通过后立即执行 `wx-v1-dev` 正式 `verify.mjs`（`2/2`）。
