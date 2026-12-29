@@ -4254,3 +4254,35 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `a935e254a08a4d403c5e4f0e9193c287befe3d9f`（唯一父 `004dc960fc9de7dae1a953a82f57edee7a73e575`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-16` 负责人原文确认；Stage C/`P01`～`P03`/四目标构建与正式校验均已耗尽并保留（禁重跑）；Web 隔离验收初版 `1/1 FAIL`，条件性纯 A 类 v2 重跑预算 **`0/1`**；微信 `T1`～`T3-POST` **`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，按 `AUTH-18` 条款 2 对 `task-5506` 执行纯只读查因，随后交 `gemini-4-neon-high` 执行 A/B/C/D 定性裁决。
+
+## B5-A-BLOCK-13 · 2026-12-29 15:30+08:00（第十三次停机：AUTH-18 只读查因定性为 D 类证据不足）
+
+- **只读查因原件与指纹（全部只读核验，零修改）**：
+  - `web/logs/01-web-acceptance.err.log`（`336 B`，`20c078b1ba69fde153a17442ebd5820c477d6350e63bb01851ba85481f3625d8`）：与 `task-5506` 回执精确一致；全文报错 `AssertionError [ERR_ASSERTION]: [320x568] Missing NavBtn_home`（`run_b5a_web_acceptance.mjs:468:16`，`actual: undefined`）。
+  - `web/logs/01-web-acceptance.out.log`（`0 B`，`e3b0c442...855`）。
+  - `web/b5a-web-acceptance-report.json`（`777 B`，`38e194101e342d36fc152681782553e35e4f05742c898bd944c6d43833a8b35a`）：已通过托管、CDP 连接、Harness READY、垂钓准备与 2 条鱼等待（总耗时 `12,754 ms`），在首个视口 `320×568`（DPR 2）第 468 行失败（`screenshots=[]`）。
+  - `web/logs/http-server.out.log`（`76,316 B`，`69f2e51c2b6c3cefe88ea265e7c97819e7974250b3e4dfec7d14d415ac49e208`）：`562` 行（`561` 条 HTTP `200` + `1` 条 `b5a_favicon_exact_get` + `0` 错误响应）；`http-server.err.log`（`0 B`）。
+  - 4 个已锁定外部脚本字节与 SHA-256 零漂移。
+- **D 类依据**：
+  - 第 468 行抛 `AssertionError`（`actual: undefined`）而非 `TypeError`，表明 `measureNodesInCss` 返回了 `{ ok: true, ..., nodes: {} }`；固定候选源码证实 `MainGameShellView.ts` 无条件创建 `MainBottomNav` → `NavRow` → `NavBtn_home` 且 `CodeFirstFactory.ts` 添加 `UITransform`。
+  - 但因初版脚本未记录 `navHit` 详情且 `catch (err)` 块未持久化 `consoleErrors`/`runtimeExceptions`/`logErrors`/`getCoreState()` 与场景树节点状态，**现有原件既未证明游戏 UI 存在缺陷，也未证明根因仅为外部验收脚本**；严格按 `AUTH-18` 条款 3 定性为 **D 类（证据不足）** 停报。
+  - `AUTH-18` 正式 Web v2 重跑预算保持 **`0/1`**，微信 `T1`～`T3-POST` 保持 **`NOT_RUN`**。
+
+## OWNER-B5-A-PRECHECK-17 · 2026-12-29 15:33+08:00（第十三次停机负责人裁决）
+
+- **裁决内容**　项目负责人接受主控预审意见与 D 类定性，批准**方案 1（专项运行时诊断，独立预算 `0/1`）**，并同时批准满足严格条件（纯 A 类全部 5 项条件实证成立）后的外部验收脚本 v2 修正及一次正式重跑（沿用 `AUTH-18` 预算 `0/1`）。不追溯授权，不覆盖任何历史失败原件。
+- **交接确认与模型分工**　负责人确认自规范分支远端 HEAD `07f9533032883a2a43a01fb5b4161ff6654b15a1` 至本次原机续接，除本次停报、待归档证据、本次裁决及授权登记外，无其他未同步撤销、缩权、角色变更或关键决定。维持 `gemini-4-neon-high` 规划/诊断设计/完整静态复核（禁直接操作终端及读写文件）；`gemini-helium-high` 独占全部实际操作、脚本落盘、运行、证据归档及 Git 交付；综合独审维持 `UNASSIGNED`；精确额度 `UNKNOWN`。
+
+## B5-A-AUTH-19 · 2026-12-29 15:33+08:00（专项运行时诊断及条件性 A 类 v2 重跑授权）
+
+- **§四 专项运行时诊断（独立预算 `0/1`）**：于仓库外全新隔离目录创建一次性诊断脚本 `diagnose_b5a_nav_runtime_v1.mjs`，经 Neon 完整静态复核锁定 SHA-256 后由 Helium 独占执行；不消耗 `AUTH-18` 正式 Web v2 重跑预算（`0/1`）。
+- **§五～§六 诊断覆盖与结果规则**：覆盖 ① 运行时及场景环境；② 不依赖 `activeInHierarchy` 的完整场景树遍历；③ `getComponent(cc.UITransform)` / `getComponent('cc.UITransform')` / 组件数组对照（局部异常捕获）；④ 初版 `measureNodesInCss` 对照；⑤ `320×568` 切换前、首次测量时刻、有限帧稳定后时序；⑥ `finally` 持久化 `consoleErrors`/`runtimeExceptions`/`logErrors`/网络失败/`diag_320x568.png`/诊断 JSON 与指纹。成功采集登记 `DIAGNOSTIC_COMPLETED`（不得登记为 Web 验收 `PASS`）；仅允许一次诊断，禁止第二轮探针。
+- **§七～§九 根因门禁与后续**：仅当 **纯 A 类** 全部 5 项条件实证满足时，方可另存 `run_b5a_web_acceptance_v2.mjs`（保留初版与全部失败原件，补齐诊断持久化与精确错误区分，禁硬编码点击坐标/删断言/降阈值/跳项），经 Neon 完整静态复核锁定新 SHA-256 后在全新目录消耗唯一 `0/1` 正式 Web 重跑预算；B/C/D 类均立即停报。Web 四尺寸及 `B5-A-01`～`06` 全通过后直接恢复 `AUTH-17`/`AUTH-18` 微信 `T1` → `T1-work` → `T2` → 暂停等负责人手动打开回复“已打开” → `T3`～`T3-POST` → 正式交付（完整保留 `BLOCK-01`～`13`、`B5-A-EG-01` 及全部偏差）。
+- **§十 固定基线与禁令**：固定候选 `b0c2113a`、游戏源码 `27b64318`、Run 3 及四目标正式成果不变；禁重跑 Stage C、`P01`～`P03`、构建与正式校验；禁修改源码/测试/美术/正式配置/构建链/验证器；禁启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。
+
+## HANDOFF-B5-A-18 · 2026-12-29 15:39+08:00（B5-A-AUTH-19 恢复接手登记）
+
+- **瞬时网络异常留档**　本次恢复初测 `git ls-remote --heads origin` 曾遇瞬时 TLS 握手失败（`schannel: failed to receive handshake, SSL/TLS connection failed`，`exit 1`），已当场停报并在负责人确认“再试下，现在应该好了”后重试通过（`exit 0`），不追溯授权。
+- **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `07f9533032883a2a43a01fb5b4161ff6654b15a1`（唯一父 `a935e254a08a4d403c5e4f0e9193c287befe3d9f`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，规范工作区干净、`stash list` 为空。
+- **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-17` 确认；Stage C/`P01`～`P03`/四目标构建与正式校验均已耗尽并保留；专项运行时诊断独立预算 **`0/1`**；正式 Web v2 有条件重跑预算 **`0/1`**；微信 `T1`～`T3-POST` **`NOT_RUN`**。
+- **后续**　本笔单独提交、推送并独立远端读回通过后，落盘并执行 Neon 已审定的 `diagnose_b5a_nav_runtime_v1.mjs`，完成后交回 Neon 执行 §七 A/B/C/D 正式定性。
