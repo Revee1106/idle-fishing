@@ -4005,3 +4005,32 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - `2026-12-29 13:42+08:00` 经项目负责人明确指示重试后，已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）无管道只读恢复 `PROJECT_CONTEXT.md`（`exit 0`），枚举 45 个远端 heads；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `00aa62c7cfcb318063080e42f8ec537bba8a0b0e`（唯一父 `38c2bcc5fe536fde9b06820637a6be0af460b6c7`），固定候选 `b0c2113a` 与游戏源码 `27b64318` 有效，工作区干净、`stash list` 为空。
 - **引用确认与剩余预算**　直接引用 `OWNER-B5-A-PRECHECK-10` / `B5-A-AUTH-12` 已归档的负责人当次确认（未同步事项 `NONE`；选型已核对；额度可用、精确余额 `UNKNOWN`）。剩余预算：Stage C `tsc` + `90/90 PASS` 有效（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`1/1`（已消耗，`FAIL / EXIT=1`）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`**（`NOT_RUN`）；平台实测 **`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，执行 `B5-A-AUTH-12` §四～§九纯只读查因与连续性核验，随后交 `gemini-4-neon-high` 判定 `Case A`/`B`/`C`，审定前不写入 `B5-A-DIAG-08`。
+
+## B5-A-DIAG-08 · 2026-12-29 13:45+08:00（第八次停机 `verify.mjs` 失败只读查因结论 · Case A 停报）
+
+- **查因基线与零副作用声明**　基于 `c27d317af7017b967058cd403a320f4481c6a484`（固定候选 `b0c2113a`、独立 `<DETACHED_WT>` 工作树干净）完成纯只读查因与 Run 3 连续性复核。**零重验、零导入 `verifyRun`、零第 4 次构建、零 `P01`～`P03` 重跑、零启动 Cocos、零激活环境脚本、零篡改实验**。脱敏查因材料已经 `gemini-4-neon-high` 内部静态复核，正式归类为 **`Case A`**。
+- **正式校验失败逐项还原（§五）**：
+  - `records\verify-report.json`：`5,011 B`，`2026-12-29T13:20:29.9946815+08:00`，SHA-256 `1d4c1e52c309750fe135dacc29c4dcf4e48c86500ee852f9b443e9ccba798182`，`schema=wx-v1-dev-verify-v1`，`expectedTarget=wechatgame-v1-dev`，`overallStatus=FAIL`，`positiveStatus=FAIL`，`negativeControlsStatus=PASS`，`durationMs=8057`。
+  - **正向检查矩阵（`checks[]` 共 `16` 项：`13 PASS` / `3 FAIL`；另 `1` 项因分支未进入）**：
+    - **实际执行且通过（13 项）**：`record_schema_valid`、`record_target_match`、`record_is_dedicated_dev_target`、`output_dir_exists`、`run_dir_outside_repo`、`output_dir_outside_repo`、`source_commit_is_fixed_clean_candidate`（`b0c2113a`）、`workspace_clean_for_build_inputs`、`staging_scene_transform_verified`（`bootType=d98948PluRE6IC9lYE9CWa3`）、`staging_boot_and_session_transform_verified`、`staging_assets_manifest_verified`（`files=722`，`digest=881533b475624c421390131596cc2aa7980b8dc3d271718eac06c4181843a6ad`）、`output_inventory_and_bundle_digest_match`（`592` 文件 / `6,755,613 B` / `3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c`）、`static_artifact_checks`（`12/12`）。
+    - **实际执行且失败（唯一根因，1 项）**：`toolchain_locked_match` → `toolchain inspection failed: CocosCreator.exe not found at: C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe`。
+    - **前置失败导致关联失败（2 项，均未进入实际校验体）**：`be009_frozen_runtime_verified`（`toolchain unavailable`）、`repo_inputs_match_build_record`（`toolchain unavailable`）。
+    - **因分支未进入而未执行（1 项）**：`build_config_sha_match`（位于 `verify.mjs` L224–225 `if (toolchain)` 块内，未出现在 `checks[]`）。
+- **`COCOS_CREATOR_EXE` 根因核查（§六）**：
+  - Run 3 实际使用 `<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe`（`01-wx-v1-dev-build.out.log` 证实），`build-record.json` 记录 `cocosCreatorExeSha256=801334988540fa826a3016f21f8b7b039c855238e8f48bfa59b8bae393c11cb5`。
+  - 本机既有 `<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe` 存在（`180,338,408 B`），只读 SHA-256 与构建记录完全一致（`RECORD_COCOS_MATCH_ACTUAL_DISK=True`）；脚本默认路径 `C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe` 不存在（`False`）。
+  - `verify-report.json` 原始报错直接证实 `PID=10488` 实际回退解析到了默认路径。锁定包装 `Invoke-ReliableProcess.ps1`（`UseShellExecute=$false`）默认继承父进程环境且仅在传入 `-Environment` 时追加/覆写变量；本次正式校验命令未显式传入 `-Environment @{ COCOS_CREATOR_EXE = '<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe' }`（注：不以当前会话环境冒充失败进程当时环境；`Enter-IdleFishingEnv.ps1` 未见于受检仓内/运行目录，未搜索个人目录）。
+  - 已执行项中无其他独立失败；但 `be009_frozen_runtime_verified`、`repo_inputs_match_build_record`、`build_config_sha_match` 尚未实际执行，须在后续授权复验中完整跑通。
+- **三个负向用例有效性复核（§七）**　三项均 `failureCount=4`（无 `slice(0,5)` 截断，无缺失原因缺口）：
+  - `NEG-01-tampered-output-copy`：`rejected=true`，命中预期 `output_inventory_and_bundle_digest_match`（`game.js` `2636` vs `2608`、SHA-256/总字节/摘要不匹配），同时伴随 3 项共同工具链失败。
+  - `NEG-02-wrong-target-wechatgame`：`rejected=true`，命中预期 `record_target_match`（`wechatgame-v1-dev` vs `wechatgame`），同时伴随 3 项共同工具链失败。
+  - `NEG-03-tampered-record-digest`：`rejected=true`，命中预期 `output_inventory_and_bundle_digest_match`（`digestMatch=false`），同时伴随 3 项共同工具链失败。
+  - **结论**：三项均实际触发预期拒绝原因，但因伴随工具链共同失败，**不宣称已完成纯净负向隔离验证**，须在传入 `COCOS_CREATOR_EXE` 后的正式复验中确认每项仅因预期故障拒绝（`failureCount=1`）。
+- **包装与 `P03` 流程复核（§八）**：
+  - `Invoke-ReliableProcess.ps1` 始终未改动（`4,469 B`，SHA-256 `1c594b245e4eef23e526651114e511e3704012d2c993905d472e64cba6af17c6`）；`P01`～`P03` 六份日志原件完整。
+  - 内/外层退出码：`P01`（内 `0`/外 `0`）、`P02`（内 `0`/外 `0`）、`P03`（内 `REAL_EXIT_CODE=7`/外 PS 5.1 `-Command` `EXIT=1`，因调用行未追加 `; exit $LASTEXITCODE`）；正式 `verify.mjs` 调用行尾追加 `; exit $LASTEXITCODE` 后内/外层严格一致（均为 `1`）。
+  - **流程偏差如实保留（不追溯授权、不自行关闭）**：`P03` 外层返回 `EXIT=1` 后，`gemini-helium-high` 先通过 `read_file` 读取了 `P01.out.log`/`P02.err.log`/`P03.err.log` 再交回 `gemini-4-neon-high`，并由 Neon 内部放行 Step 5 而未先就外层 `EXIT=1` 上报主控/负责人。
+- **Run 3 证据连续性（§九）**：`<DETACHED_WT>` 干净位于 `b0c2113a`；`build-record.json`（`88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10`）、`latest.json`（`76793da8acedcde10a75de1602b9828653d368415818cf1f1dc13c9bfab82358`）与全部 **`592/592`** 输出文件（`6,755,613 B`，`missing=0`，`extra=0`，`mismatch=0`，独立复算 `bundleDigestSha256=3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c`）在 `verify.mjs` 执行前后零变动。
+- **真实剩余预算与最小恢复建议（均未执行，待裁决）**：
+  - 真实剩余预算：Stage C `tsc` + `90/90 PASS` 有效（禁重跑）；`wx-v1-dev` 构建 **`3/3`（已耗尽）**、正式 `verify.mjs` **`1/1`（已消耗，`FAIL`）**；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 构建及校验各 **`0/1`（`NOT_RUN`）**；平台实测 **`NOT_RUN`**。
+  - **最小恢复建议（Case A，本轮未执行）**：仅批准对现有 Run 3（`run-20261229044049-4e3195`，零第 4 次构建）追加 **1 次正式 `verify.mjs` 复验额度**（累计上限 `2` 次），保持锁定包装不变，仅在命令级显式传入 `-Environment @{ COCOS_CREATOR_EXE = '<TOOLS_ROOT>\CocosCreator-3.8.8\CocosCreator.exe' }`（末尾保留 `; exit $LASTEXITCODE`）并以 `--out=...verify-report-r2.json` 写出新报告以原样保留首次失败报告 `verify-report.json`（`1d4c1e52...`）；后续三个正式目标的所有构建与校验命令均须显式传入同一 `-Environment @{ COCOS_CREATOR_EXE = ... }`。
