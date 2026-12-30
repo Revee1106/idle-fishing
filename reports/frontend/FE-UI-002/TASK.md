@@ -4718,3 +4718,34 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **正式 Web 复验**　仅追加 1 次，累计 2/3 已用，发起即计，主动操作上限 90 分钟。沿用同候选已验证的 web-mobile-fe003-dev（报告 digest `0a4510609944be902f7d3f727e80d775bb17cbe9edd47c45440403ceff9c34a5`），核清后以新隔离环境及新输出目录在本机回环执行完整四视口矩阵。保留卡片与遮罩 +1 CSS px、底栏漂移 ≤1 渲染像素、主要有效热区 ≥88×88 逻辑 px、原交互及安全要求。禁止跳过早先步骤或以旧截图代验。
 - **判定**　初始岸边和基础竿线下，以真实两钓位热区确定间隙，记录点击前后同一地图、地区、抽屉开启、需线 5.0m、当前所在钓位且主按钮禁用、深区未出现拟选星标。实点深区作对照，确认拟选星标、需线 8.5m、装备不足及去换装可用，回选岸边可恢复。核对生效选择未变及零意外应用、解锁和扣款。缺字段、旧值或失活不得算通过。390×840 实际拖动正文并核对位移、线索末行可见、固定操作区与五键不漂移、不误触，320×568 内容已放得下时据实记录，保留其余滚动与边缘检查。仅凭 scrollable 或截图不足以通过。
 - **续接和禁止**　完整 Web 通过后才沿用微信开发者工具 0/1 轮、90 分钟及既有开发包。T1 原包与新隔离副本核对后暂停，负责人本地仅填测试 AppID 暂不开 IDE。独立 T2 验证后等待负责人打开，再 T3、实测和 T3-POST。禁止代填或公开 AppID。正式独立探针 0。禁止更换候选、改游戏源码、测试、资源、配置、抽屉比例、接口、构建链或正式验证器，不重跑 tsc、自动化、构建及构建校验。来源不符、异常未解、疑似产品或资产风险、正式失败、预算耗尽或越界立即按原门禁停报。按 §6 脱敏交付和读回后待负责人试玩，禁止启动独审、冻结、合并、tag、真机、上传或发布，BE-010 暂停。
+
+## HANDOFF-B5-B-06 · 2026-12-30 22:45 Asia/Taipei（B5-B-AUTH-06 改进版方案 1 外部脚本修正与 Web 复验接手登记）
+
+- **任务与远端基线核验**：
+  - 规范分支：`dev/fe-ui-002`（`D:\idle-fishing-fe-ui-002`）
+  - 已核验 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 本次授权提交：`b141583c6726e8ed63ccb05cb6fed38de45fc2be`（唯一父提交 `f6ae3b9302044c33b06802ba67be0dcd0d265409`，`B5-B-BLOCK-05 / PRECHECK-B5-B-BLOCK-05 / B5-B-AUTH-06`，仅 `TASK.md` `+16/-0`）
+  - **唯一工程候选**：`f6ae3b9302044c33b06802ba67be0dcd0d265409`（本笔 `HANDOFF-B5-B-06` 仅作治理登记，不得用作构建或验收候选）。
+  - 本地工作区与 `stash` 均干净，已安全快进至 `b141583c6726e8ed63ccb05cb6fed38de45fc2be`。
+- **只读恢复过程 `exit 1` 如实记录**：
+  - 首次只读指纹核验命令因 PowerShell 5.1 双引号字符串 `"$_: exists=..."` 触发 `ParserError`（`InvalidVariableReferenceWithDrive`）退出码 `1`，零写入、零副作用，改为 `"${_}: exists=..."` 后复核 `exit 0`。
+  - 只读定位 `Fe003DevBootEntry.ts` 时首次按 `scripts/bootstrap/` 查询未命中，随后定位至 `apps/game-client/assets/scripts/testing/Fe003DevBootEntry.ts` 并核验完整 harness 接口。
+- **PM-002 §5 负责人当次确认**：
+  - 未同步事项：自 `b141583c6726e8ed63ccb05cb6fed38de45fc2be` 至本次原机 Antigravity 接手，除本次授权及待归档接手记录外，其他未同步事项 `NONE`。
+  - 双阶段模型分工：`gemini-4-neon-high` 负责规划及完整静态复核（已完成对 `r3` 设计及全部节点/快照路径的静态复核）；`gemini-helium-high` 独占全部实际操作、外部脚本写入及唯一写入；综合独立审核维持 `UNASSIGNED`。
+  - 平台选型与额度：已核对当前平台双阶段模型选型，额度可用，精确余额 `UNKNOWN`。
+- **保留历史失败与产物原证（只读不动）**：
+  - `run_b5b_web_acceptance_r2.mjs`（`3b8a7e805d425f7f7986736161138c6316cc5937132ae919c2c39e5869dd8e93`）、`31-web-acceptance-r2.out.log`（`0 B`）、`31-web-acceptance-r2.err.log`（`426 B`，`21b1646b36ee053d8969d303235b9fa8f1b722311863ab611b8d2ade8b195913`）、`platform-acceptance\web\b5b-web-acceptance-report.json`（`5,299 B`，`c504dec334766ffc2f52faff331f5c46328a8fcefe326b4d5dba3c3659acd418`）。
+  - 复用同候选已验 `web-mobile-fe003-dev`（digest `0a4510609944be902f7d3f727e80d775bb17cbe9edd47c45440403ceff9c34a5`）及 `wx-v1-dev`（`run-20261230093746-c7bd81`，`verify-report.json` SHA-256 `a36ec720fd93c80ce6c63767ccac0cb3d43e6fc3d7569f94fb7ee754a7e0a190`）。
+- **`r2` 全面静态审计与 `r3` 修正要点**：
+  1. 移除全部两处不存在的 `worldmap.drawer` 读取（`r2` L512 `narrowScroll` 与 L616 间隙点击断言；`getSummarySnapshot()` 不含 `drawer`）。
+  2. 直接测量精确节点名及其自身 `cc.Label`（`ownLabelText`）与 `activeInHierarchy`（`active`）：`BtnDrawerPrimary_Label`、`BtnDrawerSpot_0_Title`、`BtnDrawerSpot_1_Title`、`BtnApplySelection_Label`、`BtnCycleRegion_Label`、`RulerReqLabel`、`DrawerAdmissionTitle`、`DrawerAdmissionDetail`、`DrawerCluesTitle`、`DrawerCluesBody`。
+  3. 间隙点击完整闭环：校验岸边 `●` 且深区无 `★`、`需线 5.0m`、`当前所在钓位` 禁用 → 实点深区正向对照（出现 `★`、`8.5m`、`×` 及三项原因、`去换装 >` 可用）→ 回选岸边恢复，全程 `nextSeq` / `gold` / `selection` 不变、无意外弹窗。
+  4. `320×568` 与 `390×840_951x2048ratio` 滚动状态全部依据真实几何（`DrawerBodyContent.localHeight > DrawerBodyViewport.localHeight + 1`）判定；`390×840` 执行真实 `ScrollView` 上滑拖动并验证线索末行完全可见、固定操作区与五键底栏不漂移且不误触（不改 `drawerRatio`）。
+  5. 解锁前显式轮询 `region.river.eligible === true`（超时 `35s`）；切换河湾后先关抽屉再截 `b5b_390x840_worldmap_river_current.png`。
+  6. 离线 `--self-check` 覆盖正常、越界/错误、缺失字段、节点失活及误选反例，零浏览器、零正式预算消耗。
+- **当前授权预算（`B5-B-AUTH-06`）**：
+  - 隔离 Web 四视口验收：已用 `2/3`，本次可用 `1` 次（输出至独立目录 `platform-acceptance\web-r3\`）。
+  - 微信开发者工具：`0/1`（仅在 Web `3/3` 通过后准备 T1 隔离副本并暂停待负责人填测试 AppID）。
+  - 独立正式探针：`0`；禁止修改源码、测试、美术、构建产物及重跑 `tsc`、10 组自动化、四目标构建与校验。
+- **状态**：`FE_UI_002_B5_B_AUTH_06_IN_PROGRESS`（本笔单独提交、推送并远端读回核验后，执行 `r3` 离线 `--self-check`、隔离 Web `3/3` 复验及微信 T1 隔离副本准备）。
