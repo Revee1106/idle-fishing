@@ -4449,3 +4449,25 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - 禁止安装依赖、构建、游戏运行、正式验收、独审、冻结、合并、`tag`、微信上传及发布。`BE-010` 继续暂停。
 - **状态与剩余工作**：`B5_B_DESIGN_02_R1_IN_PROGRESS`（本笔推送并远端读回后立即执行：无字五地区底图、01/02 同底图对比、03/04 十地区长卷与手机分镜、关联修正对照板、四尺寸静态检查、`DESIGN.md`、`SHA256SUMS.txt` 及交付归档；完成后停在 `B5_B_DESIGN_02_R1_READY_FOR_OWNER_CONFIRMATION` 等待负责人看图确认）。
 - **同步说明**：目标分支 `dev/fe-ui-002`，写入路径 `reports/frontend/FE-UI-002/TASK.md`，写前基线 `a4c15868d827d554f1a15e73e702957093af0963`。待提交、推送并远端独立读回核验。
+
+## DELIVERY-B5-B-DESIGN-02-R1 · 2026-12-30 Asia/Taipei（世界地图视觉设计整改与长期扩展方案交付归档）
+
+- **交付状态**：`B5_B_DESIGN_02_R1_READY_FOR_OWNER_CONFIRMATION`（设计整改与工程交接交付即停，等待项目负责人看图确认；综合独立审核 `UNASSIGNED`）。
+- **设计候选提交**：`99db7dddb5ecf15fa1c1f7c8e0af33c5fb83872f`（唯一父提交 `e521703947ae2fc2139b5a605aed6beb1c2549a4`，仅新增 `reports/frontend/FE-UI-002/design/b5-b-design-02-r1/` 下 9 个文件；`REMOTE_BLOB_VERIFY total=8 matched=8 mismatched=0`）。
+  - `SHA256SUMS.txt`：`717 B`（`8` 项，纯 LF UTF-8 无 BOM），SHA-256 `24bd94c1b4fddcdab9af5eea75c29b69a9855ba4ca13dd5f6e74742cb6adf68d`。
+  - `DESIGN.md`：`20,776 B`，SHA-256 `3d1f78b0506e3278e829f59ca5951e19e821d3d47c963da6eea036470acaf853`。
+  - `00-map-5regions-clean-base.png`（`756×1628`，`2,026,244 B`）：`1244918f61c1cfc6f789398544bca30fd2bb651fdc34bbe30f072218d2f114bc`（共用无字五地区底图，未遮挡原图像素 0 差异保留）。
+  - `01-map-2-public.png`（`720×1612`，`1,735,894 B`）：`0617b0fde388356dc4e43d880f42cd7bed0b6b59b3db90e12479977e3eec6991` — [固定链接](https://github.com/Revee1106/idle-fishing/blob/99db7dddb5ecf15fa1c1f7c8e0af33c5fb83872f/reports/frontend/FE-UI-002/design/b5-b-design-02-r1/01-map-2-public.png)
+  - `02-map-5-public.png`（`720×1612`，`1,716,268 B`）：`d2af75a22a215f6c4d2ba796897aeb413b5603d72ec7e2682d6cef0fd3af0419` — [固定链接](https://github.com/Revee1106/idle-fishing/blob/99db7dddb5ecf15fa1c1f7c8e0af33c5fb83872f/reports/frontend/FE-UI-002/design/b5-b-design-02-r1/02-map-5-public.png)
+  - `03-map-10-scroll.png`（`986×3696`，`4,995,048 B`）：`9d0aa349c560c4abe6c50aa4cf45487aca27e788fa96f8d78d39a9d9db5b4eeb` — [固定链接](https://github.com/Revee1106/idle-fishing/blob/99db7dddb5ecf15fa1c1f7c8e0af33c5fb83872f/reports/frontend/FE-UI-002/design/b5-b-design-02-r1/03-map-10-scroll.png)
+  - `04-map-10-mobile.png`（`1792×1370`，`3,419,013 B`）：`1f7543cfbd9775d286f8068e5efee1252bc1bbf792ca761ebc95d95582bcb3f2` — [固定链接](https://github.com/Revee1106/idle-fishing/blob/99db7dddb5ecf15fa1c1f7c8e0af33c5fb83872f/reports/frontend/FE-UI-002/design/b5-b-design-02-r1/04-map-10-mobile.png)
+  - `05-corrections-detail-and-guard.png`（`1920×1360`，`800,319 B`）：`8200c2fa627b4b01dd21d26d2a7f21b944933859079a78e02e8f5dbb6de775e9`
+  - `06-viewport-layout-checks.png`（`1920×1260`，`2,000,273 B`）：`331b7bde979724b3556c8d8ac4931d701171ebe4ec43250d883e2d5c82491c85`
+- **视觉与像素级校核结果**：
+  - 第一视觉基准 `scheme-a-04-5regions-expansion.png`（SHA-256 `65a781b6a53feff6b0ff6034386bfe6f867b5f767a3390e55b8b833b3daf4662`）构图、色调、光影、两行奶油色左上头部与木框标牌完整还原；`00` 未遮挡区域 `OUTSIDE_PATCH_MAX_DIFF=0`。
+  - `01` vs `02` 像素级同底图证明：`1,116,000 px` 手机视口中 4 个允许叠层框外 **`OUTSIDE_DIFF_PX=0, MAX_OUTSIDE_DIFF=0`**；首期无五点定位轨、无未上线占位、无属性门槛泄露。
+  - `03` 十地区真实手绘水彩长卷（核心 5 区零搬迁 + 上游 3 区雪溪 + 下游 2 区湿地群岛），两处接缝（`S-UP y=1164..1344`、`S-DOWN y=2208..2278`）均经高分辨率目检自然连续；内嵌画幅与 `04` 同源 `scroll_10_labeled.png` 逐像素 `extrema=((0,0),(0,0),(0,0))`。
+  - `05` 完成六项关联修正（标尺斜线与 `5.0m`/`8.5m` + 三失败原因、`ConfirmDialog` 与 `Nat` 精确十进制比较 + 报价绑定、`sanitizeDraftForRegions` 失效禁用、自然玩家文案、隐藏/无底图地区保底可达入口）。
+  - `06` 完成四尺寸静态安全区检查（`320×568` / `360×640` / `430×900` / `390×840`，明确非平台实测），含真实鱼种线索与报错文字展开抽屉。
+- **偏差与未完成事项**：本轮设计交付**无缺图**；执行中途曾触发一次 `image-generator` HTTP `429` 容量限流（`1h48m57s` 重置后已按原方案恢复并完成全部真画生成，未追加付费、未用框图冒充）。待确认事项：负责人看图确认；后续 `worldmap` 独立分包及生产开发须另行授权。
+- **严格边界声明**：旧稿 `design/b5-b-design-01/` 与 `design/b5-b-design-02/` 零改动；**零生产代码、零正式美术资源、零测试、零公共契约、零配置/规则/数值、零分包与构建链改动**；未构建或运行正式验收；`BE-010` 继续暂停。
