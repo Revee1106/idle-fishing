@@ -572,7 +572,7 @@ export class GearAndRegionPanel implements GamePanel {
     const s = this.lastState;
     if (!s || !s.fishing || !this.draft || !s.canDispatchBusinessCommands || this.localCommandInFlight) return;
     const validated = validateDraftTarget(this.draft, s.regions);
-    if (!validated.valid) {
+    if (validated.valid === false) {
       this.summaryHintLabel.string = validated.message;
       this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
       this.draft = null;
@@ -581,6 +581,13 @@ export class GearAndRegionPanel implements GamePanel {
       return;
     }
     const selection: Selection = { ...validated.selection };
+    const liveAdmit = this.ctx.controller.queryAdmission(selection);
+    if (!liveAdmit.allowed) {
+      this.render(s);
+      this.summaryHintLabel.string = '当前装备未满足该钓位准入要求，请先调整装备';
+      this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
+      return;
+    }
     if (selection.regionId !== s.fishing.selection.regionId) {
       void this.dispatchGuarded(() =>
         this.ctx.controller.dispatchCommand({
@@ -639,7 +646,7 @@ export class GearAndRegionPanel implements GamePanel {
         if (!liveState) return;
         const check = revalidateUnlockQuote(binding, liveState, store.getActiveUnlockToken());
         store.invalidateUnlockQuote();
-        if (!check.valid) {
+        if (check.valid === false) {
           this.summaryHintLabel.string = check.reason;
           this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
           this.render(liveState);
@@ -866,14 +873,12 @@ export class GearAndRegionPanel implements GamePanel {
     // 3. Apply & Restore
     const isRegionChange = draft.regionId !== live.regionId;
     this.btnApplySelection.setVariant(
-      canCmd && hasDraftDiff && draftValid.valid,
-      !draftValid.valid
+      canCmd && hasDraftDiff && draftValid.valid && adm.allowed,
+      !draftValid.valid || !hasDraftDiff
         ? 'NEUTRAL'
-        : !hasDraftDiff
-          ? 'NEUTRAL'
-          : adm.allowed
-            ? 'MINT'
-            : 'GOLD',
+        : adm.allowed
+          ? 'MINT'
+          : 'DISABLED',
       !draftValid.valid
         ? '请先选择有效钓位'
         : !hasDraftDiff
@@ -914,8 +919,11 @@ export class GearAndRegionPanel implements GamePanel {
           : '配置变更未通过校验';
         this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
       }
-    } else if (!draftValid.valid) {
+    } else if (draftValid.valid === false) {
       this.summaryHintLabel.string = draftValid.message;
+      this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
+    } else if (hasDraftDiff && !adm.allowed) {
+      this.summaryHintLabel.string = '当前装备未满足该钓位准入要求，请先调整装备';
       this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
     } else {
       this.summaryHintLabel.string = hasDraftDiff

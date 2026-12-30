@@ -617,7 +617,7 @@ export class RegionDetailDrawer {
         if (!liveState) return;
         const check = revalidateUnlockQuote(binding, liveState, this.draftStore.getActiveUnlockToken());
         this.draftStore.invalidateUnlockQuote();
-        if (!check.valid) {
+        if (check.valid === false) {
           this.drawerFeedback = check.reason;
           this.render(liveState);
           return;
@@ -648,7 +648,7 @@ export class RegionDetailDrawer {
     }
 
     const validation = validateDraftTarget(this.draftSelection, s.regions);
-    if (!validation.valid) {
+    if (validation.valid === false) {
       this.draftSelection = null;
       this.drawerFeedback = validation.message;
       this.render(s);

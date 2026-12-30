@@ -890,4 +890,226 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
     bundle.controller.destroy();
     router.destroy();
   });
+
+  it('B5-B-GAP-01: GearAndRegionPanel admission guard disables apply, blocks post-render drift, and dispatches exact CHANGE_SELECTION / CHANGE_REGION once admissible', async () => {
+    const dispatched: Command[] = [];
+    const admittedCalls: Selection[] = [];
+    const heldResolvers: Array<(r: Result<CommandReply>) => void> = [];
+    let forceDeny = false;
+
+    let currentState = makeBaseState({
+      regions: [
+        {
+          id: 'region.pond',
+          nameKey: 'name.region.pond',
+          unlocked: true,
+          eligible: false,
+          cost: '0',
+          positions: [
+            { id: 'position.pond.shore', distanceM: 3, depthM: 4, admitted: true, reasons: [] },
+            { id: 'position.pond.deep', distanceM: 6, depthM: 6, admitted: false, reasons: ['CAST_TOO_FAR', 'DEPTH_TOO_DEEP', 'LINE_TOO_SHORT'] },
+          ],
+        },
+        {
+          id: 'region.river',
+          nameKey: 'name.region.river',
+          unlocked: true,
+          eligible: true,
+          cost: '50',
+          positions: [
+            { id: 'position.river.bank', distanceM: 2, depthM: 2, admitted: true, reasons: [] },
+          ],
+        },
+      ],
+    });
+
+    const stubController = {
+      getState: () => currentState,
+      queryAdmission: (sel: Selection): AdmissionResult => {
+        admittedCalls.push({ ...sel });
+        if (forceDeny) {
+          return {
+            allowed: false,
+            reasons: ['LINE_TOO_SHORT'],
+            requiredLineM: 8.485,
+            effectiveLineM: 5,
+          };
+        }
+        if (sel.positionId === 'position.pond.deep' && (sel.rodId !== 'rod.plus' || sel.lineId !== 'line.plus')) {
+          return {
+            allowed: false,
+            reasons: ['CAST_TOO_FAR', 'DEPTH_TOO_DEEP', 'LINE_TOO_SHORT'],
+            requiredLineM: 8.485,
+            effectiveLineM: 5,
+          };
+        }
+        return {
+          allowed: true,
+          reasons: [],
+          requiredLineM: sel.positionId === 'position.pond.deep' ? 8.485 : 5,
+          effectiveLineM: sel.lineId === 'line.plus' ? 15 : 5,
+        };
+      },
+      queryEncyclopedia: (): Result<Page<SpeciesView>> => ({
+        ok: true,
+        data: { items: [], revision: '1', total: 0 },
+      }),
+      dispatchCommand: (cmd: Command) => {
+        dispatched.push(cmd);
+        return new Promise<Result<CommandReply>>((res) => heldResolvers.push(res));
+      },
+    } as unknown as FormalAppController;
+
+    const root = new Node('Gap01Root');
+    const assets = { whiteFrame: new SpriteFrame('w'), badgeFrame: null, artLoader: null };
+    const router = new ShellRouter();
+    const draftStore = new WorldMapDraftStore();
+    const mapArt = new WorldMapArtLoader({
+      loadOverride: (_p, cb) => cb(null, new SpriteFrame('wm')),
+    });
+    router.register({ id: 'home', onEnter: () => {} });
+    router.register({ id: 'worldmap', onEnter: () => {} });
+    router.register({ id: 'gear', onEnter: () => {} });
+    router.navigate('worldmap');
+    const dialog = new ConfirmDialog(root, 720, 1280, assets);
+    const mapPanel = new WorldMapPanel(
+      { assets, controller: stubController, router, dialog, artLoader: null, worldMapDraftStore: draftStore },
+      {
+        artLoader: mapArt,
+        draftStore,
+        onGoGearWithDraft: () => router.navigate('gear'),
+      }
+    );
+    const gear = new GearAndRegionPanel({
+      assets,
+      controller: stubController,
+      router,
+      dialog,
+      artLoader: null,
+      worldMapDraftStore: draftStore,
+    });
+    root.addChild(mapPanel.node);
+    root.addChild(gear.node);
+    const { vp, navTopY } = makeViewport(390, 840);
+    mapPanel.applyViewport(vp, navTopY);
+    mapPanel.render(currentState);
+
+    // 1. Go Gear from deep pond drawer with basic equipment -> BtnApplySelection disabled & zero dispatch
+    mapPanel.openRegionDrawer('region.pond');
+    mapPanel.drawer.selectSpot('position.pond.deep');
+    clickBtn(mapPanel.node, 'BtnDrawerPrimary');
+    assert.equal(router.getCurrentId(), 'gear');
+    gear.render(currentState);
+    const applyNode = findNode(gear.node, 'BtnApplySelection')!;
+    const applyBtn = applyNode.getComponent(Button)!;
+    assert.equal(applyBtn.interactable, false, 'BtnApplySelection must be disabled when equipment is inadmissible');
+    applyNode.emit(Button.EventType.CLICK);
+    assert.equal(dispatched.length, 0, 'Inadmissible click must dispatch 0 commands');
+    assert.equal((gear.getSummarySnapshot().draft as Selection).positionId, 'position.pond.deep', 'Editable draft must stay intact');
+
+    // 2. Equip admissible rod + line -> BtnApplySelection enables
+    clickBtn(gear.node, 'BtnCycleRod');
+    clickBtn(gear.node, 'BtnCycleLine');
+    assert.equal((gear.getSummarySnapshot().draft as Selection).rodId, 'rod.plus');
+    assert.equal((gear.getSummarySnapshot().draft as Selection).lineId, 'line.plus');
+    assert.equal(applyBtn.interactable, true, 'BtnApplySelection must enable once equipment meets admission');
+
+    // 3. Post-display admission flip -> applySelection re-checks complete Selection, blocks dispatch, preserves draft & disables button
+    forceDeny = true;
+    admittedCalls.length = 0;
+    applyNode.emit(Button.EventType.CLICK);
+    assert.equal(dispatched.length, 0, 'Post-display admission drift must block dispatch');
+    assert.equal(admittedCalls.length >= 1, true, 'applySelection must re-call queryAdmission');
+    assert.deepEqual(admittedCalls[0], {
+      regionId: 'region.pond',
+      positionId: 'position.pond.deep',
+      rodId: 'rod.plus',
+      lineId: 'line.plus',
+      baitId: 'bait.free',
+    });
+    assert.equal(applyBtn.interactable, false, 'BtnApplySelection must disable after re-check denies admission');
+    assert.equal((gear.getSummarySnapshot().draft as Selection).positionId, 'position.pond.deep');
+
+    // 4. Admission restored -> render re-enables -> double-tap sends at most 1 exact same-region CHANGE_SELECTION
+    forceDeny = false;
+    gear.render(currentState);
+    assert.equal(applyBtn.interactable, true);
+    applyNode.emit(Button.EventType.CLICK);
+    applyNode.emit(Button.EventType.CLICK);
+    assert.equal(dispatched.length, 1, 'Same-region apply double-tap must dispatch at most 1 command');
+    assert.deepEqual(dispatched[0], {
+      type: 'CHANGE_SELECTION',
+      selection: {
+        regionId: 'region.pond',
+        positionId: 'position.pond.deep',
+        rodId: 'rod.plus',
+        lineId: 'line.plus',
+        baitId: 'bait.free',
+      },
+    });
+    heldResolvers.shift()?.({
+      ok: true,
+      data: { changed: true, revision: '2', goldDelta: '0', fishIds: [], objectIds: [], notices: [] },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    // Update live state to reflect applied deep-pond selection
+    currentState = makeBaseState({
+      regions: currentState.regions,
+      fishing: {
+        phase: 'IDLE',
+        selection: {
+          regionId: 'region.pond',
+          positionId: 'position.pond.deep',
+          rodId: 'rod.plus',
+          lineId: 'line.plus',
+          baitId: 'bait.free',
+        },
+        preferredBaitId: 'bait.free',
+        progress: 0,
+        enabled: false,
+      },
+    });
+    gear.render(currentState);
+
+    // 5. Cross-region draft (unlocked region.river) -> dispatches exact CHANGE_REGION once
+    draftStore.setDraft(
+      {
+        regionId: 'region.river',
+        positionId: 'position.river.bank',
+        rodId: 'rod.plus',
+        lineId: 'line.plus',
+        baitId: 'bait.free',
+      },
+      'gear',
+      '1:e1'
+    );
+    gear.render(currentState);
+    assert.equal(applyBtn.interactable, true);
+    applyNode.emit(Button.EventType.CLICK);
+    applyNode.emit(Button.EventType.CLICK);
+    assert.equal(dispatched.length, 2, 'Cross-region apply double-tap must dispatch at most 1 command');
+    assert.deepEqual(dispatched[1], {
+      type: 'CHANGE_REGION',
+      regionId: 'region.river',
+      selection: {
+        regionId: 'region.river',
+        positionId: 'position.river.bank',
+        rodId: 'rod.plus',
+        lineId: 'line.plus',
+        baitId: 'bait.free',
+      },
+    });
+    heldResolvers.shift()?.({
+      ok: true,
+      data: { changed: true, revision: '3', goldDelta: '0', fishIds: [], objectIds: [], notices: [] },
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    mapPanel.dispose();
+    gear.dispose();
+    router.destroy();
+  });
 });
