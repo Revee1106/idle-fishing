@@ -4566,3 +4566,11 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - 四目标构建及完整来源与隔离校验（`wx-v1-dev` → `web-mobile-fe003-dev` → `web-mobile` → `wechatgame`）：各 `0/1`。
   - 隔离 Web、微信开发者工具平台验收：各 `0/1`（微信未授权代填 AppID，独立 T2 后暂停待负责人打开）；独立正式探针 `0` 次。
 - **状态**：`FE_UI_002_B5_B_AUTH_02_IN_PROGRESS`（本笔提交推送并远端读回核验后，执行三文件定点修改并交由 Neon 完成完整静态复核）。
+
+## B5-B-BLOCK-02 / PRECHECK-B5-B-BLOCK-02 · 2026-12-30 Asia/Taipei（第二次正式类型检查失败，待裁决）
+
+- **远端事实**　FE-UI-002-B5-B，dev/fe-ui-002。B5-B-AUTH-02 `3b6b316a44ebcbd2f4034ea3a908fe039a45fd2d` → HANDOFF-B5-B-02 `5aef8ea22e982c2855cfa7b92e14b4f674b55c45`（仅 TASK.md +27/-0）→ 固定候选 `7b32e794f45a13dace8b909841cb21abafc99489`。单父及路径已核对，候选相对接手仅 GearAndRegionPanel.ts +18/-10、RegionDetailDrawer.ts +2/-2、fe-ui-002-b5-b-worldmap.test.ts +222/-0。主干 `3845f911eab7eb7ee9e1163aa9ce63c12786900e`。
+- **原机停报**　负责人转交 Gemini 报告，隔离树 npm ci 与 sync-be009-runtime.mjs --build 均退出 0。2026-12-30 08:30:56.181Z 至 08:30:59.059Z，正式 tsc 累计 2/2，REAL_EXIT_CODE=2，FAIL。报告称 281 个扫描文件、1 条 TS2339，stdout 25,618 B，stderr 0 B，01-tsc-typecheck-r2.out.log SHA-256 `62e6c0115536b231f1d0361435bcd95dbd288bfd0f96e7fa5678a066ee720f2c`。主控未直接读取原机日志、构建树或工作区，以上为转报。两次失败及各自候选、原件、脚本、现场均须保留。10 组自动化、四目标构建与各自校验、两平台均各 0/1 NOT_RUN，独立正式探针 0。B5-B-GAP-01 仍待验证。
+- **主控预审**　[草稿身份函数](../../../apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapDraftStore.ts#L36-L40) 在首次候选 `ab5293800a2b76e66c28593e1877d0c74a67a4a3` 与本候选相同。按 [PersistenceView](../../../packages/contracts/src/index.ts#L214-L217)，只有 READY 带 identity。先读字段再判空不能满足联合类型约束。首次缺声明可能掩盖此错，固定候选前对照契约即可发现。现有证据仅表明类型检查阻断，未证实玩家存档损坏。AUTH-02 未授权修改该文件，[任务书 §5～6](B5-B-TASK.md) 要求正式失败停止受影响动作且不得自行修补或重跑。
+- **G3 评估，待批**　连续两轮未通过类型检查。建议保留存档身份校验，简化为 READY 才生成原 generation:epoch 键，INITIALIZING、DELETED、FROZEN 沿用空键。隔离或延期整项地图会影响本轮可玩目标，绕开身份校验有跨档风险。建议在固定候选前限额核查 B5-B 生产与专项测试两种编译上下文，特别是严格模式下回调赋值的 wentGearDraft（仅静态风险）。验证同档、换档、非就绪与旧草稿和报价失效。保留正式门禁及原失败，不以开发检查代验。
+- **状态**　`FE_UI_002_B5_B_BLOCKED_PENDING_OWNER_DECISION`。主控 Codex（具体子档、额度 UNKNOWN）按 PM-002 §3、§5 仅归档阻塞及其技术判断，随预审合并登记以避免额外交接。原机工程分工不变，独审 UNASSIGNED，BE-010 暂停。负责人本次询问停报必要性，尚未授权新修改、调试、复验、换候选或恢复执行。需另行明确裁决并完成远端核验后方可续接。
