@@ -44,6 +44,9 @@ import { registerDisplayLabels } from '../../../apps/game-client/assets/scripts/
 import { MainGameShellView } from '../../../apps/game-client/assets/scripts/ui/MainGameShellView';
 import { GearAndRegionPanel } from '../../../apps/game-client/assets/scripts/ui/panels/GearAndRegionPanel';
 import { ShopPanel } from '../../../apps/game-client/assets/scripts/ui/panels/ShopPanel';
+import { WorldMapArtLoader } from '../../../apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapArtLoader';
+import { WorldMapDraftStore } from '../../../apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapDraftStore';
+import { WorldMapPanel } from '../../../apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapPanel';
 import {
   formatBaitStockLine,
   isDraftDifferentFromLive,
@@ -396,23 +399,69 @@ describe('FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite', () => {
     const root = new Node('Root');
     const assets = { whiteFrame: new SpriteFrame('w'), badgeFrame: null, artLoader: null };
     const router = new ShellRouter();
+    const mapDraftStore = new WorldMapDraftStore();
+    const mapArt = new WorldMapArtLoader({
+      loadOverride: (_path, cb) => cb(null, new SpriteFrame('wm')),
+    });
     router.register({ id: 'gear', onEnter: () => {} });
     router.register({ id: 'shop', onEnter: () => {} });
+    router.register({ id: 'worldmap', onEnter: () => {} });
     router.navigate('gear');
     const dialog = new ConfirmDialog(root, 720, 1280, assets);
-    const gear = new GearAndRegionPanel({ assets, controller: stubController, router, dialog, artLoader: null });
+    const mapPanel = new WorldMapPanel(
+      { assets, controller: stubController, router, dialog, artLoader: null, worldMapDraftStore: mapDraftStore },
+      { artLoader: mapArt, draftStore: mapDraftStore }
+    );
+    const gear = new GearAndRegionPanel({
+      assets,
+      controller: stubController,
+      router,
+      dialog,
+      artLoader: null,
+      worldMapDraftStore: mapDraftStore,
+      openWorldMap: (origin) => {
+        mapDraftStore.setOrigin(origin);
+        router.navigate('worldmap');
+        mapPanel.onEnterWorldMap();
+      },
+    });
     const shop = new ShopPanel({ assets, controller: stubController, router, dialog, artLoader: null });
 
     gear.render(state);
-    // Browse rod + region -> ZERO dispatches
+    mapPanel.applyViewport(
+      {
+        visibleLeft: -360,
+        visibleRight: 360,
+        visibleBottom: -640,
+        visibleTop: 640,
+        coverCenterX: 0,
+        coverCenterY: 0,
+        coverWidth: 736,
+        coverHeight: 1296,
+        safeLeft: -360,
+        safeRight: 360,
+        safeBottom: -640,
+        safeTop: 640,
+        safeWidth: 720,
+        safeHeight: 1280,
+        capsuleBottomY: 560,
+      },
+      -528
+    );
+    mapPanel.render(state);
+    // Browse rod -> open real world map via BtnCycleRegion ("世界地图 >") -> select river -> ZERO dispatches
     clickBtn(gear.node, 'BtnCycleRod');
     clickBtn(gear.node, 'BtnCycleRegion');
+    assert.equal(router.getCurrentId(), 'worldmap', 'BtnCycleRegion must open real WorldMapPanel');
+    mapPanel.openRegionDrawer('region.river');
     assert.equal(dispatched.length, 0, 'Browsing must never auto-dispatch');
-    const snapDraft = gear.getSummarySnapshot().draft as Selection;
-    assert.equal(snapDraft.regionId, 'region.river');
-    assert.equal(snapDraft.positionId, 'position.river.bank', 'Region switch must sanitize positionId');
+    const drawerDraft = mapPanel.drawer.getDraftSelection();
+    assert.ok(drawerDraft, 'World map drawer must expose draft selection');
+    assert.equal(drawerDraft.regionId, 'region.river');
+    assert.equal(drawerDraft.positionId, 'position.river.bank', 'Region switch must select valid positionId');
 
-    // Leave gear -> navigate shop -> unapplied draft resets cleanly
+    // Leave map & gear -> navigate shop -> unapplied draft resets cleanly
+    mapPanel.onLeaveWorldMap(false);
     router.navigate('shop');
     gear.render(state);
     assert.equal((gear.getSummarySnapshot().draft as Selection).regionId, 'region.pond');
@@ -464,6 +513,7 @@ describe('FE-UI-002 B2 — Gear/Spot Prep & Shop Verification Suite', () => {
     await Promise.resolve();
     await Promise.resolve();
 
+    mapPanel.dispose();
     gear.dispose();
     shop.dispose();
     router.destroy();

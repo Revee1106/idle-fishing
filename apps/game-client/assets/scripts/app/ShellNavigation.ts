@@ -8,6 +8,7 @@
 export type ShellPageId =
   | 'boot'
   | 'home'
+  | 'worldmap'
   | 'gear'
   | 'stats'
   | 'shop'

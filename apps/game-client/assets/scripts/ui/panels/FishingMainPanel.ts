@@ -60,7 +60,13 @@ export class FishingMainPanel implements GamePanel {
     spButton.transition = Button.Transition.SCALE;
     spButton.zoomScale = 0.97;
     spButton.target = signpostNode;
-    const spClick = () => this.ctx.router.navigate('gear');
+    const spClick = () => {
+      if (this.ctx.openWorldMap) {
+        this.ctx.openWorldMap('home');
+      } else {
+        this.ctx.router.navigate('worldmap');
+      }
+    };
     signpostNode.on(Button.EventType.CLICK, spClick);
 
     this.signpostCardHandle = createHomeV2Card(

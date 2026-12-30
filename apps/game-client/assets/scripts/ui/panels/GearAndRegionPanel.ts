@@ -55,6 +55,13 @@ import {
   sanitizeDraftForRegions,
   selectionKey,
 } from './gear-v2/GearV2LayoutSpec';
+import {
+  revalidateUnlockQuote,
+  resolveSaveIdentityKey,
+  validateDraftTarget,
+  WorldMapDraftStore,
+} from './worldmap/WorldMapDraftStore';
+import { subtractNat } from './worldmap/WorldMapNat';
 
 const MAX_SPOT_PINS = 4;
 
@@ -92,9 +99,11 @@ export class GearAndRegionPanel implements GamePanel {
   private readonly summaryHintLabel: Label;
 
   private draft: Selection | null = null;
+  private draftCameFromMap = false;
   private lastLiveSelectionKey = '';
   private lastState: ShellViewState | null = null;
   private localCommandInFlight = false;
+  private readonly fallbackDraftStore = new WorldMapDraftStore();
   private unsubArt: (() => void) | null = null;
   private unsubRouter: (() => void) | null = null;
   private disposed = false;
@@ -189,12 +198,12 @@ export class GearAndRegionPanel implements GamePanel {
 
     this.btnCycleRegion = createHealingButton(
       'BtnCycleRegion',
-      '切换地区 ▸',
+      '世界地图 >',
       138,
       44,
       'NEUTRAL',
       ctx.assets,
-      () => this.cycleRegion(),
+      () => this.openWorldMapFromGear(),
       16,
       this.artLoader
     );
@@ -411,26 +420,71 @@ export class GearAndRegionPanel implements GamePanel {
     if (typeof this.ctx.router?.subscribe === 'function') {
       this.unsubRouter = this.ctx.router.subscribe((ev) => {
         if (this.disposed) return;
+        if (ev.to === 'gear' && ev.from === 'worldmap') {
+          this.adoptMapDraftIfPresent();
+          return;
+        }
         if (ev.to !== 'gear') {
           this.resetDraftToLive();
+          if (ev.to !== 'worldmap') {
+            this.getDraftStore().clearDraft();
+          }
         }
       });
     }
   }
 
+  private getDraftStore(): WorldMapDraftStore {
+    return this.ctx.worldMapDraftStore ?? this.fallbackDraftStore;
+  }
+
+  private adoptMapDraftIfPresent(): void {
+    const s = this.lastState;
+    const saveKey = s ? resolveSaveIdentityKey(s) : undefined;
+    const carried = this.getDraftStore().getDraft(saveKey);
+    if (carried) {
+      this.draft = { ...carried.selection };
+      this.draftCameFromMap = true;
+      if (s?.fishing) {
+        this.lastLiveSelectionKey = selectionKey(s.fishing.selection);
+      }
+    }
+  }
+
   private ensureDraft(s: ShellViewState): Selection | null {
     if (!s.fishing) return null;
+    const saveKey = resolveSaveIdentityKey(s);
+    const store = this.getDraftStore();
+    if (store.syncSaveIdentity(saveKey)) {
+      this.draft = null;
+      this.draftCameFromMap = false;
+    }
+    const carried = store.getDraft(saveKey);
     const liveKey = selectionKey(s.fishing.selection);
+    if (carried) {
+      this.draft = { ...carried.selection };
+      this.draftCameFromMap = true;
+      this.lastLiveSelectionKey = liveKey;
+      store.clearDraft();
+      return this.draft;
+    }
     if (!this.draft || liveKey !== this.lastLiveSelectionKey) {
       this.draft = { ...s.fishing.selection };
+      this.draftCameFromMap = false;
       this.lastLiveSelectionKey = liveKey;
     }
-    this.draft = sanitizeDraftForRegions(this.draft, s.regions);
+    const check = validateDraftTarget(this.draft, s.regions);
+    if (!check.valid) {
+      return this.draft;
+    }
+    this.draft = check.selection;
     return this.draft;
   }
 
   /** Resets unapplied draft when navigating away & back so stale drafts never mislead. */
   resetDraftToLive(): void {
+    this.draftCameFromMap = false;
+    this.getDraftStore().invalidateUnlockQuote();
     const live = this.lastState?.fishing?.selection;
     if (live) {
       this.draft = { ...live };
@@ -438,6 +492,18 @@ export class GearAndRegionPanel implements GamePanel {
     } else {
       this.draft = null;
       this.lastLiveSelectionKey = '';
+    }
+  }
+
+  private openWorldMapFromGear(): void {
+    const s = this.lastState;
+    if (s && this.draft) {
+      this.getDraftStore().setDraft(this.draft, 'gear', resolveSaveIdentityKey(s));
+    }
+    if (this.ctx.openWorldMap) {
+      this.ctx.openWorldMap('gear');
+    } else {
+      this.ctx.router.navigate('worldmap');
     }
   }
 
@@ -462,18 +528,6 @@ export class GearAndRegionPanel implements GamePanel {
       ...draft,
       ...(kind === 'ROD' ? { rodId: next } : kind === 'LINE' ? { lineId: next } : { baitId: next }),
     };
-    this.render(s);
-  }
-
-  private cycleRegion(): void {
-    const s = this.lastState;
-    if (!s || s.regions.length === 0) return;
-    const draft = this.ensureDraft(s);
-    if (!draft) return;
-    const idx = s.regions.findIndex((r) => r.id === draft.regionId);
-    const nextRegion = s.regions[(idx + 1) % s.regions.length];
-    const nextPos = nextRegion.positions[0]?.id ?? draft.positionId;
-    this.draft = sanitizeDraftForRegions({ ...draft, regionId: nextRegion.id, positionId: nextPos }, s.regions);
     this.render(s);
   }
 
@@ -517,8 +571,16 @@ export class GearAndRegionPanel implements GamePanel {
   private applySelection(): void {
     const s = this.lastState;
     if (!s || !s.fishing || !this.draft || !s.canDispatchBusinessCommands || this.localCommandInFlight) return;
-    const sanitized = sanitizeDraftForRegions({ ...this.draft }, s.regions);
-    const selection: Selection = { ...sanitized };
+    const validated = validateDraftTarget(this.draft, s.regions);
+    if (!validated.valid) {
+      this.summaryHintLabel.string = validated.message;
+      this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
+      this.draft = null;
+      this.draftCameFromMap = false;
+      this.render(s);
+      return;
+    }
+    const selection: Selection = { ...validated.selection };
     if (selection.regionId !== s.fishing.selection.regionId) {
       void this.dispatchGuarded(() =>
         this.ctx.controller.dispatchCommand({
@@ -542,12 +604,55 @@ export class GearAndRegionPanel implements GamePanel {
     if (!s || !this.draft || !s.canDispatchBusinessCommands || this.localCommandInFlight) return;
     const targetRegion = s.regions.find((r) => r.id === this.draft?.regionId);
     if (!targetRegion || targetRegion.unlocked) return;
-    void this.dispatchGuarded(() =>
-      this.ctx.controller.dispatchCommand({
-        type: 'UNLOCK_REGION',
-        regionId: targetRegion.id,
-      })
-    );
+    const uiState = resolveRegionUnlockUiState(targetRegion, s.canDispatchBusinessCommands, s.player?.gold);
+    if (!uiState.buttonEnabled) return;
+
+    const store = this.getDraftStore();
+    const saveKey = resolveSaveIdentityKey(s);
+    const binding = store.beginUnlockQuote(saveKey, targetRegion.id, targetRegion.cost);
+    const curGold = s.player?.gold ?? '0';
+    const remGold = subtractNat(curGold, targetRegion.cost) ?? '0';
+    const rName = localizeKey(targetRegion.nameKey);
+
+    this.ctx.dialog.showConfirm({
+      title: `确认解锁「${rName}」？`,
+      body: [
+        `消耗金币：${targetRegion.cost} 金`,
+        `当前余额：${curGold} 金`,
+        `解锁后剩余：${remGold} 金`,
+        '',
+        '解锁后暂不自动切换当前钓场。',
+      ].join('\n'),
+      confirmLabel: `确认解锁 (${targetRegion.cost}金)`,
+      cancelLabel: '取消',
+      danger: false,
+      isSafety: false,
+      iconKey: 'b4_icon_coin',
+      onCancel: () => {
+        if (store.getActiveUnlockToken() === binding.token) {
+          store.invalidateUnlockQuote();
+        }
+      },
+      onConfirm: () => {
+        if (this.disposed || this.localCommandInFlight) return;
+        const liveState = this.lastState;
+        if (!liveState) return;
+        const check = revalidateUnlockQuote(binding, liveState, store.getActiveUnlockToken());
+        store.invalidateUnlockQuote();
+        if (!check.valid) {
+          this.summaryHintLabel.string = check.reason;
+          this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
+          this.render(liveState);
+          return;
+        }
+        void this.dispatchGuarded(() =>
+          this.ctx.controller.dispatchCommand({
+            type: 'UNLOCK_REGION',
+            regionId: check.region.id,
+          })
+        );
+      },
+    });
   }
 
   private restorePreferredBait(): void {
@@ -612,7 +717,8 @@ export class GearAndRegionPanel implements GamePanel {
     const canCmd = s.canDispatchBusinessCommands && !busy;
     const adm = this.ctx.controller.queryAdmission(draft);
     const selectedRegion = s.regions.find((r) => r.id === draft.regionId);
-    const unlockState = resolveRegionUnlockUiState(selectedRegion, canCmd);
+    const draftValid = validateDraftTarget(draft, s.regions);
+    const unlockState = resolveRegionUnlockUiState(selectedRegion, canCmd, s.player?.gold);
 
     // 1. Region Plaque, Cutaway Diorama & Unlock Button
     this.regionTitleLabel.string = localizeKey(selectedRegion?.nameKey ?? draft.regionId);
@@ -665,7 +771,7 @@ export class GearAndRegionPanel implements GamePanel {
       );
     }
 
-    this.btnCycleRegion.setVariant(s.regions.length > 1 && !busy, 'NEUTRAL', '切换地区 ▸');
+    this.btnCycleRegion.setVariant(s.regions.length > 0 && !busy, 'NEUTRAL', '世界地图 >');
     this.btnCyclePosition.setVariant(positions.length > 1 && !busy, 'NEUTRAL', '切换钓位 ▸');
     this.btnUnlockRegion.setVariant(
       unlockState.buttonEnabled,
@@ -760,15 +866,23 @@ export class GearAndRegionPanel implements GamePanel {
     // 3. Apply & Restore
     const isRegionChange = draft.regionId !== live.regionId;
     this.btnApplySelection.setVariant(
-      canCmd && hasDraftDiff,
-      !hasDraftDiff ? 'NEUTRAL' : adm.allowed ? 'MINT' : 'GOLD',
-      !hasDraftDiff
-        ? '当前配置已生效'
-        : adm.allowed
-          ? isRegionChange
-            ? '切换钓场并应用'
-            : '应用当前配置'
-          : '提交配置（校验提示）'
+      canCmd && hasDraftDiff && draftValid.valid,
+      !draftValid.valid
+        ? 'NEUTRAL'
+        : !hasDraftDiff
+          ? 'NEUTRAL'
+          : adm.allowed
+            ? 'MINT'
+            : 'GOLD',
+      !draftValid.valid
+        ? '请先选择有效钓位'
+        : !hasDraftDiff
+          ? '当前配置已生效'
+          : adm.allowed
+            ? isRegionChange
+              ? '确认切换并应用'
+              : '应用当前配置'
+            : '去调整装备'
     );
     const canRestore = canCmd && live.baitId !== s.fishing.preferredBaitId;
     this.btnRestoreBait.setVariant(canRestore, 'GOLD', '恢复首选鱼饵');
@@ -800,9 +914,14 @@ export class GearAndRegionPanel implements GamePanel {
           : '配置变更未通过校验';
         this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
       }
+    } else if (!draftValid.valid) {
+      this.summaryHintLabel.string = draftValid.message;
+      this.summaryHintLabel.color = HEALING_COLORS.apricotCoral.clone();
     } else {
       this.summaryHintLabel.string = hasDraftDiff
-        ? '存在待应用更改 · 切换配置将重新抛竿'
+        ? this.draftCameFromMap
+          ? '拟选钓位未应用 · 离开后将放弃未应用的更改'
+          : '离开后将放弃未应用的更改'
         : '切换配置将重新抛竿';
       this.summaryHintLabel.color = (
         hasDraftDiff ? HEALING_COLORS.honeyGold : HEALING_COLORS.mutedInk

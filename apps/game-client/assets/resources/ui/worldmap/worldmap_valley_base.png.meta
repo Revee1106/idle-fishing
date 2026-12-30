@@ -1,0 +1,89 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "f34ac8e2-310c-45e2-875f-40b07f35d992",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "f34ac8e2-310c-45e2-875f-40b07f35d992@6c48a",
+      "displayName": "worldmap_valley_base",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "f34ac8e2-310c-45e2-875f-40b07f35d992",
+        "visible": false
+      },
+      "ver": "1.0.26",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "f34ac8e2-310c-45e2-875f-40b07f35d992@f9941",
+      "displayName": "worldmap_valley_base",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "none",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 450,
+        "height": 969,
+        "rawWidth": 450,
+        "rawHeight": 969,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [],
+          "indexes": [],
+          "uv": [],
+          "nuv": [],
+          "minPos": {},
+          "maxPos": {}
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "f34ac8e2-310c-45e2-875f-40b07f35d992@6c48a",
+        "atlasUuid": "",
+        "pixelsToUnits": 100
+      },
+      "ver": "1.0.11",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": false,
+    "hasAlpha": false,
+    "redirect": "f34ac8e2-310c-45e2-875f-40b07f35d992@6c48a",
+    "compressSettings": {}
+  }
+}

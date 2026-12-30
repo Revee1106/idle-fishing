@@ -59,6 +59,8 @@ import { SaveAndReportsPanel } from './panels/SaveAndReportsPanel';
 import { ShopPanel } from './panels/ShopPanel';
 import { StatsPanel } from './panels/StatsPanel';
 import { WarehousePanel } from './panels/WarehousePanel';
+import { WorldMapDraftStore, resolveSaveIdentityKey, type WorldMapOrigin } from './panels/worldmap/WorldMapDraftStore';
+import { WorldMapPanel } from './panels/worldmap/WorldMapPanel';
 import {
   computeB5AShellLayout,
   makeRect,
@@ -226,7 +228,10 @@ export class MainGameShellView {
   private readonly blockedBannerLabel: Label;
   private readonly panelHost: Node;
   private readonly panels = new Map<ShellPageId, GamePanel>();
+  private readonly worldMapDraftStore = new WorldMapDraftStore();
+  private readonly worldMapPanel: WorldMapPanel;
   private readonly saveReportsPanel: SaveAndReportsPanel;
+  private leavingWorldMapToGear = false;
   private readonly welcomeTracker = new WelcomeReportPromptTracker();
   private pendingShowPromptCheck = false;
   private readonly navBarNode: Node;
@@ -605,13 +610,44 @@ export class MainGameShellView {
     this.dialog = new ConfirmDialog(this.node, SHELL_WIDTH, SHELL_HEIGHT, this.assets, this.artLoader);
 
     // 5. Instantiate Modular Panels
+    const openWorldMap = (origin: WorldMapOrigin) => {
+      if (this.destroyed || this.welcomePostcard.isVisible() || this.dialog.isVisible()) return;
+      const st = this.controller.getState();
+      if (this.isMandatoryStatusRoute(st.recommendedRoute)) return;
+      this.worldMapDraftStore.setOrigin(origin);
+      this.router.navigate('worldmap');
+      this.worldMapPanel.onEnterWorldMap();
+    };
     const panelCtx: PanelHostContext = {
       assets: this.assets,
       artLoader: this.artLoader,
       controller: this.controller,
       router: this.router,
       dialog: this.dialog,
+      worldMapDraftStore: this.worldMapDraftStore,
+      openWorldMap,
     };
+    this.worldMapPanel = new WorldMapPanel(panelCtx, {
+      draftStore: this.worldMapDraftStore,
+      onNavigateBack: () => {
+        const origin = this.worldMapDraftStore.getOrigin();
+        if (origin === 'gear') {
+          this.leavingWorldMapToGear = true;
+          this.worldMapPanel.onLeaveWorldMap(true);
+          this.router.navigate('gear');
+          this.leavingWorldMapToGear = false;
+          return;
+        }
+        this.worldMapPanel.onLeaveWorldMap(false);
+        this.router.navigate('home');
+      },
+      onGoGearWithDraft: () => {
+        this.leavingWorldMapToGear = true;
+        this.worldMapPanel.onLeaveWorldMap(true);
+        this.router.navigate('gear');
+        this.leavingWorldMapToGear = false;
+      },
+    });
     this.saveReportsPanel = new SaveAndReportsPanel(panelCtx, {
       onAcknowledgeReport: (identityKey, reportId) => {
         if (identityKey && reportId) {
@@ -640,6 +676,7 @@ export class MainGameShellView {
     });
     const panelList: GamePanel[] = [
       new FishingMainPanel(panelCtx),
+      this.worldMapPanel,
       new GearAndRegionPanel(panelCtx),
       new StatsPanel(panelCtx),
       new ShopPanel(panelCtx),
@@ -659,7 +696,7 @@ export class MainGameShellView {
 
     // Register all ShellPageIds on router
     const allRoutes: ShellPageId[] = [
-      'boot', 'home', 'gear', 'stats', 'shop', 'warehouse',
+      'boot', 'home', 'worldmap', 'gear', 'stats', 'shop', 'warehouse',
       'aquarium', 'policies', 'collection', 'ads', 'reports', 'recovery', 'deleted',
     ];
     for (const r of allRoutes) {
@@ -698,8 +735,14 @@ export class MainGameShellView {
       })
     );
     this.unsubscribers.push(
-      this.router.subscribe(() => {
+      this.router.subscribe((ev) => {
         if (this.destroyed || !isValid(this.node, true)) return;
+        if (ev.from === 'worldmap' && ev.to !== 'worldmap') {
+          this.worldMapPanel.onLeaveWorldMap(this.leavingWorldMapToGear && ev.to === 'gear');
+        }
+        if (ev.to === 'worldmap') {
+          this.worldMapPanel.onEnterWorldMap();
+        }
         this.render(this.controller.getState());
       })
     );
@@ -752,8 +795,17 @@ export class MainGameShellView {
 
   private syncRouteForState(s: ShellViewState): void {
     const cur = this.router.getCurrentId();
+    const saveKey = resolveSaveIdentityKey(s);
+    if (this.worldMapDraftStore.syncSaveIdentity(saveKey)) {
+      if (this.dialog.isVisible() && !this.dialog.isSafetyDialog()) {
+        this.dialog.hide();
+      }
+      this.worldMapPanel.drawer.close();
+    }
     if (s.bindingMode === 'PRODUCTION_UNBOUND' || this.isMandatoryStatusRoute(s.recommendedRoute)) {
-      // B4-04 / B4-VIS-01: Mandatory safety routes preempt WelcomePostcardOverlay and non-safety dialogs.
+      // B4-04 / B4-VIS-01: Mandatory safety routes preempt WelcomePostcardOverlay, non-safety dialogs, and worldmap draft.
+      this.worldMapDraftStore.clearAll();
+      this.worldMapPanel.drawer.close();
       if (this.welcomePostcard.isVisible()) {
         this.welcomePostcard.hide();
       }
@@ -793,6 +845,8 @@ export class MainGameShellView {
       !this.welcomePostcard.isVisible() &&
       !isReadingOlder
     ) {
+      this.worldMapDraftStore.clearAll();
+      this.worldMapPanel.drawer.close();
       this.welcomeTracker.markPrompted(identityKey, topReportId);
       this.welcomePostcard.show(s.reports[0], s, identityKey);
     }
@@ -879,6 +933,9 @@ export class MainGameShellView {
     this.subTabStrip.setPosition(0, b5a.subTabCenterY, 0);
     this.applyPanelHostPlacement(curRoute);
 
+    // B5-B: Sync full-visible-canvas Cover geometry & capsule-safe chrome to WorldMapPanel.
+    this.worldMapPanel.applyViewport(b5a.overlayViewport, b5a.navTopY);
+
     // B5-A-03: Sync full-visible-canvas coverage & capsule-safe card layout to overlays.
     this.welcomePostcard.applyViewport(b5a.overlayViewport);
     this.dialog.applyViewport(b5a.overlayViewport);
@@ -916,7 +973,7 @@ export class MainGameShellView {
 
   private applyPanelHostPlacement(route: ShellPageId): void {
     const b5a = this.b5aLayout;
-    if (route === 'home') {
+    if (route === 'home' || route === 'worldmap') {
       this.panelHost.setPosition(0, -4, 0);
       this.panelHost.setScale(new Vec3(1, 1, 1));
     } else if (route === 'gear' || route === 'stats' || route === 'collection' || route === 'aquarium') {
@@ -1141,10 +1198,14 @@ export class MainGameShellView {
       this.headerStatusLabel.string = '';
     }
 
-    // Hide header backdrop on home so sky shows through cleanly; solid cream on secondary pages
+    // Hide header backdrop on home & worldmap so sky/watershed shows through cleanly; solid cream on secondary pages
     const isHomeView = route === 'home' && s.bindingMode !== 'PRODUCTION_UNBOUND';
-    this.headerBackdrop.active = !isHomeView;
+    const isWorldMapView = route === 'worldmap' && s.bindingMode !== 'PRODUCTION_UNBOUND';
+    this.headerBackdrop.active = !isHomeView && !isWorldMapView;
     this.headerBackdropSprite.color = GAME_THEME.headerBg.clone();
+    this.playerPillNode.active = !isWorldMapView;
+    this.headerStatusLabel.node.active = !isWorldMapView;
+    this.utilityCol.active = !isWorldMapView;
 
     // Update top-right utility shortcuts
     for (const spec of TOP_UTILITIES) {
@@ -1222,11 +1283,15 @@ export class MainGameShellView {
 
     const mandatory = this.isMandatoryStatusRoute(s.recommendedRoute);
     const activePrimary: ShellPageId =
-      route === 'stats'
-        ? 'gear'
-        : route === 'aquarium'
-          ? 'collection'
-          : route;
+      route === 'worldmap'
+        ? this.worldMapDraftStore.getOrigin() === 'gear'
+          ? 'gear'
+          : 'home'
+        : route === 'stats'
+          ? 'gear'
+          : route === 'aquarium'
+            ? 'collection'
+            : route;
 
     const inv = s.inventory;
     const keepBadge = Boolean(inv && (inv.pending || inv.count >= inv.capacity));
@@ -1408,6 +1473,7 @@ export class MainGameShellView {
     if (this.destroyed) return;
     this.destroyed = true;
     this.ticker.dispose();
+    this.worldMapDraftStore.clearAll();
     this.welcomeTracker.clear();
     this.welcomePostcard.dispose();
     this.dialog.dispose();

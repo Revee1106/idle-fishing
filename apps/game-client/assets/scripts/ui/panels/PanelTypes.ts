@@ -12,6 +12,7 @@ import {
 } from '../CodeFirstFactory';
 import type { ConfirmDialog } from '../ConfirmDialog';
 import { GAME_THEME } from '../GameTheme';
+import type { WorldMapDraftStore, WorldMapOrigin } from './worldmap/WorldMapDraftStore';
 
 export const PANEL_WIDTH = 700;
 export const PANEL_HEIGHT = 910;
@@ -22,6 +23,8 @@ export interface PanelHostContext {
   readonly router: ShellRouter;
   readonly dialog: ConfirmDialog;
   readonly artLoader?: UiAssets['artLoader'];
+  readonly worldMapDraftStore?: WorldMapDraftStore;
+  readonly openWorldMap?: (origin: WorldMapOrigin) => void;
 }
 
 export interface GamePanel {

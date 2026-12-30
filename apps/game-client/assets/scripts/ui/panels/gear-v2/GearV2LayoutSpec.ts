@@ -7,6 +7,7 @@
  */
 import type { BaitKind, EquipmentView, RegionView, Selection } from '@idle-fishing/contracts';
 import type { HealingArtKey } from '../ui-kit/HealingArtLoader';
+import { isNatGte } from '../worldmap/WorldMapNat';
 
 export const GEAR_V2_LAYOUT = {
   panelWidth: 700,
@@ -113,7 +114,8 @@ export interface RegionUnlockUiState {
 
 export function resolveRegionUnlockUiState(
   region: RegionView | undefined,
-  canDispatch: boolean
+  canDispatch: boolean,
+  playerGold?: string | null
 ): RegionUnlockUiState {
   if (!region) {
     return {
@@ -126,7 +128,7 @@ export function resolveRegionUnlockUiState(
   }
   if (region.unlocked) {
     return {
-      statusText: '✓ 地区已解锁',
+      statusText: '√ 地区已解锁',
       buttonText: '已解锁',
       buttonVariant: 'DISABLED',
       buttonEnabled: false,
@@ -134,6 +136,16 @@ export function resolveRegionUnlockUiState(
     };
   }
   if (region.eligible) {
+    const canAfford = playerGold === undefined ? true : isNatGte(playerGold, region.cost);
+    if (!canAfford) {
+      return {
+        statusText: `金币不足 · 需 ${region.cost} 金`,
+        buttonText: `金币不足 (${region.cost}金)`,
+        buttonVariant: 'DISABLED',
+        buttonEnabled: false,
+        tone: 'LOCKED',
+      };
+    }
     return {
       statusText: `可解锁 · 需 ${region.cost} 金`,
       buttonText: `解锁 (${region.cost}金)`,
@@ -145,8 +157,8 @@ export function resolveRegionUnlockUiState(
   return {
     statusText: `暂未满足解锁条件 (${region.cost} 金)`,
     buttonText: `未满足 (${region.cost}金)`,
-    buttonVariant: canDispatch ? 'GOLD' : 'DISABLED',
-    buttonEnabled: canDispatch,
+    buttonVariant: 'DISABLED',
+    buttonEnabled: false,
     tone: 'LOCKED',
   };
 }
