@@ -4422,3 +4422,30 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **范围调整**　原设计交付 `186d236443c91acc19acd088b00156e7261a2343` 保留，地图待整改。以[原五地区水彩长卷](design/b5-b-design-01/concepts/scheme-a-04-5regions-expansion.png)替代上一轮两地区局部构图作为 R1 视觉基准。首期同屏保留五处地貌，仅对公开地区提供入口。A+B 指未上线普通地区保留风景，已公开未解锁普通地区显示名称和真实可披露条件，隐藏地区发现公开前不泄露，已公开后必须可达。两处公开、五处公开、十处延展及手机浏览均需出图。示例地名、门槛、费用与未来区域数量不转为正式配置。保留原五键、浅深标尺、换装草稿与解锁二次确认。
 - **职责与状态**　当前主控 Codex（具体平台子档及额度 UNKNOWN）为本笔决定与[正式 R1 任务书](B5-B-DESIGN-02-R1-TASK.md)的唯一归档者。任务涉及视觉基准重定、验收设计及同一笔授权归档，按负责人指定合并处理，未另拆事务交接。上轮 Gemini 已完成 DESIGN-02 交付，现由负责人指定 Gemini 接手 R1 设计修正，具体实际模型、额度、唯一写入者及接手时间于接手时据实登记，不自动沿用旧选型。综合独审 UNASSIGNED。规范分支 `dev/fe-ui-002`，main `3845f911eab7eb7ee9e1163aa9ce63c12786900e`。连接器归档，本机工作区 NOT_RUN。
 - **门禁**　`B5_B_DESIGN_02_R1_AUTHORIZED_PENDING_HANDOFF`。完成本笔远端复核及 Gemini 接手登记和复核后，仅按任务书执行设计整改。交付后停在负责人看图确认。无业务实施、正式资源、契约、配置、测试、构建、独审、冻结、合并、tag 或发布授权。BE-010 继续暂停。
+
+## ROLE-B5-B-DESIGN-02-R1 / HANDOFF-B5-B-DESIGN-02-R1 · 2026-12-30 Asia/Taipei（具体时分 13:26+08:00）
+
+- **Event IDs**：`ROLE-B5-B-DESIGN-02-R1`、`HANDOFF-B5-B-DESIGN-02-R1`
+- **Task ID**：`FE-UI-002-B5-B / B5-B-DESIGN-02-R1`（世界地图视觉设计整改与长期扩展方案验证）
+- **Type**：Role & Handoff Registration
+- **Occurred at**：`2026-12-30 13:26 +08:00 (Asia/Taipei)`
+- **Previous event ID**：`OWNER-B5-B-SELECTION-02 / B5-B-DESIGN-02-R1-AUTH-01`
+- **Source & authority**：项目负责人当次明确确认（`2026-12-30 13:22 +08:00`），引用正式任务书 [B5-B-DESIGN-02-R1-TASK.md](B5-B-DESIGN-02-R1-TASK.md)。
+- **PM-002 §5 当次接手确认**：自 `a4c15868d827d554f1a15e73e702957093af0963` 至本次原机 Antigravity Gemini 接手，除本次指示及待归档接手记录外，其他未同步撤销、缩权、角色/授权变更或关键决定为 **`NONE`**。
+- **角色分配、选型与唯一写入者**：
+  - 沿用原机 Antigravity 双阶段分工（事前指定与自述模型一致，平台选型经负责人核对可用，精确余额 `UNKNOWN`）：
+    - `gemini-4-neon-high`：设计规划、美术与交互主导、原稿还原度把控、地图扩展方案、全部设计成果完整静态复核（不具独审效力）。
+    - `gemini-helium-high`：实际执行、图像工具调用、制图、校图、材料整理及 Git 归档，为本轮**唯一写入者**。
+  - 原角色交接：由上一轮主控归档（`a4c15868`）正式交接至本原机会话 Gemini 执行 R1 设计整改。
+  - 综合独立审核：**`UNASSIGNED`**。
+- **已核验基线与参照**：
+  - 仓库与规范分支：`Revee1106/idle-fishing`、`dev/fe-ui-002`（本地规范工作区 `D:\idle-fishing-fe-ui-002` 干净、无 `stash`，已安全快进至 `a4c15868d827d554f1a15e73e702957093af0963`）。
+  - 主干恢复入口：`main@3845f911eab7eb7ee9e1163aa9ce63c12786900e`（`PROJECT_CONTEXT.md`）。
+  - 上一轮设计候选：`186d236443c91acc19acd088b00156e7261a2343`（交付归档 `5cc51cd883abe3dd9600f66a2d85b373bd55d7f6`）。
+  - 第一视觉基准：`reports/frontend/FE-UI-002/design/b5-b-design-01/concepts/scheme-a-04-5regions-expansion.png`（SHA-256 `65a781b6a53feff6b0ff6034386bfe6f867b5f767a3390e55b8b833b3daf4662`，本地已实查一致）。
+- **权限边界与禁止项**：
+  - 仅允许新增 `reports/frontend/FE-UI-002/design/b5-b-design-02-r1/`（四张核心图、共用无字底图、必要修正与多尺寸对照图、`DESIGN.md`、`SHA256SUMS.txt`）及在本文件追加接手与交付记录。
+  - 禁止修改旧设计稿、任务书、生产代码、正式美术资源、测试、公共契约、配置、规则、数值、分包配置、构建链及验证器。
+  - 禁止安装依赖、构建、游戏运行、正式验收、独审、冻结、合并、`tag`、微信上传及发布。`BE-010` 继续暂停。
+- **状态与剩余工作**：`B5_B_DESIGN_02_R1_IN_PROGRESS`（本笔推送并远端读回后立即执行：无字五地区底图、01/02 同底图对比、03/04 十地区长卷与手机分镜、关联修正对照板、四尺寸静态检查、`DESIGN.md`、`SHA256SUMS.txt` 及交付归档；完成后停在 `B5_B_DESIGN_02_R1_READY_FOR_OWNER_CONFIRMATION` 等待负责人看图确认）。
+- **同步说明**：目标分支 `dev/fe-ui-002`，写入路径 `reports/frontend/FE-UI-002/TASK.md`，写前基线 `a4c15868d827d554f1a15e73e702957093af0963`。待提交、推送并远端独立读回核验。
