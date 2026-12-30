@@ -34,9 +34,11 @@ export type DraftValidationResult =
   | { readonly valid: false; readonly reason: 'EMPTY_REGIONS' | 'MISSING_REGION' | 'EMPTY_POSITIONS' | 'MISSING_POSITION' | 'SAVE_CHANGED'; readonly message: string };
 
 export function resolveSaveIdentityKey(state: ShellViewState): string {
-  const id = state.persistence.identity;
-  if (!id) return '';
-  return `${id.generation}:${id.epoch}`;
+  if (state.persistence.status === 'READY') {
+    const id = state.persistence.identity;
+    return `${id.generation}:${id.epoch}`;
+  }
+  return '';
 }
 
 export function validateDraftTarget(

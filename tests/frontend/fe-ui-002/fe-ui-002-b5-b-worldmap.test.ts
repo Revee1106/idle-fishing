@@ -506,7 +506,7 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
     const mapArt = new WorldMapArtLoader({
       loadOverride: (_p, cb) => cb(new Error('offline'), null),
     });
-    let wentGearDraft: Selection | null = null;
+    const wentGearDrafts: Selection[] = [];
     router.register({ id: 'home', onEnter: () => {} });
     router.register({ id: 'gear', onEnter: () => {} });
     router.register({ id: 'worldmap', onEnter: () => {} });
@@ -518,7 +518,7 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
         artLoader: mapArt,
         draftStore,
         onGoGearWithDraft: (d) => {
-          wentGearDraft = d;
+          wentGearDrafts.push(d);
           router.navigate('gear');
         },
       }
@@ -582,8 +582,8 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
     assert.ok(String(drawerSnap.admitDetail).includes('水深不足'));
     assert.equal(drawerSnap.primaryLabel, '去换装 >');
     clickBtn(mapPanel.node, 'BtnDrawerPrimary');
-    assert.ok(wentGearDraft);
-    assert.equal(wentGearDraft!.positionId, 'position.pond.deep');
+    assert.equal(wentGearDrafts.length, 1);
+    assert.equal(wentGearDrafts[0].positionId, 'position.pond.deep');
     gear.render(currentState);
     assert.equal((gear.getSummarySnapshot().draft as Selection).positionId, 'position.pond.deep');
 
