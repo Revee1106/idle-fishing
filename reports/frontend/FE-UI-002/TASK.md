@@ -4620,3 +4620,37 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **先查原证，不重跑**　以原脚本、完整命令、两项编译独立输出与退出码、时间和输入差异定位开发第二轮外层 1 的实际来源。须能证明同轮同一输入两项为 0、输入与候选一致、无遗漏失败或越权续跑。按原正式 tsc 清单核对真实 cc.d.ts、工作区声明、runtime-dist 和应检源码覆盖，解释与上轮报告 281 文件的计数差异，按路径和实际范围判定。逐组核对 10 组原始命令、真实退出码、用例与通过、失败、跳过、取消等计数，查明是否完整 99/99。核对首次构建日志、原树 HEAD、受控差异及未跟踪文件明细与 B1 来源。保留原始非零和所有差异，给出脱敏对账与指纹。关键原证不足、矛盾未解、未知修改或发现违规即停报，不启动补建。不重跑自检、正式 tsc 或自动化。
 - **隔离与预算**　核清后直接在另一全新 detached 构建树检出上述工程候选，原失败树、.compiled-b1/ 和旧输出原样保留。按既有流程准备锁定依赖、工具链和 BE-009 核验。逐目标发起前复核完整 SHA、输入字节与换行、`git status --porcelain --untracked-files=all` 为空、命令路径与新输出目录。禁止删目录、改忽略规则或绕过清洁检查来放行。构建及紧随校验同树同输入。仅 wx-v1-dev 构建由 1/1 调为累计 1/2，剩 1 次，仓库外全新 runs root，发起即计。成功后对本次 run 完整校验 0/1，含来源、隔离及 NEG-01～03。随后 web-mobile-fe003-dev → web-mobile → wechatgame 各构建及紧随校验各 0/1，逐项串行，单项 30 分钟，保留 PRODUCTION_UNBOUND。核对实际包体和分包硬门禁。
 - **平台与停止**　沿用 §4～6，隔离 Web、微信开发者工具各 0/1 轮，各主动操作 90 分钟，独立正式探针 0。微信原包只读，T1 核对隔离副本后由负责人仅本地填测试 AppID、暂不开 IDE。独立 T2 验证仅该项变化后暂停待负责人打开，再 T3、实测和 T3-POST。禁止代填或披露 AppID。候选漂移、输入异常、风险、正式失败、超时或预算耗尽等按原门禁停报，禁止自行补跑。零工程、测试、美术、配置、契约、构建链或验证器改动。保留全部原始记录，按原交付与脱敏规定归档。禁止启动独审、冻结、合并、tag、真机、上传或发布，BE-010 继续暂停。
+
+## HANDOFF-B5-B-04 · 2026-12-30 17:13 Asia/Taipei（B5-B-AUTH-04 原证对账与同候选构建续验接手登记）
+
+- **任务与远端基线核验**：
+  - 规范分支：`dev/fe-ui-002`（`D:\idle-fishing-fe-ui-002`）
+  - 已核验 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 本次授权提交：`e877a08ec54d539130aea59288117e29d5d7a3d8`（唯一父提交 `19b412b533865cf0187ce83ca371f79c96e1474f`，仅 `TASK.md` `+15/-0`）
+  - **唯一工程候选**：`19b412b533865cf0187ce83ca371f79c96e1474f`（本笔 `HANDOFF-B5-B-04` 仅作治理登记，不得用作构建候选）。
+  - 本地工作区与 `stash` 均干净，已安全快进至 `e877a08ec54d539130aea59288117e29d5d7a3d8`。
+- **PM-002 §5 负责人当次确认**：
+  - 未同步事项：自 `e877a08ec54d539130aea59288117e29d5d7a3d8` 至本次原机 Antigravity 接手，除本轮指示及待归档接手记录外，其他未同步事项 `NONE`。
+  - 双阶段模型分工：`gemini-4-neon-high` 负责规划与完整静态复核；`gemini-helium-high` 独占实际执行及写入；综合独立审核维持 `UNASSIGNED`。
+  - 平台选型与额度：已核对当前平台双阶段模型选型，额度可用，精确余额 `UNKNOWN`。
+- **四项原证对账结论（仅查原证，零重跑，不覆盖历史记录）**：
+  1. **开发自检第二轮外层退出码 `1` 与两项独立编译 `0`**：`run_devcheck_round.ps1` 先先后跑完 `typecheck`（`REAL_EXIT_CODE=0`，`stdout=0 B`，`stderr=0 B`）与 `b5-b`（`REAL_EXIT_CODE=0`，`stdout=0 B`，`stderr=0 B`）并落盘 `round-2/summary.json`（`561 B`，SHA-256 `5d85f9836d7fba894cbfdc107d6e8963aefd71c042630a391618891004f41fc2`）；随后脚本 L57 在无失败项（`$null`）下访问 `.Count` 触发 PowerShell 5.1 `StrictMode` `PropertyNotFoundStrict`，导致外层退出码 `1`（保留该外层非零事实及脚本缺陷原因）。两项输入均经 SHA-256 核对与候选文件一致。
+  2. **正式 `tsc` 文件数勘误（`281 → 280`）**：`01-tsc-typecheck-r2.out.log` 共 `282` 行 = `2` 行报错文本（L1 主行 + L2 缩进续行）+ **`280` 个文件行**；此前口头报告误将 `282 - 1` 记为 `281`，现勘误为 `280`（不覆盖历史记录）。归一化工作树前缀后，`r2`（`280` 文件）与 `r3`（`280` 文件，`stdout=25,371 B`，`stderr=0 B`，SHA-256 `6108a584929e8bb35d41a728460e56633630d7fdcd6aaa245ab608d202910e3e`）文件集合 **`FILE_SET_DIFF=NONE`**，完整包含真实 Creator `3.8.8` `cc.d.ts`、`packages/contracts/dist/index.d.ts`、`runtime-dist/*.d.mts` 及全部 B5-B 源码。
+  3. **十组前端自动化 `99/99` 原始日志对账**（均 `fail=0 / skipped=0 / cancelled=0 / todo=0`，`stderr=0 B`）：
+     - `02-suite-b5-b`：`9/9 PASS`，`stdout=2,166 B`，`stderr=0 B`，SHA-256 `588b359bb116a9e1cfd3fce05e9e644ed03e5438fc733fefe9206fa0361f66cb`
+     - `03-suite-b5-a`：`5/5 PASS`，`stdout=1,593 B`，`stderr=0 B`，SHA-256 `2a9aa07641cfc937429c37beae21adf7e75343b11ac0144c72c939a40fc0b154`
+     - `04-suite-b4-r1`：`7/7 PASS`，`stdout=2,149 B`，`stderr=0 B`，SHA-256 `5244be16e34803a01cff4f436b9bd004688bd115a8776654e1b199d463bc95ef`
+     - `05-suite-fe-ui-001`：`33/33 PASS`，`stdout=6,518 B`，`stderr=0 B`，SHA-256 `716cc9c9bb9363f705ccb2f8127d689a2f93d40660a06cdb1d5ceb1dcb0788dc`
+     - `06-suite-fe-ui-002`：`3/3 PASS`，`stdout=1,347 B`，`stderr=0 B`，SHA-256 `f4f801312ec50f4d2b0afc803bfa8c8ebefe7b31b1555d3eb3270e0b73c7260d`
+     - `07-suite-b1`：`5/5 PASS`，`stdout=1,636 B`，`stderr=0 B`，SHA-256 `9e58403608632aaa89971d4857dc9be6bece0019fc84239563f7abf969d59403`
+     - `08-suite-b2`：`9/9 PASS`，`stdout=3,263 B`，`stderr=0 B`，SHA-256 `8cca3180a3698f74cf0abdb81b108361a239bda150f6615f6cf1bcac0bf010cc`
+     - `09-suite-b3`：`15/15 PASS`，`stdout=3,849 B`，`stderr=0 B`，SHA-256 `e61f68a652ae00282d73f94011b60dd2cef968df514a9e27e2e2cd64bf09f3c9`
+     - `10-suite-b4`：`7/7 PASS`，`stdout=1,993 B`，`stderr=0 B`，SHA-256 `6f4613b2daf4300aeb812c3ef8c359453c313875c1bebad2511d23ccfaa026d7`
+     - `11-suite-fe-003`：`6/6 PASS`，`stdout=1,911 B`，`stderr=0 B`，SHA-256 `26e0e894c23c065a7fec9c51703c907798d6a092e84597938bbf7bafe7e3ef33`
+     - 合计：`99/99 PASS`。
+  4. **首次 `wx-v1-dev` 失败日志与 `.compiled-b1/` 残留来源**：`21-build-wx-v1-dev`（`stdout=0 B`，`stderr=4,287 B`，SHA-256 `bbb2c0efb75d51aeb178d0ab4819fd1678e794f5b3755efd37e3f63965a9600d`），`D:\idle-fishing-fe-ui-002-runs\b5-b-r3\wx-v1-dev` 目录条目数为 `0`；`tests/frontend/fe-ui-002/run-fe-ui-002-b1-tests.mjs` 仅在编译前清理（L20）、退出时无 `try/finally` 清理（L59），与 B5-A `TASK.md` L3730 同源。旧树 `D:\idle-fishing-b5b-build-19b412b5` 及 `.compiled-b1/` 原样保留。
+- **后续干净构建树与当前预算**：
+  - 将在全新 detached 构建树 `D:\idle-fishing-b5b-build-19b412b5-r2` 严格检出工程候选 `19b412b533865cf0187ce83ca371f79c96e1474f`（不运行任何测试套件，每次正式构建前主动校验完整 SHA 与 `git status --porcelain --untracked-files=all` 为空）。
+  - 正式 `tsc` `3/3 PASS`、10 组自动化 `99/99 PASS` 保留不重跑；
+  - `wx-v1-dev` 构建 `1/2`（剩 `1` 次）、校验 `0/1`；`web-mobile-fe003-dev` / `web-mobile` / `wechatgame` 构建与校验各 `0/1`；隔离 Web、微信开发者工具平台验收各 `0/1`；独立正式探针 `0` 次。
+- **状态**：`FE_UI_002_B5_B_AUTH_04_IN_PROGRESS`（本笔提交推送并远端读回核验后，新建干净构建树连续推进四目标构建校验、隔离 Web 验收与微信 T1 隔离副本准备）。
