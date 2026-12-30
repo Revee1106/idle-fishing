@@ -4382,3 +4382,11 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - `reports/frontend/FE-UI-002/B5-B-DESIGN-01-SHA256SUMS.txt`：`1,839 B`（`15` 项），SHA-256 `de504628704962aa740c900de1f6071bf9931ba361f3ceaf751bff9d5ecf0be6`（纯 LF UTF-8 无 BOM，远端 Git Blob 全量复算核验）。
   - 新增 3 张 5 地区实图（`756×1344` / `9:16` PNG）：`scheme-a-04-5regions-expansion.png`、`scheme-b-04-5regions-expansion.png`、`scheme-c-04-5regions-expansion.png`（累计归档 **13 张**原创概念图）。
   - **额度与契约诚实披露**：`unlock-multi-condition-drawer.png` 触发图像模型 `HTTP 429 RESOURCE_EXHAUSTED`（约 `4h23m` 后重置），未重试、未用程序图冒充，已在补充文档 §2.4 附上结构稿与可直接复用 Prompt；同时核实并记录 `packages/contracts/src/index.ts` `Condition` AST 原生支持非金币条件（`ACHIEVEMENT`/`LEVEL`/`SPECIES_COUNT`/`RECORD`/`EQUIPMENT_OWNED`/`DISCOVERY`/`STAT` 累计统计/`ALL`/`ANY`/`NOT`），但**尚未**包含五维属性门槛与 `RegionView.unlockHints` 明细投影，若启用需在第二阶段经正式批准作最小契约扩展。
+
+## OWNER-B5-B-SELECTION-01 / PRECHECK-B5-B-DESIGN-01 · 2026-12-30 Asia/Taipei（方案 A 选型与交互裁决）
+
+- **依据与范围**　负责人在本次交付材料中明确「我选择方案A」，选定「晴岚水系长卷」。原始两地区与五地区构图均已审阅。继承 `OWNER-FE-UI-002-MAP-01/02`，独立世界地图作为未来统一入口，首期仅开放钓场选择。五地区仅作扩展参考，示例地名、门槛、费用和功能不转为正式需求。
+- **负责人在主控会话的三项直接答复**　①「加入方案 B 的浅→深水层标尺，保留 A 的水彩风格」；②「保留底部五个导航按钮」；③「“去换装”携带草稿跳转，确认前不生效」。这些决定优先于第一阶段效果图中隐藏底栏及相关备选建议。保留五键，不增第六键。原始概念图不回改。
+- **主控预审**　核对 `DELIVERY-B5-B-DESIGN-01` 及 `DELIVERY-B5-B-DESIGN-01-SUPP-01`，固定提交 `80cb6f1c726094cfb13189c1890158cb792664d8`、`abf6b18b13a4bd6923bfb45c12669267f1116b46`。按 Git 原始字节复算首版 11/11、扩展版 15/15 一致，首版 11 项未变。核阅 A 四图、B 详情及钓具图。当前概念图未同时体现三项裁决，A 原画和界面图的栈桥位置也不同。可作为下一阶段设计输入，不直接导入游戏。沿用防误扣原则，金币二次确认作为任务书建议，未增加解锁规则。
+- **后续**　[第二阶段正式任务书](B5-B-DESIGN-02-TASK.md) 已编制，状态 `PENDING_OWNER_AUTHORIZATION`。主控建议首期复用公开数据，保留已发现内容的可达性，暂缓逐条解锁进度及新增属性门槛。原补图未生成的事实保留。本次仅作选型归档、主控预审及任务编制，不启动设计执行、生产开发、独审、构建、冻结、合并或发布。综合独审 `UNASSIGNED`，BE-010 继续暂停。
+- **同步范围**　当前 Codex 主控按负责人本轮委托作为本笔唯一文档写入者，档位与额度 UNKNOWN。规范分支 `dev/fe-ui-002`，归档父基线 `dca84fbbf8b08c7a0be2216141a2b77fe134f0b3`。主干、UI-001、PM-004 基线见任务书。授权与接手按 PM-002 另行登记，不预填未同步事项或下一阶段实际选型。
