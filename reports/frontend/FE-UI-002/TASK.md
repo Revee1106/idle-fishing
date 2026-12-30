@@ -4583,3 +4583,25 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **开发自检**　候选固定前单列一个编译工作包，最多 3 轮，发起即计。全新隔离开发副本按 AUTH-02 准备 npm ci、node apps/game-client/scripts/sync-be009-runtime.mjs --build、冻结指纹、工具链、真实 Creator 3.8.8 cc.d.ts 和完整声明，核对与拟提交输入一致。每轮同一输入串行各一次 `node node_modules/typescript/bin/tsc -p apps/game-client/tsconfig.typecheck.json --noEmit` 和 `node node_modules/typescript/bin/tsc -p tests/frontend/fe-ui-002/tsconfig.b5-b.json --noEmit`，单次上限 120 秒。仅编译，不运行测试或构建游戏。逐轮单独留输入、命令、时间、诊断和退出码。普通范围内类型错误可收集两端诊断后集中修正，轮间无需逐错申请。两配置同轮均通过即结束。连续两轮该工作包仍未收口，第三轮前按 G3 停报并取得裁决，禁止更换目录、脚本或会话重置次数。开发检查不得替代正式证据或借机预跑正式套件。
 - **固定与正式复验**　Neon 完整静态复核全部 B5-B 新增及受影响源码与测试，重点核实同档、换档、非就绪、旧草稿及报价失效、B5-B-GAP-01 正反例。两配置通过且复核完成后，Helium 才可固定同一输入为干净单父候选，核对相对工程起点及 B5-A 的完整差异，普通推送并独立读回。另建全新 detached 正式树按 AUTH-02 重做隔离准备，确保真实声明、BE-009 保护路径及输入完整。正式 `node node_modules/typescript/bin/tsc -p apps/game-client/tsconfig.typecheck.json --noEmit --listFiles` 仅追加 1 次，累计 2/3 已用，发起即计。留全量清单、诊断及原始退出码。不得拿开发树、旧结果或其他 SHA 代验。
 - **续验及停报**　正式 tsc 零错且范围完整后，同候选按 §4～6 串行执行剩余 10 组自动化各 0/1、四目标构建及紧随完整校验各 0/1、隔离 Web 和微信开发者工具各 0/1 轮，独立正式探针 0。微信沿用 T1、隔离副本、独立 T2 后暂停待负责人打开、T3、实测和 T3-POST，不授权代填 AppID。资产、存档、业务逻辑、契约风险，越界、候选漂移、准备异常、超时、正式失败、预算耗尽或其他原停报条件均立即停止受影响动作并保全证据。禁止再自行补跑、改美术、配置、后端、规则、构建链、分包或验收标准。完成交付读回后仅待负责人试玩。正式独审、冻结、合并、tag、真机、上传和发布另批，BE-010 继续暂停。
+
+## HANDOFF-B5-B-03 · 2026-12-30 16:40 Asia/Taipei（B5-B-AUTH-03 编译整改、开发自检与正式续验接手登记）
+
+- **任务与远端基线核验**：
+  - 规范分支：`dev/fe-ui-002`（`D:\idle-fishing-fe-ui-002`）
+  - 已核验 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 本次授权提交：`69821848a55d9f6526356031c2e9fa96938cc2f7`（父提交 `a37bc8c1dc7caa1617817a0270555a12f600d78a` → 工程起点 `7b32e794f45a13dace8b909841cb21abafc99489`，相对 `7b32e794` 仅 `TASK.md` `+17/-0`）
+  - 本地工作区与 `stash` 均干净，已安全快进至 `69821848a55d9f6526356031c2e9fa96938cc2f7`。
+- **PM-002 §5 负责人当次确认**：
+  - 未同步事项：自 `69821848a55d9f6526356031c2e9fa96938cc2f7` 至本次原机 Antigravity 接手，除本轮指示及待归档接手记录外，其他未同步事项 `NONE`。
+  - 双阶段模型分工：`gemini-4-neon-high` 负责规划及完整静态复核；`gemini-helium-high` 独占实际执行与写入；综合独立审核维持 `UNASSIGNED`。
+  - 平台选型与额度：已核对当前平台双阶段模型选型，额度可用，精确余额 `UNKNOWN`。
+- **前两次正式失败现场保留（不追溯授权、不覆盖历史）**：
+  - 首次：`ab5293800a2b76e66c28593e1877d0c74a67a4a3` / `D:\idle-fishing-b5b-build-ab529380` / `01-tsc-typecheck.out.log`（`REAL_EXIT_CODE=2`，SHA-256 `7c520801e175401b4de80614dc1657d6581e439bdc1a6745f5696ac76b5e5f85`）。
+  - 第二次：`7b32e794f45a13dace8b909841cb21abafc99489` / `D:\idle-fishing-b5b-build-7b32e794` / `01-tsc-typecheck-r2.out.log`（`REAL_EXIT_CODE=2`，SHA-256 `62e6c0115536b231f1d0361435bcd95dbd288bfd0f96e7fa5678a066ee720f2c`）。
+- **开发自检与正式预算**：
+  - 开发自检工作包：独立隔离环境 `D:\idle-fishing-b5b-devcheck`（日志目录 `D:\idle-fishing-fe-ui-002-runs\b5-b-devcheck\`），最多 `3` 轮，仅运行 `tsconfig.typecheck.json --noEmit` 与 `tsconfig.b5-b.json --noEmit`（单次 120 秒），禁止预跑正式测试或构建游戏；连续两轮未收口按 G3 停报升级。
+  - 正式 `tsc`（真实 `cc.d.ts`）：累计已用 `2/3`，仅余 `1` 次。
+  - 10 组前端自动化测试：各 `0/1`。
+  - 四目标构建及紧随完整校验：各 `0/1`。
+  - 隔离 Web、微信开发者工具平台验收：各 `0/1`（微信未授权代填 AppID，独立 T2 后暂停待负责人打开）；独立正式探针 `0` 次。
+- **状态**：`FE_UI_002_B5_B_AUTH_03_IN_PROGRESS`（本笔提交推送并远端读回核验后，建立独立开发自检环境完成集中整改与两配置同轮零错自检，再交 Neon 完成完整静态复核后固定新候选）。
