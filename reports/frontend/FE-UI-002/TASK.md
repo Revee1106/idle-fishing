@@ -4673,3 +4673,32 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **专项与开发自检**　测试文件限 tests/frontend/fe-ui-002/fe-ui-002-b5-b-worldmap.test.ts，保留既有覆盖与全部有效断言。真实打开普通抽屉，累计祖先位移、缩放和锚点变换到共同坐标，核卡片、遮罩、底栏和有效热区。加入原 -4 偏移会被拒绝的受控反例及合法对照，避免仅比较局部坐标。平台实点中心、边缘、间隙并验证滚动及确认拦截。外部验收脚本仅按新路径及上述测量需要另存、保留原件与指纹，不能删除或弱化门禁。按 AUTH-03 对本次整改新输入做独立开发编译自检，原两配置同轮 --noEmit 各一次，单次 120 秒，最多 3 轮，连续两轮未收口按 G3 停报，保留历史计数。不得预跑正式套件、构建或平台。两配置通过及 Neon 复核完成才固定同一输入为新干净单父候选，核对相对原候选与 B5-A 的完整差异，普通推送并远端读回。
 - **正式追加次数**　所有项目均仅新候选串行 1 次，发起即计。正式 tsc 累计已用/上限 3/4，10 组自动化每组 1/2。wx-v1-dev 构建 2/3、校验 1/2，web-mobile-fe003-dev、web-mobile、wechatgame 各构建 1/2、各校验 1/2，均逐目标构建后紧随完整校验。隔离 Web 1/2 完整四尺寸矩阵，微信开发者工具仍为 0/1，独立正式探针 0。沿用原时限、命令、真实声明、来源、正反例与隔离标准。旧 99/99 及四目标原结果只归属旧候选，不替代新验收。
 - **隔离、验收与停报**　按 AUTH-02～04 另建同一新候选的全新独立 detached 测试树、干净构建树，开发自检另隔离。核 npm ci、既有同步入口 --build、真实 Creator 3.8.8 声明、BE-009、输入字节及换行。每个构建前查完整 HEAD、git status --porcelain --untracked-files=all 为空、路径和全新输出，勿带入 B1 残留。逐包核对体积、余量及历史差值，保留正式 PRODUCTION_UNBOUND。按 B5-B-01～08 全验，先 Web 后微信。微信 T1 后负责人本地填写测试 AppID 暂不开 IDE，独立 T2 核验后暂停待负责人打开，再 T3、实测及 T3-POST。禁止代填或披露。越界、候选漂移、未明异常、资产与存档风险、正式失败、超时、预算耗尽等按原条件停报。禁止改美术、通用桩、配置、规则、契约、后端、分包、构建链和正式验证器。按 §6 脱敏交付及远端读回后待负责人试玩。未授权独审、冻结、合并、tag、真机、上传或发布，BE-010 暂停。
+
+## HANDOFF-B5-B-05 · 2026-12-30 17:32 Asia/Taipei（B5-B-AUTH-05 改进版 A 地图布局整改及复验接手登记）
+
+- **任务与远端基线核验**：
+  - 规范分支：`dev/fe-ui-002`（`D:\idle-fishing-fe-ui-002`）
+  - 已核验 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`
+  - 本次授权提交：`b8a2cbe97d5f11e91b400f439865f3a2f586545a`（唯一父提交 `ae19197111694933276b5b9de23be563f0b5f64a`，`B5-B-AUTH-05`，仅 `TASK.md` `+19/-0`）
+  - 原工程起点候选：`19b412b533865cf0187ce83ca371f79c96e1474f`（本笔 `HANDOFF-B5-B-05` 仅作治理登记，不得用作构建或验收候选）。
+  - 本地工作区与 `stash` 均干净，已安全快进至 `b8a2cbe97d5f11e91b400f439865f3a2f586545a`。
+- **首次只读核验命令 `exit 1` 如实记录**：
+  - 接手前首次只读 PowerShell 命令在 `git fetch` / `log` / `diff` / `status` / `stash` 均成功后，因 `Select-String -Path ... -Recurse` 触发 PowerShell 5.1 `ParameterBindingException`（`NamedParameterNotFound`）导致命令退出码 `1`；零写入、零副作用，随后以 `Get-ChildItem -Recurse | Select-String` 复核 `exit 0`。保留该记录，不追溯抹除。
+- **PM-002 §5 负责人当次确认**：
+  - 未同步事项：自 `b8a2cbe97d5f11e91b400f439865f3a2f586545a` 至本次原机 Antigravity 接手，除本轮指示及待归档接手记录外，其他未同步事项 `NONE`。
+  - 双阶段模型分工：`gemini-4-neon-high` 负责规划、布局设计与完整静态复核；`gemini-helium-high` 独占全部实际操作及唯一工程写入；综合独立审核维持 `UNASSIGNED`。
+  - 平台选型与额度：已核对当前平台双阶段模型选型，额度可用，精确余额 `UNKNOWN`。
+- **历史失败、旧树及原证完整保留（只读不动）**：
+  - 保留旧候选 `ab529380`、`7b32e794`、`19b412b5`，以及全部历史隔离树与运行目录：`D:\idle-fishing-b5a-build-b0c2113a`、`D:\idle-fishing-b5b-build-ab529380`、`D:\idle-fishing-b5b-build-7b32e794`、`D:\idle-fishing-b5b-devcheck`、`D:\idle-fishing-b5b-build-19b412b5`（含 `.compiled-b1/` 残留）、`D:\idle-fishing-b5b-build-19b412b5-r2`、`b5-b`、`b5-b-r2`、`b5-b-devcheck`、`b5-b-r3`、`b5-b-r4`（含首轮隔离 Web 失败 `31-web-acceptance`，退出码 `1`，`stderr=321 B`，SHA-256 `2b27dc10bd5b3a215be8ab954a1c85a624166ed9a10b22d00f2b592305a874e1`）。
+- **本次整改白名单、三树隔离与阈值**：
+  - 生产白名单（4 文件）：`MainGameShellView.ts`、`WorldMapLayoutSpec.ts`、`WorldMapPanel.ts`、`RegionDetailDrawer.ts`。
+  - 测试白名单（1 文件）：`tests/frontend/fe-ui-002/fe-ui-002-b5-b-worldmap.test.ts`。
+  - 严禁改动美术、通用测试桩、`tsconfig*`、`packages/`、契约、规则、配置、存档、分包、构建脚本及正式验证器。
+  - 三树物理隔离：新开发编译自检树 `D:\idle-fishing-b5b-devcheck-r2`（仅跑两配置 `--noEmit`）、新候选独立正式测试树（仅跑 `tsc 4/4` 与 10 组自动化）、新候选独立干净构建树（禁跑测试，每次构建前主动校验完整 SHA 及工作树完全干净）。
+  - 严格保留原验收阈值：抽屉下缘 ≤ 底栏顶边 `+1 CSS px`（禁放宽至 `+2.5`）、底栏相对首页漂移 `≤ 1` 渲染像素、专项 `0.5` 逻辑 px 容差、主要热区实际有效尺寸 `≥ 88×88` 逻辑 px。
+- **当前授权预算（`B5-B-AUTH-05`）**：
+  - 新开发编译自检：最多 `3` 轮（单次 120 秒，两配置 `--noEmit` 各 1 次，连续两轮未收口按 G3 停报）。
+  - 正式 `tsc`：累计 `3/4`（本次可用 `1` 次）；10 组自动化：各累计 `1/2`（本次各可用 `1` 次）。
+  - 四目标串行构建/校验：`wx-v1-dev` 构建 `2/3` / 校验 `1/2`；`web-mobile-fe003-dev`、`web-mobile`、`wechatgame` 各构建 `1/2` / 校验 `1/2`（逐包核对体积与余量，保留 `PRODUCTION_UNBOUND`）。
+  - 隔离 Web 四视口矩阵：累计 `1/2`（本次可用 `1` 次）；微信开发者工具：`0/1`（T1 隔离副本完成后暂停待负责人填写本地测试 AppID）；独立正式探针：`0`。
+- **状态**：`FE_UI_002_B5_B_AUTH_05_IN_PROGRESS`（本笔单独提交、推送并远端读回核验后，开始 5 文件定点整改）。
