@@ -4361,3 +4361,14 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 基线与恢复核验**：`origin/main` = `3845f911eab7eb7ee9e1163aa9ce63c12786900e`（`PROJECT_CONTEXT.md` blob `f95ab2efccab49e5ac241b18861012387b353ed5`），`origin/dev/fe-ui-002` 与本地 `HEAD` = `ecd2b24e3a375df587d68b1f4bf598653e0258bb`，`origin/design/ui-001` = `2bba76e54153f9e323b21601e7cb6180f277c23a`，`origin/docs/pm-004` = `9f6163c34efd85cb15b7c2715b9fc0207d90de56`（`DEVELOPMENT_AND_ACCEPTANCE_DEBUGGING.md`，SHA-256 `0fdaa19e1f3406f11b77317df7f525503b727ad6e0bf0f6f2cdd515d19795287`）；工作区干净、`stash list` 为空。
 - **执行与调试纪律**：沿用 PM-004 分级处理机制（日常只读/路径/引号等一级技术错误自主纠正重试，上限 2 次，集中留档，避免重复停机）。
 - **硬性禁令**：严禁修改游戏生产源码、正式美术资源、业务规则、公共契约、数值/配置及冻结 `design/ui-001` 原件；严禁重新构建或运行正式验收；严禁启动 B5-B 正式开发、综合独审、冻结、合并、tag 或发布；`BE-010` 继续暂停。交付概念方案后即停，等待负责人看图选择及主控预审。
+
+## DELIVERY-B5-B-DESIGN-01 · 2026-12-30（世界地图第一阶段：视觉概念设计及交互方案交付归档）
+
+- **交付状态**：`B5_B_DESIGN_01_READY_FOR_OWNER_SELECTION`（设计交付即停，等待项目负责人看图选择及主控预审；未经负责人确认最终视觉方向，不得进入 `B5-B` 正式开发；综合独立审核 `UNASSIGNED`）。
+- **设计候选提交**：`80cb6f1c726094cfb13189c1890158cb792664d8`（唯一父提交 `598b6a1b6ae1b2d7eb8081302136cd763c93f333`）。
+  - `reports/frontend/FE-UI-002/B5-B-DESIGN-01.md`：`23,446 B`，SHA-256 `11a8833e5db44d445977ed1491038677a15aa737a739ae1920946112c14b4fca`。
+  - `reports/frontend/FE-UI-002/B5-B-DESIGN-01-SHA256SUMS.txt`：`1,349 B`，SHA-256 `1e092196b86add77e816f4f652fab25ebfe51db8ea2bf5ce4d10d663817ac6ad`（纯 LF UTF-8 无 BOM，覆盖 `11` 项）。
+  - **远端 Git Blob 全量复算**：`11/11 MATCHED, 0 MISMATCH`。
+  - **原创高清概念图（`design/b5-b-design-01/concepts/`，共 10 张 PNG，原生 `756×1344` / `9:16`）**：方案 A「晴岚水系长卷」3 张、方案 B「浮屿水境模型」3 张、方案 C「行钓风物志」3 张、精简版钓具页效果图 1 张；全部经实际生成与逐张视觉审阅，敏感扫描 `SANITIZATION_GATE=PASS`；零隐藏秘境泄露、零 `Coming Soon` 占位杂音。
+- **核心推荐**：首选 **方案 A（晴岚水系长卷）** 搭配吸收方案 B 的**详情抽屉浅→深水层剖面标尺**（详见 `B5-B-DESIGN-01.md` §8），并列出 4 项待负责人决策问题（§9）。
+- **严格边界声明**：本阶段**零生产代码、零正式美术资源、零业务规则、零公共契约、零配置/数值、零冻结 `design/ui-001` 修改**；未重新构建或运行正式验收；未启动 B5-B 开发、综合独审、冻结、合并、tag 或发布；`BE-010` 继续暂停。
