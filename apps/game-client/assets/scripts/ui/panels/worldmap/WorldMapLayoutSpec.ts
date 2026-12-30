@@ -162,15 +162,15 @@ export function computeWorldMapChromeLayout(
   const statPillY = Math.round(backPillY - backPillHeight / 2 - 10 - statPillHeight / 2);
 
   const fallbackBarWidth = Math.min(672, Math.max(320, Math.round(vp.safeWidth - 36)));
-  const fallbackBarHeight = 64;
+  const fallbackBarHeight = WORLDMAP_MIN_TOUCH_SIZE;
   const fallbackBarY = Math.round(navTopY + 12 + fallbackBarHeight / 2);
 
   const usableAboveNav = Math.max(360, safeTop - navTopY);
   const isCompact = vp.safeHeight <= 1300;
   const drawerRatio = isCompact ? 0.58 : 0.45;
-  const drawerMaxHeight = Math.round(
-    Math.min(usableAboveNav - 20, Math.max(460, usableAboveNav * drawerRatio))
-  );
+  const maxAllowedDrawerH = Math.max(460, Math.floor((usableAboveNav - 20) / 2) * 2);
+  const desiredDrawerH = Math.round(Math.max(460, usableAboveNav * drawerRatio) / 2) * 2;
+  const drawerMaxHeight = Math.min(maxAllowedDrawerH, desiredDrawerH);
 
   return {
     backPillX,
@@ -188,7 +188,7 @@ export function computeWorldMapChromeLayout(
     drawerBottomY: navTopY,
     safeMinX: vp.safeLeft + 108,
     safeMaxX: vp.safeRight - 108,
-    safeMinSignY: navTopY + 96,
+    safeMinSignY: navTopY + 154,
     safeMaxSignY: statPillY - statPillHeight / 2 - 58,
   };
 }

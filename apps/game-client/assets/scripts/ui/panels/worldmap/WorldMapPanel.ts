@@ -15,7 +15,18 @@
  * - Preserves 5-tab bottom navigation (`MainBottomNav` anchored identically to home)
  *   and clear top-left two-row cream pills (`← 返回垂钓` / `← 返回钓具`, `Lv.X  Y金`).
  */
-import { Button, Color, Graphics, HorizontalTextAlignment, Label, Node, Sprite, UITransform } from 'cc';
+import {
+  Button,
+  Color,
+  Graphics,
+  HorizontalTextAlignment,
+  Label,
+  Mask,
+  Node,
+  ScrollView,
+  Sprite,
+  UITransform,
+} from 'cc';
 import type { RegionView, Selection } from '@idle-fishing/contracts';
 import type { ShellViewState } from '../../../app/FormalAppController';
 import { createLabel, createPanel, createUiNode } from '../../CodeFirstFactory';
@@ -39,6 +50,11 @@ import {
 
 const MAX_MAP_MARKERS = 8;
 const MAX_FALLBACK_LIST_ITEMS = 6;
+const DEGRADE_CARD_WIDTH = 656;
+const DEGRADE_ROW_WIDTH = 580;
+const DEGRADE_ROW_HEIGHT = WORLDMAP_MIN_TOUCH_SIZE;
+const DEGRADE_ROW_PITCH = 100;
+const DEGRADE_CONTENT_WIDTH = 612;
 const COL_CREAM = new Color(252, 247, 234, 252);
 const COL_WOOD_FRAME = new Color(196, 152, 102, 255);
 const COL_WOOD_INNER = new Color(250, 242, 224, 255);
@@ -97,6 +113,10 @@ export class WorldMapPanel implements GamePanel {
 
   private readonly degradeOverlayNode: Node;
   private readonly degradeStatusLabel: Label;
+  private readonly degradeScrollNode: Node;
+  private readonly degradeScrollView: ScrollView;
+  private readonly degradeViewportNode: Node;
+  private readonly degradeContentNode: Node;
   private readonly retryBtn: HealingButtonHandle;
   private readonly degradeListRows: Array<{
     readonly node: Node;
@@ -104,6 +124,9 @@ export class WorldMapPanel implements GamePanel {
     readonly label: Label;
     regionId: string;
   }> = [];
+  private degradeCardHeight = 580;
+  private degradeViewportHeight = 360;
+  private degradeActiveRowCount = 0;
 
   private lastState: ShellViewState | null = null;
   private lastViewport: B5AOverlayViewport | null = null;
@@ -225,8 +248,8 @@ export class WorldMapPanel implements GamePanel {
     // 4. Playable Warm-Paper Fallback Overlay (shown ONLY while LOADING / FAILED)
     this.degradeOverlayNode = createPanel(
       'WorldMapDegradeCard',
-      656,
-      540,
+      DEGRADE_CARD_WIDTH,
+      this.degradeCardHeight,
       COL_CREAM,
       ctx.assets.whiteFrame
     );
@@ -239,13 +262,40 @@ export class WorldMapPanel implements GamePanel {
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    dgTitleN.setPosition(0, 224, 0);
     this.degradeStatusLabel = dgTitleL;
     this.degradeOverlayNode.addChild(dgTitleN);
 
+    this.degradeScrollNode = createUiNode('WorldMapDegradeScroll', DEGRADE_CONTENT_WIDTH, this.degradeViewportHeight);
+    this.degradeScrollView = this.degradeScrollNode.addComponent(ScrollView);
+    this.degradeScrollView.horizontal = false;
+    this.degradeScrollView.vertical = true;
+    this.degradeScrollView.inertia = true;
+    this.degradeScrollView.brake = 0.75;
+    this.degradeScrollView.elastic = true;
+    this.degradeScrollView.bounceDuration = 0.23;
+    this.degradeOverlayNode.addChild(this.degradeScrollNode);
+
+    this.degradeViewportNode = createUiNode('WorldMapDegradeViewport', DEGRADE_CONTENT_WIDTH, this.degradeViewportHeight);
+    const degradeMask = this.degradeViewportNode.addComponent(Mask);
+    degradeMask.type = Mask.Type.GRAPHICS_RECT;
+    this.degradeScrollNode.addChild(this.degradeViewportNode);
+
+    this.degradeContentNode = createUiNode('WorldMapDegradeContent', DEGRADE_CONTENT_WIDTH, this.degradeViewportHeight);
+    this.degradeContentNode.getComponent(UITransform)!.setAnchorPoint(0.5, 1);
+    this.degradeContentNode.setPosition(0, this.degradeViewportHeight / 2, 0);
+    this.degradeContentNode.setScale(1, 1, 1);
+    this.degradeViewportNode.addChild(this.degradeContentNode);
+    this.degradeScrollView.content = this.degradeContentNode;
+
     for (let i = 0; i < MAX_FALLBACK_LIST_ITEMS; i += 1) {
-      const row = createPanel(`WorldMapDegradeRow_${i}`, 580, 62, new Color(244, 239, 226, 255), ctx.assets.whiteFrame);
-      row.setPosition(0, 150 - i * 72, 0);
+      const row = createPanel(
+        `WorldMapDegradeRow_${i}`,
+        DEGRADE_ROW_WIDTH,
+        DEGRADE_ROW_HEIGHT,
+        new Color(244, 239, 226, 255),
+        ctx.assets.whiteFrame
+      );
+      row.setPosition(0, -8 - DEGRADE_ROW_HEIGHT / 2 - i * DEGRADE_ROW_PITCH, 0);
       const rBtn = row.addComponent(Button);
       rBtn.transition = Button.Transition.SCALE;
       rBtn.zoomScale = 0.98;
@@ -253,7 +303,7 @@ export class WorldMapPanel implements GamePanel {
       const { node: rlN, label: rlL } = createLabel(`WorldMapDegradeRow_${i}_Label`, '', {
         fontSize: 19,
         width: 540,
-        height: 44,
+        height: 52,
         hAlign: HorizontalTextAlignment.LEFT,
         color: COL_ESPRESSO,
         overflow: Label.Overflow.SHRINK,
@@ -266,30 +316,30 @@ export class WorldMapPanel implements GamePanel {
       });
       row.active = false;
       this.degradeListRows.push(rEntry);
-      this.degradeOverlayNode.addChild(row);
+      this.degradeContentNode.addChild(row);
     }
 
     this.retryBtn = createHealingButton(
       'BtnWorldMapRetry',
       '重试加载地图',
       280,
-      64,
+      WORLDMAP_MIN_TOUCH_SIZE,
       'GOLD',
       ctx.assets,
       () => this.artLoader.retry(),
       20,
       ctx.artLoader ?? null
     );
-    this.retryBtn.node.setPosition(0, -216, 0);
     this.degradeOverlayNode.addChild(this.retryBtn.node);
     this.degradeOverlayNode.active = false;
     this.node.addChild(this.degradeOverlayNode);
+    this.layoutDegradeCard();
 
     // 5. Accessible Fallback Entry Bar for discovered/unmapped public regions
     this.fallbackBarNode = createPanel(
       'WorldMapFallbackBar',
       660,
-      64,
+      WORLDMAP_MIN_TOUCH_SIZE,
       COL_CREAM,
       ctx.assets.whiteFrame
     );
@@ -429,11 +479,42 @@ export class WorldMapPanel implements GamePanel {
     this.ctx.router.navigate(origin === 'gear' ? 'gear' : 'home');
   }
 
+  private layoutDegradeCard(): void {
+    const topY = this.degradeCardHeight / 2;
+    this.degradeOverlayNode.getComponent(UITransform)?.setContentSize(DEGRADE_CARD_WIDTH, this.degradeCardHeight);
+    this.degradeStatusLabel.node.setPosition(0, topY - 34, 0);
+    this.retryBtn.node.setPosition(0, -topY + 56, 0);
+
+    const listTop = topY - 68;
+    const listBottom = -topY + 112;
+    this.degradeViewportHeight = Math.max(120, Math.floor(listTop - listBottom));
+    const listCenterY = (listTop + listBottom) / 2;
+
+    this.degradeScrollNode.getComponent(UITransform)?.setContentSize(DEGRADE_CONTENT_WIDTH, this.degradeViewportHeight);
+    this.degradeScrollNode.setPosition(0, listCenterY, 0);
+    this.degradeViewportNode.getComponent(UITransform)?.setContentSize(DEGRADE_CONTENT_WIDTH, this.degradeViewportHeight);
+    this.degradeViewportNode.setPosition(0, 0, 0);
+
+    const contentH = Math.max(
+      this.degradeViewportHeight,
+      this.degradeActiveRowCount * DEGRADE_ROW_PITCH + 8
+    );
+    this.degradeContentNode.getComponent(UITransform)?.setContentSize(DEGRADE_CONTENT_WIDTH, contentH);
+    this.degradeContentNode.setScale(1, 1, 1);
+
+    const topBound = this.degradeViewportHeight / 2;
+    const minTopY = Math.max(topBound, contentH - this.degradeViewportHeight / 2);
+    const clampedY = Math.max(topBound, Math.min(minTopY, this.degradeContentNode.position.y));
+    this.degradeContentNode.setPosition(0, clampedY, 0);
+  }
+
   openRegionDrawer(regionId: string): void {
     const s = this.lastState;
     if (!s) return;
     const carry = this.draftStore.getDraft(resolveSaveIdentityKey(s))?.selection ?? null;
     this.drawer.open(regionId, s, carry);
+    this.degradeOverlayNode.active = false;
+    this.positionMarkers(s);
   }
 
   applyViewport(vp: B5AOverlayViewport, navTopY: number): void {
@@ -453,7 +534,14 @@ export class WorldMapPanel implements GamePanel {
       chrome.fallbackBarHeight
     );
     this.fallbackBarNode.setPosition(vp.coverCenterX, chrome.fallbackBarY, 0);
-    this.degradeOverlayNode.setPosition(vp.coverCenterX, (chrome.statPillY + navTopY) / 2, 0);
+
+    const statPillBottom = chrome.statPillY - chrome.statPillHeight / 2;
+    const degradeMaxTop = statPillBottom - 12;
+    const degradeMinBottom = navTopY + 12;
+    const availDegradeH = Math.max(320, degradeMaxTop - degradeMinBottom);
+    this.degradeCardHeight = Math.floor(Math.min(640, availDegradeH) / 2) * 2;
+    this.degradeOverlayNode.setPosition(vp.coverCenterX, (degradeMaxTop + degradeMinBottom) / 2, 0);
+    this.layoutDegradeCard();
 
     const scrimH = Math.max(400, vp.visibleTop - navTopY);
     this.drawer.applyGeometry(chrome.drawerMaxHeight, chrome.drawerBottomY, scrimH);
@@ -596,6 +684,7 @@ export class WorldMapPanel implements GamePanel {
           ? '地图画面加载失败，仍可从下方选择水域'
           : '正在展开水彩地图…';
       this.retryBtn.node.active = loadStatus === 'FAILED';
+      let activeRows = 0;
       for (let i = 0; i < MAX_FALLBACK_LIST_ITEMS; i += 1) {
         const row = this.degradeListRows[i];
         if (i >= s.regions.length) {
@@ -608,7 +697,10 @@ export class WorldMapPanel implements GamePanel {
         row.node.active = true;
         row.regionId = reg.id;
         row.label.string = `${localizeKey(reg.nameKey)}  ·  ${st.pillText}  >`;
+        activeRows += 1;
       }
+      this.degradeActiveRowCount = activeRows;
+      this.layoutDegradeCard();
     }
 
     this.positionMarkers(s);

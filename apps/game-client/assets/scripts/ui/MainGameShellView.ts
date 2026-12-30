@@ -973,8 +973,11 @@ export class MainGameShellView {
 
   private applyPanelHostPlacement(route: ShellPageId): void {
     const b5a = this.b5aLayout;
-    if (route === 'home' || route === 'worldmap') {
+    if (route === 'home') {
       this.panelHost.setPosition(0, -4, 0);
+      this.panelHost.setScale(new Vec3(1, 1, 1));
+    } else if (route === 'worldmap') {
+      this.panelHost.setPosition(0, 0, 0);
       this.panelHost.setScale(new Vec3(1, 1, 1));
     } else if (route === 'gear' || route === 'stats' || route === 'collection' || route === 'aquarium') {
       const py = b5a ? b5a.subTabPanelY : -62;

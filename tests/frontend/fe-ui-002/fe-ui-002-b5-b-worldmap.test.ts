@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { Button, Node, SpriteFrame, UITransform } from 'cc';
+import { Button, Mask, Node, ScrollView, SpriteFrame, UITransform } from 'cc';
 import type {
   AdmissionResult,
   Command,
@@ -65,6 +65,55 @@ function findNode(root: Node, name: string): Node | null {
     if (f) return f;
   }
   return null;
+}
+
+interface NodeRect {
+  readonly left: number;
+  readonly right: number;
+  readonly bottom: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+  readonly scaleX: number;
+  readonly scaleY: number;
+}
+
+function getNodeRectInShell(shellRoot: Node, target: Node): NodeRect {
+  const tf = target.getComponent(UITransform);
+  assert.ok(tf, `Node "${target.name}" must have UITransform`);
+  let minX = -tf.anchorX * tf.width;
+  let maxX = (1 - tf.anchorX) * tf.width;
+  let minY = -tf.anchorY * tf.height;
+  let maxY = (1 - tf.anchorY) * tf.height;
+  let cur: Node | null = target;
+  let totalScaleX = 1;
+  let totalScaleY = 1;
+  while (cur && cur !== shellRoot) {
+    const sx = cur.scale.x;
+    const sy = cur.scale.y;
+    totalScaleX *= sx;
+    totalScaleY *= sy;
+    minX = minX * sx + cur.position.x;
+    maxX = maxX * sx + cur.position.x;
+    minY = minY * sy + cur.position.y;
+    maxY = maxY * sy + cur.position.y;
+    cur = cur.parent;
+  }
+  assert.equal(cur, shellRoot, `Node "${target.name}" must be a descendant of "${shellRoot.name}"`);
+  return {
+    left: Math.min(minX, maxX),
+    right: Math.max(minX, maxX),
+    bottom: Math.min(minY, maxY),
+    top: Math.max(minY, maxY),
+    width: Math.abs(maxX - minX),
+    height: Math.abs(maxY - minY),
+    scaleX: totalScaleX,
+    scaleY: totalScaleY,
+  };
+}
+
+function rectsOverlap(a: NodeRect, b: NodeRect): boolean {
+  return a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.bottom < b.top - 0.5 && a.top > b.bottom + 0.5;
 }
 
 function clickBtn(root: Node, name: string): void {
@@ -694,37 +743,118 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
     });
     root.addChild(shell.node);
 
-    // 4-viewport geometry check on real MainGameShellView + WorldMapPanel + RegionDetailDrawer
+    // 4-viewport geometry check on real MainGameShellView + WorldMapPanel + RegionDetailDrawer (shared coordinate frame!)
     for (const [w, h] of [[320, 568], [360, 640], [430, 900], [390, 840]] as const) {
       shell.applyViewport({ visibleWidth: w, visibleHeight: h }, { top: 24, bottom: 20, left: 0, right: 0 });
+      const panelHost = findNode(shell.node, 'MainPanelHost')!;
+      const navBar = findNode(shell.node, 'MainBottomNav')!;
+      const homeNavRect = getNodeRectInShell(shell.node, navBar);
+      assert.equal(panelHost.position.y, -4, `${w}x${h} home must preserve -4 panelHost offset`);
+
       clickBtn(shell.node, 'BtnLocationSignpost');
       assert.equal(router.getCurrentId(), 'worldmap');
-      const backBtn = findNode(shell.node, 'BtnWorldMapBack')!;
-      const backTf = backBtn.getComponent(UITransform)!;
-      assert.ok(backTf.width >= WORLDMAP_MIN_TOUCH_SIZE && backTf.height >= WORLDMAP_MIN_TOUCH_SIZE, `${w}x${h} back pill < 88x88`);
+      assert.equal(panelHost.position.y, 0, `${w}x${h} worldmap must use zero panelHost offset`);
+      assert.equal(panelHost.scale.y, 1, `${w}x${h} worldmap panelHost must be unscaled`);
 
-      const navBar = findNode(shell.node, 'MainBottomNav')!;
-      const navTf = navBar.getComponent(UITransform)!;
-      const navTopY = navBar.position.y + navTf.height / 2;
+      const wmNavRect = getNodeRectInShell(shell.node, navBar);
+      assert.ok(
+        Math.abs(wmNavRect.top - homeNavRect.top) <= 0.5,
+        `${w}x${h} nav bar drifted on worldmap enter: ${wmNavRect.top} vs ${homeNavRect.top}`
+      );
+
+      const backBtn = findNode(shell.node, 'BtnWorldMapBack')!;
+      const backRect = getNodeRectInShell(shell.node, backBtn);
+      assert.ok(
+        backRect.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && backRect.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5,
+        `${w}x${h} back pill effective size ${backRect.width}x${backRect.height} < 88x88`
+      );
 
       const wmPanel = findNode(shell.node, 'WorldMapPanel')!;
+      const marker0 = findNode(wmPanel, 'WorldMapMarker_0');
+      if (marker0 && marker0.active) {
+        const mRect = getNodeRectInShell(shell.node, marker0);
+        assert.ok(
+          mRect.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && mRect.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5,
+          `${w}x${h} marker effective size ${mRect.width}x${mRect.height} < 88x88`
+        );
+      }
+
+      // Actually OPEN the normal RegionDetailDrawer via real user button click before measuring!
+      const drawerRootCheck = findNode(wmPanel, 'RegionDetailDrawerRoot')!;
+      if (marker0 && marker0.active) {
+        clickBtn(wmPanel, 'WorldMapMarker_0');
+      } else {
+        clickBtn(wmPanel, 'WorldMapDegradeRow_0');
+      }
+      assert.equal(drawerRootCheck.active, true, `${w}x${h} drawer must be open`);
+
       const drawerClose = findNode(wmPanel, 'BtnDrawerClose')!;
       const drawerCancel = findNode(wmPanel, 'BtnDrawerCancel')!;
       const drawerPrimary = findNode(wmPanel, 'BtnDrawerPrimary')!;
-      assert.ok(drawerClose.getComponent(UITransform)!.width >= WORLDMAP_MIN_TOUCH_SIZE);
-      assert.ok(drawerClose.getComponent(UITransform)!.height >= WORLDMAP_MIN_TOUCH_SIZE);
-      assert.ok(drawerCancel.getComponent(UITransform)!.height >= WORLDMAP_MIN_TOUCH_SIZE);
-      assert.ok(drawerPrimary.getComponent(UITransform)!.height >= WORLDMAP_MIN_TOUCH_SIZE);
+      for (const btnNode of [drawerClose, drawerCancel, drawerPrimary]) {
+        const r = getNodeRectInShell(shell.node, btnNode);
+        assert.ok(
+          r.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && r.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5,
+          `${w}x${h} ${btnNode.name} effective size ${r.width}x${r.height} < 88x88`
+        );
+      }
 
-      // Drawer strictly above bottom 5-tab bar
+      // ScrollView + Mask + unscaled 1:1 content invariants
+      const bodyScroll = findNode(wmPanel, 'DrawerBodyScroll')!;
+      const bodySv = bodyScroll.getComponent(ScrollView);
+      assert.ok(bodySv && bodySv.vertical === true && bodySv.horizontal === false);
+      const bodyVp = findNode(wmPanel, 'DrawerBodyViewport')!;
+      const bodyMask = bodyVp.getComponent(Mask);
+      assert.ok(bodyMask && bodyMask.type === Mask.Type.GRAPHICS_RECT);
+      const bodyContent = findNode(wmPanel, 'DrawerBodyContent')!;
+      assert.ok(Math.abs(bodyContent.scale.x - 1) < 1e-4 && Math.abs(bodyContent.scale.y - 1) < 1e-4);
+      assert.equal(bodyContent.getComponent(UITransform)!.anchorY, 1);
+
+      for (let si = 0; si < 6; si += 1) {
+        const sn = findNode(wmPanel, `BtnDrawerSpot_${si}`);
+        if (sn && sn.active) {
+          const sr = getNodeRectInShell(shell.node, sn);
+          assert.ok(
+            sr.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && sr.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5,
+            `${w}x${h} BtnDrawerSpot_${si} effective size ${sr.width}x${sr.height} < 88x88`
+          );
+        }
+      }
+
+      // Drawer card & scrim strictly above bottom 5-tab bar in SHARED Shell coordinate space!
       const drawerCard = findNode(wmPanel, 'RegionDetailDrawerCard')!;
-      const drawerCardTf = drawerCard.getComponent(UITransform)!;
-      const drawerBottom = drawerCard.position.y - drawerCardTf.height / 2;
-      assert.ok(drawerBottom >= navTopY - 0.5, `${w}x${h} drawer bottom ${drawerBottom} must not cover nav top ${navTopY}`);
+      const drawerScrim = findNode(wmPanel, 'DrawerBackdropScrim')!;
+      const drawerCardRect = getNodeRectInShell(shell.node, drawerCard);
+      const drawerScrimRect = getNodeRectInShell(shell.node, drawerScrim);
+      assert.ok(
+        drawerCardRect.bottom >= wmNavRect.top - 0.5,
+        `${w}x${h} drawer card bottom ${drawerCardRect.bottom} covers nav top ${wmNavRect.top}`
+      );
+      assert.ok(
+        drawerScrimRect.bottom >= wmNavRect.top - 0.5,
+        `${w}x${h} drawer scrim bottom ${drawerScrimRect.bottom} covers nav top ${wmNavRect.top}`
+      );
 
+      // Controlled negative control at 320x568: re-injecting old -4 offset MUST be rejected!
+      if (w === 320 && h === 568) {
+        panelHost.setPosition(0, -4, 0);
+        const badRect = getNodeRectInShell(shell.node, drawerCard);
+        assert.equal(
+          badRect.bottom >= wmNavRect.top - 0.5,
+          false,
+          `Negative control failed: -4 offset (${badRect.bottom} vs ${wmNavRect.top}) must fail shared-frame check`
+        );
+        panelHost.setPosition(0, 0, 0);
+        const fixedRect = getNodeRectInShell(shell.node, drawerCard);
+        assert.ok(fixedRect.bottom >= wmNavRect.top - 0.5);
+      }
+
+      clickBtn(wmPanel, 'BtnDrawerClose');
+      assert.equal(drawerRootCheck.active, false, `${w}x${h} drawer must close cleanly`);
       // Back to home before next viewport
       clickBtn(shell.node, 'BtnWorldMapBack');
       assert.equal(router.getCurrentId(), 'home');
+      assert.equal(panelHost.position.y, -4, `${w}x${h} returning home must restore -4 panelHost offset`);
     }
 
     // WelcomePostcardOverlay preemption clears active worldmap draft & drawer
@@ -1110,6 +1240,144 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
 
     mapPanel.dispose();
     gear.dispose();
+    router.destroy();
+  });
+
+  it('B5-B-GAP-03: 4/6-spot non-overlap, unscaled >=88x88 hit targets, narrow-screen scrolling & degrade card bounds', () => {
+    const mkPositions = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `position.test.${i}`,
+        distanceM: 2 + i,
+        depthM: 2 + i,
+        admitted: i < 2,
+        reasons: i < 2 ? [] : (['LINE_TOO_SHORT'] as const),
+      }));
+
+    const multiState = makeBaseState({
+      regions: [
+        {
+          id: 'region.multi4',
+          nameKey: '四钓位测试水域',
+          unlocked: true,
+          eligible: true,
+          cost: '0',
+          positions: mkPositions(4).map((p) => ({ ...p, reasons: [...p.reasons] })),
+        },
+        {
+          id: 'region.multi6',
+          nameKey: '六钓位测试水域',
+          unlocked: true,
+          eligible: true,
+          cost: '0',
+          positions: mkPositions(6).map((p) => ({ ...p, reasons: [...p.reasons] })),
+        },
+        {
+          id: 'region.extra.unmapped',
+          nameKey: '无锚点测试水域',
+          unlocked: true,
+          eligible: true,
+          cost: '0',
+          positions: [],
+        },
+      ],
+    });
+
+    const stubController = {
+      getState: () => multiState,
+      queryAdmission: (): AdmissionResult => ({
+        allowed: false,
+        reasons: ['LINE_TOO_SHORT'],
+        requiredLineM: 9.2,
+        effectiveLineM: 5.0,
+      }),
+      queryEncyclopedia: (): Result<Page<SpeciesView>> => ({
+        ok: true,
+        data: { items: [], revision: '1', total: 0 },
+      }),
+      dispatchCommand: async () => ({
+        ok: true as const,
+        data: { changed: false, revision: '1', goldDelta: '0', fishIds: [], objectIds: [], notices: [] },
+      }),
+    } as unknown as FormalAppController;
+
+    const root = new Node('Gap03Root');
+    const assets = { whiteFrame: new SpriteFrame('w'), badgeFrame: null, artLoader: null };
+    const router = new ShellRouter();
+    router.register({ id: 'home', onEnter: () => {} });
+    router.register({ id: 'worldmap', onEnter: () => {} });
+    router.navigate('worldmap');
+    const dialog = new ConfirmDialog(root, 720, 1280, assets);
+    const mapArt = new WorldMapArtLoader({
+      loadOverride: (_p, cb) => cb(new Error('offline'), null),
+    });
+    const mapPanel = new WorldMapPanel(
+      { assets, controller: stubController, router, dialog, artLoader: null },
+      { artLoader: mapArt }
+    );
+    root.addChild(mapPanel.node);
+
+    const { vp, navTopY } = makeViewport(320, 568);
+    mapPanel.applyViewport(vp, navTopY);
+    mapPanel.onEnterWorldMap();
+    mapPanel.render(multiState);
+
+    // Degrade card stays strictly within [navTopY + 12, statPillBottom - 12] and uses ScrollView + 88px controls
+    const degradeCard = findNode(mapPanel.node, 'WorldMapDegradeCard')!;
+    const statPill = findNode(mapPanel.node, 'WorldMapStatPill')!;
+    const degradeRect = getNodeRectInShell(mapPanel.node, degradeCard);
+    const statRect = getNodeRectInShell(mapPanel.node, statPill);
+    assert.ok(degradeRect.bottom >= navTopY + 11.5, `degrade bottom ${degradeRect.bottom} must clear navTopY+12`);
+    assert.ok(degradeRect.top <= statRect.bottom - 11.5, `degrade top ${degradeRect.top} must clear statPill bottom-12`);
+    assert.ok(findNode(mapPanel.node, 'WorldMapDegradeScroll')?.getComponent(ScrollView)?.vertical === true);
+    assert.ok(findNode(mapPanel.node, 'WorldMapDegradeViewport')?.getComponent(Mask)?.type === Mask.Type.GRAPHICS_RECT);
+    const retryRect = getNodeRectInShell(mapPanel.node, findNode(mapPanel.node, 'BtnWorldMapRetry')!);
+    assert.ok(retryRect.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && retryRect.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5);
+    for (let ri = 0; ri < 3; ri += 1) {
+      const rr = getNodeRectInShell(mapPanel.node, findNode(mapPanel.node, `WorldMapDegradeRow_${ri}`)!);
+      assert.ok(rr.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && rr.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5);
+    }
+
+    // FallbackBar >= 88px tall when drawer is closed
+    const fbRect = getNodeRectInShell(mapPanel.node, findNode(mapPanel.node, 'WorldMapFallbackBar')!);
+    assert.ok(fbRect.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5, `fallback bar height ${fbRect.height} < 88`);
+
+    // Check pairwise non-overlap inside DrawerBodyContent for both 4-spot and 6-spot layouts
+    for (const [regionId, spotCount] of [['region.multi4', 4], ['region.multi6', 6]] as const) {
+      mapPanel.openRegionDrawer(regionId);
+      assert.equal(findNode(mapPanel.node, 'WorldMapFallbackBar')!.active, false, 'fallbackBar hides while drawer open');
+      const snap = mapPanel.drawer.getSnapshot();
+      assert.equal(snap.bodyScale, 1, `${regionId} drawer body must stay unscaled`);
+      assert.equal(snap.spotCount, spotCount);
+      if (spotCount === 6) {
+        assert.equal(snap.scrollable, true, '6-spot drawer on 320x568 narrow viewport must be scrollable');
+      }
+
+      const content = findNode(mapPanel.node, 'DrawerBodyContent')!;
+      const sections: Array<{ name: string; rect: NodeRect }> = [
+        { name: 'DrawerWaterRuler', rect: getNodeRectInShell(content, findNode(content, 'DrawerWaterRuler')!) },
+        { name: 'DrawerAdmissionCard', rect: getNodeRectInShell(content, findNode(content, 'DrawerAdmissionCard')!) },
+        { name: 'DrawerSpeciesCluesCard', rect: getNodeRectInShell(content, findNode(content, 'DrawerSpeciesCluesCard')!) },
+      ];
+      for (let i = 0; i < spotCount; i += 1) {
+        const sn = findNode(content, `BtnDrawerSpot_${i}`)!;
+        assert.equal(sn.active, true);
+        const sr = getNodeRectInShell(content, sn);
+        assert.ok(sr.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && sr.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5);
+        sections.push({ name: `BtnDrawerSpot_${i}`, rect: sr });
+      }
+      for (let a = 0; a < sections.length; a += 1) {
+        for (let b = a + 1; b < sections.length; b += 1) {
+          assert.equal(
+            rectsOverlap(sections[a].rect, sections[b].rect),
+            false,
+            `${regionId} overlap between ${sections[a].name} and ${sections[b].name}`
+          );
+        }
+      }
+      mapPanel.drawer.close();
+    }
+
+    mapPanel.dispose();
     router.destroy();
   });
 });

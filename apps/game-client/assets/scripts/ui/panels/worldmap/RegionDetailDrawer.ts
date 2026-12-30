@@ -25,7 +25,9 @@ import {
   Graphics,
   HorizontalTextAlignment,
   Label,
+  Mask,
   Node,
+  ScrollView,
   Sprite,
   UITransform,
 } from 'cc';
@@ -60,6 +62,15 @@ import { subtractNat } from './WorldMapNat';
 
 const MAX_SPOT_BUTTONS = 6;
 const DRAWER_WIDTH = 704;
+const DRAWER_BODY_WIDTH = DRAWER_WIDTH - 24;
+const SPOT_WIDTH = 318;
+const SPOT_HEIGHT = WORLDMAP_MIN_TOUCH_SIZE;
+const SPOT_ROW_PITCH = 100;
+const RULER_HEIGHT = 118;
+const ADMIT_CARD_HEIGHT = 104;
+const CLUES_CARD_HEIGHT = 92;
+const EMPTY_SPOT_HEIGHT = 56;
+const SECTION_GAP = 16;
 const COL_ESPRESSO = new Color(74, 52, 34, 255);
 const COL_MID_INK = new Color(116, 94, 68, 255);
 const COL_CREAM = new Color(252, 247, 234, 252);
@@ -89,7 +100,11 @@ export class RegionDetailDrawer {
   private readonly statusPillBg: Sprite;
   private readonly statusPillLabel: Label;
   private readonly closeBtn: Node;
+  private readonly bodyScrollNode: Node;
+  private readonly bodyScrollView: ScrollView;
+  private readonly bodyViewportNode: Node;
   private readonly bodyClipNode: Node;
+  private readonly rulerWrapNode: Node;
   private readonly rulerBgSprite: Sprite;
   private readonly rulerGfx: Graphics;
   private readonly rulerOriginLabel: Label;
@@ -104,10 +119,13 @@ export class RegionDetailDrawer {
     readonly sub: Label;
     positionId: string;
   }> = [];
+  private readonly spotEmptyNode: Node;
   private readonly spotEmptyLabel: Label;
+  private readonly admitCardNode: Node;
   private readonly admitBg: Sprite;
   private readonly admitTitleLabel: Label;
   private readonly admitDetailLabel: Label;
+  private readonly cluesCardNode: Node;
   private readonly cluesTitleLabel: Label;
   private readonly cluesBodyLabel: Label;
   private readonly actionBarNode: Node;
@@ -121,6 +139,9 @@ export class RegionDetailDrawer {
   private disposed = false;
   private drawerMaxHeight = 640;
   private drawerBottomY = -520;
+  private bodyViewportHeight = 440;
+  private bodyContentHeight = 440;
+  private activeSpotCount = 0;
   private drawerFeedback = '';
 
   constructor(
@@ -218,21 +239,41 @@ export class RegionDetailDrawer {
     this.closeBtn.on(Button.EventType.CLICK, () => this.close());
     this.cardNode.addChild(this.closeBtn);
 
-    // Scroll/content body container
-    this.bodyClipNode = createUiNode('DrawerBodyContent', DRAWER_WIDTH - 24, 420);
-    this.cardNode.addChild(this.bodyClipNode);
+    // Scrollable body container (unscaled 1:1 logical hit targets with GRAPHICS_RECT clip)
+    this.bodyScrollNode = createUiNode('DrawerBodyScroll', DRAWER_BODY_WIDTH, this.bodyViewportHeight);
+    this.bodyScrollView = this.bodyScrollNode.addComponent(ScrollView);
+    this.bodyScrollView.horizontal = false;
+    this.bodyScrollView.vertical = true;
+    this.bodyScrollView.inertia = true;
+    this.bodyScrollView.brake = 0.75;
+    this.bodyScrollView.elastic = true;
+    this.bodyScrollView.bounceDuration = 0.23;
+    this.cardNode.addChild(this.bodyScrollNode);
+
+    this.bodyViewportNode = createUiNode('DrawerBodyViewport', DRAWER_BODY_WIDTH, this.bodyViewportHeight);
+    const bodyMask = this.bodyViewportNode.addComponent(Mask);
+    bodyMask.type = Mask.Type.GRAPHICS_RECT;
+    this.bodyScrollNode.addChild(this.bodyViewportNode);
+
+    this.bodyClipNode = createUiNode('DrawerBodyContent', DRAWER_BODY_WIDTH, this.bodyContentHeight);
+    const bodyContentTf = this.bodyClipNode.getComponent(UITransform)!;
+    bodyContentTf.setAnchorPoint(0.5, 1);
+    this.bodyClipNode.setPosition(0, this.bodyViewportHeight / 2, 0);
+    this.bodyClipNode.setScale(1, 1, 1);
+    this.bodyViewportNode.addChild(this.bodyClipNode);
+    this.bodyScrollView.content = this.bodyClipNode;
 
     // 1. Water-layer cross-section ruler + slant fishing line graphics
     const rulerWrap = createPanel(
       'DrawerWaterRuler',
       656,
-      118,
+      RULER_HEIGHT,
       new Color(214, 236, 234, 255),
       ctx.assets.whiteFrame
     );
-    rulerWrap.setPosition(0, 148, 0);
+    this.rulerWrapNode = rulerWrap;
     this.rulerBgSprite = rulerWrap.getComponent(Sprite)!;
-    const gfxNode = createUiNode('DrawerWaterRulerGfx', 656, 118);
+    const gfxNode = createUiNode('DrawerWaterRulerGfx', 656, RULER_HEIGHT);
     this.rulerGfx = gfxNode.addComponent(Graphics);
     rulerWrap.addChild(gfxNode);
 
@@ -257,9 +298,9 @@ export class RegionDetailDrawer {
     this.rulerReqLabel = mkRulerLbl('RulerReqLabel', 0, -40, 260, Color.WHITE);
     this.bodyClipNode.addChild(rulerWrap);
 
-    // 2. Dynamic Spot Selector Pills
+    // 2. Dynamic Spot Selector Pills (>= 88x88 logical px, 1:1 unscaled)
     for (let i = 0; i < MAX_SPOT_BUTTONS; i += 1) {
-      const sNode = createPanel(`BtnDrawerSpot_${i}`, 318, 76, COL_MINT_BG, ctx.assets.whiteFrame);
+      const sNode = createPanel(`BtnDrawerSpot_${i}`, SPOT_WIDTH, SPOT_HEIGHT, COL_MINT_BG, ctx.assets.whiteFrame);
       const sBg = sNode.getComponent(Sprite)!;
       const sBtn = sNode.addComponent(Button);
       sBtn.transition = Button.Transition.SCALE;
@@ -274,7 +315,7 @@ export class RegionDetailDrawer {
         overflow: Label.Overflow.SHRINK,
         isBold: true,
       });
-      stN.setPosition(0, 14, 0);
+      stN.setPosition(0, 16, 0);
       const { node: ssN, label: ssL } = createLabel(`BtnDrawerSpot_${i}_Sub`, '', {
         fontSize: 14,
         width: 294,
@@ -283,7 +324,7 @@ export class RegionDetailDrawer {
         color: COL_MID_INK,
         overflow: Label.Overflow.SHRINK,
       });
-      ssN.setPosition(0, -14, 0);
+      ssN.setPosition(0, -16, 0);
       sNode.addChild(stN);
       sNode.addChild(ssN);
       const entry = { node: sNode, bg: sBg, btn: sBtn, title: stL, sub: ssL, positionId: '' };
@@ -302,21 +343,21 @@ export class RegionDetailDrawer {
       {
         fontSize: 17,
         width: 632,
-        height: 44,
+        height: EMPTY_SPOT_HEIGHT,
         hAlign: HorizontalTextAlignment.CENTER,
         color: COL_CORAL_INK,
         overflow: Label.Overflow.SHRINK,
         isBold: true,
       }
     );
-    emptyNode.setPosition(0, 36, 0);
     emptyNode.active = false;
+    this.spotEmptyNode = emptyNode;
     this.spotEmptyLabel = emptyLabel;
     this.bodyClipNode.addChild(emptyNode);
 
     // 3. Admission Summary Card
-    const admitCard = createPanel('DrawerAdmissionCard', 656, 102, COL_MINT_BG, ctx.assets.whiteFrame);
-    admitCard.setPosition(0, -68, 0);
+    const admitCard = createPanel('DrawerAdmissionCard', 656, ADMIT_CARD_HEIGHT, COL_MINT_BG, ctx.assets.whiteFrame);
+    this.admitCardNode = admitCard;
     this.admitBg = admitCard.getComponent(Sprite)!;
     const { node: atN, label: atL } = createLabel('DrawerAdmissionTitle', '', {
       fontSize: 19,
@@ -346,8 +387,8 @@ export class RegionDetailDrawer {
     this.bodyClipNode.addChild(admitCard);
 
     // 4. Public Species Clues Card (strictly from queryEncyclopedia filtered by publicRegionIds)
-    const cluesCard = createPanel('DrawerSpeciesCluesCard', 656, 84, COL_SOFT_CARD, ctx.assets.whiteFrame);
-    cluesCard.setPosition(0, -172, 0);
+    const cluesCard = createPanel('DrawerSpeciesCluesCard', 656, CLUES_CARD_HEIGHT, COL_SOFT_CARD, ctx.assets.whiteFrame);
+    this.cluesCardNode = cluesCard;
     const { node: ctN, label: ctL } = createLabel('DrawerCluesTitle', '可见鱼种线索', {
       fontSize: 16,
       width: 620,
@@ -357,12 +398,12 @@ export class RegionDetailDrawer {
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    ctN.setPosition(0, 20, 0);
+    ctN.setPosition(0, 22, 0);
     const { node: cbN, label: cbL } = createLabel('DrawerCluesBody', '', {
       fontSize: 15,
       lineHeight: 22,
       width: 620,
-      height: 44,
+      height: 48,
       hAlign: HorizontalTextAlignment.LEFT,
       color: COL_MID_INK,
       overflow: Label.Overflow.SHRINK,
@@ -373,6 +414,8 @@ export class RegionDetailDrawer {
     cluesCard.addChild(ctN);
     cluesCard.addChild(cbN);
     this.bodyClipNode.addChild(cluesCard);
+
+    this.layoutBodySections(0);
 
     // 5. Fixed Bottom Action Bar (strictly above 5-tab bar, buttons >= 88 logical px height!)
     this.actionBarNode = createUiNode('DrawerActionBar', DRAWER_WIDTH - 24, 100);
@@ -419,14 +462,58 @@ export class RegionDetailDrawer {
     return this.draftSelection ? { ...this.draftSelection } : null;
   }
 
+  private layoutBodySections(spotCount: number): void {
+    const clampedCount = Math.max(0, Math.min(MAX_SPOT_BUTTONS, spotCount));
+    this.activeSpotCount = clampedCount;
+
+    let cursorY = -8;
+    this.rulerWrapNode.setPosition(0, cursorY - RULER_HEIGHT / 2, 0);
+    cursorY -= RULER_HEIGHT + SECTION_GAP;
+
+    if (clampedCount === 0) {
+      this.spotEmptyNode.setPosition(0, cursorY - EMPTY_SPOT_HEIGHT / 2, 0);
+      cursorY -= EMPTY_SPOT_HEIGHT + SECTION_GAP;
+    } else {
+      const rows = Math.ceil(clampedCount / 2);
+      for (let i = 0; i < clampedCount; i += 1) {
+        const colIdx = i % 2;
+        const rowIdx = Math.floor(i / 2);
+        const y = cursorY - SPOT_HEIGHT / 2 - rowIdx * SPOT_ROW_PITCH;
+        this.spotButtons[i].node.setPosition(colIdx === 0 ? -166 : 166, y, 0);
+      }
+      cursorY -= (rows - 1) * SPOT_ROW_PITCH + SPOT_HEIGHT + SECTION_GAP;
+    }
+
+    this.admitCardNode.setPosition(0, cursorY - ADMIT_CARD_HEIGHT / 2, 0);
+    cursorY -= ADMIT_CARD_HEIGHT + 14;
+
+    this.cluesCardNode.setPosition(0, cursorY - CLUES_CARD_HEIGHT / 2, 0);
+    const cluesBottomY = cursorY - CLUES_CARD_HEIGHT;
+
+    this.bodyContentHeight = Math.max(this.bodyViewportHeight, Math.ceil(Math.abs(cluesBottomY) + 16));
+    this.bodyClipNode.getComponent(UITransform)?.setContentSize(DRAWER_BODY_WIDTH, this.bodyContentHeight);
+    this.bodyClipNode.setScale(1, 1, 1);
+
+    const topBound = this.bodyViewportHeight / 2;
+    const minTopY = Math.max(topBound, this.bodyContentHeight - this.bodyViewportHeight / 2);
+    const clampedY = Math.max(topBound, Math.min(minTopY, this.bodyClipNode.position.y));
+    this.bodyClipNode.setPosition(0, clampedY, 0);
+  }
+
+  private resetScrollTop(): void {
+    this.bodyClipNode.setPosition(0, this.bodyViewportHeight / 2, 0);
+    this.bodyScrollView.scrollToTop(0);
+  }
+
   applyGeometry(drawerMaxHeight: number, drawerBottomY: number, scrimHeight: number): void {
-    this.drawerMaxHeight = Math.max(460, Math.round(drawerMaxHeight));
-    this.drawerBottomY = Math.round(drawerBottomY);
+    this.drawerMaxHeight = Math.max(460, Math.floor(drawerMaxHeight / 2) * 2);
+    this.drawerBottomY = drawerBottomY;
     this.cardNode.getComponent(UITransform)?.setContentSize(DRAWER_WIDTH, this.drawerMaxHeight);
     this.cardNode.setPosition(0, this.drawerBottomY + this.drawerMaxHeight / 2, 0);
 
-    this.scrimNode.getComponent(UITransform)?.setContentSize(760, Math.max(400, scrimHeight));
-    this.scrimNode.setPosition(0, this.drawerBottomY + Math.max(400, scrimHeight) / 2, 0);
+    const safeScrimH = Math.max(400, scrimHeight);
+    this.scrimNode.getComponent(UITransform)?.setContentSize(760, safeScrimH);
+    this.scrimNode.setPosition(0, this.drawerBottomY + safeScrimH / 2, 0);
 
     const topY = this.drawerMaxHeight / 2;
     const handle = this.cardNode.getChildByName('DrawerDragHandle');
@@ -439,10 +526,15 @@ export class RegionDetailDrawer {
 
     const bodyTop = topY - 88;
     const bodyBottom = -topY + 112;
-    const availBodyH = Math.max(200, bodyTop - bodyBottom);
-    const bodyScale = Math.min(1, Number((availBodyH / 436).toFixed(4)));
-    this.bodyClipNode.setPosition(0, (bodyTop + bodyBottom) / 2, 0);
-    this.bodyClipNode.setScale(bodyScale, bodyScale, 1);
+    this.bodyViewportHeight = Math.max(200, Math.floor(bodyTop - bodyBottom));
+    const bodyCenterY = (bodyTop + bodyBottom) / 2;
+
+    this.bodyScrollNode.getComponent(UITransform)?.setContentSize(DRAWER_BODY_WIDTH, this.bodyViewportHeight);
+    this.bodyScrollNode.setPosition(0, bodyCenterY, 0);
+    this.bodyViewportNode.getComponent(UITransform)?.setContentSize(DRAWER_BODY_WIDTH, this.bodyViewportHeight);
+    this.bodyViewportNode.setPosition(0, 0, 0);
+
+    this.layoutBodySections(this.activeSpotCount);
   }
 
   open(regionId: string, state: ShellViewState, carryDraft?: Selection | null): void {
@@ -474,6 +566,7 @@ export class RegionDetailDrawer {
     }
     this.node.active = true;
     this.render(state);
+    this.resetScrollTop();
   }
 
   close(): void {
@@ -730,8 +823,8 @@ export class RegionDetailDrawer {
       if (this.draftSelection) this.draftSelection = { ...this.draftSelection, positionId: '' };
     }
 
-    // Spot selector pills
-    this.spotEmptyLabel.node.active = region.positions.length === 0;
+    // Spot selector pills (dynamic vertical flow inside unscaled ScrollView content)
+    this.spotEmptyNode.active = region.positions.length === 0;
     const count = Math.min(MAX_SPOT_BUTTONS, region.positions.length);
     for (let i = 0; i < MAX_SPOT_BUTTONS; i += 1) {
       const slot = this.spotButtons[i];
@@ -743,9 +836,6 @@ export class RegionDetailDrawer {
       const pos = region.positions[i];
       slot.node.active = true;
       slot.positionId = pos.id;
-      const colIdx = i % 2;
-      const rowIdx = Math.floor(i / 2);
-      slot.node.setPosition(colIdx === 0 ? -166 : 166, 36 - rowIdx * 84, 0);
       const isLiveSpot = Boolean(
         liveSel && liveSel.regionId === region.id && liveSel.positionId === pos.id
       );
@@ -757,6 +847,7 @@ export class RegionDetailDrawer {
       slot.sub.string = `抛距 ${pos.distanceM}m · 水深 ${pos.depthM}m${isLiveSpot ? '（当前生效）' : ''}`;
       slot.btn.interactable = !this.localCommandInFlight;
     }
+    this.layoutBodySections(count);
 
     // Admission preview (strictly backend queryAdmission — zero frontend recalculation!)
     let admit: AdmissionResult | null = null;
@@ -860,6 +951,11 @@ export class RegionDetailDrawer {
       localCommandInFlight: this.localCommandInFlight,
       drawerMaxHeight: this.drawerMaxHeight,
       drawerBottomY: this.drawerBottomY,
+      bodyViewportHeight: this.bodyViewportHeight,
+      bodyContentHeight: this.bodyContentHeight,
+      scrollable: this.bodyContentHeight > this.bodyViewportHeight + 1,
+      bodyScale: this.bodyClipNode.scale.y,
+      spotCount: this.activeSpotCount,
     };
   }
 
