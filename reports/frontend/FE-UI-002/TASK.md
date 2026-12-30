@@ -4325,3 +4325,20 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **PM-002 §5 恢复核验**　已从实时远端 `main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`，`PROJECT_CONTEXT.md` blob `f95ab2efccab49e5ac241b18861012387b353ed5` / `23,462 B`）与 `docs/pm-004`（`9f6163c34efd85cb15b7c2715b9fc0207d90de56`）完成核验；确认 `origin/dev/fe-ui-002` 与本地 HEAD 均为 `443ccbcd3d40c21fda45491a4ee8dd31fdcff42e`，规范工作区干净、`stash list` 为空。PM-004 排错手册完整提取并核对指纹一致（`68976a78...2d71`、`8,100 B`、`0fdaa19e...5287`），全文已读取。
 - **引用确认与当前预算**　直接引用 `OWNER-B5-A-PRECHECK-18` 确认；Stage C/`P01`～`P03`/四目标构建与正式校验/`diag-v1`（`1/1`）/正式 Web v1（`1/1 FAIL`）/正式 Web v2（`1/1 FAIL`）均已耗尽并保留；二级外部工具 v3 调试预算 **`0/3`**；正式 Web v3 有条件验收预算 **`0/1`**；微信 `T1`～`T3-POST` **`NOT_RUN`**。
 - **后续**　本笔单独提交、推送并独立远端读回通过后，立即按 `AUTH-20` §五只读检查 `web-v2/` 全部失败原件与截图，并读取固定候选源码供 `gemini-4-neon-high` 执行完整 §六 9 项静态排查与根因定性。
+
+## DELIVERY-B5-A-01 · 2026-12-30（FE-UI-002-B5-A 正式交付归档）
+
+- **交付状态**：`FE_UI_002_B5_A_READY_FOR_OWNER_PREVIEW`（交付即停，等待主控预审及项目负责人真机试玩裁决；综合独立审核 `UNASSIGNED`）。
+- **交付提交（报告、脱敏证据与校验清单）**：`5633af373f76076f8924e8fd2d6d834f4a1eec9b`（唯一父提交 `e4d8e112b30e1b4f050da5f4b487780ee773e4d1`）。
+  - `reports/frontend/FE-UI-002/B5-A-REPORT.md`：`15,133 B`，SHA-256 `4ec208678a0b3bc098edea941256f6823803753220bcf7956e798937aaf6d109`。
+  - `reports/frontend/FE-UI-002/B5-A-SHA256SUMS.txt`：`3,498 B`，SHA-256 `828de2bd95aa135f76b2c50da546f640701571bec731c4ad82559fa9d657f502`（纯 LF UTF-8 无 BOM，覆盖 `32` 项）。
+  - **远端 Git Blob 全量复算**：`32/32 MATCHED, 0 MISMATCH`（通过 `git cat-file blob` 独立复算）。
+  - **脱敏证据数量**：`evidence/b5-a/` 共 `31` 个文件（`14` 张微信模拟器截图、`10` 张隔离 Web v3 截图、`7` 份脱敏 JSON）；敏感信息扫描 `SANITIZATION_GATE=PASS`（零明文 AppID、零个人路径/用户名、零原始 `debug.log`/`project.private.config.json`/原始存档/临时截图）。
+- **固定工程基线**：源码及测试候选 `b0c2113af2bf3e2b98bad3f39fecf6b252dc7bcc`（游戏源码 `27b64318e8b81334cc765ee3cf86f17f5e20d645`，对比基线 `dc171782c2bd8671d3c11e39568cfbb5cfb85471`）；PM-004 调试手册 `docs/pm-004 @ 9f6163c34efd85cb15b7c2715b9fc0207d90de56`（`0fdaa19e...5287`）。
+- **验收与审计摘要**：
+  - `B5-A-01`～`B5-A-06`：**全部 `PASS`**（长屏 `951:2048` 于隔离 Web v3 精确验证 `390×840` `0.4643`，于微信开发者工具使用内置预设 `iPhone 12/13 (Pro) 390×844 | Dpr:3` `0.4631` 实测并逐图复核，诚实区分模拟器与真机）。
+  - Stage C：`274` 文件真实类型检查零错误，八组前端测试 **`90/90 PASS`**（禁重跑）。
+  - 四目标正式构建校验：`wx-v1-dev`（Run 3 `17/17 PASS`，`ARTIFACT_VERIFIED_WITH_PROCESS_EVIDENCE_GAP` / 保留 `B5-A-EG-01`）、`web-mobile-fe003-dev`（`12/12 PASS`）、`web-mobile`（`12/12 PASS`，`PRODUCTION_UNBOUND`）、`wechatgame`（`13/13 PASS`，`PRODUCTION_UNBOUND`）；较 `dc171782` 增量 `+12,820`～`+12,835 B`。
+  - 隔离 Web：保留 v1 `FAIL`、`diag-v1` `DIAGNOSTIC_COMPLETED`、v2 `FAIL`、`debug-r1` `PASS`（二级预算 `1/3` 已关闭），正式 **v3 `PASS`**（唯一 `1/1`，`consoleWarningCount=0`，零错）。
+  - 微信 `T1`～`T3-POST`：`T3` 与 `T3-POST`（`PID=3872`，`REAL_EXIT_CODE=0`）均 **`PASS`**，`CODE_ASSET_DIFFS_VS_T1/T2/T3=0/0/0`，`debug.log` `IDE_RUNTIME_LOG_VERIFIED`（`6,073,232 B`，`2aeb9889...f938`，`gameErrs=0`，`unrec=0`，`wxIdHits=0`）；控制台记录 1 条 HarmonyOS `3.7.0` 黄色提示及 1 条 IDE 自定义编译条件红色提示（不影响游戏启动）。
+- **历史保留与边界**：完整保留 `B5-A-BLOCK-01`～`14`、`B5-A-EG-01`、`P03` 流程偏差、`AUTH-19` 瞬时 TLS/API 异常及 5 项 PM-004 一级普通技术偏差（详见 `B5-A-REPORT.md` §5）。**无需离线包**；未启动 B5-B、世界地图改造、R3、综合独审、冻结、合并、tag、真机调试、上传、分发或发布；`BE-010` 继续暂停。
