@@ -4401,3 +4401,17 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - 综合独立审核：`UNASSIGNED`（内部复核无独审效力）；选型及可用额度按负责人本轮授权确认，精确余额 `UNKNOWN`。
 - **PM-002 §5 基线与交接确认**：已核实 `origin/main` = `3845f911eab7eb7ee9e1163aa9ce63c12786900e`（`PROJECT_CONTEXT.md` blob `f95ab2efccab49e5ac241b18861012387b353ed5`），`origin/dev/fe-ui-002` 与本地 `HEAD` = `b2c88070521882e8a55ef31b5d81a8456afc5609`，工作区干净、`stash list` 为空。引用负责人当次确认：自 `b2c88070` 至本次原机续接，除本次授权及待归档事项外，无其他未同步撤销、缩权、角色变更或关键决定。
 - **执行方法与硬性边界**：沿用 PM-004 分级排错（日常只读/工具纠错最多 2 次，隔离设计辅助工具最多 3 轮，正式构建/探针/游戏验收预算为 **0**）。写入仅限新增 `reports/frontend/FE-UI-002/design/b5-b-design-02/` 与追加本 `TASK.md`；严禁修改旧稿、正式资源、生产代码、测试、契约、配置、数值、构建链及验证器；严禁开发、构建、正式验收、冻结、合并、tag 或发布；`BE-010` 继续暂停。交付后停在负责人看图确认。
+
+## DELIVERY-B5-B-DESIGN-02 · 2026-12-30（晴岚水系长卷视觉定稿与开发交接交付归档）
+
+- **交付状态**：`B5_B_DESIGN_02_READY_FOR_OWNER_CONFIRMATION`（设计定稿与工程交接交付即停，等待项目负责人看图确认；综合独立审核 `UNASSIGNED`）。
+- **设计定稿提交**：`186d236443c91acc19acd088b00156e7261a2343`（`reports/frontend/FE-UI-002/design/b5-b-design-02/` 共 7 个文件，唯一父提交 `43f0aa36cecc297c7b162d32ed4c33e743d69e15`）。
+  - `design/b5-b-design-02/DESIGN.md`：`20,111 B`，SHA-256 `aed7e772634046cb9004d7e2fc84ce70e40cbfc7cb84ec0d41d807875b8331b7`。
+  - `design/b5-b-design-02/SHA256SUMS.txt`：`555 B`（`6` 项），SHA-256 `f12518043eff332dc3764b81f28828c204b5f9b1865c4efa37b6e8249210d1a0`（纯 LF UTF-8 无 BOM，远端 Git Blob **`6/6 MATCHED, 0 MISMATCH`**）。
+  - 5 张高保真合成定稿 PNG（统一锁定 **`scheme-a-01-world-map-art.png` 右栈桥无字底图基准** + 现有正式 `ui/` 素材 + `scheme-b-03` 水层标尺区域，明确标注设计稿非实机截图）：`01-world-map-final-5nav.png`、`02-region-detail-water-ruler.png`、`03-gear-draft-roundtrip.png`、`04-state-comparison-sheet.png`、`05-viewport-layout-checks.png`。
+- **核心核查与交接结论**：
+  - 统一解决第一阶段 A 原画与 UI 图栈桥位置不一致问题（全图统一右栈桥无字底图）；
+  - 完整保留五键底栏（零第六键）并验证 `320×568` / `360×640` / `430×900` / `390×840 (≈951:2048)` 安全区、胶囊留白、抽屉限高与小屏滚动固定操作区；
+  - 实查确认 `GearAndRegionPanel.ts` L540–L550 当前直发 `UNLOCK_REGION` **无二次确认**，已在 `DESIGN.md` §3.1 明确 B5-B 必须补齐 `ConfirmDialog` 全屏拦截与防连点；
+  - 精确对账现有 `wx-v1-dev` `resources` 分包 `3,879,517 B`（距 `4 MiB` 仅余 `314,787 B`），推荐新增独立懒加载子包 `worldmap`（§5.3）。
+- **严格边界声明**：旧稿 `B5-B-DESIGN-01*` 与 `design/b5-b-design-01/` 零改动；**零生产代码、零正式美术资源、零测试、零公共契约、零配置/规则/数值、零分包配置改动**；未构建或运行正式验收；`BE-010` 继续暂停。
