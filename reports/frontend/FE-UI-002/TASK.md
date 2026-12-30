@@ -4372,3 +4372,13 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - **原创高清概念图（`design/b5-b-design-01/concepts/`，共 10 张 PNG，原生 `756×1344` / `9:16`）**：方案 A「晴岚水系长卷」3 张、方案 B「浮屿水境模型」3 张、方案 C「行钓风物志」3 张、精简版钓具页效果图 1 张；全部经实际生成与逐张视觉审阅，敏感扫描 `SANITIZATION_GATE=PASS`；零隐藏秘境泄露、零 `Coming Soon` 占位杂音。
 - **核心推荐**：首选 **方案 A（晴岚水系长卷）** 搭配吸收方案 B 的**详情抽屉浅→深水层剖面标尺**（详见 `B5-B-DESIGN-01.md` §8），并列出 4 项待负责人决策问题（§9）。
 - **严格边界声明**：本阶段**零生产代码、零正式美术资源、零业务规则、零公共契约、零配置/数值、零冻结 `design/ui-001` 修改**；未重新构建或运行正式验收；未启动 B5-B 开发、综合独审、冻结、合并、tag 或发布；`BE-010` 继续暂停。
+
+## DELIVERY-B5-B-DESIGN-01-SUPP-01 · 2026-12-30（5 地区拓展概念图与多条件解锁设计补充归档）
+
+- **状态**：`B5_B_DESIGN_01_EXPANSION_READY_FOR_OWNER_REVIEW`（补充归档即停，等待项目负责人审阅并确认最终方向；零生产代码、零正式美术、零契约/配置/规则修改）。
+- **关联父基线**：`ff67853fbb4d770f9899806f80445bbf23634065`（`DELIVERY-B5-B-DESIGN-01`）。原 `B5-B-DESIGN-01.md` 与前 10 张概念图字节未变。
+- **补充文件**：
+  - `reports/frontend/FE-UI-002/B5-B-DESIGN-01-EXPANSION.md`：`14,412 B`，SHA-256 `5bcacd3741084532a5a364ae518019e8be2525a966c88820a26c138817b08afb`。
+  - `reports/frontend/FE-UI-002/B5-B-DESIGN-01-SHA256SUMS.txt`：`1,839 B`（`15` 项），SHA-256 `de504628704962aa740c900de1f6071bf9931ba361f3ceaf751bff9d5ecf0be6`（纯 LF UTF-8 无 BOM，远端 Git Blob 全量复算核验）。
+  - 新增 3 张 5 地区实图（`756×1344` / `9:16` PNG）：`scheme-a-04-5regions-expansion.png`、`scheme-b-04-5regions-expansion.png`、`scheme-c-04-5regions-expansion.png`（累计归档 **13 张**原创概念图）。
+  - **额度与契约诚实披露**：`unlock-multi-condition-drawer.png` 触发图像模型 `HTTP 429 RESOURCE_EXHAUSTED`（约 `4h23m` 后重置），未重试、未用程序图冒充，已在补充文档 §2.4 附上结构稿与可直接复用 Prompt；同时核实并记录 `packages/contracts/src/index.ts` `Condition` AST 原生支持非金币条件（`ACHIEVEMENT`/`LEVEL`/`SPECIES_COUNT`/`RECORD`/`EQUIPMENT_OWNED`/`DISCOVERY`/`STAT` 累计统计/`ALL`/`ANY`/`NOT`），但**尚未**包含五维属性门槛与 `RegionView.unlockHints` 明细投影，若启用需在第二阶段经正式批准作最小契约扩展。
