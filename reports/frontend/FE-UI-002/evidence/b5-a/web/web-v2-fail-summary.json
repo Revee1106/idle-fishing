@@ -1,0 +1,12 @@
+{
+  "schema": "b5-a-auth19-web-acceptance-v2",
+  "startedAtUtc": "2026-12-29T07:55:56.435Z",
+  "finishedAtUtc": null,
+  "overall": "FAIL",
+  "error": "Locking selected fish must dispatch 1 command\n\nfalse !== true\n",
+  "originalReport": {
+    "bytes": 38853,
+    "sha256": "9a4ffe96f8b69459438532f908d01598520a739d6618decfa98799ab51f01987"
+  },
+  "note": "Failed at L851 during B5-A-04 fish lock assertion due to async IndexedDB commandInFlight timing window (~1.38-1.49s), proven pure Level-2 external script defect by debug-r1."
+}

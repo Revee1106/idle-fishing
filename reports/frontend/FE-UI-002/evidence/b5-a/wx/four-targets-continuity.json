@@ -1,0 +1,101 @@
+{
+  "schema": "b5-a-auth17-four-targets-continuity-v1",
+  "checkedAtUtc": "2026-12-29T07:05:25.623Z",
+  "targets": [
+    {
+      "name": "wx-v1-dev",
+      "fileCount": 592,
+      "totalBytes": 6755613,
+      "dc171782Bytes": 6742788,
+      "deltaBytesVsDc171782": 12825,
+      "mainPackageFiles": 24,
+      "mainPackageBytes": 2876096,
+      "subpackageFiles": 568,
+      "subpackageBytes": 3879517,
+      "resourcesFiles": 0,
+      "resourcesBytes": 0,
+      "bundleDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+      "verifyReportSha256": "645c83447359a97b4ea7c8679304fc7bc2595dff60d3aaeee4d5e339338e14c7",
+      "provenanceOrRecordSha256": "88bf1b9f43dabd921f3ad7c22a40e7cc6ff26f3a36d4ca14d76c0e09b5244b10",
+      "allMatch": true
+    },
+    {
+      "name": "web-mobile-fe003-dev",
+      "fileCount": 587,
+      "totalBytes": 6834682,
+      "dc171782Bytes": 6821862,
+      "deltaBytesVsDc171782": 12820,
+      "mainPackageFiles": 587,
+      "mainPackageBytes": 6834682,
+      "subpackageFiles": 0,
+      "subpackageBytes": 0,
+      "resourcesFiles": 568,
+      "resourcesBytes": 3879517,
+      "bundleDigestSha256": "2913f6a91416b8f1b8c6e1a32e5ff67a5d9e71447108977e257314cdcd34a679",
+      "verifyReportSha256": "5819bd50ac592af40ea3eaf877b7736a4cc4e833535c871026d7532c116462bf",
+      "provenanceOrRecordSha256": "10021660c1766537889ca6ba0fe50bfc514450e67bfb1709d90d02626f962190",
+      "allMatch": true
+    },
+    {
+      "name": "web-mobile",
+      "fileCount": 587,
+      "totalBytes": 6812905,
+      "dc171782Bytes": 6800084,
+      "deltaBytesVsDc171782": 12821,
+      "mainPackageFiles": 587,
+      "mainPackageBytes": 6812905,
+      "subpackageFiles": 0,
+      "subpackageBytes": 0,
+      "resourcesFiles": 568,
+      "resourcesBytes": 3879517,
+      "bundleDigestSha256": "06baaa97f8d03ef5cf33c547bf80e4998594dd2bcfd32fe1839e87127cd09460",
+      "verifyReportSha256": "3179cc6cc53e083291b653b16acef7c684d6cfac6c2bd7f9939c942f7e6e3f59",
+      "provenanceOrRecordSha256": "df3d82c7114c030192d49a9c73a16fe5cb40d862fe5915239aaa0941b697a295",
+      "allMatch": true
+    },
+    {
+      "name": "wechatgame",
+      "fileCount": 599,
+      "totalBytes": 6744495,
+      "dc171782Bytes": 6731660,
+      "deltaBytesVsDc171782": 12835,
+      "mainPackageFiles": 24,
+      "mainPackageBytes": 2862381,
+      "subpackageFiles": 575,
+      "subpackageBytes": 3882114,
+      "resourcesFiles": 0,
+      "resourcesBytes": 0,
+      "bundleDigestSha256": "5a7589b9d4fb3ce216b7afb7107260fae46c495088892be6eb94c809b1066633",
+      "verifyReportSha256": "ce417b61a1129cb8b82b9356cb8ccec735b79c8456442b6dc96c1a9251b30257",
+      "provenanceOrRecordSha256": "6ae891caceee71b6adb8ddf6d7b090e6ce248e1867fcc9f2bfa76c16d31fba5d",
+      "allMatch": true
+    }
+  ],
+  "preservedRecords": [
+    {
+      "label": "wx-v1-dev latest.json",
+      "bytes": 433,
+      "sha256": "76793da8acedcde10a75de1602b9828653d368415818cf1f1dc13c9bfab82358",
+      "match": true
+    },
+    {
+      "label": "wx-v1-dev verify-report.json (1st FAIL)",
+      "bytes": 5011,
+      "sha256": "1d4c1e52c309750fe135dacc29c4dcf4e48c86500ee852f9b443e9ccba798182",
+      "match": true
+    },
+    {
+      "label": "wx-v1-dev verify-report-r2.json (2nd FAIL)",
+      "bytes": 5001,
+      "sha256": "68981c44b2432af56d92c3a41f946b9ef0728d3750010fc780a3e9702177605c",
+      "match": true
+    }
+  ],
+  "faviconSource": {
+    "bytes": 5342,
+    "sha256": "077e0a227f03659ec59a355f2c5f42fd970e10547f673e2c87c03e5f522f8bc9",
+    "gitBlobSha1": "f70f2c59f5eee60a5e1e5471ff66779464b8f5d2",
+    "match": true
+  },
+  "overall": "PASS"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "b5-a-auth19-nav-runtime-diag-v1",
+  "status": "DIAGNOSTIC_COMPLETED",
+  "startedAtUtc": "2026-12-29T07:46:19.499Z",
+  "finishedAtUtc": "2026-12-29T07:46:30.653Z",
+  "originalArtifacts": {
+    "diagReportJson": {
+      "bytes": 126321,
+      "sha256": "b5f27e12cdb9e9e91d9338e72572dbb0029a6aee591e4bfbd5cc053e88bcf04f"
+    },
+    "diag320x568Png": {
+      "bytes": 844225,
+      "sha256": "ca40ffdf67c86195174a89e8aa387bb06377257fcfe0b08a7ad903f5f84aa79a"
+    }
+  },
+  "rootCauseConclusion": "Pure Class A external acceptance script defect: in Cocos Creator 3.8.8 SystemJS bundle, window.cc.UITransform === undefined; NavBtn_home exists and is active; getComponent(\"cc.UITransform\") succeeds.",
+  "runtimeErrorCounts": {
+    "consoleErrors": 3,
+    "consoleWarningsCount": 0,
+    "runtimeExceptions": 0,
+    "logErrors": 0,
+    "httpErrorResponses": 0,
+    "uncanceledNetworkFailures": 0,
+    "faviconResponses": 1,
+    "networkResponseCount": 561
+  },
+  "serverEventSummary": {
+    "totalLines": 562,
+    "statuses": {
+      "200": 561,
+      "none": 1
+    },
+    "favEvents": 1
+  },
+  "fatalError": null
+}

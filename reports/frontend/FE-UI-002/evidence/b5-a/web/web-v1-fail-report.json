@@ -1,0 +1,31 @@
+{
+  "schema": "b5-a-auth17-web-acceptance-v2",
+  "startedAtUtc": "2026-12-29T07:10:20.758Z",
+  "hostingNote": "127.0.0.1 loopback + exact GET /favicon.ico -> favicon_source.png (5342 B)",
+  "domainMain": "b5a_web_main_1798528220758",
+  "viewports": [
+    {
+      "label": "320x568",
+      "logicalCss": {
+        "width": 320,
+        "height": 568
+      },
+      "dpr": 2,
+      "renderedPx": {
+        "width": 640,
+        "height": 1136
+      },
+      "aspectRatio": 0.56338,
+      "isTallTarget": false
+    }
+  ],
+  "b5a01Collection": {},
+  "b5a02FivePages": {},
+  "b5a03WelcomeAndConfirm": {},
+  "b5a04SameSaveAndSafety": {},
+  "b5a06PerfAndErrors": {},
+  "resizeRestoreCheck": null,
+  "screenshots": [],
+  "overall": "FAIL",
+  "error": "[320x568] Missing NavBtn_home"
+}

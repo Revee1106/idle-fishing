@@ -1,0 +1,1821 @@
+{
+  "schema": "b5-a-auth20-web-acceptance-v3",
+  "startedAtUtc": "2026-12-30T01:29:45.626Z",
+  "hostingNote": "127.0.0.1 loopback + exact GET /favicon.ico -> favicon_source.png (5342 B)",
+  "domainMain": "b5a_web_v3_1798594185626",
+  "viewports": [
+    {
+      "label": "320x568",
+      "logicalCss": {
+        "width": 320,
+        "height": 568
+      },
+      "dpr": 2,
+      "renderedPx": {
+        "width": 640,
+        "height": 1136
+      },
+      "aspectRatio": 0.56338,
+      "isTallTarget": false
+    },
+    {
+      "label": "360x640",
+      "logicalCss": {
+        "width": 360,
+        "height": 640
+      },
+      "dpr": 2,
+      "renderedPx": {
+        "width": 720,
+        "height": 1280
+      },
+      "aspectRatio": 0.5625,
+      "isTallTarget": false
+    },
+    {
+      "label": "430x900",
+      "logicalCss": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 2,
+      "renderedPx": {
+        "width": 860,
+        "height": 1800
+      },
+      "aspectRatio": 0.477778,
+      "isTallTarget": false
+    },
+    {
+      "label": "390x840_951x2048ratio",
+      "logicalCss": {
+        "width": 390,
+        "height": 840
+      },
+      "dpr": 2,
+      "renderedPx": {
+        "width": 780,
+        "height": 1680
+      },
+      "aspectRatio": 0.464286,
+      "isTallTarget": true
+    }
+  ],
+  "b5a01Collection": {
+    "320x568": {
+      "overlaps": 0,
+      "minVerticalGapCss": 9.32,
+      "minVerticalGapRenderedPx": 18.64,
+      "topRow": [
+        {
+          "left": 10.02,
+          "right": 157.34,
+          "top": 47.92,
+          "bottom": 67.45,
+          "width": 147.32,
+          "height": 19.52,
+          "centerX": 83.68,
+          "centerY": 57.69,
+          "interactable": true,
+          "labelText": "图鉴与纪录"
+        },
+        {
+          "left": 162.66,
+          "right": 309.98,
+          "top": 47.92,
+          "bottom": 67.45,
+          "width": 147.32,
+          "height": 19.52,
+          "centerX": 236.32,
+          "centerY": 57.69,
+          "interactable": true,
+          "labelText": "水族馆"
+        }
+      ],
+      "botRow": [
+        {
+          "left": 10.91,
+          "right": 82.79,
+          "top": 76.77,
+          "bottom": 95.4,
+          "width": 71.88,
+          "height": 18.64,
+          "centerX": 46.85,
+          "centerY": 86.09,
+          "interactable": true,
+          "labelText": "自然图鉴"
+        },
+        {
+          "left": 86.34,
+          "right": 158.23,
+          "top": 76.77,
+          "bottom": 95.4,
+          "width": 71.88,
+          "height": 18.64,
+          "centerX": 122.28,
+          "centerY": 86.09,
+          "interactable": true,
+          "labelText": "钓鱼纪录"
+        },
+        {
+          "left": 161.77,
+          "right": 233.66,
+          "top": 76.77,
+          "bottom": 95.4,
+          "width": 71.88,
+          "height": 18.64,
+          "centerX": 197.72,
+          "centerY": 86.09,
+          "interactable": true,
+          "labelText": "成就探索"
+        },
+        {
+          "left": 237.21,
+          "right": 309.09,
+          "top": 76.77,
+          "bottom": 95.4,
+          "width": 71.88,
+          "height": 18.64,
+          "centerX": 273.15,
+          "centerY": 86.09,
+          "interactable": true,
+          "labelText": "生涯统计"
+        }
+      ],
+      "allSubTabsVerified": true,
+      "gapClickSafe": true,
+      "aquariumRoundTripOk": true,
+      "rarityCycleLabels": [
+        "稀有:普通",
+        "稀有:优良",
+        "稀有:稀有",
+        "稀有:史诗",
+        "稀有:传说",
+        "稀有:全部"
+      ],
+      "recordHistoryModalChecked": false,
+      "overall": "PASS"
+    },
+    "360x640": {
+      "overlaps": 0,
+      "minVerticalGapCss": 10.5,
+      "minVerticalGapRenderedPx": 21,
+      "topRow": [
+        {
+          "left": 11,
+          "right": 177,
+          "top": 54,
+          "bottom": 76,
+          "width": 166,
+          "height": 22,
+          "centerX": 94,
+          "centerY": 65,
+          "interactable": true,
+          "labelText": "图鉴与纪录"
+        },
+        {
+          "left": 183,
+          "right": 349,
+          "top": 54,
+          "bottom": 76,
+          "width": 166,
+          "height": 22,
+          "centerX": 266,
+          "centerY": 65,
+          "interactable": true,
+          "labelText": "水族馆"
+        }
+      ],
+      "botRow": [
+        {
+          "left": 12,
+          "right": 93,
+          "top": 86.5,
+          "bottom": 107.5,
+          "width": 81,
+          "height": 21,
+          "centerX": 52.5,
+          "centerY": 97,
+          "interactable": true,
+          "labelText": "自然图鉴"
+        },
+        {
+          "left": 97,
+          "right": 178,
+          "top": 86.5,
+          "bottom": 107.5,
+          "width": 81,
+          "height": 21,
+          "centerX": 137.5,
+          "centerY": 97,
+          "interactable": true,
+          "labelText": "钓鱼纪录"
+        },
+        {
+          "left": 182,
+          "right": 263,
+          "top": 86.5,
+          "bottom": 107.5,
+          "width": 81,
+          "height": 21,
+          "centerX": 222.5,
+          "centerY": 97,
+          "interactable": true,
+          "labelText": "成就探索"
+        },
+        {
+          "left": 267,
+          "right": 348,
+          "top": 86.5,
+          "bottom": 107.5,
+          "width": 81,
+          "height": 21,
+          "centerX": 307.5,
+          "centerY": 97,
+          "interactable": true,
+          "labelText": "生涯统计"
+        }
+      ],
+      "allSubTabsVerified": true,
+      "gapClickSafe": true,
+      "aquariumRoundTripOk": true,
+      "rarityCycleLabels": [
+        "稀有:普通",
+        "稀有:优良",
+        "稀有:稀有",
+        "稀有:史诗",
+        "稀有:传说",
+        "稀有:全部"
+      ],
+      "recordHistoryModalChecked": false,
+      "overall": "PASS"
+    },
+    "430x900": {
+      "overlaps": 0,
+      "minVerticalGapCss": 12.54,
+      "minVerticalGapRenderedPx": 25.08,
+      "topRow": [
+        {
+          "left": 13.14,
+          "right": 211.42,
+          "top": 64.5,
+          "bottom": 90.78,
+          "width": 198.28,
+          "height": 26.28,
+          "centerX": 112.28,
+          "centerY": 77.64,
+          "interactable": true,
+          "labelText": "图鉴与纪录"
+        },
+        {
+          "left": 218.58,
+          "right": 416.86,
+          "top": 64.5,
+          "bottom": 90.78,
+          "width": 198.28,
+          "height": 26.28,
+          "centerX": 317.72,
+          "centerY": 77.64,
+          "interactable": true,
+          "labelText": "水族馆"
+        }
+      ],
+      "botRow": [
+        {
+          "left": 14.33,
+          "right": 111.08,
+          "top": 103.32,
+          "bottom": 128.4,
+          "width": 96.75,
+          "height": 25.08,
+          "centerX": 62.71,
+          "centerY": 115.86,
+          "interactable": true,
+          "labelText": "自然图鉴"
+        },
+        {
+          "left": 115.86,
+          "right": 212.61,
+          "top": 103.32,
+          "bottom": 128.4,
+          "width": 96.75,
+          "height": 25.08,
+          "centerX": 164.24,
+          "centerY": 115.86,
+          "interactable": true,
+          "labelText": "钓鱼纪录"
+        },
+        {
+          "left": 217.39,
+          "right": 314.14,
+          "top": 103.32,
+          "bottom": 128.4,
+          "width": 96.75,
+          "height": 25.08,
+          "centerX": 265.76,
+          "centerY": 115.86,
+          "interactable": true,
+          "labelText": "成就探索"
+        },
+        {
+          "left": 318.92,
+          "right": 415.67,
+          "top": 103.32,
+          "bottom": 128.4,
+          "width": 96.75,
+          "height": 25.08,
+          "centerX": 367.29,
+          "centerY": 115.86,
+          "interactable": true,
+          "labelText": "生涯统计"
+        }
+      ],
+      "allSubTabsVerified": true,
+      "gapClickSafe": true,
+      "aquariumRoundTripOk": true,
+      "rarityCycleLabels": [
+        "稀有:普通",
+        "稀有:优良",
+        "稀有:稀有",
+        "稀有:史诗",
+        "稀有:传说",
+        "稀有:全部"
+      ],
+      "recordHistoryModalChecked": true,
+      "overall": "PASS"
+    },
+    "390x840_951x2048ratio": {
+      "overlaps": 0,
+      "minVerticalGapCss": 11.37,
+      "minVerticalGapRenderedPx": 22.74,
+      "topRow": [
+        {
+          "left": 11.92,
+          "right": 191.75,
+          "top": 58.5,
+          "bottom": 82.34,
+          "width": 179.83,
+          "height": 23.83,
+          "centerX": 101.83,
+          "centerY": 70.42,
+          "interactable": true,
+          "labelText": "图鉴与纪录"
+        },
+        {
+          "left": 198.25,
+          "right": 378.08,
+          "top": 58.5,
+          "bottom": 82.34,
+          "width": 179.83,
+          "height": 23.83,
+          "centerX": 288.17,
+          "centerY": 70.42,
+          "interactable": true,
+          "labelText": "水族馆"
+        }
+      ],
+      "botRow": [
+        {
+          "left": 13,
+          "right": 100.75,
+          "top": 93.71,
+          "bottom": 116.46,
+          "width": 87.75,
+          "height": 22.75,
+          "centerX": 56.88,
+          "centerY": 105.09,
+          "interactable": true,
+          "labelText": "自然图鉴"
+        },
+        {
+          "left": 105.08,
+          "right": 192.83,
+          "top": 93.71,
+          "bottom": 116.46,
+          "width": 87.75,
+          "height": 22.75,
+          "centerX": 148.96,
+          "centerY": 105.09,
+          "interactable": true,
+          "labelText": "钓鱼纪录"
+        },
+        {
+          "left": 197.17,
+          "right": 284.92,
+          "top": 93.71,
+          "bottom": 116.46,
+          "width": 87.75,
+          "height": 22.75,
+          "centerX": 241.04,
+          "centerY": 105.09,
+          "interactable": true,
+          "labelText": "成就探索"
+        },
+        {
+          "left": 289.25,
+          "right": 377,
+          "top": 93.71,
+          "bottom": 116.46,
+          "width": 87.75,
+          "height": 22.75,
+          "centerX": 333.13,
+          "centerY": 105.09,
+          "interactable": true,
+          "labelText": "生涯统计"
+        }
+      ],
+      "allSubTabsVerified": true,
+      "gapClickSafe": true,
+      "aquariumRoundTripOk": true,
+      "rarityCycleLabels": [
+        "稀有:普通",
+        "稀有:优良",
+        "稀有:稀有",
+        "稀有:史诗",
+        "稀有:传说",
+        "稀有:全部"
+      ],
+      "recordHistoryModalChecked": false,
+      "overall": "PASS"
+    }
+  },
+  "b5a02FivePages": {
+    "320x568": {
+      "navBottomCssYs": [
+        {
+          "route": "home",
+          "bottomCss": 568,
+          "topCss": 518.3,
+          "heightCss": 49.7
+        },
+        {
+          "route": "warehouse",
+          "bottomCss": 568,
+          "topCss": 518.3,
+          "heightCss": 49.7
+        },
+        {
+          "route": "gear",
+          "bottomCss": 568,
+          "topCss": 518.3,
+          "heightCss": 49.7
+        },
+        {
+          "route": "shop",
+          "bottomCss": 568,
+          "topCss": 518.3,
+          "heightCss": 49.7
+        },
+        {
+          "route": "collection",
+          "bottomCss": 568,
+          "topCss": 518.3,
+          "heightCss": 49.7
+        },
+        {
+          "route": "home",
+          "bottomCss": 568,
+          "topCss": 518.3,
+          "heightCss": 49.7
+        }
+      ],
+      "maxDriftRenderedPx": 0,
+      "pageCoverage": {
+        "home": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1136,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 568,
+            "width": 320,
+            "height": 568
+          },
+          "bgRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": -3.76,
+            "bottom": 571.76,
+            "width": 327.48,
+            "height": 575.52,
+            "centerX": 160,
+            "centerY": 284,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": 518.3,
+            "bottom": 568,
+            "width": 327.48,
+            "height": 49.7,
+            "centerX": 160,
+            "centerY": 543.15,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "warehouse": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1136,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 568,
+            "width": 320,
+            "height": 568
+          },
+          "bgRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": -3.76,
+            "bottom": 571.76,
+            "width": 327.48,
+            "height": 575.52,
+            "centerX": 160,
+            "centerY": 284,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": 518.3,
+            "bottom": 568,
+            "width": 327.48,
+            "height": 49.7,
+            "centerX": 160,
+            "centerY": 543.15,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "gear": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1136,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 568,
+            "width": 320,
+            "height": 568
+          },
+          "bgRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": -3.76,
+            "bottom": 571.76,
+            "width": 327.48,
+            "height": 575.52,
+            "centerX": 160,
+            "centerY": 284,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": 518.3,
+            "bottom": 568,
+            "width": 327.48,
+            "height": 49.7,
+            "centerX": 160,
+            "centerY": 543.15,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "shop": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1136,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 568,
+            "width": 320,
+            "height": 568
+          },
+          "bgRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": -3.76,
+            "bottom": 571.76,
+            "width": 327.48,
+            "height": 575.52,
+            "centerX": 160,
+            "centerY": 284,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": 518.3,
+            "bottom": 568,
+            "width": 327.48,
+            "height": 49.7,
+            "centerX": 160,
+            "centerY": 543.15,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "collection": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1136,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 320,
+            "bottom": 568,
+            "width": 320,
+            "height": 568
+          },
+          "bgRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": -3.76,
+            "bottom": 571.76,
+            "width": 327.48,
+            "height": 575.52,
+            "centerX": 160,
+            "centerY": 284,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -3.74,
+            "right": 323.74,
+            "top": 518.3,
+            "bottom": 568,
+            "width": 327.48,
+            "height": 49.7,
+            "centerX": 160,
+            "centerY": 543.15,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        }
+      },
+      "overall": "PASS"
+    },
+    "360x640": {
+      "navBottomCssYs": [
+        {
+          "route": "home",
+          "bottomCss": 640,
+          "topCss": 584,
+          "heightCss": 56
+        },
+        {
+          "route": "warehouse",
+          "bottomCss": 640,
+          "topCss": 584,
+          "heightCss": 56
+        },
+        {
+          "route": "gear",
+          "bottomCss": 640,
+          "topCss": 584,
+          "heightCss": 56
+        },
+        {
+          "route": "shop",
+          "bottomCss": 640,
+          "topCss": 584,
+          "heightCss": 56
+        },
+        {
+          "route": "collection",
+          "bottomCss": 640,
+          "topCss": 584,
+          "heightCss": 56
+        },
+        {
+          "route": "home",
+          "bottomCss": 640,
+          "topCss": 584,
+          "heightCss": 56
+        }
+      ],
+      "maxDriftRenderedPx": 0,
+      "pageCoverage": {
+        "home": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1280,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 360,
+            "bottom": 640,
+            "width": 360,
+            "height": 640
+          },
+          "bgRect": {
+            "left": -4,
+            "right": 364,
+            "top": -4,
+            "bottom": 644,
+            "width": 368,
+            "height": 648,
+            "centerX": 180,
+            "centerY": 320,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4,
+            "right": 364,
+            "top": 584,
+            "bottom": 640,
+            "width": 368,
+            "height": 56,
+            "centerX": 180,
+            "centerY": 612,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "warehouse": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1280,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 360,
+            "bottom": 640,
+            "width": 360,
+            "height": 640
+          },
+          "bgRect": {
+            "left": -4,
+            "right": 364,
+            "top": -4,
+            "bottom": 644,
+            "width": 368,
+            "height": 648,
+            "centerX": 180,
+            "centerY": 320,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4,
+            "right": 364,
+            "top": 584,
+            "bottom": 640,
+            "width": 368,
+            "height": 56,
+            "centerX": 180,
+            "centerY": 612,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "gear": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1280,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 360,
+            "bottom": 640,
+            "width": 360,
+            "height": 640
+          },
+          "bgRect": {
+            "left": -4,
+            "right": 364,
+            "top": -4,
+            "bottom": 644,
+            "width": 368,
+            "height": 648,
+            "centerX": 180,
+            "centerY": 320,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4,
+            "right": 364,
+            "top": 584,
+            "bottom": 640,
+            "width": 368,
+            "height": 56,
+            "centerX": 180,
+            "centerY": 612,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "shop": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1280,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 360,
+            "bottom": 640,
+            "width": 360,
+            "height": 640
+          },
+          "bgRect": {
+            "left": -4,
+            "right": 364,
+            "top": -4,
+            "bottom": 644,
+            "width": 368,
+            "height": 648,
+            "centerX": 180,
+            "centerY": 320,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4,
+            "right": 364,
+            "top": 584,
+            "bottom": 640,
+            "width": 368,
+            "height": 56,
+            "centerX": 180,
+            "centerY": 612,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "collection": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1280,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 360,
+            "bottom": 640,
+            "width": 360,
+            "height": 640
+          },
+          "bgRect": {
+            "left": -4,
+            "right": 364,
+            "top": -4,
+            "bottom": 644,
+            "width": 368,
+            "height": 648,
+            "centerX": 180,
+            "centerY": 320,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4,
+            "right": 364,
+            "top": 584,
+            "bottom": 640,
+            "width": 368,
+            "height": 56,
+            "centerX": 180,
+            "centerY": 612,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        }
+      },
+      "overall": "PASS"
+    },
+    "430x900": {
+      "navBottomCssYs": [
+        {
+          "route": "home",
+          "bottomCss": 900,
+          "topCss": 833.11,
+          "heightCss": 66.89
+        },
+        {
+          "route": "warehouse",
+          "bottomCss": 900,
+          "topCss": 833.11,
+          "heightCss": 66.89
+        },
+        {
+          "route": "gear",
+          "bottomCss": 900,
+          "topCss": 833.11,
+          "heightCss": 66.89
+        },
+        {
+          "route": "shop",
+          "bottomCss": 900,
+          "topCss": 833.11,
+          "heightCss": 66.89
+        },
+        {
+          "route": "collection",
+          "bottomCss": 900,
+          "topCss": 833.11,
+          "heightCss": 66.89
+        },
+        {
+          "route": "home",
+          "bottomCss": 900,
+          "topCss": 833.11,
+          "heightCss": 66.89
+        }
+      ],
+      "maxDriftRenderedPx": 0,
+      "pageCoverage": {
+        "home": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1800,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 430,
+            "bottom": 900,
+            "width": 430,
+            "height": 900
+          },
+          "bgRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": -4.78,
+            "bottom": 904.78,
+            "width": 439.56,
+            "height": 909.57,
+            "centerX": 215,
+            "centerY": 450,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": 833.11,
+            "bottom": 900,
+            "width": 439.56,
+            "height": 66.89,
+            "centerX": 215,
+            "centerY": 866.56,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "warehouse": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1800,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 430,
+            "bottom": 900,
+            "width": 430,
+            "height": 900
+          },
+          "bgRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": -4.78,
+            "bottom": 904.78,
+            "width": 439.56,
+            "height": 909.57,
+            "centerX": 215,
+            "centerY": 450,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": 833.11,
+            "bottom": 900,
+            "width": 439.56,
+            "height": 66.89,
+            "centerX": 215,
+            "centerY": 866.56,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "gear": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1800,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 430,
+            "bottom": 900,
+            "width": 430,
+            "height": 900
+          },
+          "bgRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": -4.78,
+            "bottom": 904.78,
+            "width": 439.56,
+            "height": 909.57,
+            "centerX": 215,
+            "centerY": 450,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": 833.11,
+            "bottom": 900,
+            "width": 439.56,
+            "height": 66.89,
+            "centerX": 215,
+            "centerY": 866.56,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "shop": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1800,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 430,
+            "bottom": 900,
+            "width": 430,
+            "height": 900
+          },
+          "bgRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": -4.78,
+            "bottom": 904.78,
+            "width": 439.56,
+            "height": 909.57,
+            "centerX": 215,
+            "centerY": 450,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": 833.11,
+            "bottom": 900,
+            "width": 439.56,
+            "height": 66.89,
+            "centerX": 215,
+            "centerY": 866.56,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "collection": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1800,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 430,
+            "bottom": 900,
+            "width": 430,
+            "height": 900
+          },
+          "bgRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": -4.78,
+            "bottom": 904.78,
+            "width": 439.56,
+            "height": 909.57,
+            "centerX": 215,
+            "centerY": 450,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.78,
+            "right": 434.78,
+            "top": 833.11,
+            "bottom": 900,
+            "width": 439.56,
+            "height": 66.89,
+            "centerX": 215,
+            "centerY": 866.56,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        }
+      },
+      "overall": "PASS"
+    },
+    "390x840_951x2048ratio": {
+      "navBottomCssYs": [
+        {
+          "route": "home",
+          "bottomCss": 840,
+          "topCss": 779.33,
+          "heightCss": 60.67
+        },
+        {
+          "route": "warehouse",
+          "bottomCss": 840,
+          "topCss": 779.33,
+          "heightCss": 60.67
+        },
+        {
+          "route": "gear",
+          "bottomCss": 840,
+          "topCss": 779.33,
+          "heightCss": 60.67
+        },
+        {
+          "route": "shop",
+          "bottomCss": 840,
+          "topCss": 779.33,
+          "heightCss": 60.67
+        },
+        {
+          "route": "collection",
+          "bottomCss": 840,
+          "topCss": 779.33,
+          "heightCss": 60.67
+        },
+        {
+          "route": "home",
+          "bottomCss": 840,
+          "topCss": 779.33,
+          "heightCss": 60.67
+        }
+      ],
+      "maxDriftRenderedPx": 0,
+      "pageCoverage": {
+        "home": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1680,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 840,
+            "width": 390,
+            "height": 840
+          },
+          "bgRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": -4.4,
+            "bottom": 844.4,
+            "width": 398.67,
+            "height": 848.79,
+            "centerX": 195,
+            "centerY": 420,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": 779.33,
+            "bottom": 840,
+            "width": 398.67,
+            "height": 60.67,
+            "centerX": 195,
+            "centerY": 809.66,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "warehouse": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1680,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 840,
+            "width": 390,
+            "height": 840
+          },
+          "bgRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": -4.4,
+            "bottom": 844.4,
+            "width": 398.67,
+            "height": 848.79,
+            "centerX": 195,
+            "centerY": 420,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": 779.33,
+            "bottom": 840,
+            "width": 398.67,
+            "height": 60.67,
+            "centerX": 195,
+            "centerY": 809.66,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "gear": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1680,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 840,
+            "width": 390,
+            "height": 840
+          },
+          "bgRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": -4.4,
+            "bottom": 844.4,
+            "width": 398.67,
+            "height": 848.79,
+            "centerX": 195,
+            "centerY": 420,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": 779.33,
+            "bottom": 840,
+            "width": 398.67,
+            "height": 60.67,
+            "centerX": 195,
+            "centerY": 809.66,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "shop": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1680,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 840,
+            "width": 390,
+            "height": 840
+          },
+          "bgRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": -4.4,
+            "bottom": 844.4,
+            "width": 398.67,
+            "height": 848.79,
+            "centerX": 195,
+            "centerY": 420,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": 779.33,
+            "bottom": 840,
+            "width": 398.67,
+            "height": 60.67,
+            "centerX": 195,
+            "centerY": 809.66,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        },
+        "collection": {
+          "canvasCoversViewport": true,
+          "bgCoversCanvas": true,
+          "navBottomPx": 1680,
+          "canvasRect": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 840,
+            "width": 390,
+            "height": 840
+          },
+          "bgRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": -4.4,
+            "bottom": 844.4,
+            "width": 398.67,
+            "height": 848.79,
+            "centerX": 195,
+            "centerY": 420,
+            "interactable": null,
+            "labelText": null
+          },
+          "navRect": {
+            "left": -4.33,
+            "right": 394.33,
+            "top": 779.33,
+            "bottom": 840,
+            "width": 398.67,
+            "height": 60.67,
+            "centerX": 195,
+            "centerY": 809.66,
+            "interactable": null,
+            "labelText": "垂钓"
+          },
+          "hasSkirt": true
+        }
+      },
+      "overall": "PASS"
+    }
+  },
+  "b5a03WelcomeAndConfirm": {
+    "welcomeResults": {
+      "320x568": {
+        "canvasCoversViewport": true,
+        "coversFullCanvas": true,
+        "cardRect": {
+          "left": 23.33,
+          "right": 296.67,
+          "top": 70.12,
+          "bottom": 503.2,
+          "width": 273.34,
+          "height": 433.08,
+          "centerX": 160,
+          "centerY": 286.66,
+          "interactable": null,
+          "labelText": "欢迎回来"
+        },
+        "backdropRect": {
+          "left": -3.74,
+          "right": 323.74,
+          "top": -7.09,
+          "bottom": 575.09,
+          "width": 327.48,
+          "height": 582.18,
+          "centerX": 160,
+          "centerY": 284,
+          "interactable": null,
+          "labelText": null
+        },
+        "veilRect": {
+          "left": -3.74,
+          "right": 323.74,
+          "top": -3.76,
+          "bottom": 571.76,
+          "width": 327.48,
+          "height": 575.52,
+          "centerX": 160,
+          "centerY": 284,
+          "interactable": null,
+          "labelText": null
+        },
+        "navTargetsClicked": null
+      },
+      "360x640": {
+        "canvasCoversViewport": true,
+        "coversFullCanvas": true,
+        "cardRect": {
+          "left": 26,
+          "right": 334,
+          "top": 79,
+          "bottom": 567,
+          "width": 308,
+          "height": 488,
+          "centerX": 180,
+          "centerY": 323,
+          "interactable": null,
+          "labelText": "欢迎回来"
+        },
+        "backdropRect": {
+          "left": -4,
+          "right": 364,
+          "top": -7.25,
+          "bottom": 647.25,
+          "width": 368,
+          "height": 654.5,
+          "centerX": 180,
+          "centerY": 320,
+          "interactable": null,
+          "labelText": null
+        },
+        "veilRect": {
+          "left": -4,
+          "right": 364,
+          "top": -4,
+          "bottom": 644,
+          "width": 368,
+          "height": 648,
+          "centerX": 180,
+          "centerY": 320,
+          "interactable": null,
+          "labelText": null
+        },
+        "navTargetsClicked": null
+      },
+      "430x900": {
+        "canvasCoversViewport": true,
+        "coversFullCanvas": true,
+        "cardRect": {
+          "left": 31.06,
+          "right": 398.94,
+          "top": 162.14,
+          "bottom": 745.03,
+          "width": 367.89,
+          "height": 582.89,
+          "centerX": 215,
+          "centerY": 453.58,
+          "interactable": null,
+          "labelText": "欢迎回来"
+        },
+        "backdropRect": {
+          "left": -40.91,
+          "right": 470.91,
+          "top": -4.78,
+          "bottom": 904.78,
+          "width": 511.82,
+          "height": 909.57,
+          "centerX": 215,
+          "centerY": 450,
+          "interactable": null,
+          "labelText": null
+        },
+        "veilRect": {
+          "left": -4.78,
+          "right": 434.78,
+          "top": -4.78,
+          "bottom": 904.78,
+          "width": 439.56,
+          "height": 909.57,
+          "centerX": 215,
+          "centerY": 450,
+          "interactable": null,
+          "labelText": null
+        },
+        "navTargetsClicked": {
+          "NavBtn_home": {
+            "centerX": 46.58,
+            "centerY": 866.56
+          },
+          "NavBtn_collection": {
+            "centerX": 383.42,
+            "centerY": 866.56
+          }
+        }
+      },
+      "390x840_951x2048ratio": {
+        "canvasCoversViewport": true,
+        "coversFullCanvas": true,
+        "cardRect": {
+          "left": 28.17,
+          "right": 361.83,
+          "top": 158.92,
+          "bottom": 687.58,
+          "width": 333.67,
+          "height": 528.67,
+          "centerX": 195,
+          "centerY": 423.25,
+          "interactable": null,
+          "labelText": "欢迎回来"
+        },
+        "backdropRect": {
+          "left": -43.88,
+          "right": 433.87,
+          "top": -4.4,
+          "bottom": 844.4,
+          "width": 477.75,
+          "height": 848.79,
+          "centerX": 195,
+          "centerY": 420,
+          "interactable": null,
+          "labelText": null
+        },
+        "veilRect": {
+          "left": -4.33,
+          "right": 394.33,
+          "top": -4.4,
+          "bottom": 844.4,
+          "width": 398.67,
+          "height": 848.79,
+          "centerX": 195,
+          "centerY": 420,
+          "interactable": null,
+          "labelText": null
+        },
+        "navTargetsClicked": {
+          "NavBtn_home": {
+            "centerX": 42.25,
+            "centerY": 809.66
+          },
+          "NavBtn_collection": {
+            "centerX": 347.75,
+            "centerY": 809.66
+          }
+        }
+      }
+    },
+    "detailZOrderOk": true,
+    "ackReadOnlyZeroCmd": true,
+    "manualReopenViaBtnRepOpenPostcardOk": true,
+    "zeroRewardReportCreatedOn3600msPause": true,
+    "zeroRewardWelcomeVisible": true,
+    "overall": "PASS"
+  },
+  "b5a04SameSaveAndSafety": {
+    "snapMount": {
+      "route": "home",
+      "recommendedRoute": "home",
+      "runState": "RUNNING",
+      "persistenceStatus": "READY",
+      "revision": "3",
+      "nextSeq": "1",
+      "tickCount": 3,
+      "canDispatchBusinessCommands": true,
+      "commandInFlight": false,
+      "deleteInFlight": false,
+      "canRequestDelete": true,
+      "fishingPhase": "IDLE",
+      "pauseReason": null,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "dialogTitle": "",
+      "collectionActiveTab": "ENCYCLOPEDIA",
+      "visibleEncyclopediaIds": [],
+      "warehousePanel": {
+        "pageIndex": 1,
+        "pageTotal": 0,
+        "pageItemCount": 0,
+        "hasNextCursor": false,
+        "staleResetCount": 0,
+        "selectedFishId": null,
+        "batchSelectedCount": 0,
+        "batchSelectedIds": []
+      },
+      "player": {
+        "level": "1",
+        "xpInLevel": "0",
+        "gold": "300"
+      },
+      "inventory": {
+        "count": 0,
+        "capacity": 8,
+        "hasPending": false
+      },
+      "reportsCount": 0,
+      "topReportId": null,
+      "orderedReportIds": [],
+      "policiesOverflow": "STOP",
+      "policiesHasUnsavedChanges": false,
+      "lastCommand": null,
+      "lastError": null,
+      "achievementsCompleted": []
+    },
+    "snapAfterFish": {
+      "route": "home",
+      "recommendedRoute": "home",
+      "runState": "RUNNING",
+      "persistenceStatus": "READY",
+      "revision": "20",
+      "nextSeq": "3",
+      "tickCount": 15,
+      "canDispatchBusinessCommands": true,
+      "commandInFlight": false,
+      "deleteInFlight": false,
+      "canRequestDelete": true,
+      "fishingPhase": "FIGHTING",
+      "pauseReason": null,
+      "welcomeVisible": false,
+      "welcomeReportId": null,
+      "dialogVisible": false,
+      "dialogTitle": "",
+      "collectionActiveTab": "ENCYCLOPEDIA",
+      "visibleEncyclopediaIds": [],
+      "warehousePanel": {
+        "pageIndex": 1,
+        "pageTotal": 0,
+        "pageItemCount": 0,
+        "hasNextCursor": false,
+        "staleResetCount": 0,
+        "selectedFishId": null,
+        "batchSelectedCount": 0,
+        "batchSelectedIds": []
+      },
+      "player": {
+        "level": "3",
+        "xpInLevel": "13",
+        "gold": "350"
+      },
+      "inventory": {
+        "count": 2,
+        "capacity": 8,
+        "hasPending": false
+      },
+      "reportsCount": 0,
+      "topReportId": null,
+      "orderedReportIds": [],
+      "policiesOverflow": "STOP",
+      "policiesHasUnsavedChanges": false,
+      "lastCommand": {
+        "seq": "2",
+        "commandType": "START_FISHING",
+        "ok": true,
+        "errorCode": null,
+        "goldDelta": "0",
+        "fishIds": []
+      },
+      "lastError": null,
+      "achievementsCompleted": [
+        "achievement.catch1"
+      ]
+    },
+    "lockedFishId": "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:9",
+    "lockSettledInMs": 1385,
+    "protectedSingleSellCancelZeroCmd": true,
+    "protectedSingleSellConfirmOneCmd": true,
+    "protectedSingleSellSettledInMs": 1337,
+    "protectedSingleSellGoldDelta": "18",
+    "batchProtectedCheck": {
+      "executed": true,
+      "batchUnexpectedDialog": false,
+      "batchSelectedCount": 7,
+      "batchExcludedLockedFish": true,
+      "warehouseSnapshot": {
+        "pageIndex": 1,
+        "pageTotal": 8,
+        "pageItemCount": 4,
+        "hasNextCursor": true,
+        "staleResetCount": 0,
+        "selectedFishId": "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:9",
+        "batchSelectedCount": 7,
+        "batchSelectedIds": [
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:8",
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:7",
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:6",
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:5",
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:4",
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:2",
+          "c9f9ddbf-31f6-4207-821a-75d071e810f2:fish:1"
+        ]
+      }
+    },
+    "deleteDialogOpenMs": 241,
+    "deleteCancelViaRealUiSafe": true,
+    "reloadPersisted": true,
+    "preReloadGold": "418",
+    "postReloadGold": "418",
+    "readingOlderReport": true,
+    "continuousReadSpanMs": 11045,
+    "continuousReadSamples": [
+      {
+        "dtMs": 55,
+        "tickCount": 5,
+        "revision": "248",
+        "nextSeq": "8",
+        "welcomeVisible": false
+      },
+      {
+        "dtMs": 2812,
+        "tickCount": 16,
+        "revision": "259",
+        "nextSeq": "8",
+        "welcomeVisible": false
+      },
+      {
+        "dtMs": 5552,
+        "tickCount": 27,
+        "revision": "270",
+        "nextSeq": "8",
+        "welcomeVisible": false
+      },
+      {
+        "dtMs": 8298,
+        "tickCount": 38,
+        "revision": "281",
+        "nextSeq": "8",
+        "welcomeVisible": false
+      },
+      {
+        "dtMs": 11045,
+        "tickCount": 49,
+        "revision": "292",
+        "nextSeq": "8",
+        "welcomeVisible": false
+      }
+    ],
+    "policiesUnsavedDraftSafe": true,
+    "overall": "PASS"
+  },
+  "b5a06PerfAndErrors": {
+    "firstScreenReadyMs": 4006,
+    "rapid20SwitchMs": 1071,
+    "unloadMs": 23,
+    "memory": {
+      "usedJSHeapSize": 63414730,
+      "totalJSHeapSize": 99839270,
+      "jsHeapSizeLimit": 4395630592
+    },
+    "networkResponseCount": 1122,
+    "faviconResponses": [
+      {
+        "status": 200,
+        "mimeType": "image/png",
+        "contentLength": "5342"
+      },
+      {
+        "status": 200,
+        "mimeType": "image/png",
+        "contentLength": "5342"
+      }
+    ],
+    "consoleWarningCount": 0,
+    "consoleErrors": [],
+    "runtimeExceptions": [],
+    "logErrors": [],
+    "httpErrorResponses": [],
+    "uncanceledNetworkFailures": [],
+    "overall": "PASS"
+  },
+  "resizeRestoreCheck": {
+    "beforeBottomCss": 900,
+    "during320BottomCss": 568,
+    "afterRestoreBottomCss": 900,
+    "restoreDriftRenderedPx": 0,
+    "overall": "PASS"
+  },
+  "screenshots": [
+    "web_320x568_home.png",
+    "web_320x568_warehouse.png",
+    "web_320x568_gear.png",
+    "web_320x568_shop.png",
+    "web_320x568_collection.png",
+    "web_360x640_collection.png",
+    "web_430x900_home.png",
+    "web_430x900_warehouse.png",
+    "web_430x900_gear.png",
+    "web_430x900_shop.png",
+    "web_430x900_collection.png",
+    "web_390x840_951x2048ratio_home.png",
+    "web_390x840_951x2048ratio_warehouse.png",
+    "web_390x840_951x2048ratio_gear.png",
+    "web_390x840_951x2048ratio_shop.png",
+    "web_390x840_951x2048ratio_collection.png",
+    "web_320x568_welcome.png",
+    "web_360x640_welcome.png",
+    "web_430x900_welcome.png",
+    "web_390x840_951x2048ratio_welcome.png",
+    "web_430x900_confirm_above_welcome.png",
+    "web_430x900_welcome_zero_reward.png",
+    "web_430x900_protected_fish_confirm.png"
+  ],
+  "overall": "PASS",
+  "finishedAtUtc": "2026-12-30T01:31:36.307Z"
+}

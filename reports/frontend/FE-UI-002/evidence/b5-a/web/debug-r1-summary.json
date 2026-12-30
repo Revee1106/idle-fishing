@@ -1,0 +1,55 @@
+{
+  "schema": "b5-a-auth20-debug-r1",
+  "startedAtUtc": "2026-12-30T01:25:22.550Z",
+  "finishedAtUtc": "2026-12-30T01:26:09.621Z",
+  "overall": "PASS",
+  "originalReport": {
+    "bytes": 12511,
+    "sha256": "0cb6712f0f345c0b3b628d2a95a7b78b8b91b8dd27cece16517ebe43789adc07"
+  },
+  "phaseA": {
+    "reached8Fish": true,
+    "fishCountBeforeStop": 8,
+    "preClickCanDispatch": true,
+    "preClickLockInteractable": true,
+    "lockSettleSummary": null
+  },
+  "phaseB": {
+    "lockedFishId": "9b2a03c4-2888-40ef-83bf-8258e36c6e89:fish:8",
+    "sellCancelZeroCmd": true,
+    "batchUnexpectedDialog": false,
+    "batchSelectedCount": 6,
+    "batchExcludedLockedFish": true,
+    "sellConfirmSettleMs": 1402,
+    "sellConfirmGoldDelta": "15",
+    "deleteDialogOpenMs": 262,
+    "deleteCancelSafe": true,
+    "policiesDraftVerifiedDirtyAndSafe": true,
+    "rarityCycleLabels": [
+      "稀有:普通",
+      "稀有:优良",
+      "稀有:稀有",
+      "稀有:史诗",
+      "稀有:传说",
+      "稀有:全部"
+    ],
+    "visibleEncyclopediaCountAfterCycle": 3,
+    "overall": "PASS"
+  },
+  "phaseC": {
+    "neg1NotFoundStatus": "NOT_FOUND",
+    "neg2InactiveStatus": "INACTIVE",
+    "neg3PollTimeoutOk": true,
+    "overall": "PASS"
+  },
+  "runtimeErrorCounts": {
+    "consoleWarningCount": 0,
+    "consoleErrors": 0,
+    "runtimeExceptions": 0,
+    "logErrors": 0,
+    "httpErrorResponses": 0,
+    "uncanceledNetworkFailures": 0,
+    "networkResponseCount": 561,
+    "faviconResponses": 1
+  }
+}

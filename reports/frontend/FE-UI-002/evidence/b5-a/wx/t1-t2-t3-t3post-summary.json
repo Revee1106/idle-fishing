@@ -1,0 +1,1118 @@
+{
+  "schema": "b5-a-wx-t1-to-t3post-summary-v1",
+  "originalArtifacts": {
+    "t1AndT1WorkJson": {
+      "bytes": 154098,
+      "sha256": "ab94131564787deeaee285f2fe2b10f0dd3b00486277af3970717886084941a3"
+    },
+    "t2AuditJson": {
+      "bytes": 1414,
+      "sha256": "9016aaafbea5b3721ab6110183d1835493d38a898156372df537824564ebac71"
+    },
+    "t3AuditJson": {
+      "bytes": 146856,
+      "sha256": "0bec2a29b75a0a090c0769c1b56b477393b1be0935ee00b8d60c4d5370fa727e"
+    },
+    "t3PostAuditJson": {
+      "bytes": 147194,
+      "sha256": "b935682b244e3e24168feede50945eddb4becd6d5d0c9cc45be91698f5afd746"
+    }
+  },
+  "t1AndT1Work": {
+    "capturedAtUtc": "2026-12-30T01:32:36.007Z",
+    "overall": "PASS",
+    "ideOpenedYet": false,
+    "run3SourceFileCount": 592,
+    "run3SourceTotalBytes": 6755613,
+    "run3SourceDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+    "t1PristineFileCount": 592,
+    "t1PristineTotalBytes": 6755613,
+    "t1PristineDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+    "t1WorkFileCount": 592,
+    "t1WorkTotalBytes": 6755613,
+    "t1WorkDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+    "appid": "touristappid"
+  },
+  "t2": {
+    "schema": "b5-a-auth17-wechat-t2-audit-v1",
+    "capturedAtUtc": "2026-12-30T01:33:30.223Z",
+    "authorizationRef": "B5-A-AUTH-16 §9 & B5-A-AUTH-17 §8 (one-time isolated B5-A work copy reuse)",
+    "operator": "gemini-helium-high",
+    "sourceCategory": "prior-authorized-local-devtools-project-config (b4-r1-r2/devtools-project)",
+    "ideOpenedYet": false,
+    "t1PristineIntact": {
+      "fileCount": 592,
+      "totalBytes": 6755613,
+      "bundleDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+      "appid": "touristappid"
+    },
+    "workT2": {
+      "fileCount": 592,
+      "totalBytes": 6755619,
+      "bundleDigestSha256": "56f9cf0ae6617d51400aa7f7bf6d3466f31a8d7bc83fe4a84b6c5850ef78ac72",
+      "identicalFileCountVsT1Work": 591,
+      "added": [],
+      "deleted": [],
+      "modified": [
+        {
+          "relativePath": "project.config.json",
+          "baseBytes": 463,
+          "targetBytes": 469,
+          "baseSha256": "80f1f113d6ca8202ed11a184ef9a4a35b6f21d3d9422bf399e0f2d1d534b53be",
+          "targetSha256": "12f2a5c8a58b5745c82b57f64998bc5de43e0d39a5b152f8530950bc0f02539e"
+        }
+      ],
+      "projectConfigChangedKeys": [
+        "appid"
+      ],
+      "oldAppId": "touristappid",
+      "newAppIdRedacted": "<REDACTED>",
+      "newAppIdLength": 18,
+      "newAppIdSha256": "911da505789a601eeb85a1ce672c6df1f59ab0587c37216c64ce2d6a78313bcc",
+      "matchesLegalSourceHash": true
+    },
+    "overall": "PASS"
+  },
+  "t3": {
+    "startedAtUtc": "2026-12-30T01:39:58.040Z",
+    "finishedAtUtc": "2026-12-30T01:39:58.473Z",
+    "overall": "PASS",
+    "failures": [],
+    "run3SourceIntegrity": {
+      "fileCount": 592,
+      "totalBytes": 6755613,
+      "bundleDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+      "appidIsTourist": true,
+      "ok": true
+    },
+    "origT1Integrity": {
+      "fileCount": 592,
+      "totalBytes": 6755613,
+      "bundleDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+      "appidIsTourist": true,
+      "ok": true
+    },
+    "workSnapshot": {
+      "fileCount": 594,
+      "totalBytes": 12830340,
+      "bundleDigestSha256": "1bb1ef2c1bad9be806c950d25fa317fb8439d61ff98286fc9e587541cc141171",
+      "codeAndAssetFileCount": 591
+    },
+    "coverage": {
+      "t1WorkBaselineCount": 592,
+      "t2BaselineCount": 592,
+      "currentWorkCount": 594,
+      "allFilesEvaluatedBeforeVerdict": true
+    },
+    "diffsVsT1Work": {
+      "matched": 591,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "specialDiffs": {
+        "added": [
+          {
+            "relativePath": "debug.log",
+            "bytes": 6073232,
+            "sha256": "2aeb98895d3a81aeeac85cf902aa3db9300e91cfd8eb3ef5b3e1899ca4e7f938"
+          },
+          {
+            "relativePath": "project.private.config.json",
+            "bytes": 664,
+            "sha256": "f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09"
+          }
+        ],
+        "deleted": [],
+        "modified": [
+          {
+            "relativePath": "project.config.json",
+            "baseBytes": 463,
+            "targetBytes": 1294,
+            "baseSha256": "80f1f113d6ca8202ed11a184ef9a4a35b6f21d3d9422bf399e0f2d1d534b53be",
+            "targetSha256": "60fdb873ca382354add1dcd5f6d1daa64fca75ebea08bec57e44dec46e43edec"
+          }
+        ]
+      }
+    },
+    "diffsVsT2": {
+      "matched": 591,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "specialDiffs": {
+        "added": [
+          {
+            "relativePath": "debug.log",
+            "bytes": 6073232,
+            "sha256": "2aeb98895d3a81aeeac85cf902aa3db9300e91cfd8eb3ef5b3e1899ca4e7f938"
+          },
+          {
+            "relativePath": "project.private.config.json",
+            "bytes": 664,
+            "sha256": "f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09"
+          }
+        ],
+        "deleted": [],
+        "modified": [
+          {
+            "relativePath": "project.config.json",
+            "baseBytes": 469,
+            "targetBytes": 1294,
+            "baseSha256": "12f2a5c8a58b5745c82b57f64998bc5de43e0d39a5b152f8530950bc0f02539e",
+            "targetSha256": "60fdb873ca382354add1dcd5f6d1daa64fca75ebea08bec57e44dec46e43edec"
+          }
+        ]
+      }
+    },
+    "classifiedArtifacts": {
+      "debugLog": {
+        "present": true,
+        "relativePath": "debug.log",
+        "bytes": 6073232,
+        "sha256": "2aeb98895d3a81aeeac85cf902aa3db9300e91cfd8eb3ef5b3e1899ca4e7f938",
+        "createdAtUtc": "2026-12-30T01:35:44.530Z",
+        "modifiedAtUtc": "2026-12-30T01:36:51.300Z",
+        "encoding": {
+          "hasNullBytes": false,
+          "magicHeader": "text_or_unknown",
+          "strictUtf8Valid": true,
+          "literalUtf8FFFDByteSeqCount": 69014,
+          "totalFFFDInDecodedText": 69014,
+          "decoderFallbackReplacementCount": 0,
+          "replacementCharRatioForReferenceOnly": 0.012346,
+          "encodingIntegrityPass": true
+        },
+        "lineCoverage": {
+          "totalLines": 34508,
+          "emptyLines": 1,
+          "nonEmptyLines": 34507,
+          "chromiumTimedLogLines": 34507,
+          "devtoolsMarkerLines": 34507,
+          "recognizedUniqueLines": 34507,
+          "unrecognizedLineCount": 0,
+          "recognizedLineRatio": 1,
+          "gameErrorPatternLines": 0,
+          "firstLogTimestampToken": "1230/093544.530",
+          "lastLogTimestampToken": "1230/093651.299",
+          "levelCounts": {
+            "INFO": 0,
+            "WARNING": 34507,
+            "ERROR": 0,
+            "VERBOSE": 0,
+            "DEBUG": 0,
+            "FATAL": 0,
+            "OTHER": 0
+          },
+          "uniqueSourceTagCount": 1,
+          "topSourceTags": [
+            {
+              "source": "WARNING:<NON_STANDARD_SOURCE_TAG>(?)",
+              "count": 34507
+            }
+          ],
+          "uniqueTemplateCount": 1,
+          "topTemplates": [
+            {
+              "templateHash16": "21bd392c392c8683",
+              "level": "WARNING",
+              "source": "WARNING:<NON_STANDARD_SOURCE_TAG>(?)",
+              "count": 34507,
+              "hasFFFD": true,
+              "fffdCountInLine": 2,
+              "hasDevtoolsMarker": true
+            }
+          ],
+          "sourceAndCoveragePass": true
+        },
+        "fffdDistribution": {
+          "linesWithFFFD": 34507,
+          "linesWithoutFFFD": 0,
+          "minFFFDPerNonEmptyLine": 2,
+          "maxFFFDPerNonEmptyLine": 2,
+          "perLineHistogram": {
+            "2": 34507
+          },
+          "fffdInsideChromiumHeaderCount": 0,
+          "fffdOnUnrecognizedLines": 0,
+          "fffdImpactPass": true
+        },
+        "privacyCounts": {
+          "possibleWxIdPatternLineCount": 0,
+          "possibleAbsPathPatternLineCount": 34507,
+          "rawContentOmittedForPrivacy": true
+        },
+        "classification": "IDE_RUNTIME_LOG_VERIFIED"
+      },
+      "projectConfig": {
+        "present": true,
+        "bytes": 1294,
+        "sha256": "60fdb873ca382354add1dcd5f6d1daa64fca75ebea08bec57e44dec46e43edec",
+        "createdAtUtc": "2026-12-30T01:32:33.780Z",
+        "modifiedAtUtc": "2026-12-30T01:35:39.842Z",
+        "validJson": true,
+        "topLevelKeys": [
+          "appid",
+          "compileType",
+          "condition",
+          "description",
+          "editorSetting",
+          "isGameTourist",
+          "libVersion",
+          "miniprogramRoot",
+          "packOptions",
+          "projectname",
+          "setting",
+          "simulatorPluginLibVersion"
+        ],
+        "appidSha256MatchesExpectedT2": true,
+        "appidLength": 18,
+        "appidRedacted": "<REDACTED>",
+        "coreKeysUnchangedVsT2": true,
+        "exactT2FileSha256Matches": false,
+        "leafDiffsVsOrigT1": {
+          "added": [
+            {
+              "keyPath": "editorSetting",
+              "targetType": "object(0)"
+            },
+            {
+              "keyPath": "isGameTourist",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "packOptions.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "packOptions.include",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.disablePlugins",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.outputPath",
+              "targetType": "string"
+            },
+            {
+              "keyPath": "setting.compileWorklet",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.condition",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.disableUseStrict",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.es6",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.localPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXML",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXSS",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmManually",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmRelationList",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.uglifyFileName",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.uploadWithSourceMap",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.useCompilerPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "simulatorPluginLibVersion",
+              "targetType": "object(0)"
+            }
+          ],
+          "deleted": [],
+          "modified": [
+            {
+              "keyPath": "appid",
+              "baseType": "string",
+              "targetType": "string"
+            }
+          ]
+        },
+        "leafDiffsVsAcceptedT2": {
+          "added": [
+            {
+              "keyPath": "editorSetting",
+              "targetType": "object(0)"
+            },
+            {
+              "keyPath": "isGameTourist",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "packOptions.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "packOptions.include",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.disablePlugins",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.outputPath",
+              "targetType": "string"
+            },
+            {
+              "keyPath": "setting.compileWorklet",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.condition",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.disableUseStrict",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.es6",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.localPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXML",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXSS",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmManually",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmRelationList",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.uglifyFileName",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.uploadWithSourceMap",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.useCompilerPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "simulatorPluginLibVersion",
+              "targetType": "object(0)"
+            }
+          ],
+          "deleted": [],
+          "modified": []
+        },
+        "valuesOmittedForPrivacy": true
+      },
+      "projectPrivateConfig": {
+        "present": true,
+        "bytes": 664,
+        "sha256": "f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09",
+        "createdAtUtc": "2026-12-30T01:35:39.840Z",
+        "modifiedAtUtc": "2026-12-30T01:35:39.840Z",
+        "validJson": true,
+        "topLevelKeys": [
+          "condition",
+          "libVersion",
+          "projectname",
+          "setting"
+        ],
+        "leafPaths": [
+          {
+            "keyPath": "condition",
+            "valueType": "object(0)"
+          },
+          {
+            "keyPath": "libVersion",
+            "valueType": "string"
+          },
+          {
+            "keyPath": "projectname",
+            "valueType": "string"
+          },
+          {
+            "keyPath": "setting.autoAudits",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.bigPackageSizeSupport",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.checkInvalidKey",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.compileHotReLoad",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.coverView",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.ignoreDevUnusedFiles",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.lazyloadPlaceholderEnable",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.preloadBackgroundData",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.showES6CompileOption",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.showShadowRootInWxmlPanel",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.skylineRenderEnable",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.urlCheck",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useApiHook",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useGlassEaselForWxml",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useIsolateContext",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useLanDebug",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useStaticServer",
+            "valueType": "boolean"
+          }
+        ],
+        "valuesOmittedForPrivacy": true
+      }
+    }
+  },
+  "t3Post": {
+    "startedAtUtc": "2026-12-30T01:53:45.567Z",
+    "finishedAtUtc": "2026-12-30T01:53:46.220Z",
+    "overall": "PASS",
+    "failures": [],
+    "run3SourceIntegrity": {
+      "fileCount": 592,
+      "totalBytes": 6755613,
+      "bundleDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+      "appidIsTourist": true,
+      "ok": true
+    },
+    "origT1Integrity": {
+      "fileCount": 592,
+      "totalBytes": 6755613,
+      "bundleDigestSha256": "3b3d6f0dc10e19c1d24f20ddca814934d83bdc7b823724e2fe2731570b87ac6c",
+      "appidIsTourist": true,
+      "ok": true
+    },
+    "workSnapshot": {
+      "fileCount": 594,
+      "totalBytes": 12830340,
+      "bundleDigestSha256": "1bb1ef2c1bad9be806c950d25fa317fb8439d61ff98286fc9e587541cc141171",
+      "codeAndAssetFileCount": 591
+    },
+    "coverage": {
+      "t1WorkBaselineCount": 592,
+      "t2BaselineCount": 592,
+      "currentWorkCount": 594,
+      "allFilesEvaluatedBeforeVerdict": true
+    },
+    "diffsVsT1Work": {
+      "matched": 591,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "specialDiffs": {
+        "added": [
+          {
+            "relativePath": "debug.log",
+            "bytes": 6073232,
+            "sha256": "2aeb98895d3a81aeeac85cf902aa3db9300e91cfd8eb3ef5b3e1899ca4e7f938"
+          },
+          {
+            "relativePath": "project.private.config.json",
+            "bytes": 664,
+            "sha256": "f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09"
+          }
+        ],
+        "deleted": [],
+        "modified": [
+          {
+            "relativePath": "project.config.json",
+            "baseBytes": 463,
+            "targetBytes": 1294,
+            "baseSha256": "80f1f113d6ca8202ed11a184ef9a4a35b6f21d3d9422bf399e0f2d1d534b53be",
+            "targetSha256": "60fdb873ca382354add1dcd5f6d1daa64fca75ebea08bec57e44dec46e43edec"
+          }
+        ]
+      }
+    },
+    "diffsVsT2": {
+      "matched": 591,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "specialDiffs": {
+        "added": [
+          {
+            "relativePath": "debug.log",
+            "bytes": 6073232,
+            "sha256": "2aeb98895d3a81aeeac85cf902aa3db9300e91cfd8eb3ef5b3e1899ca4e7f938"
+          },
+          {
+            "relativePath": "project.private.config.json",
+            "bytes": 664,
+            "sha256": "f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09"
+          }
+        ],
+        "deleted": [],
+        "modified": [
+          {
+            "relativePath": "project.config.json",
+            "baseBytes": 469,
+            "targetBytes": 1294,
+            "baseSha256": "12f2a5c8a58b5745c82b57f64998bc5de43e0d39a5b152f8530950bc0f02539e",
+            "targetSha256": "60fdb873ca382354add1dcd5f6d1daa64fca75ebea08bec57e44dec46e43edec"
+          }
+        ]
+      }
+    },
+    "diffsVsT3": {
+      "matched": 594,
+      "codeAndAssetDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "specialDiffs": {
+        "added": [],
+        "deleted": [],
+        "modified": []
+      },
+      "debugLogChangedSinceT3": false,
+      "projectConfigChangedSinceT3": false,
+      "projectPrivateConfigChangedSinceT3": false
+    },
+    "classifiedArtifacts": {
+      "debugLog": {
+        "present": true,
+        "relativePath": "debug.log",
+        "bytes": 6073232,
+        "sha256": "2aeb98895d3a81aeeac85cf902aa3db9300e91cfd8eb3ef5b3e1899ca4e7f938",
+        "createdAtUtc": "2026-12-30T01:35:44.530Z",
+        "modifiedAtUtc": "2026-12-30T01:36:51.300Z",
+        "encoding": {
+          "hasNullBytes": false,
+          "magicHeader": "text_or_unknown",
+          "strictUtf8Valid": true,
+          "literalUtf8FFFDByteSeqCount": 69014,
+          "totalFFFDInDecodedText": 69014,
+          "decoderFallbackReplacementCount": 0,
+          "replacementCharRatioForReferenceOnly": 0.012346,
+          "encodingIntegrityPass": true
+        },
+        "lineCoverage": {
+          "totalLines": 34508,
+          "emptyLines": 1,
+          "nonEmptyLines": 34507,
+          "chromiumTimedLogLines": 34507,
+          "devtoolsMarkerLines": 34507,
+          "recognizedUniqueLines": 34507,
+          "unrecognizedLineCount": 0,
+          "recognizedLineRatio": 1,
+          "gameErrorPatternLines": 0,
+          "firstLogTimestampToken": "1230/093544.530",
+          "lastLogTimestampToken": "1230/093651.299",
+          "levelCounts": {
+            "INFO": 0,
+            "WARNING": 34507,
+            "ERROR": 0,
+            "VERBOSE": 0,
+            "DEBUG": 0,
+            "FATAL": 0,
+            "OTHER": 0
+          },
+          "uniqueSourceTagCount": 1,
+          "topSourceTags": [
+            {
+              "source": "WARNING:<NON_STANDARD_SOURCE_TAG>(?)",
+              "count": 34507
+            }
+          ],
+          "uniqueTemplateCount": 1,
+          "topTemplates": [
+            {
+              "templateHash16": "21bd392c392c8683",
+              "level": "WARNING",
+              "source": "WARNING:<NON_STANDARD_SOURCE_TAG>(?)",
+              "count": 34507,
+              "hasFFFD": true,
+              "fffdCountInLine": 2,
+              "hasDevtoolsMarker": true
+            }
+          ],
+          "sourceAndCoveragePass": true
+        },
+        "fffdDistribution": {
+          "linesWithFFFD": 34507,
+          "linesWithoutFFFD": 0,
+          "minFFFDPerNonEmptyLine": 2,
+          "maxFFFDPerNonEmptyLine": 2,
+          "perLineHistogram": {
+            "2": 34507
+          },
+          "fffdInsideChromiumHeaderCount": 0,
+          "fffdOnUnrecognizedLines": 0,
+          "fffdImpactPass": true
+        },
+        "privacyCounts": {
+          "possibleWxIdPatternLineCount": 0,
+          "possibleAbsPathPatternLineCount": 34507,
+          "rawContentOmittedForPrivacy": true
+        },
+        "classification": "IDE_RUNTIME_LOG_VERIFIED"
+      },
+      "projectConfig": {
+        "present": true,
+        "bytes": 1294,
+        "sha256": "60fdb873ca382354add1dcd5f6d1daa64fca75ebea08bec57e44dec46e43edec",
+        "createdAtUtc": "2026-12-30T01:32:33.780Z",
+        "modifiedAtUtc": "2026-12-30T01:35:39.842Z",
+        "validJson": true,
+        "topLevelKeys": [
+          "appid",
+          "compileType",
+          "condition",
+          "description",
+          "editorSetting",
+          "isGameTourist",
+          "libVersion",
+          "miniprogramRoot",
+          "packOptions",
+          "projectname",
+          "setting",
+          "simulatorPluginLibVersion"
+        ],
+        "appidSha256MatchesExpectedT2": true,
+        "appidLength": 18,
+        "appidRedacted": "<REDACTED>",
+        "coreKeysUnchangedVsT2": true,
+        "exactT2FileSha256Matches": false,
+        "leafDiffsVsOrigT1": {
+          "added": [
+            {
+              "keyPath": "editorSetting",
+              "targetType": "object(0)"
+            },
+            {
+              "keyPath": "isGameTourist",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "packOptions.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "packOptions.include",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.disablePlugins",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.outputPath",
+              "targetType": "string"
+            },
+            {
+              "keyPath": "setting.compileWorklet",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.condition",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.disableUseStrict",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.es6",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.localPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXML",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXSS",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmManually",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmRelationList",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.uglifyFileName",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.uploadWithSourceMap",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.useCompilerPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "simulatorPluginLibVersion",
+              "targetType": "object(0)"
+            }
+          ],
+          "deleted": [],
+          "modified": [
+            {
+              "keyPath": "appid",
+              "baseType": "string",
+              "targetType": "string"
+            }
+          ]
+        },
+        "leafDiffsVsAcceptedT2": {
+          "added": [
+            {
+              "keyPath": "editorSetting",
+              "targetType": "object(0)"
+            },
+            {
+              "keyPath": "isGameTourist",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "packOptions.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "packOptions.include",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.disablePlugins",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.ignore",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.babelSetting.outputPath",
+              "targetType": "string"
+            },
+            {
+              "keyPath": "setting.compileWorklet",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.condition",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.disableUseStrict",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.es6",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.localPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXML",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.minifyWXSS",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmManually",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.packNpmRelationList",
+              "targetType": "array(0)"
+            },
+            {
+              "keyPath": "setting.uglifyFileName",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.uploadWithSourceMap",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "setting.useCompilerPlugins",
+              "targetType": "boolean"
+            },
+            {
+              "keyPath": "simulatorPluginLibVersion",
+              "targetType": "object(0)"
+            }
+          ],
+          "deleted": [],
+          "modified": []
+        },
+        "valuesOmittedForPrivacy": true
+      },
+      "projectPrivateConfig": {
+        "present": true,
+        "bytes": 664,
+        "sha256": "f60d19b12eb8b3466cc0dd3b119f0916478dc3204391e392665d5a673a806e09",
+        "createdAtUtc": "2026-12-30T01:35:39.840Z",
+        "modifiedAtUtc": "2026-12-30T01:35:39.840Z",
+        "validJson": true,
+        "topLevelKeys": [
+          "condition",
+          "libVersion",
+          "projectname",
+          "setting"
+        ],
+        "leafPaths": [
+          {
+            "keyPath": "condition",
+            "valueType": "object(0)"
+          },
+          {
+            "keyPath": "libVersion",
+            "valueType": "string"
+          },
+          {
+            "keyPath": "projectname",
+            "valueType": "string"
+          },
+          {
+            "keyPath": "setting.autoAudits",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.bigPackageSizeSupport",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.checkInvalidKey",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.compileHotReLoad",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.coverView",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.ignoreDevUnusedFiles",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.lazyloadPlaceholderEnable",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.preloadBackgroundData",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.showES6CompileOption",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.showShadowRootInWxmlPanel",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.skylineRenderEnable",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.urlCheck",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useApiHook",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useGlassEaselForWxml",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useIsolateContext",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useLanDebug",
+            "valueType": "boolean"
+          },
+          {
+            "keyPath": "setting.useStaticServer",
+            "valueType": "boolean"
+          }
+        ],
+        "valuesOmittedForPrivacy": true
+      }
+    }
+  },
+  "devtoolsSession": {
+    "ideVersion": "2.02.2612242",
+    "baseLib": "3.18.2",
+    "consoleGameErrors": 0,
+    "consoleWarnings": [
+      "HarmonyOS 3.7.0 base-lib compatibility notice (yellow, IDE/base-lib advisory)"
+    ],
+    "consoleIdeNotices": [
+      "[app.json 或自定义编译条件错误] app.json 中未定义自定义编译中指定的启动页面 (IDE custom compile condition only; game boots cleanly to WxV1DevBootEntry STATUS_READY)"
+    ],
+    "simulatedViewports": [
+      {
+        "preset": "320x568",
+        "cropSize": [
+          342,
+          608
+        ],
+        "aspectRatio": 0.5625,
+        "pagesCaptured": [
+          "home",
+          "collection"
+        ]
+      },
+      {
+        "preset": "360x640",
+        "cropSize": [
+          389,
+          691
+        ],
+        "aspectRatio": 0.563,
+        "pagesCaptured": [
+          "home",
+          "collection"
+        ]
+      },
+      {
+        "preset": "430x900",
+        "cropSize": [
+          380,
+          794
+        ],
+        "aspectRatio": 0.4786,
+        "pagesCaptured": [
+          "home",
+          "warehouse",
+          "gear",
+          "shop",
+          "collection",
+          "aquarium",
+          "reports",
+          "confirm_dialog"
+        ]
+      },
+      {
+        "preset": "iPhone 12/13 (Pro) (390x844 | Dpr:3)",
+        "cropSize": [
+          364,
+          786
+        ],
+        "aspectRatio": 0.4631,
+        "note": "Built-in simulator preset closest to 951:2048 (0.4644); paired with web-v3 exact 390x840 (0.4643) evidence",
+        "pagesCaptured": [
+          "home",
+          "collection"
+        ]
+      }
+    ]
+  }
+}
