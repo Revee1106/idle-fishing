@@ -4539,3 +4539,30 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 - **定向验证**　仅在 `tests/frontend/fe-ui-002/fe-ui-002-b5-b-worldmap.test.ts` 补强该交互。通过抽屉去换装带入完整深区草稿，装备不足时应用不可用且零派发。覆盖显示后准入转为拒绝再触发回调、换装达标再主动应用、同区与跨区命令目标正确且一次意图至多一次。保留原断言及全部既有测试。两份生产源码与专项测试同笔固定为新干净单父候选，核对相对旧候选的完整差异及授权链并独立读回。不得夹带其他修复。
 - **隔离准备与预算**　新候选使用全新独立 detached 树，保留首次现场。核实 Node、npm、TypeScript、Creator 3.8.8 真实 cc.d.ts 及 BE-009 保护路径。仅在新树用 `npm ci`、`node apps/game-client/scripts/sync-be009-runtime.mjs --build` 做本次依赖准备，记录退出码、真实工作区产物、来源、冻结指纹、声明与 runtime-dist 完整性，确认无非预期受控差异。该步骤会清理重建派生产物，不得在旧树或共享目录执行。准备通过才执行 `node node_modules/typescript/bin/tsc -p apps/game-client/tsconfig.typecheck.json --noEmit --listFiles`，累计 1/2 已用，仅余 1 次，发起即计，保留全量输出、文件清单及退出码。准备失败亦须按停报条件处理，不得抢跑或重置预算。
 - **恢复与停止**　正式 tsc 通过且检查范围完整后，按任务书 §4～6 在同一新候选串行继续 10 组自动化各 0/1、四目标构建及其完整校验各 0/1、隔离 Web 与微信开发者工具各 0/1 轮，独立正式探针 0。微信仍未授权代填 AppID，独立 T2 后暂停待负责人打开。未增加其他预算。候选漂移、越界、正式失败、资产或存档风险、预算耗尽、包体不满足等按原门禁停报，证据入原交付链。禁止改美术、业务规则、契约、配置、后端、构建链、验证器及分包，不启动独审、冻结、合并、tag、上传或发布。BE-010 继续暂停。后续越界及正式补跑须另批，全部必验通过并远端核验交付后停在负责人试玩。
+
+## HANDOFF-B5-B-02 · 2026-12-30 16:28 Asia/Taipei（B5-B-AUTH-02 定点整改与续验接手登记）
+
+- **任务与远端基线核验**：
+  - 规范分支：`dev/fe-ui-002`（`D:\idle-fishing-fe-ui-002`）
+  - 已核验 `origin/main` HEAD：`3845f911eab7eb7ee9e1163aa9ce63c12786900e`（已读取 `PROJECT_CONTEXT.md`）
+  - 本次授权基线：`3b6b316a44ebcbd2f4034ea3a908fe039a45fd2d`（唯一父提交 `ab5293800a2b76e66c28593e1877d0c74a67a4a3`，单笔仅 `reports/frontend/FE-UI-002/TASK.md` `+17/-0`）
+  - 本地工作区与 `stash` 均干净，已安全快进至 `3b6b316a44ebcbd2f4034ea3a908fe039a45fd2d`。
+- **PM-002 §5 负责人当次确认**：
+  - 未同步事项：自 `3b6b316a44ebcbd2f4034ea3a908fe039a45fd2d` 至本次原机 Antigravity 续接，除本轮指示及待归档接手记录外，其他未同步事项 `NONE`。
+  - 双阶段模型分工：`gemini-4-neon-high` 负责规划及完整静态复核；`gemini-helium-high` 独占实际执行及工程写入；综合独立审核维持 `UNASSIGNED`。
+  - 平台选型与额度：已核对当前平台双阶段模型选型，额度可用，精确余额 `UNKNOWN`。
+- **首次失败现场保留（不追溯授权、不覆盖历史）**：
+  - 固定失败候选：`ab5293800a2b76e66c28593e1877d0c74a67a4a3`
+  - 首次隔离工作树：`D:\idle-fishing-b5b-build-ab529380`（保留不动）
+  - 首次正式 `tsc`：`REAL_EXIT_CODE=2`，`STDOUT_BYTES=31819`，`STDERR_BYTES=0`，`01-tsc-typecheck.out.log` SHA-256 `7c520801e175401b4de80614dc1657d6581e439bdc1a6745f5696ac76b5e5f85`。
+- **本次批准的最小整改范围（严格 3 文件）**：
+  - `apps/game-client/assets/scripts/ui/panels/GearAndRegionPanel.ts`：仅修正 L575、L642、L917 失败判定为 `=== false`（不改 L476），并落实 `B5-B-GAP-01` 应用按钮准入禁用与 `applySelection` 派发前完整 `Selection` 准入复核。
+  - `apps/game-client/assets/scripts/ui/panels/worldmap/RegionDetailDrawer.ts`：仅修正 L620、L651 失败判定为 `=== false`（不改 L532）。
+  - `tests/frontend/fe-ui-002/fe-ui-002-b5-b-worldmap.test.ts`：补强 `B5-B-GAP-01` 专项验证（装备不足禁用零派发、显示后准入变化拦截、达标后同区 `CHANGE_SELECTION` 与跨区 `CHANGE_REGION` 一致性）。
+- **新隔离树准备与当前预算**：
+  - 新候选将在全新独立 detached 工作树执行 `npm ci` 与 `node apps/game-client/scripts/sync-be009-runtime.mjs --build`（不触碰旧树 `D:\idle-fishing-b5b-build-ab529380`）。
+  - 正式 `tsc`：已用 `1/2`，余 `1` 次。
+  - 10 组前端自动化测试：各 `0/1`。
+  - 四目标构建及完整来源与隔离校验（`wx-v1-dev` → `web-mobile-fe003-dev` → `web-mobile` → `wechatgame`）：各 `0/1`。
+  - 隔离 Web、微信开发者工具平台验收：各 `0/1`（微信未授权代填 AppID，独立 T2 后暂停待负责人打开）；独立正式探针 `0` 次。
+- **状态**：`FE_UI_002_B5_B_AUTH_02_IN_PROGRESS`（本笔提交推送并远端读回核验后，执行三文件定点修改并交由 Neon 完成完整静态复核）。
