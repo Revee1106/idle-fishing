@@ -4858,3 +4858,33 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
 
 - **负责人确认**　FE-UI-002-B5-B，`dev/fe-ui-002` 本笔唯一父 `8ff90fae6ad2d4c591c6959c9ec86bcb53db8117`（BLOCK-09 / AUTH-11）。主控当次问明自 `06ccec1e19476ed5c132379efb67469191d26fbd` 至本次主控登记及紧接的 OpenCode 新会话，除已披露的中断、待查本机进度和本次指示外，是否还有未同步的撤销、缩权或关键决定。负责人答「没有，确认 NONE，覆盖本次登记和紧接的新会话」。覆盖本次两笔纯文档追加和紧接的指定新会话。条件相符直接引用，无需再问。未见额外变化时据此满足 AUTH-11 的 PM-002 §5 当次确认，HANDOFF-B5-B-08 的实际本地状态仍须核实。
 - **唯一分叉例外**　负责人答「允许，仅限纯接手记录，其他分叉停报」。仅当旧会话在 06ccec1e 上已有唯一未推送的单父提交，且本次两笔主控登记是唯一远端增量、本地差异仅本目录 TASK.md 末尾追加 HANDOFF-B5-B-08，核实无敏感信息、无重复和内容冲突时，保留原工作树、原分支及旧提交不动。允许在同仓库另建基于本笔最新远端头的干净隔离工作树，仅移植该段追加，不重复生成旧记录，另附旧完整 SHA、实际新会话恢复情况及依据。检查新提交单父和唯一追加，按预期头普通非强制推送到规范分支并重新读回，报告原工作区仍保留的分叉。不得合并、重写历史、清理原件或移植其他内容。任何其他分叉、未明改动、证据或权限冲突先保全停报。本条只补足确认和上述例外，候选、其余权限、验收限制及独立核验停点均沿用 AUTH-11。
+
+## HANDOFF-B5-B-08 · 2026-12-31 23:18 Asia/Taipei（B5-B-AUTH-11 / AUTH-11-A 纯文本新会话接手与既有原证对账）
+
+- **新会话身份与授权依据**：
+  - 实际执行者与唯一原机写入者：OpenCode 单助手 `pirten/gemini-4-neon-high`（会话环境可见声明：Name `gemini-4-neon-high`、Provider `pirten`、Model ID `gemini-4-neon-high`）；全新空白纯文本会话（未导入含图片的旧会话历史，不沿用旧会话实耗与余额；`OPENCODE_SESSION_ID` 已注入且按脱敏规则不回显）；精确额度余额 `UNKNOWN`；综合独审维持 `UNASSIGNED`。
+  - 全程亲自严格串行操作，未启动子助手、未调用 Task 派发、未创建并行会话、未中途切换模型、未通过 Read 或任何附件通道向模型传送图片/二进制文件。
+  - 依据授权：`B5-B-AUTH-11`（`8ff90fae6ad2d4c591c6959c9ec86bcb53db8117`）与 `B5-B-AUTH-11-A`（`00513761503f7eeb0491c99a8bbcbd96277ddddb`），承接继续有效的 `OWNER-PIRTEN-NEON-01 / B5-B-AUTH-10`（`06ccec1e19476ed5c132379efb67469191d26fbd`）、`B5-B-AUTH-09 / ROLE-B5-B-02`（`a267ff2e1393122967f35a09d454ab5662680b3c`）、`B5-B-BLOCK-08 / OWNER-B5-B-APPID-01`（`56419c51dd293153d2e7f84fe6fc25cd6c147d1b`）及 [B5-B-TASK.md](B5-B-TASK.md)。
+  - 直接引用 `B5-B-AUTH-11-A` 已归档的负责人 PM-002 §5 当次确认（实际条件与基线一致，无新增远端变更或冲突）：自 `06ccec1e19476ed5c132379efb67469191d26fbd` 至 `00513761503f7eeb0491c99a8bbcbd96277ddddb` 及紧接本新会话，除已披露的中断、待查本机进度和本次指示外，未同步事项 `NONE`；沿用 `OWNER-B5-B-APPID-01`（固定复用本机唯一测试 AppID，不回显、不覆写、不重复索取）。
+- **原机工作区、Git 状态与旧会话进度核定**：
+  - 实际命令执行目录与 Git 工作树根均为 `D:\idle-fishing-fe-ui-002`，规范分支 `dev/fe-ui-002`；已从 `origin/main`（`3845f911eab7eb7ee9e1163aa9ce63c12786900e`）只读恢复 `PROJECT_CONTEXT.md`，`main` 工作树（`D:\idle-fishing`）核验干净且未写入。
+  - 接手前原机实况：本地 `dev/fe-ui-002` 停在 `1f0fc46557c85ed35dff9665b9d65f009572921c`（`HANDOFF-B5-B-07`），本地远端追踪引用 `origin/dev/fe-ui-002` 停在 `06ccec1e19476ed5c132379efb67469191d26fbd`；工作区、索引及 `stash` 均干净，无未提交修改、无本地独有提交、无 `HANDOFF-B5-B-08`、无分支分叉（未触发 `AUTH-11-A` 纯接手分叉例外）；未检出残留自动化浏览器/Playwright 或微信开发者工具进程。
+  - 旧会话仅完成 `06ccec1e` 时点抓取与部分只读核查即因读取 `b5b_320x568_worldmap.png` 触发纯文本接口拒绝中断，尚未完成分支快进、`TASK.md` 追加、`HANDOFF-B5-B-08` 创建、本地提交、远端推送及独立读回。本新会话仅补齐未完成步骤。
+  - 实时核验与安全快进：`git fetch origin dev/fe-ui-002` 核得远端最新头 `00513761503f7eeb0491c99a8bbcbd96277ddddb`；自 `1f0fc465` 至 `00513761` 共 5 笔单父提交（`a267ff2e` → `56419c51` → `06ccec1e` → `8ff90fae` → `00513761`），唯一差异 `reports/frontend/FE-UI-002/TASK.md` `+50/-0`；自唯一工程候选 `f6ae3b9302044c33b06802ba67be0dcd0d265409` 至 `00513761` 共 10 笔单父提交，仅 `TASK.md` `+156/-0`。已在干净无分叉条件下执行 `git merge --ff-only 00513761503f7eeb0491c99a8bbcbd96277ddddb`（`exit 0`）。
+  - 保留 `HANDOFF-B5-B-07`、唯一工程候选 `f6ae3b9302044c33b06802ba67be0dcd0d265409`、四目标构建产物及全部历史失败工作树/原件未动；本笔仅作治理接手登记，不得作为构建或验收候选。
+- **既有 Web r4 证据只读核查结论（未重跑、未重生成截图）**：
+  - 对应开发包：`web-mobile-fe003-dev` 实盘 593 文件 / 7,158,208 B，匹配原校验日志 `24-verify-web-mobile-fe003-dev.out.log` PASS（digest `0a4510609944be902f7d3f727e80d775bb17cbe9edd47c45440403ceff9c34a5`）。
+  - 原证指纹一致：`scripts\run_b5b_web_acceptance_r4.mjs`（76,125 B，mtime `2026-12-31T11:33:09.946Z`，SHA-256 `bbf3a6c74f2efe15a6c1d2645fff53a3278841a71615613c55e89296b580a5b9`）；`platform-acceptance\web-r4\b5b-web-acceptance-report.json`（339,958 B，mtime `2026-12-31T11:34:08.154Z`，SHA-256 `1430873bd80f5797baa34b3f59e3d4495291078a39b0a085bd2792bfbfd4f4af`）；`logs\33-web-acceptance-r4.out.log`（87 B，mtime `11:34:08.205Z`，`B5B_WEB_ACCEPTANCE=PASS firstScreenMs=3281 rapid20Ms=447 unloadMs=14 shots=12 errors=0`）、`logs\33-web-acceptance-r4.err.log`（0 B，mtime `11:33:31.605Z`）；`http-server.err.log` 0 B。
+  - 核查结论：r4 脚本采用节点自身四角 `worldMatrix` 计算边界并保留 `getBoundingBoxToWorld` 并集对照，内置 34 组 `--self-check` 正反例并在关键断言前落盘 `rawMeasurements`；与 `RegionDetailDrawer.ts` / `WorldMapLayoutSpec.ts` 源码口径一致（`bodyContentHeight=472`，紧凑视口 `bodyViewportHeight=462`，`390×840` 为 `434`，`430×900` 为 `416`）。报告内 23 组 `rawMeasurements`（`11:33:38.106Z`～`11:34:07.023Z`）、`b5b01`～`b5b08` 与 `gap03ScrollAndHits` 均报 `PASS`，零控制台错误/警告/运行异常。四视口底栏漂移 `0` 渲染 px、抽屉与底栏间距 `0` CSS px、关键热区均 `≥88×88` 逻辑 px 且无重叠；`390×840` 拖动前末行溢出 `+11.92` CSS px（并集对照 `−8.67`）、真实拖动 `deltaY=+38` 逻辑 px 后末行底边 `710.00/705.66 ≤ 718.66` 完整可见、固定区与五键位移 `0.00`、零误触；钓位间隙 `7.58` CSS px 防误触、深区正向选中、换装草稿禁用应用、解锁取消零派发、确认扣 `50` 金且不自动切区、手动切换清溪河湾、重载同档连续、删档取消及 20 次快速切换均在原证内对应闭环。
+  - 12 张 PNG 截图均完整存在于 `platform-acceptance\web-r4\screenshots\`（本机校验 IHDR/IDAT/IEND 完整、DPR=2 像素尺寸与四视口逐一吻合），因纯文本会话禁止读图均未目视，视觉类项标注**待人工目视确认**，Web r4 整体维持**待主控独立核验**。
+  - 保留 r2（`3b8a7e80...` / `c504dec3...`）、r3（`6fa501eb...` / `9eb6e9bd...` / `8c36cc9f...`）历史失败原件与 `390×840` 旧缺口；如实保留 r4 独立离线自检日志缺失（`EVIDENCE_GAP`，未事后补跑冒充事前顺序）。
+- **既有微信 T1/T2 原始证据只读核查结论（脱敏，未重做、未开 IDE）**：
+  - `wx-v1-dev\run-20261230093746-c7bd81\records\verify-report.json` SHA-256 `a36ec720fd93c80ce6c63767ccac0cb3d43e6fc3d7569f94fb7ee754a7e0a190` 一致；`t1-baseline.sha256.json`（mtime `11:34:48.350Z`，SHA-256 `44d7e7fc435a9e9fe39410f3e4552f81ebbd94ded7ce14c87397ee28a16b55f2`）与 `t2-audit.json`（mtime `13:13:43.894Z`，SHA-256 `a3bb710d4a3ff32c3b8e9853d8281238916712c57b8251cdd8fac52732b6c716`）指纹一致。
+  - 本机独立逐字节复算确认：只读原包 `wechatgame-v1-dev` **598/598 未变**（0 改、0 增、0 缺）；工作副本 `devtools-project-work` 计 598 文件、**597/598 未变**、0 新增、0 删除、无 `project.private.config.json` 或 `.ide` 目录，唯一变化文件为 `project.config.json`（`463 B → 469 B`，mtime `2026-12-31T13:11:50.524Z`，SHA-256 `80f1f113d6ca8202ed11a184ef9a4a35b6f21d3d9422bf399e0f2d1d534b53be → 12f2a5c8a58b5745c82b57f64998bc5de43e0d39a5b152f8530950bc0f02539e`）。
+  - 本机脱敏配置树比对确认：顶层 8 键完全一致，唯一差异叶字段为 `appid`（原值 `touristappid` 12 字符 → 工作副本为 18 字符 `wx` 十六进制格式且布尔等价于既有机测试配置，未回显真实值、未覆写、未再运行复用脚本）。
+  - 区分已证实事实与证据缺口：如实保留 `t2-audit.json` 记载的一次性脱敏复用说明、复用脚本退出 1 及零写入记录；其历史授权来源、实际写入者与独立复用脚本退出日志均无独立原件佐证，保留为 `EVIDENCE_GAP`；T2 维持**待主控独立核验**。
+- **平台实耗、剩余授权与暂停点**：
+  - 正式 Web：历史累计执行 `4/4`（前 3 次 FAIL 保留，第 4 次原报告 PASS 待主控独立核验及截图目视），本轮新发起 `0`（独立探针 `0`）。
+  - 微信开发者工具：T1/T2 已在盘待核验，未见 T3 / 模拟器实测 / T3-POST 原证，暂报 `0/1`（不凭无写回文件单独断言 IDE 从未打开），本轮新发起 `0`。
+  - 授权与停点：`OWNER-PIRTEN-NEON-01` 取消项目侧次数上限继续有效，但任务范围、纯文本约束与独立核验门禁不变。当前状态 `FE_UI_002_B5_B_HANDOFF_08_PENDING_INDEPENDENT_VERIFICATION`。本笔完成普通提交、推送与独立远端读回后立即暂停，等待主控完成 GitHub 读回、Web 证据与微信 T2 独立核验、必要截图目视确认及后续授权与负责人打开 IDE 确认；未获放行前不进入 T3、模拟器实测、T3-POST 或交付；综合独审 `UNASSIGNED`，`BE-010` 继续暂停。
+
