@@ -39,8 +39,8 @@ const DEFAULT_ANCHORS: Readonly<Record<string, WorldMapAnchor>> = {
     regionId: 'region.pond',
     u: 0.397,
     v: 0.614,
-    rippleU: 0.423,
-    rippleV: 0.647,
+    rippleU: 0.435,
+    rippleV: 0.678,
   },
   'region.river': {
     regionId: 'region.river',
@@ -48,6 +48,110 @@ const DEFAULT_ANCHORS: Readonly<Record<string, WorldMapAnchor>> = {
     v: 0.455,
   },
 };
+
+export interface PondBobberPlacement {
+  readonly rippleX: number;
+  readonly rippleY: number;
+  readonly bobberX: number;
+  readonly bobberY: number;
+  readonly bobberTopY: number;
+  readonly pillBottomY: number;
+  readonly clearancePx: number;
+}
+
+/**
+ * Guarantees the floating pond bobber & water ripples stay strictly below the
+ * region marker's lower status pill (pill center -28, height 32 => bottom -44)
+ * with at least `minClearancePx` logical separation across all viewports.
+ */
+export function resolvePondBobberPlacement(
+  markerY: number,
+  rippleX: number,
+  rippleY: number,
+  minClearancePx = 14
+): PondBobberPlacement {
+  const pillBottomY = markerY - 44;
+  const bobberOffsetY = 8;
+  const bobberHalfH = 18;
+  const maxAllowedRippleY = pillBottomY - minClearancePx - bobberOffsetY - bobberHalfH;
+  const safeRippleY = Number(Math.min(rippleY, maxAllowedRippleY).toFixed(2));
+  const bobberY = Number((safeRippleY + bobberOffsetY).toFixed(2));
+  const bobberTopY = Number((bobberY + bobberHalfH).toFixed(2));
+  return {
+    rippleX: Number(rippleX.toFixed(2)),
+    rippleY: safeRippleY,
+    bobberX: Number(rippleX.toFixed(2)),
+    bobberY,
+    bobberTopY,
+    pillBottomY: Number(pillBottomY.toFixed(2)),
+    clearancePx: Number((pillBottomY - bobberTopY).toFixed(2)),
+  };
+}
+
+export interface WaterRulerLabelBox {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface WaterRulerLayout {
+  readonly originX: number;
+  readonly originY: number;
+  readonly originRadius: number;
+  readonly landX: number;
+  readonly landY: number;
+  readonly landRadius: number;
+  readonly originLabel: WaterRulerLabelBox;
+  readonly distLabel: WaterRulerLabelBox;
+  readonly depthLabel: WaterRulerLabelBox;
+  readonly reqLabel: WaterRulerLabelBox;
+}
+
+/**
+ * Pure non-overlapping geometry inside `DrawerWaterRuler` (656 x 118, x in [-328..328], y in [-59..59]).
+ * Places all 4 labels strictly outside the line-and-dot bounding rectangle on its 4 distinct sides:
+ * LEFT (`竿尖`), TOP (`抛距`), RIGHT (`水深`), BOTTOM (`需线`).
+ */
+export function computeWaterRulerLayout(distanceM: number, depthM: number): WaterRulerLayout {
+  const originX = -236;
+  const originY = 26;
+  const originRadius = 6;
+  const landRadius = 6;
+  const maxDist = Math.max(8, distanceM);
+  const maxDepth = Math.max(8, depthM);
+  const clampedDist = Math.max(1, distanceM);
+  const clampedDepth = Math.max(1, depthM);
+  const landX = originX + Math.round((clampedDist / maxDist) * 336);
+  const landY = originY - Math.round((clampedDepth / maxDepth) * 48);
+
+  const originLabel: WaterRulerLabelBox = { x: -286, y: originY, width: 60, height: 22 };
+  const distLabelW = 116;
+  const distLabelX = Math.max(-168, Math.min(200, Math.round((originX + landX) / 2)));
+  const distLabel: WaterRulerLabelBox = { x: distLabelX, y: originY + 20, width: distLabelW, height: 20 };
+
+  const depthLabelW = 112;
+  const depthLabelX = Math.min(264, landX + 14 + depthLabelW / 2);
+  const depthLabelY = Math.round((originY + landY) / 2);
+  const depthLabel: WaterRulerLabelBox = { x: depthLabelX, y: depthLabelY, width: depthLabelW, height: 20 };
+
+  const reqLabelW = 148;
+  const reqLabelX = Math.max(-210, Math.min(210, Math.round((originX + landX) / 2)));
+  const reqLabel: WaterRulerLabelBox = { x: reqLabelX, y: -44, width: reqLabelW, height: 20 };
+
+  return {
+    originX,
+    originY,
+    originRadius,
+    landX,
+    landY,
+    landRadius,
+    originLabel,
+    distLabel,
+    depthLabel,
+    reqLabel,
+  };
+}
 
 export function resolveWorldMapAnchor(
   regionId: string,

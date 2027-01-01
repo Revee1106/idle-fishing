@@ -53,6 +53,7 @@ import {
   type WorldMapDraftStore,
 } from './WorldMapDraftStore';
 import {
+  computeWaterRulerLayout,
   formatAdmissionFailureLines,
   formatAdmissionLineM,
   resolveWorldMapRegionStatus,
@@ -71,6 +72,8 @@ const ADMIT_CARD_HEIGHT = 104;
 const CLUES_CARD_HEIGHT = 92;
 const EMPTY_SPOT_HEIGHT = 56;
 const SECTION_GAP = 16;
+const DRAWER_PILL_WIDTH = 164;
+const DRAWER_PILL_HEIGHT = 34;
 const COL_ESPRESSO = new Color(74, 52, 34, 255);
 const COL_MID_INK = new Color(116, 94, 68, 255);
 const COL_CREAM = new Color(252, 247, 234, 252);
@@ -80,6 +83,20 @@ const COL_MINT_INK = new Color(40, 118, 88, 255);
 const COL_CORAL_BG = new Color(254, 242, 238, 255);
 const COL_CORAL_INK = new Color(176, 68, 48, 255);
 const COL_SOFT_CARD = new Color(244, 239, 226, 255);
+
+function drawDrawerRoundedPill(g: Graphics, width: number, height: number, fill: Color): void {
+  const hw = width / 2;
+  const hh = height / 2;
+  const r = Math.min(hw, hh);
+  g.clear();
+  g.fillColor = fill;
+  g.roundRect(-hw, -hh, width, height, r);
+  g.fill();
+  g.strokeColor = new Color(255, 252, 245, 220);
+  g.lineWidth = 1.8;
+  g.roundRect(-hw + 1, -hh + 1, width - 2, height - 2, Math.max(2, r - 1));
+  g.stroke();
+}
 
 export interface RegionDetailDrawerCallbacks {
   readonly onClose: () => void;
@@ -97,7 +114,8 @@ export class RegionDetailDrawer {
   private readonly scrimNode: Node;
   private readonly cardNode: Node;
   private readonly titleLabel: Label;
-  private readonly statusPillBg: Sprite;
+  private readonly statusPillNode: Node;
+  private readonly statusPillGfx: Graphics;
   private readonly statusPillLabel: Label;
   private readonly closeBtn: Node;
   private readonly bodyScrollNode: Node;
@@ -181,15 +199,12 @@ export class RegionDetailDrawer {
     this.cardNode.addComponent(BlockInputEvents);
     this.node.addChild(this.cardNode);
 
-    const handle = createPanel(
-      'DrawerDragHandle',
-      74,
-      6,
-      new Color(196, 178, 148, 255),
-      ctx.assets.whiteFrame
-    );
+    const handle = createUiNode('DrawerDragHandle', 74, 6);
+    const handleGfx = handle.addComponent(Graphics);
+    handleGfx.fillColor = new Color(196, 178, 148, 255);
+    handleGfx.roundRect(-37, -3, 74, 6, 3);
+    handleGfx.fill();
     handle.setPosition(0, 0, 0);
-    handle.name = 'DrawerDragHandle';
     this.cardNode.addChild(handle);
 
     const { node: titleNode, label: titleLabel } = createLabel('DrawerRegionTitle', '水域详情', {
@@ -204,8 +219,11 @@ export class RegionDetailDrawer {
     this.titleLabel = titleLabel;
     this.cardNode.addChild(titleNode);
 
-    const pillNode = createPanel('DrawerStatusPill', 160, 34, HEALING_COLORS.mintDeep, ctx.assets.whiteFrame);
-    this.statusPillBg = pillNode.getComponent(Sprite)!;
+    const pillNode = createUiNode('DrawerStatusPill', DRAWER_PILL_WIDTH, DRAWER_PILL_HEIGHT);
+    const pillGfx = pillNode.addComponent(Graphics);
+    drawDrawerRoundedPill(pillGfx, DRAWER_PILL_WIDTH, DRAWER_PILL_HEIGHT, HEALING_COLORS.mintDeep);
+    this.statusPillNode = pillNode;
+    this.statusPillGfx = pillGfx;
     const { node: spTxtNode, label: spTxt } = createLabel('DrawerStatusPill_Label', '', {
       fontSize: 16,
       width: 148,
@@ -221,7 +239,15 @@ export class RegionDetailDrawer {
 
     // Close button >= 88x88 logical touch target
     this.closeBtn = createUiNode('BtnDrawerClose', WORLDMAP_MIN_TOUCH_SIZE, WORLDMAP_MIN_TOUCH_SIZE);
-    const closeVis = createPanel('BtnDrawerClose_Bg', 48, 48, COL_SOFT_CARD, ctx.assets.whiteFrame);
+    const closeVis = createUiNode('BtnDrawerClose_Bg', 48, 48);
+    const closeGfx = closeVis.addComponent(Graphics);
+    closeGfx.fillColor = COL_SOFT_CARD;
+    closeGfx.circle(0, 0, 24);
+    closeGfx.fill();
+    closeGfx.strokeColor = new Color(214, 194, 162, 220);
+    closeGfx.lineWidth = 1.5;
+    closeGfx.circle(0, 0, 23);
+    closeGfx.stroke();
     const { node: cxNode } = createLabel('BtnDrawerClose_Label', '×', {
       fontSize: 28,
       width: 44,
@@ -277,11 +303,11 @@ export class RegionDetailDrawer {
     this.rulerGfx = gfxNode.addComponent(Graphics);
     rulerWrap.addChild(gfxNode);
 
-    const mkRulerLbl = (name: string, x: number, y: number, w: number, col: Color) => {
+    const mkRulerLbl = (name: string, x: number, y: number, w: number, h: number, col: Color) => {
       const { node, label } = createLabel(name, '', {
         fontSize: 15,
         width: w,
-        height: 24,
+        height: h,
         hAlign: HorizontalTextAlignment.CENTER,
         color: col,
         overflow: Label.Overflow.SHRINK,
@@ -291,11 +317,40 @@ export class RegionDetailDrawer {
       rulerWrap.addChild(node);
       return label;
     };
-    this.rulerOriginLabel = mkRulerLbl('RulerOriginLabel', -280, 32, 64, COL_ESPRESSO);
+    const initRuler = computeWaterRulerLayout(3, 4);
+    this.rulerOriginLabel = mkRulerLbl(
+      'RulerOriginLabel',
+      initRuler.originLabel.x,
+      initRuler.originLabel.y,
+      initRuler.originLabel.width,
+      initRuler.originLabel.height,
+      COL_ESPRESSO
+    );
     this.rulerOriginLabel.string = '竿尖';
-    this.rulerDistLabel = mkRulerLbl('RulerDistLabel', -40, 42, 132, COL_MINT_INK);
-    this.rulerDepthLabel = mkRulerLbl('RulerDepthLabel', 210, 4, 132, COL_MINT_INK);
-    this.rulerReqLabel = mkRulerLbl('RulerReqLabel', 0, -40, 260, Color.WHITE);
+    this.rulerDistLabel = mkRulerLbl(
+      'RulerDistLabel',
+      initRuler.distLabel.x,
+      initRuler.distLabel.y,
+      initRuler.distLabel.width,
+      initRuler.distLabel.height,
+      COL_MINT_INK
+    );
+    this.rulerDepthLabel = mkRulerLbl(
+      'RulerDepthLabel',
+      initRuler.depthLabel.x,
+      initRuler.depthLabel.y,
+      initRuler.depthLabel.width,
+      initRuler.depthLabel.height,
+      COL_MINT_INK
+    );
+    this.rulerReqLabel = mkRulerLbl(
+      'RulerReqLabel',
+      initRuler.reqLabel.x,
+      initRuler.reqLabel.y,
+      initRuler.reqLabel.width,
+      initRuler.reqLabel.height,
+      COL_MINT_INK
+    );
     this.bodyClipNode.addChild(rulerWrap);
 
     // 2. Dynamic Spot Selector Pills (>= 88x88 logical px, 1:1 unscaled)
@@ -519,7 +574,7 @@ export class RegionDetailDrawer {
     const handle = this.cardNode.getChildByName('DrawerDragHandle');
     handle?.setPosition(0, topY - 12, 0);
     this.titleLabel.node.setPosition(-DRAWER_WIDTH / 2 + 198, topY - 46, 0);
-    this.statusPillBg.node.setPosition(120, topY - 46, 0);
+    this.statusPillNode.setPosition(120, topY - 46, 0);
     this.closeBtn.setPosition(DRAWER_WIDTH / 2 - 48, topY - 46, 0);
 
     this.actionBarNode.setPosition(0, -topY + 56, 0);
@@ -594,17 +649,16 @@ export class RegionDetailDrawer {
   ): void {
     const g = this.rulerGfx;
     g.clear();
-    const ox = -290;
-    const oy = 42;
-    const maxDist = Math.max(8, distanceM);
-    const maxDepth = Math.max(8, depthM);
-    const sx = ox + Math.round((Math.max(1, distanceM) / maxDist) * 440);
-    const sy = oy - Math.round((Math.max(1, depthM) / maxDepth) * 68);
+    const layout = computeWaterRulerLayout(distanceM, depthM);
+    const ox = layout.originX;
+    const oy = layout.originY;
+    const sx = layout.landX;
+    const sy = layout.landY;
 
     // Axis projection (cast distance horizontal + water depth vertical)
     const strokeCol = allowed
-      ? new Color(40, 134, 102, 225)
-      : new Color(196, 78, 56, 225);
+      ? new Color(34, 126, 94, 240)
+      : new Color(192, 68, 48, 240);
     g.strokeColor = strokeCol;
     g.lineWidth = 2;
     g.moveTo(ox, oy);
@@ -613,7 +667,7 @@ export class RegionDetailDrawer {
     g.stroke();
 
     // Crisp white-backed diagonal fishing line
-    g.strokeColor = new Color(255, 255, 255, 240);
+    g.strokeColor = new Color(255, 255, 255, 242);
     g.lineWidth = 5;
     g.moveTo(ox, oy);
     g.lineTo(sx, sy);
@@ -627,21 +681,48 @@ export class RegionDetailDrawer {
 
     // Rod tip marker & submerged landing dot
     g.fillColor = new Color(244, 182, 68, 255);
-    g.circle(ox, oy, 6);
+    g.circle(ox, oy, layout.originRadius);
     g.fill();
-    g.fillColor = strokeCol;
-    g.circle(sx, sy, 7);
-    g.fill();
+    g.strokeColor = new Color(255, 252, 244, 235);
+    g.lineWidth = 1.5;
+    g.circle(ox, oy, layout.originRadius);
+    g.stroke();
 
-    this.rulerDistLabel.node.setPosition(Math.round((ox + sx) / 2), oy - 12, 0);
+    g.fillColor = strokeCol;
+    g.circle(sx, sy, layout.landRadius);
+    g.fill();
+    g.strokeColor = new Color(255, 252, 244, 235);
+    g.lineWidth = 1.5;
+    g.circle(sx, sy, layout.landRadius);
+    g.stroke();
+
+    // Subtle cream rounded pill backdrops strictly inside each label box for crisp legibility
+    const drawBadge = (box: { readonly x: number; readonly y: number; readonly width: number; readonly height: number }) => {
+      const r = box.height / 2;
+      g.fillColor = new Color(253, 248, 236, 224);
+      g.roundRect(box.x - box.width / 2, box.y - box.height / 2, box.width, box.height, r);
+      g.fill();
+      g.strokeColor = new Color(214, 196, 166, 190);
+      g.lineWidth = 1;
+      g.roundRect(box.x - box.width / 2, box.y - box.height / 2, box.width, box.height, r);
+      g.stroke();
+    };
+    drawBadge(layout.originLabel);
+    drawBadge(layout.distLabel);
+    drawBadge(layout.depthLabel);
+    drawBadge(layout.reqLabel);
+
+    this.rulerOriginLabel.node.setPosition(layout.originLabel.x, layout.originLabel.y, 0);
+
+    this.rulerDistLabel.node.setPosition(layout.distLabel.x, layout.distLabel.y, 0);
     this.rulerDistLabel.string = `抛距 ${distanceM}m`;
     this.rulerDistLabel.color = strokeCol.clone();
 
-    this.rulerDepthLabel.node.setPosition(Math.min(266, sx + 52), Math.round((oy + sy) / 2), 0);
+    this.rulerDepthLabel.node.setPosition(layout.depthLabel.x, layout.depthLabel.y, 0);
     this.rulerDepthLabel.string = `水深 ${depthM}m`;
     this.rulerDepthLabel.color = strokeCol.clone();
 
-    this.rulerReqLabel.node.setPosition(Math.min(180, Math.max(-120, sx)), Math.max(-44, sy - 16), 0);
+    this.rulerReqLabel.node.setPosition(layout.reqLabel.x, layout.reqLabel.y, 0);
     this.rulerReqLabel.string =
       requiredLineM !== null ? `需线 ${formatAdmissionLineM(requiredLineM)}` : '需线 -';
     this.rulerReqLabel.color = strokeCol.clone();
@@ -806,13 +887,13 @@ export class RegionDetailDrawer {
       status.kind === 'CURRENT'
         ? new Color(52, 168, 134, 255)
         : status.kind === 'UNLOCKED'
-          ? new Color(136, 178, 114, 255)
+          ? new Color(126, 176, 105, 255)
           : status.kind === 'CAN_UNLOCK'
-            ? new Color(238, 174, 56, 255)
+            ? new Color(229, 164, 54, 255)
             : status.kind === 'INSUFFICIENT_GOLD'
-              ? new Color(212, 128, 108, 255)
-              : new Color(156, 144, 126, 255);
-    this.statusPillBg.color = pillColor;
+              ? new Color(212, 122, 100, 255)
+              : new Color(154, 141, 123, 255);
+    drawDrawerRoundedPill(this.statusPillGfx, DRAWER_PILL_WIDTH, DRAWER_PILL_HEIGHT, pillColor);
 
     // Validate active draft position (clear if invalid — NEVER silently substitute!)
     let selectedPos = this.draftSelection

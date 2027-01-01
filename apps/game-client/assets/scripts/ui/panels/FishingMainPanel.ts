@@ -53,13 +53,13 @@ export class FishingMainPanel implements GamePanel {
     this.node.addChild(this.stage.node);
 
     // 2. Hanging Wooden Location Signpost directly beneath top-left player pill
-    //    (root Button node carries NO alpha=0 Sprite so child label always renders)
-    const signpostNode = createUiNode('BtnLocationSignpost', 336, 74);
-    signpostNode.setPosition(-PANEL_WIDTH / 2 + 184, 514, 0);
+    //    (root Button node carries >= 88x88 logical touch area [336x90] clear of HeaderPlayerPill
+    //    and HeaderLvCircle, with visual 336x74 wood board aligned at top + lower hit band)
+    const signpostNode = createUiNode('BtnLocationSignpost', 336, 90);
+    signpostNode.setPosition(-PANEL_WIDTH / 2 + 184, 486, 0);
     const spButton = signpostNode.addComponent(Button);
     spButton.transition = Button.Transition.SCALE;
     spButton.zoomScale = 0.97;
-    spButton.target = signpostNode;
     const spClick = () => {
       if (this.ctx.openWorldMap) {
         this.ctx.openWorldMap('home');
@@ -79,6 +79,8 @@ export class FishingMainPanel implements GamePanel {
       this.artLoader,
       false
     );
+    this.signpostCardHandle.node.setPosition(0, 8, 0);
+    spButton.target = this.signpostCardHandle.node;
     signpostNode.addChild(this.signpostCardHandle.node);
 
     const { node: spLabelNode, label: spLabel } = createLabel('BtnLocationSignpost_Label', '准备钓位 ▾', {
@@ -90,7 +92,7 @@ export class FishingMainPanel implements GamePanel {
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    spLabelNode.setPosition(0, -8, 0);
+    spLabelNode.setPosition(0, 0, 0);
     signpostNode.addChild(spLabelNode);
     this.node.addChild(signpostNode);
     this.signpostBtn = { node: signpostNode, label: spLabel, button: spButton, trigger: spClick };

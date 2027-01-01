@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { Button, Mask, Node, ScrollView, SpriteFrame, UITransform } from 'cc';
+import { Button, Graphics, Mask, Node, ScrollView, SpriteFrame, UITransform } from 'cc';
 import type {
   AdmissionResult,
   Command,
@@ -38,13 +38,17 @@ import {
   validateDraftTarget,
   WorldMapDraftStore,
 } from '../../../apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapDraftStore';
+import { GEAR_V2_LAYOUT } from '../../../apps/game-client/assets/scripts/ui/panels/gear-v2/GearV2LayoutSpec';
 import {
+  computeWaterRulerLayout,
   computeWorldMapChromeLayout,
   computeWorldMapCoverTransform,
   formatAdmissionFailureLines,
   formatAdmissionLineM,
   mapAnchorToLocal,
   partitionPublicRegions,
+  resolvePondBobberPlacement,
+  resolveWorldMapAnchor,
   resolveWorldMapRegionStatus,
   WORLDMAP_MIN_TOUCH_SIZE,
 } from '../../../apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapLayoutSpec';
@@ -1379,5 +1383,309 @@ describe('FE-UI-002 B5-B — World Map & Fishing Spot Selection Verification Sui
 
     mapPanel.dispose();
     router.destroy();
+  });
+
+  it('B5-B-R1-01/02 WorldMap R1 presentation, bobber separation, and water ruler non-overlap (5.0m & 8.5m)', () => {
+    // Landmark anchor semantics preserved
+    const pondAnchor = resolveWorldMapAnchor('region.pond');
+    const riverAnchor = resolveWorldMapAnchor('region.river');
+    assert.ok(pondAnchor && riverAnchor);
+    assert.equal(pondAnchor.u, 0.397);
+    assert.equal(pondAnchor.v, 0.614);
+    assert.equal(riverAnchor.u, 0.725);
+    assert.equal(riverAnchor.v, 0.455);
+
+    // Bobber separation pure helper + live WorldMapPanel across all 4 viewports
+    const clampedBobber = resolvePondBobberPlacement(100, 10, 90, 14);
+    assert.ok(clampedBobber.clearancePx >= 14, `clamped bobber clearance ${clampedBobber.clearancePx} < 14`);
+    assert.ok(clampedBobber.bobberTopY <= clampedBobber.pillBottomY - 14 + 0.01);
+
+    const root = new Node('R1MapRoot');
+    const assets = { whiteFrame: new SpriteFrame('w'), badgeFrame: null, artLoader: null };
+    const router = new ShellRouter();
+    const mapArt = new WorldMapArtLoader();
+    const baseState = makeBaseState();
+    const mapPanel = new WorldMapPanel(
+      {
+        assets,
+        router,
+        controller: {
+          getState: () => baseState,
+          queryAdmission: (sel: Selection) =>
+            sel.positionId === 'pos.pond.deep'
+              ? { allowed: false, reasons: ['LINE_LENGTH_INSUFFICIENT'], requiredLineM: 8.5 }
+              : { allowed: true, reasons: [], requiredLineM: 5 },
+          selectRegionPosition: async () => ({ ok: true }),
+          unlockRegion: async () => ({ ok: true }),
+        } as unknown as FormalAppController,
+        dialog: new ConfirmDialog(root, 720, 1280, assets),
+      },
+      { artLoader: mapArt }
+    );
+    root.addChild(mapPanel.node);
+
+    // R1 rounded Graphics presentation widgets present while hit roots stay >= 88x88
+    assert.ok(findNode(mapPanel.node, 'BtnWorldMapBack_Visual')?.getComponent(Graphics) !== null);
+    assert.ok(findNode(mapPanel.node, 'WorldMapStatPill_Visual')?.getComponent(Graphics) !== null);
+    assert.ok(findNode(mapPanel.node, 'WorldMapMarker_0_Frame')?.getComponent(Graphics) !== null);
+    assert.ok(findNode(mapPanel.node, 'WorldMapMarker_0_Pill')?.getComponent(Graphics) !== null);
+    assert.ok(findNode(mapPanel.node, 'DrawerStatusPill')?.getComponent(Graphics) !== null);
+    assert.ok(findNode(mapPanel.node, 'DrawerDragHandle')?.getComponent(Graphics) !== null);
+    assert.ok(findNode(mapPanel.node, 'BtnDrawerClose_Bg')?.getComponent(Graphics) !== null);
+
+    for (const [w, h] of [[320, 568], [360, 640], [430, 900], [390, 840]] as const) {
+      const { vp, navTopY } = makeViewport(w, h);
+      mapPanel.applyViewport(vp, navTopY);
+      mapPanel.onEnterWorldMap();
+      mapPanel.render(baseState);
+
+      const pillNode = findNode(mapPanel.node, 'WorldMapMarker_0_Pill')!;
+      const bobberNode = findNode(mapPanel.node, 'WorldMapCurrentBobber')!;
+      const pillRect = getNodeRectInShell(mapPanel.node, pillNode);
+      const bobberRect = getNodeRectInShell(mapPanel.node, bobberNode);
+      assert.equal(rectsOverlap(pillRect, bobberRect), false, `${w}x${h} bobber must not overlap status pill`);
+      assert.ok(
+        pillRect.bottom - bobberRect.top >= 13.5,
+        `${w}x${h} bobber top ${bobberRect.top} too close to pill bottom ${pillRect.bottom}`
+      );
+    }
+
+    // Water ruler geometry non-overlap across shore (3,4 => 5.0m), deep (6,6 => 8.5m), and edge combinations
+    const segHitsRect = (
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number,
+      r: NodeRect
+    ): boolean => {
+      for (let step = 0; step <= 40; step += 1) {
+        const t = step / 40;
+        const px = x1 + (x2 - x1) * t;
+        const py = y1 + (y2 - y1) * t;
+        if (px > r.left + 0.01 && px < r.right - 0.01 && py > r.bottom + 0.01 && py < r.top - 0.01) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const toRect = (b: { x: number; y: number; width: number; height: number }): NodeRect => ({
+      left: b.x - b.width / 2,
+      right: b.x + b.width / 2,
+      bottom: b.y - b.height / 2,
+      top: b.y + b.height / 2,
+      width: b.width,
+      height: b.height,
+      scaleX: 1,
+      scaleY: 1,
+    });
+    for (const [d, z] of [[3, 4], [6, 6], [1, 1], [8, 8], [2, 7], [7, 2]] as const) {
+      const rl = computeWaterRulerLayout(d, z);
+      const boxes: Array<{ name: string; rect: NodeRect }> = [
+        { name: 'originLabel', rect: toRect(rl.originLabel) },
+        { name: 'distLabel', rect: toRect(rl.distLabel) },
+        { name: 'depthLabel', rect: toRect(rl.depthLabel) },
+        { name: 'reqLabel', rect: toRect(rl.reqLabel) },
+      ];
+      const originDot: NodeRect = {
+        left: rl.originX - rl.originRadius,
+        right: rl.originX + rl.originRadius,
+        bottom: rl.originY - rl.originRadius,
+        top: rl.originY + rl.originRadius,
+        width: rl.originRadius * 2,
+        height: rl.originRadius * 2,
+        scaleX: 1,
+        scaleY: 1,
+      };
+      const landDot: NodeRect = {
+        left: rl.landX - rl.landRadius,
+        right: rl.landX + rl.landRadius,
+        bottom: rl.landY - rl.landRadius,
+        top: rl.landY + rl.landRadius,
+        width: rl.landRadius * 2,
+        height: rl.landRadius * 2,
+        scaleX: 1,
+        scaleY: 1,
+      };
+      for (let i = 0; i < boxes.length; i += 1) {
+        const b = boxes[i];
+        assert.ok(b.rect.left >= -328 && b.rect.right <= 328 && b.rect.bottom >= -59 && b.rect.top <= 59, `(${d},${z}) ${b.name} out of ruler bounds`);
+        assert.equal(rectsOverlap(b.rect, originDot), false, `(${d},${z}) ${b.name} overlaps origin dot`);
+        assert.equal(rectsOverlap(b.rect, landDot), false, `(${d},${z}) ${b.name} overlaps landing dot`);
+        assert.equal(segHitsRect(rl.originX, rl.originY, rl.landX, rl.landY, b.rect), false, `(${d},${z}) ${b.name} hit by diagonal line`);
+        assert.equal(segHitsRect(rl.originX, rl.originY, rl.landX, rl.originY, b.rect), false, `(${d},${z}) ${b.name} hit by horizontal axis`);
+        assert.equal(segHitsRect(rl.landX, rl.originY, rl.landX, rl.landY, b.rect), false, `(${d},${z}) ${b.name} hit by vertical axis`);
+        for (let j = i + 1; j < boxes.length; j += 1) {
+          assert.equal(rectsOverlap(b.rect, boxes[j].rect), false, `(${d},${z}) ${b.name} overlaps ${boxes[j].name}`);
+        }
+      }
+    }
+
+    // Live drawer ruler node check on shore (5.0m) and deep (8.5m)
+    mapPanel.openRegionDrawer('region.pond');
+    const rulerWrap = findNode(mapPanel.node, 'DrawerWaterRuler')!;
+    for (const spotBtn of ['BtnDrawerSpot_0', 'BtnDrawerSpot_1']) {
+      clickBtn(mapPanel.node, spotBtn);
+      const rNodes = ['RulerOriginLabel', 'RulerDistLabel', 'RulerDepthLabel', 'RulerReqLabel'].map((n) => ({
+        name: n,
+        rect: getNodeRectInShell(rulerWrap, findNode(rulerWrap, n)!),
+      }));
+      for (let i = 0; i < rNodes.length; i += 1) {
+        for (let j = i + 1; j < rNodes.length; j += 1) {
+          assert.equal(rectsOverlap(rNodes[i].rect, rNodes[j].rect), false, `${spotBtn} ${rNodes[i].name} overlaps ${rNodes[j].name}`);
+        }
+      }
+    }
+    mapPanel.drawer.close();
+    mapPanel.dispose();
+    router.destroy();
+  });
+
+  it('B5-B-R1-03/04 Dual entries >=88x88 touch geometry, gear cutaway clearance, and positive/negative hit tests across 4 viewports', async () => {
+    assert.equal(GEAR_V2_LAYOUT.cutawayWidth / GEAR_V2_LAYOUT.cutawayHeight, 7 / 4, 'cutaway must keep exact 7:4 aspect ratio');
+
+    const bundle = createIsolatedDevGameApplication({ explicitDevAssembly: true });
+    await bundle.controller.initialize();
+    const root = new Node('R1DualEntryRoot');
+    const assets = { whiteFrame: new SpriteFrame('w'), badgeFrame: null, artLoader: null };
+    const router = new ShellRouter();
+    const shell = new MainGameShellView(assets, bundle.controller, router, {
+      enableAutoTicker: false,
+      initialViewport: { visibleWidth: 390, visibleHeight: 840 },
+    });
+    root.addChild(shell.node);
+
+    const pointInRect = (x: number, y: number, r: NodeRect): boolean =>
+      x >= r.left && x <= r.right && y >= r.bottom && y <= r.top;
+
+    for (const [w, h] of [[320, 568], [360, 640], [430, 900], [390, 840]] as const) {
+      shell.applyViewport({ visibleWidth: w, visibleHeight: h }, { top: 24, bottom: 20, left: 0, right: 0 });
+      const seqBefore = bundle.controller.getState().nextSeq;
+
+      // --- 1) HOME entry: BtnLocationSignpost ---
+      router.navigate('home');
+      const spBtn = findNode(shell.node, 'BtnLocationSignpost')!;
+      const spVis = spBtn.children.find((c) => c.name !== 'BtnLocationSignpost_Label')!;
+      const pillRect = getNodeRectInShell(shell.node, findNode(shell.node, 'HeaderPlayerPill')!);
+      const lvRect = getNodeRectInShell(shell.node, findNode(shell.node, 'HeaderLvCircle')!);
+      const navRect = getNodeRectInShell(shell.node, findNode(shell.node, 'MainBottomNav')!);
+      const spRect = getNodeRectInShell(shell.node, spBtn);
+      const spVisRect = getNodeRectInShell(shell.node, spVis);
+
+      assert.ok(
+        spRect.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && spRect.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5,
+        `${w}x${h} BtnLocationSignpost effective size ${spRect.width}x${spRect.height} < 88x88`
+      );
+      assert.equal(rectsOverlap(spRect, pillRect), false, `${w}x${h} BtnLocationSignpost overlaps HeaderPlayerPill`);
+      assert.equal(rectsOverlap(spRect, lvRect), false, `${w}x${h} BtnLocationSignpost overlaps HeaderLvCircle`);
+      assert.equal(rectsOverlap(spRect, navRect), false, `${w}x${h} BtnLocationSignpost overlaps MainBottomNav`);
+      assert.ok(spVisRect.top <= spRect.top + 0.5 && spVisRect.bottom >= spRect.bottom - 0.5);
+
+      // Positive hit points: center, edges, expanded lower hit band
+      const homePosPoints: Array<[number, number]> = [
+        [(spRect.left + spRect.right) / 2, (spRect.bottom + spRect.top) / 2],
+        [spRect.left + 2, spRect.top - 2],
+        [spRect.right - 2, spRect.bottom + 2],
+        [(spRect.left + spRect.right) / 2, spRect.bottom + 4],
+      ];
+      for (const [px, py] of homePosPoints) {
+        assert.equal(pointInRect(px, py, spRect), true, `${w}x${h} home positive point outside BtnLocationSignpost`);
+        assert.equal(pointInRect(px, py, lvRect), false, `${w}x${h} home positive point overlapped HeaderLvCircle`);
+        assert.equal(pointInRect(px, py, pillRect), false, `${w}x${h} home positive point overlapped HeaderPlayerPill`);
+      }
+      // Negative hit points: gap above signpost & HeaderLvCircle center
+      const homeGapY = (spRect.top + lvRect.bottom) / 2;
+      assert.equal(pointInRect((spRect.left + spRect.right) / 2, homeGapY, spRect), false);
+      assert.equal(pointInRect((lvRect.left + lvRect.right) / 2, (lvRect.bottom + lvRect.top) / 2, spRect), false);
+
+      clickBtn(shell.node, 'BtnLocationSignpost');
+      assert.equal(router.getCurrentId(), 'worldmap');
+      clickBtn(shell.node, 'BtnWorldMapBack');
+      assert.equal(router.getCurrentId(), 'home', `${w}x${h} worldmap back must return to home`);
+
+      // --- 2) GEAR entry: BtnCycleRegion + cutaway clearance ---
+      router.navigate('gear');
+      const gearBtn = findNode(shell.node, 'BtnCycleRegion')!;
+      const gearVis = findNode(gearBtn, 'BtnCycleRegion_Bg')!;
+      const unlockBtn = findNode(shell.node, 'BtnUnlockRegion')!;
+      const cyclePosBtn = findNode(shell.node, 'BtnCyclePos')!;
+      const cutawayNode = findNode(shell.node, 'GearRegionCutaway')!;
+      const regionPin = findNode(shell.node, 'GearRegionPin')!;
+      const regionStatus = findNode(shell.node, 'GearRegionStatus')!;
+      const admitPill = findNode(shell.node, 'GearAdmissionPill')!;
+      const subTab = findNode(shell.node, 'SubTabStrip')!;
+
+      const gearRect = getNodeRectInShell(shell.node, gearBtn);
+      const gearVisRect = getNodeRectInShell(shell.node, gearVis);
+      const unlockRect = getNodeRectInShell(shell.node, unlockBtn);
+      const cyclePosRect = getNodeRectInShell(shell.node, cyclePosBtn);
+      const cutawayRect = getNodeRectInShell(shell.node, cutawayNode);
+      const pinRect = getNodeRectInShell(shell.node, regionPin);
+      const statusRect = getNodeRectInShell(shell.node, regionStatus);
+      const admitRect = getNodeRectInShell(shell.node, admitPill);
+      const subTabRect = getNodeRectInShell(shell.node, subTab);
+
+      assert.ok(
+        gearRect.width >= WORLDMAP_MIN_TOUCH_SIZE - 0.5 && gearRect.height >= WORLDMAP_MIN_TOUCH_SIZE - 0.5,
+        `${w}x${h} BtnCycleRegion effective size ${gearRect.width}x${gearRect.height} < 88x88`
+      );
+      // Cutaway grass strictly below both visual pill AND expanded hit box, and clear of admission pill & BtnCyclePos
+      assert.equal(rectsOverlap(gearRect, cutawayRect), false, `${w}x${h} cutaway overlaps BtnCycleRegion hit box`);
+      assert.equal(rectsOverlap(gearVisRect, cutawayRect), false, `${w}x${h} cutaway overlaps BtnCycleRegion visual pill`);
+      assert.ok(gearRect.bottom - cutawayRect.top >= 7, `${w}x${h} cutaway top too close to BtnCycleRegion hit box`);
+      assert.equal(rectsOverlap(cutawayRect, admitRect), false, `${w}x${h} cutaway overlaps GearAdmissionPill`);
+      assert.equal(rectsOverlap(cutawayRect, cyclePosRect), false, `${w}x${h} cutaway overlaps BtnCyclePos`);
+      // Non-overlap with all adjacent controls
+      for (const [adjName, adjRect] of [
+        ['BtnUnlockRegion', unlockRect],
+        ['BtnCyclePos', cyclePosRect],
+        ['GearRegionPin', pinRect],
+        ['GearRegionStatus', statusRect],
+        ['MainSubTabStrip', subTabRect],
+        ['MainBottomNav', navRect],
+      ] as const) {
+        assert.equal(rectsOverlap(gearRect, adjRect), false, `${w}x${h} BtnCycleRegion overlaps ${adjName}`);
+      }
+      for (const spotName of ['GearSpotPin_0', 'GearSpotPin_1']) {
+        const sn = findNode(shell.node, spotName);
+        if (sn && sn.active) {
+          assert.equal(
+            rectsOverlap(gearRect, getNodeRectInShell(shell.node, sn)),
+            false,
+            `${w}x${h} BtnCycleRegion overlaps ${spotName}`
+          );
+        }
+      }
+      // Positive hit points: center, edges, expanded top/bottom bands
+      const gearPosPoints: Array<[number, number]> = [
+        [(gearRect.left + gearRect.right) / 2, (gearRect.bottom + gearRect.top) / 2],
+        [gearRect.left + 2, gearRect.top - 2],
+        [gearRect.right - 2, gearRect.bottom + 2],
+        [(gearRect.left + gearRect.right) / 2, gearRect.bottom + 4],
+        [(gearRect.left + gearRect.right) / 2, gearRect.top - 4],
+      ];
+      for (const [px, py] of gearPosPoints) {
+        assert.equal(pointInRect(px, py, gearRect), true);
+        assert.equal(pointInRect(px, py, unlockRect), false);
+        assert.equal(pointInRect(px, py, cyclePosRect), false);
+        assert.equal(pointInRect(px, py, cutawayRect), false);
+      }
+      // Negative hit points: gap between BtnCycleRegion and BtnUnlockRegion, gap above cutaway, and adjacent button centers
+      const rightGapX = (gearRect.right + unlockRect.left) / 2;
+      const bottomGapY = (gearRect.bottom + cutawayRect.top) / 2;
+      assert.equal(pointInRect(rightGapX, (gearRect.bottom + gearRect.top) / 2, gearRect), false);
+      assert.equal(pointInRect((gearRect.left + gearRect.right) / 2, bottomGapY, gearRect), false);
+      assert.equal(pointInRect((unlockRect.left + unlockRect.right) / 2, (unlockRect.bottom + unlockRect.top) / 2, gearRect), false);
+      assert.equal(pointInRect((cyclePosRect.left + cyclePosRect.right) / 2, (cyclePosRect.bottom + cyclePosRect.top) / 2, gearRect), false);
+
+      clickBtn(shell.node, 'BtnCycleRegion');
+      assert.equal(router.getCurrentId(), 'worldmap');
+      clickBtn(shell.node, 'BtnWorldMapBack');
+      assert.equal(router.getCurrentId(), 'gear', `${w}x${h} worldmap back must return to gear`);
+      assert.equal(bundle.controller.getState().nextSeq, seqBefore, `${w}x${h} dual entry round-trips must emit zero backend dispatches`);
+    }
+
+    shell.dispose();
+    router.destroy();
+    bundle.controller.destroy();
   });
 });

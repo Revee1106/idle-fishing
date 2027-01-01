@@ -42,6 +42,7 @@ import {
   computeWorldMapCoverTransform,
   mapAnchorToLocal,
   partitionPublicRegions,
+  resolvePondBobberPlacement,
   resolveWorldMapRegionStatus,
   WORLDMAP_MIN_TOUCH_SIZE,
   type WorldMapAnchor,
@@ -55,16 +56,133 @@ const DEGRADE_ROW_WIDTH = 580;
 const DEGRADE_ROW_HEIGHT = WORLDMAP_MIN_TOUCH_SIZE;
 const DEGRADE_ROW_PITCH = 100;
 const DEGRADE_CONTENT_WIDTH = 612;
-const COL_CREAM = new Color(252, 247, 234, 252);
-const COL_WOOD_FRAME = new Color(196, 152, 102, 255);
-const COL_WOOD_INNER = new Color(250, 242, 224, 255);
+const COL_CREAM = new Color(253, 248, 235, 252);
+const COL_CREAM_BORDER = new Color(208, 182, 142, 240);
+const COL_SHADOW = new Color(56, 38, 20, 48);
+const COL_WOOD_FRAME = new Color(206, 158, 102, 255);
+const COL_WOOD_DARK = new Color(148, 102, 58, 255);
+const COL_WOOD_POST = new Color(190, 142, 90, 255);
+const COL_WOOD_INNER = new Color(252, 244, 226, 255);
+const COL_WOOD_INNER_BORDER = new Color(220, 192, 146, 255);
 const COL_ESPRESSO = new Color(74, 52, 34, 255);
+const MARKER_PILL_WIDTH = 158;
+const MARKER_PILL_HEIGHT = 32;
+
+function drawRoundedCapsule(
+  g: Graphics,
+  width: number,
+  height: number,
+  fill: Color,
+  border: Color,
+  dividerX?: number
+): void {
+  const hw = width / 2;
+  const hh = height / 2;
+  const radius = Math.min(hw, hh);
+  g.clear();
+  g.fillColor = COL_SHADOW;
+  g.roundRect(-hw, -hh - 3, width, height, radius);
+  g.fill();
+
+  g.fillColor = fill;
+  g.roundRect(-hw, -hh, width, height, radius);
+  g.fill();
+
+  g.strokeColor = border;
+  g.lineWidth = 2.5;
+  g.roundRect(-hw + 1, -hh + 1, width - 2, height - 2, Math.max(2, radius - 1));
+  g.stroke();
+
+  if (typeof dividerX === 'number') {
+    g.strokeColor = new Color(214, 192, 156, 180);
+    g.lineWidth = 1.5;
+    g.moveTo(dividerX, -hh + 12);
+    g.lineTo(dividerX, hh - 12);
+    g.stroke();
+  }
+}
+
+function drawLightWoodSignpost(g: Graphics): void {
+  const fw = 168;
+  const fh = 54;
+  const hw = fw / 2;
+  const hh = fh / 2;
+  g.clear();
+
+  // Wooden stake post descending from frame center (local origin is frame center at y=+18)
+  g.fillColor = COL_WOOD_POST;
+  g.roundRect(-6, -54, 12, 46, 4);
+  g.fill();
+  g.strokeColor = COL_WOOD_DARK;
+  g.lineWidth = 1.5;
+  g.roundRect(-6, -54, 12, 46, 4);
+  g.stroke();
+
+  // Soft drop shadow behind light-wood plaque
+  g.fillColor = new Color(54, 36, 18, 56);
+  g.roundRect(-hw, -hh - 3, fw, fh, 14);
+  g.fill();
+
+  // Outer light-wood frame
+  g.fillColor = COL_WOOD_FRAME;
+  g.roundRect(-hw, -hh, fw, fh, 14);
+  g.fill();
+
+  // Top wood highlight bevel + subtle grain lines
+  g.fillColor = new Color(248, 228, 194, 145);
+  g.roundRect(-hw + 10, hh - 6, fw - 20, 3, 1.5);
+  g.fill();
+
+  g.strokeColor = COL_WOOD_DARK;
+  g.lineWidth = 2.5;
+  g.roundRect(-hw + 1, -hh + 1, fw - 2, fh - 2, 13);
+  g.stroke();
+
+  // Recessed warm parchment face
+  const iw = 150;
+  const ih = 38;
+  g.fillColor = COL_WOOD_INNER;
+  g.roundRect(-iw / 2, -ih / 2, iw, ih, 9);
+  g.fill();
+
+  g.strokeColor = COL_WOOD_INNER_BORDER;
+  g.lineWidth = 1.5;
+  g.roundRect(-iw / 2, -ih / 2, iw, ih, 9);
+  g.stroke();
+
+  // Four tiny handcrafted corner rivets
+  g.fillColor = new Color(176, 128, 76, 210);
+  for (const [rx, ry] of [[-69, 13], [69, 13], [-69, -13], [69, -13]]) {
+    g.circle(rx, ry, 2.2);
+    g.fill();
+  }
+}
+
+function drawRoundedStatusPill(g: Graphics, width: number, height: number, fill: Color): void {
+  const hw = width / 2;
+  const hh = height / 2;
+  const r = Math.min(hw, hh);
+  g.clear();
+  g.fillColor = new Color(40, 30, 20, 52);
+  g.roundRect(-hw, -hh - 2, width, height, r);
+  g.fill();
+
+  g.fillColor = fill;
+  g.roundRect(-hw, -hh, width, height, r);
+  g.fill();
+
+  g.strokeColor = new Color(255, 252, 245, 225);
+  g.lineWidth = 2;
+  g.roundRect(-hw + 1, -hh + 1, width - 2, height - 2, Math.max(2, r - 1));
+  g.stroke();
+}
 
 interface MapMarkerWidgets {
   readonly root: Node;
   readonly btn: Button;
   readonly titleLabel: Label;
-  readonly pillBg: Sprite;
+  readonly pillNode: Node;
+  readonly pillGfx: Graphics;
   readonly pillLabel: Label;
   regionId: string;
 }
@@ -107,6 +225,7 @@ export class WorldMapPanel implements GamePanel {
 
   private readonly markers: MapMarkerWidgets[] = [];
   private readonly fallbackBarNode: Node;
+  private readonly fallbackBarGfx: Graphics;
   private readonly fallbackBarBtn: Button;
   private readonly fallbackBarLabel: Label;
   private fallbackTargetRegionId: string | null = null;
@@ -185,7 +304,7 @@ export class WorldMapPanel implements GamePanel {
     this.bobberNode.active = false;
     this.node.addChild(this.bobberNode);
 
-    // 3. Dynamic wood-frame region signposts + separate lower status pills
+    // 3. Dynamic textured light-wood region signposts + separate rounded lower status pills
     for (let i = 0; i < MAX_MAP_MARKERS; i += 1) {
       const root = createUiNode(`WorldMapMarker_${i}`, 184, 108);
       const btn = root.addComponent(Button);
@@ -193,32 +312,29 @@ export class WorldMapPanel implements GamePanel {
       btn.zoomScale = 0.96;
       btn.target = root;
 
-      const post = createPanel(`WorldMapMarker_${i}_Post`, 10, 62, COL_WOOD_FRAME, ctx.assets.whiteFrame);
-      post.setPosition(0, -4, 0);
-      root.addChild(post);
-
-      const frame = createPanel(`WorldMapMarker_${i}_Frame`, 164, 52, COL_WOOD_FRAME, ctx.assets.whiteFrame);
+      const frame = createUiNode(`WorldMapMarker_${i}_Frame`, 168, 54);
       frame.setPosition(0, 18, 0);
-      const inner = createPanel(`WorldMapMarker_${i}_Inner`, 152, 40, COL_WOOD_INNER, ctx.assets.whiteFrame);
-      frame.addChild(inner);
+      const woodGfx = frame.addComponent(Graphics);
+      drawLightWoodSignpost(woodGfx);
       const { node: titleNode, label: titleLabel } = createLabel(`WorldMapMarker_${i}_Title`, '', {
         fontSize: 22,
-        width: 144,
+        width: 142,
         height: 34,
         hAlign: HorizontalTextAlignment.CENTER,
         color: COL_ESPRESSO,
         overflow: Label.Overflow.SHRINK,
         isBold: true,
       });
-      inner.addChild(titleNode);
+      frame.addChild(titleNode);
       root.addChild(frame);
 
-      const pill = createPanel(`WorldMapMarker_${i}_Pill`, 156, 32, new Color(52, 168, 134, 255), ctx.assets.whiteFrame);
+      const pill = createUiNode(`WorldMapMarker_${i}_Pill`, MARKER_PILL_WIDTH, MARKER_PILL_HEIGHT);
       pill.setPosition(0, -28, 0);
-      const pillBg = pill.getComponent(Sprite)!;
+      const pillGfx = pill.addComponent(Graphics);
+      drawRoundedStatusPill(pillGfx, MARKER_PILL_WIDTH, MARKER_PILL_HEIGHT, new Color(52, 168, 134, 255));
       const { node: pTxtN, label: pillLabel } = createLabel(`WorldMapMarker_${i}_PillLabel`, '', {
         fontSize: 16,
-        width: 144,
+        width: 142,
         height: 26,
         hAlign: HorizontalTextAlignment.CENTER,
         color: Color.WHITE,
@@ -232,7 +348,8 @@ export class WorldMapPanel implements GamePanel {
         root,
         btn,
         titleLabel,
-        pillBg,
+        pillNode: pill,
+        pillGfx,
         pillLabel,
         regionId: '',
       };
@@ -336,13 +453,15 @@ export class WorldMapPanel implements GamePanel {
     this.layoutDegradeCard();
 
     // 5. Accessible Fallback Entry Bar for discovered/unmapped public regions
-    this.fallbackBarNode = createPanel(
+    this.fallbackBarNode = createUiNode(
       'WorldMapFallbackBar',
       660,
-      WORLDMAP_MIN_TOUCH_SIZE,
-      COL_CREAM,
-      ctx.assets.whiteFrame
+      WORLDMAP_MIN_TOUCH_SIZE
     );
+    const fbVis = createUiNode('WorldMapFallbackBar_Visual', 660, 62);
+    this.fallbackBarGfx = fbVis.addComponent(Graphics);
+    drawRoundedCapsule(this.fallbackBarGfx, 660, 62, COL_CREAM, COL_CREAM_BORDER);
+    this.fallbackBarNode.addChild(fbVis);
     this.fallbackBarBtn = this.fallbackBarNode.addComponent(Button);
     this.fallbackBarBtn.transition = Button.Transition.SCALE;
     this.fallbackBarBtn.zoomScale = 0.98;
@@ -366,23 +485,28 @@ export class WorldMapPanel implements GamePanel {
     this.fallbackBarNode.active = false;
     this.node.addChild(this.fallbackBarNode);
 
-    // 6. Faithful scheme-a-04 two-row top-left cream pills (clear of WeChat capsule!)
-    this.backBtnNode = createPanel('BtnWorldMapBack', 216, WORLDMAP_MIN_TOUCH_SIZE, COL_CREAM, ctx.assets.whiteFrame);
+    // 6. Faithful R1 two-row top-left rounded cream capsules (clear of WeChat capsule!)
+    //    Root hit node retains 216x88 logical touch area; visual capsule sits cleanly inside.
+    this.backBtnNode = createUiNode('BtnWorldMapBack', 216, WORLDMAP_MIN_TOUCH_SIZE);
+    const backVisual = createUiNode('BtnWorldMapBack_Visual', 216, 54);
+    const backGfx = backVisual.addComponent(Graphics);
+    drawRoundedCapsule(backGfx, 216, 54, COL_CREAM, COL_CREAM_BORDER);
+    this.backBtnNode.addChild(backVisual);
     const backBtn = this.backBtnNode.addComponent(Button);
     backBtn.transition = Button.Transition.SCALE;
     backBtn.zoomScale = 0.96;
-    backBtn.target = this.backBtnNode;
+    backBtn.target = backVisual;
     const { node: bTxtN, label: bTxt } = createLabel('BtnWorldMapBack_Label', '← 返回垂钓', {
-      fontSize: 23,
+      fontSize: 22,
       width: 192,
-      height: 44,
+      height: 40,
       hAlign: HorizontalTextAlignment.CENTER,
       color: COL_ESPRESSO,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
     this.backBtnLabel = bTxt;
-    this.backBtnNode.addChild(bTxtN);
+    backVisual.addChild(bTxtN);
     this.backBtnNode.on(Button.EventType.CLICK, () => {
       if (this.drawer.isOpen()) {
         this.drawer.close();
@@ -392,9 +516,13 @@ export class WorldMapPanel implements GamePanel {
     });
     this.node.addChild(this.backBtnNode);
 
-    this.statPillNode = createPanel('WorldMapStatPill', 248, 52, COL_CREAM, ctx.assets.whiteFrame);
+    this.statPillNode = createUiNode('WorldMapStatPill', 248, 52);
+    const statVisual = createUiNode('WorldMapStatPill_Visual', 248, 52);
+    const statGfx = statVisual.addComponent(Graphics);
+    drawRoundedCapsule(statGfx, 248, 52, COL_CREAM, COL_CREAM_BORDER, -46);
+    this.statPillNode.addChild(statVisual);
     const { node: lvN, label: lvL } = createLabel('WorldMapStatLv', 'Lv.-', {
-      fontSize: 21,
+      fontSize: 20,
       width: 72,
       height: 36,
       hAlign: HorizontalTextAlignment.CENTER,
@@ -402,22 +530,22 @@ export class WorldMapPanel implements GamePanel {
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    lvN.setPosition(-78, 0, 0);
+    lvN.setPosition(-82, 0, 0);
     const coinN = createUiNode('WorldMapStatCoin', 28, 28);
-    coinN.setPosition(-28, 0, 0);
+    coinN.setPosition(-24, 0, 0);
     this.statCoinSprite = coinN.addComponent(Sprite);
     this.statCoinSprite.type = Sprite.Type.SIMPLE;
     this.statCoinSprite.sizeMode = Sprite.SizeMode.CUSTOM;
     const { node: gN, label: gL } = createLabel('WorldMapStatGold', '- 金', {
-      fontSize: 21,
-      width: 120,
+      fontSize: 20,
+      width: 118,
       height: 36,
       hAlign: HorizontalTextAlignment.LEFT,
       color: COL_ESPRESSO,
       overflow: Label.Overflow.SHRINK,
       isBold: true,
     });
-    gN.setPosition(52, 0, 0);
+    gN.setPosition(54, 0, 0);
     this.statLevelLabel = lvL;
     this.statGoldLabel = gL;
     this.statPillNode.addChild(lvN);
@@ -533,6 +661,8 @@ export class WorldMapPanel implements GamePanel {
       chrome.fallbackBarWidth,
       chrome.fallbackBarHeight
     );
+    this.fallbackBarGfx.node.getComponent(UITransform)?.setContentSize(chrome.fallbackBarWidth, 62);
+    drawRoundedCapsule(this.fallbackBarGfx, chrome.fallbackBarWidth, 62, COL_CREAM, COL_CREAM_BORDER);
     this.fallbackBarNode.setPosition(vp.coverCenterX, chrome.fallbackBarY, 0);
 
     const statPillBottom = chrome.statPillY - chrome.statPillHeight / 2;
@@ -594,24 +724,26 @@ export class WorldMapPanel implements GamePanel {
       m.regionId = region.id;
       m.titleLabel.string = localizeKey(region.nameKey);
       m.pillLabel.string = status.pillText;
-      m.pillBg.color =
+      const pillColor =
         status.kind === 'CURRENT'
           ? new Color(52, 168, 134, 255)
           : status.kind === 'UNLOCKED'
-            ? new Color(136, 178, 114, 255)
+            ? new Color(126, 176, 105, 255)
             : status.kind === 'CAN_UNLOCK'
-              ? new Color(238, 174, 56, 255)
+              ? new Color(229, 164, 54, 255)
               : status.kind === 'INSUFFICIENT_GOLD'
-                ? new Color(212, 128, 108, 255)
-                : new Color(156, 144, 126, 255);
+                ? new Color(212, 122, 100, 255)
+                : new Color(154, 141, 123, 255);
+      drawRoundedStatusPill(m.pillGfx, MARKER_PILL_WIDTH, MARKER_PILL_HEIGHT, pillColor);
 
       if (cover) {
         const pt = mapAnchorToLocal(cover, anchor.u, anchor.v, clampBounds);
         m.root.setPosition(pt.x, pt.y, 0);
         if (status.kind === 'CURRENT' && anchor.rippleU !== undefined && anchor.rippleV !== undefined) {
           const rp = mapAnchorToLocal(cover, anchor.rippleU, anchor.rippleV);
-          this.rippleNode.setPosition(rp.x, rp.y, 0);
-          this.bobberNode.setPosition(rp.x, rp.y + 10, 0);
+          const placed = resolvePondBobberPlacement(pt.y, rp.x, rp.y, 14);
+          this.rippleNode.setPosition(placed.rippleX, placed.rippleY, 0);
+          this.bobberNode.setPosition(placed.bobberX, placed.bobberY, 0);
           showRipples = this.artLoader.getStatus() === 'READY';
         }
       }

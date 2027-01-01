@@ -14,8 +14,9 @@ export const GEAR_V2_LAYOUT = {
   panelHeight: 910,
   stageCardWidth: 676,
   stageCardHeight: 378,
-  cutawayWidth: 504,
-  cutawayHeight: 288,
+  cutawayWidth: 350,
+  cutawayHeight: 200,
+  cutawayCenterY: -13,
   rowCardWidth: 676,
   rowCardHeight: 92,
   iconWellSize: 64,
@@ -29,8 +30,8 @@ export interface SpotPinCoord {
 }
 
 /**
- * Water-surface anchors on the 504x288 isometric cutaway dioramas for near/shallow
- * vs mid vs far/deep fishing spots. Purely visual coordinates.
+ * Water-surface anchors on the 350x200 (exact 7:4) isometric cutaway dioramas
+ * for near/shallow vs mid vs far/deep fishing spots. Purely visual coordinates.
  */
 export function resolveSpotPinCoord(
   regionId: string,
@@ -41,15 +42,15 @@ export function resolveSpotPinCoord(
   const isDeep = pos.id.includes('deep') || pos.depthM >= 5 || pos.distanceM >= 5;
   const isRiver = regionId.includes('river');
   if (total <= 1) {
-    return isRiver ? { x: 4, y: 8, pillOffsetY: -40 } : { x: -16, y: 6, pillOffsetY: -40 };
+    return isRiver ? { x: 2, y: 5, pillOffsetY: -30 } : { x: -10, y: 4, pillOffsetY: -30 };
   }
   if (isDeep) {
-    return isRiver ? { x: 96, y: 42, pillOffsetY: 38 } : { x: 108, y: 46, pillOffsetY: 38 };
+    return isRiver ? { x: 68, y: 28, pillOffsetY: 30 } : { x: 76, y: 31, pillOffsetY: 30 };
   }
   if (index === 0) {
-    return isRiver ? { x: -46, y: -10, pillOffsetY: -38 } : { x: -58, y: -8, pillOffsetY: -38 };
+    return isRiver ? { x: -34, y: -7, pillOffsetY: -30 } : { x: -42, y: -6, pillOffsetY: -30 };
   }
-  return { x: Math.min(115, -40 + index * 78), y: Math.min(48, -6 + index * 24), pillOffsetY: index % 2 === 0 ? -38 : 38 };
+  return { x: Math.min(80, -30 + index * 54), y: Math.min(32, -6 + index * 16), pillOffsetY: index % 2 === 0 ? -30 : 30 };
 }
 
 export function resolveCutawayArtKey(regionId: string): HealingArtKey {

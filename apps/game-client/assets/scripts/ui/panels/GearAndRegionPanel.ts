@@ -15,7 +15,7 @@
  *   `BtnCyclePos`, `BtnApplySelection`, `BtnUnlockRegion`, `BtnGearRestoreBait`,
  *   and `getSummarySnapshot()` invariants.
  */
-import { Color, HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
+import { Button, Color, HorizontalTextAlignment, Label, Node, Sprite } from 'cc';
 import type { EquipmentView, Selection } from '@idle-fishing/contracts';
 import { formatErrorCode } from '../../app/ErrorMessages';
 import type { ShellViewState } from '../../app/FormalAppController';
@@ -36,6 +36,9 @@ import type { HealingArtLoader } from './ui-kit/HealingArtLoader';
 import {
   applyHealingSprite,
   createHealingButton,
+  resolveButtonArtKey,
+  resolveButtonFallbackColor,
+  type HealingBtnVariant,
   type HealingButtonHandle,
 } from './ui-kit/HealingComponents';
 import {
@@ -196,55 +199,13 @@ export class GearAndRegionPanel implements GamePanel {
     this.regionStatusLabel = rStat;
     this.stageCardNode.addChild(rStatNode);
 
-    this.btnCycleRegion = createHealingButton(
-      'BtnCycleRegion',
-      '世界地图 >',
-      138,
-      44,
-      'NEUTRAL',
-      ctx.assets,
-      () => this.openWorldMapFromGear(),
-      16,
-      this.artLoader
-    );
-    this.btnCycleRegion.node.setPosition(34, 150, 0);
-    this.stageCardNode.addChild(this.btnCycleRegion.node);
-
-    this.btnUnlockRegion = createHealingButton(
-      'BtnUnlockRegion',
-      '已解锁',
-      142,
-      44,
-      'MINT',
-      ctx.assets,
-      () => this.unlockSelectedRegion(),
-      16,
-      this.artLoader
-    );
-    this.btnUnlockRegion.node.setPosition(182, 150, 0);
-    this.stageCardNode.addChild(this.btnUnlockRegion.node);
-
-    this.btnCyclePosition = createHealingButton(
-      'BtnCyclePos',
-      '切换钓位 ▸',
-      118,
-      44,
-      'NEUTRAL',
-      ctx.assets,
-      () => this.cyclePosition(),
-      15,
-      this.artLoader
-    );
-    this.btnCyclePosition.node.setPosition(264, 112, 0);
-    this.stageCardNode.addChild(this.btnCyclePosition.node);
-
-    // Centered Isometric Water Cutaway Diorama (504 x 288, exact 560x320 ratio!)
+    // Centered Isometric Water Cutaway Diorama (350 x 200, exact 7:4 ratio, clear of header & admission pill)
     const cutawayNode = createUiNode(
       'GearRegionCutaway',
       GEAR_V2_LAYOUT.cutawayWidth,
       GEAR_V2_LAYOUT.cutawayHeight
     );
-    cutawayNode.setPosition(0, 14, 0);
+    cutawayNode.setPosition(0, GEAR_V2_LAYOUT.cutawayCenterY, 0);
     this.cutawaySprite = cutawayNode.addComponent(Sprite);
     this.cutawaySprite.type = Sprite.Type.SIMPLE;
     this.cutawaySprite.sizeMode = Sprite.SizeMode.CUSTOM;
@@ -266,6 +227,95 @@ export class GearAndRegionPanel implements GamePanel {
       this.spotPins.push(pin);
       cutawayNode.addChild(pin.node);
     }
+
+    // World Map Entry Button: >= 88x88 logical touch target (146x92) separated from 140x44 visual pill
+    const mapBtnNode = createUiNode('BtnCycleRegion', 146, 92);
+    const mapBtnVis = createPanel(
+      'BtnCycleRegion_Bg',
+      140,
+      44,
+      resolveButtonFallbackColor('NEUTRAL'),
+      ctx.assets.whiteFrame
+    );
+    mapBtnVis.setPosition(0, 11, 0);
+    const mapBtnBg = mapBtnVis.getComponent(Sprite)!;
+    applyHealingSprite(
+      mapBtnBg,
+      this.artLoader?.getFrame(resolveButtonArtKey('NEUTRAL')) ?? null,
+      ctx.assets.whiteFrame,
+      resolveButtonFallbackColor('NEUTRAL'),
+      true
+    );
+    const { node: mapBtnLblNode, label: mapBtnLabel } = createLabel('BtnCycleRegion_Label', '世界地图 >', {
+      fontSize: 16,
+      width: 120,
+      height: 34,
+      hAlign: HorizontalTextAlignment.CENTER,
+      color: HEALING_COLORS.buttonTextLight,
+      overflow: Label.Overflow.SHRINK,
+      isBold: true,
+    });
+    mapBtnVis.addChild(mapBtnLblNode);
+    mapBtnNode.addChild(mapBtnVis);
+    const mapBtnComp = mapBtnNode.addComponent(Button);
+    mapBtnComp.transition = Button.Transition.SCALE;
+    mapBtnComp.zoomScale = 0.96;
+    mapBtnComp.target = mapBtnVis;
+    const onMapBtnClick = () => this.openWorldMapFromGear();
+    mapBtnNode.on(Button.EventType.CLICK, onMapBtnClick);
+    const setMapBtnVariant = (enabled: boolean, activeVariant: HealingBtnVariant, nextText?: string) => {
+      mapBtnComp.interactable = enabled;
+      if (nextText !== undefined) {
+        mapBtnLabel.string = nextText;
+      }
+      const targetVariant: HealingBtnVariant = enabled ? activeVariant : 'DISABLED';
+      applyHealingSprite(
+        mapBtnBg,
+        this.artLoader?.getFrame(resolveButtonArtKey(targetVariant)) ?? null,
+        ctx.assets.whiteFrame,
+        resolveButtonFallbackColor(targetVariant),
+        true
+      );
+      mapBtnLabel.color = (enabled ? HEALING_COLORS.buttonTextLight : HEALING_COLORS.espressoInk).clone();
+    };
+    this.btnCycleRegion = {
+      node: mapBtnNode,
+      label: mapBtnLabel,
+      button: mapBtnComp,
+      trigger: onMapBtnClick,
+      bgSprite: mapBtnBg,
+      setVariant: setMapBtnVariant,
+    };
+    this.btnCycleRegion.node.setPosition(48, 141, 0);
+    this.stageCardNode.addChild(this.btnCycleRegion.node);
+
+    this.btnUnlockRegion = createHealingButton(
+      'BtnUnlockRegion',
+      '已解锁',
+      142,
+      44,
+      'MINT',
+      ctx.assets,
+      () => this.unlockSelectedRegion(),
+      16,
+      this.artLoader
+    );
+    this.btnUnlockRegion.node.setPosition(206, 152, 0);
+    this.stageCardNode.addChild(this.btnUnlockRegion.node);
+
+    this.btnCyclePosition = createHealingButton(
+      'BtnCyclePos',
+      '切换钓位 ▸',
+      118,
+      44,
+      'NEUTRAL',
+      ctx.assets,
+      () => this.cyclePosition(),
+      15,
+      this.artLoader
+    );
+    this.btnCyclePosition.node.setPosition(264, 102, 0);
+    this.stageCardNode.addChild(this.btnCyclePosition.node);
 
     // Live Backend Admission Strip (bottom of stage card)
     const admitNode = createPanel('GearAdmissionPill', 636, 62, new Color(223, 245, 234, 255), ctx.assets.whiteFrame);
@@ -407,8 +457,8 @@ export class GearAndRegionPanel implements GamePanel {
     colLayout.updateLayout();
 
     // Reposition cycle buttons cleanly inside stage header row
-    this.btnCycleRegion.node.setPosition(50, 152, 0);
-    this.btnUnlockRegion.node.setPosition(200, 152, 0);
+    this.btnCycleRegion.node.setPosition(48, 141, 0);
+    this.btnUnlockRegion.node.setPosition(206, 152, 0);
     this.btnCyclePosition.node.setPosition(264, 102, 0);
 
     if (this.artLoader) {
