@@ -4958,3 +4958,25 @@ dc171782c2bd8671d3c11e39568cfbb5cfb85471
   - 已完成：只读恢复与基线对账、`PM-PIRTEN-NEON` 定位与核对、`HANDOFF-B5-B-09` 核实（保留上一会话自身读回 `UNKNOWN`）、本笔 `HANDOFF-B5-B-10` 登记（仅治理接手登记，不作为工程候选）。
   - 未完成（方案 B 串行推进）：① 本笔 `HANDOFF-B5-B-10` 普通提交、推送及本机单独远端读回核验（头/单父/唯一追加差异/正文）；② `B5-B-R1` 四项定点整改（奶油色双胶囊/浅木框地名牌/圆角状态签；浮漂与状态签及标尺起点斜线落点防文字遮挡；钓具页草丛不遮挡世界地图入口；双入口四视口 `≥88×88` 逻辑 px 有效热区与触控正反例专项测试）；③ 开发自检与静态复核；④ 干净单父新工程候选提交、推送及独立远端读回；⑤ 新候选隔离树正式 `tsc`、10 组自动化、四目标串行构建与紧随校验（测试树与干净构建树分离）、全新隔离 Web 四视口与双入口实测；⑥ 交付新候选 SHA、读回结果、差异、验证摘要、热区实测、报告指纹、原图路径清单与未决项后暂停交主控集中独立核验（执行者不自签视觉通过）。
   - 禁区保持：本轮不进入微信副本制作、AppID 填改、微信 IDE/模拟器、真机调试、上传、发布、冻结、合并、tag、独审或启动 `BE-010`。
+
+## HANDOFF-B5-B-11 · 2027-01-01 15:45 Asia/Taipei（触及 250K 上限中断后纯文本新会话接手登记）
+
+- **执行身份、约定与授权依据**：
+  - 实际执行者与唯一原机写入者：OpenCode 单助手（Pirten 渠道，`pirten/gemini-4-neon-high` / Gemini Neon High）；全新空白纯文本会话（未导入旧会话历史，禁止 Read 图片/PDF/二进制、附件与 Base64，不沿用旧会话实耗与余额；`OPENCODE_SESSION_ID` 脱敏不回显）；精确余额 `UNKNOWN`；综合独审维持 `UNASSIGNED`。
+  - 已按远端 `origin/main`（`31850e73e5aaf4b78db70b89719fcd014aa9a53f`）的 `PROJECT_CONTEXT.md` §5.0 定位并核对长期约定 `PM-PIRTEN-NEON`（规范分支 `docs/pm-pirten-neon` HEAD `57b58bf5b6bdae24ce22abe508564a6cb60d1ebe`，`reports/project-governance/PM-PIRTEN-NEON/TASK.md`），全程亲自严格串行，控制大文件读取与工具输出，跟踪 100 轮 / 100 次工具调用 / 250K 上下文并在 75% 评估余量；禁止子助手、Task 派发、并行会话或中途切换模型。
+  - 依据授权：`B5-B-R1-AUTH-01`（`d7763de6f909dcd10384db04fc96a2b2a600ac0f`）、`B5-B-R1-AUTH-02`（`1853f76fa35fcbdc394e0bf004137d2368b2a860`）、`OWNER-PIRTEN-NEON-01`（`06ccec1e19476ed5c132379efb67469191d26fbd`）、`PM-PIRTEN-NEON-OWNER-01`（`57b58bf5b6bdae24ce22abe508564a6cb60d1ebe`）、`ROLE-B5-B-02`（`a267ff2e1393122967f35a09d454ab5662680b3c`）及 [B5-B-TASK.md](B5-B-TASK.md)。
+  - **PM-002 §5 当次确认依据**（2027-01-01 Asia/Taipei 负责人当次会话原文确认）：确认继续 `FE-UI-002-B5-B-R1` 并采用方案 B；自 `f92bb0318a0dae475318f0b126d5b99908136d7d`（`HANDOFF-B5-B-10`）至本次接手及紧接续做，除已披露的 250K 中断及本机 6 个未提交 `.ts` 文件外，其他未同步事项 `NONE`；已核实当前平台选型，额度可用，精确余额 `UNKNOWN`；要求原样保护现有 6 个未提交文件、仅追加 `HANDOFF-B5-B-11` 并完成远端核验（不重复登记 `HANDOFF-B5-B-10`），核验通过后直接从中断点续做至交付新候选 Web 验收证据后暂停交主控集中独立核验。
+- **中断核实、未提交改动精确对账与现场状态**：
+  - 规范工作区与 Git 根：`D:\idle-fishing-fe-ui-002`，分支 `dev/fe-ui-002`，本笔唯一父提交 `f92bb0318a0dae475318f0b126d5b99908136d7d`（`HANDOFF-B5-B-10`，已推送并经主控独立核验，唯一父 `c9848b993609a7398113ddc6e63b7085cffdd0cd`，仅 `TASK.md` `+16/-0`）；`D:\idle-fishing`（`main`）干净，本工作区 `staged` 与 `stash` 均空、无未跟踪文件、无项目相关在途进程；旧候选 `f6ae3b9302044c33b06802ba67be0dcd0d265409`、旧构建/测试树、旧 Web `r1~r4` 及旧微信 `T1/T2` 原件与历史缺口均原样保留。
+  - 上一会话触及 250K 上限中断前已完成 `HANDOFF-B5-B-10` 提交推送（`09:41`），并展开 R1 源码编辑（共改 7 文件 = 已提交 `TASK.md` + 以下 6 个未提交 `.ts` 文件，经 `git diff --numstat` 精确核实合计 `+418/-96`，已修正只读简报中的手算行差）：
+    - `apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapLayoutSpec.ts`（`+106/-2`）
+    - `apps/game-client/assets/scripts/ui/panels/worldmap/WorldMapPanel.ts`（`+174/-42`）
+    - `apps/game-client/assets/scripts/ui/panels/worldmap/RegionDetailDrawer.ts`（`+119/-38`）
+    - `apps/game-client/assets/scripts/ui/panels/FishingMainPanel.ts`（`+7/-5`）
+    - `apps/game-client/assets/scripts/ui/panels/gear-v2/GearV2LayoutSpec.ts`（`+8/-8`）
+    - `apps/game-client/assets/scripts/ui/panels/GearAndRegionPanel.ts`（`+4/-1`，中断半途：仅新增 4 处导入，正文及 `BtnCycleRegion` 尚未完成）
+  - 已完成验证：`NONE`（`fe-ui-002-b5-b-worldmap.test.ts` 未改动，无 R1 自检、测试、新构建树或新 Web 验收产出）。本笔仅作治理接手登记（仅暂存提交 `TASK.md`，6 个未提交 `.ts` 原样保留在工作区），不得作为工程候选。
+- **已完成与未完成事项**：
+  - 已完成：只读恢复与基线对账、`PM-PIRTEN-NEON` 定位核对、6 个未提交文件 `numstat` 与进度核实、本笔 `HANDOFF-B5-B-11` 登记。
+  - 未完成（方案 B 严格串行推进）：① 本笔 `HANDOFF-B5-B-11` 仅提交 `TASK.md`、普通推送及独立远端读回核验（头/单父/唯一追加差异/正文）；② 复核剖面图缩小后视觉与定位、地图锚点语义及双入口实际有效热区，补完 `GearAndRegionPanel.ts` 与 `fe-ui-002-b5-b-worldmap.test.ts`（含双入口四视口热区正反例及浮漂/标尺断言）；③ 开发自检与静态复核；④ 形成干净单父新工程候选、推送及远端读回；⑤ 新候选隔离树正式 `tsc`、10 组自动化、四目标串行构建与紧随校验（测试树与干净构建树分离）、全新隔离 Web 四视口与双入口实测（若余量不足则在安全节点提前交接）；⑥ 交付新候选 Web 验收证据、报告指纹、原图路径清单与未决项后暂停交主控集中独立核验（执行者不自签视觉通过）。
+  - 禁区保持：本轮不制作微信副本、不填改 AppID、不启动微信 IDE/模拟器、不真机调试/上传/发布/冻结/合并/tag/独审或启动 `BE-010`。
